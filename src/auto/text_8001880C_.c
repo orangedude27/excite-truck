@@ -134,37 +134,14 @@ s32 findCarStatsRecord(const char *chassisName) {
 /* RealName: CarStats_Shutdown (see the comment in the body). */
 #pragma cplusplus reset
 
+#pragma cplusplus reset
+/* CarStats_Shutdown: tear down the car stats table built from "car_stats.val" —
+ * mark the table unused, free the record array off its heap, clear the pointer
+ * and count, and release the parameter directory. */
 void carStatsShutdown(void) {
-    /* RealName: CarStats_Shutdown
-     * Tears down the car stats table that fn_8001880C built out of the
-     * "car_stats.val" parameter file: marks the table unused, frees the
-     * record array off the "car_stats" heap, clears the table pointer and
-     * its count, and releases the parameter directory it was read from. */
-    struct CarStat {
-        char *chassisName; /* 0x00: value of the item's "chassis" key */
-        struct {
-            char *name;    /* 0x04: "stat_name_%d" */
-            s32 value;     /* 0x08: "stat_value_%d" */
-        } stat[5];         /* 0x04..0x2C: five stats per chassis */
-    };                     /* sizeof == 0x2C, the table's record size */
-
-#define carStatsInUse sCarStatsInUse /* cleared once the table is released */
-#define carStatDir    sCarStatDir /* directory of "car_stats.val" */
-#define carStatTable  sCarStatsRecords /* CarStat records, carStatCount of them */
-#define carStatCount  sCarStatsCount /* records in carStatTable */
-#define MemFree       freeNewArrayBlock  /* free off the heap the block came from */
-#define ParamRelease  releaseValueFile  /* drop a loaded parameter directory */
-
-    carStatsInUse = 0;
-    MemFree(carStatTable);
-    carStatTable = 0;
-    carStatCount = 0;
-    ParamRelease(carStatDir);
-
-#undef carStatsInUse
-#undef carStatDir
-#undef carStatTable
-#undef carStatCount
-#undef MemFree
-#undef ParamRelease
+    sCarStatsInUse = 0;
+    freeNewArrayBlock(sCarStatsRecords);
+    sCarStatsRecords = 0;
+    sCarStatsCount = 0;
+    releaseValueFile(sCarStatDir);
 }
