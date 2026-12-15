@@ -630,8 +630,8 @@ s32 FindTaggedResourceChunk(void *, u32);
 
 /* Return a pointer to a model resource's 'SPHL' chunk data (the chunk entry
  * plus 8 bytes), or 0 when the chunk is absent. */
-s32 getModelSPHLChunkPointer(void *resource) {
-    char *chunk = (char *)FindTaggedResourceChunk(resource, SPHL_CHUNK_TAG);
+/* Return a pointer to a model resource's 'SPHL' chunk data (chunk entry + 8), or 0 if absent. */ s32 getModelSPHLChunkPointer(void *modelResource) {
+    char *chunk = (char *)FindTaggedResourceChunk(modelResource, SPHL_CHUNK_TAG);
     if (chunk != 0) {
         return (s32)(chunk + 8);
     }
