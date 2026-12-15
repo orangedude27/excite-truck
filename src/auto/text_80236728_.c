@@ -247,8 +247,7 @@ void fn_80236958(char *name, int unused) { deselectTrail(name, unused); }
 int fn_8023695C(char *name) { return getTrailStatus(name); }
 
 #pragma scheduling invalid_target
-/* RealName: ValFileAnimList_SetFileName (rename_symbol unavailable)
- * Picks the .val file the ValFileAnimList loader (fn_80236A5C) opens: copies
+/* Picks the .val file the UI anime value-file loader (fn_80236A5C) opens: copies
  * the name into the 100-byte global buffer sValFileNameBuffer, truncating it to fit
  * (always NUL-terminated).  A null name is ignored; the buffer keeps whatever
  * name was set last.  fn_80236A5C only builds its default "a_<name>.val"
