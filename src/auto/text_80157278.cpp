@@ -2151,7 +2151,7 @@ extern "C" void* closeCallTracker_destroy(void* tracker, s32 shouldFree) {
 }
 
 extern "C" u8 fn_80159F24(void* tracker) {
-    /* Return the latched "started" flag of the bonus tracker at +0x2D1 (set by fn_8015A7D8). */
+    /* Return the latched "started" flag of the bonus tracker at +0x2D1 (set by startTreeRunBonusTracker). */
     return ((u8*)tracker)[0x2D1];
 }
 
@@ -2416,7 +2416,7 @@ extern "C" void recordTreeRunBonusEvent(void *tracker, void *player, s32 eventTy
 #define GAME_TIME       sCurrentGameTime  // .sbss: current game time, advanced every frame
 // Latch a tree-run bonus tracker's "started" flag and save the current time as its
 // start time the first frame the player's speed rises above the movement tolerance.
-extern "C" void fn_8015A7D8(void* tracker, void* player) {
+extern "C" void startTreeRunBonusTracker(void* tracker, void* player) {
     s32 moving;
     if (((u8*)tracker)[0x2D1] != 0) {
         return;
