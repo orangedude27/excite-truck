@@ -84,7 +84,7 @@ s32 atoi(void);
 /* Append one driver/vehicle number pair to the EntryPairList: store the driver
    number in the next slot of the driver half (+4), the vehicle number in the next
    slot of the vehicle half (+0x28), and advance each half's count. */
-void addDriverVehiclePair(void* list, s32 driverNum, s32 vehicleNum) {
+/* Append a driver/vehicle number pair to the EntryPairList, advancing each half's count. */ void addDriverVehiclePair(void* list, s32 driverNum, s32 vehicleNum) {
     s32 driverIndex;
     s32 vehicleIndex;
     driverIndex = *(s32*)list;
