@@ -6301,7 +6301,7 @@ extern "C" s32 pfkCreateSemaphore(void *arg0);
 
 
 #pragma dont_inline reset
-extern "C" const char lbl_8031B218[];
+extern "C" const char sInvalidDeleteSemaphoreMsg[];
 extern "C" s32 pfkDeleteSemaphore(s32 semaphore);
 
 
