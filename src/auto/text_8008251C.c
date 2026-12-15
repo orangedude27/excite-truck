@@ -4140,7 +4140,7 @@ extern void *fn_80095C64(void **p_rec, u32 attr);
 extern UINT16 SDP_SetLocalDiRecord(tSDP_DI_RECORD *p_device_info, UINT32 *p_handle);
 
 
-extern void *fn_80096904(void *, u32, u32);
+extern void *sdp_find_attribute(void *, u32, u32);
 extern UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle);
 
 
@@ -4155,7 +4155,7 @@ extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 
 extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 uuid_len, int nest_level);
 
 
-extern void *fn_80096904(void *record, u32 firstId, u32 lastId);
+extern void *sdp_find_attribute(void *record, u32 firstId, u32 lastId);
 
 
 extern char lbl_80319F90[];

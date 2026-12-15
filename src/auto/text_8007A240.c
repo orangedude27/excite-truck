@@ -4416,7 +4416,7 @@ extern BOOLEAN SDP_InitDiscoveryDb(tSDP_DISCOVERY_DB *p_db, UINT32 len, UINT16 n
 extern void *fn_80095C64(void **p_rec, u32 attr);
 
 
-extern void *fn_80096904(void *, u32, u32);
+extern void *sdp_find_attribute(void *, u32, u32);
 
 #define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in lbl_803C4C40 of the BTE trace/debug level */
 #define BTE_TRACE_LEVEL_QUERY  0xFF    /* passed to leave the stored level unchanged (query only) */
@@ -4429,7 +4429,7 @@ extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 
                                                                                                           
 
 
-extern void *fn_80096904(void *record, u32 firstId, u32 lastId);
+extern void *sdp_find_attribute(void *record, u32 firstId, u32 lastId);
 
 
 extern char lbl_80319F90[];

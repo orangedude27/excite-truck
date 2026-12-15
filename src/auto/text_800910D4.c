@@ -3986,7 +3986,7 @@ extern char lbl_80319F28[];
 
 extern char lbl_80319F40[];
 
-extern void *fn_80096904(void *, u32, u32);
+extern void *sdp_find_attribute(void *, u32, u32);
 
 #define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in lbl_803C4C40 of the BTE trace/debug level */
 #define BTE_TRACE_LEVEL_QUERY  0xFF    /* passed to leave the stored level unchanged (query only) */
@@ -4327,7 +4327,7 @@ static void process_service_attr_req(tCONN_CB *arg0, UINT16 arg1, UINT16 arg2, U
         UINT8 *entry = (UINT8 *)&attr_seq + ((UINT32)i << 2);
         UINT16 start = *(UINT16 *)(entry + 2);
         UINT16 end = *(UINT16 *)(entry + 4);
-        arg4 = (UINT8 *)fn_80096904(record, start, end);
+        arg4 = (UINT8 *)sdp_find_attribute(record, start, end);
         if (arg4 != NULL) {
             if ((UINT32)((tSDP_ATTRIBUTE *)arg4)->len > (UINT32)((UINT16)(0x3E8 - (UINT16)((list_base - (UINT8 *)arg0) - 0x26)) - 6)) {
                 break;
@@ -4454,7 +4454,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
                 UINT8 *entry = (UINT8 *)&attr_seq + ((UINT32)xx << 2);
                 UINT16 start = *(UINT16 *)(entry + 2);
                 UINT16 end = *(UINT16 *)(entry + 4);
-                p_attr = fn_80096904(p_rec, start, end);
+                p_attr = sdp_find_attribute(p_rec, start, end);
                 if (p_attr != NULL) {
                     if ((UINT32)p_attr->len >
                         (UINT32)((UINT16)(0x3E8 - (UINT16)(p_rsp - (UINT8 *)p_ccb - 0x26)) - 6)) {

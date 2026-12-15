@@ -25842,7 +25842,7 @@ UINT16 SDP_SetLocalDiRecord(tSDP_DI_RECORD *p_device_info, UINT32 *p_handle) {
     return result;
 }
 
-extern void *fn_80096904(void *, u32, u32);
+extern void *sdp_find_attribute(void *, u32, u32);
 /* Retrieves the local Device Identification (DI) record from the SDP database.
    If no handle is set, initializes it from the discovery DB.  Fills p_device_info
    with spec_id, vendor/product/version, and the optional URL/description strings.
@@ -25859,19 +25859,19 @@ UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle)
     if (record != NULL) {
         memset(p_device_info, 0, 0xFA);
         result = 0;
-        attr = fn_80096904(record, 0x200, 0x200);
+        attr = sdp_find_attribute(record, 0x200, 0x200);
         if (attr != NULL) p_device_info->spec_id = (*(u8 *)*(u8 **)((u8 *)attr + 4) << 8) + *(*(u8 **)((u8 *)attr + 4) + 1);
-        attr = fn_80096904(record, 0x201, 0x201);
+        attr = sdp_find_attribute(record, 0x201, 0x201);
         if (attr != NULL) p_device_info->rec.vendor = (*(u8 *)*(u8 **)((u8 *)attr + 4) << 8) + *(*(u8 **)((u8 *)attr + 4) + 1);
-        attr = fn_80096904(record, 0x202, 0x202);
+        attr = sdp_find_attribute(record, 0x202, 0x202);
         if (attr != NULL) p_device_info->rec.product = (*(u8 *)*(u8 **)((u8 *)attr + 4) << 8) + *(*(u8 **)((u8 *)attr + 4) + 1);
-        attr = fn_80096904(record, 0x203, 0x203);
+        attr = sdp_find_attribute(record, 0x203, 0x203);
         if (attr != NULL) p_device_info->rec.version = (*(u8 *)*(u8 **)((u8 *)attr + 4) << 8) + *(*(u8 **)((u8 *)attr + 4) + 1);
-        attr = fn_80096904(record, 0x205, 0x205);
+        attr = sdp_find_attribute(record, 0x205, 0x205);
         if (attr != NULL) p_device_info->rec.vendor_id_source = (*(u8 *)*(u8 **)((u8 *)attr + 4) << 8) + *(*(u8 **)((u8 *)attr + 4) + 1);
-        attr = fn_80096904(record, 0x204, 0x204);
+        attr = sdp_find_attribute(record, 0x204, 0x204);
         if (attr != NULL) p_device_info->rec.primary_record = **(u8 **)((u8 *)attr + 4);
-        attr = fn_80096904(record, 0xB, 0xB);
+        attr = sdp_find_attribute(record, 0xB, 0xB);
         if (attr != NULL) {
             register int idx;
             len = *(u32 *)attr;
@@ -25879,7 +25879,7 @@ UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle)
             src = *(u8 **)((u8 *)attr + 4);
             for (idx = 0; idx < (int)len; idx++) ((u8 *)((u8 *)p_device_info + 0xb))[idx] = *src++;
         }
-        attr = fn_80096904(record, 0x101, 0x101);
+        attr = sdp_find_attribute(record, 0x101, 0x101);
         if (attr != NULL) {
             register int idx;
             len = *(u32 *)attr;
@@ -25887,7 +25887,7 @@ UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle)
             src = *(u8 **)((u8 *)attr + 4);
             for (idx = 0; idx < (int)len; idx++) ((u8 *)((u8 *)p_device_info + 0x5b))[idx] = *src++;
         }
-        attr = fn_80096904(record, 0xA, 0xA);
+        attr = sdp_find_attribute(record, 0xA, 0xA);
         if (attr != NULL) {
             register int idx;
             len = *(u32 *)attr;
@@ -25988,7 +25988,7 @@ tSDP_RECORD *sdp_db_find_record(UINT32 handle) {
     return NULL;
 }
 
-void *fn_80096904(void *record, u32 firstId, u32 lastId) {
+void *sdp_find_attribute(void *record, u32 firstId, u32 lastId) {
     u16 numAttrs = *(u16 *)((u8 *)record + 8);
     u8 *attr = (u8 *)record + 0xC;
     u16 index = 0;
@@ -27456,7 +27456,7 @@ static void process_service_attr_req(tCONN_CB *arg0, UINT16 arg1, UINT16 arg2, U
         UINT8 *entry = (UINT8 *)&attr_seq + ((UINT32)i << 2);
         UINT16 start = *(UINT16 *)(entry + 2);
         UINT16 end = *(UINT16 *)(entry + 4);
-        arg4 = (UINT8 *)fn_80096904(record, start, end);
+        arg4 = (UINT8 *)sdp_find_attribute(record, start, end);
         if (arg4 != NULL) {
             if ((UINT32)((tSDP_ATTRIBUTE *)arg4)->len > (UINT32)((UINT16)(0x3E8 - (UINT16)((list_base - (UINT8 *)arg0) - 0x26)) - 6)) {
                 break;
@@ -27583,7 +27583,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
                 UINT8 *entry = (UINT8 *)&attr_seq + ((UINT32)xx << 2);
                 UINT16 start = *(UINT16 *)(entry + 2);
                 UINT16 end = *(UINT16 *)(entry + 4);
-                p_attr = fn_80096904(p_rec, start, end);
+                p_attr = sdp_find_attribute(p_rec, start, end);
                 if (p_attr != NULL) {
                     if ((UINT32)p_attr->len >
                         (UINT32)((UINT16)(0x3E8 - (UINT16)(p_rsp - (UINT8 *)p_ccb - 0x26)) - 6)) {
