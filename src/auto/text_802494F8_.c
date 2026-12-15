@@ -558,13 +558,18 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void *this_,
     return this_;
 }
 
+/* fn_80128668 = freeCppObject: the project-wide C++ deallocator (operator delete,
+ * frees via MemFreeRing(obj, 3)). Local alias because the global rename is blocked
+ * by leftover draft files still referencing the generated name. */
+#define freeCppObject fn_80128668
 s32 safeDeleteObject12(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+    /* CodeWarrior deleting-destructor helper: free the object with operator delete when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668((void *)object);
+        freeCppObject((void *)object);
     }
     return object;
 }
+#undef freeCppObject
 
 /* Scalar deleting destructor for nw4hbm::snd::MemorySoundArchive: runs the base
  * subobject destructor (destroyDynoTexPool, deleteFlag 0) and, when deletingFlag > 0,
