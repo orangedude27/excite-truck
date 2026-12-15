@@ -3334,7 +3334,7 @@ extern "C" void fn_800EF938(void* object, f32 value) {
     ((void (*)(void))OSRestoreInterrupts)();
 }
 
-extern "C" void fn_800EF978(void* object, f32 value) {
+extern "C" void setField38Atomic(void* object, f32 value) {
     /* Set the float field at offset 0x38 of object with interrupts disabled. */
     OSDisableInterrupts();
     *(f32*)((u8*)object + 0x38) = value;
