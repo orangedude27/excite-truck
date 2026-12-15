@@ -329,14 +329,14 @@ void *initRecordValue(void *recordValue, s32 context, s32 flags, s32 recordSet, 
     return recordValue;
 }
 #pragma pop
-s32 statValueIsSet(void *arg0) {
+/* Return 1 if the record's backing-data entry has its flag byte (+0x10) set, or the record carries an explicit override (+0x20); else 0. */ s32 statValueIsSet(void *record) {
     /* Return 1 if the record's backing-data entry has its flag byte (+0x10)
      * set, or the record carries an explicit override (+0x20); else 0. */
     s32 flagged = 0;
-    u8 *entry = (u8 *)(((s32 *)arg0)[6] + ((s32 *)arg0)[3] * 0xC);
+    u8 *entry = (u8 *)(((s32 *)record)[6] + ((s32 *)record)[3] * 0xC);
     if (entry[0x10] != 0)
         goto yes;
-    if (((u8 *)arg0)[0x20] == 0)
+    if (((u8 *)record)[0x20] == 0)
         goto done;
 yes:
     flagged = 1;
