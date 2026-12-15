@@ -444,7 +444,7 @@ extern "C" void resetRaceSubsystems(void) {
     if (mode == 1 && (u8)gTwoPlayerMode == 0) return;
     fn_80294CC8(mode); fn_801B8834(); fn_802A1584(); renderWater();
     fn_8028A9BC(mode); drawEmittersByTexture(mode); fn_80288A1C(mode); drawTerrainTrailHandlers(mode);
-    fn_80298124(mode); drawScreenFlashQuads(); CarMarkers_DrawIfAllowed(); drawCarEffects();
+    tickRaceEffects(mode); drawScreenFlashQuads(); CarMarkers_DrawIfAllowed(); drawCarEffects();
 }
 
 /* Runs the virtual method 3 update pass over both global object collections:
