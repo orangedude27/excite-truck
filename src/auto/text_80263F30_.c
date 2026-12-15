@@ -312,7 +312,7 @@ void initCreditsEffectItem(void *arg0) {
 }
 
 /* Initializes a credits page item that references the active timer/fade object. */
-void fn_80264444(void *arg0) {
+void initCreditsRefItem(void *arg0) {
 #define setCreditsItemType fn_80264098
 #define getCreditsTimer fn_80264580
     CreditsItem *item = (CreditsItem *)arg0;
@@ -1199,7 +1199,7 @@ extern "C" int showCreditsPage(void *valueList) {
     }
     initCreditsCallbackItem((char *)pageItems + itemCount++ * 0x14);
     initCreditsEffectItem((char *)pageItems + itemCount++ * 0x14);
-    fn_80264444((char *)pageItems + itemCount++ * 0x14);
+    initCreditsRefItem((char *)pageItems + itemCount++ * 0x14);
     initQuitHotkeyCreditsItem((char *)pageItems + itemCount * 0x14);
     dialogParams[0] = 0; dialogParams[1] = 0; dialogParams[2] = 0; dialogParams[3] = 0; dialogParams[4] = 0;
     dialogParams[0] = ((ValList *)valueList)->find(lbl_8055C4A0);
