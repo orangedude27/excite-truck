@@ -113,7 +113,7 @@ extern "C" void fn_801912B4(void *);
 extern "C" void *createHybrid(void *, s32, s32);
 extern "C" void *allocAIDriver(void);
 extern "C" void *getAiDriver(int);
-extern "C" void *fn_80135078(void);
+extern "C" void *createParkDriver(void);
 extern "C" void *constructLocalCar(void *, void *);
 extern "C" char lbl_80332E70[];
 extern "C" char lbl_80332E80[];
@@ -123,7 +123,7 @@ extern "C" char lbl_8055A470[7];
  * createArenaMaster from the mode id in the session settings record) says which driver
  * object drives the car; when it has none, one is made here: an AI driver
  * ("AIDriver", allocAIDriver) for modes flagged 0x100 or for the 0x180201 mode,
- * otherwise a park driver ("ParkDriver", fn_80135078).
+ * otherwise a park driver ("ParkDriver", createParkDriver).
  * Then, in order: the player's input driver ("PlayerDriver", fn_801912B4), the
  * "Hybrid" that ties the driver to that input driver (createHybrid) and finally the
  * car itself ("LocalCar (player)", constructLocalCar) built on top of the hybrid.
@@ -203,7 +203,7 @@ extern "C" void createLocalPlayerCar(void) {
         unsigned int mode = ((unsigned int *)session)[1];
         if ((mode & 0x100) != 0) driver = allocAIDriver();
         else if (mode == 0x180201) driver = getAiDriver(mode);
-        else driver = fn_80135078();
+        else driver = createParkDriver();
     }
     session = operatorNew(0x44, lbl_80332E70);
     if (session != 0) session = ((void *(*)(void *))fn_801912B4)(session);

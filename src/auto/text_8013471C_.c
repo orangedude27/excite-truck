@@ -651,7 +651,7 @@ s32 fn_80135038(s32 object, s32 deleteFlag) {
     return object;
 }
 
-void *fn_80135078(void) {
+void *createParkDriver(void) {
     /* Construct a 0xC-byte ParkDriver object: allocate, set vtable lbl_8032BCC0, clear flag at +4. */
 #define kParkDriverClassName lbl_8032BCA0 /* "ParkDriver" */
 #define kParkDriverVTable lbl_8032BCC0
