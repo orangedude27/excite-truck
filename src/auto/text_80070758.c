@@ -11974,10 +11974,10 @@ void bta_dm_disable_timer_cback(void) {
  * device name carried in the message (BT_HDR header, name field at offset 8). */
 void fn_800719B0(void *p_data) { BTM_SetLocalDeviceName((char *)p_data + 8); }
 
-void applyBTMLinkModes(void *state) {
+/* Apply the BTM discoverability and connectability modes stored in the link state object (bytes 8 and 9). */ void applyBTMLinkModes(void *linkState) {
     /* Apply the discoverability and connectability modes stored in the state object. */
-    BTM_SetDiscoverability(((u8 *)state)[8], 0, 0);
-    BTM_SetConnectability(((u8 *)state)[9], 0, 0);
+    BTM_SetDiscoverability(((u8 *)linkState)[8], 0, 0);
+    BTM_SetConnectability(((u8 *)linkState)[9], 0, 0);
 }
 
 void bta_dm_bond(u8 *p_data)
