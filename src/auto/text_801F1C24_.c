@@ -299,13 +299,13 @@ void *createOptTerrain(void) {
 }
 
 extern const char flareSourceAllocTag[];
-extern const char lbl_8033A770[];
+extern const char flareSourceVtable[];
 #pragma scheduling invalid_target
 void *fn_801F2150(void) {
     void **object = (void **)operatorNew(4, (void *)flareSourceAllocTag);
     /* Allocate a FlareSource instance and point it at its vtable. */
     if (object != 0) {
-        *object = (void *)lbl_8033A770;
+        *object = (void *)flareSourceVtable;
     }
     return object;
 }
@@ -1777,7 +1777,7 @@ void fn_801F4270(void) {
     #undef sLocalFlareUnsupported
 }
 
-/* FlareSource::Draw -- slot +0x20 of the FlareSource vtable (lbl_8033A770), the
+/* FlareSource::Draw -- slot +0x20 of the FlareSource vtable (flareSourceVtable), the
  * per-frame draw method the other scene objects implement (Sky's is
  * updateSkyPlaneMask, PointFacing's drawPointFacing).  Flares draw nothing at all:
  * trackmod has no support for local flare sources, which the class's
