@@ -21,7 +21,7 @@ extern void DrawList_getViewParams(void *, void *, void *, void *, float, float,
 extern void fn_802CCBC0();
 extern float lbl_8055D0A0;
 extern float lbl_8055D0A4;
-extern float lbl_8055FCD4;
+extern float gCachedTan;
 extern signed char lbl_8055FCDC;
 extern float lbl_8055FCE0;
 extern float lbl_80564F60;
@@ -386,9 +386,9 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
     inv.t.y *= lbl_80564F60;
     inv.t.z *= lbl_80564F60;
 
-    ((void (*)(void *, void *, void *, void *))DrawList_getViewParams)(&lbl_8055FCD4, &lbl_8055D0A0, &lbl_8055D0A4, &spC);
+    ((void (*)(void *, void *, void *, void *))DrawList_getViewParams)(&gCachedTan, &lbl_8055D0A0, &lbl_8055D0A4, &spC);
     t8 = (lbl_8055D0A4 + lbl_8055D0A0) / (lbl_8055D0A4 - lbl_8055D0A0);
-    t42 = lbl_80564F58 / lbl_8055FCD4;
+    t42 = lbl_80564F58 / gCachedTan;
     t52 = lbl_8055D0A4 * (lbl_80564F58 - t8);
     v2.x = lbl_80564F5C; v2.y = lbl_80564F5C; v2.z = lbl_80564F58 / spC;
     v1.x = lbl_80564F5C; v1.y = lbl_80564F5C; v1.z = t52;
