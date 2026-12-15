@@ -305,14 +305,14 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
 }
 
 #pragma dont_inline on
-extern "C" void TaskManager_Execute(void *taskManager) {
+/* TaskManager::Execute: drains the task queues, running ExecuteSingle() until every priority queue is empty. */ extern "C" void TaskManager_Execute(void *mgr) {
     /* nw4hbm::snd::detail::TaskManager::Execute(): drain the manager's task
        queues -- run tasks one at a time with ExecuteSingle() until every
        priority queue is empty.  The sound thread calls this when it is woken
        with the "work" message (fn_800FE814); the manager itself is the single
        instance fn_800FDE60() builds. */
     do {
-    } while (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(taskManager) != 0);
+    } while (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(mgr) != 0);
 }
 
 /* Run one queued sound task: take the first task of the highest-priority
