@@ -2596,9 +2596,9 @@ extern "C" void fn_80215500(void) {
 
 #pragma push
 #pragma scheduling 603
-extern "C" void drawRecordText(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
+/* Draw a text line through drawTextIntArgs using the record's style id (+8) and text handle (+4), at (x, y) with the given width/height, char index, zero depth and full scale. */ extern "C" void drawRecordText(void *record, s32 x, s32 y, s32 unused, s32 width, s32 height, s32 charIndex)
 {
-  drawTextIntArgs(*((s32 *) (((u8 *) arg0) + 8)), arg1, arg2, 0, arg4, arg5, *((s32 *) (((u8 *) arg0) + 4)), arg6, 0, 1.0f);
+  drawTextIntArgs(*((s32 *) (((u8 *) record) + 8)), x, y, 0, width, height, *((s32 *) (((u8 *) record) + 4)), charIndex, 0, 1.0f);
 }
 #pragma pop
 /* Widget hook: report where this widget's text (+4) lies on screen by asking screenToViewportRect for its rect with the widget's style (+8) at (screenX, screenY), returning the four edges. */ extern "C" void getWidgetTextScreenRect(void *widget, s32 screenX, s32 screenY, s32 outLeft, s32 outTop, s32 outRight, s32 outBottom) {
