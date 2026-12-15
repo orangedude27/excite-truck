@@ -290,7 +290,7 @@ extern "C" void getTrackDisplayName(void *__restrict selection) {
 
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" void fn_8027D77C(void *__restrict arg0) {
+extern "C" void getContestDisplayName(void *__restrict arg0) {
     struct InArgs { unsigned char pad[0xC]; int id; };
     class Obj {
     public:
