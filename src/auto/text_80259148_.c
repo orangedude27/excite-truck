@@ -1077,7 +1077,7 @@ void fn_8025A50C(void) {
 }
 #pragma pop
 #pragma cplusplus on
-extern "C" void resetMatrixToIdentityAndApply(void *object) {
+/* Reset the object's 3x3 transform matrix at +0x84 to identity, then call the virtual apply() (vtable slot 0xc) on its +0x4 data. */ extern "C" void resetMatrixToIdentityAndApply(void *object) {
     /* Store a 3x3 identity matrix at +0x84, then hand the object's +0x4 data to apply(). */
     class Obj {
     public:
