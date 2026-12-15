@@ -635,9 +635,9 @@ void clearEventPathGroups(void) {
 }
 
 /* RealName: GetPlayerGroupSlot_8027B834 */
-void *getPlayerGroupSlot(void *slotIndex) {
+/* Return the event-path group block (0xBD0 bytes) at index groupIndex within the current player's 5-group set (0x3B10 bytes). */ void *getPlayerGroupSlot(void *groupIndex) {
     /* Return the slot at the given index within the current player's group block. */
-    return gEventPathGroups + getCurrentIdentSlot() * 0x3B10 + (long)slotIndex * 0xBD0;
+    return gEventPathGroups + getCurrentIdentSlot() * 0x3B10 + (long)groupIndex * 0xBD0;
 }
 
 #pragma scheduling on
