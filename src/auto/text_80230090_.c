@@ -426,16 +426,16 @@ void fn_80230B38(void* alarm) {
 /* RealName: InitDefaultViewMatrix
  * Fill a 12-float (3x4) camera/view matrix with identity rotation and the
  * default Z translation: out[0,4,8] = 1.0, out[11] = -365.0, the rest 0.0. */
-void initDefaultViewMatrix(void *out) {
+/* Fill a 3x4 view matrix with identity rotation and the default Z translation (-365.0). */ void initDefaultViewMatrix(void *matrixOut) {
     extern f32 lbl_8056364C;              /* .sdata2: -365.0f, default view Z translation */
-    f32 *matrix = (f32 *)out;
-    f32 zTranslation;
-    f32 zero = lbl_80563614;             /* .sdata2: 0.0f */
-    f32 one  = lbl_80563610;             /* .sdata2: 1.0f */
-    zTranslation = lbl_8056364C;
-    matrix[0]=one; matrix[3]=zero; matrix[2]=zero; matrix[1]=zero;
-    matrix[4]=one; matrix[7]=zero; matrix[6]=zero; matrix[5]=zero;
-    matrix[8]=one; matrix[9]=zero; matrix[10]=zero; matrix[11]=zTranslation;
+    f32 *m = (f32 *)matrixOut;
+    f32 zTrans;
+    f32 zeroF = lbl_80563614;             /* .sdata2: 0.0f */
+    f32 oneF  = lbl_80563610;             /* .sdata2: 1.0f */
+    zTrans = lbl_8056364C;
+    m[0]=oneF; m[3]=zeroF; m[2]=zeroF; m[1]=zeroF;
+    m[4]=oneF; m[7]=zeroF; m[6]=zeroF; m[5]=zeroF;
+    m[8]=oneF; m[9]=zeroF; m[10]=zeroF; m[11]=zTrans;
 }
 
 #pragma scheduling invalid_target
