@@ -511,10 +511,10 @@ __declspec(section ".sdata") extern double lbl_80564C68;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void stampReferenceTime(void) {
+/* Store the current kernel time, in seconds, as the reference stamp at sRefSeconds. */ void stampReferenceTime(void) {
     /* Store the current timer value in seconds at sRefSeconds. */
-    s32 val = KERNEL_GetTimeMs();
-    sRefSeconds = (float)val / gMsPerSecond;
+    s32 nowMs = KERNEL_GetTimeMs();
+    sRefSeconds = (float)nowMs / gMsPerSecond;
 }
 
 void restartBrushRefreshTimer(void) {
