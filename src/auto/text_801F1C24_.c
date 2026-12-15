@@ -303,18 +303,12 @@ void *createFlareSource(void) {
     return flareSource;
 }
 void createWater(void) {
-#define RegisterClassSlot operatorNew
-#define WaterTag waterAllocTag
-#define WaterVtable waterVtable
     /* Register the "Water" class: look up its 4-byte slot in the class
        registry and install its vtable there. */
-    void **slot = (void **)RegisterClassSlot(4, (void *)&WaterTag);
+    void **slot = (void **)operatorNew(4, (void *)&waterAllocTag);
     if (slot != 0) {
-        *slot = (void *)&WaterVtable;
+        *slot = (void *)&waterVtable;
     }
-#undef RegisterClassSlot
-#undef WaterTag
-#undef WaterVtable
 }
 #pragma scheduling on
 #pragma dont_inline off
