@@ -191,7 +191,7 @@ s32 fn_801318E0(s32 object, s32 deleteFlag) {
 }
 
 /* CodeWarrior deleting-destructor helper for the registered global object: free it with MemFree when deleting (flag > 0), then return the object pointer. */
-s32 freeRing3CppObjectOnDelete(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper copy: free the ring-3 C++ object (fn_80128668) when deleteFlag > 0, then return it. */ s32 freeRing3CppObjectOnDelete(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
