@@ -92,7 +92,7 @@ extern "C" char lbl_80322AD8[];
 
 extern float lbl_80560FC0;
 extern float lbl_80560FC4;
-extern "C" void fn_800EB3E4(void *);
+extern "C" void initChannelEnv(void *);
 extern void fn_800EC890(void *);
 
 extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32);

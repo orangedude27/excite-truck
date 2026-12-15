@@ -437,7 +437,7 @@ extern "C" void resetChannelEnv(void* arg0) {
     #undef sAttackStepTable
 }
 
-extern "C" void fn_800EB3E4(void* arg0) {
+extern "C" void initChannelEnv(void* arg0) {
     /* Reset a sequence Channel's EnvGenerator (+8) to its default note envelope:
      * state=attack, initial volume, no decay/release (mute step), slowest attack
      * (factor table[127] = 0) and full sustain. */

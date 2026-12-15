@@ -200,7 +200,7 @@ extern "C" int __dt__Q46nw4hbm3snd6detail7ChannelFv(void *channel, int deleteFla
 
 extern float lbl_80560FC0;
 extern float lbl_80560FC4;
-extern "C" void fn_800EB3E4(void *);
+extern "C" void initChannelEnv(void *);
 extern void fn_800EC890(void *);
 /* Initialize a nw4hbm sound Channel's parameters: install the completion callback and its user argument, clear counters/flags, and set the pitch, volume and mix floats to their neutral defaults. */
 extern "C" void InitParam__Q46nw4hbm3snd6detail7ChannelFPFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl_vUl(void *channel, void (*callback)(void *, int, unsigned long), unsigned long callbackArg) {
@@ -252,7 +252,7 @@ extern "C" void InitParam__Q46nw4hbm3snd6detail7ChannelFPFPQ46nw4hbm3snd6detail7
     *(float *)((char *)channel + 0xA8) = zeroF;
     *(int *)((char *)channel + 0xB0) = zero;
     *(int *)((char *)channel + 0xAC) = zero;
-    fn_800EB3E4((char *)channel + 8);
+    initChannelEnv((char *)channel + 8);
     fn_800EC890((char *)channel + 0x20);
     *((unsigned char *)channel + 0x38) = 0;
 }
