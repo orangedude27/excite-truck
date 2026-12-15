@@ -197,7 +197,7 @@ void fn_802B0874(void) {
                     ((int *)pool)[3] = 0;
                 }
             }
-            fn_80128668(pool);
+            freeCppObject(pool);
         }
         *managerPtr = 0;
     }
