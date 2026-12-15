@@ -30,10 +30,10 @@ s32 fn_80262F8C(s32 ptr, s32 count) {
     return ptr;
 }
 
-void resetTimedUiGroup(void *arg0) {
+/* Restart the timed UI group: store the current time as its start time, clear the expired flag, and hide window group 0x1D. */ void resetTimedUiGroup(void *controller) {
     /* Initialize this object's timer field at 0x18, clear the flag at 0x1C, and hide UI group 0x1D. */
-    *(f32 *)((u8 *)arg0 + 0x18) = getActiveTimeSeconds();
-    *((u8 *)arg0 + 0x1C) = 0;
+    *(f32 *)((u8 *)controller + 0x18) = getActiveTimeSeconds();
+    *((u8 *)controller + 0x1C) = 0;
     hideActiveWindowGroup(0x1D);
 }
 
