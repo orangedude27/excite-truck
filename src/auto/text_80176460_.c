@@ -293,13 +293,13 @@ check_state:
 }
 
 #pragma scheduling invalid_target
+/* Restart the physics fade: log that the fader was still active, clear the pending
+ * command to PHYS_MODE_NONE, and re-arm the fade-out. */
 void restartPhysicsFade(void) {
-    /* If the physics fader is active, log the restart message, then clear the
-     * pending physics command to PHYS_MODE_NONE and reinitialize the fade state. */
     if (isPhysicsFadeActive() != 0) {
         Abend_Log(sPhysFaderRestartMsg);
     }
-    lbl_804303D4[0] = 4;
+    sPendingCommand[0] = PHYS_MODE_NONE;
     armPhysicsFadeOut();
 }
 #pragma scheduling on
