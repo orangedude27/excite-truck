@@ -234,7 +234,7 @@ float pathmanGetMaxPathEndTime(struct PathManClientData *group) {
     return maxEndTime;
 }
 #pragma pop
-float fn_801DAC5C(void *arg0)
+float pathmanGetMaxCursorTime(void *arg0)
 {
     /* Returns the maximum float value at offset +0xC of each item's +0x28 data, or 0.0 if there are no items. */
     int itemCount = *(int *)((char *)arg0 + 8);
