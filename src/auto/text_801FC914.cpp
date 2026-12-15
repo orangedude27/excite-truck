@@ -1383,7 +1383,7 @@ extern "C" int fillPathSpawnEntry(void *spawners, void *entry) {
         *(float *)((char *)entry + 0x20) = zero;
     }
 }
-extern "C" void* fn_801FE9A8(void* object, int shouldDelete) {
+extern "C" void* deletePathSpawner(void* object, int shouldDelete) {
     /* CodeWarrior deleting-destructor helper: free the object via Mem_freeObject
        (fn_80128668) when deleting, then return the object pointer. */
     if (object != 0 && shouldDelete > 0) {
