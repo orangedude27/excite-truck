@@ -971,10 +971,10 @@ void fn_80166E54(void *state) {
   }
 }
 
-void setRandomGateTime(float *out) {
+/* Arm a random future gate time: store the global clock plus a slot-3 random offset (range in the caller's float argument registers); hasTimeElapsed gates on it. */ void setRandomGateTime(float *outTime) {
 #define gClock gameClock
     /* Store the global clock plus a slot-3 random offset; the caller passes the offset range in the incoming float argument registers. */
-    *out = gClock + ((float (*)(int))randFloatInRange)(3);
+    *outTime = gClock + ((float (*)(int))randFloatInRange)(3);
 #undef gClock
 }
 
