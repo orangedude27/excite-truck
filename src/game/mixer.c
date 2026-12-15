@@ -549,7 +549,7 @@ void SoundCreateNullSource(void) {
 /* CodeWarrior deleting-destructor (D0) thunk: when the delete flag is positive,
  * free a non-null object through operator delete (fn_80128668), then return the
  * object pointer. */
-int deleteMixerObjectAndReturn2(int object, int deleteFlag) {
+/* Deleting-destructor (D0) thunk: when deleteFlag is positive, free the non-null object through the ring free helper (fn_80128668), then return it. */ int deleteMixerObjectAndReturn2(int object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
