@@ -10,14 +10,14 @@ extern int lbl_804892A8[];
 #pragma opt_propagation off
 /* Initializes the module state block (lbl_804892A8) and registers its init
  * guard with fn_8000D838. */
-void initModuleStateDefaults(void) {
+/* Module static initializer: register this unit's static-destructor node, then set the module state block (lbl_804892A8) to its defaults {0, 123, 0, 0, 0}. */ void initModuleStateDefaults(void) {
 #define moduleInitState lbl_8055EDB0
 #define moduleState     lbl_804892A8
-    int initialValue;
+    int defaultCount;
     fn_8000D838(&moduleInitState);
     moduleState[0] = 0;
-    initialValue = 123;
-    moduleState[1] = initialValue;
+    defaultCount = 123;
+    moduleState[1] = defaultCount;
     moduleState[2] = 0;
     moduleState[3] = 0;
     moduleState[4] = 0;
