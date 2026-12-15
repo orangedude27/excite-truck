@@ -6,7 +6,7 @@ extern void *lbl_8055F9C8;
 extern void fn_80128668(void *);
 extern void freeNewArrayBlock(int);
 extern void destroySkagBlock(void *);
-extern int fn_802B40B0(int, int);
+extern int getSkagbagTable(int, int);
 extern unsigned short lbl_8055F9CC;
 extern int isSkagbagItem(void *);
 extern int sRadName;
@@ -174,7 +174,7 @@ done:
 #pragma cplusplus reset
 #pragma pop
 /* Returns the cached skag table entry for index arg0 when allowed by the current selection filter. */
-int fn_802B40B0(int index, int selector) {
+int getSkagbagTable(int index, int selector) {
     int entry;
     if (index >= 0 && (unsigned int)index < 0x80) {
         entry = gSkagbagTables[index];
@@ -408,12 +408,13 @@ void fn_802B40F8(void)
 #pragma pop
 int randomIntInRange(int, int, int);
 #pragma push
-#pragma processor gekko
-#pragma scheduling gekko
-int fn_802B475C(void* arg0) {
+#pragma cplusplus on
+extern "C" int randomIntInRange(int, int, int);
+extern "C" int fn_802B475C(void* arg0) {
     int index = randomIntInRange(0, 0, *(int*)((char*)arg0 + 4));
     return ((int*)*(void**)arg0)[index];
 }
+#pragma cplusplus reset
 #pragma pop
 extern void fn_802B4BD8(void);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -688,11 +689,11 @@ check_count:
 }
 
 void fn_802B4E30(void) {
-    /* Clear the skag-table selection filter so every entry is accepted (see fn_802B40B0). */
+    /* Clear the skag-table selection filter so every entry is accepted (see getSkagbagTable). */
     lbl_8055F9C8 = (void*)-1;
 }
 
-/* Set the skag-table selection filter (see fn_802B40B0): -1 accepts every
+/* Set the skag-table selection filter (see getSkagbagTable): -1 accepts every
    entry, otherwise only entries whose selector matches this value. */
 void setSkagTableSelectionFilter(void* selector) {
     lbl_8055F9C8 = selector;
@@ -763,7 +764,7 @@ record_test:
 #pragma inline_depth(0)
 /* Returns the item pointer stored in skagbag table cell (cellX, cellY) when its count is positive, after writing the cell's field to out; 0 otherwise. */ void *getSkagbagCellItem(void *out, int cellX, int cellY, int tableIndex, int selector) {
     int item = 0;
-    int table = fn_802B40B0(tableIndex, selector);
+    int table = getSkagbagTable(tableIndex, selector);
     if (table != 0) {
         int offset = (((cellX & 0x1F) + ((cellY << 5) & 0x3E0)) << 3);
         int *cell = (int *)(table + offset);
