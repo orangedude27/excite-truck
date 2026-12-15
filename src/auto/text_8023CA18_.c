@@ -1,13 +1,13 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 extern char lbl_803415CC[0xC0];
-extern s32 lbl_8055BB68;
+extern s32 sSoundMenuState;
 extern char gSoundOptionsVTable[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_8023CA18(void) {
-#define SOUND_MENU_STATE lbl_8055BB68  /* s32 menu state: 0 = loading, 2 = ready */
+#define SOUND_MENU_STATE sSoundMenuState  /* s32 menu state: 0 = loading, 2 = ready */
 #define UIHideGroup hideActiveWindowGroup
     /* Sound-menu callback: while the menu state is 0 (loading), hide UI group
      * 0x1F; then always hide UI group 1 (the main sound-menu group). */
@@ -343,7 +343,7 @@ extern "C" void fn_80128668(void *);
 void fn_8023D1C0(void) {
     /* Open the sound settings menu: flag it as loading, build the "sound.lyt"
      * layout, then flag it as ready. */
-    #define SOUND_MENU_STATE  lbl_8055BB68  /* s32 menu state: 0 = loading, 2 = ready */
+    #define SOUND_MENU_STATE  sSoundMenuState  /* s32 menu state: 0 = loading, 2 = ready */
     #define SOUND_LAYOUT_NAME lbl_803415CC  /* "sound.lyt" */
     #define CreateSoundMenu   fn_8023CC84   /* builds the sound settings layout/menu */
     SOUND_MENU_STATE = 0;
@@ -481,5 +481,5 @@ void applySoundOptionField(SoundOptions *panel, s32 field) {
     }
 }
 
-extern s32 lbl_8055BB68;
+extern s32 sSoundMenuState;
 
