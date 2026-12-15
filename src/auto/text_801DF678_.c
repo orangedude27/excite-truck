@@ -156,7 +156,7 @@ extern "C" void drawArtPanelThroughObject(void *, int, int, int);
 extern "C" void fn_801DFE50(void *, int, int);
 extern "C" void fn_801DFE44(int, int);
 extern "C" int fn_801DFF08(int);
-extern "C" float fn_8014C8B4(float, float, float, float, float);
+extern "C" float remapRange(float, float, float, float, float);
 extern "C" void copyDrawRectDescriptor(void *, void *);
 extern "C" void copyDrawDesc(void *, void *);
 extern "C" float smoothStepSigned(float);
@@ -247,8 +247,8 @@ extern "C" int fn_801DF93C(int arg0)
     {
       w = *((float *) (((char *) obj1) + 0x10));
       ratio = w / (w + (*((float *) (((char *) obj2) + 0x10))));
-      r1 = fn_8014C8B4(sSlipZero, ratio, sSlipZero, lbl_80562C20, opacity);
-      r2 = fn_8014C8B4(ratio, lbl_80562C20, sSlipZero, lbl_80562C20, opacity);
+      r1 = remapRange(sSlipZero, ratio, sSlipZero, lbl_80562C20, opacity);
+      r2 = remapRange(ratio, lbl_80562C20, sSlipZero, lbl_80562C20, opacity);
       copyDrawRectDescriptor(&m, obj1);
       m.w *= r1;
       m.h *= r1;
@@ -268,11 +268,11 @@ extern "C" int fn_801DF93C(int arg0)
       rem = fn_801DFE94((lbl_80562C2C * getGameTimeSeconds()) * getGlobalTimeScale(), lbl_80562C20);
       if (rem < lbl_80562C30)
       {
-        v = fn_8014C8B4(sSlipZero, lbl_80562C30, sSlipZero, lbl_80562C20, rem);
+        v = remapRange(sSlipZero, lbl_80562C30, sSlipZero, lbl_80562C20, rem);
       }
       else
       {
-        v = fn_8014C8B4(lbl_80562C30, lbl_80562C20, lbl_80562C20, sSlipZero, rem);
+        v = remapRange(lbl_80562C30, lbl_80562C20, lbl_80562C20, sSlipZero, rem);
       }
       c3 = fn_80144C68((unsigned char) ((int) (lbl_80562C28 * v)), 0xFF, 0xFF, 0xFF);
       drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xF0), c3, *((int *) (mgr + 0xEC)));
@@ -301,7 +301,7 @@ extern "C" int fn_801DF93C(int arg0)
   if ((isNearlyZero(f31) == 0) && ((*((unsigned char *) (entry + 0xC))) != 0))
   {
     t = lbl_8055AE40 / getGlobalTimeScale();
-    interp = fn_8014C8B4(t - f30, t - (t * lbl_80562C30), sSlipZero, lbl_80562C20, f31);
+    interp = remapRange(t - f30, t - (t * lbl_80562C30), sSlipZero, lbl_80562C20, f31);
     ease = smoothStepSigned(interp);
     obj5 = (*((Pane **) (mgr + 0xE4)))->find(base + 0xE4);
     obj6 = (*((Pane **) (mgr + 0xE4)))->find(base + 0x148);

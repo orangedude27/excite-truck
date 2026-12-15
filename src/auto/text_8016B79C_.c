@@ -14,7 +14,7 @@ extern "C" void hudSetEntryText(void *, const void *, ...);
 extern "C" void drawEntryText(void *);
 extern "C" void hudDrawWidgetArt(void *, void *, const void *, s32);
 extern "C" void fn_8014C72C(void *, const void *);
-extern "C" f32 fn_8014C8B4(f32, f32, f32, f32, f32);
+extern "C" f32 remapRange(f32, f32, f32, f32, f32);
 extern "C" void fn_8014C920(void *, void *);
 
 extern "C" s32 isWidescreenMode(void);
@@ -2336,7 +2336,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
                     for (; var_r27 < M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4); var_r27++) {
                         fn_8016FD60(&s48, temp_r24);
                         if (temp_f23 < temp_f24) {
-                            temp_f14 = fn_8014C8B4(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), lbl_80561980, lbl_80561984, temp_f23);
+                            temp_f14 = remapRange(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), lbl_80561980, lbl_80561984, temp_f23);
                             s48.x = fn_80144C80(startX, temp_f28 + ((f32) var_r27 * s48.width), smoothStepSigned(temp_f14));
                             s48.y = fn_80144C80(startY, temp_f29, smoothStepSigned(temp_f14));
                             s48.color &= 0xFFFFFF;
@@ -2346,8 +2346,8 @@ s48.color |= ((s32) (temp_f21 * temp_f14) << 0x18);
                             if ((temp_f23 > (temp_f1_2 + (temp_f16 * (f32) var_r27))) && ((temp_f23 - temp_f1_2) < temp_f25)) {
                                 temp_f19 = (temp_f23 - temp_f24) - temp_f18;
                                 if (temp_f19 > (temp_f16 * (f32) var_r27)) {
-                                    temp_f14 = fn_8014C8B4(lbl_80561980, lbl_805619D0, lbl_80561980, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
-                                    temp_f19 = fn_8014C8B4(lbl_80561980, lbl_805619CC, lbl_80561980, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
+                                    temp_f14 = remapRange(lbl_80561980, lbl_805619D0, lbl_80561980, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
+                                    temp_f19 = remapRange(lbl_80561980, lbl_805619CC, lbl_80561980, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
                                     s48.x = fn_80144C80(temp_f28 + ((f32) var_r27 * s48.width), temp_f30, temp_f14);
                                     s48.y = fn_80144C80(temp_f29, temp_f31, temp_f14);
                                     s48.color &= 0xFFFFFF;
@@ -2363,7 +2363,7 @@ s48.color |= ((s32) (temp_f21 * (temp_f20 - temp_f19)) << 0x18);
                     }
                 }
                 if (temp_f23 < temp_f17) {
-                    temp_f1_3 = fn_8014C8B4(lbl_80561980, temp_f17, lbl_80561980, lbl_80561984, temp_f23);
+                    temp_f1_3 = remapRange(lbl_80561980, temp_f17, lbl_80561980, lbl_80561984, temp_f23);
                     s28.width = fn_80144C80(lbl_805619D8, s28.width, temp_f1_3);
                     s28.color &= 0xFFFFFF;
 s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
@@ -2372,7 +2372,7 @@ s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
             hudSetEntryText(&s28, &lbl_8055A264, var_r26);
         } else if ((var_r25 == M2C_FIELD(arg0, s32 *, 0x5C)) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
             fn_8016FD60(&s64, &s8);
-            temp_f19 = fn_8014C8B4(lbl_80561980, lbl_805619DC, lbl_80561980, lbl_80561984, M2C_FIELD(arg0, f32 *, 0x58));
+            temp_f19 = remapRange(lbl_80561980, lbl_805619DC, lbl_80561980, lbl_80561984, M2C_FIELD(arg0, f32 *, 0x58));
             s64.width = fn_80144C80(s8.width, temp_f22 * s8.width, temp_f19);
             s64.height = fn_80144C80(s8.height, temp_f22 * s8.height, temp_f19);
             s64.x = fn_80144C80(s8.x, s8.x - (((temp_f22 * s8.width) - s8.width) * (f32) sp138), temp_f19);
@@ -2395,12 +2395,12 @@ s64.color |= (temp_r7 << 0x18);
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {
                         fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
-                    temp_f1_5 = fn_8014C8B4(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, temp_f23);
+                    temp_f1_5 = remapRange(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, temp_f23);
                     s80.width = fn_80144C80(lbl_805619EC, s80.width, temp_f1_5);
                     s80.color &= 0xFFFFFF;
 s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                 } else if (temp_f23 > (f32) sp150) {
-                    temp_f1 = fn_8014C8B4(lbl_805619F4, (f32)sp150, lbl_80561980, lbl_80561984, temp_f23);
+                    temp_f1 = remapRange(lbl_805619F4, (f32)sp150, lbl_80561980, lbl_80561984, temp_f23);
                     s80.color &= 0xFFFFFF;
                     s80.color |= (s32)(temp_f21 * (temp_f20 - temp_f1)) << 24;
                 }
@@ -2413,12 +2413,12 @@ s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {
                         fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
-                    temp_f1_6 = fn_8014C8B4(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, temp_f14);
+                    temp_f1_6 = remapRange(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, temp_f14);
                     sA0.width = fn_80144C80(lbl_805619EC, sA0.width, temp_f1_6);
                     sA0.color &= 0xFFFFFF;
 sA0.color |= ((s32) (temp_f21 * temp_f1_6) << 0x18);
                 } else if (temp_f14 > (f32) sp150) {
-                    temp_f1_7 = fn_8014C8B4((f32) sp150, (f32) sp158, lbl_80561980, lbl_80561984, temp_f14);
+                    temp_f1_7 = remapRange((f32) sp150, (f32) sp158, lbl_80561980, lbl_80561984, temp_f14);
                     sA0.width = fn_80144C80(sA0.width, lbl_805619EC, temp_f1_7);
                     sA0.color &= 0xFFFFFF;
 sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
@@ -2433,7 +2433,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x5C);
         if (temp_r4_2 > 0) {
             temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r4_2 - 1), f32 *, 8);
-            temp_f1 = fn_8014C8B4(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, fn_8016FD58() - temp_f14);
+            temp_f1 = remapRange(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, fn_8016FD58() - temp_f14);
             temp_r20 = M2C_FIELD(arg0, s32 *, 0x5C);
             temp_f2 = M2C_FIELD(temp_r23, f32 *, 8);
             sC0.y = fn_80144C80(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), smoothStepSigned(temp_f1));
@@ -2468,7 +2468,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
                 } else if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
                     fn_80142B60(M2C_FIELD(arg0, s32 *, 0x94));
                 }
-                temp_f1_8 = fn_8014C8B4(lbl_80561980, lbl_805619B4, lbl_80561980, lbl_80561984, temp_f15_2);
+                temp_f1_8 = remapRange(lbl_80561980, lbl_805619B4, lbl_80561980, lbl_80561984, temp_f15_2);
                 temp_r3 = (s32) (lbl_805619D4 * temp_f1_8);
                 sF8.color &= 0xFFFFFF;
 sF8.color |= (temp_r3 << 0x18);
@@ -2482,10 +2482,10 @@ sF8.color |= (temp_r3 << 0x18);
                 sF8.y = fn_80144C80(temp_f2_5 - (lbl_805619EC * M2C_FIELD(temp_r22_2, f32 *, 0x14) * lbl_80561988), temp_f2_5, temp_f1_8);
             }
             if (temp_f15_2 > lbl_80561A04) {
-                temp_f14 = fn_8014C8B4(lbl_80561A04, lbl_805619FC, lbl_80561980, lbl_80561984, temp_f15_2);
+                temp_f14 = remapRange(lbl_80561A04, lbl_805619FC, lbl_80561980, lbl_80561984, temp_f15_2);
                 sF8.x = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 4), M2C_FIELD(var_r21, f32 *, 4), smoothStepSigned(temp_f14));
                 sF8.y = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 8), M2C_FIELD(var_r21, f32 *, 8), smoothStepSigned(temp_f14));
-                temp_f1 = fn_8014C8B4(lbl_805619F4,lbl_80561A08,lbl_80561980,lbl_80561984,temp_f15_2);
+                temp_f1 = remapRange(lbl_805619F4,lbl_80561A08,lbl_80561980,lbl_80561984,temp_f15_2);
                 sDC.color &= 0xFFFFFF;
                 sDC.color |= (s32)(lbl_805619D4 * (lbl_80561984 - temp_f1)) << 24;
             }

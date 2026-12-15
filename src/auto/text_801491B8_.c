@@ -1396,7 +1396,7 @@ s32 fn_8014C88C(f32 a, f32 b) {
     return (f32)absDifference <= s_floatEpsilon[0];
 }
 
-f32 fn_8014C8B4(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
+f32 remapRange(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
     /* Normalize value from [inMin, inMax] into [0, 1], clamp to that range,
      * then linearly interpolate between outMin and outMax. */
     f32 t = (value - inMin) / (inMax - inMin);
@@ -1609,7 +1609,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         for (f28 = lbl_80561648; f28 <= fn_8014AED8((void *)fn_8014C9CC(it)); f28 += f24) {
                             f27 = fn_8014C8F8(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
                             copyDrawRectDescriptor(&r148, &r120);
-                            fn_80147EE0(&r148, fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
+                            fn_80147EE0(&r148, remapRange(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
                             ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
                             if (fn_8014C88C(f27, sOneScale) != 0) {
@@ -1632,13 +1632,13 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         f25 = getGameTimeSeconds();
         f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : sOneScale;
         f25 = (f25 - fn_8014C838(p8)) * f24;
-        f27 = fn_8014C8B4(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
-        f30 = fn_8014C8B4(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
+        f27 = remapRange(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
+        f30 = remapRange(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
         count = fn_80144C90(fn_8014AED8(p8));
         if (fn_8014AD64(p8) > 0) {
             Rect *t;
             f24 = fn_8014C8F8(f27, lbl_80561648, sOneScale);
-            f28 = fn_8014C8B4(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
+            f28 = remapRange(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
             names = *(LabelNames_8014CA48 *)lbl_802F9458;
             names.c = (count >= 5) ? fn_8014C830((s32)p8) : fn_8014C828((s32)p8);
             if (count < 5) {
@@ -1649,16 +1649,16 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     hudPrintFormatted(ta, (s32)tb, &sTextFormatArg, names.c, f24);
             } else {
                 s32 col;
-                f24 = fn_8014C8B4(lbl_80561648, lbl_80561684, lbl_80561648, sOneScale, f25);
+                f24 = remapRange(lbl_80561648, lbl_80561684, lbl_80561648, sOneScale, f25);
                 col = fn_80144C68(0xFF, 0xC1, 0, 0);
                 fn_80232928(fn_80144C68(0xFF, 0xFF, 0xFF, 0xFF));
                 if (f24 < lbl_8056168C) {
                     Text *tx;
-                    f24 = fn_8014C8B4(lbl_80561648, lbl_8056168C, lbl_80561648, sOneScale, f24);
+                    f24 = remapRange(lbl_80561648, lbl_8056168C, lbl_80561648, sOneScale, f24);
                     tx = (Text *)mgr->text(((Strings *)strings)->s0);
                     if (tx != 0) {
                         fn_8014C920(&tA0, tx);
-                        tA0.scale = fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
+                        tA0.scale = remapRange(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
                         f24 = fn_80144C80(lbl_80561648, sOneScale, f24);
                         tA0.color = fn_80144C68((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
@@ -1666,7 +1666,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     }
                 } else {
                     Text *ta, *tb;
-                    f24 = fn_8014C8B4(lbl_80561694, sOneScale, lbl_80561648, sOneScale, f24);
+                    f24 = remapRange(lbl_80561694, sOneScale, lbl_80561648, sOneScale, f24);
                     ta = (Text *)mgr->text((void *)names.a);
                     tb = (Text *)mgr->text((void *)names.b);
                     if (ta != 0 && tb != 0) {
@@ -1686,7 +1686,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 fn_801460F4(&r170);
                 if (isNearlyZero(f30) != 0) {
                     Rect *found;
-                    f24 = fn_8014C8B4(lbl_80561648, lbl_80561658, lbl_80561648, sOneScale, f25);
+                    f24 = remapRange(lbl_80561648, lbl_80561658, lbl_80561648, sOneScale, f25);
                     found = 0;
                     for (k = 0; k < 6; k++) {
                         if (fn_8014C964(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0(p8)) != 0) {
@@ -1714,7 +1714,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 } else {
                     Rect *found2 = (Rect *)mgr->rect(strings + 0x20c);
                     if (found2 != 0) {
-                        f24 = fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561688, sOneScale, f30);
+                        f24 = remapRange(lbl_80561648, sOneScale, lbl_80561688, sOneScale, f30);
                         copyDrawRectDescriptor(&r1C0, t);
                         copyDrawDesc(&r170, found2);
                         r170.w = f24 * fn_80144C80(r1C0.w, r170.w, f30);
@@ -1737,7 +1737,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         if (count >= 5) {
                             f32 alpha;
                             s32 col2;
-                            f24 = fn_8014C8B4(lbl_80561648, lbl_80561698, lbl_80561648, sOneScale, f27);
+                            f24 = remapRange(lbl_80561648, lbl_80561698, lbl_80561648, sOneScale, f27);
                             copyDrawRectDescriptor(&r210, &r1E8);
                             fn_80147EE0(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)fn_8014C808(c);

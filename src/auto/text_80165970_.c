@@ -747,7 +747,7 @@ void fn_80166898(void) {
 extern char lbl_8032FF6C[];
 extern float sCurrentGameTime;
 extern float fn_801429D0(float, float);
-extern float fn_8014C8B4(float, float, float, float, float);
+extern float remapRange(float, float, float, float, float);
 extern float fn_8014C8F8(float, float);
 extern void *getSceneCallbackSingleton(void);
 extern void fn_801662FC(void);
@@ -834,7 +834,7 @@ extern "C" void fn_80166A24(void)
       {
         firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
         ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
-        amount = fn_8014C8B4(*((float *) (&gTuningParams)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
+        amount = remapRange(*((float *) (&gTuningParams)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
         active = (time > (*((float *) (params + 0x18)))) && (time < (*((float *) (params + 0x1C))));
         temp_r31[5] = active;
         if (active)
