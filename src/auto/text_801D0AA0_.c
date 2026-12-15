@@ -20,18 +20,19 @@ extern u8 lbl_8055E8C8;
 extern void destroyRegisteredGlobal(void);
 extern void deleteEntryObject(void);
 
+#pragma push
+#pragma scheduling 603
 void fn_801D0AA0(void) {
-    u8* base = (u8*)lbl_804386A8;
-    register u32* o;
     fn_8000D838(&lbl_8055E8C8);
-    o = (u32*)(base + 0x0C);
-    o[0] = (u32)(o + 3);
-    o[2] = 0x10;
-    o[1] = 0;
-    __register_global_object(o, destroyRegisteredGlobal, (void*)((u8*)o - 0x0C));
-    o = (u32*)(base + 0x64);
-    o[2] = 0x10;
-    o[0] = (u32)(o + 3);
-    o[1] = 0;
-    __register_global_object(o, deleteEntryObject, base + 0x58);
+
+    sObj1.data = sObj1.storage;
+    sObj1.capacity = 16;
+    sObj1.count = 0;
+    __register_global_object(&sObj1, destroyRegisteredGlobal, lbl_804386A8);
+
+    sObj2.data = sObj2.storage;
+    sObj2.capacity = 16;
+    sObj2.count = 0;
+    __register_global_object(&sObj2, deleteEntryObject, sDtorLink2);
 }
+#pragma pop
