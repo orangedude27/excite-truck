@@ -2288,30 +2288,22 @@ extern f32 lbl_80562354;
 extern f32 lbl_80562358;
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" s32 intersectRaySphere(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void * __restrict arg4, void *arg5, f32 farg0) {
-    f32 * __restrict vec0 = (f32 *)arg0;
-    f32 * __restrict vec2 = (f32 *)arg4;
-    register f32 x = vec0[0];
-    register f32 y = vec2[0];
-    register f32 a = vec0[1];
-    register f32 c = vec0[2];
-    register f32 b = vec2[1];
-    register f32 dy = a - b;
-    register f32 dx = x - y;
-    register f32 d = vec2[2];
-    register f32 dz = c - d;
+extern "C" s32 intersectRaySphere(const f32 *arg0, const f32 *arg1, f32 *arg2, f32 *arg3, const f32 *arg4, void *arg5, f32 farg0) {
+    f32 dx = arg0[0] - arg4[0];
+    f32 dy = arg0[1] - arg4[1];
+    f32 dz = arg0[2] - arg4[2];
     f32 delta[3];
-    register f32 val;
-    register f32 dot2;
-    register f32 radiusSq;
-    register f32 valueSq;
-    register f32 t;
-    register f32 mag;
-    register f32 scale;
-    register f32 norm;
-    delta[2] = dz;
+    f32 val;
+    f32 dot2;
+    f32 radiusSq;
+    f32 valueSq;
+    f32 t;
+    f32 mag;
+    f32 scale;
+    f32 norm;
     delta[0] = dx;
     delta[1] = dy;
+    delta[2] = dz;
     val = fltTwo * PSVECDotProduct((const Vec *)delta, (const Vec *)arg1);
     dot2 = PSVECDotProduct((const Vec *)delta, (const Vec *)delta);
     radiusSq = farg0 * farg0;
@@ -2319,24 +2311,23 @@ extern "C" s32 intersectRaySphere(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *
     t = valueSq - lbl_80562350 * (dot2 - radiusSq);
     if (t > lbl_80562354) {
         mag = (f32)mslSqrt(t);
-        scale = lbl_805622E8 * (-val - mag);
-        if (scale >= s_floatZero && scale < *(f32 *)arg2) {
-            register f32 x0 = ((f32 *)arg1)[0];
-            *(f32 *)arg2 = scale;
-            ((f32 *)arg3)[0] = delta[0] + x0 * scale;
-            ((f32 *)arg3)[1] = delta[1] + ((f32 *)arg1)[1] * scale;
-            ((f32 *)arg3)[2] = delta[2] + ((f32 *)arg1)[2] * scale;
+        f32 scale2 = lbl_805622E8 * (-val - mag);
+        if (scale2 >= s_floatZero && scale2 < *arg2) {
+            *arg2 = scale2;
+            f32 sx = arg1[0] * scale2;
+            f32 sy = arg1[1] * scale2;
+            f32 sz = arg1[2] * scale2;
+            arg3[0] = delta[0] + sx;
+            arg3[1] = delta[1] + sy;
+            arg3[2] = delta[2] + sz;
             mag = PSVECMag((const Vec *)arg3);
             norm = s_floatOne / (lbl_80562358 > mag ? lbl_80562358 : mag);
-            register f32 o0 = ((f32 *)arg3)[0];
-            register f32 o1 = ((f32 *)arg3)[1];
-            register f32 o2 = ((f32 *)arg3)[2];
-            o0 *= norm;
-            o1 *= norm;
-            o2 = (norm) * o2;
-            ((f32 *)arg3)[1] = o1;
-            ((f32 *)arg3)[0] = o0;
-            ((f32 *)arg3)[2] = o2;
+            f32 o0 = arg3[0] * norm;
+            f32 o1 = arg3[1] * norm;
+            f32 o2 = arg3[2] * norm;
+            arg3[0] = o0;
+            arg3[1] = o1;
+            arg3[2] = o2;
             return 1;
         }
     }
@@ -2846,7 +2837,7 @@ extern "C" void* initSphereShape(void* shape, void* owner, s32 byteSwap) {
 }
 /* Add the translation vector held in source (+0x30) into the destination Vec,
  * component by component. */
-extern "C" void fn_8019EECC(void* source, Vec* vec) {
+extern "C" void addOffsetVector(void* source, Vec* vec) {
     vec->x += *(f32*)((u8*)source + 0x30);
     vec->y += *(f32*)((u8*)source + 0x34);
     vec->z += *(f32*)((u8*)source + 0x38);
@@ -3075,7 +3066,7 @@ extern "C" void fn_8019F414(void *arg0) {
 #pragma opt_common_subs off
     extern f32 lbl_8056237C;
     extern void transformInputToWorld(void*);
-    extern void fn_8019EECC(void*, void*);
+    extern void addOffsetVector(void*, void*);
     u32 sp[3];
     register void *temp_r4;
     void *temp_r6;
@@ -3098,7 +3089,7 @@ extern "C" void fn_8019F414(void *arg0) {
     *(f32*)((u8*)arg0 + 0x28) = x;
     *(f32*)((u8*)arg0 + 0x30) = z;
     *(f32*)((u8*)arg0 + 0x2C) = y;
-    if (temp_r4) fn_8019EECC(temp_r4, (u8*)arg0 + 0x28);
+    if (temp_r4) addOffsetVector(temp_r4, (u8*)arg0 + 0x28);
     transformInputToWorld(arg0);
 }
 #pragma push
@@ -3163,7 +3154,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
   }
   if (arg3)
   {
-    fn_8019EECC((void *) arg3, (Vec *) (((u8 *) arg0) + 0x28));
+    addOffsetVector((void *) arg3, (Vec *) (((u8 *) arg0) + 0x28));
   }
   *((void **) arg0) = &lbl_80333A58;
   *((f32 *) (((u8 *) arg0) + 0x54)) = c;
@@ -3565,7 +3556,7 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
         object->field44 = zero; object->field48 = zero;
         object->field4C = 0; object->field50 = zero;
         object->field28 = x; object->field2C = y; object->field30 = z;
-        if (type != 0) fn_8019EECC((void *)type, (Vec *)((u8 *)object + 0x28));
+        if (type != 0) addOffsetVector((void *)type, (Vec *)((u8 *)object + 0x28));
     }
     addCollisionGroupChild(arg0, object);
 }
@@ -6333,7 +6324,7 @@ extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" s32 fn_8019EA7C(void*, void*);
 extern f32 lbl_8056237C;
 extern f32 lbl_80562300;
-extern void fn_8019EECC(void*, void*);
+extern void addOffsetVector(void*, void*);
 extern void transformInputToWorld(void*);
 extern void drawSphereAt(void*, s32, f32);
 void notifySolid(s32 solid) {

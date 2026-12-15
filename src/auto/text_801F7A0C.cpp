@@ -3181,10 +3181,10 @@ extern "C" void fn_801FBF48(void *arg0) {
 
 extern u8 lbl_8033B54C[], sSphrShapeVtable[];
 extern f32 lbl_80563014;
-extern "C" void fn_8019EECC(void);
+extern "C" void addOffsetVector(void);
 #pragma push
 #pragma processor 750
-extern "C" void fn_8019EECC(void);
+extern "C" void addOffsetVector(void);
 #pragma optimization_level 2
 extern "C" void fn_801FC048(void *__restrict arg0) {
     volatile f32 sp10;
@@ -3224,7 +3224,7 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
         sp10 = zero;
         *(volatile f32 *)((u8 *)obj + 0x30) = zero;
     } else {
-        fn_8019EECC();
+        addOffsetVector();
     }
 }
 #pragma optimization_level reset

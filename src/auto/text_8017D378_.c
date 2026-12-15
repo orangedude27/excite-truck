@@ -18,7 +18,7 @@ extern char sBallBodyVtable[];
 extern void *operatorNew(int, void *);
 extern void initPhobBody(void);
 extern void updateNodeTransform(void *);
-extern void fn_8019EECC(void *, void *);
+extern void addOffsetVector(void *, void *);
 extern void appendMeasuredChild(void *, void *);
 extern void fn_801D0C58(void *, int, int);
 extern int createSound3D(void *, int, void *, void *);
@@ -268,7 +268,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
         *(float *)(obj + 0x28) = vx;
         *(float *)(obj + 0x2C) = vy;
         *(float *)(obj + 0x30) = vz;
-        if (body != 0) fn_8019EECC(body, obj + 0x28);
+        if (body != 0) addOffsetVector(body, obj + 0x28);
     }
     ((VObj_8017D6E0 *)obj)->f40(0x3E9);
     appendMeasuredChild(body, obj);

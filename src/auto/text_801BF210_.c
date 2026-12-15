@@ -11,7 +11,7 @@ extern float PSVECDotProduct(void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern float lbl_805628B8, lbl_805628BC, lbl_805628CC;
-extern void fn_8019EECC(void *, void *);
+extern void addOffsetVector(void *, void *);
 extern void updateNodeTransform(int, int, int, int, int, int);
 extern void fn_8017A57C(float, float);
 
@@ -617,9 +617,9 @@ void translateTransformByPoint(float *transform, const float *point) {
     transform[10] += rotated[1];
     transform[11] += rotated[2];
 }
-extern void fn_8019EECC(void *, void *);
+extern void addOffsetVector(void *, void *);
 /* Copy a 3D position into the object's +0x28 field, then add the source object's
-   offset vector (source+0x30) to it via fn_8019EECC when a source pointer exists at +4. */
+   offset vector (source+0x30) to it via addOffsetVector when a source pointer exists at +4. */
 void fn_801C00B8(void *sphere, float *position) {
     struct Sphere { char pad[0x28]; float posX, posY, posZ; };
     struct Sphere *obj = (struct Sphere *)sphere;
@@ -632,7 +632,7 @@ void fn_801C00B8(void *sphere, float *position) {
     obj->posY = y;
     obj->posZ = z;
     if (offsetSource == 0) return;
-    fn_8019EECC(offsetSource, &obj->posX);
+    addOffsetVector(offsetSource, &obj->posX);
 }
 
 /* Returns the 4-byte type tag (four-character code) at offset +0x18 of `obj`, which callers compare against tags such as 'SPHR'. */

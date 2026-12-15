@@ -29,7 +29,7 @@ extern s32 writeTransformKeyRecord(u8 *);
 extern f32 lbl_8056257C, lbl_80562580, lbl_80562584;
 extern char lbl_803359F0[], sSphrShapeVtable[];
 extern void *operatorNew(s32, char *);
-extern void fn_8019EECC(void *, void *);
+extern void addOffsetVector(void *, void *);
 extern void appendMeasuredChild(void *, void *);
 extern void *sEffectObjects[];
 
@@ -177,7 +177,7 @@ void fn_801AFDCC(void *arg0, void *arg1)
     allocated->field30 = v2;
     if (arg0 != NULL)
     {
-      fn_8019EECC(arg0, &allocated->field28);
+      addOffsetVector(arg0, &allocated->field28);
       appendMeasuredChild(arg0, allocated);
       temp_f0 = *((volatile f32 *) (&lbl_80562578));
       *((u8 *) (((u8 *) arg0) + 0x1E8)) = 1;

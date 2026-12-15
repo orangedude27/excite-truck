@@ -306,7 +306,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 void fn_801A9AB0(void *self, void *cfg) {
     extern void initPhobBody(void *, void *);
     extern void updateNodeTransform(void *);
-    extern void fn_8019EECC(void *, void *);
+    extern void addOffsetVector(void *, void *);
     extern double mslSqrt(float);
     extern double lbl_805624B8;
     extern double cos(double), sin(double);
@@ -412,7 +412,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             *(float *)(o + 0x28) = stack.v1b8[0];
             *(float *)(o + 0x2C) = stack.v1b8[1];
             *(float *)(o + 0x30) = stack.v1b8[2];
-            if (self != 0) fn_8019EECC(self, o + 0x28);
+            if (self != 0) addOffsetVector(self, o + 0x28);
         }
         break;
     case 1:
@@ -476,7 +476,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                 *(unsigned char *)(o + 0x4C) = 0;
                 *(float *)(o + 0x50) = 0.0f;
                 *(void **)(o + 0x0) = sSphrShapeVtable;
-                if (self != 0) fn_8019EECC(self, o + 0x28);
+                if (self != 0) addOffsetVector(self, o + 0x28);
             }
         }
         break;
@@ -650,7 +650,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             *(float *)(o + 0x48) = 0.0f;
             *(unsigned char *)(o + 0x4C) = 0;
             *(float *)(o + 0x50) = 0.0f;
-            if (self != 0) fn_8019EECC(self, o + 0x28);
+            if (self != 0) addOffsetVector(self, o + 0x28);
         }
         mode = 0;
         break;
@@ -684,7 +684,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             *(float *)(o + 0x48) = 0.0f;
             *(unsigned char *)(o + 0x4C) = 0;
             *(float *)(o + 0x50) = 0.0f;
-            if (self != 0) fn_8019EECC(self, o + 0x28);
+            if (self != 0) addOffsetVector(self, o + 0x28);
             *(void **)(o + 0x0) = lbl_80333AF8;
             *(float *)(o + 0x54) = x;
             *(float *)(o + 0x58) = halfY;
@@ -936,7 +936,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                         *(float *)(o + 0x48) = 0.0f;
                         *(unsigned char *)(o + 0x4C) = 0;
                         *(float *)(o + 0x50) = 0.0f;
-                        if (self != 0) fn_8019EECC(self, o + 0x28);
+                        if (self != 0) addOffsetVector(self, o + 0x28);
                         *(void **)(o + 0x0) = lbl_80333AF8;
                         *(float *)(o + 0x54) = x;
                         *(float *)(o + 0x58) = y;
@@ -967,7 +967,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                         *(float *)(o + 0x48) = 0.0f;
                         *(unsigned char *)(o + 0x4C) = 0;
                         *(float *)(o + 0x50) = 0.0f;
-                        if (self != 0) fn_8019EECC(self, o + 0x28);
+                        if (self != 0) addOffsetVector(self, o + 0x28);
                     }
                 }
             }

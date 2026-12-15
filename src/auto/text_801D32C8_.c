@@ -326,7 +326,7 @@ int phobTypeFromName(const char *typeName) {
 }
 #pragma scheduling on
 extern void initPhobBody(void);
-extern void fn_8019EECC(void *, void *);
+extern void addOffsetVector(void *, void *);
 extern void appendMeasuredChild(void *, void *);
 extern char sBaseShapeVtable[];
 extern int sSphrShapeVtable[];
@@ -395,7 +395,7 @@ struct Obj3910 {
         *(float *)(sphere + 0x2C) = zero;
         *(float *)(sphere + 0x30) = zero;
         if (phob != 0)
-            fn_8019EECC(phob, sphere + 0x28);
+            addOffsetVector(phob, sphere + 0x28);
     }
     appendMeasuredChild(phob, *(void **)((char *)phob + 0x244));
     *(char *)((char *)phob + 0x1E8) = 1;
@@ -448,7 +448,7 @@ struct Obj3910 {
         sp8 = zero;
         *(volatile float *)(sphere + 0x30) = zero;
         if (object != 0)
-            fn_8019EECC(object, sphere + 0x28);
+            addOffsetVector(object, sphere + 0x28);
     }
     {
         register float defaultZ;
@@ -806,7 +806,7 @@ extern char lbl_8033837C[];
 extern int sTubeShapeVtable[];
 #pragma cplusplus on
 extern "C" double mslSqrt(float);
-extern "C" void fn_8019EECC(void *, void *);
+extern "C" void addOffsetVector(void *, void *);
 extern "C" void fn_8019F564(void *, void *, float *, void *, float, float, float, float, float, float);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" float lbl_80562AAC, lbl_80562AB8, lbl_80562AC4;
@@ -814,134 +814,140 @@ extern "C" char lbl_8033837C[];
 extern "C" int sTubeShapeVtable[];
 #pragma push
 #pragma processor 750
-extern "C" void fn_801D4294(void *arg0, void *arg1) {
-    unsigned char *self = (unsigned char *)arg0;
-    const unsigned char *src = (const unsigned char *)arg1;
-    float size;
-    register float zero = lbl_80562AB8;
-    unsigned int mode = *(int *)(src + 0x28);
-    volatile float sp10;
-    volatile float spc;
-    volatile float sp8;
-    void *resource;
-    register float posy;
-    void *vtable;
+extern "C" void fn_801D4294(void * __restrict arg0, void * __restrict arg1) {
+    struct LocalVec3 {
+        float x, y, z;
+    };
+    struct PhobObj {
+        unsigned char pad00[0x24];
+        int unk24;
+        int unk28;
+        unsigned char pad2C[0x10];
+        float mtx[12];
+        unsigned char pad6C[0x17D];
+        unsigned char ground_test;
+        unsigned char pad1EA[0x52];
+        unsigned int shapeTag;
+        float boundRadius;
+        void *shape;
+    };
+    struct BaseShape {
+        void *vtable;
+        void *owner;
+        int unk08;
+        void *mtxPtr;
+        float spring;
+        float friction;
+        unsigned int tag;
+        int unk1C;
+        int unk20;
+        void initBase(void *mtx, void *own, float spr, float fric, unsigned int t) {
+            mtxPtr = mtx;
+            owner = own;
+            unk08 = 0;
+            tag = t;
+            spring = spr;
+            friction = fric;
+            unk20 = 100;
+            unk1C = 0;
+        }
+    };
+    struct SphrShape : BaseShape {
+        float radius;
+        LocalVec3 center;
+        float unk34;
+        float unk38;
+        float unk3C;
+        float unk40;
+        float unk44;
+        float unk48;
+        unsigned char unk4C;
+        unsigned char pad4D[3];
+        float unk50;
+    };
+    struct TubeShape : BaseShape {
+        float radius;
+        float halfLen;
+        void init(void *mtx, void *own, float spr, float fric, float rad, float hlen) {
+            initBase(mtx, own, spr, fric, 0x54554245);
+            radius = rad;
+            halfLen = hlen;
+            vtable = sTubeShapeVtable;
+        }
+    };
 
-    sp8 = zero;
-    spc = zero;
-    sp10 = zero;
+    const PhobConfig * __restrict src = (const PhobConfig *)arg1;
+    PhobObj * __restrict self = (PhobObj *)arg0;
+    LocalVec3 zeroVec;
+    zeroVec.x = 0.0f;
+    zeroVec.y = 0.0f;
+    zeroVec.z = 0.0f;
+
+    int mode = src->mode;
     switch (mode) {
     case 0: {
-        size = *(float *)(src + 0x2C);
-        unsigned char *p;
-        register float posx;
-        register unsigned z = 0;
-        *(unsigned int *)(self + 0x23C) = 0x53504852;
-        *(float *)(self + 0x240) = size;
-        resource = *(void **)(self + 0x244);
-        if (!resource) break;
-        p = (unsigned char *)resource;
-        *(void **)(p + 0x0C) = self + 0x3C;
-        posx = *(float *)(src + 0x14);
-        *(void **)(p + 0x04) = self;
-        *(unsigned int *)(p + 0x08) = z;
-        posy = *(float *)(src + 0x18);
-        *(unsigned int *)(p + 0x18) = 0x53504852;
-        *(float *)(p + 0x10) = posx;
-        *(float *)(p + 0x14) = posy;
-        *(unsigned int *)(p + 0x20) = 0x64;
-        *(unsigned int *)(p + 0x1C) = z;
-        *(void **)p = (void *)&sSphrShapeVtable;
-        *(volatile float *)(p + 0x28) = sp8;
-        *(volatile float *)(p + 0x2C) = spc;
-        *(volatile float *)(p + 0x30) = sp10;
-        *(float *)(p + 0x24) = size;
-        *(float *)(p + 0x34) = zero;
-        *(float *)(p + 0x38) = zero;
-        *(float *)(p + 0x3C) = zero;
-        *(float *)(p + 0x40) = zero;
-        *(float *)(p + 0x44) = zero;
-        *(float *)(p + 0x48) = zero;
-        *(unsigned char *)(p + 0x4C) = z;
-        *(float *)(p + 0x50) = zero;
-        *(volatile float *)(p + 0x28) = sp8;
-        *(volatile float *)(p + 0x2C) = spc;
-        *(volatile float *)(p + 0x30) = sp10;
-        if (arg0) fn_8019EECC(arg0, p + 0x28);
+        float radius = src->primarySize;
+        self->shapeTag = 0x53504852;
+        self->boundRadius = radius;
+        SphrShape *p = (SphrShape *)self->shape;
+        if (p != 0) {
+            p->mtxPtr = self->mtx;
+            p->owner = self;
+            p->unk08 = 0;
+            p->tag = 0x53504852;
+            p->spring = src->spring;
+            p->friction = src->friction;
+            p->unk20 = 100;
+            p->unk1C = 0;
+            p->vtable = (void *)&sSphrShapeVtable;
+            p->center = zeroVec;
+            p->radius = radius;
+            p->unk34 = 0.0f;
+            p->unk38 = 0.0f;
+            p->unk3C = 0.0f;
+            p->unk40 = 0.0f;
+            p->unk44 = 0.0f;
+            p->unk48 = 0.0f;
+            p->unk4C = 0;
+            p->unk50 = 0.0f;
+            p->center = zeroVec;
+            if (arg0 != 0) {
+                addOffsetVector(arg0, &p->center);
+            }
+        }
         break;
     }
     case 1: {
-        float x = lbl_80562AC4 * *(float *)(src + 0x30);
-        float y = *(float *)(src + 0x2C);
-        float xx = x * x;
-        float yy = y * y;
-        *(unsigned int *)(self + 0x23C) = 0x54554245;
-        *(float *)(self + 0x240) = (float)mslSqrt(yy + xx);
-        resource = *(void **)(self + 0x244);
-        if (resource) {
-            unsigned char *p = (unsigned char *)resource;
-            unsigned char *subObj;
-            float posx, posy, f, h;
-            subObj = self + 0x3C;
-            *(void **)(p + 0x0C) = subObj;
-            posy = *(float *)(src + 0x18);
-            posx = *(float *)(src + 0x14);
-            *(void **)(p + 0x04) = self;
-            *(unsigned int *)(p + 0x08) = 0;
-            *(unsigned int *)(p + 0x18) = 0x54554245;
-            f = lbl_80562AC4 * *(float *)(src + 0x30);
-            *(float *)(p + 0x10) = posx;
-            h = *(float *)(src + 0x2C);
-            *(float *)(p + 0x14) = posy;
-            *(unsigned int *)(p + 0x20) = 0x64;
-            *(unsigned int *)(p + 0x1C) = 0;
-            *(float *)(p + 0x28) = f - h;
-            *(float *)(p + 0x24) = h;
-            *(void **)p = sTubeShapeVtable;
+        float halfLen = 0.5f * src->secondarySize;
+        float rad = src->primarySize;
+        self->shapeTag = 0x54554245;
+        self->boundRadius = (float)mslSqrt(rad * rad + halfLen * halfLen);
+        TubeShape *p = (TubeShape *)self->shape;
+        if (p != 0) {
+            p->init(self->mtx, self, src->spring, src->friction, src->primarySize, 0.5f * src->secondarySize - src->primarySize);
         }
         break;
     }
     case 2: {
-        float x = *(float *)(src + 0x30);
-        register float y = *(float *)(src + 0x2C);
-        float yy = y * y;
-        register float xx = x * x;
-        *(unsigned int *)(self + 0x23C) = 0x54554245;
-        *(float *)(self + 0x240) = (float)mslSqrt(yy + xx);
-        resource = *(void **)(self + 0x244);
-        if (resource) {
-            register unsigned char *p = (unsigned char *)resource;
-            unsigned char *subObj;
-            float posx, posy, h, f;
-            subObj = self + 0x3C;
-            *(void **)(p + 0x0C) = subObj;
-            vtable = sTubeShapeVtable;
-            posx = *(float *)(src + 0x14);
-            *(unsigned int *)(p + 0x08) = 0;
-            posy = *(float *)(src + 0x18);
-            *(void **)(p + 0x04) = self;
-            *(unsigned int *)(p + 0x18) = 0x54554245;
-            h = *(float *)(src + 0x2C);
-            *(unsigned int *)(p + 0x20) = 0x64;
-            *(float *)(p + 0x10) = posx;
-            *(float *)(p + 0x14) = posy;
-            f = *(float *)(src + 0x30);
-            *(unsigned int *)(p + 0x1C) = 0;
-            *(float *)(p + 0x24) = h;
-            *(float *)(p + 0x28) = f;
-            *(void **)p = vtable;
+        float len2 = src->secondarySize * src->secondarySize;
+        float rad2 = src->primarySize * src->primarySize;
+        self->shapeTag = 0x54554245;
+        self->boundRadius = (float)mslSqrt(rad2 + len2);
+        TubeShape *p = (TubeShape *)self->shape;
+        if (p != 0) {
+            p->init(self->mtx, self, src->spring, src->friction, src->primarySize, src->secondarySize);
         }
         break;
     }
     case 3: {
-        float radius = lbl_80562AC4 * *(float *)(src + 0x2C);
-        *(float *)(self + 0x240) = radius;
-        *(unsigned int *)(self + 0x23C) = 0x53504852;
-        resource = *(void **)(self + 0x244);
-        if (resource) {
-            fn_8019F564(resource, self + 0x3C, (float *)&sp8, self,
-                        *(float *)(src + 0x14), *(float *)(src + 0x18),
-                        lbl_80562AAC, radius, radius, radius);
+        float radius = 0.5f * src->primarySize;
+        self->shapeTag = 0x53504852;
+        self->boundRadius = radius;
+        void *p = self->shape;
+        if (p != 0) {
+            fn_8019F564(p, self->mtx, &zeroVec.x, self,
+                        src->spring, src->friction,
+                        1.0f, radius, radius, radius);
         }
         break;
     }
@@ -950,20 +956,19 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
         break;
     }
 
-    resource = *(void **)(self + 0x244);
     {
         struct Resource {
-            virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
             virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
+            virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
             virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11();
             virtual void m12(); virtual void m13();
             virtual void update(int);
             virtual void m14(); virtual void m15();
         };
-        ((Resource *)resource)->update(*(int *)(src + 0x1C));
+        ((Resource *)self->shape)->update(src->surf_type);
     }
-    self[0x1E9] = src[0x20];
-    *(int *)(self + 0x24) = *(int *)(self + 0x28);
+    self->ground_test = src->ground_test;
+    self->unk24 = self->unk28;
 }
 #pragma pop
 #pragma cplusplus reset
