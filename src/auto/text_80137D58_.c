@@ -501,7 +501,7 @@ void *findLowestIndexNode(void *arg0) {
 }
 
 void freeNewArrayBlock(void *);
-void fn_8013530C(void *, int);
+void destroySubobject(void *, int);
 void initLineSampler(void *, int, int);
 void fn_80135F64(void *, void *, void *, int, int);
 void fn_80136068(void *, void *, int);
@@ -546,7 +546,7 @@ void recomputeLineNodeLayout(void *lineObject, int resource) {
     } while (node != head);
     if (*(void **)(work + 0x50) != 0) freeNewArrayBlock(*(void **)(work + 0x50));
     *(void **)(work + 0x50) = 0;
-    fn_8013530C(work, 0);
+    destroySubobject(work, 0);
 }
 #pragma dont_inline reset
 #pragma scheduling on

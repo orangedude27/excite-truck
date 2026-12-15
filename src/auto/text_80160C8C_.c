@@ -3123,7 +3123,7 @@ struct Mgr_648 {
 };
 #pragma cplusplus off
 extern void *constructPathFollower(void *);
-extern void *fn_8013530C(void *, s32);
+extern void *destroySubobject(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 setPathFollowerResource(void *, s32);
 extern void *getSceneCallbackSingleton(void);
@@ -3135,7 +3135,7 @@ extern char STR_SPEED;
 extern float lbl_80561840;
 extern float lbl_8056186C;
 extern void *constructPathFollower(void *);
-extern void *fn_8013530C(void *, s32);
+extern void *destroySubobject(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern s32 setPathFollowerResource(void *, s32);
 extern void *getSceneCallbackSingleton(void);
@@ -3232,7 +3232,7 @@ extern "C" s32 setupCameraAtPlace(void *manager, void *camera, s32 placeIndex)
         inv = lbl_80561840 / len;
         dir.x = dir.x * inv;
         dir.y = dir.y * inv;
-        fn_8013530C(pathFollower, -1);
+        destroySubobject(pathFollower, -1);
       }
       setupGroundCameraFrame(camera, &pos, &dir);
       speed = ((Obj2_648 *) place)->o8((char *) (&STR_SPEED), lbl_80561848);

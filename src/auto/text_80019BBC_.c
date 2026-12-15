@@ -671,8 +671,8 @@ struct EntryData {
 int fn_8001B308(const void *arg0, int arg1, int arg2) {
     int index;
     int group;
-    int status;
     unsigned char *base;
+    int status;
 
     status = 0;
     base = (unsigned char *)&lbl_803583C8;
@@ -767,7 +767,7 @@ void fn_8001B450(int index) {
 
 extern void constructPathFollower(void *);
 extern int setPathFollowerResource(void *, int);
-extern void fn_8013530C(void *, int);
+extern void destroySubobject(void *, int);
 extern void beginDrawListPass(int);
 extern void fn_802C8E00(int, int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
@@ -788,7 +788,7 @@ void drawTrackMarkerPath(int arg0, float farg0) {
     void *head;
     constructPathFollower(sp20);
     if (setPathFollowerResource(sp20, arg0) == 0) {
-        fn_8013530C(sp20, -1);
+        destroySubobject(sp20, -1);
         return;
     }
     shape = *(void **)(sp20 + 0x2c);
@@ -843,7 +843,7 @@ void drawTrackMarkerPath(int arg0, float farg0) {
         }
     }
     DrawList_endMeshPass();
-    fn_8013530C(sp20, -1);
+    destroySubobject(sp20, -1);
 }
 #pragma pop
 #pragma push

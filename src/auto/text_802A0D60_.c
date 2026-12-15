@@ -206,7 +206,7 @@ extern void constructPathFollower(void *);
 extern s32 setPathFollowerResource(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern void *fn_802A1040(void *, void *, void *);
-extern void fn_8013530C(void *, s32);
+extern void destroySubobject(void *, s32);
 extern float lbl_805646F0;
 extern float lbl_805646F4;
 extern float lbl_80564700;
@@ -282,7 +282,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
             break;
         step += increment;
     }
-    fn_8013530C(tracker, -1);
+    destroySubobject(tracker, -1);
 }
 #undef kSegStep
 #undef kSegEnd

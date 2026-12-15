@@ -4194,7 +4194,7 @@ extern "C" void constructPathFollower(void *);
 extern "C" void setPathFollowerResource(void *, s32);
 extern "C" s32 getSceneCallbackSingleton(void);
 extern "C" void fn_801B8048(void *, void *, void *, f32, f32);
-extern "C" void fn_8013530C(void *, s32, f32, f32, f32);
+extern "C" void destroySubobject(void *, s32, f32, f32, f32);
 extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805615A0;
 extern "C" f32 lbl_805615A4;
@@ -4224,7 +4224,7 @@ extern "C" f32 lbl_805615A8;
     outputPos[1] = scaledY;
     *(s32 *)(obj + 0x44) = 1;
     outputPos[2] = scaledZ;
-    fn_8013530C(transformCtx, -1, scaledY, scaledX, scale);
+    destroySubobject(transformCtx, -1, scaledY, scaledX, scale);
     return 1;
 }
 #pragma scheduling on

@@ -1035,7 +1035,7 @@ extern "C" void *acquireRoadRecord(int);
 extern "C" void *getNextRoadObjectExt(void *, void *);
 extern "C" void *acquireRenderEntry(int, void *);
 extern "C" void fn_80136414(void *, void *, int);
-extern "C" void fn_8013530C(void *, int);
+extern "C" void destroySubobject(void *, int);
 extern "C" double mslSqrt(void *, void *, short, float, float, float);
 extern "C" double fn_8002EFB4(void *, float, double, float);
 extern "C" void Abend_Log(void *, ...);
@@ -1052,7 +1052,7 @@ extern void *acquireRoadRecord(int);
 extern void *getNextRoadObjectExt(void *, void *);
 extern void *acquireRenderEntry(int, void *);
 extern void fn_80136414(void *, void *, int);
-extern void fn_8013530C(void *, int);
+extern void destroySubobject(void *, int);
 extern double mslSqrt(void *, void *, short, float, float, float);
 extern double fn_8002EFB4(void *, float, double, float);
 extern void *lbl_8055FA78;
@@ -1108,7 +1108,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     struct Follower {
         int f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30;
         Follower() { constructPathFollower(this); }
-        ~Follower() { fn_8013530C(this, -1); }
+        ~Follower() { destroySubobject(this, -1); }
     };
     struct ScopedTimer {
         const char *name;
@@ -1318,6 +1318,8 @@ void fn_802BA560(void *entry) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #pragma dont_inline on
+#pragma push
+#pragma scheduling 603
 extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     class Object { public:
         virtual void v0(); virtual void v1(); virtual void v2();
@@ -1348,15 +1350,14 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     float j[3], h[3];
     union { unsigned long long bits; float v[2]; } value;
     float g[2], f[2], e[2], d[2], c[2], b[2], a[2];
-    char *result;
     int *entry;
-    register unsigned int count;
-    int **items;
     int index;
-    int state;
+    int *cand;
     char *name;
-    result = *(char **)gTreeShadowListPool + (*(int *)((char *)gTreeShadowListPool+4))*0x44;
-    ++*(int *)((char *)gTreeShadowListPool+4);
+    char *result;
+    int state;
+    TreeShadowListPool *pool = (TreeShadowListPool *)gTreeShadowListPool;
+    result = (char *)pool->items + pool->usedCount++ * 0x44;
     fn_801602B0(a); fn_801602B0(b); fn_801602B0(c); fn_801602B0(d);
     value.bits = ((Object *)arg0)->value(&lbl_8055CF04);
     fn_80160BA0(d,&value,scale);
@@ -1382,32 +1383,35 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     fn_802BA848(result,c,b,a);
     *(int *)(result+8)=1;
     name=((Object *)arg0)->name(&lbl_8055CEF8);
-    for(index=0; index < *(int *)((char *)&sRenderEntryList+4); index++) {
-        entry=(*(int ***)&sRenderEntryList)[index];
-        if (stricmp((char *)entry[0],name)==0) break;
+    for (index = 0; index < *(volatile int *)((char *)&sRenderEntryList + 4); index++) {
+        int *cand = (*(int ***)&sRenderEntryList)[index];
+        if (stricmp((char *)cand[0], name) == 0) {
+            entry = cand;
+            goto found;
+        }
     }
-    if (index < *(int *)((char *)&sRenderEntryList+4)) goto found;
-    count=*(int *)((char *)&sRenderEntryList+4);
-    items=*(int ***)&sRenderEntryList;
-    *(int *)((char *)&sRenderEntryList+4)=count+1;
-    entry=(int *)operatorNew(0x10,&sXlteTypeTag);
-    if(entry) {
-        entry[0]=(int)name;
-        if ((signed char)*name) state=callWithCallback((void *)loadTextureFromPath,name);
-        else state=-2;
-        entry[1]=state;
-        if(state==-2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg,name);
-        entry[3]=0;
-        entry[2]=999;
+    {
+        int byteOff = (*(volatile int *)((char *)&sRenderEntryList + 4))++ << 2;
+        char *items = *(char **)&sRenderEntryList;
+        entry = (int *)operatorNew(0x10, &sXlteTypeTag);
+        if (entry) {
+            entry[0] = (int)name;
+            if ((signed char)*name) state = callWithCallback((void *)loadTextureFromPath, name);
+            else state = -2;
+            entry[1] = state;
+            if (state == -2 && (signed char)*name) Abend_Panic((char *)&sXLFanEmitterTextureNotFoundMsg, name);
+            entry[3] = 0;
+            entry[2] = 999;
+        }
+        *(int **)(items + byteOff) = entry;
     }
-    items[count]=entry;
 found:
     *(int *)(result+16)=entry[3];
     entry[3]=(int)result;
     lbl_8055FA84=(void *)((int)lbl_8055FA84+1);
     return result;
 }
-
+#pragma pop
 extern f32 lbl_80564CCC, lbl_80564CD8, lbl_80564CEC;
 extern "C" f32 lbl_80564CCC, lbl_80564CD8, lbl_80564CEC;
 extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)

@@ -180,7 +180,7 @@ extern float lbl_80563C28;
 extern float lbl_80563C9C;
 extern char sMode20Transform[];
 extern void freeNewArrayBlock(void);
-extern void fn_8013530C(void *, int);
+extern void destroySubobject(void *, int);
 extern void fn_80268BD4(void *, int, float, float);
 
 extern char lbl_8055F488;
@@ -1634,7 +1634,7 @@ void fn_80268358(void *arg0) {
                 freeNewArrayBlock();
             }
             frame.obj.resource = 0;
-            fn_8013530C(&frame.obj, 0);
+            destroySubobject(&frame.obj, 0);
             inner++;
             matPtr += 12;
         } while (inner < 2);
@@ -1831,7 +1831,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
         ((void (*)(int))freeNewArrayBlock)(object.resource);
     }
     object.resource = 0;
-    fn_8013530C(&object, 0);
+    destroySubobject(&object, 0);
 }
 
 void Camera_InitMode20Transform(void) {
@@ -1866,7 +1866,7 @@ void Camera_InitMode20Transform(void) {
         ((void (*)(int))freeNewArrayBlock)(sampler.sampleBuffer);
     }
     sampler.sampleBuffer = 0;
-    fn_8013530C(&sampler, 0);
+    destroySubobject(&sampler, 0);
     #pragma pop
 }
 
@@ -2487,7 +2487,7 @@ extern void initLineSampler(void *, int, int);
 extern float aiCountToDistance(float);
 extern void samplePathAtDistance(int *, void *, float);
 extern void freeNewArrayBlock(void);
-extern void fn_8013530C(void *, int);
+extern void destroySubobject(void *, int);
 extern void fn_80268BD4(void *, int, float, float);
 extern float lbl_80563C28;
 extern float lbl_80563C9C;

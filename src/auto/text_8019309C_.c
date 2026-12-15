@@ -17,7 +17,7 @@ extern void transformPointToVehicleLocal(void *, void *);
     extern double mslSqrt(float);
     extern float lbl_8055E584, lbl_8055E588;
     extern float randFloatInRange(int, float, float);
-    extern void fn_8013530C(void *, int);
+    extern void destroySubobject(void *, int);
     extern int gInitDriverCount;
     extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204, lbl_805621E4;
 extern const float lbl_80562208;
@@ -540,8 +540,8 @@ void *destroyAIDriver(AIDriver *driver, int deleteFlag) {
         }
         gInitDriverCount -= 1;
         if ((int)driver + 0x168 != 0) {
-            fn_8013530C((char *)driver + 0x19C, -1);
-            fn_8013530C((char *)driver + 0x168, -1);
+            destroySubobject((char *)driver + 0x19C, -1);
+            destroySubobject((char *)driver + 0x168, -1);
         }
         if (deleteFlag > 0) {
             fn_80128668(driver);

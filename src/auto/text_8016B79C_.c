@@ -2712,7 +2712,7 @@ struct Frame_8016FFEC {
 #pragma cplusplus on
 extern "C" double mslSqrt(float, float, float, float, float);
 extern "C" void constructPathFollower(void *);
-extern "C" void fn_8013530C(void *, int, float, float, float);
+extern "C" void destroySubobject(void *, int, float, float, float);
 extern "C" void fn_801355C0(void *, void *, int, void *, int);
 extern "C" int setPathFollowerResource(void *, int);
 extern "C" void *getSceneCallbackSingleton(void);
@@ -2912,7 +2912,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
         inv = lbl_80561984 / len;
         dir.x = dir.x * inv;
         dir.y = dir.y * inv;
-        ((void (*)(void *, s32)) fn_8013530C)(followerObj, -1);
+        ((void (*)(void *, s32)) destroySubobject)(followerObj, -1);
       }
       setupGroundCameraFrame(camFrame, &pos.x, &dir.x);
       speed = ((Obj2_FFEC *) startPosObj)->o8(str_speed, lbl_80561980);
