@@ -888,19 +888,19 @@ extern char lbl_8032A470[];
 
 #pragma dont_inline on
 /* RealName: Arena_TrimToLastAllocatedBlock (rewinds used offset past trailing free blocks until the last allocated block tag is found). */
-void arenaTrimToLastAllocatedBlock(void *arg0) {
+void arenaTrimToLastAllocatedBlock(void *arena) {
 #define ALLOC_BLOCK_TAG_MAGIC 0x5555U
 #define ALLOC_BLOCK_TAG_BIAS  0x55560000U
-    s32 *candidate;
-    s32 base;
-    void *end;
-    while (*(volatile s32 *)((u8 *)arg0 + 8) > 0) {
-        base = *(s32 *)((u8 *)arg0 + 4);
-        end = (void *)(base + *(s32 *)((u8 *)arg0 + 8));
-        candidate = (s32 *)((u8 *)end - 0x20 - *(s32 *)((u8 *)end - 0xC));
-        if ((u32)*candidate + ALLOC_BLOCK_TAG_BIAS == ALLOC_BLOCK_TAG_MAGIC)
+    s32 *header;
+    s32 blockBase;
+    void *blockEnd;
+    while (*(volatile s32 *)((u8 *)arena + 8) > 0) {
+        blockBase = *(s32 *)((u8 *)arena + 4);
+        blockEnd = (void *)(blockBase + *(s32 *)((u8 *)arena + 8));
+        header = (s32 *)((u8 *)blockEnd - 0x20 - *(s32 *)((u8 *)blockEnd - 0xC));
+        if ((u32)*header + ALLOC_BLOCK_TAG_BIAS == ALLOC_BLOCK_TAG_MAGIC)
             return;
-        *(s32 *)((u8 *)arg0 + 8) = (s32)((u8 *)candidate - (u8 *)base);
+        *(s32 *)((u8 *)arena + 8) = (s32)((u8 *)header - (u8 *)blockBase);
     }
 #undef ALLOC_BLOCK_TAG_MAGIC
 #undef ALLOC_BLOCK_TAG_BIAS
