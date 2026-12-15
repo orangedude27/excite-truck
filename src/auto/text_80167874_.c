@@ -516,13 +516,13 @@ s32 fn_80167E58(s32 object, s32 deleteFlag) {
 
 /* destroyPickupRecord: scalar deleting-destructor style helper — clears the object's
  * first field, optionally deletes it, and returns the object pointer. */
-int *destroyPickupRecord(int *obj, int shouldDelete) {
-    if (obj != 0) {
-        *obj = 0;
-        if (shouldDelete > 0)
+/* Scalar deleting destructor for a 0x18-byte pickup record: clears the record's first field and, when the delete flag is set, frees the record's memory (via the C++ operator delete helper). */ int *destroyPickupRecord(int *record, int deleteFlag) {
+    if (record != 0) {
+        *record = 0;
+        if (deleteFlag > 0)
             fn_80128668();
     }
-    return obj;
+    return record;
 }
 
 /* Array-element constructor (passed to fn_8002F53C): zero a newly constructed record's first field. */
