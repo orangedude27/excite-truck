@@ -609,9 +609,9 @@ s32 destroyOptionsMenuWidget(s32 widget, s32 deleteFlag) {
     return object;
 }
 
-s32 releaseObjectIfFlagged(s32 object, s32 deleteFlag) {
+/* Free object through the pool allocator when it is non-null and entryCount is positive; return object unchanged. */ s32 releaseObjectIfFlagged(s32 object, s32 entryCount) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (object != 0 && entryCount > 0) {
         fn_80128668();
     }
     return object;
