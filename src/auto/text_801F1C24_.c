@@ -407,7 +407,7 @@ int fn_801F2314(int object, int deleteFlag) {
     return object;
 }
 
-int freeObjectOnDeleteFlag4(int object, int deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object with the ring free helper when the delete flag is set, then return the object. */ int freeObjectOnDeleteFlag4(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;
