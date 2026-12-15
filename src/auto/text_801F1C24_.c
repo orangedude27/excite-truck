@@ -1025,7 +1025,7 @@ void fn_801F3198(void *vec) {
     PSVECNormalize(vec, vec);
 }
 
-void *fn_801F31A0(void *obj, int shouldFree) {
+void *destroySky(void *obj, int shouldFree) {
     /* Clear the object's field at +0x3C; optionally free the object. */
     if (obj != 0) {
         *(int *)((char *)obj + 0x3C) = 0;
@@ -1054,7 +1054,7 @@ void *fn_801F31A0(void *obj, int shouldFree) {
 }
 #pragma optimize_for_size reset
 void fn_801F3280(void *obj, int value) {
-    /* Set the object's field at +0x3C (the one fn_801F31A0 clears) to value. */
+    /* Set the object's field at +0x3C (the one destroySky clears) to value. */
     *(int *)((char *)obj + 0x3C) = value;
 }
 
