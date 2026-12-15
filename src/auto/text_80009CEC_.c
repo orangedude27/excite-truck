@@ -16,7 +16,7 @@ extern void destroyRegisteredGlobalObject(void);
 extern void __register_global_object(void *, void *, void *);
 extern int lbl_8034F3B0[];
 extern int sBufferStaticDtorRecord;
-extern int lbl_8055D368;
+extern int sBufferListEnd;
 
 #pragma push
 #pragma scheduling 603
@@ -28,7 +28,7 @@ void initGlobalBufferStatic(void) {
     sState_8034F3B0[1] = 0x7B;
     sState_8034F3B0[3] = 0;
     sState_8034F3B0[4] = 0;
-    lbl_8055D368 = 0x7F000000;
+    sBufferListEnd = 0x7F000000;
     sObj_8034F3D0.ptr = sObj_8034F3D0.buf;
     sObj_8034F3D0.f8 = 28;
     sObj_8034F3D0.f4 = 0;
