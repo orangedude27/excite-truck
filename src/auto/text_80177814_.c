@@ -49,14 +49,16 @@ extern void fn_8017ACCC(void);
 extern void applyVehicleTuning(void);
 int KERNEL_GetTimeMs(void);
 extern int lbl_8055E464;
-void fn_80177814(int *arg0)
+#pragma push
+#pragma scheduling 603
+void fn_80177814(int * __restrict arg0)
 {
-  *arg0 = (fn_802E2C20() + (lbl_8055E464 & 0xFFFF)) % 30000;
-  lbl_8055E464 = (unsigned short) ((*arg0) + (0x9947 & 0xFF));
-  arg0[1] = (fn_802E2C20() + (lbl_8055E464 & 0xFFFF)) % 30000;
-  lbl_8055E464 = (unsigned short) (arg0[1] + 0x2F1CD);
+  arg0[0] = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
+  lbl_8055E464 += 0x9947;
+  arg0[1] = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
+  lbl_8055E464 += 0x2F1CD;
 }
-
+#pragma pop
 void rebuildActiveObjectList(void);
 
 #pragma dont_inline on
@@ -1102,7 +1104,7 @@ extern void loadWeatherSounds(void *, int);
 extern void fn_801E2188(void);
 extern void initCollisionSystem(void);
 extern void fn_801FA978(void);
-extern void fn_8020C41C(void);
+extern void beginPreRaceMusic(void);
 extern void Camera_Init(void);
 extern void loadFeedbackSfx(void);
  #pragma push
@@ -1175,7 +1177,7 @@ void fn_80178DD4(int arg0)
   initDeitySlots();
   PumpSystemTasks();
   resetDebugActionTimeline();
-  fn_8020C41C();
+  beginPreRaceMusic();
   loadFeedbackSfx();
   fn_801C1B9C();
   fn_801D21C0();
