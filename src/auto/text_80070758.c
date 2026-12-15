@@ -11884,10 +11884,10 @@ void ptim_start_timer(tPTIM_CB *p_cb, TIMER_LIST_ENT *p_tle, UINT16 type, INT32 
 
 /* Stop a protocol timer: remove its entry from the queue and, if the queue is
    now empty, stop the periodic GKI tick timer. */
-void stopProtocolTimer(void *p_queue, s32 p_tle, void *p_sys_cb) {
-    GKI_remove_from_timer_list(p_queue, (TIMER_LIST_ENT *)p_tle);
-    if (((tPTIM_CB *)p_queue)->timer_queue.p_first == NULL) {
-        GKI_stop_timer(((tPTIM_CB *)p_queue)->timer_id);
+/* Stop a protocol timer (SDK ptim_stop_timer): unlink the entry from the tPTIM_CB timer queue and, if the queue is now empty, stop the periodic GKI tick timer. */ void stopProtocolTimer(void *p_cb, s32 p_tle, void *p_sys_unused) {
+    GKI_remove_from_timer_list(p_cb, (TIMER_LIST_ENT *)p_tle);
+    if (((tPTIM_CB *)p_cb)->timer_queue.p_first == NULL) {
+        GKI_stop_timer(((tPTIM_CB *)p_cb)->timer_id);
     }
 }
 
