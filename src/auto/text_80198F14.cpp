@@ -2545,9 +2545,8 @@ __repair_addr = (char *)((u8*)arg1+0x24);
     return result;
 }
 #pragma pop
+/* CodeWarrior scalar deleting-destructor helper: free `object` via operator delete (MemFreeRing mode 3) when `shouldDestroy` is positive, then return the pointer. */
 extern "C" s32 freeObjectWhenRequested(s32 object, s32 shouldDestroy) {
-    /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
