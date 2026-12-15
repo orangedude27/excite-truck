@@ -614,18 +614,15 @@ second_check:
     } while (index < 0x4B);
 }
 #pragma scheduling on
+/* Per-frame hook from updateGameFrame: while the mode timer is still inside the
+   intro, or when the current player is slot 0, refresh the water-surface
+   reflection for the current player's race slot.  (updatePlayerWaterReflection
+   itself only acts in multiplayer.) */
 void updateWaterReflectionDuringIntroOrPlayer0(void) {
     extern int modeTimerPastIntro(void);
-    extern void *sCurrentPlayerIndex;
+    extern void *sCurrentPlayerIndex; /* current player index, set each frame by the game update */
     extern void updatePlayerWaterReflection(void *);
-#define ModeTimerPastIntro modeTimerPastIntro
-#define CurrentPlayerIndex sCurrentPlayerIndex
-#define NotifyPlayerRaceValue updatePlayerWaterReflection
-    /* Notify the current player's race slot of its value during intro or for player 0. */
-    if (ModeTimerPastIntro() == 0 || CurrentPlayerIndex == 0) NotifyPlayerRaceValue(CurrentPlayerIndex);
-#undef NotifyPlayerRaceValue
-#undef CurrentPlayerIndex
-#undef ModeTimerPastIntro
+    if (modeTimerPastIntro() == 0 || sCurrentPlayerIndex == 0) updatePlayerWaterReflection(sCurrentPlayerIndex);
 }
 
 #pragma scheduling invalid_target
