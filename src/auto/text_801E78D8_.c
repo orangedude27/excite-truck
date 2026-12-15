@@ -901,7 +901,7 @@ float fn_801E8738(long playerIndex) {
     return result;
 }
 #pragma scheduling on
-// Returns a pointer to the global 0x3F8-byte state block cleared at startup by fn_801E952C
+// Returns a pointer to the global 0x3F8-byte state block cleared at startup by resetEventContext
 // (holds the ghost name and related ranking data; see getSceneState for the +0x3E4 sub-object).
 void *getGhostState(void) {
     return lbl_80487DE0;
@@ -1371,7 +1371,7 @@ void fn_801E8F10(long arg0) {
 
 #pragma scheduling on
 /* Zero a 0x3F8-byte state/context block and return the same pointer. */
-void *fn_801E952C(void *context) {
+void *resetEventContext(void *context) {
     memset(context, 0, 0x3F8);
     return context;
 }

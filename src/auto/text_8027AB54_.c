@@ -7,7 +7,7 @@ typedef struct Obj8027AB54 {
 } Obj8027AB54;
 
 extern void fn_8000D838(void *);
-extern void fn_801E952C(void *);
+extern void resetEventContext(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void deleteObjectIfFlagged(void);
 extern unsigned char lbl_804A21E8[];
@@ -38,5 +38,5 @@ void fn_8027AB54(void) {
     __register_global_object(object, dtor, (unsigned char *)base + 0x5D8);
     last = (unsigned char *)base + 0x1CF8;
     last += 0x0C;
-    fn_801E952C(last);
+    resetEventContext(last);
 }

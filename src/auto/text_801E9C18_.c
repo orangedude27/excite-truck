@@ -7,7 +7,7 @@ extern unsigned char lbl_80487DE0[];
 extern void fn_801E9C80(void);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
-extern void fn_801E952C(void *);
+extern void resetEventContext(void *);
 extern int lbl_8055EAF8;
 extern float lbl_8055EAFC;
 extern int lbl_8055EB00;
@@ -20,7 +20,7 @@ extern float lbl_80562E24;
     lbl_8055EAFC = lbl_80562E24;
     lbl_8055EB00 = 0x7F000000;
     fn_8002F53C(lbl_80487D00, fn_801E9C80, 0, 0x38, 4);
-    fn_801E952C(lbl_80487DE0);
+    resetEventContext(lbl_80487DE0);
 }
 #pragma scheduling on
 

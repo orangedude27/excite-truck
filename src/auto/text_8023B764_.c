@@ -141,7 +141,7 @@ extern s32 getHeapRingAllocBytes(s32);
 extern s32 fn_80265D58(void);
 extern s32 fn_80204024(void);
 extern void fn_8012BF28(void);
-extern void fn_801E952C(void *);
+extern void resetEventContext(void *);
 extern void Abend_Log(const char *, ...);
 extern void setActiveController(s32);
 extern s32 isSingleMovieMode(void);
@@ -185,7 +185,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
         frame.resource2 = fn_80265D58();
         if (fn_80204024() != 0)
             fn_8012BF28();
-        fn_801E952C(&frame.context);
+        resetEventContext(&frame.context);
         MSingle_BeginEventFrame(&frame.context, cupIndex, eventIndex, mirrorMode);
         frame.context.zero = 0;
         frame.context.mirrorMode = mirrorMode;
