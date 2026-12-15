@@ -245,7 +245,7 @@ loop:
     offset += 0x14;
     index++;
 check:
-    if (index < ((s32 *)sUnlockableTable)[1]) {
+    if (index < ((s32 *)lbl_80357E0C)[1]) {
         goto loop;
     }
     return 1;
