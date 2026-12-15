@@ -102,13 +102,17 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801A973C(void *self, 
 extern void *fn_801AE180(void);
 extern f32 lbl_80562478, sZeroF32;
 
-struct Node_801A9798 {
-    struct Node_801A9798 *next;
+/* One entry of the box-corner list at object+0xD0: the corner position, its w
+ * component, then the fixed tail 0.5, 0, 0, 0, 0. */
+struct BoxCornerNode {
+    struct BoxCornerNode *next;
     f32 values[9];
 };
 
-static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
-    struct Node_801A9798 *node = (struct Node_801A9798 *)fn_801AE180();
+/* Allocate a corner node holding position v and w, and push it onto the head of the
+ * object's corner list. */
+static inline void addBoxCorner(void *object, const Vec *v, f32 w) {
+    struct BoxCornerNode *node = (struct BoxCornerNode *)fn_801AE180();
     node->values[0] = v->x;
     node->values[1] = v->y;
     node->values[2] = v->z;
@@ -118,54 +122,56 @@ static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
     node->values[7] = 0.0f;
     node->values[8] = 0.0f;
     node->values[5] = 0.0f;
-    node->next = *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0);
-    *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0) = node;
+    node->next = *(struct BoxCornerNode **)((u8 *)object + 0xD0);
+    *(struct BoxCornerNode **)((u8 *)object + 0xD0) = node;
 }
 extern f32 lbl_80562478, sZeroF32;
 #pragma push
 #pragma processor 750
-void addBoxCorners(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+/* Append the eight corners of a box with half extents (halfX, halfY, halfZ) and the
+ * given w component to the object's corner list. */
+void addBoxCorners(void *object, f32 halfX, f32 halfY, f32 halfZ, f32 w) {
     Vec v0, v1, v2, v3, v4, v5, v6, v7;
 
-    v0.x = -farg0;
-    v0.y = farg1;
-    v0.z = -farg2;
-    addCorner_801A9798(arg0, &v0, farg3);
+    v0.x = -halfX;
+    v0.y = halfY;
+    v0.z = -halfZ;
+    addBoxCorner(object, &v0, w);
 
-    v1.x = farg0;
-    v1.y = farg1;
-    v1.z = -farg2;
-    addCorner_801A9798(arg0, &v1, farg3);
+    v1.x = halfX;
+    v1.y = halfY;
+    v1.z = -halfZ;
+    addBoxCorner(object, &v1, w);
 
-    v2.x = -farg0;
-    v2.y = farg1;
-    v2.z = farg2;
-    addCorner_801A9798(arg0, &v2, farg3);
+    v2.x = -halfX;
+    v2.y = halfY;
+    v2.z = halfZ;
+    addBoxCorner(object, &v2, w);
 
-    v3.x = farg0;
-    v3.y = farg1;
-    v3.z = farg2;
-    addCorner_801A9798(arg0, &v3, farg3);
+    v3.x = halfX;
+    v3.y = halfY;
+    v3.z = halfZ;
+    addBoxCorner(object, &v3, w);
 
-    v4.x = -farg0;
-    v4.y = -farg1;
-    v4.z = -farg2;
-    addCorner_801A9798(arg0, &v4, farg3);
+    v4.x = -halfX;
+    v4.y = -halfY;
+    v4.z = -halfZ;
+    addBoxCorner(object, &v4, w);
 
-    v5.x = farg0;
-    v5.y = -farg1;
-    v5.z = -farg2;
-    addCorner_801A9798(arg0, &v5, farg3);
+    v5.x = halfX;
+    v5.y = -halfY;
+    v5.z = -halfZ;
+    addBoxCorner(object, &v5, w);
 
-    v6.x = -farg0;
-    v6.y = -farg1;
-    v6.z = farg2;
-    addCorner_801A9798(arg0, &v6, farg3);
+    v6.x = -halfX;
+    v6.y = -halfY;
+    v6.z = halfZ;
+    addBoxCorner(object, &v6, w);
 
-    v7.x = farg0;
-    v7.y = -farg1;
-    v7.z = farg2;
-    addCorner_801A9798(arg0, &v7, farg3);
+    v7.x = halfX;
+    v7.y = -halfY;
+    v7.z = halfZ;
+    addBoxCorner(object, &v7, w);
 }
 #pragma pop
 void fn_801A9AB0(void *self, void *cfg) {
