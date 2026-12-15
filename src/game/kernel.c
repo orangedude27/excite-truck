@@ -589,7 +589,7 @@ extern void OSInit(void);
 extern void LCEnable(void);
 extern void initializeVI(void);
 extern void fn_802E77A8(void);
-extern void fn_802E3498(void);
+extern void InitFileSubsystem(void);
 extern void fn_801293B4(void);
 extern void Abend_InitLog(void);
 extern void fn_802E2A54(void);
@@ -646,7 +646,7 @@ int KERNEL_Init(void) {
     initializeVI();
     LCEnable();
     fn_802E77A8();
-    fn_802E3498();
+    InitFileSubsystem();
     fn_801293B4();
     Abend_InitLog();
     fn_802E2A54();
