@@ -1083,7 +1083,7 @@ extern void InitAlarmEventQueue(void);
 extern void fn_801C1B9C(void);
 extern void fn_801C4AD0(void);
 extern void initDebugTimeline(void);
-extern void fn_801CB2D8(void);
+extern void activateStatManager(void);
 extern void fn_801CEC80(void);
 extern void fn_801CEFAC(void);
 extern void initAllManagers(void);
@@ -1180,7 +1180,7 @@ void fn_80178DD4(int arg0)
   __AXDSPInitCallback_801D32D0();
   initTerrainMorphData();
   fn_801D4734();
-  fn_801CB2D8();
+  activateStatManager();
   fn_801DEC18();
   PumpSystemTasks();
   fn_801E0710();
