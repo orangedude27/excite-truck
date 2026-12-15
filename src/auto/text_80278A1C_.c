@@ -148,7 +148,7 @@ void fn_80278A24(void) {
 
 #pragma cplusplus on
 /* RealName: InitDefaultBoneFields. Fill a car-model element's fields with fallback defaults (+/-10, 0 and 1) when its bone data is missing. */
-extern "C" void fn_80278A28(void* elem) {
+extern "C" void initDefaultBoneFields(void* elem) {
     f32 one;
     f32 zero = DEFAULT_ZERO;
     f32 negRange;
@@ -247,7 +247,7 @@ extern "C" void fn_80278A64(CarObject *car, File_80279004 *file, File_80279004 *
       else
       {
         Abend_Log(base->warn_bad_bone, name, i);
-        fn_80278A28(elem);
+        initDefaultBoneFields(elem);
       }
     }
 
