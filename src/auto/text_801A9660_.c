@@ -109,17 +109,15 @@ struct Node_801A9798 {
 
 static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
     struct Node_801A9798 *node = (struct Node_801A9798 *)fn_801AE180();
-    f32 constB;
     node->values[0] = v->x;
     node->values[1] = v->y;
     node->values[2] = v->z;
     node->values[3] = w;
-    node->values[4] = lbl_80562478;
-    constB = sZeroF32;
-    node->values[6] = constB;
-    node->values[7] = constB;
-    node->values[8] = constB;
-    node->values[5] = constB;
+    node->values[4] = 0.5f;
+    node->values[6] = 0.0f;
+    node->values[7] = 0.0f;
+    node->values[8] = 0.0f;
+    node->values[5] = 0.0f;
     node->next = *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0);
     *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0) = node;
 }
