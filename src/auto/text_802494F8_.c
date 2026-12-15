@@ -182,7 +182,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void fn_80249720(void);
     extern void fn_80249744(void);
     extern void fn_8024A4B8(const char **, const char **);
-    extern void fn_80257B7C(void *);
+    extern void initValueTable(void *);
     extern void qsortWrapper(void *, int, int, void *);
     extern void fn_8027BCD0(void *);
     extern s32 getEventDisplayName(s32);
@@ -438,7 +438,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         }
     }
 
-    fn_80257B7C(sp58);
+    initValueTable(sp58);
     *(void **)(sp58 + 0x50) = lbl_80343CA8;
     *(void **)(sp58 + 0x34) = &lbl_80343CA8[2];
     *(s32 *)(sp58 + 0x48) = 0;

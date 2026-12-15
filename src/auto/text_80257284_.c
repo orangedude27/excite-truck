@@ -132,7 +132,7 @@ extern "C" void fn_80257284(void) {
     #define kSubTableSizesA lbl_80563AA8
     #define kSubTableSizesB lbl_80563AB0
     #define InitSubTable uiCreateTable
-    #define InitValueTable fn_80257B7C
+    #define InitValueTable initValueTable
 
     *(int *)selector = (int)&kVTable;
     *(int *)((char *)selector + 0x14) = 0;
@@ -416,7 +416,7 @@ struct RecordValue {
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
-int fn_80257B7C(int table) {
+int initValueTable(int table) {
 #define InitSubTable uiCreateTable
 #define kValueColumnWidths valueColumnWidths
 #define VALUE_TABLE_ROWS 7
