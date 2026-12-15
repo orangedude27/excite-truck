@@ -786,7 +786,7 @@ struct Dummy_801A5ED8 {
 #pragma cplusplus off
   
 #pragma cplusplus on
-extern "C" int fn_801A5F44(void *owner, int index) {
+extern "C" int forwardSubobjectAction6(void *owner, int index) {
     /* Resolves a 0x44-biased index through the subobject held at +0x270C and returns the result, also biased by 0x44. */
     class VTable {
     public:
