@@ -270,7 +270,7 @@ void InitControlOptionSlots(void) {
 /* Config boolean helper: when isSet is nonzero, write value into its (section,key)
  * record via setBoolOption (the args are still in r3-r5); otherwise LoadBoolOptionValue
  * reads the option, creating it from value if it is not present yet. */
-void setOrLoadBoolOption(long section, void *key, char value, long isSet) {
+/* Write a bool option when isSet, else load it with value as its default. */ void setOrLoadBoolOption(long section, void *key, char value, long isSet) {
     char boolValue;
     boolValue = value;
     if (isSet != 0) {
