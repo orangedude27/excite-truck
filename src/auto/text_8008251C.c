@@ -1716,7 +1716,7 @@ extern void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16
 extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
-extern void fn_80070B54();
+extern void initBteLayers();
 extern void btuInit();
 extern u8 fn_80073B30(void);
 extern int bteInitStack(void);
@@ -1724,7 +1724,7 @@ extern int bteInitStack(void);
 
 typedef int (*ShutdownCallbackFn)(int);
 
-extern void fn_80070B54(void);
+extern void initBteLayers(void);
 
 
 /*
@@ -2842,7 +2842,7 @@ extern void btu_hcif_link_key_notification_evt(u8 *p, u16 evt_len);
 
 
 // Initialize the core BTE Bluetooth stack layers (BTM, L2CAP, SDP) and the
-// discovery database; called during stack bring-up by fn_80070B54.
+// discovery database; called during stack bring-up by initBteLayers.
 void fn_8008251C(void) {
     btm_init();
     l2c_init();

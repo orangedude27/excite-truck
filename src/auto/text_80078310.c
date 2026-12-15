@@ -1619,7 +1619,7 @@ void fn_80070984(u32 traceMask, void *format);
 extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
-extern void fn_80070B54();
+extern void initBteLayers();
 extern void btuInit();
 extern u8 fn_80073B30(void);
 

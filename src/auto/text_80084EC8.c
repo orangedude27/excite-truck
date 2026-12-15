@@ -5225,7 +5225,7 @@ void fn_800709E4(void) {
 extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
-extern void fn_80070B54();
+extern void initBteLayers();
 extern void btuInit();
 extern u8 fn_80073B30(void);
 int bteInitStack(void) {
@@ -5248,7 +5248,7 @@ wait_delay:
     ((void (*)(s32))fn_8006EAD8)(100);
 wait_check:
     if (lbl_80558FF0 != 0) { goto wait_delay; }
-    fn_80070B54();
+    initBteLayers();
     startTime = __OSGetSystemTime();
     timeLo = (u32)startTime;
     timeHi = (u32)(startTime >> 32u);
@@ -5294,7 +5294,7 @@ int fn_80070B24(int status) {
     return callback(1);
 }
 
-void fn_80070B54(void) {
+void initBteLayers(void) {
     /* Bring up the BTE/BTA Bluetooth stack: reset the BTU task state (idle, no
      * dropped ticks), then initialise the core layers (BTM/L2CAP/SDP), the
      * enabled profiles (RFCOMM/GAP/HID) and finally the BTA system. */
@@ -15192,7 +15192,7 @@ void btu_hcif_link_key_notification_evt(u8 *p, u16 evt_len) {
 }
 
 // Initialize the core BTE Bluetooth stack layers (BTM, L2CAP, SDP) and the
-// discovery database; called during stack bring-up by fn_80070B54.
+// discovery database; called during stack bring-up by initBteLayers.
 void fn_8008251C(void) {
     btm_init();
     l2c_init();
