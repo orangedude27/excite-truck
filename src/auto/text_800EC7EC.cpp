@@ -1391,12 +1391,12 @@ extern "C" s32 fn_800ECE68(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" s32 deleteObjectIfDeleting9(void *object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object through the heap free when deleting, then return it. */ extern "C" s32 deleteObjectIfDeleting9(void *self, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != NULL && deleteFlag > 0) {
+    if (self != NULL && deleteFlag > 0) {
         fn_80128668_noarg();
     }
-    return (s32)object;
+    return (s32)self;
 }
 
 /* Reset a nw4r::snd MemoryFileStream by clearing its data pointer (+0x14),
