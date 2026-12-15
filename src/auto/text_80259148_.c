@@ -346,7 +346,7 @@ void *destroyAchievementDialog(void *dialog, int shouldFree) {
     return dialog;
 }
 
-int freeObjectWhenDeleting4(int object, int deleteFlag) {
+/* Deleting-destructor helper: free the object with the ring allocator when deleteFlag is set, then return it. */ int freeObjectWhenDeleting4(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0)
         fn_80128668((void *)object);
