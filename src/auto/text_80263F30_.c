@@ -300,7 +300,7 @@ enum {
 };
 
 /* Initializes a credits page item that references the active particle effect. */
-void fn_80264404(void *arg0) {
+void initCreditsEffectItem(void *arg0) {
 #define setCreditsItemType fn_80264098
 #define getCreditsEffect fn_80264A54
     CreditsItem *item = (CreditsItem *)arg0;
@@ -760,106 +760,71 @@ void fn_80264A5C(float farg0, float farg1) {
         }
     }
 }
-#pragma pop
-void fn_80264D5C(void *arg0)
-{
-  SparkList *l;
-  SparkParticle *p;
-  double nvx;
-  SparkParticle *last;
-  float dt;
-  int i;
-int __repair_phase_i;
-  int off;
-  int __repair_phase_off;
-  l = (SparkList *) arg0;
-  dt = getFrameDeltaTime();
-  i = 0;
-  off = 0;
-  while (i < l->count)
-  {
-    p = (SparkParticle *) (((char *) l->items) + off);
-    p->life -= dt;
-    if (p->life < s_floatEpsilon[0])
-    {
-      if ((i >= 0) && (i < l->count))
-      {
-        if (i != (l->count - 1))
-        {
-          last = &l->items[l->count - 1];
-          *((int *) (((char *) l->items) + off)) = *((int *) (((char *) l->items) + ((l->count - 1) * 0x20)));
-          *((int *) (&p->y)) = *((int *) (&last->y));
-          *((int *) (&p->vx)) = *((int *) (&last->vx));
-          *((int *) (&p->vy)) = (((((*((int *) (&last->vy))) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
-          p->a10 = last->a10;
-          p->a14 = last->a14;
-          p->life = last->life;
-          p->id = last->id;
-        }
-        l->count = l->count - 1;
-      }
-    }
-    else
-    {
-      double nvx;
-      double nvy;
-      nvx = p->vx + (l->gx * dt);
-      p->vx = (float) nvx;
-      nvy = p->vy + (l->gy * dt);
-      p->vy = (float) nvy;
-      p->x += (float) (nvx * dt);
-      p->y += (float) (nvy * dt);
-      p->a10 += p->a14 * dt;
-      off += 0x20;
-      i++;
-    }
-  }
-
-  l = (SparkList *) (((char *) arg0) + 0x60);
-  dt = getFrameDeltaTime();
-  __repair_phase_i = 0;
-  __repair_phase_off = 0;
-  while (__repair_phase_i < l->count)
-  {
-    p = (SparkParticle *) (((char *) l->items) + __repair_phase_off);
-    p->life -= dt;
-    if (p->life < s_floatEpsilon[0])
-    {
-      if ((__repair_phase_i >= 0) && (__repair_phase_i < l->count))
-      {
-        if (__repair_phase_i != (l->count - 1))
-        {
-          last = &l->items[l->count - 1];
-          *((int *) (((char *) l->items) + __repair_phase_off)) = *((int *) (((char *) l->items) + ((int) ((l->count - 1) * 0x20))));
-          *((int *) (&p->y)) = *((int *) (&last->y));
-          *((int *) (&p->vx)) = *((int *) (&last->vx));
-          *((int *) (&p->vy)) = *((int *) (&last->vy));
-          p->a10 = last->a10;
-          p->a14 = last->a14;
-          p->life = last->life;
-          p->id = last->id;
-        }
-        l->count = l->count - 1;
-      }
-    }
-    else
-    {
-      double nvy;
-      nvx = p->vx + (l->gx * dt);
-      p->vx = (float) nvx;
-      nvy = p->vy + (l->gy * dt);
-      p->vy = (float) nvy;
-      p->x += (float) (nvx * dt);
-      p->y += (float) (nvy * dt);
-      p->a10 += p->a14 * dt;
-      __repair_phase_off += 0x20;
-      __repair_phase_i++;
-    }
-  }
-
-}
-
+#pragma push
+#pragma processor gekko
+#pragma scheduling on
+#pragma fp_relaxed off
 #pragma cplusplus on
+extern "C" void fn_80264D5C(void *arg0) {
+    struct Vec2 {
+        float x;
+        float y;
+        void addScaled(const Vec2 &v, float s) {
+            x += v.x * s;
+            y += v.y * s;
+        }
+    };
+    struct Particle {
+        Vec2 pos;
+        Vec2 vel;
+        float a10;
+        float a14;
+        float life;
+        int id;
+    };
+    struct Emitter {
+        char pad0[0x2c];
+        Vec2 gravity;
+        char pad1[0x58 - 0x34];
+        Particle *items;
+        int count;
+
+        void remove(int i) {
+            if (i >= 0 && i < count) {
+                if (i != count - 1) {
+                    items[i] = items[count - 1];
+                }
+                count--;
+            }
+        }
+
+        void update() {
+            float dt = getFrameDeltaTime();
+            int i = 0;
+            while (i < count) {
+                Particle *p = &items[i];
+                p->life -= dt;
+                if (p->life < s_floatEpsilon[0]) {
+                    remove(i);
+                } else {
+                    i++;
+                    p->vel.addScaled(gravity, dt);
+                    p->pos.addScaled(p->vel, dt);
+                    p->a10 += p->a14 * dt;
+                }
+            }
+        }
+    };
+    struct System {
+        Emitter e1;
+        Emitter e2;
+    };
+
+    ((System *)arg0)->e1.update();
+    ((System *)arg0)->e2.update();
+}
+#pragma cplusplus off
+#pragma pop
 extern "C" void fn_80264FD4(void *obj) {
     struct Dummy {
         virtual void f0();
@@ -1233,7 +1198,7 @@ extern "C" int showCreditsPage(void *valueList) {
         fillIdx++;
     }
     initCreditsCallbackItem((char *)pageItems + itemCount++ * 0x14);
-    fn_80264404((char *)pageItems + itemCount++ * 0x14);
+    initCreditsEffectItem((char *)pageItems + itemCount++ * 0x14);
     fn_80264444((char *)pageItems + itemCount++ * 0x14);
     initQuitHotkeyCreditsItem((char *)pageItems + itemCount * 0x14);
     dialogParams[0] = 0; dialogParams[1] = 0; dialogParams[2] = 0; dialogParams[3] = 0; dialogParams[4] = 0;
