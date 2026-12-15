@@ -16,7 +16,7 @@ extern void fn_80142B60(void *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern s32 fn_8014ADD0(void *);
 extern s32 advanceListIterator(void *);
-extern void fn_8014AE1C(void *, void *);
+extern void appendNodeToList(void *, void *);
 extern void fn_8014AE54(void *);
 extern void removeNodeFromList(void *);
 extern s32 fn_8014AEB8(void *);
@@ -922,7 +922,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
         else
         {
           removeNodeFromList(it);
-          fn_8014AE1C(r24 + 0x1244, (void *) fn_8014AEB8(it));
+          appendNodeToList(r24 + 0x1244, (void *) fn_8014AEB8(it));
         }
       }
       advanceListIterator(it);
@@ -942,7 +942,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
       if (fn_8014AD6C(r24) > lbl_8056165C)
       {
         f30 = (f32) fn_8014AD64(r24);
-        fn_8014AE1C(r24 + 0x1244, *((void **) (r24 + 0x1254)));
+        appendNodeToList(r24 + 0x1244, *((void **) (r24 + 0x1254)));
         *((s32 *) (r24 + 0x1254)) = 0;
       }
     }
@@ -1094,7 +1094,7 @@ s32 fn_8014ADD0(void *arg0) {
     return ((void **)iter)[1] != 0;
 }
 
-void fn_8014AE1C(void *list, void *newNode) {
+void appendNodeToList(void *list, void *newNode) {
     /* Append newNode to the tail of a doubly-linked list: link it after the old
      * last node, then update the header's last (and first when empty) pointers. */
     #define NODE_NEXT  (0x11C / 4)  /* s32 index of a node's next pointer */
