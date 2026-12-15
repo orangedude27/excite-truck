@@ -158,7 +158,7 @@ void *fn_802A1040(void *arg0, void *arg1, void *arg2) {
 #pragma pop
 
 /* If a decal drawlist is active, set up its textured draw state, submit the list, and finish the pass. */
-void drawDecalList(void) {
+/* If a decal drawlist is active, set up its textured draw state, submit the list, and finish the pass. */ void drawDecalList(void) {
     if (sDecalDrawList != 0) {
         DrawList_ResetAndBeginMode2(sDecalTextureId);
         drawIfVisibleThunk(sDecalDrawList);
