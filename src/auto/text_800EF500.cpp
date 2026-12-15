@@ -3320,7 +3320,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800EF804(void* self,
     OSRestoreInterrupts(level);
 }
 
-extern "C" void fn_800EF8F8(void* object, f32 value) {
+extern "C" void setSurroundPan2Atomic(void* object, f32 value) {
     /* Set the float field at offset 0x2C of object with interrupts disabled. */
     u32 level = OSDisableInterrupts();
     *(f32*)((u8*)object + 0x2C) = value;
