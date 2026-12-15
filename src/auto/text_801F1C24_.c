@@ -1817,7 +1817,7 @@ extern int MlistAddDrawEntry(int, void *);
 extern unsigned char lbl_8033AAB8[];
 extern unsigned char gFacingDrawEntryVTable[];
 extern unsigned char gDrawEntryPoolTag[];
-int fn_801F4334(int object, int deleteFlag) {
+int deleteWaterObject(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
