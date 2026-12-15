@@ -287,7 +287,7 @@ extern "C" void destroyRaceEffects(void) {
 
 // Per-frame tick of the race visual/effect and backfire systems, then draw the
 // active effect slots when the effect draw-list object exists.
-extern "C" void tickRaceEffects(void) {
+/* Per-frame tick of the race effect and backfire systems, then draw the active effect slots when the effect draw-list object exists. */ extern "C" void tickRaceEffects(void) {
     updateEffectSystem(gEffectSystem);
     tickBackfireManager(gBackfireMan);
     void* effects = gEffectDraw;
