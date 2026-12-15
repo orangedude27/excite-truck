@@ -327,7 +327,7 @@ void fn_801F2190(void) {
 #pragma scheduling on
 #pragma dont_inline off
 
-void *fn_801F21CC(void) {
+void *createPinkTriangle(void) {
     /* Allocate a PinkTriangle instance (tag "PinkTriangle", 4 bytes) and point it at its vtable, lbl_8033A6E0. */
     void **object = (void **)operatorNew(4, (void *)&lbl_8033A684);
     if (object != 0) {
