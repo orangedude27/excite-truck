@@ -616,11 +616,11 @@ freeNewArrayBlock ( ( s32 ) frame . grid - 0x10 ) ;
 #pragma dont_inline off
 #pragma pop
 /* Frees the buffer pointer stored at offset 0 of the given object, if non-null, and clears it. */
-void freeStoredBufferAndClear(void *arg0) {
-    void *buf = *(void **)arg0;
+/* Free the buffer stored at offset 0 of the object, if non-null, then clear the slot. */ void freeStoredBufferAndClear(void *object) {
+    void *buf = *(void **)object;
     if (buf != NULL) {
         freeNewArrayBlock(buf);
-        *(void **)arg0 = NULL;
+        *(void **)object = NULL;
     }
 }
 
