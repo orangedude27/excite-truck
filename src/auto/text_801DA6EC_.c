@@ -234,23 +234,22 @@ float pathmanGetMaxPathEndTime(struct PathManClientData *group) {
     return maxEndTime;
 }
 #pragma pop
-float pathmanGetMaxCursorTime(void *arg0)
-{
-    /* Returns the maximum float value at offset +0xC of each item's +0x28 data, or 0.0 if there are no items. */
-    int itemCount = *(int *)((char *)arg0 + 8);
+/* Return the latest path-follower cursor time (cursor +0xC) among this path group's
+ * entries, i.e. how far along the group's paths have run (0.0 for an empty group). */
+float pathmanGetMaxCursorTime(struct PathManClientData *group) {
+    int itemCount = group->count;
     int itemIndex;
-    float maxValue = f32Zero2;
+    float maxCursorTime = f32Zero2;
 
     for (itemIndex = 0; itemIndex < itemCount; itemIndex++) {
-        void **items = *(void ***)((char *)arg0 + 4);
-        void *item = items[itemIndex];
-        void *itemData = *(void **)((char *)item + 0x28);
-        float value = *(float *)((char *)itemData + 0xC);
+        void **items = group->items;
+        void *cursor = *(void **)((char *)items[itemIndex] + 0x28);
+        float cursorTime = *(float *)((char *)cursor + 0xC);
 
-        maxValue = (maxValue > value) ? maxValue : value;
+        maxCursorTime = (maxCursorTime > cursorTime) ? maxCursorTime : cursorTime;
     }
 
-    return maxValue;
+    return maxCursorTime;
 }
 #pragma scheduling on
 extern void catalogSelectEntry(int, void *);
