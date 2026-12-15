@@ -4046,7 +4046,7 @@ AllocTrack__Q46nw4hbm3snd6detail20MmlSeqTrackAllocatorFPQ46nw4hbm3snd6detail9Seq
 FreeTrack__Q46nw4hbm3snd6detail20MmlSeqTrackAllocatorFPQ46nw4hbm3snd6detail8SeqTrack = .text:0x800EE39C; // type:function size:0x8C
 fn_800EE428 = .text:0x800EE428; // type:function size:0xC
 fn_800EE434 = .text:0x800EE434; // type:function size:0x8
-fn_800EE43C = .text:0x800EE43C; // type:function size:0x40
+deleteObjectIfDeleting11 = .text:0x800EE43C; // type:function size:0x40
 CloseNANDSoundArchive = .text:0x800EE47C; // type:function size:0x74
 initRemoteSpeaker = .text:0x800EE4F0; // type:function size:0x78
 resetRemoteSpeaker = .text:0x800EE568; // type:function size:0x80
