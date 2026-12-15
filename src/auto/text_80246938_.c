@@ -178,7 +178,7 @@ s32 fn_80246938(void) {
 }
 #pragma opt_propagation reset
 
-int fn_80246AA8(int object, int deleteFlag) {
+int freeObjectWhenDeleting(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668((void *)object);
     return object;
