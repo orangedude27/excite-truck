@@ -478,12 +478,12 @@ extern void LoadIntOptionValue(int, void *, void *);
 #pragma scheduling on
 int fn_8020921C(void) {
     struct Config { int pad; int value; unsigned int version; };
-    extern struct Config lbl_8048929C;
+    extern struct Config gNoSoundMessageRecord;
     extern unsigned int cacheGeneration;
     extern void resolveLocalizedMessage(void);
-    if (lbl_8048929C.version != cacheGeneration)
+    if (gNoSoundMessageRecord.version != cacheGeneration)
         resolveLocalizedMessage();
-    return lbl_8048929C.value;
+    return gNoSoundMessageRecord.value;
 }
 /* Trivial mixer helper: returns the supplied value advanced by 4. */
 int fn_80209260(int value) { return value + 4; }

@@ -4,17 +4,17 @@
 extern void fn_8000D838(void *);
 extern void initLocalizedMessage(void *, void *);
 extern int lbl_8055EDA0;
-extern char lbl_8048929C[];
+extern char gNoSoundMessageRecord[];
 extern char lbl_8033C1B0[];
 void initNoSoundMessageModule(void) {
     /* __sinit_ thunk (registered in .ctors at 0x802ED380): hang this module's
      * static-destructor node (lbl_8055EDA0) on the runtime's global chain via
      * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the
-     * "Sound:NoSound" lazy-lookup handle record at lbl_8048929C: key = the name
+     * "Sound:NoSound" lazy-lookup handle record at gNoSoundMessageRecord: key = the name
      * string lbl_8033C1B0, cached handle = none,
      * token = ~current generation counter (cacheGeneration). */
     fn_8000D838(&lbl_8055EDA0);
-    initLocalizedMessage(lbl_8048929C, lbl_8033C1B0);
+    initLocalizedMessage(gNoSoundMessageRecord, lbl_8033C1B0);
 }
 
 #pragma force_active on
