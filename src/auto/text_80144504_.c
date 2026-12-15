@@ -140,32 +140,19 @@ void GXInitLightAttnA_80144B44(void *attn, f32 aa, f32 ab, f32 ac) {
 
 #pragma push
 #pragma scheduling full
-void fn_80144B54(void *dst, void *src) {
-    int l, k, j, i, h, g, f, e, d, c, b, a;
-    d = *(volatile int *)((char *)src + 0xC);
-    c = *(volatile int *)((char *)src + 0x8);
-    b = *(volatile int *)((char *)src + 0x4);
-    a = *(volatile int *)((char *)src + 0x0);
-    e = *(volatile int *)((char *)src + 0x10);
-    f = *(volatile int *)((char *)src + 0x14);
-    g = *(volatile int *)((char *)src + 0x18);
-    h = *(volatile int *)((char *)src + 0x1C);
-    i = *(volatile int *)((char *)src + 0x20);
-    j = *(volatile int *)((char *)src + 0x24);
-    k = *(volatile int *)((char *)src + 0x28);
-    l = *(volatile int *)((char *)src + 0x2C);
-    *(int *)((char *)dst + 0x0) = a;
-    *(int *)((char *)dst + 0x4) = b;
-    *(int *)((char *)dst + 0x8) = c;
-    *(int *)((char *)dst + 0xC) = d;
-    *(int *)((char *)dst + 0x10) = e;
-    *(int *)((char *)dst + 0x14) = f;
-    *(int *)((char *)dst + 0x18) = g;
-    *(int *)((char *)dst + 0x1C) = h;
-    *(int *)((char *)dst + 0x20) = i;
-    *(int *)((char *)dst + 0x24) = j;
-    *(int *)((char *)dst + 0x28) = k;
-    *(int *)((char *)dst + 0x2C) = l;
+void fn_80144B54(int *dst, const int *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+    dst[6] = src[6];
+    dst[7] = src[7];
+    dst[8] = src[8];
+    dst[9] = src[9];
+    dst[10] = src[10];
+    dst[11] = src[11];
 }
 #pragma pop
 /* Odd smoothstep: clamps x to [-1,1] and returns sign(x) * (3x^2 - 2x^3), the
