@@ -47,7 +47,7 @@ extern void Abend_Log(const char *, ...);
 extern void rmemcardDeleteFile(const char *);
 extern int dispatchNandRequest(int);
 extern char nandRequestTable[];
-extern void fn_802E86D4(void);
+extern void startNandSaveManager(void);
 extern void nandSaveDeinit(void);
 extern int processNandRequestEntry(void *);
 extern void PumpSystemTasks(void);
@@ -57,7 +57,7 @@ extern char sRmemcardDeleteFailedMsg[];
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void fn_802E86D4(void) {
+extern "C" void startNandSaveManager(void) {
 #define gNandSaveInterface lbl_80560024
 #define gNandSaveActive lbl_80560028
     /* Start the NAND-save manager (virtual slot 0x8) and mark it initialized;
@@ -69,7 +69,7 @@ extern "C" void fn_802E86D4(void) {
 #undef gNandSaveInterface
 }
 #pragma cplusplus on
-/* Leave the NAND-save subsystem: call the interface's shutdown virtual (slot 0xC) and clear the active flag; paired with the startup call in fn_802E86D4. */ /* NandSave_Deinit: leave the NAND-save subsystem by calling the interface's shutdown virtual (slot 0xC) and clearing the active flag; paired with fn_802E86D4's startup. */ extern "C" void nandSaveDeinit(void) {
+/* Leave the NAND-save subsystem: call the interface's shutdown virtual (slot 0xC) and clear the active flag; paired with the startup call in startNandSaveManager. */ /* NandSave_Deinit: leave the NAND-save subsystem by calling the interface's shutdown virtual (slot 0xC) and clearing the active flag; paired with startNandSaveManager's startup. */ extern "C" void nandSaveDeinit(void) {
 #define gNandSaveInterface lbl_80560024
 #define gNandSaveActive lbl_80560028
     /* Leave the NAND-save subsystem: call the interface's shutdown callback and clear its active flag. */
@@ -130,7 +130,7 @@ void rmemcardYield(void) {
 }
 
 #define nandSaveRefCount lbl_8056002C
-#define nandSaveInit fn_802E86D4
+#define nandSaveInit startNandSaveManager
 /* Enter the NAND-save subsystem: on first use (refcount 0) start it lazily, then
  * increment the user count. Paired with nandSaveLeave (leave), which decrements and
  * shuts the subsystem down when the count reaches zero. */
