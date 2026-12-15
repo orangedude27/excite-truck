@@ -2969,7 +2969,7 @@ extern "C" s32 fn_80142B94(s32, s32, s32);
 extern "C" s32 fn_80142BB4(RingBuf8013D2C4 *);
 extern "C" void *ringBufPushSlot(void *);
 extern "C" void *fn_80142C28(void *, void *);
-extern "C" void fn_80142C5C(void *, u8 *);
+extern "C" void initCarEntryFromModel(void *, u8 *);
 extern "C" u8 *fn_80142C9C(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
 extern "C" f32 kZeroScalar, lbl_80561498, lbl_805614FC, lbl_80561588;
@@ -3006,7 +3006,7 @@ extern "C" void fn_80141574(char *arg0) {
                 if (fn_801B306C() <= f31) {
                     if (((s32 (*)(void *, f32))fn_80142D34)(self, f30) == 0 && *(void **)(e + 0x104) == 0 && fn_8013D1F0(i) > 0) {
                         *(void **)(e + 0x104) = fn_80142C9C((u8 *)self, i);
-                        fn_80142C5C(e, (u8 *)getRegisteredObject(i));
+                        initCarEntryFromModel(e, (u8 *)getRegisteredObject(i));
                     }
                     flag = 0;
                     if (*(void **)(e + 0x104) != 0) {
@@ -3854,7 +3854,7 @@ extern "C" void *fn_80142C28(void *manager, void *current) {
 }
 
 #pragma dont_inline off
-extern "C" void fn_80142C5C(void *out, u8 *car) {
+extern "C" void initCarEntryFromModel(void *out, u8 *car) {
     /* Store (model->0x30 - model->0x2C) into out+0x128, using the model looked up from the car's id at +0x59C. */
     void *model = mrModelGetInstanceGroupList(*(s32 *)(car + 0x59C));
     *(f32 *)((u8 *)out + 0x128) = *(f32 *)((u8 *)model + 0x30) - *(f32 *)((u8 *)model + 0x2C);
