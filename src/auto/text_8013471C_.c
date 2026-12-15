@@ -644,7 +644,7 @@ s32 fn_80134F40(void) {
     return driver;
 }
 #pragma scheduling on
-s32 fn_80135038(s32 object, s32 deleteFlag) {
+s32 freeRing3CppObjectIfDeletingFlagged(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
