@@ -88,7 +88,7 @@ extern int gEmitterNameCount;
 extern void *memset(void *, int, unsigned int);
 extern void drawModPoolWaveModels(void);
 extern void DrawList_beginOrthoDefault(void);
-extern void fn_802C92D8(void);
+extern void DrawList_endOrtho(void);
 extern void getPlayerViewportRect(int *, int *, int *, int *, int);
 extern void drawSolidScreenQuad(int, int, int, int, int);
 extern float lbl_805646B0;
@@ -262,7 +262,7 @@ loop:
             getPlayerViewportRect(&left, &top, &right, &bottom, entryIndex);
             drawSolidScreenQuad(left, top, right, bottom, *(int *)((char *)screenRectTab + byteOffset));
         }
-        fn_802C92D8();
+        DrawList_endOrtho();
     }
     entryIndex++;
     *(int *)((char *)screenRectTab + byteOffset) = clearValue;

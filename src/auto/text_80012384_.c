@@ -27,7 +27,7 @@ extern float lbl_80560348;
 extern int screenWidthPx;
 extern int screenHeightPx;
 extern void DrawList_beginOrthoDefault(void);
-extern void fn_802C92D8(void);
+extern void DrawList_endOrtho(void);
 extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void releaseArtSet(void *);
 extern void fn_80128668(void *);
@@ -52,7 +52,7 @@ extern void fn_80128668(void *);
     color = ((int)(lbl_80560348 * opacity) > 0) ? (int)(lbl_80560348 * opacity) : 0;
     color = (color >= 0xff ? 0xff : color);
     drawSolidScreenQuad(-0x14, -0x14, screenWidthPx + 0x14, screenHeightPx + 0x14, color << 24);
-    fn_802C92D8();
+    DrawList_endOrtho();
 }
 #pragma pop
 

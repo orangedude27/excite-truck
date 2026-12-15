@@ -114,7 +114,7 @@ extern void setCameraProjection(float, float, float);
 extern void gxDrawPicture(int, float, float, float, float, float, int);
 extern void DrawList_beginOrthoDefault(void);
 extern void drawSolidScreenQuad(int, int, int, int, int);
-extern void fn_802C92D8(void);
+extern void DrawList_endOrtho(void);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern float getTextWidth(int, char *, float);
 extern void gameStrcat(char *, char *);
@@ -198,7 +198,7 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
     {
       DrawList_beginOrthoDefault();
       drawSolidScreenQuad(0, 0, (int)w, (int)h, 0xFF000000);
-      fn_802C92D8();
+      DrawList_endOrtho();
     }
     s = b->title;
     desc = b->desc;
@@ -397,7 +397,7 @@ void fn_8024590C(int *a, int *b)
   {
     DrawList_beginOrthoDefault();
     drawSolidScreenQuad(0, 0, (int) w, (int) h, 0xFF000000);
-    fn_802C92D8();
+    DrawList_endOrtho();
   }
   s = (char *) b[0];
   split = (char *) b[1];

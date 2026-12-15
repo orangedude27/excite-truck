@@ -764,7 +764,7 @@ void DrawList_beginOrthoDefault(void) {
 
 /* Tail-call wrapper for DrawList_RestoreNormalMode: restores the
  * normal GX render mode and reapplies the saved matrix state if pending. */
-void fn_802C92D8(void) {
+void DrawList_endOrtho(void) {
     DrawList_RestoreNormalMode();
 }
 
@@ -806,7 +806,7 @@ void drawFullscreenQuad(int color) {
 #define screenHeight sScreenHeight
     DrawList_beginOrthoDefault();
     drawSolidScreenQuad(0, 0, screenWidth, screenHeight, color);
-    fn_802C92D8();
+    DrawList_endOrtho();
 #undef screenHeight
 #undef screenWidth
 }
@@ -1266,7 +1266,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
             DrawList_beginOrthoDefault();
             drawSolidScreenQuad(0, 0, sideBarWidth, screenHeight, 0xFF000000);
             drawSolidScreenQuad(screenWidth - sideBarWidth, 0, screenWidth, screenHeight, 0xFF000000);
-            fn_802C92D8();
+            DrawList_endOrtho();
         }
     }
     if ((unsigned char)sLetterboxMode != 0) {
@@ -1276,7 +1276,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
             DrawList_beginOrthoDefault();
             drawSolidScreenQuad(0, 0, screenWidth, topBarHeight, 0xFF000000);
             drawSolidScreenQuad(0, screenHeight - topBarHeight, screenWidth, screenHeight, 0xFF000000);
-            fn_802C92D8();
+            DrawList_endOrtho();
         }
     }
     gViewMode = 0;
