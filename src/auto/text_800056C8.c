@@ -588,7 +588,7 @@ s32 freeObjectWhenFlagged(s32 object, s32 deleteFlag) {
     return object;
 }
 
-s32 fn_80006020(s32 object, s32 shouldDestroy) {
+s32 deleteObjectWhenFlagged(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
