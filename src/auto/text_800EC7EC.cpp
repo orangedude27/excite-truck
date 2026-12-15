@@ -1495,12 +1495,12 @@ extern "C" u32 fn_800ED008(void) { return 1; }
  * fills it in, so this always reports true. */
 extern "C" u32 fn_800ED010(void) { return 1; }
 
-extern "C" s32 deleteSoundElement(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-dtor helper for nw4hbm snd: frees the element through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" s32 deleteSoundElement(s32 element, s32 flag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (element != 0 && flag > 0) {
         fn_80128668_noarg();
     }
-    return object;
+    return element;
 }
 
 #pragma dont_inline on
