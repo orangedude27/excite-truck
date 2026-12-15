@@ -12730,9 +12730,9 @@ void fn_80072A98(void *arg0) {
 
 void btaDmRmtNameNotifyCback(u8 *bdAddr, u8 *devClass, u8 *bdName) {
     /* BTA DM remote-name notification callback: cache the resolved name in the
-     * search control block (bta_dm_search_cb / lbl_803C0B98 + 0x20), then
-     * unregister this one-shot callback from the BTM stack. */
-    strncpy((char *)lbl_803C0B98 + 0x20, (char *)bdName, 0x1F);
+     * search control block's peer_name buffer, then unregister this one-shot
+     * callback from the BTM stack. */
+    strncpy((char *)DM_SCB_PEER_NAME, (char *)bdName, 0x1F);
     BTM_SecDeleteRmtNameNotifyCallback(btaDmRmtNameNotifyCback);
 }
 
