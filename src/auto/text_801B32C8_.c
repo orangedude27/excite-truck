@@ -221,7 +221,7 @@ s32 handleReplayCollisionEvent(void *payload) {
    collisionSoundManager is the global collision-sound manager; resetCollisionSoundRecord clears its
    16 per-pair sound records (played object / key / time). gLastCollisionSoundFrame is the
    8-entry table of last-play times by sound id, zeroed so a sound can retrigger. */
-void resetAllCollisionSounds(void) {
+/* On game restart, reset the collision-sound manager's per-pair records and zero the last-play frame table. */ void resetAllCollisionSounds(void) {
     resetCollisionSoundRecord((void*)collisionSoundManager);
     memset(gLastCollisionSoundFrame, 0, 0x20);
 }
