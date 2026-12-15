@@ -383,7 +383,7 @@ s32 getCounterIndexByKey(const char* key) {
 }
 /* ACHV archive-block callback: when notified with event 0 or 2, clear the whole
    achievements statistics array (all four per-profile blocks). */
-void achievementsBlockCallback(s32 event) {
+/* ACHV archive-block callback: on event 0 or 2 clears the cached achievement statistics of every profile. */ void achievementsBlockCallback(s32 event) {
     if (event == 2)
         goto reset;
     if (event < 2) {
