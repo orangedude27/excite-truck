@@ -551,7 +551,7 @@ void fn_801E6E9C(AnimPlayer *obj, float dt)
     MRModel_SubmitInstanceAt(*(s32*)animNode, scratch, entryId, -1);
 }
 #pragma scheduling reset
-s32 fn_801E7650(void *arg0) {
+s32 isAnimClipFinished(void *arg0) {
 #define mCurrentEntry ((u8 *)arg0 + 0x10)
 #define mIndex ((u8 *)arg0 + 0x18)
 #define mTime ((u8 *)arg0 + 0x38)

@@ -2160,7 +2160,7 @@ extern "C" f32 readFrameTime(void);
 extern "C" u8 *fn_801E8718(s32);
 extern "C" f32 PSVECSquareDistance(const void *, const void *);
 extern "C" void fn_801E6E9C(void *, f32);
-extern "C" s32 fn_801E7650(void *);
+extern "C" s32 isAnimClipFinished(void *);
 extern "C" s32 fn_801E7698(void);
 extern "C" void fn_80203FF8(void);
 /* Once per frame the stage's distance-controlled animations -- the objects
@@ -2245,7 +2245,7 @@ extern "C" void fn_80203FF8(void);
         fn_801E6E9C(*(void **)(node + 0x30), dt);
         /* A node with several clips picks a fresh one once the running clip
          * reaches its end; a stopped one is simply held at no clip. */
-        if (*(s32 *)(node + 0x54) > 1 && fn_801E7650(*(void **)(node + 0x30)) != 0) {
+        if (*(s32 *)(node + 0x54) > 1 && isAnimClipFinished(*(void **)(node + 0x30)) != 0) {
             s32 state2 = *(s32 *)(node + 0x60);
             if (state2 != 1) {
                 s32 clip = ((s32 (*)(s32, s32, s32))randomIntInRange)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
