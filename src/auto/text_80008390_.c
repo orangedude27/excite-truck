@@ -8,7 +8,7 @@ typedef signed char s8;
 typedef float f32;
 extern void *getSceneState(void);
 extern s32 getCameraFlags(void);
-extern void fn_8026E204(s32);
+extern void setCameraFlags(s32);
 #pragma small_data off
 typedef struct { s32 *data; s32 count; char pad[0x40]; } IdList;
 extern IdList lbl_8034F3D0;
@@ -202,7 +202,7 @@ void fn_80008618(s32 mask) {
     s32 result = value | mask;
     if (value & mask)
         result = value & ~mask;
-    fn_8026E204(result);
+    setCameraFlags(result);
 }
 #pragma dont_inline reset
 

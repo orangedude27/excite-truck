@@ -1479,7 +1479,7 @@ void fn_8026DDD8(s32 arg0) {
     }
 }
 #pragma pop
-void fn_8026E204(void* flags) {
+void setCameraFlags(void* flags) {
     /* Set the camera behavior flag mask (cameraFlags); bits 0/1/2 toggle camera features. */
     cameraFlags = flags;
 }
