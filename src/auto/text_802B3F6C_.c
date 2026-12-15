@@ -756,24 +756,27 @@ record_test:
     if (hasMoreTables)
         goto outer_loop;
 }
-#pragma use_lmw_stmw on
-#pragma scheduling on
-#pragma pop
-#pragma dont_inline on
+#pragma push
+#pragma scheduling 603
+#pragma inline_depth(0)
 void *fn_802B4F10(void *out, int x, int y, int a, int b) {
     int result = 0;
     int r = fn_802B40B0(a, b);
     if (r != 0) {
         int idx = (((x & 0x1F) + ((y << 5) & 0x3E0)) << 3);
         int *p = (int *)(r + idx);
+        int *item;
         *(int *)out = p[1];
-        result = p[0];
-        if (((int *)p[0])[1] > 0) return (void *)result;
-        result = 0;
+        item = (int *)p[0];
+        if (item[1] > 0) {
+            result = (int)item;
+        } else {
+            result = 0;
+        }
     }
     return (void *)result;
 }
-#pragma dont_inline reset
+#pragma pop
 typedef struct { int *ptr; int value; } Slot;
 typedef struct { char *data; int count; } Entry;
 typedef struct { int a, b, c, d; } EtOut;
