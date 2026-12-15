@@ -623,11 +623,12 @@ void fn_80018794(void) {
     gForcedEntryCount = (void*)atoi();
 }
 
-void setForceChassisName(const char* source) {
-    /* Copy the "force_chassis" default string into the 64-byte DAV default buffer, forcing a NUL if it fills. */
+void setForceChassisName(const char* chassisName) {
+    /* Copy the config's "force_chassis" name into the 64-byte chassis-name buffer
+     * (gChassisNameBuf); force a NUL into the last byte if the input fills it. */
     int remaining = 0x40;
-    volatile char* destination = (volatile char*)lbl_80357DC0;
-    while ((*destination++ = *source++) != '\0') {
+    volatile char* destination = (volatile char*)gChassisNameBuf;
+    while ((*destination++ = *chassisName++) != '\0') {
         if (--remaining > 0) {
             continue;
         }
