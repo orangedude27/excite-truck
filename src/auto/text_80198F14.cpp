@@ -127,7 +127,6 @@ inline void fn_8019AC44_compat(f32* a, f32* b, f32 c) {}
 static inline void fn_8019AC44_3(f32* a, f32* b, f32 c) {}
 extern char sCollisionGroupVtable[];
 extern void resetShapeContactCache();
-extern "C" s32 intersectRaySphere(s32, s32, s32, s32, void*, void*, f32);
 extern "C" f64 mslSqrt(f32);
 extern "C" void initBaseShape(void*, s32, s32);
 extern char sSphrShapeVtable[];
