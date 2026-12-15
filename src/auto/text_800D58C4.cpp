@@ -726,13 +726,13 @@ extern "C" void* __ct__Q34nw4r3lyt8DrawInfoFv(void* drawInfo) {
     return drawInfo;
 }
 
-extern "C" s32 freeRingObjectIfDeleting(s32 object, s32 deleteFlag) {
+/* Deleting destructor (trivial dtor) for an object allocated from memory-ring source 3: when deleteFlag > 0, free the object with MemFreeRing(object, 3); always return the pointer. */ extern "C" s32 freeRingObjectIfDeleting(s32 self, s32 deleteFlag) {
     /* CodeWarrior deleting destructor for an object allocated from memory-ring source 3:
        when the object is being deleted, free its block with MemFreeRing(object, 3)
        (fn_80128668), then return the pointer. */
     extern s32 fn_80128668(void);
-    if (object != 0 && deleteFlag > 0) ((void (*)(void *))fn_80128668)((void *)object);
-    return object;
+    if (self != 0 && deleteFlag > 0) ((void (*)(void *))fn_80128668)((void *)self);
+    return self;
 }
 
 #pragma push
