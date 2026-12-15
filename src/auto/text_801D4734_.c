@@ -1221,7 +1221,7 @@ int fn_801D5A68(void *sequence) {
     return 0;
 }
 
-extern char lbl_80338D20[];
+extern char vtable_Obstacle_ASE[];
 /* Initialize an object with primary/secondary vtables and two inline buffer descriptors at +0x10/+0x70. */
 void initObstacleASE(void *object) {
     char *base;
@@ -1232,7 +1232,7 @@ void initObstacleASE(void *object) {
     int initialCount1;
     int capacity2;
     base = object;
-    vtable = lbl_80338D20;
+    vtable = vtable_Obstacle_ASE;
     *(void **)base = vtable;
     zero = 0;
     inlineBuffer1 = base + 0x1C;
@@ -1255,7 +1255,7 @@ void *fn_801D5AF0(void *arg0, int arg1) {
     void *table2;
     void *table;
     if (arg0 != 0) {
-        table = lbl_80338D20;
+        table = vtable_Obstacle_ASE;
         table2 = (char *)table + 0x38;
         *(void **)arg0 = table;
         *(void **)((char *)arg0 + 4) = table2;
