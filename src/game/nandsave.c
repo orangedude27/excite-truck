@@ -69,7 +69,7 @@ extern "C" void fn_802E86D4(void) {
 #undef gNandSaveInterface
 }
 #pragma cplusplus on
-/* NandSave_Deinit: leave the NAND-save subsystem by calling the interface's shutdown virtual (slot 0xC) and clearing the active flag; paired with fn_802E86D4's startup. */ extern "C" void nandSaveDeinit(void) {
+/* Leave the NAND-save subsystem: call the interface's shutdown virtual (slot 0xC) and clear the active flag; paired with the startup call in fn_802E86D4. */ /* NandSave_Deinit: leave the NAND-save subsystem by calling the interface's shutdown virtual (slot 0xC) and clearing the active flag; paired with fn_802E86D4's startup. */ extern "C" void nandSaveDeinit(void) {
 #define gNandSaveInterface lbl_80560024
 #define gNandSaveActive lbl_80560028
     /* Leave the NAND-save subsystem: call the interface's shutdown callback and clear its active flag. */
