@@ -24,7 +24,7 @@ extern float lbl_80562934, lbl_80562938, lbl_8056293C, lbl_80562940, lbl_8056294
 }
 
 extern "C" void integrateParticlePositions(void *);
-extern "C" void fn_801C1364(int);
+extern "C" void solveParticleConstraints(int);
 extern "C" void fillParticleSimOutputs(void*);
 extern "C" void stepParticleSim(int);
 extern "C" int operatorNew(int, int *);
@@ -203,7 +203,7 @@ extern "C" float lbl_80562904, lbl_8056290C, lbl_80562918, lbl_8056291C, lbl_805
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_801C1364(int arg0)
+void solveParticleConstraints(int arg0)
 {
   char *base = (char *) arg0;
   int iter;
@@ -475,14 +475,14 @@ void fn_801C1364(int arg0)
 extern void stepParticleSim(int);
 #pragma force_active on
 void integrateParticlePositions(void *);
-void fn_801C1364(int);
+void solveParticleConstraints(int);
 void fillParticleSimOutputs(void*);
 void stepParticleSim(int arg0);
 extern "C" void integrateParticlePositions(void *);
-extern "C" void fn_801C1364(int);
+extern "C" void solveParticleConstraints(int);
 extern "C" void fillParticleSimOutputs(void*);
 #define IntegrateParticles integrateParticlePositions  // advance particle positions from velocity/acceleration
-#define SolveConstraints   fn_801C1364  // two passes of link/distance constraint corrections
+#define SolveConstraints   solveParticleConstraints  // two passes of link/distance constraint corrections
 #define WriteOutputs       fillParticleSimOutputs  // fill the output vectors
 #pragma dont_inline on
 // Run one particle-simulation step: integrate positions, solve constraints, then write outputs.
