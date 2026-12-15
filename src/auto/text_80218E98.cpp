@@ -9450,7 +9450,7 @@ extern "C" void drawSwfElement(void *element) {
 #pragma pop
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" void *sJ2DTextBoxVtable[];
-extern "C" s32 fn_8022882C(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteObjectIfFlaggedAndReturn(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668((void *)object);
     return object;
