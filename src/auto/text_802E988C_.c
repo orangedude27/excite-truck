@@ -13,7 +13,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED61C = constructRmemcardModule;
 /* Static constructor for the rmemcard (NAND save) module: register the module's
  * static object for destruction, then reset its async state machine (state 0,
  * first async step 1). */
-void constructRmemcardModule(void) {
+/* Static constructor for the rmemcard (NAND save) module: register its static destructor record, then reset the async state machine (state 0, first async step 1). */ void constructRmemcardModule(void) {
 #define registerStaticDtor fn_8000D838
 #define gRmemcardStatic lbl_80560018
 #define gRmemcardAsyncState lbl_80507288
