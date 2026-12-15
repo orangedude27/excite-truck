@@ -710,19 +710,17 @@ extern const f64 lbl_805617F8;
 extern f32 hitDirectionMagnitudeFloor;
 extern f64 mslSqrt(f32, f32, f32);
 f32 PSVECDotProduct(void *, void *);
-#pragma push
+#pragma scheduling 603
 #pragma processor 750
-#pragma dont_inline on
-s32 fn_8015F7A0(s32 arg0, void *arg1, void *arg2)
+s32 fn_8015F7A0(s32 arg0, void * __restrict arg1, void * __restrict arg2)
 {
-  f32 scale = ((f32) (arg0 & 0xFFFFFFFF)) * lbl_805617E4;
-  f32 t = (PSVECDotProduct(arg1, arg2) - lbl_805617EC) / lbl_805617F0;
-  f32 clamp = lbl_805617E8;
+  f32 scale = ((f32) arg0) * lbl_805617E4;
+  f32 t = (PSVECDotProduct(arg1, arg2) - (-40.0f / 3.0f)) / (80.0f / 3.0f);
+  f32 clamp = 1.0f;
   clamp = (clamp < t) ? (clamp) : (t);
-  clamp = (clamp > lbl_805617D4) ? (clamp) : (lbl_805617D4);
+  clamp = (clamp > 0.0f) ? (clamp) : (0.0f);
   return (s32) ((-scale) + (clamp * (scale - (-scale))));
 }
-#pragma pop
 extern f32 sSpectrumBinScale;
 extern f32 lbl_805617DC;
 extern f32 lbl_80561808;
