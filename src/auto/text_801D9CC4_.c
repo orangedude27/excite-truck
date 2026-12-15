@@ -92,17 +92,17 @@ extern int strcmp(const char *, const char *);
 }
 
 #pragma scheduling invalid_target
-void initTableCatalog(void *catalog, int *table) {
+/* Initializes a parsed-table catalog: raw table at +0, pointer to its first 0x18-byte entry at +4 when the table is non-null and has entries, zero at +8, default float at +0xC. */ void initTableCatalog(void *self, int *entries) {
     /* Initialize a parsed-table catalog object: +0 raw table, +4 pointer to its first 0x18-byte entry (when count > 0), +8 zero, +0xC default float. */
-    float defaultValue = lbl_80562B38;
-    int tableIsNull = (table == 0);
-    *(int **)catalog = table;
-    *(int *)((char *)catalog + 8) = 0;
-    *(float *)((char *)catalog + 0xC) = defaultValue;
-    if (!tableIsNull && *table > 0)
-        *(int *)((char *)catalog + 4) = (int)(table + 1);
+    float defaultWeight = lbl_80562B38;
+    int entriesMissing = (entries == 0);
+    *(int **)self = entries;
+    *(int *)((char *)self + 8) = 0;
+    *(float *)((char *)self + 0xC) = defaultWeight;
+    if (!entriesMissing && *entries > 0)
+        *(int *)((char *)self + 4) = (int)(entries + 1);
     else
-        *(int *)((char *)catalog + 4) = 0;
+        *(int *)((char *)self + 4) = 0;
 }
 #pragma scheduling on
 #pragma use_lmw_stmw off
