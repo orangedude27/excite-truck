@@ -1848,7 +1848,7 @@ void installDronePoolTable(void* poolTable) {
     *(int*)((char*)poolTable + 0x4C0) = 0;
 }
 
-extern "C" void* clearDronePoolTable(void* pool, int shouldFree) {
+/* Clear the global drone pool table pointer; when shouldFree > 0 also free the pool object through the ring heap. */ extern "C" void* clearDronePoolTable(void* pool, int shouldFree) {
     /* Clear the global pool pointer; optionally free the pool object. */
     if (pool != 0) {
         s_dronePoolTable = 0;
