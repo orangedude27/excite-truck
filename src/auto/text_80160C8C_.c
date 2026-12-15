@@ -1244,7 +1244,7 @@ extern "C" s32 fn_80161C70(void) {
    answers with), and LoadIntOptionValue writes the value it is handed back into the
    table when that option isn't in it yet, so an option that was never written
    reads back as the default 1. */
-s32 getTutorialLevel(void) {
+/* Read the current player's "tutorial_level" option, defaulting to 1 when it was never written. */ s32 getTutorialLevel(void) {
 #define OPT_TUTORIAL_LEVEL sTutorialLevelName /* points at the name "tutorial_level" */
 #define OPTIONS_SECTION_PLAYER0 12      /* [PLAYER0]; + player index picks [PLAYER<n>] */
     s32 tutorialLevel;
