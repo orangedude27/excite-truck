@@ -540,7 +540,7 @@ extern void fn_8026213C(void *);
 extern void fn_80261688(void *, s32, s32, s32);
 extern void fn_80260E04(s32 *, s32 *);
 extern void selectorHideAllWindowGroups(void);
-extern void fn_80261A40(s32);
+extern void selectChallengeOption(s32);
 extern s32 selectorMoveCursorUp(void);
 extern s32 selectorMoveCursorDown(void);
 extern s32 selectorOpenGroup(void *);
@@ -622,7 +622,7 @@ extern "C" void fn_80260954(s32 arg0) {
       
           fn_80261AE8(&sp8, frame.header[4]);
           fn_80261A7C(&frame.objects[0], (s32)selectorHideAllWindowGroups);
-          fn_80261A18(&frame.objects[1], (s32)fn_80261A40);
+          fn_80261A18(&frame.objects[1], (s32)selectChallengeOption);
       
           value = *(s32 *)(u32)fn_80261A08(frame.bufB, 0);
            fn_802619E8(&frame.objects[2], (s32)(stringBase + 0x1B8), value);
@@ -1266,7 +1266,7 @@ void fn_80261A18(void *arg0, s32 arg1) {
     item->b = 0;
 }
 
-void fn_80261A40(s32 selection) {
+void selectChallengeOption(s32 selection) {
     /* Menu callback: set the challenge-select flag when the selected index is 2. */
     uiAnimeScriptGetSetValue();
     *(signed char*)&sChallengeSelectActive = (selection - 2) == 0;
@@ -1370,7 +1370,7 @@ extern "C" void fn_80261AF0(s32 *arg0, s32 arg1)
         MenuEntry((const void *)&lbl_8055C418, getLocalizedText(lbl_80345E0C)),
         MenuEntry((const void *)&lbl_8055C420, getLocalizedText(buffer)),
         MenuEntry(13, -2),
-        MenuEntry(fn_80261A40),
+        MenuEntry(selectChallengeOption),
         *(MenuEntry *)lbl_80498F00
     };
 
