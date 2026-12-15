@@ -25255,16 +25255,15 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
     }
 }
 
-/* Compute the RFCOMM frame check sequence: an 8-bit CRC over length bytes of
-   buffer, seeded with 0xFF and using rfc_crctable, with the result complemented. */
+/* RFCOMM frame check sequence: CRC-8 (table rfcCrctable) over the first `length`
+   bytes of `buffer`, seeded with 0xFF and returned complemented. */
 u8 rfcCalcFcs(u16 length, u8 *buffer) {
-    u8 *crctable = rfcCrctable;
     u8 crc = 0xFF;
     u8 *ptr = buffer;
     u16 count = length;
+
     while (count-- != 0) {
-        crc = crctable[crc ^ *ptr];
-        ptr++;
+        crc = rfcCrctable[crc ^ *ptr++];
     }
     return (u8)(0xFF - crc);
 }
