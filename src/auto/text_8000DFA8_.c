@@ -263,13 +263,13 @@ void loadInterludeBannerResources(const char *artName, const char *valueFontName
     }
 }
 
-void fn_8000F3E8(const char *resourceName) {
+void loadContinuePromptArtSet(const char *resourceName) {
     /* Load the ArtSet for the given resource path and cache its handle in the global. */
     gContinuePromptArtSet = ArtSetGet(resourceName);
 }
 
 void fn_8000F40C(void) {
-    /* Release the global ArtSet created by fn_8000F3E8 and clear its pointer. */
+    /* Release the global ArtSet created by loadContinuePromptArtSet and clear its pointer. */
     if (gContinuePromptArtSet != 0) {
         releaseArtSet(gContinuePromptArtSet);
         gContinuePromptArtSet = 0;
@@ -518,7 +518,7 @@ u32 __repair_phase_id;
     ((void (*)(s32))initCountdown)((s32)(base + 0x200));
     ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
     ((void (*)(s32))fn_8000F440)((s32)(base + 0x228));
-    ((void (*)(s32))fn_8000F3E8)((s32)(base + 0x238));
+    ((void (*)(s32))loadContinuePromptArtSet)((s32)(base + 0x238));
     ((void (*)(s32))fn_8000F498)((s32)(base + 0x244));
     dashFont = loadFontTexture((s32)(base + 0x250));
     saveDataObject = (UnkF22C *)createSaveObject((s32)(base + 0x260));
