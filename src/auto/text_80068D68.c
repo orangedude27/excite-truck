@@ -5443,7 +5443,7 @@ void btu_task_msg_handler(void) {
     extern void hidh_proc_repage_timeout(TIMER_LIST_ENT *);
     extern void bta_sys_event(BT_HDR *);
     extern void fn_8007DEF4(void *);       /* SCO data: freed straight away */
-    extern void btm_rmt_name_request_timeout(void);         /* remote name request timed out */
+    extern void fn_8007C794(void);         /* remote name request timed out */
     extern void fn_8007AD38(void);         /* timer type 8: nothing to do */
     extern void fn_80095518(void *);       /* RFCOMM MFC / port timeout */
     extern void fn_8007141C(void);         /* bta_sys_timer_update() */
@@ -5536,7 +5536,7 @@ void btu_task_msg_handler(void) {
                     sdp_conn_timeout((tCONN_CB *)p_tle->param);
                     break;
                 case BTU_TTYPE_BTM_RMT_NAME:
-                    btm_rmt_name_request_timeout();
+                    fn_8007C794();
                     break;
                 case 8:
                     fn_8007AD38();
@@ -10966,7 +10966,7 @@ void btm_process_remote_name(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
 
 #pragma pop
 
-void btm_rmt_name_request_timeout(void) {
+void fn_8007C794(void) {
     /* Remote-name request timeout: fail the pending BTM and security-manager
      * name lookups with HCI_ERR_UNSPECIFIED. */
     btm_process_remote_name(0, 0, 0, HCI_ERR_UNSPECIFIED);
