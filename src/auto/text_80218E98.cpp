@@ -5347,14 +5347,14 @@ extern "C" void updateMenuSelectionTween(void *menu, s32 frameNow) {
     *(s32 *)*(void **)((u8 *)menu + 0x244) = index;
 }
 
-extern "C" void deactivateMenuWidget(void *self) {
+/* Deactivate this menu widget: run its virtual update (vf17, vtable slot +0x4C), then clear its active flag (+0x258). */ extern "C" void deactivateMenuWidget(void *menuWidget) {
     /* Deactivates this menu widget: runs its virtual update (vtable slot +0x4C) then clears its active flag (+0x258). */
     struct VfWidget {
         VfObj obj;          /* 0x00: vtable; slot +0x4C advances the widget */
         u8 pad_0x4[0x254];
         u8 active;          /* 0x258: nonzero while the widget is active */
     };
-    VfWidget *widget = (VfWidget *)self;
+    VfWidget *widget = (VfWidget *)menuWidget;
 
     widget->obj.vf17();
     widget->active = 0;
