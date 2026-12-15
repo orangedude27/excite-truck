@@ -251,12 +251,12 @@ s32 drawUiPointerPicture(void)
   ;
 }
 #pragma pop
-void renderThreeUiFrames(void) {
-    s32 pass = 1;
+/* Run the shared renderUiFrame update/draw pass three times. */ void renderThreeUiFrames(void) {
+    s32 passCount = 1;
     /* Run the shared update/draw pass three times. */
     do {
         renderUiFrame();
-    } while (pass++ < 3);
+    } while (passCount++ < 3);
 }
 
 #define sPrimaryGroup     sPrimaryUiGroup
