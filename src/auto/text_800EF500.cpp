@@ -3320,10 +3320,10 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800EF804(void* self,
     OSRestoreInterrupts(level);
 }
 
-extern "C" void setSurroundPan2Atomic(void* object, f32 value) {
+/* SeqPlayer::SetSurroundPan2: store mExtPan2 (+0x2C) atomically with interrupts disabled. */ extern "C" void setSurroundPan2Atomic(void* seqPlayer, f32 pan2) {
     /* Set the float field at offset 0x2C of object with interrupts disabled. */
     u32 level = OSDisableInterrupts();
-    *(f32*)((u8*)object + 0x2C) = value;
+    *(f32*)((u8*)seqPlayer + 0x2C) = pan2;
     OSRestoreInterrupts(level);
 }
 
