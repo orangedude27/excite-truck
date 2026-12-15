@@ -1744,7 +1744,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 extern "C" void freeArrayWithCallback(s32, void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
 #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
-extern "C" s32 deleteTrivialObjectIfDeleting3(s32 object, s32 deleteFlag) {
+/* Free the object through the C++ deallocator when deleteFlag is positive, then return it. */ extern "C" s32 deleteTrivialObjectIfDeleting3(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object through the
      * deallocator when deleteFlag is positive, then return the object pointer. */
     if (object != 0 && deleteFlag > 0) {
