@@ -224,9 +224,10 @@ void fn_8018185C(void *arg0, const float *arg1)
 {
   float *out = (float *) arg0;
   register float slope1;
-  float x;
   float y;
+  float x;
   float delta;
+  float out10;
   float denom;
   float first;
   float second;
@@ -236,14 +237,18 @@ void fn_8018185C(void *arg0, const float *arg1)
   float temp;
   float temp2;
   float temp3;
-  float out10;
-  temp2 = arg1[1];
+  float temp4;
+  float temp5;
+  float temp6;
+  temp4 = arg1[1];
+  temp2 = temp4;
   x = temp2;
   out[7] = x;
   out[6] = 1.35152f * arg1[5];
   out[10] = arg1[3];
   x = (x > 1e-05f) ? (x) : (1e-05f);
-  temp3 = arg1[3];
+  temp5 = arg1[3];
+  temp3 = temp5;
   delta = out[7] - temp3;
   temp = 5252.0f * arg1[0];
   y = 1.35152f * (temp / x);
@@ -252,9 +257,10 @@ void fn_8018185C(void *arg0, const float *arg1)
   denom = delta * delta;
   denom = (denom > 1e-05f) ? (denom) : (1e-05f);
   slope1 = (y - first) / denom;
+  temp6 = first + (slope1 * (temp3 * temp3));
   out[0] = slope1;
   out[1] = out[6] + (((-2.0f) * slope1) * temp3);
-  out[2] = first + (slope1 * (temp3 * temp3));
+  out[2] = temp6;
   out[8] = y / 8000.0f;
   out10 = out[10];
   x2 = arg1[4] - out10;
@@ -265,7 +271,7 @@ void fn_8018185C(void *arg0, const float *arg1)
   second = (second - t) / y2;
   out[4] = out[6] + (((-2.0f) * second) * out10);
   out[3] = second;
-  out[5] = t + (second * (out10 * out10));
+  out[5] = t + (second * ((0, out10 * out10)));
 }
 #pragma scheduling on
 
@@ -786,7 +792,7 @@ extern void *createModelHandle(void *, const char *, int);
 extern float *fn_801E3630(void *);
 extern void destroyModelHandle(void *);
 extern void *fn_801AE180(void);
-extern void *fn_8019FFD8(void *, void *, void *);
+extern void *initCollisionGroup(void *, void *, void *);
 extern void fn_801A0258(void *, V3 *, V3 *, float, float, float, float, float);
 extern void *initBoxShapeFromBounds(void *, void *, V3 *, void *, float, float, float, float, float);
 extern void fn_801A0444(void *, void *);
@@ -890,7 +896,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     self->rearZ = maxZ;
     obj = operatorNew(0x184, lbl_803325A0);
     if (obj != 0) {
-        obj = fn_8019FFD8(obj, self->frame, self);
+        obj = initCollisionGroup(obj, self->frame, self);
     }
     self->group = (CollisionGroupObj *)obj;
 

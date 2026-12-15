@@ -320,7 +320,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern float lbl_80562488;
     extern void *initBoxShapeFromBounds(void *, void *, void *, void *, float, float, float, float, float);
     extern void *fn_801A3DAC(void *, void *, void *, void *);
-    extern void *fn_8019FFD8(void *, void *, void *);
+    extern void *initCollisionGroup(void *, void *, void *);
     extern void fn_801A0258(void *, void *, void *);
     extern void fn_801A0444(void *, void *);
     extern void *getValueFile(void *);
@@ -745,7 +745,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         }
         object = operatorNew(0x184, names + 0x110);
         if (object != 0) {
-            object = fn_8019FFD8(object, p + 0x3C, self);
+            object = initCollisionGroup(object, p + 0x3C, self);
             fn_801A0258(object, p + 0x3C, p);
             fn_801A0258(object, p + 0x3C, p);
             object = initBoxShapeFromBounds(object, p + 0x3C, (void *)stack.v14c, self, x, y, z, f30, f28);
