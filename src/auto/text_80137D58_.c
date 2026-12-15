@@ -97,24 +97,24 @@ void fn_80137F2C(void) {
 
 #pragma dont_inline on
 /* Byte-swaps the two 32-bit fields at offsets 0x08 and 0x0C of an IDEAL_EXT_TIMING record. */
-void byteSwapIdealResTimingExt(void *arg0) {
-    unsigned char *base = (unsigned char *)arg0;
+/* Byte-swap the two 32-bit fields at offsets 0x08 and 0x0C of an IDEAL_EXT_TIMING record. */ void byteSwapIdealResTimingExt(void *record) {
+    unsigned char *bytes = (unsigned char *)record;
     unsigned char byte8;
     unsigned char byteC;
     unsigned char byte9;
     unsigned char byteD;
-    byte8 = base[8];
-    byte9 = base[9];
-    byteC = base[0xc];
-    byteD = base[0xd];
-    base[8] = base[0xb];
-    base[0xb] = byte8;
-    base[9] = base[0xa];
-    base[0xa] = byte9;
-    base[0xc] = base[0xf];
-    base[0xf] = byteC;
-    base[0xd] = base[0xe];
-    base[0xe] = byteD;
+    byte8 = bytes[8];
+    byte9 = bytes[9];
+    byteC = bytes[0xc];
+    byteD = bytes[0xd];
+    bytes[8] = bytes[0xb];
+    bytes[0xb] = byte8;
+    bytes[9] = bytes[0xa];
+    bytes[0xa] = byte9;
+    bytes[0xc] = bytes[0xf];
+    bytes[0xf] = byteC;
+    bytes[0xd] = bytes[0xe];
+    bytes[0xe] = byteD;
 }
 #pragma dont_inline reset
 
