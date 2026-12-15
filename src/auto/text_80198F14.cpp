@@ -3381,13 +3381,13 @@ extern "C" void* destroyCollisionGroup(void* group, s32 deleteSelf) {
     return group;
 }
 
-extern "C" s32 deleteObjectIfCounted(s32 item, s32 count) {
+/* Free obj as a C++ new-object (allocation source 3) when count is positive, then return obj. */ extern "C" s32 deleteObjectIfCounted(s32 obj, s32 count) {
     /* Return the item pointer unchanged; if it is non-null and count is
      * positive, free it through fn_80128668 as a side effect. */
-    if (item != 0 && count > 0) {
+    if (obj != 0 && count > 0) {
         fn_80128668();
     }
-    return item;
+    return obj;
 }
 
 extern "C" void fn_801A014C(void* parent) {
