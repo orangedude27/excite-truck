@@ -284,8 +284,8 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
 }
 #pragma pop
 #define EvalLinearCurve2D evalLinearCurve2D /* evaluate a 2D slope/intercept curve at an input value */
-void evalLinearCurve2D(void *arg0, float *outX, float *outY) {
-    /* Evaluate a 2D linear curve: each output is its intercept plus the input value times its slope. */
+/* Evaluate a 2D linear curve: each output is its intercept plus the input value times its slope. */
+void evalLinearCurve2D(void *curveData, float *outX, float *outY) {
     typedef struct {
         float *input;     /* 0x00 pointer to the input value */
         float slopeX;     /* 0x04 */
@@ -293,7 +293,7 @@ void evalLinearCurve2D(void *arg0, float *outX, float *outY) {
         float slopeY;     /* 0x0C */
         float interceptY; /* 0x10 */
     } LinearCurve2D;
-    LinearCurve2D *curve = (LinearCurve2D *)arg0;
+    LinearCurve2D *curve = (LinearCurve2D *)curveData;
     *outX = curve->interceptX + (*curve->input * curve->slopeX);
     *outY = curve->interceptY + (*curve->input * curve->slopeY);
 }
