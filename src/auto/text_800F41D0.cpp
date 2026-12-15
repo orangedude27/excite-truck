@@ -1293,11 +1293,11 @@ extern "C" s32 fn_800F4CC4(s32 object, s32 deleteFlag) {
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 deleteObjectIfDeleting15(s32 object, s32 deleteFlag) {
-    if (object != 0 && deleteFlag > 0) {
+/* CodeWarrior deleting-dtor helper: frees the object through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" s32 deleteObjectIfDeleting15(s32 obj, s32 flag) {
+    if (obj != 0 && flag > 0) {
         fn_80128668();
     }
-    return object;
+    return obj;
 }
 
 extern "C" s32 fn_800F4D44(s32 object, s32 deleteFlag) {
