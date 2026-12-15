@@ -1538,18 +1538,18 @@ done:
     return result;
 }
 #pragma pop
-void selectSoundMatchById(void *container, s32 targetId) {
+/* Find the sound-search match whose entry id equals entryId and store its index in the selection field (+0x9C); leave -1 when nothing matches. */ void selectSoundMatchById(void *searchResult, s32 entryId) {
     /* Find the entry whose id matches targetId and store its index at +0x9C, or -1 if not found. */
-    s32 byteOffset;
-    s32 entryIndex;
-    *(s32 *)((char *)container + 0x9C) = -1;
-    entryIndex = 0;
-    byteOffset = 0;
-    while (entryIndex < *(s32 *)((char *)container + 0x1C)) {
-        if (targetId == **(s32 **)((char *)*(s32 **)((char *)container + 0x18) + byteOffset))
-            *(s32 *)((char *)container + 0x9C) = entryIndex;
-        byteOffset += 4;
-        entryIndex++;
+    s32 matchOffset;
+    s32 matchIndex;
+    *(s32 *)((char *)searchResult + 0x9C) = -1;
+    matchIndex = 0;
+    matchOffset = 0;
+    while (matchIndex < *(s32 *)((char *)searchResult + 0x1C)) {
+        if (entryId == **(s32 **)((char *)*(s32 **)((char *)searchResult + 0x18) + matchOffset))
+            *(s32 *)((char *)searchResult + 0x9C) = matchIndex;
+        matchOffset += 4;
+        matchIndex++;
     }
 }
 
