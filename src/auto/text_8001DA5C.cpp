@@ -9,7 +9,11 @@ extern f32 lbl_80560470;
 extern f32 lbl_80560474;
 extern f32 gOverheatNotStartedTime;
 
-extern "C" s32 fn_80128668(void);
+/* fn_80128668 is the project-wide C++ deallocator "freeCppObject" (frees a C++
+ * "new" object via MemFreeRing(obj, 3)). A global rename to freeCppObject is
+ * blocked because many files alias the name with #define, so alias it locally. */
+#define freeCppObject fn_80128668
+extern "C" s32 freeCppObject(void);
 extern void* hudOverlays[];
 
 /* Indices into the HUD overlay table hudOverlays (allocated in fn_8001DB54). */
