@@ -256,7 +256,7 @@ extern f64 fn_8002EFB4(f64, f64);
 extern s32 hudDrawWidgetArt(void *, void *, void *, s32);
 extern s32 lerpPackedColor(s32, s32, f32, f32, f32, f32);
 typedef struct { s32 v[4]; } S4_80149234;
-extern s32 lbl_802F93D0[];
+extern s32 sColorPalette[];
 extern f32 sZeroDepth;
 extern f64 lbl_805615D8;
 extern f32 sByteClampMax;
@@ -295,9 +295,9 @@ void fn_80149210(int *object) {
 }
 
 s32 getPaletteColor(void *object) {
-    /* Returns the color from the 4-entry palette at lbl_802F93D0 selected by the object's color-index field. */
+    /* Returns the color from the 4-entry palette at sColorPalette selected by the object's color-index field. */
     S4_80149234 palette;
-    palette = *(S4_80149234 *)lbl_802F93D0;
+    palette = *(S4_80149234 *)sColorPalette;
     return palette.v[((s32 *)object)[1]];
 }
 
