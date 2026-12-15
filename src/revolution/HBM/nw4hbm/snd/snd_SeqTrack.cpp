@@ -407,9 +407,10 @@ void SeqTrack::SetModSpeed(f32 speed) {
     mParserTrackParam.lfoParam.speed = speed;
 }
 
-void SeqTrack::SetMainSend(f32 param1) {
+// Sets how much of the track's output is sent to the main output bus, under an interrupt lock.
+void SeqTrack::SetMainSend(f32 send) {
     ut::AutoInterruptLock lock;
-    mExtMainSend = param1;
+    mExtMainSend = send;
 }
 
 void SeqTrack::SetFxSend(AuxBus bus, f32 send) {
