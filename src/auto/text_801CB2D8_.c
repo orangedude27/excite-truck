@@ -541,12 +541,12 @@ void *__dt__Q34nw4r2ef6EffectFv_801CBCA4(void *arg0, int arg1) {
     return arg0;
 }
 
-void releaseEffectOwnedBuffer(void *arg0) {
+/* Free the buffer owned at offset 0 of the effect object, if any, and clear the pointer. */ void releaseEffectOwnedBuffer(void *object) {
     /* If the object owns a buffer at offset 0, free it and clear the pointer. */
-    void *ownedBuffer = *(void **)arg0;
+    void *ownedBuffer = *(void **)object;
     if (ownedBuffer != NULL) {
         fn_80128668(ownedBuffer);
-        *(void **)arg0 = NULL;
+        *(void **)object = NULL;
     }
 }
 
