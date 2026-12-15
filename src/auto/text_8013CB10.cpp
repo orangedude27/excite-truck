@@ -2183,7 +2183,7 @@ extern "C" s32 zoneEntryNotExpired(const void *zoneMaster, s32 entryIndex) {
 
 extern "C" void DrawList_ResetAndBeginMode2(s32);
 extern "C" s32 beginDrawListPass(s32);
-extern "C" void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
+extern "C" void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" f32 fn_8013EFB0(f32);
@@ -2193,7 +2193,7 @@ extern "C" s32 lbl_8055E1C4;
 extern "C" f32 lbl_8056156C, lbl_80561570, lbl_80561574, lbl_80561578, lbl_8056157C, lbl_80561580;
 extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline on
-#define DRAW(tex, mode, x, y, c1, c2) fn_802C8E00(tex, mode, x, y, kZeroScalar, c1, c2)
+#define DRAW(tex, mode, x, y, c1, c2) updateDrawListActiveFlag(tex, mode, x, y, kZeroScalar, c1, c2)
     extern f32 lbl_80559D68, lbl_80559D70, lbl_80559D78;
     extern void *lbl_802F93C4[];
     extern void setUiTextRaw(void *, const char *, void *, ...);

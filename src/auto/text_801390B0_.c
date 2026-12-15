@@ -10,7 +10,7 @@ extern float lbl_805613E4;
 extern float lbl_805613E8;
 extern float lbl_805613EC;
 extern void gameToScreenPosition(float *, float *, int, float, float);
-extern void fn_802C8E00(int, int, float, float, float, float, float);
+extern void updateDrawListActiveFlag(int, int, float, float, float, float, float);
 typedef struct VT390 { int pad[4]; char *(*fn)(void *, void *); } VT390;
 typedef struct Obj390 { VT390 *vt; } Obj390;
 static inline float ScaleF390(float v, float s) { return v * s; }
@@ -43,13 +43,13 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
     if (obj != 0) {
         color = ((int)(lbl_805613EC * farg1) << 24) | 0xFFFFFF;
         gameToScreenPosition(&pos[1], &pos[0], 0, d[2] + (arg1[0] - d[0]), d[3] + (arg1[1] - d[1]));
-        fn_802C8E00(color, 0, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x18), *(float *)(obj + 0x1C));
+        updateDrawListActiveFlag(color, 0, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x18), *(float *)(obj + 0x1C));
         gameToScreenPosition(&pos[1], &pos[0], 0, d[2] + (arg1[0] + d[0]), d[3] + (arg1[1] + d[1]));
-        fn_802C8E00(color, 0, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x20), *(float *)(obj + 0x1C));
+        updateDrawListActiveFlag(color, 0, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x20), *(float *)(obj + 0x1C));
         gameToScreenPosition(&pos[1], &pos[0], 0, (arg1[0] - d[0]) - d[2], (arg1[1] - d[1]) - d[3]);
-        fn_802C8E00(color, 1, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x18), *(float *)(obj + 0x24));
+        updateDrawListActiveFlag(color, 1, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x18), *(float *)(obj + 0x24));
         gameToScreenPosition(&pos[1], &pos[0], 0, (arg1[0] + d[0]) - d[2], (arg1[1] + d[1]) - d[3]);
-        fn_802C8E00(color, 1, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x20), *(float *)(obj + 0x24));
+        updateDrawListActiveFlag(color, 1, pos[1], pos[0], lbl_805613E4, *(float *)(obj + 0x20), *(float *)(obj + 0x24));
     }
 }
 #pragma cplusplus reset

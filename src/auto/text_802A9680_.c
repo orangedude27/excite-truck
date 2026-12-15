@@ -35,7 +35,7 @@ void* destroyModelRefObject(void* self, s32 deleteFlag) {
 }
 extern void *DrawList_getCurrentMatrix(void);
 extern s32 beginDrawListPass(s32);
-extern void fn_802C8E00(s32, s32, float, float, float, float, float);
+extern void updateDrawListActiveFlag(s32, s32, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
 extern float getGameTimeSeconds(void);
 extern double fn_8002EFB4(double, double);
@@ -107,20 +107,20 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
                 p[0] = walker[0] + ((float *)camB)[0] * (cB8 * -w);
                 p[1] = walker[1] + ((float *)camB)[1] * (cB8 * -w);
                 p[2] = walker[2] + ((float *)camB)[2] * (cB8 * -w);
-                fn_802C8E00(col, 0, p[0], p[1], p[2], lbl_805649BC, f31v);
+                updateDrawListActiveFlag(col, 0, p[0], p[1], p[2], lbl_805649BC, f31v);
                 p[0] += ((float *)camB)[0] * w;
                 p[1] += ((float *)camB)[1] * w;
                 p[2] += ((float *)camB)[2] * w;
-                fn_802C8E00(col, 0, p[0], p[1], p[2], lbl_80564998, f31v);
+                updateDrawListActiveFlag(col, 0, p[0], p[1], p[2], lbl_80564998, f31v);
                 p[1] += cC0;
                 p[0] += ((float *)camB)[0] * -w;
                 p[1] += ((float *)camB)[1] * -w;
                 p[2] += ((float *)camB)[2] * -w;
-                fn_802C8E00((s32)w_low.v, 1, p[0], p[1], p[2], lbl_805649BC, f30v);
+                updateDrawListActiveFlag((s32)w_low.v, 1, p[0], p[1], p[2], lbl_805649BC, f30v);
                 p[0] += ((float *)camB)[0] * w;
                 p[1] += ((float *)camB)[1] * w;
                 p[2] += ((float *)camB)[2] * w;
-                fn_802C8E00((s32)w_low.v, 1, p[0], p[1], p[2], lbl_80564998, f30v);
+                updateDrawListActiveFlag((s32)w_low.v, 1, p[0], p[1], p[2], lbl_80564998, f30v);
             }
             walker += 3;
         }
@@ -180,20 +180,20 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
                 p[2] = walker2[2] + ((float *)camB)[2] * (cA4b * -w) + ((float *)camC)[8] * cC4b;
                 p[1] = walker2[1] + ((float *)camB)[1] * (cA4b * -w) + ((float *)camC)[7] * cC4b;
                 p[0] = walker2[0] + ((float *)camB)[0] * (cA4b * -w) + ((float *)camC)[6] * cC4b;
-                fn_802C8E00(col, 0, p[0], p[1], p[2], lbl_805649BC, f31v);
+                updateDrawListActiveFlag(col, 0, p[0], p[1], p[2], lbl_805649BC, f31v);
                 p[0] += ((float *)camB)[0] * (cC8b * w);
                 p[1] += ((float *)camB)[1] * (cC8b * w);
                 p[2] += ((float *)camB)[2] * (cC8b * w);
-                fn_802C8E00(col, 0, p[0], p[1], p[2], lbl_80564998, f31v);
+                updateDrawListActiveFlag(col, 0, p[0], p[1], p[2], lbl_80564998, f31v);
                 p[1] += cC0b;
                 p[0] += ((float *)camB)[0] * (cC8b * -w);
                 p[1] += ((float *)camB)[1] * (cC8b * -w);
                 p[2] += ((float *)camB)[2] * (cC8b * -w);
-                fn_802C8E00((s32)lowb, 1, p[0], p[1], p[2], lbl_805649BC, f30v);
+                updateDrawListActiveFlag((s32)lowb, 1, p[0], p[1], p[2], lbl_805649BC, f30v);
                 p[0] += ((float *)camB)[0] * (cC8b * w);
                 p[1] += ((float *)camB)[1] * (cC8b * w);
                 p[2] += ((float *)camB)[2] * (cC8b * w);
-                fn_802C8E00((s32)lowb, 1, p[0], p[1], p[2], lbl_80564998, f30v);
+                updateDrawListActiveFlag((s32)lowb, 1, p[0], p[1], p[2], lbl_80564998, f30v);
             }
             walker2 += 3;
         }

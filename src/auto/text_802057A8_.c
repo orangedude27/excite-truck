@@ -24,7 +24,7 @@ extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
 extern float lbl_80563194, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0;
 #pragma dont_inline on
-extern void fn_802C8E00(float, float, float, float, float, float, float);
+extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
 extern int sScreenHeight;
 extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
@@ -44,7 +44,7 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
     coords[0] = (float)sScreenWidth * fx;
     coords[1] = (float)sScreenHeight * fy;
     coords[2] = lbl_805631A8;
-    ((void (*)(int, int, float, float, float, float, float))fn_802C8E00)(
+    ((void (*)(int, int, float, float, float, float, float))updateDrawListActiveFlag)(
         arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
 /* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to DrawList_beginProjection/DBC/E48/D74. */
@@ -287,11 +287,11 @@ void drawSplitScreenCenterBands(void)
     a[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     a[0] = f31 + off[i];
     a[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, a[0], a[1], a[2], 0.0f, 0.0f);
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0x404040, i > 0, a[0], a[1], a[2], 0.0f, 0.0f);
     b[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     b[0] = f31;
     b[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, b[1], b[2], 0.0f, 0.0f);
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0xFF404040, i > 0, f31, b[1], b[2], 0.0f, 0.0f);
   }
 
   for (i = 0; i < 4; i++)
@@ -299,11 +299,11 @@ void drawSplitScreenCenterBands(void)
     c[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     c[0] = f31 - off[i];
     c[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, c[0], c[1], c[2], 0.0f, 0.0f);
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0x404040, i > 0, c[0], c[1], c[2], 0.0f, 0.0f);
     d[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     d[0] = f31;
     d[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, d[1], d[2], 0.0f, 0.0f);
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0xFF404040, i > 0, f31, d[1], d[2], 0.0f, 0.0f);
   }
 
   DrawList_endMeshPass();

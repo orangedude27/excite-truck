@@ -168,7 +168,7 @@ extern f32 fn_8023400C(s32);
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern s32 beginDrawListPass(s32);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
+extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern void DrawList_endMeshPass(void);
 static inline void transform_vec_values(const f32 *matrix, const f32 *src, f32 *dst, f32 x, f32 y, f32 z) {
     if (src == dst) {
@@ -459,10 +459,10 @@ loop_body:
         f26 = *(f32 *)(record + 8);
         f27 = f25 + *(f32 *)(record + 0x14);
         f28 = f26 - *(f32 *)(record + 0x10);
-        fn_802C8E00(color, 0, f25, f26, *(f32 *)(record + 0x0C), lbl_8056368C, lbl_8056368C);
-        fn_802C8E00(color, 0, f27, f26, *(f32 *)(record + 0x0C), f32OneAlt, lbl_8056368C);
-        fn_802C8E00(color, 1, f25, f28, *(f32 *)(record + 0x0C), lbl_8056368C, f32OneAlt);
-        fn_802C8E00(color, 1, f27, f28, *(f32 *)(record + 0x0C), f32OneAlt, f32OneAlt);
+        updateDrawListActiveFlag(color, 0, f25, f26, *(f32 *)(record + 0x0C), lbl_8056368C, lbl_8056368C);
+        updateDrawListActiveFlag(color, 0, f27, f26, *(f32 *)(record + 0x0C), f32OneAlt, lbl_8056368C);
+        updateDrawListActiveFlag(color, 1, f25, f28, *(f32 *)(record + 0x0C), lbl_8056368C, f32OneAlt);
+        updateDrawListActiveFlag(color, 1, f27, f28, *(f32 *)(record + 0x0C), f32OneAlt, f32OneAlt);
         DrawList_endMeshPass();
         DrawList_RestoreNormalMode();
     }
@@ -2002,13 +2002,13 @@ void fn_802346C8(void)
           charStep = end - start;
           if (code != 0x20)
           {
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f25, f27, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f25, f27, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
             glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f24, f27, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f24, f27, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
             glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f25, f26, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f25, f26, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
             glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f24, f26, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f24, f26, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
           }
           charIndex += charStep;
           glyphs = *((u8 **) (object + 0x10)) + glyphOffset;

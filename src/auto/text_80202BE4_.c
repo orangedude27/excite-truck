@@ -83,7 +83,7 @@ extern double mslSqrt(f32, f32);
 extern double atan2Thunk(f32, f32);
 extern void *DrawList_getGlobalDrawDirection(void);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
-extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
+extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern void DrawList_endMeshPass(void);
 extern double cos(double);
 extern double sin(double);
@@ -332,7 +332,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[0].f = temp_f1_5;
         temp_f3_5 = (work[1].f * temp_f30) + (temp_f3_4 * temp_f2_3);
         work[1].f = temp_f3_5;
-        fn_802C8E00(-1, 0, temp_f1_5, lbl_805630CC, temp_f3_5, lbl_80563104, lbl_80563104);
+        updateDrawListActiveFlag(-1, 0, temp_f1_5, lbl_805630CC, temp_f3_5, lbl_80563104, lbl_80563104);
         temp_f1_6 = work[0].f;
         temp_f30_2 = (f32)cos(lbl_80563108);
         temp_f5_2 = (f32)sin(lbl_80563108);
@@ -341,12 +341,12 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         temp_f1_6 = (temp_f1_6 * temp_f30_2) - temp_f6_2;
         work[1].f = temp_f3_6;
         work[0].f = temp_f1_6;
-        fn_802C8E00(-1, 0, temp_f1_6, lbl_805630CC, temp_f3_6, lbl_80563110, lbl_80563104);
+        updateDrawListActiveFlag(-1, 0, temp_f1_6, lbl_805630CC, temp_f3_6, lbl_80563110, lbl_80563104);
         temp_f1_7 = work[0].f * lbl_805630F4;
         temp_f3_7 = work[1].f * lbl_805630F4;
         work[0].f = temp_f1_7;
         work[1].f = temp_f3_7;
-        fn_802C8E00(-1, 1, temp_f1_7, lbl_805630CC, temp_f3_7, lbl_80563104, lbl_80563110);
+        updateDrawListActiveFlag(-1, 1, temp_f1_7, lbl_805630CC, temp_f3_7, lbl_80563104, lbl_80563110);
         temp_f1_8 = work[0].f;
         temp_f30_3 = (f32)cos(lbl_80563118);
         temp_f3_8 = (f32)sin(lbl_80563118);
@@ -355,14 +355,14 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[0].f = temp_f1_8;
         temp_f3_10 = temp_f3_9 + (work[1].f * temp_f30_3);
         work[1].f = temp_f3_10;
-        fn_802C8E00(-1, 1, temp_f1_8, lbl_805630CC, temp_f3_10, lbl_80563110, lbl_80563110);
+        updateDrawListActiveFlag(-1, 1, temp_f1_8, lbl_805630CC, temp_f3_10, lbl_80563110, lbl_80563110);
         DrawList_endMeshPass();
     }
     DrawList_RestoreNormalMode();
 }
 #pragma pop
 extern s32 beginDrawListPass(s32, ...);
-extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
+extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern void DrawList_endMeshPass(void);
 extern double fn_801DCF48(s32, f32, f32);
 extern f32 PSVECMag(const void *);
@@ -465,7 +465,7 @@ void fn_80203380(void *argp) {
                 u = 73.98844f * work.vec1[0];
                 denom = 1.0f + work.vec1[1];
                 v = 73.98844f * work.vec1[2];
-                fn_802C8E00((s32)0xFF000000, 1,
+                updateDrawListActiveFlag((s32)0xFF000000, 1,
                     u / denom, lbl_805630CC,
                     v / denom, lbl_805630CC, lbl_805630CC);
             }
@@ -494,7 +494,7 @@ void fn_80203380(void *argp) {
                 u = 73.98844f * work.vec2[0];
                 denom = 1.0f + work.vec2[1];
                 v = 73.98844f * work.vec2[2];
-                fn_802C8E00((s32)0xFF000000, 1,
+                updateDrawListActiveFlag((s32)0xFF000000, 1,
                     u / denom, lbl_805630CC,
                     v / denom, lbl_805630CC, lbl_805630CC);
             }
@@ -526,24 +526,18 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         fn_802D3ECC(lbl_8055ECF0);
     }
     if (((s32 (*)(s32))beginDrawListPass)(arg3 * 8) != 0) {
-        f32 *temp;
-        temp = (f32*)&lbl_80488B88;
-        g = temp;
+        g = (f32*)&lbl_80488B88;
         for (i = 0; i < arg3; i++) {
-            f32 temp2;
-            f32 temp3;
             e = arg1 + i * arg2;
-            temp3 = ((f32*)e)[1];
-            temp2 = *(f32*)e - g[9];
-            dx = temp2;
+            dx = ((f32*)e)[0] - g[9];
+            dy = ((f32*)e)[1] - g[10];
             dz = ((f32*)e)[2] - g[11];
-            dy = temp3 - g[10];
             s.v[0] = dx;
-            s.v[2] = dz;
             s.v[1] = dy;
-            s.n[1] = -dx;
+            s.v[2] = dz;
             s.n[0] = dz;
-            mag = (f32)((double (*)(f32))mslSqrt)(dz * dz + s.n[1] * s.n[1]);
+            s.n[1] = -dx;
+            mag = (f32)((double (*)(f32))mslSqrt)(s.n[0] * s.n[0] + s.n[1] * s.n[1]);
             if (mag > 0.1f) {
                 inv = 1.0f / mag;
                 s.n[0] *= inv;
@@ -569,11 +563,17 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
                     if (bit1) {
                         s.p[1] += farg1;
                     }
-                    a = s.p[0] - g[9];
-                    b = s.p[1] - g[10];
-                    s.d[0] = a * g[0] + b * g[1] + (s.p[2] - g[11]) * g[2];
-                    s.d[1] = a * g[3] + b * g[4] + (s.p[2] - g[11]) * g[5];
-                    s.d[2] = a * g[6] + b * g[7] + (s.p[2] - g[11]) * g[8];
+                    {
+                        f32 t0, t1, t2;
+                        a = s.p[0] - g[9];
+                        b = s.p[1] - g[10];
+                        t0 = a * g[0] + b * g[1];
+                        t1 = a * g[3] + b * g[4];
+                        t2 = a * g[6] + b * g[7];
+                        s.d[1] = (s.p[2] - g[11]) * g[5] + t1;
+                        s.d[0] = (s.p[2] - g[11]) * g[2] + t0;
+                        s.d[2] = (s.p[2] - g[11]) * g[8] + t2;
+                    }
                     mag = PSVECMag(s.d);
                     if (0.01f > mag) {
                         mag = 0.01f;
@@ -590,8 +590,8 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
                         u0 = (73.98844f * d0) / den;
                         s.d[1] = d1;
                         u2 = (73.98844f * d2) / den;
-                        v4 = (s32)bit1 != 0 ? 1.0f : 0.0f;
-                        fn_802C8E00(0xFF404040, j >= 2, u0, 0.0f, u2,
+                        v4 = bit1 != 0 ? 1.0f : 0.0f;
+                        updateDrawListActiveFlag(0xFF404040, j >= 2, u0, 0.0f, u2,
                                     v4, bit0 != 0 ? 1.0f : 0.0f);
                     }
                 }

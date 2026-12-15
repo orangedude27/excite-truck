@@ -13,7 +13,7 @@ extern float lbl_80562CF4, lbl_80562CF8, lbl_80562CFC, lbl_80562D00, lbl_80562D0
 extern int beginDrawListPass(int);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802C8E00(int, int, float, float, float, float, float);
+extern void updateDrawListActiveFlag(int, int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
 
 typedef struct {
@@ -142,7 +142,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
         out[1] = y;
         out[2] = z;
       }
-      fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+      updateDrawListActiveFlag(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
       {
         float x = out[0] + (arg0[6] * half);
         float y = out[1] + (arg0[7] * half);
@@ -151,7 +151,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
         out[1] = y;
         out[2] = z;
       }
-      fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+      updateDrawListActiveFlag(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
       ++i;
     }
     while (i < 5);
@@ -163,7 +163,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
       out[1] = y;
       out[2] = z;
     }
-    fn_802C8E00(arg2, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(arg2, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
       float x = out[0] + (arg0[3] * lbl_80562D00);
       float y = out[1] + (arg0[4] * lbl_80562D00);
@@ -175,7 +175,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
       out[1] = y;
       out[2] = z;
     }
-    fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
       float x = out[0] + (arg0[0] * lbl_80562D00);
       float y = out[1] + (arg0[1] * lbl_80562D00);
@@ -184,7 +184,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
       out[1] = y;
       out[2] = z;
     }
-    fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
       float x = out[0] + (arg0[6] * lbl_80562D04);
       float y = out[1] + (arg0[7] * lbl_80562D04);
@@ -193,7 +193,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
       out[1] = y;
       out[2] = z;
     }
-    fn_802C8E00(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
       float x = out[0] + (arg0[0] * lbl_80562D04);
       float y = out[1] + (arg0[1] * lbl_80562D04);
@@ -202,7 +202,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
       out[1] = y;
       out[2] = z;
     }
-    fn_802C8E00(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
       float x = out[0] + (arg0[3] * lbl_80562D04);
       float y = out[1] + (arg0[4] * lbl_80562D04);
@@ -214,7 +214,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
       out[1] = y;
       out[2] = z;
     }
-    fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
       float x = out[0] + (arg0[0] * lbl_80562D04);
       float y = out[1] + (arg0[1] * lbl_80562D04);
@@ -223,7 +223,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
       out[1] = y;
       out[2] = z;
     }
-    fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     DrawList_endMeshPass();
   }
   DrawList_RestoreNormalMode();

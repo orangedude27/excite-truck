@@ -1123,11 +1123,11 @@ extern "C" void *fn_802997F4(void *slots, int id) {
     return 0;
 }
 
-extern "C" void fn_802C8E00(int arg0, int arg1, float farg0, float farg1, float farg2, float farg3, float farg4);
+extern "C" void updateDrawListActiveFlag(int arg0, int arg1, float farg0, float farg1, float farg2, float farg3, float farg4);
 extern float lbl_805645E0;
 extern float onePointZero, zeroConstantFloat, lbl_805645E0;
 /* Draw up to four 0xC-byte elements of one 0x40-byte effect slot when the slot's
- * +0x3C alpha scaled by 255 is >= 1: each element's three floats go to fn_802C8E00
+ * +0x3C alpha scaled by 255 is >= 1: each element's three floats go to updateDrawListActiveFlag
  * with the slot color (alpha << 24), a mirror sign that is -1 for elements 2-3,
  * and two 1.0/0.0 flag floats (flagA = bit0, flagB = NOT bit1). */
 extern "C" void drawEffectSlotElements(void *effects, int slotIndex) {
@@ -1147,7 +1147,7 @@ extern "C" void drawEffectSlotElements(void *effects, int slotIndex) {
             int flipHalf = flip >> 1;
             flip &= i;
             flip = flipHalf - flip;
-            fn_802C8E00(color, (unsigned int)flip >> 31,
+            updateDrawListActiveFlag(color, (unsigned int)flip >> 31,
                 *(float *)(elementPtr + 4), *(float *)(elementPtr + 8), *(float *)(elementPtr + 0xC), flagA, flagB);
             i++;
             elementPtr += 0xC;
@@ -2130,7 +2130,7 @@ extern "C" void initBackfireTextures(void* torches) {
 }
 
 extern "C" void getBackfireTileUV(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5);
-extern "C" void fn_802C8E00(int, int, float, float, float, float, float);
+extern "C" void updateDrawListActiveFlag(int, int, float, float, float, float, float);
 #pragma push
 #pragma processor 750
 extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3, void *arg4, float f, float arg6)
@@ -2188,10 +2188,10 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
     t.y = r.y + (((V3 *) arg4)->y * h2);
   }
   t.z = (0, r.z + (((V3 *) arg4)->z * h2));
-  fn_802C8E00(0xC0FFFFFF, 0, q.x, q.y, q.z, sp14, spC);
-  fn_802C8E00(0xC0FFFFFF, 0, r.x, r.y, r.z, sp10, spC);
-  fn_802C8E00(0xC0FFFFFF, 1, s.x, s.y, s.z, (0, sp14), (0, sp8));
-  fn_802C8E00(0xC0FFFFFF, 1, t.x, t.y, t.z, sp10, (0, sp8));
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, q.x, q.y, q.z, sp14, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, r.x, r.y, r.z, sp10, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, s.x, s.y, s.z, (0, sp14), (0, sp8));
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, t.x, t.y, t.z, sp10, (0, sp8));
 }
 #pragma pop
 
@@ -2237,10 +2237,10 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   v[9] = v[3] + (a * h);
   v[10] = v[4] + (b * h);
   v[11] = v[5] + (c * h);
-  fn_802C8E00(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
-  fn_802C8E00(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
-  fn_802C8E00(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
-  fn_802C8E00(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, (0, sp8));
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, (0, sp8));
   neg2 = -f;
   a2 = p[0];
   b2 = p[1];
@@ -2258,10 +2258,10 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   v[9] = v[3] + (a2 * h2);
   v[10] = v[4] + (b2 * h2);
   v[11] = v[5] + (c2 * h2);
-  fn_802C8E00(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
-  fn_802C8E00(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
-  fn_802C8E00(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
-  fn_802C8E00(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, sp8);
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, sp8);
 }
 /* One 0x38-byte drawing slot per track of the note renderer: the object the
  * drawNoteSprites / fn_8029B824 / resetBackfireMan family walks starts with an array

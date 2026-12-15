@@ -523,7 +523,7 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
 extern "C" void GetPlayerCarIndex(int);
 extern "C" void DrawList_ResetAndBeginMode2(int);
 extern "C" void beginDrawListPass(int);
-extern "C" void fn_802C8E00(unsigned int, int, float, float, float, float, float);
+extern "C" void updateDrawListActiveFlag(unsigned int, int, float, float, float, float, float);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
@@ -569,7 +569,7 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
             falpha = lbl_8055CC6C * (t * (255.0f * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
             alpha = LocalHelper::roundInt(falpha);
             color = LocalHelper::packColor(alpha, r, g, b);
-            fn_802C8E00(color, 1, sp8, spC, sp10, (i % 2) ? 0.0f : 1.0f, baseV - t);
+            updateDrawListActiveFlag(color, 1, sp8, spC, sp10, (i % 2) ? 0.0f : 1.0f, baseV - t);
         }
         DrawList_endMeshPass();
     }
@@ -593,7 +593,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
 {
   extern void DrawList_ResetAndBeginMode2(int);
   extern void beginDrawListPass(int);
-  extern void fn_802C8E00(unsigned int, int, float, float, float, float, float);
+  extern void updateDrawListActiveFlag(unsigned int, int, float, float, float, float, float);
   double sp68;
   extern void DrawList_endMeshPass(void);
   extern void DrawList_RestoreNormalMode(void);
@@ -763,7 +763,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         {
           var_f4 = sFloatZero;
         }
-        fn_802C8E00(color, 1, var_r29[0], var_r29[1], var_r29[2], var_f4, temp_f31 - temp_f14);
+        updateDrawListActiveFlag(color, 1, var_r29[0], var_r29[1], var_r29[2], var_f4, temp_f31 - temp_f14);
         var_r26 += 1;
         var_r29 += 3;
       }

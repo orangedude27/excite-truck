@@ -1753,7 +1753,7 @@ extern "C" s32 fn_80147070(s32 object, s32 deleteFlag) {
 
 extern "C" void DrawList_ResetAndBeginMode2(s32);
 extern "C" s32 beginDrawListPass(s32);
-extern "C" void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
+extern "C" void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 #pragma dont_inline on
@@ -1767,13 +1767,13 @@ extern "C" void DrawList_RestoreNormalMode(void);
     DrawList_ResetAndBeginMode2(texSlot);
     if (beginDrawListPass(4) != 0) {
         screenY = gameYToScreenY(y);
-        fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, sZeroDepth, u0, v0);
+        updateDrawListActiveFlag(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, sZeroDepth, u0, v0);
         screenY = gameYToScreenY(y);
-        fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, sZeroDepth, u1, v0);
+        updateDrawListActiveFlag(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, sZeroDepth, u1, v0);
         screenY = gameYToScreenY(y + height);
-        fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, sZeroDepth, u0, v1);
+        updateDrawListActiveFlag(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, sZeroDepth, u0, v1);
         screenY = gameYToScreenY(y + height);
-        fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, sZeroDepth, u1, v1);
+        updateDrawListActiveFlag(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, sZeroDepth, u1, v1);
         DrawList_endMeshPass();
     }
     DrawList_RestoreNormalMode();
@@ -1908,7 +1908,7 @@ extern "C" void drawEntryText(void *entry) {
 void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     extern s32 beginDrawListPass(s32);
     extern void DrawList_ResetAndBeginMode2(s32);
-    extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
+    extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
     extern f32 aspectCorrectWidth(s32, f32);
@@ -1923,7 +1923,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
                 u32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
                 tx = ((f32 (*)(s32, f32))gameXToScreenX)(mode, x);
             }
-            fn_802C8E00(arg1, 0, tx, angle, sZeroDepth,
+            updateDrawListActiveFlag(arg1, 0, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x18),
                         *(f32 *)((u8 *)arg0 + 0x1C));
 
@@ -1936,7 +1936,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
             tx += ((f32 (*)(s32, f32))gameXToScreenX)(
                 *(volatile s32 *)((u8 *)arg0 + 0xC),
                 *(volatile f32 *)((u8 *)arg0 + 4));
-            fn_802C8E00(arg1, 0, tx, angle, sZeroDepth,
+            updateDrawListActiveFlag(arg1, 0, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x20),
                         *(f32 *)((u8 *)arg0 + 0x1C));
 
@@ -1947,7 +1947,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
                 s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
                 tx = ((f32 (*)(s32, f32))gameXToScreenX)(mode, x);
             }
-            fn_802C8E00(arg1, 1, tx, angle, sZeroDepth,
+            updateDrawListActiveFlag(arg1, 1, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x18),
                         *(f32 *)((u8 *)arg0 + 0x24));
 
@@ -1961,7 +1961,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
             tx += ((f32 (*)(s32, f32))gameXToScreenX)(
                 *(volatile s32 *)((u8 *)arg0 + 0xC),
                 *(volatile f32 *)((u8 *)arg0 + 4));
-            fn_802C8E00(arg1, 1, tx, angle, sZeroDepth,
+            updateDrawListActiveFlag(arg1, 1, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x20),
                         *(f32 *)((u8 *)arg0 + 0x24));
             DrawList_endMeshPass();

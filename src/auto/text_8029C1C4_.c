@@ -2,7 +2,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 extern void *DrawList_getCurrentMatrix(void);
 extern void DrawList_ResetAndBeginMode2(int);
 extern int beginDrawListPass(int);
-extern void fn_802C8E00(int, unsigned int, float, float, float, float, float);
+extern void updateDrawListActiveFlag(int, unsigned int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_8029DB78(void *, void *, int, int);
@@ -1038,7 +1038,7 @@ void fn_8029D644(void *arg0)
           float f2 = row->f4;
           float f3 = row->f8;
           int field = row->fieldC;
-          fn_802C8E00(field, flag, f1, f2, f3, f4, f5);
+          updateDrawListActiveFlag(field, flag, f1, f2, f3, f4, f5);
         }
         row = (GridRecord_8029D644 *) (source + offset);
         {
@@ -1049,7 +1049,7 @@ void fn_8029D644(void *arg0)
           float f2 = row->f4;
           float f3 = row->f8;
           int field = row->fieldC;
-          fn_802C8E00(field, flag, f1, f2, f3, f4, f5);
+          updateDrawListActiveFlag(field, flag, f1, f2, f3, f4, f5);
         }
       }
 
@@ -1620,7 +1620,7 @@ extern void DrawList_ResetAndBeginMode2(int);
 extern int beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802C8E00(int, unsigned int, float, float, float, float, float);
+extern void updateDrawListActiveFlag(int, unsigned int, float, float, float, float, float);
 extern float lbl_80564658, lbl_8056465C;
 #pragma push
 #pragma scheduling 603
@@ -1667,7 +1667,7 @@ void fn_8029E8E0(float *arg0, int arg1) {
                 {
                     float az = f31 + sp8.z * norm;
                     float ax = f31 + sp8.x * norm;
-                    fn_802C8E00(-1, a, arg0[0], arg0[1], arg0[2], ax, az);
+                    updateDrawListActiveFlag(-1, a, arg0[0], arg0[1], arg0[2], ax, az);
                 }
             }
             i++;

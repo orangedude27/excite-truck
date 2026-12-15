@@ -1175,7 +1175,7 @@ void drawClothMesh(void *rawArg) {
     extern float fn_802C9A4C(float);
     extern void DrawList_ResetAndBeginMode2(void *);
     extern int beginDrawListPass(int);
-    extern void fn_802C8E00(int, int, void *, float, float, float, float, float);
+    extern void updateDrawListActiveFlag(int, int, void *, float, float, float, float, float);
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
 
@@ -1196,7 +1196,7 @@ void drawClothMesh(void *rawArg) {
                 float vy1 = arg0->vertices[idx1].y;
                 float vz1 = arg0->vertices[idx1].z;
                 int idx2;
-                fn_802C8E00(
+                updateDrawListActiveFlag(
                     arg0->texcoords[idx1].color,
                     j > 0,
                     &arg0->texcoords[idx1],
@@ -1209,7 +1209,7 @@ void drawClothMesh(void *rawArg) {
                 {
                     float tv2 = arg0->texcoords[j + i * arg0->cols].v;
                     float tu2 = arg0->texcoords[j + i * arg0->cols].u;
-                    fn_802C8E00(
+                    updateDrawListActiveFlag(
                         arg0->texcoords[j + i * arg0->cols].color,
                         j > 0,
                         &arg0->vertices[j + i * arg0->cols],

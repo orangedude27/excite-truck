@@ -769,7 +769,7 @@ extern void constructPathFollower(void *);
 extern int setPathFollowerResource(void *, int);
 extern void destroySubobject(void *, int);
 extern void beginDrawListPass(int);
-extern void fn_802C8E00(int, int, float, float, float, float, float);
+extern void updateDrawListActiveFlag(int, int, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
 extern double mslSqrt(double);
 extern float lbl_80560418, lbl_80560420, lbl_80560424, lbl_80560440;
@@ -835,10 +835,10 @@ void drawTrackMarkerPath(int arg0, float farg0) {
             angle = s[7];
             p[0] = a[2] + a[0] * (-farg0 * y);
             p[1] = a[3] + a[1] * (-farg0 * y);
-            fn_802C8E00(-1, result, p[0], lbl_80560418, p[1], lbl_80560418, ratio);
+            updateDrawListActiveFlag(-1, result, p[0], lbl_80560418, p[1], lbl_80560418, ratio);
             p[0] = a[2] + a[0] * (farg0 * y);
             p[1] = a[3] + a[1] * (farg0 * y);
-            fn_802C8E00(-1, result, p[0], lbl_80560418, p[1], lbl_80560424, ratio);
+            updateDrawListActiveFlag(-1, result, p[0], lbl_80560418, p[1], lbl_80560424, ratio);
             result = 1;
         }
     }

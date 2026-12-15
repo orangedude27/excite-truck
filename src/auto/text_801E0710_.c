@@ -8,7 +8,7 @@ __declspec(section ".data") extern unsigned int lbl_8032C108;
 extern f32 lbl_80562C78;
 extern f32 lbl_80562C7C;
 extern s32 beginDrawListPass(s32);
-extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
+extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern void DrawList_endMeshPass(void);
 
 extern void *boostMan;
@@ -674,7 +674,7 @@ void drawBoostArea(s32 arg0, s32 arg1)
       xval = *((f32 *) (record + 0));
       yval = *((f32 *) (record + 4));
       zval = *((f32 *) (record + 8));
-      fn_802C8E00(left, 0, xval, yval, zval, uval, vval);
+      updateDrawListActiveFlag(left, 0, xval, yval, zval, uval, vval);
       height = *((volatile s32 *) (((char *) desc) + 0xC));
       base = (char *) (*((volatile s32 *) (((char *) desc) + 4)));
       record = base + ((x * height) * 0x18);
@@ -684,7 +684,7 @@ void drawBoostArea(s32 arg0, s32 arg1)
       xval = *((f32 *) (record + 0));
       yval = *((f32 *) (record + 4));
       zval = *((f32 *) (record + 8));
-      fn_802C8E00(left, 0, xval, yval, zval, uval, vval);
+      updateDrawListActiveFlag(left, 0, xval, yval, zval, uval, vval);
       color = x - 1;
       for (y = 1; (h = *((volatile s32 *) (((char *) desc) + 0xC))) > y; y++)
       {
@@ -697,7 +697,7 @@ void drawBoostArea(s32 arg0, s32 arg1)
         xval = *((f32 *) (record + 0));
         yval = *((f32 *) (record + 4));
         zval = *((f32 *) (record + 8));
-        fn_802C8E00(*((s32 *) (record + 0xC)), 1, xval, yval, zval, uval, vval);
+        updateDrawListActiveFlag(*((s32 *) (record + 0xC)), 1, xval, yval, zval, uval, vval);
         height = *((volatile s32 *) (((char *) desc) + 0xC));
         base = (char *) (*((volatile s32 *) (((char *) desc) + 4)));
         record = base + ((y + (x * height)) * 0x18);
@@ -707,7 +707,7 @@ void drawBoostArea(s32 arg0, s32 arg1)
         xval = *((f32 *) (record + 0));
         yval = *((f32 *) (record + 4));
         zval = *((f32 *) (record + 8));
-        fn_802C8E00(left, 1, xval, yval, zval, uval, vval);
+        updateDrawListActiveFlag(left, 1, xval, yval, zval, uval, vval);
       }
 
     }

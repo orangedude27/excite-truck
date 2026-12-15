@@ -18,7 +18,7 @@ extern f32 lbl_80564358, lbl_8056435C, lbl_80564360;
 extern f32 kScalarFive, lbl_805643BC, lbl_805643C0, lbl_805643C4;
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32);
 extern s32 beginDrawListPass(s32);
-extern void fn_802C8E00();
+extern void updateDrawListActiveFlag();
 extern void DrawList_endMeshPass(void);
 #define FLD(p, off) (*(f32 *)((u8 *)(p) + (off)))
 
@@ -1402,10 +1402,10 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
       s.o[9] = s.o[6] + (a1[0] * k1);
       s.o[10] = s.o[7] + (a1[1] * k1);
       s.o[11] = s.o[8] + (a1[2] * k1);
-      fn_802C8E00(color, 0, s.o[0], s.o[1], s.o[2], kScalarZero, kScalarOne, s.o[7], s.o[6], s.o[2] + s.a2, s.o[5], a1[2] * k1, s.o[4], a1[1] * k1, s.o[3]);
-      fn_802C8E00(color, 0, s.o[3], s.o[4], s.o[5], kScalarZero, kScalarZero);
-      fn_802C8E00(color, 1, s.o[6], s.o[7], s.o[8], kScalarZero, kScalarZero);
-      fn_802C8E00(color, 1, s.o[9], s.o[10], s.o[11], kScalarOne, kScalarZero);
+      updateDrawListActiveFlag(color, 0, s.o[0], s.o[1], s.o[2], kScalarZero, kScalarOne, s.o[7], s.o[6], s.o[2] + s.a2, s.o[5], a1[2] * k1, s.o[4], a1[1] * k1, s.o[3]);
+      updateDrawListActiveFlag(color, 0, s.o[3], s.o[4], s.o[5], kScalarZero, kScalarZero);
+      updateDrawListActiveFlag(color, 1, s.o[6], s.o[7], s.o[8], kScalarZero, kScalarZero);
+      updateDrawListActiveFlag(color, 1, s.o[9], s.o[10], s.o[11], kScalarOne, kScalarZero);
     }
   }
   DrawList_endMeshPass();
@@ -1534,7 +1534,7 @@ void fn_8028CA70(s32 arg0) {
     extern void DrawList_ResetAndBeginMode2(s32);
     extern void fn_802C8D74(void);
     extern s32 fn_802C8DBC(s32);
-    extern void fn_802C8E00();
+    extern void updateDrawListActiveFlag();
     extern void fn_802C8E48(void);
     extern void *fn_802C9A40(void);
     extern f32 fn_802C9A4C(f32);
@@ -1619,7 +1619,7 @@ void fn_8028CA70(s32 arg0) {
             temp_r3_3 = temp_r4_2 & ((-temp_r4_2 & ~temp_r4_2) >> 31);
             var_r0 = (temp_r3_3 < 0xFF) ? temp_r3_3 : 0xFF;
             temp_r30 = (var_r0 << 24) | 0x00FFFFFF;
-            fn_802C8E00(temp_r30, 0, *(f32 *)temp_r27, *(f32 *)((u8 *)temp_r27 + 4), *(f32 *)((u8 *)temp_r27 + 8), kScalarZero, kScalarOne);
+            updateDrawListActiveFlag(temp_r30, 0, *(f32 *)temp_r27, *(f32 *)((u8 *)temp_r27 + 4), *(f32 *)((u8 *)temp_r27 + 8), kScalarZero, kScalarOne);
             temp_f6_3 = stack.sp2C * drawScale;
             temp_f1_4 = *(f32 *)temp_r27 + temp_f6_3;
             temp_f2_2 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp30 * drawScale);
@@ -1627,7 +1627,7 @@ void fn_8028CA70(s32 arg0) {
             stack.out[0] = temp_f1_4;
             stack.out[1] = temp_f2_2;
             stack.out[2] = temp_f3_3;
-            fn_802C8E00(temp_r30, 0, temp_f1_4, temp_f2_2, temp_f3_3, kScalarOne, kScalarOne, temp_f6_3);
+            updateDrawListActiveFlag(temp_r30, 0, temp_f1_4, temp_f2_2, temp_f3_3, kScalarOne, kScalarOne, temp_f6_3);
             temp_f6_4 = stack.sp44 * drawScale;
             temp_f1_5 = *(f32 *)temp_r27 + temp_f6_4;
             temp_f2_3 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp48 * drawScale);
@@ -1635,7 +1635,7 @@ void fn_8028CA70(s32 arg0) {
             stack.out[0] = temp_f1_5;
             stack.out[1] = temp_f2_3;
             stack.out[2] = temp_f3_4;
-            fn_802C8E00(temp_r30, 1, temp_f1_5, temp_f2_3, temp_f3_4, kScalarZero, kScalarZero, temp_f6_4);
+            updateDrawListActiveFlag(temp_r30, 1, temp_f1_5, temp_f2_3, temp_f3_4, kScalarZero, kScalarZero, temp_f6_4);
         skip_render:
             var_r28 += 0x28;
             ++var_r29;

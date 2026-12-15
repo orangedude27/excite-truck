@@ -636,7 +636,7 @@ int beginDrawListPass(void) {
 
 /* Clear the deferred draw/command flag unless it was set and the active
  * command path reports no pending work. */
-/* Keep the drawlist-active flag set only if it was already set and addMeshVertex reports no pending work; otherwise clear it. */ void fn_802C8E00(void) {
+/* Keep the drawlist-active flag set only if it was already set and addMeshVertex reports no pending work; otherwise clear it. */ void updateDrawListActiveFlag(void) {
     unsigned char keepFlag = 0;
     if (gDrawListActive != 0 && addMeshVertex() == 0) {
         keepFlag = 1;
