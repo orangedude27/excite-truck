@@ -3348,10 +3348,10 @@ extern "C" void VFiPFCACHE_FreeFATPage_800A8E10(void *cache, void *pagePtr) {
 }
 
 #pragma dont_inline on
-extern "C" s32 VFiPFCACHE_ReadFatListPage(void *volume, u32 sector, void **pageOut) {
+/* Reads the cached FAT-list page for `sector` (the page cache anchored at volume+0x1630) and hands it back via *pageOut; returns the error code, or 0 on success. */ extern "C" s32 VFiPFCACHE_ReadFatListPage(void *volume, u32 sector, void **pageOut) {
     /* VFiPFCACHE_ReadFATPage: read the FAT-list page (+0x1630) for `sector`, hand it back via *pageOut; 0 on success. */
-    s32 result = VFiPFCACHE_DoReadPage(volume, (s32)((u8 *)volume + 0x1630), (s32)sector, (s32)pageOut, 0);
-    return result & ((s32)(-result | result) >> 31);
+    s32 error = VFiPFCACHE_DoReadPage(volume, (s32)((u8 *)volume + 0x1630), (s32)sector, (s32)pageOut, 0);
+    return error & ((s32)(-error | error) >> 31);
 }
 #pragma dont_inline reset
 
