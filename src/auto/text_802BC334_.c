@@ -47,13 +47,13 @@ __declspec(section ".data") extern int lbl_8034AB38;
 #define kDynoName lbl_8055CF38 /* .sdata: "dyno", the material-item name tested below */
 #pragma push
 #pragma cplusplus on
-extern "C" int UMatItem_IsDyno(void *item) {
+/* Returns nonzero if the material item's name is "dyno" (case-insensitive). */ extern "C" int UMatItem_IsDyno(void *matItem) {
     /* Returns nonzero if the item's name is "dyno". */
     class UMatNamedItem {
     public:
         virtual const char *getName();
     };
-    return stricmp((char *)&kDynoName, ((UMatNamedItem *)item)->getName()) == 0;
+    return stricmp((char *)&kDynoName, ((UMatNamedItem *)matItem)->getName()) == 0;
 }
 #pragma cplusplus reset
 #pragma pop
