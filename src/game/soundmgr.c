@@ -797,7 +797,7 @@ extern "C" void SoundMgr_playSoundStub(void) {
     }
     ((SoundObj*)self)->destroy(1);
 }
-/* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ extern "C" signed long freeObjectIfMarkedForDeletion(signed long object, signed long deleteFlag) {
+/* CodeWarrior deleting-destructor helper: frees the object with operator delete (fn_80128668) when deleteFlag > 0, then returns it. */ /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ extern "C" signed long freeObjectIfMarkedForDeletion(signed long object, signed long deleteFlag) {
     if ((object != 0) && (deleteFlag > 0)) {
         fn_80128668();
     }
