@@ -768,14 +768,14 @@ struct MasterList {
 } while (0)
 #pragma push
 #pragma opt_propagation on
-void mrModelEnd(void) {
-    int i;
-    void *ptr;
+/* Shut down the model manager: log every model instance still alive (leaked), then free all of its pools and clear their {count, capacity, base} headers. */ void mrModelEnd(void) {
+    int instanceId;
+    void *buf;
 
-    for (i = 0; i < gModelInstances[0]; i++) {
-        if (*(int *)((char *)gModelInstances[2] + i * 0x10) > 0) {
-            ((void (*)(const char *, ...))Abend_Log)(lbl_8034B258, i);
-            ((void (*)(const char *, ...))Abend_Log)(lbl_8034B294, ((int (*)(int))MRModel_GetResourceName)(i));
+    for (instanceId = 0; instanceId < gModelInstances[0]; instanceId++) {
+        if (*(int *)((char *)gModelInstances[2] + instanceId * 0x10) > 0) {
+            ((void (*)(const char *, ...))Abend_Log)(lbl_8034B258, instanceId);
+            ((void (*)(const char *, ...))Abend_Log)(lbl_8034B294, ((int (*)(int))MRModel_GetResourceName)(instanceId));
         }
     }
 
@@ -784,9 +784,9 @@ void mrModelEnd(void) {
     gModelNameOverrideTable[1] = 0;
     gModelNameOverrideTable[0] = 0;
 
-    ptr = (void *)gModelDisplayEntryPool[2];
-    if (ptr != 0) {
-        freeNewArrayBlock((char *)ptr - 0x10);
+    buf = (void *)gModelDisplayEntryPool[2];
+    if (buf != 0) {
+        freeNewArrayBlock((char *)buf - 0x10);
     }
     gModelDisplayEntryPool[0] = 0;
     gModelDisplayEntryPool[2] = 0;
@@ -802,9 +802,9 @@ void mrModelEnd(void) {
     gDisplayEntryPool[1] = 0;
     gDisplayEntryPool[0] = 0;
 
-    ptr = (void *)gModelInstances[2];
-    if (ptr != 0) {
-        freeNewArrayBlock((char *)ptr - 0x10);
+    buf = (void *)gModelInstances[2];
+    if (buf != 0) {
+        freeNewArrayBlock((char *)buf - 0x10);
     }
     gModelInstances[0] = 0;
     gModelInstances[2] = 0;
