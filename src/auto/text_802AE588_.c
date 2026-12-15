@@ -1454,13 +1454,11 @@ void fn_802B0254(void) {
 #undef isDebugDrawReady
 }
 #pragma dont_inline reset
+/* Switch the active material set; when it changes, reload the skagbag field caches for its data container (+8). */
 void setActiveMaterialSet(void *matSet) {
-    /* Switch the active material set; when it changes, reload the skagbag field caches for its data container (+8). */
-#define activeMatSet gActiveMaterialSet
-    if ((void *)activeMatSet != matSet)
+    if ((void *)gActiveMaterialSet != matSet)
         refreshSkagbagFieldCache(*(int *)((char *)matSet + 8));
-    activeMatSet = (int)matSet;
-#undef activeMatSet
+    gActiveMaterialSet = (int)matSet;
 }
 
 extern int isWaveTableWorkspaceReady(void);
