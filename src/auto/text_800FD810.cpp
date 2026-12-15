@@ -1268,7 +1268,7 @@ extern "C" void *__ct__Q46nw4hbm3snd18SoundArchivePlayer16StrmDataLoadTaskFPvUll
 extern "C" void DCInvalidateRange(s32, u32);
 extern "C" void DCFlushRange(s32, s32);
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" int fn_800FD810(void *, int);
+extern "C" int getStrmBlockAddress(void *, int);
 extern "C" void SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadCommandFiPUs(void *, int, u16 *);
 extern "C" u8 lbl_8055DE98;
 extern "C" const char lbl_80325624[];
@@ -2204,7 +2204,7 @@ extern "C" const char lbl_80326C58[];
 extern "C" void SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadCommandFiPUs(void* self, int count, u16* values);
 
 
-extern "C" int fn_800FD810(void* player, int channel) {
+extern "C" int getStrmBlockAddress(void* player, int channel) {
     /* Return the destination address for a channel's current stream block, or 0 if the channel index is out of range. */
     void* stream = *(void**)((char*)player + 4);
     if (channel >= *(int*)((char*)stream + 0x4A0)) {

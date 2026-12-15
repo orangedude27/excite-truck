@@ -4336,7 +4336,7 @@ NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3
 VoiceCallbackFunc__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv = .text:0x800FD5C8; // type:function size:0xEC
 NotifyAsyncEnd__Q56nw4hbm3snd6detail10StrmPlayer11LoadCommandFb = .text:0x800FD6B4; // type:function size:0x104
 SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadCommandFiPUs = .text:0x800FD7B8; // type:function size:0x58
-fn_800FD810 = .text:0x800FD810; // type:function size:0x38
+getStrmBlockAddress = .text:0x800FD810; // type:function size:0x38
 fn_800FD848 = .text:0x800FD848; // type:function size:0x8
 fn_800FD850 = .text:0x800FD850; // type:function size:0x8
 fn_800FD858 = .text:0x800FD858; // type:function size:0x8
