@@ -4189,7 +4189,7 @@ ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12So
 ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos = .text:0x800F3D58; // type:function size:0x1BC
 ConvertLabelStringToId__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFPCQ56nw4hbm3snd6detail16SoundArchiveFile10StringTreePCc = .text:0x800F3F14; // type:function size:0x174
 impl_GetSoundInfoOffset__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl = .text:0x800F4088; // type:function size:0x148
-fn_800F41D0 = .text:0x800F41D0; // type:function size:0x3C
+setupSoundFileBuffer = .text:0x800F41D0; // type:function size:0x3C
 deleteObjectIfDeleting14 = .text:0x800F420C; // type:function size:0x40
 LoadGroup__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm3snd22SoundMemoryAllocatablePPvUl = .text:0x800F424C; // type:function size:0x5FC
 ReadFile__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPvll = .text:0x800F4848; // type:function size:0x18C

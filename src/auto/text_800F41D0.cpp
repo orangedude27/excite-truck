@@ -870,7 +870,7 @@ struct SoundFileBufferLayout {
     s32 currentStream;     // 0x21C stream being read; null when idle
 };
 
-extern "C" void *fn_800F41D0(void *buffer, s32 setupId) {
+extern "C" void *setupSoundFileBuffer(void *buffer, s32 setupId) {
     /* Set up a SoundArchiveLoader file buffer: record the id it was set up for,
        clear the current-stream pointer and initialise its embedded mutex. */
     ((SoundFileBufferLayout *)buffer)->setupId = setupId;
