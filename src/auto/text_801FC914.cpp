@@ -1806,7 +1806,7 @@ found:
     pool->unusedCount = slotIndex + 1;
 }
 /* Initialize a named pool slot: copy up to 16 bytes of the name, terminate it, and clear its item/in-use counts. */
-extern "C" void initPathPool(void* unused, char* slot, const char* name) {
+extern "C" void initPathPool(void* poolTable, char* slot, const char* name) {
     strncpy(slot, name, 0x10);
     slot[0xF] = 0;
     *(int*)(slot + 0x50) = 0;
