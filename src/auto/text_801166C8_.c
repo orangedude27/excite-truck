@@ -2631,7 +2631,7 @@ extern s32 fn_80119DD0(void *, u32, s32, s32, s32, void *);
 extern void dvdStreamQueueRead(void *);
 extern void TRKGetFreeBuffer(void *);
 /* Install the streaming-player callback table (or clear it when table is NULL), then return the PCM player's open routine. */
-void *fn_8011A168(void *table) {
+void *setStreamPcmHooks(void *table) {
     if (table == 0) {
         sStreamPcmAlloc = 0;
         *((s32 *)&sStreamPcmAlloc + 1) = 0;
