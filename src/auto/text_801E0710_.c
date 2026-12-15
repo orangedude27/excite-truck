@@ -275,7 +275,7 @@ extern f32 sampleBaseGroundHeight(f32, f32);
 extern void fn_801EA1E0(f32 *, s32, f32, f32);
 extern void *operatorNewArray(s32, void *);
 extern void Abend_Log(const char *, ...);
-extern void *fn_801E0F34(int);
+extern void *createBoostAreaQuad(int);
 extern void fn_801E0F78(f32 *, f32 *, f32 *, f32);
 extern f32 fn_801E0FA4(f32 *, f32 *);
 extern float getVec2Distance();
@@ -400,7 +400,7 @@ void fn_801E0890(void *arg0) {
                 fn_801602B0(&sp20);
                 fn_80160B7C(&sp20, a, &sp10);
                 fn_801E0F78((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -fn_801E0FA4((f32 *)&sp18, (f32 *)&sp20));
-                rec->quad = fn_801E0F34(4);
+                rec->quad = createBoostAreaQuad(4);
                 fn_80160BBC(&rec->quad->p[0], &sp10, &sp20);
                 fn_801E0F78((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, lbl_80562C78);
                 fn_801E0F78((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, lbl_80562C78);
@@ -480,7 +480,7 @@ float getVec2Distance(const void *pointA, const void *pointB) {
 /* Allocates a small block from the "arenabnd" arena sized for `count` 8-byte
  * entries plus an 8-byte header, stores `count` in the header (+0 and +4),
  * and returns the block. */
-void *fn_801E0F34(int count) {
+void *createBoostAreaQuad(int count) {
     void *block;
     void *arena;
     int storedCount;
