@@ -25257,7 +25257,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
 
 /* RFCOMM frame check sequence: CRC-8 (table rfcCrctable) over the first `length`
    bytes of `buffer`, seeded with 0xFF and returned complemented. */
-u8 rfcCalcFcs(u16 length, u8 *buffer) {
+/* RFCOMM frame check sequence: CRC-8 (table rfcCrctable) over `length` bytes of `buffer`, seeded 0xFF, returned complemented. */ u8 rfcCalcFcs(u16 length, u8 *buffer) {
     u8 crc = 0xFF;
     u8 *ptr = buffer;
     u16 count = length;
