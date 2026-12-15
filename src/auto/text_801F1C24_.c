@@ -381,12 +381,12 @@ void fn_801F2190(void) {
     return object;
 }
 
-int freeWaterObjectOnDeleteFlag(int object, int deleteFlag) {
+/* Water's scalar deleting destructor: hand the object to operator delete when the delete flag is set, then return it. */ int freeWaterObjectOnDeleteFlag(int water, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (water != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return water;
 }
 
 #pragma push
