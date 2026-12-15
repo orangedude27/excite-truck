@@ -3637,7 +3637,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
     return result & ((-result | result) >> 31);
 }
 
-extern "C" s32 VFiPFENT_ITER_Reset(void *iter, s32 dirState) {
+/* Rewind a directory iterator to dirState, keeping its linked scratch buffer. */ extern "C" s32 VFiPFENT_ITER_Reset(void *iter, s32 dirState) {
     void *scratch;
 
     /* Rewind this directory iterator to dirState, keeping its linked scratch buffer. */
