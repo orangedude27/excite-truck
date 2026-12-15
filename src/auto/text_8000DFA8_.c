@@ -1565,19 +1565,16 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     entry->unk_0x34 = a3;
 }
 #pragma ppc_psq_save reset
-/* RealName: HudList_DrawAll. Draws each of the three 0x40-byte-entry HUD lists
-   (gHudList0, gHudList1, lbl_803514A0) for the given player; a negative
-   index selects the shared default layout (fn_80011E34/54/70). */
+/* Draw all three HUD lists for one player: list 0 (fn_8000E3B4), list 1 (fn_8000E874)
+   and the shared layout list lbl_803514A0 (fn_8000EF74); a negative playerIndex
+   selects the shared default layout. */
 void drawAllHudLists(s32 playerIndex) {
-#define DrawHudList_0 fn_8000E3B4 /* renders the gHudList0 list */
-#define DrawHudList_1 fn_8000E874 /* renders the gHudList1 list */
-#define DrawHudList_2 fn_8000EF74 /* renders the lbl_803514A0 list */
-    DrawHudList_0(playerIndex);
-    DrawHudList_1(playerIndex);
-    DrawHudList_2(playerIndex);
-#undef DrawHudList_0
-#undef DrawHudList_1
-#undef DrawHudList_2
+    extern void fn_8000E3B4(s32);
+    extern void fn_8000E874(s32);
+    extern void fn_8000EF74(s32);
+    fn_8000E3B4(playerIndex);
+    fn_8000E874(playerIndex);
+    fn_8000EF74(playerIndex);
 }
 
 void drawUiFrameAlt(s32 color) {
