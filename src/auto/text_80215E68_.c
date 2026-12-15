@@ -115,11 +115,11 @@ void fn_80215F04(VtblObject *obj) {
 }
 
 /* If value is non-zero and count is positive, perform a side-effect callback; return value unchanged. */
-s32 destroyFloatGauge(s32 value, s32 count) {
-    if (value != 0 && count > 0) {
+/* At-exit destructor of the option screen's float-gauge object (the bss_160 object that fn_80215CF4 fills with initFloatGauge): the gauge owns no heap storage, so it only frees the block when a positive delete flag asks for it and always returns the pointer. */ s32 destroyFloatGauge(s32 gauge, s32 shouldDelete) {
+    if (gauge != 0 && shouldDelete > 0) {
         fn_80128668();
     }
-    return value;
+    return gauge;
 }
 
 extern s32 gxCanvasSwitch(s32);
