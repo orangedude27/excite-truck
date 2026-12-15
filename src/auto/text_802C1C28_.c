@@ -248,14 +248,14 @@ short coordToRoadTexelIndex(int coord) {
     }
 }
 
-void fn_802B52B4(void *);
+void freeSimpleTgaBuffer(void *);
 #pragma dont_inline on
 void releaseRoadOpacityTexture(void) {
     /* RealName: ReleaseRoadOpacity - release the road opacity texture handle and
      * free the texture descriptor object, clearing the descriptor global. */
     releaseTextureSlotIfValid((int *)&gRoadOpacityTexHandle);
     if (gRoadOpacityTexture == 0) return;
-    fn_802B52B4((void *)gRoadOpacityTexture);
+    freeSimpleTgaBuffer((void *)gRoadOpacityTexture);
     gRoadOpacityTexture = 0;
 }
 #pragma dont_inline reset

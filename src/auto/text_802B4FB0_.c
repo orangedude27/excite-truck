@@ -139,7 +139,7 @@ out:
     return image;
 }
 #pragma scheduling on
-void fn_802B52B4(void *image) {
+void freeSimpleTgaBuffer(void *image) {
     /* Destroy a 2D image buffer: clear its pixel-data pointer field at +8,
        then release the buffer itself via freeRingAllocBlock. */
     *(int *)((char *)image + 8) = 0;

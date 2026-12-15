@@ -103,7 +103,7 @@ extern int writeTexelNibble(short, short, unsigned int);
 }
 
 extern void *allocSimpleTgaBuffer(int, int);
-extern void fn_802B52B4(void *);
+extern void freeSimpleTgaBuffer(void *);
 extern int saveSimpleTga(int, void *);
 extern char *strchr(const char *, int);
 extern char lbl_8055CF18;
@@ -185,7 +185,7 @@ body2:
             }
         }
         saveSimpleTga((int)filename, image);
-        fn_802B52B4(image);
+        freeSimpleTgaBuffer(image);
     }
 }
 void loadMatMapLayers(void) {

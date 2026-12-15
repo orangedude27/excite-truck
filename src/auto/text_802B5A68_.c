@@ -940,7 +940,7 @@ s32 getDebugTextureFolder(s32 viewMode) {
 extern float lbl_8055FA18;
 extern s32 getDebugTextureFolder(s32);
 extern void *loadSimpleTga(void *);
-extern void fn_802B52B4(void);
+extern void freeSimpleTgaBuffer(void);
 extern s32 FileFindFirst(void *, void *, s32);
 extern s32 fileFindNext(s32, void *, s32);
 extern void FileFind_Close(s32);
@@ -1052,7 +1052,7 @@ void fn_802B6AC0(void) {
                         }
                     }
                 }
-                fn_802B52B4();
+                freeSimpleTgaBuffer();
             }
             if ((u8)exists == 0) fn_80128678();
             if (entry->width == 0) {
