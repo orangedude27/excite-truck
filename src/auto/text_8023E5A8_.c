@@ -137,13 +137,11 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
 
 extern unsigned char lbl_80341CC8[];
 extern unsigned char lbl_8055BCA8, lbl_8055BCB0, lbl_8055BCB8;
-extern unsigned char gMemoryUiGroupFlags;
 extern int lbl_8055F1C8;
 extern unsigned char lbl_8055BAC0, lbl_8055BCA0, lbl_8055BCC0, lbl_8055BCC8, lbl_8055BCD0, lbl_8055BCD8, lbl_8055BCE0, lbl_8055BCE8, lbl_8055BCF0, lbl_8055BCF8, lbl_8055BD00, lbl_8055BD08;
 extern int lbl_804987E0[5];
 extern unsigned char lbl_802FA294[];
 extern unsigned char lbl_80341CF0[];
-extern unsigned char gMemoryUiGroupFlags;
 extern int KERNEL_GetTimeMs(void);
 extern void Abend_Log(const char *, ...);
 extern int runDescriptorUiFlow(void *, int, int, int);
