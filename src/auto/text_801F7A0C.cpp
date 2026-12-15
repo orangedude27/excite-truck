@@ -1452,11 +1452,9 @@ extern "C" void pushNodeOntoList(F92Node **list, F92Node *node) {
 
 __declspec(section ".sdata") extern u8 sDynoName[];
 extern "C" s32 isDynoNode(void *node) {
-#define kDynoName sDynoName
-    /* Returns nonzero when the node's virtual name is "dyno" (case-insensitive). */
+    /* Nonzero when the node's virtual name is "dyno" (case-insensitive). */
     struct NameNode { virtual const char *getName(); };
-    return stricmp(((NameNode *)node)->getName(), (const char *)kDynoName) == 0;
-#undef kDynoName
+    return stricmp(((NameNode *)node)->getName(), (const char *)sDynoName) == 0;
 }
 
 /* Case-insensitive check that a scene node's virtual getName() equals "object_properties". */ extern "C" s32 isNodeNamedObjectProperties(void *node) {
