@@ -36,7 +36,7 @@ extern const char lbl_803359CC[];
 extern int operatorNewArray(int, const char *);
 extern int carTypeIsReal(int, void *);
 extern float lbl_80562574;
-extern void fn_801AFA20(void);
+extern void createRecordMgr(void);
 /* End-of-race bookkeeping.  One static block at lbl_80435740 holds
  *   +0x000  one { score, spare } f32 pair per competitor (Pair8)
  *   +0x040  lbl_80435780: the competitor table (CompetitorTable)
@@ -617,7 +617,7 @@ void createRaceResultTables(Src *arg0)
 
   }
   gRaceResultTable = q;
-  gRecordMgr = ((int (*)(void *)) fn_801AFA20)(arg0); } while (0);
+  gRecordMgr = ((int (*)(void *)) createRecordMgr)(arg0); } while (0);
   {
     Ent78 *dst = (Ent78 *) (((char *) lbl_80435740) + 0x40);
     int *dcount = (int *) (((char *) dst) + 0x3C0);
@@ -914,7 +914,7 @@ float getCompetitorScore(int competitorId, float *spareOut) {
 }
 
 #pragma scheduling invalid_target
-void fn_801AFA20(void) {
+void createRecordMgr(void) {
 #define kRecordMgrName lbl_803359A0
 #define createObject operatorNew
 #define RecordMgr_init fn_801AFA64
