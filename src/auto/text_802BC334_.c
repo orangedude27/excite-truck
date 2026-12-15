@@ -68,7 +68,7 @@ void fn_802BC3DC(void) {
 }
 
 #pragma scheduling invalid_target
-void insertGridCellNode(short x, short y, short cellSize, char *node) {
+/* Insert node at the head of the linked list in the FanInfo grid cell for (x, y, cellSize): node's +0 next becomes the old head and the cell's +4 head becomes node. */ void insertGridCellNode(short x, short y, short cellSize, char *node) {
     /* Insert `node` at the head of the linked list stored in the FanInfo grid cell
      * for (x, y, cellSize): node's next pointer (at +0) becomes the old head,
      * and the cell's head (at +4) is set to `node`. */
