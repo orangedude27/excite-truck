@@ -4892,22 +4892,24 @@ extern "C" void fn_801A2674(void* obj, s32 param28, s32 param2C, f32 extent) {
 }
 
 extern f32 s_floatOne;
-extern "C" void fn_801A2684(void *arg0, f32 *arg1, f32 *arg2)
-{
-  register f32 pos;
-  register f32 neg;
-  register f32 scale;
-  f32 temp_f0 = *((f32 *) (((u8 *) arg0) + 0x24));
-  void *temp_r3 = *((void **) (((u8 *) arg0) + 0xC));
-  scale = s_floatOne;
-  neg = scale * (-temp_f0);
-  pos = scale * temp_f0;
-  arg1[0] = (*((f32 *) (((u8 *) temp_r3) + 0x24))) + neg;
-  arg1[1] = (*((f32 *) (((u8 *) temp_r3) + 0x28))) + neg;
-  arg1[2] = (*((f32 *) (((u8 *) temp_r3) + 0x2C))) + neg;
-  arg2[0] = (*((f32 *) (((u8 *) temp_r3) + 0x24))) + (scale * temp_f0);
-  arg2[1] = (*((f32 *) (((u8 *) temp_r3) + 0x28))) + (scale * temp_f0);
-  arg2[2] = (*((f32 *) (((u8 *) temp_r3) + 0x2C))) + (scale * temp_f0);
+extern "C" void fn_801A2684(const void *arg0, f32 *arg1, f32 *arg2) {
+    struct V3 {
+        f32 x, y, z;
+        inline V3(f32 a, f32 b, f32 c) {
+            x = a;
+            y = b;
+            z = c;
+        }
+    };
+    f32 r = *((const f32 *)(((const u8 *)arg0) + 0x24));
+    V3 one(1.0f, 1.0f, 1.0f);
+    void *temp_r3 = *((void * const *)(((const u8 *)arg0) + 0xC));
+    arg1[0] = (*((f32 *)(((u8 *)temp_r3) + 0x24))) + (one.x * (-r));
+    arg1[1] = (*((f32 *)(((u8 *)temp_r3) + 0x28))) + (one.y * (-r));
+    arg1[2] = (*((f32 *)(((u8 *)temp_r3) + 0x2C))) + (one.z * (-r));
+    arg2[0] = (*((f32 *)(((u8 *)temp_r3) + 0x24))) + (one.x * r);
+    arg2[1] = (*((f32 *)(((u8 *)temp_r3) + 0x28))) + (one.y * r);
+    arg2[2] = (*((f32 *)(((u8 *)temp_r3) + 0x2C))) + (one.z * r);
 }
 
 struct Fn801A26FCMtx { f32 m[9]; Vec t; };
