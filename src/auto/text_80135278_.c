@@ -1075,7 +1075,7 @@ typedef struct {
 } Unk_8013672C_vt;
 
 #pragma cplusplus on
-extern "C" float getPathProgress(void) {
+/* Return the current course-progress value held by the active course path tracker (entry 0, field +8). */ extern "C" float getPathProgress(void) {
     /* Return the current course-progress value held by the active course path tracker (entry 0, field +8). */
     class CourseTracker {
     public:
