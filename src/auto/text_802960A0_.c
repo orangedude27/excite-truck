@@ -10,7 +10,7 @@ extern void *gFlipBookList;
 int stricmp(const char *, const char *);
 extern void *gFlipBookList;
 int stricmp(const char *, const char *);
-__declspec(section ".sdata") extern char lbl_8055C9B8[];
+__declspec(section ".sdata") extern char sFrameName[];
 __declspec(section ".sdata") extern char lbl_8055C9C0[];
 #pragma push
 #pragma cplusplus on
@@ -58,7 +58,7 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
     DrawList_RestoreNormalMode();
 }
 #pragma pop
-#define kFrameName lbl_8055C9B8  // .sdata: "frame", the name of an opening frame entry
+#define kFrameName sFrameName  // .sdata: "frame", the name of an opening frame entry
 // True when a parsed list entry's virtual name is "frame" (case-insensitive).
 extern "C" int isFrameEntry(void *entry) {
     class NameNode {
