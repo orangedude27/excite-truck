@@ -584,7 +584,7 @@ extern void *getVehicleByIndex(int);
 extern int getStatTypeName(void *);
 extern void initRecordValue(void *, void *, void *, int, int);
 extern int statValueIsSet(void *);
-extern int fn_8001BD6C(void *, void *);
+extern int recordSortsBefore(void *, void *);
 extern void fn_8001BD38(void *, void *, int);
 extern void fn_8001BD54(void *, void *);
 extern char *getEventDisplayName(void *);
@@ -622,7 +622,7 @@ extern "C" void selectBestRecordDisplay(void *arg0, void *arg1) {
                 if(best_i<0) { best_i=i; best_j=j; }
                 else {
                     initRecordValue(best,getCurrentIdentSlot(),arg1,best_i,best_j);
-                    if(fn_8001BD6C(current,best)) { best_i=i; best_j=j; }
+                    if(recordSortsBefore(current,best)) { best_i=i; best_j=j; }
                 }
             }
         }
@@ -672,9 +672,10 @@ copy2:      *dst++=*src++; } while(dst[-1]);
     *(int *)(obj+0x408)=best_j;
 }
 
-#pragma scheduling invalid_target
+#pragma push
 #pragma processor 750
 #pragma paired_single off
+#pragma scheduling 603
 extern "C" void fn_8025DDD0(void *arg0, int arg1) {
     float spC, sp8, outC, out8, f29, f28, f27, f26, f25, f24;
     float tmpA, tmpB;
@@ -685,12 +686,15 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
         return;
     screenToCentered(&spC, &sp8, *(int *)((char *)arg0 + 4), *(int *)((char *)arg0 + 8));
     f25 = (float)*(int *)((char *)arg0 + 0xC);
-    tmpB = lbl_80563B58 + sp8;
+    tmpB = 3.0f + sp8;
     f24 = (float)*(int *)((char *)arg0 + 0x10);
-    tmpA = spC - lbl_80563B58;
-    drawPictureScaled(*(int *)((char *)arg0 + 0x28), *(unsigned char *)((char *)arg0 + 0x2C), -1,
-        tmpA, tmpB, lbl_80563B5C,
-        lbl_80563B60 + f25, lbl_80563B60 + f24);
+    tmpA = spC - 3.0f;
+    {
+        unsigned char pic = *(unsigned char *)((char *)arg0 + 0x2C);
+        drawPictureScaled(*(int *)((char *)arg0 + 0x28), pic, -1,
+            tmpA, tmpB, 0.0f,
+            6.0f + f25, 6.0f + f24);
+    }
     item = (char *)**(void ***)((char *)arg0 + 0x18) + *(int *)((char *)arg0 + 0x1C) * 0x38;
     out8 = sp8;
     outC = spC;
@@ -728,4 +732,4 @@ check:
         goto loop;
 }
 #pragma pop
-extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *getVehicleByIndex(int); extern int getStatTypeName(void *); extern void initRecordValue(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int fn_8001BD6C(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];
+extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *getVehicleByIndex(int); extern int getStatTypeName(void *); extern void initRecordValue(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int recordSortsBefore(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];

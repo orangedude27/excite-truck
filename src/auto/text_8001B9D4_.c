@@ -371,7 +371,7 @@ void fn_8001BD54(EntryRef *out, void *record) {
     decodeEntryRef(out, *(s32 *)((u8 *)*(void **)((u8 *)record + 0x18) + *(s32 *)((u8 *)record + 0xC) * 0xC + 0xC));
 }
 #pragma scheduling invalid_target
-u32 fn_8001BD6C(const void *recordA, const void *recordB) {
+u32 recordSortsBefore(const void *recordA, const void *recordB) {
     /* "Sorts before" predicate for ranking records: each points at a backing-data
        table (+0x18) and an entry index (+0xC); compare those entries and return 1
        only when the first sorts before the second (comparator result is negative). */

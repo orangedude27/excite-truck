@@ -8,7 +8,7 @@ extern float lbl_80558DC0[];
 extern void *memset(void *, int, int);
 extern char *getCurrentIdentSlot(void *);
 extern void initRecordValue(void *, void *, void *, void *, int);
-extern int fn_8001BD6C(void *, void *);
+extern int recordSortsBefore(void *, void *);
 extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
@@ -88,6 +88,8 @@ __declspec(section ".sdata") extern char lbl_8055B860[];
 #pragma scheduling 603
 void fn_8025E034(void)
 {
+#pragma use_lmw_stmw off
+#pragma scheduling on
     extern void *operatorNew(int, const char *);
     extern void *lbl_8055F2E4;
     extern int lbl_8055F2E8;
@@ -339,15 +341,15 @@ extern "C" int fn_8025E678(void) {
                 initRecordValue(buf2, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 2);
 
                 ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
-                if (fn_8001BD6C(buf0, buf1) != 0) {
-                    if (fn_8001BD6C(buf0, buf2) != 0) {
+                if (recordSortsBefore(buf0, buf1) != 0) {
+                    if (recordSortsBefore(buf0, buf2) != 0) {
                         fn_8001BD38(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                         ((DbgCtx *)arg0)->sub[i].sel = 0;
                     } else if (statValueIsSet(buf2) != 0) {
                         fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                         ((DbgCtx *)arg0)->sub[i].sel = 2;
                     }
-                } else if (fn_8001BD6C(buf1, buf2) != 0) {
+                } else if (recordSortsBefore(buf1, buf2) != 0) {
                     fn_8001BD38(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                     ((DbgCtx *)arg0)->sub[i].sel = 1;
                 } else if (statValueIsSet(buf2) != 0) {
@@ -574,9 +576,9 @@ extern "C" int fn_8025ECBC(void)
         t = o1->v20();
         initRecordValue(buf2, getCurrentIdentSlot((void *) t), (void *) 0x20507, (void *) t, 2);
         *((unsigned char *) ((*((char **) (base + 0x300))) + 0x25)) = 1;
-        if (fn_8001BD6C(buf0, buf1) != 0)
+        if (recordSortsBefore(buf0, buf1) != 0)
         {
-          if (fn_8001BD6C(buf0, buf2) != 0)
+          if (recordSortsBefore(buf0, buf2) != 0)
           {
             fn_8001BD38(buf0, dest3, 0x14);
             *((int *) (recPtr_a1 + 0x144)) = 0;
@@ -589,7 +591,7 @@ extern "C" int fn_8025ECBC(void)
           }
         }
         else
-          if (fn_8001BD6C(buf1, buf2) != 0)
+          if (recordSortsBefore(buf1, buf2) != 0)
         {
           fn_8001BD38(buf1, dest3, 0x14);
           *((int *) (recPtr_a1 + 0x144)) = 1;
@@ -827,7 +829,7 @@ extern float lbl_80558DC0[];
 extern void *memset(void *, int, int);
 extern char *getCurrentIdentSlot(void *);
 extern void initRecordValue(void *, void *, void *, void *, int);
-extern int fn_8001BD6C(void *, void *);
+extern int recordSortsBefore(void *, void *);
 extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
@@ -971,15 +973,15 @@ extern "C" void populateTimesScreen(void *arg0)
         initRecordValue(buf2, getCurrentIdentSlot((void *)t), (void *)0x20507, (void *)t, 2);
 
         ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
-        if (fn_8001BD6C(buf0, buf1) != 0) {
-            if (fn_8001BD6C(buf0, buf2) != 0) {
+        if (recordSortsBefore(buf0, buf1) != 0) {
+            if (recordSortsBefore(buf0, buf2) != 0) {
                 fn_8001BD38(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                 ((DbgCtx *)arg0)->sub[i].sel = 0;
             } else if (statValueIsSet(buf2) != 0) {
                 fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                 ((DbgCtx *)arg0)->sub[i].sel = 2;
             }
-        } else if (fn_8001BD6C(buf1, buf2) != 0) {
+        } else if (recordSortsBefore(buf1, buf2) != 0) {
             fn_8001BD38(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
             ((DbgCtx *)arg0)->sub[i].sel = 1;
         } else if (statValueIsSet(buf2) != 0) {
