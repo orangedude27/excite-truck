@@ -1492,11 +1492,11 @@ extern int getPropertyFlags(void *);
 }
 #pragma cplusplus off
 #pragma pop
-void *initFabricGroup(void *pool) {
+/* Initialize a freshly allocated fabric group: zero its 0x120 bytes of entries and the entry count at +0x120. */ void *initFabricGroup(void *fabricGroup) {
     /* Clear the third cloth-system pool: 0x120 bytes of entries plus the entry count at +0x120. */
-    memset(pool, 0, 0x120);
-    *(int *)((char *)pool + 0x120) = 0;
-    return pool;
+    memset(fabricGroup, 0, 0x120);
+    *(int *)((char *)fabricGroup + 0x120) = 0;
+    return fabricGroup;
 }
 
 extern void releaseClothEntry(void *);
