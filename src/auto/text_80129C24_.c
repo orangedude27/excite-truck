@@ -26,14 +26,12 @@ typedef struct RngState {
 #define RNG_LAST_INDEX 96       /* last table slot; cursors wrap back to it */
 
 void initAllRngSlots(void) {
-#define InitRngSlot initRngSlot
     int slotIndex = 0;
-    /* Initialize all seven RNG state blocks with their default seed pair. */
+    /* Initialize all seven RNG state slots with their default seed pair. */
     do {
-        InitRngSlot(slotIndex);
+        initRngSlot(slotIndex);
         slotIndex++;
     } while (slotIndex < 7);
-#undef InitRngSlot
 }
 
 /* End-of-frame hook of the RNG module.  The main loop (AppMain) calls it
