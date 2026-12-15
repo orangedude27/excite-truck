@@ -324,13 +324,13 @@ int randomIntInRange(int, int, int);
 }
 #pragma pop
 /* Free the owned buffer stored at *object (allocated with a header at -0x10) and clear the pointer. */
-void releaseMaterialPoolBuffer(void *object) {
-    void *buffer = *(void **)object;
-    if (buffer != 0) {
-        if (buffer != 0) {
-            freeNewArrayBlock((char *)buffer - 0x10);
+/* Free the material pool's owned buffer (allocated with a 0x10 header before the data pointer) and clear the pool's buffer pointer. */ void releaseMaterialPoolBuffer(void *pool) {
+    void *ownedBuffer = *(void **)pool;
+    if (ownedBuffer != 0) {
+        if (ownedBuffer != 0) {
+            freeNewArrayBlock((char *)ownedBuffer - 0x10);
         }
-        *(void **)object = 0;
+        *(void **)pool = 0;
     }
 }
 
