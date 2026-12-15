@@ -1353,7 +1353,7 @@ __repair_addr = (char *)((char *)arg0 + 0xEC);
     initUiStunParts();                     /* the two UI cameras */
 }
 
-void fn_8025567C(void) {
+void shutdownUiResources(void) {
     #define resetUiSubsystems  runUIFallbackCleanup
     #define resetViewState     fn_80252BC8
     #define freeStunParts      shutdownUiStunPartEffect
@@ -1750,7 +1750,7 @@ scan58_test:
         unsigned temp = gActiveModelCount - 1;
         gActiveModelCount = temp;
         if (temp == 0)
-            fn_8025567C();
+            shutdownUiResources();
     }
 }
 #pragma scheduling on
