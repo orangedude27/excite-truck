@@ -937,7 +937,7 @@ enum {
  * filled.  lbl_8055D73C keeps a running total of the items written, which
  * fn_80031248 hands back, and the buffer is flushed to memory at the end.
  * Called by AXOutNewFrame and by the audio start-up AXOutInit. */
-/* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
+/* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ /* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
 #define ccWritePtr  lbl_8055D744 /* write position in the current CC buffer */
 #define ccMessageId lbl_8055D73C /* running total of the items written */
 #define ccMode      lbl_8055D740 /* audio mode; 2 selects the DPL2 items */
