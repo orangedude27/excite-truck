@@ -1310,7 +1310,7 @@ extern int sprintf(char *, const char *, ...);
 extern char lbl_804881E8[];
 extern void invalidateIndex(void *);
 extern void constructHeapVehicleRenderObject(void *, void *);
-extern void fn_801EC750(void *, void *);
+extern void constructVehicleRenderObject(void *, void *);
 void fn_801E8F10(long arg0) {
     register long *e;
     volatile struct Loc78 loc;
@@ -1358,7 +1358,7 @@ void fn_801E8F10(long arg0) {
             if (res) ((void (*)(int, void *, void *))constructHeapVehicleRenderObject)(res, (void *)&ctx, p);
         } else {
             res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1D0);
-            if (res) ((void (*)(int, void *, void *))fn_801EC750)(res, (void *)&ctx, p);
+            if (res) ((void (*)(int, void *, void *))constructVehicleRenderObject)(res, (void *)&ctx, p);
         }
         ((void (*)(void))registerWorldObject)();
     }

@@ -308,7 +308,7 @@ extern void LoadBoolOptionValue(int, void *, void *);
 extern void fn_801EE0E0(void *, char *, int, int, char *);
 #pragma push
 #pragma dont_inline on
-void *fn_801EC750(char *a0, char *a1, char *a2)
+void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
 {
   char sp48[0x40];
   char sp8[0x40];
@@ -1629,11 +1629,11 @@ long fn_801EEE38(void)
   return value;
 }
 #pragma pop
-extern void *fn_801EC750();
+extern void *constructVehicleRenderObject();
 extern int lbl_8033A2D4[64];
 #pragma scheduling off
 void **constructHeapVehicleRenderObject(void **archive) {
-#define SoundArchiveBaseCtor fn_801EC750
+#define SoundArchiveBaseCtor constructVehicleRenderObject
 #define MemorySoundArchiveVtable lbl_8033A2D4
     /* Construct a MemorySoundArchive: initialise the SoundArchive base object,
        then install the derived vtable. */
