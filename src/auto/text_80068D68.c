@@ -24626,7 +24626,7 @@ void rfc_send_ua(void *p_mcb, s32 dlci, void *unused) {
     p_data[0] = (u8)(RFCOMM_EA | cr | ((u8)dlci << RFCOMM_SHIFT_DLCI));
     p_data[1] = type_field;
     p_data[2] = RFCOMM_EA;
-    p_data[3] = rfc_calc_fcs(3, (u8 *)(p_buf + 1) + 9);
+    p_data[3] = fn_8009504C(3, (u8 *)(p_buf + 1) + 9);
     p_buf->len = 4;
     rfc_check_send_cmd(p_mcb, p_buf);
 }
