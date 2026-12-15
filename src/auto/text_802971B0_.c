@@ -157,7 +157,6 @@ s32 fn_80297354(void *arg0, void *arg1) {
 }
 #pragma scheduling on
 __declspec(section ".sdata") extern char sSeqNodeName[];
-#define kSeqName sSeqNodeName  // .sdata: "seq"
 // True when a parsed list entry's virtual name is "seq" (case-insensitive).
 #pragma push
 #pragma cplusplus on
