@@ -1069,7 +1069,7 @@ extern void initVehicleAndAudioState(void);
 extern void fn_801A4E28(void);
 extern void fn_801AD5EC(void);
 extern void fn_801AE4C4(void);
-extern void fn_801AFAC8(void);
+extern void initTireListTable(void);
 extern void fn_801B06C8(void);
 extern void initDeitySlots(void);
 extern void fn_801B2320(void);
@@ -1163,7 +1163,7 @@ void fn_80178DD4(int arg0)
   initPhobPools();
   initCollisionSoundManager();
   fn_801A4E28();
-  fn_801AFAC8();
+  initTireListTable();
   fn_801B06C8();
   InitAlarmEventQueue();
   fn_801CEC80();

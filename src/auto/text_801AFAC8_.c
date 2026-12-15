@@ -19,7 +19,7 @@ typedef struct TireEntry {
 
 #pragma push
 #pragma scheduling 603
-void fn_801AFAC8(void) {
+void initTireListTable(void) {
     int i;
     lbl_8055E640 = ((int (*)(int, int, int, int, int))constructNewArray)(
         operatorNewArray(0xC90, lbl_803359E0), 0, 0, 0x64, 0x20);
