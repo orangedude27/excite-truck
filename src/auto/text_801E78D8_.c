@@ -889,17 +889,17 @@ float fn_801E8738(long playerIndex) {
 
 #pragma scheduling off
 /* Returns 1 when a flag bit is set or the compared bits differ for the indexed player entry (negative uses current player). */
-long checkPlayerEntryFlags(long playerIndex) {
-    long flags;
-    unsigned char *entry;
+/* Return 1 when the player entry's flag bit 0x10 is set or its +0x30/+0x34 bit-0x20 values differ (negative index selects the current player). */ long checkPlayerEntryFlags(long slot) {
+    long stateFlags;
+    unsigned char *playerEntry;
     long result;
 
-    if (playerIndex < 0) playerIndex = (long)lbl_8055AF0C;
-    entry = (unsigned char *)lbl_80487D00 + playerIndex * 0x38;
-    flags = *(long *)(entry + 0x30);
+    if (slot < 0) slot = (long)lbl_8055AF0C;
+    playerEntry = (unsigned char *)lbl_80487D00 + slot * 0x38;
+    stateFlags = *(long *)(playerEntry + 0x30);
     result = 1;
-    if ((flags & 0x10) == 0) {
-        if (((flags ^ *(long *)(entry + 0x34)) & 0x20) == 0) result = 0;
+    if ((stateFlags & 0x10) == 0) {
+        if (((stateFlags ^ *(long *)(playerEntry + 0x34)) & 0x20) == 0) result = 0;
     }
     return result;
 }
