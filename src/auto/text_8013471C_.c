@@ -54,11 +54,11 @@ void fn_8013471C(void *carInfo, s32 carIndex) {
     info->needsReset = 1;
 }
   
-#pragma dont_inline fn_8013472C
+#pragma dont_inline cacheAiServiceInterface
 #pragma push
   #pragma cplusplus on
 /* Cache the AI service interface for the current scene in lbl_8055E0AC. */
-extern "C" void fn_8013472C(void) {
+extern "C" void cacheAiServiceInterface(void) {
     struct SceneService {
         virtual void f0();
         virtual void f2();
@@ -91,7 +91,7 @@ extern "C" void fn_8013472C(void) {
 #pragma pop
   #pragma dont_inline __AXDSPInitCallback_80134770
 /* DSP init callback: clear the cached AI service interface for the current
- * scene, which fn_8013472C re-fetches via getService. */
+ * scene, which cacheAiServiceInterface re-fetches via getService. */
 void __AXDSPInitCallback_80134770(void) {
     #define s_aiService lbl_8055E0AC
     s_aiService = 0;
@@ -131,7 +131,7 @@ void fn_8013477C(void *arg0) {
     f32 f2;
 
 #pragma dont_inline on
-    fn_8013472C();
+    cacheAiServiceInterface();
 #pragma dont_inline reset
     count = *(s32 *)(obj + 0x3C0);
     *(volatile s32 *)&aiCarCount = count;
@@ -354,7 +354,7 @@ float fn_80134B58(s32 key, float defaultValue)
 #pragma push
 #pragma cplusplus on
 /* Look up a config key in the AI service interface cached in lbl_8055E0AC (set by
- * fn_8013472C): hasConfig() reports whether the key exists and getConfig() returns
+ * cacheAiServiceInterface): hasConfig() reports whether the key exists and getConfig() returns
  * its value string; the fallback is returned when the service is missing or the
  * key is unknown. */
 extern "C" s32 getAiConfigString(s32 configKey, s32 fallback) {
