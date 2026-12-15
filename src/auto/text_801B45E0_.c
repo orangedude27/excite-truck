@@ -95,7 +95,7 @@ extern int __dt__15shdStateMachineFv_801B496C();
 extern void *lbl_8055E6D8;
 extern int *fn_801B479C();
 extern int fn_801B47BC();
-extern int fn_801B4B9C(int);
+extern int getReplayQueueFrameTick(int);
 extern int fn_801B47AC(int);
 extern int Abend_Log(int *, ...);
 extern int operatorNew(int, int *);
@@ -378,7 +378,7 @@ int hasReplayFrames(char *queue) {
     return result;
 }
 
-int fn_801B4B9C(int queue) {
+int getReplayQueueFrameTick(int queue) {
     /* Return the tick of the replay queue's current frame (its base tick): the first field of the frame at the FramePool's current index. */
     return *fn_801B479C(queue + 4, fn_801B47AC(queue + 4));
 }
@@ -412,10 +412,10 @@ void getNextReplayFrame(int queue, int index) {
 #pragma scheduling invalid_target
 void findReplayFrameIndex(int queue, int targetTick) {
     /* Advance a cursor over the queue at arg0 to reach position arg1: count
-       how many 6-byte steps lie between arg1 and the queue base (fn_801B4B9C),
+       how many 6-byte steps lie between arg1 and the queue base (getReplayQueueFrameTick),
        seed from the start index (fn_801B47AC of the subobject at +4), then step
        forward that many times with fn_801B47BC. */
-#define QueueBase fn_801B4B9C
+#define QueueBase getReplayQueueFrameTick
 #define QueueStart fn_801B47AC
 #define QueueStep fn_801B47BC
     int count;
@@ -438,7 +438,7 @@ extern float replayFrameTicks;
     /* Return the interpolation fraction (0..1) of tick within the replay
        queue's current 6-tick frame: ticks elapsed past the frame's base tick,
        modulo 6, divided by 6.0. */
-    return ((tick - ((int (*)(int))fn_801B4B9C)(queue)) % 6) / replayFrameTicks;
+    return ((tick - ((int (*)(int))getReplayQueueFrameTick)(queue)) % 6) / replayFrameTicks;
 }
 
 extern float lbl_80562668, lbl_8056266C, lbl_80562670, lbl_80562674, lbl_80562678, lbl_8056267C, lbl_80562680;
