@@ -23,7 +23,7 @@ extern float lbl_80563BB0, lbl_80563BB4, lbl_80563BB8;
 extern float lbl_80563BBC, lbl_80563BC0, lbl_80563BC4;
 #pragma push
 #pragma small_data on
-extern u8 *lbl_8055F420;
+extern u8 *selectorWindowState;
 #pragma pop
 extern u8 lbl_8055BAC0;
 extern u8 lbl_8055BAB8;
@@ -39,7 +39,7 @@ s32 fn_8025FE8C(void) {
     void *sound;
     /* On the challenge-select screen, start its sound handle playing once: set the play flag, clear loop and fade-out. */
     if ((s32)sChallengeSelectActive != 0 && (s32)lbl_8055F3EC == 0) {
-        sound = *(void **)(lbl_8055F420 + 0x14);
+        sound = *(void **)(selectorWindowState + 0x14);
         *(u8 *)((u8 *)sound + 0x49) = 1;
         *(u8 *)((u8 *)sound + 0x4B) = 0;
         *(u8 *)((u8 *)sound + 0x4A) = 0;
@@ -187,14 +187,14 @@ void fn_8026003C(void) {
             virtual void slot1C();
             virtual s32 selectedItem();
         };
-        s32 n0 = *(s32 *)lbl_8055F420;
-        Manager *mgr = *(Manager **)((char *)lbl_8055F420 + (n0 << 2) + 0x60);
+        s32 n0 = *(s32 *)selectorWindowState;
+        Manager *mgr = *(Manager **)((char *)selectorWindowState + (n0 << 2) + 0x60);
         found = mgr->selectedItem();
     }
     #pragma pop
     obj = getContestSlotEntry();
     queryId = *(s32 *)((char *)obj + 4);
-    parameter = *(s32 *)(lbl_8055F420 + 0x10);
+    parameter = *(s32 *)(selectorWindowState + 0x10);
     if (chooseChallengeVehicle((s32)&localC, (s32)&local8, queryId, parameter) == 0) return;
     {
         void *d = getVehicleByNumber((void *)localC);
@@ -202,7 +202,7 @@ void fn_8026003C(void) {
     }
     #pragma cplusplus on
     {
-        u8 *list = (u8 *)lbl_8055F420;
+        u8 *list = (u8 *)selectorWindowState;
         u8 *p = list;
         u8 *current;
         struct Widget { virtual ~Widget(); };
@@ -215,7 +215,7 @@ void fn_8026003C(void) {
         }
         wasReady = 1;
 closeWidgets:
-        current = (u8 *)lbl_8055F420;
+        current = (u8 *)selectorWindowState;
         g = *(Widget **)(current + 0x14);
         if (g != 0) {
             delete g;
@@ -256,7 +256,7 @@ closeWidgets:
     resetPlayerDriver(0);
     ClearAchievementBlocksThunk();
     lbl_8055F3E4 = getPlayerSecondaryListSlot(parameter);
-    sel = (char *)lbl_8055F420;
+    sel = (char *)selectorWindowState;
     *(s32 *)(sel + 8) = 0;
     *(s32 *)(sel + 0xC) = VC0(lbl_8055F3E4, 0x0C);
     memset((void *)(sel + 0x60), 0, 0x18);
@@ -339,40 +339,40 @@ outerCheck:
         }
     } else Abend_Panic(strBase + 0x188);
     i = 0; j = 0;
-    while (i < *(s32 *)(lbl_8055F420 + 8)) {
+    while (i < *(s32 *)(selectorWindowState + 8)) {
         if (lbl_8055F3EB == 0) {
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x18) + j), 0x60);
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x18) + j), 0x6C);
-        } else if (i == *(s32 *)(lbl_8055F420 + 0)) {
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x18) + j), 0x68);
-        } else if (i == *(s32 *)(lbl_8055F420 + 4) * 2 || i == *(s32 *)(lbl_8055F420 + 4) * 2 + 1) {
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x18) + j), 0x64);
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x18) + j), 0x6C);
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x18) + j), 0x60);
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x18) + j), 0x6C);
+        } else if (i == *(s32 *)(selectorWindowState + 0)) {
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x18) + j), 0x68);
+        } else if (i == *(s32 *)(selectorWindowState + 4) * 2 || i == *(s32 *)(selectorWindowState + 4) * 2 + 1) {
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x18) + j), 0x64);
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x18) + j), 0x6C);
         } else {
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x18) + j), 0x6C);
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x18) + j), 0x6C);
         }
         j += 4; i++;
     }
     i = 0; j = 0;
-    while (i < *(s32 *)(lbl_8055F420 + 0xC)) {
+    while (i < *(s32 *)(selectorWindowState + 0xC)) {
         if (lbl_8055F3EB == 0) {
-            if (i == *(s32 *)(lbl_8055F420 + 4)) {
-                VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x3C) + j), 0x68);
+            if (i == *(s32 *)(selectorWindowState + 4)) {
+                VC0(*(void **)(*(s32 *)(selectorWindowState + 0x3C) + j), 0x68);
             } else {
-                VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x3C) + j), 0x64);
-                VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x3C) + j), 0x6C);
+                VC0(*(void **)(*(s32 *)(selectorWindowState + 0x3C) + j), 0x64);
+                VC0(*(void **)(*(s32 *)(selectorWindowState + 0x3C) + j), 0x6C);
             }
-        } else if (i == *(s32 *)(lbl_8055F420 + 4)) {
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x3C) + j), 0x68);
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x3C) + *(s32 *)(lbl_8055F420 + 4) * 4), 0x70);
+        } else if (i == *(s32 *)(selectorWindowState + 4)) {
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x3C) + j), 0x68);
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x3C) + *(s32 *)(selectorWindowState + 4) * 4), 0x70);
         } else {
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x3C) + j), 0x60);
-            VC0(*(void **)(*(s32 *)(lbl_8055F420 + 0x3C) + j), 0x6C);
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x3C) + j), 0x60);
+            VC0(*(void **)(*(s32 *)(selectorWindowState + 0x3C) + j), 0x6C);
         }
         j += 4; i++;
     }
     {
-        u8 *list = lbl_8055F420;
+        u8 *list = selectorWindowState;
         u8 *p = list;
         for (i = 0; i < *(s32 *)(list + 8); p += 4, i++) {
             if (VC0(*(void **)(p + 0x60), 0x48) == 0) {
@@ -600,7 +600,7 @@ extern "C" void fn_80260954(s32 arg0) {
           header = frame.header;
           fn_8026213C(frame.bufA);
           fn_80262120(frame.bufB);
-          *(void **)&lbl_8055F420 = &header[0];
+          *(void **)&selectorWindowState = &header[0];
           header[1] = 0;
           header[4] = arg0;
           header[0] = 0;
@@ -680,7 +680,7 @@ extern "C" void fn_80260954(s32 arg0) {
       loop_end:;
       } while (result != -1);
       
-          *(void **)&lbl_8055F420 = 0;
+          *(void **)&selectorWindowState = 0;
           if (frame.header[5] != 0) {
               if (frame.header[5] != 0) {
                   object = (void *)frame.header[5];
@@ -771,7 +771,7 @@ typedef struct {
     void *group_data[3];        /* 0x54 the data node of each group built */
     s32 group_item_data[6];     /* 0x60 the data nodes of the items built so far */
 } SelectorView;
-#define SELECTOR          ((SelectorView *)lbl_8055F420)
+#define SELECTOR          ((SelectorView *)selectorWindowState)
 #define SELECTOR_IN_ITEMS (lbl_8055F3EB) /* 0: cursor on a group, 1: in its items */
 struct SelectorWidget {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -883,10 +883,10 @@ extern "C" s32 selectorOpenItemDetails(void) {
     if (lbl_8055F3EB != 0) {
         lbl_8055F3EA = 1;
         hideActiveWindowGroup(30);
-        selectorBase = (u32 *)lbl_8055F420;
+        selectorBase = (u32 *)selectorWindowState;
         itemData = *(SelectorItemData **)(selectorBase + selectorBase[0] + 0x18);
         itemValue = itemData->getValue();
-        selectorBase = (u32 *)lbl_8055F420;
+        selectorBase = (u32 *)selectorWindowState;
         itemData = *(SelectorItemData **)(selectorBase + selectorBase[0] + 0x18);
         slotParam = itemData->getParam((u8 *)selectorBase);
         ((s32 (*)(s32, s32))fn_8025C204)(slotParam, itemValue);
@@ -899,7 +899,7 @@ extern "C" s32 selectorOpenItemDetails(void) {
 #pragma pop
 #ifndef SELECTOR
 /* --- the two-level selector of the challenge-difficulty screen --------- */
-/* lbl_8055F420 points at the frame header the screen loop (fn_80260954)
+/* selectorWindowState points at the frame header the screen loop (fn_80260954)
    builds on its stack, which carries the state of its cursor: a list of
    groups (the difficulties, from the data source lbl_8055F3E4) and, inside
    each group, its items.  Selector_buildWidgetLists creates the two widget arrays and
@@ -923,7 +923,7 @@ typedef struct {
     void *group_data[3];        /* 0x54 the data node of each group built */
     s32 group_item_data[6];     /* 0x60 the data nodes of the items built so far */
 } SelectorView;
-#define SELECTOR          ((SelectorView *)lbl_8055F420)
+#define SELECTOR          ((SelectorView *)selectorWindowState)
 #define SELECTOR_IN_ITEMS (lbl_8055F3EB) /* 0: cursor on a group, 1: in its items */
 
 /* --- a group or item widget of that selector --------------------------- */
@@ -1282,7 +1282,7 @@ void fn_80261A7C(void *arg0, s32 arg1) {
     item->b = 0;
 }
 
-/* Iterates over count entries stored at offset 0xC of lbl_8055F420 and calls
+/* Iterates over count entries stored at offset 0xC of selectorWindowState and calls
  * hideActiveWindowGroup for each with argument (index + 10). */
 void selectorHideAllWindowGroups(void) {
     s32 index;
@@ -1292,7 +1292,7 @@ loop:
     hideActiveWindowGroup(index + 10);
     index++;
 check:
-    if (index < *(s32 *)(lbl_8055F420 + 0xC)) goto loop;
+    if (index < *(s32 *)(selectorWindowState + 0xC)) goto loop;
 }
 
 extern void boundedSprintf(char *, s32, const char *, ...);
@@ -1422,7 +1422,7 @@ static inline void Selector_Repaint(void) {
 extern "C" void Selector_buildWidgetLists(s32 *view) {
     /* Build both widget lists of the challenge-difficulty selector.
      *
-     * view is the screen's frame header, which becomes lbl_8055F420 (SELECTOR).
+     * view is the screen's frame header, which becomes selectorWindowState (SELECTOR).
      * For every group of the data source (at most 3) one SelectorGroupRow is
      * allocated and pushed on the group list at 0x3C, and for every one of its
      * items (at most 6) one SelectorItem is allocated and pushed on the item
