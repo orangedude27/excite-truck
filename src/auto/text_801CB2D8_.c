@@ -184,7 +184,7 @@ void refreshAllParticipantFlags(void) {
 extern void clearStatHandlerPaused(void);
 /* If not blocked and in the default mode, clear the byte flag at offset 0x10
  * of the game-state object (clearStatHandlerPaused). */
-void resumeStatManager(void) {
+/* Resume the stat manager after replay playback: unless the 0x400 boot option or an active challenge sub-task blocks it, clear the stat handler's paused flag (counterpart of pauseStatManager). */ void resumeStatManager(void) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     clearStatHandlerPaused();
 }
