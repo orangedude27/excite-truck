@@ -199,7 +199,7 @@ void classifyWaveCellOrientation(void *modelMatrix) {
 }
 
 #pragma scheduling invalid_target
-float fn_802AE6E0(const void *pointA, const void *pointB) {
+float xzDistance(const void *pointA, const void *pointB) {
     /* Return the 2D distance between two points in the XZ plane (sqrt of dx^2 + dz^2). */
 #define Sqrt mslSqrt
     const float *a = (const float *)pointA;
@@ -828,7 +828,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
                     temp_f0 = temp_f3 + ((temp_f19 + temp_f21 * var_f18) * *(f32 *)((u8 *)((workspace + 0x7C8)) + (0x3C)));
                     var_r0 = (temp_f2_6 <= temp_f0);
                     if (var_r0 != 0) {
-                        var_f17_2 = fn_802AE6E0(&spC8, workspace + 0x7C8 + 0x24);
+                        var_f17_2 = xzDistance(&spC8, workspace + 0x7C8 + 0x24);
                         var_r0 = 1;
                     } else {
                         goto block_22;
