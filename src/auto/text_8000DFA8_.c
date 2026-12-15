@@ -84,7 +84,7 @@ extern s32 gValueBannerFont;
 extern s32 gInterludeBannerFont;
 extern s32 ArtSetGet();
 extern void releaseArtSet();
-__declspec(section ".data") extern s32 lbl_80350F88;
+__declspec(section ".data") extern s32 gHudList0;
 __declspec(section ".data") extern s32 lbl_80351214;
 /* 3-2-1 countdown state: file handle opened by initCountdown and released by
  * shutdownCountdown (releaseArtSet drops one reference to it). */
@@ -217,15 +217,15 @@ void initCountdown(void) {
 #pragma pop
 #pragma cplusplus reset
 /* Opens two refcounted archive/file handles via ArtSetGet and stores them in globals
- * lbl_80350F88 and lbl_80351214 (released later by fn_8000F2EC). */
+ * gHudList0 and lbl_80351214 (released later by fn_8000F2EC). */
 void fn_8000F2A8(s32 fileId0, s32 fileId1) {
-    lbl_80350F88 = ArtSetGet(fileId0);
+    gHudList0 = ArtSetGet(fileId0);
     lbl_80351214 = ArtSetGet(fileId1);
 }
 
-/* Releases the two refcounted file handles stored in lbl_80350F88 and lbl_80351214, if set. */
+/* Releases the two refcounted file handles stored in gHudList0 and lbl_80351214, if set. */
 void fn_8000F2EC(void) {
-    if (lbl_80350F88 != 0) releaseArtSet(lbl_80350F88);
+    if (gHudList0 != 0) releaseArtSet(gHudList0);
     if (lbl_80351214 != 0) releaseArtSet(lbl_80351214);
 }
 
@@ -1368,7 +1368,7 @@ void fn_80010EF0(void);
 void fn_80010F08(void);
 void fn_80010F20(void);
 void fn_80010EC8(void) {
-#define ResetHudList_0 fn_80010EF0 /* clears the lbl_80350F88 list */
+#define ResetHudList_0 fn_80010EF0 /* clears the gHudList0 list */
 #define ResetHudList_1 fn_80010F08 /* clears the lbl_80351214 list */
 #define ResetHudList_2 fn_80010F20 /* clears the lbl_803514A0 list */
     /* Empty all three HUD display lists: clear each list's entry count and
@@ -1416,11 +1416,11 @@ void fn_80010E94(f32 x, f32 y, f32 scaleX, f32 scaleY, s32 artSet, s32 pictureIn
 }
 #pragma scheduling off
 void fn_80010EF0(void) {
-    /* Clear the HUD display list at lbl_80350F88: zero its entry count at
+    /* Clear the HUD display list at gHudList0: zero its entry count at
      * +0x288 and its active flag at +0x4. */
     s8 *list;
     s32 *count;
-    list = (s8 *)&lbl_80350F88;
+    list = (s8 *)&gHudList0;
     count = (s32 *)(list + 0x288);
     *count = 0;
     *(s8 *)(list + 0x4) = 0;
@@ -1461,7 +1461,7 @@ void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     Unk80350F88 *base;
     volatile Unk80350F88Entry *entry;
     char *n;
-    base = (Unk80350F88 *)&lbl_80350F88;
+    base = (Unk80350F88 *)&gHudList0;
     idx = base->unk_0x288;
     n = name;
     base->unk_0x288 = idx + 1;
@@ -1554,7 +1554,7 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     volatile Unk80350F88Entry *entry;
     char *n;
 
-    base = (Unk80350F88 *)&lbl_80350F88;
+    base = (Unk80350F88 *)&gHudList0;
     idx = base->unk_0x288;
     n = name;
     base->unk_0x288 = idx + 1;
@@ -1569,10 +1569,10 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
 }
 #pragma ppc_psq_save reset
 /* RealName: HudList_DrawAll. Draws each of the three 0x40-byte-entry HUD lists
-   (lbl_80350F88, lbl_80351214, lbl_803514A0) for the given player; a negative
+   (gHudList0, lbl_80351214, lbl_803514A0) for the given player; a negative
    index selects the shared default layout (fn_80011E34/54/70). */
 void fn_8001123C(s32 playerIndex) {
-#define DrawHudList_0 fn_8000E3B4 /* renders the lbl_80350F88 list */
+#define DrawHudList_0 fn_8000E3B4 /* renders the gHudList0 list */
 #define DrawHudList_1 fn_8000E874 /* renders the lbl_80351214 list */
 #define DrawHudList_2 fn_8000EF74 /* renders the lbl_803514A0 list */
     DrawHudList_0(playerIndex);
@@ -2375,7 +2375,7 @@ s32 fn_8000DFC0(s32 index) {
 #define HUD_BAR_HALF      gFloatHalf /* 0.5f */
 #define HUD_BAR_FULL      gFloatHundred /* 100.0f: percent denominator */
 #define HUD_ROW_MARKER    9            /* row type whose bar carries a fade marker */
-/* 0x40-byte HUD row entry (lists at lbl_80350F88 / lbl_80351214); only the tail is used here. */
+/* 0x40-byte HUD row entry (lists at gHudList0 / lbl_80351214); only the tail is used here. */
 typedef struct HudBarRow {
     char pad[0x2C];
     s32 valuePct;   /* +0x2C: colored fill percent (also picks the bar color) */
@@ -2516,28 +2516,28 @@ int __repair_literal;
     f32 width, y, h, inset, x, x0, x1, x2, y1, aWidth, limit, v, q;
 __repair_literal = 1;
 
-    if (*(s32 *)((char *)&lbl_80350F88 + 0x288) < __repair_literal) return;
+    if (*(s32 *)((char *)&gHudList0 + 0x288) < __repair_literal) return;
     if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
     a = fn_8000DFA8(0);
-    h = getPictureHeight(lbl_80350F88, a);
+    h = getPictureHeight(gHudList0, a);
     limit = fn_80011EC8(arg0) - h;
     v = gFloatZero;
     v = v < limit ? v : limit;
     y = v + y - lbl_80560284;
     if (arg0 < 0) width = fn_80011E34();
     else width = fn_80011DD4(arg0);
-    base = (char *)&lbl_80350F88;
+    base = (char *)&gHudList0;
     inset = *(u8 *)(base + 4) ? lbl_80560288 : gFloatZero;
     limit = gFloatZero;
     entry = base + 8;
     for (i = 0; i < *(s32 *)(base + 0x288); entry += 0x40, i++) {
         a = fn_8000DFA8(*(s32 *)(entry + 0x38));
         b = fn_8000DFC0(*(s32 *)(entry + 0x38));
-        aWidth = getPictureWidth(lbl_80350F88, a) + inset;
-        h = getPictureHeight(lbl_80350F88, a);
+        aWidth = getPictureWidth(gHudList0, a) + inset;
+        h = getPictureHeight(gHudList0, a);
         x = (width + aWidth - lbl_8056028C) * *(f32 *)(entry + 0x3c) + lbl_8056028C - aWidth;
-        getPictureWidth(lbl_80350F88, b);
+        getPictureWidth(gHudList0, b);
         x0 = x + lbl_80560290;
         x2 = x + aWidth;
         y1 = gFloatOne + (y - h * gFloatHalf);
