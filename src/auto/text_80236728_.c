@@ -254,7 +254,7 @@ int fn_8023695C(char *name) { return getTrailStatus(name); }
  * name (via buildDefaultValFileName) when this buffer is still empty, and clears it again when it is done,
  * so a caller such as the credits screen (fn_80236910("a_credits.val")) can
  * point the loader at another file. */
-void setUiAnimeValFileName(char *fileName) {
+/* Copy a .val file name into the global buffer the UI anime loader opens, truncated to 100 bytes and always NUL-terminated; a null name is ignored. */ void setUiAnimeValFileName(char *fileName) {
 #define VAL_FILE_NAME_SIZE 0x64 /* size of the name buffer sValFileNameBuffer */
     int remaining;
     char *buffer;
