@@ -737,7 +737,7 @@ s32 fn_8016AC90(s32 unused) {
 void fn_8016B4F0(u8* element) { *element = 0; }
 
 /* RealName: unknown (pool element dtor/init helper; clears first byte and optionally frees when flag > 0) */
-u8 *releaseModelEntryElement(u8 *ptr, s32 shouldFree) {
+/* Clear a model-entry element's first byte and, when shouldFree > 0, release its ring-allocated storage. */ u8 *releaseModelEntryElement(u8 *ptr, s32 shouldFree) {
     /* Clear the object and, when requested, release its storage. */
     if (ptr) {
         *ptr = 0;
