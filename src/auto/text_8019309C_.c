@@ -891,7 +891,7 @@ void smoothSteeringToward(void *driver, float target) {
 }
 #pragma pop
 #pragma scheduling on
-void fn_801942B8(void *obj, float input) {
+void setDriverBrake(void *obj, float input) {
     /* Clamp the input to [0,1] (upper lbl_80562140=1.0, lower lbl_80562144=0.0),
        store it at +0x244 and pass it to fn_8018ADBC for the field at +0x25E4. */
     float clamped = lbl_80562140 < input ? lbl_80562140 : input;
@@ -3975,7 +3975,7 @@ void fn_80198530(AIDriver *o)
   }
   smoothSteeringToward(o, f30);
   fn_80194170(o, throttle);
-  fn_801942B8(o, brake);
+  setDriverBrake(o, brake);
   if (gearDir == 1)
   {
     fn_8018AE08(o->vehicle);
