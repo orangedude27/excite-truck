@@ -718,10 +718,10 @@ void drawBoostArea(s32 arg0, s32 arg1)
 /* Return the address of boost-area record `index` from a list whose data pointer is at *listData (records are 0x1C bytes). */
 s32 boostAreaRecordAt(s32 *listData, s32 index) { return *listData + index * 0x1C; }
 
-void fn_801E1520(void);
+void shutdownBoostMan(void);
 #pragma cplusplus on
 /* Release and clear the global BoostMan instance (virtual destructor call). */
-void fn_801E1520(void) {
+void shutdownBoostMan(void) {
 #define s_boostMan boostMan
 
     Dummy801E1520 *boostManInstance = (Dummy801E1520 *)s_boostMan;
@@ -737,7 +737,7 @@ void fn_801E1520(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-/* BoostMan's virtual destructor (fn_801E1520 calls it with deleteFlag=1):
+/* BoostMan's virtual destructor (shutdownBoostMan calls it with deleteFlag=1):
  * resets the vtable, unregisters the physics listener, frees every boost-area
  * record's outline quad and cells, releases the two draw-list texture slots
  * (+0x04/+0x08; -2 = invalid), deletes the boost-area store at +0x7C, and

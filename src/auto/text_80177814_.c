@@ -1315,7 +1315,7 @@ extern "C" void freeRingAllocBlock(int);
 extern "C" void freeNewArrayBlock(void *);
 extern "C" void freeNodeList(void);
 extern "C" void destroyCollisionGroups(void);
-extern "C" void fn_801E1520(void);
+extern "C" void shutdownBoostMan(void);
 extern "C" void shutdownPopups(void);
 extern "C" void fn_801CB518(void);
 extern "C" void shutdownActionSequenceEffect(void);
@@ -1371,7 +1371,7 @@ extern "C" void destroyAllManagers(void);
     }
     freeNewArrayBlock(registeredElements);
     registeredElements = 0;
-    freeNodeList(); destroyCollisionGroups(); fn_801E1520(); shutdownPopups(); fn_801CB518();
+    freeNodeList(); destroyCollisionGroups(); shutdownBoostMan(); shutdownPopups(); fn_801CB518();
     shutdownActionSequenceEffect(); teardownWlModelSystem(); fn_801D32DC(); fn_801D2210(); fn_801C1BA0();
     fn_8026B69C(); Deity_shutdown(); fn_801AFBE8(); fn_801B06CC(); fn_801C4B74();
     musicPreRaceShutdown(); fn_801DE0E8(); fn_80181FC4(); fn_801CECB4(); FreeAlarmEventQueue();
