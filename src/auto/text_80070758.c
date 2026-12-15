@@ -12690,12 +12690,12 @@ void bta_dm_discover_next_device(void) {
  * status sdp_status.  Post a tBTA_DM_SDP_RESULT to the BTA DM task: a 10-byte
  * message whose BT_HDR event is BTA_DM_SDP_RESULT_EVT and whose status word
  * sits past the header at +0x08. */
-void postSdpResultToDmTask(s16 sdp_status) {
-    void *p_msg = GKI_getbuf(0xA);
-    if (p_msg != 0) {
-        DM_MSG_EVENT(p_msg) = BTA_DM_SDP_RESULT_EVT;
-        *(u16 *)((u8 *)p_msg + 8) = sdp_status;   /* tBTA_DM_SDP_RESULT.sdp_result */
-        bta_sys_sendmsg(p_msg);
+/* bta_dm_sdp_callback: SDP service search ended with sdp_status; post a tBTA_DM_SDP_RESULT message to the BTA DM task. */ void postSdpResultToDmTask(s16 sdp_status) {
+    void *p_result = GKI_getbuf(0xA);
+    if (p_result != 0) {
+        DM_MSG_EVENT(p_result) = BTA_DM_SDP_RESULT_EVT;
+        *(u16 *)((u8 *)p_result + 8) = sdp_status;   /* tBTA_DM_SDP_RESULT.sdp_result */
+        bta_sys_sendmsg(p_result);
     }
 }
 
