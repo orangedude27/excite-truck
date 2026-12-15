@@ -39,7 +39,7 @@ extern s32 gEBCachedValues[];
 extern f32 lbl_80562E68;
 extern f32 gRenderScaleFactors[2];
 extern void destroyCachedSubsystem(s32 *);
-extern void fn_801EBB7C(void *, s32);
+extern void resolveStoredPointer(void *, s32);
 #pragma dont_inline on
 /* Returns the type-specific field of a scene-graph node: field 7 for a type-0x103
  * node, field 3 for a type-0x101 node, and 0 for any other type. */
@@ -604,8 +604,8 @@ void fn_801EB968(void) {
     if (hasExtraSetup != 0) {
         applyWordRelocation(gEBContext, (s32)gEBContext);
         fixupDisplayList(*gEBContext, (s32)gEBContext);
-        fn_801EBB7C((char *)gEBContext + 4, (s32)gEBContext);
-        fn_801EBB7C((char *)gEBContext + 8, (s32)gEBContext);
+        resolveStoredPointer((char *)gEBContext + 4, (s32)gEBContext);
+        resolveStoredPointer((char *)gEBContext + 8, (s32)gEBContext);
         fn_802CDDC8((void *)gEBContext[1], gEBContext[1]);
         fn_802CDDC8((void *)gEBContext[2], gEBContext[2]);
     }
@@ -643,8 +643,8 @@ common:
 
 #pragma pop
 #pragma cplusplus reset
-extern void fn_801EBB7C(void *, s32);
-void fn_801EBB7C(void *word, s32 base) {
+extern void resolveStoredPointer(void *, s32);
+void resolveStoredPointer(void *word, s32 base) {
     u8 b0, b1, b2, b3;
     /* Byte-swap the stored 32-bit word in place, then add the base address to
      * turn the stored (big-endian) offset into a pointer, unless it is zero. */
