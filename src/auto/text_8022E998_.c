@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern int module4InitFlagNode;
-extern int lbl_80497E10[5];
+extern int module4State[5];
 extern void fn_8000D838(int *);
 void initModuleState4(void);
 
@@ -14,7 +14,7 @@ DECL_SECTION(".ctors") static funcptr_t D_802ED3C8 = initModuleState4;
 /* Initialize this module's state and global init flag (constructor). */
 void initModuleState4(void) {
 #define moduleInitFlag module4InitFlagNode
-#define moduleState    lbl_80497E10
+#define moduleState    module4State
 
     int initialValue;
     fn_8000D838(&moduleInitFlag);
