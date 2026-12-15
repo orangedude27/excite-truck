@@ -18,7 +18,7 @@ extern void stringListInit(void *, int, int);
 extern void stringListAppend(void *, void *, int);
 extern void stringListDestroy(void *, int);
 extern int runDescriptorUiFlow(void *, int, int, int);
-extern void fn_8023FA9C(void);
+extern void refreshWirelessWarningCallback(void);
 extern void uiAnimeScriptGetSetValue(void);
 extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
@@ -48,7 +48,7 @@ extern int gNameListMenu;
 #pragma scheduling on
 /* Menu callback: hide the main menu, raise the wireless-controller warning,
  * then hide the warning group and restore the main menu. */
-void fn_8023FA9C(void) {
+void refreshWirelessWarningCallback(void) {
     UIWindow_HideGroup(UI_GROUP_MAIN_MENU);
     checkAndShowWirelessWarning();
     UIWindow_HideGroup(UI_GROUP_WARNING);
@@ -92,7 +92,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
         i++;
     } while (i < 10);
     menu.entries[0].label = &lbl_8055BAC0;
-    menu.entries[0].value = (void *)fn_8023FA9C;
+    menu.entries[0].value = (void *)refreshWirelessWarningCallback;
     menu.entries[0].type = 8;
     menu.entries[1].flags = 4;
     menu.entries[1].label = &lbl_8055BD40;
