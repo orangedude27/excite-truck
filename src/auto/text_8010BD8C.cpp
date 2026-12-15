@@ -29,7 +29,7 @@ extern "C" s32 fn_80109040(s32, s32);
 extern "C" s32 fn_80128668(void);
 extern "C" s32 fn_80109040(s32, s32);
 extern "C" s32 fn_80128668(void);
-extern "C" void* fn_80108FFC(void*, const void*);
+extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char lbl_803290E8[];
 extern "C" const char lbl_803293A8[];
 extern "C" const char lbl_80329400[];
@@ -381,7 +381,7 @@ get_next:
 /* nw4hbm::ut::ResFont::ResFont(): initialize a ResFont in place by running the
    detail::ResFontBase base constructor, then install the ResFont vtable. */
 extern "C" void* fn_80107FE4(void* self, const void* baseInitArg) {
-#define ResFontBase_ctor fn_80108FFC /* nw4hbm::ut::detail::ResFontBase::ResFontBase */
+#define ResFontBase_ctor constructResFontBase /* nw4hbm::ut::detail::ResFontBase::ResFontBase */
 #define ResFont_vtable lbl_803290E8
     ResFontBase_ctor(self, baseInitArg);
     *(const char**)self = ResFont_vtable;
@@ -634,7 +634,7 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
 #pragma pop
 extern "C" void* memcpy(void*, const void*, unsigned long);
 #pragma scheduling on
-extern "C" void* fn_80108FFC(void* arg0, const void* arg1) {
+extern "C" void* constructResFontBase(void* arg0, const void* arg1) {
     struct Dummy { void f(); };
     typedef void (Dummy::*PMF)();
     *(const void* volatile*)arg0 = lbl_80329400;
