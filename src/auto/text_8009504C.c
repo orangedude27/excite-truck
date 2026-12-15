@@ -471,7 +471,7 @@ extern u8 fn_80096670(u8);
 extern void SCInit(void);
 extern char lbl_80315700[];
 extern u8 lbl_802EEB60[];
-extern u8 lbl_802EEC40[];
+extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void fn_800826D4(void);
@@ -25258,7 +25258,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
 /* Compute the RFCOMM frame check sequence: an 8-bit CRC over length bytes of
    buffer, seeded with 0xFF and using rfc_crctable, with the result complemented. */
 u8 rfcCalcFcs(u16 length, u8 *buffer) {
-    u8 *crctable = lbl_802EEC40;
+    u8 *crctable = rfcCrctable;
     u8 crc = 0xFF;
     u8 *ptr = buffer;
     u16 count = length;
@@ -25272,9 +25272,9 @@ u8 rfcCalcFcs(u16 length, u8 *buffer) {
 #pragma push
 #pragma scheduling on
 /* rfc_int.h's rfc_check_fcs() for this build: continue the RFCOMM CRC-8
-   (lbl_802EEC40, seeded 0xFF) over `len` bytes at `buffer` and then over the
+   (rfcCrctable, seeded 0xFF) over `len` bytes at `buffer` and then over the
    received FCS byte; a valid frame leaves the 0xCF residue. */
-/* rfc_int.h's rfc_check_fcs(): CRC-8 (table lbl_802EEC40, seed 0xFF) over len bytes plus the received FCS byte; valid frames leave the 0xCF residue. */ u8 rfc_validate_fcs(len, buffer, receivedFcs)
+/* rfc_int.h's rfc_check_fcs(): CRC-8 (table rfcCrctable, seed 0xFF) over len bytes plus the received FCS byte; valid frames leave the 0xCF residue. */ u8 rfc_validate_fcs(len, buffer, receivedFcs)
 u16 len;
 u8 *buffer;
 u8 receivedFcs;
@@ -25283,10 +25283,10 @@ u8 receivedFcs;
     u8 *ptr = buffer;
     u16 length = len;
     while (length-- != 0) {
-        crc = lbl_802EEC40[crc ^ *ptr];
+        crc = rfcCrctable[crc ^ *ptr];
         ptr++;
     }
-    crc = lbl_802EEC40[crc ^ receivedFcs];
+    crc = rfcCrctable[crc ^ receivedFcs];
     return crc == 0xCF;
 }
 #pragma pop

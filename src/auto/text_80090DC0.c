@@ -471,7 +471,7 @@ extern u8 fn_80096670(u8);
 extern void SCInit(void);
 extern char lbl_80315700[];
 extern u8 lbl_802EEB60[];
-extern u8 lbl_802EEC40[];
+extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void fn_800826D4(void);
@@ -25259,7 +25259,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
 /* Compute the RFCOMM frame check sequence: an 8-bit CRC over length bytes of
    buffer, seeded with 0xFF and using rfc_crctable, with the result complemented. */
 u8 rfcCalcFcs(u16 length, u8 *buffer) {
-    u8 *crctable = lbl_802EEC40;
+    u8 *crctable = rfcCrctable;
     u8 crc = 0xFF;
     u8 *ptr = buffer;
     u16 count = length;
@@ -25282,10 +25282,10 @@ u8 arg2;
     u8 *ptr = arg1;
     u16 length = arg0;
     while (length-- != 0) {
-        crc = lbl_802EEC40[crc ^ *ptr];
+        crc = rfcCrctable[crc ^ *ptr];
         ptr++;
     }
-    crc = lbl_802EEC40[crc ^ arg2];
+    crc = rfcCrctable[crc ^ arg2];
     return crc == 0xCF;
 }
 #pragma pop
