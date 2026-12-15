@@ -1099,7 +1099,7 @@ void fn_8025A50C(void) {
     ((Obj *)object)->apply((char *)object + 4);
 }
 #pragma cplusplus reset
-void fn_8025A87C(void *arg0) {
+void resetTransformAndClearFlags(void *arg0) {
 #define kFloatZero lbl_80563AE4
 #define kFloatOne  lbl_80563AE0
     /* Reset the object's 3x3 transform matrix to identity and clear two flag bytes. */
