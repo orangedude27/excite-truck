@@ -2179,7 +2179,7 @@ extern char emptyLineString[4];
 extern s32 sInterludeIndex;
 extern Vec lbl_80438498;
 extern char lbl_8055E83D;
-void fn_801C7A28(void) {
+void resetMenuPositionAndEnableDebugMenu(void) {
     #define sMenuPosition     lbl_80438498
     #define debugRefPosition  lbl_80438268
     #define enterDebugMenuMode enableNearestIndexDebugMenu
@@ -2941,7 +2941,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x120)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C7A28;
+  items[0].callback = (void *) resetMenuPositionAndEnableDebugMenu;
   items[0].id = 0xe;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x120)));
