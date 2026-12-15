@@ -620,7 +620,7 @@ extern "C" void shutdownUiModule(void) {
     fn_8000F464();  /* release the cached ArtSet */
     releaseInterludeBannerResources();  /* free the interlude banner resources */
     fn_8000F1B4();  /* unload the arrow model */
-    releaseHudArtSets();  /* release the two sound file handles */
+    releaseHudArtSets();  /* release the two HUD display lists' art sets */
     shutdownCountdown();  /* shut down the 3-2-1 countdown */
     fn_8000F4BC();  /* release the UI frame art set */
 }
