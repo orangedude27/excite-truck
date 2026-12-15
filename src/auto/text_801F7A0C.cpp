@@ -137,7 +137,7 @@ extern s32 staticGobCount;
 void **getQuietValueFile(void *);
 void releaseValueFile(void *);
 void getResourceValue(void **, void *, void *);
-void fn_8013A198(void **, s32);
+void clearAndFreeObject(void **, s32);
 void *fn_8000AC38(void);
 void createDynoObjectsFromResource(void *, s32);
 s32 fn_801F8988(void *, void *);
@@ -1793,7 +1793,7 @@ extern "C" void destroyPlacedObjectList(F92Node **listHead) {
     if (manager->s30(stringPool + 0x378, 0) != 0)
         createDynoObjectsFromResource(stringPool + 0x38C, 3);
     createDynoObjectsFromResource(stringPool + 0x39C, 2);
-    fn_8013A198(&objects, -1);
+    clearAndFreeObject(&objects, -1);
 }
 #pragma dont_inline reset
 

@@ -6612,7 +6612,7 @@ extern "C" void *sTriggerTag;
 extern "C" void *sBoundKeyFormat;
 extern "C" f32 sLoggedEvalValue;
 extern "C" void getResourceValue(void **, void *, void *);
-extern "C" void fn_8013A198(void **, s32);
+extern "C" void clearAndFreeObject(void **, s32);
 extern "C" void *fn_80204CF0(void);
 extern "C" void *fn_80204BB4(void);
 extern "C" f32 queryGroundHeight(f32, f32);
@@ -6661,7 +6661,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
             }
         }
     }
-    fn_8013A198(&infoValue, -1);
+    clearAndFreeObject(&infoValue, -1);
     triggerFile = getQuietValueFile((const char *)((StageProps *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
     bool found;
     if (triggerFile != 0) {
