@@ -82,7 +82,7 @@ struct TimedEffect {
 
 /* The element initRingMasterASE constructs and fn_801D707C reads parameters for is
  * the "RingMaster_ASE" (its name comes back from fn_801D7200) and its vtable
- * is lbl_80338B08: +0x8 fn_801D7034 (delete), +0xC fn_801D707C (read
+ * is lbl_80338B08: +0x8 deleteRingMasterASE (delete), +0xC fn_801D707C (read
  * parameters), +0x10 releaseRingSound (free the sound), +0x14 fn_801D7200 (class
  * name), +0x18 fn_801D720C, +0x1C fn_801D8AA4.  What is known of its fields:
  * +0x04 state (1 once read), +0x08 the "name" string (0x1E bytes), +0x28
@@ -2343,7 +2343,7 @@ void initRingMasterASE(UnkStruct_801D701C *element) {
     element->state = 0;
 }
 #pragma scheduling reset
-int fn_801D7034(int arg0, int arg1) {
+int deleteRingMasterASE(int arg0, int arg1) {
     /* Clear the object's field at +0x4; optionally free the object. */
     if (arg0 != 0) {
         ((int *)arg0)[1] = 0;
