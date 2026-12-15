@@ -140,7 +140,7 @@ void fn_8025280C(void *arg0,f32 amount) {
 #pragma pop
 
 #pragma pop
-void initUiCameraSlot(s32 slotIndex) {
+/* Initialize a UI camera slot: build the default orientation basis (fn_802526E0) and apply it via fn_801BE400 at 30.0 scale (lbl_805639E8). */ void initUiCameraSlot(s32 slotIndex) {
     u8 basis[0x28];
     /* Builds a camera slot's orientation basis and initializes its render
      * state: fills a 3x4 transform with fn_802526E0, then passes it and the
