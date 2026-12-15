@@ -1429,7 +1429,7 @@ extern int isReplayModeActive(void);
 #pragma cplusplus on
 extern "C" void resetMorphGroups(void);
 extern "C" void __AXDSPInitCallback_801B8BE8(void);
-extern "C" void fn_801DEF98(void);
+extern "C" void initPopupState(void);
 extern "C" void resetArenaEventState(void);
 extern "C" void fn_801B34A4(void);
 extern "C" void fn_8026B6D0(void);
@@ -1495,7 +1495,7 @@ extern "C" void fn_80179320(void)
   setGameFrameCount(0);
   resetMorphGroups();
   __AXDSPInitCallback_801B8BE8();
-  fn_801DEF98();
+  initPopupState();
   resetArenaEventState();
   fn_801B34A4();
   fn_8026B6D0();
