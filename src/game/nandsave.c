@@ -40,7 +40,7 @@ extern void nandSaveFinish(void *);
 extern char lbl_80560028;
 extern int lbl_80560030;
 extern void *lbl_80560024;
-extern char lbl_80560034;
+extern char gNandSaveCorrupt;
 extern char lbl_8034DD78[];
 extern char lbl_8034DE94[];
 extern void Abend_Log(const char *, ...);
@@ -167,7 +167,7 @@ void nandSaveLeave(void) {
 #pragma scheduling invalid_target
 /* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ /* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ int pollNandSpaceReady(void) {
 #define nandDispatchRequest dispatchNandRequest
-#define gNandSaveInvalid lbl_80560034
+#define gNandSaveInvalid gNandSaveCorrupt
     /* Poll NAND request 0; if it completes, flag the save invalid and report failure. */
     if (nandDispatchRequest(0) != 0) {
         gNandSaveInvalid = 1;
@@ -386,7 +386,7 @@ extern char sRmemcardDeleteFailedMsg[];
   extern int NANDOpen(const char *, void *, int);
   extern int NANDGetLength(void *, unsigned int *);
   extern int NANDClose(void *);
-extern char lbl_80560034;
+extern char gNandSaveCorrupt;
 extern int rmemcardWaitAsync(void *, void (*)(void), int);
 extern int KERNEL_GetTimeMs(void);
 extern char lbl_8034E024[];
@@ -707,7 +707,7 @@ extern char lbl_8034E218[];
 #pragma scheduling invalid_target
 extern char lbl_8034E114[], lbl_8034E158[], lbl_8034E168[], lbl_8034E184[];
 extern char lbl_8034E194[], lbl_8034E1B4[], lbl_8034E1C4[], lbl_8034E1E8[];
-extern char lbl_8034E1F8[], lbl_8034E218[], lbl_80560034;
+extern char lbl_8034E1F8[], lbl_8034E218[], gNandSaveCorrupt;
 
 /* Steps of the async NAND file-write machine in rmemcardWriteStep.  The context block
  * it walks (arg0) holds, at these offsets:
@@ -772,7 +772,7 @@ enum {
                 } else *(int *)ctxBytes = RMEMCARD_WRITE_WRITE;
             } else {
                 if (opStatus == -11) {           /* title not found: needs a create */
-                    lbl_80560034 = 1;
+                    gNandSaveCorrupt = 1;
                     dispatchNandRequest(5);
                 }
                 opStatus = *(int *)(ctxBytes + 0x254);
@@ -893,7 +893,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 #define rmemcard_yield        rmemcardYield
 #define rmemcard_log_strings  rmemcardLogStrings
 #define nandLogPrintf         Abend_Log
-#define gNandSaveInvalid      lbl_80560034
+#define gNandSaveInvalid      gNandSaveCorrupt
 #define rmemcard_async_buffer gMemcardAsyncBuffer
 #define rmemcard_async_state  lbl_80507288
 #define BANNER_RES_TAG        0x5256424E
