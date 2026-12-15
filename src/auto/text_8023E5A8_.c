@@ -485,13 +485,8 @@ struct DialogEntry {
     const void *value;
     int flags;
     int id;
-    DialogEntry(const void *l, int t, const void *v, int f, int i) {
-        type = t;
-        label = l;
-        value = v;
-        flags = f;
-        id = i;
-    }
+    DialogEntry(const void *l, int t, const void *v, int f, int i)
+        : label(l), type(t), value(v), flags(f), id(i) {}
 };
 struct DialogHeader {
     const void *v[5];
