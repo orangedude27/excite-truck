@@ -849,18 +849,18 @@ void* buildCollisionTree(void* context, void* nodes, s32 count) {
     }
     return (u8*)nodes + mid * 16;
 }
-void *findCollisionNode(void *tree, u32 *node, u32 key) {
+/* Recursively search the balanced binary collision tree (children at node[2]/node[3], key at node[0]) for key; return the node or NULL. */ void *findCollisionNode(void *root, u32 *node, u32 key) {
     /* Search a balanced binary tree node for the given key; return the node or NULL. */
     if (key < *node) {
         node = (u32 *)node[2];
         if (node != NULL) {
-            return findCollisionNode(tree, node, key);
+            return findCollisionNode(root, node, key);
         }
         return NULL;
     } else if (key > *node) {
         node = (u32 *)node[3];
         if (node != NULL) {
-            return findCollisionNode(tree, node, key);
+            return findCollisionNode(root, node, key);
         }
         return NULL;
     }
