@@ -199,7 +199,7 @@ void classifyWaveCellOrientation(void *modelMatrix) {
 }
 
 #pragma scheduling invalid_target
-float xzDistance(const void *pointA, const void *pointB) {
+/* 2D distance in the XZ plane between two points: sqrt(dx^2 + dz^2). */ float xzDistance(const void *pointA, const void *pointB) {
     /* Return the 2D distance between two points in the XZ plane (sqrt of dx^2 + dz^2). */
 #define Sqrt mslSqrt
     const float *a = (const float *)pointA;
