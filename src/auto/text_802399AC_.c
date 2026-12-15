@@ -46,7 +46,7 @@ __declspec(section ".sdata") extern char lbl_8055BAF0[];
 __declspec(section ".sdata") extern char lbl_8055BAF8[];
 __declspec(section ".sdata") extern char lbl_8055BAB8[];
 extern s32 sanitizeIdentName(void);
-extern s32 fn_8023D1C0(void);
+extern s32 openSoundOptionsMenu(void);
 extern s32 fn_8023C958(void);
 extern s32 clearIdentSlots(void);
 extern s32 fn_8023C94C(void);
@@ -154,7 +154,7 @@ void fn_80239AC0(void)
             sanitizeIdentName();
             break;
         case 2:
-            fn_8023D1C0();
+            openSoundOptionsMenu();
             break;
         case 6:
             fn_8023C958();
