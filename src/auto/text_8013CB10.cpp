@@ -2867,13 +2867,13 @@ extern "C" void *fn_8013D2C4(void *, void *);
  * Allocates a 0x298-byte object tagged "ZoneMaster" and initializes it with
  * fn_8013D2C4 when allocation succeeds.
  */
-extern "C" void createZoneMaster(void *arg0) {
+/* Allocate a 0x298-byte ZoneMaster-tagged object and initialize it from src when allocation succeeds. */ extern "C" void createZoneMaster(void *src) {
 #define sZoneMasterTag lbl_8032CA94
 #define ZoneMaster_Alloc operatorNew
 #define ZoneMaster_Init fn_8013D2C4
     void **zoneMaster = ZoneMaster_Alloc(0x298, sZoneMasterTag);
     if (zoneMaster != 0) {
-        ZoneMaster_Init(zoneMaster, arg0);
+        ZoneMaster_Init(zoneMaster, src);
     }
 #undef sZoneMasterTag
 #undef ZoneMaster_Alloc
