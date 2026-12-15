@@ -189,7 +189,7 @@ extern "C" void fn_801FC914(void) {
     }
 }
 
-extern "C" void fn_801FC94C(void) {
+extern "C" void createLinearDroneTmh(void) {
     /* Allocate and construct an 8-byte LinearDroneTMH object with its vtable and a zeroed field at +4. */
     void *p;
     if ((p = operatorNew(8, (const char *)&lbl_8033B5E8)) != 0) {
@@ -1989,7 +1989,7 @@ extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) 
 #pragma dont_inline reset
 /* LinearDroneTMH's empty implementation of the virtual stored at vtable
  * sLinearDroneTmhVtable + 0xC, the slot just after the class's deleting destructor
- * deleteLinearDroneTMH (the object is the 8-byte "LinearDroneTMH" built by fn_801FC94C).
+ * deleteLinearDroneTMH (the object is the 8-byte "LinearDroneTMH" built by createLinearDroneTmh).
  * The sibling HermiteDroneTMH leaves the same slot of its vtable vtbl_HermiteDroneTMH
  * empty as well (fn_801FF118), so neither drone path type does anything here. */
 /* Empty complete destructor (vtable sLinearDroneTmhVtable, slot 0xC) of the drone-holder
@@ -2000,7 +2000,7 @@ extern "C" void fn_801FEFC4(void) {
 }
 
 extern "C" const char sLinearDroneTmhVtable[];
-  void fn_801FC94C(void);
+  void createLinearDroneTmh(void);
 #pragma scheduling invalid_target
 /* LinearDroneTMH scalar deleting destructor: reset the vptr to the class vtable and free the block when requested. */ extern "C" void *deleteLinearDroneTMH(void *object, int shouldDelete) {
     /* Scalar deleting destructor: reset the vtable; if requested, free the object. */
