@@ -93,7 +93,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 extern void Abend_Panic(const char *, ...);
 extern int __dt__15shdStateMachineFv_801B496C();
 extern void *lbl_8055E6D8;
-extern int *fn_801B479C();
+extern int *getReplayFrameSlot();
 extern int fn_801B47BC();
 extern int getReplayQueueFrameTick(int);
 extern int fn_801B47AC(int);
@@ -202,7 +202,7 @@ extern "C" void resetFramePool(int arg0) {
 #pragma dont_inline on
 /* Return the 12-byte ReplayFrame at index in the FramePool's mFrames array,
  * whose base pointer lives at +0x18 of the pool object. */
-int *fn_801B479C(int pool, int index) {
+int *getReplayFrameSlot(int pool, int index) {
     return (int *)(*(int *)(pool + 0x18) + index * 12);
 }
 #pragma dont_inline reset
@@ -316,7 +316,7 @@ extern void getNextReplayFrame();
 extern float replayFrameFraction(int, int);
 
 /* One slot of the FramePool ring the replay queue records into (the
- * "FramePool::mFrames" array, fn_801B479C gives the slot of an index): the
+ * "FramePool::mFrames" array, getReplayFrameSlot gives the slot of an index): the
  * tick the packet belongs to (-1 while the slot is free) and the offset of
  * its recorded data in the queue's VirtualMemory pool. */
 struct ReplayFrame {
@@ -381,7 +381,7 @@ int hasReplayFrames(char *queue) {
 int getReplayQueueFrameTick(int queueState) {
     /* Return the tick of the replay queue's current frame: the first field of the 12-byte
      * ReplayFrame at the frame pool's current index (pool object at queueState+4). */
-    return *fn_801B479C(queueState + 4, fn_801B47AC(queueState + 4));
+    return *getReplayFrameSlot(queueState + 4, fn_801B47AC(queueState + 4));
 }
 
 int getPreviousReplayFrameTick(int arg0);
@@ -396,17 +396,17 @@ int fn_801B4C1C(int queue, int tick) {
 int getPreviousReplayFrameTick(int queue) {
     /* Return the tick of the replay frame at the queue's adjusted current index (its previous/current frame): the first field of that frame in the FramePool. */
     void *state = (void *)(queue + 4);
-    return *fn_801B479C(queue + 4, fn_801B47B4(state));
+    return *getReplayFrameSlot(queue + 4, fn_801B47B4(state));
 }
 
 /* Return the replay frame at index from the FramePool at +4 of the queue; the tail-call passes the frame pointer back in r3 and callers use it. */
 void getReplayFrameAt(int queue, int index) {
-    fn_801B479C(queue + 4, index);
+    getReplayFrameSlot(queue + 4, index);
 }
 
 void getNextReplayFrame(int queue, int index) {
     /* Pick the replay frame after index by stepping the queue's cursor at +4 forward and indexing the FramePool; callers use the returned pointer. */
-    fn_801B479C(queue + 4, fn_801B47BC(queue + 4, index));
+    getReplayFrameSlot(queue + 4, fn_801B47BC(queue + 4, index));
 }
 
 #pragma push
