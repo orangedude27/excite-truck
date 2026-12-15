@@ -412,7 +412,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_80100894(void *self,
     OSRestoreInterrupts(level);
 }
 
-extern "C" void fn_80100948(void* object, float value) {
+extern "C" void setWsdPlayerSurroundPanAtomic(void* object, float value) {
     /* Set the SeqPlayer float parameter at offset 0x2C with interrupts disabled. */
     OSDisableInterrupts();
     *(float*)((char*)object + 0x2C) = value;
