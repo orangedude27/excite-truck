@@ -11,7 +11,7 @@ extern unsigned char *getCarRecord(int);
 extern int queryArenaMasterState(void);
 extern int buildCompetitorResultTable(void *);
 extern int operatorNew(int, const char *);
-extern void fn_801AFA64(int *);
+extern void initRecordMgr(int *);
 extern const char lbl_803359A0[];
 extern char s_floatEpsilon[];
 extern float raceSpeedScale;
@@ -917,7 +917,7 @@ float getCompetitorScore(int competitorId, float *spareOut) {
 void createRecordMgr(void) {
 #define kRecordMgrName lbl_803359A0
 #define createObject operatorNew
-#define RecordMgr_init fn_801AFA64
+#define RecordMgr_init initRecordMgr
     /* Allocate a RecordMgr object and clear its first field. */
     int recordMgr = createObject(4, kRecordMgrName);
     if (recordMgr != 0) {
@@ -933,11 +933,11 @@ void createRecordMgr(void) {
 void deleteRecordMgr(int recordMgr) { deleteAndFreeObject(recordMgr, 1); }
 
 extern int operatorNew(int, const char *);
-extern void fn_801AFA64(int *);
+extern void initRecordMgr(int *);
 extern const char lbl_803359A0[];
 extern float lbl_80435740[];
 
-void fn_801AFA64(int *recordMgr) {
+void initRecordMgr(int *recordMgr) {
     /* RecordMgr constructor: clear the object's first field. */
     *recordMgr = 0;
 }
@@ -975,7 +975,7 @@ void fn_801AFAB0(void) {
     /* Empty stub (no operation). */
 }
 extern int operatorNew(int, const char *);
-extern void fn_801AFA64(int *);
+extern void initRecordMgr(int *);
 extern const char lbl_803359A0[];
 extern float lbl_80435740[];
 extern int *gRaceResultTable;
