@@ -128,7 +128,7 @@ __declspec(section ".sdata") extern char lbl_8055C284[];
 __declspec(section ".sdata") extern char lbl_8055C28C[];
 __declspec(section ".rodata") extern int lbl_80345158;
 extern "C" int fn_80259224(void **arg0) {
-    extern float lbl_80563AE4;
+    extern float sNullFloat;
     extern unsigned char *getAchievementLevelName(int, int);
     extern int boundedSprintf(char *, int, const char *, int);
     extern int getAchievementLevelValue(int, int);
@@ -158,13 +158,13 @@ extern "C" int fn_80259224(void **arg0) {
     *(int *)(((char *)frame + 0x110 - 8)) = -1;
     *(char **)(dialog) = (char *)&lbl_80345158;
     *(float *)(((char *)frame + 0x144 - 8)) = sUnitFloat;
-    *(float *)(((char *)frame + 0x148 - 8)) = lbl_80563AE4;
-    *(float *)(((char *)frame + 0x14C - 8)) = lbl_80563AE4;
-    *(float *)(((char *)frame + 0x150 - 8)) = lbl_80563AE4;
+    *(float *)(((char *)frame + 0x148 - 8)) = sNullFloat;
+    *(float *)(((char *)frame + 0x14C - 8)) = sNullFloat;
+    *(float *)(((char *)frame + 0x150 - 8)) = sNullFloat;
     *(float *)(((char *)frame + 0x154 - 8)) = sUnitFloat;
-    *(float *)(((char *)frame + 0x158 - 8)) = lbl_80563AE4;
-    *(float *)(((char *)frame + 0x15C - 8)) = lbl_80563AE4;
-    *(float *)(((char *)frame + 0x160 - 8)) = lbl_80563AE4;
+    *(float *)(((char *)frame + 0x158 - 8)) = sNullFloat;
+    *(float *)(((char *)frame + 0x15C - 8)) = sNullFloat;
+    *(float *)(((char *)frame + 0x160 - 8)) = sNullFloat;
     *(float *)(((char *)frame + 0x164 - 8)) = sUnitFloat;
     *(unsigned char *)(((char *)frame + 0xC4 - 8)) = 0;
     *(unsigned char *)(((char *)frame + 0xF6 - 8)) = 0;
@@ -353,7 +353,7 @@ void *destroyAchievementDialog(void *dialog, int shouldFree) {
     return object;
 }
 
-extern float lbl_80563AE4;
+extern float sNullFloat;
 extern float achievementCountLimit;
 extern signed char achievementCountActive;
 extern int uiAnimeScriptGetSetValue(void);
@@ -405,14 +405,14 @@ int fn_8025978C(void **arg0)
   achievementCountActive = 0;
   *((void **) ((((char *) frame) + 0x1B4) - 8)) = (void *) (&lbl_80345158);
   *((int *) ((((char *) frame) + 0x204) - 8)) = -1;
-  *((float *) ((((char *) frame) + 0x23C) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x23C) - 8)) = sNullFloat;
   *((float *) ((((char *) frame) + 0x238) - 8)) = sUnitFloat;
-  *((float *) ((((char *) frame) + 0x240) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x244) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x240) - 8)) = sNullFloat;
+  *((float *) ((((char *) frame) + 0x244) - 8)) = sNullFloat;
   *((float *) ((((char *) frame) + 0x248) - 8)) = sUnitFloat;
-  *((float *) ((((char *) frame) + 0x24C) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x250) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x254) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x24C) - 8)) = sNullFloat;
+  *((float *) ((((char *) frame) + 0x250) - 8)) = sNullFloat;
+  *((float *) ((((char *) frame) + 0x254) - 8)) = sNullFloat;
   *((float *) ((((char *) frame) + 0x258) - 8)) = sUnitFloat;
   *((u8 *) ((((char *) frame) + 0x1B8) - 8)) = 0;
   *((char *) ((((char *) frame) + 0x1EA) - 8)) = 0;
@@ -422,13 +422,13 @@ int fn_8025978C(void **arg0)
   *((void **) ((((char *) frame) + 0x108) - 8)) = (void *) (&lbl_80345158);
   *((int *) ((((char *) frame) + 0x158) - 8)) = -1;
   *((float *) ((((char *) frame) + 0x18C) - 8)) = sUnitFloat;
-  *((float *) ((((char *) frame) + 0x190) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x194) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x198) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x190) - 8)) = sNullFloat;
+  *((float *) ((((char *) frame) + 0x194) - 8)) = sNullFloat;
+  *((float *) ((((char *) frame) + 0x198) - 8)) = sNullFloat;
   *((float *) ((((char *) frame) + 0x19C) - 8)) = sUnitFloat;
-  *((float *) ((((char *) frame) + 0x1A0) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x1A4) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x1A8) - 8)) = lbl_80563AE4;
+  *((float *) ((((char *) frame) + 0x1A0) - 8)) = sNullFloat;
+  *((float *) ((((char *) frame) + 0x1A4) - 8)) = sNullFloat;
+  *((float *) ((((char *) frame) + 0x1A8) - 8)) = sNullFloat;
   *((float *) ((((char *) frame) + 0x1AC) - 8)) = sUnitFloat;
   *((u8 *) ((((char *) frame) + 0x10C) - 8)) = 0;
   *((char *) ((((char *) frame) + 0x13E) - 8)) = 0;
@@ -889,7 +889,7 @@ void fn_8025A204(void) {
     char * volatile text;
     register int zero = 0;
     ((void (*)(void))registerAchievementSounds)();
-    base = lbl_80563AE4;
+    base = sNullFloat;
     lbl_80498EAC[0] = base;
     lbl_80498EAC[1] = lbl_80563AEC;
     lbl_80498EAC[2] = base;
@@ -1002,7 +1002,7 @@ void fn_8025A50C(void) {
     char * volatile text;
     register int zero = 0;
     ((void (*)(void))registerAchievementSounds)();
-    base = lbl_80563AE4;
+    base = sNullFloat;
     lbl_80498EAC[0] = base;
     lbl_80498EAC[1] = lbl_80563AEC;
     lbl_80498EAC[2] = base;
@@ -1084,7 +1084,7 @@ void fn_8025A50C(void) {
         virtual void f0();
         virtual void apply(void *);
     };
-    float zero = lbl_80563AE4;
+    float zero = sNullFloat;
     float one = sUnitFloat;
     float *matrix = (float *)((char *)object + 0x84);
     matrix[1] = zero;
@@ -1100,7 +1100,7 @@ void fn_8025A50C(void) {
 }
 #pragma cplusplus reset
 void resetTransformAndClearFlags(void *arg0) {
-#define kFloatZero lbl_80563AE4
+#define kFloatZero sNullFloat
 #define kFloatOne  sUnitFloat
     /* Reset the object's 3x3 transform matrix to identity and clear two flag bytes. */
     float offDiag = kFloatZero;
@@ -1154,7 +1154,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
 #define kUiActionResPathPrefix lbl_80345208
 #define kMo0Extension lbl_8055C384
 #define kFloatOne sUnitFloat
-#define kFloatZero lbl_80563AE4
+#define kFloatZero sNullFloat
     modelHandle = *(int *)((char *)obj + 0x50);
     if (modelHandle != -1) {
         MRModel_ReleaseModel(modelHandle);
@@ -1266,8 +1266,8 @@ void fn_8025AA90(void *arg0, float farg0) {
         {
             if (copyPadStateRecord(info, 0) != 0) {
                 flags40 = *(int *)(info + 0x40);
-                color0 = (flags40 & 2) ? sUnitFloat : lbl_80563AE4;
-                color1 = (flags40 & 8) ? lbl_80563AEC : lbl_80563AE4;
+                color0 = (flags40 & 2) ? sUnitFloat : sNullFloat;
+                color1 = (flags40 & 8) ? lbl_80563AEC : sNullFloat;
                 sum = color1 + color0;
                 lbl_8055F398 += farg0 * (lbl_80563B08 * sum);
                 fn_8001BA68(v8);
@@ -1277,7 +1277,7 @@ void fn_8025AA90(void *arg0, float farg0) {
                 } else {
                     GXInitLightAttnA_801BFEBC(v8,
                         *(float *)(info + 0),
-                        -fn_8025ADF4(fn_801429D0(lbl_80563AE4,
+                        -fn_8025ADF4(fn_801429D0(sNullFloat,
                             (sUnitFloat - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
                         *(float *)(info + 4));
                 }
@@ -1285,8 +1285,8 @@ void fn_8025AA90(void *arg0, float farg0) {
                 GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
                 fn_801F3198((char *)arg0 + 0x90);
             }
-            GXInitLightAttnA_80144B44(v14, sUnitFloat, lbl_80563AE4, lbl_80563AE4);
-            GXInitLightAttnA_80144B44(v20, lbl_80563AE4, lbl_80563AE4, sUnitFloat);
+            GXInitLightAttnA_80144B44(v14, sUnitFloat, sNullFloat, sNullFloat);
+            GXInitLightAttnA_80144B44(v20, sNullFloat, sNullFloat, sUnitFloat);
             d1 = fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)(v14, (char *)arg0 + 0x90));
             fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)((char *)arg0 + 0x90, v20));
             if (d1 > lbl_80563B0C) {
@@ -1296,7 +1296,7 @@ void fn_8025AA90(void *arg0, float farg0) {
                 fn_801C0E4C(v44, v14, (char *)arg0 + 0x90);
                 fn_801C0E4C(v2C, (char *)arg0 + 0x90, v44);
                 fn_801C0E4C(v38, (char *)arg0 + 0x90, v20);
-                d1 = remapRange(lbl_80563B0C, lbl_80563B10, lbl_80563AE4, sUnitFloat, d1);
+                d1 = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, d1);
                 lerpVector3(v50, v2C, v38, d1);
                 fn_801C0E4C((char *)arg0 + 0x9C, v50, (char *)arg0 + 0x90);
                 fn_801F3198((char *)arg0 + 0x9C);
@@ -1853,7 +1853,7 @@ name_done:
     if (row->flagC4 != 0) {
         // restart the tally banner ("achieve_tally", the same name updateAchievementRow
         // fills in) from zero progress and show it again
-        ((AchievementBanner *)achievementBanner)->setProgress(lbl_80344E20, lbl_80563AE4);
+        ((AchievementBanner *)achievementBanner)->setProgress(lbl_80344E20, sNullFloat);
         ((AchievementBanner *)achievementBanner)->show(lbl_80344E20);
     }
     hideActiveWindowGroup(0x10);  // fade the next-threshold and goal-reached elements out
@@ -1955,7 +1955,7 @@ shown_done:;
         if (row->flagC4 && row->flagC5) {
             ((AchievementBanner *)achievementBanner)->show(ctx + 0x20);
             showActiveWindowGroup(0x10);
-            row->timer = lbl_80563AE4;
+            row->timer = sNullFloat;
         }
     }
     if (row->soundPending) {
@@ -2207,7 +2207,7 @@ extern int fn_80128668(void *);
 extern int lbl_80344DE0[];
 extern void *achievementBanner;
 extern int lbl_80345158;
-extern float lbl_80563AE4;
+extern float sNullFloat;
 extern float achievementCountLimit;
 extern signed char achievementCountActive;
 extern int uiAnimeScriptGetSetValue(void);
