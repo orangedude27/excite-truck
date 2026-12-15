@@ -393,10 +393,10 @@ int fn_801B4C1C(int queue, int tick) {
     int tickCopy = tick;
     return tickCopy >= frameTick;
 }
-int getPreviousReplayFrameTick(int queue) {
+/* Return the tick of the ReplayFrame before the replay queue's current frame (the first field of that frame in the FramePool). */ int getPreviousReplayFrameTick(int queueState) {
     /* Return the tick of the replay frame at the queue's adjusted current index (its previous/current frame): the first field of that frame in the FramePool. */
-    void *state = (void *)(queue + 4);
-    return *getReplayFrameSlot(queue + 4, getPrevRingIndex(state));
+    void *state = (void *)(queueState + 4);
+    return *getReplayFrameSlot(queueState + 4, getPrevRingIndex(state));
 }
 
 /* Return the replay frame at index from the FramePool at +4 of the queue; the tail-call passes the frame pointer back in r3 and callers use it. */
