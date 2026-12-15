@@ -183,7 +183,7 @@ extern "C" void fn_802E9BCC(void *obj) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_802E9C68(long slot) {
+void mp3SdInsertedCallback(long slot) {
     /* SD card insert callback: log insertion and flag the card present. */
     #define kMp3SdInsertedFmt lbl_8034E370
     #define gSdCardPresent    lbl_80560061
@@ -240,7 +240,7 @@ void fn_802E9CF0(void) {
     *(void *volatile *)(state + 4) = config;
     if (initVfSystem(0x20000, state, config) != 0)
         Abend_Panic(strings + 0x14C);
-    if (registerStatusCallbacks(0, fn_802E9C68, fn_802E9CAC) != 0)
+    if (registerStatusCallbacks(0, mp3SdInsertedCallback, fn_802E9CAC) != 0)
         Abend_Panic(strings + 0x15C);
     if (dispatchVfDriveRequest(0, 0, 0, base + 0xB8) != 0)
         Abend_Panic(strings + 0x170);
