@@ -11,12 +11,12 @@ extern void releaseFontBlock(s32);
 extern long loadFontTexture(void *);
 extern long ArtSetGet(void *);
 extern long sRankFontFileName[];
-extern long lbl_80349CFC[];
+extern long sCarMarkerArtSetName[];
 void fn_802A7BE8(void) {
     #define sRankFont          carMarkerFontBlock
     #define gCarMarkerArtSet   carMarkerArtSet
     #define FONT_FILE_NAME     sRankFontFileName  /* "uifnt_o.gtx" */
-    #define ART_SET_NAME       lbl_80349CFC  /* "mapgems.art" */
+    #define ART_SET_NAME       sCarMarkerArtSetName  /* "mapgems.art" */
     /* Load the UI font texture block and the car-marker art set used by the debug markers. */
     sRankFont = loadFontTexture(&FONT_FILE_NAME);
     gCarMarkerArtSet = ArtSetGet(&ART_SET_NAME);
