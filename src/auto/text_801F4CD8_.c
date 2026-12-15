@@ -1954,7 +1954,7 @@ void *fn_801F78F0(void) {
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-int fn_801F7930(int object, int deleteFlag) {
+int freeObjectViaMemFreeWhenDeleting(int object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
