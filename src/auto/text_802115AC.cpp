@@ -2698,7 +2698,7 @@ extern "C" void fn_802157A8(void *layout, s32 x, s32 y, u32 index) {
     }
 }
 
-extern "C" void resolvePaneChildPosition(void *pane, s32 x, s32 y, s32 *outX, s32 *outY, s32 *outXPlusParent, s32 *outYPlusOffset) {
+/* Write the child's position outputs: raw (x,y), plus x shifted by the parent pane's +8 offset and y shifted by this pane's +8 offset. */ extern "C" void resolvePaneChildPosition(void *pane, s32 x, s32 y, s32 *outX, s32 *outY, s32 *outXPlusParent, s32 *outYPlusOffset) {
     /* Copy (x,y) to the first two outputs; add the parent's +8 field to x and this object's +8 field to y for the last two. */
     s32 parentOffset;
     void *parent;
