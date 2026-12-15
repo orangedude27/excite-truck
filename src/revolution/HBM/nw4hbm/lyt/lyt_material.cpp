@@ -565,6 +565,7 @@ TevSwapMode* Material::GetTevSwapAry() {
     return detail::ConvertOffsToPtr<TevSwapMode>(mpGXMem, CalcOffsetTevSwapAry(mGXMemCap));
 }
 
+// Resolves the material's stored alpha-compare offset into a pointer into the GX memory arena.
 const AlphaCompare* Material::GetAlphaComparePtr() const {
     return detail::ConvertOffsToPtr<AlphaCompare>(mpGXMem, CalcOffsetGetAlphaCompare(mGXMemCap));
 }
