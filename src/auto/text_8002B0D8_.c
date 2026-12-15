@@ -29,7 +29,7 @@ extern double lbl_80560878, lbl_80560880, lbl_80560888, lbl_80560890, lbl_805608
 extern double lbl_805608A8, lbl_805608B0, lbl_805608B8, lbl_805608C0, lbl_805608C8, lbl_805608D0;
 extern double lbl_805608D8, lbl_805608E0, lbl_805608E8;
 extern int lbl_8055D680;
-extern double fn_8002B060(int, double);
+extern double fdlibm_scalbn(int, double);
 #define pow_one      lbl_805607E8
 #define pow_zero     lbl_805607F0
 #define pow_inf      lbl_805607F8 /* huge*huge, folded */
@@ -786,7 +786,7 @@ double x, y;
     z = pow_one - (r - z);
     j = __HI(z);
     j += (n << 20);
-    if ((j >> 20) <= 0) z = fn_8002B060(n, z);
+    if ((j >> 20) <= 0) z = fdlibm_scalbn(n, z);
     else __HI(z) += (n << 20);
     return s * z;
 }
@@ -957,7 +957,7 @@ double __kernel_cos(double x, double y) {
 extern int lbl_802EE690[];
 extern double lbl_802EE6A0[];
 extern double lbl_80560998,lbl_805609C8,lbl_805609A8,lbl_805609A0;
-extern double fn_8002B060(int,double);
+extern double fdlibm_scalbn(int,double);
 extern double floor(double);
 int __kernel_rem_pio2(double *x,double *y,int e0,int nx,int prec,const int *ipio2)
 {
@@ -995,7 +995,7 @@ recompute:
 	}
 
     /* compute n */
-	z  = fn_8002B060(q0,z);		/* actual value of z */
+	z  = fdlibm_scalbn(q0,z);		/* actual value of z */
 	z -= 8.0*floor(z*0.125);		/* trim off integer >= 8 */
 	n  = (int) z;
 	z -= (double)n;
@@ -1028,7 +1028,7 @@ recompute:
 	    }
 	    if(ih==2) {
 		z = 1.0 - z;
-		if(carry!=0) z -= fn_8002B060(q0,1.0);
+		if(carry!=0) z -= fdlibm_scalbn(q0,1.0);
 	    }
 	}
 
@@ -1054,7 +1054,7 @@ recompute:
 	    jz -= 1; q0 -= 24;
 	    while(iq[jz]==0) { jz--; q0-=24;}
 	} else { /* break z into 24-bit if necessary */
-	    z = fn_8002B060(-q0,z);
+	    z = fdlibm_scalbn(-q0,z);
 	    if(z>=16777216.0) { 
 		fw = (double)((int)(5.9604644775390625e-8*z));
 		iq[jz] = (int)(z-16777216.0*fw);
@@ -1064,7 +1064,7 @@ recompute:
 	}
 
     /* convert integer "bit" chunk to floating-point value */
-	fw = fn_8002B060(q0,1.0);
+	fw = fdlibm_scalbn(q0,1.0);
 	for(i=jz;i>=0;i--) {
 	    q[i] = fw*(double)iq[i]; fw*=5.9604644775390625e-8;
 	}

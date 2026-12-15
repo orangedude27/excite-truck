@@ -6,7 +6,7 @@
 extern double frexp(double, int *);
 extern double ldexp(double, int);
 
-double fn_8002B060(double x, int n);
+double fdlibm_scalbn(double x, int n);
 
 /* CodeWarrior's exception-handling tables for this object: an extab holding one
  * C-language entry (the routine catches nothing itself), and the extabindex
@@ -21,14 +21,14 @@ typedef struct {
 DECL_SECTION(".extab") const unsigned long long etb_800046A8 = 0x0808000000000000ULL;
 #pragma section ".extabindex"
 DECL_SECTION(".extabindex") const ScalbnExtabIndex eti_8000494C = {
-    fn_8002B060, 0x40, &etb_800046A8
+    fdlibm_scalbn, 0x40, &etb_800046A8
 };
 
 /* MSL scalbn (fdlibm s_scalbn.c, frexp+ldexp form): return x * 2**n by
  * splitting x with frexp and reassembling with ldexp. The mantissa is frexp's
  * return value in f1 and ldexp's argument in f1, so it never touches memory —
  * the code holds x in f1 across both calls. */
-double fn_8002B060(double x, int n) {
+double fdlibm_scalbn(double x, int n) {
     int exponent;
     x = frexp(x, &exponent);
     exponent += n;
