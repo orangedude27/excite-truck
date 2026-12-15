@@ -518,10 +518,10 @@ s32 fn_8024EB9C(void *obj, s32 index) { return *(s32 *)((char *)obj + 0xCC) + in
 
 #pragma push
 #pragma scheduling 603
-void applyTruckSelection(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((char *)arg0 + 0x2C) = arg1;
-    if (arg2 != 0) {
-        *(f32 *)((char *)arg0 + 0x28) = (f32)arg1;
+/* Store the selected truck index in the list (+0x2C) and, when updateFloat is set, its float mirror at +0x28. */ void applyTruckSelection(void *list, s32 index, s32 updateFloat) {
+    *(s32 *)((char *)list + 0x2C) = index;
+    if (updateFloat != 0) {
+        *(f32 *)((char *)list + 0x28) = (f32)index;
     }
 }
 /* Return the saved truck-selection index for the vehicle named at menu+0x60: field [0] or [1] of its slot-0 Drvr record, picked by the selection-mode flag at lbl_80498C48+4. */ s32 getSelectedTruckIndex(s32 menu) {
