@@ -1092,7 +1092,7 @@ extern void fn_801D4734(void);
 extern void fn_801D47F4(void);
 extern void initTerrainMorphData(void);
 extern void pathmanCreate(void);
-extern void fn_801DE0A4(void);
+extern void initGarageOverlay(void);
 extern void fn_801DEC18(void);
 extern void fn_801DF6FC(void);
 extern void fn_801E0710(void);
@@ -1168,7 +1168,7 @@ void fn_80178DD4(int arg0)
   InitAlarmEventQueue();
   fn_801CEC80();
   initVehicleAndAudioState();
-  fn_801DE0A4();
+  initGarageOverlay();
   __AXFXGetLfoSinTable_801769CC();
   initDeitySlots();
   PumpSystemTasks();

@@ -165,7 +165,7 @@ void fn_801DDF0C(void)
 }
 #pragma pop
 /* RealName: GarageOverlay_Init -- see the comment in the body. */
-void fn_801DE0A4(void) {
+void initGarageOverlay(void) {
     /* RealName: GarageOverlay_Init
      * Starts up the garage screen's live parameter overlay: creates the
      * OverlayLayout that draws "garage.val" and clears the state that goes
@@ -292,7 +292,11 @@ extern "C" void fn_801DE154(void) {
     rc.e = p->e; rc.f = p->f; rc.g = p->g; rc.h = p->h;
     n = KERNEL_GetTimeMs() - (s32)lbl_8055E9CC;
     if (n >= 0x1388) {
-        t = ((n - 0x1388) * 0xC0) / 1000;
+        s32 temp;
+        s32 temp2;
+        temp2 = ((n - 0x1388) * 0xC0) / 1000;
+        temp = temp2;
+        t = temp;
         t = t & (((-t) & ~t) >> 31);
         t = (t < 0xC0) ? t : 0xC0;
         ra.g -= t << 24;
@@ -303,7 +307,8 @@ extern "C" void fn_801DE154(void) {
     off = lbl_80562BC0;
     lim = lbl_80562BDC;
     e = (u8 *)lbl_80486F30 - 0x1C;
-    for (i = -1; i < lbl_8055E9C4; i++) {
+    i = -1;
+    while (i < lbl_8055E9C4) {
         lineA.a = ra.a;
         *(double *)&lineA.b = *(double *)&ra.b;
         lineA.d = ra.d;
@@ -333,7 +338,7 @@ extern "C" void fn_801DE154(void) {
             if (x < thr) {
                 x -= off;
             } else {
-                x = (off) + x;
+                x = off + x;
             }
             xa = (s32)x;
             value = tp->value;
@@ -360,6 +365,7 @@ extern "C" void fn_801DE154(void) {
             }
         }
         e += 0x1C;
+        i++;
     }
     flushQueuedDrawing();
 }
