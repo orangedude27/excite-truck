@@ -486,37 +486,53 @@ volatile long long fn_802C88FC(float *arg0)
   temp5 = (float) ((s32) lbl_8055FC5C);
   arg0[9] = temp5 + (scale * temp4);
 }
-void buildOrthoProjection(float *arg0) {
-    float var_f2;
-    float var_f4;
-
+/* Builds the 12-float ortho projection matrix into orthoMtx: scale rows from the
+ * viewport size (gViewportX/Y/Width/Height), the right-slope (gRightSlope) and the
+ * far value (gFarValue); the gViewMode flag picks between full and letterboxed scale. */
+void buildOrthoProjection(float *orthoMtx) {
+#define gViewportX      lbl_8055FC5C
+#define gViewportY      lbl_8055FC60
+#define gViewportWidth  lbl_8055FC64
+#define gViewportHeight lbl_8055FC68
+#define gViewMode       lbl_8055FC74
+#define gRightSlope     lbl_8055FC44
+#define gFarValue       lbl_8055D020
+    float halfExtent;
+    float orthoScale;
     float ty;
     float tx;
 
-    var_f2 = (0.5f * (float)(int)lbl_8055FC64) / lbl_8055FC44;
-    if ((unsigned char)lbl_8055FC74 == 0) {
-        var_f2 *= 1.0f / lbl_8055D020;
+    halfExtent = (0.5f * (float)(int)gViewportWidth) / gRightSlope;
+    if ((unsigned char)gViewMode == 0) {
+        halfExtent *= 1.0f / gFarValue;
     }
-    if ((unsigned char)lbl_8055FC74 != 0) {
-        var_f4 = 1.0f;
+    if ((unsigned char)gViewMode != 0) {
+        orthoScale = 1.0f;
     } else {
-        var_f4 = 1.0f / lbl_8055D020;
+        orthoScale = 1.0f / gFarValue;
     }
 
-    arg0[0] = var_f4;
-    arg0[1] = 0.0f;
-    arg0[2] = 0.0f;
-    arg0[3] = 0.0f;
-    arg0[4] = -1.0f;
-    arg0[5] = 0.0f;
-    arg0[6] = 0.0f;
-    arg0[7] = 0.0f;
-    arg0[8] = 1.0f;
-    ty = (float)(int)lbl_8055FC60 + 0.5f * (float)(int)lbl_8055FC68;
-    tx = (float)(int)lbl_8055FC5C + 0.5f * (float)(int)lbl_8055FC64;
-    arg0[11] = -var_f2;
-    arg0[10] = ty;
-    arg0[9] = tx;
+    orthoMtx[0] = orthoScale;
+    orthoMtx[1] = 0.0f;
+    orthoMtx[2] = 0.0f;
+    orthoMtx[3] = 0.0f;
+    orthoMtx[4] = -1.0f;
+    orthoMtx[5] = 0.0f;
+    orthoMtx[6] = 0.0f;
+    orthoMtx[7] = 0.0f;
+    orthoMtx[8] = 1.0f;
+    ty = (float)(int)gViewportY + 0.5f * (float)(int)gViewportHeight;
+    tx = (float)(int)gViewportX + 0.5f * (float)(int)gViewportWidth;
+    orthoMtx[11] = -halfExtent;
+    orthoMtx[10] = ty;
+    orthoMtx[9] = tx;
+#undef gViewportX
+#undef gViewportY
+#undef gViewportWidth
+#undef gViewportHeight
+#undef gViewMode
+#undef gRightSlope
+#undef gFarValue
 }
 /* Copy the current draw-list matrix (the 12-word 3x4 at lbl_804C1410) into dst.
  * The four word-pairs plus a trailing scalar/pair/scalar split reproduces the
