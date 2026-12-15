@@ -683,7 +683,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
 #pragma dont_inline reset
 
 /* Set the pre-retrace (pre-vertical-blank) callback, returning the previous one. */
-VIRetraceCallback viSetPreRetraceCallback(VIRetraceCallback cb)
+/* Set the VI pre-retrace callback, returning the previous one (interrupts disabled). */ VIRetraceCallback viSetPreRetraceCallback(VIRetraceCallback cb)
 {
     BOOL enabled;
     VIRetraceCallback oldcb;
