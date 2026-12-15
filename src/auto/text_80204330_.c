@@ -100,7 +100,7 @@ int isTuneDashIntroActive(void) {
 #pragma pop
 /* Start up the Tune Dash tuning screen: clear the entry count, selected row and
  * timestamp, then build the OverlayLayout from "tunedash.val". */
-void fn_80204460(void) {
+void initTuneDashGui(void) {
 #define sGuiObjectCount sGuiRowCount
 #define sGuiSelectedRow sGuiSelection
 #define sGuiTimestamp sGuiOpenTimeMs

@@ -138,7 +138,7 @@ void fn_801E7984(long arg0) {
     lbl_8055EB30 = (void *)getRecordEntryCount();
     lbl_8055EB2C = (void *)-1;
     updateProgressMessage(lbl_8055AF14, lbl_80562DA0);
-    fn_80204460(); PumpSystemTasks();
+    initTuneDashGui(); PumpSystemTasks();
     lbl_8055EB0C = -1; playerFrameData = 0; lbl_8055EB1C = 0; lbl_8055EB20 = 0;
     memset(base, 0, 0x10);
     *(long *)(base + 0x10) = 0;
