@@ -19,12 +19,13 @@ typedef struct TireEntry {
 
 #pragma push
 #pragma scheduling 603
+/* Build the global heap-allocated "tire_list" table (0x64 x 0x20-byte entries) and clear field 20 of each of the first 32 entries. */
 void initTireListTable(void) {
     int i;
-    lbl_8055E640 = ((int (*)(int, int, int, int, int))constructNewArray)(
+    gTireListBuffer = ((int (*)(int, int, int, int, int))constructNewArray)(
         operatorNewArray(0xC90, lbl_803359E0), 0, 0, 0x64, 0x20);
     for (i = 0; i < 32; i++) {
-        ((TireEntry *)lbl_8055E640)[i].w[20] = 0;
+        ((TireEntry *)gTireListBuffer)[i].w[20] = 0;
     }
 }
 #pragma pop
