@@ -911,7 +911,7 @@ extern "C" int updateTimedAction(void) {
 }
 #pragma cplusplus off
 /* If NAND is busy/unavailable, sets -2 and returns 1; otherwise returns 0. */
-int checkNandBusy(int *outStatus) {
+/* NAND busy check: store -2 in *outStatus and return 1 when the NAND availability check reports busy/unavailable, else return 0. */ int checkNandBusy(int *outStatus) {
     if (fn_802E8D84() != 0) {
         *outStatus = -2;
         return 1;
