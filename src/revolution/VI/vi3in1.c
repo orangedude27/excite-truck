@@ -466,7 +466,7 @@ static inline void __VISetVolume(u8 volumeL, u8 volumeR) {
     WaitMicroTime(2);
 }
 
-void __VISetRGBModeImm(void) { __VISetVideoMode(VI_VMODE_RGB, VI_DISABLE); }
+/* Immediately switches the VI to RGB output mode with no gamma. */ void __VISetRGBModeImm(void) { __VISetVideoMode(VI_VMODE_RGB, VI_DISABLE); }
 
 static inline void __VISetTiming(VITiming timing) {
     u8 buffer[2];
