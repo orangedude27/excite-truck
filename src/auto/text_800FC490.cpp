@@ -2174,11 +2174,11 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508(void) 
 }
 #pragma cplusplus reset
 #pragma pop
-extern "C" void setStrmPlayerMainOutVolume(void *player, f32 value) {
+/* Set StrmPlayer::mMainOutVolume (0x45C) with interrupts disabled. */ extern "C" void setStrmPlayerMainOutVolume(void *strmPlayer, f32 volume) {
     /* Set the sound player's float field at offset 0x45C with interrupts disabled. */
-    u32 token = OSDisableInterrupts();
-    *(f32 *)((u8 *)player + 0x45C) = value;
-    OSRestoreInterrupts(token);
+    u32 prevInterrupts = OSDisableInterrupts();
+    *(f32 *)((u8 *)strmPlayer + 0x45C) = volume;
+    OSRestoreInterrupts(prevInterrupts);
 }
 
 /* Return the sound player's float field at offset 0x45C (the value set by setStrmPlayerMainOutVolume). */
