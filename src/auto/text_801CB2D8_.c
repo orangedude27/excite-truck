@@ -33,7 +33,7 @@ extern f32 lbl_80562A08;
  * free list at 0x29C hands out. */
 typedef struct {
     /* 0x00 */ u32 unknown0[4];
-    /* 0x10 */ u8 paused;         // setStatHandlerPaused sets it, fn_801CCBB4 clears it
+    /* 0x10 */ u8 paused;         // setStatHandlerPaused sets it, clearStatHandlerPaused clears it
     /* 0x11 */ s8 player[4];      // one byte per player slot
     /* 0x15 */ u8 pad15[3];
     /* 0x18 */ void *entries;     // entryCount stat entries, one pointer each
@@ -181,12 +181,12 @@ void pauseStatManagerIfAllowed(void) {
 #undef StatManager_Pause
 }
 
-extern void fn_801CCBB4(void);
+extern void clearStatHandlerPaused(void);
 /* If not blocked and in the default mode, clear the byte flag at offset 0x10
- * of the game-state object (fn_801CCBB4). */
+ * of the game-state object (clearStatHandlerPaused). */
 void fn_801CB4A0(void) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
-    fn_801CCBB4();
+    clearStatHandlerPaused();
 }
 
 extern void finalizePendingAwards(void);
@@ -1097,7 +1097,7 @@ void setStatHandlerPaused(void) {
     ((StatHandler *)sStatHandler)->paused = 1;
 }
 
-void fn_801CCBB4(void) {
+void clearStatHandlerPaused(void) {
     /* Clear the paused flag of the award stat handler in sStatHandler. */
     ((StatHandler *)sStatHandler)->paused = 0;
 }
