@@ -877,8 +877,6 @@ void *createCrushMaster(void) {
 }
 #pragma scheduling on
 #pragma pop
-/* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
-   when deleteFlag > 0, then return object. */
 int freeCppObjectIfDeleteFlag(int object, int deleteFlag) {
     /* fn_80128668 is the project-wide C++ deallocator (operator delete: frees a
        "new" object via MemFreeRing, allocation source id 3); project name
