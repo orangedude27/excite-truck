@@ -1743,7 +1743,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 #pragma opt_common_subs reset
 extern "C" void freeArrayWithCallback(s32, void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
-extern "C" s32 fn_80147070(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteTrivialObjectIfDeleting3(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
