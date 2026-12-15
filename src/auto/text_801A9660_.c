@@ -1727,18 +1727,19 @@ extern float s_floatEpsilon, animLerpFraction, lbl_805624AC;
 struct Pair_801ACB30 { int a, b; };
 static inline void transform_801ACB30(const float *m, const float *src, float *dst) {
     if (dst == src) {
-        float m3 = m[3];
-        float y = src[1];
-        float m4 = m[4];
-        float m5 = m[5];
-        float m0 = m[0];
-        float x = src[0];
-        float m1 = m[1];
-        float m2 = m[2];
-        float m6 = m[6];
-        float z = src[2];
-        float m7 = m[7];
-        float m8 = m[8];
+        float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+        m3 = m[3];
+        y = src[1];
+        m4 = m[4];
+        m5 = m[5];
+        m0 = m[0];
+        x = src[0];
+        m1 = m[1];
+        m2 = m[2];
+        m6 = m[6];
+        z = src[2];
+        m7 = m[7];
+        m8 = m[8];
         dst[0] = (z * m6) + ((x * m0) + (y * m3));
         dst[1] = (z * m7) + ((x * m1) + (y * m4));
         dst[2] = (z * m8) + ((x * m2) + (y * m5));
@@ -1748,21 +1749,27 @@ static inline void transform_801ACB30(const float *m, const float *src, float *d
             float y = src[1];
             float m0 = m[0];
             float x = src[0];
-            dst[0] = (src[2] * m[6]) + ((x * m0) + (y * m3));
+            float m6 = m[6];
+            float z = src[2];
+            dst[0] = (z * m6) + ((x * m0) + (y * m3));
         }
         {
             float m4 = m[4];
             float y = src[1];
             float m1 = m[1];
             float x = src[0];
-            dst[1] = (src[2] * m[7]) + ((x * m1) + (y * m4));
+            float m7 = m[7];
+            float z = src[2];
+            dst[1] = (z * m7) + ((x * m1) + (y * m4));
         }
         {
             float m5 = m[5];
             float y = src[1];
             float m2 = m[2];
             float x = src[0];
-            dst[2] = (src[2] * m[8]) + ((x * m2) + (y * m5));
+            float m8 = m[8];
+            float z = src[2];
+            dst[2] = (z * m8) + ((x * m2) + (y * m5));
         }
     }
     dst[0] += m[9]; dst[1] += m[10]; dst[2] += m[11];
@@ -1773,20 +1780,23 @@ void fn_801ACB30(void *arg0, int arg1) {
     struct Vec3 { float v[3]; };
     char *p = (char *)arg0;
     float *out = (float *)(arg1 + *(int *)(p + 8));
+    float one = lbl_805624AC;
     float t = animLerpFraction;
     float tmp[12];
     float st[3];
     float st2[3];
     int i;
 
-    if ((float)__fabs(t - lbl_805624AC) <= s_floatEpsilon) {
+    if ((float)__fabs(t - one) <= s_floatEpsilon) {
         *(struct Mat33 *)out = *(struct Mat33 *)(p + 0x70);
         *(struct Vec3 *)(out + 9) = *(struct Vec3 *)(p + 0x94);
     } else {
         float *a = (float *)(p + 0x70);
         float *b = (float *)(p + 0xA0);
         for (i = 0; i < 12; i++) {
-            tmp[i] = b[i] + t * (a[i] - b[i]);
+            float va = a[i];
+            float vb = b[i];
+            tmp[i] = vb + t * (va - vb);
         }
         *(struct Mat33 *)out = *(struct Mat33 *)tmp;
         *(struct Vec3 *)(out + 9) = *(struct Vec3 *)(tmp + 9);
