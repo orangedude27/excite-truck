@@ -107,7 +107,7 @@ extern "C" void fn_802B06D4(void) {
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void (*)(void *), void *(*)(void *, int), int, int);
-extern void fn_802B0860(void *);
+extern void initBlockRecord(void *);
 extern char lbl_8034A0A8[];
 extern char lbl_8034A27C[];
 extern int lbl_8055CD88;
@@ -124,7 +124,7 @@ void initBlockPoolManager(void)
   obj = operatorNew(0x14, lbl_8034A0A8);
   if (obj != 0)
   {
-    fields = (int *) constructNewArray(operatorNewArray((n * 0x10) + 0x10, &lbl_8055CD88), fn_802B0860, resetAndFreeBlockObject, 0x10, n);
+    fields = (int *) constructNewArray(operatorNewArray((n * 0x10) + 0x10, &lbl_8055CD88), initBlockRecord, resetAndFreeBlockObject, 0x10, n);
     ((int **) obj)[1] = fields;
     ((int *) obj)[3] = n;
     ((int *) obj)[2] = 0;
@@ -164,7 +164,7 @@ void initBlockPoolManager(void)
 
 /* Zero the three 32-bit fields of a record; used as the element initializer
  * callback passed to constructNewArray (paired with the resetAndFreeBlockObject destructor). */
-void fn_802B0860(void *record) {
+void initBlockRecord(void *record) {
     ((int *)record)[0] = 0;
     ((int *)record)[2] = 0;
     ((int *)record)[1] = 0;
