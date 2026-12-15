@@ -401,7 +401,7 @@ int fn_8027D8A0(void *effect) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8027D8A8(void *arg0) {
+extern "C" void getIndexedEffectData(void *arg0) {
     /* Forward v12() result to getArrayElement on the embedded object at +0x14. */
     class Obj {
     public:
