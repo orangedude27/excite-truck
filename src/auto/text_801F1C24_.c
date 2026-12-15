@@ -251,11 +251,11 @@ void createFogColor(void) {
 #pragma push
 #pragma small_data off
 /* Allocate an 8-byte "Rotator" object (tag lbl_8055B128) and initialize its vtable/data fields. */
-void createRotator(void) {
-    void *object = operatorNew(8, &lbl_8055B128);
-    if (object != 0) {
-        *(void **)object = lbl_8033A808;
-        *(int *)((char *)object + 4) = 0;
+/* Allocate the 8-byte Rotator object (class tag "Rotator") and install its vtable and cleared int field. */ void createRotator(void) {
+    void *rotator = operatorNew(8, &lbl_8055B128);
+    if (rotator != 0) {
+        *(void **)rotator = lbl_8033A808;
+        *(int *)((char *)rotator + 4) = 0;
     }
 }
 #pragma push
