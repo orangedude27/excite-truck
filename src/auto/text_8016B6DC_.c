@@ -49,3 +49,4 @@ void fn_8016B6DC(void) {
     sObj3.unk10 = 0;
     __register_global_object(&sObj3, destroyModelEntryContainer, (InitObj *)sDtorLink3);
 }
+#pragma pop
