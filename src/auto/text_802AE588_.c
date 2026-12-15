@@ -87,7 +87,7 @@ extern void setupSwlMapLightmap(void);
 extern void fn_802B1E28(void);
 extern void initUMat(void);
 extern void loadMatMapLayers(void);
-extern void fn_802C2138(void);
+extern void loadRoadOpacityTexture(void);
 extern void fn_802B9B68(void);
 extern void initTreeSystems(void);
 extern void fn_802C2298(void);
@@ -295,7 +295,7 @@ void fn_802AE7C0(void) {
     fn_802B1E28();
     initUMat();
     loadMatMapLayers();
-    fn_802C2138();
+    loadRoadOpacityTexture();
     fn_802B9B68();
     initTreeSystems();
     fn_802C2298();
