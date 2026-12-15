@@ -7417,6 +7417,8 @@ block_233:
 }
 #pragma pop
 extern "C" u8 lbl_802F3D60[];
+extern "C" s8 lbl_8031C298[];
+extern "C" s32 lbl_8031D580[];
 extern "C" s32 lbl_80559270[];
 extern "C" s32 decodeHuffmanSymbol(s32, s32, s32*);
 extern "C" s32 readBitsMSBFirst(const u8*, s32, u32*);
