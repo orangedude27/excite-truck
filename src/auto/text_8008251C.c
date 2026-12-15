@@ -4459,7 +4459,7 @@ enum {
 #define EUART_CMD_QUEUE 0x30000100 // read the UART queue's fill byte
 #define EUART_QUEUE_SIZE 32        // bytes the transmit queue holds
 
-extern u8 fn_8006CA6C(void);
+extern u8 WUDGetLinkNumber(void);
 
 
 #pragma push
@@ -4485,7 +4485,7 @@ extern void WUDStoredLinkKeyCallback(void *msg);
 extern u8 lbl_803130C8[];
 extern u8 lbl_803935C8[];
 
-u8 fn_8006CA6C(void);
+u8 WUDGetLinkNumber(void);
 extern void fn_8006BAD8(u32 event, u8 *data);
 
 

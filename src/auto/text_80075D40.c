@@ -5063,7 +5063,7 @@ enum {
 #define EUART_QUEUE_SIZE 32        // bytes the transmit queue holds
 
 
-u8 fn_8006CA6C(void);
+u8 WUDGetLinkNumber(void);
 
 
 #pragma push
@@ -5083,7 +5083,7 @@ extern u8 lbl_803130C8[];
 extern u8 lbl_803935C8[];
 
 
-u8 fn_8006CA6C(void);
+u8 WUDGetLinkNumber(void);
 
 
 extern s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);

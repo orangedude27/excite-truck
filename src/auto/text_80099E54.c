@@ -29320,7 +29320,7 @@ s32 WriteUARTN(char *msg, u32 n) {
  * IsBusyStream calls it).  How many devices currently have a link up,
  * _wcb.linkedNum, read with interrupts off so the BTU task cannot change it
  * between the read and the caller's test. */
-u8 fn_8006CA6C(void) {
+u8 WUDGetLinkNumber(void) {
     u32 enabled = OSDisableInterrupts();
     u8 linkedNum = ((WUDCBView *)wudCB)->linkedNum;
     OSRestoreInterrupts(enabled);
@@ -29626,7 +29626,7 @@ void fn_8006BAA4(u32 result) {
     DBPrintf_8006CFA8(lbl_80313794);
 }
 
-u8 fn_8006CA6C(void);
+u8 WUDGetLinkNumber(void);
 void fn_8006BAD8(u32 event, u8 *data)
 {
     u8 *base = wudCB;
