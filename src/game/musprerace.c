@@ -308,7 +308,7 @@ extern s8 Sound_isActive(void);
 extern s32 isTipsOverlayShown(void);
 extern s32 isSceneActive(void);
 extern s32 fn_801B85CC(void);
-extern s32 fn_800216FC(void);
+extern s32 isTipsOverlayFadePending(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern void trackMusicUpdate(s32);
 extern s8 lbl_8055EE58;
@@ -343,7 +343,7 @@ void musicPreRaceUpdate(void) {
            featuredTrack = 0;
            if (selection != 0) featuredTrack = 1;
            else if (cached != 0) featuredTrack = 2;
-           if (active != 0 && fn_800216FC() != 0) featuredTrack = -1;
+           if (active != 0 && isTipsOverlayFadePending() != 0) featuredTrack = -1;
            lbl_8055EE54 = lbl_805632F0;
            if (cached != 0 && (u8)lbl_8055EE44 == 0) {
                active = 1;

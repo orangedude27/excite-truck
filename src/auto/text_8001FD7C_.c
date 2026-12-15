@@ -1184,7 +1184,7 @@ unsigned char isTipsOverlayActive(void) {
     return OVERLAY_ON;
 }
 
-int fn_800216FC(void) {
+int isTipsOverlayFadePending(void) {
     /* Nonzero while the results/tips overlay is up and its fade-out (computeOverlayFade) has not finished. */
     if (OVERLAY_ACTIVE != 0)
         return computeOverlayFade() > 0;
