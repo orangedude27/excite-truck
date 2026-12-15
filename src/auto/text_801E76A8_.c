@@ -79,7 +79,7 @@ void fn_801E7828(drawList)
  * Allocates a 0x18-byte object tagged "GenericDrawList" and initializes it
  * with initGenericDrawList when allocation succeeds.
  */
-void createGenericDrawList(void *arg0) {
+/* Allocate a 0x18-byte GenericDrawList and initialize it with initGenericDrawList for vertexCapacity vertices. */ void createGenericDrawList(void *vertexCapacity) {
 #define sGenericDrawListTag lbl_80339B90
 #define GenericDrawList_Alloc operatorNew
 #define GenericDrawList_Init initGenericDrawList
@@ -87,7 +87,7 @@ void createGenericDrawList(void *arg0) {
 
     drawList = GenericDrawList_Alloc(0x18, sGenericDrawListTag);
     if (drawList != 0) {
-        GenericDrawList_Init(drawList, (int)arg0);
+        GenericDrawList_Init(drawList, (int)vertexCapacity);
     }
 #undef sGenericDrawListTag
 #undef GenericDrawList_Alloc
