@@ -75,7 +75,7 @@ extern void fn_802D3BB0(int);
 extern void drawSunFlare(void);
 extern void drawFlareTable(void *);
 #pragma dont_inline on
-extern float lbl_80564480;
+extern float sFlareOneFloat;
 extern float lbl_805644A0;
 extern float lbl_80564484;
 extern float lbl_80564490;
@@ -98,13 +98,13 @@ extern float lbl_80564498;
 extern float lbl_8056449C;
 /* Fetch the four current view parameters into scratch slots (DrawList_getViewParams
  * reports tangent, view X, view Y and depth), then return view Y minus 1.0
- * (lbl_80564480). The four incoming float arguments are not used. */
+ * (sFlareOneFloat). The four incoming float arguments are not used. */
 float getSunFlareViewDepth(float deltaX, float deltaY, float deltaZ, float deltaW) {
     int out0, out1;
     float viewY;
     int out3;
     DrawList_getViewParams(&out0, &out1, &viewY, &out3);
-    return viewY - lbl_80564480;
+    return viewY - sFlareOneFloat;
 }
 
 #pragma push
@@ -581,7 +581,7 @@ extern float lbl_8056449C;
 extern double lbl_805644C8;
 __declspec(section ".data") extern int gFlareTable;
 void setSunFlareIntensity(float scale) {
-#define kOne      lbl_80564480  /* 1.0f - upper clamp for the intensity scale */
+#define kOne      sFlareOneFloat  /* 1.0f - upper clamp for the intensity scale */
 #define kZero     lbl_80564484  /* 0.0f - lower clamp for the intensity scale */
 #define kMaxAlpha lbl_8056449C  /* 255.0f - alpha byte when the scale is 1 */
     /* When the lens-flare system is active, clamp the intensity scale to [0,1], set the
