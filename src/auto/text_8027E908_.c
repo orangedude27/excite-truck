@@ -2437,10 +2437,10 @@ extern void *selectedEbiEntry;
 extern int gActiveUiListState;
 extern unsigned char sUiListStateVtable[];
 extern unsigned int ebiEntryList[];
+/* Deleting-destructor helper: free the object with operator delete when deleteFlag is set, then return it. */
 int safeDeleteObject19(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        fn_80128668((void *)object);
     }
     return object;
 }
