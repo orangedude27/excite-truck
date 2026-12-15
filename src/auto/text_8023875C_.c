@@ -110,13 +110,8 @@ void unloadUiFont(void) {
 #undef text_pass_active
 #undef text_queue_enable
 }
-/* Close the overlay/debug text pass: if any lines are still queued, render
- * (flush) them now, then clear the pass-active flag and disable queuing.
- * The matching opener is beginOverlayTextPass. */
-#define text_queue_has_lines textQueueIsAllocated
-#define text_queue_flush     flushTextQueue
-#define text_pass_active     gTextPassActive
-#define text_queue_enable    setTextQueueEnabled
+/* Close the overlay/debug text pass opened by beginOverlayTextPass: flush any
+ * text still queued, then clear the pass-active flag and disable queuing. */
 /* Close the overlay/debug text pass opened by beginOverlayTextPass: flush any
  * text still queued, then clear the pass-active flag and disable queuing. */
 void endOverlayTextPass(void) {
