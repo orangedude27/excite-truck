@@ -293,7 +293,7 @@ int stricmp(const char *, const char *);
         }
 extern "C" void *createDynoObject(void *node, s32 arg);
 extern "C" void createDynoObjectsFromList(void *list, s32 arg);
-extern "C" void fn_801F9440(F92Node **list, F92Node *node);
+extern "C" void pushNodeOntoList(F92Node **list, F92Node *node);
 
 struct F9Node {
     void *vtable; // 0x0
@@ -1439,13 +1439,13 @@ extern "C" void *createAndLinkPlacedObject(void *node) {
     /* Create a placed object from the given node and push it onto the global
      * placed-object list (placedObjectList). */
     void *placedObj = createPlacedObject(node, 0, 1);
-    fn_801F9440((F92Node **)&placedObjectList, (F92Node *)placedObj);
+    pushNodeOntoList((F92Node **)&placedObjectList, (F92Node *)placedObj);
     return placedObj;
 }
 #pragma scheduling on
 #pragma pop
 /* Push `node` onto the front of the F92Node list headed by `*list`. */
-extern "C" void fn_801F9440(F92Node **list, F92Node *node) {
+extern "C" void pushNodeOntoList(F92Node **list, F92Node *node) {
     node->next = *list;
     *list = node;
 }
@@ -3243,9 +3243,7 @@ extern "C" void *fn_801FC12C(void *arg0) {
         f32 val14 = lbl_80563014;
         f32 x, y, z;
         register f32 sum;
-        void **temp;
-        temp = (void **)obj;
-        *temp = sBaseShapeVtable;
+        *(void **)obj = sBaseShapeVtable;
         *(u32 *)(obj + 0xC) = 0;
         *(u32 *)(obj + 0x4) = 0;
         x = *(f32 *)((u8 *)arg0 + 0x58) * half;
