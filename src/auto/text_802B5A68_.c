@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 rebuildLayerSpawnLists(s32);
 extern s32 refreshSkagbagFieldCache(s32);
-extern float lbl_8055FA10;
+extern float gBrushRefreshWindow;
 extern s32 boundedSprintf(char *, s32, const char *, s32);
 extern s32 sscanf(const char *, const char *, ...);
 __declspec(section ".sdata") extern const char tagScanfFormat[];
@@ -342,14 +342,14 @@ void fn_802B5E24(s32 text) {
 
 /* Parses the "brush" tag from `text` (a string passed as a number) into
  * lbl_8055FA2C, via parseTaggedInt which returns -1 when the tag is absent, then
- * resets lbl_8055FA10 to -100.0f (the constant lbl_80564C5C). */
+ * resets gBrushRefreshWindow to -100.0f (the constant lbl_80564C5C). */
 void fn_802B5E58(s32 text) {
     extern s32 lbl_8055FA2C;
-    extern float lbl_8055FA10;
+    extern float gBrushRefreshWindow;
     extern float lbl_80564C5C;
     extern const char lbl_8055CE50[];
     lbl_8055FA2C = parseTaggedInt(lbl_8055CE50, text);
-    lbl_8055FA10 = lbl_80564C5C;
+    gBrushRefreshWindow = lbl_80564C5C;
 }
 
 #pragma push
@@ -520,7 +520,7 @@ void fn_802B61E0(void) {
 void fn_802B6228(void) {
     /* Update the secondary timer accumulator in seconds. */
     s32 val = KERNEL_GetTimeMs();
-    lbl_8055FA10 = (float)val / gMsPerSecond;
+    gBrushRefreshWindow = (float)val / gMsPerSecond;
 }
 
 #pragma pop
@@ -1523,7 +1523,7 @@ extern "C" void setupBrushColumn(void) {
      *   kBrushDropdown - the drop-down whose caption is set to "Brushes"
      * lbl_804BE7D8 is the brush list { entries; count; capacity }; every entry is
      * 0x128 bytes and starts with the file name fn_802B6AC0() read off disk.
-     * lbl_8055FA10 is a pair of seconds: [1] a base stamp and [0] the reference
+     * gBrushRefreshWindow is a pair of seconds: [1] a base stamp and [0] the reference
      * time fn_802B6228() stores.  While (now - [1]) is still under [0] the panel
      * rescans with fn_802B6AC0() and lists every brush of the current folder
      * ("kRowFormat" plus the entry name), each pushed down one more row step --
@@ -1558,8 +1558,8 @@ extern "C" void setupBrushColumn(void) {
 #define kPanelRoot      gDebugHandler   /* the "tedash.val" debug panel */
 #define kBrushList      lbl_804BE7D8   /* { entries; count; capacity }, 0x128 each */
 #define kSelectedBrush  lbl_8055FA2C   /* brush picked from the drop-down */
-#define kRefSeconds     lbl_8055FA10   /* reference time, fn_802B6228() */
-#define kBaseSeconds    ((f32 *)&lbl_8055FA10)[1] /* base stamp */
+#define kRefSeconds     gBrushRefreshWindow   /* reference time, fn_802B6228() */
+#define kBaseSeconds    ((f32 *)&gBrushRefreshWindow)[1] /* base stamp */
 #define kMsPerSecond    gMsPerSecond   /* 1000.0f */
 
     char *base = lbl_8034A598;
