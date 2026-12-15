@@ -3518,7 +3518,7 @@ void homebutton::GroupAnmController::do_calc() {
     }
 }
 #pragma pop
-extern "C" void fn_800CF3B4(void *spec, s32 mode, f32 first, f32 second, f32 third) {
+extern "C" void initValueSpec(void *spec, s32 mode, f32 first, f32 second, f32 third) {
     /* Initialize a value spec: store its parameters, zero the counter/flag fields, record the mode, and set the current value from first (mode 1) or second. */
     f32 current;
 
