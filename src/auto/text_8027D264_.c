@@ -5,7 +5,7 @@ extern void *lbl_8055C790;
 extern void findIndexWithinLimit(void *);
 extern void *getContestSlotEntry(int);
 extern void getRaceEventDisplayName(int);
-extern char lbl_80347DE8[];
+extern char contestFriendlyNameKey[];
 extern int getEventNameById(int);
 extern int lbl_8055C784;
 extern int lbl_8055C77C;
@@ -339,11 +339,11 @@ extern "C" void fn_8027D810(void *__restrict arg0) {
     };
     /* Look up the 0x28-byte state-table entry for the id carried in arg0, then
      * call the virtual handler stored at entry+0x20 with the "friendly_name"
-     * string key (lbl_80347DE8). */
+     * string key (contestFriendlyNameKey). */
     int id = ((struct InArgs *)arg0)->id;
     void *entry = getContestSlotEntry(id);
     void *handler = *(void **)((char *)entry + 0x20);
-    ((Obj *)handler)->v3((int)lbl_80347DE8);
+    ((Obj *)handler)->v3((int)contestFriendlyNameKey);
 }
 #pragma cplusplus off
 #pragma scheduling on
