@@ -231,10 +231,10 @@ s32 isUnlockableAllowed(const char *categoryName, s32 itemName) {
     goto check;
 loop:
     if (stricmp((const char *)itemName,
-                *(const char **)((char *)*(void **)sUnlockableTable + offset + 4)) == 0 &&
+                *(const char **)((char *)*(void **)lbl_80357E0C + offset + 4)) == 0 &&
         stricmp(categoryName,
-                *(const char **)((char *)*(void **)sUnlockableTable + offset)) == 0) {
-        char *entry = (char *)*(void **)sUnlockableTable + index * 0x14;
+                *(const char **)((char *)*(void **)lbl_80357E0C + offset)) == 0) {
+        char *entry = (char *)*(void **)lbl_80357E0C + index * 0x14;
         s32 rank = *(s32 *)(entry + 8);
         s32 result = 1;
         if (rank > mode && *(u8 *)(entry + 0xC) == 0) {
