@@ -3381,7 +3381,7 @@ extern "C" void* destroyCollisionGroup(void* group, s32 deleteSelf) {
     return group;
 }
 
-extern "C" s32 fn_801A010C(s32 item, s32 count) {
+extern "C" s32 deleteObjectIfCounted(s32 item, s32 count) {
     /* Return the item pointer unchanged; if it is non-null and count is
      * positive, free it through fn_80128668 as a side effect. */
     if (item != 0 && count > 0) {
