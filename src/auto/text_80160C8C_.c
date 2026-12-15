@@ -3617,13 +3617,13 @@ int fn_801657D4(void) {
     return 1;
 }
 
-/* Captures the current view transform and scale, applies them, then sets the state to 0x15 for all players. */
+/* Show the tips overlay: build its view matrix, apply it to camera 0, and queue event 0x15 for all players. */
 void startTipsOverlayCamera(void) {
-    int viewData[12];
-    float viewScale;
+    int viewMatrix[12];
+    float viewAngle;
 
-    buildTipsViewMatrix(viewData, &viewScale);
-    Camera_SetViewMatrix(viewData, 0, viewScale);
+    buildTipsViewMatrix(viewMatrix, &viewAngle);
+    Camera_SetViewMatrix(viewMatrix, 0, viewAngle);
     queuePlayerGameOverride(0x15, -1);
 }
 
