@@ -575,19 +575,19 @@ void resetTypeTableSelection(void);
 #define sTimerExpired  lbl_8055E7E3   /* timer-expiry latch */
 #define sTimeBase      lbl_8055E7E4   /* event time offset added to the game clock */
 #define sTimerInactive lbl_80562994   /* inactive marker stored in the pending timer */
+/* Reset the debug action timeline: clear the pending/autoplay flags, debug mode and the
+   timer-expiry latch, reset the timeline/player counts and the Eve-leader bit, zero the
+   time base, mark the pending timer inactive, then rescan the event-type table. */
 void resetDebugActionTimeline(void) {
-    /* Reset the debug overlay: clear the timeline, filter flags and pending
-     * timer (sPendingBannerState, -999 = inactive), reset the time base, then rescan
-     * the event-type table via resetTypeTableSelection. */
-    lbl_8055E7E9 = 0;
-    lbl_8055E7E8 = 0;
+    sPendingFlag = 0;
+    sAutoPlay = 0;
     sDebugModeEnabled = 0;
-    lbl_8055E7E3 = 0;
+    sTimerExpired = 0;
     sTimelineCount = 0;
     sPlayerCount = 0;
     sEveLeaderPlayerBit = 0;
-    lbl_8055E7E4 = lbl_80562970;
-    *(f32 *)&sPendingBannerState[2] = lbl_80562994;
+    sTimeBase = FLOAT_ZERO;
+    *(f32 *)&sPendingBannerState[2] = sTimerInactive;
     *(s32 *)&sPendingBannerState[0] = 0;
     resetTypeTableSelection();
 }
