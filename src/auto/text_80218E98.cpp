@@ -1598,12 +1598,12 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021A650(void *self, 
     return self;
 }
 
-extern "C" void updateCachedOverlayQuad(void *arg0) {
+/* Advance the widget's cached overlay quad one frame (scroll/drift) and redraw it, if one exists. */ extern "C" void updateCachedOverlayQuad(void *widget) {
     /* RealName: ReleaseCachedDisplayObject (finalizes and frees the cached object at offset 0x244, if present). */
-    s32 cachedObject = *(s32 *)((u8 *)arg0 + 0x244);
+    s32 cachedObject = *(s32 *)((u8 *)widget + 0x244);
     if (cachedObject != 0) {
         fn_8022FFE8(cachedObject);
-        drawOverlayQuad(*(s32 *)((u8 *)arg0 + 0x244));
+        drawOverlayQuad(*(s32 *)((u8 *)widget + 0x244));
     }
 }
 
