@@ -3358,13 +3358,16 @@ s32 fn_80150AD8(s32 object, s32 deleteFlag) {
     return object;
 }
 
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
 s32 deleteTrivialObjectIfDeleting4(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+    /* CodeWarrior deleting-destructor helper: free the object through the
+     * deallocator when deleteFlag is positive, then return the object pointer. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
+#undef freeCppObject
 
 void fn_80150B58(void *obj, s32 value) {
     // Store a value in the s32 field at offset 0x20 of an object.
