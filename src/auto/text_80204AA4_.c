@@ -41,6 +41,8 @@ void *getSceneTypeEntry(int typeIndex) {
     return sTypeEntries + typeIndex * TYPE_ENTRY_SIZE;
 }
 
+#pragma push
+#pragma scheduling 603
 #pragma dont_inline on
 /* Look up a type/difficulty name in the 3-entry type table lbl_802F9D68
  * (0xC-byte descriptors); return the matching index, or 0 after reporting. */
@@ -65,6 +67,7 @@ int fn_80204B2C(const char *name) {
     return 0;
 }
 #pragma dont_inline reset
+#pragma pop
 
 /* Name-to-index lookup thunk: forward a difficulty name (e.g. "easy") to
  * fn_80204B2C, which matches it against the difficulty table. */
