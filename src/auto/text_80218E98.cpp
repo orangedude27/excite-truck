@@ -10065,7 +10065,7 @@ extern "C" void updateWidgetBindings(void *);
     widget->active = 1;
 }
 
-extern "C" void disableWidget(void *self) {
+/* Turns this widget off: runs its virtual update (vtable slot +0x84) and clears its active flag (+0x18); the mirror of enableWidget. */ extern "C" void disableWidget(void *widgetObj) {
     /* Turns this widget off: runs its virtual update (vtable slot +0x84) and then
      * clears its active flag (+0x18), the mirror image of enableWidget. */
     struct VfWidget {
@@ -10073,7 +10073,7 @@ extern "C" void disableWidget(void *self) {
         u8 pad_0x4[0x14];
         u8 active;          /* 0x18: nonzero while the widget is turned on */
     };
-    VfWidget *widget = (VfWidget *)self;
+    VfWidget *widget = (VfWidget *)widgetObj;
 
     widget->obj.vf31();
     widget->active = 0;
