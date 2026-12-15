@@ -226,7 +226,7 @@ int freeObjectWhenDeleting6(int object, int deleteFlag) {
 /* CodeWarrior deleting-destructor helper: free the object through C++ operator delete
  * (fn_80128668, MemFreeRing mode 3) when deleting, then return it. */
 #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
-int freeObjectWhenDeleting7(int object, int deleteFlag) {
+/* Free the object through C++ operator delete when deleting, then return it. */ int freeObjectWhenDeleting7(int object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         freeCppObject();
     }
