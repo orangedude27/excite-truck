@@ -317,7 +317,6 @@ extern s32 lbl_8055D4D4;
 void openFrameArt(const char *name) {
     frameArtSet = ArtSetGet(name);
 }
-#undef frameArtSet
 
 /* Shuts the UI frame art down: drops this module's reference to the 9-slice
  * frame art set that openFrameArt cached at startup (ArtSetGet opens it by
@@ -325,14 +324,10 @@ void openFrameArt(const char *name) {
  * so the art set is freed once nothing else holds it.  Called by the UI module's
  * shutdown shutdownUiModule. */
 void shutdownFrameArt(void) {
-#define frameArtSet    lbl_8055D4D4
-#define ArtSet_release releaseArtSet
     if (frameArtSet != 0) {
-        ArtSet_release(frameArtSet);
+        releaseArtSet(frameArtSet);
         frameArtSet = 0;
     }
-#undef frameArtSet
-#undef ArtSet_release
 }
 
 extern f64 ceil(f64);
