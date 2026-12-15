@@ -836,7 +836,7 @@ inline void homebutton::gui::PaneManager::operator delete(void *p) {
     ((void (*)(void *))fn_80128668)(p);
 }
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void*, s32);
-extern "C" void fn_800DCE10(void*, s32);
+extern "C" void deleteObjectIfDeleting7(void*, s32);
 extern "C" u32 fn_80060CC0(void*, u32, u32);
 extern "C" void remoteSpkSpeakerCommandCallback(s32, s32);
 extern "C" void fn_800D16C4();

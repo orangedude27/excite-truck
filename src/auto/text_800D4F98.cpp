@@ -838,7 +838,7 @@ inline void homebutton::gui::PaneManager::operator delete(void *p) {
     ((void (*)(void *))fn_80128668)(p);
 }
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void*, s32);
-extern "C" void fn_800DCE10(void*, s32);
+extern "C" void deleteObjectIfDeleting7(void*, s32);
 extern "C" u32 fn_80060CC0(void*, u32, u32);
 extern "C" void remoteSpkSpeakerCommandCallback(s32, s32);
 extern "C" void fn_800D16C4();
@@ -5067,7 +5067,7 @@ extern "C" void* GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *accessor, 
 
 #pragma push
 #pragma opt_common_subs off
-/* Scalar deleting destructor of MultiArcResourceAccessor: republish the class vtable, clear the link list at +4, destroy the link lists at +0x10 and +4, run the base destructor chain (fn_800DCE10) and free the object with the game heap when shouldDelete is positive. */ extern "C" void* destroyMultiArcResourceAccessor(void *self, s32 shouldDelete) {
+/* Scalar deleting destructor of MultiArcResourceAccessor: republish the class vtable, clear the link list at +4, destroy the link lists at +0x10 and +4, run the base destructor chain (deleteObjectIfDeleting7) and free the object with the game heap when shouldDelete is positive. */ extern "C" void* destroyMultiArcResourceAccessor(void *self, s32 shouldDelete) {
     /* Scalar deleting destructor: reset vtable, clear/destroy embedded link lists, then optionally free. */
     if (self != NULL) {
         *(void **)self = sMultiArcResourceAccessorVTable;
@@ -5078,7 +5078,7 @@ extern "C" void* GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *accessor, 
         if ((u32 *)self + 1 != NULL) {
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv((u32 *)self + 1, 0);
         }
-        fn_800DCE10(self, 0);
+        deleteObjectIfDeleting7(self, 0);
         if (shouldDelete > 0) {
             ((void (*)(void *))fn_80128668)(self);
         }

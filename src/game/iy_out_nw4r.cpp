@@ -24,7 +24,7 @@ extern "C" void Connect__Q210homebutton9RemoteSpkFl(void* self, s32 soundId) {
 
 /* ---- nw4hbm::lyt::ArcResourceAccessor ctor/dtor ---- */
 extern "C" void fn_800DCE50(void* this_);
-extern "C" void fn_800DCE10(void* this_, s32 f);
+extern "C" void deleteObjectIfDeleting7(void* this_, s32 f);
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void* this_, u32 a);
 
 #pragma push
@@ -51,7 +51,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void* this_,
         if ((u8*)this_ + 0x24 != NULL) {
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&((u8*)this_)[0x24], 0);
         }
-        fn_800DCE10(this_, 0);
+        deleteObjectIfDeleting7(this_, 0);
 
         if (flag > 0) {
             fn_80128668(this_);
