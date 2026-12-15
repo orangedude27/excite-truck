@@ -1391,7 +1391,7 @@ extern "C" s32 fn_800ECE68(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" s32 fn_800ECEA8(void *object, s32 deleteFlag) {
+extern "C" s32 deleteObjectIfDeleting9(void *object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != NULL && deleteFlag > 0) {
         fn_80128668_noarg();
