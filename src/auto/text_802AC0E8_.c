@@ -34,7 +34,7 @@ typedef struct AnimSymbolEntry {
     }
     return 0;
 }
-/* RealName: ParseHexColorCode (parses a "#%x" hex string into an integer, or -1 on failure). */
+/* Parses a "#%x" hex color string into an integer, or -1 on failure. */
 int parseHexColorCode(const char *hexString) {
     int value;
     value = 0;
