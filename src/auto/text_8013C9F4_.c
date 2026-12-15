@@ -3,12 +3,12 @@
 
 typedef long s32;
 extern void** operatorNew(s32, void*);
-extern char lbl_8032C4F0[];
+extern char sCSubtaskTmgrName[];
 extern char lbl_8032C500[];
 extern s32 fn_80128668(void);
 
 /* Allocation tag and vtable of the "csubtasktmgr" (challenge sub-task manager). */
-#define csubtasktmgr_tag lbl_8032C4F0
+#define csubtasktmgr_tag sCSubtaskTmgrName
 #define csubtasktmgr_vtable lbl_8032C500
 
 #pragma scheduling invalid_target
