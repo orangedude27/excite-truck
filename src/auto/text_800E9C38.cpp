@@ -47,7 +47,7 @@ public:
 }
 }
 
-extern "C" void fn_800EB3AC(void *);
+extern "C" void resetChannelEnv(void *);
 extern "C" void fn_800EC890(void *);
 extern float lbl_80560FC0;
 extern "C" unsigned char lbl_8055DE28;
@@ -88,7 +88,7 @@ extern "C" void *__ct__Q46nw4hbm3snd6detail7ChannelFv(void *arg0) {
     int zero = 0;
     ((int*)channel)[0] = zero;
     ((int*)channel)[1] = zero;
-    fn_800EB3AC((char *)channel + 0x8);
+    resetChannelEnv((char *)channel + 0x8);
     fn_800EC890((char *)channel + 0x20);
     float initialVolume = sDefaultChannelVolume;
     ((int*)channel)[12] = zero;

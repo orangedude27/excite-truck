@@ -412,7 +412,7 @@ extern f32 lbl_80560FF4;
 extern u8 lbl_802F4B90[];
 extern "C" void DVDClose(void*);
 extern "C" f32 CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(f32);
-extern "C" void fn_800EB3AC(void* arg0) {
+extern "C" void resetChannelEnv(void* arg0) {
     /* Reset a sequence Channel's EnvGenerator (+8) to its default note envelope:
      * state=attack, initial volume, no decay/release (mute step), slowest attack
      * (factor table[127] = 0) and full sustain. */

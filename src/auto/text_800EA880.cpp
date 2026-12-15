@@ -47,7 +47,7 @@ public:
 }
 }
 
-extern "C" void fn_800EB3AC(void *);
+extern "C" void resetChannelEnv(void *);
 extern "C" void fn_800EC890(void *);
 extern float lbl_80560FC0;
 extern "C" unsigned char lbl_8055DE28;
