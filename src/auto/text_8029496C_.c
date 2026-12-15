@@ -167,6 +167,7 @@ void fn_80294ED4(void);
 void fn_80294CC8(void) { fn_80294ED4(); }
 
 #pragma push
+#pragma scheduling 603
 #pragma processor 750
 void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg2, unsigned int arg3, int arg4, float farg0, float farg1)
 {
