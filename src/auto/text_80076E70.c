@@ -5148,7 +5148,7 @@ s32 IUSB_ReadBlkMsgAsync_dup(s32 fd, u32 endpoint, u32 length, void* buffer,
                            callback, callbackArg, TRUE);
 }
 
-s32 IUSB_WriteBlkMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer,
+s32 IUSB_WriteBlkMsgAsync_dup(s32 fd, u32 endpoint, u32 length, void* buffer,
                          void (*callback)(void), void* callbackArg) {
     /* Asynchronously write a USB bulk message: flush the buffer to memory, then submit the transfer. */
     DCFlushRange(buffer, length);
