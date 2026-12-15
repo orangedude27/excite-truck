@@ -2071,7 +2071,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F8114(void *self, 
     return self;
 }
 
-extern "C" s32 fn_800F816C(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteObjectIfDeleting21(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
