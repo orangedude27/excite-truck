@@ -58,7 +58,7 @@ extern void releaseArtSet(void *);
 extern void freeNewArrayBlock(void *);
 extern void *lbl_8055C458;
 extern void fn_80236914(void);
-extern void fn_80264098(void *, int);
+extern void assignCreditsItemType(void *, int);
 extern void *fn_80264A54(void);
 extern void *fn_80264580(void);
 #pragma push
@@ -181,7 +181,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
 #pragma dont_inline on
 
 /* Sets the item type field (+0x04) of a credits page item. */
-void fn_80264098(void *item, int type) {
+void assignCreditsItemType(void *item, int type) {
     struct ItemHeader { char vtable[4]; int type; };
     ((struct ItemHeader *)item)->type = type;
 }
@@ -241,7 +241,7 @@ extern unsigned char creditsItemList[];
     type = props->getString(lbl_8055C45C);
     if (stricmp(type,lbl_8055C464)==0) {
         *(char **)item=props->getString(lbl_8055C46C);
-        fn_80264098(item,3);
+        assignCreditsItemType(item,3);
         *(char **)((char *)item+8)=props->getString(lbl_8055C474);
         *(int *)((char *)item+12)=0;
     } else if (stricmp(type,strings+0xf0)==0) {
@@ -253,7 +253,7 @@ extern unsigned char creditsItemList[];
         fillFiretextCreditsItem(textItem,fontId,line,timer);
         ADD_CREDITS_ITEM(textItem);
         *(char **)item=props->getString(lbl_8055C46C);
-        fn_80264098(item,5);
+        assignCreditsItemType(item,5);
         *(void **)((char *)item+8)=textItem;
     } else if (stricmp(type,strings+0x108)==0) {
         delayItem=operatorNew(0x20,strings+0x114);
@@ -262,7 +262,7 @@ extern unsigned char creditsItemList[];
         fn_8026557C(delayItem,timer);
         ADD_CREDITS_ITEM(delayItem);
         *(int *)item=0;
-        fn_80264098(item,5);
+        assignCreditsItemType(item,5);
         *(void **)((char *)item+8)=delayItem;
     } else if (stricmp(type,strings+0x120)==0) {
         keyItem=operatorNew(0x24,strings+0x12c);
@@ -271,7 +271,7 @@ extern unsigned char creditsItemList[];
         fn_80265610(keyItem,timer);
         ADD_CREDITS_ITEM(keyItem);
         *(int *)item=0;
-        fn_80264098(item,5);
+        assignCreditsItemType(item,5);
         *(void **)((char *)item+8)=keyItem;
     } else {
         Abend_Panic(strings+0x138,type);
@@ -283,7 +283,7 @@ extern unsigned char creditsItemList[];
 /* Initialize an object: set its vtable-like base pointer, store an initial field value, then install a callback and mode. */
 /* Initializes a type-8 credits page item (callback entry): default name, the uiAnime script get/set callback at +8, flags 2 (update phase). */ void initCreditsCallbackItem(void *object) {
     *(void **)object = &lbl_8055C458;
-    fn_80264098(object, 8);
+    assignCreditsItemType(object, 8);
     *(void (**)(void))((char *)object + 8) = fn_80236914;
     *(int *)((char *)object + 0xc) = 2;
 }
@@ -301,7 +301,7 @@ enum {
 
 /* Initializes a credits page item that references the active particle effect. */
 void initCreditsEffectItem(void *arg0) {
-#define setCreditsItemType fn_80264098
+#define setCreditsItemType assignCreditsItemType
 #define getCreditsEffect fn_80264A54
     CreditsItem *item = (CreditsItem *)arg0;
     item->vtable = 0;
@@ -313,7 +313,7 @@ void initCreditsEffectItem(void *arg0) {
 
 /* Initializes a credits page item that references the active timer/fade object. */
 /* Initialize a credits page item as a reference item pointing at the current credits object. */ void initCreditsRefItem(void *arg0) {
-#define setCreditsItemType fn_80264098
+#define setCreditsItemType assignCreditsItemType
 #define getCreditsTimer fn_80264580
     CreditsItem *item = (CreditsItem *)arg0;
     item->vtable = 0;
@@ -340,7 +340,7 @@ void initCreditsEffectItem(void *arg0) {
     }
     ADD_CREDITS_ITEM(quitHotkey);
     item->vtable = 0;
-    fn_80264098(item, CREDITS_ITEM_REF);
+    assignCreditsItemType(item, CREDITS_ITEM_REF);
     item->object = quitHotkey;
 }
 
