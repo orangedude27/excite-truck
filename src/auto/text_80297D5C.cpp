@@ -2583,12 +2583,12 @@ done:
 #pragma scheduling on
 
 #pragma scheduling off
-extern "C" int constructTorchFireMan(int object) {
+/* Construct a TorchFireMan: create its torch fire effect, register the event-9 handler, return it. */ extern "C" int constructTorchFireMan(int torchFireMan) {
     /* Construct a TorchFireMan: build the "torch fire" effect it owns, register
        torchFireManEventHandler as the event-9 callback, and return the object. */
-    createTorchFireEffect((void*)object);
+    createTorchFireEffect((void*)torchFireMan);
     Event_RegisterHandler((void*)torchFireManEventHandler, 9);
-    return object;
+    return torchFireMan;
 }
 #pragma scheduling reset
 /* Destructor for the TorchFireMan object: unregister its event handler, destroy its owned effect, and free the object when deleteSelf is set. */ extern "C" void* destroyTorchFireMan(void* torchFireMan, int deleteSelf) {
