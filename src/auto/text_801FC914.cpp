@@ -1848,7 +1848,7 @@ void fn_801FF6A4(void* poolTable) {
     *(int*)((char*)poolTable + 0x4C0) = 0;
 }
 
-extern "C" void* fn_801FF6B4(void* pool, int shouldFree) {
+extern "C" void* clearDronePoolTable(void* pool, int shouldFree) {
     /* Clear the global pool pointer; optionally free the pool object. */
     if (pool != 0) {
         s_dronePoolTable = 0;
@@ -1981,7 +1981,7 @@ SHMainMenu::~SHMainMenu() {
  * destructor, then frees storage when requested. */
 extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) {
     if (thisPtr != 0) {
-        fn_801FF6B4((char*)thisPtr + 0x1008, -1);
+        clearDronePoolTable((char*)thisPtr + 0x1008, -1);
         __array_delete((char*)thisPtr + 4, (void*)fn_801FCA14, 0x40, 0x40);
         if (shouldDelete > 0) fn_80128668(thisPtr);
     }
