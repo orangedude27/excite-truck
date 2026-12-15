@@ -1947,13 +1947,13 @@ void initSoundEffectASE(UnkStruct_801D701C *soundEffect) {
     soundEffect->state = 0;
 }
 #pragma scheduling reset
-int unloadActionSequence(int arg0, int arg1) {
+/* ActionSequence teardown: clear the active flag at +0x4 and delete the object when deleteFlag is set; returns the sequence. */ int unloadActionSequence(int sequence, int deleteFlag) {
     /* Clear the object's field at +0x4; optionally free the object. */
-    if (arg0 != 0) {
-        ((int *)arg0)[1] = 0;
-        if (arg1 > 0) fn_80128668();
+    if (sequence != 0) {
+        ((int *)sequence)[1] = 0;
+        if (deleteFlag > 0) fn_80128668();
     }
-    return arg0;
+    return sequence;
 }
 
 #pragma push
