@@ -391,7 +391,7 @@ int fn_801F2314(int object, int deleteFlag) {
 
 #pragma push
 #pragma small_data off
-int freeObjectOnDeleteFlag2(int object, int deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object with the ring free helper when the delete flag is set, then return the object. */ int freeObjectOnDeleteFlag2(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
