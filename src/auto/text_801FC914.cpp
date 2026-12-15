@@ -189,12 +189,12 @@ extern "C" void fn_801FC914(void) {
     }
 }
 
-extern "C" void createLinearDroneTmh(void) {
+/* Allocate an 8-byte LinearDroneTMH, install its vtable and zero its field at +4. */ extern "C" void createLinearDroneTmh(void) {
     /* Allocate and construct an 8-byte LinearDroneTMH object with its vtable and a zeroed field at +4. */
-    void *p;
-    if ((p = operatorNew(8, (const char *)&lbl_8033B5E8)) != 0) {
-        *(void **)p = (void *)&sLinearDroneTmhVtable;
-        *(int *)((char *)p + 4) = 0;
+    void *drone;
+    if ((drone = operatorNew(8, (const char *)&lbl_8033B5E8)) != 0) {
+        *(void **)drone = (void *)&sLinearDroneTmhVtable;
+        *(int *)((char *)drone + 4) = 0;
     }
 }
 
