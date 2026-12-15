@@ -338,7 +338,7 @@ s32 areAwardStatsReady(void) {
 extern void releaseStatManagerStats(void);
 /* Run the award stat manager's teardown, unless the boot option bit or an active
  * challenge sub-task means the stats should be left in place. */
-void fn_801CB8C0(void) {
+void releaseStatsIfIdle(void) {
 #define BootOptionBit_400 isBootOption400Set
 #define ChallengeSubTask_Active isChallengeTaskActive
 #define StatManager_ReleaseStats releaseStatManagerStats
