@@ -17,7 +17,7 @@ static unsigned int sDtorLink_80442398[3] = {0};
 static unsigned int sGlobalObj_804423A4[3 + 0x40] = {0};
 extern int gStaticDtorNode;
 extern int lbl_8055E950;
-extern float lbl_80562B24;
+extern float f32Minus999;
 extern float f32Zero;
 #pragma push
 #pragma scheduling 603
@@ -30,7 +30,7 @@ void initObjectListGlobals(void)
     lbl_804422D8[3] = 0;
     lbl_804422D8[4] = 0;
     lbl_8055E950 = 0x7F000000;
-    sValues_80442310[0] = lbl_80562B24;
+    sValues_80442310[0] = f32Minus999;
     sValues_80442310[1] = f32Zero;
     sGlobalObj_804423A4[0] = (unsigned int)&sGlobalObj_804423A4[3];
     sGlobalObj_804423A4[2] = 0x40;
