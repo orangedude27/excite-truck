@@ -690,7 +690,7 @@ int createEngineFireSmoke(int smokeOwner) {
 }
 #pragma pop
 void createLightExhaustSmoke(void *);
-int initExhaustSmokeMgr(int manager) {
+/* Construct the exhaust smoke manager: create the light and dark exhaust smoke effects and initialize the percussion/emitter table; returns the manager. */ int initExhaustSmokeMgr(int manager) {
     /* Construct the "exhaust smoke man" manager (name at lbl_80348A90+0x30).
      * createLightExhaustSmoke and createDarkExhaustSmoke create its "light exhaust" and "dark exhaust"
      * effects, storing their handles at +0xA0/+0xA4; fn_80289554 (-> initPercussionTable)
