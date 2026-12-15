@@ -197,13 +197,13 @@ extern "C" int singleBitIndex(void *out, int value) {
     extern "C" void fillTorchFireEffectArgs(void*);
     extern "C" void* createParticleEffect(void*, void*, void*);
     extern "C" char sTorchFireEffectName[];
-    extern void* lbl_8055CA80;
+    extern void* gEffectTextureRef;
 /* Create the "torch fire" effect instance and store its handle. */
 extern "C" void createTorchFireEffectInstance(void) {
     char effectInitData[0x98];
     clearEffectArgs(effectInitData);
     fillTorchFireEffectArgs(effectInitData);
-    gTorchFireEffect = createParticleEffect(effectInitData, sTorchFireEffectName, lbl_8055CA80);
+    gTorchFireEffect = createParticleEffect(effectInitData, sTorchFireEffectName, gEffectTextureRef);
 }
 
 extern "C" void emptyInitStub(void) {
@@ -848,7 +848,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     effectDesc.frameCount = 0x40;
     effectDesc.randomFrame = 1;
     effectDesc.flagA1 = 1;
-    *(void **)((char *)effectGroup + 4) = createParticleEffect(&effectDesc.type, lbl_803494C4, lbl_8055CA80);
+    *(void **)((char *)effectGroup + 4) = createParticleEffect(&effectDesc.type, lbl_803494C4, gEffectTextureRef);
 }
 
 /* Effect-draw destructor: clear the four effect slots at 0x34/0x74/0xB4/0xF4, release the texture ref at 0x100 (set to -1), and free the object via the ring heap when freeFlag is set. */ extern "C" void* destroyEffectDrawObject(void* obj, int freeFlag) {
@@ -1277,7 +1277,7 @@ void initRingFire(void *arg0, void *out, unsigned int unused, float scale) {
     init[0xdc/4] = lbl_805645B4; init[0xd4/4] = lbl_805645B4; init[0xcc/4] = lbl_805645B4;
     init[0xe8/4] = onePointZero; *(int *)&init[0xec/4] = 0x40; ((unsigned char*)init)[0xf0]=1;
     *(int *)&init[0xac/4] = 2; ((unsigned char*)init)[0xf1]=1;
-    void *res = createParticleEffect(&init[0x68/4], lbl_803494F0, lbl_8055CA80);
+    void *res = createParticleEffect(&init[0x68/4], lbl_803494F0, gEffectTextureRef);
     *(void**)out = res;
     count = (int)(lbl_805645F0 * scale) < 12 ? (int)(lbl_805645F0 * scale) : 12;
     count = count > 1 ? count : 1;
@@ -2759,7 +2759,7 @@ extern "C" void createTorchFireEffect(void *effectOut) {
     argsBuffer[0x18 + 0x88] = one;
     *(int*)(argsBuffer + 0x18 + 0x44) = count;
     argsBuffer[0x18 + 0x89] = one;
-    *(void**)effectOut = ((void* (*)(void*, void*, void*))createParticleEffect)(argsBuffer + 0x18, sTorchFireEffectName, lbl_8055CA80);
+    *(void**)effectOut = ((void* (*)(void*, void*, void*))createParticleEffect)(argsBuffer + 0x18, sTorchFireEffectName, gEffectTextureRef);
 }
 #pragma scheduling on
 int fn_8029BFF8(void* payload) {
