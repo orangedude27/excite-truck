@@ -462,7 +462,7 @@ extern char lbl_8031347C[];
 extern u32 lbl_8055DC30;
 extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
-extern void fn_8006EBAC(void);
+extern void GKIDisable(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
 extern void fn_800716B0(void *, s32, void *);
@@ -3303,7 +3303,7 @@ void *GKI_getbuf(UINT16 size) {
         return NULL;
     }
 
-    fn_8006EBAC();
+    GKIDisable();
 
     for (; poolIndex < comCb->curr_total_no_of_pools; poolIndex++) {
         if (((UINT16)1 << comCb->pool_list[poolIndex]) & *(volatile UINT16 *)((UINT8 *)comCb + 0x28A7C))
@@ -3332,7 +3332,7 @@ void *GKI_getbuf(UINT16 size) {
 /* Allocate a buffer from a GKI pool free queue, or fall back to GKI_getbuf(pool size). */
 void *GKI_getpoolbuf(UINT8 pool_id) {
     extern u32 lbl_803946C0[];
-    extern void fn_8006EBAC(void);
+    extern void GKIDisable(void);
     extern void fn_8006EB88(void);
     extern u8 fn_8006EB80(void);
     FREE_QUEUE_T *queue;
@@ -3342,7 +3342,7 @@ void *GKI_getpoolbuf(UINT8 pool_id) {
     if (pool_id >= GKI_NUM_TOTAL_BUF_POOLS)
         return NULL;
 
-    fn_8006EBAC();
+    GKIDisable();
 
     queue = &com->freeq[pool_id];
     if (queue->cur_cnt < queue->total) {
@@ -3447,7 +3447,7 @@ valid_buffer:
         return;
     }
 
-    fn_8006EBAC();                            /* GKI_disable() */
+    GKIDisable();                            /* GKI_disable() */
     Q = &gki_cb.com.freeq[p_hdr->q_id];
     if (Q->p_last != NULL)
         Q->p_last->p_next = p_hdr;
@@ -3523,7 +3523,7 @@ void GKI_send_msg(UINT8 task_id, UINT8 mbox, void *msg) {
         return;
     }
 
-    fn_8006EBAC();                            /* GKI_disable() */
+    GKIDisable();                            /* GKI_disable() */
     if (p_cb->OSTaskQFirst[task_id][mbox])
         p_cb->OSTaskQLast[task_id][mbox]->p_next = p_hdr;
     else
@@ -3601,7 +3601,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
         return;
     }
 
-    fn_8006EBAC();
+    GKIDisable();
     if (p_q->p_first != NULL) {
         p_last_hdr = (BUFFER_HDR_T *)((u8 *)p_q->p_last - 8);
         p_last_hdr->p_next = p_hdr;
@@ -3654,7 +3654,7 @@ void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
         return;
     }
 
-    fn_8006EBAC();
+    GKIDisable();
     if (p_q->p_first != NULL) {
         p_hdr->p_next = (BUFFER_HDR_T *)((u8 *)p_q->p_first - 8);
         p_q->p_first = p_buf;
@@ -3707,7 +3707,7 @@ void *GKI_remove_from_queue(BUFFER_Q *p_q, void *p_buf)
     BUFFER_HDR_T *p_buf_hdr;
     BUFFER_HDR_T *p_scan_hdr;
 
-    fn_8006EBAC();
+    GKIDisable();
     if (p_buf == p_q->p_first) {
         fn_8006EB88();
         return GKI_dequeue(p_q);
@@ -3739,7 +3739,7 @@ s32 fn_8006DF60(s32 *queue) {
     return *queue;
 }
 
-extern void fn_8006EBAC(void);
+extern void GKIDisable(void);
 extern void fn_8006EB88(void);
 extern u8 fn_8006EB80(void);
 extern u32 lbl_803946C0[];
@@ -3890,7 +3890,7 @@ void GKI_delete_pool(UINT8 pool_id) {
     if (pool_id >= 9 || p_cb->pool_start[pool_id] == NULL)
         return;
 
-    fn_8006EBAC();
+    GKIDisable();
     free_queue = &p_cb->freeq[pool_id];
     if (free_queue->cur_cnt != 0)
         goto bad_pool;
@@ -3973,7 +3973,7 @@ s32 fn_8006E4F8(void) {
 #pragma scheduling on
 void GKI_start_timer(UINT8 tnum, INT32 ticks, BOOLEAN is_continuous) {
     // Start (or reset) general-purpose timer tnum for the current GKI task. fn_8006EB80 is
-    // GKI_get_taskid and fn_8006EBAC/fn_8006EB88 are GKI_disable/GKI_enable (scheduler lock).
+    // GKI_get_taskid and GKIDisable/fn_8006EB88 are GKI_disable/GKI_enable (scheduler lock).
     // The reload value is ticks for a continuous timer, 0 for one-shot; the expiry is the new
     // tick count adjusted for time elapsed since the previous task-timer update.
     INT32 reload;
@@ -3986,7 +3986,7 @@ void GKI_start_timer(UINT8 tnum, INT32 ticks, BOOLEAN is_continuous) {
     if (ticks <= 0)
         ticks = 1;
     reload = ticks & ((-(INT32)is_continuous | (INT32)is_continuous) >> 31);
-    fn_8006EBAC();
+    GKIDisable();
 
     total = (int)gki_cb.com.OSNumOrigTicks - (int)gki_cb.com.OSTicksTilExp;
     if ((INT32)(0x7FFFFFFF - total) > ticks)
@@ -4260,7 +4260,7 @@ void fn_8006EB88(void) {
 }
 
 /* Disable interrupts and push the saved state onto the GKI OS interrupt nesting stack. */
-void fn_8006EBAC(void) {
+void GKIDisable(void) {
     gki_cb.os.int_state[gki_cb.os.int_index] = OSDisableInterrupts();
     gki_cb.os.int_index++;
 }
@@ -4570,7 +4570,7 @@ void uusb_CloseDeviceCB(s8 status) {
     ((u8 *)&gUusbControl)[0x13] = zero;
     gUusbDeviceOpen = zero;
     fn_8009B0E0();
-    fn_8006EBAC();
+    GKIDisable();
     ((u8 *)&gUusbControl)[0x28] = zero;
     ((u8 *)&gUusbControl)[0x29] = 5;
     gUusbInitialized = zero;
@@ -4772,7 +4772,7 @@ char *__repair_addr;
 
     if (arg1 != 0) {
         GKI_freebuf(arg1);
-        fn_8006EBAC();
+        GKIDisable();
         ((u8 *)&lbl_803BD1E0)[0x48] = ((u8 *)&lbl_803BD1E0)[0x48] - 1;
         fn_8006EB88();
     }
@@ -4794,7 +4794,7 @@ __repair_addr = (char *)(control + 0x44);
                 GKI_enqueue_head((BUFFER_Q *)((u8 *)&lbl_803BD1E0 + 0x3C), arg1);
                 return;
             }
-            fn_8006EBAC();
+            GKIDisable();
             control[0x48] = control[0x48] + 1;
             fn_8006EB88();
         }
@@ -4818,7 +4818,7 @@ void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
         void *temp;
         temp = (void *)arg1;
         GKI_freebuf(temp);
-        fn_8006EBAC();
+        GKIDisable();
         ((u8 *)&lbl_803BD1E0)[0x38] = ((u8 *)&lbl_803BD1E0)[0x38] - 1;
         fn_8006EB88();
     }
@@ -4837,7 +4837,7 @@ void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
                 GKI_enqueue_head((BUFFER_Q *)((u8 *)&lbl_803BD1E0 + 0x2C), (void *)arg1);
                 return;
             }
-            fn_8006EBAC();
+            GKIDisable();
             control[0x38] = control[0x38] + 1;
             fn_8006EB88();
         }
@@ -4887,7 +4887,7 @@ void UUSB_Register(tUUSB *uusb) {
     u8 pool1;
 
     memset(&lbl_803BD1E0, 0, 0x4C);
-    fn_8006EBAC();
+    GKIDisable();
     c[0x29] = 5;
     fn_8006EB88();
     if (lbl_8055DC51 == 0) {
@@ -4938,7 +4938,7 @@ void UUSB_Register(tUUSB *uusb) {
         return;
     }
     if (c[0x28] != 0) OSReport(report + 0x7A4);
-    fn_8006EBAC();
+    GKIDisable();
     ((u8 *)&lbl_803BD1E0)[0x29] = 4;
     fn_8006EB88();
     lbl_80558FF0 = 1;
@@ -4968,7 +4968,7 @@ bad_ids:
     goto done;
 
 open_device:
-    fn_8006EBAC();
+    GKIDisable();
     *(void **)(controlBytes + 0x20) = callback;
     controlBytes[0x29] = 2;
     fn_8006EB88();
@@ -5038,7 +5038,7 @@ control:
             if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
             GKI_freebuf(buf);
         } else {
-            fn_8006EBAC();
+            GKIDisable();
             ((u8 *)cb)[0x48]++;
             fn_8006EB88();
         }
@@ -5071,7 +5071,7 @@ bulk:
             if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
             GKI_freebuf(buf);
         } else {
-            fn_8006EBAC();
+            GKIDisable();
             ((u8 *)&lbl_803BD1E0)[0x38]++;
             fn_8006EB88();
         }
@@ -5087,7 +5087,7 @@ void UUSB_Close(void *unused) {
     /* Close the USB HCI transport: clear the control-block state inside a
      * critical section, drain and free every queued ACL/SCO buffer, then hand
      * the device to the async close routine with its completion callback. */
-    fn_8006EBAC();
+    GKIDisable();
     uusbControl.state = 0;
     gkiEnable();
     if (uusbControl.acl_q.count != 0) {
@@ -5137,7 +5137,7 @@ extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 i
 /* Shut down the USB Bluetooth transport state: reset queues/state, mark inactive, and run the final cleanup callback. */
 void fn_80070758(void) {
     fn_8009B0E0();
-    fn_8006EBAC();
+    GKIDisable();
     lbl_803BD1E0.state = 5;
     lbl_803BD1E0.at_0x28 = 0;
     lbl_8055DC51 = 0;
@@ -5451,7 +5451,7 @@ void btu_task_msg_handler(void) {
 
     OSGetTime();
     btu_task_ticks++;
-    fn_8006EBAC();                         /* GKI_disable() */
+    GKIDisable();                         /* GKI_disable() */
     if (btu_task_is_idle) {
         btu_task_is_idle = 0;              /* the fiber is running now */
         btu_task_dropped_ticks = 1;

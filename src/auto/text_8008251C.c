@@ -462,7 +462,7 @@ extern char lbl_8031347C[];
 extern u32 lbl_8055DC30;
 extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
-extern void fn_8006EBAC(void);
+extern void GKIDisable(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
 extern void fn_800716B0(void *, s32, void *);
@@ -1482,7 +1482,7 @@ extern void GKI_enqueue(BUFFER_Q *p_q, void *p_buf);
 extern void *GKI_dequeue(BUFFER_Q *p_q);
 
 
-extern void fn_8006EBAC(void);
+extern void GKIDisable(void);
 extern void fn_8006EB88(void);
 extern u8 fn_8006EB80(void);
 extern u32 lbl_803946C0[];
@@ -1583,7 +1583,7 @@ extern u8 fn_8006EB80(void);
 extern void fn_8006EB88(void);
 
 
-extern void fn_8006EBAC(void);
+extern void GKIDisable(void);
 
 
 extern void fn_8006EBF0(void);
