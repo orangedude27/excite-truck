@@ -654,7 +654,7 @@ extern "C" void drawPlayerScene(void) {
     extern void fn_80203EC0(void);
     extern void beginModelBatch(void);
     extern void submitModelBatch(void);
-    extern void fn_802C7AD4(void);
+    extern void mrModelFlushDisplayEntries(void);
     extern void drawBatchedGobs(void);
     extern void updateWaterEffect(void);
     extern void fn_802C2488(void);
@@ -707,7 +707,7 @@ extern "C" void drawPlayerScene(void) {
     beginModelBatch();
     ((void (*)(void))DrawSceneObjects)();
     submitModelBatch();
-    fn_802C7AD4();
+    mrModelFlushDisplayEntries();
     drawBatchedGobs();
     {
         long index;

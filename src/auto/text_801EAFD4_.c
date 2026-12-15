@@ -785,7 +785,7 @@ extern void applyViewBasisToRenderState(void *);
 extern void beginModelBatch(void);
 extern void submitModelBatch(void);
 extern void mrModelSubmitDisplayGroup(s32);
-extern void fn_802C7AD4(void);
+extern void mrModelFlushDisplayEntries(void);
 extern void scaleClipPlanes(f32);
 extern void DrawList_reapplyProjection(void);
 extern void fn_802CD37C(s32, s32, s32, s32, f32, f32);
@@ -832,7 +832,7 @@ extern f32 gClipPlaneScale;
             drawClothEntries();
             fn_802CDB5C(4);
         }
-        fn_802C7AD4();
+        mrModelFlushDisplayEntries();
         MlistClearCurrentContext();
     } else {
         drawFallbackScene();

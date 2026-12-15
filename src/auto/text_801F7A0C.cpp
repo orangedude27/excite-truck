@@ -121,7 +121,7 @@ void *getSceneState(void);
 s32 setCachedCullMode(s32);
 void beginModelBatch(void);
 void submitModelBatch(void);
-void fn_802C7AD4(void);
+void mrModelFlushDisplayEntries(void);
 }
 
 
@@ -2316,7 +2316,7 @@ extern "C" u8 lbl_8055EC40;
 #define ModelSetCullMode    setCachedCullMode  /* GXSetCullMode for the next draws; returns the mode it replaced */
 #define ModelBeginBatch     beginModelBatch  /* start a batched submit run */
 #define ModelFlushBatch     submitModelBatch  /* submit the 9 sort groups and end the run */
-#define ModelFinishBatch    fn_802C7AD4  /* ModelFlushGroup(9): the last group, then reset */
+#define ModelFinishBatch    mrModelFlushDisplayEntries  /* ModelFlushGroup(9): the last group, then reset */
 #define ModelDraw           MRModel_SubmitInstanceAt  /* draw a model instance at a world matrix */
 #define GOB_DRAW_LIST       gBatchedGobList /* head of the batched GOB list */
 #define GOB_GROUP_MASK      (-0xF)       /* draw groups to keep: all but the first four */
@@ -2511,7 +2511,7 @@ void *getSceneState(void);
 s32 setCachedCullMode(s32);
 void beginModelBatch(void);
 void submitModelBatch(void);
-void fn_802C7AD4(void);
+void mrModelFlushDisplayEntries(void);
 extern "C" void fn_801FA978(void) {
 #define serializeStaticObjects fn_801B5D30
 #define finishStaticObjectSetup fn_801792F4
