@@ -2294,7 +2294,7 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 freeUiObjectWhenDeleting(s32 object, s32 deleteFlag) {
+/* Deleting-destructor helper: free the object with MemFree when deleteFlag > 0, then return it. */ extern "C" s32 freeUiObjectWhenDeleting(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
