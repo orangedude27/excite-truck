@@ -109,7 +109,7 @@ extern "C" unsigned int GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4h
 extern const char lbl_80559820;
 extern const char lbl_80559828;
 #pragma pop
-extern float lbl_80560F38;
+extern float panMax;
 extern float lbl_80560F3C;
 extern float lbl_80560F40;
 extern float lbl_80560F58;
@@ -466,7 +466,7 @@ extern const char lbl_803220C4[];
 extern const char lbl_803220A0[];
 #pragma pop
 typedef float f32;
-extern float lbl_80560F38;
+extern float panMax;
 extern float lbl_80560F3C;
 #pragma push
 #pragma small_data off
@@ -1676,14 +1676,14 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail7AxVoiceFv(void *this_, int deleteFla
     return this_;
 }
 #pragma use_lmw_stmw reset
-/* Initializes AxVoice parameters: clears per-voice slots, stores channel/callback settings, and sets default mix/volume/pan state (lbl_80560F38=1.0f, lbl_80560F3C=0.0f). */
+/* Initializes AxVoice parameters: clears per-voice slots, stores channel/callback settings, and sets default mix/volume/pan state (panMax=1.0f, lbl_80560F3C=0.0f). */
 extern "C" void InitParam__Q46nw4hbm3snd6detail7AxVoiceFiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(void *axVoice, int voiceCount, int channelCount, void (*callback)(void *, int, void *), void *callbackArg) {
     struct VoiceSlot { char pad[0x2C]; int value; char tail[4]; };
     VoiceSlot *voices = (VoiceSlot *)axVoice;
     for (int i = 0; i < voiceCount; i++) voices[i].value = 0;
     float zero;
     float one;
-    one = lbl_80560F38;
+    one = panMax;
     zero = lbl_80560F3C;
     *(int *)((char *)axVoice + 0x104) = voiceCount;
     *(int *)((char *)axVoice + 0x108) = channelCount;
@@ -2244,7 +2244,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
     }
     f32 zero0;
     f32 zero1;
-    zero1 = lbl_80560F38;             /* 1.0f */
+    zero1 = panMax;             /* 1.0f */
     zero0 = lbl_80560F3C;             /* 0.0f */
     unsigned char *outRow = (unsigned char *)voice;
     int outIndex = 0;
@@ -2285,7 +2285,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
         /* how far the wave is played above its 32 kHz reference picks the mix rate class */
         f32 rate = voice->playbackRate * (f32)voice->sampleRate / lbl_80560F40;
         if (rate > lbl_80560F44) mixMode = 2;      /* more than 4/3 of the reference */
-        else if (rate > lbl_80560F38) mixMode = 3; /* up to twice */
+        else if (rate > panMax) mixMode = 3; /* up to twice */
         else mixMode = 4;
         base = (unsigned char *)voice; channel2 = 0;
         while (channel2 < voice->channelCount) {
@@ -2385,8 +2385,8 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *voice, u8 pauseFlag)
 extern "C" void fn_800E5338(void *voice, float volume) {
     /* Clamp volume to [0.0, 1.0], store at +0x188, and set dirty flag 0x10 at +0x123 when changed. */
     float clampedVolume;
-    if (volume > lbl_80560F38) {
-        clampedVolume = lbl_80560F38;
+    if (volume > panMax) {
+        clampedVolume = panMax;
     } else if (volume < lbl_80560F3C) {
         clampedVolume = lbl_80560F3C;
     } else {
@@ -2406,18 +2406,18 @@ extern "C" void SetVeVolume__Q46nw4hbm3snd6detail7AxVoiceFff(void *self, float a
      * mark the VE/volume dirty flag in the status byte at +0x123. */
     float f0 = lbl_80560F3C;
     if (arg1 < f0) {
-        float f2 = arg0 > lbl_80560F38
-            ? lbl_80560F38
+        float f2 = arg0 > panMax
+            ? panMax
             : (arg0 < f0 ? f0 : arg0);
         if (f2 != *(float *)((char *)self + 0x1A0)) {
             *(float *)((char *)self + 0x1A0) = f2;
             *(unsigned char *)((char *)self + 0x123) |= 0x10;
         }
     } else {
-        float f3 = arg0 > lbl_80560F38
-            ? lbl_80560F38
+        float f3 = arg0 > panMax
+            ? panMax
             : (arg0 < f0 ? f0 : (f0 = arg0));
-        float f1 = lbl_80560F38;
+        float f1 = panMax;
         f1 = arg1 > f1
             ? f1
             : (f1 = lbl_80560F3C, (arg1 < f1 ? f1 : arg1));
@@ -2437,13 +2437,13 @@ extern "C" void fn_800E5444(AxVoice *voice, float rate) {
     }
 }
 
-extern float lbl_80560F38;
+extern float panMax;
 extern float lbl_80560F50;
 extern float lbl_80560F54;
 extern float lbl_80560F3C;
 extern "C" void setVoicePan(void *arg0, float arg1) {
     /* Clamp pan to [-1,1] and store at +0x128, marking dirty flag 0x20 at +0x123. */
-    #define kPanMax    lbl_80560F38
+    #define kPanMax    panMax
     #define kPanMin    lbl_80560F50
     #define panField   (*(float *)((char *)arg0 + 0x128))
     #define updateFlags (*(unsigned char *)((char *)arg0 + 0x123))
@@ -2515,8 +2515,8 @@ extern "C" void fn_800E550C(void *voice, float value) {
 
 extern "C" void fn_800E5550(void *arg0, float arg1) {
     float clamped;
-    if (arg1 > lbl_80560F38) {
-        clamped = lbl_80560F38;
+    if (arg1 > panMax) {
+        clamped = panMax;
     } else if (arg1 < lbl_80560F3C) {
         clamped = lbl_80560F3C;
     } else {
@@ -2545,8 +2545,8 @@ extern "C" void fn_800E55B4(void *arg0, float arg1) {
     /* Clamp arg1 to [0.0, 1.0], update the float field at +0x140, and mark voice
      * parameter state dirty (flag 0x20 at +0x123) if it changed. */
     float value;
-    if (arg1 > lbl_80560F38) {
-        value = lbl_80560F38;
+    if (arg1 > panMax) {
+        value = panMax;
     } else if (arg1 < lbl_80560F3C) {
         value = lbl_80560F3C;
     } else {
@@ -2566,8 +2566,8 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(void *voice,
     if (remoteIndex >= 0 && remoteIndex < 4) isValidIndex = 1;
     if (isValidIndex == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x2C2, lbl_803222F0, remoteIndex, 0, 4);
     f32 clampedVolume;
-    if (volume > lbl_80560F38) {
-        clampedVolume = lbl_80560F38;
+    if (volume > panMax) {
+        clampedVolume = panMax;
     } else if (volume < lbl_80560F3C) {
         clampedVolume = lbl_80560F3C;
     } else {
@@ -2583,10 +2583,10 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(void *voice,
 extern const char lbl_803223BC[];
 /* Clamps (delta + 1.0) to [0.0, 1.0] and updates the field at offset 0x144, setting flag 0x20 at 0x123 if changed. */
 extern "C" void setVoiceMainSend(void *arg0, float arg1) {
-    float sum = arg1 + lbl_80560F38;
+    float sum = arg1 + panMax;
     float value;
-    if (sum > lbl_80560F38) {
-        value = lbl_80560F38;
+    if (sum > panMax) {
+        value = panMax;
     } else if (sum < lbl_80560F3C) {
         value = lbl_80560F3C;
     } else {
@@ -2612,8 +2612,8 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(voi
     }
 
     float result;
-    if (volume > lbl_80560F38) {
-        result = lbl_80560F38;
+    if (volume > panMax) {
+        result = panMax;
     } else if (volume < lbl_80560F3C) {
         result = lbl_80560F3C;
     } else {
@@ -2637,10 +2637,10 @@ extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(void *voice, int 
     if (remoteIndex >= 0 && remoteIndex < 4) isValidIndex = 1;
     /* snd_AxVoice.cpp:0x2E5, "remoteIndex is out of bounds(%d)" */
     if (isValidIndex == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x2E5, lbl_803222F0, remoteIndex, 0, 4);
-    send += lbl_80560F38;                          /* lbl_80560F38 = 1.0f */
+    send += panMax;                          /* panMax = 1.0f */
     f32 clampedSend;
-    if (send > lbl_80560F38) {                     /* upper bound 1.0f */
-        clampedSend = lbl_80560F38;
+    if (send > panMax) {                     /* upper bound 1.0f */
+        clampedSend = panMax;
     } else if (send < lbl_80560F3C) {              /* lbl_80560F3C = 0.0f */
         clampedSend = lbl_80560F3C;
     } else {
@@ -2664,8 +2664,8 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(voi
     }
 
     float result;
-    if (volume > lbl_80560F38) {
-        result = lbl_80560F38;
+    if (volume > panMax) {
+        result = panMax;
     } else if (volume < lbl_80560F3C) {
         result = lbl_80560F3C;
     } else {
@@ -3206,7 +3206,7 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
   float scale = (float) (*((int *) (v.self + 0x114)));
   float gain = lbl_80560F58;
   float min = lbl_80560F3C;
-  float max = lbl_80560F38;
+  float max = panMax;
   float volume;
   float ratio;
   short values[7];
@@ -3437,7 +3437,7 @@ extern "C" int UpdateAxVe__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
     unsigned char *base = (unsigned char *)self;
     unsigned short axVolume[2];
     float masterVolume, columnTarget, volumeScale;
-    masterVolume = lbl_80560F38;                    /* 1.0f */
+    masterVolume = panMax;                    /* 1.0f */
     masterVolume *= *(float *)(base + 0x188);       /* main volume */
     ramping = 0;
     masterVolume *= getEmissionEngineGain(Instance__15EmissionManagerFv());
@@ -3631,11 +3631,11 @@ extern "C" unsigned int GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hb
     return sampleCount;
 }
 
-extern float lbl_80560F38, lbl_80560F3C, lbl_80560F54, lbl_80560F60, lbl_80560F64, lbl_80560F68, lbl_80560F6C, lbl_80560F70, lbl_80560F74, lbl_80560F78;
+extern float panMax, lbl_80560F3C, lbl_80560F54, lbl_80560F60, lbl_80560F64, lbl_80560F68, lbl_80560F6C, lbl_80560F70, lbl_80560F74, lbl_80560F78;
 
 /* The blends TransformDpl2Pan maps a voice's 2D pan point through, all f32s
    this unit keeps in its small data section.  The generic ones next to them
-   are lbl_80560F38 = 1.0, the height of the field's centre, lbl_80560F3C =
+   are panMax = 1.0, the height of the field's centre, lbl_80560F3C =
    0.0 and lbl_80560F54 = 2.0, the field's full depth. */
 #define DPL2_Y_BIAS  lbl_80560F60 /* -0.12: depth before the centre is added back */
 #define DPL2_Y_FRONT lbl_80560F64 /*  0.88: depth a step forward, or to the side, is worth */
@@ -3659,7 +3659,7 @@ void nw4r::snd::detail::Voice::TransformDpl2Pan(float *outPan, float *outSurroun
        wants them -- moving to the side pushes the sound back, and a point
        straight behind centre keeps only half of its pan.  The depth comes
        back with the centre added on, so a dead-centre voice is (0, 0.88). */
-    float back = y - lbl_80560F38;
+    float back = y - panMax;
     float absX = __fabsf(x);
     float absBack = __fabsf(back);
     if (absX <= absBack) {
@@ -3708,7 +3708,7 @@ void nw4r::snd::detail::Voice::TransformDpl2Pan(float *outPan, float *outSurroun
         *outPan = scale * absX;
         *outSurround = depth;
     }
-    *outSurround += lbl_80560F38;
+    *outSurround += panMax;
 }
 extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg0, int arg1, int arg2, void *arg3)
 {
@@ -3757,7 +3757,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
 
   }
 
-  float f24 = lbl_80560F38;
+  float f24 = panMax;
   if ((*((int *) (self + 0x13c))) & 1)
   {
     f24 *= *((float *) (self + 0x140));
@@ -3826,7 +3826,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
     }
     if (arg1 == 1)
     {
-      f24b = lbl_80560F38;
+      f24b = panMax;
     }
   }
   mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
@@ -3960,7 +3960,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
 
   }
 
-  float v24 = lbl_80560F38;
+  float v24 = panMax;
   float v25 = *((float *) (((char *) arg0) + 0x144));
   float tmp = (*((float *) (((char *) arg0) + 0x148))) + (*((float *) ((((char *) arg0) + (arg2 * 0x1c)) + 0xa4)));
   if (tmp > v24)
@@ -4086,7 +4086,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
 }
 
 extern float lbl_80560F3C, lbl_80560F80;
-extern float lbl_80560F38, lbl_80560F3C, lbl_80560F80;
+extern float panMax, lbl_80560F3C, lbl_80560F80;
 #pragma push
 #pragma processor 750
 extern "C" void CalcAXPBRMTMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP11_AXPBRMTMIX(void* self, int a, int b, void* out) {
@@ -4991,7 +4991,7 @@ extern "C" int *fn_800E9C24(void) {
 }
 extern const char lbl_803221A8[];
 extern const char lbl_80322438[];
-extern float lbl_80560F38;
+extern float panMax;
 extern float lbl_80560F3C;
 class ShutdownA { public: virtual ~ShutdownA(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual ShutdownA *get(); };
 class ShutdownB { public: virtual ~ShutdownB(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual int check(); };
