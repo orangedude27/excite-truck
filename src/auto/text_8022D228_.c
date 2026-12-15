@@ -466,7 +466,7 @@ void fn_8022DD9C(void *gauge, int *valuePtrOut, int *typeOut) {
     float minValue = *(float *)((char *)gauge + 0x0C);
     *value = (minValue > snapped) ? minValue : snapped;
 }
-int floatGaugeNotAtMax(void *object) {
+/* Return 1 when the float gauge's value differs from its max (+0x10) beyond the zero epsilon. */ int floatGaugeNotAtMax(void *object) {
 #define gZeroEpsilon s_floatEpsilon
     /* Return 0 when |the float at +0x10 minus the float pointed to by +0x18| is within the zero epsilon, else 1. */
     float current = *(float *)((char *)object + 0x10);
