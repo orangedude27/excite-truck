@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 // Symbol guide (the project cannot rename game symbols yet): loadRaceEvents
-// (loadRaceEventTable), freeRaceEventConfig (fn_80007F04), initRaceEvents (fn_80007F40),
+// (loadRaceEventTable), freeRaceEventConfig (releaseRaceEventConfig), initRaceEvents (fn_80007F40),
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
 // (getRaceEventDisplayName), getEventId (findEventIdByName), getRaceEventCount,
 // findRaceEventIndex, getRaceEventName,
@@ -127,7 +127,7 @@ done:
 #pragma dont_inline on
 /* Tear down the parsed "excite_beta_race" config: release the config object
  * held at offset 0x1E4 of the global race-event table and clear the pointer. */
-void fn_80007F04(void) {
+void releaseRaceEventConfig(void) {
     RaceEventTable *raceTable = &gRaceEvents;
     releaseValueFile(raceTable->config);
     raceTable->config = 0;
@@ -141,15 +141,15 @@ void fn_80007F40(void) {
     loadMainMenuResources();
 }
 
-#pragma dont_inline fn_80007F04
-void fn_80007F04(void);
-#pragma dont_inline fn_80007F04
+#pragma dont_inline releaseRaceEventConfig
+void releaseRaceEventConfig(void);
+#pragma dont_inline releaseRaceEventConfig
 void shutdownRaceEventSubsystem(void) {
     /* Tear down the race-event subsystem: release the per-controller model
        list, resume the pending alarm thread, then free the parsed config. */
     unloadModeResources();
     fn_80279488();
-    fn_80007F04();
+    releaseRaceEventConfig();
 }
 #pragma scheduling invalid_target
 /* Look up an event ID's name string in gEventNameTable; panic if the table has no such ID. */ const char* getEventNameById(u32 eventId) {
