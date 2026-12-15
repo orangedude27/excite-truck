@@ -217,7 +217,7 @@ int fn_801B47AC(int ring) {
 
 #pragma dont_inline on
 // Return the index preceding this replay ring's current index (+0x24), wrapping to count-1 at 0.
-int fn_801B47B4(void *ring) {
+int getPrevRingIndex(void *ring) {
     return fn_801B47D4(ring, *(int *)((char *)ring + 0x24));
 }
 
@@ -396,7 +396,7 @@ int fn_801B4C1C(int queue, int tick) {
 int getPreviousReplayFrameTick(int queue) {
     /* Return the tick of the replay frame at the queue's adjusted current index (its previous/current frame): the first field of that frame in the FramePool. */
     void *state = (void *)(queue + 4);
-    return *getReplayFrameSlot(queue + 4, fn_801B47B4(state));
+    return *getReplayFrameSlot(queue + 4, getPrevRingIndex(state));
 }
 
 /* Return the replay frame at index from the FramePool at +4 of the queue; the tail-call passes the frame pointer back in r3 and callers use it. */
