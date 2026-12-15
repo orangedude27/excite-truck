@@ -272,7 +272,7 @@ extern "C" void fn_8027E908(void) {
 #pragma cplusplus reset
 #pragma pop
 
-extern "C" void fn_8027ED2C(void) {
+extern "C" void destroyCareerManager(void) {
     /* Destroy the global object at lbl_8055F680 if present, then clear it. */
     class Obj {
     public:
@@ -517,8 +517,7 @@ extern "C" void fn_8027EEE4(int arg0) {
 #pragma pop
 
 extern "C" void fn_8027F09C(int arg0) {
-#pragma use_lmw_stmw off
-    extern int boundedSprintf(char *, int, const char *, const char *, int);
+    extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern char lbl_802FA8AC[];
     extern char lbl_804B3018[];
@@ -529,23 +528,21 @@ extern "C" void fn_8027F09C(int arg0) {
         char buffer[0x64];
         char pad[8];
     } local;
-    register int c7d8, six, b860, minusTwo, thirteen;
     register const char *base = lbl_80347E50;
     register int result1;
     int result2;
     int *atable;
-    int a0, a2, a3, a4;
     int b0, b1, b2, b3, b4;
+    int a0, a2, a3, a4;
+    register int c7d8, six, b860, minusTwo, thirteen;
 
-    ((int (*)(char *, int, const char *, ...))boundedSprintf)(
-        local.buffer, 0x64, base + 0x3D8, arg0);
+    boundedSprintf(local.buffer, 0x64, base + 0x3D8, arg0);
     local.args[5] = 0;
     local.args[6] = 5;
     local.args[7] = (int)lbl_804B3018;
     local.args[8] = 0;
     local.args[9] = 0;
-    result1 = ((int (*)(int, int))getLocalizedText)(
-        (int)(base + 0x40C), (int)lbl_804B3018);
+    result1 = getLocalizedText((int)(base + 0x40C));
     local.args[12] = result1;
     local.args[10] = (int)&lbl_8055C7D0;
     local.args[11] = 3;
@@ -554,11 +551,6 @@ extern "C" void fn_8027F09C(int arg0) {
     result2 = getLocalizedText((int)local.buffer);
     local.args[16] = 3;
 
-    c7d8 = (int)&lbl_8055C7D8;
-    six = 6;
-    b860 = (int)&lbl_8055B860;
-    minusTwo = -2;
-    thirteen = 13;
     b0 = ((int *)&lbl_804B2FF8)[0];
     b1 = ((int *)&lbl_804B2FF8)[1];
     b2 = ((int *)&lbl_804B2FF8)[2];
@@ -569,6 +561,11 @@ extern "C" void fn_8027F09C(int arg0) {
     a2 = atable[1];
     a3 = atable[2];
     a4 = atable[3];
+    c7d8 = (int)&lbl_8055C7D8;
+    six = 6;
+    b860 = (int)&lbl_8055B860;
+    minusTwo = -2;
+    thirteen = 13;
     local.args[15] = c7d8;
     local.args[17] = result2;
     local.args[18] = 0;
@@ -588,7 +585,6 @@ extern "C" void fn_8027F09C(int arg0) {
     local.args[3] = a3;
     local.args[4] = a4;
     local.args[1] = (int)&local.args[5];
-#pragma cplusplus on
     class Draw {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -597,7 +593,6 @@ extern "C" void fn_8027F09C(int arg0) {
         virtual void use(const char *);
     };
     ((Draw *)fn_8027ED70())->use(base + 0x214);
-#pragma cplusplus reset
     ((int (*)(int *, int, int, int))runDescriptorUiFlow)(
         local.args, -0x3E7, -0x3E7, 1);
 }
@@ -2859,9 +2854,9 @@ void fn_802840F4(void) {
 }
 
 /* Destroys the global career/UI manager singleton (gCareerObj) by delegating
- * to fn_8027ED2C, which calls its virtual destructor and clears the pointer. */
+ * to destroyCareerManager, which calls its virtual destructor and clears the pointer. */
 void fn_802840F8(void) {
-    fn_8027ED2C();
+    destroyCareerManager();
 }
 
 #pragma cplusplus on
