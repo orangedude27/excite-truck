@@ -251,7 +251,7 @@ void createFogColor(void) {
 #pragma push
 #pragma small_data off
 /* Allocate an 8-byte "Rotator" object (tag lbl_8055B128) and initialize its vtable/data fields. */
-void fn_801F2020(void) {
+void createRotator(void) {
     void *object = operatorNew(8, &lbl_8055B128);
     if (object != 0) {
         *(void **)object = lbl_8033A808;
