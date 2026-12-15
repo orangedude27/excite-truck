@@ -6408,10 +6408,10 @@ extern "C" s32 rayCastTrackMesh(Vec *origin, Vec *dir, f32 *ioDist, Vec *normalO
     return object;
 }
 
-extern "C" s32 deleteObjectIfDeleting34(s32 object, s32 shouldDestroy) {
+/* CodeWarrior scalar deleting destructor: hands the object to operator delete (MemFreeRing source 3) when the delete flag is positive, then returns the pointer. */ extern "C" s32 deleteObjectIfDeleting34(s32 object, s32 deleteFlag) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
-    if (object != 0 && shouldDestroy > 0) {
+    if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
     return object;
