@@ -6499,7 +6499,7 @@ extern "C" s32 fn_801A512C(void) {
     return 0;
 }
 
-extern "C" s32 deleteObjectIfDeleting36(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator (fn_80128668, MemFreeRing source 3) when the delete flag is positive, then return it. */ extern "C" s32 deleteObjectIfDeleting36(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
