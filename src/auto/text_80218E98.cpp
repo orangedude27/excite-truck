@@ -1016,7 +1016,10 @@ extern "C" void fn_80219510(void *widget, s32 offsetX, s32 offsetY) {
 }
 
 #pragma scheduling on
-/* Applies the enabled text-scroll offsets to the widget's target position: adds the scroll origin (widget +0x244/+0x248, set by fn_80219510) plus the current offsets (addX/addY) to the target object's (widget +0x2C) position at +0x454/+0x458. */ extern "C" void applyTextScrollOffset(void* widget, s32 addX, s32 addY) {
+/* Apply this widget's enabled text scroll to its target's position: add the scroll
+ * origin (+0x244/+0x248, set by fn_80219510) and the given offsets to the target
+ * (widget +0x2C) position at +0x454/+0x458; nothing happens unless +0x24C is set. */
+extern "C" void applyTextScrollOffset(void* widget, s32 addX, s32 addY) {
 char *__repair_addr;
 
     void* target = *(void**)((u8*)widget + 0x2C);
