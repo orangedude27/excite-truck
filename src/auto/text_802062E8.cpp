@@ -203,7 +203,7 @@ extern "C" void GetSelectedMixerDevice(void);
 extern "C" void *GetMixerDevice(void);
 extern "C" int hasSoundManager(void);
 /* Dispatch an event notification to the current mixer through its callback interface. */
-extern "C" void notifyMixerOfEvent(int event) {
+/* Selects the current mixer device and calls its notify(value) virtual, e.g. to report track-load progress. */ extern "C" void notifyMixerOfEvent(int value) {
     struct MixerCallback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
@@ -211,7 +211,7 @@ extern "C" void notifyMixerOfEvent(int event) {
         virtual void notify(int);
     };
     GetSelectedMixerDevice();
-    ((MixerCallback *)GetMixerDevice())->notify(event);
+    ((MixerCallback *)GetMixerDevice())->notify(value);
 }
 
 /* No-op virtual callback stub in the audio mixer's default (null) sound device,
