@@ -754,7 +754,7 @@ void *BinkMovie_FreeNoop(void) {
 /* Allocate the BinkMovie object (0x228 bytes, tagged with the "BinkMovie" name
  * block at lbl_8034CB68) and seed its first word with its initial state; the
  * returned pointer is picked up by the caller that opens the movie. */
-/* BinkMovie_Create: allocate a BinkMovie playback object (0x228 bytes, tagged with the "BinkMovie" name at lbl_8034CB68) and seed its state word at +0 to 0x10011001; the caller picks up the pointer through the videoFreeHook thunk. */ void BinkMovie_Alloc(void) {
+/* BinkMovie_Create: allocate a BinkMovie playback object (0x228 bytes, tagged with the "BinkMovie" name at lbl_8034CB68) and seed its state word at +0 to 0x10011001; the caller picks up the pointer through the videoFreeHook thunk. */ void BinkMovieAlloc(void) {
     u32 *movie = ((u32 *(*)(s32, void *))operatorNew)(0x228, lbl_8034CB68);
     *movie = 0x10011001;
 }
@@ -1040,7 +1040,7 @@ void destroySimpleHeap(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Bink movie playback state: BinkMovie_Alloc allocates it and VideoObject_OpenMovie opens the
+/* Bink movie playback state: BinkMovieAlloc allocates it and VideoObject_OpenMovie opens the
  * movie whose filename is stored in name. */
 struct BinkMovieInfo {
     char pad[4];        /* 0x00 */
@@ -1065,7 +1065,7 @@ struct BinkMovieInfo {
     const char *suffix;
     int remaining;
     char *dest;
-    savedState = ((s32 (*)(void))BinkMovie_Alloc)();
+    savedState = ((s32 (*)(void))BinkMovieAlloc)();
     movie = (struct BinkMovieInfo *)BinkMovie_FreeNoop();
     movie->binkHandle = 0;
     movie->flags = mode;
