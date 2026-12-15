@@ -1478,7 +1478,7 @@ extern int createParticleSim(int, int, int);
 #pragma dont_inline on
 // Build the shared rope solver once fence posts exist: 5 rope points per post,
 // 4 fewer links, kept for every fence post in the level to share.
-void buildFenceRope(void) {
+/* Build the shared rope solver once fence posts exist: 5 rope points per post, 4 fewer links, shared by every post in the level. */ void buildFenceRope(void) {
     s32 postCount = fencePostCount;
     if (postCount > 0) {
         fenceRope = createParticleSim(postCount * 5, postCount * 5 - 1, postCount);
