@@ -7,7 +7,7 @@ extern void *getContestSlotEntry(int);
 extern void getRaceEventDisplayName(int);
 extern char contestFriendlyNameKey[];
 extern int getEventNameById(int);
-extern int lbl_8055C784;
+extern int kNameKey;
 extern int lbl_8055C77C;
 extern int lbl_8055C774;
 extern int getEveRecord(int);
@@ -304,7 +304,7 @@ extern "C" void fn_8027D77C(void *__restrict arg0) {
     int id = ((struct InArgs *)arg0)->id;
     void *entry = getContestSlotEntry(id);
     void *handler = *(void **)((char *)entry + 0x20);
-    ((Obj *)handler)->v3((int)&lbl_8055C784);
+    ((Obj *)handler)->v3((int)&kNameKey);
 }
 #pragma scheduling invalid_target
 extern "C" void fn_8027D7B8(const void *selection) {
@@ -556,7 +556,7 @@ void updateCareerResults(void) {
     playerEntry[1] = clampedScore;
 }
 
-extern int lbl_8055C784;
+extern int kNameKey;
 extern int lbl_8055C77C;
 extern int lbl_8055C774;
 extern int getEveRecord(int);
