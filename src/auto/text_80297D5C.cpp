@@ -1109,7 +1109,7 @@ extern "C" int fn_802996B0(void *arg0, int *out)
 }
 #pragma opt_propagation reset
 
-extern "C" void *findAnimationSlot(void *slots, int id) {
+/* Scan the four 0x40-byte animation slots and return the one whose id (first word) matches, or NULL. */ extern "C" void *findAnimationSlot(void *slots, int id) {
     void *slot = slots;
     int slotIndex;
     /* RealName: FindAnimationSlot - scan the four 0x40-byte animation slots and
