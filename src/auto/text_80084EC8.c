@@ -9192,7 +9192,6 @@ success:
 
 void btm_dev_timeout(struct _tle *arg0) {
     extern void fn_80085828(void *);
-    extern void btsndHcicWriteClassOfDevice(void *, void *);
     if (*(u32 *)((u8 *)arg0 + 0x10) == 1) {
         switch (lbl_803C0F78[0x64E]) {
         case 0:
