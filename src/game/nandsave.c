@@ -317,22 +317,14 @@ void rmemcardCorruptReset(void) {
     }
 }
 
-/* Kernel reset callback registered by initNandSaveSubsystem: on a reset notification (request == KERNEL_RESET_NOTIFY), block until the async NAND-save machine goes idle, pumping it once per pass. "reset hander" is the operation-name string logged if the wait times out; always returns 0. */ int resetNandSaveCallback(int request) {
-#define KERNEL_RESET_NOTIFY 1
-#define rmemcard_wait_async rmemcardWaitAsync
-#define rmemcard_pump_async rmemcardPumpAsync
-#define rmemcard_reset_op_name strNandResetOpName
-    /* Reset callback registered in initNandSaveSubsystem: when the reset is actually on,
-     * block until the async NAND save machine goes idle, pumping it once per
-     * pass; the "reset hander" tag is just the label it logs timeouts under. */
-    if (request == KERNEL_RESET_NOTIFY) {
-        ((int (*)(const char *, void (*)(void)))rmemcard_wait_async)(rmemcard_reset_op_name, rmemcard_pump_async);
+int resetNandSaveCallback(int request) {
+    /* Kernel reset callback: on a reset notification, block until the async
+     * NAND-save machine goes idle (pumping it once per pass); strNandResetOpName
+     * ("reset hander") is the op-name logged if the wait times out. */
+    if (request == 1 /* kernel reset notify */) {
+        ((int (*)(const char *, void (*)(void)))rmemcardWaitAsync)(strNandResetOpName, rmemcardPumpAsync);
     }
     return 0;
-#undef KERNEL_RESET_NOTIFY
-#undef rmemcard_wait_async
-#undef rmemcard_pump_async
-#undef rmemcard_reset_op_name
 }
 
 /* Initialize NAND/save subsystem: NAND init, allocator setup, async buffer, callbacks, and handlers. */
