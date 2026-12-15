@@ -1210,7 +1210,7 @@ extern "C" void VFiPFCACHE_FreeFATPage_800A8E10(void *cache, void *pagePtr);
 
 
 #pragma dont_inline on
-extern "C" s32 fn_800A8EA0(void *volume, u32 sector, void **pageOut);
+extern "C" s32 VFiPFCACHE_ReadFatListPage(void *volume, u32 sector, void **pageOut);
 
 #pragma dont_inline reset
 
@@ -3383,7 +3383,7 @@ extern "C" s32 VFiPFFSTR_ParsePathNumber(s32 path, s32 *outValue);
 extern "C" s32 encodeNumberInShortName(fn_800B51FC_arg_t *shortName, s32 number);
 
 
-extern "C" s32 fn_800A8EA0(void *, u32, void **);
+extern "C" s32 VFiPFCACHE_ReadFatListPage(void *, u32, void **);
 extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32 offset, s32 size);
 
 
@@ -3393,7 +3393,7 @@ extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32
  *
  * A volume (VFiPFVolume, one per drive letter) keeps sectors in pages of
  * 0x200 bytes held on two LRU lists: the FAT list at 0x1630 and the file data
- * list at 0x1634.  fn_800A8EA0 and cacheReadDataPage hand out one page of either
+ * list at 0x1634.  VFiPFCACHE_ReadFatListPage and cacheReadDataPage hand out one page of either
  * list, reading it in when it is not cached yet, fn_800A90F8 only looks a
  * sector up, and VFiPFCACHE_DoReadNumSector copies a run of whole sectors out
  * of a list into a buffer.

@@ -3252,7 +3252,7 @@ extern "C" void VFiPFCACHE_FreeFATPage_800A8E10(void *cache, void *pagePtr) {
 }
 
 #pragma dont_inline on
-extern "C" s32 fn_800A8EA0(void *volume, u32 sector, void **pageOut) {
+extern "C" s32 VFiPFCACHE_ReadFatListPage(void *volume, u32 sector, void **pageOut) {
     /* VFiPFCACHE_ReadFATPage: read the FAT-list page (+0x1630) for `sector`, hand it back via *pageOut; 0 on success. */
     s32 result = VFiPFCACHE_DoReadPage(volume, (s32)((u8 *)volume + 0x1630), (s32)sector, (s32)pageOut, 0);
     return result & ((s32)(-result | result) >> 31);
@@ -10910,7 +10910,7 @@ extern "C" const u8 lbl_80560D9D;
   return 0;
 }
 
-extern "C" s32 fn_800A8EA0(void *, u32, void **);
+extern "C" s32 VFiPFCACHE_ReadFatListPage(void *, u32, void **);
 extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32 offset, s32 size) {
     /* Reads `size` bytes from the cached page for `sector` of `volume` at byte `offset` into `dst` (returns 9 if inaccessible, 10 if out of range). */
     void *page;
@@ -10922,7 +10922,7 @@ extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32
         (s32)(offset + size) > (s32)M2C_FIELD(volume, u16 *, 0)) {
         return 10;
     }
-    s32 result = fn_800A8EA0(volume, sector, &page);
+    s32 result = VFiPFCACHE_ReadFatListPage(volume, sector, &page);
     if (result != 0) {
         return result;
     }
@@ -10936,7 +10936,7 @@ extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32
  *
  * A volume (VFiPFVolume, one per drive letter) keeps sectors in pages of
  * 0x200 bytes held on two LRU lists: the FAT list at 0x1630 and the file data
- * list at 0x1634.  fn_800A8EA0 and cacheReadDataPage hand out one page of either
+ * list at 0x1634.  VFiPFCACHE_ReadFatListPage and cacheReadDataPage hand out one page of either
  * list, reading it in when it is not cached yet, fn_800A90F8 only looks a
  * sector up, and VFiPFCACHE_DoReadNumSector copies a run of whole sectors out
  * of a list into a buffer.
@@ -11131,7 +11131,7 @@ extern "C" s32 readVolumeData(void *vol, u8 *dest, u32 sector, u32 offset, u32 l
         return 10;
     }
 
-    result = fn_800A8EA0(volume, sector, (void **)&page);
+    result = VFiPFCACHE_ReadFatListPage(volume, sector, (void **)&page);
     if (result != 0) {
         return result;
     }
