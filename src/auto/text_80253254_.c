@@ -78,7 +78,7 @@ static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
 /* No-op element-constructor callback for fn_8002F53C: initUiCameraTable passes it
  * when constructing the two 0x78-byte objects of the array at gUiCameraTable,
  * which need no per-element initialization. */
-void fn_80253254(void) {}
+void uiCameraEntryCtor(void) {}
 
 #pragma scheduling on
 void fn_80253258(void)
