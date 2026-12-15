@@ -46,7 +46,7 @@ int fn_8027AC64(void *team) {
 #pragma push
 #pragma scheduling on
 #pragma small_data off
-int fn_8027AC80(const void *team) {
+int isLinkedTeamRegistered(const void *team) {
     /* Nonzero when this team entry's linked team id (TeamEntry +0xE8) is itself
        present as a key in the global registry list that lookupRegistryEntry searches. */
     return findRegistryEntryByKey((void *)gTeamRegistry, *(void **)((const char *)team + 0xE8)) != 0;
