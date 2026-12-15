@@ -770,7 +770,7 @@ extern s32 drawUiFrame(s32);
 #pragma cplusplus on
 /* Look up a draw-style object by index through the global System's virtual factory,
  * then draw its 9-slice frame using the color stored at offset 0x18. */
-extern "C" void fn_802B67C8(s32 index) {
+extern "C" void drawUiStyleFrame(s32 index) {
     struct StyleFactory {
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual void *getStyle(s32);
@@ -825,7 +825,7 @@ extern "C" void fn_802B6804(void) {
         Dummy *obj = (Dummy *)gDebugHandler;
         void *timing;
 
-        fn_802B67C8((s32)(strs + 0x208));
+        drawUiStyleFrame((s32)(strs + 0x208));
         obj = (Dummy *)gDebugHandler;
         recordA = obj->call(strs + 0x218);
         obj = (Dummy *)gDebugHandler;
@@ -1864,7 +1864,7 @@ extern "C" void fn_802B7D4C(void) {
         offset += 12;
     }
     if (getSelectedDebugEntry(selected)) {
-        fn_802B67C8((s32)(base + 0x36C));
+        drawUiStyleFrame((s32)(base + 0x36C));
 
         drawEntryText(((Dummy *)gDebugHandler)->call(base + 0x378));
         setUiText(gDebugHandler, base + 0x384, lbl_8055CE70, selected[0]);
