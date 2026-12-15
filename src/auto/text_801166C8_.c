@@ -2083,7 +2083,7 @@ s32 getVoicePairReadPos(void *voiceState) {
 /* Start the voice pair and record the initial read position/time in its owning
  * StreamPlayer (voices is &StreamPlayer.voices; +0x34/+0x38/+0x48/+0x50 alias
  * the player's looping, paused, readPos and readPosTime). */
-void startVoicePair(void *voices) {
+/* Start the voice pair and record its initial read position/time in the owning StreamPlayer. */ void startVoicePair(void *voices) {
     *(s32 *)((u8 *)voices + 0x34) = 1;
     resumeVoicePair(voices);
     *(s32 *)((u8 *)voices + 0x48) = getVoicePairReadPos(voices);
