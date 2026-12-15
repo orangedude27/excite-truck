@@ -126,7 +126,7 @@ double mslSqrt(float, float);
 #pragma processor 750
 // Scaled XZ-plane length of a Vec at `vec`: returns scale * sqrt(x*x + z*z),
 // using the IEEE sqrt helper (the second argument it is passed is ignored).
-float fn_802BC540(void *vec, float scale) {
+float scaledXZLength(void *vec, float scale) {
     float x = *(float *)vec;
     float z = *(float *)((char *)vec + 8);
     float xSquared = x * x;
@@ -176,7 +176,7 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
   arg2[0] = sp14[0];
   arg2[1] = sp14[1];
   arg2[2] = sp14[2];
-  arg0[10] -= fn_802BC540((void *) sp14, arg4[21]);
+  arg0[10] -= scaledXZLength((void *) sp14, arg4[21]);
   if (((u32) sp8) == ((u32) (((char *) arg4) + 0x34)))
   {
     float x0 = arg0[0];
