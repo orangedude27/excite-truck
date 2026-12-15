@@ -3393,14 +3393,10 @@ extern "C" s32 touchCachePage(void *, void *, s32, s32);
 }
 
 extern "C" s32 VFiPFCACHE_TouchPageForWrite(void *volume, s32 page, s32 setTimestamp) {
-#define dataPageList ((u8 *)volume + 0x1634)
-#define VFiPFCACHE_TouchPage touchCachePage
     /* Mark a data-cache page dirty after a write and flush it when required;
        a negative status is clamped to 0. */
-    s32 result = VFiPFCACHE_TouchPage(volume, dataPageList, page, setTimestamp);
+    s32 result = touchCachePage(volume, (u8 *)volume + 0x1634, page, setTimestamp);
     return result & ((s32)(-result | result) >> 31);
-#undef dataPageList
-#undef VFiPFCACHE_TouchPage
 }
 
 extern "C" s32 VFiPFCACHE_WriteSector(void *, void *, s32, u32);
