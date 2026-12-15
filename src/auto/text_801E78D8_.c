@@ -996,20 +996,16 @@ float getPlayerFarPlane(long playerIndex) {
 }
 
 /* Read a player's viewport rectangle (left/top/right/bottom) out of the
-   per-player camera config table; a negative index means the current player. */
+   0xE0-byte per-player frame configs; a negative index means the current player. */
 void getPlayerViewportRect(long *outLeft, long *outTop, long *outRight, long *outBottom, long playerIndex) {
-#define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
-#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     long index = playerIndex;
     char *playerBase;
-    if (index < 0) index = (long)CurrentPlayerIndex;
-    playerBase = (char *)sPlayerConfigs + index * 0xE0;
+    if (index < 0) index = (long)sCurrentPlayerIndex;
+    playerBase = (char *)playerFrameData + index * 0xE0;
     *outLeft = *(long *)(playerBase + 0x3C);
     *outTop = *(long *)(playerBase + 0x40);
     *outRight = *(long *)(playerBase + 0x44);
     *outBottom = *(long *)(playerBase + 0x48);
-#undef CurrentPlayerIndex
-#undef sPlayerConfigs
 }
 
 #pragma push
