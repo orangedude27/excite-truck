@@ -93,7 +93,7 @@ void *voiceSndFindEntryByName(void *name) {
 #pragma dont_inline reset
 
 /* Allocate and construct the voice-mixer device, then register it with the mixer device registry (mode 0). */
-void fn_8020A72C(void) {
+void createVoiceMixerDevice(void) {
     void *mixer = (void *)operatorNew(0xC, lbl_8033C35C);
     if (mixer != 0)
         mixer = ((void *(*)(void *))VoiceMixerDevice_Init)(mixer);

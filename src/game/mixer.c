@@ -12,7 +12,7 @@ extern char lbl_8055B4E8;
 extern void *operatorNew(int, void *);
 extern void registerIdentCallback(void *);
 extern int ConfigGetSCSoundMode(void); /* config.c: the cached SCSoundMode */
-extern void fn_8020A72C(void);
+extern void createVoiceMixerDevice(void);
 extern int registerReloadCallback(int, int);
 extern void *memset(void *, int, unsigned int);
 
@@ -194,7 +194,7 @@ void initSoundMixer(int initBackends) {
         registry[registry[MIXER_DEVICE_MAX]] = (int)nullMixer;
         count = registry[MIXER_DEVICE_MAX];
         registry[MIXER_DEVICE_MAX] = count + 1;
-        fn_8020A72C();
+        createVoiceMixerDevice();
     }
     {
         int *registry = (int *)MIXER_DEVICES;
