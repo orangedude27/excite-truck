@@ -3260,7 +3260,7 @@ extern "C" void fn_80164CDC(void *arg0) {
 }
 #pragma cplusplus off
 extern int fn_80128668(void);
-int deleteGateChallengeObjectIfRequested(int object, int deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator (MemFreeRing source 3) when the delete flag is positive, then return it. */ int deleteGateChallengeObjectIfRequested(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
