@@ -120,7 +120,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" int GetCarSnapshot(int);
   extern "C" int updateFXSequence(void*, float*, void*, float);
     extern "C" void updateEffectSystem(void*);
-  extern "C" void fn_8029BA8C(void*);
+  extern "C" void tickBackfireManager(void*);
       extern "C" void drawEffectSlots(void*);
   extern "C" void updateEmitterSlot(void*, void*, float);
     extern "C" void retireEffectSlot(void*, int);
@@ -289,7 +289,7 @@ extern "C" void destroyRaceEffects(void) {
 // active effect slots when the effect draw-list object exists.
 extern "C" void tickRaceEffects(void) {
     updateEffectSystem(gEffectSystem);
-    fn_8029BA8C(gBackfireMan);
+    tickBackfireManager(gBackfireMan);
     void* effects = gEffectDraw;
     if (effects != 0) {
         ((void (*)(void*))drawEffectSlots)(effects);
@@ -351,7 +351,7 @@ extern "C" void deactivateTexPatternSlots(void *texPattern) {
 }
 
   extern "C" void updateEffectSystem(void*);
-  extern "C" void fn_8029BA8C(void*);
+  extern "C" void tickBackfireManager(void*);
     extern "C" void drawEffectSlots(void*);
 extern void* gBackfireMan;
 extern "C" void updateEmitterSlot(void*, void*, float);
@@ -2483,7 +2483,7 @@ extern "C" int resetBackfireMan(void *backfireMan) {
     return clearExhaustTorchMan(((struct BackfireMan *)base)->torches);
 }
 #pragma use_lmw_stmw reset
-extern "C" void fn_8029BA8C(void* backfireMan) {
+extern "C" void tickBackfireManager(void* backfireMan) {
     /* Tick the backfire system: load the ExhaustTorchMan pointer stored at +0 of
        the BackfireMan object and pass it on to be rebuilt for this frame. */
     drawExhaustTorchMan(*(int*)backfireMan);
