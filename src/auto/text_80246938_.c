@@ -51,7 +51,7 @@ void fn_8020C918(s32);
 extern unsigned short lbl_802FA48C[6];
 extern float lbl_805638B0;
 s32 fn_80221EA8(void);
-extern s32 lbl_8055BEF0;
+extern s32 sLogoMoverBase;
 extern void *sLogoMoverObject;
 extern void setActiveWindowMenuIndex(s32);
 extern s32 lbl_802FA3B4[];
@@ -1229,7 +1229,7 @@ extern float gFullMusicVolume, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805
 void armLogoMoverState(void) {
     /* Sync cached UI state from the global object, arming two update blocks and clearing its active flag. */
 #define gStateObject sLogoMoverObject
-#define gBaseOffset  lbl_8055BEF0
+#define gBaseOffset  sLogoMoverBase
     s32 targetOffset;
     s32 baseA;
     s32 baseB;
