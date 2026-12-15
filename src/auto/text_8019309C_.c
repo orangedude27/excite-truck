@@ -161,7 +161,7 @@ extern float lbl_80333308[];
 extern float lbl_8056220C;
 extern float lbl_8055A488, lbl_8056215C;
 
-int fn_8019309C(void *player, int slotIndex, signed char value) {
+int assignCarToDriverSlot(void *player, int slotIndex, signed char value) {
     /* If the player registered at slotIndex is active, copy its id into that record's voice slot, store value on the player, and report success. */
     void *rec = gAIDriverTable[slotIndex];
     int applied = 0;
@@ -3278,18 +3278,18 @@ void fn_8019743C(AIDriver *o, void *arg1) {
                     if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
                     fw=side->carId;
                     md=((int (*)(void *, int))fn_801930DC)(o,fw);
-                    fw=((int (*)(void *, int, int))fn_8019309C)(o,fw,md)==0;
+                    fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,fw,md)==0;
                 } else {
                     if((sw&2) && ((int (*)(void *, int))fn_801930DC)(o,o->primarySide.data.carId)) { sw=1; md=1; }
                     else if((sw&1) && ((int (*)(void *, int))fn_801930DC)(o,o->secondarySide.data.carId)) {sw=0; md=1;}
                     else {sw=1;md=0;}
                     if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
-                    fw=((int (*)(void *, int, int))fn_8019309C)(o,side->carId,md)==0;
+                    fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,side->carId,md)==0;
                 }
             } else {
                 sw=!o->primarySide.active;
                 if(o->primarySide.active) side=&o->primarySide.data; else side=&o->secondarySide.data;
-                fw=((int (*)(void *, int, int))fn_8019309C)(o,side->carId,1)==0;
+                fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,side->carId,1)==0;
             }
             if(sw) o->rightBound=o->leftBound;
             else o->leftBound=o->rightBound;
@@ -3462,7 +3462,7 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
 #pragma scheduling on
 extern float lbl_8055A48C, lbl_80562194, lbl_8056227C, lbl_80562280, lbl_80562140, lbl_80562144, lbl_805621A4, lbl_8056215C, lbl_80562284, lbl_80562288, lbl_80562268, lbl_80562274, lbl_8056228C;
 extern void fn_8019315C(void *, int);
-extern int fn_8019309C(void *, int, signed char);
+extern int assignCarToDriverSlot(void *, int, signed char);
 #pragma cplusplus on
 void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
 {
@@ -3527,7 +3527,7 @@ void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
           float s4 = o->sideBias;
           if (((*((int *) (&s4))) & ((int) 0x80000000U)) != ((*((int *) (&s3))) & ((int) 0x80000000U)))
           {
-            fn_8019309C(o, o->sideCarId, 0);
+            assignCarToDriverSlot(o, o->sideCarId, 0);
           }
         }
         d54 = o->lookaheadTime;
