@@ -225,7 +225,7 @@ void fn_802C206C(int userData) { addDropModelToTreeClass(userData - 4); }
 
 
 /* Closes/releases the handle stored at *handleSlot if it is valid (not -2), then marks the slot empty (-2). */
-void fn_802C20DC(int *handleSlot) {
+void releaseTextureSlotIfValid(int *handleSlot) {
     int handle = *handleSlot;
     if (handle != -2) {
         releaseTextureRef(handle);
@@ -253,7 +253,7 @@ void fn_802B52B4(void *);
 void releaseRoadOpacityTexture(void) {
     /* RealName: ReleaseRoadOpacity - release the road opacity texture handle and
      * free the texture descriptor object, clearing the descriptor global. */
-    fn_802C20DC((int *)&gRoadOpacityTexHandle);
+    releaseTextureSlotIfValid((int *)&gRoadOpacityTexHandle);
     if (gRoadOpacityTexture == 0) return;
     fn_802B52B4((void *)gRoadOpacityTexture);
     gRoadOpacityTexture = 0;
