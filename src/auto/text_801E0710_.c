@@ -262,7 +262,7 @@ extern Poly_801E0890 *fn_801399FC(void *);
 extern f32 fn_801DD88C(f32, f32);
 extern Vec2_801E0890 fn_80139C5C(void *);
 extern Vec2_801E0890 lerpVec2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
-extern f32 fn_80160BE0(Vec2_801E0890 *, Vec2_801E0890 *);
+extern f32 getVec2DistanceSquared(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_80160288(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_801602B0(Vec2_801E0890 *);
 extern void fn_80160BBC(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
@@ -386,7 +386,7 @@ void fn_801E0890(void *arg0) {
                 best = -1;
                 a = &poly->p[0];
                 for (i = 0; i < poly->n; a++, i++) {
-                    if (best < 0 || (d = fn_80160BE0(a, &poly->p[i % poly->n]), fn_80160BE0(&poly->p[best], &poly->p[best % poly->n]) > d))
+                    if (best < 0 || (d = getVec2DistanceSquared(a, &poly->p[i % poly->n]), getVec2DistanceSquared(&poly->p[best], &poly->p[best % poly->n]) > d))
                         best = i;
                 }
                 fn_80160288(&sp8, &poly->p[(best + 2) % poly->n]);
