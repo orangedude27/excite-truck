@@ -2495,12 +2495,14 @@ extern "C" void initResTocManager(void) {
 #pragma pop
 
 extern "C" s32 fn_80128668(void *);
-extern "C" s32 deleteEmptyDtorObjectIfDeleting(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper (Effect vtable slot +0x18): free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
-        fn_80128668((void *)object);
+/* Deleting destructor of a class whose destructor body is empty: free the
+ * storage through operator delete when the hidden delete flag is positive (a
+ * plain destructor call passes 0), then return the object pointer. */
+extern "C" s32 deleteEmptyDtorObjectIfDeleting(s32 self, s32 deleteFlag) {
+    if (self != 0 && deleteFlag > 0) {
+        fn_80128668((void *)self);
     }
-    return object;
+    return self;
 }
 
 extern "C" void removeBgObject(void *);
