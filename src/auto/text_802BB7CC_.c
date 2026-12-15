@@ -41,7 +41,7 @@ int RegisterTextureByName(int, int);
 }
 #pragma pop
 
-void fn_802BB8E4(int *handlePtr) {
+void releaseTrackedTexture(int *handlePtr) {
     /* Releases the handle if set, then marks it as invalid (-2). */
     int handle = *handlePtr;
     if (handle != -2) {
@@ -251,7 +251,7 @@ void loadMatMapLayers(void) {
     int *flag = sMatMapLayerTextures;
     int i = 0;
     do {
-        fn_802BB8E4(handle);
+        releaseTrackedTexture(handle);
         i += 1;
         *flag = 0;
         handle++;
@@ -298,7 +298,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
     return (unsigned char)result;
 }
   extern int sMatMapLayerHandles[];
-extern void fn_802BB8E4(int*);
+extern void releaseTrackedTexture(int*);
 extern int drSampleTexture(void *, int, int);
 extern int Abend_Log(const char*, ...);
 extern char kFmtAtCoordSum[];
