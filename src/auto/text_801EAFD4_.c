@@ -784,7 +784,7 @@ extern void drawFallbackScene(void);
 extern void applyViewBasisToRenderState(void *);
 extern void beginModelBatch(void);
 extern void submitModelBatch(void);
-extern void fn_802C7A94(s32);
+extern void mrModelSubmitDisplayGroup(s32);
 extern void fn_802C7AD4(void);
 extern void scaleClipPlanes(f32);
 extern void DrawList_reapplyProjection(void);
@@ -811,17 +811,17 @@ extern f32 gClipPlaneScale;
         }
         fn_802CD37C(materialList, 0, 0, 0, gRenderScaleFactors[0], gRenderScaleFactors[1]);
         fn_802CDB5C(0);
-        fn_802C7A94(1);
+        mrModelSubmitDisplayGroup(1);
         if (!isFixedView) {
             scaleClipPlanes(gClipPlaneScale);
             fn_802CDB5C(1);
-            fn_802C7A94(2);
-            fn_802C7A94(3);
+            mrModelSubmitDisplayGroup(2);
+            mrModelSubmitDisplayGroup(3);
             resetRaceSubsystems(0);
             DrawList_reapplyProjection();
             fn_802CDB5C(2);
             drawWorldGeometryPass(0);
-            fn_802C7A94(4);
+            mrModelSubmitDisplayGroup(4);
         }
         submitStaticGobModels();
         applyViewBasisToRenderState(&cameraBasis[0]);

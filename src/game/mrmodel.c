@@ -2002,7 +2002,7 @@ void beginModelBatch(void) {
 }
 
 /* Restore the default GX material state, then release the model display entries for the given sort group; for the extra group 9 also empty the display-entry pool. */
-void fn_802C7A94(int groupId) {
+void mrModelSubmitDisplayGroup(int groupId) {
     applyNullTransformRecord();
     MRModel_SubmitDisplayEntries(groupId);
     if (groupId == 9) {
@@ -2015,7 +2015,7 @@ void fn_802C7A94(int groupId) {
  * part of submitModelBatch's nine, which also empties the display entry pool
  * (mrModelResetDisplayEntries).  Callers pair it with beginModelBatch, which starts a batch. */
 void fn_802C7AD4(void) {
-    fn_802C7A94(9);
+    mrModelSubmitDisplayGroup(9);
 }
 #pragma dont_inline reset
 void drSetCullModeSwap(void);
