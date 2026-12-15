@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned char lbl_80499E60[];
+extern unsigned char arenaEventSlots[];
 extern float PSVECDotProduct(const void *, const void *);
 extern void Camera_InitBlock(void *);
 extern void Camera_InitSplineCursor(void *);
@@ -78,7 +78,7 @@ extern double __fabs(double);
 int fn_8026A698(void *arg0, int arg1) {
     char *p = (char *)arg0;
     char *o = *(char **)(p + 0x140);
-    char *e = (char *)lbl_80499E60 + arg1 * 0x6C;
+    char *e = (char *)arenaEventSlots + arg1 * 0x6C;
     int flag = 1;
     int r, inv, s, use;
     float t;
@@ -283,11 +283,11 @@ common:
  #pragma pop
  #pragma scheduling on
 /* Returns the in-use flag of the given player's arena-event entry in the
-   4-slot pool at lbl_80499E60; each entry is 0x6C bytes, flag at offset 0. */
+   4-slot pool at arenaEventSlots; each entry is 0x6C bytes, flag at offset 0. */
 unsigned char fn_8026B0C0(int playerIndex) {
 #define ARENA_EVENT_SLOT_SIZE 0x6C
-    extern unsigned char lbl_80499E60[];
-    return lbl_80499E60[playerIndex * ARENA_EVENT_SLOT_SIZE];
+    extern unsigned char arenaEventSlots[];
+    return arenaEventSlots[playerIndex * ARENA_EVENT_SLOT_SIZE];
 #undef ARENA_EVENT_SLOT_SIZE
 }
 
