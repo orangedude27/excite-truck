@@ -3295,7 +3295,7 @@ extern "C" s32 VFiPFCACHE_TouchFatListPage(void *volume, s32 page) {
 #undef Cache_TouchPage
 }
 
-extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
+extern "C" s32 VFiPFCACHE_TouchPageForWrite(void *volume, s32 page, s32 setTimestamp) {
 #define dataPageList ((u8 *)volume + 0x1634)
 #define VFiPFCACHE_TouchPage touchCachePage
     /* Mark a data-cache page dirty after a write and flush it when required;
@@ -11170,7 +11170,7 @@ extern "C" s32 readVolumeData(void *vol, u8 *dest, u32 sector, u32 offset, u32 l
         result = ((s32 (*)(void *, s32, s32, s32))VFiPFCACHE_ReadDataPageFlushIfNeeded)((void *)vol, sector, (s32)&page, claimPage);
         if (result) return result;
         VFipf_memcpy(page->data + offset, src, length);
-        result = fn_800A900C((void *)vol, (s32)page, claimPage);
+        result = VFiPFCACHE_TouchPageForWrite((void *)vol, (s32)page, claimPage);
         if (result) return result;
         *writeOut = length;
     } else if (offset == 0 && !(length & (volume->bytesPerSector - 1))) {
@@ -11194,7 +11194,7 @@ extern "C" s32 readVolumeData(void *vol, u8 *dest, u32 sector, u32 offset, u32 l
             result = ((s32 (*)(void *, s32, s32, s32))VFiPFCACHE_ReadDataPageFlushIfNeeded)((void *)vol, sector, (s32)&page, claimPage);
             if (result) return result;
             VFipf_memcpy(page->data, (u8 *)src + *writeOut, left << volume->sectorShift);
-            result = fn_800A900C((void *)vol, (s32)page, claimPage);
+            result = VFiPFCACHE_TouchPageForWrite((void *)vol, (s32)page, claimPage);
             if (result) return result;
             *writeOut += left << volume->sectorShift;
         }

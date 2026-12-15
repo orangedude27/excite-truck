@@ -3392,7 +3392,7 @@ extern "C" s32 touchCachePage(void *, void *, s32, s32);
 #undef Cache_TouchPage
 }
 
-extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
+extern "C" s32 VFiPFCACHE_TouchPageForWrite(void *volume, s32 page, s32 setTimestamp) {
 #define dataPageList ((u8 *)volume + 0x1634)
 #define VFiPFCACHE_TouchPage touchCachePage
     /* Mark a data-cache page dirty after a write and flush it when required;
