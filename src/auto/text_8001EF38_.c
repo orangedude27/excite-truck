@@ -34,7 +34,7 @@ typedef struct AchThresholdList {
     s32 count;          /* at 0x04 */
 } AchThresholdList;
 
-/* What the callers of computeAchievementValues pass in: the id of a lifetime
+/* What the callers of fillAchievementCounterValues pass in: the id of a lifetime
  * counter on the way in, its value for the current profile and its overall
  * total (profile + live + pending) on the way out. */
 typedef struct AchCounterValues {
