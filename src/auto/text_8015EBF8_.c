@@ -252,7 +252,7 @@ __declspec(section ".sdata") extern char lbl_8055A094[];
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_8015EF84(void **arg0) {
-#pragma scheduling invalid_target
+#pragma scheduling 603
     class Root {
     public:
         virtual void unused01(); virtual void unused02(); virtual void unused03(); virtual void unused04();
@@ -269,61 +269,71 @@ extern "C" void fn_8015EF84(void **arg0) {
         virtual void unused08(); virtual void unused09(); virtual void unused10(); virtual void unused11();
         virtual void unused12(); virtual u64 getPacked(const char *);
     };
-    struct Rec { u16 w0; s16 w2; int w4; int w8; float wC; };
-    int index;
+    struct Vec2 {
+        f32 x;
+        f32 y;
+    };
+    struct Entry {
+        u16 frame;
+        s16 type;
+        Vec2 pos;
+        f32 value;
+        Entry &operator=(const Entry &other) {
+            frame = other.frame;
+            type = other.type;
+            pos = other.pos;
+            value = other.value;
+            return *this;
+        }
+    };
+    struct EntryArray {
+        Entry *items;
+        int count;
+        int capacity;
+        Entry *alloc;
+    };
     int found = 0;
-    void *obj;
-    if (arg0 == 0)
-        goto report;
-    index = 0;
-    goto fetch;
-process:
-    if (isEraserNode((void **)obj)) {
-        union { double d; f32 f[2]; } coords;
-        union { u64 bits; double d; } raw;
-        volatile f32 differences[2];
-        f32 radius;
-        f32 radius2;
-        int i;
-        int offset;
-        found++;
-        raw.bits = ((Object *)obj)->getPacked(lbl_8055A080);
-        coords.d = raw.d;
-        radius = ((Object *)obj)->getRadius(lbl_8055A090);
-        radius2 = radius * radius;
-        i = 0;
-        offset = 0;
-        while (i < ((volatile int *)lbl_8055E29C)[1]) {
-            volatile int *table = (volatile int *)lbl_8055E29C;
-            char *array = (char *)table[0];
-            char *entry = array + offset;
-            f32 dy = coords.f[1] - *(f32 *)(entry + 8);
-            f32 dx = coords.f[0] - *(f32 *)(entry + 4);
-            f32 dy2 = dy * dy;
-            differences[1] = dy;
-            f32 dx2 = dx * dx;
-            differences[0] = dx;
-            if (dx2 + dy2 < radius2) {
-                if (i >= 0 && i < table[1]) {
-                    int count = table[1];
-                    int last = count - 1;
-                    if (i != last) {
-                        *(Rec *)entry = ((Rec *)array)[last];
+    if (arg0 != 0) {
+        int index = 0;
+        void *obj;
+        while ((obj = ((Root *)arg0)->getAt(index)) != 0) {
+            if (isEraserNode((void **)obj)) {
+                union { double d; Vec2 v; } coords;
+                union { u64 bits; double d; } raw;
+                f32 radius;
+                f32 radius2;
+                int i;
+                found++;
+                raw.bits = ((Object *)obj)->getPacked(lbl_8055A080);
+                coords.d = raw.d;
+                radius = ((Object *)obj)->getRadius(lbl_8055A090);
+                radius2 = radius * radius;
+                i = 0;
+                while (i < (*(EntryArray * volatile *)&lbl_8055E29C)->count) {
+                    EntryArray *table = (EntryArray *)lbl_8055E29C;
+                    Entry *entry = &table->items[i];
+                    volatile Vec2 diff;
+                    f32 dy = coords.v.y - entry->pos.y;
+                    f32 dx = coords.v.x - entry->pos.x;
+                    f32 dy2 = dy * dy;
+                    diff.y = dy;
+                    f32 dx2 = dx * dx;
+                    diff.x = dx;
+                    if (dx2 + dy2 < radius2) {
+                        if (i >= 0 && i < table->count) {
+                            if (i != table->count - 1) {
+                                table->items[i] = table->items[table->count - 1];
+                            }
+                            table->count--;
+                        }
+                    } else {
+                        i++;
                     }
-                    table[1] = count - 1;
                 }
-            } else {
-                offset += 16;
-                i++;
             }
+            index++;
         }
     }
-    index++;
-fetch:
-    obj = ((Root *)arg0)->getAt(index);
-    if (obj != 0)
-        goto process;
-report:
     if (found > 0) {
         Abend_Log(lbl_8032F488, found, found == 1 ? lbl_8055A08C : lbl_8055A094);
     }
@@ -701,7 +711,6 @@ extern f32 lbl_8056182C;
 extern f64 mslSqrt(f32, f32, f32);
 f32 PSVECDotProduct(void *, void *);
 #pragma push
-#pragma processor 750
 #pragma dont_inline on
 s32 fn_8015F7A0(s32 arg0, void *arg1, void *arg2)
 {
