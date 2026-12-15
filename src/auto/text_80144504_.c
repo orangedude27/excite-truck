@@ -140,7 +140,7 @@ void GXInitLightAttnA_80144B44(void *attn, f32 aa, f32 ab, f32 ac) {
 
 #pragma push
 #pragma scheduling full
-void mat3x4Copy(int *dst, const int *src) {
+/* Copy a 3x4 (48-byte) transform matrix from src into dst; used for camera/world matrices before transformPoint. */ void mat3x4Copy(int *dst, const int *src) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
