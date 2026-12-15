@@ -23,9 +23,11 @@ extern s32 showActiveWindowGroup(s32);
 extern s32 KERNEL_GetTimeMs(void);
 
 // Returns the base of the global table of UI layout names and menu messages (starts with "mem3line.lyt").
+#pragma dont_inline on
 void *fn_8023E5A8(void) {
     return lbl_80341CC8;
 }
+#pragma dont_inline off
 
 extern void *operatorNew(int, const char *);
 extern int stringListInit(int, int);
