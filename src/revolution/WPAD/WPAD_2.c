@@ -4482,7 +4482,7 @@ s32 WPADiRequestStatusAsync(s32 channel, s32 statusReportOut, void* commandCallb
 }
 
 /* Returns the WPAD motor/rumble-enabled setting (gWpadMotorEnabled) atomically. */
-void* getWpadMotorEnabled(void) {
+/* Atomically returns the cached WPAD motor (rumble) enabled flag, set by setWpadMotorEnabled. */ void* getWpadMotorEnabled(void) {
     BOOL interruptsEnabled = OSDisableInterrupts();
     void* motorMode = gWpadMotorEnabled;
     OSRestoreInterrupts(interruptsEnabled);
