@@ -77,7 +77,7 @@ extern u32 sPointerScreenY;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern s32 fn_80128668(void);
-s32 fn_80215E68(s32 value, s32 count) {
+s32 deletePooledObjectWhenDeleting(s32 value, s32 count) {
     /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
     if (value != 0 && count > 0) {
         fn_80128668();
