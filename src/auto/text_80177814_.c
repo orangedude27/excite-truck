@@ -43,7 +43,7 @@ extern int activeObjectCount;
 extern int raceStepCount;
 extern unsigned char gPendingTuningReset;
 __declspec(section ".data") extern long lbl_80331938;
-__declspec(section ".data") extern long lbl_8033192C;
+__declspec(section ".data") extern long phobStaticClassName;
 extern void constructWheelPhob(void *);
 extern void MemorySoundArchiveCtor(void);
 extern void applyVehicleTuning(void);
@@ -532,7 +532,7 @@ void fn_80178224(void) {
 /* Allocate the 0xD0-byte "PhobStatic" MemorySoundArchive and construct it.
    The freshly allocated object reaches the MemorySoundArchiveCtor constructor in r3. */
 void createPhobStaticSoundArchive(void) {
-    if (operatorNew(0xD0, &lbl_8033192C) != 0) {
+    if (operatorNew(0xD0, &phobStaticClassName) != 0) {
         MemorySoundArchiveCtor();
     }
 }
