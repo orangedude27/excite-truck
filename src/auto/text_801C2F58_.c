@@ -304,14 +304,14 @@ s32 parseInterludeWhoMask(char *who) {
     extern void Abend_Log(const char *, ...);
     extern s32 getVehicleSlotIndex(s32);
     extern s32 sPlayerCount;      // number of players in the game
-    extern s32 lbl_8055E808;      // player bit of the Eve leader
+    extern s32 sEveLeaderPlayerBit;      // player bit of the Eve leader
 
     if (strcmp(who, lbl_8055A95C) == 0) return 0;
     if (strcmp(who, lbl_8055A964) == 0) return -1;
     if (strcmp(who, lbl_8055A968) == 0) return 1 << (sPlayerCount - 1);
     if (strcmp(who, lbl_8055A970) == 0 || strcmp(who, lbl_8055A974) == 0) return 1;
     if (strcmp(who, lbl_8055A97C) == 0) return 1 << getVehicleSlotIndex(0);
-    if (strcmp(who, lbl_80336BC0) == 0) return 1 << lbl_8055E808;
+    if (strcmp(who, lbl_80336BC0) == 0) return 1 << sEveLeaderPlayerBit;
     if (strcmp(who, lbl_8055A984) == 0) {
         s32 playerMask = 0;
         s32 player;
@@ -506,7 +506,7 @@ extern char sInterludeValFileName[];
 extern char lbl_8055E7E8;
 extern char lbl_8055E7E9;
 extern char lbl_8055E7E3;
-extern s32 lbl_8055E808;
+extern s32 sEveLeaderPlayerBit;
 
 s32 getContestVarTable(void) {
     /* The contest being raced, looked up in the global contest table: returns
@@ -536,7 +536,7 @@ void fn_801C3D88(void *arg0) {
         *(f32 *)(p + 0x1248) = (unsigned)lbl_80562994;
         *(f32 *)(p + 0x1554) = (unsigned)lbl_80562994;
     }
-    lbl_8055E808 = 0;
+    sEveLeaderPlayerBit = 0;
     sTimelineEntryCount = 0;
     if (fn_8012C33C(arg0) != 0) {
         register void *obj = getValueFile(arg0);
@@ -580,7 +580,7 @@ void resetDebugActionTimeline(void) {
     lbl_8055E7E3 = 0;
     sTimelineCount = 0;
     sPlayerCount = 0;
-    lbl_8055E808 = 0;
+    sEveLeaderPlayerBit = 0;
     lbl_8055E7E4 = lbl_80562970;
     *(f32 *)&sPendingBannerState[2] = lbl_80562994;
     *(s32 *)&sPendingBannerState[0] = 0;
