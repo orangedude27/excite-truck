@@ -1127,7 +1127,7 @@ void fn_802655A4(void *obj) {
     *(float *)((char *)obj + 0x1C) = initialValue;
 }
 
-int destroyCreditsObject(int arg0, int arg1) {
+/* Clear the global credits-object pointer and free the object when requested; return it. */ int destroyCreditsObject(int arg0, int arg1) {
     extern void *gCreditsObject;
 #define currentObject gCreditsObject
     /* Destructor-like cleanup: clear current object pointer and free if requested. */
