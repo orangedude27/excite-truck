@@ -1196,7 +1196,7 @@ struct SetupStrings { char file; char _pad1[0x1B]; char m1C[0x28]; char m44[0x2C
 
 #pragma pop
 extern "C" void* __dt__Q36nw4hbm3snd11SoundPlayerFv(void*, s32);
-extern "C" void fn_800FA9E8(void*);
+extern "C" void resetSoundSubobjectQueue(void*);
 extern "C" void DestroyImpl__Q46nw4hbm3snd6detail8PoolImplFPvUl(void*, void*, u32);
 extern "C" void fn_800EE434(void*, void*, u32);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, s32, const char*, ...) __attribute__((noreturn));
@@ -2632,7 +2632,7 @@ extern "C" void fn_800FA7E0(void *self);
 extern "C" void Setup__Q46nw4hbm3snd6detail14StrmBufferPoolFPvUli(void *this_, void *buffer, u32 size, s32 count);
 
 #pragma use_lmw_stmw reset
-extern "C" void fn_800FA9E8(void* arg0);
+extern "C" void resetSoundSubobjectQueue(void* arg0);
 
 
 extern "C" void Free__Q44nw4r3snd6detail14StrmBufferPoolFPv(void *self, void *ptr) __attribute__((noinline)) {
