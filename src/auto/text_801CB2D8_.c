@@ -123,7 +123,7 @@ extern void resetAwardHandler(void);
     }
 }
 
-void resetAwardsAndRefreshFlags(void) {
+/* Unless a boot option or challenge task blocks it, reset the award handler and refresh every participant's racer flag. */ void resetAwardsAndRefreshFlags(void) {
     /* Unless a global pause/block guard is set, reset the stats handler state
        and refresh the flags of every active participant. */
     if (isBootOption400Set() || isChallengeTaskActive()) return;
