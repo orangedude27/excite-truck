@@ -17,7 +17,7 @@ extern u32 lbl_80486F30[];
 #define sParamTable lbl_80486F30 /* 28-byte tunable-parameter records */
 #define activeVehicle fn_801DDE78 /* currently selected vehicle value */
 #define TUNE_BLOCK_OFFSET 0x32C   /* offset to a vehicle's tunable-parameter block */
-/* One tunable-parameter record of sParamTable, as fn_801DDED0 gathers them. */
+/* One tunable-parameter record of sParamTable, as addTunableParamRecord gathers them. */
 typedef struct TunableParam {
     /* 0x00 */ const char *name;   // parameter name, the row's first column
     /* 0x04 */ const char *unit;   // unit suffix, printed after the value
@@ -31,7 +31,7 @@ s32 createSaveObject(void*);
 extern u32 gCarTable[];
 s32 getVehicleSlotIndex(s32);
 s32 fn_801DDE78(void);
-void fn_801DDED0(s32, f32*, s32, f32, f32, f32);
+void addTunableParamRecord(s32, f32*, s32, f32, f32, f32);
 s32 KERNEL_GetTimeMs(void);
 typedef struct DbgRec { s32 a; s32 b; s32 c; s32 d; f32 e; s32 f; s32 g; s32 h; } DbgRec;
 typedef s32 (*UnkFunc2)(void*, s32);
@@ -55,7 +55,7 @@ s32 fn_801DDEAC(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Appends one tunable-parameter record (name, unit, value pointer/value, min, max, step) to the garage overlay's entry table. */
-void fn_801DDED0(s32 name, f32* value, s32 unit, f32 min, f32 max, f32 step) {
+void addTunableParamRecord(s32 name, f32* value, s32 unit, f32 min, f32 max, f32 step) {
     u32* entry;
     s32 index = sParamCount;
     entry = &sParamTable[index * 7];
@@ -458,8 +458,8 @@ extern void applyVehicleTuning(s32);
 #pragma scheduling on
 
 typedef void (*ThunkFn)(s32, s32, s32);
-/* Drop the unused first argument and forward (name, value, unit) to fn_801DDED0. */
+/* Drop the unused first argument and forward (name, value, unit) to addTunableParamRecord. */
 void fn_801DE788(s32 unused, s32 name, s32 value, s32 unit) {
-    (*(void(*)(s32, f32*, s32))fn_801DDED0)(name, (f32*)value, unit);
+    (*(void(*)(s32, f32*, s32))addTunableParamRecord)(name, (f32*)value, unit);
 }
 

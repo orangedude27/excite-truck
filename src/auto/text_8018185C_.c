@@ -2557,7 +2557,7 @@ extern float lbl_80561F0C, lbl_80561F10, lbl_80561F14, lbl_80561F18;
 /* Offers every tunable physics parameter of the car `car` to the tuning
  * parameter collector `collector`, which records the value's address with its
  * display name, unit and its slider's minimum, maximum and step (see
- * fn_801DDED0).  fn_801DDF0C calls this whenever the selected car changes and
+ * addTunableParamRecord).  fn_801DDF0C calls this whenever the selected car changes and
  * then snaps each collected value to a multiple of its step.
  * The names come from the string blob at lbl_803322B0; the floats at
  * +0x32C..+0x440 of the car are the ones being tuned. */
