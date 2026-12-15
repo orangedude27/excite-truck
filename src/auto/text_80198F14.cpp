@@ -4391,17 +4391,17 @@ extern "C" void fn_801A1B9C(void* arg0) {
 
 extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
 #pragma scheduling invalid_target
-extern "C" void debugDrawCapsuleAxes(void* arg0) {
-    /* Submits this object's transform for debug drawing: uses a yellow tint when its
-     * counter at +0x20 is below 1000, otherwise a green tint. */
-    if (*(s32*)((u8*)arg0 + 0x20) < 1000) {
-        f32 halfExtentX = *(f32*)((u8*)arg0 + 0x24);
-        f32 halfExtentZ = *(f32*)((u8*)arg0 + 0x28);
-        debugDrawScaledTransformAxes(*(void**)((u8*)arg0 + 0xC), 0x40FFFF00, halfExtentX, halfExtentX, halfExtentZ);
+extern "C" void debugDrawCapsuleAxes(void* shape) {
+    /* Debug-draws a capsule shape's transform axes: yellow tint while its
+     * counter at +0x20 is below 1000, green afterwards. */
+    if (*(s32*)((u8*)shape + 0x20) < 1000) {
+        f32 halfExtentX = *(f32*)((u8*)shape + 0x24);
+        f32 halfExtentZ = *(f32*)((u8*)shape + 0x28);
+        debugDrawScaledTransformAxes(*(void**)((u8*)shape + 0xC), 0x40FFFF00, halfExtentX, halfExtentX, halfExtentZ);
     } else {
-        f32 halfExtentX = *(f32*)((u8*)arg0 + 0x24);
-        f32 halfExtentZ = *(f32*)((u8*)arg0 + 0x28);
-        debugDrawScaledTransformAxes(*(void**)((u8*)arg0 + 0xC), 0x4000FF80, halfExtentX, halfExtentX, halfExtentZ);
+        f32 halfExtentX = *(f32*)((u8*)shape + 0x24);
+        f32 halfExtentZ = *(f32*)((u8*)shape + 0x28);
+        debugDrawScaledTransformAxes(*(void**)((u8*)shape + 0xC), 0x4000FF80, halfExtentX, halfExtentX, halfExtentZ);
     }
 }
 #pragma scheduling on
