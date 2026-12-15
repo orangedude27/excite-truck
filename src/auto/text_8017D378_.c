@@ -372,7 +372,8 @@ extern float floatOnePointFive;
 long fn_8017EAF4(long);
 long fn_8017EAFC(long);
 long fn_8017EB04(long);
-void fn_8017DEE0(void *, long, long, short, float);
+typedef long fn_8017DEE0_ptr;
+void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float);
 /* Reset a ball body (vtable slot 0x10 of sBallBodyVtable): fully reset the object, snap it back to the spawn point of the object it follows, and clear moved/placed/needsReposition. When the game flags allow simulation (option bits 1 and 8), the follow-mode decision timer is also restarted 1.5 seconds into the future. */
 void resetBallBody(BallBody *body) {
     float spawnPos[3];
@@ -574,145 +575,120 @@ done:
 #pragma ppc_psq_save off
 void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
 {
-  extern int s_optionFlags;
-  float point[3];
-  float tmp[3];
-  float m[12];
-  float vx;
-  float vy;
-  float vz;
-  float *src = (float *) (((char *) arg0) + 0x224);
-  int flags;
-  int var_r3;
-  int var_r3_2;
-  int var_r3_3;
-  void *sub;
-  fn_8017D378();
-  *((float *) (((char *) arg0) + 0x124)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x128)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x12C)) = 0.0f;
-  *((short *) (((char *) arg0) + 0x6C)) = arg3;
-  ((int *) m)[0] = ((int *) arg1)[0];
-  *(((unsigned char *) arg0) + 0x1E9) = 1;
-  ((int *) m)[1] = ((int *) arg1)[1];
-  ((int *) m)[2] = ((int *) arg1)[2];
-  ((int *) m)[3] = ((int *) arg1)[3];
-  ((int *) m)[4] = ((int *) arg1)[4];
-  ((int *) m)[5] = ((int *) arg1)[5];
-  ((int *) m)[6] = ((int *) arg1)[6];
-  ((int *) m)[7] = ((int *) arg1)[7];
-  ((int *) m)[8] = ((int *) arg1)[8];
-  ((int *) m)[9] = ((int *) arg1)[9];
-  ((int *) m)[10] = ((int *) arg1)[10];
-  ((int *) m)[11] = ((int *) arg1)[11];
-  if (src == point)
-  {
-    vx = src[0];
-    vy = src[1];
-    vz = src[2];
-    point[0] = ((vz * m[6]) + (vy * m[3])) + (m[0] * vx);
-    point[1] = ((vx * m[1]) + (vy * m[4])) + (vz * ((0, m[7])));
-    point[2] = ((vy * m[5]) + (vx * m[2])) + (vz * m[8]);
-  }
-  else
-  {
-    point[0] = ((m[0] * src[0]) + (src[1] * m[3])) + (m[6] * src[2]);
-    point[1] = ((src[0] * m[1]) + (src[0, 1] * m[4])) + (src[2] * m[7]);
-    point[2] = ((m[5] * src[1]) + (m[2] * src[0])) + (m[8] * src[2]);
-  }
-  point[0] = point[0] + m[9];
-  point[1] = point[1] + m[10];
-  point[2] = point[2] + m[11];
-  m[9] = point[0];
-  m[10] = point[1];
-  m[11] = point[2];
-  *((int *) (((char *) arg0) + 0x3C)) = ((int *) m)[0];
-  *((int *) (((char *) arg0) + 0x40)) = ((int *) m)[1];
-  *((int *) (((char *) arg0) + 0x44)) = ((int *) m)[2];
-  *((int *) (((char *) arg0) + 0x48)) = ((int *) m)[3];
-  *((int *) (((char *) arg0) + 0x4C)) = ((int *) m)[4];
-  *((int *) (((char *) arg0) + 0x50)) = ((int *) m)[5];
-  *((int *) (((char *) arg0) + 0x54)) = ((int *) m)[6];
-  *((int *) (((char *) arg0) + 0x58)) = ((int *) m)[7];
-  *((int *) (((char *) arg0) + 0x5C)) = ((int *) m)[8];
-  *((int *) (((char *) arg0) + 0x60)) = ((int *) m)[9];
-  *((int *) (((char *) arg0) + 0x64)) = ((int *) m)[10 & 0xFFFFu];
-  *((int *) (((char *) arg0) + 0x68)) = ((int *) m)[11];
-  updateNodeTransform(arg0);
-  flags = s_optionFlags;
-  var_r3 = ((flags & 1) && (flags & 0x80)) ? (1) : (0);
-  if (var_r3 != 0)
-  {
-    *((float *) (((char *) arg0) + 0x118)) = 0.0f;
-    if (1)
-    {
-      *((float *) (((char *) arg0) + 0x11C)) = -19.62f;
+    extern int s_optionFlags;
+    typedef struct Mtx12 {
+        float m[12];
+    } Mtx12;
+    float point[3];
+    float tmp[3];
+    Mtx12 m;
+    float vx, vy, vz;
+    int flags;
+    int var_r3;
+    int var_r3_2;
+    int var_r3_3;
+    void *sub;
+
+    fn_8017D378();
+    *(float *)((char *)arg0 + 0x124) = 0.0f;
+    *(float *)((char *)arg0 + 0x128) = 0.0f;
+    *(float *)((char *)arg0 + 0x12C) = 0.0f;
+    ((BallBody *)arg0)->groundId = arg3;
+    ((BallBody *)arg0)->moved = 1;
+    m = *(const Mtx12 *)arg1;
+
+    if (point == ((BallBody *)arg0)->field224) {
+        vx = ((BallBody *)arg0)->field224[0];
+        vy = ((BallBody *)arg0)->field224[1];
+        vz = ((BallBody *)arg0)->field224[2];
+        point[0] = (vz * m.m[6]) + ((vx * m.m[0]) + (vy * m.m[3]));
+        point[1] = (vz * m.m[7]) + ((vx * m.m[1]) + (vy * m.m[4]));
+        point[2] = (vz * m.m[8]) + ((vx * m.m[2]) + (vy * m.m[5]));
+    } else {
+        point[0] = (((BallBody *)arg0)->field224[2] * m.m[6]) + ((((BallBody *)arg0)->field224[0] * m.m[0]) + (((BallBody *)arg0)->field224[1] * m.m[3]));
+        point[1] = (((BallBody *)arg0)->field224[2] * m.m[7]) + ((((BallBody *)arg0)->field224[0] * m.m[1]) + (((BallBody *)arg0)->field224[1] * m.m[4]));
+        point[2] = (((BallBody *)arg0)->field224[2] * m.m[8]) + ((((BallBody *)arg0)->field224[0] * m.m[2]) + (((BallBody *)arg0)->field224[1] * m.m[5]));
     }
-    *((float *) (((char *) arg0) + 0x120)) = 0.0f;
-  }
-  else
-  {
-    var_r3_2 = ((s_optionFlags & 1) && (flags & 0x10)) ? (1) : (0);
-    if (var_r3_2 != 0)
-    {
-      tmp[0] = (m[6] * 0.707f) + (m[3] * 0.4949f);
-      tmp[1] = ((0, m[7] * 0.707f)) + (m[4] * 0.4949f);
-      tmp[2] = (m[8] * 0.707f) + (m[5] * .4949f);
-      *((float *) (((char *) arg0) + 0x118)) = tmp[0] * (35.5556f * farg0);
-      *((float *) (((char *) arg0) + 0x11C)) = tmp[1] * (35.5556f * farg0);
-      *((float *) (((char *) arg0) + 0x120)) = tmp[2] * (35.5556f * farg0);
-      *((float *) (((char *) arg0) + 0x118)) += ((float *) arg2)[0];
-      *((float *) (((char *) arg0) - (-0x11C))) += ((float *) arg2)[1];
-      *((float *) (((char *) arg0) + 0x120)) += ((float *) arg2)[2];
+    point[0] = point[0] + m.m[9];
+    point[1] = point[1] + m.m[10];
+    point[2] = point[2] + m.m[11];
+    m.m[9] = point[0];
+    m.m[10] = point[1];
+    m.m[11] = point[2];
+    *(Mtx12 *)&((BallBody *)arg0)->rotation[0] = m;
+    updateNodeTransform(arg0);
+
+    flags = s_optionFlags;
+    var_r3 = ((flags & 1) && (flags & 0x80)) ? 1 : 0;
+    if (var_r3 != 0) {
+        ((BallBody *)arg0)->velocity.x = 0.0f;
+        ((BallBody *)arg0)->velocity.y = -19.62f;
+        ((BallBody *)arg0)->velocity.z = 0.0f;
+    } else {
+        var_r3_2 = ((s_optionFlags & 1) && (flags & 0x10)) ? 1 : 0;
+        if (var_r3_2 != 0) {
+            float scale;
+            float ax, ay, az;
+            float ix, iy, iz;
+            tmp[0] = (m.m[6] * 0.707f) + (m.m[3] * 0.4949f);
+            tmp[1] = (m.m[7] * 0.707f) + (m.m[4] * 0.4949f);
+            tmp[2] = (m.m[8] * 0.707f) + (m.m[5] * 0.4949f);
+            scale = 35.5556f * farg0;
+            ix = ((const Vec *)arg2)->x;
+            iy = ((const Vec *)arg2)->y;
+            iz = ((const Vec *)arg2)->z;
+            ((BallBody *)arg0)->velocity.x = tmp[0] * scale;
+            ((BallBody *)arg0)->velocity.y = tmp[1] * scale;
+            ((BallBody *)arg0)->velocity.z = tmp[2] * scale;
+            ax = ((BallBody *)arg0)->velocity.x + ix;
+            ay = ((BallBody *)arg0)->velocity.y + iy;
+            az = ((BallBody *)arg0)->velocity.z + iz;
+            ((BallBody *)arg0)->velocity.x = ax;
+            ((BallBody *)arg0)->velocity.y = ay;
+            ((BallBody *)arg0)->velocity.z = az;
+        } else {
+            float scale = 40.0f * farg0;
+            float ax = ((const Vec *)arg2)->x + (((BallBody *)arg0)->rotation[6] * scale);
+            float ay = ((const Vec *)arg2)->y + (((BallBody *)arg0)->rotation[7] * scale);
+            float az = ((const Vec *)arg2)->z + (((BallBody *)arg0)->rotation[8] * scale);
+            ((BallBody *)arg0)->velocity.x = ax;
+            ((BallBody *)arg0)->velocity.y = ay;
+            ((BallBody *)arg0)->velocity.z = az;
+            var_r3_3 = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
+            if (var_r3_3 != 0) {
+                ((BallBody *)arg0)->followMode = 0;
+                ((BallBody *)arg0)->decideTime = 1.5f + fn_8017D378();
+            }
+        }
     }
-    else
-    {
-      *((float *) (((char *) arg0) + 0x118)) = ((float *) arg2)[0] + ((*((float *) (((char *) arg0) + 0x54))) * (40.0f * farg0));
-      *((float *) (((char *) arg0) + 0x11C)) = ((float *) arg2)[1] + ((*((float *) (((char *) arg0) + 0x58))) * (40.0f * farg0));
-      *((float *) (((char *) arg0) + 0x120)) = ((float *) arg2)[2] + ((*((float *) (((char *) arg0) + 0x5C))) * (40.0f * farg0));
-      var_r3_3 = 11 * 0;
-      if ((s_optionFlags & 1) && (flags & 8))
-      {
-        var_r3_3 = 1;
-      }
-      if (var_r3_3 != 0)
-      {
-        *((int *) (((char *) arg0) + 0x1F0)) = 0;
-        *((float *) (((char *) arg0) + 0x1F4)) = 1.5f + fn_8017D378();
-      }
+
+    ((BallBody *)arg0)->placed = 1;
+    ((BallBody *)arg0)->needsReposition = 0;
+    sub = (void *)((BallBody *)arg0)->sound0;
+    if (sub != 0) {
+        ((BallBody *)arg0)->spawnPosA.x = point[0];
+        ((BallBody *)arg0)->spawnPosA.y = point[1];
+        ((BallBody *)arg0)->spawnPosA.z = point[2];
+        if (1.0f != *(float *)((char *)sub + 8)) {
+            *((unsigned char *)sub + 0x4D) = 1;
+            *(float *)((char *)sub + 8) = 1.0f;
+        }
+        sub = (void *)((BallBody *)arg0)->sound0;
+        *((unsigned char *)sub + 0x49) = 1;
+        *((unsigned char *)sub + 0x4B) = 0;
+        *((unsigned char *)sub + 0x4A) = 0;
     }
-  }
-  *(((unsigned char *) arg0) + 0x1FE) = 1;
-  *(((unsigned char *) arg0) + 0x1FC) = 0;
-  sub = *((void **) (((char *) arg0) + 0x218));
-  if (sub != 0)
-  {
-    *((float *) (((char *) arg0) + 0x200)) = point[0];
-    *((float *) (((char *) arg0) + 0x204)) = point[1];
-    *((float *) (((char *) arg0) + 0x208)) = point[2];
-    if (1.0f != (*((float *) (((char *) sub) + 8))))
-    {
-      *(((unsigned char *) sub) + 0x4D) = 1;
-      *((float *) (((char *) sub) + 8)) = 1.0f;
+    sub = (void *)((BallBody *)arg0)->sound1;
+    if (sub != 0) {
+        if (1.0f != *(float *)((char *)sub + 8)) {
+            *((unsigned char *)sub + 0x4D) = 1;
+            *(float *)((char *)sub + 8) = 1.0f;
+        }
+        sub = (void *)((BallBody *)arg0)->sound1;
+        *((unsigned char *)sub + 0x4A) = 0;
+        *((unsigned char *)sub + 0x4B) = 1;
+        *((unsigned char *)sub + 0x49) = 1;
     }
-    sub = *((void **) (((char *) arg0) + 0x218));
-    *(((unsigned char *) sub) + 0x49) = 1;
-    *(((unsigned char *) sub) + 0x4B) = 0;
-    *(((unsigned char *) sub) + 0x4A) = 0;
-  }
-  sub = *((void **) (((char *) arg0) + 0x21C));
-  if (sub != 0)
-  {
-    if (1.0f != (*((float *) (((char *) sub) + 8))))
-    {
-      *(((unsigned char *) sub) + 0x4D) = 1;
-      *((float *) (((char *) sub) + 8)) = 1.0f;
-    }
-    sub = *((void **) (((char *) arg0) + 0x21C));
-    *(((unsigned char *) sub) + 0x4A) = 0;
-    *(((unsigned char *) sub) + 0x4B) = 1;
-    *(((unsigned char *) sub) + 0x49) = 1;
-  }
 }
 #pragma ppc_psq_save reset
 #pragma dont_inline reset
