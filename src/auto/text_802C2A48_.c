@@ -122,7 +122,7 @@ void setViewScaleRange(float startValue, float endValue, float steps) {
 }
 
 /* Gets the stored view scale range values (start, end, rate). */
-void fn_802C2BB8(float *outStart, float *outEnd, float *outRate) {
+void getViewScaleRange(float *outStart, float *outEnd, float *outRate) {
     if (outStart != 0) {
         *outStart = *(float *)gViewScaleRange;
     }

@@ -68,7 +68,7 @@ extern int createParticleEffect(void *, const void *, const void *, ...);
 void drawEmittersByTexture(int);
 int setViewRangeEnabled(int);
 int setModelColor(int);
-void fn_802C2BB8(int *, int *, int *);
+void getViewScaleRange(int *, int *, int *);
 void setViewScaleRange(float, float, float);
 extern int gSavedTintDrawState[4];
 extern unsigned char gSavedScaleOnFlag;
@@ -518,55 +518,62 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
         entry->m_fadeAmount = sFloatZero;
 }
 #pragma push
-#pragma fp_relaxed on
-void fn_802AAD5C(int arg0, int arg1, int arg2) {
-    extern void fn_801E866C(int);
-    extern void DrawList_ResetAndBeginMode2(int);
-    extern void fn_802C8DBC(int);
-    extern void fn_802C8E00(unsigned int, int, float, float, float, float, float);
-    extern void fn_802C8E48(void);
-    extern void fn_802C8D74(void);
-    extern int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
-    extern const double lbl_80564A40;
-    extern float lbl_8055CC6C, sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A24, lbl_80564A30, lbl_80564A54;
-    union { double value; unsigned int words[2]; } conv;
+#pragma cplusplus on
+#pragma fp_relaxed off
+extern "C" void GetPlayerCarIndex(int);
+extern "C" void DrawList_ResetAndBeginMode2(int);
+extern "C" void beginDrawListPass(int);
+extern "C" void fn_802C8E00(unsigned int, int, float, float, float, float, float);
+extern "C" void DrawList_endMeshPass(void);
+extern "C" void DrawList_RestoreNormalMode(void);
+extern "C" int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
+extern "C" float lbl_8055CC6C;
+extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
+    struct LocalHelper {
+        static inline int roundInt(float x) {
+            return (int)(x < 0.0f ? x - 0.5f : 0.5f + x);
+        }
+        static inline unsigned int packColor(int a, int r, int g, int b) {
+            return (((unsigned int)(a & 0xFF)) << 24) | (((unsigned int)(r & 0xFF)) << 16) | (((unsigned int)(g & 0xFF)) << 8) | ((unsigned int)(b & 0xFF));
+        }
+    };
     float *arg;
     volatile float sp10, spC, sp8;
-    float temp_f2, temp_f0, temp_f4;
-    float temp_f31, temp_f30, temp_f29, temp_f28, temp_f27;
-    register double temp_f26;
-    int i, n, alpha, color;
+    int i;
     DrawList_ResetAndBeginMode2(lbl_8055CC60);
-    fn_801E866C(-1);
-    if (*(float *)((char *)arg1 + 0xCC) > lbl_80564A24) {
-        fn_802C8DBC(0x10);
-        temp_f31 = *(float *)((char *)arg1 + 0xC0);
-        temp_f26 = lbl_80564A40;
-        temp_f27 = lbl_80564A30;
-        temp_f28 = lbl_80564A54;
-        temp_f29 = sFloatZero;
-        temp_f30 = lbl_805649F4;
+    GetPlayerCarIndex(-1);
+    if (*(float *)((char *)arg1 + 0xCC) > 0.01f) {
+        float baseV;
+        beginDrawListPass(0x10);
+        baseV = *(float *)((char *)arg1 + 0xC0);
         arg = (float *)arg1;
         for (i = 0; i < 0x10; i++, arg += 3) {
-            sp8 = arg[0];
-            spC = arg[1];
-            n = 0;
-            if (i > 1) n = (0x10 - (i + 1)) / 2;
-            sp10 = arg[2];
-            conv.words[1] = (unsigned int)n ^ 0x80000000;
-            conv.words[0] = 0x43300000;
-            temp_f2 = (float)(conv.value - temp_f26) * temp_f27;
-            temp_f0 = lbl_8055CC6C * (temp_f2 * (temp_f28 * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
-            if (temp_f0 < temp_f29) temp_f0 -= temp_f30;
-            else temp_f0 = temp_f30 + temp_f0;
-            alpha = temp_f0;
-            color = ((unsigned char)lbl_8055CC74 << 24) | ((unsigned char)lbl_8055CC70 << 16) | ((unsigned char)lbl_8055CC78 << 8) | ((unsigned char)alpha);
-            temp_f4 = (i % 2) ? sFloatZero : lbl_805649FC;
-            fn_802C8E00(color, 1, sp8, spC, sp10, temp_f4, temp_f31 - temp_f2);
+            int n = 0;
+            float t, falpha;
+            int alpha;
+            unsigned char r, g, b;
+            unsigned int color;
+            float px = arg[0];
+            float py = arg[1];
+            float pz = arg[2];
+            sp8 = px;
+            spC = py;
+            sp10 = pz;
+            if (i > 1) {
+                n = (0x10 - (i + 1)) / 2;
+            }
+            r = lbl_8055CC70;
+            g = lbl_8055CC78;
+            b = lbl_8055CC74;
+            t = (float)n * 0.125f;
+            falpha = lbl_8055CC6C * (t * (255.0f * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
+            alpha = LocalHelper::roundInt(falpha);
+            color = LocalHelper::packColor(alpha, r, g, b);
+            fn_802C8E00(color, 1, sp8, spC, sp10, (i % 2) ? 0.0f : 1.0f, baseV - t);
         }
-        fn_802C8E48();
+        DrawList_endMeshPass();
     }
-    fn_802C8D74();
+    DrawList_RestoreNormalMode();
 }
 #pragma pop
 /* Reserved draw step in the stunt-car effect pass: receives the draw list, a
@@ -1032,7 +1039,7 @@ void fn_802AB770(int arg0) {
     extern double fn_8002EFB4(float, double);
     extern int setViewRangeEnabled(int);
     extern int setModelColor(int);
-    extern void fn_802C2BB8(int *, int *, int *);
+    extern void getViewScaleRange(int *, int *, int *);
     extern void setViewScaleRange(float, float, float);
     char *state;
     int obj;
@@ -1078,7 +1085,7 @@ void fn_802AB770(int arg0) {
     obj = *(int *)(state + 0xE8);
     gSavedScaleOnFlag = setViewRangeEnabled(1);
     gSavedTintDrawState[0] = setModelColor(obj);
-    fn_802C2BB8(&gSavedTintDrawState[1], &gSavedTintDrawState[2], &gSavedTintDrawState[3]);
+    getViewScaleRange(&gSavedTintDrawState[1], &gSavedTintDrawState[2], &gSavedTintDrawState[3]);
     setViewScaleRange(result, lbl_80564AAC + result, lbl_805649FC);
 }
 #pragma opt_lifetimes reset
@@ -1341,7 +1348,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 #define savedScaleOn gSavedScaleOnFlag     /* global-scale on/off flag that was set */
 #define Scale_SetOn setViewRangeEnabled       /* turn the global scale on/off, old state */
 #define Color_Set setModelColor         /* model colour, old colour */
-#define Scale_Get fn_802C2BB8         /* reads back (start, end, rate) */
+#define Scale_Get getViewScaleRange         /* reads back (start, end, rate) */
 #define Scale_Set setViewScaleRange         /* sets (start, end, rate) */
 #define TINT_SCALE_RANGE lbl_80564AAC /* 1000.0f: how far above scale it ramps */
 #define TINT_SCALE_RATE lbl_805649FC  /* 1.0f */
