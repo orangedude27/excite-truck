@@ -16620,7 +16620,7 @@ void fn_80085384(u8 *pCmdBuf, u8 scanEnable) {
 }
 
 /* RealName: btsnd_hcic_write_page_scan_activity */
-void btsndHcicWritePageScanActivity(u8 *cmdBuf, u16 interval, u16 window) {
+/* Build the HCI Write_Page_Scan_Activity command (opcode 0x0C1C, interval/window in 0.625 ms slots) in the caller's command-pool buffer and queue it with btu_hcif_send_cmd. */ void btsndHcicWritePageScanActivity(u8 *cmdBuf, u16 interval, u16 window) {
     ((u16 *)(cmdBuf + 2))[0] = 7;
     ((u16 *)(cmdBuf + 4))[0] = 0;
     cmdBuf[8] = 0x1C;
