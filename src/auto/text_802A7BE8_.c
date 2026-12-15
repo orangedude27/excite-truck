@@ -43,7 +43,7 @@ void fn_802A7C24(void) {
 }
 
 /* Empty subsystem init hook, called from resetAllEffectSystems's start-up sequence
- * (between fn_802A4C20 and initCarEffectEntries); does nothing in this build. */
+ * (between resetWeatherSystems and initCarEffectEntries); does nothing in this build. */
 void fn_802A7C64(void) {
 }
 
