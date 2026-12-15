@@ -168,7 +168,7 @@ void fn_8001B9F4(void) {
 #undef gMapMarkerRecords
 }
 #pragma scheduling reset
-s32 freeMapMarkerRecordIfAllocated(s32 ptr, s32 count) {
+/* Element destructor for the map-marker array: frees ptr via the mode-3 pool allocator when ptr is non-null and count is positive; returns ptr unchanged. */ s32 freeMapMarkerRecordIfAllocated(s32 ptr, s32 count) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) fn_80128668();
     return ptr;
