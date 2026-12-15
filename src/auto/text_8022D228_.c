@@ -323,12 +323,12 @@ void fn_8022DB34(void *gauge, char *text) {
     *(char *)((char *)processor + 0x18) = 0;
 }
 
-int destroyIfFlagged(int object, int deleteFlag) {
+/* FloatGauge scalar deleting destructor: free the gauge (fn_80128668, MemFreeRing source 3) when deleteFlag is positive, then return it. */ int destroyIfFlagged(int gauge, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (gauge != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return gauge;
 }
 
 /* A circular index selector: `index` walks [0, count) over parallel element arrays. */
