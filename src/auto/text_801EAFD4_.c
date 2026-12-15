@@ -551,7 +551,7 @@ void fn_801EB968(void) {
 
 }
 
-s32 cacheGetterResult(s32 *cacheSlot, s32 getter) {
+/* Call a zero-arg getter, store its result in the cache slot, and return that value. */ s32 cacheGetterResult(s32 *cacheSlot, s32 getter) {
     /* Calls a zero-argument getter, stores its result in a cache slot, and returns that value. */
     register s32 (*get)(void) = (s32 (*)(void))getter;
     register s32 *slot = cacheSlot;
