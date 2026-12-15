@@ -306,14 +306,8 @@ extern void initStatManagerBlock(void);
 /* Set up the stats/awards manager's stat block at startup, unless a boot option
    (bit 0x400) or an active challenge sub-task is holding the game in another mode. */
 void initStatManagerAtStartup(void) {
-#define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
-#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
-#define StatManager_InitBlock initStatManagerBlock /* build the manager's stat block once tables are loaded */
-    if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
-    StatManager_InitBlock();
-#undef BootOptionBit_400
-#undef ChallengeSubTask_Active
-#undef StatManager_InitBlock
+    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    initStatManagerBlock();
 }
 
 extern void updateAwardsResultPanel(void);
