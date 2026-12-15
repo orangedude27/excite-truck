@@ -126,7 +126,7 @@ double mslSqrt(float, float);
 #pragma processor 750
 // Scaled XZ-plane length of a Vec at `vec`: returns scale * sqrt(x*x + z*z),
 // using the IEEE sqrt helper (the second argument it is passed is ignored).
-float scaledXZLength(void *vec, float scale) {
+/* Scaled XZ-plane length of a Vec: scale * sqrt(x*x + z*z) via the IEEE sqrt helper (its second argument is ignored). */ float scaledXZLength(void *vec, float scale) {
     float x = *(float *)vec;
     float z = *(float *)((char *)vec + 8);
     float xSquared = x * x;
