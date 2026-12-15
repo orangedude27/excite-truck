@@ -423,7 +423,7 @@ extern "C" char lbl_80559D60[7];
 extern "C" void drawZoneHudPlayer(void *, int);
 extern "C" s32 isArenaEventActive(void);
   extern "C" u8 *getRegisteredObject(s32);
-  extern "C" u32 fn_8013D148(u8 *, f32);
+  extern "C" u32 findLastPathNodeAtOrBefore(u8 *, f32);
   extern "C" void *mrModelGetInstanceGroupList(s32);
   extern "C" void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
   
@@ -752,7 +752,7 @@ extern "C" s32 fn_8013CFF0(const f32 *arg0, const f32 *arg1, f32 *arg2) {
     return ret;
 }
 
-extern "C" u32 fn_8013D148(u8 *arg0, f32 arg1) {
+extern "C" u32 findLastPathNodeAtOrBefore(u8 *arg0, f32 arg1) {
     /* Return the last item whose key (+0x18) is <= arg1 in a 0x24-stride array. */
     #define itemCount (*(s32 *)arg0)
     #define itemBase  (*(u8 **)(arg0 + 4))
@@ -1903,8 +1903,8 @@ struct RenderData {
 extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
     struct VString { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *); };
     struct VStringFloat { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *, f32); };
-    struct RenderData { u32 f0; u32 f4; u32 f8; u32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; };
-    f32 delta, progress, normalized, scale, factor, f28, f27, f29;
+    struct RenderData { u32 f0; u32 pos[2]; u32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; };
+    f32 delta, progress, scale, normalized, factor, f28, f27, f29;
     register u8 *dataObj;
     register char *labels;
     s32 drawCount, active = 0;
@@ -1912,54 +1912,57 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
     void *result;
     void *firstResult;
     RenderData data;
-    f32 temp;
     enabled = *(s32 *)((u8 *)arg2 + 0x104);
     dataObj = (u8 *)arg2;
     labels = (char *)zoneHudLayout;
     if (enabled != 0) {
         delta = getGameElapsedSeconds(dataObj + 0xC8) - *(f32 *)(dataObj + 0xCC);
-        scale = kZeroScalar;
         active = 0;
-        if (delta >= kZeroScalar) {
+        if (delta >= 0.0f) {
             if (delta < *(f32 *)(dataObj + 0xC8)) active = 1;
         }
         if (active != 0) {
-            delta = (getTimerFraction((f32 *)(dataObj + 0xC8)) - lbl_80561498) / lbl_80561498;
-            factor = lbl_805614AC;
-            factor = factor < delta ? factor : delta;
-            factor = factor > kZeroScalar ? kZeroScalar : factor;
+            delta = (getTimerFraction((f32 *)(dataObj + 0xC8)) - 0.5f) / 0.5f;
+            factor = (1.0f < delta) ? 1.0f : delta;
+            factor = (factor > 0.0f) ? factor : 0.0f;
             scale = kZeroScalar + factor * lbl_805614AC;
-        } else scale = lbl_805614AC;
+        } else {
+            scale = 1.0f;
+        }
         delta = getCurrentGameTime() - *(f32 *)(dataObj + 0x84);
-        temp = *(f32 *)(lbl_8042FB3C + 0x24);
-        delta = (delta - temp - kZeroScalar) / (*(f32 *)(lbl_8042FB3C + 0x20) - kZeroScalar);
-        normalized = lbl_805614AC;
-        normalized = normalized < delta ? delta : normalized;
-        normalized = normalized > kZeroScalar ? kZeroScalar : normalized;
+        delta = delta - *(f32 *)(lbl_8042FB3C + 0x24);
+        delta = (delta - kZeroScalar) / (*(f32 *)(lbl_8042FB3C + 0x20) - kZeroScalar);
+        normalized = (1.0f < delta) ? 1.0f : delta;
+        normalized = (normalized > 0.0f) ? normalized : 0.0f;
         factor = normalized * lbl_805614BC;
-        progress = lbl_805614AC + factor;
+        progress = 1.0f + factor;
         firstResult = ((VStringFloat *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x394, factor);
         f28 = *(f32 *)((u8 *)firstResult + 0x10) * scale;
         f27 = *(f32 *)((u8 *)firstResult + 4);
         f29 = *(f32 *)((u8 *)firstResult + 8);
-        drawCount = (s32)(lbl_80561520 * progress);
+        drawCount = (s32)(360.0f * progress);
         if (drawCount > 0) {
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, kZeroScalar, lbl_80561524, lbl_80561528, kZeroScalar, kZeroScalar, lbl_805614AC, lbl_805614AC);
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, kZeroScalar, lbl_80561524, lbl_8056152C, kZeroScalar, kZeroScalar, lbl_805614AC, lbl_805614AC);
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, kZeroScalar, lbl_80561524 + lbl_80561528 * (f32)drawCount, lbl_8056152C, kZeroScalar, kZeroScalar, lbl_805614AC, lbl_805614AC);
+            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.01745329238474369f, 0.0f, 0.0f, 1.0f, 1.0f,
+                (unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0));
+            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
+                (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
+            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f + 0.01745329238474369f * (f32)drawCount, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
+                (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
         }
         ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0);
         result = ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0);
         data = *(RenderData *)result;
-        *(f32 *)&data.f4 = *(f32 *)((u8 *)firstResult + 4);
-        *(f32 *)&data.f8 = *(f32 *)((u8 *)firstResult + 8);
+        *(f32 *)&data.pos[0] = *(f32 *)((u8 *)firstResult + 4);
+        *(f32 *)&data.pos[1] = *(f32 *)((u8 *)firstResult + 8);
         fn_8013CB90(&data);
         fn_80147EE0(&data, scale);
-        delta = (progress - lbl_80561530) / lbl_80561534;
-        factor = lbl_805614AC;
-        factor = factor < delta ? delta : factor;
-        factor = factor > kZeroScalar ? kZeroScalar : factor;
-        drawArtPanel(&data, lerpPackedColor(0xFFFFFF, -1, lbl_805614AC + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
+        delta = (progress - 0.2f) / -0.2f;
+        factor = (1.0f < delta) ? 1.0f : delta;
+        factor = (factor > 0.0f) ? factor : 0.0f;
+        drawArtPanel(&data, lerpPackedColor(0xFFFFFF, -1, 1.0f + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
     }
 }
 #pragma scheduling on
@@ -3850,7 +3853,7 @@ extern "C" void fn_80142C5C(void *out, u8 *car) {
 }
 
 extern "C" u8 *getRegisteredObject(s32);
-extern "C" u32 fn_8013D148(u8 *, f32);
+extern "C" u32 findLastPathNodeAtOrBefore(u8 *, f32);
 extern "C" void *mrModelGetInstanceGroupList(s32);
 extern "C" u8 *fn_80142C9C(u8 *arg0, s32 arg1) {
     struct Object {
@@ -3868,7 +3871,7 @@ extern "C" u8 *fn_80142C9C(u8 *arg0, s32 arg1) {
     f32 value = *(f32 *)(object + 0x48);
     u8 *items = *(u8 **)(self + 0x64);
     u8 *item = *(u8 **)(items + 4) + index * 0x14;
-    u8 *result = (u8 *)fn_8013D148(item, value);
+    u8 *result = (u8 *)findLastPathNodeAtOrBefore(item, value);
 
     index = *(s32 *)(self + 0x68);
     items = *(u8 **)(self + 0x64);
