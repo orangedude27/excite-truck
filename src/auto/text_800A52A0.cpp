@@ -3396,7 +3396,7 @@ extern "C" s32 VFiPFCACHE_TouchPageForWrite(void *volume, s32 page, s32 setTimes
 #define dataPageList ((u8 *)volume + 0x1634)
 #define VFiPFCACHE_TouchPage touchCachePage
     /* Mark a data-cache page dirty after a write and flush it when required;
-       return the status clamped to <= 0 (0 on success). */
+       a negative status is clamped to 0. */
     s32 result = VFiPFCACHE_TouchPage(volume, dataPageList, page, setTimestamp);
     return result & ((s32)(-result | result) >> 31);
 #undef dataPageList
