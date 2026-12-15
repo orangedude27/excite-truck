@@ -4911,7 +4911,7 @@ extern "C" void fn_801A2674(void* obj, s32 param28, s32 param2C, f32 extent) {
 }
 
 extern f32 s_floatOne;
-extern "C" void fn_801A2684(const void *arg0, f32 *arg1, f32 *arg2) {
+extern "C" void computeSphereBounds(const void *arg0, f32 *arg1, f32 *arg2) {
     struct V3 {
         f32 x, y, z;
         inline V3(f32 a, f32 b, f32 c) {
