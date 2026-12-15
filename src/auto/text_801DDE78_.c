@@ -12,9 +12,9 @@ extern s32 sTunableParamCount;
 extern void* lbl_8055E9C8;
 extern void* lbl_8055E9CC;
 extern u32 lbl_80339478[];
-extern u32 lbl_80486F30[];
+extern u32 sTunableParamTable[];
 #define sParamCount sTunableParamCount /* number of records gathered in sParamTable */
-#define sParamTable lbl_80486F30 /* 28-byte tunable-parameter records */
+#define sParamTable sTunableParamTable /* 28-byte tunable-parameter records */
 #define activeVehicle fn_801DDE78 /* currently selected vehicle value */
 #define TUNE_BLOCK_OFFSET 0x32C   /* offset to a vehicle's tunable-parameter block */
 /* One tunable-parameter record of sParamTable, as addTunableParamRecord gathers them. */
@@ -95,7 +95,7 @@ void fn_801DDF0C(void)
     CarPhysics_registerTunables(value, &sp8);
     thr = lbl_80562BC4;
     off = lbl_80562BC0;
-    entry = (u8 *) lbl_80486F30;
+    entry = (u8 *) sTunableParamTable;
     i = 0;
     while (((long) i) < sTunableParamCount)
     {
@@ -174,7 +174,7 @@ void fn_801DDF0C(void)
 #define garageOverlay   lbl_8055E9C0 /* OverlayLayout made from "garage.val" */
 #define editRow         lbl_8055E9BC /* entry the up/down keys select */
 #define entrySet        lbl_8055E9C8 /* table the entry list was built from */
-#define entryCount      sTunableParamCount /* entries gathered in lbl_80486F30 */
+#define entryCount      sTunableParamCount /* entries gathered in sTunableParamTable */
 #define lastEditMs      lbl_8055E9CC /* ms of the last edit, see KERNEL_GetTimeMs */
 #define garageValName   lbl_80339478 /* "garage.val" */
 #define OverlayLayoutCreate createSaveObject /* OverlayLayout* by .val file name */
@@ -304,7 +304,7 @@ extern "C" void fn_801DE154(void) {
     thr = lbl_80562BC4;
     off = lbl_80562BC0;
     lim = lbl_80562BDC;
-    e = (u8 *)lbl_80486F30 - 0x1C;
+    e = (u8 *)sTunableParamTable - 0x1C;
     i = -1;
     while (i < sTunableParamCount) {
         lineA.a = ra.a;
