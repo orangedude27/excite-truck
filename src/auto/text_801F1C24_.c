@@ -1306,7 +1306,7 @@ void fn_801F37EC(void) {
     Abend_Panic(kAmbientColorPanic);
 #undef kAmbientColorPanic
 }
-int freeObjectOnDeleteFlag9(int object, int deleteFlag) {
+/* CodeWarrior deleting-destructor helper: when the delete flag is set, free the object through the ring free helper (allocation source 3), then return it. */ int freeObjectOnDeleteFlag9(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
