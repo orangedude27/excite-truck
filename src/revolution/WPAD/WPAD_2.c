@@ -3709,7 +3709,7 @@ void wpadStopFastSync(void) { fn_8006AC4C(); }
 void fn_8005EE74(WUDSyncDeviceCallback pCallback) { WUDSetSyncSimpleCallback(pCallback); }
 
 /* Get the HID device handle for the specified channel (interrupt-protected). */
-u8 WPADGetDeviceHandle(s32 chan)
+/* Return the HID device handle of the given controller channel (interrupt-protected). */ u8 WPADGetDeviceHandle(s32 chan)
 {
     WPADCB* controlBlock = gWPADCBs[chan];
     BOOL interruptsDisabled = OSDisableInterrupts();
