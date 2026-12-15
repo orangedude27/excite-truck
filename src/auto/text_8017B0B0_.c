@@ -26,14 +26,14 @@ extern float PSVECDotProduct(const void *, const void *);
 extern float s_floatEpsilon[];
 typedef struct Vec { float x, y, z; } Vec;
 
-void *constructPhob(void *arg0) {
+/* Initialize a Phob object: run stream-object setup, clear the state fields at +0x184/+0x1E8, install its vtable. */ void *constructPhob(void *phob) {
     /* Initialize the object: run base setup, clear state fields, and set its vtable. */
 #define vtable lbl_80331CC4
     initStreamObject();
-    *(int *)((char *)arg0 + 0x184) = 0;
-    *(char **)arg0 = vtable;
-    *((char *)arg0 + 0x1E8) = 0;
-    return arg0;
+    *(int *)((char *)phob + 0x184) = 0;
+    *(char **)phob = vtable;
+    *((char *)phob + 0x1E8) = 0;
+    return phob;
 #undef vtable
 }
 
