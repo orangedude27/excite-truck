@@ -2023,7 +2023,7 @@ void* fn_801B2ED4(void) {
     return sDeitySlotCutoff;
 }
 
-s32 fn_801B2EDC(s32 arg0, s32 arg1) {
+s32 initDeitySlotAtIndex(s32 arg0, s32 arg1) {
     /* Compute the element at sDeitySlotTable + (arg0 << 7), initialize it via initDeitySlot, and return it. */
     void *var_r31;
 
