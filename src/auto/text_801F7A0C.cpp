@@ -906,12 +906,12 @@ extern "C" int sprintf(char *, const char *, ...);
     return object;
 }
 
-/* Deleting-destructor helper: free the object through the ring free helper (allocation source 3) when deleteFlag is set, then return it. */ extern "C" s32 deletePlacedObjectInit(s32 object, s32 deleteFlag) {
+/* Scalar deleting destructor for the placed-object init vtable: free via operator delete when deleting, return the object. */ /* Deleting-destructor helper: free the object through the ring free helper (allocation source 3) when deleteFlag is set, then return it. */ extern "C" s32 deletePlacedObjectInit(s32 obj, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (obj != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return obj;
 }
 
 extern "C" void *sSoundDITag;
