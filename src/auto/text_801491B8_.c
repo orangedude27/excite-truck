@@ -5337,7 +5337,7 @@ void fn_801552C8(void **vtableSlot) {
     *vtableSlot = (void *)&lbl_8032E160;
 }
 
-s32 destroyObjectOnDelete(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting destructor: free the object with operator delete when deleteFlag > 0, then return it. */ s32 destroyObjectOnDelete(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
