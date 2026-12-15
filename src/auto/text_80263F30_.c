@@ -371,7 +371,7 @@ void* fn_80264580(void) {
 
 #pragma dont_inline on
 /* Return the current credits clock (+0x20) when the credits object's gate (+0x18) is near zero, else -1. */
-float fn_80264588(void) {
+float getCreditsClock(void) {
     extern int creditsGateIsOpen(void);
     extern float lbl_80563BF4;
 #define sCurrentObject  sCreditsObject
@@ -997,7 +997,7 @@ typedef struct FireText {
     signed char saved;
     float now;
 
-    now = fn_80264588(); /* the credits clock */
+    now = getCreditsClock(); /* the credits clock */
     if (now < item->startTime) return;
     typed = lbl_80563C18 * (now - item->startTime); /* how many characters are up by now */
     UIStyle_getTextBounds(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
