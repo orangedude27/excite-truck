@@ -290,7 +290,7 @@ static inline void Mtx3MultVec(void *argOut, void *argIn, void *argMtx) {
 extern "C" int fn_801E320C(int, int);
 extern "C" void *createModelHandle(int, int, int);
 extern "C" void getNodeWorldTranslation(void *, void *);
-extern "C" void fn_801E323C(void *);
+extern "C" void destroyModelHandle(void *);
 extern "C" int MRModel_GetResourceName(int);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" char lbl_803369A0[];
@@ -307,7 +307,7 @@ extern "C" void fn_801B8CC0(float *arg0, int arg1, int *arg2, float *arg3, float
         p = createModelHandle(arg1, (int)arg2, -1);
         if (p != 0) {
             getNodeWorldTranslation(arg0, p);
-            fn_801E323C(p);
+            destroyModelHandle(p);
         }
     } else {
         result = MRModel_GetResourceName(arg1);

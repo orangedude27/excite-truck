@@ -784,7 +784,7 @@ extern void *operatorNew(int, const char *);
 extern void MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
 extern void *createModelHandle(void *, const char *, int);
 extern float *fn_801E3630(void *);
-extern void fn_801E323C(void *);
+extern void destroyModelHandle(void *);
 extern void *fn_801AE180(void);
 extern void *fn_8019FFD8(void *, void *, void *);
 extern void fn_801A0258(void *, V3 *, V3 *, float, float, float, float, float);
@@ -874,7 +874,7 @@ extern "C" void fn_80182DF4(void *arg0) {
         node->values[6] = zero; node->values[7] = zero; node->values[8] = zero;
         node->values[5] = zero;
         node->next = self->pushNodes; self->pushNodes = node;
-        fn_801E323C(handle);
+        destroyModelHandle(handle);
     }
     minY = minY > lbl_80561D40 ? minY : lbl_80561D40;
     pos = self->pos;

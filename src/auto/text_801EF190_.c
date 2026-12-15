@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_801E323C(void*);
+extern void destroyModelHandle(void*);
 extern void MRModel_ReleaseModel(void*);
 extern void fn_80128668(void*);
 extern void *operatorNew(int, const char *);
@@ -66,19 +66,19 @@ void **createXrayContext(void **arg0, void *arg1) {
    clear the handle pointer, and optionally free the pointer itself. */
 int *destroyXrayContext(int *contextPtr, int freeContext) {
     if (contextPtr != 0) {
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[2]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[3]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[6]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[4]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[5]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[7]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[2]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[3]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[6]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[4]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[5]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[7]);
         MRModel_ReleaseModel((void *)((int *)(*(volatile int *)contextPtr))[1]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[11]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[12]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[15]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[13]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[14]);
-        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[16]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[11]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[12]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[15]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[13]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[14]);
+        destroyModelHandle((void *)((int *)(*(volatile int *)contextPtr))[16]);
         MRModel_ReleaseModel((void *)((int *)(*(volatile int *)contextPtr))[10]);
         MRModel_ReleaseModel((void *)((int *)(*(volatile int *)contextPtr))[0]);
         fn_80128668((void *)*(volatile int *)contextPtr);

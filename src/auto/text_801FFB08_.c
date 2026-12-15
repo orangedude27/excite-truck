@@ -360,7 +360,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     return o;
 }
 #pragma pop
-extern int fn_801E323C(int);
+extern int destroyModelHandle(int);
 extern int destroyTexPatternAnimation(int);
 extern int fn_801E598C(int);
 extern int MRModel_ReleaseModel(int);
@@ -368,10 +368,10 @@ extern int fn_80128668(void *);
 /* Destroys/releases the resources owned by an object and then frees the object itself. */
 /* Destroys the driver visual's owned resources (helper handles, model, texture-pattern animation) and frees the object. */ void destroyDriverObject(int *driver) {
     if (driver != 0) {
-        fn_801E323C(driver[7]);
-        fn_801E323C(driver[8]);
-        fn_801E323C(driver[9]);
-        fn_801E323C(driver[10]);
+        destroyModelHandle(driver[7]);
+        destroyModelHandle(driver[8]);
+        destroyModelHandle(driver[9]);
+        destroyModelHandle(driver[10]);
         destroyTexPatternAnimation(driver[0]);
         fn_801E598C(driver[3]);
         MRModel_ReleaseModel(driver[2]);

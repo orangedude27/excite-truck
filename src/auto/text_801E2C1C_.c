@@ -298,7 +298,7 @@ s32 fn_801E320C(s32 name, s32 outValue) {
 }
 
 /* Releases the referenced resource if present, then returns the handle object to its pool. */
-void fn_801E323C(s32 *handle) {
+void destroyModelHandle(s32 *handle) {
     s32 resource = *handle;
     if (resource != -1) {
         MRModel_ReleaseModel(resource);
@@ -306,7 +306,7 @@ void fn_801E323C(s32 *handle) {
     objectPoolFree((s32)gJointPool, handle);
 }
 
-#pragma push
+#pragma processor 750
 #pragma opt_propagation off
 void computeWorldTransform(void *out, void *in, s32 arg2) {
     struct Matrix { s32 m[9]; };
@@ -318,7 +318,7 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
         struct Vector vec1;
         struct Transform parent;
     } local;
-    void *next = ((void **)in)[1];
+    void *next = ((void *const *)in)[1];
     if (next != 0) {
         computeWorldTransform(&local.parent, next, arg2);
     } else {
@@ -335,9 +335,7 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
         register s32 a2;
         register s32 a1;
         register s32 a0;
-        s32 temp;
-        temp = src[0];
-        a0=temp; a1=src[1]; a2=src[2]; a3=src[3];
+        a0=src[0]; a1=src[1]; a2=src[2]; a3=src[3];
         a4=src[4]; a5=src[5]; a6=src[6]; a7=src[7];
         a8=src[8]; a9=src[9]; a10=src[10]; a11=src[11];
         ((s32 *)&local.parent)[0]=a0; ((s32 *)&local.parent)[1]=a1; ((s32 *)&local.parent)[2]=a2; ((s32 *)&local.parent)[3]=a3;
@@ -351,7 +349,6 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
     ((struct Transform *)out)->m = local.result.m;
     ((struct Transform *)out)->v = local.result.v;
 }
-#pragma pop
 void computeNodeWorldTransform(void *outTransform, void *node) {
     /* World transform of a model node when there is no extra base transform: compose
      * the node's local 3x3 matrix + translation with its parent chain starting from

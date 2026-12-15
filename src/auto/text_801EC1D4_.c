@@ -44,7 +44,7 @@ void MRModel_ReleaseModel(long);
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 void fn_80128668(void*);
-void fn_801E323C(void);
+void destroyModelHandle(void);
 void drawVehiclesForPass(long, long);
 long GetPlayerCarIndex(long);
 long fn_801E89C8(long);
@@ -155,12 +155,12 @@ extern "C" void setupGaugeFromConfig(void *outp, void *obj, int arg2, char *name
 #pragma scheduling invalid_target
 #pragma dont_inline __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448
 /* Destructor for J3DUMtxAnmCacheTableBase: if it holds a cache object pointer,
- * free it via fn_801E323C, then delete this object when shouldDelete > 0. */
+ * free it via destroyModelHandle, then delete this object when shouldDelete > 0. */
 long __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448(long this_, long shouldDelete) {
     if (this_ != 0) {
         long cache = *(long *)this_;
         if (cache != 0) {
-            ((void (*)(long))fn_801E323C)(cache);
+            ((void (*)(long))destroyModelHandle)(cache);
         }
         if (shouldDelete > 0) fn_80128668((void *)this_);
     }
@@ -467,8 +467,8 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
         }
 
         MRModel_ReleaseModel(*(long *)((char *)renderObject + 0x178));
-        ((void (*)(long))fn_801E323C)(*(long *)((char *)renderObject + 0x17C));
-        ((void (*)(long))fn_801E323C)(*(long *)((char *)renderObject + 0x180));
+        ((void (*)(long))destroyModelHandle)(*(long *)((char *)renderObject + 0x17C));
+        ((void (*)(long))destroyModelHandle)(*(long *)((char *)renderObject + 0x180));
         destroyDriverObject(*(long *)((char *)renderObject + 0x184));
 
         cursor = renderObject;
