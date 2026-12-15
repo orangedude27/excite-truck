@@ -111,7 +111,7 @@ int *getTMHParamValueField(int params) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void fn_801F1D68(void) {
+void createGenericObject(void) {
 #define RegisterClassSlot operatorNew
 #define GenericTag lbl_8055B118
 #define GenericVtable lbl_8033A9E8
