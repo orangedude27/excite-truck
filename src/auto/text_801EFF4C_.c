@@ -1181,7 +1181,7 @@ void *initWorldObject(void *object, int initRecord) {
     return object;
 }
 #pragma scheduling on
-int fn_801F1A70(int object, int deleteFlag) {
+int deleteObjectIfDeleting37(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668(object);
