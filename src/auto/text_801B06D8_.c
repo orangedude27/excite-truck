@@ -1353,7 +1353,7 @@ extern "C" void queryActiveDeityNode(void *node, s32 paramA, s32 paramB, s32 *ou
     ((DeityNodeQuery *)gPrimaryObject)->queryNode(paramA, paramB, *(s32 *)((u8 *)node + 0x60), (u8 *)node + 0x7C, outResult);
 }
 #pragma cplusplus on
-extern "C" void fn_801B1FEC(void *deitySlot, s32 nodeIndex, s32 value, s32 *result) {
+extern "C" void evaluateActiveDeityNode(void *deitySlot, s32 nodeIndex, s32 value, s32 *result) {
     /* Ask the active deity/AI-truck controller to evaluate a track node for the
      * given 0x80-byte deity slot, returning its outcome through *result. */
     *result = 0;
