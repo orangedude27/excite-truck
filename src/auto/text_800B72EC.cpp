@@ -10147,19 +10147,13 @@ extern "C" void fn_800C64E8(u32 ptr) {
     fn_800C6CE8(gHomeButton);
 }
 
-/* HBMShutdownHomeButtonManager (shutdownHomeButtonController): tears down the Home Button
- * (HBM / homebutton) manager instance — runs its destructor, frees the
- * instance from the HBM allocator, clears the singleton pointer, and destroys
- * the HBM heap. */
+/* Tears down the Home Button manager: runs the instance's destructor, frees it
+ * from the HBM allocator, clears the singleton pointer, and destroys the HBM heap. */
 extern "C" void shutdownHomeButtonController(void) {
-#define s_homeButtonInstance gHomeButton
-#define s_hbmAllocator gHomeButtonAllocatorPtr
-    deleteHomeButtonController(s_homeButtonInstance, -1);
-    MEMFreeToAllocator(s_hbmAllocator, s_homeButtonInstance);
-    s_homeButtonInstance = NULL;
-    MEMDestroyExpHeap((MEMiHeapHead*)s_hbmAllocator->heap);
-#undef s_homeButtonInstance
-#undef s_hbmAllocator
+    deleteHomeButtonController(gHomeButton, -1);
+    MEMFreeToAllocator(gHomeButtonAllocatorPtr, gHomeButton);
+    gHomeButton = NULL;
+    MEMDestroyExpHeap(gHomeButtonAllocatorPtr->heap);
 }
 
 /* Runs Home Button manager initialization on the singleton home-button instance. */
