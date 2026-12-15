@@ -10,7 +10,7 @@ extern int lbl_804892A8[];
 #pragma opt_propagation off
 /* Initializes the module state block (lbl_804892A8) and registers its init
  * guard with fn_8000D838. */
-void fn_80209D04(void) {
+void initModuleStateDefaults(void) {
 #define moduleInitState lbl_8055EDB0
 #define moduleState     lbl_804892A8
     int initialValue;
@@ -27,4 +27,4 @@ void fn_80209D04(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED384 = fn_80209D04;
+DECL_SECTION(".ctors") funcptr_t D_802ED384 = initModuleStateDefaults;

@@ -1,6 +1,6 @@
 // engsnd — engine sound ("engsnd: skipping %s", rpm_factor).
 // Recovered TU window 0x80209448..0x80209D04+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_80209D04 (+ .ctors slot 0x802ED384) remains in
+// Static-init thunk initModuleStateDefaults (+ .ctors slot 0x802ED384) remains in
 // auto/text_80209D04_.c pending a promotion pass.
 #include <types.h>
 
