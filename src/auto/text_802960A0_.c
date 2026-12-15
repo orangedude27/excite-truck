@@ -72,7 +72,7 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
 // True when a parsed list entry's virtual name is "default" (case-insensitive).
 #pragma push
 #pragma cplusplus on
-extern "C" int isDefaultName(void *node) {
+/* True if the object's name equals the default name "default". */ extern "C" int isDefaultName(void *node) {
     class NameNode {
     public:
         virtual char *getName();
