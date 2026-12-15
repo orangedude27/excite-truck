@@ -4296,7 +4296,7 @@ extern void rfc_send_rpn(void *p_mcb, s32 dlci, s32 is_command, u8 *p_pars, s32 
 extern void rfc_send_credit(void *p_mcb, UINT8 credits, UINT8 credit);
 
 
-extern u8 fn_80095084();
+extern u8 rfc_validate_fcs();
 extern char lbl_80319DD8[];
 __declspec(section ".sdata") extern char lbl_80559090[];
 __declspec(section ".sdata") extern char lbl_80559098[];
@@ -4360,7 +4360,7 @@ extern u8 fn_8009504C(u16 length, u8 *buffer);
 
 #pragma push
 #pragma scheduling on
-extern u8 fn_80095084();
+extern u8 rfc_validate_fcs();
 
 #pragma pop
 extern char lbl_80319EB0[];
