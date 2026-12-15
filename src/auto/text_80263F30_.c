@@ -97,7 +97,7 @@ enum {
 
 extern char lbl_80346338[];      /* credits string table, see above */
 extern int lbl_8055C450;         /* char *creditsMovieName -> "credits.bik" */
-extern unsigned char lbl_8055F450; /* set while the credits may be skipped (read by creditsAdvanceRequested) */
+extern unsigned char creditsSkipFlag; /* set while the credits may be skipped (read by creditsAdvanceRequested) */
 
 extern int fn_8020A69C(void);
 extern void musicRequestSong(int);
@@ -140,7 +140,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     register int keepGoing asm("r27");
     register int fadeOutOrIndex asm("r26") = fadeOut; /* the .val walk index takes over below */
     register int doFadeIn asm("r25") = fadeIn;
-    lbl_8055F450 = skip;
+    creditsSkipFlag = skip;
     prevSong = fn_8020A69C();
     musicRequestSong(1);
     if (fadeOutOrIndex != 0) {
@@ -1301,7 +1301,7 @@ extern void requestFade(int);
 extern char fadeOutTrailName[];
 #define sFadeOutTrailName fadeOutTrailName /* "fade_out" trail/achievement name */
 extern void *gCreditsObject;
-extern unsigned char lbl_8055F450;
+extern unsigned char creditsSkipFlag;
 int fn_80128668(void);
 #pragma push
 #pragma small_data off
@@ -1373,7 +1373,7 @@ extern void checkFadeOutTrailDone(void);
 /* True when a credits transition is pending (the current object's +0x20 flag) or the credits are skippable; false otherwise. */
 int creditsAdvanceRequested(void) {
 #define currentObject gCreditsObject
-#define gCreditsSkipFlag lbl_8055F450
+#define gCreditsSkipFlag creditsSkipFlag
     int result = 1;
     void *obj = currentObject;
     int transitionPending = 0;
