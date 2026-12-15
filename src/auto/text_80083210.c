@@ -5390,7 +5390,7 @@ void btu_task_msg_handler(void) {
     extern void fn_8007DEF4(void *);       /* SCO data: freed straight away */
     extern void btm_rmt_name_request_timeout(void);         /* remote name request timed out */
     extern void fn_8007AD38(void);         /* timer type 8: nothing to do */
-    extern void fn_80095518(void *);       /* RFCOMM MFC / port timeout */
+    extern void rfcProcessTimeout(void *);       /* RFCOMM MFC / port timeout */
     extern void fn_8007141C(void);         /* bta_sys_timer_update() */
     extern void sdp_conn_timeout(tCONN_CB *);
 
@@ -5488,7 +5488,7 @@ void btu_task_msg_handler(void) {
                     break;
                 case BTU_TTYPE_RFCOMM_MFC:
                 case BTU_TTYPE_RFCOMM_PORT:
-                    fn_80095518(p_tle);
+                    rfcProcessTimeout(p_tle);
                     break;
                 case BTU_TTYPE_BTU_CMD_CMPL:
                     btu_hcif_cmd_timeout();
@@ -25395,7 +25395,7 @@ void rfc_check_mcb_active(void *p_mcb) {
 }
 
 /* Match note: widening the halfword state and guarding non-12 values preserves the signed checks and tail-call order. */
-void fn_80095518(void *p_tle) {
+void rfcProcessTimeout(void *p_tle) {
     /* RFCOMM timer callback (BTE rfcomm_process_timeout): the TIMER_LIST_ENT's event
        field (+0x14) holds the BTU timer type. For a port timer (12) dispatch a timeout
        to the port state machine, and for an MFC timer (11) to the multiplexer state
