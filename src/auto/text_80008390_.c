@@ -135,7 +135,7 @@ extern float lbl_805601DC;
 extern float lbl_805601E0;
 extern float lbl_805601E4;
 extern void beginCscriptMovieRecording(void);
-extern void fn_80278318(void);
+extern void endCscriptMovieRecording(void);
 extern int fn_80278358(void);
 extern void queueMoviePlayback(char *);
 extern void fn_802787E4(void);
@@ -666,7 +666,7 @@ void fn_80008F98(void)
           break;
 
         case 0x30:
-          fn_80278318();
+          endCscriptMovieRecording();
           __AXDSPInitCallback_801769E0();
           restartPhysicsFade();
           if ((code & 0xFFFF) == 0x30)

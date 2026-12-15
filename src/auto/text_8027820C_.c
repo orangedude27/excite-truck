@@ -113,7 +113,7 @@ void beginCscriptMovieRecording(void) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-void fn_80278318(void) {
+void endCscriptMovieRecording(void) {
 #define sRecording       cscriptRecording /* 1 while keyframes are being captured */
 #define sPlayPending     moviePlayPending /* a movie is queued to play back */
 #define sPlayingBack     moviePlayingBack /* 1 while the captured movie plays */
