@@ -49,7 +49,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define STR_ALL        lbl_8055A964 /* "all" - default for a name list */
 #define set_text_entry setDebugTextEntryActive  /* (1) clear the line and edit it, (0) close it */
 #define menu_action_idle fn_801C6CB0 /* the menu's do-nothing action, back to it once an item ran */
-#define menu_action_active fn_801C6CBC /* the action installed while the text field is being edited */
+#define menu_action_active showNearestObjectIndex /* the action installed while the text field is being edited */
 #define FLOAT_ZERO lbl_80562970 /* 0.0f */
 #define STR_INVALID_TIME lbl_80336F0C /* "Invalid time change!!!" - rejected offset message */
 #define FLOAT_FIVE lbl_805629B4 /* 5.0f: default z of an interlude position */
@@ -1764,7 +1764,7 @@ void fn_801C6CB4(void) {
 }
 
 #pragma inline off
-void fn_801C6CBC(void) {
+void showNearestObjectIndex(void) {
     /* Appends the nearest-index result for the debug reference position to the debug text buffer. */
 #define debugTextBuffer consoleLine
 #define debugTextFormat lbl_8055AA4C
@@ -2104,12 +2104,12 @@ void addSoundSampleToTimeline(void) {
 }
 
 #pragma auto_inline off
-/* Enable the debug text/menu mode and install fn_801C6CBC as the active handler. */
+/* Enable the debug text/menu mode and install showNearestObjectIndex as the active handler. */
 void fn_801C78D8(void) {
     lbl_8055E83C = 1;
     setDebugTextEntryActive(1);
     lbl_8055E83A = 1;
-    lbl_8055E868 = fn_801C6CBC;
+    lbl_8055E868 = showNearestObjectIndex;
 }
 
 void fn_801C791C(void) {
@@ -2408,8 +2408,8 @@ void fn_801C811C(void) {
     lbl_8055E860 = lbl_805629B4;
     lbl_8055E85C = lbl_80562970;
     sTextFieldFlag = 1;
-    sMenuAction = fn_801C6CBC;
-    set_text_entry(1, fn_801C6CBC, lbl_805629B4);
+    sMenuAction = showNearestObjectIndex;
+    set_text_entry(1, showNearestObjectIndex, lbl_805629B4);
 }
 
 void fn_801C8150(void) {
