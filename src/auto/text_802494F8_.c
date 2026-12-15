@@ -621,15 +621,15 @@ void *listRecordDeletingDestructor(void *self, s32 deleteFlag) {
 
 #pragma push
 #pragma scheduling invalid_target
-void selectListItemByKey(void *arg0, s32 arg1, s32 arg2) {
+/* Search the list's inline entries (count at +0x14, entries at +0x20, stride 0xC) for the key pair (key0, key1) and store the match's index at +0x10; do nothing when no entry matches. */ void selectListItemByKey(void *list, s32 key0, s32 key1) {
     /* Search entries starting at +0x20 (stride 0xC) for a pair (arg1,arg2) and set the
      * selected index at +0x10 to the match's position; does nothing if not found. */
-    s32 count = *(s32 *)((char *)arg0 + 0x14);
-    char *entry = (char *)arg0;
+    s32 count = *(s32 *)((char *)list + 0x14);
+    char *entry = (char *)list;
     s32 index = 0;
     while (count-- > 0) {
-        if (arg1 == *(s32 *)(entry + 0x20) && arg2 == *(s32 *)(entry + 0x24)) {
-            *(s32 *)((char *)arg0 + 0x10) = index;
+        if (key0 == *(s32 *)(entry + 0x20) && key1 == *(s32 *)(entry + 0x24)) {
+            *(s32 *)((char *)list + 0x10) = index;
             return;
         }
         entry += 0xC;
