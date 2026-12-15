@@ -50,7 +50,7 @@ typedef struct {
     /* 0x2B8 */ f32 value;        // lbl_80562A08 (-999) while unset
     /* 0x2BC */ u8 hasValue;
     /* 0x2BD */ u8 pad2BD[3];
-    /* 0x2C0 */ s32 state;        // fn_801CE75C tests it for 3
+    /* 0x2C0 */ s32 state;        // statManagerIsComplete tests it for 3
     /* 0x2C4 */ f32 unknown2C4;
     /* 0x2C8 */ void *pool;       // 0x74-byte records, resetAnimPlayer clears +0x68
     /* 0x2CC */ void *actor[3];   // a reset sets their +0x4A and clears +0x4C
@@ -334,17 +334,17 @@ void fn_801CB844(void) {
 #undef StatManager_Update
 }
 
-extern int fn_801CE75C(void);
+extern int statManagerIsComplete(void);
 s32 areAwardStatsReady(void) {
     /* Gate the awards screen asks before letting the confirm button (event 0x58)
      * move it out of its waiting step (handleAwardsScreenMessage, state 1 -> 2 -> 3): 1 when
      * there is nothing left to wait for.  The award stat manager is not running
      * at all while the boot option bit 0x400 is set or the challenge sub-task
      * manager has a sub-task up, and otherwise the wait is over once the stat
-     * manager has finished - its block state 3, or nothing loaded (fn_801CE75C). */
+     * manager has finished - its block state 3, or nothing loaded (statManagerIsComplete). */
 #define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
 #define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
-#define StatManager_IsComplete fn_801CE75C
+#define StatManager_IsComplete statManagerIsComplete
     if ((BootOptionBit_400() != 0) || (ChallengeSubTask_Active() != 0)) {
         return 1;
     }
@@ -2065,7 +2065,7 @@ void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
 }
 
 /* RealName: StatManager_IsComplete (stat manager unavailable, or its block state has reached 3). */
-int fn_801CE75C(void) {
+int statManagerIsComplete(void) {
 #define StatManager_IsUnavailable statManagerIsUnavailable
 #define sStatManager sStatHandler
     if (StatManager_IsUnavailable() != 0) {
@@ -2085,7 +2085,7 @@ extern void destroyEntrySetHolder(void *, int);
 #define sStatManager sStatHandler
 struct StatBlock {
     char pad0[0x2C0];
-    s32 state;            /* 0x2C0: block state, 3 once it is done (fn_801CE75C) */
+    s32 state;            /* 0x2C0: block state, 3 once it is done (statManagerIsComplete) */
     f32 field2C4;         /* 0x2C4 */
     void *entrySet;       /* 0x2C8: set of 0x74-byte stat entries, freed by destroyEntrySetHolder */
     void *statObjects[3]; /* 0x2CC, 0x2D0, 0x2D4: stat objects with a virtual destroy */
