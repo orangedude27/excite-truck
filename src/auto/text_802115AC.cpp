@@ -45,7 +45,7 @@ extern "C" void *memset(void *, int, unsigned long);
 extern "C" void HomeMenu_setMode(int);
 extern "C" void stringListDestroy(s32, s32);
 extern "C" void uiTableDestroy(s32, s32);
-extern "C" void fn_8022DB94(s32, s32);
+extern "C" void destroyIfFlagged(s32, s32);
 extern "C" void destroyNameTable(s32, s32);
 extern "C" void fn_8021676C(void);
 extern "C" void fn_8022A7D0(void);
@@ -297,152 +297,255 @@ extern "C" s32 fn_80211678(u8 *obj) {
     return ((s8) *obj - 0x24) == 0;
 }
 
-extern "C" void fn_80211690(s32 arg0) {
-    const char *base = (const char *)lbl_8033CAE8;
-    S12Ptr tbl;
-    S3Word w3;
-    char buf58[0x40];
-    char buf38[0x20];
-    char buf18[0x20];
-    s32 sp8;
-    s32 isZero;
-    s32 notZero;
-    s32 i, j;
-    const char *r25;
-    char **srow;
-    s32 *drow;
-    initSimpleHeap();
-    lbl_8055EF40 = arg0;
-    isZero = arg0 == 0;
-    notZero = isZero == 0;
-    lbl_8055EF18 = fn_80128314(0);
-    lbl_8055EF08 = 1;
-    if (isZero == 0) {
-        queueAndWaitForResourceSet(base + 0x128);
-        if (notZero != 0) advanceProgressMessage();
-    }
-    startUIMusic();
-    if (isZero == 0) loadUiFont();
-    tbl = lbl_802F9E68;
-    srow = tbl.v;
-    drow = lbl_80490528;
-    for (i = 0; i < 3; i++) {
-        char **s = srow;
-        s32 *d = drow;
-        for (j = 0; j < 4; j++) {
-            char *art = *s;
-            if (isZero != 0) {
-                if (i == 2 && (u32)j <= 1)
-                    *d = gxGetImageArt(art);
-                else
-                    *d = 0;
-            } else {
-                *d = gxGetImageArt(art);
-            }
-            s++;
-            d++;
-        }
-        srow += 4;
-        drow += 4;
-    }
-    if (isZero == 0) {
-        lbl_8055EF1C = ArtSetGet(base + 0x138);
-        lbl_8055EF20 = ArtSetGet(base + 0x148);
-    }
-    sFrameDeltaTime = lbl_80563434;
-    fn_8022A5E4();
-    resetUiWindowGroupState();
-    if (isZero == 0) {
-        void *p = operatorNew(0x14, base + 0x158);
-        if (p != 0) p = stringListInit(p, 0x20, 0x40);
-        lbl_8055EF24 = (s32)p;
-        p = operatorNew(0x14, base + 0x168);
-        if (p != 0) p = stringListInit(p, 8, 0x40);
-        lbl_8055EF28 = (s32)p;
-        for (i = 0; i < 0x20; i++) {
-            s32 k;
-            sprintf(buf58, base + 0x17C, i + 1);
-            k = (i % 4) - 1;
-            if (k < 0) k = 0;
-            stringListAppend(lbl_8055EF24, buf58, k);
-        }
-        for (i = 0; i < 8; i++) {
-            sprintf(buf38, base + 0x188, i);
-            stringListAppend(lbl_8055EF28, buf38, i * 4);
-        }
-        sp8 = lbl_80563430;
-        p = operatorNew(0x30, base + 0x194);
-        if (p != 0) p = uiCreateTable(p, 0x14, 1, &sp8);
-        lbl_8055EF2C = (s32)p;
-        for (i = 0; i < *(s32 *)(lbl_8055EF2C + 0xC); i++) {
-            sprintf(buf18, base + 0x1A4, i + 1);
-            UITable_WriteCell(lbl_8055EF2C, i, 0, buf18, i % 3);
-        }
-        p = operatorNew(0x1C, base + 0x1B0);
-        if (p != 0) p = initTagProcessorFields(p, base + 0xE8, base + 0x108, 8, 0);
-        lbl_8055EF30 = (s32)p;
-        w3 = lbl_802F9E98;
-        p = operatorNew(0x48, base + 0x1C4);
-        if (p != 0) p = stringListInitNames(p, w3.w, 3, 0);
-        lbl_8055EF34 = (s32)p;
-    } else {
-        lbl_8055EF24 = 0;
-        lbl_8055EF28 = 0;
-    }
-    memset(gUiSoundGroups, 0, 0xC0);
-    if (arg0 == 1) {
-        Ent18 *e = (Ent18 *)gUiSoundGroups;
-        const char *s = base + 0x1D8;
-        ((Ent18 *)gUiSoundGroups)[0].name = base + 0x1E8; e[0].f = lbl_80563438; memset(e[0].v, 0, 0x10);
-        e[2].name = s;            e[2].f = lbl_80563438; memset(e[2].v, 0, 0x10);
-        e[3].name = base + 0x1F4; e[3].f = lbl_80563438; memset(e[3].v, 0, 0x10);
-        e[1].name = base + 0x200; e[1].f = lbl_8056343C; memset(e[1].v, 0, 0x10);
-        e[4].name = base + 0x20C; e[4].f = lbl_80563438; memset(e[4].v, 0, 0x10);
-        e[5].name = base + 0x21C; e[5].f = lbl_8056343C; memset(e[5].v, 0, 0x10);
-        e[6].name = s;            e[6].f = lbl_80563438; memset(e[6].v, 0, 0x10);
-        e[7].name = s;            e[7].f = lbl_80563438; memset(e[7].v, 0, 0x10);
-    } else {
-        Ent18 *e = (Ent18 *)gUiSoundGroups;
-        const char *s = base + 0x238;
-        ((Ent18 *)gUiSoundGroups)[0].name = base + 0x228; e[0].f = lbl_80563438; memset(e[0].v, 0, 0x10);
-        e[2].name = s;            e[2].f = lbl_80563438; memset(e[2].v, 0, 0x10);
-        e[3].name = s;            e[3].f = lbl_80563438; memset(e[3].v, 0, 0x10);
-        e[1].name = s;            e[1].f = lbl_80563438; memset(e[1].v, 0, 0x10);
-        e[4].name = base + 0x248; e[4].f = lbl_80563438; memset(e[4].v, 0, 0x10);
-        e[5].name = 0;            e[5].f = lbl_80563438; memset(e[5].v, 0, 0x10);
-        e[6].name = base + 0x258; e[6].f = lbl_80563438; memset(e[6].v, 0, 0x10);
-        e[7].name = base + 0x264; e[7].f = lbl_80563438; memset(e[7].v, 0, 0x10);
-    }
+extern "C" void fn_80211690(s32 arg0)
+{
+  char **srow;
+  const char *base = (const char *) lbl_8033CAE8;
+  int drow_index;
+  S12Ptr tbl;
+  S3Word w3;
+  char buf58[0x40];
+  char buf38[0x20];
+  char buf18[0x20];
+  s32 sp8;
+  s32 isZero;
+  s32 notZero;
+  s32 i;
+  s32 i_b;
+  s32 j;
+  const char *r25;
+  initSimpleHeap();
+  j = arg0;
+  lbl_8055EF40 = j;
+  isZero = arg0 == 0;
+  notZero = isZero == 0;
+  lbl_8055EF18 = fn_80128314(0);
+  lbl_8055EF08 = 1;
+  if (isZero == 0)
+  {
+    queueAndWaitForResourceSet(base + 0x128);
+    if (notZero != 0)
     {
-        Ent18 *e = (Ent18 *)gUiSoundGroups;
-        for (i = 0; i < 8; i++, e++) {
-            if (e->name != 0) {
-                for (j = 0; j < 4; j++)
-                    e->v[j] = createSoundObject(e->name, 0);
-            }
-        }
+      advanceProgressMessage();
     }
-    lbl_8055EF3C = -1;
-    lbl_8055EF38 = (void *)-1;
-    if (notZero != 0) dropProgressMessage(base + 0x274, 0);
+  }
+  startUIMusic();
+  if (isZero == 0)
+  {
+    loadUiFont();
+  }
+  tbl = lbl_802F9E68;
+  srow = tbl.v;
+  drow_index = 0;
+  for (i_b = 0; i_b < 3; i_b++)
+  {
+    s32 *d = (lbl_80490528 + drow_index);
+    char **s = srow;
+    for (j = 0; j < 4; j++)
     {
-        const char *src = lbl_8055B6B0;
-        char *dst = (char *)base;
-        s32 n = 0x64;
-        for (;;) {
-            char c = *src++;
-            *dst++ = c;
-            if (c != 0) {
-                if (--n > 0) continue;
-                dst[-1] = 0;
-            }
-            break;
+      char *art = *s;
+      if (isZero != 0)
+      {
+        if ((i_b == 2) && (((u32) j) <= 1))
+        {
+          *d = gxGetImageArt(art);
         }
+        else
+        {
+          *d = 0;
+        }
+      }
+      else
+      {
+        *d = gxGetImageArt(art);
+      }
+      d++;
+      s++;
     }
-    r25 = (const char *)&lbl_8055B718;
-    if (isZero != 0) r25 = base + 0x280;
-    Abend_Log(base + 0x28C, r25, (fn_80128314(0) - lbl_8055EF18) / 1024);
-    HomeMenu_setMode(1);
+
+    drow_index += 4;
+    srow += 4;
+  }
+
+  if (isZero == 0)
+  {
+    lbl_8055EF1C = ArtSetGet(base + 0x138);
+    lbl_8055EF20 = ArtSetGet(base + 0x148);
+  }
+  sFrameDeltaTime = lbl_80563434;
+  fn_8022A5E4();
+  resetUiWindowGroupState();
+  if (isZero == 0)
+  {
+    void *p = operatorNew(0x14, base + 0x158);
+    if (p != 0)
+    {
+      p = stringListInit(p, 0x20, 0x40);
+    }
+    lbl_8055EF24 = (s32) p;
+    p = operatorNew(0x14, base + 0x168);
+    if (p != 0)
+    {
+      p = stringListInit(p, 8, 0x40);
+    }
+    lbl_8055EF28 = (s32) p;
+    for (i = 0; i < 0x20; i++)
+    {
+      s32 k;
+      sprintf(buf58, base + 0x17C, i + 1);
+      k = (i % 4) - 1;
+      if (k < 0)
+      {
+        k = 0;
+      }
+      stringListAppend(lbl_8055EF24, buf58, k);
+    }
+
+    for (i = 0; i < 8; i++)
+    {
+      sprintf(buf38, base + 0x188, i);
+      stringListAppend(lbl_8055EF28, buf38, i * 4);
+    }
+
+    sp8 = lbl_80563430;
+    p = operatorNew(0x30, base + 0x194);
+    if (p != 0)
+    {
+      p = uiCreateTable(p, 0x14, 1, &sp8);
+    }
+    lbl_8055EF2C = (s32) p;
+    for (i = 0; i < (*((s32 *) (lbl_8055EF2C + 0xC))); i++)
+    {
+      sprintf(buf18, base + 0x1A4, i + 1);
+      UITable_WriteCell(lbl_8055EF2C, i, 0, buf18, i % 3);
+    }
+
+    p = operatorNew(0x1C, base + 0x1B0);
+    if (p != 0)
+    {
+      p = initTagProcessorFields(p, base + 0xE8, base + 0x108, 8, 0);
+    }
+    lbl_8055EF30 = (s32) p;
+    w3 = lbl_802F9E98;
+    p = operatorNew(0x48, base + 0x1C4);
+    if (p != 0)
+    {
+      p = stringListInitNames(p, w3.w, 3, 0);
+    }
+    lbl_8055EF34 = (s32) p;
+  }
+  else
+  {
+    lbl_8055EF24 = 0;
+    lbl_8055EF28 = 0;
+  }
+  memset(gUiSoundGroups, 0, 0xC0);
+  if (arg0 == 1)
+  {
+    const char *s = base + 0x1D8;
+    Ent18 *e = (Ent18 *) gUiSoundGroups;
+    ((Ent18 *) gUiSoundGroups)[0].name = base + 0x1E8;
+    e[0].f = lbl_80563438;
+    memset(e[0].v, 0, 0x10);
+    e[2].name = s;
+    e[2].f = lbl_80563438;
+    memset(e[2].v, 0, 0x10);
+    e[3].name = base + 0x1F4;
+    e[3].f = lbl_80563438;
+    memset(e[3].v, 0, 0x10);
+    e[1].name = base + 0x200;
+    e[1].f = lbl_8056343C;
+    memset(e[1].v, 0, 0x10);
+    e[4].name = base + 0x20C;
+    e[4].f = lbl_80563438;
+    memset(e[4].v, 0, 0x10);
+    e[5].name = base + 0x21C;
+    e[5].f = lbl_8056343C;
+    memset(e[5].v, 0, 0x10);
+    e[6].name = s;
+    e[6].f = lbl_80563438;
+    memset(e[6].v, 0, 0x10);
+    e[7].name = s;
+    e[7].f = lbl_80563438;
+    memset(e[7].v, 0, 0x10);
+  }
+  else
+  {
+    Ent18 *e = (Ent18 *) gUiSoundGroups;
+    const char *s = base + 0x238;
+    ((Ent18 *) gUiSoundGroups)[0].name = base + 0x228;
+    e[0].f = lbl_80563438;
+    memset(e[0].v, 0, 0x10);
+    e[2].name = s;
+    e[2].f = lbl_80563438;
+    memset(e[2].v, 0, 0x10);
+    e[3].name = s;
+    e[3].f = lbl_80563438;
+    memset(e[3].v, 0, 0x10);
+    e[1].name = s;
+    e[1].f = lbl_80563438;
+    memset(e[1].v, 0, 0x10);
+    e[4].name = base + 0x248;
+    e[4].f = lbl_80563438;
+    memset(e[4].v, 0, 0x10);
+    e[5].name = 0;
+    e[5].f = lbl_80563438;
+    memset(e[5].v, 0, 0x10);
+    e[6].name = base + 0x258;
+    e[6].f = lbl_80563438;
+    memset(e[6].v, 0, 0x10);
+    e[7].name = base + 0x264;
+    e[7].f = lbl_80563438;
+    memset(e[7].v, 0, 0x10);
+  }
+  {
+    Ent18 *e = (Ent18 *) gUiSoundGroups;
+    for (i = 0; i < 8; i++, e++)
+    {
+      if (e->name != 0)
+      {
+        for (j = 0; j < 4; j++)
+        {
+          e->v[j] = createSoundObject(e->name, 0);
+        }
+
+      }
+    }
+
+  }
+  lbl_8055EF3C = -1;
+  lbl_8055EF38 = (void *) (-1);
+  if (notZero != 0)
+  {
+    dropProgressMessage(base + 0x274, 0);
+  }
+  {
+    char *dst = (char *) base;
+    const char *src = lbl_8055B6B0;
+    s32 n = 0x64;
+    for (;;)
+    {
+      char c = *(src++);
+      *(dst++) = c;
+      if (c != 0)
+      {
+        if ((--n) > 0)
+        {
+ do { continue; } while (0);
+        }
+        dst[-1] = 0;
+      }
+      break;
+    }
+
+  }
+  r25 = (const char *) (&lbl_8055B718);
+  if (isZero != 0)
+  {
+    r25 = base + 0x280;
+  }
+  Abend_Log(base + 0x28C, r25, (fn_80128314(0) - lbl_8055EF18) / 1024);
+  HomeMenu_setMode(1);
 }
 
 #pragma use_lmw_stmw off
@@ -479,7 +582,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (lbl_8055EF24 != 0) { stringListDestroy(lbl_8055EF24, 1); lbl_8055EF24 = 0; } /* 0x20 entries */
     if (lbl_8055EF28 != 0) { stringListDestroy(lbl_8055EF28, 1); lbl_8055EF28 = 0; } /* 8 entries */
     if (lbl_8055EF2C != 0) { uiTableDestroy(lbl_8055EF2C, 1); lbl_8055EF2C = 0; }
-    if (lbl_8055EF30 != 0) { fn_8022DB94(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
+    if (lbl_8055EF30 != 0) { destroyIfFlagged(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
     if (lbl_8055EF34 != 0) { destroyNameTable(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
     /* Back down the three subsystems startUIMusic, fn_8022A5E4 and resetUiWindowGroupState started. */
     fn_8021676C();

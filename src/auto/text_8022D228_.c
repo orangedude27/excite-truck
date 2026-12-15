@@ -323,7 +323,7 @@ void fn_8022DB34(void *gauge, char *text) {
     *(char *)((char *)processor + 0x18) = 0;
 }
 
-int fn_8022DB94(int object, int deleteFlag) {
+int destroyIfFlagged(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
