@@ -11,7 +11,7 @@ extern float GetPlayerSpeed(int);
 extern float fn_802C9A4C(float);
 extern void scaleClipPlanes(float);
 extern void DrawList_ResetAndBeginMode2(int);
-extern int fn_801E5370(int, int, float);
+extern int beginMeshPassMode3(int, int, float);
 extern void fn_8028D7C0(int);
 extern void fn_801E58FC(void);
 extern void DrawList_RestoreNormalMode(void);
@@ -87,7 +87,7 @@ void fn_8028CF50(void) {
         for (defIndex = 0; defIndex < *(volatile int *)&sSkidHandlerCount; defIndex++) {
             if (skidDef[6] > 1) {
                 DrawList_ResetAndBeginMode2(skidDef[0]);
-                if (fn_801E5370(skidDef[6], 4, widthScale * GetPlayerSpeed(-1)) != 0) {
+                if (beginMeshPassMode3(skidDef[6], 4, widthScale * GetPlayerSpeed(-1)) != 0) {
                     fn_8028D7C0(defIndex);
                     fn_801E58FC();
                 }
@@ -664,6 +664,7 @@ extern float getGameTimeSeconds(void);
 extern void fn_8028D89C(void *, int, float);
 #pragma cplusplus on
 void fn_8028DDF0(register void *arg0, register int arg1) {
+  double temp;
     typedef struct {
         int *items;
         int index;
@@ -683,7 +684,8 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
     float abs;
 
     value = readFrameTime();
-    abs = (float)__fabs((double)value);
+    temp = (double)value;
+    abs = (float)__fabs(temp);
     if (abs <= s_floatEpsilon[0])
         return;
 
@@ -691,8 +693,8 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
     result = getGameTimeSeconds();
     slot = lbl_804B3490;
     i = 0;
+    invalid = -1;
     while (i < arg1) {
-        invalid = -1;
         if (entry->f8 < threshold &&
             (void *)(unsigned long)entry->items[0x19] == (void *)slot[entry->index] &&
             entry->c != 0) {

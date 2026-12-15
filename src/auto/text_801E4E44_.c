@@ -121,56 +121,53 @@ extern f32 lbl_80562D44, lbl_80562D48;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
-{
-  u8 *baseptr = (u8 *) batchVertices;
-  Unk801E4E44Vertex *vertices = (Unk801E4E44Vertex *) baseptr;
-  f32 *center = (f32 *) (((u8 *) ((Unk801E4E44Vertex *) baseptr)) + 0x700);
-  s32 count;
-  s32 index;
-  s32 base;
-  if (((batchVertexCount + 4) > 60) || ((batchIndexCount + 6) > 174))
-  {
-    flushMeshBatch();
-  }
-  count = (base = batchVertexCount) + 3;
-  {
-    f32 c0 = center[count * 0];
-    f32 c1 = center[1];
-    Unk801E4E44Vertex *v3 = &vertices[base + 3];
-    Unk801E4E44Vertex *v2 = &vertices[base + 2];
-    f32 c2 = center[2];
-    f32 c3 = center[3];
-    Unk801E4E44Vertex *v0 = &vertices[base];
-    Unk801E4E44Vertex *v1 = &vertices[(base & 0xFFFFu) + 1];
-    f32 temp;
-    temp = arg0 - c3;
-    v0->x = temp; v0->y = arg1; v0->z = arg2;
-    v1->x = arg0 + c3; v1->y = arg1; v1->z = arg2;
-    v2->x = v0->x + c0; v2->y = v0->y + c1; v2->z = v0->z + c2;
-    v3->x = v1->x + c0; v3->y = v1->y + c1; v3->z = v1->z + c2;
-    v2->unk_0x10 = lbl_80562D44; v0->unk_0x10 = lbl_80562D44;
-    v3->unk_0x10 = lbl_80562D48; v0->unk_0x14 = lbl_80562D48;
-    v1->unk_0x10 = lbl_80562D48; v2->unk_0x14 = lbl_80562D48;
-    v3->unk_0x14 = lbl_80562D44; v1->unk_0x14 = lbl_80562D44;
-  }
-  if (count > 2)
-  {
-    index = batchIndexCount;
-    *((u16 *) ((((u8 *) vertices) + 0x5a0) + (index * 2))) = (base + 3) - 3;
-    *((0, (u16 *) ((((u8 *) vertices) + 0x5a0) + (((index & 0xFFFF) + 1) * 2)))) = count - 2;
-    *((u16 *) ((((u8 *) vertices) + 0x5a0) + ((index + 2) * 2))) = count - 1;
-    batchIndexCount = (((((((index & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) + (((3 & 0xFFFFu) & 0xFFFFu) & 0xFFFFu);
-  }
-  batchVertexCount = count - (-1);
-  if ((count + 1) > 2)
-  {
-    index = batchIndexCount;
-    *((u16 *) ((((u8 *) vertices) + 0x5a0) + (index * 2))) = ((base & 0xFFFFu) + 3) - 2;
-    batchIndexCount = index + 3;
-    *((u16 *) ((((u8 *) vertices) + 0x5a0) + ((((char) index) + 1) * 2))) = count - 1;
-    *((u16 *) ((0x5a0 + ((u8 *) vertices)) + ((index + 2) * 2))) = base + 3;
-  }
+void fn_801E5174(f32 x, f32 y, f32 z) {
+    Unk801E4E44Vertex *v0, *v1, *v2, *v3;
+    s32 temp;
+
+    temp = batchVertexCount + 4;
+    if (temp > 60 || batchIndexCount + 6 > 174) {
+        flushMeshBatch();
+    }
+
+    v0 = &batchVertices[batchVertexCount];
+    v0->x = x - batchCenter[3];
+    v0->y = y;
+    v0->z = z;
+
+    v1 = &batchVertices[batchVertexCount + 1];
+    v1->x = x + batchCenter[3];
+    v1->y = y;
+    v1->z = z;
+
+    v2 = &batchVertices[batchVertexCount + 2];
+    v2->x = v0->x + batchCenter[0];
+    v2->y = v0->y + batchCenter[1];
+    v2->z = v0->z + batchCenter[2];
+
+    v3 = &batchVertices[batchVertexCount + 3];
+    v3->x = v1->x + batchCenter[0];
+    v3->y = v1->y + batchCenter[1];
+    v3->z = v1->z + batchCenter[2];
+
+    v0->unk_0x10 = v2->unk_0x10 = lbl_80562D44;
+    v1->unk_0x10 = v3->unk_0x10 = lbl_80562D48;
+    v0->unk_0x14 = v1->unk_0x14 = lbl_80562D48;
+    v2->unk_0x14 = v3->unk_0x14 = lbl_80562D44;
+
+    batchVertexCount += 3;
+    if (batchVertexCount > 2) {
+        sMeshIndices[batchIndexCount++] = batchVertexCount - 3;
+        sMeshIndices[batchIndexCount++] = batchVertexCount - 2;
+        sMeshIndices[batchIndexCount++] = batchVertexCount - 1;
+    }
+
+    batchVertexCount++;
+    if (batchVertexCount > 2) {
+        sMeshIndices[batchIndexCount++] = batchVertexCount - 3;
+        sMeshIndices[batchIndexCount++] = batchVertexCount - 2;
+        sMeshIndices[batchIndexCount++] = batchVertexCount - 1;
+    }
 }
 #pragma pop
 /* End the current mesh pass: flush/compact the vertex and index buffers
@@ -183,7 +180,7 @@ void endPointBatch(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-s32 fn_801E5370(s32 value, s32 lastIndex, f32 scale) {
+s32 beginMeshPassMode3(s32 value, s32 lastIndex, f32 scale) {
     /* Begin a mode-3 mesh pass: clear the vertex/index counters, seed the state (value, index limit + 1, scale), and report success. */
     batchVertexCount = 0;
     batchIndexCount = 0;
