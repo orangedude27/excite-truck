@@ -754,7 +754,7 @@ void *BinkMovie_FreeNoop(void) {
 /* Allocate the BinkMovie object (0x228 bytes, tagged with the "BinkMovie" name
  * block at sBinkMovieNameTag) and seed its first word with its initial state; the
  * returned pointer is picked up by the caller that opens the movie. */
-/* BinkMovie_Create: allocate a BinkMovie playback object (0x228 bytes, tagged with the "BinkMovie" name at sBinkMovieNameTag) and seed its state word at +0 to 0x10011001; the caller picks up the pointer through the videoFreeHook thunk. */ void BinkMovieAlloc(void) {
+/* Allocate a BinkMovie playback object (0x228 bytes, tagged "BinkMovie") and seed its state word with 0x10011001. */ /* BinkMovie_Create: allocate a BinkMovie playback object (0x228 bytes, tagged with the "BinkMovie" name at sBinkMovieNameTag) and seed its state word at +0 to 0x10011001; the caller picks up the pointer through the videoFreeHook thunk. */ void BinkMovieAlloc(void) {
     u32 *movie = ((u32 *(*)(s32, void *))operatorNew)(0x228, sBinkMovieNameTag);
     *movie = 0x10011001;
 }
