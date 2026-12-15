@@ -83,14 +83,10 @@ void *createModeObstacle(void) {
 }
 #pragma scheduling on
 void** constructObstacleBase(void** object) {
-#define ObstacleBaseCtor constructPhob
-#define ObstacleVtable lbl_8033585C
     /* Construct the base obstacle: run shared base-object setup and install the obstacle vtable. */
-    ObstacleBaseCtor(object);
-    *object = &ObstacleVtable;
+    constructPhob(object);
+    *object = &lbl_8033585C;
     return object;
-#undef ObstacleVtable
-#undef ObstacleBaseCtor
 }
 #pragma scheduling on
 /* Deleting destructor for nw4r::snd::detail::DisposeCallbackManager: destroy base
