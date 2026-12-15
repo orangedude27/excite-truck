@@ -59,7 +59,7 @@ extern "C" void *constructWaveSound(void *sound, int owner) {
     return sound;
 }
 
-extern "C" int fn_800FFA6C(int ptr, int count) {
+extern "C" int deleteObjectIfDeleting25(int ptr, int count) {
     extern void fn_80128668(void);
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) fn_80128668();
