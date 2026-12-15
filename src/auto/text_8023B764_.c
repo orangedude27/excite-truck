@@ -259,7 +259,7 @@ extern "C" int runPlayerSetupMenu(int unused, int slotA, int slotB) {
     return result;
 }
 #pragma pop
-int fn_8023BCAC(int object, int deleteFlag) {
+int safeDeleteObject4(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;
