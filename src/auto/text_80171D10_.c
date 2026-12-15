@@ -1193,15 +1193,15 @@ extern "C" void deleteThreads__6SystemFv_80173A2C(void *self) {
 
 /* Returns non-zero if any of the `count` 0x1C-byte entries has byte 0x90 set
  * and byte 0x91 clear (count is read from offset 0x170). */
-int hasEntryFlag90SetFlag91Clear(void *arg0) {
-    int entryCount = *(int *)((char *)arg0 + 0x170);
+/* True if any of the count (at +0x170) 0x1C-byte entries has byte +0x90 set and byte +0x91 clear. */ int hasEntryFlag90SetFlag91Clear(void *base) {
+    int entryCount = *(int *)((char *)base + 0x170);
     int found = 0;
     int i;
     for (i = 0; i < entryCount; i++) {
-        if (*(unsigned char *)((char *)arg0 + 0x91) == 0 &&
-            *(unsigned char *)((char *)arg0 + 0x90) != 0)
+        if (*(unsigned char *)((char *)base + 0x91) == 0 &&
+            *(unsigned char *)((char *)base + 0x90) != 0)
             found++;
-        arg0 = (char *)arg0 + 0x1C;
+        base = (char *)base + 0x1C;
     }
     return found != 0;
 }
