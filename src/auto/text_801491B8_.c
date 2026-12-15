@@ -362,10 +362,10 @@ extern "C" s32 fn_801493C0(Dummy_80149274 *colorSource) {
 
 extern s32 sColorNameTableB[];
 /* Return a table entry selected by the object's index field. */
-s32 getColorNameB(void *obj) {
-    S4_80149234 table;
-    table = *(S4_80149234 *)sColorNameTableB;
-    return table.v[((s32 *)obj)[1]];
+/* Returns the color-name string ("Blue"/"Green"/"Red"/"Alpha") selected by the widget's color index (0-3), from a second copy of the name table. */ s32 getColorNameB(void *widget) {
+    S4_80149234 names;
+    names = *(S4_80149234 *)sColorNameTableB;
+    return names.v[((s32 *)widget)[1]];
 }
 
 s32 fn_801494A8(void) {
