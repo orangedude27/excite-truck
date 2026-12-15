@@ -111,7 +111,7 @@ extern void endFrameFlush(void);
 extern void fn_801795B0(void);
 extern void fn_801E86E8(void *, s32);
 extern char lbl_8055D378;
-extern char lbl_8055D36D;
+extern char gSceneActive;
 extern char lbl_8055D36C;
 extern char lbl_805589B0;
 extern char lbl_8034F44C[];
@@ -809,7 +809,7 @@ void fn_80009534(void) {
     p14 = getPlayerConfigLong(0);
     gReplayOverlay = createSaveObject(p24 + 0x258);
     var15 = 1;
-    lbl_8055D36D = var15;
+    gSceneActive = var15;
     lbl_8055D36C = var16;
     lbl_805589B0 = var15;
     gReplayClock[0] = KERNEL_GetTimeMs();
@@ -1091,7 +1091,7 @@ skip16:
         vt[2](gReplayOverlay, 1);
         gReplayOverlay = 0;
     }
-    lbl_8055D36D = 0;
+    gSceneActive = 0;
     fn_801CEFD4(1);
     lbl_8055D378 = var16 == 1;
     ((u8 *)&lbl_8055D378)[1] = var16 == 2;
@@ -1104,17 +1104,17 @@ void fn_80009C80(void) {
 #undef RunSceneLoop
 }
 
-extern char lbl_8055D36D;
+extern char gSceneActive;
 char isSceneActive(void) {
     /* Return the scene-active flag byte: 1 while a scene runs, 0 during teardown. */
-    return lbl_8055D36D;
+    return gSceneActive;
 }
 
-/* Consume the first restart-request flag: report 1 only while the game is not tearing down (lbl_8055D36D == 0) and byte 0 of the restart flags is set, then clear it. */
+/* Consume the first restart-request flag: report 1 only while the game is not tearing down (gSceneActive == 0) and byte 0 of the restart flags is set, then clear it. */
 s32 fn_80009C8C(void) {
     s32 restartRequested = 0;
 
-    if ((u8)lbl_8055D36D == 0 && (u8)lbl_8055D378 != 0)
+    if ((u8)gSceneActive == 0 && (u8)lbl_8055D378 != 0)
         restartRequested = 1;
     lbl_8055D378 = 0;
     return restartRequested;
@@ -1122,11 +1122,11 @@ s32 fn_80009C8C(void) {
 
 #pragma optimization_level 2
 /* Consume the second restart-request flag: report 1 only while the game is not tearing
-   down (lbl_8055D36D == 0) and byte 1 of the restart flags is set, then clear that byte. */
+   down (gSceneActive == 0) and byte 1 of the restart flags is set, then clear that byte. */
 s32 consumeRestartRequest(void) {
     s32 restartRequested = 0;
 
-    if ((u8)lbl_8055D36D == 0 && ((u8 *)&lbl_8055D378)[1] != 0)
+    if ((u8)gSceneActive == 0 && ((u8 *)&lbl_8055D378)[1] != 0)
         restartRequested = 1;
     ((u8 *)&lbl_8055D378)[1] = 0;
     return restartRequested;
