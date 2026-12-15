@@ -2495,7 +2495,7 @@ extern "C" void initResTocManager(void) {
 #pragma pop
 
 extern "C" s32 fn_80128668(void *);
-extern "C" s32 fn_8012DCC0(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteEmptyDtorObjectIfDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper (Effect vtable slot +0x18): free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
@@ -2513,7 +2513,7 @@ extern "C" u8 sEffectVTable[];
 namespace nw4r { namespace ef {
 // Effect: the game's effect object.  Its vtable is sEffectVTable (+0x8 the
 // deleting destructor __dt__Q34nw4r2ef6EffectFv, +0xC pumpResLoadQueue,
-// +0x18 fn_8012DCC0); the one instance, gResTocManager, is the 0xA24-byte
+// +0x18 deleteEmptyDtorObjectIfDeleting); the one instance, gResTocManager, is the 0xA24-byte
 // "AsyncSetQ" queue initResTocManager allocates and destroyResTocManager deletes.
 class Effect {
 public:
