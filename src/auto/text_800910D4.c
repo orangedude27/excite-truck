@@ -3431,7 +3431,7 @@ extern void l2cu_send_peer_disc_req(void *);
 extern void forward_peer_data(void *, void *);
 extern void l2cu_process_our_cfg_req(void *, void *);
 extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
-extern void fn_8008EE40(void *, void *);
+extern void l2cu_save_cfg_qos(void *, void *);
 extern void fn_8008EF90(void *, void *);
 
 extern char lbl_80318580[];
@@ -3549,7 +3549,7 @@ extern char lbl_80319174[];
 
 /* l2cu_save_peer_cfg_rsp_qos: simplified l2cu_process_peer_cfg_rsp; saves the
    negotiated QoS from a peer config response into the CCB's our_qos. */
-#define l2cu_save_peer_cfg_rsp_qos fn_8008EE40
+#define l2cu_save_peer_cfg_rsp_qos l2cu_save_cfg_qos
 
 extern char lbl_803191D4[];
 extern u8 lbl_80559080;

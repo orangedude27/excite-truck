@@ -18901,7 +18901,7 @@ extern void l2cu_send_peer_disc_req(void *);
 extern void forward_peer_data(void *, void *);
 extern void l2cu_process_our_cfg_req(void *, void *);
 extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
-extern void fn_8008EE40(void *, void *);
+extern void l2cu_save_cfg_qos(void *, void *);
 extern void fn_8008EF90(void *, void *);
 void fn_80089E40(void *ccb, u8 event, void *eventData) {
     /* Dispatch an L2CAP channel event to the handler for the CCB's current state. */
@@ -19292,7 +19292,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
         break;
 
     case L2CEVT_L2CAP_CONFIG_RSP:                   /* Peer config response */
-        fn_8008EE40(p_ccb, (void *)p_cfg);
+        l2cu_save_cfg_qos(p_ccb, (void *)p_cfg);
         ((tL2C_CCB_VIEW *)p_ccb)->config_done |= OB_CFG_DONE;
         if (((tL2C_CCB_VIEW *)p_ccb)->config_done & IB_CFG_DONE)
         {
@@ -21613,10 +21613,10 @@ void l2cu_process_peer_cfg_req(void *arg0, void *arg1) {
 
 /* l2cu_save_peer_cfg_rsp_qos: simplified l2cu_process_peer_cfg_rsp; saves the
    negotiated QoS from a peer config response into the CCB's our_qos. */
-#define l2cu_save_peer_cfg_rsp_qos fn_8008EE40
+#define l2cu_save_peer_cfg_rsp_qos l2cu_save_cfg_qos
 /* L2CAP config state machine: on the peer's config response, save the 24-byte
    QoS flow spec into the CCB's our_qos when the response carries a QoS option. */
-void fn_8008EE40(void *p_ccb, void *p_cfg) {
+void l2cu_save_cfg_qos(void *p_ccb, void *p_cfg) {
     tL2C_CCB_VIEW *ccb = (tL2C_CCB_VIEW *)p_ccb;
     tL2CAP_CFG_INFO *cfg = (tL2CAP_CFG_INFO *)p_cfg;
     if (cfg->qos_present != 0) {
