@@ -3357,7 +3357,7 @@ extern "C" s32 fn_800A8EA0(void *volume, u32 sector, void **pageOut) {
 
 extern "C" s32 VFiPFCACHE_DoReadPage(void *, s32, s32, s32, s32);
 extern "C" s32 VFiPFCACHE_DoReadNumSector(void *, s32, s32, u32, s32, s32);
-extern "C" s32 cacheReadDataPage(void *cache, s32 sector, s32 pageOut, s32 claimPage, s32 unused) {
+/* Read the data-page-list (+0x1634) cache page for `sector` via VFiPFCACHE_DoReadPage, claiming it under `claimPage`, and return its result unchanged (the sign mask is an identity for every value). */ extern "C" s32 cacheReadDataPage(void *cache, s32 sector, s32 pageOut, s32 claimPage, s32 unused) {
     /* Read a page via the data-page list (+0x1634); return the result clamped to <= 0. */
     s32 result = VFiPFCACHE_DoReadPage(cache, (s32)((u8 *)cache + 0x1634), sector, pageOut, claimPage);
     return result & ((s32)(-result | result) >> 31);
