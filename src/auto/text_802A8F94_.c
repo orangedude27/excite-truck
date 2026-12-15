@@ -55,21 +55,21 @@ extern f32 queryGroundHeight(f32, f32);
   }
 }
 s32 isZoneLiteModeActive(void) {
-    /* Returns nonzero when the flag at bit 8 of the mode word (offset +4 of
-     * getSceneState()) is set and the mode ID, after subtracting 0x180000, is
-     * neither 0x303 nor 0x304. */
-    u32 modeWord;
-    s32 isMatch;
+    /* Zone-Lite track lighting is used by the 0x1803xx scenes except free-style
+     * (0x180303) and crush (0x180304): true when the scene-id word (scene state
+     * +4) has the 0x100 family bit set and its low part is neither of those ids. */
+    u32 sceneId;
+    s32 active;
 
-    modeWord = *((u32 *)getSceneState() + 1);
-    isMatch = 0;
-    if (modeWord & 0x100) {
-        modeWord -= 0x180000;
-        if (modeWord != 0x303U && modeWord != 0x304U) {
-            isMatch = 1;
+    sceneId = *((u32 *)getSceneState() + 1);
+    active = 0;
+    if (sceneId & 0x100) {
+        sceneId -= 0x180000;
+        if (sceneId != 0x303U && sceneId != 0x304U) {
+            active = 1;
         }
     }
-    return isMatch;
+    return active;
 }
 
 #pragma dont_inline on
