@@ -9623,7 +9623,7 @@ void btm_read_local_name_complete(UINT8 *p, UINT16 evt_len) {
 
 /* BTM_ReadLocalDeviceAddr: hand the local BD_ADDR (btm_cb+0x630) and the BTM
  * control block to cb, if one was supplied, then report success. */
-tBTM_STATUS btmReadLocalDeviceAddr(void (*cb)(void *, void *)) {
+tBTM_STATUS btmReadLocalDeviceAddr_dup(void (*cb)(void *, void *)) {
     if (cb != 0) cb(btmControlBlock + 0x630, btmControlBlock);
     return 0;
 }
