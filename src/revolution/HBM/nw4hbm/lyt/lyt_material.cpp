@@ -573,6 +573,7 @@ AlphaCompare* Material::GetAlphaComparePtr() {
     return detail::ConvertOffsToPtr<AlphaCompare>(mpGXMem, CalcOffsetGetAlphaCompare(mGXMemCap));
 }
 
+/* Returns this material's BlendMode inside the GX memory block. */
 const BlendMode* Material::GetBlendModePtr() const {
     return detail::ConvertOffsToPtr<BlendMode>(mpGXMem, CalcOffsetBlendMode(mGXMemCap));
 }
