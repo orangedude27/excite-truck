@@ -1360,7 +1360,7 @@ void fn_801F393C(void) {
     #undef sShadowColorPanic
 }
 
-int fn_801F394C(int object, int deleteFlag) {
+int deleteShadowColorTmh(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
