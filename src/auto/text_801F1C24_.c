@@ -1292,7 +1292,7 @@ void fn_801F3764(void *self, int source) {
 }
 
 /* Set the draw/text color: a dim gray when the current state is 1, otherwise a lighter gray. */
-void fn_801F37A4(void) {
+void setWeatherDrawColor(void) {
     if (*getWeatherState() == 1) {
         setDrawListColor(0xFF646464);
         return;
