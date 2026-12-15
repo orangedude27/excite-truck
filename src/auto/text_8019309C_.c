@@ -223,7 +223,7 @@ u8 fn_80193184(void *unused, int slotIndex) {
 typedef float f32;
 /* Truck object fields used by truckDirectionOverlap: forward direction at +0x54, position at +0x60. */
 struct TruckPose { char pad[0x54]; float dir[3]; float pos[3]; };
-f32 fn_801931AC(f32 numerator, f32 from, f32 to, f32 denominator) {
+f32 lerpByRemainingFraction(f32 numerator, f32 from, f32 to, f32 denominator) {
 #define kOne lbl_80562140
 #define kZero lbl_80562144
     /* Lerp from `from` to `to` by 1 - numerator/denominator, clamped into [0,1]. */
@@ -1478,7 +1478,7 @@ extern "C" void computeAIDriverTargetPoint(AIDriver *driver, float *target, floa
     node = P80194FD0(driver->pathFollower, 0x2C);
     sampleT = speedSample.t;
     denom = F80194FD0(node, 0x14);
-    speedFactor = ((float (*)(float, float, float, float)) fn_801931AC)(paramA + (sampleT * (paramB - paramA)), cfg->lookaheadParam60, cfg->lookaheadParam64, denom);
+    speedFactor = ((float (*)(float, float, float, float)) lerpByRemainingFraction)(paramA + (sampleT * (paramB - paramA)), cfg->lookaheadParam60, cfg->lookaheadParam64, denom);
   }
   target[3] = driver->speedScale * speedFactor;
   speedDist = target[3] * driver->speed;
