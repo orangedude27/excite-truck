@@ -886,7 +886,7 @@ extern f32 lbl_80561810;
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation on
-void fn_8015FB28(void * __restrict arg0, void * __restrict arg1)
+void copyAndAdvanceObject(void * __restrict arg0, void * __restrict arg1)
 {
   typedef struct { f32 x, y, z; } Vec3_;
   typedef struct { f32 m[6]; } Mat6_;
@@ -954,7 +954,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
         obj2 = ((void *(*)(void *))(*(void ***) *(void **)((char *)arg0 + 0x270))[6])(*(void **)((char *)arg0 + 0x270));
         sub = *(void **)((char *)obj2 + 0x2C);
         idx = (*(s32 *)((char *)obj2 + 4) - *(s32 *)((char *)sub + 0x1C)) / 60;
-        ((void (*)(void *, void *, void *, int))fn_8015FB28)(sp68, (char *)arg0 + 0x3C, sub, 0x88888889);
+        ((void (*)(void *, void *, void *, int))copyAndAdvanceObject)(sp68, (char *)arg0 + 0x3C, sub, 0x88888889);
         tmp = *(f32 *)((char *)arg0 + 0x25D4) * lbl_80561814;
         lim = (lbl_80561818 > tmp) ? tmp : lbl_80561818;
         sp8 = arg2;
