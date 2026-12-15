@@ -8,7 +8,7 @@
       int size;
       char name[0x80];
   } StreamEntry;
-  extern void fn_802E3990(void);
+  extern void fileStreamClose(void);
 extern int closeFileHandle(int *);
 extern int findStreamEntryBySector(int);
 extern int FileLookup(void *);
@@ -144,9 +144,9 @@ fail:
     return fileId;
 }
 #pragma pop
-/* Stream-end callback thunk: tail-calls fn_802E3990 to end the file stream for
+/* Stream-end callback thunk: tail-calls fileStreamClose to end the file stream for
  * the handle in r3 (the branch keeps the argument register intact). */
-void streamCloseThunk(void) { fn_802E3990(); }
+void streamCloseThunk(void) { fileStreamClose(); }
 
 /* Close a file/stream handle passed by value: forward its address so closeFileHandle invalidates the local copy. */
 void closeStreamHandle(int handle) { closeFileHandle(&handle); }
