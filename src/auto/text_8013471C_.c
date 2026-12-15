@@ -12,7 +12,7 @@ extern void *getContestSlotEntry(s32);
 extern s32 *getSceneState(void);
 extern u32 lbl_80559BD8;
 extern const char lbl_8032BC84[], sNullDriverName[], sParkDriverName[];
-extern const char NullDriverVtable[], lbl_8032BCC0[];
+extern const char NullDriverVtable[], ParkDriverVtable[];
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getCurrentModeObject(void);
   extern s32 getExtraAiLayoutUnits(void);
@@ -652,9 +652,9 @@ s32 fn_80135038(s32 object, s32 deleteFlag) {
 }
 
 void *createParkDriver(void) {
-    /* Construct a 0xC-byte ParkDriver object: allocate, set vtable lbl_8032BCC0, clear flag at +4. */
+    /* Construct a 0xC-byte ParkDriver object: allocate, set vtable ParkDriverVtable, clear flag at +4. */
 #define kParkDriverClassName sParkDriverName /* "ParkDriver" */
-#define kParkDriverVTable lbl_8032BCC0
+#define kParkDriverVTable ParkDriverVtable
     void *p = operatorNew(12, kParkDriverClassName);
     if (p != 0) {
         *(const void**)p = kParkDriverVTable;
@@ -666,9 +666,9 @@ void *createParkDriver(void) {
 }
 
 void *fn_801350C0(void) {
-    /* Construct a 0xC-byte ParkDriver object: allocate, set vtable lbl_8032BCC0, set flag at +4. */
+    /* Construct a 0xC-byte ParkDriver object: allocate, set vtable ParkDriverVtable, set flag at +4. */
 #define kParkDriverClassName sParkDriverName /* "ParkDriver" */
-#define kParkDriverVTable lbl_8032BCC0
+#define kParkDriverVTable ParkDriverVtable
     void *p = operatorNew(12, kParkDriverClassName);
     if (p != 0) {
         *(const void**)p = kParkDriverVTable;
@@ -789,32 +789,32 @@ void fn_80135254(void) {
 }
 
 /* Shared AIDriver virtual slot 10 (vtable offset 0x30) default implementation: a no-op used by both
- * NullDriver (NullDriverVtable) and ParkDriver (lbl_8032BCC0). */
+ * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
 void fn_80135258(void) {
 }
 
 /* Shared AIDriver virtual slot 11 (vtable offset 0x34) default implementation: a no-op used by both
- * NullDriver (NullDriverVtable) and ParkDriver (lbl_8032BCC0). */
+ * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
 void fn_8013525C(void) {
 }
 
 /* Shared AIDriver virtual slot 12 (vtable offset 0x38) default implementation: a no-op used by both
- * NullDriver (NullDriverVtable) and ParkDriver (lbl_8032BCC0). */
+ * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
 void fn_80135260(void) {
 }
 
 /* Shared AIDriver virtual slot 13 (vtable offset 0x3C) default implementation: a no-op used by both
- * NullDriver (NullDriverVtable) and ParkDriver (lbl_8032BCC0). */
+ * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
 void fn_80135264(void) {
 }
 
 /* Shared AIDriver virtual slot 14 (vtable offset 0x40) default implementation: a no-op used by both
- * NullDriver (NullDriverVtable) and ParkDriver (lbl_8032BCC0). */
+ * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
 void fn_80135268(void) {
 }
 
 /* Shared AIDriver virtual slot 15 (vtable offset 0x44) default implementation: a no-op used by both
- * NullDriver (NullDriverVtable) and ParkDriver (lbl_8032BCC0). */
+ * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
 void fn_8013526C(void) {
 }
 
