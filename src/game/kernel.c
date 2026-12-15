@@ -557,23 +557,15 @@ void KERNEL_ReportStackUsage(void) {
     }
 }
 
-/* Abort with "STACK OVERRUN!" if the configured stack-guard magic word (0x53FFEEDD) has been overwritten. */ void checkStackGuard(void) {
-#define StackGuardInfo sStackGuardInfo
-#define STACK_GUARD_MAGIC 0x53ffeedd
-#define LogError Abend_Panic
-#define StackOverrunMsg sStackOverrunMsg
-    int **guard = (int **)((char *)StackGuardInfo + 8);
-    /* Check the deepest stack-guard word: if one is configured and its magic
-     * value has been overwritten, log "STACK OVERRUN!". */
+/* Abort with "STACK OVERRUN!" if the configured stack-guard magic word (0x53FFEEDD) has been overwritten. */
+void checkStackGuard(void) {
+    /* Deepest configured guard word (set up by the KERNEL_Init guard writer). */
+    int **guard = (int **)((char *)sStackGuardInfo + 8);
     if (*guard == 0)
         return;
-    if (**guard == STACK_GUARD_MAGIC)
+    if (**guard == 0x53ffeedd)
         return;
-    LogError(StackOverrunMsg);
-#undef StackOverrunMsg
-#undef LogError
-#undef STACK_GUARD_MAGIC
-#undef StackGuardInfo
+    Abend_Panic(sStackOverrunMsg);
 }
 
 /* Empty placeholder in the kernel startup sequence (KERNEL_Init): the paired
