@@ -630,7 +630,7 @@ s32 FindTaggedResourceChunk(void *, u32);
 
 /* Return a pointer to a model resource's 'SPHL' chunk data (the chunk entry
  * plus 8 bytes), or 0 when the chunk is absent. */
-s32 fn_802C5E7C(void *resource) {
+s32 getModelSPHLChunkPointer(void *resource) {
     char *chunk = (char *)FindTaggedResourceChunk(resource, SPHL_CHUNK_TAG);
     if (chunk != 0) {
         return (s32)(chunk + 8);
@@ -684,7 +684,8 @@ void MRModel_initEntryPools(void) {
     gModelInstances[0] = 0;
 
     gDisplayEntryPool[1] = 0x800;
-    gDisplayEntryPool[2] = (int)operatorNewArray(0xA000, jumpTable + 0x58);
+    memory = operatorNewArray(0xA000, jumpTable + 0x58);
+    gDisplayEntryPool[2] = (int)memory;
     gDisplayEntryPool[0] = 0;
 
     gModelDisplayEntryPool[1] = 0x400;
@@ -1369,7 +1370,7 @@ int mrModelCreateInstance(int arg0, int arg1, int arg2, int arg3) {
         *(int *)empty = 0;
         *(int *)(empty + 4) = arg1;
         *(int *)(empty + 8) = arg2;
-        *(int *)(empty + 0xC) = fn_802C5E7C((void *)(unsigned long)arg1);
+        *(int *)(empty + 0xC) = getModelSPHLChunkPointer((void *)(unsigned long)arg1);
         {
             int limit = *(int *)((char *)(unsigned long)arg1 + 0x18);
             if (arg2 >= limit) {
@@ -1568,7 +1569,7 @@ extern float PSVECSquareDistance(const float *, const float *);
         return;
 
     baseRadius = gModelBaseRadius;
-    sphl = (void *)fn_802C5E7C(groups);
+    sphl = (void *)getModelSPHLChunkPointer(groups);
     sphereCenter = sphl;
     sphereTolerance = sphl;
 
