@@ -686,8 +686,9 @@ s32 freeCppObjectWhenCountPositive(s32 ptr, s32 count) {
     return ptr;
 }
 
+/* CodeWarrior deleting-destructor helper: free the object with operator delete (fn_80128668, MemFreeRing mode 3)
+ * when deleteFlag > 0, then return the object pointer. */
 s32 freeRing3CppObjectOnDeleteFlagged(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
