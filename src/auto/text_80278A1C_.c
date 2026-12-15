@@ -147,26 +147,28 @@ void fn_80278A24(void) {
 }
 
 #pragma cplusplus on
-/* RealName: InitDefaultBoneFields. Fill a car-model element's fields with fallback defaults (+/-10, 0 and 1) when its bone data is missing. */
+/* Fill a car-model element's bone fields with fallback defaults when its bone
+ * data is missing: +/-10 for the x/y/z half-extents, 0 for the offsets and 1 for
+ * the scale. */
 extern "C" void initDefaultBoneFields(void* elem) {
     f32 one;
-    f32 zero = DEFAULT_ZERO;
+    f32 zero = sDefaultBoneZero;
     f32 negRange;
-    f32 range = DEFAULT_RANGE;
-    f32 *values = (f32*)elem;
+    f32 range = sDefaultBoneRange;
+    f32 *fields = (f32*)elem;
 
     negRange = -range;
-    one = DEFAULT_ONE;
-    values[4] = range;
-    values[1] = negRange;
-    values[2] = negRange;
-    values[3] = negRange;
-    values[5] = range;
-    values[6] = range;
-    values[7] = zero;
-    values[8] = zero;
-    values[9] = zero;
-    values[11] = one;
+    one = sDefaultBoneOne;
+    fields[4] = range;
+    fields[1] = negRange;
+    fields[2] = negRange;
+    fields[3] = negRange;
+    fields[5] = range;
+    fields[6] = range;
+    fields[7] = zero;
+    fields[8] = zero;
+    fields[9] = zero;
+    fields[11] = one;
 }
 
 #pragma push
