@@ -1716,7 +1716,7 @@ extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void fn_80070B54();
-extern void fn_80082548();
+extern void btuInit();
 extern u8 fn_80073B30(void);
 extern int bteInitStack(void);
 
@@ -2861,7 +2861,7 @@ extern void btu_hcif_link_key_notification_evt(u8 *p, u16 evt_len);
 extern void fn_8008251C(void);
 
 
-extern void fn_80082548(void);
+extern void btuInit(void);
 
 
 /* --- the GAP control block, lbl_803C3740, 0x3AC bytes zeroed by GAP_Init ---

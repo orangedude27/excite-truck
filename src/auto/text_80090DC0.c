@@ -5226,7 +5226,7 @@ extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void fn_80070B54();
-extern void fn_80082548();
+extern void btuInit();
 extern u8 fn_80073B30(void);
 int bteInitStackUnbuiltDup2(void) {
     /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
@@ -5239,7 +5239,7 @@ int bteInitStackUnbuiltDup2(void) {
     lbl_8055DC74 = 0;
     GKI_init();
     fn_8006EB88();
-    fn_80082548();
+    btuInit();
     lbl_8055DC6C = &lbl_80559048;
     lbl_8055DC68 = (hcisu_if *)lbl_802EE8D8;
     ((void (*)(unsigned int, void *))bte_hcisu_task)(0u, lbl_802EE8D8);
@@ -15205,7 +15205,7 @@ void fn_8008251C(void) {
     btm_discovery_db_init();
 }
 
-void fn_80082548(void) {
+void btuInit(void) {
     /* Initialize the HCI command buffer/control block (clear, max packet 0x2A4, count 1). */
  memset(&lbl_803C0A50, 0, 0x84);
  *(u16 *)((u8 *)&lbl_803C0A50 + 0x7e)=0x2a4;

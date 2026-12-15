@@ -1717,7 +1717,7 @@ extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void fn_80070B54();
-extern void fn_80082548();
+extern void btuInit();
 extern u8 fn_80073B30(void);
 extern int bteInitStack(void);
 
@@ -2854,7 +2854,7 @@ void fn_8008251C(void) {
  * command window one outstanding command, and set the default ACL packet size
  * (BTU_DEFAULT_DATA_SIZE + HCI_DATA_PREAMBLE_SIZE = 0x2A4).  Called once from
  * bteInitStack before the HCI transport is opened. */
-void fn_80082548(void) {
+void btuInit(void) {
  memset(&btu_cb, 0, 0x84);
  *btu_cb_acl_pkt_size=0x2a4;
  *btu_cb_cmd_window=1;

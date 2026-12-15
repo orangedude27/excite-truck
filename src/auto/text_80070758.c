@@ -5227,7 +5227,7 @@ extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void fn_80070B54();
-extern void fn_80082548();
+extern void btuInit();
 extern u8 fn_80073B30(void);
 /* Bring up the BTE/BTA Bluetooth stack: initialise GKI, register the USB HCI
  * transport (hcisu_h2) and run its task, wait for UUSB_Open to finish, bring up
@@ -5243,7 +5243,7 @@ int bteInitStack(void) {
 #define btPeriodicAlarm    lbl_803C0A20   /* OSAlarm driving the BTU msg-handler fiber */
 #define usbOpenPending     lbl_80558FF0   /* 1 after UUSB_Register, cleared by UUSB_Open */
 #define GKI_enable         fn_8006EB88    /* leave the GKI critical section / restore interrupts */
-#define hciCtrlInit        fn_80082548    /* clear the HCI control block, set max packet 0x2A4 */
+#define hciCtrlInit        btuInit    /* clear the HCI control block, set max packet 0x2A4 */
 #define bteLayersInit      fn_80070B54    /* BTU state + btm/l2c/sdp + profiles + bta_sys_init */
 #define GKI_delay          fn_8006EAD8    /* no-op millisecond sleep stub */
 #define btAlarmFiberSwitch fn_800709E4    /* OSSwitchFiber -> btu_task_msg_handler */
@@ -15241,7 +15241,7 @@ void fn_8008251C(void) {
     btm_discovery_db_init();
 }
 
-void fn_80082548(void) {
+void btuInit(void) {
     /* Initialize the HCI command buffer/control block (clear, max packet 0x2A4, count 1). */
  memset(&lbl_803C0A50, 0, 0x84);
  *(u16 *)((u8 *)&lbl_803C0A50 + 0x7e)=0x2a4;
