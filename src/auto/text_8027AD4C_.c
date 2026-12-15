@@ -36,7 +36,7 @@ long getCurrentIdentSlot(void);
 void *getContestRecordEntry(long, long, long, long);
 long operatorNew(long, char *);
 void *initEventPathRegistry(void *, long);
-long fn_8027C4B4(long, long);
+long destroyEventPathOracle(long, long);
 extern long gEventPathOracleUsers;
 extern char sGradeTableProp[];
 long readGradeInfo(void *, long);
@@ -1294,7 +1294,7 @@ void *initEventPathRegistry(void *registry, long context) {
 }
 
 #pragma scheduling priority
-long fn_8027C4B4(long arg0, long arg1) {
+long destroyEventPathOracle(long arg0, long arg1) {
     long offset;
     long i;
     long zero;
@@ -1359,7 +1359,7 @@ void releaseEventPathOracle(void) {
     long remaining = refCount - 1;
     refCount = remaining;
     if (remaining == 0) {
-        fn_8027C4B4(oracle, 1);
+        destroyEventPathOracle(oracle, 1);
         oracle = 0;
     }
 
