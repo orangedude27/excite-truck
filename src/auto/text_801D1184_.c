@@ -86,7 +86,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D130C(long self, long shouldDe
 extern int carEntryArray;
 extern int freeNewArrayBlock(int);
 /* Frees the carEntryArray array buffer (allocated with 0x10-byte header) and clears the pointer. */
-void freeCarEntries(void) {
+/* Free the carEntryArray block (skipping its 0x10-byte header) and clear the pointer. */ void freeCarEntries(void) {
     if (carEntryArray != 0) {
         freeNewArrayBlock(carEntryArray - 0x10);
     }
