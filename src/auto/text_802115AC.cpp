@@ -1959,11 +1959,11 @@ extern "C" s32 loadTransitionFile(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
-extern "C" void loadEnterTransition(s32 name) {
-    char pathBuf[0x64];
+/* Build the transin directory path for scriptName and hand it to the transition file loader. */ extern "C" void loadEnterTransition(s32 scriptName) {
+    char path[0x64];
     /* Build "transin\\<name>" (extension stripped) and hand it to the transition handler. */
-    buildPathInDir(&TRANSITION_DIR_IN, name, pathBuf, 0x64);
-    loadTransitionFile(pathBuf);
+    buildPathInDir(&TRANSITION_DIR_IN, scriptName, path, 0x64);
+    loadTransitionFile(path);
 }
 #pragma dont_inline reset
 #pragma pop
