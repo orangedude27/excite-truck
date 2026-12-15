@@ -195,7 +195,7 @@ void fillRectOnCanvas(void *rect, s32 canvasState) {
     gxCanvasFillRect(left, top, left + *(s32 *)((u8 *)rect + 0xC), top + *(s32 *)((u8 *)rect + 0x10), gxDefaultFillColor);
 }
 
-extern s32 fn_8021832C();
+extern s32 UiMenuGroup_QueryPressedOrHovered();
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
@@ -221,7 +221,7 @@ s32 drawUiPointerPicture(void)
   f32 b;
   if (sPrimaryUiGroup != 0)
   {
-    temp_r31 = fn_8021832C();
+    temp_r31 = UiMenuGroup_QueryPressedOrHovered();
   }
   else
   {
