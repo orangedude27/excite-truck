@@ -427,13 +427,13 @@ extern "C" int *getResourceValue(int *outValue, int context, char *name) {
 }
 #pragma cplusplus reset
 #pragma scheduling on
-int *clearAndFreeObject(int *arg0, int arg1) {
+/* Clear the object's first word and free it through the ring heap (fn_80128668) when requested. */ int *clearAndFreeObject(int *object, int freeIt) {
     /* Destructor-like: clear the pointed-to value and free the object if requested (arg1 > 0). */
-    if (arg0 != 0) {
-        *arg0 = 0;
-        if (arg1 > 0)
+    if (object != 0) {
+        *object = 0;
+        if (freeIt > 0)
             fn_80128668();
     }
-    return arg0;
+    return object;
 }
 typedef struct { int (**vtable)(void *, char *); } Obj;
