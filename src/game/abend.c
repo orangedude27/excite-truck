@@ -33,7 +33,7 @@ int Abend_InitLog(void) {
 #pragma scheduling on
 
 extern void closeFileHandle(int *);
-/* Abend_CloseLog: close the abnormal-end log file if it is still open, then reset its handle to -1; called from KERNEL_Shutdown. */ void fn_802E3090(void) {
+/* Abend_CloseLog: close the abnormal-end log file if it is still open, then reset its handle to -1; called from KERNEL_Shutdown. */ void Abend_CloseLogFile(void) {
     /* Close the abnormal-end log file if it is open, then invalidate its handle. */
     #define CloseLogFile closeFileHandle /* closes a file handle and invalidates it */
     if (sLogFileHandle != -1) {
