@@ -467,7 +467,7 @@ void loadTrackResources(void* track)
     extern void* getContestSlotEntry(void*);
     extern void PostProgressMessage(void*, s32, s32, f32);
     extern void advanceProgressMessage(void);
-    extern void fn_80206484(void*);
+    extern void notifyMixerOfEvent(void*);
     extern s32 loadStreamBankById(const char*);
     extern f32 lbl_805601F4;
     extern u8 lbl_80558A34;
@@ -523,7 +523,7 @@ void loadTrackResources(void* track)
         base[0x98] = 0;
     }
     PostProgressMessage(db + 0x58, 1, 1, lbl_805601F4);
-    fn_80206484(db + 0x68);
+    notifyMixerOfEvent(db + 0x68);
     speechBankId = (u32)loadStreamBankById((const char*)&lbl_80558A3C);
     advanceProgressMessage();
 }

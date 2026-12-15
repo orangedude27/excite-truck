@@ -203,7 +203,7 @@ extern "C" void GetSelectedMixerDevice(void);
 extern "C" void *GetMixerDevice(void);
 extern "C" int hasSoundManager(void);
 /* Dispatch an event notification to the current mixer through its callback interface. */
-extern "C" void fn_80206484(int event) {
+extern "C" void notifyMixerOfEvent(int event) {
     struct MixerCallback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
