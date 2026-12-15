@@ -3176,8 +3176,8 @@ s32 fn_8011AC04(s32 stream, s32 size) {
 extern f32 gPackedFloatScales[];
 extern void dvdStreamCancel(void *);
 /* Close a DVD stream: cancel any in-flight read, then DVDClose the file unless the caller supplied it (keepOpen). */
-void dvdStreamClose(void *arg0) {
-    DvdStream *stream = (DvdStream *)arg0;
+/* Close a DVD stream: cancel any in-flight read, then DVDClose the file unless the caller supplied it (keepOpen). */ void dvdStreamClose(void *streamPtr) {
+    DvdStream *stream = (DvdStream *)streamPtr;
     dvdStreamCancel(stream);
     if (stream->keepOpen == 0) {
         DVDClose(&stream->fileInfo);
