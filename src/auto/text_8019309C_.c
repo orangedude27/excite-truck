@@ -831,15 +831,13 @@ extern float gLevelMax, gLevelMin;
 #pragma scheduling invalid_target
 /* Clamp the input to [0,1], store it in the controller's +0x240 slot, and pass
  * the same value to the linked vehicle's setter (fn_8018ADB4). */
-void setThrottleLevel(void *controller, float input) {
-#define MAX_LEVEL gLevelMax
-#define MIN_LEVEL gLevelMin
-    float value = MAX_LEVEL < input ? MAX_LEVEL : input;
-    value = value > MIN_LEVEL ? value : MIN_LEVEL;
-    *(float *)((char *)controller + 0x240) = value;
-    fn_8018ADB4(*(int *)((char *)controller + 0x294), (float)(double)value);
-#undef MIN_LEVEL
-#undef MAX_LEVEL
+void setThrottleLevel(void *driver, float input) {
+    /* Clamp the throttle to [0,1], store it in the driver's +0x240 slot, and
+     * forward the same value to the linked vehicle's throttle parameter. */
+    float clamped = gLevelMax < input ? gLevelMax : input;
+    clamped = clamped > gLevelMin ? clamped : gLevelMin;
+    *(float *)((char *)driver + 0x240) = clamped;
+    fn_8018ADB4(*(int *)((char *)driver + 0x294), (float)(double)clamped);
 }
 
 static inline int signBit(float x) { /* MSL __signbitf() */
