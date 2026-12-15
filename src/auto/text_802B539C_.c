@@ -1,6 +1,6 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
 // (loadUMatTexture), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
-// isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
+// isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (itemIsUnifiedMaterialSet), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (initUMat), shutdownUMat, collectMaterialSets
 // (collectUMatSets), getMaterialSet (getMaterialSetAt), getGlobalParameters (fn_802B59CC).
@@ -85,7 +85,7 @@ extern "C" int itemIsGlobalParameters(void *arg0) {
     return stricmp(s_umatLabelTable, ((UMatNamedItem *)arg0)->getName()) == 0;
 }
 extern const char sUnifiedMaterialSetName[];
-extern "C" int fn_802B54CC(void *arg0) {
+extern "C" int itemIsUnifiedMaterialSet(void *arg0) {
     /* RealName: UMatItem_IsUnifiedMaterialSet (returns nonzero if the item's name is "unified_material_set"). */
     class UMatNamedItem {
     public:
@@ -330,7 +330,7 @@ outer_body:
     itemIndex = 0;
     goto item_fetch;
 item_body:
-    if (fn_802B54CC(item) != 0) {
+    if (itemIsUnifiedMaterialSet(item) != 0) {
         setCount = UMatSetList.count;
         setEntries = UMatSetList.entries;
         UMatSetList.count = setCount + 1;
