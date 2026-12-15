@@ -354,13 +354,13 @@ void *fn_801F220C(void) {
 #pragma small_data off
 /* Allocate an 8-byte "Scrolling" object and, if successful, set its vtable
  * pointer (lbl_8033A710) and clear its field at offset +4. */
-void createScrollingObject(void) {
+/* Create the Scrolling overlay object: allocate 8 bytes with the "Scrolling" resource tag, install the Scrolling vtable and clear its state word at +4. */ void createScrollingObject(void) {
 #define kScrollingTag lbl_8033A6A0
 #define kScrollingVTable lbl_8033A710
-    void *p;
-    if ((p = operatorNew(8, &kScrollingTag)) != 0) {
-        *(void **)p = &kScrollingVTable;
-        *(int *)((char *)p + 4) = 0;
+    void *scrolling;
+    if ((scrolling = operatorNew(8, &kScrollingTag)) != 0) {
+        *(void **)scrolling = &kScrollingVTable;
+        *(int *)((char *)scrolling + 4) = 0;
     }
 #undef kScrollingTag
 #undef kScrollingVTable
