@@ -21,7 +21,7 @@ struct Obj_801ADA9C { struct FnTable_801ADA9C *vtable; };
 
 extern void fn_8017A57C(void) __attribute__((noreturn));
 extern void activateObstacle(void *);
-extern void fn_801AC254(void *);
+extern void clearObstacleActiveFlag(void *);
 extern void activateObstacleWithEvent(void *, int **);
 extern char lbl_80335940[];
 extern float lbl_805624D0;
@@ -1158,7 +1158,7 @@ extern "C" void updateObstacle(void *obstacle) {
     if (obj->isActive != 0) {
         if (gFrameCount == 1 ||
             sCurrentGameTime > lbl_805624AC + obj->activateTime) {
-            fn_801AC254(obstacle);
+            clearObstacleActiveFlag(obstacle);
             obj->angVel.x = 0.0f;
             obj->angVel.y = 0.0f;
             obj->angVel.z = 0.0f;
@@ -1360,7 +1360,7 @@ void activateObstacle(void *obj) {
 }
 #pragma dont_inline off
 
-void fn_801AC254(void *obj) {
+void clearObstacleActiveFlag(void *obj) {
     /* Clear this object's active flag at +0x220, if it is set. */
     if (*(unsigned char *)((char *)obj + 0x220) != 0) {
         *(unsigned char *)((char *)obj + 0x220) = 0;
@@ -2310,7 +2310,7 @@ struct Dummy_801AD888 {
 extern "C" void deactivateObstacle(void *object) {
     /* Invoke the callback object's d2() virtual method, then clear its flag at +0x220. */
     ((Dummy_801AD888 *)object)->d2();
-    ((void (*)(void *))fn_801AC254)(object);
+    ((void (*)(void *))clearObstacleActiveFlag)(object);
 }
 #pragma cplusplus off
 
