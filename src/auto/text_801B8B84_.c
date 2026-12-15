@@ -4,12 +4,12 @@
 /* Alarm-event queue: a tagged 0x500-byte buffer of AlarmEvent records, a pending
  * count, and the DSP frame counter used as the current time. */
 extern void *gAlarmEventQueue; /* alarm-event queue allocation */
-extern int lbl_8055E764; /* number of pending events */
+extern int gAlarmEventCount; /* number of pending events */
 extern int lbl_80336990[]; /* "alarm_event" allocation tag */
 extern int gFrameCount; /* current DSP frame count */
 #define s_alarmEventTag lbl_80336990
 #define s_alarmEventQueue gAlarmEventQueue
-#define s_alarmEventCount lbl_8055E764
+#define s_alarmEventCount gAlarmEventCount
 #define s_frameCount gFrameCount
 
 /* One queued alarm event: the DSP frame count at which it fires, a callback

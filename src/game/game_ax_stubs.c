@@ -72,7 +72,7 @@ void __AXDSPInitCallback_800B7860(void) {
  *   __AXGetStackHead_80137CFC   -> sContextLeagueMap[arg*4]
  *   __AXFXGetLfoSinTable_801769CC -> &lbl_804303E0
  *   __AXDSPInitCallback_801AFC38 -> s_flag = 0 (sEffectCount)
- *   __AXDSPInitCallback_801B8BE8 -> s_flag = 0 (lbl_8055E764)
+ *   __AXDSPInitCallback_801B8BE8 -> s_flag = 0 (gAlarmEventCount)
  *   __AXDSPInitCallback_801D0CF0 -> s_flag = 0 (lbl_8055E8E8)
  *   __AXDSPInitCallback_801D32D0 -> s_flag = 0 (lbl_8055E940)
  *   __AXFXGetLfoSinTable_801D64F4 -> &lbl_803387A8
@@ -90,7 +90,7 @@ extern u32 lbl_8055E0AC;         /* .sbss */
 extern u8 sContextLeagueMap[0x10];    /* .bss */
 extern u8 lbl_804303E0[0x38];    /* .bss */
 extern u32 sEffectCount;         /* .sbss */
-extern u32 lbl_8055E764;         /* .sbss */
+extern u32 gAlarmEventCount;         /* .sbss */
 extern u32 lbl_8055E8E8;         /* .sbss */
 extern u32 lbl_8055E940;         /* .sbss */
 extern u8 lbl_803387A8[];        /* .data */
@@ -137,7 +137,7 @@ void __AXDSPInitCallback_801AFC38(void) {
 }
 
 void __AXDSPInitCallback_801B8BE8(void) {
-    lbl_8055E764 = 0;
+    gAlarmEventCount = 0;
 }
 
 void __AXDSPInitCallback_801D0CF0(void) {
