@@ -609,7 +609,7 @@ extern "C" void fn_801B885C(void *obj) {
 }
 #pragma cplusplus on
 /* If a specific state is active, run its handler; otherwise forward to the arena master vtable slot f12. */
-extern "C" void fn_801B88BC(void) {
+extern "C" void getGreenFlagDelay(void) {
     extern int isChallengeTaskActive(void);
     extern void getChallengeGreenFlagDelay(void);
     if (isChallengeTaskActive() != 0) {

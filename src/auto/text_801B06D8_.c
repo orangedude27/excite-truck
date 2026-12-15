@@ -1704,7 +1704,7 @@ extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int isDirectToTrackOptionSet(void);
 extern f32 getAiQualifyTime(int);
 extern void updateDeitySlot(void *);
-extern f32 fn_801B88BC(void);
+extern f32 getGreenFlagDelay(void);
 extern u8 lbl_8055E698;
 extern s32 lbl_8055E69C;
 extern u8 lbl_8055E6B0;
@@ -1742,7 +1742,7 @@ extern "C" void fn_801B265C(void) {
         }
     } else {
         temp_f31 = sCurrentGameTime;
-        sGreenFlagDeadline = temp_f31 + fn_801B88BC();
+        sGreenFlagDeadline = temp_f31 + getGreenFlagDelay();
     }
     lbl_8055E698 = 0;
     lbl_8055E694 = 0;
