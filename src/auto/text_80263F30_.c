@@ -458,7 +458,7 @@ void updateCreditsTimer(void *obj) {
 }
 
 #pragma push
-#pragma scheduling gekko
+#pragma processor gekko
 #pragma scheduling on
 #pragma use_lmw_stmw off
 void *fn_802646D0(void *arg0)
