@@ -831,7 +831,7 @@ extern "C" void **operatorNew(s32, void *);
 extern "C" char lbl_80559D18[5];
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void fn_8013D288(void) {
+extern "C" void constructZstmClass(void) {
 #define RegisterClassSlot operatorNew
 #define ZstmTag lbl_80559D18
 #define ZstmVtable lbl_8032CAC0_vt
@@ -4195,12 +4195,12 @@ extern "C" s32 fn_8014320C(void) {
     return 0x1008;
 }
 
-extern "C" void fn_8013D288(void);
+extern "C" void constructZstmClass(void);
 
-/* Forward to the "zstm" class registrar (fn_8013D288), which installs the
+/* Forward to the "zstm" class registrar (constructZstmClass), which installs the
  * class's vtable in its registry slot; kept as a separate entry point. */
 extern "C" void fn_80143214(void) {
-    fn_8013D288();
+    constructZstmClass();
 }
 
 extern "C" void constructPathFollower(void *);
