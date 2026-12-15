@@ -523,20 +523,20 @@ extern int fn_802D0514(int);
 /* Test whether the per-object flag byte for
  * `objectIndex` in the shared draw context is set (MlistClearObjectFlag clears that same
  * byte); object fields +0x10 and +0x18 are bases into the flag array. */
-int MlistIsObjectFlagged(void *object, int objectIndex) {
-    int offset18;
-    int offset10;
+/* Test whether the per-object flag byte for objectIndex is set in the shared draw context. */ int MlistIsObjectFlagged(void *object, int objectIndex) {
+    int indexOffsetHi;
+    int indexOffsetLo;
     int flagIndex;
     unsigned char *flags;
 
     if (objectIndex < 0) {
         return 0;
     }
-    offset18 = *(int *)((char *)object + 0x18);
-    offset10 = *(int *)((char *)object + 0x10);
-    flagIndex = objectIndex + offset18;
+    indexOffsetHi = *(int *)((char *)object + 0x18);
+    indexOffsetLo = *(int *)((char *)object + 0x10);
+    flagIndex = objectIndex + indexOffsetHi;
     flags = gDrawContext;
-    flagIndex = flagIndex + offset10;
+    flagIndex = flagIndex + indexOffsetLo;
     return flags[flagIndex + 1] != 0;
 }
 #pragma pop
