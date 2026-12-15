@@ -245,7 +245,7 @@ void initObjectGridPool(void);
  * grid-entry list when the "swlmap.tex" present flag (isSoftWaterMapPresent) is clear,
  * then finish node accounting (finalizeListNodePool) and build/sort the water list
  * (initObjectGridPool). */
-void initWorldGrids(void) {
+/* World-grid startup: reset the road-record count, build the fallback road-object list when swlmap.tex is absent, then finish node accounting and build the object grid pool. */ void initWorldGrids(void) {
     resetRoadRecordCount();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0) {
         buildFallbackRoadObjectList();
