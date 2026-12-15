@@ -1219,18 +1219,18 @@ extern "C" int showCreditsPage(void *valueList) {
 }
 #pragma cplusplus off
 #pragma pop
-extern char lbl_8055C4A8[4];
+extern char sFadeInTrailName[4];
 extern void fn_80236954(void *queue);
 /* Start the "fade_in" trail: activate its named table entry and clear its group. */
 void startFadeInTrail(void) {
-    fn_80236954(lbl_8055C4A8);
+    fn_80236954(sFadeInTrailName);
 }
 
 void updateFadeInTrail(void) {
     /* Fade-in callback: after updating the trail manager, if the "fade_in" trail exists
        but is no longer active (status 2), set the completion flags. */
     uiAnimeScriptGetSetValue();
-    if (getTrailStatusByName(lbl_8055C4A8) == 2) {
+    if (getTrailStatusByName(sFadeInTrailName) == 2) {
         requestSpeakerRefreshSkip();
         requestFade(0);
     }
