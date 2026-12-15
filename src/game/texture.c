@@ -531,7 +531,7 @@ void RegisterTextureWithResource(int textureName, int resourceHandle) {
 
 extern void releaseResource(void *);
 extern void fn_802CB82C(int);
-extern void fn_802CAD28(int);
+extern void releaseCachedTextureRef(int);
 extern char lbl_8034B8E0[];
 #pragma opt_strength_reduction off
 void releaseTextureRef(int arg0)
@@ -557,7 +557,7 @@ void releaseTextureRef(int arg0)
   entry = (int *) (((char *) gTextureSlotTable) + offset);
   if ((*((unsigned char *) (((char *) entry) + 0x30))) != 0)
   {
-    fn_802CAD28(arg0);
+    releaseCachedTextureRef(arg0);
     return;
   }
   entry[0]--;
@@ -569,7 +569,7 @@ void releaseTextureRef(int arg0)
     ((void (*)(int)) drFreeTexture)(entry[0x28 / 4]);
   }
 }
-/* Release one reference to a texture slot (the matching counterpart to releaseTextureRef's non-cached release path); on the final reference, clear the slot's resource handle at +0x2C and free its GPU texture object at +0x28 via drFreeTexture. */ void fn_802CAD28(int slotIndex) {
+/* Release one reference to a texture slot (the matching counterpart to releaseTextureRef's non-cached release path); on the final reference, clear the slot's resource handle at +0x2C and free its GPU texture object at +0x28 via drFreeTexture. */ void releaseCachedTextureRef(int slotIndex) {
     int *textureSlot;
     int refCount;
 #define gTextureSlots gTextureSlotTable
