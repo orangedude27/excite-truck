@@ -828,12 +828,12 @@ extern "C" void compareRecordsByWeight(void *lhs, void *rhs) {
 
 extern "C" u8 lbl_8032CAC0_vt[48];
 extern "C" void **operatorNew(s32, void *);
-extern "C" char lbl_80559D18[5];
+extern "C" char sZstmClassName[5];
 #pragma dont_inline on
 #pragma scheduling invalid_target
 extern "C" void constructZstmClass(void) {
 #define RegisterClassSlot operatorNew
-#define ZstmTag lbl_80559D18
+#define ZstmTag sZstmClassName
 #define ZstmVtable lbl_8032CAC0_vt
     /* Register the "zstm" class: look up its 4-byte slot in the class
        registry and install its vtable there. */
