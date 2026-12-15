@@ -87,7 +87,7 @@ void releaseTextureHandleSlot(int *slot) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void isCrystalModeEnabled(void) {
+extern "C" int isCrystalModeEnabled(void) {
     class ETConfigAccess {
     public:
         virtual void unused00();
@@ -100,10 +100,10 @@ extern "C" void isCrystalModeEnabled(void) {
         virtual void unused24();
         virtual void unused28();
         virtual void unused2C();
-        virtual void status(void *, int);
+        virtual int status(void *, int);
     };
     /* Ask the game's config access object for the "crystal_mode" flag (default 0). */
-    ((ETConfigAccess *)fn_802B59CC())->status(lbl_8034A078, 0);
+    return ((ETConfigAccess *)fn_802B59CC())->status(lbl_8034A078, 0);
 }
 #pragma scheduling on
 #pragma cplusplus off
