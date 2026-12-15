@@ -1962,7 +1962,7 @@ void *fn_801F78F0(void) {
 }
 
 /* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
-int freeFabricObjectWhenDeleting(int object, int shouldDelete) {
+/* Deleting-destructor helper: free the fabric object through the ring free helper (allocation source 3) when shouldDelete is set, then return it. */ int freeFabricObjectWhenDeleting(int object, int shouldDelete) {
 #define MemFree fn_80128668
     if (object != 0 && shouldDelete > 0) {
         MemFree();
