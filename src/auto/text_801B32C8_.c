@@ -86,7 +86,7 @@ typedef struct SoundSlot801B3DC0 {
 } SoundSlot801B3DC0;            /* 0x2C */
 
 void resetCollisionSoundHistory(void*);
-void fn_801B3DBC(void*);
+void resetCollisionSoundRecord(void*);
 
 typedef void (*Dtor1Arg)(void*, s32);
 
@@ -218,11 +218,11 @@ s32 handleReplayCollisionEvent(void *payload) {
 }
 #pragma pop
 /* Reset all collision-sound history when the game state is restarted.
-   collisionSoundManager is the global collision-sound manager; fn_801B3DBC clears its
+   collisionSoundManager is the global collision-sound manager; resetCollisionSoundRecord clears its
    16 per-pair sound records (played object / key / time). lbl_80435C50 is the
    8-entry table of last-play times by sound id, zeroed so a sound can retrigger. */
 void resetAllCollisionSounds(void) {
-    fn_801B3DBC((void*)collisionSoundManager);
+    resetCollisionSoundRecord((void*)collisionSoundManager);
     memset(lbl_80435C50, 0, 0x20);
 }
 
@@ -585,7 +585,7 @@ void* destroyCollisionSoundManager(void* obj, s32 deleteFlag) {
     return obj;
 }
 #pragma scheduling reset
-void fn_801B3DBC(void* collisionManager) {
+void resetCollisionSoundRecord(void* collisionManager) {
     /* Reset this manager's collision-sound history by clearing its 16 recent-collision records. */
     resetCollisionSoundHistory(collisionManager);
 }
