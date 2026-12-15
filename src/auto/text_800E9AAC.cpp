@@ -2511,7 +2511,7 @@ extern "C" void fn_800E550C(void *voice, float value) {
     }
 }
 
-extern "C" void fn_800E5550(void *arg0, float arg1) {
+extern "C" void setVoiceVolume(void *arg0, float arg1) {
     float clamped;
     if (arg1 > panMax) {
         clamped = panMax;

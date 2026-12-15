@@ -1162,7 +1162,7 @@ extern "C" void fn_800E5338(s32, f32);
 extern "C" void fn_800E5444(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void fn_800E54A8(s32, f32);
-extern "C" void fn_800E5550(s32, f32);
+extern "C" void setVoiceVolume(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void fn_800E55B4(s32, f32);
 extern "C" void setVoiceMainSend(s32, f32);
@@ -1181,7 +1181,7 @@ extern "C" void applyVoiceParams(void *voiceParams) {
     fn_800E5444(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x3C));
     setVoicePan(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x34));
     fn_800E54A8(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x38));
-    fn_800E5550(*(s32 *)((u8 *)voiceParams + 0x18), lbl_80561110 + *(f32 *)((u8 *)voiceParams + 0x40));
+    setVoiceVolume(*(s32 *)((u8 *)voiceParams + 0x18), lbl_80561110 + *(f32 *)((u8 *)voiceParams + 0x40));
     fn_800E5594(*(s32 *)((u8 *)voiceParams + 0x18), *(s32 *)((u8 *)voiceParams + 0x44));
     fn_800E55B4(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x48));
     setVoiceMainSend(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x5C));
