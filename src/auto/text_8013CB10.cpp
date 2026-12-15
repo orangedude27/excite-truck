@@ -995,7 +995,7 @@ extern "C" void fn_80168734(void *, f32, f32, f32, f32);
 extern "C" void *fn_80178A9C(void);
 extern "C" void *fn_80178AA4(void);
 
-extern "C" s32 fn_8013D890(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteTrivialObjectIfDeleting(s32 object, s32 deleteFlag) {
     /* Deleting-destructor helper: free `object` (MemFree mode 3) when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;
@@ -1900,7 +1900,7 @@ struct RenderData {
     /* 0x20 */ f32 p20;
     /* 0x24 */ f32 p24;
 };
-#pragma scheduling 603
+#pragma scheduling on
 extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
     struct VString { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *); };
     struct VStringFloat { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *, f32); };
@@ -1931,10 +1931,17 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
             scale = 1.0f;
         }
         delta = getCurrentGameTime() - *(f32 *)(dataObj + 0x84);
-        delta = (delta - *(f32 *)(lbl_8042FB3C + 0x24) - kZeroScalar) / (*(f32 *)(lbl_8042FB3C + 0x20) - kZeroScalar);
-        normalized = (1.0f < delta) ? 1.0f : delta;
-        normalized = (normalized > 0.0f) ? normalized : 0.0f;
-        factor = normalized * lbl_805614BC;
+        delta -= *(f32 *)(lbl_8042FB3C + 0x24);
+        {
+            f32 zero = kZeroScalar;
+            f32 span = *(f32 *)(lbl_8042FB3C + 0x20);
+            f32 value = lbl_805614AC;
+            delta -= zero;
+            f32 ratio = delta / (span - zero);
+            value = (value < ratio) ? value : ratio;
+            value = (value > kZeroScalar) ? value : kZeroScalar;
+            factor = value * lbl_805614BC;
+        }
         progress = 1.0f + factor;
         firstResult = ((VStringFloat *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x394, factor);
         f28 = *(f32 *)((u8 *)firstResult + 0x10) * scale;
@@ -1942,15 +1949,15 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         f29 = *(f32 *)((u8 *)firstResult + 8);
         drawCount = (s32)(360.0f * progress);
         if (drawCount > 0) {
-            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.01745329238474369f, 0.0f, 0.0f, 1.0f, 1.0f,
-                (unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0));
-            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
-                (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
-            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f + 0.01745329238474369f * (f32)drawCount, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
-                (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
+            ((void (*)(f32, f32, f32, f32, f32, f32, unsigned long, s32, f32, f32, f32, f32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.01745329238474369f,
+                (unsigned long)0xFF00FF00, drawCount, 0.0f, 0.0f, 1.0f, 1.0f, *(s32 *)((u8 *)arg0 + 0xB0));
+            ((void (*)(f32, f32, f32, f32, f32, f32, unsigned long, s32, f32, f32, f32, f32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.06981316953897476f,
+                (unsigned long)0xFF000000, 1, 0.0f, 0.0f, 1.0f, 1.0f, *(s32 *)((u8 *)arg0 + 0xB0));
+            ((void (*)(f32, f32, f32, f32, f32, f32, unsigned long, s32, f32, f32, f32, f32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f + 0.01745329238474369f * (f32)drawCount, 0.06981316953897476f,
+                (unsigned long)0xFF000000, 1, 0.0f, 0.0f, 1.0f, 1.0f, *(s32 *)((u8 *)arg0 + 0xB0));
         }
         ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0);
         result = ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0);
@@ -1965,7 +1972,6 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         drawArtPanel(&data, lerpPackedColor(0xFFFFFF, -1, 1.0f + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
     }
 }
-#pragma scheduling on
 /* Empty no-op stage of the zone HUD draw pass (drawZoneHudPlayer): called with no
  * arguments between the progress-gauge stage fn_8013F0A0 and the icon/text
  * stage fn_8013F580, and its body compiles to a bare 'blr'.  The original
