@@ -3384,7 +3384,7 @@ extern "C" void fn_800EF8F8(void* object, f32 value) {
     OSRestoreInterrupts(level);
 }
 
-extern "C" void fn_800EF938(void* object, f32 value) {
+extern "C" void setSurroundPan2(void* object, f32 value) {
     /* Set the float field at offset 0x30 of object with interrupts disabled. */
     OSDisableInterrupts();
     *(f32*)((u8*)object + 0x30) = value;
