@@ -1589,7 +1589,7 @@ void drawPicture(s32, s32, float, float, float);
 /* UI element that waits for a controller to become ready: a countdown it restarts
  * from 2 seconds (fn_80248BD0) and holds while that controller is ready, then runs
  * down -- showing UI group 0x1E -- until it closes the screen through requestFadeResult
- * (per-frame update updateControllerWaitCountdown, confirm handler fn_80248C94). */
+ * (per-frame update updateControllerWaitCountdown, confirm handler handleControllerWaitConfirm). */
 typedef struct ControllerWait {
     char pad0[0x18];
     s32 controllerIndex;      /* +0x18: rjoy controller slot to watch */
@@ -1631,7 +1631,7 @@ void updateControllerWaitCountdown(ControllerWait *wait) {
     }
 }
 
-int fn_80248C94(void *arg0, int arg1) {
+int handleControllerWaitConfirm(void *arg0, int arg1) {
     /* Handle confirm input: if not ready and input is 13, trigger close. */
     #define objReady  (*(unsigned char *)((char *)arg0 + 0x1C))
 
