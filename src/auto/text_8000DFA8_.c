@@ -218,9 +218,9 @@ void initCountdown(void) {
 #pragma cplusplus reset
 /* Opens two refcounted archive/file handles via ArtSetGet and stores them in globals
  * gHudList0 and gHudList1 (released later by releaseHudArtSets). */
-void loadHudArtSets(s32 fileId0, s32 fileId1) {
-    gHudList0 = ArtSetGet(fileId0);
-    gHudList1 = ArtSetGet(fileId1);
+/* Opens the two HUD display-list art sets by name into gHudList0/gHudList1 (released by releaseHudArtSets). */ void loadHudArtSets(s32 artName0, s32 artName1) {
+    gHudList0 = ArtSetGet(artName0);
+    gHudList1 = ArtSetGet(artName1);
 }
 
 /* Release the art set of each HUD display list (word 0 of gHudList0 and gHudList1,
