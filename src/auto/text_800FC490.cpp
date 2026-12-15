@@ -2203,7 +2203,7 @@ extern "C" f32 fn_800FC640(void *player) { return *(f32 *)((u8 *)player + 0x460)
 #define STRM_FX_SEND(p, bus) (*(f32 *)((u8 *)(p) + 0x480 + (bus) * 4)) /* 0x480 FX send level of one aux bus */
 
 extern "C" const char lbl_803268AC[];
-extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_800FC648(void *self, s32 bus, f32 value) {
+extern "C" void SetFxSend__Q46nw4hbm3snd6detail10StrmPlayerFQ36nw4hbm3snd6AuxBusf(void *self, s32 bus, f32 value) {
     /* Set the FX send amount for an aux bus (0 <= bus < 3) on this sequence
      * player, updating the stored send level with interrupts disabled. */
     int valid = 0;
