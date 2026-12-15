@@ -10160,7 +10160,7 @@ extern "C" void fn_80229900(void *self) {
 /* Turn this widget on: run its virtual update (vf31, vtable slot +0x84), then set its active flag (+0x18). disableWidget is the mirror that clears it. */ extern "C" void enableEntryWidget(void *widgetObj) {
     /* Turns this widget on: runs its virtual update (vtable slot +0x84) and then
      * sets its active flag (+0x18), the flag that makes its state queries report
-     * the "on" bit and lets its notification callback run.  fn_80229958 is the
+     * the "on" bit and lets its notification callback run.  disableEntryWidget is the
      * mirror image that clears the same flag. */
     struct VfWidget {
         VfObj obj;          /* 0x00: vtable; slot +0x84 updates the widget */
@@ -10173,7 +10173,7 @@ extern "C" void fn_80229900(void *self) {
     widget->active = 1;
 }
 
-extern "C" void fn_80229958(void *self) {
+extern "C" void disableEntryWidget(void *self) {
     /* Turns this widget off: runs its virtual update (vtable slot +0x84) and then
      * clears its active flag (+0x18), the mirror image of enableEntryWidget. */
     struct VfWidget {
