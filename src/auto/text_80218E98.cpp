@@ -3165,14 +3165,14 @@ extern "C" void fn_8021CE8C(void *widget) {
         ((VfObj *)widget)->vf13();
 }
 
-extern "C" void handleSliderRelease(void *self) {
+/* Slider pointer-release handler: runs the slider's update virtual (vtable slot 0x4C) and clears its pending flag (+0x244). */ extern "C" void handleSliderRelease(void *slider) {
     /* Runs this widget's vf17() update, then clears its pending flag (+0x244). */
     struct PendingWidget {
         VfObj obj;          /* 0x00: vtable */
         u8 pad_0x4[0x240];
         u8 pending;         /* 0x244: set while an update is pending */
     };
-    PendingWidget *widget = (PendingWidget *)self;
+    PendingWidget *widget = (PendingWidget *)slider;
 
     widget->obj.vf17();
     widget->pending = 0;
