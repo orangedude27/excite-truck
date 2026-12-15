@@ -261,12 +261,12 @@ void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float display
     }
     *(float *)((char *)gauge + 0x14) = tick / (displayMax - displayMin);
 }
-int deleteFloatGauge(int object, int deleteFlag) {
+/* FloatGauge scalar deleting destructor: free the gauge (fn_80128668, MemFreeRing source 3) when deleteFlag is positive, then return it. */ int deleteFloatGauge(int gauge, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (gauge != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return gauge;
 }
 
 /* RealName: FloatGauge_FormatValue. Constants used when printing a gauge value. */
