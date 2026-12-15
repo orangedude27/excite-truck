@@ -298,11 +298,11 @@ void *createOptTerrain(void) {
 #undef XFader_vtable
 }
 
-extern const char lbl_8033A678[];
+extern const char flareSourceAllocTag[];
 extern const char lbl_8033A770[];
 #pragma scheduling invalid_target
 void *fn_801F2150(void) {
-    void **object = (void **)operatorNew(4, (void *)lbl_8033A678);
+    void **object = (void **)operatorNew(4, (void *)flareSourceAllocTag);
     /* Allocate a FlareSource instance and point it at its vtable. */
     if (object != 0) {
         *object = (void *)lbl_8033A770;
