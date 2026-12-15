@@ -1764,7 +1764,7 @@ void fn_801C6CB4(void) {
 }
 
 #pragma inline off
-void showNearestObjectIndex(void) {
+/* Debug text entry callback: appends the nearest registered-object index for the debug reference position (lbl_80438268) to consoleLine using the "%s %d" format. */ void showNearestObjectIndex(void) {
     /* Appends the nearest-index result for the debug reference position to the debug text buffer. */
 #define debugTextBuffer consoleLine
 #define debugTextFormat lbl_8055AA4C
