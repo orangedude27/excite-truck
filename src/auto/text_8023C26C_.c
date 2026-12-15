@@ -6,7 +6,7 @@ extern int lbl_80498770[5];
 extern int fn_8000D838(void*);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_8023C26C(void) {
+void initModuleState2(void) {
     /* InitializeModuleState: initialize state block and reset runtime fields (index 1 = 123). */
 #define moduleInitState lbl_8055F130
 #define moduleState     lbl_80498770
@@ -25,5 +25,5 @@ void fn_8023C26C(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8023C26C_0)(void) = fn_8023C26C;
+__declspec(section ".ctors") void (* const _ctor_fn_8023C26C_0)(void) = initModuleState2;
 #pragma force_active reset
