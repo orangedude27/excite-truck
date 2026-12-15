@@ -5320,13 +5320,16 @@ void fn_80154D30(char *p) {
 }
 #pragma pop
 
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
 s32 deleteTrivialObjectIfDeleting5(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
+    /* CodeWarrior deleting-destructor helper: free the object through the
+     * deallocator when deleteFlag is positive, then return the object pointer. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
+#undef freeCppObject
 
 extern void lbl_8032E160(void);
 /* Constructor helper: point the object's vtable slot at the vtable lbl_8032E160. */
