@@ -966,9 +966,9 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
 #pragma pop
   extern "C" float getGameTimeSeconds(void);
 extern "C" void* findAnimationSlot(void*, int);
-/* Initializes an entry returned by findAnimationSlot: clears id, sets state to 2, records current time. */
-extern "C" void initEffectEntry(void *container, unsigned int index) {
-    void *entry = findAnimationSlot(container, index);
+/* Initialize the animation slot with the given id in the container's slot pool: clear the id, set state 2, record the current time. */
+extern "C" void initEffectEntry(void *slots, unsigned int id) {
+    void *entry = findAnimationSlot(slots, id);
     *(int *)entry = -1;
     *(int *)((char *)entry + 0x34) = 2;
     *(float *)((char *)entry + 0x38) = getGameTimeSeconds();
