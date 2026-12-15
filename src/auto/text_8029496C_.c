@@ -17,7 +17,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
-extern char lbl_804B42F0[];
+extern char truckLightQueue[];
 extern float lbl_80564518, lbl_8056452C, lbl_80564538, lbl_8056453C, lbl_80564540;
 extern char lbl_80349338[];
 extern char lbl_8055C998[8], lbl_8055C9A0[4], lbl_8055C9A4[8], lbl_8055C9AC[4];
@@ -53,7 +53,7 @@ void fn_80294970(void)
     char rightTail[16];
     char acc[16];
   };
-  extern char lbl_804B42F0[];
+  extern char truckLightQueue[];
   extern char lbl_803492D0[];
   extern int truckGlowTextureRef;
   extern int truckLightsTextureRef;
@@ -69,7 +69,7 @@ void fn_80294970(void)
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
   struct TexNames *base = (struct TexNames *)lbl_803492D0;
-  char *obj = lbl_804B42F0;
+  char *obj = truckLightQueue;
   int i;
 
   for (i = 0; i < getTrackCount(); i++)
@@ -84,7 +84,7 @@ void fn_80294970(void)
   {
     int i_a1;
     int truck_id;
-    char *truck = lbl_804B42F0;
+    char *truck = truckLightQueue;
     const char *accFmt = base->acc;
     for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
     {
@@ -416,7 +416,7 @@ void fn_80294ED4(void)
   temp_f29 = lbl_80564518;
   temp_f30 = lbl_8056451C;
   temp_f31 = lbl_80564540;
-  var_r18 = (unsigned char *) lbl_804B42F0;
+  var_r18 = (unsigned char *) truckLightQueue;
   temp_f25 = lbl_8056452C;
   temp_f28 = lbl_8056453C;
   ptr_sp74 = &sp74;
@@ -616,7 +616,7 @@ void fn_80294ED4(void)
   DrawList_ResetAndBeginMode2(truckGlowTextureRef);
   temp_f29_2 = lbl_80564518;
   temp_f28_2 = lbl_8056451C;
-  var_r14 = (unsigned char *) lbl_804B42F0;
+  var_r14 = (unsigned char *) truckLightQueue;
   temp_f26_3 = lbl_8056452C;
   temp_f31_2 = lbl_8056453C;
   var_r15_2 = 0;
@@ -713,7 +713,7 @@ void fn_80294ED4(void)
 #pragma optimization_level 4
 #pragma scheduling invalid_target
 /* AddTruckLight: appends one light to a truck's light queue -- the 0x184-byte
- * per-truck block of lbl_804B42F0, twelve entries followed by their count at
+ * per-truck block of truckLightQueue, twelve entries followed by their count at
  * +0x180.  fn_80295CC4 fills the fields in from the light's "color", "width",
  * "height" and "light_type" properties (the lights are looked up by name:
  * "left headlight", "right taillight", "acc light %d", ...), and fn_80294ED4
