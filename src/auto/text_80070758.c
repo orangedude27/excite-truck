@@ -4499,7 +4499,7 @@ int fn_8006F254(s32 msg) {
 }
 
 /* Handle a completed HCI H2 USB receive: subtract the transport header and pending byte count from the transfer length and hand the packet to the HCI layer. */
-int fn_8006F284(s32 length) {
+int hcisu_h2_recv_done(s32 length) {
     hcisu_h2_receive_msg((u16)(length - 8 - *(u16 *)((u8 *)&hcisu_h2_cb + 0x12)), (u8 *)&hcisu_h2_cb);
     return 0;
 }
