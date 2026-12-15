@@ -898,7 +898,7 @@ block_22:
                         sp56 = lbl_80564B26;
                         temp_r30 = fn_802B0130(temp_r26);
                         if (fn_802B0130(temp_r26) >= 4) {
-                            fn_802BDFBC(sp140, fn_802B0130(temp_r26), *(f32 *)((u8 *)(temp_r26) + (8)));
+                            stampGridCellNodeWeights(sp140, fn_802B0130(temp_r26), *(f32 *)((u8 *)(temp_r26) + (8)));
                         }
                         sp10 = 0;
                         var_r27 = 0;
@@ -1107,7 +1107,7 @@ loop_119:
                     }
                 } else {
                     if ((s32) ((s32) (((u32) temp_r4_5 >> 0x1FU) + temp_r4_5) >> 1) == 4) {
-                        fn_802BDFBC(sp140, *(s16 *)&(*(f32 *)((u8 *)(temp_r26) + (8))));
+                        stampGridCellNodeWeights(sp140, *(s16 *)&(*(f32 *)((u8 *)(temp_r26) + (8))));
                     }
                     temp_r9_2 = *(s16 *)((u8 *)(temp_r26) + (4));
                     temp_r10_2 = *(s16 *)((u8 *)(temp_r26) + (2));

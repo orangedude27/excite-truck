@@ -1375,7 +1375,7 @@ struct TreeGroup {
  * cell's list: 1.0 (lbl_80564D18) below band 8, fadeWeight at band 8, and
  * 0.0 (lbl_80564D14) above band 8. The cell's head pointer is at +4 and each
  * node's next pointer is at +0. */
-void fn_802BDFBC(void *cell, int distanceBand, float fadeWeight) {
+void stampGridCellNodeWeights(void *cell, int distanceBand, float fadeWeight) {
     float weight = fadeWeight;
     void *node;
     if (distanceBand < 8) {
