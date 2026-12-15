@@ -1127,7 +1127,7 @@ void fn_802655A4(void *obj) {
     *(float *)((char *)obj + 0x1C) = initialValue;
 }
 
-int fn_802655C8(int arg0, int arg1) {
+int destroyCreditsObject(int arg0, int arg1) {
     extern void *lbl_8055F44C;
 #define currentObject lbl_8055F44C
     /* Destructor-like cleanup: clear current object pointer and free if requested. */
