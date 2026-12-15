@@ -286,13 +286,13 @@ void pathmanActivateClient(void *client, float pathTime) {
     }
 }
 #pragma scheduling on
-/* Return 1 only if none of the context's items have the active flag (+0x18) set. */
-int pathmanAllEntriesInactive(void *ctx) {
-    int count = *(int *)((char *)ctx + 8);
-    int index;
-    for (index = 0; index < count; index++) {
-        void **items = *(void ***)((char *)ctx + 4);
-        if (*((unsigned char *)items[index] + 0x18) != 0) {
+/* Return 1 only if none of the client's path entries have the active flag (+0x18) set. */
+int pathmanAllEntriesInactive(struct PathManClientData *client) {
+    int itemCount = client->count;
+    int itemIndex;
+    for (itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+        void **items = client->items;
+        if (*((unsigned char *)items[itemIndex] + 0x18) != 0) {
             return 0;
         }
     }
