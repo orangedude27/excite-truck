@@ -22,7 +22,7 @@ extern s32 releaseFontBlock(s32);
 extern const u8 keyDecide[];
 extern const u8 baseMenuWidgetVtable[];
 extern f32 oneFloat;
-s32 fn_80262F8C(s32 ptr, s32 count) {
+s32 safeDeleteObject15(s32 ptr, s32 count) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) {
         fn_80128668();

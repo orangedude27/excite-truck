@@ -10,7 +10,7 @@ typedef struct Obj80262EF8 {
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern void fn_80262F8C(void);
+extern void safeDeleteObject15(void);
 extern unsigned int lbl_80498F00[];
 extern unsigned char lbl_8033D618[];
 extern unsigned char lbl_80345F70[];
@@ -35,5 +35,5 @@ void fn_80262EF8(void) {
     lbl_8055F3E0 = 0x7F000000;
     r->obj.unk_14 = 0;
     r->words[8] = (unsigned int)lbl_80345F70;
-    __register_global_object((void *)&r->obj, fn_80262F8C, (void *)&r->words[5]);
+    __register_global_object((void *)&r->obj, safeDeleteObject15, (void *)&r->words[5]);
 }
