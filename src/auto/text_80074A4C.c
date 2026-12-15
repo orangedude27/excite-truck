@@ -2313,7 +2313,7 @@ extern u8 fn_80079514(void);
 
 extern u8 lbl_8031637C[];
 extern void fn_80085384(u8 *, u8);
-extern void fn_800853B4(u8 *, u16, u16);
+extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 
 extern u8 lbl_803163D0[];
 
@@ -3019,7 +3019,7 @@ extern void fn_8008534C(void *cmdBuf, u16 pageTout);
 extern void fn_80085384(u8 *pCmdBuf, u8 scanEnable);
 
 
-extern void fn_800853B4(u8 *cmdBuf, u16 interval, u16 window);
+extern void btsndHcicWritePageScanActivity(u8 *cmdBuf, u16 interval, u16 window);
 
 
 extern void fn_800853F8(u8 *buffer, u16 param1, u16 param2);

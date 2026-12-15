@@ -10133,7 +10133,7 @@ done:
 
 extern u8 lbl_8031637C[];
 extern void fn_80085384(u8 *, u8);
-extern void fn_800853B4(u8 *, u16, u16);
+extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 tBTM_STATUS BTM_SetConnectability(UINT16 page_mode, UINT16 window, UINT16 interval) {
     /* Sets BR/EDR page scan connectability (mode 0/1), updating page scan
        window/interval and HCI scan enable as needed; returns BTM status. */
@@ -10175,7 +10175,7 @@ valid_mode:
             goto no_buffer_first;
         *(u16 *)(btmCb + 0x169C) = (u16)pageWindow;
         *(u16 *)(btmCb + 0x169E) = (u16)pageInterval;
-        fn_800853B4(cmdBuf, (u16)pageInterval, (u16)pageWindow);
+        btsndHcicWritePageScanActivity(cmdBuf, (u16)pageInterval, (u16)pageWindow);
         goto after_first_error;
 no_buffer_first:
         return 3;
@@ -16626,7 +16626,7 @@ void fn_80085384(u8 *pCmdBuf, u8 scanEnable) {
 }
 
 /* RealName: btsnd_hcic_write_page_scan_activity */
-void fn_800853B4(u8 *cmdBuf, u16 interval, u16 window) {
+void btsndHcicWritePageScanActivity(u8 *cmdBuf, u16 interval, u16 window) {
     ((u16 *)(cmdBuf + 2))[0] = 7;
     ((u16 *)(cmdBuf + 4))[0] = 0;
     cmdBuf[8] = 0x1C;

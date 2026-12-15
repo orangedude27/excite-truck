@@ -2573,7 +2573,7 @@ extern u8 fn_80079514(void);
 
 extern u8 lbl_8031637C[];
 extern void fn_80085384(u8 *, u8);
-extern void fn_800853B4(u8 *, u16, u16);
+extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 
 
 extern u8 lbl_803163D0[];
