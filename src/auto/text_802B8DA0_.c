@@ -1022,7 +1022,7 @@ clear = 0;
 extern void *lbl_8055FA84;
 /* Reset the racing-lines record counter, bumped as road-object and render
  * entries are registered (fn_802BA010, fn_802BA580, fn_802BAA68). */
-void fn_802BA004(void) {
+void resetRoadRecordCount(void) {
     #define s_recordCount lbl_8055FA84
     s_recordCount = 0;
     #undef s_recordCount

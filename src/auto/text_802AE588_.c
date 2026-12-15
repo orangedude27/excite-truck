@@ -236,17 +236,17 @@ extern void drawBatchedStaticGobs(void);
 }
 
 #pragma scheduling on
-void fn_802BA004(void);
+void resetRoadRecordCount(void);
 void fn_802BA348(void);
 void finalizeListNodePool(void);
 void initObjectGridPool(void);
 #pragma scheduling invalid_target
-/* World-grid startup: reset the state flag (fn_802BA004), build the fallback
+/* World-grid startup: reset the state flag (resetRoadRecordCount), build the fallback
  * grid-entry list when the "swlmap.tex" present flag (isSoftWaterMapPresent) is clear,
  * then finish node accounting (finalizeListNodePool) and build/sort the water list
  * (initObjectGridPool). */
 void initWorldGrids(void) {
-    fn_802BA004();
+    resetRoadRecordCount();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0) {
         fn_802BA348();
     }
