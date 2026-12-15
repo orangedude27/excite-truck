@@ -1406,10 +1406,10 @@ int freeObjectWhenDeleting5(int object, int deleteFlag) {
     return item;
 }
 
+/* Deleting-destructor helper: free the object with operator delete when deleteFlag is set, then return it. */
 int safeDeleteObject18(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        ((void (*)(void *))fn_80128668)((void *)object);
     }
     return object;
 }
