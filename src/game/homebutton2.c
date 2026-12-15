@@ -235,7 +235,7 @@ extern char gStatusNormal;
 #pragma small_data off
 extern void WPADControlMotor(s32, s32);
 extern void fn_800C65C4(void);
-extern s32 fn_800C65CC(void *);
+extern s32 updateHomeButtonManager(void *);
 extern s32 fn_800C673C(void);
 extern s32 fn_800C6768(void);
 extern void fn_800C675C(void);
@@ -290,7 +290,7 @@ void HomeMenu_processRequest(void) {
         *wpadInfoOut = RjoyGetKpadStatus(i);
         wpadInfoOut += 4;
     }
-    if (fn_800C65CC(gWpadInfo) >= 0) {
+    if (updateHomeButtonManager(gWpadInfo) >= 0) {
         ConfigCacheWpadSettings();
         RjoyUpdateMotorEnabled();
         fn_802E5438();

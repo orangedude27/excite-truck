@@ -19707,7 +19707,7 @@ extern "C" void fn_800C65C4(void) {
 extern "C" void fn_800C81F0(void*, s32);
 extern "C" void HomeButton_applyLayoutScale(void*, s32);
 /* RealName: HBMUpdateHomeButtonManager (tentative). Updates the Home Button manager with the given input/state arg, returning the manager's result value at +0xAC when state (+0x10) is 0x12, otherwise -1. */
-extern "C" s32 fn_800C65CC(s32 updateArg) {
+extern "C" s32 updateHomeButtonManager(s32 updateArg) {
     fn_800C81F0(gHomeButton, updateArg);
     if (*(s32*)((u8*)gHomeButton + 0x10) != 0x12) {
         return -1;
