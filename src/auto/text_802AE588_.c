@@ -14,7 +14,7 @@ extern double atan(double);
 extern double sin(double);
 extern double fabs(double);
 extern void *findGridCell();
-extern void fn_802AFE64(int *, short, short, short, short, int, int, int, float, int);
+extern void appendWaveCornerRecord(int *, short, short, short, short, int, int, int, float, int);
 extern void fn_802AFEA4(int *, short);
 extern int allocWaveTableSlot(int);
 extern int fn_802AFF54(void *);
@@ -1141,57 +1141,57 @@ loop_119:
                         temp_r25 = spD4 - temp_r14_6;
                         temp_r23 = spD6 - temp_r14_6;
                         sp8 = &spE8[temp_r15];
-                        fn_802AFE64((int *)&sp10, temp_r25, temp_r23, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r25, temp_r23, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
                         temp_r27 = spD4 + temp_r14_6;
                         sp8 = spE8;
-                        fn_802AFE64((int *)&sp10, temp_r27, temp_r23, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r27, temp_r23, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
                         temp_r14_7 = spD6 + temp_r14_6;
                         sp8 = temp_r19;
-                        fn_802AFE64((int *)&sp10, temp_r25, temp_r14_7, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r25, temp_r14_7, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
                         sp8 = temp_r18;
-                        fn_802AFE64((int *)&sp10, temp_r27, temp_r14_7, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r27, temp_r14_7, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
                         break;
                     case 2:                         /* switch 2 */
                         temp_r25_2 = spD6 - temp_r14_6;
                         sp8 = spE8;
                         temp_r22 = spD4 + temp_r14_6;
-                        fn_802AFE64((int *)&sp10, temp_r22, temp_r25_2, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r22, temp_r25_2, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
                         temp_r21 = spD6 + temp_r14_6;
                         sp8 = temp_r18;
-                        fn_802AFE64((int *)&sp10, temp_r22, temp_r21, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r22, temp_r21, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
                         temp_r14_8 = spD4 - temp_r14_6;
                         sp8 = &spE8[temp_r15];
-                        fn_802AFE64((int *)&sp10, temp_r14_8, temp_r25_2, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r14_8, temp_r25_2, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
                         sp8 = temp_r19;
-                        fn_802AFE64((int *)&sp10, temp_r14_8, temp_r21, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r14_8, temp_r21, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
                         break;
                     case 1:                         /* switch 2 */
                         temp_r24 = spD6 + temp_r14_6;
                         sp8 = temp_r19;
                         temp_r27_2 = spD4 - temp_r14_6;
-                        fn_802AFE64((int *)&sp10, temp_r27_2, temp_r24, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r27_2, temp_r24, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
                         temp_r21_2 = spD4 + temp_r14_6;
                         sp8 = temp_r18;
-                        fn_802AFE64((int *)&sp10, temp_r21_2, temp_r24, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r21_2, temp_r24, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
                         temp_r14_9 = spD6 - temp_r14_6;
                         sp8 = &spE8[temp_r15];
-                        fn_802AFE64((int *)&sp10, temp_r27_2, temp_r14_9, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r27_2, temp_r14_9, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
                         sp8 = spE8;
-                        fn_802AFE64((int *)&sp10, temp_r21_2, temp_r14_9, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r21_2, temp_r14_9, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
                         break;
                     case 0:                         /* switch 2 */
                         temp_r25_3 = spD6 + temp_r14_6;
                         sp8 = temp_r18;
                         temp_r22_2 = spD4 + temp_r14_6;
-                        fn_802AFE64((int *)&sp10, temp_r22_2, temp_r25_3, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r22_2, temp_r25_3, temp_r15, 0, (int)(spE0), (int)(temp_r16_2), (int)(spEC), var_f18_2, (int)sp8);
                         temp_r21_3 = spD6 - temp_r14_6;
                         sp8 = spE8;
-                        fn_802AFE64((int *)&sp10, temp_r22_2, temp_r21_3, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r22_2, temp_r21_3, temp_r15, 3, (int)(temp_r18), (int)(temp_r17_2), (int)(&spEC[temp_r15]), var_f18_2, (int)sp8);
                         temp_r14_10 = spD4 - temp_r14_6;
                         sp8 = temp_r19;
-                        fn_802AFE64((int *)&sp10, temp_r14_10, temp_r25_3, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r14_10, temp_r25_3, temp_r15, 1, (int)(&spE0[temp_r15]), (int)(spE4), (int)(temp_r16_2), var_f18_2, (int)sp8);
                         sp8 = &spE8[temp_r15];
-                        fn_802AFE64((int *)&sp10, temp_r14_10, temp_r21_3, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
+                        appendWaveCornerRecord((int *)&sp10, temp_r14_10, temp_r21_3, temp_r15, 2, (int)(temp_r19), (int)(&spE4[temp_r15]), (int)(temp_r17_2), var_f18_2, (int)sp8);
                         break;
                     }
                 }
@@ -1204,7 +1204,7 @@ loop_119:
 /* Append a 0x1C-byte corner descriptor to the count-prefixed array in *list.
  * The record holds corner x/y, a size and corner id, a float value and four
  * per-corner attribute pointers; *list is the next append index. */
-void fn_802AFE64(int *list, short x, short y, short size, short corner, int attrA, int attrB, int attrD, float value, int attrC) {
+void appendWaveCornerRecord(int *list, short x, short y, short size, short corner, int attrA, int attrB, int attrD, float value, int attrC) {
     int index = *list;
     char *entry;
     *list = index + 1;
