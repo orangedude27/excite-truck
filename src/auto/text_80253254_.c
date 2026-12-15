@@ -235,7 +235,7 @@ void resetUiCarObject(void *arg0) {
 extern "C" void boundedSprintf(void *, int, const char *, ...);
 extern "C" int mrModelCreateFromPath(void *, int, int);
 extern "C" void *getValueFile(void *);
-extern "C" int fn_801F0010(int, int);
+extern "C" int initWheelInstanceIfPresent(int, int);
 extern "C" float GetWheelTireRadius(int);
 extern "C" void releaseValueFile(void *, float, float, float);
 extern "C" void loadCarPhysics(void *, void *);
@@ -325,11 +325,11 @@ copy_done:
     manager = getValueFile(stack.sp18);
     resource = ((Dummy *)manager)->lookup(lbl_8055C130);
     *(int *)((unsigned char *)arg0 + 0x18) =
-        fn_801F0010(((Dummy *)resource)->load(labels + 0x44),
+        initWheelInstanceIfPresent(((Dummy *)resource)->load(labels + 0x44),
                     *(int *)((unsigned char *)arg0 + 0x20));
     resource = ((Dummy *)manager)->lookup(lbl_8055C138);
     *(int *)((unsigned char *)arg0 + 0x1C) =
-        fn_801F0010(((Dummy *)resource)->load(labels + 0x44),
+        initWheelInstanceIfPresent(((Dummy *)resource)->load(labels + 0x44),
                     *(int *)((unsigned char *)arg0 + 0x24));
     loadCarPhysics((unsigned char *)arg0 + 0x45C, arg1);
 

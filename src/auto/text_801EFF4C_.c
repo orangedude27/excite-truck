@@ -88,7 +88,7 @@ int fn_801F0008(void) {
     return 0x4C;
 }
 
-int fn_801F0010(int modName, int wheel) {
+int initWheelInstanceIfPresent(int modName, int wheel) {
 #define InitWheelInstance initDetachedWheelInstance
     /* Initialize a wheel instance with its mod name when one is supplied; return the instance. */
     int result = wheel;
