@@ -1099,14 +1099,14 @@ void fn_8025A50C(void) {
     ((Obj *)object)->apply((char *)object + 4);
 }
 #pragma cplusplus reset
-void resetTransformAndClearFlags(void *arg0) {
+/* Reset the object's 3x3 transform matrix at +0x84 to identity and clear the flag bytes at +4 and +0x36. */ void resetTransformAndClearFlags(void *obj) {
 #define kFloatZero sNullFloat
 #define kFloatOne  sUnitFloat
     /* Reset the object's 3x3 transform matrix to identity and clear two flag bytes. */
     float offDiag = kFloatZero;
     char zero = 0;
     float diag = kFloatOne;
-    float *matrix = (float *)((char *)arg0 + 0x84);
+    float *matrix = (float *)((char *)obj + 0x84);
     matrix[1] = offDiag;
     matrix[0] = diag;
     matrix[2] = offDiag;
@@ -1116,8 +1116,8 @@ void resetTransformAndClearFlags(void *arg0) {
     matrix[6] = offDiag;
     matrix[7] = offDiag;
     matrix[8] = diag;
-    ((char *)arg0)[4] = zero;
-    ((char *)arg0)[0x36] = zero;
+    ((char *)obj)[4] = zero;
+    ((char *)obj)[0x36] = zero;
 #undef kFloatOne
 #undef kFloatZero
 }
