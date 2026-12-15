@@ -333,7 +333,7 @@ void fn_8017FF4C(float);
 void rebuildActiveObjectList(void);
 void fn_801E22D0(void *, int);
 void updateSoundAndEffects(void);
-void fn_801E1E64(void);
+void advanceWeatherSounds(void);
 void applyPendingDeityUpdates(void);
 void fn_801279D0(void);
 void setMorphAudioWeight(int, float);
@@ -462,7 +462,7 @@ void fn_80177F40(void)
     }
 
     gExtImpTabCount = 0;
-    fn_801E1E64();
+    advanceWeatherSounds();
   }
   else
   {
