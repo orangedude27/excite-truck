@@ -2065,7 +2065,7 @@ void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
 }
 
 /* RealName: StatManager_IsComplete (stat manager unavailable, or its block state has reached 3). */
-int statManagerIsComplete(void) {
+/* Stat manager unavailable, or its block state (0x2C0) has reached 3 (done). */ int statManagerIsComplete(void) {
 #define StatManager_IsUnavailable statManagerIsUnavailable
 #define sStatManager sStatHandler
     if (StatManager_IsUnavailable() != 0) {
