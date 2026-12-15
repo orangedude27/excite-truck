@@ -165,17 +165,14 @@ void nandSaveLeave(void) {
 }
 
 #pragma scheduling invalid_target
-/* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ /* rmemcard space-recovery poll (aliased rmemcardSpaceReady by the caller): dispatch NAND request 0 once; when it completes, mark the save invalid (gNandSaveInvalid) and report readiness (1), otherwise report 0. */ int pollNandSpaceReady(void) {
-#define nandDispatchRequest dispatchNandRequest
-#define gNandSaveInvalid gNandSaveCorrupt
-    /* Poll NAND request 0; if it completes, flag the save invalid and report failure. */
-    if (nandDispatchRequest(0) != 0) {
-        gNandSaveInvalid = 1;
+/* Poll NAND request 0 during space recovery: when the request completes, mark
+ * the current save corrupt and report ready (1); otherwise report 0. */
+int pollNandSpaceReady(void) {
+    if (dispatchNandRequest(0) != 0) {
+        gNandSaveCorrupt = 1;
         return 1;
     }
     return 0;
-#undef nandDispatchRequest
-#undef gNandSaveInvalid
 }
 #pragma scheduling on
 /* Request a kernel reset into the Wii home menu (reset mode 1); used on fatal NAND errors. */
