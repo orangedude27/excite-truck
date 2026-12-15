@@ -221,7 +221,6 @@ f32 fn_80144CC8(f32 value) {
     return value * value;
 }
 
-#pragma processor 7400
 void fn_80144CD0(float *out, float *vec, float (*m)[4])
 {
   float x = vec[0] - m[2][1];
