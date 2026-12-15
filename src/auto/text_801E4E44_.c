@@ -180,14 +180,14 @@ void endPointBatch(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-s32 beginMeshPassMode3(s32 value, s32 lastIndex, f32 scale) {
+/* Begin a mode-3 mesh pass: reset the vertex/index counters, seed the state (skid type, index limit + 1, width scale) and return success. */ s32 beginMeshPassMode3(s32 skidType, s32 indexLimit, f32 widthScale) {
     /* Begin a mode-3 mesh pass: clear the vertex/index counters, seed the state (value, index limit + 1, scale), and report success. */
     batchVertexCount = 0;
     batchIndexCount = 0;
-    lbl_80487C88.unk_0x2C = value;
+    lbl_80487C88.unk_0x2C = skidType;
     lbl_80487C88.unk_0x28 = 0;
-    lbl_80487C88.unk_0x30 = lastIndex + 1;
-    lbl_80487C88.unk_0x34 = scale;
+    lbl_80487C88.unk_0x30 = indexLimit + 1;
+    lbl_80487C88.unk_0x34 = widthScale;
     batchDrawMode = 3;
     return 1;
 }
