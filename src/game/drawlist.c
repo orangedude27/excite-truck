@@ -1528,7 +1528,7 @@ void fn_802CA09C(void) {
 }
 
 /* Tail-call thunk: forward `owner` to drawIfVisible, the view-visibility draw callback. */
-void fn_802CA0A0(void *owner) { drawIfVisible(owner); }
+void drawIfVisibleThunk(void *owner) { drawIfVisible(owner); }
 
 extern char lbl_8055FC94;
 extern char lbl_8055D030[];

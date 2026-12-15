@@ -21,7 +21,7 @@ extern void fn_802A9428(void);
 extern s32 sDecalDrawList;
 extern s32 sDecalTextureId;
 extern void DrawList_ResetAndBeginMode2(s32);
-extern void fn_802CA0A0(s32);
+extern void drawIfVisibleThunk(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void releaseTextureRef(s32);
 extern void DrawListWrapper_delete(s32);
@@ -161,7 +161,7 @@ void *fn_802A1040(void *arg0, void *arg1, void *arg2) {
 void drawDecalList(void) {
     if (sDecalDrawList != 0) {
         DrawList_ResetAndBeginMode2(sDecalTextureId);
-        fn_802CA0A0(sDecalDrawList);
+        drawIfVisibleThunk(sDecalDrawList);
         DrawList_RestoreNormalMode();
     }
 }
