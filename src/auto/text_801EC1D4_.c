@@ -1532,12 +1532,12 @@ long fn_80179CB0(void);
 void setupVehicleDashboard(long, long);
 void MRModel_ReleaseModel(long);
 /* Release the model handle stored at offset 0x488 of the given object. */
-void releaseVehicleRenderModel(void *object) {
-    long modelHandle;
-    modelHandle = *(long *)((char *)object + 0x488);
-    if (modelHandle != -1) {
-        MRModel_ReleaseModel(modelHandle);
-        *(long *)((char *)object + 0x488) = -1;
+/* Release the vehicle render object's model handle at +0x488 and reset it to MODEL_INVALID (-1). */ void releaseVehicleRenderModel(void *renderObject) {
+    long handle;
+    handle = *(long *)((char *)renderObject + 0x488);
+    if (handle != -1) {
+        MRModel_ReleaseModel(handle);
+        *(long *)((char *)renderObject + 0x488) = -1;
     }
 }
 
