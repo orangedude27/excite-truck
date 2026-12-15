@@ -44,7 +44,7 @@ typedef struct GxCanvas {
     s32 height;   /* 0x0C rows */
     s32 rowBytes; /* 0x10 bytes from one row to the next */
     s32 minX;     /* 0x14 clip rectangle the plotters test every point */
-    s32 minY;     /* 0x18 against: fn_802C3130 (a point), gxCanvasClipRect */
+    s32 minY;     /* 0x18 against: gxCanvasPointInClipRect (a point), gxCanvasClipRect */
     s32 maxX;     /* 0x1C (a rectangle) */
     s32 maxY;     /* 0x20 */
 } GxCanvas;       /* 0x24: freeGxCanvas memsets the whole block on free */
@@ -60,7 +60,7 @@ extern s32 lbl_8055FC00; /* the canvas the gxCanvas* routines below draw on:
                           * {s8 format; u8 flags; void *pixels; s32 width, height,
                            *  rowBytes; s32 minX, minY, maxX, maxY;} — format 5 keeps 4-byte pixels
  *  (rowBytes = width * 4), every other format 2-byte ones; +0x14..+0x20 is
- *  the clip rectangle fn_802C3130/gxCanvasClipRect test against */
+ *  the clip rectangle gxCanvasPointInClipRect/gxCanvasClipRect test against */
 extern void gxCanvasBlitRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void fn_802DB2C8(void);
 extern void gxCanvasFillRect16(s32, s32, s32, s32, u32);
@@ -254,7 +254,7 @@ s32 gxCanvasGetPixelAddr32(void *canvasPtr, s32 x, s32 y) {
 }
 
 /* Hit test: return 1 when (x, y) lies in the canvas's clip rectangle [minX,maxX) by [minY,maxY), else 0. */
-/* Return 1 when point (x, y) lies in the canvas clip rect [minX,maxX) x [minY,maxY), else 0. */ s32 fn_802C3130(void *canvas, s32 x, s32 y) {
+/* Return 1 when point (x, y) lies in the canvas clip rect [minX,maxX) x [minY,maxY), else 0. */ s32 gxCanvasPointInClipRect(void *canvas, s32 x, s32 y) {
     GxCanvas *c = (GxCanvas *)canvas;
     if (x >= c->minX && y >= c->minY && x < c->maxX && y < c->maxY) return 1;
     return 0;
@@ -331,7 +331,7 @@ extern void Abend_Panic(const char *, ...);
 /* Plot a 16-bit pixel at (x, y) on the active canvas: inside the clip bounds, write the low half of packedValue when the canvas format is 3, otherwise its high half. */
 /* Plot a 16-bit pixel at (x, y) on the active canvas when it is inside the clip bounds, writing the low half of packedValue for format 3 and the high half otherwise. */ void gxPlotPixel16(s32 x, s32 y, u32 color) {
     u32 halfColor;
-    if (fn_802C3130((void *)lbl_8055FC00, x, y) != 0) {
+    if (gxCanvasPointInClipRect((void *)lbl_8055FC00, x, y) != 0) {
         halfColor = color >> 16;
         if ((s8)*(u8 *)lbl_8055FC00 == 3)
             halfColor = color & 0xFFFF;
@@ -347,7 +347,7 @@ extern void Abend_Panic(const char *, ...);
 /* Plot one opaque RGB565 pixel at (x, y) on the current GxCanvas when inside the clip rect, widened to a 4-byte RGBA pixel. */ /* Plot one opaque RGBA pixel on the current GxCanvas at (x, y) when the point is inside the clip rectangle; widen the RGB565 colour into a 4-byte pixel. */ void gxCanvasPlotPixel565(s32 x, s32 y, u32 rgb565) {
     u32 *pixel;
     u32 rgba;
-    if (fn_802C3130((void *)sCurrentCanvas, x, y) != 0) {
+    if (gxCanvasPointInClipRect((void *)sCurrentCanvas, x, y) != 0) {
         pixel = (u32 *)gxCanvasGetPixelAddr32((void *)sCurrentCanvas, x, y);
         rgba = ((rgb565 >> 8) & 0x00F80000) | 0xFF000000; /* red, and the opaque alpha */
         rgba = (rgba & ~0x0000FC00) | ((rgb565 >> 11) & 0x0000FC00); /* green */
