@@ -28,7 +28,7 @@ extern int sBufferListEnd;
  * the module's static-destructor record, reset the shared 5-word state block (slot
  * 1 holds the 0x7B "empty entry" type), point the buffer at its inline storage and
  * register the object so its destructor runs at exit. */
-void initGlobalBufferStatic(void) {
+/* Module static initializer (.ctors): chain the module's static-destructor record, reset the shared 5-word state block, point the global inline buffer at its own 28-byte storage and register it for deletion at exit. */ void initGlobalBufferStatic(void) {
 #define registerStaticDtor fn_8000D838
     registerStaticDtor(&sBufferStaticDtorRecord);
 #undef registerStaticDtor
