@@ -1143,7 +1143,7 @@ void fn_80190E6C(void) {
 
 #pragma cplusplus on
 extern "C" void fn_801B665C(void);
-/* RealName: NotifyChild. If the owner's sub-object at +0x10 exists, invoke its ninth virtual method (vtable +0x2C), then call the no-op hook fn_801B665C. */
+/* If the owner's sub-object at +0x10 exists, invoke its ninth virtual method (vtable +0x2C), then call the no-op hook fn_801B665C. */
 extern "C" void notifyChild(void *owner) {
     class VTable {
     public:
