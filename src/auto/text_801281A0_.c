@@ -98,19 +98,11 @@ extern void fn_80128710(void);
 /* Shut down heap ring buffers: report usage for both regions, invoke the
    release callback on the primary buffer handle, then clear buffer globals. */
 void shutdownHeapRings(void) {
-#define heapRingPrimary   gHeapRingPrimary
-#define heapRingSecondary gHeapRingSecondary
-#define heapBufferHandle  gHeapBufferHandle
-#define heapStateFlag     gHeapReadyFlag
-    MemDumpRing(&heapRingPrimary);
-    MemDumpRing(&heapRingSecondary);
-    ((void (*)(s32))fn_80128710)(heapBufferHandle);
-    heapBufferHandle = 0;
-    heapStateFlag = 0;
-#undef heapRingPrimary
-#undef heapRingSecondary
-#undef heapBufferHandle
-#undef heapStateFlag
+    MemDumpRing(gHeapRingPrimary);
+    MemDumpRing(gHeapRingSecondary);
+    ((void (*)(s32))fn_80128710)(gHeapBufferHandle);
+    gHeapBufferHandle = 0;
+    gHeapReadyFlag = 0;
 }
 #pragma dont_inline reset
 
