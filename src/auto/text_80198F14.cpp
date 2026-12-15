@@ -4911,7 +4911,7 @@ extern "C" void fn_801A2674(void* obj, s32 param28, s32 param2C, f32 extent) {
 }
 
 extern f32 s_floatOne;
-extern "C" void computeSphereBounds(const void *arg0, f32 *arg1, f32 *arg2) {
+/* Writes the bounding box of a sphere shape: its body position offset by -radius (outMin) and +radius (outMax). */ extern "C" void computeSphereBounds(const void *shape, f32 *outMin, f32 *outMax) {
     struct V3 {
         f32 x, y, z;
         inline V3(f32 a, f32 b, f32 c) {
@@ -4920,15 +4920,15 @@ extern "C" void computeSphereBounds(const void *arg0, f32 *arg1, f32 *arg2) {
             z = c;
         }
     };
-    f32 r = *((const f32 *)(((const u8 *)arg0) + 0x24));
+    f32 radius = *((const f32 *)(((const u8 *)shape) + 0x24));
     V3 one(1.0f, 1.0f, 1.0f);
-    void *temp_r3 = *((void * const *)(((const u8 *)arg0) + 0xC));
-    arg1[0] = (*((f32 *)(((u8 *)temp_r3) + 0x24))) + (one.x * (-r));
-    arg1[1] = (*((f32 *)(((u8 *)temp_r3) + 0x28))) + (one.y * (-r));
-    arg1[2] = (*((f32 *)(((u8 *)temp_r3) + 0x2C))) + (one.z * (-r));
-    arg2[0] = (*((f32 *)(((u8 *)temp_r3) + 0x24))) + (one.x * r);
-    arg2[1] = (*((f32 *)(((u8 *)temp_r3) + 0x28))) + (one.y * r);
-    arg2[2] = (*((f32 *)(((u8 *)temp_r3) + 0x2C))) + (one.z * r);
+    void *body = *((void * const *)(((const u8 *)shape) + 0xC));
+    outMin[0] = (*((f32 *)(((u8 *)body) + 0x24))) + (one.x * (-radius));
+    outMin[1] = (*((f32 *)(((u8 *)body) + 0x28))) + (one.y * (-radius));
+    outMin[2] = (*((f32 *)(((u8 *)body) + 0x2C))) + (one.z * (-radius));
+    outMax[0] = (*((f32 *)(((u8 *)body) + 0x24))) + (one.x * radius);
+    outMax[1] = (*((f32 *)(((u8 *)body) + 0x28))) + (one.y * radius);
+    outMax[2] = (*((f32 *)(((u8 *)body) + 0x2C))) + (one.z * radius);
 }
 
 struct Fn801A26FCMtx { f32 m[9]; Vec t; };
