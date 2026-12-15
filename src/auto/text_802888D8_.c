@@ -1178,7 +1178,7 @@ int createLargeFireSmoke(void *effectSlot) {
 }
 
 extern int buildRadiatorSmokeTracks(int);
-int initRadiatorSmokeMgr(int manager) {
+/* Initialize the radiator-smoke manager: create the effect, build the track table, reset smoke states, return the manager. */ int initRadiatorSmokeMgr(int smokeMgr) {
     /* Construct the "radiator smoke man" initSmokeSystems allocates 8 bytes for (its
      * name is the string at lbl_80348A90+0x44).  createRadiatorSmoke creates the
      * radiator smoke effect and keeps its handle at +4 - it is written to take
@@ -1187,9 +1187,9 @@ int initRadiatorSmokeMgr(int manager) {
      * resetSmokeObjects clears the +0x64 field of every entry of that table.
      * destroySmokeEffectObject is the matching destructor. */
     createRadiatorSmoke();
-    buildRadiatorSmokeTracks(manager);
-    resetSmokeObjects(manager);
-    return manager;
+    buildRadiatorSmokeTracks(smokeMgr);
+    resetSmokeObjects(smokeMgr);
+    return smokeMgr;
 }
 
 /* Destroy a two-field object: free its buffer (stored as ptr+0x10), tear down the sub-object at +4, and optionally delete self. */
