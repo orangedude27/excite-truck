@@ -2368,7 +2368,9 @@ void btm_sco_init_defaults(void) {
     extern const struct S16 lbl_btm_esco_defaults;
     extern u8 lbl_803C0F78[];
 
-    /* Initialize fields in the global state block with a default template. */
+    /* btm_sco_init: sco_disc_reason = BTM_INVALID_SCO_DISC_REASON (0x18F6),
+     * def_esco_parms = lbl_btm_esco_defaults (0x18F8..0x1907),
+     * desired_sco_mode = BTM_DEFAULT_SCO_MODE, i.e. eSCO (0x1909). */
     *(u16 *)(lbl_803C0F78 + 0x18F6) = 0xFFFF;
     *(struct S16 *)(lbl_803C0F78 + 0x18F8) = lbl_btm_esco_defaults;
     lbl_803C0F78[0x1909] = 2;
