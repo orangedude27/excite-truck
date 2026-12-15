@@ -162,12 +162,12 @@ __declspec(section ".sdata") extern char sSeqNodeName[];
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline
-extern "C" s32 isSequenceNode(void *node) {
+extern "C" s32 isSequenceNode(void *valueNode) {
     class NameNode {
     public:
         virtual char *getName();
     };
-    return stricmp(((NameNode *)node)->getName(), (const char *)kSeqName) == 0;
+    return stricmp(((NameNode *)valueNode)->getName(), (const char *)sSeqNodeName) == 0;
 }
 #pragma cplusplus reset
 #pragma pop
