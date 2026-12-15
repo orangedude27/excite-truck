@@ -1959,7 +1959,7 @@ extern "C" s32 loadTransitionFile(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_802149C4(s32 name) {
+extern "C" void loadEnterTransition(s32 name) {
     char pathBuf[0x64];
     /* Build "transin\\<name>" (extension stripped) and hand it to the transition handler. */
     buildPathInDir(&TRANSITION_DIR_IN, name, pathBuf, 0x64);

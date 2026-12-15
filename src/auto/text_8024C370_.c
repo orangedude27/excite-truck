@@ -229,7 +229,7 @@ extern int setActiveWindowMenuIndex();
 }
 
 extern int runDescriptorUiFlow(int *, int, int, int);
-extern void fn_802149C4(int);
+extern void loadEnterTransition(int);
 extern void loadTransitionOut(int);
 extern int fn_8024C524(void);
 extern int selectIdentSlotForUse(int);
@@ -357,7 +357,7 @@ unsigned int fn_8024C768(void)
   {
     if ((((int) lbl_8055F2CC) != 0) && (((int) lbl_8055F2C9) != 0))
     {
-      do { fn_802149C4(args[0]); } while (0);
+      do { loadEnterTransition(args[0]); } while (0);
     }
     var_r16 = runDescriptorUiFlow(&args[0], -0x3E7, -0x3E7, 1);
     if (var_r16 == (-1))
