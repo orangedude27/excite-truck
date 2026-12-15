@@ -19,7 +19,7 @@ extern const char lbl_803447A8[];
 void fn_801BD808(void);
 void fn_801BDA70(void *);
 void fn_801BDA74(s32, void *);
-void fn_80252B88(s32);
+void initUiCameraSlot(s32);
 void fn_802526E0(void *);
 void fn_801BE400(s32, void *, f32);
 void runVehicleSimStep(void);
@@ -140,7 +140,7 @@ void fn_8025280C(void *arg0,f32 amount) {
 #pragma pop
 
 #pragma pop
-void fn_80252B88(s32 slotIndex) {
+void initUiCameraSlot(s32 slotIndex) {
     u8 basis[0x28];
     /* Builds a camera slot's orientation basis and initializes its render
      * state: fills a 3x4 transform with fn_802526E0, then passes it and the
@@ -173,7 +173,7 @@ void createUiCameraView(void) {
     fn_801BDA70(scratch);
     fn_801BDA74(slotIndex, scratch);
     memset(gUiCameraTable + slotIndex * 0x78, 0, 0x78);
-    fn_80252B88(slotIndex);
+    initUiCameraSlot(slotIndex);
     gUiCameraTable[slotIndex * 0x78 + 0x30] = 1;
 }
 #pragma scheduling on
@@ -311,7 +311,7 @@ extern s8 lbl_8055F308;
 extern void fn_801BD808(void);
 extern void fn_801BDA70(void *);
 extern void fn_801BDA74(s32, void *);
-extern void fn_80252B88(s32);
+extern void initUiCameraSlot(s32);
 
 extern u8 gUiCameraTable[];
 extern void fn_802526E0(void *);
@@ -413,6 +413,7 @@ typedef struct {
 } CamEntry80253104;
 #pragma scheduling on
 #pragma inline_depth(0)
+#pragma scheduling 603
 void fn_80253104(s32 arg0, void *arg1) {
     f32 z, y, x;
     CamEntry80253104 *cam;
@@ -426,7 +427,7 @@ void fn_80253104(s32 arg0, void *arg1) {
     cam = (CamEntry80253104 *)gUiCameraTable;
     fn_801BDA74(arg0, arg1);
     if (cam[arg0].flag30 == 0) {
-        fn_80252B88(arg0);
+        initUiCameraSlot(arg0);
     } else {
         basis = cam[arg0].basis;
         basis.m[10] = lbl_805639FC + fn_801DCF48(0, basis.m[9], basis.m[11]);
@@ -441,7 +442,7 @@ extern const char lbl_803447A8[];
 void fn_801BD808(void);
 void fn_801BDA70(void *);
 void fn_801BDA74(s32, void *);
-void fn_80252B88(s32);
+void initUiCameraSlot(s32);
 void fn_802526E0(void *);
 void fn_801BE400(s32, void *, f32);
 void runVehicleSimStep(void);
