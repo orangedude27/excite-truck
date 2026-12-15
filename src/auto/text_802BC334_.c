@@ -48,7 +48,7 @@ __declspec(section ".data") extern int lbl_8034AB38;
 #pragma push
 #pragma cplusplus on
 extern "C" int fn_802BC39C(void *item) {
-    /* RealName: UMatItem_IsDyno (returns nonzero if the item's name is "dyno"). */
+    /* Returns nonzero if the item's name is "dyno". */
     class UMatNamedItem {
     public:
         virtual const char *getName();
