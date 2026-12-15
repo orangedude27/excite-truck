@@ -1459,7 +1459,7 @@ extern "C" s32 isDynoNode(void *node) {
 #undef kDynoName
 }
 
-extern "C" s32 isNodeNamedObjectProperties(void *node) {
+/* Case-insensitive check that a scene node's virtual getName() equals "object_properties". */ extern "C" s32 isNodeNamedObjectProperties(void *node) {
 #define kObjectPropertiesName sObjectPropertiesName
     /* Returns nonzero when the node's virtual name is "object_properties" (case-insensitive). */
     struct NameNode { virtual const char *getName(); };
