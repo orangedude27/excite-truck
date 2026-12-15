@@ -439,7 +439,7 @@ extern u8 lbl_803C0D18[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
 extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
 
-extern void fn_800716F0(void *);
+extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
 extern void fn_8006CF44(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
@@ -6843,8 +6843,8 @@ void bta_hh_api_disable(void) {
         if (HID_HostDeregister() != HID_SUCCESS)
             status = 6;
         for (deviceIndex = 0; deviceIndex < 0x10; deviceIndex++)
-            fn_800716F0(lbl_803C0D48 + deviceIndex * 0x20 + 0x14);
-        fn_800716F0(lbl_803C0D48 + 0x228);
+            bta_hh_free_buf(lbl_803C0D48 + deviceIndex * 0x20 + 0x14);
+        bta_hh_free_buf(lbl_803C0D48 + 0x228);
         disableCb = *(void (**)(int, void *))(lbl_803C0D48 + 0x224);
         (*disableCb)(1, &status);
         memset(lbl_803C0D48, 0, 0x230);
@@ -6868,8 +6868,8 @@ void bta_hh_disc_cmpl(void) {
     if (HID_HostDeregister() != HID_SUCCESS)
         status = 6;
     for (deviceIndex = 0; deviceIndex < 0x10; deviceIndex++)
-        fn_800716F0(lbl_803C0D48 + deviceIndex * 0x20 + 0x14);
-    fn_800716F0(lbl_803C0D48 + 0x228);
+        bta_hh_free_buf(lbl_803C0D48 + deviceIndex * 0x20 + 0x14);
+    bta_hh_free_buf(lbl_803C0D48 + 0x228);
     disableCb = *(void (**)(int, void *))(lbl_803C0D48 + 0x224);
     (*disableCb)(1, &status);
     memset(lbl_803C0D48, 0, 0x230);
@@ -6904,7 +6904,7 @@ void bta_hh_sdp_cback(s32 result, u16 attr_mask, void *sdp_rec) {
             status = 0xFF;
         }
     }
-    fn_800716F0(lbl_803C0D48 + 0x228);
+    bta_hh_free_buf(lbl_803C0D48 + 0x228);
     bta_hh_sm_execute((tBTA_HH_DEV_CB *)p_cb, 0x1707, &status);
 }
 
@@ -6951,7 +6951,7 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
             if (lbl_8055DC80 >= 5)
                 fn_80070954(0x504, lbl_80315260, status);
             status = 7;
-            fn_800716F0(lbl_803C0D48 + 0x228);
+            bta_hh_free_buf(lbl_803C0D48 + 0x228);
         }
     }
 
@@ -7073,7 +7073,7 @@ void bta_hh_data_act(void *p_dev_cb, void *p_data) {
                 (void *)(u32)((u8 *)p_dev_cb)[0x1B],
                 (void *)(u32)((u8 *)p_dev_cb)[0x13],
                 ((u8 *)p_dev_cb)[0x15]);
-    fn_800716F0(&p_free_buf);
+    bta_hh_free_buf(&p_free_buf);
 }
 
 void bta_hh_handsk_act(u8 *p_cb, s32 *p_data) {
@@ -7228,7 +7228,7 @@ data_done:
     (*(void (**)(u16, void *))(lbl_803C0D48 + 0x224))(
         *(u16 *)(cb + 0x10), cfm);
     *(u16 *)(cb + 0x10) = 0;
-    fn_800716F0(&buf);
+    bta_hh_free_buf(&buf);
 }
 
 extern void fn_8006CF90();
@@ -7274,8 +7274,8 @@ void bta_hh_close_act(u8 *p_cb, u8 *p_data) {
         disc[0] = 0;
         if (HID_HostDeregister() != 0) disc[0] = 6;
         for (xx = 0; (u8)xx < 0x10; xx++)
-            fn_800716F0(lbl_803C0D48 + ((u8)xx << 5) + 0x14);
-        fn_800716F0(lbl_803C0D48 + 0x228);
+            bta_hh_free_buf(lbl_803C0D48 + ((u8)xx << 5) + 0x14);
+        bta_hh_free_buf(lbl_803C0D48 + 0x228);
         (*(void (**)(u32, void *))(lbl_803C0D48 + 0x224))(1, disc);
         memset(lbl_803C0D48, 0, 0x230);
     }
@@ -7478,7 +7478,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
     case 2: sm_event = 0x1704; break;
     case 3: sm_event = 0x1706; break;
     case 4: sm_event = 0x1705; break;
-    case 5: fn_800716F0((void *)&pdata); break;
+    case 5: bta_hh_free_buf((void *)&pdata); break;
     case 6:
     case 7:
     case 8:
@@ -7858,7 +7858,7 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
 #pragma pop
 /* Clean up a BTA HID host device control block: clear its callback index in
  * lbl_803C0D48 (+0x214 indexed by dev_cb+0x16), release the buffer slot at +4
- * via fn_800716F0, zero the 0x20-byte block, then restore state (+0x12), set
+ * via bta_hh_free_buf, zero the 0x20-byte block, then restore state (+0x12), set
  * flags/state byte at +0x1C to 1, and mark index (+0x16) as 0xFF. */
 void bta_hh_clean_up_kdev(void *dev_cb) {
     u8 index;
@@ -7869,7 +7869,7 @@ void bta_hh_clean_up_kdev(void *dev_cb) {
         *(u8 *)((u32)lbl_803C0D48 + (u32)index + 0x214) = 0x10;
     }
     state = *((u8 *)dev_cb + 0x12);
-    fn_800716F0((u8 *)dev_cb + 4);
+    bta_hh_free_buf((u8 *)dev_cb + 4);
     memset(dev_cb, 0, 0x20);
     *((u8 *)dev_cb + 0x12) = state;
     *((u8 *)dev_cb + 0x1C) = 1;
@@ -7883,7 +7883,7 @@ extern u8 lbl_8055DC80;
 extern u8 lbl_803C0D48[];
 extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);
-extern void fn_800716F0(void *);
+extern void bta_hh_free_buf(void *);
 /* Adds/updates a device in the BTA HH device list, optionally copying descriptor data. */
 void bta_hh_add_device_to_list(void *devCb, s8 handle, s16 attrMask, void *desc, s32 subClass, s32 appId) {
     if (lbl_8055DC80 >= 5) {
@@ -7895,7 +7895,7 @@ void bta_hh_add_device_to_list(void *devCb, s8 handle, s16 attrMask, void *desc,
     *((u8 *)devCb + 0x13) = subClass;
     *((u8 *)devCb + 0x15) = appId;
     if (desc != 0) {
-        fn_800716F0(&((void **)devCb)[1]);
+        bta_hh_free_buf(&((void **)devCb)[1]);
         if (*(u16 *)desc != 0) {
             void *p = GKI_getbuf(*(u16 *)desc);
             ((void **)devCb)[1] = p;
@@ -7953,7 +7953,7 @@ void bta_hh_trace_dev_db(void) {
 
 extern u8 *pBtaHhCfg;
 extern u8 lbl_80315A64[];
-extern void fn_800716F0(void *);
+extern void bta_hh_free_buf(void *);
 void fn_80076E70(void) {
     /* BTM init defaults: set control-block field +0x4C6 to 0x7D00 and byte +0x27BF to 0xFF. */
     *(u16 *)(lbl_803C0F78 + 0x4C6) = 0x7D00;
@@ -11905,7 +11905,7 @@ void fn_800716B0(void *p_queue, s32 p_tle, void *p_sys_cb) {
 }
 
 /* Free a GKI buffer pointer if set and clear the slot. */
-void fn_800716F0(void *arg0) {
+void bta_hh_free_buf(void *arg0) {
     void *buf = *(void **)arg0;
     if (buf != NULL) {
         GKI_freebuf(buf);

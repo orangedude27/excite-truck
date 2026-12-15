@@ -439,7 +439,7 @@ extern u8 lbl_803C0D18[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
 extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
 
-extern void fn_800716F0(void *);
+extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
 extern void fn_8006CF44(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
@@ -2042,7 +2042,7 @@ extern u8 lbl_8055DC80;
 extern u8 lbl_803C0D48[];
 extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);
-extern void fn_800716F0(void *);
+extern void bta_hh_free_buf(void *);
 extern void bta_hh_add_device_to_list(void *devCb, s8 handle, s16 attrMask, void *desc, s32 subClass, s32 appId);
 
 
@@ -2054,7 +2054,7 @@ extern void bta_hh_trace_dev_db(void);
 
 extern u8 *pBtaHhCfg;
 extern u8 lbl_80315A64[];
-extern void fn_800716F0(void *);
+extern void bta_hh_free_buf(void *);
 extern void fn_80076E70(void);
 
 
@@ -2557,7 +2557,7 @@ extern void fn_80071510(void *p_cb, s32 period, u8 timer_id);
 extern void fn_800716B0(void *p_queue, s32 p_tle, void *p_sys_cb);
 
 
-extern void fn_800716F0(void *arg0);
+extern void bta_hh_free_buf(void *arg0);
 
 
 extern tBTM_APPL_INFO lbl_802EEA20;
