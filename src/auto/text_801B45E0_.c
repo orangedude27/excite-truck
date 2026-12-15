@@ -442,7 +442,7 @@ extern float replayFrameTicks;
     return ((tick - ((int (*)(int))getReplayQueueFrameTick)(queue)) % 6) / replayFrameTicks;
 }
 
-extern float lbl_80562668, lbl_8056266C, lbl_80562670, lbl_80562674, lbl_80562678, lbl_8056267C, lbl_80562680;
+extern const float lbl_80562668, lbl_8056266C, lbl_80562670, lbl_80562674, lbl_80562678, lbl_8056267C, lbl_80562680;
 extern const double lbl_80562688;
 int fn_801B4D80(void *arg0, int p1, int p2, float arg3)
 {
