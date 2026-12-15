@@ -4,7 +4,7 @@
 extern int gCurrentStreamBankId; /* id of the currently loaded stream bank */
 extern float lbl_80561238, lbl_8056123C, lbl_80561240; /* full/half/mute mix levels */
 extern char lbl_8032A588[0x14], lbl_80559978; /* "SpuQueueLoadBank!" and "%s.bnk" */
-extern char lbl_8032A59C[]; /* "SpuQueueUnloadBank!" */
+extern char sUnloadBankLog[]; /* "SpuQueueUnloadBank!" */
 extern int unloadStrmBankEx(int,int,int);
 extern int StrmBank_SetLevel(float);
 extern int Abend_Log(const char *, ...);
@@ -13,7 +13,7 @@ extern int strmLoadBank(const char *);
 extern int sprintf(char *, const char *, ...);
 #define spuLogPrint Abend_Log
 #define gLoadBankLog lbl_8032A588 /* "SpuQueueLoadBank!" */
-#define gUnloadBankLog lbl_8032A59C /* "SpuQueueUnloadBank!" */
+#define gUnloadBankLog sUnloadBankLog /* "SpuQueueUnloadBank!" */
 #define sBankFileNameFmt lbl_80559978 /* "%s.bnk" */
 #define spuUnloadBank unloadStrmBank
 #define gLoadedBankId gCurrentStreamBankId
