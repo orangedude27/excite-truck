@@ -26,7 +26,7 @@ extern char bmovieMsgHasError[], lbl_8034CBF8[];
 extern void Abend_Log(const char *, ...);
 extern void KERNEL_GetTimeMs(void);
 extern void operatorNew(void *, void *);
-extern char lbl_8034CB68[];
+extern char sBinkMovieNameTag[];
  extern void *gSimpleHeapMem; /* SimpleHeap backing memory (0x600000 bytes) */
  extern void fn_80128668(); /* free to the system heap */
  extern void freeNewArrayBlock(); /* free to the system heap */
@@ -38,7 +38,7 @@ extern char lbl_8034CB68[];
      separate copies of the same two formats for the free-list loop) */
  extern char sSimpleHeapDestroyedMsg[], sSimpleHeapName[], sFreeTotalKFmt[], sFreeBlockEntryFmt[];
  extern char sAllocTotalKFmt[], sAllocBlockEntryFmt[], sAllocatedListHeader[], sSimpleHeapDumpFmt[];
- extern char lbl_8034CB68[];
+ extern char sBinkMovieNameTag[];
  extern char sFreeListHeader; /* "Free:" */
 
 #include <revolution/GX/GXTypes.h>
@@ -752,10 +752,10 @@ void *BinkMovie_FreeNoop(void) {
 }
 
 /* Allocate the BinkMovie object (0x228 bytes, tagged with the "BinkMovie" name
- * block at lbl_8034CB68) and seed its first word with its initial state; the
+ * block at sBinkMovieNameTag) and seed its first word with its initial state; the
  * returned pointer is picked up by the caller that opens the movie. */
-/* BinkMovie_Create: allocate a BinkMovie playback object (0x228 bytes, tagged with the "BinkMovie" name at lbl_8034CB68) and seed its state word at +0 to 0x10011001; the caller picks up the pointer through the videoFreeHook thunk. */ void BinkMovieAlloc(void) {
-    u32 *movie = ((u32 *(*)(s32, void *))operatorNew)(0x228, lbl_8034CB68);
+/* BinkMovie_Create: allocate a BinkMovie playback object (0x228 bytes, tagged with the "BinkMovie" name at sBinkMovieNameTag) and seed its state word at +0 to 0x10011001; the caller picks up the pointer through the videoFreeHook thunk. */ void BinkMovieAlloc(void) {
+    u32 *movie = ((u32 *(*)(s32, void *))operatorNew)(0x228, sBinkMovieNameTag);
     *movie = 0x10011001;
 }
 
@@ -941,7 +941,7 @@ extern void fn_801176FC(s32, void *);
 /* VideoObject movie loader: free the current Bink, resolve and open the movie file by its name at +8, and store the new handle at +4. */ void VideoObject_OpenMovie(void *videoObj) {
     s32 movieIndex;
     char name[0x20];
-    char *messages = (char *)lbl_8034CB68;
+    char *messages = (char *)sBinkMovieNameTag;
     s32 binkHandle;
     unsigned char *video = videoObj;
     VideoObject_FreeBink(videoObj);
