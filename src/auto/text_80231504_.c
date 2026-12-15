@@ -1754,7 +1754,7 @@ void fn_8023441C(const char *arg0)
   *((u64 *) (&lbl_8055F058)) = (u64) ((u32) (loadFontTexture(arg0) & 0xFF));
 }
 #pragma pop
-void shutdownTextRendering(void) {
+/* Release the active font and free the text-queue buffer, clearing both globals. */ void shutdownTextRendering(void) {
     /* Release the active font and free the text-queue buffer, clearing both globals. */
     releaseFontBlock(gActiveFont);
     gActiveFont = 0;
