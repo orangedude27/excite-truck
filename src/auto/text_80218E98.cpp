@@ -8409,7 +8409,7 @@ extern "C" s32 handleScrollListMessage(void *self, s32 message) {
 
 extern "C" void *constructDerivedWidget(void *, s32, s32, s32, s32, s32, s32, s32, u8, u8);
 extern "C" char lbl_8033F7F4[];
-extern "C" s32 textBoxHandlesCommand(void *arg0, s32 arg1) {
+/* True for commands 0xD/0x126/0x128 when the text box's linked state id (+0x280) still matches (+0x27C); else 0. */ extern "C" s32 textBoxHandlesCommand(void *arg0, s32 arg1) {
 #define selfStatePtr  (*(s32 **)((u8 *)arg0 + 0x27C))
 #define selfStateId   (*(s32 *)((u8 *)arg0 + 0x280))
     /* Return true for accepted command IDs when the linked state object matches this instance. */
