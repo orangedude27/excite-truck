@@ -516,14 +516,23 @@ int fn_80149530(void) {
     return 0xFFC0D9D9;
 }
 
+/* "Resize" tuning entry adjuster: adds delta[0] scaled by 0.01 to params[4] and clamps the result to [0.05, 5.0]. */
 void adjustResizeParamClamped(void *unused, float *delta, float *params) {
-    /* Add delta[0] scaled by 0.01 to params[4] and clamp the result to [0.05, 5.0]. */
-    float f2 = lbl_8056162C;
-    float v = params[4] + f2 * *delta;
-    f2 = lbl_80561630;
-    f2 = (f2 < v) ? f2 : v;
-    f2 = (f2 > lbl_80561634) ? f2 : lbl_80561634;
-    params[4] = f2;
+    extern f32 lbl_8056162C;
+    extern f32 lbl_80561630;
+    extern f32 lbl_80561634;
+#define RESIZE_STEP lbl_8056162C  /* 0.01f */
+#define RESIZE_MAX  lbl_80561630  /* 5.0f */
+#define RESIZE_MIN  lbl_80561634  /* 0.05f */
+    float scale = RESIZE_STEP;
+    float value = params[4] + scale * *delta;
+    scale = RESIZE_MAX;
+    scale = (scale < value) ? scale : value;
+    scale = (scale > RESIZE_MIN) ? scale : RESIZE_MIN;
+    params[4] = scale;
+#undef RESIZE_MIN
+#undef RESIZE_MAX
+#undef RESIZE_STEP
 }
 
 /* Getter returning a pointer to the "Scale" name string (lbl_80559EA4). */
