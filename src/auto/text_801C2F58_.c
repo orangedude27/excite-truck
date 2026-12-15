@@ -570,6 +570,11 @@ void fn_801C3D88(void *arg0) {
 }
 
 void resetTypeTableSelection(void);
+#define sPendingFlag   lbl_8055E7E9   /* overlay pending flag, cleared here */
+#define sAutoPlay      lbl_8055E7E8   /* autoplay flag */
+#define sTimerExpired  lbl_8055E7E3   /* timer-expiry latch */
+#define sTimeBase      lbl_8055E7E4   /* event time offset added to the game clock */
+#define sTimerInactive lbl_80562994   /* inactive marker stored in the pending timer */
 void resetDebugActionTimeline(void) {
     /* Reset the debug overlay: clear the timeline, filter flags and pending
      * timer (sPendingBannerState, -999 = inactive), reset the time base, then rescan
