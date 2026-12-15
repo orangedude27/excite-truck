@@ -198,18 +198,17 @@ void fn_801DDF0C(void)
 
 #pragma push
 #pragma cplusplus on
-extern "C" void destroyGarageOverlay(void) {
-    /* RealName: GarageOverlay_Destroy
-     * Destroys the garage overlay layout object (lbl_8055E9C0, created from "garage.val")
-     * if present, then clears the global pointer. */
-    class Obj {
+/* Destroys the garage overlay layout object (created from "garage.val") if present, then clears the global pointer. */ extern "C" void destroyGarageOverlay(void) {
+#define garageOverlay lbl_8055E9C0
+    class OverlayLayout {
     public:
         virtual void destroy(int);
     };
-    if (lbl_8055E9C0 != 0) {
-        ((Obj*)lbl_8055E9C0)->destroy(1);
+    if (garageOverlay != 0) {
+        ((OverlayLayout *)garageOverlay)->destroy(1);
     }
-    lbl_8055E9C0 = 0;
+    garageOverlay = 0;
+#undef garageOverlay
 }
 #pragma cplusplus reset
 #pragma pop
