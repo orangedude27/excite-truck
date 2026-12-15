@@ -1397,7 +1397,7 @@ extern f32 gFloatZero;
 extern void drawPicture(f32, f32, f32, f32, f32, f32);
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
-void drawPictureAt(f32 x, f32 y, f32 scaleX, f32 scaleY, s32 artSet, s32 pictureIndex) {
+/* Draw one art-set picture at (x,y): unscaled via drawPicture at the default scale, otherwise a sized quad. */ void drawPictureAt(f32 x, f32 y, f32 scaleX, f32 scaleY, s32 artSet, s32 pictureIndex) {
     /* Draw a picture at (x,y): when both scales are the DEFAULT_SCALE (zero)
        draw it unscaled via drawPicture, otherwise draw a sized quad. */
     if (DEFAULT_SCALE == scaleX && DEFAULT_SCALE == scaleY) {
