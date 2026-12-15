@@ -18,7 +18,7 @@ typedef struct {
     float f10;
 } TrailKey;
 
-// One "special" record of an "anim" group in a ui_anim file (parsed by fn_80236A5C).
+// One "special" record of an "anim" group in a ui_anim file (parsed by loadUiAnimLayoutFile).
 // "Trail" is this decomp's shorthand for those records; the file's allocation label
 // string is "ui_anim" and the node names are "anim" / "special".
 typedef struct {
@@ -195,7 +195,7 @@ int fn_802368EC(void) {
 }
 
 extern int getLastLayoutName(void);
-extern void fn_80236A5C(void*, int);
+extern void loadUiAnimLayoutFile(void*, int);
 extern void setUiAnimeValFileName();
 extern char *uiAnimeQueueTail;
 void fn_80236900(void) {
@@ -217,7 +217,7 @@ void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
 }
 
 void alarmReloadLastLayout(void* alarm) {
-#define ReloadLayout   fn_80236A5C
+#define ReloadLayout   loadUiAnimLayoutFile
 #define LastLayoutName getLastLayoutName
     /* Alarm callback: reload the animation/trail layout from the name recorded
        as the last layout (a "__OOPS_NO_LAST_LAYOUT__" sentinel if none). */
@@ -247,10 +247,10 @@ void fn_80236958(char *name, int unused) { deselectTrail(name, unused); }
 int getTrailStatusByName(char *name) { return getTrailStatus(name); }
 
 #pragma scheduling invalid_target
-/* Picks the .val file the UI anime value-file loader (fn_80236A5C) opens: copies
+/* Picks the .val file the UI anime value-file loader (loadUiAnimLayoutFile) opens: copies
  * the name into the 100-byte global buffer sValFileNameBuffer, truncating it to fit
  * (always NUL-terminated).  A null name is ignored; the buffer keeps whatever
- * name was set last.  fn_80236A5C only builds its default "a_<name>.val"
+ * name was set last.  loadUiAnimLayoutFile only builds its default "a_<name>.val"
  * name (via buildDefaultValFileName) when this buffer is still empty, and clears it again when it is done,
  * so a caller such as the credits screen (fn_80236910("a_credits.val")) can
  * point the loader at another file. */
@@ -297,7 +297,7 @@ void buildDefaultValFileName(char *dst, int size, const char *name) {
 extern void *memset(void *, int, unsigned long);
 extern char *strcpy(char *, const char *);
       #pragma scheduling invalid_target
-void fn_80236A5C(void *arg0, int arg1) {
+void loadUiAnimLayoutFile(void *arg0, int arg1) {
     extern char sValFileNameBuffer[];
     extern char lbl_8055BA18[], lbl_8055BA1C[], lbl_8055BA24[], lbl_8055BA2C[];
     extern char lbl_8055BA38[], lbl_8055BA70[], lbl_8055BA78[], lbl_8055BA80[], lbl_8055BAAC[];
