@@ -395,9 +395,10 @@ void SeqTrack::SetLpfFreq(f32 freq) {
     mExtLpfFreq = freq;
 }
 
-void SeqTrack::SetModDepth(f32 param1) {
+// Sets the depth of the track's LFO pitch modulation, under an interrupt lock.
+void SeqTrack::SetModDepth(f32 depth) {
     ut::AutoInterruptLock lock;
-    mParserTrackParam.lfoParam.depth = param1;
+    mParserTrackParam.lfoParam.depth = depth;
 }
 
 void SeqTrack::SetModSpeed(f32 param1) {
