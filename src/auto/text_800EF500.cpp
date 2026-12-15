@@ -3392,10 +3392,10 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus(v
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" void setSeqPlayerParam0x3CAtomic(void* obj, s32 value) {
-    /* Set the s32 field at offset 0x3C under interrupt disable. */
+extern "C" void setSeqPlayerParam0x3CAtomic(void* seqPlayer, s32 value) {
+    /* Store the s32 parameter at offset 0x3C of the sequence player with interrupts disabled. */
     u32 interruptLevel = OSDisableInterrupts();
-    *(s32*)&((u8*)obj)[0x3C] = value;
+    *(s32*)&((u8*)seqPlayer)[0x3C] = value;
     OSRestoreInterrupts(interruptLevel);
 }
 
