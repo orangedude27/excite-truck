@@ -1394,7 +1394,7 @@ extern "C" int fillPathSpawnEntry(void *spawners, void *entry) {
 
 extern "C" int stricmp(const char*, const char*);
 
-extern "C" void* freeObjectViaMemFree(void* object, int deleteFlag) {
+/* Deleting-destructor helper: free the object through the ring free helper (allocation source 3) when deleteFlag is set, then return it. */ extern "C" void* freeObjectViaMemFree(void* object, int deleteFlag) {
 #define MemFreeObject fn_80128668
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
