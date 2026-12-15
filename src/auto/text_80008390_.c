@@ -197,7 +197,7 @@ s32 fn_800085D8(s32 id) {
 #pragma dont_inline reset
 #pragma dont_inline on
 /* Toggle the given bits in the global flag state. */
-void fn_80008618(s32 mask) {
+void toggleCameraFlags(s32 mask) {
     s32 value = getCameraFlags();
     s32 result = value | mask;
     if (value & mask)
@@ -486,7 +486,7 @@ void updateReplayOverlay(s32 inputAction) {
     switch (keyCode) {
     case 0x125: return 2;      /* audio mode 0 (fn_8026DDD8(0)) */
     case 0x126: return 4;      /* audio mode 1 (fn_8026DDD8(1)) */
-    case 0x128: return 5;      /* toggle sound flag bit 1 (fn_80008618(1)) */
+    case 0x128: return 5;      /* toggle sound flag bit 1 (toggleCameraFlags(1)) */
     case 0x127: return 3;      /* audio mode 2 (fn_8026DDD8(2)) */
     case 0xD: return 0x13;     /* Enter */
     case 0x20: return 0xF;     /* space */
@@ -979,13 +979,13 @@ skip16:
                     fn_8026DDD8(1);
                     break;
                 case 5:
-                    fn_80008618(1);
+                    toggleCameraFlags(1);
                     break;
                 case 6:
-                    fn_80008618(2);
+                    toggleCameraFlags(2);
                     break;
                 case 7:
-                    fn_80008618(4);
+                    toggleCameraFlags(4);
                     break;
                 case 8:
                     if (getRecordEntryCount() > 1)
