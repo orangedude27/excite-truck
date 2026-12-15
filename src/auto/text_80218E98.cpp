@@ -5347,7 +5347,7 @@ extern "C" void updateMenuSelectionTween(void *menu, s32 frameNow) {
     *(s32 *)*(void **)((u8 *)menu + 0x244) = index;
 }
 
-extern "C" void fn_80220AFC(void *self) {
+extern "C" void deactivateMenuWidget(void *self) {
     /* Deactivates this menu widget: runs its virtual update (vtable slot +0x4C) then clears its active flag (+0x258). */
     struct VfWidget {
         VfObj obj;          /* 0x00: vtable; slot +0x4C advances the widget */
