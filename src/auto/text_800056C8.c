@@ -1828,12 +1828,12 @@ s32 fn_80007764(s32 object, s32 shouldDestroy) {
     return object;
 }
 
-s32 destroyObjectIfCountPositive(s32 value, s32 count) {
+/* Returns ptr untouched; when ptr is non-null and count is positive it frees the object through fn_80128668 (MemFreeRing(ptr, 3)). */ s32 destroyObjectIfCountPositive(s32 ptr, s32 count) {
     /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
-    if (value != 0 && count > 0) {
+    if (ptr != 0 && count > 0) {
         fn_80128668();
     }
-    return value;
+    return ptr;
 }
 
 extern s32 allPlayersPassGate(void *, void *);
