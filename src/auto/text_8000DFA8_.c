@@ -276,7 +276,7 @@ void loadContinuePromptArtSet(const char *resourceName) {
     }
 }
 
-extern s32 lbl_8055D4CC;
+extern s32 gHudIconArtSet;
 extern s32 gDefaultUiFont;
 extern s32 gUiTextScaleDivisor;
 extern f32 gUITextScale;
@@ -290,14 +290,14 @@ extern s32 gUiScaleFactor;
 /* Caches the ArtSet named by the resource-name string in r3: ArtSetGet opens
  * it by name and takes a reference, released later by fn_8000F464. */
 void fn_8000F440(const char *resourceName) {
-    lbl_8055D4CC = ArtSetGet(resourceName);
+    gHudIconArtSet = ArtSetGet(resourceName);
 }
 
-/* Releases the globally cached ArtSet (lbl_8055D4CC) on teardown, if one is loaded. */
+/* Releases the globally cached ArtSet (gHudIconArtSet) on teardown, if one is loaded. */
 void fn_8000F464(void) {
-    if (lbl_8055D4CC != 0) {
-        releaseArtSet(lbl_8055D4CC);
-        lbl_8055D4CC = 0;
+    if (gHudIconArtSet != 0) {
+        releaseArtSet(gHudIconArtSet);
+        gHudIconArtSet = 0;
     }
 }
 
@@ -639,7 +639,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     /* Draws the backing bar behind the Continue prompt: a small left cap
        (art index 4) followed by a full-width body bar (art index 5). */
     extern f32 getPictureHeight(s32, s32);
-    extern s32 lbl_8055D4CC;
+    extern s32 gHudIconArtSet;
     extern f32 lbl_80560290, lbl_805602F8, lbl_805602FC;
     extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
     f32 thickness;
@@ -649,7 +649,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     f32 midY;
 
     yPos += gFloatOne;
-    scaledHeight = getPictureHeight(lbl_8055D4CC, 4);
+    scaledHeight = getPictureHeight(gHudIconArtSet, 4);
     scaledHeight = scaledHeight * scale;
     midY = yPos + (scaledHeight * gFloatHalf);
     thickness = lbl_805602F8 + scaledHeight;
@@ -2687,7 +2687,7 @@ void fn_8000E874(s32 arg0) {
             aWidth = y1 + half * twenty;
             drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
             if (*(s32 *)(entry + 0x30) >= 0)
-                ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4CC, *(s32 *)(entry + 0x30), x1, aWidth, twenty, twenty);
+                ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gHudIconArtSet, *(s32 *)(entry + 0x30), x1, aWidth, twenty, twenty);
             break;
         }
         limit = limit > *(f32 *)(entry + 0x3c) ? limit : *(f32 *)(entry + 0x3c);
