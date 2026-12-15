@@ -1800,7 +1800,7 @@ void initTrackEffectASE(UnkStruct_801D701C *object) {
 #pragma scheduling reset
 
 /* Destroy/teardown helper: clear the object's state field at +4 and optionally delete it when deleteFlag > 0. */
-int fn_801D6630(int object, int deleteFlag) {
+int destroyActionSequenceElement(int object, int deleteFlag) {
     if (object != 0) {
         ((int *)object)[1] = 0;
         if (deleteFlag > 0) fn_80128668();
