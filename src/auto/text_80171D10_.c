@@ -1763,6 +1763,7 @@ typedef struct {
    original does, instead of a lis/addi pair. */
 __declspec(section ".sdata") extern char lbl_8055A2DC[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
+__declspec(section ".sdata") extern const char lbl_8055A2EC[4];
 
 #pragma push
 #pragma processor 750
