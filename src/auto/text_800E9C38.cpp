@@ -276,7 +276,7 @@ extern "C" void fn_800E5444(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void setVoicePanY(s32, f32);
 extern "C" void fn_800E54EC(s32, f32);
-extern "C" void fn_800E550C(s32, f32);
+extern "C" void setVoiceSurroundPan2(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void setVoiceExpress(s32, f32);
@@ -407,7 +407,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
             setVoicePan(*(s32 *)((char *)arg0 + 0xE0), var_f28);
             setVoicePanY(*(s32 *)((char *)arg0 + 0xE0), temp_f27);
             fn_800E54EC(*(s32 *)((char *)arg0 + 0xE0), temp_f26);
-            fn_800E550C(*(s32 *)((char *)arg0 + 0xE0), temp_f25);
+            setVoiceSurroundPan2(*(s32 *)((char *)arg0 + 0xE0), temp_f25);
             setVoiceVolume(*(s32 *)((char *)arg0 + 0xE0), temp_f24);
             fn_800E5594(*(s32 *)((char *)arg0 + 0xE0), *(s32 *)((char *)arg0 + 0x5C));
             setVoiceExpress(*(s32 *)((char *)arg0 + 0xE0), temp_f23);

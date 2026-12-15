@@ -2496,7 +2496,7 @@ extern "C" void fn_800E54EC(void *voice, float value) {
 }
 
 /* Clamps the input to [0.0, 2.0] and stores it at voice+0x134, setting dirty flag 0x20 at +0x123 if changed. */
-extern "C" void fn_800E550C(void *voice, float value) {
+extern "C" void setVoiceSurroundPan2(void *voice, float value) {
     float clamped;
     if (value > lbl_80560F54) {
         clamped = lbl_80560F54;

@@ -98,7 +98,7 @@ extern "C" void fn_800E5444(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void setVoicePanY(s32, f32);
 extern "C" void fn_800E54EC(s32, f32);
-extern "C" void fn_800E550C(s32, f32);
+extern "C" void setVoiceSurroundPan2(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void setVoiceExpress(s32);
