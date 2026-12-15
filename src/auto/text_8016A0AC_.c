@@ -751,10 +751,10 @@ u8 *releaseModelEntryElement(u8 *ptr, s32 shouldFree) {
 void fn_8016B544(u8* element) { *element = 0; }
 
 /* Reset the object's byte flag and optionally free it. */
-void *releaseModelRecordElement(void *object, s32 shouldFree) {
+/* Scalar deleting destructor for a model-record element: clears the element's first byte flag and, when the delete flag is set, frees the element's memory (via the C++ operator delete helper). */ void *releaseModelRecordElement(void *object, s32 deleteFlag) {
     if (object) {
         *(u8 *)object = 0;
-        if (shouldFree > 0)
+        if (deleteFlag > 0)
             fn_80128668(object);
     }
     return object;
