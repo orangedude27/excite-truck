@@ -140,10 +140,10 @@ s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
     return object;
 }
 
-void resetTimedUiGroupCopy(void *obj) {
+/* Restart a timed UI group (copy): store the current time as its start time (+0x18), clear the expired flag (+0x1C) and hide window group 0x1D. */ void resetTimedUiGroupCopy(void *controller) {
     /* Store the current timer/progress value at +0x18, clear the byte flag at +0x1C, and hide UI group 0x1D. */
-    *(f32 *)((u8 *)obj + 0x18) = getActiveTimeSeconds();
-    *((u8 *)obj + 0x1C) = 0;
+    *(f32 *)((u8 *)controller + 0x18) = getActiveTimeSeconds();
+    *((u8 *)controller + 0x1C) = 0;
     hideActiveWindowGroup(0x1D);
 }
 
