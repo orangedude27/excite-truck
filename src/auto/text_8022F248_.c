@@ -444,7 +444,7 @@ extern float lbl_80563608;
 int randomIntInRange(int, int, int);
 #pragma push
 #pragma processor 750
-/* One frame of a quad's scroll/drift wander, run by fn_8022FFE8 right before
+/* One frame of a quad's scroll/drift wander, run by updateOverlayQuadFrame right before
  * the values are applied.  randomIntInRange(2, min, max) draws a random int from
  * min..max-1 out of random source 2, so dividing it by the 1.0e7f RAND_SCALE
  * gives a float step inside +-(the field it was scaled from).
@@ -503,7 +503,7 @@ extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
 extern void fn_8022FF10(void *, void *);
 extern void mat33Mul(void *, void *, void *);
-/* One frame of a quad's scroll and drift, run by fn_8022FFE8 right after
+/* One frame of a quad's scroll and drift, run by updateOverlayQuadFrame right after
  * updateOverlayQuadWander has wandered the two values: the scroll offset becomes a turn
  * about Z of scrollOffset * dt composed into the quad's transform, and the
  * drift velocity moves the transform's translation row by driftVel * dt.
@@ -600,7 +600,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
     *(float *)((char *)quad + 0x98) = zero;
 }
 
-void fn_8022FFE8(int quad) {
+void updateOverlayQuadFrame(int quad) {
 #define wanderScrollDrift updateOverlayQuadWander
 #define frameScale getFrameDeltaTime
 #define applyScrollDrift applyOverlayQuadScrollDrift

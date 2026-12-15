@@ -176,7 +176,7 @@ extern "C" void *getCurrentItemIndex(void);
 extern "C" void initUiWidgetFields(void *, s32, s32, s32, s32, s32);
 
 extern "C" s32 drawOverlayQuad(s32);
-extern "C" s32 fn_8022FFE8(s32);
+extern "C" s32 updateOverlayQuadFrame(s32);
 
 class Fn80229AE4Dispatch {
 public:
@@ -1605,7 +1605,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021A650(void *self, 
     /* RealName: ReleaseCachedDisplayObject (finalizes and frees the cached object at offset 0x244, if present). */
     s32 cachedObject = *(s32 *)((u8 *)widget + 0x244);
     if (cachedObject != 0) {
-        fn_8022FFE8(cachedObject);
+        updateOverlayQuadFrame(cachedObject);
         drawOverlayQuad(*(s32 *)((u8 *)widget + 0x244));
     }
 }
@@ -1643,7 +1643,7 @@ extern "C" int sCursorWidgetVtable[];
 
 extern "C" s32 createOverlayQuad(s32, s32, s32, s32, f32);
 extern "C" s32 drawOverlayQuad(s32);
-extern "C" s32 fn_8022FFE8(s32);
+extern "C" s32 updateOverlayQuadFrame(s32);
 extern f32 lbl_805634E4;
 #pragma dont_inline on
 /* Tail-call forwarder to the base widget message handler baseWidgetOnMessage, which
