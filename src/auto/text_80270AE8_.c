@@ -88,7 +88,7 @@ extern float lbl_80563F88;
 extern void *memset(void *, int, unsigned int);
 void *getSceneState(void);
 extern void samplePathAtDistance(void **, void *, float);
-void fn_8027156C();
+void loadCameraValTables();
 #pragma push
 #pragma small_data off
 extern unsigned char gRegionGroups[];
@@ -616,7 +616,7 @@ extern char lbl_80346E90[];
 void loadCameraRegionDefs(void *);
 /* Populate the camera and region tables by traversing the "camera3.val"
    resource (loadCameraRegionDefs resets the tables, then collects its entries). */
-void fn_8027156C(void) {
+void loadCameraValTables(void) {
     loadCameraRegionDefs(lbl_80346E90);
 }
 
@@ -1827,7 +1827,7 @@ void initRegionGroupDefaults(void) {
     *(int *)(ptr + 0x44) = 3;
     *(int *)(ptr + 0x54) = 5;
     *(int *)(ptr + 0x58) = 3;
-    fn_8027156C();
+    loadCameraValTables();
 }
 extern int lbl_8055F54C;
 /* The CamType the last camera update applied: fn_80271624 compares it with the camera
