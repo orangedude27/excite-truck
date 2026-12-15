@@ -301,14 +301,11 @@ enum {
 
 /* Initializes a credits page item that references the active particle effect. */
 void initCreditsEffectItem(void *arg0) {
-#define setCreditsItemType assignCreditsItemType
-#define getCreditsEffect getActiveCreditsEffect
+    /* Initialize a credits page item that references the active credits effect object. */
     CreditsItem *item = (CreditsItem *)arg0;
     item->vtable = 0;
-    setCreditsItemType(item, CREDITS_ITEM_REF);
-    item->object = getCreditsEffect();
-#undef setCreditsItemType
-#undef getCreditsEffect
+    assignCreditsItemType(item, CREDITS_ITEM_REF);
+    item->object = getActiveCreditsEffect();
 }
 
 /* Initializes a credits page item that references the active timer/fade object. */
