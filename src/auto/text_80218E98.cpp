@@ -1617,11 +1617,11 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021A650(void *self, 
     *(s32 *)(p + 0x244) = createOverlayQuad(*(s32 *)(p + 0x248), 1, 1, 1, 30.0f);
 }
 
-extern "C" void fn_8022F824(s32);
+extern "C" void releaseBackgroundQuad(s32);
 extern "C" void fn_8021A744(void *widget) {
     /* Release this cursor-bound icon widget's cached display object (the
        graphic handle at +0x244) and clear the slot. */
-    fn_8022F824(*(s32 *)((u8 *)widget + 0x244));
+    releaseBackgroundQuad(*(s32 *)((u8 *)widget + 0x244));
     *(s32 *)((u8 *)widget + 0x244) = 0;
 }
 

@@ -80,7 +80,7 @@ extern char lbl_80340394[];
 extern char lbl_803403CC[];
 extern char lbl_80340408[];
 int fn_80230020(void);
-void fn_8022F824(void *);
+void releaseBackgroundQuad(void *);
 void Abend_Log(void *);
 extern void *lbl_8055F014;
 extern float lbl_805635FC;
@@ -106,7 +106,7 @@ extern char emptyNameString;
 }
 /* Background-quad (gBack) shutdown cleanup: if the list still holds quads when
  * the overlay system is torn down, report the leak and deallocate them -
- * fn_8022F824 copies the quad in as the current one, releases its texture,
+ * releaseBackgroundQuad copies the quad in as the current one, releases its texture,
  * unlinks its node and frees the quad.  The list head is read once before the
  * loop and the loop's test variable is cleared in the body, so only the first
  * node is deallocated and the head is left on the node after it.
@@ -119,7 +119,7 @@ extern char emptyNameString;
         remaining = gBackQuadList;
         node = remaining;
         while (remaining != 0) {
-            fn_8022F824(node->payload);
+            releaseBackgroundQuad(node->payload);
             node = node->next;
             remaining = 0;
             gBackQuadList = node;
@@ -145,7 +145,7 @@ extern char lbl_80340394[];
 extern char lbl_803403CC[];
 extern char lbl_80340408[];
 int fn_80230020(void);
-void fn_8022F824(void *);
+void releaseBackgroundQuad(void *);
 void Abend_Log(void *);
 
 void *operatorNew(int, const char *);
@@ -357,7 +357,7 @@ void removeBackgroundQuad(OverlayQuad *quad) {
     fn_80128668(node);
 }
 
-void fn_8022F824(void *quad) {
+void releaseBackgroundQuad(void *quad) {
     /* Release one background overlay quad: copy it to the current-quad buffer,
      * release its texture, unlink its tracker node from the list, and free the
      * quad. */
