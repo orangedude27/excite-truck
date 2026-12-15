@@ -1343,8 +1343,9 @@ extern "C" void fn_801B1B30(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void queryActiveDeityNode(void *node, s32 paramA, s32 paramB, s32 *outResult) {
-    /* Zero the output; if the deity/AI truck controller is active, ask its +0xC
-       method to evaluate this track node (id at +0x60, scratch at +0x7C). */
+    /* Clear the result, then — when the active deity/AI-truck controller exists — ask it
+     * (virtual slot +0xC) to evaluate the track node: node id at +0x60, scratch area at
+     * +0x7C, outcome written to *outResult. */
     *outResult = 0;
     if (gPrimaryObject == 0) {
         return;
