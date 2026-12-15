@@ -557,7 +557,7 @@ done:
                 targetY = *(float *)((char *)fn_801602B4() + 0x28); /* the target's height */
                 xf.translation[1] = targetY + lift;
                 GXInitLightAttnA_80144B44(attn, lbl_80561BE0, lbl_80561BE0, lbl_80561BE0);
-                fn_8017DEE0(arg0, (long)xf.rotation, (long)attn, groundId, lbl_80561BE0);
+                fn_8017DEE0(arg0, (fn_8017DEE0_ptr)xf.rotation, (fn_8017DEE0_ptr)attn, groundId, lbl_80561BE0);
             }
         }
     }
