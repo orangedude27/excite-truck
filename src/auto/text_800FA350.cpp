@@ -2870,13 +2870,13 @@ extern "C" void Setup__Q46nw4hbm3snd6detail14StrmBufferPoolFPvUli(void *this_, v
     }
 }
 #pragma use_lmw_stmw reset
-extern "C" void resetSoundSubobjectQueue(void* arg0) {
-    /* RealName: ResetSoundSubobjectQueue (clears a 0x10-byte queue/state subobject under interrupt disable). */
+extern "C" void resetSoundSubobjectQueue(void* queue) {
+    /* Clear a 0x10-byte sound subobject queue under interrupt disable. */
     u32 interruptLevel = OSDisableInterrupts();
-    *(s32*)arg0 = 0;
-    *(s32*)((u8*)arg0 + 4) = 0;
-    *(s32*)((u8*)arg0 + 8) = 0;
-    *(s32*)((u8*)arg0 + 0xC) = 0;
+    *(s32*)queue = 0;
+    *(s32*)((u8*)queue + 4) = 0;
+    *(s32*)((u8*)queue + 8) = 0;
+    *(s32*)((u8*)queue + 0xC) = 0;
     OSRestoreInterrupts(interruptLevel);
 }
 
