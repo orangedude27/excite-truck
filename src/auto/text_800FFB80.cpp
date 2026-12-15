@@ -125,7 +125,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
 #pragma pop
 
 #pragma use_lmw_stmw reset
-extern "C" int fn_800FFC5C(int object, int deleteFlag) {
+extern "C" int freeRing3ObjectIfDeleting(int object, int deleteFlag) {
     extern void fn_80128668(void);
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668();
