@@ -617,8 +617,7 @@ void nandSaveFinish(void *saveState) {
     *(int *)saveState = 0;
 }
 
-/* Abort the async NAND save: release the buffer handle (+0x260), clear the request fields (+0x264..+0x26C), and set the state word (+0) to 1 (idle). */ /* Abort the async NAND save: release the stored handle, clear the request fields, and set the state word to 1 (idle). */ void nandSaveAbort(void *state) {
-    /* Abort/fail the async NAND save: release its buffer, clear state fields, and mark state 1. */
+/* Abort the async NAND save: release the buffer handle (+0x260), clear the request fields (+0x264..+0x26C), and set the state word (+0) to 1 (idle). */ void nandSaveAbort(void *state) {
     releaseResource(*(int*)((char*)state+0x260));
     *(int*)((char*)state+0x260)=0;
     *(int*)((char*)state+0x264)=0;
