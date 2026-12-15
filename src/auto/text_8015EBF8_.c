@@ -1254,23 +1254,25 @@ float fn_80160588(void * __restrict arg0, void * __restrict arg1, void * __restr
 }
 
 #pragma scheduling on
-f32 vec2CrossZ(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
+/* Z component of the 2D cross product: p0.y*(p1-p2).x - p0.x*(p1-p2).y,
+   the signed perpendicular offset of p0 against the segment p1->p2. */
+f32 vec2CrossZ(void * __restrict p0, void * __restrict p1, void * __restrict p2) {
     volatile f32 d[2];
-    f32 result2;
-    f32 result1;
+    f32 r2;
+    f32 r1;
     f32 dy;
     f32 dx;
     f32 y;
-    f32 negX;
-    negX = -((f32 *)arg0)[0];
-    dx = ((f32 *)arg1)[0] - ((f32 *)arg2)[0];
-    dy = ((f32 *)arg1)[1] - ((f32 *)arg2)[1];
-    y = ((f32 *)arg0)[1];
-    result1 = y * dx;
+    f32 negPx;
+    negPx = -((f32 *)p0)[0];
+    dx = ((f32 *)p1)[0] - ((f32 *)p2)[0];
+    dy = ((f32 *)p1)[1] - ((f32 *)p2)[1];
+    y = ((f32 *)p0)[1];
+    r1 = y * dx;
     d[0] = dx;
-    result2 = negX * dy;
+    r2 = negPx * dy;
     d[1] = dy;
-    return result1 + result2;
+    return r1 + r2;
 }
 /* Normalize the hit direction (src[6], src[8]) to at least 0.01 length, write the 2x2 direction matrix and two extra floats to dst[0..5], and return dst. */
 void *normalizeHitDirection(void * __restrict dstRaw, void * __restrict srcRaw)
