@@ -706,7 +706,7 @@ void isCurrentPlayerGroupListValid(void *groupIndex) {
 }
 #pragma dont_inline reset
 
-void isCurrentPlayerSecondaryListValid(void *listIndex) {
+/* Returns 1 when every entry of the current player's secondary event list at slot listIndex reports valid, else 0. */ void isCurrentPlayerSecondaryListValid(void *listIndex) {
 #define CurrentPlayer getCurrentIdentSlot
 #define AreAllPlayerEntriesValid isPlayerSecondaryListValid
     /* Validate every entry of the current player's secondary list at listIndex (result passes through r3 to callers). */
