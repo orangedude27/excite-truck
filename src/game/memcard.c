@@ -9,7 +9,7 @@ extern int lbl_8055FFC8;
 #define chunkIdString lbl_8055FFC8
 extern unsigned char gMemCardChunkTable[];
 extern int gMemCardChunkCount;
-extern unsigned char lbl_8055FFC4;
+extern unsigned char gMemCardReady;
 extern unsigned char lbl_8055FFC5;
 extern void *memset(void *, int, unsigned long);
 extern void *writeMemCardSaveImage(void);
@@ -28,7 +28,7 @@ void resetMemCardChunks(void) {
     #pragma scheduling invalid_target
     #define gChunkTable   gMemCardChunkTable
     #define gChunkCount   gMemCardChunkCount
-    #define gMemcardReady lbl_8055FFC4
+    #define gMemcardReady gMemCardReady
     #define gMemcardError lbl_8055FFC5
     /* Clear all registered save chunk records and reset the memory-card
        status flags: chunk count to zero, ready true, error false. */
