@@ -15,7 +15,7 @@ extern f32 sPhasePeriod;
 extern u32 screenWidthPx;
 extern u32 screenHeightPx;
 extern f32 lbl_80563614;
-extern f32 lbl_8056365C;
+extern f32 sAnimHalf;
 extern f32 lbl_80563660;
 f64 fn_8002EFB4();
 extern f32 getActiveTimeSeconds();
@@ -500,7 +500,7 @@ float computeWrappedMirroredPhase(float time, float period) {
     float value = (float)fn_8002EFB4(time + sAnimTimeOffset);
     if (value < lbl_80563614) value += period;
     value /= period;
-    if (value < lbl_8056365C) value = lbl_80563610 - value;
+    if (value < sAnimHalf) value = lbl_80563610 - value;
     return value;
 }
 #pragma pop
@@ -511,7 +511,7 @@ float computeWrappedMirroredPhase(float time, float period) {
  * the wrap-around calculation for the second half. */
 float computeMirroredPhase(float currentTime, float period) {
 #define kMinPeriod lbl_80563660
-#define kHalf lbl_8056365C
+#define kHalf sAnimHalf
 #define computeWrappedPhase computeWrappedMirroredPhase
     float phase;
 
@@ -609,7 +609,7 @@ void fn_8023108C(u8 enabled) {
 extern s32 isWidescreenMode(void);
 extern s32 isLetterboxMode(void);
 extern s32 fn_802C9A68(void);
-extern f32 lbl_8055D020, lbl_80563610, lbl_80563614, lbl_8056365C;
+extern f32 lbl_8055D020, lbl_80563610, lbl_80563614, sAnimHalf;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
 void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     s32 temp;
