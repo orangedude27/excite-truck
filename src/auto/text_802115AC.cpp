@@ -2947,7 +2947,7 @@ extern "C" s32 fn_80215BC0(void) {
 
 extern "C" void setActiveWindowMenuIndex(s32);
 extern "C" void updateUiAnimationClock(s32);
-extern "C" s32 isPointInWidgetRect(WidgetRect *rect, s32 x, s32 y) {
+/* Hit test: 1 when (x, y) is inside the widget rectangle (left/top edges in, right/bottom out). */ extern "C" s32 isPointInWidgetRect(WidgetRect *rect, s32 x, s32 y) {
     /* Hit test: answers 1 when the point (x, y) falls inside this widget's
      * rectangle.  The left and top edges belong to the rectangle, the right
      * and bottom ones do not. */
