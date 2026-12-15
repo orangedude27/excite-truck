@@ -544,10 +544,10 @@ extern "C" float GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus
     return *(float*)((char*)self + (auxBus * 4) + 0x7C);
 }
 
-extern "C" void setWsdPlayerMainOutVolumeAtomic(void* object, float value) {
+/* nw4hbm::snd::detail::WsdPlayer::SetMainOutVolume: set mMainOutVolume (+0x48) with interrupts disabled. */ extern "C" void setWsdPlayerMainOutVolumeAtomic(void* wsdPlayer, float volume) {
     /* Set the float field at offset 0x48 of object with interrupts disabled. */
     int level = OSDisableInterrupts();
-    *(float*)((char*)object + 0x48) = value;
+    *(float*)((char*)wsdPlayer + 0x48) = volume;
     OSRestoreInterrupts(level);
 }
 
