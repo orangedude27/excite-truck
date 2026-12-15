@@ -480,18 +480,18 @@ float getVec2Distance(const void *pointA, const void *pointB) {
 /* Allocates a small block from the "arenabnd" arena sized for `count` 8-byte
  * entries plus an 8-byte header, stores `count` in the header (+0 and +4),
  * and returns the block. */
-void *createBoostAreaQuad(int count) {
-    void *block;
-    void *arena;
-    int storedCount;
-    int allocSize;
-    storedCount = count;
-    allocSize = (count << 3) + 8;
-    arena = (void *)&lbl_8032C108;
-    block = fn_801284E8(arena, allocSize);
-    *(int *)((char *)block + 4) = storedCount;
-    *(int *)block = storedCount;
-    return block;
+/* Allocate a boost-area quad: count 8-byte Vec2 entries plus an 8-byte header (count at +0/+4), from the "arenabnd" arena. */ void *createBoostAreaQuad(int pointCount) {
+    void *quad;
+    void *boostArenaHeader;
+    int headerCount;
+    int byteSize;
+    headerCount = pointCount;
+    byteSize = (pointCount << 3) + 8;
+    boostArenaHeader = (void *)&lbl_8032C108;
+    quad = fn_801284E8(boostArenaHeader, byteSize);
+    *(int *)((char *)quad + 4) = headerCount;
+    *(int *)quad = headerCount;
+    return quad;
 }
 
 /* 2D vector scaled-add: dst = base + dir * scale, computed component-wise. */
