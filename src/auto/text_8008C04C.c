@@ -20261,11 +20261,13 @@ void l2c_link_segments_xmitted(BT_HDR *p_msg) {
     }
 }
 
-/* RealName: l2c_start_link_timer_for_bd_addr (tentative). Starts the L2CAP link timer for the link control block matching bd_addr when it exists and its link state (+8) is idle/zero. */
+/* HCI PIN code request for bd_addr: if the link exists and has no channel
+   queued on it yet (ccb_queue.p_first_ccb at lcb+8), extend its L2CAP link
+   connect timeout to 0x78 ticks so pairing can finish. */
 void l2cPinCodeRequest(u8 *bd_addr) {
     void *lcb = l2cu_find_lcb_by_bd_addr(bd_addr);
     if (lcb != 0 && *(u32 *)((u8 *)lcb + 8) == 0)
-        btu_start_timer((u8 *)lcb + 0x10, 2, 0x78);
+        btu_start_timer((u8 *)lcb + 0x10, BTU_TTYPE_L2CAP_LINK, 0x78);
 }
 
 void l2c_init(void) {
