@@ -37,7 +37,7 @@ int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 void **fn_802B59CC(void);
 extern char lbl_8034A078[];
-extern char lbl_8034A0B4[], lbl_8034A0C4[];
+extern char sLastGmatTrisName[], lbl_8034A0C4[];
 extern int gLastGmatTrisCount, gLastWmapTrisCount;
 extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void boundedSprintf(char *, int, char *, ...);
@@ -214,7 +214,7 @@ void fn_802B0904(void) {
 #pragma scheduling invalid_target
 void fn_802B0914(void) {
     /* Register the "last-gmat-tris" and "last-wmap-tris" entries, then build the pool manager. */
-    registerDebugCounter(lbl_8034A0B4, &gLastGmatTrisCount);
+    registerDebugCounter(sLastGmatTrisName, &gLastGmatTrisCount);
     registerDebugCounter(lbl_8034A0C4, &gLastWmapTrisCount);
     initBlockPoolManager();
 }
