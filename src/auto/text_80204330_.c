@@ -276,7 +276,7 @@ int handleTuneDashKey(int key) {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Appends a float slider row (label, value pointer, min, max, step) to the GUI settings menu table. */
-void addFloatSliderRow(int label, int valuePtr, float min, float max, float step) {
+/* Append a float slider row (type 1) to the Tune Dash GUI entry table: label, value pointer, lo, hi, step; capped at 64 rows. */ void addFloatSliderRow(int label, int valuePtr, float min, float max, float step) {
 #define sGuiEntryCount lbl_8055ED3C
 #define sGuiEntries lbl_80488BD0
     int index;
