@@ -2015,14 +2015,14 @@ extern "C" s32 lbl_80490528[];
 extern "C" s32 getPrimaryUiGroup(void);
 extern "C" s32 findWindowMenuIndex(void);
 extern "C" s32 Abend_Panic(const char *);
-extern "C" char lbl_8033D3D4[];
+extern "C" char sNoActiveWindowText[];
 #pragma dont_inline on
 extern "C" s32 getActiveWindowMenuIndex(void) {
     /* Return the active UI window's menu index, or 0 and log if no window is active. */
     if (getPrimaryUiGroup() != 0) {
         return findWindowMenuIndex();
     } else {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D3D4);
+        ((s32 (*)(const char *, ...))Abend_Panic)(sNoActiveWindowText);
     }
     return 0;
 }
