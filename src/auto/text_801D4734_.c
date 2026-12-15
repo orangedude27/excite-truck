@@ -3396,11 +3396,10 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
 #pragma pop
 
 void *fn_801DA8C8(const char *, const char *);
-/* RealName: ResolveLinkedObject_801D825C */
-void PhysPathAse_resolveLink(void *object) {
-    /* If a linked name is set, resolve it into the object pointer at offset 0x2C. */
-    if (*(int *)((char *)object + 0x40) != 0) {
-        *(void **)((char *)object + 0x2C) = fn_801DA8C8((char *)object + 4, (char *)object + 0x18);
+/* PhysPathAse_resolveLink: the element's vtable+0x28 "resolve link" hook; when the "kill_bound"-style link flag (state 0x40) is set, resolve its object/path names into the target pointer at 0x2C. */
+void PhysPathAse_resolveLink(struct PhysPathAse *ase) {
+    if (ase->state != 0) {
+        ase->target = fn_801DA8C8(ase->objectName, ase->pathName);
     }
 }
 
