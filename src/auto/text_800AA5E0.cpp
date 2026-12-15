@@ -280,7 +280,7 @@ extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
-extern "C" s32 fn_800AF530(void *, void *, s32, s32);
+extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 strLenBytes(s32);
 extern "C" s32 pfkCreateSemaphore(void *);
@@ -1307,7 +1307,7 @@ extern "C" s32 VFiPFPATH_cmpName(void *, s32, s32);
 extern "C" s32 VFiPFDIR_CheckEntry(u8 *candidate, u8 *fatEntry, s32 searchKey, s32 attrMask, u32 requiredAttr, s32 excludedAttr, s32 *rejectCount, s32 arg_sp0);
 
 #pragma pop
-extern "C" s32 fn_800AF530(void *, void *, s32, s32);
+extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *, u32, void *, s32 *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -2327,7 +2327,7 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         }
     }
     temp_r21 = fn_800A4D74(p3, 1);
-    fn_800AF530(p0->dir, &sp14, arg2, (s32)&p0->dirCluster);
+    VFiPFENT_InitIterator(p0->dir, &sp14, arg2, (s32)&p0->dirCluster);
     p0->dirCluster = p1->cluster;
     fn_800B3330(&sp20, temp_r21, getStrPosCode(p3));
     var_r3 = VFiPFPATH_GetNextTokenOfPath(&sp20, (s32)p4);
@@ -2873,7 +2873,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
 extern "C" s32 fn_800AF4F0(void *iter, s32 dirState);
 
 
-extern "C" s32 fn_800AF530(void *iter, void *scratch, s32 volume, s32 dirState);
+extern "C" s32 VFiPFENT_InitIterator(void *iter, void *scratch, s32 volume, s32 dirState);
 
 
 #pragma dont_inline on

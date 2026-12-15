@@ -280,7 +280,7 @@ extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
-extern "C" s32 fn_800AF530(void *, void *, s32, s32);
+extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 strLenBytes(s32);
 extern "C" s32 pfkCreateSemaphore(void *);
@@ -1316,7 +1316,7 @@ extern "C" s32 VFiPFPATH_cmpName(void *, s32, s32);
 extern "C" s32 VFiPFDIR_CheckEntry(u8 *candidate, u8 *fatEntry, s32 searchKey, s32 attrMask, u32 requiredAttr, s32 excludedAttr, s32 *rejectCount, s32 arg_sp0);
 
 #pragma pop
-extern "C" s32 fn_800AF530(void *, void *, s32, s32);
+extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *, u32, void *, s32 *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -3656,7 +3656,7 @@ extern "C" s32 fn_800AF4F0(void *iter, s32 dirState) {
 }
 
 /* Initializes a directory-iterator/state block: links a scratch buffer and directory context, sets the starting state, clears the directory handle/link, and resets cursor/progress fields. */
-extern "C" s32 fn_800AF530(void *iter, void *scratch, s32 volume, s32 dirState) {
+extern "C" s32 VFiPFENT_InitIterator(void *iter, void *scratch, s32 volume, s32 dirState) {
     *(void **)((u8 *)iter + 0x30) = scratch;
     *(s32 *)((u8 *)iter + 0x34) = volume;
     *(s32 *)((u8 *)iter + 8) = dirState;
@@ -4623,7 +4623,7 @@ extern "C" s32 VFiPFFILE_Read(void *cursor, s32 destAddr, u32 length, s32 *bytes
         VF_STREAM_WRITE_FILE(freeStream) = 0;
         *(u32 *)(freeStream + 0x288) = zero;
         /* the cast keeps the iterator setup a call rather than inline code */
-        ((s32 (*)(void *, void *, s32, s32))fn_800AF530)(freeStream + 4, 0, (s32)VF_ENTRY_VOLUME(entry), (s32)(freeStream + 0x270));
+        ((s32 (*)(void *, void *, s32, s32))VFiPFENT_InitIterator)(freeStream + 4, 0, (s32)VF_ENTRY_VOLUME(entry), (s32)(freeStream + 0x270));
         if (VF_VOL_CHAIN_FLAGS(volume) & 1) {
             VF_CHAIN_TABLE(freeStream + 4) = (u32 *)(VF_VOL_CHAIN_POOL(volume) + freeIndex * VF_VOL_CHAIN_WORDS(volume) * 4);
             vfMemset((const char *)VF_CHAIN_TABLE(freeStream + 4), 0, VF_VOL_CHAIN_WORDS(volume) * 4);
@@ -4719,7 +4719,7 @@ struct VFiPFDirEntry {
     if ((s32)nameChars > 0xFF) {
         return VF_ERR_NAME_NOT_ALLOWED;
     }
-    ((s32 (*)(void *, void *, s32, s32))fn_800AF530)(frame.prefix + 0x40, frame.prefix + 0x10, *(s32 *)((u8 *)&frame.copied + 0x22C), (s32)((u8 *)&frame.copied + 0x234));
+    ((s32 (*)(void *, void *, s32, s32))VFiPFENT_InitIterator)(frame.prefix + 0x40, frame.prefix + 0x10, *(s32 *)((u8 *)&frame.copied + 0x22C), (s32)((u8 *)&frame.copied + 0x234));
     if (VF_VOL_OPEN_FILES(volume) >= 5) {
         return 0x15; /* the volume has no open stream left for another file */
     }
@@ -4865,7 +4865,7 @@ extern "C" void fn_800B36C4(s32, s32, s32);
     fn_800A4D4C(frame.pathDir, frame.unicodeName);
 
     if ((mode & 2) != 0) {
-        ((s32 (*)(void *, void *, s32, s32))fn_800AF530)(frame.pad38, &frame.valueC, (s32)frame.volumeCtx50C, (s32)&frame.output514);
+        ((s32 (*)(void *, void *, s32, s32))VFiPFENT_InitIterator)(frame.pad38, &frame.valueC, (s32)frame.volumeCtx50C, (s32)&frame.output514);
         status = ((s32 (*)(void *, void *, s32, void *, s32, s32))fn_800AABE0)(
             frame.pad38, frame.entryState, 0, frame.pathDir, 0x7F, 0);
         if (status != 0)

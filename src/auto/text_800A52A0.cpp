@@ -330,7 +330,7 @@ extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
-extern "C" s32 fn_800AF530(void *, void *, s32, s32);
+extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 strLenBytes(s32);
 extern "C" s32 pfkCreateSemaphore(void *);
@@ -3728,7 +3728,7 @@ retry:
 
 process:
         *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
-        fn_800AF530(local.input, local.temp,
+        VFiPFENT_InitIterator(local.input, local.temp,
                     (s32)M2C_FIELD(arg0, void **, 8),
                     (s32)(local.parsed + 0x234));
         result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
@@ -3972,7 +3972,7 @@ done:
  return reject;
 }
 #pragma pop
-extern "C" s32 fn_800AF530(void *, void *, s32, s32);
+extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *, u32, void *, s32 *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -4480,7 +4480,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
 extern "C" s32 fn_800AF4F0(void *iter, s32 dirState);
 
 
-extern "C" s32 fn_800AF530(void *iter, void *scratch, s32 volume, s32 dirState);
+extern "C" s32 VFiPFENT_InitIterator(void *iter, void *scratch, s32 volume, s32 dirState);
 
 
 #pragma dont_inline on
