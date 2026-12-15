@@ -1513,7 +1513,7 @@ extern int __cntlzw(unsigned int);
     return 0;
 }
 #pragma scheduling on
-extern s32 fn_802B1C50(s32, s32, s32);
+extern s32 getMaterialSurfaceId(s32, s32, s32);
 /* Return the surface material id for a world position: bounds-check x/z against the 1024-unit play area, snap them to the 8-cell map block, then index the active material set's surface-row table with the block's tile flags. */ s32 getSurfaceMaterialAtPosition(void *position) {
     /* Look up the surface/material id at a world position: require the field to be
      * ready and the x/z coords inside the 1024-unit play area, snap them to the
@@ -1556,7 +1556,7 @@ extern s32 fn_802B1C50(s32, s32, s32);
             blockX = (s16)((s16)(cellX & ~7) + 4);
             blockZ = (s16)((s16)(cellZ & ~7) + 4);
             tileFlags = *(u32 *)((u8 *)findGridCell(blockX, blockZ, 4) + 8);
-            result = fn_802B1C50(*(s32 *)((char *)gActiveMaterialSet + 4),
+            result = getMaterialSurfaceId(*(s32 *)((char *)gActiveMaterialSet + 4),
                                   (tileFlags >> 6) & 7,
                                   ((tileFlags >> 24) & 1) ^ 1);
         }

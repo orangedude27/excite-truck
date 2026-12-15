@@ -1019,7 +1019,7 @@ void *fn_802B1C1C(void *layerSet, int layerIndex) {
     return &lbl_8034A270;
 }
 
-int fn_802B1C50(void *table, int rowIndex, int variant) {
+int getMaterialSurfaceId(void *table, int rowIndex, int variant) {
     /* Fetch one of the two ids stored at +0x74 / +0x78 of a 0x80-byte surface
        row, chosen by variant (0 or 1); return 0 when the row is out of range. */
     if (rowIndex >= 0 && rowIndex < *(int *)((char *)table + 0x10)) {
