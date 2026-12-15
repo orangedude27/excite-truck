@@ -261,16 +261,12 @@ void fn_800167FC(void *count) {
 }
 
 int isBaseDriverId(int id, int index) {
-#define RecordCount gBaseEntryCount
-#define PrimaryRecords sBaseDrivers
-    /* Return 1 if the primary-table record at index has id, else 0. */
-    if (index < (int)RecordCount &&
-        id == *(int *)(PrimaryRecords + index * 0x5C + 4)) {
+    /* Return 1 if driver record `index` in sBaseDrivers carries car id `id`, else 0. */
+    if (index < (int)gBaseEntryCount &&
+        id == *(int *)(sBaseDrivers + index * DRIVER_SIZE + 4)) {
         return 1;
     }
     return 0;
-#undef RecordCount
-#undef PrimaryRecords
 }
 
 extern unsigned char sBaseDrivers[];
