@@ -27,7 +27,7 @@ extern void resetEffectEntry(void*);
 extern void fn_8001D868(int*);
 extern char sEffectGroupListVtable[];
 extern char effectGroupEntryVtable[];
-extern char lbl_80347CF8[];
+extern char effectSlotVtable[];
 extern char gEventPathGroups[];
 extern void *destroyValueFileTable(void *);
 extern void __array_delete(void *, void *, int, int);
@@ -146,7 +146,7 @@ void *destroyEffectGroupEntry(void *self, int deleteFlags) {
 /* Destroys this nw4r::ef::Effect instance and optionally frees its storage. */
 void *__dt__Q34nw4r2ef6EffectFv_8027D434(void *this, int deleteFlag) {
     if (this) {
-        *(void **)this = lbl_80347CF8;
+        *(void **)this = effectSlotVtable;
         resetEffectEntry(this);
         if (deleteFlag > 0) ((void (*)(void *))fn_80128668)(this);
     }
@@ -231,13 +231,13 @@ int fn_8027D634(int object, int deleteFlag) {
     return object;
 }
 
-/* Constructs an nw4r::ef::Effect object (vtable variant at lbl_80347CF8):
+/* Constructs an nw4r::ef::Effect object (vtable variant at effectSlotVtable):
  * installs the vtable, clears the active flag at +0x04, and initializes the
  * embedded 5-entry data block at +0x14. */
 void *constructEffectSlot(void *effect)
 {
     char *bytes = (char *)effect;
-    *(void **)bytes = lbl_80347CF8;
+    *(void **)bytes = effectSlotVtable;
     bytes[4] = 0;
     fn_8001D868((int *)(bytes + 0x14));
     return effect;
@@ -344,7 +344,7 @@ extern "C" void fn_8027D810(void *__restrict arg0) {
 }
 #pragma cplusplus off
 #pragma scheduling on
-/* Getter, vtable slot 8 of the effect vtable lbl_80347CF8: the int at +0x34, the
+/* Getter, vtable slot 8 of the effect vtable effectSlotVtable: the int at +0x34, the
  * value fn_8027D858 matches against the effect's five thresholds at +0x14 when
  * the valid flag at +0x38 is set. */
 int fn_8027D850(void *effect) {
