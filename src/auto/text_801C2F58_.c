@@ -2411,7 +2411,7 @@ void fn_801C811C(void) {
     set_text_entry(1, showNearestObjectIndex, lbl_805629B4);
 }
 
-void consoleSetInterludeIndex(void) {
+/* Console callback: parse the integer typed into the input line into sInterludeIndex, then clear the line. */ void consoleSetInterludeIndex(void) {
     /* Console callback: parse the integer typed into the input line into sInterludeIndex, then clear the line. */
     sInterludeIndex = atoi(sInputLine);
     strcpy(sInputLine, STR_EMPTY);
