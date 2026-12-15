@@ -7,7 +7,7 @@ extern int fn_8000D838(void*);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize the global state block at lbl_80497DF8 (all zero except field 1 = 123). */
-void fn_8022E0A4(void) {
+void initModuleState(void) {
     int initialValue;
     fn_8000D838(&lbl_8055EFD8);
     lbl_80497DF8[0] = 0;
