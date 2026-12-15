@@ -275,7 +275,7 @@ void GXSetupTevPipelineMode2(void) {
 #pragma scheduling invalid_target
 /* Reset TEV swap modes for stages 0-1 to the identity (swap 0) selectors;
  * the two-stage counterpart of GXResetTevSwapModes0To4. */
-/* Reset TEV swap modes for stages 0-1 to the identity (swap 0) selectors; the two-stage counterpart of GXResetTevSwapModes0To4. */ void GXResetTevSwapModes0To1(void) {
+/* Reset TEV swap modes for stages 0-1 to the identity (swap 0) selectors. */ /* Reset TEV swap modes for stages 0-1 to the identity (swap 0) selectors; the two-stage counterpart of GXResetTevSwapModes0To4. */ void GXResetTevSwapModes0To1(void) {
     GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
     GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
 }
