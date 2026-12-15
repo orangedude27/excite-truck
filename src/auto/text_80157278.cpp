@@ -497,7 +497,7 @@ extern "C" s32 isReplayPlayback();
 extern "C" void addPendingCounterValue(s32, s32);
 extern "C" void getLocalizedText(void*);
 extern "C" void pushAwardStatEvent(void*, s32);
-extern void* lbl_8032E668[];
+extern void* stuntTypeTextKeys[];
 extern "C" void *createSoundDash(void *, s32, s32, s32);
 extern "C" f32 lbl_80561768;
 #pragma push
@@ -2105,8 +2105,8 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
 }
 #pragma pop
 extern "C" void fn_80159E2C(Unk8015A368C* object) {
-    /* Look up the per-type entry in lbl_8032E668 by GetType() and pass it to getLocalizedText. */
-    getLocalizedText(lbl_8032E668[object->GetType()]);
+    /* Look up the per-type entry in stuntTypeTextKeys by GetType() and pass it to getLocalizedText. */
+    getLocalizedText(stuntTypeTextKeys[object->GetType()]);
 }
 
 /* Bonus-tracker type getter: returns category index 4 ("close_call"), the
@@ -3986,9 +3986,9 @@ extern "C" void copyBonusTrackerValue(void *trackerAddress) {
     return (f32)idx + fraction;
 }
 #pragma pop
-/* Localize this object's stunt-type name: look up the "Stunt:..." key for GetType() in the lbl_8032E668 table and pass it to getLocalizedText. */ extern "C" void getStuntTypeText(Unk8015A368C* object) {
-    /* Look up the per-type entry in lbl_8032E668 by GetType() and pass it to getLocalizedText. */
-    getLocalizedText(lbl_8032E668[object->GetType()]);
+/* Localize this object's stunt-type name: look up the "Stunt:..." key for GetType() in the stuntTypeTextKeys table and pass it to getLocalizedText. */ extern "C" void getStuntTypeText(Unk8015A368C* object) {
+    /* Look up the per-type entry in stuntTypeTextKeys by GetType() and pass it to getLocalizedText. */
+    getLocalizedText(stuntTypeTextKeys[object->GetType()]);
 }
 
 extern void* lbl_8032E7F8[];
