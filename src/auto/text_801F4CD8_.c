@@ -1942,13 +1942,13 @@ void fn_801F78DC(void *unused, void *owner, void *object) {
 extern const char lbl_8033AECC[];
 extern const char lbl_8033AED8[];
 #pragma scheduling invalid_target
-void *createFabricTmh(void) {
-    void **object = operatorNew(4, (void *)lbl_8033AECC);
+/* Factory for a 4-byte "FabricTMH" render-parameter object: allocate it with operatorNew under its heap tag, install its vtable at +0, return it (null on failure). */ void *createFabricTmh(void) {
+    void **tmhParameter = operatorNew(4, (void *)lbl_8033AECC);
     /* Allocate a FabricTMH instance and point it at its vtable. */
-    if (object != 0) {
-        *object = (void *)lbl_8033AED8;
+    if (tmhParameter != 0) {
+        *tmhParameter = (void *)lbl_8033AED8;
     }
-    return object;
+    return tmhParameter;
 }
 #pragma scheduling on
 
