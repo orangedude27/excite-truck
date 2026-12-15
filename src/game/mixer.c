@@ -18,13 +18,13 @@ extern void *memset(void *, int, unsigned int);
 
 extern float lbl_8055B4D0;
 extern float lbl_8055B4D4;
-extern float fn_80208A18(float);
+extern float scaleByVolumeHandles(float);
 extern char lbl_80489258[];
 
 /* Mixer volume-handle table (bss lbl_80489258): up to 8 named volume handles.
  * A sound subsystem opens one with allocMixerVolumeHandle(name) to scale the master
  * volume, sets its value with setSoundGroupVolume and gives it back with
- * releaseMixerVolumeHandle; fn_80208A18 multiplies the handles that have a name (an empty
+ * releaseMixerVolumeHandle; scaleByVolumeHandles multiplies the handles that have a name (an empty
  * name means the slot is free) and shutdownMixer dumps the ones still held at
  * shutdown ("mixer: "%s" never destroyed their volume handle").
  * The number of slots in use is the int at +0x40. */
@@ -71,7 +71,7 @@ extern void SetSoundQuality(int);
 /* Return the input volume scaled by the stored volume of every active mixer
  * volume handle: MIXER_VOLUME_HANDLE_COUNT slots are in use out of at most
  * MIXER_VOLUME_HANDLE_MAX, and a slot contributes only when its name pointer is set. */
-float fn_80208A18(float baseVolume) {
+float scaleByVolumeHandles(float baseVolume) {
     struct MixerVolumeHandle *handles = MIXER_VOLUME_HANDLES;
     int count = MIXER_VOLUME_HANDLE_COUNT;
     int i;
@@ -86,7 +86,7 @@ float fn_80208A18(float baseVolume) {
 
 #define baseEffectsVolume lbl_8055B4D0
 #define effectiveMasterVolume lbl_8055B4D4
-#define applyVolumeHandles fn_80208A18
+#define applyVolumeHandles scaleByVolumeHandles
 /* Recompute the effective master volume: start from the configured effects volume,
    scale it by every active mixer volume handle, and store the result. The pointer
    argument is vestigial — callers pass a handle's volume but the body ignores it. */
@@ -457,7 +457,7 @@ void setSoundGroupVolume(float *handleVolume, float volume) {
 
 extern float maxMixerVolume;
 extern float minMixerVolume;
-extern float fn_80208A18(float);
+extern float scaleByVolumeHandles(float);
 extern void UpdateMasterVolume(float *);
 extern int fn_80128668(void);
 #pragma push
@@ -467,7 +467,7 @@ extern int fn_80128668(void);
  * in voicesnd.c stores this as gMasterVolume. Tail call, so the result stays
  * in f1. */
 float fn_802091CC(void) {
-    return fn_80208A18(maxMixerVolume);
+    return scaleByVolumeHandles(maxMixerVolume);
 }
 #pragma pop
 
