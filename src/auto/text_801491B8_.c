@@ -2935,7 +2935,7 @@ void *destroyTextEntryPool(void *object, int deleteFlag) {
     return self;
 }
 
-s32 deleteTextEntryRecord(s32 object, s32 deleteFlag) {
+/* CodeWarrior array-element deleting-destructor helper: free the element via the C++ object free helper (MemFreeRing source 3) when deleting, then return the element. */ s32 deleteTextEntryRecord(s32 object, s32 deleteFlag) {
 #define MemFreeObject fn_80128668
     /* CodeWarrior array-element deleting-destructor helper: free the element with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
