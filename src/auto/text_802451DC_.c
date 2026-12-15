@@ -14,7 +14,7 @@ extern int gxGetImageArt(void *);
 extern int releaseImageArt(void *);
 extern void Abend_Log(const char *, ...);
 extern int releaseFontBlock(void *);
-extern int fn_802451DC(void *, int);
+extern int MenuText_deletingDestructor(void *, int);
 extern int destroySaveInterface(void *, int);
 extern int requestSpeakerRefreshSkip();
 extern int runDescriptorUiFlow(int *, int, int, int);
@@ -27,7 +27,7 @@ extern void syncActiveWindowGroups(void);
 __declspec(section ".sdata") extern void *lbl_8055BE70;
 __declspec(section ".sdata") extern void *lbl_8055BE78;
 extern int lbl_80498890[5];
-int fn_802451DC(void *object, int deleteFlag) {
+int MenuText_deletingDestructor(void *object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668(object);
     return (int)object;
