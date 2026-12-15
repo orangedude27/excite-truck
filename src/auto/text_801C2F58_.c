@@ -1917,11 +1917,11 @@ void fn_801C7388(void) {
 }
 #pragma scheduling on
 /* Begin editing the selected timeline entry's time in the input line. */
-void beginTimelineTimeEdit(void) {
-    s32 entryOffset;
+/* Debug timeline menu callback: open the text input line and print the selected timeline entry's time into it with "%.2f" so the player can edit it (confirmed by confirmTimelineTimeEdit). */ void beginTimelineTimeEdit(void) {
+    s32 entryByteOffset;
     set_text_entry(1);
-    entryOffset = sTimelineSelection * 0x30C;
-    sprintf(sInputLine, lbl_8055AA54, *(f32 *)(sTimelineEntries + entryOffset));
+    entryByteOffset = sTimelineSelection * 0x30C;
+    sprintf(sInputLine, lbl_8055AA54, *(f32 *)(sTimelineEntries + entryByteOffset));
 }
 
 #pragma push
