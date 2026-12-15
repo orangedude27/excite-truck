@@ -966,7 +966,7 @@ void fn_8025A204(void) {
 
 extern float lbl_80563AF4;
 extern float lbl_80563AF8;
-int fn_8025A4CC(int object, int deleteFlag) {
+int destroyAchievementRow(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0)
         fn_80128668((void *)object);
