@@ -6,7 +6,7 @@
 
 extern "C" u32 GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6detail7AxVoice6Format(u32, u32);
 extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(void *, const void *);
-extern "C" void fn_800E519C(void *);
+extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, u8);
 
 /* forward decls for helpers defined further down in this file */
@@ -306,7 +306,7 @@ extern "C" void fn_800FF090(void *arg0) {
     }
     Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(
         *(void **)((u8 *)arg0 + 0x18), &waveData[0]);
-    fn_800E519C(*(void **)((u8 *)arg0 + 0x18));
+    Start__Q46nw4hbm3snd6detail7AxVoiceFv(*(void **)((u8 *)arg0 + 0x18));
     Pause__Q46nw4hbm3snd6detail7AxVoiceFb(*(void **)((u8 *)arg0 + 0x18),
                                          *(u8 *)((u8 *)arg0 + 0x1F));
     *(u8 *)((u8 *)arg0 + 0x1D) = 1;

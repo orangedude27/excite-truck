@@ -65,7 +65,7 @@ extern "C" int SetPriority__Q46nw4hbm3snd6detail7AxVoiceFi(void *, int);
 extern "C" int fn_800EC8B4(void *);
 extern "C" int fn_800EB41C(void *);
 extern "C" int Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(void *, const void *);
-extern "C" int fn_800E519C(void *);
+extern "C" int Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern "C" void *fn_80128668(void *);
 

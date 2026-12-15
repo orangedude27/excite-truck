@@ -14,7 +14,7 @@ struct __StrmSoundArchiveRef;
 struct __StrmMutexRef;
 extern "C" void *__ct__Q46nw4hbm3snd18SoundArchivePlayer16StrmDataLoadTaskFPvUlliUllbRQ56nw4hbm3snd6detail10StrmPlayer11LoadCommandRCQ36nw4hbm3snd12SoundArchiveUlUlR7OSMutex(void *self, void *arg1, unsigned long arg2, long arg3, int arg4, unsigned long arg5, long arg6, bool arg7, __StrmLoadCommandRef &arg8, const __StrmSoundArchiveRef &arg9, unsigned long arg10, unsigned long arg11, __StrmMutexRef &arg12);
 extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, unsigned char);
-extern "C" void fn_800E519C(void *);
+extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" const char lbl_80326C28[];
 extern "C" const char lbl_803267AC[];
 extern "C" const char lbl_80326C4C[];
@@ -3240,7 +3240,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
         if (*(s32 *)(player + STRM_VOICE) == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(SND_STRM_CPP, 0x97, STRM_ASSERT_MSG);
         }
-        fn_800E519C(*(void **)(player + STRM_VOICE));
+        Start__Q46nw4hbm3snd6detail7AxVoiceFv(*(void **)(player + STRM_VOICE));
         u32 savedInnerIrq = OSDisableInterrupts();
         u8 shouldPause = 0;
         if (player[STRM_PAUSE_REQ] != 0) shouldPause = 1;

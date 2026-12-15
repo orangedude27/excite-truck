@@ -2310,7 +2310,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
  * takes while it walks the live voices, so the request is never seen half applied.
  * Callers reach it through the AxVoice they own: Channel::Start (channel+0xE0),
  * StrmPlayer::Start (self+0x438) and fn_800FF090 (self+0x18). */
-extern "C" void fn_800E519C(void *arg0) {
+extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *arg0) {
     unsigned int level = OSDisableInterrupts();
     AxVoice *voice = (AxVoice *)arg0;
     voice->started = 1;
