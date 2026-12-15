@@ -1879,10 +1879,6 @@ vel[5] = (c < d) ? c : d;
 // Default callback / stub: always reports failure (0).
 int fn_80188E24(void) { return 0; }
 
-#pragma push
-#pragma ppc_psq_save off
-#pragma paired off
-#pragma paired_single off
 void fn_80188E2C(void *arg0, void *arg1)
 {
   unsigned char *a0 = (unsigned char *) arg0;
