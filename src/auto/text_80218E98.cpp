@@ -5437,12 +5437,12 @@ extern "C" void fn_80220B3C(void *widget) {
 }
 #pragma pop
 
-extern "C" void fn_802C40B8(s32, s32, s32);
+extern "C" void gxCanvasBlitWhole(s32, s32, s32);
 /* Sets the active text/canvas style, then blits this widget's stored picture
  * rectangle (at +0x244) onto the canvas at the widget's (x,y) position. */
 extern "C" void drawWidgetPicture(void *widget, s32 canvasState) {
 #define SetTextStyle gxCanvasSwitch
-#define DrawPicture  fn_802C40B8
+#define DrawPicture  gxCanvasBlitWhole
     SetTextStyle(canvasState);
     DrawPicture(*(s32 *)((u8 *)widget + 0x244), *(s32 *)((u8 *)widget + 4), *(s32 *)((u8 *)widget + 8));
 #undef DrawPicture
