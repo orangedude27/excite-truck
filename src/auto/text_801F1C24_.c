@@ -1421,7 +1421,7 @@ void fogColorLoad(void *self, int source) {
     /* FogColorTMH's load method: take the colour word out of the source
      * parameter block's raw 16-byte value field (the one at +0x2C that
      * getTMHParamValueField points at), keep it as this parameter's colour and mark the
-     * value as loaded, so fn_801F3BE4 will hand it to the fog colour setter
+     * value as loaded, so applyFogColor will hand it to the fog colour setter
      * instead of the default. */
     struct FogColorTmh {
         void *vtable;         /* 0x00 */
@@ -1452,7 +1452,7 @@ void fogColorByteSwap(void *self, int source) {
 /* FogColorTmh's apply method: hand the stored colour word (+8) to the fog
  * colour setter when one was loaded (flag at +4), otherwise use the default
  * fog colour 0x00C9C9EB. */
-void fn_801F3BE4(void *fog) {
+void applyFogColor(void *fog) {
     extern void setModelColor(int);
     if (*(unsigned char *)((char *)fog + 4) != 0) {
         setModelColor(*(int *)((char *)fog + 8));
