@@ -26,7 +26,7 @@ extern float lbl_80562934, lbl_80562938, lbl_8056293C, lbl_80562940, lbl_8056294
 extern "C" void fn_801C1218(void *);
 extern "C" void fn_801C1364(int);
 extern "C" void fillParticleSimOutputs(void*);
-extern "C" void fn_801C1B60(int);
+extern "C" void stepParticleSim(int);
 extern "C" int operatorNew(int, int *);
 extern int initParticleSim(int, int, int, int);
 extern "C" int fn_80128668(int);
@@ -472,12 +472,12 @@ void fn_801C1364(int arg0)
 
 }
 #pragma pop
-extern void fn_801C1B60(int);
+extern void stepParticleSim(int);
 #pragma force_active on
 void fn_801C1218(void *);
 void fn_801C1364(int);
 void fillParticleSimOutputs(void*);
-void fn_801C1B60(int arg0);
+void stepParticleSim(int arg0);
 extern "C" void fn_801C1218(void *);
 extern "C" void fn_801C1364(int);
 extern "C" void fillParticleSimOutputs(void*);
@@ -486,7 +486,7 @@ extern "C" void fillParticleSimOutputs(void*);
 #define WriteOutputs       fillParticleSimOutputs  // fill the output vectors
 #pragma dont_inline on
 // Run one particle-simulation step: integrate positions, solve constraints, then write outputs.
-extern "C" void fn_801C1B60(int state) {
+extern "C" void stepParticleSim(int state) {
     IntegrateParticles((void *)state);
     SolveConstraints(state);
     WriteOutputs((void*)state);
@@ -869,7 +869,7 @@ extern "C" unsigned int fn_801C2694(const void *arg0, float *arg1, int *arg2, co
     goto loop1;
   }
 
-  fn_801C1B60(((int) arg0) & 0xFFFFu);
+  stepParticleSim(((int) arg0) & 0xFFFFu);
   int n = *((int *) (((char *) arg0) + 0x14));
   i2 = 0;
   off2 = 0;
@@ -927,7 +927,7 @@ loop:
 check:
     if (i < *(int *)((char *)arg0 + 0x14))
         goto loop;
-        fn_801C1B60((int)arg0);
+        stepParticleSim((int)arg0);
 }
 #pragma push
 #pragma processor 750
