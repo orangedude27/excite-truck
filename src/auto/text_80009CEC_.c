@@ -1,37 +1,46 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-struct Obj_80009CEC {
-    void *ptr;
-    int f4;
-    int f8;
-    unsigned char buf[28];
+/* Global object with a small inline buffer: data points at inlineBuffer while the
+ * object still uses its own storage; capacity is the size of that storage. */
+struct InlineBufferObject {
+    unsigned char *data;            /* 0x00: current storage */
+    int length;                     /* 0x04: bytes stored */
+    int capacity;                   /* 0x08: bytes available in the storage */
+    unsigned char inlineBuffer[28]; /* 0x0C: built-in storage used before growing */
 };
 
-static int sState_8034F3B0[5] = {0};
-static int sDtorLink_8034F3C4[3] = {0};
-static struct Obj_80009CEC sObj_8034F3D0 = {0};
+/* Per-module static state, in memory order: the shared 5-word state block, the
+ * C++ global-object link node, then the registered buffer object. */
+static int sStateWords[5] = {0};
+static int sGlobalObjectLink[3] = {0};
+static struct InlineBufferObject sGlobalBuffer = {0};
 
 extern void fn_8000D838(void *);
 extern void destroyRegisteredGlobalObject(void);
 extern void __register_global_object(void *, void *, void *);
-extern int lbl_8034F3B0[];
 extern int sBufferStaticDtorRecord;
 extern int sBufferListEnd;
 
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
+/* Static initializer (.ctors) for the module's global inline-buffer object: chain
+ * the module's static-destructor record, reset the shared 5-word state block (slot
+ * 1 holds the 0x7B "empty entry" type), point the buffer at its inline storage and
+ * register the object so its destructor runs at exit. */
 void initGlobalBufferStatic(void) {
-    fn_8000D838(&sBufferStaticDtorRecord);
-    sState_8034F3B0[0] = 0;
-    sState_8034F3B0[2] = 0;
-    sState_8034F3B0[1] = 0x7B;
-    sState_8034F3B0[3] = 0;
-    sState_8034F3B0[4] = 0;
+#define registerStaticDtor fn_8000D838
+    registerStaticDtor(&sBufferStaticDtorRecord);
+#undef registerStaticDtor
+    sStateWords[0] = 0;
+    sStateWords[2] = 0;
+    sStateWords[1] = 0x7B;
+    sStateWords[3] = 0;
+    sStateWords[4] = 0;
     sBufferListEnd = 0x7F000000;
-    sObj_8034F3D0.ptr = sObj_8034F3D0.buf;
-    sObj_8034F3D0.f8 = 28;
-    sObj_8034F3D0.f4 = 0;
-    __register_global_object(&sObj_8034F3D0, destroyRegisteredGlobalObject, sDtorLink_8034F3C4);
+    sGlobalBuffer.data = sGlobalBuffer.inlineBuffer;
+    sGlobalBuffer.capacity = 28;
+    sGlobalBuffer.length = 0;
+    __register_global_object(&sGlobalBuffer, destroyRegisteredGlobalObject, sGlobalObjectLink);
 }
 #pragma pop
