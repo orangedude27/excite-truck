@@ -25,7 +25,7 @@ extern u8 lbl_80412A6C[];
 /* Compiler-generated global constructor: initialise the static
  * nw4hbm::snd::MemorySoundArchive's LinkListImpl sentinel to point at itself,
  * then register the archive's destructor with the C++ runtime. */
-void fn_800F0754(void) {
+void __sinit_MemorySoundArchive(void) {
     void* selfNode = &gSoundArchive[ARCHIVE_NEXT];
     *(void**)&gSoundArchive[ARCHIVE_NEXT] = 0;
     *(void**)&gSoundArchive[ARCHIVE_PREV] = 0;
@@ -38,5 +38,5 @@ void fn_800F0754(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800F0754_0)(void) = fn_800F0754;
+__declspec(section ".ctors") void (* const _ctor_fn_800F0754_0)(void) = __sinit_MemorySoundArchive;
 #pragma force_active reset
