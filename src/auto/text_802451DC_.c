@@ -517,11 +517,11 @@ extern char lbl_8034308C[];
  * if the layout/subobject was not successfully loaded (0x1D == 0) invoke
  * virtual slot 1 on the embedded subobject at offset +4, then notify the
  * UI system (playUiSound) with reason 4. */
-extern "C" void closeDialogLayout(void *object) {
+/* Close the dialog: clear its active flag (0x1C), call the embedded subobject's slot 1 when the layout resource never loaded (0x1D == 0), then notify the UI system with sound reason 4. */ extern "C" void closeDialogLayout(void *dialogObj) {
     unsigned char layoutLoaded;
 
-    *(unsigned char *)((char *)object + 0x1C) = 0;
-    layoutLoaded = *(unsigned char *)((char *)object + 0x1D);
+    *(unsigned char *)((char *)dialogObj + 0x1C) = 0;
+    layoutLoaded = *(unsigned char *)((char *)dialogObj + 0x1D);
     if (layoutLoaded == 0) {
         struct VSubobject {
             virtual void f0();
@@ -529,7 +529,7 @@ extern "C" void closeDialogLayout(void *object) {
             virtual void f2();
             virtual void f3();
         };
-        ((VSubobject *)((char *)object + 4))->f1();
+        ((VSubobject *)((char *)dialogObj + 4))->f1();
     }
     playUiSound(4);
 }
