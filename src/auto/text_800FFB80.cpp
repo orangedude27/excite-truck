@@ -85,7 +85,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
     extern void Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(void*);
     extern int OSDisableInterrupts(void);
     extern void OSRestoreInterrupts(int);
-    extern void fn_800EC848(void*, void*);
+    extern void pushNodeOntoListAtomic(void*, void*);
     extern const char lbl_803276D8[];
     extern const char lbl_803276B0[];
     extern const char lbl_803257D4[];
@@ -119,7 +119,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803257D4, 0x233, lbl_803257B0);
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(&player->activeList, &sound->link);
     ((struct WaveSoundVTable *)self)->DetachFromPlayer(-1);
-    fn_800EC848(player, self);
+    pushNodeOntoListAtomic(player, self);
     OSRestoreInterrupts(interrupts);
 }
 #pragma pop

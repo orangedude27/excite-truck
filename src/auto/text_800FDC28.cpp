@@ -62,7 +62,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv(void *self) {
     extern void Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(void*);
     extern int OSDisableInterrupts(void);
     extern void OSRestoreInterrupts(int);
-    extern void fn_800EC848(void*, void*);
+    extern void pushNodeOntoListAtomic(void*, void*);
     extern char lbl_80326DF0[];
     extern char lbl_80326DC8[];
     extern char lbl_80325894[];
@@ -96,7 +96,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv(void *self) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80325894, 0x233, lbl_80325870);
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(&player->activeList, &sound->link);
     ((struct StrmSoundVTable *)self)->DetachFromPlayer(-1);
-    fn_800EC848(player, self);
+    pushNodeOntoListAtomic(player, self);
     OSRestoreInterrupts(interrupts);
 }
 
@@ -209,7 +209,7 @@ extern "C" u32* fn_800FDE14(void) {
 extern "C" void Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(void *);
 extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
-extern "C" void fn_800EC848(void *, void *);
+extern "C" void pushNodeOntoListAtomic(void *, void *);
 extern "C" char lbl_80326DF0[];
 extern "C" char lbl_80326DC8[];
 extern "C" char lbl_80325870[];

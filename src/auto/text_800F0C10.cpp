@@ -227,7 +227,7 @@ extern "C" s32 OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(s32);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void *, void *);
-extern "C" void fn_800EC848(void *, void *);
+extern "C" void pushNodeOntoListAtomic(void *, void *);
 extern "C" const char lbl_80324378[];
 extern "C" const char lbl_80324350[];
 extern "C" const char lbl_80324344[]; /* "LinkList.h" - panic file in list inserts */
@@ -259,7 +259,7 @@ void nw4hbm::snd::detail::SeqSound::Shutdown() {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324344, 0x233, lbl_80324320);
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(&manager->activeList, &link);
     ((struct SoundInterface *)this)->DetachFromPlayer(-1);
-    fn_800EC848(manager, this);
+    pushNodeOntoListAtomic(manager, this);
     OSRestoreInterrupts(interrupts);
 }
 
