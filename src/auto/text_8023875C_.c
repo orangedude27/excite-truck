@@ -79,7 +79,7 @@ void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
 }
 #pragma scheduling on
 /* Release the UI font loaded by loadUiFont: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */
-void fn_80238920(void) {
+void unloadUiFont(void) {
 #define uiFont uiFontHandle
 #define uiFontLoaded sUiFontLoaded
 #define releaseFontTexture releaseFontBlock
@@ -134,7 +134,7 @@ void endOverlayTextPass(void) {
  * line is that fraction of the UI font's height.  Callers add the result to a
  * y to draw the line under another (see the debug overlay's text blocks).
  * It comes out 0 while no UI font is loaded: loadUiFont picks the font at
- * start-up and fn_80238920 hands it back.
+ * start-up and unloadUiFont hands it back.
  */
 /* Return the overlay text line height (uiTextScale * UI font glyph height); 0 while no UI font is loaded. */ int getTextLineHeight(void) {
     #define uiFont      uiFontHandle /* the UI font handle, 0 until loaded */

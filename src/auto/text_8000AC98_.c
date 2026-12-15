@@ -312,7 +312,7 @@ extern void shutdownGameManagers(void);
 extern void releaseCarTextureCache(void);
 extern void teardownUiResources(void);
 extern void releaseStatsIfIdle(void);
-extern void fn_80238920(void);
+extern void unloadUiFont(void);
 extern void clearShutdownHook(void (*)(void));
 extern void endRaceEntry(int);
 extern char lbl_802FBEC8[];
@@ -340,7 +340,7 @@ extern char lbl_802FBEC8[];
     releaseCarTextureCache();
     teardownUiResources();
     releaseStatsIfIdle();
-    fn_80238920();
+    unloadUiFont();
     clearShutdownHook(fn_8000AEC4);
     endRaceEntry(sceneData);
 }
