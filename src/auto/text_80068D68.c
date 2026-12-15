@@ -14824,7 +14824,7 @@ extern "C" void btu_hcif_process_event(BT_HDR *p_msg) {
 }
 #pragma cplusplus reset
 /* duplicate of btu_hcif.c:btaPostTaskMsg owner btu_hcif_send_cmd - out of configured unit range */
-int btu_hcif_send_cmd(arg0)
+int btu_hcif_send_cmd_dup(arg0)
 void *arg0;
 {
     u8 *msg = (u8 *)arg0;
