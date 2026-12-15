@@ -21,7 +21,7 @@ extern float lbl_80562B24;
 extern float f32Zero;
 #pragma push
 #pragma scheduling 603
-void fn_801D8FF8(void)
+void initObjectListGlobals(void)
 {
     fn_8000D838(&lbl_8055E948);
     lbl_804422D8[0] = 0;
