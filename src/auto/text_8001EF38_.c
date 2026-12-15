@@ -488,16 +488,9 @@ void fn_8001F76C(void) {
 
 extern void activateSelectedIdentSlot(void);
 void fn_8001F780(void) {
-    typedef struct { char data[ACH_BLOCK_SIZE]; } AchBlk;
-    typedef struct {
-        AchBlk profiles[4];
-        AchBlk global;
-        AchBlk pending;
-    } AchStore;
-    AchStore *s = (AchStore *)gAchievementProfileCounters;
-    AchBlk *p = &s->profiles[getCurrentIdentSlot()];
-    ((void (*)())mergeAchievementStats)(p, &s->global);
-    ((void (*)())mergeAchievementStats)(p, &s->pending);
+    char *p = gAchievementProfileCounters + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
+    ((void (*)())mergeAchievementStats)(p, gAchievementGlobalCounters);
+    ((void (*)())mergeAchievementStats)(p, sPendingAchievementsBlock);
     clearAchievementsBlocks();
     activateSelectedIdentSlot();
 }
