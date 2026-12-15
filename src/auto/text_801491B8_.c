@@ -5320,7 +5320,7 @@ void fn_80154D30(char *p) {
 }
 #pragma pop
 
-s32 fn_80155288(s32 object, s32 deleteFlag) {
+s32 deleteTrivialObjectIfDeleting5(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
