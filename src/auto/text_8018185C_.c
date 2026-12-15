@@ -62,7 +62,7 @@ extern float lbl_80561D18, lbl_80561D1C, lbl_80561D20, lbl_80561D24, lbl_80561D2
 extern float lbl_80561D2C, lbl_80561D30;
 extern int *getWeatherState(void);
 extern int isBootOption400Set(void);
-extern void fn_802049DC(int, int, float, float, float);
+extern void addFloatSliderRow(int, int, float, float, float);
 extern int isDifficultySettingOn(void *);
 extern char lbl_80434990[];
 extern float lbl_80561CDC;
@@ -407,9 +407,9 @@ void fn_80181AFC(void)
     *((float *) (((char *) (&lbl_8055E4E8)) + 0)) = (float) lbl_80561CF4;
     *((float *) (((char *) (&lbl_8055E4E8)) + 4)) = (float) lbl_80561CD8;
   }
-  fn_802049DC((int) ((void *) names), (int) ((void *) (&lbl_8055E4F0)), lbl_80561CAC, lbl_80561CF8, lbl_80561CFC);
-  fn_802049DC((int) ((void *) (names + 0x18)), (int) ((void *) (&lbl_8055A3A4)), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
-  fn_802049DC((int) ((void *) (names + 0x30)), (int) ((void *) (&lbl_8055A3A8)), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
+  addFloatSliderRow((int) ((void *) names), (int) ((void *) (&lbl_8055E4F0)), lbl_80561CAC, lbl_80561CF8, lbl_80561CFC);
+  addFloatSliderRow((int) ((void *) (names + 0x18)), (int) ((void *) (&lbl_8055A3A4)), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
+  addFloatSliderRow((int) ((void *) (names + 0x30)), (int) ((void *) (&lbl_8055A3A8)), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
   temp_r3 = isBootOption400Set();
   if (temp_r3 != 0)
   {
@@ -460,28 +460,28 @@ void fn_80181AFC(void)
   if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x100000)
   {
     temp_r31 = ((char *) base) + 0x20;
-    fn_802049DC((int) ((void *) (names + 0x44)), (int) ((void *) (temp_r31 + 4)), lbl_80561CAC, lbl_80561CF0, lbl_80561D00);
-    fn_802049DC((int) ((void *) (names + 0x68)), (int) ((void *) (temp_r31 + 0x1C)), lbl_80561D24, lbl_80561D28, lbl_80561CF8);
-    fn_802049DC((int) ((void *) (names + 0x80)), (int) ((void *) (temp_r31 + 0x18)), lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
-    fn_802049DC((int) ((void *) (names + 0xA0)), (int) ((void *) (temp_r31 + 0xC)), lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
-    fn_802049DC((int) ((void *) (names + 0xB8)), (int) ((void *) (temp_r31 + 8)), lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
-    fn_802049DC((int) ((void *) (names + 0xE0)), (int) ((void *) temp_r31), lbl_80561CD0, lbl_80561D30, lbl_80561CD0);
+    addFloatSliderRow((int) ((void *) (names + 0x44)), (int) ((void *) (temp_r31 + 4)), lbl_80561CAC, lbl_80561CF0, lbl_80561D00);
+    addFloatSliderRow((int) ((void *) (names + 0x68)), (int) ((void *) (temp_r31 + 0x1C)), lbl_80561D24, lbl_80561D28, lbl_80561CF8);
+    addFloatSliderRow((int) ((void *) (names + 0x80)), (int) ((void *) (temp_r31 + 0x18)), lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
+    addFloatSliderRow((int) ((void *) (names + 0xA0)), (int) ((void *) (temp_r31 + 0xC)), lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
+    addFloatSliderRow((int) ((void *) (names + 0xB8)), (int) ((void *) (temp_r31 + 8)), lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
+    addFloatSliderRow((int) ((void *) (names + 0xE0)), (int) ((void *) temp_r31), lbl_80561CD0, lbl_80561D30, lbl_80561CD0);
   }
   if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x80000)
   {
-    fn_802049DC((int) ((void *) (names + 0x100)), (int) ((void *) (((char *) base) + 0x68)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
+    addFloatSliderRow((int) ((void *) (names + 0x100)), (int) ((void *) (((char *) base) + 0x68)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
     temp_r31_2 = ((char *) base) + 0x68;
     if (1)
     {
-      fn_802049DC((int) ((void *) (names + 0x118)), (int) ((void *) (temp_r31_2 + 4)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
-      fn_802049DC((int) ((void *) (names + 0x130)), (int) ((void *) (temp_r31_2 + 0xC)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
-      fn_802049DC((int) ((void *) (names + 0x140)), (int) ((void *) (temp_r31_2 + 0x14)), lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
-      fn_802049DC((int) ((void *) (names + 0x150)), (int) ((void *) (temp_r31_2 + 0x20)), lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
+      addFloatSliderRow((int) ((void *) (names + 0x118)), (int) ((void *) (temp_r31_2 + 4)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
+      addFloatSliderRow((int) ((void *) (names + 0x130)), (int) ((void *) (temp_r31_2 + 0xC)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
+      addFloatSliderRow((int) ((void *) (names + 0x140)), (int) ((void *) (temp_r31_2 + 0x14)), lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
+      addFloatSliderRow((int) ((void *) (names + 0x150)), (int) ((void *) (temp_r31_2 + 0x20)), lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
     }
-    fn_802049DC((int) ((void *) (names + 0x160)), (int) ((void *) (temp_r31_2 + 0x28)), lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
-    fn_802049DC((int) ((void *) (names + 0x174)), (int) ((void *) (temp_r31_2 + 0x24)), lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
-    fn_802049DC((int) ((void *) (names + 0x188)), (int) ((void *) (temp_r31_2 + 0x2C)), lbl_80561CAC, lbl_80561CE0, lbl_80561CF8);
-    fn_802049DC((int) ((void *) (names + 0x1A0)), (int) ((void *) (temp_r31_2 + 0x30)), lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
+    addFloatSliderRow((int) ((void *) (names + 0x160)), (int) ((void *) (temp_r31_2 + 0x28)), lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
+    addFloatSliderRow((int) ((void *) (names + 0x174)), (int) ((void *) (temp_r31_2 + 0x24)), lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
+    addFloatSliderRow((int) ((void *) (names + 0x188)), (int) ((void *) (temp_r31_2 + 0x2C)), lbl_80561CAC, lbl_80561CE0, lbl_80561CF8);
+    addFloatSliderRow((int) ((void *) (names + 0x1A0)), (int) ((void *) (temp_r31_2 + 0x30)), lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
   }
   if (isDifficultySettingOn(names + 0x1B8) != 0)
   {

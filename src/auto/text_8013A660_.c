@@ -419,7 +419,7 @@ void DBPrintf_8013B490(const char *format, ...) {
 }
 
 extern void fn_8013AC78(int, int *);
-extern void fn_802049DC(int, int, float, float, float);
+extern void addFloatSliderRow(int, int, float, float, float);
 extern char lbl_8032C358[];
 extern float lbl_80561450;
 extern float lbl_80561454;
@@ -441,7 +441,7 @@ extern float defaultSkillRange;
     }
     fn_8013AC78(0, entryValues);
     aiSpeedFactor = aiDefaultSpeedBase;
-    fn_802049DC((int)(void *)lbl_8032C358, (int)(void *)&aiSpeedFactor,
+    addFloatSliderRow((int)(void *)lbl_8032C358, (int)(void *)&aiSpeedFactor,
                 lbl_80561450, lbl_80561454, defaultSkillRange);
     lbl_8055E160 = 1;
     aiSpeedUseFallback = 0;

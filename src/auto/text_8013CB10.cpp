@@ -233,7 +233,7 @@ extern "C" s32 fn_80171698(void);
 extern "C" s32 __AXGetStudio_8000AC2C(void);
 extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
-extern "C" void fn_802049DC(const char *, void *, f32, f32, f32);
+extern "C" void addFloatSliderRow(const char *, void *, f32, f32, f32);
 extern "C" char lbl_80559D20;
 extern "C" void *initItemRecordDefaults(void *record);
 extern "C" void fn_8002F30C(void *, s32, s32, void (*)(), void (*)());
@@ -932,10 +932,10 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
         Abend_Panic(base + 0xCC, buf);
         *(s32 *)(self + 0x64) = 0;
     }
-    fn_802049DC(base + 0xE8, lbl_8042FB3C + 0x24, lbl_80561498, lbl_805614C8, lbl_805614CC);
-    fn_802049DC(base + 0xFC, lbl_8042FB3C + 0x20, lbl_805614CC, lbl_805614C4, lbl_805614CC);
-    fn_802049DC(base + 0x110, lbl_8042FB3C + 0x1C, lbl_805614CC, lbl_805614D0, lbl_805614CC);
-    fn_802049DC(base + 0x120, lbl_8042FB3C + 0x18, lbl_805614C4, lbl_805614D4, lbl_805614C4);
+    addFloatSliderRow(base + 0xE8, lbl_8042FB3C + 0x24, lbl_80561498, lbl_805614C8, lbl_805614CC);
+    addFloatSliderRow(base + 0xFC, lbl_8042FB3C + 0x20, lbl_805614CC, lbl_805614C4, lbl_805614CC);
+    addFloatSliderRow(base + 0x110, lbl_8042FB3C + 0x1C, lbl_805614CC, lbl_805614D0, lbl_805614CC);
+    addFloatSliderRow(base + 0x120, lbl_8042FB3C + 0x18, lbl_805614C4, lbl_805614D4, lbl_805614C4);
     *(f32 *)(self + 0x268) = lbl_805614AC;
     ((void (*)(s32, const char *, void *))LoadFloatOption)(4, base + 0x12C, self + 0x268);
     const char *s1 = base + 0x13C;

@@ -276,7 +276,7 @@ int handleTuneDashKey(int key) {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Appends a float slider row (label, value pointer, min, max, step) to the GUI settings menu table. */
-void fn_802049DC(int label, int valuePtr, float min, float max, float step) {
+void addFloatSliderRow(int label, int valuePtr, float min, float max, float step) {
 #define sGuiEntryCount lbl_8055ED3C
 #define sGuiEntries lbl_80488BD0
     int index;
