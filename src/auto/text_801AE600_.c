@@ -944,9 +944,9 @@ void fn_801AFA64(int *recordMgr) {
 
 /* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
    when deleteFlag > 0, then return object. */
-int deleteAndFreeObject(int object, int deleteFlag) {
-    if (object != 0 && deleteFlag > 0) fn_80128668();
-    return object;
+/* Free the object via the ring deallocator when deleteFlag > 0, then return it. */ int deleteAndFreeObject(int obj, int deleteFlag) {
+    if (obj != 0 && deleteFlag > 0) fn_80128668();
+    return obj;
 }
 
 /* No-op RecordMgr callback.  The end-of-race pass (fn_801AF6FC) fires it as
