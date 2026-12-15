@@ -2842,11 +2842,11 @@ extern "C" s32 fn_800B76E8(s8 drive) {
     }
 }
 
-extern "C" void finalizeVolumeLock(void *object) {
+/* Destroy a volume lock block: when it is initialized, delete the semaphore handle created at +8 by initVolumeLock and clear the block's flag word. */ extern "C" void finalizeVolumeLock(void *volumeLock) {
     /* If the low flag is set, release the semaphore handle at offset 8 and clear the flags. */
-    if ((*(u32 *)object & 1) != 0) {
-        pfkDeleteSemaphore(*(s32 *)((u8 *)object + 8));
-        *(u32 *)object = 0;
+    if ((*(u32 *)volumeLock & 1) != 0) {
+        pfkDeleteSemaphore(*(s32 *)((u8 *)volumeLock + 8));
+        *(u32 *)volumeLock = 0;
     }
 }
 
