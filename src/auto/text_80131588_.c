@@ -181,8 +181,8 @@ void* fn_8013184C(void) {
     return lbl_8042F53C;
 }
 #pragma scheduling on
-/* CodeWarrior deleting-destructor helper: free the object with MemFree when
- * deleting (flag > 0), then return the object pointer. */
+/* CodeWarrior deleting-destructor helper: free the object with operator delete (fn_80128668, MemFreeRing mode 3)
+ * when deleteFlag > 0, then return the object pointer. */
 s32 freeCppObjectIfDeleting(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
