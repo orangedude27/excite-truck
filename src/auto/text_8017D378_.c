@@ -712,11 +712,11 @@ float fn_8017E380(void) { extern float lbl_80561C2C; return lbl_80561C2C; }
 
 /* Initialize a 3x4 transform matrix (12 floats) to the identity: 1.0f on the
  * diagonal, 0.0f everywhere else (lbl_80561BE0=0.0f, floatOnePointZero=1.0f). */
-void setIdentityTransform(void *out) {
+/* Initialize a 3x4 transform (12 floats) to the identity: 1.0f on the diagonal, 0.0f everywhere else (lbl_80561BE0=0.0f, floatOnePointZero=1.0f). */ void setIdentityTransform(void *mtx) {
     extern float lbl_80561BE0;
     extern float floatOnePointZero;
     float zero = lbl_80561BE0, one = floatOnePointZero;
-    float *m = (float *)out;
+    float *m = (float *)mtx;
     m[1] = zero; m[0] = one; m[2] = zero; m[3] = zero;
     m[4] = one; m[5] = zero; m[6] = zero; m[7] = zero;
     m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
