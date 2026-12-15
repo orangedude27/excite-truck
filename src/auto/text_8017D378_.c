@@ -107,21 +107,15 @@ float fn_8017D378(void) {
 
 #pragma scheduling invalid_target
 void getTargetSpawnPosition(float *arg0, int arg1) {
-    extern void *getSessionOwner();
-    extern float lbl_80561BE0;
-    extern float lbl_80561BE4;
-    extern double lbl_80561BE8;
+    extern void *getSessionOwner(void);
     void *root = getSessionOwner();
     void *sub = *(void **)((char *)root + 0x2C);
-    int scaled = arg1 * 2;
-    volatile float *values = *(volatile float **)((char *)sub + 0x1C);
-    float temp;
+    float *values = *(float **)((char *)sub + 0x1C);
 
-    temp = (float)scaled + lbl_80561BE4;
     arg0[0] = values[0];
-    arg0[1] = lbl_80561BE0;
-    arg0[1] = temp;
+    arg0[1] = 0.0f;
     arg0[2] = values[1];
+    arg0[1] = -1000.0f + (float)(arg1 * 2);
 }
 
 extern void *getRegisteredObject(int);
