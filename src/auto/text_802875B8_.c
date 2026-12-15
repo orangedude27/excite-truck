@@ -140,7 +140,7 @@ s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
     return object;
 }
 
-void fn_802876A8(void *obj) {
+void resetTimedUiGroupCopy(void *obj) {
     /* Store the current timer/progress value at +0x18, clear the byte flag at +0x1C, and hide UI group 0x1D. */
     *(f32 *)((u8 *)obj + 0x18) = getActiveTimeSeconds();
     *((u8 *)obj + 0x1C) = 0;
