@@ -599,7 +599,7 @@ void samplePathAhead(PathSample *sample, void *follower, float distance) {
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
-extern void fn_80135EA8(void *, s32, s32);
+extern void initLineTimesBuffer(void *, s32, s32);
 extern void updatePathFollowerRange(void *);
 extern s32 sLineSamplerVTable[];
 #pragma cplusplus on
@@ -632,7 +632,7 @@ extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
     if (s->setRes(resource) != 0) {
         if (hasData != 0) {
             void *data = *(void **)((char *)s + 0x2C);
-            fn_80135EA8(&s->sampleBuf, *(s32 *)((char *)data + 0x18) >> 16, 2);
+            initLineTimesBuffer(&s->sampleBuf, *(s32 *)((char *)data + 0x18) >> 16, 2);
         } else {
             s->sampleState = 0;
             s->sampleCount = 0;
@@ -647,7 +647,7 @@ extern s32 operatorNewArray(s32, void *);
 extern s32 sDlatLongTimesTag[];
 /* Initialize an entry buffer: store base/count, compute total capacity, and
  * allocate a 4-byte-per-entry array tagged "dlatlong:times". */
-void fn_80135EA8(void *entry, s32 baseCount, s32 extraCount) {
+void initLineTimesBuffer(void *entry, s32 baseCount, s32 extraCount) {
     s32 totalCount = baseCount + extraCount;
     *(s32 *)((char *)entry + 4) = baseCount;
     *(s32 *)((char *)entry + 8) = totalCount;
