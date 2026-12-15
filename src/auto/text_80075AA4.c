@@ -4680,7 +4680,7 @@ extern void *iosAllocAligned(s32, u32, u32);
 extern s32 iosFree(s32, void *);
 extern s32 IOS_CloseAsync(s32, s32 (*)(s32, void *), void *);
 /* Asynchronously closes an IOS USB device, allocating a control block to carry the callback and freeing it on failure. */
-s32 IUSB_CloseDeviceAsync(s32 device, void (*callback)(void), void *callbackArg) {
+s32 IUSB_CloseDeviceAsync_dup(s32 device, void (*callback)(void), void *callbackArg) {
     char *logBase = lbl_8031A620;
     void *ctrlBlock;
     s32 result;
