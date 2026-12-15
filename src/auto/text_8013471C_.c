@@ -517,7 +517,7 @@ extern f64 lbl_80561310;
 }
 #pragma scheduling on
 #pragma pop
-void *allocAIDriver(void) {
+/* Allocates a 0x30C-byte AIDriver object, constructs it, and returns it (0 if allocation fails). */ void *allocAIDriver(void) {
     /* Allocates a 0x30C-byte "AIDriver" object, initializes it, and returns it (0 if allocation fails). */
     void *driver = operatorNew(0x30C, sAIDriverName);
     if (driver != 0) {
