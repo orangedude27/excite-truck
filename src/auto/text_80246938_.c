@@ -275,7 +275,7 @@ void fn_80246E00(void) {
 int freeObjectWhenDeleting3(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668((void *)object);
+        deleteRingObject((void *)object);
     }
     return object;
 }
