@@ -3169,14 +3169,14 @@ extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" const char lbl_8031B24C[];
 #pragma dont_inline
-extern "C" s32 pfkGetSemaphore(s32 arg0) {
+extern "C" s32 pfkGetSemaphore(s32 semaphore) {
 #define s_invalidGetSemaphoreMsg lbl_8031B24C /* "prfile2:ERR pfk_get_semaphore() Invalid Param\n" */
     /* Acquire a semaphore handle, reporting and failing if it is null. */
-    if (arg0 == 0) {
+    if (semaphore == 0) {
         OSReport(s_invalidGetSemaphoreMsg);
         return -2;
     }
-    OSWaitSemaphore((void *)arg0);
+    OSWaitSemaphore((void *)semaphore);
     return 0;
 #undef s_invalidGetSemaphoreMsg
 }
