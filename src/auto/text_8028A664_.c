@@ -318,7 +318,7 @@ extern "C" void shutdownEffectResources(void) {
     longSparkSystem = 0;
 }
 #pragma cplusplus off
-s32 fn_8028A85C(s32 object, s32 count) {
+s32 freeObjectWhenDeleting9(s32 object, s32 count) {
     /* If the object pointer is valid and count is positive, free it via fn_80128668 (heap free, mode 3); returns the pointer unchanged. */
     if (object != 0 && count > 0) {
         fn_80128668();
