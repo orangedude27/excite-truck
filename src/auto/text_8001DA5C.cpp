@@ -888,7 +888,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 deleteCppObjectIfFlagged(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object with MemFree when the delete flag is set, then return the object pointer. */ extern "C" s32 deleteCppObjectIfFlagged(s32 object, s32 deleteFlag) {
     /* Free the object through operator delete only when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         freeCppObject();
