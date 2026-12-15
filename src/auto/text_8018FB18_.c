@@ -2910,7 +2910,7 @@ void fn_80192F74(void *object) {
 }
 
 extern void *__AXGetStudio_80178C90(void);
-extern s32 fn_801B2F54(s32);
+extern s32 deitySlotGetResourceType(s32);
 extern f32 fn_8018AE3C(void *);
 #pragma push
 #pragma processor 750
@@ -2919,7 +2919,7 @@ extern f32 fn_8018AE3C(void *);
     s32 resourceType;
     f32 paramValue;
     *(s32 *)__AXGetStudio_80178C90() = 0;
-    resourceType = fn_801B2F54(*(s32 *)((u8 *)source + 0x3C));
+    resourceType = deitySlotGetResourceType(*(s32 *)((u8 *)source + 0x3C));
     *(s32 *)((u8 *)__AXGetStudio_80178C90() + 4) = resourceType;
     paramValue = *(f32 *)((u8 *)*(void **)((u8 *)source + 0x34) + 0x25CC);
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 8) = paramValue;

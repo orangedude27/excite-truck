@@ -159,7 +159,7 @@ void fn_80171930(void) {
 }
 
 extern s32 getDeitySlotCount(void);
-extern s32 fn_801B2F54(s32);
+extern s32 deitySlotGetResourceType(s32);
 extern void getRegisteredObject(s32);
 extern s32 fn_80139B5C(s32);
 extern void applyActionSequenceState(s32, s32, s32, f32 *, f32, f32, f32);
@@ -184,7 +184,7 @@ extern f32 lbl_80561A30;
         offset = 0;
         while (triggerIndex < *(s32 *)((u8 *)triggerMaster + 0xC)) {
             trigger = *(u8 **)((u8 *)triggerMaster + 8) + offset;
-            if (trigger[0x24] == 0 && fn_801B2F54(deity) >= *(s32 *)(trigger + 0x20)) {
+            if (trigger[0x24] == 0 && deitySlotGetResourceType(deity) >= *(s32 *)(trigger + 0x20)) {
                 s32 selected = ((s32 (*)(s32))getRegisteredObject)(deity);
                 if (((s32 (*)(s32, s32))fn_80139B5C)(selected, *(s32 *)(trigger + 0x18)) != 0) {
                     f32 pos[3];

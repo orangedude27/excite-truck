@@ -2059,7 +2059,7 @@ typedef void (*VFnPtr)(void *);
 
 #pragma cplusplus on
 /* RealName: DeitySlot_GetResourceType. Return the magic/tag at +0x10 of the resource held by a deity (AI truck) slot (0x50434152 = "PCAR"). */
-extern "C" s32 fn_801B2F54(s32 slotIndex) {
+extern "C" s32 deitySlotGetResourceType(s32 slotIndex) {
     struct Dummy {
         virtual void *d0(void *);
         virtual void *d1(void *);
