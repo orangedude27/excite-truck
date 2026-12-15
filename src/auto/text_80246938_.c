@@ -272,7 +272,7 @@ void fn_80246E00(void) {
     showLogoLayout(lbl_8034330C);
 }
 
-int fn_80246E0C(int object, int deleteFlag) {
+int freeObjectWhenDeleting3(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
