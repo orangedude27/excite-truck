@@ -17,14 +17,6 @@ static inline void CornerV3Copy(CornerV3* d, const CornerV3* s) {
     ((u32*)d)[1] = ((const u32*)s)[1];
     ((u32*)d)[2] = ((const u32*)s)[2];
 }
-#pragma push
-#pragma cplusplus off
-#pragma always_inline on
-static inline void copyVec12(void* d, const void* s) {
-    struct V12 { s32 a, b, c; };
-    *(struct V12*)d = *(const struct V12*)s;
-}
-#pragma pop
 
 static inline void fn801A1F98Transform(volatile f32 *dst, volatile f32 *src, f32 *matrix) {
     f32 x = src[0];
