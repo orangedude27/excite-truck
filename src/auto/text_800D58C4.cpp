@@ -348,13 +348,13 @@ extern "C" void fn_800D5978(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
     texCoords->mpTexCoord = 0;
 }
 
-/* Frees the owned buffer through the global allocator and clears the buffer pointer and status bytes. */
-extern "C" void freeTexCoordAry(void *self) {
-    if (*(s32 *)((u8 *)self + 4)) {
-        MEMFreeToAllocator(lbl_8055DDF0, *(void **)((u8 *)self + 4));
-        *(u32 *)((u8 *)self + 4) = 0;
-        *(u8 *)((u8 *)self) = 0;
-        *((u8 *)self + 1) = 0;
+/* Releases the TexCoordAry's owned buffer through the layout allocator and resets its counters. */
+extern "C" void freeTexCoordAry(nw4hbm::lyt::detail::TexCoordAry *texCoords) {
+    if (texCoords->mpTexCoord != 0) {
+        MEMFreeToAllocator(lbl_8055DDF0, texCoords->mpTexCoord);
+        texCoords->mpTexCoord = 0;
+        texCoords->mSize = 0;
+        texCoords->mTop = 0;
     }
 }
 
