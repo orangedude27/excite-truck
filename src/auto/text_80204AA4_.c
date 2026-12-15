@@ -46,7 +46,7 @@ void *getSceneTypeEntry(int typeIndex) {
 #pragma dont_inline on
 /* Look up a type/difficulty name in the 3-entry type table lbl_802F9D68
  * (0xC-byte descriptors); return the matching index, or 0 after reporting. */
-int findSceneTypeIndex(const char *name) {
+/* Return the index of the scene type entry whose name matches, panicking if none does. */ int findSceneTypeIndex(const char *name) {
     typedef struct TypeDesc {
         const char *name;
         const char *displayName;
