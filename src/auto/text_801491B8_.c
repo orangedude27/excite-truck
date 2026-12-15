@@ -274,7 +274,7 @@ extern void applyEffectTimeline(void *);
 extern void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_80561648, lbl_80561688, lbl_805616C0, lbl_805616C4;
 extern u8 lbl_8032E190[];
-extern s32 fn_8014EFC0(s32, s32);
+extern s32 freeObjectIfRequested(s32, s32);
 extern void fn_80128668(void *);
 /* Clearing/deleting destructor-style helper: zeros the first three 32-bit fields of the object, frees it via fn_80128668 when deletingFlag > 0, and returns the object. (renames unavailable: destroyStringObject) */
 /* Global-object destructor for the inline-buffer string: zeroes its buf/len/cap header, then operator-deletes it when shouldDelete > 0. */ void *destroyStringObject(void *str, s32 shouldDelete) {
@@ -2889,7 +2889,7 @@ extern "C" void *destroyNodePoolOwner(void *self, s32 deleteFlag) {
         if (ownedSound1 != 0) {
             if (ownedSound1 != 0) ownedSound1->release(1);
         }
-        __array_delete((char *)self + 4, (void *)fn_8014EFC0, 0x124, 0x10);
+        __array_delete((char *)self + 4, (void *)freeObjectIfRequested, 0x124, 0x10);
         if (deleteFlag > 0) {
             fn_80128668(self);
         }
@@ -2898,7 +2898,7 @@ extern "C" void *destroyNodePoolOwner(void *self, s32 deleteFlag) {
 }
 #pragma cplusplus reset
 
-s32 fn_8014EFC0(s32 object, s32 deleteFlag) {
+s32 freeObjectIfRequested(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
@@ -5245,7 +5245,7 @@ void fn_80154D30(char *p) {
         obj=(char *)operatorNew(0x126c, strings+0xd24);
         if(obj) {
             *(void **)obj=lbl_8032E190;
-            ((void (*)(void *,void *,void *,s32,s32))fn_8002F53C)(obj+4,(void *)initTextEntryNode,(void *)fn_8014EFC0,0x124,16);
+            ((void (*)(void *,void *,void *,s32,s32))fn_8002F53C)(obj+4,(void *)initTextEntryNode,(void *)freeObjectIfRequested,0x124,16);
             *(void **)(obj+0x1248)=0; *(void **)(obj+0x1244)=0;
             *(s32 *)(obj+0x1250)=0; *(s32 *)(obj+0x124c)=0;
             node=obj+4;
