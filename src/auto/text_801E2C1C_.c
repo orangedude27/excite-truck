@@ -368,13 +368,13 @@ void computeNodeWorldTransform(void *outTransform, void *node) {
     identity[11] = 0.0f;
     computeWorldTransform(outTransform, node, (s32)identity);
 }
-void computeNodeWorldTranslation(void *outTranslation) {
-    /* Get the world translation from computeWorldTransform and copy its XYZ components. */
-    f32 sp[12];
-    ((void (*)(void *))computeWorldTransform)(sp);
-    *(f32 *)((u8 *)outTranslation + 0) = sp[9];
-    *(f32 *)((u8 *)outTranslation + 4) = sp[10];
-    *(f32 *)((u8 *)outTranslation + 8) = sp[11];
+/* Copy the XYZ world translation that computeWorldTransform produces into outTranslation. */
+void computeNodeWorldTranslation(void *outTranslation, void *node, void *parentTransform) {
+    f32 world[12];
+    computeWorldTransform(world, node, (s32)parentTransform);
+    *(f32 *)((u8 *)outTranslation + 0) = world[9];
+    *(f32 *)((u8 *)outTranslation + 4) = world[10];
+    *(f32 *)((u8 *)outTranslation + 8) = world[11];
 }
 
 #pragma push
