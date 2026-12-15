@@ -7520,7 +7520,7 @@ void BTA_HhEnable(u8 sec_mask, void *p_cback) {
     }
 }
 
-void fn_80076228(void) {
+void postBtaHhDisableEvent(void) {
     /* BTA_HhDisable: allocate a BT_HDR request, stamp it with the HID-host
        disable event (0x170D = BTA_HH_API_DISABLE_EVT) and post it to the BTA
        task via btaPostTaskMsg (bta_sys_sendmsg). */
