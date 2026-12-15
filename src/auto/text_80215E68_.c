@@ -47,7 +47,7 @@ extern void updateUiGroupWidgets(void *);
 extern s32 fn_802E97B4(void);
 extern void renderUiFrame(void);
 /* Vtable for the 0x18-byte objects in the 16-element pool at base+0x200:
- * fn_80215EC4 (delete) and the fn_80215Cxx methods. */
+ * deletePooledUiObjectWhenDeleting (delete) and the fn_80215Cxx methods. */
 extern char lbl_8033D690[];
 
 /* One such 0x18-byte pooled object: +0x00 is the vtable pointer, +0x14 a cleared state word. */
@@ -57,7 +57,7 @@ typedef struct {
     /* 0x14 */ s32 state;
 } VtblObject;
 
-extern s32 fn_80215EC4(s32, s32);
+extern s32 deletePooledUiObjectWhenDeleting(s32, s32);
 extern char lbl_80490710[];
 extern void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_8055EF94;
@@ -86,12 +86,12 @@ extern s32 fn_80128668(void);
 }
 
 #pragma scheduling invalid_target
-/* Delete the array at lbl_80490710: 16 elements of 24 bytes each, using the deleting destructor fn_80215EC4. */
+/* Delete the array at lbl_80490710: 16 elements of 24 bytes each, using the deleting destructor deletePooledUiObjectWhenDeleting. */
 void fn_80215EA8(void) {
-    __array_delete(lbl_80490710, fn_80215EC4, 0x18, 0x10);
+    __array_delete(lbl_80490710, deletePooledUiObjectWhenDeleting, 0x18, 0x10);
 }
 #pragma scheduling on
-s32 fn_80215EC4(s32 value, s32 count) {
+s32 deletePooledUiObjectWhenDeleting(s32 value, s32 count) {
     /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
     if (value != 0 && count > 0) {
         fn_80128668();
