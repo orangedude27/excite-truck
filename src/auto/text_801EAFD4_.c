@@ -157,7 +157,7 @@ void fn_801EB13C(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void applyWordRelocation(void *, s32);
-extern "C" void fn_801EB66C(void *, s32);
+extern "C" void applyFieldRelocation(void *, s32);
 extern "C" void fn_801EB13C(void *, s32);
 extern "C" s32 isKnownModelType(s32);
 extern "C" s32 getCachedModelSystem(void *);
@@ -308,7 +308,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             }
             break;
         case 4:
-            fn_801EB66C(node + 8, (s32)resourceBase);
+            applyFieldRelocation(node + 8, (s32)resourceBase);
             modelData = (u8 *)*(u32 *)NODE->data;
             byteA = modelData[0];
             byteB = modelData[3];
@@ -362,10 +362,10 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
 }
 #pragma dont_inline off
 
-extern void fn_801EB66C(void *, s32);
+extern void applyFieldRelocation(void *, s32);
 /* Byte-swaps the 32-bit field at *field (on-disk big-endian to native) and,
  * when the result is nonzero, adds base to turn the stored offset into a pointer. */
-void fn_801EB66C(void *field, s32 base) {
+void applyFieldRelocation(void *field, s32 base) {
     u8 byte0, byte1, byte2, byte3;
     byte0 = ((u8 *)field)[0];
     byte3 = ((u8 *)field)[3];
