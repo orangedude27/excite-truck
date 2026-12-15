@@ -266,12 +266,13 @@ void startMemoryUiFlow(int mode) {
     if (mode == 3 && hdr[0] == 0) runDescriptorUiFlow(&hdr[3], -999, -999, 1);
 }
 
+#pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void refreshMemoryUiWindowGroups(void) {
     /* Show or hide each of the three UI groups based on its visibility flag. */
     u8 *flags;
     s32 i;
-    flags = &gMemoryUiGroupFlags;
+    flags = (u8 *)&gMemoryUiGroupFlags;
     i = 0;
     do {
         if (*flags != 0) {
