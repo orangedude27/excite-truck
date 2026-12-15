@@ -2631,7 +2631,7 @@ void fn_8007AD38(void) {
     /* No-op callback for BTU timer event type 8 in btu_task: nothing to do when it fires. */
 }
 
-extern void fn_800853F8(u8 *, u16, u16);
+extern void btsndHcicWriteInquiryScanActivity(u8 *, u16, u16);
 extern void *fn_8007A394(void);
 extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 
@@ -3357,7 +3357,7 @@ extern void fn_80085384(u8 *pCmdBuf, u8 scanEnable);
 extern void btsndHcicWritePageScanActivity(u8 *cmdBuf, u16 interval, u16 window);
 
 
-extern void fn_800853F8(u8 *buffer, u16 param1, u16 param2);
+extern void btsndHcicWriteInquiryScanActivity(u8 *buffer, u16 param1, u16 param2);
 
 
 extern BOOL btsnd_hcic_write_pin_type_8008543C(u32 pinType);

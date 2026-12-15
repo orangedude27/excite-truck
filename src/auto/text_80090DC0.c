@@ -9961,7 +9961,7 @@ void fn_8007AD38(void) {
     /* No-op callback for BTU timer event type 8 in btu_task: nothing to do when it fires. */
 }
 
-extern void fn_800853F8(u8 *, u16, u16);
+extern void btsndHcicWriteInquiryScanActivity(u8 *, u16, u16);
 extern void *fn_8007A394(void);
 extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 tBTM_STATUS BTM_SetDiscoverability(UINT16 inq_mode, UINT16 window, UINT16 interval) {
@@ -10018,7 +10018,7 @@ after_iac:
         if (cmdBuf == 0) goto no_buf_win;
         *(u16 *)(lbl_803C0F78 + 0x16A0) = (u16)inqWindow;
         *(u16 *)(lbl_803C0F78 + 0x16A2) = (u16)inqInterval;
-        fn_800853F8(cmdBuf, (u16)inqInterval, (u16)inqWindow);
+        btsndHcicWriteInquiryScanActivity(cmdBuf, (u16)inqInterval, (u16)inqWindow);
         goto after_win;
 no_buf_win:
         return 3;
@@ -16644,7 +16644,7 @@ void btsndHcicWritePageScanActivity(u8 *cmdBuf, u16 interval, u16 window) {
 }
 
 /* Builds and sends an HCI command (opcode 0x0C1E) with two 16-bit parameters from the provided buffer. */
-void fn_800853F8(u8 *buffer, u16 param1, u16 param2) {
+void btsndHcicWriteInquiryScanActivity(u8 *buffer, u16 param1, u16 param2) {
     ((u16 *)(buffer + 2))[0] = 7;
     ((u16 *)(buffer + 4))[0] = 0;
     buffer[8] = 0x1E;

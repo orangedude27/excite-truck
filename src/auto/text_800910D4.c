@@ -2156,7 +2156,7 @@ extern char lbl_803162BC[];
 #define BTM_DISC_DB_SIZE   0xFA0                   /* its size */
 #define btm_cb_p_disc_db   (*(tSDP_DISCOVERY_DB **)(lbl_803C0F78 + 0x1678))
 
-extern void fn_800853F8(u8 *, u16, u16);
+extern void btsndHcicWriteInquiryScanActivity(u8 *, u16, u16);
 extern void *fn_8007A394(void);
 extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 
