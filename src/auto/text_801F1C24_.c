@@ -302,7 +302,7 @@ void *createFlareSource(void) {
     }
     return flareSource;
 }
-void fn_801F2190(void) {
+void createWater(void) {
 #define RegisterClassSlot operatorNew
 #define WaterTag waterAllocTag
 #define WaterVtable waterVtable
