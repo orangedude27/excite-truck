@@ -2245,7 +2245,7 @@ tBTM_STATUS fn_8007A240(void (*cb)(void *, void *)) {
 
 /* HCI Read BD_ADDR command-complete event: on success, store the 6-byte
  * local device address in the BTM control block. */
-void fn_8007A280(u8 *event) {
+void storeLocalBdAddr(u8 *event) {
     u8 *base;
     if (event[0] != 0) return;
     base = lbl_803C0F78;

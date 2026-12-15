@@ -9575,7 +9575,7 @@ tBTM_STATUS fn_8007A240(void (*cb)(void *, void *)) {
 
 /* HCI Read BD_ADDR command-complete event: on success, store the 6-byte
  * local device address in the BTM control block. */
-void fn_8007A280(u8 *event) {
+void storeLocalBdAddr(u8 *event) {
     u8 *base;
     if (event[0] != 0) return;
     base = lbl_803C0F78;
@@ -14962,7 +14962,7 @@ void btu_hcif_hdl_command_complete(s32 opcode, UINT8 *param2, UINT16 param3) {
         btm_read_local_name_complete(param2, param3);
         return;
     case 0x1009:
-        ((void (*)(UINT8 *, UINT16))fn_8007A280)(param2, param3);
+        ((void (*)(UINT8 *, UINT16))storeLocalBdAddr)(param2, param3);
         return;
     case 0x1403:
         btm_read_link_quality_complete(param2);
