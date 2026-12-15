@@ -2204,7 +2204,7 @@ extern "C" const char lbl_80326C58[];
 extern "C" void SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadCommandFiPUs(void* self, int count, u16* values);
 
 
-extern "C" int getStrmBlockAddress(void* player, int channel) {
+/* Return the destination address for a stream channel's current data block, or 0 if the channel index is out of range. */ extern "C" int getStrmBlockAddress(void* player, int channel) {
     /* Return the destination address for a channel's current stream block, or 0 if the channel index is out of range. */
     void* stream = *(void**)((char*)player + 4);
     if (channel >= *(int*)((char*)stream + 0x4A0)) {
