@@ -24,7 +24,7 @@ extern void *constructEffectGroupList(void*);
 extern void *destroyEffectGroupList(void*, int);
 extern void *destroyEffectGroupEntry(void *, int);
 extern void resetEffectEntry(void*);
-extern void fn_8001D868(int*);
+extern void initEffectDataBlock(int*);
 extern char sEffectGroupListVtable[];
 extern char effectGroupEntryVtable[];
 extern char effectSlotVtable[];
@@ -239,7 +239,7 @@ void *constructEffectSlot(void *effect)
     char *bytes = (char *)effect;
     *(void **)bytes = effectSlotVtable;
     bytes[4] = 0;
-    fn_8001D868((int *)(bytes + 0x14));
+    initEffectDataBlock((int *)(bytes + 0x14));
     return effect;
 }
 
