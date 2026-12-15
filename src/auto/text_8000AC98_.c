@@ -904,7 +904,7 @@ check:
     }
 }
 
-void resetGameLoopVectors(void) {
+/* Game-loop startup: reset the two module-level 3-float vectors to (1000.0, 0.0, 0.0). */ void resetGameLoopVectors(void) {
     /* Game-loop startup: reset the two module-level 3-float vectors to (1000.0, 0.0, 0.0). */
     float zeroValue = lbl_80560204;
     float highValue = lbl_805601FC;
