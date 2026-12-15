@@ -134,7 +134,7 @@ extern "C" __declspec(section ".sdata") const char lbl_8055B738[], lbl_8055B73C[
 #pragma small_data off
 extern "C" s32 stampGetFrameCount(s32);
 extern "C" s32 gxCanvasDrawStamp(s32, s32, s32, s32, s32);
-extern "C" s32 fn_8021481C(void *);
+extern "C" s32 loadTransitionFile(void *);
 extern "C" char sNoActiveWindowMessage[];
 extern "C" char lbl_8033D268[];
 extern "C" char lbl_8055B810;
@@ -1900,7 +1900,7 @@ extern "C" s32 lbl_802F9EA4[];
 extern "C" u8 lbl_8055B860;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" s32 fn_8021481C(void *arg0) {
+extern "C" s32 loadTransitionFile(void *arg0) {
     struct MapS { s32 a; s32 pad; s32 b; s32 c; s32 d; };
     struct MapS *map;
     s32 *values;
@@ -1963,13 +1963,13 @@ extern "C" void fn_802149C4(s32 name) {
     char pathBuf[0x64];
     /* Build "transin\\<name>" (extension stripped) and hand it to the transition handler. */
     buildPathInDir(&TRANSITION_DIR_IN, name, pathBuf, 0x64);
-    fn_8021481C(pathBuf);
+    loadTransitionFile(pathBuf);
 }
 #pragma dont_inline reset
 #pragma pop
 extern "C" s32 uiWindowSetNodeContext(s32, s32);
 extern "C" s32 buildPathInDir(const void*, s32, void*, s32);
-extern "C" s32 fn_8021481C(void*);
+extern "C" s32 loadTransitionFile(void*);
 extern "C" char sNoActiveWindowMessage[];
 extern "C" char lbl_8033D268[];
 #pragma push
@@ -1980,7 +1980,7 @@ extern "C" void loadTransitionOut(s32 fileName) {
     /* RealName: LoadTransitionOut - build "transout\<name>" from fileName
      * (dropping its extension) into path and hand it to the transition loader. */
     buildPathInDir(TRANSIT_DIR_OUT, fileName, path, 0x64);
-    fn_8021481C(path);
+    loadTransitionFile(path);
 #undef TRANSIT_DIR_OUT
 }
 #pragma dont_inline reset
