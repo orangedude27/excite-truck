@@ -712,14 +712,16 @@ extern f64 mslSqrt(f32, f32, f32);
 f32 PSVECDotProduct(void *, void *);
 #pragma scheduling 603
 #pragma processor 750
-s32 dotProductToSignedIndex(s32 arg0, void * __restrict arg1, void * __restrict arg2)
+/* Map the dot product of vecA and vecB through a ramp centered at -40/3 (width 80/3),
+   clamp it to [0,1] and scale it to a signed index in [-range/4, +range/4]. */
+s32 dotProductToSignedIndex(s32 range, void * __restrict vecA, void * __restrict vecB)
 {
-  f32 scale = ((f32) arg0) * lbl_805617E4;
-  f32 t = (PSVECDotProduct(arg1, arg2) - (-40.0f / 3.0f)) / (80.0f / 3.0f);
-  f32 clamp = 1.0f;
-  clamp = (clamp < t) ? (clamp) : (t);
-  clamp = (clamp > 0.0f) ? (clamp) : (0.0f);
-  return (s32) ((-scale) + (clamp * (scale - (-scale))));
+  f32 scale = ((f32) range) * lbl_805617E4;
+  f32 t = (PSVECDotProduct(vecA, vecB) - (-40.0f / 3.0f)) / (80.0f / 3.0f);
+  f32 blend = 1.0f;
+  blend = (blend < t) ? (blend) : (t);
+  blend = (blend > 0.0f) ? (blend) : (0.0f);
+  return (s32) ((-scale) + (blend * (scale - (-scale))));
 }
 extern f32 sSpectrumBinScale;
 extern f32 lbl_805617DC;
