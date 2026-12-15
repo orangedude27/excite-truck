@@ -2,7 +2,7 @@
 // Symbol guide: null-manager installer (initStrmBank), shutdownStrmBank (destroyStrmBankManager),
 // stream-bank loader (strmLoadBank), bank-unload helpers (unloadStrmBank, unloadStrmBankEx),
 // setStrmBankLevel (StrmBank_SetLevel), null-manager creation (createNullStrmBank) and the
-// null manager's vtable methods (fn_802E76F0..fn_802E7764).
+// null manager's vtable methods (deleteNullStrmBank..fn_802E7764).
 // Recovered TU window 0x802E7578..0x802E7768 (see docs/attribution_analysis.md).
 // Static-init thunk fn_802E7768 (+ .ctors slot 0x802ED610) remains in
 // auto/text_802E7768_.c pending a promotion pass.
@@ -96,7 +96,7 @@ s32 createNullStrmBank(void) {
     }
 }
 #pragma scheduling on
-/* Null stream-bank manager's CodeWarrior deleting destructor: when deleting (deleteFlag > 0), free the non-null object with operator delete (fn_80128668) and return the original pointer. */ s32 fn_802E76F0(s32 object, s32 deleteFlag) {
+/* Null stream-bank manager's CodeWarrior deleting destructor: when deleting (deleteFlag > 0), free the non-null object with operator delete (fn_80128668) and return the original pointer. */ s32 deleteNullStrmBank(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
