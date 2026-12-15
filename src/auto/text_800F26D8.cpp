@@ -1525,7 +1525,7 @@ extern "C" s32 detail_GetFileWaveDataAddress__Q36nw4hbm3snd18SoundArchivePlayerC
 
 extern "C" void DetachSound__Q34nw4hbm3snd11SoundHandleFv(void **);
 extern "C" void detail_AttachSound__Q36nw4hbm3snd11SoundHandleFPQ46nw4hbm3snd6detail10BasicSound(void **, void *);
-extern "C" void fn_800E9BA4(void *, s32);
+extern "C" void setSoundId(void *, s32);
 extern "C" void *allocSeqSound(s32, s32, s32, s32, s32, s32, void *);
 #define allocStreamSound allocStrmSoundInstance
 extern "C" void *allocStreamSound(s32, s32, s32, s32, s32, s32, void *);
@@ -1653,7 +1653,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
         if (sound == 0) {
             return 1;
         }
-        fn_800E9BA4(sound, arg2);
+        setSoundId(sound, arg2);
         result = PrepareSeqImpl__Q36nw4hbm3snd18SoundArchivePlayerFPQ46nw4hbm3snd6detail8SeqSoundPCQ46nw4hbm3snd12SoundArchive9SoundInfoPCQ46nw4hbm3snd12SoundArchive12SeqSoundInfoi(arg0, sound, stack.local.soundInfo, stack.local.seqInfo, startOffset);
         if (result != 0) {
             ((DummyStrmLoadStream *)sound)->f10();
@@ -1674,7 +1674,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
         if (sound == 0) {
             return 1;
         }
-        fn_800E9BA4(sound, arg2);
+        setSoundId(sound, arg2);
         s32 startFlag = 0;
         if (startPosition == 1) {
             startFlag = 1;
@@ -1698,7 +1698,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
         if (!sound) {
             return 1;
         }
-        fn_800E9BA4(sound, arg2);
+        setSoundId(sound, arg2);
         if ((void *)stack.local.waveInfo == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(fileName, 0x4ED, fileName + 0x4AC);
         }
