@@ -2517,7 +2517,7 @@ extern "C" void setVoicePan(void *arg0, float arg1) {
     #undef updateFlags
 }
 
-extern "C" void fn_800E54A8(void *obj, float value) {
+extern "C" void setVoicePanY(void *obj, float value) {
     /* Clamp value to [0.0, 2.0], store at +0x12C if changed, and set the 0x20 flag. */
     float clamped;
     if (value > lbl_80560F54) {
