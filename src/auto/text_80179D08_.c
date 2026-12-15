@@ -291,114 +291,128 @@ extern void fn_8017AE94(void *, f32 *, f32 *, f32);
 #pragma dont_inline on
 void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
 {
-  f32 va[3];
-  f32 vb[3];
-  f32 a[3];
-  f32 b[3];
-  f32 m[9];
-  f32 n[9];
-  f32 t;
-  f32 si;
-  f32 c;
-  f32 k;
-  f32 mag;
-  f32 z;
-  f32 y;
-  f32 x;
-  fn_8017A008((u8 *) va, ((u8 *) p) + 8, 12);
-  fn_8017A008((u8 *) vb, ((u8 *) q) + 8, 12);
-  x = (((f32) p[2]) - lbl_80561B7C) / lbl_80561B80;
-  x = (lbl_80561B78 < x) ? x : (((f32) p[2]) - lbl_80561B7C) / lbl_80561B80;
-  x = (x > lbl_80561B7C) ? x : lbl_80561B7C;
-  y = (((f32) p[1]) - lbl_80561B7C) / lbl_80561B80;
-  y = (lbl_80561B78 < y) ? y : (((f32) p[1]) - lbl_80561B7C) / lbl_80561B80;
-  y = (y > lbl_80561B7C) ? y : lbl_80561B7C;
-  z = (((f32) p[0]) - lbl_80561B7C) / lbl_80561B80;
-  z = (lbl_80561B78 < z) ? z : (((f32) p[0]) - lbl_80561B7C) / lbl_80561B80;
-  z = (z > lbl_80561B7C) ? z : lbl_80561B7C;
-  a[0] = lbl_80561B84 + (z * lbl_80561B88);
-  a[1] = lbl_80561B84 + (y * lbl_80561B88);
-  a[2] = lbl_80561B84 + (x * lbl_80561B88);
-  x = (((f32) q[2]) - lbl_80561B7C) / lbl_80561B80;
-  x = (lbl_80561B78 < x) ? x : (((f32) q[2]) - lbl_80561B7C) / lbl_80561B80;
-  x = (x > lbl_80561B7C) ? x : lbl_80561B7C;
-  y = (((f32) q[1]) - lbl_80561B7C) / lbl_80561B80;
-  y = (lbl_80561B78 < y) ? y : (((f32) q[1]) - lbl_80561B7C) / lbl_80561B80;
-  y = (y > lbl_80561B7C) ? y : lbl_80561B7C;
-  z = (((f32) q[0]) - lbl_80561B7C) / lbl_80561B80;
-  z = (lbl_80561B78 < z) ? z : (((f32) q[0]) - lbl_80561B7C) / lbl_80561B80;
-  z = (z > lbl_80561B7C) ? z : lbl_80561B7C;
-  b[0] = lbl_80561B84 + (z * lbl_80561B88);
-  b[1] = lbl_80561B84 + (y * lbl_80561B88);
-  b[2] = lbl_80561B84 + (x * lbl_80561B88);
-  mag = PSVECMag(a);
-  if (mag > lbl_80561B8C)
-  {
-    k = lbl_80561B78 / mag;
-    x = k * a[0];
-    y = k * a[1];
-    z = k * a[2];
-    si = (f32) sin(mag);
-    c = (f32) cos(mag);
-    t = lbl_80561B78 - c;
-    m[0] = c + (t * (x * x));
-    m[1] = ((t * x) * y) + (si * z);
-    m[2] = ((t * x) * z) - (si * y);
-    m[3] = ((t * x) * y) - (si * z);
-    m[4] = c + (t * (y * y));
-    m[5] = ((t * y) * z) + (si * x);
-    m[6] = ((t * x) * z) + (si * y);
-    m[7] = ((t * y) * z) - (si * x);
-    m[8] = c + (t * (z * z));
-  }
-  else
-  {
-    m[0] = lbl_80561B78;
-    m[1] = lbl_80561B7C;
-    m[2] = lbl_80561B7C;
-    m[3] = lbl_80561B7C;
-    m[4] = lbl_80561B78;
-    m[5] = lbl_80561B7C;
-    m[6] = lbl_80561B7C;
-    m[7] = lbl_80561B7C;
-    m[8] = lbl_80561B78;
-  }
-  mag = PSVECMag(b);
-  if (mag > lbl_80561B8C)
-  {
-    k = lbl_80561B78 / mag;
-    x = k * b[0];
-    y = k * b[1];
-    z = k * b[2];
-    si = (f32) sin(mag);
-    c = (f32) cos(mag);
-    t = lbl_80561B78 - c;
-    n[0] = c + (t * (x * x));
-    n[1] = ((t * x) * y) + (si * z);
-    n[2] = ((t * x) * z) - (si * y);
-    n[3] = ((t * x) * y) - (si * z);
-    n[4] = c + (t * (y * y));
-    n[5] = ((t * y) * z) + (si * x);
-    n[6] = ((t * x) * z) + (si * y);
-    n[7] = ((t * y) * z) - (si * x);
-    n[8] = c + (t * (z * z));
-  }
-  else
-  {
-    n[0] = lbl_80561B78;
-    n[1] = lbl_80561B7C;
-    n[2] = lbl_80561B7C;
-    n[3] = lbl_80561B7C;
-    n[4] = lbl_80561B78;
-    n[5] = lbl_80561B7C;
-    n[6] = lbl_80561B7C;
-    n[7] = lbl_80561B7C;
-    n[8] = lbl_80561B78;
-  }
-  fn_8017AE94(((u8 *) o) + 0x3c, m, n, angle);
-  updateNodeTransform(o);
-  *r = 20;
-  *s = 20;
+    struct Transform {
+        f32 rot[9];
+        f32 pos[3];
+    };
+    struct Transform mtxA;
+    struct Transform mtxB;
+    f32 a[3];
+    f32 b[3];
+    f32 x;
+    f32 sn;
+
+    fn_8017A008((u8 *)mtxA.pos, (u8 *)p + 8, 12);
+    fn_8017A008((u8 *)mtxB.pos, (u8 *)q + 8, 12);
+
+    {
+        f32 vz, vy, vx, t;
+        t = (1.0f < (((f32)p[2] - lbl_80561B7C) / 65535.0f)) ? 1.0f : (((f32)p[2] - lbl_80561B7C) / 65535.0f);
+        t = (t > 0.0f) ? t : 0.0f;
+        vz = -6.2831855f + t * lbl_80561B88;
+
+        t = (1.0f < (((f32)p[1] - lbl_80561B7C) / 65535.0f)) ? 1.0f : (((f32)p[1] - lbl_80561B7C) / 65535.0f);
+        t = (t > 0.0f) ? t : 0.0f;
+        vy = -6.2831855f + t * lbl_80561B88;
+
+        t = (1.0f < (((f32)p[0] - lbl_80561B7C) / 65535.0f)) ? 1.0f : (((f32)p[0] - lbl_80561B7C) / 65535.0f);
+        t = (t > 0.0f) ? t : 0.0f;
+        vx = -6.2831855f + t * lbl_80561B88;
+
+        a[0] = vx;
+        a[1] = vy;
+        a[2] = vz;
+    }
+
+    {
+        f32 vz, vy, vx, t;
+        t = (1.0f < (((f32)q[2] - lbl_80561B7C) / 65535.0f)) ? 1.0f : (((f32)q[2] - lbl_80561B7C) / 65535.0f);
+        t = (t > 0.0f) ? t : 0.0f;
+        vz = -6.2831855f + t * lbl_80561B88;
+
+        t = (1.0f < (((f32)q[1] - lbl_80561B7C) / 65535.0f)) ? 1.0f : (((f32)q[1] - lbl_80561B7C) / 65535.0f);
+        t = (t > 0.0f) ? t : 0.0f;
+        vy = -6.2831855f + t * lbl_80561B88;
+
+        t = (1.0f < (((f32)q[0] - lbl_80561B7C) / 65535.0f)) ? 1.0f : (((f32)q[0] - lbl_80561B7C) / 65535.0f);
+        t = (t > 0.0f) ? t : 0.0f;
+        vx = -6.2831855f + t * lbl_80561B88;
+
+        b[0] = vx;
+        b[1] = vy;
+        b[2] = vz;
+    }
+
+    {
+        f32 mag = PSVECMag(a);
+        if (mag > 0.0001f) {
+            f32 k = 1.0f / mag;
+            f32 y, z, c, t;
+            x = k * a[0];
+            y = k * a[1];
+            z = k * a[2];
+            sn = (f32)sin(mag);
+            c = (f32)cos(mag);
+            t = 1.0f - c;
+            mtxA.rot[0] = c + t * (x * x);
+            mtxA.rot[4] = c + t * (y * y);
+            mtxA.rot[8] = c + t * (z * z);
+            mtxA.rot[1] = (t * x) * y + sn * z;
+            mtxA.rot[3] = (t * x) * y - sn * z;
+            mtxA.rot[2] = (t * x) * z - sn * y;
+            mtxA.rot[6] = (t * x) * z + sn * y;
+            mtxA.rot[5] = (t * y) * z + sn * x;
+            mtxA.rot[7] = (t * y) * z - sn * x;
+        } else {
+            mtxA.rot[0] = 1.0f;
+            mtxA.rot[1] = 0.0f;
+            mtxA.rot[2] = 0.0f;
+            mtxA.rot[3] = 0.0f;
+            mtxA.rot[4] = 1.0f;
+            mtxA.rot[5] = 0.0f;
+            mtxA.rot[6] = 0.0f;
+            mtxA.rot[7] = 0.0f;
+            mtxA.rot[8] = 1.0f;
+        }
+    }
+
+    {
+        f32 mag = PSVECMag(b);
+        if (mag > 0.0001f) {
+            f32 k = 1.0f / mag;
+            f32 y, z, c, t;
+            x = k * b[0];
+            y = k * b[1];
+            z = k * b[2];
+            sn = (f32)sin(mag);
+            c = (f32)cos(mag);
+            t = 1.0f - c;
+            mtxB.rot[0] = c + t * (x * x);
+            mtxB.rot[1] = (t * x) * y + sn * z;
+            mtxB.rot[3] = (t * x) * y - sn * z;
+            mtxB.rot[2] = (t * x) * z - sn * y;
+            mtxB.rot[4] = c + t * (y * y);
+            mtxB.rot[5] = (t * y) * z + sn * x;
+            mtxB.rot[6] = (t * x) * z + sn * y;
+            mtxB.rot[7] = (t * y) * z - sn * x;
+            mtxB.rot[8] = c + t * (z * z);
+        } else {
+            mtxB.rot[0] = 1.0f;
+            mtxB.rot[1] = 0.0f;
+            mtxB.rot[2] = 0.0f;
+            mtxB.rot[3] = 0.0f;
+            mtxB.rot[4] = 1.0f;
+            mtxB.rot[5] = 0.0f;
+            mtxB.rot[6] = 0.0f;
+            mtxB.rot[7] = 0.0f;
+            mtxB.rot[8] = 1.0f;
+        }
+    }
+
+    fn_8017AE94((u8 *)o + 0x3c, mtxA.rot, mtxB.rot, angle);
+    updateNodeTransform(o);
+    *s = 20;
+    *r = 20;
 }
 #pragma pop
 /* Tail-calls updateNodeTransform with the same object. */
@@ -615,7 +629,7 @@ extern int lbl_80331C28[64];
 #define MemorySoundArchiveVtable lbl_80331C28
 #pragma scheduling off
 /* Construct a MemorySoundArchive: run the base initializer, then install this class's vtable. */
-void** fn_8017ACCC(void** self) {
+void** MemorySoundArchiveCtor(void** self) {
     SoundArchiveBaseCtor(self);
     *self = &MemorySoundArchiveVtable;
     return self;
