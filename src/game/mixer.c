@@ -84,18 +84,15 @@ float scaleByVolumeHandles(float baseVolume) {
     return baseVolume;
 }
 
-#define baseEffectsVolume lbl_8055B4D0
-#define effectiveMasterVolume lbl_8055B4D4
-#define applyVolumeHandles scaleByVolumeHandles
-/* Recompute the effective master volume: start from the configured effects volume,
-   scale it by every active mixer volume handle, and store the result. The pointer
-   argument is vestigial — callers pass a handle's volume but the body ignores it. */
+#define gBaseEffectsVolume lbl_8055B4D0
+#define gEffectiveMasterVolume lbl_8055B4D4
+#define gApplyVolumeHandles scaleByVolumeHandles
 /* Recompute the effective master volume from the base effects volume and all active mixer volume handles; the pointer argument is unused. */ void UpdateMasterVolume(float *unusedVolume) {
-    effectiveMasterVolume = applyVolumeHandles(baseEffectsVolume);
+    gEffectiveMasterVolume = gApplyVolumeHandles(gBaseEffectsVolume);
 }
-#undef baseEffectsVolume
-#undef effectiveMasterVolume
-#undef applyVolumeHandles
+#undef gBaseEffectsVolume
+#undef gEffectiveMasterVolume
+#undef gApplyVolumeHandles
 
 void ReloadMixerSettings(void) {
     /* Reload the saved [SOUND] "effects_volume" and "quality" options and apply them. */
