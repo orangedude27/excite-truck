@@ -2068,7 +2068,7 @@ void fn_801C77AC(void) {
 #pragma scheduling on
 /* Confirm the sample-number text field: parse the typed number into sSampleNumber,
  * switch back to numbered mode and close the text input. */
-void fn_801C77C0(void) {
+void confirmSampleNumberEntry(void) {
     sSampleNumber = atoi(sInputLine);
     sSampleRandom = 0;
     setDebugTextEntryActive(0);
@@ -2843,7 +2843,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x1f0)) = items;
   items[0].name = (void *) (base + 0x7bc);
-  items[0].callback = (void *) fn_801C77C0;
+  items[0].callback = (void *) confirmSampleNumberEntry;
   items[0].id = 0x4;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1f0)));
