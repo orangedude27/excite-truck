@@ -45,7 +45,7 @@ s32 saveInterfaceAcceptsObject(s32 objectIndex) {
 }
 #pragma scheduling off
 /* Refresh the save interface, then return 1 if its slot count is past 7 (full); otherwise increment the count and return 0. */
-s32 fn_802450D4(s32 status) {
+s32 allocateSaveSlot(s32 status) {
     s32 slotCount;
     s32 iface;
 #pragma unused(status)
