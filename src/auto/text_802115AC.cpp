@@ -2780,7 +2780,7 @@ extern "C" void fn_802158F0(void *wrapper) {
     widget->vf3();
 }
 
-extern "C" void updateBindingsAndNotifyWidget(void *wrapper) {
+/* Refresh the wrapper's tracked widget slots, then call vf5 on its widget at +0x244. */ extern "C" void updateBindingsAndNotifyWidget(void *wrapper) {
     /* Refresh the wrapper's tracked widget slots, then call vf5 on its widget at +0x244. */
     updateWidgetBindings();
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf5();
