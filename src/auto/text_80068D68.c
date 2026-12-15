@@ -11446,12 +11446,12 @@ void btm_sco_init_defaults(void) {
     struct S16 {
         u32 w[4];
     };
-    extern const struct S16 lbl_802EEBF8;
+    extern const struct S16 lbl_btm_esco_defaults;
     extern u8 lbl_803C0F78[];
 
     /* Initialize fields in the global state block with a default template. */
     *(u16 *)(lbl_803C0F78 + 0x18F6) = 0xFFFF;
-    *(struct S16 *)(lbl_803C0F78 + 0x18F8) = lbl_802EEBF8;
+    *(struct S16 *)(lbl_803C0F78 + 0x18F8) = lbl_btm_esco_defaults;
     lbl_803C0F78[0x1909] = 2;
 }
 
