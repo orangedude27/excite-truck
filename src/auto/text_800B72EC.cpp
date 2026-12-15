@@ -3151,10 +3151,10 @@ extern "C" void dispatchSecondStatusCallback(u32 status) {
 
 #pragma dont_inline reset
 extern "C" const char sInvalidDeleteSemaphoreMsg[];
-extern "C" s32 pfkDeleteSemaphore(s32 semaphore) {
+/* Validates and "deletes" a semaphore handle: a null handle is reported as an invalid parameter (returns -2), otherwise nothing needs releasing and it returns 0. */ extern "C" s32 pfkDeleteSemaphore(s32 semaphoreHandle) {
 #define s_invalidDeleteSemaphoreMsg sInvalidDeleteSemaphoreMsg /* "prfile2:ERR pfk_delete_semaphore() Invalid Param\n" */
     /* Validate a semaphore handle before deleting it: report and fail with -2 when null. */
-    if (semaphore == 0) {
+    if (semaphoreHandle == 0) {
         OSReport(s_invalidDeleteSemaphoreMsg);
         return -2;
     }
