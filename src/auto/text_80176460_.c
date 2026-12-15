@@ -23,7 +23,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 extern u8 lbl_8055E3E4;
 extern char lbl_803316B4[];
 extern char msgUnregisterNotRegistered[];
-int fn_80176F9C(void);
+int isPhysicsFadeActive(void);
 void fn_80176F24(void);
 void startPhysicsFadeOut(void);
 void fn_801775EC(void);
@@ -296,7 +296,7 @@ check_state:
 void restartPhysicsFade(void) {
     /* If the physics fader is active, log the restart message, then clear the
      * pending physics command to PHYS_MODE_NONE and reinitialize the fade state. */
-    if (fn_80176F9C() != 0) {
+    if (isPhysicsFadeActive() != 0) {
         Abend_Log(sPhysFaderRestartMsg);
     }
     lbl_804303D4[0] = 4;
@@ -323,7 +323,7 @@ void fn_8017677C(void) {
     mode = (u8)mode;
     flags = masked & ~(((s32)(-(s32)lbl_8055E3E4 | (s32)lbl_8055E3E4) >> 31) & PHYS_FLAG_100);
     ((void (*)(int, int, int, int))fn_8017677C)(mode, flags, lbl_8055E3E4, masked);
-    if (fn_80176F9C()) Abend_Log(STR_PHYS_FADER_ACTIVE);
+    if (isPhysicsFadeActive()) Abend_Log(STR_PHYS_FADER_ACTIVE);
     ((PhysicsCommand *)sPendingCommand)->mode = mode;
     ((PhysicsCommand *)sPendingCommand)->flags = flags;
     if (extraByte) ((PhysicsCommand *)sPendingCommand)->extra = *extraByte;
@@ -385,12 +385,12 @@ second_test:
 }
 #pragma scheduling on
 #pragma pop
-int fn_80176F9C(void);
+int isPhysicsFadeActive(void);
 void startSceneChangeFadeOut(void);
 void armPhysicsFadeOut(void);
 void startDspIfIdle(void) {
     // Start the DSP physics fader (startSceneChangeFadeOut) only when no fader is active.
-    if (fn_80176F9C() == 0) {
+    if (isPhysicsFadeActive() == 0) {
         startSceneChangeFadeOut();
     }
 }
@@ -445,7 +445,7 @@ extern void Sound_start(void);
 
 #pragma scheduling invalid_target
 /* Return true while a physics fade is in progress (fading in or out). */
-int fn_80176F9C(void) {
+int isPhysicsFadeActive(void) {
     s32 mode = ((FadeState *)sFadeState)->mode;
     return mode != FADE_MODE_IDLE && mode != FADE_MODE_DONE;
 }
