@@ -2149,10 +2149,10 @@ s32 fn_80007CE4(void) {
     return queuePlayerGameOverride(0xb, -1);
 }
 
-void setOverlayFlag4IfArenaQueryZero(void *obj) {
+/* Raise the arena overlay's flag byte at +4 when the arena master's query (fn_801B880C) reports zero. */ void setOverlayFlag4IfArenaQueryZero(void *overlay) {
     // Raise the flag at byte 4 of the object when the mode query reports zero.
     if (fn_801B880C() == 0) {
-        ((u8 *)obj)[4] = 1;
+        ((u8 *)overlay)[4] = 1;
     }
 }
 
