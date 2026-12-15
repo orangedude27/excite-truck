@@ -290,23 +290,22 @@ extern "C" void getTrackDisplayName(void *__restrict selection) {
 
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" void getContestDisplayName(void *__restrict arg0) {
-    struct InArgs { unsigned char pad[0xC]; int id; };
-    class Obj {
+extern "C" void getContestDisplayName(void *__restrict selection) {
+    struct SelectArgs { unsigned char pad[0xC]; int id; };
+    class PropertyBag {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3(int);
+        virtual void unused0();
+        virtual void unused1();
+        virtual void unused2();
+        virtual int getNamedKey(int key);
     };
-    /* Look up the 0x28-byte state-table entry for the id carried in arg0, then
-     * call the virtual handler stored at entry+0x20 with the "name" key. */
-    int id = ((struct InArgs *)arg0)->id;
+    /* Look up the contest slot entry for selection+0xC's id and call its property
+     * object's "name" getter (virtual slot 3, entry+0x20). */
+    int id = ((struct SelectArgs *)selection)->id;
     void *entry = getContestSlotEntry(id);
-    void *handler = *(void **)((char *)entry + 0x20);
-    ((Obj *)handler)->v3((int)&kNameKey);
+    void *props = *(void **)((char *)entry + 0x20);
+    ((PropertyBag *)props)->getNamedKey((int)&kNameKey);
 }
-#pragma scheduling invalid_target
 extern "C" void fn_8027D7B8(const void *selection) {
     /* UI callback: read the contest id from selection+0xC, look up its 0x28-byte
      * contest entry, and pass the entry's event id (entry+8) to the event-name lookup. */
