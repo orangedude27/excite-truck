@@ -941,10 +941,10 @@ s32 getCountdownWholeUnits(s32 *entry) {
     return (s32)__div2i(ticksRemaining, 0x412b);
 }
 
-s32 handleReplayTextCommand(void *entry) {
+/* Replay command handler for opcode 9: log the command's embedded text (debug builds), then report the 4-byte header plus the u16 length at +0 as the bytes consumed. */ s32 handleReplayTextCommand(void *command) {
     /* Debug callback: print the entry's label string (+4) and return its u16 id (+0) plus four. */
-    DBPrintf_80179758((char *)entry + 4);
-    return *(u16 *)entry + 4;
+    DBPrintf_80179758((char *)command + 4);
+    return *(u16 *)command + 4;
 }
 
 #pragma dont_inline off
