@@ -270,7 +270,7 @@ void createFogColor(void) {
 extern const char lbl_8033A66C[];
 extern const char lbl_8033A7D0[];
 #pragma scheduling invalid_target
-void *fn_801F20C8(void) {
+void *createOptTerrain(void) {
     void **object = (void **)operatorNew(4, (void *)lbl_8033A66C);
     /* Allocate an "OptTerrain" object and point it at its vtable. */
     if (object != 0) {
