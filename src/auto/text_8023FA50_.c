@@ -48,7 +48,7 @@ extern int gNameListMenu;
 #pragma scheduling on
 /* Menu callback: hide the main menu, raise the wireless-controller warning,
  * then hide the warning group and restore the main menu. */
-void refreshWirelessWarningCallback(void) {
+/* Menu callback: hide the main menu, raise the wireless-controller warning, then hide the warning group and restore the main menu. */ void refreshWirelessWarningCallback(void) {
     UIWindow_HideGroup(UI_GROUP_MAIN_MENU);
     checkAndShowWirelessWarning();
     UIWindow_HideGroup(UI_GROUP_WARNING);
