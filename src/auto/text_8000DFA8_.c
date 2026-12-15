@@ -294,7 +294,7 @@ void loadHudIconArtSet(const char *resourceName) {
 }
 
 /* Releases the globally cached ArtSet (gHudIconArtSet) on teardown, if one is loaded. */
-void releaseHudIconArtSet(void) {
+/* Releases the HUD icon art set opened at startup by loadHudIconArtSet and clears the handle. */ void releaseHudIconArtSet(void) {
     if (gHudIconArtSet != 0) {
         releaseArtSet(gHudIconArtSet);
         gHudIconArtSet = 0;
