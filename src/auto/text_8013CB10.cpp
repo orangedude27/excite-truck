@@ -752,18 +752,19 @@ extern "C" s32 fn_8013CFF0(const f32 *arg0, const f32 *arg1, f32 *arg2) {
     return ret;
 }
 
-extern "C" u32 findLastPathNodeAtOrBefore(u8 *arg0, f32 arg1) {
-    /* Return the last item whose key (+0x18) is <= arg1 in a 0x24-stride array. */
-    #define itemCount (*(s32 *)arg0)
-    #define itemBase  (*(u8 **)(arg0 + 4))
+/* Find the last PathNode of this PathGroup (0x24-byte nodes) whose +0x18 key is <= key;
+   if every key is greater, the last node is returned. */
+extern "C" u32 findLastPathNodeAtOrBefore(u8 *group, f32 key) {
+    #define itemCount (*(s32 *)group)
+    #define nodeBase  (*(u8 **)(group + 4))
 
     s32 i = 0;
     s32 count = itemCount;
-    u8 *items = itemBase;
+    u8 *items = nodeBase;
     u8 *result = items + count * 0x24 - 0x24;
     while (count > 0) {
         u8 *item = items + i;
-        if (*(f32 *)(item + 0x18) > arg1) return (u32)result;
+        if (*(f32 *)(item + 0x18) > key) return (u32)result;
         result = item;
         i += 0x24;
         count--;
@@ -771,7 +772,7 @@ extern "C" u32 findLastPathNodeAtOrBefore(u8 *arg0, f32 arg1) {
     return (u32)result;
 
     #undef itemCount
-    #undef itemBase
+    #undef nodeBase
 }
 
 /* Return the effect color for a zone index: gZoneEffectColors[zoneIndex % 6]. */ extern "C" u32 getZoneEffectColor(u32 zoneIndex) {
@@ -1930,8 +1931,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
             scale = 1.0f;
         }
         delta = getCurrentGameTime() - *(f32 *)(dataObj + 0x84);
-        delta = delta - *(f32 *)(lbl_8042FB3C + 0x24);
-        delta = (delta - kZeroScalar) / (*(f32 *)(lbl_8042FB3C + 0x20) - kZeroScalar);
+        delta = (delta - *(f32 *)(lbl_8042FB3C + 0x24) - kZeroScalar) / (*(f32 *)(lbl_8042FB3C + 0x20) - kZeroScalar);
         normalized = (1.0f < delta) ? 1.0f : delta;
         normalized = (normalized > 0.0f) ? normalized : 0.0f;
         factor = normalized * lbl_805614BC;
