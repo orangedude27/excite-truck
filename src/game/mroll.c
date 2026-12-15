@@ -436,7 +436,7 @@ extern char sMRollRecordOptionVtable[];
 
 /* CodeWarrior deleting-destructor (D0) thunk: free a non-null object through
  * operator delete when the delete flag is positive, then return the object. */
-s32 MRollMenuItem_deletingDestructor(s32 object, s32 deleteFlag) {
+/* Scalar deleting destructor for MRollMenuItem: free the non-null object through the pool allocator when deleteFlag is positive, then return it. */ s32 MRollMenuItem_deletingDestructor(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;
 }
