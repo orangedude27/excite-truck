@@ -120,10 +120,6 @@ void endOverlayTextPass(void) {
     gTextPassActive = 0;
     setTextQueueEnabled(0);
 }
-#undef text_queue_has_lines
-#undef text_queue_flush
-#undef text_pass_active
-#undef text_queue_enable
 #pragma scheduling on
 /* TextLineHeight - how far down one line of overlay text steps.
  *
