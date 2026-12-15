@@ -48,7 +48,7 @@ extern void rmemcardDeleteFile(const char *);
 extern int dispatchNandRequest(int);
 extern char nandRequestTable[];
 extern void fn_802E86D4(void);
-extern void fn_802E870C(void);
+extern void nandSaveDeinit(void);
 extern int processNandRequestEntry(void *);
 extern void PumpSystemTasks(void);
 extern int NANDDelete(const char *);
@@ -61,7 +61,7 @@ extern "C" void fn_802E86D4(void) {
 #define gNandSaveInterface lbl_80560024
 #define gNandSaveActive lbl_80560028
     /* Start the NAND-save manager (virtual slot 0x8) and mark it initialized;
-     * fn_802E870C is the matching shutdown that clears the flag. */
+     * nandSaveDeinit is the matching shutdown that clears the flag. */
     struct NandSaveManager { virtual void start(); };
     ((NandSaveManager *)gNandSaveInterface)->start();
     gNandSaveActive = 1;
@@ -69,7 +69,7 @@ extern "C" void fn_802E86D4(void) {
 #undef gNandSaveInterface
 }
 #pragma cplusplus on
-/* NandSave_Deinit: leave the NAND-save subsystem by calling the interface's shutdown virtual (slot 0xC) and clearing the active flag; paired with fn_802E86D4's startup. */ extern "C" void fn_802E870C(void) {
+/* NandSave_Deinit: leave the NAND-save subsystem by calling the interface's shutdown virtual (slot 0xC) and clearing the active flag; paired with fn_802E86D4's startup. */ extern "C" void nandSaveDeinit(void) {
 #define gNandSaveInterface lbl_80560024
 #define gNandSaveActive lbl_80560028
     /* Leave the NAND-save subsystem: call the interface's shutdown callback and clear its active flag. */
@@ -144,7 +144,7 @@ void nandSaveEnter(void) {
 #undef nandSaveRefCount
 
 #define nandSaveRefCount lbl_8056002C
-#define nandSaveShutdown fn_802E870C
+#define nandSaveShutdown nandSaveDeinit
 /* Leave the NAND-save subsystem: decrement the user count (count reaches 0 on the last user's exit) and shut it down then. */
 void nandSaveLeave(void) {
     nandSaveRefCount -= 1;
