@@ -1368,7 +1368,7 @@ extern u8 lbl_8032318C[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char* file, int line, const char* fmt, ...);
 /* Report the nw4hbm warning that MemorySoundArchive could not open an external
  * stream (snd_MemorySoundArchive.cpp line 189), then return failure (null). */
-extern "C" s32 fn_800ECE24(void) {
+extern "C" s32 memorySoundArchiveOpenExtStream(void) {
 #define kSourceFile lbl_803230E8
 #define kCannotOpenMsg lbl_8032318C
     Warning__Q26nw4hbm2dbFPCciPCce((const char*)kSourceFile, 0xBD, (const char*)kCannotOpenMsg);
