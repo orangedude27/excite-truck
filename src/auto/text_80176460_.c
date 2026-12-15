@@ -812,9 +812,8 @@ void updatePhysDriver(void) {
     sPrevPhysFrameTime = now;
 }
 #pragma pop
+/* Copy a length-prefixed byte vector (src[0] = payload byte count, payload follows) to dst and return dst. */
 s32 *copyLengthPrefixedVector(register s32 *dst, const s32 *src) {
-    /* Copy a length-prefixed byte vector: src[0] holds the payload's byte count and
-       the bytes follow it; write the same header and payload to dst and return it. */
     s32 byteCount = src[0];
     dst[0] = byteCount;
     memcpy(dst + 1, src + 1, byteCount);
