@@ -38,7 +38,7 @@ struct Dir_8001880C {
 };
 #pragma cplusplus reset
 int stricmp(const char *, const char *);
-extern u8 lbl_8055D570;
+extern u8 sCarStatsInUse;
 extern s32 lbl_8055D574;
 extern s32 sCarStatsRecords;
 extern s32 sCarStatsCount;
@@ -61,7 +61,7 @@ extern "C" void fn_8001880C(void)
   int *rec;
   u32 n;
   const int zero = 0;
-  lbl_8055D570 = 1;
+  sCarStatsInUse = 1;
   lbl_8055D574 = (s32) getValueFile(base + zero);
   sCarStatsCount = 0;
   idx = 0;
@@ -148,7 +148,7 @@ void carStatsShutdown(void) {
         } stat[5];         /* 0x04..0x2C: five stats per chassis */
     };                     /* sizeof == 0x2C, the table's record size */
 
-#define carStatsInUse lbl_8055D570 /* cleared once the table is released */
+#define carStatsInUse sCarStatsInUse /* cleared once the table is released */
 #define carStatDir    lbl_8055D574 /* directory of "car_stats.val" */
 #define carStatTable  sCarStatsRecords /* CarStat records, carStatCount of them */
 #define carStatCount  sCarStatsCount /* records in carStatTable */
