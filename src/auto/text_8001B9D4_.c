@@ -38,7 +38,7 @@ extern s32 *gStatArchiveDesc;
 extern u8 *gStatBuffer;
 extern char lbl_803583C8[];
 extern void __array_delete(void *, void *, s32, s32);
-extern s32 fn_8001BA10(s32, s32);
+extern s32 freeMapMarkerRecordIfAllocated(s32, s32);
 extern s32 compareStats(s32, s32, s32, s32);
 extern void *gStatSlots[];
 extern s32 gStatTypeTable[];
@@ -164,11 +164,11 @@ void fn_8001B9D4(void *values) {
 void fn_8001B9F4(void) {
     /* Global destructor: array_delete the 16-element array of 0x14-byte ring-challenge map markers, freeing each record. */
 #define gMapMarkerRecords lbl_803583C8
-    __array_delete(&gMapMarkerRecords, fn_8001BA10, 0x14, 0x10);
+    __array_delete(&gMapMarkerRecords, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
 #undef gMapMarkerRecords
 }
 #pragma scheduling reset
-s32 fn_8001BA10(s32 ptr, s32 count) {
+s32 freeMapMarkerRecordIfAllocated(s32 ptr, s32 count) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) fn_80128668();
     return ptr;
