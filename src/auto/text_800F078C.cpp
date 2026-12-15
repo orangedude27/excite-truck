@@ -79,7 +79,7 @@ extern "C" void fn_80128668(void*);
 extern "C" void __dt__Q46nw4hbm3snd6detail9SeqPlayerFv(s32 arg0 = 0);
 
 
-extern "C" void fn_800F0E64(s32);
+extern "C" void clearSoundBackref(s32);
 extern "C" u32 lbl_8055DE48;
 
 /* Destroys a nw4hbm::snd::MemorySoundArchive (base LinkListImpl subobject) and,
@@ -367,7 +367,7 @@ extern "C" s32 fn_800F0E24(void* sound) {
 
 /* Detach the SoundHandle assigned to this SeqSound (the pointer at +0x1E0). */
 extern "C" void fn_800F0E38(void* sound) {
-    fn_800F0E64(*(s32*)((u8*)sound + 0x1E0));
+    clearSoundBackref(*(s32*)((u8*)sound + 0x1E0));
 }
 
 extern "C" s32 fn_800F0E40(s32 base) {
