@@ -2899,13 +2899,13 @@ extern "C" char lbl_803385D0[];
  * If object is non-null, clears its int field at +0x28. If arg1 > 0, also
  * calls fn_80128668() (object destruction/finalization path), then returns arg0.
  */
-int destroyObjectElement(int arg0, int arg1) {
+/* Deleting-destructor helper for an action-sequence element: reset its state word at +0x28, then free it through the C++ delete entry point (fn_80128668) when deleteFlag > 0; returns the element. */ int destroyObjectElement(int object, int deleteFlag) {
 #define DestroyObject fn_80128668
-    if (arg0 != 0) {
-        ((int *)arg0)[10] = 0;
-        if (arg1 > 0) DestroyObject();
+    if (object != 0) {
+        ((int *)object)[10] = 0;
+        if (deleteFlag > 0) DestroyObject();
     }
-    return arg0;
+    return object;
 #undef DestroyObject
 }
 
