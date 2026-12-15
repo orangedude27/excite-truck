@@ -283,7 +283,7 @@ void refreshMemoryUiWindowGroups(void) {
     } while (i < 3);
 }
 #pragma scheduling on
-s32 memoryUiHasTimedOut(void) {
+/* True once the memory-UI window's deadline (gMemoryUiTimeoutMs, set to now + 100 ms) has passed the milliseconds-since-boot clock. */ s32 memoryUiHasTimedOut(void) {
     /* Timeout check: true once the milliseconds-since-boot clock (KERNEL_GetTimeMs)
        has passed the deadline in gMemoryUiTimeoutMs, set earlier to now + 100 ms. */
     return gMemoryUiTimeoutMs < KERNEL_GetTimeMs();
