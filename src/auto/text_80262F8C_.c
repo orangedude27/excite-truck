@@ -22,12 +22,12 @@ extern s32 releaseFontBlock(s32);
 extern const u8 keyDecide[];
 extern const u8 baseMenuWidgetVtable[];
 extern f32 oneFloat;
-s32 safeDeleteObject15(s32 ptr, s32 count) {
+/* Deleting-destructor helper: free the object with the mode-3 ring allocator when deleteFlag is set, then return it (also registered as a global-object destructor). */ s32 safeDeleteObject15(s32 object, s32 deleteFlag) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
-    if (ptr != 0 && count > 0) {
+    if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return ptr;
+    return object;
 }
 
 /* Restart the timed UI group: store the current time as its start time, clear the expired flag, and hide window group 0x1D. */ void resetTimedUiGroup(void *controller) {
