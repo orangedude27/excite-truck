@@ -95,7 +95,7 @@ extern char sRenderEntryList[];
 extern int gRenderedTriangleCount, gRenderRecordCount;
 extern void *gRecordManager;
 int RegisterTextureByName(int, int);
-void fn_802B9FC0(void *);
+void freeRecordManagerBuffer(void *);
 int fn_80128668(void *);
 void freeArrayWithCallback(int, void (*)(void));
 extern char lbl_804BFFE8[];
@@ -993,7 +993,7 @@ clear = 0;
      * NULL.  fn_802B9D08 calls it with &gRecordManager. */
     if (recordManager != 0) {
         if (recordManager != 0) {
-            fn_802B9FC0(recordManager);
+            freeRecordManagerBuffer(recordManager);
             if ((char *)recordManager + 4 != 0) {
                 freeArrayWithCallback((int)recordManager->recordArray, (void (*)(void))destroyRecordManagerRecord);
                 if ((char *)recordManager + 4 != 0) {
@@ -1009,7 +1009,7 @@ clear = 0;
 }
 #pragma pop
 /* Free the owned data buffer at offset 0 of the manager, if present, and clear the pointer. */
-void fn_802B9FC0(void *manager) {
+void freeRecordManagerBuffer(void *manager) {
     void *buffer = *(void **)manager;
     if (buffer != NULL) {
         freeNewArrayBlock(buffer);
