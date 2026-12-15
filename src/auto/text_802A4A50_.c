@@ -240,7 +240,7 @@ void fn_802A4C20(void) {
 
 #pragma dont_inline on
 /* Updates the stored time value and refreshes the active subsystems. */
-void updateWeatherEffects(void) {
+/* Per-frame weather tick: cache the frame delta via updateWeatherDeltaTime, then update the active rain and snow systems and every registered mist item. */ void updateWeatherEffects(void) {
     sWeatherDeltaTime = updateWeatherDeltaTime();
     if (gRainSystem != 0) fn_802A6A7C(gRainSystem);
     if (gSnowSystem != 0) fn_802A5CA4(gSnowSystem);
