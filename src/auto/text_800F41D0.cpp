@@ -880,7 +880,7 @@ extern "C" void *fn_800F41D0(void *buffer, s32 setupId) {
 }
 
 /* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
-extern "C" s32 fn_800F420C(s32 object, s32 shouldDelete) {
+extern "C" s32 deleteObjectIfDeleting14(s32 object, s32 shouldDelete) {
 #define MemFree fn_80128668
     if (object != 0 && shouldDelete > 0) {
         MemFree();

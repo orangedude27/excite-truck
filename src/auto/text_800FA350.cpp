@@ -1080,7 +1080,7 @@ struct SoundFileBufferLayout {
 extern "C" void *fn_800F41D0(void *buffer, s32 setupId);
 
 
-extern "C" s32 fn_800F420C(s32 object, s32 shouldDelete);
+extern "C" s32 deleteObjectIfDeleting14(s32 object, s32 shouldDelete);
 
 
 extern "C" const char lbl_80324E40[];
@@ -1574,7 +1574,7 @@ extern "C" BOOL fn_800F6C7C(void *arg0, u32 arg1, void *arg2, u32 arg3)
   arg3 = (u32) LoadGroup__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm3snd22SoundMemoryAllocatablePPvUl(loader, arg1, arg2, &waveDataAddress, arg3);
   if (arg3 == 0)
   {
-    fn_800F420C((s32) loader, -1);
+    deleteObjectIfDeleting14((s32) loader, -1);
     return 0;
   }
   table = *((u32 * volatile *) (((u8 *) arg0) + 0x14));
@@ -1612,7 +1612,7 @@ extern "C" BOOL fn_800F6C7C(void *arg0, u32 arg1, void *arg2, u32 arg3)
     table = *((u32 * volatile *) (((u8 *) arg0) + 0x14));
     *((u32 *) ((((u8 *) table) + (arg1 * 8)) + 8)) = arg3;
   }
-  fn_800F420C((s32) loader, -1);
+  deleteObjectIfDeleting14((s32) loader, -1);
   return 1;
 }
 #pragma pop
