@@ -10482,22 +10482,22 @@ extern "C" void fn_80229E1C(void *self, s32 unused, s32 value) {
     fn_8021E1C8(self, unused, value - (end - start) - 3);
 }
 
-extern "C" void incrementVisibleRangeCount(void *sound) {
+/* Advance the count/index at +8 of the linked range object at +0x248 by one, saturating it into [0, range+0 - range+4]; increment twin of fn_80229E74. */ extern "C" void incrementVisibleRangeCount(void *widget) {
     /* Advance the +8 index of the sub-object stored at +0x248 by one,
      * saturating it into the range [0, (+0)-(+4)]. */
     s32 limit;
     s32 next;
-    void *counter;
+    void *range;
 
-    counter = *(void **)((u8 *)sound + 0x248);
-    next = *(s32 *)((u8 *)counter + 8) + 1;
-    *(s32 *)((u8 *)counter + 8) = next;
-    limit = *(s32 *)((u8 *)counter + 0) - *(s32 *)((u8 *)counter + 4);
+    range = *(void **)((u8 *)widget + 0x248);
+    next = *(s32 *)((u8 *)range + 8) + 1;
+    *(s32 *)((u8 *)range + 8) = next;
+    limit = *(s32 *)((u8 *)range + 0) - *(s32 *)((u8 *)range + 4);
     if (next > limit) {
-        *(s32 *)((u8 *)counter + 8) = limit;
+        *(s32 *)((u8 *)range + 8) = limit;
     }
-    if (*(s32 *)((u8 *)counter + 8) < 0) {
-        *(s32 *)((u8 *)counter + 8) = 0;
+    if (*(s32 *)((u8 *)range + 8) < 0) {
+        *(s32 *)((u8 *)range + 8) = 0;
     }
 }
 
