@@ -1769,7 +1769,7 @@ extern s32 handleGlobalKeyInput(void);
     return result;
 }
 
-s32 fn_800075E4(s32 ptr, s32 count) {
+s32 destroyObjectIfRequested(s32 ptr, s32 count) {
     /* Return ptr unchanged; if it is non-null and count is positive, free it
      * through fn_80128668 as a side effect (the pointer is still returned). */
     if (ptr != 0 && count > 0) {
