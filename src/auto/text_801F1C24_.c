@@ -135,7 +135,7 @@ void *createPointFacing(void) {
 }
 
 #pragma scheduling invalid_target
-void *fn_801F1DE4(void) {
+void *createAxisFacing(void) {
     /* Allocate an AxisFacing instance (tag "AxisFacing", 4 bytes) and point it at its vtable. */
     extern const char lbl_8033A61C[], lbl_8033A9B8[];
     void **object = (void **)operatorNew(4, (void *)lbl_8033A61C);
