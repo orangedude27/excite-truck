@@ -5,10 +5,10 @@
 
 extern f32 sDefaultBoneRange;
 extern f32 sDefaultBoneZero;
-extern f32 lbl_805640C8;
+extern f32 sDefaultBoneOne;
 #define DEFAULT_RANGE sDefaultBoneRange /* 10.0f: fallback bone-field magnitude */
 #define DEFAULT_ZERO sDefaultBoneZero  /* 0.0f */
-#define DEFAULT_ONE lbl_805640C8   /* 1.0f */
+#define DEFAULT_ONE sDefaultBoneOne   /* 1.0f */
 extern void* lbl_8055F5F0;
 s32 stricmp(const char*, const char*);
 extern int sprintf(char*, const char*, ...);
