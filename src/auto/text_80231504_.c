@@ -1782,7 +1782,7 @@ void setTextQueueEnabled(u8 value) {
 extern s32 fn_80231718(s32);
 extern void fn_80232024(u8 **);
 extern void adjustTextEntryPosition(s32, s32);
-extern void fn_802346C8(void);
+extern void flushTextQueue(void);
 extern f32 lbl_805636A8;
 #pragma push
 #pragma processor 750
@@ -1799,7 +1799,7 @@ void queueTextDraw(s32 text, s32 fontSet, s32 color, s32 fontId, f32 x, f32 y, f
     fontSetId = fontSet;
     ((void (*)(u8 **, u8 **))fn_80232024)((u8 **)&textStr, (u8 **)&fontSetId);
     if (*(s32 *)((u8 *)&lbl_8055F058 + 4) >= 0x60)
-        fn_802346C8();
+        flushTextQueue();
 
     {
         register s32 *queueState = (s32 *)&lbl_8055F058;
@@ -1850,7 +1850,7 @@ extern void DrawList_ResetAndBeginMode2(s32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802346C8(void)
+void flushTextQueue(void)
 {
   typedef struct TextEntry {
     char text[0x40];

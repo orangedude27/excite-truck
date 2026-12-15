@@ -5,7 +5,7 @@
 extern void drawTextCentered(int, int, const char *, int, int);
 extern int fontGlyphHeight(int); /* fontHeight: a font's height byte (u8 at font+4) */
 extern int textQueueIsAllocated(void);
-extern int fn_802346C8(void);
+extern int flushTextQueue(void);
 extern int setTextQueueEnabled(int);
 extern int DrawList_ResetAndBeginMode2(int);
 extern int DrawList_RestoreNormalMode(void);
@@ -114,7 +114,7 @@ void unloadUiFont(void) {
  * (flush) them now, then clear the pass-active flag and disable queuing.
  * The matching opener is beginOverlayTextPass. */
 #define text_queue_has_lines textQueueIsAllocated
-#define text_queue_flush     fn_802346C8
+#define text_queue_flush     flushTextQueue
 #define text_pass_active     gTextPassActive
 #define text_queue_enable    setTextQueueEnabled
 void endOverlayTextPass(void) {

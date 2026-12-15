@@ -76,7 +76,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void fn_80234AEC(void);
 extern void *flushQueuedQuads(void *);
 
-extern void fn_802346C8(void);
+extern void flushTextQueue(void);
 
 extern s32 lbl_8055D4D0;
 extern s32 gInterludeArtFile;
@@ -1813,13 +1813,13 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
 }
 #pragma scheduling invalid_target
 /* Draw everything queued for this frame: flushQueuedQuads replays the quads buffered in
- * gQueuedQuadEntries through drawGradientQuad and empties that queue, then fn_802346C8 draws
+ * gQueuedQuadEntries through drawGradientQuad and empties that queue, then flushTextQueue draws
  * the text strings queued in the font object and empties its own.  Neither reads a
  * real argument: r3 only travels from the caller through the flush into the drawer,
  * which is why decompilers show one as the other's argument. */
 void flushQueuedDrawing(void *arg0) {
     flushQueuedQuads(arg0);
-    fn_802346C8();
+    flushTextQueue();
 }
 
 /* Discard everything queued for drawing this frame: empty the quad queue and
