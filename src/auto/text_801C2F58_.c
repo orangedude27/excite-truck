@@ -2068,7 +2068,7 @@ void fn_801C77AC(void) {
 #pragma scheduling on
 /* Confirm the sample-number text field: parse the typed number into sSampleNumber,
  * switch back to numbered mode and close the text input. */
-void confirmSampleNumberEntry(void) {
+/* Confirm the sample-number text field: parse the typed number into sSampleNumber, switch back to numbered mode and close the text input. */ void confirmSampleNumberEntry(void) {
     sSampleNumber = atoi(sInputLine);
     sSampleRandom = 0;
     setDebugTextEntryActive(0);
