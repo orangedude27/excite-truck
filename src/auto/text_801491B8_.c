@@ -335,11 +335,11 @@ void fn_8014935C(int *object) {
     object[1] = (object[1] + 1) % 4;
 }
 
-extern s32 lbl_802F93F0[];
+extern s32 sColorPaletteB[];
 /* Returns the indexed entry from a 4-element table selected by the object's index field. */
 s32 fn_80149380(void *object) {
     S4_80149234 tableCopy;
-    tableCopy = *(S4_80149234 *)lbl_802F93F0;
+    tableCopy = *(S4_80149234 *)sColorPaletteB;
     return tableCopy.v[((s32 *)object)[1]];
 }
 
