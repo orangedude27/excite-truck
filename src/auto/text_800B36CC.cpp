@@ -14021,7 +14021,7 @@ extern "C" s32 vfsDeviceRead(s32 handle, s32 addr, s32 lba, s32 count, s32 outPt
 
 extern "C" s32 VFiPFSD_readSectors(void *, s32, s32, s32, s32 *);
 /* SD-card read wrapper: validate handle, destination and output, then read `count` sectors of the device's sector size from `lba` into `addr`. */
-extern "C" s32 fn_800BA1CC(s32 handle, s32 addr, s32 lba, s32 count, s32 outPtr) {
+extern "C" s32 vfsSdDeviceRead(s32 handle, s32 addr, s32 lba, s32 count, s32 outPtr) {
     s32 sectorSize;
     if (handle == 0 || addr == 0 || outPtr == 0) return 1;
     sectorSize = *(s32 *)(VFiPFSD_state + 4);
