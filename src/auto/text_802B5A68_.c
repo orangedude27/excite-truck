@@ -56,7 +56,7 @@ __declspec(section ".sdata") extern const char lbl_8055CEA8[];
 __declspec(section ".sdata") extern const char lbl_8055CE58[];
 __declspec(section ".sdata") extern const char lbl_8055CE60[];
 extern double lbl_80564C68;
-extern float lbl_80564C58;
+extern const float lbl_80564C58;
 extern float lbl_80564C60;
 extern s32 FileOpenSecondary(void *);
 extern void File_writef(s32, const char *, ...);
@@ -1261,41 +1261,29 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
 s32 drawTerrainMarker(s16 x, s16 y, s32 arg2, s32 arg3, f32 farg0) {
     extern float lbl_80564C74;
     extern float lbl_80564C78;
-    extern float lbl_80564C88;
+    extern const float lbl_80564C88;
     extern s32 drawSolidBeam(void *, void *, s32, f32);
-    f32 points[6];
+    struct { f32 x, y, z; } p1, p2;
     f32 height;
-    f32 y1;
-    register u32 alpha;
     f32 scale;
     s16 scaleValue;
-    int color;
-    register f32 x1;
 
-    points[3] = x1;
-    x1 = lbl_80564C88 + (f32)x * lbl_80564C58;
-    points[4] = lbl_80564C74;
-    y1 = lbl_80564C88 + (f32)y * lbl_80564C58;
-    points[5] = y1;
-    height = lbl_80564C78 + fn_801DCF48(0, x1, y1);
-
-    *(u32 *)&points[0] = *(u32 *)&points[3];
-    points[4] = height;
-    *(u32 *)&points[1] = *(u32 *)&points[4];
-    *(u32 *)&points[2] = *(u32 *)&points[5];
-    points[4] = height + farg0;
+    p1.x = lbl_80564C88 + 2.0f * (f32)x;
+    p1.y = 0.0f;
+    p1.z = lbl_80564C88 + 2.0f * (f32)y;
+    height = 0.5f + fn_801DCF48(0, p1.x, p1.z);
+    p1.y = height;
+    p2 = p1;
+    p1.y = height + farg0;
 
     scaleValue = (s16)getDebugViewScale();
     scale = lbl_80564C88 * (f32)scaleValue;
 
-    color = arg2;
-    alpha = (u32)arg3;
     if (arg2 == 0) {
-        alpha = 0xFF000000u;
-        color = 0x20u;
+        arg3 = (s32)0xFF000000u;
+        arg2 = 0x20;
     }
-    return drawSolidBeam(&points[3], &points[0],
-                 (alpha & 0xFFFFFFu) | (color << 24), scale);
+    return drawSolidBeam(&p1, &p2, ((u32)arg3 & 0xFFFFFFu) | ((u32)arg2 << 24), scale);
 }
 extern float lbl_80564C8C;
 extern double lbl_80564C80;
