@@ -3,14 +3,14 @@
 
 #include <types.h>
 
-extern char lbl_8055F248[4];
+extern char moduleStaticDtorNode[4];
 extern int lbl_804988D8[5];
 extern int fn_8000D838(void*);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize this module's state and global init flag (constructor). */
 void fn_802468F0(void) {
-#define moduleInitFlag lbl_8055F248
+#define moduleInitFlag moduleStaticDtorNode
 #define moduleState    lbl_804988D8
 
     int initialValue;
