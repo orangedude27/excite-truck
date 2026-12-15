@@ -416,7 +416,7 @@ void GXResetWaterBumpTevPipelineB(void) {
     GXSetNumTevStages(2);
 }
 #define ResetTevSwapModes GXResetTevSwapSelectorStages0And1 /* reset TEV swap selectors for stages 0 and 1 */
-/* Reset TEV swap selectors (used by GXResetSceneLightsPipeline): set stages 0 and 1 both to swap 0 / swap 0. */ void GXResetTevSwapSelectorStages0And1(void) {
+/* Reset TEV swap modes for stages 0-1 to the identity (swap 0) selectors. */ /* Reset TEV swap selectors (used by GXResetSceneLightsPipeline): set stages 0 and 1 both to swap 0 / swap 0. */ void GXResetTevSwapSelectorStages0And1(void) {
     /* Reset the TEV swap selectors to swap 0 for the first two stages. */
     GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
     GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
