@@ -227,7 +227,7 @@ int isPositionClear(void *__restrict point) {
 
 /* Return whether the car in the given slot is the player's truck: its resource
  * (getRegisteredObject, with the slot index forwarded in r3) has the 'PCAR' magic at +0x10. */
-int isPlayerTruck(int carIndex) {
+/* Return 1 when the car in slot carIndex is the player's truck: look the slot up in the registered-object table (the index reaches getRegisteredObject implicitly in r3, since it is declared without a prototype here) and test the 'PCAR' resource magic at +0x10. */ int isPlayerTruck(int carIndex) {
     return *(int *)((char *)getRegisteredObject() + 0x10) == FOURCC_PCAR;
 }
 
@@ -1765,322 +1765,254 @@ __declspec(section ".sdata") extern char lbl_8055A2DC[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
 __declspec(section ".sdata") extern const char lbl_8055A2EC[4];
 
-#pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_80174918(void *arg0, int arg1)
+#pragma cplusplus on
+extern "C" int GetPlayerCarIndex(int);
+extern "C" int isPadAction12Pressed(int);
+extern "C" void fn_80139318(void *, int, int, float);
+extern "C" void hudDrawWidgetArt(void *, void *, void *, int);
+extern "C" void formatTenthsTime(void *, int, float);
+extern "C" void setUiTextRaw(void *, void *, void *, void *, ...);
+extern "C" void hudDrawWidgetPair(void *, const char *, const char *, int);
+extern "C" void boundedSprintf(void *, int, void *, float);
+extern "C" void hudSetEntryText(void *, const char *, ...);
+extern "C" float getGameElapsedSeconds(void *);
+extern "C" float getTimerFraction(void *);
+extern "C" void notifyScoreOverlayUpdate(int, int);
+extern "C" float getGameTimeSeconds(void);
+extern "C" void buildMessageEntry(void **, int, int, char *, double, ...);
+extern "C" char sSubtaskMgrStrings[];
+extern "C" float sCrushConfig[];
+extern "C" int lbl_8055A2A0;
+extern "C" float lbl_80561AD8;
+extern "C" float lbl_80561AC8;
+extern "C" float lbl_80561A74;
+extern "C" float lbl_80561A54;
+extern "C" float lbl_80561A44;
+extern "C" float fltOne;
+extern "C" float fltNegOne;
+extern "C" float lbl_80561A3C;
+extern "C" float lbl_80561ADC;
+extern "C" void fn_80174918(void *arg0, int arg1)
 {
-  extern int GetPlayerCarIndex(int);
-  extern int isPadAction12Pressed(int);
-  extern void fn_80139318(void *, int, int, float);
-  extern void hudDrawWidgetArt(void *, void *, void *, int);
-  extern void formatTenthsTime(void *, int, float);
-  extern void setUiTextRaw(void *, void *, void *, void *, ...);
-  extern void hudDrawWidgetPair(void *, const char *, const char *, int);
-  extern void boundedSprintf(void *, int, void *, float);
-  extern void hudSetEntryText(void *, const char *, ...);
-  extern float getGameElapsedSeconds(void *);
-  extern float getTimerFraction(void *);
-  extern void notifyScoreOverlayUpdate(int, int);
-  extern float getGameTimeSeconds();
-  extern char sSubtaskMgrStrings[];
-  extern float sCrushConfig[];
-  extern int lbl_8055A2A0;
-  extern const char lbl_8055A2EC[];
-  extern float lbl_80561AD8;
-  extern float lbl_80561AC8;
-  extern float lbl_80561A74;
-  extern float lbl_80561A54;
-  extern float lbl_80561A44;
-  extern float fltOne;
-  extern float fltNegOne;
-  extern float lbl_80561A3C;
-  extern float lbl_80561ADC;
-  char * const base = sSubtaskMgrStrings;
-  int idx = GetPlayerCarIndex(arg1);
-  int flag = 1;
-  int k;
-  int i;
-  int count;
-  void *obj;
-  void *v1;
-  void *v2;
-  void *v3;
-  unsigned char *p;
-  float x;
-  float y;
-  float val;
-  int ok;
-  float sp8;
-  float spC;
-  int sp10;
-  float sp14;
-  float sp18;
-  volatile int sp1c;
-  float sp20;
-  float sp24;
-  int sp28;
-  int sp30;
-  float sp34;
-  float sp38;
-  int sp3c;
-  float sp40;
-  volatile unsigned int sp44;
-  volatile int sp48;
-  int sp4c;
-  char tmpBuf[0x20];
-  if (((*((unsigned char *) (((unsigned char *) sCrushConfig) + 0x10))) == 0) && (isPadAction12Pressed(arg1) == 0))
-  {
-    flag = 0;
-  }
-  if ((*((void **) (((unsigned char *) arg0) + 0x1A8))) != 0)
-  {
-    if (flag != 0)
-    {
-      if (((int (*)(void *, int)) (*((void ***) arg0))[8])(arg0, idx) != 0)
-      {
-        fn_80139318(*((void **) (((unsigned char *) arg0) + 0x1A8)), *((int *) (((unsigned char *) arg0) + 0x198)), idx, lbl_80561AD8);
-      }
-    }
-    count = (*((int *) (((unsigned char *) arg0) + 0x170))) - 1;
-    p = (((unsigned char *) arg0) + (idx * 0x1C)) + 0x90;
-    obj = *((void **) (((unsigned char *) arg0) + 0x1A8));
-    v1 = ((void *(*)(void *, void *, void *)) (*((void ***) obj))[5])(obj, base + 0x4C4, ((unsigned char *) arg0) + (idx * 0x1C));
-    v2 = *((void **) (((unsigned char *) arg0) + 0x1A8));
-    obj = (void *) v2;
-    v2 = ((void *(*)(void *, void *)) (*((void ***) obj))[5])(obj, base + 0x4D4);
-    if (v2 == 0)
-    {
-      v2 = v1;
-    }
-    obj = *((void **) (((unsigned char *) arg0) + 0x1A8));
-    v3 = ((void *(*)(void *, void *)) (*((void ***) obj))[3])(obj, base + 0x4E4);
-    {
-      float c28 = lbl_80561AC8;
-      float c29 = lbl_80561A74;
-      int e8 = *((int *) (p + 8));
-      float c30 = lbl_80561A54;
-      for (i = 0; 0 < count; i++)
-      {
-        int xx = e8 ^ i;
-        unsigned int neg = ((unsigned int) ((xx >> 1) - ((e8 ^ i) & e8))) >> 31;
-        int m;
-        sp10 = *((int *) v1);
-        sp1c = *((int *) (((unsigned char *) v1) + 12));
-        sp14 = *((float *) (((unsigned char *) v1) + 4));
-        sp24 = *((float *) (((unsigned char *) v1) + 20));
-        sp20 = *((float *) (((unsigned char *) v1) + 16));
-        sp28 = *((int *) (((unsigned char *) v1) + 24));
-        sp18 = (*((float *) (((unsigned char *) v1) + 8))) + (((float) i) * (*((float *) (((unsigned char *) v2) + 20))));
-        if ((((unsigned int) ((xx >> 1) - ((e8 ^ i) & e8))) >> 31) == 0)
-        {
-          hudDrawWidgetArt(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
-        }
-        sp28 = 0x66FFFFFF;
-        if (p[i + 0x10] != 0)
-        {
-          float t = sp14 + c28;
-          float u = sp18 + c29;
-          sp8 = sp14;
-          spC = sp18;
-          sp14 = t;
-          sp18 = u;
-          hudDrawWidgetArt(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
-          sp14 = sp8;
-          sp18 = spC;
-        }
-        if (neg != 0)
-        {
-          m = (*((int *) (((unsigned char *) sCrushConfig) + 0x14))) * (p[i + 0x10] + 1);
-        }
-        else
-        {
-          m = 0;
-        }
-        if (m != 0)
-        {
-          float b1;
-          float b2;
-          sp30 = *((int *) v3);
-          sp34 = *((float *) (((unsigned char *) v3) + 4));
-          sp38 = *((float *) (((unsigned char *) v3) + 8));
-          sp3c = *((int *) (((unsigned char *) v3) + 12));
-          sp40 = *((float *) (((unsigned char *) v3) + 16));
-          sp48 = *((int *) (((unsigned char *) v3) + 24));
-          sp44 = *((int *) (((unsigned char *) v3) + 20));
-          sp4c = *((int *) (((unsigned char *) v3) + 28));
-          ;
-          sp28 = sp24 * c30;
-          b2 = sp18 + sp28;
-          sp34 = b1;
-          sp38 = b2;
-          ((void (*)(void *, const char *, float, float, float, ...)) hudSetEntryText)(&sp30, (const char *) (&lbl_8055A2A0), sp14 + (sp20 * c30), sp18, sp14);
-        }
-      }
+    struct Vec2 {
+        float x;
+        float y;
+    };
+    struct WidgetArt {
+        int f00;
+        Vec2 pos;
+        int f0C;
+        float w;
+        float h;
+        int color;
+    };
+    struct HudTextEntry {
+        int f00;
+        Vec2 pos;
+        int f0C;
+        float f10;
+        int f14;
+        int f18;
+        int f1C;
+    };
+    struct CrushVtable {
+        virtual void f0();
+        virtual void f1();
+        virtual void f2();
+        virtual void f3();
+        virtual void f4();
+        virtual void f5();
+        virtual int f6(int);
+    };
+    struct HudVtable {
+        virtual void f0();
+        virtual HudTextEntry *getEntry(const char *);
+        virtual void f2();
+        virtual WidgetArt *getWidget(const char *);
+    };
 
+    char * const base = sSubtaskMgrStrings;
+    int idx = GetPlayerCarIndex(arg1);
+    int flag = 1;
+    if ((*((unsigned char *)sCrushConfig + 0x10) == 0) && (isPadAction12Pressed(arg1) == 0)) {
+        flag = 0;
     }
-    if ((*((unsigned char *) (((unsigned char *) sCrushConfig) + 0x18))) != 0)
-    {
-      x = (*((float *) (((unsigned char *) arg0) + 0x19C))) - getGameTimeSeconds();
-      x = (lbl_80561A44 > x) ? (lbl_80561A44) : (x);
-      boundedSprintf(tmpBuf, 0x20, lbl_8055A2DC, x);
-    }
-    else
-    {
-      x = (*((float *) (((unsigned char *) arg0) + 0x19C))) - getGameTimeSeconds();
-      x = (lbl_80561A44 > x) ? (lbl_80561A44) : (x);
-      formatTenthsTime(tmpBuf, 0x20, x);
-    }
-    count = *((int *) (((unsigned char *) arg0) + 0x170));
-    i = 0;
-    {
-      unsigned char *cur = (unsigned char *) arg0;
-      int ctr;
-      for (ctr = count; ctr > 0; ctr--)
-      {
-        if (((*((unsigned char *) (cur + 0x91))) == 0) && ((*((unsigned char *) (cur + 0x90))) != 0))
-        {
-          i++;
-        }
-        cur += 0x1C;
-      }
 
-    }
-    if (i > 0)
-    {
-      setUiTextRaw(*((void **) (((unsigned char *) arg0) + 0x1A8)), lbl_8055A2E4, (void *) lbl_8055A2EC, tmpBuf);
-      hudDrawWidgetPair(*((void **) (((unsigned char *) arg0) + 0x1A8)), base + 0x500, base + 0x510, 0);
-    }
-    {
-      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x184) - (*((float *) (((unsigned char *) arg0) + 0x188)));
-      ok = 0;
-      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x184)))))
-      {
-        ok = 1;
-      }
-      if (ok != 0)
-      {
-        y = getTimerFraction(((unsigned char *) arg0) + 0x184);
-        if (y >= fltNegOne)
-        {
-            if (y > fltOne)
-        {
-          val = y;
+    if (*(void **)((unsigned char *)arg0 + 0x1A8) != 0) {
+        char tmpBuf[0x20];
+        if (flag != 0) {
+            if (((CrushVtable *)arg0)->f6(idx) != 0) {
+                ((void (*)(float, void *, int, int))fn_80139318)(140.0f, *(void **)((unsigned char *)arg0 + 0x1A8), *(int *)((unsigned char *)arg0 + 0x198), idx);
+            }
         }
-        else
-          if (y > lbl_80561A44)
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
+
+        int count = *(int *)((unsigned char *)arg0 + 0x170) - 1;
+        unsigned char *p = (unsigned char *)arg0 + idx * 0x1C + 0x90;
+        WidgetArt *v1 = (*(HudVtable **)((unsigned char *)arg0 + 0x1A8))->getWidget(base + 0x4C4);
+        WidgetArt *v2 = (*(HudVtable **)((unsigned char *)arg0 + 0x1A8))->getWidget(base + 0x4D4);
+        if (v2 == 0) {
+            v2 = v1;
         }
-        else
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
+        HudTextEntry *v3 = (*(HudVtable **)((unsigned char *)arg0 + 0x1A8))->getEntry(base + 0x4E4);
+
+        for (int i = 0; i < count; i++) {
+            int active = (i < *(int *)(p + 8));
+            HudTextEntry entry;
+            WidgetArt widget;
+            widget.f00 = v1->f00;
+            *(int *)&widget.pos.x = *(int *)&v1->pos.x;
+            *(int *)&widget.pos.y = *(int *)&v1->pos.y;
+            widget.f0C = v1->f0C;
+            widget.w = v1->w;
+            widget.h = v1->h;
+            widget.color = v1->color;
+            widget.pos.y += (float)i * v2->h;
+            if (!active) {
+                widget.color = 0x66FFFFFF;
+            }
+            hudDrawWidgetArt(*(void **)((unsigned char *)arg0 + 0x1A8), &widget, base + 0x4F4, 0);
+            if (p[i + 0x10] != 0) {
+                Vec2 saved = widget.pos;
+                widget.pos.x += 5.0f;
+                widget.pos.y += 4.0f;
+                hudDrawWidgetArt(*(void **)((unsigned char *)arg0 + 0x1A8), &widget, base + 0x4F4, 0);
+                widget.pos.x = saved.x;
+                widget.pos.y = saved.y;
+            }
+            int pts = active ? *(int *)((unsigned char *)sCrushConfig + 0x14) * (p[i + 0x10] + 1) : 0;
+            if (pts != 0) {
+                entry.f00 = v3->f00;
+                *(int *)&entry.pos.x = *(int *)&v3->pos.x;
+                *(int *)&entry.pos.y = *(int *)&v3->pos.y;
+                entry.f0C = v3->f0C;
+                entry.f10 = v3->f10;
+                entry.f14 = v3->f14;
+                entry.f18 = v3->f18;
+                entry.f1C = v3->f1C;
+                float cy = widget.pos.y + widget.h * 0.5f;
+                float cx = widget.pos.x + widget.w * 0.5f;
+                entry.pos.x = cx;
+                entry.pos.y = cy;
+                hudSetEntryText(&entry, (const char *)&lbl_8055A2A0, pts);
+            }
         }
+
+        if (*((unsigned char *)sCrushConfig + 0x18) != 0) {
+            float x = *(float *)((unsigned char *)arg0 + 0x19C) - getGameTimeSeconds();
+            x = (0.0f > x) ? 0.0f : x;
+            ((void (*)(void *, int, const char *, ...))boundedSprintf)(tmpBuf, 0x20, lbl_8055A2DC, (double)x);
         } else {
-          val = y;
+            float x = *(float *)((unsigned char *)arg0 + 0x19C) - getGameTimeSeconds();
+            x = (0.0f > x) ? 0.0f : x;
+            formatTenthsTime(tmpBuf, 0x20, x);
         }
-        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x528), (int) (base + 0x538), 0, (double) val);
-      }
+
+        int total = *(int *)((unsigned char *)arg0 + 0x170);
+        int alive = 0;
+        unsigned char *cur = (unsigned char *)arg0;
+        for (int ctr = total; ctr > 0; ctr--) {
+            if ((*(unsigned char *)(cur + 0x91) == 0) && (*(unsigned char *)(cur + 0x90) != 0)) {
+                alive++;
+            }
+            cur += 0x1C;
+        }
+        if (alive > 0) {
+            setUiTextRaw(*(void **)((unsigned char *)arg0 + 0x1A8), lbl_8055A2E4, (void *)lbl_8055A2EC, tmpBuf);
+            hudDrawWidgetPair(*(void **)((unsigned char *)arg0 + 0x1A8), base + 0x500, base + 0x510, 0);
+        }
+
+        {
+            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x184) - *(float *)((unsigned char *)arg0 + 0x188);
+            int ok = 0;
+            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x184))) {
+                ok = 1;
+            }
+            if (ok != 0) {
+                float y = getTimerFraction((unsigned char *)arg0 + 0x184);
+                float val;
+                if (y < -1.0f) {
+                    val = -1.0f;
+                } else if (y > 1.0f) {
+                    val = 1.0f;
+                } else if (y > 0.0f) {
+                    val = y * (-2.0f * y * y) + (3.0f * y * y);
+                } else {
+                    val = y * (-2.0f * y * y) - (3.0f * y * y);
+                }
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x528), (int)(base + 0x538), 0, (double)val);
+            }
+        }
+        {
+            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x17C) - *(float *)((unsigned char *)arg0 + 0x180);
+            int ok = 0;
+            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x17C))) {
+                ok = 1;
+            }
+            if (ok != 0) {
+                float y = getTimerFraction((unsigned char *)arg0 + 0x17C);
+                float val;
+                if (y < -1.0f) {
+                    val = -1.0f;
+                } else if (y > 1.0f) {
+                    val = 1.0f;
+                } else if (y > 0.0f) {
+                    val = y * (-2.0f * y * y) + (3.0f * y * y);
+                } else {
+                    val = y * (-2.0f * y * y) - (3.0f * y * y);
+                }
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x548), (int)(base + 0x554), 0, (double)val);
+            }
+        }
+        {
+            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x18C) - *(float *)((unsigned char *)arg0 + 0x190);
+            int ok = 0;
+            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x18C))) {
+                ok = 1;
+            }
+            if (ok != 0) {
+                float y = getTimerFraction((unsigned char *)arg0 + 0x18C);
+                float val;
+                if (y < -1.0f) {
+                    val = -1.0f;
+                } else if (y > 1.0f) {
+                    val = 1.0f;
+                } else if (y > 0.0f) {
+                    val = y * (-2.0f * y * y) + (3.0f * y * y);
+                } else {
+                    val = y * (-2.0f * y * y) - (3.0f * y * y);
+                }
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x560), (int)(base + 0x574), 0, (double)val);
+            }
+        }
+        {
+            float x = getGameElapsedSeconds((unsigned char *)arg0 + 0x174) - *(float *)((unsigned char *)arg0 + 0x178);
+            int ok = 0;
+            if ((x >= 0.0f) && (x < *(float *)((unsigned char *)arg0 + 0x174))) {
+                ok = 1;
+            }
+            if (ok != 0) {
+                float y = getTimerFraction((unsigned char *)arg0 + 0x174);
+                float val;
+                if (y < -1.0f) {
+                    val = -1.0f;
+                } else if (y > 1.0f) {
+                    val = 1.0f;
+                } else if (y > 0.0f) {
+                    val = y * (-2.0f * y * y) + (3.0f * y * y);
+                } else {
+                    val = y * (-2.0f * y * y) - (3.0f * y * y);
+                }
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x588), (int)(base + 0x5A0), 0, (double)val);
+            }
+        }
     }
-    {
-      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x17C) - (*((float *) (((unsigned char *) arg0) + 0x180)));
-      ok = 0;
-      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x17C)))))
-      {
-        ok = 1;
-      }
-      if (ok != 0)
-      {
-        y = getTimerFraction(((unsigned char *) arg0) + 0x17C);
-        if (y < fltNegOne)
-        {
-          val = y;
-        }
-        else
-          if (y > fltOne)
-        {
-          val = y;
-        }
-        else
-          if (y > lbl_80561A44)
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
-        }
-        else
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
-        }
-        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x548), (int) (base + 0x554), 0, (double) val);
-      }
-    }
-    {
-      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x18C) - (*((float *) (((unsigned char *) arg0) + 0x190)));
-      ok = 0;
-      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x18C)))))
-      {
-        ok = 1;
-      }
-      if (ok != 0)
-      {
-        y = getTimerFraction(((unsigned char *) arg0) + 0x18C);
-        if (y < fltNegOne)
-        {
-          val = y;
-        }
-        else
-          if (y > fltOne)
-        {
-          val = y;
-        }
-        else
-          if (y > lbl_80561A44)
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
-        }
-        else
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
-        }
-        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x560), (int) (base + 0x574), 0, (double) val);
-      }
-    }
-    {
-      x = getGameElapsedSeconds(((unsigned char *) arg0) + 0x174) - (*((float *) (((unsigned char *) arg0) + 0x178)));
-      ok = 0;
-      if ((x >= lbl_80561A44) && (x < (*((float *) (((unsigned char *) arg0) + 0x174)))))
-      {
-        ok = 1;
-      }
-      if (ok != 0)
-      {
-        y = getTimerFraction(((unsigned char *) arg0) + 0x174);
-        if (y < fltNegOne)
-        {
-          val = y;
-        }
-        else
-          if (y > fltOne)
-        {
-          val = y;
-        }
-        else
-          if (y > lbl_80561A44)
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) + ((lbl_80561A3C * y) * y);
-        }
-        else
-        {
-          val = (y * ((lbl_80561ADC * y) * y)) - ((lbl_80561A3C * y) * y);
-        }
-        buildMessageEntry(*((void ***) (((unsigned char *) arg0) + 0x1A8)), (int) (base + 0x588), (int) (base + 0x5A0), 0, (double) val);
-      }
-    }
-  }
-  GetPlayerCarIndex(arg1);
-  notifyScoreOverlayUpdate(idx, (*((int *) (((unsigned char *) sCrushConfig) + 0x14))) * ((*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x9C))) + (*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x98)))));
+
+    notifyScoreOverlayUpdate(
+        GetPlayerCarIndex(arg1),
+        *(int *)((unsigned char *)sCrushConfig + 0x14) *
+            (*(int *)((unsigned char *)arg0 + idx * 0x1C + 0x9C) + *(int *)((unsigned char *)arg0 + idx * 0x1C + 0x98)));
 }
-#pragma pop
+#pragma cplusplus reset
 
 #pragma processor 750
 #pragma use_lmw_stmw off
