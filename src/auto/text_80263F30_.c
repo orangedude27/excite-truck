@@ -50,7 +50,7 @@ extern float lbl_80563BF8, lbl_80563C18, lbl_80563C1C;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int fn_8022AA84(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
-extern int fn_80265B5C(void);
+extern int creditsAdvanceRequested(void);
 extern void suppressUiKeySound(void);
 extern void *sCreditsObject;
 extern void *gCurrentCreditsPage;
@@ -97,7 +97,7 @@ enum {
 
 extern char lbl_80346338[];      /* credits string table, see above */
 extern int lbl_8055C450;         /* char *creditsMovieName -> "credits.bik" */
-extern unsigned char lbl_8055F450; /* set while the credits may be skipped (read by fn_80265B5C) */
+extern unsigned char lbl_8055F450; /* set while the credits may be skipped (read by creditsAdvanceRequested) */
 
 extern int fn_8020A69C(void);
 extern void musicRequestSong(int);
@@ -125,7 +125,7 @@ extern void *Credits_DestroyPage(void *, int);
  * the credits_page_items list and posts the request that shows them, then pops the movie
  * again.  The music song is switched to 1 for the walk and restored at the end; fadeOut and
  * fadeIn ask for the screen fade before and after it (requestCreditsFadeOut = "fade_out",
- * startFadeIn = "fade_in"), and skip is the flag fn_80265B5C reports the credits as
+ * startFadeIn = "fade_in"), and skip is the flag creditsAdvanceRequested reports the credits as
  * finished on.  Returns nothing; does nothing at all if credits.val is missing.
  */
 extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
@@ -1126,9 +1126,9 @@ void updateCreditsCountdownItem(void *item) {
 }
 
 int fn_80265688(void) {
-    /* Gate on fn_80265B5C: when a transition is pending, submit -1 and
+    /* Gate on creditsAdvanceRequested: when a transition is pending, submit -1 and
      * report 1; otherwise raise the ready flag and report 0. */
-    if (fn_80265B5C() != 0) {
+    if (creditsAdvanceRequested() != 0) {
         requestFade(-1);
         return 1;
     }
@@ -1371,7 +1371,7 @@ extern void checkFadeOutTrailDone(void);
 #pragma pop
 
 /* True when a credits transition is pending (the current object's +0x20 flag) or the credits are skippable; false otherwise. */
-int fn_80265B5C(void) {
+int creditsAdvanceRequested(void) {
 #define currentObject gCreditsObject
 #define gCreditsSkipFlag lbl_8055F450
     int result = 1;
