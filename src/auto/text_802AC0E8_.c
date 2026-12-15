@@ -1121,14 +1121,14 @@ void resumeArtAnim(int **manager, int animIndex) {
 
 /* Reset every animation entry of the manager to not-started by clearing its running flag at +0x68. */
 void resetAnimPlayer(void **manager) {
-    int offset;
-    int index;
-    index = 0;
-    offset = 0;
-    while (index < *(int *)(*(char **)manager + 4)) {
-        *(unsigned char *)(*(char **)*(char **)manager + offset + 0x68) = 0;
-        offset += 0x74;
-        index++;
+    int entryOffset;
+    int animIndex;
+    animIndex = 0;
+    entryOffset = 0;
+    while (animIndex < *(int *)(*(char **)manager + 4)) {
+        *(unsigned char *)(*(char **)*(char **)manager + entryOffset + 0x68) = 0;
+        entryOffset += 0x74;
+        animIndex++;
     }
 }
 
