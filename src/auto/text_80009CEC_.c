@@ -44,3 +44,7 @@ void initGlobalBufferStatic(void) {
     __register_global_object(&sGlobalBuffer, destroyRegisteredGlobalObject, sGlobalObjectLink);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80009CEC_0)(void) = initGlobalBufferStatic;
+#pragma force_active reset
