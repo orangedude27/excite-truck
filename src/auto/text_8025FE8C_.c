@@ -1191,14 +1191,14 @@ void fn_80261688(void *item, s32 keyCode, s32 delta, s32 handler) {
     return 0;
 }
 #pragma pop
-s32 getBottomBarArtName(s32 *indexPtr) {
+/* Return the bottom-bar art filename (bar4_bot_e/s/m.art) selected by *index. */ s32 getBottomBarArtName(s32 *index) {
     /* Return the bottom-bar art filename (bar4_bot_e/s/m.art) selected by *indexPtr. */
-    s32 *p = sBottomBarArtNames;
-    s32 artNames[3];
-    artNames[0] = *p++;
-    artNames[1] = *p++;
-    artNames[2] = *p;
-    return artNames[*indexPtr];
+    s32 *names = sBottomBarArtNames;
+    s32 namesCopy[3];
+    namesCopy[0] = *names++;
+    namesCopy[1] = *names++;
+    namesCopy[2] = *names;
+    return namesCopy[*index];
 }
 
 #pragma scheduling invalid_target
