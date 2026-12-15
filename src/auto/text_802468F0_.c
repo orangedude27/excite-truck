@@ -9,7 +9,7 @@ extern int fn_8000D838(void*);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize this module's state and global init flag (constructor). */
-void fn_802468F0(void) {
+void initModuleStateRecord(void) {
 #define moduleInitFlag moduleStaticDtorNode
 #define moduleState    moduleStateBlock
 
@@ -28,4 +28,4 @@ void fn_802468F0(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED42C = fn_802468F0;
+DECL_SECTION(".ctors") funcptr_t D_802ED42C = initModuleStateRecord;
