@@ -439,7 +439,7 @@ void fn_80260848(void *item) {
 }
 
 /* --- one group row of the challenge-difficulty selector ------------------ */
-/* 0x2C bytes, allocated by fn_80260DC4 with the vtable named below: the item
+/* 0x2C bytes, allocated by safeDeleteObject13 with the vtable named below: the item
    rows (SelectorItem, below) have the same shape without the group number at
    0x20.  Slot 0x8 of both vtables is the row's destructor, which the screen
    loop's cleanup calls as destroy(1). */
@@ -560,7 +560,7 @@ extern s32 table[];
 #pragma small_data off
 #pragma pop
 #pragma cplusplus on
-extern "C" s32 fn_80260DC4(s32, s32);
+extern "C" s32 safeDeleteObject13(s32, s32);
 #pragma push
 extern "C" void fn_80260954(s32 arg0) {
     struct Dummy { virtual void destroy(s32); };
@@ -664,11 +664,11 @@ extern "C" void fn_80260954(s32 arg0) {
               result = runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1);
               switch (result) {
               case -2:
-                  fn_80260DC4((s32)&sp8, -1);
+                  safeDeleteObject13((s32)&sp8, -1);
                   result = -2;
                   goto result_done;
               case -1:
-                  fn_80260DC4((s32)&sp8, -1);
+                  safeDeleteObject13((s32)&sp8, -1);
                   result = -1;
                   goto result_done;
               default:
@@ -721,7 +721,7 @@ extern "C" void fn_80260954(s32 arg0) {
           }
       }
 #pragma pop
-s32 fn_80260DC4(s32 object, s32 deleteFlag) {
+s32 safeDeleteObject13(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
