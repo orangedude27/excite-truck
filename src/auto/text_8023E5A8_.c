@@ -195,9 +195,9 @@ void startMemoryUiFlow(int mode) {
         strcpy(c, base + 0x238);
         break;
     }
-    gMemoryUiGroupFlags = 0;
-    *((char *)&gMemoryUiGroupFlags + 2) = 0;
-    *((char *)&gMemoryUiGroupFlags + 1) = 0;
+    ((u8 *)&gMemoryUiGroupFlags)[0] = 0;
+    ((u8 *)&gMemoryUiGroupFlags)[2] = 0;
+    ((u8 *)&gMemoryUiGroupFlags)[1] = 0;
     hdr[2] = 1; hdr[1] = 0; hdr[0] = 0;
     switch (mode) {
     case 2:
@@ -206,9 +206,9 @@ void startMemoryUiFlow(int mode) {
     case 1:
         hdr[1] = 1;
     case 10:
-        gMemoryUiGroupFlags = 1;
-        *((char *)&gMemoryUiGroupFlags + 2) = 1;
-        *((char *)&gMemoryUiGroupFlags + 1) = 1;
+        ((u8 *)&gMemoryUiGroupFlags)[0] = 1;
+        ((u8 *)&gMemoryUiGroupFlags)[2] = 1;
+        ((u8 *)&gMemoryUiGroupFlags)[1] = 1;
         break;
     case 5:
         hdr[0] = 1;
@@ -217,14 +217,14 @@ void startMemoryUiFlow(int mode) {
     case 6:
         hdr[1] = 1;
         hdr[2] = 0;
-        *((char *)&gMemoryUiGroupFlags + 2) = 1;
-        *((char *)&gMemoryUiGroupFlags + 1) = 1;
+        ((u8 *)&gMemoryUiGroupFlags)[2] = 1;
+        ((u8 *)&gMemoryUiGroupFlags)[1] = 1;
         break;
     case 9:
         hdr[1] = 1;
     case 7:
     case 8:
-        gMemoryUiGroupFlags = 1;
+        ((u8 *)&gMemoryUiGroupFlags)[0] = 1;
         lbl_8055F1C8 = KERNEL_GetTimeMs() + 100;
         break;
     }
