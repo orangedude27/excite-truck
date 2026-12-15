@@ -15,14 +15,14 @@ extern void fn_8000D838(void *);
 extern void destroyRegisteredGlobalObject(void);
 extern void __register_global_object(void *, void *, void *);
 extern int lbl_8034F3B0[];
-extern int lbl_8055D360;
+extern int sBufferStaticDtorRecord;
 extern int lbl_8055D368;
 
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
 void initGlobalBufferStatic(void) {
-    fn_8000D838(&lbl_8055D360);
+    fn_8000D838(&sBufferStaticDtorRecord);
     sState_8034F3B0[0] = 0;
     sState_8034F3B0[2] = 0;
     sState_8034F3B0[1] = 0x7B;
