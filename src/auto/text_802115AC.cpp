@@ -2596,7 +2596,7 @@ extern "C" void fn_80215500(void) {
 
 #pragma push
 #pragma scheduling 603
-extern "C" void fn_80215504(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
+extern "C" void drawRecordText(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
 {
   drawTextIntArgs(*((s32 *) (((u8 *) arg0) + 8)), arg1, arg2, 0, arg4, arg5, *((s32 *) (((u8 *) arg0) + 4)), arg6, 0, 1.0f);
 }
