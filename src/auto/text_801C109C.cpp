@@ -25,7 +25,7 @@ extern float lbl_80562934, lbl_80562938, lbl_8056293C, lbl_80562940, lbl_8056294
 
 extern "C" void fn_801C1218(void *);
 extern "C" void fn_801C1364(int);
-extern "C" void fn_801C1320(void*);
+extern "C" void fillParticleSimOutputs(void*);
 extern "C" void fn_801C1B60(int);
 extern "C" int operatorNew(int, int *);
 extern int initParticleSim(int, int, int, int);
@@ -166,7 +166,7 @@ check:
         goto loop;
 }
 #pragma opt_common_subs reset
-void fn_801C1320(void *arg0) {
+void fillParticleSimOutputs(void *arg0) {
     /* Fill all output vectors (+0x2C array, count +0x14, stride 12) with vec3 at +0x3C. */
     #define outCount (*(int *)((char *)arg0 + 0x14))
     #define outBase  (*(char * volatile *)((char *)arg0 + 0x2C))
@@ -476,14 +476,14 @@ extern void fn_801C1B60(int);
 #pragma force_active on
 void fn_801C1218(void *);
 void fn_801C1364(int);
-void fn_801C1320(void*);
+void fillParticleSimOutputs(void*);
 void fn_801C1B60(int arg0);
 extern "C" void fn_801C1218(void *);
 extern "C" void fn_801C1364(int);
-extern "C" void fn_801C1320(void*);
+extern "C" void fillParticleSimOutputs(void*);
 #define IntegrateParticles fn_801C1218  // advance particle positions from velocity/acceleration
 #define SolveConstraints   fn_801C1364  // two passes of link/distance constraint corrections
-#define WriteOutputs       fn_801C1320  // fill the output vectors
+#define WriteOutputs       fillParticleSimOutputs  // fill the output vectors
 #pragma dont_inline on
 // Run one particle-simulation step: integrate positions, solve constraints, then write outputs.
 extern "C" void fn_801C1B60(int state) {
