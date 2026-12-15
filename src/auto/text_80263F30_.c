@@ -1372,10 +1372,8 @@ extern void checkFadeOutTrailDone(void);
 
 /* True when a credits transition is pending (the current object's +0x20 flag) or the credits are skippable; false otherwise. */
 int creditsAdvanceRequested(void) {
-#define currentObject gCreditsObject
-#define gCreditsSkipFlag creditsSkipFlag
     int result = 1;
-    void *obj = currentObject;
+    void *obj = gCreditsObject;
     int transitionPending = 0;
 
     if (obj != 0 && *((unsigned char *)obj + 0x20) != 0) {
@@ -1384,13 +1382,11 @@ int creditsAdvanceRequested(void) {
     if (transitionPending != 0) {
         goto done;
     }
-    if (gCreditsSkipFlag == 0) {
+    if (creditsSkipFlag == 0) {
         result = 0;
     }
 done:
     return result;
-#undef currentObject
-#undef gCreditsSkipFlag
 }
 
 int fn_80265B9C(int object, int deleteFlag) {
