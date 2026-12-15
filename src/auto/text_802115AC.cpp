@@ -136,7 +136,7 @@ extern "C" s32 stampGetFrameCount(s32);
 extern "C" s32 gxCanvasDrawStamp(s32, s32, s32, s32, s32);
 extern "C" s32 loadTransitionFile(void *);
 extern "C" char sNoActiveWindowMessage[];
-extern "C" char lbl_8033D268[];
+extern "C" char sTransoutDir[];
 extern "C" char lbl_8055B810;
 #define TRANSITION_DIR_IN lbl_8055B810  // "transin": directory holding the enter-transition scripts
 
@@ -1971,11 +1971,11 @@ extern "C" s32 uiWindowSetNodeContext(s32, s32);
 extern "C" s32 buildPathInDir(const void*, s32, void*, s32);
 extern "C" s32 loadTransitionFile(void*);
 extern "C" char sNoActiveWindowMessage[];
-extern "C" char lbl_8033D268[];
+extern "C" char sTransoutDir[];
 #pragma push
 #pragma dont_inline on
 extern "C" void loadTransitionOut(s32 fileName) {
-#define TRANSIT_DIR_OUT lbl_8033D268
+#define TRANSIT_DIR_OUT sTransoutDir
     char path[0x64];
     /* RealName: LoadTransitionOut - build "transout\<name>" from fileName
      * (dropping its extension) into path and hand it to the transition loader. */
