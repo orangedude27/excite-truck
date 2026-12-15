@@ -70,7 +70,7 @@ int handleTuneDashKey(void);
 int dispatchInputEvent(int);
 /* RealName: unknown (rename_symbol unavailable). Returns 1 if handleTuneDashKey reports
  * a blocking condition, otherwise forwards to dispatchInputEvent. */
-int fn_8000ACDC(int arg0) {
+int handleTuneDashOrInput(int arg0) {
 #define IsUiInputBlocked handleTuneDashKey
 #define ForwardMenuInput dispatchInputEvent
     if (IsUiInputBlocked() != 0) {
