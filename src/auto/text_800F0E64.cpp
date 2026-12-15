@@ -343,13 +343,13 @@ extern "C" const char lbl_80326C7C[];
 extern "C" const char lbl_80326C58[];
 extern "C" void fn_800FB358(void *);
 extern "C" s32 deleteStrmElementIfDeleting(s32, s32);
-extern "C" void clearSoundBackref(void **arg0) {
-    void *p = *arg0;
+/* Clear the sound's back-reference (if it still points at this slot), then clear the slot. */ extern "C" void clearSoundBackref(void **slot) {
+    void *sound = *slot;
     /* Clear the sound's back-reference (if it still points here), then the handle. */
-    if (p && *(void **)((char *)p + 0x1E0) == arg0)
-        *(void **)((char *)p + 0x1E0) = 0;
-    if (*arg0)
-        *arg0 = 0;
+    if (sound && *(void **)((char *)sound + 0x1E0) == slot)
+        *(void **)((char *)sound + 0x1E0) = 0;
+    if (*slot)
+        *slot = 0;
 }
 
 /* Set envelope sustain level (valid range 0-16); panics on out-of-range value. */
