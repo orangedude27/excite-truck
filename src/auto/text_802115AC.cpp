@@ -46,7 +46,7 @@ extern "C" void HomeMenu_setMode(int);
 extern "C" void stringListDestroy(s32, s32);
 extern "C" void uiTableDestroy(s32, s32);
 extern "C" void fn_8022DB94(s32, s32);
-extern "C" void fn_8022DD38(s32, s32);
+extern "C" void destroyNameTable(s32, s32);
 extern "C" void fn_8021676C(void);
 extern "C" void fn_8022A7D0(void);
 extern "C" void shutdownMusicSystem(void);
@@ -480,7 +480,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (lbl_8055EF28 != 0) { stringListDestroy(lbl_8055EF28, 1); lbl_8055EF28 = 0; } /* 8 entries */
     if (lbl_8055EF2C != 0) { uiTableDestroy(lbl_8055EF2C, 1); lbl_8055EF2C = 0; }
     if (lbl_8055EF30 != 0) { fn_8022DB94(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
-    if (lbl_8055EF34 != 0) { fn_8022DD38(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
+    if (lbl_8055EF34 != 0) { destroyNameTable(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
     /* Back down the three subsystems startUIMusic, fn_8022A5E4 and resetUiWindowGroupState started. */
     fn_8021676C();
     fn_8022A7D0();

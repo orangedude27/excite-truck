@@ -412,7 +412,7 @@ check:
     return dest;
 }
 #pragma pop
-void *fn_8022DD38(void *arg0, int arg1) {
+void *destroyNameTable(void *arg0, int arg1) {
 #define mCount ((char *)arg0 + 0x40)
 #define DeleteObject fn_80128668
     /* Reset the object's count to zero and optionally delete it, returning the object. */
