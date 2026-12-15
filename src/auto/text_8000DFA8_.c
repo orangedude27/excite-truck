@@ -268,7 +268,7 @@ void loadContinuePromptArtSet(const char *resourceName) {
     gContinuePromptArtSet = ArtSetGet(resourceName);
 }
 
-void fn_8000F40C(void) {
+void releaseContinuePromptArtSet(void) {
     /* Release the global ArtSet created by loadContinuePromptArtSet and clear its pointer. */
     if (gContinuePromptArtSet != 0) {
         releaseArtSet(gContinuePromptArtSet);
@@ -616,7 +616,7 @@ extern "C" void shutdownUiModule(void) {
         }
     }
     saveDataObject = 0;
-    fn_8000F40C();  /* release the global ArtSet */
+    releaseContinuePromptArtSet();  /* release the global ArtSet */
     fn_8000F464();  /* release the cached ArtSet */
     releaseInterludeBannerResources();  /* free the interlude banner resources */
     fn_8000F1B4();  /* unload the arrow model */
