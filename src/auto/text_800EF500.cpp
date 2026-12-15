@@ -3306,11 +3306,11 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800EF804(void* self,
     OSRestoreInterrupts(interruptLevel);
 }
 
-extern "C" void setVolumeAtomic(void* object, f32 value) {
+/* Atomically stores a volume value at offset 0x20 of a sound object with interrupts disabled. */ extern "C" void setVolumeAtomic(void* soundObj, f32 volume) {
     /* Set the float field at offset 0x20 of object with interrupts disabled. */
-    u32 level = OSDisableInterrupts();
-    *(f32*)((u8*)object + 0x20) = value;
-    OSRestoreInterrupts(level);
+    u32 irqLevel = OSDisableInterrupts();
+    *(f32*)((u8*)soundObj + 0x20) = volume;
+    OSRestoreInterrupts(irqLevel);
 }
 
 extern "C" void fn_800EF8B8(void* object, f32 value) {
