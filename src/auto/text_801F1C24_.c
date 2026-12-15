@@ -111,19 +111,12 @@ int *getTMHParamValueField(int params) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
+/* Allocate the 4-byte "Generic" scene object (tag genericAllocTag) and point it at genericVtable. */
 void createGenericObject(void) {
-#define RegisterClassSlot operatorNew
-#define GenericTag genericAllocTag
-#define GenericVtable genericVtable
-    /* Register the "Generic" class: look up its 4-byte slot in the class
-       registry and install its vtable there. */
-    void **slot = (void **)RegisterClassSlot(4, (void *)&GenericTag);
-    if (slot != 0) {
-        *slot = (void *)&GenericVtable;
+    void **object = (void **)operatorNew(4, (void *)&genericAllocTag);
+    if (object != 0) {
+        *object = (void *)&genericVtable;
     }
-#undef RegisterClassSlot
-#undef GenericTag
-#undef GenericVtable
 }
 
 void *createPointFacing(void) {
