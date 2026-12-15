@@ -252,7 +252,7 @@ float PSVECDotProduct(float *, float *, float);
 
 extern void *DrawList_getCurrentMatrix(void);
 extern float PSVECDotProduct(float *, float *, float);
-extern void copyTransformFields(void *, void *);
+extern void copyTransformFields();
 extern void fn_802DAC54(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
