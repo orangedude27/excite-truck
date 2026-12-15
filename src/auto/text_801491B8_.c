@@ -256,6 +256,7 @@ extern f64 fn_8002EFB4(f64, f64);
 extern s32 hudDrawWidgetArt(void *, void *, void *, s32);
 extern s32 lerpPackedColor(s32, s32, f32, f32, f32, f32);
 typedef struct { s32 v[4]; } S4_80149234;
+typedef struct { s32 v[4]; } ColorQuad;
 extern s32 sColorPalette[];
 extern f32 sZeroDepth;
 extern f64 lbl_805615D8;
