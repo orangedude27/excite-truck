@@ -570,7 +570,7 @@ void fn_801C3D88(void *arg0) {
 }
 
 void resetTypeTableSelection(void);
-void fn_801C4AD0(void) {
+void resetDebugActionTimeline(void) {
     /* Reset the debug overlay: clear the timeline, filter flags and pending
      * timer (sPendingBannerState, -999 = inactive), reset the time base, then rescan
      * the event-type table via resetTypeTableSelection. */

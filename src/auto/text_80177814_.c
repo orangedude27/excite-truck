@@ -1081,7 +1081,7 @@ extern void initPhobPools(void);
 extern void fn_801B8318(void);
 extern void InitAlarmEventQueue(void);
 extern void fn_801C1B9C(void);
-extern void fn_801C4AD0(void);
+extern void resetDebugActionTimeline(void);
 extern void initDebugTimeline(void);
 extern void activateStatManager(void);
 extern void fn_801CEC80(void);
@@ -1172,7 +1172,7 @@ void fn_80178DD4(int arg0)
   __AXFXGetLfoSinTable_801769CC();
   initDeitySlots();
   PumpSystemTasks();
-  fn_801C4AD0();
+  resetDebugActionTimeline();
   fn_8020C41C();
   loadFeedbackSfx();
   fn_801C1B9C();
