@@ -154,7 +154,7 @@ void *findGridCell(s32, s32, s32);
    (centerX, centerY). halfSpan is the box half-size (rounded toward -infinity);
    cornerFlags bit 0 offsets x by +halfSpan instead of -halfSpan, bit 1 does the
    same for y. Both coordinates are truncated to s16 before the grid lookup. */
-void *fn_802B8EB8(s32 centerX, s32 centerY, u32 span, s32 cornerFlags) {
+void *findRoadGridCornerCell(s32 centerX, s32 centerY, u32 span, s32 cornerFlags) {
     s32 roundBias = (s32)(span >> 31);
     s32 biasedSpan = roundBias + span;
     s32 halfSpan = biasedSpan >> 1;
@@ -456,7 +456,7 @@ void fn_802B9108(short arg0) {
                     frame.itemCap = 0x40;
                     frame.itemCount = 0;
                     for (corner = 0; corner < 4; corner++) {
-                        void **cell = ((void **(*)(s16, s16, s32, s32))fn_802B8EB8)((s16)gx, (s16)gy, sz0, corner);
+                        void **cell = ((void **(*)(s16, s16, s32, s32))findRoadGridCornerCell)((s16)gx, (s16)gy, sz0, corner);
                         void **p = (void **)*cell;
                         while (*p != 0) {
                             void *item = *p;
