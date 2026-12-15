@@ -764,7 +764,7 @@ void constructDefaultSubtaskTmgr(void) {
     constructSubtaskTmgr(0);
 }
 
-int fn_801B8A8C(int object, int deleteFlag) {
+int deleteObjectIfHeapFlagged(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
