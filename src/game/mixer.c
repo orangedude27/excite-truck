@@ -212,8 +212,7 @@ void initSoundMixer(int initBackends) {
     registerIdentCallback((void *)identEventCallback);
 }
 #pragma pop
-/* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ int deleteMixerObjectAndReturn(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
+/* Deleting-destructor helper: free the object through operator delete (fn_80128668) when deleteFlag is positive, then return it. */ int deleteMixerObjectAndReturn(int object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
