@@ -2514,18 +2514,19 @@ extern "C" void fn_800E550C(void *voice, float value) {
     }
 }
 
-extern "C" void setVoiceVolume(void *arg0, float arg1) {
+/* Clamps an AxVoice volume value to [0,1] and stores it at +0x138, setting dirty flag 0x40 at +0x123 if it changed. */
+extern "C" void setVoiceVolume(void *voice, float volume) {
     float clamped;
-    if (arg1 > panMax) {
+    if (volume > panMax) {
         clamped = panMax;
-    } else if (arg1 < volumeMin) {
+    } else if (volume < volumeMin) {
         clamped = volumeMin;
     } else {
-        clamped = arg1;
+        clamped = volume;
     }
-    float *field = (float *)((char *)arg0 + 0x138);
+    float *field = (float *)((char *)voice + 0x138);
     if (clamped != *field) {
-        unsigned char *flags = (unsigned char *)arg0 + 0x123;
+        unsigned char *flags = (unsigned char *)voice + 0x123;
         *field = clamped;
         *flags |= 0x40;
     }
