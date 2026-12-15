@@ -273,13 +273,13 @@ extern "C" void fn_8027E908(void) {
 #pragma pop
 
 extern "C" void destroyCareerManager(void) {
-    /* Destroy the global object at gCareerManager if present, then clear it. */
+    /* Destroy the singleton career manager object, if present, and clear the global pointer. */
     class Obj {
     public:
         virtual void destroy(int);
     };
     if (gCareerManager != 0) {
-        ((Obj*)gCareerManager)->destroy(1);
+        ((Obj *)gCareerManager)->destroy(1);
     }
     gCareerManager = 0;
 }
