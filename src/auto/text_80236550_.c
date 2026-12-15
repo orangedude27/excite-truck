@@ -5,7 +5,7 @@ extern unsigned char gTimerPaused;
 extern char gTimerActive;
 extern int gTimerBaseMs;
 extern int gTimerSampleMs;
-extern float lbl_805636D0;
+extern float kMillisecondsPerSecond;
 extern double lbl_805636D8;
 extern char lbl_803408D8[];
 int KERNEL_GetTimeMs(void);
@@ -26,7 +26,7 @@ void initTimer(void);
 float getActiveTimeSeconds(void) {
 #define timeBase gTimerBaseMs
 #define pauseTime gTimerSampleMs
-#define msPerSecond lbl_805636D0
+#define msPerSecond kMillisecondsPerSecond
     /* Return the accumulated active time in seconds; the timer counts milliseconds. */
     return (float)(pauseTime - timeBase) / msPerSecond;
 #undef timeBase
