@@ -1767,7 +1767,7 @@ extern s32 lbl_8055F058;
 extern void releaseFontBlock(s32);
 extern char lbl_80340614[];
 extern u32 strlen(const char *);
-s32 fn_802344B0(void) {
+s32 textQueueIsAllocated(void) {
     /* Return 1 if the text-queue buffer is allocated, 0 otherwise (neg/or/shift is a != 0 test). */
     s32 textQueue = lbl_8055F06C;
     u32 nonzero = (u32)(-textQueue) | (u32)textQueue;

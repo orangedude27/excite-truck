@@ -4,7 +4,7 @@
 
 extern void drawTextCentered(int, int, const char *, int, int);
 extern int fontGlyphHeight(int); /* fontHeight: a font's height byte (u8 at font+4) */
-extern int fn_802344B0(void);
+extern int textQueueIsAllocated(void);
 extern int fn_802346C8(void);
 extern int fn_802344C4(int);
 extern int DrawList_ResetAndBeginMode2(int);
@@ -40,7 +40,7 @@ void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
 {
   int halfWidth;
   int halfHeight;
-  if (fn_802344B0() == 0)
+  if (textQueueIsAllocated() == 0)
   {
     goto long_text;
   }
@@ -113,7 +113,7 @@ void unloadUiFont(void) {
 /* Close the overlay/debug text pass: if any lines are still queued, render
  * (flush) them now, then clear the pass-active flag and disable queuing.
  * The matching opener is beginOverlayTextPass. */
-#define text_queue_has_lines fn_802344B0
+#define text_queue_has_lines textQueueIsAllocated
 #define text_queue_flush     fn_802346C8
 #define text_pass_active     gTextPassActive
 #define text_queue_enable    fn_802344C4
