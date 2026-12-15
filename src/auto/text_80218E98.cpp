@@ -1598,7 +1598,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021A650(void *self, 
     return self;
 }
 
-extern "C" void fn_8021A6A8(void *arg0) {
+extern "C" void updateCachedOverlayQuad(void *arg0) {
     /* RealName: ReleaseCachedDisplayObject (finalizes and frees the cached object at offset 0x244, if present). */
     s32 cachedObject = *(s32 *)((u8 *)arg0 + 0x244);
     if (cachedObject != 0) {
