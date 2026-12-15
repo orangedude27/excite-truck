@@ -17,7 +17,7 @@ extern void *gTimedActionTarget;
 extern s32 fn_802E8D84(void);
 extern u8 lbl_80341CC8[];
 extern u8 gMemoryUiGroupFlags[3];
-extern s32 lbl_8055F1C8;
+extern s32 gMemoryUiTimeoutMs;
 extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
 extern s32 KERNEL_GetTimeMs(void);
@@ -137,7 +137,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
 
 extern unsigned char lbl_80341CC8[];
 extern unsigned char lbl_8055BCA8, lbl_8055BCB0, lbl_8055BCB8;
-extern int lbl_8055F1C8;
+extern int gMemoryUiTimeoutMs;
 extern unsigned char lbl_8055BAC0, lbl_8055BCA0, lbl_8055BCC0, lbl_8055BCC8, lbl_8055BCD0, lbl_8055BCD8, lbl_8055BCE0, lbl_8055BCE8, lbl_8055BCF0, lbl_8055BCF8, lbl_8055BD00, lbl_8055BD08;
 extern int lbl_804987E0[5];
 extern unsigned char lbl_802FA294[];
@@ -225,7 +225,7 @@ void startMemoryUiFlow(int mode) {
     case 7:
     case 8:
         ((u8 *)&gMemoryUiGroupFlags)[0] = 1;
-        lbl_8055F1C8 = KERNEL_GetTimeMs() + 100;
+        gMemoryUiTimeoutMs = KERNEL_GetTimeMs() + 100;
         break;
     }
     table[0] = (int)&lbl_8055BAC0; table[1] = 8; table[2] = (int)refreshMemoryUiWindowGroups;
@@ -285,8 +285,8 @@ void refreshMemoryUiWindowGroups(void) {
 #pragma scheduling on
 s32 fn_8023ECF8(void) {
     /* Timeout check: true once the milliseconds-since-boot clock (KERNEL_GetTimeMs)
-       has passed the deadline in lbl_8055F1C8, set earlier to now + 100 ms. */
-    return lbl_8055F1C8 < KERNEL_GetTimeMs();
+       has passed the deadline in gMemoryUiTimeoutMs, set earlier to now + 100 ms. */
+    return gMemoryUiTimeoutMs < KERNEL_GetTimeMs();
 }
 
 extern unsigned char lbl_8055B860;
