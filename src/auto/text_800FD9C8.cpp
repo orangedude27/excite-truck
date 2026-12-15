@@ -12,13 +12,13 @@ extern "C" void deleteStrmElementIfDeleting(void);
 extern "C" void __ct__Q44nw4r3snd6detail10BasicSoundFv(void*);
 extern "C" void __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void*, void*);
 extern "C" u8 lbl_80326D00[16];
-extern "C" void fn_800FDE28(void* arg0);
+extern "C" void detachSoundHandle(void* arg0);
 extern "C" u32 lbl_8055DE70;
 
 extern "C" u32 lbl_8055DE70;
 extern "C" char lbl_80326C88[];
 extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl(void*, void*, s32, s32, s32, s32, s32);
-extern "C" void fn_800FDE28(void* arg0);
+extern "C" void detachSoundHandle(void* arg0);
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void* this_, u32 a);
 extern "C" void __array_delete(void* arg0, void* arg1, s32 arg2, s32 arg3);
 extern "C" void fn_80128668(void* arg0);
@@ -186,10 +186,10 @@ extern "C" s32 fn_800FDDE8(void* sound) {
 }
 
 /* Detach this stream sound from its SoundHandle: pass the handle stored at
- * +0x5F4 to SoundHandle::DetachSound (fn_800FDE28), which clears the handle
+ * +0x5F4 to SoundHandle::DetachSound (detachSoundHandle), which clears the handle
  * and the sound's back-reference to it. */
 extern "C" void fn_800FDDFC(void* sound) {
-    fn_800FDE28(*(void**)((u8*)sound + 0x5F4));
+    detachSoundHandle(*(void**)((u8*)sound + 0x5F4));
 }
 
 /* Return the address of the embedded StrmPlayer (at +0xD8 of the StrmSound object). */

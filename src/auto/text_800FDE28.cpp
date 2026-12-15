@@ -91,7 +91,7 @@ extern "C" u32 fn_800FEB9C(void);
 /* Detaches a sound handle from its owner: if the sound held at *handle still
  * references this handle through its back-reference at +0x5F4, clear that
  * back-reference, then clear the handle itself. (nw4hbm SoundHandle detach) */
-extern "C" void fn_800FDE28(void *handle) {
+extern "C" void detachSoundHandle(void *handle) {
     void *sound = *(void **)handle;
     if (sound && *(void **)((u8 *)sound + 0x5F4) == handle) {
         *(void **)((u8 *)sound + 0x5F4) = NULL;
