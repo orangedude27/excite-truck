@@ -10,7 +10,11 @@ typedef struct Obj801D8FF8 {
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void destroyGlobalObject(void);
-extern unsigned char lbl_804422D8[];
+unsigned int lbl_804422D8[5] = {0};
+static unsigned int sPad_804422EC[9] = {0};
+static float sValues_80442310[34] = {0};
+static unsigned int sDtorLink_80442398[3] = {0};
+static unsigned int sGlobalObj_804423A4[3 + 0x40] = {0};
 extern int lbl_8055E948;
 extern int lbl_8055E950;
 extern float lbl_80562B24;
