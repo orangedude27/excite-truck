@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern int lbl_8055E0C8;
 extern int lbl_802EE7E0[3];
 extern int lbl_8042F778[3];
-void fn_8013790C(void) {
+void staticInitGlobalObjects(void) {
     /* Initializes lbl_8055E0C8 and copies 3 words from lbl_802EE7E0 to lbl_8042F778. */
     int *source;
     int *destination;
@@ -19,5 +19,5 @@ void fn_8013790C(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8013790C_0)(void) = fn_8013790C;
+__declspec(section ".ctors") void (* const _ctor_fn_8013790C_0)(void) = staticInitGlobalObjects;
 #pragma force_active reset
