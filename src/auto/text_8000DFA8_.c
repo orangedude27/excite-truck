@@ -223,7 +223,8 @@ void fn_8000F2A8(s32 fileId0, s32 fileId1) {
     gHudList1 = ArtSetGet(fileId1);
 }
 
-/* Releases the two refcounted file handles stored in gHudList0 and gHudList1, if set. */
+/* Release the art set of each HUD display list (word 0 of gHudList0 and gHudList1,
+ * loaded by fn_8000F2A8); a null word 0 means that list's art was never loaded. */
 void releaseHudArtSets(void) {
     if (gHudList0 != 0) releaseArtSet(gHudList0);
     if (gHudList1 != 0) releaseArtSet(gHudList1);
