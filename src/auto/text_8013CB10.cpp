@@ -4767,13 +4767,13 @@ extern "C" s32 fn_801443F8(void) { return 0; }
 extern "C" s32 fn_80144400(void) { return 0; }
 
 /* Empty destructor of this vtable's class -- nothing to release, so it is a
- * bare 'blr'.  Its deleting-destructor helper follows as fn_8014440C. */
+ * bare 'blr'.  Its deleting-destructor helper follows as deleteTrivialObjectIfDeleting2. */
 extern "C" void fn_80144408(void) {
 
 }
 
 extern "C" void fn_80128668(void);
-extern "C" s32 fn_8014440C(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteTrivialObjectIfDeleting2(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;
