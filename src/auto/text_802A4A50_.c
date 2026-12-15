@@ -76,7 +76,7 @@ void generateParticlePoints(void *);
 extern s32 gSnowSystem;
 extern s32 gRainSystem;
 extern f32 sWeatherDeltaTime;
-s32 fn_802A6A44(s32 *);
+s32 initRainEmitter(s32 *);
 void initSnowEmitter();
 void scatterAllMistItems(void);
 extern s32 mistItemTable[];
@@ -234,7 +234,7 @@ extern "C" void initWeatherResources(void) {
 /* Reinitialize the weather subsystems: reset the active rain system and snow
  * system through their init helpers, then refresh every registered mist item. */
 void resetWeatherSystems(void) {
-    if (gRainSystem != 0) fn_802A6A44((s32 *)gRainSystem);
+    if (gRainSystem != 0) initRainEmitter((s32 *)gRainSystem);
     if (gSnowSystem != 0) ((void (*)(void *))initSnowEmitter)((void *)gSnowSystem);
     scatterAllMistItems();
 }
@@ -1299,7 +1299,7 @@ s32 fn_802A6944(s32 arg0, s32 arg1, s32 arg2) {
     object[2] = arg1;
     object[3] = RegisterTextureByName((void *)lbl_8055CBC0, 0);
     object[4] = arg2;
-    fn_802A6A44(object);
+    initRainEmitter(object);
     return arg0;
 }
 /* Destroying-destructor for the rain system: release its texture ref, free its owned buffer, and optionally delete the object */ void *destroyRainSystem(void *self, s32 deleteFlag) {
@@ -1321,7 +1321,7 @@ extern f32 lbl_8056485C;
 extern f32 kDefaultRangeMax;
 s32 generateEffectSamples(void *, f32, f32, f32);
 #pragma scheduling off
-s32 fn_802A6A44(s32 *arg0) {
+s32 initRainEmitter(s32 *arg0) {
     f32 zero = lbl_80564858;
     f32 unit = lbl_8056485C;
     f32 half = lbl_80564850;
