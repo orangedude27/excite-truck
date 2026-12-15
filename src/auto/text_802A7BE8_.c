@@ -49,7 +49,7 @@ void fn_802A7C64(void) {
 
 void CarMarkers_Draw(void);
 void CarMarkers_DrawIfAllowed(void) {
-    #define dbgIsEnabled      fn_801C5B60
+    #define dbgIsEnabled      isDebugModeEnabled
     #define dbgGetModeObj     getSceneState
     #define dbgDrawCarMarkers CarMarkers_Draw
     /* Draw the car markers only while debug mode is off and the game mode word

@@ -1557,7 +1557,7 @@ void fn_80186DE4(void) {
 }
 
 extern void fn_80190E6C(void);
-extern int fn_801C5B60(void);
+extern int isDebugModeEnabled(void);
 extern void fn_80196A9C(void);
 extern void fn_801C56AC(void);
 extern void **getArenaMaster(void);
@@ -1652,7 +1652,7 @@ void updateVehiclePhysics(void) {
     char *r19;
 
     fn_80190E6C();
-    if (fn_801C5B60()) return;
+    if (isDebugModeEnabled()) return;
     fn_80196A9C();
     fn_801C56AC();
     r18 = getArenaMaster();

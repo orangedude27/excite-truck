@@ -745,7 +745,7 @@ void updateDriverControls(f32 dt) {
 
 extern int isPhysicsReady(void);
 extern int isReplayMode(void);
-extern int fn_801C5B60(void);
+extern int isDebugModeEnabled(void);
 extern void RjoySetRumbleLevel(int, float, float);
 extern void fn_802E85A8(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);
@@ -756,7 +756,7 @@ extern float lbl_80561C60;
 /* When the object is active (physics not ready, not in blocked modes), scales its stored rumble parameters and sends them to the rjoy layer; otherwise centers/resets that controller's rumble state. */ void updateRumbleParameters(void *obj) {
     /* Updates rumble/audio parameters from the object's state when active; otherwise resets them. */
     float scaleFactor = lbl_8055A334;
-    if (isPhysicsReady() == 0 && isReplayMode() == 0 && fn_801C5B60() == 0 &&
+    if (isPhysicsReady() == 0 && isReplayMode() == 0 && isDebugModeEnabled() == 0 &&
         *(unsigned char *)((char *)obj + 0x5C) && *(unsigned char *)((char *)obj + 0x350)) {
         float scaledBase = *(float *)((char *)obj + 0x30C) * scaleFactor;
         fn_802E85AC(*(int *)((char *)obj + 8), *(float *)((char *)obj + 0x314) + scaledBase,
@@ -2100,7 +2100,7 @@ int isThrottleActive(void *driver) {
 unsigned char fn_8018184C(void *object) { return ((struct Di718 *)object)->flag344; }
 extern int isPhysicsReady(void);
 extern int isReplayMode(void);
-extern int fn_801C5B60(void);
+extern int isDebugModeEnabled(void);
 extern void RjoySetRumbleLevel(int, float, float);
 extern void fn_802E85A8(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);

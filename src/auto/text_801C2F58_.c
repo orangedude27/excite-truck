@@ -1271,7 +1271,7 @@ void fn_801C56AC(void)
 #pragma pop
 /* Returns the debug-mode-enabled flag stored in sDebugModeEnabled: nonzero while the
  * debug overlay/input mode (toggled via initDebugActionTimeline) is active. */
-s32 fn_801C5B60(void) {
+s32 isDebugModeEnabled(void) {
     return (u8)sDebugModeEnabled;
 }
 
@@ -1360,7 +1360,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
     if (arg1 == 0) {
         lbl_8055E800 += 1;
     }
-    if ((fn_801C5B60() != 0) && ((u8) lbl_8055E80C == 0)) {
+    if ((isDebugModeEnabled() != 0) && ((u8) lbl_8055E80C == 0)) {
         temp_f0 = (f32) (*(f32 *)((char *)(state) + 0x50));
         (*(f32 *)((char *)(&sCurrentDebugMatrix) + 0x24)) = (f32) (*(f32 *)((char *)(state) + 8));
         (*(f32 *)((char *)(&sCurrentDebugMatrix) + 0x28)) = (f32) (*(f32 *)((char *)(state) + 0xC));
@@ -1389,7 +1389,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
         }
         sCurrentFov = temp_f0;
     }
-    if ((fn_801C5B60() == 0) || ((u8) lbl_8055E80C != 0)) {
+    if ((isDebugModeEnabled() == 0) || ((u8) lbl_8055E80C != 0)) {
         return 0;
     }
     if ((s8) lbl_8055E818 == 0) {
@@ -3874,7 +3874,7 @@ void fn_801CA67C(void)
         timeNow = getEventElapsed();
         drawScreenRect(5, 5, 0x109, 0x6e, lbl_8055E7DC);
         fn_80238A74(0xa, 0xa, lbl_80336B00 + 0xe60, -0x100);
-        fn_80238A74(0x6e, 0xa, lbl_80336B00 + (fn_801C5B60() != 0 ? 0xe6c : 0xe78), -1);
+        fn_80238A74(0x6e, 0xa, lbl_80336B00 + (isDebugModeEnabled() != 0 ? 0xe6c : 0xe78), -1);
         sprintf(buffer, lbl_80336B00 + 0xe84, timeNow, lbl_8055E7E4);
         fn_80238A74(0xa, 0x19, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xe98, lbl_8055E7F4, sTimelineEntryCount);

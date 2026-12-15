@@ -325,7 +325,7 @@ void updatePopupSoundState(void);
 void fn_801EA1F0(void);
 int isReplayMode(void);
 void DispatchAlarmEvents(void);
-int fn_801C5B60(void);
+int isDebugModeEnabled(void);
 void updateArenaEventMode(void);
 void fn_801C4CE8(void);
 void fn_801D47F8(void);
@@ -421,7 +421,7 @@ void fn_80177F40(void)
       setMorphAudioWeight(cur, lbl_80561B5C + (lbl_80561B5C * s));
     }
     DispatchAlarmEvents();
-    if (fn_801C5B60() == 0)
+    if (isDebugModeEnabled() == 0)
     {
       updateArenaEventMode();
     }
@@ -430,7 +430,7 @@ void fn_80177F40(void)
     fn_801EA1F0();
     if (other == 0)
     {
-      if (fn_801C5B60() == 0)
+      if (isDebugModeEnabled() == 0)
       {
         updateAIProximity();
       }
