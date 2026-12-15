@@ -3,7 +3,7 @@
 #pragma use_lmw_stmw off
 #pragma small_data off
 extern int sprintf(char *, const char *, ...);
-extern char lbl_8055B958[8];
+extern char gFloatGaugeFormat[8];
 extern float lbl_805635D0;
 extern float sRoundingHalf;
 extern double lbl_805635C8;
@@ -270,7 +270,7 @@ void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float display
 }
 
 /* RealName: FloatGauge_FormatValue. Constants used when printing a gauge value. */
-#define GAUGE_FLOAT_FORMAT lbl_8055B958   /* "%1.*f" */
+#define GAUGE_FLOAT_FORMAT gFloatGaugeFormat   /* "%1.*f" */
 #define GAUGE_ROUND_EPS lbl_805635D0      /* 0.0004: nudges the printed value up */
 #pragma push
 #pragma scheduling invalid_target
