@@ -9453,8 +9453,7 @@ extern "C" void *sJ2DTextBoxVtable[];
 /* deleteCppObject: fn_80128668 wraps MemFreeRing(object, 3) for C++ delete; its rename is blocked (253 units). */
 #define deleteCppObject fn_80128668
 extern "C" s32 deleteObjectIfFlaggedAndReturn(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: delete the object when the delete flag is set, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668((void *)object);
+    if (object != 0 && deleteFlag > 0) deleteCppObject((void *)object);
     return object;
 }
 
