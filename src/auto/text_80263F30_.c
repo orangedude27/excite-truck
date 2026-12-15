@@ -1298,8 +1298,8 @@ extern void fn_80236954(void *);
 extern int fn_8023695C(void *);
 extern void requestSpeakerRefreshSkip(void);
 extern void requestFade(int);
-extern char lbl_803464EC[];
-#define sFadeOutTrailName lbl_803464EC /* "fade_out" trail/achievement name */
+extern char fadeOutTrailName[];
+#define sFadeOutTrailName fadeOutTrailName /* "fade_out" trail/achievement name */
 extern void *gCreditsObject;
 extern unsigned char lbl_8055F450;
 int fn_80128668(void);
@@ -1314,7 +1314,7 @@ void checkFadeOutTrailDone(void) {
     /* Fade-out callback: after updating the trail manager, if the "fade_out" trail exists
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
-    if (fn_8023695C(lbl_803464EC) == 2) {
+    if (fn_8023695C(fadeOutTrailName) == 2) {
         requestSpeakerRefreshSkip();
         requestFade(0);
     }
