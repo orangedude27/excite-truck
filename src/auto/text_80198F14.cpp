@@ -2458,8 +2458,15 @@ public:
 };
 #pragma push
 #pragma scheduling 603
-extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
+extern "C" s32 fn_8019E500(void* arg0_in, void* arg1_in) {
+char *__repair_addr;
+
+    void* arg0;
+    void* arg1;
+    f32 __repair_pin_0;
     u32 copied[12];
+    arg0 = arg0_in;
+    arg1 = arg1_in;
     f32* matrix = (f32*)((VTab1A1E7C*)arg1)->Call();
     copied[0]=((u32*)matrix)[0]; copied[1]=((u32*)matrix)[1];
     copied[2]=((u32*)matrix)[2]; copied[3]=((u32*)matrix)[3];
@@ -2471,14 +2478,15 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
     f32 output[12];
     *(f64*)&rows[0][0]=*(f64*)&copied[0];
     *(u32*)&rows[0][2]=copied[2];
-    rows[0][3]=*(f32*)((u8*)arg1+0x24);
+__repair_addr = (char *)((u8*)arg1+0x24);
+
+    rows[0][3]=*(f32*)(__repair_addr);
     *(f64*)&rows[1][0]=*(f64*)&copied[3];
     *(u32*)&rows[1][2]=copied[5];
     rows[1][3]=*(f32*)((u8*)arg1+0x28);
     *(f64*)&rows[2][0]=*(f64*)&copied[6];
     *(u32*)&rows[2][2]=copied[8];
     rows[2][3]=*(f32*)((u8*)arg1+0x2c);
-    u8* dbg = lbl_80435020;
     s32 result=0;
     for (s32 row=0; row<3; row++) {
         if (row!=1) {
@@ -2489,14 +2497,22 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
             f32 c0=rows[row][0], c1=rows[row][1], c2=rows[row][2];
             f32* arow=rows[next];
             f32 a0=arow[0], a1=arow[1], a2=arow[2];
-            f32 d0=arow[3]-0.75f;
+            f32 d0=arow[3]-(__repair_pin_0 = 0.75f);
             f32* brow=rows[prev];
             f32 b0=brow[0], b1=brow[1], b2=brow[2];
-            f32 d1=brow[3]-0.75f;
-            output[6]=c0; output[7]=c1; output[8]=c2;
-            output[0]=a0; output[1]=a1; output[2]=a2;
-            output[3]=b0; output[4]=b1; output[5]=b2;
-            output[9]=px; output[10]=py; output[11]=pz;
+            f32 d1=brow[3]-(__repair_pin_0 = 0.75f);
+            output[11]=pz;
+            output[10]=py;
+            output[9]=px;
+            output[8]=c2;
+            output[7]=c1;
+            output[6]=c0;
+            output[5]=b2;
+            output[4]=b1;
+            output[3]=b0;
+            output[2]=a2;
+            output[1]=a1;
+            output[0]=a0;
             for (s32 i=0;i<4;i++) {
                 f32 a=(i&1) ? -1.0f : 1.0f;
                 f32 s0=d0*a;
@@ -2518,8 +2534,8 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
                     *(f32*)(dbg+0x14)=*(f32*)((u8*)arg1+0x14);
                     *(s32*)(dbg+0x20)=0x64;
                     *(s32*)(dbg+0x1c)=0;
-                    *(f32*)(dbg+0x28)=rows[row][3];
                     *(f32*)(dbg+0x24)=0.75f;
+                    *(f32*)(dbg+0x28)=rows[0][3];
                     *(void**)(dbg+0x0)=sTubeShapeVtable;
                 }
                 result=(result | fn_8019D618(dbg,arg0,1,arg1)) != 0;
@@ -2529,7 +2545,7 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
     return result;
 }
 #pragma pop
-extern "C" s32 fn_8019E834(s32 object, s32 shouldDestroy) {
+extern "C" s32 freeObjectWhenRequested(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
