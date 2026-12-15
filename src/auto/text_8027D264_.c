@@ -19,7 +19,7 @@ extern void careerSlotClearedCallback(int, int);
 extern int fn_80128668(void);
 extern int fn_8002F53C(void*, void*, void*, int, int);
 extern void *__dt__Q34nw4r2ef6EffectFv_8027D434(void*, int);
-extern void *fn_8027D674(void*);
+extern void *constructEffectSlot(void*);
 extern void *constructEffectGroupList(void*);
 extern void *destroyEffectGroupList(void*, int);
 extern void *destroyEffectGroupEntry(void *, int);
@@ -218,7 +218,7 @@ int fn_8027D578(int object, int deleteFlag) {
     *(int **)((char *)thisPtr + 0x18) = embeddedEffects;
     *(int *)((char *)thisPtr + 0x20) = 6;
     *(int *)((char *)thisPtr + 0x1C) = 0;
-    fn_8002F53C(embeddedEffects, fn_8027D674, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
+    fn_8002F53C(embeddedEffects, constructEffectSlot, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
     *(char *)((char *)thisPtr + 4) = 0;
     return thisPtr;
 }
@@ -234,7 +234,7 @@ int fn_8027D634(int object, int deleteFlag) {
 /* Constructs an nw4r::ef::Effect object (vtable variant at lbl_80347CF8):
  * installs the vtable, clears the active flag at +0x04, and initializes the
  * embedded 5-entry data block at +0x14. */
-void *fn_8027D674(void *effect)
+void *constructEffectSlot(void *effect)
 {
     char *bytes = (char *)effect;
     *(void **)bytes = lbl_80347CF8;
