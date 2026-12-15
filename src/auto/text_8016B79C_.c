@@ -1494,7 +1494,7 @@ extern s32 fn_8016DE10(s32 *, s32);
 extern void activateSelectedRingSet(void *);
 extern void resetRingSetModels(void *);
 extern void refreshRingSetMapMarker(void *);
-extern void fn_8016E118(void *);
+extern void releaseSetMapMarkerHandle(void *);
 extern void deactivateRingSet(void *);
 extern s32 fn_8016E1A4(s32 *, s32);
 extern void resetChallengeSetEntry(void *, s32);
@@ -1546,7 +1546,7 @@ extern void deactivateRingSet();
         resetChallengeSetEntry((u8 *) obj + 0x30, j);
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x6C); j++)
         deactivateRingSet((void *) fn_8016E1A4((s32 *) M2C_FIELD(obj, s32 *, 0x48), j));
-    fn_8016E118((u8 *) obj + 0x30);
+    releaseSetMapMarkerHandle((u8 *) obj + 0x30);
     entryIdx = M2C_FIELD(obj, s32 *, 0x5C);
     if (entryIdx >= 0 && entryIdx < M2C_FIELD(obj, s32 *, 0x68)) {
         activateSelectedRingSet((u8 *) obj + 0x30);
@@ -1742,7 +1742,7 @@ void resetRingSetModels(void *controller) {
 }
 #pragma scheduling on
 /* Release the stored entry handle at offset 0x24 (if set) and clear it to -1. */
-void fn_8016E118(void *obj)
+void releaseSetMapMarkerHandle(void *obj)
 {
     s32 value = *(s32 *)((u8 *)obj + 0x24);
     if (value != -1) {
@@ -3139,7 +3139,7 @@ extern "C" void fn_80170414(void *arg0) {
                         advanceRouteWaypoint((void *)fn_8016E1A4((s32 *)*(void **)((u8 *)arg0 + 0x48), *(s32 *)((u8 *)arg0 + 0x5C)), (void *)temp_r22);
                     }
                 } else if ((s32) (*(s32 *)((char *)(arg0) + 0x54)) != -1) {
-                    fn_8016E118((u8 *)arg0 + 0x30);
+                    releaseSetMapMarkerHandle((u8 *)arg0 + 0x30);
                 }
             }
             temp_r4_2 = (*(s32 *)((char *)(arg0) + 0x64));
