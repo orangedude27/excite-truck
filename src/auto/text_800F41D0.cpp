@@ -1325,14 +1325,14 @@ extern "C" s32 fn_800F4DC4(s32 object, s32 deleteFlag) {
     return object;
 }
 
-/* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
+/* Deleting-destructor helper: free the C++ object when `shouldDelete` is set, then return it. */
 extern "C" s32 deleteObjectIfDeleting16(s32 object, s32 shouldDelete) {
-#define MemFree fn_80128668
+#define freeCppObject fn_80128668 /* operator delete: MemFreeRing(object, 3) */
     if (object != 0 && shouldDelete > 0) {
-        MemFree();
+        freeCppObject();
     }
     return object;
-#undef MemFree
+#undef freeCppObject
 }
 
 /* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator when the delete flag is positive, then return it. */ extern "C" s32 deleteObjectIfDeleting18(s32 self, s32 deleteFlag) {
