@@ -208,7 +208,7 @@ typedef UINT8 (tBTM_AUTH_COMPLETE_CB) (BD_ADDR bd_addr, DEV_CLASS dev_class,
                                        u8 *bd_name, UINT32 result);
 
 /*
- * btm_cb - the BTM module's control block (lbl_803C0F78) - as this stack lays
+ * btm_cb - the BTM module's control block (btmControlBlock) - as this stack lays
  * it out, with the members the security manager uses named.
  */
 typedef struct {
@@ -238,32 +238,32 @@ typedef struct {
     UINT8   trace_level;                 /* 0x27C0 BTM trace level */
 } tBTM_CB_SEC_VIEW;
 
-#define btm_cb_sec (*(tBTM_CB_SEC_VIEW *)lbl_803C0F78)
+#define btm_cb_sec (*(tBTM_CB_SEC_VIEW *)btmControlBlock)
 
 /*
- * The btm_cb (lbl_803C0F78) members the security manager uses, named from the
+ * The btm_cb (btmControlBlock) members the security manager uses, named from the
  * code that reads them.  Reading them through tBTM_CB_SEC_VIEW instead changes
  * how the compiler allocates registers, so the code keeps the byte offsets and
  * these macros.
  */
-#define btm_cb_cfg_pin_type     (lbl_803C0F78[0x0020]) /* PIN type from BTM_SetPinType() */
-#define btm_cb_security_mode    (lbl_803C0F78[0x1978]) /* BTM_SEC_MODE_*; 3 is secure pairing here */
-#define btm_cb_mode_changed     (lbl_803C0F78[0x197B]) /* security mode was raised for this pairing */
-#define btm_cb_pin_type_changed (lbl_803C0F78[0x197C]) /* PIN type was changed for this pairing */
-#define btm_cb_bonding          (lbl_803C0F78[0x197D]) /* pairing is bringing a link up */
-#define btm_cb_disc_reason      (lbl_803C0F78[0x197E]) /* reason to report when that link drops */
-#define btm_cb_pin_code_len     (lbl_803C0F78[0x197F]) /* length of the PIN below */
-#define btm_cb_pin_code         (lbl_803C0F78 + 0x1980) /* PIN kept for the controller to ask for */
-#define btm_cb_trace_level      (lbl_803C0F78[0x27C0]) /* BTM_TRACE_LEVEL_* */
-#define btm_cb_cfg_pin_code_len (lbl_803C0F78[0x0021]) /* fixed PIN length from BTM_SetPinType() */
-#define btm_cb_cfg_pin_code     (lbl_803C0F78 + 0x0022) /* fixed PIN from BTM_SetPinType() */
-#define btm_cb_p_pin_callback   (lbl_803C0F78 + 0x1910) /* upper-layer PIN request callback slot */
-#define btm_cb_pin_timer        (lbl_803C0F78 + 0x193C) /* PIN request timeout timer */
-#define btm_cb_pin_timer_cback  (lbl_803C0F78 + 0x194C) /* its timeout function */
-#define btm_cb_pairing_bda      (lbl_803C0F78 + 0x1954) /* BDA of the device being paired */
-#define btm_cb_pairing_disabled (lbl_803C0F78[0x1979]) /* upper layer disabled pairing */
-#define btm_cb_connecting_bda   (lbl_803C0F78 + 0x27B4) /* BDA of the device being connected */
-#define btm_cb_connecting_dc    (lbl_803C0F78 + 0x27BA) /* its class of device */
+#define btm_cb_cfg_pin_type     (btmControlBlock[0x0020]) /* PIN type from BTM_SetPinType() */
+#define btm_cb_security_mode    (btmControlBlock[0x1978]) /* BTM_SEC_MODE_*; 3 is secure pairing here */
+#define btm_cb_mode_changed     (btmControlBlock[0x197B]) /* security mode was raised for this pairing */
+#define btm_cb_pin_type_changed (btmControlBlock[0x197C]) /* PIN type was changed for this pairing */
+#define btm_cb_bonding          (btmControlBlock[0x197D]) /* pairing is bringing a link up */
+#define btm_cb_disc_reason      (btmControlBlock[0x197E]) /* reason to report when that link drops */
+#define btm_cb_pin_code_len     (btmControlBlock[0x197F]) /* length of the PIN below */
+#define btm_cb_pin_code         (btmControlBlock + 0x1980) /* PIN kept for the controller to ask for */
+#define btm_cb_trace_level      (btmControlBlock[0x27C0]) /* BTM_TRACE_LEVEL_* */
+#define btm_cb_cfg_pin_code_len (btmControlBlock[0x0021]) /* fixed PIN length from BTM_SetPinType() */
+#define btm_cb_cfg_pin_code     (btmControlBlock + 0x0022) /* fixed PIN from BTM_SetPinType() */
+#define btm_cb_p_pin_callback   (btmControlBlock + 0x1910) /* upper-layer PIN request callback slot */
+#define btm_cb_pin_timer        (btmControlBlock + 0x193C) /* PIN request timeout timer */
+#define btm_cb_pin_timer_cback  (btmControlBlock + 0x194C) /* its timeout function */
+#define btm_cb_pairing_bda      (btmControlBlock + 0x1954) /* BDA of the device being paired */
+#define btm_cb_pairing_disabled (btmControlBlock[0x1979]) /* upper layer disabled pairing */
+#define btm_cb_connecting_bda   (btmControlBlock + 0x27B4) /* BDA of the device being connected */
+#define btm_cb_connecting_dc    (btmControlBlock + 0x27BA) /* its class of device */
 
 /*
  * btm_cb.p_rmt_name_callback[]: the profiles waiting for a remote device's
@@ -273,7 +273,7 @@ typedef struct {
  * hold the offsets.
  */
 #define btm_cb_rmt_name_cb(p)    (*(tBTM_RMT_NAME_CALLBACK **)((p) + 0x192C))
-#define btm_cb_rmt_name_cb_at(i) (*(tBTM_RMT_NAME_CALLBACK **)(lbl_803C0F78 + (i) * 4 + 0x192C))
+#define btm_cb_rmt_name_cb_at(i) (*(tBTM_RMT_NAME_CALLBACK **)(btmControlBlock + (i) * 4 + 0x192C))
 
 /* The HCI Write_Authentication_Enable command (opcode 0x0C20); the game's
    symbol for it still carries the name of the PIN-type helper next to it. */
@@ -395,13 +395,13 @@ typedef struct {
 } tBTA_HH_CB_MATCH;
 
 #define UUSB_CB_DEFINED_EARLY 1
-extern u8 lbl_803C0F78[];
+extern u8 btmControlBlock[];
 extern char lbl_80316464[];
 extern void fn_8007093C(u32, void *);
 extern s32 btsnd_hcic_link_key_neg_reply_800843D8(u8 *);
 extern BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda);
 static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
-    u8 *q = lbl_803C0F78 + 0x34;
+    u8 *q = btmControlBlock + 0x34;
     u32 j = 0;
     for (; j < 4; j++, q += 0x11C) {
         if (q[0x119] && memcmp(q + 8, bda, 6) == 0) return q;
@@ -942,7 +942,7 @@ typedef struct {
     u32 lastAllpassMaxLength[3];
 } AXFX_REVERBHI_EXP_FREE_VIEW;
 
-extern u8 lbl_803C0F78[];
+extern u8 btmControlBlock[];
 extern u8 lbl_80316320[];
 extern char lbl_803164B8[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
@@ -2035,7 +2035,7 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr);
 extern void bta_hh_clean_up_kdev(void *dev_cb);
 
 
-extern u8 lbl_803C0F78[];
+extern u8 btmControlBlock[];
 extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
 extern u8 lbl_8055DC80;
@@ -2088,12 +2088,12 @@ extern void *fn_8007A3A4(void);
 #pragma pop
 
 /* btm_cb.btm_def_link_policy: link policy to ask for on every new ACL link. */
-#define btm_cb_def_link_policy      (*(u16 *)(lbl_803C0F78 + 0x4C4))
+#define btm_cb_def_link_policy      (*(u16 *)(btmControlBlock + 0x4C4))
 /* btm_cb.btm_link_policy_settings: policy settings kept for new ACL links; copied into
    the acl_db entry and written to the controller when the link is set up. */
-#define btm_cb_link_policy_settings (*(u16 *)(lbl_803C0F78 + 0x4C6))
+#define btm_cb_link_policy_settings (*(u16 *)(btmControlBlock + 0x4C6))
 /* btm_cb.p_acl_change_cback: the upper layer's (BTA's) ACL link up/down notification. */
-#define btm_cb_acl_change_cback     (*(void (**)(u8 *, u8 *, u8 *, u8 *, s32))(lbl_803C0F78 + 0x4C8))
+#define btm_cb_acl_change_cback     (*(void (**)(u8 *, u8 *, u8 *, u8 *, s32))(btmControlBlock + 0x4C8))
 
 #pragma push
 #pragma dont_inline off
@@ -2111,7 +2111,7 @@ extern char lbl_80315F24[];
 #pragma opt_lifetimes reset
 
 static __inline u8 *btm_find_dev_by_addr_rssi_80068D68(BD_ADDR bd_addr) {
-    u8 *p_dev_rec = lbl_803C0F78 + 0x34;
+    u8 *p_dev_rec = btmControlBlock + 0x34;
     u32 i;
     for (i = 0; i < 4; i++, p_dev_rec += 0x11C) {
         if (p_dev_rec[0x119] == 0) continue;
@@ -2128,7 +2128,7 @@ static __inline u8 *btm_find_dev_by_addr_rssi_80068D68(BD_ADDR bd_addr) {
 #pragma inline_max_size 10000
 #pragma inline_max_total_size 10000
 static __inline u8 *btm_find_dev_by_addr_80068D68(BD_ADDR bd_addr) {
-    u8 *p_dev_rec = lbl_803C0F78 + 0x34;
+    u8 *p_dev_rec = btmControlBlock + 0x34;
     u32 i;
     for (i = 0; i < 4; i++, p_dev_rec += 0x11C) {
         if (p_dev_rec[0x119] == 0) continue;
@@ -2146,11 +2146,11 @@ static __inline u8 *btm_find_dev_by_addr_80068D68(BD_ADDR bd_addr) {
 extern char lbl_80315FEC[];
 
 /* btm_cb.devcb.p_lnk_qual_cmpl_cb: callback of the outstanding BTM_ReadLinkQuality */
-#define btm_cb_lnk_qual_cmpl_cb (*(tBTM_CMPL_CB **)(lbl_803C0F78 + 0x5FC))
+#define btm_cb_lnk_qual_cmpl_cb (*(tBTM_CMPL_CB **)(btmControlBlock + 0x5FC))
 /* btm_cb.devcb.rssi_timer: the timeout the read-RSSI/link-quality commands share */
-#define btm_cb_rssi_timer       (lbl_803C0F78 + 0x5C8)
+#define btm_cb_rssi_timer       (btmControlBlock + 0x5C8)
 /* btm_cb.acl_db[0]: one tACL_CONN every 0x11C bytes (this build's tACL_CONN is 0x120) */
-#define btm_cb_acl_db           (lbl_803C0F78 + 0x34)
+#define btm_cb_acl_db           (btmControlBlock + 0x34)
 #define BTM_LNK_QUALITY_TRACE_FMT lbl_80315FEC /* "BTM Link Quality Complete: Link Quality %d, hci status 0x%02x" */
 
 #pragma push
@@ -2163,7 +2163,7 @@ extern void btm_chg_all_acl_pkt_types(BOOLEAN start);
 static inline u8 *btm_find_dev_entry(BD_ADDR bd_addr) {
     u8 *p_dev_rec;
     s32 i;
-    p_dev_rec = lbl_803C0F78 + 0x1F30;
+    p_dev_rec = btmControlBlock + 0x1F30;
     i = 0;
     do {
         if ((p_dev_rec[0x76] & 0x80) && memcmp(p_dev_rec + 0x1C, bd_addr, 6) == 0)
@@ -2177,7 +2177,7 @@ static inline u8 *btm_find_dev_entry(BD_ADDR bd_addr) {
 #pragma push
 #pragma dont_inline off
 static inline void btm_stamp_dev_rec(u8 *entry) {
-    tBTM_CB_SEC_VIEW *cb = (tBTM_CB_SEC_VIEW *)lbl_803C0F78;
+    tBTM_CB_SEC_VIEW *cb = (tBTM_CB_SEC_VIEW *)btmControlBlock;
     UINT32 ts = cb->dev_rec_count;
     *(UINT32 *)(entry + 0xC) = ts;
     cb->dev_rec_count = ts + 1;
@@ -2211,15 +2211,15 @@ extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
  * BTM_CB_PAGE_TIMEOUT and btm_cb_sco_pkt_types are re-defined here (identical
  * to their later definitions) so btm_dev_init, which sits above them, can use
  * the project's names. */
-#define btm_cb_hci_cmd_timer (lbl_803C0F78 + 0x574) /* timer waiting on an HCI command reply */
-#define btm_cb_dev_class     (lbl_803C0F78 + 0x648) /* local class of device (3 bytes) */
-#define BTM_CB_PAGE_TIMEOUT  (*(u16 *)(lbl_803C0F78 + 0x64C)) /* page timeout, 0.625 ms slots */
-#define btm_cb_dev_state     (lbl_803C0F78[0x64E])  /* reset/init state, BTM_DEV_STATE_* */
-#define btm_cb_dev_retry     (lbl_803C0F78[0x64F])  /* retries left for the current step */
-#define btm_cb_pkt_types     (*(u16 *)(lbl_803C0F78 + 0x654)) /* supported packet types */
-#define btm_cb_sco_pkt_types (*(UINT16 *)(lbl_803C0F78 + 0x656)) /* supported eSCO packet types */
-#define btm_cb_afh_first     (lbl_803C0F78[0x27BD]) /* AFH bad-frame range, first channel */
-#define btm_cb_afh_last      (lbl_803C0F78[0x27BE]) /* AFH bad-frame range, last channel */
+#define btm_cb_hci_cmd_timer (btmControlBlock + 0x574) /* timer waiting on an HCI command reply */
+#define btm_cb_dev_class     (btmControlBlock + 0x648) /* local class of device (3 bytes) */
+#define BTM_CB_PAGE_TIMEOUT  (*(u16 *)(btmControlBlock + 0x64C)) /* page timeout, 0.625 ms slots */
+#define btm_cb_dev_state     (btmControlBlock[0x64E])  /* reset/init state, BTM_DEV_STATE_* */
+#define btm_cb_dev_retry     (btmControlBlock[0x64F])  /* retries left for the current step */
+#define btm_cb_pkt_types     (*(u16 *)(btmControlBlock + 0x654)) /* supported packet types */
+#define btm_cb_sco_pkt_types (*(UINT16 *)(btmControlBlock + 0x656)) /* supported eSCO packet types */
+#define btm_cb_afh_first     (btmControlBlock[0x27BD]) /* AFH bad-frame range, first channel */
+#define btm_cb_afh_last      (btmControlBlock[0x27BE]) /* AFH bad-frame range, last channel */
 
 #pragma small_data on
 
@@ -2256,7 +2256,7 @@ extern void *fn_8007A3A4(void);
 extern char lbl_803161E0[];
 extern char lbl_80316464[];
 
-/* btm_cb (lbl_803C0F78) members the vendor-specific-event handler uses, kept as
+/* btm_cb (btmControlBlock) members the vendor-specific-event handler uses, kept as
    byte offsets so the compiler still reuses one base register for them. */
 #define vsb_p_vend_spec_cb(b) (*(void (**)(UINT8, UINT8 *))((b) + 0x56C)) /* registered vendor-event handler */
 #define vsb_p_vsc_cback(b)    (*(UINT32 *)((b) + 0x61C))                  /* pending VSC command's callback */
@@ -2266,7 +2266,7 @@ extern char lbl_80316464[];
 /* btm_cb.page_timeout: the page timeout in milliseconds.  BTM_WritePageTimeout
    takes it in 0.625 ms slots and converts it; the BTA search times its SDP
    database with it. */
-#define BTM_CB_PAGE_TIMEOUT (*(u16 *)(lbl_803C0F78 + 0x64C))
+#define BTM_CB_PAGE_TIMEOUT (*(u16 *)(btmControlBlock + 0x64C))
 
 /* The game's btsnd_hcic_write_page_tout: writes the HCI Write_Page_Timeout
    command (opcode 0x0C18) into a buffer the caller took from the command pool
@@ -2290,13 +2290,13 @@ extern tBTM_STATUS BTM_WriteStoredLinkKey(UINT8 num_keys, BD_ADDR *bd_addr, LINK
  * collected into from +0x7C to the end of the block.  The byte at its very end
  * says a search is running; the pointer to the database sits just past the
  * block, at btm_cb + 0x1678. */
-#define btm_cb_disc        (lbl_803C0F78 + 0x658)  /* the session block */
+#define btm_cb_disc        (btmControlBlock + 0x658)  /* the session block */
 #define BTM_DISC_CB_SIZE   0x1020                  /* its size */
-#define btm_cb_disc_active (*(u16 *)(lbl_803C0F78 + 0x670)) /* session up with its database */
-#define btm_cb_disc_uuid   (*(tBT_UUID *)(lbl_803C0F78 + 0x674)) /* the service class a search looks for */
-#define btm_cb_disc_db     ((tSDP_DISCOVERY_DB *)(lbl_803C0F78 + 0x6D4)) /* the database itself */
+#define btm_cb_disc_active (*(u16 *)(btmControlBlock + 0x670)) /* session up with its database */
+#define btm_cb_disc_uuid   (*(tBT_UUID *)(btmControlBlock + 0x674)) /* the service class a search looks for */
+#define btm_cb_disc_db     ((tSDP_DISCOVERY_DB *)(btmControlBlock + 0x6D4)) /* the database itself */
 #define BTM_DISC_DB_SIZE   0xFA0                   /* its size */
-#define btm_cb_p_disc_db   (*(tSDP_DISCOVERY_DB **)(lbl_803C0F78 + 0x1678))
+#define btm_cb_p_disc_db   (*(tSDP_DISCOVERY_DB **)(btmControlBlock + 0x1678))
 
 extern void btm_discovery_db_reset(void);
 
@@ -2332,7 +2332,7 @@ extern tBTM_STATUS btm_set_inq_event_filter(UINT8 filter_cond_type, UINT8 *p_fil
 
 /*
  * btm_cb.btm_inq_vars - the inquiry variables inside the BTM control block
- * (lbl_803C0F78) - as this build lays them out.  btm_int.h's
+ * (btmControlBlock) - as this build lays them out.  btm_int.h's
  * tBTM_INQUIRY_VAR_ST describes a newer stack (inq_db[BTM_INQ_DB_SIZE] with
  * 40 entries, an extra tBTM_INQ_PARMS.report_dup, other inq_active masks),
  * while this one has 12 inquiry database entries of 0x1C bytes (see
@@ -2342,21 +2342,21 @@ extern tBTM_STATUS btm_set_inq_event_filter(UINT8 filter_cond_type, UINT8 *p_fil
  * them through a struct view changes how the compiler allocates registers.
  */
 #define BTM_INQ_DB_SIZE_HERE      12  /* inq_db[] entries in this build */
-#define btm_cb_inqfilter_cmpl_cb  (*(tBTM_CMPL_CB **)(lbl_803C0F78 + 0x16B8))
-#define btm_cb_inq_p_bd_db        (*(tINQ_BDADDR **)(lbl_803C0F78 + 0x16DC))
-#define btm_cb_inq_num_bd_entries (*(UINT16 *)(lbl_803C0F78 + 0x16E0))
-#define btm_cb_inq_max_bd_entries (*(UINT16 *)(lbl_803C0F78 + 0x16E2))
-#define btm_cb_inq_mode           (lbl_803C0F78[0x1834]) /* tBTM_INQ_PARMS.mode */
-#define btm_cb_inq_duration       (lbl_803C0F78[0x1835])
-#define btm_cb_inq_max_resps      (lbl_803C0F78[0x1836])
-#define btm_cb_inq_filter_type    (lbl_803C0F78[0x1837])
-#define btm_cb_inq_filter_cond    (lbl_803C0F78 + 0x1838)
-#define btm_cb_per_inq_min_delay  (*(UINT16 *)(lbl_803C0F78 + 0x1840))
-#define btm_cb_per_inq_max_delay  (*(UINT16 *)(lbl_803C0F78 + 0x1842))
-#define btm_cb_inqfilt_active     (lbl_803C0F78[0x1844])
-#define btm_cb_pending_filt_cmpl  (lbl_803C0F78[0x1845])
-#define btm_cb_inq_state          (lbl_803C0F78[0x1847])
-#define btm_cb_inq_active         (lbl_803C0F78[0x1848])
+#define btm_cb_inqfilter_cmpl_cb  (*(tBTM_CMPL_CB **)(btmControlBlock + 0x16B8))
+#define btm_cb_inq_p_bd_db        (*(tINQ_BDADDR **)(btmControlBlock + 0x16DC))
+#define btm_cb_inq_num_bd_entries (*(UINT16 *)(btmControlBlock + 0x16E0))
+#define btm_cb_inq_max_bd_entries (*(UINT16 *)(btmControlBlock + 0x16E2))
+#define btm_cb_inq_mode           (btmControlBlock[0x1834]) /* tBTM_INQ_PARMS.mode */
+#define btm_cb_inq_duration       (btmControlBlock[0x1835])
+#define btm_cb_inq_max_resps      (btmControlBlock[0x1836])
+#define btm_cb_inq_filter_type    (btmControlBlock[0x1837])
+#define btm_cb_inq_filter_cond    (btmControlBlock + 0x1838)
+#define btm_cb_per_inq_min_delay  (*(UINT16 *)(btmControlBlock + 0x1840))
+#define btm_cb_per_inq_max_delay  (*(UINT16 *)(btmControlBlock + 0x1842))
+#define btm_cb_inqfilt_active     (btmControlBlock[0x1844])
+#define btm_cb_pending_filt_cmpl  (btmControlBlock[0x1845])
+#define btm_cb_inq_state          (btmControlBlock[0x1847])
+#define btm_cb_inq_active         (btmControlBlock[0x1848])
 
 /* btm_inq.c's two static inquiry access codes; the game's symbols still carry
    their lbl_ names, so they are aliased here (0x9e8b33 / 0x9e8b00). */
@@ -2372,7 +2372,7 @@ extern tBTM_STATUS btm_set_inq_event_filter(UINT8 filter_cond_type, UINT8 *p_fil
  * The same btm_cb.btm_inq_vars members through the byte pointer a function
  * keeps in a register (btm_event_filter_complete holds &btm_cb in one, and
  * btm_initiate_inquiry is inlined into it).  The macros above fold to
- * lbl_803C0F78 and cost the compiler an extra address load, so these take the
+ * btmControlBlock and cost the compiler an extra address load, so these take the
  * pointer as an argument.
  */
 #define btm_inq_filt_cmpl_cb(b)   (*(tBTM_CMPL_CB **)((b) + 0x16B8)) /* p_inqfilter_cmpl_cb */
@@ -2410,7 +2410,7 @@ extern tBTM_STATUS btm_pm_snd_md_req(UINT8, int, tBTM_PM_PWR_MD *);
 #pragma dont_inline off
 static __inline UINT8 btm_pm_find_acl_ind(BD_ADDR remote_bda) {
     UINT8 xx;
-    u8 *p_acl = lbl_803C0F78 + 0x34;
+    u8 *p_acl = btmControlBlock + 0x34;
     for (xx = 0; xx < 4; xx++, p_acl += 0x11C) {
         if (p_acl[0x119] && memcmp(p_acl + 8, remote_bda, 6) == 0)
             break;
@@ -2432,9 +2432,9 @@ extern u8 lbl_802EEBE8[];
    the code that reads them.  btm_int.h's tBTM_CB cannot be used here: its
    tACL_CONN is 0x120 bytes where this stack's is 0x11C, and it counts
    MAX_L2CAP_LINKS links where this build has four, so the byte offsets stay. */
-#define btm_cb_pm_pend_link  (lbl_803C0F78[0x564]) /* acl_db entry with a mode change outstanding, 4 (this build's MAX_L2CAP_LINKS) when none */
-#define btm_cb_pm_pend_id    (lbl_803C0F78[0x565]) /* the module waiting for its command status, BTM_PM_SET_ONLY_ID when none */
-#define btm_cb_acl_handle(i) (*(u16 *)(lbl_803C0F78 + (i) * 0x11c + 0x34)) /* acl_db[i].hci_handle */
+#define btm_cb_pm_pend_link  (btmControlBlock[0x564]) /* acl_db entry with a mode change outstanding, 4 (this build's MAX_L2CAP_LINKS) when none */
+#define btm_cb_pm_pend_id    (btmControlBlock[0x565]) /* the module waiting for its command status, BTM_PM_SET_ONLY_ID when none */
+#define btm_cb_acl_handle(i) (*(u16 *)(btmControlBlock + (i) * 0x11c + 0x34)) /* acl_db[i].hci_handle */
 
 /* The two park-mode command senders.  Like the other senders in this unit they
    build the packet in the buffer they are handed (NULL = allocate one) and the
@@ -2466,10 +2466,10 @@ static inline void btm_pm_cont_rswitch_inl(u8 *link, u8 *conn, u16 handle, u8 st
             }
         }
         link[0x14f] = 0;
-        if (*(void (**)(void *))(lbl_803C0F78 + 0x62c) != 0) {
-            lbl_803C0F78[0x624] = status;
-            (*(void (**)(void *))(lbl_803C0F78 + 0x62c))(lbl_803C0F78 + 0x624);
-            *(void (**)(void *))(lbl_803C0F78 + 0x62c) = 0;
+        if (*(void (**)(void *))(btmControlBlock + 0x62c) != 0) {
+            btmControlBlock[0x624] = status;
+            (*(void (**)(void *))(btmControlBlock + 0x62c))(btmControlBlock + 0x624);
+            *(void (**)(void *))(btmControlBlock + 0x62c) = 0;
         }
     }
 }
@@ -2503,11 +2503,11 @@ typedef struct {
 #define BTM_SCO_DB          0x1854 /* btm_cb.sco_cb.sco_db[] */
 #define BTM_SCO_DB_LINKS    3      /* BTM_MAX_SCO_LINKS as this build counts it */
 
-#define btm_cb_esco_supported (lbl_803C0F78[0x1908]) /* btm_cb.sco_cb.esco_supported: 1.2 cntlr with eSCO links */
-#define btm_cb_desired_sco_mode (lbl_803C0F78[0x1909]) /* btm_cb.sco_cb.desired_sco_mode: 0 unknown, 1 SCO, 2 eSCO (BTM_DEFAULT_SCO_MODE) */
-#define btm_cb_def_pkt_types  (*(UINT16 *)(lbl_803C0F78 + 0x1904)) /* btm_cb.sco_cb.def_esco_parms.packet_types */
-#define btm_cb_sco_pkt_types  (*(UINT16 *)(lbl_803C0F78 + 0x656))  /* btm_cb.btm_sco_pkt_types_supported */
-#define btm_cb_hci_version    (lbl_803C0F78[0x636]) /* btm_cb.devcb.local_version.hci_version */
+#define btm_cb_esco_supported (btmControlBlock[0x1908]) /* btm_cb.sco_cb.esco_supported: 1.2 cntlr with eSCO links */
+#define btm_cb_desired_sco_mode (btmControlBlock[0x1909]) /* btm_cb.sco_cb.desired_sco_mode: 0 unknown, 1 SCO, 2 eSCO (BTM_DEFAULT_SCO_MODE) */
+#define btm_cb_def_pkt_types  (*(UINT16 *)(btmControlBlock + 0x1904)) /* btm_cb.sco_cb.def_esco_parms.packet_types */
+#define btm_cb_sco_pkt_types  (*(UINT16 *)(btmControlBlock + 0x656))  /* btm_cb.btm_sco_pkt_types_supported */
+#define btm_cb_hci_version    (btmControlBlock[0x636]) /* btm_cb.devcb.local_version.hci_version */
 
 int btsnd_hcic_accept_conn(void *p_buf, u8 *bda, u8 link_type);
 void btsnd_hcic_accept_esco_conn(BT_HDR *p_buf, BD_ADDR bda, UINT32 tx_bw, UINT32 rx_bw,
@@ -2734,7 +2734,7 @@ extern void bta_dm_disc_remname_cback(u8 *p_remote_name);
 
 extern u8 lbl_80316834[];
 
-extern unsigned char lbl_803C0F78[];
+extern unsigned char btmControlBlock[];
 extern int memcmp(const void *, const void *, unsigned long);
 
 extern char lbl_80316908[];
@@ -2759,7 +2759,7 @@ typedef struct {
 /* This stack's service-record config; bt_target.h describes a newer one. */
 #define BTM_SEC_MAX_SERVICE_RECORDS_HERE 0x18
 #define BTM_SEC_SERVICE_NAME_LEN_HERE    0x15
-#define btm_cb_sec_serv_rec ((tBTM_SEC_SERV_REC_HERE *)(lbl_803C0F78 + 0x1990))
+#define btm_cb_sec_serv_rec ((tBTM_SEC_SERV_REC_HERE *)(btmControlBlock + 0x1990))
 #ifndef BTM_NO_AVAIL_SEC_SERVICES
 #define BTM_NO_AVAIL_SEC_SERVICES ((UINT16)0xffff) /* btm_sec.c's "no free record" */
 #endif
@@ -2793,7 +2793,7 @@ void btm_sec_abort_access_req(BD_ADDR bd_addr) {
 
     p_dev_rec = btm_find_dev(bd_addr);
     if (p_dev_rec != 0) {
-        p_callback = *(void (**)(BD_ADDR, void *, void *))((u8 *)lbl_803C0F78 + 0x1920);
+        p_callback = *(void (**)(BD_ADDR, void *, void *))((u8 *)btmControlBlock + 0x1920);
         if (p_callback != 0) {
             p_callback(bd_addr, (u8 *)p_dev_rec + 0x22, (u8 *)p_dev_rec + 0x35);
         }
@@ -2819,7 +2819,7 @@ extern char lbl_80316E44[];
  * (the owed link key notification, a bonding link that can drop now, or the
  * security procedure the upper layer asked for) is carried on.
  *
- * btm_cb (lbl_803C0F78) is read at its byte offsets here: taking it through
+ * btm_cb (btmControlBlock) is read at its byte offsets here: taking it through
  * tBTM_CB_SEC_VIEW makes the compiler keep its base in a callee-saved register.
  */
 void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8 status)
@@ -2839,7 +2839,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
     } else {
         /* No address with a failed request: only one name is asked for at a
            time, so find the record that is still waiting for its name. */
-        p_dev_rec = (tBTM_SEC_DEV_REC_FULL_VIEW *)(lbl_803C0F78 + 0x1F30); /* btm_cb.sec_dev_rec */
+        p_dev_rec = (tBTM_SEC_DEV_REC_FULL_VIEW *)(btmControlBlock + 0x1F30); /* btm_cb.sec_dev_rec */
         for (i = 0; i < 0x10; i++, p_dev_rec++) { /* BTM_SEC_MAX_DEVICE_RECORDS here */
             if (!(p_dev_rec->sec_flags & BTM_SEC_IN_USE))
                 continue;
@@ -2850,7 +2850,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
             p_dev_rec = NULL;
     }
 
-    if (lbl_803C0F78[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: rmt_name_complete status:%d State:%d" */
+    if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: rmt_name_complete status:%d State:%d" */
         fn_8007096C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316E44, status,
                     p_dev_rec ? p_dev_rec->sec_state : 0);
 
@@ -2861,7 +2861,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
         memcpy(p_dev_rec->sec_bd_name, p_bd_name, 0x40);
         p_dev_rec->sec_flags |= BTM_SEC_NAME_KNOWN;
         /* Tell every client waiting for this name. */
-        p = (UINT8 *)lbl_803C0F78;
+        p = (UINT8 *)btmControlBlock;
         for (j = 0; j < BTM_SEC_MAX_RMT_NAME_CALLBACKS; j++, p += 4) {
             name_cb = *(tBTM_RMT_NAME_CALLBACK **)(p + 0x192C); /* btm_cb.p_rmt_name_callback[j] */
             if (name_cb)
@@ -2874,11 +2874,11 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
         if ((p_dev_rec->sec_req & BTM_SEC_BOND) && !p_dev_rec->conn_up)
             return;
         p_dev_rec->link_key_not_sent = 0;
-        security_cb = *(tBTM_LINK_KEY_NOTIFY_CB **)(lbl_803C0F78 + 0x1914); /* btm_cb.api.p_link_key_callback */
+        security_cb = *(tBTM_LINK_KEY_NOTIFY_CB **)(btmControlBlock + 0x1914); /* btm_cb.api.p_link_key_callback */
         if (security_cb)
             security_cb(p_dev_rec->bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name,
                         p_dev_rec->link_key, p_dev_rec->link_key_type);
-        p = (UINT8 *)lbl_803C0F78;
+        p = (UINT8 *)btmControlBlock;
         for (j = 0; j < BTM_SEC_MAX_LINK_KEY_NOTIFY_CALLBACKS; j++, p += 4) {
             security_cb = *(tBTM_LINK_KEY_NOTIFY_CB **)(p + 0x1924); /* btm_cb.p_link_key_notify_callback[j] */
             if (security_cb)
@@ -2928,7 +2928,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
  * procedure the service asked for - reporting that to whoever asked for
  * security, unless the controller is still working on it.
  *
- * btm_cb (lbl_803C0F78) is read at its byte offsets here (the btm_cb_*
+ * btm_cb (btmControlBlock) is read at its byte offsets here (the btm_cb_*
  * macros): taking it through tBTM_CB_SEC_VIEW makes the compiler keep its
  * base address in a callee-saved register instead of reloading it.
  */
@@ -2999,7 +2999,7 @@ void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
         if (dev->sec_state != BTM_SEC_STATE_AUTHENTICATING) {
             /* Not the authentication we were waiting for: only a failure is
                worth telling the app about. */
-            auth_cb = *(tBTM_AUTH_COMPLETE_CB **)(lbl_803C0F78 + 0x191C);
+            auth_cb = *(tBTM_AUTH_COMPLETE_CB **)(btmControlBlock + 0x191C);
             if (auth_cb != 0 && status != HCI_SUCCESS)
                 auth_cb(dev->bd_addr, dev->dev_class, dev->sec_bd_name, status);
         } else {
@@ -3009,7 +3009,7 @@ void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
                 (dev->sec_flags & (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED)) ==
                     (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED))
                 status = HCI_SUCCESS;
-            auth_cb = *(tBTM_AUTH_COMPLETE_CB **)(lbl_803C0F78 + 0x191C);
+            auth_cb = *(tBTM_AUTH_COMPLETE_CB **)(btmControlBlock + 0x191C);
             if (auth_cb != 0)
                 auth_cb(dev->bd_addr, dev->dev_class, dev->sec_bd_name, status);
             handle = 0;
@@ -3070,12 +3070,12 @@ void btm_sec_mkey_comp_event(u16 handle, u8 status, u8 event) {
     fallback_bd_addr[4] = lbl_80560D44;
     fallback_bd_addr[5] = lbl_80560D45;
 
-    if (lbl_803C0F78[0x27C0] >= 4) {
+    if (btmControlBlock[0x27C0] >= 4) {
         fn_8007096C(0xD0003, lbl_80316EB0, status,
                     device != 0 ? ((u8 *)device)[0x7F] : 0);
     }
 
-    callback = *(void (**)(u8 *, u8, u8))(lbl_803C0F78 + 0x27B0);
+    callback = *(void (**)(u8 *, u8, u8))(btmControlBlock + 0x27B0);
     if (callback != 0) {
         if (device == 0) {
             callback(fallback_bd_addr, status, event);
@@ -3092,7 +3092,7 @@ void btm_sec_encrypt_change(UINT16 handle, UINT8 status, UINT8 encr_enable) {
     u8 result;
 
     p_dev_rec = btm_find_dev_by_handle(handle);
-    if (lbl_803C0F78[0x27C0] >= 4) {
+    if (btmControlBlock[0x27C0] >= 4) {
         fn_8007096C(0xD0003, lbl_80316EE0, status,
                     p_dev_rec != NULL ? ((u8 *)p_dev_rec)[0x7F] : 0);
     }
@@ -3100,9 +3100,9 @@ void btm_sec_encrypt_change(UINT16 handle, UINT8 status, UINT8 encr_enable) {
         return;
     }
     if (status == 0x23) {
-        *(void **)(lbl_803C0F78 + 0x1938) = p_dev_rec;
-        *(void (**)(void))(lbl_803C0F78 + 0x196C) = btm_sec_collision_timeout;
-        btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0F78 + 0x195C), 0x16, 1);
+        *(void **)(btmControlBlock + 0x1938) = p_dev_rec;
+        *(void (**)(void))(btmControlBlock + 0x196C) = btm_sec_collision_timeout;
+        btu_start_timer((TIMER_LIST_ENT *)(btmControlBlock + 0x195C), 0x16, 1);
         return;
     }
     if (status != 0) {
@@ -3150,7 +3150,7 @@ extern UINT8 lbl_80316F14[];
  * procedure the service asked for.  status is the HCI error code (HCI_SUCCESS
  * for a link that came up) and enc_mode the encryption mode it came up in.
  *
- * btm_cb (lbl_803C0F78) is read at its byte offsets here: taking it through the
+ * btm_cb (btmControlBlock) is read at its byte offsets here: taking it through the
  * tBTM_CB_SEC_VIEW struct makes the compiler keep its base address in a
  * callee-saved register over the whole function instead of reloading it.
  */
@@ -3163,7 +3163,7 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
     UINT32 timestamp;
 
     p_dev_rec = (tBTM_SEC_DEV_REC_FULL_VIEW *)btm_find_dev(bda);
-    if (lbl_803C0F78[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: btm_sec_connected handle:%d status:%d enc_mode:%d" */
+    if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: btm_sec_connected handle:%d status:%d enc_mode:%d" */
         ((void (*)(UINT32, void *, UINT16, UINT8, UINT8))fn_80070984)(
             TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316F14, handle, status, enc_mode);
     if (p_dev_rec == NULL) {
@@ -3179,26 +3179,26 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
     } else {
         /* Known device: it becomes the most recently used one. */
         /* btm_cb.dev_rec_count: a stamp ordering the device records */
-        timestamp = *(UINT32 *)(lbl_803C0F78 + 0x1974);
+        timestamp = *(UINT32 *)(btmControlBlock + 0x1974);
         p_dev_rec->timestamp = timestamp;
-        *(UINT32 *)(lbl_803C0F78 + 0x1974) = timestamp + 1;
+        *(UINT32 *)(btmControlBlock + 0x1974) = timestamp + 1;
         p_dev_rec->conn_up = 1;
     }
 
     /* btm_restore_mode(): undo what raising the security level for bonding set. */
     if (p_dev_rec->sec_req & BTM_SEC_BOND) {
-        if (lbl_803C0F78[0x197B] != 0) { /* security_mode_changed */
-            lbl_803C0F78[0x197B] = 0;
-            if (lbl_803C0F78[0x27C0] >= BT_TRACE_LEVEL_DEBUG)
+        if (btmControlBlock[0x197B] != 0) { /* security_mode_changed */
+            btmControlBlock[0x197B] = 0;
+            if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_DEBUG)
                 ((void (*)(UINT32, void *, UINT32))fn_80070954)(
                     TRACE_LAYER_BTM | TRACE_TYPE_DEBUG, lbl_80316B6C,
-                    (lbl_803C0F78[0x1978] - BTM_SEC_MODE_LINK) == 0); /* security_mode */
+                    (btmControlBlock[0x1978] - BTM_SEC_MODE_LINK) == 0); /* security_mode */
             btsnd_hcic_write_pin_type_8008543C(/* = btsnd_hcic_write_auth_enable */
-                (UINT8)((lbl_803C0F78[0x1978] - BTM_SEC_MODE_LINK) == 0));
+                (UINT8)((btmControlBlock[0x1978] - BTM_SEC_MODE_LINK) == 0));
         }
-        if (lbl_803C0F78[0x197C] != 0) { /* pin_type_changed */
-            lbl_803C0F78[0x197C] = 0;
-            btsnd_hcic_write_pin_type(lbl_803C0F78[0x20]); /* cfg_pin_type */
+        if (btmControlBlock[0x197C] != 0) { /* pin_type_changed */
+            btmControlBlock[0x197C] = 0;
+            btsnd_hcic_write_pin_type(btmControlBlock[0x20]); /* cfg_pin_type */
         }
     }
 
@@ -3215,16 +3215,16 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
             (p_dev_rec->sec_req & BTM_SEC_BOND)) {
             *(volatile UINT8 *)&p_dev_rec->sec_req &= ~(BTM_SEC_BOND | BTM_SEC_OUT_AUTHENTICATE);
             p_dev_rec->sec_flags &= ~BTM_SEC_FLAG_LKEY_KNOWN;
-            if (*(UINT32 *)(lbl_803C0F78 + 0x194C) != 0) { /* pin_code_tle_cback: a PIN wanted */
-                fn_80070F90(lbl_803C0F78 + 0x193C); /* cancel the pin_code_tle timer */
+            if (*(UINT32 *)(btmControlBlock + 0x194C) != 0) { /* pin_code_tle_cback: a PIN wanted */
+                fn_80070F90(btmControlBlock + 0x193C); /* cancel the pin_code_tle timer */
                 status = HCI_ERR_HOST_REJECT_SECURITY;
-                *(UINT32 *)(lbl_803C0F78 + 0x194C) = 0;
+                *(UINT32 *)(btmControlBlock + 0x194C) = 0;
             }
-            if (lbl_803C0F78[0x27BF] == HCI_ERR_HOST_REJECT_SECURITY) /* acl_disc_reason */
+            if (btmControlBlock[0x27BF] == HCI_ERR_HOST_REJECT_SECURITY) /* acl_disc_reason */
                 status = HCI_ERR_HOST_REJECT_SECURITY;
             /* p_auth_complete_callback: tell the app pairing ended */
-            if (*(tBTM_AUTH_COMPLETE_CB **)(lbl_803C0F78 + 0x191C) != NULL)
-                (*(tBTM_AUTH_COMPLETE_CB **)(lbl_803C0F78 + 0x191C))(
+            if (*(tBTM_AUTH_COMPLETE_CB **)(btmControlBlock + 0x191C) != NULL)
+                (*(tBTM_AUTH_COMPLETE_CB **)(btmControlBlock + 0x191C))(
                     p_dev_rec->bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name, status);
             return;
         }
@@ -3251,20 +3251,20 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
     if ((p_dev_rec->sec_req & BTM_SEC_BOND) && p_dev_rec->link_key_not_sent != 0) {
         p_dev_rec->link_key_not_sent = 0;
         /* p_link_key_callback: the app's new-link-key handler */
-        if (*(tBTM_LINK_KEY_NOTIFY_CB **)(lbl_803C0F78 + 0x1914) != NULL)
-            (*(tBTM_LINK_KEY_NOTIFY_CB **)(lbl_803C0F78 + 0x1914))(
+        if (*(tBTM_LINK_KEY_NOTIFY_CB **)(btmControlBlock + 0x1914) != NULL)
+            (*(tBTM_LINK_KEY_NOTIFY_CB **)(btmControlBlock + 0x1914))(
                 p_dev_rec->bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name,
                 p_dev_rec->link_key, p_dev_rec->link_key_type);
         /* p_link_key_notify_callback[]: the extra notifiers registered on top */
-        entry = lbl_803C0F78;
+        entry = btmControlBlock;
         for (count = 0; count < BTM_SEC_MAX_LINK_KEY_NOTIFY_CALLBACKS; count++, entry += 4) {
             if (*(tBTM_LINK_KEY_NOTIFY_CB **)(entry + 0x1924) != NULL)
                 (*(tBTM_LINK_KEY_NOTIFY_CB **)(entry + 0x1924))(
                     p_dev_rec->bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name,
                     p_dev_rec->link_key, p_dev_rec->link_key_type);
         }
-        if (*(tBTM_AUTH_COMPLETE_CB **)(lbl_803C0F78 + 0x191C) != NULL)
-            (*(tBTM_AUTH_COMPLETE_CB **)(lbl_803C0F78 + 0x191C))(
+        if (*(tBTM_AUTH_COMPLETE_CB **)(btmControlBlock + 0x191C) != NULL)
+            (*(tBTM_AUTH_COMPLETE_CB **)(btmControlBlock + 0x191C))(
                 p_dev_rec->bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name,
                 HCI_SUCCESS);
         rc = p_dev_rec->sec_req;
@@ -3278,7 +3278,7 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
                               BTM_SEC_FLAG_AUTHENTICATED);
     if (enc_mode != HCI_ENCRYPT_MODE_DISABLED)
         p_dev_rec->sec_flags |= (BTM_SEC_FLAG_AUTHENTICATED | BTM_SEC_FLAG_ENCRYPTED);
-    if (lbl_803C0F78[0x1978] == BTM_SEC_MODE_LINK) /* security_mode */
+    if (btmControlBlock[0x1978] == BTM_SEC_MODE_LINK) /* security_mode */
         p_dev_rec->sec_flags |= BTM_SEC_FLAG_AUTHENTICATED;
     p_dev_rec->link_key_changed = 0;
 
@@ -3312,7 +3312,7 @@ tBTM_STATUS btm_sec_disconnect(UINT16 handle, UINT8 reason) {
         return (tBTM_STATUS)5;
     }
     if (*((UINT8 *)p_dev_rec + 0x81) & 0x40) {
-        lbl_803C0F78[0x197E] = reason;
+        btmControlBlock[0x197E] = reason;
         return (tBTM_STATUS)0;
     }
     old_state = *((UINT8 *)p_dev_rec + 0x7F);
@@ -3327,7 +3327,7 @@ tBTM_STATUS btm_sec_disconnect(UINT16 handle, UINT8 reason) {
     return (tBTM_STATUS)3;
 }
 
-/* Handles security-manager cleanup on HCI disconnect: notifies the auth-complete callback (lbl_803C0F78+0x191C) for the device (found by handle) on disconnect/pair-timeout, cancels a pending PIN-code timer for that BD_ADDR, and resets the device record's connection/security state. */
+/* Handles security-manager cleanup on HCI disconnect: notifies the auth-complete callback (btmControlBlock+0x191C) for the device (found by handle) on disconnect/pair-timeout, cancels a pending PIN-code timer for that BD_ADDR, and resets the device record's connection/security state. */
 void btm_sec_disconnected(UINT16 handle, UINT8 reason) {
     register UINT8 disconnectReason = reason;
     tBTM_SEC_DEV_REC_DISCONNECT_VIEW *deviceRec =
@@ -3335,22 +3335,22 @@ void btm_sec_disconnected(UINT16 handle, UINT8 reason) {
     if (deviceRec == NULL)
         return;
     if ((deviceRec->sm4 & 0x40) &&
-        *(void **)(lbl_803C0F78 + 0x191C) != NULL) {
+        *(void **)(btmControlBlock + 0x191C) != NULL) {
         if (disconnectReason == 0x17) {
-            ((void (*)(u8 *, u8 *, u8 *, u32))*(void **)(lbl_803C0F78 + 0x191C))
+            ((void (*)(u8 *, u8 *, u8 *, u32))*(void **)(btmControlBlock + 0x191C))
                 (deviceRec->bd_addr, deviceRec->dev_class, deviceRec->sec_bd_name, 0x17);
         } else {
-            ((void (*)(u8 *, u8 *, u8 *, u32))*(void **)(lbl_803C0F78 + 0x191C))
+            ((void (*)(u8 *, u8 *, u8 *, u32))*(void **)(btmControlBlock + 0x191C))
                 (deviceRec->bd_addr, deviceRec->dev_class, deviceRec->sec_bd_name, 5);
         }
     }
-    if (*(u32 *)(lbl_803C0F78 + 0x194C) != 0 &&
-        memcmp(lbl_803C0F78 + 0x1954, deviceRec->bd_addr, 6) == 0) {
-        fn_80070F90(lbl_803C0F78 + 0x193C);
-        *(u32 *)(lbl_803C0F78 + 0x194C) = 0;
-        memset(lbl_803C0F78 + 0x1954, 0xFF, 6);
-        if (*(void **)(lbl_803C0F78 + 0x191C) != NULL)
-            ((void (*)(u8 *, u8 *, u8 *, u32))*(void **)(lbl_803C0F78 + 0x191C))
+    if (*(u32 *)(btmControlBlock + 0x194C) != 0 &&
+        memcmp(btmControlBlock + 0x1954, deviceRec->bd_addr, 6) == 0) {
+        fn_80070F90(btmControlBlock + 0x193C);
+        *(u32 *)(btmControlBlock + 0x194C) = 0;
+        memset(btmControlBlock + 0x1954, 0xFF, 6);
+        if (*(void **)(btmControlBlock + 0x191C) != NULL)
+            ((void (*)(u8 *, u8 *, u8 *, u32))*(void **)(btmControlBlock + 0x191C))
                 (deviceRec->bd_addr, deviceRec->dev_class, deviceRec->sec_bd_name, 0xE);
     }
     deviceRec->hci_handle = 0xFFFF;
@@ -3376,11 +3376,11 @@ void btm_sec_link_key_notification(u8 *bd_addr, u8 *link_key, u8 key_type) {
         if (dev == NULL)
             return;
     }
-    if (lbl_803C0F78[0x27C0] >= 4)
+    if (btmControlBlock[0x27C0] >= 4)
         fn_800709CC(0xD0003, lbl_80316F58, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
-    if (lbl_803C0F78[0x27C0] >= 4)
+    if (btmControlBlock[0x27C0] >= 4)
         fn_80070954(0xD0003, lbl_80316F9C, key_type);
-    if (lbl_803C0F78[0x636] < 1)
+    if (btmControlBlock[0x636] < 1)
         dev[0x83] = 0xFF;
     else
         dev[0x83] = key_type;
@@ -3390,10 +3390,10 @@ void btm_sec_link_key_notification(u8 *bd_addr, u8 *link_key, u8 key_type) {
         dev[0x82] = 1;
         return;
     }
-    auth_cb = *(u32 (**)(void *, void *, void *, void *, u8))(lbl_803C0F78 + 0x1914);
+    auth_cb = *(u32 (**)(void *, void *, void *, void *, u8))(btmControlBlock + 0x1914);
     if (auth_cb != NULL)
         auth_cb(bd_addr, dev + 0x22, dev + 0x35, link_key, dev[0x83]);
-    callbackTable = lbl_803C0F78;
+    callbackTable = btmControlBlock;
     i = 0;
     do {
         key_cb = *(u32 (**)(void *, void *, void *, void *, u8))(callbackTable + 0x1924);
@@ -3414,7 +3414,7 @@ void btm_sec_link_key_request(BD_ADDR bd_addr) {
     /* Handle controller link-key request: reply with stored/app key when available, else negative reply. */
     p_dev_rec = btm_find_dev(bd_addr);
     p_dev_view = (tBTM_SEC_DEV_REC_MATCH_VIEW *)p_dev_rec;
-    if (lbl_803C0F78[0x27C0] >= 4)
+    if (btmControlBlock[0x27C0] >= 4)
         fn_800709CC(0xD0003, lbl_80316FC8, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
 
     if (p_dev_rec != 0 && (p_dev_view->sec_flags_76 & 0x10)) {
@@ -3428,7 +3428,7 @@ void btm_sec_link_key_request(BD_ADDR bd_addr) {
     }
 
     if ((p_dev_view->sec_flags_81 & 0x40) == 0) {
-        p_link_key_req_cb = *(u8 (**)(BD_ADDR, u8 *))(lbl_803C0F78 + 0x1918);
+        p_link_key_req_cb = *(u8 (**)(BD_ADDR, u8 *))(btmControlBlock + 0x1918);
         if (p_link_key_req_cb != 0) {
             if (p_dev_rec != 0) {
                 if (p_link_key_req_cb(bd_addr, p_dev_view->link_key) == 0) {
@@ -3449,13 +3449,13 @@ extern u8 lbl_80317008[];
 /* Handles PIN code request timeout: logs at high trace levels, clears the pending
  * request state and peer address, then sends a link key negative reply. */
 void btm_sec_pin_code_request_timeout(void) {
-    u8 *btmCb = lbl_803C0F78;
+    u8 *btmCb = btmControlBlock;
 
     if (btmCb[0x27C0] >= 4) {
         fn_8007093C(0xD0003, lbl_80317008);
     }
     *(u32 *)(btmCb + 0x194C) = 0;
-    memset(lbl_803C0F78 + 0x1954, 0xFF, 6);
+    memset(btmControlBlock + 0x1954, 0xFF, 6);
     btsnd_hcic_link_key_neg_reply_800840C8(btmCb + 0x27B4);
 }
 
@@ -3465,7 +3465,7 @@ void btm_sec_pin_code_request(UINT8 *p_bda) {
        application's PIN callback with a timeout running. */
     u8 *trace = (u8 *)lbl_80316870;
     s32 count;
-    u8 *cb = lbl_803C0F78; /* &btm_cb */
+    u8 *cb = btmControlBlock; /* &btm_cb */
     tBTM_SEC_DEV_REC *p_dev_rec;
     tBTM_SEC_DEV_REC_FULL_VIEW *dev;
     u8 *entry;
@@ -3485,7 +3485,7 @@ void btm_sec_pin_code_request(UINT8 *p_bda) {
        many device records are already waiting for a link key */
     if (cb[0x1979] == 0 && cb[0x20] == HCI_PIN_TYPE_FIXED) { /* pairing_disabled, cfg.pin_type */
         if (btm_find_dev(p_bda) == NULL) {
-            entry = lbl_803C0F78 + 0x1F30; /* btm_cb.sec_dev_rec[] */
+            entry = btmControlBlock + 0x1F30; /* btm_cb.sec_dev_rec[] */
             for (i = 0; i < 2; i++, entry += 0x440) {
                 if (!(entry[0x76] & 0x80)) goto count_done;
                 count++;
@@ -3731,7 +3731,7 @@ u8 btm_sec_start_authorization(u8 *devRec) {
 
     /* Start authorization for a device: if known/connected, invoke the authorization callback (or fail if none); otherwise initiate a remote name request first. */
     if ((devRec[0x76] & 8) != 0 || *(u16 *)(devRec + 0x18) == 0xFFFF) {
-        if (*(u32 *)(lbl_803C0F78 + 0x190C) == 0)
+        if (*(u32 *)(btmControlBlock + 0x190C) == 0)
             return 4;
         peerRec = *(u8 **)devRec;
         if (peerRec != 0) {
@@ -3741,7 +3741,7 @@ u8 btm_sec_start_authorization(u8 *devRec) {
             peerFlag = 0;
         }
         devRec[0x7F] = 4;
-        authResult = (*(u8 (**)(void *, void *, void *, void *, u8, u8))(lbl_803C0F78 + 0x190C))(devRec + 0x1C, devRec + 0x22, devRec + 0x35, remoteName, peerFlag, devRec[0x80]);
+        authResult = (*(u8 (**)(void *, void *, void *, void *, u8, u8))(btmControlBlock + 0x190C))(devRec + 0x1C, devRec + 0x22, devRec + 0x35, remoteName, peerFlag, devRec[0x80]);
         if (authResult == 0) {
             prevSecState = devRec[0x76];
             devRec[0x7F] = 0;
@@ -3763,15 +3763,15 @@ void btm_sec_collision_timeout(void) {
     extern char lbl_80317264[];
     u8 status;
 
-    if (lbl_803C0F78[0x27C0] >= 4) {
+    if (btmControlBlock[0x27C0] >= 4) {
         fn_8007093C(0xD0003, lbl_80317264);
     }
 
-    *(u32 *)(lbl_803C0F78 + 0x196C) = 0;
+    *(u32 *)(btmControlBlock + 0x196C) = 0;
 
-    status = btm_sec_execute_procedure(*(void **)(lbl_803C0F78 + 0x1938));
+    status = btm_sec_execute_procedure(*(void **)(btmControlBlock + 0x1938));
     if (status != 1) {
-        void *dev_rec = *(void **)(lbl_803C0F78 + 0x1938);
+        void *dev_rec = *(void **)(btmControlBlock + 0x1938);
         if (*(u32 *)((u8 *)dev_rec + 4) != 0) {
             if (*((u8 *)dev_rec + 0x80) != 0) {
                 void *cur_service = *(void **)dev_rec;
@@ -3780,11 +3780,11 @@ void btm_sec_collision_timeout(void) {
                 }
             }
 
-            ((void (*)(void *, void *, u8))(*(void **)(*(u8 **)(lbl_803C0F78 + 0x1938) + 4)))(
-                (u8 *)*(void **)(lbl_803C0F78 + 0x1938) + 0x1C,
-                *(void **)(*(u8 **)(lbl_803C0F78 + 0x1938) + 8),
+            ((void (*)(void *, void *, u8))(*(void **)(*(u8 **)(btmControlBlock + 0x1938) + 4)))(
+                (u8 *)*(void **)(btmControlBlock + 0x1938) + 0x1C,
+                *(void **)(*(u8 **)(btmControlBlock + 0x1938) + 8),
                 status);
-            *(u32 *)(*(u8 **)(lbl_803C0F78 + 0x1938) + 4) = 0;
+            *(u32 *)(*(u8 **)(btmControlBlock + 0x1938) + 4) = 0;
         }
     }
 }

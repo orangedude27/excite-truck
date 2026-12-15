@@ -158,10 +158,10 @@ BOOL bta_hh_tod_spt(hh_dev_cb_t* p_cb, u8 sub_class) {
 }
 
 /* ---- BTM_GetNumAclLinks@0x80077D7C ---- */
-extern u8 lbl_803C0F78[]; // btm_cb
+extern u8 btmControlBlock[]; // btm_cb
 
 BOOL BTM_GetNumAclLinks(void) {
-    u8* p = lbl_803C0F78;
+    u8* p = btmControlBlock;
     u16 count = 0;
 
     if (p[0x14D] != 0) {
@@ -190,9 +190,9 @@ extern void btsndHcicWriteClassOfDevice(void* p_buf, void* dev_class); // btsnd_
 tBTM_STATUS_BRIDGE BTM_SetDeviceClass(u8* dev_class) {
     void* p_buf;
 
-    memcpy(&lbl_803C0F78[0x648], dev_class, DEV_CLASS_LEN);
+    memcpy(&btmControlBlock[0x648], dev_class, DEV_CLASS_LEN);
 
-    if (lbl_803C0F78[0x64E] <= 1) {
+    if (btmControlBlock[0x64E] <= 1) {
         return 0xC; // BTM_DEV_RESET
     }
 
@@ -209,16 +209,16 @@ extern void SDP_InitDiscoveryDb(void* p_db, u32 len, u32 num_uuid, void* p_db2,
                                 u32 param1, u32 param2);
 
 void btm_discovery_db_init(void) {
-    *(u32*)&lbl_803C0F78[0x1678] = (u32)&lbl_803C0F78[0x6D4];
+    *(u32*)&btmControlBlock[0x1678] = (u32)&btmControlBlock[0x6D4];
 
-    memset(&lbl_803C0F78[0x658], 0, 0x1020);
+    memset(&btmControlBlock[0x658], 0, 0x1020);
 
-    *(u16*)&lbl_803C0F78[0x670] = 1;     // disc_active
-    *(u16*)&lbl_803C0F78[0x674] = 2;     // num_bd_entries
-    *(u16*)&lbl_803C0F78[0x678] = 0x1002;
+    *(u16*)&btmControlBlock[0x670] = 1;     // disc_active
+    *(u16*)&btmControlBlock[0x674] = 2;     // num_bd_entries
+    *(u16*)&btmControlBlock[0x678] = 0x1002;
 
-    SDP_InitDiscoveryDb(*(void**)&lbl_803C0F78[0x1678], 0xFA0, 1,
-                        &lbl_803C0F78[0x674], 0, 0);
+    SDP_InitDiscoveryDb(*(void**)&btmControlBlock[0x1678], 0xFA0, 1,
+                        &btmControlBlock[0x674], 0, 0);
 }
 
 /* ---- BTM_CancelRemoteDeviceName@0x8007B6F4 ---- */
@@ -229,7 +229,7 @@ extern void fn_8007093C(u32 code, void* msg); // BTM_TRACE
 extern BOOL btsnd_hcic_link_key_neg_reply_800843D8(void* bda);
 
 tBTM_STATUS_BRIDGE BTM_CancelRemoteDeviceName(void) {
-    u8* btm_cb = lbl_803C0F78;
+    u8* btm_cb = btmControlBlock;
 
     if (btm_cb[0x27C0] >= 3) {
         fn_8007093C(0xD0002, (void*)&lbl_80316464);
@@ -253,7 +253,7 @@ typedef struct tSCO_CONN {
 } tSCO_CONN;
 
 BOOL btm_is_sco_active(u16 handle) {
-    tSCO_CONN* p = (tSCO_CONN*)&lbl_803C0F78[0x185C];
+    tSCO_CONN* p = (tSCO_CONN*)&btmControlBlock[0x185C];
     u16 xx;
 
     for (xx = 0; xx < 3; xx++, p++) {
@@ -267,7 +267,7 @@ BOOL btm_is_sco_active(u16 handle) {
 
 /* ---- btm_num_sco_links_active@0x8007E214 ---- */
 u8 btm_num_sco_links_active(void) {
-    tSCO_CONN* p = (tSCO_CONN*)&lbl_803C0F78[0x185C];
+    tSCO_CONN* p = (tSCO_CONN*)&btmControlBlock[0x185C];
     u8 num_scos = 0;
     u16 xx;
 
@@ -301,7 +301,7 @@ typedef struct tBTM_APPL_INFO {
 } tBTM_APPL_INFO;
 
 tBTM_STATUS_BRIDGE BTM_SecRegister(tBTM_APPL_INFO* p_cb_info) {
-    u8* btm_cb = lbl_803C0F78;
+    u8* btm_cb = btmControlBlock;
 
     *(u32*)&btm_cb[0x190C] = p_cb_info->at_0x00[0];
     *(u32*)&btm_cb[0x1910] = p_cb_info->at_0x00[1];
@@ -351,7 +351,7 @@ extern void fn_800833F4(void);
 extern BOOL btsnd_hcic_link_key_neg_reply_800840C8(void* bda);
 
 void btm_sec_pin_code_request_timeout(void) {
-    u8* btm_cb = lbl_803C0F78;
+    u8* btm_cb = btmControlBlock;
 
     if (btm_cb[0x27C0] >= 4) {
         fn_8007093C(0xD0003, (void*)&lbl_80317008);
