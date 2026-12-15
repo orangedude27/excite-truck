@@ -1199,7 +1199,7 @@ extern "C" u16 SetString__Q36nw4hbm3lyt7TextBoxFPCwUsUs(void *this_ptr, const u1
   }
   return copied;
 }
-extern "C" s32 deleteObjectIfDeleting5(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper copy: frees the object through fn_80128668 when deleteFlag > 0, then returns the object pointer. */ extern "C" s32 deleteObjectIfDeleting5(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
