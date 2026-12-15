@@ -218,13 +218,13 @@ void initCountdown(void) {
 #pragma cplusplus reset
 /* Opens two refcounted archive/file handles via ArtSetGet and stores them in globals
  * gHudList0 and gHudList1 (released later by releaseHudArtSets). */
-void fn_8000F2A8(s32 fileId0, s32 fileId1) {
+void loadHudArtSets(s32 fileId0, s32 fileId1) {
     gHudList0 = ArtSetGet(fileId0);
     gHudList1 = ArtSetGet(fileId1);
 }
 
 /* Release the art set of each HUD display list (word 0 of gHudList0 and gHudList1,
- * loaded by fn_8000F2A8); a null word 0 means that list's art was never loaded. */
+ * loaded by loadHudArtSets); a null word 0 means that list's art was never loaded. */
 /* Release the art set of each HUD display list (word 0 of gHudList0/gHudList1) when loaded. */ void releaseHudArtSets(void) {
     if (gHudList0 != 0) releaseArtSet(gHudList0);
     if (gHudList1 != 0) releaseArtSet(gHudList1);
@@ -514,7 +514,7 @@ u32 __repair_phase_id;
     s32 n;
 
     ((void (*)(s32))fn_8000F188)((s32)(base + 0x1D0));
-    ((void (*)(s32, s32))fn_8000F2A8)((s32)(base + 0x1E0), (s32)(base + 0x1F0));
+    ((void (*)(s32, s32))loadHudArtSets)((s32)(base + 0x1E0), (s32)(base + 0x1F0));
     ((void (*)(s32))initCountdown)((s32)(base + 0x200));
     ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
     ((void (*)(s32))fn_8000F440)((s32)(base + 0x228));
