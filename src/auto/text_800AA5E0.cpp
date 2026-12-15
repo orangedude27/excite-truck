@@ -167,12 +167,12 @@ extern "C" u8 lbl_803039C8[];
  * size (a power of two) and its log2, which split a byte position into the file
  * sector pos >> shift and the byte offset pos & (sectorSize - 1). */
 struct VFiPFVol { u16 sectorSize; u8 pad[0x1e]; u8 shift; };
-/* The file a cursor reads: the FAT block fn_800AE620 looks sectors up in, the
+/* The file a cursor reads: the FAT block fatSectorToPhysicalAddress looks sectors up in, the
  * file's size and the volume its data is read through. */
 struct VFiPFFile { u8 pad0[4]; u8 fat[0x260]; u32 size; VFiPFVol *vol; };
 /* A file cursor.  `sector` is the file sector `pos` is in and `off` the byte
  * offset in it; `cluster` is the disk sector the FAT maps that file sector to,
- * which fn_800AE620 fills in and is set to 0xFFFFFFFF whenever the mapping has
+ * which fatSectorToPhysicalAddress fills in and is set to 0xFFFFFFFF whenever the mapping has
  * to be looked up again (a fresh cursor, or one advanced across a boundary).
  * VFiPFFILE_Cursor_AdvanceToRead keeps the three in step with pos. */
 struct VFiPFCursor { u8 pad0[8]; VFiPFFile *file; u8 pad1[0x10]; u32 pos; u32 cluster; u32 sector; u16 off; };
@@ -1523,7 +1523,7 @@ extern "C" void fn_800AABE0(void) {
     ((void (*)(s32, s32, s32, s32, s32, s32, void *, void *))findVFiPDirectoryEntry)(a, b, c, d, e, f, &out1, &out2);
 }
 
-extern "C" s32 fn_800AE620(s32, s32, s32, s32);
+extern "C" s32 fatSectorToPhysicalAddress(s32, s32, s32, s32);
 extern "C" s32 isReservedName(s32);
 
 /* ---------------------------------------------------------------------
@@ -1583,7 +1583,7 @@ extern "C" s32 isReservedName(s32);
  * and the first free entry's sector and its offset in it into outEntry.  Every
  * entry held along the way is compared with the name; one that matches is
  * copied into outEntry and answers VF_ERR_NAME_EXISTS.  A directory that runs
- * out of sectors while it is walked is grown by fn_800AE620, and a name the
+ * out of sectors while it is walked is grown by fatSectorToPhysicalAddress, and a name the
  * volume will not create (isReservedName) is refused before anything is read.
  * Nothing left long enough is VF_ERR_NO_FREE_ENTRIES; 0 is room found.
  */
@@ -1664,7 +1664,7 @@ scan_entry:
         return VF_ERR_NAME_EXISTS;
     }
     if (VF_ITER_SECTOR_OFF(iter) + 0x20 == *sectorSize) {
-        result = fn_800AE620((s32)dir, VF_ITER_INDEX(iter) + 1, 0, (s32)&callResults[1]);
+        result = fatSectorToPhysicalAddress((s32)dir, VF_ITER_INDEX(iter) + 1, 0, (s32)&callResults[1]);
         if (result != 0) return result;
         if (VF_SECTOR_IS_END(callResults[1]) && (u32)found == 1U) goto done;
     }
@@ -1919,7 +1919,7 @@ extern "C" s32 VFiPFENT_AdjustSFN(void *dir, s8 *sfn) {
  * size, turn it into the number of the directory sector the entry falls in and
  * the byte that entry starts on inside that sector.  Only when that sector is
  * not the one the iterator was left on (+0x40, -1 on a fresh one) is the
- * directory's cluster chain walked to the disk sector behind it - fn_800AE620,
+ * directory's cluster chain walked to the disk sector behind it - fatSectorToPhysicalAddress,
  * through the directory copy the iterator carries at +0x08 - and +0x44/+0x48
  * refreshed from it.
  *
@@ -1944,12 +1944,12 @@ extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
 
     if (dirSector != lastDirSector) {
         it->index = dirSector;
-        result = fn_800AE620((s32)it->dir, dirSector, 0, (s32)&it->sector);
+        result = fatSectorToPhysicalAddress((s32)it->dir, dirSector, 0, (s32)&it->sector);
         if (result != 0)
             return result;
         if (VF_SECTOR_IS_END(it->sector) && grow != 0) {
             /* the directory has no cluster this far: take one more */
-            result = fn_800AE620((s32)it->dir, dirSector, 1, (s32)&it->sector);
+            result = fatSectorToPhysicalAddress((s32)it->dir, dirSector, 1, (s32)&it->sector);
             if (result != 0)
                 return result;
             if (!VF_SECTOR_IS_END(it->sector) && !VF_SECTOR_IS_END(lastDirSector)) {
@@ -2822,7 +2822,7 @@ extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat16ClusterEntry(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 VFiPFCACHE_ReadPageBytes(void *, void *, u32, u32, s32);
 extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
-extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector);
+extern "C" s32 fatSectorToPhysicalAddress(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector);
 
 
 extern "C" s32 VFiPFFreeClusters(void *walk, s32 firstCluster, s32 chainPos, s32 bytes);

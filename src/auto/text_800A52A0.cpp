@@ -217,12 +217,12 @@ extern "C" u8 lbl_803039C8[];
  * size (a power of two) and its log2, which split a byte position into the file
  * sector pos >> shift and the byte offset pos & (sectorSize - 1). */
 struct VFiPFVol { u16 sectorSize; u8 pad[0x1e]; u8 shift; };
-/* The file a cursor reads: the FAT block fn_800AE620 looks sectors up in, the
+/* The file a cursor reads: the FAT block fatSectorToPhysicalAddress looks sectors up in, the
  * file's size and the volume its data is read through. */
 struct VFiPFFile { u8 pad0[4]; u8 fat[0x260]; u32 size; VFiPFVol *vol; };
 /* A file cursor.  `sector` is the file sector `pos` is in and `off` the byte
  * offset in it; `cluster` is the disk sector the FAT maps that file sector to,
- * which fn_800AE620 fills in and is set to 0xFFFFFFFF whenever the mapping has
+ * which fatSectorToPhysicalAddress fills in and is set to 0xFFFFFFFF whenever the mapping has
  * to be looked up again (a fresh cursor, or one advanced across a boundary).
  * VFiPFFILE_Cursor_AdvanceToRead keeps the three in step with pos. */
 struct VFiPFCursor { u8 pad0[8]; VFiPFFile *file; u8 pad1[0x10]; u32 pos; u32 cluster; u32 sector; u16 off; };
@@ -4008,7 +4008,7 @@ extern "C" s32 findVFiPDirectoryEntry(void *dir, void *entryInfo, s32 entryName,
 
 #pragma pop
 
-extern "C" s32 fn_800AE620(s32, s32, s32, s32);
+extern "C" s32 fatSectorToPhysicalAddress(s32, s32, s32, s32);
 extern "C" s32 isReservedName(s32);
 
 /* ---------------------------------------------------------------------
@@ -4429,7 +4429,7 @@ extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat16ClusterEntry(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 VFiPFCACHE_ReadPageBytes(void *, void *, u32, u32, s32);
 extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
-extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector);
+extern "C" s32 fatSectorToPhysicalAddress(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector);
 
 
 extern "C" s32 VFiPFFreeClusters(void *walk, s32 firstCluster, s32 chainPos, s32 bytes);
