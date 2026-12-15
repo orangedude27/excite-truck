@@ -1311,7 +1311,7 @@ void registerFadeOutTrail(void) {
 }
 #pragma pop
 void checkFadeOutTrailDone(void) {
-    /* Fade-out callback: after updating the trail manager, if the "fade_out" trail exists
+    /* Fade-out callback: after the uiAnime value step, if the "fade_out" trail exists
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
     if (fn_8023695C(fadeOutTrailName) == 2) {
