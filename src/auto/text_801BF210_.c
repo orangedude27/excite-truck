@@ -77,7 +77,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern long fn_801C00F0(void *);
   extern void fn_801C00B8(void *, float *);
   extern void translateTransformByPoint(float *, const float *);
-  extern void fn_801BFECC(void *, void *);
+  extern void fn_801BFECC();
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
   extern long fn_801BFEB4(long);
   extern void fn_801BFEB0(void);
