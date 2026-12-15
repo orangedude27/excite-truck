@@ -3350,7 +3350,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
 #pragma pop
 
 #pragma pop
-s32 deleteObjectIfDeleting27(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator (MemFreeRing source 3) when the delete flag is positive, then return it. */ s32 deleteObjectIfDeleting27(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
