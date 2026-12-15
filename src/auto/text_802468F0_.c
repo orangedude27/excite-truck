@@ -2,10 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #include <types.h>
+#include <static_dtor.h>
 
-extern char moduleStaticDtorNode[4];
+extern StaticDtorRecord moduleStaticDtorNode;
 extern int moduleStateBlock[5];
-extern int fn_8000D838(void*);
+extern void fn_8000D838(void *record);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize this module's state and global init flag (constructor). */
