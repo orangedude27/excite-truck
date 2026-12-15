@@ -129,12 +129,12 @@ void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
     }
 }
 #pragma scheduling on
-s32 safeDeleteObject3(s32 object, s32 deleteFlag) {
+/* Deleting-destructor helper: free obj via the pool allocator when it is non-null and deleteIt is set, then return it. */ s32 safeDeleteObject3(s32 obj, s32 deleteIt) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (obj != 0 && deleteIt > 0) {
         fn_80128668();
     }
-    return object;
+    return obj;
 }
 
 extern s32 fn_80128314(s32);
