@@ -93,10 +93,10 @@ void fn_801E9DD8(void) {
     return 0.0f;
 }
 /* Copy a 3-word vector and query resolveGroundSurface against it, passing the original pointer as context. */
-void probeGroundSurface(void *arg0, void *point) {
+/* Copy the 3-word query point so the callee cannot see the caller's original, then resolve the ground surface under it (context first, the untouched source point as the third argument). */ void probeGroundSurface(void *context, void *point) {
     struct Vec3 { s32 x, y, z; };
     struct Vec3 pointCopy = *(struct Vec3 *)point;
-    ((s32 (*)(void *, void *, s32, s32, s32))resolveGroundSurface)(arg0, &pointCopy, (s32)point, 0, 0);
+    ((s32 (*)(void *, void *, s32, s32, s32))resolveGroundSurface)(context, &pointCopy, (s32)point, 0, 0);
 }
 /* RealName: QueryRaycastFromPoint (tentative). Copies the 3-s32/vec point from srcPoint into a temp, then forwards to resolveGroundSurface with casted srcPoint and copied first component as extra arg. */
 /* Ground probe: copy the point at srcPoint, then resolve the ground surface under it via resolveGroundSurface. */ void queryGroundFromPoint(void *context, void *srcPoint, s32 outPos, s32 outInfo) {
