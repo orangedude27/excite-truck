@@ -84,7 +84,7 @@ void commitPendingAchievementStats();
 void finalizeAchievements();
 s32 computeAchievementLevel();
 s32 getCounterLevelValue();
-s32 fn_8001FA8C();
+s32 getCounterLevelCount();
 
 extern void MemcardRegisterChunk(int, int, void *, int, void (*)(long));
 extern void registerIdentCallback(void (*)(long, long));
@@ -167,7 +167,7 @@ s32 fn_8001EF9C(s32 coefIndex) {
 }
 
 void fn_8001EFA8(void) {
-#define GetAchievementThresholdCount fn_8001FA8C
+#define GetAchievementThresholdCount getCounterLevelCount
     /* Tail-call thunk: forwards the achievement/counter id to return how many thresholds that achievement has. */
     GetAchievementThresholdCount();
 #undef GetAchievementThresholdCount
@@ -612,7 +612,7 @@ no_coef:
  * How many threshold levels a lifetime counter has: the number of rows
  * fn_8001EFF0 built for it from the ACHV archive.  0 for a counter index
  * outside the table or one with no threshold list at all. */
-s32 fn_8001FA8C(s32 counter) {
+s32 getCounterLevelCount(s32 counter) {
     SrcCoef *base;
     AchThresholdList *list;
 
