@@ -3528,7 +3528,7 @@ extern "C" void fn_801D83CC(void *obj) {
 #pragma cplusplus reset
 
 /* Destructor-like reset: clear the stored object pointer at +4 and, if requested, free this object. */
-int fn_801D83DC(int object, int shouldFree) {
+int deleteActionSequenceElement(int object, int shouldFree) {
     if (object != 0) {
         ((int *)object)[1] = 0;
         if (shouldFree > 0) fn_80128668();
