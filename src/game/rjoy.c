@@ -780,7 +780,7 @@ void fn_802E85AC(int controllerId, float levelA, float levelB, float baseLevel) 
 int fn_802E85B0(void) { return 3; }
 
 extern int lbl_802FAE80[4];
-/* Map a controller socket index (0-3) to its display string ("Controller Socket 1" through "Controller Socket 4") from a four-entry pointer table. */ int getControllerSocketName(int socketIndex) {
+/* Return the "Controller Socket N" display string (N = socketIndex 1-4) from the four-entry name table. */ /* Map a controller socket index (0-3) to its display string ("Controller Socket 1" through "Controller Socket 4") from a four-entry pointer table. */ int getControllerSocketName(int socketIndex) {
 #define gControllerSocketNames lbl_802FAE80
     int names[4];
     int *cursor = gControllerSocketNames;
