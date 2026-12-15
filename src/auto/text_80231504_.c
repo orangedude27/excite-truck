@@ -1087,7 +1087,7 @@ extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, 
 extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void applyTextAlignmentOffset(u8 *arg0, u8 *arg1, f32 *arg2, f32 *arg3, s32 arg4, f32 farg0, f32 farg1);
-extern void fn_80233E80(s32 *arg0, s32 arg1);
+extern void beginTextDrawPass(s32 *arg0, s32 arg1);
 extern void fn_80233EBC(void);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
@@ -1144,7 +1144,7 @@ extern void DrawList_RestoreNormalMode(void);
                     curFont = *(s32 *)(nFont + 8);
                     curColor = fn_80231718(curColor);
                 }
-                fn_80233E80((s32 *)curFont, curColor);
+                beginTextDrawPass((s32 *)curFont, curColor);
                 while ((s8)pText[textOffset] != 0) {
                     first = pText[textOffset];
                     start = pText + textOffset;
@@ -1521,14 +1521,14 @@ void beginTextDrawWithColorEx(s32 *font, s32 uiContext, s32 color) {
 extern void DrawList_beginOrthoProjection(s32);
 /* Current text/UI draw color, packed RGBA with brightness-scaled red. */
 #define CurrentDrawColor gCurrentDrawColor
-void fn_80233E80(s32 *font, s32 color) {
+void beginTextDrawPass(s32 *font, s32 color) {
     /* Set the current draw color from an RGBA value, then submit the font object to the draw list. */
     CurrentDrawColor = applyGlobalBrightness(color);
     DrawList_beginOrthoProjection(*font);
 }
 
 /* gText: end a text draw pass. Restores the drawlist's normal GX render mode and
- * reapplies the matrix state saved by fn_80233E80/DrawList_beginOrthoProjection, then clears it. */
+ * reapplies the matrix state saved by beginTextDrawPass/DrawList_beginOrthoProjection, then clears it. */
 void fn_80233EBC(void) {
     DrawList_RestoreNormalMode();
 }
