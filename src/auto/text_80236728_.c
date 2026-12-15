@@ -194,7 +194,7 @@ int fn_802368EC(void) {
 #undef sUiAnimeTail
 }
 
-extern int fn_80215264(void);
+extern int getLastLayoutName(void);
 extern void fn_80236A5C(void*, int);
 extern void setUiAnimeValFileName();
 extern char *uiAnimeQueueTail;
@@ -218,7 +218,7 @@ void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
 
 void alarmReloadLastLayout(void* alarm) {
 #define ReloadLayout   fn_80236A5C
-#define LastLayoutName fn_80215264
+#define LastLayoutName getLastLayoutName
     /* Alarm callback: reload the animation/trail layout from the name recorded
        as the last layout (a "__OOPS_NO_LAST_LAYOUT__" sentinel if none). */
     ReloadLayout(alarm, LastLayoutName());
