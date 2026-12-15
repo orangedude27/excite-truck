@@ -707,7 +707,7 @@ extern void BTA_HhOpen(const u8 *, s8, s8);
 extern tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR, tBTM_CMPL_CB *);
 extern tBTM_STATUS BTM_WriteStoredLinkKey(UINT8, BD_ADDR *, LINK_KEY *, tBTM_CMPL_CB *);
 extern void SCFlushAsync(void *);
-extern void fn_80073CA8(void);
+extern void btaDmSearchCancel(void);
 extern void WUDStoredLinkKeyCallback(void *);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern u8 lbl_80393058[];
@@ -1797,7 +1797,7 @@ void fn_80069408(void) {
             OSRestoreInterrupts(interrupts);
             if (v == 4) {
                 DBPrintf_8006CFA8((const char *)(strings + 0x250));
-                fn_80073CA8();
+                btaDmSearchCancel();
                 state->b[0xC] = 0x1A;
                 return;
             }
@@ -2515,7 +2515,7 @@ s32 WUDStartFastSyncSimple(void) {
 }
 
 extern char lbl_80313520[];
-extern void fn_80073CA8(void);
+extern void btaDmSearchCancel(void);
 /* Stop simple WUD sync: if the library is running, request a sync stop and clear the sync loop count. */
 s32 wudStopSyncSimple(void) {
     s32 interrupts;
@@ -2528,7 +2528,7 @@ s32 wudStopSyncSimple(void) {
     interrupts = OSDisableInterrupts();
     if (wudCb->lib_status == 3) {
         if (wudCb->sync_state == 3)
-            fn_80073CA8();
+            btaDmSearchCancel();
         result = 1;
         wudCb->sync_loop_num = 0;
     }
@@ -6270,7 +6270,7 @@ void BTA_DmSearch(u8 *services, u32 duration, u32 mode) {
 
 /* Cancel an in-progress device discovery: post a BTA_DM_API_SEARCH_CANCEL_EVT
  * (event 0x201) message with no payload to the BTA task. */
-void fn_80073CA8(void) {
+void btaDmSearchCancel(void) {
     u16 *msg = GKI_getbuf(8);
     if (msg != 0) {
         *msg = 0x201;

@@ -706,7 +706,7 @@ extern void BTA_HhOpen(const u8 *, s8, s8);
 extern tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR, tBTM_CMPL_CB *);
 extern tBTM_STATUS BTM_WriteStoredLinkKey(UINT8, BD_ADDR *, LINK_KEY *, tBTM_CMPL_CB *);
 extern void SCFlushAsync(void *);
-extern void fn_80073CA8(void);
+extern void btaDmSearchCancel(void);
 extern void WUDStoredLinkKeyCallback(void *);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern u8 lbl_80393058[];
@@ -1399,7 +1399,7 @@ extern char lbl_803134F0[];
 extern s32 StartSyncDevice(u8, s8, BOOL);
 
 extern char lbl_80313520[];
-extern void fn_80073CA8(void);
+extern void btaDmSearchCancel(void);
 
 extern u32 lbl_8055DC3C;
 extern u32 lbl_8055DC40;
@@ -1941,7 +1941,7 @@ extern void BTA_DmSetVisibility(u8 disc_mode, u8 conn_mode);
 extern void BTA_DmSearch(u8 *services, u32 duration, u32 mode);
 
 
-extern void fn_80073CA8(void);
+extern void btaDmSearchCancel(void);
 
 
 extern u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted);
