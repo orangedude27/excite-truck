@@ -936,44 +936,24 @@ extern int atoi(const char *);
 extern int strlen(const char *);
 extern int strcollThunk(const char *, const char *, int);
 #pragma scheduling on
-void fn_80131368(char *arg0)
+void fn_80131368(const char *arg0)
 {
-  int flag = 0;
-  char c;
-  int signedC;
-  int isNumber;
-  int *p;
-  unsigned int i;
-  c = *((unsigned char *) arg0);
-  signedC = (signed char) c;
-  if ((((((signed char) c) & 0xFFFFFFFF) < 0) & 0xFFFFu) || (((signed char) c) >= 0x100))
-  {
-    flag = 1;
-  }
-  if (flag != 0)
-  {
-    isNumber = 0;
-  }
-  else
-  {
-    isNumber = (*((unsigned short *) ((*((int *) ((*((int *) (((char *) (&__current_locale)) + 0x38))) + 8))) + (((signed char) c) * 2)))) & 8;
-  }
-  if (isNumber)
-  {
-    lbl_8055E04C = atoi(arg0);
-    return;
-  }
-  i = 0;
-  do
-  {
-    if (strcollThunk(arg0, (const char *) (((char *) localeLanguages) + (i * 3))[0], strlen(arg0)) == 0)
-    {
-      lbl_8055E04C = i;
-      return;
+    int c = *arg0;
+    int isNumber = (c < 0 || c >= 0x100) ? 0 :
+        ((*(unsigned short **)(*(char **)((char *)&__current_locale + 0x38) + 8))[c] & 8);
+    unsigned int i;
+    if (isNumber) {
+        lbl_8055E04C = atoi(arg0);
+        return;
     }
-    i++;
-  }
-  while (i < 2);
+    i = 0;
+    do {
+        if (strcollThunk(arg0, ((LocaleLanguage *)localeLanguages)[i].resName, strlen(arg0)) == 0) {
+            lbl_8055E04C = i;
+            return;
+        }
+        i++;
+    } while (i < 2);
 }
 extern int cacheGeneration;
 /* "LocaleUnXlator - really shouldn't use this in non-DEBUG mode" */
