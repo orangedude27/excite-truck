@@ -2796,7 +2796,7 @@ extern s32 fn_8008128C(void *bdAddr);
 extern char lbl_80317280[];
 extern void l2c_link_role_changed(u8 *, u8);
 extern void hidd_pm_proc_mode_change(s32, u8, s32);
-extern void fn_8008C464(u8 *);
+extern void l2cPinCodeRequest(u8 *);
 extern void btu_hcif_connection_comp_evt(u8 *);
 extern void btu_hcif_connection_request_evt(u8 *);
 extern void btu_hcif_qos_setup_comp_evt(void *);
@@ -3394,7 +3394,7 @@ extern void l2c_link_role_change_failed(void);
 
 extern char lbl_80318E20[];
 
-extern void fn_8008C464(u8 *bd_addr);
+extern void l2cPinCodeRequest(u8 *bd_addr);
 
 
 extern void l2c_init(void);

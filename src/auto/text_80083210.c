@@ -14550,7 +14550,7 @@ s32 fn_8008128C(void *bdAddr) {
 extern char lbl_80317280[];
 extern void l2c_link_role_changed(u8 *, u8);
 extern void hidd_pm_proc_mode_change(s32, u8, s32);
-extern void fn_8008C464(u8 *);
+extern void l2cPinCodeRequest(u8 *);
 extern void btu_hcif_connection_comp_evt(u8 *);
 extern void btu_hcif_connection_request_evt(u8 *);
 extern void btu_hcif_qos_setup_comp_evt(void *);
@@ -14708,7 +14708,7 @@ extern "C" void btu_hcif_process_event(BT_HDR *p_msg) {
         BD_ADDR bd_addr;
         UINT8 *d = p + 2;
         STREAM_TO_BDADDR(bd_addr, d);
-        fn_8008C464(bd_addr);
+        l2cPinCodeRequest(bd_addr);
         btm_sec_pin_code_request(bd_addr);
         break;
     }
@@ -20256,7 +20256,7 @@ void l2c_link_segments_xmitted(BT_HDR *p_msg) {
 }
 
 /* RealName: l2c_start_link_timer_for_bd_addr (tentative). Starts the L2CAP link timer for the link control block matching bd_addr when it exists and its link state (+8) is idle/zero. */
-void fn_8008C464(u8 *bd_addr) {
+void l2cPinCodeRequest(u8 *bd_addr) {
     void *lcb = l2cu_find_lcb_by_bd_addr(bd_addr);
     if (lcb != 0 && *(u32 *)((u8 *)lcb + 8) == 0)
         btu_start_timer((u8 *)lcb + 0x10, 2, 0x78);
