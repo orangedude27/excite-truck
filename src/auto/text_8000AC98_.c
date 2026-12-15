@@ -173,14 +173,14 @@ void fn_8000AEC4(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Returns 1 when value is one of the allowed setting values in the ring buffer, else 0. */
-int isAllowedSettingValue(int value) {
-    int i;
-    int *cursor;
-    i = ALLOWED_COUNT;
-    cursor = ALLOWED_VALUES;
-    for (; i > 0; i--) {
-        if (value == *cursor) return 1;
-        cursor++;
+/* Returns 1 when value appears in the allowed-value ring buffer, else 0. */ int isAllowedSettingValue(int value) {
+    int remaining;
+    int *slot;
+    remaining = ALLOWED_COUNT;
+    slot = ALLOWED_VALUES;
+    for (; remaining > 0; remaining--) {
+        if (value == *slot) return 1;
+        slot++;
     }
     return 0;
 }
