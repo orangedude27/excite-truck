@@ -1075,7 +1075,7 @@ extern "C" void fn_800066B4(void *arg0) {
 }
 #pragma pop
 /* Draw helpers for the awards list below. */
-extern s32 fn_80010E94(s32 artSet, s32 pictureIndex, f32 x, f32 y, f32 scaleX, f32 scaleY); /* queue a picture draw */
+extern s32 drawPictureAt(s32 artSet, s32 pictureIndex, f32 x, f32 y, f32 scaleX, f32 scaleY); /* queue a picture draw */
 extern f32 fn_80011E34(void); /* left edge of the whole-screen layout box */
 extern f32 getScreenLayoutTop(void); /* top edge of the whole-screen layout box */
 extern void *formatOrdinalString(s32 number, void *buffer); /* write number as decimal text */
@@ -1150,7 +1150,7 @@ void drawAwardsList(void *screen) {
         nameAdvance = lbl_80560184;
         timeAdvance = lbl_8056018C;
         rowY = listTop - rowStep * rowY;
-        fn_80010E94(*(s32 *)((u8 *)screen + 0x14), 0, rowX,
+        drawPictureAt(*(s32 *)((u8 *)screen + 0x14), 0, rowX,
                     rowY - rowGap, lbl_80560118, lbl_8056017C);
         flags = awardCar->displayFlags;
         textX = rowX + rowStep;

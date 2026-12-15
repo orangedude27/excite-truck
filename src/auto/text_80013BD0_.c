@@ -1041,7 +1041,7 @@ extern "C" s32 drawRaceWarnings(void *overlay) {
 #pragma pop
 extern f32 getPictureWidth(void *, s32);
 extern f32 getPictureHeight(void *, s32);
-extern void fn_80010E94(void *, s32, f32, f32, f32, f32);
+extern void drawPictureAt(void *, s32, f32, f32, f32, f32);
 #pragma push
 #pragma processor 750
 #pragma optimize_for_size on
@@ -1049,7 +1049,7 @@ extern void fn_80010E94(void *, s32, f32, f32, f32, f32);
 /* Place a car's progress-marker image along the HUD progress bar: interpolate its x by progress between barLeft and barLeft+barWidth with half-width centering, and put it above or below barY depending on whether the car has a result index. */ void placeCarProgressMarker(void *hud, u32 resultIndex, f32 progress, f32 barLeft, f32 barY, f32 barWidth, f32 markerOffset) {
     /* Position a UI element (arg0+0x38) horizontally by interpolating a between
      * b and b+d with half-width centering, and place it above or below c based on
-     * arg1's sign bit, then apply the transform via fn_80010E94. */
+     * arg1's sign bit, then apply the transform via drawPictureAt. */
     f32 width, height, half, left, y, bottom, x;
     s32 noResult;
     s32 hasResult = (resultIndex >> 31) ^ 1;
@@ -1061,7 +1061,7 @@ extern void fn_80010E94(void *, s32, f32, f32, f32, f32);
     bottom = barY - markerOffset;
     x = left + progress * (((barLeft + barWidth) - half) - left);
     y = barY + height;
-    fn_80010E94(*(void **)((u8 *)hud + 0x38), noResult,
+    drawPictureAt(*(void **)((u8 *)hud + 0x38), noResult,
         x, hasResult ? y : bottom, lbl_80560360, lbl_80560360);
 }
 

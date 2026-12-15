@@ -635,7 +635,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     extern f32 getPictureHeight(s32, s32);
     extern s32 gHudIconArtSet;
     extern f32 lbl_80560290, lbl_805602F8, lbl_805602FC;
-    extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
+    extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     f32 thickness;
     f32 drawX;
     f32 drawY;
@@ -649,8 +649,8 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     thickness = lbl_805602F8 + scaledHeight;
     drawY = lbl_80560290 + midY;
     drawX = xPos - lbl_80560290;
-    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gContinuePromptArtSet, 4, drawX, drawY, thickness, thickness);
-    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gContinuePromptArtSet, 5, drawX + thickness, drawY, lbl_805602FC, thickness);
+    ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 4, drawX, drawY, thickness, thickness);
+    ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gContinuePromptArtSet, 5, drawX + thickness, drawY, lbl_805602FC, thickness);
 }
 
 #pragma push
@@ -662,7 +662,7 @@ void drawValueBanner(s32 value, s32 arg1) {
     extern f32 fn_80011E70(void);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
-    extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
+    extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
     extern f32 lbl_80560300;
     extern f32 lbl_80560304;
@@ -687,8 +687,8 @@ void drawValueBanner(s32 value, s32 arg1) {
         totalIconWidth = iconWidth + getPictureWidth(gInterludeArtFile, 1);
         iconX = baseX - (gFloatHalf * totalIconWidth);
         iconY = (baseY - lbl_80560304) + (gFloatHalf * getPictureHeight(gInterludeArtFile, 0));
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gInterludeArtFile, 0, iconX, iconY, gFloatZero, gFloatZero);
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gInterludeArtFile, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
+        ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gInterludeArtFile, 0, iconX, iconY, gFloatZero, gFloatZero);
+        ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gInterludeArtFile, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
     }
     drawFormattedTextLine(lbl_805602B0 + baseX, gValueBannerFont, baseY - lbl_805602B0,
                 0xFF000000, gFloatZero, textScale, 0xC, gFloatOne,
@@ -720,7 +720,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 #define TEXT_SHADOW_OFFSET lbl_805602B0 /* 2.0f: how far above the base line the text sits */
 #define ONE_PIXEL gFloatOne /* 1.0f: the shadow's pixel offset, and the text draw's default spacing */
 #define HALF_PIXEL gFloatHalf /* 0.5f */
-#define DEFAULT_SCALE gFloatZero /* 0.0f: "unscaled" for the sprite draw fn_80010E94 */
+#define DEFAULT_SCALE gFloatZero /* 0.0f: "unscaled" for the sprite draw drawPictureAt */
 #define COLOR_PANEL 0x66000000 /* black at 40% alpha */
 #define COLOR_TEXT_SHADOW 0xFF000000 /* opaque black */
 #define COLOR_TEXT (-1) /* 0xFFFFFFFF: opaque white */
@@ -741,7 +741,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
     extern f32 getTextWidth(s32, f32);
     extern f32 getPictureHeight(s32, s32);
     extern f32 getPictureWidth(s32, s32);
-    extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
+    extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     /* Scale the UI font so a line is INTERLUDE_TEXT_HEIGHT pixels tall, and lay
      * the text out centred on the screen's horizontal middle. */
     f32 textScale = INTERLUDE_TEXT_HEIGHT / (f32)fontGlyphHeight(INTERLUDE_FONT);
@@ -758,11 +758,11 @@ extern f32 lbl_805602B0, lbl_805602E8;
                 INTERLUDE_PANEL_HEIGHT);
     if (INTERLUDE_ART != 0) {
         f32 capY = baseY + (HALF_PIXEL * getPictureHeight(INTERLUDE_ART, INTERLUDE_END_CAP));
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(
+        ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(
             INTERLUDE_ART, INTERLUDE_END_CAP,
             (left - getPictureWidth(INTERLUDE_ART, INTERLUDE_END_CAP)) - INTERLUDE_SIDE_PAD,
             capY, DEFAULT_SCALE, DEFAULT_SCALE);
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(
+        ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(
             INTERLUDE_ART, INTERLUDE_END_CAP,
             INTERLUDE_SIDE_PAD + (left + textWidth),
             capY, DEFAULT_SCALE, DEFAULT_SCALE);
@@ -1396,8 +1396,8 @@ extern f32 gFloatOne;
 extern f32 gFloatZero;
 extern void drawPicture(f32, f32, f32, f32, f32, f32);
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
-extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
-void fn_80010E94(f32 x, f32 y, f32 scaleX, f32 scaleY, s32 artSet, s32 pictureIndex) {
+extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
+void drawPictureAt(f32 x, f32 y, f32 scaleX, f32 scaleY, s32 artSet, s32 pictureIndex) {
     /* Draw a picture at (x,y): when both scales are the DEFAULT_SCALE (zero)
        draw it unscaled via drawPicture, otherwise draw a sized quad. */
     if (DEFAULT_SCALE == scaleX && DEFAULT_SCALE == scaleY) {
@@ -2681,7 +2681,7 @@ void fn_8000E874(s32 arg0) {
             aWidth = y1 + half * twenty;
             drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
             if (*(s32 *)(entry + 0x30) >= 0)
-                ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gHudIconArtSet, *(s32 *)(entry + 0x30), x1, aWidth, twenty, twenty);
+                ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gHudIconArtSet, *(s32 *)(entry + 0x30), x1, aWidth, twenty, twenty);
             break;
         }
         limit = limit > *(f32 *)(entry + 0x3c) ? limit : *(f32 *)(entry + 0x3c);
