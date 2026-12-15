@@ -64,7 +64,7 @@ extern void *createSaveObject(void *);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80176A00(s32);
 extern void fn_80179588(void);
-extern void fn_80176734(void);
+extern void restartPhysicsFade(void);
 extern s32 fn_8026DDD0(void);
 extern s32 fn_801CB8FC(void);
 extern void fn_80007210(void);
@@ -562,7 +562,7 @@ void fn_80008F98(void)
   fn_80278894(1);
   var_r26 = 0;
   __AXDSPInitCallback_801769E0();
-  fn_80176734();
+  restartPhysicsFade();
   beginCscriptMovieRecording();
   var_r25 = isPhysicsReady() == 0;
   var_f27 = lbl_805601BC;
@@ -668,7 +668,7 @@ void fn_80008F98(void)
         case 0x30:
           fn_80278318();
           __AXDSPInitCallback_801769E0();
-          fn_80176734();
+          restartPhysicsFade();
           if ((code & 0xFFFF) == 0x30)
         {
           int v = lbl_8055D398;
@@ -686,7 +686,7 @@ void fn_80008F98(void)
 
         case 0x72:
           __AXDSPInitCallback_801769E0();
-          fn_80176734();
+          restartPhysicsFade();
           beginCscriptMovieRecording();
           break;
 
@@ -820,7 +820,7 @@ void fn_80009534(void) {
     lbl_8055D370 = var16;
     fn_80176A00(1);
     fn_80179588();
-    fn_80176734();
+    restartPhysicsFade();
     var23 = 1;
     var22 = 0;
     var21 = 0;
@@ -847,7 +847,7 @@ skip16:
             var21++;
         else if (isFrameLimitReached() != 0 && KERNEL_GetTimeMs() > var19 + 0x7D0) {
             __AXDSPInitCallback_801769E0();
-            fn_80176734();
+            restartPhysicsFade();
             var19 = KERNEL_GetTimeMs();
         }
         vv = isPhysicsReady();
@@ -998,7 +998,7 @@ skip16:
                     lbl_8055D36C = var26;
                     var19 = KERNEL_GetTimeMs();
                     __AXDSPInitCallback_801769E0();
-                    fn_80176734();
+                    restartPhysicsFade();
                     break;
                 case 11:
                     if (isPhysicsReady() != 0) {

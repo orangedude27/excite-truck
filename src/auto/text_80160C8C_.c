@@ -117,7 +117,7 @@ extern int fn_801C5B60(void);
 extern void tryShowPopup(int, int);
 extern int getDeitySlotCount(void);
 extern void fn_80276DC8(int);
-extern void fn_80176734(void);
+extern void restartPhysicsFade(void);
 extern s32 isChallengeTaskActive(void);
 
 #pragma cplusplus on
@@ -653,12 +653,12 @@ s32 fn_801613A0(s32 object, s32 deleteFlag) {
 
 #pragma dont_inline on
 /* Handles simple system events when available; event 3 clears a flag and runs cleanup, returning success. */
-/* Handles system event 3 for an active challenge task: clears the selected subtask index (lbl_8055E304) and restarts the physics fade via fn_80176734, returning 1 if handled. */ s32 handleChallengeSystemEvent(s32 eventId) {
+/* Handles system event 3 for an active challenge task: clears the selected subtask index (lbl_8055E304) and restarts the physics fade via restartPhysicsFade, returning 1 if handled. */ s32 handleChallengeSystemEvent(s32 eventId) {
     if (isChallengeTaskActive() != 0) {
         switch (eventId) {
         case 3:
             lbl_8055E304 = 0;
-            fn_80176734();
+            restartPhysicsFade();
             return 1;
         }
     }
@@ -1631,7 +1631,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
                 sTutorialLevelValue=old+1;
             } else lbl_8055E2DC=0;
             lbl_8055E304=0;
-            if (*(s32 *)(sItemRegistry+4)>0) fn_80176734();
+            if (*(s32 *)(sItemRegistry+4)>0) restartPhysicsFade();
         }
     }
 }
@@ -2063,7 +2063,7 @@ done:
                 sTutorialLevelValue = stepCount + 1;
             } else lbl_8055E2DC = 0;
             lbl_8055E304 = 0;
-            if (*(s32 *)(sItemRegistry + 4) > 0) fn_80176734();
+            if (*(s32 *)(sItemRegistry + 4) > 0) restartPhysicsFade();
         }
     }
     if (allCheckpointsPassed == 0 && *(s32 *)(mgr + 0x94) >= *(s32 *)(mgr + 0x80)) {
@@ -2520,7 +2520,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
                 sTutorialLevelValue=prevStep+1;
             } else lbl_8055E2DC=0;
             lbl_8055E304=0;
-            if (*(s32 *)(sItemRegistry+4)>0) fn_80176734();
+            if (*(s32 *)(sItemRegistry+4)>0) restartPhysicsFade();
         }
     }
 }

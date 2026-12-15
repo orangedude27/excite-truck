@@ -56,7 +56,7 @@ extern int lbl_8055D640;
 #define OVERLAY_PAUSED lbl_8055D645 /* overlay waits for a pause/jump condition to clear */
 #define TIPS_ZOOM_ACTIVE gTipsZoomActive /* timed tips camera zoom is in progress */
 #define GetTimeMs      KERNEL_GetTimeMs
-#define RestartPhysics fn_80176734 /* reset the physics fader / pending command to restart the race */
+#define RestartPhysics restartPhysicsFade /* reset the physics fader / pending command to restart the race */
 extern unsigned char gLoadingTextMade;
 extern int sTipsFontMain;
 extern unsigned int cacheGeneration;
@@ -124,7 +124,7 @@ extern float queryGroundHeight(float, float, float, float, float, float, float);
 extern void fn_8026E22C(float*, void*, void*, float);
 extern void orthonormalizeBasis(float*);
 extern double lbl_805604E8;
-void fn_80176734(void);
+void restartPhysicsFade(void);
 int initLocalizedMessage(void*, void*);
 void resolveLocalizedMessage();
 int drawTextLine(int, int, int, int, float, float, float, float, float);

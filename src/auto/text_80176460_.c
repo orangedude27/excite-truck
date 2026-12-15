@@ -293,7 +293,7 @@ check_state:
 }
 
 #pragma scheduling invalid_target
-void fn_80176734(void) {
+void restartPhysicsFade(void) {
     /* If the physics fader is active, log the restart message, then clear the
      * pending physics command to PHYS_MODE_NONE and reinitialize the fade state. */
     if (fn_80176F9C() != 0) {

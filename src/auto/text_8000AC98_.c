@@ -479,7 +479,7 @@ void callGameStateHandler(void) {
 }
 
 extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(void);
-extern int fn_80265D54(int), fn_80176734(void), refreshAllParticipantFlags(void), fn_8001EFB8(void);
+extern int fn_80265D54(int), restartPhysicsFade(void), refreshAllParticipantFlags(void), fn_8001EFB8(void);
 extern int Abend_Log(void *);
 extern void setAudioHooksEnabled(unsigned char);
 extern void setActiveGameState(int);
@@ -515,7 +515,7 @@ extern char lbl_802FBF80[];
         switch (menuEntry) {
         case MENU_NONE: break;
         case MENU_RESTART:
-            if (MpClientWantsRestart() == 0) fn_80176734();
+            if (MpClientWantsRestart() == 0) restartPhysicsFade();
             else if (MpClientIsRunning() != 0) fn_80265D54(2);
             else ((int (*)(char *, ...))Abend_Log)(kIgnoreRestartMsg);
             refreshAllParticipantFlags();
