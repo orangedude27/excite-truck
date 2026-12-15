@@ -50,58 +50,56 @@ extern fn_80131960_ret fn_80131960(void *, void *);
 extern char lbl_8032B4D0[], lbl_8032B4F8[], lbl_8032B558[], lbl_8032B6B8[], lbl_8032B6E4[], lbl_8032B714[];
 extern void Abend_Panic(const char*, ...);
 
+#pragma push
 #pragma use_lmw_stmw off
-Unk131588 *fn_80131588(void *arg0, s32 arg1) {
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
+    struct ElemObj {
+        virtual const char *getName();
+    };
     u32 type;
     u8 flag;
     Unk131588 *r;
     u8 *b;
-    s32 i, j;
-    s32 off1, off2;
     u8 t;
 
-    r = getResourceData(arg0, 0x56414C54, &type, 0, 0, &flag);
+    r = ((Unk131588 *(*)(void *, u32, u32 *, s32, s32, u8 *))getResourceData)(arg0, 0x56414C54, &type, 0, 0, &flag);
     if (r != NULL) {
         if (type == 0xB) {
             if (flag != 0 && r != NULL) {
-                r->vtable = lbl_8032B558;
-                r->elems = (Unk131588Elem *)((char *)r + 0x10);
-                b = (u8 *)r;
+                Unk131588 *self = r;
+                self->vtable = lbl_8032B558;
+                self->elems = (Unk131588Elem *)((char *)self + 0x10);
+                b = (u8 *)self;
                 t = b[4]; b[4] = b[7]; b[7] = t;
                 t = b[5]; b[5] = b[6]; b[6] = t;
                 t = b[8]; b[8] = b[0xB]; b[0xB] = t;
                 t = b[9]; b[9] = b[0xA]; b[0xA] = t;
-                arg0 = (void *)0;
-                arg1 = 0;
-                for (; (s32)arg0 < r->count; arg0 = (void *)((s32)arg0 + 1)) {
-                    Unk131588Elem *e = (Unk131588Elem *)((char *)r->elems + arg1);
-                    if (e != NULL) fn_80131960(e, r);
-                    ((Unk131588Elem *)((char *)r->elems + arg1))->parent = r;
-                    arg1 += 0x1C;
+                for (s32 k = 0; k < self->count; k++) {
+                    Unk131588Elem *e = &self->elems[k];
+                    if (e != NULL) fn_80131960(e, self);
+                    self->elems[k].parent = self;
                 }
-                off1 = 0;
-                for (i = 0; i < r->count; i++) {
-                    char *s = ((Unk131588Elem *)((char *)r->elems + off1))->str;
+                for (s32 i = 0; i < self->count; i++) {
+                    char *s = self->elems[i].str;
                     if (s != NULL && *s != 0) {
-                        s32 found = 0;
-                        off2 = 0;
-                        for (j = 0; j < r->count; j++) {
-                            char *nm = ((Unk131588Elem *)((char *)r->elems + off2))->name;
+                        bool found = false;
+                        for (s32 j = 0; j < self->count; j++) {
+                            char *nm = self->elems[j].name;
                             if (stricmp(s, nm) == 0) {
                                 if (i == j) Abend_Panic(lbl_8032B714, s);
                                 if (found) {
-                                    Abend_Panic(lbl_8032B6E4, ((char *(*)(void *))((Unk131588Elem *)((char *)r->elems + off1))->vtable[2])((Unk131588Elem *)((char *)r->elems + off1)), s);
+                                    Abend_Panic(lbl_8032B6E4, ((ElemObj *)&self->elems[i])->getName(), s);
                                 }
-                                found = 1;
-                                ((Unk131588Elem *)((char *)r->elems + off1))->link = (Unk131588Elem *)((char *)r->elems + off2);
+                                found = true;
+                                self->elems[i].link = &self->elems[j];
                             }
-                            off2 += 0x1C;
                         }
                         if (!found) {
-                            Abend_Panic(lbl_8032B6B8, ((char *(*)(void *))((Unk131588Elem *)((char *)r->elems + off1))->vtable[2])((Unk131588Elem *)((char *)r->elems + off1)), s);
+                            Abend_Panic(lbl_8032B6B8, ((ElemObj *)&self->elems[i])->getName(), s);
                         }
                     }
-                    off1 += 0x1C;
                 }
             }
         } else {
@@ -112,7 +110,7 @@ Unk131588 *fn_80131588(void *arg0, s32 arg1) {
     }
     return r;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 unsigned char* fn_801317F0(void* valueNode) {
     /* Value-file lookup: return the string held at +0x04 of a value node; when it
      * begins with a '$' reference marker, skip that 6-byte prefix. */
@@ -145,7 +143,7 @@ extern char lbl_8032B64C[], lbl_8032B574[], lbl_8042F530[];
 extern int lbl_80559B08, lbl_80559B0C;
 extern signed char lbl_8055E060;
 extern void* lbl_8042F53C[];
-extern s32 fn_80131920(s32, s32);
+extern s32 freeRing3CppObjectOnDelete(s32, s32);
 extern void __register_global_object(void*, void (*)(void*), void*);
 extern void Abend_Panic(const char*, ...);
 extern s32 decodeBase64(void*, s32, const char*);
@@ -176,7 +174,7 @@ void* fn_8013184C(void) {
         ((void* volatile*)lbl_8042F53C)[4] = 0;
         ((void* volatile*)lbl_8042F53C)[5] = 0;
         ((void* volatile*)lbl_8042F53C)[6] = 0;
-        tmp = (void*)fn_80131920;
+        tmp = (void*)freeRing3CppObjectOnDelete;
         __register_global_object(lbl_8042F53C, (void (*)(void*))tmp, lbl_8042F530);
         lbl_8055E060 = 1;
     }
@@ -193,7 +191,7 @@ s32 fn_801318E0(s32 object, s32 deleteFlag) {
 }
 
 /* CodeWarrior deleting-destructor helper for the registered global object: free it with MemFree when deleting (flag > 0), then return the object pointer. */
-s32 fn_80131920(s32 object, s32 deleteFlag) {
+s32 freeRing3CppObjectOnDelete(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
