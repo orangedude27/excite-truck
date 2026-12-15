@@ -4746,7 +4746,7 @@ extern "C" void *initBoxShapeFromBounds(void *shape, s32 frame, const void *cent
     return shape;
 }
 #pragma pop
-extern "C" s32 freeShapeItemWhenRequested(s32 object, s32 shouldDestroy) {
+/* CodeWarrior scalar deleting-destructor helper for a collision shape item: when the object is non-null and shouldDestroy is positive it hands the item to the C++ deallocator (fn_80128668, MemFreeRing mode 3), then returns it unchanged. */ extern "C" s32 freeShapeItemWhenRequested(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
