@@ -432,7 +432,7 @@ struct ArenaMaster {
 };
 extern void redrawBoostAreas(void);
 extern void drawDecalList(void);
-extern void *getArenaMaster(void);
+extern ArenaMaster *getArenaMaster(void);
 extern "C" void resetRaceSubsystems(void) {
     /* Reset gameplay subsystems after a race: refresh the boost manager's color
        lists, clear the decal draw list, then ping the arena master (+0x48 slot). */
