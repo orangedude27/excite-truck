@@ -14004,7 +14004,7 @@ extern "C" u32 bitMasks[];
 /* Validate the handle, destination buffer and output pointer, then read
  * `count` sectors of the device's sector size starting at `lba` into `addr`
  * via VFiPFSD_lread (which also reports the sectors done through `outPtr`). */
-extern "C" s32 fn_800BA194(s32 handle, s32 addr, s32 lba, s32 count, s32 outPtr) {
+extern "C" s32 vfsDeviceRead(s32 handle, s32 addr, s32 lba, s32 count, s32 outPtr) {
     s32 outCheck;
     s32 sectorSize;
     outCheck = outPtr;
