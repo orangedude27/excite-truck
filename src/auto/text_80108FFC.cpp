@@ -634,15 +634,15 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
 #pragma pop
 extern "C" void* memcpy(void*, const void*, unsigned long);
 #pragma scheduling on
-extern "C" void* constructResFontBase(void* arg0, const void* arg1) {
+/* nw4hbm::ut::detail::ResFontBase::ResFontBase: install the placeholder-then-ResFontBase vtable and clear the bookkeeping/mResource/mFontInfo words (m2c shape required for the match). */ extern "C" void* constructResFontBase(void* self, const void* unusedInit) {
     struct Dummy { void f(); };
     typedef void (Dummy::*PMF)();
-    *(const void* volatile*)arg0 = lbl_80329400;
-    *(PMF*)((char*)arg0 + 4) = &Dummy::f;
-    *(const void**)arg0 = lbl_803293A8;
-    *(u32*)((char*)arg0 + 0x10) = 0;
-    *(u32*)((char*)arg0 + 0x14) = 0;
-    return arg0;
+    *(const void* volatile*)self = lbl_80329400;
+    *(PMF*)((char*)self + 4) = &Dummy::f;
+    *(const void**)self = lbl_803293A8;
+    *(u32*)((char*)self + 0x10) = 0;
+    *(u32*)((char*)self + 0x14) = 0;
+    return self;
 }
 extern "C" s32 fn_80109040(s32 object, s32 deleteFlag) {
     extern s32 fn_80128668(void);
