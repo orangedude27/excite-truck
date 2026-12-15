@@ -61,7 +61,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void fn_80144DC8(void *);
   extern int fn_801602B4(int);
   char *new_var;
-  extern void fn_8017E388(void *, int, int);
+  extern void setIdentityTransform(void *, int, int);
   extern int fn_8017EAFC(int);
   extern int fn_8017EB04(int);
   extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
@@ -211,7 +211,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     *((int *) (((char *) found) + 0x224)) = 1;
     *((int *) (((char *) found) + 0x22C)) = 2;
     new_var = (char *) found;
-    fn_8017E388(new_var + 0x230, 1, 0);
+    setIdentityTransform(new_var + 0x230, 1, 0);
     {
       unsigned c;
       int b;

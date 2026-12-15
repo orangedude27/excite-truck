@@ -497,7 +497,7 @@ done:
     extern void fn_801602B0(void *);                /* no-op */
     extern void fn_8017E3C4(void *, void *, short *); /* a random spot beside the target */
     extern void fn_80144DC8(void *);                /* no-op */
-    extern void fn_8017E388(void *);                /* identity transform, all 12 floats */
+    extern void setIdentityTransform(void *);                /* identity transform, all 12 floats */
     extern void fn_80160230(void *, void *);        /* (x, const, z) from an (x, z) pair */
     extern float fn_8017E380();                     /* the height the body floats at */
     extern void *fn_801602B4(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
@@ -550,7 +550,7 @@ done:
                 fn_801602B0(&spot);
                 fn_8017E3C4(arg0, &spot, &groundId);
                 fn_80144DC8(xf.rotation);
-                fn_8017E388(xf.rotation);
+                setIdentityTransform(xf.rotation);
                 fn_80160230(xf.translation, &spot); /* upright, on that spot */
                 lift = fn_8017E380(arg0);
                 getRegisteredObject(body->targetId);
@@ -582,7 +582,6 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
     float point[3];
     float tmp[3];
     Mtx12 m;
-    float vx, vy, vz;
     int flags;
     int var_r3;
     int var_r3_2;
@@ -598,16 +597,25 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
     m = *(const Mtx12 *)arg1;
 
     if (point == ((BallBody *)arg0)->field224) {
-        vx = ((BallBody *)arg0)->field224[0];
+        float vx, vy, vz;
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m.m[3]; m11 = m.m[4]; m12 = m.m[5];
+        m00 = m.m[0]; m01 = m.m[1]; m02 = m.m[2];
+        m20 = m.m[6]; m21 = m.m[7]; m22 = m.m[8];
         vy = ((BallBody *)arg0)->field224[1];
+        vx = ((BallBody *)arg0)->field224[0];
         vz = ((BallBody *)arg0)->field224[2];
-        point[0] = (vz * m.m[6]) + ((vx * m.m[0]) + (vy * m.m[3]));
-        point[1] = (vz * m.m[7]) + ((vx * m.m[1]) + (vy * m.m[4]));
-        point[2] = (vz * m.m[8]) + ((vx * m.m[2]) + (vy * m.m[5]));
+        point[0] = (vz * m20) + ((vx * m00) + (vy * m10));
+        point[1] = (vz * m21) + ((vx * m01) + (vy * m11));
+        point[2] = (vz * m22) + ((vx * m02) + (vy * m12));
     } else {
-        point[0] = (((BallBody *)arg0)->field224[2] * m.m[6]) + ((((BallBody *)arg0)->field224[0] * m.m[0]) + (((BallBody *)arg0)->field224[1] * m.m[3]));
-        point[1] = (((BallBody *)arg0)->field224[2] * m.m[7]) + ((((BallBody *)arg0)->field224[0] * m.m[1]) + (((BallBody *)arg0)->field224[1] * m.m[4]));
-        point[2] = (((BallBody *)arg0)->field224[2] * m.m[8]) + ((((BallBody *)arg0)->field224[0] * m.m[2]) + (((BallBody *)arg0)->field224[1] * m.m[5]));
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m.m[3]; m00 = m.m[0]; m20 = m.m[6];
+        point[0] = (((BallBody *)arg0)->field224[2] * m20) + ((((BallBody *)arg0)->field224[0] * m00) + (((BallBody *)arg0)->field224[1] * m10));
+        m11 = m.m[4]; m01 = m.m[1]; m21 = m.m[7];
+        point[1] = (((BallBody *)arg0)->field224[2] * m21) + ((((BallBody *)arg0)->field224[0] * m01) + (((BallBody *)arg0)->field224[1] * m11));
+        m12 = m.m[5]; m02 = m.m[2]; m22 = m.m[8];
+        point[2] = (((BallBody *)arg0)->field224[2] * m22) + ((((BallBody *)arg0)->field224[0] * m02) + (((BallBody *)arg0)->field224[1] * m12));
     }
     point[0] = point[0] + m.m[9];
     point[1] = point[1] + m.m[10];
@@ -629,28 +637,32 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
         if (var_r3_2 != 0) {
             float scale;
             float ax, ay, az;
-            float ix, iy, iz;
-            tmp[0] = (m.m[6] * 0.707f) + (m.m[3] * 0.4949f);
-            tmp[1] = (m.m[7] * 0.707f) + (m.m[4] * 0.4949f);
-            tmp[2] = (m.m[8] * 0.707f) + (m.m[5] * 0.4949f);
-            scale = 35.5556f * farg0;
-            ix = ((const Vec *)arg2)->x;
-            iy = ((const Vec *)arg2)->y;
-            iz = ((const Vec *)arg2)->z;
+            float zx, zy, zz;
+            float yx, yy, yz;
+            zx = m.m[6] * 0.707f;
+            zy = m.m[7] * 0.707f;
+            zz = m.m[8] * 0.707f;
+            yx = m.m[3] * 0.4949f;
+            yy = m.m[4] * 0.4949f;
+            yz = m.m[5] * 0.4949f;
+            tmp[0] = zx + yx;
+            tmp[1] = zy + yy;
+            tmp[2] = zz + yz;
+            scale = (320.0f / 9.0f) * farg0;
             ((BallBody *)arg0)->velocity.x = tmp[0] * scale;
             ((BallBody *)arg0)->velocity.y = tmp[1] * scale;
             ((BallBody *)arg0)->velocity.z = tmp[2] * scale;
-            ax = ((BallBody *)arg0)->velocity.x + ix;
-            ay = ((BallBody *)arg0)->velocity.y + iy;
-            az = ((BallBody *)arg0)->velocity.z + iz;
+            ax = ((BallBody *)arg0)->velocity.x + arg2[0];
+            ay = ((BallBody *)arg0)->velocity.y + arg2[1];
+            az = ((BallBody *)arg0)->velocity.z + arg2[2];
             ((BallBody *)arg0)->velocity.x = ax;
             ((BallBody *)arg0)->velocity.y = ay;
             ((BallBody *)arg0)->velocity.z = az;
         } else {
             float scale = 40.0f * farg0;
-            float ax = ((const Vec *)arg2)->x + (((BallBody *)arg0)->rotation[6] * scale);
-            float ay = ((const Vec *)arg2)->y + (((BallBody *)arg0)->rotation[7] * scale);
-            float az = ((const Vec *)arg2)->z + (((BallBody *)arg0)->rotation[8] * scale);
+            float ax = arg2[0] + (((BallBody *)arg0)->rotation[6] * scale);
+            float ay = arg2[1] + (((BallBody *)arg0)->rotation[7] * scale);
+            float az = arg2[2] + (((BallBody *)arg0)->rotation[8] * scale);
             ((BallBody *)arg0)->velocity.x = ax;
             ((BallBody *)arg0)->velocity.y = ay;
             ((BallBody *)arg0)->velocity.z = az;
@@ -662,9 +674,9 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
         }
     }
 
+    sub = (void *)((BallBody *)arg0)->sound0;
     ((BallBody *)arg0)->placed = 1;
     ((BallBody *)arg0)->needsReposition = 0;
-    sub = (void *)((BallBody *)arg0)->sound0;
     if (sub != 0) {
         ((BallBody *)arg0)->spawnPosA.x = point[0];
         ((BallBody *)arg0)->spawnPosA.y = point[1];
@@ -700,7 +712,7 @@ float fn_8017E380(void) { extern float lbl_80561C2C; return lbl_80561C2C; }
 
 /* Initialize a 3x4 transform matrix (12 floats) to the identity: 1.0f on the
  * diagonal, 0.0f everywhere else (lbl_80561BE0=0.0f, floatOnePointZero=1.0f). */
-void fn_8017E388(void *out) {
+void setIdentityTransform(void *out) {
     extern float lbl_80561BE0;
     extern float floatOnePointZero;
     float zero = lbl_80561BE0, one = floatOnePointZero;
