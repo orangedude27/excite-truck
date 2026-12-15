@@ -288,13 +288,13 @@ extern s32 loadFontTexture(s32);
 extern char gBigTextTextureName[];
 extern s32 gUiScaleFactor;
 /* Caches the ArtSet named by the resource-name string in r3: ArtSetGet opens
- * it by name and takes a reference, released later by fn_8000F464. */
+ * it by name and takes a reference, released later by releaseHudIconArtSet. */
 void loadHudIconArtSet(const char *resourceName) {
     gHudIconArtSet = ArtSetGet(resourceName);
 }
 
 /* Releases the globally cached ArtSet (gHudIconArtSet) on teardown, if one is loaded. */
-void fn_8000F464(void) {
+void releaseHudIconArtSet(void) {
     if (gHudIconArtSet != 0) {
         releaseArtSet(gHudIconArtSet);
         gHudIconArtSet = 0;
@@ -617,7 +617,7 @@ extern "C" void shutdownUiModule(void) {
     }
     saveDataObject = 0;
     releaseContinuePromptArtSet();  /* release the global ArtSet */
-    fn_8000F464();  /* release the cached ArtSet */
+    releaseHudIconArtSet();  /* release the cached ArtSet */
     releaseInterludeBannerResources();  /* free the interlude banner resources */
     fn_8000F1B4();  /* unload the arrow model */
     releaseHudArtSets();  /* release the two HUD display lists' art sets */
