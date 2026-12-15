@@ -5,7 +5,7 @@ extern s32 sendUiEventToArenaMaster(s32, s32);
 extern s32 fn_801769A8(void);
 extern s32 isPlayerOutOfRace(s32);
 extern s32 fn_80005678(void);
-extern s32 fn_80005694(void);
+extern s32 isRaceNotGreen(void);
 
 extern u8 lbl_802FB5F0[];
 extern u8 lbl_802FB5D8[];
@@ -235,7 +235,7 @@ extern "C" void selectPlayerHudOverlays(void) {
         setAllPlayerHudOverlays((s32)OVERLAY_MGR->preRace);
         return;
     }
-    if (fn_80005694() != 0) { /* the race has not gone green yet */
+    if (isRaceNotGreen() != 0) { /* the race has not gone green yet */
         setAllPlayerHudOverlays((s32)OVERLAY_MGR->intro);
         return;
     }
