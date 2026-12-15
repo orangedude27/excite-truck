@@ -2134,7 +2134,7 @@ void *fn_80007CC4(void) {
     #undef s_arenaPreRaceOverlayName
 }
 
-/* Clear the boolean flag at byte 4 of an arena overlay object (inverse of fn_80007CF0). */
+/* Clear the boolean flag at byte 4 of an arena overlay object (inverse of setOverlayFlag4IfArenaQueryZero). */
 void fn_80007CD0(void *obj) {
     ((u8 *)obj)[4] = 0;
 }
@@ -2149,7 +2149,7 @@ s32 fn_80007CE4(void) {
     return queuePlayerGameOverride(0xb, -1);
 }
 
-void fn_80007CF0(void *obj) {
+void setOverlayFlag4IfArenaQueryZero(void *obj) {
     // Raise the flag at byte 4 of the object when the mode query reports zero.
     if (fn_801B880C() == 0) {
         ((u8 *)obj)[4] = 1;
