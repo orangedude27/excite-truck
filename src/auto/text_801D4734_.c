@@ -3528,12 +3528,12 @@ extern "C" void fn_801D83CC(void *obj) {
 #pragma cplusplus reset
 
 /* Destructor-like reset: clear the stored object pointer at +4 and, if requested, free this object. */
-int deleteActionSequenceElement(int object, int shouldFree) {
-    if (object != 0) {
-        ((int *)object)[1] = 0;
-        if (shouldFree > 0) fn_80128668();
+/* Delete slot for an action-sequence cue: clear the element's state at +0x4 and free it via MemFreeRing when freeFlag > 0; return the element. */ int deleteActionSequenceElement(int element, int freeFlag) {
+    if (element != 0) {
+        ((int *)element)[1] = 0;
+        if (freeFlag > 0) fn_80128668();
     }
-    return object;
+    return element;
 }
 
 /* One "EmbeddedTrackEffect_ASE" action-sequence cue (its name comes back from
