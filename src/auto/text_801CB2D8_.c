@@ -2240,12 +2240,12 @@ fail:
     }
     return record;
 }
-void releaseOwnedBufferSlot(void *arg0) {
+/* Free the owned buffer pointer stored at the slot (if non-NULL) and clear the slot. */ void releaseOwnedBufferSlot(void *slot) {
 #define FreeOwnedBuffer fn_80128668
-    void *buf = *(void **)arg0;
+    void *buf = *(void **)slot;
     if (buf != NULL) {
         FreeOwnedBuffer(buf);
-        *(void **)arg0 = NULL;
+        *(void **)slot = NULL;
     }
 #undef FreeOwnedBuffer
 }
