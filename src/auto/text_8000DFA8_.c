@@ -324,9 +324,9 @@ void openFrameArt(const char *name) {
  * so the art set is freed once nothing else holds it.  Called by the UI module's
  * shutdown shutdownUiModule. */
 void shutdownFrameArt(void) {
-    if (frameArtSet != 0) {
-        releaseArtSet(frameArtSet);
-        frameArtSet = 0;
+    if (lbl_8055D4D4 != 0) {
+        releaseArtSet(lbl_8055D4D4);
+        lbl_8055D4D4 = 0;
     }
 }
 
