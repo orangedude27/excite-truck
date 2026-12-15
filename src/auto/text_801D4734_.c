@@ -230,13 +230,13 @@ void *findActionSequenceByName(const char *name) {
 
 void fn_801D5454(void *, void *);
 void startOrStopActionSequence(void *, int);
-int fn_801D5A68(void *);
+int actionSequenceHasRumble(void *);
 #pragma push
 #pragma scheduling invalid_target
 /* Applies a state change to a registered handle and, when requested and active, updates its position. */
 /* Apply a state change to a registered action sequence and, when requested and it has rumble, update the effect position. */ void applyActionSequenceState(int handle, int state, int updatePosition, float *position) {
     startOrStopActionSequence((void *)handle, state);
-    if (updatePosition != 0 && fn_801D5A68((void *)handle) != 0) {
+    if (updatePosition != 0 && actionSequenceHasRumble((void *)handle) != 0) {
         fn_801D5454((void *)handle, (void *)position);
     }
 }
@@ -1209,7 +1209,7 @@ int fn_801D5A2C(void *actionSequence, int testArg1, int testArg2) {
 
 /* Return the "has_rumble" flag (+0x22) of an action sequence if it is registered
  * in the global ActionSequence list (actionSequenceList), else 0. */
-int fn_801D5A68(void *sequence) {
+int actionSequenceHasRumble(void *sequence) {
     void **entries = (void **)actionSequenceList[0];
     int count = actionSequenceList[1];
     int i;
