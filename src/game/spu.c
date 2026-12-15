@@ -355,8 +355,8 @@ int SpuResetCallback(int request) {
 }
 
 extern void SpuSpeaker_SetVolume(int, float);
-#pragma dont_inline fn_802E5438
-/* Copy the configured Wii Remote speaker volume into all four remote-speaker channels. */ void fn_802E5438(void) {
+#pragma dont_inline spuSpeakerApplyConfiguredVolumes
+/* Copy the configured Wii Remote speaker volume into all four remote-speaker channels. */ void spuSpeakerApplyConfiguredVolumes(void) {
 #define spuSetRemoteSpeakerVolume SpuSpeaker_SetVolume
 #define getWpadSpeakerVolume ConfigGetWpadSpeakerVolume
     /* Copy the configured Wii Remote speaker volume into all four remote-speaker channels. */
@@ -432,7 +432,7 @@ void Spu_Init(void) {
     extern void OSCreateAlarm(void *);
     extern long long OSGetTime(void);
     extern void OSSetPeriodicAlarm(void *, long long, long long, void *);
-    extern void fn_802E5438(void);
+    extern void spuSpeakerApplyConfiguredVolumes(void);
     register float *vec;
     float one;
     char *msg = lbl_8034D210;
@@ -494,7 +494,7 @@ void Spu_Init(void) {
     vec[3] = one;
     KERNEL_AddResetCallback((void *)SpuResetCallback, &lbl_8055D1E0);
     gSpuRunning = 1;
-    ((void (*)(void))fn_802E5438)();
+    ((void (*)(void))spuSpeakerApplyConfiguredVolumes)();
 }
 
 /* One of the 32 voice channels of the pool at lbl_8055FF94 (0x580 bytes),

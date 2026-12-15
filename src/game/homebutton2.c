@@ -246,7 +246,7 @@ extern s32 fn_802D9BF0(void);
 extern void KERNEL_GetTimeMs(void);
 extern void KERNEL_Reset(s32);
 extern void Abend_Log(const char *, ...);
-extern void fn_802E5438(void);
+extern void spuSpeakerApplyConfiguredVolumes(void);
 extern void RjoyUpdateMotorEnabled(void);
 extern s32 RjoyGetKpadStatus(s32);
 extern void ConfigCacheWpadSettings(void);
@@ -293,7 +293,7 @@ void HomeMenu_processRequest(void) {
     if (updateHomeButtonManager(gWpadInfo) >= 0) {
         ConfigCacheWpadSettings();
         RjoyUpdateMotorEnabled();
-        fn_802E5438();
+        spuSpeakerApplyConfiguredVolumes();
         Abend_Log(menuStrings + 0x1A4);
         Abend_Log(menuStrings + 0x1C0, fn_800C673C());
         Abend_Log(menuStrings + 0x1D0, fn_800C6768());
