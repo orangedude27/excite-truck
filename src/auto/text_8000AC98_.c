@@ -904,7 +904,7 @@ check:
     }
 }
 
-void fn_8000BD64(void) {
+void resetGameLoopVectors(void) {
     /* Game-loop startup: reset the two module-level 3-float vectors to (1000.0, 0.0, 0.0). */
     float zeroValue = lbl_80560204;
     float highValue = lbl_805601FC;
@@ -1008,7 +1008,7 @@ restart:
     sampleValue = fn_80019B78();
     frameLimit = ((-sampleValue | sampleValue) >> 31) & 0x1F4;
     frameCount = 0;
-    fn_8000BD64();
+    resetGameLoopVectors();
     goto state_check;
 
 poll:
