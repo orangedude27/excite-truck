@@ -55,7 +55,7 @@ void destroyDynoTexPool(void*, unsigned int);
 void fn_80128668(void*);
 extern void* lbl_8055BF34;
 s32 getActiveWindowMenuIndex(void);
-s32 safeDeleteObject11(s32 object, s32 deleteFlag) {
+/* Deleting-destructor helper: free the object with the ring allocator when deleteFlag is set, then return it. */ s32 safeDeleteObject11(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
