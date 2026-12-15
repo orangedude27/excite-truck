@@ -2058,15 +2058,15 @@ typedef void (*VFnPtr)(void *);
  #define DEITY_SLOT_RANK 0x6C /* +0x6C: qualifying rank/placement, assigned by the compareDeitySlotsByRank sort */
 
 #pragma cplusplus on
-/* RealName: DeitySlot_GetResourceType. Return the magic/tag at +0x10 of the resource held by a deity (AI truck) slot (0x50434152 = "PCAR"). */
+/* Return the magic/tag at +0x10 of the resource held by a deity (AI truck) slot (0x50434152 = "PCAR"). */
 extern "C" s32 deitySlotGetResourceType(s32 slotIndex) {
     struct Dummy {
         virtual void *d0(void *);
         virtual void *d1(void *);
         virtual void *d2(void *);
     };
-    Dummy *slot = (Dummy *)((u8 *)sDeitySlotBase + (slotIndex << 7));
-    void *resource = slot->d2(sDeitySlotBase);
+    Dummy *slot = (Dummy *)((u8 *)sDeitySlotTable + (slotIndex << 7));
+    void *resource = slot->d2(sDeitySlotTable);
     return *(s32 *)((u8 *)resource + 0x10);
 }
 #pragma cplusplus reset
