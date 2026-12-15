@@ -2138,17 +2138,17 @@ void fn_801D6C68(void *arg0)
 }
 
 #pragma scheduling invalid_target
-void resetSoundEffectASE(void* cue) {
+/* SoundEffect_ASE reset: stop its Sound (held at +0x30) if that Sound is still active (byte 0x19), then put the element back in the ready state (1). */ void resetSoundEffectASE(void* soundEffect) {
     /* If the effect held at +0x30 is active (byte 0x19 set), mark it finished (0x4A=1, 0x4C=0); then reset the cue's state at +4 to ready (1) if it was set. */
-    unsigned char* effect = *(unsigned char**)((char*)cue + 0x30);
-    if (effect != 0 && effect[0x19] != 0) {
-        effect[0x4A] = 1;
-        effect[0x4C] = 0;
+    unsigned char* sound = *(unsigned char**)((char*)soundEffect + 0x30);
+    if (sound != 0 && sound[0x19] != 0) {
+        sound[0x4A] = 1;
+        sound[0x4C] = 0;
     }
-    if (*(int*)((char*)cue + 4) == 0) {
+    if (*(int*)((char*)soundEffect + 4) == 0) {
         return;
     }
-    *(int*)((char*)cue + 4) = 1;
+    *(int*)((char*)soundEffect + 4) = 1;
 }
 #pragma scheduling on
 void initTextASE(UnkStruct_801D701C *object) {
