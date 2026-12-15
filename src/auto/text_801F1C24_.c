@@ -1633,13 +1633,13 @@ void *destroyXFader(void *fader, int deleteFlag) {
 #undef DeleteObject
 }
 /* RealName: SwapTwoDwordByteOrder_801F3F44 */
-void swapTwoDwordByteOrder(int unused, volatile unsigned char *buffer) {
+/* Byte-reverse the two 4-byte fields at offsets 0x2C and 0x30 of a record buffer in place. */ void swapTwoDwordByteOrder(int unused, volatile unsigned char *record) {
     /* Reverse the byte order of two 4-byte fields at offsets 0x2C and 0x30. */
-    unsigned char temp;
-    temp = buffer[0x2C]; buffer[0x2C] = buffer[0x2F]; buffer[0x2F] = temp;
-    temp = buffer[0x2D]; buffer[0x2D] = buffer[0x2E]; buffer[0x2E] = temp;
-    temp = buffer[0x30]; buffer[0x30] = buffer[0x33]; buffer[0x33] = temp;
-    temp = buffer[0x31]; buffer[0x31] = buffer[0x32]; buffer[0x32] = temp;
+    unsigned char swapByte;
+    swapByte = record[0x2C]; record[0x2C] = record[0x2F]; record[0x2F] = swapByte;
+    swapByte = record[0x2D]; record[0x2D] = record[0x2E]; record[0x2E] = swapByte;
+    swapByte = record[0x30]; record[0x30] = record[0x33]; record[0x33] = swapByte;
+    swapByte = record[0x31]; record[0x31] = record[0x32]; record[0x32] = swapByte;
 }
 /* Empty stub. */
 void fn_801F3F88(void) {
