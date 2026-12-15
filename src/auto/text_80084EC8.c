@@ -16736,29 +16736,25 @@ s32 btsnd_hcic_write_policy_set_80085668(u16 handle, u16 settings) {
     return 1;
 }
 
-void btsnd_hcic_write_cur_iac_lap(u8 *p_buf, u8 num_cur_iac_in, u8 *cur_iac_lap) {
-  u8 num_cur_iac;
-    u8 *p = p_buf + 12;
-    u8 *q = cur_iac_lap;
-    u16 len = num_cur_iac_in * 3 + 4;
-  num_cur_iac = num_cur_iac_in;
-    *(u16 *)(p_buf + 2) = len;
-    *(u16 *)(p_buf + 4) = 0;
-    p_buf[8] = 0x3A;
-    p_buf[10] = len - 3;
-    p_buf[9] = 0x0C;
-    p_buf[11] = num_cur_iac;
-    loop_goto_1:
-    if (num_cur_iac-- != 0)
-    {
-        p[0] = q[2];
-        p[1] = q[1];
-        p[2] = q[0];
-        p += 3;
-        q += 3;
-        goto loop_goto_1;
+void btsnd_hcic_write_cur_iac_lap(u8 *buffer, u8 num_cur_iac, u8 *cur_iac_lap) {
+    BT_HDR *p = (BT_HDR *)buffer;
+    UINT8 *pp = (UINT8 *)(p + 1);
+    LAP * const iac_lap = (LAP *)cur_iac_lap;
+    int i;
+
+    p->len = HCIC_PREAMBLE_SIZE + 1 + (LAP_LEN * num_cur_iac);
+    p->offset = 0;
+
+    UINT16_TO_STREAM(pp, HCI_WRITE_CURRENT_IAC_LAP);
+    UINT8_TO_STREAM(pp, p->len - HCIC_PREAMBLE_SIZE);
+
+    UINT8_TO_STREAM(pp, num_cur_iac);
+
+    for (i = 0; i < num_cur_iac; i++) {
+        LAP_TO_STREAM(pp, iac_lap[i]);
     }
-    btu_hcif_send_cmd(p_buf);
+
+    btu_hcif_send_cmd(p);
 }
 
 s32 btsnd_hcic_inq_cancel_8008576C(void) {
