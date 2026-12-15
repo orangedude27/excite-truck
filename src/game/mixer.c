@@ -71,7 +71,7 @@ extern void SetSoundQuality(int);
 /* Return the input volume scaled by the stored volume of every active mixer
  * volume handle: MIXER_VOLUME_HANDLE_COUNT slots are in use out of at most
  * MIXER_VOLUME_HANDLE_MAX, and a slot contributes only when its name pointer is set. */
-float scaleByVolumeHandles(float baseVolume) {
+/* Scale a volume by the stored volume of every in-use mixer volume handle (MIXER_VOLUME_HANDLE_COUNT slots; an unset name means the slot is free). */ float scaleByVolumeHandles(float baseVolume) {
     struct MixerVolumeHandle *handles = MIXER_VOLUME_HANDLES;
     int count = MIXER_VOLUME_HANDLE_COUNT;
     int i;
