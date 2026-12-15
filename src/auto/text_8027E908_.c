@@ -3087,7 +3087,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
 }
 
 extern "C" int fn_80221EA8(void);
-extern "C" int fn_8023695C(char *);
+extern "C" int getTrailStatusByName(char *);
 extern "C" char lbl_80348940[];
 extern "C" char lbl_8055C864[1];
 extern "C" unsigned int lbl_8055F688;
@@ -3157,7 +3157,7 @@ extern "C" void addAnimToWaitFor(char *);
             *(int *)(p + 0x70) = sel + 7;
             if ((*(Widget **)(p + 0x60))->ready(sel) != 0) {
                 if ((*(Widget **)(p + 0x60))->isActive() == 0 ||
-                    fn_8023695C(lbl_80348940) != 0)
+                    getTrailStatusByName(lbl_80348940) != 0)
                     temp = 1;
             }
             p[0xcd] = temp; /* show the readouts? */
@@ -3318,7 +3318,7 @@ extern "C" void fn_802849E8(void *arg0) {
         }
         sel = -((unsigned int)arg0 == (unsigned)lbl_8055F688);
         *(int *)(p + 0x70) = sel + 7;
-        if (w->ready(sel) != 0 && (w->isActive() == 0 || fn_8023695C(lbl_80348940) != 0))
+        if (w->ready(sel) != 0 && (w->isActive() == 0 || getTrailStatusByName(lbl_80348940) != 0))
             p[0xcd] = 1;
         else
             p[0xcd] = 0;
@@ -3377,7 +3377,7 @@ extern "C" void fn_802849E8(void *arg0) {
         if (lbl_8055F694 == arg0) {
             char buf[0x1e];
             boundedSprintf(buf, 0x1e, lbl_8034849C, 1);
-            if (fn_8023695C(buf) == 2) {
+            if (getTrailStatusByName(buf) == 2) {
                 lbl_8055F694 = 0;
                 fn_80236958(buf);
                 lbl_804B3068[0] = 0;
@@ -4101,7 +4101,7 @@ extern "C" void fn_80286A34(void *arg0) {
         } else if (*(unsigned char *)(self + 0x2A) == 0) {
             int i, off, flag;
             for (i = 0, off = 0; i < *(int *)(self + 0x44); off += 0x1e, i++) {
-                if (fn_8023695C((char *)(*(int *)(self + 0x40) + off)) != 0) {
+                if (getTrailStatusByName((char *)(*(int *)(self + 0x40) + off)) != 0) {
                     *(float *)(self + 0x178) = lbl_805641FC;
                     flag = 1;
                     goto check_flag;

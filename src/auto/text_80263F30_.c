@@ -3,7 +3,7 @@
 
 
 extern int fn_80128668();
-extern int fn_8023695C(void *);
+extern int getTrailStatusByName(void *);
 
 extern void requestSpeakerRefreshSkip(void);
 extern void requestFade(int);
@@ -1230,7 +1230,7 @@ void updateFadeInTrail(void) {
     /* Fade-in callback: after updating the trail manager, if the "fade_in" trail exists
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
-    if (fn_8023695C(lbl_8055C4A8) == 2) {
+    if (getTrailStatusByName(lbl_8055C4A8) == 2) {
         requestSpeakerRefreshSkip();
         requestFade(0);
     }
@@ -1295,7 +1295,7 @@ void startFadeIn(void)
 }
 #pragma pop
 extern void fn_80236954(void *);
-extern int fn_8023695C(void *);
+extern int getTrailStatusByName(void *);
 extern void requestSpeakerRefreshSkip(void);
 extern void requestFade(int);
 extern char fadeOutTrailName[];
@@ -1314,7 +1314,7 @@ void checkFadeOutTrailDone(void) {
     /* Fade-out callback: after the uiAnime value step, if the "fade_out" trail exists
        but is no longer active (status 2), set the completion flags. */
     fn_80236914();
-    if (fn_8023695C(fadeOutTrailName) == 2) {
+    if (getTrailStatusByName(fadeOutTrailName) == 2) {
         requestSpeakerRefreshSkip();
         requestFade(0);
     }
