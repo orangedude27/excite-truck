@@ -995,10 +995,12 @@ extern "C" void fn_80168734(void *, f32, f32, f32, f32);
 extern "C" void *fn_80178A9C(void);
 extern "C" void *fn_80178AA4(void);
 
-extern "C" s32 deleteTrivialObjectIfDeleting(s32 object, s32 deleteFlag) {
-    /* Deleting-destructor helper: free `object` (MemFree mode 3) when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668();
-    return object;
+/* Deleting destructor of an object whose destructor body is empty: free the
+ * storage through operator delete when the hidden delete flag is positive (a
+ * plain destructor call passes 0), then return the object pointer. */
+extern "C" s32 deleteTrivialObjectIfDeleting(s32 self, s32 deleteFlag) {
+    if (self != 0 && deleteFlag > 0) fn_80128668();
+    return self;
 }
 
 extern "C" s32 countChildrenNamed(TObjC *, const char *);
