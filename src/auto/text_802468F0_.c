@@ -9,22 +9,17 @@ extern int moduleStateBlock[5];
 extern void fn_8000D838(void *record);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-/* Initialize this module's state and global init flag (constructor). */
+/* .ctors static initializer: register this module's static-destructor record
+   and set its five-word state block to {0, 123, 0, 0, 0}. */
 void initModuleStateRecord(void) {
-#define moduleInitFlag moduleStaticDtorNode
-#define moduleState    moduleStateBlock
-
     int initialValue;
-    fn_8000D838(&moduleInitFlag);
-    moduleState[0] = 0;
+    fn_8000D838(&moduleStaticDtorNode);
+    moduleStateBlock[0] = 0;
     initialValue = 123;
-    moduleState[1] = initialValue;
-    moduleState[2] = 0;
-    moduleState[3] = 0;
-    moduleState[4] = 0;
-
-#undef moduleInitFlag
-#undef moduleState
+    moduleStateBlock[1] = initialValue;
+    moduleStateBlock[2] = 0;
+    moduleStateBlock[3] = 0;
+    moduleStateBlock[4] = 0;
 }
 #pragma opt_propagation reset
 #pragma scheduling on
