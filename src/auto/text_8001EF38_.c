@@ -612,7 +612,7 @@ no_coef:
  * How many threshold levels a lifetime counter has: the number of rows
  * fn_8001EFF0 built for it from the ACHV archive.  0 for a counter index
  * outside the table or one with no threshold list at all. */
-s32 getCounterLevelCount(s32 counter) {
+/* Return how many threshold levels a lifetime counter has (0 if the index is out of range or has no threshold list). */ s32 getCounterLevelCount(s32 counter) {
     SrcCoef *base;
     AchThresholdList *list;
 
