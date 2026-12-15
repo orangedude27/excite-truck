@@ -18496,7 +18496,7 @@ void fn_80089248(void)
 
 UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info) {
     extern void *l2cu_find_rcb_by_psm(UINT16);
-    extern void *fn_8008EBE4(s16);
+    extern void *allocateL2capRcb(s16);
     struct Callback10 { u32 f[10]; };
     u8 *messages = lbl_80317C20;
     void *entry;
@@ -18515,7 +18515,7 @@ UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info) {
     }
     entry = l2cu_find_rcb_by_psm(psm);
     if (entry == 0) {
-        entry = ((void *(*)(UINT16))fn_8008EBE4)(psm);
+        entry = ((void *(*)(UINT16))allocateL2capRcb)(psm);
         if (entry == 0) {
             if (lbl_803C4040[0] >= 2) fn_80070954(0x80001, messages + 0x80, psm);
             return 0;
@@ -21538,7 +21538,7 @@ void *l2cu_find_ccb_by_cid(void *p_lcb, u16 cid) {
     return p_ccb;
 }
 
-void *fn_8008EBE4(s16 psm) {
+void *allocateL2capRcb(s16 psm) {
     /* l2cu_allocate_rcb: find a free L2CAP RCB slot in l2cb's RCB pool at
        lbl_803C4040+0x650 (8 entries, 0x2C bytes each), mark it in use, store the
        PSM, and return the slot; returns NULL if all slots are in use. */
