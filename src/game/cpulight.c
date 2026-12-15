@@ -436,8 +436,6 @@ void CpuLight_InvalidatePositionArray(void) {
     gCpuLightTexDirty = 1;
 }
 
-#pragma push
-#pragma scheduling 603
 void enableCpuLighting(void) {
     gxApplyTransformRecord(0);
     drawFifoTriangles(0, 0, 0, 0);
@@ -446,7 +444,6 @@ void enableCpuLighting(void) {
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
     lbl_8055FEB8 = 1;
 }
-#pragma pop
 
 #pragma scheduling on
 void disableCpuLighting(void) {
