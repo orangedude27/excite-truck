@@ -5,7 +5,7 @@ extern void queueTrackEffectSetLoads(void);
 extern void checkWeatherMatch(void) DECOMP_DONT_INLINE;
 extern void releaseTrackEffectResources(void);
 extern void fn_80128668(void*);
-extern void fn_80009DC8(void*);
+extern void buildRaceEntryList(void*);
 extern char *findCarDefById(s32);
 extern char *getVehicleByNumber(s32);
 extern s32 *findVehicleByFlags(s32, s32);
@@ -99,7 +99,7 @@ u32 fn_8000AC38(void);
 #pragma use_lmw_stmw off
 #pragma opt_lifetimes on
 #pragma scheduling 603
-extern "C" void fn_80009DC8(void *arg0) {
+extern "C" void buildRaceEntryList(void *arg0) {
     struct Bits {
         u8 raw;
         Bits &operator=(const Bits &o) {
@@ -244,7 +244,7 @@ void copyRaceEntryKeys(void* owner, void* data) {
         dst += 0x78 / 4;
         count++;
     }
-    fn_80009DC8(owner);
+    buildRaceEntryList(owner);
 }
 #pragma push
 #pragma scheduling invalid_target
