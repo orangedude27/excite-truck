@@ -199,7 +199,7 @@ void *constructEffectGroupEntry(void *);
     return list;
 }
 
-int fn_8027D578(int object, int deleteFlag) {
+int freeObjectWhenDeleting6(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
