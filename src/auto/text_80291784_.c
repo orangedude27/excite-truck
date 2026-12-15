@@ -287,59 +287,63 @@ extern float lbl_805644B8, lbl_805644BC;
 extern double __fabs(double);
 extern double lbl_805644C0;
 #pragma push
-#pragma opt_common_subs on
-#pragma scheduling on
+#pragma scheduling 603
 #pragma processor 750
-#pragma use_lmw_stmw off
+#pragma cplusplus on
 void drawFlareQuad(void *arg0, int arg1) {
-    struct Vec3 { float x, y, z; };
+    struct Vec3 {
+        float x;
+        float y;
+        float z;
+    };
     struct Vec3 pos = *(struct Vec3 *)arg0;
-    float *p = (float *)arg0;
-    float a[3], b[3];
-    float ratio = 0.0f;
-    float target, s, angle, c;
+    float a[3];
+    float b[3];
+    float minX;
+    float target;
+    float ratio;
+    float s;
+    float angle;
+    float c;
     unsigned int color;
     int amount;
-    double d;
 
-    float num, den;
-
-    d = __fabs((double)(pos.x - lbl_80564494 * (float)sScreenWidth));
-    num = (float)d - lbl_805644A4 * (float)sScreenWidth;
-    den = lbl_80564494 * (float)sScreenWidth - lbl_805644A4 * (float)sScreenWidth;
-    ratio = 0.0f;
-    target = num / den;
-    pos.z = 1.0f;
-    ratio = ratio < target ? target : ratio;
-    ratio = ratio > 1.0f ? 1.0f : ratio;
+    minX = 0.2f * (float)sScreenWidth;
+    target = ((float)__fabs(pos.x - 0.5f * (float)sScreenWidth) - minX) /
+             (0.5f * (float)sScreenWidth - minX);
+    pos.z = 0.0f;
+    ratio = 1.0f < target ? 1.0f : target;
+    ratio = ratio > 0.0f ? ratio : 0.0f;
 
     color = *(unsigned int *)((char *)arg0 + 0x18);
-    amount = (int)((float)(color >> 24) * (lbl_80564480 + ratio * lbl_805644A8));
+    amount = (int)((1.0f + ratio * -0.75f) * (float)(color >> 24));
     if (amount <= 0) {
         return;
     }
-    color = (amount << 24) | (color & 0xFFFFFF);
+
+    color = (color & 0x00FFFFFF) | (amount << 24);
     if (arg1 == 0) {
-        angle = fn_8002EFB4((pos.x - pos.y) / lbl_805644AC, lbl_805644B0);
+        angle = fn_8002EFB4((pos.x - pos.y) / 50.0f, 6.2831855f);
         s = sin(angle);
         c = cos(angle);
         a[0] = c;
         a[1] = s;
-        a[2] = 1.0f;
+        a[2] = 0.0f;
         b[0] = s;
         b[1] = -c;
-        b[2] = 1.0f;
+        b[2] = 0.0f;
     } else {
-        a[0] = lbl_805644B8;
-        a[1] = lbl_805644BC;
-        a[2] = 1.0f;
-        b[0] = lbl_805644BC;
-        b[1] = lbl_805644BC;
-        b[2] = 1.0f;
+        a[0] = -0.70711f;
+        a[1] = 0.70711f;
+        a[2] = 0.0f;
+        b[0] = 0.70711f;
+        b[1] = 0.70711f;
+        b[2] = 0.0f;
     }
-    fn_802D3BB4(*(int *)((char *)&gSunFlareEffect + 0x10), (float *)&pos, a, b, color, p[7]);
+
+    fn_802D3BB4(*(int *)(gSunFlareEffect + 0x10), (float *)&pos, a, b, color, ((float *)arg0)[7]);
 }
- #pragma pop
+#pragma pop
 
  extern double lbl_805644C0;
 #pragma push
@@ -402,11 +406,11 @@ void drawFlareTable(void *arg0) {
 #pragma pop
 
 #pragma dont_inline on
-void drawSunFlare(void) {
+/* Draw the sun lens flare: begin a 2D ortho pass on the flare's texture slot (+0xC), draw the fixed-orientation flare quad, then restore normal draw mode. */ void drawSunFlare(void) {
     /* Reset/close the track camera state: release resource slot [3], apply state update, then finalize. */
-    int *state = (int *)&gSunFlareEffect;
-    DrawList_beginOrthoProjection(state[3]);
-    drawFlareQuad(state, 1);
+    int *sunFlare = (int *)&gSunFlareEffect;
+    DrawList_beginOrthoProjection(sunFlare[3]);
+    drawFlareQuad(sunFlare, 1);
     DrawList_RestoreNormalMode();
 }
 
