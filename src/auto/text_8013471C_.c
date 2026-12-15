@@ -11,7 +11,7 @@ extern f64 lbl_80561308, lbl_80561310;
 extern void *getContestSlotEntry(s32);
 extern s32 *getSceneState(void);
 extern u32 lbl_80559BD8;
-extern const char lbl_8032BC84[], sNullDriverName[], lbl_8032BCA0[];
+extern const char lbl_8032BC84[], sNullDriverName[], sParkDriverName[];
 extern const char NullDriverVtable[], lbl_8032BCC0[];
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getCurrentModeObject(void);
@@ -653,7 +653,7 @@ s32 fn_80135038(s32 object, s32 deleteFlag) {
 
 void *createParkDriver(void) {
     /* Construct a 0xC-byte ParkDriver object: allocate, set vtable lbl_8032BCC0, clear flag at +4. */
-#define kParkDriverClassName lbl_8032BCA0 /* "ParkDriver" */
+#define kParkDriverClassName sParkDriverName /* "ParkDriver" */
 #define kParkDriverVTable lbl_8032BCC0
     void *p = operatorNew(12, kParkDriverClassName);
     if (p != 0) {
@@ -667,7 +667,7 @@ void *createParkDriver(void) {
 
 void *fn_801350C0(void) {
     /* Construct a 0xC-byte ParkDriver object: allocate, set vtable lbl_8032BCC0, set flag at +4. */
-#define kParkDriverClassName lbl_8032BCA0 /* "ParkDriver" */
+#define kParkDriverClassName sParkDriverName /* "ParkDriver" */
 #define kParkDriverVTable lbl_8032BCC0
     void *p = operatorNew(12, kParkDriverClassName);
     if (p != 0) {
