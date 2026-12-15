@@ -42,7 +42,7 @@ extern long jumptable_8034E2F8[];
 extern int OSReport(const char *, ...);
 extern char lbl_8034E370[];
 extern char gSdCardPresent;
-extern int lbl_80560068;
+extern int gSdInsertCount;
 extern int pcmSampleBuffer;
 extern int pcmBufferSize;
 extern int pcmWritePos;
@@ -187,7 +187,7 @@ void mp3SdInsertedCallback(long slot) {
     /* SD card insert callback: log insertion and flag the card present. */
     OSReport((const char *)&lbl_8034E370, slot);
     *(volatile char *)&gSdCardPresent = 1;
-    ++*(volatile int *)&lbl_80560068;
+    ++*(volatile int *)&gSdInsertCount;
 }
 #pragma scheduling on
 #pragma pop
@@ -208,7 +208,7 @@ extern int scanSongDirectory(void *, int);
     /* Log SD card removal, clear the ready flag, and bump the callback counter. */
     OSReport((const char *)&lbl_8034E390, eventChar);
     *(volatile char *)&gSdCardPresent = 0;
-    ++*(volatile int *)&lbl_80560068;
+    ++*(volatile int *)&gSdInsertCount;
 }
 #pragma scheduling on
 #pragma pop
@@ -670,8 +670,8 @@ void fn_802EAB28(void) {
             ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 * 50);
         }
         OSLockMutex(&lbl_805584A0);
-        if (lbl_80560068 != *(int *)((char *)&lbl_80560068 + 4)) {
-            *(int *)((char *)&lbl_80560068 + 4) = lbl_80560068;
+        if (gSdInsertCount != *(int *)((char *)&gSdInsertCount + 4)) {
+            *(int *)((char *)&gSdInsertCount + 4) = gSdInsertCount;
             taken = 1;
         } else taken = 0;
         if (taken != 0) {
