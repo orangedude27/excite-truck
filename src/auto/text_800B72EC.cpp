@@ -3186,9 +3186,9 @@ extern "C" const char lbl_8031B27C[];
 #pragma dont_inline
 /* RealName: unknown (rename_symbol unavailable). Signals a semaphore handle,
  * reporting an invalid-parameter error and returning -2 if the handle is null. */
-extern "C" s32 pfkReleaseSemaphore(s32 arg0) {
+extern "C" s32 pfkReleaseSemaphore(s32 semaphore) {
 #define s_invalidReleaseSemaphoreMsg lbl_8031B27C /* "prfile2:ERR pfk_release_semaphore() Invalid Param\n" */
-    if (arg0 == 0) {
+    if (semaphore == 0) {
         OSReport(s_invalidReleaseSemaphoreMsg);
         return -2;
     }
