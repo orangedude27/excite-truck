@@ -307,14 +307,14 @@ extern f32 gUITextScale;
 extern f64 lbl_80560268;
 /* The UI's 9-slice frame art set: openFrameArt opens it by name, drawUiFrameAlt
  * lays its nine pictures as a frame, shutdownFrameArt releases it. */
-extern s32 lbl_8055D4D4;
+extern s32 frameArtSet;
 /**
  * Caches the UI's 9-slice frame art set: opens the ArtSet named by `name`
  * (forwarded in r3 from the UI config table) and stores its handle in
  * the art-set slot for later use by drawUiFrameAlt / shutdownFrameArt.
  */
 void openFrameArt(const char *name) {
-    lbl_8055D4D4 = ArtSetGet(name);
+    frameArtSet = ArtSetGet(name);
 }
 
 /* Shuts the UI frame art down: drops this module's reference to the 9-slice
@@ -323,9 +323,9 @@ void openFrameArt(const char *name) {
  * so the art set is freed once nothing else holds it.  Called by the UI module's
  * shutdown shutdownUiModule. */
 void shutdownFrameArt(void) {
-    if (lbl_8055D4D4 != 0) {
-        releaseArtSet(lbl_8055D4D4);
-        lbl_8055D4D4 = 0;
+    if (frameArtSet != 0) {
+        releaseArtSet(frameArtSet);
+        frameArtSet = 0;
     }
 }
 
@@ -1573,9 +1573,9 @@ void drawAllHudLists(s32 playerIndex) {
 
 void drawUiFrameAlt(s32 color) {
     /* Alternate entry to the 9-slice frame drawer: tail-call fn_80011280 with the
-       cached frame art-set handle (lbl_8055D4D4) in its second slot, forwarding
+       cached frame art-set handle (frameArtSet) in its second slot, forwarding
        color and the four float coords/scales still live in the float registers. */
-    ((void (*)(s32, s32))fn_80011280)(color, lbl_8055D4D4);
+    ((void (*)(s32, s32))fn_80011280)(color, frameArtSet);
 }
 
 extern f32 getPictureWidth(s32, s32);
