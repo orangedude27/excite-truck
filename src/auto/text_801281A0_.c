@@ -97,7 +97,7 @@ extern void fn_80128710(void);
 #pragma dont_inline on
 /* Shut down heap ring buffers: report usage for both regions, invoke the
    release callback on the primary buffer handle, then clear buffer globals. */
-void fn_801282A0(void) {
+void shutdownHeapRings(void) {
 #define heapRingPrimary   gHeapRingPrimary
 #define heapRingSecondary gHeapRingSecondary
 #define heapBufferHandle  gHeapBufferHandle
@@ -335,7 +335,7 @@ s32 fn_80128690(void) {
 }
 
 /* No-op release callback for the primary heap buffer handle: heap shutdown
- * (fn_801282A0) invokes it with the buffer handle, but this build does nothing. */
+ * (shutdownHeapRings) invokes it with the buffer handle, but this build does nothing. */
 void fn_80128710(void) {
 
 }
