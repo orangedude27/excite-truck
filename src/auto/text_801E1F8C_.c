@@ -197,7 +197,7 @@ void fn_801E21B4(void *collisionGroup) {
 }
 
 /* Enables every solid in both active collision groups by marking each entry active. */
-void fn_801E2294(void) {
+void enableAllCollisionGroups(void) {
 #define gPrimaryCollisionGroup primaryCollisionGroup
 #define gSecondaryCollisionGroup secondaryCollisionGroup
 #define CollisionGroup_enableAll fn_801A47C8

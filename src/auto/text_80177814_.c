@@ -1439,7 +1439,7 @@ extern "C" void updateTreeHits(void);
 extern "C" void fn_80134998(void);
 extern "C" void fn_801B265C(void);
 extern "C" void fn_801AED74(void);
-extern "C" void fn_801E2294(void);
+extern "C" void enableAllCollisionGroups(void);
 extern "C" void fn_801B2910(void);
 extern "C" void Camera_ResetSlots(void);
 extern "C" int cameraSetWantedSubject(int, int);
@@ -1505,7 +1505,7 @@ extern "C" void fn_80179320(void)
   fn_80134998();
   fn_801B265C();
   fn_801AED74();
-  fn_801E2294();
+  enableAllCollisionGroups();
   i_1 = 0;
   offset = 0;
   while (offset < registeredElementCount)
