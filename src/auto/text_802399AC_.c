@@ -631,7 +631,7 @@ s32 fn_8023A6B4(s32 object, s32 deleteFlag) {
     return object;
 }
 
-s32 fn_8023A6F4(s32 object, s32 deleteFlag) {
+s32 safeDeleteObject2(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
