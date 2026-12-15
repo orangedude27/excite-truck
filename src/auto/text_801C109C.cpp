@@ -166,13 +166,13 @@ check:
         goto loop;
 }
 #pragma opt_common_subs reset
-void fillParticleSimOutputs(void *arg0) {
-    /* Fill all output vectors (+0x2C array, count +0x14, stride 12) with vec3 at +0x3C. */
-    #define outCount (*(int *)((char *)arg0 + 0x14))
-    #define outBase  (*(char * volatile *)((char *)arg0 + 0x2C))
-    #define fillX    (*(float *)((char *)arg0 + 0x3C))
-    #define fillY    (*(float *)((char *)arg0 + 0x40))
-    #define fillZ    (*(float *)((char *)arg0 + 0x44))
+/* Fill all particle-sim output vectors (+0x2C array, count +0x14, stride 12) with the sim's fill vec3 (+0x3C). */
+void fillParticleSimOutputs(void *sim) {
+    #define outCount (*(int *)((char *)sim + 0x14))
+    #define outBase  (*(char * volatile *)((char *)sim + 0x2C))
+    #define fillX    (*(float *)((char *)sim + 0x3C))
+    #define fillY    (*(float *)((char *)sim + 0x40))
+    #define fillZ    (*(float *)((char *)sim + 0x44))
 
     int offset;
     int i;
