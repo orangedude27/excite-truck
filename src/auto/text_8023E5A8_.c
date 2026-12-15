@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_804987E0[5];
 extern unsigned char lbl_8055BAC0, lbl_8055BABC, lbl_8055BAB8, lbl_8055BC98, lbl_8055BCA0;
@@ -102,7 +102,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
     p_cf0 = (int)&lbl_80341CF0;
     c10 = 10;
     p_bab8 = (int)&lbl_8055BAB8;
-    p_6914 = (int)fn_80236914;
+    p_6914 = (int)uiAnimeScriptGetSetValue;
     c2 = 2;
 
     values[16] = (int)&lbl_8055BCA0;
@@ -146,7 +146,7 @@ extern int KERNEL_GetTimeMs(void);
 extern void Abend_Log(const char *, ...);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void refreshMemoryUiWindowGroups(void);
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 void startMemoryUiFlow(int mode) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target

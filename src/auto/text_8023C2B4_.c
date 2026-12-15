@@ -76,7 +76,7 @@ __declspec(section ".sdata") extern char lbl_8055BB48[];
     return 0;
 }
 #pragma scheduling on
-s32 fn_80236914(void*); /* extern */
+s32 uiAnimeScriptGetSetValue(void*); /* extern */
 void fn_8023C55C(void*); /* extern */
 int fn_8027AA48(void); /* extern */
 void hideActiveWindowGroup(s32); /* extern */
@@ -105,7 +105,7 @@ extern s32 lbl_8055B860;
 extern s32 lbl_8055BAB8;
 extern s32 lbl_8055BAC0;
 extern s32 fn_8023C2E4(void *);
-extern s32 fn_80236914(void *);
+extern s32 uiAnimeScriptGetSetValue(void *);
 extern void fn_8023C2B4(void);
 extern s32 fn_8023C3CC(void);
 extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
@@ -166,7 +166,7 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 
     menu.entries[5].type = 8;
     menu.entries[5].label = &lbl_8055BAB8;
-    menu.entries[5].value = (void *)fn_80236914;
+    menu.entries[5].value = (void *)uiAnimeScriptGetSetValue;
     menu.entries[5].flags = 2;
     menu.entries[5].id = 0;
 
@@ -224,7 +224,7 @@ void fn_8023C55C(void *arg0) {
     data[19] = 0;
     data[21] = 8;
     data[18] = 3;
-    data[22] = (s32)fn_80236914;
+    data[22] = (s32)uiAnimeScriptGetSetValue;
     data[20] = (s32)&lbl_8055BAB8;
     data[23] = 2;
     data[26] = 8;

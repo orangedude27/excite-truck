@@ -356,14 +356,14 @@ void *destroyAchievementDialog(void *dialog, int shouldFree) {
 extern float lbl_80563AE4;
 extern float achievementCountLimit;
 extern signed char achievementCountActive;
-extern int fn_80236914(void);
+extern int uiAnimeScriptGetSetValue(void);
 /* Achievement-dialog uiAnime script callback: forward to the animation get/set
  * handler, remember the animated value as the banner progress limit
  * (achievementCountLimit) and enable counting (achievementCountActive) when
- * the script mode is 2. fn_80236914 takes (channel, valuesOut, valueIn) but
+ * the script mode is 2. uiAnimeScriptGetSetValue takes (channel, valuesOut, valueIn) but
  * here the caller's registers pass through untouched. */
 void onAchievementScriptValue(int mode, float value) {
-    fn_80236914();
+    uiAnimeScriptGetSetValue();
     achievementCountLimit = value;
     achievementCountActive = (mode - 2) == 0;
 }
@@ -2210,4 +2210,4 @@ extern int lbl_80345158;
 extern float lbl_80563AE4;
 extern float achievementCountLimit;
 extern signed char achievementCountActive;
-extern int fn_80236914(void);
+extern int uiAnimeScriptGetSetValue(void);

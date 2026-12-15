@@ -99,7 +99,7 @@ extern MenuHeader gChallengeMenuHeader;
 extern MenuHeader lbl_802FA610;
 extern int lbl_8055B860, lbl_8055BAB8, lbl_8055BAC0;
 extern int lbl_8055C238, lbl_8055C240, lbl_8055C248, lbl_8055C250;
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 extern void updateChallengeProgressUI(void);
 #pragma push
 #pragma use_lmw_stmw off
@@ -156,7 +156,7 @@ void fn_8025812C(void) {
 
     args.entries[6].type = 8;
     args.entries[6].label = &lbl_8055BAB8;
-    args.entries[6].value = (void *)fn_80236914;
+    args.entries[6].value = (void *)uiAnimeScriptGetSetValue;
     args.entries[6].flags = 2;
     args.entries[6].id = 0;
 

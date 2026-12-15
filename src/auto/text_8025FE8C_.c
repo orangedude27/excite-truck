@@ -10,7 +10,7 @@ extern void hideActiveWindowGroup(s32);
 extern s32 fn_8025C204(s32);
 extern void showActiveWindowGroup(s32);
 extern void updateUiAnimationClock(s32);
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 extern u8 sChallengeSelectActive;
 extern u8 lbl_8055F3EA;
 extern u8 lbl_8055F3EB;
@@ -1268,7 +1268,7 @@ void fn_80261A18(void *arg0, s32 arg1) {
 
 void fn_80261A40(s32 selection) {
     /* Menu callback: set the challenge-select flag when the selected index is 2. */
-    fn_80236914();
+    uiAnimeScriptGetSetValue();
     *(signed char*)&sChallengeSelectActive = (selection - 2) == 0;
 }
 

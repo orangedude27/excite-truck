@@ -5,7 +5,7 @@ extern int fn_80128668(void);
 extern int LoadBoolOptionValue(int, const char *, unsigned char *);
 extern int setBoolOption(int, const char *, unsigned char);
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
-extern int fn_80236914;
+extern int uiAnimeScriptGetSetValue;
 extern int lbl_802FA520[];
 extern int sModuleStaticBlock[];
 extern int lbl_80563920, lbl_80563924, lbl_80563928, lbl_8056392C;
@@ -79,7 +79,7 @@ void fn_8024C070(void) {
     frame.args[4] = 0;
     frame.args[5] = (int)&lbl_8055BAB8;
     frame.args[6] = 8;
-    frame.args[7] = (int)&fn_80236914;
+    frame.args[7] = (int)&uiAnimeScriptGetSetValue;
     frame.args[8] = 2;
     frame.args[9] = 0;
     frame.args[10] = (int)&lbl_8055B860;

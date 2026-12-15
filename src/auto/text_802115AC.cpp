@@ -78,7 +78,7 @@ extern "C" s32 gxGetImageHeight(void *);
 extern "C" void *createWidgetWindow(const char *, s32, s32, s32, s32, s32);
 extern "C" void *UiGroup_Init(void *, const char *, s32, s32, s32, s32, s32);
 extern "C" int strcmp(const char *, const char *);
-extern "C" void fn_80236914(void);
+extern "C" void uiAnimeScriptGetSetValue(void);
 extern "C" char lbl_8033D590[];
 extern "C" char lbl_8055B7F8[8];
 extern "C" char lbl_8055B7FC[8];
@@ -97,7 +97,7 @@ extern "C" s32 gxGetImageHeight(void *);
 extern "C" void *createWidgetWindow(const char *, s32, s32, s32, s32, s32);
 extern "C" void *UiGroup_Init(void *, const char *, s32, s32, s32, s32, s32);
 extern "C" int strcmp(const char *, const char *);
-extern "C" void fn_80236914(void);
+extern "C" void uiAnimeScriptGetSetValue(void);
 extern "C" char lbl_8033D590[];
 extern "C" char lbl_8055B6A8;
 extern "C" char lbl_8055B7F8[8];
@@ -1808,7 +1808,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         } while (*(s32 *)(q + 4) != 0x7b);
     }
     if (flag28 == 0) {
-        *(void **)((u8 *)out + 0x440) = (void *)&fn_80236914;
+        *(void **)((u8 *)out + 0x440) = (void *)&uiAnimeScriptGetSetValue;
     }
 }
 #pragma small_data off

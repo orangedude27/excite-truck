@@ -57,7 +57,7 @@ extern void *gCurrentCreditsPage;
 extern void releaseArtSet(void *);
 extern void freeNewArrayBlock(void *);
 extern void *lbl_8055C458;
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 extern void assignCreditsItemType(void *, int);
 extern void *getActiveCreditsEffect(void);
 extern void *fn_80264580(void);
@@ -284,7 +284,7 @@ extern unsigned char creditsItemList[];
 /* Initializes a type-8 credits page item (callback entry): default name, the uiAnime script get/set callback at +8, flags 2 (update phase). */ void initCreditsCallbackItem(void *object) {
     *(void **)object = &lbl_8055C458;
     assignCreditsItemType(object, 8);
-    *(void (**)(void))((char *)object + 8) = fn_80236914;
+    *(void (**)(void))((char *)object + 8) = uiAnimeScriptGetSetValue;
     *(int *)((char *)object + 0xc) = 2;
 }
 #pragma scheduling on
@@ -1229,7 +1229,7 @@ void startFadeInTrail(void) {
 void updateFadeInTrail(void) {
     /* Fade-in callback: after updating the trail manager, if the "fade_in" trail exists
        but is no longer active (status 2), set the completion flags. */
-    fn_80236914();
+    uiAnimeScriptGetSetValue();
     if (getTrailStatusByName(lbl_8055C4A8) == 2) {
         requestSpeakerRefreshSkip();
         requestFade(0);
@@ -1313,7 +1313,7 @@ void registerFadeOutTrail(void) {
 void checkFadeOutTrailDone(void) {
     /* Fade-out callback: after the uiAnime value step, if the "fade_out" trail exists
        but is no longer active (status 2), set the completion flags. */
-    fn_80236914();
+    uiAnimeScriptGetSetValue();
     if (getTrailStatusByName(fadeOutTrailName) == 2) {
         requestSpeakerRefreshSkip();
         requestFade(0);

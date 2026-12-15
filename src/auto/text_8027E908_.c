@@ -374,9 +374,9 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
  * the menu; the flag drives playCareerLevelUpSound's unlock sound. */
 void fn_8027EE74(int selection) {
     extern unsigned char selectionMode2Flag;
-    extern int fn_80236914(void);
+    extern int uiAnimeScriptGetSetValue(void);
     *(signed char*)&selectionMode2Flag = (selection == 2);
-    fn_80236914();
+    uiAnimeScriptGetSetValue();
 }
 
 #pragma cplusplus on

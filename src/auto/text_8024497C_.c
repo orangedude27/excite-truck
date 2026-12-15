@@ -6,7 +6,7 @@ extern char lbl_80342E38[];
 extern int lbl_802FA338[5];
 extern int lbl_80498878[5];
 extern char lbl_8055BE20, lbl_8055B860, lbl_8055BAB8;
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
 extern int getUnlockableCount(void);
@@ -38,74 +38,104 @@ s32 fn_8024497C(void *unused) {
     return 1;
 }
 
+#pragma push
 #pragma use_lmw_stmw off
+#pragma scheduling 603
 void fn_802449A0(void) {
-#pragma scheduling invalid_target
-    Frame2449 f;
+    struct Header {
+        int v[5];
+    };
+    struct MenuEntry {
+        void *label;
+        int type;
+        void *value;
+        int flags;
+        int id;
+    };
+    struct UnlockList {
+        void *vtable;
+        int pad04[4];
+        int sp14;
+        int count;
+        int sp1C;
+        char buf[0x80];
+        int spA0;
+        int spA4;
+        int padA8[2];
+        int font;
+        int icon;
+    };
+
+    struct UnlockList win;
+    struct MenuEntry e[6];
+    struct Header hdr;
+    int one;
     int i;
-    int zero = 0;
     char *base = lbl_80342E38;
-    f.p98 = unlockListVTable;
-    f.spAC = zero;
-    f.sp148 = loadFontTexture(base + 0xC);
-    f.sp14C = gxGetImageArt(base + 0x18);
-    f.spB0 = getUnlockableCount();
-    f.spB4 = zero;
-    sprintf(f.buf, base + 0x28, fn_80019888());
-    f.sp13C = zero;
-    f.sp138 = zero;
-    Abend_Log(base + 0x48, f.spB0);
-    for (i = zero; i < f.spB0; i++) {
+
+    win.vtable = unlockListVTable;
+    win.sp14 = 0;
+    win.font = loadFontTexture(base + 0xC);
+    win.icon = gxGetImageArt(base + 0x18);
+    win.count = getUnlockableCount();
+    win.sp1C = 0;
+    sprintf(win.buf, base + 0x28, fn_80019888());
+    win.spA4 = 0;
+    win.spA0 = 0;
+    Abend_Log(base + 0x48, win.count);
+    for (i = 0; i < win.count; i++) {
         int *t = getUnlockableEntry(i);
         Abend_Log(base + 0x68, i, t[0], t[1], t[2]);
     }
-    {
-        int *tbl = (int *)lbl_802FA338;
-        int *e5 = (int *)lbl_80498878;
-        f.one = 1;
-        f.e[0].label = (int)(base + 0x80);
-        f.e[0].type = 2;
-        f.e[0].value = (int)&f.one;
-        f.e[0].flags = zero;
-        f.e[0].id = zero;
-        f.e[1].label = (int)&lbl_8055BE20;
-        f.e[1].type = 3;
-        f.e[1].value = (int)f.buf;
-        f.e[1].flags = 0x80;
-        f.e[1].id = zero;
-        f.e[2].label = (int)(base + 0x90);
-        f.e[2].type = 5;
-        f.e[2].value = (int)&f.p98;
-        f.e[2].flags = zero;
-        f.e[2].id = zero;
-        f.e[3].label = (int)&lbl_8055B860;
-        f.e[3].type = 6;
-        f.e[3].value = (int)fn_8024497C;
-        f.e[3].flags = -1;
-        f.e[3].id = 0x1B;
-        f.e[4].label = (int)&lbl_8055BAB8;
-        f.e[4].type = 8;
-        f.e[4].value = (int)fn_80236914;
-        f.e[4].flags = 2;
-        f.e[4].id = zero;
-        f.e[5].label = ((int *)lbl_80498878)[0];
-        f.e[5].type = ((int *)lbl_80498878)[1];
-        f.e[5].value = ((int *)lbl_80498878)[2];
-        f.e[5].flags = ((int *)lbl_80498878)[3];
-        f.e[5].id = ((int *)lbl_80498878)[4];
-        f.hdr[0] = tbl[0];
-        f.hdr[1] = (int)f.e;
-        f.hdr[2] = tbl[2];
-        f.hdr[3] = tbl[3];
-        f.hdr[4] = tbl[4];
-        ((int (*)(void *, int, int, int, int, int, int, int))runDescriptorUiFlow)(f.hdr, -999, -999, 1, 2, (int)(base + 0x90), (int)f.e, tbl[4]);
-    }
-    f.p98 = unlockListVTable;
-    releaseFontBlock(f.sp148, unlockListVTable);
-    f.sp148 = zero;
-    releaseImageArt(f.sp14C);
-    f.sp14C = zero;
+
+    one = 1;
+    e[0].type = 2;
+    e[0].label = base + 0x80;
+    e[0].value = &one;
+    e[0].flags = 0;
+    e[0].id = 0;
+
+    e[1].type = 3;
+    e[1].label = &lbl_8055BE20;
+    e[1].value = win.buf;
+    e[1].flags = 0x80;
+    e[1].id = 0;
+
+    e[2].type = 5;
+    e[2].label = base + 0x90;
+    e[2].value = &win;
+    e[2].flags = 0;
+    e[2].id = 0;
+
+    e[3].type = 6;
+    e[3].label = &lbl_8055B860;
+    e[3].value = (void *)fn_8024497C;
+    e[3].flags = -1;
+    e[3].id = 0x1B;
+
+    e[4].type = 8;
+    e[4].label = &lbl_8055BAB8;
+    e[4].value = (void *)uiAnimeScriptGetSetValue;
+    e[4].flags = 2;
+    e[4].id = 0;
+
+    e[5].label = (void *)lbl_80498878[0];
+    e[5].type = lbl_80498878[1];
+    e[5].value = (void *)lbl_80498878[2];
+    e[5].flags = lbl_80498878[3];
+    e[5].id = lbl_80498878[4];
+
+    hdr = *(struct Header *)lbl_802FA338;
+    hdr.v[1] = (int)e;
+    runDescriptorUiFlow(hdr.v, -999, -999, 1);
+
+    win.vtable = unlockListVTable;
+    releaseFontBlock(win.font);
+    win.font = 0;
+    releaseImageArt(win.icon);
+    win.icon = 0;
 }
+#pragma pop
 /* Deleting destructor of the unlockable-list window opened by fn_802449A0:
  * reinstall its vtable, release the row font (+0xB0, unl_font) and the lock
  * icon (+0xB4, unl_icon_img), clear both handles, and free the window itself

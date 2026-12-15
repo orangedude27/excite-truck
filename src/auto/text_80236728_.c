@@ -210,7 +210,7 @@ void fn_80236910(char *fileName) {
     setUiAnimeValFileName(fileName);
 }
 
-void fn_80236914(int channel, float *valuesOut, float valueIn) {
+void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
     extern void uiAnime_scriptGetSetValue(int, float *, float);
     /* uiAnime script callback: forward all three args to the animation-value get/set handler. */
     uiAnime_scriptGetSetValue(channel, valuesOut, valueIn);
@@ -788,7 +788,7 @@ static unsigned char pass_flag_37AA0(int dummy, unsigned char flag, char *base) 
 #pragma processor 750
 void uiAnime_scriptGetSetValue(int channel, float *valuesOut, float valueIn)
 {
-    /* uiAnime script callback (fn_80236914, registered with 2 args): with no
+    /* uiAnime script callback (uiAnimeScriptGetSetValue, registered with 2 args): with no
      * channel it reads the two animated values of the current uiAnime node
      * (the managers at +0x28/+0x2C) into valuesOut -- swapping them when the
      * node's +0x21 direction flag is clear, and zeroing either when its +0x1F/+0x20

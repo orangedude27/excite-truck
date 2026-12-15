@@ -19,7 +19,7 @@ extern void stringListAppend(void *, void *, int);
 extern void stringListDestroy(void *, int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8023FA9C(void);
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
 extern int warnIfWirelessController(void);
@@ -113,7 +113,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
     menu.entries[3].id = 0;
     menu.entries[4].type = 8;
     menu.entries[4].label = &lbl_8055BAB8;
-    menu.entries[4].value = (void *)fn_80236914;
+    menu.entries[4].value = (void *)uiAnimeScriptGetSetValue;
     menu.entries[4].flags = 2;
     menu.entries[4].id = 0;
     menu.entries[5].type = 6;

@@ -98,7 +98,7 @@ extern void stringListDestroy(void *, s32);
 extern void setFloatOption(s32, void *, f32);
 extern void setBoolOption(s32, void *, u8);
 extern void setIntOption(s32, void *, s32);
-extern void fn_80236914(void);
+extern void uiAnimeScriptGetSetValue(void);
 extern void fn_8023CA54(void);
 extern void fn_8023CBA4(void);
 struct A48Obj { s32 a48[5]; s32 a5c; s32 pad[4]; s32 a70[10]; s32 a98[64]; };
@@ -285,7 +285,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[79] = 0;
     fr.big[80] = (s32)&lbl_8055BAB8;
     fr.big[81] = 8;
-    fr.big[82] = (s32)fn_80236914;
+    fr.big[82] = (s32)uiAnimeScriptGetSetValue;
     fr.big[83] = 2;
     fr.big[84] = 0;
     fr.big[85] = lbl_804987A0[0];
