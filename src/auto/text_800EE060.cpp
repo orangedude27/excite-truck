@@ -2992,7 +2992,7 @@ extern "C" void OSSetPeriodicAlarm(void*, u32, u32, u32, u32, u32, void*);
 extern "C" void resetRemoteSpeaker(void*);
 extern "C" void fn_800EEBA8(void*, u64, u64);
 /* Cancel the OS alarm at offset 8 if active, then clear the active flag. */
-extern "C" void fn_800EEB64(u8 *alarmOwner) {
+extern "C" void shutdownRemoteSpeakerManager(u8 *alarmOwner) {
     if (alarmOwner[0] != 0) {
         OSCancelAlarm(alarmOwner + 8);
         alarmOwner[0] = 0;
