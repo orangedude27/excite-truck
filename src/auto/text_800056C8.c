@@ -580,9 +580,9 @@ extern "C" void fn_80005C88(void) {
 #pragma pop
 #pragma scheduling on
 #pragma cplusplus reset
-s32 freeObjectWhenFlagged(s32 object, s32 deleteFlag) {
+/* Returns the object untouched; when it is non-null and shouldDestroy is positive it releases it through MemFreeRing(object, 3) (the free call takes the object implicitly in r3). */ s32 freeObjectWhenFlagged(s32 object, s32 shouldDestroy) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
     return object;
