@@ -32,7 +32,7 @@ public:
 
 typedef unsigned int u32;
 extern "C" u32 lbl_8055DE88;
-extern "C" void fn_800FFE94(int);
+extern "C" void detachWsdPlayerHandle(int);
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int);
 extern "C" void *fn_80128668(void *);
 extern "C" void __ct__Q44nw4r3snd6detail10BasicSoundFv(void *);
@@ -204,10 +204,10 @@ extern "C" int fn_800FFE54(void *sound) {
 }
 
 /* Detach this wave sound from its SoundHandle: pass the handle stored at
- * +0x1AC to SoundHandle::DetachSound (fn_800FFE94), which clears the handle
+ * +0x1AC to SoundHandle::DetachSound (detachWsdPlayerHandle), which clears the handle
  * and the sound's back-reference to it. */
 extern "C" void fn_800FFE68(void *sound) {
-    fn_800FFE94(*(int *)((char *)sound + 0x1AC));
+    detachWsdPlayerHandle(*(int *)((char *)sound + 0x1AC));
 }
 
 /* Return the address of the embedded WsdPlayer (at +0xD8 of the WaveSound object). */

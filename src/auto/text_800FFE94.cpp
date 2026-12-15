@@ -30,7 +30,7 @@ struct WsdFileHeader {
 };
 struct WsdFileReader { int ReadWaveParam(int, WaveData*, const void*) const; };
 }}}
-extern "C" void fn_800FFE94(void* handle) {
+extern "C" void detachWsdPlayerHandle(void* handle) {
     void* sound = *(void**)handle;
     /* Clear the sound's back-reference (if it still points here), then the handle. */
     if (sound && *(void**)((char*)sound + 0x1AC) == handle)
