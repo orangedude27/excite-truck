@@ -2786,10 +2786,10 @@ extern "C" void fn_802158F0(void *wrapper) {
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf5();
 }
 
-extern "C" void tickWidgetFadeTimersAndUpdate(void *wrapper) {
+/* Widget-wrapper virtual: advance the shared widget fade timers, then forward vf6 (slot 0x20) to the widget held at +0x244 of the wrapper. */ extern "C" void tickWidgetFadeTimersAndUpdate(void *self) {
     /* Tick the shared widget state, then forward vf6 to the widget held at +0x244 of the wrapper. */
     updateWidgetFadeTimersThunk();
-    ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf6();
+    ((VfObj *)*(void **)((char *)self + 0x244))->vf6();
 }
 
 /* Forward vf10 (vtable slot 0x28) to the widget held at +0x244 of the wrapper. */
