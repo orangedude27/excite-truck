@@ -2225,7 +2225,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_8
     return *(f32 *)((u8 *)self + 0x464 + bus * 4);
 }
 
-extern "C" void fn_800FC76C(void *player, s32 value) {
+extern "C" void setOutputLineFlagAtomic(void *player, s32 value) {
     /* Set the integer field at offset 0x458 of this sound player with interrupts disabled. */
     u32 irqState = OSDisableInterrupts();
     *(s32 *)((u8 *)player + 0x458) = value;
@@ -2233,7 +2233,7 @@ extern "C" void fn_800FC76C(void *player, s32 value) {
 }
 
 extern "C" s32 fn_800FC7AC(void *player) {
-    /* Return this sound player's integer field at offset 0x458 (paired with fn_800FC76C, which sets it). */
+    /* Return this sound player's integer field at offset 0x458 (paired with setOutputLineFlagAtomic, which sets it). */
     return *(s32 *)((u8 *)player + 0x458);
 }
 
