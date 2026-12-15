@@ -19,22 +19,11 @@ static inline void CornerV3Copy(CornerV3* d, const CornerV3* s) {
 }
 #pragma always_inline on
 static inline void fn8019F4D4Store(f32 *f, f32 a, f32 b, f32 c) {
-    f[6] = a;
+    f[0] = a;
     f[1] = b;
-    f[5] = c;
+    f[2] = c;
 }
 #pragma always_inline reset
-#pragma push
-#pragma always_inline on
-struct Fn8019F4D4Tmp {
-    f32 f[12];
-    inline Fn8019F4D4Tmp(f32 a, f32 b, f32 c) {
-        f[6] = a;
-        f[1] = b;
-        f[5] = c;
-    }
-};
-#pragma pop
 
 static inline void fn801A1F98Transform(volatile f32 *dst, volatile f32 *src, f32 *matrix) {
     f32 x = src[0];
@@ -3116,7 +3105,8 @@ extern "C" void fn_8019F414(void *arg0) {
     transformInputToWorld(arg0);
 }
 #pragma push
-#pragma always_inline on
+#pragma dont_inline off
+#pragma inline_depth(8)
 extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
     fn_8019EC84(arg0);
     f32 scale = -PSVECDotProduct(
@@ -3124,7 +3114,8 @@ extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
         (const Vec *)arg1);
     const f32 *normal = (const f32 *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC);
     const f32 *vec = (const f32 *)arg1;
-    Fn8019F4D4Tmp tmp(vec[0] + normal[0] * scale, vec[1] + normal[1] * scale, vec[2] + normal[2] * scale);
+    f32 scratch[12];
+    fn8019F4D4Store(scratch, vec[0] + normal[0] * scale, vec[1] + normal[1] * scale, vec[2] + normal[2] * scale);
 }
 #pragma pop
 /* Tail-call thunk: forwards unchanged to fn_8019F1A4, which dispatches to the fn_8019AC44 physics routine. */
