@@ -2225,10 +2225,10 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_8
     return *(f32 *)((u8 *)self + 0x464 + bus * 4);
 }
 
-extern "C" void setOutputLineFlagAtomic(void *player, s32 value) {
+/* StrmPlayer::SetOutputLineFlag: store mOutputLineFlag (+0x458) atomically with interrupts disabled. */ extern "C" void setOutputLineFlagAtomic(void *strmPlayer, s32 flag) {
     /* Set the integer field at offset 0x458 of this sound player with interrupts disabled. */
     u32 irqState = OSDisableInterrupts();
-    *(s32 *)((u8 *)player + 0x458) = value;
+    *(s32 *)((u8 *)strmPlayer + 0x458) = flag;
     OSRestoreInterrupts(irqState);
 }
 
