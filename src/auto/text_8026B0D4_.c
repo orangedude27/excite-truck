@@ -12,7 +12,7 @@ extern char arenaEventSlots[];
 extern void arenaEventSlotCtor(void);
 #pragma scheduling invalid_target
 void initArenaEventPool(void) {
-    /* Initializes a fixed-size object pool/storage (4 entries of 0x6C bytes) using callback arenaEventSlotCtor. */
+    /* Clears and initializes the 4-slot arena-event pool (0x6C bytes per entry) at startup. */
 #define poolStorage arenaEventSlots
 #define poolState arenaEventPoolState
 #define Pool_Init fn_8002F53C
