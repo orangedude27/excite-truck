@@ -354,6 +354,7 @@ null_result:
     return 0;
 }
 
+#pragma scheduling 603
 s32 fn_8001F41C(const char* arg) {
     SrcCoef* p = sSrcCoefTable;
     u32 idx = 0;
@@ -361,14 +362,13 @@ s32 fn_8001F41C(const char* arg) {
         if (stricmp((const char*)p->unk0, arg) == 0) {
             return idx;
         }
-        idx++;
-        if (idx >= 8) break;
         p++;
+        idx++;
+        if (idx >= 8) {
+            return -1;
+        }
     }
-    return -1;
 }
-
-#pragma scheduling off
 /* ACHV archive-block callback: when notified with event 0 or 2, clear the whole
    achievements statistics array (all four per-profile blocks). */
 void achievementsBlockCallback(s32 event) {
