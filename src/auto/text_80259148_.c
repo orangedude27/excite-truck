@@ -36,7 +36,7 @@ extern int MRModel_ReleaseModel(int);
 extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
 extern int lbl_80345158;
-extern float lbl_80563AE0;
+extern float sUnitFloat;
 extern float lbl_80563B14;
 extern double mslSqrt(double);
 extern float PSVECDotProduct();
@@ -157,18 +157,18 @@ extern "C" int fn_80259224(void **arg0) {
 
     *(int *)(((char *)frame + 0x110 - 8)) = -1;
     *(char **)(dialog) = (char *)&lbl_80345158;
-    *(float *)(((char *)frame + 0x144 - 8)) = lbl_80563AE0;
+    *(float *)(((char *)frame + 0x144 - 8)) = sUnitFloat;
     *(float *)(((char *)frame + 0x148 - 8)) = lbl_80563AE4;
     *(float *)(((char *)frame + 0x14C - 8)) = lbl_80563AE4;
     *(float *)(((char *)frame + 0x150 - 8)) = lbl_80563AE4;
-    *(float *)(((char *)frame + 0x154 - 8)) = lbl_80563AE0;
+    *(float *)(((char *)frame + 0x154 - 8)) = sUnitFloat;
     *(float *)(((char *)frame + 0x158 - 8)) = lbl_80563AE4;
     *(float *)(((char *)frame + 0x15C - 8)) = lbl_80563AE4;
     *(float *)(((char *)frame + 0x160 - 8)) = lbl_80563AE4;
-    *(float *)(((char *)frame + 0x164 - 8)) = lbl_80563AE0;
+    *(float *)(((char *)frame + 0x164 - 8)) = sUnitFloat;
     *(unsigned char *)(((char *)frame + 0xC4 - 8)) = 0;
     *(unsigned char *)(((char *)frame + 0xF6 - 8)) = 0;
-    *(void **)(((char *)frame + 0x168 - 8)) = (void *)RegisterTextureByName((char *)lbl_80344DE0 + 0x108, 0, lbl_80563AE0);
+    *(void **)(((char *)frame + 0x168 - 8)) = (void *)RegisterTextureByName((char *)lbl_80344DE0 + 0x108, 0, sUnitFloat);
     *(unsigned char *)(((char *)frame + 0x10A - 8)) = 0;
     *(int *)(((char *)frame + 0x10C - 8)) = 5;
 
@@ -406,33 +406,33 @@ int fn_8025978C(void **arg0)
   *((void **) ((((char *) frame) + 0x1B4) - 8)) = (void *) (&lbl_80345158);
   *((int *) ((((char *) frame) + 0x204) - 8)) = -1;
   *((float *) ((((char *) frame) + 0x23C) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x238) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x238) - 8)) = sUnitFloat;
   *((float *) ((((char *) frame) + 0x240) - 8)) = lbl_80563AE4;
   *((float *) ((((char *) frame) + 0x244) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x248) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x248) - 8)) = sUnitFloat;
   *((float *) ((((char *) frame) + 0x24C) - 8)) = lbl_80563AE4;
   *((float *) ((((char *) frame) + 0x250) - 8)) = lbl_80563AE4;
   *((float *) ((((char *) frame) + 0x254) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x258) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x258) - 8)) = sUnitFloat;
   *((u8 *) ((((char *) frame) + 0x1B8) - 8)) = 0;
   *((char *) ((((char *) frame) + 0x1EA) - 8)) = 0;
-  *((int *) ((((char *) frame) + 0x25C) - 8)) = RegisterTextureByName(((char *) lbl_80344DE0) + 0x108, 0, lbl_80563AE0);
+  *((int *) ((((char *) frame) + 0x25C) - 8)) = RegisterTextureByName(((char *) lbl_80344DE0) + 0x108, 0, sUnitFloat);
   *((s8 *) ((((char *) frame) + 0x1FE) - 8)) = 0;
   *((int *) ((((char *) frame) + 0x200) - 8)) = 5;
   *((void **) ((((char *) frame) + 0x108) - 8)) = (void *) (&lbl_80345158);
   *((int *) ((((char *) frame) + 0x158) - 8)) = -1;
-  *((float *) ((((char *) frame) + 0x18C) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x18C) - 8)) = sUnitFloat;
   *((float *) ((((char *) frame) + 0x190) - 8)) = lbl_80563AE4;
   *((float *) ((((char *) frame) + 0x194) - 8)) = lbl_80563AE4;
   *((float *) ((((char *) frame) + 0x198) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x19C) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x19C) - 8)) = sUnitFloat;
   *((float *) ((((char *) frame) + 0x1A0) - 8)) = lbl_80563AE4;
   *((float *) ((((char *) frame) + 0x1A4) - 8)) = lbl_80563AE4;
   *((float *) ((((char *) frame) + 0x1A8) - 8)) = lbl_80563AE4;
-  *((float *) ((((char *) frame) + 0x1AC) - 8)) = lbl_80563AE0;
+  *((float *) ((((char *) frame) + 0x1AC) - 8)) = sUnitFloat;
   *((u8 *) ((((char *) frame) + 0x10C) - 8)) = 0;
   *((char *) ((((char *) frame) + 0x13E) - 8)) = 0;
-  *((int *) ((((char *) frame) + 0x1B0) - 8)) = RegisterTextureByName(((char *) lbl_80344DE0) + 0x108, 0, lbl_80563AE0);
+  *((int *) ((((char *) frame) + 0x1B0) - 8)) = RegisterTextureByName(((char *) lbl_80344DE0) + 0x108, 0, sUnitFloat);
   *((s8 *) ((((char *) frame) + 0x152) - 8)) = (*((u8 *) (((char *) arg0) + 0xC4))) == 0;
   *((void **) ((((char *) frame) + 0xE0) - 8)) = (void *) (&lbl_80345038);
   *((void ***) ((((char *) frame) + 0xF8) - 8)) = (void **) (&(*((void **) ((((char *) frame) + 0x1B4) - 8))));
@@ -1085,7 +1085,7 @@ void fn_8025A50C(void) {
         virtual void apply(void *);
     };
     float zero = lbl_80563AE4;
-    float one = lbl_80563AE0;
+    float one = sUnitFloat;
     float *matrix = (float *)((char *)object + 0x84);
     matrix[1] = zero;
     matrix[0] = one;
@@ -1101,7 +1101,7 @@ void fn_8025A50C(void) {
 #pragma cplusplus reset
 void resetTransformAndClearFlags(void *arg0) {
 #define kFloatZero lbl_80563AE4
-#define kFloatOne  lbl_80563AE0
+#define kFloatOne  sUnitFloat
     /* Reset the object's 3x3 transform matrix to identity and clear two flag bytes. */
     float offDiag = kFloatZero;
     char zero = 0;
@@ -1153,7 +1153,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
     char *extScan;
 #define kUiActionResPathPrefix lbl_80345208
 #define kMo0Extension lbl_8055C384
-#define kFloatOne lbl_80563AE0
+#define kFloatOne sUnitFloat
 #define kFloatZero lbl_80563AE4
     modelHandle = *(int *)((char *)obj + 0x50);
     if (modelHandle != -1) {
@@ -1266,7 +1266,7 @@ void fn_8025AA90(void *arg0, float farg0) {
         {
             if (copyPadStateRecord(info, 0) != 0) {
                 flags40 = *(int *)(info + 0x40);
-                color0 = (flags40 & 2) ? lbl_80563AE0 : lbl_80563AE4;
+                color0 = (flags40 & 2) ? sUnitFloat : lbl_80563AE4;
                 color1 = (flags40 & 8) ? lbl_80563AEC : lbl_80563AE4;
                 sum = color1 + color0;
                 lbl_8055F398 += farg0 * (lbl_80563B08 * sum);
@@ -1278,15 +1278,15 @@ void fn_8025AA90(void *arg0, float farg0) {
                     GXInitLightAttnA_801BFEBC(v8,
                         *(float *)(info + 0),
                         -fn_8025ADF4(fn_801429D0(lbl_80563AE4,
-                            (lbl_80563AE0 - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
+                            (sUnitFloat - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
                         *(float *)(info + 4));
                 }
                 fn_8025AD8C((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, v8, farg0);
                 GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
                 fn_801F3198((char *)arg0 + 0x90);
             }
-            GXInitLightAttnA_80144B44(v14, lbl_80563AE0, lbl_80563AE4, lbl_80563AE4);
-            GXInitLightAttnA_80144B44(v20, lbl_80563AE4, lbl_80563AE4, lbl_80563AE0);
+            GXInitLightAttnA_80144B44(v14, sUnitFloat, lbl_80563AE4, lbl_80563AE4);
+            GXInitLightAttnA_80144B44(v20, lbl_80563AE4, lbl_80563AE4, sUnitFloat);
             d1 = fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)(v14, (char *)arg0 + 0x90));
             fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)((char *)arg0 + 0x90, v20));
             if (d1 > lbl_80563B0C) {
@@ -1296,7 +1296,7 @@ void fn_8025AA90(void *arg0, float farg0) {
                 fn_801C0E4C(v44, v14, (char *)arg0 + 0x90);
                 fn_801C0E4C(v2C, (char *)arg0 + 0x90, v44);
                 fn_801C0E4C(v38, (char *)arg0 + 0x90, v20);
-                d1 = remapRange(lbl_80563B0C, lbl_80563B10, lbl_80563AE4, lbl_80563AE0, d1);
+                d1 = remapRange(lbl_80563B0C, lbl_80563B10, lbl_80563AE4, sUnitFloat, d1);
                 lerpVector3(v50, v2C, v38, d1);
                 fn_801C0E4C((char *)arg0 + 0x9C, v50, (char *)arg0 + 0x90);
                 fn_801F3198((char *)arg0 + 0x9C);
@@ -1357,7 +1357,7 @@ void fn_8025AD8C(void *unused, float *out, float *a, float *b, float t)
   float scale;
   do {
   scale = lbl_80563B14 * t;
-  max = lbl_80563AE0;
+  max = sUnitFloat;
   max = (max < scale) ? (max) : (scale);
   } while (0);
   bx = b[0]; ax = a[0]; by = b[1];
@@ -1447,7 +1447,7 @@ void fn_8025AE18(void *arg0) {
     color[0] = lbl_80563B24; color[1] = lbl_80563B28; color[2] = lbl_80563B2C;
     a = setDrawListColor(0xFF646464);
     b = setLightAmbientColor(0xFFB4B4B4);
-    old = setGlobalDrawScalar(lbl_80563AE0);
+    old = setGlobalDrawScalar(sUnitFloat);
     *(struct RenderWords3 *)oldcolor = *(struct RenderWords3 *)DrawList_getGlobalDrawDirection();
     DrawList_setGlobalDirection(color);
     fn_802D7554(1);
@@ -1946,7 +1946,7 @@ shown_done:;
     if (row->done) {
         // Still counting: keep the banner filled to the shared progress.
         float limit = achievementCountLimit;
-        amount = lbl_80563AE0;
+        amount = sUnitFloat;
         amount = amount < limit ? amount : limit;
         ((AchievementBanner *)achievementBanner)->setProgress(ctx + 0x40, amount);
     } else if (wasDone) {
