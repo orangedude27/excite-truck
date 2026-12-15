@@ -1018,7 +1018,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
 }
 #pragma pop
 /* Computes out = base + delta * scale component-wise for a 3D vector (Vec3 scale-and-add). */
-void scaleAddVec3(float * __restrict out, float * __restrict base, float * __restrict delta, float scale) {
+/* Computes out = base + delta * scale component-wise for a 3D vector (Vec3 scale-and-add). */ void scaleAddVec3(float * __restrict out, float * __restrict base, float * __restrict delta, float scale) {
     float x = base[0] + delta[0] * scale;
     float y = base[1] + delta[1] * scale;
     float z = base[2] + delta[2] * scale;
