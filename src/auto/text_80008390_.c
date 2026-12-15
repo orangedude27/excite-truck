@@ -141,7 +141,7 @@ extern void queueMoviePlayback(char *);
 extern void fn_802787E4(void);
 extern void fn_8027888C(int);
 extern void fn_80278894(int);
-extern void fn_8027889C(float);
+extern void setMoviePlayStartTick(float);
 extern void setCscriptMovieEndTick(float);
 extern int getPlaybackRangeSeconds(float *, float *);
 extern float getGameTimeSeconds(void);
@@ -651,7 +651,7 @@ void fn_80008F98(void)
           break;
 
         case 0x31:
-          fn_8027889C(var_f1);
+          setMoviePlayStartTick(var_f1);
           Abend_Log((void *) (p27 + 0x1D8));
           break;
 

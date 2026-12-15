@@ -386,7 +386,7 @@ void *fn_802678E4(int);
 extern int playEndTick;
 extern double lbl_805640B0;
 #pragma scheduling reset
-void fn_8027889C(float seconds) {
+void setMoviePlayStartTick(float seconds) {
     /* Set the scripted-movie playback range's start tick: convert a time in seconds
        to the nearest ~60 Hz tick, rounding with +/- half a tick. */
 #define sPlayStartTick playStartTick
