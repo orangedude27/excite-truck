@@ -8829,7 +8829,7 @@ extern "C" s32 VFiPFSTR_StrNCmp(s32 arg0_, const void *arg1_, s32 arg2_, s32 arg
 
 
 extern "C" void VFipf_memcpy(void *, const void *, u32);
-extern "C" void vfSetVolumeName(void *volume, const void *name) {
+/* Sets a volume's name, copying at most 11 characters and NUL-terminating it. */ extern "C" void vfSetVolumeName(void *volume, const void *name) {
     /* Set a volume's name: copy at most 11 bytes, then NUL-terminate at byte 12. */
     VFipf_memcpy(VF_VOLUME(volume)->name, name, 0xB);
     VF_VOLUME(volume)->name[0xB] = 0;
