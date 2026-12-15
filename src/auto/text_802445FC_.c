@@ -95,15 +95,15 @@ void fn_80244738(void) {
 
 /* Load race.res and cache timing/state on the arg object. */
 void fn_8024477C(void *arg0) {
-    extern int lbl_80342E28[];
-#define raceResName lbl_80342E28
+    extern int sRaceResName[];
+#define raceResName sRaceResName
     WaitForNamedResource(&raceResName);
     setupTipsOverlay(*(int *)((char *)arg0 + 0x18), *(int *)((char *)arg0 + 0x1C));
     *(int *)((char *)arg0 + 0x20) = KERNEL_GetTimeMs();
 #undef raceResName
 }
 
-extern int lbl_80342E28[];
+extern int sRaceResName[];
 __declspec(section ".sdata") extern float sFadeOne;
 __declspec(section ".sdata") extern float sFadeZero;
 __declspec(section ".sdata") extern double lbl_805637F8;
