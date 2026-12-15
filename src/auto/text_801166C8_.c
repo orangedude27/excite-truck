@@ -4061,11 +4061,11 @@ void binkTickUnlock(s32 lockTick, void *lockObj) {
 
 extern s32 acquireTickLock();
 /* Cancels the OSAlarm embedded at +8 of the given object, then frees the object. */
-void binkTickFree(s32 obj) {
-    if (obj != 0) {
+/* Tear down a Bink tick listener: take the tick lock, cancel its embedded OSAlarm at +8, then free the block. */ void binkTickFree(s32 tickObj) {
+    if (tickObj != 0) {
         acquireTickLock();
-        OSCancelAlarm((OSAlarm *)(obj + 8));
-        axfxFreeBlock(obj);
+        OSCancelAlarm((OSAlarm *)(tickObj + 8));
+        axfxFreeBlock(tickObj);
     }
 }
 
