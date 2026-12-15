@@ -354,14 +354,14 @@ void fn_8026451C(void *obj) {
     sCreditsObject = obj;
 }
 #pragma scheduling on
-int Credits_DestroyTimer(int arg0, int arg1) {
+/* Deleting-destructor for the credits timer object: clear the current-object pointer and free the object when shouldFree > 0; return self. */ int Credits_DestroyTimer(int self, int shouldFree) {
     /* Destructor-like cleanup: clear global object pointer sCreditsObject and free if requested. */
 #define sCurrentObject sCreditsObject
-    if (arg0 != 0) {
+    if (self != 0) {
         sCurrentObject = 0;
-        if (arg1 > 0) fn_80128668();
+        if (shouldFree > 0) fn_80128668();
     }
-    return arg0;
+    return self;
 #undef sCurrentObject
 }
 
