@@ -2441,24 +2441,25 @@ extern float panMax;
 extern float panMin;
 extern float lbl_80560F54;
 extern float lbl_80560F3C;
-extern "C" void setVoicePan(void *arg0, float arg1) {
+/* Clamps an AxVoice pan value to [-1,1] and stores it at +0x128, setting dirty flag 0x20 at +0x123 if it changed. */
+extern "C" void setVoicePan(void *voice, float pan) {
     /* Clamp pan to [-1,1] and store at +0x128, marking dirty flag 0x20 at +0x123. */
     #define kPanMax    panMax
     #define kPanMin    panMin
-    #define panField   (*(float *)((char *)arg0 + 0x128))
-    #define updateFlags (*(unsigned char *)((char *)arg0 + 0x123))
+    #define panField   (*(float *)((char *)voice + 0x128))
+    #define updateFlags (*(unsigned char *)((char *)voice + 0x123))
 
     float value;
-    if (arg1 > kPanMax) {
+    if (pan > kPanMax) {
         value = kPanMax;
-    } else if (arg1 < kPanMin) {
+    } else if (pan < kPanMin) {
         value = kPanMin;
     } else {
-        value = arg1;
+        value = pan;
     }
-    float *field = (float *)((char *)arg0 + 0x128);
+    float *field = (float *)((char *)voice + 0x128);
     if (value != *field) {
-        unsigned char *flags = (unsigned char *)arg0 + 0x123;
+        unsigned char *flags = (unsigned char *)voice + 0x123;
         *field = value;
         *flags |= 0x20;
     }
