@@ -1132,7 +1132,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     s_tipTextId = getLocalizedText(s_tipTextBuffer);
 }
 #pragma cplusplus off
-void fn_8002167C(void) {
+void hideTipsResultsOverlay(void) {
     #define HideOverlay fn_8001FF24
     /* Hide the tips/results overlay: clear the on-screen flag and any pending pause. */
     HideOverlay();

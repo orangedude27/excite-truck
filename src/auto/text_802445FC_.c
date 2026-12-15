@@ -109,7 +109,7 @@ __declspec(section ".sdata") extern float sFadeZero;
 __declspec(section ".sdata") extern double lbl_805637F8;
 
 void fn_802447C4(void *fadeState) {
-#define HideOverlay fn_8002167C
+#define HideOverlay hideTipsResultsOverlay
 #define ClearMusicPlayFlag stopMusic
 #define SetPlayerMusicVolume setMusicVolumeSetting
     /* Start a race music fade: hide the tips/results overlay, clear the
