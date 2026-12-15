@@ -721,7 +721,7 @@ extern "C" void fn_80260954(s32 arg0) {
           }
       }
 #pragma pop
-s32 safeDeleteObject13(s32 object, s32 deleteFlag) {
+/* Deleting-destructor helper: free the object with the ring allocator when deleteFlag is set, then return it. */ s32 safeDeleteObject13(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
