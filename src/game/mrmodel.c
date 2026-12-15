@@ -24,14 +24,15 @@ void MRModel_SubmitInstance(int, int, int, unsigned char, float);
 
 extern int gModelMode;
 extern void fn_802DB2B4(void);
-extern int gDisplayEntryPool[];
-extern unsigned char gModelDetailLevelTable[];
+int gDisplayEntryPool[4];
+unsigned char gModelDetailLevelTable[72];
 struct Entry16 {
     char data[16];
 };
-extern int gModelInstances[];
-extern int gModelDisplayEntryPool[];
-extern int gModelNameOverrideTable[];
+int gModelPool58[3];
+int gModelInstances[3];
+int gModelDisplayEntryPool[3];
+int gModelNameOverrideTable[3];
 extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
 extern s8 gModelDisplayDirty;
