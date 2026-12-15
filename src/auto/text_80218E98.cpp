@@ -4554,21 +4554,36 @@ extern "C" void fn_802194FC(void *);
 #pragma use_lmw_stmw off
 extern "C" void fn_8021F4F0(void *arg0, void *)
 {
-  struct MapS { s32 a; s32 pad; s32 b; s32 c; s32 d; };
+  struct MapS
+  {
+    u32 a;
+    s32 pad;
+    s32 b;
+    s32 c;
+    s32 d;
+  };
   s32 args[30];
   s32 *values;
   struct MapS *map;
-  s32 m0, m2, m3, m4;
-  s32 v0, v1, v2, v3, v4;
+  s32 m0;
+  s32 m2;
+  s32 m3;
+  s32 m4;
+  s32 v0;
+  s32 v1;
+  s32 v2;
+  s32 v3;
+  s32 v4;
   fn_801A7A5C();
-  strcpy((char *) lbl_80490934, ((char *) arg0) + 0x254);
-  *((s32 *) (((char *) lbl_80490934) + 0x18)) = *((s32 *) (((char *) arg0) + 0x270));
+  strcpy((char *) lbl_80490934, 0x254 + ((char *) arg0));
+  *((s32 *) (((char *) lbl_80490934) + 0x18)) = (((((((((*((s32 *) (((char *) arg0) + 0x270))) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
   args[7] = (s32) lbl_8033D9A4;
   args[8] = 0x80;
   args[5] = (s32) (&lbl_8055B890);
   args[6] = 3;
   args[9] = 0;
-  s32 a10, a12;
+  char a10;
+  s32 a12;
   a10 = (s32) (&lbl_8055B898);
   a12 = *((s32 *) (((char *) arg0) + 0x26c));
   values = lbl_80490920;
@@ -4578,26 +4593,26 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   v3 = values[3];
   v4 = values[4];
   map = (struct MapS *) lbl_802F9EE0;
+  ((s32 *) args)[1] = map->pad;
   m0 = map->a;
-  ((volatile s32 *) args)[1] = map->pad;
   m2 = map->b;
   m3 = map->c;
   m4 = map->d;
+  args[11] = 3;
+  args[10] = a10;
+  args[12] = a12;
   args[13] = 0x80;
   args[14] = 0;
-  args[15] = (s32) (&lbl_8055B8A0);
   args[16] = 0;
+  args[15] = (s32) (&lbl_8055B8A0);
   args[17] = 0;
   args[18] = -1;
   args[19] = 0;
-  args[20] = (s32) (&lbl_8055B860);
   args[21] = 6;
+  args[20] = (s32) (&lbl_8055B860);
   args[22] = 0;
   args[23] = -1;
   args[24] = 0x1b;
-  args[10] = a10;
-  args[11] = 3;
-  args[12] = a12;
   args[25] = v0;
   args[26] = v1;
   args[27] = v2;
@@ -7629,7 +7644,7 @@ after_state_update:
     }
 }
 
-extern "C" s32 fn_80224B0C(void *widget, s32 action) {
+extern "C" s32 widgetHandlesCommand(void *widget, s32 action) {
     /* Return whether this action is handled, but only while the tracked object id still matches. */
     void *tracking = *(void **)((u8 *)widget + 0x258);
     if (tracking != 0 && *(s32 *)((u8 *)widget + 0x254) != *(s32 *)tracking)
@@ -8894,6 +8909,30 @@ extern "C" f32 lbl_805634FC;
 extern "C" f32 lbl_80563560;
 #pragma dont_inline off
 extern "C" void fn_802272D4(void *arg0) {
+    struct LocalRot {
+        static inline void mul(f32 *m, RotV3 *src, RotV3 *dst) {
+            if (dst == src) {
+                f32 x = src->x, y = src->y, z = src->z;
+                f32 m10 = m[3], m00 = m[0];
+                f32 m11 = m[4], m01 = m[1];
+                f32 m12 = m[5], m02 = m[2];
+                f32 m20 = m[6], m21 = m[7], m22 = m[8];
+                f32 rx = z * m20 + (x * m00 + y * m10);
+                f32 ry = z * m21 + (x * m01 + y * m11);
+                f32 rz = z * m22 + (x * m02 + y * m12);
+                dst->x = rx;
+                dst->y = ry;
+                dst->z = rz;
+            } else {
+                f32 m10 = m[3], m00 = m[0], m20 = m[6];
+                dst->x = src->z * m20 + (src->x * m00 + src->y * m10);
+                f32 m11 = m[4], m01 = m[1], m21 = m[7];
+                dst->y = src->z * m21 + (src->x * m01 + src->y * m11);
+                f32 m12 = m[5], m02 = m[2], m22 = m[8];
+                dst->z = src->z * m22 + (src->x * m02 + src->y * m12);
+            }
+        }
+    };
     u8 *p = (u8 *)arg0;
     f32 sp2C[9];
     RotV3 v;
@@ -8924,7 +8963,7 @@ extern "C" void fn_802272D4(void *arg0) {
         v.x = (f32)-screenWidthPx * 0.5f;
         v.y = (f32)-screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
-        Rot3Vec(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&r);
+        LocalRot::mul(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&r);
         m[9] += r.x; m[10] += r.y; m[11] += r.z;
         if (*(u8 *)(p + 0x270) != 0) {
             *(f32 *)(p + 0x26C) = *(f32 *)(p + 0x26C) - (now - *(f32 *)(p + 0x25C)) / 30.0f;
@@ -8939,7 +8978,7 @@ extern "C" void fn_802272D4(void *arg0) {
         v.x = (f32)screenWidthPx * 0.5f;
         v.y = (f32)screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
-        Rot3Vec(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&t);
+        LocalRot::mul(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&t);
         m[9] += t.x; m[10] += t.y; m[11] += t.z;
         *(f32 *)(*(u8 **)(p + 0x260) + 0x30) = 0.3f + 0.7f * *(f32 *)(p + 0x268);
         pushUIContext(*(void **)(p + 0x260));
