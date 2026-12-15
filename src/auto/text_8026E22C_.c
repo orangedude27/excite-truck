@@ -11,20 +11,17 @@ extern double mslSqrt(double);
 extern void fn_8012F57C(float *, float *, float *, float);
 
 static inline void mtx_to_quat(float m[3][3], float *q) {
-    register float *dst asm("r31");
     float sum = m[0][0] + m[1][1] + m[2][2];
-    float inv, q3, q0, q1, q2, sn;
+    float sn, inv;
     int i, j, k;
     if (sum > lbl_80563E20) {
         sn = (float)mslSqrt(lbl_80563E24 + sum);
         inv = lbl_80563E28 / sn;
-        q3 = lbl_80563E28 * sn;
-        q0 = inv * (m[1][2] - m[2][1]);
-        q1 = inv * (m[2][0] - m[0][2]);
-        q2 = inv * (m[0][1] - m[1][0]);
-        q[3] = q3; q[0] = q0; q[1] = q1; q[2] = q2;
+        q[3] = lbl_80563E28 * sn;
+        q[0] = inv * (m[1][2] - m[2][1]);
+        q[1] = inv * (m[2][0] - m[0][2]);
+        q[2] = inv * (m[0][1] - m[1][0]);
     } else {
-        dst = q;
         i = 0;
         if (m[1][1] > m[0][0]) i = 1;
         if (m[2][2] > m[i][i]) i = 2;
@@ -32,11 +29,10 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
         k = (j + 1) % 3;
         sn = (float)mslSqrt(lbl_80563E24 + (m[i][i] - (m[j][j] + m[k][k])));
         inv = lbl_80563E28 / sn;
-        q3 = lbl_80563E28 * sn;
-        q0 = inv * (m[j][k] - m[k][j]);
-        q1 = inv * (m[i][j] + m[j][i]);
-        q2 = inv * (m[i][k] + m[k][i]);
-        dst[i] = q3; dst[3] = q0; dst[j] = q1; dst[k] = q2;
+        q[i] = lbl_80563E28 * sn;
+        q[3] = inv * (m[j][k] - m[k][j]);
+        q[j] = inv * (m[i][j] + m[j][i]);
+        q[k] = inv * (m[i][k] + m[k][i]);
     }
 }
 extern float __fabsf(float);
