@@ -53,7 +53,7 @@ extern void *gPathManInstance;
 #pragma pop
 extern void *fn_801D9F28(void);
 extern int fn_801D9CC4(int);
-extern void fn_801D9F84(int, int);
+extern void initTableCatalog(int, int);
 extern char *fn_801DA03C(int, int);
 extern float sampleBaseGroundHeight(int, int, int);
 extern int attachObjectToNamedEmitters(unsigned char *, int);
@@ -104,7 +104,7 @@ copied:
     if (operatorNew(0x10, &lbl_8055ADA0) != 0)
         *(int *)(record + 0x28) = (int)fn_801D9F28();
     *(int *)(record + 0x24) = fn_801D9CC4(category);
-    fn_801D9F84(*(int *)(record + 0x28), *(int *)(record + 0x24));
+    initTableCatalog(*(int *)(record + 0x28), *(int *)(record + 0x24));
 
     record[0x19] = 0;
     i = 0;

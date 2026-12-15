@@ -92,7 +92,7 @@ extern int strcmp(const char *, const char *);
 }
 
 #pragma scheduling invalid_target
-void fn_801D9F84(void *catalog, int *table) {
+void initTableCatalog(void *catalog, int *table) {
     /* Initialize a parsed-table catalog object: +0 raw table, +4 pointer to its first 0x18-byte entry (when count > 0), +8 zero, +0xC default float. */
     float defaultValue = lbl_80562B38;
     int tableIsNull = (table == 0);
