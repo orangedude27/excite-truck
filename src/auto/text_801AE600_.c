@@ -913,7 +913,6 @@ float getCompetitorScore(int competitorId, float *spareOut) {
     return lbl_80435740[competitorId * 2];
 }
 
-#pragma scheduling invalid_target
 /* Allocate the 4-byte RecordMgr (operatorNew tag "RecordMgr") and run its constructor
  * with -1, keeping the allocated object in r3 (callers store it in gRecordMgr). */
 void createRecordMgr(void) {
