@@ -14,7 +14,7 @@ DECL_SECTION(".ctors") static funcptr_t D_802ED3C8 = initModuleState4;
 /* Initialize this module's state and register its static-destructor node (constructor). */
 void initModuleState4(void) {
     int initialValue;
-    registerStaticDtorNode(&module4InitFlagNode);
+    fn_8000D838(&module4InitFlagNode); /* register static-destructor node */
     module4State[0] = 0;
     initialValue = 123;
     module4State[1] = initialValue;
