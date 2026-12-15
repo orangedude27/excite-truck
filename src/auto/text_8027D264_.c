@@ -865,7 +865,7 @@ extern int areAllListEntriesValid(void *arg0);
 extern int getUnlockableValue(void *arg0);
 extern int fn_8001931C(void *arg0);
 extern int isCarUnlockPending(void);
-extern int fn_800195C0(void);
+extern int displayCarUnlockStatusMessage(void);
 extern void fn_8001EFB0(int *arg0);
 extern void buildAndPlaySequenceBuffer(int arg0, int arg1, void *arg2, int *arg3);
 extern void fn_8025A204(void);
@@ -1030,7 +1030,7 @@ int __repair_phase_bab1;
         if ((a194CC == 0) && (isCarUnlockPending() != 0))
         {
           ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, getAllExtremesChassisUnlocked(), 1, 0);
-          a194CC = fn_800195C0();
+          a194CC = displayCarUnlockStatusMessage();
           ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, a194CC);
         }
         buildAndPlaySequenceBuffer(z[1], z[2], obj29, &spC);

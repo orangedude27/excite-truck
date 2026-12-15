@@ -343,7 +343,7 @@ extern "C" s32 getCareerCompletedChassisCount(void) {
 #pragma scheduling on
 #pragma cplusplus off
 /* Displays the "all satisfied" or "not all satisfied" unlockable-status message based on CheckCarUnlockStatus. */
-void fn_800195C0(void) {
+void displayCarUnlockStatusMessage(void) {
     if (CheckCarUnlockStatus() != 0) {
         getLocalizedText(lbl_802FD3CC);
         return;
