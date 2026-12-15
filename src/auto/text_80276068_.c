@@ -5,12 +5,12 @@ extern volatile int rddefaultCameraEntry, houseCameraEntry, cameraEntryCount;
 __declspec(section ".data") extern unsigned char cameraEntryTable;
 extern int stricmp(const char *, const char *);
 __declspec(section ".data") extern unsigned char cameraBlendRecords[];
-extern float sCurrentGameTime, lbl_80564054, lbl_80564060;
+extern float sCurrentGameTime, negativeOneF, lbl_80564060;
 extern float lbl_8049FD58_float_dummy;
 // Four 0x50-byte camera-blend records, and the blend elapsed-time / no-blend (-1.0f) result.
 #define gCameraBlends cameraBlendRecords
 #define gBlendTime    sCurrentGameTime
-#define BLEND_NONE    lbl_80564054
+#define BLEND_NONE    negativeOneF
 extern void *findCameraEntryByName();
 extern void Camera_GetTransformAndFov(int, void *, float *);
 extern void setupCameraBlendRecord(void *, void *, float, float, float, int, int);
@@ -38,7 +38,7 @@ extern double mslSqrt(float);
 extern float PSVECSquareDistance(void *, void *);
 extern float s_floatEpsilon[], lbl_80564048, lbl_8056404C, lbl_80564050, sCurrentGameTime;
 extern float PSVECSquareDistance(void *, void *), fabsf(float);
-extern float lbl_80564054, lbl_80564058, lbl_8056405C;
+extern float negativeOneF, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
 extern float fn_80277704(int);
 extern void fn_8026A49C(int, int, float *, float *);
@@ -200,7 +200,7 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
   cameraBlendRecords[off] = 1;
 }
 #pragma pop
-extern float lbl_80564054, lbl_80564058, lbl_8056405C;
+extern float negativeOneF, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
 extern float fn_80277704(int);
 extern void fn_8026A49C(int, int, float *, float *);
@@ -214,16 +214,21 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
   int i;
   int j;
   int k;
+    float *q;
+float *__repair_phase_q;
   float mat[4][3];
   float quat[4];
   float tmp[3];
   int off;
   float t;
+float __repair_phase_t;
   float scalar;
   float trace;
   float root;
+float __repair_root_1;
   float inv;
   float __repair_phase_inv;
+float __repair_phase___repair_phase_inv;
   float s;
   float x;
   float __repair_phase_x;
@@ -232,7 +237,8 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
   float z;
   float __repair_phase_z;
   float __repair_phase_w;
-  float x2;
+  float x2_1;
+  float x2_2;
   float y2;
   float z2;
   float xx;
@@ -260,21 +266,24 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     }
     else
     {
-      float *q = (float *) (&cameraBlendRecords[off + 0x14]);
+      int i_c;
+      q = (float *) (&cameraBlendRecords[off + 0x14]);
       i = 0;
+      i_c = i;
       if (m[1][1] > m[0][0])
       {
-        i = 1;
+        i_c = 1;
       }
-      if (m[2][2] > m[i][i])
+      if (m[2][2] > m[i_c][i_c])
       {
         i = 2;
       }
-      j = (i + 1) % 3;
+      j = i + 1;
+      j %= 3;
       k = (j + 1) % 3;
-      root = (float) mslSqrt(lbl_8056404C + (m[i][i] - (m[j][j] + m[k][k])));
-      __repair_phase_inv = lbl_80564050 / root;
-      q[i] = lbl_80564050 * root;
+      __repair_root_1 = (float) mslSqrt(lbl_8056404C + (m[i][i] - (m[j][j] + m[k][k])));
+      __repair_phase_inv = lbl_80564050 / __repair_root_1;
+      q[i] = lbl_80564050 * __repair_root_1;
       q[3] = __repair_phase_inv * (m[j][k] - m[k][j]);
       q[j] = __repair_phase_inv * (m[i][j] + m[j][i]);
       q[k] = __repair_phase_inv * (m[i][k] + m[k][i]);
@@ -290,7 +299,6 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     float wx_a1;
     float zz_a1;
     float yy_a1;
-    float *outm_a1;
     float temp;
     if (t < lbl_80564048)
     {
@@ -298,36 +306,36 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     }
     temp = *((float *) (&cameraBlendRecords[off + 0x14]));
     x = temp; z = *((float *) (&cameraBlendRecords[off + 0x1C]));
-    __repair_phase_inv = *((float *) (&cameraBlendRecords[off + 0x20])); y = *((float *) (&cameraBlendRecords[off + 0x18]));
+    __repair_phase___repair_phase_inv = *((float *) (&cameraBlendRecords[off + 0x20])); y = *((float *) (&cameraBlendRecords[off + 0x18]));
     z2 = z + z;
     y2 = y + y;
     yy_a1 = y * y2;
     zz_a1 = z * z2;
-    outm_a1 = (float *) arg0;
-    outm_a1[0] = lbl_8056404C - (yy_a1 + zz_a1);
-    outm_a1[2] = ((x * y2) * (z + z)) - __repair_phase_inv;
-    outm_a1[1] = (__repair_phase_inv * z2) + (x * y2);
-    outm_a1[3] = (x * y2) - (__repair_phase_inv * z2);
-    x2 = x + x;
-    xx = x * x2;
-    outm_a1[4] = lbl_8056404C - (xx + zz_a1);
-    wx_a1 = __repair_phase_inv * x2;
+    __repair_phase_q = (float *) arg0;
+    __repair_phase_q[0] = lbl_8056404C - (yy_a1 + zz_a1);
+    __repair_phase_q[2] = ((x * y2) * (z + z)) - __repair_phase___repair_phase_inv;
+    __repair_phase_q[1] = (__repair_phase___repair_phase_inv * z2) + (x * y2);
+    __repair_phase_q[3] = (x * y2) - (__repair_phase___repair_phase_inv * z2);
+    x2_1 = x + x;
+    xx = x * x2_1;
+    __repair_phase_q[4] = lbl_8056404C - (xx + zz_a1);
+    wx_a1 = __repair_phase___repair_phase_inv * x2_1;
     yz_a1 = y * z2;
-    outm_a1[8] = lbl_8056404C - (xx + yy_a1);
-    outm_a1[7] = yz_a1 - wx_a1;
-    outm_a1[5] = yz_a1 + wx_a1;
-    outm_a1[6] = (x * z2) + (__repair_phase_inv * y2);
-    outm_a1[9] = *((float *) (&cameraBlendRecords[off + 0x30]));
-    outm_a1[10] = *((float *) (&cameraBlendRecords[off + 0x34]));
-    outm_a1[11] = *((float *) (&cameraBlendRecords[off + 0x38]));
+    __repair_phase_q[8] = lbl_8056404C - (xx + yy_a1);
+    __repair_phase_q[7] = yz_a1 - wx_a1;
+    __repair_phase_q[5] = yz_a1 + wx_a1;
+    __repair_phase_q[6] = (x * z2) + (__repair_phase___repair_phase_inv * y2);
+    __repair_phase_q[9] = *((float *) (&cameraBlendRecords[off + 0x30]));
+    __repair_phase_q[10] = *((float *) (&cameraBlendRecords[off + 0x34]));
+    __repair_phase_q[11] = *((float *) (&cameraBlendRecords[off + 0x38]));
     *((float *) arg1) = *((float *) (&cameraBlendRecords[off + 0x40]));
     cameraBlendRecords[off] = 0;
   }
   else
   {
-    if (t < lbl_80564054)
+    if (t < negativeOneF)
     {
-      s = lbl_80564054;
+      s = negativeOneF;
     }
     else
       if (t > lbl_8056404C)
@@ -345,20 +353,20 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     }
     fn_8012F57C(quat, (float *) (&cameraBlendRecords[off + 4]), (float *) (&cameraBlendRecords[off + 0x14]), s);
     __repair_phase_x = quat[0]; __repair_phase_y = quat[1]; __repair_phase_z = quat[2]; __repair_phase_w = quat[3];
-    x2 = __repair_phase_x + __repair_phase_x; y2 = __repair_phase_y + __repair_phase_y; z2 = __repair_phase_z + __repair_phase_z;
-    __repair_phase_xx = __repair_phase_x * x2; yy = __repair_phase_y * y2; t = __repair_phase_z * z2; wx = __repair_phase_w * x2; yz = __repair_phase_y * z2;
+    x2_2 = __repair_phase_x + __repair_phase_x; y2 = __repair_phase_y + __repair_phase_y; z2 = __repair_phase_z + __repair_phase_z;
+    __repair_phase_xx = __repair_phase_x * x2_2; yy = __repair_phase_y * y2; __repair_phase_t = __repair_phase_z * z2; wx = __repair_phase_w * x2_2; yz = __repair_phase_y * z2;
     outm = (float *) arg0;
-    outm[0] = lbl_8056404C - (yy + t);
-    outm[4] = lbl_8056404C - (__repair_phase_xx + t);
-    outm[8] = lbl_8056404C - (__repair_phase_xx + yy);
-    outm[7] = yz - wx; outm[5] = yz + wx;
-    outm[6] = (__repair_phase_x * z2) + (__repair_phase_w * y2); outm[3] = (__repair_phase_x * y2) - (__repair_phase_w * z2);
-    outm[2] = (__repair_phase_x * z2) - (__repair_phase_w * y2); outm[1] = (__repair_phase_x * y2) + (__repair_phase_w * z2);
+    outm[0] = lbl_8056404C - (yy + __repair_phase_t);
+    outm[4] = lbl_8056404C - (__repair_phase_xx + __repair_phase_t);
+    outm[7] = yz - wx;
+    outm[8] = lbl_8056404C - (__repair_phase_xx + yy); outm[5] = yz + wx;
+    outm[3] = (__repair_phase_x * y2) - (__repair_phase_w * z2); outm[2] = (__repair_phase_x * z2) - (__repair_phase_w * y2);
+    outm[1] = (__repair_phase_x * y2) + (__repair_phase_w * z2); outm[6] = (__repair_phase_x * z2) + (__repair_phase_w * y2);
     tmp[2] = (*((float *) (&cameraBlendRecords[off + 0x2C]))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x38]))) - (*((float *) (&cameraBlendRecords[off + 0x2C])))));
     tmp[1] = (*((float *) (&cameraBlendRecords[off + 0x28]))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x34]))) - (*((float *) (&cameraBlendRecords[off + 0x28])))));
     tmp[0] = (*((float *) (&cameraBlendRecords[off + 0x24]))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x30]))) - (*((float *) (&cameraBlendRecords[off + 0x24])))));
-    outm[11] = tmp[2]; outm[10] = tmp[1]; outm[9] = tmp[0];
-    *((float *) arg1) = ((float) (*((float *) (&cameraBlendRecords[off + 0x3C])))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x40]))) - ((float) (*((float *) (&cameraBlendRecords[off + 0x3C]))))));
+    outm[11] = tmp[2]; outm[10] = tmp[1]; *((float *) arg1) = ((float) (*((float *) (&cameraBlendRecords[off + 0x3C])))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x40]))) - ((float) (*((float *) (&cameraBlendRecords[off + 0x3C]))))));
+    outm[9] = tmp[0];
   }
 }
 
