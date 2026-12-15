@@ -4629,7 +4629,7 @@ extern "C" void FadeIn__Q44nw4r3snd6detail10BasicSoundFi(void* self, int frames)
 }
 
 typedef void (*vfn0_t)(void*);
-extern "C" int fn_800E9070(BasicSoundVt *sound) {
+extern "C" int IsPrepared__Q44nw4r3snd6detail10BasicSoundFv(BasicSoundVt *sound) {
     /* BasicSound's vtable slot 0x2C: ask the player this sound plays through
      * whether its data is loaded, so the sound is ready to start. */
     SoundPlayerVt *player = sound->GetSoundPlayer();
