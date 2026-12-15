@@ -248,12 +248,11 @@ extern char lbl_80339490[];
 typedef DbgRec *(*DbgGet)(void *, const char *);
 typedef void (*DbgVoid)(void *);
 #pragma push
-#pragma processor 603
+#pragma scheduling 603
+#pragma processor 750
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern "C" void fn_801DE154(void) {
-int __repair_literal;
-
     class Gui {
     public:
         virtual void v0();
@@ -267,14 +266,14 @@ int __repair_literal;
     DbgRec ra, rb, rc;
     f32 ca[2];
     DbgRec lineA, lineC;
+    u8 *e;
     s32 n, i, t;
     s32 r5, r7;
-    u8 *e;
     f32 x, y;
     s32 xa, ya;
     f32 *value;
     DbgRec *p;
-    f32 off, thr, lim;
+    f32 thr, lim, off;
     fn_801DDF0C();
     fn_80230B5C(pad);
     DrawList_loadMatrix(pad);
@@ -293,44 +292,41 @@ int __repair_literal;
     rc.e = p->e; rc.f = p->f; rc.g = p->g; rc.h = p->h;
     n = KERNEL_GetTimeMs() - (s32)lbl_8055E9CC;
     if (n >= 0x1388) {
-        s32 temp;
-        temp = ((n - 0x1388) * 0xC0) / 1000;
-        t = temp;
+        t = ((n - 0x1388) * 0xC0) / 1000;
         t = t & (((-t) & ~t) >> 31);
         t = (t < 0xC0) ? t : 0xC0;
         ra.g -= t << 24;
         rb.g -= t << 24;
         rc.g -= t << 24;
     }
-    lim = lbl_80562BDC;
     thr = lbl_80562BC4;
     off = lbl_80562BC0;
+    lim = lbl_80562BDC;
     e = (u8 *)lbl_80486F30 - 0x1C;
     for (i = -1; i < lbl_8055E9C4; i++) {
         lineA.a = ra.a;
         *(double *)&lineA.b = *(double *)&ra.b;
-        *(f32 *)&lineA.b += ca[0] * (f32)i;
-        *(f32 *)&lineA.c += ca[1] * (f32)i;
         lineA.d = ra.d;
         lineA.e = ra.e;
         lineA.f = ra.f;
         lineA.g = ra.g;
         lineA.h = ra.h;
         lineC.a = rc.a;
-        *(f32 *)&lineC.b = *(f32 *)&rc.b + ca[0] * (f32)i;
-        *(f32 *)&lineC.c = *(f32 *)&rc.c + ca[1] * (f32)i;
+        *(double *)&lineC.b = *(double *)&rc.b;
         lineC.d = rc.d;
         lineC.e = rc.e;
         lineC.f = rc.f;
         lineC.g = rc.g;
         lineC.h = rc.h;
+        *(f32 *)&lineA.b += ca[0] * (f32)i;
+        *(f32 *)&lineA.c += ca[1] * (f32)i;
+        *(f32 *)&lineC.b += ca[0] * (f32)i;
+        *(f32 *)&lineC.c += ca[1] * (f32)i;
         if (i == (s32)lbl_8055E9BC) {
             lineA.g = rb.g;
             lineC.g = rb.g;
         }
-__repair_literal = 0;
-
-        if (i >= __repair_literal) {
+        if (i >= 0) {
             TunableParam *tp = (TunableParam *)e;
             hudSetEntryText(&lineA, lbl_8055ADD8, tp->name);
             x = tp->defaultVal / tp->step;
