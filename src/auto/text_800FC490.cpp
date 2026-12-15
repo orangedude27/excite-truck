@@ -2214,7 +2214,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail10StrmPlayerFQ36nw4hbm3snd6AuxBus
     OSRestoreInterrupts(token);
 }
 
-extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_800FC6E4(void *self, s32 bus) {
+extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail10StrmPlayerCFQ36nw4hbm3snd6AuxBus(void *self, s32 bus) {
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
     extern const char lbl_80326768[];
     extern const char lbl_803268AC[];
