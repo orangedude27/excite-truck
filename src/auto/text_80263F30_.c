@@ -1390,7 +1390,7 @@ done:
 }
 
 int freeObjectWhenDeleting5(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
+    /* Deleting-destructor helper: free the object with the ring allocator (fn_80128668) when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
