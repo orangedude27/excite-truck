@@ -48,7 +48,7 @@ void fn_802A7C64(void) {
 }
 
 void CarMarkers_Draw(void);
-void fn_802A7C68(void) {
+void CarMarkers_DrawIfAllowed(void) {
     #define dbgIsEnabled      fn_801C5B60
     #define dbgGetModeObj     getSceneState
     #define dbgDrawCarMarkers CarMarkers_Draw
@@ -228,7 +228,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-/* Markers over the other cars.  fn_802A7C68 calls this every frame: it sorts
+/* Markers over the other cars.  CarMarkers_DrawIfAllowed calls this every frame: it sorts
    the car records farthest-first (CarMarkers_CompareByDistance), and for every car but the
    local player's own, one whose live object is not flagged and whose record is
    free, projects its position MARKER_LIFT above the ground and draws its place
