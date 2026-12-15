@@ -1219,16 +1219,16 @@ int soundRunPendingRequest(void) {
     return 0;
 }
 #pragma pop
-int isReadyForNextTip(void) {
-    int result;
+/* Return 1 when the tips overlay may advance: no camera zoom running and overlay hidden or paused. */ int isReadyForNextTip(void) {
+    int ready;
     /* Ready to advance the tips overlay only when no camera zoom is running and
        the overlay is either hidden or paused. */
     if (TIPS_ZOOM_ACTIVE != 0)
         return 0;
-    result = 0;
+    ready = 0;
     if (OVERLAY_ON == 0 || OVERLAY_PAUSED != 0)
-        result = 1;
-    return result;
+        ready = 1;
+    return ready;
 }
 
 extern float lbl_80560560, lbl_80560564, lbl_805604B8, lbl_805604B4, lbl_80560568, lbl_80560554, lbl_805604FC;
