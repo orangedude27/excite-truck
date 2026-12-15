@@ -2995,11 +2995,11 @@ extern "C" void fn_8019F3D0(void) {
 extern "C" s32 fn_80128668(void);
 /* If ptr is set and count is positive, free the object (fn_80128668 receives
  * ptr in r3); always return ptr unchanged. */
-extern "C" s32 freeShapeWhenRequested(s32 ptr, s32 count) {
-    if (ptr != 0 && count > 0) {
+/* CodeWarrior scalar deleting-destructor helper: free `object` via operator delete (MemFreeRing mode 3) when `shouldDestroy` is positive, then return the pointer. */ extern "C" s32 freeShapeWhenRequested(s32 object, s32 shouldDestroy) {
+    if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
-    return ptr;
+    return object;
 }
 
 #pragma scheduling on
