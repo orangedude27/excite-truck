@@ -50,7 +50,7 @@ void fn_80160BBC(float *out, float *a, float *b) {
 
 /* Return the squared 2D distance between points a and b (dx*dx + dy*dy).
  * Keeping the square avoids a sqrt in nearest-point comparisons. */
-float getVec2DistanceSquared(const Vec2 *a, const Vec2 *b) {
+/* Return the squared 2D distance between a and b (dx*dx + dy*dy); avoids sqrt in nearest-point comparisons. */ float getVec2DistanceSquared(const Vec2 *a, const Vec2 *b) {
     Vec2 d;
     d.y = a->y - b->y;
     d.x = a->x - b->x;
