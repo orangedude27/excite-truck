@@ -1963,7 +1963,7 @@ void fn_801F4550(void) {
     return object;
 }
 
-int freeObjectAndReturnIfDeleting(int object, int deleteFlag) {
+/* Deleting-destructor helper: free the object with MemFree when the delete flag is set, then return the object. */ int freeObjectAndReturnIfDeleting(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
