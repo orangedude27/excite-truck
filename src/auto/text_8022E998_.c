@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern int lbl_8055EFE0;
+extern int module4InitFlagNode;
 extern int lbl_80497E10[5];
 extern void fn_8000D838(int *);
 void initModuleState4(void);
@@ -13,7 +13,7 @@ DECL_SECTION(".ctors") static funcptr_t D_802ED3C8 = initModuleState4;
 #pragma opt_propagation off
 /* Initialize this module's state and global init flag (constructor). */
 void initModuleState4(void) {
-#define moduleInitFlag lbl_8055EFE0
+#define moduleInitFlag module4InitFlagNode
 #define moduleState    lbl_80497E10
 
     int initialValue;
