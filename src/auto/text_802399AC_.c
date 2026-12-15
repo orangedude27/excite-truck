@@ -591,7 +591,7 @@ extern s32 lbl_8055BB00;
 extern void *sEraseDataWidget;
 extern s32 fn_80128668();
 extern s32 gOptionsMenuWidget;
-s32 fn_8023A5AC(s32 arg0, s32 arg1) {
+s32 destroyOptionsMenuWidget(s32 arg0, s32 arg1) {
     /* Clear the global object pointer; optionally free the object. */
     if (arg0 != 0) {
         gOptionsMenuWidget = 0;
