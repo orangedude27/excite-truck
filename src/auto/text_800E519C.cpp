@@ -2311,8 +2311,8 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
  * writes are held under an interrupt lock, the same lock AxManager::UpdateAllVoices
  * takes while it walks the live voices, so the request is never seen half applied.
  * Callers reach it through the AxVoice they own: Channel::Start (channel+0xE0),
- * StrmPlayer::Start (self+0x438) and fn_800FF090 (self+0x18). */
-extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *arg0) {
+ * StrmPlayer::Start (self+0x438) and StartVoice__Q36nw4hbm3snd10WavePlayerFv (self+0x18). */
+/* nw4hbm::snd::detail::AxVoice::Start: under the interrupt lock, mark the voice started (+0x11D), clear its pause flag (+0x11F) and set AX_UPDATE_START (+0x123) for the update pass to apply. */ extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *arg0) {
     unsigned int level = OSDisableInterrupts();
     AxVoice *voice = (AxVoice *)arg0;
     voice->started = 1;
