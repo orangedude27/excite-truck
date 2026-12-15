@@ -2159,7 +2159,7 @@ funcptr_t fn_801C7990(void) {
     return fn_801C7964;
 }
 #pragma opt_propagation reset
-void fn_801C79E0(void) {
+void resetDebugPosition(void) {
     Vec *src = &lbl_80438268;
     Vec *dst = &sDebugPosSlot;
 
@@ -2926,7 +2926,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x110)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C79E0;
+  items[0].callback = (void *) resetDebugPosition;
   items[0].id = 0x12;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x110)));
