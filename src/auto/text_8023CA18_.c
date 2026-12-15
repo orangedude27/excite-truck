@@ -6,7 +6,7 @@ extern char gSoundOptionsVTable[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void soundMenuHidePanelsCallback(void) {
+/* Sound-menu callback: while the menu state is 0 (loading), hide UI group 0x1F; then always hide UI group 1 (the main sound-menu group). */ void soundMenuHidePanelsCallback(void) {
 #define SOUND_MENU_STATE sSoundMenuState  /* s32 menu state: 0 = loading, 2 = ready */
 #define UIHideGroup hideActiveWindowGroup
     /* Sound-menu callback: while the menu state is 0 (loading), hide UI group
