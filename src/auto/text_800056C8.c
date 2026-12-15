@@ -1803,12 +1803,12 @@ extern s32 handleGlobalKeyInput(void);
     return object;
 }
 
-s32 freeObjectOnDeleteRequest(s32 ptr, s32 shouldDelete) {
+/* Returns object untouched; when object is non-null and shouldDelete is positive, releases it via MemFreeRing(object, 3) (C++ delete-style free). */ s32 freeObjectOnDeleteRequest(s32 object, s32 shouldDelete) {
     /* Frees the pointer via fn_80128668 when non-null and deletion is requested. */
-    if (ptr != 0 && shouldDelete > 0) {
+    if (object != 0 && shouldDelete > 0) {
         fn_80128668();
     }
-    return ptr;
+    return object;
 }
 
 s32 freeObjectIfFlagged(s32 value, s32 count) {
