@@ -27,7 +27,7 @@ extern float lbl_802FA788[];
 extern char lbl_80347364[];
 extern char lbl_8049A2C8[];
 extern char cameraSlotTable[];
-extern int fn_80273B08(int, int);
+extern int safeDeleteObject17(int, int);
 extern void safeDeleteObject16(void);
 
 /* Camera-like object built by fn_80275938 and driven by fn_80275B00:
@@ -74,11 +74,11 @@ int fn_80273ABC(int object) {
 }
 
 void fn_80273AEC(void) {
-    /* Tear down the array at lbl_8049A2C8: 200 records of 0x60 bytes each, run through the per-element deleting destructor fn_80273B08 (MSL runtime array_delete). */
-    __array_delete(lbl_8049A2C8, fn_80273B08, 0x60, 0xC8);
+    /* Tear down the array at lbl_8049A2C8: 200 records of 0x60 bytes each, run through the per-element deleting destructor safeDeleteObject17 (MSL runtime array_delete). */
+    __array_delete(lbl_8049A2C8, safeDeleteObject17, 0x60, 0xC8);
 }
 
-int fn_80273B08(int object, int deleteFlag) {
+int safeDeleteObject17(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         extern int fn_80128668(void);
