@@ -22,7 +22,7 @@ extern void deleteEntryObject(void);
 
 #pragma push
 #pragma scheduling 603
-void initGlobalObjectLists(void) {
+/* Static initializer: register a static-destructor node, then construct two capacity-16 global entry lists and register them with the runtime for cleanup. */ void initGlobalObjectLists(void) {
     fn_8000D838(&lbl_8055E8C8);
 
     sObj1.data = sObj1.storage;
