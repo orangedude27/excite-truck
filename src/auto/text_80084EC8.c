@@ -441,7 +441,7 @@ extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
 
 extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
-extern void fn_8006CF44(void *, void *, void *, void *, void *, u32);
+extern void wudAppCallback(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
 extern void fn_80076E70(void);
 extern void fn_8007F588(s8);
@@ -7021,7 +7021,7 @@ void bta_hh_data_act(void *p_dev_cb, void *p_data) {
     u8 *p_buf = *(u8 **)((u8 *)p_data + 0xC);
     void *p_free_buf = p_buf;
 
-    fn_8006CF44((void *)(u32)(u8)*(u16 *)((u8 *)p_data + 6),
+    wudAppCallback((void *)(u32)(u8)*(u16 *)((u8 *)p_data + 6),
                 p_buf + *(u16 *)(p_buf + 4) + 8,
                 (void *)(u32)*(u16 *)(p_buf + 2),
                 (void *)(u32)((u8 *)p_dev_cb)[0x1B],
@@ -29440,7 +29440,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
 
 #pragma push
 #pragma opt_propagation off
-void fn_8006CF44(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, u32 appId) {
+void wudAppCallback(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, u32 appId) {
 #define kWudControlBlock wudCB
 #define kHidRecvCallbackOffset 0x66C
 #define kInvalidAppIdMsg lbl_803140D0

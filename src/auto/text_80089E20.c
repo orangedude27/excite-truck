@@ -441,7 +441,7 @@ extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
 
 extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
-extern void fn_8006CF44(void *, void *, void *, void *, void *, u32);
+extern void wudAppCallback(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
 extern void fn_80076E70(void);
 extern void fn_8007F588(s8);
