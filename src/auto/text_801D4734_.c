@@ -1223,30 +1223,30 @@ int fn_801D5A68(void *sequence) {
 
 extern char vtable_Obstacle_ASE[];
 /* Initialize an object with primary/secondary vtables and two inline buffer descriptors at +0x10/+0x70. */
-void initObstacleASE(void *object) {
-    char *base;
-    char *vtable;
-    char *inlineBuffer1;
-    char *inlineBuffer2;
+/* Obstacle_ASE constructor: install primary/secondary vtables and reset its two inline lists (+0x10/+0x70). */ void initObstacleASE(void *object) {
+    char *self;
+    char *obstacleVtable;
+    char *list1Storage;
+    char *list2Storage;
     int zero;
-    int initialCount1;
-    int capacity2;
-    base = object;
-    vtable = vtable_Obstacle_ASE;
-    *(void **)base = vtable;
+    int list1Size;
+    int list2Size;
+    self = object;
+    obstacleVtable = vtable_Obstacle_ASE;
+    *(void **)self = obstacleVtable;
     zero = 0;
-    inlineBuffer1 = base + 0x1C;
-    *(void **)(base + 4) = vtable + 0x38;
-    inlineBuffer2 = base + 0x7C;
-    initialCount1 = 4;
-    *(int *)(base + 8) = zero;
-    capacity2 = 0x40;
-    *(void **)(base + 0x10) = inlineBuffer1;
-    *(int *)(base + 0x18) = initialCount1;
-    *(int *)(base + 0x14) = zero;
-    *(void **)(base + 0x70) = inlineBuffer2;
-    *(int *)(base + 0x78) = capacity2;
-    *(int *)(base + 0x74) = zero;
+    list1Storage = self + 0x1C;
+    *(void **)(self + 4) = obstacleVtable + 0x38;
+    list2Storage = self + 0x7C;
+    list1Size = 4;
+    *(int *)(self + 8) = zero;
+    list2Size = 0x40;
+    *(void **)(self + 0x10) = list1Storage;
+    *(int *)(self + 0x18) = list1Size;
+    *(int *)(self + 0x14) = zero;
+    *(void **)(self + 0x70) = list2Storage;
+    *(int *)(self + 0x78) = list2Size;
+    *(int *)(self + 0x74) = zero;
 }
 
 extern void removeFromSecondDispatchList(void *);
