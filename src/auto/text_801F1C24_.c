@@ -1409,7 +1409,7 @@ int fn_801F3AB0(void) {
     return Abend_Panic(lbl_8033AB5C);
 }
 
-int fn_801F3AC0(int object, int deleteFlag) {
+int deleteAndReturnObject(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
