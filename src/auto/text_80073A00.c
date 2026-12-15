@@ -472,7 +472,7 @@ extern void SCInit(void);
 extern char lbl_80315700[];
 extern u8 lbl_802EEB60[];
 extern u8 lbl_802EEC40[];
-extern u8 fn_8009504C(u16, u8 *);
+extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void fn_800833E8(void *);
 extern void fn_800833F4(void *);
@@ -4166,7 +4166,7 @@ extern void rfcomm_data_req(void *p_mcb, u8 dlci, void *p_buf);
 
 /* rfc_ts_frames.c's rfc_calc_fcs() (rfc_int.h's RFCOMM_*_FCS macros expand to
  * it); this auto unit links it under its map name. */
-#define rfc_calc_fcs fn_8009504C
+#define rfc_calc_fcs rfcCalcFcs
 
 /* rfcdefs.h's RFCOMM_CR(initiator, is_command) for a response frame
  * (is_command == 0), with the two tests in the order this build emits them. */
@@ -4262,7 +4262,7 @@ extern s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2);
 extern void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf);
 
 
-extern u8 fn_8009504C(u16 length, u8 *buffer);
+extern u8 rfcCalcFcs(u16 length, u8 *buffer);
 
 
 #pragma push

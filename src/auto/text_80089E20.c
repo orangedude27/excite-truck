@@ -472,7 +472,7 @@ extern void SCInit(void);
 extern char lbl_80315700[];
 extern u8 lbl_802EEB60[];
 extern u8 lbl_802EEC40[];
-extern u8 fn_8009504C(u16, u8 *);
+extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void fn_800833E8(void *);
 extern void fn_800833F4(void *);
@@ -3839,7 +3839,7 @@ void rfc_process_rpn(struct tRFC_MCB *p_mcb, BOOLEAN is_command, void *is_reques
 
 /* rfc_ts_frames.c's rfc_calc_fcs() (rfc_int.h's RFCOMM_*_FCS macros expand to
  * it); this auto unit links it under its map name. */
-#define rfc_calc_fcs fn_8009504C
+#define rfc_calc_fcs rfcCalcFcs
 
 /* rfcdefs.h's RFCOMM_CR(initiator, is_command) for a response frame
  * (is_command == 0), with the two tests in the order this build emits them. */
@@ -3890,7 +3890,7 @@ BT_HDR *p_buf;
     }
 
     headerPtr = (u8 *)(p_buf + 1) + p_buf->offset + p_buf->len++;
-    *headerPtr = fn_8009504C(2, (u8 *)(p_buf + 1) + p_buf->offset);
+    *headerPtr = rfcCalcFcs(2, (u8 *)(p_buf + 1) + p_buf->offset);
 
     if (dlci == 0)
         rfc_check_send_cmd(p_mcb, p_buf);
