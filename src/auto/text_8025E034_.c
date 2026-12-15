@@ -85,8 +85,7 @@ extern int sDbgTimesEndMenuItem[5];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 #pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
+#pragma scheduling 603
 void fn_8025E034(void)
 {
     extern void *operatorNew(int, const char *);
@@ -1195,23 +1194,25 @@ extern float lbl_80563B70, lbl_80563B74, lbl_80563B78;
 #pragma processor 750
 #pragma paired_single off
 extern "C" void fn_8025FC8C(void* p, int arg1) {
+char *__repair_addr;
+
     float spC, sp8, outC, out8, f29, f28, f27, f26, f25, f24;
     float tmpA, tmpB;
     unsigned int color, packed;
     int blue, green, red;
     char* item;
-    unsigned char temp;
-    temp = *(unsigned char*)((char*)p + 0x25);
-    if (temp == 0)
+    if (*(unsigned char*)((char*)p + 0x25) == 0)
         return;
-    screenToCentered(&spC, &sp8, *(int*)((char*)p + 4), *(int*)((char*)p + 8));
+__repair_addr = (char *)((char*)p + 4);
+
+    screenToCentered(&spC, &sp8, *(int*)(__repair_addr), *(int*)((char*)p + 8));
     f25 = (float)*(int*)((char*)p + 0xC);
-    tmpA = spC - lbl_80563B70;
-    tmpB = lbl_80563B70 + sp8;
+    tmpB = 3.0f + sp8;
     f24 = (float)*(int*)((char*)p + 0x10);
+    tmpA = spC - 3.0f;
     drawPictureScaled(*(int*)((char*)p + 0x2C), *(unsigned char*)((char*)p + 0x24), -1,
-        tmpA, tmpB, lbl_80563B74,
-        lbl_80563B78 + f25, lbl_80563B78 + f24);
+        tmpA, tmpB, 0.0f,
+        6.0f + f25, 6.0f + f24);
     item = (char*)**(void***)((char*)p + 0x18) + *(int*)((char*)p + 0x1C) * 0x38;
     out8 = sp8;
     outC = spC;
@@ -1221,11 +1222,11 @@ extern "C" void fn_8025FC8C(void* p, int arg1) {
     f29 = *(float*)(item + 0x34);
     color = *(unsigned int*)((char*)p + 0x28);
     drawTexturedQuad(*(int*)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
-    blue = (color & 255) * 65025;
+    blue = 65025 * (color & 255);
     blue = (blue / 256) / 256;
-    green = ((color >> 8) & 255) * 65025;
+    green = 65025 * ((color >> 8) & 255);
     green = (green / 256) / 256;
-    red = ((color >> 16) & 255) * 65025;
+    red = 65025 * ((color >> 16) & 255);
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;
