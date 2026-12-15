@@ -884,7 +884,7 @@ s32 findPrevHitAbove(void *hits, s32 startIndex, f32 threshold) {
 }
 #pragma dont_inline reset
 #pragma scheduling reset
-extern f32 lbl_80561810;
+extern f32 velocityStep;
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation on
@@ -900,9 +900,9 @@ void copyAndAdvanceObject(void * __restrict arg0, void * __restrict arg1)
 
   dst->vel = src->vel;
   dst->pos = src->pos;
-  newX = dst->pos.x + dst->vel.x * lbl_80561810;
-  newY = dst->pos.y + dst->vel.y * lbl_80561810;
-  newZ = dst->pos.z + dst->vel.z * lbl_80561810;
+  newX = dst->pos.x + dst->vel.x * velocityStep;
+  newY = dst->pos.y + dst->vel.y * velocityStep;
+  newZ = dst->pos.z + dst->vel.z * velocityStep;
   dst->rot = src->rot;
   dst->pos.x = newX;
   dst->pos.y = newY;
