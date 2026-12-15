@@ -286,7 +286,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
 /* SetCpuLightBlendMode: set additive alpha blending for one CPU-lit billboard
  * batch; the first light of a chain replaces the framebuffer (dst=ZERO) while
  * later ones add to it (dst=ONE). Skipped in the second lighting mode. */
-void setCpuLightBlendMode(int replaceFramebuffer) {
+/* Set additive alpha blending for one CPU-lit billboard batch; the first light of a chain replaces the framebuffer (dst=ZERO), later ones add (dst=ONE); skipped in the second lighting mode. */ void setCpuLightBlendMode(int replaceFramebuffer) {
     if (gCpuLightMode != 0)
         return;
     if (replaceFramebuffer != 0) {
