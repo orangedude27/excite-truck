@@ -129,7 +129,7 @@ void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
     }
 }
 #pragma scheduling on
-s32 fn_8023B9AC(s32 object, s32 deleteFlag) {
+s32 safeDeleteObject3(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
