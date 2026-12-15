@@ -1371,7 +1371,7 @@ void fn_801E8F10(long arg0) {
 
 #pragma scheduling on
 /* Zero a 0x3F8-byte state/context block and return the same pointer. */
-void *resetEventContext(void *context) {
+/* Zero the 0x3F8-byte MSingle event-frame context block and return the same pointer. */ void *resetEventContext(void *context) {
     memset(context, 0, 0x3F8);
     return context;
 }
