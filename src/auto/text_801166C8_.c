@@ -5334,14 +5334,14 @@ void decodeBandBlock(BandState8011 *band, BitReader8011 *reader) {
     reader->count = bitCount;
 }
 
-s32 binkPlaneByteSize(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+/* Plane byte size for a Bink frame buffer: pitch (basePitch*depth/8) plus scaled row data ((depth*scale)*(pixels/8)/8), depth clamped to 8..16, rounded up to 4 bytes. */ s32 binkPlaneByteSize(s32 basePitch, u32 pixelCount, u32 bitDepth, u32 scale) {
     /* Compute an aligned byte size from width/count/bit-depth-like parameters. */
-    u32 var_r5 = arg2;
-    u32 temp;
-    if (var_r5 <= 8U) var_r5 = 8;
-    else if (var_r5 < 0x10U) var_r5 = 0x10;
-    temp = var_r5 * arg3;
-    return (((u32)(arg0 * var_r5) >> 3) + ((temp * (arg1 >> 3)) >> 3) + 3) & 0xFFFFFFFC;
+    u32 depth = bitDepth;
+    u32 scaledDepth;
+    if (depth <= 8U) depth = 8;
+    else if (depth < 0x10U) depth = 0x10;
+    scaledDepth = depth * scale;
+    return (((u32)(basePitch * depth) >> 3) + ((scaledDepth * (pixelCount >> 3)) >> 3) + 3) & 0xFFFFFFFC;
 }
 
 /* Compute the nine Bink frame-buffer sizes the decoder keeps at state+0x300..0x320
