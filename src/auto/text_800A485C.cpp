@@ -6134,7 +6134,7 @@ extern "C" char *strCopyBytes(char *dst, char *src) {
     return dst;
 }
 
-extern "C" s32 strCmpBytes(u8 *left, u8 *right) {
+/* strcmp: compare two NUL-terminated strings, returning the difference of the first differing bytes (0 when equal). */ extern "C" s32 strCmpBytes(u8 *left, u8 *right) {
     /* strcmp: compare two NUL-terminated strings, returning the difference of
      * the first differing bytes (0 when the strings are equal). */
     u8 leftByte;
