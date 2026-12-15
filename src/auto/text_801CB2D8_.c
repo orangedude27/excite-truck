@@ -169,7 +169,7 @@ void refreshAllParticipantFlags(void) {
     for (carIndex = 0; carIndex < carCount; carIndex++) setRacerFlag(carIndex);
 }
 
-void fn_801CB464(void) {
+void pauseStatManagerIfAllowed(void) {
 #define BootOptionBit_400 isBootOption400Set
 #define ChallengeSubTask_Active isChallengeTaskActive
 #define StatManager_Pause setStatHandlerPaused
