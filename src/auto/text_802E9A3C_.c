@@ -40,7 +40,7 @@ extern char lbl_8055D280;
 __declspec(section ".rodata") extern long lbl_8034E260;
 extern long jumptable_8034E2F8[];
 extern int OSReport(const char *, ...);
-extern char lbl_8034E370[];
+extern char sMp3SdInsertedFmt[];
 extern char gSdCardPresent;
 extern int gSdInsertCount;
 extern int pcmSampleBuffer;
@@ -185,7 +185,7 @@ extern "C" void fn_802E9BCC(void *obj) {
 #pragma scheduling invalid_target
 void mp3SdInsertedCallback(long slot) {
     /* SD card insert callback: log insertion and flag the card present. */
-    OSReport((const char *)&lbl_8034E370, slot);
+    OSReport((const char *)&sMp3SdInsertedFmt, slot);
     *(volatile char *)&gSdCardPresent = 1;
     ++*(volatile int *)&gSdInsertCount;
 }
