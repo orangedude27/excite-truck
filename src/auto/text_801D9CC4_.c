@@ -273,7 +273,8 @@ backward_check:
     return 0;
 }
 
-extern float lbl_80562B40, lbl_80562B44, lbl_80562B48, lbl_80562B4C, s_floatEpsilon;
+extern float lbl_80562B40, lbl_80562B44, lbl_80562B48, lbl_80562B4C;
+__declspec(section ".data") extern float s_floatEpsilon;
 extern double mslSqrt(float);
 extern double fn_8002EFA8(double);
 extern double sin(double);
