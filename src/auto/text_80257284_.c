@@ -61,6 +61,27 @@ extern "C" void fn_80257284(void) {
         const void *value;
         int flags;
         int id;
+        inline Entry(const void *v) {
+            value = v;
+            type = 5;
+            label = 0;
+            flags = 0;
+            id = 0;
+        }
+        inline Entry(int t, const void *l, const void *v, int f = 0, int i = 0) {
+            type = t;
+            label = l;
+            value = v;
+            flags = f;
+            id = i;
+        }
+        inline Entry(const Entry &o) {
+            label = o.label;
+            type = o.type;
+            value = o.value;
+            flags = o.flags;
+            id = o.id;
+        }
     };
     struct ProfileSelector {
         char pad0[0x1C];
@@ -78,14 +99,14 @@ extern "C" void fn_80257284(void) {
     constructProfileSelector(&selector);
 
     Entry entries[9] = {
-        { 0, 5, &selector, 0, 0 },
-        { &lbl_8055C1D8, 13, selector.profileTable, 0, 0 },
-        { &lbl_8055C1E0, 13, selector.recordTable, 0, 0 },
-        { &lbl_8055C1E8, 13, selector.valueTable, 0, 0 },
-        { &lbl_8055C1F0, 13, selector.valueTable, 1, 0 },
-        { lbl_80344CD4, 3, ((void *(*)(int))getIdentSlotName)(getCurrentIdentSlot()), 0, 0 },
-        { &lbl_8055B860, 6, 0, -1, 0x1B },
-        { &lbl_8055BAB8, 8, (void *)fn_80236914, 2, 0 },
+        Entry(&selector),
+        Entry(13, &lbl_8055C1D8, selector.profileTable, 0, 0),
+        Entry(13, &lbl_8055C1E0, selector.recordTable, 0, 0),
+        Entry(13, &lbl_8055C1E8, selector.valueTable, 0, 0),
+        Entry(13, &lbl_8055C1F0, selector.valueTable, 1, 0),
+        Entry(3, lbl_80344CD4, ((void *(*)(int))getIdentSlotName)(getCurrentIdentSlot()), 0, 0),
+        Entry(6, &lbl_8055B860, 0, -1, 0x1B),
+        Entry(8, &lbl_8055BAB8, (void *)fn_80236914, 2, 0),
         *(Entry *)sRecordTableEndEntry,
     };
 
