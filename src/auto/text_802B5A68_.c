@@ -355,7 +355,7 @@ void fn_802B5E58(s32 text) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-u32 hasBrushValue(s32 text) {
+/* Return nonzero if the "brush" value parses from text, else 0. */ u32 hasBrushValue(s32 text) {
     /* Returns a nonzero mask if the "brush" value in text parses (parseTaggedInt did not return -1), else 0. */
     s32 parsedValue = parseTaggedInt(sBrushTag, text);
     return (u32)((-1 - parsedValue) | (parsedValue + 1)) >> 31;
