@@ -48,25 +48,20 @@ extern void Event_RegisterHandler(int, unsigned int);
 extern void fn_802A0AF8(void);
 extern char lbl_803498E0[];
 extern char lbl_803498EC[];
+#pragma push
+#pragma scheduling 603
 void initChainLinkFence(void) {
     s32 i;
     chainLinkRecords = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
         (void *)((s32 (*)(void *, void *))operatorNewArray)((void *)0x1510, lbl_803498E0),
         fn_802A0AF8, 0, 0x54, 0x40);
-    for (i = 0; i < 8; i++) {
-        u8 *p = *(u8 * volatile *)&chainLinkRecords + i * 0x2A0;
-        *(s32 *)(p + 8) = 0;
-        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x5C) = 0;
-        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0xB0) = 0;
-        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x104) = 0;
-        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x158) = 0;
-        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x1AC) = 0;
-        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x200) = 0;
-        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x254) = 0;
+    for (i = 0; i < 64; i++) {
+        ((Rec54 *)chainLinkRecords)[i].w[2] = 0;
     }
     fenceTextureHandle = RegisterTextureByName(lbl_803498EC, 0);
     Event_RegisterHandler((int)chainLinkEventHandler, 6);
 }
+#pragma pop
 void fn_802A0AF8(void) {
     /* Empty per-element initializer callback passed to constructNewArray when
        initChainLinkFence allocates the 64-element array of 0x54-byte chain-link
