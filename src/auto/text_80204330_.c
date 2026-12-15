@@ -98,25 +98,13 @@ int isTuneDashIntroActive(void) {
     ((struct ColorBits *)color)->a = (int)(kFadeAlphaMax + fade01 * kFadeAlphaSlope);
 }
 #pragma pop
-/* Start up the Tune Dash tuning screen: clear the entry count, selected row and
- * timestamp, then build the OverlayLayout from "tunedash.val". */
+/* Open the Tune Dash tuning screen: clear the row count, selected row and open
+ * timestamp, then build the overlay layout from "tunedash.val". */
 void initTuneDashGui(void) {
-#define sGuiObjectCount sGuiRowCount
-#define sGuiSelectedRow sGuiSelection
-#define sGuiTimestamp sGuiOpenTimeMs
-#define sGuiObject sGuiLayout
-#define OverlayLayoutCreate createSaveObject
-#define kLayoutName sTuneDashStrings
-    sGuiObjectCount = 0;
-    sGuiSelectedRow = 0;
-    sGuiTimestamp = 0;
-    sGuiObject = OverlayLayoutCreate(kLayoutName);
-#undef sGuiObjectCount
-#undef sGuiSelectedRow
-#undef sGuiTimestamp
-#undef sGuiObject
-#undef OverlayLayoutCreate
-#undef kLayoutName
+    sGuiRowCount = 0;
+    sGuiSelection = 0;
+    sGuiOpenTimeMs = 0;
+    sGuiLayout = createSaveObject(sTuneDashStrings);
 }
 
 #pragma cplusplus on
