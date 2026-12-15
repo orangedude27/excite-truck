@@ -37,7 +37,7 @@ struct ObjectPool {
 #define DRAWLIST_WRAPPER_SIZE   0x18 /* bytes per DrawListWrapper */
 
 /* DrawListWrapper: the pooled ("mrDrawList") object.  It owns the GenericDrawList
- * built by fn_801E7840 and carries the orientation fn_802C9E94 blends in from
+ * built by createGenericDrawList and carries the orientation fn_802C9E94 blends in from
  * frame to frame plus the number of frames blended so far. */
 struct DrawListWrapper {
     void *drawList;  /* 0x00 GenericDrawList this wrapper draws through */
@@ -1382,7 +1382,7 @@ void DrawList_EndAlphaOverlay(void) {
 }
 
 extern int objectPoolFree(void *, int);
-extern void *fn_801E7840(int);
+extern void *createGenericDrawList(int);
 #pragma dont_inline on
 #pragma push
 #pragma cplusplus on
@@ -1404,7 +1404,7 @@ extern void *fn_801E7840(int);
 #pragma pop
 
 /* Construct a DrawListWrapper: allocate its GenericDrawList, then zero the accumulated orientation and frame count. */ void *DrawListWrapper_init(void *obj, int listCount) {
-#define NewGenericDrawList fn_801E7840
+#define NewGenericDrawList createGenericDrawList
     /* DrawListWrapper constructor: creates the GenericDrawList of `listCount` entries
      * this wrapper draws through, then clears the orientation (x, y, z, w) that
      * fn_802C9E94 blends in frame to frame and the number of frames blended. */

@@ -79,7 +79,7 @@ void fn_801E7828(drawList)
  * Allocates a 0x18-byte object tagged "GenericDrawList" and initializes it
  * with initGenericDrawList when allocation succeeds.
  */
-void fn_801E7840(void *arg0) {
+void createGenericDrawList(void *arg0) {
 #define sGenericDrawListTag lbl_80339B90
 #define GenericDrawList_Alloc operatorNew
 #define GenericDrawList_Init initGenericDrawList
