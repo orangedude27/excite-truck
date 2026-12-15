@@ -165,10 +165,10 @@ static inline s32 GridCell(f32 v) {
 extern void *popFromPhobList(void);
 extern void __AXPushCallbackStack(void *);
 extern char lbl_80335F20[];
-void pushOntoPhobList(void **head, s32 value) {
+/* Push a new PhobList node holding value onto the front of *head, taking the node from the free list. */ void pushOntoPhobList(void **head, s32 data) {
     /* Allocate a node, store the value, and push it onto the front of the list. */
     void *node = popFromPhobList();
-    *(s32 *)node = value;
+    *(s32 *)node = data;
     *(void **)((u8 *)node + 4) = *head;
     *head = node;
 }
