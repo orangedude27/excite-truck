@@ -114,7 +114,7 @@ void* getCarDefCount(void) {
 #pragma scheduling invalid_target
 /* Return the address of 0xA8-byte entry `index`: the first gVehicleInfoCount entries live in
    the dynamic table (gVehicleInfoList), the rest in the static table (sBaseVehicleTable). */
-int getVehicleByIndex(int index) {
+/* Address of 0xA8-byte vehicle entry `index`: dynamic gVehicleInfoList entries first, then sBaseVehicleTable. */ int getVehicleByIndex(int index) {
     extern void *gVehicleInfoCount;
     if (index < (int)gVehicleInfoCount)
         return (int)(gVehicleInfoList + index * 0xA8);
