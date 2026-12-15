@@ -489,10 +489,12 @@ void fn_8001F76C(void) {
 }
 
 extern void activateSelectedIdentSlot(void);
+/* Fold the live and pending statistics blocks into the current profile's
+ * career block, clear the working blocks and mark that slot active. */
 void finalizeAchievements(void) {
-    char *p = gAchievementProfileCounters + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
-    ((void (*)())mergeAchievementStats)(p, gAchievementGlobalCounters);
-    ((void (*)())mergeAchievementStats)(p, sPendingAchievementsBlock);
+    char *profileBlock = gAchievementProfileCounters + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
+    ((void (*)())mergeAchievementStats)(profileBlock, gAchievementGlobalCounters);
+    ((void (*)())mergeAchievementStats)(profileBlock, sPendingAchievementsBlock);
     clearAchievementsBlocks();
     activateSelectedIdentSlot();
 }
