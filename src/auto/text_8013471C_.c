@@ -651,18 +651,14 @@ s32 fn_80135038(s32 object, s32 deleteFlag) {
     return object;
 }
 
+/* Construct a 0xC-byte ParkDriver object: allocate, set its vtable, clear the flag at +4. */
 void *createParkDriver(void) {
-    /* Construct a 0xC-byte ParkDriver object: allocate, set vtable ParkDriverVtable, clear flag at +4. */
-#define kParkDriverClassName sParkDriverName /* "ParkDriver" */
-#define kParkDriverVTable ParkDriverVtable
-    void *p = operatorNew(12, kParkDriverClassName);
-    if (p != 0) {
-        *(const void**)p = kParkDriverVTable;
-        *((u8*)p + 4) = 0;
+    void *parkDriver = operatorNew(12, sParkDriverName);
+    if (parkDriver != 0) {
+        *(const void **)parkDriver = ParkDriverVtable;
+        *((u8 *)parkDriver + 4) = 0;
     }
-    return p;
-#undef kParkDriverClassName
-#undef kParkDriverVTable
+    return parkDriver;
 }
 
 void *createActiveParkDriver(void) {
