@@ -60,7 +60,7 @@ extern void DrawList_resetAlpha(void);
 extern void fn_800066B4(void *);
 extern s32 isSceneActive(void);
 extern u8 lbl_8055D340[4];
-extern s32 fn_801CB844(void);
+extern s32 tickAwardsScreenWaiting(void);
 extern s32 drawAwardsStep(void);
 extern void drawAwardsList(void *);
 extern s32 drawShadowedText(s32, s32, void *, void *, f32, f32, f32);
@@ -893,7 +893,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
     flushQueuedDrawing();
     switch (state[1]) {
     case 3: fn_800066B4(screen); return;
-    case 2: fn_801CB844(); return;
+    case 2: tickAwardsScreenWaiting(); return;
     case 1: if (drawAwardsStep() == 0) drawAwardsList(screen); return;
     }
 }

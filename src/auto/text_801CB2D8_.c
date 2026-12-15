@@ -323,7 +323,7 @@ extern void updateAwardsResultPanel(void);
    fires the screen's finish message once that panel reaches its done state.
    Nothing runs while a boot option (bit 0x400) or a live challenge sub-task
    keeps the stat manager off altogether. */
-void fn_801CB844(void) {
+void tickAwardsScreenWaiting(void) {
 #define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
 #define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
 #define StatManager_Update updateAwardsResultPanel /* refresh the results panel; idle while the stat tables load */
