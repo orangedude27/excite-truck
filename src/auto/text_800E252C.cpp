@@ -111,7 +111,7 @@ extern float panMax;
 extern float lbl_80560F3C;
 extern float lbl_80560F40;
 extern float lbl_80560F58;
-extern float lbl_80560F50;
+extern float panMin;
 extern float lbl_80560F54;
 extern float lbl_80560F7C;
 extern float lbl_80560F80;
@@ -2486,13 +2486,13 @@ extern "C" void fn_800E5444(AxVoice *voice, float rate) {
 }
 
 extern float panMax;
-extern float lbl_80560F50;
+extern float panMin;
 extern float lbl_80560F54;
 extern float lbl_80560F3C;
 extern "C" void setVoicePan(void *arg0, float arg1) {
     /* Clamp pan to [-1,1] and store at +0x128, marking dirty flag 0x20 at +0x123. */
     #define kPanMax    panMax
-    #define kPanMin    lbl_80560F50
+    #define kPanMin    panMin
     #define panField   (*(float *)((char *)arg0 + 0x128))
     #define updateFlags (*(unsigned char *)((char *)arg0 + 0x123))
 
@@ -3809,7 +3809,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   {
     if (arg1 == 0)
     {
-      f24b = lbl_80560F50;
+      f24b = panMin;
     }
     if (arg1 == 1)
     {
