@@ -3651,7 +3651,7 @@ s32 fn_80151604(void) { return 0; }
 
 /* Return a status flag word: 0x5608 when the current race state is active,
    otherwise 0x160B or 0x564B depending on the stored value, with bit 6 masked off. */
-s32 getRaceStatusFlags(void) {
+/* Race status flag word: 0x5608 while the challenge task is active, otherwise 0x160B for multiple records/players or 0x564B (bit 6 masked off) for one. */ s32 getRaceStatusFlags(void) {
 #define raceStateActive isChallengeTaskActive
 #define raceStateValue  getRecordPlayerCount
     if (raceStateActive() != 0) {
