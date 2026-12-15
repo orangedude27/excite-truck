@@ -1009,11 +1009,11 @@ clear = 0;
 }
 #pragma pop
 /* Free the owned data buffer at offset 0 of the manager, if present, and clear the pointer. */
-void freeRecordManagerBuffer(void *manager) {
-    void *buffer = *(void **)manager;
-    if (buffer != NULL) {
-        freeNewArrayBlock(buffer);
-        *(void **)manager = NULL;
+/* Free the buffer stored at offset 0 of the object, if non-null, then clear the slot. */ void freeRecordManagerBuffer(void *object) {
+    void *buf = *(void **)object;
+    if (buf != NULL) {
+        freeNewArrayBlock(buf);
+        *(void **)object = NULL;
     }
 }
 
