@@ -25274,7 +25274,7 @@ u8 fn_8009504C(u16 length, u8 *buffer) {
 /* rfc_int.h's rfc_check_fcs() for this build: continue the RFCOMM CRC-8
    (lbl_802EEC40, seeded 0xFF) over `len` bytes at `buffer` and then over the
    received FCS byte; a valid frame leaves the 0xCF residue. */
-u8 rfc_validate_fcs(len, buffer, receivedFcs)
+/* rfc_int.h's rfc_check_fcs(): CRC-8 (table lbl_802EEC40, seed 0xFF) over len bytes plus the received FCS byte; valid frames leave the 0xCF residue. */ u8 rfc_validate_fcs(len, buffer, receivedFcs)
 u16 len;
 u8 *buffer;
 u8 receivedFcs;
