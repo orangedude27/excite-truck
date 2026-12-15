@@ -22,7 +22,7 @@ extern void deleteEntryObject(void);
 
 #pragma push
 #pragma scheduling 603
-void fn_801D0AA0(void) {
+void initGlobalObjectLists(void) {
     fn_8000D838(&lbl_8055E8C8);
 
     sObj1.data = sObj1.storage;

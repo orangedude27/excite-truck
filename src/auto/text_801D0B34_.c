@@ -21,7 +21,7 @@ extern void fn_80128668(void *);
     return object;
 }
 
-/* Deleting destructor for the global object registered at lbl_804386A8+0x0C by fn_801D0AA0: clears the object's three words and, when shouldDelete > 0, releases it through the C++ delete entry (MemFreeRing(ptr, 3)). */ void *destroyRegisteredGlobal(void *self, int shouldDelete) {
+/* Deleting destructor for the global object registered at lbl_804386A8+0x0C by initGlobalObjectLists: clears the object's three words and, when shouldDelete > 0, releases it through the C++ delete entry (MemFreeRing(ptr, 3)). */ void *destroyRegisteredGlobal(void *self, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (self != 0) {
