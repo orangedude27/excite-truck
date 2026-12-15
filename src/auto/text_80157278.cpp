@@ -3997,10 +3997,10 @@ extern "C" void fn_8015D6FC(Unk8015A368C* object) {
     getLocalizedText(lbl_8032E7F8[object->GetType()]);
 }
 
-extern void* lbl_8032E9E0[];
+extern void* stuntFinalStatsTextKeys[];
 /* Looks up the stunt name for the object's type and passes it to the string/label handler. */
 extern "C" void getStuntFinalStatsText(Unk8015A368C* object) {
-    getLocalizedText(lbl_8032E9E0[object->GetType()]);
+    getLocalizedText(stuntFinalStatsTextKeys[object->GetType()]);
 }
 
 extern "C" s32 getFirstValidTrackerTime(void* tracker) {
