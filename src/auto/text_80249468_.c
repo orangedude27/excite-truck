@@ -26,7 +26,7 @@ extern int lbl_8055F258;
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
-void constructMenuFooterObj(void) {
+/* Initialize the menu footer color state (count 0x7B) and register the footer object for global cleanup. */ void constructMenuFooterObj(void) {
     fn_8000D838(&lbl_8055F250);
     gMenuFooter[1] = 0x7B;
     gMenuFooter[0] = 0;
