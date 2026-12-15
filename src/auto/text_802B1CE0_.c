@@ -121,7 +121,7 @@ extern int lbl_8055CDB8;
 int stricmp(const char *, const char *);
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_802B1DE8(void *item) {
+extern "C" int isMaterialItemObject(void *item) {
     /* RealName: UMatItem_IsObject (returns nonzero if the material item's name is "object"). */
     class UMatNamedItem {
     public:
@@ -130,64 +130,54 @@ extern "C" int fn_802B1DE8(void *item) {
     return stricmp((char *)&kObjectName, ((UMatNamedItem *)item)->getName()) == 0;
 }
 
-extern "C" char fn_802B1E28(void)
+extern "C" void fn_802B1E28(void)
 {
-  typedef struct Pool
-  {
-    void *data;
-    void *nodes;
-    volatile int used;
-    volatile int capacity;
-    void *storage;
-  } Pool;
-  typedef void *(*AllocArray)(void *, void (*)(void *), void *(*)(void *, int), int, int);
-  Pool *pool;
-  void *storage;
-  void *nodes;
-  void *data;
-  void *entry;
-  int count;
-  int size;
-  int offset;
-  int i;
-  s32 index;
-  fn_802B8AE0(lbl_8034A288 + 0xC, &gDebugObjectCount);
-  fn_802B8AE0(lbl_8034A288 + 0x18, &gDebugTriangleCount);
-  pool = (Pool *) operatorNew(0x14, lbl_8034A288 + 0x28);
-  if (pool != 0)
-  {
-    storage = operatorNewArray(0x610, (const char *) (&lbl_8055CDC0));
-    do
-    {
-      nodes = ((AllocArray) constructNewArray)(storage, clearMaterialPoolElement, destroyMaterialPoolElement, 0x10, 0x60);
-      pool->nodes = nodes;
-      pool->capacity = 0x60;
-      pool->used = 0;
-      pool->storage = nodes;
-      size = (count = pool->capacity) << 6;
+    struct Data {
+        int pad[5];
+    };
+    struct Node {
+        Data *data;
+        int count;
+        int capacity;
+        void *pad;
+    };
+    struct Pool {
+        Data *data;
+        Node *nodes;
+        int used;
+        volatile int capacity;
+        Node *storage;
+    };
+    typedef void *(*AllocArray)(void *, void (*)(void *), void *(*)(void *, int), int, int);
+
+    fn_802B8AE0(lbl_8034A288 + 0xC, &gDebugObjectCount);
+    fn_802B8AE0(lbl_8034A288 + 0x18, &gDebugTriangleCount);
+
+    Pool *pool = (Pool *)operatorNew(0x14, lbl_8034A288 + 0x28);
+    if (pool != 0) {
+        void *mem = operatorNewArray(0x610, (const char *)&lbl_8055CDC0);
+        Node *nodes = (Node *)((AllocArray)constructNewArray)(mem, clearMaterialPoolElement, destroyMaterialPoolElement, 0x10, 0x60);
+        pool->nodes = nodes;
+        pool->capacity = 0x60;
+        int cap = pool->capacity;
+        pool->used = 0;
+        pool->storage = nodes;
+
+        int total = cap * 0x40;
+        void *dataMem = operatorNewArray(total * 0x14 + 0x10, lbl_8034A3F8);
+        pool->data = (Data *)((AllocArray)constructNewArray)(dataMem, (void (*)(void *))releaseMaterialDataBlock, 0, 0x14, total);
+
+        for (int i = 0; i < pool->capacity; i++) {
+            Data *block = &pool->data[i * 0x40];
+            Node *n = pool->nodes;
+            int idx = pool->used++;
+            n[idx].data = block;
+            n[idx].capacity = 0x40;
+            n[idx].count = 0;
+        }
+        pool->used = 0;
     }
-    while (0);
-    storage = operatorNewArray(((size * ((long long) 0x14)) & 0xFF) + 0x10, lbl_8034A3F8);
-    data = ((AllocArray) constructNewArray)(storage, (void (*)(void *)) releaseMaterialDataBlock, (void *(*)(void *, int)) 0, 0x14, size);
-    pool->data = data;
-    i = 0;
-    offset = 0;
-    do
-    {
-      index = pool->used;
-      i++;
-      nodes = pool->nodes;
-      data = pool->data;
-      pool->used = index + 1;
-      *((void **) (entry = ((char *) nodes) + (index * 0x10))) = ((char *) data) + offset;
-      offset += 0x500;
-      *((int *) (((char *) entry) + 8)) = 0x40;
-      *((int *) (((char *) entry) + 4)) = 0;
-    }
-    while (i < pool->capacity);
-    pool->used = 0;
-  }
-  gMaterialNodePool = pool;
+    gMaterialNodePool = pool;
 }
 
 #pragma cplusplus reset
@@ -499,7 +489,7 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
     *(char *)((char *)arg0 + 5) = ((Obj *)arg1)->v10(&lbl_8055CDD8, 1);
     *(char *)((char *)arg0 + 4) = *(char *)((char *)arg0 + 5);
     for (j = 0; (item = ((Obj *)arg1)->v22(j)) != 0; j++) {
-        if (fn_802B1DE8(item) != 0) {
+        if (isMaterialItemObject(item) != 0) {
             alloc = operatorNew(0x2A8, lbl_8034A2E8);
             if (alloc != 0) {
                 sp8 = fn_802B2958(alloc, item);
