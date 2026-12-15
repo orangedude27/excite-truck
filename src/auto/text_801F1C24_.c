@@ -923,7 +923,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern unsigned int fn_80144C68(int,int,int,int);
     extern void fn_8001BA68(void *);
     extern void fn_801C0E60(void *,void *,void *);
-    extern void fn_80144B54(void *,void *);
+    extern void mat3x4Copy(void *,void *);
     extern int vec3Copy();
     extern void transformPoint(void *,void *,void *);
     extern void DrawList_ResetAndBeginMode2(int);
@@ -967,7 +967,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         ((float *)vertices[1])[4]=u1;
         ((float *)vertices[3])[5]=v1;
         ((float *)vertices[2])[5]=v1;
-        fn_80144B54(matrix,camera);
+        mat3x4Copy(matrix,camera);
         vec3Copy(matrix+9,pos);
         transformPoint(vertices[0],GXInitLightAttnA_80144B44(t1,lbl_80562F60,lbl_80562F44,lbl_80562F40),matrix);
         transformPoint(vertices[1],GXInitLightAttnA_80144B44(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);

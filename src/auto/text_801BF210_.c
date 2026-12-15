@@ -56,7 +56,7 @@ void *createPanel(void)
 int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int arg5, int *arg6)
 {
   extern void fn_8001BA68(void *);
-  extern void fn_80144B54(void *, int);
+  extern void mat3x4Copy(void *, int);
   extern void vec3Copy(float *, float *);
   extern void fn_80144DC8(void *);
   extern int fn_801602B4(int);
@@ -182,7 +182,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
         fn_801C00B8((void *) cb, frame.sp8);
       }
     }
-    fn_80144B54(frame.sp50, fn_8017EB04(arg0));
+    mat3x4Copy(frame.sp50, fn_8017EB04(arg0));
     translateTransformByPoint(frame.sp50, frame.sp8);
     fn_801BFECC(found, frame.sp50);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x118, lbl_805628B8, lbl_805628B8, lbl_805628B8);
