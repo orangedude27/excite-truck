@@ -29171,7 +29171,7 @@ s32 fn_8009D000(void) {
 // The evaluation-board UART driver (revolution/EUART/euart.c in the SDK; this
 // unit is C and does not include those headers).  The UART sits on the internal
 // EXI port, and its queue is written a byte at a time as 32-bit immediates.
-enum {
+typedef enum {
     EUART_ERROR_OK,     // everything went out
     EUART_ERROR_FATAL,  // __EUARTLastErrorCode: init did not finish
     EUART_ERROR_INVALID,// not enabled / not initialised / EXI busy
