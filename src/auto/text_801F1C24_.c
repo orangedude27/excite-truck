@@ -39,7 +39,7 @@ extern int Abend_Panic(const void *, ...);
 extern int *getTMHParamValueField(int);
 extern const char genericVtable[];
 extern int genericAllocTag;
-extern const char lbl_8033A740[];
+extern const char waterVtable[];
 extern int waterAllocTag;
 #pragma dont_inline getTMHParamValueField
 #pragma push
@@ -305,7 +305,7 @@ void *createFlareSource(void) {
 void fn_801F2190(void) {
 #define RegisterClassSlot operatorNew
 #define WaterTag waterAllocTag
-#define WaterVtable lbl_8033A740
+#define WaterVtable waterVtable
     /* Register the "Water" class: look up its 4-byte slot in the class
        registry and install its vtable there. */
     void **slot = (void **)RegisterClassSlot(4, (void *)&WaterTag);
@@ -1779,7 +1779,7 @@ void fn_801F4280(void) {
 
 }
 
-/* Water class vtable (lbl_8033A740) slot +0xC method.  Water objects were
+/* Water class vtable (waterVtable) slot +0xC method.  Water objects were
  * never supported, so this always panics; the byte-swap loop below (nine
  * 4-byte fields at offset 0x2C of the water object, mirroring FlareSource's
  * flareSourceByteSwap) is unreachable but kept because the original binary has it. */
