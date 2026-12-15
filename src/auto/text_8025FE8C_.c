@@ -35,7 +35,7 @@ extern u8 lbl_80345EA0[];
 extern u8 lbl_80345E28[];
 #pragma pop
 extern u8 sChallengeSelectSoundStarted;
-s32 fn_8025FE8C(void) {
+s32 startChallengeSelectSound(void) {
     void *sound;
     /* On the challenge-select screen, start its sound handle playing once: set the play flag, clear loop and fade-out. */
     if ((s32)sChallengeSelectActive != 0 && (s32)sChallengeSelectSoundStarted == 0) {
