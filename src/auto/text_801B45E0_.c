@@ -404,9 +404,9 @@ void getReplayFrameAt(int queue, int index) {
     getReplayFrameSlot(queue + 4, index);
 }
 
-void getNextReplayFrame(int queue, int index) {
+/* Return the replay frame after `index` in the pool: step the pool's cursor at +4 through the ring and index the FramePool. */ void getNextReplayFrame(int pool, int index) {
     /* Pick the replay frame after index by stepping the queue's cursor at +4 forward and indexing the FramePool; callers use the returned pointer. */
-    getReplayFrameSlot(queue + 4, getNextRingIndex(queue + 4, index));
+    getReplayFrameSlot(pool + 4, getNextRingIndex(pool + 4, index));
 }
 
 #pragma push
