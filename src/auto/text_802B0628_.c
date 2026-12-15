@@ -291,7 +291,7 @@ void clearEntryList(void) {
                     *(int *)((char *)entry + 0x14) = 0;
                 }
             }
-            fn_80128668(entry);
+            freeCppObject(entry);
         }
     }
     *(int *)((char *)table + 4) = 0;
