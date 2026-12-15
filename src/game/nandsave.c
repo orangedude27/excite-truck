@@ -22,7 +22,7 @@ extern char strNandInitFailed[];
 extern char sMemcardAsyncAllocName[];
 extern char strMemcardTaskName;
 extern char strNandResetCallbackName;
-extern char lbl_8034DEC4[];
+extern char strNandResetOpName[];
 extern char lbl_8034DF00[];
 extern int gMemcardAsyncBuffer;
 extern void MemCardShutdown(void);
@@ -321,7 +321,7 @@ void rmemcardCorruptReset(void) {
 #define KERNEL_RESET_NOTIFY 1
 #define rmemcard_wait_async rmemcardWaitAsync
 #define rmemcard_pump_async rmemcardPumpAsync
-#define rmemcard_reset_op_name lbl_8034DEC4
+#define rmemcard_reset_op_name strNandResetOpName
     /* Reset callback registered in initNandSaveSubsystem: when the reset is actually on,
      * block until the async NAND save machine goes idle, pumping it once per
      * pass; the "reset hander" tag is just the label it logs timeouts under. */
@@ -412,7 +412,7 @@ extern char sMemcardAsyncAllocName[];
 extern int gMemcardAsyncBuffer;
 extern char strMemcardTaskName;
 extern char strNandResetCallbackName;
-extern char lbl_8034DEC4[];
+extern char strNandResetOpName[];
 extern unsigned char lbl_8055D255;
 extern int NANDRead(void *, void *, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
