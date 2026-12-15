@@ -8,12 +8,12 @@ typedef float f32;
 typedef s32 (*UnkFunc)(s32);
 extern void* lbl_8055E9C0;
 extern void* lbl_8055E9BC;
-extern s32 lbl_8055E9C4;
+extern s32 sTunableParamCount;
 extern void* lbl_8055E9C8;
 extern void* lbl_8055E9CC;
 extern u32 lbl_80339478[];
 extern u32 lbl_80486F30[];
-#define sParamCount lbl_8055E9C4 /* number of records gathered in sParamTable */
+#define sParamCount sTunableParamCount /* number of records gathered in sParamTable */
 #define sParamTable lbl_80486F30 /* 28-byte tunable-parameter records */
 #define activeVehicle fn_801DDE78 /* currently selected vehicle value */
 #define TUNE_BLOCK_OFFSET 0x32C   /* offset to a vehicle's tunable-parameter block */
@@ -91,13 +91,13 @@ void fn_801DDF0C(void)
   {
     sp8 = lbl_803394A4;
     lbl_8055E9C8 = (void *) (value & 0xFFu);
-    lbl_8055E9C4 = 0;
+    sTunableParamCount = 0;
     CarPhysics_registerTunables(value, &sp8);
     thr = lbl_80562BC4;
     off = lbl_80562BC0;
     entry = (u8 *) lbl_80486F30;
     i = 0;
-    while (((long) i) < lbl_8055E9C4)
+    while (((long) i) < sTunableParamCount)
     {
       ptr = *((f32 **) (entry + 8));
       x = (*ptr) / (*((f32 *) (entry + 0x18)));
@@ -174,7 +174,7 @@ void fn_801DDF0C(void)
 #define garageOverlay   lbl_8055E9C0 /* OverlayLayout made from "garage.val" */
 #define editRow         lbl_8055E9BC /* entry the up/down keys select */
 #define entrySet        lbl_8055E9C8 /* table the entry list was built from */
-#define entryCount      lbl_8055E9C4 /* entries gathered in lbl_80486F30 */
+#define entryCount      sTunableParamCount /* entries gathered in lbl_80486F30 */
 #define lastEditMs      lbl_8055E9CC /* ms of the last edit, see KERNEL_GetTimeMs */
 #define garageValName   lbl_80339478 /* "garage.val" */
 #define OverlayLayoutCreate createSaveObject /* OverlayLayout* by .val file name */
@@ -306,7 +306,7 @@ extern "C" void fn_801DE154(void) {
     lim = lbl_80562BDC;
     e = (u8 *)lbl_80486F30 - 0x1C;
     i = -1;
-    while (i < lbl_8055E9C4) {
+    while (i < sTunableParamCount) {
         lineA.a = ra.a;
         *(double *)&lineA.b = *(double *)&ra.b;
         lineA.d = ra.d;
