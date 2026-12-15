@@ -489,43 +489,34 @@ volatile long long fn_802C88FC(float *arg0)
 void fn_802C89E8(float *arg0) {
     float var_f2;
     float var_f4;
-    float fill;
-    float scale;
-    int height;
-    int y;
-    int width;
-    int x;
 
-    var_f2 = (lbl_80564F18 * (float)(int)lbl_8055FC64) / lbl_8055FC44;
+    float ty;
+    float tx;
+
+    var_f2 = (0.5f * (float)(int)lbl_8055FC64) / lbl_8055FC44;
     if ((unsigned char)lbl_8055FC74 == 0) {
-        var_f2 *= lbl_80564EF8 / lbl_8055D020;
+        var_f2 *= 1.0f / lbl_8055D020;
     }
     if ((unsigned char)lbl_8055FC74 != 0) {
-        var_f4 = lbl_80564EF8;
+        var_f4 = 1.0f;
     } else {
-        var_f4 = lbl_80564EF8 / lbl_8055D020;
+        var_f4 = 1.0f / lbl_8055D020;
     }
 
-    var_f2 = -var_f2;
-    fill = lbl_80564F00;
     arg0[0] = var_f4;
-    arg0[1] = fill;
-    arg0[2] = fill;
-    arg0[3] = fill;
-    arg0[4] = lbl_80564F1C;
-    arg0[5] = fill;
-    arg0[6] = fill;
-    arg0[7] = fill;
-    arg0[8] = lbl_80564EF8;
-
-    height = (int)lbl_8055FC68;
-    y = (int)lbl_8055FC60;
-    width = (int)lbl_8055FC64;
-    x = (int)lbl_8055FC5C;
-    scale = lbl_80564F18;
-    arg0[10] = (float)y + scale * (float)height;
-    arg0[11] = var_f2;
-    arg0[9] = (float)x + scale * (float)width;
+    arg0[1] = 0.0f;
+    arg0[2] = 0.0f;
+    arg0[3] = 0.0f;
+    arg0[4] = -1.0f;
+    arg0[5] = 0.0f;
+    arg0[6] = 0.0f;
+    arg0[7] = 0.0f;
+    arg0[8] = 1.0f;
+    ty = (float)(int)lbl_8055FC60 + 0.5f * (float)(int)lbl_8055FC68;
+    tx = (float)(int)lbl_8055FC5C + 0.5f * (float)(int)lbl_8055FC64;
+    arg0[11] = -var_f2;
+    arg0[10] = ty;
+    arg0[9] = tx;
 }
 /* Copy the current draw-list matrix (the 12-word 3x4 at lbl_804C1410) into dst.
  * The four word-pairs plus a trailing scalar/pair/scalar split reproduces the
