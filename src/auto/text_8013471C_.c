@@ -58,7 +58,7 @@ void fn_8013471C(void *carInfo, s32 carIndex) {
 #pragma push
   #pragma cplusplus on
 /* Cache the AI service interface for the current scene in lbl_8055E0AC. */
-extern "C" void cacheAiServiceInterface(void) {
+/* Cache the AI service interface for the current scene in lbl_8055E0AC. */ extern "C" void cacheAiServiceInterface(void) {
     struct SceneService {
         virtual void f0();
         virtual void f2();
