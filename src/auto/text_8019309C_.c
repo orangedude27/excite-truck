@@ -831,7 +831,7 @@ extern float gLevelMax, gLevelMin;
 #pragma scheduling invalid_target
 /* Clamp the input to [0,1], store it in the controller's +0x240 slot, and pass
  * the same value to the linked vehicle's setter (fn_8018ADB4). */
-void fn_80194170(void *controller, float input) {
+void setThrottleLevel(void *controller, float input) {
 #define MAX_LEVEL gLevelMax
 #define MIN_LEVEL gLevelMin
     float value = MAX_LEVEL < input ? MAX_LEVEL : input;
@@ -3975,7 +3975,7 @@ void fn_80198530(AIDriver *o)
     f30 = f30 * lbl_8056227C;
   }
   smoothSteeringToward(o, f30);
-  fn_80194170(o, throttle);
+  setThrottleLevel(o, throttle);
   setDriverBrake(o, brake);
   if (gearDir == 1)
   {
