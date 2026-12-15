@@ -234,12 +234,12 @@ int fn_8027D634(int object, int deleteFlag) {
 /* Constructs an nw4r::ef::Effect object (vtable variant at effectSlotVtable):
  * installs the vtable, clears the active flag at +0x04, and initializes the
  * embedded 5-entry data block at +0x14. */
-void *constructEffectSlot(void *effect)
+/* Constructs one nw4r::ef::Effect slot: installs the vtable, clears the active flag, initializes its 5-entry data block. */ void *constructEffectSlot(void *effect)
 {
-    char *bytes = (char *)effect;
-    *(void **)bytes = effectSlotVtable;
-    bytes[4] = 0;
-    initEffectDataBlock((int *)(bytes + 0x14));
+    char *raw = (char *)effect;
+    *(void **)raw = effectSlotVtable;
+    raw[4] = 0;
+    initEffectDataBlock((int *)(raw + 0x14));
     return effect;
 }
 
