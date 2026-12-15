@@ -445,7 +445,7 @@ extern void fn_8006CF44(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
 extern void fn_80076E70(void);
 extern void fn_8007F588(s8);
-extern void fn_8007D4C4(void);
+extern void btm_sco_init_defaults(void);
 
 extern void BTM_SendHciReset(void (*)(void));
 extern void fn_80085384(u8 *, u8);
@@ -10927,7 +10927,7 @@ void btm_init(void) {
     fn_8007BC88();
     fn_80076E70();
     fn_8007F588(2);
-    fn_8007D4C4();
+    btm_sco_init_defaults();
     btm_dev_init();
 }
 
@@ -11387,7 +11387,7 @@ void btm_pm_proc_mode_change(u8 status, u16 handle, u8 mode, u16 interval) {
     }
 }
 #pragma opt_propagation reset
-void fn_8007D4C4(void) {
+void btm_sco_init_defaults(void) {
     struct S16 {
         u32 w[4];
     };

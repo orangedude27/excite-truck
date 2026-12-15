@@ -445,7 +445,7 @@ extern void fn_8006CF44(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
 extern void fn_80076E70(void);
 extern void fn_8007F588(s8);
-extern void fn_8007D4C4(void);
+extern void btm_sco_init_defaults(void);
 
 extern void BTM_SendHciReset(void (*)(void));
 extern void fn_80085384(u8 *, u8);
@@ -2467,7 +2467,7 @@ static inline void btm_pm_cont_rswitch_inl(u8 *link, u8 *conn, u16 handle, u8 st
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-extern void fn_8007D4C4(void);
+extern void btm_sco_init_defaults(void);
 
 
 /* One entry of btm_cb.sco_cb.sco_db[] - the game's tSCO_CONN, 0x34 bytes.  The
