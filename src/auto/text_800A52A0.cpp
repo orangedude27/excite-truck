@@ -3383,7 +3383,7 @@ extern "C" s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded(void *cache, void *b
 }
 
 extern "C" s32 touchCachePage(void *, void *, s32, s32);
-extern "C" s32 VFiPFCACHE_TouchFatListPage(void *volume, s32 page) {
+/* Moves a page to the front of the volume's FAT-sector cache list and marks it dirty without a timestamp; returns 1 when that failed. */ extern "C" s32 VFiPFCACHE_TouchFatListPage(void *volume, s32 page) {
     /* Touch a FAT-list cache page (list at volume+0x1630) without a timestamp
        through the core page routine; 0 on success. */
 #define Cache_TouchPage touchCachePage
