@@ -3964,7 +3964,7 @@ extern "C" u8 VFiPFENT_CalcCheckSum(u8 *p_ent) {
 #pragma push
 #pragma scheduling on
 /* Format the 8.3 name at entry+0x20E from buffer (flags at buffer[0xB]); translate a leading name byte of 5 to -27. */
-extern "C" void fn_800AA4EC(u8 *p_entry, const u8 *p_buffer) {
+extern "C" void VFiPFENT_LoadEntryShortName(u8 *p_entry, const u8 *p_buffer) {
     getFatShortName(p_entry + 0x20E, (u8 *)p_buffer, p_buffer[0xB]);
     if ((s8)p_entry[0x20E] == 5) {
         ((s8 *)p_entry)[0x20E] = -0x1B;
@@ -4652,7 +4652,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     extern s32 VFiPFENT_ITER_IsAtLogicalEnd(void *);
     extern void VFiPFPATH_getLongNameformShortName(void *, void *, s32);
     extern s32 VFiPFPATH_transformInUnicode(s16 *, s32);
-    extern s32 fn_800AA4EC(void *, void *);
+    extern s32 VFiPFENT_LoadEntryShortName(void *, void *);
     extern s32 fn_800AB378(void *, s32);
     extern s32 fn_800AC4AC(void *, s32);
     extern s32 fn_800B3754(s32, s32 *, s32);
@@ -4779,7 +4779,7 @@ loop_16:
                 if ((flag & 8) != 0) {
                     return 3;
                 }
-                fn_800AA4EC(arg1, self + 0x4C);
+                VFiPFENT_LoadEntryShortName(arg1, self + 0x4C);
                 if (fn_800B3754((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
                     VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, self + 0x4C);
                     *(s32 *)((u8 *)arg1 + 0x238) = *(s32 *)(self + 0x44);
@@ -4841,7 +4841,7 @@ loop_106_body:
             ((u8 *)arg1)[0x20A] = 0;
             *(s16 *)arg1 = 0;
         }
-        fn_800AA4EC(arg1, self + 0x4C);
+        VFiPFENT_LoadEntryShortName(arg1, self + 0x4C);
         if (((s32)((u8 *)arg1)[0x20A] != 0) && (((u8 *)arg1)[0x20B] == 1) && (((u8 *)arg1)[0x20C] == ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)((u8 *)arg1)) && (fn_800B3754((s32)arg1, (s32 *)arg2, 1) != 0)) {
             VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, self + 0x4C);
             *(s32 *)((u8 *)arg1 + 0x238) = *(s32 *)(self + 0x44);
@@ -5426,7 +5426,7 @@ process:
         *(u16 *)arg1 = (u16)zero;
         goto advance;
     }
-    ((void (*)(u8 *, u8 *))fn_800AA4EC)(arg1, iter + 0x4C);
+    ((void (*)(u8 *, u8 *))VFiPFENT_LoadEntryShortName)(arg1, iter + 0x4C);
     if (arg1[0x20A] != 0 && arg1[0x20B] == 1 &&
         arg1[0x20C] == ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)(arg1)) {
         ((void (*)(u8 *, u8 *))VFiPFENT_loadEntryNumericFieldsFromBuf)(arg1, iter + 0x4C);

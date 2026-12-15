@@ -1331,7 +1331,7 @@ extern "C" u8 VFiPFENT_CalcCheckSum(u8 *p_ent);
 
 #pragma push
 #pragma scheduling on
-extern "C" void fn_800AA4EC(u8 *p_entry, const u8 *p_buffer);
+extern "C" void VFiPFENT_LoadEntryShortName(u8 *p_entry, const u8 *p_buffer);
 
 #pragma push
 #pragma scheduling on
@@ -1652,7 +1652,7 @@ process:
         *(u16 *)arg1 = (u16)zero;
         goto advance;
     }
-    ((void (*)(u8 *, u8 *))fn_800AA4EC)(arg1, iter + 0x4C);
+    ((void (*)(u8 *, u8 *))VFiPFENT_LoadEntryShortName)(arg1, iter + 0x4C);
     if (arg1[0x20A] != 0 && arg1[0x20B] == 1 &&
         arg1[0x20C] == ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)(arg1)) {
         ((void (*)(u8 *, u8 *))VFiPFENT_loadEntryNumericFieldsFromBuf)(arg1, iter + 0x4C);
