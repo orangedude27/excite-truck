@@ -739,14 +739,10 @@ extern long gGoallineSfx;
 /* Initialize track music: create the goalline SFX sound, abort any current MP3
  * track, clear the pending song request, and pick the song for this event. */
 void initTrackMusic(void) {
-#define GOALLINE_SFX_NAME sGoallineSfxName
-#define sGoallineSfx gGoallineSfx
-    sGoallineSfx = createSoundObject(GOALLINE_SFX_NAME, 1);
+    gGoallineSfx = createSoundObject(sGoallineSfxName, 1);
     requestMp3Abort();
     clearTrackMusicRequest();
     trackMusicSelectSongForEvent();
-#undef sGoallineSfx
-#undef GOALLINE_SFX_NAME
 }
 #pragma scheduling on
 /* Tail-call thunk: mark all three track-music load slots as loaded (branches to
