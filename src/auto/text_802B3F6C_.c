@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055F9C8;
+extern void *skagTableSelectionFilter;
 extern void fn_80128668(void *);
 extern void freeNewArrayBlock(int);
 extern void destroySkagBlock(void *);
@@ -179,7 +179,7 @@ int getSkagbagTable(int index, int selector) {
     if (index >= 0 && (unsigned int)index < 0x80) {
         entry = gSkagbagTables[index];
         if (entry != 0) {
-            if ((int)lbl_8055F9C8 == -1 || selector == (int)lbl_8055F9C8) {
+            if ((int)skagTableSelectionFilter == -1 || selector == (int)skagTableSelectionFilter) {
                 return entry;
             }
         }
@@ -403,7 +403,7 @@ void fn_802B40F8(void)
 
   }
   releaseValueFile(obj);
-  lbl_8055F9C8 = (void *) (-1);
+  skagTableSelectionFilter = (void *) (-1);
 }
 #pragma pop
 int randomIntInRange(int, int, int);
@@ -690,13 +690,13 @@ check_count:
 
 void fn_802B4E30(void) {
     /* Clear the skag-table selection filter so every entry is accepted (see getSkagbagTable). */
-    lbl_8055F9C8 = (void*)-1;
+    skagTableSelectionFilter = (void*)-1;
 }
 
 /* Set the skag-table selection filter (see getSkagbagTable): -1 accepts every
    entry, otherwise only entries whose selector matches this value. */
 void setSkagTableSelectionFilter(void* selector) {
-    lbl_8055F9C8 = selector;
+    skagTableSelectionFilter = selector;
 }
 
 extern int getSkagbagFieldData(int, unsigned short, int);
