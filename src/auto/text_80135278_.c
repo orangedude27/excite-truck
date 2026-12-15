@@ -1092,9 +1092,9 @@ void fn_80136764(void) {
     fn_801564B0();
 }
 
-/* RealName: destroySceneCallbackSingleton. Scene-teardown wrapper: forwards to fn_801569FC, which destroys the global PSSystem callback singleton (lbl_8055E27C) installed by the scene-init wrapper fn_80136764. */
+/* RealName: destroySceneCallbackSingleton. Scene-teardown wrapper: forwards to deleteSceneCallbackSingleton, which destroys the global PSSystem callback singleton (lbl_8055E27C) installed by the scene-init wrapper fn_80136764. */
 void fn_80136768(void) {
-    fn_801569FC();
+    deleteSceneCallbackSingleton();
 }
 
 /* Destructor for a dlatlong CenterLine tracker: frees the per-segment times array at +0x50, runs the base CenterLine destructor, and frees the object when deleteFlag > 0. */

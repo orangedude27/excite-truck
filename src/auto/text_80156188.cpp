@@ -500,7 +500,7 @@ extern f32 sCurrentGameTime;
     } while ((u32)slot < 8);
 }
 #pragma pop
-void fn_801569FC(void) {
+void deleteSceneCallbackSingleton(void) {
     /* Destroy the global singleton instance via vtable slot f8 (deleting) and clear its pointer. */
     struct Callback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
