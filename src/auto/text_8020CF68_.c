@@ -131,7 +131,7 @@ extern void setMusicMixerVolume(float);
 extern void SetEffectsVolume(float);
 extern void setFloatOption(int, char *, float);
 extern void applyEffectsVolume(void);
-extern void fn_8000C730(void);
+extern void advanceGameStateReverse(void);
 extern void fn_8020D0CC(int);
 extern int sVolMenuSelection;
 extern float sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
@@ -168,7 +168,7 @@ case_one:
         sEffectsVolume = value;
     return;
 call_four:
-    fn_8000C730();
+    advanceGameStateReverse();
 }
 
 /* Apply the current music and effects volume settings: push them to the music mixer and effects engine, persist them under the "music_volume"/"effects_volume" option keys, and refresh the effect voices. */ void applyVolumeSettings(void) {

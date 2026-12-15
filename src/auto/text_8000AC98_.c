@@ -1167,7 +1167,7 @@ int *getMenuStateLabel(void) {
     }
 }
 
-void fn_8000C730(void) {
+void advanceGameStateReverse(void) {
     /* Cycles global UI/menu state gGameStateIndex: 0 -> 0x13, 19 -> 0x14, 20/default -> 0. */
     switch ((int)gGameStateIndex) {
     case 0: gGameStateIndex = 0x13; return;
