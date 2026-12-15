@@ -6,7 +6,7 @@ extern "C" int operatorNew(int, const char*);
     extern "C" void* getNoteTrack(int);
     extern "C" void* fn_802988A4(void*);
     extern "C" void* constructBackfireMan(void*);
-extern "C" int fn_8029BD14(int);
+extern "C" int constructTorchFireMan(int);
 extern "C" void* setupBoostFireEffects(void*);
 extern "C" void* getSceneState(void);
 extern "C" void registerCarCallback(void*);
@@ -230,7 +230,7 @@ extern "C" void emptyInitStub(void) {
 
     obj = operatorNew(0xA8, effectNames + 0x70);
     if (obj != 0) {
-        obj = fn_8029BD14(obj);
+        obj = constructTorchFireMan(obj);
     }
     gTorchFireMan = (void *)obj;
 
@@ -2583,7 +2583,7 @@ done:
 #pragma scheduling on
 
 #pragma scheduling off
-extern "C" int fn_8029BD14(int object) {
+extern "C" int constructTorchFireMan(int object) {
     /* Construct a TorchFireMan: build the "torch fire" effect it owns, register
        torchFireManEventHandler as the event-9 callback, and return the object. */
     createTorchFireEffect((void*)object);
