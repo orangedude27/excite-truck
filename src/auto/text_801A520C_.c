@@ -727,10 +727,12 @@ struct Dummy_801A5E98 {
     virtual void h14() {}
 };
 #pragma cplusplus on
-extern "C" void preUpdateAndUpdateDriver(void *wrapper) {
-    /* Call the shared pre-update hook, then forward h14 to the subobject held at +0x270C of the wrapper. */
+extern "C" void preUpdateAndUpdateDriver(void *car) {
+    /* Run the shared pre-update hook (fn_8018AF00, an empty stub), then
+       forward virtual slot 14 to the driver subobject bound at +0x270C
+       by constructLocalCar. */
     fn_8018AF00();
-    ((Dummy_801A5E98 *)*(void **)((char *)wrapper + 0x270C))->h14();
+    ((Dummy_801A5E98 *)*(void **)((char *)car + 0x270C))->h14();
 }
 #pragma cplusplus off
 
