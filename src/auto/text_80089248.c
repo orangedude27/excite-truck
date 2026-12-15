@@ -1874,7 +1874,7 @@ extern u8 *lbl_80559010;
 extern s32 BTA_EnableBluetooth(void *p_cback);
 
 
-u8 fn_80079514(void);
+u8 btmIsDeviceUp(void);
 extern u8 btaDmIsDeviceUp(void);
 
 
@@ -2223,7 +2223,7 @@ void btm_discovery_db_reset(void);
 extern void BTM_SendHciReset(void (*p_cb)(void));
 
 
-extern u8 fn_80079514(void);
+extern u8 btmIsDeviceUp(void);
 
 
 extern void l2cu_device_reset(void);
@@ -2303,7 +2303,7 @@ extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 extern void fn_80085E24(void *, u8);
 
 extern void fn_80085DF4(void *, UINT8);
-extern u8 fn_80079514(void);
+extern u8 btmIsDeviceUp(void);
 
 extern u8 lbl_8031637C[];
 extern void fn_80085384(u8 *, u8);

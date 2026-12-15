@@ -1786,7 +1786,7 @@ void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr);
 
 extern u8 *lbl_80559010;
 
-u8 fn_80079514(void);
+u8 btmIsDeviceUp(void);
 
 /* Event code posted by this no-payload BTA device-manager request, and the
  * helper that forwards a GKI buffer to the BTA task. */
@@ -2165,7 +2165,7 @@ extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 extern void fn_80085E24(void *, u8);
 
 extern void fn_80085DF4(void *, UINT8);
-extern u8 fn_80079514(void);
+extern u8 btmIsDeviceUp(void);
 
 extern u8 lbl_8031637C[];
 extern void fn_80085384(u8 *, u8);

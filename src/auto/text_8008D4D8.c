@@ -6207,10 +6207,10 @@ void postBtaDisableEvent(void) {
     }
 }
 
-u8 fn_80079514(void);
+u8 btmIsDeviceUp(void);
 u8 btaDmIsDeviceUp(void) {
 #define GkiSchedLock   fn_8006EAD0
-#define BtmIsDeviceUp  fn_80079514
+#define BtmIsDeviceUp  btmIsDeviceUp
 #define GkiSchedUnlock fn_8006EAD4
     u8 result;
     /* BTA_DmIsDeviceUp: read the BTM device-up state with the scheduler locked. */
@@ -9155,7 +9155,7 @@ void BTM_SendHciReset(void (*p_cb)(void)) {
         (*(void (**)(void *))(btmControlBlock + 0x568))((void *)1);
 }
 
-u8 fn_80079514(void) {
+u8 btmIsDeviceUp(void) {
     /* BTM: return nonzero when the local Bluetooth device is up (BTM state byte at +0x64E == 5). */
     return (u8)((btmControlBlock[0x64E] - 5) == 0);
 }
@@ -10067,7 +10067,7 @@ tBTM_STATUS BTM_SetInquiryScanType(UINT16 scan_type) {
     if (!(btmControlBlock[0x643] & 0x10))
         return BTM_MODE_UNSUPPORTED;
     if (scan_type != *(u16 *)(btmControlBlock + 0x16A4)) {
-        if ((u8)fn_80079514() != 0) {
+        if ((u8)btmIsDeviceUp() != 0) {
             p_cmd_buf = GKI_getpoolbuf(2);
             if (p_cmd_buf != 0) {
                 fn_80085DC4(p_cmd_buf, (u8)scan_type);
@@ -10094,7 +10094,7 @@ tBTM_STATUS BTM_SetPageScanType(UINT16 scanType) {
     if (scanType != 0 && scanType != 1) return BTM_ILLEGAL_VALUE;
     if (!(btmControlBlock[0x643] & 0x20)) return BTM_MODE_UNSUPPORTED;
     if (scanType != *(u16 *)(btmControlBlock + 0x16A6)) {
-        if ((u8)fn_80079514() != 0) {
+        if ((u8)btmIsDeviceUp() != 0) {
             p_buf = GKI_getpoolbuf(2);
             if (p_buf != 0) {
                 fn_80085E24(p_buf, (u8)scanType);
@@ -10114,13 +10114,13 @@ result:
 }
 
 extern void fn_80085DF4(void *, UINT8);
-extern u8 fn_80079514(void);
+extern u8 btmIsDeviceUp(void);
 tBTM_STATUS BTM_SetInquiryMode(UINT8 mode) {
     /* Set HCI inquiry mode (standard/extended) if supported and controller is ready. */
     void *cmdBuf;
     if (mode != 0 && mode != 1) return BTM_ILLEGAL_VALUE;
     if (!(btmControlBlock[0x643] & 0x40)) return BTM_MODE_UNSUPPORTED;
-    if (!fn_80079514()) return BTM_WRONG_MODE;
+    if (!btmIsDeviceUp()) return BTM_WRONG_MODE;
     cmdBuf = GKI_getpoolbuf(2);
     if (cmdBuf == 0) goto fail;
     fn_80085DF4(cmdBuf, mode);
@@ -10216,7 +10216,7 @@ tBTM_STATUS BTM_CancelInquiry(void) {
        state (or complete pending cancel via HCI), bump the cancel count, and free
        any queued inquiry result buffer. */
     if (btmCb[0x27C0] >= 3) fn_8007093C(0xD0002, lbl_803163D0);
-    if (fn_80079514() == 0) return 6;
+    if (btmIsDeviceUp() == 0) return 6;
     if (btmCb[0x1848] != 0 && !(btmCb[0x1848] & 4)) {
         btmCb[0x1848] = 0;
         btmCb[0x1847] = 0;
@@ -10249,7 +10249,7 @@ tBTM_STATUS BTM_StartInquiry(tBTM_INQ_PARMS *params, tBTM_INQ_RESULTS_CB *result
         ((void (*)(u32, void *, u8, u8, u8, u8))fn_8007099C)(0xD0002, lbl_803163EC, p[0], p[1], p[2], p[3]);
     if (state[0x1848] != 0 || state[0x1844] != 0) return 2;
     if (p[0] != 0 && p[0] != 1) return 5;
-    if (fn_80079514() == 0) return 6;
+    if (btmIsDeviceUp() == 0) return 6;
     *(Bytes10 *)&state[0x1834] = *(Bytes10 *)p;
     state[0x1847]=3;
     *(void **)(state+0x16B0)=complete_cb;
@@ -10834,7 +10834,7 @@ tBTM_STATUS btm_initiate_rem_name(BD_ADDR remote_bda, tBTM_INQ_INFO *p_cur, UINT
     u8 status = 1;
 
     /* Start a remote-name request if idle, or attach to an in-progress inquiry request for the same device. */
-    if (!fn_80079514()) return 6;
+    if (!btmIsDeviceUp()) return 6;
     active = base[0x16AE];
     if (active & origin) goto return2;
     if (origin == 1) {
@@ -14665,7 +14665,7 @@ extern "C" void btu_hcif_process_event(BT_HDR *p_msg) {
         break;
     case 0x10:
         fn_8007093C(0x70000, lbl_80317280);
-        if (fn_80079514())
+        if (btmIsDeviceUp())
             BTM_DeviceReset(0);
         break;
     case 0x12: {
@@ -18574,7 +18574,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
         fn_800709CC(0x80002, trace + 0x130, p_bd_addr[0], p_bd_addr[1], p_bd_addr[2], p_bd_addr[3], p_bd_addr[4], p_bd_addr[5]);
 
     /* Fail if we have not established communications with the controller */
-    if (!fn_80079514()) { /* BTM_IsDeviceUp() */
+    if (!btmIsDeviceUp()) { /* BTM_IsDeviceUp() */
         if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING) /* BTU not ready */
             fn_8007093C(0x80001, trace + 0x168);
         return 0;
