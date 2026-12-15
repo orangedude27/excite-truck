@@ -35,7 +35,7 @@ DECL_SECTION(".sdata") extern int gDefaultTextureSlot;
 DECL_SECTION(".sdata") extern int gActiveTextureSlot;
 void drFreeTexture(void);
 void gxBindTexture(int, int);
-void fn_802DBDE8(int, int);
+void cpulightSetTexture(int, int);
 #pragma small_data off
 #pragma pop
 
@@ -615,16 +615,16 @@ void texSelectSlot(register int slotIndex) {
             gxBindTexture(entry[0x28 / 4], 0);
     }
 }
-/* Bind the texture of slot textureSlot (no texture for -1) to unitIndex via fn_802DBDE8. */
+/* Bind the texture of slot textureSlot (no texture for -1) to unitIndex via cpulightSetTexture. */
 /* Bind the texture held in slot textureSlot to GPU texture unit unitIndex; a slot of -1 binds no texture (handle 0). Each slot record is 0x4C bytes with its GPU handle at +0x28. */ void fn_802CADD0(int textureSlot, int unitIndex) {
     int recordOffset;
     char *slotTable;
     if (textureSlot == -1) {
-        fn_802DBDE8(unitIndex, 0);
+        cpulightSetTexture(unitIndex, 0);
     } else {
         recordOffset = textureSlot * 0x4C;
         slotTable = (char *)gTextureSlotTable;
-        fn_802DBDE8(unitIndex, *(int *)(slotTable + recordOffset + 0x28));
+        cpulightSetTexture(unitIndex, *(int *)(slotTable + recordOffset + 0x28));
     }
 }
 

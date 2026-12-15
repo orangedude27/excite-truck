@@ -227,7 +227,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
 
 // Re-applies this module's GX pipeline for one of its three draw modes, and only
 // when the mode's textures changed: the flag is raised by the texture setters
-// (cpulightResetGxCache / fn_802DBDE8) and cleared here, and each draw entry point calls
+// (cpulightResetGxCache / cpulightSetTexture) and cleared here, and each draw entry point calls
 // this for its mode right before sending its display list. It sets the alpha
 // compare from the texture entry, loads the mode's textures with their TEV order
 // (returning how many TEV stages that needs), picks the TEV stages and the
@@ -425,7 +425,7 @@ void CpuLight_InvalidatePositionArray(void) {
     gCpuLightCachedVertexCount = 0;
 }
 
-void fn_802DBDE8(int arg0, void *arg1) {
+void cpulightSetTexture(int arg0, void *arg1) {
     if (arg1 != 0) {
         *(int *)((char *)arg1 + 0xEC) = gGxDrawSyncCount;
         (*(int *)((char *)arg1 + 0xF0))++;
