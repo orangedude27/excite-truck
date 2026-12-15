@@ -23,7 +23,7 @@ extern "C" f32 GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801058DC(s32);
 extern "C" void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32, f32);
 extern "C" void SetCursorX__Q36nw4hbm2ut10CharWriterFf_801062CC(s32, f32);
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
-extern "C" void fn_801033F0(void*, unsigned int);
+extern "C" void freeRing3CppObjectIfDeleting(void*, unsigned int);
 extern "C" u8 fn_8010A33C(void);
 extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
@@ -1955,7 +1955,7 @@ extern "C" f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(void *);
 extern "C" f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(void *);
 extern "C" f32 CharWriter_Printf(void *writer, const char *fmt, ...) {
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(void *, f32, f32);
-    extern void fn_801033F0(void *, unsigned int);
+    extern void freeRing3CppObjectIfDeleting(void *, unsigned int);
     /* The writer as the stack copy needs it (same shape as charWriterWriteString). */
     struct WriterCopy {
         u8 prefix[0x20];
@@ -2194,7 +2194,7 @@ extern "C" f32 CharWriter_Printf(void *writer, const char *fmt, ...) {
     endCursorY = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(&copy);
     SetCursor__Q36nw4hbm2ut10CharWriterFff(writer,
         GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(&copy), endCursorY);
-    fn_801033F0(&copy, 0);
+    freeRing3CppObjectIfDeleting(&copy, 0);
     return measuredWidth;
 }
 
@@ -4869,7 +4869,7 @@ extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(s32),GetScaleH__Q36nw
 extern void MoveCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32),MoveCursorX__Q36nw4hbm2ut10CharWriterFf_80106524(s32,f32),Print__Q36nw4hbm2ut10CharWriterFUs(s32,u16),SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32),SetCursorX__Q36nw4hbm2ut10CharWriterFf_801062CC(s32,f32),SetCursor__Q36nw4hbm2ut10CharWriterFff(s32,f32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
-extern void fn_801033F0(void*,unsigned int);
+extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
 extern void fn_8010E3BC(void*,f32*,s32,s32);
 extern f32 fn_80110D68(s32,f32*,f32*,s32,s32);
 extern f32 lbl_80561178,lbl_80561188;
@@ -5281,7 +5281,7 @@ loop_286:
                     *(void ***)((u8*)&copyRight+92) = *(void ***)(arg0 + 0x5C);
                     SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyRight, temp_f31, temp_f31);
                     fn_8010E3BC((u8*)&copyRight, &rectRight[0], context.str, temp_r19);
-                    fn_801033F0((u8*)&copyRight, 0);
+                    freeRing3CppObjectIfDeleting((u8*)&copyRight, 0);
                     SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, context.x + ((var_f29 - (rectRight[2] - rectRight[0])) * temp_f25));
                 } else if (temp_r0 == 2) {
                     var_r3_6 = 0;
@@ -5381,7 +5381,7 @@ loop_286:
                     *(void ***)((u8*)&copyCenter+92) = *(void ***)(arg0 + 0x5C);
                     SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyCenter, temp_f31, temp_f31);
                     fn_8010E3BC((u8*)&copyCenter, &rectCenter[0], context.str, temp_r19_2);
-                    fn_801033F0((u8*)&copyCenter, 0);
+                    freeRing3CppObjectIfDeleting((u8*)&copyCenter, 0);
                     SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, context.x + (var_f29 - (rectCenter[2] - rectCenter[0])));
                 } else {
                     var_f0 = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(arg0) - context.x;
@@ -5728,7 +5728,7 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         (*(s32*)(copyA+0x58)) = (*(s32 *)((u8*)(arg0) + (0x58)));
         (*(s32*)(copyA+0x5C)) = (*(s32 *)((u8*)(arg0) + (0x5C)));
         fn_8010F430((s32)&copyA[0x0], (s32)&rectA[0], arg3, arg4);
-        fn_801033F0(&copyA[0x0], 0);
+        freeRing3CppObjectIfDeleting(&copyA[0x0], 0);
         var_f31 = rectA[0] + rectA[2];
         var_f2 = rectA[1] + rectA[3];
     }
@@ -5869,7 +5869,7 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyB[0x0], lbl_80561178, lbl_80561178);
         fn_8010E3BC((s32)&copyB[0x0], (s32)&rectB[0], arg3, arg4);
         temp_f2 = rectB[2] - rectB[0];
-        fn_801033F0(&copyB[0x0], 0);
+        freeRing3CppObjectIfDeleting(&copyB[0x0], 0);
         temp_f2 = var_f31 - temp_f2;
         SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, *arg1 + (temp_f2 * lbl_80561188));
     } else if (temp_r0_4 == 2) {
@@ -5996,7 +5996,7 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyC[0x0], lbl_80561178, lbl_80561178);
         fn_8010E3BC((s32)&copyC[0x0], (s32)&rectC[0], arg3, arg4);
         temp_f2 = rectC[2] - rectC[0];
-        fn_801033F0(&copyC[0x0], 0);
+        freeRing3CppObjectIfDeleting(&copyC[0x0], 0);
         temp_f2 = var_f31 - temp_f2;
         SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, *arg1 + temp_f2);
     } else {
@@ -6048,13 +6048,13 @@ extern "C" void* fn_80111B64(void* writer) {
     return writer;
 }
 extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void* this_, int flag) {
-    extern void fn_801033F0(void*, unsigned int);
+    extern void freeRing3CppObjectIfDeleting(void*, unsigned int);
     extern void fn_80128668(void*);
     /* nw4hbm::snd::MemorySoundArchive scalar-deleting destructor: if non-null,
-       run the base destructor (fn_801033F0, a=0), then free storage with the
+       run the base destructor (freeRing3CppObjectIfDeleting, a=0), then free storage with the
        deleting operator (fn_80128668) when flag > 0. Returns this_. */
     if (this_ != 0) {
-        fn_801033F0(this_, 0);
+        freeRing3CppObjectIfDeleting(this_, 0);
         if (flag > 0) fn_80128668(this_);
     }
     return this_;
@@ -6218,13 +6218,13 @@ extern "C" const char lbl_80329530[];
  * Only the cursor the copy ends up with is committed back to the writer
  * (SetCursor), so the call leaves the writer's own font, spacing and tab state
  * as they were; the copy is then destroyed without freeing it (the deleting
- * flag fn_801033F0 is given is 0). */
+ * flag freeRing3CppObjectIfDeleting is given is 0). */
 /* nw4hbm TextWriterBase::Print: print length characters of str through a stack copy of the writer, commit only the resulting cursor back to the original, and return the measured text width. */ extern "C" f32 textWriterPrint(void *writer, const char *str, s32 length) {
     extern f32 fn_801142F8(void *, s32, s32);
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32); /* the writer's cursor Y */
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32); /* the writer's cursor X */
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
-    extern void fn_801033F0(void *, unsigned int);
+    extern void freeRing3CppObjectIfDeleting(void *, unsigned int);
     /* The writer as the stack copy needs it: all 0x60 bytes of it. */
     struct WriterCopy {
         u8 prefix[0x20];
@@ -6387,7 +6387,7 @@ extern "C" const char lbl_80329530[];
     endY = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770((s32)&copy);
     SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)writer,
         GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658((s32)&copy), endY);
-    fn_801033F0(&copy, 0);
+    freeRing3CppObjectIfDeleting(&copy, 0);
     return width;
 }
 /* nw4hbm::ut::CharWriter::Write(const char16 *) of the ut_TextWriterBase.cpp copy of
@@ -6409,7 +6409,7 @@ extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
 #define getCursorY GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770
 #define getCursorX GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658
 #define setCursor SetCursor__Q36nw4hbm2ut10CharWriterFff
-#define destroyWriterCopy fn_801033F0
+#define destroyWriterCopy freeRing3CppObjectIfDeleting
 #define nw4hbmPanic Panic__Q26nw4hbm2dbFPCciPCce
 #define assertSourceFile lbl_80329530
     extern s32 fn_8002AEE8(s32);                                    /* the UTF-16 strlen */
@@ -6417,7 +6417,7 @@ extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32); /* the writer's cursor Y */
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32); /* the writer's cursor X */
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
-    extern void fn_801033F0(void *, unsigned int);                   /* deleting destructor */
+    extern void freeRing3CppObjectIfDeleting(void *, unsigned int);                   /* deleting destructor */
     /* The writer as the stack copy needs it: all 0x60 bytes of it. */
     struct WriterCopy {
         u8 prefix[0x20];
@@ -6605,7 +6605,7 @@ extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
     endCursorY = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770((s32)&copy);
     SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)writer,
         GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658((s32)&copy), endCursorY);
-    fn_801033F0(&copy, 0);
+    freeRing3CppObjectIfDeleting(&copy, 0);
 #undef utf16Strlen
 #undef printAndMeasure
 #undef getCursorY
@@ -7150,7 +7150,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                     extern void MoveCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32),MoveCursorX__Q36nw4hbm2ut10CharWriterFf_80106524(s32,f32),Print__Q36nw4hbm2ut10CharWriterFUs(s32,u16),SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32),SetCursorX__Q36nw4hbm2ut10CharWriterFf_801062CC(s32,f32),SetCursor__Q36nw4hbm2ut10CharWriterFff(s32,f32,f32);
                     extern s32 fn_8002F72C(void*,const void*);
                     extern u16 arrayVirtualDispatchThunk(s32*);
-                    extern void fn_801033F0(void*,unsigned int);
+                    extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
                     extern void fn_80112EA0(void*,f32*,s32,s32);
                     extern f32 fn_80115848(s32,f32*,f32*,s32,s32);
                     extern f32 lbl_80561178,lbl_80561188;
@@ -7561,7 +7561,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                                        *(void ***)((u8*)&copyRight+92) = *(void ***)(((u8 *)arg0) + 0x5C);
                                        SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyRight, temp_f31, temp_f31);
                                        fn_80112EA0((u8*)&copyRight, &rectRight[0], context.str, temp_r19);
-                                       fn_801033F0((u8*)&copyRight, 0);
+                                       freeRing3CppObjectIfDeleting((u8*)&copyRight, 0);
                                        SetCursorX__Q36nw4hbm2ut10CharWriterFf((s32)arg0, context.x + ((var_f29 - (rectRight[2] - rectRight[0])) * temp_f25));
                                    } else if (temp_r0 == 2) {
                                        var_r3_6 = 0;
@@ -7661,7 +7661,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                                        *(void ***)((u8*)&copyCenter+92) = *(void ***)(((u8 *)arg0) + 0x5C);
                                        SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyCenter, temp_f31, temp_f31);
                                        fn_80112EA0((u8*)&copyCenter, &rectCenter[0], context.str, temp_r19_2);
-                                       fn_801033F0((u8*)&copyCenter, 0);
+                                       freeRing3CppObjectIfDeleting((u8*)&copyCenter, 0);
                                        SetCursorX__Q36nw4hbm2ut10CharWriterFf((s32)arg0, context.x + (var_f29 - (rectCenter[2] - rectCenter[0])));
                                    } else {
                                        var_f0 = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658((s32)arg0) - context.x;
@@ -8039,7 +8039,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     *((s32 *) (copyA + 0x58)) = *((s32 *) (((u8 *) arg0) + 0x58));
     *((s32 *) (copyA + 0x5C)) = *((s32 *) (((u8 *) arg0) + 0x5C));
     fn_80113F08((s32) (&copyA[0x0]), (s32) (&rectA[0]), arg3, arg4);
-    fn_801033F0(&copyA[0x0], 0);
+    freeRing3CppObjectIfDeleting(&copyA[0x0], 0);
     var_f31 = rectA[0] + rectA[2];
     var_f2 = rectA[1] + rectA[3];
   }
@@ -8205,7 +8205,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     SetCursor__Q36nw4hbm2ut10CharWriterFff((s32) (&copyB[0x0]), lbl_80561178, lbl_80561178);
     fn_80112EA0((s32) (&copyB[0x0]), (s32) (&rectB[0]), arg3, arg4);
     temp_f2 = rectB[2] - rectB[0];
-    fn_801033F0(&copyB[0x0], 0);
+    freeRing3CppObjectIfDeleting(&copyB[0x0], 0);
     temp_f2 = var_f31 - temp_f2;
     SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, (*arg1) + (temp_f2 * lbl_80561188));
   }
@@ -8351,7 +8351,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     SetCursor__Q36nw4hbm2ut10CharWriterFff((s32) (&copyC[0x0]), lbl_80561178, lbl_80561178);
     fn_80112EA0((s32) (&copyC[0x0]), (s32) (&rectC[0]), arg3, arg4);
     temp_f2 = rectC[2] - rectC[0];
-    fn_801033F0(&copyC[0x0], 0);
+    freeRing3CppObjectIfDeleting(&copyC[0x0], 0);
     temp_f2 = var_f31 - temp_f2;
     SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, (*arg1) + temp_f2);
   }
