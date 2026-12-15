@@ -592,7 +592,7 @@ void resetDebugActionTimeline(void) {
     resetTypeTableSelection();
 }
 
-extern void fn_801C98F0(void);
+extern void callShutdownDebugMenuTable(void);
 
 #pragma scheduling on
 #define UNK_80437D88_DEFINED
@@ -627,7 +627,7 @@ extern void fn_8020C8F8(void);
 void shutdownDebugTimeline(void) {
     /* Shut down the debug event timeline: release the overlay draw entries,
      * then free the timeline entry table and clear its pointer. */
-    fn_801C98F0();
+    callShutdownDebugMenuTable();
     if (sTimelineEntries != 0) {
         freeNewArrayBlock(sTimelineEntries);
         sTimelineEntries = 0;
@@ -3435,7 +3435,7 @@ extern void fn_801C855C(void);
 }
 #pragma scheduling on
 /* Tail-call wrapper that forwards to shutdownDebugMenuTable. */
-void fn_801C98F0(void) {
+void callShutdownDebugMenuTable(void) {
     shutdownDebugMenuTable();
 }
 
