@@ -18,7 +18,7 @@ extern char lbl_8055B428[8], lbl_8055B430[8], lbl_8055B438[8], lbl_8055B440[8];
 extern char lbl_8055B448[4], lbl_8055B44C[8], lbl_8055B454[4], lbl_8055B458[4];
 extern char lbl_8055B45C[4], lbl_8055B460[4];
 extern float lbl_80563188;
-extern void* lbl_8055ED48;
+extern void* sGuiOpenTimeMs;
 extern int KERNEL_GetTimeMs(void);
 int getGuiElapsedMs(void);
 extern const float lbl_80563168, lbl_8056316C, lbl_80563170, lbl_80563174, kFadeAlphaMax, kFadeAlphaSlope;
@@ -28,7 +28,7 @@ struct Entry80204 { int unk_0x0, unk_0x4, unk_0x8; float unk_0xc, unk_0x10, unk_
 #pragma dont_inline on
 void stampGuiTimestamp(void) {
 #define getCurrentTime KERNEL_GetTimeMs
-#define sGuiTimestamp  lbl_8055ED48
+#define sGuiTimestamp  sGuiOpenTimeMs
     /* Stamp the GUI timestamp with the current time when the screen opens. */
     sGuiTimestamp = (void*)getCurrentTime();
 #undef sGuiTimestamp
@@ -38,7 +38,7 @@ void stampGuiTimestamp(void) {
 
 int getGuiElapsedMs(void) {
 #define getCurrentTime KERNEL_GetTimeMs
-#define sGuiTimestamp  lbl_8055ED48
+#define sGuiTimestamp  sGuiOpenTimeMs
     /* Return the milliseconds elapsed since the GUI timestamp was set;
      * stampGuiTimestamp stamps it with the current time when the screen opens. */
     return getCurrentTime() - (int)sGuiTimestamp;
@@ -103,7 +103,7 @@ int isTuneDashIntroActive(void) {
 void fn_80204460(void) {
 #define sGuiObjectCount sGuiRowCount
 #define sGuiSelectedRow sGuiSelection
-#define sGuiTimestamp lbl_8055ED48
+#define sGuiTimestamp sGuiOpenTimeMs
 #define sGuiObject sGuiLayout
 #define OverlayLayoutCreate createSaveObject
 #define kLayoutName sTuneDashStrings
