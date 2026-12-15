@@ -34,6 +34,15 @@ typedef struct AchThresholdList {
     s32 count;          /* at 0x04 */
 } AchThresholdList;
 
+/* What the callers of computeAchievementValues pass in: the id of a lifetime
+ * counter on the way in, its value for the current profile and its overall
+ * total (profile + live + pending) on the way out. */
+typedef struct AchCounterValues {
+    s32 counter;      /* at 0x00, in: lifetime counter id */
+    s32 profileValue; /* at 0x04, out: value stored in the current profile block */
+    s32 totalValue;   /* at 0x08, out: profile + live + pending value */
+} AchCounterValues;
+
 /* Achievements module (registered as the 'ACHV' archive block).
  * Statistics live in ACH_BLOCK_SIZE-byte blocks: ACH_COUNTER_COUNT lifetime
  * counters at the head, then ACH_ENTRY_COUNT named per-object entries.
