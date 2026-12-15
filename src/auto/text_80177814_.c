@@ -57,6 +57,8 @@ void fn_80177814(int *arg0)
   lbl_8055E464 = (unsigned short) (arg0[1] + 0x2F1CD);
 }
 
+void rebuildActiveObjectList(void);
+
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma scheduling invalid_target
