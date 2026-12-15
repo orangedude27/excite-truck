@@ -1579,7 +1579,7 @@ VITVFormat VIGetTvFormat(void)
  * bit 0 (VI_VISEL_COMPONENT) is set when a component cable is connected.  The
  * register is sampled with interrupts disabled; the low two bits are latched
  * first, then bit 0 is extracted.  Used to pick the YUV output source. */
-u32 getComponentCableStatus(void)
+/* Reads VISEL with interrupts disabled and returns the component-cable-connected bit; used to pick the YUV output source. */ u32 getComponentCableStatus(void)
 {
     BOOL intEnabled;
     u32 viStatus;
