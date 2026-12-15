@@ -136,7 +136,7 @@ extern int selectedObject;
 #pragma scheduling on
 extern char eveRecordTable[];
 extern char myoEveRecordTable[];
-char *getEveRecord(int id) DECOMP_DONT_INLINE {
+/* Look up a record by signed id: nonnegative ids index eveRecordTable, negative ones index myoEveRecordTable with -1-id. */ char *getEveRecord(int id) DECOMP_DONT_INLINE {
     /* Look up a record by signed id: nonnegative ids index the first table,
        negative ids index the second using -1-id. */
     if (id >= 0) {
