@@ -360,7 +360,7 @@ extern "C" f32 __fabsf(f32);
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* 28-byte zone/item-group state block: seven raw words copied by value
- * between a saved slot and the live state (fn_80142118, e.g. +0x48 -> +0x64). */
+ * between a saved slot and the live state (getZoneState28Copy, e.g. +0x48 -> +0x64). */
 struct ZoneState28 { s32 word[7]; };
 typedef struct ZoneState28 S28_80142118;
 
@@ -2958,7 +2958,7 @@ extern "C" u8 fn_80141FA0(void *);
 extern "C" s32 suddenDeathAdjustLevel(void *, f32);
 extern "C" s32 fn_801420D4(void *);
 extern "C" void fn_80142104(void *);
-extern "C" ZoneState28 fn_80142118(ZoneState28);
+extern "C" ZoneState28 getZoneState28Copy(ZoneState28);
 extern "C" s32 advanceToNextZone(void *);
 extern "C" void fn_80142650(void *);
 extern "C" s32 fn_801427DC(void *, s32);
@@ -3069,7 +3069,7 @@ extern "C" void fn_80141574(char *arg0) {
                                         *(s32 *)(e + 0xFC) = fc + 1;
                                         fn_80142948(self + 0x74);
                                     }
-                                    ((void (*)(void *, void *))fn_80142118)(e + 0x64, e + 0x48);
+                                    ((void (*)(void *, void *))getZoneState28Copy)(e + 0x64, e + 0x48);
                                     fn_80142B60((void *)*(s32 *)(self + 0x278));
                                     fn_80142104(e);
                                     void *np = (void *)((u8 *)base + n * 0x24);
@@ -3434,7 +3434,7 @@ extern "C" void fn_80142104(void *zone) {
 
 /* Return a by-value copy of the 28-byte zone-state block (save/restore helper).
  * Readable name: copyZoneState28. */
-extern "C" ZoneState28 fn_80142118(ZoneState28 state) {
+extern "C" ZoneState28 getZoneState28Copy(ZoneState28 state) {
     return state;
 }
 
