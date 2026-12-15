@@ -6418,8 +6418,8 @@ extern "C" s32 fn_801A4F40(s32 object, s32 shouldDestroy) {
 }
 
 extern "C" s32 freeCppObjectIfShouldDestroy(s32 object, s32 shouldDestroy) {
-    /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
+    /* fn_80128668 is the project-wide C++ deallocator (operator delete: frees a "new"
+       object via MemFreeRing, allocation source id 3); project name freeCppObject. */
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
