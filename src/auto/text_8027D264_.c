@@ -328,7 +328,7 @@ extern "C" void fn_8027D7E4(const void *arg0) {
     #undef GetStateEntry
 }
 #pragma pop
-extern "C" void setContestFriendlyName(void *__restrict arg0) {
+extern "C" void setContestFriendlyName(void *__restrict selection) {
     struct InArgs { unsigned char pad[0xC]; int id; };
     class Obj {
     public:
@@ -337,10 +337,10 @@ extern "C" void setContestFriendlyName(void *__restrict arg0) {
         virtual void v2();
         virtual void v3(int);
     };
-    /* Look up the 0x28-byte state-table entry for the id carried in arg0, then
-     * call the virtual handler stored at entry+0x20 with the "friendly_name"
-     * string key (contestFriendlyNameKey). */
-    int id = ((struct InArgs *)arg0)->id;
+    /* UI callback: read the contest id from selection+0xC, look up its 0x28-byte
+     * state-table entry, and call the property handler stored at entry+0x20 with
+     * the "friendly_name" key. */
+    int id = ((struct InArgs *)selection)->id;
     void *entry = getContestSlotEntry(id);
     void *handler = *(void **)((char *)entry + 0x20);
     ((Obj *)handler)->v3((int)contestFriendlyNameKey);
