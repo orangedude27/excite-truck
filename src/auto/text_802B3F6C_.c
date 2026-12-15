@@ -174,13 +174,13 @@ done:
 #pragma cplusplus reset
 #pragma pop
 /* Returns the cached skag table entry for index arg0 when allowed by the current selection filter. */
-int getSkagbagTable(int index, int selector) {
-    int entry;
+/* Returns the skagbag table at index when the table exists and matches the current selection filter (-1 = any); otherwise 0. */ int getSkagbagTable(int index, int selector) {
+    int table;
     if (index >= 0 && (unsigned int)index < 0x80) {
-        entry = gSkagbagTables[index];
-        if (entry != 0) {
+        table = gSkagbagTables[index];
+        if (table != 0) {
             if ((int)skagTableSelectionFilter == -1 || selector == (int)skagTableSelectionFilter) {
-                return entry;
+                return table;
             }
         }
     }
