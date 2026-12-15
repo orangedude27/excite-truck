@@ -6084,32 +6084,35 @@ extern void VFipf_memcpy(void *dstArg, const void *srcArg, u32 size);
 
 #pragma optimize_for_size reset
 
-extern "C" int vfMemset(const char *dstArg, int fill, int count) {
-    s8 *d;
-    u32 *ld;
-    u32 val;
-    u32 length = (u32)count;
+extern "C" int vfMemset(const char *dst, int value, int size) {
+    s8 *p;
+    u32 *wordPtr;
+    u32 word;
+    u32 remaining = (u32)size;
 
-    d = (s8 *)dstArg;
-    while (((u32)d & 3) != 0) {
-        *d++ = (s8)fill;
-        length--;
+    /* Fill the leading bytes one at a time until dst is word aligned. */
+    p = (s8 *)dst;
+    while (((u32)p & 3) != 0) {
+        *p++ = (s8)value;
+        remaining--;
     }
 
-    val = ((u32)fill | ((u32)fill << 8)) | (((u32)fill << 24) | ((u32)fill << 16));
-    ld = (u32 *)d;
-    while (length > 3) {
-        *ld++ = val;
-        length -= 4;
+    /* Replicate the fill byte across a word, then store whole words. */
+    word = ((u32)value | ((u32)value << 8)) | (((u32)value << 24) | ((u32)value << 16));
+    wordPtr = (u32 *)p;
+    while (remaining > 3) {
+        *wordPtr++ = word;
+        remaining -= 4;
     }
 
-    d = (s8 *)ld;
-    while (length != 0) {
-        *d++ = (s8)fill;
-        length--;
+    /* Fill the trailing bytes one at a time; returns dst. */
+    p = (s8 *)wordPtr;
+    while (remaining != 0) {
+        *p++ = (s8)value;
+        remaining--;
     }
 
-    return (int)dstArg;
+    return (int)dst;
 }
 extern "C" s32 strLenBytes(s32 str) {
     /* strlen: return the number of bytes before the NUL terminator of str. */
