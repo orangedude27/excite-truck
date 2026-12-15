@@ -13878,7 +13878,7 @@ void btm_sec_encrypt_change(UINT16 handle, UINT8 status, UINT8 encr_enable) {
 }
 
 /* Return whether the device's security flags mark a role switch as in progress. */
-s32 fn_8007FEFC(u16 handle) {
+s32 btm_sec_role_switch_in_progress(u16 handle) {
     tBTM_SEC_DEV_REC *dev = btm_find_dev_by_handle(handle);
     if (dev != NULL && ((((u8 *)dev)[0x81] & BTM_SEC_ROLE_SWITCHED) != 0)) {
         return 1;
@@ -19714,8 +19714,8 @@ BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda) {
     /* See if we have a link control block for the remote device. */
     p_lcb = l2cu_find_lcb_by_bd_addr(ci);
     if (p_lcb == 0) {
-        /* fn_8007FEFC() looks the handle up; warn only when it is unknown. */
-        if (!(u8)fn_8007FEFC(handle) && lbl_803C4040[0] >= 2) {
+        /* btm_sec_role_switch_in_progress() looks the handle up; warn only when it is unknown. */
+        if (!(u8)btm_sec_role_switch_in_progress(handle) && lbl_803C4040[0] >= 2) {
             fn_8007093C(0x80001, lbl_80318C30);   /* L2CAP_TRACE_WARNING0 */
         }
         return FALSE;
@@ -20317,7 +20317,7 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
         STREAM_TO_UINT16(rcv_cid, p);
         STREAM_TO_UINT8(cmd_code, p);
         if (p_msg->layer_specific == 0 && rcv_cid == 1 &&
-            (cmd_code == 10 || cmd_code == 2) && !(UINT8)fn_8007FEFC(handle)) {
+            (cmd_code == 10 || cmd_code == 2) && !(UINT8)btm_sec_role_switch_in_progress(handle)) {
             if (lbl_803C4040[0] >= 2)
                 ((void (*)(u32, void *, u16, u16, u16, u8, u16))fn_800709B4)(
                     0x80001, trace + 0x24, handle, p_msg->layer_specific,

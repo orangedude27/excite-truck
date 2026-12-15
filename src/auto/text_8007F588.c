@@ -3130,7 +3130,7 @@ void btm_sec_encrypt_change(UINT16 handle, UINT8 status, UINT8 encr_enable) {
 }
 
 /* Return whether the device's security flags mark a role switch as in progress. */
-s32 fn_8007FEFC(u16 handle) {
+s32 btm_sec_role_switch_in_progress(u16 handle) {
     tBTM_SEC_DEV_REC *dev = btm_find_dev_by_handle(handle);
     if (dev != NULL && ((((u8 *)dev)[0x81] & BTM_SEC_ROLE_SWITCHED) != 0)) {
         return 1;
