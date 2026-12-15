@@ -7,7 +7,7 @@ extern void fn_80253254(void);
 extern int lbl_8055F2F0;
 extern char gUiCameraTable[];
 #pragma scheduling invalid_target
-void fn_80253210(void) {
+void initUiCameraTable(void) {
     /* Initialize the subsystem state and construct its fixed-size object array. */
     #define InitSubsystemState fn_8000D838
     #define ConstructArray     fn_8002F53C
@@ -27,5 +27,5 @@ void fn_80253210(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80253210_0)(void) = fn_80253210;
+__declspec(section ".ctors") void (* const _ctor_fn_80253210_0)(void) = initUiCameraTable;
 #pragma force_active reset

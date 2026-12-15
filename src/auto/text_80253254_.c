@@ -75,7 +75,7 @@ static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
 }
 
 #define AO(T, o) (*(T *)((char *)arg0 + (o)))
-/* No-op element-constructor callback for fn_8002F53C: fn_80253210 passes it
+/* No-op element-constructor callback for fn_8002F53C: initUiCameraTable passes it
  * when constructing the two 0x78-byte objects of the array at gUiCameraTable,
  * which need no per-element initialization. */
 void fn_80253254(void) {}
