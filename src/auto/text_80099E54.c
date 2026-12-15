@@ -722,7 +722,7 @@ extern char lbl_80317838[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 lbl_803C0B98[];
 extern char lbl_80316E08[];
-extern u32 lbl_8055DCA4;
+extern u32 euartEnabled;
 extern void fn_80070F90(void *ptr);
 extern u8 lbl_803C4C40[];
 extern char lbl_8031A50C[];
@@ -29178,10 +29178,10 @@ s32 EUARTInit(void) {
 /* Initializes EUART enable sentinel from console type (devkits only). */
 s32 initEuartConsole(void) {
     if (!(OSGetConsoleType() & 0x10000000)) {
-        lbl_8055DCA4 = 0;
+        euartEnabled = 0;
         return 2;
     }
-    lbl_8055DCA4 = 0xA5FF005A;
+    euartEnabled = 0xA5FF005A;
     return 0;
 }
 
@@ -29214,7 +29214,7 @@ enum {
 // gone out.  Returns an EUARTError - and reports EUART_ERROR_OK, having written
 // nothing, when another user is holding the EXI lock.
 s32 WriteUARTN(char *msg, u32 n) {
-    extern u32 lbl_8055DCA4; // euart.c's Enabled: InitializeUART() sets 0xA5FF005A
+    extern u32 euartEnabled; // euart.c's Enabled: InitializeUART() sets 0xA5FF005A
     extern u32 lbl_8055DC98; // euart.c's __EUARTInitialized
     extern u32 lbl_8055DC9C; // euart.c's __EUARTLastErrorCode
     extern const u32 __EXIFreq; // EXICommon.c: EXI_FREQ_16MHZ
@@ -29236,7 +29236,7 @@ s32 WriteUARTN(char *msg, u32 n) {
     u32 queueCmd;
 
     p = msg;
-    if (lbl_8055DCA4 != 0xA5FF005A) {
+    if (euartEnabled != 0xA5FF005A) {
         return EUART_ERROR_INVALID; // InitializeUART() was never run
     }
     if (!lbl_8055DC98 && !EUARTInit()) {
@@ -29959,7 +29959,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     }
 }
 #pragma pop
-extern u32 lbl_8055DCA4;
+extern u32 euartEnabled;
 extern char lbl_80315700[];
 extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];

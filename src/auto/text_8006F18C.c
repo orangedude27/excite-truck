@@ -721,7 +721,7 @@ extern char lbl_80317838[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 lbl_803C0B98[];
 extern char lbl_80316E08[];
-extern u32 lbl_8055DCA4;
+extern u32 euartEnabled;
 extern void fn_80070F90(void *ptr);
 extern u8 lbl_803C4C40[];
 extern char lbl_8031A50C[];
@@ -4473,7 +4473,7 @@ extern s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);
 #pragma scheduling on
 
 #pragma pop
-extern u32 lbl_8055DCA4;
+extern u32 euartEnabled;
 extern char lbl_80315700[];
 extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
