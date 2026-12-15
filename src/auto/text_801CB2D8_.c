@@ -531,17 +531,17 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
 
 void *__dt__Q34nw4r2ef6EffectFv_801CBCA4(void *arg0, int arg1) {
     /* Destructor for nw4r2ef::Effect variant: restore vtable at +4, run cleanup, and optionally free. */
-    extern void fn_801CBD04(void *);
+    extern void releaseEffectOwnedBuffer(void *);
     if (arg0) {
         *(void **)((char *)arg0 + 4) = lbl_80338038;
-        fn_801CBD04(arg0);
+        releaseEffectOwnedBuffer(arg0);
         if (arg1 > 0)
             fn_80128668(arg0);
     }
     return arg0;
 }
 
-void fn_801CBD04(void *arg0) {
+void releaseEffectOwnedBuffer(void *arg0) {
     /* If the object owns a buffer at offset 0, free it and clear the pointer. */
     void *ownedBuffer = *(void **)arg0;
     if (ownedBuffer != NULL) {
@@ -2176,7 +2176,7 @@ int canAccessStats(void) {
         fn_801CEA28((char *)self + 0xC);
         if (self != 0) {
             void (*cleanup)(void *);
-            cleanup = fn_801CBD04;
+            cleanup = releaseEffectOwnedBuffer;
             *(void **)((char *)self + 4) = &lbl_80338038[0];
             cleanup(self);
         }
@@ -2195,7 +2195,7 @@ void fn_801CEA28(void *slot) {
 }
 
 extern int fn_80128668(void *);
-extern void fn_801CBD04(void *);
+extern void releaseEffectOwnedBuffer(void *);
 extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
 #pragma scheduling on
@@ -2231,7 +2231,7 @@ fail:
         fn_801CEB94((char *)record + 0xC);
         if (record != 0) {
             void (*cleanup)(void *);
-            cleanup = fn_801CBD04;
+            cleanup = releaseEffectOwnedBuffer;
             *(void **)((char *)record + 4) = &lbl_80338038[0];
             cleanup(record);
         }
