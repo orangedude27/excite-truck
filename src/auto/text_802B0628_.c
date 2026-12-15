@@ -160,7 +160,7 @@ void initBlockPoolManager(void)
             ((int *)object)[1] = 0;
             ((int *)object)[2] = 0;
         }
-        if (shouldDelete > 0) fn_80128668(object);
+        if (shouldDelete > 0) freeCppObject(object);
     }
     return object;
 }
