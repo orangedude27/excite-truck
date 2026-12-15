@@ -1385,7 +1385,7 @@ extern float fn_8025B0C4(float);
 extern void fn_80144D80(void *, float, float, float);
 extern void MRModel_GetBoundingBoxArray(int, void *);
 extern void Abend_Log(const char *, ...);
-extern void fn_801C2B9C(void *, void *, void *);
+extern void scaleAddVec3(void *, void *, void *);
 extern void fn_8001BA68(void *);
 extern void Mtx33MultVec(void *, void *, void *);
 extern void fn_801C0E60(void *, void *, void *);
@@ -1434,7 +1434,7 @@ void fn_8025AE18(void *arg0) {
         size = temp;
         camera = (char *)DrawList_getCurrentMatrix();
         fn_801429D0(ratio, size);
-        fn_801C2B9C(obj + 0x78, camera + 0x24, camera + 0x18);
+        scaleAddVec3(obj + 0x78, camera + 0x24, camera + 0x18);
         fn_8001BA68(vec);
         z = fn_8025B0A8(&ranges[4]);
         y = fn_8025B0A8(&ranges[2]);

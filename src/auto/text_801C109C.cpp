@@ -18,7 +18,7 @@ void transformPoint(int *, float *, int);
 void fn_801C0124(int, float *, float);
 float fn_801C0E44(float *);
 void fn_801C0E60(float *, float *, int *);
-void fn_801C2B9C(float *, float *, float *, float);
+void scaleAddVec3(float *, float *, float *, float);
 extern float lbl_80562900, lbl_80562904, lbl_8056290C;
 extern float lbl_80562934, lbl_80562938, lbl_8056293C, lbl_80562940, lbl_80562944;
 }
@@ -840,12 +840,11 @@ extern "C" unsigned int fn_801C2694(const void *arg0, float *arg1, int *arg2, co
   float scaled[3];
   int i = 0;
   float *p;
+  int *temp;
   int off = 0;
   int i2;
   int off2;
-  float temp;
-  temp = arg5[0] * lbl_80562930;
-  scaled[0] = temp;
+  scaled[0] = arg5[0] * lbl_80562930;
   scaled[1] = arg5[1] * lbl_80562930;
   scaled[2] = arg5[2] * lbl_80562930;
   *((float *) (((char *) arg0) + 0x5C)) = arg3[1];
@@ -859,18 +858,19 @@ extern "C" unsigned int fn_801C2694(const void *arg0, float *arg1, int *arg2, co
   p = (float *) ((*((char **) (((char *) arg0) + 0x2C))) + off);
 
   ++i;
+  temp = (int *) (((char *) arg0) + 0x14);
   p[0] += scaled[0];
   off += 0xC;
   p[1] += scaled[1];
   p[2] += scaled[2];
   check1:
-  if (i < (*((int *) (((char *) arg0) + 0x14))))
+  if (i < (*temp))
   {
     goto loop1;
   }
 
   fn_801C1B60(((int) arg0) & 0xFFFFu);
-  int n = (*((int *) (((char *) arg0) + 0x14)));
+  int n = *((int *) (((char *) arg0) + 0x14));
   i2 = 0;
   off2 = 0;
   goto check2;
@@ -974,7 +974,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             fn_8001BA68(worldVec);
             fn_8001BA68(scaledVec);
             fn_80144D64((int *)matVec, (int *)vecA);
-            fn_801C2B9C(scaledVec, (float *)(*(int *)((char *)effect + 0x28) + vecOff), matVec, lbl_80562900);
+            scaleAddVec3(scaledVec, (float *)(*(int *)((char *)effect + 0x28) + vecOff), matVec, lbl_80562900);
             fn_80144CD0(worldVec, scaledVec, mtx);
             if (!(fn_8017F70C(viewPos[0]) < f22))
                 continue;
@@ -1006,8 +1006,8 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             fn_8001BA68(dirVec);
             fn_801C0E60(dirVec, localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
             f24 = fn_801429D0(fn_801C0E44(dirVec), lbl_8056293C);
-            fn_801C2B9C(normalSum, normalSum, dirVec, f29 * *(float *)(*(int *)((char *)effect + 0x34) + vecIdx));
-            fn_801C2B9C(hitSum, hitSum, (float *)(*(int *)((char *)effect + 0x24) + vecOff), f24);
+            scaleAddVec3(normalSum, normalSum, dirVec, f29 * *(float *)(*(int *)((char *)effect + 0x34) + vecIdx));
+            scaleAddVec3(hitSum, hitSum, (float *)(*(int *)((char *)effect + 0x24) + vecOff), f24);
             f30 += f24;
         }
     }
@@ -1018,7 +1018,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
 }
 #pragma pop
 /* Computes out = base + delta * scale component-wise for a 3D vector (Vec3 scale-and-add). */
-void fn_801C2B9C(float * __restrict out, float * __restrict base, float * __restrict delta, float scale) {
+void scaleAddVec3(float * __restrict out, float * __restrict base, float * __restrict delta, float scale) {
     float x = base[0] + delta[0] * scale;
     float y = base[1] + delta[1] * scale;
     float z = base[2] + delta[2] * scale;

@@ -1092,8 +1092,8 @@ loop_119:
                                 temp_r17 = temp_r16 + temp_r3_11;
                                 if ((s32) *(s32 *)((u8 *)(temp_r17) + (0xC)) != 0) {
                                     fn_8001BA68(&spB0);
-                                    fn_801C2B9C(&spB0, &sp120, &spF0 + (*(u16 *)((u8 *)(temp_r3_11) + (0xA)) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (0)));
-                                    fn_801C2B9C(&spB0, &spB0, &spF0 + (((*(u16 *)((u8 *)(temp_r3_11) + (0xA)) + 1) & 3) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (4)));
+                                    scaleAddVec3(&spB0, &sp120, &spF0 + (*(u16 *)((u8 *)(temp_r3_11) + (0xA)) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (0)));
+                                    scaleAddVec3(&spB0, &spB0, &spF0 + (((*(u16 *)((u8 *)(temp_r3_11) + (0xA)) + 1) & 3) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (4)));
                                     if (var_r15_3 < sp10) {
                                         queueParticleRecord(*(s32 *)((u8 *)(temp_r17) + (0xC)), &spB0, *(u16 *)((u8 *)(temp_r3_11) + (8)), lbl_80564B80);
                                     } else {
