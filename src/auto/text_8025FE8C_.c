@@ -1214,10 +1214,10 @@ void fn_80261980(void *item, s32 name, s32 data, s32 a) {
     *(s32 *)((u8 *)item + 0x10) = zero;
 }
 #pragma scheduling on
-extern s32 lbl_802FA6B4[];
+extern s32 sTopBarArtNames[];
 /* Returns the "bar4 top" art filename (index 0=e, 1=s, 2=m) for the index at *arg0. */
 s32 getTopBarArtName(s32 *indexPtr) {
-    s32 *p = lbl_802FA6B4;
+    s32 *p = sTopBarArtNames;
     s32 artNames[3];
     artNames[0] = *p++;
     artNames[1] = *p++;
