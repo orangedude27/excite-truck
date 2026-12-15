@@ -925,7 +925,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern int getLocalizedText(int);
     extern int fn_802808D0(void), goBackToListEntry(void), returnToPageEntry(void), fn_80280F7C(void);
     extern FN81138_RET fn_80281138(void);
-    extern int nextEntryOnPage(void), fn_80280898(void);
+    extern int nextEntryOnPage(void), isUiObjectSelected(void);
     typedef void *(*GetItem)(void *, int);
     typedef int (*GetInt)(void *);
     typedef unsigned char (*GetByte)(void *);
@@ -1233,7 +1233,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[29].id = (int)(0xD);
     stack.menu.entries[30].label = (void *)(&lbl_8055B860);
     stack.menu.entries[30].type = (int)(6);
-    stack.menu.entries[30].value = (void *)(&fn_80280898);
+    stack.menu.entries[30].value = (void *)(&isUiObjectSelected);
     stack.menu.entries[30].flags = (int)(-1);
     stack.menu.entries[30].id = (int)(0x1B);
     stack.menu.entries[31].label = (void *)(&lbl_8055BAB8);
@@ -1417,7 +1417,7 @@ int fn_8027F958(int *selection, void *collection) {
 
 extern int suppressUiKeySound(void);
 /* Menu action: report 1 while a UI object is selected; with no selection, signal back and report 0. */
-int fn_80280898(void) {
+int isUiObjectSelected(void) {
 #define SELECTED_OBJECT lbl_8055F688
 #define SignalBack suppressUiKeySound
     extern unsigned int lbl_8055F688;
