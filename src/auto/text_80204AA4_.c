@@ -22,8 +22,8 @@ extern void Abend_Panic(const char *, ...);
 extern void *getContestSlotEntry(void);
 extern void releaseValueFile(int);
 extern void fn_80128668(void *);
-#pragma dont_inline fn_80204B2C
-int fn_80204B2C(const char *);
+#pragma dont_inline findSceneTypeIndex
+int findSceneTypeIndex(const char *);
 /* Return the contest-name string for the current scene's type, or 0 if unknown. */
 /* Return the contest-name string for the current scene's type ("excite"/"zone"/"fs"), or 0 if unknown. */ int *getSceneContestName(void) {
     int sceneType = *(int *)((char *)getContestSlotEntry() + 8);
@@ -46,7 +46,7 @@ void *getSceneTypeEntry(int typeIndex) {
 #pragma dont_inline on
 /* Look up a type/difficulty name in the 3-entry type table lbl_802F9D68
  * (0xC-byte descriptors); return the matching index, or 0 after reporting. */
-int fn_80204B2C(const char *name) {
+int findSceneTypeIndex(const char *name) {
     typedef struct TypeDesc {
         const char *name;
         const char *displayName;
@@ -70,9 +70,9 @@ int fn_80204B2C(const char *name) {
 #pragma pop
 
 /* Name-to-index lookup thunk: forward a difficulty name (e.g. "easy") to
- * fn_80204B2C, which matches it against the difficulty table. */
+ * findSceneTypeIndex, which matches it against the difficulty table. */
 int fn_80204BB4(const char *name) {
-    return fn_80204B2C(name);
+    return findSceneTypeIndex(name);
 }
 
 #pragma cplusplus on
