@@ -1296,11 +1296,11 @@ void fn_80068F28(s32 result) {
     extern char lbl_80313210[];
     extern u8 wudCB[];
     extern void OSCancelAlarm(OSAlarm *);
-    extern void fn_80073AF8(void);
+    extern void postBtaDisableEvent(void);
     DBPrintf_8006CFA8(lbl_80313210, result, wudCB[0x11]);
     OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
     wudCB[0x11] = 3;
-    fn_80073AF8();
+    postBtaDisableEvent();
 }
 
 void fn_80068F80(void) {
@@ -6199,7 +6199,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
 
 /* Disable the BTA device manager: post a BTA_DM_API_DISABLE_EVT (0x101)
  * message with no payload to the BTA task. */
-void fn_80073AF8(void) {
+void postBtaDisableEvent(void) {
     void *msg = GKI_getbuf(8);
     if (msg != 0) {
         *(u16 *)msg = 0x101;
