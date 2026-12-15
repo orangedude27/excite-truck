@@ -3101,7 +3101,7 @@ cluster_result:
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat16ClusterEntry(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 VFiPFCACHE_ReadPageBytes(void *, void *, u32, u32, s32);
-extern "C" s32 fatSectorToPhysicalAddress(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector) {
+/* Map a file sector to the physical disk sector its FAT chain points at. */ extern "C" s32 fatSectorToPhysicalAddress(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector) {
     /* Map a file sector to the disk sector its FAT chain points at: forward modeFlag
      * as a nonzero lookup mode and a zero byte count to the address resolver, then
      * return its status (0 on success). */
