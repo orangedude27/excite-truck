@@ -1219,7 +1219,7 @@ int soundRunPendingRequest(void) {
     return 0;
 }
 #pragma pop
-int fn_800217AC(void) {
+int isReadyForNextTip(void) {
     int result;
     /* Ready to advance the tips overlay only when no camera zoom is running and
        the overlay is either hidden or paused. */

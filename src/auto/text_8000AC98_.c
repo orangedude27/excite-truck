@@ -406,7 +406,7 @@ extern void updateGameFrame(int, void (*)(void *));
 extern void drawWhiteoutFlash(void);
 extern void DrawList_drawLetterboxBars(int);
 extern int getOverlayFadeValue(void);
-extern int fn_800217AC(void);
+extern int isReadyForNextTip(void);
 extern void drawFullscreenQuad(int);
 extern void DrawList_shutdown(void);
 extern void fn_802D08C4(int);
@@ -419,7 +419,7 @@ extern void endFrameFlush(void);
         : (void (*)(void *))dispatchActiveGameState);
     drawWhiteoutFlash();
     DrawList_drawLetterboxBars(0);
-    if (getOverlayFadeValue() != 0 && fn_800217AC() != 0) {
+    if (getOverlayFadeValue() != 0 && isReadyForNextTip() != 0) {
         drawFullscreenQuad(getOverlayFadeValue() << 24);
     }
     DrawList_shutdown();
