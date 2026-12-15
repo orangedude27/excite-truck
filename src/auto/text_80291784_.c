@@ -99,7 +99,7 @@ extern float lbl_8056449C;
 /* Fetch the four current view parameters into scratch slots (DrawList_getViewParams
  * reports tangent, view X, view Y and depth), then return view Y minus 1.0
  * (sFlareOneFloat). The four incoming float arguments are not used. */
-float getSunFlareViewDepth(float deltaX, float deltaY, float deltaZ, float deltaW) {
+/* Sun-flare depth: read the current view parameters (tangent, view X, view Y, depth) and return view Y minus 1.0; the float arguments are vestigial. */ float getSunFlareViewDepth(float deltaX, float deltaY, float deltaZ, float deltaW) {
     int out0, out1;
     float viewY;
     int out3;
