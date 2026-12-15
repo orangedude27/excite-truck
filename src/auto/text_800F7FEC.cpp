@@ -2144,7 +2144,7 @@ void DetachSound__Q34nw4r3snd11SoundHandleFv(void **handle) {
 #pragma push
 #pragma small_data off
 /* Initializes a SoundHeap: sets its vtable, constructs the embedded frame heap, and initializes the mutex. */
-extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self) {
+/* Constructor of nw4hbm::snd::SoundHeap: sets its vtable, initializes the embedded frame-heap link list, and inits the mutex. */ extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self) {
     *(void **)self = (void *)SoundHeapVTable;
     fn_800EBB88((char *)self + 0x1C);
     OSInitMutex((char *)self + 4);
