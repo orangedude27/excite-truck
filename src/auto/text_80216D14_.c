@@ -1072,13 +1072,13 @@ int findWidgetIndex(void *group, void *widget) {
 }
 
 /* Returns the query result from the pressed widget (0x44C), else the hovered widget (0x448), else 0. */
-int UiMenuGroup_QueryPressedOrHovered(void *menuGroup) {
+/* Query the pressed widget (+0x44C), else the hovered widget (+0x448), else return 0. */ int UiMenuGroup_QueryPressedOrHovered(void *group) {
     /* RealName suggests a UiMenuGroup query of pressed/hovered widget. */
-    struct Fn8021832CObj *widget = *(struct Fn8021832CObj **)((char *)menuGroup + 0x44C);
+    struct Fn8021832CObj *widget = *(struct Fn8021832CObj **)((char *)group + 0x44C);
     if (widget != 0) {
         return widget->Query();
     }
-    widget = *(struct Fn8021832CObj **)((char *)menuGroup + 0x448);
+    widget = *(struct Fn8021832CObj **)((char *)group + 0x448);
     if (widget != 0) {
         return widget->Query();
     }
