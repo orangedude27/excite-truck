@@ -936,7 +936,7 @@ extern int atoi(const char *);
 extern int strlen(const char *);
 extern int strcollThunk(const char *, const char *, int);
 #pragma scheduling on
-void fn_80131368(const char *arg0)
+void setLanguage(const char *arg0)
 {
     int c = *arg0;
     int isNumber = (c < 0 || c >= 0x100) ? 0 :
