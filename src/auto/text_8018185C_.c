@@ -1040,7 +1040,7 @@ extern void releaseCarResource(int);
 #pragma cplusplus off
 #pragma pop
 
-int destroyCarSubObjectOnDelete(int object, int deleteFlag) {
+/* Deleting destructor of a car sub-object that owns no data members: hands the object to the C++ deallocator (fn_80128668, MemFreeRing source 3) when deleteFlag is positive, then returns the object. */ int destroyCarSubObjectOnDelete(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;
