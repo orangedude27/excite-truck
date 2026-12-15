@@ -4773,11 +4773,17 @@ extern "C" void fn_80144408(void) {
 }
 
 extern "C" void fn_80128668(void);
+/* fn_80128668 is the project-wide C++ deallocator: operator delete, freeing the
+ * object through MemFreeRing with allocation source id 3 ("new"). */
+#define freeCppObject fn_80128668
 extern "C" s32 deleteTrivialObjectIfDeleting2(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668();
+    /* CodeWarrior deleting-destructor helper for the class whose destructor is
+     * empty: free the object through the C++ deallocator when deleteFlag is
+     * positive, then return the object pointer. */
+    if (object != 0 && deleteFlag > 0) freeCppObject();
     return object;
 }
+#undef freeCppObject
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 fn_8014444C(void) { return 0; }
