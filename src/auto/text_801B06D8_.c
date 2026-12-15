@@ -2023,13 +2023,12 @@ void* fn_801B2ED4(void) {
     return sDeitySlotCutoff;
 }
 
-s32 initDeitySlotAtIndex(s32 arg0, s32 arg1) {
-    /* Compute the element at sDeitySlotTable + (arg0 << 7), initialize it via initDeitySlot, and return it. */
-    void *var_r31;
-
-    var_r31 = (void *)((u8 *)sDeitySlotTable + (arg0 << 7));
-    initDeitySlot(var_r31, arg0, arg1);
-    return (s32)var_r31;
+/* Compute the 0x80-byte deity slot for `index` in sDeitySlotTable, initialize it with
+ * initDeitySlot, and return the slot pointer. */
+s32 initDeitySlotAtIndex(s32 index, s32 metadata) {
+    void *slot = (void *)((u8 *)sDeitySlotTable + (index << 7));
+    initDeitySlot(slot, index, metadata);
+    return (s32)slot;
 }
 
 void* getDeitySlotCount(void) {
