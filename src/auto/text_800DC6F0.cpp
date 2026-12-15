@@ -57,7 +57,7 @@ extern u32 lbl_8055DDF0;
 #define sTexCoordDtor fn_800D2DD4
 
 extern "C" void MEMFreeToAllocator(void*, void*);
-extern "C" void fn_800D598C(void*);
+extern "C" void freeTexCoordAry(void*);
 struct PicDataVt {
     virtual void vf0(int);
     virtual void vf1();
@@ -132,7 +132,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt7PictureFv(void* this_, s32 deleteFlag) {
             MEMFreeToAllocator((void*)sLayoutAllocator, *(void**)((u8*)this_ + 0x28));
             *(u32*)((u8*)this_ + 0x28) = 0;
         }
-        fn_800D598C((u8*)this_ + 0xE4);
+        freeTexCoordAry((u8*)this_ + 0xE4);
         __array_delete((u8*)this_ + 0xD4, sTexCoordDtor, 4, 4);
         __dt__Q36nw4hbm3lyt4PaneFv(this_, 0);
         if (deleteFlag > 0) fn_80128668(this_);

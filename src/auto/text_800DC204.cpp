@@ -343,7 +343,7 @@ extern "C" void fn_800D5978(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
 }
 
 /* Frees the owned buffer through the global allocator and clears the buffer pointer and status bytes. */
-extern "C" void fn_800D598C(void *self) {
+extern "C" void freeTexCoordAry(void *self) {
     if (*(s32 *)((u8 *)self + 4)) {
         MEMFreeToAllocator(lbl_8055DDF0, *(void **)((u8 *)self + 4));
         *(u32 *)((u8 *)self + 4) = 0;
@@ -4219,12 +4219,12 @@ extern "C" GetVtxPosResult GetVtxPos__Q34nw4r3lyt4PaneCFv(void* self) {
     u8 n = *(u8*)((u8*)self + 0xCC);
     s32 r = n % 3;
     GetVtxPosResult result;
-    result.x = 0.0f;
-    result.y = 0.0f;
+    result.x = lbl_80560EA8;
+    result.y = lbl_80560EA8;
     switch (r) {
     case 0:
     default:
-        result.x = 0.0f;
+        result.x = lbl_80560EA8;
         break;
     case 1:
         result.x = -*(f32*)((u8*)self + 0x4C) * lbl_80560EC0;
@@ -4234,10 +4234,10 @@ extern "C" GetVtxPosResult GetVtxPos__Q34nw4r3lyt4PaneCFv(void* self) {
         break;
     }
     s32 q = n / 3;
-    switch (n / 3) {
+    switch (q) {
     case 0:
     default:
-        result.y = 0.0f;
+        result.y = lbl_80560EA8;
         break;
     case 1:
         result.y = -*(f32*)((u8*)self + 0x50) * lbl_80560EC0;

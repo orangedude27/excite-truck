@@ -83,7 +83,7 @@ extern "C" int fn_800D58F0(const char*, const char*);
 extern "C" int lbl_8055DDF0;
 extern "C" const char lbl_80320CFC[];
 extern "C" void MEMFreeToAllocator(int, void*);
-extern "C" void fn_800D598C(void*);
+extern "C" void freeTexCoordAry(void*);
 extern "C" void __array_delete(void*, void*, int, int);
 extern "C" void fn_800D2DD4(void);
 extern "C" void __dt__Q36nw4hbm3lyt4PaneFv(void*, int);
@@ -239,7 +239,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt6WindowFv(void* self, int shouldDelete) {
             MEMFreeToAllocator(lbl_8055DDF0, *(void **)(window + 0x28));
             *(void **)(window + 0x28) = 0;
         }
-        fn_800D598C(window + 0xF4);
+        freeTexCoordAry(window + 0xF4);
         if (window + 0xE4 != 0)
             __array_delete(window + 0xE4, (void *)fn_800D2DD4, 4, 4);
         __dt__Q36nw4hbm3lyt4PaneFv(self, 0);

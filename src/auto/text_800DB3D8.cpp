@@ -343,7 +343,7 @@ extern "C" void fn_800D5978(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
 }
 
 /* Frees the owned buffer through the global allocator and clears the buffer pointer and status bytes. */
-extern "C" void fn_800D598C(void *self) {
+extern "C" void freeTexCoordAry(void *self) {
     if (*(s32 *)((u8 *)self + 4)) {
         MEMFreeToAllocator(lbl_8055DDF0, *(void **)((u8 *)self + 4));
         *(u32 *)((u8 *)self + 4) = 0;
