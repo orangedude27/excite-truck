@@ -183,12 +183,12 @@ void fn_80008390(void) {
 #pragma scheduling invalid_target
 /* Returns nonzero if the given ID is one of the enabled sound-test commands
    collected in the IdList (fn_80008390). */
-s32 isSoundTestCommand(s32 id) {
+/* Returns nonzero when commandId is one of the sound-test commands enabled by the ID list built in fn_80008390. */ s32 isSoundTestCommand(s32 commandId) {
     s32 i;
     s32 *ids = gSoundTestCommandIds.data;
     s32 count = gSoundTestCommandIds.count;
     for (i = 0; i < count; i++) {
-        if (id == ids[i])
+        if (commandId == ids[i])
             return 1;
     }
     return 0;
