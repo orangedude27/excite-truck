@@ -58,19 +58,19 @@ static inline void removeDeadEntry(void) {
 
 static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
     if (d == v) {
-        float x = v[0];
         float y = v[1];
+        float x = v[0];
         float z = v[2];
-        float outX = (m[6] * z) + ((m[3] * y) + (m[0] * x));
-        float outY = (m[7] * z) + ((m[4] * y) + (m[1] * x));
-        float outZ = (m[8] * z) + ((m[5] * y) + (m[2] * x));
+        float outX = (z * m[6]) + ((x * m[0]) + (y * m[3]));
+        float outY = (z * m[7]) + ((x * m[1]) + (y * m[4]));
+        float outZ = (z * m[8]) + ((x * m[2]) + (y * m[5]));
         d[0] = outX;
         d[1] = outY;
         d[2] = outZ;
     } else {
-        d[0] = (m[6] * v[2]) + ((m[3] * v[1]) + (m[0] * v[0]));
-        d[1] = (m[7] * v[2]) + ((m[4] * v[1]) + (m[1] * v[0]));
-        d[2] = (m[8] * v[2]) + ((m[5] * v[1]) + (m[2] * v[0]));
+        { float y = v[1], x = v[0], z = v[2]; d[0] = (z * m[6]) + ((x * m[0]) + (y * m[3])); }
+        { float y = v[1], x = v[0], z = v[2]; d[1] = (z * m[7]) + ((x * m[1]) + (y * m[4])); }
+        { float y = v[1], x = v[0], z = v[2]; d[2] = (z * m[8]) + ((x * m[2]) + (y * m[5])); }
     }
 }
 
@@ -568,7 +568,6 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
   float t1[3];
   float res[3];
   struct CarObj *obj = (struct CarObj *)arg0;
-  struct Transform *src = (struct Transform *)arg1;
   float *p3 = (float *)arg3;
   float pi;
   float zero;
