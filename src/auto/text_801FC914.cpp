@@ -181,7 +181,7 @@ extern "C" void MRModel_SetInstanceTransform(void*, void*);
 #pragma push
 #pragma small_data off
 extern "C" void* initLinearPathTMH(void*);
-extern "C" void createLinearPathTMH(void) {
+/* Allocate a 0x38-byte LinearPathTMH object and initialize it (install vtable, clear fields) via initLinearPathTMH. */ extern "C" void createLinearPathTMH(void) {
     /* Allocate a 0x38-byte LinearPathTMH object and install its vtable through initLinearPathTMH. */
     void *path = operatorNew(0x38, sLinearPathTMHName);
     if (path != 0) {
