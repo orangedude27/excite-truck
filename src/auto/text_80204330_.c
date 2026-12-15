@@ -49,7 +49,7 @@ int getGuiElapsedMs(void) {
 int KERNEL_GetTimeMs(void);
 extern int createSaveObject(void*);
 extern char sTuneDashStrings[];
-extern int sGuiRowCount, lbl_8055ED40, lbl_8055ED44;
+extern int sGuiRowCount, sGuiSelection, lbl_8055ED44;
 struct Obj80204 { void (*dtor)(void *, int); };
 #pragma cplusplus on
 struct Gui80204 {
@@ -102,7 +102,7 @@ int isTuneDashIntroActive(void) {
  * timestamp, then build the OverlayLayout from "tunedash.val". */
 void fn_80204460(void) {
 #define sGuiObjectCount sGuiRowCount
-#define sGuiSelectedRow lbl_8055ED40
+#define sGuiSelectedRow sGuiSelection
 #define sGuiTimestamp lbl_8055ED48
 #define sGuiObject lbl_8055ED44
 #define OverlayLayoutCreate createSaveObject
@@ -155,7 +155,7 @@ extern "C" int fn_802044E8(void) {
  ((Gui80204 *)lbl_8055ED44)->v5();
  result = isTuneDashIntroActive();
  if (result) {
-  if (lbl_8055ED40 >= 0 && lbl_8055ED40 < sGuiRowCount) {
+  if (sGuiSelection >= 0 && sGuiSelection < sGuiRowCount) {
    a = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B428);
    b = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B430);
    c = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B438);
@@ -167,7 +167,7 @@ extern "C" int fn_802044E8(void) {
     count = (int)(*(float *)(area+0x14)/step);
     label.unk_0x0=a->unk_0x0;
     { int t1=a->unk_0x4; int t2=*(int *)&a->y; *(int *)&label.y=t2; label.unk_0x4=t1; }
-    label.unk_0xc=a->unk_0xc; label.unk_0x10=a->unk_0x10; label.unk_0x14=a->unk_0x14; label.color=a->color; start = lbl_8055ED40 - lbl_8055ED40 % count;
+    label.unk_0xc=a->unk_0xc; label.unk_0x10=a->unk_0x10; label.unk_0x14=a->unk_0x14; label.color=a->color; start = sGuiSelection - sGuiSelection % count;
     label.unk_0x1c=a->unk_0x1c;
     value.unk_0x0=c->unk_0x0;
     { int t1=c->unk_0x4; int t2=*(int *)&c->y; value.unk_0x4=t1; *(int *)&value.y=t2; }
@@ -175,7 +175,7 @@ extern "C" int fn_802044E8(void) {
     entry = lbl_80488BD0 + start*0x18;
     end = start + count;
     for (i=start; i<end && i<sGuiRowCount; entry+=0x18,++i) {
-     if (i==lbl_8055ED40) label.color=value.color=selected;
+     if (i==sGuiSelection) label.color=value.color=selected;
      else label.color=value.color=normal;
      hudSetEntryText(&label,lbl_8055B448,*(char **)entry);
      switch (*(int *)(entry+4)) {
@@ -229,21 +229,21 @@ int handleTuneDashKey(int key) {
             goto increment;
         goto return_zero;
     decrement:
-        row = lbl_8055ED40 - 1;
-        lbl_8055ED40 = row & ~(row >> 31);
+        row = sGuiSelection - 1;
+        sGuiSelection = row & ~(row >> 31);
         goto update;
     increment: {
         int maxRow = sGuiRowCount - 1;
-        row = lbl_8055ED40 + 1;
+        row = sGuiSelection + 1;
         if (maxRow >= row)
             goto increment_store;
         row = maxRow;
     increment_store:
-        lbl_8055ED40 = row;
+        sGuiSelection = row;
         goto update;
     }
     edit_record:
-        row = lbl_8055ED40;
+        row = sGuiSelection;
         if (row < 0 || row >= sGuiRowCount)
             goto update;
         entry = (struct Entry *)lbl_80488BD0 + row;
