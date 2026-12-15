@@ -4476,9 +4476,13 @@ extern "C" u32 bitMasks[];
 }
 
 extern "C" s32 VFiPFSD_readSectors(void *, s32, s32, s32, s32 *);
-/* SD-card read wrapper: validate handle, destination and output, then read `count` sectors of the device's sector size from `lba` into `addr`. */
+/* VF device read entry for the SD card: reject a null handle, buffer or output
+   pointer with 1, then read `count` sectors of the card's sector size starting
+   at `lba` into `addr`; VFiPFSD_readSectors reports the sectors done through
+   `outPtr` and returns the status. */
 extern "C" s32 vfsSdDeviceRead(s32 handle, s32 addr, s32 lba, s32 count, s32 outPtr) {
     s32 sectorSize;
+
     if (handle == 0 || addr == 0 || outPtr == 0) return 1;
     sectorSize = *(s32 *)(VFiPFSD_state + 4);
     return VFiPFSD_readSectors((void *)count, addr, lba, sectorSize, (s32 *)outPtr);
