@@ -1839,7 +1839,7 @@ void fn_80158F34b(void* arg0, void* arg1) {
 }
 #pragma dont_inline off
 
-extern "C" s32 fn_80158F60(Unk8015A368C* bonus) {
+extern "C" s32 hasBonusRecord(Unk8015A368C* bonus) {
     /* Returns whether the bonus tracker's current record index (v21) is positive. */
     return bonus->v21() > 0;
 }
