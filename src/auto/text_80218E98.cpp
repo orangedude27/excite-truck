@@ -7284,7 +7284,7 @@ done:
 
 /* Clean up a UI image widget: advance the global timers, then release the
  * image resource it holds (if any). */
-extern "C" void fn_80224160(void *widget) {
+extern "C" void updateMovieWidgetFrame(void *widget) {
 #define tickGlobalTimers updateWidgetFadeTimersThunk
 #define releaseImageResource moviePlay
     s32 imageRes;
