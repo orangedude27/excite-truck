@@ -1137,7 +1137,7 @@ extern "C" int isSubTaskChallengeOver(void) {
 }
 #pragma cplusplus on
 #define ChallengeSubTask_Call queryContestEntryHandle /* forward a request to the active challenge sub-task */
-extern "C" s32 queryContestEntryHandle(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" s32 queryContestEntryHandle(s32 placement, s32 slot, s32 startType) {
     /* Forward three arguments to the active challenge sub-task's virtual at vtable+0x3C and return
        its result (non-zero means the sub-task handled/blocked the request); 0 if none is active. */
     struct ChallengeSubTask {
@@ -1158,7 +1158,7 @@ extern "C" s32 queryContestEntryHandle(s32 arg0, s32 arg1, s32 arg2) {
     };
     ChallengeSubTask *subTask = (ChallengeSubTask *)sCurrentContestEntry;
     if (subTask != 0) {
-        return subTask->handle(arg0, arg1, arg2);
+        return subTask->handle(placement, slot, startType);
     }
     return 0;
 }
