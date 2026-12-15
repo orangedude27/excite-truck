@@ -17,9 +17,14 @@ extern void deleteObjectIfFlagged(void);
 #pragma opt_propagation off
 /* Initialize the global object at lbl_804A433C and register its destructor. */
 void initTeamRegistry(void) {
+    /* Hang this module's static-dtor node on the runtime's static-destructor chain,
+     * clear the team registry's entry count (gTeamRegistry +0x30), then push the
+     * registry onto the global destructor chain so deleteObjectIfFlagged frees it. */
+    #define gTeamRegistry lbl_804A433C
     fn_8000D838(&gTeamRegistryDtorNode);
-    lbl_804A433C[12] = 0;
-    __register_global_object((void *)lbl_804A433C, (void *)deleteObjectIfFlagged, (void *)&gTeamRegistryDtorLink[0]);
+    gTeamRegistry[12] = 0;
+    __register_global_object((void *)gTeamRegistry, (void *)deleteObjectIfFlagged, (void *)&gTeamRegistryDtorLink[0]);
+    #undef gTeamRegistry
 }
 #pragma opt_propagation reset
 #pragma scheduling reset
