@@ -200,7 +200,7 @@ extern "C" void* initLinearPathTMH(void*);
 
 extern "C" const char lbl_8033B5F8[];
 extern "C" void initHermitePathTMH(void *);
-extern "C" void createHermitePathTMH(void) {
+/* Allocate a 0x98-byte HermitePathTMH object and initialize it (install vtable, clear field) via initHermitePathTMH. */ extern "C" void createHermitePathTMH(void) {
     /* Allocate the 0x98-byte "HermitePathTMH" object and install its vtable through initHermitePathTMH. */
     void *path = operatorNew(0x98, lbl_8033B5F8);
     if (path != 0) {
