@@ -3371,7 +3371,7 @@ extern "C" void setVolumeAtomic(void* object, f32 value) {
     OSRestoreInterrupts(level);
 }
 
-extern "C" void fn_800EF8B8(void* object, f32 value) {
+extern "C" void setSeqPlayerParam0x24Atomic(void* object, f32 value) {
     /* Set the SeqPlayer float parameter at offset 0x24 with interrupts disabled. */
     u32 level = OSDisableInterrupts();
     *(f32*)((u8*)object + 0x24) = value;
