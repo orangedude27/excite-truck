@@ -1316,14 +1316,13 @@ int fn_801A902C(void) {
     return INPUT_BINDING_MAX_INDEX;
 }
 
-#pragma cplusplus on
-void fn_801A9050(void *arg0, int arg1) {
+void fn_801A9050(void *outBinding, int nameIndex) {
     volatile int zeros[8];
     const char **table = (const char **)gControlBindingTable;
-    const char *name = *(const char **)((char *)table + arg1 * 8);
+    const char *name = *(const char **)((char *)table + nameIndex * 8);
     zeros[0] = 0; zeros[1] = 0; zeros[2] = 0; zeros[3] = 0;
     zeros[4] = 0; zeros[5] = 0; zeros[6] = 0; zeros[7] = 0;
-    ((void (*)(void *, const char *, int *))findInputBindingByName)(arg0, name, (int *)zeros);
+    ((void (*)(void *, const char *, int *))findInputBindingByName)(outBinding, name, (int *)zeros);
 }
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */ void getInputBindingName(char *outName, int maxLen, const char *keySpec) {
