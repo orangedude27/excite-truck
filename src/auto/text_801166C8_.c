@@ -6167,9 +6167,9 @@ void bitReverseFFTBuffer(void *buffer) {
     *(f32 *)((unsigned char *)samples + 0x7C) = a44;
 }
 
-void reorderFFT16ResultFwd(void *arg0) {
+/* Forward-FFT fixed 16-point permutation: swaps float pairs 2,3<->8,9 and 6,7<->12,13 in place. */ void reorderFFT16ResultFwd(void *data) {
     /* Swap pairs of floats within a 16-float block (indices 2,3<->8,9 and 6,7<->12,13). */
-    f32 *p = (f32 *)arg0;
+    f32 *p = (f32 *)data;
     f32 a, c, e, g, b, d, f, h;
     a = p[2]; c = p[3]; e = p[6]; g = p[7];
     b = p[8]; d = p[9]; f = p[12]; h = p[13];
