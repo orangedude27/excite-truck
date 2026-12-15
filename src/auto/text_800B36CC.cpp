@@ -956,7 +956,7 @@ extern "C" s32 releaseResourceSlotThunk(s32 handle) {
     return releaseResourceSlot((void *)handle);
 }
 /* Register a handle for loader with the given parameter, store it through outHandle, and return the status code. */
-extern "C" s32 fn_800A5994(void *loader, s32 param, s32 *outHandle) {
+extern "C" s32 vfAcquireDeviceRequest(void *loader, s32 param, s32 *outHandle) {
     s32 result;
     *outHandle = 0;
     result = acquireDeviceRequestSlot(loader, param, outHandle);
@@ -12498,7 +12498,7 @@ extern "C" s32 pollSdCardStatus(void);
     if (operation == 3 && *(s32*)drive == 0) return -2;
     if (operation <= 2) {
         if (vfLoadResource((u8*)lbl_80559238 + ((operation & 0xFF) << 3), &handle)) return -1;
-        if (fn_800A5994((void*)handle, 0, (s32*)drive)) return -1;
+        if (vfAcquireDeviceRequest((void*)handle, 0, (s32*)drive)) return -1;
     }
     req.list[0] = drive;
     req.list[1] = 0;
