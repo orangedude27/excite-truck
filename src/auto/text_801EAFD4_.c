@@ -713,11 +713,11 @@ extern f32 fn_801E8738(s32);
 extern void renderWaterReflection(f32);
 extern s32 GetRacerCount(void);
 extern void fn_802B0144(void);
+/* Clear both material lists of the EB scene context, if one is loaded. */
 void clearSceneMaterialLists(void) {
-    /* If the EB context is active, clear both of its material lists. */
-    if (gEBContext != 0) {
-        MLIST_Clear(((EBContext *)gEBContext)->materialListA);
-        MLIST_Clear(((EBContext *)gEBContext)->materialListB);
+    if (gEBSceneContext != 0) {
+        MlistClear(((EBContext *)gEBSceneContext)->materialListA);
+        MlistClear(((EBContext *)gEBSceneContext)->materialListB);
     }
 }
 
