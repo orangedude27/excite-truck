@@ -707,7 +707,7 @@ void fn_8015F79C(void) {
 
 extern f32 lbl_805617D4, lbl_805617E4, lbl_805617E8, lbl_805617EC, lbl_805617F0;
 extern const f64 lbl_805617F8;
-extern f32 lbl_8056182C;
+extern f32 hitDirectionMagnitudeFloor;
 extern f64 mslSqrt(f32, f32, f32);
 f32 PSVECDotProduct(void *, void *);
 #pragma push
@@ -1294,7 +1294,7 @@ void *normalizeHitDirection(void * __restrict arg0, void * __restrict arg1)
   dst[0] = x;
   dst[1] = y;
   magnitude = (f32)((f64 (*)(f32))mslSqrt)(x * x + y * y);
-  limit = lbl_8056182C;
+  limit = hitDirectionMagnitudeFloor;
   if (limit > magnitude)
   {
     clamped = limit;
