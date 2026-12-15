@@ -590,7 +590,7 @@ done:
 
 /* Return the number of entries in the unlockable table. */
 s32 getUnlockableCount(void) {
-    return ((UnlockableTable *)sUnlockableTable)->count;
+    return ((UnlockableTable *)lbl_80357E0C)->count;
 }
 
 __declspec(section ".data") extern void *lbl_802FD2DC;
