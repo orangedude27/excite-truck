@@ -197,6 +197,7 @@ void linkProxerRows(void *g)
   }
 
 }
+#pragma pop
 /* Update an entry and clear its smoothed vector fields to zero. */
 /* Update a proxer table entry, then zero its smoothed vector fields (+8, +0xC, +0x10). */ void resetProxerCarEntry(void *table, s32 index) {
     s32 entryBase;
