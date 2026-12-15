@@ -4982,7 +4982,7 @@ extern int lbl_8055DE20;
    several sound-library pointers. */
 #define s_sndDummy lbl_8055DE20
 extern void fn_80128668(void);
-extern "C" int fn_800E9BE4(int object, int deleteFlag) {
+extern "C" int deleteObjectIfDeleting8(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
