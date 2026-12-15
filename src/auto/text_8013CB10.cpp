@@ -831,15 +831,15 @@ extern "C" void **operatorNew(s32, void *);
 extern "C" char sZstmClassName[5];
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void constructZstmClass(void) {
+/* Allocate the 4-byte "zstm" class slot and install its vtable (static initializer helper). */ extern "C" void constructZstmClass(void) {
 #define RegisterClassSlot operatorNew
 #define ZstmTag sZstmClassName
 #define ZstmVtable lbl_8032CAC0_vt
     /* Register the "zstm" class: look up its 4-byte slot in the class
        registry and install its vtable there. */
-    void **slot = RegisterClassSlot(4, (void *)ZstmTag);
-    if (slot != 0) {
-        *slot = (void *)ZstmVtable;
+    void **classSlot = RegisterClassSlot(4, (void *)ZstmTag);
+    if (classSlot != 0) {
+        *classSlot = (void *)ZstmVtable;
     }
 #undef RegisterClassSlot
 #undef ZstmTag
