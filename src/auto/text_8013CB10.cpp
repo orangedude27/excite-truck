@@ -1357,11 +1357,11 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
 #pragma dont_inline off
 extern "C" f64 mslSqrt(f32);
 #pragma scheduling on
-extern "C" f32 vectorLength2D(void * __restrict vec) {
+/* Return the length of the 2D vector {x, y} at vec (sqrt of x*x + y*y). */ extern "C" f32 vectorLength2D(void * __restrict vec) {
     /* Return the length of the 2D vector {x, y} at vec (sqrt of x*x + y*y). */
-    const f32 *p = (const f32 *)vec;
-    f32 y = p[1];
-    f32 x = p[0];
+    const f32 *v = (const f32 *)vec;
+    f32 y = v[1];
+    f32 x = v[0];
     return (f32)mslSqrt(x * x + y * y);
 }
 /* Element-constructor callback for the 0x24-byte PathNode arrays of a path group:
