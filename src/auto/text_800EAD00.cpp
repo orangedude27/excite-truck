@@ -269,7 +269,7 @@ extern "C" void fn_800E550C(s32, f32);
 extern "C" void fn_800E5550(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void fn_800E55B4(s32, f32);
-extern "C" void fn_800E56D0(s32, f32);
+extern "C" void setVoiceMainSend(s32, f32);
 extern "C" f32 fn_800EB430(void *);
 extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;
@@ -400,7 +400,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
             fn_800E5550(*(s32 *)((char *)arg0 + 0xE0), temp_f24);
             fn_800E5594(*(s32 *)((char *)arg0 + 0xE0), *(s32 *)((char *)arg0 + 0x5C));
             fn_800E55B4(*(s32 *)((char *)arg0 + 0xE0), temp_f23);
-            fn_800E56D0(*(s32 *)((char *)arg0 + 0xE0), temp_f22);
+            setVoiceMainSend(*(s32 *)((char *)arg0 + 0xE0), temp_f22);
             var_r28 = &remoteOut[0];
             var_r29 = 0;
             do {

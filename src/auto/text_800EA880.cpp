@@ -118,7 +118,7 @@ extern "C" void fn_800E550C(s32, f32);
 extern "C" void fn_800E5550(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void fn_800E55B4(s32, f32);
-extern "C" void fn_800E56D0(s32, f32);
+extern "C" void setVoiceMainSend(s32, f32);
 extern "C" f32 fn_800EB430(void *);
 extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;

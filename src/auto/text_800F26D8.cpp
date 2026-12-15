@@ -102,7 +102,7 @@ extern "C" void fn_800E550C(s32, f32);
 extern "C" void fn_800E5550(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void fn_800E55B4(s32);
-extern "C" void fn_800E56D0(s32, f32);
+extern "C" void setVoiceMainSend(s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(s32, s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32);
 extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);

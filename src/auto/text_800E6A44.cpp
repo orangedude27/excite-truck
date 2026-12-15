@@ -2582,7 +2582,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(void *voice,
 
 extern const char lbl_803223BC[];
 /* Clamps (delta + 1.0) to [0.0, 1.0] and updates the field at offset 0x144, setting flag 0x20 at 0x123 if changed. */
-extern "C" void fn_800E56D0(void *arg0, float arg1) {
+extern "C" void setVoiceMainSend(void *arg0, float arg1) {
     float sum = arg1 + lbl_80560F38;
     float value;
     if (sum > lbl_80560F38) {

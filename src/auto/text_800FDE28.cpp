@@ -123,13 +123,13 @@ extern "C" void *fn_800FDE60(void) {
     };
     u8 *base = lbl_804190A0;
     if ((s8)lbl_8055DE78 == 0) {
-        volatile Manager *manager = (volatile Manager *)(base + 0x2050);
+        volatile Manager *manager = (volatile Manager *)(lbl_804190A0 + 0x2050);
         manager->unk_0x1C = 0;
         fn_8002F53C((u8 *)manager + 0x20, (void *)fn_800FDFF8,
                     (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0, 0xC, 3);
         OSInitMutex((void *)manager);
         *(void **)((u8 *)manager + 0x18) =
-            MEMRecordStateForFrmHeap((void *)base, 0x2044, 0x40, 4, 0);
+            MEMRecordStateForFrmHeap((void *)(&lbl_804190A0[0] + 0), 0x2044, 0x40, 4, 0);
         if (MEMResizeForMBlockFrmHeap() < 0x80)
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x37,
                                         (const char *)lbl_80326E20);
@@ -1165,7 +1165,7 @@ extern "C" void fn_800E54A8(s32, f32);
 extern "C" void fn_800E5550(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void fn_800E55B4(s32, f32);
-extern "C" void fn_800E56D0(s32, f32);
+extern "C" void setVoiceMainSend(s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(s32, s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
 extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
@@ -1184,7 +1184,7 @@ extern "C" void applyVoiceParams(void *voiceParams) {
     fn_800E5550(*(s32 *)((u8 *)voiceParams + 0x18), lbl_80561110 + *(f32 *)((u8 *)voiceParams + 0x40));
     fn_800E5594(*(s32 *)((u8 *)voiceParams + 0x18), *(s32 *)((u8 *)voiceParams + 0x44));
     fn_800E55B4(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x48));
-    fn_800E56D0(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x5C));
+    setVoiceMainSend(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x5C));
     ptr = (u8 *)voiceParams;
     for (i = 0; i < 3; i++, ptr += 4) {
         SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(*(s32 *)((u8 *)voiceParams + 0x18), i, *(f32 *)(ptr + 0x60));

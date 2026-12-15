@@ -2586,7 +2586,7 @@ extern const char lbl_803223BC[];
  * 1.0f, lbl_80560F3C is 0.0f) before being stored at +0x144.  A value that differs
  * from the stored one is written and marks the voice's parameter block dirty with
  * the SYNC_AX_MIX bit (0x20) of the sync-flag byte at +0x123. */
-extern "C" void fn_800E56D0(void *p_voice, float mainSend) {
+extern "C" void setVoiceMainSend(void *p_voice, float mainSend) {
     float send = mainSend + lbl_80560F38;
     float clampedSend;
     if (send > lbl_80560F38) {
