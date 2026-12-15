@@ -786,18 +786,18 @@ struct Dummy_801A5ED8 {
 #pragma cplusplus off
   
 #pragma cplusplus on
-extern "C" int forwardSubobjectAction6(void *owner, int index) {
-    /* Resolves a 0x44-biased index through the subobject held at +0x270C and returns the result, also biased by 0x44. */
+extern "C" int forwardSubobjectAction6(void *truck, int index) {
+    /* Call the truck subobject's vtable slot 6 with a 0x44-biased index and return the 0x44-biased result pointer. */
     class VTable {
     public:
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void f3();
-        virtual void *f4(int);
+        virtual void *f6(int);
     };
-    VTable *obj = (VTable *)*(void **)((char *)owner + 0x270C);
-    return (int)((char *)obj->f4(index + 0x44) + 0x44);
+    VTable *subobj = (VTable *)*(void **)((char *)truck + 0x270C);
+    return (int)((char *)subobj->f6(index + 0x44) + 0x44);
 }
 #pragma cplusplus on
 #pragma use_lmw_stmw off
