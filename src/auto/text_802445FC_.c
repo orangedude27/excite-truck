@@ -108,7 +108,7 @@ __declspec(section ".sdata") extern float sFadeOne;
 __declspec(section ".sdata") extern float sFadeZero;
 __declspec(section ".sdata") extern double lbl_805637F8;
 
-void startRaceMusicFade(void *fadeState) {
+/* Start a race music fade: hide the tips/results overlay, clear the music-play flag and set player music volume to the state's start value. */ void startRaceMusicFade(void *state) {
 #define HideOverlay hideTipsResultsOverlay
 #define ClearMusicPlayFlag stopMusic
 #define SetPlayerMusicVolume setMusicVolumeSetting
@@ -116,7 +116,7 @@ void startRaceMusicFade(void *fadeState) {
      * "music: play!" flag and set player music volume to the state's start value. */
     HideOverlay();
     ClearMusicPlayFlag();
-    SetPlayerMusicVolume(*(float *)((char *)fadeState + 0x28));
+    SetPlayerMusicVolume(*(float *)((char *)state + 0x28));
 #undef SetPlayerMusicVolume
 #undef ClearMusicPlayFlag
 #undef HideOverlay
