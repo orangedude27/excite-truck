@@ -225,7 +225,7 @@ void fn_802C206C(int userData) { addDropModelToTreeClass(userData - 4); }
 
 
 /* Closes/releases the handle stored at *handleSlot if it is valid (not -2), then marks the slot empty (-2). */
-void releaseTextureSlotIfValid(int *handleSlot) {
+/* Release the texture stored in *handleSlot (if the slot holds a live handle) and mark the slot empty with the -2 sentinel. */ void releaseTextureSlotIfValid(int *handleSlot) {
     int handle = *handleSlot;
     if (handle != -2) {
         releaseTextureRef(handle);
