@@ -525,7 +525,7 @@ __repair_literal = 2;
 #pragma cplusplus reset
 #pragma scheduling on
 #pragma use_lmw_stmw on
-int fn_8023DF70(int object, int deleteFlag) {
+int safeDeleteObject5(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
