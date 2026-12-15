@@ -173,7 +173,7 @@ void fn_8000AEC4(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Returns 1 when value is one of the allowed setting values in the ring buffer, else 0. */
-int fn_8000AEC8(int value) {
+int isAllowedSettingValue(int value) {
     int i;
     int *cursor;
     i = ALLOWED_COUNT;
@@ -204,7 +204,7 @@ extern void initPauseMenuUiResources(void), initVolumeOptionsMenu(void), fn_8021
 extern void initDebugResources(void), Sound_start(void);
 extern void *memset(void *, int, unsigned int);
 extern void LoadIntOptionValue(int, void *, int *);
-extern int fn_8000AEC8(int);
+extern int isAllowedSettingValue(int);
 extern void fn_80265D74(void), fn_80128678(void), resumeSoundManager(void), fn_80127930(void);
 extern void gxResetFrameCopyState(int);
 extern void fn_8000AEC4(void);
@@ -269,7 +269,7 @@ __repair_literal = 0;
       val = *((int *) (&lbl_8034F5D8));
     }
     else
-      if (fn_8000AEC8(val) == 0)
+      if (isAllowedSettingValue(val) == 0)
     {
       val = *((int *) (&lbl_8034F5D8));
     }
