@@ -492,13 +492,6 @@ struct DialogEntry {
         flags = f;
         id = i;
     }
-    DialogEntry(const int *src) {
-        label = (const void *)src[0];
-        type = src[1];
-        value = (const void *)src[2];
-        flags = src[3];
-        id = src[4];
-    }
 };
 struct DialogHeader {
     const void *v[5];
@@ -524,7 +517,7 @@ static inline int runTwoButtonDialog(
         DialogEntry(&lbl_8055BCF8, 3, l5, 4, 0),
         DialogEntry(&lbl_8055BD08, 3, ok, 4, 0),
         DialogEntry(&lbl_8055BD00, 3, cancel, 4, 0),
-        DialogEntry(lbl_804987E0)
+        *(DialogEntry *)lbl_804987E0
     };
     DialogHeader args = { fn_8023E5A8(), data };
     return (runDescriptorUiFlow(&args, -999, -999, 1) + 2) == 0;
