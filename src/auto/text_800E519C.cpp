@@ -2581,22 +2581,26 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(void *voice,
 }
 
 extern const char lbl_803223BC[];
-/* Clamps (delta + 1.0) to [0.0, 1.0] and updates the field at offset 0x144, setting flag 0x20 at 0x123 if changed. */
-extern "C" void fn_800E56D0(void *arg0, float arg1) {
-    float sum = arg1 + lbl_80560F38;
-    float value;
-    if (sum > lbl_80560F38) {
-        value = lbl_80560F38;
-    } else if (sum < lbl_80560F3C) {
-        value = lbl_80560F3C;
+/* nw4hbm::snd::detail::AxVoice::SetMainSend(f32): the requested main send arrives
+ * biased by -1.0, so it is raised by 1.0 and clamped to [0.0, 1.0] (lbl_80560F38 is
+ * 1.0f, lbl_80560F3C is 0.0f) before being stored at +0x144.  A value that differs
+ * from the stored one is written and marks the voice's parameter block dirty with
+ * the SYNC_AX_MIX bit (0x20) of the sync-flag byte at +0x123. */
+extern "C" void fn_800E56D0(void *p_voice, float mainSend) {
+    float send = mainSend + lbl_80560F38;
+    float clampedSend;
+    if (send > lbl_80560F38) {
+        clampedSend = lbl_80560F38;
+    } else if (send < lbl_80560F3C) {
+        clampedSend = lbl_80560F3C;
     } else {
-        value = sum;
+        clampedSend = send;
     }
-    float *field = (float *)((char *)arg0 + 0x144);
-    if (value != *field) {
-        unsigned char *flags = (unsigned char *)arg0 + 0x123;
-        *field = value;
-        *flags |= 0x20;
+    float *field = (float *)((char *)p_voice + 0x144);
+    if (clampedSend != *field) {
+        unsigned char *syncFlags = (unsigned char *)p_voice + 0x123;
+        *field = clampedSend;
+        *syncFlags |= 0x20;
     }
 }
 
