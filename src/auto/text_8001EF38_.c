@@ -532,20 +532,17 @@ extern char gAchievementGlobalCounters[];
 }
 
 #pragma scheduling invalid_target
-void fn_8001F908(void *arg0)
-{
-  int *p = (int *) arg0;
-  int *tbl = (int *) gAchievementProfileCounters;
-  int idx = getCurrentIdentSlot();
-  if ((idx >= 0) && (((u32) idx) < 4U))
-  {
-    p[1] = tbl[((0, idx * 0x208)) + p[0]];
-  }
-  else
-  {
-    p[1] = 0;
-  }
-  p[2] = (p[1] + tbl[0x820 + p[0]]) + tbl[0xA28 + p[0, 0]];
+void fn_8001F908(void *arg0) {
+    s32 *p = (s32 *)arg0;
+    s32 idx = getCurrentIdentSlot();
+    if (idx >= 0 && (u32)idx < 4) {
+        p[1] = *(s32 *)(gAchievementProfileCounters + idx * ACH_BLOCK_SIZE + p[0] * 4);
+    } else {
+        p[1] = 0;
+    }
+    p[2] = p[1]
+         + *(s32 *)(gAchievementGlobalCounters + p[0] * 4)
+         + *(s32 *)(sPendingAchievementsBlock + p[0] * 4);
 }
 /* How many of a lifetime counter's levels `value` reaches: walks the counter's
  * threshold rows in rising order and stops at the first one above it, so the
