@@ -109,14 +109,14 @@ void fn_801E9DD8(void) {
     resolveGroundSurface(context, &pointCopy, (s32)srcPoint, outPos, outInfo, x);
 }
 #pragma scheduling on
-void raycastQuery(void *context, void *point, s32 outPos, s32 outInfo, f32 x, f32 z) {
+/* Query the ground at (worldX, hitPoint.Y, worldZ); resolveGroundSurface writes the hit position to hitPoint, the surface normal to normalOut and the type to typeOut. */ void raycastQuery(void *context, void *hitPoint, s32 normalOut, s32 typeOut, f32 worldX, f32 worldZ) {
     /* Query using point's Y with the given X/Z, forwarding to resolveGroundSurface. */
-    f32 y = *(f32 *)((char *)point + 4);
+    f32 hitY = *(f32 *)((char *)hitPoint + 4);
     f32 queryPos[3];
-    queryPos[0] = x;
-    queryPos[1] = y;
-    queryPos[2] = z;
-    ((s32 (*)(void *, void *, s32, s32, s32, f32))resolveGroundSurface)(context, queryPos, (s32)point, outPos, outInfo, x);
+    queryPos[0] = worldX;
+    queryPos[1] = hitY;
+    queryPos[2] = worldZ;
+    ((s32 (*)(void *, void *, s32, s32, s32, f32))resolveGroundSurface)(context, queryPos, (s32)hitPoint, normalOut, typeOut, worldX);
 }
 
 s32 probeContact(f32 *, void *, void *, s32, s32, s32, f32);
