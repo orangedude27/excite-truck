@@ -642,7 +642,7 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
 extern "C" s32 fn_80128668(void);
 /* If ptr is set and count is positive, free the object (fn_80128668 receives
  * ptr in r3); always return ptr unchanged. */
-extern "C" s32 fn_802121D4(s32 ptr, s32 count) {
+extern "C" s32 deleteObjectWhenCountPositive(s32 ptr, s32 count) {
     if (ptr != 0 && count > 0) {
         fn_80128668();
     }
