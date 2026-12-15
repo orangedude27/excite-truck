@@ -1630,11 +1630,11 @@ long fn_801EEE38(void)
 }
 #pragma pop
 extern void *constructVehicleRenderObject();
-extern int lbl_8033A2D4[64];
+extern int sHeapVehicleRenderVtable[64];
 #pragma scheduling off
 void **constructHeapVehicleRenderObject(void **archive) {
 #define SoundArchiveBaseCtor constructVehicleRenderObject
-#define MemorySoundArchiveVtable lbl_8033A2D4
+#define MemorySoundArchiveVtable sHeapVehicleRenderVtable
     /* Construct a MemorySoundArchive: initialise the SoundArchive base object,
        then install the derived vtable. */
     SoundArchiveBaseCtor(archive);
