@@ -8,7 +8,12 @@ typedef struct {
     int unk10;
     int unk14;
 } InitObj;
-extern InitObj lbl_804302E0[];
+int lbl_804302E0[4] = {0};
+static InitObj sObj1 = {0};
+static int sDtorLink2[4] = {0};
+static InitObj sObj2 = {0};
+static int sDtorLink3[4] = {0};
+static InitObj sObj3 = {0};
 extern __declspec(section ".sdata") char lbl_8055E358[];
 extern __declspec(section ".sdata") int lbl_8055E360;
 void fn_8000D838(char *);
