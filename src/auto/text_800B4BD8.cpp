@@ -3268,7 +3268,7 @@ extern "C" s32 fn_800A8EE0(void *cache, s32 sector, s32 pageOut, s32 claimPage, 
 }
 
 extern "C" s32 VFiPFCACHE_DoReadPageWithWriteBack(void *, s32, s32, s32, s32);
-extern "C" s32 fn_800A8F28(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" s32 VFiPFCACHE_ReadDataPageFlushIfNeeded(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Read/cache a page via the secondary list (offset 0x1634); return result if nonzero, else 0. */
 #define pageList ((s32)((u8 *)arg0 + 0x1634))
     s32 temp_r3 = VFiPFCACHE_DoReadPageWithWriteBack(arg0, pageList, arg1, arg2, arg3);
@@ -11162,7 +11162,7 @@ extern "C" s32 VFiPFFAT_WriteSectorToCache(void *volume, void *src, u32 sector, 
     if (!(volume->flags & VF_VOL_IN_USE) || !VFiPFVOL_IsMediaPresent((void *)vol) || (M2C_FIELD(vol, u16 *, 0x1F8C) & 2)) return 9;
     if (((u32)sector >= volume->totalSectors || offset >= volume->bytesPerSector || offset + length > volume->bytesPerSector) && offset != 0) return 10;
     if (offset != 0 || length < volume->bytesPerSector) {
-        result = ((s32 (*)(void *, s32, s32, s32))fn_800A8F28)((void *)vol, sector, (s32)&page, claimPage);
+        result = ((s32 (*)(void *, s32, s32, s32))VFiPFCACHE_ReadDataPageFlushIfNeeded)((void *)vol, sector, (s32)&page, claimPage);
         if (result) return result;
         VFipf_memcpy(page->data + offset, src, length);
         result = fn_800A900C((void *)vol, (s32)page, claimPage);
@@ -11186,7 +11186,7 @@ extern "C" s32 VFiPFFAT_WriteSectorToCache(void *volume, void *src, u32 sector, 
             left -= n;
         }
         if (left != 0) {
-            result = ((s32 (*)(void *, s32, s32, s32))fn_800A8F28)((void *)vol, sector, (s32)&page, claimPage);
+            result = ((s32 (*)(void *, s32, s32, s32))VFiPFCACHE_ReadDataPageFlushIfNeeded)((void *)vol, sector, (s32)&page, claimPage);
             if (result) return result;
             VFipf_memcpy(page->data, (u8 *)src + *writeOut, left << volume->sectorShift);
             result = fn_800A900C((void *)vol, (s32)page, claimPage);

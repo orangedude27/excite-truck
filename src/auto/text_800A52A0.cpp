@@ -1702,10 +1702,10 @@ extern "C" void markEntryBusyAndNotify(s32 object) {
 }
 
 extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
-    s32 sp18[4];
-    s32 sp8[4];
-    s32 *a;
-    s32 *b;
+    u32 sp18[4];
+    u32 sp8[4];
+    u32 *a;
+    u32 *b;
     s16 i;
     u8 *p;
     *arg2 = 0;
@@ -1729,7 +1729,7 @@ extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
     a = sp8;
     b = sp18;
     for (i = 0; i < 4; i++) {
-        if ((u32)(*b + *a) > arg1) {
+        if (*b + *a > arg1) {
             if (i == 0) *arg2 = 0;
             return 2;
         }
@@ -3364,7 +3364,7 @@ extern "C" s32 fn_800A8EE0(void *cache, s32 sector, s32 pageOut, s32 claimPage, 
 }
 
 extern "C" s32 VFiPFCACHE_DoReadPageWithWriteBack(void *, s32, s32, s32, s32);
-extern "C" s32 fn_800A8F28(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" s32 VFiPFCACHE_ReadDataPageFlushIfNeeded(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Read/cache a page via the secondary list (offset 0x1634); return result if nonzero, else 0. */
 #define pageList ((s32)((u8 *)arg0 + 0x1634))
     s32 temp_r3 = VFiPFCACHE_DoReadPageWithWriteBack(arg0, pageList, arg1, arg2, arg3);
