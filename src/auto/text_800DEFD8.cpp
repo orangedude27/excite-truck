@@ -1113,19 +1113,16 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void *this_ptr, u16 
 #undef sTextAllocator
 }
 #pragma scheduling on
+/* nw4hbm::lyt::TextBox::FreeStringBuffer: frees the text box's string buffer
+ * back to the HBM text allocator, then resets the buffer pointer and size. */
 extern "C" void FreeStringBuffer__Q36nw4hbm3lyt7TextBoxFv(void *this_ptr) {
-#define mStringBuffer ((u8 *)this_ptr + 0xD4)
-#define mStringBufferSize ((u8 *)this_ptr + 0xF8)
 #define sTextAllocator lbl_8055DDF0
-    /* Free the object's string buffer and reset its pointer and size. */
-    void *buffer = *(void **)mStringBuffer;
-    if (buffer != NULL) {
-        MEMFreeToAllocator(sTextAllocator, buffer);
-        *(void **)mStringBuffer = NULL;
-        *(u16 *)mStringBufferSize = 0;
+    void **stringBuffer = (void **)((u8 *)this_ptr + 0xD4);
+    if (*stringBuffer != NULL) {
+        MEMFreeToAllocator(sTextAllocator, *stringBuffer);
+        *stringBuffer = NULL;
+        *(u16 *)((u8 *)this_ptr + 0xF8) = 0;
     }
-#undef mStringBuffer
-#undef mStringBufferSize
 #undef sTextAllocator
 }
 
