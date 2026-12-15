@@ -1366,15 +1366,11 @@ extern "C" void *OpenStream__Q34nw4r3snd18MemorySoundArchiveCFPviUlUl(void *arch
 extern u8 sSndMemorySoundArchiveCpp[];
 extern u8 sCannotOpenExtStreamMsg[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char* file, int line, const char* fmt, ...);
-/* Report the nw4hbm warning that MemorySoundArchive could not open an external
- * stream (snd_MemorySoundArchive.cpp line 189), then return failure (null). */
+/* nw4hbm::snd::MemorySoundArchive::OpenExtStream: a memory-backed archive has
+   no external stream, so report the warning (line 0xBD of snd_MemorySoundArchive.cpp) and return null. */
 extern "C" s32 memorySoundArchiveOpenExtStream(void) {
-#define kSourceFile sSndMemorySoundArchiveCpp
-#define kCannotOpenMsg sCannotOpenExtStreamMsg
-    Warning__Q26nw4hbm2dbFPCciPCce((const char*)kSourceFile, 0xBD, (const char*)kCannotOpenMsg);
+    Warning__Q26nw4hbm2dbFPCciPCce((const char*)sSndMemorySoundArchiveCpp, 0xBD, (const char*)sCannotOpenExtStreamMsg);
     return 0;
-#undef kCannotOpenMsg
-#undef kSourceFile
 }
 
 /* Constant getter in the nw4hbm sound subsystem: returns 32 (0x20). */
