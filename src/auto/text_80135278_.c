@@ -145,21 +145,21 @@ float fn_80135278(float *a, float *b, float *c) {
 #pragma dont_inline off
 
 /* RealName: PathFollower_ResetState. Restore a path follower's sample/tuning fields to defaults: 0.0f throughout and 1.0f at +0x10. */
-void resetPathFollowerState(Unk_80135278 *arg0) {
+/* Restore a path follower's sample and tuning fields to their defaults: 0.0f throughout and 1.0f at +0x10. */ void resetPathFollowerState(Unk_80135278 *follower) {
     float one, zero;
     zero = lbl_80561320;
     one = lbl_80561324;
-    arg0->unk_8 = zero;
-    arg0->unk_4 = 0;
-    arg0->unk_c = 0;
-    arg0->unk_20 = zero;
-    arg0->unk_24 = zero;
-    arg0->unk_10 = one;
-    arg0->unk_14 = zero;
-    arg0->unk_18 = zero;
-    arg0->unk_1c = zero;
-    arg0->unk_28 = 0;
-    arg0->unk_2c = 0;
+    follower->unk_8 = zero;
+    follower->unk_4 = 0;
+    follower->unk_c = 0;
+    follower->unk_20 = zero;
+    follower->unk_24 = zero;
+    follower->unk_10 = one;
+    follower->unk_14 = zero;
+    follower->unk_18 = zero;
+    follower->unk_1c = zero;
+    follower->unk_28 = 0;
+    follower->unk_2c = 0;
 }
 
 #pragma dont_inline on
