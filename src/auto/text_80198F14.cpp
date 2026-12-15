@@ -4333,13 +4333,13 @@ extern "C" void debugDrawCapsule(void* capsule) {
 extern int sTubeShapeVtable[64];
 extern "C" void* initCapsuleShape(void*, void*, s32);
 #pragma scheduling off
-extern "C" void** TubeShapeCtor(void** object) {
+/* TubeShape constructor: run the capsule-shape base initializer, then install the tube vtable. */ extern "C" void** TubeShapeCtor(void** shape) {
 #define BaseCtor initCapsuleShape
 #define DerivedVtable sTubeShapeVtable
     /* Construct a derived object: run the base initializer, then install the derived vtable. */
-    ((void* (*)(void*))BaseCtor)(object);
-    *object = &DerivedVtable;
-    return object;
+    ((void* (*)(void*))BaseCtor)(shape);
+    *shape = &DerivedVtable;
+    return shape;
 #undef BaseCtor
 #undef DerivedVtable
 }
