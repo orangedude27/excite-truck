@@ -684,7 +684,7 @@ extern void MlistSort(s32);
     }
     runUIFallbackCleanup();
 }
-void initSceneMaterials(void) {
+/* Scene-init step of WorldBeginCommon: sort the EB scene context's two material lists so their draw order is built; with no EB scene active, initialize the environment systems instead. */ void initSceneMaterials(void) {
     /* If an EB context is active, prepare its two subordinate resource lists; otherwise run the fallback cleanup. */
     if (gEBSceneContext != 0) {
         MlistSort(((s32 *)gEBSceneContext)[1]);
