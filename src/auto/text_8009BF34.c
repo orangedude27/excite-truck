@@ -29158,16 +29158,6 @@ s32 EUARTInit(void) {
     return 1;
 }
 
-/* Initializes EUART enable sentinel from console type (devkits only). */
-s32 fn_8009D000(void) {
-    if (!(OSGetConsoleType() & 0x10000000)) {
-        lbl_8055DCA4 = 0;
-        return 2;
-    }
-    lbl_8055DCA4 = 0xA5FF005A;
-    return 0;
-}
-
 // The evaluation-board UART driver (revolution/EUART/euart.c in the SDK; this
 // unit is C and does not include those headers).  The UART sits on the internal
 // EXI port, and its queue is written a byte at a time as 32-bit immediates.
@@ -29177,6 +29167,16 @@ typedef enum {
     EUART_ERROR_INVALID,// not enabled / not initialised / EXI busy
     EUART_ERROR_BUSY,   // the EXI peripheral could not be selected
 } EUARTError;
+
+/* Initializes EUART enable sentinel from console type (devkits only). */
+s32 fn_8009D000(void) {
+    if (!(OSGetConsoleType() & 0x10000000)) {
+        lbl_8055DCA4 = 0;
+        return 2;
+    }
+    lbl_8055DCA4 = 0xA5FF005A;
+    return 0;
+}
 
 enum {
     EUART_EXI_CHAN = 0,  // EXI_CHAN_0
