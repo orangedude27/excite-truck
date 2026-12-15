@@ -511,7 +511,7 @@ __declspec(section ".sdata") extern double lbl_80564C68;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_802B61E0(void) {
+void stampReferenceTime(void) {
     /* Store the current timer value in seconds at sRefSeconds. */
     s32 val = KERNEL_GetTimeMs();
     sRefSeconds = (float)val / gMsPerSecond;
@@ -546,7 +546,7 @@ extern int strcmp(const char *, const char *);
 /* Run the action of the track-editor debug view's dropdown control named *name.
  *
  * sDropdownTable is 4 ControlEntry records covering the two dropdowns:
- *   "layer_dropdown" (fn_802B61E0) and a nameless entry whose test isLayerChangeRequested
+ *   "layer_dropdown" (stampReferenceTime) and a nameless entry whose test isLayerChangeRequested
  *   accepts any "layer:<n>" text, then "brush_dropdown" (fn_802B6228) and its
  *   nameless "brush:<n>" test fn_802B5E8C.  An entry matches when its own name
  *   equals *name, or when it has no name and its test function accepts *name;
@@ -1660,7 +1660,7 @@ __declspec(section ".sdata") extern const char lbl_8055CEB0[];
  *   "layer_col"    - the column whose own 0x20-byte row is the template that
  *                    formatDebugTextEntry()/hudSetEntryText() write each line into
  * sRefSeconds is a pair of seconds: [1] a base stamp and [0] the reference
- * time fn_802B61E0() stores.  While (now - [1]) is still under [0] the panel
+ * time stampReferenceTime() stores.  While (now - [1]) is still under [0] the panel
  * lists every water layer of the current entry ("layer:%d" plus the name
  * fn_802B1C1C() answers), each pushed down one more row step -- or "No Layers"
  * when the entry has none.  Past that window only the selected layer
@@ -1693,7 +1693,7 @@ s32 rebuildDebugWaterLayerList(void) {
 #define kFormatS       lbl_8055CE70    /* "%s" */
 #define kPanelRoot     gDebugHandler    /* the "tedash.val" debug panel */
 #define kSelectedLayer lbl_8055FA28    /* layer picked from the drop-down */
-#define kRefSeconds    sRefSeconds    /* reference time, fn_802B61E0() */
+#define kRefSeconds    sRefSeconds    /* reference time, stampReferenceTime() */
 #define kBaseSeconds   ((f32 *)&sRefSeconds)[1] /* base stamp */
 #define kMsPerSecond   gMsPerSecond    /* 1000.0f */
 
