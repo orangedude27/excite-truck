@@ -259,7 +259,7 @@ extern float lbl_80561C58;
 extern float lbl_80561C4C;
 extern float lbl_80561C98;
 extern float lbl_80561C9C;
-extern void fn_802E8518(void);
+extern void centerControllerSteering(void);
 typedef struct Unk8017Object Unk8017Object;
 typedef struct Unk8017VTable {
     void (*unk_0x0[32])(void);
@@ -774,7 +774,7 @@ extern float lbl_80561C60;
             float absScaledX = __fabs(scaledX);
             RjoySetRumbleLevel(*(int *)((char *)obj + 8), lbl_80561C60 * absScaledX, absY);
         }
-    } else ((void (*)(int))fn_802E8518)(*(int *)((char *)obj + 8));
+    } else ((void (*)(int))centerControllerSteering)(*(int *)((char *)obj + 8));
 }
 #pragma pop
 /* Single-precision absolute value (computed in double, then rounded back to float). */
@@ -1355,7 +1355,7 @@ void fn_8017FF4C(f32 dt) {
                 player->pad30C[4] = dt;
                 player->pad30C[3] = dt;
                 if (player->axStackHead >= 0) {
-                    ((void (*)(s32))fn_802E8518)(player->axStackHead);
+                    ((void (*)(s32))centerControllerSteering)(player->axStackHead);
                 }
             }
         }
@@ -1956,7 +1956,7 @@ float fn_80181568(void *driver) {
 #undef MAX_STAT
 }
 
-extern void fn_802E8518(void);
+extern void centerControllerSteering(void);
 extern float lbl_80561C98;
 extern float lbl_80561C9C;
 /* Normalize the stat at +0x1C as (1.1 - 1.2 * value), then clamp to [0,1]
@@ -2023,7 +2023,7 @@ void fn_80181700(void *self, int flag) {
     if (flag != 0) return;
     stackHead = *(int *)((char *)self + 8);
     if (stackHead < 0) return;
-    ((void (*)(int))fn_802E8518)(stackHead);
+    ((void (*)(int))centerControllerSteering)(stackHead);
 }
 
 /* Stop the sound/event on a slot when it is valid and its owner is not type 0x11. */

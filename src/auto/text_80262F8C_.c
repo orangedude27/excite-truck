@@ -134,7 +134,7 @@ void fn_8026311C(void) {
     extern void *loadFontTexture(void *);
     extern s32 Abend_Panic(void *, ...);
     extern void writeMemCardSaveImage(void);
-    extern void fn_802E8518(s32);
+    extern void centerControllerSteering(s32);
     extern s32 fn_802E8D84(void);
     extern const u8 lbl_802FA6E8[];
     extern const u8 lbl_80345FD0[];
@@ -318,7 +318,7 @@ void fn_8026311C(void) {
         }
         i = 0;
         while (i < countConnectedPads()) {
-            fn_802E8518(i);
+            centerControllerSteering(i);
             i += 1;
         }
         activeMenuPage = 0;

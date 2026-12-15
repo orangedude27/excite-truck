@@ -30,7 +30,7 @@ void fn_801DCEDC(int arg0, float arg1);
 extern float lbl_804305D4[];
 extern float lbl_80430700[];
 extern float lbl_80561B48;
-void fn_802E8518(int arg0);
+void centerControllerSteering(int arg0);
 extern int lbl_8055E3C0;
 extern unsigned char physicsReadyFlag;
 int isReplayPlayback(void);
@@ -143,7 +143,7 @@ void centerAllControllerSteering(void) {
     /* Center the steering value of each of the four controllers. */
     controller = 0;
     do {
-        fn_802E8518(controller);
+        centerControllerSteering(controller);
         controller += 1;
     } while (controller < 4);
 }

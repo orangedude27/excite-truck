@@ -725,7 +725,7 @@ unsigned char RjoyIsPadConnected(int controller) {
 
 /* Center a controller's steering: feed a zero input to the rumble-level converter
  * so it stores the small centering level in that controller's state record. */
-void fn_802E8518(int controllerIndex) {
+void centerControllerSteering(int controllerIndex) {
 #define RJOY_ZERO lbl_80565164 /* 0.0f */
     RjoySetRumbleLevel(controllerIndex, RJOY_ZERO, RJOY_ZERO);
 #undef RJOY_ZERO
