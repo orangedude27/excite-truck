@@ -79,13 +79,13 @@ void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
 }
 #pragma scheduling on
 /* Release the UI font loaded by loadUiFont: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */
-void unloadUiFont(void) {
+/* Release the UI font loaded by loadUiFont: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */ void unloadUiFont(void) {
 #define uiFont uiFontHandle
 #define uiFontLoaded sUiFontLoaded
 #define releaseFontTexture releaseFontBlock
-    int value = *(volatile int *)&uiFont;
+    int font = *(volatile int *)&uiFont;
     uiFontLoaded = 0;
-    if (value != 0)
+    if (font != 0)
         releaseFontTexture();
     uiFont = 0;
 #undef releaseFontTexture
