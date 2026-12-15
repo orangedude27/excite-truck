@@ -752,7 +752,7 @@ void fn_802B2C34(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 #pragma scheduling invalid_target
-/* Draws every group of a material set (a group array with its count at +4): resets the per-frame "gobjects"/"gobject-tris" debug counters, then has each group update its instance transforms and draw its queued geometry. Used by the scene transition (fn_802B016C) and the debug draw pass (fn_802B0218). */ void drawMaterialSetGroups(int *arg0) {
+/* Draws every group of a material set (a group array with its count at +4): resets the per-frame "gobjects"/"gobject-tris" debug counters, then has each group update its instance transforms and draw its queued geometry. Used by the scene transition (drawBracketedMaterialSetScene) and the debug draw pass (fn_802B0218). */ void drawMaterialSetGroups(int *arg0) {
     int *container = arg0;
     int groupIndex;
     gDebugObjectCount = 0;

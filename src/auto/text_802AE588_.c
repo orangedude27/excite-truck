@@ -1371,7 +1371,7 @@ void fn_802B0144(void) {
 
 /* Bracketed scene/state transition: set up GPU state, then load the active
  * material set's cached field data and caches around an intermediate update. */
-void fn_802B016C(void) {
+void drawBracketedMaterialSetScene(void) {
 #define matFieldData lbl_8055F974 /* active material set +0x4 */
 #define matCacheData lbl_8055F978 /* active material set +0x8 */
 #define BeginScene   enableCpuLighting

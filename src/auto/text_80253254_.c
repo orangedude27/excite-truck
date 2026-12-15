@@ -2117,7 +2117,7 @@ extern void drawCarPreviewMode1(void *, s32, float);
 extern void MRModel_SetInstanceTransform(s32, void *);    /* set a model's transform */
 extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32); /* set a model's transform */
 extern void fn_802AEB3C(void *);
-extern void fn_802B016C(void);
+extern void drawBracketedMaterialSetScene(void);
 extern s32 DrawList_BeginAlphaOverlay(s32);             /* start drawing to the screen */
 extern void DrawList_EndAlphaOverlay(void);           /* and show it */
 extern u8 setViewRangeEnabled(u8);               /* global scale on/off, returns old */
@@ -2204,7 +2204,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
 
     if (sCurrentUiView != 0) {
         fn_802AEB3C(model->modelMtx);
-        fn_802B016C();
+        drawBracketedMaterialSetScene();
     }
 
     if (model->mode == 0 &&
