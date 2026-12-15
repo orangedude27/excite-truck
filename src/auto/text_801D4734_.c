@@ -2343,13 +2343,13 @@ void initRingMasterASE(UnkStruct_801D701C *element) {
     element->state = 0;
 }
 #pragma scheduling reset
-int deleteRingMasterASE(int arg0, int arg1) {
+/* RingMaster_ASE vtable delete slot: clear the element's state field at +0x4 and, if freeFlag > 0, free it via MemFreeRing; return the element. */ int deleteRingMasterASE(int element, int freeFlag) {
     /* Clear the object's field at +0x4; optionally free the object. */
-    if (arg0 != 0) {
-        ((int *)arg0)[1] = 0;
-        if (arg1 > 0) fn_80128668();
+    if (element != 0) {
+        ((int *)element)[1] = 0;
+        if (freeFlag > 0) fn_80128668();
     }
-    return arg0;
+    return element;
 }
 
 #pragma cplusplus on
