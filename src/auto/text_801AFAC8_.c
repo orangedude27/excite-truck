@@ -13,7 +13,10 @@ extern char lbl_803359E0[];
 #define memFree          freeNewArrayBlock
 #define ALLOC_HEADER_SIZE 0x10
 
-#pragma opt_strength_reduction off
+typedef struct TireEntry {
+    unsigned int w[25];
+} TireEntry;
+
 volatile unsigned int fn_801AFAC8(void)
 {
   int temp;
