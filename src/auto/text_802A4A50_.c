@@ -1321,12 +1321,12 @@ extern f32 lbl_8056485C;
 extern f32 kDefaultRangeMax;
 s32 generateEffectSamples(void *, f32, f32, f32);
 #pragma scheduling off
-s32 initRainEmitter(s32 *arg0) {
+/* Initialize the rain system: write the random-sample config (spread=1.0, primary range [0.5, kDefaultRangeMax], zero defaults) then generate the rain particles. */ s32 initRainEmitter(s32 *rainSystem) {
     f32 zero = lbl_80564858;
     f32 unit = lbl_8056485C;
     f32 half = lbl_80564850;
     f32 rangeMax = kDefaultRangeMax;
-    f32 *config = (f32 *)arg0;
+    f32 *config = (f32 *)rainSystem;
     /* Set up an effect's random-sample config (scale, primary range and
      * defaults) and generate its entries. */
     config[5] = unit;
@@ -1338,7 +1338,7 @@ s32 initRainEmitter(s32 *arg0) {
     config[14] = zero;
     config[15] = unit;
     config[16] = zero;
-    return generateEffectSamples(arg0, rangeMax, half, unit);
+    return generateEffectSamples(rainSystem, rangeMax, half, unit);
 }
 #pragma scheduling on
 extern f32 lbl_805648A4;
