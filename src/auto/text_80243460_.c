@@ -346,7 +346,7 @@ extern void fn_80221E7C(void);
 extern s32 releaseFontBlock(char*);
 extern s32 releaseImageArt(char*);
 extern char sMenuListVTable[];
-s32 MenuList_deletingDestructor(s32 object, s32 deleteFlag) {
+/* Scalar deleting destructor for MenuListObject (sMenuListVTable slot +0x8): free the non-null object through the pool allocator when deleteFlag is positive, then return it. */ s32 MenuList_deletingDestructor(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
