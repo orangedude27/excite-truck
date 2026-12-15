@@ -530,33 +530,10 @@ void GXInitLightAttnA_801BFEBC(void *lightObj, float aa, float ab, float ac) {
 
 #pragma push
 #pragma processor 750
-void fn_801BFECC(void *arg0, void *arg1) {
-    int a11, a10, a9, a8, a7, a6, a5, a4, a3, a2, a1, a0;
-    a3 = *(volatile int *)((char *)arg1 + 0x0C);
-    a4 = *(volatile int *)((char *)arg1 + 0x10);
-    a2 = *(volatile int *)((char *)arg1 + 0x08);
-    a1 = *(volatile int *)((char *)arg1 + 0x04);
-    a0 = *(volatile int *)((char *)arg1 + 0x00);
-    a5 = *(volatile int *)((char *)arg1 + 0x14);
-    a6 = *(volatile int *)((char *)arg1 + 0x18);
-    a7 = *(volatile int *)((char *)arg1 + 0x1C);
-    a8 = *(volatile int *)((char *)arg1 + 0x20);
-    a9 = *(volatile int *)((char *)arg1 + 0x24);
-    a10 = *(volatile int *)((char *)arg1 + 0x28);
-    a11 = *(volatile int *)((char *)arg1 + 0x2C);
-    *(int *)((char *)arg0 + 0x3C) = a0;
-    *(int *)((char *)arg0 + 0x40) = a1;
-    *(int *)((char *)arg0 + 0x44) = a2;
-    *(int *)((char *)arg0 + 0x48) = a3;
-    *(int *)((char *)arg0 + 0x4C) = a4;
-    *(int *)((char *)arg0 + 0x50) = a5;
-    *(int *)((char *)arg0 + 0x54) = a6;
-    *(int *)((char *)arg0 + 0x58) = a7;
-    *(int *)((char *)arg0 + 0x5C) = a8;
-    *(int *)((char *)arg0 + 0x60) = a9;
-    *(int *)((char *)arg0 + 0x64) = a10;
-    *(int *)((char *)arg0 + 0x68) = a11;
-    ((void (*)(void *, void *, int, int, int, int, int, int))updateNodeTransform)(arg0, arg1, a10, a9, a8, a7, a6, a5);
+void fn_801BFECC(void *arg0, const void *arg1) {
+    struct Mtx12 { int v[12]; };
+    *(struct Mtx12 *)((char *)arg0 + 0x3C) = *(const struct Mtx12 *)arg1;
+    ((void (*)(void *))updateNodeTransform)(arg0);
 }
 #pragma pop
 static inline void inline_transform_vec(float *out, const float *in, const float *m) {
