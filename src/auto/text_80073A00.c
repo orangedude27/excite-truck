@@ -1575,7 +1575,7 @@ extern void fn_8006E6E4(void *p_queue);
 extern void GKI_shutdown(void);
 
 
-extern void fn_8006EAD0(void);
+extern void gkiSchedLock(void);
 
 
 extern void fn_8006EAD4(void);
@@ -1915,7 +1915,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     extern u32 lbl_80560D18;
     extern u32 lbl_80560D20;
     memset(btaDmControlBlock, 0, 0x104);
-    fn_8006EAD0();
+    gkiSchedLock();
     fn_8007143C(1, (u32)&lbl_80560D18);
     fn_8007143C(2, (u32)&lbl_80560D20);
     fn_8006EAD4();
@@ -1941,7 +1941,7 @@ void postBtaDisableEvent(void) {
 
 u8 btmIsDeviceUp(void);
 u8 btaDmIsDeviceUp(void) {
-#define GkiSchedLock   fn_8006EAD0
+#define GkiSchedLock   gkiSchedLock
 #define BtmIsDeviceUp  btmIsDeviceUp
 #define GkiSchedUnlock fn_8006EAD4
     u8 result;
@@ -2050,7 +2050,7 @@ u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted) {
             trustedIndex++;
         }
     }
-    fn_8006EAD0();
+    gkiSchedLock();
     secResult = ((BOOLEAN (*)(BD_ADDR, DEV_CLASS, BD_NAME, BD_FEATURES,
                            UINT32 *, LINK_KEY))BTM_SecAddDevice)(
         bd_addr, 0, 0, 0, serviceMask, link_key);
@@ -2061,7 +2061,7 @@ u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted) {
 /* Delete a BTM security device record by BD address under the BTE lock. */
 u8 wudDeleteSecDevice(u8 *bd_addr) {
     u8 deleteResult;
-    fn_8006EAD0();
+    gkiSchedLock();
     deleteResult = BTM_SecDeleteDevice(bd_addr);
     fn_8006EAD4();
     return deleteResult == 0;

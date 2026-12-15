@@ -1541,7 +1541,7 @@ static void gki_remove_pool_from_list_del(UINT8 pool_id) {
 #pragma pop
 #pragma pop
 
-void fn_8006EAD0(void);
+void gkiSchedLock(void);
 
 void fn_8006EAD4(void);
 
@@ -2002,7 +2002,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
  * request with the security mask and application callback. */
 void BTA_HhEnable(u8 sec_mask, void *p_cback) {
     u8 *p_msg;
-    fn_8006EAD0();
+    gkiSchedLock();
     fn_8007143C(0x17, (u32)&lbl_80560D28);
     fn_8006EAD4();
     p_msg = GKI_getbuf(0x34);

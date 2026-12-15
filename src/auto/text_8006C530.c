@@ -4206,13 +4206,13 @@ void GKI_shutdown(void) {
 /* GkiSchedLock: no-op scheduler-lock stub.  This build pins all Bluetooth work
  * to one fiber, so locking the scheduler does nothing; BTM code still brackets
  * state reads with it for symmetry with the other GKI ports. */
-/* No-op callback in the Wii runtime glue; no action required. */ /* No-op callback in the Wii runtime glue; no action required. */ void fn_8006EAD0(void) {
+/* No-op callback in the Wii runtime glue; no action required. */ /* No-op callback in the Wii runtime glue; no action required. */ void gkiSchedLock(void) {
 }
 
 /* GKI_sched_unlock (revolution/BTE/gki/common/gki.h:465): no-op scheduler-unlock
  * stub.  This Revolution GKI port runs all Bluetooth work on a single PPC task,
  * so there is no context switch to re-enable; the BTA/stack code still pairs it
- * with GKI_sched_lock (fn_8006EAD0) around shared state the way the SDK's
+ * with GKI_sched_lock (gkiSchedLock) around shared state the way the SDK's
  * rvl/gki_ppc.c does. */
 void fn_8006EAD4(void) {
     return;
@@ -6229,7 +6229,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     extern u32 lbl_80560D18;
     extern u32 lbl_80560D20;
     memset(btaDmControlBlock, 0, 0x104);
-    fn_8006EAD0();
+    gkiSchedLock();
     fn_8007143C(1, (u32)&lbl_80560D18);
     fn_8007143C(2, (u32)&lbl_80560D20);
     fn_8006EAD4();
@@ -6255,7 +6255,7 @@ void postBtaDisableEvent(void) {
 
 u8 btmIsDeviceUp(void);
 u8 btaDmIsDeviceUp(void) {
-#define GkiSchedLock   fn_8006EAD0
+#define GkiSchedLock   gkiSchedLock
 #define BtmIsDeviceUp  btmIsDeviceUp
 #define GkiSchedUnlock fn_8006EAD4
     u8 result;
@@ -6364,7 +6364,7 @@ u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted) {
             trustedIndex++;
         }
     }
-    fn_8006EAD0();
+    gkiSchedLock();
     secResult = ((BOOLEAN (*)(BD_ADDR, DEV_CLASS, BD_NAME, BD_FEATURES,
                            UINT32 *, LINK_KEY))BTM_SecAddDevice)(
         bd_addr, 0, 0, 0, serviceMask, link_key);
@@ -6375,7 +6375,7 @@ u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted) {
 /* Delete a BTM security device record by BD address under the BTE lock. */
 u8 wudDeleteSecDevice(u8 *bd_addr) {
     u8 deleteResult;
-    fn_8006EAD0();
+    gkiSchedLock();
     deleteResult = BTM_SecDeleteDevice(bd_addr);
     fn_8006EAD4();
     return deleteResult == 0;
@@ -7507,7 +7507,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
  * request with the security mask and application callback. */
 void BTA_HhEnable(u8 sec_mask, void *p_cback) {
     u8 *p_msg;
-    fn_8006EAD0();
+    gkiSchedLock();
     fn_8007143C(0x17, (u32)&lbl_80560D28);
     fn_8006EAD4();
     p_msg = GKI_getbuf(0x34);
