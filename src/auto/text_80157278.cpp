@@ -3991,10 +3991,10 @@ extern "C" void copyBonusTrackerValue(void *trackerAddress) {
     getLocalizedText(stuntTypeTextKeys[object->GetType()]);
 }
 
-extern void* lbl_8032E7F8[];
+extern void* sSuperStuntTypeTextKeys[];
 /* Looks up the stunt name for the object's type and passes it to the string/label handler. */
 extern "C" void fn_8015D6FC(Unk8015A368C* object) {
-    getLocalizedText(lbl_8032E7F8[object->GetType()]);
+    getLocalizedText(sSuperStuntTypeTextKeys[object->GetType()]);
 }
 
 extern void* stuntFinalStatsTextKeys[];
