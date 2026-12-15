@@ -532,10 +532,10 @@ extern "C" int initParticleSim(int, int, int, int, int);
 }
 
 /* Destroys a J2DAnmTexPatternTIMGPointer object and frees its storage. */
-extern "C" void destroyTexPatternAnimation(int object) {
-    if (object != 0) {
-        __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(object, 0);
-        fn_80128668(object);
+/* Destroys a J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer animation object (frees its array block) and frees the object itself. */ extern "C" void destroyTexPatternAnimation(int texPatternAnim) {
+    if (texPatternAnim != 0) {
+        __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(texPatternAnim, 0);
+        fn_80128668(texPatternAnim);
     }
 }
 
