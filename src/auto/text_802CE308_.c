@@ -9,7 +9,7 @@ extern float lbl_8055FCD4;
 extern double lbl_80564F68;
 /* Static initializer: register the tracked node, set a config color, and cache
  * the tangent of a fixed angle as a float. */
-void fn_802CE308(void) {
+void initRedColorAndTanCache(void) {
 #define trackedNode  lbl_8055FCC8
 #define configColor  lbl_8055FCD0
 #define tangentValue lbl_8055FCD4
@@ -30,5 +30,5 @@ void fn_802CE308(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802CE308_0)(void) = fn_802CE308;
+__declspec(section ".ctors") void (* const _ctor_fn_802CE308_0)(void) = initRedColorAndTanCache;
 #pragma force_active reset

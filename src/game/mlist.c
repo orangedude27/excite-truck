@@ -1,6 +1,6 @@
 // mlist — material/model list ("mlist: unhandled priority %d").
 // Recovered TU window 0x802CCBC0..0x802CE308+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_802CE308 (+ .ctors slot 0x802ED5B0) remains in
+// Static-init thunk initRedColorAndTanCache (+ .ctors slot 0x802ED5B0) remains in
 // auto/text_802CE308_.c pending a promotion pass.
 extern void *gCurrentMlistContext;
 extern int getTextureSlotFilter(int);
