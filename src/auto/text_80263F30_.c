@@ -1125,7 +1125,7 @@ void updateCreditsCountdownItem(void *item) {
     }
 }
 
-int handleCreditsSkip(void) {
+/* Credits skip handler: when a transition is pending or the credits are skippable, request a fade-out (-1) and report handled (1); otherwise suppress the UI key sound and report 0. */ int handleCreditsSkip(void) {
     /* Gate on creditsAdvanceRequested: when a transition is pending, submit -1 and
      * report 1; otherwise raise the ready flag and report 0. */
     if (creditsAdvanceRequested() != 0) {
