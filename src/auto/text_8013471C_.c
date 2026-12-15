@@ -678,8 +678,8 @@ void* fn_80135108(void) {
     return aiCarCount;
 }
 
+/* Free ptr via operator delete (fn_80128668, mode-3 pool) when it is non-null and count is positive; return ptr unchanged. */
 s32 freeCppObjectWhenCountPositive(s32 ptr, s32 count) {
-    /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) {
         fn_80128668();
     }
