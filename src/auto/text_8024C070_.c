@@ -43,7 +43,6 @@ typedef struct {
     int cnt;
     int *out;
 } CircularQueue;
-typedef CircularQueue Fn8024C2C4Queue;
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
