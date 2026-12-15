@@ -459,11 +459,11 @@ void AppMain(void) {
     endFrameHook();
 }
 
-/* Copy a name into the 32-byte global selection string, truncating with a NUL if the source fills the buffer so the result is always terminated. */ void setSelectionString(const char* source) {
+/* Copy a name into the 32-byte global selection string, truncating with a NUL if the source fills the buffer so the result is always terminated. */ /* Copy a name into the 32-byte global selection string, truncating with a NUL if the source fills the buffer so the result is always terminated. */ void setSelectionString(const char* name) {
     int remaining = 0x20;
     volatile char* destination = (volatile char*)&lbl_8034EC58;
 
-    while ((*destination++ = *source++) != '\0') {
+    while ((*destination++ = *name++) != '\0') {
         if (--remaining > 0) {
             continue;
         }
