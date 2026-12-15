@@ -44,7 +44,7 @@ typedef struct TreeShadowListPool {
 } TreeShadowListPool;
 
 /* Pool of 0x54-byte "roadobject[]" records (global lbl_8055FA78), built by
- * fn_802BA348, filled by fn_802BA010 and destroyed by destroyRoadObjectPool. */
+ * buildFallbackRoadObjectList, filled by fn_802BA010 and destroyed by destroyRoadObjectPool. */
 typedef struct RoadObjectPool {
     int items;     /* 0x00: base of the 0x54-byte record array */
     int usedCount; /* 0x04: number of records handed out so far */
@@ -53,7 +53,7 @@ typedef struct RoadObjectPool {
 } RoadObjectPool;
 #define gRoadObjectPool lbl_8055FA78
 /* One record of the "roadobject[]" pool (0x54 bytes): a racing-line road piece.
- * fn_802BA348 (XLAddRacingLines) builds the pool, fn_802BA010 hands the records
+ * buildFallbackRoadObjectList (XLAddRacingLines) builds the pool, fn_802BA010 hands the records
  * out in order and links each into the texture entry's list at +0xC through the
  * record's own +0x10 link; destroyRoadObjectPool destroys the pool. */
 typedef struct RoadObject {
@@ -1241,7 +1241,7 @@ extern "C" char lbl_8034A9D0[];
 extern "C" char lbl_8034A9E4[];
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" void fn_802BA348(void) {
+extern "C" void buildFallbackRoadObjectList(void) {
     struct Dummy { virtual void v0(); virtual void *v1(int); };
     struct {
         char *name;

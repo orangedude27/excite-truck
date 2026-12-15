@@ -237,7 +237,7 @@ extern void drawBatchedStaticGobs(void);
 
 #pragma scheduling on
 void resetRoadRecordCount(void);
-void fn_802BA348(void);
+void buildFallbackRoadObjectList(void);
 void finalizeListNodePool(void);
 void initObjectGridPool(void);
 #pragma scheduling invalid_target
@@ -248,7 +248,7 @@ void initObjectGridPool(void);
 void initWorldGrids(void) {
     resetRoadRecordCount();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0) {
-        fn_802BA348();
+        buildFallbackRoadObjectList();
     }
     finalizeListNodePool();
     initObjectGridPool();
