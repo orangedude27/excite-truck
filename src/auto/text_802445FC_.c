@@ -94,12 +94,12 @@ void fn_80244738(void) {
 }
 
 /* Load race.res and cache timing/state on the arg object. */
-void loadRaceResAndStartTipsOverlay(void *arg0) {
+/* Wait for race.res to finish loading, set up the tips overlay from the text object's contest entry (+0x18) and difficulty param (+0x1C), then record the overlay start time (ms) at +0x20. */ void loadRaceResAndStartTipsOverlay(void *textObj) {
     extern int sRaceResName[];
 #define raceResName sRaceResName
     WaitForNamedResource(&raceResName);
-    setupTipsOverlay(*(int *)((char *)arg0 + 0x18), *(int *)((char *)arg0 + 0x1C));
-    *(int *)((char *)arg0 + 0x20) = KERNEL_GetTimeMs();
+    setupTipsOverlay(*(int *)((char *)textObj + 0x18), *(int *)((char *)textObj + 0x1C));
+    *(int *)((char *)textObj + 0x20) = KERNEL_GetTimeMs();
 #undef raceResName
 }
 
