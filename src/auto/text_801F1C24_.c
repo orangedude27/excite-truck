@@ -125,13 +125,13 @@ void fn_801F1D68(void) {
 #undef GenericVtable
 }
 
-/* Register the PointFacing class: allocate its 4-byte registry slot and install its vtable. */ void *createPointFacing(void) {
-    /* Allocate a PointFacing instance and point it at its vtable. */
-    void **slot = (void **)operatorNew(4, (void *)&pointFacingAllocTag);
-    if (slot != 0) {
-        *slot = (void *)pointFacingVtable;
+void *createPointFacing(void) {
+    /* Allocate a 4-byte PointFacing tagged "PointFacing" and install its vtable. */
+    void **pointFacing = (void **)operatorNew(4, (void *)&pointFacingAllocTag);
+    if (pointFacing != 0) {
+        *pointFacing = (void *)pointFacingVtable;
     }
-    return (void *)slot;
+    return (void *)pointFacing;
 }
 
 #pragma scheduling invalid_target
