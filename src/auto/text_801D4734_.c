@@ -271,10 +271,10 @@ int fn_801D4904(int sequence) {
     return fn_801D5A24(sequence);
 }
 
-/* Action-sequence test wrapper: forwards to fn_801D5A2C, which looks the
+/* Action-sequence test wrapper: forwards to testRegisteredActionSequence, which looks the
  * sequence up in the registered list and runs its test. */
 void fn_801D4908(void) {
-    fn_801D5A2C();
+    testRegisteredActionSequence();
 }
 
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
@@ -1190,7 +1190,7 @@ int fn_801D5A24(int sequence) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_801D5A2C(void *actionSequence, int testArg1, int testArg2) {
+int testRegisteredActionSequence(void *actionSequence, int testArg1, int testArg2) {
 #define gActionSequenceList actionSequenceList
 #define ActionSequence_test testActionSequenceElements
     /* If the action sequence is registered, test its sub-elements with the two arguments; otherwise return 0. */
