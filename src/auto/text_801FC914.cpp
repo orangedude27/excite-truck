@@ -133,7 +133,7 @@ void updateDronePools(void*, float);
 void updatePathPools(void*, float);
     float fabs(float);
     void drawDronePoolTable(void*);
-          void* fn_801FCED8(void*, int);
+          void* deleteSmallDronePathSegment(void*, int);
     void* operatorNew(int, const char*);
     void fn_8002F53C(void*, void*, void*, int, int);
     void addSmallDronePathSegment(void*, int, int);
@@ -387,7 +387,7 @@ extern "C" void fn_801FCB40(void *arg0, float farg0)
   PSVECCrossProduct((const Vec *) (a + 0x24), (const Vec *) (a + 0xC), (Vec *) (a + 0x18));
 }
 #pragma pop
-extern "C" void* fn_801FCED8(void* object, int deleteFlag) {
+extern "C" void* deleteSmallDronePathSegment(void* object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668(object);
@@ -1969,11 +1969,11 @@ check:
 extern "C" void* __array_delete(void*, void*, int, int);
 #pragma dont_inline on
 /* Destroy SHMainMenu: tear down the subobject at offset 0xE08, then destroy the
- * 0x20 inline elements at offset 4 (0x70 bytes each) using fn_801FCED8 as the
+ * 0x20 inline elements at offset 4 (0x70 bytes each) using deleteSmallDronePathSegment as the
  * element destructor (__array_delete runs the destructor over the array). */
 SHMainMenu::~SHMainMenu() {
     destroyPathPools((char *)this + 0xE08, -1);
-    __array_delete((char *)this + 4, (void *)fn_801FCED8, 0x70, 0x20);
+    __array_delete((char *)this + 4, (void *)deleteSmallDronePathSegment, 0x70, 0x20);
 }
 #pragma dont_inline on
 /* Deleting destructor for SHMainMenu: destroys the subobject at offset 0x1008,
@@ -2026,7 +2026,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
         manager = operatorNew(0x10CC, lbl_8033B86C);
         if (manager != 0) {
             *(void **)manager = (void *)lbl_8033B898;
-            fn_8002F53C((char *)manager + 4, (void *)fn_801FF0D4, (void *)fn_801FCED8, 0x70, 0x20);
+            fn_8002F53C((char *)manager + 4, (void *)fn_801FF0D4, (void *)deleteSmallDronePathSegment, 0x70, 0x20);
             *(int *)((char *)manager + 0xE04) = 0;
             fn_801FF354((char *)manager + 0xE08);
         }
@@ -2037,7 +2037,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
 }
 #pragma pop
 /* Array-element constructor passed to fn_8002F53C alongside the deleting
- * destructor fn_801FCED8 when the small DroneManager builds its path array
+ * destructor deleteSmallDronePathSegment when the small DroneManager builds its path array
  * (32 elements of 0x70 bytes). Zero the first two words of each new segment. */
 extern "C" void fn_801FF0D4(void* segment) {
     *(int*)segment = 0;
