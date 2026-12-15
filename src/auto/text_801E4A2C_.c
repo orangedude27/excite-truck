@@ -14,7 +14,7 @@ extern s32 fn_80128668(s32 *);
 extern s32 releaseStamp(s32);
 extern s32 gxCanvasStringWidth(const char *);
 extern s32 stampGetOffsets(s32, s32 *, s32 *);
-extern s32 fn_802C501C(void);
+extern s32 defaultCanvasCharWidth(void);
 extern s32 stampGetHeight(s32);
 extern void drawFormattedText(s32, s32, s32, s32, s32, const char *, ...);
 /* "%s" in .sdata, the only format the counted-string drawer drawCountedTextLine needs.
@@ -75,7 +75,7 @@ s32 fontAscent(s32 *fontObject) {
         stampGetOffsets(*fontObject, &scratch, &width);
         return width;
     }
-    return fn_802C501C();
+    return defaultCanvasCharWidth();
 }
 #pragma scheduling on
 /* Returns the baseline offset of a bitmap font: its image height minus the

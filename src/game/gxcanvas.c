@@ -1532,7 +1532,7 @@ extern unsigned int strlen(const char *);
 unsigned int gxCanvasStringWidth(const char *text) { return strlen(text) * CANVAS_CHAR_WIDTH; }
 
 /* The canvas font's character height/width. */
-int fn_802C501C(void) {
+int defaultCanvasCharWidth(void) {
     /* Return the canvas font's fixed character width in pixels. */
     return CANVAS_CHAR_WIDTH;
 }
