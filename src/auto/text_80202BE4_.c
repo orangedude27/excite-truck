@@ -772,7 +772,7 @@ void fn_80203C50(unsigned int arg0)
     numberedTextures->count = 0;
 }
 extern void gxSetDrawState(void*);
-void setupCarPreviewScreen(void) {
+/* Set up the screen for a UI car preview: draw the shadow/SWL-map overlay, bind the environment texture into GX, then restore the normal draw mode. Caller arguments are ignored. */ void setupCarPreviewScreen(void) {
     /* Set up the screen before drawing a UI car preview: draw the shadow/SWL map
      * for this view, bind its environment texture into GX, then restore the
      * normal draw mode. Arguments the callers pass are intentionally ignored. */
