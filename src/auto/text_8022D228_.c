@@ -310,17 +310,17 @@ void fn_8022DB34(void *gauge, char *text) {
 }
 #pragma pop
 /* Initialize a repeating counter/timer object. */
-void initTagProcessorFields(void *obj, int field0, int field4, int step, int field14) {
-    *(int *)obj = field0;
-    *(int *)((char *)obj + 4) = field4;
-    *(int *)((char *)obj + 0x10) = step;
-    *(int *)((char *)obj + 8) = step;
-    while (*(int *)((char *)obj + 8) < 5) {
-        *(int *)((char *)obj + 8) += *(int *)((char *)obj + 0x10);
+/* Initialize a wide-tag-processor object: store its two text pointers, set the tab step and derive the counter as the first multiple of tabStep that is >= 5, then clear the trailing fields. */ void initTagProcessorFields(void *processor, int textA, int textB, int tabStep, int extra) {
+    *(int *)processor = textA;
+    *(int *)((char *)processor + 4) = textB;
+    *(int *)((char *)processor + 0x10) = tabStep;
+    *(int *)((char *)processor + 8) = tabStep;
+    while (*(int *)((char *)processor + 8) < 5) {
+        *(int *)((char *)processor + 8) += *(int *)((char *)processor + 0x10);
     }
-    *(int *)((char *)obj + 0x14) = field14;
-    *(int *)((char *)obj + 0xC) = 0;
-    *(char *)((char *)obj + 0x18) = 0;
+    *(int *)((char *)processor + 0x14) = extra;
+    *(int *)((char *)processor + 0xC) = 0;
+    *(char *)((char *)processor + 0x18) = 0;
 }
 
 int fn_8022DB94(int object, int deleteFlag) {
