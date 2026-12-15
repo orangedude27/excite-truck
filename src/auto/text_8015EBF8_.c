@@ -888,14 +888,14 @@ extern f32 velocityStep;
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation on
-void copyAndAdvanceObject(void * __restrict arg0, void * __restrict arg1)
+/* Copy a 0x30-byte motion object (6-float rotation, velocity, position) and advance its position by velocity * 3.1. */
+void copyAndAdvanceObject(void * __restrict dstParam, void * __restrict srcParam)
 {
   typedef struct { f32 x, y, z; } Vec3_;
   typedef struct { f32 m[6]; } Mat6_;
   typedef struct { Mat6_ rot; Vec3_ vel; Vec3_ pos; } Obj_;
-  Obj_ *dst = (Obj_ *)arg0;
-  const Obj_ *src = (const Obj_ *)arg1;
-  f32 scale;
+  Obj_ *dst = (Obj_ *)dstParam;
+  const Obj_ *src = (const Obj_ *)srcParam;
   f32 newX, newY, newZ;
 
   dst->vel = src->vel;
