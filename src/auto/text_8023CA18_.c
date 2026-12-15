@@ -340,7 +340,7 @@ extern "C" void fn_80128668(void *);
 #undef freeCppObject
 #pragma scheduling on
 #pragma cplusplus off
-void openSoundOptionsMenu(void) {
+/* Open the sound settings menu: flag it as loading, build the "sound.lyt" layout, then flag it as ready. */ void openSoundOptionsMenu(void) {
     /* Open the sound settings menu: flag it as loading, build the "sound.lyt"
      * layout, then flag it as ready. */
     #define SOUND_MENU_STATE  sSoundMenuState  /* s32 menu state: 0 = loading, 2 = ready */
