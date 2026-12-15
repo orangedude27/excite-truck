@@ -2071,12 +2071,12 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F8114(void *self, 
     return self;
 }
 
-extern "C" s32 deleteObjectIfDeleting21(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator when the delete flag is positive, then return it. */ extern "C" s32 deleteObjectIfDeleting21(s32 self, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (self != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return self;
 }
 
 extern "C" s32 fn_800F81AC(s32 object, s32 deleteFlag) {
