@@ -16736,7 +16736,7 @@ s32 btsnd_hcic_write_policy_set_80085668(u16 handle, u16 settings) {
     return 1;
 }
 
-void btsnd_hcic_write_cur_iac_lap(u8 *buffer, u8 num_cur_iac, u8 *cur_iac_lap) {
+/* Build and send the HCI Write_Current_IAC_LAP command: preamble, opcode+length, count, then each Incomplete/Accessible LAP entry, queued via btu_hcif_send_cmd. */ void btsnd_hcic_write_cur_iac_lap(u8 *buffer, u8 num_cur_iac, u8 *cur_iac_lap) {
     BT_HDR *p = (BT_HDR *)buffer;
     UINT8 *pp = (UINT8 *)(p + 1);
     LAP * const iac_lap = (LAP *)cur_iac_lap;
