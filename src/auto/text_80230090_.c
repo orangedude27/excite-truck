@@ -62,34 +62,18 @@ void shutdownUIRenderer(void) {
     /* Shut down the rendering/UI subsystem built by initUIRenderer: drop the
        current UI node, return the UIContext to its pool, clear the uiAnime
        started flag, then flush the art, background-quad and font caches. */
-#define FreeCurrentUINode   popUIContext
-#define ReleaseUIContext    releaseUIContext
-#define gUIContext          sUIContext
-#define ClearUiAnimeStarted stopUiAnime
-#define FlushArtList        releaseAllArt
-#define FreeBackgroundQuads deallocateRemainingBackgrounds
-#define FreeFontCache       freeFontCache
-#define FreeUINodeList      shutdownUIContexts
-    extern s32 gUIContext;
-    extern void FreeCurrentUINode(void);
-    extern void ReleaseUIContext(s32);
-    extern void ClearUiAnimeStarted(void);
-    extern void FlushArtList(void);
-    extern void FreeBackgroundQuads(void);
-    extern void FreeFontCache(void);
-    extern void FreeUINodeList(void);
-    FreeCurrentUINode();
-    ReleaseUIContext(gUIContext);
-    ClearUiAnimeStarted(); FlushArtList(); FreeBackgroundQuads();
-    FreeFontCache(); FreeUINodeList();
-#undef FreeCurrentUINode
-#undef ReleaseUIContext
-#undef gUIContext
-#undef ClearUiAnimeStarted
-#undef FlushArtList
-#undef FreeBackgroundQuads
-#undef FreeFontCache
-#undef FreeUINodeList
+    extern s32 sUIContext;
+    extern void popUIContext(void);
+    extern void releaseUIContext(s32);
+    extern void stopUiAnime(void);
+    extern void releaseAllArt(void);
+    extern void deallocateRemainingBackgrounds(void);
+    extern void freeFontCache(void);
+    extern void shutdownUIContexts(void);
+    popUIContext();
+    releaseUIContext(sUIContext);
+    stopUiAnime(); releaseAllArt(); deallocateRemainingBackgrounds();
+    freeFontCache(); shutdownUIContexts();
 }
 
 // ---------------------------------------------------------------------------
