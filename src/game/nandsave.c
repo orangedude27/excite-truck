@@ -57,7 +57,7 @@ extern char sRmemcardDeleteFailedMsg[];
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void startNandSaveManager(void) {
+/* Start the NAND-save manager through its interface's start virtual (slot 0x8) and mark the subsystem active; nandSaveDeinit is the matching shutdown. */ extern "C" void startNandSaveManager(void) {
 #define gNandSaveInterface lbl_80560024
 #define gNandSaveActive lbl_80560028
     /* Start the NAND-save manager (virtual slot 0x8) and mark it initialized;
