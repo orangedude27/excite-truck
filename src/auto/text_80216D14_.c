@@ -985,9 +985,9 @@ void setUiMenuIndex(void *menu, int index) {
      * `index` in the sorted table at +0x4A0 (count at +0x494); logs and returns
      * if the index is out of range. */
     extern void Abend_Log(const char *, ...);
-    extern char lbl_8033D83C[];
+    extern char setMenuIndexOutOfRangeMsg[];
     if (index < 0 || index >= *(int *)((char *)menu + 0x494)) {
-        Abend_Log(lbl_8033D83C, index, *(int *)((char *)menu + 0x494));
+        Abend_Log(setMenuIndexOutOfRangeMsg, index, *(int *)((char *)menu + 0x494));
         return;
     }
     *(int *)((char *)menu + 0x498) = *(int *)((char *)menu + 0x4A0 + index * 8);
