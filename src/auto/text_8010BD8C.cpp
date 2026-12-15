@@ -25,9 +25,9 @@ extern "C" void SetCursorX__Q36nw4hbm2ut10CharWriterFf_801062CC(s32, f32);
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
 extern "C" void fn_801033F0(void*, unsigned int);
 extern "C" u8 fn_8010A33C(void);
-extern "C" s32 fn_80109040(s32, s32);
+extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
-extern "C" s32 fn_80109040(s32, s32);
+extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char lbl_803290E8[];
@@ -393,7 +393,7 @@ extern "C" void* fn_80107FE4(void* self, const void* baseInitArg) {
 /* nw4hbm::ut::ResFont::~ResFont(): destroys base font state and optionally deletes storage. */
 extern "C" void* __dt__Q36nw4hbm2ut7ResFontFv(void* self, int shouldDelete) {
     if (self != 0) {
-        fn_80109040((s32)self, 0);
+        __dt__Q36nw4hbm2ut6detail11ResFontBaseFv((s32)self, 0);
         if (shouldDelete > 0) ((void (*)(void *))fn_80128668)(self);
     }
     return self;
@@ -644,7 +644,7 @@ extern "C" void* constructResFontBase(void* arg0, const void* arg1) {
     *(u32*)((char*)arg0 + 0x14) = 0;
     return arg0;
 }
-extern "C" s32 fn_80109040(s32 object, s32 deleteFlag) {
+extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32 object, s32 deleteFlag) {
     extern s32 fn_80128668(void);
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
