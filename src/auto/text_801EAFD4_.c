@@ -644,19 +644,19 @@ common:
 #pragma pop
 #pragma cplusplus reset
 extern void resolveStoredPointer(void *, s32);
-void resolveStoredPointer(void *word, s32 base) {
+void resolveStoredPointer(void *stored, s32 contextBase) {
     u8 b0, b1, b2, b3;
     /* Byte-swap the stored 32-bit word in place, then add the base address to
      * turn the stored (big-endian) offset into a pointer, unless it is zero. */
-    b0 = ((u8 *)word)[0];
-    b3 = ((u8 *)word)[3];
-    ((u8 *)word)[0] = b3;
-    ((u8 *)word)[3] = b0;
-    b1 = ((u8 *)word)[1];
-    b2 = ((u8 *)word)[2];
-    ((u8 *)word)[1] = b2;
-    ((u8 *)word)[2] = b1;
-    if (*(s32 *)word) *(s32 *)word += base;
+    b0 = ((u8 *)stored)[0];
+    b3 = ((u8 *)stored)[3];
+    ((u8 *)stored)[0] = b3;
+    ((u8 *)stored)[3] = b0;
+    b1 = ((u8 *)stored)[1];
+    b2 = ((u8 *)stored)[2];
+    ((u8 *)stored)[1] = b2;
+    ((u8 *)stored)[2] = b1;
+    if (*(s32 *)stored) *(s32 *)stored += contextBase;
 }
 
 extern s32 gParamModelHandle;
