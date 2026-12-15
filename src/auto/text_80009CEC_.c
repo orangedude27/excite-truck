@@ -18,19 +18,20 @@ extern int lbl_8034F3B0[];
 extern int lbl_8055D360;
 extern int lbl_8055D368;
 
+#pragma push
+#pragma scheduling 603
+#pragma opt_propagation off
 void fn_80009CEC(void) {
-    int *const base = lbl_8034F3B0;
-    int *sub;
     fn_8000D838(&lbl_8055D360);
-    base[0] = 0;
-    base[1] = 123;
-    base[2] = 0;
-    base[3] = 0;
-    base[4] = 0;
+    sState_8034F3B0[0] = 0;
+    sState_8034F3B0[2] = 0;
+    sState_8034F3B0[1] = 0x7B;
+    sState_8034F3B0[3] = 0;
+    sState_8034F3B0[4] = 0;
     lbl_8055D368 = 0x7F000000;
-    sub = base + 8;
-    sub[0] = (int)(sub + 3);
-    sub[1] = 0;
-    sub[2] = 28;
-    __register_global_object(sub, destroyRegisteredGlobalObject, base + 5);
+    sObj_8034F3D0.ptr = sObj_8034F3D0.buf;
+    sObj_8034F3D0.f8 = 28;
+    sObj_8034F3D0.f4 = 0;
+    __register_global_object(&sObj_8034F3D0, destroyRegisteredGlobalObject, sDtorLink_8034F3C4);
 }
+#pragma pop
