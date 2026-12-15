@@ -111,7 +111,7 @@ extern "C" void Update__Q44nw4r3snd6detail3LfoFi(void *, int);
 extern "C" void Update__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void fn_800E5338(s32, f32);
 extern "C" void fn_800E5444(s32, f32);
-extern "C" void fn_800E5464(s32, f32);
+extern "C" void setVoicePan(s32, f32);
 extern "C" void fn_800E54A8(s32, f32);
 extern "C" void fn_800E54EC(s32, f32);
 extern "C" void fn_800E550C(s32, f32);

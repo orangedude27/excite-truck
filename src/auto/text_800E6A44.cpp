@@ -2441,7 +2441,7 @@ extern float lbl_80560F38;
 extern float lbl_80560F50;
 extern float lbl_80560F54;
 extern float lbl_80560F3C;
-extern "C" void fn_800E5464(void *arg0, float arg1) {
+extern "C" void setVoicePan(void *arg0, float arg1) {
     /* Clamp pan to [-1,1] and store at +0x128, marking dirty flag 0x20 at +0x123. */
     #define kPanMax    lbl_80560F38
     #define kPanMin    lbl_80560F50
