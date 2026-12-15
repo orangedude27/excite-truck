@@ -37,7 +37,7 @@ struct MixerVolumeHandle {
 #define MIXER_VOLUME_HANDLE_MAX 8
 
 extern float maxMixerVolume;
-extern float lbl_80563234;
+extern float minMixerVolume;
 extern void UpdateMasterVolume(float *);
 
 extern void *lbl_8055EDA8;
@@ -360,7 +360,7 @@ float getEffectiveMasterVolume(void) {
 
 #pragma cplusplus on
 #define gEffectsVolume lbl_8055B4D0
-#define MIN_EFFECTS_VOLUME lbl_80563234
+#define MIN_EFFECTS_VOLUME minMixerVolume
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
 void SetEffectsVolume(float volume) {
     /* Clamp the effects volume to [0,1], publish it to config under "effects_volume", then recompute the effective master volume. */
@@ -445,7 +445,7 @@ void releaseMixerVolumeHandle(void **handlePtr) {
 #pragma inline_depth(0)
 void setSoundGroupVolume(float *handleVolume, float volume) {
 #define MAX_VOLUME maxMixerVolume  /* 1.0f */
-#define MIN_VOLUME lbl_80563234  /* 0.0f */
+#define MIN_VOLUME minMixerVolume  /* 0.0f */
     /* Clamp a mixer volume handle's level to [0,1], store it, and recompute
      * the effective master volume. */
     if (handleVolume != 0) {
@@ -460,7 +460,7 @@ void setSoundGroupVolume(float *handleVolume, float volume) {
 #pragma pop
 
 extern float maxMixerVolume;
-extern float lbl_80563234;
+extern float minMixerVolume;
 extern float fn_80208A18(float);
 extern void UpdateMasterVolume(float *);
 extern int fn_80128668(void);
