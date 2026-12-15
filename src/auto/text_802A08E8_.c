@@ -48,8 +48,6 @@ extern void Event_RegisterHandler(int, unsigned int);
 extern void fn_802A0AF8(void);
 extern char lbl_803498E0[];
 extern char lbl_803498EC[];
-#pragma push
-#pragma scheduling off
 void initChainLinkFence(void) {
     s32 i;
     chainLinkRecords = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
@@ -69,7 +67,6 @@ void initChainLinkFence(void) {
     fenceTextureHandle = RegisterTextureByName(lbl_803498EC, 0);
     Event_RegisterHandler((int)chainLinkEventHandler, 6);
 }
-#pragma pop
 void fn_802A0AF8(void) {
     /* Empty per-element initializer callback passed to constructNewArray when
        initChainLinkFence allocates the 64-element array of 0x54-byte chain-link
@@ -128,76 +125,68 @@ typedef struct {
     short indices[0x20];
     Fn802A0B54Vertex vertices[6];
 } Fn802A0B54Work;
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
+#pragma scheduling 603
 void drawChainLinkFence(void) {
     typedef struct {
         f32 x, y, z;
-    } Vec3Tmp;
-    Fn802A0B54Work work;
-    unsigned int offset;
+    } Vec3;
+    typedef struct {
+        Vec3 pos;
+        u32 color;
+        f32 u;
+        f32 v;
+    } FenceVertex;
+    typedef struct {
+        s32 type;
+        s32 id;
+        s32 count;
+        Vec3 pts[6];
+    } ChainLinkRecord;
+
+    u16 indices[32];
+    FenceVertex vertices[12];
     int outer;
-    int first;
-    int count;
-    
-    float size;
-    float add;
-    float scale;
-    float base;
-    float f3;
-    float f4;
-    u8 *record;
-    int temp;
+
     DrawList_ResetAndBeginMode2(fenceTextureHandle);
-    scale = lbl_805646D8;
-    add = lbl_805646DC;
-    outer = 0;
-    size = lbl_805646D0;
-    base = lbl_805646D4;
-    offset = 0;
-    do {
-        record = chainLinkRecords + offset;
-        count = *(int *)(record + 8);
-        
-        if (count > 1) {
-            u8 *rec2 = record;
-            int vOff = 0;
-            int iOff = 0;
-            int first_1;
-            first = *(int *)record;
-            f3 = size * (float)first;
-            
-            f4 = base + (float)(first * 6);
-            for (first_1 = 0; first_1 < *(int *)(record + 8); first_1++) {
-                Fn802A0B54Vertex *v = (Fn802A0B54Vertex *)((u8 *)work.vertices + vOff);
-                float f = ((float)first_1 / scale) * f4;
-                v->f0 = *(float *)(rec2 + 0xC);
-                v->f4 = *(float *)(rec2 + 0x10);
-                v->f8 = *(float *)(rec2 + 0x14);
-                v->f10 = f;
-                v->f14 = f3;
-                v->unk0C = -1;
-                *(Vec3Tmp *)((u8 *)v + 0x18) = *(Vec3Tmp *)((u8 *)v + 0x0);
-                v->unk24 = -1;
-                v->f28 = (float)f;
-                *(float *)((u8 *)v + 0x1C) = *(float *)((u8 *)v + 0x1C) + add;
-                v->f2C = (size + f3);
-                if (first_1 > 0) {
-                    int baseIdx = (first_1 - 1) * 2;
-                    short *idx = work.indices + (iOff - 6);
-                    idx[0] = (short)baseIdx;
-                    idx[1] = (short)(baseIdx + 2);
-                    idx[2] = (short)(baseIdx + 1);
-                    idx[4] = (short)(baseIdx + 2);
-                    idx[3] = (short)(baseIdx + 1);
-                    idx[5] = (short)(baseIdx + 3);
+    for (outer = 0; outer < 64; outer++) {
+        ChainLinkRecord *record = &((ChainLinkRecord *)chainLinkRecords)[outer];
+        if (record->count > 1) {
+            f32 v0 = 0.25f * (f32)record->type;
+            f32 uScale = 1.0f + (f32)(record->type * 6);
+            int i;
+            for (i = 0; i < record->count; i++) {
+                FenceVertex *v = &vertices[i * 2];
+                f32 u = ((f32)i / 5.0f) * uScale;
+                v[0].pos.x = record->pts[i].x;
+                v[0].pos.y = record->pts[i].y;
+                v[0].pos.z = record->pts[i].z;
+                v[0].u = u;
+                v[0].v = v0;
+                v[0].color = 0xFFFFFFFF;
+
+                v[1].pos = v[0].pos;
+                v[1].color = 0xFFFFFFFF;
+                v[1].u = (f32)(f64)u;
+                v[1].pos.y += 0.15f;
+                v[1].v = v0 + 0.25f;
+
+                if (i > 0) {
+                    u16 *idx = &indices[(i - 1) * 6];
+                    int base = (i - 1) * 2;
+                    idx[0] = (u16)((i - 1) * 2);
+                    idx[1] = base + 2;
+                    idx[2] = base + 1;
+                    idx[3] = base + 1;
+                    idx[4] = base + 2;
+                    idx[5] = base + 3;
                 }
-                vOff += 0x30;
-                rec2 += 0xC;
-                iOff += 6;
             }
-            fn_802C8DB8(work.vertices, count * 2, work.indices, (count - 1) * 6);
+            DrawList_SubmitTriangles(vertices, record->count * 2, (short *)indices, (record->count - 1) * 6);
         }
-        outer++;
-        offset += 0x54;
-    } while (outer < 0x40);
-    fn_802C8D74();
+    }
+    DrawList_RestoreNormalMode();
 }
+#pragma pop
