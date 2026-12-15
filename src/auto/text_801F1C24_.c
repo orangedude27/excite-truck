@@ -301,7 +301,7 @@ void *createOptTerrain(void) {
 extern const char flareSourceAllocTag[];
 extern const char flareSourceVtable[];
 #pragma scheduling invalid_target
-void *registerFlareSourceClass(void) {
+void *createFlareSource(void) {
     void **object = (void **)operatorNew(4, (void *)flareSourceAllocTag);
     /* Allocate a FlareSource instance and point it at its vtable. */
     if (object != 0) {
