@@ -3974,7 +3974,7 @@ void binkTickFree(s32);
     return 1;
 }
 
-s32 fn_8011C0E0(s32 syncObj) {
+s32 acquireTickLock(s32 syncObj) {
     /* Yield the thread until the refcounted state object at syncObj can be acquired (tryAcquireSyncObject succeeds). */
     goto check;
 yield:
@@ -4059,11 +4059,11 @@ void binkTickUnlock(s32 lockTick, void *lockObj) {
     }
 }
 
-extern s32 fn_8011C0E0();
+extern s32 acquireTickLock();
 /* Cancels the OSAlarm embedded at +8 of the given object, then frees the object. */
 void binkTickFree(s32 obj) {
     if (obj != 0) {
-        fn_8011C0E0();
+        acquireTickLock();
         OSCancelAlarm((OSAlarm *)(obj + 8));
         axfxFreeBlock(obj);
     }
