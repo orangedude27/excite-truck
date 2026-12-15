@@ -5066,7 +5066,7 @@ extern "C" void fn_800C7998(void *arg0) {
 #pragma pop
 
 extern "C" u8 fn_80062054(void);
-extern "C" void fn_80062088(s32);
+extern "C" void setWpadSpeakerVolume(s32);
 extern "C" f32 lbl_80560DDC,lbl_80560DE0,lbl_80560DE4;
 extern "C" f32 lbl_80560DD0,lbl_80560DE8;
 #pragma dont_inline off

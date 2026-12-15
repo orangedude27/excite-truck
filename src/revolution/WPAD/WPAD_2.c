@@ -4888,7 +4888,7 @@ u32 fn_80062054(s32 chan) {
 }
 
 // Caches the WPAD speaker volume (clamped to 0..0x7F) with interrupts disabled.
-void fn_80062088(s32 volume) {
+void setWpadSpeakerVolume(s32 volume) {
     BOOL interrupts = OSDisableInterrupts();
     gWpadSpeakerVolume = volume;
     OSRestoreInterrupts(interrupts);
