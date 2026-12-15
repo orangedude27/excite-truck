@@ -112,7 +112,7 @@ extern void *fn_802646D0(void *);
 extern void fn_8026451C(void *);
 extern int stricmp(const char *, const char *);
 extern int showCreditsPage(void *);
-extern int fn_80264538(int, int);
+extern int Credits_DestroyTimer(int, int);
 extern void *Credits_DestroyPage(void *, int);
 
 #pragma use_lmw_stmw off
@@ -168,7 +168,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
             Abend_Panic(base + CREDITS_POP_FAIL_MSG);
         }
         releaseValueFile(valList);
-        fn_80264538((int)timerObj, -1);
+        Credits_DestroyTimer((int)timerObj, -1);
         Credits_DestroyPage(pageObj, -1);
     }
     if (doFadeIn != 0) {
@@ -354,7 +354,7 @@ void fn_8026451C(void *obj) {
     sCreditsObject = obj;
 }
 #pragma scheduling on
-int fn_80264538(int arg0, int arg1) {
+int Credits_DestroyTimer(int arg0, int arg1) {
     /* Destructor-like cleanup: clear global object pointer sCreditsObject and free if requested. */
 #define sCurrentObject sCreditsObject
     if (arg0 != 0) {
