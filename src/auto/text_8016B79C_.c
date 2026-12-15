@@ -3,7 +3,7 @@
 #include "revolution/BTE/stack/btm/btm_int.h"
 #pragma cplusplus on
 extern "C" f32 fn_8016FD58(void);
-extern "C" void fn_8016FD60(void *,void *);
+extern "C" void copyUiDrawRecord(void *,void *);
 extern "C" void updateStopwatchDisplay(const f32 *,void *);
 
 extern "C" s32 fn_80141FA0(void);
@@ -2302,7 +2302,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
     temp_f22 = lbl_805619E0;
     sp140 = (f64) lbl_805619E4;
     for (; var_r25 < M2C_FIELD(arg0, s32 *, 0x68); var_r25++) {
-        fn_8016FD60(&s8, temp_r22);
+        copyUiDrawRecord(&s8, temp_r22);
         CopyTextEntry(&s28, temp_r21);
         temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), f32 *, 8);
         temp_f23 = fn_8016FD58() - temp_f14;
@@ -2333,7 +2333,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
                     temp_f31 = M2C_FIELD(((UiLayout8016 *)temp_r28)->lookup(base + 0x690), f32 *, 8);
                     var_r27 = 0;
                     for (; var_r27 < M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4); var_r27++) {
-                        fn_8016FD60(&s48, temp_r24);
+                        copyUiDrawRecord(&s48, temp_r24);
                         if (temp_f23 < temp_f24) {
                             temp_f14 = remapRange(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), lbl_80561980, lbl_80561984, temp_f23);
                             s48.x = fn_80144C80(startX, temp_f28 + ((f32) var_r27 * s48.width), smoothStepSigned(temp_f14));
@@ -2370,7 +2370,7 @@ s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
             }
             hudSetEntryText(&s28, &lbl_8055A264, var_r26);
         } else if ((var_r25 == M2C_FIELD(arg0, s32 *, 0x5C)) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
-            fn_8016FD60(&s64, &s8);
+            copyUiDrawRecord(&s64, &s8);
             temp_f19 = remapRange(lbl_80561980, lbl_805619DC, lbl_80561980, lbl_80561984, M2C_FIELD(arg0, f32 *, 0x58));
             s64.width = fn_80144C80(s8.width, temp_f22 * s8.width, temp_f19);
             s64.height = fn_80144C80(s8.height, temp_f22 * s8.height, temp_f19);
@@ -2428,7 +2428,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         var_r20 += 0x28;
     }
     if ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0) {
-        fn_8016FD60(&sC0, temp_r23);
+        copyUiDrawRecord(&sC0, temp_r23);
         temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x5C);
         if (temp_r4_2 > 0) {
             temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r4_2 - 1), f32 *, 8);
@@ -2445,7 +2445,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         var_r21 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x6E8);
     }
     temp_r22_2 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x6A0);
-    fn_8016FD60(&sDC, var_r21);
+    copyUiDrawRecord(&sDC, var_r21);
     temp_r3 = M2C_FIELD(arg0, s32 *, 0x5C);
     if ((temp_r3 > 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
         temp_f15 = lbl_805619FC;
@@ -2458,7 +2458,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
             }
         }
         if (temp_f15_2 >= lbl_80561980) {
-            fn_8016FD60(&sF8, temp_r22_2);
+            copyUiDrawRecord(&sF8, temp_r22_2);
                 if (temp_f15_2 <= lbl_805619B4) {
                 if ((s32) *(u8 *)fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C) - 1) != 0) {
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x90)) == 0) {
@@ -2532,7 +2532,7 @@ f32 fn_8016FD58(void) {
 
 /* Copy a 0x1C-byte UI draw record (4 ints, 2 floats, 1 int) from src to dst,
    reading the source words through volatile pointers. */
-void fn_8016FD60(void *dst, void *srcRecord) {
+void copyUiDrawRecord(void *dst, void *srcRecord) {
     s32 word6;
     s32 word3, word2, word1, word0;
     f32 float1, float0;
