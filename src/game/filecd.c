@@ -51,7 +51,7 @@ public:
 #pragma cplusplus on
 class FileCd {
 public:
-    virtual void release(int destroyFlag);              // 0x08 fn_802E4030
+    virtual void release(int destroyFlag);              // 0x08 FileCd_release
     virtual int create(void *owner, char *path);        // 0x0C fn_802E4070: "create not supported"
     virtual void *open(void *owner, char *path);        // 0x10 FileCd_open
     virtual int openWritable(void *owner, char *path);  // 0x14 fn_802E4250: "open writable not supported"
@@ -170,7 +170,7 @@ void *FileDisk_allocNode(void)
     return 0;
 }
 #pragma cplusplus reset
-/* FileCd::release: if object is non-null and destroyFlag is positive, call the no-op FileCd deallocator, then return object unchanged. */ int fn_802E4030(int object, int destroyFlag) {
+/* FileCd::release: if object is non-null and destroyFlag is positive, call the no-op FileCd deallocator, then return object unchanged. */ int FileCd_release(int object, int destroyFlag) {
     void (*freeFn)(void);
     /* FileCd::release: free the object through its no-op deallocator when destroying, then return it. */
     if (object != 0 && destroyFlag > 0) {
