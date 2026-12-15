@@ -846,7 +846,7 @@ event_done:
     return stored;
 }
 /* Sets -1 and returns 1 when the system is not ready, otherwise returns 0. */
-s32 fn_8024A6A4(s32 *outValue) {
+s32 checkControllersNotReady(s32 *outValue) {
     if (MRollBothControllersReady() == 0) {
         *outValue = -1;
         return 1;
