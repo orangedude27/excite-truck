@@ -295,11 +295,11 @@ void fn_80149210(int *object) {
     object[1] = (object[1] + 1) % 4;
 }
 
-s32 getPaletteColor(void *object) {
+/* Returns the packed color from the 4-entry palette selected by the widget's color index (0-3). */ s32 getPaletteColor(void *widget) {
     /* Returns the color from the 4-entry palette at sColorPalette selected by the object's color-index field. */
-    ColorQuad palette;
-    palette = *(ColorQuad *)sColorPalette;
-    return palette.v[((s32 *)object)[1]];
+    ColorQuad colors;
+    colors = *(ColorQuad *)sColorPalette;
+    return colors.v[((s32 *)widget)[1]];
 }
 
 extern s32 lbl_8055E240;
