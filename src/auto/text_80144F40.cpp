@@ -1270,7 +1270,7 @@ extern "C" void freeArrayWithCallback(s32, void *);
     return obj;
 }
 
-extern "C" void releaseOwnedBuffer(void *object) {
+/* Free the owned buffer at offset 0 of the object and clear the pointer. */ extern "C" void releaseOwnedBuffer(void *object) {
     /* Free the owned buffer at offset 0 and clear the pointer. */
     void *buffer = *(void **)object;
 
