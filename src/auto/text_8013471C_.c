@@ -661,18 +661,14 @@ void *createParkDriver(void) {
     return parkDriver;
 }
 
+/* Construct a 0xC-byte ParkDriver object: allocate, set its vtable, set the flag at +4 (active, unlike createParkDriver). */
 void *createActiveParkDriver(void) {
-    /* Construct a 0xC-byte ParkDriver object: allocate, set vtable ParkDriverVtable, set flag at +4. */
-#define kParkDriverClassName sParkDriverName /* "ParkDriver" */
-#define kParkDriverVTable ParkDriverVtable
-    void *p = operatorNew(12, kParkDriverClassName);
-    if (p != 0) {
-        *(const void**)p = kParkDriverVTable;
-        *((u8*)p + 4) = 1;
+    void *parkDriver = operatorNew(12, sParkDriverName);
+    if (parkDriver != 0) {
+        *(const void **)parkDriver = ParkDriverVtable;
+        *((u8 *)parkDriver + 4) = 1;
     }
-    return p;
-#undef kParkDriverClassName
-#undef kParkDriverVTable
+    return parkDriver;
 }
 
 void* fn_80135108(void) {
