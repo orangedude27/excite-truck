@@ -398,7 +398,7 @@ s32 carsCollisionTouch(s32 indexA, s32 indexB) {
            separatingAxisTest((void *)(objB + 0x3C), (void *)(objA + 0x3C), *(f32 *)(modelB + 0x40), *(f32 *)(modelA + 0x3C));
 }
 
-extern void *fn_80137C54(int);
+extern void *getLeagueData(int);
 extern float lbl_80561378, lbl_8056137C, lbl_80561380, lbl_80561384, lbl_80561388, lbl_8056138C, lbl_80561390;
 #pragma push
 #pragma processor 750
@@ -412,8 +412,8 @@ void fn_801371E0(void *arg0) {
     int flag;
     int stride;
     void *pair, *base;
-    radius = F(fn_80137C54(-1), 4);
-    fn_80137C54(-1);
+    radius = F(getLeagueData(-1), 4);
+    getLeagueData(-1);
     count = I(arg0, 0) * (I(arg0, 0) - 1) / 2;
     threshold = radius * lbl_80561380;
     c90 = lbl_80561390; c8c = lbl_8056138C; c68 = f_zero;

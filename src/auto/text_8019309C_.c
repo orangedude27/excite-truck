@@ -150,7 +150,7 @@ extern int lbl_8055E578;
 extern float lbl_80562184, lbl_80562188, lbl_8056218C, lbl_80562190;
 extern float lbl_80562194, lbl_80562198, lbl_8056219C;
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_80137C54(int);
+extern void *getLeagueData(int);
 extern void formatDriverLabel(int, void *);
 extern float getAiConfigFloat(void *, float);
 
@@ -586,8 +586,8 @@ public:
     *(void **)((char *)driver + 0x164) = obj->vfunc4();
 
     if (gInitDriverCount++ == 0) {
-        lbl_8055A488 = *(float *)fn_80137C54(-1);
-        lbl_8055A48C = *(float *)((char *)fn_80137C54(-1) + 4);
+        lbl_8055A488 = *(float *)getLeagueData(-1);
+        lbl_8055A48C = *(float *)((char *)getLeagueData(-1) + 4);
         lbl_8055E580 = 1;
         driverActionMode = ((int *)__AXFXGetLfoSinTable_801769CC())[1] != 0x180304;
         lbl_8055E554 = *(float *)((char *)*(void **)((char *)*(void **)((char *)driver + 0x164) + 0x2C) + 8);

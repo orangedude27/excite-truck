@@ -148,7 +148,7 @@ void applyPathSample(int placement, int pathFollower, int startType, float heigh
 #pragma pop
 
 float fn_801B79AC(void) {
-#define getCurrentLeague fn_80137C54
+#define getCurrentLeague getLeagueData
     /* Return the carLength field (+0x04) of the currently selected AI driver
      * league; passing -1 to getCurrentLeague selects the active league. */
     return *(float *)((char *)getCurrentLeague(-1) + 4);
@@ -239,29 +239,31 @@ void PSVECNormalize(float *, float *);
 #pragma push
 #pragma scheduling 603
 void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
-    struct { float x, y, z; } a, b, c;
+    float a[3];
+    float b[3];
+    float c[3];
     float v, w, u, z, y, x;
 
     y = arg1[1];
     u = arg2[0];
-    w = lbl_80562708;
+    w = 0.0f;
     x = arg1[0];
     z = arg1[2];
     v = arg2[1];
-    a.x = x;
-    a.y = y;
-    a.z = z;
-    b.x = u;
-    b.y = w;
-    b.z = v;
-    PSVECCrossProduct(&a.x, &b.x, &c.x);
-    PSVECCrossProduct(&c.x, &a.x, &b.x);
-    PSVECNormalize(&c.x, &c.x);
-    PSVECNormalize(&a.x, &a.x);
-    PSVECNormalize(&b.x, &b.x);
-    arg0[0] = c.x; arg0[1] = c.y; arg0[2] = c.z;
-    arg0[3] = a.x; arg0[4] = a.y; arg0[5] = a.z;
-    arg0[6] = b.x; arg0[7] = b.y; arg0[8] = b.z;
+    a[0] = x;
+    a[1] = y;
+    a[2] = z;
+    b[0] = u;
+    b[1] = w;
+    b[2] = v;
+    PSVECCrossProduct(a, b, c);
+    PSVECCrossProduct(c, a, b);
+    PSVECNormalize(c, c);
+    PSVECNormalize(a, a);
+    PSVECNormalize(b, b);
+    arg0[0] = c[0]; arg0[1] = c[1]; arg0[2] = c[2];
+    arg0[3] = a[0]; arg0[4] = a[1]; arg0[5] = a[2];
+    arg0[6] = b[0]; arg0[7] = b[1]; arg0[8] = b[2];
 }
 void invalidateIndex(void *, float *, float *);
 int probeGroundSurface(void *, float *);

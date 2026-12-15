@@ -737,7 +737,7 @@ extern void fn_80129360(s32, s32);
 extern void fn_8020C8F4(void);
 extern double atan2Thunk(f32, f32);
 extern f32 fn_80139048(void);
-extern u8 *fn_80137C54(s32);
+extern u8 *getLeagueData(s32);
 extern void dispatchStartPlacement(void *, s32, s32);
 extern void fn_801B8048(void *, s32, f32, f32);
 extern s32 carTypeIsReal(s32, s32);
@@ -944,7 +944,7 @@ __repair_literal = 4;
                         place.id = xf.place.id;
                     } else if (__AXFXGetLfoSinTable_801769CC()[1] & 0x100) {
                         u8 *obj;
-                        lift = liftBase + (*(f32 *)(fn_80137C54(-1) + 4) + fn_80139048());
+                        lift = liftBase + (*(f32 *)(getLeagueData(-1) + 4) + fn_80139048());
                         obj = (u8 *)getDeitySlotThunk(j);
                         fn_801B8048(pl, (*(s32 (**)(void *))(*(u8 **)obj + 0x18))(obj), lbl_80562970,
                                     xz[1] + -lift * (f32)n);
@@ -2609,7 +2609,7 @@ void fn_801C855C(void)
   {
     void *name;
     void *callback;
-    s32 id;
+    u32 id;
     s32 flags;
   };
   char *base = lbl_80336B00;
