@@ -1292,7 +1292,7 @@ void fn_801F3764(void *self, int source) {
 }
 
 /* Set the draw/text color: a dim gray when the current state is 1, otherwise a lighter gray. */
-void setWeatherDrawColor(void) {
+/* Set the draw-list color from the weather: a dim gray (0xFF646464) while it is raining (WeatherState.precipType == PRECIP_RAIN), otherwise a lighter gray (0xFF909090). */ void setWeatherDrawColor(void) {
     if (*getWeatherState() == 1) {
         setDrawListColor(0xFF646464);
         return;
