@@ -389,7 +389,6 @@ extern double lbl_805640B0;
 void setMoviePlayStartTick(float seconds) {
     /* Set the scripted-movie playback range's start tick: convert a time in seconds
        to the nearest ~60 Hz tick, rounding with +/- half a tick. */
-#define sPlayStartTick playStartTick
     float ticks;
     float rounded;
     ticks = seconds / 0.016683366149663925f;
@@ -398,8 +397,7 @@ void setMoviePlayStartTick(float seconds) {
     } else {
         rounded = 0.5f + ticks;
     }
-    sPlayStartTick = (int)rounded;
-#undef sPlayStartTick
+    playStartTick = (int)rounded;
 }
 extern float lbl_805640B8, lbl_805640BC;
 #pragma scheduling reset
