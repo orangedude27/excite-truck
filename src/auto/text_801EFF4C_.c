@@ -1181,7 +1181,7 @@ void *initWorldObject(void *object, int initRecord) {
     return object;
 }
 #pragma scheduling on
-int deleteObjectIfDeleting37(int object, int deleteFlag) {
+/* CodeWarrior scalar deleting destructor of a stateless object: hands it to operator delete (fn_80128668 = MemFreeRing source 3) when the delete flag is positive, then returns it. */ int deleteObjectIfDeleting37(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668(object);
