@@ -60,7 +60,7 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
 #pragma pop
 #define kFrameName sFrameName  // .sdata: "frame", the name of an opening frame entry
 // True when a parsed list entry's virtual name is "frame" (case-insensitive).
-extern "C" int isFrameEntry(void *entry) {
+/* True when a parsed list entry's virtual name is "frame" (case-insensitive). */ extern "C" int isFrameEntry(void *entry) {
     class NameNode {
     public:
         virtual char *getName();
