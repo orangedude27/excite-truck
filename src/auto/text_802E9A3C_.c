@@ -212,9 +212,9 @@ extern int scanSongDirectory(void *, int);
 #pragma push
 #pragma scheduling invalid_target
 /* RealName: Mp3SdCardRemovedCallback_802E9CAC */
-void Mp3SdCardRemovedCallback(int eventArg) {
+/* MP3 SD-card-removed handler: logs the event char, clears the SD-present flag and bumps the SD insert count. */ void Mp3SdCardRemovedCallback(int eventChar) {
     /* Log SD card removal, clear the ready flag, and bump the callback counter. */
-    OSReport((const char *)&lbl_8034E390, eventArg);
+    OSReport((const char *)&lbl_8034E390, eventChar);
     *(volatile char *)&lbl_80560061 = 0;
     ++*(volatile int *)&lbl_80560068;
 }
