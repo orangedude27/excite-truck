@@ -888,7 +888,7 @@ extern char lbl_8032A470[];
 
 #pragma dont_inline on
 /* RealName: Arena_TrimToLastAllocatedBlock (rewinds used offset past trailing free blocks until the last allocated block tag is found). */
-void fn_80129088(void *arg0) {
+void arenaTrimToLastAllocatedBlock(void *arg0) {
 #define ALLOC_BLOCK_TAG_MAGIC 0x5555U
 #define ALLOC_BLOCK_TAG_BIAS  0x55560000U
     s32 *candidate;
@@ -911,7 +911,7 @@ void fn_801290CC(void *arena, void *block) {
     /* Mark the block's header tag as free, then rewind the arena to the last allocated block. */
 #define ALLOC_BLOCK_FREE_TAG 0x06630216
     *(s32 *)((u8 *)block - 0x10) = ALLOC_BLOCK_FREE_TAG;
-    fn_80129088(arena);
+    arenaTrimToLastAllocatedBlock(arena);
 #undef ALLOC_BLOCK_FREE_TAG
 }
 
