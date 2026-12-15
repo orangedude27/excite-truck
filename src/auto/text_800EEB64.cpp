@@ -1364,13 +1364,13 @@ extern "C" void *OpenStream__Q34nw4r3snd18MemorySoundArchiveCFPviUlUl(void *arch
 }
 
 extern u8 sSndMemorySoundArchiveCpp[];
-extern u8 lbl_8032318C[];
+extern u8 sCannotOpenExtStreamMsg[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char* file, int line, const char* fmt, ...);
 /* Report the nw4hbm warning that MemorySoundArchive could not open an external
  * stream (snd_MemorySoundArchive.cpp line 189), then return failure (null). */
 extern "C" s32 memorySoundArchiveOpenExtStream(void) {
 #define kSourceFile sSndMemorySoundArchiveCpp
-#define kCannotOpenMsg lbl_8032318C
+#define kCannotOpenMsg sCannotOpenExtStreamMsg
     Warning__Q26nw4hbm2dbFPCciPCce((const char*)kSourceFile, 0xBD, (const char*)kCannotOpenMsg);
     return 0;
 #undef kCannotOpenMsg
