@@ -127,7 +127,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" void Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqTrackAllocatorUliPQ46nw4hbm3snd6detail14NoteOnCallback(void*, unsigned long, int, int, void*);
 /* Re-initializes a SeqSound's base BasicSound parameters, then clears its
  * pending asynchronous sequence-load callback (+0x1EC) and argument (+0x1F0). */
-extern "C" void initSeqSound(void *sound) {
+/* Re-initialize a SeqSound's BasicSound parameters and clear its pending async sequence-load callback. */ extern "C" void initSeqSound(void *sound) {
     InitParam__Q44nw4r3snd6detail10BasicSoundFv();
     ((nw4hbm::snd::detail::SeqSound *)sound)->asyncCallback = 0;
     ((nw4hbm::snd::detail::SeqSound *)sound)->asyncCallbackArg = 0;
