@@ -296,7 +296,7 @@ void *fn_80131960(void *arg0, void *arg1)
   return arg0;
 }
 #pragma pop
-s32 fn_80131B10(s32 object, s32 deleteFlag) {
+s32 freeRing3CppObjectWhenDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
