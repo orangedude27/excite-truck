@@ -7,10 +7,10 @@ void fn_80139044(void) {
 
 extern void* getLeagueData(int);
 extern float kGapBaseFloat;
-extern float lbl_805613DC;
+extern float kGapPerTruckLengthFloat;
 #pragma scheduling invalid_target
 /* Returns the current AI league's length-derived gap: 0.305 + 0.5 * its truck length (carLength at +0x04). */
 float fn_80139048(void) {
-    return kGapBaseFloat + lbl_805613DC * ((float*)getLeagueData(-1))[1];
+    return kGapBaseFloat + kGapPerTruckLengthFloat * ((float*)getLeagueData(-1))[1];
 }
 #pragma scheduling on
