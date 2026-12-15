@@ -1060,7 +1060,8 @@ extern "C" int findWidgetAt(void *menuGroup, int x, int y) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma pop
-/* Find the index of a widget in a UiMenuGroup's widget array, or -1 if absent. */
+/* Find the index of a widget in a UiMenuGroup's widget array (base at +0x30,
+   count at +0x430), or -1 when it is not in the group. */
 int findWidgetIndex(void *group, void *widget) {
     int i;
     int count = *(int *)((char *)group + 0x430);
