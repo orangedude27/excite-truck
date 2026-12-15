@@ -23,7 +23,7 @@ public:
 class FileDisk {
 public:
     virtual int read(void *dst, int len);         // 0x08 DVDFileReadBuffered
-    virtual int write(const void *src, int len);  // 0x0C fn_802E4648: "write not supported"
+    virtual int write(const void *src, int len);  // 0x0C FileDisk_writeReadOnly: "write not supported"
     virtual int readAsync(void *dst, int len);    // 0x10 FileDisk_readAsync
     virtual int isReadDone(void);                 // 0x14 FileDisk_isReadDone
     virtual int getLength(void);                  // 0x18 FileDisk_getLength
@@ -482,7 +482,7 @@ int FileDisk_readAsync(void *file, void *dst, int len) {
 }
 
 #pragma scheduling invalid_target
-/* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ /* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ int fn_802E4648(void *file) {
+/* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ /* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ int FileDisk_writeReadOnly(void *file) {
     /* FileDisk::write — DVD files are read-only, so panic with the file's path. */
     Abend_Panic(fileCdMsgWriteNotSupported, (char *)file + 0x40);
     return -1;
