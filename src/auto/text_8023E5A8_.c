@@ -16,7 +16,7 @@ extern u8 gNandWasIdle;
 extern void *gTimedActionTarget;
 extern s32 fn_802E8D84(void);
 extern u8 lbl_80341CC8[];
-extern u8 gMemoryUiGroupFlags;
+extern u8 gMemoryUiGroupFlags[3];
 extern s32 lbl_8055F1C8;
 extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
