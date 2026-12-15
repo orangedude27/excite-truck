@@ -953,7 +953,7 @@ void *destroyArchiveList(void *object, int shouldDelete) {
 }
 
 extern void *initSoundSearchResult(void *, const char *, void *);
-extern void fn_8024B830(void *, s32);
+extern void selectSoundMatchById(void *, s32);
 extern s32 fn_8024B874(s32);
 extern s32 fn_8024B87C(void *, s32);
 extern s32 fn_8024B8A4(void *, s32);
@@ -991,7 +991,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
 
     if (MRollBothControllersReady() == 0) return 0;
     initSoundSearchResult((char *)config.words + 0x18, label, work);
-    fn_8024B830((char *)config.words + 0x18, *output);
+    selectSoundMatchById((char *)config.words + 0x18, *output);
     config.words[46] = (s32)&lbl_8055BF68; work = (char *)config.words + 0x18; config.words[49] = zero;
     config.words[48] = (s32)work;
     config.words[47] = five;
@@ -1538,7 +1538,7 @@ done:
     return result;
 }
 #pragma pop
-void fn_8024B830(void *container, s32 targetId) {
+void selectSoundMatchById(void *container, s32 targetId) {
     /* Find the entry whose id matches targetId and store its index at +0x9C, or -1 if not found. */
     s32 byteOffset;
     s32 entryIndex;
