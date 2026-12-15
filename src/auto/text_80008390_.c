@@ -110,7 +110,7 @@ extern void initPadStates(void);
 extern void endFrameFlush(void);
 extern void fn_801795B0(void);
 extern void fn_801E86E8(void *, s32);
-extern char lbl_8055D378;
+extern char gRestartRequestFlags;
 extern char gSceneActive;
 extern char lbl_8055D36C;
 extern char lbl_805589B0;
@@ -798,10 +798,10 @@ void fn_80009534(void) {
     f32 view[3][4];
     u32 vv;
     var16 = 0;
-    lbl_8055D378 = var16;
+    gRestartRequestFlags = var16;
 
     p24 = lbl_802FB8F0;
-    ((u8 *)&lbl_8055D378)[1] = var16;
+    ((u8 *)&gRestartRequestFlags)[1] = var16;
     fn_801CEFD4(0);
     getPlayerEntryCount();
     __AXGetStackHead_80137CFC(0);
@@ -1093,8 +1093,8 @@ skip16:
     }
     gSceneActive = 0;
     fn_801CEFD4(1);
-    lbl_8055D378 = var16 == 1;
-    ((u8 *)&lbl_8055D378)[1] = var16 == 2;
+    gRestartRequestFlags = var16 == 1;
+    ((u8 *)&gRestartRequestFlags)[1] = var16 == 2;
 }
 void fn_80009C80(void) {
 #define RunSceneLoop fn_80009534
@@ -1114,9 +1114,9 @@ char isSceneActive(void) {
 s32 fn_80009C8C(void) {
     s32 restartRequested = 0;
 
-    if ((u8)gSceneActive == 0 && (u8)lbl_8055D378 != 0)
+    if ((u8)gSceneActive == 0 && (u8)gRestartRequestFlags != 0)
         restartRequested = 1;
-    lbl_8055D378 = 0;
+    gRestartRequestFlags = 0;
     return restartRequested;
 }
 
@@ -1126,9 +1126,9 @@ s32 fn_80009C8C(void) {
 s32 consumeRestartRequest(void) {
     s32 restartRequested = 0;
 
-    if ((u8)gSceneActive == 0 && ((u8 *)&lbl_8055D378)[1] != 0)
+    if ((u8)gSceneActive == 0 && ((u8 *)&gRestartRequestFlags)[1] != 0)
         restartRequested = 1;
-    ((u8 *)&lbl_8055D378)[1] = 0;
+    ((u8 *)&gRestartRequestFlags)[1] = 0;
     return restartRequested;
 }
 #pragma optimization_level reset
