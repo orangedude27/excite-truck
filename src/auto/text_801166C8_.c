@@ -3974,7 +3974,7 @@ void binkTickFree(s32);
     return 1;
 }
 
-s32 acquireTickLock(s32 syncObj) {
+/* Yield the thread until the Bink tick's refcounted sync object can be acquired. */ s32 acquireTickLock(s32 syncObj) {
     /* Yield the thread until the refcounted state object at syncObj can be acquired (tryAcquireSyncObject succeeds). */
     goto check;
 yield:
