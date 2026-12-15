@@ -713,7 +713,7 @@ extern "C" void* __ct__Q34nw4r3lyt8DrawInfoFv(void* drawInfo) {
     return drawInfo;
 }
 
-extern "C" s32 fn_800D67B8(s32 object, s32 deleteFlag) {
+extern "C" s32 freeRingObjectIfDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     extern s32 fn_80128668(void);
     if (object != 0 && deleteFlag > 0) fn_80128668();

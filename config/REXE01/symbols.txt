@@ -3650,7 +3650,7 @@ DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPA4_CQ34nw4r
 DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color = .text:0x800D6458; // type:function size:0x1B0
 InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl = .text:0x800D6608; // type:function size:0x13C
 __ct__Q34nw4r3lyt8DrawInfoFv = .text:0x800D6744; // type:function size:0x74
-fn_800D67B8 = .text:0x800D67B8; // type:function size:0x40
+freeRingObjectIfDeleting = .text:0x800D67B8; // type:function size:0x40
 __ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane = .text:0x800D67F8; // type:function size:0x130
 __dt__Q36nw4hbm3lyt5GroupFv = .text:0x800D6928; // type:function size:0xEC
 __dt__Q36nw4hbm3lyt14GroupContainerFv = .text:0x800D6A14; // type:function size:0x140

@@ -10366,7 +10366,7 @@ extern "C" void *__ct__Q34nw4r3lyt8DrawInfoFv(void *);
 }
 
 extern "C" void *deleteHbController(void *, s32);
-extern "C" s32 fn_800D67B8(s32, s32);
+extern "C" s32 freeRingObjectIfDeleting(s32, s32);
 /* Resources owned by the home-button controller (deleteHomeButtonController).  This ABI puts
    the first declared virtual at vtable +0x8 with four bytes per slot, so a
    one-method class reaches the resource's deleting destructor, which the game
@@ -10395,7 +10395,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
  *   +0x254[4]        resources released by deleteHbController
  *   +0x264           a resource whose vtable pointer sits at +0x1F0; cleared after
  *   +0xA4, +0xA8     two more plain buffers
- *   +0x200           a sub-object embedded in this one, destroyed by fn_800D67B8
+ *   +0x200           a sub-object embedded in this one, destroyed by freeRingObjectIfDeleting
  *
  * `flag` is the C++ deleting-destructor flag: with flag > 0 the controller
  * itself goes through operator delete (fn_80128668) at the end.
@@ -10444,7 +10444,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
         *(void **)(self + 0x264) = 0;
         MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0xA4));
         MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0xA8));
-        fn_800D67B8((s32)(self + 0x200), -1);
+        freeRingObjectIfDeleting((s32)(self + 0x200), -1);
         if (flag > 0)
             ((void (*)(void *))fn_80128668)(controller);
     }

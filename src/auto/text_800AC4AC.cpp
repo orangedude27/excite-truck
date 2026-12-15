@@ -6997,7 +6997,7 @@ extern "C" void *constructHomeButton(void *homeButton, void *dataInfo);
 
 
 extern "C" void *deleteHbController(void *, s32);
-extern "C" s32 fn_800D67B8(s32, s32);
+extern "C" s32 freeRingObjectIfDeleting(s32, s32);
 /* Resources owned by the home-button controller (deleteHomeButtonController).  This ABI puts
    the first declared virtual at vtable +0x8 with four bytes per slot, so a
    one-method class reaches the resource's deleting destructor, which the game

@@ -726,7 +726,7 @@ extern "C" void* __ct__Q34nw4r3lyt8DrawInfoFv(void* drawInfo) {
     return drawInfo;
 }
 
-extern "C" s32 fn_800D67B8(s32 object, s32 deleteFlag) {
+extern "C" s32 freeRingObjectIfDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting destructor for an object allocated from memory-ring source 3:
        when the object is being deleted, free its block with MemFreeRing(object, 3)
        (fn_80128668), then return the pointer. */
