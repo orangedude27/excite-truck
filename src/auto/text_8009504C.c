@@ -25509,14 +25509,14 @@ void rfc_inc_credit(struct t_port_info *p_port, u8 credit) {
 }
 
 #define rfc_dec_credit rfc_spend_tx_credit /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
-void rfc_spend_tx_credit(void *arg0) {
+void rfc_spend_tx_credit(void *p_port) {
     /* After sending a UIH frame, spend one TX credit; if none remain, stop sending until more arrive. */
-    void *mcb = *(void **)((u8 *)arg0 + PORT_MCB);
+    void *mcb = *(void **)((u8 *)p_port + PORT_MCB);
     u16 credit;
     if (*((u8 *)mcb + RFC_MCB_FLOW) == PORT_FC_CREDIT) {
-        credit = *(u16 *)((u8 *)arg0 + PORT_CREDIT_TX);
-        if (credit) *(u16 *)((u8 *)arg0 + PORT_CREDIT_TX) = credit - 1;
-        if (*(u16 *)((u8 *)arg0 + PORT_CREDIT_TX) == 0) *((u8 *)arg0 + PORT_TX_PEER_FC) = 1;
+        credit = *(u16 *)((u8 *)p_port + PORT_CREDIT_TX);
+        if (credit) *(u16 *)((u8 *)p_port + PORT_CREDIT_TX) = credit - 1;
+        if (*(u16 *)((u8 *)p_port + PORT_CREDIT_TX) == 0) *((u8 *)p_port + PORT_TX_PEER_FC) = 1;
     }
 }
 
