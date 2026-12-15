@@ -121,7 +121,7 @@ extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028EE28(void *);
 extern void fn_8028ED80(void *);
-extern void fn_8028F2EC();
+extern void fn_8028F2EC(int *);
 extern int findNextSharedEmitterTexture(int *, int, int);
 extern void groupEmittersByTexture(int *, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -144,7 +144,7 @@ typedef int lbl_804B34B0_t;
        if it has entries, finalize/sort the list and record its first item as
        the current one (gCurrentEmitter), then clear the pending flag (gEmitterCommitPending). */
     if (*((int *)((char *)&lbl_804B34B0_arr[0] + 0x100)) > 0) {
-        fn_8028F2EC();
+        fn_8028F2EC(lbl_804B34B0_arr);
         gCurrentEmitter = lbl_804B34B0_arr[0];
     }
     gEmitterCommitPending = 0;
@@ -175,7 +175,7 @@ void fn_8028DFFC(void) {
 #define hasPendingItem gEmitterCommitPending
     /* If the primary list has items, finalize/sort it and remember its first item; clear pending flag. */
     if (*((int *)((char *)&primaryList[0] + 0x100)) > 0) {
-        fn_8028F2EC();
+        fn_8028F2EC(primaryList);
         currentItem = primaryList[0];
     }
     hasPendingItem = 0;
