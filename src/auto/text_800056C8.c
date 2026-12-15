@@ -1974,7 +1974,7 @@ void *fn_800079E4(void) {
     return self;
 }
 #pragma cplusplus reset
-s32 freeObjectIfDestroyRequested(s32 object, s32 shouldDestroy) {
+/* Returns object untouched; when object is non-null and shouldDestroy is positive, releases it via MemFreeRing(object, 3). */ s32 freeObjectIfDestroyRequested(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
