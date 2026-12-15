@@ -67,13 +67,13 @@ s32 fontStringWidth(s32 *fontTable, const u8 *text) {
 }
 #pragma scheduling invalid_target
 /* Return the glyph/advance width for a font object, or the default canvas char width when no object is provided. */
-s32 fontAscent(s32 *fontObject) {
-    s32 scratch;
-    s32 width;
+/* Return the font's y-offset (ascent) via stampGetOffsets, or the default canvas char width when no font object is given. */ s32 fontAscent(s32 *fontObject) {
+    s32 xOffset;
+    s32 yOffset;
     if (fontObject != 0) {
-        width = 0;
-        stampGetOffsets(*fontObject, &scratch, &width);
-        return width;
+        yOffset = 0;
+        stampGetOffsets(*fontObject, &xOffset, &yOffset);
+        return yOffset;
     }
     return defaultCanvasCharWidth();
 }
