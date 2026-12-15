@@ -1279,8 +1279,6 @@ void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) 
 
 #pragma cplusplus on
 extern "C" s32 getContestName(s32 contestIdx) {
-#define getContestEntry getContestSlotEntry
-#define kNameKey sContestNameKey
     class NamedEntry {
     public:
         virtual void v0(s32, s32);
@@ -1290,11 +1288,8 @@ extern "C" s32 getContestName(s32 contestIdx) {
         virtual s32 get(s32 key, s32 index);
     };
     /* Look up the contest table entry for contestIdx and query its "name" property (index 0). */
-    NamedEntry *entry;
-    entry = *(NamedEntry **)((char *)getContestEntry() + 0x20);
-    return entry->get((s32)&kNameKey, 0);
-#undef kNameKey
-#undef getContestEntry
+    NamedEntry *entry = *(NamedEntry **)((char *)getContestSlotEntry() + 0x20);
+    return entry->get((s32)&sContestNameKey, 0);
 }
 #pragma cplusplus off
 
