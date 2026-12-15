@@ -4474,7 +4474,7 @@ void setWpadMotorEnabled(void* enable) {
 }
 
 /* Returns the WPAD motor/rumble-enabled setting (gWpadMotorEnabled) atomically. */
-void* fn_80060784(void) {
+void* getWpadMotorEnabled(void) {
     BOOL interruptsEnabled = OSDisableInterrupts();
     void* motorMode = gWpadMotorEnabled;
     OSRestoreInterrupts(interruptsEnabled);
