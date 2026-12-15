@@ -371,9 +371,10 @@ void SeqTrack::SetPitch(f32 pitch) {
     mExtPitch = pitch;
 }
 
-void SeqTrack::SetPan(f32 param1) {
+// Sets the track's extra pan under an interrupt lock, so the sound thread sees a consistent value.
+void SeqTrack::SetPan(f32 pan) {
     ut::AutoInterruptLock lock;
-    mExtPan = param1;
+    mExtPan = pan;
 }
 
 void SeqTrack::SetSurroundPan(f32 param1) {
