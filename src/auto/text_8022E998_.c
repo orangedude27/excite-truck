@@ -11,22 +11,16 @@ void initModuleState4(void);
 DECL_SECTION(".ctors") static funcptr_t D_802ED3C8 = initModuleState4;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-/* Initialize this module's state and global init flag (constructor). */
+/* Initialize this module's state and register its static-destructor node (constructor). */
 void initModuleState4(void) {
-#define moduleInitFlag module4InitFlagNode
-#define moduleState    module4State
-
     int initialValue;
-    fn_8000D838(&moduleInitFlag);
-    moduleState[0] = 0;
+    registerStaticDtorNode(&module4InitFlagNode);
+    module4State[0] = 0;
     initialValue = 123;
-    moduleState[1] = initialValue;
-    moduleState[2] = 0;
-    moduleState[3] = 0;
-    moduleState[4] = 0;
-
-#undef moduleInitFlag
-#undef moduleState
+    module4State[1] = initialValue;
+    module4State[2] = 0;
+    module4State[3] = 0;
+    module4State[4] = 0;
 }
 #pragma opt_propagation reset
 #pragma scheduling on
