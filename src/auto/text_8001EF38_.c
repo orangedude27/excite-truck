@@ -356,16 +356,18 @@ null_result:
 }
 
 #pragma scheduling 603
-s32 getCounterIndexByKey(const char* arg) {
-    SrcCoef* p = sSrcCoefTable;
-    u32 idx = 0;
+/* Return the index in sSrcCoefTable of the lifetime counter whose short key
+ * (e.g. "score", "win") matches `key`, or -1 when no counter matches. */
+s32 getCounterIndexByKey(const char* key) {
+    SrcCoef* coef = sSrcCoefTable;
+    u32 index = 0;
     for (;;) {
-        if (stricmp((const char*)p->unk0, arg) == 0) {
-            return idx;
+        if (stricmp((const char*)coef->unk0, key) == 0) {
+            return index;
         }
-        p++;
-        idx++;
-        if (idx >= 8) {
+        coef++;
+        index++;
+        if (index >= 8) {
             return -1;
         }
     }
