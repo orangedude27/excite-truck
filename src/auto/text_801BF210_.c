@@ -530,10 +530,12 @@ void GXInitLightAttnA_801BFEBC(void *lightObj, float aa, float ab, float ac) {
 
 #pragma push
 #pragma processor 750
-void setPanelLocalMatrix(void *arg0, const void *arg1) {
-    struct Mtx12 { int v[12]; };
-    *(struct Mtx12 *)((char *)arg0 + 0x3C) = *(const struct Mtx12 *)arg1;
-    ((void (*)(void *))updateNodeTransform)(arg0);
+/* Copies a 3x4 matrix (rotation in [0..8], translation in [9..11]) into the panel's
+   local matrix at +0x3C, then recomputes its world transform. */
+void setPanelLocalMatrix(void *panel, const void *matrix) {
+    struct Mat3x4 { float m[12]; };
+    *(struct Mat3x4 *)((char *)panel + 0x3C) = *(const struct Mat3x4 *)matrix;
+    ((void (*)(void *))updateNodeTransform)(panel);
 }
 #pragma pop
 static inline void inline_transform_vec(float *out, const float *in, const float *m) {
