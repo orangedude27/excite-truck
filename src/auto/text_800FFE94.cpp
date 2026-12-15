@@ -419,7 +419,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_80100894(void *self,
     ((void (*)(void))OSRestoreInterrupts)();
 }
 
-extern "C" void setWsdPlayerPan2Atomic(void* obj, float value) {
+/* WsdPlayer::SetPan2: store mExtPan2 (+0x34) atomically with interrupts disabled. */ extern "C" void setWsdPlayerPan2Atomic(void* obj, float value) {
     /* Set the float field at offset 0x34 under interrupt disable. */
     int interruptLevel = OSDisableInterrupts();
     *(float*)((char*)obj + 0x34) = value;
