@@ -562,7 +562,7 @@ void fn_801D4F9C(void) {
 extern "C" void resolveAseElementLinks(void *seq) {
     /* At race start (fn_801D47F4 -> resolveAllAseElementLinks) run every element of one action
      * sequence's vtable+0x28 "resolve link" hook: most element types do nothing,
-     * PhysPath_ASE caches its resolved path pointer there (fn_801D825C). */
+     * PhysPath_ASE caches its resolved path pointer there (PhysPathAse_resolveLink). */
     struct Element {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -3157,14 +3157,14 @@ int fn_801D7F5C(int object, int deleteFlag) {
 
 /* One "PhysPath_ASE" action-sequence element (its name table is lbl_80338928 and
  * its vtable lbl_80338CB0): PhysPathAse_initFromTable reads its parameters out of the
- * action-sequence value table, fn_801D825C resolves its two names to the object
+ * action-sequence value table, PhysPathAse_resolveLink resolves its two names to the object
  * it drives, startPhysPathCue starts it and updatePhysPathAse fires the target once its
  * delay has run out. */
 struct PhysPathAse {
     void *typeInfo;        /* 0x00 the class's type/vtable table lbl_80338CB0 */
     char objectName[0x14]; /* 0x04 the value table's "object" ("*": none) */
     char pathName[0x14];   /* 0x18 the value table's "path" */
-    void *target;          /* 0x2C the object fn_801D825C resolved the names to */
+    void *target;          /* 0x2C the object PhysPathAse_resolveLink resolved the names to */
     int delay;             /* 0x30 the "delay" in ticks: seconds * 59.94 */
     int startTime;         /* 0x34 the tick startPhysPathCue started the element at */
     int direction;         /* 0x38 0: drive the target with +1.0, 1: with -1.0 */
@@ -3397,7 +3397,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
 
 void *fn_801DA8C8(const char *, const char *);
 /* RealName: ResolveLinkedObject_801D825C */
-void fn_801D825C(void *object) {
+void PhysPathAse_resolveLink(void *object) {
     /* If a linked name is set, resolve it into the object pointer at offset 0x2C. */
     if (*(int *)((char *)object + 0x40) != 0) {
         *(void **)((char *)object + 0x2C) = fn_801DA8C8((char *)object + 4, (char *)object + 0x18);
