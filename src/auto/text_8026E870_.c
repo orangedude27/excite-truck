@@ -51,7 +51,7 @@ extern f32 cameraPitchCurveTable[];
 extern f32 cameraPitchLimit;
 extern f32 pitchCosScaleQuarter;
 extern f32 floatOneConst;
-extern f32 lbl_80563E38;
+extern f32 sCameraScaleType6;
 extern f32 lbl_80563E3C;
 extern f32 lbl_80563E50;
 extern f32 lbl_80563E54;
@@ -183,7 +183,7 @@ done:
 f32 getCameraScaleForMode(s32 typeId) {
     switch (typeId) {
     case 6:
-        return lbl_80563E38;
+        return sCameraScaleType6;
     case 8:
     case 4:
         return lbl_80563E3C;
@@ -1042,10 +1042,10 @@ extern f32 lbl_80563E40;
 extern f32 lbl_80563E44;
 extern f32 lbl_80563E48;
 extern f32 lbl_80563E4C;
-extern f32 lbl_80563E38;
+extern f32 sCameraScaleType6;
 extern f32 lbl_80563E3C;
-extern f32 lbl_80563E38;
-extern f32 lbl_80563E38;
+extern f32 sCameraScaleType6;
+extern f32 sCameraScaleType6;
 extern s32 lbl_8049A208[];
 /* Initialize the global 4-float response/shake profile to (8, 0, 0, 80): two Y amplitudes and a range. */
 void fn_8027045C(void) {
