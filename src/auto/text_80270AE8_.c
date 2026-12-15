@@ -2140,7 +2140,7 @@ void fn_80273604(void *arg0, s32 arg1)
 
 }
 extern int fn_80128668(void);
-int fn_80273978(int object, int deleteFlag) {
+int safeDeleteObject16(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
