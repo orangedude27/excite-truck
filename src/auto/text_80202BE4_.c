@@ -379,23 +379,18 @@ extern f32 lbl_80563124;
 extern f32 lbl_80563128;
 extern f32 lbl_805630CC, lbl_805630D4, lbl_805630E0, lbl_805630F8;
 extern f32 lbl_80563120, lbl_80563124, lbl_80563128;
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
+#pragma processor 750
 void fn_80203380(void *argp) {
     f32 *arg0 = (f32 *)argp;
-    struct {
-        volatile f32 radius;
-        volatile f32 height;
-        f32 vec2[3];
-        f32 vec1[3];
-        volatile f32 x;
-        volatile f32 y;
-        volatile f32 z;
-        f32 pad;
-        u32 heights[4];
-    } work;
+    u32 heights[4];
+    f32 pos[3];
+    f32 vec1[3];
+    f32 vec2[3];
+    f32 p[2];
     u32 *data;
     f32 *height;
-    f32 secondY, colorScale, one, minMag, radius, angleDivisor, angleScale;
     s32 angle;
     u32 row;
     s32 count;
@@ -407,105 +402,82 @@ void fn_80203380(void *argp) {
     second = data[0];
     third = data[1];
     fourth = data[2];
-    work.heights[0] = first;
-    work.heights[1] = second;
-    work.heights[2] = third;
-    work.heights[3] = fourth;
+    heights[0] = first;
+    heights[1] = second;
+    heights[2] = third;
+    heights[3] = fourth;
     ((s32 (*)(s32, u32, u32, u32))beginDrawListPass)(0xA0, third, second, first);
 
-    height = (f32 *)work.heights;
-    radius = lbl_805630CC;
+    height = (f32 *)heights;
 
     for (row = 0; row < 4; row++, height++) {
         f32 h = *height;
         for (count = 0, angle = 0; count < 0x14; count++, angle += 2) {
-            f32 c, theta, s, x, z, y, q0, q1, q2, q3, baseX, baseZ, mag, scale, denom, t0, t1, t2, r0, r1, r2;
+            f32 c, theta, s, x, z, y, mag, scale;
+            f32 r0, r1, r2;
 
-            work.radius = radius;
-            work.height = h;
-            theta = 3.1415927f * (f32)angle / 20.0f;
+            theta = (3.1415927f * (f32)angle) / 20.0f;
+            p[0] = 0.0f;
+            p[1] = h;
             c = (f32)cos((double)theta);
             s = (f32)sin((double)theta);
-            baseX = arg0[9];
-            q0 = h * c;
-            q1 = s * radius;
-            q2 = radius * c;
-            baseZ = arg0[11];
-            q3 = h * s;
-            x = (q2 - q3) + baseX;
-            work.height = (z = (q1 + q0) + baseZ);
-            work.radius = x;
-            y = (f32)fn_801DCF48(0, x, z);
-            {
-                f32 rx = work.radius;
-                work.x = rx;
-                work.y = y;
-                work.z = z;
-                work.vec1[0] = rx - arg0[9];
-            }
-            work.vec1[1] = y - arg0[10];
-            work.vec1[2] = z - arg0[11];
-            t0 = (work.vec1[1] * arg0[1]) + (work.vec1[0] * arg0[0]);
-            t1 = (work.vec1[0] * arg0[3]) + (work.vec1[1] * arg0[4]);
-            t2 = (work.vec1[0] * arg0[6]) + (work.vec1[1] * arg0[7]);
-            r0 = (work.vec1[2] * arg0[2]) + t0;
-            r1 = (work.vec1[2] * arg0[5]) + t1;
-            r2 = (work.vec1[2] * arg0[8]) + t2;
-            work.vec1[0] = r0;
-            work.vec1[1] = r1;
-            work.vec1[2] = r2;
-            mag = PSVECMag((const void *)work.vec1);
-            if (0.01f > mag) {
-                f32 u, v;
-                mag = 0.01f;
-                scale = 1.0f / mag;
-                work.vec1[0] *= scale;
-                work.vec1[1] *= scale;
-                work.vec1[2] *= scale;
-                u = 73.98844f * work.vec1[0];
-                denom = 1.0f + work.vec1[1];
-                v = 73.98844f * work.vec1[2];
-                updateDrawListActiveFlag((s32)0xFF000000, 1,
-                    u / denom, lbl_805630CC,
-                    v / denom, lbl_805630CC, lbl_805630CC);
-            }
+            x = ((p[0] * c) - (p[1] * s)) + arg0[9];
+            z = ((p[0] * s) + (p[1] * c)) + arg0[11];
+            p[0] = x;
+            p[1] = z;
+            y = (f32)fn_801DCF48(0, p[0], p[1]);
+            pos[0] = p[0];
+            pos[1] = y;
+            pos[2] = p[1];
 
-            work.vec2[0] = work.x - arg0[9];
-            work.y = -200.0f;
-            work.vec2[1] = -200.0f - arg0[10];
-            work.vec2[2] = work.z - arg0[11];
-            t0 = (work.vec2[0] * arg0[0]) + (work.vec2[1] * arg0[1]);
-            t1 = (work.vec2[0] * arg0[3]) + (work.vec2[1] * arg0[4]);
-            t2 = (work.vec2[0] * arg0[6]) + (work.vec2[1] * arg0[7]);
-            r0 = (work.vec2[2] * arg0[2]) + t0;
-            r1 = (work.vec2[2] * arg0[5]) + t1;
-            r2 = (work.vec2[2] * arg0[8]) + t2;
-            work.vec2[0] = r0;
-            work.vec2[1] = r1;
-            work.vec2[2] = r2;
-            mag = PSVECMag((const void *)work.vec2);
+            vec1[0] = pos[0] - arg0[9];
+            vec1[1] = pos[1] - arg0[10];
+            vec1[2] = pos[2] - arg0[11];
+            r0 = vec1[1] * arg0[1] + vec1[0] * arg0[0] + vec1[2] * arg0[2];
+            r1 = vec1[0] * arg0[3] + vec1[1] * arg0[4] + vec1[2] * arg0[5];
+            r2 = vec1[0] * arg0[6] + vec1[1] * arg0[7] + vec1[2] * arg0[8];
+            vec1[0] = r0;
+            vec1[1] = r1;
+            vec1[2] = r2;
+            mag = PSVECMag((const void *)vec1);
             if (0.01f > mag) {
-                f32 u, v;
                 mag = 0.01f;
-                scale = 1.0f / mag;
-                work.vec2[0] *= scale;
-                work.vec2[1] *= scale;
-                work.vec2[2] *= scale;
-                u = 73.98844f * work.vec2[0];
-                denom = 1.0f + work.vec2[1];
-                v = 73.98844f * work.vec2[2];
-                updateDrawListActiveFlag((s32)0xFF000000, 1,
-                    u / denom, lbl_805630CC,
-                    v / denom, lbl_805630CC, lbl_805630CC);
             }
+            scale = 1.0f / mag;
+            vec1[0] *= scale;
+            vec1[1] *= scale;
+            vec1[2] *= scale;
+            updateDrawListActiveFlag((s32)0xFF000000, 1,
+                (73.98844f * vec1[0]) / (1.0f + vec1[1]), lbl_805630CC,
+                (73.98844f * vec1[2]) / (1.0f + vec1[1]), lbl_805630CC, lbl_805630CC);
+
+            pos[1] = -200.0f;
+            vec2[0] = pos[0] - arg0[9];
+            vec2[1] = pos[1] - arg0[10];
+            vec2[2] = pos[2] - arg0[11];
+            r0 = vec2[0] * arg0[0] + vec2[1] * arg0[1] + vec2[2] * arg0[2];
+            r1 = vec2[0] * arg0[3] + vec2[1] * arg0[4] + vec2[2] * arg0[5];
+            r2 = vec2[0] * arg0[6] + vec2[1] * arg0[7] + vec2[2] * arg0[8];
+            vec2[0] = r0;
+            vec2[1] = r1;
+            vec2[2] = r2;
+            mag = PSVECMag((const void *)vec2);
+            if (0.01f > mag) {
+                mag = 0.01f;
+            }
+            scale = 1.0f / mag;
+            vec2[0] *= scale;
+            vec2[1] *= scale;
+            vec2[2] *= scale;
+            updateDrawListActiveFlag((s32)0xFF000000, 1,
+                (73.98844f * vec2[0]) / (1.0f + vec2[1]), lbl_805630CC,
+                (73.98844f * vec2[2]) / (1.0f + vec2[1]), lbl_805630CC, lbl_805630CC);
         }
     }
     DrawList_endMeshPass();
     DrawList_RestoreNormalMode();
 }
-
-#pragma processor 750
-#pragma opt_strength_reduction off
+#pragma pop
 void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     struct { f32 n[2]; f32 d[3]; f32 v[3]; f32 p[3]; } s;
     f32* g;
@@ -757,13 +729,13 @@ void fn_80203C50(unsigned int arg0)
 }
 #pragma pop
 /* Release a resource handle slot if it is valid and mark it as unused (-2). */
-void releaseTextureHandle(s32* arg0) {
-    s32 temp_r0;
+/* If the texture ref slot *textureRefSlot holds a loaded texture, release it via releaseTextureRef and reset it to unused (-2). */ void releaseTextureHandle(s32* textureRefSlot) {
+    s32 textureRefId;
 
-    temp_r0 = *arg0;
-    if (temp_r0 != -2) {
-        releaseTextureRef(temp_r0);
-        *arg0 = -2;
+    textureRefId = *textureRefSlot;
+    if (textureRefId != -2) {
+        releaseTextureRef(textureRefId);
+        *textureRefSlot = -2;
     }
 }
 #pragma dont_inline off
