@@ -52,7 +52,7 @@ extern int fn_8022AA84(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
 extern int fn_80265B5C(void);
 extern void suppressUiKeySound(void);
-extern void *lbl_8055F444;
+extern void *sCreditsObject;
 extern void *gCurrentCreditsPage;
 extern void releaseArtSet(void *);
 extern void freeNewArrayBlock(void *);
@@ -347,16 +347,16 @@ void fn_80264444(void *arg0) {
 #pragma scheduling invalid_target
 void fn_8026451C(void *obj) {
     /* Construct the credits/timer object: install its vtable at +0, clear the
-     * state word at +0x14, and publish it as the current object lbl_8055F444. */
+     * state word at +0x14, and publish it as the current object sCreditsObject. */
     extern char lbl_803466D8[];
     *(void **)obj = lbl_803466D8;
     *(int *)((char *)obj + 0x14) = 0;
-    lbl_8055F444 = obj;
+    sCreditsObject = obj;
 }
 #pragma scheduling on
 int fn_80264538(int arg0, int arg1) {
-    /* Destructor-like cleanup: clear global object pointer lbl_8055F444 and free if requested. */
-#define sCurrentObject lbl_8055F444
+    /* Destructor-like cleanup: clear global object pointer sCreditsObject and free if requested. */
+#define sCurrentObject sCreditsObject
     if (arg0 != 0) {
         sCurrentObject = 0;
         if (arg1 > 0) fn_80128668();
@@ -365,9 +365,9 @@ int fn_80264538(int arg0, int arg1) {
 #undef sCurrentObject
 }
 
-/* Returns the current credits/timer object published by the constructor (lbl_8055F444). */
+/* Returns the current credits/timer object published by the constructor (sCreditsObject). */
 void* fn_80264580(void) {
-#define sCurrentObject lbl_8055F444
+#define sCurrentObject sCreditsObject
     return sCurrentObject;
 #undef sCurrentObject
 }
@@ -377,7 +377,7 @@ void* fn_80264580(void) {
 float fn_80264588(void) {
     extern int creditsGateIsOpen(void);
     extern float lbl_80563BF4;
-#define sCurrentObject  lbl_8055F444
+#define sCurrentObject  sCreditsObject
 #define CreditsGateOpen creditsGateIsOpen
 #define sNoClock        lbl_80563BF4 /* -1 sentinel */
     if (CreditsGateOpen() != 0) {
@@ -393,7 +393,7 @@ int creditsGateIsOpen(void) {
     extern float s_floatEpsilon[];
     /* True when the current credits object's gate field (+0x18) is within float
      * epsilon of zero (s_floatEpsilon[0] = 2^-23), i.e. the gate is open. */
-    float gate = *(float *)((char *)lbl_8055F444 + 0x18);
+    float gate = *(float *)((char *)sCreditsObject + 0x18);
     double absGate = __fabs((double)gate);
     return (float)absGate <= s_floatEpsilon[0];
 }
@@ -401,7 +401,7 @@ int creditsGateIsOpen(void) {
 void syncCreditsObjectTimer(void) {
     extern float lbl_8055C454;
     /* Copy the shared timer global into the current credits object's timer field (+0x1C). */
-#define sCurrentObject lbl_8055F444
+#define sCurrentObject sCreditsObject
     *(float *)((char *)sCurrentObject + 0x1C) = lbl_8055C454;
 #undef sCurrentObject
 }
