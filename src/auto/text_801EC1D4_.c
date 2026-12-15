@@ -1641,7 +1641,7 @@ void **constructHeapVehicleRenderObject(void **object) {
 }
 #pragma scheduling on
 
-/* Deleting destructor for nw4hbm::snd::MemorySoundArchive: run base destruction, then free storage if requested. */
+/* Deleting destructor for the heap-owned vehicle render object (sHeapVehicleRenderVtable slot 0): run vehicle destruction, then free the object from the memory ring if requested. */
 long __dt__HeapVehicleRenderObject(long self, long shouldDelete) {
     if (self != 0) {
         destroyVehicleRenderObject((void*)self, 0);
