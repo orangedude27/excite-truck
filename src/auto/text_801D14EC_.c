@@ -381,7 +381,7 @@ extern int gCarStateRecords;
 extern float lbl_80562A58;
 extern int freeNewArrayBlock(int);
 /* Free the car-element array (allocated with a 0x10-byte header before the pointer) and clear its global. */
-void freeCarStateRecords(void) {
+/* Free the car-element array (header 0x10 bytes before the pointer) and clear the global. */ void freeCarStateRecords(void) {
     if (gCarStateRecords != 0) {
         freeNewArrayBlock(gCarStateRecords - 0x10);
     }
