@@ -559,7 +559,7 @@ extern int sZOnlyTexName[];
 extern int fn_8012C33C(char *);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern int registerTexture(char *, int);
-extern int fn_802CAF8C(void);
+extern int getTextureSlotDiffFlag(void);
 extern int TextureSlot_getWrapMode(void);
 extern int getTextureSlotFilter(int);
 __declspec(section ".sdata") extern const char lbl_8055D010[];
@@ -594,7 +594,7 @@ void registerItemTexture(void *item, int slot, int subKeyKind, int suffix) {
     baseId = *(int *)item;
     textureIndex = registerTexture(resName, baseId);
     if (subKeyKind != 0) {
-        subKey = buildTextureSubKey(baseId, fn_802CAF8C());
+        subKey = buildTextureSubKey(baseId, getTextureSlotDiffFlag());
     } else {
         secondKey = TextureSlot_getWrapMode();
         subKey = packU16Key(getTextureSlotFilter(textureIndex), secondKey);

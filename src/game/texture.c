@@ -756,7 +756,7 @@ extern float lbl_8055FCC4; /* texel scale, set by fn_802CC518 */
       extern unsigned short lbl_8055FCA8; /* expected value (0x100) compared against a texture's referenced-object field at +0xC */
 /* Return nonzero when the referenced texture object's +0xC u16 differs from
  * the expected value; slot -1 has no object and yields 0. */
-int fn_802CAF8C(int slot) {
+int getTextureSlotDiffFlag(int slot) {
     int *slotEntry;
     unsigned short expected;
     if (slot == -1)

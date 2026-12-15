@@ -45,7 +45,7 @@ extern int gLastGmatTrisCount, gLastWmapTrisCount;
 extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void boundedSprintf(char *, int, char *, ...);
 extern void Abend_Panic(char *, ...);
-extern int fn_802CAF8C(void);
+extern int getTextureSlotDiffFlag(void);
 extern void *memset(void *, int, int);
 __declspec(section ".sdata") extern char lbl_8055CDA8[];
 __declspec(section ".sdata") extern char lbl_8055CD90[];
@@ -416,7 +416,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
                                 if (*(int *)item == -2) {
                                     Abend_Panic(sbase + 0xB4, tex);
                                 }
-                                if (t == 1 && *(int *)item != -2 && fn_802CAF8C() != 0 && ((int (*)(void))isCrystalModeEnabled)() == 0) {
+                                if (t == 1 && *(int *)item != -2 && getTextureSlotDiffFlag() != 0 && ((int (*)(void))isCrystalModeEnabled)() == 0) {
                                     Abend_Panic(sbase + 0xD8, tex);
                                 }
                                 pb++;
