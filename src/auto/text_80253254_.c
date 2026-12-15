@@ -61,16 +61,16 @@ static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
         float x = v[0];
         float y = v[1];
         float z = v[2];
-        float outX = (z * m[6]) + ((x * m[0]) + (y * m[3]));
-        float outY = (z * m[7]) + ((x * m[1]) + (y * m[4]));
-        float outZ = (z * m[8]) + ((x * m[2]) + (y * m[5]));
+        float outX = (m[6] * z) + ((m[3] * y) + (m[0] * x));
+        float outY = (m[7] * z) + ((m[4] * y) + (m[1] * x));
+        float outZ = (m[8] * z) + ((m[5] * y) + (m[2] * x));
         d[0] = outX;
         d[1] = outY;
         d[2] = outZ;
     } else {
-        d[0] = (v[2] * m[6]) + ((v[0] * m[0]) + (v[1] * m[3]));
-        d[1] = (v[2] * m[7]) + ((v[0] * m[1]) + (v[1] * m[4]));
-        d[2] = (v[2] * m[8]) + ((v[0] * m[2]) + (v[1] * m[5]));
+        d[0] = (m[6] * v[2]) + ((m[3] * v[1]) + (m[0] * v[0]));
+        d[1] = (m[7] * v[2]) + ((m[4] * v[1]) + (m[1] * v[0]));
+        d[2] = (m[8] * v[2]) + ((m[5] * v[1]) + (m[2] * v[0]));
     }
 }
 
@@ -551,6 +551,15 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
     struct Mtx33 rot;
     struct Vec3 pos;
   };
+  struct CarObj {
+    u8 pad0[0x420];
+    struct Vec3 bodyOffset;
+    struct Vec3 wheelOffsets[4];
+    u8 pad1[0x598 - 0x45C];
+    struct Transform bodyTransform;
+    float wheelScalars[4];
+    struct Transform wheelTransforms[4];
+  };
   struct Transform buf;
   float rot1[9];
   float rot2[9];
@@ -558,20 +567,17 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
   float pin1[3];
   float t1[3];
   float res[3];
-  u8 *base = (u8 *)arg0;
-  int *srcp = (int *)arg1;
-  float *p3;
-  float *p2;
-  u8 *vecp;
-  u8 *sca;
-  u8 *outp;
+  struct CarObj *obj = (struct CarObj *)arg0;
+  struct Transform *src = (struct Transform *)arg1;
+  float *p3 = (float *)arg3;
   float pi;
   float zero;
   int i;
   int r30;
-  int *dstp = (int *)(base + 0x598);
 
   {
+    int *srcp = (int *)arg1;
+    int *dstp = (int *)&obj->bodyTransform;
     int v0 = srcp[0], v1 = srcp[1], v2 = srcp[2], v3 = srcp[3];
     int v4 = srcp[4], v5 = srcp[5], v6 = srcp[6], v7 = srcp[7];
     int v8 = srcp[8], v9 = srcp[9], v10 = srcp[10], v11 = srcp[11];
@@ -579,22 +585,18 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
     dstp[4] = v4; dstp[5] = v5; dstp[6] = v6; dstp[7] = v7;
     dstp[8] = v8; dstp[9] = v9; dstp[10] = v10; dstp[11] = v11;
   }
-  mtx33_mult_vec((float *)(base + 0x598), (float *)(base + 0x420), t1);
+  mtx33_mult_vec(obj->bodyTransform.rot.m, &obj->bodyOffset.x, t1);
   zero = 0.0f;
   pi = 3.1415927f;
-  *(float *)(base + 0x5BC) += t1[0];
-  *(float *)(base + 0x5C0) += t1[1];
-  *(float *)(base + 0x5C4) += t1[2];
+  obj->bodyTransform.pos.x += t1[0];
+  obj->bodyTransform.pos.y += t1[1];
+  obj->bodyTransform.pos.z += t1[2];
 
-  p2 = arg2;
-  p3 = (float *)arg3;
-  vecp = (u8 *)arg0;
-  sca = (u8 *)arg0;
-  outp = (u8 *)arg0;
   for (i = 0; i < 4; i++) {
-    *(float *)(sca + 0x5C8) = *p2;
+    obj->wheelScalars[i] = arg2[i];
     r30 = (i == 0 || i == 2);
     {
+      int *srcp = (int *)arg1;
       int *bd = (int *)&buf;
       int v0 = srcp[0], v1 = srcp[1], v2 = srcp[2], v3 = srcp[3];
       int v4 = srcp[4], v5 = srcp[5], v6 = srcp[6], v7 = srcp[7];
@@ -603,12 +605,12 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
       bd[4] = v4; bd[5] = v5; bd[6] = v6; bd[7] = v7;
       bd[8] = v8; bd[9] = v9; bd[10] = v10; bd[11] = v11;
     }
-    mtx33_mult_vec((float *)&buf, (float *)(vecp + 0x42C), res);
+    mtx33_mult_vec(buf.rot.m, &obj->wheelOffsets[i].x, res);
     {
       f32 tx = buf.pos.x + res[0];
       f32 ty = buf.pos.y + res[1];
       f32 tz = buf.pos.z + res[2];
-      f32 s = *p2;
+      f32 s = arg2[i];
       buf.pos.x = tx + (buf.rot.m[3] * s);
       buf.pos.y = ty + (buf.rot.m[4] * s);
       buf.pos.z = tz + (buf.rot.m[5] * s);
@@ -620,18 +622,13 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
       buildEulerRotationMatrix(rot1, pin2);
       mat33Mul(&buf, rot1, &buf);
     }
-    pin1[0] = (*p3) * (r30 ? lbl_80563A14 : lbl_80563A10);
+    pin1[0] = p3[i] * (r30 ? lbl_80563A14 : lbl_80563A10);
     pin1[1] = zero;
     pin1[2] = zero;
     buildEulerRotationMatrix(rot2, pin1);
     mat33Mul(&buf, rot2, &buf);
-    *(struct Mtx33 *)(outp + 0x5D8) = buf.rot;
-    *(struct Vec3 *)(outp + 0x5FC) = buf.pos;
-    p2++;
-    sca += 4;
-    vecp += 0xC;
-    p3++;
-    outp += 0x30;
+    obj->wheelTransforms[i].rot = buf.rot;
+    obj->wheelTransforms[i].pos = buf.pos;
   }
 }
 #pragma pop
