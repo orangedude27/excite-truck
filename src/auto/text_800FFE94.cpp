@@ -474,10 +474,10 @@ extern "C" float GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus
     return *(float*)((char*)self + auxBus * 4 + 0x50);
 }
 
-extern "C" void setWsdPlayerField44Atomic(void* player, int value) {
-    /* Set the integer field at offset 0x44 of this WsdPlayer, with interrupts disabled. */
+/* WsdPlayer: store the integer field at +0x44 (between mExtLpfFreq +0x40 and mMainSend +0x4C) atomically with interrupts disabled. */
+extern "C" void setWsdPlayerField44Atomic(void* wsdPlayer, int value) {
     int irqState = OSDisableInterrupts();
-    *(int*)((char*)player + 0x44) = value;
+    *(int*)((char*)wsdPlayer + 0x44) = value;
     OSRestoreInterrupts(irqState);
 }
 
