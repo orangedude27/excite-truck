@@ -36,7 +36,7 @@ struct MixerVolumeHandle {
 #define MIXER_VOLUME_HANDLE_COUNT (*(int *)(lbl_80489258 + 0x40))
 #define MIXER_VOLUME_HANDLE_MAX 8
 
-extern float lbl_80563230;
+extern float maxMixerVolume;
 extern float lbl_80563234;
 extern void UpdateMasterVolume(float *);
 
@@ -154,7 +154,7 @@ void ReloadMixerSettings(void) {
 #define CONFIG_KEY_MIXER lbl_8055B4E8          /* "mixer": the selected device */
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8 /* "effects_volume" */
 #define CONFIG_KEY_QUALITY lbl_8055B4E0          /* "quality": the sound quality */
-#define DEFAULT_EFFECTS_VOLUME lbl_80563230    /* 1.0f */
+#define DEFAULT_EFFECTS_VOLUME maxMixerVolume    /* 1.0f */
 #define MIXER_CALLBACK_NAME lbl_8055B4F0       /* "Mixer": the reload hook's name */
 #define gMixerReloadSlot lbl_8055B4DC          /* that hook's slot, freed on shutdown */
 #define MIXER_SELECTED_OFFSET 0x1C             /* registry field holding the index */
@@ -415,7 +415,7 @@ void *allocMixerVolumeHandle(const char *soundName) {
         MIXER_VOLUME_HANDLE_COUNT = MIXER_VOLUME_HANDLE_COUNT + 1;
         handle = (char *)table + slotIndex * 8;
         *(const char **)((char *)handle + 4) = soundName;
-        *(float *)((char *)table + slotIndex * 8) = lbl_80563230;
+        *(float *)((char *)table + slotIndex * 8) = maxMixerVolume;
     }
     return handle;
 }
@@ -444,7 +444,7 @@ void releaseMixerVolumeHandle(void **handlePtr) {
 #pragma push
 #pragma inline_depth(0)
 void setSoundGroupVolume(float *handleVolume, float volume) {
-#define MAX_VOLUME lbl_80563230  /* 1.0f */
+#define MAX_VOLUME maxMixerVolume  /* 1.0f */
 #define MIN_VOLUME lbl_80563234  /* 0.0f */
     /* Clamp a mixer volume handle's level to [0,1], store it, and recompute
      * the effective master volume. */
@@ -459,19 +459,19 @@ void setSoundGroupVolume(float *handleVolume, float volume) {
 }
 #pragma pop
 
-extern float lbl_80563230;
+extern float maxMixerVolume;
 extern float lbl_80563234;
 extern float fn_80208A18(float);
 extern void UpdateMasterVolume(float *);
 extern int fn_80128668(void);
 #pragma push
 #pragma inline_depth(0)
-/* Overall mixer gain for voices: start at full volume (lbl_80563230 is 1.0f),
+/* Overall mixer gain for voices: start at full volume (maxMixerVolume is 1.0f),
  * multiply in every active volume handle, and return the product. The caller
  * in voicesnd.c stores this as gMasterVolume. Tail call, so the result stays
  * in f1. */
 float fn_802091CC(void) {
-    return fn_80208A18(lbl_80563230);
+    return fn_80208A18(maxMixerVolume);
 }
 #pragma pop
 
