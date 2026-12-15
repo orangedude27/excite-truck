@@ -487,9 +487,9 @@ extern "C" void fillParticleSimOutputs(void*);
 #pragma dont_inline on
 // Run one particle-simulation step: integrate positions, solve constraints, then write outputs.
 extern "C" void stepParticleSim(int state) {
-    IntegrateParticles((void *)state);
-    SolveConstraints(state);
-    WriteOutputs((void*)state);
+    integrateParticlePositions((void *)state);
+    solveParticleConstraints(state);
+    fillParticleSimOutputs((void *)state);
 }
 #undef IntegrateParticles
 #undef SolveConstraints
