@@ -33,7 +33,10 @@ int gModelPool58[3] = {0};
 int gModelInstances[3] = {0};
 int gModelDisplayEntryPool[3] = {0};
 int gModelNameOverrideTable[3] = {0};
+#pragma push
+#pragma small_data off
 int gModelUnk88 = 0;
+#pragma pop
 extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
 extern s8 gModelDisplayDirty;
@@ -697,7 +700,7 @@ void MRModel_initEntryPools(void) {
     gModelNameOverrideTable[2] = (int)operatorNewArray(0x1600, jumpTable + 0x90);
     gModelNameOverrideTable[0] = 0;
 
-    gModelNameOverrideTable[3] = -1;
+    gModelUnk88 = -1;
     gModelMode = 1;
 }
 #pragma pop
