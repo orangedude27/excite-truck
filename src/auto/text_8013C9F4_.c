@@ -30,7 +30,7 @@ void onClosestScoringPair(s32 closestIndex, s32 entryIndex) {
 
 /* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
    when deleteFlag > 0, then return object. */
-s32 fn_8013CA40(s32 object, s32 deleteFlag) {
+s32 deleteObjectIfDeleting26(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
