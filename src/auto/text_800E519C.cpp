@@ -2470,21 +2470,21 @@ extern "C" void setVoicePan(void *voice, float pan) {
     #undef updateFlags
 }
 
-extern "C" void setVoicePanY(void *obj, float value) {
+/* Set the AxVoice's front/back pan (+0x12C), clamped to [0.0, 2.0], marking the mix dirty (AX_UPDATE_MIX) when it changes. */ extern "C" void setVoicePanY(void *voice, float panY) {
     /* Clamp value to [0.0, 2.0], store at +0x12C if changed, and set the 0x20 flag. */
-    float clamped;
-    if (value > lbl_80560F54) {
-        clamped = lbl_80560F54;
-    } else if (value < volumeMin) {
-        clamped = volumeMin;
+    float clampedPanY;
+    if (panY > lbl_80560F54) {
+        clampedPanY = lbl_80560F54;
+    } else if (panY < volumeMin) {
+        clampedPanY = volumeMin;
     } else {
-        clamped = value;
+        clampedPanY = panY;
     }
-    float *field = (float *)((char *)obj + 0x12C);
-    if (clamped != *field) {
-        unsigned char *flags = (unsigned char *)obj + 0x123;
-        *field = clamped;
-        *flags |= 0x20;
+    float *panYField = (float *)((char *)voice + 0x12C);
+    if (clampedPanY != *panYField) {
+        unsigned char *updateFlags = (unsigned char *)voice + 0x123;
+        *panYField = clampedPanY;
+        *updateFlags |= 0x20;
     }
 }
 
