@@ -2002,7 +2002,7 @@ void beginModelBatch(void) {
 }
 
 /* Restore the default GX material state, then release the model display entries for the given sort group; for the extra group 9 also empty the display-entry pool. */
-void mrModelSubmitDisplayGroup(int groupId) {
+/* Restore the default GX material state, then submit the model display entries for the given sort group; group 9 also empties the display-entry pool. */ void mrModelSubmitDisplayGroup(int groupId) {
     applyNullTransformRecord();
     MRModel_SubmitDisplayEntries(groupId);
     if (groupId == 9) {
