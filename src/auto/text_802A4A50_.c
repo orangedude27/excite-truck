@@ -231,8 +231,9 @@ extern "C" void initWeatherResources(void) {
     if (handle != 0) { destroyRainSystem((void *)handle, 1); gRainSystem = 0; }
 }
 
+/* Reinitialize the weather subsystems: reset the active rain system and snow
+ * system through their init helpers, then refresh every registered mist item. */
 void resetWeatherSystems(void) {
-    /* Reinitialize the two active effect handles (gRainSystem / gSnowSystem) via their reset helpers, then refresh every registered object through scatterAllMistItems. */
     if (gRainSystem != 0) fn_802A6A44((s32 *)gRainSystem);
     if (gSnowSystem != 0) ((void (*)(void *))initSnowEmitter)((void *)gSnowSystem);
     scatterAllMistItems();
