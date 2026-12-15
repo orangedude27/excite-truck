@@ -1459,7 +1459,7 @@ extern "C" s32 isDynoNode(void *node) {
 #undef kDynoName
 }
 
-extern "C" s32 fn_801F948C(void *node) {
+extern "C" s32 isNodeNamedObjectProperties(void *node) {
 #define kObjectPropertiesName lbl_8033B1EC
     /* Returns nonzero when the node's virtual name is "object_properties" (case-insensitive). */
     struct NameNode { virtual const char *getName(); };
@@ -1550,9 +1550,9 @@ extern "C" void findDynoResourceOwner(void *name) {
     findNodeByName((void *)isDynoNode, name);
 }
 
-/* Look up a named "object_properties" node: search the owner list via findNodeByName, using the object-properties predicate fn_801F948C, for a node whose name matches `name`. */
+/* Look up a named "object_properties" node: search the owner list via findNodeByName, using the object-properties predicate isNodeNamedObjectProperties, for a node whose name matches `name`. */
 extern "C" void findObjectPropertiesNode(void *name) {
-    findNodeByName((void *)fn_801F948C, name);
+    findNodeByName((void *)isNodeNamedObjectProperties, name);
 }
 
 #pragma dont_inline on
