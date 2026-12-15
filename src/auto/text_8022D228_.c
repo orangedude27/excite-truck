@@ -482,7 +482,7 @@ int floatGaugeNotAtMax(void *object) {
 extern double __fabs(double);
 #pragma push
 #pragma optimization_level 1
-int fn_8022DEC4(void *object) {
+int floatGaugeNotAtMin(void *object) {
 #define gZeroEpsilon s_floatEpsilon
     /* Return 0 when |the float at +0xC minus the float pointed to by +0x18| is within the zero epsilon, else 1. */
     float current = *(float *)((char *)object + 0xC);
