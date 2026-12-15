@@ -1979,7 +1979,15 @@ extern "C" void fn_800F768C(void *self, unsigned long taskId) {
     ((void (*)(void *, unsigned long))CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl)(taskManager, savedTaskId);
 }
 
-/* disposeCallbackDestroy (0x800F76C0) moved to src/revolution/HBM/nw4hbm/snd/snd_SoundArchivePlayer.cpp */
+/* nw4hbm snd DisposeCallback deleting destructor: free the object via operator delete when deleting. */
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
+extern "C" s32 disposeCallbackDestroy(s32 object, s32 deleteFlag) {
+    if (object != 0 && deleteFlag > 0) {
+        freeCppObject();
+    }
+    return object;
+}
+#undef freeCppObject
 
 extern "C" void* LoadFile__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm3snd22SoundMemoryAllocatable(void*, unsigned int, void*);
 extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void*, void*);
