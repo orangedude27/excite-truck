@@ -75,10 +75,12 @@ extern "C" void fn_801EAB90(void *obj, int value) {
     ((Dummy_801EAB90 *)obj)->m6(value + offset);
 }
 #pragma cplusplus off
-void copyTransformFields(void *arg0, const void *arg1) {
+void copyTransformFields(void *dest, const void *src) {
+    /* Copy a 48-byte transform record: 12 words from src+0 to dest+4, then the
+     * halfword at src+0x30 to dest+0x38. */
     struct Copy48 { s32 m[12]; };
-    *(struct Copy48 *)((u8 *)arg0 + 0x04) = *(const struct Copy48 *)arg1;
-    *(s16 *)((u8 *)arg0 + 0x38) = *(const s16 *)((const u8 *)arg1 + 0x30);
+    *(struct Copy48 *)((u8 *)dest + 0x04) = *(const struct Copy48 *)src;
+    *(s16 *)((u8 *)dest + 0x38) = *(const s16 *)((const u8 *)src + 0x30);
 }
 s16 fn_801EAC3C(void* seqHeap) {
     /* Read the 16-bit field at offset 0x38 of a SeqHeap/sound object. */
