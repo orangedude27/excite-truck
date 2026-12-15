@@ -2186,11 +2186,11 @@ int canAccessStats(void) {
     return self;
 }
 /* Free the buffer stored at the given slot and clear the slot. */
-void releaseStatRecordBuffer(void *slot) {
-    void *buffer = *(void **)slot;
-    if (buffer != NULL) {
-        fn_80128668(buffer);
-        *(void **)slot = NULL;
+/* Free the buffer stored in the given record slot, if any, and clear the slot pointer. */ void releaseStatRecordBuffer(void *recordSlot) {
+    void *ownedBuffer = *(void **)recordSlot;
+    if (ownedBuffer != NULL) {
+        fn_80128668(ownedBuffer);
+        *(void **)recordSlot = NULL;
     }
 }
 
