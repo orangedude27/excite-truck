@@ -1094,27 +1094,27 @@ s32 fn_8014ADD0(void *arg0) {
     return ((void **)iter)[1] != 0;
 }
 
-void appendNodeToList(void *list, void *newNode) {
+/* Append newNode to the tail of a doubly-linked list (links at node+0x11C next, +0x120 prev), updating the header's last and, when the list was empty, first pointer. */ void appendNodeToList(void *list, void *newNode) {
     /* Append newNode to the tail of a doubly-linked list: link it after the old
      * last node, then update the header's last (and first when empty) pointers. */
     #define NODE_NEXT  (0x11C / 4)  /* s32 index of a node's next pointer */
     #define NODE_PREV  (0x120 / 4)  /* s32 index of a node's previous pointer */
     #define HEAD_FIRST 0            /* s32 index of the header's first-node pointer */
     #define HEAD_LAST  1            /* s32 index of the header's last-node pointer */
-    volatile s32 *head = (volatile s32 *)list;
-    volatile s32 *nodeLinks = (volatile s32 *)newNode;
-    void *oldLast;
-    s32 oldFirst;
-    nodeLinks[NODE_NEXT] = 0;
-    nodeLinks[NODE_PREV] = head[HEAD_LAST];
-    oldLast = (void *)head[HEAD_LAST];
-    if (oldLast != 0) {
-        *(void **)((u8 *)oldLast + 0x11C) = newNode;
+    volatile s32 *header = (volatile s32 *)list;
+    volatile s32 *nodeWords = (volatile s32 *)newNode;
+    void *tailNode;
+    s32 firstNode;
+    nodeWords[NODE_NEXT] = 0;
+    nodeWords[NODE_PREV] = header[HEAD_LAST];
+    tailNode = (void *)header[HEAD_LAST];
+    if (tailNode != 0) {
+        *(void **)((u8 *)tailNode + 0x11C) = newNode;
     }
-    oldFirst = head[HEAD_FIRST];
-    head[HEAD_LAST] = (s32)newNode;
-    if (oldFirst == 0) {
-        head[HEAD_FIRST] = (s32)newNode;
+    firstNode = header[HEAD_FIRST];
+    header[HEAD_LAST] = (s32)newNode;
+    if (firstNode == 0) {
+        header[HEAD_FIRST] = (s32)newNode;
     }
     #undef HEAD_LAST
     #undef HEAD_FIRST
