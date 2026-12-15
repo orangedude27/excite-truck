@@ -417,8 +417,8 @@ struct CameraBlend {
     float posTo[3];        /* 0x30 */
     float fovFrom;         /* 0x3C */
     float fovTo;           /* 0x40 */
-    float unk_44;
-    float unk_48;
+    float duration;         /* 0x44: setupCameraBlendRecord's arg4; getCameraBlendFactor divides by it */
+    float startTime;        /* 0x48: sCurrentGameTime when the blend started */
     int mode;              /* 0x4C: 0x22 for the camera setters here */
 };
 
