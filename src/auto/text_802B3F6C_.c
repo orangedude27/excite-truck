@@ -408,7 +408,8 @@ void fn_802B40F8(void)
 #pragma pop
 int randomIntInRange(int, int, int);
 #pragma push
-#pragma scheduling 603
+#pragma processor gekko
+#pragma scheduling gekko
 int fn_802B475C(void* arg0) {
     int index = randomIntInRange(0, 0, *(int*)((char*)arg0 + 4));
     return ((int*)*(void**)arg0)[index];
@@ -760,22 +761,22 @@ record_test:
 #pragma push
 #pragma scheduling 603
 #pragma inline_depth(0)
-void *getSkagbagCellItem(void *out, int x, int y, int a, int b) {
-    int result = 0;
-    int r = fn_802B40B0(a, b);
-    if (r != 0) {
-        int idx = (((x & 0x1F) + ((y << 5) & 0x3E0)) << 3);
-        int *p = (int *)(r + idx);
-        int *item;
-        *(int *)out = p[1];
-        item = (int *)p[0];
-        if (item[1] > 0) {
-            result = (int)item;
+/* Returns the item pointer stored in skagbag table cell (cellX, cellY) when its count is positive, after writing the cell's field to out; 0 otherwise. */ void *getSkagbagCellItem(void *out, int cellX, int cellY, int tableIndex, int selector) {
+    int item = 0;
+    int table = fn_802B40B0(tableIndex, selector);
+    if (table != 0) {
+        int offset = (((cellX & 0x1F) + ((cellY << 5) & 0x3E0)) << 3);
+        int *cell = (int *)(table + offset);
+        int *entry;
+        *(int *)out = cell[1];
+        entry = (int *)cell[0];
+        if (entry[1] > 0) {
+            item = (int)entry;
         } else {
-            result = 0;
+            item = 0;
         }
     }
-    return (void *)result;
+    return (void *)item;
 }
 #pragma pop
 typedef struct { int *ptr; int value; } Slot;
