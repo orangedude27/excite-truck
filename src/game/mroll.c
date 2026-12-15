@@ -426,12 +426,12 @@ focus1_done:
 }
 #pragma pop
 extern char sMRollRecordOptionVtable[];
-/* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ s32 mrollD0Destructor(s32 object, s32 deleteFlag) {
+/* CodeWarrior D0 deleting-destructor thunk: free obj via operator delete when deleteIt is set, then return it. */ /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ s32 mrollD0Destructor(s32 obj, s32 deleteIt) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (obj != 0 && deleteIt > 0) {
         fn_80128668();
     }
-    return object;
+    return obj;
 }
 
 /* CodeWarrior deleting-destructor (D0) thunk: free a non-null object through
