@@ -3999,7 +3999,7 @@ homebutton::gui::PaneManager::~PaneManager() {
 
 #pragma pop
 /* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
-extern "C" s32 fn_800D010C(s32 object, s32 shouldDelete) {
+extern "C" s32 freeIfRequested(s32 object, s32 shouldDelete) {
 #define MemFree fn_80128668
     if (object != 0 && shouldDelete > 0) {
         MemFree();
