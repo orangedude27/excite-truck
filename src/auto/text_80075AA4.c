@@ -4793,7 +4793,7 @@ done:
 
 /* Asynchronously reads a USB interrupt message: invalidate the receive buffer
  * so device-written data can be seen, then submit the transfer. */
-s32 IUSB_ReadIntrMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer,
+s32 IUSB_ReadIntrMsgAsync_dup(s32 fd, u32 endpoint, u32 length, void* buffer,
                            void (*callback)(void), void* callbackArg) {
     DCInvalidateRange(buffer, length);
     return __IntrBlkMsgInt(fd, endpoint, length, buffer, USB_IOCTLV_INTRMSG,
