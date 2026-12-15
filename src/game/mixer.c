@@ -609,7 +609,7 @@ void SoundTimer_SetRunning(void *timer) {
     *(int *)((char *)timer + 8) = 1;
 }
 
-int checkSoundTimer(void *timer) {
+/* Expire the sound timer (state 3) if 2000 ms passed since its start; return its state. */ int checkSoundTimer(void *timer) {
     /* Sound-timer check: if 2000 ms have passed since its start time, expire it (state 3); return its state. */
 #define startTime ((int *)((char *)timer + 4))
 #define state ((int *)((char *)timer + 8))
