@@ -616,7 +616,7 @@ void setDriverPendingAction(void *driver) {
 }
 
 #pragma cplusplus on
-extern "C" void runDriverPendingAction(void *self) {
+/* Carries out the driver's pending action: runs the object's virtual update (vtable slot 0x30), then clears the pending-action flag at +0x2A5 that setDriverPendingAction raises. */ extern "C" void runDriverPendingAction(void *self) {
     /* Runs the object's virtual d10() update (vtable slot +0x30), then clears
        its boolean flag at +0x2A5. */
     ((DummyVt_80193CE0 *)self)->d10();
