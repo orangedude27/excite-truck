@@ -5579,13 +5579,13 @@ typedef void (*FreeHook)(void *block);
  *        allocated, stored there only for mode 3
  * Subtracting the first of those gets back to the raw block, which goes back to
  * whichever allocator owns it. */
-void axfxFreeBlock(void *block) {
-    u8 *ptr = block;
-    if (ptr == 0) return;
-    if (ptr[-2] == 3) {
-        ((FreeHook)*(void **)(ptr - 8))(ptr - ptr[-1]);
+/* Frees a block from axfxAllocBlock using the header just below the returned pointer (alignment padding, mode, free hook). */ void axfxFreeBlock(void *block) {
+    u8 *data = block;
+    if (data == 0) return;
+    if (data[-2] == 3) {
+        ((FreeHook)*(void **)(data - 8))(data - data[-1]);
     } else {
-        free(ptr - ptr[-1]);
+        free(data - data[-1]);
     }
 }
 
