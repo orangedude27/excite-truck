@@ -5915,11 +5915,11 @@ void fn_8007301C(void *pSecEvent) {
     if (*pSecCback != 0) (*pSecCback)(0, pSecEvent);
 }
 
-void btaDmSignalStrength(u8 *pData) {
+/* Starts periodic link-quality/RSSI polling (saving the period and threshold in the DM control block) or stops the signal-strength timer when the request says stop. */ void btaDmSignalStrength(u8 *request) {
     /* Start or stop periodic RSSI/link-quality polling from a signal-strength request. */
-    if (pData[0xC] != 0) {
-        btaDmControlBlock[0x6C] = pData[8];
-        *(u16 *)(btaDmControlBlock + 0x70) = *(u16 *)(pData + 0xA);
+    if (request[0xC] != 0) {
+        btaDmControlBlock[0x6C] = request[8];
+        *(u16 *)(btaDmControlBlock + 0x70) = *(u16 *)(request + 0xA);
         bta_dm_signal_strength_timer_cback(0);
     } else {
         fn_8007148C((s32)(btaDmControlBlock + 0x54));
