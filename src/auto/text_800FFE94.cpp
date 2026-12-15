@@ -440,11 +440,12 @@ extern "C" void fn_80100A08(void* player, float value) {
     OSRestoreInterrupts(level);
 }
 
-extern "C" void SetMainSend__Q46nw4hbm3snd6detail9WsdPlayerFf(void* player, float value) {
-    /* Set the float field at offset 0x4C on this player with interrupts disabled. */
-    int interrupts = OSDisableInterrupts();
-    *(float*)((char*)player + 0x4C) = value;
-    OSRestoreInterrupts(interrupts);
+/* nw4hbm::snd::detail::WsdPlayer::SetMainSend: store the main-out send level
+ * (mMainSend, +0x4C) atomically with interrupts disabled. */
+extern "C" void SetMainSend__Q46nw4hbm3snd6detail9WsdPlayerFf(void* wsdPlayer, float send) {
+    int level = OSDisableInterrupts();
+    *(float*)((char*)wsdPlayer + 0x4C) = send;
+    OSRestoreInterrupts(level);
 }
 
 /* Return the float field at offset 0x4C of this WsdPlayer (set by SetMainSend__Q46nw4hbm3snd6detail9WsdPlayerFf). */
