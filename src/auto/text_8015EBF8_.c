@@ -900,10 +900,9 @@ void fn_8015FB28(void * __restrict arg0, void * __restrict arg1)
 
   dst->vel = src->vel;
   dst->pos = src->pos;
-  scale = lbl_80561810;
-  newX = dst->pos.x + dst->vel.x * scale;
-  newY = dst->pos.y + dst->vel.y * scale;
-  newZ = dst->pos.z + dst->vel.z * scale;
+  newX = dst->pos.x + dst->vel.x * lbl_80561810;
+  newY = dst->pos.y + dst->vel.y * lbl_80561810;
+  newZ = dst->pos.z + dst->vel.z * lbl_80561810;
   dst->rot = src->rot;
   dst->pos.x = newX;
   dst->pos.y = newY;
