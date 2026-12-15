@@ -1353,18 +1353,12 @@ void acquireEventPathOracle(long contestContext) {
 // Releases one user of the shared EventPathOracle: decrement the refcount and,
 // on the last release, destroy the oracle and clear the shared pointer.
 void releaseEventPathOracle(void) {
-#define oracle   gEventPathOracle
-#define refCount gEventPathOracleUsers
-
-    long remaining = refCount - 1;
-    refCount = remaining;
+    long remaining = gEventPathOracleUsers - 1;
+    gEventPathOracleUsers = remaining;
     if (remaining == 0) {
-        destroyEventPathOracle(oracle, 1);
-        oracle = 0;
+        destroyEventPathOracle(gEventPathOracle, 1);
+        gEventPathOracle = 0;
     }
-
-#undef oracle
-#undef refCount
 }
 
 #pragma cplusplus on
