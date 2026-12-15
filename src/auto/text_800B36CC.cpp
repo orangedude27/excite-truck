@@ -17,7 +17,7 @@ __declspec(section ".sdata") extern u8 lbl_80559204[];
 extern "C" s32 fn_800B6200(void *, void *);
 extern "C" void fn_800B3330(void *, s32, s32);
 extern "C" s32 fn_800AC708(void *, u8 *, u32, s32 *);
-extern "C" s32 fn_800AF4F0(void *, s32);
+extern "C" s32 VFiPFENT_ITER_Reset(void *, s32);
 extern "C" s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
 extern "C" s32 VFiPFPATH_GetLengthFromShortname(s8 *);
 extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *);
@@ -5005,7 +5005,7 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
                 return 2;
             }
             p0->dirCluster = p1->cluster;
-            fn_800AF4F0(p0->dir, (s32)&p0->dirCluster);
+            VFiPFENT_ITER_Reset(p0->dir, (s32)&p0->dirCluster);
             temp_r5 = p0->unk3C;
             temp_r27 = p0->position;
             p0->volume = temp_r5;
@@ -5052,7 +5052,7 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
                 if ((temp_r3_8 != 0) && (p1->cluster == 1U)) {
                     p1->unk230 = 3;
                 } else if ((temp_r3_8 != 0) && ((s32)p1->shortname[0] == 0x2E) && ((s32)p1->shortname[1] == 0x2E)) {
-                    fn_800AF4F0(p0->dir, (s32)&p1->cluster);
+                    VFiPFENT_ITER_Reset(p0->dir, (s32)&p1->cluster);
                     temp_r5_3 = p0->unk3C;
                     temp_r22 = p0->position;
                     p0->volume = temp_r5_3;
@@ -7411,7 +7411,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
     return result & ((-result | result) >> 31);
 }
 
-extern "C" s32 fn_800AF4F0(void *iter, s32 dirState) {
+extern "C" s32 VFiPFENT_ITER_Reset(void *iter, s32 dirState) {
     void *scratch;
 
     /* Rewind this directory iterator to dirState, keeping its linked scratch buffer. */

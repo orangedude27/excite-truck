@@ -17,7 +17,7 @@ __declspec(section ".sdata") extern u8 lbl_80559204[];
 extern "C" s32 fn_800B6200(void *, void *);
 extern "C" void fn_800B3330(void *, s32, s32);
 extern "C" s32 fn_800AC708(void *, u8 *, u32, s32 *);
-extern "C" s32 fn_800AF4F0(void *, s32);
+extern "C" s32 VFiPFENT_ITER_Reset(void *, s32);
 extern "C" s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
 extern "C" s32 VFiPFPATH_GetLengthFromShortname(s8 *);
 extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *);
@@ -3637,7 +3637,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
     return result & ((-result | result) >> 31);
 }
 
-extern "C" s32 fn_800AF4F0(void *iter, s32 dirState) {
+extern "C" s32 VFiPFENT_ITER_Reset(void *iter, s32 dirState) {
     void *scratch;
 
     /* Rewind this directory iterator to dirState, keeping its linked scratch buffer. */
