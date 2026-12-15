@@ -2573,11 +2573,9 @@ extern "C" void *findNamedEntryInTable(const char *name, void *table) {
 extern "C" void *findGartSetEntry(const char *, void *);
 /* Returns the resource stored in the named "gart_set" entry of this params object, or 0 if absent. */
 extern "C" s32 getGartSetEntryValue(void *params, const char *name) {
-#define findNamedEntry findGartSetEntry
-    void *entry = findNamedEntry(name, *(void **)((u8 *)params + 0x3C));
+    void *entry = findGartSetEntry(name, *(void **)((u8 *)params + 0x3C));
     if (entry != NULL) return *(s32 *)((u8 *)entry + 8);
     return 0;
-#undef findNamedEntry
 }
 
 extern "C" int stricmp(const char *, const char *);
