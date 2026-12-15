@@ -208,7 +208,7 @@ extern "C" void destroyWidgetBase(void *, unsigned int);
 extern "C" void fn_80221E7C(void);
 extern "C" s32 fn_80215270(s32, s32);
 extern "C" void fn_8022E4BC(s32);
-extern "C" void fn_8022E960(s32);
+extern "C" void unloadLayout(s32);
 extern "C" s32 fn_80211678(u8 *);
 #pragma small_data on
 extern "C" char hashNameFormat[];
@@ -769,7 +769,7 @@ extern "C" float fn_80212248(s32 bits) {
 }
 
 extern "C" void fn_8022E4BC(s32);
-extern "C" void fn_8022E960(s32);
+extern "C" void unloadLayout(s32);
 extern "C" s32 fn_80211678(u8 *);
 extern "C" char hashNameFormat[4];
 extern "C" int sprintf(char *, const char *, ...);
@@ -801,7 +801,7 @@ extern "C" int stricmp(const char *, const char *);
 extern "C" s32 fn_80212338(void) { return 0; }
 
 #define releaseHandle  fn_8022E4BC
-#define destroyLayout  fn_8022E960
+#define destroyLayout  unloadLayout
 #define isDollarTagged fn_80211678
 
 #pragma dont_inline on

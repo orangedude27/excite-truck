@@ -327,7 +327,7 @@ int __repair_phase_dy;
 }
 #pragma pop
 
-void fn_8022E960(void *arg0) {
+void unloadLayout(void *arg0) {
 #define freeMem freeNewArrayBlock
 #define deleteMem fn_80128668
     /* Destroy a loaded layout: free its entry array (+0x64), then the layout object itself. */
