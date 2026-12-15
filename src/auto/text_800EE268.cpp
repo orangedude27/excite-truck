@@ -2438,7 +2438,7 @@ extern "C" void fn_800EE2E0(void *track, s32 doNoteOn) {
     Parse__Q46nw4hbm3snd6detail9MmlParserCFPQ46nw4hbm3snd6detail11MmlSeqTrackb(*(void **)((u8 *)track + 0xBC), track, doNoteOn);
 }
 
-extern "C" s32 deleteMmlSeqTrackIfDeleting(s32 object, s32 deleteFlag) {
+/* Deleting destructor of nw4hbm::snd::detail::MmlSeqTrack (installed at vtable +0x8): when deleteFlag > 0, free the track with MemFreeRing(object, 3); always return the pointer. */ extern "C" s32 deleteMmlSeqTrackIfDeleting(s32 object, s32 deleteFlag) {
     /* Deleting destructor of nw4hbm::snd::detail::MmlSeqTrack (vtable +0x8): when
        deleteFlag > 0, free the track with MemFreeRing(object, 3); always return it. */
     if (object != 0 && deleteFlag > 0) {
