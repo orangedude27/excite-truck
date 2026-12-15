@@ -77,7 +77,7 @@ extern void setUiTextRaw(void *, const char *, const char *, ...);
 extern void fn_8016A438(void);
 extern char sObjectFileName[];
 extern char sObjectFileNumberedName[];
-extern f32 lbl_80561980;
+extern f32 sZeroScale;
 extern f32 lbl_80561998;
 extern f32 lbl_805619A0;
 extern f32 lbl_805619A4;
@@ -348,15 +348,15 @@ typedef struct CrushRoundState8016B964 {
     counted = 0;
     if (timeBonus != 0) {
         startTime = round->time;
-        if (startTime > lbl_80561980) {
+        if (startTime > sZeroScale) {
             gameTime = sCurrentGameTime;
             progress = lbl_80561984;
             sinceStart = gameTime - startTime;
-            elapsed = sinceStart - lbl_80561980;
+            elapsed = sinceStart - sZeroScale;
             elapsed = elapsed / progress;
             progress = (progress < elapsed) ? progress : elapsed;
-            progress = (progress > lbl_80561980) ? progress : lbl_80561980;
-            counted = (s32)(lbl_80561980 + (progress * ((lbl_80561988 + (f32)timeBonus) - lbl_80561980)));
+            progress = (progress > sZeroScale) ? progress : sZeroScale;
+            counted = (s32)(sZeroScale + (progress * ((lbl_80561988 + (f32)timeBonus) - sZeroScale)));
             left = timeBonus - counted;
         }
     }
@@ -456,7 +456,7 @@ typedef struct CrushRoundState8016B964 {
         round->state = 1;
         break;
     case 1:
-        if (round->counters[1] != 0 && round->time < lbl_80561980)
+        if (round->counters[1] != 0 && round->time < sZeroScale)
             round->time = sCurrentGameTime;
         if (round->counters[1] == 2 && round->flag20 == 0) {
             Sound8016B964 *sound = round->sound1C; round->flag20 = 1;
@@ -1072,16 +1072,16 @@ void fn_8016CE94(void *object, f32 value) {
     *(f32 *)((u8 *)object + 4) = value;
 }
 
-extern f32 lbl_80561980;
+extern f32 sZeroScale;
 extern char sObjectFileName[];
 extern char sObjectFileNumberedName[];
 /* Initialize one 16-byte ring-set entry: store its index, run the allocator
- * bookkeeping hook, reset its float value (lbl_80561980 is 0.0f) at +0xC,
+ * bookkeeping hook, reset its float value (sZeroScale is 0.0f) at +0xC,
  * then return the entry. */
 void *initPlayerdataEntry(void *entry, s32 index) {
     *(s32 *)((u8 *)entry + 4) = index;
     getCurrentIdentSlot();
-    *(f32 *)((u8 *)entry + 0xC) = lbl_80561980;
+    *(f32 *)((u8 *)entry + 0xC) = sZeroScale;
     return entry;
 }
 
@@ -1852,7 +1852,7 @@ extern "C" void hudPrintFormatted(void *, void *, void *, ...);
 static inline float HudEase(float t) {
     if (t < lbl_805619A4) return lbl_805619A4;
     if (t > lbl_80561984) return lbl_80561984;
-    if (t > lbl_80561980) return t * (-2.0f * t * t) + 3.0f * t * t;
+    if (t > sZeroScale) return t * (-2.0f * t * t) + 3.0f * t * t;
     return t * (-2.0f * t * t) - 3.0f * t * t;
 }
 #pragma push
@@ -1877,7 +1877,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define getScore getStatTableValue
 #define resultsLabels gRingChallengeStrings
 #define fadeMax lbl_80561984
-#define fadeMin lbl_80561980
+#define fadeMin sZeroScale
 #define textWidthScale lbl_80561988
 #define timelineEnd lbl_805619A8
 #define fadeOut1Dur lbl_805619AC
@@ -2335,7 +2335,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
                     for (; var_r27 < M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4); var_r27++) {
                         copyUiDrawRecord(&s48, temp_r24);
                         if (temp_f23 < temp_f24) {
-                            temp_f14 = remapRange(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), lbl_80561980, lbl_80561984, temp_f23);
+                            temp_f14 = remapRange(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), sZeroScale, lbl_80561984, temp_f23);
                             s48.x = fn_80144C80(startX, temp_f28 + ((f32) var_r27 * s48.width), smoothStepSigned(temp_f14));
                             s48.y = fn_80144C80(startY, temp_f29, smoothStepSigned(temp_f14));
                             s48.color &= 0xFFFFFF;
@@ -2345,8 +2345,8 @@ s48.color |= ((s32) (temp_f21 * temp_f14) << 0x18);
                             if ((temp_f23 > (temp_f1_2 + (temp_f16 * (f32) var_r27))) && ((temp_f23 - temp_f1_2) < temp_f25)) {
                                 temp_f19 = (temp_f23 - temp_f24) - temp_f18;
                                 if (temp_f19 > (temp_f16 * (f32) var_r27)) {
-                                    temp_f14 = remapRange(lbl_80561980, lbl_805619D0, lbl_80561980, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
-                                    temp_f19 = remapRange(lbl_80561980, lbl_805619CC, lbl_80561980, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
+                                    temp_f14 = remapRange(sZeroScale, lbl_805619D0, sZeroScale, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
+                                    temp_f19 = remapRange(sZeroScale, lbl_805619CC, sZeroScale, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
                                     s48.x = fn_80144C80(temp_f28 + ((f32) var_r27 * s48.width), temp_f30, temp_f14);
                                     s48.y = fn_80144C80(temp_f29, temp_f31, temp_f14);
                                     s48.color &= 0xFFFFFF;
@@ -2362,7 +2362,7 @@ s48.color |= ((s32) (temp_f21 * (temp_f20 - temp_f19)) << 0x18);
                     }
                 }
                 if (temp_f23 < temp_f17) {
-                    temp_f1_3 = remapRange(lbl_80561980, temp_f17, lbl_80561980, lbl_80561984, temp_f23);
+                    temp_f1_3 = remapRange(sZeroScale, temp_f17, sZeroScale, lbl_80561984, temp_f23);
                     s28.width = fn_80144C80(lbl_805619D8, s28.width, temp_f1_3);
                     s28.color &= 0xFFFFFF;
 s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
@@ -2371,7 +2371,7 @@ s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
             hudSetEntryText(&s28, &lbl_8055A264, var_r26);
         } else if ((var_r25 == M2C_FIELD(arg0, s32 *, 0x5C)) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
             copyUiDrawRecord(&s64, &s8);
-            temp_f19 = remapRange(lbl_80561980, lbl_805619DC, lbl_80561980, lbl_80561984, M2C_FIELD(arg0, f32 *, 0x58));
+            temp_f19 = remapRange(sZeroScale, lbl_805619DC, sZeroScale, lbl_80561984, M2C_FIELD(arg0, f32 *, 0x58));
             s64.width = fn_80144C80(s8.width, temp_f22 * s8.width, temp_f19);
             s64.height = fn_80144C80(s8.height, temp_f22 * s8.height, temp_f19);
             s64.x = fn_80144C80(s8.x, s8.x - (((temp_f22 * s8.width) - s8.width) * (f32) sp138), temp_f19);
@@ -2394,12 +2394,12 @@ s64.color |= (temp_r7 << 0x18);
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {
                         fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
-                    temp_f1_5 = remapRange(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, temp_f23);
+                    temp_f1_5 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, temp_f23);
                     s80.width = fn_80144C80(lbl_805619EC, s80.width, temp_f1_5);
                     s80.color &= 0xFFFFFF;
 s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                 } else if (temp_f23 > (f32) sp150) {
-                    temp_f1 = remapRange(lbl_805619F4, (f32)sp150, lbl_80561980, lbl_80561984, temp_f23);
+                    temp_f1 = remapRange(lbl_805619F4, (f32)sp150, sZeroScale, lbl_80561984, temp_f23);
                     s80.color &= 0xFFFFFF;
                     s80.color |= (s32)(temp_f21 * (temp_f20 - temp_f1)) << 24;
                 }
@@ -2412,12 +2412,12 @@ s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {
                         fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
-                    temp_f1_6 = remapRange(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, temp_f14);
+                    temp_f1_6 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, temp_f14);
                     sA0.width = fn_80144C80(lbl_805619EC, sA0.width, temp_f1_6);
                     sA0.color &= 0xFFFFFF;
 sA0.color |= ((s32) (temp_f21 * temp_f1_6) << 0x18);
                 } else if (temp_f14 > (f32) sp150) {
-                    temp_f1_7 = remapRange((f32) sp150, (f32) sp158, lbl_80561980, lbl_80561984, temp_f14);
+                    temp_f1_7 = remapRange((f32) sp150, (f32) sp158, sZeroScale, lbl_80561984, temp_f14);
                     sA0.width = fn_80144C80(sA0.width, lbl_805619EC, temp_f1_7);
                     sA0.color &= 0xFFFFFF;
 sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
@@ -2432,7 +2432,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x5C);
         if (temp_r4_2 > 0) {
             temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r4_2 - 1), f32 *, 8);
-            temp_f1 = remapRange(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, fn_8016FD58() - temp_f14);
+            temp_f1 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, fn_8016FD58() - temp_f14);
             temp_r20 = M2C_FIELD(arg0, s32 *, 0x5C);
             temp_f2 = M2C_FIELD(temp_r23, f32 *, 8);
             sC0.y = fn_80144C80(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), smoothStepSigned(temp_f1));
@@ -2452,12 +2452,12 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
         temp_f15_2 = (fn_8016FD58() - temp_f14) - temp_f15;
         temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
-        if ((fn_8016FD58() - temp_f14) > lbl_80561980) {
+        if ((fn_8016FD58() - temp_f14) > sZeroScale) {
                 if (temp_f15_2 <= lbl_80561A00) {
                 var_r20 -= 1;
             }
         }
-        if (temp_f15_2 >= lbl_80561980) {
+        if (temp_f15_2 >= sZeroScale) {
             copyUiDrawRecord(&sF8, temp_r22_2);
                 if (temp_f15_2 <= lbl_805619B4) {
                 if ((s32) *(u8 *)fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C) - 1) != 0) {
@@ -2467,7 +2467,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
                 } else if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
                     fn_80142B60(M2C_FIELD(arg0, s32 *, 0x94));
                 }
-                temp_f1_8 = remapRange(lbl_80561980, lbl_805619B4, lbl_80561980, lbl_80561984, temp_f15_2);
+                temp_f1_8 = remapRange(sZeroScale, lbl_805619B4, sZeroScale, lbl_80561984, temp_f15_2);
                 temp_r3 = (s32) (lbl_805619D4 * temp_f1_8);
                 sF8.color &= 0xFFFFFF;
 sF8.color |= (temp_r3 << 0x18);
@@ -2481,10 +2481,10 @@ sF8.color |= (temp_r3 << 0x18);
                 sF8.y = fn_80144C80(temp_f2_5 - (lbl_805619EC * M2C_FIELD(temp_r22_2, f32 *, 0x14) * lbl_80561988), temp_f2_5, temp_f1_8);
             }
             if (temp_f15_2 > lbl_80561A04) {
-                temp_f14 = remapRange(lbl_80561A04, lbl_805619FC, lbl_80561980, lbl_80561984, temp_f15_2);
+                temp_f14 = remapRange(lbl_80561A04, lbl_805619FC, sZeroScale, lbl_80561984, temp_f15_2);
                 sF8.x = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 4), M2C_FIELD(var_r21, f32 *, 4), smoothStepSigned(temp_f14));
                 sF8.y = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 8), M2C_FIELD(var_r21, f32 *, 8), smoothStepSigned(temp_f14));
-                temp_f1 = remapRange(lbl_805619F4,lbl_80561A08,lbl_80561980,lbl_80561984,temp_f15_2);
+                temp_f1 = remapRange(lbl_805619F4,lbl_80561A08,sZeroScale,lbl_80561984,temp_f15_2);
                 sDC.color &= 0xFFFFFF;
                 sDC.color |= (s32)(lbl_805619D4 * (lbl_80561984 - temp_f1)) << 24;
             }
@@ -2565,7 +2565,7 @@ extern "C" void fn_8016FE1C(void *obj) {
     ((TObj4C *)obj)->v4C();
 }
 
-extern f32 lbl_80561980, lbl_80561984, lbl_805619A4, lbl_80561A0C, lbl_805619D0, sCurrentGameTime;
+extern f32 sZeroScale, lbl_80561984, lbl_805619A4, lbl_80561A0C, lbl_805619D0, sCurrentGameTime;
 extern "C" void MRModel_SetInstanceTransform(s32, void *);
 extern "C" void DrawList_setAlpha(void);
 extern "C" void DrawList_resetAlpha(void);
@@ -2573,7 +2573,7 @@ extern "C" void DrawList_resetAlpha(void);
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void fn_8016FE2C(void *arg0, s32 arg1) {
-    extern float lbl_80561980;
+    extern float sZeroScale;
     extern float lbl_80561984;
     extern float lbl_805619A4;
     extern float lbl_805619D0;
@@ -2602,7 +2602,7 @@ extern "C" void fn_8016FE2C(void *arg0, s32 arg1) {
     suboff = 0;
     entry = 0;
     offset = 0;
-    v0 = lbl_80561980;
+    v0 = sZeroScale;
     v1 = lbl_80561984;
     v2 = lbl_805619A4;
     v3 = lbl_80561A0C;
@@ -2694,7 +2694,7 @@ extern void *fn_8000AC38(void);
 extern char fmt_start_pos[];
 __declspec(section ".sdata") extern char fmt_bound[];
 __declspec(section ".sdata") extern char str_speed[];
-extern float lbl_80561980;
+extern float sZeroScale;
 #pragma push
 #pragma processor 750
 #pragma ppc_psq_save off
@@ -2863,10 +2863,10 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
     startPosObj = ((ObjInner_FFEC *) manager)->i21(placeName);
     if (startPosObj != 0)
     {
-      pos.x = lbl_80561980;
-      pos.y = lbl_80561980;
-      dir.x = lbl_80561980;
-      dir.y = lbl_80561980;
+      pos.x = sZeroScale;
+      pos.y = sZeroScale;
+      dir.x = sZeroScale;
+      dir.y = sZeroScale;
       pt = pts;
       boundIdx = 0;
       do
@@ -2902,7 +2902,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
         setPathFollowerResource(followerObj, ((Mgr_FFEC *) getSceneCallbackSingleton())->m1(0));
         state.node = 0;
         state.id = 0x2710;
-        state.frac = lbl_80561980;
+        state.frac = sZeroScale;
         fn_801355C0(followerObj, &pos, 0, &state, 0);
         node = state.node;
         pos.x = MathVec2_FFEC::LerpF(*((float *) node), *((float *) (*((void **) (((char *) node) + 0x14)))), state.frac);
@@ -2916,7 +2916,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
         ((void (*)(void *, s32)) destroySubobject)(followerObj, -1);
       }
       setupGroundCameraFrame(camFrame, &pos.x, &dir.x);
-      speed = ((Obj2_FFEC *) startPosObj)->o8(str_speed, lbl_80561980);
+      speed = ((Obj2_FFEC *) startPosObj)->o8(str_speed, sZeroScale);
       scale = lbl_80561A10 * speed;
       *((float *) (((char *) camFrame) + 0x30)) = (*((float *) (((char *) camFrame) + 0x18))) * scale;
       *((float *) (((char *) camFrame) + 0x34)) = (*((float *) (((char *) camFrame) + 0x1C))) * scale;
@@ -2958,7 +2958,7 @@ extern "C" void fn_8016E1B4(void *, s32);
 extern "C" char gRingChallengeStrings[];
 extern "C" u8 lbl_8055A20C;
 extern "C" f32 sCurrentGameTime;
-extern "C" f32 lbl_80561980;
+extern "C" f32 sZeroScale;
 extern "C" f32 lbl_80561984;
 extern "C" f32 lbl_805619A8;
 extern "C" f32 lbl_805619AC;
@@ -3063,7 +3063,7 @@ extern "C" void fn_80170414(void *arg0) {
     if ((temp_f29 > ((TObj4C *)arg0)->d12()) && ((s32) (*(s32 *)((char *)(arg0) + 0x68)) > 0)) {
         var_r26 = 0;
         temp_f29_2 = lbl_80561A14;
-        temp_f29 = lbl_80561980;
+        temp_f29 = sZeroScale;
         var_r27 = 0;
         while (var_r26 < (s32) (*(s32 *)((char *)(arg0) + 8))) {
             if (((TObj4C *)arg0)->d7() == 0) {
@@ -3264,11 +3264,11 @@ loop_80:
             temp_f1_2 = (*(f32 *)((char *)(arg0) + 0x58)) + lbl_80561A14;
             (*(f32 *)((char *)(arg0) + 0x58)) = temp_f1_2;
             if (temp_f1_2 > lbl_80561A18) {
-                (*(f32 *)((char *)(arg0) + 0x58)) = (f32) lbl_80561980;
+                (*(f32 *)((char *)(arg0) + 0x58)) = (f32) sZeroScale;
             }
-            if (*(f32 *)((u8 *)arg0 + 0x38) <= lbl_80561980) {
+            if (*(f32 *)((u8 *)arg0 + 0x38) <= sZeroScale) {
                 *(u8 *)((u8 *)arg0 + 0x79) = 1;
-            } else if (!(fn_801B306C() <= lbl_80561980)) {
+            } else if (!(fn_801B306C() <= sZeroScale)) {
                 *(f32 *)((u8 *)arg0 + 0x38) -= lbl_80561A14;
             }
         }
@@ -3292,10 +3292,10 @@ loop_80:
                         var_f7 = temp_f0_2;
                         temp_f0_2 = var_f7;
                     }
-                    if (var_f7 > lbl_80561980) {
-                        var_f7 = lbl_80561980;
+                    if (var_f7 > sZeroScale) {
+                        var_f7 = sZeroScale;
                     }
-                    temp_r3_10 = (s32) (lbl_80561980 + (var_f7 * lbl_80561984));
+                    temp_r3_10 = (s32) (sZeroScale + (var_f7 * lbl_80561984));
                     if (temp_r3_10 != 0) {
                         temp_r4_7 = (*(void **)((char *)(arg0) + 0x88));
                         temp_r3_10 = (*(s32 *)((char *)(arg0) + 0x64)) + temp_r3_10;
@@ -3319,7 +3319,7 @@ loop_80:
                 var_r5_7 = var_r5_7 * 0x10;
                 temp_r0_4 = *(*(s32 **)((char *)(arg0) + 0x4C));
                 if ((s32) *(s32 *)((u8 *)temp_r0_4 + var_r5_7) != 0) {
-                    var_f30 = lbl_80561980;
+                    var_f30 = sZeroScale;
                     temp_r0_5 = (*(s32 *)((char *)(((u8 *)temp_r0_4 + var_r5_7)) + 4));
                     var_f29 = var_f30;
                     switch (temp_r0_5) {
@@ -3347,17 +3347,17 @@ loop_80:
                         var_f29 = lbl_805619E0;
                         break;
                     }
-                    if (var_f30 != lbl_80561980) {
+                    if (var_f30 != sZeroScale) {
                         var_f4 = lbl_80561984;
-                        temp_f0_3 = ((sCurrentGameTime - *(f32 *)((u8 *)*(*(s32 **)((char *)(arg0) + 0x4C)) + var_r5_7 + 8)) - lbl_80561980) / (var_f29 - lbl_80561980);
+                        temp_f0_3 = ((sCurrentGameTime - *(f32 *)((u8 *)*(*(s32 **)((char *)(arg0) + 0x4C)) + var_r5_7 + 8)) - sZeroScale) / (var_f29 - sZeroScale);
                         if (var_f4 < temp_f0_3) {
                             var_f4 = temp_f0_3;
                         }
-                        if (var_f4 > lbl_80561980) {
-                            var_f4 = lbl_80561980;
+                        if (var_f4 > sZeroScale) {
+                            var_f4 = sZeroScale;
                         }
                         temp_r3_13 = (*(void **)((char *)(arg0) + 0x84));
-                        temp_f1_3 = var_f30 + (var_f4 * (lbl_80561980 - var_f30));
+                        temp_f1_3 = var_f30 + (var_f4 * (sZeroScale - var_f30));
                         if (temp_f1_3 != (*(f32 *)((char *)(temp_r3_13) + 8))) {
                             (*(s8 *)((char *)(temp_r3_13) + 0x4D)) = 1;
                             (*(f32 *)((char *)(temp_r3_13) + 8)) = temp_f1_3;
@@ -3435,7 +3435,7 @@ extern char gRingChallengeStrings[];
 extern char lbl_80330AEC[];
 extern char sObjectFileName[];
 extern char sObjectFileNumberedName[];
-extern f32 lbl_80561980;
+extern f32 sZeroScale;
 extern void Abend_Panic(const char *, ...);
 /* Format a status label for the ring set's difficulty kind (field 0x44) and ring
  * count (field 0x2C) into buffer: "set_%i_5" / "set_%i_10" / "set_%i_15";
@@ -3552,7 +3552,7 @@ extern "C" s32 handleTimedAction(void *obj, s32 unused, s32 actionId) {
         timerState = *(volatile s32 *)((u8 *)obj + 0xAC);
         if (timerState == 1 && *(u8 *)((u8 *)obj + 0xBC) == 0) {
             startTime = *(f32 *)((u8 *)obj + 0xB0);
-            if (startTime > lbl_80561980 && gameTime - startTime < lbl_80561984) {
+            if (startTime > sZeroScale && gameTime - startTime < lbl_80561984) {
                 register void *timerHandle;
                 void *child;
                 timerHandle = *(void **)((u8 *)obj + 0xB8);
@@ -3728,7 +3728,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                     sp8 = dx;
                     spC = dy;
                     r25 = ((f32)mslSqrt(dx * dx + dy * dy, y, x, dx, dy) > *(f32 *)((u8 *)item + 0x34));
-                    d = (PSVECDotProduct((u8 *)item + 0x18, (u8 *)data + 0x54, *(f32 *)((u8 *)item + 0x34)) < lbl_80561980);
+                    d = (PSVECDotProduct((u8 *)item + 0x18, (u8 *)data + 0x54, *(f32 *)((u8 *)item + 0x34)) < sZeroScale);
                     if (*(s32 *)((u8 *)holder + 0x10) == *(s32 *)((u8 *)*(void **)((u8 *)holder + 4) + 4) - 1 && r25) {
                         result = 0;
                         *(u8 *)((u8 *)(*(s32 **)*(void **)((u8 *)holder + 4)) + *(s32 *)((u8 *)holder + 0x10) * 0x38 + 0x30) = 0;
@@ -3736,7 +3736,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                         if (r25 || d) {
                             if (*(u8 *)((u8 *)obj + 8) == 0) {
                                 *(u8 *)((u8 *)obj + 8) = 1;
-                                *(f32 *)((u8 *)obj + 0xC) = lbl_80561980;
+                                *(f32 *)((u8 *)obj + 0xC) = sZeroScale;
                             }
                             if (*(f32 *)((u8 *)obj + 0xC) > lbl_80561A28) {
                                 *arg2 = 1;
@@ -3745,7 +3745,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                             }
                         } else {
                             *(u8 *)((u8 *)obj + 8) = 0;
-                            *(f32 *)((u8 *)obj + 0xC) = lbl_80561980;
+                            *(f32 *)((u8 *)obj + 0xC) = sZeroScale;
                             *arg2 = 0;
                         }
                         result = 1;
@@ -3764,14 +3764,14 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                 ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
                 if (*(u8 *)((u8 *)ent + 8) == 0) {
                     *(u8 *)((u8 *)ent + 8) = 1;
-                    *(f32 *)((u8 *)ent + 0xC) = lbl_80561980;
+                    *(f32 *)((u8 *)ent + 0xC) = sZeroScale;
                 }
             } else {
                 if (!(((Pcr *)*(void **)((u8 *)info + 0x270C))->m3() & 0x10)) {
                     ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
                     if (*(u8 *)((u8 *)ent + 8) != 0) {
                         *(u8 *)((u8 *)ent + 8) = 0;
-                        *(f32 *)((u8 *)ent + 0xC) = lbl_80561980;
+                        *(f32 *)((u8 *)ent + 0xC) = sZeroScale;
                     }
                 }
             }
