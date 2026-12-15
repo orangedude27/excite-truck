@@ -1190,7 +1190,7 @@ int fn_801D5A24(int sequence) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int testRegisteredActionSequence(void *actionSequence, int testArg1, int testArg2) {
+/* If the sequence is registered in the global action sequence list, test its elements with the two arguments; else 0. */ int testRegisteredActionSequence(void *sequence, int testArg1, int testArg2) {
 #define gActionSequenceList actionSequenceList
 #define ActionSequence_test testActionSequenceElements
     /* If the action sequence is registered, test its sub-elements with the two arguments; otherwise return 0. */
@@ -1198,8 +1198,8 @@ int testRegisteredActionSequence(void *actionSequence, int testArg1, int testArg
     int count = gActionSequenceList[1];
     int i;
     for (i = 0; i < count; i++) {
-        if (entries[i] == actionSequence) {
-            return ((int (*)(void *, int, int))ActionSequence_test)(actionSequence, testArg1, testArg2);
+        if (entries[i] == sequence) {
+            return ((int (*)(void *, int, int))ActionSequence_test)(sequence, testArg1, testArg2);
         }
     }
     return 0;
