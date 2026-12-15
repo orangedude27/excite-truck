@@ -1296,7 +1296,7 @@ f32 fn_8014C75C(f32 *dst, const f32 *src) {
 
 #pragma scheduling invalid_target
 /* Linear interpolation between two 2D points: returns start + t * (end - start) as packed (x, y) floats. */
-s64 fn_8014C770(const f32 *start, const f32 *end, f32 t) {
+s64 lerpVec2(const f32 *start, const f32 *end, f32 t) {
     /* Linearly interpolate between two 2D points and return the result as packed x,y floats. */
     f32 dy = end[1] - start[1];
     f32 dx = end[0] - start[0];
@@ -1703,7 +1703,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         r170.h = f28 * fn_80144C80(r198.h, r170.h, f24);
                         r170.y = r170.y - lbl_8056163C * r170.h;
                         r170.x = r170.x - lbl_8056163C * r170.w * (f32)count;
-                        lerp10 = fn_8014C770(&r198.x, &r170.x, f24);
+                        lerp10 = lerpVec2(&r198.x, &r170.x, f24);
                         fn_8014C75C(&r170.x, (f32 *)&lerp10);
                     } else {
                         r170.w = r170.w * f28;
@@ -1721,7 +1721,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         r170.h = f24 * fn_80144C80(r1C0.h, r170.h, f30);
                         r1C0.y = r1C0.y - lbl_8056163C * r170.h;
                         r1C0.x = r1C0.x - r170.w * (f32)count * lbl_8056163C;
-                        lerp18 = fn_8014C770(&r1C0.x, &r170.x, f30);
+                        lerp18 = lerpVec2(&r1C0.x, &r170.x, f30);
                         fn_8014C75C(&r170.x, (f32 *)&lerp18);
                     }
                 }

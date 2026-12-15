@@ -161,7 +161,7 @@ extern "C" void copyDrawRectDescriptor(void *, void *);
 extern "C" void copyDrawDesc(void *, void *);
 extern "C" float smoothStepSigned(float);
 extern "C" float fn_801DFE94(double, double);
-extern "C" long long fn_8014C770(const float *, const float *, float);
+extern "C" long long lerpVec2(const float *, const float *, float);
 extern "C" void fn_8014C75C(float *, const float *);
 extern "C" void hudPrintFormatted(void *, void *, void *, float, ...);
 extern "C" void *getLocalizedText(void *);
@@ -291,7 +291,7 @@ extern "C" int fn_801DF93C(int arg0)
       if ((obj3 != 0) && (obj4 != 0))
       {
         copyDrawRectDescriptor(&m2, obj3);
-        pair = fn_8014C770((const float *) (((char *) obj3) + 4), (const float *) (((char *) obj4) + 4), ease);
+        pair = lerpVec2((const float *) (((char *) obj3) + 4), (const float *) (((char *) obj4) + 4), ease);
         fn_8014C75C((float *) (((char *) &m2) + 4), (const float *) (&pair));
         fn_801DFE44((int) &m2, *((int *) (mgr + 0xEC)));
       }

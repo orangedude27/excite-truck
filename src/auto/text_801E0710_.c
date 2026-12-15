@@ -261,7 +261,7 @@ extern void fn_80131818(void *);
 extern Poly_801E0890 *fn_801399FC(void *);
 extern f32 fn_801DD88C(f32, f32);
 extern Vec2_801E0890 fn_80139C5C(void *);
-extern Vec2_801E0890 fn_8014C770(Vec2_801E0890 *, Vec2_801E0890 *, f32);
+extern Vec2_801E0890 lerpVec2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern f32 fn_80160BE0(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_80160288(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_801602B0(Vec2_801E0890 *);
@@ -412,14 +412,14 @@ void fn_801E0890(void *arg0) {
                 for (i = 0; i < rec->nv; i++) {
                     temp = (f32)i / (f32)(rec->nv - 1);
                     v = temp;
-                    t1 = fn_8014C770(&rec->quad->p[1], &rec->quad->p[2], v);
+                    t1 = lerpVec2(&rec->quad->p[1], &rec->quad->p[2], v);
                     fn_80160288(&sp28, &t1);
-                    t2 = fn_8014C770(&rec->quad->p[0], &rec->quad->p[3], v);
+                    t2 = lerpVec2(&rec->quad->p[0], &rec->quad->p[3], v);
                     fn_80160288(&sp30, &t2);
                     w1 = k1 - v;
                     for (j = 0; j < rec->nu; j++) {
                         w = (f32)j / (f32)(rec->nu - 1);
-                        t3 = fn_8014C770(&sp28, &sp30, w);
+                        t3 = lerpVec2(&sp28, &sp30, w);
                         fn_80160288(&sp38, &t3);
                         cell = &rec->cells[i * rec->nu + j];
                         fn_80160230(cell, &sp38);
