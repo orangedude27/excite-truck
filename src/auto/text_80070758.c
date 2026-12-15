@@ -5081,7 +5081,7 @@ typedef enum {
 extern void DCInvalidateRange(const void* buf, u32 len);
 extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 ioctl, void (*callback)(void), void* callbackArg, s32 async);
 /* Shut down the USB Bluetooth transport state: reset queues/state, mark inactive, and run the final cleanup callback. */
-void uusbClose(void) {
+/* Shut down the USB Bluetooth transport: reset the control-block state and queue flags, clear the initialized flag, and re-enable interrupts. */ void uusbClose(void) {
     fn_8009B0E0();
     GKIDisable();
     lbl_803BD1E0.state = 5;
