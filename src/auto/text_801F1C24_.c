@@ -40,7 +40,7 @@ extern int *getTMHParamValueField(int);
 extern const char genericVtable[];
 extern int genericAllocTag;
 extern const char lbl_8033A740[];
-extern int lbl_8055B138;
+extern int waterAllocTag;
 #pragma dont_inline getTMHParamValueField
 #pragma push
 #pragma small_data off
@@ -304,7 +304,7 @@ void *createFlareSource(void) {
 }
 void fn_801F2190(void) {
 #define RegisterClassSlot operatorNew
-#define WaterTag lbl_8055B138
+#define WaterTag waterAllocTag
 #define WaterVtable lbl_8033A740
     /* Register the "Water" class: look up its 4-byte slot in the class
        registry and install its vtable there. */
