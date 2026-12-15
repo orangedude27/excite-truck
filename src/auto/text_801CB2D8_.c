@@ -190,7 +190,7 @@ void fn_801CB4A0(void) {
 }
 
 extern void finalizePendingAwards(void);
-void fn_801CB4DC(void) {
+void finalizePendingAwardsIfIdle(void) {
     /* Finalize pending awards when no boot option or challenge sub-task is blocking. */
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     finalizePendingAwards();

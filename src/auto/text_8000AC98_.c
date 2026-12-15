@@ -969,7 +969,7 @@ extern int fn_8000749C(void);
 extern int fn_80009C80(void);
 extern int fn_80009CB8(void);
 extern int fn_80009C8C(void);
-extern void fn_801CB4DC(void);
+extern void finalizePendingAwardsIfIdle(void);
 extern void fn_8001EFB4(void);
 #pragma push
 #pragma dont_inline on
@@ -1034,7 +1034,7 @@ state_check:
     }
 
     if (frameResult[0xD] != 0 && frameResult[0xE] == 0) {
-        fn_801CB4DC();
+        finalizePendingAwardsIfIdle();
         fn_8001EFB4();
     } else {
         fn_8001EFB8();
