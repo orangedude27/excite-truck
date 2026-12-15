@@ -259,10 +259,10 @@ extern "C" int runPlayerSetupMenu(int unused, int slotA, int slotB) {
     return result;
 }
 #pragma pop
-int safeDeleteObject4(int object, int deleteFlag) {
+/* Deleting-destructor helper: free obj via the pool allocator when it is non-null and deleteIt is set, then return it. */ int safeDeleteObject4(int obj, int deleteIt) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668();
-    return object;
+    if (obj != 0 && deleteIt > 0) fn_80128668();
+    return obj;
 }
 
 extern u8 lbl_8055F291;
