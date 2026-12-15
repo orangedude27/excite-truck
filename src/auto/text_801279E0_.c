@@ -8,11 +8,10 @@ struct State { void *data; int capacity; int count; };
 
 extern int lbl_8055DF10;
 extern struct State gProfilerIndexList;
+/* .ctors entry: register the unit's static-destructor record, then bring up the
+   profiler's active-index list as an empty buffer with room for 16 32-bit words. */
 void profilerListInit(void) {
     #pragma scheduling invalid_target
-    /* RealName: ProfilerListInit — a .ctors entry. Register this unit's static-destructor
-       record, then bring up the profiler's active-index list as an empty buffer with
-       room for 16 32-bit words. */
 #define dtorRecord   lbl_8055DF10
 #define profilerList gProfilerIndexList
     fn_8000D838(&dtorRecord);
