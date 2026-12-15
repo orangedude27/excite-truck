@@ -3165,7 +3165,7 @@ extern "C" void fn_8021CE8C(void *widget) {
         ((VfObj *)widget)->vf13();
 }
 
-extern "C" void fn_8021CEAC(void *self) {
+extern "C" void handleSliderRelease(void *self) {
     /* Runs this widget's vf17() update, then clears its pending flag (+0x244). */
     struct PendingWidget {
         VfObj obj;          /* 0x00: vtable */

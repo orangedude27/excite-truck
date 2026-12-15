@@ -2508,7 +2508,7 @@ extern "C" void fn_80215464(void *widget, s32 x, s32 y) {
  * the "the pointer was released on me" hook, right after the press hook at
  * slot 0x3C.  The base widget ignores the release.  Widgets that track a press
  * override it to finish theirs, each clearing the flag its slot-0x3C press
- * handler raised: the slider's fn_8021CEAC runs its update virtual (slot 0x4C)
+ * handler raised: the slider's handleSliderRelease runs its update virtual (slot 0x4C)
  * and clears its pending flag at +0x244, and releaseWidgetPress runs its update
  * (slot 0x84), clears its busy flag at +0x254 and notifies the value through
  * its callback at +0x258.  The layout wrapper forwards its own slot 0x48 to
@@ -2544,7 +2544,7 @@ extern "C" void fn_80215470(void *widget) {
  * slot 0x34 handler fn_80215A48 sets its own flags and forwards the call to
  * the widget at +0x244).  The slider overrides it as fn_8021CE8C, which re-runs
  * its press handler vf13 while that flag is set, and its release handler
- * fn_8021CEAC runs this update before clearing the flag.  The base widget has
+ * handleSliderRelease runs this update before clearing the flag.  The base widget has
  * nothing to refresh, so the default does nothing. */
 extern "C" void fn_80215474(void *widget) {
 
