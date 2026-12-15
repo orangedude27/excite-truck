@@ -1318,11 +1318,11 @@ void Cancel__Q46nw4hbm3snd6detail18SoundArchiveLoaderFv_old(void *self) {
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 freeRing3IfDeleting(s32 object, s32 deleteFlag) {
-    if (object != 0 && deleteFlag > 0) {
+/* Deleting destructor for a memory-ring source-3 object: free it via the C++ deallocator when the delete flag is positive, then return the pointer. */ extern "C" s32 freeRing3IfDeleting(s32 obj, s32 flag) {
+    if (obj != 0 && flag > 0) {
         fn_80128668();
     }
-    return object;
+    return obj;
 }
 
 /* Deleting-destructor helper: free the C++ object when `shouldDelete` is set, then return it. */
