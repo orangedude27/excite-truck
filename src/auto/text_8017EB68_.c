@@ -371,7 +371,7 @@ void shutdownDriverInterfaces(void) {
     } while (driverIndex < 4);
     driverSystemActive = 0;
 }
-int freeObjectIfDeleting2(int object, int deleteFlag) {
+/* CodeWarrior scalar deleting-destructor helper: free `object` via operator delete when `deleteFlag` is positive, then return the pointer. */ int freeObjectIfDeleting2(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
