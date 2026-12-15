@@ -623,7 +623,7 @@ void fn_80232024(u8 **textPtr) {
 extern void applyTextAlignmentOffset(u8 *, u8 *, f32 *, f32 *, s32, f32, f32);
 extern void beginTextDrawWithColor(s32 *, s32);
 extern void beginTextDrawWithColorEx(s32 *, s32, s32);
-extern void fn_80233EBC(void);
+extern void endTextDrawPass(void);
 extern void drawGlyphQuad(void *, s32, f32, f32, f32, f32, f32, f32);
 #pragma opt_peephole off
 void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5)
@@ -677,7 +677,7 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
       f32 rateProduct = farg2 * rate;
       ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32)) lbl_8055B9A8)((u8 *) sp8, var_r29, spC, sp10, farg3, temp_f31, rateProduct, farg4, farg5);
     }
-    fn_80233EBC();
+    endTextDrawPass();
     if (temp_r30 != 0)
     {
       fn_80231ADC();
@@ -1088,7 +1088,7 @@ extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void applyTextAlignmentOffset(u8 *arg0, u8 *arg1, f32 *arg2, f32 *arg3, s32 arg4, f32 farg0, f32 farg1);
 extern void beginTextDrawPass(s32 *arg0, s32 arg1);
-extern void fn_80233EBC(void);
+extern void endTextDrawPass(void);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
@@ -1166,7 +1166,7 @@ extern void DrawList_RestoreNormalMode(void);
                     textOffset += end - start;
                     sp8 += extra * (scale * *(f32 *)(*(u8 **)(curFont + 0x10) + offset + 8));
                 }
-                fn_80233EBC();
+                endTextDrawPass();
                 passes--;
             }
         }
@@ -1333,7 +1333,7 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
         y -= sx * ((*((f32 *) (g + 4))) + (*((f32 *) (g + 8))));
       }
 
-      fn_80233EBC();
+      endTextDrawPass();
       pass--;
     }
   }
@@ -1529,7 +1529,7 @@ void beginTextDrawPass(s32 *font, s32 color) {
 
 /* gText: end a text draw pass. Restores the drawlist's normal GX render mode and
  * reapplies the matrix state saved by beginTextDrawPass/DrawList_beginOrthoProjection, then clears it. */
-void fn_80233EBC(void) {
+void endTextDrawPass(void) {
     DrawList_RestoreNormalMode();
 }
 
