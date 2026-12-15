@@ -2239,7 +2239,7 @@ s32 btsnd_hcic_inq_cancel_80085850(void);
 #pragma scheduling on
 
 extern char lbl_803160C0[];
-extern void fn_8007F5A4(void);
+extern void btmSecDevReset(void);
 
 extern tBTM_STATUS fn_8007A2C8(u16 *outVersion);
 
@@ -2777,7 +2777,7 @@ void fn_8007F588(s8 securityMode) {
 }
 
 /* In link-security mode, tell the controller to enable authentication and encryption (the 800854B0 helper is Write_Encrypt_Mode). */
-void fn_8007F5A4(void) {
+void btmSecDevReset(void) {
     if (btm_cb_security_mode == BTM_SEC_MODE_LINK) {
         btsnd_hcic_write_auth_enable(1);
         btsnd_hcic_write_pin_type_800854B0(1);

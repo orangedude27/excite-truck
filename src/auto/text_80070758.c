@@ -9462,7 +9462,7 @@ void btm_read_local_version_complete(UINT8 *p, UINT16 evt_len) {
 }
 
 extern char lbl_803160C0[];
-extern void fn_8007F5A4(void);
+extern void btmSecDevReset(void);
 void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
     register u8 *cb;
     register u8 *strings;
@@ -9532,7 +9532,7 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
         else *(u16 *)(lbl_803C0F78 + 0x4C4) &= 0xFFFFFFFB;
         if (cb[0x641] & 1) *(u16 *)(lbl_803C0F78 + 0x4C4) |= 8;
         else *(u16 *)(lbl_803C0F78 + 0x4C4) &= 0xFFFFFFF7;
-        fn_8007F5A4();
+        btmSecDevReset();
         temp_r29 = (*(u8 *)(lbl_803C0F78 + 0x27BE));
         if (temp_r29 != 0xFF) {
             temp_r27 = (*(u8 *)(lbl_803C0F78 + 0x27BD));
@@ -13565,7 +13565,7 @@ void fn_8007F588(s8 securityMode) {
 }
 
 /* In link-security mode, tell the controller to enable authentication and encryption (the 800854B0 helper is Write_Encrypt_Mode). */
-void fn_8007F5A4(void) {
+void btmSecDevReset(void) {
     if (btm_cb_security_mode == BTM_SEC_MODE_LINK) {
         btsnd_hcic_write_auth_enable(1);
         btsnd_hcic_write_pin_type_800854B0(1);

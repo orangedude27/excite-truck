@@ -2234,7 +2234,7 @@ s32 btsnd_hcic_inq_cancel_80085850(void);
 #pragma scheduling on
 
 extern char lbl_803160C0[];
-extern void fn_8007F5A4(void);
+extern void btmSecDevReset(void);
 
 /* BTM_ReadLocalDeviceAddr: hand the local BD_ADDR (btm_cb+0x630) and the BTM
  * control block to cb, if one was supplied, then report success. */
@@ -3098,7 +3098,7 @@ extern u8 lbl_80316A70[];
 extern void fn_8007F588(s8 securityMode);
 
 
-extern void fn_8007F5A4(void);
+extern void btmSecDevReset(void);
 
 
 extern char lbl_80316E44[];
