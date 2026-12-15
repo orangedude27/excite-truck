@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern char lbl_80498664[];
+extern char sValFileNameBuffer[];
 
 __declspec(section ".sdata") extern char lbl_8055BA18[], lbl_8055BA1C[], lbl_8055BA24[], lbl_8055BA2C[];
 __declspec(section ".sdata") extern char lbl_8055BA38[], lbl_8055BA40[], lbl_8055BA48[], lbl_8055BA50[];
@@ -249,19 +249,19 @@ int fn_8023695C(char *name) { return getTrailStatus(name); }
 #pragma scheduling invalid_target
 /* RealName: ValFileAnimList_SetFileName (rename_symbol unavailable)
  * Picks the .val file the ValFileAnimList loader (fn_80236A5C) opens: copies
- * the name into the 100-byte global buffer lbl_80498664, truncating it to fit
+ * the name into the 100-byte global buffer sValFileNameBuffer, truncating it to fit
  * (always NUL-terminated).  A null name is ignored; the buffer keeps whatever
  * name was set last.  fn_80236A5C only builds its default "a_<name>.val"
  * name (via buildDefaultValFileName) when this buffer is still empty, and clears it again when it is done,
  * so a caller such as the credits screen (fn_80236910("a_credits.val")) can
  * point the loader at another file. */
 void setUiAnimeValFileName(char *fileName) {
-#define VAL_FILE_NAME_SIZE 0x64 /* size of the name buffer lbl_80498664 */
+#define VAL_FILE_NAME_SIZE 0x64 /* size of the name buffer sValFileNameBuffer */
     int remaining;
     char *buffer;
     if (fileName == 0)
         return;
-    buffer = lbl_80498664;
+    buffer = sValFileNameBuffer;
     remaining = VAL_FILE_NAME_SIZE;
     while ((*buffer++ = *fileName++) != '\0') {
         if (--remaining > 0)
@@ -299,7 +299,7 @@ extern void *memset(void *, int, unsigned long);
 extern char *strcpy(char *, const char *);
       #pragma scheduling invalid_target
 void fn_80236A5C(void *arg0, int arg1) {
-    extern char lbl_80498664[];
+    extern char sValFileNameBuffer[];
     extern char lbl_8055BA18[], lbl_8055BA1C[], lbl_8055BA24[], lbl_8055BA2C[];
     extern char lbl_8055BA38[], lbl_8055BA70[], lbl_8055BA78[], lbl_8055BA80[], lbl_8055BAAC[];
     extern char lbl_8055BAA4[], lbl_8055BAA0[], lbl_8055BA98[], lbl_8055BA90[], lbl_8055BA88[];
@@ -356,9 +356,9 @@ void fn_80236A5C(void *arg0, int arg1) {
     int checkResult;
     float trailDefaults[5];
 
-    if (lbl_80498664[0] == 0)
-        buildDefaultValFileName(lbl_80498664, 0x64, (char *)arg0);
-    parser = getQuietValueFile(lbl_80498664);
+    if (sValFileNameBuffer[0] == 0)
+        buildDefaultValFileName(sValFileNameBuffer, 0x64, (char *)arg0);
+    parser = getQuietValueFile(sValFileNameBuffer);
     if (parser == 0)
         return;
     mode = 1;
@@ -473,10 +473,10 @@ mode_done:
                 index++;
             }
         } else {
-            Abend_Log(lbl_803409F4, lbl_80498664);
+            Abend_Log(lbl_803409F4, sValFileNameBuffer);
         }
         } else {
-            Abend_Log(lbl_80340A18, lbl_80498664);
+            Abend_Log(lbl_80340A18, sValFileNameBuffer);
         }
     }
     lbl_8055F0B0 = (int)manager;
@@ -567,10 +567,10 @@ mode_done:
                 index++;
             }
             } else {
-                Abend_Log(lbl_80340A18, lbl_80498664);
+                Abend_Log(lbl_80340A18, sValFileNameBuffer);
             }
         } else {
-            Abend_Log(lbl_803409F4, lbl_80498664);
+            Abend_Log(lbl_803409F4, sValFileNameBuffer);
         }
     }
     lbl_8055F0B4 = (int)manager;
@@ -687,13 +687,13 @@ mode_done:
             }
         }
         } else {
-            Abend_Log(lbl_803409A8, lbl_80498664);
-            Abend_Log(lbl_80340984, lbl_80498664);
+            Abend_Log(lbl_803409A8, sValFileNameBuffer);
+            Abend_Log(lbl_80340984, sValFileNameBuffer);
         }
     }
     lbl_8055F0B8 = (int)trailMgr;
     releaseValueFile(parser);
-    lbl_80498664[0] = 0;
+    sValFileNameBuffer[0] = 0;
 }
  
  extern void freeNewArrayBlock(int);
@@ -765,7 +765,7 @@ void fn_80237A84(void *allocator) {
 
 extern char sDefaultValNameFmt[];
 extern char sValFileSuffix[];
-extern char lbl_80498664[];
+extern char sValFileNameBuffer[];
 extern char *gameStrrchr(char *, int);
 /* No-op trail/anim hook: fn_80236950 forwards here alongside the trail
  * activate/deactivate/status hooks (selectTrail / deselectTrail / getTrailStatus). */
