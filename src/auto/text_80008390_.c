@@ -197,12 +197,12 @@ s32 fn_800085D8(s32 id) {
 #pragma dont_inline reset
 #pragma dont_inline on
 /* Toggle the given bits in the global flag state. */
-void toggleCameraFlags(s32 mask) {
-    s32 value = getCameraFlags();
-    s32 result = value | mask;
-    if (value & mask)
-        result = value & ~mask;
-    setCameraFlags(result);
+/* Toggles the given bits of the cameraFlags mask: set bits clear, clear bits set. */ void toggleCameraFlags(s32 mask) {
+    s32 flags = getCameraFlags();
+    s32 newFlags = flags | mask;
+    if (flags & mask)
+        newFlags = flags & ~mask;
+    setCameraFlags(newFlags);
 }
 #pragma dont_inline reset
 
