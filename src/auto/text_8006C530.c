@@ -949,7 +949,7 @@ extern char lbl_803164B8[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
 extern u8 lbl_80316570[];
-extern void fn_80072AE4(u8 *, u8 *, u8 *);
+extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
@@ -12117,7 +12117,7 @@ void bta_dm_discover(void *data) {
 
     value = *(u32 *)(input + 0x14);
     *(u32 *)lbl_803C0B98 = value;
-    remote_name_cb = fn_80072AE4;
+    remote_name_cb = btaDmRmtNameNotifyCback;
     value = *(u32 *)(input + 0x10);
     *(u32 *)(search + 8) = value;
     *(u32 *)(search + 0xC) = value;
@@ -12161,7 +12161,7 @@ void bta_dm_discover(void *data) {
 #define bta_sys_sendmsg                         fn_80071450  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C
-#define bta_dm_service_search_remname_cback     fn_80072AE4
+#define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback
 
 /* bta_dm_search_cb fields */
 #define DM_SCB_P_SEARCH_CBACK                   ((void (*)(int, void *))*(u32 *)bta_dm_search_cb)
@@ -12663,7 +12663,7 @@ void bta_dm_find_services(u8 *bd_addr) {
 void bta_dm_discover_next_device(void) {
     /* Advances to the next inquiry result and starts service/name discovery, or posts search-complete when none remain. */
     u8 *search = lbl_803C0B98;
-    extern void fn_80072AE4(u8 *, u8 *, u8 *);
+    extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
     *(void **)(search + 4) = BTM_InqDbNext(*(void **)(search + 4));
     if (*(void **)(search + 4) != 0) {
         if (BTM_IsAclConnectionUp((u8 *)*(void **)(search + 4) + 2)) search[0x78] = 0;
@@ -12672,7 +12672,7 @@ void bta_dm_discover_next_device(void) {
             u8 *current = lbl_803C0B98;
             u32 zero = 0;
             current[0x79] = zero;
-            BTM_SecAddRmtNameNotifyCallback(fn_80072AE4);
+            BTM_SecAddRmtNameNotifyCallback(btaDmRmtNameNotifyCback);
             {
                 u32 value = *(u32 *)(current + 8);
                 current[0x70] = zero;
@@ -12734,12 +12734,12 @@ void fn_80072A98(void *arg0) {
     }
 }
 
-void fn_80072AE4(u8 *bdAddr, u8 *devClass, u8 *bdName) {
+void btaDmRmtNameNotifyCback(u8 *bdAddr, u8 *devClass, u8 *bdName) {
     /* BTA DM remote-name notification callback: cache the resolved name in the
      * search control block (bta_dm_search_cb / lbl_803C0B98 + 0x20), then
      * unregister this one-shot callback from the BTM stack. */
     strncpy((char *)lbl_803C0B98 + 0x20, (char *)bdName, 0x1F);
-    BTM_SecDeleteRmtNameNotifyCallback(fn_80072AE4);
+    BTM_SecDeleteRmtNameNotifyCallback(btaDmRmtNameNotifyCback);
 }
 
 /* BTM remote-name callback: posts BTA_DM_RENAME_EVT with BD address and name for the current search target. */

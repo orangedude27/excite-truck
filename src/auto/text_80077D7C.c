@@ -949,7 +949,7 @@ extern char lbl_803164B8[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
 extern u8 lbl_80316570[];
-extern void fn_80072AE4(u8 *, u8 *, u8 *);
+extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
@@ -2544,7 +2544,7 @@ void bta_dm_search_start(void *p_msg);
 #define bta_sys_sendmsg                         fn_80071450  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C
-#define bta_dm_service_search_remname_cback     fn_80072AE4
+#define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback
 
 /* bta_dm_search_cb fields */
 #define DM_SCB_P_SEARCH_CBACK                   ((void (*)(int, void *))*(u32 *)bta_dm_search_cb)
