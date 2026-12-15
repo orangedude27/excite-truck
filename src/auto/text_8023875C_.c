@@ -112,8 +112,6 @@ void unloadUiFont(void) {
 }
 /* Close the overlay/debug text pass opened by beginOverlayTextPass: flush any
  * text still queued, then clear the pass-active flag and disable queuing. */
-/* Close the overlay/debug text pass opened by beginOverlayTextPass: flush any
- * text still queued, then clear the pass-active flag and disable queuing. */
 void endOverlayTextPass(void) {
     if (textQueueIsAllocated())
         flushTextQueue();
