@@ -94,7 +94,7 @@ extern void Abend_Panic(const char *, ...);
 extern int __dt__15shdStateMachineFv_801B496C();
 extern void *lbl_8055E6D8;
 extern int *getReplayFrameSlot();
-extern int fn_801B47BC();
+extern int getNextRingIndex();
 extern int getReplayQueueFrameTick(int);
 extern int fn_801B47AC(int);
 extern int Abend_Log(int *, ...);
@@ -222,7 +222,7 @@ int getPrevRingIndex(void *ring) {
 }
 
 /* Advance an index by one within the ring of count entries at +0x1C, wrapping to 0. */
-int fn_801B47BC(int ring, int index) {
+int getNextRingIndex(int ring, int index) {
     int next = index + 1;
     if ((unsigned int)next < *(unsigned int *)(ring + 0x1C)) {
         return next;
@@ -406,7 +406,7 @@ void getReplayFrameAt(int queue, int index) {
 
 void getNextReplayFrame(int queue, int index) {
     /* Pick the replay frame after index by stepping the queue's cursor at +4 forward and indexing the FramePool; callers use the returned pointer. */
-    getReplayFrameSlot(queue + 4, fn_801B47BC(queue + 4, index));
+    getReplayFrameSlot(queue + 4, getNextRingIndex(queue + 4, index));
 }
 
 #pragma push
@@ -415,10 +415,10 @@ void findReplayFrameIndex(int queue, int targetTick) {
     /* Advance a cursor over the queue at arg0 to reach position arg1: count
        how many 6-byte steps lie between arg1 and the queue base (getReplayQueueFrameTick),
        seed from the start index (fn_801B47AC of the subobject at +4), then step
-       forward that many times with fn_801B47BC. */
+       forward that many times with getNextRingIndex. */
 #define QueueBase getReplayQueueFrameTick
 #define QueueStart fn_801B47AC
-#define QueueStep fn_801B47BC
+#define QueueStep getNextRingIndex
     int count;
     int value;
 
