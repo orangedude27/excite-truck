@@ -216,7 +216,7 @@ void pauseMenuAudio(void) {
     }
     Sound_start();
 }
-void refreshMenuAudioSlot(void) {
+/* While the menu audio flag is set, cache an open player slot into menuAudioSlot; clear the flag when no slot is free. */ void refreshMenuAudioSlot(void) {
     /* Update the cached audio slot while the audio flag is set; clear it if no slot is available. */
 #define sAudioFlagD audioFlagD
 #define sAudioSlot menuAudioSlot
