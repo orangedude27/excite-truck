@@ -7,20 +7,16 @@ extern char sCSubtaskTmgrName[];
 extern char CSubtaskTmgrVtable[];
 extern s32 fn_80128668(void);
 
-/* Allocation tag and vtable of the "csubtasktmgr" (challenge sub-task manager). */
-#define csubtasktmgr_tag sCSubtaskTmgrName
-#define csubtasktmgr_vtable CSubtaskTmgrVtable
-
 #pragma scheduling invalid_target
-/* Allocate a four-byte challenge sub-task manager and install its vtable when the
-   construction selector is zero. */
-void constructSubtaskTmgr(s32 arg0) {
+/* Allocate the 4-byte "csubtasktmgr" challenge sub-task manager and install its vtable;
+   only when the construction selector is 0 (both callers pass 0). */
+void constructSubtaskTmgr(s32 selector) {
     void **object;
 
-    if (arg0 == 0) {
-        object = operatorNew(4, (void *)csubtasktmgr_tag);
+    if (selector == 0) {
+        object = operatorNew(4, sCSubtaskTmgrName);
         if (object != (void **)0) {
-            *object = (void *)csubtasktmgr_vtable;
+            *object = CSubtaskTmgrVtable;
         }
     }
 }
