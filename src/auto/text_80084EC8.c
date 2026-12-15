@@ -16592,8 +16592,8 @@ BOOLEAN btsnd_hcic_change_name(void *p_buf, BD_NAME name) {
     btu_hcif_send_cmd(p);
 }
 
-/* Builds an HCI Write_Page_Timeout command (opcode 0x0C18) in the caller's
-   command-pool buffer and queues it to the BTU task; pageTout is in 0.625 ms slots. */
+/* Queue an HCI Write_Page_Timeout command (opcode 0x0C18) in the caller's
+   command-pool buffer; pageTout is the timeout in 0.625 ms slots. */
 void btsndHcicWritePageTimeout(void *cmdBuf, u16 pageTout) {
     *(u16 *)((u8 *)cmdBuf + 2) = 5;
     *(u16 *)((u8 *)cmdBuf + 4) = 0;
