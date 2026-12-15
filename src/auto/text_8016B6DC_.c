@@ -25,6 +25,9 @@ void __register_global_object(InitObj *, void (*)(void), InitObj *);
 #pragma push
 #pragma scheduling 603
 void initModelGlobalStatics(void) {
+    /* .ctors entry: register this unit's static-destructor record, then zero and
+       register the three model-system global objects (instance pool, record
+       container, entry container) with their deleting destructors. */
     fn_8000D838(lbl_8055E358);
 
     sObj1.unk0 = 0;
