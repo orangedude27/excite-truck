@@ -89,7 +89,7 @@ extern int fn_801CE874(int);
 extern void pushAwardsStatInt(int, int, int);
 extern void pushAwardsStatValue(int, int, f32);
 extern void queueAwardPlace(int, int);
-extern signed char lbl_8055E880;
+extern signed char sStatManagerActive;
 extern void fn_801CEA28(void *);
 extern void fn_801CEB94(void *);
 typedef struct {
@@ -113,7 +113,7 @@ void fn_801CB2D8(void) {
     if (isBootOption400Set() == 0) {
         switch (isChallengeTaskActive()) {
         case 0:
-            lbl_8055E880 = 1;
+            sStatManagerActive = 1;
             fn_801CC470();
             refreshAllParticipantFlags();
             break;
@@ -199,7 +199,7 @@ void fn_801CB4DC(void) {
 /* If not blocked and in the default mode, clears the active flag and runs cleanup. */
 void fn_801CB518(void) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
-    lbl_8055E880 = 0;
+    sStatManagerActive = 0;
     destroyStatHandler();
 }
 
@@ -757,11 +757,13 @@ extern void resetStatHandler(void *);
 extern void *createSoundObject(void *, int);
 extern void *ArtSetGet(void *);
 extern float lbl_80562A04;
+#pragma push
+#pragma opt_strength_reduction off
 void fn_801CC470(void) {
-    register void *object;
-    register int i;
-    register s32 *table;
-    register void *item;
+    void *object;
+    int i;
+    s32 *table;
+    void *item;
     void **slot;
     void *field;
 
@@ -791,7 +793,7 @@ void fn_801CC470(void) {
         field = createSoundObject(lbl_80337AC8 + 0x1BC, 1);
         *(void **)((char *)object + 8) = field;
         if (field != 0)
-            fn_801CC768(field, lbl_80562A04);
+            fn_801CC768(field, 0.5f);
         *(void **)((char *)object + 0xC) = ArtSetGet(lbl_80337AC8 + 0x1C8);
         resetStatHandler(object);
     }
