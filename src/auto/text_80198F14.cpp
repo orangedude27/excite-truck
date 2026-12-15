@@ -3314,32 +3314,30 @@ extern "C" void resetShapeToBaseOffset(void* shape) {
     *(u8*)((u8*)shape + 0x78) = 0;
 }
 
-#pragma small_data off
+#pragma push
+#pragma processor gekko
+#pragma scheduling on
+#pragma opt_common_subs on
 extern "C" void fn_8019FFD8(void* arg0, s32 arg1, s32 arg2) {
-    f32 zeroFloat = s_floatZero;
-    s32 zero = 0;
-    s32 minusOne = -1;
-    s32 tag = 0x47525550;
-    s32 count = 0x64;
     *(s32*)((u8*)arg0 + 0xC) = arg1;
     *(s32*)((u8*)arg0 + 4) = arg2;
-    *(s32*)((u8*)arg0 + 8) = zero;
-    *(s32*)((u8*)arg0 + 0x18) = tag;
-    *(f32*)((u8*)arg0 + 0x10) = s_floatZero;
-    *(f32*)((u8*)arg0 + 0x14) = zeroFloat;
-    *(s32*)((u8*)arg0 + 0x20) = count;
-    *(s32*)((u8*)arg0 + 0x1C) = zero;
+    *(s32*)((u8*)arg0 + 8) = 0;
+    *(s32*)((u8*)arg0 + 0x18) = 0x47525550;
+    *(f32*)((u8*)arg0 + 0x10) = 0.0f;
+    *(f32*)((u8*)arg0 + 0x14) = 0.0f;
+    *(s32*)((u8*)arg0 + 0x20) = 0x64;
+    *(s32*)((u8*)arg0 + 0x1C) = 0;
     *(void**)arg0 = &lbl_803339B8;
-    *(f32*)((u8*)arg0 + 0x170) = zeroFloat;
-    *(f32*)((u8*)arg0 + 0x178) = zeroFloat;
-    *(f32*)((u8*)arg0 + 0x16C) = zeroFloat;
-    *(f32*)((u8*)arg0 + 0x168) = zeroFloat;
-    *(f32*)((u8*)arg0 + 0x164) = zeroFloat;
-    *(s32*)((u8*)arg0 + 0x174) = zero;
-    *(s32*)((u8*)arg0 + 0x17C) = zero;
-    *(s32*)((u8*)arg0 + 0x180) = minusOne;
+    *(f32*)((u8*)arg0 + 0x170) = 0.0f;
+    *(f32*)((u8*)arg0 + 0x178) = 0.0f;
+    *(f32*)((u8*)arg0 + 0x16C) = 0.0f;
+    *(f32*)((u8*)arg0 + 0x168) = 0.0f;
+    *(f32*)((u8*)arg0 + 0x164) = 0.0f;
+    *(s32*)((u8*)arg0 + 0x174) = 0;
+    *(s32*)((u8*)arg0 + 0x17C) = 0;
+    *(s32*)((u8*)arg0 + 0x180) = -1;
 }
-#pragma small_data on
+#pragma pop
 /* Destructor: set vtable, destroy owned items/child, and optionally free self. */
 extern "C" void* destroyCollisionGroup(void* group, s32 deleteSelf) {
     /* Destructor for the 'GRUP' collision shape group: reset the vtable, destroy
