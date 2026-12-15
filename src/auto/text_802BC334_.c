@@ -11,7 +11,7 @@ extern void fn_802C2914(void *);
 
 extern int sActiveTreeHandle;
 extern int sTreeVolumeList;
-extern void *lbl_8055FABC;
+extern void *sTreeSystemThread;
 int fn_8012C33C(void);
 extern float lbl_80564D14;
 extern float lbl_80564D18;
@@ -979,7 +979,7 @@ extern int __cntlzw(unsigned int);
 #define counterHits     lbl_8055FAA8
 #define counterCost     lbl_8055FAAC
 #define noMapFlag       lbl_8055FAB0
-#define systemObject    lbl_8055FABC
+#define systemObject    sTreeSystemThread
 #define objectVtable    lbl_8034AC48
 #define InitTreeHit     initTreeHit
 #define InitTreeDesc    fn_802BCBDC
@@ -1038,7 +1038,7 @@ void deleteThreads__6SystemFv_802BDCA4(void **);
 void shutdownTreeSystem(void) {
     /* Shuts down the subsystem: finalizes it, releases the active handle if set, performs cleanup, and deletes the system thread object. */
 #define activeHandle sActiveTreeHandle
-#define systemThreadSlot lbl_8055FABC
+#define systemThreadSlot sTreeSystemThread
 #define Subsystem_Finalize finalizeTreeVolumes
 #define Handle_Release releaseResource
 #define Subsystem_Cleanup shutdownTreeHit
@@ -1065,7 +1065,7 @@ void shutdownTreeSystem(void) {
 
 extern int lbl_8034AB38, lbl_8034AC48;
 extern int lbl_8055FAA8, lbl_8055FAAC, lbl_8055FAB0;
-extern void *lbl_8055FABC;
+extern void *sTreeSystemThread;
 #pragma push
 #pragma cplusplus on
 /* Deletes the System thread object stored in *threadSlot, if any, then clears the slot. */
