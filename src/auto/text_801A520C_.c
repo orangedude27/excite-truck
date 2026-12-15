@@ -338,7 +338,7 @@ extern "C" void fn_801A55BC(void *arg0) {
     *(unsigned char *)((char *)arg0 + 0x2704) = 0;
 }
 #pragma pop
-extern "C" void fn_801A5660(void *wrapper) {
+extern "C" void syncCarStateAndUpdateDriver(void *wrapper) {
     /* Tick the shared state (syncCarStateEntry), then forward virtual d11 to the object held at +0x270C of the wrapper. */
     syncCarStateEntry();
     ((Dummy_801A5660 *)*(void **)((char *)wrapper + 0x270C))->d11();
