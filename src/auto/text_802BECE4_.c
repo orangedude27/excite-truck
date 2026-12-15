@@ -518,7 +518,7 @@ extern void *operatorNew(int, const char*);
 extern const char lbl_8034AD90[];
 extern void* s_waterQuadTable[];
 extern float lbl_80564DA8, lbl_80564DB0, lbl_8055FAE0;
-int fn_802BF740(int object, int deleteFlag) {
+int releaseWaterObjectIfDeleting(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
