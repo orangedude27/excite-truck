@@ -47,7 +47,7 @@ __declspec(section ".data") extern int lbl_8034AB38;
 #define kDynoName lbl_8055CF38 /* .sdata: "dyno", the material-item name tested below */
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_802BC39C(void *item) {
+extern "C" int UMatItem_IsDyno(void *item) {
     /* Returns nonzero if the item's name is "dyno". */
     class UMatNamedItem {
     public:
@@ -59,12 +59,12 @@ extern "C" int fn_802BC39C(void *item) {
 #pragma pop
 
 void *findGridCell(short, short, short);
-int fn_802BC39C();
+int UMatItem_IsDyno();
     /* Receiver-preserving tail call to UMatItem's is-dyno predicate: forwards the
    material item in r3 and its boolean result in r3, acting as the "is a dyno item"
    filter predicate in the material-item list. */
 void fn_802BC3DC(void) {
-    fn_802BC39C();
+    UMatItem_IsDyno();
 }
 
 #pragma scheduling invalid_target
