@@ -82,11 +82,11 @@ int getModPoolSearchRadius(void) {
 #pragma push
 #pragma dont_inline on
 /* If the handle at *handle is valid (not -1), release it via MRModel_ReleaseModel and reset to -1. */
-void releaseModelHandle(int *handle) {
-    int handleValue = *handle;
-    if (handleValue != -1) {
-        MRModel_ReleaseModel(handleValue);
-        *handle = -1;
+/* If the modpool slot *modelHandleSlot holds a loaded model, release it via MRModel_ReleaseModel and reset it to MODEL_INVALID (-1). */ void releaseModelHandle(int *modelHandleSlot) {
+    int modelId = *modelHandleSlot;
+    if (modelId != -1) {
+        MRModel_ReleaseModel(modelId);
+        *modelHandleSlot = -1;
     }
 }
 #pragma pop
