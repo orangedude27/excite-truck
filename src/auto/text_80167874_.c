@@ -505,7 +505,7 @@ s32 deleteScalarObject(s32 object, s32 deleteFlag) {
     return object;
 }
 
-s32 deleteObjectIfDeleting32(s32 object, s32 deleteFlag) {
+/* Deleting destructor of a pickup object with nothing to release: hands the object to the C++ deallocator (fn_80128668, MemFreeRing source 3) when the delete flag is positive, then returns it. */ s32 deleteObjectIfDeleting32(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
