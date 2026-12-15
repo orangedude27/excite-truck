@@ -712,7 +712,7 @@ extern f64 mslSqrt(f32, f32, f32);
 f32 PSVECDotProduct(void *, void *);
 #pragma scheduling 603
 #pragma processor 750
-s32 fn_8015F7A0(s32 arg0, void * __restrict arg1, void * __restrict arg2)
+s32 dotProductToSignedIndex(s32 arg0, void * __restrict arg1, void * __restrict arg2)
 {
   f32 scale = ((f32) arg0) * lbl_805617E4;
   f32 t = (PSVECDotProduct(arg1, arg2) - (-40.0f / 3.0f)) / (80.0f / 3.0f);
@@ -1000,7 +1000,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             }
             fn_8016027C(sp18, lbl_805617D4, lbl_805617D4);
             fn_8016027C(sp20, lbl_805617D4, lbl_805617D4);
-            t3 = fn_8015F7A0(0x40, (char *)arg0 + 0x118, ((void *(*)(void *))fn_80160278)(sp68));
+            t3 = dotProductToSignedIndex(0x40, (char *)arg0 + 0x118, ((void *(*)(void *))fn_80160278)(sp68));
             t31 = t3 + 0x20;
             if (table[t31].x < lim) {
                 t26 = findNextHitAbove(table, t31, lim);
