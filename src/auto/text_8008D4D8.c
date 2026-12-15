@@ -21544,7 +21544,7 @@ void *l2cu_find_ccb_by_cid(void *p_lcb, u16 cid) {
     return p_ccb;
 }
 
-void *allocateL2capRcb(s16 psm) {
+/* Find a free L2CAP RCB slot (8 entries of 0x2C bytes in l2cb), mark it used, store the PSM; NULL if none free. */ void *allocateL2capRcb(s16 psm) {
     /* l2cu_allocate_rcb: find a free L2CAP RCB slot in l2cb's RCB pool at
        lbl_803C4040+0x650 (8 entries, 0x2C bytes each), mark it in use, store the
        PSM, and return the slot; returns NULL if all slots are in use. */
