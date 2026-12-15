@@ -482,17 +482,16 @@ void fn_8022DD9C(void *gauge, int *valuePtrOut, int *typeOut) {
 extern double __fabs(double);
 #pragma push
 #pragma optimization_level 1
-int floatGaugeNotAtMin(void *object) {
-#define gZeroEpsilon s_floatEpsilon
-    /* Return 0 when |the float at +0xC minus the float pointed to by +0x18| is within the zero epsilon, else 1. */
-    float current = *(float *)((char *)object + 0xC);
-    float *value_ptr = *(float **)((char *)object + 0x18);
+/* Return 1 when the float gauge's current value differs from its minimum (+0x0C)
+ * by more than the zero epsilon, else 0 (mirrors floatGaugeNotAtMax for +0x10). */
+int floatGaugeNotAtMin(void *gauge) {
+    float min = *(float *)((char *)gauge + 0xC);
+    float *value_ptr = *(float **)((char *)gauge + 0x18);
     float value = *value_ptr;
-    float mag = (float)__fabs(current - value);
-    if (mag <= *(float *)(void *)&gZeroEpsilon) return 0;
-    if (mag > *(float *)(void *)&gZeroEpsilon) return 1;
+    float mag = (float)__fabs(min - value);
+    if (mag <= *(float *)(void *)&s_floatEpsilon) return 0;
+    if (mag > *(float *)(void *)&s_floatEpsilon) return 1;
     return 1;
-#undef gZeroEpsilon
 }
 #pragma pop
 /* Return an int gauge's value pointer (the word at +0x04) in *valuePtrOut and write the type code 4 to *typeOut. */
