@@ -58,19 +58,19 @@ static inline void removeDeadEntry(void) {
 
 static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
     if (d == v) {
-        float y = v[1];
-        float x = v[0];
-        float z = v[2];
-        float outX = (z * m[6]) + ((x * m[0]) + (y * m[3]));
-        float outY = (z * m[7]) + ((x * m[1]) + (y * m[4]));
-        float outZ = (z * m[8]) + ((x * m[2]) + (y * m[5]));
+        float m3 = m[3], y = v[1], m4 = m[4], m5 = m[5];
+        float m0 = m[0], x = v[0], m1 = m[1], m2 = m[2];
+        float m6 = m[6], z = v[2], m7 = m[7], m8 = m[8];
+        float outX = (z * m6) + ((x * m0) + (y * m3));
+        float outY = (z * m7) + ((x * m1) + (y * m4));
+        float outZ = (z * m8) + ((x * m2) + (y * m5));
         d[0] = outX;
         d[1] = outY;
         d[2] = outZ;
     } else {
-        { float y = v[1], x = v[0], z = v[2]; d[0] = (z * m[6]) + ((x * m[0]) + (y * m[3])); }
-        { float y = v[1], x = v[0], z = v[2]; d[1] = (z * m[7]) + ((x * m[1]) + (y * m[4])); }
-        { float y = v[1], x = v[0], z = v[2]; d[2] = (z * m[8]) + ((x * m[2]) + (y * m[5])); }
+        { float m3 = m[3], y = v[1], m0 = m[0], x = v[0], m6 = m[6], z = v[2]; d[0] = (z * m6) + ((x * m0) + (y * m3)); }
+        { float m4 = m[4], y = v[1], m1 = m[1], x = v[0], m7 = m[7], z = v[2]; d[1] = (z * m7) + ((x * m1) + (y * m4)); }
+        { float m5 = m[5], y = v[1], m2 = m[2], x = v[0], m8 = m[8], z = v[2]; d[2] = (z * m8) + ((x * m2) + (y * m5)); }
     }
 }
 
