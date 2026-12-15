@@ -7644,10 +7644,10 @@ after_state_update:
     }
 }
 
-extern "C" s32 widgetHandlesCommand(void *widget, s32 action) {
+/* True for commands 0xD/0x126/0x128, but only while the widget's tracked object id still matches. */ extern "C" s32 widgetHandlesCommand(void *widget, s32 action) {
     /* Return whether this action is handled, but only while the tracked object id still matches. */
-    void *tracking = *(void **)((u8 *)widget + 0x258);
-    if (tracking != 0 && *(s32 *)((u8 *)widget + 0x254) != *(s32 *)tracking)
+    void *trackedObject = *(void **)((u8 *)widget + 0x258);
+    if (trackedObject != 0 && *(s32 *)((u8 *)widget + 0x254) != *(s32 *)trackedObject)
         return 0;
     return action == 0xD || (u32)action == 0x126 || (u32)action == 0x128;
 }
