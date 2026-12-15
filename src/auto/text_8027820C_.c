@@ -113,24 +113,13 @@ void beginCscriptMovieRecording(void) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
+/* Script movie "end recording" command: logs the final tick recording ended on,
+ * then clears the recording flag and both playback flags. */
 void endCscriptMovieRecording(void) {
-#define sRecording       cscriptRecording /* 1 while keyframes are being captured */
-#define sPlayPending     moviePlayPending /* a movie is queued to play back */
-#define sPlayingBack     moviePlayingBack /* 1 while the captured movie plays */
-#define sCurrentTick     gFrameCount /* global tick/frame counter */
-#define sMsgEndRecord    cscriptMsgEndRecord /* "script: end recording on tick %d" */
-
-    /* End the script movie recording: log the final tick and clear the record/playback flags. */
-    Abend_Log(sMsgEndRecord, sCurrentTick);
-    sRecording = 0;
-    sPlayingBack = 0;
-    sPlayPending = 0;
-
-#undef sRecording
-#undef sPlayPending
-#undef sPlayingBack
-#undef sCurrentTick
-#undef sMsgEndRecord
+    Abend_Log(cscriptMsgEndRecord, gFrameCount);
+    cscriptRecording = 0;
+    moviePlayingBack = 0;
+    moviePlayPending = 0;
 }
 #pragma scheduling on
 /* Returns cscriptRecording (sRecording): nonzero while replay keyframes are being
