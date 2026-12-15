@@ -17,7 +17,7 @@ extern int stricmp(const char *, const char *);
 extern "C" void getQuietValueFile(int);
 extern "C" void Abend_Panic(const char *, ...);
 #pragma cplusplus off
-extern const char lbl_8034A510[];
+extern const char s_umatLabelTable[];
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 extern void releaseValueFile(int);
@@ -82,7 +82,7 @@ extern "C" int itemIsGlobalParameters(void *arg0) {
     public:
         virtual const char *getName();
     };
-    return stricmp(lbl_8034A510, ((UMatNamedItem *)arg0)->getName()) == 0;
+    return stricmp(s_umatLabelTable, ((UMatNamedItem *)arg0)->getName()) == 0;
 }
 extern const char lbl_8034A524[];
 extern "C" int fn_802B54CC(void *arg0) {
@@ -201,7 +201,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     register void *texItem;
     register int lookupResult;
     manager = (Manager *)setItem;
-    labelTable = lbl_8034A510;
+    labelTable = s_umatLabelTable;
     *(void **)outSet = manager->getName(s_nameKey);
     texItem = manager->getLarge(labelTable + 0x40);
     fn_802B0B20(manager, texItem);
