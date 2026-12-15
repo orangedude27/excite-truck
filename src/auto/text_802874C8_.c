@@ -1,51 +1,76 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkC;
+    int unk10;
+} RootState;
+
+typedef struct {
+    void *volatile vtable;
+    int unk4;
+    int unk8;
+    int unkC;
+    int unk10;
+    int unk14;
+    float unk18;
+    int unk1C;
+} GlobalObj1;
+
+typedef struct {
+    void *data;
+    int count;
+    int capacity;
+    int storage[30];
+} GlobalList;
+
+RootState lbl_804B2FF8 = {0};
+static int sDtorLink1[3] = {0};
+static GlobalObj1 sObj1 = {0};
+static int sDtorLink2[4] = {0};
+static GlobalList sObj2 = {0};
+static int sDtorLink3[3] = {0};
+static GlobalList sObj3 = {0};
+
 extern void fn_8000D838(void *);
 extern void fn_80287668(void);
 extern void resetAndFreeObjectCopy(void);
 extern void resetAndFreeObject(void);
-extern void __register_global_object(void *, void *, void *, ...);
-extern unsigned int lbl_804B2FF8[];
+extern void __register_global_object(void *, void (*)(void), void *);
 extern int lbl_8055F678;
 extern float lbl_80564200;
 extern unsigned char lbl_8033D618[];
 extern unsigned char lbl_803489C0[];
 extern int lbl_8055F670;
+
+#pragma push
+#pragma scheduling 603
 void fn_802874C8(void) {
-    register volatile unsigned char *base = (volatile unsigned char *)lbl_804B2FF8;
-    register volatile unsigned int *obj;
-    register volatile float *fobj;
-    volatile unsigned int *root;
-
     fn_8000D838(&lbl_8055F670);
-    *(volatile unsigned int *)(base + 0x20) = (unsigned int)lbl_8033D618;
-    fobj = (volatile float *)(base + 0x38);
-    *fobj = lbl_80564200;
-    obj = (volatile unsigned int *)(base + 0x20);
-    root = (volatile unsigned int *)base;
-    *(volatile int *)base = 0;
-    root[2] = 0;
-    root[1] = 0x7b;
-    root[3] = 0;
-    root[4] = 0;
-    *(volatile int *)&lbl_8055F678 = 0x7f000000;
-    obj[5] = 0;
-    obj[0] = (unsigned int)lbl_803489C0;
-    ((void (*)(void *, void *, void *, void *, void *))__register_global_object)(
-        (void *)obj, fn_80287668, (void *)(base + 0x14), lbl_803489C0, (void *)base);
 
-    obj = (volatile unsigned int *)(base + 0x50);
-    obj[1] = 0;
-    obj[0] = (unsigned int)(obj + 3);
-    obj[2] = 5;
-    ((void (*)(void *, void *, void *))__register_global_object)(
-        (void *)obj, resetAndFreeObjectCopy, (void *)(base + 0x40));
+    sObj1.vtable = lbl_8033D618;
+    sObj1.unk18 = lbl_80564200;
+    lbl_804B2FF8.unk0 = 0;
+    lbl_804B2FF8.unk4 = 0x7b;
+    lbl_804B2FF8.unk8 = 0;
+    lbl_804B2FF8.unkC = 0;
+    lbl_804B2FF8.unk10 = 0;
+    lbl_8055F678 = 0x7f000000;
+    sObj1.unk14 = 0;
+    sObj1.vtable = lbl_803489C0;
+    __register_global_object(&sObj1, fn_80287668, sDtorLink1);
 
-    obj = (volatile unsigned int *)(base + 0xe0);
-    obj[0] = (unsigned int)(obj + 3);
-    obj[2] = 5;
-    obj[1] = 0;
-    ((void (*)(void *, void *, void *))__register_global_object)(
-        (void *)obj, resetAndFreeObject, (void *)(base + 0xd4));
+    sObj2.data = sObj2.storage;
+    sObj2.count = 0;
+    sObj2.capacity = 5;
+    __register_global_object(&sObj2, resetAndFreeObjectCopy, sDtorLink2);
+
+    sObj3.data = sObj3.storage;
+    sObj3.capacity = 5;
+    sObj3.count = 0;
+    __register_global_object(&sObj3, resetAndFreeObject, sDtorLink3);
 }
+#pragma pop
