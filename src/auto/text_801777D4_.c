@@ -6,13 +6,13 @@ extern void initLocalizedMessage(void *, void *);
 extern int lbl_8055E3B0;
 extern int lbl_8055E3B8;
 extern char s_highScoresDNFMsg[];
-extern char lbl_803318E8[];
+extern char s_highScoresDNFKey[];
 extern void fn_8000D838(void *);
 extern void initLocalizedMessage(void *, void *);
 extern int lbl_8055E3B0;
 extern int lbl_8055E3B8;
 extern char s_highScoresDNFMsg[];
-extern char lbl_803318E8[];
+extern char s_highScoresDNFKey[];
 #pragma scheduling invalid_target
 void initHighScoresDNF(void) {
     /* __sinit_: hang this module's init node (lbl_8055E3B0) on the runtime's
@@ -22,7 +22,7 @@ void initHighScoresDNF(void) {
      * string, cached handle = none, token = ~current generation counter. */
     fn_8000D838(&lbl_8055E3B0);
     *(volatile int *)&lbl_8055E3B8 = 0xFFFF0000;
-    initLocalizedMessage(s_highScoresDNFMsg, lbl_803318E8);
+    initLocalizedMessage(s_highScoresDNFMsg, s_highScoresDNFKey);
 }
 #pragma scheduling on
 
