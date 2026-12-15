@@ -1272,7 +1272,7 @@ extern float getAiRateScale(void);
 extern int fn_801769A8(void);
 extern float fn_801B3064(void);
 extern void *getDeitySlot(int);
-extern float fn_80139048(void);
+extern float getAIGapDistance(void);
 extern float PSQUATMultiply(void *, void *);
 extern void dotAxisWithPointOffset(void *, float *, float *);
 extern float lbl_8055A48C, lbl_80562140, lbl_80562144, lbl_80562160;
@@ -1344,7 +1344,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
             ++slotIndex;
         }
     } else {
-        float threshold = lbl_805621DC + (lbl_8055A48C + fn_80139048());
+        float threshold = lbl_805621DC + (lbl_8055A48C + getAIGapDistance());
         float dot = PSQUATMultiply(
             (char *)*(void **)((char *)work + 0x30) + 0x60,
             (char *)*(void **)(driver + 0x294) + 0x60);

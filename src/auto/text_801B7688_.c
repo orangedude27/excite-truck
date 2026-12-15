@@ -169,7 +169,7 @@ extern "C" float lbl_80562700, lbl_80562708, lbl_8056270C, lbl_80562710, lbl_805
 extern "C" double lbl_80562718;
 extern "C" void *getDeitySlotThunk(unsigned int);
 extern "C" unsigned int fn_801B3050(unsigned int);
-extern "C" float fn_80139048(void);
+extern "C" float getAIGapDistance(void);
 extern "C" void *getSceneCallbackSingleton(float);
 extern "C" float fn_801B79AC(void);
 extern "C" float getAiRateScale(void);
@@ -196,7 +196,7 @@ extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
     };
     unsigned int slotIndex = slot;
     unsigned voiceSource = ((V1 *)getDeitySlotThunk(slotIndex))->v5();
-    float interp = fn_80139048();
+    float interp = getAIGapDistance();
     float carLength = fn_801B79AC();
     interp = lbl_8056270C + (carLength + interp);
     if (startType != 0x53 && startType != 0x54) slotIndex = fn_801B3050((unsigned)slotIndex);
