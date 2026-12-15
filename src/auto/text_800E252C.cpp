@@ -1681,7 +1681,7 @@ extern "C" void __ct__Q46nw4hbm3snd6detail7AxVoiceFv(void *voice) {
     ((unsigned long *)voice)[0x28 / 4] = 0;
 }
 
-extern "C" int deleteObjectIfDeleting6(int object, int deleteFlag) {
+/* CodeWarrior deleting-destructor helper copy: frees the object through fn_80128668 when deleteFlag > 0, then returns the object pointer. */ extern "C" int deleteObjectIfDeleting6(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
