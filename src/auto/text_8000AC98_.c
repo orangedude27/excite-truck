@@ -1167,7 +1167,7 @@ int *getMenuStateLabel(void) {
     }
 }
 
-void advanceGameStateReverse(void) {
+/* Cycle the UI/menu state (gGameStateIndex: 0=Off, 19=Special, 20=Garage) in the reverse of advanceGameState's order: 0 -> 19 -> 20 -> 0. */ void advanceGameStateReverse(void) {
     /* Cycles global UI/menu state gGameStateIndex: 0 -> 0x13, 19 -> 0x14, 20/default -> 0. */
     switch ((int)gGameStateIndex) {
     case 0: gGameStateIndex = 0x13; return;
