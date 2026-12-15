@@ -88,7 +88,7 @@ extern char lbl_80333390[0x10000];
   void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
     void resetSlotThrottleHold(void *, int);
-    void fn_80193CE0(void *);
+    void runDriverPendingAction(void *);
 
 #pragma cplusplus on
 class DummyVt_80193CE0 {
@@ -419,9 +419,9 @@ void fn_801935EC(void *sound) {
     }
 }
 #pragma pop
-/* Tail-call wrapper for fn_80193CE0. */
+/* Tail-call wrapper for runDriverPendingAction. */
 void fn_8019386C(void *object) {
-    fn_80193CE0(object);
+    runDriverPendingAction(object);
 }
 
 /* Single-argument entry point (callback shape) for initLateralDirectionScaleChecked, the routine that
@@ -611,12 +611,12 @@ public:
 #pragma scheduling reset
 #pragma cplusplus reset
 void setDriverPendingAction(void *driver) {
-    /* Raise the driver's pending-action flag at +0x2A5 (cleared by fn_80193CE0). */
+    /* Raise the driver's pending-action flag at +0x2A5 (cleared by runDriverPendingAction). */
     *(signed char *)((char *)driver + 0x2A5) = 1;
 }
 
 #pragma cplusplus on
-extern "C" void fn_80193CE0(void *self) {
+extern "C" void runDriverPendingAction(void *self) {
     /* Runs the object's virtual d10() update (vtable slot +0x30), then clears
        its boolean flag at +0x2A5. */
     ((DummyVt_80193CE0 *)self)->d10();
