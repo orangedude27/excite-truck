@@ -21,7 +21,7 @@ extern u8 lbl_80322F38[], lbl_80322F5C[], lbl_80322F68[], lbl_80322F8C[];
 extern u8 lbl_80322F98[], lbl_80322FBC[], lbl_80322FC8[], lbl_80322FEC[];
 extern u8 lbl_80322FF8[], lbl_8032301C[];
 extern "C" void DVDClose(void *);
-extern "C" void fn_800F27AC(void *);
+extern "C" void resetSoundArchiveState(void *);
 namespace nw4hbm { namespace snd { namespace detail {
 class FrameHeap {
 public:
@@ -402,7 +402,7 @@ extern "C" void CloseDVDSoundArchive(void *archive) {
     /* DVD sound archive: close the embedded DVD file at +0x14C, clear the open flag at +0x188, then reset the archive's load state. */
     DVDClose((u8 *)archive + 0x14C);
     *(volatile u8 *)((u8 *)archive + 0x188) = 0;
-    fn_800F27AC(archive);
+    resetSoundArchiveState(archive);
 }
 
 extern f32 lbl_80560FE8;
@@ -1311,11 +1311,11 @@ extern "C" s32 fn_800ECB90(void *arg0, s32 arg1) {
     return 1;
 }
 #pragma pop
-extern "C" void fn_800F27AC(void *);
+extern "C" void resetSoundArchiveState(void *);
 extern "C" void ResetSoundPlayer(void *soundPlayer) {
     /* Detach the loaded sound archive (clear its base pointer at +0x108) and reset player state. */
     *(s32 *)((u8 *)soundPlayer + 0x108) = 0;
-    ((void (*)(void))fn_800F27AC)();
+    ((void (*)(void))resetSoundArchiveState)();
 }
 
 /* Resolve the absolute file address for a sound archive item id, or 0 if unavailable. */
@@ -2492,7 +2492,7 @@ extern "C" void fn_800EE428(void* allocator, void* buffer, u32 bufferSize) {
 extern "C" void DestroyImpl__Q46nw4hbm3snd6detail8PoolImplFPvUl(void*);
 extern "C" s32 NANDClose(void*);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-extern "C" void fn_800F27AC(void*);
+extern "C" void resetSoundArchiveState(void*);
 #pragma push
 #pragma small_data off
 extern u8 lbl_803237D0[];
@@ -2533,7 +2533,7 @@ extern "C" void CloseNANDSoundArchive(void* arg0) {
         }
         ((u8*)arg0)[0x1D8] = 0;
     }
-    fn_800F27AC(arg0);
+    resetSoundArchiveState(arg0);
     #undef nandFileOpenFlag
     #undef nandFileInfoPtr
     #undef kNandSoundArchiveCpp

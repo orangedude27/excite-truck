@@ -634,7 +634,7 @@ extern "C" void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2
     *(s32 *)((u8 *)arg0 + 4) = flag;
 }
 
-extern "C" void fn_800F27AC(void *archive) {
+extern "C" void resetSoundArchiveState(void *archive) {
     /* Reset a sound archive: clear the handle at +0x04 and set the byte pair at +0x08/+0x09 to 0x2F, 0. */
     *(s32 *)((u8 *)archive + 4) = 0;
     *(u8 *)((u8 *)archive + 8) = 0x2F;

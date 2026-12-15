@@ -21,7 +21,7 @@ extern u8 lbl_80322F38[], lbl_80322F5C[], lbl_80322F68[], lbl_80322F8C[];
 extern u8 lbl_80322F98[], lbl_80322FBC[], lbl_80322FC8[], lbl_80322FEC[];
 extern u8 lbl_80322FF8[], lbl_8032301C[];
 extern "C" void DVDClose(void *);
-extern "C" void fn_800F27AC(void *);
+extern "C" void resetSoundArchiveState(void *);
 namespace nw4hbm { namespace snd { namespace detail {
 class FrameHeap {
 public:
@@ -655,7 +655,7 @@ extern "C" void *fn_800F26FC(void *, unsigned int);
 #pragma opt_common_subs off
 
 #pragma pop
-extern "C" void fn_800F27AC(void *);
+extern "C" void resetSoundArchiveState(void *);
 
 /* Resolve the absolute file address for a sound archive item id, or 0 if unavailable. */
 s32 nw4hbm::snd::MemorySoundArchive::detail_GetFileAddress(u32 soundId) const {
@@ -1498,7 +1498,7 @@ extern u8 lbl_80323790[];
 extern "C" void DestroyImpl__Q46nw4hbm3snd6detail8PoolImplFPvUl(void*);
 extern "C" s32 NANDClose(void*);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-extern "C" void fn_800F27AC(void*);
+extern "C" void resetSoundArchiveState(void*);
 #pragma push
 #pragma small_data off
 extern u8 lbl_803237D0[];
