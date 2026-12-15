@@ -212,7 +212,7 @@ extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
                                                                     void* user);
 extern "C" void Destroy__Q46nw4hbm3snd6detail9FrameHeapFv(void*);
 extern "C" void* __dt__Q46nw4hbm3snd6detail9FrameHeapFv(void*, int);
-extern "C" u8 lbl_80325C40[];
+extern "C" u8 SoundHeapVTable[];
 // nw4hbm::snd::detail::DisposeCallbackManager: walks the registered callbacks over the
 // memory range [start, start + size).  Dispose notifies them as objects, DisposeWave as
 // wave data; both are static (no manager pointer -- the singleton is taken inside).
@@ -2145,7 +2145,7 @@ void DetachSound__Q34nw4r3snd11SoundHandleFv(void **handle) {
 #pragma small_data off
 /* Initializes a SoundHeap: sets its vtable, constructs the embedded frame heap, and initializes the mutex. */
 extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self) {
-    *(void **)self = (void *)lbl_80325C40;
+    *(void **)self = (void *)SoundHeapVTable;
     fn_800EBB88((char *)self + 0x1C);
     OSInitMutex((char *)self + 4);
     return self;
@@ -2158,7 +2158,7 @@ extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self) {
  * shouldDelete > 0 (fn_80128668 is the memory-free helper). */
 extern "C" void* __dt__Q36nw4hbm3snd9SoundHeapFv(void* self, int shouldDelete) {
     if (self) {
-        *(u32*)self = (u32)lbl_80325C40;
+        *(u32*)self = (u32)SoundHeapVTable;
         Destroy__Q46nw4hbm3snd6detail9FrameHeapFv((u8*)self + 0x1C);
         __dt__Q46nw4hbm3snd6detail9FrameHeapFv((char*)((u32)self + 0x1C), -1);
         if (shouldDelete > 0)

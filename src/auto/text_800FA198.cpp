@@ -212,7 +212,7 @@ extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
                                                                     void* user);
 extern "C" void Destroy__Q46nw4hbm3snd6detail9FrameHeapFv(void*);
 extern "C" void* __dt__Q46nw4hbm3snd6detail9FrameHeapFv(void*, int);
-extern "C" u8 lbl_80325C40[];
+extern "C" u8 SoundHeapVTable[];
 // nw4hbm::snd::detail::DisposeCallbackManager: walks the registered callbacks over the
 // memory range [start, start + size).  Dispose notifies them as objects, DisposeWave as
 // wave data; both are static (no manager pointer -- the singleton is taken inside).
