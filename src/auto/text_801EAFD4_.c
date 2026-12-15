@@ -156,7 +156,7 @@ void fn_801EB13C(void *arg0, s32 arg1) {
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void fn_801EB634(void *, s32);
+extern "C" void applyWordRelocation(void *, s32);
 extern "C" void fn_801EB66C(void *, s32);
 extern "C" void fn_801EB13C(void *, s32);
 extern "C" s32 isKnownModelType(s32);
@@ -213,7 +213,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
         swapByte = node[1];
         node[1] = node[2];
         node[2] = swapByte;
-        fn_801EB634(node + 4, (s32)resourceBase);
+        applyWordRelocation(node + 4, (s32)resourceBase);
         nodeType = *(s32 *)node;
         switch (nodeType) {
         case 0:
@@ -253,7 +253,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
                 swapByte = dataWord[1];
                 dataWord[1] = dataWord[2];
                 dataWord[2] = swapByte;
-                fn_801EB634(childField, (s32)resourceBase);
+                applyWordRelocation(childField, (s32)resourceBase);
                 fixupDisplayList((s32)*(s32 *)(childEntry + 0x1C), resourceBase);
                 dataWord += 8;
                 childField += 8;
@@ -267,7 +267,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             swapByte = NODE->field0C[1];
             NODE->field0C[1] = NODE->field0C[2];
             NODE->field0C[2] = swapByte;
-            fn_801EB634(node + 8, (s32)resourceBase);
+            applyWordRelocation(node + 8, (s32)resourceBase);
             fixupDisplayList(*(s32 *)(node + 8), resourceBase);
             break;
         case 0x102:
@@ -296,7 +296,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             swapByte = NODE->field18[1];
             NODE->field18[1] = NODE->field18[2];
             NODE->field18[2] = swapByte;
-            fn_801EB634(node + 8, (s32)resourceBase);
+            applyWordRelocation(node + 8, (s32)resourceBase);
             fixupDisplayList(*(s32 *)(node + 8), resourceBase);
             if (*(s32 *)node == 0x103) {
                 swapByte = NODE->field1C[0];
@@ -346,7 +346,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
 #pragma scheduling on
 #pragma cplusplus off
 #pragma dont_inline on
-void fn_801EB634(void *word, s32 base) {
+void applyWordRelocation(void *word, s32 base) {
     u8 b0, b1, b2, b3;
     /* Byte-swap the stored 32-bit word in place, then add the base address to
      * turn the stored (big-endian) offset into a pointer, unless it is zero. */
@@ -602,7 +602,7 @@ s32 fn_801EB96C(s32 *cacheSlot, s32 getter) {
     fn_801EB128();
     cacheEBValues();
     if (hasExtraSetup != 0) {
-        fn_801EB634(gEBContext, (s32)gEBContext);
+        applyWordRelocation(gEBContext, (s32)gEBContext);
         fixupDisplayList(*gEBContext, (s32)gEBContext);
         fn_801EBB7C((char *)gEBContext + 4, (s32)gEBContext);
         fn_801EBB7C((char *)gEBContext + 8, (s32)gEBContext);
@@ -992,5 +992,5 @@ void fn_801EC19C(void) {
 }
 extern s32 gEBGetterTable[];
 extern s32 fn_801EB96C(s32 *, s32);
-extern void fn_801EB634(void *, s32);
+extern void applyWordRelocation(void *, s32);
 #pragma dont_inline on
