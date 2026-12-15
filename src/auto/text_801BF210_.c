@@ -620,19 +620,19 @@ void translateTransformByPoint(float *transform, const float *point) {
 extern void addOffsetVector(void *, void *);
 /* Copy a 3D position into the object's +0x28 field, then add the source object's
    offset vector (source+0x30) to it via addOffsetVector when a source pointer exists at +4. */
-void setSpherePosition(void *sphere, float *position) {
+/* Copy a 3D position into the sphere's +0x28 field, then add the related source object's offset vector (source+0x30) when present. */ void setSpherePosition(void *sphere, float *position) {
     struct Sphere { char pad[0x28]; float posX, posY, posZ; };
-    struct Sphere *obj = (struct Sphere *)sphere;
+    struct Sphere *sphereObj = (struct Sphere *)sphere;
     void *offsetSource = *(void **)((char *)sphere + 4);
     float z, y, x;
     x = position[0];
     y = position[1];
     z = position[2];
-    obj->posX = x;
-    obj->posY = y;
-    obj->posZ = z;
+    sphereObj->posX = x;
+    sphereObj->posY = y;
+    sphereObj->posZ = z;
     if (offsetSource == 0) return;
-    addOffsetVector(offsetSource, &obj->posX);
+    addOffsetVector(offsetSource, &sphereObj->posX);
 }
 
 /* Returns the 4-byte type tag (four-character code) at offset +0x18 of `obj`, which callers compare against tags such as 'SPHR'. */
