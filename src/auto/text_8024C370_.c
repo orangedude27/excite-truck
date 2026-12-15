@@ -620,7 +620,6 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
     }
     return ret;
 }
-#pragma pop
 extern char lbl_80343FC4[];
 extern char lbl_80343FF0[];
 #pragma scheduling reset
