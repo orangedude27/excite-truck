@@ -276,13 +276,13 @@ void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float display
 #pragma scheduling invalid_target
 /* Format a FloatGauge's value as a decimal string: the interpolated value
  * (min + value*(max-min)) is printed with the gauge's fixed decimal precision. */
-void formatFloatGaugeValue(void *gauge, char *out) {
-    register void *data = gauge;
+/* Print a FloatGauge's current value as text: sprintf(out, "%1.*f", decimals, min + eps + value*(max-min)). */ void formatFloatGaugeValue(void *gauge, char *out) {
+    register void *gaugeData = gauge;
     register float displayMax = *(volatile float *)((char *)gauge + 8);
-    register float displayMin = *(volatile float *)((char *)data + 4);
+    register float displayMin = *(volatile float *)((char *)gaugeData + 4);
     register float displayRange = displayMax - displayMin;
-    register float value = **(float **)((char *)data + 0x18);
-    register int decimalPlaces = *(int *)((char *)data + 0x1C);
+    register float value = **(float **)((char *)gaugeData + 0x18);
+    register int decimalPlaces = *(int *)((char *)gaugeData + 0x1C);
     sprintf(out, GAUGE_FLOAT_FORMAT, decimalPlaces, GAUGE_ROUND_EPS + (displayMin + value * displayRange), displayRange, displayMin);
 }
 #pragma pop
