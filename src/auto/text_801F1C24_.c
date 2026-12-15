@@ -1025,7 +1025,7 @@ void fn_801F3198(void *vec) {
     PSVECNormalize(vec, vec);
 }
 
-void *destroySky(void *obj, int shouldFree) {
+/* Destroy a Sky object: clear its +0x3C flag and free it through the heap helper when shouldFree is set; returns the object. */ void *destroySky(void *obj, int shouldFree) {
     /* Clear the object's field at +0x3C; optionally free the object. */
     if (obj != 0) {
         *(int *)((char *)obj + 0x3C) = 0;
