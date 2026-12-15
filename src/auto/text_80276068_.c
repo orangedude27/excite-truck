@@ -16,7 +16,7 @@ extern void Camera_GetTransformAndFov(int, void *, float *);
 extern void setupCameraBlendRecord(void *, void *, float, float, float, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
 #pragma dont_inline fn_80276068
-#pragma dont_inline fn_80277704
+#pragma dont_inline getCameraBlendFactor
 #pragma dont_inline setupCameraBlendRecord
 #pragma scheduling invalid_target
 /* Returns 1 when the camera mode is one of the chase/replay modes fn_80276DC8
@@ -40,7 +40,7 @@ extern float s_floatEpsilon[], lbl_80564048, lbl_8056404C, lbl_80564050, sCurren
 extern float PSVECSquareDistance(void *, void *), fabsf(float);
 extern float negativeOneF, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
-extern float fn_80277704(int);
+extern float getCameraBlendFactor(int);
 extern void fn_8026A49C(int, int, float *, float *);
 extern void fn_8012F57C(float *, float *, float *, float);
 extern void Abend_Log(const char *, ...);
@@ -202,7 +202,7 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
 #pragma pop
 extern float negativeOneF, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
-extern float fn_80277704(int);
+extern float getCameraBlendFactor(int);
 extern void fn_8026A49C(int, int, float *, float *);
 extern void fn_8012F57C(float *, float *, float *, float);
 extern void Abend_Log(const char *, ...);
@@ -247,7 +247,7 @@ float __repair_phase___repair_phase_inv;
   float wx;
   float yz;
   float *outm;
-  t = fn_80277704(arg2);
+  t = getCameraBlendFactor(arg2);
   off = arg2 * 0x50;
   if ((*((int *) (&cameraBlendRecords[off + 0x4C]))) != 0x22)
   {
@@ -836,7 +836,7 @@ void fn_80276DC8(int arg0)
   setupCameraBlendRecord(((char *) src) + 0x58, rot, src->unk_BC, lbl_80564068 * lbl_802FA818[6], lbl_80564060, arg0, 0x22);
 }
 /* Return a camera blend's interpolation factor (elapsed / duration), or -1.0f if it is inactive. */
-float fn_80277704(int blendIndex) {
+float getCameraBlendFactor(int blendIndex) {
     volatile unsigned char *blends = (volatile unsigned char *)&gCameraBlends;
     int byteOffset = blendIndex * 0x50;
     if (blends[byteOffset] != 0) {
@@ -1012,7 +1012,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern void fn_8026A51C(void *, signed char *, int);
     extern void fn_8026E22C(void *, void *, void *, float);
     extern void fn_8026E688(void *, void *, void *, void *, float);
-    extern float fn_80277704(int);
+    extern float getCameraBlendFactor(int);
 
     signed char sp8;
     struct CamPose spC0;
@@ -1043,7 +1043,7 @@ void fn_80277A14(void *arg0, int arg1) {
         return;
     }
 
-    f1 = ((float (*)(int))fn_80277704)(arg1);
+    f1 = ((float (*)(int))getCameraBlendFactor)(arg1);
     f2 = 1.0f;
     f2 = (f2 < f1) ? f2 : f1;
     f2 = (f2 > 0.0f) ? f2 : 0.0f;
