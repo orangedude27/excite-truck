@@ -137,13 +137,12 @@ void *createPointFacing(void) {
 
 #pragma scheduling invalid_target
 void *createAxisFacing(void) {
-    /* Allocate an AxisFacing instance (tag "AxisFacing", 4 bytes) and point it at its vtable. */
-    extern const char axisFacingAllocTag[], axisFacingVtable[];
-    void **object = (void **)operatorNew(4, (void *)axisFacingAllocTag);
-    if (object != 0) {
-        *object = (void *)axisFacingVtable;
+    /* Allocate a 4-byte AxisFacing tagged "AxisFacing" and install its vtable. */
+    void **axisFacing = (void **)operatorNew(4, (void *)&axisFacingAllocTag);
+    if (axisFacing != 0) {
+        *axisFacing = (void *)axisFacingVtable;
     }
-    return (void *)object;
+    return (void *)axisFacing;
 }
 #pragma scheduling on
   /* Allocates and initializes the 0x40-byte Sky object (vtable skyVtable, alloc tag skyAllocTag "Sky") with a 3x3 identity matrix at +0x0C, flags 1/0 at +0x08/+0x3C. */ void createSky(void) {
