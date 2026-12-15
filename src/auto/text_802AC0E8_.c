@@ -35,7 +35,7 @@ typedef struct AnimSymbolEntry {
     return 0;
 }
 /* RealName: ParseHexColorCode (parses a "#%x" hex string into an integer, or -1 on failure). */
-int fn_802AC174(const char *hexString) {
+int parseHexColorCode(const char *hexString) {
     int value;
     value = 0;
     if (sscanf(hexString, &lbl_8055CC88, &value) == 1)
@@ -219,7 +219,7 @@ int fn_802AC4A8(const char *name, int table)
     extern void *memset(void *, int, int);
     extern int strcmp(const char *, const char *);
     extern int sscanf(const char *, const char *, ...);
-    extern int fn_802AC174(const char *);
+    extern int parseHexColorCode(const char *);
     extern int parseTextJustify(const char *, int);
     extern int readFloatAttribute(void **, int, float *);
     extern void *findAnimSymbol(void *, const char *, int);
@@ -352,7 +352,7 @@ copied:
                 rec->ptr = loadFontTexture(str + 0x6C);
                 rec->w[2].f = scale * ((FltDefFn)(*(void ***)e)[10])(e, lbl_8055CCE8, lbl_80564AB4);
             }
-            rec->w[1].i = fn_802AC174(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD14, (const char *)&sEmptyName));
+            rec->w[1].i = parseHexColorCode(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD14, (const char *)&sEmptyName));
             rec->w[0].i = parseTextJustify(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD20, str + 0x78), 0);
             rec->w[3].s = ((StrFn)(*(void ***)e)[5])(e, lbl_8055CD04);
             if (*rec->w[3].s == '#') {
