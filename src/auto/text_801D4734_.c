@@ -4252,12 +4252,12 @@ void fn_801D8DB0(int object) {
 }
 
 /* Destroy/teardown helper: clear the object's state field at +4 and optionally delete it when deleteFlag > 0. */
-int deleteTriggerASE(int object, int deleteFlag) {
-    if (object != 0) {
-        ((int *)object)[1] = 0;
-        if (deleteFlag > 0) fn_80128668();
+/* Trigger_ASE destructor: clear the state flag at +4 and delete the element when shouldDelete > 0. */ int deleteTriggerASE(int trigger, int shouldDelete) {
+    if (trigger != 0) {
+        ((int *)trigger)[1] = 0;
+        if (shouldDelete > 0) fn_80128668();
     }
-    return object;
+    return trigger;
 }
 
 #pragma cplusplus on
