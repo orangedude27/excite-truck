@@ -1462,7 +1462,7 @@ extern void *gMaterialNodePool;
 
 #pragma push
 #pragma cplusplus on
-extern "C" int hasMaterial(void *object) {
+/* Return nonzero if the model object exposes a named material (child) via its virtual slot-21 lookup. */ extern "C" int hasMaterial(void *model) {
     class NamedObject {
     public:
         virtual void v0();
@@ -1492,7 +1492,7 @@ extern "C" int hasMaterial(void *object) {
        vtable slot 21 (+0x5C). The child name reaches the virtual method in r4
        from the caller and passes through unchanged (this wrapper takes no
        second argument, so the compiler never overwrites r4). */
-    return ((NamedObject *)object)->hasChild() != 0;
+    return ((NamedObject *)model)->hasChild() != 0;
 }
 #pragma cplusplus reset
 #pragma pop
