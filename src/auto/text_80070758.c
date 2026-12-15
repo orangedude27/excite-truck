@@ -5228,7 +5228,7 @@ extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
 extern void btuInit();
-extern u8 fn_80073B30(void);
+extern u8 btaDmIsDeviceUp(void);
 /* Bring up the BTE/BTA Bluetooth stack: initialise GKI, register the USB HCI
  * transport (hcisu_h2) and run its task, wait for UUSB_Open to finish, bring up
  * the BTM/L2CAP/SDP/profile/BTA layers, arm a ~0.5 ms periodic alarm whose
@@ -5248,7 +5248,7 @@ int bteInitStack(void) {
 #define GKI_delay          fn_8006EAD8    /* no-op millisecond sleep stub */
 #define btAlarmFiberSwitch fn_800709E4    /* OSSwitchFiber -> btu_task_msg_handler */
 #define startupNoop        fn_8006EACC    /* no-op stub called once with 0 during startup */
-#define BTA_DmIsDeviceUp   fn_80073B30    /* BTM device-up check, taken under the GKI sched lock */
+#define BTA_DmIsDeviceUp   btaDmIsDeviceUp    /* BTM device-up check, taken under the GKI sched lock */
 #define socClockReg        (*(u32 *)0x800000F8) /* SoC clock register; >>2 yields timer ticks */
     u64 startTime;
     u32 timeHi;
@@ -6241,7 +6241,7 @@ void postBtaDisableEvent(void) {
 }
 
 u8 fn_80079514(void);
-u8 fn_80073B30(void) {
+u8 btaDmIsDeviceUp(void) {
 #define GkiSchedLock   fn_8006EAD0
 #define BtmIsDeviceUp  fn_80079514
 #define GkiSchedUnlock fn_8006EAD4

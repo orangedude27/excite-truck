@@ -1723,7 +1723,7 @@ extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
 extern void btuInit();
-extern u8 fn_80073B30(void);
+extern u8 btaDmIsDeviceUp(void);
 extern int bteInitStack(void);
 
 
@@ -1940,7 +1940,7 @@ void postBtaDisableEvent(void) {
 }
 
 u8 fn_80079514(void);
-u8 fn_80073B30(void) {
+u8 btaDmIsDeviceUp(void) {
 #define GkiSchedLock   fn_8006EAD0
 #define BtmIsDeviceUp  fn_80079514
 #define GkiSchedUnlock fn_8006EAD4

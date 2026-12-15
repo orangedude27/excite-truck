@@ -5226,7 +5226,7 @@ extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
 extern void btuInit();
-extern u8 fn_80073B30(void);
+extern u8 btaDmIsDeviceUp(void);
 int bteInitStack(void) {
     /* Bring up the BTE/BTA Bluetooth stack: initialise GKI and the HCISU
      * interface, start the HCI SU task, wait for the reset flag to clear, run
@@ -5260,7 +5260,7 @@ wait_check:
 poll_delay:
     ((void (*)(s32))fn_8006EAD8)(2000);
 poll_check:
-    if (fn_80073B30() == 0u) { goto poll_delay; }
+    if (btaDmIsDeviceUp() == 0u) { goto poll_delay; }
     return 0;
 }
 
@@ -6207,7 +6207,7 @@ void postBtaDisableEvent(void) {
 }
 
 u8 fn_80079514(void);
-u8 fn_80073B30(void) {
+u8 btaDmIsDeviceUp(void) {
 #define GkiSchedLock   fn_8006EAD0
 #define BtmIsDeviceUp  fn_80079514
 #define GkiSchedUnlock fn_8006EAD4

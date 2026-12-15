@@ -1774,7 +1774,7 @@ extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
 extern void btuInit();
-extern u8 fn_80073B30(void);
+extern u8 btaDmIsDeviceUp(void);
 extern int bteInitStack(void);
 
 
@@ -1932,7 +1932,7 @@ extern s32 BTA_EnableBluetooth(void *p_cback);
 
 
 u8 fn_80079514(void);
-extern u8 fn_80073B30(void);
+extern u8 btaDmIsDeviceUp(void);
 
 
 extern void BTA_DmSetVisibility(u8 disc_mode, u8 conn_mode);

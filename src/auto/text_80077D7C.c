@@ -1621,7 +1621,7 @@ extern char lbl_802EE8D8[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
 extern void btuInit();
-extern u8 fn_80073B30(void);
+extern u8 btaDmIsDeviceUp(void);
 
 
 typedef int (*ShutdownCallbackFn)(int);
