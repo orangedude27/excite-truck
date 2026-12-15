@@ -354,7 +354,7 @@ void *fn_801F220C(void) {
 #pragma small_data off
 /* Allocate an 8-byte "Scrolling" object and, if successful, set its vtable
  * pointer (lbl_8033A710) and clear its field at offset +4. */
-void fn_801F224C(void) {
+void createScrollingObject(void) {
 #define kScrollingTag lbl_8033A6A0
 #define kScrollingVTable lbl_8033A710
     void *p;
