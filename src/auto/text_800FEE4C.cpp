@@ -12,7 +12,7 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, u8);
 /* forward decls for helpers defined further down in this file */
 extern "C" s32 fn_80128668(void *);
 extern "C" void *fn_800FDE60(void);
-extern "C" void fn_800FE1D0(void *taskManager);
+extern "C" void TaskManager_Execute(void *taskManager);
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(void *, s32);
 extern u8 lbl_8055DE80;
 #pragma push
@@ -305,7 +305,7 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
 }
 
 #pragma dont_inline on
-extern "C" void fn_800FE1D0(void *taskManager) {
+extern "C" void TaskManager_Execute(void *taskManager) {
     /* nw4hbm::snd::detail::TaskManager::Execute(): drain the manager's task
        queues -- run tasks one at a time with ExecuteSingle() until every
        priority queue is empty.  The sound thread calls this when it is woken
@@ -519,7 +519,7 @@ extern "C" s32 fn_800FE814(s32 taskThread) {
         OSReceiveMessage((OSMessageQueue *)(taskThread + 0x2320), (OSMessage *)&message, 1);
         if (message == 1) {
             /* run every task queued so far */
-            fn_800FE1D0(fn_800FDE60());
+            TaskManager_Execute(fn_800FDE60());
             continue;
         }
         if (message != 2) {
