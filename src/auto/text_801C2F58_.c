@@ -1838,7 +1838,7 @@ void fn_801C7388(void) {
  * Removes the selected debug timeline entry and clamps the selection to the
  * last remaining entry.
  */
-void fn_801C7394(void) {
+void deleteSelectedTimelineEntry(void) {
     s32 lastIndex;
 
     if (sTimelineCount > 0) {
@@ -3167,7 +3167,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1c0)));
   items[1].name = (void *) (&lbl_8055AAE8);
-  items[1].callback = (void *) fn_801C7394;
+  items[1].callback = (void *) deleteSelectedTimelineEntry;
   items[1].id = 0xb;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
