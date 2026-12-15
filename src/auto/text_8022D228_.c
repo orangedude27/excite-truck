@@ -310,7 +310,7 @@ void fn_8022DB34(void *gauge, char *text) {
 }
 #pragma pop
 /* Initialize a repeating counter/timer object. */
-void fn_8022DB50(void *obj, int field0, int field4, int step, int field14) {
+void initTagProcessorFields(void *obj, int field0, int field4, int step, int field14) {
     *(int *)obj = field0;
     *(int *)((char *)obj + 4) = field4;
     *(int *)((char *)obj + 0x10) = step;

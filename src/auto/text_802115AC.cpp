@@ -18,7 +18,7 @@ extern "C" void *stringListInit(void *, s32, s32);
 extern "C" void stringListAppend(s32, const char *, s32);
 extern "C" void *uiCreateTable(void *, s32, s32, s32 *);
 extern "C" void UITable_WriteCell(s32, s32, s32, const char *, s32);
-extern "C" void *fn_8022DB50(void *, const char *, const char *, s32, s32);
+extern "C" void *initTagProcessorFields(void *, const char *, const char *, s32, s32);
 extern "C" void *stringListInitNames(void *, s32 *, s32, s32);
 extern "C" s32 createSoundObject(const char *, s32);
 extern u8 lbl_8033CAE8[];
@@ -379,7 +379,7 @@ extern "C" void fn_80211690(s32 arg0) {
             UITable_WriteCell(lbl_8055EF2C, i, 0, buf18, i % 3);
         }
         p = operatorNew(0x1C, base + 0x1B0);
-        if (p != 0) p = fn_8022DB50(p, base + 0xE8, base + 0x108, 8, 0);
+        if (p != 0) p = initTagProcessorFields(p, base + 0xE8, base + 0x108, 8, 0);
         lbl_8055EF30 = (s32)p;
         w3 = lbl_802F9E98;
         p = operatorNew(0x48, base + 0x1C4);
