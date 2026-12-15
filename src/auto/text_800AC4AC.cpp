@@ -3656,19 +3656,19 @@ extern "C" s32 fn_800AF4F0(void *iter, s32 dirState) {
 }
 
 /* Initializes a directory-iterator/state block: links a scratch buffer and directory context, sets the starting state, clears the directory handle/link, and resets cursor/progress fields. */
-extern "C" s32 VFiPFENT_InitIterator(void *iter, void *scratch, s32 volume, s32 dirState) {
-    *(void **)((u8 *)iter + 0x30) = scratch;
-    *(s32 *)((u8 *)iter + 0x34) = volume;
-    *(s32 *)((u8 *)iter + 8) = dirState;
-    *(s32 *)iter = 1;
-    if (scratch != 0) {
-        *(s32 *)((u8 *)scratch + 8) = 0;
+extern "C" s32 VFiPFENT_InitIterator(void *dirIter, void *scratchBuf, s32 volume, s32 startState) {
+    *(void **)((u8 *)dirIter + 0x30) = scratchBuf;
+    *(s32 *)((u8 *)dirIter + 0x34) = volume;
+    *(s32 *)((u8 *)dirIter + 8) = startState;
+    *(s32 *)dirIter = 1;
+    if (scratchBuf != 0) {
+        *(s32 *)((u8 *)scratchBuf + 8) = 0;
     }
-    *(s32 *)((u8 *)iter + 0x18) = 0;
-    *(s32 *)((u8 *)iter + 0x14) = 0;
-    *(s32 *)((u8 *)iter + 0xC) = 0;
-    *(s32 *)((u8 *)iter + 0x10) = 0;
-    *(s32 *)((u8 *)iter + 0x1C) = 0;
+    *(s32 *)((u8 *)dirIter + 0x18) = 0;
+    *(s32 *)((u8 *)dirIter + 0x14) = 0;
+    *(s32 *)((u8 *)dirIter + 0xC) = 0;
+    *(s32 *)((u8 *)dirIter + 0x10) = 0;
+    *(s32 *)((u8 *)dirIter + 0x1C) = 0;
     return 0;
 }
 
