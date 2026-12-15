@@ -860,7 +860,7 @@ extern int getAchievementLevelValue(int, int);
 extern void fn_8001EFB0(void *);
 extern void writeTextNumber(void *, int, int);
 extern int fn_8025978C(void **);
-int fn_8025A1C4(int object, int deleteFlag) {
+int safeDeleteObject10(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
