@@ -48,7 +48,7 @@ int getGuiElapsedMs(void) {
 
 int KERNEL_GetTimeMs(void);
 extern int createSaveObject(void*);
-extern char lbl_8033BB18[];
+extern char sTuneDashStrings[];
 extern int lbl_8055ED3C, lbl_8055ED40, lbl_8055ED44;
 struct Obj80204 { void (*dtor)(void *, int); };
 #pragma cplusplus on
@@ -106,7 +106,7 @@ void fn_80204460(void) {
 #define sGuiTimestamp lbl_8055ED48
 #define sGuiObject lbl_8055ED44
 #define OverlayLayoutCreate createSaveObject
-#define kLayoutName lbl_8033BB18
+#define kLayoutName sTuneDashStrings
     sGuiObjectCount = 0;
     sGuiSelectedRow = 0;
     sGuiTimestamp = 0;
@@ -140,7 +140,7 @@ extern "C" void shutdownTuneDashGui(void) {
  #pragma scheduling invalid_target
  #pragma cplusplus on
 extern "C" int fn_802044E8(void) {
- char *base = lbl_8033BB18;
+ char *base = sTuneDashStrings;
  unsigned char input[0x64];
  float matrix[12];
  struct Text80204 label, value;
