@@ -389,9 +389,10 @@ void SeqTrack::SetPanRange(f32 range) {
     mPanRange = range;
 }
 
-void SeqTrack::SetLpfFreq(f32 param1) {
+// Sets the track's extra low-pass filter frequency (in 1/128 units), under an interrupt lock.
+void SeqTrack::SetLpfFreq(f32 freq) {
     ut::AutoInterruptLock lock;
-    mExtLpfFreq = param1;
+    mExtLpfFreq = freq;
 }
 
 void SeqTrack::SetModDepth(f32 param1) {
