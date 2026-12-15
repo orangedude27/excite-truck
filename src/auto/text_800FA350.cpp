@@ -2557,7 +2557,7 @@ extern "C" const char lbl_80326464[];
 #define sSoundSystemCppFile           lbl_803263B8   /* "snd_SoundSystem.cpp" */
 #define sFailedAssertionResult        lbl_80326400   /* "NW4HBM:Failed assertion result" */
 #define getTaskThreadInstance         fn_800FE648    /* TaskThread singleton accessor */
-#define shutdownRemoteSpeakerManager  fn_800EEB64    /* RemoteSpeakerManager::Shutdown: cancel mRemoteSpeakerAlarm, clear mInitialized */
+
 #define shutdownEmissionManager       fn_800E2F84    /* EmissionManager shutdown: stop/free AxVoices, unregister AI/AUX callbacks */
 
 /* Shut down the nw4hbm sound system (SoundThread, TaskThread, remote speakers, emission manager) and clear the init flag, if initialized. */ extern "C" void ShutdownSoundSystemImpl(void) {
