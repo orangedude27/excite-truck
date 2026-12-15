@@ -3466,11 +3466,11 @@ extern "C" void fn_800CF294(void *self) {
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 deleteObjectIfDeleting(s32 object, s32 deleteFlag) {
-    if (object != 0 && deleteFlag > 0) {
+/* CodeWarrior deleting destructor for the homebutton objects: frees the object through the C++ deallocator when the delete flag is positive, then returns the object pointer. */ extern "C" s32 deleteObjectIfDeleting(s32 self, s32 deleteFlag) {
+    if (self != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return self;
 }
 
 #pragma push
