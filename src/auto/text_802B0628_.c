@@ -38,7 +38,7 @@ int RegisterTextureByName(int, int);
 void **fn_802B59CC(void);
 extern char lbl_8034A078[];
 extern char lbl_8034A0B4[], lbl_8034A0C4[];
-extern int gLastGmatTrisCount, lbl_8055F99C;
+extern int gLastGmatTrisCount, gLastWmapTrisCount;
 extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void boundedSprintf(char *, int, char *, ...);
 extern void Abend_Panic(char *, ...);
@@ -215,7 +215,7 @@ void fn_802B0904(void) {
 void fn_802B0914(void) {
     /* Register the "last-gmat-tris" and "last-wmap-tris" entries, then build the pool manager. */
     registerDebugCounter(lbl_8034A0B4, &gLastGmatTrisCount);
-    registerDebugCounter(lbl_8034A0C4, &lbl_8055F99C);
+    registerDebugCounter(lbl_8034A0C4, &gLastWmapTrisCount);
     initBlockPoolManager();
 }
 #pragma scheduling on
@@ -509,7 +509,7 @@ void fn_802B111C(void *object) {
     int specialMode;
 
     /* Initialize global state and object fields, clear a 13-entry table, and set a flag based on id/conditions. */
-    lbl_8055F99C = 0;
+    gLastWmapTrisCount = 0;
     gLastGmatTrisCount = 0;
     ((int *)materialState)[0x318 / 4] = ((int (*)(int))fn_802CFFA0)(0x24000);
     ((int *)materialState)[0x320 / 4] = 0x3000;
