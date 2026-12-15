@@ -292,7 +292,7 @@ extern void fn_802B83CC(void);
 extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
 extern s32 lbl_8055FA28;
-extern float lbl_8055FA08;
+extern float sRefSeconds;
 extern float lbl_80564C5C;
 extern s32 rebuildLayerSpawnLists(s32);
 extern s32 refreshSkagbagFieldCache(s32);
@@ -334,10 +334,10 @@ extern s32 KERNEL_GetTimeMs(void);
 #pragma scheduling invalid_target
 /* Parse the "layer" tag from `text` (a string passed as a number) into the
  * selected-layer global lbl_8055FA28; parseTaggedInt returns -1 when absent.
- * Then reset the reference time lbl_8055FA08 to -100.0f (lbl_80564C5C). */
+ * Then reset the reference time sRefSeconds to -100.0f (lbl_80564C5C). */
 void fn_802B5E24(s32 text) {
     lbl_8055FA28 = parseTaggedInt(lbl_8055CE48, text);
-    lbl_8055FA08 = lbl_80564C5C;
+    sRefSeconds = lbl_80564C5C;
 }
 
 /* Parses the "brush" tag from `text` (a string passed as a number) into
@@ -512,9 +512,9 @@ __declspec(section ".sdata") extern double lbl_80564C68;
 #pragma processor 750
 #pragma scheduling invalid_target
 void fn_802B61E0(void) {
-    /* Store the current timer value in seconds at lbl_8055FA08. */
+    /* Store the current timer value in seconds at sRefSeconds. */
     s32 val = KERNEL_GetTimeMs();
-    lbl_8055FA08 = (float)val / gMsPerSecond;
+    sRefSeconds = (float)val / gMsPerSecond;
 }
 
 void fn_802B6228(void) {
@@ -1659,7 +1659,7 @@ __declspec(section ".sdata") extern const char lbl_8055CEB0[];
  *   "layer_dropdown" - the drop-down whose caption is set to "Layers"
  *   "layer_col"    - the column whose own 0x20-byte row is the template that
  *                    formatDebugTextEntry()/hudSetEntryText() write each line into
- * lbl_8055FA08 is a pair of seconds: [1] a base stamp and [0] the reference
+ * sRefSeconds is a pair of seconds: [1] a base stamp and [0] the reference
  * time fn_802B61E0() stores.  While (now - [1]) is still under [0] the panel
  * lists every water layer of the current entry ("layer:%d" plus the name
  * fn_802B1C1C() answers), each pushed down one more row step -- or "No Layers"
@@ -1693,8 +1693,8 @@ s32 rebuildDebugWaterLayerList(void) {
 #define kFormatS       lbl_8055CE70    /* "%s" */
 #define kPanelRoot     gDebugHandler    /* the "tedash.val" debug panel */
 #define kSelectedLayer lbl_8055FA28    /* layer picked from the drop-down */
-#define kRefSeconds    lbl_8055FA08    /* reference time, fn_802B61E0() */
-#define kBaseSeconds   ((f32 *)&lbl_8055FA08)[1] /* base stamp */
+#define kRefSeconds    sRefSeconds    /* reference time, fn_802B61E0() */
+#define kBaseSeconds   ((f32 *)&sRefSeconds)[1] /* base stamp */
 #define kMsPerSecond   gMsPerSecond    /* 1000.0f */
 
     char *base;
