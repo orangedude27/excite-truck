@@ -2803,7 +2803,7 @@ extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
 }
 
 #pragma dont_inline on
-extern "C" s32 initVfiP(s32 flags, s32 callback) {
+/* VF init step from initVfSystem: runs the VFiP DSP-table setup, invokes the completion hook on success, and folds the status into a 0/-1 mask. */ extern "C" s32 initVfiP(s32 flags, s32 callback) {
     /* VFiP init wrapper: flags/callback reach the DSP-table setup through the fn_800B0748 tail call;
        on success run the completion hook, then normalize the status to a mask. */
     s32 status = ((s32 (*)(void))fn_800B0748)();
