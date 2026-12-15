@@ -1165,7 +1165,7 @@ extern "C" s32 queryContestEntryHandle(s32 arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus off
 void fn_80161C18(void) {
     /* Invoke virtual slot 0x58 on the active challenge sub-task (sCurrentContestEntry), if
-       any; for the level-select menu this is fn_801657DC, which sets up a view
+       any; for the level-select menu this is startTipsOverlayCamera, which sets up a view
        and starts message 0x15. */
     void *subTask = (void *)sCurrentContestEntry;
     if (subTask != 0) {
@@ -3618,7 +3618,7 @@ int fn_801657D4(void) {
 }
 
 /* Captures the current view transform and scale, applies them, then sets the state to 0x15 for all players. */
-void fn_801657DC(void) {
+void startTipsOverlayCamera(void) {
     int viewData[12];
     float viewScale;
 
