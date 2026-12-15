@@ -1302,8 +1302,7 @@ extern char fadeOutTrailName[];
 #define sFadeOutTrailName fadeOutTrailName /* "fade_out" trail/achievement name */
 extern void *gCreditsObject;
 extern unsigned char creditsSkipFlag;
-int fn_80128668(void);
-#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
+int fn_80128668(void); /* C++ "new" deallocator: MemFreeRing(object, 3); cast the pointer at call sites */
 #pragma push
 #pragma small_data off
 /* Registers the "fade_out" trail with the trail manager (marks it as reached). */
