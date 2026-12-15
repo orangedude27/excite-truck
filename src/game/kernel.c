@@ -557,7 +557,7 @@ void KERNEL_ReportStackUsage(void) {
     }
 }
 
-/* Abort with "STACK OVERRUN!" if the configured stack-guard magic word (0x53FFEEDD) has been overwritten. */ void fn_802E2A1C(void) {
+/* Abort with "STACK OVERRUN!" if the configured stack-guard magic word (0x53FFEEDD) has been overwritten. */ void checkStackGuard(void) {
 #define StackGuardInfo sStackGuardInfo
 #define STACK_GUARD_MAGIC 0x53ffeedd
 #define LogError Abend_Panic
@@ -634,7 +634,7 @@ struct StartupCalendar {
 #pragma scheduling on
 /* Start-up: bring up the OS and every engine subsystem in order, log the date and time
  * the game started, then arm the stack watermark check - fn_802E27F0 fills the guard
- * area with 0x53FFEEDD and fn_802E2A1C, registered under the name "check_stack",
+ * area with 0x53FFEEDD and checkStackGuard, registered under the name "check_stack",
  * reports "STACK OVERRUN!" once that marker is gone.  Returning 1 is main()'s cue to
  * run the matching shutdown (KERNEL_Shutdown) and panic. */
 int KERNEL_Init(void) {
@@ -668,7 +668,7 @@ int KERNEL_Init(void) {
     Abend_Log(KERNEL_DATE_FORMAT, startTime.month, startTime.day, startTime.year, startTime.weekDay);
     Abend_Log(KERNEL_TIME_FORMAT, startTime.hour, startTime.minute, startTime.second);
     fn_802E27F0();
-    addBgCallback(fn_802E2A1C, KERNEL_STACK_CHECK_NAME);
+    addBgCallback(checkStackGuard, KERNEL_STACK_CHECK_NAME);
     return 1;
 }
 extern void DCStoreRange(void *, int);
@@ -692,14 +692,14 @@ extern void Abend_CloseLogFile(void);
 extern void fn_801293C4(void);
 extern void File_ShutdownSubsystem(void);
 extern void fn_802E77AC(void);
-extern void fn_802E2A1C(void);
+extern void checkStackGuard(void);
 extern int scanBootArguments(void *);
 extern int KERNEL_Init(void);
 extern void AppMain(void);
 extern void KERNEL_Shutdown(void);
 /* Shut down every engine/kernel subsystem in reverse startup order; unregister the stack-overrun check first. */
 void KERNEL_Shutdown(void) {
-    removeBgCallback((void *)fn_802E2A1C); /* unregister stack check callback */
+    removeBgCallback((void *)checkStackGuard); /* unregister stack check callback */
     KERNEL_ReportStackUsage();
     shutdownHomeButtonChannel2();
     gxShutdown();
