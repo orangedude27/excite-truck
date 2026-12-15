@@ -155,6 +155,8 @@ s32 destroyProxerTable(s32 self, s32 deleteFlag) {
 }
 
 #pragma opt_lifetimes off
+#pragma push
+#pragma use_lmw_stmw off
 void linkProxerRows(void *g)
 {
   unsigned short k;
