@@ -153,7 +153,7 @@ extern "C" float fn_801429D0(float, float);
 extern "C" int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" void lerpPackedColor(int, int, float);
 extern "C" void drawArtPanelThroughObject(void *, int, int, int);
-extern "C" void fn_801DFE50(void *, int, int);
+extern "C" void drawArtPanelDefaultColor(void *, int, int);
 extern "C" void fn_801DFE44(int, int);
 extern "C" int fn_801DFF08(int);
 extern "C" float remapRange(float, float, float, float, float);
@@ -279,11 +279,11 @@ extern "C" int fn_801DF93C(int arg0)
       drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xFC), c3, *((int *) (mgr + 0xEC)));
       if ((rem > lbl_80562C34) && (rem < lbl_80562C38))
       {
-        fn_801DFE50(*((void **) (mgr + 0xE4)), (int) (base + 0x10C), *((int *) (mgr + 0xEC)));
+        drawArtPanelDefaultColor(*((void **) (mgr + 0xE4)), (int) (base + 0x10C), *((int *) (mgr + 0xEC)));
       }
       else
       {
-        fn_801DFE50(*((void **) (mgr + 0xE4)), (int) (base + 0x118), *((int *) (mgr + 0xEC)));
+        drawArtPanelDefaultColor(*((void **) (mgr + 0xE4)), (int) (base + 0x118), *((int *) (mgr + 0xEC)));
       }
       ease = smoothStepSigned(v);
       obj3 = (*((Pane **) (mgr + 0xE4)))->get(base + 0x124);
@@ -325,7 +325,7 @@ struct Dummy_801DFE50 {
     virtual void d3() {}
     virtual void d4() {}
 };
-extern "C" void fn_801DFE50(void *object, int unused, int value) {
+extern "C" void drawArtPanelDefaultColor(void *object, int unused, int value) {
     /* Forward helper: fetches a target from the object's vtable slot 2 and passes it to drawArtPanel with -1 and the given value. */
     struct Dummy_801DFE50_Local {
         virtual void d0();
