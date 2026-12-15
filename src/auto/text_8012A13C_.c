@@ -62,14 +62,15 @@ struct Pool {
 /* Rebuild the free list of a fixed-size block pool: thread every block to the
  * next one, terminate the last with a null pointer, and reset the used count. */
 void objectPoolRebuildFreeList(void *pool) {
-    char *firstBlock = (char *)*(int *)((char *)pool + 0x10);
-    char *lastBlock = firstBlock + (*(int *)((char *)pool + 0x18) - 1) * *(volatile int *)((char *)pool + 0x14);
+    struct Pool *p = (struct Pool *)pool;
+    char *firstBlock = (char *)p->freeList;
+    char *lastBlock = firstBlock + (p->count - 1) * *(volatile int *)&p->blockSize;
     char *block;
-    for (block = firstBlock; block < lastBlock; block += *(volatile int *)((char *)pool + 0x14)) {
-        *(char **)block = block + *(volatile int *)((char *)pool + 0x14);
+    for (block = firstBlock; block < lastBlock; block += *(volatile int *)&p->blockSize) {
+        *(char **)block = block + *(volatile int *)&p->blockSize;
     }
     *(int *)lastBlock = 0;
-    *(int *)((char *)pool + 0x1c) = 0;
+    p->usedCount = 0;
 }
 #pragma pop
 /* Destructor of the fixed-size block pool (built by objectPoolConstruct/objectPoolInit, which
