@@ -85,7 +85,7 @@ extern s32 gInterludeBannerFont;
 extern s32 ArtSetGet();
 extern void releaseArtSet();
 __declspec(section ".data") extern s32 gHudList0;
-__declspec(section ".data") extern s32 lbl_80351214;
+__declspec(section ".data") extern s32 gHudList1;
 /* 3-2-1 countdown state: file handle opened by initCountdown and released by
  * shutdownCountdown (releaseArtSet drops one reference to it). */
 extern s32 gCountdownFileHandle;
@@ -217,16 +217,16 @@ void initCountdown(void) {
 #pragma pop
 #pragma cplusplus reset
 /* Opens two refcounted archive/file handles via ArtSetGet and stores them in globals
- * gHudList0 and lbl_80351214 (released later by fn_8000F2EC). */
+ * gHudList0 and gHudList1 (released later by fn_8000F2EC). */
 void fn_8000F2A8(s32 fileId0, s32 fileId1) {
     gHudList0 = ArtSetGet(fileId0);
-    lbl_80351214 = ArtSetGet(fileId1);
+    gHudList1 = ArtSetGet(fileId1);
 }
 
-/* Releases the two refcounted file handles stored in gHudList0 and lbl_80351214, if set. */
+/* Releases the two refcounted file handles stored in gHudList0 and gHudList1, if set. */
 void fn_8000F2EC(void) {
     if (gHudList0 != 0) releaseArtSet(gHudList0);
-    if (lbl_80351214 != 0) releaseArtSet(lbl_80351214);
+    if (gHudList1 != 0) releaseArtSet(gHudList1);
 }
 
 /* Load the resources the two bottom-of-screen banners are drawn from: the
@@ -1369,7 +1369,7 @@ void fn_80010F08(void);
 void fn_80010F20(void);
 void fn_80010EC8(void) {
 #define ResetHudList_0 fn_80010EF0 /* clears the gHudList0 list */
-#define ResetHudList_1 fn_80010F08 /* clears the lbl_80351214 list */
+#define ResetHudList_1 fn_80010F08 /* clears the gHudList1 list */
 #define ResetHudList_2 fn_80010F20 /* clears the lbl_803514A0 list */
     /* Empty all three HUD display lists: clear each list's entry count and
      * active flag. Counterpart to fn_8001123C, which draws all three. */
@@ -1427,11 +1427,11 @@ void fn_80010EF0(void) {
 }
 
 void fn_80010F08(void) {
-    /* Clear the second HUD display list (lbl_80351214): zero its entry count
+    /* Clear the second HUD display list (gHudList1): zero its entry count
        at +0x288 and its active flag at +0x4. */
     s8 *list;
     s32 *count;
-    list = (s8 *)&lbl_80351214;
+    list = (s8 *)&gHudList1;
     count = (s32 *)(list + 0x288);
     *count = 0;
     *(s8 *)(list + 0x4) = 0;
@@ -1569,11 +1569,11 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
 }
 #pragma ppc_psq_save reset
 /* RealName: HudList_DrawAll. Draws each of the three 0x40-byte-entry HUD lists
-   (gHudList0, lbl_80351214, lbl_803514A0) for the given player; a negative
+   (gHudList0, gHudList1, lbl_803514A0) for the given player; a negative
    index selects the shared default layout (fn_80011E34/54/70). */
 void fn_8001123C(s32 playerIndex) {
 #define DrawHudList_0 fn_8000E3B4 /* renders the gHudList0 list */
-#define DrawHudList_1 fn_8000E874 /* renders the lbl_80351214 list */
+#define DrawHudList_1 fn_8000E874 /* renders the gHudList1 list */
 #define DrawHudList_2 fn_8000EF74 /* renders the lbl_803514A0 list */
     DrawHudList_0(playerIndex);
     DrawHudList_1(playerIndex);
@@ -2375,7 +2375,7 @@ s32 fn_8000DFC0(s32 index) {
 #define HUD_BAR_HALF      gFloatHalf /* 0.5f */
 #define HUD_BAR_FULL      gFloatHundred /* 100.0f: percent denominator */
 #define HUD_ROW_MARKER    9            /* row type whose bar carries a fade marker */
-/* 0x40-byte HUD row entry (lists at gHudList0 / lbl_80351214); only the tail is used here. */
+/* 0x40-byte HUD row entry (lists at gHudList0 / gHudList1); only the tail is used here. */
 typedef struct HudBarRow {
     char pad[0x2C];
     s32 valuePct;   /* +0x2C: colored fill percent (also picks the bar color) */
@@ -2413,7 +2413,7 @@ extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHun
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
-/* Case-9 bar of HUD list 1 (lbl_80351214): when the entry's type (+0x38) is 9 and
+/* Case-9 bar of HUD list 1 (gHudList1): when the entry's type (+0x38) is 9 and
  * its marker percent (+0x34) is positive, lay a full-width 0xFDB300 tint quad with
  * alpha 2.55*marker behind the bar, then a white bar for the secondary value (+0x30)
  * and the caller's colored bar for the primary value (+0x2C), each 89*value/100 wide
@@ -2612,19 +2612,19 @@ void fn_8000E874(s32 arg0) {
     char *entry, *end;
     s32 i, a, b, color;
     f32 width, y, h, inset, x, y1, aWidth, limit, half, twenty, two, v;
-    if (*(s32 *)((char *)&lbl_80351214 + 0x288) < 1) return;
+    if (*(s32 *)((char *)&gHudList1 + 0x288) < 1) return;
     if (arg0 < 0) width = fn_80011E34();
     else width = fn_80011DEC(arg0);
     if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
     a = fn_8000DFA8(0);
-    h = getPictureHeight(lbl_80351214, a);
+    h = getPictureHeight(gHudList1, a);
     limit = fn_80011EC8(arg0) - h;
     v = 0.0f;
     v = v < limit ? v : limit;
     y = v + y;
-    inset = *(u8 *)((char *)&lbl_80351214 + 4) ? 56.0f : 0.0f;
-    end = (char *)&lbl_80351214;
+    inset = *(u8 *)((char *)&gHudList1 + 4) ? 56.0f : 0.0f;
+    end = (char *)&gHudList1;
     entry = end + 8;
     limit = 0.0f;
     color = sHudColorGray;
@@ -2635,11 +2635,11 @@ void fn_8000E874(s32 arg0) {
         f32 x1, x2;
         a = fn_8000DFA8(*(s32 *)(entry + 0x38));
         b = fn_8000DFC0(*(s32 *)(entry + 0x38));
-        aWidth = getPictureWidth(lbl_80351214, a) + inset;
-        h = getPictureHeight(lbl_80351214, a);
+        aWidth = getPictureWidth(gHudList1, a) + inset;
+        h = getPictureHeight(gHudList1, a);
         x = 5.0f + (f32)sScreenWidth;
         x += *(f32 *)(entry + 0x3c) * (width - x);
-        getPictureWidth(lbl_80351214, b);
+        getPictureWidth(gHudList1, b);
         x1 = 9.0f + x;
         x2 = 5.0f + x;
         x += aWidth;
@@ -2701,9 +2701,9 @@ void fn_8000E874(s32 arg0) {
     }
     a = fn_8000DFA8(0);
     b = fn_8000DFC0(0);
-    getPictureWidth(lbl_80351214, a);
-    getPictureWidth(lbl_80351214, b);
-    getPictureHeight(lbl_80351214, a);
+    getPictureWidth(gHudList1, a);
+    getPictureWidth(gHudList1, b);
+    getPictureHeight(gHudList1, a);
     x = (f32)sScreenWidth;
 }
 #pragma pop
