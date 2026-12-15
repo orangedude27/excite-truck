@@ -450,7 +450,7 @@ extern "C" void setVoicePan(s32, f32);
 extern "C" void fn_800E54A8(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
-extern "C" void fn_800E55B4(s32, f32);
+extern "C" void setVoiceExpress(s32, f32);
 extern "C" void setVoiceMainSend(s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(s32, s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
@@ -469,7 +469,7 @@ extern f32 lbl_80561110;
     fn_800E54A8(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x38));
     setVoiceVolume(*(s32 *)((u8 *)player + 0x18), lbl_80561110 + *(f32 *)((u8 *)player + 0x40));
     fn_800E5594(*(s32 *)((u8 *)player + 0x18), *(s32 *)((u8 *)player + 0x44));
-    fn_800E55B4(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x48));
+    setVoiceExpress(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x48));
     setVoiceMainSend(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x5C));
     param = (u8 *)player;
     for (remoteIndex = 0; remoteIndex < 3; remoteIndex++, param += 4) {
