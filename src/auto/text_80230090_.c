@@ -16,7 +16,7 @@ extern u32 screenWidthPx;
 extern u32 screenHeightPx;
 extern f32 lbl_80563614;
 extern f32 sAnimHalf;
-extern f32 lbl_80563660;
+extern f32 sAnimMinPeriod;
 f64 fn_8002EFB4();
 extern f32 getActiveTimeSeconds();
 extern void unpackColor(u32, u8 *, u8 *, u8 *, u8 *);
@@ -510,7 +510,7 @@ float computeWrappedMirroredPhase(float time, float period) {
  * return the elapsed-period count directly for the first half, and delegate to
  * the wrap-around calculation for the second half. */
 float computeMirroredPhase(float currentTime, float period) {
-#define kMinPeriod lbl_80563660
+#define kMinPeriod sAnimMinPeriod
 #define kHalf sAnimHalf
 #define computeWrappedPhase computeWrappedMirroredPhase
     float phase;
