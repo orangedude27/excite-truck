@@ -436,7 +436,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   return a0;
 }
 extern char lbl_8033A300[];
-extern void fn_801EEC68(void *);
+extern void releaseVehicleRenderModel(void *);
 extern void fn_801EFFF8(long);
 extern void destroyXrayContext(long, long);
 extern void destroyDriverObject(long);
@@ -451,7 +451,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
 
     if (renderObject != 0) {
         *(void **)renderObject = lbl_8033A300;
-        fn_801EEC68(renderObject);
+        releaseVehicleRenderModel(renderObject);
 
         cursor = renderObject;
         for (index = 0; index < *(int *)((char *)renderObject + 0x148); index++) {
@@ -1532,7 +1532,7 @@ long fn_80179CB0(void);
 void setupVehicleDashboard(long, long);
 void MRModel_ReleaseModel(long);
 /* Release the model handle stored at offset 0x488 of the given object. */
-void fn_801EEC68(void *object) {
+void releaseVehicleRenderModel(void *object) {
     long modelHandle;
     modelHandle = *(long *)((char *)object + 0x488);
     if (modelHandle != -1) {
