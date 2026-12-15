@@ -1314,10 +1314,10 @@ void fn_801F37EC(void) {
     return object;
 }
 
-void loadTmhIntParam(void *dst, int src) {
+/* Load method for a 4-byte TMH render parameter: copy the raw value word from the source parameter block into this parameter's value field and mark it loaded. */ void loadTmhIntParam(void *self, int params) {
     /* Copy the 4-byte value at offset 0x2C of src into dst+8 and mark dst as initialized. */
-    *(int *)((char *)dst + 8) = *getTMHParamValueField(src);
-    *(char *)((char *)dst + 4) = 1;
+    *(int *)((char *)self + 8) = *getTMHParamValueField(params);
+    *(char *)((char *)self + 4) = 1;
 }
 
 /* One 4-byte word of a render parameter block's raw 16-byte value field (the
