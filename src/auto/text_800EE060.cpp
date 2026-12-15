@@ -2438,7 +2438,7 @@ extern "C" void fn_800EE2E0(void *track, s32 doNoteOn) {
     Parse__Q46nw4hbm3snd6detail9MmlParserCFPQ46nw4hbm3snd6detail11MmlSeqTrackb(*(void **)((u8 *)track + 0xBC), track, doNoteOn);
 }
 
-extern "C" s32 fn_800EE2F4(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteMmlSeqTrackIfDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668_noarg();
