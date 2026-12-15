@@ -37,7 +37,7 @@ extern const char lbl_8033AAE0[];
 extern const char lbl_8033AB80[];
 extern int Abend_Panic(const void *, ...);
 extern int *getTMHParamValueField(int);
-extern const char lbl_8033A9E8[];
+extern const char genericVtable[];
 extern int genericAllocTag;
 extern const char lbl_8033A740[];
 extern int lbl_8055B138;
@@ -114,7 +114,7 @@ int *getTMHParamValueField(int params) {
 void createGenericObject(void) {
 #define RegisterClassSlot operatorNew
 #define GenericTag genericAllocTag
-#define GenericVtable lbl_8033A9E8
+#define GenericVtable genericVtable
     /* Register the "Generic" class: look up its 4-byte slot in the class
        registry and install its vtable there. */
     void **slot = (void **)RegisterClassSlot(4, (void *)&GenericTag);
