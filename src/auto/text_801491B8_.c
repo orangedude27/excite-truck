@@ -3359,7 +3359,7 @@ s32 fn_80150AD8(s32 object, s32 deleteFlag) {
 }
 
 #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
-s32 deleteTrivialObjectIfDeleting4(s32 object, s32 deleteFlag) {
+/* Free the object through the C++ deallocator when deleteFlag is positive, then return it. */ s32 deleteTrivialObjectIfDeleting4(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object through the
      * deallocator when deleteFlag is positive, then return the object pointer. */
     if (object != 0 && deleteFlag > 0) {
