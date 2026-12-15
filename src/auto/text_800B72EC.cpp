@@ -576,7 +576,7 @@ extern "C" Unk800B7E18Callback sStatusCallbacks[];
 extern "C" s32 gDriveResourceHandles[];
 extern "C" s32 gDriveCacheHandles[];
 extern "C" s32 closeVolumeDevice(void *);
-extern "C" void fn_800B777C(void *);
+extern "C" void finalizeVolumeLock(void *);
 extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 releaseResourceSlotThunk(s32);
 extern "C" s32 releaseCacheHandle(s32);
@@ -2842,7 +2842,7 @@ extern "C" s32 fn_800B76E8(s8 drive) {
     }
 }
 
-extern "C" void fn_800B777C(void *object) {
+extern "C" void finalizeVolumeLock(void *object) {
     /* If the low flag is set, release the semaphore handle at offset 8 and clear the flags. */
     if ((*(u32 *)object & 1) != 0) {
         fn_800B7FC4(*(s32 *)((u8 *)object + 8));
