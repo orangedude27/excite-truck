@@ -14,7 +14,7 @@ extern s32 fn_80128668(void);
 #pragma scheduling invalid_target
 /* Allocate a four-byte challenge sub-task manager and install its vtable when the
    construction selector is zero. */
-void fn_8013C9F4(s32 arg0) {
+void constructSubtaskTmgr(s32 arg0) {
     void **object;
 
     if (arg0 == 0) {

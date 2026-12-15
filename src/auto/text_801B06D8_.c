@@ -1370,7 +1370,7 @@ extern s32 operatorNewArray(s32, void *);
 extern void *constructNewArray(void *, void *, s32, s32);
 extern void *getContestLapCount(void);
 extern void *getArenaMaster(void);
-extern void *fn_8013C9F4(s32);
+extern void *constructSubtaskTmgr(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Initialize the deity (AI truck) slot subsystem: load the named resources, derive the mode and arena flags from `config`, allocate and construct the 0x80-byte slot pool for the configured car count, set up the cutoff tables, then obtain the subtask manager (vtable slot 0xE8) with a fallback allocation. */ extern "C" void initDeitySlots(void *config) {
@@ -1420,7 +1420,7 @@ extern void *fn_8013C9F4(s32);
     manager = ((InitObject *)getArenaMaster())->initialize();
     sSubtaskManager = manager;
     if (manager == 0) {
-        manager = fn_8013C9F4(0);
+        manager = constructSubtaskTmgr(0);
         sSubtaskManager = manager;
     }
     lbl_8055E674 = 0;

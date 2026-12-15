@@ -758,10 +758,10 @@ void competitorResultTableThunk(void *ctx, int buffer) {
 }
 
 /* Callback: create the default "csubtasktmgr" (challenge sub-task manager).
- * The zero argument selects fn_8013C9F4's default-construction path. */
+ * The zero argument selects constructSubtaskTmgr's default-construction path. */
 void fn_801B8A84(void) {
-    extern void fn_8013C9F4(int);
-    fn_8013C9F4(0);
+    extern void constructSubtaskTmgr(int);
+    constructSubtaskTmgr(0);
 }
 
 int fn_801B8A8C(int object, int deleteFlag) {
