@@ -370,16 +370,16 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     }
     return 0;
 }
-int hasReachedPathEnd(void *player) {
+/* Path-cursor query: nonzero when the cursor's current time (+0xC) is at or past the time of the last keyframe of its path (+4), so the follower has finished the path. */ int hasReachedPathEnd(void *cursor) {
     void *path;
-    int keyCount;
-    float *keys;
+    int keyframeCount;
+    float *keyframes;
     /* Return nonzero when the player's current time has reached the final keyframe of its path. */
-    path = *(void **)((char *)player + 4);
+    path = *(void **)((char *)cursor + 4);
     if (path != 0) {
-        keyCount = *(int *)((char *)path + 0x10);
-        keys = *(float **)((char *)path + 0x14);
-        return *(float *)((char *)player + 0xC) >= keys[(keyCount - 1) * 8];
+        keyframeCount = *(int *)((char *)path + 0x10);
+        keyframes = *(float **)((char *)path + 0x14);
+        return *(float *)((char *)cursor + 0xC) >= keyframes[(keyframeCount - 1) * 8];
     }
     return 0;
 }
