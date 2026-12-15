@@ -759,25 +759,24 @@ get:
 #pragma cplusplus reset
 
 #pragma ppc_psq_save on
-void appendRingSetEntry(void *arg0, void * __restrict arg1) {
-    struct Entry {
-        u8 b;
-        s32 w;
-        f32 a;
-        f32 c;
+void appendRingSetEntry(void *entries, void * __restrict entry) {
+    struct RingSetEntry {
+        u8 used;
+        s32 index;
+        f32 valueA;
+        f32 valueC;
     };
-    struct EntryVec {
-        struct Entry *data;
+    struct RingSetEntryArray {
+        struct RingSetEntry *data;
         s32 count;
     };
-    struct EntryVec *vec = (struct EntryVec *)arg0;
-    struct Entry *dst = &vec->data[vec->count++];
-    dst->b = ((struct Entry *)arg1)->b;
-    dst->w = ((struct Entry *)arg1)->w;
-    dst->a = ((struct Entry *)arg1)->a;
-    dst->c = ((struct Entry *)arg1)->c;
+    struct RingSetEntryArray *array = (struct RingSetEntryArray *)entries;
+    struct RingSetEntry *dst = &array->data[array->count++];
+    dst->used = ((struct RingSetEntry *)entry)->used;
+    dst->index = ((struct RingSetEntry *)entry)->index;
+    dst->valueA = ((struct RingSetEntry *)entry)->valueA;
+    dst->valueC = ((struct RingSetEntry *)entry)->valueC;
 }
-
 /* Initializes a 16-byte-entry array container: allocates storage for entryCount
  * entries, sets the buffer/capacity pointers and count, clears the size, and
  * returns the container. */
