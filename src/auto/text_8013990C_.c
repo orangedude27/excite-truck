@@ -368,7 +368,7 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
 #pragma cplusplus reset
 extern __declspec(section ".data") unsigned char lbl_8042F7C0;
 /* RealName: CloseResourceTable. Close the open resource table and clear its source and path. */
-void closeResourceTable(void) {
+/* CloseResourceTable: close the open resource table and clear its source and path. */ void closeResourceTable(void) {
     int table = gResourceTable;
     if (table != 0)
         CloseResourceTable(table);
