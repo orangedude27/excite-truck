@@ -53,17 +53,17 @@ int fn_80204B2C(const char *name) {
         const char *propertyKey;
     } TypeDesc;
     const TypeDesc *entry;
-    int index;
+    unsigned int index;
     index = 0;
     entry = (const TypeDesc *)sTypeEntries;
-    while (3 > index) {
+    while (index < 3) {
         if (stricmp(name, entry->name) == 0) {
             return index;
         }
         index++;
         entry++;
     }
-    fn_802E317C(lbl_8033BBA0, name);
+    Abend_Panic(lbl_8033BBA0, name);
     return 0;
 }
 #pragma dont_inline reset
