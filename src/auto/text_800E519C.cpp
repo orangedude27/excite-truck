@@ -2586,7 +2586,7 @@ extern const char lbl_803223BC[];
  * 1.0f, lbl_80560F3C is 0.0f) before being stored at +0x144.  A value that differs
  * from the stored one is written and marks the voice's parameter block dirty with
  * the SYNC_AX_MIX bit (0x20) of the sync-flag byte at +0x123. */
-extern "C" void setVoiceMainSend(void *p_voice, float mainSend) {
+/* AxVoice::SetMainSend: raise the -1-biased main send by 1.0, clamp to [0.0, 1.0], then store it at voice+0x144 and set the SYNC_AX_MIX (0x20) dirty bit if it changed. */ extern "C" void setVoiceMainSend(void *voice, float mainSend) {
     float send = mainSend + lbl_80560F38;
     float clampedSend;
     if (send > lbl_80560F38) {
@@ -2596,9 +2596,9 @@ extern "C" void setVoiceMainSend(void *p_voice, float mainSend) {
     } else {
         clampedSend = send;
     }
-    float *field = (float *)((char *)p_voice + 0x144);
+    float *field = (float *)((char *)voice + 0x144);
     if (clampedSend != *field) {
-        unsigned char *syncFlags = (unsigned char *)p_voice + 0x123;
+        unsigned char *syncFlags = (unsigned char *)voice + 0x123;
         *field = clampedSend;
         *syncFlags |= 0x20;
     }
