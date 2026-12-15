@@ -527,7 +527,7 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
 #define SHADOW_SLOT_IN_USE 0x28   /* byte offset of the in-use flag */
 /* Find the first free slot in the fixed four-slot shadow pool; a slot is free when
    its in-use byte is clear. Returns the slot address, or NULL when all are in use. */
-extern "C" void* findFreeShadowSlot(void* slotPool) {
+/* Find the first free slot in the fixed four-slot shadow pool; a slot is free when its in-use byte is clear. Returns the slot address, or NULL when all are in use. */ extern "C" void* findFreeShadowSlot(void* slotPool) {
     char* slot = (char*)slotPool;
     int slotIndex = 0;
     while (slotIndex < SHADOW_SLOT_COUNT) {
