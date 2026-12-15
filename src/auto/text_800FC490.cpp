@@ -2184,14 +2184,14 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508(void) 
 /* Return the sound player's float field at offset 0x45C (the value set by setStrmPlayerMainOutVolume). */
 extern "C" f32 getStrmPlayerMainOutVolume(void *player) { return *(f32 *)((u8 *)player + 0x45C); }
 
-extern "C" void fn_800FC600(void *object, f32 value) {
+extern "C" void SetMainSend__Q46nw4hbm3snd6detail10StrmPlayerFf(void *object, f32 value) {
     /* Set the float field at offset 0x460 of object with interrupts disabled. */
     u32 token = OSDisableInterrupts();
     *(f32 *)((u8 *)object + 0x460) = value;
     OSRestoreInterrupts(token);
 }
 
-/* Return the sound player's float field at offset 0x460 (the value set by fn_800FC600). */
+/* Return the sound player's float field at offset 0x460 (the value set by SetMainSend__Q46nw4hbm3snd6detail10StrmPlayerFf). */
 extern "C" f32 fn_800FC640(void *player) { return *(f32 *)((u8 *)player + 0x460); }
 
 /* snd_StrmPlayer.cpp's assertion strings.  Each player there keeps one FX send
