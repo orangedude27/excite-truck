@@ -1774,7 +1774,7 @@ s32 textQueueIsAllocated(void) {
     return (s32)(nonzero >> 31);
 }
 
-void fn_802344C4(u8 value) {
+void setTextQueueEnabled(u8 value) {
     /* Set a byte of the text/font system's global state (gActiveFont + 0xC). */
     lbl_8055F064 = value;
 }
