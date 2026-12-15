@@ -1267,7 +1267,7 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
 }
 
 /* Copy a 0x1C-byte source record (four ints, two floats, one int) into dst, reading each source field through a volatile pointer. */
-void fn_8014C6F0(void *dst, void *srcRecord) {
+void copyTrackRecord(void *dst, void *srcRecord) {
     s32 word6;
     s32 word3, word2, word1, word0;
     f32 float1, float0;
