@@ -721,7 +721,7 @@ s32 boostAreaRecordAt(s32 *listData, s32 index) { return *listData + index * 0x1
 void shutdownBoostMan(void);
 #pragma cplusplus on
 /* Release and clear the global BoostMan instance (virtual destructor call). */
-void shutdownBoostMan(void) {
+/* Destroy the global BoostMan singleton: call its virtual destructor with deleteFlag=1 and clear the global pointer. */ void shutdownBoostMan(void) {
 #define s_boostMan boostMan
 
     Dummy801E1520 *boostManInstance = (Dummy801E1520 *)s_boostMan;
