@@ -9,7 +9,7 @@ extern void buildRaceEntryList(void*);
 extern char *findCarDefById(s32);
 extern char *getVehicleByNumber(s32);
 extern s32 *findVehicleByFlags(s32, s32);
-extern s32 fn_80016804(s32, s32);
+extern s32 isBaseDriverId(s32, s32);
 extern s32 getPlayerEntryCount(void);
 extern char lbl_80558A08[8];
 extern char lbl_80558A10[1];
@@ -182,7 +182,7 @@ extern "C" void buildRaceEntryList(void *arg0) {
         p->setLabel(b + 0x2C);
         p->kind = 0x51;
         for (n = 0; n < getPlayerEntryCount(); n++) {
-            if (fn_80016804(p->key, n) != 0) {
+            if (isBaseDriverId(p->key, n) != 0) {
                 p->kind = 0x50;
                 p->bits.raw = (p->bits.raw & 0xFC) | (n & 3);
             }

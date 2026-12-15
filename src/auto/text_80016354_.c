@@ -260,7 +260,7 @@ void fn_800167FC(void *count) {
     gBaseEntryCount = count;
 }
 
-int fn_80016804(int id, int index) {
+int isBaseDriverId(int id, int index) {
 #define RecordCount gBaseEntryCount
 #define PrimaryRecords sBaseDrivers
     /* Return 1 if the primary-table record at index has id, else 0. */
