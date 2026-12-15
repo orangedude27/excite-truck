@@ -1975,13 +1975,10 @@ extern "C" char sTransoutDir[];
 #pragma push
 #pragma dont_inline on
 extern "C" void loadTransitionOut(s32 fileName) {
-#define TRANSIT_DIR_OUT sTransoutDir
     char path[0x64];
-    /* RealName: LoadTransitionOut - build "transout\<name>" from fileName
-     * (dropping its extension) into path and hand it to the transition loader. */
-    buildPathInDir(TRANSIT_DIR_OUT, fileName, path, 0x64);
+    /* Load a transition-out clip: build "transout\<name>" (extension dropped) and hand the path to the transition loader. */
+    buildPathInDir(sTransoutDir, fileName, path, 0x64);
     loadTransitionFile(path);
-#undef TRANSIT_DIR_OUT
 }
 #pragma dont_inline reset
 #pragma pop
