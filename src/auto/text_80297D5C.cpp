@@ -199,7 +199,7 @@ extern "C" int singleBitIndex(void *out, int value) {
     extern "C" char sTorchFireEffectName[];
     extern void* gEffectTextureRef;
 /* Create the "torch fire" effect instance and store its handle. */
-extern "C" void createTorchFireEffectInstance(void) {
+/* Create the singleton torch-fire particle effect and store its handle in gTorchFireEffect. */ extern "C" void createTorchFireEffectInstance(void) {
     char effectInitData[0x98];
     clearEffectArgs(effectInitData);
     fillTorchFireEffectArgs(effectInitData);
