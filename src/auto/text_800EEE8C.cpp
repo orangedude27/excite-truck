@@ -1643,10 +1643,11 @@ void *nw4hbm::snd::detail::SeqFileReader::GetBaseAddress() const {
 }
 
 extern "C" void OSCancelAlarm(void *);
-/* Construct a nw4hbm::snd::detail::SeqPlayer: install its primary and secondary
- * vtables and clear its state, registration flag and link-list node. */
-extern "C" void constructSeqPlayer(void *arg0) {
-    u8 *player = (u8 *)arg0;
+/* nw4hbm::snd::detail::SeqPlayer constructor: install the primary vtable at +0 and
+ * the BasicPlayer/DisposeCallback vtable at +0x10, reset the "no active sequence"
+ * field at +4 to -1, clear the sequence/status words at +8 and +0xC, the flag at
+ * +0x15 and the dispose link-list node at +0x100. */
+extern "C" void constructSeqPlayer(u8 *player) {
     *(s32 *)(player + 4) = -1;
     *(s32 *)(player + 8) = 0;
     *(s32 *)(player + 0xC) = 0;
