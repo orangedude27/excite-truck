@@ -1352,7 +1352,7 @@ extern "C" s32 deleteObjectIfDeleting16(s32 object, s32 shouldDelete) {
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 fn_800F4EC4(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteObjectIfDeleting20(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
