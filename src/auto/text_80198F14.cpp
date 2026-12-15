@@ -118,7 +118,7 @@ extern "C" void velocityAtPoint(s32, Vec*, s32);
 extern "C" void fn_8019AC44(void*, void*, void*, f32);
 inline void fn_8019AC44_compat(f32* a, f32* b, f32 c) {}
 static inline void fn_8019AC44_3(f32* a, f32* b, f32 c) {}
-extern char lbl_803339B8[];
+extern char sCollisionGroupVtable[];
 extern void resetShapeContactCache();
 extern "C" s32 intersectRaySphere(s32, s32, s32, s32, void*, void*, f32);
 extern "C" f64 mslSqrt(f32);
@@ -3327,7 +3327,7 @@ extern "C" void initCollisionGroup(void* arg0, s32 arg1, s32 arg2) {
     *(f32*)((u8*)arg0 + 0x14) = 0.0f;
     *(s32*)((u8*)arg0 + 0x20) = 0x64;
     *(s32*)((u8*)arg0 + 0x1C) = 0;
-    *(void**)arg0 = &lbl_803339B8;
+    *(void**)arg0 = &sCollisionGroupVtable;
     *(f32*)((u8*)arg0 + 0x170) = 0.0f;
     *(f32*)((u8*)arg0 + 0x178) = 0.0f;
     *(f32*)((u8*)arg0 + 0x16C) = 0.0f;
@@ -3347,7 +3347,7 @@ extern "C" void* destroyCollisionGroup(void* group, s32 deleteSelf) {
         virtual void destroy(s32) = 0;
     };
     if (group != 0) {
-        *(void**)group = &lbl_803339B8;
+        *(void**)group = &sCollisionGroupVtable;
         void* entries = group;
         s32 i = 0;
         while (i < *(s32*)((u8*)group + 0x174)) {

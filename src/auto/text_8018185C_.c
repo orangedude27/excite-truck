@@ -192,7 +192,7 @@ struct BA54Obj {
     virtual void unused5();
     virtual void *method6(float, float);
 };
-/* Collision shape group built by fn_80182DF4 (vtable lbl_803339B8, tag 'GRUP'). */
+/* Collision shape group built by fn_80182DF4 (vtable sCollisionGroupVtable, tag 'GRUP'). */
 struct CollisionGroupObj {
     virtual void unused0();
     virtual void unused1();
