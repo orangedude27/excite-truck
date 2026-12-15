@@ -522,20 +522,26 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
 }
 #pragma pop
 
+#define SHADOW_SLOT_STRIDE 0x2C   /* bytes per shadow slot */
+#define SHADOW_SLOT_COUNT  4      /* slots in the pool */
+#define SHADOW_SLOT_IN_USE 0x28   /* byte offset of the in-use flag */
+/* Find the first free slot in the fixed four-slot shadow pool; a slot is free when
+   its in-use byte is clear. Returns the slot address, or NULL when all are in use. */
 extern "C" void* findFreeShadowSlot(void* slotPool) {
-    /* Find the first free entry in the four-slot, 0x2C-byte pool: a slot is free
-       when its byte at +0x28 is clear. Returns NULL if every slot is in use. */
     char* slot = (char*)slotPool;
     int slotIndex = 0;
-    while (slotIndex < 4) {
-        if (*(unsigned char*)(slot + 0x28) == 0) {
-            return (char*)slotPool + slotIndex * 0x2C;
+    while (slotIndex < SHADOW_SLOT_COUNT) {
+        if (*(unsigned char*)(slot + SHADOW_SLOT_IN_USE) == 0) {
+            return (char*)slotPool + slotIndex * SHADOW_SLOT_STRIDE;
         }
-        slot += 0x2C;
+        slot += SHADOW_SLOT_STRIDE;
         slotIndex++;
     }
     return 0;
 }
+#undef SHADOW_SLOT_STRIDE
+#undef SHADOW_SLOT_COUNT
+#undef SHADOW_SLOT_IN_USE
 
 extern "C" void drawNoteSprites(void *);
 extern "C" void fn_8029B824(void *);
