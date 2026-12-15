@@ -36,7 +36,7 @@ extern void fn_8020C140(void);
 extern s32 lbl_8055EE3C;
 extern s8 lbl_8055EE40;
 extern s8 lbl_8055EE44;
-extern s8 lbl_8055EE45;
+extern s8 gTrackSelectionIndex;
 extern s8 lbl_8055EE46;
 extern f32 lbl_8055EE48;
 extern f32 lbl_8055EE4C;
@@ -183,7 +183,7 @@ void fn_8020C2AC(void) {
 #define InitTrackMusic fn_8021037C
 #define CreateSound createSoundObject
 #define kGoallineSfx lbl_8033C5FC
-#define gTrackSelection lbl_8055EE45
+#define gTrackSelection gTrackSelectionIndex
 #define gTrackSelectionLocked lbl_8055EE46
     /* Initializes pre-race music: sets up the track sounds and creates the goalline SFX, then resets track-selection state. */
     InitTrackMusic();
@@ -278,7 +278,7 @@ extern "C" void musicPreRaceShutdown(void) {
     #define gAudioActive lbl_8055EE40
     #define gFeaturedTrackActive lbl_8055EE44
     #define gTrackStartFrame lbl_8055EE3C
-    #define gTrackSelection lbl_8055EE45
+    #define gTrackSelection gTrackSelectionIndex
     #define gTrackSelectionLocked lbl_8055EE46
     stopTrackMusic();
     gMasterFade = kFullVolume;
@@ -338,8 +338,8 @@ void musicPreRaceUpdate(void) {
            selection = active;
            cached = 1;
            if (fn_801B85CC() == 0 && isSceneActive() == 0) cached = 0;
-           if ((u8)lbl_8055EE45 == 0) lbl_8055EE45 = active;
-           else { lbl_8055EE46 = 1; selection = (u8)lbl_8055EE45; }
+           if ((u8)gTrackSelectionIndex == 0) gTrackSelectionIndex = active;
+           else { lbl_8055EE46 = 1; selection = (u8)gTrackSelectionIndex; }
            featuredTrack = 0;
            if (selection != 0) featuredTrack = 1;
            else if (cached != 0) featuredTrack = 2;
