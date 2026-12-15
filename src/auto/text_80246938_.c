@@ -248,7 +248,7 @@ void showLogoLayout(void *layoutName) {
 }
 #pragma pop
 
-int fn_80246DA8(int object, int deleteFlag) {
+int freeObjectWhenDeleting2(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree
      * when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668((void *)object);
