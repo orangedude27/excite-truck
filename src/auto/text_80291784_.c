@@ -460,16 +460,12 @@ extern "C" void initLensFlareSystem(void) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
+/* If the lens-flare system is active, release the global sun-flare effect and every effect held in the flare table. */
 void releaseLensFlareSystem(void) {
-    /* If the lens-flare system is active, release its global effects and every effect held in the flare table. */
-    #define ReleaseGlobal  releaseSunFlareEffect
-    #define ReleaseTable   releaseFlareTable
     if (gLensFlareActive != 0) {
-        ReleaseGlobal();
-        ReleaseTable((int *)&gFlareTable);
+        releaseSunFlareEffect();
+        releaseFlareTable((int *)&gFlareTable);
     }
-    #undef ReleaseTable
-    #undef ReleaseGlobal
 }
 
 #pragma processor 750
