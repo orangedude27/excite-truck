@@ -34,16 +34,16 @@ extern u8 lbl_8055B860;
 extern u8 lbl_80345EA0[];
 extern u8 lbl_80345E28[];
 #pragma pop
-extern u8 lbl_8055F3EC;
+extern u8 sChallengeSelectSoundStarted;
 s32 fn_8025FE8C(void) {
     void *sound;
     /* On the challenge-select screen, start its sound handle playing once: set the play flag, clear loop and fade-out. */
-    if ((s32)sChallengeSelectActive != 0 && (s32)lbl_8055F3EC == 0) {
+    if ((s32)sChallengeSelectActive != 0 && (s32)sChallengeSelectSoundStarted == 0) {
         sound = *(void **)(selectorWindowState + 0x14);
         *(u8 *)((u8 *)sound + 0x49) = 1;
         *(u8 *)((u8 *)sound + 0x4B) = 0;
         *(u8 *)((u8 *)sound + 0x4A) = 0;
-        lbl_8055F3EC = 1;
+        sChallengeSelectSoundStarted = 1;
     }
     return 0;
 }
@@ -221,7 +221,7 @@ closeWidgets:
             delete g;
             *(void **)(current + 0x14) = 0;
         }
-        lbl_8055F3EC = 0;
+        sChallengeSelectSoundStarted = 0;
         for (i = 0; i < *(s32 *)(current + 8); i++) {
             obj = (*(void ***)(current + 0x18))[i];
             if (obj) VC1(obj, 0x08, 1);
@@ -688,7 +688,7 @@ extern "C" void fn_80260954(s32 arg0) {
               }
               frame.header[5] = 0;
           }
-          lbl_8055F3EC = 0;
+          sChallengeSelectSoundStarted = 0;
       
           for (i = 0, offset = 0; i < frame.header[2]; offset += 4, i++) {
               object = *(void **)((u8 *)(u32)frame.bufA[0] + offset);
