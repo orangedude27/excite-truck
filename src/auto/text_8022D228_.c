@@ -588,11 +588,11 @@ void interpolateGaugeValue(void *gauge, float t) {
     *(int *)*(int **)((char *)gauge + 4) = base + (int)(t * (float)(*(int *)((char *)gauge + 0xC) - base));
 }
 
-int deleteIntGauge(int object, int deleteFlag) {
+/* FloatGauge scalar deleting destructor: free the gauge (fn_80128668, MemFreeRing source 3) when deleteFlag is positive, then return it. */ int deleteIntGauge(int gauge, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (gauge != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return gauge;
 }
 
