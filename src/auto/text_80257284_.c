@@ -416,19 +416,10 @@ struct RecordValue {
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
+/* Initialize the 7x2 value UITable (two 20-wide columns) at object+0x18C and return the table pointer. */
 int initValueTable(int table) {
-#define InitSubTable uiCreateTable
-#define kValueColumnWidths valueColumnWidths
-#define VALUE_TABLE_ROWS 7
-#define VALUE_TABLE_COLUMNS 2
-    /* RealName: InitValueTable - initialize the 7x2 value UITable (two 20-wide
-     * columns) at object+0x18C and return the table pointer. */
-    ((int (*)(int, int, int, int *))InitSubTable)(table, VALUE_TABLE_ROWS, VALUE_TABLE_COLUMNS, &kValueColumnWidths);
+    ((int (*)(int, int, int, int *))uiCreateTable)(table, 7, 2, &valueColumnWidths);
     return table;
-#undef InitSubTable
-#undef kValueColumnWidths
-#undef VALUE_TABLE_ROWS
-#undef VALUE_TABLE_COLUMNS
 }
 #pragma scheduling on
 
