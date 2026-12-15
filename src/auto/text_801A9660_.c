@@ -130,7 +130,7 @@ extern f32 lbl_80562478, sZeroF32;
 #pragma processor 750
 /* Append the eight corners of a box with half extents (halfX, halfY, halfZ) and the
  * given w component to the object's corner list. */
-void addBoxCorners(void *object, f32 halfX, f32 halfY, f32 halfZ, f32 w) {
+/* Append the eight corners of a box with half extents (halfX, halfY, halfZ) and the given w component to the object's corner list. */ void addBoxCorners(void *object, f32 halfX, f32 halfY, f32 halfZ, f32 w) {
     Vec v0, v1, v2, v3, v4, v5, v6, v7;
 
     v0.x = -halfX;
