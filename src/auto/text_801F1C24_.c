@@ -171,7 +171,7 @@ void *fn_801F1DE4(void) {
 }
 #pragma push
 #pragma small_data off
-void fn_801F1EA8(void) {
+void createSun(void) {
     /* Allocate and initialize a Sun object (0x14 bytes, vtable lbl_8033A8F8). */
     #define kSunAllocTag   lbl_8055B124
     #define vtbl_Sun       lbl_8033A8F8
