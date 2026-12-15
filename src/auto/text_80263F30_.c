@@ -370,20 +370,14 @@ void* fn_80264580(void) {
 }
 
 #pragma dont_inline on
-/* Return the current credits clock (+0x20) when the credits object's gate (+0x18) is near zero, else -1. */
+/* Return the credits clock (sCreditsObject field +0x20) when the credits gate is open; else -1. */
 float getCreditsClock(void) {
     extern int creditsGateIsOpen(void);
-    extern float lbl_80563BF4;
-#define sCurrentObject  sCreditsObject
-#define CreditsGateOpen creditsGateIsOpen
-#define sNoClock        lbl_80563BF4 /* -1 sentinel */
-    if (CreditsGateOpen() != 0) {
-        return *(float *)((char *)sCurrentObject + 0x20);
+    extern float lbl_80563BF4; /* -1 sentinel */
+    if (creditsGateIsOpen() != 0) {
+        return *(float *)((char *)sCreditsObject + 0x20);
     }
-    return sNoClock;
-#undef sNoClock
-#undef CreditsGateOpen
-#undef sCurrentObject
+    return lbl_80563BF4;
 }
 
 int creditsGateIsOpen(void) {
