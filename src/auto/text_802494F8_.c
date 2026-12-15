@@ -562,7 +562,7 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void *this_,
  * frees via MemFreeRing(obj, 3)). Local alias because the global rename is blocked
  * by leftover draft files still referencing the generated name. */
 #define freeCppObject fn_80128668
-s32 safeDeleteObject12(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object with operator delete when deleting, then return it. */ s32 safeDeleteObject12(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with operator delete when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         freeCppObject((void *)object);
