@@ -398,11 +398,11 @@ extern "C" void DisposeWave__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPvUlPv
 }
 #pragma pop
 
-extern "C" void CloseDVDSoundArchive(void *archive) {
+/* Close the DVD sound archive: close the embedded DVD file at +0x14C, clear the open flag at +0x188, and reset the archive's load state. */ extern "C" void CloseDVDSoundArchive(void *soundArchive) {
     /* DVD sound archive: close the embedded DVD file at +0x14C, clear the open flag at +0x188, then reset the archive's load state. */
-    DVDClose((u8 *)archive + 0x14C);
-    *(volatile u8 *)((u8 *)archive + 0x188) = 0;
-    resetSoundArchiveState(archive);
+    DVDClose((u8 *)soundArchive + 0x14C);
+    *(volatile u8 *)((u8 *)soundArchive + 0x188) = 0;
+    resetSoundArchiveState(soundArchive);
 }
 
 extern f32 lbl_80560FE8;
