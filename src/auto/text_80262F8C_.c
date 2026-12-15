@@ -10,7 +10,7 @@ extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
 extern const u8 lbl_803462A8[];
 extern const u8 lbl_80346048[];
 extern s32 activeMenuPage;
-extern s32 lbl_8055C440;
+extern s32 gMenuPageMax;
 extern f32 gUiGroupTimeoutSeconds;
 extern s32 updateUiAnimationClock(s32);
 extern f32 getActiveTimeSeconds(void);
@@ -76,7 +76,7 @@ s32 fn_80263080(void) {
 s32 advanceMenuPage(void) {
     /* Advances the menu page index by one, clamping it to the maximum, then refreshes menu state. */
 #define menuPageIndex activeMenuPage
-#define menuPageMax lbl_8055C440
+#define menuPageMax gMenuPageMax
 #define Menu_RefreshState updateUiAnimationClock
     s32 current = menuPageIndex;
     s32 bound = menuPageMax;
@@ -95,7 +95,7 @@ s32 advanceMenuPage(void) {
 extern int fn_80263104(void);
 int fn_80263104(void) {
 #define menuPageIndex activeMenuPage
-#define menuPageMax lbl_8055C440
+#define menuPageMax gMenuPageMax
     return menuPageIndex == menuPageMax;
 #undef menuPageIndex
 #undef menuPageMax
@@ -438,7 +438,7 @@ void fn_8026381C(void) {}
 
 void fn_80263820(void *widget) {
 #define menuPageIndex activeMenuPage
-#define menuPageMax lbl_8055C440
+#define menuPageMax gMenuPageMax
     /* Sets this widget's flag at +0x18 to 1 when the current menu page is the last page, else 0. */
     if (menuPageIndex == menuPageMax)
         *(s32 *)((u8 *)widget + 0x18) = 1;
