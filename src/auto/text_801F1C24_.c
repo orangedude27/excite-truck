@@ -171,7 +171,7 @@ void *fn_801F1DE4(void) {
 }
 #pragma push
 #pragma small_data off
-void createSun(void) {
+/* Allocate the 0x14-byte Sun object (alloc tag sunAllocTag), install its vtable and clear the field at +0x10. */ void createSun(void) {
     /* Allocate and initialize a Sun object (0x14 bytes, vtable lbl_8033A8F8). */
     #define kSunAllocTag   sunAllocTag
     #define vtbl_Sun       lbl_8033A8F8
