@@ -2365,7 +2365,7 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
     ((ObstacleVtbl *)obstacle)->postEventForVehicle(scaledVelocity, contactPoint, 100, 0);
 }
 #pragma pop
-void setObstacleActive(void *object, int enable) {
+/* With enable, dispatches the default obstacle event table (lbl_80335940) via activateObstacleWithEvent; otherwise clears the obstacle's active flag at +0x220. */ void setObstacleActive(void *object, int enable) {
     /* If enabled, dispatch the default event table (lbl_80335940) to this object/its peers via activateObstacleWithEvent; otherwise clear the active flag at +0x220. */
     int *event;
     if (enable) {
