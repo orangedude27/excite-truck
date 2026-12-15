@@ -2472,7 +2472,7 @@ extern char lbl_8055A964[7];
 #pragma scheduling on
 #pragma dont_inline on
 /* Clear the interlude include/exclude name lists, reset the interlude index, and refresh the interlude menu state. */
-void clearInterludeState(void) {
+/* Empty the AI-think interlude who/who-not name lists, reset the interlude index, and refresh the debug menu state. */ void clearInterludeState(void) {
     strcpy(sInterludeWhoList, STR_EMPTY);
     strcpy(sInterludeWhoNotList, STR_EMPTY);
     sInterludeIndex = 0;
