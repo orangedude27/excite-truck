@@ -1985,7 +1985,7 @@ extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void* this_, int deleteFl
 }
 
 /* Clear an ExhaustTorchMan object: zero its per-slot storage (0x1C0 bytes) and its trailing count field at +0x1E0. */
-extern "C" int clearExhaustTorchMan(void *torches) {
+/* Zero an ExhaustTorchMan's per-slot storage (0x1C0 bytes) and its trailing count field at +0x1E0. */ extern "C" int clearExhaustTorchMan(void *torches) {
     memset(torches, 0, 0x1C0);
     *(int *)((char *)torches + 0x1E0) = 0;
 }
