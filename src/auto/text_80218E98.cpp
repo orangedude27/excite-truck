@@ -10482,7 +10482,7 @@ extern "C" void fn_80229E1C(void *self, s32 unused, s32 value) {
     fn_8021E1C8(self, unused, value - (end - start) - 3);
 }
 
-extern "C" void fn_80229E34(void *sound) {
+extern "C" void incrementVisibleRangeCount(void *sound) {
     /* Advance the +8 index of the sub-object stored at +0x248 by one,
      * saturating it into the range [0, (+0)-(+4)]. */
     s32 limit;
