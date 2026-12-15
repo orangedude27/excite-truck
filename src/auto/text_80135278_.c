@@ -644,14 +644,14 @@ extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
 }
 #pragma cplusplus reset
 extern s32 operatorNewArray(s32, void *);
-extern s32 lbl_8032BE20[];
+extern s32 sDlatLongTimesTag[];
 /* Initialize an entry buffer: store base/count, compute total capacity, and
  * allocate a 4-byte-per-entry array tagged "dlatlong:times". */
 void fn_80135EA8(void *entry, s32 baseCount, s32 extraCount) {
     s32 totalCount = baseCount + extraCount;
     *(s32 *)((char *)entry + 4) = baseCount;
     *(s32 *)((char *)entry + 8) = totalCount;
-    *(s32 *)entry = operatorNewArray(totalCount * 4, lbl_8032BE20);
+    *(s32 *)entry = operatorNewArray(totalCount * 4, sDlatLongTimesTag);
 }
 
 #pragma scheduling invalid_target
