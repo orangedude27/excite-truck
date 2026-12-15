@@ -1461,7 +1461,7 @@ extern "C" s32 SetupMram__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12Sou
 extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void *);
 extern "C" void SetPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
-extern "C" void *fn_800F8310(void *);
+extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *);
 extern "C" void fn_800F83C8(void *);
 extern "C" void detail_AppendPlayerHeap__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10PlayerHeap(void *, void *);
 extern "C" unsigned char lbl_803257A0[];
@@ -1763,7 +1763,7 @@ extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void **handle);
 
 #pragma push
 #pragma small_data off
-extern "C" void *fn_800F8310(void *self);
+extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self);
 
 #pragma push
 #pragma small_data off

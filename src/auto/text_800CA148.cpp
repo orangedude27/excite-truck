@@ -6048,7 +6048,7 @@ extern "C" void *__ct__Q36nw4hbm3snd18SoundArchivePlayerFv(void *);
 extern "C" u32 GetRequiredMemSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(void *, void *);
 extern "C" u32 GetRequiredStrmBufferSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(void *, void *);
 extern "C" s32 Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(void *, void *, void *, u32, void *, u32);
-extern "C" void *fn_800F8310(void *);
+extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *);
 extern "C" void fn_800F83C8(void *, void *, u32);
 extern "C" s32 fn_800F6C7C(void *, s32, void *, s32);
 #pragma push
