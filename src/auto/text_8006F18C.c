@@ -1127,7 +1127,7 @@ static inline u8 hh_get_trans_status(s32 result) {
     }
 }
 extern void fn_8006E6E4(void *);
-extern void fn_80071450(void *);
+extern void btaPostTaskMsg(void *);
   extern void fn_80070954(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
@@ -1852,7 +1852,7 @@ typedef void (*tConnOpenCb)(u8, u8, u16);
 extern void bta_sys_init(void);
 
 
-extern void fn_80071450(void *msg);
+extern void btaPostTaskMsg(void *msg);
 
 
 extern void fn_8007148C(s32 p_tle);
@@ -1953,7 +1953,7 @@ extern u8 wudDeleteSecDevice(u8 *bd_addr);
 /* Event code posted by this no-payload BTA device-manager request, and the
  * helper that forwards a GKI buffer to the BTA task. */
 #define BTA_DM_API_REQUEST_EVT 0x10C
-#define bta_sys_sendmsg         fn_80071450
+#define bta_sys_sendmsg         btaPostTaskMsg
 
 /* BTA device manager, DM search state machine (SDK bta_dm_main.c).
  * bta_dm_search_st_tbl holds one table per search state (idle, search active,
@@ -2061,7 +2061,7 @@ typedef struct {
 #define BTA_HH_API_MAINT_DEV_EVT                  0x170A  /* tBTA_HH_INT_EVT */
 #define BTA_HH_ADD_DEV_EVT                        11      /* sub_event: add device */
 #define BTA_HH_INVALID_HANDLE                     0xff    /* no device handle yet */
-#define bta_sys_sendmsg                           fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                           btaPostTaskMsg  /* -> BTA task */
 
 extern void BTA_HhAddDev(const u8 *bda, tBTA_HH_ATTR_MASK attr_mask, u8 sub_class,
                   u8 app_id, const void *dscp_info);
@@ -2638,7 +2638,7 @@ extern void fn_80072A98(void *);
  */
 #define bta_dm_search_cb                        lbl_803C0B98
 #define bdcpy                                   fn_80070FA4  /* copy a BD_ADDR */
-#define bta_sys_sendmsg                         fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback

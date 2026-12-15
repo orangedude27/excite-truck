@@ -1127,7 +1127,7 @@ static inline u8 hh_get_trans_status(s32 result) {
     }
 }
 extern void fn_8006E6E4(void *);
-extern void fn_80071450(void *);
+extern void btaPostTaskMsg(void *);
   extern void fn_80070954(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
@@ -1807,7 +1807,7 @@ extern void bta_sys_init(void);
 extern void fn_8007143C(u32 subsystemId, u32 callback);
 
 
-extern void fn_80071450(void *msg);
+extern void btaPostTaskMsg(void *msg);
 
 
 extern void fn_8007148C(s32 p_tle);
@@ -1923,7 +1923,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x100;
         *(void **)((char *)p_msg + 8) = p_cback;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
         return 0;
     }
     return 1;
@@ -1935,7 +1935,7 @@ void postBtaDisableEvent(void) {
     void *msg = GKI_getbuf(8);
     if (msg != 0) {
         *(u16 *)msg = 0x101;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -1967,7 +1967,7 @@ void BTA_DmSetDeviceName(char *p_name) {
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x102;
         strncpy((char *)p_msg + 8, p_name, 0x20);
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -1985,7 +1985,7 @@ void BTA_DmSetVisibility(u8 disc_mode, u8 conn_mode) {
         *(u16 *)buf = 0x103;
         *((u8 *)buf + 8) = disc_mode;
         *((u8 *)buf + 9) = conn_mode;
-        fn_80071450(buf);
+        btaPostTaskMsg(buf);
     }
 }
 
@@ -1997,7 +1997,7 @@ void BTA_DmSearch(u8 *services, u32 duration, u32 mode) {
         memcpy(msg + 8, services, 0xA);
         *(u32 *)(msg + 0x14) = duration;
         *(u32 *)(msg + 0x18) = mode;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -2007,7 +2007,7 @@ void btaDmSearchCancel(void) {
     u16 *msg = GKI_getbuf(8);
     if (msg != 0) {
         *msg = 0x201;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -2022,7 +2022,7 @@ void BTA_DmPinReply(u8 *bd_addr, u8 accept, u8 pin_len, u8 *pin_code) {
             msg[0xF] = pin_len;
             memcpy(msg + 0x10, pin_code, pin_len);
         }
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -2070,7 +2070,7 @@ u8 wudDeleteSecDevice(u8 *bd_addr) {
 /* Event code posted by this no-payload BTA device-manager request, and the
  * helper that forwards a GKI buffer to the BTA task. */
 #define BTA_DM_API_REQUEST_EVT 0x10C
-#define bta_sys_sendmsg         fn_80071450
+#define bta_sys_sendmsg         btaPostTaskMsg
 
 /* Post a no-payload BTA device-manager API event to the BTA task. */
 void bta_dm_post_request(void) {
@@ -2249,7 +2249,7 @@ typedef struct {
 #define BTA_HH_API_MAINT_DEV_EVT                  0x170A  /* tBTA_HH_INT_EVT */
 #define BTA_HH_ADD_DEV_EVT                        11      /* sub_event: add device */
 #define BTA_HH_INVALID_HANDLE                     0xff    /* no device handle yet */
-#define bta_sys_sendmsg                           fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                           btaPostTaskMsg  /* -> BTA task */
 
 extern void BTA_HhAddDev(const u8 *bda, tBTA_HH_ATTR_MASK attr_mask, u8 sub_class,
                   u8 app_id, const void *dscp_info);
@@ -2832,7 +2832,7 @@ extern void fn_80072A98(void *);
  */
 #define bta_dm_search_cb                        lbl_803C0B98
 #define bdcpy                                   fn_80070FA4  /* copy a BD_ADDR */
-#define bta_sys_sendmsg                         fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback

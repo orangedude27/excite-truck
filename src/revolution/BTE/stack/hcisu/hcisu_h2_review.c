@@ -97,7 +97,7 @@ void bta_dm_send_hci_reset(void) {
 
 /* ---- BTA_DmSetVisibility@0x80073BCC ---- */
 extern void* GKI_getbuf(u32 size);
-extern void fn_80071450(void* msg); // bta_sys_sendmsg
+extern void btaPostTaskMsg(void* msg); // bta_sys_sendmsg
 
 void BTA_DmSetVisibility(u8 disc_mode, u8 conn_mode) {
     u8* p_msg;
@@ -107,7 +107,7 @@ void BTA_DmSetVisibility(u8 disc_mode, u8 conn_mode) {
         p_msg[0x8] = disc_mode;
         p_msg[0x9] = conn_mode;
 
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -120,7 +120,7 @@ void BTA_HhGetAclQueueInfo(void) {
 
         *(u16*)&p_buf[0] = 0x170E;     // event
 
-        fn_80071450(p_buf);
+        btaPostTaskMsg(p_buf);
     }
 }
 

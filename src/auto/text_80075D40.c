@@ -1128,7 +1128,7 @@ static inline u8 hh_get_trans_status(s32 result) {
     }
 }
 extern void fn_8006E6E4(void *);
-extern void fn_80071450(void *);
+extern void btaPostTaskMsg(void *);
   extern void fn_80070954(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
@@ -1805,7 +1805,7 @@ u8 fn_80079514(void);
 /* Event code posted by this no-payload BTA device-manager request, and the
  * helper that forwards a GKI buffer to the BTA task. */
 #define BTA_DM_API_REQUEST_EVT 0x10C
-#define bta_sys_sendmsg         fn_80071450
+#define bta_sys_sendmsg         btaPostTaskMsg
 
 /* BTA device manager, DM search state machine (SDK bta_dm_main.c).
  * bta_dm_search_st_tbl holds one table per search state (idle, search active,
@@ -1993,7 +1993,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
             *(u16 *)((u8 *)buf + 6) = arg0;
             *(u32 *)((u8 *)buf + 8) = arg2;
             *(u32 *)((u8 *)buf + 12) = (u32)pdata;
-            fn_80071450(buf);
+            btaPostTaskMsg(buf);
         }
     }
 }
@@ -2011,18 +2011,18 @@ void BTA_HhEnable(u8 sec_mask, void *p_cback) {
         *(u16 *)p_msg = 0x170C;
         *(void **)(p_msg + 0x30) = p_cback;
         p_msg[8] = sec_mask;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
 void fn_80076228(void) {
     /* BTA_HhDisable: allocate a BT_HDR request, stamp it with the HID-host
        disable event (0x170D = BTA_HH_API_DISABLE_EVT) and post it to the BTA
-       task via fn_80071450 (bta_sys_sendmsg). */
+       task via btaPostTaskMsg (bta_sys_sendmsg). */
     s16 *msg = GKI_getbuf(8);
     if (msg != 0) {
         *msg = 0x170D;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -2033,7 +2033,7 @@ void BTA_HhClose(s16 devHandle) {
         memset(msg, 0, 8);
         *msg = BTA_HH_API_CLOSE_EVT;
         *(s16 *)((u8 *)msg + 6) = devHandle;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -2048,7 +2048,7 @@ void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask) {
         p_buf[0xE] = sec_mask;
         p_buf[0xF] = proto_mode;
         fn_80070FA4(p_buf + 8, dev_bda);
-        fn_80071450(p_buf);
+        btaPostTaskMsg(p_buf);
     } else if (lbl_8055DC80 >= 1) {
         fn_8007093C(0x500, lbl_803156D0);
     }
@@ -2066,7 +2066,7 @@ void BTA_HhSendData(u8 dev_handle, void *p_data) {
         p_msg[9] = 2;
         *(void **)(p_msg + 0x10) = p_data;
         p_msg[0xA] = 0;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -2088,7 +2088,7 @@ typedef struct {
 #define BTA_HH_API_MAINT_DEV_EVT                  0x170A  /* tBTA_HH_INT_EVT */
 #define BTA_HH_ADD_DEV_EVT                        11      /* sub_event: add device */
 #define BTA_HH_INVALID_HANDLE                     0xff    /* no device handle yet */
-#define bta_sys_sendmsg                           fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                           btaPostTaskMsg  /* -> BTA task */
 
 void BTA_HhAddDev(const u8 *bda, tBTA_HH_ATTR_MASK attr_mask, u8 sub_class,
                   u8 app_id, const void *dscp_info) {
@@ -2119,7 +2119,7 @@ void BTA_HhRemoveDev(u8 dev_handle) {
         *(u16 *)buf = 0x170A;
         *(u16 *)((u8 *)buf + 0x10) = 0xC;
         *(u16 *)((u8 *)buf + 6) = dev_handle;
-        fn_80071450(buf);
+        btaPostTaskMsg(buf);
     }
 }
 
@@ -2777,7 +2777,7 @@ void bta_dm_search_start(void *p_msg);
  */
 #define bta_dm_search_cb                        lbl_803C0B98
 #define bdcpy                                   fn_80070FA4  /* copy a BD_ADDR */
-#define bta_sys_sendmsg                         fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback

@@ -1128,7 +1128,7 @@ static inline u8 hh_get_trans_status(s32 result) {
     }
 }
 extern void fn_8006E6E4(void *);
-extern void fn_80071450(void *);
+extern void btaPostTaskMsg(void *);
   extern void fn_80070954(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
@@ -5742,7 +5742,7 @@ void fn_8007143C(u32 subsystemId, u32 callback) {
     ((u32 *)lbl_803C0AD8)[subsystemId & 0xFF] = callback;
 }
 
-void fn_80071450(void *msg) {
+void btaPostTaskMsg(void *msg) {
     /* Post msg to the BTA task's GKI mailbox: task id at +0x7D of the BTA
      * system control block (lbl_803C0AD8), mailbox id at +2 of lbl_80559038. */
     GKI_send_msg(lbl_803C0AD8[0x7D], lbl_80559038[2], msg);
@@ -5980,7 +5980,7 @@ void bta_dm_acl_change_cback(u8 *bd_addr, s32 unused1, s32 unused2, s32 unused3,
         fn_80070FA4((u8 *)p_msg + 0xB, bd_addr);
         ((u8 *)p_msg)[0xA] = is_new;
         p_msg->event = 0x105;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -6246,7 +6246,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x100;
         *(void **)((char *)p_msg + 8) = p_cback;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
         return 0;
     }
     return 1;
@@ -6258,7 +6258,7 @@ void postBtaDisableEvent(void) {
     void *msg = GKI_getbuf(8);
     if (msg != 0) {
         *(u16 *)msg = 0x101;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -6290,7 +6290,7 @@ void BTA_DmSetDeviceName(char *p_name) {
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x102;
         strncpy((char *)p_msg + 8, p_name, 0x20);
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -6308,7 +6308,7 @@ void BTA_DmSetVisibility(u8 disc_mode, u8 conn_mode) {
         *(u16 *)buf = 0x103;
         *((u8 *)buf + 8) = disc_mode;
         *((u8 *)buf + 9) = conn_mode;
-        fn_80071450(buf);
+        btaPostTaskMsg(buf);
     }
 }
 
@@ -6320,7 +6320,7 @@ void BTA_DmSearch(u8 *services, u32 duration, u32 mode) {
         memcpy(msg + 8, services, 0xA);
         *(u32 *)(msg + 0x14) = duration;
         *(u32 *)(msg + 0x18) = mode;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -6330,7 +6330,7 @@ void btaDmSearchCancel(void) {
     u16 *msg = GKI_getbuf(8);
     if (msg != 0) {
         *msg = 0x201;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -6345,7 +6345,7 @@ void BTA_DmPinReply(u8 *bd_addr, u8 accept, u8 pin_len, u8 *pin_code) {
             msg[0xF] = pin_len;
             memcpy(msg + 0x10, pin_code, pin_len);
         }
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -6393,7 +6393,7 @@ u8 wudDeleteSecDevice(u8 *bd_addr) {
 /* Event code posted by this no-payload BTA device-manager request, and the
  * helper that forwards a GKI buffer to the BTA task. */
 #define BTA_DM_API_REQUEST_EVT 0x10C
-#define bta_sys_sendmsg         fn_80071450
+#define bta_sys_sendmsg         btaPostTaskMsg
 
 /* Post a no-payload BTA device-manager API event to the BTA task. */
 void bta_dm_post_request(void) {
@@ -6702,7 +6702,7 @@ void bta_dm_pm_btm_cback(void *bd_addr, s8 status, s16 value, s8 hci_status) {
         UINT8   hci_status; /* +0x12 HCI status of the mode change */
     } tBTA_DM_PM_BTM_STATUS;
     #define BTA_DM_PM_BTM_STATUS_EVT 0x109       /* DM event, this revision's numbering */
-    #define bta_sys_sendmsg          fn_80071450 /* -> BTA task */
+    #define bta_sys_sendmsg          btaPostTaskMsg /* -> BTA task */
 
     tBTA_DM_PM_BTM_STATUS *p_buf = (tBTA_DM_PM_BTM_STATUS *)GKI_getbuf(sizeof(tBTA_DM_PM_BTM_STATUS));
     if (p_buf != 0) {
@@ -6747,7 +6747,7 @@ done:
             *(u16 *)eventMsg = 0x10A;
             fn_80070FA4((u8 *)eventMsg + 8,
                          btaDmControlBlock + 0xB0 + ((u32)slotIndex << 5));
-            fn_80071450(eventMsg);
+            btaPostTaskMsg(eventMsg);
         }
     }
 }
@@ -7507,7 +7507,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
             *(u16 *)((u8 *)buf + 6) = arg0;
             *(u32 *)((u8 *)buf + 8) = arg2;
             *(u32 *)((u8 *)buf + 12) = (u32)pdata;
-            fn_80071450(buf);
+            btaPostTaskMsg(buf);
         }
     }
 }
@@ -7525,18 +7525,18 @@ void BTA_HhEnable(u8 sec_mask, void *p_cback) {
         *(u16 *)p_msg = 0x170C;
         *(void **)(p_msg + 0x30) = p_cback;
         p_msg[8] = sec_mask;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
 void fn_80076228(void) {
     /* BTA_HhDisable: allocate a BT_HDR request, stamp it with the HID-host
        disable event (0x170D = BTA_HH_API_DISABLE_EVT) and post it to the BTA
-       task via fn_80071450 (bta_sys_sendmsg). */
+       task via btaPostTaskMsg (bta_sys_sendmsg). */
     s16 *msg = GKI_getbuf(8);
     if (msg != 0) {
         *msg = 0x170D;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -7547,7 +7547,7 @@ void BTA_HhClose(s16 devHandle) {
         memset(msg, 0, 8);
         *msg = BTA_HH_API_CLOSE_EVT;
         *(s16 *)((u8 *)msg + 6) = devHandle;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
@@ -7562,7 +7562,7 @@ void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask) {
         p_buf[0xE] = sec_mask;
         p_buf[0xF] = proto_mode;
         fn_80070FA4(p_buf + 8, dev_bda);
-        fn_80071450(p_buf);
+        btaPostTaskMsg(p_buf);
     } else if (lbl_8055DC80 >= 1) {
         fn_8007093C(0x500, lbl_803156D0);
     }
@@ -7580,7 +7580,7 @@ void BTA_HhSendData(u8 dev_handle, void *p_data) {
         p_msg[9] = 2;
         *(void **)(p_msg + 0x10) = p_data;
         p_msg[0xA] = 0;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -7602,7 +7602,7 @@ typedef struct {
 #define BTA_HH_API_MAINT_DEV_EVT                  0x170A  /* tBTA_HH_INT_EVT */
 #define BTA_HH_ADD_DEV_EVT                        11      /* sub_event: add device */
 #define BTA_HH_INVALID_HANDLE                     0xff    /* no device handle yet */
-#define bta_sys_sendmsg                           fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                           btaPostTaskMsg  /* -> BTA task */
 
 void BTA_HhAddDev(const u8 *bda, tBTA_HH_ATTR_MASK attr_mask, u8 sub_class,
                   u8 app_id, const void *dscp_info) {
@@ -7633,7 +7633,7 @@ void BTA_HhRemoveDev(u8 dev_handle) {
         *(u16 *)buf = 0x170A;
         *(u16 *)((u8 *)buf + 0x10) = 0xC;
         *(u16 *)((u8 *)buf + 6) = dev_handle;
-        fn_80071450(buf);
+        btaPostTaskMsg(buf);
     }
 }
 
@@ -11864,7 +11864,7 @@ void fn_80071510(void *p_cb, s32 period, u8 timer_id) {
 
 void ptim_timer_update(tPTIM_CB *p_cb) {
     /* Advance this protocol timer queue by one period and dispatch any expired
-       entries: call their callback, or post an event message via fn_80071450,
+       entries: call their callback, or post an event message via btaPostTaskMsg,
        stopping the GKI timer when the queue becomes empty. */
     TIMER_LIST_ENT *p_entry;
     BT_HDR *p_buf;
@@ -11880,7 +11880,7 @@ void ptim_timer_update(tPTIM_CB *p_cb) {
             p_buf = (BT_HDR *)GKI_getbuf(sizeof(BT_HDR));
             if (p_buf != NULL) {
                 p_buf->event = p_entry->event;
-                fn_80071450(p_buf);
+                btaPostTaskMsg(p_buf);
             }
         }
     }
@@ -12107,7 +12107,7 @@ void bta_dm_search_cancel(void) {
             void *msg = GKI_getbuf(0x110);
             if (msg != 0) {
                 *(u16 *)msg = 0x207;
-                fn_80071450(msg);
+                btaPostTaskMsg(msg);
             }
         }
     } else if (*(s32 *)(lbl_803C0B98 + 8) == 0) {
@@ -12152,7 +12152,7 @@ void bta_dm_discover(void *data) {
             fn_80070FA4((u8 *)msg_buf + 8, lbl_803C0B98 + 0x1A);
             *((u8 *)msg_buf + 0xE) = 0;
             *(u16 *)msg_buf = 0x204;
-            fn_80071450(msg_buf);
+            btaPostTaskMsg(msg_buf);
         }
     }
 }
@@ -12167,7 +12167,7 @@ void bta_dm_discover(void *data) {
  */
 #define bta_dm_search_cb                        lbl_803C0B98
 #define bdcpy                                   fn_80070FA4  /* copy a BD_ADDR */
-#define bta_sys_sendmsg                         fn_80071450  /* -> BTA task */
+#define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback
@@ -12399,7 +12399,7 @@ void bta_dm_disc_rmt_name(void *arg0) {
     void *p_msg = GKI_getbuf(0x110);
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x207;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
     *(s32 *)((u8 *)arg0 + 0x108) = 0;
     ((void (*)(s32, void *))*(u32 *)lbl_803C0B98)(2, (u8 *)arg0 + 8);
@@ -12503,7 +12503,7 @@ void bta_dm_disc_result(void *p_data) {
         void *msg = GKI_getbuf(0x110);
         if (msg != 0) {
             *(u16 *)msg = 0x207;
-            fn_80071450(msg);
+            btaPostTaskMsg(msg);
         }
     }
 }
@@ -12568,7 +12568,7 @@ void btaDmFreeSearchBuf(void) {
 /* Free the pending BTA DM message buffer, if any, and clear the slot. */
 void sendPendingDmRecord(void) {
     if (*(void **)(lbl_803C0B98 + 0x74) != 0) {
-        fn_80071450(*(void **)(lbl_803C0B98 + 0x74));
+        btaPostTaskMsg(*(void **)(lbl_803C0B98 + 0x74));
         *(void **)(lbl_803C0B98 + 0x74) = 0;
     }
 }
@@ -12698,20 +12698,20 @@ void bta_dm_discover_next_device(void) {
             void *msg = GKI_getbuf(0x110);
             if (msg != 0) {
                 *(u16 *)msg = 0x207;
-                fn_80071450(msg);
+                btaPostTaskMsg(msg);
             }
         }
     }
 }
 
 /* postSdpResultToDmTask: allocates a small BTA/BTU message buffer, sets event 0x0206
- * and stores arg0 at offset 0x08, then posts it via fn_80071450. */
+ * and stores arg0 at offset 0x08, then posts it via btaPostTaskMsg. */
 void postSdpResultToDmTask(s16 arg0) {
     void *p_msg = GKI_getbuf(0xA);
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x206;
         *(u16 *)((u8 *)p_msg + 8) = arg0;
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -12739,7 +12739,7 @@ void fn_80072A98(void *arg0) {
     if (p_msg != 0) {
         *(u16 *)p_msg = BTA_DM_INQUIRY_CMPL_EVT;
         *((u8 *)p_msg + 8) = *((u8 *)arg0 + 1);
-        fn_80071450(p_msg);
+        btaPostTaskMsg(p_msg);
     }
 }
 
@@ -12762,7 +12762,7 @@ void bta_dm_remname_cback(u8 *p_remote_name) {
         fn_80070FA4((u8 *)msg + 8, bd_addr);
         strncpy((char *)msg + 0xE, (char *)p_remote_name + 4, 0x20);
         *(u16 *)msg = 0x204;
-        fn_80071450(msg);
+        btaPostTaskMsg(msg);
     }
 }
 
