@@ -91,7 +91,7 @@ extern void pushAwardsStatValue(int, int, f32);
 extern void queueAwardPlace(int, int);
 extern signed char sStatManagerActive;
 extern void fn_801CEA28(void *);
-extern void fn_801CEB94(void *);
+extern void releaseOwnedBufferSlot(void *);
 typedef struct {
     s32 field0;
     s32 field4;
@@ -2227,8 +2227,8 @@ fail:
 /* Deleting destructor of the float stat-record object: releases the record slots at +8/+0xC, switches to the base vtable, runs the base cleanup, then frees the object when deleteFlag is set. */ void *destroyFloatStatRecord(void *record, s32 deleteFlag) {
     if (record != 0) {
         *(void **)((char *)record + 4) = &lbl_80338010[0];
-        fn_801CEB94((char *)record + 8);
-        fn_801CEB94((char *)record + 0xC);
+        releaseOwnedBufferSlot((char *)record + 8);
+        releaseOwnedBufferSlot((char *)record + 0xC);
         if (record != 0) {
             void (*cleanup)(void *);
             cleanup = releaseEffectOwnedBuffer;
@@ -2242,7 +2242,7 @@ fail:
 }
 /* RealName: unknown (rename_symbol unavailable). Frees the owned buffer pointer
  * stored at *slot (if non-NULL) via fn_80128668, then clears the slot. */
-void fn_801CEB94(void *arg0) {
+void releaseOwnedBufferSlot(void *arg0) {
 #define FreeOwnedBuffer fn_80128668
     void *buf = *(void **)arg0;
     if (buf != NULL) {
