@@ -372,7 +372,7 @@ extern float floatOnePointFive;
 long fn_8017EAF4(long);
 long fn_8017EAFC(long);
 long fn_8017EB04(long);
-typedef long fn_8017DEE0_ptr;
+typedef const float *fn_8017DEE0_ptr;
 void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float);
 /* Reset a ball body (vtable slot 0x10 of sBallBodyVtable): fully reset the object, snap it back to the spawn point of the object it follows, and clear moved/placed/needsReposition. When the game flags allow simulation (option bits 1 and 8), the follow-mode decision timer is also restarted 1.5 seconds into the future. */
 void resetBallBody(BallBody *body) {
