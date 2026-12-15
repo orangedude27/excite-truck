@@ -905,7 +905,10 @@ extern "C" void groupEmittersByTexture(int *list, int prevTex, int nextTex)
 }
 #pragma cplusplus reset
 #pragma pop
-void fn_8028F2EC(int *arg0)
+#pragma push
+#pragma use_lmw_stmw off
+#pragma cplusplus on
+extern "C" void fn_8028F2EC(int *arg0)
 {
   int result;
   int *block;
@@ -960,6 +963,8 @@ void fn_8028F2EC(int *arg0)
   }
   while (i < 9);
 }
+#pragma cplusplus reset
+#pragma pop
 extern float randFloatInRange(int, float, float);
 #pragma push
 #pragma processor 750
