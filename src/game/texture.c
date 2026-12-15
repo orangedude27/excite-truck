@@ -1770,8 +1770,8 @@ outer:
 #pragma dont_inline reset
 extern double lbl_80564F38;
 #pragma fp_contract on
-void setTexelScale(int arg0, float arg1) {
-    gTexelScale = (2.0f * arg1) / (float)arg0;
+/* Set the texel scale to 2.0f * rightSlope / viewportWidth. */ void setTexelScale(int viewportWidth, float rightSlope) {
+    gTexelScale = (2.0f * rightSlope) / (float)viewportWidth;
 }
 /* Clamp a texture slot's keep-alive weight (+0x38) to at most
    scale * texelScale * max(1.0f, minWeight); ignore invalid indices, a disabled
