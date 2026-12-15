@@ -621,7 +621,7 @@ void *listRecordDeletingDestructor(void *self, s32 deleteFlag) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8024A2BC(void *arg0, s32 arg1, s32 arg2) {
+void selectListItemByKey(void *arg0, s32 arg1, s32 arg2) {
     /* Search entries starting at +0x20 (stride 0xC) for a pair (arg1,arg2) and set the
      * selected index at +0x10 to the match's position; does nothing if not found. */
     s32 count = *(s32 *)((char *)arg0 + 0x14);
