@@ -291,11 +291,11 @@ void fn_802976D0(void *entry) {
 }
 
 /* Deleting destructor for the entry holder: destroy its array of entries, then free the holder. */
-void destroyFlipBookHolder(s32 *self) {
+/* Deleting destructor: destroy the holder's entry array, then free the holder. */ void destroyFlipBookHolder(s32 *holder) {
 #define destroyObjectArray freeArrayWithCallback
 #define destroyFlipBookEntry destroyFlipBookHolderEntry
-    destroyObjectArray(*self, &destroyFlipBookEntry);
-    Mem_freeObject(self);
+    destroyObjectArray(*holder, &destroyFlipBookEntry);
+    Mem_freeObject(holder);
 #undef destroyObjectArray
 #undef destroyFlipBookEntry
 }
