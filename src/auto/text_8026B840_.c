@@ -30,7 +30,7 @@ extern f32 lbl_80563E08;
 extern f32 lbl_80563E0C;
 
 extern void *lbl_8055F4E0;
-extern void *lbl_8055F4E4;
+extern void *cameraFlags;
 extern void *lbl_8055F4E8;
 extern f32 lbl_80563D78;
 extern f32 lbl_80563D7C;
@@ -1092,7 +1092,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                     if (arg0 != 0) {
                         temp_r27 = getCameraSubject(0);
                         temp_r3_9 = getRegisteredObject(temp_r27);
-                        if ((temp_r3_9 != NULL) && ((s32)lbl_8055F4E4 & 4)) {
+                        if ((temp_r3_9 != NULL) && ((s32)cameraFlags & 4)) {
                             (*(f32 *)(localFrame + (0x210 - 0x10))) = (*(f32 *)((u8 *)(temp_r3_9) + (0x3C)));
                             (*(f32 *)(localFrame + (0x214 - 0x10))) = (*(f32 *)((u8 *)(temp_r3_9) + (0x40)));
                             (*(f32 *)(localFrame + (0x218 - 0x10))) = (*(f32 *)((u8 *)(temp_r3_9) + (0x44)));
@@ -1143,7 +1143,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                             }
                             if (temp_r27 == (s32) (*(s32 *)((u8 *)(globalBase) + (0x50)))) {
                                 fn_8012F57C(&(*(f32 *)(localFrame + (0xf0 - 0x10))), (f32 *)(globalBase + 0x30), &(*(f32 *)(localFrame + (0x100 - 0x10))), lbl_80563E0C);
-                                if (!((s32)lbl_8055F4E4 & 2)) {
+                                if (!((s32)cameraFlags & 2)) {
                                     temp_f2_8 = 2.0f * (*(f32 *)(localFrame + (0xf0 - 0x10)));
                                     temp_f11 = 2.0f * (*(f32 *)(localFrame + (0xf4 - 0x10)));
                                     temp_f10 = 2.0f * (*(f32 *)(localFrame + (0xf8 - 0x10)));
@@ -1236,7 +1236,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                         }
                         transformPoint((f32 *)((u8 *)sCurrentDebugMatrix + 0x24), (f32 *)(globalBase + 0x24), &(*(f32 *)(localFrame + (0x210 - 0x10))));
                         mat33Mul(sCurrentDebugMatrix, globalBase, &(*(f32 *)(localFrame + (0x210 - 0x10))));
-                        if ((s32)lbl_8055F4E4 & 1) {
+                        if ((s32)cameraFlags & 1) {
                             var_f2_2 = (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x28)));
                             temp_f0_15 = lbl_80563D94 + getGroundHeightAt((f32 *)(globalBase + 0x4C), (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x24))), (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))));
                             if (var_f2_2 > temp_f0_15) {
@@ -1480,14 +1480,14 @@ void fn_8026DDD8(s32 arg0) {
 }
 #pragma pop
 void fn_8026E204(void* flags) {
-    /* Set the camera behavior flag mask (lbl_8055F4E4); bits 0/1/2 toggle camera features. */
-    lbl_8055F4E4 = flags;
+    /* Set the camera behavior flag mask (cameraFlags); bits 0/1/2 toggle camera features. */
+    cameraFlags = flags;
 }
 
-extern void *lbl_8055F4E4;
-/* Get the camera behavior flag mask (lbl_8055F4E4); bits 0/1/2 toggle individual camera features. */
+extern void *cameraFlags;
+/* Get the camera behavior flag mask (cameraFlags); bits 0/1/2 toggle individual camera features. */
 void* fn_8026E20C(void) {
-    return lbl_8055F4E4;
+    return cameraFlags;
 }
 
 void* setCameraValidityCallback(void* callback) {
