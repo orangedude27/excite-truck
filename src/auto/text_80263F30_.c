@@ -1125,7 +1125,7 @@ void updateCreditsCountdownItem(void *item) {
     }
 }
 
-int fn_80265688(void) {
+int handleCreditsSkip(void) {
     /* Gate on creditsAdvanceRequested: when a transition is pending, submit -1 and
      * report 1; otherwise raise the ready flag and report 0. */
     if (creditsAdvanceRequested() != 0) {
