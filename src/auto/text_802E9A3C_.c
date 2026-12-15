@@ -185,17 +185,9 @@ extern "C" void fn_802E9BCC(void *obj) {
 #pragma scheduling invalid_target
 void mp3SdInsertedCallback(long slot) {
     /* SD card insert callback: log insertion and flag the card present. */
-    #define kMp3SdInsertedFmt lbl_8034E370
-    #define gSdCardPresent    lbl_80560061
-    #define gSdInsertCount    lbl_80560068
-
-    OSReport((const char *)&kMp3SdInsertedFmt, slot);
-    *(volatile char *)&gSdCardPresent = 1;
-    ++*(volatile int *)&gSdInsertCount;
-
-    #undef kMp3SdInsertedFmt
-    #undef gSdCardPresent
-    #undef gSdInsertCount
+    OSReport((const char *)&lbl_8034E370, slot);
+    *(volatile char *)&lbl_80560061 = 1;
+    ++*(volatile int *)&lbl_80560068;
 }
 #pragma scheduling on
 #pragma pop
