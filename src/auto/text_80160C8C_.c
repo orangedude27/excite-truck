@@ -959,7 +959,7 @@ extern "C" void advanceContestSubTask(void) {
     }
 }
 #pragma cplusplus on
-extern "C" void dispatchChallengeSubTask(s32 action, s32 index, s32 value) {
+/* Forward (action, index, value) to the active contest entry's virtual dispatch at vtable+0x40; no-op when none is active. */ extern "C" void dispatchChallengeSubTask(s32 action, s32 index, s32 value) {
     /* Forwards three arguments to the active challenge sub-task's virtual dispatch at vtable+0x40; does nothing if none is active. */
     struct ChallengeSubTask {
         virtual void v0();
