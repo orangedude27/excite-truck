@@ -2898,12 +2898,12 @@ extern "C" void *destroyNodePoolOwner(void *self, s32 deleteFlag) {
 }
 #pragma cplusplus reset
 
-s32 freeObjectIfRequested(s32 object, s32 deleteFlag) {
+/* Free the ring-heap object through MemFreeRing when the delete flag is set, then return the (possibly freed) pointer; deleting-destructor helper used as an array deleter. */ s32 freeObjectIfRequested(s32 obj, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
-        fn_80128668((void *)object);
+    if (obj != 0 && deleteFlag > 0) {
+        fn_80128668((void *)obj);
     }
-    return object;
+    return obj;
 }
 
 extern s32 deleteTextEntryRecord(s32, s32);
