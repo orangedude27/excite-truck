@@ -3346,7 +3346,7 @@ extern "C" f32 fn_800EF9F8(void* seqPlayer) {
     return *(f32*)((u8*)seqPlayer + 0x40);
 }
 
-extern "C" void setField44Atomic(void* object, f32 value) {
+extern "C" void setSeqPlayerParam0x44Atomic(void* object, f32 value) {
     /* Set the float field at offset 0x44 of object with interrupts disabled. */
     u32 level;
     level = OSDisableInterrupts();
@@ -3354,7 +3354,7 @@ extern "C" void setField44Atomic(void* object, f32 value) {
     OSRestoreInterrupts(level);
 }
 
-/* Returns the f32 field at offset 0x44 of a sequence player (the value set by setField44Atomic). */
+/* Returns the f32 field at offset 0x44 of a sequence player (the value set by setSeqPlayerParam0x44Atomic). */
 extern "C" f32 fn_800EFA40(void* seqPlayer) {
     return *(f32*)((u8*)seqPlayer + 0x44);
 }
