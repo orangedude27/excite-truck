@@ -13,7 +13,7 @@ extern signed char gTwoPlayerMode;
 extern unsigned int nextRandom(void);
 extern void shutdownStuntCarEffects(void);
 extern void shutdownEffectSystem(void);
-extern void fn_802A7C24(void);
+extern void shutdownCarMarkerText(void);
 extern void releaseLensFlareSystem(void);
 extern void shutdownWeatherResources(void);
 extern void releaseDecalDisplay(void);
@@ -261,7 +261,7 @@ void initGameSubsystems(s32 initOptions) {
        in resetAllEffectSystems/startupGameSubsystems). */
     shutdownStuntCarEffects();
     shutdownEffectSystem();
-    fn_802A7C24();
+    shutdownCarMarkerText();
     releaseLensFlareSystem();
     shutdownWeatherResources();
     releaseDecalDisplay();
@@ -328,7 +328,7 @@ extern void setRandomSeed(void *);
 extern signed char gTwoPlayerMode;
 extern void shutdownStuntCarEffects(void);
 extern void shutdownEffectSystem(void);
-extern void fn_802A7C24(void);
+extern void shutdownCarMarkerText(void);
 extern void releaseLensFlareSystem(void);
 extern void shutdownWeatherResources(void);
 extern void releaseDecalDisplay(void);

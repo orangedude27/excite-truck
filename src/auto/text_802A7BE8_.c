@@ -26,7 +26,7 @@ void fn_802A7BE8(void) {
     #undef sRankFont
 }
 
-void fn_802A7C24(void) {
+void shutdownCarMarkerText(void) {
     #define sRankFont          lbl_8055F8BC
     #define gCarMarkerArtSet   lbl_8055F8C0
     #define GTexBlock_release  releaseFontBlock
