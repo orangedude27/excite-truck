@@ -63,7 +63,7 @@ s32 fn_802494F8(s32 object, s32 deleteFlag) {
     return object;
 }
 
-s32 fn_80249538(s32 object, s32 deleteFlag) {
+s32 safeDeleteObject7(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
