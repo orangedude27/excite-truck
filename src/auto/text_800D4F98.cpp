@@ -5134,7 +5134,7 @@ extern "C" void* GetFont__Q36nw4hbm3lyt24MultiArcResourceAccessorFPc(void *acces
 
 /* nw4hbm::lyt::Bounding vtable: destructor, CalculateMtx, Draw, DrawSelf, Animate, ... */
 #define BoundingVtable lbl_8031F540
-extern "C" void* fn_800D57AC(void* self, const void* resPane) {
+extern "C" void* constructBounding(void* self, const void* resPane) {
     /* Construct an nw4hbm::lyt::Bounding: init the base Pane from a res::Pane, then install the Bounding vtable. */
     __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(self, resPane);
     *(const char**)self = BoundingVtable;
