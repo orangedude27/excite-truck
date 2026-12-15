@@ -3147,12 +3147,12 @@ extern "C" void freeRingAllocBlock(int);
 }
 #pragma pop
 #pragma cplusplus reset
-int freeIfDeleting(int object, int deleteFlag) {
+/* Free obj with MemFreeRing when deleting, then return it. */ int freeIfDeleting(int obj, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (obj != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return obj;
 }
 
 /* One "PhysPath_ASE" action-sequence element (its name table is lbl_80338928 and
