@@ -173,7 +173,7 @@ extern const char sItemNameFormat[3];
 
 #pragma push
 #pragma cplusplus on
-extern "C" void destroyJointPool(void) {
+/* Delete the global Joint Pool object (deleting destructor) and clear its pointer. */ extern "C" void destroyJointPool(void) {
     /* Destroy the global Joint Pool object (deleting destructor) and clear its pointer. */
     class Obj {
     public:
