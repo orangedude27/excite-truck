@@ -312,7 +312,7 @@ void initCreditsEffectItem(void *arg0) {
 }
 
 /* Initializes a credits page item that references the active timer/fade object. */
-void initCreditsRefItem(void *arg0) {
+/* Initialize a credits page item as a reference item pointing at the current credits object. */ void initCreditsRefItem(void *arg0) {
 #define setCreditsItemType fn_80264098
 #define getCreditsTimer fn_80264580
     CreditsItem *item = (CreditsItem *)arg0;
