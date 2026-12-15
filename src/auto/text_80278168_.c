@@ -4,7 +4,7 @@ extern void fn_8000D838(const char *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern void fn_80278210(void);
 extern void fn_8027820C(void);
-extern void fn_8026A600(void);
+extern void initCameraObject(void);
 extern void fn_80144DC8(void);
 extern char cameraBlendRecords[];
 __declspec(section ".sdata") extern char lbl_8055F590[];
@@ -16,6 +16,6 @@ void fn_80278168(void) {
     fn_8000D838(lbl_8055F590);
     fn_8002F53C(base, fn_80278210, 0, 0x50, 4);
     fn_8002F53C(base + 0x188, fn_8027820C, 0, 0x48, 0x30);
-    fn_8002F53C(base + 0xF08, fn_8026A600, 0, 0x228, 4);
+    fn_8002F53C(base + 0xF08, initCameraObject, 0, 0x228, 4);
     fn_8002F53C(base + 0x17A8, fn_80144DC8, 0, 0x30, 4);
 }
