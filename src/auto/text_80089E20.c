@@ -3446,7 +3446,7 @@ extern void forward_peer_data(void *, void *);
 extern void l2cu_process_our_cfg_req(void *, void *);
 extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
 extern void l2cu_save_cfg_qos(void *, void *);
-extern void fn_8008EF90(void *, void *);
+extern void l2cu_save_our_cfg_qos(void *, void *);
 void fn_80089E40(void *ccb, u8 event, void *eventData) {
     /* Dispatch an L2CAP channel event to the handler for the CCB's current state. */
     u32 channelState = *(u32 *)((u8 *)ccb + 4);

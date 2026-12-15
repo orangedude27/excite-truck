@@ -18908,7 +18908,7 @@ extern void forward_peer_data(void *, void *);
 extern void l2cu_process_our_cfg_req(void *, void *);
 extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
 extern void l2cu_save_cfg_qos(void *, void *);
-extern void fn_8008EF90(void *, void *);
+extern void l2cu_save_our_cfg_qos(void *, void *);
 void fn_80089E40(void *ccb, u8 event, void *eventData) {
     /* Dispatch an L2CAP channel event to the handler for the CCB's current state. */
     u32 channelState = *(u32 *)((u8 *)ccb + 4);
@@ -19333,7 +19333,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
         break;
 
     case L2CEVT_L2CA_CONFIG_RSP:                    /* Upper layer config response */
-        fn_8008EF90(p_ccb, (void *)p_cfg);
+        l2cu_save_our_cfg_qos(p_ccb, (void *)p_cfg);
         ((tL2C_CCB_VIEW *)p_ccb)->config_done |= IB_CFG_DONE;
         if (((tL2C_CCB_VIEW *)p_ccb)->config_done & OB_CFG_DONE)
         {
@@ -21687,7 +21687,7 @@ void l2cu_process_our_cfg_req(void *p_ccb, void *p_cfg) {
 }
 
 /* Save the negotiated L2CAP QoS into the CCB's "our config" when the config reply carries a flow spec: copy three 32-bit words from cfg+8 into ccb+0x40. */
-void fn_8008EF90(void *p_ccb, void *p_cfg) {
+void l2cu_save_our_cfg_qos(void *p_ccb, void *p_cfg) {
     struct FlowSpecPair { u32 first, second; };
     u8 *ccb = (u8 *)p_ccb;
     u8 *cfg = (u8 *)p_cfg;

@@ -3854,7 +3854,7 @@ extern void forward_peer_data(void *, void *);
 extern void l2cu_process_our_cfg_req(void *, void *);
 extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
 extern void l2cu_save_cfg_qos(void *, void *);
-extern void fn_8008EF90(void *, void *);
+extern void l2cu_save_our_cfg_qos(void *, void *);
 
 extern char lbl_80318580[];
 extern char lbl_803185A8[];
