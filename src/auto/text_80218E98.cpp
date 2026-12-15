@@ -1621,7 +1621,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021A650(void *self, 
 }
 
 extern "C" void releaseBackgroundQuad(s32);
-extern "C" void fn_8021A744(void *widget) {
+extern "C" void releaseCursorIconWidget(void *widget) {
     /* Release this cursor-bound icon widget's cached display object (the
        graphic handle at +0x244) and clear the slot. */
     releaseBackgroundQuad(*(s32 *)((u8 *)widget + 0x244));
