@@ -24,7 +24,7 @@ public:
     virtual void m6(int);
 };
 #pragma cplusplus off
-extern void copyTransformFields(void *, void *);
+extern void copyTransformFields();
 extern void appendInitRecord(void*, s32);
 extern u8 gSeqHeapVTable[];
 
