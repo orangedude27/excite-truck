@@ -107,11 +107,11 @@ void fn_80215F04(VtblObject *obj) {
 }
 #pragma scheduling on
 /* Return value if non-zero and count > 0 (side effect via Notify/Trigger); otherwise just return value. */
-s32 freeGlobalCppObjectOnDeleteFlag(s32 value, s32 count) {
-    if (value != 0 && count > 0) {
+/* CodeWarrior deleting-destructor thunk for a global object: free the C++ object through the ring free helper (fn_80128668) when the delete flag is positive, then return it. */ s32 freeGlobalCppObjectOnDeleteFlag(s32 object, s32 deleteFlag) {
+    if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return value;
+    return object;
 }
 
 /* If value is non-zero and count is positive, perform a side-effect callback; return value unchanged. */
