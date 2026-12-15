@@ -5327,7 +5327,7 @@ int fn_80070B24(int status) {
     return callback(1);
 }
 
-void initBteLayers(void) {
+/* Bring up the BTE/BTA Bluetooth stack: reset the BTU task state (idle, no dropped ticks), initialise the core layers (BTM/L2CAP/SDP) and enabled profiles (RFCOMM/GAP/HID), then the BTA system. */ void initBteLayers(void) {
     /* Bring up the BTE/BTA Bluetooth stack: reset the BTU task state (idle, no
      * dropped ticks), then initialise the core layers (BTM/L2CAP/SDP), the
      * enabled profiles (RFCOMM/GAP/HID) and finally the BTA system. */
