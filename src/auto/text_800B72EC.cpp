@@ -5311,7 +5311,7 @@ extern "C" const char sdCardMessages[];
 extern "C" s32 readSdCardScr(void *, s32 *);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 
-extern "C" void closeSdCardDevice(void* ctx) {
+/* Closes the SD card device's IOS handle (offset 0), clears its state word at 0x24, and invalidates the handle to -1. */ extern "C" void closeSdCardDevice(void* ctx) {
     /* Close IOS device handle stored at offset 0, clear state at 0x24, and invalidate handle to -1. */
     *(s32*)((u8*)ctx + 0x24) = 0;
     IOS_Close(*(s32*)ctx);
