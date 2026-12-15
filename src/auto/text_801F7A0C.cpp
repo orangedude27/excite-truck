@@ -1435,7 +1435,7 @@ get_node:
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *createAndLinkPlacedObject(void *node) {
+/* Create a placed object from the given node and push it onto the global placed-object list. */ extern "C" void *createAndLinkPlacedObject(void *node) {
     /* Create a placed object from the given node and push it onto the global
      * placed-object list (placedObjectList). */
     void *placedObj = createPlacedObject(node, 0, 1);
