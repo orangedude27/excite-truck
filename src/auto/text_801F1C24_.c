@@ -1817,7 +1817,7 @@ extern int MlistAddDrawEntry(int, void *);
 extern unsigned char lbl_8033AAB8[];
 extern unsigned char gFacingDrawEntryVTable[];
 extern unsigned char gDrawEntryPoolTag[];
-int deleteWaterObject(int object, int deleteFlag) {
+/* CodeWarrior scalar deleting destructor of the (unsupported) Water object: hands it to operator delete (fn_80128668 = MemFreeRing source 3) when the delete flag is positive, then returns it. Class inferred from the neighbouring Water methods. */ int deleteWaterObject(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
