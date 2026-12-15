@@ -6152,7 +6152,6 @@ tail:
     }
     return (int)dstArg;
 }
-#pragma optimize_for_size reset
 extern "C" s32 strLenBytes(s32 str) {
     /* strlen: return the number of bytes before the NUL terminator of str. */
     s8 *start = (s8 *)str;
