@@ -465,7 +465,7 @@ extern int bteInitStack(void);
 extern void GKIDisable(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
-extern void fn_800716B0(void *, s32, void *);
+extern void stopProtocolTimer(void *, s32, void *);
 extern u8 fn_80089E20(u8);
 extern u8 fn_80096670(u8);
 extern void SCInit(void);
@@ -2865,7 +2865,7 @@ extern void fn_80071510(void *p_cb, s32 period, u8 timer_id);
 #define TICKS_PER_SEC      100
 #define GKI_MS_TO_TICKS(x) ((x) / (1000 / TICKS_PER_SEC))
 
-extern void fn_800716B0(void *p_queue, s32 p_tle, void *p_sys_cb);
+extern void stopProtocolTimer(void *p_queue, s32 p_tle, void *p_sys_cb);
 
 
 extern void bta_hh_free_buf(void *arg0);

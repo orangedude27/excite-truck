@@ -465,7 +465,7 @@ extern int bteInitStack(void);
 extern void GKIDisable(void);
 extern void fn_8006EB88(void);
 extern void fn_80071508(u8);
-extern void fn_800716B0(void *, s32, void *);
+extern void stopProtocolTimer(void *, s32, void *);
 extern u8 fn_80089E20(u8);
 extern u8 fn_80096670(u8);
 extern void SCInit(void);
@@ -5749,9 +5749,9 @@ void fn_80071450(void *msg) {
 }
 
 /* Stops a BTA system timer by removing the given timer-list entry from the
- * system control block's ptim queue (fn_800716B0 stops the timer if it empties). */
+ * system control block's ptim queue (stopProtocolTimer stops the timer if it empties). */
 void fn_8007148C(s32 p_tle) {
-    fn_800716B0((void **)((u8 *)&lbl_803C0AD8 + 0x68), p_tle, &lbl_803C0AD8);
+    stopProtocolTimer((void **)((u8 *)&lbl_803C0AD8 + 0x68), p_tle, &lbl_803C0AD8);
 }
 
 /* BTA system start timer: schedule p_tle with event 'type' after 'timeout' ms on the BTA system protocol timer. */
@@ -11906,7 +11906,7 @@ void ptim_start_timer(tPTIM_CB *p_cb, TIMER_LIST_ENT *p_tle, UINT16 type, INT32 
 
 /* Stop a protocol timer: remove its entry from the queue and, if the queue is
    now empty, stop the periodic GKI tick timer. */
-void fn_800716B0(void *p_queue, s32 p_tle, void *p_sys_cb) {
+void stopProtocolTimer(void *p_queue, s32 p_tle, void *p_sys_cb) {
     GKI_remove_from_timer_list(p_queue, (TIMER_LIST_ENT *)p_tle);
     if (((tPTIM_CB *)p_queue)->timer_queue.p_first == NULL) {
         GKI_stop_timer(((tPTIM_CB *)p_queue)->timer_id);
