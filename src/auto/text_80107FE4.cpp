@@ -224,12 +224,12 @@ get_next:
 #pragma pop
 /* nw4hbm::ut::ResFont::ResFont(): initialize a ResFont in place by running the
    detail::ResFontBase base constructor, then install the ResFont vtable. */
-extern "C" void* __ct__Q36nw4hbm2ut7ResFontFRCQ36nw4hbm2ut7ResFont(void* self, const void* baseInitArg) {
+/* nw4hbm::ut::ResFont copy constructor: initialize the new font from `sourceFont` via the ResFontBase base constructor, then install the ResFont vtable. */ extern "C" void* __ct__Q36nw4hbm2ut7ResFontFRCQ36nw4hbm2ut7ResFont(void* thisFont, const void* sourceFont) {
 #define ResFontBase_ctor constructResFontBase /* nw4hbm::ut::detail::ResFontBase::ResFontBase */
 #define ResFont_vtable lbl_803290E8
-    ResFontBase_ctor(self, baseInitArg);
-    *(const char**)self = ResFont_vtable;
-    return self;
+    ResFontBase_ctor(thisFont, sourceFont);
+    *(const char**)thisFont = ResFont_vtable;
+    return thisFont;
 #undef ResFontBase_ctor
 #undef ResFont_vtable
 }
