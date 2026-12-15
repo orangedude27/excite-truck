@@ -13,30 +13,60 @@ extern void deleteObjectIfFlagged(void);
 extern unsigned char lbl_804A21E8[];
 __declspec(section ".sdata") extern unsigned char lbl_8055F628[];
 extern int lbl_8055F630;
-void fn_8027AB54(void) {
-    register unsigned int *base asm("r29") = (unsigned int *)lbl_804A21E8;
-    register unsigned int zero asm("r30");
-    register unsigned int *record asm("r6");
-    register void (*dtor)(void) asm("r31");
-    register unsigned char *object asm("r3");
-    unsigned char *last;
-    fn_8000D838(lbl_8055F628);
-    zero = 0;
-    record = base;
-    base[0] = zero;
-    object = (unsigned char *)base + 0x5A4;
-    record[2] = zero;
-    record[1] = 0x7B;
-    dtor = deleteObjectIfFlagged;
-    record[3] = zero;
-    record[4] = zero;
-    lbl_8055F630 = 0x7F000000;
-    *(unsigned int *)(object + 0x30) = zero;
-    __register_global_object(object, dtor, (unsigned char *)base + 0x598);
-    object = (unsigned char *)base + 0x5E4;
-    *(unsigned int *)(object + 0x30) = zero;
-    __register_global_object(object, dtor, (unsigned char *)base + 0x5D8);
-    last = (unsigned char *)base + 0x1CF8;
-    last += 0x0C;
-    resetEventContext(last);
+
+typedef struct Last8027AB54 {
+    unsigned char unk_00[0x0C];
+    unsigned int unk_0C;
+} Last8027AB54;
+
+static unsigned int sState_804A21E8[5];
+static unsigned char sPad1_804A21FC[0x598 - 0x14];
+static unsigned int sDtor1_804A2780[3];
+static Obj8027AB54 sObj1_804A278C;
+static unsigned int sDtor2_804A27C0[3];
+static Obj8027AB54 sObj2_804A27CC;
+static unsigned char sPad2_804A2800[0x1CF8 - 0x618];
+static Last8027AB54 sLast_804A3EE0;
+
+static inline void initState_8027AB54(unsigned int *p) {
+    p[2] = 0;
+    p[1] = 0x7B;
+    p[3] = 0;
+    p[4] = 0;
 }
+
+static inline void initObj_8027AB54(Obj8027AB54 *obj) {
+    obj->unk_30 = 0;
+}
+
+static inline void initLast_8027AB54(Last8027AB54 *last) {
+    resetEventContext(&last->unk_0C);
+}
+#pragma push
+#pragma scheduling 603
+#pragma opt_propagation off
+void fn_8027AB54(void) {
+    unsigned char *base = lbl_804A21E8;
+    unsigned int *state = (unsigned int *)base;
+    unsigned int *record;
+    Obj8027AB54 *obj;
+    unsigned char *last;
+
+    fn_8000D838(lbl_8055F628);
+    state[0] = 0;
+    record = state;
+    record[2] = 0;
+    record[1] = 0x7B;
+    record[3] = 0;
+    record[4] = 0;
+    lbl_8055F630 = 0x7F000000;
+    obj = (Obj8027AB54 *)(base + 0x5A4);
+    obj->unk_30 = 0;
+    __register_global_object(obj, deleteObjectIfFlagged, base + 0x598);
+    obj = (Obj8027AB54 *)(base + 0x5E4);
+    obj->unk_30 = 0;
+    __register_global_object(obj, deleteObjectIfFlagged, base + 0x5D8);
+    last = base + 0x1CF8;
+    resetEventContext(last + 0x0C);
+}
+#pragma pop
