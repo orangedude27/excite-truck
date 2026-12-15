@@ -1067,16 +1067,13 @@ extern s32 gUiTextScaleDivisor;
     return gUITextScale * (value * glyphHeight);
 }
 #pragma pop
-/* Scale an integer value by the default UI font's metric using fixed point:
- * (value * fontMetric) / scaleDivisor. Integer counterpart of scaledTextWidthFixed. */
+/* Scale an integer value by the default UI font's glyph height using fixed point:
+ * (value * fontGlyphHeight(gDefaultUiFont)) / gUiTextScaleDivisor. */
 s32 scaleByFontMetric(s32 value) {
-#define gDefaultFont gDefaultUiFont
-#define gScaleDivisor gUiTextScaleDivisor
-#define getFontMetric fontGlyphHeight
-    return (s32)(value * getFontMetric(gDefaultFont)) / (s32)gScaleDivisor;
-#undef getFontMetric
-#undef gDefaultFont
-#undef gScaleDivisor
+    extern s32 fontGlyphHeight(s32);
+    extern s32 gDefaultUiFont;
+    extern s32 gUiTextScaleDivisor;
+    return (s32)(value * fontGlyphHeight(gDefaultUiFont)) / (s32)gUiTextScaleDivisor;
 }
 
 extern s32 fontGlyphHeight(s32);
