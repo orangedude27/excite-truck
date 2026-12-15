@@ -28501,7 +28501,7 @@ s32 IUSB_ReadIntrMsgAsync_dup(s32 fd, u32 endpoint, u32 length, void* buffer,
                            callback, callbackArg, TRUE);
 }
 
-s32 IUSB_ReadBlkMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer,
+s32 IUSB_ReadBlkMsgAsync_dup(s32 fd, u32 endpoint, u32 length, void* buffer,
                          void (*callback)(void), void* callbackArg) {
     /* Asynchronously read a USB bulk message into buffer (invalidated before transfer). */
     DCInvalidateRange(buffer, length);
