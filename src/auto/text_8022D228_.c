@@ -588,7 +588,7 @@ void interpolateGaugeValue(void *gauge, float t) {
     *(int *)*(int **)((char *)gauge + 4) = base + (int)(t * (float)(*(int *)((char *)gauge + 0xC) - base));
 }
 
-int fn_8022E064(int object, int deleteFlag) {
+int deleteIntGauge(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
