@@ -569,14 +569,15 @@ void releaseTextureRef(int arg0)
     ((void (*)(int)) drFreeTexture)(entry[0x28 / 4]);
   }
 }
-/* Release one reference to a texture slot (the matching counterpart to releaseTextureRef's non-cached release path); on the final reference, clear the slot's resource handle at +0x2C and free its GPU texture object at +0x28 via drFreeTexture. */ void releaseCachedTextureRef(int slotIndex) {
+/* Release one reference to a cached texture slot: drop its ref count and, on
+ * the last reference, clear its resource handle (+0x2C) and free its GPU
+ * texture object (+0x28). */
+void releaseCachedTextureRef(int slotIndex) {
     int *textureSlot;
     int refCount;
-#define gTextureSlots gTextureSlotTable
-    /* Release a texture slot reference; on the last one, drop its resource handle and GPU texture object. */
     if (slotIndex == -1)
         return;
-    textureSlot = (int *)(gTextureSlots + slotIndex * 0x4C);
+    textureSlot = (int *)(gTextureSlotTable + slotIndex * 0x4C);
     refCount = --textureSlot[0];
     if (refCount != 0)
         return;
@@ -584,7 +585,6 @@ void releaseTextureRef(int arg0)
         return;
     textureSlot[0x2C / 4] = 0;
     ((void (*)(int))drFreeTexture)(textureSlot[0x28 / 4]);
-#undef gTextureSlots
 }
 
 /* Invalidate the last-bound texture-slot cache so the next texSelectSlot rebinds even an unchanged slot. */
