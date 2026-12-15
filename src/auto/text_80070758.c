@@ -5915,7 +5915,7 @@ void fn_8007301C(void *pSecEvent) {
     if (*pSecCback != 0) (*pSecCback)(0, pSecEvent);
 }
 
-void fn_80073044(u8 *pData) {
+void btaDmSignalStrength(u8 *pData) {
     /* Start or stop periodic RSSI/link-quality polling from a signal-strength request. */
     if (pData[0xC] != 0) {
         lbl_803C0C14[0x6C] = pData[8];
