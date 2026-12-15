@@ -74,7 +74,7 @@ void fn_802B0710(void);
 
 /* Releases a texture handle slot: if it holds a valid handle, decrements/frees
  * the texture via releaseTextureRef and resets the slot to the invalid handle (-2). */
-void fn_802B0690(int *handleSlot) {
+void releaseTextureHandleSlot(int *handleSlot) {
     int handle = *handleSlot;
     if (handle != -2) {
         releaseTextureRef(handle);
@@ -232,7 +232,7 @@ __declspec(section ".data") extern MaterialEntryList gMaterialEntryList;
 void clearEntryList(void) {
     /* Clears the global pool and destroys all entries in gMaterialEntryList, releasing nested handles/rows and freeing each object. */
     extern void __array_delete(void *, void *, int, int);
-    extern void fn_802B0690(int *);
+    extern void releaseTextureHandleSlot(int *);
     extern void fn_802B0874(void);
     extern void fn_80128668(void *);
     void *entry;
@@ -254,9 +254,9 @@ void clearEntryList(void) {
         if (entry != 0) {
             for (rowIndex = 0, rowOffset = 0; rowIndex < *(int *)((char *)entry + 0x10); rowOffset += 0x80, rowIndex++) {
                 row = *(char **)((char *)entry + 0xc) + rowOffset;
-                fn_802B0690((int *)(row + 0x7c));
+                releaseTextureHandleSlot((int *)(row + 0x7c));
                 for (itemIndex = 0, itemOffset = 0; itemIndex < *(int *)(row + 8); itemOffset += 0x10, itemIndex++) {
-                    fn_802B0690((int *)(*(char **)(row + 4) + itemOffset));
+                    releaseTextureHandleSlot((int *)(*(char **)(row + 4) + itemOffset));
                 }
                 *(int *)(row + 8) = 0;
             }
@@ -264,8 +264,8 @@ void clearEntryList(void) {
             if (*(int *)((char *)entry + 8) == *(int *)((char *)entry + 4)) {
                 *(int *)((char *)entry + 8) = -2;
             }
-            fn_802B0690((int *)((char *)entry + 4));
-            fn_802B0690((int *)((char *)entry + 8));
+            releaseTextureHandleSlot((int *)((char *)entry + 4));
+            releaseTextureHandleSlot((int *)((char *)entry + 8));
             if ((char *)entry + 0x324 != 0) {
                 if ((char *)entry + 0x324 != 0) {
                     *(int *)((char *)entry + 0x324) = 0;
