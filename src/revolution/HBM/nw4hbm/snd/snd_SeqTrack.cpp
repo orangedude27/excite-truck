@@ -377,9 +377,10 @@ void SeqTrack::SetPan(f32 pan) {
     mExtPan = pan;
 }
 
-void SeqTrack::SetSurroundPan(f32 param1) {
+// Sets the track's extra surround pan under an interrupt lock, so the sound thread sees a consistent value.
+void SeqTrack::SetSurroundPan(f32 pan) {
     ut::AutoInterruptLock lock;
-    mExtSurroundPan = param1;
+    mExtSurroundPan = pan;
 }
 
 void SeqTrack::SetPanRange(f32 param1) {
