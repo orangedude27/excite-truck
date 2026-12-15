@@ -412,15 +412,17 @@ check:
     return dest;
 }
 #pragma pop
-void *destroyNameTable(void *arg0, int arg1) {
-#define mCount ((char *)arg0 + 0x40)
+/* Deleting destructor of a name table (the fixed 0x10-byte-slot table that
+ * stringListInitNames fills, count word at +0x40): clear the count, then hand the
+ * table to the C++ delete entry point (fn_80128668) when deleteFlag > 0. */
+void *destroyNameTable(void *table, int deleteFlag) {
+#define mCount ((char *)table + 0x40)
 #define DeleteObject fn_80128668
-    /* Reset the object's count to zero and optionally delete it, returning the object. */
-    if (arg0 != 0) {
+    if (table != 0) {
         *(int *)mCount = 0;
-        if (arg1 > 0) DeleteObject();
+        if (deleteFlag > 0) DeleteObject();
     }
-    return arg0;
+    return table;
 #undef mCount
 #undef DeleteObject
 }
