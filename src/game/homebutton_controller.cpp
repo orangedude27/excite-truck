@@ -15,7 +15,7 @@ extern "C" u32 OSGetAlarmUserData(void* alarm);
 #pragma small_data off
 extern "C" u8 lbl_80407780_table[4];
 #pragma pop
-extern "C" u32 fn_80060C7C(void* p);
+extern "C" u32 WPADiIsSpeakerEnabled(void* p);
 extern "C" u32 fn_80060CC0(void* p, u32 a, u32 b);
 extern "C" void WPADSetSamplingCallback(void* p, void* cb);
 extern "C" void WPADSetSamplingCallback_800603D0(void* p, void* cb);
@@ -38,7 +38,7 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
     Controller* self = ((Controller * (*)[1])&lbl_80407780_table)[0][idx];
     void* obj = self->m_pad;
 
-    if (fn_80060C7C(obj)) {
+    if (WPADiIsSpeakerEnabled(obj)) {
         fn_80060CC0(obj, 3, 0);
     }
 

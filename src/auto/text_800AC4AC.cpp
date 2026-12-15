@@ -569,7 +569,7 @@ extern "C" u8 lbl_80407600[];
 extern "C" u8 lbl_8055DDA8[];
 extern "C" f32 lbl_80560E40;
 extern "C" f32 lbl_80560E3C;
-extern "C" s32 fn_80060C7C(void*);
+extern "C" s32 WPADiIsSpeakerEnabled(void*);
 class D0BA4Dispatch { public: virtual ~D0BA4Dispatch(); virtual void vf1(); virtual void vf2(); virtual void vf3(D0BA4Dispatch *); };
 typedef void (*Unk800B7E18Callback)(u8);
 extern "C" Unk800B7E18Callback sStatusCallbacks[];
@@ -7461,7 +7461,7 @@ extern "C" void fn_800D1204(void* control, f32 value);
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
 extern "C" OSTime OSGetTime(void);
-extern "C" s32 fn_80060C7C(void *);
+extern "C" s32 WPADiIsSpeakerEnabled(void *);
 extern "C" void playRemoteSpeakerSound(void *spk, void *unused, s32 soundId);
 
 
@@ -8755,7 +8755,7 @@ extern "C" void fn_800CA064(void) {
     u8 *base = (u8 *)gHomeButton;
     s32 index = (s32)(userData >> 16);
     u32 low = userData & 0xFFFF;
-    if (fn_80060C7C((void *)index) == 0 ||
+    if (WPADiIsSpeakerEnabled((void *)index) == 0 ||
         ((s32 (*)(void *))fn_800D1548)(*(void **)(base + index * 4 + 0x254)) == 0) {
         u32 ticks;
         u32 period;
@@ -9781,7 +9781,7 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
 extern s32 lbl_8055DDD4;
 extern "C" f32 lbl_80560E40;
 extern "C" f32 lbl_80560E3C;
-  extern "C" s32 fn_80060C7C(void*);
+  extern "C" s32 WPADiIsSpeakerEnabled(void*);
   extern "C" s32 sNandSlotLock;
   extern "C" s32 pfkGetSemaphore(s32);
   extern "C" s32 pfkReleaseSemaphore(s32);

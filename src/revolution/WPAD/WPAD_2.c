@@ -4498,7 +4498,7 @@ void* fn_80060784(void) {
 }
 
 /* Returns the connection state for the given WPAD channel (field at +0x77C). */
-u32 fn_80060C7C(s32 chan) {
+u32 WPADiIsSpeakerEnabled(s32 chan) {
 #define s_wpadControlBlocks gWPADCBs
     WPADCB* controlBlock = s_wpadControlBlocks[chan];
     BOOL interrupts = OSDisableInterrupts();

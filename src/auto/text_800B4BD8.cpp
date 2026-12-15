@@ -619,7 +619,7 @@ extern "C" u8 lbl_80407600[];
 extern "C" u8 lbl_8055DDA8[];
 extern "C" f32 lbl_80560E40;
 extern "C" f32 lbl_80560E3C;
-extern "C" s32 fn_80060C7C(void*);
+extern "C" s32 WPADiIsSpeakerEnabled(void*);
 class D0BA4Dispatch { public: virtual ~D0BA4Dispatch(); virtual void vf1(); virtual void vf2(); virtual void vf3(D0BA4Dispatch *); };
 typedef void (*Unk800B7E18Callback)(u8);
 extern "C" Unk800B7E18Callback sStatusCallbacks[];
@@ -21151,7 +21151,7 @@ extern "C" void wpadExtensionCallback__Q210homebutton10ControllerFll(s32 chan, s
     case 0xFF:
         controllerEntry = lbl_80407780[chan];
         soundHandle = *(void **)controllerEntry;
-        if (fn_80060C7C(soundHandle) != 0) {
+        if (WPADiIsSpeakerEnabled(soundHandle) != 0) {
             fn_80060CC0(soundHandle, 2, 0);
             alarm = (OSAlarm *)((u8 *)lbl_804076C0 + (s32)soundHandle * 0x30);
             OSSetAlarmUserData(alarm, soundHandle);
@@ -21181,7 +21181,7 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
     void *soundHandle;
     controllerEntry = lbl_80407780[(s32)OSGetAlarmUserData(alarm)];
     soundHandle = *(void **)controllerEntry;
-    if (fn_80060C7C(soundHandle) != 0) fn_80060CC0(soundHandle, 3, 0);
+    if (WPADiIsSpeakerEnabled(soundHandle) != 0) fn_80060CC0(soundHandle, 3, 0);
     *((u8 *)controllerEntry + 0x41) = 0;
 }
 
@@ -21347,7 +21347,7 @@ extern "C" void fn_800D1204(void* control, f32 value) { *(f32*)((u8*)control + 4
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
 extern "C" OSTime OSGetTime(void);
-extern "C" s32 fn_80060C7C(void *);
+extern "C" s32 WPADiIsSpeakerEnabled(void *);
 extern "C" void playRemoteSpeakerSound(void *spk, void *unused, s32 soundId) {
     /* Play a sound on the Wii Remote speaker if not disabled, scaling volume and
      * recording the playback start time once the speaker connection is active. */
@@ -21356,7 +21356,7 @@ extern "C" void playRemoteSpeakerSound(void *spk, void *unused, s32 soundId) {
         f32 volume = *(f32 *)((u8 *)spk + 4);
         Play__Q210homebutton9RemoteSpkFliSc(*(void **)((u8 *)spk + 0x24), *(s32 *)spk, soundId,
             (signed char)(lbl_80560E40 * volume));
-        if (fn_80060C7C(*(void **)spk) != 0) {
+        if (WPADiIsSpeakerEnabled(*(void **)spk) != 0) {
             if (((u8 *)spk)[0x42] == 0) {
                 OSTime now = OSGetTime();
                 *(u32 *)((u8 *)spk + 0x34) = (u32)now;
@@ -21412,7 +21412,7 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
         sound = self->m_channel;
         self->m_soundActive = 0;
         self->m_stopTiming = 0;
-        if (fn_80060C7C((void *)sound) != 0) {
+        if (WPADiIsSpeakerEnabled((void *)sound) != 0) {
             OSAlarm *alarm;
             fn_80060CC0((void *)sound, 2, 0);
             alarm = (OSAlarm *)((u8 *)lbl_804076C0 + sound * 0x30);
@@ -21425,7 +21425,7 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
         }
     } else if (self->m_alarmPending == 0 && WPADGetDeviceHandle(sound) <= 0x55) {
         s32 id = self->m_channel;
-        if (fn_80060C7C((void *)id) != 0) {
+        if (WPADiIsSpeakerEnabled((void *)id) != 0) {
             OSAlarm *alarm;
             u32 ticks;
             fn_80060CC0((void *)id, 2, 0);
@@ -21520,7 +21520,7 @@ extern "C" void fn_800D16C4() {
     register s32 zero = 0;
     register s32 neg1 = -1;
     do {
-        if (*(u32*)(p + 0x50) != 0 && fn_80060C7C((void*)i) != 0) {
+        if (*(u32*)(p + 0x50) != 0 && WPADiIsSpeakerEnabled((void*)i) != 0) {
             s32 lr = OSDisableInterrupts();
             if (WPADCanSendStreamData(i) != 0) {
                 u16 buf[0x28];
@@ -24475,7 +24475,7 @@ extern "C" void fn_800CA064(void) {
     u8 *base = (u8 *)gHomeButton;
     s32 index = (s32)(userData >> 16);
     u32 low = userData & 0xFFFF;
-    if (fn_80060C7C((void *)index) == 0 ||
+    if (WPADiIsSpeakerEnabled((void *)index) == 0 ||
         ((s32 (*)(void *))fn_800D1548)(*(void **)(base + index * 4 + 0x254)) == 0) {
         u32 ticks;
         u32 period;
@@ -27357,7 +27357,7 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
 extern s32 lbl_8055DDD4;
 extern "C" f32 lbl_80560E40;
 extern "C" f32 lbl_80560E3C;
-  extern "C" s32 fn_80060C7C(void*);
+  extern "C" s32 WPADiIsSpeakerEnabled(void*);
   extern "C" s32 sNandSlotLock;
   extern "C" s32 pfkGetSemaphore(s32);
   extern "C" s32 pfkReleaseSemaphore(s32);
