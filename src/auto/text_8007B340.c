@@ -1151,7 +1151,7 @@ extern void rfc_timer_stop(void *);
 extern void rfc_send_rls(void *, u8, s32, u8);
 extern void rfc_check_send_cmd(void *, void *);
 extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
-extern void fn_800916F4(void *, s32, s16 *);
+extern void rfcMxSmExecute(void *, s32, s16 *);
 extern char lbl_803140D0[];
 extern char lbl_80315048[];
 extern u8 lbl_803C0C14[];
@@ -3699,7 +3699,7 @@ extern void RFCOMM_CongestionStatusInd(UINT16 lcid, BOOLEAN is_congested);
 
 /* RFCOMM multiplexer control block (rfc_int.h's tRFC_MCB) as this build lays it
    out; only the fields the multiplexer state machine is known to touch are named.
-   fn_800916F4 dispatches on state, +0x68 is the channel L2CA_DisconnectReq() is
+   rfcMxSmExecute dispatches on state, +0x68 is the channel L2CA_DisconnectReq() is
    called with and +0x62 is the address handed to L2CA_ConnectReq(). */
 typedef struct t_rfc_mcb_view {
     u8  pad_00[0x62];
@@ -3714,7 +3714,7 @@ typedef struct t_rfc_mcb_view {
     u8  peer_ready;     /* +0x71  peer is up on the multiplexer channel */
 } tRFC_MCB_VIEW;
 
-/* Multiplexer states (tRFC_MCB.state, 0..6 is the switch in fn_800916F4) and the
+/* Multiplexer states (tRFC_MCB.state, 0..6 is the switch in rfcMxSmExecute) and the
    events rfc_mx_sm_execute() hands the state handlers. The names are rfc_int.h's
    and its values match this stack: the L2CAP layer's disconnect indication is 14,
    the peer's SABME is 0 and the start response carrying a status word is 7. */
@@ -3739,7 +3739,7 @@ extern void rfc_mx_sm_sabme_wait_ua(void *, s32, void *);
 extern void rfc_mx_sm_state_wait_sabme(void *, s32, void *);
 extern void rfc_mx_sm_state_connected(void *, s32, void *);
 extern void rfc_mx_sm_state_disc_wait_ua(void *, s32, void *);
-extern void fn_800916F4(void *mcb, s32 event, s16 *eventData);
+extern void rfcMxSmExecute(void *mcb, s32 event, s16 *eventData);
 
 
 extern void rfc_mx_sm_state_idle(void *muxControlBlock, s32 event, void *eventData);

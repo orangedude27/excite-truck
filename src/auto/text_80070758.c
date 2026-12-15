@@ -1153,7 +1153,7 @@ extern void rfc_timer_stop(void *);
 extern void rfc_send_rls(void *, u8, s32, u8);
 extern void rfc_check_send_cmd(void *, void *);
 extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
-extern void fn_800916F4(void *, s32, s16 *);
+extern void rfcMxSmExecute(void *, s32, s16 *);
 extern char lbl_803140D0[];
 extern char lbl_80315048[];
 extern u8 lbl_803C0C14[];
@@ -22857,7 +22857,7 @@ void RFCOMM_ConnectInd(BD_ADDR bd_addr, UINT16 lcid, UINT16 psm, UINT8 id) {
         return;
     }
     *(UINT16 *)((u8 *)p_mcb + 0x68) = lcid;
-    fn_800916F4(p_mcb, 0xA, (s16 *)&local_id);
+    rfcMxSmExecute(p_mcb, 0xA, (s16 *)&local_id);
 }
 
 #pragma push
@@ -22890,7 +22890,7 @@ void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
             fn_80070954(0x90000, trace_msg + 0x54, lcid);
     } else {
         *(u16 *)((u8 *)port + 0x68) = lcid;
-        fn_800916F4(port, 9, &status);
+        rfcMxSmExecute(port, 9, &status);
     }
 }
 #pragma pop
@@ -22918,7 +22918,7 @@ void RFCOMM_ConfigInd(u32 arg0, u8 *arg1) {
         if (lbl_803C4828[0x414] >= 1)
             ((void (*)(u32, void *, u32))fn_80070954)(0x90000, trace_msg + 0x70, arg0);
     } else {
-        ((void (*)(void *, u32, u8 *))fn_800916F4)(port, 0xC, arg1);
+        ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(port, 0xC, arg1);
     }
 }
 
@@ -22946,7 +22946,7 @@ void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
         if (lbl_803C4828[0x414] >= 1)
             ((void (*)(u32, void *, u32))fn_80070954)(0x90000, trace_msg + 0x8C, arg0);
     } else {
-        ((void (*)(void *, u32, u8 *))fn_800916F4)(port, 0xB, arg1);
+        ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(port, 0xB, arg1);
     }
 }
 
@@ -22979,7 +22979,7 @@ void RFCOMM_DisconnectInd(u16 arg0, s32 arg1) {
         if (lbl_803C4828[0x414] >= 2)
             fn_80070954(0x90001, messages + 0xA8, arg0);
     } else {
-        fn_800916F4(var_r30, 0xE, 0);
+        rfcMxSmExecute(var_r30, 0xE, 0);
     }
 }
 
@@ -23018,10 +23018,10 @@ void RFCOMM_BufDataInd(u32 lcid, BT_HDR *p_buf) {
 #define RFC_EVENT_UIH        4
 #define RFC_EVENT_BAD_FRAME  50
 #define RFCOMM_MAX_DLCI      61  /* rfcdefs.h: highest DLCI this build handles */
-    /* fn_800916F4 is rfc_mx_fsm.c's rfc_mx_sm_execute(), which dispatches an event
+    /* rfcMxSmExecute is rfc_mx_fsm.c's rfc_mx_sm_execute(), which dispatches an event
        to the handler of the multiplexer's state; rfc_int.h is not part of this
        unit, so its name is spelled out here. */
-#define rfc_mx_sm_execute fn_800916F4
+#define rfc_mx_sm_execute rfcMxSmExecute
 
     /* tRFC_MCB (port_int.h) as this build lays it out; only the fields read here
        are named. */
@@ -23190,7 +23190,7 @@ void fn_800916D8(void *p_mcb, u32 lcid) {
 
 /* RFCOMM multiplexer control block (rfc_int.h's tRFC_MCB) as this build lays it
    out; only the fields the multiplexer state machine is known to touch are named.
-   fn_800916F4 dispatches on state, +0x68 is the channel L2CA_DisconnectReq() is
+   rfcMxSmExecute dispatches on state, +0x68 is the channel L2CA_DisconnectReq() is
    called with and +0x62 is the address handed to L2CA_ConnectReq(). */
 typedef struct t_rfc_mcb_view {
     u8  pad_00[0x62];
@@ -23205,7 +23205,7 @@ typedef struct t_rfc_mcb_view {
     u8  peer_ready;     /* +0x71  peer is up on the multiplexer channel */
 } tRFC_MCB_VIEW;
 
-/* Multiplexer states (tRFC_MCB.state, 0..6 is the switch in fn_800916F4) and the
+/* Multiplexer states (tRFC_MCB.state, 0..6 is the switch in rfcMxSmExecute) and the
    events rfc_mx_sm_execute() hands the state handlers. The names are rfc_int.h's
    and its values match this stack: the L2CAP layer's disconnect indication is 14,
    the peer's SABME is 0 and the start response carrying a status word is 7. */
@@ -23231,7 +23231,7 @@ extern void rfc_mx_sm_state_wait_sabme(void *, s32, void *);
 extern void rfc_mx_sm_state_connected(void *, s32, void *);
 extern void rfc_mx_sm_state_disc_wait_ua(void *, s32, void *);
 /* Dispatches an RFCOMM multiplexer event to the handler for its current state. */
-void fn_800916F4(void *mcb, s32 event, s16 *eventData) {
+void rfcMxSmExecute(void *mcb, s32 event, s16 *eventData) {
     switch (((u8 *)mcb)[0x6c]) {
     case RFC_MX_STATE_IDLE:
         rfc_mx_sm_state_idle(mcb, event, eventData);
@@ -24425,7 +24425,7 @@ void fn_800934D8(void *p_mcb, s16 startStatus) {
     s16 statusWord;
 
     statusWord = startStatus;
-    fn_800916F4(p_mcb, RFC_MX_EVENT_START_RSP, &statusWord);
+    rfcMxSmExecute(p_mcb, RFC_MX_EVENT_START_RSP, &statusWord);
 }
 
 void RFCOMM_DlcEstablishReq(void *p_mcb, u8 dlci) {
@@ -25430,7 +25430,7 @@ void rfc_check_mcb_active(void *p_mcb) {
     }
     if (mcb[0x74] != 0) {
         mcb[0x74] = 0;
-        fn_800916F4(p_mcb, 8, 0);
+        rfcMxSmExecute(p_mcb, 8, 0);
         return;
     }
     if (lbl_803C4828[0x414] >= 4) {
@@ -25445,12 +25445,12 @@ void fn_80095518(void *p_tle) {
     /* RFCOMM timer callback (BTE rfcomm_process_timeout): the TIMER_LIST_ENT's event
        field (+0x14) holds the BTU timer type. For a port timer (12) dispatch a timeout
        to the port state machine, and for an MFC timer (11) to the multiplexer state
-       machine (fn_800916F4); use the entry's param (+0x10) as the state-machine object. */
+       machine (rfcMxSmExecute); use the entry's param (+0x10) as the state-machine object. */
     s32 timerType = (s32)*(u16 *)((u8 *)p_tle + 0x14);
     if (timerType != 12) {
         if (timerType >= 12) return;
         if (timerType < 11) return;
-        fn_800916F4(*(void **)((u8 *)p_tle + 0x10), 5, 0);
+        rfcMxSmExecute(*(void **)((u8 *)p_tle + 0x10), 5, 0);
         return;
     }
     rfc_port_sm_execute(*(void **)((u8 *)p_tle + 0x10), 5, 0);
@@ -25502,7 +25502,7 @@ void rfc_port_closed(void *arg0) {
         }
         if (mcb[0x74] != 0) {
             mcb[0x74] = 0;
-            fn_800916F4(mcb, 8, 0);
+            rfcMxSmExecute(mcb, 8, 0);
         } else {
             if (lbl_803C4828[0x414] >= 4)
                 fn_80070954(0x90003, messages + 0x10, 2);
