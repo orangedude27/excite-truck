@@ -23,7 +23,7 @@ extern void boundedSprintf(char *, int, const char *, ...);
 extern void fn_802B2C7C(void *);
 extern void **fn_802B2384(void *, void **__restrict);
 extern void *fn_802B23A8(void *, void *, void *);
-extern int fn_802B2C44(void *);
+extern int hasMaterial(void *);
 extern char lbl_8034A2C4[];
 extern char lbl_8034A2D8[];
 extern char matNameFmtStr;
@@ -401,7 +401,7 @@ int randomIntInRange(int, int, int);
         matIndex = 1;
         do {
             boundedSprintf(matName, 0x10, (const char *)&matNameFmtStr, matIndex);
-            if (((int (*)(void *, void *))fn_802B2C44)(modelObj, matName) == 0)
+            if (((int (*)(void *, void *))hasMaterial)(modelObj, matName) == 0)
                 break;
             material = operatorNew(0x454, lbl_8034A2D8);
             if (material != 0) {
@@ -1462,7 +1462,7 @@ extern void *gMaterialNodePool;
 
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_802B2C44(void *object) {
+extern "C" int hasMaterial(void *object) {
     class NamedObject {
     public:
         virtual void v0();
