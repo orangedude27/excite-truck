@@ -359,7 +359,7 @@ s32 parseWhoListMask(s32 whoList) {
     return mask;
 }
 #pragma scheduling invalid_target
-s32 fn_801C3A00(u32 playerMask) {
+s32 playerIndexFromMask(u32 playerMask) {
     /* Return the index of the single player selected by a one-bit player mask,
        or -1 if the mask does not name one of the active players. */
     s32 playerIndex;
