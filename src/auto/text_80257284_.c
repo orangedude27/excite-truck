@@ -9,7 +9,7 @@ void fn_80257A6C(int *, int, int);
 void uiCreateTable(int, int, int *);
 void uiTableDestroy(int, int);
 int fn_80128668(int);
-extern int lbl_80563AB8;
+extern int valueColumnWidths;
 int getIdentSlotName(void);
 int loadMainMenuResources(void);
 int fn_80012780(void);
@@ -418,7 +418,7 @@ struct RecordValue {
 #pragma scheduling invalid_target
 int fn_80257B7C(int table) {
 #define InitSubTable uiCreateTable
-#define kValueColumnWidths lbl_80563AB8
+#define kValueColumnWidths valueColumnWidths
 #define VALUE_TABLE_ROWS 7
 #define VALUE_TABLE_COLUMNS 2
     /* RealName: InitValueTable - initialize the 7x2 value UITable (two 20-wide
