@@ -174,7 +174,7 @@ extern "C" s32 fn_80297450(void *node) {
 #pragma dont_inline
 /* Returns the largest end time (entry +0x14) over the 0x18-byte entries of a
    FlipBookElem collection, or 0.0 when the collection has no entries. */
-float fn_8029748C(void *collection) {
+float getFlipBookMaxEndTime(void *collection) {
     s32 entryCount = *(s32 *)((u8 *)collection + 4);
     float maxEndTime = lbl_80564578;
     s32 entryOffset = 0;
@@ -248,7 +248,7 @@ extern char lbl_803493B4[];
                     srcIndex++;
                 }
                 if (allValid != 0)
-                    *(float *)((u8 *)sequence + 8) = fn_8029748C(sequence);
+                    *(float *)((u8 *)sequence + 8) = getFlipBookMaxEndTime(sequence);
                 else {
                     freeArrayWithCallback(*(s32 *)sequence, (void *)destroyFlipBookHolderEntry);
                     fn_80128668(sequence);
