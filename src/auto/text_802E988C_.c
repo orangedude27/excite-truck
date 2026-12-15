@@ -7,13 +7,13 @@
 extern void fn_8000D838(void*);
 extern int lbl_80507288[3];
 extern int lbl_80560018;
-void fn_802E988C(void);
-DECL_SECTION(".ctors") funcptr_t D_802ED61C = fn_802E988C;
+void constructRmemcardModule(void);
+DECL_SECTION(".ctors") funcptr_t D_802ED61C = constructRmemcardModule;
 #pragma scheduling invalid_target
 /* Static constructor for the rmemcard (NAND save) module: register the module's
  * static object for destruction, then reset its async state machine (state 0,
  * first async step 1). */
-void fn_802E988C(void) {
+void constructRmemcardModule(void) {
 #define registerStaticDtor fn_8000D838
 #define gRmemcardStatic lbl_80560018
 #define gRmemcardAsyncState lbl_80507288

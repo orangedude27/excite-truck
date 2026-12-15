@@ -1,6 +1,6 @@
 // nandsave — NAND saves/banner ("NANDWriteAsync", banner.bin).
 // Recovered TU window 0x802E86D4..0x802E988C (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E988C (+ .ctors slot 0x802ED61C) remains in
+// Static-init thunk constructRmemcardModule (+ .ctors slot 0x802ED61C) remains in
 // auto/text_802E988C_.c pending a promotion pass.
 extern int KERNEL_GetTimeMs(void);
 __declspec(section ".data") extern int lbl_80507288;
