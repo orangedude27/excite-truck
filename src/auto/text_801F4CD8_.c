@@ -1229,7 +1229,7 @@ void drawClothMesh(void *rawArg) {
 }
 #pragma pop
 
-void *initUniformClothGroup(void *pool) {
+/* Clear the first cloth-system pool: zero its 0x900 bytes of entries and the entry count at +0x900, then return the pool. */ void *initUniformClothGroup(void *pool) {
     /* Clear the first cloth-system pool: 0x900 bytes of entries plus the entry count at +0x900. */
     memset(pool, 0, 0x900);
     *(int *)((char *)pool + 0x900) = 0;
