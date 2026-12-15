@@ -35,6 +35,8 @@ void *getRaceEventDisplayName(void *);
 void *getEventNameById(void *);
 void fn_80257BB8(void *, int);
 void uiTableClear(void);
+int getCurrentIdentSlot(void);
+int destroyProfileSelector(int, int);
 
 #pragma cplusplus on
 class MatchDispatch {
@@ -48,125 +50,58 @@ public:
 #pragma cplusplus reset
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80257284(void)
-{
-  typedef struct 
-  {
-    int v[5];
-  } Header;
-  typedef struct 
-  {
-    int label;
-    int type;
-    int value;
-    int flags;
-    int id;
-  } Entry;
-  typedef struct 
-  {
-    Header header;
-    Entry entries[9];
-    int object[0x74];
-  } Frame;
-  Frame frame;
-  int result;
-  register int zero asm("r31") = 0;
-  register int arg_label asm("r22");
-  register int six asm("r23");
-  register int setting asm("r24");
-  register int minus_one asm("r25") = -1;
-  register int mask asm("r26") = 0x1B;
-  register int number asm("r27");
-  register int second_label asm("r28");
-  register int handler asm("r29");
-  register int second_count asm("r30") = 0;
-  register int *table asm("r7");
-  int *p0;
-  int *p7;
-  int *p21;
-  int *p99;
-  if (isDemoRunning())
-  {
-    unloadModeResources();
-    fn_80012780();
-  }
-  constructProfileSelector(frame.object);
-  p0 = &frame.object[0];
-  p7 = &frame.object[7];
-  p21 = &frame.object[21];
-  p99 = &frame.object[99];
-  frame.entries[0].value = (int) p0;
-  frame.entries[0].type = 5;
-  frame.entries[0].label = 0;
-  frame.entries[0].flags = 0;
-  frame.entries[0].id = 0;
-  frame.entries[1].type = 13;
-  frame.entries[1].label = (int) (&lbl_8055C1D8);
-  frame.entries[1].value = (int) p7;
-  frame.entries[1].flags = 0;
-  frame.entries[1].id = 0;
-  frame.entries[2].type = 13;
-  frame.entries[2].label = (int) (&lbl_8055C1E0);
-  frame.entries[2].value = (int) p21;
-  frame.entries[2].flags = 0;
-  frame.entries[2].id = 0;
-  frame.entries[3].type = 13;
-  frame.entries[3].label = (int) (&lbl_8055C1E8);
-  frame.entries[3].value = (int) p99;
-  frame.entries[3].flags = 0;
-  frame.entries[3].id = 0;
-  frame.entries[4].type = 13;
-  frame.entries[4].label = (int) (&lbl_8055C1F0);
-  frame.entries[4].value = (int) p99;
-  frame.entries[4].flags = 1;
-  frame.entries[4].id = 0;
-  getCurrentIdentSlot((int) p99, (int) p21, (int) p7, (float) 13, &lbl_8055C1D8, &lbl_8055C1E0, &lbl_8055C1E8, &lbl_8055C1F0);
-  result = getIdentSlotName();
-  frame.entries[5].value = result;
-  table = (int *) (((char *) (&lbl_802FA5E0)) - 4);
-  frame.header.v[0] = *(++table);
-  frame.header.v[1] = (int) frame.entries;
-  frame.header.v[2] = table[2];
-  frame.header.v[3] = table[3];
-  frame.header.v[4] = table[4];
-  arg_label = (int) (&lbl_80344CD4);
-  number = 3;
-  six = 6;
-  setting = (int) (&lbl_8055B860);
-  minus_one = -1;
-  mask = 0x1B;
-  second_label = (int) (&lbl_8055BAB8);
-  handler = (int) fn_80236914;
-  frame.entries[5].label = arg_label;
-  frame.entries[5].type = number;
-  frame.entries[5].flags = second_count;
-  frame.entries[5].id = zero;
-  frame.entries[6].label = setting;
-  frame.entries[6].type = six;
-  frame.entries[6].value = zero;
-  frame.entries[6].flags = minus_one;
-  frame.entries[6].id = mask;
-  number = 8;
-  frame.entries[7].label = second_label;
-  frame.entries[7].type = number;
-  frame.entries[7].value = handler;
-  frame.entries[7].flags = 2;
-  frame.entries[7].id = zero;
-  frame.entries[8].label = *((int *) (&sRecordTableEndEntry));
-  frame.entries[8].type = *((int *) (((char *) (&sRecordTableEndEntry)) + 4));
-  frame.entries[8].value = *((int *) (((char *) (&sRecordTableEndEntry)) + 8));
-  frame.entries[8].flags = *((int *) (((char *) (&sRecordTableEndEntry)) + 12));
-  frame.entries[8].id = *((int *) (((char *) (&sRecordTableEndEntry)) + 16));
-  if (runDescriptorUiFlow((int *) (&frame.header), -999, -999, 1) == (-1))
-  {
-    if (isDemoRunning() & 0xFFFF)
-    {
-      unloadModeResources();
-      loadMainMenuResources();
+#pragma cplusplus on
+extern "C" void fn_80257284(void) {
+    struct Header {
+        int v[5];
+    };
+    struct Entry {
+        const void *label;
+        int type;
+        const void *value;
+        int flags;
+        int id;
+    };
+    struct ProfileSelector {
+        char pad0[0x1C];
+        char profileTable[0x38];
+        char recordTable[0x138];
+        char valueTable[0x38];
+    };
+
+    if (isDemoRunning()) {
+        unloadModeResources();
+        fn_80012780();
     }
-  }
-  destroyProfileSelector((int) frame.object, -1);
+
+    ProfileSelector selector;
+    constructProfileSelector(&selector);
+
+    Entry entries[9] = {
+        { 0, 5, &selector, 0, 0 },
+        { &lbl_8055C1D8, 13, selector.profileTable, 0, 0 },
+        { &lbl_8055C1E0, 13, selector.recordTable, 0, 0 },
+        { &lbl_8055C1E8, 13, selector.valueTable, 0, 0 },
+        { &lbl_8055C1F0, 13, selector.valueTable, 1, 0 },
+        { lbl_80344CD4, 3, ((void *(*)(int))getIdentSlotName)(getCurrentIdentSlot()), 0, 0 },
+        { &lbl_8055B860, 6, 0, -1, 0x1B },
+        { &lbl_8055BAB8, 8, (void *)fn_80236914, 2, 0 },
+        *(Entry *)sRecordTableEndEntry,
+    };
+
+    Header header = *(Header *)lbl_802FA5E0;
+    header.v[1] = (int)entries;
+
+    if (runDescriptorUiFlow(header.v, -999, -999, 1) == -1) {
+        if (isDemoRunning()) {
+            unloadModeResources();
+            loadMainMenuResources();
+        }
+    }
+
+    destroyProfileSelector((int)&selector, -1);
 }
+#pragma cplusplus reset
 #pragma pop
 
 #pragma scheduling invalid_target
