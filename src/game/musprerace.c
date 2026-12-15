@@ -50,7 +50,7 @@ extern f64 lbl_805632E8;
 extern void fn_80210510(f32);
 extern s32 getOverlayFadeValue(void);
 
-extern void fn_8021037C(void);
+extern void initTrackMusic(void);
 extern s32 createSoundObject(const char *, s32);
 extern const char lbl_8033C5FC[];
 extern s32 gGoallineSound;
@@ -180,7 +180,7 @@ void fn_8020C2AC(void) {
 }
 #pragma pop
 /* Begin pre-race music: initialize the track music, create the goalline SFX sound, and clear the track-selection index and lock. */ /* Pre-race music setup: initialize the track music, create the goalline SFX, and reset track-selection state. */ void beginPreRaceMusic(void) {
-#define InitTrackMusic fn_8021037C
+#define InitTrackMusic initTrackMusic
 #define CreateSound createSoundObject
 #define kGoallineSfx lbl_8033C5FC
 #define gTrackSelection gTrackSelectionIndex
