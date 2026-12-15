@@ -313,7 +313,7 @@ void *destroyMaterialRow(void *row, int shouldDelete) {
                 ((int *)row)[3] = 0;
             }
         }
-        if (shouldDelete > 0) fn_80128668(row);
+        if (shouldDelete > 0) freeCppObject(row);
     }
     return row;
 }
