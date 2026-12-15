@@ -2409,7 +2409,7 @@ s8 wudGetStatus(void) {
 extern u8 wudCB[];
 /* Return the number of queued entries in the device state (tail minus head)
  * with interrupts disabled. */
-u8 fn_8006A97C(void)
+u8 wudGetQueueCount(void)
 {
     u32 intState;
     u8 count;
