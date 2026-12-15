@@ -336,7 +336,7 @@ void fn_8014935C(int *object) {
 }
 
 extern s32 sColorPaletteB[];
-/* Returns the indexed entry from a 4-element table selected by the object's index field. */
+/* Returns the color from the second 4-entry palette (sColorPaletteB) selected by the widget's color-index field. */
 s32 getPaletteColorB(void *object) {
     S4_80149234 tableCopy;
     tableCopy = *(S4_80149234 *)sColorPaletteB;
