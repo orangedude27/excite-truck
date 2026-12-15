@@ -2383,7 +2383,8 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *voice, u8 pauseFlag)
 }
 
 extern "C" void setVoiceMainVolume(void *voice, float volume) {
-    /* Clamp volume to [0.0, 1.0], store at +0x188, and set dirty flag 0x10 at +0x123 when changed. */
+    /* Clamp the requested voice volume to [0, 1]; if it differs from the one stored
+     * at +0x188, write it and ask the AX update pass to ramp the AX voices to it. */
     float clampedVolume;
     if (volume > panMax) {
         clampedVolume = panMax;
@@ -2394,9 +2395,8 @@ extern "C" void setVoiceMainVolume(void *voice, float volume) {
     }
     float *volumeField = (float *)((char *)voice + 0x188);
     if (clampedVolume != *volumeField) {
-        unsigned char *updateFlags = (unsigned char *)voice + 0x123;
         *volumeField = clampedVolume;
-        *updateFlags |= 0x10;
+        *(unsigned char *)((char *)voice + 0x123) |= AX_UPDATE_VOLUME;
     }
 }
 
