@@ -22,38 +22,30 @@ void destroyModelRecordContainer(void);
 void destroyModelInstancePool(void);
 void __register_global_object(InitObj *, void (*)(void), InitObj *);
 
+#pragma push
+#pragma scheduling 603
 void fn_8016B6DC(void) {
-    char *base = (char *)lbl_804302E0;
-    InitObj *obj;
-    int zero = 0;
-    union { unsigned long u; InitObj *p; } launder;
-
     fn_8000D838(lbl_8055E358);
-    launder.u = (unsigned long)base + 0x10;
-    obj = launder.p;
-    *(int *)(base + 0x10) = zero;
+
+    sObj1.unk0 = 0;
     lbl_8055E360 = 0xFFFF0000;
-    obj->unk8 = zero;
-    obj->unk4 = zero;
-    obj->unk14 = zero;
-    obj->unk10 = zero;
-    __register_global_object(obj, destroyModelInstancePool, (InitObj *)base);
+    sObj1.unk8 = 0;
+    sObj1.unk4 = 0;
+    sObj1.unk14 = 0;
+    sObj1.unk10 = 0;
+    __register_global_object(&sObj1, destroyModelInstancePool, (InitObj *)lbl_804302E0);
 
-    launder.u = (unsigned long)base + 0x38;
-    obj = launder.p;
-    *(int *)(base + 0x38) = zero;
-    obj->unk8 = zero;
-    obj->unk4 = zero;
-    obj->unk14 = zero;
-    obj->unk10 = zero;
-    __register_global_object(obj, destroyModelRecordContainer, (InitObj *)(base + 0x28));
+    sObj2.unk0 = 0;
+    sObj2.unk8 = 0;
+    sObj2.unk4 = 0;
+    sObj2.unk14 = 0;
+    sObj2.unk10 = 0;
+    __register_global_object(&sObj2, destroyModelRecordContainer, (InitObj *)sDtorLink2);
 
-    launder.u = (unsigned long)base + 0x60;
-    obj = launder.p;
-    *(int *)(base + 0x60) = zero;
-    obj->unk8 = zero;
-    obj->unk4 = zero;
-    obj->unk14 = zero;
-    obj->unk10 = zero;
-    __register_global_object(obj, destroyModelEntryContainer, (InitObj *)(base + 0x50));
+    sObj3.unk0 = 0;
+    sObj3.unk8 = 0;
+    sObj3.unk4 = 0;
+    sObj3.unk14 = 0;
+    sObj3.unk10 = 0;
+    __register_global_object(&sObj3, destroyModelEntryContainer, (InitObj *)sDtorLink3);
 }
