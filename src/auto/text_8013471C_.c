@@ -340,14 +340,15 @@ void fn_80134B50(void) {
   
 #pragma push
 #pragma processor 750
-/* Returns the float value for the given config key, or the provided default if the key is absent. */
-float getAiConfigFloat(s32 key, float defaultValue)
-{
+/* Returns the float value for the given AI config key, parsed from its value
+ * string with atof; returns defaultValue when the key is absent. */
+float getAiConfigFloat(s32 key, float defaultValue) {
     extern s32 getAiConfigString(s32, s32);
-    extern double atof(void);
+    extern double atof(const char *);
+    s32 valueString = getAiConfigString(key, 0);
     float value = defaultValue;
-    if (getAiConfigString(key, 0) != 0) {
-        value = (float)atof();
+    if (valueString != 0) {
+        value = (float)atof((const char *)valueString);
     }
     return value;
 }
