@@ -73,7 +73,7 @@ s32 fn_80263080(void) {
     return 0;
 }
 
-s32 fn_802630C0(void) {
+s32 advanceMenuPage(void) {
     /* Advances the menu page index by one, clamping it to the maximum, then refreshes menu state. */
 #define menuPageIndex activeMenuPage
 #define menuPageMax lbl_8055C440
@@ -274,7 +274,7 @@ void fn_8026311C(void) {
     s.sp174 = 0x126;
     s.sp17C = 6;
     s.sp178 = (s32 *)lbl_8055B860;
-    s.sp180 = (s32 *)&fn_802630C0;
+    s.sp180 = (s32 *)&advanceMenuPage;
     s.sp184 = 0;
     s.sp188 = 0x128;
     s.sp190 = 6;
