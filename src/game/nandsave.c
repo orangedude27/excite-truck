@@ -36,7 +36,7 @@ extern unsigned int rmemcardWriteStopped(int *);
 extern int rmemcardWriteIsIdle(int *);
 extern void NandBeginWrite(void *, const char *, int, int);
 extern void nandSaveAbort(void *);
-extern void fn_802E9118(void *);
+extern void nandSaveFinish(void *);
 extern char lbl_80560028;
 extern int lbl_80560030;
 extern void *lbl_80560024;
@@ -568,7 +568,7 @@ void rmemcardPumpAsync(void) {
 #define beginWrite      NandBeginWrite
 #define writeIdle       rmemcardWriteStopped
 #define writeDone       rmemcardWriteIsIdle
-#define finishSave      fn_802E9118
+#define finishSave      nandSaveFinish
 #define abortSave       nandSaveAbort
     char *saveState;
 
@@ -607,7 +607,7 @@ void rmemcardPumpAsync(void) {
 #undef rmemcardSave
 }
 #pragma pop
-void fn_802E9118(void *saveState) {
+void nandSaveFinish(void *saveState) {
 #define mHandle ((char *)saveState + 0x260)
 #define mField264 ((char *)saveState + 0x264)
 #define mField268 ((char *)saveState + 0x268)
