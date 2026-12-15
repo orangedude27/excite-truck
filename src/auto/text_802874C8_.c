@@ -27,7 +27,7 @@ typedef struct {
     int storage[30];
 } GlobalList;
 
-RootState lbl_804B2FF8 = {0};
+RootState gUiMenuState = {0};
 static int sDtorLink1[3] = {0};
 static GlobalObj1 sObj1 = {0};
 static int sDtorLink2[4] = {0};
@@ -53,11 +53,11 @@ void initGlobalUiObjects(void) {
 
     sObj1.vtable = lbl_8033D618;
     sObj1.unk18 = lbl_80564200;
-    lbl_804B2FF8.unk0 = 0;
-    lbl_804B2FF8.unk4 = 0x7b;
-    lbl_804B2FF8.unk8 = 0;
-    lbl_804B2FF8.unkC = 0;
-    lbl_804B2FF8.unk10 = 0;
+    gUiMenuState.unk0 = 0;
+    gUiMenuState.unk4 = 0x7b;
+    gUiMenuState.unk8 = 0;
+    gUiMenuState.unkC = 0;
+    gUiMenuState.unk10 = 0;
     lbl_8055F678 = 0x7f000000;
     sObj1.unk14 = 0;
     sObj1.vtable = lbl_803489C0;

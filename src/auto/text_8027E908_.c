@@ -198,7 +198,7 @@ struct EbiListItem {
     int mode;                /* 0x9C */
 };
 
-/* The live entries of that list: the list at lbl_804B2FF8+0xE0, entry pointers at
+/* The live entries of that list: the list at gUiMenuState+0xE0, entry pointers at
    +0x00 and the count at +0x04. */
 #define EBI_ITEMS ((void **)ebiEntryList[0])
 #define EBI_ITEM_COUNT (ebiEntryList[1])
@@ -298,11 +298,11 @@ void* fn_8027ED70(void) {
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int lbl_802FA848;
 extern int lbl_803480A8;
-extern int lbl_804B2FF8;
+extern int gUiMenuState;
 extern int lbl_8055B860;
 extern int lbl_8055C7C8;
 __declspec(section ".data") extern int lbl_802FA848;
-__declspec(section ".data") extern int lbl_804B2FF8;
+__declspec(section ".data") extern int gUiMenuState;
 __declspec(section ".data") extern int lbl_803480A8;
 extern int lbl_8055C7C8, lbl_8055B860;
 /* One line of a debug menu passed to runDescriptorUiFlow (see text_8025E034_.c). */
@@ -341,7 +341,7 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
     int cm2 = -2;
     int c13 = 13;
     int *atable = (int *)&lbl_802FA848;
-    int *bp = (int *)&lbl_804B2FF8;
+    int *bp = (int *)&gUiMenuState;
     int b0 = bp[0];
     int b1 = bp[1];
     int b2 = bp[2];
@@ -470,11 +470,11 @@ extern "C" void fn_8027EEE4(int arg0) {
     d2 = lbl_802FA898[2];
     d3 = lbl_802FA898[3];
     d4 = lbl_802FA898[4];
-    b0 = ((int *)&lbl_804B2FF8)[0];
-    b1 = ((int *)&lbl_804B2FF8)[1];
-    b2 = ((int *)&lbl_804B2FF8)[2];
-    b3 = ((int *)&lbl_804B2FF8)[3];
-    b4 = ((int *)&lbl_804B2FF8)[4];
+    b0 = ((int *)&gUiMenuState)[0];
+    b1 = ((int *)&gUiMenuState)[1];
+    b2 = ((int *)&gUiMenuState)[2];
+    b3 = ((int *)&gUiMenuState)[3];
+    b4 = ((int *)&gUiMenuState)[4];
     func = (void *)fn_8027EE74;
     six = 6;
     b860 = (int)&lbl_8055B860;
@@ -551,11 +551,11 @@ extern "C" void fn_8027F09C(int arg0) {
     result2 = getLocalizedText((int)local.buffer);
     local.args[16] = 3;
 
-    b0 = ((int *)&lbl_804B2FF8)[0];
-    b1 = ((int *)&lbl_804B2FF8)[1];
-    b2 = ((int *)&lbl_804B2FF8)[2];
-    b3 = ((int *)&lbl_804B2FF8)[3];
-    b4 = ((int *)&lbl_804B2FF8)[4];
+    b0 = ((int *)&gUiMenuState)[0];
+    b1 = ((int *)&gUiMenuState)[1];
+    b2 = ((int *)&gUiMenuState)[2];
+    b3 = ((int *)&gUiMenuState)[3];
+    b4 = ((int *)&gUiMenuState)[4];
     atable = (int *)lbl_802FA8AC;
     a0 = *atable++;
     a2 = atable[1];
@@ -675,7 +675,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
         Fn8027F958Widget widget;
     } frame;
     register char *strings = lbl_80347E50;
-    register char *state = (char *)&lbl_804B2FF8;
+    register char *state = (char *)&gUiMenuState;
     register struct Fn8027F834List *lst = (struct Fn8027F834List *)(state + 0x50);
     register int zero = 0, two = 2, three = 3, five = 5;
     register int six = 6, minusTwo = -2, thirteen = 0xD;
@@ -935,7 +935,7 @@ int fn_8027F958(int *selection, void *collection) {
     Fn8027F958Widget *widget;
     void **items, **storage;
     char *const constants = (char *)&lbl_802FA848;
-    char *const state = (char *)&lbl_804B2FF8;
+    char *const state = (char *)&gUiMenuState;
     char *const strings = lbl_80347E50;
     float defaultValue;
     float defaultScale;
@@ -1242,15 +1242,15 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[31].flags = (int)(2);
     stack.menu.entries[31].id = (int)(0);
     stack.menu.header[0] = *(int *)(constants + 0x108);
-    stack.menu.footer[0] = ((int *)&lbl_804B2FF8)[0];
+    stack.menu.footer[0] = ((int *)&gUiMenuState)[0];
     stack.menu.header[1] = *(int *)(constants + 0x10c);
-    stack.menu.footer[1] = ((int *)&lbl_804B2FF8)[1];
+    stack.menu.footer[1] = ((int *)&gUiMenuState)[1];
     stack.menu.header[2] = *(int *)(constants + 0x110);
-    stack.menu.footer[2] = ((int *)&lbl_804B2FF8)[2];
+    stack.menu.footer[2] = ((int *)&gUiMenuState)[2];
     stack.menu.header[3] = *(int *)(constants + 0x114);
-    stack.menu.footer[3] = ((int *)&lbl_804B2FF8)[3];
+    stack.menu.footer[3] = ((int *)&gUiMenuState)[3];
     stack.menu.header[4] = *(int *)(constants + 0x118);
-    stack.menu.footer[4] = ((int *)&lbl_804B2FF8)[4];
+    stack.menu.footer[4] = ((int *)&gUiMenuState)[4];
     stack.menu.header[1] = (int)stack.menu.entries;
     if (lbl_8055F6A0 != 0) {
         lbl_8055F6A0 = 0;
@@ -1869,7 +1869,7 @@ extern "C" FN81138_RET fn_80281138(void) {
 extern "C" unsigned char sUiListStateVtable[];
 extern "C" unsigned char lbl_8055F6A0;
 extern "C" int lbl_802FA848;
-extern "C" int lbl_804B2FF8;
+extern "C" int gUiMenuState;
 extern "C" float lbl_80564204, lbl_805641FC, lbl_80564200, lbl_80564208;
 extern "C" unsigned char lbl_80348738[];
 extern "C" char lbl_8055C818[8];
@@ -1917,7 +1917,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     volatile unsigned char frame[0xAB0];
     volatile unsigned char *sp = frame;
     Item *item = (Item *)arg1; List *list = (List *)arg3;
-    char *p24 = (char *)&lbl_802FA848, *p25 = (char *)&lbl_804B2FF8, *p26 = lbl_80347E50;
+    char *p24 = (char *)&lbl_802FA848, *p25 = (char *)&gUiMenuState, *p26 = lbl_80347E50;
     float f30, f31;
     int selectedIndex;
     void *ret = ((void *(*)(void *))item->vtable[5])(item);
@@ -1964,7 +1964,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     {
         volatile unsigned char *o = sp + 0x798;
         volatile Record *rec = (volatile Record *)o;
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
@@ -2023,7 +2023,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     {
         volatile unsigned char *o = sp + 0x838;
         volatile Record *rec = (volatile Record *)o;
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
@@ -2082,7 +2082,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     {
         volatile unsigned char *o = sp + 0x8D8;
         volatile Record *rec = (volatile Record *)o;
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
@@ -2141,7 +2141,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     {
         volatile unsigned char *o = sp + 0x978;
         volatile Record *rec = (volatile Record *)o;
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
@@ -2200,7 +2200,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     {
         volatile unsigned char *o = sp + 0xA18;
         volatile Record *rec = (volatile Record *)o;
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         rec->unk14 = 0;
@@ -2348,7 +2348,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     }
     {
         void *object = (void *)(sp + 0xA18);
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
@@ -2361,7 +2361,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     }
     {
         void *object = (void *)(sp + 0x978);
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
@@ -2374,7 +2374,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     }
     {
         void *object = (void *)(sp + 0x8D8);
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
@@ -2387,7 +2387,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     }
     {
         void *object = (void *)(sp + 0x838);
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
@@ -2400,7 +2400,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     }
     {
         void *object = (void *)(sp + 0x798);
-        char *base = (char *)&lbl_804B2FF8;
+        char *base = (char *)&gUiMenuState;
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
@@ -2653,7 +2653,7 @@ extern "C" int fn_80283B58(void) {
     };
     struct Obj { char pad[0x60]; Child *sub; };
     struct List { Obj **items; int count; };
-    char *base = (char *)&lbl_804B2FF8;
+    char *base = (char *)&gUiMenuState;
     List &list = *(List *)(base + 0xE0);
     int n;
     int count;
@@ -2754,7 +2754,7 @@ extern "C" int fn_80283E28(void) {
     };
     struct Obj { char pad[0x60]; Child *sub; };
     struct List { Obj **items; int count; };
-    char *base = (char *)&lbl_804B2FF8;
+    char *base = (char *)&gUiMenuState;
     List &list = *(List *)(base + 0xE0);
                 int n;
     int count;
@@ -4089,7 +4089,7 @@ extern "C" void fn_80286A34(void *arg0) {
     };
     struct StatKey { char buf[0x24]; };
     char *strs = (char *)lbl_80347E50;
-    char *base = (char *)&lbl_804B2FF8;
+    char *base = (char *)&gUiMenuState;
     char *self = (char *)arg0;
     Span *st = *(Span **)(self + 0x20);
     if (st != 0) {
@@ -4245,7 +4245,7 @@ extern float getFrameDeltaTime(void);
 extern void requestFade(int);
 extern char lbl_8055C874[];
 static inline void fn_80286A34_select(int idx) {
-    char *base = (char *)&lbl_804B2FF8;
+    char *base = (char *)&gUiMenuState;
     struct Fn80283E28Obj **items = *(struct Fn80283E28Obj ***)(base + 0xE0);
     struct Fn80283E28Obj *obj;
     if (idx >= 0 && idx < ((struct Fn80283E28List *)(base + 0xE0))->count && items[idx]->sub != 0)
