@@ -16,7 +16,7 @@ extern void createVoiceMixerDevice(void);
 extern int registerReloadCallback(int, int);
 extern void *memset(void *, int, unsigned int);
 
-extern float lbl_8055B4D0;
+extern float baseEffectsVolume;
 extern float lbl_8055B4D4;
 extern float scaleByVolumeHandles(float);
 extern char lbl_80489258[];
@@ -84,7 +84,7 @@ float scaleByVolumeHandles(float baseVolume) {
     return baseVolume;
 }
 
-#define gBaseEffectsVolume lbl_8055B4D0
+#define gBaseEffectsVolume baseEffectsVolume
 #define gEffectiveMasterVolume lbl_8055B4D4
 #define gApplyVolumeHandles scaleByVolumeHandles
 /* Recompute the effective master volume from the base effects volume and all active mixer volume handles; the pointer argument is unused. */ void UpdateMasterVolume(float *unusedVolume) {
@@ -99,7 +99,7 @@ void ReloadMixerSettings(void) {
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
 #define CONFIG_KEY_QUALITY lbl_8055B4E0
 #define OPTIONS_SECTION_SOUND 4
-#define gEffectsVolume lbl_8055B4D0
+#define gEffectsVolume baseEffectsVolume
     LoadFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, &gEffectsVolume);
     SetEffectsVolume(gEffectsVolume);
     LoadIntOptionValue(OPTIONS_SECTION_SOUND, &CONFIG_KEY_QUALITY, &gSoundQuality);
@@ -286,7 +286,7 @@ extern "C" void shutdownMixer(int closeDevices) {
     }
 
     setIntOption(OPTIONS_SECTION_SOUND, &CONFIG_KEY_MIXER, MIXER_SELECTED_DEVICE);
-    setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, lbl_8055B4D0);
+    setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, baseEffectsVolume);
     setIntOption(OPTIONS_SECTION_SOUND, &CONFIG_KEY_QUALITY, (int)gSoundQuality);
     releaseCallbackSlot(gMixerReloadSlot, ReloadMixerSettings);
 }
@@ -356,7 +356,7 @@ float getEffectiveMasterVolume(void) {
 }
 
 #pragma cplusplus on
-#define gEffectsVolume lbl_8055B4D0
+#define gEffectsVolume baseEffectsVolume
 #define MIN_EFFECTS_VOLUME minMixerVolume
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
 void SetEffectsVolume(float volume) {
@@ -481,7 +481,7 @@ int fn_80209214(void) {
     return 0;
 }
 
-extern float lbl_8055B4D0;
+extern float baseEffectsVolume;
 extern void LoadIntOptionValue(int, void *, void *);
 #pragma scheduling on
 int fn_8020921C(void) {
