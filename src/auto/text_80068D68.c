@@ -28407,7 +28407,7 @@ s32 IUSB_CloseDeviceAsync_dup(s32 device, void (*callback)(void), void *callback
 
 extern s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
 extern s32 IOS_IoctlvAsync(s32, s32, s32, s32, void *, void *, void *);
-s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void *buffer, s32 ioctl, void (*callback)(void), void *callbackArg, s32 async) {
+s32 __IntrBlkMsgInt_dup(s32 fd, u32 endpoint, u32 length, void *buffer, s32 ioctl, void (*callback)(void), void *callbackArg, s32 async) {
     register char *base = usbDebugStrings;
     USBCommandBlock *block;
     s32 ret;
