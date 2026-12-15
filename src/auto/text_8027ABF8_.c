@@ -20,12 +20,12 @@ void lookupRegistryEntry(void *item) {
  * object lookupRegistryEntry hands back) carries: the pairs start at +0x30, eight bytes
  * apart, and their count sits at +0x88.  Returns the value stored with the id,
  * or 0 when the table holds no such id. */
-int findRegistryEntryById(void *table, int id) {
-    int i;
-    char *entry = (char *)table;
-    for (i = 0; i < *(int *)((char *)table + 0x88); entry += 8, i++) {
-        if (id == *(int *)(entry + 0x30))
-            return *(int *)((char *)table + 0x34 + i * 8);
+/* Looks an id up in a registry entry's (id, value) pair table at +0x30 (count at +0x88); returns the value or 0. */ int findRegistryEntryById(void *table, int id) {
+    int pairIndex;
+    char *pair = (char *)table;
+    for (pairIndex = 0; pairIndex < *(int *)((char *)table + 0x88); pair += 8, pairIndex++) {
+        if (id == *(int *)(pair + 0x30))
+            return *(int *)((char *)table + 0x34 + pairIndex * 8);
     }
     return 0;
 }
