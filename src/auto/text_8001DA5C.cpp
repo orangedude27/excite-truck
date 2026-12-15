@@ -913,7 +913,7 @@ extern "C" void showContinuePrompt(void) {
     ((void (*)(void))drawEntryText)();
 }
 
-extern "C" s32 fn_8001EE14(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteCppObjectOnDeleteFlagReturnObject(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
