@@ -138,16 +138,14 @@ long fn_80177988(void) {
 
 #pragma dont_inline on
 void centerAllControllerSteering(void) {
-#define CenterSteering fn_802E8518
     int controller;
 
     /* Center the steering value of each of the four controllers. */
     controller = 0;
     do {
-        CenterSteering(controller);
+        fn_802E8518(controller);
         controller += 1;
     } while (controller < 4);
-#undef CenterSteering
 }
 
 /* Consume one pending sound-init request: drop state 2 while replay playback is active, on state 1 center the controller steering once and mark the module ready, on state 2 clear the ready flag, then return to idle. */
