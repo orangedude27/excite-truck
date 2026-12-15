@@ -5886,8 +5886,8 @@ s32 fn_8015610C(void *cursor) {
 }
 
 #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
+/* Free `object` via operator delete when `deleteFlag` is positive, then return the object pointer. */
 s32 deleteObjectIfRequested(s32 object, s32 deleteFlag) {
-    /* Free the object through operator delete when deleteFlag is positive, then return it. */
     if (object != 0 && deleteFlag > 0) {
         freeCppObject();
     }
