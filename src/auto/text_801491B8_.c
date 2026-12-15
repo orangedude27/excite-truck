@@ -4869,11 +4869,11 @@ extern "C" s32 isArenaActiveWithNoRacerMatch(void *arg0) {
     return (s32)carIter;
 }
 #pragma cplusplus off
-void ensureDefaultSubtaskTmgr(s32 arg0) {
+/* If the contest has no challenge sub-task manager (creation returns 0), construct the default sub-task manager. */ void ensureDefaultSubtaskTmgr(s32 mode) {
     /* When the current contest has no challenge sub-task manager, create the default one. */
     switch (createChallengeSubTaskManager()) {
         case 0:
-            constructDefaultSubtaskTmgr(arg0);
+            constructDefaultSubtaskTmgr(mode);
             break;
     }
 }
