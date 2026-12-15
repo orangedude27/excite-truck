@@ -1123,12 +1123,12 @@ s32 fn_80009C8C(void) {
 #pragma optimization_level 2
 /* Consume the second restart-request flag: report 1 only while the game is not tearing
    down (gSceneActive == 0) and byte 1 of the restart flags is set, then clear that byte. */
-s32 consumeRestartRequest(void) {
-    s32 restartRequested = 0;
+/* Consume the scene-restart request (gRestartRequestFlags byte 1): report 1 if it was set while no teardown is in progress (gSceneActive == 0), then clear it so the caller runs the scene loop once more. */ s32 consumeRestartRequest(void) {
+    s32 sceneRestartRequested = 0;
 
     if ((u8)gSceneActive == 0 && ((u8 *)&gRestartRequestFlags)[1] != 0)
-        restartRequested = 1;
+        sceneRestartRequested = 1;
     ((u8 *)&gRestartRequestFlags)[1] = 0;
-    return restartRequested;
+    return sceneRestartRequested;
 }
 #pragma optimization_level reset
