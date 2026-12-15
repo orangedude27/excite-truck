@@ -89,7 +89,7 @@ typedef struct WorldVec {
 } WorldVec;
 
 s32 setPathFollowerResource(Unk_80135278 *, s32);
-void fn_80135390(Unk_80135278 *);
+void resetPathFollower(Unk_80135278 *);
 void fn_801355C0(void *, s32, s32, void *, s32);
 s32 fn_801357A4();
 
@@ -116,7 +116,7 @@ float fn_80135278(float *a, float *b, float *c) {
 }
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Constructs a PathFollower: installs its vtable, zeroes the embedded sample fields, then PathFollower_Reset via fn_80135390. */ void *constructPathFollower(Unk_80135278 *follower) {
+/* Constructs a PathFollower: installs its vtable, zeroes the embedded sample fields, then PathFollower_Reset via resetPathFollower. */ void *constructPathFollower(Unk_80135278 *follower) {
     /* Construct a path follower: install the PathFollower vtable, initialise its
      * embedded sample (no node, zero fraction, "not found" tag), then reset state. */
     Unk_80135278 *obj;
@@ -127,7 +127,7 @@ float fn_80135278(float *a, float *b, float *c) {
     obj->unk_4 = 0;
     obj->unk_c = PATH_SAMPLE_NOT_FOUND;
     obj->unk_8 = zero;
-    fn_80135390(obj);
+    resetPathFollower(obj);
     return obj;
 }
 #pragma scheduling on
@@ -165,7 +165,7 @@ void resetPathFollowerState(Unk_80135278 *arg0) {
 #pragma dont_inline on
 /* RealName: PathFollower_Reset. Reinitialize a path follower: reset its sample
  * and tuning fields via resetPathFollowerState, then clear the field at +0x30. */
-void fn_80135390(Unk_80135278 *follower) {
+void resetPathFollower(Unk_80135278 *follower) {
     resetPathFollowerState(follower);
     follower->unk_30 = 0;
 }
