@@ -52,17 +52,17 @@ int fn_8027AC80(const void *team) {
     return findRegistryEntryByKey((void *)gTeamRegistry, *(void **)((const char *)team + 0xE8)) != 0;
 }
 #pragma pop
-void *findRegistryEntryByKey(void *table, void *key) {
+/* Searches a global registry table (count at +0x30) for the entry whose first int equals key; returns it or NULL. */ void *findRegistryEntryByKey(void *table, void *key) {
     /* Search the global registry table (count at +0x30) for the entry whose first
        int field equals key; return that entry pointer, or NULL if not found. */
-    void **entry = (void **)table;
+    void **cursor = (void **)table;
     int index;
     int count = *(int *)((char *)table + 0x30);
     for (index = 0; index < count; index++) {
-        int *entryKey = *(int **)entry;
-        if ((int)key == *entryKey)
+        int *candidateKey = *(int **)cursor;
+        if ((int)key == *candidateKey)
             return ((void **)table)[index];
-        entry++;
+        cursor++;
     }
     return (void *)0;
 }
