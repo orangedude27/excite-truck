@@ -16,7 +16,7 @@ int fn_80012780(void);
 int unloadModeResources(void);
 int runDescriptorUiFlow(int *, int, int, int);
 int isDemoRunning(void);
-extern char lbl_802FA5E0[], sRecordTableEndEntry[];
+extern int lbl_802FA5E0[5], sRecordTableEndEntry[5];
 extern char lbl_80344CD4[];
 extern char lbl_80344CF0[];
 extern int lbl_80563AA8, lbl_80563AB0;
