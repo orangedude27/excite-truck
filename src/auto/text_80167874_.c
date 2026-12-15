@@ -11,7 +11,7 @@
  * group covers the records [recordStart, recordStart + recordCount) of the
  * pool.  fn_80168104 skips a group while `active` is clear. */
 struct GroupEntry {
-    s32 id;          /* +0x00: group id, matched by fn_801688B4 / fn_801688FC */
+    s32 id;          /* +0x00: group id, matched by enablePickupGroup / fn_801688FC */
     u8 active;       /* +0x04: group takes part in the update */
     u8 pad_05[3];
     f32 x;           /* +0x08: group centre, used for the distance test */
@@ -817,7 +817,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
             delta.x = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 4) - *(f32 *)((u8 *)object + 0x60);
             delta.y = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 8) - *(f32 *)((u8 *)object + 0x64);
             delta.z = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 0xC) - *(f32 *)((u8 *)object + 0x68);
-            tx = delta.x * *(f32 *)((u8 *)object + 0x3C) + delta.y * *(f32 *)((u8 *)object + 0x40) + delta.z * *(f32 *)((u8 *)object + 0x44);
+            tx = (delta.y * *(f32 *)((u8 *)object + 0x40) + delta.z * *(f32 *)((u8 *)object + 0x44)) + (delta.x * *(f32 *)((u8 *)object + 0x3C));
             ty = delta.x * *(f32 *)((u8 *)object + 0x48) + delta.y * *(f32 *)((u8 *)object + 0x4C) + delta.z * *(f32 *)((u8 *)object + 0x50);
             tz = delta.x * *(f32 *)((u8 *)object + 0x54) + delta.y * *(f32 *)((u8 *)object + 0x58) + delta.z * *(f32 *)((u8 *)object + 0x5C);
             delta.x = tx + delta.z * *(f32 *)((u8 *)object + 0x44);
@@ -886,7 +886,7 @@ extern s32 strcollThunk(s32, s32 *, s32);
 extern char coinStripPrefix[];
 extern s32 gPickupManager;
 extern s32 gObjectPrevPositions[];
-void fn_801688B4(s32 groupId) {
+void enablePickupGroup(s32 groupId) {
     /* Switch on every group of the scene object manager (gPickupManager) whose
      * id matches groupId: set the active byte (+4) of each matching 0x20-byte
      * GroupEntry, which lets fn_80168104 update its records again.

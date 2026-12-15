@@ -3418,7 +3418,7 @@ extern double sin(double), cos(double), floor(double);
 extern f32 fn_801B306C(void);
 extern s32 isDeitySlotFinished(s32), getVehicleSlotIndex(s32), activateNearbyRecords(s32);
 extern void updatePickupGroups(void), fn_80167840(void), warnPlayerCannotFinish(f32);
-extern void fn_801688B4(s32);
+extern void enablePickupGroup(s32);
 extern void *getSceneState(void);
 typedef void (*SetXf80150BDC)(void *, f32 *, f32 *, f32 *);
 typedef s32 (*GetFn80150BDC)(void *);
@@ -3518,7 +3518,7 @@ void fn_80150BDC(void *arg0) {
                 } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
                     played = 1;
                     if (getGradeRank((s32)*(f32 *)(r28 + 0x14)) == 0 && *(u8 *)(b + 0x8F4) != 0) {
-                        fn_801688B4(1);
+                        enablePickupGroup(1);
                         *(s8 *)(r31p + 0x8F8) = 1;
                     }
                     if (getRecordEntryCount() == 1) { getRegisteredObject(r29); fn_80167840(); }
