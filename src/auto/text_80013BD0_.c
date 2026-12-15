@@ -627,16 +627,16 @@ extern f32 lbl_805603B0;
 }
 void buildTimedLapHudLine(void *obj) {
     /* Build a "TIMED LAP" display entry using the current lap/sector value. */
-    void *info;
-    f32 value;
-    info = *(void **)((u8 *)lbl_8055D350 + 0x30);
-    if (*(s32 *)((u8 *)info + 0x24) == 3)
-        value = *(f32 *)((u8 *)info + 0x1C);
+    void *lapInfo;
+    f32 lapValue;
+    lapInfo = *(void **)((u8 *)lbl_8055D350 + 0x30);
+    if (*(s32 *)((u8 *)lapInfo + 0x24) == 3)
+        lapValue = *(f32 *)((u8 *)lapInfo + 0x1C);
     else
-        value = *(f32 *)((u8 *)info + 0x14);
+        lapValue = *(f32 *)((u8 *)lapInfo + 0x14);
     ((void (*)(void *, void *, s32, void *, void *, f32, f32, f32))fn_80013EDC)(
         obj, lbl_802FCD44, 0, lbl_802FCD78, &lbl_80558BA0,
-        *(f32 *)((u8 *)obj + 0x2C), value, lbl_80560360);
+        *(f32 *)((u8 *)obj + 0x2C), lapValue, lbl_80560360);
 }
 
 /* Reverse-direction condition check for the timer/progress display: this build never runs in reverse, so it always reports false (0). */
