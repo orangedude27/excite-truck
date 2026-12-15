@@ -564,7 +564,7 @@ void DrawList_setupMode2(void) {
 
 #pragma dont_inline on
 /* RealName: DrawList_QueueApplyAndBeginMode2 */
-/* Queue and apply the draw record at source as the current GX state, then run handle's mode-2 draw-list setup (select texture slot, set render mode 2). */ void DrawList_beginMode2Draw(int handle, int source) {
+/* Apply the draw record at source as GX state, then run handle's mode-2 draw-list setup. */ /* Queue and apply the draw record at source as the current GX state, then run handle's mode-2 draw-list setup (select texture slot, set render mode 2). */ void DrawList_beginMode2Draw(int handle, int source) {
     /* Queue the draw record at `source`, apply it as the current GX state, then run `handle`'s mode-2 draw-list setup. */
     MRModelSetTransform(source);
     ((void (*)(int))DrawList_setupMode2)(handle);
