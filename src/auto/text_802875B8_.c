@@ -421,19 +421,21 @@ void drawWorldGeometryPass(s32 mode) {
 }
 
 #pragma cplusplus on
+/* Arena-master object returned by getArenaMaster(); slot 0x48 (the 17th
+   virtual) resets the race subsystems after a race. */
+struct ArenaMaster {
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+    virtual void postRaceReset();
+};
+extern void redrawBoostAreas(void);
+extern void drawDecalList(void);
+extern void *getArenaMaster(void);
 extern "C" void resetRaceSubsystems(void) {
     /* Reset gameplay subsystems after a race: refresh the boost manager's color
        lists, clear the decal draw list, then ping the arena master (+0x48 slot). */
-    struct ArenaMaster {
-        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-        virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
-        virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
-        virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
-        virtual void postRaceReset();
-    };
-    extern void redrawBoostAreas(void);
-    extern void drawDecalList(void);
-    extern void *getArenaMaster(void);
     redrawBoostAreas();
     drawDecalList();
     ((ArenaMaster *)getArenaMaster())->postRaceReset();
