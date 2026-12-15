@@ -16743,7 +16743,7 @@ void btsndHcicWriteClassOfDevice(void *arg0, void *arg1) {
     btu_hcif_send_cmd(cmdBuf);
 }
 
-void fn_80085568(void *arg0, u16 arg1, u16 arg2) {
+void btsndHcicWriteAutoFlushTout(void *arg0, u16 arg1, u16 arg2) {
     /* Build and send HCI Write_Automatic_Flush_Timeout for a connection handle
      * (arg1) with the timeout value (arg2). */
     ((u16 *)((u8 *)arg0 + 2))[0] = 7;
@@ -21720,13 +21720,13 @@ void l2cu_process_our_cfg_req(void *p_ccb, void *p_cfg) {
             p_lcb->link_flush_tout = cfg->flush_to;
 
             /* Within the HCI command's range: convert the timeout to 0.625 ms
-               units, rounding up, and send it (fn_80085568 fills the command
+               units, rounding up, and send it (btsndHcicWriteAutoFlushTout fills the command
                buffer with HCI_Write_Auto_Flush_Timeout and sends it off) */
             if (cfg->flush_to <= ((HCI_MAX_AUTO_FLUSH_TOUT * 5) / 8)) {
                 hci_flush_to = (cfg->flush_to * 8 + 3) / 5;
                 p_buf = GKI_getpoolbuf(GKI_POOL_ID_2);
                 if (p_buf != NULL)
-                    fn_80085568(p_buf, p_lcb->handle, hci_flush_to);
+                    btsndHcicWriteAutoFlushTout(p_buf, p_lcb->handle, hci_flush_to);
             }
         }
     }
