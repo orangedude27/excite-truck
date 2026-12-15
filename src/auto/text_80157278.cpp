@@ -2105,7 +2105,7 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
 }
 #pragma pop
 extern "C" void displayStuntTypeText(Unk8015A368C* object) {
-    /* Look up the per-type entry in stuntTypeTextKeys by GetType() and pass it to getLocalizedText. */
+    /* Localize this object's stunt-type name: look up the per-type key in stuntTypeTextKeys by GetType(). */
     getLocalizedText(stuntTypeTextKeys[object->GetType()]);
 }
 
