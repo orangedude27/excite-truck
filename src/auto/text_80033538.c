@@ -319,11 +319,11 @@ void axSetVoiceLpfCoefs(void *vpb, short a0, short b0) {
     OSRestoreInterrupts(state);
 }
 
-void AXGetLpfCoefs(unsigned short freq, unsigned short *a, unsigned short *b)
+/* Low-pass filter coefficients for AX voice playback: alpha = 2 - cos(2*pi*freq/32000), root = sqrt(alpha^2 - 1) - alpha, b = -32768*root, a = 0x7FFF - b. */ void AXGetLpfCoefs(unsigned short freq, unsigned short *a, unsigned short *b)
 {
-    float rf31 = 2.0f - (float)cos(2.0f * 3.1415927f * freq / 32000.0f);
-    float rf30 = (float)mslSqrt(rf31 * rf31 - 1.0f) - rf31;
-    *b = (unsigned short)(32768.0f * -rf30);
+    float cosTerm = 2.0f - (float)cos(2.0f * 3.1415927f * freq / 32000.0f);
+    float sqrtTerm = (float)mslSqrt(cosTerm * cosTerm - 1.0f) - cosTerm;
+    *b = (unsigned short)(32768.0f * -sqrtTerm);
     *a = 0x7FFF - *b;
 }
 void AXSetVoiceRemoteMixEnable(void *voice, short enable) {
