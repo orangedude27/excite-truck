@@ -1816,7 +1816,7 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
 #pragma pop
 #pragma cplusplus reset
 
-void fn_80273354(void) {
+void initRegionGroupDefaults(void) {
     unsigned char *ptr = gRegionGroups;
     memset(ptr, 0, 0x64);
     *(int *)(ptr + 0x18) = 0;
@@ -1900,7 +1900,7 @@ void fn_80273490(int mode, void *obj) {
 
 /* The five region groups of the event types eventTypeToRegionGroup maps 11..15 onto (the table at
  * 0x8049A258).  A group is the run of region records from `start` to `start + count` in
- * the table at 0x80346BA0; `cursor` is which of them is current.  fn_80273354 fills the
+ * the table at 0x80346BA0; `cursor` is which of them is current.  initRegionGroupDefaults fills the
  * groups in and advanceRegionGroupCursor advances a cursor, wrapping it back to 0 at `count`. */
 typedef struct RegionGroup {
     /* 0x00 */ s32 unk00;
