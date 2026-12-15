@@ -52,7 +52,7 @@ extern int lbl_8055F670;
 
 #pragma push
 #pragma scheduling 603
-void initGlobalUiObjects(void) {
+/* Static initializer for the global UI objects: link a static-destructor record, set up the UI widget (base then derived vtable) and its float payload, seed the menu state words, then build and register the destructors of the widget list and the EBI entry list (capacity 5 each). */ void initGlobalUiObjects(void) {
     fn_8000D838(&lbl_8055F670);
 
     sObj1.vtable = lbl_8033D618;
