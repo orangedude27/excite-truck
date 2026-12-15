@@ -644,13 +644,15 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
     *(u32*)((char*)self + 0x14) = 0;
     return self;
 }
-extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32 object, s32 deleteFlag) {
+/* nw4hbm::ut::detail::ResFontBase::~ResFontBase (deleting destructor): the
+ * destructor body is empty, so only free the storage through operator delete
+ * when the delete flag is positive; callers pass 0 to destroy in place. */
+extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32 self, s32 deleteFlag) {
     extern s32 fn_80128668(void);
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (self != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return self;
 }
 
 /* nw4hbm::ut::detail::ResFontBase::SetResourceBuffer(void* pUserBuffer,
