@@ -1394,7 +1394,7 @@ void *createDynamicObstacle(void) {
 /* FencePost_construct - the "fencepst" fence post's constructor.  Builds the obstacle base it
  * shares with the other obstacles (constructObstacleBase), installs this class's vtable, takes the next
  * free slot in the level's post table and clears the post's rope point index; the first post
- * of a level also drops the rope solver the fence is built from (fn_801AC508 makes it). */
+ * of a level also drops the rope solver the fence is built from (buildFenceRope makes it). */
 void *constructFencePost(void *object) {
     /* A fence post past the obstacle base every obstacle starts with. */
     struct FencePost {
@@ -1482,7 +1482,7 @@ extern int createParticleSim(int, int, int);
 #pragma dont_inline on
 // Build the shared rope solver once fence posts exist: 5 rope points per post,
 // 4 fewer links, kept for every fence post in the level to share.
-void fn_801AC508(void) {
+void buildFenceRope(void) {
     s32 postCount = fencePostCount;
     if (postCount > 0) {
         fenceRope = createParticleSim(postCount * 5, postCount * 5 - 1, postCount);
@@ -2128,9 +2128,9 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     }
 }
 #pragma scheduling on
-/* Thin forwarding thunk: game init calls this to build the fence rope via fn_801AC508. */
+/* Thin forwarding thunk: game init calls this to build the fence rope via buildFenceRope. */
 void fn_801AD5EC(void) {
-    fn_801AC508();
+    buildFenceRope();
 }
 
 /* Per-frame forwarding thunk: the effect-list update calls this, which (via emitFenceRopeMeshEvents)
