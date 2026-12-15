@@ -1215,7 +1215,7 @@ extern void UUSB_Open(tUUSB *uusb, void *cback);
 extern s32 IUSB_OpenLib(void);
 extern s32 uusb_get_devId(u32 arg0, u32 arg1);
 extern void UUSB_Close(void *uusb);
-void fn_80070758(void);
+void uusbClose(void);
 
 extern hcisu_if *lbl_8055DC68;
 extern void *lbl_8055DC6C;
@@ -1686,7 +1686,7 @@ typedef enum {
 #pragma use_lmw_stmw off
 extern void DCInvalidateRange(const void* buf, u32 len);
 extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 ioctl, void (*callback)(void), void* callbackArg, s32 async);
-extern void fn_80070758(void);
+extern void uusbClose(void);
 
 
 extern void fn_80070820(void);

@@ -1215,7 +1215,7 @@ extern void UUSB_Open(tUUSB *uusb, void *cback);
 extern s32 IUSB_OpenLib(void);
 extern s32 uusb_get_devId(u32 arg0, u32 arg1);
 extern void UUSB_Close(void *uusb);
-void fn_80070758(void);
+void uusbClose(void);
 
 extern hcisu_if *lbl_8055DC68;
 extern void *lbl_8055DC6C;

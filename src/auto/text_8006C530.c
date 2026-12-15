@@ -1216,7 +1216,7 @@ extern void UUSB_Open(tUUSB *uusb, void *cback);
 extern s32 IUSB_OpenLib(void);
 extern s32 uusb_get_devId(u32 arg0, u32 arg1);
 extern void UUSB_Close(void *uusb);
-void fn_80070758(void);
+void uusbClose(void);
 
 extern hcisu_if *lbl_8055DC68;
 extern void *lbl_8055DC6C;
@@ -4534,7 +4534,7 @@ void fn_8006F220(void) {
        the USB device, then run the final transport cleanup. */
     hcisu_h2_cb.at_0x1E = 0;
     UUSB_Close(&hcisu_h2_cb);
-    fn_80070758();
+    uusbClose();
 }
 
 int fn_8006F254(s32 msg) {
@@ -5126,7 +5126,7 @@ typedef enum {
 extern void DCInvalidateRange(const void* buf, u32 len);
 extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 ioctl, void (*callback)(void), void* callbackArg, s32 async);
 /* Shut down the USB Bluetooth transport state: reset queues/state, mark inactive, and run the final cleanup callback. */
-void fn_80070758(void) {
+void uusbClose(void) {
     fn_8009B0E0();
     GKIDisable();
     lbl_803BD1E0.state = 5;
