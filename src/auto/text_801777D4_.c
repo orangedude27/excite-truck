@@ -4,24 +4,24 @@
 extern void fn_8000D838(void *);
 extern void initLocalizedMessage(void *, void *);
 extern int s_highScoresDNFInitNode;
-extern int lbl_8055E3B8;
+extern int s_highScoresDNFInitNodeState;
 extern char s_highScoresDNFMsg[];
 extern char s_highScoresDNFKey[];
 extern void fn_8000D838(void *);
 extern void initLocalizedMessage(void *, void *);
 extern int s_highScoresDNFInitNode;
-extern int lbl_8055E3B8;
+extern int s_highScoresDNFInitNodeState;
 extern char s_highScoresDNFMsg[];
 extern char s_highScoresDNFKey[];
 #pragma scheduling invalid_target
 void initHighScoresDNF(void) {
     /* __sinit_: hang this module's init node (s_highScoresDNFInitNode) on the runtime's
      * global-destructor chain via fn_8000D838 (tag 0x31, linked at lbl_8055D450),
-     * arm the node's state word (lbl_8055E3B8) to 0xFFFF0000, then bring up the
+     * arm the node's state word (s_highScoresDNFInitNodeState) to 0xFFFF0000, then bring up the
      * "High_Scores:DNF" lazy-lookup handle record at s_highScoresDNFMsg: key = the name
      * string, cached handle = none, token = ~current generation counter. */
     fn_8000D838(&s_highScoresDNFInitNode);
-    *(volatile int *)&lbl_8055E3B8 = 0xFFFF0000;
+    *(volatile int *)&s_highScoresDNFInitNodeState = 0xFFFF0000;
     initLocalizedMessage(s_highScoresDNFMsg, s_highScoresDNFKey);
 }
 #pragma scheduling on
