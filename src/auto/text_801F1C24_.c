@@ -137,10 +137,10 @@ void *createPointFacing(void) {
 #pragma scheduling invalid_target
 void *createAxisFacing(void) {
     /* Allocate an AxisFacing instance (tag "AxisFacing", 4 bytes) and point it at its vtable. */
-    extern const char axisFacingAllocTag[], lbl_8033A9B8[];
+    extern const char axisFacingAllocTag[], axisFacingVtable[];
     void **object = (void **)operatorNew(4, (void *)axisFacingAllocTag);
     if (object != 0) {
-        *object = (void *)lbl_8033A9B8;
+        *object = (void *)axisFacingVtable;
     }
     return (void *)object;
 }
@@ -851,7 +851,7 @@ void fn_801F2570(int node) {
 #pragma use_lmw_stmw reset
 #pragma pop
 
-/* AxisFacing's Draw method (vtable lbl_8033A9B8 slot +0x20): builds a camera-facing
+/* AxisFacing's Draw method (vtable axisFacingVtable slot +0x20): builds a camera-facing
  * basis, applies it to the render state via applyViewBasisToRenderState, then draws every draw node
  * in the list rooted at node (model instance id at +4, next node at +0xC). */
 void drawAxisFacing(void *unused, void *node) {
