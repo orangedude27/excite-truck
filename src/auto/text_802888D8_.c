@@ -993,7 +993,7 @@ void createSmallFireSmoke(int *);
 /* Constructs the "misc smoke man" object: creates its two smoke effects —
  * "small fire smoke" in the first slot (createSmallFireSmoke) and "large fire smoke" in
  * the second (createLargeFireSmoke) — then returns the object. */
-int initMiscSmokeMgr(int object) {
+/* Constructs the "misc smoke man" object: creates the "small fire smoke" effect into the first slot (createSmallFireSmoke) and "large fire smoke" into the second (createLargeFireSmoke), then returns the object. */ int initMiscSmokeMgr(int object) {
     createSmallFireSmoke((int *)object);
     createLargeFireSmoke(object);
     return object;
