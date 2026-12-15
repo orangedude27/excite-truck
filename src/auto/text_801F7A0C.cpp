@@ -2803,7 +2803,7 @@ extern "C" s32 fn_801FB204(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" s32 fn_801FB244(s32 object, s32 deleteFlag) {
+extern "C" s32 freeObjectViaRingWhenDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
