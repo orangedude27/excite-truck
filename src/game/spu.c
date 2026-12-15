@@ -65,7 +65,7 @@ enum {
 #define SI(o) (*(int *)(s + (o)))
 #define SU(o) (*(unsigned int *)(s + (o)))
 /* Copy size bytes from src into dst with memcpy, then flush dst's cache lines so hardware (ARAM/DSP DMA) that bypasses the CPU data cache sees the writes. */
-void fn_802E4D84(void *dst, void *src, int size) {
+void spuCopyAndFlush(void *dst, void *src, int size) {
     register unsigned long destination = (unsigned long)dst;
     register unsigned long length = (unsigned long)size;
     memcpy((void *)destination, src, length);
@@ -478,7 +478,7 @@ void Spu_Init(void) {
     setHeapPendingSize(0x20);
     buf = (char *)operatorNewArray((void *)SPU_ARAM_SIZE, sZeroBufName);
     memset(buf, 0, SPU_ARAM_SIZE);
-    ((void (*)(void *, void *, int, int))fn_802E4D84)((void *)gAramLastEnd, buf, SPU_ARAM_SIZE, 1);
+    ((void (*)(void *, void *, int, int))spuCopyAndFlush)((void *)gAramLastEnd, buf, SPU_ARAM_SIZE, 1);
     freeNewArrayBlock((int)buf);
     AIRegisterDMACallback((void *)SpuVoiceRefillCallback);
     fn_802E6B04();
