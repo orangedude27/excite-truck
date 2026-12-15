@@ -880,7 +880,7 @@ extern "C" void *fn_800F41D0(void *buffer, s32 setupId) {
 }
 
 /* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
-extern "C" s32 deleteObjectIfDeleting14(s32 object, s32 shouldDelete) {
+/* Deleting destructor (trivial dtor) of a memory-ring source-3 object: free the block with MemFreeRing(object, 3) when the deleting flag is positive, then return the pointer. */ extern "C" s32 deleteObjectIfDeleting14(s32 object, s32 shouldDelete) {
     /* Deleting destructor (trivial dtor) of a memory-ring source-3 object: when the
        deleting flag is positive, free the block with MemFreeRing(object, 3); return it. */
     if (object != 0 && shouldDelete > 0) {
