@@ -65,8 +65,9 @@ s32 fn_8001F388();
 s32 getCounterLevelModelName();
 s32 stricmp(const char*, const char*);
 extern void* memset(void*, int, unsigned long);
-extern char gAchievementProfileCounters[0x2080];
-extern char sPendingAchievementsBlock[0x820];
+char gAchievementProfileCounters[0x2080];
+char gAchievementGlobalCounters[0x820];
+char sPendingAchievementsBlock[0x820];
 
 void clearAchievementsBlocks();
 void addPendingNamedValue();
@@ -487,10 +488,16 @@ void fn_8001F76C(void) {
 
 extern void activateSelectedIdentSlot(void);
 void fn_8001F780(void) {
-    char *base = gAchievementProfileCounters;
-    char *p = base + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
-    ((void (*)())mergeAchievementStats)(p, gAchievementProfileCounters + 0x2080);
-    ((void (*)())mergeAchievementStats)(p, base + 0x28a0);
+    typedef struct { char data[ACH_BLOCK_SIZE]; } AchBlk;
+    typedef struct {
+        AchBlk profiles[4];
+        AchBlk global;
+        AchBlk pending;
+    } AchStore;
+    AchStore *s = (AchStore *)gAchievementProfileCounters;
+    AchBlk *p = &s->profiles[getCurrentIdentSlot()];
+    ((void (*)())mergeAchievementStats)(p, &s->global);
+    ((void (*)())mergeAchievementStats)(p, &s->pending);
     clearAchievementsBlocks();
     activateSelectedIdentSlot();
 }
