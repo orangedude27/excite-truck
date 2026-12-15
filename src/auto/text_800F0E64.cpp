@@ -1981,7 +1981,7 @@ extern "C" void fn_800F768C(void *self, unsigned long taskId) {
 
 /* nw4hbm snd DisposeCallback deleting destructor: free the object via operator delete when deleting. */
 #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
-extern "C" s32 fn_800F76C0(s32 object, s32 deleteFlag) {
+extern "C" s32 disposeCallbackDestroy(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         freeCppObject();
     }
