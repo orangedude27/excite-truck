@@ -611,9 +611,9 @@ extern "C" void fn_801B885C(void *obj) {
 /* If a specific state is active, run its handler; otherwise forward to the arena master vtable slot f12. */
 extern "C" void fn_801B88BC(void) {
     extern int isChallengeTaskActive(void);
-    extern void fn_80161B70(void);
+    extern void getChallengeGreenFlagDelay(void);
     if (isChallengeTaskActive() != 0) {
-        fn_80161B70();
+        getChallengeGreenFlagDelay();
         return;
     }
     ((Dummy_801B8318 *)gArenaMaster)->f12();

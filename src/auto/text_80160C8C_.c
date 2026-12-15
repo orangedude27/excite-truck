@@ -1078,7 +1078,7 @@ extern "C" s32 checkContestSubTaskFinished(void) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
-extern "C" f32 fn_80161B70(void) {
+extern "C" f32 getChallengeGreenFlagDelay(void) {
     /* Return the active challenge sub-task's float value (vtable slot 0x34), or 0.0 when none is active. */
     struct ChallengeSubTask {
         virtual void v0();
