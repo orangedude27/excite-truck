@@ -3,12 +3,9 @@
 
 #include "types.h"
 
-extern f32 sDefaultBoneRange;
-extern f32 sDefaultBoneZero;
-extern f32 sDefaultBoneOne;
-#define DEFAULT_RANGE sDefaultBoneRange /* 10.0f: fallback bone-field magnitude */
-#define DEFAULT_ZERO sDefaultBoneZero  /* 0.0f */
-#define DEFAULT_ONE sDefaultBoneOne   /* 1.0f */
+extern f32 sDefaultBoneRange; /* 10.0f: fallback bone-field magnitude */
+extern f32 sDefaultBoneZero;  /* 0.0f */
+extern f32 sDefaultBoneOne;   /* 1.0f */
 extern void* lbl_8055F5F0;
 s32 stricmp(const char*, const char*);
 extern int sprintf(char*, const char*, ...);
