@@ -4497,15 +4497,17 @@ void* fn_80060784(void) {
     return (format == (u32)-1) ? 0 : format;
 }
 
-/* Returns the connection state for the given WPAD channel (field at +0x77C). */
-u32 WPADiIsSpeakerEnabled(s32 chan) {
-#define s_wpadControlBlocks gWPADCBs
-    WPADCB* controlBlock = s_wpadControlBlocks[chan];
-    BOOL interrupts = OSDisableInterrupts();
-    u32 connected = *(u32*)((u8*)controlBlock + 0x77C);
-    OSRestoreInterrupts(interrupts);
-    return connected;
-#undef s_wpadControlBlocks
+/* Return whether the speaker of the controller on `chan` is enabled according to
+ * the last status report (WPADCB.info.speaker = report byte 3 bit 2). */
+u32 WPADiIsSpeakerEnabled(s32 chan)
+{
+    WPADCB* cb = gWPADCBs[chan];
+    BOOL interruptsDisabled = OSDisableInterrupts();
+
+    u32 speakerEnabled = cb->info.speaker;
+
+    OSRestoreInterrupts(interruptsDisabled);
+    return speakerEnabled;
 }
 
 static inline BOOL fn_80060CC0_CanQueue(WPADCommandQueue* pQueue, s8 num) {
