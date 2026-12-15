@@ -27,6 +27,9 @@ extern void drawLitBillboardBatch(int, int, int, int, int, int);
 extern void fn_802BB0FC(int, int);
 extern void fn_802BB3B8(int, int);
 
+/* fn_80128668 = project-wide C++ deallocator "freeCppObject" (MemFreeRing(obj, 3));
+ * global rename is taken, so alias it locally as in other units. */
+#define freeCppObject fn_80128668
 extern void *gBlockPoolManager;
 void destroyBlockPoolManager(void **arg0);
 void releaseBufferPointer(void *);
