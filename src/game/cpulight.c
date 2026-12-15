@@ -426,25 +426,12 @@ void CpuLight_InvalidatePositionArray(void) {
 }
 
 void fn_802DBDE8(int arg0, void *arg1) {
-    int count;
-    void **entry;
-    int oldCount;
-    int value;
-
     if (arg1 != 0) {
-        oldCount = *(int *)((char *)arg1 + 0xF0);
-        value = gGxDrawSyncCount;
-        *(int *)((char *)arg1 + 0xF0) = oldCount + 1;
-        *(int *)((char *)arg1 + 0xEC) = value;
+        *(int *)((char *)arg1 + 0xEC) = gGxDrawSyncCount;
+        (*(int *)((char *)arg1 + 0xF0))++;
     }
-    entry = gCpuLightTextures;
     gCpuLightTextures[arg0] = arg1;
-    count = 0;
-    gCpuLightNumTex = count;
-    while (count < 3 && entry[0] != 0) {
-        count++;
-        gCpuLightNumTex = count;
-        entry++;
+    for (gCpuLightNumTex = 0; gCpuLightNumTex < 3 && gCpuLightTextures[gCpuLightNumTex] != 0; gCpuLightNumTex++) {
     }
     gCpuLightTexDirty = 1;
 }
