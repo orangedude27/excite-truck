@@ -89,7 +89,7 @@ typedef struct {
 } MsgCopy;
 
 extern int localeLanguages[];
-extern int lbl_8055E04C;
+extern int currentLanguageIndex;
 extern char *gLocaleInfo;
 extern int releaseResourceSetStub(void *);
 extern int stricmp(const char *, const char *);
@@ -342,7 +342,7 @@ int fn_801302E0(void *arg0) {
 
 /* Returns the resource-archive name (word 0 of the 12-byte LocaleLanguage entry) for the currently selected language. */
 int fn_80130390(void) {
-    int langIndex = lbl_8055E04C;
+    int langIndex = currentLanguageIndex;
     return *(int *)((char *)localeLanguages + langIndex * 12);
 }
 
@@ -362,7 +362,7 @@ void fn_801303A8(void) {
 
     sLocaleInitialized = 1;
     sLocaleDataBlock = -1;
-    loadLanguageResource(lbl_8055E04C);
+    loadLanguageResource(currentLanguageIndex);
     s = (int *)lbl_8042F4B8;
     d = (int *)lbl_80423054;
 
@@ -943,13 +943,13 @@ void setLanguage(const char *arg0)
         ((*(unsigned short **)(*(char **)((char *)&__current_locale + 0x38) + 8))[c] & 8);
     unsigned int i;
     if (isNumber) {
-        lbl_8055E04C = atoi(arg0);
+        currentLanguageIndex = atoi(arg0);
         return;
     }
     i = 0;
     do {
         if (strcollThunk(arg0, ((LocaleLanguage *)localeLanguages)[i].resName, strlen(arg0)) == 0) {
-            lbl_8055E04C = i;
+            currentLanguageIndex = i;
             return;
         }
         i++;
