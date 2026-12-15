@@ -216,7 +216,7 @@ void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
     uiAnime_scriptGetSetValue(channel, valuesOut, valueIn);
 }
 
-void fn_80236918(void* alarm) {
+void alarmReloadLastLayout(void* alarm) {
 #define ReloadLayout   fn_80236A5C
 #define LastLayoutName fn_80215264
     /* Alarm callback: reload the animation/trail layout from the name recorded

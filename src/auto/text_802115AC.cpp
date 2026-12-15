@@ -110,7 +110,7 @@ extern "C" void UiGroup_SelectWidgetById(void *, s32);
 extern "C" void destroyLayoutBuilder(void *);
 extern "C" s32 fn_802168F0(void *);
 extern "C" void destroyWidgetWindow(void *);
-extern "C" void fn_80236918(void *, void *, void (*)(void));
+extern "C" void alarmReloadLastLayout(void *, void *, void (*)(void));
 extern "C" void fn_80236950(void);
 extern "C" void fn_802D08C4(s32);
 extern "C" void fn_802E3D00(void);
@@ -1846,7 +1846,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     {
         register void *obj = window;
         *(void **)((char *)obj + 0x434) = (void *)requestFadeFromResultCallback;
-        fn_80236918(flowData, obj, requestFadeFromResultCallback);
+        alarmReloadLastLayout(flowData, obj, requestFadeFromResultCallback);
     }
     flowResult = fn_802168F0(window);
     if (lbl_8055EF40 != 0) fn_802E3D00();
