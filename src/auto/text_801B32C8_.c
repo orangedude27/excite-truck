@@ -42,7 +42,7 @@ extern s32 registerReplayEventHandler(s32, void*);
 extern s32 handleReplayCollisionEvent(void*);
 void* initCollisionManager(void*);
 extern void* memset(void*, s32, u32);
-extern u8 lbl_80435C50[0x20];
+extern u8 gLastCollisionSoundFrame[0x20];
 
 typedef struct Row801B4570 { s32 key; f32 value; } Row801B4570;
 typedef struct Cursor801B4570 { Row801B4570 *rows; s32 count; s32 index; } Cursor801B4570;
@@ -219,11 +219,11 @@ s32 handleReplayCollisionEvent(void *payload) {
 #pragma pop
 /* Reset all collision-sound history when the game state is restarted.
    collisionSoundManager is the global collision-sound manager; resetCollisionSoundRecord clears its
-   16 per-pair sound records (played object / key / time). lbl_80435C50 is the
+   16 per-pair sound records (played object / key / time). gLastCollisionSoundFrame is the
    8-entry table of last-play times by sound id, zeroed so a sound can retrigger. */
 void resetAllCollisionSounds(void) {
     resetCollisionSoundRecord((void*)collisionSoundManager);
-    memset(lbl_80435C50, 0, 0x20);
+    memset(gLastCollisionSoundFrame, 0, 0x20);
 }
 
 #pragma push
@@ -421,7 +421,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e20.id = (r31 != 0) ? (*((s32 *) (((u8 *) r31) + 0x1EC))) : (-1);
     appendEventRecord(0, &e20, 0x20);
   }
-  if (((r31 != 0) && (arg5 < 8)) && (((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] < gFrameCount))
+  if (((r31 != 0) && (arg5 < 8)) && (((s32 *) gLastCollisionSoundFrame)[*((s32 *) (((u8 *) r31) + 0x1EC))] < gFrameCount))
   {
     f32 bz;
     f32 by;
@@ -454,7 +454,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e30.id = *((s32 *) (((u8 *) r31) + 0x1EC));
     e30.kind = arg5;
     appendEventRecord(5, &e30, 0x30);
-    ((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] = gFrameCount;
+    ((s32 *) gLastCollisionSoundFrame)[*((s32 *) (((u8 *) r31) + 0x1EC))] = gFrameCount;
   }
   if ((r31 != (s->w4 * 0)) && (arg5 == 0x6D))
   {
