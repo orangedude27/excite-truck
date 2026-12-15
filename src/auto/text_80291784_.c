@@ -65,7 +65,7 @@ struct Manager_802917C0 {
 extern char gSunFlareEffect[];
 extern unsigned char gLensFlareActive;
 extern float fn_801EC114(void);
-extern float fn_80291784(float, float, float, float);
+extern float getSunFlareViewDepth(float, float, float, float);
 extern void fn_80291B9C(void *, float *, float);
 extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern int gFlareTable;
@@ -99,7 +99,7 @@ extern float lbl_8056449C;
 /* Fetch the four current view parameters into scratch slots (DrawList_getViewParams
  * reports tangent, view X, view Y and depth), then return view Y minus 1.0
  * (lbl_80564480). The four incoming float arguments are not used. */
-float fn_80291784(float deltaX, float deltaY, float deltaZ, float deltaW) {
+float getSunFlareViewDepth(float deltaX, float deltaY, float deltaZ, float deltaW) {
     int out0, out1;
     float viewY;
     int out3;
@@ -558,7 +558,7 @@ check:
         flarePos[0] = newX;
         flarePos[1] = base[10] + deltaY;
         flarePos[2] = base[11] + deltaZ;
-        dt = fn_80291784(deltaZ, deltaY, newX, deltaX);
+        dt = getSunFlareViewDepth(deltaZ, deltaY, newX, deltaX);
         projectSunFlarePoint((float *)flarePos, dt);
         fn_80291B9C(&gFlareTable, (float *)flarePos, dt);
     }
