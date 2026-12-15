@@ -4025,14 +4025,14 @@ extern "C" s32 getFirstValidTrackerTime(void* tracker) {
 #undef ENTRY_VALUE_OFFSET
 }
 
-extern "C" s32 getLastValidTrackerTime(void* list) {
+/* Scan tracker entries (0x38-byte stride) backwards; return the last entry's +0x14 value if non-negative, else 0. */ extern "C" s32 getLastValidTrackerTime(void* tracker) {
     /* Scan a list of 0x38-byte entries backwards; return the +0x14 value of the
      * last entry whose +0x14 value is non-negative, or 0 if none qualifies. */
     struct { u8* v; } baseBox;
     u8*& base = baseBox.v;
-    s32 count = *(s32*)((u8*)list + 0xC);
+    s32 count = *(s32*)((u8*)tracker + 0xC);
     while (count-- > 0) {
-        base = *(u8**)((u8*)list + 8);
+        base = *(u8**)((u8*)tracker + 8);
         if (*(s32*)(base + count * 0x38 + 0x14) >= 0)
             return *(s32*)(base + count * 0x38 + 0x14);
     }
