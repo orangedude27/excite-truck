@@ -1574,16 +1574,16 @@ void fn_801F3E64(void) {
 #pragma push
 #pragma small_data off
 #pragma pop
-void indexToBitMask(int unused, unsigned char *buffer) {
-    unsigned char b0 = buffer[0x2C];
-    unsigned char b1 = buffer[0x2D];
+/* Byte-swap the big-endian 32-bit index at +0x2C in place, then replace it with its single-bit mask 1 << (index - 1). */ void indexToBitMask(int unused, unsigned char *record) {
+    unsigned char byte0 = record[0x2C];
+    unsigned char byte1 = record[0x2D];
     /* Byte-swap the 4-byte field at +0x2C in place, then turn the resulting
      * index into a single-bit mask (1 << (index - 1)). */
-    buffer[0x2C] = buffer[0x2F];
-    buffer[0x2F] = b0;
-    buffer[0x2D] = buffer[0x2E];
-    buffer[0x2E] = b1;
-    *(unsigned int *)(buffer + 0x2C) = 1 << (*(unsigned int *)(buffer + 0x2C) - 1);
+    record[0x2C] = record[0x2F];
+    record[0x2F] = byte0;
+    record[0x2D] = record[0x2E];
+    record[0x2E] = byte1;
+    *(unsigned int *)(record + 0x2C) = 1 << (*(unsigned int *)(record + 0x2C) - 1);
 }
 /* No-op stub. */
 void fn_801F3EA0(void) {
