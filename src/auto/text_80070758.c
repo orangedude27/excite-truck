@@ -12540,7 +12540,7 @@ void fn_80072570(void) {
 extern u8 lbl_803C0B98[];
 extern void *GKI_getbuf(u16);
 /* Frees the pending BTA DM search buffer at lbl_803C0B98+0x74 if present and clears it. */
-void btaDmFreeSearchBuf(void) {
+/* If a pending BTA DM search buffer is held in the DM control block (+0x74), free it with GKI_freebuf and clear the pointer. */ void btaDmFreeSearchBuf(void) {
     if (*(void **)(lbl_803C0B98 + 0x74) != 0) {
         GKI_freebuf(*(void **)(lbl_803C0B98 + 0x74));
         *(void **)(lbl_803C0B98 + 0x74) = 0;
