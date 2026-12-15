@@ -75,37 +75,10 @@ extern "C" void fn_801EAB90(void *obj, int value) {
     ((Dummy_801EAB90 *)obj)->m6(value + offset);
 }
 #pragma cplusplus off
-void copyTransformFields(void *arg0, void *arg1) {
-    s32 l, k, j, i, h, g, f, e, d, c, b, a;
-    s16 m;
-
-    e = *(volatile s32 *)((u8 *)arg1 + 0x10);
-    d = *(volatile s32 *)((u8 *)arg1 + 0x0C);
-    c = *(volatile s32 *)((u8 *)arg1 + 0x08);
-    b = *(volatile s32 *)((u8 *)arg1 + 0x04);
-    a = *(volatile s32 *)((u8 *)arg1 + 0x00);
-    f = *(volatile s32 *)((u8 *)arg1 + 0x14);
-    g = *(volatile s32 *)((u8 *)arg1 + 0x18);
-    h = *(volatile s32 *)((u8 *)arg1 + 0x1C);
-    i = *(volatile s32 *)((u8 *)arg1 + 0x20);
-    j = *(volatile s32 *)((u8 *)arg1 + 0x24);
-    k = *(volatile s32 *)((u8 *)arg1 + 0x28);
-    l = *(volatile s32 *)((u8 *)arg1 + 0x2C);
-    m = *(volatile s16 *)((u8 *)arg1 + 0x30);
-
-    *(s32 *)((u8 *)arg0 + 0x04) = a;
-    *(s32 *)((u8 *)arg0 + 0x08) = b;
-    *(s32 *)((u8 *)arg0 + 0x0C) = c;
-    *(s32 *)((u8 *)arg0 + 0x10) = d;
-    *(s32 *)((u8 *)arg0 + 0x14) = e;
-    *(s32 *)((u8 *)arg0 + 0x18) = f;
-    *(s32 *)((u8 *)arg0 + 0x1C) = g;
-    *(s32 *)((u8 *)arg0 + 0x20) = h;
-    *(s32 *)((u8 *)arg0 + 0x24) = i;
-    *(s32 *)((u8 *)arg0 + 0x28) = j;
-    *(s32 *)((u8 *)arg0 + 0x2C) = k;
-    *(s32 *)((u8 *)arg0 + 0x30) = l;
-    *(s16 *)((u8 *)arg0 + 0x38) = m;
+void copyTransformFields(void *arg0, const void *arg1) {
+    struct Copy48 { s32 m[12]; };
+    *(struct Copy48 *)((u8 *)arg0 + 0x04) = *(const struct Copy48 *)arg1;
+    *(s16 *)((u8 *)arg0 + 0x38) = *(const s16 *)((const u8 *)arg1 + 0x30);
 }
 s16 fn_801EAC3C(void* seqHeap) {
     /* Read the 16-bit field at offset 0x38 of a SeqHeap/sound object. */
