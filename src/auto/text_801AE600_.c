@@ -285,13 +285,13 @@ extern void markRaceResultTookPart(unsigned short *, int);
 extern void computeRaceResultSpeed(void *);
 extern int getRealCarRecordCount(void);
 extern double __fabs(double);
-int compareFloatsWithEpsilon(float a, float b) {
+/* Three-way compare for qsort: values within the zero epsilon are equal, otherwise ordered by magnitude. */ int compareFloatsWithEpsilon(float lhs, float rhs) {
 #define gZeroEpsilon s_floatEpsilon
     /* Three-way compare for qsort: values within the zero epsilon are equal, otherwise ordered by magnitude. */
-    float diff = a - b;
+    float diff = lhs - rhs;
     float magnitude = (float)__fabs((double)diff);
     if (magnitude <= *(float *)(void *)&gZeroEpsilon) return 0;
-    if (b < a) return 1;
+    if (rhs < lhs) return 1;
     return -1;
 #undef gZeroEpsilon
 }
