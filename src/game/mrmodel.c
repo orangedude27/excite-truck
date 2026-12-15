@@ -768,7 +768,7 @@ struct MasterList {
 } while (0)
 #pragma push
 #pragma opt_propagation on
-void fn_802C6080(void) {
+void mrModelEnd(void) {
     int i;
     void *ptr;
 

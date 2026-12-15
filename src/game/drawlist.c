@@ -256,17 +256,17 @@ void DrawList_init(void) {
 #pragma pop
 extern int fn_80133010(void);
 extern void releaseCallbackSlot(int, void (*)(void));
-extern void fn_802C6080(void);
+extern void mrModelEnd(void);
 extern int sDrawlistCallbackId;
 extern int fn_802C9E94(void *, int, int, float, float, float, float, float);
 extern int fn_801E7894(int);
 void DrawList_UnregisterCallbackAndShutdown(void) {
-    /* Unregister the "mr" drawlist callback (fn_802C82C0) while the options table is active, invalidate its id, then shut down drawlists via fn_802C6080. */
+    /* Unregister the "mr" drawlist callback (fn_802C82C0) while the options table is active, invalidate its id, then shut down drawlists via mrModelEnd. */
     if (fn_80133010() != 0) {
         releaseCallbackSlot(sDrawlistCallbackId, fn_802C82C0);
         sDrawlistCallbackId = -1;
     }
-    fn_802C6080();
+    mrModelEnd();
 }
 
 /* Prepare draw lists for a render frame: enter normal GX render mode, reset the 0x40 texture draw slots (fn_802CC60C) and register the GX draw-sync callback (HomeMenu_beginFrame); paired with the DrawList_shutdown teardown. */
