@@ -157,45 +157,29 @@ s32 destroyProxerTable(s32 self, s32 deleteFlag) {
 #pragma opt_lifetimes off
 #pragma push
 #pragma use_lmw_stmw off
-void linkProxerRows(void *g)
-{
-  unsigned short k;
-  unsigned long __repair_literal;
-  int temp;
-  int i;
-  long j;
-  short si = i;
-  int zero = 0;
-  int temp3;
-  k = 0;
-  for (i = 0; i < I(g, 0); i++)
-  {
-    int temp2;
-    B(I(g, 0x10) + (i * I(g, 0xC)), 0x15) = 1;
-    temp = i * 4;
-    I((i * I(g, 0xC)) + (temp + I(g, 0x10)), 0x18) = zero;
-    I(((2 & 0xFFFFu) * (2 * (i + I(g, 0)))) + (I(g, 0x10) + (i * I(g, 0xC))), 0x18) = zero;
-    __repair_literal = 2;
-    I(((i + (I(g, 0) * __repair_literal)) * 4) + (I(g, 0x10) + (i * I(g, 0xC))), 0x18) = zero;
-    for (j = i + 1; j < I(g, 0); j++)
-    {
-      s32 j_x4 = j * 4;
-      short sj = j;
-      temp3 = i * 4;
-      I((i * I(g, 0xC)) + (j_x4 + I(g, 0x10)), 0x18) = I(g, 8) + k;
-      I((I(g, 0x10) + (i * I(g, 0xC))) + ((j + I(g, 0)) * 4), 0x18) = I(g, 8) + k;
-      I((I(g, 0x10) + (i * I(g, 0xC))) + ((j + (I(g, 0) * 2)) * 4), 0x18) = I(g, 8) + k;
-      ;
-      I((j * I(g, 0xC)) + (temp3 + I(g, 0x10)), 0x18) = I(g, 8) + k;
-      I((I(g, 0) * 4) + ((j * I(g, 0xC)) + ((i * 4) + I(g, 0x10))), 0x18) = I(g, 8) + k;
-      I((I(g, 0) * 8) + ((j * I(g, 0xC)) + ((i * 4) + I(g, 0x10))), 0x18) = I(g, 8) + k;
-      I(I(g, 8) + k, 0xC) = si;
-      I(I(g, 8) + k, 0x14) = sj;
-      k += 0x2C;
+void linkProxerRows(void *arg) {
+    Proxer *g = (Proxer *)arg;
+    s32 i;
+    s32 j;
+    s32 k = 0;
+
+    for (i = 0; i < g->carCount; i++) {
+        ((ProxRow *)((char *)g->rows + i * g->rowStride))->active = 1;
+        ((ProxRow *)((char *)g->rows + i * g->rowStride))->relations[i] = 0;
+        ((ProxRow *)((char *)g->rows + i * g->rowStride))->relations[i + g->carCount] = 0;
+        ((ProxRow *)((char *)g->rows + i * g->rowStride))->relations[i + g->carCount * 2] = 0;
+        for (j = i + 1; j < g->carCount; j++) {
+            ((ProxRow *)((char *)g->rows + i * g->rowStride))->relations[j] = &g->pairs[k];
+            ((ProxRow *)((char *)g->rows + i * g->rowStride))->relations[j + g->carCount] = &g->pairs[k];
+            ((ProxRow *)((char *)g->rows + i * g->rowStride))->relations[j + g->carCount * 2] = &g->pairs[k];
+            ((ProxRow *)((char *)g->rows + j * g->rowStride))->relations[i] = &g->pairs[k];
+            (&((ProxRow *)((char *)g->rows + j * g->rowStride))->relations[(unsigned int)i])[g->carCount] = &g->pairs[k];
+            (&((ProxRow *)((char *)g->rows + j * g->rowStride))->relations[(unsigned int)i])[g->carCount * 2] = &g->pairs[k];
+            g->pairs[k].indexA = (short)i;
+            g->pairs[k].indexB = (short)j;
+            k++;
+        }
     }
-
-  }
-
 }
 #pragma pop
 /* Update an entry and clear its smoothed vector fields to zero. */
