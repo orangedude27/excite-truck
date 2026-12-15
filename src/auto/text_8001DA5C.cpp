@@ -194,7 +194,7 @@ extern "C" void fn_8001DB54(void) {
 }
 #pragma scheduling on
 
-extern "C" s32 deleteCppObjectIfFlaggedReturnObject(s32 object, s32 deleteFlag) {
+/* Frees the object via the C++ deallocator (fn_80128668, MemFreeRing mode 3) when non-null and deleteFlag is positive, then returns it */ extern "C" s32 deleteCppObjectIfFlaggedReturnObject(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
