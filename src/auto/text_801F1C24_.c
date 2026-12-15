@@ -18,6 +18,7 @@ __declspec(section ".data") extern int lbl_8033A710[2];
 extern int sAmbientColorClassName, vtbl_AmbientColor;
 __declspec(section ".data") extern int pointFacingAllocTag, lbl_8033A684;
 extern const char pointFacingVtable[];
+extern const char axisFacingAllocTag[], axisFacingVtable[];
 extern const char lbl_8033A6E0[];
 #pragma push
 #pragma small_data off
