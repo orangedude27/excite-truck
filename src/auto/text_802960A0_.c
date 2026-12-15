@@ -72,7 +72,7 @@ extern "C" int isFrameEntry(void *entry) {
 // True when a parsed list entry's virtual name is "default" (case-insensitive).
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_80296308(void *node) {
+extern "C" int isDefaultName(void *node) {
     class NameNode {
     public:
         virtual char *getName();
@@ -456,7 +456,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
                 if (isFrameEntry(node) != 0) {
                     frameCount++;
                 } else {
-                    if (fn_80296308(node) != 0) {
+                    if (isDefaultName(node) != 0) {
                         fn_802964EC(defaultFrame, node, defaultFrame);
                     }
                     otherCount++;
