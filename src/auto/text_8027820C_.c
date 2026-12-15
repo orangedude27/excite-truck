@@ -89,7 +89,7 @@ void fn_80278210(void) {}
 void fn_80278284(void) {}
 
 // Free the captured script-movie keyframe list and reset its count.
-void freeCapturedKeyframes(void) {
+/* Free the captured script-movie keyframe list and reset its count. */ void freeCapturedKeyframes(void) {
     if (gKeyframeList != 0) Mem_Free(gKeyframeList - 0x10);
     gKeyframeList = 0; gKeyframeCount = 0;
 }
