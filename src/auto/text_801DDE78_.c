@@ -164,7 +164,7 @@ void fn_801DDF0C(void)
     *(float*)((unsigned char*)tuneBlock + 0x10c) = temp_e8;
 }
 #pragma pop
-void initGarageOverlay(void) {
+/* Start the garage screen's live parameter overlay: create it from "garage.val", reset the entry list/state, and stamp the fade-out time. */ void initGarageOverlay(void) {
     /* RealName: GarageOverlay_Init
      * Starts up the garage screen's live parameter overlay: creates the
      * OverlayLayout that draws "garage.val" and clears the state that goes
