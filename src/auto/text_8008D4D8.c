@@ -21687,7 +21687,7 @@ void l2cu_process_our_cfg_req(void *p_ccb, void *p_cfg) {
 }
 
 /* Save the negotiated L2CAP QoS into the CCB's "our config" when the config reply carries a flow spec: copy three 32-bit words from cfg+8 into ccb+0x40. */
-void l2cu_save_our_cfg_qos(void *p_ccb, void *p_cfg) {
+/* On the upper layer's config response, copy the 24-byte QoS flow spec into the CCB's our_qos when the response carries a QoS option. */ void l2cu_save_our_cfg_qos(void *p_ccb, void *p_cfg) {
     struct FlowSpecPair { u32 first, second; };
     u8 *ccb = (u8 *)p_ccb;
     u8 *cfg = (u8 *)p_cfg;
