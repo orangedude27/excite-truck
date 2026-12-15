@@ -302,14 +302,13 @@ extern const char flareSourceAllocTag[];
 extern const char flareSourceVtable[];
 #pragma scheduling invalid_target
 void *createFlareSource(void) {
-    void **object = (void **)operatorNew(4, (void *)flareSourceAllocTag);
-    /* Allocate a FlareSource instance and point it at its vtable. */
-    if (object != 0) {
-        *object = (void *)flareSourceVtable;
+    /* Allocate a 4-byte FlareSource tagged "FlareSource" and install its vtable. */
+    void **flareSource = (void **)operatorNew(4, (void *)flareSourceAllocTag);
+    if (flareSource != 0) {
+        *flareSource = (void *)flareSourceVtable;
     }
-    return object;
+    return flareSource;
 }
-
 void fn_801F2190(void) {
 #define RegisterClassSlot operatorNew
 #define WaterTag lbl_8055B138
