@@ -906,7 +906,7 @@ extern "C" int sprintf(char *, const char *, ...);
     return object;
 }
 
-extern "C" s32 deletePlacedObjectInit(s32 object, s32 deleteFlag) {
+/* Deleting-destructor helper: free the object through the ring free helper (allocation source 3) when deleteFlag is set, then return it. */ extern "C" s32 deletePlacedObjectInit(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
