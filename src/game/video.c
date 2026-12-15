@@ -446,7 +446,7 @@ void GXResetWaterBumpTevPipelineB(void) {
 }
 
 #pragma scheduling invalid_target
-/* Reset TEV stages 0 and 1 swap selectors to GX_TEV_SWAP0, then refresh the shared blend state. */ void fn_802DFCC0(void) {
+/* Reset TEV stages 0 and 1 swap selectors to GX_TEV_SWAP0, then refresh the shared blend state. */ void GXResetTevSwapModes0And1(void) {
     /* Reset both TEV stages' swap selectors, then refresh the shared blend state. */
     GXSetTevSwapMode(GX_TEVSTAGE0, (GXTevSwapSel)0, (GXTevSwapSel)0);
     GXSetTevSwapMode(GX_TEVSTAGE1, (GXTevSwapSel)0, (GXTevSwapSel)0);

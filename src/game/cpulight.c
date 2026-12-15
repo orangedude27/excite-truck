@@ -638,7 +638,7 @@ void drawCpuLightIndexedMode1(int positionArray, int vertexCount, unsigned short
 
 #pragma pop
 
-extern void fn_802DFCC0(void);
+extern void GXResetTevSwapModes0And1(void);
 extern int GXGetTexObjMipMap(void *);
 extern unsigned short GXGetTexObjWrapS(void *);
 extern int GXGetTexObjFmt(void *);
@@ -650,7 +650,7 @@ extern unsigned int gCpuLightTexData;
 /* Clear the cached CPU-light state (CpuLight_ClearState), then restore the video TEV swap selectors and blend state. */ void CpuLight_ResetVideoState(void) {
     /* Clear the cached CPU-light state, then restore the video TEV swap and blend setup. */
     ((void (*)(void))CpuLight_InvalidatePositionArray)();
-    fn_802DFCC0();
+    GXResetTevSwapModes0And1();
 }
 
 extern float lbl_80565040, lbl_80565044, lbl_80565048;
