@@ -75,7 +75,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void fn_801C0124(float *, float *, float);
   extern long fn_801C00F8(void *, long);
   extern long fn_801C00F0(void *);
-  extern void fn_801C00B8(void *, float *);
+  extern void setSpherePosition(void *, float *);
   extern void translateTransformByPoint(float *, const float *);
   extern void setPanelLocalMatrix(void *, const void *);
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
@@ -179,7 +179,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     {
       if (((unsigned) (((int) fn_801C00F0((void *) cb)) - 0x53500000)) == 0x4852U)
       {
-        fn_801C00B8((void *) cb, frame.sp8);
+        setSpherePosition((void *) cb, frame.sp8);
       }
     }
     mat3x4Copy(frame.sp50, fn_8017EB04(arg0));
@@ -620,7 +620,7 @@ void translateTransformByPoint(float *transform, const float *point) {
 extern void addOffsetVector(void *, void *);
 /* Copy a 3D position into the object's +0x28 field, then add the source object's
    offset vector (source+0x30) to it via addOffsetVector when a source pointer exists at +4. */
-void fn_801C00B8(void *sphere, float *position) {
+void setSpherePosition(void *sphere, float *position) {
     struct Sphere { char pad[0x28]; float posX, posY, posZ; };
     struct Sphere *obj = (struct Sphere *)sphere;
     void *offsetSource = *(void **)((char *)sphere + 4);
