@@ -740,7 +740,7 @@ void GXSetupFiveStageTevPipelineB(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Reset the TEV swap selectors to swap 0 for the first two stages. */
-/* Resets the TEV swap selectors of stages 0 and 1 back to swap 0 (identity ras/tex swap). Called after a two-stage TEV pipeline setup to undo its swap-mode changes. */ void GXResetTevSwapModes0To1Mode5(void) {
+/* Reset TEV swap selectors of stages 0 and 1 to swap 0; undoes GXSetupTevPipelineMode5's swap-mode changes. */ /* Resets the TEV swap selectors of stages 0 and 1 back to swap 0 (identity ras/tex swap). Called after a two-stage TEV pipeline setup to undo its swap-mode changes. */ void GXResetTevSwapModes0To1Mode5(void) {
     GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
     GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
 }
