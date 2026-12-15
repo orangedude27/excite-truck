@@ -276,7 +276,7 @@ extern s32 getWaterLayerMode(void);
 extern s32 parseTaggedInt(const char *, s32);
 __declspec(section ".sdata") extern const char tagScanfFormat[];
 __declspec(section ".sdata") extern const char lbl_8055CE48[]; /* "layer" -- tag parsed by parseTaggedInt */
-__declspec(section ".sdata") extern const char lbl_8055CE50[];
+__declspec(section ".sdata") extern const char sBrushTag[];
 typedef struct {
     s32 w[5];
 } Struct804BFF80_Entry;
@@ -347,8 +347,8 @@ void fn_802B5E58(s32 text) {
     extern s32 lbl_8055FA2C;
     extern float gBrushRefreshWindow;
     extern float lbl_80564C5C;
-    extern const char lbl_8055CE50[];
-    lbl_8055FA2C = parseTaggedInt(lbl_8055CE50, text);
+    extern const char sBrushTag[];
+    lbl_8055FA2C = parseTaggedInt(sBrushTag, text);
     gBrushRefreshWindow = lbl_80564C5C;
 }
 
@@ -357,7 +357,7 @@ void fn_802B5E58(s32 text) {
 #pragma scheduling invalid_target
 u32 fn_802B5E8C(s32 text) {
     /* Returns a nonzero mask if the "brush" value in text parses (parseTaggedInt did not return -1), else 0. */
-    s32 parsedValue = parseTaggedInt(lbl_8055CE50, text);
+    s32 parsedValue = parseTaggedInt(sBrushTag, text);
     return (u32)((-1 - parsedValue) | (parsedValue + 1)) >> 31;
 }
 #pragma pop
