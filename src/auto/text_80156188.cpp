@@ -12,12 +12,12 @@ extern "C" void fn_8015536C(s32 arg0 = 0);
 extern void fn_8015474C(void);
 extern s32 fn_80128668(void);
 extern void fn_80128668(void*);
-extern void fn_80138AD8(void* this_, u32 a);
+extern void releaseCachedObjectRef(void* this_, u32 a);
 extern u8 lbl_8032E46C[];
 extern u8 lbl_8032E448[];
 
 namespace fn_c_linkage {
-    extern "C" void fn_80138AD8(void *);
+    extern "C" void releaseCachedObjectRef(void *);
     extern "C" void freeRingAllocBlock(void *);
     extern "C" void fn_80128668(void *);
 }
@@ -526,12 +526,12 @@ extern "C" void fn_80156A48(void) {
 extern void fn_80128668(void*);
 extern void **lbl_8055E27C;
 extern u8 lbl_8032E46C[];
-extern void fn_80138AD8(void* this_, u32 a);
+extern void releaseCachedObjectRef(void* this_, u32 a);
 /* Destructor for PSSystem::SeqHeap (address-suffixed variant): restore vtable, destroy base subobject, and conditionally delete storage. */
 void* __dt__Q28PSSystem7SeqHeapFv_80156A4C(void* seqHeap, s32 shouldDelete) {
     if (seqHeap) {
         *(u32*)seqHeap = (u32)lbl_8032E46C;
-        fn_80138AD8((u8*)seqHeap + 4, (u32)lbl_8032E46C);
+        releaseCachedObjectRef((u8*)seqHeap + 4, (u32)lbl_8032E46C);
         if (shouldDelete > 0) {
             fn_80128668(seqHeap);
         }
@@ -550,12 +550,12 @@ s32 fn_80156AB8(void *object) {
 }
 
 extern u8 lbl_8032E448[];
-extern void fn_80138AD8(void* this_, u32 a);
+extern void releaseCachedObjectRef(void* this_, u32 a);
 /* PSSystem::SeqHeap scalar-deleting destructor variant: install this variant's vtable, destroy the base subobject at +4, then delete the object when requested. */
 void* __dt__Q28PSSystem7SeqHeapFv_80156AC4(void* this_, s32 shouldDelete) {
     if (this_) {
         *(u32*)this_ = (u32)lbl_8032E448;
-        fn_80138AD8((u8*)this_ + 4, (u32)lbl_8032E448);
+        releaseCachedObjectRef((u8*)this_ + 4, (u32)lbl_8032E448);
         if (shouldDelete > 0) {
             fn_80128668(this_);
         }
@@ -625,7 +625,7 @@ extern u8 lbl_8032E424[];
         entryIndex = 0;
         entryOffset = 0;
         while (entryIndex < self->entryCount) {
-            fn_c_linkage::fn_80138AD8((char *)self->entries + entryOffset);
+            fn_c_linkage::releaseCachedObjectRef((char *)self->entries + entryOffset);
             entryOffset += 8;
             entryIndex++;
         }

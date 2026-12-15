@@ -854,7 +854,7 @@ extern char lbl_8032BF70[];
 #pragma dont_inline reset
 
 /* RealName: ReleaseCachedObjectRef_80138AD8 */
-void fn_80138AD8(void **objectSlot) {
+void releaseCachedObjectRef(void **objectSlot) {
     /* Release one reference to a cached object, free it, and clear the slot. */
     void *object = *objectSlot;
     CacheTable_releaseResource(*(int *)((char *)object + 0x28), object);
