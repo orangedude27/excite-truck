@@ -23,15 +23,9 @@ void initTimer(void);
 #pragma scheduling on
 
 #pragma dont_inline off
+/* Return the accumulated active time in seconds; the timer counts milliseconds. */
 float getActiveTimeSeconds(void) {
-#define timeBase gTimerBaseMs
-#define pauseTime gTimerSampleMs
-#define msPerSecond kMillisecondsPerSecond
-    /* Return the accumulated active time in seconds; the timer counts milliseconds. */
-    return (float)(pauseTime - timeBase) / msPerSecond;
-#undef timeBase
-#undef pauseTime
-#undef msPerSecond
+    return (float)(gTimerSampleMs - gTimerBaseMs) / kMillisecondsPerSecond;
 }
 
 /* Timer auto-reset: rebase the accumulated time base to the current millisecond
