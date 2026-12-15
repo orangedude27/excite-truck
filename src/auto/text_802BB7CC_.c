@@ -41,7 +41,7 @@ int RegisterTextureByName(int, int);
 }
 #pragma pop
 
-void releaseTrackedTexture(int *handlePtr) {
+/* Releases the texture handle stored at handlePtr, then invalidates the slot with -2. */ void releaseTrackedTexture(int *handlePtr) {
     /* Releases the handle if set, then marks it as invalid (-2). */
     int handle = *handlePtr;
     if (handle != -2) {
