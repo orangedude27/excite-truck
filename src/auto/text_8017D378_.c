@@ -897,13 +897,13 @@ void fn_8017E764(void *arg0, int arg1)
   *((unsigned char *) ((((unsigned char *) arg1) + (*((unsigned int *) (src + 8)))) + 0x32)) = src[0x1FE];
 }
 #pragma small_data on
-int getBallHorizontalMotion(void *body, void *outPosition, void *outVelocity) {
+/* BallBody vtable method: if the ball is placed (field +0x1FE), report its horizontal x/z position and velocity as 2D vectors, keeping the vertical component out; returns 1 when reported, 0 when the ball is not in play. */ int getBallHorizontalMotion(void *body, void *outXZPosition, void *outXZVelocity) {
     /* If the ball is placed, return its horizontal (x,z) position and velocity. */
     if (((BallBody *)body)->placed) {
-        ((Vec2 *)outPosition)->x = ((BallBody *)body)->position.x;
-        ((Vec2 *)outPosition)->y = ((BallBody *)body)->position.z;
-        ((Vec2 *)outVelocity)->x = ((BallBody *)body)->velocity.x;
-        ((Vec2 *)outVelocity)->y = ((BallBody *)body)->velocity.z;
+        ((Vec2 *)outXZPosition)->x = ((BallBody *)body)->position.x;
+        ((Vec2 *)outXZPosition)->y = ((BallBody *)body)->position.z;
+        ((Vec2 *)outXZVelocity)->x = ((BallBody *)body)->velocity.x;
+        ((Vec2 *)outXZVelocity)->y = ((BallBody *)body)->velocity.z;
         return 1;
     }
     return 0;
