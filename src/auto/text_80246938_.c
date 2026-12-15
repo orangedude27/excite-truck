@@ -974,7 +974,7 @@ void fn_80247A0C(void) {
     }
     var_r31 = 0;
     do {
-        if (fn_8027B9EC(var_r31) == 0) {
+        if (isCurrentPlayerSecondaryListValid(var_r31) == 0) {
             hideActiveWindowGroup(var_r31 + 0xB);
         }
         var_r31 += 1;
@@ -1080,7 +1080,7 @@ int fn_80247C18() {
  }
  }
  lbl_8055BEA8 = 4;
- if (fn_8027B9EC(0)) lbl_8055BEA8 = 5;
+ if (isCurrentPlayerSecondaryListValid(0)) lbl_8055BEA8 = 5;
  if (fn_80019714()) { currentMenuIndex = 3; lbl_8055BEA8 = 5; }
  table = lbl_802FA3B4 + currentMenuIndex * 3;
  frame.zero = 0; frame.count = 0; frame.title = (s32)lbl_803435A0;
@@ -1089,7 +1089,7 @@ int fn_80247C18() {
  missing = (b == 0); if (missing && currentMenuIndex >= 2) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 11; entry->enabled = flag;
  flag = 0; if (missing && currentMenuIndex >= 3) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 12; entry->enabled = flag;
  entry = &frame.entries[frame.count++]; entry->id = 13; entry->enabled = (int)b;
- b = fn_8027B9EC(1);
+ b = isCurrentPlayerSecondaryListValid(1);
  flag = 0; if (b == 0 && lbl_8055BEA8 >= 5) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 14; entry->enabled = flag;
  entry = &frame.entries[frame.count++]; entry->id = 15; entry->enabled = b;
  entry = &frame.entries[frame.count++]; entry->id = 16; entry->enabled = 0;

@@ -16,7 +16,7 @@ extern s32 freeNewArrayBlock(s32);
 #pragma small_data off
 extern char lbl_80340B58[];
 #pragma pop
-extern s32 fn_8027B9EC(s32);
+extern s32 isCurrentPlayerSecondaryListValid(s32);
 extern s32 setActiveWindowMenuIndex(void *);
 extern s32 UIIsGroupVisible(s32);
 extern s32 hideActiveWindowGroup(s32);
@@ -72,7 +72,7 @@ extern void* lbl_8055BAC8;
 s32 getActiveWindowMenuIndex(void);
 /* Return nonzero when the current player's secondary list (index 1) is valid. */
 s32 isSecondaryEventListValid(void) {
-    return fn_8027B9EC(1) != 0;
+    return isCurrentPlayerSecondaryListValid(1) != 0;
 }
 
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
@@ -90,7 +90,7 @@ extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
 extern s32 getIdentSlotName(void);
 extern s32 showConfirmDialog(s32, s32, s32);
-extern s32 fn_8027B9EC(s32);
+extern s32 isCurrentPlayerSecondaryListValid(s32);
 extern s32 hasTrackMusicSongs(void);
 extern s32 disableActiveWindowGroup(s32);
 extern s32 enableActiveWindowGroup(s32);
