@@ -453,7 +453,7 @@ extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
 extern void btsndHcicWriteClassOfDevice(u8 *, u8 *);
-extern void fn_800869CC(void);
+extern void hidh_init(void);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
@@ -5135,7 +5135,7 @@ void fn_80070854(void) {
     RFCOMM_Init();
     GAP_Init();
     HID_DevInit();
-    fn_800869CC();
+    hidh_init();
 }
 
 void LogMsg(UINT32 trace_set_mask, const char *fmt_str, ...) {
@@ -6764,7 +6764,7 @@ void bta_hh_api_enable(void *enableRequest) {
     s8 status = 6;
     u8 deviceIndex;
 
-    fn_800869CC();
+    hidh_init();
     memset(lbl_803C0D48, 0, sizeof(tBTA_HH_CB_MATCH));
     HID_HostSetSecurityLevel(&lbl_80559058, *((u8 *)enableRequest + 8));
     if (HID_HostRegister(bta_hh_cback) == 0) {
@@ -17323,7 +17323,7 @@ void hidh_search_callback(UINT16 sdp_result) {
 }
 
 /* Initialize the HID host control block to its default state. */
-void fn_800869CC(void) {
+void hidh_init(void) {
     u8 *cb = lbl_803C3C38;
     memset(cb, 0, 0x404);
     cb[0x401] = 0;

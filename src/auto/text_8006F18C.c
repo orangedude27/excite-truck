@@ -453,7 +453,7 @@ extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
 extern void btsndHcicWriteClassOfDevice(void *, void *);
-extern void fn_800869CC(void);
+extern void hidh_init(void);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
@@ -3233,7 +3233,7 @@ typedef struct {
 #define hh_cb_callback          (*(tHID_HOST_DEV_CALLBACK *)(lbl_803C3C38 + 0x340))
 #define hh_cb_trace_level       (lbl_803C3C38[0x401])
 
-extern void fn_800869CC(void);
+extern void hidh_init(void);
 
 
 extern u8 lbl_803C3C38[];
