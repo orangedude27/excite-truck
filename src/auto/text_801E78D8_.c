@@ -245,7 +245,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801EF184(void);
     extern void fn_801EA318(void);
     extern void fn_801EA1DC(void);
-    extern void fn_8013A074(void);
+    extern void closeResourceTable(void);
     extern void shutdownTuneDashGui(void);
     extern void fn_802E3D00(void);
     extern void fn_8000D878(void);
@@ -321,7 +321,7 @@ void fn_801E7C1C(long sceneData) {
     fn_801EA318();
     fn_801EA1DC();
     { int notReady = 0; worldReady = (char)notReady; }
-    fn_8013A074();
+    closeResourceTable();
     shutdownTuneDashGui();
     fn_802E3D00();
     fn_8000D878();

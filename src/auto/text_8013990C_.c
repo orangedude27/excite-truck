@@ -7,7 +7,7 @@ int fn_80128668();
 int releaseValueFile();
 int freeRingAllocBlock(int);
 int pointInPolygon(int, float, float);
-extern int lbl_8055E138; /* the resource table getQuietValueFile opened (fn_8013A074 closes it) */
+extern int lbl_8055E138; /* the resource table getQuietValueFile opened (closeResourceTable closes it) */
 extern int lbl_8055E13C; /* the source that table was opened from (getResourceValue's fallback lookup) */
 extern __declspec(section ".data") unsigned char lbl_8042F7C0; /* the path it was opened from, as text */
 #define gResourceTable  lbl_8055E138
@@ -332,7 +332,7 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
    getQuietValueFile opens that; when it fails for a device-built path, the same name
    with the ".val" extension is opened instead, without the leading '*'.  The
         table goes to gResourceTable, the text of the path to gResourcePath and the
-     source to gResourceSource (getResourceValue's fallback); fn_8013A074 closes them. */
+     source to gResourceSource (getResourceValue's fallback); closeResourceTable closes them. */
 /* Opens the current zone's resource table ("c_<zone>" via the loader's source) into gResourceTable, falling back to the .val archive; records the path and source for getResourceValue. */ extern "C" void openZoneResourceTable(void *loader) {
     /* The archive source the loader opens through (+0x20).  Two destructor slots
        precede the declared methods, so getPath sits at vtable + 0x18. */
@@ -368,7 +368,7 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
 #pragma cplusplus reset
 extern __declspec(section ".data") unsigned char lbl_8042F7C0;
 /* RealName: CloseResourceTable. Close the open resource table and clear its source and path. */
-void fn_8013A074(void) {
+void closeResourceTable(void) {
     int table = gResourceTable;
     if (table != 0)
         CloseResourceTable(table);
