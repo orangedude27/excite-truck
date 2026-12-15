@@ -239,7 +239,7 @@ short coordToRoadTexelIndex(int coord) {
 }
 
 /* Load the road opacity texture, falling back to an alternate texture if the preferred one is unavailable. */
-void loadRoadOpacityTexture(void) {
+/* Load the road opacity texture, falling back to the alternate texture name if the preferred one is unavailable (handle -2). */ void loadRoadOpacityTexture(void) {
     int handle;
     handle = getTextureSlotForPath(sRoadOpacityTexName);
     gRoadOpacityTexHandle = (void *)handle;
