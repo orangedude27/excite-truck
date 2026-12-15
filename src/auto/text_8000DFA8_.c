@@ -78,7 +78,7 @@ extern void *flushQueuedQuads(void *);
 
 extern void flushTextQueue(void);
 
-extern s32 lbl_8055D4D0;
+extern s32 gContinuePromptArtSet;
 extern s32 gInterludeArtFile;
 extern s32 gValueBannerFont;
 extern s32 gInterludeBannerFont;
@@ -265,14 +265,14 @@ void loadInterludeBannerResources(const char *artName, const char *valueFontName
 
 void fn_8000F3E8(const char *resourceName) {
     /* Load the ArtSet for the given resource path and cache its handle in the global. */
-    lbl_8055D4D0 = ArtSetGet(resourceName);
+    gContinuePromptArtSet = ArtSetGet(resourceName);
 }
 
 void fn_8000F40C(void) {
     /* Release the global ArtSet created by fn_8000F3E8 and clear its pointer. */
-    if (lbl_8055D4D0 != 0) {
-        releaseArtSet(lbl_8055D4D0);
-        lbl_8055D4D0 = 0;
+    if (gContinuePromptArtSet != 0) {
+        releaseArtSet(gContinuePromptArtSet);
+        gContinuePromptArtSet = 0;
     }
 }
 
@@ -655,8 +655,8 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
     thickness = lbl_805602F8 + scaledHeight;
     drawY = lbl_80560290 + midY;
     drawX = xPos - lbl_80560290;
-    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 4, drawX, drawY, thickness, thickness);
-    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 5, drawX + thickness, drawY, lbl_805602FC, thickness);
+    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gContinuePromptArtSet, 4, drawX, drawY, thickness, thickness);
+    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gContinuePromptArtSet, 5, drawX + thickness, drawY, lbl_805602FC, thickness);
 }
 
 #pragma push
