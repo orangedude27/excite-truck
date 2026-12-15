@@ -174,60 +174,44 @@ int sampleFlatHeightmap(int x, int y, float *outHeight, int *outType, void *unus
 extern float lbl_80562B64;
 extern float lbl_80562B68;
 extern float lbl_80562B6C;
-#pragma push
 #pragma processor 750
-#pragma opt_common_subs off
+#pragma scheduling 603
 float fn_801DB398(float grid[4][4], float t, float u) {
     float values[4];
     float *src = (float *)grid;
     int qq;
-    float dp21;
+    float temp;
     for (qq = 0; qq < 4; qq++) {
-        float c3t, p0, p1, dp20, sum, dp31, half20, twice20, half31, twice21, p2, p3, coeff3, coeff2, t3, t2;
-        p2 = src[8];
-        p0 = src[0];
-        p1 = src[4];
-        dp20 = p2 - p0;
-        p3 = src[12];
-        dp31 = p3 - p1;
-        half20 = lbl_80562B64 * dp20;
-        twice20 = lbl_80562B68 * half20;
-        half31 = lbl_80562B64 * dp31;
-        c3t = lbl_80562B6C * (dp21 = p2 - p1);
-        sum = half20 + half31;
-        twice21 = lbl_80562B68 * dp21;
-        coeff3 = c3t - twice20;
-        coeff2 = sum - twice21;
-        t2 = t * t;
-        t3 = t2 * t;
-        coeff3 = coeff3 - half31;
-        values[qq] = (coeff2 * t3 + coeff3 * t2) + half20 * t + p1;
+        float p2 = src[8];
+        float p0 = src[0];
+        float p1 = src[4];
+        float p3 = src[12];
+        float m0 = 0.5f * (p2 - p0);
+        float dp = p2 - p1;
+        float m1 = 0.5f * (p3 - p1);
+        float a = (m0 + m1) - 2.0f * dp;
+        float b = (3.0f * dp - 2.0f * m0) - m1;
+        float t2 = t * t;
+        float t3 = t2 * t;
+        temp = p1 + (m0 * t + (a * t3 + b * t2));
+        values[qq] = temp;
         src++;
     }
     {
         float p2 = values[2];
-        float u2 = u * u;
         float p0 = values[0];
         float p1 = values[1];
-        float dp20 = p2 - p0;
-        float half20 = lbl_80562B64 * dp20;
-        float dp21b = p2 - p1;
         float p3 = values[3];
+        float m0 = 0.5f * (p2 - p0);
+        float dp = p2 - p1;
+        float m1 = 0.5f * (p3 - p1);
+        float a = (m0 + m1) - 2.0f * dp;
+        float b = (3.0f * dp - 2.0f * m0) - m1;
+        float u2 = u * u;
         float u3 = u2 * u;
-        float dp31 = p3 - p1;
-        float twice20 = lbl_80562B68 * half20;
-        float half31 = lbl_80562B64 * dp31;
-        float c3t = lbl_80562B6C * dp21b;
-        float sum = half20 + half31;
-        float twice21 = lbl_80562B68 * dp21b;
-        float coeff3 = c3t - twice20;
-        float coeff2 = sum - twice21;
-        coeff3 = coeff3 - half31;
-        return (coeff2 * u3 + coeff3 * u2) + half20 * u + p1;
+        return p1 + (m0 * u + (a * u3 + b * u2));
     }
 }
-#pragma pop
-
 static inline float eval_spline(const float *p, int stride, float t, float *out_deriv) {
     float p2 = p[stride * 2];
     float p0 = p[0];
@@ -335,6 +319,9 @@ int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg
 void byteswapGroundResource(void *base)
 {
   unsigned char *arg0 = base;
+  unsigned char *node;
+  unsigned char *p;
+  unsigned char *q;
   int i;
   long j;
   long k;
@@ -342,9 +329,6 @@ void byteswapGroundResource(void *base)
   int minZ;
   int maxX;
   int maxZ;
-  unsigned char *node;
-  unsigned char *p;
-  unsigned char *q;
   p = arg0;
   for (i = 0; i < 13; i++)
   {
@@ -352,43 +336,41 @@ void byteswapGroundResource(void *base)
     p += 4;
   }
 
-  *((int *) (arg0 + 0x18)) += (int) arg0;
-  *((int *) (arg0 + 0x20)) += (int) arg0;
-  *((int *) (arg0 + 0x28)) += (int) arg0;
-  *((int *) (arg0 + 0x30)) += (int) arg0;
+  *((unsigned char **) (arg0 + 0x18)) = arg0 + *((int *) (arg0 + 0x18));
+  *((unsigned char **) (arg0 + 0x20)) = arg0 + *((int *) (arg0 + 0x20));
+  *((unsigned char **) (arg0 + 0x28)) = arg0 + *((int *) (arg0 + 0x28));
+  *((unsigned char **) (arg0 + 0x30)) = arg0 + *((int *) (arg0 + 0x30));
   memset(gGroundTileIndex, -1, 0x4800);
   gGroundMinZ = 0;
   gGroundMinX = 0;
-  minX = 0;
   minZ = 0;
+  minX = 0;
   maxX = 0;
   maxZ = 0;
   for (i = 0; i < (*((int *) (arg0 + 0x14))); i++)
   {
-    node = (*((unsigned char **) arg0)) + ((i + 0x18) * 0x894);
+    node = (*((unsigned char **) (arg0 + 0x18))) + (i * 0x894);
     swap32(node);
     swap32(node + 4);
     for (j = 0; j < 32; j++)
     {
-      q = (void *) (8 + ((s32) node));
+      q = node + 8;
       for (k = 0; k < 32; k++)
       {
         swap16(q + (j * 2));
         q += 0x40;
       }
-
     }
 
     swap32(node + 0x808);
     swap32(node + 0x80C);
-    p = (void *) ((0x810) + (s32) node);
+    p = node + 0x810;
     for (k = 0; k < 8; k++)
     {
-      swap32(p);
-      swap32(p + 4);
-      swap32(p + 8);
-      swap32(p + 12);
-      p += 16;
+      swap32(p); p += 4;
+      swap32(p); p += 4;
+      swap32(p); p += 4;
+      swap32(p); p += 4;
     }
 
     swap32(node + 0x890);
@@ -422,13 +404,13 @@ void byteswapGroundResource(void *base)
     }
   }
 
-  Abend_Log(sGroundGridLogMsg, maxX - minX, maxZ - minZ);
+  Abend_Log(sGroundGridLogMsg, minX, minZ, maxX, maxZ, maxX - minX, maxZ - minZ);
   for (i = 0; i < (*((int *) (arg0 + 0x14))); i++)
   {
     node = (*((unsigned char **) (arg0 + 0x18))) + (i * 0x894);
     if (((((*((int *) (node + 0x808))) < gGroundMinX) || ((*((int *) (node + 0x80C))) < gGroundMinZ)) || (((*((int *) (node + 0x808))) - gGroundMinX) >= 0x60)) || (((*((int *) (node + 0x80C))) - gGroundMinZ) >= 0x60))
     {
-      fn_802E317C(sGroundOutOfRangeMsg, (*((int *) (node + 0x808))) - gGroundMinX, (*((int *) (node + 0x80C))) - gGroundMinZ, 0x60, 0x60);
+      Abend_Panic(sGroundOutOfRangeMsg, (*((int *) (node + 0x808))) - gGroundMinX, (*((int *) (node + 0x80C))) - gGroundMinZ, 0x60, 0x60);
     }
     ((unsigned short (*)[0x60]) gGroundTileIndex)[(*((int *) (node + 0x808))) - gGroundMinX][(*((int *) (node + 0x80C))) - gGroundMinZ] = i;
   }
@@ -440,13 +422,12 @@ void byteswapGroundResource(void *base)
     swap32(node + 4);
     for (j = 0; j < 32; j++)
     {
-      q = (void *) ((8) + (s32) node);
+      q = node + 8;
       for (k = 0; k < 32; k++)
       {
         swap16(q + (j * 2));
         q += 0x40;
       }
-
     }
 
     swap32(node + 0x808);
@@ -461,9 +442,7 @@ void byteswapGroundResource(void *base)
     swap32(p + 8);
     swap32(p + 12);
   }
-
 }
-#pragma opt_unroll_loops reset
 extern void *ensureResourceLoaded(const char *);
 extern void *getResourceData(const char *, u32, s32 *, void *, void *, u8 *);
 extern void Abend_Panic(const char *, ...);
@@ -750,8 +729,11 @@ void fn_801DCF00(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 float groundHeightAt(void) {
-    /* Ground-height lookup at the incoming world (x, z): returns -1000.0f when
-       no ground is found. Surface type and normal outputs are not requested. */
+    /* Ground-height lookup: returns -1000.0f when no ground is found; surface
+       type and normal outputs are not requested.  The target only sets r3-r6,
+       leaving the float world coordinates (f1/f2) as whatever the caller left,
+       so this calls sampleGroundHeight through a four-argument prototype
+       instead of filling in its last two float parameters. */
     float height = -1000.0f;
     ((int (*)(float *, int, int, int))sampleGroundHeight)(&height, 0, 0, 0);
     return height;
