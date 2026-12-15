@@ -1006,7 +1006,7 @@ extern "C" void focusPreviousWidget(void* widget) {
 
 /* Enable text scrolling on this menu widget: store the negated x/y offsets as the
  * scroll origin (+0x244/+0x248) and set the scroll-enabled flag byte (+0x24C),
- * which fn_8021952C later applies to the widget's target position (+0x454/+0x458). */
+ * which applyTextScrollOffset later applies to the widget's target position (+0x454/+0x458). */
 extern "C" void fn_80219510(void *widget, s32 offsetX, s32 offsetY) {
     s32 scrollX = -offsetX;
     s32 scrollY = -offsetY;
@@ -1016,7 +1016,7 @@ extern "C" void fn_80219510(void *widget, s32 offsetX, s32 offsetY) {
 }
 
 #pragma scheduling on
-/* Applies the enabled text-scroll offsets to the widget's target position: adds the scroll origin (widget +0x244/+0x248, set by fn_80219510) plus the current offsets (addX/addY) to the target object's (widget +0x2C) position at +0x454/+0x458. */ extern "C" void fn_8021952C(void* widget, s32 addX, s32 addY) {
+/* Applies the enabled text-scroll offsets to the widget's target position: adds the scroll origin (widget +0x244/+0x248, set by fn_80219510) plus the current offsets (addX/addY) to the target object's (widget +0x2C) position at +0x454/+0x458. */ extern "C" void applyTextScrollOffset(void* widget, s32 addX, s32 addY) {
 char *__repair_addr;
 
     void* target = *(void**)((u8*)widget + 0x2C);
