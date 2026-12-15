@@ -10,7 +10,7 @@ extern void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FD9C8(void*, s32);
 extern u8 lbl_80415060[];
 extern u8 lbl_8041506C[];
 #pragma pop
-void fn_800FD990(void) {
+void constructMemorySoundArchive(void) {
     void* sentinel = &lbl_8041506C[4];
     /* Compiler-generated constructor for the static nw4hbm::snd::MemorySoundArchive:
      * clear its LinkListImpl size/count word, self-link the sentinel so the list is
@@ -26,5 +26,5 @@ void fn_800FD990(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800FD990_0)(void) = fn_800FD990;
+__declspec(section ".ctors") void (* const _ctor_fn_800FD990_0)(void) = constructMemorySoundArchive;
 #pragma force_active reset
