@@ -52,7 +52,7 @@ extern unsigned short lbl_802FA48C[6];
 extern float lbl_805638B0;
 s32 fn_80221EA8(void);
 extern s32 lbl_8055BEF0;
-extern void *lbl_8055F278;
+extern void *sLogoMoverObject;
 extern void setActiveWindowMenuIndex(s32);
 extern s32 lbl_802FA3B4[];
 extern void* lbl_8055BEAC;
@@ -1228,7 +1228,7 @@ extern float gFullMusicVolume, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805
 #pragma pop
 void armLogoMoverState(void) {
     /* Sync cached UI state from the global object, arming two update blocks and clearing its active flag. */
-#define gStateObject lbl_8055F278
+#define gStateObject sLogoMoverObject
 #define gBaseOffset  lbl_8055BEF0
     s32 targetOffset;
     s32 baseA;
@@ -1336,12 +1336,12 @@ void startLogoMover(void)
   frame.item[19] = gMenuFooter[4];
   animationStartMs = KERNEL_GetTimeMs();
   { struct W5 { s32 w[5]; }; *(struct W5 *)frame.args = *(struct W5 *)lbl_802FA478; }
-  lbl_8055F278 = objectPtr;
+  sLogoMoverObject = objectPtr;
   frame.args[1] = (s32) frame.item;
   fn_80232B80((s32) warpTextPosition);
   runDescriptorUiFlow((void *) frame.args, -999, -999, 1);
   fn_80232B80(0);
-  lbl_8055F278 = 0;
+  sLogoMoverObject = 0;
   frame.object.unk18 = 0;
   frame.object.unk50 = 0;
   frame.object.unk5C = 0;
