@@ -169,7 +169,7 @@ void refreshAllParticipantFlags(void) {
     for (carIndex = 0; carIndex < carCount; carIndex++) setRacerFlag(carIndex);
 }
 
-void pauseStatManagerIfAllowed(void) {
+/* Pause the stat manager unless a boot option or an active challenge sub-task blocks it. */ void pauseStatManagerIfAllowed(void) {
 #define BootOptionBit_400 isBootOption400Set
 #define ChallengeSubTask_Active isChallengeTaskActive
 #define StatManager_Pause setStatHandlerPaused
