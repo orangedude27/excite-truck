@@ -223,13 +223,16 @@ int freeObjectWhenDeleting6(int object, int deleteFlag) {
     return thisPtr;
 }
 #pragma scheduling on
+/* CodeWarrior deleting-destructor helper: free the object through C++ operator delete
+ * (fn_80128668, MemFreeRing mode 3) when deleting, then return it. */
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
 int freeObjectWhenDeleting7(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
+#undef freeCppObject
 
 /* Constructs an nw4r::ef::Effect object (vtable variant at effectSlotVtable):
  * installs the vtable, clears the active flag at +0x04, and initializes the
