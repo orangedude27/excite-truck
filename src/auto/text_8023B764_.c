@@ -137,7 +137,7 @@ void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
     return obj;
 }
 
-extern s32 fn_80128314(s32);
+extern s32 getHeapRingAllocBytes(s32);
 extern s32 fn_80265D58(void);
 extern s32 fn_80204024(void);
 extern void fn_8012BF28(void);
@@ -180,8 +180,8 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
     eventResource = lbl_80341314;
     do {
         frame.resource = eventResource;
-        frame.resource0 = fn_80128314(0);
-        frame.resource1 = fn_80128314(1);
+        frame.resource0 = getHeapRingAllocBytes(0);
+        frame.resource1 = getHeapRingAllocBytes(1);
         frame.resource2 = fn_80265D58();
         if (fn_80204024() != 0)
             fn_8012BF28();

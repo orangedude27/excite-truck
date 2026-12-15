@@ -129,7 +129,7 @@ void selectHeapRing(void) {
 #define heapRingPrimary   gHeapRingPrimary
 #define heapRingSecondary gHeapRingSecondary
 /* Bytes currently allocated from the primary (0) or secondary (1) heap ring, else 0. */
-s32 fn_80128314(s32 ringIndex) {
+s32 getHeapRingAllocBytes(s32 ringIndex) {
     if (ringIndex == 0) return ((s32 *)gHeapRingPrimary)[1];
     if (ringIndex == 1) return ((s32 *)gHeapRingSecondary)[1];
     return 0;

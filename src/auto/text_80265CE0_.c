@@ -53,7 +53,7 @@ void fn_80265D54(int mode) {
 }
 
 /* Stub getter, always 0: the third memory figure of the debug "info" blocks,
- * filled in next to the two heap "bytes used" counters read by fn_80128314
+ * filled in next to the two heap "bytes used" counters read by getHeapRingAllocBytes
  * (callers: the "msingle:do_event()" report and the track-editor screen). */
 int fn_80265D58(void) { return 0; }
 

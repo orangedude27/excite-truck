@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern "C" void Abend_Log(const char *, ...);
-extern "C" s32 fn_80128314(s32);
+extern "C" s32 getHeapRingAllocBytes(s32);
 extern "C" void initSimpleHeap(void);
 extern "C" void queueAndWaitForResourceSet(const char *);
 extern "C" void advanceProgressMessage(void);
@@ -319,7 +319,7 @@ extern "C" void fn_80211690(s32 arg0)
   lbl_8055EF40 = j;
   isZero = arg0 == 0;
   notZero = isZero == 0;
-  lbl_8055EF18 = fn_80128314(0);
+  lbl_8055EF18 = getHeapRingAllocBytes(0);
   lbl_8055EF08 = 1;
   if (isZero == 0)
   {
@@ -544,7 +544,7 @@ extern "C" void fn_80211690(s32 arg0)
   {
     r25 = base + 0x280;
   }
-  Abend_Log(base + 0x28C, r25, (fn_80128314(0) - lbl_8055EF18) / 1024);
+  Abend_Log(base + 0x28C, r25, (getHeapRingAllocBytes(0) - lbl_8055EF18) / 1024);
   HomeMenu_setMode(1);
 }
 
@@ -608,7 +608,7 @@ extern "C" void shutdownUISubsystem(int mode) {
         releaseImageArt(s_artSets[9]); /* "blinkerrt.img" */
         s_artSets[9] = 0;
     }
-    heapBytesInUse = fn_80128314(0);
+    heapBytesInUse = getHeapRingAllocBytes(0);
     if (heapBytesInUse != s_heapBytesAtInit) Abend_Log(lbl_8033CD88, heapBytesInUse, s_heapBytesAtInit); /* "UI overlap: %d K vs %d K" */
     destroySimpleHeap(); /* SimpleHeap_Destroy */
 
@@ -1835,7 +1835,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     s32 (*savedResultCallback)(s32 *);
 
     fn_802D08C4(1);
-    heapBefore = fn_80128314(0);
+    heapBefore = getHeapRingAllocBytes(0);
     fn_802141A0(&window, descriptor, arg1, arg2, arg3, 0);
     pumpAndResetPointerEvents();
     ClearKeyHistory();
@@ -1854,7 +1854,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     destroyWidgetWindow(window);
     sUiFlowResultCallback = savedResultCallback;
     destroyLayoutBuilder(descriptor);
-    heapAfter = fn_80128314(0);
+    heapAfter = getHeapRingAllocBytes(0);
     if (heapAfter != heapBefore) {
         Abend_Log(lbl_8033D1E0, *(void **)descriptor, heapAfter, heapBefore);
     }
