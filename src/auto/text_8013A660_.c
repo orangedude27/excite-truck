@@ -13,7 +13,7 @@ extern float lbl_80561448;
 extern float aiDefaultSpeedStep;
 extern float aiSpeedFactor;
 extern char aiSpeedUseFallback;
-extern float fn_80134B58(float *, float);
+extern float getAiConfigFloat(float *, float);
 extern float getJitteredElementTime(int, int);
 extern int gameStrcat(char *, const char *);
 extern int getDifficultyPrefix(int);
@@ -507,7 +507,7 @@ float getAiQualifyTime(int entryIndex) {
     #define qualifyBiasKey lbl_8032C364 /* config key "qualify_bias" */
     /* Return an AI racer's qualifying time: its randomized scaled skill value
        plus the configurable "qualify_bias" offset (default 0.0). */
-    float configBias = fn_80134B58((float *)qualifyBiasKey, DEFAULT_ELEMENT_VALUE);
+    float configBias = getAiConfigFloat((float *)qualifyBiasKey, DEFAULT_ELEMENT_VALUE);
     float score = getJitteredElementTime(entryIndex, 3);
     #undef qualifyBiasKey
     return score + configBias;
@@ -528,7 +528,7 @@ extern float aiDefaultSpeedBase;
 extern float aiDefaultSpeedStep;
 extern float aiSpeedFactor;
 extern char aiSpeedUseFallback;
-extern float fn_80134B58(float *, float);
+extern float getAiConfigFloat(float *, float);
 extern float getJitteredElementTime(int, int);
 extern void *getAiSkillSpeedEntry(int);
 void getStageTableRow(int *arg0, float *arg1, int arg2) {

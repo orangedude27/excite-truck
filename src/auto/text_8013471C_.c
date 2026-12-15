@@ -101,7 +101,7 @@ void __AXDSPInitCallback_80134770(void) {
 extern char lbl_8032BBE8[];
 extern f32 lbl_805612E8, lbl_805612EC, lbl_805612F0, lbl_805612F8, lbl_805612FC, lbl_80561300;
 extern f32 lbl_8055E0A0, lbl_8055E0A4;
-extern f32 fn_80134B58(s32, f32);
+extern f32 getAiConfigFloat(s32, f32);
 extern void buildAiSkillSpeedTable(void*, void*);
 extern f32 getPathProgress(void);
 extern void createProxer(s32);
@@ -144,22 +144,22 @@ void fn_8013477C(void *arg0) {
     }
 #pragma scheduling on
     buildAiSkillSpeedTable(obj, arg0);
-    value = fn_80134B58((s32)(strings + 0x0C), lbl_805612F0);
+    value = getAiConfigFloat((s32)(strings + 0x0C), lbl_805612F0);
     lbl_8055E0A0 = value;
     if (value < lbl_805612F4) {
 #pragma peephole off
 #pragma opt_peephole off
-        temp = lbl_805612E8 * fn_80134B58((s32)(strings + 0), lbl_805612EC);
+        temp = lbl_805612E8 * getAiConfigFloat((s32)(strings + 0), lbl_805612EC);
 #pragma opt_peephole reset
 #pragma peephole reset
         lbl_8055E0A0 = getPathProgress() - temp;
     }
-    f1 = fn_80134B58((s32)(strings + 0x1C), lbl_805612FC);
+    f1 = getAiConfigFloat((s32)(strings + 0x1C), lbl_805612FC);
     f2 = lbl_805612F8;
     Abend_Log(strings + 0x28, (lbl_8055E0A8 = f0 = f2 * f1, f0 / f2), f2);
     f1 = getPathProgress();
     f0 = f1 * lbl_80561300;
-    lbl_8055E0A4 = fn_80134B58((s32)(strings + 0x44), f0);
+    lbl_8055E0A4 = getAiConfigFloat((s32)(strings + 0x44), f0);
     createProxer(*(s32 *)&aiCarCount);
     getSceneState();
     fn_80139044();
@@ -341,7 +341,7 @@ void fn_80134B50(void) {
 #pragma push
 #pragma processor 750
 /* Returns the float value for the given config key, or the provided default if the key is absent. */
-float fn_80134B58(s32 key, float defaultValue)
+float getAiConfigFloat(s32 key, float defaultValue)
 {
     extern s32 getAiConfigString(s32, s32);
     extern double atof(void);

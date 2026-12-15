@@ -115,17 +115,17 @@ extern f32 lbl_80561424, lbl_80561428, lbl_8056142C; /* track max, track min and
 #define AI_LON_MAX              lbl_80561424 /* 10000.0 -- end of a wrapping entry's section */
 #define AI_LON_MIN              lbl_80561428 /* 0.0 -- start of that section */
 #define AI_WRAP_ON_T            lbl_8056142C /* 0.1 -- blend time given to it */
-f32 fn_80134B58(f32 *, f32);                     /* value set for this key, or the default */
+f32 getAiConfigFloat(f32 *, f32);                     /* value set for this key, or the default */
 
 #pragma scheduling on
 void *initLineBlocks(void *arg0) {
     f32 *base = (f32 *)lbl_8032C118;
-    *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58(base + 0, 1.0f);
-    *(f32 *)((u8 *)arg0 + 8) = fn_80134B58(base + 4, 1.0f);
-    *(f32 *)((u8 *)arg0 + 0x10) = fn_80134B58(base + 8, 1.0f);
+    *(f32 *)((u8 *)arg0 + 0xC) = getAiConfigFloat(base + 0, 1.0f);
+    *(f32 *)((u8 *)arg0 + 8) = getAiConfigFloat(base + 4, 1.0f);
+    *(f32 *)((u8 *)arg0 + 0x10) = getAiConfigFloat(base + 8, 1.0f);
     {
         f32 r4, w, v;
-        r4 = fn_80134B58(&lbl_80559C60, 10.0f);
+        r4 = getAiConfigFloat(&lbl_80559C60, 10.0f);
         v = 1.0f;
         w = 3.0f;
         *(f32 *)((u8 *)arg0 + 0x18) = r4;

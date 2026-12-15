@@ -152,7 +152,7 @@ extern float lbl_80562194, lbl_80562198, lbl_8056219C;
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *fn_80137C54(int);
 extern void formatDriverLabel(int, void *);
-extern float fn_80134B58(void *, float);
+extern float getAiConfigFloat(void *, float);
 
 #define __HI(x) *(int *)&x
 extern float lbl_80562174, lbl_805621A4, lbl_805621B0, lbl_805621B4;
@@ -591,19 +591,19 @@ public:
         lbl_8055E580 = 1;
         driverActionMode = ((int *)__AXFXGetLfoSinTable_801769CC())[1] != 0x180304;
         lbl_8055E554 = *(float *)((char *)*(void **)((char *)*(void **)((char *)driver + 0x164) + 0x2C) + 8);
-        lbl_8055E56C = fn_80134B58(table + 0x70, lbl_80562140);
-        lbl_8055E568 = fn_80134B58(table + 0x80, lbl_80562140);
-        lbl_8055E564 = fn_80134B58(table + 0x94, lbl_80562140);
-        lbl_8055E558 = fn_80134B58(table + 0xA4, lbl_8056215C);
-        fn_80134B58(table + 0xB4, lbl_80562140);
+        lbl_8055E56C = getAiConfigFloat(table + 0x70, lbl_80562140);
+        lbl_8055E568 = getAiConfigFloat(table + 0x80, lbl_80562140);
+        lbl_8055E564 = getAiConfigFloat(table + 0x94, lbl_80562140);
+        lbl_8055E558 = getAiConfigFloat(table + 0xA4, lbl_8056215C);
+        getAiConfigFloat(table + 0xB4, lbl_80562140);
         lbl_8055E544 = lbl_80562140;
-        sShakeOffsetMin = fn_80134B58(table + 0xC4, lbl_80562184);
-        sShakeOffsetMax = fn_80134B58(table + 0xD4, lbl_80562188);
-        lbl_8055E55C = fn_80134B58(table + 0xE4, lbl_8056218C);
-        lbl_8055E560 = fn_80134B58(table + 0xF0, lbl_80562190);
-        lbl_8055E570 = fn_80134B58(table + 0xFC, lbl_80562194);
-        lbl_8055E584 = fn_80134B58(table + 0x10C, lbl_80562198);
-        lbl_8055E588 = fn_80134B58(table + 0x11C, lbl_8056219C);
+        sShakeOffsetMin = getAiConfigFloat(table + 0xC4, lbl_80562184);
+        sShakeOffsetMax = getAiConfigFloat(table + 0xD4, lbl_80562188);
+        lbl_8055E55C = getAiConfigFloat(table + 0xE4, lbl_8056218C);
+        lbl_8055E560 = getAiConfigFloat(table + 0xF0, lbl_80562190);
+        lbl_8055E570 = getAiConfigFloat(table + 0xFC, lbl_80562194);
+        lbl_8055E584 = getAiConfigFloat(table + 0x10C, lbl_80562198);
+        lbl_8055E588 = getAiConfigFloat(table + 0x11C, lbl_8056219C);
         lbl_8055E578 = zero;
     }
     fn_80193D30(driver);
