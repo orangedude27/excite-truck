@@ -11892,11 +11892,11 @@ void fn_800716B0(void *p_queue, s32 p_tle, void *p_sys_cb) {
 }
 
 /* Free a GKI buffer pointer if set and clear the slot. */
-void bta_hh_free_buf(void *arg0) {
-    void *buf = *(void **)arg0;
+/* Free the GKI buffer held in *pp_buf (if any) and clear the slot. */ void bta_hh_free_buf(void *pp_buf) {
+    void *buf = *(void **)pp_buf;
     if (buf != NULL) {
         GKI_freebuf(buf);
-        *(void **)arg0 = NULL;
+        *(void **)pp_buf = NULL;
     }
 }
 
