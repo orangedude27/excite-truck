@@ -198,7 +198,7 @@ void fn_801DDF0C(void)
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801DE0E8(void) {
+extern "C" void destroyGarageOverlay(void) {
     /* RealName: GarageOverlay_Destroy
      * Destroys the garage overlay layout object (lbl_8055E9C0, created from "garage.val")
      * if present, then clears the global pointer. */
