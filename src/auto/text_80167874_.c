@@ -905,15 +905,19 @@ void enablePickupGroup(s32 groupId) {
     }
 }
 
-void disablePickupGroup(s32 arg0) {
-    /* Clear the active flag (byte at +4) on all 0x20-byte records whose id matches arg0. */
-    u8 *base = (u8 *)gPickupManager + 0x20000;
+void disablePickupGroup(s32 groupId) {
+    /* Switch off every group of the scene object manager (gPickupManager) whose
+     * id matches groupId: clear the active byte (+4) of each matching 0x20-byte
+     * GroupEntry, so fn_80168104 stops updating its records. Counterpart of
+     * enablePickupGroup. */
+    u8 *base = (u8 *)gPickupManager + 0x20000; /* manager + 0x20000 */
     s32 i = 0;
     s32 offset = 0;
-    while (i < *(s32 *)(base - 0x2B30)) {
-        s32 *record = (s32 *)(*(s32 *)(base - 0x2B34) + offset);
-        if (arg0 == *record) {
-            *((u8 *)record + 4) = 0;
+    while (i < *(s32 *)(base - 0x2B30)) { /* manager group count, +0x1D4D0 */
+        struct GroupEntry *entry =
+            (struct GroupEntry *)(*(s32 *)(base - 0x2B34) + offset); /* +0x1D4CC */
+        if (groupId == entry->id) {
+            entry->active = 0;
         }
         offset += 0x20;
         i++;
