@@ -6,7 +6,7 @@ extern void initLocalizedMessage(void *, void *);
 extern int lbl_8055EDA0;
 extern char lbl_8048929C[];
 extern char lbl_8033C1B0[];
-void fn_80209410(void) {
+void initNoSoundMessageModule(void) {
     /* __sinit_ thunk (registered in .ctors at 0x802ED380): hang this module's
      * static-destructor node (lbl_8055EDA0) on the runtime's global chain via
      * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the
@@ -18,5 +18,5 @@ void fn_80209410(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80209410_0)(void) = fn_80209410;
+__declspec(section ".ctors") void (* const _ctor_fn_80209410_0)(void) = initNoSoundMessageModule;
 #pragma force_active reset
