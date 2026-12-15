@@ -684,7 +684,7 @@ extern "C" void fn_8001E964(void* object) {
     #undef INVALID_VALUE
 }
 
-extern "C" s32 fn_8001E974(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteCppObjectWhenFlaggedReturnObject(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
