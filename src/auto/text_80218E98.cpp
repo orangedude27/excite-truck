@@ -8504,11 +8504,14 @@ extern "C" void fn_80226758(void *self) {
  * rejects (returns 0) when the object's state pointer at +0x264 is set and its
  * value differs from the current state id stored at +0x260.
  */
-extern "C" s32 canHandleGridMessage(void *arg0, s32 commandId) {
-    s32 *statePtr = *(s32 **)((u8 *)arg0 + 0x264);
-    if (statePtr != 0 && *(s32 *)((u8 *)arg0 + 0x260) != *statePtr)
+extern "C" s32 canHandleGridMessage(void *widget, s32 message) {
+    /* True when this grid-menu widget may handle message: rejected while its
+     * tracked id (+0x264) disagrees with its cell id (+0x260); then accepted
+     * for the codes it acts on -- confirm 0xD, previous 0x126, next 0x128. */
+    s32 *trackedIdPtr = *(s32 **)((u8 *)widget + 0x264);
+    if (trackedIdPtr != 0 && *(s32 *)((u8 *)widget + 0x260) != *trackedIdPtr)
         return 0;
-    return commandId == 0xD || (u32)commandId == 0x126 || (u32)commandId == 0x128;
+    return message == 0xD || (u32)message == 0x126 || (u32)message == 0x128;
 }
 
 /* Return this menu cell widget's display state code: 0 when untracked, else match/active flags, downgraded by the related object's f5() query and forced to 4 when inactive (+0x1B). */ extern "C" u32 getCellDisplayState(void *widget) {
