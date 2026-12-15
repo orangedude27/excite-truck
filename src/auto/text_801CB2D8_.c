@@ -2240,8 +2240,6 @@ fail:
     }
     return record;
 }
-/* RealName: unknown (rename_symbol unavailable). Frees the owned buffer pointer
- * stored at *slot (if non-NULL) via fn_80128668, then clears the slot. */
 void releaseOwnedBufferSlot(void *arg0) {
 #define FreeOwnedBuffer fn_80128668
     void *buf = *(void **)arg0;
