@@ -7,6 +7,9 @@ extern s32 NullMixerSetSoundMode(s32);
 extern s32 setMusicVolumeSetting(float);
 extern s32 setDisplayMode(s32);
 extern s32 Abend_Log(s32, ...);
+/* fn_80128668 = freeNewedObject: releases an object allocated by C++ new (MemFreeRing(object, 3)). */
+#define freeNewedObject fn_80128668
+
 extern s32 fn_80128668();
 extern s32 freeNewArrayBlock(s32);
 #pragma push
