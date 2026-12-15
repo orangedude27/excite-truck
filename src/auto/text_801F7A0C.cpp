@@ -280,7 +280,7 @@ __declspec(section ".sdata") extern u8 lbl_8055B2D4[];
 __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
 extern s32 sObjectNameStr;
 __declspec(section ".sdata") extern const char lbl_8055B37C[];
-extern u8 lbl_8055B374[];
+extern u8 sDynoName[];
 extern void *placedObjectList;
 extern void *gResourceOwnerList;
 int stricmp(const char *, const char *);
@@ -1450,9 +1450,9 @@ extern "C" void pushNodeOntoList(F92Node **list, F92Node *node) {
     *list = node;
 }
 
-__declspec(section ".sdata") extern u8 lbl_8055B374[];
+__declspec(section ".sdata") extern u8 sDynoName[];
 extern "C" s32 isDynoNode(void *node) {
-#define kDynoName lbl_8055B374
+#define kDynoName sDynoName
     /* Returns nonzero when the node's virtual name is "dyno" (case-insensitive). */
     struct NameNode { virtual const char *getName(); };
     return stricmp(((NameNode *)node)->getName(), (const char *)kDynoName) == 0;
@@ -1646,7 +1646,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
     extern int strcmp(const char *, const char *);
     extern u8 lbl_8055EC42;
     register char *logBase = lbl_8033AF80;
-    char *dynoName = (char *)((Lookup *)node)->get((const char *)lbl_8055B374);
+    char *dynoName = (char *)((Lookup *)node)->get((const char *)sDynoName);
     void *dynoType = findOrCreateDynoObject(dynoName);
     u8 params[0x40];
 
