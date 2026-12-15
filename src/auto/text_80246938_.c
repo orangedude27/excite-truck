@@ -1226,7 +1226,7 @@ extern float gFullMusicVolume, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805
 #undef logoCurve
 }
 #pragma pop
-void armLogoMoverState(void) {
+/* Logo mover callback: cache the object's +0x04/+0x08 state, arm both update blocks (flags 0x50/0x5C) with their offsets, and clear flag 0x44. */ void armLogoMoverState(void) {
     /* Sync cached UI state from the global object, arming two update blocks and clearing its active flag. */
 #define gStateObject sLogoMoverObject
 #define gBaseOffset  sLogoMoverBase
