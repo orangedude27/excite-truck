@@ -6088,68 +6088,30 @@ extern void VFipf_memcpy(void *dstArg, const void *srcArg, u32 size);
 #pragma optimize_for_size reset
 
 extern "C" int vfMemset(const char *dstArg, int fill, int count) {
-    u32 words;
-    
-    u8 *dst;
-    u32 size;
-    s32 blocks;
-    s32 adjust;
-    int i;
+    s8 *d;
+    u32 *ld;
+    u32 val;
+    u32 length = (u32)count;
 
-    dst = (u8 *)dstArg;
-    size = (u32)count;
-    while (((u32)dst & 3) != 0) {
-        *dst++ = (u8)fill;
-        size--;
+    d = (s8 *)dstArg;
+    while (((u32)d & 3) != 0) {
+        *d++ = (s8)fill;
+        length--;
     }
-    count = (((u32)fill | ((u32)fill << 24)) | ((u32)fill << 8)) | ((u32)fill << 16);
-    words = size >> 2;
-    if (size <= 3)
-        goto tail;
-    blocks = words >> 3;
-    adjust = -(words << 2);
-    while (blocks != 0) {
-        ((u32 *)dst)[0] = count;
-        ((u32 *)dst)[1] = count;
-        ((u32 *)dst)[2] = count;
-        ((u32 *)dst)[3] = count;
-        ((u32 *)dst)[4] = count;
-        ((u32 *)dst)[5] = count;
-        ((u32 *)dst)[6] = count;
-        ((u32 *)dst)[7] = count;
-        dst += 32;
-        blocks--;
+
+    val = ((u32)fill | ((u32)fill << 8)) | (((u32)fill << 24) | ((u32)fill << 16));
+    ld = (u32 *)d;
+    while (length > 3) {
+        *ld++ = val;
+        length -= 4;
     }
-    words &= 7;
-    while (words != 0) {
-        *(u32 *)dst = count;
-        dst += 4;
-        words--;
+
+    d = (s8 *)ld;
+    while (length != 0) {
+        *d++ = (s8)fill;
+        length--;
     }
-    size += (u32)adjust;
-    if (size == 0)
-        return (int)dstArg;
-tail:
-    blocks = size >> 3;
-    if (blocks != 0) {
-        for (i = blocks; i != 0; i--) {
-            dst[0] = (u8)fill;
-            dst[1] = (u8)fill;
-            dst[2] = (u8)fill;
-            dst[3] = (u8)fill;
-            dst[4] = (u8)fill;
-            dst[5] = (u8)fill;
-            dst[6] = (u8)fill;
-            dst[7] = (u8)fill;
-            dst += 8;
-        }
-    }
-    size &= 7;
-    if (size == 0)
-        return (int)dstArg;
-    for (i = size; i != 0; i--) {
-        *dst++ = (u8)fill;
-    }
+
     return (int)dstArg;
 }
 extern "C" s32 strLenBytes(s32 str) {
