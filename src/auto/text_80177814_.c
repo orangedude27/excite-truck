@@ -539,10 +539,10 @@ void fn_80178224(void) {
 #pragma scheduling on
 /* Allocate the 0x1FC-byte "WheelPhob" DisposeCallbackManager and construct it
    through constructWheelPhob (the new object stays in r3 for the constructor call). */
-void WheelPhob_create(void) {
-    void *manager = (void *)operatorNew(0x1FC, &lbl_80331938);
-    if (manager != 0) {
-        constructWheelPhob(manager);
+/* Allocate a 0x1FC-byte WheelPhob and construct it (does nothing if allocation fails). */ void WheelPhob_create(void) {
+    void *wheelPhob = (void *)operatorNew(0x1FC, &lbl_80331938);
+    if (wheelPhob != 0) {
+        constructWheelPhob(wheelPhob);
     }
 }
 extern char mutablePhobClassName[];
