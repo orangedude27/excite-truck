@@ -543,17 +543,20 @@ extern char gAchievementGlobalCounters[];
 }
 
 #pragma scheduling invalid_target
+/* Fill in out->profileValue and out->totalValue for the lifetime counter in
+ * out->counter: its value in the current profile's block and its overall total
+ * (current profile + in-play global block + this session's pending block). */
 void fillAchievementCounterValues(void *arg0) {
-    s32 *p = (s32 *)arg0;
-    s32 idx = getCurrentIdentSlot();
-    if (idx >= 0 && (u32)idx < 4) {
-        p[1] = *(s32 *)(gAchievementProfileCounters + idx * ACH_BLOCK_SIZE + p[0] * 4);
+    AchCounterValues *out = (AchCounterValues *)arg0;
+    s32 profile = getCurrentIdentSlot();
+    if (profile >= 0 && (u32)profile < 4) {
+        out->profileValue = *(s32 *)(gAchievementProfileCounters + profile * ACH_BLOCK_SIZE + out->counter * 4);
     } else {
-        p[1] = 0;
+        out->profileValue = 0;
     }
-    p[2] = p[1]
-         + *(s32 *)(gAchievementGlobalCounters + p[0] * 4)
-         + *(s32 *)(sPendingAchievementsBlock + p[0] * 4);
+    out->totalValue = out->profileValue
+         + *(s32 *)(gAchievementGlobalCounters + out->counter * 4)
+         + *(s32 *)(sPendingAchievementsBlock + out->counter * 4);
 }
 /* How many of a lifetime counter's levels `value` reaches: walks the counter's
  * threshold rows in rising order and stops at the first one above it, so the
