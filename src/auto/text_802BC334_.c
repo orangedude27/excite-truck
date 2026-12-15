@@ -106,7 +106,7 @@ check:
 }
 
 /* Fetch the model pointer held at +0xC of the resource referenced by node+4;
-   callers pass it to fn_802B1DA0 to count that model's entries. */
+   callers pass it to getTreeModelDrawCost to count that model's entries. */
 void *fn_802BC4D4(void *node) {
     return *(void **)(*(char **)((char *)node + 4) + 0xC);
 }
@@ -430,7 +430,7 @@ void releaseTreeListWrapper(int *);
 void releaseTextureRef(int);
 int MRModel_ReleaseResource(int);
 void releaseValueFile();
-extern int fn_802B1DA0(void *);
+extern int getTreeModelDrawCost(void *);
 extern int surfaceTypeFromName(void);
 extern int addTreeClass(void *);
 extern float PSVECMag(const Vec *);
@@ -497,12 +497,12 @@ extern "C" void fn_802BCBDC(void) {
             *(void **)(entry + 0x18) = fn_802B2C34(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0x1C) = fn_802BC4D4(*(void **)(entry + 0x18));
             *(int *)(entry + 0x20) = registerTreeModelTexture(*(void **)(entry + 0x18));
-            *(int *)(entry + 0x24) = fn_802B1DA0(*(void **)(entry + 0x1C));
+            *(int *)(entry + 0x24) = getTreeModelDrawCost(*(void **)(entry + 0x1C));
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x50);
             *(void **)(entry + 8) = fn_802B2C34(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0xC) = fn_802BC4D4(*(void **)(entry + 8));
             *(int *)(entry + 0x10) = registerTreeModelTexture(*(void **)(entry + 8));
-            *(int *)(entry + 0x14) = fn_802B1DA0(*(void **)(entry + 0xC));
+            *(int *)(entry + 0x14) = getTreeModelDrawCost(*(void **)(entry + 0xC));
             *(float *)(entry + 0x5C) = ((float (*)(void *, const char *, float))(*(void ***)item)[10])(item, rdata + 0x5C, lbl_80564D14);
             *(unsigned char *)(entry + 0x30) = ((int (*)(void *, const char *, int))(*(void ***)item)[12])(item, rdata + 0x68, 1);
             ((void (*)(void *, const char *, const char *))(*(void ***)item)[6])(item, rdata + 0x74, lbl_8055CF48);
@@ -1187,7 +1187,7 @@ struct TreeVolume {
              char pad04[0x18];
     /* 0x1C */ int lightModel;   /* fn_802BC4D4(far model) */
     /* 0x20 */ int lightTexture; /* registerTreeModelTexture(far model) */
-    /* 0x24 */ int modelLevel;   /* fn_802B1DA0(lightModel); lights draw up to 10 */
+    /* 0x24 */ int modelLevel;   /* getTreeModelDrawCost(lightModel); lights draw up to 10 */
              char pad28[0x30];
     /* 0x58 */ struct TreeLightObject *lightObject;
              char pad5C[4];

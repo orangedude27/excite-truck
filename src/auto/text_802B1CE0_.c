@@ -90,7 +90,7 @@ int registerTextureSlotByName(int textureName) {
  * result in each tree class entry's near/far cost fields (+0x14 / +0x24);
  * fn_802BD814 adds that cost up for every instance it draws and skips the
  * second pass once it exceeds 10. */
-int fn_802B1DA0(void *model) {
+int getTreeModelDrawCost(void *model) {
 #define TAG_SIND 0x53494E44 /* 'SIND' model format */
 #define TAG_NDL2 0x4E444C32 /* 'NDL2' model format */
     typedef struct {
