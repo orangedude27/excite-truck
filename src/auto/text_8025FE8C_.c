@@ -1284,15 +1284,15 @@ void fn_80261A7C(void *arg0, s32 arg1) {
 
 /* Iterates over count entries stored at offset 0xC of selectorWindowState and calls
  * hideActiveWindowGroup for each with argument (index + 10). */
-void selectorHideAllWindowGroups(void) {
-    s32 index;
-    index = 0;
+/* Hides every UI window group (IDs 10..count+9) opened by the challenge selector. */ void selectorHideAllWindowGroups(void) {
+    s32 groupIndex;
+    groupIndex = 0;
     goto check;
 loop:
-    hideActiveWindowGroup(index + 10);
-    index++;
+    hideActiveWindowGroup(groupIndex + 10);
+    groupIndex++;
 check:
-    if (index < *(s32 *)(selectorWindowState + 0xC)) goto loop;
+    if (groupIndex < *(s32 *)(selectorWindowState + 0xC)) goto loop;
 }
 
 extern void boundedSprintf(char *, s32, const char *, ...);
