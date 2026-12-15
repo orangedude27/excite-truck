@@ -49,7 +49,7 @@ int getGuiElapsedMs(void) {
 int KERNEL_GetTimeMs(void);
 extern int createSaveObject(void*);
 extern char sTuneDashStrings[];
-extern int sGuiRowCount, sGuiSelection, lbl_8055ED44;
+extern int sGuiRowCount, sGuiSelection, sGuiLayout;
 struct Obj80204 { void (*dtor)(void *, int); };
 #pragma cplusplus on
 struct Gui80204 {
@@ -104,7 +104,7 @@ void fn_80204460(void) {
 #define sGuiObjectCount sGuiRowCount
 #define sGuiSelectedRow sGuiSelection
 #define sGuiTimestamp lbl_8055ED48
-#define sGuiObject lbl_8055ED44
+#define sGuiObject sGuiLayout
 #define OverlayLayoutCreate createSaveObject
 #define kLayoutName sTuneDashStrings
     sGuiObjectCount = 0;
@@ -124,7 +124,7 @@ extern "C" void shutdownTuneDashGui(void) {
     /* Shut down the Tune Dash GUI: reset the object count, destroy the shared
      * OverlayLayout object through its virtual destructor, and clear its pointer. */
 #define sGuiObjectCount sGuiRowCount
-#define sGuiObject lbl_8055ED44
+#define sGuiObject sGuiLayout
     class Obj {
     public:
         virtual ~Obj();
@@ -152,14 +152,14 @@ extern "C" int fn_802044E8(void) {
  initDefaultViewMatrix(matrix);
  DrawList_loadMatrix(matrix);
  setCameraProjection(lbl_80563168, lbl_80563170, lbl_80563188);
- ((Gui80204 *)lbl_8055ED44)->v5();
+ ((Gui80204 *)sGuiLayout)->v5();
  result = isTuneDashIntroActive();
  if (result) {
   if (sGuiSelection >= 0 && sGuiSelection < sGuiRowCount) {
-   a = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B428);
-   b = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B430);
-   c = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B438);
-   area = (char *)((Gui80204 *)lbl_8055ED44)->v3(lbl_8055B440);
+   a = (struct Text80204 *)((Gui80204 *)sGuiLayout)->v1(lbl_8055B428);
+   b = (struct Text80204 *)((Gui80204 *)sGuiLayout)->v1(lbl_8055B430);
+   c = (struct Text80204 *)((Gui80204 *)sGuiLayout)->v1(lbl_8055B438);
+   area = (char *)((Gui80204 *)sGuiLayout)->v3(lbl_8055B440);
    if (a && b && c && area) {
     normal = a->color; selected = b->color;
     updateTuneDashTextFade(&normal); updateTuneDashTextFade(&selected);
@@ -184,12 +184,12 @@ extern "C" int fn_802044E8(void) {
      }
      label.y += step; value.y += step;
     }
-    if (start >= count) setUiText(lbl_8055ED44,base+0x10,lbl_8055B45C);
-    if (end < sGuiRowCount) setUiText(lbl_8055ED44,base+0x1c,lbl_8055B460);
+    if (start >= count) setUiText(sGuiLayout,base+0x10,lbl_8055B45C);
+    if (end < sGuiRowCount) setUiText(sGuiLayout,base+0x1c,lbl_8055B460);
    }
-  } else setUiText(lbl_8055ED44,lbl_8055B428,base+0x28);
+  } else setUiText(sGuiLayout,lbl_8055B428,base+0x28);
  } else {
-  ((Gui80204 *)lbl_8055ED44)->v1(base+0x38);
+  ((Gui80204 *)sGuiLayout)->v1(base+0x38);
   drawEntryText();
   if (copyPadStateRecord(input,0) && input[0x25]) stampGuiTimestamp();
  }
