@@ -20,8 +20,8 @@ Running the updater manually refreshes the section without committing.
 
 | Metric | Current progress |
 | :--- | :--- |
-| **Exactly matched functions** | 12,265 / 13,779 (89.0%) |
-| **Exactly matched code** | 1,886,996 / 3,050,236 bytes (61.9%) |
+| **Exactly matched functions** | 12,269 / 13,779 (89.0%) |
+| **Exactly matched code** | 1,887,568 / 3,050,236 bytes (61.9%) |
 
 <!-- END AUTO-GENERATED PROGRESS -->
 
