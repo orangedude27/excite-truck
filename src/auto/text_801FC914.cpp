@@ -387,12 +387,12 @@ extern "C" void fn_801FCB40(void *arg0, float farg0)
   PSVECCrossProduct((const Vec *) (a + 0x24), (const Vec *) (a + 0xC), (Vec *) (a + 0x18));
 }
 #pragma pop
-extern "C" void* deleteSmallDronePathSegment(void* object, int deleteFlag) {
+/* Deleting destructor of one path segment in the SmallDroneManager's inline 32-element array: free the segment through the ring allocator when deletion is requested, then return it (also used as the __array_delete element destructor). */ extern "C" void* deleteSmallDronePathSegment(void* segment, int shouldDelete) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
-        fn_80128668(object);
+    if (segment != 0 && shouldDelete > 0) {
+        fn_80128668(segment);
     }
-    return object;
+    return segment;
 }
 
 /* Initialize one small-manager path segment from a spawn record: pool name, source id, identity transform, index -1, and the extra zero word at +0x40. */ extern "C" void initSmallDronePathSegment(void* segment, int record, int name) {
