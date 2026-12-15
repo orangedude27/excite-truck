@@ -1258,32 +1258,34 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
 #undef beginSampleOverlay
 #undef endSampleOverlay
 #pragma scheduling invalid_target
-s32 drawTerrainMarker(s16 x, s16 y, s32 arg2, s32 arg3, f32 farg0) {
-    extern float lbl_80564C74;
-    extern float lbl_80564C78;
+s32 drawTerrainMarker(s16 gridX, s16 gridY, s32 alpha, s32 rgb, f32 heightOffset) {
+    /* Draw the debug marker of grid cell (gridX, gridY): a beam standing on the
+     * ground and reaching heightOffset world units above it. alpha/rgb pack the
+     * beam colour (alpha 0 means "use the dim default"); the beam width follows
+     * the current debug-view cell step, set by getDebugViewScale(). */
     extern const float lbl_80564C88;
     extern s32 drawSolidBeam(void *, void *, s32, f32);
-    struct { f32 x, y, z; } p1, p2;
-    f32 height;
-    f32 scale;
-    s16 scaleValue;
+    struct { f32 x, y, z; } tip, foot;
+    f32 groundHeight;
+    f32 beamWidth;
+    s16 cellStep;
 
-    p1.x = lbl_80564C88 + (f32)x * lbl_80564C58;
-    p1.y = 0.0f;
-    p1.z = lbl_80564C88 + (f32)y * lbl_80564C58;
-    height = 0.5f + fn_801DCF48(0, p1.x, p1.z);
-    p1.y = height;
-    p2 = p1;
-    p1.y = height + farg0;
+    tip.x = lbl_80564C88 + (f32)gridX * lbl_80564C58;
+    tip.y = 0.0f;
+    tip.z = lbl_80564C88 + (f32)gridY * lbl_80564C58;
+    groundHeight = 0.5f + fn_801DCF48(0, tip.x, tip.z);
+    tip.y = groundHeight;
+    foot = tip;
+    tip.y = groundHeight + heightOffset;
 
-    scaleValue = (s16)getDebugViewScale();
-    scale = lbl_80564C88 * (f32)scaleValue;
+    cellStep = (s16)getDebugViewScale();
+    beamWidth = lbl_80564C88 * (f32)cellStep;
 
-    if (arg2 == 0) {
-        arg3 = (s32)0xFF000000u;
-        arg2 = 0x20;
+    if (alpha == 0) {
+        rgb = (s32)0xFF000000u;
+        alpha = 0x20;
     }
-    return drawSolidBeam(&p1, &p2, ((u32)arg3 & 0xFFFFFFu) | ((u32)arg2 << 24), scale);
+    return drawSolidBeam(&tip, &foot, ((u32)rgb & 0xFFFFFFu) | ((u32)alpha << 24), beamWidth);
 }
 extern float lbl_80564C8C;
 extern double lbl_80564C80;
