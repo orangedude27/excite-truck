@@ -9623,7 +9623,7 @@ void btm_read_local_name_complete(UINT8 *p, UINT16 evt_len) {
 
 /* BTM_ReadLocalDeviceAddr: hand the local BD_ADDR (btm_cb+0x630) and the BTM
  * control block to cb, if one was supplied, then report success. */
-tBTM_STATUS fn_8007A240(void (*cb)(void *, void *)) {
+tBTM_STATUS btmReadLocalDeviceAddr(void (*cb)(void *, void *)) {
     if (cb != 0) cb(lbl_803C0F78 + 0x630, lbl_803C0F78);
     return 0;
 }
@@ -11939,7 +11939,7 @@ void bta_dm_enable(void *arg0) {
     BTM_WritePageTimeout(*(u16 *)(lbl_802EE8F0 + 6));
     ((void (*)(u16))btmSetDefaultLinkPolicy)(*(u16 *)(lbl_802EE8F0 + 4));
     setAclChangeCallback((s32)bta_dm_acl_change_cback);
-    fn_8007A240((void (*)(void *, void *))fn_8007301C);
+    btmReadLocalDeviceAddr((void (*)(void *, void *))fn_8007301C);
     fn_80071078((s32)bta_dm_rm_cback);
     fn_80071088((s32)bta_dm_compress_cback);
     fn_8007403C();
