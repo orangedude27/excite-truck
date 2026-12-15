@@ -595,7 +595,7 @@ s32 getUnlockableCount(void) {
 
 __declspec(section ".data") extern void *lbl_802FD2DC;
 /* RealName: InitUnlocks. Load the unlock/properties manager from common.res/unlock.val, build its item tables, and clear the reset-requested flag. */
-void initUnlocks(void) {
+/* Load the unlock/properties manager from common.res/unlock.val, build the schedule unlockables and unlock limits, and clear the reset-requested flag. */ void initUnlocks(void) {
     sUnlockManager = getValueFile(&sUnlockValPath);
     collectScheduleUnlockables();
     fn_80018CCC();
