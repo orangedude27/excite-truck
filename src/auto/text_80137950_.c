@@ -215,7 +215,7 @@ int __AXGetStackHead_80137CFC(int slot) {
     return sContextLeagueMap[slot];
 }
 
-void initControlSlotMap(void) {
+void initContextLeagueMap(void) {
     /* Initialize the 4-entry table by setting each slot's mapping to its own index (via initLeagueEntry). */
     int index = 0;
     do {

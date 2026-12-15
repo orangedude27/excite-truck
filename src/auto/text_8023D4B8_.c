@@ -18,7 +18,7 @@ extern void Abend_Log(void *);
    schemes 1/3 to toggle rumble; empty in this build. */
 extern void fn_802E8664(int);
 /* Initialize the four-entry player-to-control-slot map (mapping[i] = i). */
-extern void initControlSlotMap(void);
+extern void initContextLeagueMap(void);
 #pragma dont_inline getControlScheme
 
 /* One row of the configurable-control table at gDefaultControls (17 rows): the name of a
@@ -205,7 +205,7 @@ void InitControlOptionSlots(void) {
     char *optionData = sOptionData;
     int slotIndex;
     int scheme;
-    initControlSlotMap();
+    initContextLeagueMap();
     slotIndex = 0;
     do {
         ApplyControlDefaults((void *)slotIndex, 1, 0);
@@ -424,6 +424,8 @@ extern void fn_8023E504(void *, int *);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" int fn_8023DD80(void) {
+int __repair_literal;
+
     struct Interface {
         virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
         virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
@@ -433,106 +435,88 @@ extern "C" int fn_8023DD80(void) {
         virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
         virtual void slot24(); virtual void slot25(); virtual void *query();
     };
-    volatile int local[0x33];
-    register char **table;
-    unsigned zero;
-    register char *config;
-    register int value2, value1, value0;
-    register int c_d, c_m2, c_1b, c_m1, c_B860, c_6, c_BC90;
-    register int state;
-    int query;
-    s32 index;
-    register int arg0;
-    register int arg2;
-    int arg3;
-    register int option4;
-    
-    register unsigned long value4;
-    s32 result;
-    volatile int *options;
-    volatile int *defaults;
-    register Interface *object;
+    struct BindingRecord {
+        int name;
+        int contextId;
+        int type;
+        char terminator;
+        char pad[3];
+    };
+    struct ControlBindingEntry {
+        char data[0x28];
+    };
+    struct MenuEntry {
+        void *label;
+        int type;
+        void *value;
+        int flags;
+        int id;
+    };
+    struct MenuHeader {
+        void *layout;
+        MenuEntry *entries;
+        int a;
+        int b;
+        int c;
+    };
 
     if (lbl_8055F194 >= 0x11) {
         fn_8023DD4C();
         return 0;
     }
 
-    zero = 0;
-    state = (int)lbl_8055F19C;
-    *(volatile char *)((char *)local + 0x1C) = zero;
-    *(volatile int *)((char *)local + 0x14) = state;
-    object = (Interface *)lbl_8055F198;
-    query = (int)object->query();
-    index = lbl_8055F194;
-    table = (char **)gDefaultControls;
-    loadControlBinding((char *)local + 0x10, (int)((char **)gDefaultControls)[index * 2], query);
-    config = (char *)local + 0x38;
-    initControlBindingEntry((char *)local + 0x38, (char *)local + 0x10);
+    BindingRecord loadRec;
+    loadRec.contextId = (int)lbl_8055F19C;
+    loadRec.terminator = 0;
+    void *q = ((Interface *)lbl_8055F198)->query();
+__repair_literal = 2;
 
-    *(volatile int *)((char *)local + 0x68) =
-        (int)UITable_ReadCellText(lbl_8055F190, lbl_8055F194, 0, 0);
+    loadControlBinding((char *)&loadRec, (int)((char **)gDefaultControls)[lbl_8055F194 * __repair_literal], (int)q);
 
-    options = (volatile int *)lbl_802FA26C;
-    arg0 = *options += 1;
-    defaults = (volatile int *)sParameterBlock;
-    value0 = defaults[0];
-    query = defaults[3];
-    value2 = defaults[2];
-    arg3 = options[2];
-    option4 = options[3];
-    value4 = defaults[4];
-    arg2 = options[1];
-    value1 = defaults[1];
+    ControlBindingEntry entry;
+    initControlBindingEntry(&entry, &loadRec);
 
-    c_BC90 = (int)&lbl_8055BC90;
-    c_6 = 6;
-    c_B860 = (int)&lbl_8055B860;
-    c_1b = 0x1B;
-    c_m1 = -1;
-    c_m2 = -2;
-    c_d = 0xD;
+    MenuEntry items[5];
+    items[0].value = (void *)UITable_ReadCellText(lbl_8055F190, lbl_8055F194, 0, 0);
+    items[0].label = &lbl_8055BC88;
+    items[0].type = 3;
+    items[0].flags = 0;
+    items[0].id = 0;
 
-    *(volatile int *)((char *)local + 0x60) = (int)&lbl_8055BC88;
-    *(volatile int *)((char *)local + 0x64) = 3;
-    *(volatile int *)((char *)local + 0x6C) = zero;
-    *(volatile int *)((char *)local + 0x70) = zero;
-    *(volatile int *)((char *)local + 0x74) = c_BC90;
-    *(volatile int *)((char *)local + 0x78) = c_6;
-    *(volatile int *)((char *)local + 0x84) = zero;
-    *(volatile int *)((char *)local + 0x7C) = zero;
-    *(volatile int *)((char *)local + 0x80) = (int)config;
-    *(volatile int *)((char *)local + 0x8C) = c_6;
-    *(volatile int *)((char *)local + 0x88) = (unsigned)c_B860;
-    *(volatile int *)((char *)local + 0x90) = zero;
-    *(volatile int *)((char *)local + 0x94) = c_m1;
-    *(volatile int *)((char *)local + 0xA0) = c_6;
-    *(volatile int *)((char *)local + 0x98) = c_1b;
-    *(volatile int *)((char *)local + 0x9C) = c_B860;
-    *(volatile int *)((char *)local + 0xA8) = c_m2;
-    *(volatile int *)((char *)local + 0xA4) = zero;
-    *(volatile int *)((char *)local + 0xB4) = value1;
-    *(volatile int *)((char *)local + 0xAC) = c_d;
-    *(volatile int *)((char *)local + 0xB0) = value0;
-    *(volatile int *)((char *)local + 0xC0) = value4;
-    *(volatile int *)((char *)local + 0xB8) = value2;
-    *(volatile int *)((char *)local + 0xBC) = query;
+    items[1].label = &lbl_8055BC90;
+    items[1].type = 0x10;
+    items[1].value = 0;
+    items[1].flags = (int)&entry;
+    items[1].id = 0;
 
-    *(volatile int *)((char *)local + 0x24) = (int)((char *)local + 0x60);
-    *(volatile int *)((char *)local + 0x20) = arg0;
-    *(volatile int *)((char *)local + 0x30) = option4;
-    *(volatile int *)((char *)local + 0x2C) = arg3;
-    *(volatile int *)((char *)local + 0x28) = (options[1]);
+    items[2].type = 6;
+    items[2].label = &lbl_8055B860;
+    items[2].value = 0;
+    items[2].flags = -1;
+    items[2].id = 0x1B;
 
-    result = runDescriptorUiFlow((int *)((char *)local + 0x20), -0x3E7, -0x3E7, 1,
-        option4, arg3, arg2, arg0);
-    if (result != -1) {
-        *(volatile char *)((char *)local + 0x0C) = (unsigned)zero;
-        *(volatile int *)((char *)local + 0x04) = (int)lbl_8055F19C;
-        fn_8023E504(((char *)local + 0x38), (int *)local);
-        object = (Interface *)lbl_8055F198;
-        saveControlBindingOption((char *)local, (int)((char **)gDefaultControls)[lbl_8055F194 * 2],
-            (int)object->query());
+    items[3].type = 6;
+    items[3].label = &lbl_8055B860;
+    items[3].value = 0;
+    items[3].flags = -2;
+    items[3].id = 0xD;
+
+    items[4].label = (void *)sParameterBlock[0];
+    items[4].type = sParameterBlock[1];
+    items[4].value = (void *)sParameterBlock[2];
+    items[4].flags = sParameterBlock[3];
+    items[4].id = sParameterBlock[4];
+
+    MenuHeader menu = *(MenuHeader *)lbl_802FA26C;
+    menu.entries = items;
+
+    if (((int (*)(MenuHeader *, int, int, int))runDescriptorUiFlow)(&menu, -0x3E7, -0x3E7, 1) != -1) {
+        BindingRecord saveRec;
+        saveRec.contextId = (int)lbl_8055F19C;
+        saveRec.terminator = 0;
+        fn_8023E504(&entry, (int *)&saveRec);
+        saveControlBindingOption((char *)&saveRec, (int)((char **)gDefaultControls)[lbl_8055F194 * 2],
+            (int)((Interface *)lbl_8055F198)->query());
         refreshControlBindings(lbl_8055F190);
         applyDriverOptions();
     }
@@ -625,7 +609,7 @@ extern char gPOVAnyLabel[];
 extern char gHorn2Label[];
 extern char gJBUpLabel[];
 extern char gJBDownLabel[];
-extern void initControlSlotMap(void);
+extern void initContextLeagueMap(void);
 
 extern void Abend_Log(void *);
 extern void fn_802E8664(int);
