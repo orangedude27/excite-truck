@@ -27,7 +27,7 @@ extern void syncActiveWindowGroups(void);
 __declspec(section ".sdata") extern void *lbl_8055BE70;
 __declspec(section ".sdata") extern void *lbl_8055BE78;
 extern int lbl_80498890[5];
-int MenuText_deletingDestructor(void *object, int deleteFlag) {
+/* Deleting destructor for the mc_status menu-text object (vtable lbl_80342FEC slot +0x18): free the non-null object through the pool allocator when deleteFlag is positive, then return it. */ int MenuText_deletingDestructor(void *object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668(object);
     return (int)object;
