@@ -189,7 +189,7 @@ typedef struct {
 } Obj8014ACD8;
 
 extern s32 createChallengeSubTaskManager(void);
-extern void fn_801B8A84(s32);
+extern void constructDefaultSubtaskTmgr(s32);
 extern s32 getDeitySlotCount(void);
 extern s32 isArenaEventActive(void);
 extern s32 gCarTable[];
@@ -4873,7 +4873,7 @@ void fn_801546D4(s32 arg0) {
     /* When the current contest has no challenge sub-task manager, create the default one. */
     switch (createChallengeSubTaskManager()) {
         case 0:
-            fn_801B8A84(arg0);
+            constructDefaultSubtaskTmgr(arg0);
             break;
     }
 }
