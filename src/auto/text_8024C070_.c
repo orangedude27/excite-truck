@@ -115,7 +115,7 @@ void fn_8024C070(void) {
 
 /* Step a ring buffer's index back one slot (wrapping to the last element), then
    copy that element into the queue's output slot. */
-void fn_8024C28C(Fn8024C2C4Queue *queue) {
+void stepQueueBackward(Fn8024C2C4Queue *queue) {
     int prevIndex = (queue->cnt + queue->idx - 1) % queue->cnt;
     queue->idx = prevIndex;
     *queue->out = queue->buf[prevIndex];
