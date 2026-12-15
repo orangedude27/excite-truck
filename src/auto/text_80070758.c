@@ -12548,7 +12548,7 @@ extern void *GKI_getbuf(u16);
 }
 
 /* Free the pending BTA DM message buffer, if any, and clear the slot. */
-void sendPendingDmRecord(void) {
+/* Post the DM record held at bta_dm cb+0x74 to the BTA task mailbox, then clear the slot. */ void sendPendingDmRecord(void) {
     if (*(void **)(lbl_803C0B98 + 0x74) != 0) {
         fn_80071450(*(void **)(lbl_803C0B98 + 0x74));
         *(void **)(lbl_803C0B98 + 0x74) = 0;
