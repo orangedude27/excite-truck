@@ -15,7 +15,7 @@ extern "C" void drawEntryText(void *);
 extern "C" void hudDrawWidgetArt(void *, void *, const void *, s32);
 extern "C" void fn_8014C72C(void *, const void *);
 extern "C" f32 remapRange(f32, f32, f32, f32, f32);
-extern "C" void fn_8014C920(void *, void *);
+extern "C" void CopyTextEntry(void *, void *);
 
 extern "C" s32 isWidescreenMode(void);
 extern "C" char lbl_8055A264;
@@ -2304,7 +2304,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
     sp140 = (f64) lbl_805619E4;
     for (; var_r25 < M2C_FIELD(arg0, s32 *, 0x68); var_r25++) {
         fn_8016FD60(&s8, temp_r22);
-        fn_8014C920(&s28, temp_r21);
+        CopyTextEntry(&s28, temp_r21);
         temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), f32 *, 8);
         temp_f23 = fn_8016FD58() - temp_f14;
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x5C);
@@ -2390,7 +2390,7 @@ s64.color |= (temp_r7 << 0x18);
                 var_r3 = ((UiLayout8016 *)temp_r28)->lookup(base + 0x6B8);
             }
             if (var_r3 != NULL) {
-                fn_8014C920(&s80, var_r3);
+                CopyTextEntry(&s80, var_r3);
                 if (temp_f23 < (f32) sp148) {
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {
                         fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
@@ -2407,7 +2407,7 @@ s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                 drawEntryText(&s80);
             }
             if ((temp_f23 > (f32) sp158) && (temp_r27 != NULL) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
-                fn_8014C920(&sA0, temp_r27);
+                CopyTextEntry(&sA0, temp_r27);
                 temp_f14 = temp_f23 - (f32) sp158;
                 if (temp_f14 < (f32) sp148) {
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {

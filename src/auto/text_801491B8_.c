@@ -1422,7 +1422,7 @@ float fn_8014C8F8(float value, float min, float max) {
     return clamped;
 }
 
-void fn_8014C920(void *dst, void *srcObj) {
+void CopyTextEntry(void *dst, void *srcObj) {
     /* Copy a 0x20-byte on-screen text entry (TextEntry8014C920) field by field:
      * the name, x, y and justification, the float scale at +0x10, then the
      * font, colour and the string pointer at +0x1C.  x, y and the string are
@@ -1610,7 +1610,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         boundedSprintf(name60, 0x20, strings + 0x1e0, slot->num);
                         t = (Text *)mgr->text(name60);
                         if (t != 0) {
-                            fn_8014C920(&t80, t);
+                            CopyTextEntry(&t80, t);
                             t80.color = (result != 0) ? 0x70FFFF00 : 0xFFFFFF00;
                             drawEntryText(&t80);
                         }
@@ -1665,7 +1665,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     f24 = remapRange(lbl_80561648, lbl_8056168C, lbl_80561648, sOneScale, f24);
                     tx = (Text *)mgr->text(((Strings *)strings)->s0);
                     if (tx != 0) {
-                        fn_8014C920(&tA0, tx);
+                        CopyTextEntry(&tA0, tx);
                         tA0.scale = remapRange(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
                         f24 = fn_80144C80(lbl_80561648, sOneScale, f24);
                         tA0.color = fn_80144C68((u8)(lbl_80561690 * f24),
@@ -1678,8 +1678,8 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     ta = (Text *)mgr->text((void *)names.a);
                     tb = (Text *)mgr->text((void *)names.b);
                     if (ta != 0 && tb != 0) {
-                        fn_8014C920(&tC0, ta);
-                        fn_8014C920(&tE0, tb);
+                        CopyTextEntry(&tC0, ta);
+                        CopyTextEntry(&tE0, tb);
                         tC0.color = fn_80144C68(fn_8014C808(tC0.color),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         tE0.color = fn_80144C68(fn_8014C808(tE0.color),
