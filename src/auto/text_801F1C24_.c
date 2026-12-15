@@ -337,7 +337,7 @@ void fn_801F2190(void) {
 }
 
 #pragma scheduling invalid_target
-void *createFacingTest(void) {
+/* Allocate a FacingTest instance (4 bytes, heap tag "FacingTest") and install its vtable; null when out of memory. */ void *createFacingTest(void) {
     extern const char lbl_8033A694[], lbl_8033A6B0[];
     void **object = (void **)operatorNew(4, (void *)lbl_8033A694);
     /* Allocate a FacingTest instance and point it at its vtable. */
