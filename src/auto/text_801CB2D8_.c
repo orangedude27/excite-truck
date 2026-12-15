@@ -324,14 +324,8 @@ extern void updateAwardsResultPanel(void);
    Nothing runs while a boot option (bit 0x400) or a live challenge sub-task
    keeps the stat manager off altogether. */
 void tickAwardsScreenWaiting(void) {
-#define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
-#define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
-#define StatManager_Update updateAwardsResultPanel /* refresh the results panel; idle while the stat tables load */
-    if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
-    StatManager_Update();
-#undef BootOptionBit_400
-#undef ChallengeSubTask_Active
-#undef StatManager_Update
+    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    updateAwardsResultPanel();
 }
 
 extern int statManagerIsComplete(void);
