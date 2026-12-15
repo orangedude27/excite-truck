@@ -14,7 +14,7 @@ extern int lbl_8055E3B8;
 extern char lbl_80430448[];
 extern char lbl_803318E8[];
 #pragma scheduling invalid_target
-void fn_801777D4(void) {
+void initHighScoresDNF(void) {
     /* __sinit_: hang this module's init node (lbl_8055E3B0) on the runtime's
      * global-destructor chain via fn_8000D838 (tag 0x31, linked at lbl_8055D450),
      * arm the node's state word (lbl_8055E3B8) to 0xFFFF0000, then bring up the
@@ -27,5 +27,5 @@ void fn_801777D4(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801777D4_0)(void) = fn_801777D4;
+__declspec(section ".ctors") void (* const _ctor_fn_801777D4_0)(void) = initHighScoresDNF;
 #pragma force_active reset
