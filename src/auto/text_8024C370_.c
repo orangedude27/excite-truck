@@ -485,6 +485,8 @@ void updatePlayerSlotGroups(void) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
+#pragma push
+#pragma pool_strings off
 int fn_8024CC54(void *out, void *arg1, int arg2)
 {
     int ret;
