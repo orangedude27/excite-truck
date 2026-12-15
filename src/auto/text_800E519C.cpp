@@ -2543,20 +2543,19 @@ extern "C" void fn_800E5594(void *voice, int value) {
     }
 }
 
-extern "C" void setVoiceExpress(void *arg0, float arg1) {
-    /* Clamp arg1 to [0.0, 1.0], update the float field at +0x140, and mark voice
-     * parameter state dirty (flag 0x20 at +0x123) if it changed. */
+/* Clamps an AxVoice express value to [0,1] and stores it at +0x140, setting dirty flag 0x20 at +0x123 if it changed. */
+extern "C" void setVoiceExpress(void *voice, float express) {
     float value;
-    if (arg1 > panMax) {
+    if (express > panMax) {
         value = panMax;
-    } else if (arg1 < volumeMin) {
+    } else if (express < volumeMin) {
         value = volumeMin;
     } else {
-        value = arg1;
+        value = express;
     }
-    float *field = (float *)((char *)arg0 + 0x140);
+    float *field = (float *)((char *)voice + 0x140);
     if (value != *field) {
-        unsigned char *flags = (unsigned char *)arg0 + 0x123;
+        unsigned char *flags = (unsigned char *)voice + 0x123;
         *field = value;
         *flags |= 0x20;
     }
