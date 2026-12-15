@@ -29,15 +29,15 @@ extern u8 lbl_8041D4C4[];
 #define ARCHIVE_NEXT 4
 #define ARCHIVE_PREV 8
 
-void fn_8010143C(void);
+void initMemorySoundArchive(void);
 
 /* This module's static constructor runs at startup through this .ctors entry. */
-DECL_SECTION(".ctors") funcptr_t D_802ED108 = fn_8010143C;
+DECL_SECTION(".ctors") funcptr_t D_802ED108 = initMemorySoundArchive;
 
 /* Static constructor for this module's global MemorySoundArchive: build its
  * empty link list (size cleared, sentinel self-linked) and register the
  * archive's destructor with the C++ runtime. */
-void fn_8010143C(void) {
+void initMemorySoundArchive(void) {
     void* selfNode = &gSoundArchive[ARCHIVE_NEXT];
     *(void**)&gSoundArchive[ARCHIVE_NEXT] = 0;
     *(void**)&gSoundArchive[ARCHIVE_PREV] = 0;
