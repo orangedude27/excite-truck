@@ -601,12 +601,12 @@ s32 destroyOptionsMenuWidget(s32 widget, s32 deleteFlag) {
     return widget;
 }
 
-s32 safeFreeObject(s32 ptr, s32 count) {
+/* Free object through the pool allocator when it is non-null and entryCount is positive; return object unchanged. */ s32 safeFreeObject(s32 object, s32 entryCount) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
-    if (ptr != 0 && count > 0) {
+    if (object != 0 && entryCount > 0) {
         fn_80128668();
     }
-    return ptr;
+    return object;
 }
 
 s32 releaseObjectIfFlagged(s32 object, s32 deleteFlag) {
