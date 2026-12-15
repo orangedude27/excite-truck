@@ -180,8 +180,8 @@ done:
 #pragma push
 #pragma dont_inline on
 /* Returns a factor for the given type id: 3.7 for type 6, 1.0 for type 7, and 1.9 for types 4, 8, or any other type. */
-f32 getCameraScaleForMode(s32 typeId) {
-    switch (typeId) {
+/* Camera scale factor per mode: 3.7 for mode 6, 1.0 for mode 7, 1.9 for modes 4/8 and any other mode. */ f32 getCameraScaleForMode(s32 cameraMode) {
+    switch (cameraMode) {
     case 6:
         return sCameraScaleType6;
     case 8:
