@@ -1805,15 +1805,15 @@ void fn_8019169C(void *self, void *source) {
     *(int *)((char *)self + 0x3C) = *(int *)((char *)source + 0x1EC);
 }
 
-void *clearSourceInterfaceAndFree(void *obj, int doDestroy) {
+/* Clear the source-interface pointer at +0x38; when freeObject > 0, also free the object itself. */ void *clearSourceInterfaceAndFree(void *object, int freeObject) {
     /* Clear a word at +0x38; if doDestroy > 0 also run cleanup via fn_80128668(obj). */
-    if (obj != 0) {
-        *(int *)((char *)obj + 0x38) = 0;
-        if (doDestroy > 0) {
-            fn_80128668(obj);
+    if (object != 0) {
+        *(int *)((char *)object + 0x38) = 0;
+        if (freeObject > 0) {
+            fn_80128668(object);
         }
     }
-    return obj;
+    return object;
 }
 
 #pragma cplusplus on
