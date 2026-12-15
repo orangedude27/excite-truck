@@ -6087,7 +6087,6 @@ extern void VFipf_memcpy(void *dstArg, const void *srcArg, u32 size);
 
 #pragma optimize_for_size reset
 
-#pragma optimize_for_size on
 extern "C" int vfMemset(const char *dstArg, int fill, int count) {
     u32 words;
     
