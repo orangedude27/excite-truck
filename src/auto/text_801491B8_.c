@@ -362,7 +362,7 @@ extern "C" s32 fn_801493C0(Dummy_80149274 *colorSource) {
 
 extern s32 lbl_802F9400[];
 /* Return a table entry selected by the object's index field. */
-s32 fn_80149468(void *obj) {
+s32 getColorNameB(void *obj) {
     S4_80149234 table;
     table = *(S4_80149234 *)lbl_802F9400;
     return table.v[((s32 *)obj)[1]];
