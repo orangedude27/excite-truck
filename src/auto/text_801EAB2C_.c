@@ -125,7 +125,7 @@ void* seqHeapInit(void* object, s32 sequenceId, s32 heapSize) {
 }
 #pragma scheduling on
 #pragma dont_inline off
-s32 fn_801EACB8(s32 object, s32 deleteFlag) {
+s32 freeSeqHeapIfDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
