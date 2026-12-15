@@ -4946,12 +4946,12 @@ void fn_80062088(s32 volume) {
     return WPAD_ERR_OK;
 }
 #pragma pop
-/* Return the DPD-enabled state for the given WPAD channel. */
+/* Returns the DPD (data packet transfer) enable state from the channel's last status report. */
 u32 WPADiIsDPDEnabled(s32 chan) {
     WPADCB *cb = gWPADCBs[chan];
-    BOOL enabled = OSDisableInterrupts();
-    u32 dpdEnabled = *(u32 *)((u8 *)cb + 0x778);
-    OSRestoreInterrupts(enabled);
+    BOOL interrupts = OSDisableInterrupts();
+    u32 dpdEnabled = cb->info.dpd;
+    OSRestoreInterrupts(interrupts);
     return dpdEnabled;
 }
 
