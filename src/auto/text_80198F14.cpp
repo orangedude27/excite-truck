@@ -3114,7 +3114,7 @@ extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
         (const Vec *)arg1);
     const f32 *normal = (const f32 *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC);
     const f32 *vec = (const f32 *)arg1;
-    f32 scratch[12];
+    f32 scratch[3];
     fn8019F4D4Store(scratch, vec[0] + normal[0] * scale, vec[1] + normal[1] * scale, vec[2] + normal[2] * scale);
 }
 #pragma pop
@@ -4333,7 +4333,7 @@ extern "C" void debugDrawCapsule(void* capsule) {
 extern int sTubeShapeVtable[64];
 extern "C" void* initCapsuleShape(void*, void*, s32);
 #pragma scheduling off
-extern "C" void** fn_801A1898(void** object) {
+extern "C" void** TubeShapeCtor(void** object) {
 #define BaseCtor initCapsuleShape
 #define DerivedVtable sTubeShapeVtable
     /* Construct a derived object: run the base initializer, then install the derived vtable. */
@@ -6433,7 +6433,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x54554245:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))fn_801A1898)(arg2, arg0, arg1);
+        if (arg2) arg2 = ((void* (*)(void*, void*, s32))TubeShapeCtor)(arg2, arg0, arg1);
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x52494E47:
