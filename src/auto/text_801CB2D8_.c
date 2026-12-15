@@ -184,7 +184,7 @@ void refreshAllParticipantFlags(void) {
 extern void clearStatHandlerPaused(void);
 /* If not blocked and in the default mode, clear the byte flag at offset 0x10
  * of the game-state object (clearStatHandlerPaused). */
-void fn_801CB4A0(void) {
+void resumeStatManager(void) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     clearStatHandlerPaused();
 }

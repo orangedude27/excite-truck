@@ -1603,11 +1603,11 @@ void fn_80179588(void) {
 }
 
 void fn_801CF01C(void);
-void fn_801CB4A0(void);
+void resumeStatManager(void);
 void fn_801AED68(void);
 void fn_801795B0(void) {
 #define EndReplayPlayback fn_801CF01C
-#define ResumeStatManager fn_801CB4A0
+#define ResumeStatManager resumeStatManager
 #define ClearReplayFlag   fn_801AED68
     /* End cutscene replay playback: post the end message and clear the
      * in-playback flag, resume the stat manager, then clear the replay flag. */
