@@ -275,7 +275,7 @@ next:
 #pragma scheduling on
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 fn_802A16EC(s32 object, s32 deleteFlag) {
+extern "C" s32 safeDeleteObject21(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
@@ -1497,72 +1497,28 @@ extern "C" void emitEffectEntryJittered(int, f32*, f32*, f32);
 /* Emit one jittered dust particle from a 0x3C-byte terrain entry when the
  * emitter is in range and the entry's density/height thresholds pass; the
  * entry's +0x7C position is jittered by a base offset scaled by its size. */
-extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryIndex)
-{
-  f32 distance = *((const f32 *) (((const char *) terrain) + 8));
-  f32 maxDistance = lbl_8056476C;
-  unsigned char *entries = *((unsigned char **) terrain);
-  unsigned char *entriesAlias = *((unsigned char **) terrain);
-  unsigned char *entry = entries + (entryIndex * 0x3C);
-  f32 density;
-  if (distance > maxDistance)
-  {
-    goto done;
-  }
-  density = *((f32 *) (entry + 0x98));
-  if (!(density < lbl_805647DC))
-  {
-    goto body;
-  }
-  if (!((*((f32 *) (entry + 0x94))) < lbl_80564818))
-  {
-    do
-    {
-      goto body;
+extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryIndex) {
+    unsigned char *car = *(unsigned char **)terrain;
+    unsigned char *wheel = car + entryIndex * 0x3C;
+    if (*(const f32 *)((const char *)terrain + 8) > 2500.0f) {
+        return;
     }
-    while (0);
-  }
-  if (entries)
-  {
-    goto done;
-  }
-  else
-  {
-    goto done;
-  }
-  body:
-  {
-    f32 jitter[6];
-    f32 sizeScale;
-    if ((*((f32 *) (entry + 0x70))) > lbl_80564744)
-    {
-      sizeScale = lbl_80564730;
+    if (*(f32 *)(wheel + 0x98) < 5.0f && *(f32 *)(wheel + 0x94) < 10.0f) {
+        return;
     }
-    else
-    {
-      sizeScale = lbl_8056475C;
-    }
-    jitter[0] = (float) ((*((f32 *) (entries + 0x34))) * lbl_805647C4);
-    jitter[1] = (*((f32 *) ((*((unsigned char **) terrain)) + 0x38))) * lbl_805647C4;
-    jitter[2] = (*((f32 *) (entries + 0x3C))) * lbl_805647C4;
-    {
-      f32 rate = sizeScale * (*((f32 *) (entriesAlias + 0x50)));
-      f32 amount = lbl_8056481C * rate;
-      jitter[0] += (*((f32 *) (entriesAlias + 0))) * amount;
-      jitter[1] += (*((f32 *) (entriesAlias + 4))) * amount;
-      jitter[2] += (*((f32 *) (entriesAlias + 8))) * amount;
-    }
-    emitEffectEntryJittered(*((s32 *) (((char *) effectGroup) + 4)), (f32 *) (entry + 0x7C), jitter, lbl_805647DC);
-  }
-
-  if (1 != 0U)
-  {
-    done:
-    ;
-
-    ;
-    ;
-  }
+    f32 sign = (*(f32 *)(wheel + 0x70) > 0.0f) ? 1.0f : -1.0f;
+    f32 vel[3];
+    f32 vx = *(f32 *)(car + 0x34);
+    f32 k = 0.8f;
+    vel[0] = vx * k;
+    vel[1] = *(f32 *)(car + 0x38) * k;
+    vel[2] = *(f32 *)(car + 0x3C) * k;
+    car = *(unsigned char **)terrain;
+    f32 scale = 0.05f * (sign * *(f32 *)(car + 0x50));
+    vel[0] += *(f32 *)(car + 0x00) * scale;
+    vel[1] += *(f32 *)(car + 0x04) * scale;
+    vel[2] += *(f32 *)(car + 0x08) * scale;
+    emitEffectEntryJittered(*(s32 *)((char *)effectGroup + 4), (f32 *)(wheel + 0x7C), vel, 5.0f);
 }
 /* Fills the sand-trail particle-effect descriptor (looping emitter group, 0xC0 emitters) and stores the created effect at self+4. */ extern "C" void createSandTrailEffect(void* self, s32 effectSeed) {
     /* Fill the "trail sand" effect descriptor and store the created effect at self+4. */
@@ -1643,11 +1599,10 @@ extern "C" void fn_802A3990(const void *arg0, const void *arg1, int arg2)
   f32 k;
   unsigned char *obj = *((unsigned char **) arg1);
   unsigned char *p = obj + (arg2 * 0x3C);
-  if ((*((f32 *) (((char *) arg1) + 8))) > 2500.0f)
+  if ((*((f32 *) (((char *) arg1) + 8))) > 2500.0f || ((*((f32 *) (p + 0x94))) * (*((f32 *) (p + 0x94)))) < 100.0f)
   {
     return;
   }
-  if (((*((f32 *) (p + 0x94))) * (*((f32 *) (p + 0x94)))) >= 100.0f)
   {
     f32 sx;
     f32 sz;
@@ -1673,7 +1628,29 @@ extern "C" void fn_802A3990(const void *arg0, const void *arg1, int arg2)
     v[0] = x;
     v[1] = y;
     v[2] = z;
-    MtxMultVecAdd_802A3E58((const f32 *) (*((unsigned char **) arg1)), v, v);
+    {
+      const f32 *m = (const f32 *) (*((unsigned char **) arg1));
+      const f32 *src = v;
+      f32 *dst = v;
+      if (src == dst)
+      {
+        f32 rx = (src[2] * m[6]) + ((src[0] * m[0]) + (src[1] * m[3]));
+        f32 ry = (src[2] * m[7]) + ((src[0] * m[1]) + (src[1] * m[4]));
+        f32 rz = (src[2] * m[8]) + ((src[0] * m[2]) + (src[1] * m[5]));
+        dst[0] = rx;
+        dst[1] = ry;
+        dst[2] = rz;
+      }
+      else
+      {
+        dst[0] = (src[2] * m[6]) + ((src[0] * m[0]) + (src[1] * m[3]));
+        dst[1] = (src[2] * m[7]) + ((src[0] * m[1]) + (src[1] * m[4]));
+        dst[2] = (src[2] * m[8]) + ((src[0] * m[2]) + (src[1] * m[5]));
+      }
+      dst[0] += m[9];
+      dst[1] += m[10];
+      dst[2] += m[11];
+    }
     obj = *((unsigned char **) arg1);
     k = 2.5f;
     s = 0.2f + (0.05f * (sx * (*((f32 *) (obj + 0x50)))));
@@ -1899,98 +1876,142 @@ extern "C" void createMudTrailEffect(void *owner, s32 textureResource) {
 #pragma use_lmw_stmw off
 extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
 {
-  register s32 count = *((s32 *) arg1);
-  register char *params = (char *) arg1;
-  register char *object = (char *) arg0;
-  register s32 extra = arg2;
-  void *entries = operatorNewArray((count << 5) + 0x10, lbl_80349A98);
-  entries = constructNewArray(entries, fn_802A44B4, 0, 0x20, count);
-  register f32 p4 = *((f32 *) (params + 0x4));
-  register f32 limit = *((volatile f32 *) (&lbl_80564730));
-  register f32 ratio = limit / p4;
-  register f32 p30 = *((f32 *) (params + 0x30));
-  s32 copyCount = count & 0xFF;
-  register f32 p40 = *((f32 *) (params + 0x40));
-  register f32 p34 = *((f32 *) (params + 0x34));
-  s32 zero = 0;
-  register f32 p3C = *((f32 *) (params + 0x3c));
-  register f32 slope44 = p34 - p30;
-  register f32 p38 = *((f32 *) (params + 0x38));
-  register f32 remaining = limit - p3C;
-  p34 = p38 - p34;
-  register f32 p44 = *((f32 *) (params + 0x44));
-  register f32 p48 = *((f32 *) (params + 0x48));
-  register f32 scale = *((volatile f32 *) (&lbl_80564838));
-  register f32 p4C = *((f32 *) (params + 0x4c));
-  slope44 /= p3C;
-  register f32 pC = *((f32 *) (params + 0xc));
-  register f32 p10 = *((f32 *) (params + 0x10));
-  register f32 p14 = *((f32 *) (params + 0x14));
-  register f32 p8 = *((f32 *) (params + 0x8));
-  p34 /= remaining;
-  register f32 p18 = *((f32 *) (params + 0x18));
-  register f32 slope54 = p44 - p40;
-  register f32 p24 = *((f32 *) (params + 0x24));
-  register f32 p28 = *((f32 *) (params + 0x28));
-  register f32 p20 = *((f32 *) (params + 0x20));
-  register f32 p1C = *((f32 *) (params + 0x1c));
-  slope54 /= p4C;
-  register f32 p2C = *((f32 *) (params + 0x2c));
-  scale *= p2C;
-  register f32 difference = p48 - p44;
-  register f32 slope58 = difference / (limit - p4C);
-  *((void **) (object + 0x00)) = entries;
-  *((s32 *) (object + 0x08)) = copyCount;
-  *((f32 *) (object + 0x0c)) = p4;
-  *((f32 *) (object + 0x10)) = ratio;
-  *((f32 *) (object + 0x14)) = p8;
-  *((f32 *) (object + 0x1c)) = pC;
-  *((f32 *) (object + 0x20)) = p10;
-  *((f32 *) (object + 0x24)) = p14;
-  *((f32 *) (object + 0x28)) = p18;
-  *((f32 *) (object + 0x2c)) = p1C;
-  *((f32 *) (object + 0x30)) = p20;
-  *((f32 *) (object + 0x34)) = p24;
-  *((f32 *) (object + 0x38)) = scale;
-  *((f32 *) (object + 0x3c)) = p28;
-  *((f32 *) (object + 0x40)) = p30;
-  *((f32 *) (object + 0x44)) = slope44;
-  *((f32 *) (object + 0x48)) = p34;
-  *((f32 *) (object + 0x4c)) = p3C;
-  *((f32 *) (object + 0x50)) = p40;
-  *((f32 *) (object + 0x54)) = slope54;
-  *((f32 *) (object - (-0x58))) = slope58;
-  *((f32 *) (object + 0x5c)) = p4C;
-  *((void **) (object + 0x60)) = ((void *(*)(void *, s32)) RegisterTextureByName)((void *) extra, zero);
-  f32 upper = lbl_80564734 - (*((f32 *) (object + 0x4c)));
-  f32 clampUpper = lbl_80564744;
-  if (clampUpper > upper)
-  {
-    clampUpper = lbl_80564744;
-  }
-  else
-  {
-    clampUpper = upper;
-    if (1)
-    {
-    }
-  }
-  f32 clampLower = *((f32 *) (object + 0x4c));
-  if (clampLower < lbl_80564734)
-  {
-    f32 temp;
-    temp = *((f32 *) (object + 0x4c));
-    clampLower = temp;
-  }
-  else
-  {
-    clampLower = lbl_80564734;
-  }
-  f32 product = (*((f32 *) (object + 0x44))) * clampLower;
-  f32 base = (*((f32 *) (object + 0x40))) + product;
-  *((f32 *) (((char *) arg0) + 0x64)) = (f32) mslLog2(lbl_805647AC / (base + ((*((f32 *) (((char *) arg0) + 0x48))) * clampUpper)), base, product);
-  fn_802A4524((char *) arg0);
-  return (char *) arg0;
+    struct RampParams {
+        f32 start;
+        f32 mid;
+        f32 end;
+        f32 midTime;
+    };
+    struct Params {
+        s32 count;
+        f32 lifetime;
+        f32 f08;
+        f32 f0c;
+        f32 f10;
+        f32 f14;
+        f32 f18;
+        f32 f1c;
+        f32 f20;
+        f32 f24;
+        f32 f28;
+        f32 f2c;
+        RampParams ramp1;
+        RampParams ramp2;
+    };
+    struct Ramp {
+        f32 start;
+        f32 slope1;
+        f32 slope2;
+        f32 midTime;
+    };
+    struct PartSys {
+        void *entries;
+        s32 activeCount;
+        s32 maxCount;
+        f32 lifetime;
+        f32 invLifetime;
+        f32 f14;
+        f32 f18;
+        f32 f1c;
+        f32 f20;
+        f32 f24;
+        f32 f28;
+        f32 f2c;
+        f32 f30;
+        f32 f34;
+        f32 f38;
+        f32 f3c;
+        Ramp ramp1;
+        Ramp ramp2;
+        void *texture;
+        f32 f64;
+    };
+
+    register f32 r2Slope2;
+    register f32 r2Slope1;
+    register f32 r2MidTime;
+    register f32 r2Mid;
+    register f32 r2Start;
+    register f32 r1Slope2;
+    register f32 r1Slope1;
+    register f32 r1MidTime;
+    register f32 r1Start;
+    register f32 p28;
+    register f32 gravity;
+    register f32 p24;
+    register f32 p20;
+    register f32 p1c;
+    register f32 p18;
+    register f32 p14;
+    register f32 p10;
+    register f32 p0c;
+    register f32 p08;
+    register f32 invLifetime;
+    register f32 one;
+    register f32 p04;
+
+    s32 count = ((const Params *)arg1)->count;
+    void *entries = operatorNewArray((count << 5) + 0x10, lbl_80349A98);
+    entries = constructNewArray(entries, fn_802A44B4, 0, 0x20, count);
+
+    one = lbl_80564730;
+    p04 = ((const Params *)arg1)->lifetime;
+    invLifetime = one / p04;
+    p08 = ((const Params *)arg1)->f08;
+    p0c = ((const Params *)arg1)->f0c;
+    p10 = ((const Params *)arg1)->f10;
+    p14 = ((const Params *)arg1)->f14;
+    p18 = ((const Params *)arg1)->f18;
+    p1c = ((const Params *)arg1)->f1c;
+    p20 = ((const Params *)arg1)->f20;
+    p24 = ((const Params *)arg1)->f24;
+    gravity = lbl_80564838;
+    gravity *= ((const Params *)arg1)->f2c;
+    p28 = ((const Params *)arg1)->f28;
+    r1Start = ((const Params *)arg1)->ramp1.start;
+    f32 r1Mid = ((const Params *)arg1)->ramp1.mid;
+    r1MidTime = ((const Params *)arg1)->ramp1.midTime;
+    r1Slope1 = (r1Mid - r1Start) / r1MidTime;
+    r1Slope2 = (((const Params *)arg1)->ramp1.end - r1Mid) / (one - r1MidTime);
+    r2Start = ((const Params *)arg1)->ramp2.start;
+    r2Mid = ((const Params *)arg1)->ramp2.mid;
+    r2MidTime = ((const Params *)arg1)->ramp2.midTime;
+    r2Slope1 = (r2Mid - r2Start) / r2MidTime;
+    r2Slope2 = ((const Params *)arg1)->ramp2.end;
+
+    ((PartSys *)arg0)->entries = entries;
+    ((PartSys *)arg0)->maxCount = count;
+    ((PartSys *)arg0)->lifetime = p04;
+    ((PartSys *)arg0)->invLifetime = invLifetime;
+    ((PartSys *)arg0)->f14 = p08;
+    ((PartSys *)arg0)->f1c = p0c;
+    ((PartSys *)arg0)->f20 = p10;
+    ((PartSys *)arg0)->f24 = p14;
+    ((PartSys *)arg0)->f28 = p18;
+    ((PartSys *)arg0)->f2c = p1c;
+    ((PartSys *)arg0)->f30 = p20;
+    ((PartSys *)arg0)->f34 = p24;
+    ((PartSys *)arg0)->f38 = gravity;
+    ((PartSys *)arg0)->f3c = p28;
+    ((PartSys *)arg0)->ramp1.start = r1Start;
+    ((PartSys *)arg0)->ramp1.slope1 = r1Slope1;
+    ((PartSys *)arg0)->ramp1.slope2 = r1Slope2;
+    ((PartSys *)arg0)->ramp1.midTime = r1MidTime;
+    ((PartSys *)arg0)->ramp2.start = r2Start;
+    ((PartSys *)arg0)->ramp2.slope1 = r2Slope1;
+    ((PartSys *)arg0)->ramp2.slope2 = (r2Slope2 - r2Mid) / (one - r2MidTime);
+    ((PartSys *)arg0)->ramp2.midTime = r2MidTime;
+
+    ((PartSys *)arg0)->texture = ((void *(*)(s32, s32))RegisterTextureByName)(arg2, 0);
+
+    f32 upper = 0.5f - ((PartSys *)arg0)->ramp1.midTime;
+    f32 clampUpper = 0.0f > upper ? 0.0f : upper;
+    f32 clampLower = ((PartSys *)arg0)->ramp1.midTime < 0.5f ? ((PartSys *)arg0)->ramp1.midTime : 0.5f;
+    f32 val = ((PartSys *)arg0)->ramp1.start + ((PartSys *)arg0)->ramp1.slope1 * clampLower + ((PartSys *)arg0)->ramp1.slope2 * clampUpper;
+    ((PartSys *)arg0)->f64 = (f32)((f64 (*)(f32))mslLog2)(2.0f / val);
+
+    fn_802A4524(arg0);
+    return arg0;
 }
 extern "C" void fn_802A44B4(void) {
     /* Empty per-element initializer callback passed to constructNewArray when it
