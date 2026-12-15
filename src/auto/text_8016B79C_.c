@@ -1495,7 +1495,7 @@ extern void activateSelectedRingSet(void *);
 extern void resetRingSetModels(void *);
 extern void refreshRingSetMapMarker(void *);
 extern void fn_8016E118(void *);
-extern void fn_8016E15C(void *);
+extern void deactivateRingSet(void *);
 extern s32 fn_8016E1A4(s32 *, s32);
 extern void resetChallengeSetEntry(void *, s32);
 extern void fn_8016E314(void *);
@@ -1504,7 +1504,7 @@ extern void deactivateAllModelEntries(void);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80330AA4[];
 #pragma scheduling invalid_target
-extern void fn_8016E15C();
+extern void deactivateRingSet();
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1545,7 +1545,7 @@ extern void fn_8016E15C();
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x68); j++)
         resetChallengeSetEntry((u8 *) obj + 0x30, j);
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x6C); j++)
-        fn_8016E15C((void *) fn_8016E1A4((s32 *) M2C_FIELD(obj, s32 *, 0x48), j));
+        deactivateRingSet((void *) fn_8016E1A4((s32 *) M2C_FIELD(obj, s32 *, 0x48), j));
     fn_8016E118((u8 *) obj + 0x30);
     entryIdx = M2C_FIELD(obj, s32 *, 0x5C);
     if (entryIdx >= 0 && entryIdx < M2C_FIELD(obj, s32 *, 0x68)) {
@@ -1751,7 +1751,7 @@ void fn_8016E118(void *obj)
     }
 }
 
-void fn_8016E15C(const void *arg0)
+void deactivateRingSet(const void *arg0)
 {
   f32 f = lbl_80561998;
   unsigned int off;
