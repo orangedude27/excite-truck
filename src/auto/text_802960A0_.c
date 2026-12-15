@@ -328,7 +328,7 @@ extern void fn_80296D24(void);
 #pragma use_lmw_stmw on
 /* Increment the object's reference count; on the first reference, link it
  * into the global object list via its +0x20 next pointer. */
-void fn_802968E8(void *object) {
+void FlipBook_ref(void *object) {
     int count = *(int *)((char *)object + 0x28);
     *(int *)((char *)object + 0x28) = count + 1;
     if (count == 0) {
@@ -501,7 +501,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
         }
     }
     if (book != 0) {
-        fn_802968E8(book);
+        FlipBook_ref(book);
     }
     return book;
 }
