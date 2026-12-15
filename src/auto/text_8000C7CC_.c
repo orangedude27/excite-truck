@@ -216,7 +216,7 @@ void pauseMenuAudio(void) {
     }
     Sound_start();
 }
-void fn_8000D19C(void) {
+void refreshMenuAudioSlot(void) {
     /* Update the cached audio slot while the audio flag is set; clear it if no slot is available. */
 #define sAudioFlagD audioFlagD
 #define sAudioSlot menuAudioSlot
