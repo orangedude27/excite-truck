@@ -10501,18 +10501,18 @@ extern "C" void fn_80229E1C(void *self, s32 unused, s32 value) {
     }
 }
 
-extern "C" void decrementVisibleRangeCount(void *arg0) {
+/* Step the visible-range count at +8 of the range object at +0x248 down by one, saturating into [0, limit]; decrement twin of incrementVisibleRangeCount. */ extern "C" void decrementVisibleRangeCount(void *widget) {
     /* Decrement the visible-range count at range+8 by one, clamped to [0, range+0 - range+4]. */
-    s32 maxVisible;
+    s32 limit;
     s32 count;
     void *range;
 
-    range = *(void **)((u8 *)arg0 + 0x248);
+    range = *(void **)((u8 *)widget + 0x248);
     count = *(s32 *)((u8 *)range + 8) - 1;
     *(s32 *)((u8 *)range + 8) = count;
-    maxVisible = *(s32 *)((u8 *)range + 0) - *(s32 *)((u8 *)range + 4);
-    if (count > maxVisible) {
-        *(s32 *)((u8 *)range + 8) = maxVisible;
+    limit = *(s32 *)((u8 *)range + 0) - *(s32 *)((u8 *)range + 4);
+    if (count > limit) {
+        *(s32 *)((u8 *)range + 8) = limit;
     }
     if (*(s32 *)((u8 *)range + 8) < 0) {
         *(s32 *)((u8 *)range + 8) = 0;
