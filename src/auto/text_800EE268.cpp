@@ -2439,9 +2439,10 @@ extern "C" void fn_800EE2E0(void *track, s32 doNoteOn) {
 }
 
 extern "C" s32 deleteMmlSeqTrackIfDeleting(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+    /* Deleting destructor of nw4hbm::snd::detail::MmlSeqTrack (vtable +0x8): when
+       deleteFlag > 0, free the track with MemFreeRing(object, 3); always return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668_noarg();
+        fn_80128668((void *)object);
     }
     return object;
 }
