@@ -298,10 +298,10 @@ s32 fn_801E320C(s32 name, s32 outValue) {
 }
 
 /* Releases the referenced resource if present, then returns the handle object to its pool. */
-void destroyModelHandle(s32 *handle) {
-    s32 resource = *handle;
-    if (resource != -1) {
-        MRModel_ReleaseModel(resource);
+/* Tear down a model-handle object: release the MRModel instance it points at (unless the sentinel -1) and give the handle slot back to the global joint pool. */ void destroyModelHandle(s32 *handle) {
+    s32 model = *handle;
+    if (model != -1) {
+        MRModel_ReleaseModel(model);
     }
     objectPoolFree((s32)gJointPool, handle);
 }
