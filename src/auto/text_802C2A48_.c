@@ -77,7 +77,7 @@ void setViewScaleRange(float, float, float);
 void shutdownDrawAndTextureState(void) {
     freeAnimBufferPool();
     DrawList_UnregisterCallbackAndShutdown();
-    fn_801E2F68();
+    destroyJointPool();
     shutdownTextureState();
     fn_802CF5FC();
 }
