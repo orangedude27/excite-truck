@@ -6442,8 +6442,8 @@ extern "C" s32 freeCppObjectIfShouldDestroy(s32 object, s32 shouldDestroy) {
     return object;
 }
 
-/* If ptr is set and count is positive, free the object (fn_80128668 receives
- * ptr in r3); always return ptr unchanged. */
+/* fn_80128668 is the project-wide C++ deallocator (operator delete: frees a "new"
+ * object via MemFreeRing, allocation source id 3); project name freeCppObject. */
 extern "C" s32 freeCppObjectIfCountPositive(s32 ptr, s32 count) {
     if (ptr != 0 && count > 0) {
         fn_80128668();
