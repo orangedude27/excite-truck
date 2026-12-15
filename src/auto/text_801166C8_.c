@@ -5819,7 +5819,7 @@ extern void fftBitReverse(s32, s32, void *);
 extern void fn_80123E98(void *, void *);
 extern void bitReverseFFTBuffer(void *);
 extern void fn_80124AD8(void *, void *);
-extern void fn_80121BB0(void *);
+extern void reorderFFT16ResultFwd(void *);
 extern void fftFixed8(void *);
 extern void fn_80125098(void *);
 /* Run the forward radix-4 complex FFT over `length` floats in `samples` (in place): prepare twiddles, pick a bulk or fixed-size stage path by length, then bit-reverse the result through scratch table `ip`. */ void fftForwardTransform(register s32 length, register void *samples, register s32 ip, register s32 nw, register void *w) {
@@ -5848,7 +5848,7 @@ extern void fn_80125098(void *);
             bitReverseFFTBuffer(samples);
         } else {
             fn_80124AD8(samples, w);
-            fn_80121BB0(samples);
+            reorderFFT16ResultFwd(samples);
         }
     } else {
         if (length == 8) {
@@ -6167,7 +6167,7 @@ void bitReverseFFTBuffer(void *buffer) {
     *(f32 *)((unsigned char *)samples + 0x7C) = a44;
 }
 
-void fn_80121BB0(void *arg0) {
+void reorderFFT16ResultFwd(void *arg0) {
     /* Swap pairs of floats within a 16-float block (indices 2,3<->8,9 and 6,7<->12,13). */
     f32 *p = (f32 *)arg0;
     f32 a, c, e, g, b, d, f, h;
