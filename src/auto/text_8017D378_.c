@@ -106,16 +106,18 @@ float fn_8017D378(void) {
 }
 
 #pragma scheduling invalid_target
-void getTargetSpawnPosition(float *arg0, int arg1) {
+/* Write the spawn position of target `targetId` into out: X/Z come from the target
+   spawn table (owner->sub->table), and Y stacks spawn lanes at -1000 + 2*targetId. */
+void getTargetSpawnPosition(float *out, int targetId) {
     extern void *getSessionOwner(void);
-    void *root = getSessionOwner();
-    void *sub = *(void **)((char *)root + 0x2C);
-    float *values = *(float **)((char *)sub + 0x1C);
+    void *owner = getSessionOwner();
+    void *section = *(void **)((char *)owner + 0x2C);
+    float *spawnTable = *(float **)((char *)section + 0x1C);
 
-    arg0[0] = values[0];
-    arg0[1] = 0.0f;
-    arg0[2] = values[1];
-    arg0[1] = -1000.0f + (float)(arg1 * 2);
+    out[0] = spawnTable[0];
+    out[1] = 0.0f;
+    out[2] = spawnTable[1];
+    out[1] = -1000.0f + (float)(targetId * 2);
 }
 
 extern void *getRegisteredObject(int);
