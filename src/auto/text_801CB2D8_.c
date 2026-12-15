@@ -197,7 +197,7 @@ void fn_801CB4DC(void) {
 }
 
 /* If not blocked and in the default mode, clears the active flag and runs cleanup. */
-void fn_801CB518(void) {
+void deactivateStatManager(void) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     sStatManagerActive = 0;
     destroyStatHandler();
