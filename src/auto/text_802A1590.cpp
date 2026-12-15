@@ -275,7 +275,7 @@ next:
 #pragma scheduling on
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 safeDeleteObject21(s32 object, s32 deleteFlag) {
+/* Deleting-destructor helper: free the object with the ring allocator when deleteFlag is set, then return it. */ extern "C" s32 safeDeleteObject21(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
