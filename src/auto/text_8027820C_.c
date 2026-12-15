@@ -403,13 +403,13 @@ void setMoviePlayStartTick(float seconds) {
 }
 extern float lbl_805640B8, lbl_805640BC;
 #pragma scheduling reset
-void setCscriptMovieEndTick(float seconds) {
+/* Store the scripted-movie playback end as a tick count: convert endSeconds to ~60 Hz ticks with +/-0.5 rounding into playEndTick. */ void setCscriptMovieEndTick(float endSeconds) {
     /* Set the scripted-movie playback range's end tick: convert a time in seconds
        to the nearest ~60 Hz tick, rounding with +/- half a tick. */
 #define sPlayEndTick playEndTick
     float ticks;
     float rounded;
-    ticks = seconds / 0.016683366149663925f;
+    ticks = endSeconds / 0.016683366149663925f;
     if (ticks < 0.0f) {
         rounded = ticks - 0.5f;
     } else {
