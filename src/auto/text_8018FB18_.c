@@ -332,8 +332,8 @@ extern "C" void *destroyHybrid(void *self, s32 deleteFlag) {
     return self;
 }
 #pragma pop
+/* CodeWarrior scalar deleting-destructor helper: free `object` via operator delete when `deleteFlag` is positive, then return the pointer. */
 int deleteObjectOnFlag(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
