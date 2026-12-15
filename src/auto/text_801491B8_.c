@@ -1422,14 +1422,14 @@ float fn_8014C8F8(float value, float min, float max) {
     return clamped;
 }
 
-void CopyTextEntry(void *dst, void *srcObj) {
+/* Copy one on-screen text entry (TextEntry8014C920) field by field; floats and the string move as raw words. */ void CopyTextEntry(void *dst, void *srcEntry) {
     /* Copy a 0x20-byte on-screen text entry (TextEntry8014C920) field by field:
      * the name, x, y and justification, the float scale at +0x10, then the
      * font, colour and the string pointer at +0x1C.  x, y and the string are
      * moved as raw words, never converted.  Reading the source through
      * volatile pointers is what keeps the compiler from folding the eight
      * loads into an lmw/stmw pair. */
-    volatile s32 *src = (volatile s32 *)srcObj;
+    volatile s32 *src = (volatile s32 *)srcEntry;
     TextEntry8014C920 *out = (TextEntry8014C920 *)dst;
     const char *text;
     u32 color;
@@ -1443,7 +1443,7 @@ void CopyTextEntry(void *dst, void *srcObj) {
     xBits = src[1];
     yBits = src[2];
     justification = src[3];
-    scale = *(volatile f32 *)((u8 *)srcObj + 0x10);
+    scale = *(volatile f32 *)((u8 *)srcEntry + 0x10);
     fontId = src[5];
     color = src[6];
     text = (const char *)src[7];
