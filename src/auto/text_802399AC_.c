@@ -631,12 +631,12 @@ s32 fn_8023A6B4(s32 object, s32 deleteFlag) {
     return object;
 }
 
-s32 safeDeleteObject2(s32 object, s32 deleteFlag) {
+/* Deleting-destructor helper: free obj via the pool allocator when it is non-null and deleteIt is set, then return it. */ s32 safeDeleteObject2(s32 obj, s32 deleteIt) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (obj != 0 && deleteIt > 0) {
         fn_80128668();
     }
-    return object;
+    return obj;
 }
 
 s32 fn_8023A734(s32 object, s32 deleteFlag) {
