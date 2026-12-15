@@ -9,7 +9,7 @@ extern int lbl_80498E50[5];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize this module's static state block and reset its runtime fields. */
-void fn_80257F70(void) {
+void initModuleState6(void) {
 #define moduleInitState lbl_8055F358
 #define moduleState     lbl_80498E50
     int initialValue;
@@ -26,5 +26,5 @@ void fn_80257F70(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED454 = fn_80257F70;
+DECL_SECTION(".ctors") funcptr_t D_802ED454 = initModuleState6;
 
