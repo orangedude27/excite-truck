@@ -525,7 +525,7 @@ extern void *getPlayerSecondaryListSlot(s32);
 extern void fn_8026003C(void);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
 extern s32 getBottomBarArtName(s32 *);
-extern s32 fn_802619A0(s32 *);
+extern s32 getTopBarArtName(s32 *);
 extern s32 fn_802619D8(s32 *, s32);
 extern s32 fn_80261A08(s32 *, s32);
 extern void fn_802619E8(void *, s32, s32);
@@ -643,7 +643,7 @@ extern "C" void fn_80260954(s32 arg0) {
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 5);
            fn_802619E8(&frame.objects[10], (s32)(stringBase + 0x238), value);
           fn_80261980(&frame.objects[11], (s32)(stringBase + 0x248),
-                      fn_802619A0(&sp8), 0);
+                      getTopBarArtName(&sp8), 0);
           fn_80261980(&frame.objects[12], (s32)(stringBase + 0x258),
                       getBottomBarArtName(&sp8), 0);
           fn_80261688(&frame.objects[13], 0x126, 0, (s32)selectorMoveCursorUp);
@@ -1216,7 +1216,7 @@ void fn_80261980(void *item, s32 name, s32 data, s32 a) {
 #pragma scheduling on
 extern s32 lbl_802FA6B4[];
 /* Returns the "bar4 top" art filename (index 0=e, 1=s, 2=m) for the index at *arg0. */
-s32 fn_802619A0(s32 *indexPtr) {
+s32 getTopBarArtName(s32 *indexPtr) {
     s32 *p = lbl_802FA6B4;
     s32 artNames[3];
     artNames[0] = *p++;
