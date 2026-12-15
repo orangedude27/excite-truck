@@ -38,7 +38,7 @@ void initSkidSystem(void) {
 }
 
 /* RealName: SkidSystem_Shutdown (guess). When active, release the skid system's buffers and entries, then mark it inactive. */
-void shutdownSkidSystem(void) {
+/* When the skid system is active, releases its buffers and handler textures, then marks it inactive. */ void shutdownSkidSystem(void) {
 #define SkidSystem_ReleaseBuffers cleanupSkidMarksBuffers
 #define SkidSystem_ReleaseEntries releaseSkidHandlerTextures
     if (sSkidSystemActive != 0) {
