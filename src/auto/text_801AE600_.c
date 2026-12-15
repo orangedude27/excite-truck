@@ -914,20 +914,14 @@ float getCompetitorScore(int competitorId, float *spareOut) {
 }
 
 #pragma scheduling invalid_target
+/* Allocate the 4-byte RecordMgr (operatorNew tag "RecordMgr") and run its constructor
+ * with -1, keeping the allocated object in r3 (callers store it in gRecordMgr). */
 void createRecordMgr(void) {
-#define kRecordMgrName lbl_803359A0
-#define createObject operatorNew
-#define RecordMgr_init initRecordMgr
-    /* Allocate a RecordMgr object and clear its first field. */
-    int recordMgr = createObject(4, kRecordMgrName);
+    int recordMgr = operatorNew(4, lbl_803359A0);
     if (recordMgr != 0) {
-        ((void (*)(int *, int))RecordMgr_init)((int *)recordMgr, -1);
+        ((void (*)(int *, int))initRecordMgr)((int *)recordMgr, -1);
     }
-#undef kRecordMgrName
-#undef createObject
-#undef RecordMgr_init
 }
-#pragma scheduling on
 /* RecordMgr deleting destructor: forward to the CodeWarrior deleting-destructor helper
  * with deleteFlag = 1 so it frees the object during end-of-race teardown. */
 void deleteRecordMgr(int recordMgr) { deleteAndFreeObject(recordMgr, 1); }
