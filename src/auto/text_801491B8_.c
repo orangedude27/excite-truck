@@ -1296,7 +1296,7 @@ f32 fn_8014C75C(f32 *dst, const f32 *src) {
 
 #pragma scheduling invalid_target
 /* Linear interpolation between two 2D points: returns start + t * (end - start) as packed (x, y) floats. */
-s64 lerpVec2(const f32 *start, const f32 *end, f32 t) {
+/* Linear interpolation between two 2D points, returned as packed (x, y) floats: start + t * (end - start). */ s64 lerpVec2(const f32 *start, const f32 *end, f32 t) {
     /* Linearly interpolate between two 2D points and return the result as packed x,y floats. */
     f32 dy = end[1] - start[1];
     f32 dx = end[0] - start[0];
