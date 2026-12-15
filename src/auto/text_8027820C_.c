@@ -403,7 +403,7 @@ void fn_8027889C(float seconds) {
 }
 extern float lbl_805640B8, lbl_805640BC;
 #pragma scheduling reset
-void fn_802788E0(float seconds) {
+void setCscriptMovieEndTick(float seconds) {
     /* Set the scripted-movie playback range's end tick: convert a time in seconds
        to the nearest ~60 Hz tick, rounding with +/- half a tick. */
 #define sPlayEndTick playEndTick

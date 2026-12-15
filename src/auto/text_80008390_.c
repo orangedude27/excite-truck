@@ -142,7 +142,7 @@ extern void fn_802787E4(void);
 extern void fn_8027888C(int);
 extern void fn_80278894(int);
 extern void fn_8027889C(float);
-extern void fn_802788E0(float);
+extern void setCscriptMovieEndTick(float);
 extern int getPlaybackRangeSeconds(float *, float *);
 extern float getGameTimeSeconds(void);
 extern void fn_801E85BC(int);
@@ -656,7 +656,7 @@ void fn_80008F98(void)
           break;
 
         case 0x32:
-          fn_802788E0(var_f1);
+          setCscriptMovieEndTick(var_f1);
           Abend_Log((void *) (p27 + 0x1EC));
           break;
 
