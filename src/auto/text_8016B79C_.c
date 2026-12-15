@@ -32,7 +32,7 @@ extern "C" void unlinkAndFreeNode(void *, s32);
 extern "C" void *fn_8000AC38(void);
 extern "C" void *getQuietValueFile(void);
 extern "C" s32 countAvailableRingSets(void);
-extern "C" void fn_8016C55C(void *, void *);
+extern "C" void appendRingSetEntry(void *, void *);
 extern "C" void *initRingSetEntryArray(void *, int, int);
 extern "C" s8 fn_8016C768(void *, void *, void *);
 extern "C" s32 nextObjectFileEntry(void *);
@@ -113,7 +113,7 @@ typedef struct { s32 w[12]; } Blk8016C768;
 // array constructor constructNewArray, which returns the first entry (0x10 past the
 // array header it keeps there).  data/data2 both hold that pointer, count is
 // how many entries there are and index is the next entry to hand out;
-// nextObjectFileEntry/fn_8016C55C return entry index and advance it, fn_8016C760 reads
+// nextObjectFileEntry/appendRingSetEntry return entry index and advance it, fn_8016C760 reads
 // the index back as how many entries were filled in.
 typedef struct { s32 data; s32 index; s32 count; s32 data2; } List8016C768;
 #pragma cplusplus on
@@ -751,7 +751,7 @@ get:
             e.w = -1;
             e.a = -100.0f;
             e.c = -100.0f;
-            fn_8016C55C(*(void **)((u8 *)arg0 + 0x1C), &e);
+            appendRingSetEntry(*(void **)((u8 *)arg0 + 0x1C), &e);
         }
     }
 }
@@ -759,7 +759,7 @@ get:
 #pragma cplusplus reset
 
 #pragma ppc_psq_save on
-void fn_8016C55C(void *arg0, void * __restrict arg1) {
+void appendRingSetEntry(void *arg0, void * __restrict arg1) {
     struct Entry {
         u8 b;
         s32 w;
