@@ -2138,7 +2138,7 @@ void fn_801D6C68(void *arg0)
 }
 
 #pragma scheduling invalid_target
-void fn_801D6D28(void* cue) {
+void resetSoundEffectASE(void* cue) {
     /* If the effect held at +0x30 is active (byte 0x19 set), mark it finished (0x4A=1, 0x4C=0); then reset the cue's state at +4 to ready (1) if it was set. */
     unsigned char* effect = *(unsigned char**)((char*)cue + 0x30);
     if (effect != 0 && effect[0x19] != 0) {
