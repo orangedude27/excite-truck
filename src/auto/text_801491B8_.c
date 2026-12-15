@@ -1405,7 +1405,7 @@ s32 fn_8014C88C(f32 a, f32 b) {
     return (f32)absDifference <= s_floatEpsilon[0];
 }
 
-f32 remapRange(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
+/* Remap value from [inMin,inMax] to [outMin,outMax]: normalize, clamp t to [0,1] (sOneScale/lbl_80561648 = 1.0/0.0), then lerp. */ f32 remapRange(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
     /* Normalize value from [inMin, inMax] into [0, 1], clamp to that range,
      * then linearly interpolate between outMin and outMax. */
     f32 t = (value - inMin) / (inMax - inMin);
