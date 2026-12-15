@@ -284,7 +284,7 @@ s32 resetAnimState(s32 state) {
 s32 deleteSw2MovieState(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeNewBlock(object);
     }
     return object;
 }
