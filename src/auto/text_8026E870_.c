@@ -52,7 +52,7 @@ extern f32 cameraPitchLimit;
 extern f32 pitchCosScaleQuarter;
 extern f32 floatOneConst;
 extern f32 sCameraScaleType6;
-extern f32 lbl_80563E3C;
+extern f32 sCameraScaleTypeDefault;
 extern f32 lbl_80563E50;
 extern f32 lbl_80563E54;
 extern f32 lbl_80563E58;
@@ -186,11 +186,11 @@ f32 getCameraScaleForMode(s32 typeId) {
         return sCameraScaleType6;
     case 8:
     case 4:
-        return lbl_80563E3C;
+        return sCameraScaleTypeDefault;
     case 7:
         return floatOneConst;
     default:
-        return lbl_80563E3C;
+        return sCameraScaleTypeDefault;
     }
 }
 
@@ -1043,7 +1043,7 @@ extern f32 lbl_80563E44;
 extern f32 lbl_80563E48;
 extern f32 lbl_80563E4C;
 extern f32 sCameraScaleType6;
-extern f32 lbl_80563E3C;
+extern f32 sCameraScaleTypeDefault;
 extern f32 sCameraScaleType6;
 extern f32 sCameraScaleType6;
 extern s32 lbl_8049A208[];
