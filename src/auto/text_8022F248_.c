@@ -358,11 +358,12 @@ void removeBackgroundQuad(OverlayQuad *quad) {
 }
 
 void releaseBackgroundQuad(void *quad) {
-    /* Release one background overlay quad: copy it to the current-quad buffer,
-     * release its texture, unlink its tracker node from the list, and free the
-     * quad. */
+    /* Release one background overlay quad: copy it into the current-quad buffer
+     * (setCurrentOverlayQuad's K&R definition gives it no prototype, so it still
+     * receives the quad in r3), release the quad's texture, unlink its tracker
+     * node from the background list and free the quad. */
     setCurrentOverlayQuad();
-    releaseTextureRef(*(int *)((char *)quad + 0x30));
+    releaseTextureRef(((OverlayQuad *)quad)->texIndex);
     removeBackgroundQuad(quad);
     fn_80128668(quad);
 }
