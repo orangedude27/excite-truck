@@ -728,7 +728,7 @@ f32 getGlobalTimeScale(void) {
 #define sFrameTime    sCurrentGameTime /* that count expressed in seconds */
 #define FRAME_SECONDS lbl_80561B20 /* ~1/59.94 s: one NTSC frame in seconds */
 /* Set the global frame counter and update its equivalent elapsed time in seconds. */
-void setGameFrameCount(s32 frameCount) {
+/* Set the global frame counter and update its equivalent elapsed time in seconds. */ void setGameFrameCount(s32 frameCount) {
     sFrameCount = frameCount;
     sFrameTime = FRAME_SECONDS * (f32)frameCount;
 }
