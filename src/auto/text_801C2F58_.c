@@ -1917,7 +1917,7 @@ void deleteSelectedTimelineEntry(void) {
 }
 #pragma scheduling on
 /* Begin editing the selected timeline entry's time in the input line. */
-void fn_801C7524(void) {
+void beginTimelineTimeEdit(void) {
     s32 entryOffset;
     set_text_entry(1);
     entryOffset = sTimelineSelection * 0x30C;
@@ -3138,7 +3138,7 @@ void fn_801C855C(void)
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xb0)));
   items[2].name = (void *) (base + 0x924);
-  items[2].callback = (void *) fn_801C7524;
+  items[2].callback = (void *) beginTimelineTimeEdit;
   items[2].id = 0x1d;
   items[2].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xb0)));
