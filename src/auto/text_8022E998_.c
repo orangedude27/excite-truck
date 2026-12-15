@@ -6,13 +6,13 @@
 extern int lbl_8055EFE0;
 extern int lbl_80497E10[5];
 extern void fn_8000D838(int *);
-void fn_8022E998(void);
+void initModuleState4(void);
 
-DECL_SECTION(".ctors") static funcptr_t D_802ED3C8 = fn_8022E998;
+DECL_SECTION(".ctors") static funcptr_t D_802ED3C8 = initModuleState4;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize this module's state and global init flag (constructor). */
-void fn_8022E998(void) {
+void initModuleState4(void) {
 #define moduleInitFlag lbl_8055EFE0
 #define moduleState    lbl_80497E10
 
