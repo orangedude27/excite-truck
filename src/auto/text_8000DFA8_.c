@@ -315,7 +315,7 @@ extern s32 lbl_8055D4D4;
  * frameArtSet for later use by drawUiFrameAlt / shutdownFrameArt.
  */
 void openFrameArt(const char *name) {
-    frameArtSet = ArtSetGet(name);
+    lbl_8055D4D4 = ArtSetGet(name);
 }
 
 /* Shuts the UI frame art down: drops this module's reference to the 9-slice
