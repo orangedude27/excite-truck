@@ -10157,7 +10157,7 @@ extern "C" void fn_80229900(void *self) {
     ((Fn80229900VTable *)self)->Call(0, 0);
 }
 
-extern "C" void enableEntryWidget(void *self) {
+/* Turn this widget on: run its virtual update (vf31, vtable slot +0x84), then set its active flag (+0x18). disableWidget is the mirror that clears it. */ extern "C" void enableEntryWidget(void *widgetObj) {
     /* Turns this widget on: runs its virtual update (vtable slot +0x84) and then
      * sets its active flag (+0x18), the flag that makes its state queries report
      * the "on" bit and lets its notification callback run.  fn_80229958 is the
@@ -10167,7 +10167,7 @@ extern "C" void enableEntryWidget(void *self) {
         u8 pad_0x4[0x14];
         u8 active;          /* 0x18: nonzero while the widget is turned on */
     };
-    VfWidget *widget = (VfWidget *)self;
+    VfWidget *widget = (VfWidget *)widgetObj;
 
     widget->obj.vf31();
     widget->active = 1;
