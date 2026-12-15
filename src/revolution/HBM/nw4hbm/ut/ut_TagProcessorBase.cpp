@@ -8,7 +8,7 @@ namespace ut {
 
 template <typename T> TagProcessorBase<T>::TagProcessorBase() {}
 
-// Empty destructor: the tag processor owns no resources, so nothing to release.
+// Virtual destructor of the text tag processor; the base class owns no resources.
 template <typename T> TagProcessorBase<T>::~TagProcessorBase() {}
 
 // Handles the whitespace formatting tags below ' ': a linefeed starts a new line, a tab
