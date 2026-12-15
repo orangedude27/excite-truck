@@ -907,7 +907,7 @@ extern "C" void UIWindow_ShowGroupImpl(s32, s32, f32);
 
 /* Tail-call thunk: tick the global timers by jumping to updateWidgetFadeTimers, the
  * two-timer decay routine, with no explicit argument. */
-extern "C" void fn_80219354(void) { ((void (*)(void))updateWidgetFadeTimers)(); }
+extern "C" void updateWidgetFadeTimersThunk(void) { ((void (*)(void))updateWidgetFadeTimers)(); }
 
 extern f32 minusOneScalar;
 extern f32 oneScalar;
@@ -7282,7 +7282,7 @@ done:
 /* Clean up a UI image widget: advance the global timers, then release the
  * image resource it holds (if any). */
 extern "C" void fn_80224160(void *widget) {
-#define tickGlobalTimers fn_80219354
+#define tickGlobalTimers updateWidgetFadeTimersThunk
 #define releaseImageResource moviePlay
     s32 imageRes;
     tickGlobalTimers();

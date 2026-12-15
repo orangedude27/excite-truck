@@ -1896,7 +1896,7 @@ extern "C" void fn_802149FC(s32 fileName) {
 }
 #pragma scheduling on
 extern "C" void updateWidgetBindings(void);
-extern "C" void fn_80219354(void);
+extern "C" void updateWidgetFadeTimersThunk(void);
 #pragma scheduling invalid_target
 /* UIHideGroup(groupId): hides one widget group of the currently active UI
  * window.  getPrimaryUiGroup is the active-window getter and fn_802168CC the
@@ -2788,7 +2788,7 @@ extern "C" void updateBindingsAndNotifyWidget(void *wrapper) {
 
 extern "C" void fn_80215944(void *wrapper) {
     /* Tick the shared widget state, then forward vf6 to the widget held at +0x244 of the wrapper. */
-    fn_80219354();
+    updateWidgetFadeTimersThunk();
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf6();
 }
 
