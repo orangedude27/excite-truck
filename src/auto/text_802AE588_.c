@@ -82,7 +82,7 @@ struct ETConfigPaths {
 };
 extern void fn_802BE7F8(void);
 extern void fn_802B40F8(void);
-extern void fn_802B0914(void);
+extern void initTrisDebugAndBlockPool(void);
 extern void setupSwlMapLightmap(void);
 extern void fn_802B1E28(void);
 extern void initUMat(void);
@@ -290,7 +290,7 @@ void fn_802AE7C0(void) {
     allocWaveTableWorkspace(0x400); /* grid pyramid over the 1024-unit world */
     fn_802BE7F8();
     fn_802B40F8();
-    fn_802B0914();
+    initTrisDebugAndBlockPool();
     setupSwlMapLightmap();
     fn_802B1E28();
     initUMat();
