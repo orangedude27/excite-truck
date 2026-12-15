@@ -5025,7 +5025,7 @@ done:
 }
 
 void UUSB_Close(void *unused) {
-#define gkiDisable  fn_8006EBAC
+
 #define gkiEnable   fn_8006EB88
 #define uusbControl lbl_803BD1E0
     extern s32 IUSB_CloseDeviceAsync(s32, void (*)(void), void *);
