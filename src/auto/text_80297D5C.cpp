@@ -1320,10 +1320,10 @@ void initRingFire(void *arg0, void *out, unsigned int unused, float scale) {
     *(float*)((char*)out+0x98)=endzero;
 }
 #pragma pop
-extern "C" void* destroyRingFire(void* container, void* entry) {
+extern "C" void* destroyRingFire(void* ringSet, void* emitterSlot) {
     /* Destroys the effect emitter held at the start of an owned entry and clears the slot. */
-    destroyEffect(*(void**)entry);
-    *(void**)entry = 0;
+    destroyEffect(*(void**)emitterSlot);
+    *(void**)emitterSlot = 0;
 }
 
 extern "C" float randFloatInRange(int, float, float);
