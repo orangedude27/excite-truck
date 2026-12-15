@@ -524,7 +524,7 @@ extern void loadModeResourcesThunk(s32);
 extern void *getPlayerSecondaryListSlot(s32);
 extern void fn_8026003C(void);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
-extern s32 fn_80261948(s32 *);
+extern s32 getBottomBarArtName(s32 *);
 extern s32 fn_802619A0(s32 *);
 extern s32 fn_802619D8(s32 *, s32);
 extern s32 fn_80261A08(s32 *, s32);
@@ -645,7 +645,7 @@ extern "C" void fn_80260954(s32 arg0) {
           fn_80261980(&frame.objects[11], (s32)(stringBase + 0x248),
                       fn_802619A0(&sp8), 0);
           fn_80261980(&frame.objects[12], (s32)(stringBase + 0x258),
-                      fn_80261948(&sp8), 0);
+                      getBottomBarArtName(&sp8), 0);
           fn_80261688(&frame.objects[13], 0x126, 0, (s32)selectorMoveCursorUp);
           fn_80261688(&frame.objects[14], 0x128, 0, (s32)selectorMoveCursorDown);
           fn_80261688(&frame.objects[15], 0xD, -2, (s32)selectorOpenGroup);
@@ -1191,7 +1191,7 @@ void fn_80261688(void *item, s32 keyCode, s32 delta, s32 handler) {
     return 0;
 }
 #pragma pop
-s32 fn_80261948(s32 *indexPtr) {
+s32 getBottomBarArtName(s32 *indexPtr) {
     /* Return the bottom-bar art filename (bar4_bot_e/s/m.art) selected by *indexPtr. */
     s32 *p = sBottomBarArtNames;
     s32 artNames[3];
