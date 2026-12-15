@@ -178,12 +178,12 @@ void fn_80008390(void) {
     }
 }
 /* IdList_Contains: true if an ID is in the enabled-command list fn_80008390 builds. */
-#define IdList_Contains fn_800085D8
+#define IdList_Contains isSoundTestCommand
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Returns nonzero if the given ID is one of the enabled sound-test commands
    collected in the IdList (fn_80008390). */
-s32 fn_800085D8(s32 id) {
+s32 isSoundTestCommand(s32 id) {
     s32 i;
     s32 *ids = lbl_8034F3D0.data;
     s32 count = lbl_8034F3D0.count;
@@ -481,7 +481,7 @@ void updateReplayOverlay(s32 inputAction) {
  * arrive as their ASCII code (Enter, Esc, space, '+', ',', '-', '0'..'2', 'o')
  * and the special keys as 0x100+n; 0x170-0x176 are muted on purpose.  Whether a
  * command is honoured at all is decided by the enabled-command list fn_80008390
- * builds, which fn_800085D8 looks the result up in. */
+ * builds, which isSoundTestCommand looks the result up in. */
 /* Maps a Shot dev-box keyboard code to a sound-test command id (0 = no command): printable keys arrive as ASCII, special keys as 0x100+n, and 0x170-0x176 are muted. */ s32 SoundTest_keyToCommand(s32 keyCode) {
     switch (keyCode) {
     case 0x125: return 2;      /* audio mode 0 (fn_8026DDD8(0)) */
@@ -952,7 +952,7 @@ skip16:
                     if (lbl_8055D370 == 0)
                         var15 = 0x11;
                 }
-            if (fn_800085D8(var15) == 0)
+            if (isSoundTestCommand(var15) == 0)
                 var15 = 0;
             flag31 = var15 != 0;
             switch (var15) {
