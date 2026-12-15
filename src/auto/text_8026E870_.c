@@ -50,7 +50,7 @@ extern f32 fn_8026A520(s32);
 extern f32 cameraPitchCurveTable[];
 extern f32 cameraPitchLimit;
 extern f32 pitchCosScaleQuarter;
-extern f32 lbl_80563E30;
+extern f32 floatOneConst;
 extern f32 lbl_80563E38;
 extern f32 lbl_80563E3C;
 extern f32 lbl_80563E50;
@@ -125,7 +125,7 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     delta.y = arg1->y - out->position.y;
     delta.z = arg1->z - out->position.z;
     dot = PSVECDotProduct(&delta, &delta);
-    if (dot < lbl_80563E30) return;
+    if (dot < floatOneConst) return;
     if ((f32)__fabs((double)delta.x) < 0.01f &&
         (f32)__fabs((double)delta.z) < 0.01f) {
         return;
@@ -188,7 +188,7 @@ f32 getCameraScaleForMode(s32 typeId) {
     case 4:
         return lbl_80563E3C;
     case 7:
-        return lbl_80563E30;
+        return floatOneConst;
     default:
         return lbl_80563E3C;
     }
@@ -357,7 +357,7 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
     volatile Vec delta;
     curve = entry[3];
     if (curve < -1.0f) curve = -1.0f;
-    else if (curve > lbl_80563E30) curve = lbl_80563E30;
+    else if (curve > floatOneConst) curve = floatOneConst;
     else if (curve > floatZeroConst) {
         a = lbl_80563E70 * curve; b = lbl_80563E74 * curve;
         a *= curve; b *= curve; a *= curve; curve = a + b;
@@ -366,9 +366,9 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
         a *= curve; b *= curve; a *= curve; curve = a - b;
     }
     t = (entry[1] - floatZeroConst) / lbl_80563E7C;
-    if (t < lbl_80563E30) t = lbl_80563E30;
+    if (t < floatOneConst) t = floatOneConst;
     if (t > floatZeroConst) t = floatZeroConst;
-    factor = floatZeroConst + t * lbl_80563E30;
+    factor = floatZeroConst + t * floatOneConst;
     factor = factor * curve;
     factor = lbl_80563E80 * factor;
     factor = farg0 * factor;
@@ -379,7 +379,7 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
     delta.x = dx; delta.y = dy; delta.z = dz;
     curve2 = entry[3];
     if (curve2 < -1.0f) curve2 = -1.0f;
-    else if (curve2 > lbl_80563E30) curve2 = lbl_80563E30;
+    else if (curve2 > floatOneConst) curve2 = floatOneConst;
     else if (curve2 > floatZeroConst) {
         a = lbl_80563E70 * curve2; b = lbl_80563E74 * curve2;
         a *= curve2; b *= curve2; a *= curve2; curve2 = a + b;
@@ -472,8 +472,8 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
             entry[2] = entry[2] + lbl_80563E88;
         }
         f4_1 = entry[0] + (sp48.y - f2);
-        f0 = (entry[2] - floatZeroConst) / lbl_80563E30;
-        f3 = lbl_80563E30;
+        f0 = (entry[2] - floatZeroConst) / floatOneConst;
+        f3 = floatOneConst;
         f3 = f3 < f0 ? f3 : f0;
         f3 = f3 > floatZeroConst ? f3 : floatZeroConst;
         f1_1 = lbl_80563E88 * (lbl_80563E8C + f3 * lbl_80563E90);
@@ -493,7 +493,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
         }
         if ((f32)(unsigned int)(fn_8026A520(*(s32 *)((char *)sub + 0x1EC)) > floatZeroConst) != floatZeroConst) {
             f1_2 = lbl_80563E9C + entry[3];
-            f1_3 = f1_2 < lbl_80563E30 ? f1_2 : lbl_80563E30;
+            f1_3 = f1_2 < floatOneConst ? f1_2 : floatOneConst;
             entry[3] = f1_3;
         } else {
             f0 = entry[3] - lbl_80563EA0;
@@ -507,16 +507,16 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     f3 = ((f32 *)lbl_8049A208)[3];
     f0 = lbl_80563EA8 + ((f32 *)lbl_8049A208)[2];
     f3 = f3 > f0 ? f3 : f0;
-    f4_2 = lbl_80563E30;
+    f4_2 = floatOneConst;
     f1_4 = (f2 - ((f32 *)lbl_8049A208)[2]) / (f3 - ((f32 *)lbl_8049A208)[2]);
     f4_3 = f4_2 < f1_4 ? f4_2 : f1_4;
     f4_4 = f4_3 > floatZeroConst ? f4_3 : floatZeroConst;
-    f4_5 = floatZeroConst + f4_4 * lbl_80563E30;
+    f4_5 = floatZeroConst + f4_4 * floatOneConst;
     f0 = lbl_80563E4C * f4_5;
     ((Vec *)arg1)->y = ((Vec *)arg1)->y + ((f32 *)lbl_8049A208)[0] * f4_5;
     ((Vec *)arg2)->y = ((Vec *)arg2)->y + ((f32 *)lbl_8049A208)[1] * f4_5;
     f1_5 = f1_4 < f0 ? f1_4 : f0;
-    f1_6 = lbl_80563E30;
+    f1_6 = floatOneConst;
     fn_8026ED64((s32 *)arg0, (Vec *)arg1, (Vec *)arg2, f1_6);
 }
 #pragma pop
@@ -614,14 +614,14 @@ f32 temp;
             *(f32 *)((char *)arg2 + 0x8) = floatZeroConst;
         }
     }
-    f2 = lbl_80563E30;
+    f2 = floatOneConst;
     f0 = lbl_80563EC8 * *(f32 *)((char *)arg2 + 0xC);
     f2 = (f2 >= f0) ? f0 : f2;
     f2 = (floatZeroConst >= f2) ? floatZeroConst : f2;
     f30 = lbl_80563E6C;
     if (f2 >= lbl_80563E6C) {
-        f30 = lbl_80563E30;
-        if (f2 <= lbl_80563E30) {
+        f30 = floatOneConst;
+        if (f2 <= floatOneConst) {
             f1_poly = lbl_80563E70 * f2;
             f0_poly = lbl_80563E74 * f2;
             f1_poly *= f2;
@@ -638,7 +638,7 @@ f32 temp;
         if (isPhysicsReady() == 0) {
             *(f32 *)((char *)arg2 + 0x8) += lbl_80563E88;
         }
-        f30 = lbl_80563E30;
+        f30 = floatOneConst;
     }
     sp48.x = *(f32 *)((char *)arg2 + 0xE4);
     sp48.y = *(f32 *)((char *)arg2 + 0xE8);
@@ -661,20 +661,20 @@ f32 temp;
     *(s32 *)((char *)arg2 + 0x80) = *(s32 *)((char *)arg2 + 0x118);
     *(s32 *)((char *)arg2 + 0x84) = *(s32 *)((char *)arg2 + 0x11C);
     sp30.x = floatZeroConst;
-    sp30.y = lbl_80563E30;
+    sp30.y = floatOneConst;
     sp30.z = floatZeroConst;
     fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp30);
     flag = 0;
     sp3C.x = floatZeroConst;
     sp3C.y = floatZeroConst;
     sp3C.z = floatZeroConst;
-    if (PSVECDotProduct((Vec *)((char *)arg2 + 0x120), (Vec *)((char *)arg2 + 0x120)) < lbl_80563E30) {
+    if (PSVECDotProduct((Vec *)((char *)arg2 + 0x120), (Vec *)((char *)arg2 + 0x120)) < floatOneConst) {
         flag = 1;
         sp3C.x = ((Vec *)((char *)arg2 + 0x120))->x;
         sp3C.y = ((Vec *)((char *)arg2 + 0x120))->y;
         sp3C.z = ((Vec *)((char *)arg2 + 0x120))->z;
     } else {
-        inv_mag = lbl_80563E30 / PSVECMag((Vec *)((char *)arg2 + 0x120));
+        inv_mag = floatOneConst / PSVECMag((Vec *)((char *)arg2 + 0x120));
         sp3C.x = ((Vec *)((char *)arg2 + 0x120))->x * inv_mag;
         sp3C.y = ((Vec *)((char *)arg2 + 0x120))->y * inv_mag;
         sp3C.z = ((Vec *)((char *)arg2 + 0x120))->z * inv_mag;
@@ -686,7 +686,7 @@ f32 temp;
             *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
             *(f32 *)((char *)arg2 + 0x84) += *(f32 *)((char *)arg2 + 0x60) * scale;
         } else {
-            sign = PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58)) > floatZeroConst ? lbl_80563E30 : lbl_80563E6C;
+            sign = PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58)) > floatZeroConst ? floatOneConst : lbl_80563E6C;
             scale = lbl_80563ECC * sign;
             *(f32 *)((char *)arg2 + 0x7C) += *(f32 *)((char *)arg2 + 0x58) * scale;
             *(f32 *)((char *)arg2 + 0x80) += *(f32 *)((char *)arg2 + 0x5C) * scale;
@@ -694,13 +694,13 @@ f32 temp;
         }
     }
     sp24.x = floatZeroConst;
-    sp24.y = lbl_80563E30;
+    sp24.y = floatOneConst;
     sp24.z = floatZeroConst;
     fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp24);
     if (arg0 == 8) {
-        f28 = lbl_80563E30 - pitchCosScaleQuarter * *(f32 *)((char *)arg2 + 0x13C);
+        f28 = floatOneConst - pitchCosScaleQuarter * *(f32 *)((char *)arg2 + 0x13C);
     } else {
-        f28 = lbl_80563E30 - lbl_80563ED0 * *(f32 *)((char *)arg2 + 0x13C);
+        f28 = floatOneConst - lbl_80563ED0 * *(f32 *)((char *)arg2 + 0x13C);
     }
     f27 = *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4);
     f29 = fn_8026EA8C(arg0, *(void **)((char *)arg2 + 0x140), *(f32 *)((char *)arg2 + 0x8));
@@ -737,14 +737,14 @@ f32 temp;
             f5 = lbl_80563ED8;
             break;
         }
-        limit = *(f32 *)((char *)arg2 + 0xE8) + lbl_80563E30;
+        limit = *(f32 *)((char *)arg2 + 0xE8) + floatOneConst;
         f1 = *(f32 *)((char *)arg2 + 0x80) + (f5 + lbl_80563E58 * f31) * *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4);
         *(f32 *)((char *)arg2 + 0x80) = f1;
         if (f1 > limit) {
             *(f32 *)((char *)arg2 + 0x80) = limit;
         }
         sp18.x = floatZeroConst;
-        sp18.y = lbl_80563E30;
+        sp18.y = floatOneConst;
         sp18.z = floatZeroConst;
         fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp18);
     }
@@ -774,7 +774,7 @@ f32 temp;
     *(f32 *)((char *)arg2 + 0x80) = f1 + f2;
     fn_8026EF48(arg2, (Vec *)((char *)arg2 + 0x7C), &sp48, f1);
     spC.x = floatZeroConst;
-    spC.y = lbl_80563E30;
+    spC.y = floatOneConst;
     spC.z = floatZeroConst;
     fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &spC);
     if (isPhysicsReady() == 0) {
@@ -789,8 +789,8 @@ f32 temp;
 #pragma pop
 f32 fn_8026FCE0(f32 value, f32 weight) {
     /* Quadratic blend of value toward its square by weight: (1-weight)*value + weight*value^2
-     * (lbl_80563E30 is 1.0). */
-    f32 linearPart = lbl_80563E30 - weight;
+     * (floatOneConst is 1.0). */
+    f32 linearPart = floatOneConst - weight;
     f32 squared = value * value;
     return (linearPart * value) + (weight * squared);
 }
@@ -1127,7 +1127,7 @@ void fn_802704E4(Car *car) {
     f32 f31;
     f32 f2;
     cond = getActiveRacerCount() > 1;
-    f0 = lbl_80563E30 - car->unk13C * lbl_80563ED0;
+    f0 = floatOneConst - car->unk13C * lbl_80563ED0;
     f1 = *(f32 *)((char *)car->sub + 0x5B4);
     f2 = cond ? lbl_80563ED8 : lbl_80563EC0;
     f1 = f2 + f1 * f0;
@@ -1153,7 +1153,7 @@ void fn_802704E4(Car *car) {
         car->v114.y = f6;
         car->v114.z = f2;
     }
-    f31 = (*(u8 *)((char *)car->sub + 0x260C) != 0) ? lbl_80563E30 : floatZeroConst;
+    f31 = (*(u8 *)((char *)car->sub + 0x260C) != 0) ? floatOneConst : floatZeroConst;
     car->unkBC = scaleScalarByCameraPitch(car, &sp8);
     sp48 = car->vE4;
     f0 = *(f32 *)((char *)car->sub + 0x5E4);
@@ -1167,13 +1167,13 @@ void fn_802704E4(Car *car) {
         sp3C.z = sp48.z - car->v114.z;
         f1 = PSVECMag(&sp3C);
         f1 = f1 > lbl_80563EA8 ? f1 : lbl_80563EA8;
-        f1 = lbl_80563E30 / f1;
+        f1 = floatOneConst / f1;
         car->v108.x = sp3C.x * f1;
         car->v108.y = sp3C.y * f1;
         car->v108.z = sp3C.z * f1;
         f1 = PSVECMag(&car->v12C);
         f0 = (f1 - lbl_80563F00) / lbl_80563F04;
-        f1 = lbl_80563E30;
+        f1 = floatOneConst;
         f1 = f1 < f0 ? f1 : f0;
         f1 = f1 > floatZeroConst ? f1 : floatZeroConst;
         if (((cond) && (!cond29)) || ((cond29) && (!cond))) {
@@ -1193,11 +1193,11 @@ void fn_802704E4(Car *car) {
         f1 = PSVECMag(&sp30);
         f0 = lbl_80563E60;
         f0 = f0 > f1 ? f0 : f1;
-        f7 = lbl_80563E30 / f0;
+        f7 = floatOneConst / f0;
         sp30.x *= f7;
         sp30.y *= f7;
         sp30.z *= f7;
-        f6 = f30 + lbl_80563F14 * (lbl_80563E30 - f30);
+        f6 = f30 + lbl_80563F14 * (floatOneConst - f30);
         f2 = sp30.z + f6 * (car->v108.z - sp30.z);
         f1 = sp30.y + f6 * (car->v108.y - sp30.y);
         f0 = sp30.x + f6 * (car->v108.x - sp30.x);
@@ -1238,7 +1238,7 @@ void fn_802704E4(Car *car) {
     }
     ((void (*)(void *, Vec *, Vec *))fn_8026EF48)(car, &sp24, &sp48);
     spC.x = floatZeroConst;
-    spC.y = lbl_80563E30;
+    spC.y = floatOneConst;
     spC.z = floatZeroConst;
     fn_8026E870(&sp24, &sp48, car, &spC);
     car->unk19C = f31;
