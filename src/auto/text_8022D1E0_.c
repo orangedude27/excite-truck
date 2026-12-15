@@ -9,7 +9,7 @@ extern int lbl_80497DE0[];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initializes a 5-int state block (sets index 1 to 123) after clearing/resetting lbl_8055EFD0. */
-void fn_8022D1E0(void) {
+void initModuleStateBlockDefaults(void) {
     int value;
     fn_8000D838(&lbl_8055EFD0);
     lbl_80497DE0[0] = 0;
@@ -23,5 +23,5 @@ void fn_8022D1E0(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8022D1E0_0)(void) = fn_8022D1E0;
+__declspec(section ".ctors") void (* const _ctor_fn_8022D1E0_0)(void) = initModuleStateBlockDefaults;
 #pragma force_active reset
