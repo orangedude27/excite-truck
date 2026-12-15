@@ -6,7 +6,7 @@
 
 extern void releaseArtSet(void *);
 extern s32 carMarkerFontBlock;
-extern s32 lbl_8055F8C0;
+extern s32 carMarkerArtSet;
 extern void releaseFontBlock(s32);
 extern long loadFontTexture(void *);
 extern long ArtSetGet(void *);
@@ -14,7 +14,7 @@ extern long lbl_80349CF0[];
 extern long lbl_80349CFC[];
 void fn_802A7BE8(void) {
     #define sRankFont          carMarkerFontBlock
-    #define gCarMarkerArtSet   lbl_8055F8C0
+    #define gCarMarkerArtSet   carMarkerArtSet
     #define FONT_FILE_NAME     lbl_80349CF0  /* "uifnt_o.gtx" */
     #define ART_SET_NAME       lbl_80349CFC  /* "mapgems.art" */
     /* Load the UI font texture block and the car-marker art set used by the debug markers. */
@@ -28,7 +28,7 @@ void fn_802A7BE8(void) {
 
 void shutdownCarMarkerText(void) {
     #define sRankFont          carMarkerFontBlock
-    #define gCarMarkerArtSet   lbl_8055F8C0
+    #define gCarMarkerArtSet   carMarkerArtSet
     #define GTexBlock_release  releaseFontBlock
     #define ArtSet_release     releaseArtSet
     /* Release the car-marker texture block and art set, then clear both globals. */
@@ -115,7 +115,7 @@ extern float lbl_8056490C;
   markerSize = lbl_80564904 + (scaleFactor * lbl_80564908);
   if (fn_802C8FF4(screenPos, lbl_805648FC))
   {
-    ((void (*)(void *, int, unsigned int, float, float, float, float, float)) drawArtPicture)((void *) lbl_8055F8C0, pictureIndex, color, screenPos[0] - (lbl_8056490C * markerSize), screenPos[1] - (lbl_8056490C * markerSize), lbl_805648FC, markerSize, markerSize);
+    ((void (*)(void *, int, unsigned int, float, float, float, float, float)) drawArtPicture)((void *) carMarkerArtSet, pictureIndex, color, screenPos[0] - (lbl_8056490C * markerSize), screenPos[1] - (lbl_8056490C * markerSize), lbl_805648FC, markerSize, markerSize);
   }
 }
 extern void getCurrentPlayerIndex(void);
