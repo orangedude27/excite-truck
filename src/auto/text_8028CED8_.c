@@ -27,20 +27,14 @@ extern void initSkidSystemBuffers(void);
 extern void fn_8028DDF0(void *, int);
 extern void registerCarCallback(void *);
 void initSkidSystem(void) {
-    /* RealName: SkidSystem_Init (guess). If skid data is ready, allocate/init buffers, register the update callback, and mark active. */
-#define SkidSystem_PrepareData prepareSkidSystemData
-#define SkidSystem_InitBuffers initSkidSystemBuffers
-#define SkidSystem_RegisterUpdate registerCarCallback
-#define SkidSystem_UpdateCallback fn_8028DDF0
-    if (SkidSystem_PrepareData() != 0) {
-        SkidSystem_InitBuffers();
-        SkidSystem_RegisterUpdate(SkidSystem_UpdateCallback);
+    /* Bring the skid-mark subsystem up: build the per-terrain skid handlers, allocate
+     * their element/record buffers, register the per-car mark-spawning callback
+     * (fn_8028DDF0, still an unclaimed generated name) and mark the system active. */
+    if (prepareSkidSystemData() != 0) {
+        initSkidSystemBuffers();
+        registerCarCallback((void *)fn_8028DDF0);
         sSkidSystemActive = 1;
     }
-#undef SkidSystem_PrepareData
-#undef SkidSystem_InitBuffers
-#undef SkidSystem_RegisterUpdate
-#undef SkidSystem_UpdateCallback
 }
 
 /* RealName: SkidSystem_Shutdown (guess). When active, release the skid system's buffers and entries, then mark it inactive. */
