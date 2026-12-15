@@ -319,16 +319,12 @@ void axSetVoiceLpfCoefs(void *vpb, short a0, short b0) {
     OSRestoreInterrupts(state);
 }
 
-void AXGetLpfCoefs(unsigned int arg0, short *arg1, short *arg2)
+void AXGetLpfCoefs(unsigned short freq, unsigned short *a, unsigned short *b)
 {
-  float angle = (lbl_80560AF0 * ((float) arg0)) / lbl_80560AF4;
-  float input = (float) arg0;
-  float c = (float) cos((double) angle);
-  float t = lbl_80560AEC - c;
-  float v = (float) mslSqrt((t * t) - lbl_80560AF8);
-  short coef = (short) (lbl_80560AFC * (-(v - t)));
-  *arg2 = coef;
-  *arg1 = 0x7fff - ((unsigned short) coef);
+    float rf31 = 2.0f - (float)cos(2.0f * 3.1415927f * freq / 32000.0f);
+    float rf30 = (float)mslSqrt(rf31 * rf31 - 1.0f) - rf31;
+    *b = (unsigned short)(32768.0f * -rf30);
+    *a = 0x7FFF - *b;
 }
 void AXSetVoiceRemoteMixEnable(void *voice, short enable) {
     /* Set the voice's remote-mix enable flag at +0x20C and mark remote-mix for reinit (0x01000000), with interrupts disabled. */
