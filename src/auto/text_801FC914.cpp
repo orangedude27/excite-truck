@@ -199,12 +199,12 @@ extern "C" void* initLinearPathTMH(void*);
 }
 
 extern "C" const char lbl_8033B5F8[];
-extern "C" void fn_801FE550(void *);
+extern "C" void initHermitePathTMH(void *);
 extern "C" void createHermitePathTMH(void) {
-    /* Allocate the 0x98-byte "HermitePathTMH" object and install its vtable through fn_801FE550. */
+    /* Allocate the 0x98-byte "HermitePathTMH" object and install its vtable through initHermitePathTMH. */
     void *path = operatorNew(0x98, lbl_8033B5F8);
     if (path != 0) {
-        fn_801FE550(path);
+        initHermitePathTMH(path);
     }
 }
 
@@ -1210,7 +1210,7 @@ extern char lbl_8033B760[];
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_801FE550(void *path) {
+extern "C" void initHermitePathTMH(void *path) {
     /* Constructor for a 0x98-byte HermitePathTMH object: install its vtable and clear field +0x94. */
     *(char **)path = lbl_8033B760;
     *(int *)((char *)path + 0x94) = 0;
