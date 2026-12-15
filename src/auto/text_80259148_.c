@@ -66,7 +66,7 @@ extern "C" void registerAchievementSounds(void) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void destroyAchievementBannerSingleton(void) {
-    /* RealName: DestroyAchievementBannerSingleton (destroys the global banner object at achievementBanner and clears it). */
+    /* Destroy the global achievement banner and clear the singleton pointer. */
     class AchievementBanner {
     public:
         virtual void destroy(int);
