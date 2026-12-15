@@ -6,7 +6,7 @@ extern unsigned char sTrackedDtorNode;
 extern float gEmptyHelper[3];
 extern float lbl_8056305C;
 /* Register the tracked static node and clear the global direction vector to zero. */
-void fn_802021DC(void) {
+void ctorInitEmptyHelper(void) {
 #define trackedNode     sTrackedDtorNode
 #define globalDirection gEmptyHelper
 #define zeroFloat       lbl_8056305C
@@ -24,5 +24,5 @@ void fn_802021DC(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802021DC_0)(void) = fn_802021DC;
+__declspec(section ".ctors") void (* const _ctor_fn_802021DC_0)(void) = ctorInitEmptyHelper;
 #pragma force_active reset
