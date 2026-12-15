@@ -1521,7 +1521,7 @@ void beginTextDrawWithColorEx(s32 *font, s32 uiContext, s32 color) {
 extern void DrawList_beginOrthoProjection(s32);
 /* Current text/UI draw color, packed RGBA with brightness-scaled red. */
 #define CurrentDrawColor gCurrentDrawColor
-void beginTextDrawPass(s32 *font, s32 color) {
+/* Begin a text draw pass: set the current draw color from a brightness-adjusted RGBA value and start the ortho 2D projection for the font object. */ void beginTextDrawPass(s32 *font, s32 color) {
     /* Set the current draw color from an RGBA value, then submit the font object to the draw list. */
     CurrentDrawColor = applyGlobalBrightness(color);
     DrawList_beginOrthoProjection(*font);
