@@ -1308,7 +1308,7 @@ void Cancel__Q46nw4hbm3snd6detail18SoundArchiveLoaderFv_old(void *self) {
     return object;
 }
 
-extern "C" s32 fn_800F4D84(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteObjectIfDeleting24(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
