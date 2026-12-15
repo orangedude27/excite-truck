@@ -107,7 +107,7 @@ void fn_80215F04(VtblObject *obj) {
 }
 #pragma scheduling on
 /* Return value if non-zero and count > 0 (side effect via Notify/Trigger); otherwise just return value. */
-s32 fn_80215F1C(s32 value, s32 count) {
+s32 freeGlobalCppObjectOnDeleteFlag(s32 value, s32 count) {
     if (value != 0 && count > 0) {
         fn_80128668();
     }
