@@ -412,7 +412,7 @@ void DrawList_setViewport(int x, int y, int width, int height) {
     gViewportHeight = (void *)height;
     gAspect = (float)width / (float)height;
     gxSetViewportRect(x, y, width);
-    fn_802CC518(width, gRightSlope);
+    setTexelScale(width, gRightSlope);
 }
 #pragma pop
 
@@ -1009,7 +1009,7 @@ float fn_802C9744(void) { return sFov; }
 
 extern float __fabsf(float);
 extern double __fabs(double);
-extern int fn_802CC518();
+extern int setTexelScale();
 #pragma push
 #pragma processor 750
 /* Apply near/far/FOV inputs and recompute derived camera projection angles and slopes. */ void setCameraProjection(float nearClip, float farClip, float fov) {
@@ -1079,7 +1079,7 @@ extern int fn_802CC518();
     case 0: aspectWidth = gFarValue / gNearValue; break;
     }
     gxSetProjectionParams(gNearClip, gFarClip, angle, aspectWidth);
-    fn_802CC518((int)gDisplayObj, gRightSlope);
+    setTexelScale((int)gDisplayObj, gRightSlope);
 #undef gDisplayObj
 #undef gTanDivisor
 #undef gNearValue

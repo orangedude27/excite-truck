@@ -752,7 +752,7 @@ DECL_SECTION(".sdata") extern int gTextureSlotTable;
 #pragma pop
 extern float lbl_80564F40; /* 1.0f: floor for the scale clampTextureSlotWeight weighs a slot by */
 extern float lbl_80564F44; /* 1e-5f: weight a slot is raised to when it is just used */
-extern float gTexelScale; /* texel scale, set by fn_802CC518 */
+extern float gTexelScale; /* texel scale, set by setTexelScale */
       extern unsigned short lbl_8055FCA8; /* expected value (0x100) compared against a texture's referenced-object field at +0xC */
 /* Diff flag for buildTextureSubKey: nonzero when the texture object the slot
  * references has a +0xC u16 field that differs from the expected 0x100.
@@ -1770,7 +1770,7 @@ outer:
 #pragma dont_inline reset
 extern double lbl_80564F38;
 #pragma fp_contract on
-void fn_802CC518(int arg0, float arg1) {
+void setTexelScale(int arg0, float arg1) {
     gTexelScale = (2.0f * arg1) / (float)arg0;
 }
 /* Clamp a texture slot's keep-alive weight (+0x38) to at most
