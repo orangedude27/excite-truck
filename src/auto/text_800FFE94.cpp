@@ -426,10 +426,10 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_80100894(void *self,
     OSRestoreInterrupts(interruptLevel);
 }
 
-extern "C" void setWsdPlayerSurroundPan2Atomic(void* player, float surroundPan2) {
-    /* nw4hbm::snd::detail::WsdPlayer::SetSurroundPan2: set mExtSurroundPan2 (+0x38) with interrupts disabled. */
+/* WsdPlayer::SetSurroundPan2: store mExtSurroundPan2 (+0x38) atomically with interrupts disabled. */
+extern "C" void setWsdPlayerSurroundPan2Atomic(void* wsdPlayer, float surroundPan2) {
     int level = OSDisableInterrupts();
-    *(float*)((char*)player + 0x38) = surroundPan2;
+    *(float*)((char*)wsdPlayer + 0x38) = surroundPan2;
     OSRestoreInterrupts(level);
 }
 
