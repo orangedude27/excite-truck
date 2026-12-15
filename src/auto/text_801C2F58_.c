@@ -624,7 +624,7 @@ extern void fn_8020C8F8(void);
 }
 
 
-void fn_801C4B74(void) {
+void shutdownDebugTimeline(void) {
     /* Shut down the debug event timeline: release the overlay draw entries,
      * then free the timeline entry table and clear its pointer. */
     fn_801C98F0();
