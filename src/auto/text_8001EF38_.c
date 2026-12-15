@@ -184,10 +184,10 @@ void fn_8001EFA8(void) {
 #undef GetAchCoefName
 }
 
-void fn_8001F908(void *);
+void fillAchievementCounterValues(void *);
 
 void fn_8001EFB0(void *arg0) {
-#define ComputeAchievementValues fn_8001F908
+#define ComputeAchievementValues fillAchievementCounterValues
     /* Thunk: compute an achievement's progress values into the record pointed to by arg0. */
     ComputeAchievementValues(arg0);
 #undef ComputeAchievementValues
@@ -543,7 +543,7 @@ extern char gAchievementGlobalCounters[];
 }
 
 #pragma scheduling invalid_target
-void fn_8001F908(void *arg0) {
+void fillAchievementCounterValues(void *arg0) {
     s32 *p = (s32 *)arg0;
     s32 idx = getCurrentIdentSlot();
     if (idx >= 0 && (u32)idx < 4) {
