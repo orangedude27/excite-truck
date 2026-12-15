@@ -27,7 +27,7 @@ extern void fn_80296058(void);
 extern int lbl_8055F768;
 extern char lbl_804B42F0[];
 #pragma scheduling invalid_target
-void fn_80296014(void) {
+void initTruckLightPool(void) {
     /* Initializes a fixed-size object pool/storage (8 entries of 0x184 bytes) using callback fn_80296058. */
 #define poolStorage lbl_804B42F0
 #define poolState lbl_8055F768
@@ -47,5 +47,5 @@ void fn_80296014(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80296014_0)(void) = fn_80296014;
+__declspec(section ".ctors") void (* const _ctor_fn_80296014_0)(void) = initTruckLightPool;
 #pragma force_active reset

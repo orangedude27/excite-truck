@@ -2,7 +2,7 @@
  * constructor, init/teardown callbacks and a zero-returning query stub. */
 
 /* No-op per-entry constructor for the 8-entry, 0x184-byte pool that
- * fn_80296014 sets up at lbl_804B42F0 via fn_8002F53C; entries need no
+ * initTruckLightPool sets up at lbl_804B42F0 via fn_8002F53C; entries need no
  * initialisation in this build. */
 void fn_80296058(void) {
 }
