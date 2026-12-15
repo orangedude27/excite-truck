@@ -7,7 +7,7 @@ extern void fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize this module's state and global init flag (constructor). */
-void fn_80238714(void) {
+void initModuleState5(void) {
 #define moduleInitFlag lbl_8055F0A8
 #define moduleState    lbl_80498650
 
