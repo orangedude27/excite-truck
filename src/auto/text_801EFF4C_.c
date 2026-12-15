@@ -89,14 +89,13 @@ int fn_801F0008(void) {
 }
 
 int initWheelInstanceIfPresent(int modName, int wheel) {
-#define InitWheelInstance initDetachedWheelInstance
-    /* Initialize a wheel instance with its mod name when one is supplied; return the instance. */
+    /* Initialize a detached wheel instance with its wheel-mod name and return the
+       instance; do nothing when the instance pointer is null. */
     int result = wheel;
     if (result != 0) {
-        result = InitWheelInstance(result, modName);
+        result = initDetachedWheelInstance(result, modName);
     }
     return result;
-#undef InitWheelInstance
 }
 
 extern float inchesToMeters;
