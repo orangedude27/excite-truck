@@ -684,13 +684,10 @@ void fn_8027B8C0(void* groupIndex) {
 }
 #pragma dont_inline reset
 
+/* Validate every entry of the current player's primary group list (0-2). Declared void
+ * because the long result just stays in r3 for the caller to read. */
 void isCurrentPlayerGroupListValid(void *groupIndex) {
-#define CurrentPlayer getCurrentIdentSlot
-#define AreAllPlayerGroupEntriesValid isPlayerGroupValid
-    /* Validate every entry of the current player's primary group list at groupIndex (result passes through r3 to callers). */
-    AreAllPlayerGroupEntriesValid(groupIndex, CurrentPlayer());
-#undef AreAllPlayerGroupEntriesValid
-#undef CurrentPlayer
+    isPlayerGroupValid(groupIndex, getCurrentIdentSlot());
 }
 
 #pragma dont_inline on
