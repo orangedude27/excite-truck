@@ -33,6 +33,8 @@ typedef struct {
     int args[20];
 } Fn8024C070Frame;
 
+/* Circular element queue used by the menu list code: +0x10 current index, +0x14 element
+ * buffer, +0x1c element count, +0x20 where the selected element is copied out. */
 typedef struct {
     char pad0[0x10];
     int idx;
@@ -40,7 +42,8 @@ typedef struct {
     int pad1;
     int cnt;
     int *out;
-} Fn8024C2C4Queue;
+} CircularQueue;
+typedef CircularQueue Fn8024C2C4Queue;
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
