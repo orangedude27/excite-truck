@@ -656,7 +656,7 @@ extern "C" void drawPlayerScene(void) {
     extern void updateWaterEffect(void);
     extern void fn_802C2488(void);
     extern void fn_802B0254(void);
-    extern void fn_802B0218(void);
+    extern void drawDebugOverlayPass(void);
     extern void fn_80203EF4(void);
     extern void fn_80203EC4(void);
     extern void drawPlayerEffects(long);
@@ -722,7 +722,7 @@ extern "C" void drawPlayerScene(void) {
     updateWaterEffect();
     fn_802C2488();
     fn_802B0254();
-    fn_802B0218();
+    drawDebugOverlayPass();
     fn_80203EF4();
     fn_80203EC4();
     drawPlayerEffects(0);
