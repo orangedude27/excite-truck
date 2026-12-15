@@ -16,11 +16,11 @@ extern void fn_8027AA08(void);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize the global object at lbl_804A433C and register its destructor. */
-void fn_8027AD04(void) {
+void initTeamRegistry(void) {
     fn_8000D838(&lbl_8055F640);
     lbl_804A433C[12] = 0;
     __register_global_object((void *)lbl_804A433C, (void *)fn_8027AA08, (void *)&lbl_804A4330[0]);
 }
 #pragma opt_propagation reset
 #pragma scheduling reset
-DECL_SECTION(".ctors") funcptr_t D_802ED4CC = fn_8027AD04;
+DECL_SECTION(".ctors") funcptr_t D_802ED4CC = initTeamRegistry;
