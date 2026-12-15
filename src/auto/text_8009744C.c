@@ -1155,7 +1155,7 @@ extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
 extern void rfcMxSmExecute(void *, s32, s16 *);
 extern char lbl_803140D0[];
 extern char lbl_80315048[];
-extern u8 lbl_803C0C14[];
+extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 fn_8008128C(void *);
 extern char lbl_803140E8[];
@@ -5731,7 +5731,7 @@ u8 bta_dm_authorize_cback(const void *bd_addr, const void *dev_class, const char
         }
         service_index++;
     }
-    dm_callback = *(u32 (**)(u32, void *))(lbl_803C0C14 + 0x50);
+    dm_callback = *(u32 (**)(u32, void *))(btaDmControlBlock + 0x50);
     if (dm_callback != 0 && service_index <= 0x17) {
         dm_callback(4, sec_event);
         return 1;
@@ -5744,9 +5744,9 @@ u8 bta_dm_authorize_cback(const void *bd_addr, const void *dev_class, const char
  * fields are reached through these.  A PIN request for a peer whose name is not
  * known saves the address, class of device and PIN numeric here while BTM looks
  * the name up; bta_dm_pinname_cback is what BTM then calls back. */
-#define bta_dm_cb_p_sec_cback   (*(tBTA_DM_SEC_CBACK **)(lbl_803C0C14 + 0x50)) /* the registered DM callback */
-#define bta_dm_cb_pin_bd_addr   (lbl_803C0C14 + 0xF8)   /* pin_bd_addr */
-#define bta_dm_cb_pin_dev_class (lbl_803C0C14 + 0xFE)   /* pin_dev_class */
+#define bta_dm_cb_p_sec_cback   (*(tBTA_DM_SEC_CBACK **)(btaDmControlBlock + 0x50)) /* the registered DM callback */
+#define bta_dm_cb_pin_bd_addr   (btaDmControlBlock + 0xF8)   /* pin_bd_addr */
+#define bta_dm_cb_pin_dev_class (btaDmControlBlock + 0xFE)   /* pin_dev_class */
 /* bdcpy() of bd.h: the six byte BD_ADDR copy. */
 #define bdcpy fn_80070FA4
 /* This build's BD_NAME_LEN (the reference headers say 248): a device name in a
@@ -5799,7 +5799,7 @@ void bta_dm_pinname_cback(tBTM_REMOTE_DEV_NAME *p_result) {
         sec_event.bd_name[0] = 0;
     }
     p_sec_cback = bta_dm_cb_p_sec_cback;
-    p_sec_cback(BTA_DM_PIN_REQ_EVT, &sec_event, lbl_803C0C14);
+    p_sec_cback(BTA_DM_PIN_REQ_EVT, &sec_event, btaDmControlBlock);
 }
 
 /* Handle a PIN code request: if no device name is known, cache the request and
@@ -5807,14 +5807,14 @@ void bta_dm_pinname_cback(tBTM_REMOTE_DEV_NAME *p_result) {
 u8 bta_dm_pin_cback(u8 *bd_addr, u8 *pin_info, u8 *pin_name) {
     u8 sec_event[0x110];
 
-    if (*(void **)(lbl_803C0C14 + 0x50) == 0)
+    if (*(void **)(btaDmControlBlock + 0x50) == 0)
         return 0xB;
 
     if (pin_name[0] == 0) {
-        fn_80070FA4(lbl_803C0C14 + 0xF8, bd_addr);
-        lbl_803C0C14[0xFE] = pin_info[0];
-        lbl_803C0C14[0xFF] = pin_info[1];
-        lbl_803C0C14[0x100] = pin_info[2];
+        fn_80070FA4(btaDmControlBlock + 0xF8, bd_addr);
+        btaDmControlBlock[0xFE] = pin_info[0];
+        btaDmControlBlock[0xFF] = pin_info[1];
+        btaDmControlBlock[0x100] = pin_info[2];
 
         if (BTM_ReadRemoteDeviceName(bd_addr, (tBTM_CMPL_CB *)bta_dm_pinname_cback) == 1)
             return 1;
@@ -5829,7 +5829,7 @@ u8 bta_dm_pin_cback(u8 *bd_addr, u8 *pin_info, u8 *pin_name) {
     sec_event[0x100] = pin_info[2];
     strncpy((char *)sec_event + 6, (const char *)pin_name, 0x20);
     sec_event[0x26] = 0;
-    (*(void (**)(int, void *))(lbl_803C0C14 + 0x50))(2, sec_event);
+    (*(void (**)(int, void *))(btaDmControlBlock + 0x50))(2, sec_event);
 
     return 1;
 }
@@ -5849,7 +5849,7 @@ static UINT8 bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_
     memcpy(sec_event + 0xFF, link_key, 0x10);
     sec_event[0xFE] = 1;
     sec_event[0x10F] = 1;
-    callback = *(void (**)(int, void *))(lbl_803C0C14 + 0x50);
+    callback = *(void (**)(int, void *))(btaDmControlBlock + 0x50);
     if (callback != NULL)
         callback(3, sec_event);
     return 1;
@@ -5867,7 +5867,7 @@ static UINT8 bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev
         auth_cmpl_event[0x25] = 0;
         auth_cmpl_event[0x10F] = 0;
         auth_cmpl_event[0xFE] = 0;
-        sec_callback = *(void (**)(int, void *))(lbl_803C0C14 + 0x50);
+        sec_callback = *(void (**)(int, void *))(btaDmControlBlock + 0x50);
         if (sec_callback != NULL)
             sec_callback(3, auth_cmpl_event);
     }
@@ -5884,11 +5884,11 @@ void fn_8007301C(void *pSecEvent) {
 void btaDmSignalStrength(u8 *pData) {
     /* Start or stop periodic RSSI/link-quality polling from a signal-strength request. */
     if (pData[0xC] != 0) {
-        lbl_803C0C14[0x6C] = pData[8];
-        *(u16 *)(lbl_803C0C14 + 0x70) = *(u16 *)(pData + 0xA);
+        btaDmControlBlock[0x6C] = pData[8];
+        *(u16 *)(btaDmControlBlock + 0x70) = *(u16 *)(pData + 0xA);
         bta_dm_signal_strength_timer_cback(0);
     } else {
-        fn_8007148C((s32)(lbl_803C0C14 + 0x54));
+        fn_8007148C((s32)(btaDmControlBlock + 0x54));
     }
 }
 
@@ -5899,20 +5899,20 @@ void bta_dm_signal_strength_timer_cback(void *timerEnt) {
     u16 timeout;
 
     /* Poll RSSI and/or link quality for connected devices, then reschedule the timer if configured. */
-    if (lbl_803C0C14[0x6C] & 1) {
-        for (deviceIndex = 0; deviceIndex < lbl_803C0C14[0x4D]; deviceIndex++) {
-            BTM_ReadRSSI(lbl_803C0C14 + deviceIndex * 0xB, (tBTM_CMPL_CB *)bta_dm_rssi_cback);
+    if (btaDmControlBlock[0x6C] & 1) {
+        for (deviceIndex = 0; deviceIndex < btaDmControlBlock[0x4D]; deviceIndex++) {
+            BTM_ReadRSSI(btaDmControlBlock + deviceIndex * 0xB, (tBTM_CMPL_CB *)bta_dm_rssi_cback);
         }
     }
-    if (lbl_803C0C14[0x6C] & 2) {
-        for (deviceIndex = 0; deviceIndex < lbl_803C0C14[0x4D]; deviceIndex++) {
-            BTM_ReadLinkQuality(lbl_803C0C14 + deviceIndex * 0xB, (tBTM_CMPL_CB *)bta_dm_link_quality_cback);
+    if (btaDmControlBlock[0x6C] & 2) {
+        for (deviceIndex = 0; deviceIndex < btaDmControlBlock[0x4D]; deviceIndex++) {
+            BTM_ReadLinkQuality(btaDmControlBlock + deviceIndex * 0xB, (tBTM_CMPL_CB *)bta_dm_link_quality_cback);
         }
     }
-    timeout = *(u16 *)(lbl_803C0C14 + 0x70);
+    timeout = *(u16 *)(btaDmControlBlock + 0x70);
     if (timeout != 0) {
-        *(void (**)(void *))(lbl_803C0C14 + 0x5C) = bta_dm_signal_strength_timer_cback;
-        fn_8007146C((s32)(lbl_803C0C14 + 0x54), 0, timeout * 1000);
+        *(void (**)(void *))(btaDmControlBlock + 0x5C) = bta_dm_signal_strength_timer_cback;
+        fn_8007146C((s32)(btaDmControlBlock + 0x54), 0, timeout * 1000);
     }
 }
 
@@ -5944,40 +5944,40 @@ void bta_dm_acl_change(u8 *pMsg) {
     u8 *entry;
 
     if (pMsg[0xA] != 0) {
-        for (deviceIndex = 0; deviceIndex < lbl_803C0C14[0x4D]; deviceIndex++) {
-            if (bdcmp(lbl_803C0C14 + deviceIndex * 0xB, bdAddr) == 0)
+        for (deviceIndex = 0; deviceIndex < btaDmControlBlock[0x4D]; deviceIndex++) {
+            if (bdcmp(btaDmControlBlock + deviceIndex * 0xB, bdAddr) == 0)
                 break;
         }
-        if (deviceIndex == lbl_803C0C14[0x4D]) {
-            bdcpy(lbl_803C0C14 + lbl_803C0C14[0x4D] * 0xB, bdAddr);
-            lbl_803C0C14[0x4D]++;
+        if (deviceIndex == btaDmControlBlock[0x4D]) {
+            bdcpy(btaDmControlBlock + btaDmControlBlock[0x4D] * 0xB, bdAddr);
+            btaDmControlBlock[0x4D]++;
         }
-        entry = lbl_803C0C14 + deviceIndex * 0xB;
+        entry = btaDmControlBlock + deviceIndex * 0xB;
         entry[6] = 1;
         entry[7] = 0;
         bdcpy(secEvent, bdAddr);
-        ((void (*)(int, void *))(*(void **)(lbl_803C0C14 + 0x50)))(BTA_DM_LINK_UP_EVT, secEvent);
+        ((void (*)(int, void *))(*(void **)(btaDmControlBlock + 0x50)))(BTA_DM_LINK_UP_EVT, secEvent);
         return;
     }
     deviceIndex = 0;
     goto s2cond;
 s2body:
-    if (bdcmp(lbl_803C0C14 + deviceIndex * 0xB, bdAddr) != 0)
+    if (bdcmp(btaDmControlBlock + deviceIndex * 0xB, bdAddr) != 0)
         goto s2incr;
     {
         u8 j = deviceIndex;
-        for (; j < lbl_803C0C14[0x4D]; j++) {
-            memcpy(lbl_803C0C14 + j * 0xB, lbl_803C0C14 + (j + 1) * 0xB, 0xB);
+        for (; j < btaDmControlBlock[0x4D]; j++) {
+            memcpy(btaDmControlBlock + j * 0xB, btaDmControlBlock + (j + 1) * 0xB, 0xB);
         }
     }
     goto s2done;
 s2incr:
     deviceIndex++;
 s2cond:
-    if (deviceIndex < lbl_803C0C14[0x4D])
+    if (deviceIndex < btaDmControlBlock[0x4D])
         goto s2body;
 s2done:
-    lbl_803C0C14[0x4D]--;
+    btaDmControlBlock[0x4D]--;
     if (lbl_803C0B98[0x78] != 0 && bdcmp(lbl_803C0B98 + 0x1A, bdAddr) == 0) {
         lbl_803C0B98[0x78] = 0;
         if (lbl_803C0B98[0x79] != 0) {
@@ -5987,22 +5987,22 @@ s2done:
             bta_dm_discover_next_device();
         }
     }
-    if (lbl_803C0C14[0x72] != 0 && BTM_GetNumAclLinks() == 0) {
-        lbl_803C0C14[0x72] = 0;
-        fn_8007148C((s32)(lbl_803C0C14 + 0x74));
-        *(void **)(lbl_803C0C14 + 0x7C) = fn_80073464;
-        fn_8007146C((s32)(lbl_803C0C14 + 0x74), 0, 0x3E8);
+    if (btaDmControlBlock[0x72] != 0 && BTM_GetNumAclLinks() == 0) {
+        btaDmControlBlock[0x72] = 0;
+        fn_8007148C((s32)(btaDmControlBlock + 0x74));
+        *(void **)(btaDmControlBlock + 0x7C) = fn_80073464;
+        fn_8007146C((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
     }
     bdcpy(secEvent, bdAddr);
     secEvent[6] = fn_80077DD8();
-    ((void (*)(int, void *))(*(void **)(lbl_803C0C14 + 0x50)))(BTA_DM_LINK_DOWN_EVT, secEvent);
+    ((void (*)(int, void *))(*(void **)(btaDmControlBlock + 0x50)))(BTA_DM_LINK_DOWN_EVT, secEvent);
 }
 #pragma opt_propagation reset
 extern void fn_80070FA4(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
 void fn_80073464(void) {
     /* Disable-timer callback: report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held at +0x50. */
-    ((void (**)(int, int)) (lbl_803C0C14 + 0x50))[0](1, 0);
+    ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
 }
 
 /* BTM RSSI read callback: on success, report BD_ADDR and RSSI to the DM callback. */
@@ -6012,7 +6012,7 @@ void bta_dm_rssi_cback(unsigned char *p_data) {
         fn_80070FA4(event, p_data + 3);
         event[6] = 1;
         event[7] = p_data[2];
-        ((void (**)(int, void *)) (lbl_803C0C14 + 0x50))[0](7, event);
+        ((void (**)(int, void *)) (btaDmControlBlock + 0x50))[0](7, event);
     }
 }
 
@@ -6023,7 +6023,7 @@ void bta_dm_link_quality_cback(unsigned char *p_result) {
         fn_80070FA4(event, p_result + 3);
         event[6] = 2;
         event[8] = p_result[2];
-        ((void (**)(int, void *)) (lbl_803C0C14 + 0x50))[0](7, event);
+        ((void (**)(int, void *)) (btaDmControlBlock + 0x50))[0](7, event);
     }
 }
 
@@ -6118,16 +6118,16 @@ void bta_dm_rm_cback(s32 status, u8 id, u8 app_id, u8 *peer_addr, u32 unused) {
 
     if (status != 0) return;
 
-    for (peerIdx = 0; peerIdx < lbl_803C0C14[0x4D]; peerIdx++) {
-        if (bdcmp(lbl_803C0C14 + (u32)peerIdx * 0xB, peer_addr) == 0) {
-            lbl_803C0C14[(u32)peerIdx * 0xB + 6] = 1;
+    for (peerIdx = 0; peerIdx < btaDmControlBlock[0x4D]; peerIdx++) {
+        if (bdcmp(btaDmControlBlock + (u32)peerIdx * 0xB, peer_addr) == 0) {
+            btaDmControlBlock[(u32)peerIdx * 0xB + 6] = 1;
             rmCfg = lbl_80559010;
             for (cfgIdx = 1; cfgIdx <= rmCfg[1]; cfgIdx++) {
                 if ((app_id == rmCfg[((u32)cfgIdx << 2) - (u32)cfgIdx + 1] || rmCfg[((u32)cfgIdx << 2) - (u32)cfgIdx + 1] == 0xFF) &&
                     id == rmCfg[((u32)cfgIdx << 2) - (u32)cfgIdx]) {
                     cfgRole = rmCfg[((u32)cfgIdx << 2) - (u32)cfgIdx + 2];
-                    if (cfgRole > lbl_803C0C14[(u32)peerIdx * 0xB + 7])
-                        lbl_803C0C14[(u32)peerIdx * 0xB + 7] = cfgRole;
+                    if (cfgRole > btaDmControlBlock[(u32)peerIdx * 0xB + 7])
+                        btaDmControlBlock[(u32)peerIdx * 0xB + 7] = cfgRole;
                     return;
                 }
             }
@@ -6140,7 +6140,7 @@ void bta_dm_rm_cback(s32 status, u8 id, u8 app_id, u8 *peer_addr, u32 unused) {
 void bta_dm_keep_acl(void *p_msg) {
     extern const BD_ADDR BT_BD_ANY;
     u16 keepTimeout = *(u16 *)((u8 *)p_msg + 6);
-    lbl_803C0C14[0x101] = keepTimeout;
+    btaDmControlBlock[0x101] = keepTimeout;
     if ((u8)keepTimeout != 0) {
         L2CA_SetIdleTimeoutByBdAddr((UINT8 *)BT_BD_ANY, 0xFFFF);
         L2CA_SetIdleTimeout(0, 0xFFFF, TRUE);
@@ -6153,7 +6153,7 @@ void bta_dm_keep_acl(void *p_msg) {
 void fn_80073A00(void) {
     /* Report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held
      * at +0x50; used when a disable event arrives while BTA is already disabled. */
-    ((void (**)(int, int)) (lbl_803C0C14 + 0x50))[0](1, 0);
+    ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
 }
 
 void fn_80073A1C(void) {
@@ -6181,7 +6181,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     void *p_msg;
     extern u32 lbl_80560D18;
     extern u32 lbl_80560D20;
-    memset(lbl_803C0C14, 0, 0x104);
+    memset(btaDmControlBlock, 0, 0x104);
     fn_8006EAD0();
     fn_8007143C(1, (u32)&lbl_80560D18);
     fn_8007143C(2, (u32)&lbl_80560D20);
@@ -6426,14 +6426,14 @@ void fn_8007403C(void) {
     memset(lbl_803C0D18, 0, 0x2E);
     if (lbl_80559018[1] != 0) {
         fn_80071098((s32)bta_dm_pm_cback);
-        BTM_PmRegister(3, lbl_803C0C14 + 0x95,
+        BTM_PmRegister(3, btaDmControlBlock + 0x95,
                        (tBTM_PM_STATUS_CBACK *)bta_dm_pm_btm_cback);
     }
 }
 
 /* Deregister the BTA DM power-manager status callback (mask 4 = BTM_PM_DEREG); the pm-id slot is bta_dm_cb + 0x95. */
 void fn_800740A4(void) {
-    BTM_PmRegister(4, lbl_803C0C14 + 0x95, 0);
+    BTM_PmRegister(4, btaDmControlBlock + 0x95, 0);
 }
 
 extern u8 *lbl_80559018;
@@ -6474,7 +6474,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     if (i > *(volatile u8 *)(cfg + 1))
         return;
     for (k = 0; k < 3; k++) {
-        connEntry = lbl_803C0C14 + (k << 5);
+        connEntry = btaDmControlBlock + (k << 5);
         if (connEntry[182] != 0 && bdcmp(connEntry + 176, peer_addr) == 0) {
             fn_8007148C((s32)(connEntry + 152));
             connEntry[182] = 0;
@@ -6509,10 +6509,10 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
         fn_80070FA4(entry + 1, peer_addr);
         lbl_803C0D18[0]++;
     }
-    for (i = 0; i < lbl_803C0C14[77]; i++) {
-        if (bdcmp(lbl_803C0C14 + i * 11, peer_addr) == 0) {
-            (lbl_803C0C14 + i * 11)[9] = 0;
-            (lbl_803C0C14 + i * 11)[10] = 0;
+    for (i = 0; i < btaDmControlBlock[77]; i++) {
+        if (bdcmp(btaDmControlBlock + i * 11, peer_addr) == 0) {
+            (btaDmControlBlock + i * 11)[9] = 0;
+            (btaDmControlBlock + i * 11)[10] = 0;
             break;
         }
     }
@@ -6545,12 +6545,12 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
     p_peer_device = 0;
     allowed_modes = 0;
     pref_modes = 0;
-    if (lbl_803C0C14[0x4D] == 0)
+    if (btaDmControlBlock[0x4D] == 0)
         return;
-    for (i = 0; i < lbl_803C0C14[0x4D]; i++) {
+    for (i = 0; i < btaDmControlBlock[0x4D]; i++) {
         off = i * 0xB;
-        if (bdcmp(lbl_803C0C14 + off, peer_addr) == 0) {
-            p_peer_device = lbl_803C0C14 + off;
+        if (bdcmp(btaDmControlBlock + off, peer_addr) == 0) {
+            p_peer_device = btaDmControlBlock + off;
             failed_pm = p_peer_device[0xA];
             break;
         }
@@ -6601,11 +6601,11 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
 
     if (!timed_out && timeout) {
         for (i = 0; i < 3; i++) {
-            if (lbl_803C0C14[i * 0x20 + 0xB6] == 0) {
-                lbl_803C0C14[i * 0x20 + 0xB6] = 1;
-                fn_80070FA4(lbl_803C0C14 + i * 0x20 + 0xB0, peer_addr);
-                *(void (**)(void *))(lbl_803C0C14 + i * 0x20 + 0xA0) = bta_dm_pm_timer_cback;
-                fn_8007146C((s32)(lbl_803C0C14 + i * 0x20 + 0x98), 0, timeout);
+            if (btaDmControlBlock[i * 0x20 + 0xB6] == 0) {
+                btaDmControlBlock[i * 0x20 + 0xB6] = 1;
+                fn_80070FA4(btaDmControlBlock + i * 0x20 + 0xB0, peer_addr);
+                *(void (**)(void *))(btaDmControlBlock + i * 0x20 + 0xA0) = bta_dm_pm_timer_cback;
+                fn_8007146C((s32)(btaDmControlBlock + i * 0x20 + 0x98), 0, timeout);
                 return;
             }
         }
@@ -6621,15 +6621,15 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
         p_peer_device[9] = 1;
         BTM_ReadPowerMode(peer_addr, &read_mode);
         if (read_mode != 3)
-            BTM_SetPowerMode(lbl_803C0C14[0x95], peer_addr, lbl_80559020 + 1);
+            BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, lbl_80559020 + 1);
     } else if (pm_action == 2) {
         p_peer_device[9] = 2;
         BTM_ReadPowerMode(peer_addr, &read_mode);
         if (read_mode != 2)
-            BTM_SetPowerMode(lbl_803C0C14[0x95], peer_addr, lbl_80559020);
+            BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, lbl_80559020);
     } else if (pm_action == 4) {
         pwr_md.mode = 0;
-        BTM_SetPowerMode(lbl_803C0C14[0x95], peer_addr, &pwr_md);
+        BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, &pwr_md);
     }
 }
 
@@ -6664,7 +6664,7 @@ void bta_dm_pm_btm_cback(void *bd_addr, s8 status, s16 value, s8 hci_status) {
 
 /* Handles a BTA device-manager power-mode timer expiry: finds which PM timer slot fired, clears it, and posts a PM timer event with the slot's peer address. */
 void bta_dm_pm_timer_cback(void *expiredTimer) {
-    u8 *dmControlBlock = lbl_803C0C14;
+    u8 *dmControlBlock = btaDmControlBlock;
     register void *eventMsg;
     register u8 slotIndex = 0;
 
@@ -6690,7 +6690,7 @@ done:
         if (eventMsg != 0) {
             *(u16 *)eventMsg = 0x10A;
             fn_80070FA4((u8 *)eventMsg + 8,
-                         lbl_803C0C14 + 0xB0 + ((u32)slotIndex << 5));
+                         btaDmControlBlock + 0xB0 + ((u32)slotIndex << 5));
             fn_80071450(eventMsg);
         }
     }
@@ -6707,7 +6707,7 @@ void bta_dm_pm_btm_status(void *arg0) {
 
     i = 0;
 loop_first:
-    entry = (u8 *)&lbl_803C0C14 + ((i << 5) & 0x1FE0);
+    entry = (u8 *)&btaDmControlBlock + ((i << 5) & 0x1FE0);
     if (*(u8 *)((u8 *)entry + 0xB6) != 0 &&
         bdcmp((u8 *)entry + 0xB0, p + 8) == 0) {
         timer = entry + 0x98;
@@ -6730,12 +6730,12 @@ check_links:
         goto fallback;
 
     j = 0;
-    while (j < lbl_803C0C14[0x4D]) {
+    while (j < btaDmControlBlock[0x4D]) {
         offset = j * 0xB;
-        if (bdcmp((u8 *)&lbl_803C0C14 + offset, p + 8) == 0) {
-            mask = lbl_803C0C14[offset + 9] & 3;
+        if (bdcmp((u8 *)&btaDmControlBlock + offset, p + 8) == 0) {
+            mask = btaDmControlBlock[offset + 9] & 3;
             if (mask != 0) {
-                lbl_803C0C14[offset + 0xA] |= mask;
+                btaDmControlBlock[offset + 0xA] |= mask;
                 bta_dm_pm_set_mode(p + 8, 0);
             }
             goto done;
@@ -11877,7 +11877,7 @@ void bta_dm_enable(void *arg0) {
     memset(lbl_803C0D18, 0, 0x2E);
     memcpy(dev_class, lbl_802EE8F0, 3);
     BTM_SetDeviceClass(dev_class);
-    *(u32 *)(lbl_803C0C14 + 0x50) = *(u32 *)((u8 *)arg0 + 8);
+    *(u32 *)(btaDmControlBlock + 0x50) = *(u32 *)((u8 *)arg0 + 8);
     BTM_SecRegister((tBTM_APPL_INFO *)&lbl_802EEA20);
     ((void (*)(u16))btmSetDefaultLinkSuperTout)(*(u16 *)(lbl_802EE8F0 + 8));
     BTM_WritePageTimeout(*(u16 *)(lbl_802EE8F0 + 6));
@@ -11910,14 +11910,14 @@ void bta_dm_disable(void) {
     fn_800740A4();
 
     if (BTM_GetNumAclLinks() == 0) {
-        *(void (**)(void))(lbl_803C0C14 + 0x7C) = fn_80073464;
-        fn_8007146C((s32)(lbl_803C0C14 + 0x74), 0, 0x3E8);
+        *(void (**)(void))(btaDmControlBlock + 0x7C) = fn_80073464;
+        fn_8007146C((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
         return;
     }
 
-    lbl_803C0C14[0x72] = 1;
-    *(void (**)(void))(lbl_803C0C14 + 0x7C) = bta_dm_disable_timer_cback;
-    fn_8007146C((s32)(lbl_803C0C14 + 0x74), 0, 0x1388);
+    btaDmControlBlock[0x72] = 1;
+    *(void (**)(void))(btaDmControlBlock + 0x7C) = bta_dm_disable_timer_cback;
+    fn_8007146C((s32)(btaDmControlBlock + 0x74), 0, 0x1388);
 }
 
 /* Called when BTA DM disable timer expires; tears down ACL links or reports disable complete. */
@@ -11926,13 +11926,13 @@ void bta_dm_disable_timer_cback(void) {
     if (lbl_8055DC80 >= 4) {
         fn_8007093C(0x503, lbl_80315048);
     }
-    if (BTM_GetNumAclLinks() && lbl_803C0C14[0x101] == 0) {
-        for (device_index = 0; device_index < lbl_803C0C14[0x4D]; device_index++) {
-            btm_remove_acl((u8 *)lbl_803C0C14 + device_index * 0xB);
+    if (BTM_GetNumAclLinks() && btaDmControlBlock[0x101] == 0) {
+        for (device_index = 0; device_index < btaDmControlBlock[0x4D]; device_index++) {
+            btm_remove_acl((u8 *)btaDmControlBlock + device_index * 0xB);
         }
     } else {
-        lbl_803C0C14[0x72] = 0;
-        ((void (**)(int, int, void *))(lbl_803C0C14 + 0x50))[0](1, 0, lbl_803C0C14);
+        btaDmControlBlock[0x72] = 0;
+        ((void (**)(int, int, void *))(btaDmControlBlock + 0x50))[0](1, 0, btaDmControlBlock);
     }
 }
 

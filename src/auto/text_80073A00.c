@@ -1154,7 +1154,7 @@ extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
 extern void rfcMxSmExecute(void *, s32, s16 *);
 extern char lbl_803140D0[];
 extern char lbl_80315048[];
-extern u8 lbl_803C0C14[];
+extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 fn_8008128C(void *);
 extern char lbl_803140E8[];
@@ -1825,9 +1825,9 @@ extern u32 lbl_802EE9C0[];
  * fields are reached through these.  A PIN request for a peer whose name is not
  * known saves the address, class of device and PIN numeric here while BTM looks
  * the name up; bta_dm_pinname_cback is what BTM then calls back. */
-#define bta_dm_cb_p_sec_cback   (*(tBTA_DM_SEC_CBACK **)(lbl_803C0C14 + 0x50)) /* the registered DM callback */
-#define bta_dm_cb_pin_bd_addr   (lbl_803C0C14 + 0xF8)   /* pin_bd_addr */
-#define bta_dm_cb_pin_dev_class (lbl_803C0C14 + 0xFE)   /* pin_dev_class */
+#define bta_dm_cb_p_sec_cback   (*(tBTA_DM_SEC_CBACK **)(btaDmControlBlock + 0x50)) /* the registered DM callback */
+#define bta_dm_cb_pin_bd_addr   (btaDmControlBlock + 0xF8)   /* pin_bd_addr */
+#define bta_dm_cb_pin_dev_class (btaDmControlBlock + 0xFE)   /* pin_dev_class */
 /* bdcpy() of bd.h: the six byte BD_ADDR copy. */
 #define bdcpy fn_80070FA4
 /* This build's BD_NAME_LEN (the reference headers say 248): a device name in a
@@ -1886,7 +1886,7 @@ extern u8 *lbl_80559010;
 void fn_80073A00(void) {
     /* Report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held
      * at +0x50; used when a disable event arrives while BTA is already disabled. */
-    ((void (**)(int, int)) (lbl_803C0C14 + 0x50))[0](1, 0);
+    ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
 }
 
 void fn_80073A1C(void) {
@@ -1914,7 +1914,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     void *p_msg;
     extern u32 lbl_80560D18;
     extern u32 lbl_80560D20;
-    memset(lbl_803C0C14, 0, 0x104);
+    memset(btaDmControlBlock, 0, 0x104);
     fn_8006EAD0();
     fn_8007143C(1, (u32)&lbl_80560D18);
     fn_8007143C(2, (u32)&lbl_80560D20);
@@ -2159,14 +2159,14 @@ void fn_8007403C(void) {
     memset(lbl_803C0D18, 0, 0x2E);
     if (lbl_80559018[1] != 0) {
         fn_80071098((s32)bta_dm_pm_cback);
-        BTM_PmRegister(3, lbl_803C0C14 + 0x95,
+        BTM_PmRegister(3, btaDmControlBlock + 0x95,
                        (tBTM_PM_STATUS_CBACK *)bta_dm_pm_btm_cback);
     }
 }
 
 /* Deregister the BTA DM power-manager status callback (mask 4 = BTM_PM_DEREG); the pm-id slot is bta_dm_cb + 0x95. */
 void fn_800740A4(void) {
-    BTM_PmRegister(4, lbl_803C0C14 + 0x95, 0);
+    BTM_PmRegister(4, btaDmControlBlock + 0x95, 0);
 }
 
 extern u8 *lbl_80559018;

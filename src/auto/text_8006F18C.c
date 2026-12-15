@@ -1154,7 +1154,7 @@ extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
 extern void rfcMxSmExecute(void *, s32, s16 *);
 extern char lbl_803140D0[];
 extern char lbl_80315048[];
-extern u8 lbl_803C0C14[];
+extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 fn_8008128C(void *);
 extern char lbl_803140E8[];
@@ -1870,9 +1870,9 @@ extern u32 lbl_802EE9C0[];
  * fields are reached through these.  A PIN request for a peer whose name is not
  * known saves the address, class of device and PIN numeric here while BTM looks
  * the name up; bta_dm_pinname_cback is what BTM then calls back. */
-#define bta_dm_cb_p_sec_cback   (*(tBTA_DM_SEC_CBACK **)(lbl_803C0C14 + 0x50)) /* the registered DM callback */
-#define bta_dm_cb_pin_bd_addr   (lbl_803C0C14 + 0xF8)   /* pin_bd_addr */
-#define bta_dm_cb_pin_dev_class (lbl_803C0C14 + 0xFE)   /* pin_dev_class */
+#define bta_dm_cb_p_sec_cback   (*(tBTA_DM_SEC_CBACK **)(btaDmControlBlock + 0x50)) /* the registered DM callback */
+#define bta_dm_cb_pin_bd_addr   (btaDmControlBlock + 0xF8)   /* pin_bd_addr */
+#define bta_dm_cb_pin_dev_class (btaDmControlBlock + 0xFE)   /* pin_dev_class */
 /* bdcpy() of bd.h: the six byte BD_ADDR copy. */
 #define bdcpy fn_80070FA4
 /* This build's BD_NAME_LEN (the reference headers say 248): a device name in a
