@@ -5,9 +5,9 @@
  * count, and the DSP frame counter used as the current time. */
 extern void *gAlarmEventQueue; /* alarm-event queue allocation */
 extern int gAlarmEventCount; /* number of pending events */
-extern int lbl_80336990[]; /* "alarm_event" allocation tag */
+extern int gAlarmEventTagName[]; /* "alarm_event" allocation tag */
 extern int gFrameCount; /* current DSP frame count */
-#define s_alarmEventTag lbl_80336990
+#define s_alarmEventTag gAlarmEventTagName
 #define s_alarmEventQueue gAlarmEventQueue
 #define s_alarmEventCount gAlarmEventCount
 #define s_frameCount gFrameCount
