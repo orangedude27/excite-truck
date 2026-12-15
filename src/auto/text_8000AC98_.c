@@ -68,17 +68,12 @@ int fn_802044E8(void);
 int runSceneUpdate();
 int handleTuneDashKey(void);
 int dispatchInputEvent(int);
-/* RealName: unknown (rename_symbol unavailable). Returns 1 if handleTuneDashKey reports
- * a blocking condition, otherwise forwards to dispatchInputEvent. */
-int handleTuneDashOrInput(int arg0) {
-#define IsUiInputBlocked handleTuneDashKey
-#define ForwardMenuInput dispatchInputEvent
-    if (IsUiInputBlocked() != 0) {
+/* Try the tunable-parameter screen's key handling first; dispatch the input code if it wasn't consumed. */
+int handleTuneDashOrInput(int inputCode) {
+    if (handleTuneDashKey() != 0) {
         return 1;
     }
-    return ForwardMenuInput(arg0);
-#undef IsUiInputBlocked
-#undef ForwardMenuInput
+    return dispatchInputEvent(inputCode);
 }
 
 void fn_8000AD20(void) {
