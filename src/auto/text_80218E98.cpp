@@ -5440,7 +5440,7 @@ extern "C" void fn_80220B3C(void *widget) {
 extern "C" void gxCanvasBlitWhole(s32, s32, s32);
 /* Sets the active text/canvas style, then blits this widget's stored picture
  * rectangle (at +0x244) onto the canvas at the widget's (x,y) position. */
-extern "C" void drawWidgetPicture(void *widget, s32 canvasState) {
+/* Switch to the given canvas, then blit the widget's stored picture (handle at +0x244) at the widget's (x, y) position (+4, +8). */ extern "C" void drawWidgetPicture(void *widget, s32 canvasState) {
 #define SetTextStyle gxCanvasSwitch
 #define DrawPicture  gxCanvasBlitWhole
     SetTextStyle(canvasState);
