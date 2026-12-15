@@ -24,15 +24,15 @@ void MRModel_SubmitInstance(int, int, int, unsigned char, float);
 
 extern int gModelMode;
 extern void fn_802DB2B4(void);
-int gDisplayEntryPool[4];
-unsigned char gModelDetailLevelTable[72];
+int gDisplayEntryPool[4] = {0};
+unsigned char gModelDetailLevelTable[72] = {0};
 struct Entry16 {
     char data[16];
 };
-int gModelPool58[3];
-int gModelInstances[3];
-int gModelDisplayEntryPool[3];
-int gModelNameOverrideTable[3];
+int gModelPool58[3] = {0};
+int gModelInstances[3] = {0};
+int gModelDisplayEntryPool[3] = {0};
+int gModelNameOverrideTable[3] = {0};
 extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
 extern s8 gModelDisplayDirty;
@@ -766,68 +766,51 @@ struct MasterList {
     (list)->buf = 0; \
     (list)->capacity = 0; \
 } while (0)
-#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation on
 void fn_802C6080(void) {
-    struct SubList {
-        int count;
-        int capacity;
-        void *buf;
-    };
-    register struct SubList *e;
-    register struct SubList *e58;
-    register struct SubList *e7c;
-    register char *base;
-    register int offset;
-    register int i;
-    int zero;
+    int i;
     void *ptr;
 
-    base = (char *)gDisplayEntryPool;
-    e = (struct SubList *)(base + 0x64);
-    for (i = 0, offset = 0; i < *(int *)(base + 0x64); i++, offset += 0x10) {
-        if (*(int *)((char *)e->buf + offset) > 0) {
+    for (i = 0; i < gModelInstances[0]; i++) {
+        if (*(int *)((char *)gModelInstances[2] + i * 0x10) > 0) {
             ((void (*)(const char *, ...))Abend_Log)(lbl_8034B258, i);
             ((void (*)(const char *, ...))Abend_Log)(lbl_8034B294, ((int (*)(int))MRModel_GetResourceName)(i));
         }
     }
 
-    e7c = (struct SubList *)(base + 0x7C);
-    freeNewArrayBlock(e7c->buf);
-    ptr = *(void **)(base + 0x70 + 8);
-    e7c->buf = 0;
-    e7c->capacity = 0;
-    *(int *)(base + 0x7C) = 0;
+    freeNewArrayBlock((void *)gModelNameOverrideTable[2]);
+    gModelNameOverrideTable[2] = 0;
+    gModelNameOverrideTable[1] = 0;
+    gModelNameOverrideTable[0] = 0;
+
+    ptr = (void *)gModelDisplayEntryPool[2];
     if (ptr != 0) {
         freeNewArrayBlock((char *)ptr - 0x10);
     }
+    gModelDisplayEntryPool[0] = 0;
+    gModelDisplayEntryPool[2] = 0;
+    gModelDisplayEntryPool[1] = 0;
 
-    e58 = (struct SubList *)(base + 0x58);
-    zero = 0;
-    ptr = e58->buf;
-    *(int *)(base + 0x70) = zero;
-    *(void **)(base + 0x70 + 8) = (void *)zero;
-    *(int *)(base + 0x70 + 4) = zero;
-    freeNewArrayBlock(ptr);
+    freeNewArrayBlock((void *)gModelPool58[2]);
+    gModelPool58[2] = 0;
+    gModelPool58[1] = 0;
+    gModelPool58[0] = 0;
 
-    e = (struct SubList *)base;
-    e58->buf = (void *)zero;
-    ptr = e->buf;
-    e58->capacity = zero;
-    *(int *)(base + 0x58) = zero;
-    freeNewArrayBlock(ptr);
+    freeNewArrayBlock((void *)gDisplayEntryPool[2]);
+    gDisplayEntryPool[2] = 0;
+    gDisplayEntryPool[1] = 0;
+    gDisplayEntryPool[0] = 0;
 
-    e->buf = (void *)zero;
-    ptr = *(void **)(base + 0x64 + 8);
-    e->capacity = zero;
-    *(int *)base = zero;
+    ptr = (void *)gModelInstances[2];
     if (ptr != 0) {
         freeNewArrayBlock((char *)ptr - 0x10);
     }
-
-    *(int *)(base + 0x64) = 0;
-    *(void **)(base + 0x64 + 8) = 0;
-    *(int *)(base + 0x64 + 4) = 0;
+    gModelInstances[0] = 0;
+    gModelInstances[2] = 0;
+    gModelInstances[1] = 0;
 }
+#pragma pop
 extern void mrRelocatePointer(s32 *value, s32 delta);
 extern void mrRelocateEntryPtr(s32 *value, s32 delta);
 extern void fn_802C6AFC(s32 *value, s32 delta);
