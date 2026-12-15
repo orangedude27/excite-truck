@@ -1216,13 +1216,13 @@ void fn_80261980(void *item, s32 name, s32 data, s32 a) {
 #pragma scheduling on
 extern s32 sTopBarArtNames[];
 /* Returns the "bar4 top" art filename (index 0=e, 1=s, 2=m) for the index at *arg0. */
-s32 getTopBarArtName(s32 *indexPtr) {
-    s32 *p = sTopBarArtNames;
+/* Return the top-bar art filename (bar4_top_e/s/m.art) selected by *index. */ s32 getTopBarArtName(s32 *index) {
+    s32 *names = sTopBarArtNames;
     s32 artNames[3];
-    artNames[0] = *p++;
-    artNames[1] = *p++;
-    artNames[2] = *p;
-    return artNames[*indexPtr];
+    artNames[0] = *names++;
+    artNames[1] = *names++;
+    artNames[2] = *names;
+    return artNames[*index];
 }
 
 /* Return the byte address of word `index` in the array whose base address is stored at *basePtr. */
