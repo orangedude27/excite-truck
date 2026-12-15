@@ -34,15 +34,15 @@ int fn_802451DC(void *object, int deleteFlag) {
 }
 
 /* Destructor/teardown helper for the global menu/status object: clear the global instance pointer and optionally delete the object when deleteFlag > 0. */
-int destroySaveInterface(void *object, int deleteFlag) {
+/* Clear the global save-interface pointer and free the object when deleteFlag > 0; return it. */ int destroySaveInterface(void *iface, int deleteFlag) {
     extern void *gSaveInterface;
-    if (object != 0) {
+    if (iface != 0) {
         gSaveInterface = 0;
         if (deleteFlag > 0) {
-            fn_80128668(object);
+            fn_80128668(iface);
         }
     }
-    return (int)object;
+    return (int)iface;
 }
 
 extern char mcStatusDesc[];
