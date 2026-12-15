@@ -370,10 +370,11 @@ static void stateError(u32 error) {
     __DVDStoreErrorCode(error, cbForStoreErrorCode1);
 }
 
-static void cbForStoreErrorCode2(s32 result, s32 arg1) {
-#pragma unused(result)
-#pragma unused(arg1)
+static void cbForStoreErrorCode2(s32 cmdResult, s32 unusedArg) {
+#pragma unused(cmdResult)
+#pragma unused(unusedArg)
 
+    // Clear the spin-up flag, reset the drive to the error state and clear pending reset/resume state.
     DVDLowSetSpinupFlag(FALSE);
     DVDLowReset(cbForStateError);
     ResetRequired = FALSE;
