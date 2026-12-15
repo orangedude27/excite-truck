@@ -306,13 +306,13 @@ extern s32 gDefaultUiFont;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
 /* The UI's 9-slice frame art set: fn_8000F498 opens it by name, drawUiFrameAlt
- * lays its nine pictures as a frame, fn_8000F4BC releases it. */
+ * lays its nine pictures as a frame, shutdownFrameArt releases it. */
 extern s32 lbl_8055D4D4;
 #define frameArtSet lbl_8055D4D4
 /**
  * Caches the UI's 9-slice frame art set: opens the ArtSet named by `name`
  * (forwarded in r3 from the UI config table) and stores its handle in
- * frameArtSet for later use by drawUiFrameAlt / fn_8000F4BC.
+ * frameArtSet for later use by drawUiFrameAlt / shutdownFrameArt.
  */
 void fn_8000F498(const char *name) {
     frameArtSet = ArtSetGet(name);
@@ -324,7 +324,7 @@ void fn_8000F498(const char *name) {
  * name, drawUiFrameAlt lays its nine pictures as the frame) and clears the slot,
  * so the art set is freed once nothing else holds it.  Called by the UI module's
  * shutdown shutdownUiModule. */
-void fn_8000F4BC(void) {
+void shutdownFrameArt(void) {
 #define frameArtSet    lbl_8055D4D4
 #define ArtSet_release releaseArtSet
     if (frameArtSet != 0) {
@@ -622,7 +622,7 @@ extern "C" void shutdownUiModule(void) {
     fn_8000F1B4();  /* unload the arrow model */
     releaseHudArtSets();  /* release the two HUD display lists' art sets */
     shutdownCountdown();  /* shut down the 3-2-1 countdown */
-    fn_8000F4BC();  /* release the UI frame art set */
+    shutdownFrameArt();  /* release the UI frame art set */
 }
 #pragma cplusplus reset
 #pragma scheduling on
