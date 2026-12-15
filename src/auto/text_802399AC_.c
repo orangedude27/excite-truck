@@ -626,7 +626,7 @@ s32 destroyOptionsMenuWidget(s32 widget, s32 deleteFlag) {
     return obj;
 }
 
-s32 deleteObjectAndReturnWhenDeleting(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the C++ object with MemFree when deleting, then return it. */ s32 deleteObjectAndReturnWhenDeleting(s32 object, s32 deleteFlag) {
     /* Deleting-destructor helper: free the C++ object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         freeNewedObject();
