@@ -9,7 +9,7 @@ extern int lbl_80498E50[5];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize this module's static state block and reset its runtime fields. */
-void initModuleState6(void) {
+/* Register this module's static-destructor record and initialize its state block: all zero except field 1 = 123. */ void initModuleState6(void) {
 #define moduleInitState lbl_8055F358
 #define moduleState     lbl_80498E50
     int initialValue;
