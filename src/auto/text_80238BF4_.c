@@ -10,7 +10,10 @@ typedef unsigned long u32;
 typedef float f32;
 typedef int BOOL;
 extern void initAnimState();
-extern s32 fn_80128668(void);
+/* Free a C++ "new" block (MemFreeRing allocation source 3); the global rename to
+   freeNewBlock is blocked by the stale function index (phantom build target),
+   so this file uses a local alias like text_80234C94_.c. */
+extern void freeNewBlock(s32 object);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80238FCC(u32, u32);
 extern void *getCurrentUIContext(void);
