@@ -1314,7 +1314,7 @@ void fn_801F37EC(void) {
     return object;
 }
 
-void fn_801F383C(void *dst, int src) {
+void loadTmhIntParam(void *dst, int src) {
     /* Copy the 4-byte value at offset 0x2C of src into dst+8 and mark dst as initialized. */
     *(int *)((char *)dst + 8) = *getTMHParamValueField(src);
     *(char *)((char *)dst + 4) = 1;
