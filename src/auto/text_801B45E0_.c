@@ -384,16 +384,16 @@ int getReplayQueueFrameTick(int queueState) {
     return *fn_801B479C(queueState + 4, fn_801B47AC(queueState + 4));
 }
 
-int fn_801B4BDC(int arg0);
+int getPreviousReplayFrameTick(int arg0);
 
 #pragma scheduling invalid_target
 int fn_801B4C1C(int queue, int tick) {
-    /* Return whether tick has reached the current replay frame's base tick: test it against the frame tick reported for the queue (fn_801B4BDC). */
-    int frameTick = (int)fn_801B4BDC(queue);
+    /* Return whether tick has reached the current replay frame's base tick: test it against the frame tick reported for the queue (getPreviousReplayFrameTick). */
+    int frameTick = (int)getPreviousReplayFrameTick(queue);
     int tickCopy = tick;
     return tickCopy >= frameTick;
 }
-int fn_801B4BDC(int queue) {
+int getPreviousReplayFrameTick(int queue) {
     /* Return the tick of the replay frame at the queue's adjusted current index (its previous/current frame): the first field of that frame in the FramePool. */
     void *state = (void *)(queue + 4);
     return *fn_801B479C(queue + 4, fn_801B47B4(state));
