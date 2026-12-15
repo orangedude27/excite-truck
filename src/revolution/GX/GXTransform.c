@@ -48,7 +48,7 @@ inline void Copy6Floats(register f32* dst, register const f32* src) {
     // clang-format on
 }
 
-void __GXSetProjection(void) {
+/* Push the cached projection matrix regs and projection type into the GE fifo. */ void __GXSetProjection(void) {
     // Temp required to match
     volatile void* wgpipe = &WGPIPE;
 
