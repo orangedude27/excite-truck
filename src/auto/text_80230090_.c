@@ -506,24 +506,18 @@ float computeWrappedMirroredPhase(float time, float period) {
 #pragma pop
 #pragma dont_inline reset
 
-/* Compute a mirrored [0,1] time phase: clamp the period to a small minimum,
- * return the elapsed-period count directly for the first half, and delegate to
- * the wrap-around calculation for the second half. */
+/* Compute a mirrored [0,1] time phase: clamp the period to a minimum, return the
+ * elapsed-period fraction directly for the first half, and delegate to the
+ * wrap-around calculation for the second half. */
 float computeMirroredPhase(float currentTime, float period) {
-#define kMinPeriod sAnimMinPeriod
-#define kHalf sAnimHalf
-#define computeWrappedPhase computeWrappedMirroredPhase
     float phase;
 
-    period = (period > kMinPeriod) ? period : kMinPeriod;
+    period = (period > sAnimMinPeriod) ? period : sAnimMinPeriod;
     phase = (currentTime - sAnimTimeBase) / period;
-    if (phase < kHalf) {
+    if (phase < sAnimHalf) {
         return phase;
     }
-    return computeWrappedPhase(currentTime, period);
-#undef computeWrappedPhase
-#undef kHalf
-#undef kMinPeriod
+    return computeWrappedMirroredPhase(currentTime, period);
 }
 
 #pragma dont_inline on
