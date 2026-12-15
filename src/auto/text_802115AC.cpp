@@ -2786,7 +2786,7 @@ extern "C" void updateBindingsAndNotifyWidget(void *wrapper) {
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf5();
 }
 
-extern "C" void fn_80215944(void *wrapper) {
+extern "C" void tickWidgetFadeTimersAndUpdate(void *wrapper) {
     /* Tick the shared widget state, then forward vf6 to the widget held at +0x244 of the wrapper. */
     updateWidgetFadeTimersThunk();
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf6();
