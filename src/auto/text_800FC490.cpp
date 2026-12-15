@@ -2184,10 +2184,10 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508(void) 
 /* Return the sound player's float field at offset 0x45C (the value set by setStrmPlayerMainOutVolume). */
 extern "C" f32 getStrmPlayerMainOutVolume(void *player) { return *(f32 *)((u8 *)player + 0x45C); }
 
-extern "C" void SetMainSend__Q46nw4hbm3snd6detail10StrmPlayerFf(void *object, f32 value) {
+/* nw4hbm::snd::detail::StrmPlayer::SetMainSend: store the main-out send level (mMainSend, +0x460) with interrupts disabled. */ extern "C" void SetMainSend__Q46nw4hbm3snd6detail10StrmPlayerFf(void *player, f32 send) {
     /* Set the float field at offset 0x460 of object with interrupts disabled. */
     u32 token = OSDisableInterrupts();
-    *(f32 *)((u8 *)object + 0x460) = value;
+    *(f32 *)((u8 *)player + 0x460) = send;
     OSRestoreInterrupts(token);
 }
 
