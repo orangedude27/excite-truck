@@ -539,7 +539,7 @@ extern void fn_80262120(void *);
 extern void fn_8026213C(void *);
 extern void fn_80261688(void *, s32, s32, s32);
 extern void fn_80260E04(s32 *, s32 *);
-extern void fn_80261AA0(void);
+extern void selectorHideAllWindowGroups(void);
 extern void fn_80261A40(s32);
 extern s32 selectorMoveCursorUp(void);
 extern s32 selectorMoveCursorDown(void);
@@ -621,7 +621,7 @@ extern "C" void fn_80260954(s32 arg0) {
           }
       
           fn_80261AE8(&sp8, frame.header[4]);
-          fn_80261A7C(&frame.objects[0], (s32)fn_80261AA0);
+          fn_80261A7C(&frame.objects[0], (s32)selectorHideAllWindowGroups);
           fn_80261A18(&frame.objects[1], (s32)fn_80261A40);
       
           value = *(s32 *)(u32)fn_80261A08(frame.bufB, 0);
@@ -1284,7 +1284,7 @@ void fn_80261A7C(void *arg0, s32 arg1) {
 
 /* Iterates over count entries stored at offset 0xC of lbl_8055F420 and calls
  * hideActiveWindowGroup for each with argument (index + 10). */
-void fn_80261AA0(void) {
+void selectorHideAllWindowGroups(void) {
     s32 index;
     index = 0;
     goto check;
@@ -1313,75 +1313,71 @@ extern u8 lbl_8055C420;
 /* Store `value` into the s32 pointed to by `dst`. */
 void fn_80261AE8(s32 *dst, s32 value) { *dst = value; }
 
-#pragma scheduling invalid_target
-void fn_80261AF0(s32 *arg0, s32 arg1)
-{
-  struct Frame
-  {
-    s32 args[6];
-    s32 objects[6][5];
-    char buffer[116];
-  } frame;
-  register s32 zero1 = 0;
-  register s32 zero2 = 0;
-  register s32 three = 3;
-  register s32 two = 2;
-  register s32 six = 6;
-  register s32 zero = 0;
-  register s32 minusTwo = -2;
-  register s32 thirteen = 13;
-  register s32 eight = 8;
-  register s32 *a = lbl_802FA6D4;
-  register s32 *b = (s32 *) lbl_80498F00;
-  register s32 func = (s32) fn_80261A40;
-  s32 hash1;
-  s32 hash2;
-  boundedSprintf(frame.buffer, 0x64, lbl_80345DE0, arg1);
-  frame.objects[0][0] = zero;
-  frame.objects[0][1] = 5;
-  if (1)
-  {
-    frame.objects[0][2] = (s32) lbl_80498F20;
-    frame.objects[0][3] = zero1;
-    frame.objects[0][4] = zero;
-    hash1 = getLocalizedText(lbl_80345E0C);
-    frame.objects[1][0] = (s32) (&lbl_8055C418);
-    frame.objects[1][1] = three;
-    frame.objects[1][2] = hash1;
-    frame.objects[1][3] = zero1;
-    frame.objects[1][4] = zero;
-    hash2 = getLocalizedText(frame.buffer);
-    frame.objects[2][0] = (s32) (&lbl_8055C420);
-    frame.objects[2][1] = three;
-    frame.objects[2][2] = hash2;
-    frame.objects[2][3] = zero2;
-    frame.objects[2][4] = zero;
-    frame.objects[3][0] = (s32) (&lbl_8055B860);
-    frame.objects[3][1] = six;
-    frame.objects[3][2] = zero;
-    frame.objects[3][3] = minusTwo;
-    frame.objects[3][4] = thirteen;
-    frame.objects[4][1] = eight;
-    frame.objects[4][2] = func;
-    frame.objects[4][0] = (s32) (&lbl_8055BAB8);
-    frame.objects[4][3] = two;
-    frame.objects[4][4] = zero;
-    frame.args[0] = a[0];
-    frame.args[1] = a[1];
-    frame.args[2] = a[2];
-    frame.args[3] = a[3];
-    frame.args[4] = a[4];
-    frame.objects[5][0] = ((s32 *) lbl_80498F00)[0];
-    frame.objects[5][1] = ((s32 *) lbl_80498F00)[1];
-    frame.objects[5][2] = ((s32 *) lbl_80498F00)[2];
-    frame.objects[5][3] = ((s32 *) lbl_80498F00)[3];
-    frame.objects[5][4] = ((s32 *) lbl_80498F00)[4];
-    frame.args[1] = (s32) frame.objects;
-    runDescriptorUiFlow(frame.args, -0x3E7, -0x3E7, 1);
-  }
-}
-
 #pragma cplusplus on
+extern "C" void fn_80261AF0(s32 *arg0, s32 arg1)
+{
+    struct Header {
+        s32 v[5];
+    };
+    struct MenuEntry {
+        const void *label;
+        s32 type;
+        s32 value;
+        s32 flags;
+        s32 id;
+
+        MenuEntry(const void *name, const void *data) {
+            label = name;
+            type = 5;
+            value = (s32)data;
+            flags = 0;
+            id = 0;
+        }
+        static MenuEntry make3(const void *name, s32 data, s32 a = 0) {
+            MenuEntry e;
+            e.type = 3;
+            e.label = name;
+            e.value = data;
+            e.flags = a;
+            e.id = 0;
+            return e;
+        }
+        MenuEntry() {}
+        MenuEntry(const void *name, s32 data, s32 a = 0) {
+            *this = make3(name, data, a);
+        }
+        MenuEntry(s32 keyCode, s32 delta, s32 handler = 0) {
+            type = 6;
+            label = &lbl_8055B860;
+            value = handler;
+            flags = delta;
+            id = keyCode;
+        }
+        MenuEntry(void (*handler)(s32)) {
+            type = 8;
+            label = &lbl_8055BAB8;
+            value = (s32)handler;
+            flags = 2;
+            id = 0;
+        }
+    };
+
+    char buffer[100];
+    boundedSprintf(buffer, 100, lbl_80345DE0, arg1);
+
+    MenuEntry menu[] = {
+        MenuEntry((const void *)0, (const void *)lbl_80498F20),
+        MenuEntry((const void *)&lbl_8055C418, getLocalizedText(lbl_80345E0C)),
+        MenuEntry((const void *)&lbl_8055C420, getLocalizedText(buffer)),
+        MenuEntry(13, -2),
+        MenuEntry(fn_80261A40),
+        *(MenuEntry *)lbl_80498F00
+    };
+
+    Header descriptor = *(Header *)lbl_802FA6D4;
+    descriptor.v[1] = (s32)menu;
+    runDescriptorUiFlow(descriptor.v, -999, -999, 1);
+}
 extern "C" void *operatorNew(s32, void *);
 extern "C" void *createSoundObject(void *, s32);
 extern "C" void *ArtSetGet(void *);
