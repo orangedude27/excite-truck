@@ -73,17 +73,17 @@ s32 fn_80263080(void) {
     return 0;
 }
 
-s32 advanceMenuPage(void) {
+/* Menu "next page" action: increment the menu page index, clamp it at gMenuPageMax, refresh the UI state, return 0. */ s32 advanceMenuPage(void) {
     /* Advances the menu page index by one, clamping it to the maximum, then refreshes menu state. */
 #define menuPageIndex activeMenuPage
 #define menuPageMax gMenuPageMax
 #define Menu_RefreshState updateUiAnimationClock
-    s32 current = menuPageIndex;
-    s32 bound = menuPageMax;
-    current++;
-    menuPageIndex = current;
-    if (current > bound) {
-        menuPageIndex = bound;
+    s32 page = menuPageIndex;
+    s32 maxPage = menuPageMax;
+    page++;
+    menuPageIndex = page;
+    if (page > maxPage) {
+        menuPageIndex = maxPage;
     }
     Menu_RefreshState(0);
 #undef menuPageIndex
