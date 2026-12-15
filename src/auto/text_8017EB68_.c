@@ -1961,8 +1961,8 @@ extern float lbl_80561C98;
 extern float lbl_80561C9C;
 /* Normalize the stat at +0x1C as (1.1 - 1.2 * value), then clamp to [0,1]
  * (lbl_80561C4C = 0.0f, lbl_80561C48 = 1.0f). */
-float driverStatToUnitFactor(void *arg0) {
-    float scaled = lbl_80561C98 - lbl_80561C9C * *(float *)((char *)arg0 + 0x1C);
+/* Convert the driver stat at +0x1C to a 0..1 factor as (1.1 - 1.2 * value), clamped (lbl_80561C4C = 0.0f, lbl_80561C48 = 1.0f). */ float driverStatToUnitFactor(void *driver) {
+    float scaled = lbl_80561C98 - lbl_80561C9C * *(float *)((char *)driver + 0x1C);
     float clamped = lbl_80561C4C;
     clamped = clamped > scaled ? clamped : scaled;
     if (lbl_80561C48 < clamped) return lbl_80561C48;
