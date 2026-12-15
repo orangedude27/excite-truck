@@ -121,13 +121,13 @@ extern int lbl_8055CDB8;
 int stricmp(const char *, const char *);
 #pragma push
 #pragma cplusplus on
-extern "C" int isMaterialItemObject(void *item) {
+/* Returns nonzero when the material item's name is "object". */ extern "C" int isMaterialItemObject(void *matItem) {
     /* RealName: UMatItem_IsObject (returns nonzero if the material item's name is "object"). */
     class UMatNamedItem {
     public:
         virtual const char *getName();
     };
-    return stricmp((char *)&kObjectName, ((UMatNamedItem *)item)->getName()) == 0;
+    return stricmp((char *)&kObjectName, ((UMatNamedItem *)matItem)->getName()) == 0;
 }
 
 extern "C" void fn_802B1E28(void)
