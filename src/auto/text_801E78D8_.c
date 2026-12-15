@@ -535,7 +535,7 @@ extern "C" void drawSceneObjects(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Core per-frame game step: advances frame state, runs two update passes over all players, handles single/multi-player viewports, then invokes the optional per-frame callback. */ extern "C" void updateGameFrame(int unused, void (*callback)(void)) {
-    extern void *lbl_8055AF0C;
+    extern void *sCurrentPlayerIndex;
     extern float *playerFrameData;
     unsigned long carSlot;
     void *carEntry;
@@ -564,7 +564,7 @@ extern "C" void drawSceneObjects(void) {
     playerIndex = 0;
     goto first_check;
 first_loop:
-    lbl_8055AF0C = (void *)playerIndex;
+    sCurrentPlayerIndex = (void *)playerIndex;
     fn_801E83D4();
     playerIndex++;
 first_check:
@@ -572,13 +572,13 @@ first_check:
     playerIndex = 0;
     goto second_check;
 second_loop:
-    lbl_8055AF0C = (void *)playerIndex;
+    sCurrentPlayerIndex = (void *)playerIndex;
     drawPlayerScene();
     playerIndex++;
 second_check:
     if (playerIndex < (long)lbl_8055EB2C) goto second_loop;
     fn_802CC73C(1);
-    lbl_8055AF0C = (void *)-1;
+    sCurrentPlayerIndex = (void *)-1;
     if (modeTimerPastIntro() == 0 && (long)lbl_8055EB2C > 1) {
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         getPlayerViewportRect(&values[3], &values[2], &values[1], &values[0], 1);
@@ -616,10 +616,10 @@ second_check:
 #pragma scheduling on
 void fn_801E83D4(void) {
     extern int modeTimerPastIntro(void);
-    extern void *lbl_8055AF0C;
+    extern void *sCurrentPlayerIndex;
     extern void updatePlayerWaterReflection(void *);
 #define ModeTimerPastIntro modeTimerPastIntro
-#define CurrentPlayerIndex lbl_8055AF0C
+#define CurrentPlayerIndex sCurrentPlayerIndex
 #define NotifyPlayerRaceValue updatePlayerWaterReflection
     /* Notify the current player's race slot of its value during intro or for player 0. */
     if (ModeTimerPastIntro() == 0 || CurrentPlayerIndex == 0) NotifyPlayerRaceValue(CurrentPlayerIndex);
@@ -632,7 +632,7 @@ void fn_801E83D4(void) {
 #pragma cplusplus on
 extern "C" void drawPlayerScene(void) {
 #define ModeTimerPastIntro modeTimerPastIntro       /* nonzero once the intro timer has expired */
-#define CurrentPlayerIndex lbl_8055AF0C      /* player this pass draws, set by updateGameFrame */
+#define CurrentPlayerIndex sCurrentPlayerIndex      /* player this pass draws, set by updateGameFrame */
 #define ReadPlayerViewportRect getPlayerViewportRect  /* per-player viewport rect out of the camera configs */
 #define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
 #define ApplySurfaceAngleTable applySurfaceAngleTable /* per-entry surface-angle table setup */
@@ -773,10 +773,10 @@ void* getSceneEntryCount(void) {
     return lbl_8055EB30;
 }
 
-extern void *lbl_8055AF0C;
-/* Return CurrentPlayerIndex (lbl_8055AF0C), the index of the active player (-1 as the "use current" sentinel). */
+extern void *sCurrentPlayerIndex;
+/* Return CurrentPlayerIndex (sCurrentPlayerIndex), the index of the active player (-1 as the "use current" sentinel). */
 void* getCurrentPlayerIndex(void) {
-    return lbl_8055AF0C;
+    return sCurrentPlayerIndex;
 }
 
 extern long fn_8026A298(long);
@@ -787,7 +787,7 @@ extern long fn_8026A2C8(void);
 extern unsigned long sSlotConfigIdCache[];
 /* Queue a backward (-1) track-selection delta for a player, using the current player when the index is negative. */
 void fn_801E85BC(long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C
+#define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     fn_8026A298(playerIndex);
 #undef CurrentPlayerIndex
@@ -796,20 +796,20 @@ void fn_801E85BC(long playerIndex) {
 extern long queueTrackDelta(long);
 /* Queue a forward (+1) track-selection delta for a player, using the current player when the index is negative. */
 void fn_801E85CC(long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C
+#define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     queueTrackDelta(playerIndex);
 #undef CurrentPlayerIndex
 }
 
 /* Walk the car-manager entries forward from the player's current slot (wrapping) to the next free one and make it the camera subject. */ void selectNextFreeCarSlot(long playerSlot) {
-    /* Select the next active car-manager entry from the given player's slot (defaulting to lbl_8055AF0C) and apply it. */
+    /* Select the next active car-manager entry from the given player's slot (defaulting to sCurrentPlayerIndex) and apply it. */
     long carIndex;
     long startCarIndex;
     long playerIndex;
     long carCount;
     playerIndex = playerSlot;
-    if (playerSlot < 0) playerIndex = (long)lbl_8055AF0C;
+    if (playerSlot < 0) playerIndex = (long)sCurrentPlayerIndex;
     carIndex = GetPlayerCarIndex(playerIndex);
     startCarIndex = carIndex;
 loop:
@@ -820,7 +820,7 @@ loop:
     cameraSetWantedSubject(carIndex, playerIndex);
 }
 
-#define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
+#define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
 long GetPlayerCarIndex(long playerIndex) {
     /* Return the car-manager entry index at +0x64 of the given player's config (negative index means current player). */
@@ -853,14 +853,14 @@ long GetPlayerCarIndex(long playerIndex) {
 }
 /* Set the camera's wanted subject for a player, using the current player when the index is negative. */
 void fn_801E86E8(long subjectIndex, long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C
+#define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     cameraSetWantedSubject(subjectIndex, playerIndex);
 #undef CurrentPlayerIndex
 }
 
 long getPlayerConfigLong(long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
+#define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     /* Return the per-player long at +0x384 of the config block (negative index means current player). */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
@@ -872,14 +872,14 @@ long getPlayerConfigLong(long playerIndex) {
 extern unsigned char lbl_80487D00[];
 void *fn_801E8718(long playerIndex) {
     /* Return a pointer to the player's 0x38-byte entry (negative selects the current player). */
-    if (playerIndex < 0) playerIndex = (long)lbl_8055AF0C;
+    if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return lbl_80487D00 + playerIndex * 0x38;
 }
 
 /* Returns the float at +0x34 of a player's 0xE0-byte config record; a negative
  * index selects the current player. */
 float fn_801E8738(long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
+#define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(float *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x34);
@@ -894,7 +894,7 @@ float fn_801E8738(long playerIndex) {
     unsigned char *playerEntry;
     long result;
 
-    if (slot < 0) slot = (long)lbl_8055AF0C;
+    if (slot < 0) slot = (long)sCurrentPlayerIndex;
     playerEntry = (unsigned char *)lbl_80487D00 + slot * 0x38;
     stateFlags = *(long *)(playerEntry + 0x30);
     result = 1;
@@ -966,7 +966,7 @@ int getOverlayFadeValue(void) {
 
 float fn_801E8854(long playerIndex) {
     /* Return the float field at offset 0x54 of the indexed player's camera/viewport config; a negative index selects the current player. */
-    #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
+    #define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
     #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(float *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x54);
@@ -974,7 +974,7 @@ float fn_801E8854(long playerIndex) {
     #undef CurrentPlayerIndex
 }
 
-#define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
+#define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
 float getPlayerNearPlane(long playerIndex) {
     /* Return the float at +0x4C of the given player's config entry (negative index means current player). */
@@ -987,7 +987,7 @@ float getPlayerNearPlane(long playerIndex) {
 /* Returns the float at +0x50 of a player's 0xE0-byte config record; a negative
  * index selects the current player. */
 float getPlayerFarPlane(long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
+#define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(float *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x50);
@@ -998,7 +998,7 @@ float getPlayerFarPlane(long playerIndex) {
 /* Read a player's viewport rectangle (left/top/right/bottom) out of the
    per-player camera config table; a negative index means the current player. */
 void getPlayerViewportRect(long *outLeft, long *outTop, long *outRight, long *outBottom, long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
+#define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     long index = playerIndex;
     char *playerBase;
@@ -1018,7 +1018,7 @@ float GetPlayerSpeed(long playerIndex) {
     /* Multiply the player's speed field (+0x38 of the 0xE0-byte config entry, negative
        index selects the current player) by a scale factor from {1,1,2,2} chosen by
        racer count - 1. */
-#define CurrentPlayerIndex lbl_8055AF0C
+#define CurrentPlayerIndex sCurrentPlayerIndex
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
 #define sRacerCount lbl_8055EB2C /* racer count cached from the active race object at +0x394 */
 #define sSpeedScaleTable lbl_802F99F8 /* per-racer-count speed scales: 1, 1, 2, 2 */
@@ -1039,20 +1039,20 @@ float GetPlayerSpeed(long playerIndex) {
 #pragma scheduling on
 long GetPlayerEntryFlag(long playerIndex) {
     /* Return flag bit 0 of the player's 0x38-byte entry (negative selects the current player). */
-    if (playerIndex < 0) playerIndex = (long)lbl_8055AF0C;
+    if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30)) & 1;
 }
 
 long fn_801E897C(long playerIndex) {
     /* Return flag bit 1 of the player's 0x38-byte entry (negative selects the current player). */
-    if (playerIndex < 0) playerIndex = (long)lbl_8055AF0C;
+    if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30) >> 1) & 1;
 }
 
 /* Return flag bit 2 of the player's 0xE0-byte config entry at +0x6C (a
    negative index selects the current player). */
 long fn_801E89A4(long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C
+#define CurrentPlayerIndex sCurrentPlayerIndex
 #define sPlayerConfigs playerFrameData
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return (*(unsigned long *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x6C) >> 2) & 1;
@@ -1063,7 +1063,7 @@ long fn_801E89A4(long playerIndex) {
 /* Return flag bit 3 (interior-view enabled) of the player's 0xE0-byte config
    entry at +0x6C (a negative index selects the current player). */
 long fn_801E89C8(long playerIndex) {
-#define CurrentPlayerIndex lbl_8055AF0C
+#define CurrentPlayerIndex sCurrentPlayerIndex
 #define sPlayerConfigs     playerFrameData
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return (*(unsigned long *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x6C) >> 3) & 1;
@@ -1404,7 +1404,7 @@ void drawCourseModel(void) {
     extern double lbl_80562E10;
     extern float lbl_80562E18;
 #define sCarEntries gCarEffectIdTable        /* 8 car-manager slots */
-#define sCurrentPlayer lbl_8055AF0C     /* player this pass draws */
+#define sCurrentPlayer sCurrentPlayerIndex     /* player this pass draws */
 #define sOne lbl_80562DD4               /* 1.0f */
 #define sZero lbl_80562DBC              /* 0.0f */
 #define sScrollPeriod lbl_80562E10      /* 1.0: fmod period of the X scroll offset */
