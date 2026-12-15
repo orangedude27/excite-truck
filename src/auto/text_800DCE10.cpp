@@ -144,7 +144,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *, s32);
 extern "C" void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_80560ED0;
 extern char lbl_803208D4[];
-extern void fn_800D2DD4(void);
+extern void deleteCppObjectElement(void);
 #pragma push
 #pragma processor 750
 

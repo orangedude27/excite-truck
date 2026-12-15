@@ -85,7 +85,7 @@ extern "C" const char lbl_80320CFC[];
 extern "C" void MEMFreeToAllocator(int, void*);
 extern "C" void freeTexCoordAry(void*);
 extern "C" void __array_delete(void*, void*, int, int);
-extern "C" void fn_800D2DD4(void);
+extern "C" void deleteCppObjectElement(void);
 extern "C" void __dt__Q36nw4hbm3lyt4PaneFv(void*, int);
 extern "C" void fn_80128668(void*);
 extern "C" void *__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void *, void *);
@@ -118,7 +118,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
   __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(self, res);
   *((const char **) self) = lbl_80320CFC;
   arr = self + 0xE4;
-  fn_8002F53C(arr, (void *) fn_800D7F6C, (void *) fn_800D2DD4, 4, 4);
+  fn_8002F53C(arr, (void *) fn_800D7F6C, (void *) deleteCppObjectElement, 4, 4);
   fn_800D5978(arr - (-0x10));
   set8 = *((int *) (set + 8));
   f3 = *((f32 *) (res + 0x4C));
@@ -241,7 +241,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt6WindowFv(void* self, int shouldDelete) {
         }
         freeTexCoordAry(window + 0xF4);
         if (window + 0xE4 != 0)
-            __array_delete(window + 0xE4, (void *)fn_800D2DD4, 4, 4);
+            __array_delete(window + 0xE4, (void *)deleteCppObjectElement, 4, 4);
         __dt__Q36nw4hbm3lyt4PaneFv(self, 0);
         if (shouldDelete > 0)
             fn_80128668(self);

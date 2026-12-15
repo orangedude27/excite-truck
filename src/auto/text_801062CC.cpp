@@ -82,7 +82,7 @@ struct CharWriterFixedWidth {
     float fixedWidth;
 };
 extern "C" void __register_global_object(void *, void *, void *);
-extern "C" void fn_800D2DD4(void);
+extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
 extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
 extern "C" float lbl_80561150;
@@ -758,7 +758,7 @@ extern "C" void GXSetVtxAttrFmt(int, int, int, int, int);
 extern "C" void GXClearVtxDesc(void);
 extern "C" void GXSetVtxDesc(int, int);
 extern "C" void __register_global_object(void *, void *, void *);
-extern "C" void fn_800D2DD4(void);
+extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
 extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
 extern "C" float lbl_80561150;

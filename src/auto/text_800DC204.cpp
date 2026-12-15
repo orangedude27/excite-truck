@@ -1602,7 +1602,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36n
     extern void fn_800D7F78(void*);
     extern void* fn_8002F53C(void*, void (*)(s32*), s32 (*)(s32, s32), s32, s32);
     extern void fn_800D7F6C(s32*);
-    extern s32 fn_800D2DD4(s32, s32);
+    extern s32 deleteCppObjectElement(s32, s32);
     extern void Init__Q34nw4r3lyt8MaterialFv(void*);
     extern void* fn_800D9584(void*, const void*);
     extern void fn_800D86F0(void*, void*);
@@ -1708,7 +1708,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36n
 
     *(void**)self = lbl_8031FF08;
     fn_800D7F78(self + 0x18);
-    fn_8002F53C(self + 0x3C, fn_800D7F6C, fn_800D2DD4, 4, 4);
+    fn_8002F53C(self + 0x3C, fn_800D7F6C, deleteCppObjectElement, 4, 4);
     Init__Q34nw4r3lyt8MaterialFv(self);
     fn_800D9584(self, res);
     src = (const u8*)res + 0x14;
@@ -2178,7 +2178,7 @@ extern "C" void Init__Q34nw4r3lyt8MaterialFv(void *arg0) {
     *(unsigned int *)((char *)arg0 + 0x58) = 0;
 }
 extern "C" void __array_delete(void *, void *, s32, s32);
-extern "C" void fn_800D2DD4(void);
+extern "C" void deleteCppObjectElement(void);
 extern "C" s32 fn_80128668(void);
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, s32);
 extern "C" void *__dt__Q34nw4r3lyt8MaterialFv(void *this_, s32 deleteFlag) {
@@ -2201,7 +2201,7 @@ extern "C" void *__dt__Q34nw4r3lyt8MaterialFv(void *this_, s32 deleteFlag) {
             MEMFreeToAllocator(lbl_8055DDF0, data);
             *(void **)((u8 *)this_ + 0x58) = 0;
         }
-        __array_delete((u8 *)this_ + 0x3C, (void *)fn_800D2DD4, 4, 4);
+        __array_delete((u8 *)this_ + 0x3C, (void *)deleteCppObjectElement, 4, 4);
         if ((u8 *)this_ + 0x18 != 0) {
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv((u8 *)this_ + 0x18, 0);
         }

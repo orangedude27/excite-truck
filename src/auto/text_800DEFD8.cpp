@@ -142,7 +142,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
     extern const char lbl_80320560[];
     extern void *lbl_8055DDF0;
     extern f32 lbl_80560ED0;
-    extern void fn_800D2DD4(void);
+    extern void deleteCppObjectElement(void);
     struct TextBoxVTable {
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
         virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
@@ -176,7 +176,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
 
     __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(this_, res);
     *(void **)self = (void *)lbl_803208D4;
-    fn_8002F53C(self + 0xD8, (void *)fn_800D7F6C, (void *)fn_800D2DD4, 4, 2);
+    fn_8002F53C(self + 0xD8, (void *)fn_800D7F6C, (void *)deleteCppObjectElement, 4, 2);
 
     count = ((u32)*(const u16 *)(textBoxRes + 0x4C) >> 1) & 0xFFFF;
     f32 zero = lbl_80560ED0;
@@ -277,7 +277,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *, s32);
 extern "C" void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_80560ED0;
 extern char lbl_803208D4[];
-extern void fn_800D2DD4(void);
+extern void deleteCppObjectElement(void);
 #pragma push
 #pragma processor 750
 extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
@@ -331,7 +331,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
             *(void **)(self + 0x28) = 0;
         }
         ((TextBox *)arg0)->m24();
-        __array_delete(self + 0xD8, fn_800D2DD4, 4, 2);
+        __array_delete(self + 0xD8, deleteCppObjectElement, 4, 2);
         __dt__Q36nw4hbm3lyt4PaneFv(arg0, 0);
         if (arg1 > 0)
             ((s32 (*)(void *))fn_80128668)(arg0);
