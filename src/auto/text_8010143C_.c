@@ -37,7 +37,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED108 = initMemorySoundArchive;
 /* Static constructor for this module's global MemorySoundArchive: build its
  * empty link list (size cleared, sentinel self-linked) and register the
  * archive's destructor with the C++ runtime. */
-void initMemorySoundArchive(void) {
+/* Static constructor for the global MemorySoundArchive: self-links its empty list and registers its destructor. */ void initMemorySoundArchive(void) {
     void* selfNode = &gSoundArchive[ARCHIVE_NEXT];
     *(void**)&gSoundArchive[ARCHIVE_NEXT] = 0;
     *(void**)&gSoundArchive[ARCHIVE_PREV] = 0;
