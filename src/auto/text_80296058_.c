@@ -4,7 +4,7 @@
 /* No-op per-entry constructor for the 8-entry, 0x184-byte pool that
  * initTruckLightPool sets up at truckLightQueue via fn_8002F53C; entries need no
  * initialisation in this build. */
-void fn_80296058(void) {
+void truckLightEntryCtor(void) {
 }
 
 /* No-op subsystem init hook, called from initTransientWorldSystems's setup sequence
