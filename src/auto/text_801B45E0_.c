@@ -378,9 +378,10 @@ int hasReplayFrames(char *queue) {
     return result;
 }
 
-int getReplayQueueFrameTick(int queue) {
-    /* Return the tick of the replay queue's current frame (its base tick): the first field of the frame at the FramePool's current index. */
-    return *fn_801B479C(queue + 4, fn_801B47AC(queue + 4));
+int getReplayQueueFrameTick(int queueState) {
+    /* Return the tick of the replay queue's current frame: the first field of the 12-byte
+     * ReplayFrame at the frame pool's current index (pool object at queueState+4). */
+    return *fn_801B479C(queueState + 4, fn_801B47AC(queueState + 4));
 }
 
 int fn_801B4BDC(int arg0);
