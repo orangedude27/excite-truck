@@ -2725,7 +2725,7 @@ typedef struct DvdStream {
     void *roundSize;       /* 0x08 fn_8011AC04: round a read size up to a 32 KiB block */
     void *setBuffer;       /* 0x0C dvdStreamSetBuffer: give the stream its ring buffer */
     void *poll;            /* 0x10 dvdStreamPoll: pump the drive and report the stream state */
-    void *close;           /* 0x14 fn_8011AC84 */
+    void *close;           /* 0x14 dvdStreamClose */
     void *setPause;        /* 0x18 dvdStreamSetPause */
     char pad_1C[4];
     s32 error;             /* 0x20 set when a read came up short */
@@ -3176,7 +3176,7 @@ s32 fn_8011AC04(s32 stream, s32 size) {
 extern f32 gPackedFloatScales[];
 extern void dvdStreamCancel(void *);
 /* Close a DVD stream: cancel any in-flight read, then DVDClose the file unless the caller supplied it (keepOpen). */
-void fn_8011AC84(void *arg0) {
+void dvdStreamClose(void *arg0) {
     DvdStream *stream = (DvdStream *)arg0;
     dvdStreamCancel(stream);
     if (stream->keepOpen == 0) {
@@ -3189,7 +3189,7 @@ extern u32 fn_8011A8FC(void *, s32, s32, void *, u32);
 extern s32 fn_8011AC04(s32, s32);
 extern void dvdStreamSetBuffer(void*, s32, s32, s32, s32);
 extern s32 dvdStreamPoll(DVDFileInfo*);
-extern void fn_8011AC84(void*);
+extern void dvdStreamClose(void*);
 extern s32 dvdStreamSetPause(void*, s32);
 s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     s32 entry;
@@ -3237,7 +3237,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     ((void**)arg0)[2] = fn_8011AC04;
     ((void**)arg0)[3] = dvdStreamSetBuffer;
     ((void**)arg0)[4] = dvdStreamPoll;
-    ((void**)arg0)[5] = fn_8011AC84;
+    ((void**)arg0)[5] = dvdStreamClose;
     ((void**)arg0)[6] = dvdStreamSetPause;
     return 1;
 }
@@ -7159,69 +7159,49 @@ void fftSplitRecursiveMirror(s32 length, void *data, s32 twiddleOffset, void *tw
     }
     fftSplitLeafMirror(length, data, twiddleOffset, twiddleBase);
 }
-#pragma scheduling reset
+#pragma scheduling 750
 void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
 {
   s32 n = arg0 >> 2;
-  f32 *a = (f32 *) arg1;
-  f32 *w = (f32 *) arg3;
+  f32 *a = (f32 *)arg1;
+  f32 *w = (f32 *)arg3;
   s32 k;
   s32 m;
-  f32 *pa;
   s32 step;
+
   while (n > 0x80)
   {
-    f32 *pb;
-    m = n;
-    pa = w + (arg2 - (n >> 1));
-    pb = w + (arg2 - n);
-    for (; m < arg0; m *= 4)
+    for (m = n; m < arg0; m *= 4)
     {
       step = m * 4;
       for (k = m - n; k < arg0; k += step)
       {
-        fftApplyTwiddles(n, (volatile f32 *) (a + k), pa);
-        fftApplyConjTwiddles(n, a + (m + k), pb);
-        fftApplyTwiddles(n, (volatile f32 *) (a + (k + (m * 2))), pa);
+        fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[arg2 - (n >> 1)]);
+        fftApplyConjTwiddles(n, &a[m + k], &w[arg2 - n]);
+        fftApplyTwiddles(n, (volatile f32 *)&a[k + m * 2], &w[arg2 - (n >> 1)]);
       }
-
     }
-
-    fftApplyTwiddles(n, (volatile f32 *) (a + (arg0 - n)), pa);
+    fftApplyTwiddles(n, (volatile f32 *)&a[arg0 - n], &w[arg2 - (n >> 1)]);
     n >>= 2;
   }
 
+  for (m = n; m < arg0; m *= 4)
   {
-    f32 *pb;
-    m = n;
-    pa = w + (arg2 - (n >> 1));
-    pb = w - (-(arg2 - n));
-    for (; m < arg0; m *= 4)
+    step = m * 4;
+    for (k = m - n; k < arg0; k += step)
     {
-      step = m * 4;
-      for (k = m - n; k < arg0; k += step)
-      {
-        f32 *q;
-        fftApplyTwiddles(n, (volatile f32 *) (a + k), pa);
-        fftSplitCore(n, a + k, arg2, w);
-        q = a + (m + k);
-        fftApplyConjTwiddles(n, q, pb);
-        fftSplitCoreMirror(n, q, arg2, w);
-        q = a + (k + (m * 2));
-        fftApplyTwiddles(n, (volatile f32 *) q, pa);
-        fftSplitCore(n, q, arg2, w);
-      }
-
-    }
-
-    {
-      f32 *q = a + (arg0 - n);
-      fftApplyTwiddles(n, (volatile f32 *) q, pa);
-      fftSplitCore(n, q, arg2, w);
+      fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[arg2 - (n >> 1)]);
+      fftSplitCore(n, &a[k], arg2, w);
+      fftApplyConjTwiddles(n, &a[m + k], &w[arg2 - n]);
+      fftSplitCoreMirror(n, &a[m + k], arg2, w);
+      fftApplyTwiddles(n, (volatile f32 *)&a[k + m * 2], &w[arg2 - (n >> 1)]);
+      fftSplitCore(n, &a[k + m * 2], arg2, w);
     }
   }
+  fftApplyTwiddles(n, (volatile f32 *)&a[arg0 - n], &w[arg2 - (n >> 1)]);
+  fftSplitCore(n, &a[arg0 - n], arg2, w);
 }
-
+#pragma scheduling reset
 void fftSplitLeafMirror(s32 n, void *data, s32 index, void *table) {
     s32 size, half;
     s32 step, i, di, step8;
