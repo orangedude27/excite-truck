@@ -801,11 +801,11 @@ void drawTexturedScreenQuad(float u0, float v0, float u1, float v1, int left, in
 
 #pragma dont_inline on
 /* Draw a full-screen quad from (0,0) to the current screen width/height in the given color. */
-void drawFullscreenQuad(int color) {
+/* Begin a default ortho draw pass, draw a solid quad over the whole screen in fillColor, then end the pass. */ void drawFullscreenQuad(int fillColor) {
 #define screenWidth sScreenWidth
 #define screenHeight sScreenHeight
     DrawList_beginOrthoDefault();
-    drawSolidScreenQuad(0, 0, screenWidth, screenHeight, color);
+    drawSolidScreenQuad(0, 0, screenWidth, screenHeight, fillColor);
     DrawList_endOrtho();
 #undef screenHeight
 #undef screenWidth
