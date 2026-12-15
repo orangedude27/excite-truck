@@ -1353,29 +1353,26 @@ __repair_addr = (char *)((char *)arg0 + 0xEC);
     initUiStunParts();                     /* the two UI cameras */
 }
 
+/* Tear down the shared UI/resource state once the last user of the screen's
+ * named-string table is gone: shut down the active UI view (if there is one),
+ * then free the stun-part effect, the alarm object, the cached texture
+ * resources and the model name-override table. */
 void shutdownUiResources(void) {
-    #define resetUiSubsystems  runUIFallbackCleanup
-    #define resetViewState     fn_80252BC8
-    #define freeStunParts      shutdownUiStunPartEffect
-    #define releaseAlarmObject fn_801EFF70
-    #define releaseCachedRes   releaseCachedResources
-    #define resetCarModelFlag  mrModelClearNameOverrides
     extern u8 sCurrentUiView;
-    /* Tear down the active UI view (if any), then free all cached UI and resource state. */
+    extern void runUIFallbackCleanup(void);
+    extern void fn_80252BC8(void);
+    extern void shutdownUiStunPartEffect(void);
+    extern void fn_801EFF70(void);
+    extern void releaseCachedResources(void);
+    extern void mrModelClearNameOverrides(void);
     if (sCurrentUiView != 0) {
-        resetUiSubsystems();
-        resetViewState();
+        runUIFallbackCleanup();
+        fn_80252BC8();
     }
-    freeStunParts();
-    releaseAlarmObject();
-    releaseCachedRes();
-    resetCarModelFlag();
-    #undef resetUiSubsystems
-    #undef resetViewState
-    #undef freeStunParts
-    #undef releaseAlarmObject
-    #undef releaseCachedRes
-    #undef resetCarModelFlag
+    shutdownUiStunPartEffect();
+    fn_801EFF70();
+    releaseCachedResources();
+    mrModelClearNameOverrides();
 }
 
 /* Initialize a UI car-model object: store param at +0x120, install vtables, clear state, and run base init. */
