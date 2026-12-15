@@ -29176,7 +29176,7 @@ enum {
     EUART_ERROR_FATAL,  // __EUARTLastErrorCode: init did not finish
     EUART_ERROR_INVALID,// not enabled / not initialised / EXI busy
     EUART_ERROR_BUSY,   // the EXI peripheral could not be selected
-};
+} EUARTError;
 
 enum {
     EUART_EXI_CHAN = 0,  // EXI_CHAN_0
