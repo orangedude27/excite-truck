@@ -366,7 +366,7 @@ extern "C" void shutdownWaterSystem(void) {
     }
 }
 #pragma cplusplus reset
-int fn_802BF4B0(int object, int deleteFlag) {
+int releaseObjectIfDeleting(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
