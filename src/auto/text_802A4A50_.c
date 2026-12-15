@@ -888,7 +888,7 @@ void initSnowEmitter(void *emitter) {
 extern f32 lbl_8056488C;
 extern void *fn_801E8718();
 extern void fn_802A62CC(void *, s32);
-extern s32 fn_801E8758(s32);
+extern s32 checkPlayerEntryFlags(s32);
 extern f32 PSVECDotProduct(f32 *, f32 *);
 extern void fn_802A6470(void *, f32 *, f32 *, f32);
 extern void fn_802A6838(void *);
@@ -964,7 +964,7 @@ void fn_802A5CA4(void *arg0)
     obj->scaled[1] = obj->base[1] * scale;
     obj->scaled[2] = obj->base[2] * scale;
   }
-  if (fn_801E8758(obj->model) == 0)
+  if (checkPlayerEntryFlags(obj->model) == 0)
   {
     f32 *m = (f32 *) w.matrix;
     w.transformed[0] = obj->pos[0] - m[9];
@@ -1384,7 +1384,7 @@ void fn_802A6A7C(void *arg0)
       obj->axis[2] = (m[8] * in[2]) + ((in[0] * ((float) m[6])) + (((0, m[0, 7])) * in[1]));
     }
   }
-  if (!fn_801E8758(obj->model))
+  if (!checkPlayerEntryFlags(obj->model))
   {
     f32 s;
     f32 dx = obj->pos[0] - m[9];

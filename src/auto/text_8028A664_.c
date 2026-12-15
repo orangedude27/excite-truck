@@ -1113,7 +1113,7 @@ void fn_8028BD5C(s32 effectList) {
 
 extern s32 getCurrentPlayerIndex(void);
 extern void *fn_801E8718(void);
-extern s32 fn_801E8758(s32);
+extern s32 checkPlayerEntryFlags(s32);
 extern void fn_8028C11C(void *, s32 *, s32 *);
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
@@ -1148,7 +1148,7 @@ extern f32 fn_802C9A4C(f32);
     if (*(s32 *)(emitter + 4) > 0) {
         f32 saved = fn_802C9A4C(*(f32 *)(emitter + 0x18));
         DrawList_ResetAndBeginMode2(*(s32 *)(emitter + 0x14));
-        if (fn_801E8758(playerIndex) == 0)
+        if (checkPlayerEntryFlags(playerIndex) == 0)
             fn_8028C11C((void *)emitter, (s32 *)&transform, (s32 *)(emitter + playerIndex * 0x30 + 0x1C));
         else
             fn_8028C11C((void *)emitter, (s32 *)&transform, (s32 *)&transform);

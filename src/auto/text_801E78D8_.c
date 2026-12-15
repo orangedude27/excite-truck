@@ -889,7 +889,7 @@ float fn_801E8738(long playerIndex) {
 
 #pragma scheduling off
 /* Returns 1 when a flag bit is set or the compared bits differ for the indexed player entry (negative uses current player). */
-long fn_801E8758(long playerIndex) {
+long checkPlayerEntryFlags(long playerIndex) {
     long flags;
     unsigned char *entry;
     long result;
