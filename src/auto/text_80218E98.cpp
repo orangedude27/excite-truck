@@ -3267,7 +3267,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     }
 }
 
-extern "C" s32 fn_8021D1B0(void *widget) {
+extern "C" s32 getChoiceListDisplayState(void *widget) {
     /* Status query: 0 if no status pointer is set, 4 if the +0x1B flag is clear,
      * otherwise 1 when the pointed-to status equals the +0x2C0 expected value. */
     s32 *statusPtr = *(s32 **)((u8 *)widget + 0x2BC);
