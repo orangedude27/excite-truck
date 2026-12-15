@@ -551,11 +551,12 @@ void fn_801E6E9C(AnimPlayer *obj, float dt)
     MRModel_SubmitInstanceAt(*(s32*)animNode, scratch, entryId, -1);
 }
 #pragma scheduling reset
-s32 isAnimClipFinished(void *arg0) {
-#define mCurrentEntry ((u8 *)arg0 + 0x10)
-#define mIndex ((u8 *)arg0 + 0x18)
-#define mTime ((u8 *)arg0 + 0x38)
-    /* Return non-zero when the current entry is valid and its index/time thresholds are reached. */
+s32 isAnimClipFinished(void *player) {
+#define mCurrentEntry ((u8 *)player + 0x10)
+#define mIndex ((u8 *)player + 0x18)
+#define mTime ((u8 *)player + 0x38)
+    /* True when the animation player's current clip has ended: it has data,
+     * its frame reached the clip's count and its time the clip's endTime. */
     s32 result;
     s32 *entry;
     entry = *(s32 **)mCurrentEntry;
