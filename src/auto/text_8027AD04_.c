@@ -9,7 +9,7 @@
 #include <macros.h>
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern int lbl_8055F640;
+extern int gTeamRegistryDtorNode;
 extern int lbl_804A433C[];
 extern int gTeamRegistryDtorLink[];
 extern void deleteObjectIfFlagged(void);
@@ -17,7 +17,7 @@ extern void deleteObjectIfFlagged(void);
 #pragma opt_propagation off
 /* Initialize the global object at lbl_804A433C and register its destructor. */
 void initTeamRegistry(void) {
-    fn_8000D838(&lbl_8055F640);
+    fn_8000D838(&gTeamRegistryDtorNode);
     lbl_804A433C[12] = 0;
     __register_global_object((void *)lbl_804A433C, (void *)deleteObjectIfFlagged, (void *)&gTeamRegistryDtorLink[0]);
 }
