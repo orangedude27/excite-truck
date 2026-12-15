@@ -6399,7 +6399,7 @@ extern "C" s32 rayCastTrackMesh(Vec *origin, Vec *dir, f32 *ioDist, Vec *normalO
     return 0;
 }
 
-extern "C" s32 fn_801A4F00(s32 object, s32 shouldDestroy) {
+extern "C" s32 deleteObjectIfDeleting31(s32 object, s32 shouldDestroy) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
     if (object != 0 && shouldDestroy > 0) {
