@@ -305,7 +305,7 @@ extern s32 fontGlyphHeight(s32);
 extern s32 gDefaultUiFont;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
-/* The UI's 9-slice frame art set: fn_8000F498 opens it by name, drawUiFrameAlt
+/* The UI's 9-slice frame art set: openFrameArt opens it by name, drawUiFrameAlt
  * lays its nine pictures as a frame, shutdownFrameArt releases it. */
 extern s32 lbl_8055D4D4;
 #define frameArtSet lbl_8055D4D4
@@ -314,13 +314,13 @@ extern s32 lbl_8055D4D4;
  * (forwarded in r3 from the UI config table) and stores its handle in
  * frameArtSet for later use by drawUiFrameAlt / shutdownFrameArt.
  */
-void fn_8000F498(const char *name) {
+void openFrameArt(const char *name) {
     frameArtSet = ArtSetGet(name);
 }
 #undef frameArtSet
 
 /* Shuts the UI frame art down: drops this module's reference to the 9-slice
- * frame art set that fn_8000F498 cached at startup (ArtSetGet opens it by
+ * frame art set that openFrameArt cached at startup (ArtSetGet opens it by
  * name, drawUiFrameAlt lays its nine pictures as the frame) and clears the slot,
  * so the art set is freed once nothing else holds it.  Called by the UI module's
  * shutdown shutdownUiModule. */
@@ -519,7 +519,7 @@ u32 __repair_phase_id;
     ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
     ((void (*)(s32))loadHudIconArtSet)((s32)(base + 0x228));
     ((void (*)(s32))loadContinuePromptArtSet)((s32)(base + 0x238));
-    ((void (*)(s32))fn_8000F498)((s32)(base + 0x244));
+    ((void (*)(s32))openFrameArt)((s32)(base + 0x244));
     dashFont = loadFontTexture((s32)(base + 0x250));
     saveDataObject = (UnkF22C *)createSaveObject((s32)(base + 0x260));
     count = getRecordEntryCount();
