@@ -132,9 +132,11 @@ typedef struct Obj { void **vtable; } Obj;
     return object;
 }
 
+/* Deleting-destructor helper: free the object with operator delete when deleteFlag is set, then return it. */
 s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668();
+    if (object != 0 && deleteFlag > 0) {
+        fn_80128668((void *)object);
+    }
     return object;
 }
 
