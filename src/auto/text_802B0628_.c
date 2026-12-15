@@ -62,7 +62,7 @@ void fn_802B111C(void *);
 void callWithCallback(void (*)(void *), void *);
 extern char isSoftWaterMapPresent(void);
 void registerDebugCounter(void *, void *);
-void fn_802B0710(void);
+void initBlockPoolManager(void);
 /* Register texture `name` (scene id 0) when it resolves to a registered resource; otherwise return the invalid handle -2. */ int loadTextureByName(int name) {
     /* If arg0 is non-null and fn_8012C33C() is active, load via RegisterTextureByName(arg0, 0);
        otherwise return -2. */
@@ -113,7 +113,7 @@ extern char lbl_8034A27C[];
 extern int lbl_8055CD88;
 #pragma push
 #pragma scheduling 603
-void fn_802B0710(void)
+void initBlockPoolManager(void)
 {
   void *obj;
   int *fields;
@@ -216,7 +216,7 @@ void fn_802B0914(void) {
     /* Register the "last-gmat-tris" and "last-wmap-tris" entries, then build the pool manager. */
     registerDebugCounter(lbl_8034A0B4, &lbl_8055F998);
     registerDebugCounter(lbl_8034A0C4, &lbl_8055F99C);
-    fn_802B0710();
+    initBlockPoolManager();
 }
 #pragma scheduling on
 extern void *destroyMaterialRow(void *, int);
