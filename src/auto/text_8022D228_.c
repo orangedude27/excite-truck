@@ -13,7 +13,7 @@ extern float lbl_805635C4;
 
 extern char *strcpy(char *, const char *);
 void fn_80128668(void);
-extern char *fn_8022D82C(void *, int, int);
+extern char *UITable_GetCell(void *, int, int);
 extern char *strncpy(char *, const char *, unsigned long);
 extern double fabs(double);
 extern float s_floatEpsilon[];
@@ -180,7 +180,7 @@ void uiTableClear(UITable *table) {
 #pragma push
 #pragma dont_inline on
 /* Returns a pointer to the text buffer cell at (row, column) of a UITable. */
-char *fn_8022D82C(void *table, int row, int column) {
+char *UITable_GetCell(void *table, int row, int column) {
     return ((UITable *)table)->text +
            row * ((UITable *)table)->rowSize +
            ((UITable *)table)->columnStarts[column];
@@ -192,7 +192,7 @@ char *fn_8022D82C(void *table, int row, int column) {
  * if outTag is non-null, stores the cell's signed tag byte there.
  */
 char *UITable_ReadCellText(void *arg0, int row, int column, int *outTag) {
-    char *cell = fn_8022D82C(arg0, row, column);
+    char *cell = UITable_GetCell(arg0, row, column);
     if (outTag != 0) *outTag = (signed char)*cell;
     return cell + 1;
 }
@@ -202,7 +202,7 @@ char *UITable_ReadCellText(void *arg0, int row, int column, int *outTag) {
    text up to the column's capacity, grow the used row count, and bump the change
    counter so readers know the table was modified. */
 void UITable_WriteCell(UITable *table, int row, int column, const char *text, signed char tag) {
-    char *cell = fn_8022D82C(table, row, column);
+    char *cell = UITable_GetCell(table, row, column);
     int nextRow = row + 1;
     int capacity;
     if (nextRow > table->rowsUsed) table->rowsUsed = nextRow;
@@ -554,7 +554,7 @@ void fn_8022DF48(void *gauge) {
     *valuePtr = min;
 }
 
-extern char *fn_8022D82C(void *, int, int);
+extern char *UITable_GetCell(void *, int, int);
 extern char *strncpy(char *, const char *, unsigned long);
 extern double fabs(double);
 /* Returns nonzero while an int gauge's value has not reached its max (+0x0C),
