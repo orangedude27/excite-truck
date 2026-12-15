@@ -21622,7 +21622,7 @@ void l2cu_process_peer_cfg_req(void *arg0, void *arg1) {
 #define l2cu_save_peer_cfg_rsp_qos l2cu_save_cfg_qos
 /* L2CAP config state machine: on the peer's config response, save the 24-byte
    QoS flow spec into the CCB's our_qos when the response carries a QoS option. */
-void l2cu_save_cfg_qos(void *p_ccb, void *p_cfg) {
+/* On the peer's config response, save the 24-byte QoS flow spec into the CCB's our_qos when the response carries a QoS option. */ void l2cu_save_cfg_qos(void *p_ccb, void *p_cfg) {
     tL2C_CCB_VIEW *ccb = (tL2C_CCB_VIEW *)p_ccb;
     tL2CAP_CFG_INFO *cfg = (tL2CAP_CFG_INFO *)p_cfg;
     if (cfg->qos_present != 0) {
