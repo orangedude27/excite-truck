@@ -133,7 +133,7 @@ extern "C" void *fn_8002F53C(void *, void *, void *, s32, s32);
 extern "C" void fn_800D7F6C(s32 *);
 extern "C" void *__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void *, const void *);
 extern "C" void *__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(void *, const void *, const void *);
-extern "C" void *fn_80107FE4(void *);
+extern "C" void *__ct__Q36nw4hbm2ut7ResFontFRCQ36nw4hbm2ut7ResFont(void *);
 extern "C" s32 SetResource__Q36nw4hbm2ut7ResFontFPv(void *, void *);
 #pragma push
 #pragma small_data off

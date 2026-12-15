@@ -380,7 +380,7 @@ get_next:
 #pragma pop
 /* nw4hbm::ut::ResFont::ResFont(): initialize a ResFont in place by running the
    detail::ResFontBase base constructor, then install the ResFont vtable. */
-extern "C" void* fn_80107FE4(void* self, const void* baseInitArg) {
+extern "C" void* __ct__Q36nw4hbm2ut7ResFontFRCQ36nw4hbm2ut7ResFont(void* self, const void* baseInitArg) {
 #define ResFontBase_ctor constructResFontBase /* nw4hbm::ut::detail::ResFontBase::ResFontBase */
 #define ResFont_vtable lbl_803290E8
     ResFontBase_ctor(self, baseInitArg);
