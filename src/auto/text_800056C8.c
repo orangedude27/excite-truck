@@ -1811,12 +1811,12 @@ extern s32 handleGlobalKeyInput(void);
     return object;
 }
 
-s32 freeObjectIfFlagged(s32 value, s32 count) {
+/* CodeWarrior delete-destructor helper: when the object is non-null and deleteFlag is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectIfFlagged(s32 object, s32 deleteFlag) {
     /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
-    if (value != 0 && count > 0) {
+    if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return value;
+    return object;
 }
 
 s32 fn_80007764(s32 object, s32 shouldDestroy) {
