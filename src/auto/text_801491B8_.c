@@ -5885,13 +5885,15 @@ s32 fn_8015610C(void *cursor) {
     return (s32)base + index * 0xF8;
 }
 
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
 s32 deleteObjectIfRequested(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+    /* Free the object through operator delete when deleteFlag is positive, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
+#undef freeCppObject
 
 s32 deleteTextEntryRecord(s32 arg0, s32 arg1);
 /* Initialize two art-anim manager slots and load the bonanza config. */
