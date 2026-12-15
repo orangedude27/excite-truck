@@ -557,6 +557,7 @@ ut::Color* Material::GetMatColAry() {
     return detail::ConvertOffsToPtr<ut::Color>(mpGXMem, CalcOffsetMatColAry(mGXMemCap));
 }
 
+// Returns the material's TEV swap mode array resolved from its stored GX-memory offset.
 const TevSwapMode* Material::GetTevSwapAry() const {
     return detail::ConvertOffsToPtr<TevSwapMode>(mpGXMem, CalcOffsetTevSwapAry(mGXMemCap));
 }
