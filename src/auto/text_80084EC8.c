@@ -452,7 +452,7 @@ extern void fn_80085384(u8 *, u8);
 extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
-extern void btsndHcicWriteClassOfDevice();
+extern void btsndHcicWriteClassOfDevice(u8 *, u8 *);
 extern void fn_800869CC(void);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern s32 SCCheckStatus(void);
