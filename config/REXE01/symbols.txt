@@ -4312,7 +4312,7 @@ UpdateLoadingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFQ66nw4hbm3snd6detail10
 UpdateBufferAllPlayers__Q46nw4hbm3snd6detail10StrmPlayerFv = .text:0x800FC418; // type:function size:0x78
 UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC490 = .text:0x800FC490; // type:function size:0x78
 StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508 = .text:0x800FC508; // type:function size:0xB0
-fn_800FC5B8 = .text:0x800FC5B8; // type:function size:0x40
+setStrmPlayerMainOutVolume = .text:0x800FC5B8; // type:function size:0x40
 fn_800FC5F8 = .text:0x800FC5F8; // type:function size:0x8
 fn_800FC600 = .text:0x800FC600; // type:function size:0x40
 fn_800FC640 = .text:0x800FC640; // type:function size:0x8
