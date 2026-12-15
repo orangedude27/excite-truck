@@ -28,7 +28,7 @@ __declspec(section ".data") extern int sunIntensityNameStr, sunIntensityVtable, 
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033AA90;
 #pragma pop
-extern int lbl_8055B124, skyAllocTag;
+extern int sunAllocTag, skyAllocTag;
 extern float lbl_80562F40, lbl_80562F44;
 extern const char lbl_8033ABA0[];
 extern const char lbl_8033AB3C[];
@@ -173,7 +173,7 @@ void *fn_801F1DE4(void) {
 #pragma small_data off
 void createSun(void) {
     /* Allocate and initialize a Sun object (0x14 bytes, vtable lbl_8033A8F8). */
-    #define kSunAllocTag   lbl_8055B124
+    #define kSunAllocTag   sunAllocTag
     #define vtbl_Sun       lbl_8033A8F8
 
     void *p = operatorNew(0x14, &kSunAllocTag);
