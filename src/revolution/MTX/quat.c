@@ -12,7 +12,7 @@
 // 0.5f and 3.0f live in the shared sdata2 pool (as in vec.c); naming the pool's
 // labels keeps this file's own .sdata2 empty, the way its object was built.
 extern const f32 kVecMathHalf; // 0.5f
-extern const f32 lbl_80560C6C; // 3.0f
+extern const f32 kVecMathThree; // 3.0f
 
 asm void PSQUATMultiply(register const Quaternion* a, register const Quaternion* b,
                         register Quaternion* prod) {
@@ -32,7 +32,7 @@ asm void PSQUATMultiply(register const Quaternion* a, register const Quaternion*
     fcmpu cr0, f4, f1
     beqlr                           // coincident points: return 0.0f
     frsqrte f0, f1                  // f0 ~= 1 / sqrt(dist^2)
-    lfs f4, lbl_80560C6C            // f4 = 3.0f
+    lfs f4, kVecMathThree            // f4 = 3.0f
     fmuls f2, f0, f0                // f2 = rsqrt^2
     fmuls f0, f0, f3                // f0 = rsqrt * 0.5
     fnmsubs f2, f2, f1, f4          // f2 = 3 - dist^2 * rsqrt^2

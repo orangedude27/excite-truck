@@ -1,10 +1,10 @@
 #include <revolution/MTX.h>
 
-// 0.5f / 3.0f live in the shared sdata2 pool (kVecMathHalf / lbl_80560C6C,
+// 0.5f / 3.0f live in the shared sdata2 pool (kVecMathHalf / kVecMathThree,
 // owned by an auto data unit). Referencing them as externs keeps vec.o
 // pure-.text, matching the reference TU.
 extern const f32 kVecMathHalf; // 0.5f
-extern const f32 lbl_80560C6C; // 3.0f
+extern const f32 kVecMathThree; // 3.0f
 
 /* Normalize the 3D vector in into out using paired-single instructions and one Newton-Raphson reciprocal-square-root refinement. */
 void PSVECNormalize(register const Vec* in, register Vec* out) {
@@ -15,7 +15,7 @@ void PSVECNormalize(register const Vec* in, register Vec* out) {
     register f32 work0, work1, work2;
 
     c_half = kVecMathHalf;
-    c_three = lbl_80560C6C;
+    c_three = kVecMathThree;
 
     // clang-format off
     asm {
@@ -84,7 +84,7 @@ f32 PSVECMag(register const Vec* v) {
     // Estimate reciprocal square root
     rsqrt = __frsqrte(dot);
 
-    c_three = lbl_80560C6C;
+    c_three = kVecMathThree;
     // clang-format off
     asm {
         // Refine estimate using Newton-Raphson method
