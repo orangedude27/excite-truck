@@ -60,7 +60,7 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
 #pragma pop
 #define kFrameName lbl_8055C9B8  // .sdata: "frame", the name of an opening frame entry
 // True when a parsed list entry's virtual name is "frame" (case-insensitive).
-extern "C" int fn_802962CC(void *entry) {
+extern "C" int isFrameEntry(void *entry) {
     class NameNode {
     public:
         virtual char *getName();
@@ -453,7 +453,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
             for (;;) {
                 node = iterator->get(frameCount + otherCount);
                 if (node == 0) break;
-                if (fn_802962CC(node) != 0) {
+                if (isFrameEntry(node) != 0) {
                     frameCount++;
                 } else {
                     if (fn_80296308(node) != 0) {
@@ -482,7 +482,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
                 while (valid != 0) {
                     void *frameNode = iterator->get(index);
                     if (frameNode == 0) break;
-                    if (fn_802962CC(frameNode) != 0) {
+                    if (isFrameEntry(frameNode) != 0) {
                         if (fn_802964EC((char *)*(void **)((char *)book + 0x24) + dstOffset - skipped, frameNode, defaultFrame) == 0) {
                             valid = 0;
                         }
