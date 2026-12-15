@@ -145,7 +145,7 @@ float fn_80135278(float *a, float *b, float *c) {
 #pragma dont_inline off
 
 /* RealName: PathFollower_ResetState. Restore a path follower's sample/tuning fields to defaults: 0.0f throughout and 1.0f at +0x10. */
-void fn_80135354(Unk_80135278 *arg0) {
+void resetPathFollowerState(Unk_80135278 *arg0) {
     float one, zero;
     zero = lbl_80561320;
     one = lbl_80561324;
@@ -164,9 +164,9 @@ void fn_80135354(Unk_80135278 *arg0) {
 
 #pragma dont_inline on
 /* RealName: PathFollower_Reset. Reinitialize a path follower: reset its sample
- * and tuning fields via fn_80135354, then clear the field at +0x30. */
+ * and tuning fields via resetPathFollowerState, then clear the field at +0x30. */
 void fn_80135390(Unk_80135278 *follower) {
-    fn_80135354(follower);
+    resetPathFollowerState(follower);
     follower->unk_30 = 0;
 }
 #pragma dont_inline off
@@ -586,7 +586,7 @@ void samplePathAhead(PathSample *sample, void *follower, float distance) {
  * return 2 to indicate no update was needed. */
 /* Set the path follower's active resource; on change, reset follower state, store the resource, and return 0/1 (cleared/selected), or 2 when unchanged. */ s32 setPathFollowerResource(Unk_80135278 *follower, s32 resource) {
     if ((unsigned long)resource != (unsigned long)follower->unk_2c) {
-        fn_80135354(follower);
+        resetPathFollowerState(follower);
         follower->unk_2c = resource;
         switch (resource) {
         default:
