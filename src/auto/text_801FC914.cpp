@@ -137,7 +137,7 @@ void updatePathPools(void*, float);
     void* operatorNew(int, const char*);
     void fn_8002F53C(void*, void*, void*, int, int);
     void addSmallDronePathSegment(void*, int, int);
-    void fn_801FF6A4(void*);
+    void installDronePoolTable(void*);
     void MlistAddDrawEntry(int, void*);
     void addLargeDronePathSegment(void*, int, int);
     void fn_801FF0D4(void*);
@@ -1588,7 +1588,7 @@ found:
             *(void **)manager = (void *)lbl_8033B880;
             fn_8002F53C((char *)manager + 4, (void *)fn_801FEF80, (void *)fn_801FCA14, 0x40, 0x40);
             *(int *)((char *)manager + 0x1004) = 0;
-            fn_801FF6A4((char *)manager + 0x1008);
+            installDronePoolTable((char *)manager + 0x1008);
         }
         *(void **)((char *)holder + 4) = manager;
         MlistAddDrawEntry(drawList, manager);
@@ -1843,7 +1843,7 @@ void advancePoolDrones(void* table, void* pool, float dt) {
 #pragma dont_inline reset
 extern "C" void* s_dronePoolTable;
 /* Install the global object-pool table and zero its registered-pool count at +0x4C0. */
-void fn_801FF6A4(void* poolTable) {
+void installDronePoolTable(void* poolTable) {
     s_dronePoolTable = poolTable;
     *(int*)((char*)poolTable + 0x4C0) = 0;
 }
