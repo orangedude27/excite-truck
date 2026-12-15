@@ -19,10 +19,10 @@ void EnableMetroTRKInterrupts(void) {
 }
 
 /* Atomically replace the MetroTRK callback handler and return the previous one. */
-u32 setCallbackIntDisabled(u32 value) {
+/* Atomically replace the MetroTRK event callback (trkEventCallback) and return the previous one. */ u32 setCallbackIntDisabled(u32 handler) {
     u32 old = trkEventCallback;
     BOOL enabled = OSDisableInterrupts();
-    trkEventCallback = value;
+    trkEventCallback = handler;
     OSRestoreInterrupts(enabled);
     return old;
 }
