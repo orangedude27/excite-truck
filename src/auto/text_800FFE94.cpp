@@ -552,7 +552,7 @@ extern "C" void setWsdPlayerMainOutVolumeAtomic(void* object, float value) {
 }
 
 /* Return the float field at offset 0x48 of this WsdPlayer (set by setWsdPlayerMainOutVolumeAtomic). */
-extern "C" float fn_80100FA0(void* player) {
+extern "C" float getWsdPlayerMainOutVolume(void* player) {
     return *(float*)((char*)player + 0x48);
 }
 
