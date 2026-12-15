@@ -412,10 +412,10 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_80100894(void *self,
     OSRestoreInterrupts(level);
 }
 
-extern "C" void setWsdPlayerSurroundPanAtomic(void* object, float value) {
+/* WsdPlayer::SetSurroundPan: store mExtSurroundPan (+0x2C) atomically with interrupts disabled. */ extern "C" void setWsdPlayerSurroundPanAtomic(void* wsdPlayer, float surroundPan) {
     /* Set the SeqPlayer float parameter at offset 0x2C with interrupts disabled. */
     OSDisableInterrupts();
-    *(float*)((char*)object + 0x2C) = value;
+    *(float*)((char*)wsdPlayer + 0x2C) = surroundPan;
     ((void (*)(void))OSRestoreInterrupts)();
 }
 
