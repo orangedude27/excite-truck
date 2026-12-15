@@ -3518,20 +3518,20 @@ void homebutton::GroupAnmController::do_calc() {
     }
 }
 #pragma pop
-extern "C" void initValueSpec(void *spec, s32 mode, f32 first, f32 second, f32 third) {
+/* Initialize a value spec: store its parameters, zero the counter/flag fields, record the mode, and set the current value from the first (mode 1) or second value. */ extern "C" void initValueSpec(void *spec, s32 mode, f32 firstValue, f32 secondValue, f32 thirdValue) {
     /* Initialize a value spec: store its parameters, zero the counter/flag fields, record the mode, and set the current value from first (mode 1) or second. */
     f32 current;
 
     *(s32 *)((u8 *)spec + 0x18) = mode;
-    *(f32 *)((u8 *)spec + 4) = first;
-    *(f32 *)((u8 *)spec + 8) = second;
-    *(f32 *)((u8 *)spec + 0x10) = third;
+    *(f32 *)((u8 *)spec + 4) = firstValue;
+    *(f32 *)((u8 *)spec + 8) = secondValue;
+    *(f32 *)((u8 *)spec + 0x10) = thirdValue;
     *(s32 *)((u8 *)spec + 0x14) = 0;
     *(u8 *)((u8 *)spec + 0x1C) = 0;
     if (mode == 1) {
-        current = (f32)(f64)first;
+        current = (f32)(f64)firstValue;
     } else {
-        current = (f32)(f64)second;
+        current = (f32)(f64)secondValue;
     }
     *(f32 *)((u8 *)spec + 0xC) = current;
 }
