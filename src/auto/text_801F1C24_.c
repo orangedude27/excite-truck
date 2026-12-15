@@ -283,7 +283,7 @@ void *fn_801F20C8(void) {
 #pragma push
 #pragma small_data off
 /* Construct an XFader object (12 bytes): allocate it with tag "XFader", set its vtable, and clear two fields. */
-void fn_801F2108(void) {
+void constructXFader(void) {
     extern int lbl_8055B130;
     extern int lbl_8033A7A0[];
 #define XFader_name lbl_8055B130
