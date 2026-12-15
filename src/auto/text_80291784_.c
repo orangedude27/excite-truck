@@ -244,9 +244,10 @@ finish:
 #pragma scheduling on
 #pragma opt_common_subs off
 void fn_80291B9C(void *arg0, float *arg1, float arg2) {
-    float c = arg1[2];
-    float b = arg1[1];
-    float a = arg1[0];
+    const float *src = arg1;
+    float c = src[2];
+    float b = src[1];
+    float a = src[0];
     char *entry;
     int i;
     *((float *)((char *)arg0 + 0x130)) = a;
@@ -277,7 +278,7 @@ void fn_80291B9C(void *arg0, float *arg1, float arg2) {
 extern double fabs(double);
 extern double sin(double);
 extern double cos(double);
-extern double fn_8002EFB4(float, double);
+extern double fn_8002EFB4(double, double);
 extern void fn_802D3BB4(int, float *, float *, float *, unsigned int, float);
 extern int sScreenWidth;
 extern float lbl_80564494, lbl_805644A4, lbl_805644A8, lbl_805644AC;
@@ -286,10 +287,10 @@ extern float lbl_805644B8, lbl_805644BC;
 extern double __fabs(double);
 extern double lbl_805644C0;
 #pragma push
+#pragma opt_common_subs on
+#pragma scheduling on
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma ppc_psq_save off
-#pragma scheduling invalid_target
 void drawFlareQuad(void *arg0, int arg1) {
     struct Vec3 { float x, y, z; };
     struct Vec3 pos = *(struct Vec3 *)arg0;
@@ -344,80 +345,59 @@ void drawFlareQuad(void *arg0, int arg1) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void drawFlareTable(void *arg0)
-{
-  char *ent;
-  int i;
-  char *ctx;
-  float o[3];
-  float d[3];
-  float sy;
-  double s[3];
-  double e[3];
-  float v[3];
-  float *p;
-  float t;
-  float negd;
-  float w;
-  float one;
-  float zero;
-  float step;
-  float scale;
-  float k;
-  float sx;
-  float sz;
-  ctx = (char *) arg0;
-  p = (float *) DrawList_getCurrentMatrix();
-  t = *((float *) (ctx + 0x124));
-  o[0] = p[0x24 / 4] + (p[0x18 / 4] * t);
-  o[1] = p[0x28 / 4] + (p[0x1C / 4] * t);
-  o[2] = p[0x2C / 4] + (p[0x20 / 4] * t);
-  d[0] = o[0] - (*((float *) (((char *) arg0) + 0x130)));
-  d[1] = o[1] - (*((float *) (ctx + 0x134)));
-  d[2] = o[2] - (*((float *) (((char *) arg0) + 0x138)));
-  PSVECNormalize(d, d);
-  w = *((float *) (ctx + 0x128));
-  negd = -(w - (*((float *) (ctx + 0x124))));
-  one = lbl_80564480;
-  k = (*((float *) (ctx + 0x13C))) / ((float) sScreenWidth);
-  zero = lbl_80564484;
-  s[0] = o[0] + (((0, d[0])) * negd);
-  s[1] = o[1] + (d[0, 1] * negd);
-  s[2] = o[2] + (negd * d[2]);
-  e[0] = s[0] + (d[0] * w);
-  step = one / ((float) (*((int *) (ctx + 0x120))));
-  e[1] = s[1] + (d[1] * w);
-  e[2] = s[2] + (d[2] * w);
-  sx = ((float) e[0]) - ((float) s[0]);
-  sy = ((float) e[1]) - ((float) s[1]);
-  sz = ((0, (float) e[2])) - ((float) s[2]);
-  ent = ctx;
-  for (i = 0; i < (*((int *) (ctx + 0x120))); ent += 0x24, i++)
-  {
-    scale = (((float) i) * step) + ((*((float *) (ent + 0x20))) * k);
-    if (one < scale)
-    {
-      if (1)
-      {
-        scale = one;
-      }
-    }
-    if (zero > scale)
-    {
-      scale = zero;
-    }
-    v[1] = ((float) s[1]) + (scale * sy);
-    v[0] = ((float) s[0]) + (scale * sx);
-    v[2] = ((float) s[2]) + (scale * sz);
-    fn_802C8E70(v, ent);
-    if (((*((unsigned char *) (ent + 0x14))) != 0) && (fn_802C8FF4(ent, lbl_80564484) != 0))
-    {
-      DrawList_beginOrthoProjection(*((int *) (ent + 0xC)));
-      drawFlareQuad(ent, 0);
-      DrawList_RestoreNormalMode();
-    }
-  }
+void drawFlareTable(void *arg0) {
+    float o[3];
+    float d[3];
+    float s[3];
+    float e[3];
+    float v[3];
+    char *ent;
+    int i;
+    float *p = (float *)DrawList_getCurrentMatrix();
+    float t = *(float *)((char *)arg0 + 0x124);
+    float w;
+    float negd;
+    float k;
+    float step;
 
+    o[0] = p[0x24 / 4] + p[0x18 / 4] * t;
+    o[1] = p[0x28 / 4] + p[0x1C / 4] * t;
+    o[2] = p[0x2C / 4] + p[0x20 / 4] * t;
+
+    d[0] = o[0] - *(float *)((char *)arg0 + 0x130);
+    d[1] = o[1] - *(float *)((char *)arg0 + 0x134);
+    d[2] = o[2] - *(float *)((char *)arg0 + 0x138);
+    PSVECNormalize(d, d);
+
+    w = *(float *)((char *)arg0 + 0x128);
+    negd = -(w - *(float *)((char *)arg0 + 0x124));
+
+    s[0] = o[0] + d[0] * negd;
+    s[1] = o[1] + d[1] * negd;
+    s[2] = o[2] + d[2] * negd;
+
+    e[0] = s[0] + d[0] * w;
+    e[1] = s[1] + d[1] * w;
+    e[2] = s[2] + d[2] * w;
+
+    k = *(float *)((char *)arg0 + 0x13C) / (float)sScreenWidth;
+    step = 1.0f / (float)*(int *)((char *)arg0 + 0x120);
+
+    ent = (char *)arg0;
+    for (i = 0; i < *(int *)((char *)arg0 + 0x120); ent += 0x24, i++) {
+        float scale = (float)i * step + *(float *)(ent + 0x20) * k;
+        scale = 1.0f < scale ? 1.0f : scale;
+        scale = scale > 0.0f ? scale : 0.0f;
+        v[2] = s[2] + scale * (e[2] - s[2]);
+        v[1] = s[1] + scale * (e[1] - s[1]);
+        v[0] = s[0] + scale * (e[0] - s[0]);
+        fn_802C8E70(v, ent);
+        if (*(unsigned char *)(ent + 0x14) != 0 && fn_802C8FF4(ent, lbl_80564484) != 0) {
+            DrawList_beginOrthoProjection(*(int *)(ent + 0xC));
+            drawFlareQuad(ent, 0);
+            DrawList_RestoreNormalMode();
+        }
+    }
 }
 #pragma pop
 
