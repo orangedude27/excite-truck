@@ -416,10 +416,8 @@ extern char gAchievementGlobalCounters[0x820];
 #pragma scheduling invalid_target
 /* Clear the active and pending achievements statistics blocks. */
 void clearAchievementsBlocks(void) {
-#define sActiveAchievementsBlock gAchievementGlobalCounters
-    memset(sActiveAchievementsBlock, 0, 0x820);
-    memset(sPendingAchievementsBlock, 0, 0x820);
-#undef sActiveAchievementsBlock
+    memset(gAchievementGlobalCounters, 0, ACH_BLOCK_SIZE);
+    memset(sPendingAchievementsBlock, 0, ACH_BLOCK_SIZE);
 }
 #pragma scheduling on
 extern void *memcpy(void *, const void *, unsigned long);
