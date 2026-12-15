@@ -1309,7 +1309,7 @@ done:
 extern int sprintf(char *, const char *, ...);
 extern char lbl_804881E8[];
 extern void invalidateIndex(void *);
-extern void fn_801EEEB0(void *, void *);
+extern void constructHeapVehicleRenderObject(void *, void *);
 extern void fn_801EC750(void *, void *);
 void fn_801E8F10(long arg0) {
     register long *e;
@@ -1355,7 +1355,7 @@ void fn_801E8F10(long arg0) {
         invalidateIndex((char *)&ctx + 0x58);
         if (p->tag == 0x53) {
             res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1C0);
-            if (res) ((void (*)(int, void *, void *))fn_801EEEB0)(res, (void *)&ctx, p);
+            if (res) ((void (*)(int, void *, void *))constructHeapVehicleRenderObject)(res, (void *)&ctx, p);
         } else {
             res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1D0);
             if (res) ((void (*)(int, void *, void *))fn_801EC750)(res, (void *)&ctx, p);

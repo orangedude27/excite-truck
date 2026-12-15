@@ -1632,7 +1632,7 @@ long fn_801EEE38(void)
 extern void *fn_801EC750();
 extern int lbl_8033A2D4[64];
 #pragma scheduling off
-void **fn_801EEEB0(void **archive) {
+void **constructHeapVehicleRenderObject(void **archive) {
 #define SoundArchiveBaseCtor fn_801EC750
 #define MemorySoundArchiveVtable lbl_8033A2D4
     /* Construct a MemorySoundArchive: initialise the SoundArchive base object,
