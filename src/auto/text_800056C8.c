@@ -588,10 +588,10 @@ extern "C" void fn_80005C88(void) {
     return object;
 }
 
-s32 deleteObjectWhenFlagged(s32 object, s32 shouldDestroy) {
+/* CodeWarrior delete-destructor helper: when the object is non-null and deleteFlag is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 deleteObjectWhenFlagged(s32 object, s32 deleteFlag) {
     /* If object is non-null and shouldDestroy > 0, signal it for destruction
      * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
-    if (object != 0 && shouldDestroy > 0) {
+    if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
     return object;
