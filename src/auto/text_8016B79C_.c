@@ -2532,7 +2532,7 @@ f32 fn_8016FD58(void) {
 
 /* Copy a 0x1C-byte UI draw record (4 ints, 2 floats, 1 int) from src to dst,
    reading the source words through volatile pointers. */
-void copyUiDrawRecord(void *dst, void *srcRecord) {
+/* Copy a 0x1C-byte UI draw record (4 ints, 2 floats, 1 int) from srcRecord to dst, reading the source words through volatile pointers. */ void copyUiDrawRecord(void *dst, void *srcRecord) {
     s32 word6;
     s32 word3, word2, word1, word0;
     f32 float1, float0;
