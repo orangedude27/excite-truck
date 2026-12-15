@@ -19,27 +19,14 @@ typedef struct Last8027AB54 {
     unsigned int unk_0C;
 } Last8027AB54;
 
-static unsigned int sState_804A21E8[5];
-static unsigned char sPad1_804A21FC[0x598 - 0x14];
-static unsigned int sDtor1_804A2780[3];
-static Obj8027AB54 sObj1_804A278C;
-static unsigned int sDtor2_804A27C0[3];
-static Obj8027AB54 sObj2_804A27CC;
-static unsigned char sPad2_804A2800[0x1CF8 - 0x618];
-static Last8027AB54 sLast_804A3EE0;
-
-typedef struct Bss8027AB54 {
-    unsigned int state[5];
-    unsigned char pad1[0x598 - 0x14];
-    unsigned int dtor1[3];
-    Obj8027AB54 obj1;
-    unsigned int dtor2[3];
-    Obj8027AB54 obj2;
-    unsigned char pad2[0x1CF8 - 0x618];
-    Last8027AB54 last;
-} Bss8027AB54;
-
-static Bss8027AB54 sBss_804A21E8;
+unsigned int sState_804A21E8[5];
+unsigned char sPad1_804A21FC[0x598 - 0x14];
+unsigned int sDtor1_804A2780[3];
+Obj8027AB54 sObj1_804A278C;
+unsigned int sDtor2_804A27C0[3];
+Obj8027AB54 sObj2_804A27CC;
+unsigned char sPad2_804A2800[0x1CF8 - 0x618];
+Last8027AB54 sLast_804A3EE0;
 
 static inline void initState_8027AB54(unsigned int *p) {
     p[2] = 0;
