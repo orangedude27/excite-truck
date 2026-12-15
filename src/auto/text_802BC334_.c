@@ -9,7 +9,7 @@ extern void fn_802C2914(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055FAB8;
+extern int sActiveTreeHandle;
 extern int sTreeVolumeList;
 extern void *lbl_8055FABC;
 int fn_8012C33C(void);
@@ -23,7 +23,7 @@ extern int ResourceEntry_GetName(int);
 extern void Abend_Panic(const char *, ...);
 extern int callWithCallback(void *, int);
 /* The tree list loaded from "treelist.trl" (its "TLST" block, held in
-   lbl_8055FAB8): entryCount entries of TREE_ENTRY_SIZE bytes at `entries`,
+   sActiveTreeHandle): entryCount entries of TREE_ENTRY_SIZE bytes at `entries`,
    every entry beginning with the tree's name (findTreeByName looks one up).
    Each entry carries three lists: the frame list at +0x20 and two near
    lists at +0x28 and +0x30 (see fn_802BD210). */
@@ -672,7 +672,7 @@ int fn_802BD210(void *arg0)
   unsigned int spC = 0;
   unsigned char sp8;
   void *object = getResourceData(strings + 0x8C, 0x544C5354, &spC, 0, 0, &sp8);
-  lbl_8055FAB8 = (int) object;
+  sActiveTreeHandle = (int) object;
   if (object != 0)
   {
     if (spC == 2)
@@ -690,7 +690,7 @@ int fn_802BD210(void *arg0)
         {
           register char *entry = (*((char **) (&sTreeVolumeList))) + offset;
           const char *name = *((const char **) entry);
-          void *descriptor = findTreeByName((void *) lbl_8055FAB8, name);
+          void *descriptor = findTreeByName((void *) sActiveTreeHandle, name);
           if (descriptor != 0)
           {
             void *wrapper = operatorNew(0xC, (int) (strings + 0x9C));
@@ -1037,7 +1037,7 @@ void shutdownTreeHit(void);
 void deleteThreads__6SystemFv_802BDCA4(void **);
 void shutdownTreeSystem(void) {
     /* Shuts down the subsystem: finalizes it, releases the active handle if set, performs cleanup, and deletes the system thread object. */
-#define activeHandle lbl_8055FAB8
+#define activeHandle sActiveTreeHandle
 #define systemThreadSlot lbl_8055FABC
 #define Subsystem_Finalize finalizeTreeVolumes
 #define Handle_Release releaseResource
