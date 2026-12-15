@@ -306,7 +306,7 @@ extern "C" void truckUpdate(void *carPtr) {
     } while (i < 8);
 }
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling on
 extern "C" void fn_801A55BC(void *arg0) {
     class Obj {
     public:
