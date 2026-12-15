@@ -21,7 +21,7 @@ extern int lbl_8055D368;
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
-void fn_80009CEC(void) {
+void initGlobalBufferStatic(void) {
     fn_8000D838(&lbl_8055D360);
     sState_8034F3B0[0] = 0;
     sState_8034F3B0[2] = 0;
