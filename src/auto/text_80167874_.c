@@ -481,7 +481,7 @@ s32 deleteScalarIfFlagged(s32 object, s32 deleteFlag) {
     return object;
 }
 
-s32 deleteObjectIfDeleting29(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator (MemFreeRing source 3) when the delete flag is positive, then return it. */ s32 deleteObjectIfDeleting29(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
