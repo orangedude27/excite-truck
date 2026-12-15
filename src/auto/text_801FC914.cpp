@@ -1925,13 +1925,13 @@ found:
     pool->unused[slotIndex] = object;
     pool->unusedCount = slotIndex + 1;
 }
-extern "C" void initDronePool(void *arg0, void *dest, int src) {
+extern "C" void initDronePool(void *poolTable, void *pool, int name) {
     /* Initialize a named container slot: copy up to 16 chars of the name, terminate it,
      * and clear the two counters at +0x90/+0x94 (e.g. item count / secondary count). */
-    strncpy((char *)dest, (const char *)src, 0x10);
-    ((char *)dest)[0xF] = 0;
-    *(int *)((char *)dest + 0x90) = 0;
-    *(int *)((char *)dest + 0x94) = 0;
+    strncpy((char *)pool, (const char *)name, 0x10);
+    ((char *)pool)[0xF] = 0;
+    *(int *)((char *)pool + 0x90) = 0;
+    *(int *)((char *)pool + 0x94) = 0;
 }
 
 extern "C" void advanceDronePoolDrones(void* table, void* pool, float dt) {
