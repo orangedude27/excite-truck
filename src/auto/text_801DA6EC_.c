@@ -372,7 +372,7 @@ extern void advancePathCursor(int, float);
 extern int fn_801DA294(int, void *, float *, float *);
 extern void setNodeTransformAndVectors(int, void *, float *, float *);
 extern float queryGroundHeight(float, float);
-extern int fn_801DA648(int);
+extern int hasReachedPathEnd(int);
 extern int fn_801DA688(int);
 #pragma push
 #pragma scheduling invalid_target
@@ -414,7 +414,7 @@ extern int fn_801DA688(int);
             ((void (*)(char *, ...))Abend_Log)(&lbl_8055ADB4, lbl_80339318);
         }
         if (*(float *)(slot + 0x1C) >= limit) {
-            if (fn_801DA648(*(int *)(slot + 0x28)) != 0) {
+            if (hasReachedPathEnd(*(int *)(slot + 0x28)) != 0) {
                 if (slot[0x19] != 0)
                     seekPathCursor(*(int *)(slot + 0x28), f32Zero2);
                 else

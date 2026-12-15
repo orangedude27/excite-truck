@@ -370,7 +370,7 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     }
     return 0;
 }
-int fn_801DA648(void *player) {
+int hasReachedPathEnd(void *player) {
     void *path;
     int keyCount;
     float *keys;
