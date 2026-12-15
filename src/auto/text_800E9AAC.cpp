@@ -4914,12 +4914,12 @@ extern int lbl_8055DE20;
    several sound-library pointers. */
 #define s_sndDummy lbl_8055DE20
 extern void fn_80128668(void);
-extern "C" int deleteObjectIfDeleting8(int object, int deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object through the heap free when deleting, then return it. */ extern "C" int deleteObjectIfDeleting8(int self, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (self != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return self;
 }
 
 /* Return the address of the nw4r sound library's shared dummy value. */
