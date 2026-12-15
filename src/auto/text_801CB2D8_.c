@@ -190,7 +190,7 @@ void resumeStatManager(void) {
 }
 
 extern void finalizePendingAwards(void);
-void finalizePendingAwardsIfIdle(void) {
+/* Finalize pending awards when no boot option or challenge sub-task is blocking. */ void finalizePendingAwardsIfIdle(void) {
     /* Finalize pending awards when no boot option or challenge sub-task is blocking. */
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     finalizePendingAwards();
