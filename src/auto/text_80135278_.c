@@ -133,14 +133,14 @@ float fn_80135278(float *a, float *b, float *c) {
 #pragma scheduling on
 #pragma dont_inline on
 /* Destroy/teardown helper for an object: clear its field at +0x2C and optionally delete it when deleteFlag > 0. */
-void *destroySubobject(void *object, s32 deleteFlag) {
-    if (object != (void*)0) {
-        *(s32 *)((u8 *)object + 0x2C) = 0;
+/* Clear a subobject's link field at +0x2C and delete it when deleteFlag > 0; returns the pointer either way. */ void *destroySubobject(void *subobject, s32 deleteFlag) {
+    if (subobject != (void*)0) {
+        *(s32 *)((u8 *)subobject + 0x2C) = 0;
         if (deleteFlag > 0) {
             fn_80128668();
         }
     }
-    return object;
+    return subobject;
 }
 #pragma dont_inline off
 
