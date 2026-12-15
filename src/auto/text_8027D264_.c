@@ -401,7 +401,7 @@ int fn_8027D8A0(void *effect) {
 }
 
 #pragma cplusplus on
-extern "C" void getIndexedEffectData(void *arg0) {
+/* Return the effect's 5-entry data block element (+0x14) indexed by the int field at +0x28 (the vtable slot-0x38 getter). */ extern "C" void getIndexedEffectData(void *effect) {
     /* Forward v12() result to getArrayElement on the embedded object at +0x14. */
     class Obj {
     public:
@@ -419,8 +419,8 @@ extern "C" void getIndexedEffectData(void *arg0) {
         virtual void v11();
         virtual int v12();
     };
-    int value = ((Obj *)arg0)->v12();
-    ((int (*)(void *, int))getArrayElement)((char *)arg0 + 0x14, value);
+    int value = ((Obj *)effect)->v12();
+    ((int (*)(void *, int))getArrayElement)((char *)effect + 0x14, value);
 }
 #pragma cplusplus off
 /* Return the int field at offset 0x2C of the nw4r::ef effect object. */
