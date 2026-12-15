@@ -1453,7 +1453,7 @@ extern "C" char lbl_803432B4[];
 }
 #pragma cplusplus off
 
-void fn_80248770(void *group) {
+void activateUiWindowGroup(void *group) {
     /* Activate a UI window group: mark it enabled and allocate a group id from
      * the free-id bitmask. The id is later passed to UIWindow_Show/HideGroup. */
     #define AllocGroupId fn_80221EA8  /* returns the index of the first free group id (first set bit) */
@@ -1466,7 +1466,7 @@ void fn_80248770(void *group) {
     #undef AllocGroupId
 }
 
-// Deactivate a UI window group by clearing its enabled flag (counterpart of fn_80248770).
+// Deactivate a UI window group by clearing its enabled flag (counterpart of activateUiWindowGroup).
 void fn_802487A8(void *group) {
     #define GROUP_ACTIVE 0x18  /* u8 enabled flag */
     *(unsigned char*)((char*)group + GROUP_ACTIVE) = 0;
