@@ -2105,7 +2105,7 @@ extern void fn_8007F5A4(void);
 
 /* BTM_ReadLocalDeviceAddr: hand the local BD_ADDR (btm_cb+0x630) and the BTM
  * control block to cb, if one was supplied, then report success. */
-tBTM_STATUS fn_8007A240(void (*cb)(void *, void *)) {
+tBTM_STATUS btmReadLocalDeviceAddr(void (*cb)(void *, void *)) {
     if (cb != 0) cb(lbl_803C0F78 + 0x630, lbl_803C0F78);
     return 0;
 }
