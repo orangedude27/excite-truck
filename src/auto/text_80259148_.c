@@ -966,11 +966,11 @@ void fn_8025A204(void) {
 
 extern float lbl_80563AF4;
 extern float lbl_80563AF8;
-int destroyAchievementRow(int object, int deleteFlag) {
+/* CodeWarrior deleting destructor of the achievement row widget (vtable slot 0x8; siblings resetAchievementRow/updateAchievementRow): the row holds only plain text buffers, so it just frees itself through the ring heap when shouldFree is set and returns the pointer. */ int destroyAchievementRow(int row, int shouldFree) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0)
-        fn_80128668((void *)object);
-    return object;
+    if (row != 0 && shouldFree > 0)
+        fn_80128668((void *)row);
+    return row;
 }
 
 extern int getAchievementLevel(int, int);
