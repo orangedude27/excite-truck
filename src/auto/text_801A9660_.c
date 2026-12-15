@@ -1780,16 +1780,16 @@ void fn_801ACB30(void *arg0, int arg1) {
     char *p = (char *)arg0;
     float *out = (float *)(arg1 + *(int *)(p + 8));
     float one = lbl_805624AC;
-    float t = animLerpFraction;
     float tmp[12];
     float st[3];
     float st2[3];
     int i;
 
-    if ((float)__fabs(t - one) <= s_floatEpsilon) {
+    if ((float)__fabs(animLerpFraction - one) <= s_floatEpsilon) {
         *(struct Mat33 *)out = *(struct Mat33 *)(p + 0x70);
         *(struct Vec3 *)(out + 9) = *(struct Vec3 *)(p + 0x94);
     } else {
+        float t = animLerpFraction;
         float *a = (float *)(p + 0x70);
         float *b = (float *)(p + 0xA0);
         for (i = 0; i < 12; i++) {
@@ -2307,7 +2307,7 @@ struct Dummy_801AD888 {
     virtual void d4() {}
 };
 #pragma cplusplus on
-extern "C" void fn_801AD888(void *object) {
+extern "C" void deactivateObstacle(void *object) {
     /* Invoke the callback object's d2() virtual method, then clear its flag at +0x220. */
     ((Dummy_801AD888 *)object)->d2();
     ((void (*)(void *))fn_801AC254)(object);
