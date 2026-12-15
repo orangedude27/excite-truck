@@ -93,14 +93,14 @@ int initHeapManager(void) {
     return 1;
 }
 #pragma scheduling on
-extern void fn_80128710(void);
+extern void noopHeapBufferRelease(void);
 #pragma dont_inline on
 /* Shut down heap ring buffers: report usage for both regions, invoke the
    release callback on the primary buffer handle, then clear buffer globals. */
 void shutdownHeapRings(void) {
     MemDumpRing(gHeapRingPrimary);
     MemDumpRing(gHeapRingSecondary);
-    ((void (*)(s32))fn_80128710)(gHeapBufferHandle);
+    ((void (*)(s32))noopHeapBufferRelease)(gHeapBufferHandle);
     gHeapBufferHandle = 0;
     gHeapReadyFlag = 0;
 }
@@ -328,7 +328,7 @@ s32 fn_80128690(void) {
 
 /* No-op release callback for the primary heap buffer handle: heap shutdown
  * (shutdownHeapRings) invokes it with the buffer handle, but this build does nothing. */
-void fn_80128710(void) {
+void noopHeapBufferRelease(void) {
 
 }
 
