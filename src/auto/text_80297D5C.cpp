@@ -156,11 +156,11 @@ extern "C" int integerSquareRoot(void *rootOut, int square) {
 }
     #pragma scheduling on
 /* If value is a single set bit within bits 0-9, store its bit index through out and return 1; otherwise return 0. */
-extern "C" int singleBitIndex(void *out, int value) {
+extern "C" int singleBitIndex(void *indexOut, int candidate) {
     int bit;
     for (bit = 0; bit < 10; bit++) {
-        if ((1 << bit) == value) {
-            *(int *)out = bit;
+        if ((1 << bit) == candidate) {
+            *(int *)indexOut = bit;
             return 1;
         }
     }
