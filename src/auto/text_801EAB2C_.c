@@ -44,8 +44,8 @@ void initBaseObject(void * __restrict object) {
     float a;
     void *vptr = &kBaseVTable;
     float *p = (float *)object;
-    a = 1.0f;
-    b = 0.0f;
+    a = lbl_80562E60;
+    b = lbl_80562E64;
     *(float volatile *)((char *)object + 4) = a;
     *(int *)object = (int)vptr;
     p[1] = a;
