@@ -48,7 +48,7 @@ extern int lbl_8055F670;
 
 #pragma push
 #pragma scheduling 603
-void fn_802874C8(void) {
+void initGlobalUiObjects(void) {
     fn_8000D838(&lbl_8055F670);
 
     sObj1.vtable = lbl_8033D618;

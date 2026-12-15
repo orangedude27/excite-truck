@@ -3039,7 +3039,7 @@ extern "C" void fn_80215CC8(void) {
  * the expired flag at +0x1C and hides the group) and shows the group again
  * once the 1.5 s timer expires (slot 0x1C tickTimedUiGroup / tickTimedUiGroupCopy; slot 0x58
  * reports whether it is still running).  The two global instances registered
- * by fn_80262EF8 and fn_802874C8 use the derived vtables lbl_80345F70 and
+ * by fn_80262EF8 and initGlobalUiObjects use the derived vtables lbl_80345F70 and
  * lbl_803489C0, and neither overrides this slot, so it does nothing. */
 extern "C" void fn_80215CCC(void *timer) {
 
@@ -3055,7 +3055,7 @@ extern "C" void fn_80215CD4(void) {
 
 /* Base default for vtable slot 0x48 of the timed UI-group controller class
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
- * fn_802874C8 use the derived vtables lbl_80345F70 and lbl_803489C0).  That
+ * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0).  That
  * class hides UI group 0x1D when started (slot 0xC fn_80262FCC / fn_802876A8)
  * and shows it again once its 1.5 s timer expires (slot 0x1C tickTimedUiGroup /
  * tickTimedUiGroupCopy), while slot 0x58 reports whether it is still running.  None of
@@ -3066,7 +3066,7 @@ extern "C" void fn_80215CD8(void *controller) {
 
 /* Base default for vtable slot 0x4C of the timed UI-group controller class
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
- * fn_802874C8 use the derived vtables lbl_80345F70 and lbl_803489C0), the
+ * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0), the
  * message right after the empty one at slot 0x48 and before the pair at
  * 0x50/0x54.  The class only implements starting its timer (slot 0xC), the
  * 1.5 s expiry tick (slot 0x1C) and the still-running test (slot 0x58), so
@@ -3078,7 +3078,7 @@ extern "C" void fn_80215CDC(void *controller) {
 
 /* Base default for vtable slot 0x50 of the timed UI-group controller class
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
- * fn_802874C8 use the derived vtables lbl_80345F70 and lbl_803489C0), the
+ * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0), the
  * first of the two message slots 0x50/0x54 that sit just before the
  * still-running test at slot 0x58.  The class implements only the timer start
  * (slot 0xC), the expiry tick (slot 0x1C) and that test, so no vtable of the
