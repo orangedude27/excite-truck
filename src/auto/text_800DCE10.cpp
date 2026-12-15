@@ -94,11 +94,11 @@ struct SoundEntry60 {
  * (fn_80128668 -> MemFreeRing(obj, 3), "MemFree") when the destructor ran with
  * the deleting flag set.  The free is declared argument-less above, so the
  * pointer stays in r3 for the tail call. */
-extern "C" void *deleteObjectIfDeleting7(void *object, s32 deleteFlag) {
-    if (object != 0 && deleteFlag > 0) {
+/* CodeWarrior deleting-destructor helper: free the object through the heap free when deleting, then return it. */ extern "C" void *deleteObjectIfDeleting7(void *self, s32 deleteFlag) {
+    if (self != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return self;
 }
 
 extern "C" void fn_800DCE50(void **this_) {
