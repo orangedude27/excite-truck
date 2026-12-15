@@ -2913,7 +2913,7 @@ extern void GXResetTevSwapMode0(void);
 extern void GXSetupTevPipelineMode5(void);
 extern void fn_802E0B68(void);
 extern void GXSetupTevPipelineMode2(void);
-extern void fn_802DF46C(void);
+extern void GXResetTevSwapModes0To1(void);
 extern void GXSetupIndirectTevPipeline(void);
 extern void GXResetIndirectTevPipeline(void);
 extern void GXSetupTwoStageTexModulateTevPipeline(void);
@@ -2960,7 +2960,7 @@ extern "C" void gxApplyRenderRequest(void) {
                 gXformDirty = 1;
                 if (gRenderRequest[0xA] != 0) {
                     GXSetupTevPipelineMode2();
-                    gPipelineResetCallback = fn_802DF46C;
+                    gPipelineResetCallback = GXResetTevSwapModes0To1;
                 } else {
                     GXSetupIndirectTevPipeline();
                     gPipelineResetCallback = GXResetIndirectTevPipeline;
