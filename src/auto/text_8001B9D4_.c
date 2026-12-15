@@ -1099,11 +1099,11 @@ result:
     return counter->value;
 }
 #pragma use_lmw_stmw reset
-s32 getContestEntryCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Finds the named contest's stat record in slot (without creating one) and returns its ranked-entry count, or 0 */ s32 getContestEntryCount(s32 slot, s32 name, s32 recordId, s32 unused) {
     /* Find the named contest's stat record (without creating it) and return its ranked-entry count, or 0. */
     struct StatRecord *record;
-    if (arg1 != 0) {
-        record = (struct StatRecord *)findOrCreateContestRecord(arg0, arg1, arg2, 0);
+    if (name != 0) {
+        record = (struct StatRecord *)findOrCreateContestRecord(slot, name, recordId, 0);
         if (record != 0) {
             return record->entryCount;
         }
