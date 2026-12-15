@@ -6,7 +6,7 @@ extern char gSoundOptionsVTable[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8023CA18(void) {
+void soundMenuHidePanelsCallback(void) {
 #define SOUND_MENU_STATE sSoundMenuState  /* s32 menu state: 0 = loading, 2 = ready */
 #define UIHideGroup hideActiveWindowGroup
     /* Sound-menu callback: while the menu state is 0 (loading), hide UI group
@@ -20,7 +20,7 @@ void fn_8023CA18(void) {
 }
 
 /* No-op UI callback: installed as the handler ("value") of a menu element in
-   the frame built by fn_8023CA18; the body does nothing. */
+   the frame built by soundMenuHidePanelsCallback; the body does nothing. */
 void fn_8023CA50(void) {}
 
 extern char lbl_803414D0[];
@@ -205,7 +205,7 @@ void fn_8023CC84(char *arg0) {
     pf0 = base + 0xF0;
     fr.big[0] = (s32)&lbl_8055BAC0;
     fr.big[1] = 8;
-    fr.big[2] = (s32)fn_8023CA18;
+    fr.big[2] = (s32)soundMenuHidePanelsCallback;
     fr.big[3] = 0;
     fr.big[4] = 0;
     fr.big[5] = 0;
