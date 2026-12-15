@@ -38,7 +38,7 @@ void initSkidSystem(void) {
 }
 
 /* RealName: SkidSystem_Shutdown (guess). When active, release the skid system's buffers and entries, then mark it inactive. */
-void fn_8028CF18(void) {
+void shutdownSkidSystem(void) {
 #define SkidSystem_ReleaseBuffers cleanupSkidMarksBuffers
 #define SkidSystem_ReleaseEntries releaseSkidHandlerTextures
     if (sSkidSystemActive != 0) {
