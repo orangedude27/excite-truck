@@ -1386,7 +1386,7 @@ void *CarUIModel_construct(void *model, s32 screenMode) {
     return model;
 }
 
-s32 safeDeleteObject9(s32 ptr, s32 count) {
+/* Deleting-destructor helper: free the object with the mode-3 ring allocator when deleting, then return it. */ s32 safeDeleteObject9(s32 ptr, s32 count) {
     extern s32 fn_80128668(void);
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) fn_80128668();
