@@ -2510,12 +2510,12 @@ extern "C" void fn_800EE434(void* allocator) {
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" s32 deleteObjectIfDeleting11(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object through the heap free when deleting, then return it. */ extern "C" s32 deleteObjectIfDeleting11(s32 self, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (self != 0 && deleteFlag > 0) {
         fn_80128668_noarg();
     }
-    return object;
+    return self;
 }
 
 #pragma push
