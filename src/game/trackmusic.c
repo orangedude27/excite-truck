@@ -972,12 +972,12 @@ extern long getCurrentIdentSlot(void);
 extern long lbl_8033C9BC[];
 extern long lbl_8033C9C8[];
 extern long gTrackMusicResource;
-extern long lbl_8055EEF0;
+extern long gTrackMusicDashHandle;
 extern long gTrackMusicCurrentSong;
 /* Create the track-music overlay layout resource and open the dash sound's mixer volume handle. */
 void initTrackMusicResources(void) {
 #define sTrackMusicResource gTrackMusicResource
-#define sTrackMusicHandle lbl_8055EEF0
+#define sTrackMusicHandle gTrackMusicDashHandle
 #define OverlayLayoutCreate createSaveObject
 #define sound_volume_open allocMixerVolumeHandle
 #define kTrackMusicLayoutName lbl_8033C9BC  /* "tmuslyt.val" */
@@ -995,7 +995,7 @@ void initTrackMusicResources(void) {
 #pragma cplusplus on
 extern "C" void destroyTrackMusicResource(void) {
     /* Shut down track music: release the volume handle and destroy the overlay-layout resource. */
-#define sTrackMusicHandle lbl_8055EEF0
+#define sTrackMusicHandle gTrackMusicDashHandle
 #define sTrackMusicResource gTrackMusicResource
 
     releaseMixerVolumeHandle(&sTrackMusicHandle);
@@ -1336,7 +1336,7 @@ extern signed char lbl_8055EEEC;
 extern signed char lbl_8055EEED;
 extern float lbl_80563400;
 void TrackMusic_initSelection(void) {
-#define sTrackMusicHandle     lbl_8055EEF0
+#define sTrackMusicHandle     gTrackMusicDashHandle
 #define defaultVolume         lbl_80563400
 #define trackMusicSelection   gTrackMusicSelection /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage        gTrackMusicPage /* song-list page the menu is on */
@@ -1406,7 +1406,7 @@ extern void Sound_start(void);
 /* Restore track-music volume to full, resume sound, and run the DSP init hook. */
 /* Restore track-music volume to full, resume sound, then run the DSP init hook. */ void fn_802114C4(void) {
     float fullVolume = 1.0f;
-    setSoundGroupVolume(lbl_8055EEF0, fullVolume);
+    setSoundGroupVolume(gTrackMusicDashHandle, fullVolume);
     resumeSoundManager();
     Sound_start();
 }
