@@ -612,12 +612,16 @@ void fn_8020B2D0(void) {
 extern unsigned char gVoiceMixerName[];
 extern unsigned char sVoiceState[];
 extern int fn_80128668(void);
-/* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ int VoiceMixerDevice_Delete(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+/* Scalar deleting destructor (gVoiceMixerVtable slot +0x8) of the Voice Mixer device:
+ * the device owns no storage of its own, so a null-safe delete only hands the block
+ * back to the ring-heap free helper.  fn_80128668 is declared without arguments in
+ * this file, so the free goes through an explicit pointer cast. */
+void *VoiceMixerDevice_Delete(void *device, int shouldFree) {
+    typedef void *(*FreeFn)(void *);
+    if (device != 0 && shouldFree > 0) {
+        ((FreeFn)fn_80128668)(device);
     }
-    return object;
+    return device;
 }
 
 /* Return the backend name string "Voice Mixer" (vtable slot +0xC of the Voice Mixer device). */
