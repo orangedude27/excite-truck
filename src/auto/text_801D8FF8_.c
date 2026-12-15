@@ -19,24 +19,22 @@ extern int lbl_8055E948;
 extern int lbl_8055E950;
 extern float lbl_80562B24;
 extern float f32Zero;
+#pragma push
+#pragma scheduling 603
 void fn_801D8FF8(void)
 {
-  unsigned int *const base = (unsigned int *)lbl_804422D8;
-  Obj801D8FF8 *obj;
-  float *values;
-  fn_8000D838(&lbl_8055E948);
-  obj = (Obj801D8FF8 *)((unsigned char *)base + 0xCC);
-  values = (float *)((unsigned char *)base + 0x38);
-  base[0] = 0;
-  base[1] = 0x7B;
-  base[2] = 0;
-  base[3] = 0;
-  base[4] = 0;
-  lbl_8055E950 = 0x7F000000;
-  values[0] = lbl_80562B24;
-  values[1] = f32Zero;
-  obj->link = (unsigned char *)obj + 0x0C;
-  obj->unk_08 = 0x40;
-  obj->unk_04 = 0;
-  __register_global_object(obj, destroyGlobalObject, (unsigned char *)base + 0xC0);
+    fn_8000D838(&lbl_8055E948);
+    lbl_804422D8[0] = 0;
+    lbl_804422D8[1] = 0x7B;
+    lbl_804422D8[2] = 0;
+    lbl_804422D8[3] = 0;
+    lbl_804422D8[4] = 0;
+    lbl_8055E950 = 0x7F000000;
+    sValues_80442310[0] = lbl_80562B24;
+    sValues_80442310[1] = f32Zero;
+    sGlobalObj_804423A4[0] = (unsigned int)&sGlobalObj_804423A4[3];
+    sGlobalObj_804423A4[2] = 0x40;
+    sGlobalObj_804423A4[1] = 0;
+    __register_global_object(sGlobalObj_804423A4, destroyGlobalObject, sDtorLink_80442398);
 }
+#pragma pop
