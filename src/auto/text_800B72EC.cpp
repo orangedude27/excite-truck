@@ -891,7 +891,7 @@ extern "C" s32 sendDeviceRequest(void *, s32 = 0);
 extern "C" s32 processDeviceRequest(void *, s32);
 extern "C" s32 acquireResourceSlot(void *, s32 *);
 #pragma dont_inline on
-extern "C" s32 fn_800A5958(void *loader, s32 *outRecord);
+extern "C" s32 vfLoadResource(void *loader, s32 *outRecord);
 
 
 extern "C" s32 releaseResourceSlotThunk(s32 handle);
@@ -2945,7 +2945,7 @@ extern "C" s32 pollSdCardStatus(void);
     if (operation == 2 && infoData == 0) return -2;
     if (operation == 3 && *(s32*)drive == 0) return -2;
     if (operation <= 2) {
-        if (fn_800A5958((u8*)lbl_80559238 + ((operation & 0xFF) << 3), &handle)) return -1;
+        if (vfLoadResource((u8*)lbl_80559238 + ((operation & 0xFF) << 3), &handle)) return -1;
         if (fn_800A5994((void*)handle, 0, (s32*)drive)) return -1;
     }
     req.list[0] = drive;
@@ -8513,62 +8513,34 @@ extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *o2, s32 *o3)
   o3[-512] = q8 - a1[9];
 }
 
-extern "C" void fn_800C2A88(volatile s32 *a, volatile s32 *b, volatile s32 *c, volatile s32 *d)
-{
-  s32 n0 = -a[0];
-  c[0] = b[0];
-  d[0] = n0 + b[17];
-  s32 n1 = -a[1];
-  c[64] = b[1];
-  d[-64] = n1 + b[16];
-  s32 n2 = -a[2];
-  c[128] = b[2];
-  d[-128] = n2 + b[15];
-  s32 n3 = -a[3];
-  c[192] = b[3];
-  d[-192] = n3 + b[14];
-  s32 n4 = -a[4];
-  c[256] = b[4];
-  d[-256] = n4 + b[13];
-  s32 n5 = -a[5];
-  c[320] = b[5];
-  d[-320] = n5 + b[12];
-  volatile const s32 *k = lbl_8031D700;
-  s32 value;
-  s32 __repair_value_1;
-  s32 coefficient0;
-  char coefficient1;
-  s32 __repair_coefficient1_1;
-  s32 result;
-  s32 reverse;
-  s64 product;
-  coefficient0 = *(k++);
-  coefficient1 = *(k++);
-  value = a[6];
-  product = ((s64) value) * coefficient0;
-  result = (s32) (product >> 20);
-  c[384] = result + b[6];
-  product = ((s64) value) * coefficient1;
-  reverse = (s32) (product >> 20);
-  d[-384] = b[11] + reverse;
-  __repair_value_1 = a[7];
-  coefficient0 = *(k++);
-  __repair_coefficient1_1 = *(k++);
-  product = ((s64) __repair_value_1) * coefficient0;
-  result = (s32) (product >> 20);
-  c[448] = b[7] + result;
-  product = ((s64) __repair_value_1) * __repair_coefficient1_1;
-  reverse = (s32) (product >> 20);
-  d[-448] = b[10] + reverse;
-  value = a[8];
-  coefficient0 = *(k++);
-  coefficient1 = *(k++);
-  product = ((s64) value) * coefficient0;
-  result = (s32) (product >> 20);
-  c[512] = b[8] + result;
-  product = ((s64) value) * coefficient1;
-  ;
-  d[-512] = b[9] + ((s32) (product >> 20));
+extern "C" void fn_800C2A88(volatile s32 *va, volatile s32 *vb, volatile s32 *vc, volatile s32 *vd) {
+    s32 *a = (s32 *)va;
+    s32 *b = (s32 *)vb;
+    s32 *c = (s32 *)vc;
+    s32 *d = (s32 *)vd;
+    s32 *b_end = b + 17;
+    const s32 *k = lbl_8031D700;
+    s32 i;
+    s32 x;
+    s64 p0;
+    s64 p1;
+
+    for (i = 0; i < 6; i++) {
+        x = -(*a++);
+        *c = *b++;
+        *d = x + *b_end--;
+        c += 64;
+        d -= 64;
+    }
+    for (i = 0; i < 3; i++) {
+        x = *a++;
+        p0 = (s64)x * *k++;
+        p1 = (s64)x * *k++;
+        *c = (s32)(p0 >> 20) + *b++;
+        *d = (s32)(p1 >> 20) + *b_end--;
+        c += 64;
+        d -= 64;
+    }
 }
 
 union PtrU32 { u32 i; s32 *p; };

@@ -944,7 +944,7 @@ extern "C" s32 processDeviceRequest(void *, s32);
 extern "C" s32 acquireResourceSlot(void *, s32 *);
 #pragma dont_inline on
 /* Load a resource record from loader into outRecord and return the loader's status code. */
-extern "C" s32 fn_800A5958(void *loader, s32 *outRecord) {
+extern "C" s32 vfLoadResource(void *loader, s32 *outRecord) {
     s32 result;
     *outRecord = 0;
     result = acquireResourceSlot(loader, outRecord);

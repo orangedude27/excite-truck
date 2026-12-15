@@ -944,7 +944,7 @@ extern "C" s32 processDeviceRequest(void *, s32);
 extern "C" s32 acquireResourceSlot(void *, s32 *);
 #pragma dont_inline on
 /* Load a resource record from loader into outRecord and return the loader's status code. */
-extern "C" s32 fn_800A5958(void *loader, s32 *outRecord) {
+extern "C" s32 vfLoadResource(void *loader, s32 *outRecord) {
     s32 result;
     *outRecord = 0;
     result = acquireResourceSlot(loader, outRecord);
@@ -12497,7 +12497,7 @@ extern "C" s32 pollSdCardStatus(void);
     if (operation == 2 && infoData == 0) return -2;
     if (operation == 3 && *(s32*)drive == 0) return -2;
     if (operation <= 2) {
-        if (fn_800A5958((u8*)lbl_80559238 + ((operation & 0xFF) << 3), &handle)) return -1;
+        if (vfLoadResource((u8*)lbl_80559238 + ((operation & 0xFF) << 3), &handle)) return -1;
         if (fn_800A5994((void*)handle, 0, (s32*)drive)) return -1;
     }
     req.list[0] = drive;
