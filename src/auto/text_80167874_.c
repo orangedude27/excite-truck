@@ -303,7 +303,7 @@ extern void *getQuietValueFile(void);
 extern void releaseValueFile(void *);
 extern void updatePickups(void);
 extern void fn_80167EE0(s32 *);
-extern int *fn_80167E98(int *, int);
+extern int *destroyPickupRecord(int *, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -397,7 +397,7 @@ extern "C" void fn_801679F0(void) {
         *(void **)manager = (u8 *)manager + 0xC;
         *(s32 *)((u8 *)manager + 8) = 0x1388;
         *(s32 *)((u8 *)manager + 4) = zero;
-        fn_8002F53C((u8 *)manager + 0xC, fn_80167EE0, fn_80167E98, 0x18, 0x1388);
+        fn_8002F53C((u8 *)manager + 0xC, fn_80167EE0, destroyPickupRecord, 0x18, 0x1388);
         scale = lbl_80561938;
         *(u8 **)((u8 *)manager + 0x1D4CC) = (u8 *)manager + 0x1D4D8;
         *(s32 *)((u8 *)manager + 0x1D4D4) = 0x64;
@@ -514,9 +514,9 @@ s32 fn_80167E58(s32 object, s32 deleteFlag) {
     return object;
 }
 
-/* fn_80167E98: scalar deleting-destructor style helper — clears the object's
+/* destroyPickupRecord: scalar deleting-destructor style helper — clears the object's
  * first field, optionally deletes it, and returns the object pointer. */
-int *fn_80167E98(int *obj, int shouldDelete) {
+int *destroyPickupRecord(int *obj, int shouldDelete) {
     if (obj != 0) {
         *obj = 0;
         if (shouldDelete > 0)
@@ -572,7 +572,7 @@ extern "C" void teardownPickupManager(void) {
             manager->entryCapacity = 0;
         }
         if (manager != 0) {
-            __array_delete((u8 *)manager + 0xC, (void *)fn_80167E98, 0x18, 0x1388);
+            __array_delete((u8 *)manager + 0xC, (void *)destroyPickupRecord, 0x18, 0x1388);
             if (manager != 0) {
                 manager->records = 0;
                 manager->recordCount = 0;
