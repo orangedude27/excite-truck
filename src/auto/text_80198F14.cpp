@@ -6462,7 +6462,7 @@ extern "C" s32 freeCppObjectWhenDeleting(s32 object, s32 deleteFlag) {
 
 /* If ptr is set and count is positive, free the object (fn_80128668 receives
  * ptr in r3); always return ptr unchanged. */
-extern "C" s32 fn_801A50C0(s32 ptr, s32 count) {
+extern "C" s32 freeObjectIfCountPositive(s32 ptr, s32 count) {
     if (ptr != 0 && count > 0) {
         fn_80128668();
     }
