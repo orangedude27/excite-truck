@@ -123,7 +123,7 @@ extern void resetAwardHandler(void);
     }
 }
 
-void fn_801CB320(void) {
+void resetAwardsAndRefreshFlags(void) {
     /* Unless a global pause/block guard is set, reset the stats handler state
        and refresh the flags of every active participant. */
     if (isBootOption400Set() || isChallengeTaskActive()) return;

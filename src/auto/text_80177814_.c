@@ -1444,7 +1444,7 @@ extern "C" int cameraSetWantedSubject(int, int);
 extern "C" void fn_80265D60(void *);
 extern "C" void resetDamageCarInfoTable(void);
 extern "C" void rearmAiCarProximityRecords(int);
-extern "C" void fn_801CB320(void);
+extern "C" void resetAwardsAndRefreshFlags(void);
 extern "C" void fn_801D481C(void);
 extern "C" void initDebugActionTimeline(void);
 extern "C" void musicPreRaceInit(void);
@@ -1560,7 +1560,7 @@ extern "C" void fn_80179320(void)
   old = raceStepCount;
   raceStepCount = old + 1;
   rearmAiCarProximityRecords(old);
-  fn_801CB320();
+  resetAwardsAndRefreshFlags();
   fn_801D481C();
   initDebugActionTimeline();
   musicPreRaceInit();
