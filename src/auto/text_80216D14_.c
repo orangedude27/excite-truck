@@ -1282,7 +1282,7 @@ extern void *getCurrentUIContext(void);
 #pragma pop
 
 #pragma dont_inline on
-int fn_8021885C(void *soundManager, int soundId) {
+int testUiGroupVisibility(void *soundManager, int soundId) {
 /* Return nonzero when this sound id's bit is clear in the manager's mute mask
  * (+0x464), i.e. the sound group is currently unmuted. */
 #define SoundIdToMask UIGroupIdToMask
