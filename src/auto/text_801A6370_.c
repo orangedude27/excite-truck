@@ -99,7 +99,7 @@ typedef struct {
 #pragma dont_inline on
 /* Default constructor for one SplinePoint: clears its three components and
    hands the point back, the way these constructors return their object. */
-void *constructSplinePoint(void *point) {
+/* Default-construct one SplinePoint: zero its x/y/z and return the point. */ void *constructSplinePoint(void *point) {
     memset(point, 0, sizeof(SplinePoint));
     return point;
 }
