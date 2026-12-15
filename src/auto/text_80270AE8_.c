@@ -1820,15 +1820,15 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
 void fn_80273354(void) {
     unsigned char *ptr = gRegionGroups;
     memset(ptr, 0, 0x64);
-    *(int *)(ptr + 0x1C) = 1;
     *(int *)(ptr + 0x18) = 0;
+    *(int *)(ptr + 0x1C) = 1;
     *(int *)(ptr + 0x2C) = 1;
-    *(int *)(ptr + 0x40) = 2;
     *(int *)(ptr + 0x30) = 1;
+    *(int *)(ptr + 0x40) = 2;
     *(int *)(ptr + 0x44) = 3;
     *(int *)(ptr + 0x54) = 5;
     *(int *)(ptr + 0x58) = 3;
-    ((void (*)(int, int, int, void *))fn_8027156C)(3, 2, 1, ptr);
+    fn_8027156C();
 }
 extern int lbl_8055F54C;
 /* The CamType the last camera update applied: fn_80271624 compares it with the camera
