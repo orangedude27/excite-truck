@@ -3868,7 +3868,7 @@ typedef struct tRFC_MCB tRFC_MCB;
 /* Builds and sends an RFCOMM UIH frame for a DLCI, prepending address/control,
  * length (and credits when present), appending FCS, then dispatching control
  * frames (DLCI 0) via RFCOMM or data frames via L2CAP. */
-void rfc_send_buf_uih(p_mcb, dlci, p_buf)
+void rfc_send_buf_uih_dup(p_mcb, dlci, p_buf)
 tRFC_MCB *p_mcb;
 UINT8 dlci;
 BT_HDR *p_buf;
