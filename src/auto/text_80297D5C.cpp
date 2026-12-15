@@ -196,14 +196,14 @@ extern "C" int singleBitIndex(void *out, int value) {
     extern "C" void* clearEffectArgs(void*);
     extern "C" void fillTorchFireEffectArgs(void*);
     extern "C" void* createParticleEffect(void*, void*, void*);
-    extern "C" char lbl_80349450[];
+    extern "C" char sTorchFireEffectName[];
     extern void* lbl_8055CA80;
 /* Create the "torch fire" effect instance and store its handle. */
 extern "C" void createTorchFireEffectInstance(void) {
     char effectInitData[0x98];
     clearEffectArgs(effectInitData);
     fillTorchFireEffectArgs(effectInitData);
-    gTorchFireEffect = createParticleEffect(effectInitData, lbl_80349450, lbl_8055CA80);
+    gTorchFireEffect = createParticleEffect(effectInitData, sTorchFireEffectName, lbl_8055CA80);
 }
 
 extern "C" void emptyInitStub(void) {
@@ -2707,7 +2707,7 @@ void fn_8029BE54(void *arg0, void *arg1)
   *((unsigned char *) (dst + 0x14)) = d;
   *((int *) (((char *) arg0) + 0xA4)) = (*((int *) (((char *) arg0) + 0xA4))) + 1;
 }
-/* Build and create the "torch fire" effect (lbl_80349450), storing the result in out. */
+/* Build and create the "torch fire" effect (sTorchFireEffectName), storing the result in out. */
 extern "C" void createTorchFireEffect(void *effectOut) {
     unsigned char argsBuffer[0xA8];
     float b4, b0, g, f, e, d, y, x, c;
@@ -2759,7 +2759,7 @@ extern "C" void createTorchFireEffect(void *effectOut) {
     argsBuffer[0x18 + 0x88] = one;
     *(int*)(argsBuffer + 0x18 + 0x44) = count;
     argsBuffer[0x18 + 0x89] = one;
-    *(void**)effectOut = ((void* (*)(void*, void*, void*))createParticleEffect)(argsBuffer + 0x18, lbl_80349450, lbl_8055CA80);
+    *(void**)effectOut = ((void* (*)(void*, void*, void*))createParticleEffect)(argsBuffer + 0x18, sTorchFireEffectName, lbl_8055CA80);
 }
 #pragma scheduling on
 int fn_8029BFF8(void* payload) {
