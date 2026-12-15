@@ -326,13 +326,13 @@ struct Dummy_801DFE50 {
     virtual void d4() {}
 };
 extern "C" void drawArtPanelDefaultColor(void *object, int unused, int value) {
-    /* Forward helper: fetches a target from the object's vtable slot 2 and passes it to drawArtPanel with -1 and the given value. */
-    struct Dummy_801DFE50_Local {
+    /* Draw the art panel the object's vtable slot 2 returns, with the default colour (-1). */
+    struct ObjectVTable {
         virtual void d0();
         virtual void d1();
-        virtual void* d2();
+        virtual void *getTarget();
     };
-    void *target = ((Dummy_801DFE50_Local *)object)->d2();
+    void *target = ((ObjectVTable *)object)->getTarget();
     ((void (*)(void *, int, int))drawArtPanel)(target, -1, value);
 }
 #pragma cplusplus reset
