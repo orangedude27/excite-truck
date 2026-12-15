@@ -3434,7 +3434,7 @@ extern "C" void fn_80142104(void *zone) {
 
 /* Return a by-value copy of the 28-byte zone-state block (save/restore helper).
  * Readable name: copyZoneState28. */
-extern "C" ZoneState28 getZoneState28Copy(ZoneState28 state) {
+/* Return a by-value copy of the 28-byte zone-state block (save/restore helper). */ extern "C" ZoneState28 getZoneState28Copy(ZoneState28 state) {
     return state;
 }
 
