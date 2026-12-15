@@ -10,13 +10,13 @@ extern s32 fn_80128668(void);
 #pragma scheduling invalid_target
 /* Allocate the 4-byte "csubtasktmgr" challenge sub-task manager and install its vtable;
    only when the construction selector is 0 (both callers pass 0). */
-void constructSubtaskTmgr(s32 selector) {
-    void **object;
+/* Allocate the 4-byte csubtasktmgr challenge sub-task manager and install its vtable (only when selector is 0; both callers pass 0). */ void constructSubtaskTmgr(s32 selector) {
+    void **manager;
 
     if (selector == 0) {
-        object = operatorNew(4, sCSubtaskTmgrName);
-        if (object != (void **)0) {
-            *object = CSubtaskTmgrVtable;
+        manager = operatorNew(4, sCSubtaskTmgrName);
+        if (manager != (void **)0) {
+            *manager = CSubtaskTmgrVtable;
         }
     }
 }
