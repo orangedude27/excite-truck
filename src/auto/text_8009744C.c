@@ -9730,10 +9730,10 @@ void btm_vendor_specific_evt(UINT8 *p, UINT8 evt_len) {
 /* The game's btsnd_hcic_write_page_tout: writes the HCI Write_Page_Timeout
    command (opcode 0x0C18) into a buffer the caller took from the command pool
    and hands it to the BTU task. */
-#define btsnd_hcic_write_page_tout fn_8008534C
+#define btsnd_hcic_write_page_tout btsndHcicWritePageTimeout
 
 extern char lbl_80316220[]; /* "BTM: BTM_WritePageTimeout: Timeout: %d." */
-extern void fn_8008534C(void *, u16);
+extern void btsndHcicWritePageTimeout(void *, u16);
 /* Sends the HCI Write_Page_Timeout command to the controller, and remembers the
    timeout - given in 0.625 ms slots - in btm_cb as milliseconds. */
 tBTM_STATUS BTM_WritePageTimeout(UINT16 timeout) {
@@ -16604,7 +16604,7 @@ BOOLEAN btsnd_hcic_change_name(void *p_buf, BD_NAME name) {
 
 /* Builds an HCI Write_Page_Timeout command (opcode 0x0C18) in the caller's
    command-pool buffer and queues it to the BTU task; pageTout is in 0.625 ms slots. */
-void fn_8008534C(void *cmdBuf, u16 pageTout) {
+void btsndHcicWritePageTimeout(void *cmdBuf, u16 pageTout) {
     *(u16 *)((u8 *)cmdBuf + 2) = 5;
     *(u16 *)((u8 *)cmdBuf + 4) = 0;
     *(u8 *)((u8 *)cmdBuf + 8) = 0x18;

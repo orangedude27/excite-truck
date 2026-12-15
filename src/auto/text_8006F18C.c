@@ -2323,10 +2323,10 @@ extern char lbl_80316464[];
 /* The game's btsnd_hcic_write_page_tout: writes the HCI Write_Page_Timeout
    command (opcode 0x0C18) into a buffer the caller took from the command pool
    and hands it to the BTU task. */
-#define btsnd_hcic_write_page_tout fn_8008534C
+#define btsnd_hcic_write_page_tout btsndHcicWritePageTimeout
 
 extern char lbl_80316220[]; /* "BTM: BTM_WritePageTimeout: Timeout: %d." */
-extern void fn_8008534C(void *, u16);
+extern void btsndHcicWritePageTimeout(void *, u16);
 
 extern tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb);
 
@@ -3064,7 +3064,7 @@ static BOOLEAN btsnd_hcic_read_stored_key_public(BD_ADDR bd_addr, BOOLEAN read_a
     return TRUE;
 }
 
-extern void fn_8008534C(void *cmdBuf, u16 pageTout);
+extern void btsndHcicWritePageTimeout(void *cmdBuf, u16 pageTout);
 
 
 extern void fn_80085384(u8 *pCmdBuf, u8 scanEnable);
