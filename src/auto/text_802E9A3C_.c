@@ -1396,9 +1396,9 @@ long fn_802EC370(Mp3Stream *stream) { return stream->length; }
 #pragma push
 #pragma scheduling invalid_target
 #define Mp3FileStream_Read mp3FileStreamRead /* file-backed MP3 stream vtable read(dst, size) */
-long mp3FileStreamRead(void *arg0, long dst, long size) {
+/* File-backed MP3 stream's read(): read size bytes into dst from its VF file, returning 1 on success. */ long mp3FileStreamRead(void *stream, long dst, long size) {
     /* File-backed MP3 stream's read(): read `size` bytes into `dst` from its VF file. */
-    long handle = ((Mp3Stream *)arg0)->file;
+    long handle = ((Mp3Stream *)stream)->file;
     return fn_800B7C60(dst, size, 1, handle) == 1;
 }
 #pragma scheduling on
