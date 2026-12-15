@@ -2480,7 +2480,7 @@ void BTM_DeviceReset(void (*pResetCback)(void *)) {
 }
 
 /* Send an HCI reset if no other reset callback owns it, tearing down ACL/DB state and starting the reset timer. */
-void BTM_SendHciReset(void (*p_cb)(void)) {
+void BTM_SendHciReset_dup(void (*p_cb)(void)) {
     u32 zero = 0;
     if (*(u32 *)(btmControlBlock + 0x58C) != 0 &&
         *(u32 *)(btmControlBlock + 0x58C) != (u32)p_cb &&
