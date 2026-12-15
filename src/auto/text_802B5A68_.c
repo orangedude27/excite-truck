@@ -518,7 +518,8 @@ __declspec(section ".sdata") extern double lbl_80564C68;
 }
 
 void restartBrushRefreshTimer(void) {
-    /* Update the secondary timer accumulator in seconds. */
+    /* Brush drop-down action: re-open the brush list's refresh window by setting
+       its reference time (in seconds) to the current kernel time. */
     s32 val = KERNEL_GetTimeMs();
     gBrushRefreshWindow = (float)val / gMsPerSecond;
 }
