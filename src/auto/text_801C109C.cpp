@@ -23,7 +23,7 @@ extern float lbl_80562900, lbl_80562904, lbl_8056290C;
 extern float lbl_80562934, lbl_80562938, lbl_8056293C, lbl_80562940, lbl_80562944;
 }
 
-extern "C" void fn_801C1218(void *);
+extern "C" void integrateParticlePositions(void *);
 extern "C" void fn_801C1364(int);
 extern "C" void fillParticleSimOutputs(void*);
 extern "C" void stepParticleSim(int);
@@ -110,7 +110,7 @@ extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int sel
 #pragma dont_inline reset
 extern float lbl_80562910, lbl_80562914;
 #pragma opt_common_subs off
-void fn_801C1218(void *arg0) {
+void integrateParticlePositions(void *arg0) {
     char *base = (char *)arg0;
     int offset;
     int count;
@@ -474,14 +474,14 @@ void fn_801C1364(int arg0)
 #pragma pop
 extern void stepParticleSim(int);
 #pragma force_active on
-void fn_801C1218(void *);
+void integrateParticlePositions(void *);
 void fn_801C1364(int);
 void fillParticleSimOutputs(void*);
 void stepParticleSim(int arg0);
-extern "C" void fn_801C1218(void *);
+extern "C" void integrateParticlePositions(void *);
 extern "C" void fn_801C1364(int);
 extern "C" void fillParticleSimOutputs(void*);
-#define IntegrateParticles fn_801C1218  // advance particle positions from velocity/acceleration
+#define IntegrateParticles integrateParticlePositions  // advance particle positions from velocity/acceleration
 #define SolveConstraints   fn_801C1364  // two passes of link/distance constraint corrections
 #define WriteOutputs       fillParticleSimOutputs  // fill the output vectors
 #pragma dont_inline on
