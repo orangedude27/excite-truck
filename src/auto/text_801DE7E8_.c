@@ -148,10 +148,10 @@ extern "C" void drawPopupExtras(int arg0) {
                 t5 = r14 * be4;
                 r4v = *(float *)((char *)result + 4);
                 r8v = *(float *)((char *)result + 8);
-                bf4 = gDefaultEffectsVolume;
                 be0 = lbl_80562BE0;
+                bf4 = gDefaultEffectsVolume;
                 drawScreenSpaceLines(0xFFC8C800, 0x3E8, -1, r4v + t6, r8v + t5, be0 * t6,
-                    lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, lbl_80562BE8, lbl_80562BE8,
+                    0.0f, 1.57079637f, -0.00628318544f, 0.0f, 0.0f,
                     bf4, bf4);
             }
         }
@@ -625,7 +625,7 @@ event_done:
 }
 
 #pragma small_data off
-void pushPopup(int argValue, int message, int callback, int object) {
+/* Append a PopupEntry (arg, message, callback, object) to the popup queue and advance its count. */ void pushPopup(int argValue, int message, int callback, int object) {
 #define sPopupQueue gPopupQueue
     char *queueEntries;
     int index;
