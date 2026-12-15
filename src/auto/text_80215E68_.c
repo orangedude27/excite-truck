@@ -77,12 +77,12 @@ extern u32 sPointerScreenY;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern s32 fn_80128668(void);
-s32 deletePooledObjectWhenDeleting(s32 value, s32 count) {
+/* Scalar deleting destructor for a 0x18-byte pooled UI object: when deleteFlag is positive, free the object (fn_80128668, MemFreeRing source 3) and return it. */ s32 deletePooledObjectWhenDeleting(s32 object, s32 deleteFlag) {
     /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
-    if (value != 0 && count > 0) {
+    if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return value;
+    return object;
 }
 
 #pragma scheduling invalid_target
