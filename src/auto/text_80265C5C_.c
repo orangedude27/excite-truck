@@ -1,7 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_80498F58[];
+unsigned int lbl_80498F58[5] = {0};
+static unsigned int sDtorLink_80498F6C[3] = {0};
+static unsigned int sGlobalObj_80498F78[3 + 50] = {0};
 extern unsigned int lbl_8055F438;
 extern unsigned int lbl_8055F440;
 extern void fn_8000D838(void *);
