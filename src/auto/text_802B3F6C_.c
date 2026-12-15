@@ -96,13 +96,13 @@ extern char sSkagbagName[];
 __declspec(section ".sdata") extern char sSkagbagName[];
 #pragma push
 #pragma cplusplus on
-extern "C" int isSkagbagItem(void *item) {
+/* Returns 1 when the material item's virtual name (getName) equals sSkagbagName ("skagbag"). */ extern "C" int isSkagbagItem(void *namedItem) {
     /* RealName: UMatItem_IsSkagbag (returns nonzero if the item's name is "skagbag"). */
     class UMatNamedItem {
     public:
         virtual const char *getName();
     };
-    return stricmp((char *)&sSkagbagName, ((UMatNamedItem *)item)->getName()) == 0;
+    return stricmp((char *)&sSkagbagName, ((UMatNamedItem *)namedItem)->getName()) == 0;
 }
 #pragma cplusplus reset
 #pragma pop
