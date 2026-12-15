@@ -77,7 +77,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern long fn_801C00F0(void *);
   extern void fn_801C00B8(void *, float *);
   extern void translateTransformByPoint(float *, const float *);
-  extern void fn_801BFECC(void *, const void *);
+  extern void setPanelLocalMatrix(void *, const void *);
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
   extern long fn_801BFEB4(long);
   extern void fn_801BFEB0(void);
@@ -184,7 +184,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     }
     mat3x4Copy(frame.sp50, fn_8017EB04(arg0));
     translateTransformByPoint(frame.sp50, frame.sp8);
-    fn_801BFECC(found, frame.sp50);
+    setPanelLocalMatrix(found, frame.sp50);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x118, lbl_805628B8, lbl_805628B8, lbl_805628B8);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x124, lbl_805628B8, lbl_805628B8, lbl_805628B8);
     fn_801BFEB4((long) found);
@@ -530,7 +530,7 @@ void GXInitLightAttnA_801BFEBC(void *lightObj, float aa, float ab, float ac) {
 
 #pragma push
 #pragma processor 750
-void fn_801BFECC(void *arg0, const void *arg1) {
+void setPanelLocalMatrix(void *arg0, const void *arg1) {
     struct Mtx12 { int v[12]; };
     *(struct Mtx12 *)((char *)arg0 + 0x3C) = *(const struct Mtx12 *)arg1;
     ((void (*)(void *))updateNodeTransform)(arg0);
