@@ -25,7 +25,7 @@ extern float QueryGroundHeightAtXZ(void *, float, float);
 extern int sKeyCirclePoint, sKeyCircleRadius;
 extern unsigned char jumpCamCircles[];
 extern void requestCameraMode(int, int, int);
-/* No-op per-entry constructor callback for the fixed-size object pool built by fn_8026B0D4. */
+/* No-op per-entry constructor callback for the fixed-size object pool built by initArenaEventPool. */
 void fn_8026B118(void) {}
 
 extern int lbl_8055F4D0, lbl_8055F4CC;

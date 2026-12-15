@@ -11,7 +11,7 @@ extern unsigned char arenaEventPoolState[1];
 extern char arenaEventSlots[];
 extern void fn_8026B118(void);
 #pragma scheduling invalid_target
-void fn_8026B0D4(void) {
+void initArenaEventPool(void) {
     /* Initializes a fixed-size object pool/storage (4 entries of 0x6C bytes) using callback fn_8026B118. */
 #define poolStorage arenaEventSlots
 #define poolState arenaEventPoolState
@@ -31,4 +31,4 @@ void fn_8026B0D4(void) {
 #pragma scheduling on
 #include <types.h>
 #include <macros.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED488 = fn_8026B0D4;
+DECL_SECTION(".ctors") funcptr_t D_802ED488 = initArenaEventPool;
