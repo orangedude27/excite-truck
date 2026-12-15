@@ -437,12 +437,12 @@ int fn_801F2314(int object, int deleteFlag) {
     return object;
 }
 
-void drawModelInstanceList(void *unused, void *head) {
+/* Walks a linked list of model-instance nodes, updating each one's visibility/distance via DrawModelInstance. Node layout: +4 instance id, +0xC next. */ void drawModelInstanceList(void *unused, void *headNode) {
     /* Walks a linked list of model-instance nodes, updating each one's visibility/distance via DrawModelInstance. Node layout: +4 instance id, +0xC next. */
-    void *node = head;
-    while (node != 0) {
-        DrawModelInstance(*(int *)((char *)node + 4));
-        node = *(void **)((char *)node + 0xC);
+    void *curNode = headNode;
+    while (curNode != 0) {
+        DrawModelInstance(*(int *)((char *)curNode + 4));
+        curNode = *(void **)((char *)curNode + 0xC);
     }
 }
 
