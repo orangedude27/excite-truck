@@ -24524,9 +24524,7 @@ void fn_800939A0(void *p_mcb, u8 dlci) {
 void rfcomm_data_req(void *p_mcb, u8 dlci, void *p_buf) {
     /* RFCOMM_DataReq: hand a data buffer to the RFCOMM port state machine for
        the DLC identified by dlci on the given multiplexer. */
-#define RFC_EVENT_DATA 0xE
-    rfc_port_sm_execute(port_find_mcb_dlci_port(p_mcb, dlci), RFC_EVENT_DATA, p_buf);
-#undef RFC_EVENT_DATA
+    rfc_port_sm_execute(port_find_mcb_dlci_port(p_mcb, dlci), 0xE, p_buf);
 }
 
 void rfc_send_sabme(void *p_mcb, s32 dlci, void *unused) {
