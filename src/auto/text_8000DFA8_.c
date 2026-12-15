@@ -1084,7 +1084,7 @@ extern s32 gUiTextScaleDivisor;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
 /* Convert a signed integer to float divided by a fixed-point scale constant. */
-f32 metricToScale(s32 value)
+/* Convert a metric value to UI scale units by dividing by gUiTextScaleDivisor. */ f32 metricToScale(s32 value)
 {
     return (f32)value / (f32)gUiTextScaleDivisor;
 }
