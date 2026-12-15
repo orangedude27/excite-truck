@@ -196,12 +196,12 @@ __declspec(section ".data") extern float s_floatEpsilon;
 #pragma pop
 /* initEngineSmokeMgr: initializes this object's sub-components by invoking their
  * setup routines in order, then returns the object pointer. */
-int initEngineSmokeMgr(int obj) {
+/* Initializes the engine-smoke manager: builds the track emitter table, then creates the light/heavy/fire smoke effects. */ int initEngineSmokeMgr(int engineSmoke) {
     buildEngineSmokeTracks();
-    createLightEngineSmoke(obj);
-    createHeavyEngineSmoke(obj);
-    createEngineFireSmoke(obj);
-    return obj;
+    createLightEngineSmoke(engineSmoke);
+    createHeavyEngineSmoke(engineSmoke);
+    createEngineFireSmoke(engineSmoke);
+    return engineSmoke;
 }
 
 int randomIntBelow(void);
