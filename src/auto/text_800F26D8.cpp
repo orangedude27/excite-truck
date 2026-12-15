@@ -610,7 +610,7 @@ extern "C" void fn_800F26D8(void *self) {
     *(u8 *)((u8 *)self + 9) = 0;
 }
 
-extern "C" s32 fn_800F26FC(s32 object, s32 deleteFlag) {
+extern "C" s32 deleteMemorySoundArchiveElement(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();

@@ -649,7 +649,7 @@ extern const char lbl_803230A0[], lbl_803230AC[];
 extern const f32 lbl_80561030, lbl_80561034, lbl_80561038;
 extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
 
-extern "C" void *fn_800F26FC(void *, unsigned int);
+extern "C" void *deleteMemorySoundArchiveElement(void *, unsigned int);
 
 #pragma push
 #pragma opt_common_subs off
