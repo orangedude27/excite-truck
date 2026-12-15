@@ -142,7 +142,7 @@ void updatePathPools(void*, float);
     void addLargeDronePathSegment(void*, int, int);
     void fn_801FF0D4(void*);
     void fn_801FEF80(void*);
-          void* fn_801FCA14(void*, int);
+          void* freeDroneSegment(void*, int);
           extern char lbl_8033B608[];
       extern const char lbl_8033B86C[];
     extern const char lbl_8033B898[];
@@ -210,7 +210,7 @@ extern "C" void fn_801FC994(void) {
 
 #pragma pop
 
-void* fn_801FCA14(void* object, int deleteFlag) {
+void* freeDroneSegment(void* object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668(object);
@@ -1586,7 +1586,7 @@ found:
         manager = operatorNew(0x14CC, lbl_8033B86C);
         if (manager != 0) {
             *(void **)manager = (void *)lbl_8033B880;
-            fn_8002F53C((char *)manager + 4, (void *)fn_801FEF80, (void *)fn_801FCA14, 0x40, 0x40);
+            fn_8002F53C((char *)manager + 4, (void *)fn_801FEF80, (void *)freeDroneSegment, 0x40, 0x40);
             *(int *)((char *)manager + 0x1004) = 0;
             installDronePoolTable((char *)manager + 0x1008);
         }
@@ -1977,12 +1977,12 @@ SHMainMenu::~SHMainMenu() {
 }
 #pragma dont_inline on
 /* Deleting destructor for SHMainMenu: destroys the subobject at offset 0x1008,
- * destroys 0x40 inline elements at offset 4 using fn_801FCA14 as element
+ * destroys 0x40 inline elements at offset 4 using freeDroneSegment as element
  * destructor, then frees storage when requested. */
 extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) {
     if (thisPtr != 0) {
         clearDronePoolTable((char*)thisPtr + 0x1008, -1);
-        __array_delete((char*)thisPtr + 4, (void*)fn_801FCA14, 0x40, 0x40);
+        __array_delete((char*)thisPtr + 4, (void*)freeDroneSegment, 0x40, 0x40);
         if (shouldDelete > 0) fn_80128668(thisPtr);
     }
     return thisPtr;
