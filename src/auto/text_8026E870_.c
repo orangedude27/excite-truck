@@ -180,7 +180,7 @@ done:
 #pragma push
 #pragma dont_inline on
 /* Returns a factor for the given type id: 3.7 for type 6, 1.0 for type 7, and 1.9 for types 4, 8, or any other type. */
-f32 fn_8026EA44(s32 typeId) {
+f32 getCameraScaleForMode(s32 typeId) {
     switch (typeId) {
     case 6:
         return lbl_80563E38;
@@ -644,8 +644,8 @@ f32 temp;
     sp48.y = *(f32 *)((char *)arg2 + 0xE8);
     sp48.z = *(f32 *)((char *)arg2 + 0xEC);
     *(f32 *)((char *)arg2 + 0xBC) = scaleScalarByCameraPitch(arg2, &sp8);
-    f29 = fn_8026EA44(arg0);
-    f1 = fn_8026EA44(*(s32 *)((char *)arg2 + 0x18));
+    f29 = getCameraScaleForMode(arg0);
+    f1 = getCameraScaleForMode(*(s32 *)((char *)arg2 + 0x18));
     f0 = f29 - f1;
     sp48.y += *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4) * (f31 + (f1 + f30 * f0));
     *(s32 *)((char *)arg2 + 0x58) = *(s32 *)((char *)arg2 + 0xF0);
