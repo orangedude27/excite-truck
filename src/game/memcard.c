@@ -26,20 +26,12 @@ extern int rmemcardReadFile(void *, void *, int);
 extern unsigned int sBadChunkFormatMsg[];
 void resetMemCardChunks(void) {
     #pragma scheduling invalid_target
-    #define gChunkTable   gMemCardChunkTable
-    #define gChunkCount   gMemCardChunkCount
-    #define gMemcardReady gMemCardReady
-    #define gMemcardError gMemCardError
     /* Clear all registered save chunk records and reset the memory-card
        status flags: chunk count to zero, ready true, error false. */
-    memset(gChunkTable, 0, 0xC8);
-    gChunkCount = 0;
-    gMemcardReady = 1;
-    gMemcardError = 0;
-    #undef gMemcardError
-    #undef gMemcardReady
-    #undef gChunkCount
-    #undef gChunkTable
+    memset(gMemCardChunkTable, 0, 0xC8);
+    gMemCardChunkCount = 0;
+    gMemCardReady = 1;
+    gMemCardError = 0;
 }
 #pragma scheduling on
 /* Memory-card module shutdown hook, the counterpart of resetMemCardChunks (run from the
