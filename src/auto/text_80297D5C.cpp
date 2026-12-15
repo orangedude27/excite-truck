@@ -16,7 +16,7 @@ extern "C" char lbl_803494B8[];
 extern "C" void clearTrackNoteFlags(void *);
 extern "C" int resetBackfireMan(void *);
 extern "C" void clearTorchFireCount(void *);
-extern "C" void fn_80299504(void *);
+extern "C" void resetAnimationEntries(void *);
 extern "C" void deactivateTexPatternSlots(void *);
 extern "C" void noopRingFireUpdate(void);
 extern "C" void initVehicleShadowState(void *);
@@ -269,7 +269,7 @@ extern "C" void destroyRaceEffects(void) {
     resetBackfireMan(gBackfireMan);
     clearTorchFireCount(gTorchFireMan);
     if (gEffectDraw != 0) {
-        fn_80299504(gEffectDraw);
+        resetAnimationEntries(gEffectDraw);
     }
     if (gTexPatternSlots != 0) {
         deactivateTexPatternSlots(gTexPatternSlots);
@@ -974,7 +974,7 @@ extern "C" void initEffectEntry(void *slots, unsigned int id) {
     *(float *)((char *)entry + 0x38) = getGameTimeSeconds();
 }
 
-extern "C" void fn_80299504(void* manager) {
+extern "C" void resetAnimationEntries(void* manager) {
     /* RealName: ResetAnimationEntries (symbols can't be renamed yet).
      * Reset the four 0x40-byte animation entries to id = -1, state = 0
      * and a start time of 0.0f. */
