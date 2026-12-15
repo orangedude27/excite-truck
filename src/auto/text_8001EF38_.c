@@ -72,7 +72,7 @@ char sPendingAchievementsBlock[0x820];
 void clearAchievementsBlocks();
 void addPendingNamedValue();
 void commitPendingAchievementStats();
-void fn_8001F780();
+void finalizeAchievements();
 s32 computeAchievementLevel();
 s32 getCounterLevelValue();
 s32 fn_8001FA8C();
@@ -201,7 +201,7 @@ void fn_8001EFB8(void) {
 }
 
 void fn_8001EFBC(void) {
-#define FinalizeAchievements fn_8001F780
+#define FinalizeAchievements finalizeAchievements
     /* Tail-call thunk: finalize this player's achievements after the results screen - merge their stats into the career totals and reset the working achievement blocks. */
     FinalizeAchievements();
 #undef FinalizeAchievements
@@ -489,7 +489,7 @@ void fn_8001F76C(void) {
 }
 
 extern void activateSelectedIdentSlot(void);
-void fn_8001F780(void) {
+void finalizeAchievements(void) {
     char *p = gAchievementProfileCounters + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
     ((void (*)())mergeAchievementStats)(p, gAchievementGlobalCounters);
     ((void (*)())mergeAchievementStats)(p, sPendingAchievementsBlock);
