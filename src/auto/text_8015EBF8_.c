@@ -76,12 +76,12 @@ void fn_80136594(int *, void *, void *);
 #pragma push
 #pragma cplusplus on
 /* True when a named scene object's virtual name is "circle" (case-insensitive). */
-extern "C" int isCircleNode(void **node) {
+/* True when a named scene object's virtual name is "circle" (case-insensitive). */ extern "C" int isCircleNode(void **object) {
     class NameNode {
     public:
         virtual char *getName();
     };
-    return stricmp(((NameNode *)node)->getName(), (const char *)CIRCLE_NAME) == 0;
+    return stricmp(((NameNode *)object)->getName(), (const char *)CIRCLE_NAME) == 0;
 }
 #pragma cplusplus reset
 #pragma pop
