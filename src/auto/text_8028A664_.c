@@ -370,7 +370,7 @@ extern "C" void updateEffectSystems(void) {
 }
 #pragma scheduling on
 #pragma cplusplus off
-void drawEffectPass(void) {
+/* Effect-subsystem draw pass: advances the two spark/splat emitters and the trail emitter, then plays and retires finished explosion spawns. */ void drawEffectPass(void) {
     /* Effect-subsystem draw pass: advance the two paint-splat emitters and the
        rotating trail emitter, then play and retire finished explosion spawns. */
     drawSplatEmitter(gPaintEmitterA);
