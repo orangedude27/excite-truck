@@ -1383,17 +1383,17 @@ f32 fn_8014C838(void *node) { return *(f32 *)((u8 *)node + 0x10); }
 s32 fn_8014C840(void *it) { return ((s32 *)it)[1]; }
 
 /* Advance the iterator to its next node and return whether a current node remains. */
-s32 advanceNodeIterator(void *iter) {
-    void *next = ((void **)iter)[2];
-    ((void **)iter)[1] = next;
-    if (next != 0) {
-        ((void **)iter)[2] = *(void **)((u8 *)next + 0x11C);
-        ((s32 *)iter)[3] = *(s32 *)((u8 *)next + 0x120);
+/* Advance a linked-node iterator to its next node; return whether a current node remains. */ s32 advanceNodeIterator(void *it) {
+    void *nextNode = ((void **)it)[2];
+    ((void **)it)[1] = nextNode;
+    if (nextNode != 0) {
+        ((void **)it)[2] = *(void **)((u8 *)nextNode + 0x11C);
+        ((s32 *)it)[3] = *(s32 *)((u8 *)nextNode + 0x120);
     } else {
-        ((s32 *)iter)[3] = 0;
-        ((void **)iter)[2] = 0;
+        ((s32 *)it)[3] = 0;
+        ((void **)it)[2] = 0;
     }
-    return ((void **)iter)[1] != 0;
+    return ((void **)it)[1] != 0;
 }
 
 extern f32 s_floatEpsilon[];
