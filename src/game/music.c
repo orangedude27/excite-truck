@@ -142,12 +142,13 @@ s32 registerIdentCallback(void*);
 extern void handleMusicVolumeEvent(s32, s32);
 extern void LoadFloatOption(int, void *, f32 *);
 #pragma dont_inline on
-/* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ /* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ void reloadMusicVolumeOption(void) {
+/* Registered "Music" volume-change callback: reload the saved music_volume option
+ * (defaulting to the current volume) and apply it as the new music volume. */
+void reloadMusicVolumeOption(void) {
     f32 newVolume;
 
-    /* Load the saved "music_volume" setting (current volume as default) and apply it. */
     newVolume = getMusicVolumeSetting();
-    fn_801331C4(4, (void *)sMusicVolumeKey, &newVolume);
+    LoadFloatOption(4, (void *)sMusicVolumeKey, &newVolume);
     setMusicVolumeSetting(newVolume);
 }
 
