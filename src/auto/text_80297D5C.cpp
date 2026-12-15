@@ -199,7 +199,7 @@ extern "C" int singleBitIndex(void *out, int value) {
     extern "C" char lbl_80349450[];
     extern void* lbl_8055CA80;
 /* Create the "torch fire" effect instance and store its handle. */
-extern "C" void fn_80297E90(void) {
+extern "C" void createTorchFireEffectInstance(void) {
     char effectInitData[0x98];
     clearEffectArgs(effectInitData);
     fillTorchFireEffectArgs(effectInitData);
@@ -241,7 +241,7 @@ extern "C" void emptyInitStub(void) {
     gBoostFireEffects = (void *)obj;
 
     if ((unsigned int)(*(unsigned int *)((char *)getSceneState() + 4) - 0x00180000) == 0x201) {
-        fn_80297E90();
+        createTorchFireEffectInstance();
     } else {
         gTorchFireEffect = 0;
     }
