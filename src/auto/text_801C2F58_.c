@@ -125,7 +125,7 @@ extern s32 sPlayerCount;
 extern f32 lbl_805629CC;
 extern u8* getRegisteredObject(s32);
 extern Vec lbl_80438268;
-extern Vec lbl_8043848C;
+extern Vec sDebugPosSlot;
 extern char consoleLine[256];
 extern f32 sSavedFov;
 extern f32 sCurrentFov;
@@ -2161,7 +2161,7 @@ funcptr_t fn_801C7990(void) {
 #pragma opt_propagation reset
 void fn_801C79E0(void) {
     Vec *src = &lbl_80438268;
-    Vec *dst = &lbl_8043848C;
+    Vec *dst = &sDebugPosSlot;
 
     dst->x = src->x;
     dst->y = src->y;
@@ -2210,7 +2210,7 @@ extern f64 atof(const char *);
 #pragma push
 #pragma small_data off
 #pragma pop
-extern Vec lbl_8043848C;
+extern Vec sDebugPosSlot;
 /* Save the current string buffer into the "who" buffer, clear the current buffer,
    and default the "who" buffer to "nobody" if it ended up empty. */
 void applyWhoList(void) {
