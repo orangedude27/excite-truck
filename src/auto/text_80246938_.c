@@ -1631,18 +1631,15 @@ void updateControllerWaitCountdown(ControllerWait *wait) {
     }
 }
 
-int handleControllerWaitConfirm(void *arg0, int arg1) {
-    /* Handle confirm input: if not ready and input is 13, trigger close. */
-    #define objReady  (*(unsigned char *)((char *)arg0 + 0x1C))
-
-    if (objReady == 0 && arg1 == 13) {
-        requestFadeResult(arg0, 0);
+int handleControllerWaitConfirm(ControllerWait *wait, s32 button) {
+    /* Confirm handler: while the watched controller is not ready, the confirm
+     * button (13) skips the wait and closes the screen; returns 1 when consumed. */
+    if (wait->ready == 0 && button == 13) {
+        requestFadeResult(wait, 0);
         return 1;
     } else {
         return 0;
     }
-
-    #undef objReady
 }
 
 #define FADE_ZERO      lbl_805638B0 /* 0.0f */
