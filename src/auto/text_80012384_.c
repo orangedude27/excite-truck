@@ -26,7 +26,7 @@ extern int KERNEL_GetTimeMs(void);
 extern float lbl_80560348;
 extern int screenWidthPx;
 extern int screenHeightPx;
-extern void fn_802C92D0(void);
+extern void DrawList_beginOrthoDefault(void);
 extern void fn_802C92D8(void);
 extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void releaseArtSet(void *);
@@ -48,7 +48,7 @@ extern void fn_80128668(void *);
 #pragma processor 750
 /* Draw a screen-filling fade quad: set the fade blend, clamp 255*opacity into an alpha byte and cover the screen with it, then restore the normal draw mode. */ void drawScreenFade(float opacity) {
     int color;
-    fn_802C92D0();
+    DrawList_beginOrthoDefault();
     color = ((int)(lbl_80560348 * opacity) > 0) ? (int)(lbl_80560348 * opacity) : 0;
     color = (color >= 0xff ? 0xff : color);
     drawSolidScreenQuad(-0x14, -0x14, screenWidthPx + 0x14, screenHeightPx + 0x14, color << 24);

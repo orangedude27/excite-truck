@@ -757,7 +757,7 @@ extern void drawSolidScreenQuad(int, int, int, int, int);
 /* Set up drawlist/GX state through DrawList_BeginProjection with mode -1. The surrounding
    dont_inline pragma keeps this wrapper a real call (a tail branch) rather than
    letting DrawList_BeginProjection be inlined. */
-void fn_802C92D0(void) {
+void DrawList_beginOrthoDefault(void) {
 #pragma dont_inline off
     DrawList_beginOrthoProjection(-1);
 }
@@ -804,7 +804,7 @@ void drawTexturedScreenQuad(float u0, float v0, float u1, float v1, int left, in
 void drawFullscreenQuad(int color) {
 #define screenWidth sScreenWidth
 #define screenHeight sScreenHeight
-    fn_802C92D0();
+    DrawList_beginOrthoDefault();
     drawSolidScreenQuad(0, 0, screenWidth, screenHeight, color);
     fn_802C92D8();
 #undef screenHeight
@@ -1263,7 +1263,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
         horizontalDelta = screenWidth - (int)(gRoundBias + ((float)screenWidth * sScaleX));
         sideBarWidth = horizontalDelta / 2;
         if (sideBarWidth > 1) {
-            fn_802C92D0();
+            DrawList_beginOrthoDefault();
             drawSolidScreenQuad(0, 0, sideBarWidth, screenHeight, 0xFF000000);
             drawSolidScreenQuad(screenWidth - sideBarWidth, 0, screenWidth, screenHeight, 0xFF000000);
             fn_802C92D8();
@@ -1273,7 +1273,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
         verticalDelta = screenHeight - (int)(gRoundBias + ((float)screenHeight * sScaleY));
         topBarHeight = verticalDelta / 2;
         if (topBarHeight > 1) {
-            fn_802C92D0();
+            DrawList_beginOrthoDefault();
             drawSolidScreenQuad(0, 0, screenWidth, topBarHeight, 0xFF000000);
             drawSolidScreenQuad(0, screenHeight - topBarHeight, screenWidth, screenHeight, 0xFF000000);
             fn_802C92D8();

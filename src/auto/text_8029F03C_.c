@@ -87,7 +87,7 @@ extern unsigned char gEmitterNameTable[];
 extern int gEmitterNameCount;
 extern void *memset(void *, int, unsigned int);
 extern void drawModPoolWaveModels(void);
-extern void fn_802C92D0(void);
+extern void DrawList_beginOrthoDefault(void);
 extern void fn_802C92D8(void);
 extern void getPlayerViewportRect(int *, int *, int *, int *, int);
 extern void drawSolidScreenQuad(int, int, int, int, int);
@@ -257,7 +257,7 @@ void drawScreenFlashQuads(void) {
     goto check;
 loop:
     if (GetRacerCount() == 1) {
-        fn_802C92D0();
+        DrawList_beginOrthoDefault();
         if (((unsigned int)*(int *)((char *)screenRectTab + byteOffset) >> 24) != 0) {
             getPlayerViewportRect(&left, &top, &right, &bottom, entryIndex);
             drawSolidScreenQuad(left, top, right, bottom, *(int *)((char *)screenRectTab + byteOffset));

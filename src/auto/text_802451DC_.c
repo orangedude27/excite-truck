@@ -112,7 +112,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void gxDrawPicture(int, float, float, float, float, float, int);
-extern void fn_802C92D0(void);
+extern void DrawList_beginOrthoDefault(void);
 extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void fn_802C92D8(void);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
@@ -196,7 +196,7 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
     }
     else
     {
-      fn_802C92D0();
+      DrawList_beginOrthoDefault();
       drawSolidScreenQuad(0, 0, (int)w, (int)h, 0xFF000000);
       fn_802C92D8();
     }
@@ -395,7 +395,7 @@ void fn_8024590C(int *a, int *b)
   }
   else
   {
-    fn_802C92D0();
+    DrawList_beginOrthoDefault();
     drawSolidScreenQuad(0, 0, (int) w, (int) h, 0xFF000000);
     fn_802C92D8();
   }
