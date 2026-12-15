@@ -910,58 +910,26 @@ extern "C" void groupEmittersByTexture(int *list, int prevTex, int nextTex)
 #pragma cplusplus on
 extern "C" void fn_8028F2EC(int *arg0)
 {
-  int result;
-  int *block;
-  int last;
-  int records[9][65];
-  char *p;
-  char *end;
-  int b0;
-  int b1;
-  int index;
-  int size;
-  int i;
-  records[0][64] = 0;
-  p = (char *) (&records[1][0]);
-  end = (char *) (&records[9][0]);
-  if (p < end)
-  {
-    b0 = 0;
-    b1 = 0;
-    if (p <= end)
-    {
-      b1 = 1;
-    }
-    if (b1 != 0)
-    {
-      b0 = 1;
-    }
-    if (b0 != 0)
-    {
-      for (; p < end; p += 0x104)
-      {
-        *((int *) (p + 0x100)) = 0;
-      }
+    struct EfListCtor {
+        void *item[64];
+        int count;
+        EfListCtor() : count(0) {}
+    };
+    EfListCtor lists[9];
+    int last;
+    int index;
+    int i;
 
+    sortEmittersByPriority((int)lists, arg0);
+    last = EF_NO_TEXTURE;
+    index = 0;
+    for (i = 0; i < 9; i++) {
+        int result = findNextSharedEmitterTexture((int *)lists, i, last);
+        groupEmittersByTexture((int *)&lists[i], last, result);
+        memcpy((char *)arg0 + index * 4, &lists[i], lists[i].count * 4);
+        last = result;
+        index += lists[i].count;
     }
-  }
-  sortEmittersByPriority((int) records, arg0);
-  block = records[0];
-  last = -2;
-  index = 0;
-  i = 0;
-  do
-  {
-    result = findNextSharedEmitterTexture(records[0], i, last);
-    groupEmittersByTexture(block, last, result);
-    size = block[64];
-    memcpy(((char *) arg0) + (index * 4), block, size * 4);
-    i++;
-    last = result;
-    index += block[64];
-    block = (int *) (((char *) block) + 0x104);
-  }
-  while (i < 9);
 }
 #pragma cplusplus reset
 #pragma pop
