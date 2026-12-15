@@ -162,7 +162,6 @@ test:
 }
 #pragma dont_inline off
 #pragma pop
-/* RealName: GetTailPredecessorNode_8022EC7C */
 void *getTailPredecessorNode(void) {
     /* Return the node whose next link is the list tail, or 0 if the list is empty. */
     u32 *list = (u32 *)uiContextList;
