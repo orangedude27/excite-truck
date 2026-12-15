@@ -11,7 +11,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int lbl_8055F640;
 extern int lbl_804A433C[];
-extern int lbl_804A4330[];
+extern int gTeamRegistryDtorLink[];
 extern void deleteObjectIfFlagged(void);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -19,7 +19,7 @@ extern void deleteObjectIfFlagged(void);
 void initTeamRegistry(void) {
     fn_8000D838(&lbl_8055F640);
     lbl_804A433C[12] = 0;
-    __register_global_object((void *)lbl_804A433C, (void *)deleteObjectIfFlagged, (void *)&lbl_804A4330[0]);
+    __register_global_object((void *)lbl_804A433C, (void *)deleteObjectIfFlagged, (void *)&gTeamRegistryDtorLink[0]);
 }
 #pragma opt_propagation reset
 #pragma scheduling reset
