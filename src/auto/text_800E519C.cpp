@@ -2497,14 +2497,14 @@ extern "C" void fn_800E54EC(void *voice, float value) {
 }
 
 /* Clamps the input to [0.0, 2.0] and stores it at voice+0x134, setting dirty flag 0x20 at +0x123 if changed. */
-extern "C" void setVoiceSurroundPan2(void *voice, float value) {
+/* Clamps the surround pan2 to [volumeMin, 2.0] and stores it at voice+0x134, setting dirty flag 0x20 at +0x123 if it changed. */ extern "C" void setVoiceSurroundPan2(void *voice, float surroundPan2) {
     float clamped;
-    if (value > lbl_80560F54) {
+    if (surroundPan2 > lbl_80560F54) {
         clamped = lbl_80560F54;
-    } else if (value < volumeMin) {
+    } else if (surroundPan2 < volumeMin) {
         clamped = volumeMin;
     } else {
-        clamped = value;
+        clamped = surroundPan2;
     }
     float *field = (float *)((char *)voice + 0x134);
     if (clamped != *field) {
