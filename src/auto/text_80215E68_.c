@@ -251,7 +251,7 @@ s32 drawUiPointerPicture(void)
   ;
 }
 #pragma pop
-void fn_80216194(void) {
+void renderThreeUiFrames(void) {
     s32 pass = 1;
     /* Run the shared update/draw pass three times. */
     do {
@@ -651,7 +651,7 @@ s32 fn_802168F0(void *arg0) {
         f30 -= f31 * getFrameDeltaTime();
         updateFrameDeltaTime();
     }
-    fn_80216194();
+    renderThreeUiFrames();
     sUiFadeActive = 0;
     exitUiGroup(arg0);
     sPrimaryUiGroup = prev;
