@@ -1458,7 +1458,7 @@ s32 fn_8016212C(s32 eventId) {
     return handleChallengeSystemEvent(eventId);
 }
 
-int fn_80162130(int object, int deleteFlag) {
+int deleteObjectIfDeleting28(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
