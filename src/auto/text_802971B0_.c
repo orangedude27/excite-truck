@@ -162,7 +162,7 @@ __declspec(section ".sdata") extern char sSeqNodeName[];
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline
-extern "C" s32 fn_80297450(void *node) {
+extern "C" s32 isSequenceNode(void *node) {
     class NameNode {
     public:
         virtual char *getName();
@@ -222,7 +222,7 @@ extern char lbl_803493B4[];
             if (node == 0)
                 break;
             firstIndex++;
-            if (fn_80297450(node) != 0)
+            if (isSequenceNode(node) != 0)
                 seqCount++;
         }
         if (seqCount != 0) {
@@ -237,7 +237,7 @@ extern char lbl_803493B4[];
                 s32 srcIndex = 0;
                 while (srcIndex < firstIndex) {
                     path = ((Iterator *)iterator)->get(srcIndex);
-                    if (fn_80297450(path) != 0) {
+                    if (isSequenceNode(path) != 0) {
                         void *entry = (u8 *)*(void **)sequence + writeOffset;
                         writeOffset += 0x18;
                         if (fn_80297354(entry, path) == 0) {
