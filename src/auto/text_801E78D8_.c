@@ -231,7 +231,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801DCE10(void);
     extern void destroyRaceResultTables(void);
     extern void fn_801EA56C(void);
-    extern void fn_801EA3B8(void);
+    extern void deactivateView(void);
     extern void fn_801FFB70(void);
     extern void fn_801EFF70(void);
     extern void releaseCachedResources(void);
@@ -302,7 +302,7 @@ void fn_801E7C1C(long sceneData) {
     updateProgressMessage(strings + MSG_GHOST_SAVE, PROGRESS_STEP);
     destroyRaceResultTables();
     fn_801EA56C();
-    fn_801EA3B8();
+    deactivateView();
     fn_801FFB70();
     fn_801EFF70();
     releaseCachedResources();

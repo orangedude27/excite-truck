@@ -110,7 +110,7 @@ void fn_801EA394(void) {
         setSavedFadeColor(0xFFC9C9EA);
 }
 
-void fn_801EA3B8(void) {
+void deactivateView(void) {
     /* Set a UI draw color/alpha and scale, and clear the active flag. */
 #define uiScaleZero lbl_80562E58
 #define uiScaleDefault lbl_80562E5C
