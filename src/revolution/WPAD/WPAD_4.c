@@ -59,7 +59,7 @@ extern const char* lbl_8055DC0C;
 extern u8 lbl_8055DC10;
 extern u8 lbl_8055DC18;
 extern const char* lbl_80558FD8;
-extern u8 lbl_8055DC12;
+extern u8 gWpadSpeakerVolume;
 extern u8 lbl_8055DC19;
 extern const char lbl_80312140[];
 extern const char lbl_80312158[];
@@ -969,7 +969,7 @@ void fn_8005E298(void)
       {
         var_r3 = 0x7F;
       }
-      lbl_8055DC12 = var_r3;
+      gWpadSpeakerVolume = var_r3;
       lbl_8055DC06 = 0;
     }
     BTA_HhGetAclQueueInfo();
@@ -3334,7 +3334,7 @@ extern void* gWpadMotorEnabled;
 extern u8 lbl_80393058[0x468];
 extern OSAlarm lbl_8038F4C0;
 extern u8 lbl_8055DC19;
-extern u8 lbl_8055DC12;
+extern u8 gWpadSpeakerVolume;
 
 /* WPAD-internal callback installer: tail-calls fn_8006A7D0, which stores the
    two callbacks the caller passes into the WUD control block during input
@@ -4872,7 +4872,7 @@ _end:
 u32 fn_80062054(s32 chan) {
 #pragma unused(chan)
     BOOL enabled = OSDisableInterrupts();
-    u32 format = lbl_8055DC12;
+    u32 format = gWpadSpeakerVolume;
     OSRestoreInterrupts(enabled);
     return format;
 }
@@ -4880,7 +4880,7 @@ u32 fn_80062054(s32 chan) {
 // Caches the WPAD speaker volume (clamped to 0..0x7F) with interrupts disabled.
 void fn_80062088(s32 volume) {
     BOOL interrupts = OSDisableInterrupts();
-    lbl_8055DC12 = volume;
+    gWpadSpeakerVolume = volume;
     OSRestoreInterrupts(interrupts);
 }
 
