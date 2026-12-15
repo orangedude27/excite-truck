@@ -647,11 +647,11 @@ extern s32 operatorNewArray(s32, void *);
 extern s32 sDlatLongTimesTag[];
 /* Initialize an entry buffer: store base/count, compute total capacity, and
  * allocate a 4-byte-per-entry array tagged "dlatlong:times". */
-void initLineTimesBuffer(void *entry, s32 baseCount, s32 extraCount) {
-    s32 totalCount = baseCount + extraCount;
-    *(s32 *)((char *)entry + 4) = baseCount;
-    *(s32 *)((char *)entry + 8) = totalCount;
-    *(s32 *)entry = operatorNewArray(totalCount * 4, sDlatLongTimesTag);
+/* Build a line-sampler times buffer at `entry`: store the node count at +4, node count + slack as the capacity at +8, and a 4-bytes-per-node array tagged "dlatlong:times" at +0. */ void initLineTimesBuffer(void *entry, s32 nodeCount, s32 slackCount) {
+    s32 capacity = nodeCount + slackCount;
+    *(s32 *)((char *)entry + 4) = nodeCount;
+    *(s32 *)((char *)entry + 8) = capacity;
+    *(s32 *)entry = operatorNewArray(capacity * 4, sDlatLongTimesTag);
 }
 
 #pragma scheduling invalid_target
