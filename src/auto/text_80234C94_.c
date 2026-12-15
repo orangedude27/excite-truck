@@ -234,7 +234,7 @@ extern void startFadeIn(void);
 #pragma scheduling on
 #pragma dont_inline on
 /* Returns the picture at the given index in an art set's linked list (or null past the end). */
-void *getArtPicture(ArtSet *artSet, int index) {
+/* Returns the picture at the given index in an art set's linked list (or null past the end). */ void *getArtPicture(ArtSet *artSet, int index) {
     ArtPicture *picture;
     int i;
 
