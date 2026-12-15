@@ -432,10 +432,10 @@ extern "C" void resetRaceSubsystems(void) {
         virtual void postRaceReset();
     };
     extern void redrawBoostAreas(void);
-    extern void fn_802A1548(void);
+    extern void drawDecalList(void);
     extern void *getArenaMaster(void);
     redrawBoostAreas();
-    fn_802A1548();
+    drawDecalList();
     ((ArenaMaster *)getArenaMaster())->postRaceReset();
 }
 #pragma cplusplus off

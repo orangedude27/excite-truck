@@ -131,64 +131,34 @@ extern float fn_802A0F7C(void *, void *, void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void *fn_802A1040(void *arg0, void *arg1, void *arg2)
-{
-  s32 count = 0;
-  void *entry = arg1;
-  for (;;)
-  {
-    float first;
-    float threshold;
-    float next;
-    union PtrU
-    {
-      u32 i;
-      void *p;
-    } up;
-    up.i = ((u32) arg0) + 8;
-    first = fn_802A0F7C(up.p, entry, arg0);
-    up.i = ((u32) arg0) + 8;
-    next = fn_802A0F7C(up.p, *((void **) (((char *) entry) + 0x14)), arg0);
-    threshold = lbl_805646F0;
-    if (first > (threshold - 1))
-    {
-      if (next > threshold)
-      {
-        break;
-      }
-      if ((threshold - 1) < first)
-      {
-        entry = *((void **) (((char *) entry) + 0x14));
-        goto step;
-      }
-    }
-    if (((u32) entry) == (*((u32 *) (((char *) arg2) + 0x1c))))
-    {
-      entry = (void *) ((*((u32 *) (((char *) arg2) + 0x1c))) + ((((*((u32 *) (((char *) arg2) + 0x18))) >> 16) * 15) * 4));
-      entry = ((char *) entry) - 0x3c;
-    }
-    else
-    {
-      entry = ((char *) entry) - 0x3c;
-    }
-    step:
-    if ((count++) >= 10)
-    {
-      do
-      {
-        break;
-      }
-      while (0);
-    }
-
-  }
-
-  return entry;
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
+void *fn_802A1040(void *arg0, void *arg1, void *arg2) {
+    float zero = 0.0f;
+    s32 count = 0;
+    do {
+        float d0 = fn_802A0F7C((char *)arg0 + 8, arg1, arg0);
+        float d1 = fn_802A0F7C((char *)arg0 + 8, *(void **)((char *)arg1 + 0x14), arg0);
+        if (d0 < zero && d1 > zero) {
+            break;
+        }
+        if (d0 < zero) {
+            arg1 = *(void **)((char *)arg1 + 0x14);
+        } else if (d0 > zero) {
+            void *base = *(void **)((char *)arg2 + 0x1c);
+            if (arg1 == base) {
+                arg1 = (char *)base + ((*(u32 *)((char *)arg2 + 0x18) >> 16) * 0x3c) - 0x3c;
+            } else {
+                arg1 = (char *)arg1 - 0x3c;
+            }
+        }
+    } while (count++ < 10);
+    return arg1;
 }
 #pragma pop
 
 /* If a decal drawlist is active, set up its textured draw state, submit the list, and finish the pass. */
-void fn_802A1548(void) {
+void drawDecalList(void) {
     if (sDecalDrawList != 0) {
         DrawList_ResetAndBeginMode2(sDecalTextureId);
         fn_802CA0A0(sDecalDrawList);
