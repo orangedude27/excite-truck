@@ -173,11 +173,11 @@ extern char s_tookMsFormat[];
 void releaseWaveTableWorkspace(void) { releaseBufferPointer(gWaveTableWorkspace); }
 
 /* If the object holds a buffer pointer at offset 0, free it and clear the field. */
-void releaseBufferPointer(void *arg0) {
-    void *buffer = *(void **)arg0;
+/* Free the buffer pointer held at offset 0 of obj (if any) and clear the field to NULL. */ void releaseBufferPointer(void *obj) {
+    void *buffer = *(void **)obj;
     if (buffer != NULL) {
         freeNewArrayBlock(buffer);
-        *(void **)arg0 = NULL;
+        *(void **)obj = NULL;
     }
 }
 
