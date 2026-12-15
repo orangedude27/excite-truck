@@ -4464,15 +4464,15 @@ extern "C" u32 bitMasks[];
 /* Validate the handle, destination buffer and output pointer, then read
  * `count` sectors of the device's sector size starting at `lba` into `addr`
  * via VFiPFSD_lread (which also reports the sectors done through `outPtr`). */
-extern "C" s32 vfsDeviceRead(s32 handle, s32 addr, s32 lba, s32 count, s32 outPtr) {
+/* Validate the device handle, buffer and output pointer, then read sectorCount device-size sectors from startSector into bufferAddr via VFiPFSD_lread. */ extern "C" s32 vfsDeviceRead(s32 deviceHandle, s32 bufferAddr, s32 startSector, s32 sectorCount, s32 outSectorsPtr) {
     s32 outCheck;
     s32 sectorSize;
-    outCheck = outPtr;
-    if (handle == 0 || addr == 0 || outCheck == 0) {
+    outCheck = outSectorsPtr;
+    if (deviceHandle == 0 || bufferAddr == 0 || outCheck == 0) {
         return 1;
     }
     sectorSize = *(s32 *)(VFiPFSD_state + 4);
-    return VFiPFSD_lread(count, addr, lba, sectorSize, (s32 *)outPtr);
+    return VFiPFSD_lread(sectorCount, bufferAddr, startSector, sectorSize, (s32 *)outSectorsPtr);
 }
 
 extern "C" s32 VFiPFSD_readSectors(void *, s32, s32, s32, s32 *);
