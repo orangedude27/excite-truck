@@ -4009,12 +4009,12 @@ extern "C" s32 freeIfRequested(s32 object, s32 shouldDelete) {
 #undef freeRingCppObject
 }
 
-extern "C" s32 deleteObjectIfDeleting3(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator when deleting, then return it. */ extern "C" s32 deleteObjectIfDeleting3(s32 self, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (self != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return object;
+    return self;
 }
 
 extern "C" u32 lbl_8055DDA0;
