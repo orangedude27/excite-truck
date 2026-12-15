@@ -87,7 +87,7 @@ extern char lbl_8034A9F4[];
 extern int lbl_8055CEF0;
 extern char lbl_8034A990[];
 extern char lbl_8034AA1C[];
-extern void fn_802B8AE0(void *, void *);
+extern void registerDebugCounter(void *, void *);
 extern void fn_802B9CF4(void *);
 extern void *destroyRecordManagerRecord(void *, s32);
 extern void *gTreeShadowListPool;
@@ -323,9 +323,8 @@ int fn_802B9100(void) {
     return 0;
 }
 
-#pragma push
+#pragma scheduling 603
 #pragma processor 750
-#pragma dont_inline on
 #pragma use_lmw_stmw off
 void fn_802B9108(short arg0) {
     typedef struct Node {
@@ -380,14 +379,16 @@ void fn_802B9108(short arg0) {
         mgr->capacity = cap;
         mgr->used = 0;
         mgr->nodeArray = recs;
-        mgr->itemBuf = ((void *(*)(int, void *))operatorNewArray)(cap * 0x10, lbl_8034AA74);
+        mgr->itemBuf = ((void *(*)(int, void *))operatorNewArray)((u32)cap * 0x10, lbl_8034AA74);
         off = 0;
         for (i = 0; i < mgr->capacity; i++) {
             s32 idx = mgr->used;
+            void *buf = mgr->itemBuf;
+            Node *nodes = mgr->nodes;
             Node *node;
             mgr->used = idx + 1;
-            node = &mgr->nodes[idx];
-            node->data = (char *)mgr->itemBuf + off;
+            node = &nodes[idx];
+            node->data = (char *)buf + off;
             off += 0x10;
             node->capacity = 4;
             node->used = 0;
@@ -455,7 +456,7 @@ void fn_802B9108(short arg0) {
                     frame.itemCap = 0x40;
                     frame.itemCount = 0;
                     for (corner = 0; corner < 4; corner++) {
-                        void **cell = (void **)fn_802B8EB8((s16)gx, (s16)gy, sz0, corner);
+                        void **cell = ((void **(*)(s16, s16, s32, s32))fn_802B8EB8)((s16)gx, (s16)gy, sz0, corner);
                         void **p = (void **)*cell;
                         while (*p != 0) {
                             void *item = *p;
@@ -473,8 +474,9 @@ void fn_802B9108(short arg0) {
                             found_item:
                                 if (found == -1 && frame.itemCount + 1 <= frame.itemCap && (itemKind != 1U || frame.sz <= 4)) {
                                     s32 cnt = frame.itemCount;
+                                    void **arr = frame.items;
                                     frame.itemCount = cnt + 1;
-                                    frame.items[cnt] = *p;
+                                    arr[cnt] = *p;
                                 }
                             }
                             p++;
@@ -486,7 +488,10 @@ void fn_802B9108(short arg0) {
                             void *item = frame.items[ii];
                             s32 sz = frame.sz;
                             s32 d = sz * 2;
-                            s32 cellIdx = ((gy - sz + 0x200) / d) * (0x400 / d) + ((gx - sz + 0x200) / d);
+                            s32 cy = (gy - sz + 0x200) / d;
+                            s32 cr = 0x400 / d;
+                            s32 cx = (gx - sz + 0x200) / d;
+                            s32 cellIdx = cx + cy * cr;
                             Node **cellPtr = (Node **)((char *)frame.grid + cellIdx * 8);
                             Pool *pool = frame.mgr;
                             Node *tail = cellPtr[1];
@@ -495,8 +500,9 @@ void fn_802B9108(short arg0) {
                                 Node *newNode = 0;
                                 if (pool->used + 1 <= pool->capacity) {
                                     s32 u = pool->used;
+                                    Node *nodes = pool->nodes;
                                     pool->used = u + 1;
-                                    newNode = &pool->nodes[u];
+                                    newNode = &nodes[u];
                                     newNode->used = 0;
                                     newNode->next = 0;
                                 }
@@ -512,14 +518,16 @@ void fn_802B9108(short arg0) {
                                     tail = cellPtr[1];
                                     {
                                         s32 u = tail->used;
+                                        void *data = tail->data;
                                         tail->used = u + 1;
-                                        slot = (void **)((char *)tail->data + u * 4);
+                                        slot = (void **)((char *)data + u * 4);
                                     }
                                 }
                             } else {
                                 s32 u = tail->used;
+                                void *data = tail->data;
                                 tail->used = u + 1;
-                                slot = (void **)((char *)tail->data + u * 4);
+                                slot = (void **)((char *)data + u * 4);
                             }
                             if (slot != 0) {
                                 *slot = item;
@@ -543,7 +551,10 @@ void fn_802B9108(short arg0) {
                 s32 savedCount = ((s32 *)glist)[1];
                 s32 sz = frame.sz;
                 s32 d = sz * 2;
-                s32 cellIdx = ((fy - sz + 0x200) / d) * (0x400 / d) + ((fx - sz + 0x200) / d);
+                s32 cy = (fy - sz + 0x200) / d;
+                s32 cr = 0x400 / d;
+                s32 cx = (fx - sz + 0x200) / d;
+                s32 cellIdx = cx + cy * cr;
                 Node *cellNode = *(Node **)((char *)frame.grid + cellIdx * 8);
                 while (cellNode != 0) {
                     s32 used = cellNode->used;
@@ -553,10 +564,12 @@ void fn_802B9108(short arg0) {
                         if (((u32 *)item)[2] != 2U || ((int (*)(void *))fn_802B9100)(record) == 0) {
                             s32 flag = 0;
                             s32 gc;
+                            void **arr;
                             glist = lbl_8055FA80;
                             gc = ((s32 *)glist)[1];
+                            arr = ((void ***)glist)[0];
                             ((s32 *)glist)[1] = gc + 1;
-                            ((void ***)glist)[0][gc] = item;
+                            arr[gc] = item;
                             if (((u32 *)item)[2] == 2U) {
                                 void *obj = ((void *(*)(void))fn_802B59CC)();
                                 if (((s32 (**)(void *, void *, s32))(*(void **)obj))[12](obj, lbl_8034AA90, 1) != 0) {
@@ -576,8 +589,9 @@ void fn_802B9108(short arg0) {
                 glist = lbl_8055FA80;
                 {
                     s32 gc = ((s32 *)glist)[1];
+                    void **arr = ((void ***)glist)[0];
                     ((s32 *)glist)[1] = gc + 1;
-                    ((void ***)glist)[0][gc] = 0;
+                    arr[gc] = 0;
                 }
                 ((void **)record)[0] = (char *)((void ***)lbl_8055FA80)[0] + savedCount * 4;
             }
@@ -601,8 +615,6 @@ void fn_802B9108(short arg0) {
         freeNewArrayBlock((s32)frame.grid - 0x10);
     }
 }
-#pragma dont_inline off
-#pragma pop
 /* Frees the buffer pointer stored at offset 0 of the given object, if non-null, and clears it. */
 /* Free the buffer stored at offset 0 of the object, if non-null, then clear the slot. */ void freeStoredBufferAndClear(void *object) {
     void *buf = *(void **)object;
@@ -785,60 +797,62 @@ int fn_802B9B50(int **lhs, int **rhs) {
     return (*lhs)[2] - (*rhs)[2];
 }
 
-#pragma scheduling invalid_target
-void fn_802B9B68(void)
+#pragma push
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" void *memset(void *, int, unsigned long);
+extern "C" void fn_802B9B68(void)
 {
-  struct Manager
-  {
-    void *pool;
-    void *records;
+  struct Data {
+    int pad[4];
+  };
+  struct Record {
+    Data *data;
+    int used;
+    int capacity;
+    void *pad;
+  };
+  struct Manager {
+    Data *pool;
+    Record *records;
     int index;
     int count;
-    void *allocation;
+    Record *allocation;
   };
+  typedef void *(*AllocArray)(void *, void (*)(void *), void *(*)(void *, s32), int, int);
+
   char *base = lbl_8034A990;
-  struct Manager *manager;
-  void *memory;
-  void *pool;
-  void *records;
-  void *entry;
-  int offset;
-  int i;
-  int index;
-  fn_802B8AE0(base + 0xC, &gRenderedTriangleCount);
-  fn_802B8AE0(base + 0x18, &gRenderRecordCount);
+  Manager *manager;
+  registerDebugCounter(base + 0xC, &gRenderedTriangleCount);
+  registerDebugCounter(base + 0x18, &gRenderRecordCount);
   memset(sRenderEntryCache, 0, 0x10);
-  manager = (0, operatorNew(0x14, base + 0x24));
+  manager = (0, (Manager *) operatorNew(0x14, base + 0x24));
   if (manager != 0)
   {
-    memory = ((void *(*)(int, void *)) operatorNewArray)(0x5010, &lbl_8055CEF0);
-    manager->records = ((void *(*)(void *, void (*)(void *), void *(*)(void *, s32), int, int)) constructNewArray)(memory, fn_802B9CF4, destroyRecordManagerRecord, 0x10, 0x500);
+    void *memory = ((void *(*)(int, void *)) operatorNewArray)(0x5010, &lbl_8055CEF0);
+    Record *records = (Record *) ((AllocArray) constructNewArray)(memory, fn_802B9CF4, destroyRecordManagerRecord, 0x10, 0x500);
+    manager->records = records;
     manager->count = 0x500;
     manager->index = 0;
-    manager->allocation = manager->records;
-    manager->pool = ((void *(*)(int, void *)) operatorNewArray)(0x500 << 4, lbl_8034AA1C);
-    i = 0;
-    offset = 0;
-    while (i < manager->count)
+    manager->allocation = records;
+    manager->pool = (Data *) ((void *(*)(int, void *)) operatorNewArray)(manager->count * 0x10, lbl_8034AA1C);
+    for (int i = 0; i < manager->count; i++)
     {
-      index = (0, manager->index);
-      i++;
-      pool = manager->pool;
-      records = manager->records;
-      manager->index = index + 1;
-      ((void **) records)[index] = ((char *) pool) + offset;
-      offset += 0x10;
-      entry = ((char *) records) + (index * 0x10);
-      *((int *) (((char *) entry) + 8)) = 4;
-      *((int *) (((char *) entry) + 4)) = 0;
+      Data *block = &manager->pool[i];
+      Record *n = manager->records;
+      int idx = manager->index++;
+      n[idx].data = block;
+      n[idx].capacity = 4;
+      n[idx].used = 0;
     }
-
-    manager->index = (double) 0;
+    manager->index = 0;
   }
   gRecordManager = manager;
   gTreeShadowListPool = 0;
   lbl_8055FA78 = 0;
 }
+#pragma cplusplus off
+#pragma pop
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
 /* Record destructor for the record manager: zero the record's 3-word header and free the record when shouldFree is set. */ void *destroyRecordManagerRecord(void *object, s32 shouldFree) {

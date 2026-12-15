@@ -2,7 +2,7 @@ void fn_802BD814(void);
 #include "revolution/MTX/mtxtypes.h"
 extern int lbl_8034AC48, lbl_8055FAA8, lbl_8055FAAC;
 extern void initTreeHit(void);
-extern void fn_802B8AE0(void *, void *);
+extern void registerDebugCounter(void *, void *);
 extern int isSoftWaterMapPresent(void);
 extern int fn_802BD210();
 extern void fn_802C2914(void *);
@@ -983,7 +983,7 @@ extern int __cntlzw(unsigned int);
 #define objectVtable    lbl_8034AC48
 #define InitTreeHit     initTreeHit
 #define InitTreeDesc    fn_802BCBDC
-#define RegisterCounter fn_802B8AE0
+#define RegisterCounter registerDebugCounter
 #define HasMapTexture   isSoftWaterMapPresent
 #define LoadTreeList    fn_802BD210
 #define AllocNamed      operatorNew

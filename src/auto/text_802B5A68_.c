@@ -2332,7 +2332,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
 }
 #pragma cplusplus reset
 #pragma pop
-void fn_802B8AE0(const char *arg0, s32 arg1)
+void registerDebugCounter(const char *arg0, s32 arg1)
 {
   struct Local
   {

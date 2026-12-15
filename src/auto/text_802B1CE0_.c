@@ -45,7 +45,7 @@ extern double sin(float);
 extern char lbl_8034A288[];
 extern char lbl_8034A3F8[];
 extern int lbl_8055CDC0;
-extern void fn_802B8AE0(void *, void *);
+extern void registerDebugCounter(void *, void *);
 extern void *operatorNew(int, const char *);
 extern void *operatorNewArray(int, const char *);
 extern void *constructNewArray(void *, void (*)(void *), void *(*)(void *, int), int, int);
@@ -150,8 +150,8 @@ extern "C" void fn_802B1E28(void)
     };
     typedef void *(*AllocArray)(void *, void (*)(void *), void *(*)(void *, int), int, int);
 
-    fn_802B8AE0(lbl_8034A288 + 0xC, &gDebugObjectCount);
-    fn_802B8AE0(lbl_8034A288 + 0x18, &gDebugTriangleCount);
+    registerDebugCounter(lbl_8034A288 + 0xC, &gDebugObjectCount);
+    registerDebugCounter(lbl_8034A288 + 0x18, &gDebugTriangleCount);
 
     Pool *pool = (Pool *)operatorNew(0x14, lbl_8034A288 + 0x28);
     if (pool != 0) {
