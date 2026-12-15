@@ -1113,7 +1113,7 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void *this_ptr, u16 
 #undef sTextAllocator
 }
 #pragma scheduling on
-extern "C" void fn_800DEFD8(void *this_ptr) {
+extern "C" void FreeStringBuffer__Q36nw4hbm3lyt7TextBoxFv(void *this_ptr) {
 #define mStringBuffer ((u8 *)this_ptr + 0xD4)
 #define mStringBufferSize ((u8 *)this_ptr + 0xF8)
 #define sTextAllocator lbl_8055DDF0
