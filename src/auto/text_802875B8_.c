@@ -438,7 +438,7 @@ extern "C" void resetRaceSubsystems(void) {
        lists, clear the decal draw list, then ping the arena master (+0x48 slot). */
     redrawBoostAreas();
     drawDecalList();
-    ((ArenaMaster *)getArenaMaster())->postRaceReset();
+    getArenaMaster()->postRaceReset();
 }
 #pragma cplusplus off
 /* Per-view effects pass: update and draw every effect subsystem for one player view (mode 1 is the second split-screen view, skipped in single player). */ void drawPlayerEffects(s32 mode) {
