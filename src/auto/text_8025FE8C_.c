@@ -1266,10 +1266,10 @@ void fn_80261A18(void *arg0, s32 arg1) {
     item->b = 0;
 }
 
-void selectChallengeOption(s32 selection) {
+/* Debug-menu callback: activate challenge-select only when the chosen menu index is 2. */ void selectChallengeOption(s32 selectedIndex) {
     /* Menu callback: set the challenge-select flag when the selected index is 2. */
     uiAnimeScriptGetSetValue();
-    *(signed char*)&sChallengeSelectActive = (selection - 2) == 0;
+    *(signed char*)&sChallengeSelectActive = (selectedIndex - 2) == 0;
 }
 
 void fn_80261A7C(void *arg0, s32 arg1) {
