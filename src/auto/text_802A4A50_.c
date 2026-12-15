@@ -185,7 +185,7 @@ void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
     return readFrameTime();
 }
 
-/* Return the cached frame delta time in seconds, refreshed each frame by fn_802A4C60 via updateWeatherDeltaTime. */
+/* Return the cached frame delta time in seconds, refreshed each frame by updateWeatherEffects via updateWeatherDeltaTime. */
 f32 fn_802A4AD4(void) {
     return sWeatherDeltaTime;
 }
@@ -240,7 +240,7 @@ void fn_802A4C20(void) {
 
 #pragma dont_inline on
 /* Updates the stored time value and refreshes the active subsystems. */
-void fn_802A4C60(void) {
+void updateWeatherEffects(void) {
     sWeatherDeltaTime = updateWeatherDeltaTime();
     if (gRainSystem != 0) fn_802A6A7C(gRainSystem);
     if (gSnowSystem != 0) fn_802A5CA4(gSnowSystem);

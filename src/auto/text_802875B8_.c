@@ -393,7 +393,7 @@ void startupGameSubsystems(void) {
     updateEffectRecords();
     fn_80292698();
     fn_802A0B50();
-    fn_802A4C60();
+    updateWeatherEffects();
     readFrameTime();
     updateStuntCarEffects();
     sortCarsByPlayerDistance();
