@@ -1370,7 +1370,7 @@ void fn_80010EC8(void) {
 #define ResetHudList_1 fn_80010F08 /* clears the gHudList1 list */
 #define ResetHudList_2 fn_80010F20 /* clears the lbl_803514A0 list */
     /* Empty all three HUD display lists: clear each list's entry count and
-     * active flag. Counterpart to fn_8001123C, which draws all three. */
+     * active flag. Counterpart to drawAllHudLists, which draws all three. */
     ResetHudList_0();
     ResetHudList_1();
     ResetHudList_2();
@@ -1568,7 +1568,7 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
 /* RealName: HudList_DrawAll. Draws each of the three 0x40-byte-entry HUD lists
    (gHudList0, gHudList1, lbl_803514A0) for the given player; a negative
    index selects the shared default layout (fn_80011E34/54/70). */
-void fn_8001123C(s32 playerIndex) {
+void drawAllHudLists(s32 playerIndex) {
 #define DrawHudList_0 fn_8000E3B4 /* renders the gHudList0 list */
 #define DrawHudList_1 fn_8000E874 /* renders the gHudList1 list */
 #define DrawHudList_2 fn_8000EF74 /* renders the lbl_803514A0 list */

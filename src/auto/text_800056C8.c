@@ -287,7 +287,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
     extern s32 DrawList_restoreViewport(void *, s32);                 /* put a saved viewport back */
     extern s32 Sound_isActive(void);          /* audio-active flag; result unused here */
     extern s32 fn_80010EC8(void);          /* clear the three HUD display lists */
-    extern s32 fn_8001123C(s32);           /* draw them for one player */
+    extern s32 drawAllHudLists(s32);           /* draw them for one player */
     extern s32 sScreenWidth, sScreenHeight; /* screen width (640) and height (480) */
     struct Overlay {
         virtual void v0() = 0;                 /* 0x08 */
@@ -329,7 +329,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
             if (overlay->ownsScreen() == 0 || playerIndex == 0)
                 overlay->updateOnce();
         }
-        fn_8001123C(SESSION->currentPlayer);
+        drawAllHudLists(SESSION->currentPlayer);
         flushQueuedDrawing();
         DrawList_restoreViewport(savedViewportRect, -1);
     }
@@ -346,7 +346,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
             Sound_isActive();
             overlay->updateForPlayer(playerIndex);
         }
-        fn_8001123C(SESSION->currentPlayer);
+        drawAllHudLists(SESSION->currentPlayer);
         flushQueuedDrawing();
         DrawList_restoreViewport(savedFullScreenRect, -1);
     }
