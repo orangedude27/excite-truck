@@ -21,9 +21,9 @@ int getIdentSlotName(int);
 int isIdentSlotActive(int);
 int isIdentSlotEmpty(int);
 void boundedSprintf(void *, int, const char *, ...);
-char lbl_804989E8[0x18];
-char gIdentSlotNames[0x48];
-int gIdentSlotStates[4];
+char lbl_804989E8[0x18] = {0};
+char gIdentSlotNames[0x48] = {0};
+int gIdentSlotStates[4] = {0};
 extern char fmt_percent_s[];
 /* Intentionally empty handler for the corresponding menu/dialog selection (case 13):
  * selecting it has no side effects. */
