@@ -1156,5 +1156,14 @@ Size detail::GetTextureSize(Material* pMaterial, u8 texMapIdx) {
 
     return Size(GXGetTexObjWidth(&texObj), GXGetTexObjHeight(&texObj));
 }
+
+extern "C" void fn_80128668(void* object);
+extern "C" nw4hbm::ut::Color* __dt__Q36nw4hbm2ut5ColorFv(nw4hbm::ut::Color* pColor, s32 deleteFlag) {
+    if (pColor != NULL && deleteFlag > 0) {
+        fn_80128668(pColor);
+    }
+    return pColor;
+}
+
 } // namespace lyt
 } // namespace nw4hbm
