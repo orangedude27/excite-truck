@@ -686,12 +686,12 @@ extern "C" void fn_80245D74(void *arg0, const void *arg1) {
 #pragma pop
 
 #pragma cplusplus reset
-int deleteSaveUiObject(int object, int deleteFlag) {
+/* Scalar deleting destructor of a save/memory-card UI object (its class owns nothing, so there is no vtable reset and no member teardown): free the non-null block through the ring heap when a positive delete flag asks for it, then return the pointer unchanged. */ int deleteSaveUiObject(int uiObject, int shouldDelete) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
-        fn_80128668((void *)object);
+    if (uiObject != 0 && shouldDelete > 0) {
+        fn_80128668((void *)uiObject);
     }
-    return object;
+    return uiObject;
 }
 
 /* Refresh the memory-card status screen: clear its mode byte at +0x1E, show the active window groups (0..groupCount-1), disable and hide the remaining groups up to four, then apply the configured menu index. */ void syncActiveWindowGroups(void) {
