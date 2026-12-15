@@ -607,26 +607,14 @@ void rmemcardPumpAsync(void) {
 #undef rmemcardSave
 }
 #pragma pop
+/* Finish the async NAND save: release the buffer handle (+0x260), clear the request fields (+0x264..+0x26C), and reset the state word (+0) to 0 (done). */
 void nandSaveFinish(void *saveState) {
-#define mHandle ((char *)saveState + 0x260)
-#define mField264 ((char *)saveState + 0x264)
-#define mField268 ((char *)saveState + 0x268)
-#define mField26C ((char *)saveState + 0x26C)
-#define mState ((int *)saveState)
-#define ReleaseHandle releaseResource
-    /* Finish the async NAND save: release the stored handle, clear the request fields, and set the state word to 0. */
-    ReleaseHandle(*(int *)mHandle);
-    *(int *)mHandle = 0;
-    *(int *)mField264 = 0;
-    *(int *)mField268 = 0;
-    *(int *)mField26C = 0;
-    *mState = 0;
-#undef mHandle
-#undef mField264
-#undef mField268
-#undef mField26C
-#undef mState
-#undef ReleaseHandle
+    releaseResource(*(int *)((char *)saveState + 0x260));
+    *(int *)((char *)saveState + 0x260) = 0;
+    *(int *)((char *)saveState + 0x264) = 0;
+    *(int *)((char *)saveState + 0x268) = 0;
+    *(int *)((char *)saveState + 0x26c) = 0;
+    *(int *)saveState = 0;
 }
 
 /* Abort the async NAND save: release the buffer handle (+0x260), clear the request fields (+0x264..+0x26C), and set the state word (+0) to 1 (idle). */ /* Abort the async NAND save: release the stored handle, clear the request fields, and set the state word to 1 (idle). */ void nandSaveAbort(void *state) {
