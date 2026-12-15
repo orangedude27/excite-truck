@@ -35,14 +35,14 @@ extern u8 lbl_80345EA0[];
 extern u8 lbl_80345E28[];
 #pragma pop
 extern u8 sChallengeSelectSoundStarted;
-s32 startChallengeSelectSound(void) {
-    void *sound;
+/* When the challenge-select screen is active, start its sound handle once (play flag on, loop and fade cleared). */ s32 startChallengeSelectSound(void) {
+    void *soundHandle;
     /* On the challenge-select screen, start its sound handle playing once: set the play flag, clear loop and fade-out. */
     if ((s32)sChallengeSelectActive != 0 && (s32)sChallengeSelectSoundStarted == 0) {
-        sound = *(void **)(selectorWindowState + 0x14);
-        *(u8 *)((u8 *)sound + 0x49) = 1;
-        *(u8 *)((u8 *)sound + 0x4B) = 0;
-        *(u8 *)((u8 *)sound + 0x4A) = 0;
+        soundHandle = *(void **)(selectorWindowState + 0x14);
+        *(u8 *)((u8 *)soundHandle + 0x49) = 1;
+        *(u8 *)((u8 *)soundHandle + 0x4B) = 0;
+        *(u8 *)((u8 *)soundHandle + 0x4A) = 0;
         sChallengeSelectSoundStarted = 1;
     }
     return 0;
