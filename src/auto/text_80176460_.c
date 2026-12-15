@@ -53,7 +53,7 @@ extern u32 lbl_8055E3F8;
 extern s32 sPhysicsDebugStream;
 extern s32 sPhysicsState;
 extern u8 sPostRacePhysicsPending;
-extern char lbl_80331604[];
+extern char sPhysFaderRestartMsg[];
 extern void Abend_Log(const char *, ...);
 extern char lbl_803316EC[];
 extern char lbl_8033170C[];
@@ -297,7 +297,7 @@ void restartPhysicsFade(void) {
     /* If the physics fader is active, log the restart message, then clear the
      * pending physics command to PHYS_MODE_NONE and reinitialize the fade state. */
     if (fn_80176F9C() != 0) {
-        Abend_Log(lbl_80331604);
+        Abend_Log(sPhysFaderRestartMsg);
     }
     lbl_804303D4[0] = 4;
     armPhysicsFadeOut();
