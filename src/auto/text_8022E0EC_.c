@@ -327,12 +327,12 @@ int __repair_phase_dy;
 }
 #pragma pop
 
-void unloadLayout(void *arg0) {
+/* Destroy a loaded layout: free its entry array (+0x64) and then the layout object itself. */ void unloadLayout(void *layout) {
 #define freeMem freeNewArrayBlock
 #define deleteMem fn_80128668
     /* Destroy a loaded layout: free its entry array (+0x64), then the layout object itself. */
-    freeMem(*(int *)((char *)arg0 + 0x64));
-    deleteMem(arg0);
+    freeMem(*(int *)((char *)layout + 0x64));
+    deleteMem(layout);
 #undef freeMem
 #undef deleteMem
 }
