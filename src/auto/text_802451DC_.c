@@ -15,7 +15,7 @@ extern int releaseImageArt(void *);
 extern void Abend_Log(const char *, ...);
 extern int releaseFontBlock(void *);
 extern int fn_802451DC(void *, int);
-extern int fn_8024521C(void *, int);
+extern int destroySaveInterface(void *, int);
 extern int requestSpeakerRefreshSkip();
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern int strlen(const char *);
@@ -34,7 +34,7 @@ int fn_802451DC(void *object, int deleteFlag) {
 }
 
 /* Destructor/teardown helper for the global menu/status object: clear the global instance pointer and optionally delete the object when deleteFlag > 0. */
-int fn_8024521C(void *object, int deleteFlag) {
+int destroySaveInterface(void *object, int deleteFlag) {
     extern void *gSaveInterface;
     if (object != 0) {
         gSaveInterface = 0;

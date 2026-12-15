@@ -9,7 +9,7 @@ extern float menuTextZero;
 extern unsigned int lbl_8055F240;
 extern void *gSaveInterface;
 extern void fn_8000D838(void *);
-extern void fn_8024521C(void);
+extern void destroySaveInterface(void);
 extern void __register_global_object(void *, void *, void *);
 void fn_8024512C(void) {
     char *base;
@@ -34,5 +34,5 @@ void fn_8024512C(void) {
     *(char *)(obj + 0x1C) = 0;
     *(char *)(obj + 0x1D) = 0;
     *(int *)(obj + 0x20) = 0;
-    __register_global_object(obj, fn_8024521C, base + 0x14);
+    __register_global_object(obj, destroySaveInterface, base + 0x14);
 }
