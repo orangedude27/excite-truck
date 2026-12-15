@@ -448,8 +448,11 @@ extern "C" void SetMainSend__Q46nw4hbm3snd6detail9WsdPlayerFf(void* wsdPlayer, f
     OSRestoreInterrupts(level);
 }
 
-/* Return the float field at offset 0x4C of this WsdPlayer (set by SetMainSend__Q46nw4hbm3snd6detail9WsdPlayerFf). */
-extern "C" float GetMainSend__Q46nw4hbm3snd6detail9WsdPlayerCFv(void* player) { return *(float*)((char*)player + 0x4C); }
+/* nw4hbm::snd::detail::WsdPlayer::GetMainSend: read back the main-out send
+ * level (mMainSend, +0x4C). */
+extern "C" float GetMainSend__Q46nw4hbm3snd6detail9WsdPlayerCFv(void* wsdPlayer) {
+    return *(float*)((char*)wsdPlayer + 0x4C);
+}
 
 extern "C" void SetFxSend__Q46nw4hbm3snd6detail9WsdPlayerFQ36nw4hbm3snd6AuxBusf(void *arg0, int arg1, float arg2) {
     /* Set FX send for the given aux bus (0..2) or panic if out of range. */
