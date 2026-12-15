@@ -287,7 +287,7 @@ void pathmanActivateClient(void *client, float pathTime) {
 }
 #pragma scheduling on
 /* Return 1 only if none of the context's items have the active flag (+0x18) set. */
-int fn_801DAD7C(void *ctx) {
+int pathmanAllEntriesInactive(void *ctx) {
     int count = *(int *)((char *)ctx + 8);
     int index;
     for (index = 0; index < count; index++) {
