@@ -1410,7 +1410,8 @@ int fn_801F3AB0(void) {
 }
 
 int deleteAndReturnObject(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
+    /* CodeWarrior deleting-destructor helper: when object is non-null and deleteFlag is positive,
+       release it via the C++ deallocator fn_80128668 (MemFreeRing(object, 3)); always return object. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
