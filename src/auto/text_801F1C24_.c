@@ -125,7 +125,7 @@ void fn_801F1D68(void) {
 #undef GenericVtable
 }
 
-void *fn_801F1DA4(void) {
+void *registerPointFacingClass(void) {
     /* Allocate a PointFacing instance and point it at its vtable. */
     void **object = (void **)operatorNew(4, (void *)&pointFacingAllocTag);
     if (object != 0) {
