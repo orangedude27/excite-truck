@@ -17,7 +17,7 @@ __declspec(section ".data") extern int lbl_8033A710[2];
 #pragma pop
 extern int sAmbientColorClassName, vtbl_AmbientColor;
 __declspec(section ".data") extern int pointFacingAllocTag, lbl_8033A684;
-extern const char lbl_8033A988[];
+extern const char pointFacingVtable[];
 extern const char lbl_8033A6E0[];
 #pragma push
 #pragma small_data off
@@ -129,7 +129,7 @@ void *fn_801F1DA4(void) {
     /* Allocate a PointFacing instance and point it at its vtable. */
     void **object = (void **)operatorNew(4, (void *)&pointFacingAllocTag);
     if (object != 0) {
-        *object = (void *)lbl_8033A988;
+        *object = (void *)pointFacingVtable;
     }
     return (void *)object;
 }
@@ -875,7 +875,7 @@ check:
     }
 }
 
-/* PointFacing's Draw method (vtable lbl_8033A988 slot +0x20): builds a camera-facing
+/* PointFacing's Draw method (vtable pointFacingVtable slot +0x20): builds a camera-facing
  * basis, applies it to the render state via applyViewBasisToRenderState, then draws
  * every draw node in the list rooted at node (model instance id at +4, next at +0xC). */
 void drawPointFacing(void *unused, void *node) {
