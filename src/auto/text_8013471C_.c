@@ -635,13 +635,13 @@ s32 fn_80134F40(void) {
     return car;
 }
 #pragma scheduling invalid_target
-void *allocNullDriver(void) {
-    void **object = operatorNew(4, sNullDriverName);
+/* Allocate a NullDriver instance (4 bytes) with operatorNew and point it at NullDriverVtable. */ void *allocNullDriver(void) {
+    void **driver = operatorNew(4, sNullDriverName);
     /* Allocate a NullDriver instance and point it at its vtable. */
-    if (object != 0) {
-        *object = (void *)NullDriverVtable;
+    if (driver != 0) {
+        *driver = (void *)NullDriverVtable;
     }
-    return object;
+    return driver;
 }
 #pragma scheduling on
 s32 fn_80135038(s32 object, s32 deleteFlag) {
