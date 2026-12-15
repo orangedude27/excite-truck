@@ -2017,7 +2017,7 @@ extern "C" s32 findWindowMenuIndex(void);
 extern "C" s32 Abend_Panic(const char *);
 extern "C" char sNoActiveWindowText[];
 #pragma dont_inline on
-extern "C" s32 getActiveWindowMenuIndex(void) {
+/* Return the active UI window's selected menu index; panic with sNoActiveWindowText when no window is active. */ extern "C" s32 getActiveWindowMenuIndex(void) {
     /* Return the active UI window's menu index, or 0 and log if no window is active. */
     if (getPrimaryUiGroup() != 0) {
         return findWindowMenuIndex();
