@@ -840,9 +840,8 @@ float getCameraBlendFactor(int blendIndex) {
     volatile unsigned char *blends = (volatile unsigned char *)&gCameraBlends;
     int byteOffset = blendIndex * 0x50;
     if (blends[byteOffset] != 0) {
-        float *blend = (float *)((unsigned char *)blends + byteOffset);
-        return (gBlendTime - *(float *)((unsigned char *)blend + 0x48)) /
-               *(float *)((unsigned char *)blend + 0x44);
+        struct CameraBlend *blend = (struct CameraBlend *)((unsigned char *)blends + byteOffset);
+        return (gBlendTime - blend->startTime) / blend->duration;
     }
     return BLEND_NONE;
 }
