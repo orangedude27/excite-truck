@@ -74,11 +74,11 @@ void fn_802B0710(void);
 
 /* Releases a texture handle slot: if it holds a valid handle, decrements/frees
  * the texture via releaseTextureRef and resets the slot to the invalid handle (-2). */
-void releaseTextureHandleSlot(int *handleSlot) {
-    int handle = *handleSlot;
+void releaseTextureHandleSlot(int *slot) {
+    int handle = *slot;
     if (handle != -2) {
         releaseTextureRef(handle);
-        *handleSlot = -2;
+        *slot = -2;
     }
 }
 
