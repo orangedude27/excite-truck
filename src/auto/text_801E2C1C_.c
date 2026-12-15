@@ -368,7 +368,7 @@ void computeNodeWorldTransform(void *outTransform, void *node) {
     identity[11] = 0.0f;
     computeWorldTransform(outTransform, node, (s32)identity);
 }
-void fn_801E3440(void *outTranslation) {
+void computeNodeWorldTranslation(void *outTranslation) {
     /* Get the world translation from computeWorldTransform and copy its XYZ components. */
     f32 sp[12];
     ((void (*)(void *))computeWorldTransform)(sp);
@@ -394,7 +394,7 @@ void fn_801E3440(void *outTranslation) {
     identity[9] = 0.0f;
     identity[10] = 0.0f;
     identity[11] = 0.0f;
-    ((void (*)(void *, void *, f32 *))fn_801E3440)(outTranslation, node, identity);
+    ((void (*)(void *, void *, f32 *))computeNodeWorldTranslation)(outTranslation, node, identity);
 }
 
 #pragma push

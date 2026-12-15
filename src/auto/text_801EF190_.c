@@ -93,7 +93,7 @@ extern float lbl_80562EF0, lbl_80562EF4, lbl_80562EF8, lbl_80562EFC, lbl_80562F0
 extern void buildEulerRotationMatrix(void *, Vec801EF *);
 extern void mat33Mul(void *, void *, void *);
 extern void MRModel_SetInstanceTransform(void *, void *);
-extern void fn_801E3440(Vec801EF *, void *, Matrix801EF *);
+extern void computeNodeWorldTranslation(Vec801EF *, void *, Matrix801EF *);
 extern void setTransformZRotation(void *, float);
 extern void setInstanceWorldTransform(void *, Matrix801EF *);
 extern void PSVECNormalize(Vec801EF *, Vec801EF *);
@@ -138,7 +138,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   a.x = m.pos.x + (m.y.x * lbl_80562EFC);
   a.y = m.pos.y + (m.y.y * lbl_80562EFC);
   a.z = m.pos.z + (m.z.y * lbl_80562EFC);
-  fn_801E3440(&b, ((void **) p0)[1], arg1);
+  computeNodeWorldTranslation(&b, ((void **) p0)[1], arg1);
   d.x = a.x - b.x;
   d.y = a.y - b.y;
   d.z = a.z - b.z;
@@ -150,7 +150,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   a.x = m.pos.x + (m.y.x * lbl_80562F00);
   a.y = (m.y.y * lbl_80562F00) + m.pos.y;
   a.z = m.pos.z + (m.z.y * lbl_80562F00);
-  fn_801E3440(&b, ((void **) p0)[2], arg1);
+  computeNodeWorldTranslation(&b, ((void **) p0)[2], arg1);
   d.x = a.x - b.x;
   d.y = a.y - b.y;
   d.z = a.z - b.z;
@@ -159,8 +159,8 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   r = (float) atan2Thunk(s, PSVECDotProduct(&d, &arg1->y));
   f31 = r * scale;
   setTransformZRotation(((void **) p0)[2], f31);
-  fn_801E3440(&b, ((void **) p0)[5], arg1);
-  fn_801E3440(&a, ((void **) p0)[4], arg1);
+  computeNodeWorldTranslation(&b, ((void **) p0)[5], arg1);
+  computeNodeWorldTranslation(&a, ((void **) p0)[4], arg1);
   d.x = a.x - b.x;
   d.y = a.y - b.y;
   d.z = a.z - b.z;
@@ -172,8 +172,8 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
     setTransformZRotation(arg0[5], fv - f31);
     setTransformZRotation(arg0[4], fv);
   }
-  fn_801E3440(&b, ((void **) p0)[3], arg1);
-  fn_801E3440(&a, ((void **) p0)[6], arg1);
+  computeNodeWorldTranslation(&b, ((void **) p0)[3], arg1);
+  computeNodeWorldTranslation(&a, ((void **) p0)[6], arg1);
   d.x = a.x - b.x;
   d.y = a.y - b.y;
   d.z = a.z - b.z;
