@@ -33,6 +33,7 @@ int gModelPool58[3] = {0};
 int gModelInstances[3] = {0};
 int gModelDisplayEntryPool[3] = {0};
 int gModelNameOverrideTable[3] = {0};
+int gModelUnk88 = 0;
 extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
 extern s8 gModelDisplayDirty;
@@ -671,49 +672,32 @@ extern void MRModel_InitDisplayEntryRefCount(s32 *);
 #pragma scheduling on
 #pragma optimize_for_size on
 void MRModel_initEntryPools(void) {
-    struct SubList {
-        int count;
-        int capacity;
-        void *buf;
-    };
-    register struct SubList *e64;
-    struct SubList *e00;
-    struct SubList *e70;
-    struct SubList *e58;
-    struct SubList *e7c;
-    char *base = (char *)gDisplayEntryPool;
     char *jumpTable = jumptable_8034B1B8;
-    int zero;
     void *memory;
 
-    e64 = (struct SubList *)(base + 0x64);
-    e64->capacity = 0x280;
+    gModelInstances[1] = 0x280;
     memory = operatorNewArray(0x2810, jumpTable + 0x44);
-    e64->buf = constructNewArray(memory, (void (*)(void *))MRModel_InitDisplayEntryRefCount, 0, 0x10, 0x280);
-    zero = 0;
-    *(int *)(base + 0x64) = zero;
+    gModelInstances[2] = (int)constructNewArray(memory, (void (*)(void *))MRModel_InitDisplayEntryRefCount, 0, 0x10, 0x280);
+    gModelInstances[0] = 0;
 
-    e00 = (struct SubList *)base;
-    e00->capacity = 0x800;
-    e00->buf = operatorNewArray(0xA000, jumpTable + 0x58);
-    *(int *)base = zero;
+    gDisplayEntryPool[1] = 0x800;
+    gDisplayEntryPool[2] = (int)operatorNewArray(0xA000, jumpTable + 0x58);
+    gDisplayEntryPool[0] = 0;
 
-    e70 = (struct SubList *)(base + 0x70);
-    e70->capacity = 0x400;
+    gModelDisplayEntryPool[1] = 0x400;
     memory = operatorNewArray(0x4010, jumpTable + 0x70);
-    e70->buf = constructNewArray(memory, (void (*)(void *))ModelDisplayNode_PoolInit, 0, 0x10, 0x400);
-    *(int *)(base + 0x70) = zero;
+    gModelDisplayEntryPool[2] = (int)constructNewArray(memory, (void (*)(void *))ModelDisplayNode_PoolInit, 0, 0x10, 0x400);
+    gModelDisplayEntryPool[0] = 0;
 
-    e58 = (struct SubList *)(base + 0x58);
-    e58->capacity = 0x400;
-    e58->buf = operatorNewArray(0x1000, jumpTable + 0x80);
-    *(int *)(base + 0x58) = zero;
+    gModelPool58[1] = 0x400;
+    gModelPool58[2] = (int)operatorNewArray(0x1000, jumpTable + 0x80);
+    gModelPool58[0] = 0;
 
-    e7c = (struct SubList *)(base + 0x7C);
-    e7c->capacity = 0x80;
-    e7c->buf = operatorNewArray(0x1600, jumpTable + 0x90);
-    *(int *)(base + 0x7C) = zero;
-    *(int *)(base + 0x88) = -1;
+    gModelNameOverrideTable[1] = 0x80;
+    gModelNameOverrideTable[2] = (int)operatorNewArray(0x1600, jumpTable + 0x90);
+    gModelNameOverrideTable[0] = 0;
+
+    gModelNameOverrideTable[3] = -1;
     gModelMode = 1;
 }
 #pragma pop
