@@ -1383,13 +1383,13 @@ extern "C" int fillPathSpawnEntry(void *spawners, void *entry) {
         *(float *)((char *)entry + 0x20) = zero;
     }
 }
-extern "C" void* deletePathSpawner(void* object, int shouldDelete) {
+/* Scalar deleting destructor (vtable lbl_8033B760 slot 0x8) of the path-spawner holder: the class has nothing to tear down, so it only frees the block when shouldDelete is set. */ extern "C" void* deletePathSpawner(void* spawner, int shouldDelete) {
     /* CodeWarrior deleting-destructor helper: free the object via Mem_freeObject
        (fn_80128668) when deleting, then return the object pointer. */
-    if (object != 0 && shouldDelete > 0) {
-        Mem_freeObject(object);
+    if (spawner != 0 && shouldDelete > 0) {
+        Mem_freeObject(spawner);
     }
-    return object;
+    return spawner;
 }
 
 extern "C" int stricmp(const char*, const char*);
