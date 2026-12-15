@@ -328,7 +328,7 @@ extern "C" void fn_8027D7E4(const void *arg0) {
     #undef GetStateEntry
 }
 #pragma pop
-extern "C" void fn_8027D810(void *__restrict arg0) {
+extern "C" void setContestFriendlyName(void *__restrict arg0) {
     struct InArgs { unsigned char pad[0xC]; int id; };
     class Obj {
     public:
