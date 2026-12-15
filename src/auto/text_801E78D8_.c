@@ -27,7 +27,7 @@ extern void fn_8001A1F0(void);
 extern void fn_801EA394(void);
 extern void DrawList_setViewport(long, long, long, long);
 extern void fn_802CC73C(int);
-extern void fn_801E83D4(void);
+extern void updateWaterReflectionDuringIntroOrPlayer0(void);
 extern void drawPlayerScene(void);
 extern int modeTimerPastIntro(void);
 extern void getPlayerViewportRect(long *, long *, long *, long *, long);
@@ -565,7 +565,7 @@ extern "C" void drawSceneObjects(void) {
     goto first_check;
 first_loop:
     sCurrentPlayerIndex = (void *)playerIndex;
-    fn_801E83D4();
+    updateWaterReflectionDuringIntroOrPlayer0();
     playerIndex++;
 first_check:
     if (playerIndex < (long)lbl_8055EB2C) goto first_loop;
@@ -614,7 +614,7 @@ second_check:
     } while (index < 0x4B);
 }
 #pragma scheduling on
-void fn_801E83D4(void) {
+void updateWaterReflectionDuringIntroOrPlayer0(void) {
     extern int modeTimerPastIntro(void);
     extern void *sCurrentPlayerIndex;
     extern void updatePlayerWaterReflection(void *);
