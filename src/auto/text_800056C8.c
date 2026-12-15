@@ -1922,12 +1922,12 @@ void *fn_80007984(void) {
     #undef s_overlayName
 }
 
-s32 deletePointerIfFlagged(s32 ptr, s32 shouldDelete) {
+/* CodeWarrior delete-destructor helper: when the object is non-null and deleteFlag is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 deletePointerIfFlagged(s32 object, s32 deleteFlag) {
     /* Frees the pointer via fn_80128668 when non-null and deletion is requested. */
-    if (ptr != 0 && shouldDelete > 0) {
+    if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
-    return ptr;
+    return object;
 }
 
 /* Virtual method of the intro/arena-intro overlay UI class family (grouped with fn_800079D8/fn_800079E4/destroyResultsOverlay): reports a constant enabled value (1). */
