@@ -2307,10 +2307,11 @@ struct Dummy_801AD888 {
     virtual void d4() {}
 };
 #pragma cplusplus on
-extern "C" void deactivateObstacle(void *object) {
-    /* Invoke the callback object's d2() virtual method, then clear its flag at +0x220. */
-    ((Dummy_801AD888 *)object)->d2();
-    ((void (*)(void *))clearObstacleActiveFlag)(object);
+extern "C" void deactivateObstacle(void *obstacle) {
+    /* Run the obstacle's virtual deactivation hook (vtable slot 2), then
+       clear its active flag at +0x220 via clearObstacleActiveFlag. */
+    ((Dummy_801AD888 *)obstacle)->d2();
+    ((void (*)(void *))clearObstacleActiveFlag)(obstacle);
 }
 #pragma cplusplus off
 
