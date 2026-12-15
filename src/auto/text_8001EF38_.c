@@ -129,11 +129,11 @@ void addPendingCounterValue(void) {
 #undef AddPendingCounterValue
 }
 
-void achievementCounterAlarmCallback(void* alarm) {
+/* Alarm callback: return the current player's stored achievement counter value for the given counter id. */ void achievementCounterAlarmCallback(void* counterId) {
 #define CurrentPlayer      getCurrentIdentSlot
 #define GetAchCounterValue getAchievementCounterValue
     /* Alarm callback: read the current player's stored achievements counter value for the counter id carried by alarm. */
-    GetAchCounterValue(alarm, CurrentPlayer());
+    GetAchCounterValue(counterId, CurrentPlayer());
 #undef GetAchCounterValue
 #undef CurrentPlayer
 }
