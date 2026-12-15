@@ -27659,8 +27659,8 @@ tCONN_CB *sdpu_allocate_ccb(void) {
     return NULL;
 }
 
-void sdp_deactivate_ccb(void *arg0) {
-#define ccb ((tCONN_CB_BUILD_VIEW *)arg0)
+void sdp_deactivate_ccb(void *p_ccb) {
+#define ccb ((tCONN_CB_BUILD_VIEW *)p_ccb)
     /* Deactivate an SDP connection control block: stop its GKI timer and reset its state to idle. */
     fn_80070F90(&ccb->timer_entry);
     ccb->con_state = 0;
