@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 extern void *getSceneState(void);
-extern s32 fn_8026E20C(void);
+extern s32 getCameraFlags(void);
 extern void fn_8026E204(s32);
 #pragma small_data off
 typedef struct { s32 *data; s32 count; char pad[0x40]; } IdList;
@@ -198,7 +198,7 @@ s32 fn_800085D8(s32 id) {
 #pragma dont_inline on
 /* Toggle the given bits in the global flag state. */
 void fn_80008618(s32 mask) {
-    s32 value = fn_8026E20C();
+    s32 value = getCameraFlags();
     s32 result = value | mask;
     if (value & mask)
         result = value & ~mask;

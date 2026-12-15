@@ -1486,7 +1486,7 @@ void fn_8026E204(void* flags) {
 
 extern void *cameraFlags;
 /* Get the camera behavior flag mask (cameraFlags); bits 0/1/2 toggle individual camera features. */
-void* fn_8026E20C(void) {
+void* getCameraFlags(void) {
     return cameraFlags;
 }
 
