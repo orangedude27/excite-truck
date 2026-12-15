@@ -478,7 +478,58 @@ extern unsigned char lbl_8055BCF8;
 extern unsigned char lbl_8055BD08;
 extern unsigned char lbl_8055BD00;
 extern void fn_8023F9E8(void);
-#pragma scheduling invalid_target
+#pragma cplusplus on
+struct DialogEntry {
+    const void *label;
+    int type;
+    const void *value;
+    int flags;
+    int id;
+    DialogEntry(const void *l, int t, const void *v, int f, int i) {
+        type = t;
+        label = l;
+        value = v;
+        flags = f;
+        id = i;
+    }
+    DialogEntry(const int *src) {
+        label = (const void *)src[0];
+        type = src[1];
+        value = (const void *)src[2];
+        flags = src[3];
+        id = src[4];
+    }
+};
+struct DialogHeader {
+    const void *v[5];
+};
+static inline int runTwoButtonDialog(
+    const void *title,
+    const void *l1,
+    const void *l2,
+    const void *l3,
+    const void *l4,
+    const void *l5,
+    const void *ok,
+    const void *cancel)
+{
+    DialogEntry data[11] = {
+        DialogEntry(&lbl_8055B860, 6, 0, -2, 0xD),
+        DialogEntry(&lbl_8055B860, 6, (const void *)fn_8023F9E8, -1, 0x1B),
+        DialogEntry(&lbl_8055BCA0, 3, title, 4, 0),
+        DialogEntry(&lbl_8055BCD8, 3, l1, 4, 0),
+        DialogEntry(&lbl_8055BCE0, 3, l2, 4, 0),
+        DialogEntry(&lbl_8055BCE8, 3, l3, 4, 0),
+        DialogEntry(&lbl_8055BCF0, 3, l4, 4, 0),
+        DialogEntry(&lbl_8055BCF8, 3, l5, 4, 0),
+        DialogEntry(&lbl_8055BD08, 3, ok, 4, 0),
+        DialogEntry(&lbl_8055BD00, 3, cancel, 4, 0),
+        DialogEntry(lbl_804987E0)
+    };
+    DialogHeader args = { fn_8023E5A8(), data };
+    return (runDescriptorUiFlow(&args, -999, -999, 1) + 2) == 0;
+}
+#pragma cplusplus reset
 int fn_8023F0E8(void) {
     register int r31_val = (int)lbl_80341CC8 + 0x3A8;
     register int r30_val = (int)&lbl_8055BCB8;
