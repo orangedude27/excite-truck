@@ -58,18 +58,14 @@ s32 fn_80263070(void *obj) {
 }
 
 s32 previousMenuPage(void) {
-#define menuPageIndex activeMenuPage
-#define Menu_RefreshState updateUiAnimationClock
     /* Decrement the menu page index, clamping at 0, then refresh the menu state. */
     s32 newPageIndex;
-    newPageIndex = menuPageIndex - 1;
-    menuPageIndex = newPageIndex;
+    newPageIndex = activeMenuPage - 1;
+    activeMenuPage = newPageIndex;
     if (newPageIndex < 0) {
-        menuPageIndex = 0;
+        activeMenuPage = 0;
     }
-    Menu_RefreshState(0);
-#undef menuPageIndex
-#undef Menu_RefreshState
+    updateUiAnimationClock(0);
     return 0;
 }
 
