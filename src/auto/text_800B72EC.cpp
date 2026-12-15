@@ -9359,14 +9359,12 @@ void initDecodeArena(s32 arenaStart, s32 arenaSize) {
 }
 
 extern "C" void* allocFromArena(s32 size) {
-    /* Bump-allocate size bytes from the arena, aligning up with the
-     * original's padding rule; returns the previous position, or NULL if
-     * it would exceed the arena end. */
-    u32 prevPos = (u32)lbl_8055DD94;
+    /* Bump-allocate size bytes from the arena; returns the previous cursor, or NULL if it would pass the arena end. */
+    u32 prevPos = (u32)gArenaCursor;
     u32 newPos = prevPos + (size & 0xFFFFFFFC) + (((u32)(-(size & 3) | (size & 3)) >> 29) & 4);
-    lbl_8055DD94 = (void*)newPos;
-    if (newPos > (u32)lbl_8055DD90) {
-        lbl_8055DD94 = (void*)prevPos;
+    gArenaCursor = (void*)newPos;
+    if (newPos > (u32)gArenaEnd) {
+        gArenaCursor = (void*)prevPos;
         return NULL;
     }
     return (void*)prevPos;
