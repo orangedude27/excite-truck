@@ -222,7 +222,7 @@ void copyDescriptor(void *object, void *descriptor) {
     *(s32 *)((char *)object + 0x78) = w3C;
 }
 #pragma use_lmw_stmw on
-s32 fn_801EAF20(s32 object, s32 deleteFlag) {
+s32 freeBaseObjectIfDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
