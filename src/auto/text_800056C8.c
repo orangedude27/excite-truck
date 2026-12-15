@@ -1786,7 +1786,7 @@ s32 fn_80007624(s32 value, s32 count) {
     return value;
 }
 
-s32 destroyObjectOnDeleteRequest(s32 ptr, s32 shouldDelete) {
+/* Returns ptr untouched; when ptr is non-null and shouldDelete is positive it releases the object through MemFreeRing(object, 3) (free call takes the object implicitly in r3). */ s32 destroyObjectOnDeleteRequest(s32 ptr, s32 shouldDelete) {
     /* Frees the pointer via fn_80128668 when non-null and deletion is requested. */
     if (ptr != 0 && shouldDelete > 0) {
         fn_80128668();
