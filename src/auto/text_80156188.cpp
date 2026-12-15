@@ -470,7 +470,7 @@ extern "C" void fn_801564B0(void) {
 }
 #undef freeCppObject
 
-s32 fn_80156920(s32 object, s32 deleteFlag) {
+s32 deleteTrivialObjectIfDeleting7(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
