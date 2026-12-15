@@ -3286,7 +3286,7 @@ extern "C" s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded(void *cache, void *b
 }
 
 extern "C" s32 touchCachePage(void *, void *, s32, s32);
-extern "C" s32 fn_800A8FD0(void *volume, s32 page) {
+extern "C" s32 VFiPFCACHE_TouchFatListPage(void *volume, s32 page) {
     /* Touch a FAT-list cache page (list at volume+0x1630) without a timestamp
        through the core page routine; 0 on success. */
 #define Cache_TouchPage touchCachePage
@@ -11137,7 +11137,7 @@ extern "C" s32 readVolumeData(void *vol, u8 *dest, u32 sector, u32 offset, u32 l
     }
 
     VFipf_memcpy((u8 *)page->data + offset, src, length);
-    result = fn_800A8FD0(volume, (s32)page);
+    result = VFiPFCACHE_TouchFatListPage(volume, (s32)page);
     return result & ((-result | result) >> 31);
 }
 
