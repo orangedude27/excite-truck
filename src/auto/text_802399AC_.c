@@ -639,7 +639,7 @@ s32 deleteObjectAndReturnWhenDeleting(s32 object, s32 deleteFlag) {
     return obj;
 }
 
-s32 safeFreeObject2(s32 object, s32 deleteFlag) {
+/* Scalar-deleting-destructor helper: free the object through the pool allocator when it is non-null and deleteFlag is positive, then return it unchanged. */ s32 safeFreeObject2(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
