@@ -754,9 +754,10 @@ extern float lbl_80564F40; /* 1.0f: floor for the scale clampTextureSlotWeight w
 extern float lbl_80564F44; /* 1e-5f: weight a slot is raised to when it is just used */
 extern float lbl_8055FCC4; /* texel scale, set by fn_802CC518 */
       extern unsigned short lbl_8055FCA8; /* expected value (0x100) compared against a texture's referenced-object field at +0xC */
-/* Return nonzero when the referenced texture object's +0xC u16 differs from
- * the expected value; slot -1 has no object and yields 0. */
-/* Texture-slot diff flag for buildTextureSubKey: nonzero when slot -1's referenced texture object has a +0xC u16 field differing from the expected 0x100; slot -1 means no object and yields 0. */ int getTextureSlotDiffFlag(int slot) {
+/* Diff flag for buildTextureSubKey: nonzero when the texture object the slot
+ * references has a +0xC u16 field that differs from the expected 0x100.
+ * Slot -1 means "no object" and yields 0. */
+int getTextureSlotDiffFlag(int slot) {
     int *slotEntry;
     unsigned short expected;
     if (slot == -1)
