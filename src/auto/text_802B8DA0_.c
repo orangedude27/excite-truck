@@ -154,7 +154,7 @@ void *findGridCell(s32, s32, s32);
    (centerX, centerY). halfSpan is the box half-size (rounded toward -infinity);
    cornerFlags bit 0 offsets x by +halfSpan instead of -halfSpan, bit 1 does the
    same for y. Both coordinates are truncated to s16 before the grid lookup. */
-void *findRoadGridCornerCell(s32 centerX, s32 centerY, u32 span, s32 cornerFlags) {
+/* Return the road-object grid cell at the selected corner of a span-sized box centered at (centerX, centerY); cornerFlags bit 0/1 pick +halfSpan for x/y. */ void *findRoadGridCornerCell(s32 centerX, s32 centerY, u32 span, s32 cornerFlags) {
     s32 roundBias = (s32)(span >> 31);
     s32 biasedSpan = roundBias + span;
     s32 halfSpan = biasedSpan >> 1;
