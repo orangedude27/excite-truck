@@ -2382,7 +2382,7 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *voice, u8 pauseFlag)
     OSRestoreInterrupts(interrupts);
 }
 
-extern "C" void fn_800E5338(void *voice, float volume) {
+extern "C" void setVoiceMainVolume(void *voice, float volume) {
     /* Clamp volume to [0.0, 1.0], store at +0x188, and set dirty flag 0x10 at +0x123 when changed. */
     float clampedVolume;
     if (volume > panMax) {
