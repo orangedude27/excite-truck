@@ -49,7 +49,7 @@ int getGuiElapsedMs(void) {
 int KERNEL_GetTimeMs(void);
 extern int createSaveObject(void*);
 extern char sTuneDashStrings[];
-extern int lbl_8055ED3C, lbl_8055ED40, lbl_8055ED44;
+extern int sGuiRowCount, lbl_8055ED40, lbl_8055ED44;
 struct Obj80204 { void (*dtor)(void *, int); };
 #pragma cplusplus on
 struct Gui80204 {
@@ -101,7 +101,7 @@ int isTuneDashIntroActive(void) {
 /* Start up the Tune Dash tuning screen: clear the entry count, selected row and
  * timestamp, then build the OverlayLayout from "tunedash.val". */
 void fn_80204460(void) {
-#define sGuiObjectCount lbl_8055ED3C
+#define sGuiObjectCount sGuiRowCount
 #define sGuiSelectedRow lbl_8055ED40
 #define sGuiTimestamp lbl_8055ED48
 #define sGuiObject lbl_8055ED44
@@ -123,7 +123,7 @@ void fn_80204460(void) {
 extern "C" void shutdownTuneDashGui(void) {
     /* Shut down the Tune Dash GUI: reset the object count, destroy the shared
      * OverlayLayout object through its virtual destructor, and clear its pointer. */
-#define sGuiObjectCount lbl_8055ED3C
+#define sGuiObjectCount sGuiRowCount
 #define sGuiObject lbl_8055ED44
     class Obj {
     public:
@@ -155,7 +155,7 @@ extern "C" int fn_802044E8(void) {
  ((Gui80204 *)lbl_8055ED44)->v5();
  result = isTuneDashIntroActive();
  if (result) {
-  if (lbl_8055ED40 >= 0 && lbl_8055ED40 < lbl_8055ED3C) {
+  if (lbl_8055ED40 >= 0 && lbl_8055ED40 < sGuiRowCount) {
    a = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B428);
    b = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B430);
    c = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B438);
@@ -174,7 +174,7 @@ extern "C" int fn_802044E8(void) {
     value.unk_0xc=c->unk_0xc; value.unk_0x10=c->unk_0x10; value.unk_0x14=c->unk_0x14; value.color=c->color; value.unk_0x1c=c->unk_0x1c;
     entry = lbl_80488BD0 + start*0x18;
     end = start + count;
-    for (i=start; i<end && i<lbl_8055ED3C; entry+=0x18,++i) {
+    for (i=start; i<end && i<sGuiRowCount; entry+=0x18,++i) {
      if (i==lbl_8055ED40) label.color=value.color=selected;
      else label.color=value.color=normal;
      hudSetEntryText(&label,lbl_8055B448,*(char **)entry);
@@ -185,7 +185,7 @@ extern "C" int fn_802044E8(void) {
      label.y += step; value.y += step;
     }
     if (start >= count) setUiText(lbl_8055ED44,base+0x10,lbl_8055B45C);
-    if (end < lbl_8055ED3C) setUiText(lbl_8055ED44,base+0x1c,lbl_8055B460);
+    if (end < sGuiRowCount) setUiText(lbl_8055ED44,base+0x1c,lbl_8055B460);
    }
   } else setUiText(lbl_8055ED44,lbl_8055B428,base+0x28);
  } else {
@@ -233,7 +233,7 @@ int handleTuneDashKey(int key) {
         lbl_8055ED40 = row & ~(row >> 31);
         goto update;
     increment: {
-        int maxRow = lbl_8055ED3C - 1;
+        int maxRow = sGuiRowCount - 1;
         row = lbl_8055ED40 + 1;
         if (maxRow >= row)
             goto increment_store;
@@ -244,7 +244,7 @@ int handleTuneDashKey(int key) {
     }
     edit_record:
         row = lbl_8055ED40;
-        if (row < 0 || row >= lbl_8055ED3C)
+        if (row < 0 || row >= sGuiRowCount)
             goto update;
         entry = (struct Entry *)lbl_80488BD0 + row;
         switch (entry->type) {
@@ -277,7 +277,7 @@ int handleTuneDashKey(int key) {
 #pragma opt_propagation off
 /* Appends a float slider row (label, value pointer, min, max, step) to the GUI settings menu table. */
 /* Append a float slider row (type 1) to the Tune Dash GUI entry table: label, value pointer, lo, hi, step; capped at 64 rows. */ void addFloatSliderRow(int label, int valuePtr, float min, float max, float step) {
-#define sGuiEntryCount lbl_8055ED3C
+#define sGuiEntryCount sGuiRowCount
 #define sGuiEntries lbl_80488BD0
     int index;
     char *entry;
@@ -309,7 +309,7 @@ void fn_80204A1C(int label, int valuePtr)
   /* Append a byte/toggle GUI row: label, value pointer, type flag 0. */
   int index;
   char *entry;
-  index = lbl_8055ED3C;
+  index = sGuiRowCount;
   if (index >= 0x40)
   {
     return;
@@ -317,7 +317,7 @@ void fn_80204A1C(int label, int valuePtr)
   index = index;
   entry = lbl_80488BD0 + (index * 0x18);
   *((int *) (entry + 0)) = label;
-  lbl_8055ED3C = index + 1;
+  sGuiRowCount = index + 1;
   *((int *) (entry + 4)) = 0;
   *((int *) (entry + 8)) = valuePtr;
 }
