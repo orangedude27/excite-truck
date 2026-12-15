@@ -94,8 +94,8 @@ void ReloadMixerSettings(void) {
 #define CONFIG_KEY_QUALITY lbl_8055B4E0
 #define OPTIONS_SECTION_SOUND 4
 #define gEffectsVolume baseEffectsVolume
-    LoadFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, &gEffectsVolume);
-    SetEffectsVolume(gEffectsVolume);
+    LoadFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, &baseEffectsVolume);
+    SetEffectsVolume(baseEffectsVolume);
     LoadIntOptionValue(OPTIONS_SECTION_SOUND, &CONFIG_KEY_QUALITY, &gSoundQuality);
     SetSoundQuality((int)gSoundQuality);
 #undef gEffectsVolume
