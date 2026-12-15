@@ -87,7 +87,7 @@ void releaseTextureHandleSlot(int *slot) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_802B06D4(void) {
+extern "C" void isCrystalModeEnabled(void) {
     class ETConfigAccess {
     public:
         virtual void unused00();
@@ -369,7 +369,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
                     p++;
                 } while (p < (int *)(obj + 0xA38));
             }
-            *obj = (((int (*)(void))isSoftWaterMapPresent)() == 0 && ((int (*)(void))fn_802B06D4)() == 0);
+            *obj = (((int (*)(void))isSoftWaterMapPresent)() == 0 && ((int (*)(void))isCrystalModeEnabled)() == 0);
             idx = 1;
             while (1) {
                 VObj *mat;
@@ -416,7 +416,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
                                 if (*(int *)item == -2) {
                                     Abend_Panic(sbase + 0xB4, tex);
                                 }
-                                if (t == 1 && *(int *)item != -2 && fn_802CAF8C() != 0 && ((int (*)(void))fn_802B06D4)() == 0) {
+                                if (t == 1 && *(int *)item != -2 && fn_802CAF8C() != 0 && ((int (*)(void))isCrystalModeEnabled)() == 0) {
                                     Abend_Panic(sbase + 0xD8, tex);
                                 }
                                 pb++;
