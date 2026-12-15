@@ -2579,7 +2579,7 @@ extern "C" const char lbl_80326464[];
         }
 
         manager = GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv();
-        shutdownRemoteSpeakerManager(manager);
+        fn_800EEB64(manager);
 
         manager = Instance__15EmissionManagerFv();
         shutdownEmissionManager(manager);
