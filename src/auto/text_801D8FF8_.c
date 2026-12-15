@@ -10,7 +10,7 @@ typedef struct Obj801D8FF8 {
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void destroyGlobalObject(void);
-unsigned int lbl_804422D8[5] = {0};
+unsigned int gObjectListBlock[5] = {0};
 static unsigned int sPad_804422EC[9] = {0};
 static float sValues_80442310[34] = {0};
 static unsigned int sDtorLink_80442398[3] = {0};
@@ -24,11 +24,11 @@ extern float f32Zero;
 void initObjectListGlobals(void)
 {
     fn_8000D838(&gStaticDtorNode);
-    lbl_804422D8[0] = 0;
-    lbl_804422D8[1] = 0x7B;
-    lbl_804422D8[2] = 0;
-    lbl_804422D8[3] = 0;
-    lbl_804422D8[4] = 0;
+    gObjectListBlock[0] = 0;
+    gObjectListBlock[1] = 0x7B;
+    gObjectListBlock[2] = 0;
+    gObjectListBlock[3] = 0;
+    gObjectListBlock[4] = 0;
     lbl_8055E950 = 0x7F000000;
     sValues_80442310[0] = f32Minus999;
     sValues_80442310[1] = f32Zero;
