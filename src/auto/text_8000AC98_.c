@@ -967,7 +967,7 @@ extern int fn_80019B78(void);
 extern int fn_800074C4(void);
 extern int fn_8000749C(void);
 extern int fn_80009C80(void);
-extern int fn_80009CB8(void);
+extern int consumeRestartRequest(void);
 extern int fn_80009C8C(void);
 extern void finalizePendingAwardsIfIdle(void);
 extern void fn_8001EFB4(void);
@@ -1047,7 +1047,7 @@ state_check:
         fn_80128684();
         do {
             fn_80009C80();
-        } while (fn_80009CB8() != 0);
+        } while (consumeRestartRequest() != 0);
         fn_80128678();
     }
     requestPhysicsMode(0x1200, 0);
