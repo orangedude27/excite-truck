@@ -161,8 +161,8 @@ extern float lbl_80333308[];
 extern float lbl_8056220C;
 extern float lbl_8055A488, lbl_8056215C;
 
+/* If the AI-driver record at slotIndex is active, record player's car id (player+0x290) in the record's 0x2FC slot and set the record's 0x2FD marker to `value`; return 1 when applied. */
 int assignCarToDriverSlot(void *player, int slotIndex, signed char value) {
-    /* If the player registered at slotIndex is active, copy its id into that record's voice slot, store value on the player, and report success. */
     void *rec = gAIDriverTable[slotIndex];
     int applied = 0;
     if (rec != 0 && *((u8 *)rec + 0x2A4) != 0) {
