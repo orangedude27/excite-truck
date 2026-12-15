@@ -12,14 +12,14 @@ extern void __register_global_object(void *, void *, void *);
 extern int lbl_8055F640;
 extern int lbl_804A433C[];
 extern int lbl_804A4330[];
-extern void fn_8027AA08(void);
+extern void deleteObjectIfFlagged(void);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize the global object at lbl_804A433C and register its destructor. */
 void initTeamRegistry(void) {
     fn_8000D838(&lbl_8055F640);
     lbl_804A433C[12] = 0;
-    __register_global_object((void *)lbl_804A433C, (void *)fn_8027AA08, (void *)&lbl_804A4330[0]);
+    __register_global_object((void *)lbl_804A433C, (void *)deleteObjectIfFlagged, (void *)&lbl_804A4330[0]);
 }
 #pragma opt_propagation reset
 #pragma scheduling reset
