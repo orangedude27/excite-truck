@@ -10051,7 +10051,7 @@ extern "C" void releaseWidgetPress(void *self) {
 }
 
 extern "C" void updateWidgetBindings(void *);
-extern "C" void fn_80229750(void *self) {
+extern "C" void enableWidget(void *self) {
     /* Turns this widget on: runs its virtual update (vtable slot +0x84) and then
      * sets its active flag (+0x18). fn_80229790 is the mirror that clears it. */
     struct VfWidget {
@@ -10067,7 +10067,7 @@ extern "C" void fn_80229750(void *self) {
 
 extern "C" void fn_80229790(void *self) {
     /* Turns this widget off: runs its virtual update (vtable slot +0x84) and then
-     * clears its active flag (+0x18), the mirror image of fn_80229750. */
+     * clears its active flag (+0x18), the mirror image of enableWidget. */
     struct VfWidget {
         VfObj obj;          /* 0x00: vtable; slot +0x84 updates the widget */
         u8 pad_0x4[0x14];
