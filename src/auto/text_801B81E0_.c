@@ -597,7 +597,7 @@ extern "C" void fn_801B885C(void *obj) {
     /* Forward obj to the arena-event master (gArenaMaster) via its f13 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f13(obj);
 }
-extern "C" int fn_801B8874(void) {
+extern "C" int drawAwardsStep(void) {
     /* If a certain system state is active, run its handler and report handled; otherwise forward to slot 0x88 of gArenaMaster. */
     extern int isChallengeTaskActive(void);
     extern void drawCurrentContestSubTask(void);
