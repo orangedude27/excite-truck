@@ -1053,7 +1053,7 @@ void *destroySky(void *obj, int shouldFree) {
     }
 }
 #pragma optimize_for_size reset
-void fn_801F3280(void *obj, int value) {
+void setSkyFlag(void *obj, int value) {
     /* Set the object's field at +0x3C (the one destroySky clears) to value. */
     *(int *)((char *)obj + 0x3C) = value;
 }
