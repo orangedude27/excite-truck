@@ -502,7 +502,7 @@ done:
     extern float fn_8017E380();                     /* the height the body floats at */
     extern void *fn_801602B4(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
     extern void GXInitLightAttnA_80144B44(float *, float, float, float); /* writes three floats */
-    extern void fn_8017DEE0(void *, long, long, short, float); /* move the body to a transform */
+    extern void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float); /* move the body to a transform */
     extern int probeGroundSurface(void *, void *);         /* the ground under a point */
     extern void fn_8017B81C(void *);                /* the rigid-body step */
 
