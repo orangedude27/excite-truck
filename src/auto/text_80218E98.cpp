@@ -10482,7 +10482,7 @@ extern "C" void fn_80229E1C(void *self, s32 unused, s32 value) {
     fn_8021E1C8(self, unused, value - (end - start) - 3);
 }
 
-/* Advance the count/index at +8 of the linked range object at +0x248 by one, saturating it into [0, range+0 - range+4]; increment twin of fn_80229E74. */ extern "C" void incrementVisibleRangeCount(void *widget) {
+/* Advance the count/index at +8 of the linked range object at +0x248 by one, saturating it into [0, range+0 - range+4]; increment twin of decrementVisibleRangeCount. */ extern "C" void incrementVisibleRangeCount(void *widget) {
     /* Advance the +8 index of the sub-object stored at +0x248 by one,
      * saturating it into the range [0, (+0)-(+4)]. */
     s32 limit;
@@ -10501,7 +10501,7 @@ extern "C" void fn_80229E1C(void *self, s32 unused, s32 value) {
     }
 }
 
-extern "C" void fn_80229E74(void *arg0) {
+extern "C" void decrementVisibleRangeCount(void *arg0) {
     /* Decrement the visible-range count at range+8 by one, clamped to [0, range+0 - range+4]. */
     s32 maxVisible;
     s32 count;
