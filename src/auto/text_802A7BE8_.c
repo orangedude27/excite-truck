@@ -5,7 +5,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void releaseArtSet(void *);
-extern s32 carMarkerFontBlock;
+extern s32 sRankFontTextureBlock;
 extern s32 carMarkerArtSet;
 extern void releaseFontBlock(s32);
 extern long loadFontTexture(void *);
@@ -13,7 +13,7 @@ extern long ArtSetGet(void *);
 extern long sRankFontFileName[];
 extern long sCarMarkerArtSetName[];
 void fn_802A7BE8(void) {
-    #define sRankFont          carMarkerFontBlock
+    #define sRankFont          sRankFontTextureBlock
     #define gCarMarkerArtSet   carMarkerArtSet
     #define FONT_FILE_NAME     sRankFontFileName  /* "uifnt_o.gtx" */
     #define ART_SET_NAME       sCarMarkerArtSetName  /* "mapgems.art" */
@@ -27,7 +27,7 @@ void fn_802A7BE8(void) {
 }
 
 void shutdownCarMarkerText(void) {
-    #define sRankFont          carMarkerFontBlock
+    #define sRankFont          sRankFontTextureBlock
     #define gCarMarkerArtSet   carMarkerArtSet
     #define GTexBlock_release  releaseFontBlock
     #define ArtSet_release     releaseArtSet
@@ -176,7 +176,7 @@ struct TeamEntry {
 };
 
 /* The loaded rank-font handle, the "%s" format and the marker float constants. */
-#define sRankFont         carMarkerFontBlock   /* loaded from "uifnt_o.gtx" */
+#define sRankFont         sRankFontTextureBlock   /* loaded from "uifnt_o.gtx" */
 #define STR_PERCENT_S     lbl_8055CC30   /* "%s" */
 #define MARKER_ONE        lbl_805648F4   /* 1.0f: clamp low end, and the "1 -" of every fade */
 #define MARKER_SLOPE      lbl_805648F8   /* -1.0f: fades fall as the distance grows */
