@@ -1632,16 +1632,12 @@ long fn_801EEE38(void)
 extern void *constructVehicleRenderObject();
 extern int sHeapVehicleRenderVtable[64];
 #pragma scheduling off
-void **constructHeapVehicleRenderObject(void **archive) {
-#define SoundArchiveBaseCtor constructVehicleRenderObject
-#define MemorySoundArchiveVtable sHeapVehicleRenderVtable
-    /* Construct a MemorySoundArchive: initialise the SoundArchive base object,
-       then install the derived vtable. */
-    SoundArchiveBaseCtor(archive);
-    *archive = &MemorySoundArchiveVtable;
-    return archive;
-#undef SoundArchiveBaseCtor
-#undef MemorySoundArchiveVtable
+void **constructHeapVehicleRenderObject(void **object) {
+    /* Construct a heap-owned vehicle render object (world tag 0x53): run the shared
+       vehicle constructor, then swap in the vtable whose destructor frees the object. */
+    constructVehicleRenderObject(object);
+    *object = &sHeapVehicleRenderVtable;
+    return object;
 }
 #pragma scheduling on
 
