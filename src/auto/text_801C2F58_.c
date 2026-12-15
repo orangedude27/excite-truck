@@ -2105,7 +2105,7 @@ void addSoundSampleToTimeline(void) {
 
 #pragma auto_inline off
 /* Enable the debug text/menu mode and install showNearestObjectIndex as the active handler. */
-void fn_801C78D8(void) {
+void enableNearestIndexDebugMenu(void) {
     lbl_8055E83C = 1;
     setDebugTextEntryActive(1);
     lbl_8055E83A = 1;
@@ -2114,7 +2114,7 @@ void fn_801C78D8(void) {
 
 void fn_801C791C(void) {
     /* Enter debug text/menu mode and select debug curve mode 2 (end-point/loop path). */
-    fn_801C78D8();
+    enableNearestIndexDebugMenu();
     lbl_8055E848 = 2;
 }
 
@@ -2183,7 +2183,7 @@ extern char lbl_8055E83D;
 void fn_801C7A28(void) {
     #define sMenuPosition     lbl_80438498
     #define debugRefPosition  lbl_80438268
-    #define enterDebugMenuMode fn_801C78D8
+    #define enterDebugMenuMode enableNearestIndexDebugMenu
     /* Reset the debug menu position to the reference position, clear text-entry
      * state, select the idle menu action, then enter debug menu mode. */
     sMenuPosition.x = debugRefPosition.x;
@@ -2310,14 +2310,14 @@ void fn_801C7C04(void) {
     qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 extern s32 lbl_8055E850;
-extern void fn_801C78D8(void);
+extern void enableNearestIndexDebugMenu(void);
 /* Menu action: clear the selected name-list index, then reinitialize the
  * name-list state flags and default handler. */
 void fn_801C7EF4(void) {
 #define gNameListIndex lbl_8055E850
     gNameListIndex = 0;
 #undef gNameListIndex
-    fn_801C78D8();
+    enableNearestIndexDebugMenu();
 }
 
 extern char lbl_8055A964[7];
@@ -2372,11 +2372,11 @@ void fn_801C7FE4(void) {
 extern f32 lbl_805629B4;
 extern f32 lbl_8055E85C, lbl_8055E860;
 extern s32 lbl_8055E854;
-extern void fn_801C78D8(void);
+extern void enableNearestIndexDebugMenu(void);
 /* "Park" debug-menu callback (id 0x18): select interlude mode 0 (Park) and reopen
  * the AI-think interlude's text field/menu. */
 void fn_801C80BC(void) {
-    #define enterDebugMenuMode fn_801C78D8
+    #define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeMode = 0;
     enterDebugMenuMode();
     #undef enterDebugMenuMode
@@ -2420,7 +2420,7 @@ void fn_801C8150(void) {
 
 /* Debug-menu callback: select interlude mode 1 and reopen the AI-think interlude's menu. */
 void fn_801C8190(void) {
-    #define enterDebugMenuMode fn_801C78D8
+    #define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeMode = 1;
     enterDebugMenuMode();
     #undef enterDebugMenuMode
@@ -2438,7 +2438,7 @@ void fn_801C819C(void) {
     /* Debug-menu callback: copy the debug reference position's x/z into the
      * AI-think interlude position, then enter debug menu mode. */
 #define debugRefPosition lbl_80438268
-#define enterDebugMenuMode fn_801C78D8
+#define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeX = debugRefPosition.x;
     sInterludeZ = debugRefPosition.z;
     enterDebugMenuMode();
