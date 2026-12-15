@@ -936,24 +936,24 @@ extern int atoi(const char *);
 extern int strlen(const char *);
 extern int strcollThunk(const char *, const char *, int);
 #pragma scheduling on
-void setLanguage(const char *arg0)
+/* Set the current language: numeric strings become the index via atoi, otherwise match name against the localeLanguages resNames. */ void setLanguage(const char *name)
 {
-    int c = *arg0;
-    int isNumber = (c < 0 || c >= 0x100) ? 0 :
-        ((*(unsigned short **)(*(char **)((char *)&__current_locale + 0x38) + 8))[c] & 8);
-    unsigned int i;
-    if (isNumber) {
-        currentLanguageIndex = atoi(arg0);
+    int firstChar = *name;
+    int numeric = (firstChar < 0 || firstChar >= 0x100) ? 0 :
+        ((*(unsigned short **)(*(char **)((char *)&__current_locale + 0x38) + 8))[firstChar] & 8);
+    unsigned int index;
+    if (numeric) {
+        currentLanguageIndex = atoi(name);
         return;
     }
-    i = 0;
+    index = 0;
     do {
-        if (strcollThunk(arg0, ((LocaleLanguage *)localeLanguages)[i].resName, strlen(arg0)) == 0) {
-            currentLanguageIndex = i;
+        if (strcollThunk(name, ((LocaleLanguage *)localeLanguages)[index].resName, strlen(name)) == 0) {
+            currentLanguageIndex = index;
             return;
         }
-        i++;
-    } while (i < 2);
+        index++;
+    } while (index < 2);
 }
 extern int cacheGeneration;
 /* "LocaleUnXlator - really shouldn't use this in non-DEBUG mode" */
