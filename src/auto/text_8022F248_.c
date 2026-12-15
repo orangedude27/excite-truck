@@ -600,18 +600,11 @@ void fn_8022FF10(void *arg0, void *arg1) {
     *(float *)((char *)quad + 0x98) = zero;
 }
 
-void updateOverlayQuadFrame(int quad) {
-#define wanderScrollDrift updateOverlayQuadWander
-#define frameScale getFrameDeltaTime
-#define applyScrollDrift applyOverlayQuadScrollDrift
-    /* Update one OverlayQuad for a frame: wander its scroll/drift values, then apply them with the global frame scale and re-orthonormalize its basis. */
+/* One frame of an overlay quad's scroll/drift update: wander the random-walk values, then apply them with the global frame scale and re-orthonormalize the basis. */ void updateOverlayQuadFrame(OverlayQuad *quad) {
     float scale;
-    wanderScrollDrift((void *)quad);
-    scale = frameScale();
-    applyScrollDrift((void *)quad, scale);
-#undef wanderScrollDrift
-#undef frameScale
-#undef applyScrollDrift
+    updateOverlayQuadWander(quad);
+    scale = getFrameDeltaTime();
+    applyOverlayQuadScrollDrift(quad, scale);
 }
 
 /* Returns the number of nodes on the background-quad list. */
