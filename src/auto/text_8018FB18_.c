@@ -1805,7 +1805,7 @@ void fn_8019169C(void *self, void *source) {
     *(int *)((char *)self + 0x3C) = *(int *)((char *)source + 0x1EC);
 }
 
-void *fn_801916AC(void *obj, int doDestroy) {
+void *clearSourceInterfaceAndFree(void *obj, int doDestroy) {
     /* Clear a word at +0x38; if doDestroy > 0 also run cleanup via fn_80128668(obj). */
     if (obj != 0) {
         *(int *)((char *)obj + 0x38) = 0;
