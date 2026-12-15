@@ -203,7 +203,7 @@ struct EbiListItem {
 #define EBI_ITEMS ((void **)ebiEntryList[0])
 #define EBI_ITEM_COUNT (ebiEntryList[1])
 
-extern void *lbl_8055F680;
+extern void *gCareerManager;
 #pragma dont_inline on
 #pragma push
 #pragma cplusplus on
@@ -211,7 +211,7 @@ extern void *lbl_8055F680;
 #pragma cplusplus on
 extern "C" void *createUIObjects(void);
 extern "C" const char *getEventNameById(unsigned int);
-extern "C" void *lbl_8055F680;
+extern "C" void *gCareerManager;
 extern "C" char lbl_80347E50[];
 extern "C" char lbl_8055C798;
 extern "C" char lbl_8055C7A0;
@@ -233,62 +233,62 @@ extern "C" void fn_8027E908(void) {
     #pragma opt_propagation off
     const char *base = lbl_80347E50;
     const char *idName;
-    lbl_8055F680 = ((void *(*)(void))createUIObjects)();
-    ((InitObj *)lbl_8055F680)->v1(base, base+0x14, 4);
-    ((InitObj *)lbl_8055F680)->v1(base+0x24, base+0x14, 3);
-    ((InitObj *)lbl_8055F680)->v1(base+0x30, base+0x14, 1);
-    ((InitObj *)lbl_8055F680)->v1(base+0x3c, base+0x14, 2);
-    ((InitObj *)lbl_8055F680)->v1(base+0x48, base+0x14, 4);
+    gCareerManager = ((void *(*)(void))createUIObjects)();
+    ((InitObj *)gCareerManager)->v1(base, base+0x14, 4);
+    ((InitObj *)gCareerManager)->v1(base+0x24, base+0x14, 3);
+    ((InitObj *)gCareerManager)->v1(base+0x30, base+0x14, 1);
+    ((InitObj *)gCareerManager)->v1(base+0x3c, base+0x14, 2);
+    ((InitObj *)gCareerManager)->v1(base+0x48, base+0x14, 4);
     idName = getEventNameById(0x180201);
-    ((InitObj *)lbl_8055F680)->v1(idName, base+0x58, 1);
+    ((InitObj *)gCareerManager)->v1(idName, base+0x58, 1);
     idName = getEventNameById(0x180302);
-    ((InitObj *)lbl_8055F680)->v1(idName, base+0x58, 2);
-    ((InitObj *)lbl_8055F680)->v1(base+0x68, base+0x58, 1);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C798, base+0x78, 0);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7A0, base+0x78, 1);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7A8, base+0x78, 2);
-    ((InitObj *)lbl_8055F680)->v1(base+0x88, base+0x78, 3);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7B0, base+0x78, 4);
-    ((InitObj *)lbl_8055F680)->v1(base+0x94, base+0x78, 5);
-    ((InitObj *)lbl_8055F680)->v1(base+0xA0, base+0xB4, 1);
-    ((InitObj *)lbl_8055F680)->v1(base+0xC0, base+0xB4, 0);
-    ((InitObj *)lbl_8055F680)->v1(base+0xD0, base+0xE0, 0);
-    ((InitObj *)lbl_8055F680)->v1(base+0xF0, base+0xE0, 1);
-    ((InitObj *)lbl_8055F680)->v1(base+0x100, base+0x110, 0);
-    ((InitObj *)lbl_8055F680)->v1(base+0x120, base+0x110, 1);
-    ((InitObj *)lbl_8055F680)->v1(base+0x130, base+0x140, 6);
-    ((InitObj *)lbl_8055F680)->v2(&lbl_8055C7B8, base+0x14C);
-    ((InitObj *)lbl_8055F680)->v2(&lbl_8055C7C0, base+0x158);
-    ((InitObj *)lbl_8055F680)->v3(base+0x164, base+0x174, 1);
-    ((InitObj *)lbl_8055F680)->v3(base+0x180, base+0x190, 0);
-    ((InitObj *)lbl_8055F680)->v3(base+0x1A0, base+0x1AC, 0);
-    ((InitObj *)lbl_8055F680)->v3(base+0x1BC, base+0x1D0, 0);
-    ((InitObj *)lbl_8055F680)->v3(base+0x1E0, base+0x1D0, 0);
-    ((InitObj *)lbl_8055F680)->v3(base+0x1F8, base+0x204, 0);
-    ((InitObj *)lbl_8055F680)->v3(base+0x214, base+0x190, 0);
-    ((InitObj *)lbl_8055F680)->v3(base+0x228, base+0x238, 0);
+    ((InitObj *)gCareerManager)->v1(idName, base+0x58, 2);
+    ((InitObj *)gCareerManager)->v1(base+0x68, base+0x58, 1);
+    ((InitObj *)gCareerManager)->v1(&lbl_8055C798, base+0x78, 0);
+    ((InitObj *)gCareerManager)->v1(&lbl_8055C7A0, base+0x78, 1);
+    ((InitObj *)gCareerManager)->v1(&lbl_8055C7A8, base+0x78, 2);
+    ((InitObj *)gCareerManager)->v1(base+0x88, base+0x78, 3);
+    ((InitObj *)gCareerManager)->v1(&lbl_8055C7B0, base+0x78, 4);
+    ((InitObj *)gCareerManager)->v1(base+0x94, base+0x78, 5);
+    ((InitObj *)gCareerManager)->v1(base+0xA0, base+0xB4, 1);
+    ((InitObj *)gCareerManager)->v1(base+0xC0, base+0xB4, 0);
+    ((InitObj *)gCareerManager)->v1(base+0xD0, base+0xE0, 0);
+    ((InitObj *)gCareerManager)->v1(base+0xF0, base+0xE0, 1);
+    ((InitObj *)gCareerManager)->v1(base+0x100, base+0x110, 0);
+    ((InitObj *)gCareerManager)->v1(base+0x120, base+0x110, 1);
+    ((InitObj *)gCareerManager)->v1(base+0x130, base+0x140, 6);
+    ((InitObj *)gCareerManager)->v2(&lbl_8055C7B8, base+0x14C);
+    ((InitObj *)gCareerManager)->v2(&lbl_8055C7C0, base+0x158);
+    ((InitObj *)gCareerManager)->v3(base+0x164, base+0x174, 1);
+    ((InitObj *)gCareerManager)->v3(base+0x180, base+0x190, 0);
+    ((InitObj *)gCareerManager)->v3(base+0x1A0, base+0x1AC, 0);
+    ((InitObj *)gCareerManager)->v3(base+0x1BC, base+0x1D0, 0);
+    ((InitObj *)gCareerManager)->v3(base+0x1E0, base+0x1D0, 0);
+    ((InitObj *)gCareerManager)->v3(base+0x1F8, base+0x204, 0);
+    ((InitObj *)gCareerManager)->v3(base+0x214, base+0x190, 0);
+    ((InitObj *)gCareerManager)->v3(base+0x228, base+0x238, 0);
 }
 #pragma scheduling reset
 #pragma cplusplus reset
 #pragma pop
 
 extern "C" void destroyCareerManager(void) {
-    /* Destroy the global object at lbl_8055F680 if present, then clear it. */
+    /* Destroy the global object at gCareerManager if present, then clear it. */
     class Obj {
     public:
         virtual void destroy(int);
     };
-    if (lbl_8055F680 != 0) {
-        ((Obj*)lbl_8055F680)->destroy(1);
+    if (gCareerManager != 0) {
+        ((Obj*)gCareerManager)->destroy(1);
     }
-    lbl_8055F680 = 0;
+    gCareerManager = 0;
 }
 #pragma cplusplus reset
 #pragma pop
 #pragma dont_inline reset
 #pragma dont_inline on
 void* fn_8027ED70(void) {
-#define gCareerObj lbl_8055F680
+#define gCareerObj gCareerManager
     /* Get the singleton career/UI manager object created by fn_8027E908. */
     return gCareerObj;
 #undef gCareerObj
@@ -660,7 +660,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern int lbl_802FA93C[];
     extern int lbl_8055C7D0, lbl_8055C7D8, lbl_8055C7E4, lbl_8055C7EC;
     extern float lbl_805641F8, lbl_805641FC, lbl_80564200;
-    extern void *lbl_8055F680;
+    extern void *gCareerManager;
     extern unsigned int lbl_8055F688;
     struct Entry { void *label; int type; void *value; int flags; int id; };
     struct Frame {
@@ -819,7 +819,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     frame.sp1C = lbl_802FA93C[4];
     frame.sp10 = (int *)&frame.obj[0];
 
-    ((Draw8)(*(void ***)lbl_8055F680)[14])(lbl_8055F680,
+    ((Draw8)(*(void ***)gCareerManager)[14])(gCareerManager,
         (void *)(strings + 0x1F8),
         lbl_802FA93C[4], lbl_802FA93C[3], lbl_802FA93C[2], lbl_802FA93C[0],
         b4, b3);
