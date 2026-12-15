@@ -1984,7 +1984,6 @@ void fn_802735F4(int objectIndex, signed char state) {
     }
 }
 
-#pragma scheduling invalid_target
 void fn_80273604(void *arg0, s32 arg1)
 {
   extern float PSVECMag(float *);
