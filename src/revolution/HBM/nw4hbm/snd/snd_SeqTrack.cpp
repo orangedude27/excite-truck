@@ -383,9 +383,10 @@ void SeqTrack::SetSurroundPan(f32 pan) {
     mExtSurroundPan = pan;
 }
 
-void SeqTrack::SetPanRange(f32 param1) {
+// Sets how far the pan may deviate from its target (in 1/128 units), under an interrupt lock.
+void SeqTrack::SetPanRange(f32 range) {
     ut::AutoInterruptLock lock;
-    mPanRange = param1;
+    mPanRange = range;
 }
 
 void SeqTrack::SetLpfFreq(f32 param1) {
