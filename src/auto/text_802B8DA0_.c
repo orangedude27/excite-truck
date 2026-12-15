@@ -22,7 +22,7 @@ void *findGridCell(s32, s32, s32);
 void fn_802B9960(void);
 void fn_802B9AC8(void);
 int fn_802B9100(void);
-void fn_802B98D0(void *);
+void freeStoredBufferAndClear(void *);
 s32 fn_802B9ACC(void *);
 void fn_802B9AA4(void *, float *, float *);
 int fn_802B9920(int);
@@ -598,7 +598,7 @@ gc = ( ( s32 * ) glist ) [ 1 ] ;
 }
 }
 if ( mgr ) {
-fn_802B98D0 ( mgr ) ;
+freeStoredBufferAndClear ( mgr ) ;
 if ( ( char * ) mgr + 4 != 0 ) {
 freeArrayWithCallback ( ( ( s32 * ) mgr ) [ 4 ] , ( void ( * ) ( void ) ) destroyRenderEntryRecord ) ;
 if ( ( char * ) mgr + 4 != 0 ) {
@@ -616,7 +616,7 @@ freeNewArrayBlock ( ( s32 ) frame . grid - 0x10 ) ;
 #pragma dont_inline off
 #pragma pop
 /* Frees the buffer pointer stored at offset 0 of the given object, if non-null, and clears it. */
-void fn_802B98D0(void *arg0) {
+void freeStoredBufferAndClear(void *arg0) {
     void *buf = *(void **)arg0;
     if (buf != NULL) {
         freeNewArrayBlock(buf);
