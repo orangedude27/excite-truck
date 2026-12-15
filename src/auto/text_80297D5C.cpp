@@ -119,7 +119,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" float getGameTimeSeconds(void);
   extern "C" int GetCarSnapshot(int);
   extern "C" int updateFXSequence(void*, float*, void*, float);
-    extern "C" void fn_80298BBC(void*);
+    extern "C" void updateEffectSystem(void*);
   extern "C" void fn_8029BA8C(void*);
       extern "C" void drawEffectSlots(void*);
   extern "C" void updateEmitterSlot(void*, void*, float);
@@ -288,7 +288,7 @@ extern "C" void destroyRaceEffects(void) {
 // Per-frame tick of the race visual/effect and backfire systems, then draw the
 // active effect slots when the effect draw-list object exists.
 extern "C" void tickRaceEffects(void) {
-    fn_80298BBC(gEffectSystem);
+    updateEffectSystem(gEffectSystem);
     fn_8029BA8C(gBackfireMan);
     void* effects = gEffectDraw;
     if (effects != 0) {
@@ -350,7 +350,7 @@ extern "C" void deactivateTexPatternSlots(void *texPattern) {
     *(unsigned char *)((unsigned char *)texPattern + 0xAC) = 0;
 }
 
-  extern "C" void fn_80298BBC(void*);
+  extern "C" void updateEffectSystem(void*);
   extern "C" void fn_8029BA8C(void*);
     extern "C" void drawEffectSlots(void*);
 extern void* gBackfireMan;
@@ -644,7 +644,7 @@ static inline void XformPoint(const float *m, XformVec *dst, const XformVec *src
 }
 #pragma push
 #pragma processor 750
-extern "C" void fn_80298BBC(void *arg0) {
+extern "C" void updateEffectSystem(void *arg0) {
     float v[3];
     float threshold;
     float now;
