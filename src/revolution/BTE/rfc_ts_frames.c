@@ -132,8 +132,7 @@ void rfc_send_disc(tRFC_MCB *p_mcb, UINT8 dlci)
 	rfc_check_send_cmd(p_mcb, p_buf);
 }
 
-void rfc_send_buf_uih(tRFC_MCB *p_mcb, UINT8 dlci, BT_HDR *p_buf)
-{
+void rfc_send_buf_uih_donor(tRFC_MCB *p_mcb, UINT8 dlci, BT_HDR *p_buf) {
 	UINT8 *p_data;
 	UINT8 cr = RFCOMM_CR(p_mcb->is_initiator, TRUE);
 	UINT8 credits;
