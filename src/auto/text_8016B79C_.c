@@ -1751,23 +1751,25 @@ void fn_8016E118(void *obj)
     }
 }
 
-void deactivateRingSet(const void *arg0)
+/* Deactivate a ring-challenge set entry (0x14 bytes): clear its active flag,
+ * reset its timer to the -100 "unset" sentinel and its collected count to 0, then
+ * clear the collected flag (byte +0x30) of every 0x38-byte ring record in the
+ * set's ring list. */
+void deactivateRingSet(void *setEntry)
 {
-  f32 f = lbl_80561998;
-  unsigned int off;
-  int i;
-  *((u8 *) (((u8 *) arg0) + 9)) = 0;
-  i = 0;
-  off = 0;
-  *((f32 *) (((u8 *) arg0) + 0xC)) = f;
-  *((s32 *) (((u8 *) arg0) + 0x10)) = 0;
-  while (i < (*((int *) ((*((char **) (((u8 *) arg0) + 4))) + 4))))
-  {
-    *((unsigned char *) (((*((char **) (*((char **) (((u8 *) arg0) + 4))))) + ((((((((off & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu)) + 0x30)) = 0;
-    off += 0x38;
-    i++;
-  }
+    u32 ringOffset;
+    s32 ringIndex;
 
+    *(u8 *)((u8 *)setEntry + 9) = 0;
+    ringIndex = 0;
+    ringOffset = 0;
+    *(f32 *)((u8 *)setEntry + 0xC) = -100.0f;
+    *(s32 *)((u8 *)setEntry + 0x10) = 0;
+    while (ringIndex < *(s32 *)(*(u8 **)((u8 *)setEntry + 4) + 4)) {
+        *(u8 *)(*(u8 **)*(u8 **)((u8 *)setEntry + 4) + ringOffset + 0x30) = 0;
+        ringOffset += 0x38;
+        ringIndex += 1;
+    }
 }
 /* Address of the index-th 0x14-byte element in the array whose base pointer is *basePtr. */
 s32 fn_8016E1A4(s32 *basePtr, s32 index) {
