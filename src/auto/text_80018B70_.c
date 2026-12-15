@@ -581,8 +581,8 @@ void *getUnlockableEntry(s32 index) {
     /* Bounds-checked lookup of an unlockable-table entry by index (0x14-byte records); returns 0 when out of range. */
     void *entry;
     if (index < 0) goto done;
-    if (index >= *(s32 *)(lbl_80357E0C + 4)) goto done;
-    entry = (void *)((u8 *)*(void **)lbl_80357E0C + index * 0x14);
+    if (index >= *(s32 *)(sUnlockableTable + 4)) goto done;
+    entry = (void *)((u8 *)*(void **)sUnlockableTable + index * 0x14);
     return entry;
 done:
     return 0;
