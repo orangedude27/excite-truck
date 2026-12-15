@@ -3986,7 +3986,7 @@ extern "C" void copyBonusTrackerValue(void *trackerAddress) {
     return (f32)idx + fraction;
 }
 #pragma pop
-extern "C" void fn_8015D6BC(Unk8015A368C* object) {
+extern "C" void getStuntTypeText(Unk8015A368C* object) {
     /* Look up the per-type entry in lbl_8032E668 by GetType() and pass it to getLocalizedText. */
     getLocalizedText(lbl_8032E668[object->GetType()]);
 }
