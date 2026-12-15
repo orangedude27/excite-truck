@@ -3991,11 +3991,11 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when
  * deleting (flag > 0), then return the object pointer. */
-extern "C" s32 deleteCppObjectElement(s32 object, s32 deleteFlag) {
-    if (object != 0 && deleteFlag > 0) {
+/* CodeWarrior deleting-dtor helper for nw4hbm lyt arrays: frees the element through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" s32 deleteCppObjectElement(s32 element, s32 flag) {
+    if (element != 0 && flag > 0) {
         fn_80128668();
     }
-    return object;
+    return element;
 }
 
 #pragma opt_tail_call on
