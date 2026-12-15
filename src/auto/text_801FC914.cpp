@@ -210,8 +210,10 @@ extern "C" void fn_801FC994(void) {
 
 #pragma pop
 
-void* freeDroneSegment(void* object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+/* Element destructor for the DroneManager's 0x40-byte drone path segments: free the
+ * segment through the ring free helper (allocation source 3) when deleteFlag is set,
+ * then return the pointer. */
+extern "C" void *freeDroneSegment(void *object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668(object);
     }
