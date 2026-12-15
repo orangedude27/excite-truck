@@ -12575,7 +12575,7 @@ void fn_80072728(void) {
 extern u16 lbl_80560D10;
 extern u16 lbl_80560D12;
 extern u16 lbl_802EE990[];
-extern void fn_800729C0(s16);
+extern void postSdpResultToDmTask(s16);
 /* bta_dm_find_services (SDK bta_dm_act.c): start the next service search of a
  * device discovery.  service_index walks bta_service_id_to_uuid_lkup_tbl; for
  * the first service still flagged in services_to_search, an SDP discovery
@@ -12617,7 +12617,7 @@ void bta_dm_find_services(u8 *bd_addr) {
                                     num_attrs, attr_list);
                 if (SDP_ServiceSearchAttributeRequest(
                         bd_addr, DM_SCB_P_SDP_DB,
-                        (tSDP_DISC_CMPL_CB *)fn_800729C0) == FALSE) {
+                        (tSDP_DISC_CMPL_CB *)postSdpResultToDmTask) == FALSE) {
                     /* the search could not start: move on to the next device */
                     GKI_freebuf(DM_SCB_P_SDP_DB);
                     DM_SCB_P_SDP_DB = 0;
@@ -12690,7 +12690,7 @@ void bta_dm_discover_next_device(void) {
  * status sdp_status.  Post a tBTA_DM_SDP_RESULT to the BTA DM task: a 10-byte
  * message whose BT_HDR event is BTA_DM_SDP_RESULT_EVT and whose status word
  * sits past the header at +0x08. */
-void fn_800729C0(s16 sdp_status) {
+void postSdpResultToDmTask(s16 sdp_status) {
     void *p_msg = GKI_getbuf(0xA);
     if (p_msg != 0) {
         DM_MSG_EVENT(p_msg) = BTA_DM_SDP_RESULT_EVT;

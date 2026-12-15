@@ -12137,7 +12137,7 @@ void bta_dm_discover(void *data) {
 
 /* bta_dm_sdp_callback (SDK bta_dm_act.c): what the SDP search calls when it
  * ends; it posts BTA_DM_SDP_RESULT_EVT with the SDP status. */
-#define bta_dm_sdp_callback                     fn_800729C0
+#define bta_dm_sdp_callback                     postSdpResultToDmTask
 
 /* This BTE revision's service table holds 0x17 entries -- its
  * BTA_MAX_SERVICE_ID, which the SDK headers raise to 30/31 -- and one search
@@ -12538,7 +12538,7 @@ void fn_80072728(void) {
 extern u16 lbl_80560D10;
 extern u16 lbl_80560D12;
 extern u16 lbl_802EE990[];
-extern void fn_800729C0(s16);
+extern void postSdpResultToDmTask(s16);
 /* bta_dm_find_services (SDK bta_dm_act.c): start the next service search of a
  * device discovery.  service_index walks bta_service_id_to_uuid_lkup_tbl; for
  * the first service still flagged in services_to_search, an SDP discovery
@@ -12649,9 +12649,9 @@ void bta_dm_discover_next_device(void) {
     }
 }
 
-/* fn_800729C0: allocates a small BTA/BTU message buffer, sets event 0x0206
+/* postSdpResultToDmTask: allocates a small BTA/BTU message buffer, sets event 0x0206
  * and stores arg0 at offset 0x08, then posts it via fn_80071450. */
-void fn_800729C0(s16 arg0) {
+void postSdpResultToDmTask(s16 arg0) {
     void *p_msg = GKI_getbuf(0xA);
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x206;
