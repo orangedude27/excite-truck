@@ -117,10 +117,10 @@ void fn_8024C070(void) {
 
 /* Step a ring buffer's index back one slot (wrapping to the last element), then
    copy that element into the queue's output slot. */
-void stepQueueBackward(CircularQueue *queue) {
-    int prevIndex = (queue->cnt + queue->idx - 1) % queue->cnt;
-    queue->idx = prevIndex;
-    *queue->out = queue->buf[prevIndex];
+/* Step a circular queue's index back one slot (wrapping to the last element) and copy that element into the queue's output slot. */ void stepQueueBackward(CircularQueue *queue) {
+    int previousIndex = (queue->cnt + queue->idx - 1) % queue->cnt;
+    queue->idx = previousIndex;
+    *queue->out = queue->buf[previousIndex];
 }
 
 /* Step a ring buffer's index forward one slot (wrapping at cnt), then copy that
