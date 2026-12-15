@@ -246,9 +246,9 @@ int freeObjectWhenDeleting6(int object, int deleteFlag) {
     return effect;
 }
 
-int freeObjectWhenDeleting8(int object, int deleteFlag) {
+/* CodeWarrior deleting-destructor of the empty base sub-object at effectSlotVtable+0xA8 (nw4r::ef Effect hierarchy, next to freeObjectWhenDeleting6/7 at +0x58/+0x70): nothing to release, so it just frees the object through the ring heap when shouldFree is set and returns it. */ int freeObjectWhenDeleting8(int object, int shouldFree) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (object != 0 && shouldFree > 0) {
         fn_80128668();
     }
     return object;
