@@ -1543,7 +1543,7 @@ static void gki_remove_pool_from_list_del(UINT8 pool_id) {
 
 void gkiSchedLock(void);
 
-void fn_8006EAD4(void);
+void gkiSchedUnlock(void);
 
 #pragma dont_inline on
 
@@ -2004,7 +2004,7 @@ void BTA_HhEnable(u8 sec_mask, void *p_cback) {
     u8 *p_msg;
     gkiSchedLock();
     fn_8007143C(0x17, (u32)&lbl_80560D28);
-    fn_8006EAD4();
+    gkiSchedUnlock();
     p_msg = GKI_getbuf(0x34);
     if (p_msg != 0) {
         memset(p_msg, 0, 0x34);

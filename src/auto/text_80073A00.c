@@ -1578,7 +1578,7 @@ extern void GKI_shutdown(void);
 extern void gkiSchedLock(void);
 
 
-extern void fn_8006EAD4(void);
+extern void gkiSchedUnlock(void);
 
 
 extern u8 fn_8006EB80(void);
@@ -1918,7 +1918,7 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     gkiSchedLock();
     fn_8007143C(1, (u32)&lbl_80560D18);
     fn_8007143C(2, (u32)&lbl_80560D20);
-    fn_8006EAD4();
+    gkiSchedUnlock();
     p_msg = GKI_getbuf(0xC);
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x100;
@@ -1943,7 +1943,7 @@ u8 btmIsDeviceUp(void);
 u8 btaDmIsDeviceUp(void) {
 #define GkiSchedLock   gkiSchedLock
 #define BtmIsDeviceUp  btmIsDeviceUp
-#define GkiSchedUnlock fn_8006EAD4
+#define GkiSchedUnlock gkiSchedUnlock
     u8 result;
     /* BTA_DmIsDeviceUp: read the BTM device-up state with the scheduler locked. */
     GkiSchedLock();
@@ -2054,7 +2054,7 @@ u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted) {
     secResult = ((BOOLEAN (*)(BD_ADDR, DEV_CLASS, BD_NAME, BD_FEATURES,
                            UINT32 *, LINK_KEY))BTM_SecAddDevice)(
         bd_addr, 0, 0, 0, serviceMask, link_key);
-    fn_8006EAD4();
+    gkiSchedUnlock();
     return secResult == 0;
 }
 
@@ -2063,7 +2063,7 @@ u8 wudDeleteSecDevice(u8 *bd_addr) {
     u8 deleteResult;
     gkiSchedLock();
     deleteResult = BTM_SecDeleteDevice(bd_addr);
-    fn_8006EAD4();
+    gkiSchedUnlock();
     return deleteResult == 0;
 }
 
