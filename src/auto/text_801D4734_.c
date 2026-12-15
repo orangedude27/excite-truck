@@ -2160,7 +2160,7 @@ void initTextASE(UnkStruct_801D701C *object) {
 }
 #pragma scheduling reset
 /* Clear the object's secondary pointer and, if requested, run its cleanup helper. */
-int fn_801D6D80(int object, int shouldFree) {
+int destroyTextASE(int object, int shouldFree) {
     if (object != 0) {
         ((int *)object)[1] = 0;
         if (shouldFree > 0) fn_80128668();
