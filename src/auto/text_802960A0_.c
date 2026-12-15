@@ -339,29 +339,29 @@ void fn_802968E8(void *object) {
 
 #pragma push
 #pragma dont_inline on
-void FlipBook_unref(arg0)
-void *arg0;
+/* Drop one FlipBook reference; at zero, unlink it from gFlipBookList and destroy it. */ void FlipBook_unref(book)
+void *book;
 {
     /* Decrement refcount; when it hits zero, unlink from list and destroy. */
     #define gObjectListHead gFlipBookList
 
-    int count;
+    int refCount;
     void **link;
 
-    count = *(int *)((char *)arg0 + 0x28) - 1;
-    *(int *)((char *)arg0 + 0x28) = count;
-    if (count != 0)
+    refCount = *(int *)((char *)book + 0x28) - 1;
+    *(int *)((char *)book + 0x28) = refCount;
+    if (refCount != 0)
         return;
 
     link = &gObjectListHead;
     while (*link != 0) {
-        if (*link == arg0) {
-            *link = *(void **)((char *)arg0 + 0x20);
+        if (*link == book) {
+            *link = *(void **)((char *)book + 0x20);
             break;
         }
         link = (void **)((char *)*link + 0x20);
     }
-    destroyFlipBook(arg0);
+    destroyFlipBook(book);
 
     #undef gObjectListHead
 }
