@@ -2352,7 +2352,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
     voice->playing = 0;
     voice->updateFlags |= AX_UPDATE_VOLUME | AX_UPDATE_MIX | AX_UPDATE_LPF;   /* a full AX update */
 }
-/* RealName: Start__Q46nw4hbm3snd6detail7AxVoiceFv - asks this AxVoice to start
+/* RealName: nw4hbm::snd::detail::AxVoice::Start - asks this AxVoice to start
  * playing: marks it started (+0x11D), clears its pause flag (+0x11F) and sets the
  * start bit of the AX update flags (+0x123); the update pass ApplyPendingAxUpdates__Q46nw4hbm3snd6detail7AxVoiceFv then
  * applies the source rate and sets this voice's AX voices playing.  The three
