@@ -4192,7 +4192,7 @@ extern "C" void fn_800E80B4(void) {
 }
 
 extern "C" void *__ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv(void *self, const void *bank);
-extern "C" void *fn_800E80B8(void *reader, const void *bank) {
+extern "C" void *initBankFileReader(void *reader, const void *bank) {
     /* Construct a scratch BankFileReader over the bank file and clear its wave-file address field at +0xC. */
     __ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv(reader, bank);
     *(int *)((char *)reader + 0xC) = 0;

@@ -3,7 +3,7 @@ extern "C" const char lbl_80325834[],lbl_80325810[],lbl_80325804[],lbl_803257E0[
 extern "C" const char lbl_80324868[];
 extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void*, void*);
 extern "C" void* GetBaseAddress__Q46nw4hbm3snd6detail13SeqFileReaderCFv(void*);
-extern "C" void *fn_800E80B8(void *);
+extern "C" void *initBankFileReader(void *);
 extern "C" int deleteSoundCppObject(int, int);
 extern "C" void *NoteOn__Q46nw4hbm3snd6detail4BankCFRCQ46nw4hbm3snd6detail10NoteOnInfo(void *, const void *);
 extern "C" const char lbl_80325B88[];
@@ -1826,7 +1826,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
         return 0;
     }
 
-    ((void *(*)(void *, s32))fn_800E80B8)(scratch.reader, fileAddress);
+    ((void *(*)(void *, s32))initBankFileReader)(scratch.reader, fileAddress);
     s32 waveAddress =
         detail_GetFileWaveDataAddress__Q36nw4hbm3snd18SoundArchivePlayerCFUl_800F6490(
             *(void **)((u8 *)this + 4), *(u32 *)scratch.bankInfo);
