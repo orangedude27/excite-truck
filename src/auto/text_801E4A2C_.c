@@ -22,7 +22,7 @@ extern void drawFormattedText(s32, s32, s32, s32, s32, const char *, ...);
 extern s32 lbl_8055AEF0;
 #define STR_PERCENT_S lbl_8055AEF0
 extern char *strncpy(char *, const char *, unsigned long);
-void fn_801E4A2C(s32 *fontObject) {
+void destroyBitmapFont(s32 *fontObject) {
     /* Destroy a bitmap font: release the STMP stamp resource held at +0x0,
      * then free the font object itself (original name BitmapFont_Destroy). */
     if (fontObject != 0) {

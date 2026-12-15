@@ -10302,14 +10302,14 @@ extern "C" s32 fn_80229B70(void *self) {
 }
 
 extern "C" char lbl_8033EFF4[];
-extern "C" s32 fn_801E4A2C(s32, const char *);
+extern "C" s32 destroyBitmapFont(s32, const char *);
 extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80229B78(void *arg0, s32 arg1) {
     /* Deleting destructor for the object using vtable lbl_8033EFF4: reset the
-       vtable, release the resource handle at +0x348 (fn_801E4A2C), run the base
+       vtable, release the resource handle at +0x348 (destroyBitmapFont), run the base
        destructor (destroyWidgetBase), and delete if arg1 > 0. */
     if (arg0 != 0) {
         *(void **)arg0 = lbl_8033EFF4;
-        fn_801E4A2C(*(s32 *)((u8 *)arg0 + 0x348), lbl_8033EFF4);
+        destroyBitmapFont(*(s32 *)((u8 *)arg0 + 0x348), lbl_8033EFF4);
         destroyWidgetBase(arg0, 0);
         if (arg1 > 0) fn_80128668(arg0);
     }

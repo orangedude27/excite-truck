@@ -83,7 +83,7 @@ extern void UIStyle_releaseAll(void);
 extern int fontGlyphHeight(int);
 extern void UIStyle_release(int);
 extern unsigned char gUIStyleDefaultRecord[];
-extern void fn_801E4A2C(void *);
+extern void destroyBitmapFont(void *);
 extern void releaseFontBlock(void *);
 extern void releaseStamp(void *);
 extern void releaseImageArt(void *);
@@ -250,7 +250,7 @@ void fn_8022A858(int styleIndex) {
 #pragma scheduling invalid_target
 void UIStyle_release(int arg0) {
     extern unsigned char gUIStyleDefaultRecord[];
-    extern void fn_801E4A2C(void *);
+    extern void destroyBitmapFont(void *);
     extern void releaseFontBlock(void *);
     extern void releaseStamp(void *);
     extern void releaseImageArt(void *);
@@ -264,7 +264,7 @@ void UIStyle_release(int arg0) {
 
     offset = arg0 * 0x74;
     entry = (unsigned char *)gUIStyleRecords + offset;
-    if (*(void **)(entry + 4) != 0) fn_801E4A2C(*(void **)(entry + 4));
+    if (*(void **)(entry + 4) != 0) destroyBitmapFont(*(void **)(entry + 4));
     if (*(void **)(entry + 8) != 0) releaseFontBlock(*(void **)(entry + 8));
     if (*(void **)(entry + 0x64) != 0) releaseStamp(*(void **)(entry + 0x64));
     if (*(void **)(entry + 0x68) != 0) releaseImageArt(*(void **)(entry + 0x68));
