@@ -25,7 +25,7 @@ typedef struct RngState {
 } RngState;
 #define RNG_LAST_INDEX 96       /* last table slot; cursors wrap back to it */
 
-void fn_80129C24(void) {
+void initAllRngSlots(void) {
 #define InitRngSlot initRngSlot
     int slotIndex = 0;
     /* Initialize all seven RNG state blocks with their default seed pair. */
