@@ -297,8 +297,8 @@ void fn_80149210(int *object) {
 
 s32 getPaletteColor(void *object) {
     /* Returns the color from the 4-entry palette at sColorPalette selected by the object's color-index field. */
-    S4_80149234 palette;
-    palette = *(S4_80149234 *)sColorPalette;
+    ColorQuad palette;
+    palette = *(ColorQuad *)sColorPalette;
     return palette.v[((s32 *)object)[1]];
 }
 
