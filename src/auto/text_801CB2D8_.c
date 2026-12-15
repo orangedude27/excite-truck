@@ -339,14 +339,8 @@ extern void releaseStatManagerStats(void);
 /* Run the award stat manager's teardown, unless the boot option bit or an active
  * challenge sub-task means the stats should be left in place. */
 void releaseStatsIfIdle(void) {
-#define BootOptionBit_400 isBootOption400Set
-#define ChallengeSubTask_Active isChallengeTaskActive
-#define StatManager_ReleaseStats releaseStatManagerStats
-    if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
-    StatManager_ReleaseStats();
-#undef BootOptionBit_400
-#undef ChallengeSubTask_Active
-#undef StatManager_ReleaseStats
+    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    releaseStatManagerStats();
 }
 
 void fn_801CB8FC(void) {
