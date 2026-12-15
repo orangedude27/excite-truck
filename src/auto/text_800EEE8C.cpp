@@ -1657,12 +1657,12 @@ extern "C" void constructSeqPlayer(void *arg0) {
     *(s32 *)(player + 0x104) = 0;
 }
 
-extern "C" s32 deleteObjectIfDeleting12(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator when the delete flag is positive, then return it. */ extern "C" s32 deleteObjectIfDeleting12(s32 self, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
-        fn_80128668((void *)object);
+    if (self != 0 && deleteFlag > 0) {
+        fn_80128668((void *)self);
     }
-    return object;
+    return self;
 }
 
 #pragma push
