@@ -2109,10 +2109,10 @@ u8 fn_80007C64(void *obj) {
     return ((u8 *)obj)[4];
 }
 
-void setOverlayFlag5IfArenaQueryZero(void *obj) {
+/* Raises the overlay's flag byte 5 when the arena-master f11 query (fn_801B8848) reports zero. */ void setOverlayFlag5IfArenaQueryZero(void *overlay) {
     // Raise the flag at byte 5 of the object when the mode query reports zero.
     if (fn_801B8848() == 0) {
-        ((u8 *)obj)[5] = 1;
+        ((u8 *)overlay)[5] = 1;
     }
 }
 
