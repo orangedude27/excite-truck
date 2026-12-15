@@ -2803,7 +2803,7 @@ extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
 }
 
 #pragma dont_inline on
-extern "C" s32 fn_800B76A8(s32 flags, s32 callback) {
+extern "C" s32 initVfiP(s32 flags, s32 callback) {
     /* VFiP init wrapper: flags/callback reach the DSP-table setup through the fn_800B0748 tail call;
        on success run the completion hook, then normalize the status to a mask. */
     s32 status = ((s32 (*)(void))fn_800B0748)();
@@ -2900,7 +2900,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void) {
     return 0;
 }
 
-/* No-op success hook: called by the VFiP init wrapper (fn_800B76A8) after
+/* No-op success hook: called by the VFiP init wrapper (initVfiP) after
  * DSP-table setup succeeds, but nothing needs doing here. */
 void fn_800B78EC(void) {
 
@@ -3031,7 +3031,7 @@ extern "C" s32 fn_800B7CBC(void) {
     return (-value | value) >> 31;
 }
 
-extern "C" s32 fn_800B76A8(s32, s32);
+extern "C" s32 initVfiP(s32, s32);
 extern "C" s32 gVfInitialized;
 extern "C" s32 gVfInitBusy;
 extern "C" s32 gResMgrInitialized;
@@ -3053,7 +3053,7 @@ extern "C" s32 gResMgrInitialized;
         }
     }
     if (gVfInitialized == 0) {
-        vfStatus = fn_800B76A8(flags, 0);
+        vfStatus = initVfiP(flags, 0);
         gVfInitialized = vfStatus == 0;
         if (vfStatus == -1) {
             gVfInitBusy = 0;
@@ -7436,34 +7436,35 @@ Fn800C0440Context* ctx = (Fn800C0440Context*)arg0;
 void* sp8 = arg2;
 s16 spC = arg7;
 s16 spE;
-volatile s16 sp10;
+s16 sp10;
 s32 sp14 = arg4 & 1;
-volatile s32 sp18;
-s32 sp1C = 0x80320000 - 0x3D68;
-s32 sp20 = 0x80320000 - 0x2A80;
-register s32 maxOutput;
-  register u8* table = (u8*)lbl_802F3D60;
-register s32 i;
-register s32 outputIndex;
-register s16* output;
-register s16* inputCursor = arg9;
-register s8 status;
-register s32 type;
-register s32 maxForPass;
-register s32 sign;
-register u32 bits;
-register u32 byteIndex;
-register s32 shift;
-register u32 raw;
-register s16 decoded;
-register s16 x;
-register s16 y;
+s32 sp18;
+s32 maxOutput;
+u8* table = (u8*)lbl_802F3D60;
+s32 i;
+s32 outputIndex;
+s16* output;
+s16* inputCursor = arg9;
+s32 status;
+s32 type;
+s32 maxForPass;
+s32 sign;
+u32 bits;
+u32 byteIndex;
+s32 shift;
+u32 raw;
+s16 decoded;
+s16 x;
+s16 y;
+s32 count1Limit;
 
 if (sp14 != 0) {
-register s32 tile = *(s32*)((u8*)arg0 + 4);
-register s16 row = *(s16*)((u8*)arg0 + 0x1C);
-sp10 = *(s16*)(table + tile * 0x60 + row * 0x20 + arg5 * 2);
-spE = *(s16*)(table + 0xC0 + tile * 0x78 + row * 0x28 + (arg5 + arg6) * 2);
+s32 tile = *(s32*)((u8*)arg0 + 4);
+s16 row = *(s16*)((u8*)arg0 + 0x1C);
+s16 (*tab0)[3][16] = (s16 (*)[3][16])table;
+s16 (*tab1)[3][20] = (s16 (*)[3][20])(table + 0xC0);
+sp10 = tab0[tile][row][arg5];
+spE = tab1[tile][row][arg5 + arg6];
 } else if (arg4 & 0x10) {
 sp10 = 0x24;
 } else {
@@ -7471,16 +7472,16 @@ sp10 = (s16)lbl_80559270[*(s32*)((u8*)arg0 + 4)];
 }
 
 maxOutput = arg3 * 2;
-sp18 = ((u32)(-sp14 | sp14) >> 31) + 2;
-  output = (s16*)sp8;
+sp18 = (sp14 != 0) ? 3 : 2;
+output = (s16*)sp8;
 inputCursor = arg9;
-  u32* maskTable = (u32*)(table + 0x1F4);
-  s16* decodeTable = (s16*)(table + 0x1D0);
-i = 0;
+u32* maskTable = (u32*)(table + 0x1F4);
+s16* decodeTable = (s16*)(table + 0x1D0);
 outputIndex = 0;
+i = 0;
 while (i < sp18) {
 type = *inputCursor;
-status = (s8)*((u8*)sp1C + type);
+status = lbl_8031C298[type];
 if (type > 0x17) {
 type = 0x11;
 } else if (type > 0xF) {
@@ -7507,21 +7508,27 @@ maxForPass = maxOutput;
 while (outputIndex < maxForPass) {
 raw = (u32)readBitStreamBits((u8*)arg1, 0x10, (u32*)&ctx->bitIndex) << 16;
 if (type == 0xD || type == 0x10) {
+u32 nextBits;
+u32 b0;
+u32 b1;
+u32 val;
 bits = ctx->bitIndex;
-ctx->bitIndex = bits + 4;
+nextBits = bits + 4;
+ctx->bitIndex = nextBits;
 shift = 0x10 - (bits & 7);
 byteIndex = (bits >> 3) & 0x1FFF;
-{
-u32 val = (((u32)((u8*)arg1)[byteIndex] << 8) | ((u8*)arg1)[(byteIndex + 1) & 0x1FFF]) & maskTable[shift];
-val >>= shift - 4;
-ctx->bitIndex -= 0x14;
+b0 = ((const u8*)arg1)[byteIndex];
+byteIndex = (byteIndex + 1) & 0x1FFF;
+b1 = ((const u8*)arg1)[byteIndex];
+val = maskTable[shift];
+ctx->bitIndex = nextBits - 0x14;
+val = (((b0 << 8) | b1) & val) >> (shift - 4);
 raw |= ((val & 0xF) << 12);
-}
 } else {
 ctx->bitIndex -= 0x10;
 }
 
-decoded = (s16)decodeHuffmanSymbol(raw, decodeTable[type], (s32*)(sp20 + type * 4));
+decoded = (s16)decodeHuffmanSymbol(raw, decodeTable[type], &lbl_8031D580[type]);
 x = (s16)((decoded & 0xF0) >> 4);
 y = (s16)(decoded & 0xF);
 ctx->bitIndex += (s16)decoded >> 8;
@@ -7574,10 +7581,11 @@ outputIndex += 2;
 ++inputCursor;
 }
 
+count1Limit = *(s16*)((u8*)arg0 + 0x288);
 if (spC == 0) {
-fn_800C08A8(arg0, *(s16*)((u8*)arg0 + 0x288), (s32)arg1, (s16*)arg2, outputIndex, arg8, arg10);
+fn_800C08A8(arg0, count1Limit, (s32)arg1, (s16*)arg2, outputIndex, arg8, arg10);
 } else {
-fn_800C0B68((struct Fn800C0B68Context*)arg0, *(s16*)((u8*)arg0 + 0x288), (s32)arg1, (s16*)arg2, outputIndex, arg8, arg10);
+fn_800C0B68((struct Fn800C0B68Context*)arg0, count1Limit, (s32)arg1, (s16*)arg2, outputIndex, arg8, arg10);
 }
 return 0;
 }

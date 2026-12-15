@@ -12351,7 +12351,7 @@ extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
 }
 
 #pragma dont_inline on
-extern "C" s32 fn_800B76A8(s32 flags, s32 callback) {
+extern "C" s32 initVfiP(s32 flags, s32 callback) {
     /* VFiP init wrapper: flags/callback reach the DSP-table setup through the fn_800B0748 tail call;
        on success run the completion hook, then normalize the status to a mask. */
     s32 status = ((s32 (*)(void))fn_800B0748)();
@@ -12448,7 +12448,7 @@ extern "C" FN786C_RET vfWriteComplete(void *file) {
     return 0;
 }
 
-/* No-op success hook: called by the VFiP init wrapper (fn_800B76A8) after
+/* No-op success hook: called by the VFiP init wrapper (initVfiP) after
  * DSP-table setup succeeds, but nothing needs doing here. */
 void fn_800B78EC(void) {
 
@@ -12579,7 +12579,7 @@ extern "C" s32 fn_800B7CBC(void) {
     return (-value | value) >> 31;
 }
 
-extern "C" s32 fn_800B76A8(s32, s32);
+extern "C" s32 initVfiP(s32, s32);
 extern "C" s32 gVfInitialized;
 extern "C" s32 gVfInitBusy;
 extern "C" s32 gResMgrInitialized;
@@ -12601,7 +12601,7 @@ extern "C" s32 initVfSystem(s32 arg0) {
         }
     }
     if (gVfInitialized == 0) {
-        temp_r3_2 = fn_800B76A8(arg0, 0);
+        temp_r3_2 = initVfiP(arg0, 0);
         gVfInitialized = temp_r3_2 == 0;
         if (temp_r3_2 == -1) {
             gVfInitBusy = 0;

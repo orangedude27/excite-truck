@@ -6239,7 +6239,7 @@ extern "C" void findFirstFileByPath(void *path, s32 arg1, s32 arg2);
 extern "C" void* openFileByInfo(void*);
 
 #pragma dont_inline on
-extern "C" s32 fn_800B76A8(s32 flags, s32 callback);
+extern "C" s32 initVfiP(s32 flags, s32 callback);
 
 #pragma dont_inline reset
 
@@ -6279,7 +6279,7 @@ extern "C" void getCalendarDateTime(void *dateOut, void *timeOut);
 extern "C" s32 lbl_80559238;
 extern "C" s32 pollSdCardStatus(void);
 
-extern "C" s32 fn_800B76A8(s32, s32);
+extern "C" s32 initVfiP(s32, s32);
 extern "C" s32 gVfInitialized;
 extern "C" s32 gVfInitBusy;
 extern "C" s32 gResMgrInitialized;
