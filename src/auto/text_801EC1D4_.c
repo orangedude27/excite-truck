@@ -283,8 +283,8 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
     }
 }
 #pragma pop
-#define EvalLinearCurve2D fn_801EC714 /* evaluate a 2D slope/intercept curve at an input value */
-void fn_801EC714(void *arg0, float *outX, float *outY) {
+#define EvalLinearCurve2D evalLinearCurve2D /* evaluate a 2D slope/intercept curve at an input value */
+void evalLinearCurve2D(void *arg0, float *outX, float *outY) {
     /* Evaluate a 2D linear curve: each output is its intercept plus the input value times its slope. */
     typedef struct {
         float *input;     /* 0x00 pointer to the input value */
@@ -1058,7 +1058,7 @@ void drawVehicleInteriorView(void *arg0)
     big[20].x = big[1].x;
     big[20].y = big[1].y;
     big[20].z = big[1].z;
-    fn_801EC714(o + 0x3D8, &big[4].x, &big[5].x);
+    evalLinearCurve2D(o + 0x3D8, &big[4].x, &big[5].x);
     res = ((int (*)(int, void *, int))fn_802C7A34)(1, &big[1], 0x16);
     MRModel_SubmitInstanceAt(*((int *) (o + 0x178)), o + 4, res, -1);
     MRModel_SubmitInstanceAt(*((int *) (*((char **) (o + 0x16C)) + 4)), o + 4, 0, *((int *) (*((char **) (o + 0x3C)) + 0x29C)) & ~0x20060);
