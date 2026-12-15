@@ -217,14 +217,14 @@ void initCountdown(void) {
 #pragma pop
 #pragma cplusplus reset
 /* Opens two refcounted archive/file handles via ArtSetGet and stores them in globals
- * gHudList0 and gHudList1 (released later by fn_8000F2EC). */
+ * gHudList0 and gHudList1 (released later by releaseHudArtSets). */
 void fn_8000F2A8(s32 fileId0, s32 fileId1) {
     gHudList0 = ArtSetGet(fileId0);
     gHudList1 = ArtSetGet(fileId1);
 }
 
 /* Releases the two refcounted file handles stored in gHudList0 and gHudList1, if set. */
-void fn_8000F2EC(void) {
+void releaseHudArtSets(void) {
     if (gHudList0 != 0) releaseArtSet(gHudList0);
     if (gHudList1 != 0) releaseArtSet(gHudList1);
 }
@@ -619,7 +619,7 @@ extern "C" void shutdownUiModule(void) {
     fn_8000F464();  /* release the cached ArtSet */
     releaseInterludeBannerResources();  /* free the interlude banner resources */
     fn_8000F1B4();  /* unload the arrow model */
-    fn_8000F2EC();  /* release the two sound file handles */
+    releaseHudArtSets();  /* release the two sound file handles */
     shutdownCountdown();  /* shut down the 3-2-1 countdown */
     fn_8000F4BC();  /* release the UI frame art set */
 }
