@@ -12532,7 +12532,7 @@ void fn_80072570(void) {
 }
 
 /* Allocate a 0x18-byte BTE buffer and copy the 0x18-byte device record into it. */
-void storeDeviceRecord(void *deviceRecord) {
+/* Allocate a 0x18-byte GKI buffer for the device record (bta_dm cb +0x74) and copy the caller's record into it. */ void storeDeviceRecord(void *deviceRecord) {
     *(void **)(lbl_803C0B98 + 0x74) = GKI_getbuf(0x18);
     memcpy(*(void **)(lbl_803C0B98 + 0x74), deviceRecord, 0x18);
 }
