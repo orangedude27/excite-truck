@@ -485,7 +485,7 @@ int fn_8027D954(void *container, int index) {
 /* Getter: return the byte flag at offset 0xBCC of the object. */
 unsigned char fn_8027D964(void *object) { return ((unsigned char *)object)[0xBCC]; }
 
-void careerResultsChunkCallback(int event) {
+/* Career-results save-block chunk callback: events 0 and 2 clear the 4-player 0x20-byte score block; all other events are ignored. */ void careerResultsChunkCallback(int event) {
     /* Career-result save-block callback: on events 0 or 2, clear the whole 4-player score block. */
     if (event == 1) {
         return;
