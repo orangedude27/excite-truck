@@ -8294,19 +8294,19 @@ extern s32 lbl_8031D5E0[];
 #pragma scheduling off
 extern "C" void fn_800C21D8(s32* arg0, s32* arg1) {
     union PtrU { u32 i; s32 *p; };
-    register union PtrU pu, qu;
+    register union PtrU qu, pu;
     register s32* coeff = lbl_8031D5E0;
     register s32 c0, c1, value;
-    u32 temp;
+    s32 temp;
     s32 temp2;
     s32 temp3;
-    temp = (u32)arg1 + 72;
-    qu.i = temp;
     c0 = *coeff++;
     temp3 = arg0[0];
     pu.i = (u32)arg0 + 72;
     temp2 = temp3;
     c1 = *coeff++;
+    temp = (u32)arg1 + 72;
+    qu.i = temp;
     value = temp2;
     arg0[0] = (s32)(((s64)value * c0) >> 20);
     arg1[0] = (s32)(((s64)value * c1) >> 20);
@@ -12718,7 +12718,7 @@ void homebutton::HomeButton::startLeftEvent(const char *name) {
 }
 
 extern "C" s32 getPaneNo__Q210homebutton10HomeButtonFPCc(void *, const char *);
-extern "C" void fn_80060750(void *);
+extern "C" void setWpadMotorEnabled(void *);
 extern "C" const char *lbl_8031E264[];
 extern "C" void fn_800CD38C(const char *selfArg, const char *paneName);
 

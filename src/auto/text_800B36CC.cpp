@@ -25256,7 +25256,7 @@ void homebutton::HomeButton::startLeftEvent(const char *name) {
 }
 
 extern "C" s32 getPaneNo__Q210homebutton10HomeButtonFPCc(void *, const char *);
-extern "C" void fn_80060750(void *);
+extern "C" void setWpadMotorEnabled(void *);
 extern "C" const char *lbl_8031E264[];
 extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
     s32 i;
@@ -25567,7 +25567,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
             case 4: {
                 if (*(u8 *)(self + 0x84) == 0) {
                     *(u8 *)(self + 0x84) = 1;
-                    fn_80060750((void *)1);
+                    setWpadMotorEnabled((void *)1);
                     s32 index = 0;
                     s32 *entry = lbl_802F4588;
                     s32 j;
@@ -25665,7 +25665,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                     *(s32 *)(self + 0x10) = 9;
                 } else {
                     *(u8 *)(self + 0x84) = 0;
-                    fn_80060750((void *)0);
+                    setWpadMotorEnabled((void *)0);
                     s32 index = 0;
                     s32 *entry = lbl_802F4588;
                     s32 j;
@@ -25729,7 +25729,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
             case 6: {
                 if (*(u8 *)(self + 0x84) == 0) {
                     *(u8 *)(self + 0x84) = 1;
-                    fn_80060750((void *)1);
+                    setWpadMotorEnabled((void *)1);
                     s32 index = 0;
                     s32 *entry = lbl_802F4588;
                     s32 j;

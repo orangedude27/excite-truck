@@ -5953,7 +5953,7 @@ void homebutton::HomeButton::startLeftEvent(const char *name) {
 }
 
 extern "C" s32 getPaneNo__Q210homebutton10HomeButtonFPCc(void *, const char *);
-extern "C" void fn_80060750(void *);
+extern "C" void setWpadMotorEnabled(void *);
 extern "C" const char *lbl_8031E264[];
 extern "C" void fn_800CD38C(const char *selfArg, const char *paneName);
 
