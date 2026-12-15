@@ -11,7 +11,7 @@ extern float lbl_805650F0;
 extern int sStackGuardInfo[];
 extern void DCStoreRange(void *, int);
 extern void DCFlushRange(void *, int);
-extern char lbl_8034CD48[];
+extern char sStackOverrunMsg[];
 extern char sStackUsageFormat[];
 extern void Abend_Panic(const char *, ...);
 extern void Abend_Log(const char *, ...);
@@ -561,7 +561,7 @@ void KERNEL_ReportStackUsage(void) {
 #define StackGuardInfo sStackGuardInfo
 #define STACK_GUARD_MAGIC 0x53ffeedd
 #define LogError Abend_Panic
-#define StackOverrunMsg lbl_8034CD48
+#define StackOverrunMsg sStackOverrunMsg
     int **guard = (int **)((char *)StackGuardInfo + 8);
     /* Check the deepest stack-guard word: if one is configured and its magic
      * value has been overwritten, log "STACK OVERRUN!". */
