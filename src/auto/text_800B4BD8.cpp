@@ -7429,7 +7429,7 @@ extern "C" s32 fn_800AF4F0(void *iter, s32 dirState) {
     return 0;
 }
 
-/* RealName: VFiPFENT_InitIterator (tentative). Initializes a directory-iterator/state block: links a scratch buffer and directory context, sets the starting state, clears the directory handle/link, and resets cursor/progress fields. */
+/* Initializes a directory-iterator/state block: links a scratch buffer and directory context, sets the starting state, clears the directory handle/link, and resets cursor/progress fields. */
 extern "C" s32 fn_800AF530(void *iter, void *scratch, s32 volume, s32 dirState) {
     *(void **)((u8 *)iter + 0x30) = scratch;
     *(s32 *)((u8 *)iter + 0x34) = volume;
