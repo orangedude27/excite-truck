@@ -1,5 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+struct Obj_80009CEC {
+    void *ptr;
+    int f4;
+    int f8;
+    unsigned char buf[28];
+};
+
+static int sState_8034F3B0[5];
+static int sDtorLink_8034F3C4[3];
+static struct Obj_80009CEC sObj_8034F3D0;
+
 extern void fn_8000D838(void *);
 extern void destroyRegisteredGlobalObject(void);
 extern void __register_global_object(void *, void *, void *);
