@@ -59,11 +59,11 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8(void *self, 
     return sound;
 }
 
-extern "C" int deleteObjectIfDeleting25(int ptr, int count) {
+/* CodeWarrior deleting-destructor helper: free the object via the C++ deallocator when the delete flag is positive, then return it. */ extern "C" int deleteObjectIfDeleting25(int object, int deleteFlag) {
     extern void fn_80128668(void);
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
-    if (ptr != 0 && count > 0) fn_80128668();
-    return ptr;
+    if (object != 0 && deleteFlag > 0) fn_80128668();
+    return object;
 }
 
 extern "C" const char lbl_80327500[];
