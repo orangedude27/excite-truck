@@ -383,11 +383,11 @@ f32 getAiRateScale(void) {
     return lbl_8055E0A8;
 }
   
+/* Return the label value at +0x258 of the player slot's registered object, or -1 when the slot is out of range. */
 s32 getSlotLabelValue(s32 playerIndex) {
-    extern void *getRegisteredObject(void);
-    /* Return the label value from player slot 0-7, or -1 when the slot is out of range. */
+    extern void *getRegisteredObject(s32);
     if (playerIndex >= 0 && playerIndex < 8)
-        return *(s32 *)((char *)getRegisteredObject() + 0x258);
+        return *(s32 *)((char *)getRegisteredObject(playerIndex) + 0x258);
     return -1;
 }
   
