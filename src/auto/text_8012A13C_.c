@@ -44,6 +44,19 @@ s32 objectPoolInit(void *pool, s32 name, s32 count, s32 blockSize, s32 userBuffe
     Abend_Panic((int *)&sPanicPoolAlloc);
 }
 
+/* Fields of the fixed-size block pool (same layout objectPoolDestroy uses locally). */
+struct Pool {
+    void **vtable;      /* +0x00 */
+    u8 panicWhenEmpty;  /* +0x04: panic instead of returning 0 when exhausted */
+    u8 userBuffer;      /* +0x05: buffer came from the caller, so don't free it */
+    const char *name;   /* +0x08 */
+    void *buffer;       /* +0x0C: storage for the blocks */
+    void *freeList;     /* +0x10: next free block */
+    s32 blockSize;      /* +0x14 */
+    s32 count;          /* +0x18 */
+    s32 usedCount;      /* +0x1C */
+};
+
 #pragma push
 #pragma scheduling 603
 /* Rebuild the free list of a fixed-size block pool: thread every block to the
