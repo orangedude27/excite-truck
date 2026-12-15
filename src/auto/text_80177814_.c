@@ -531,7 +531,7 @@ void fn_80178224(void) {
 #pragma scheduling on
 /* Allocate the 0xD0-byte "PhobStatic" MemorySoundArchive and construct it.
    The freshly allocated object reaches the MemorySoundArchiveCtor constructor in r3. */
-void fn_80178258(void) {
+void createPhobStaticSoundArchive(void) {
     if (operatorNew(0xD0, &lbl_8033192C) != 0) {
         MemorySoundArchiveCtor();
     }
