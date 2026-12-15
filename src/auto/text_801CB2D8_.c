@@ -108,7 +108,7 @@ void fn_801CE6D0(Struct_801CE670*, s32, s32);
 extern void refreshAllParticipantFlags(void);
 extern void fn_801CC470(void);
 extern void resetAwardHandler(void);
-void activateStatManager(void) {
+/* Unless a boot option or challenge task blocks it, set the stat manager active flag, create the stat handler and refresh participant flags. */ void activateStatManager(void) {
     /* When not blocked and in the default state, mark active and run setup handlers. */
     if (isBootOption400Set() == 0) {
         switch (isChallengeTaskActive()) {
