@@ -1374,7 +1374,7 @@ extern "C" void addUniformFabric(void *group, int setup, int textureName, void *
 #pragma cplusplus reset
 #pragma dont_inline off
 
-void *initNonUniformClothGroup(void *pool) {
+/* Zero the non-uniform cloth pool (0x2A0 bytes of 0x54-byte entries plus its count at +0x2A0) and return it. */ void *initNonUniformClothGroup(void *pool) {
     /* Zero the 0x2A4-byte cloth pool (0x54-byte entries) and clear its
      * entry count at +0x2A0; returns the pool pointer. */
     int zeroBytes = 0x2A0;
