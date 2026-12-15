@@ -2090,12 +2090,12 @@ s32 getVoicePairReadPos(void *voiceState) {
     *(s32 *)((u8 *)voices + 0x50) = binkGetTimeMs();
 }
 
-void pauseVoicePair(void *voices) {
+/* Pause a StreamPlayer's voice pair: set both AX voices to state 0 and set the paused flag at +0x38. */ void pauseVoicePair(void *streamPlayer) {
 #define SetVoicePairState setVoicePairState
     /* Stop the voice pair: set both AX voices to state 0 (stopped) and set the
      * owning StreamPlayer's paused flag (+0x38 into the voice block). */
-    SetVoicePairState(voices, 0);
-    *(s32 *)((u8 *)voices + 0x38) = 1;
+    SetVoicePairState(streamPlayer, 0);
+    *(s32 *)((u8 *)streamPlayer + 0x38) = 1;
 #undef SetVoicePairState
 }
 
