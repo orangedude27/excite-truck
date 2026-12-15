@@ -17,6 +17,13 @@ static inline void CornerV3Copy(CornerV3* d, const CornerV3* s) {
     ((u32*)d)[1] = ((const u32*)s)[1];
     ((u32*)d)[2] = ((const u32*)s)[2];
 }
+#pragma always_inline on
+static inline void fn8019F4D4Store(f32 *f, f32 a, f32 b, f32 c) {
+    f[6] = a;
+    f[1] = b;
+    f[5] = c;
+}
+#pragma always_inline reset
 #pragma push
 #pragma always_inline on
 struct Fn8019F4D4Tmp {
