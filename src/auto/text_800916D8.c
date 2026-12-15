@@ -3704,7 +3704,7 @@ extern void rfc_mx_sm_state_wait_sabme(void *, s32, void *);
 extern void rfc_mx_sm_state_connected(void *, s32, void *);
 extern void rfc_mx_sm_state_disc_wait_ua(void *, s32, void *);
 /* Dispatches an RFCOMM multiplexer event to the handler for its current state. */
-void rfcMxSmExecute(void *mcb, s32 event, s16 *eventData) {
+/* RFCOMM multiplexer dispatcher: call the state handler (rfc_mx_sm_state_*) selected by the MCB's state byte (+0x6C) with the event and its data. */ void rfcMxSmExecute(void *mcb, s32 event, s16 *eventData) {
     switch (((u8 *)mcb)[0x6c]) {
     case RFC_MX_STATE_IDLE:
         rfc_mx_sm_state_idle(mcb, event, eventData);
