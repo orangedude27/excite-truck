@@ -22438,7 +22438,7 @@ void PORT_FlowInd(void *p_mcb, s32 dlci, s32 enable_data) {
 }
 
 extern char lbl_803194FC[];
-extern void fn_800939CC(void *, u8, void *);
+extern void rfcomm_data_req(void *, u8, void *);
 extern int port_flow_control_user(void *);
 u32 port_rfc_send_tx_data(void *port) {
     u8 *p = (u8 *)port;
@@ -22453,7 +22453,7 @@ u32 port_rfc_send_tx_data(void *port) {
                     fn_8007093C(0x90003, lbl_803194FC);
 
                 *(s32 *)(p + 0x28) -= *(u16 *)((u8 *)packet + 2);
-                fn_800939CC(*(void **)(p + 0x6c), p[0xd], packet);
+                rfcomm_data_req(*(void **)(p + 0x6c), p[0xd], packet);
                 events |= 0x4000;
                 if (*(s32 *)(p + 0x28) != 0)
                     continue;
@@ -24558,7 +24558,7 @@ void fn_800939A0(void *p_mcb, u8 dlci) {
 #undef RFC_EVENT_CLOSE
 }
 
-void fn_800939CC(void *p_mcb, u8 dlci, void *p_buf) {
+void rfcomm_data_req(void *p_mcb, u8 dlci, void *p_buf) {
     /* RFCOMM_DataReq: hand a data buffer to the RFCOMM port state machine for
        the DLC identified by dlci on the given multiplexer. */
 #define RFC_EVENT_DATA 0xE

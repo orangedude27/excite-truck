@@ -3679,7 +3679,7 @@ extern void PORT_FlowInd(void *p_mcb, s32 dlci, s32 enable_data);
 
 
 extern char lbl_803194FC[];
-extern void fn_800939CC(void *, u8, void *);
+extern void rfcomm_data_req(void *, u8, void *);
 extern int port_flow_control_user(void *);
 extern u32 port_rfc_send_tx_data(void *port);
 
@@ -3979,7 +3979,7 @@ extern void RFCOMM_LineStatusReq(void *p_mcb, u8 dlci, u8 status);
 extern void fn_800939A0(void *p_mcb, u8 dlci);
 
 
-extern void fn_800939CC(void *p_mcb, u8 dlci, void *p_buf);
+extern void rfcomm_data_req(void *p_mcb, u8 dlci, void *p_buf);
 
 
 /* rfc_ts_frames.c's rfc_calc_fcs() (rfc_int.h's RFCOMM_*_FCS macros expand to
