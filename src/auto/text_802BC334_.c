@@ -1375,17 +1375,17 @@ struct TreeGroup {
  * cell's list: 1.0 (lbl_80564D18) below band 8, fadeWeight at band 8, and
  * 0.0 (lbl_80564D14) above band 8. The cell's head pointer is at +4 and each
  * node's next pointer is at +0. */
-void stampGridCellNodeWeights(void *cell, int distanceBand, float fadeWeight) {
-    float weight = fadeWeight;
+/* Stamp a distance-band-selected weight (1.0 / fadeWeight / 0.0 around band 8) into every node of a grid cell's list. */ void stampGridCellNodeWeights(void *gridCell, int band, float fade) {
+    float weight = fade;
     void *node;
-    if (distanceBand < 8) {
+    if (band < 8) {
         weight = lbl_80564D18;
-    } else if (distanceBand == 8) {
-        weight = fadeWeight;
+    } else if (band == 8) {
+        weight = fade;
     } else {
         weight = lbl_80564D14;
     }
-    node = *(void **)((char *)cell + 4);
+    node = *(void **)((char *)gridCell + 4);
     while (node != 0) {
         *(float *)((char *)node + 0xC) = weight;
         node = *(void **)node;
