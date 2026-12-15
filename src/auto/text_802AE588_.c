@@ -1415,7 +1415,7 @@ void fn_802B0144(void) {
 /* Debug draw pass: if the buffer for the debug overlay is allocated, save GX
  * state, walk the item container drawing each entry, clear the active light,
  * then restore GX state. */
-void drawDebugOverlayPass(void) {
+/* Debug draw pass: if the debug-overlay buffer workspace is allocated, bracket the material-set debug drawing with CPU lighting and clear the active light afterwards. */ void drawDebugOverlayPass(void) {
 #define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw enableCpuLighting
 #define drawDebugItems drawMaterialSetGroups
