@@ -81,8 +81,7 @@ int registerTextureSlotByName(int textureName) {
     return -2;
 }
 
-/* RealName: TreeModel_GetDrawCost (rename_symbol unavailable)
- * Per-instance draw cost of a loaded model resource (a tree class's near or
+/* Per-instance draw cost of a loaded model resource (a tree class's near or
  * far model), taken from its header according to the format FourCC at +0x00:
  *   'SIND' - the entry count stored at +0x20
  *   'NDL2' - the entry count stored at +0x1C, less the 2 words that head it
