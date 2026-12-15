@@ -16,7 +16,7 @@ __declspec(section ".data") extern int lbl_8033A710[2];
 #pragma small_data off
 #pragma pop
 extern int sAmbientColorClassName, vtbl_AmbientColor;
-__declspec(section ".data") extern int lbl_8033A610, lbl_8033A684;
+__declspec(section ".data") extern int pointFacingAllocTag, lbl_8033A684;
 extern const char lbl_8033A988[];
 extern const char lbl_8033A6E0[];
 #pragma push
@@ -127,7 +127,7 @@ void fn_801F1D68(void) {
 
 void *fn_801F1DA4(void) {
     /* Allocate a PointFacing instance and point it at its vtable. */
-    void **object = (void **)operatorNew(4, (void *)&lbl_8033A610);
+    void **object = (void **)operatorNew(4, (void *)&pointFacingAllocTag);
     if (object != 0) {
         *object = (void *)lbl_8033A988;
     }
