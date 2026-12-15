@@ -1394,7 +1394,7 @@ extern "C" void* fn_801FE9A8(void* object, int shouldDelete) {
 
 extern "C" int stricmp(const char*, const char*);
 
-extern "C" void* fn_801FE9E8(void* object, int deleteFlag) {
+extern "C" void* freeObjectViaMemFree(void* object, int deleteFlag) {
 #define MemFreeObject fn_80128668
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
