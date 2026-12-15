@@ -3341,11 +3341,11 @@ extern "C" void fn_800EF938(void* object, f32 value) {
     ((void (*)(void))OSRestoreInterrupts)();
 }
 
-extern "C" void setSeqPlayerParam0x40Atomic(void* object, f32 value) {
+/* Store the float parameter at offset 0x40 of the sequence player with interrupts disabled. */ extern "C" void setSeqPlayerParam0x40Atomic(void* seqPlayer, f32 value) {
     /* Set the float field at offset 0x40 of object with interrupts disabled. */
     u32 level;
     level = OSDisableInterrupts();
-    *(f32*)((u8*)object + 0x40) = value;
+    *(f32*)((u8*)seqPlayer + 0x40) = value;
     OSRestoreInterrupts(level);
 }
 
