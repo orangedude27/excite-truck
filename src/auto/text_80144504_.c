@@ -206,14 +206,14 @@ extern f32 lbl_805615C0;
 #pragma scheduling on
 /* Round a float to the nearest integer, halves away from zero: bias by 0.5 in
  * the sign's direction, then truncate toward zero. */
-s32 roundHalfAwayFromZero(f32 value) {
-    f32 rounded;
+/* Round a float to the nearest integer, halves away from zero, via a 0.5 bias and truncation. */ s32 roundHalfAwayFromZero(f32 value) {
+    f32 biased;
     if (value < 0.0f) {
-        rounded = value - 0.5f;
+        biased = value - 0.5f;
     } else {
-        rounded = 0.5f + value;
+        biased = 0.5f + value;
     }
-    return (s32)rounded;
+    return (s32)biased;
 }
 #pragma pop
 /* Return the square of value. */
