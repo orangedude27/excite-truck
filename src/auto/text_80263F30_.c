@@ -59,7 +59,7 @@ extern void freeNewArrayBlock(void *);
 extern void *lbl_8055C458;
 extern void fn_80236914(void);
 extern void assignCreditsItemType(void *, int);
-extern void *fn_80264A54(void);
+extern void *getActiveCreditsEffect(void);
 extern void *fn_80264580(void);
 #pragma push
 #pragma cplusplus on
@@ -302,7 +302,7 @@ enum {
 /* Initializes a credits page item that references the active particle effect. */
 void initCreditsEffectItem(void *arg0) {
 #define setCreditsItemType assignCreditsItemType
-#define getCreditsEffect fn_80264A54
+#define getCreditsEffect getActiveCreditsEffect
     CreditsItem *item = (CreditsItem *)arg0;
     item->vtable = 0;
     setCreditsItemType(item, CREDITS_ITEM_REF);
@@ -652,7 +652,7 @@ void *Credits_DestroyPage(void *page, int freeIt) {
 }
 
 extern void *gCurrentCreditsPage;
-void* fn_80264A54(void) {
+void* getActiveCreditsEffect(void) {
 #define currentCreditsObject gCurrentCreditsPage
     /* Return the current credits page object created by fn_802646D0 (0 if none). */
     return currentCreditsObject;
