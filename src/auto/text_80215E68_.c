@@ -91,12 +91,12 @@ void fn_80215EA8(void) {
     __array_delete(lbl_80490710, deletePooledUiObjectWhenDeleting, 0x18, 0x10);
 }
 #pragma scheduling on
-s32 deletePooledUiObjectWhenDeleting(s32 value, s32 count) {
+/* Deleting destructor for a pooled UI object: frees the object via the mode-3 pool allocator (fn_80128668) when it is non-null; returns it unchanged. */ s32 deletePooledUiObjectWhenDeleting(s32 object, s32 count) {
     /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
-    if (value != 0 && count > 0) {
+    if (object != 0 && count > 0) {
         fn_80128668();
     }
-    return value;
+    return object;
 }
 
 #pragma scheduling invalid_target
