@@ -4,14 +4,14 @@
 extern void fn_8000D838(void *);
 extern double __ieee754_tan(double);
 extern unsigned char gDtorRecord;
-extern int lbl_8055FCD0;
+extern int gRedConfigColor;
 extern float lbl_8055FCD4;
 extern double lbl_80564F68;
 /* Static initializer: register the tracked node, set a config color, and cache
  * the tangent of a fixed angle as a float. */
 void initRedColorAndTanCache(void) {
 #define trackedNode  gDtorRecord
-#define configColor  lbl_8055FCD0
+#define configColor  gRedConfigColor
 #define tangentValue lbl_8055FCD4
 #define tan          __ieee754_tan
 #define angleRad     lbl_80564F68
