@@ -1035,32 +1035,20 @@ void finalizeTreeVolumes(void);
 void releaseResource(void);
 void shutdownTreeHit(void);
 void deleteThreads__6SystemFv_802BDCA4(void **);
+/* Shuts down the tree subsystem: finalize the volumes, release the active
+   tree handle if one is loaded, tear down treehit, then destroy the system
+   thread object stored in sTreeSystemThread. */
 void shutdownTreeSystem(void) {
-    /* Shuts down the subsystem: finalizes it, releases the active handle if set, performs cleanup, and deletes the system thread object. */
-#define activeHandle sActiveTreeHandle
-#define systemThreadSlot sTreeSystemThread
-#define Subsystem_Finalize finalizeTreeVolumes
-#define Handle_Release releaseResource
-#define Subsystem_Cleanup shutdownTreeHit
-#define System_DeleteThreadSlot deleteThreads__6SystemFv_802BDCA4
-
     int handle;
 
-    Subsystem_Finalize();
-    handle = activeHandle;
+    finalizeTreeVolumes();
+    handle = sActiveTreeHandle;
     if (handle != 0) {
-        ((int (*)(int))Handle_Release)(handle);
-        activeHandle = 0;
+        ((int (*)(int))releaseResource)(handle);
+        sActiveTreeHandle = 0;
     }
-    Subsystem_Cleanup();
-    System_DeleteThreadSlot(&systemThreadSlot);
-
-#undef activeHandle
-#undef systemThreadSlot
-#undef Subsystem_Finalize
-#undef Handle_Release
-#undef Subsystem_Cleanup
-#undef System_DeleteThreadSlot
+    shutdownTreeHit();
+    deleteThreads__6SystemFv_802BDCA4(&sTreeSystemThread);
 }
 
 extern int lbl_8034AB38, lbl_8034AC48;
