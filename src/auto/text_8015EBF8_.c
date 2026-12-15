@@ -885,83 +885,34 @@ s32 findPrevHitAbove(void *hits, s32 startIndex, f32 threshold) {
 #pragma dont_inline reset
 #pragma scheduling reset
 extern f32 lbl_80561810;
-#pragma processor 750
-#pragma use_lmw_stmw off
-void fn_8015FB28(void *arg0, void *arg1)
+#pragma push
+#pragma scheduling on
+#pragma opt_propagation on
+void fn_8015FB28(void * __restrict arg0, void * __restrict arg1)
 {
-  volatile s32 *dst = (volatile s32 *) arg0;
-  volatile s32 *src = (volatile s32 *) arg1;
-  volatile f32 *dstFloat = (volatile f32 *) arg0;
-  s32 word18;
-  s32 word28;
-  s32 word2C;
-  s32 word0;
-  s32 word4;
-  s32 word8;
-  s32 word10;
-  s32 word14;
-  f32 velocityX;
-  f32 velocityY;
-  f32 velocityZ;
-  f32 scaledX;
-  f32 scaledY;
-  f32 scaledZ;
-  f32 positionX;
-  f32 positionY;
-  f32 positionZ;
-  f32 newX;
-  f32 newY;
+  typedef struct { f32 x, y, z; } Vec3_;
+  typedef struct { f32 m[6]; } Mat6_;
+  typedef struct { Mat6_ rot; Vec3_ vel; Vec3_ pos; } Obj_;
+  Obj_ *dst = (Obj_ *)arg0;
+  const Obj_ *src = (const Obj_ *)arg1;
   f32 scale;
-  f32 newZ;
-  word18 = src[6];
-  word14 = src[7];
-  dst[6] = word18;
-  word18 = src[8];
-  dst[7] = word14;
-  word28 = src[10];
-  dst[8] = word18;
-  word10 = src[9];
-  word2C = src[11];
-  dst[9] = word10;
-  velocityX = dstFloat[6];
-  scale = lbl_80561810;
-  dst[(unsigned int) 10] = word28;
-  velocityZ = dstFloat[8];
-  scaledX = velocityX * scale;
-  velocityY = dstFloat[7];
-  dst[11] = word2C;
-  scaledZ = velocityZ * scale;
-  scaledY = velocityY * scale;
-  positionY = dstFloat[10];
-  positionX = dstFloat[9];
-  newY = scaledY + positionY;
-  positionZ = dstFloat[11];
-  newX = positionX + scaledX;
-  word0 = src[0];
-  word4 = src[1];
-  newZ = positionZ + scaledZ;
-  word8 = src[2];
-  word2C = src[3];
-  word10 = src[4];
-  word14 = src[5];
-  do
-  {
-    dst[0] = word0;
-    dst[1] = word4;
-    dst[2] = word8;
-    dst[3] = word2C;
-    dst[4] = word10;
-    dst[5] = word14;
-    dstFloat[9] = newX;
-    dstFloat[10] = newY;
-  }
-  while (0);
-  dstFloat[11] = newZ;
-}
+  f32 newX, newY, newZ;
 
+  dst->vel = src->vel;
+  dst->pos = src->pos;
+  scale = lbl_80561810;
+  newX = dst->pos.x + dst->vel.x * scale;
+  newY = dst->pos.y + dst->vel.y * scale;
+  newZ = dst->pos.z + dst->vel.z * scale;
+  dst->rot = src->rot;
+  dst->pos.x = newX;
+  dst->pos.y = newY;
+  dst->pos.z = newZ;
+}
+#pragma pop
 extern f32 lbl_80561814, lbl_80561818, lbl_8056181C, lbl_80561820, lbl_80561824, lbl_80561800;
 extern void fn_801606B8(void);
-extern void *fn_8016060C(void *, void *);
+extern void *normalizeHitDirection(void *, void *);
 extern void fn_8016025C(void *, void *, float, float, float, float);
 extern s32 fn_8016024C(s32, s32);
 extern int absInt(int);
@@ -1014,7 +965,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
         ((void (*)(void *, void *))fn_801606B8)(&sp8, *(void **)lbl_8055E2A0);
         hp = table;
         for (j = 0; j < 64; j++) { hp->x = lim; hp->y = 0; hp++; }
-        fn_8016060C(sp50, (void *)sp68);
+        normalizeHitDirection(sp50, (void *)sp68);
         n = 0;
         do {
             fn_801602D4(table, (int *)p26, sp50, sp8, lim);
@@ -1322,7 +1273,7 @@ f32 fn_801605C8(void * __restrict arg0, void * __restrict arg1, void * __restric
     d[1] = dy;
     return result1 + result2;
 }
-void *fn_8016060C(void * __restrict arg0, void * __restrict arg1)
+void *normalizeHitDirection(void * __restrict arg0, void * __restrict arg1)
 {
   f32 *dst = (f32 *)arg0;
   f32 *src = (f32 *)arg1;
