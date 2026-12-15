@@ -94,7 +94,7 @@ extern f32 fixedFovRadians;
 #pragma pop
 /* Prepare the EB context subordinate resource lists, or run the fallback cleanup. */
 void fn_801EA38C(void) {
-    fn_801EBC2C();
+    initSceneMaterials();
 }
 
 void fn_801EA390(void) {

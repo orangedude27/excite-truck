@@ -684,7 +684,7 @@ extern void MlistSort(s32);
     }
     runUIFallbackCleanup();
 }
-void fn_801EBC2C(void) {
+void initSceneMaterials(void) {
     /* If an EB context is active, prepare its two subordinate resource lists; otherwise run the fallback cleanup. */
     if (gEBSceneContext != 0) {
         MlistSort(((s32 *)gEBSceneContext)[1]);
