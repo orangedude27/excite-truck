@@ -1275,7 +1275,7 @@ extern int *getTMHParamValueField(int);
 extern int fn_80128668(void);
 extern int *getWeatherState(void);
 extern int setDrawListColor(int);
-void loadTmhValueParam(void *self, int source) {
+/* Load method for a 4-byte TMH render parameter: copy the raw value word from the source parameter block into this parameter's value field and mark it loaded. */ void loadTmhValueParam(void *self, int params) {
     /* Load method for a 4-byte TMH render parameter: copy the raw value word
      * from the source parameter block (offset 0x2C, via getTMHParamValueField) into this
      * parameter's value field and mark it loaded, so a later accessor uses the
@@ -1286,7 +1286,7 @@ void loadTmhValueParam(void *self, int source) {
         int value;            /* 0x08 */
     } *param = (struct TmhValueParam *)self;
 
-    param->value = *getTMHParamValueField(source);
+    param->value = *getTMHParamValueField(params);
     param->loaded = 1;
 }
 
