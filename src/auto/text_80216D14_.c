@@ -1546,11 +1546,11 @@ extern "C" void UiGroup_SelectWidgetById(void *menu, int widgetId) {
 }
 #pragma cplusplus off
 extern void playUiSound(int);
-void playUiKeySound(void *menuGroup, int key) {
+/* Play the UI key sound for a key UiGroup_ProcessKey just dispatched, unless a screen took the key itself (gUiKeySoundSuppressed): keys 0xD (plus) and 0x113 use sound group 2, 0x1B (minus) uses group 3, everything else group 0. menuGroup is unused here; the signature is shared with the widget key handler. */ void playUiKeySound(void *menuGroup, int keyCode) {
     /* Play the UI key sound for `key` unless the suppression flag is set: keys 0xD/0x113 use sound 2, 0x1B uses sound 3, the rest sound 0. */
     if ((unsigned char)gUiKeySoundSuppressed != 0) return;
-    if (key == 0xD || (unsigned int)key == 0x113) playUiSound(2);
-    else if ((unsigned int)key == 0x1B) playUiSound(3);
+    if (keyCode == 0xD || (unsigned int)keyCode == 0x113) playUiSound(2);
+    else if ((unsigned int)keyCode == 0x1B) playUiSound(3);
     else playUiSound(0);
 }
 
