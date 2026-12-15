@@ -1272,50 +1272,51 @@ f32 fn_801605C8(void * __restrict arg0, void * __restrict arg1, void * __restric
     d[1] = dy;
     return result1 + result2;
 }
-void *normalizeHitDirection(void * __restrict arg0, void * __restrict arg1)
+/* Normalize the hit direction (src[6], src[8]) to at least 0.01 length, write the 2x2 direction matrix and two extra floats to dst[0..5], and return dst. */
+void *normalizeHitDirection(void * __restrict dstRaw, void * __restrict srcRaw)
 {
-  f32 *dst = (f32 *)arg0;
-  f32 *src = (f32 *)arg1;
+  f32 *dst = (f32 *)dstRaw;
+  f32 *src = (f32 *)srcRaw;
   f32 y;
   f32 x;
   f32 magnitude;
-  f32 limit;
-  f32 inputY;
-  f32 inputX;
-  f32 outputY;
-  f32 outputX;
+  f32 floor;
+  f32 extraY;
+  f32 extraX;
+  f32 dirY;
+  f32 dirX;
   f32 clamped;
-  f32 normalizedY;
+  f32 normDirY;
   f32 scale;
-  f32 normalizedX;
+  f32 normDirX;
   x = src[6];
   y = src[8];
   dst[0] = x;
   dst[1] = y;
   magnitude = (f32)((f64 (*)(f32))mslSqrt)(x * x + y * y);
-  limit = hitDirectionMagnitudeFloor;
-  if (limit > magnitude)
+  floor = hitDirectionMagnitudeFloor;
+  if (floor > magnitude)
   {
-    clamped = limit;
+    clamped = floor;
   }
   else
   {
     clamped = magnitude;
   }
-  inputX = src[9];
+  extraX = src[9];
   scale = lbl_805617E8 / clamped;
-  outputX = dst[0];
-  inputY = src[11];
-  outputY = dst[1];
-  dst[4] = inputX;
-  normalizedX = outputX * scale;
-  dst[5] = inputY;
-  normalizedY = outputY * scale;
-  dst[0] = normalizedX;
-  dst[1] = normalizedY;
-  dst[2] = normalizedY;
-  dst[3] = -normalizedX;
-  return arg0;
+  dirX = dst[0];
+  extraY = src[11];
+  dirY = dst[1];
+  dst[4] = extraX;
+  normDirX = dirX * scale;
+  dst[5] = extraY;
+  normDirY = dirY * scale;
+  dst[0] = normDirX;
+  dst[1] = normDirY;
+  dst[2] = normDirY;
+  dst[3] = -normDirX;
+  return dstRaw;
 }
 #pragma scheduling on
 /* Empty stub. */
