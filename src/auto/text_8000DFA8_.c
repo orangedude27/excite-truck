@@ -308,7 +308,6 @@ extern f64 lbl_80560268;
 /* The UI's 9-slice frame art set: openFrameArt opens it by name, drawUiFrameAlt
  * lays its nine pictures as a frame, shutdownFrameArt releases it. */
 extern s32 lbl_8055D4D4;
-#define frameArtSet lbl_8055D4D4
 /**
  * Caches the UI's 9-slice frame art set: opens the ArtSet named by `name`
  * (forwarded in r3 from the UI config table) and stores its handle in
