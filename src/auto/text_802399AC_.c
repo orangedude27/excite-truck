@@ -601,7 +601,7 @@ s32 destroyOptionsMenuWidget(s32 widget, s32 deleteFlag) {
     return widget;
 }
 
-s32 fn_8023A5F4(s32 ptr, s32 count) {
+s32 safeFreeObject(s32 ptr, s32 count) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
     if (ptr != 0 && count > 0) {
         fn_80128668();
