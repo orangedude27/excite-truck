@@ -452,7 +452,7 @@ extern void fn_80085384(u8 *, u8);
 extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
-extern void fn_80085524(void *, void *);
+extern void btsndHcicWriteClassOfDevice(void *, void *);
 extern void fn_800869CC(void);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern s32 SCCheckStatus(void);
@@ -2285,7 +2285,7 @@ tBTM_STATUS BTM_SetDeviceClass(DEV_CLASS dev_class) {
     if (lbl_803C0F78[0x64e] <= 1) return 0xc;
     cmdBuf = GKI_getpoolbuf(2);
     if (cmdBuf != 0) {
-        fn_80085524(cmdBuf, dev_class);
+        btsndHcicWriteClassOfDevice(cmdBuf, dev_class);
         return 0;
     }
     return 3;
@@ -3363,7 +3363,7 @@ extern void btsndHcicWriteInquiryScanActivity(u8 *buffer, u16 param1, u16 param2
 extern BOOL btsnd_hcic_write_pin_type_8008543C(u32 pinType);
 
 
-extern void fn_80085524(void *arg0, void *arg1);
+extern void btsndHcicWriteClassOfDevice(void *arg0, void *arg1);
 
 
 extern s32 btsnd_hcic_write_policy_set_80085668(u16 handle, u16 settings);

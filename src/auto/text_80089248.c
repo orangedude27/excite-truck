@@ -452,7 +452,7 @@ extern void fn_80085384(u8 *, u8);
 extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
-extern void fn_80085524(void *, void *);
+extern void btsndHcicWriteClassOfDevice(void *, void *);
 extern void fn_800869CC(void);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern s32 SCCheckStatus(void);
@@ -3022,7 +3022,7 @@ extern void btsndHcicWriteInquiryScanActivity(u8 *buffer, u16 param1, u16 param2
 extern BOOL btsnd_hcic_write_pin_type_8008543C(u32 pinType);
 
 
-extern void fn_80085524(void *arg0, void *arg1);
+extern void btsndHcicWriteClassOfDevice(void *arg0, void *arg1);
 
 
 extern s32 btsnd_hcic_write_policy_set_80085668(u16 handle, u16 settings);

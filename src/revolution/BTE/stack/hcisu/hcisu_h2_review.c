@@ -185,7 +185,7 @@ typedef u16 tBTM_STATUS_BRIDGE;
 /* ---- BTM_SetDeviceClass@0x8007A314 ---- */
 #define DEV_CLASS_LEN 3
 
-extern void fn_80085524(void* p_buf, void* dev_class); // btsnd_hcic_write_dev_class
+extern void btsndHcicWriteClassOfDevice(void* p_buf, void* dev_class); // btsnd_hcic_write_dev_class
 
 tBTM_STATUS_BRIDGE BTM_SetDeviceClass(u8* dev_class) {
     void* p_buf;
@@ -197,7 +197,7 @@ tBTM_STATUS_BRIDGE BTM_SetDeviceClass(u8* dev_class) {
     }
 
     if ((p_buf = GKI_getpoolbuf(2)) != NULL) {
-        fn_80085524(p_buf, dev_class);
+        btsndHcicWriteClassOfDevice(p_buf, dev_class);
         return 0; // BTM_SUCCESS
     }
 

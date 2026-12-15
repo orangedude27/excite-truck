@@ -452,7 +452,7 @@ extern void fn_80085384(u8 *, u8);
 extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
-extern void fn_80085524(void *, void *);
+extern void btsndHcicWriteClassOfDevice(void *, void *);
 extern void fn_800869CC(void);
 extern void DBPrintf_8006CFA8(const char *, ...);
 extern s32 SCCheckStatus(void);
@@ -9192,7 +9192,7 @@ success:
 
 void btm_dev_timeout(struct _tle *arg0) {
     extern void fn_80085828(void *);
-    extern void fn_80085524(void *, void *);
+    extern void btsndHcicWriteClassOfDevice(void *, void *);
     if (*(u32 *)((u8 *)arg0 + 0x10) == 1) {
         switch (lbl_803C0F78[0x64E]) {
         case 0:
@@ -9214,7 +9214,7 @@ void btm_dev_timeout(struct _tle *arg0) {
             if (lbl_803C0F78[0x64E] != 0 && lbl_803C0F78[0x64E] != 1) {
                 buf = GKI_getpoolbuf(2);
                 if (buf != NULL) {
-                    fn_80085524(buf, lbl_803C0F78 + 0x648);
+                    btsndHcicWriteClassOfDevice(buf, lbl_803C0F78 + 0x648);
                 }
             }
             if (lbl_803C0F78 != NULL && lbl_803C0F78[0x64E] != 0 && lbl_803C0F78[0x64E] != 1) {
@@ -9338,7 +9338,7 @@ void btm_reset_complete(void) {
     if (btm_cb_dev_state != 0 && btm_cb_dev_state != 1) {
         buf = GKI_getpoolbuf(2);
         if (buf != 0)
-            fn_80085524(buf, lbl_803C0F78 + 0x648);
+            btsndHcicWriteClassOfDevice(buf, lbl_803C0F78 + 0x648);
     }
 
     p = lbl_803C0F78;
@@ -9615,7 +9615,7 @@ tBTM_STATUS BTM_SetDeviceClass(DEV_CLASS dev_class) {
     if (lbl_803C0F78[0x64e] <= 1) return 0xc;
     cmdBuf = GKI_getpoolbuf(2);
     if (cmdBuf != 0) {
-        fn_80085524(cmdBuf, dev_class);
+        btsndHcicWriteClassOfDevice(cmdBuf, dev_class);
         return 0;
     }
     return 3;
@@ -16681,7 +16681,7 @@ BOOL btsnd_hcic_write_pin_type_800854B0(u32 pin_type) {
     return TRUE;
 }
 
-void fn_80085524(void *arg0, void *arg1) {
+void btsndHcicWriteClassOfDevice(void *arg0, void *arg1) {
     /* Build and send HCI Write_Class_of_Device (0x0C24) with the 3-byte device class from arg1. */
     u8 *cmdBuf = (u8 *)arg0;
     u8 *devClass = (u8 *)arg1;
