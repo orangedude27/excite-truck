@@ -311,7 +311,7 @@ extern s32 lbl_8055D4D4;
 /**
  * Caches the UI's 9-slice frame art set: opens the ArtSet named by `name`
  * (forwarded in r3 from the UI config table) and stores its handle in
- * frameArtSet for later use by drawUiFrameAlt / shutdownFrameArt.
+ * the art-set slot for later use by drawUiFrameAlt / shutdownFrameArt.
  */
 void openFrameArt(const char *name) {
     lbl_8055D4D4 = ArtSetGet(name);
