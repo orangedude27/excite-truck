@@ -88,7 +88,7 @@ static u32 CurrTvMode;
 VITiming *CurrTiming;
 u32 lbl_8055DBA4;
 VIRetraceCallback lbl_8055DBA8;
-VIRetraceCallback lbl_8055DBAC;
+VIRetraceCallback sVIPreRetraceCallback;
 OSThreadQueue lbl_8055DBB0;
 u32 lbl_8055DBB8;
 u32 lbl_8055DBBC;
@@ -111,7 +111,7 @@ u32 gap_10_8055DBF4_sbss;
 #define shdwChanged lbl_8055DB78
 #define displayOffsetH lbl_8055DB5C
 #define displayOffsetV lbl_8055DB5E
-#define PreCB lbl_8055DBAC
+#define PreCB sVIPreRetraceCallback
 #define PostCB lbl_8055DBA8
 #define retraceQueue lbl_8055DBB0
 #define retraceCount lbl_8055DBD0
@@ -479,9 +479,9 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   lbl_8055DBD0 = temp_r4 + 1;
   OSClearContext(&exceptionContext);
   OSSetCurrentContext(&exceptionContext);
-  if (lbl_8055DBAC != NULL)
+  if (sVIPreRetraceCallback != NULL)
   {
-    lbl_8055DBAC(lbl_8055DBD0);
+    sVIPreRetraceCallback(lbl_8055DBD0);
   }
   if (((s32) lbl_8055DB40) != 0)
   {
@@ -688,9 +688,9 @@ VIRetraceCallback viSetPreRetraceCallback(VIRetraceCallback cb)
     BOOL enabled;
     VIRetraceCallback oldcb;
 
-    oldcb = lbl_8055DBAC;
+    oldcb = sVIPreRetraceCallback;
     enabled = OSDisableInterrupts();
-    lbl_8055DBAC = cb;
+    sVIPreRetraceCallback = cb;
     OSRestoreInterrupts(enabled);
     return oldcb;
 }
@@ -931,7 +931,7 @@ static inline BOOL VIEnableDimmingInline(BOOL enable)
   __VIRegs[24] = value & (~0x8000);
   value = __VIRegs[26];
   __VIRegs[26] = value & (~0x8000);
-  lbl_8055DBAC = NULL;
+  sVIPreRetraceCallback = NULL;
   lbl_8055DBA8 = NULL;
   __OSSetInterruptHandler(0x18, __VIRetraceHandler);
   __OSUnmaskInterrupts(0x80);
