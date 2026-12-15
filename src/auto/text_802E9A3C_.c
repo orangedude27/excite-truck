@@ -212,7 +212,7 @@ extern int scanSongDirectory(void *, int);
 #pragma push
 #pragma scheduling invalid_target
 /* RealName: Mp3SdCardRemovedCallback_802E9CAC */
-void fn_802E9CAC(int eventArg) {
+void Mp3SdCardRemovedCallback(int eventArg) {
     /* Log SD card removal, clear the ready flag, and bump the callback counter. */
     OSReport((const char *)&lbl_8034E390, eventArg);
     *(volatile char *)&lbl_80560061 = 0;
@@ -240,7 +240,7 @@ void fn_802E9CF0(void) {
     *(void *volatile *)(state + 4) = config;
     if (initVfSystem(0x20000, state, config) != 0)
         Abend_Panic(strings + 0x14C);
-    if (registerStatusCallbacks(0, mp3SdInsertedCallback, fn_802E9CAC) != 0)
+    if (registerStatusCallbacks(0, mp3SdInsertedCallback, Mp3SdCardRemovedCallback) != 0)
         Abend_Panic(strings + 0x15C);
     if (dispatchVfDriveRequest(0, 0, 0, base + 0xB8) != 0)
         Abend_Panic(strings + 0x170);
