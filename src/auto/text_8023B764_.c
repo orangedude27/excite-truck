@@ -89,7 +89,7 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
 /* Runs one event-screen context/frame update: unloads overlay state, releases the carstate block, draws the black DL context, submits the event screen rect, runs the UI step, then (when not direct-to-track) rebuilds player group event entries and enables music. */ void MSingle_EndEventFrame(s32 context) {
     unloadTrackResources();
     fn_800126C0(context, context + 0x3F8);
-    fn_80244738();
+    drawBlackScreenContext();
     submitEventScreenRect();
     fn_80211F44();
     if (isDirectToTrackOptionSet() == 0) {

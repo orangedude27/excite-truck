@@ -81,7 +81,7 @@ int fn_802446F8(int object, int deleteFlag) {
 }
 
 /* Sets up a display-list context, initializes and draws it with opaque black, then tears it down. */
-void fn_80244738(void) {
+void drawBlackScreenContext(void) {
     char displayListBuffer[56];
 
     __AXDSPInitCallback_800216B8();
