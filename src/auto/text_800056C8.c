@@ -1786,7 +1786,7 @@ s32 fn_80007624(s32 value, s32 count) {
     return value;
 }
 
-s32 fn_80007664(s32 ptr, s32 shouldDelete) {
+s32 destroyObjectOnDeleteRequest(s32 ptr, s32 shouldDelete) {
     /* Frees the pointer via fn_80128668 when non-null and deletion is requested. */
     if (ptr != 0 && shouldDelete > 0) {
         fn_80128668();
