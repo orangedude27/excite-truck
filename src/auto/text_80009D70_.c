@@ -224,27 +224,27 @@ extern "C" void buildRaceEntryList(void *arg0) {
 #pragma push
 #pragma scheduling invalid_target
 /* Copy key pairs from data into the list's 0x78-byte entries at owner+0x20, take the entry count from data+0x24, then finalize the list. */
-void copyRaceEntryKeys(void* owner, void* data) {
-    s32 key2;
-    s32 key;
-    s32* dst;
-    s32* base;
+/* Copy key pairs from entryData into the race entry list at raceState+0x20, set the entry count from entryData+0x24, then build the list via buildRaceEntryList. */ void copyRaceEntryKeys(void* raceState, void* entryData) {
+    s32 vehicleKey;
+    s32 entryKey;
+    s32* entry;
+    s32* list;
     s32 count;
-    u8* src = (u8*)data;
-    base = (s32*)((u8*)owner + 0x20);
-    dst = base;
+    u8* src = (u8*)entryData;
+    list = (s32*)((u8*)raceState + 0x20);
+    entry = list;
     count = 0;
-    ((s32*)owner)[0x3E0 / 4] = *(s32*)(src + 0x24);
-    while (count < base[0x3C0 / 4]) {
-        key = *(s32*)(src + 4);
-        key2 = *(s32*)(src + 0x28);
+    ((s32*)raceState)[0x3E0 / 4] = *(s32*)(src + 0x24);
+    while (count < list[0x3C0 / 4]) {
+        entryKey = *(s32*)(src + 4);
+        vehicleKey = *(s32*)(src + 0x28);
         src += 4;
-        dst[0x68 / 4] = key;
-        dst[0x6C / 4] = key2;
-        dst += 0x78 / 4;
+        entry[0x68 / 4] = entryKey;
+        entry[0x6C / 4] = vehicleKey;
+        entry += 0x78 / 4;
         count++;
     }
-    buildRaceEntryList(owner);
+    buildRaceEntryList(raceState);
 }
 #pragma push
 #pragma scheduling invalid_target
