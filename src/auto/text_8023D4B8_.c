@@ -270,7 +270,7 @@ void InitControlOptionSlots(void) {
 /* Config boolean helper: when isSet is nonzero, write value into its (section,key)
  * record via setBoolOption (the args are still in r3-r5); otherwise LoadBoolOptionValue
  * reads the option, creating it from value if it is not present yet. */
-void fn_8023DA2C(long section, void *key, char value, long isSet) {
+void setOrLoadBoolOption(long section, void *key, char value, long isSet) {
     char boolValue;
     boolValue = value;
     if (isSet != 0) {
@@ -322,7 +322,7 @@ extern char *findDefaultControl(char *);
         entry++;
     } while (secondIndex < 8);
 
-    fn_8023DA2C((long)targetBase, lbl_80341B8C, 1, enableForceFeedback);
+    setOrLoadBoolOption((long)targetBase, lbl_80341B8C, 1, enableForceFeedback);
 }
 #pragma use_lmw_stmw on
 
