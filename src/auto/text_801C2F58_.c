@@ -2160,14 +2160,16 @@ funcptr_t fn_801C7990(void) {
 }
 #pragma opt_propagation reset
 void resetDebugPosition(void) {
-    Vec *src = &lbl_80438268;
-    Vec *dst = &sDebugPosSlot;
+    /* Debug-menu item callback: reset the debug position slot to the reference position,
+     * clear the position flag, pick the idle menu action and re-enable the debug menu. */
+    Vec *debugRef = &lbl_80438268;
+    Vec *posSlot = &sDebugPosSlot;
 
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+    posSlot->x = debugRef->x;
+    posSlot->y = debugRef->y;
+    posSlot->z = debugRef->z;
     sDebugPosFlag = 0;
-    lbl_8055E868 = fn_801C6CB0;
+    lbl_8055E868 = menu_action_idle;
     sDebugMenuFlag = 1;
 }
 
