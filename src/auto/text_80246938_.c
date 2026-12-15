@@ -626,10 +626,10 @@ s32 fn_80246AE8(void) {
     frame.menu.entries[0].value = textPtr;
     frame.menu.entries[0].flags = 0;
     frame.menu.entries[0].id = 0;
-    frame.menu.entries[1].type = 3;
     frame.menu.entries[1].label = &lbl_8055BE90;
-    frame.menu.entries[1].value = lbl_80498908;
     frame.menu.entries[1].flags = 0x40;
+    frame.menu.entries[1].type = 3;
+    frame.menu.entries[1].value = lbl_80498908;
     frame.menu.entries[1].id = 0;
     frame.menu.entries[2].type = 6;
     frame.menu.entries[2].label = &lbl_8055B860;
@@ -1226,7 +1226,7 @@ extern float gFullMusicVolume, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805
 #undef logoCurve
 }
 #pragma pop
-void fn_80248398(void) {
+void armLogoMoverState(void) {
     /* Sync cached UI state from the global object, arming two update blocks and clearing its active flag. */
 #define gStateObject lbl_8055F278
 #define gBaseOffset  lbl_8055BEF0
@@ -1314,7 +1314,7 @@ void startLogoMover(void)
   frame.object.unk44 = 0;
   frame.item[1] = 8;
   frame.item[0] = (s32) (&lbl_8055BAC0);
-  frame.item[2] = (s32) fn_80248398;
+  frame.item[2] = (s32) armLogoMoverState;
   frame.item[3] = zero;
   frame.item[4] = zero;
   itemVt = (s32) lbl_80343590;
