@@ -3318,24 +3318,24 @@ extern "C" void resetShapeToBaseOffset(void* shape) {
 #pragma processor gekko
 #pragma scheduling on
 #pragma opt_common_subs on
-extern "C" void initCollisionGroup(void* arg0, s32 arg1, s32 arg2) {
-    *(s32*)((u8*)arg0 + 0xC) = arg1;
-    *(s32*)((u8*)arg0 + 4) = arg2;
-    *(s32*)((u8*)arg0 + 8) = 0;
-    *(s32*)((u8*)arg0 + 0x18) = 0x47525550;
-    *(f32*)((u8*)arg0 + 0x10) = 0.0f;
-    *(f32*)((u8*)arg0 + 0x14) = 0.0f;
-    *(s32*)((u8*)arg0 + 0x20) = 0x64;
-    *(s32*)((u8*)arg0 + 0x1C) = 0;
-    *(void**)arg0 = &sCollisionGroupVtable;
-    *(f32*)((u8*)arg0 + 0x170) = 0.0f;
-    *(f32*)((u8*)arg0 + 0x178) = 0.0f;
-    *(f32*)((u8*)arg0 + 0x16C) = 0.0f;
-    *(f32*)((u8*)arg0 + 0x168) = 0.0f;
-    *(f32*)((u8*)arg0 + 0x164) = 0.0f;
-    *(s32*)((u8*)arg0 + 0x174) = 0;
-    *(s32*)((u8*)arg0 + 0x17C) = 0;
-    *(s32*)((u8*)arg0 + 0x180) = -1;
+/* Constructor for the 'GRUP' collision shape group: installs sCollisionGroupVtable, records host/owner, sets tag 0x47525550 and limit 100, clears the child-list count, floats and -1 child index. */ extern "C" void initCollisionGroup(void* group, s32 host, s32 owner) {
+    *(s32*)((u8*)group + 0xC) = host;
+    *(s32*)((u8*)group + 4) = owner;
+    *(s32*)((u8*)group + 8) = 0;
+    *(s32*)((u8*)group + 0x18) = 0x47525550;
+    *(f32*)((u8*)group + 0x10) = 0.0f;
+    *(f32*)((u8*)group + 0x14) = 0.0f;
+    *(s32*)((u8*)group + 0x20) = 0x64;
+    *(s32*)((u8*)group + 0x1C) = 0;
+    *(void**)group = &sCollisionGroupVtable;
+    *(f32*)((u8*)group + 0x170) = 0.0f;
+    *(f32*)((u8*)group + 0x178) = 0.0f;
+    *(f32*)((u8*)group + 0x16C) = 0.0f;
+    *(f32*)((u8*)group + 0x168) = 0.0f;
+    *(f32*)((u8*)group + 0x164) = 0.0f;
+    *(s32*)((u8*)group + 0x174) = 0;
+    *(s32*)((u8*)group + 0x17C) = 0;
+    *(s32*)((u8*)group + 0x180) = -1;
 }
 #pragma pop
 /* Destructor: set vtable, destroy owned items/child, and optionally free self. */
