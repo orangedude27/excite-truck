@@ -4475,7 +4475,7 @@ s32 WPADiRequestStatusAsync(s32 channel, s32 statusReportOut, void* commandCallb
 }
 #pragma pop
 // Caches the WPAD motor-enabled setting (from SCGetWpadMotorMode) with interrupts disabled.
-void setWpadMotorEnabled(void* enable) {
+/* Sets the WPAD motor (rumble) enable flag atomically with interrupts disabled; the flag starts from SCGetWpadMotorMode. */ void setWpadMotorEnabled(void* enable) {
     BOOL interrupts = OSDisableInterrupts();
     gWpadMotorEnabled = enable;
     OSRestoreInterrupts(interrupts);
