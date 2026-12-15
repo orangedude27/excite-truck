@@ -16691,19 +16691,19 @@ void btsndHcicWriteClassOfDevice(void *arg0, void *arg1) {
     btu_hcif_send_cmd(cmdBuf);
 }
 
-void btsndHcicWriteAutoFlushTout(void *arg0, u16 arg1, u16 arg2) {
+/* Build the HCI Write_Automatic_Flush_Timeout command (opcode 0x0C28) for a connection handle with the given flush timeout in the caller's command-pool buffer, then queue it with btu_hcif_send_cmd. */ void btsndHcicWriteAutoFlushTout(void *cmdBuf, u16 handle, u16 timeout) {
     /* Build and send HCI Write_Automatic_Flush_Timeout for a connection handle
      * (arg1) with the timeout value (arg2). */
-    ((u16 *)((u8 *)arg0 + 2))[0] = 7;
-    ((u16 *)((u8 *)arg0 + 4))[0] = 0;
-    ((u8 *)arg0)[8] = 0x28;
-    ((u8 *)arg0)[9] = 0xC;
-    ((u8 *)arg0)[10] = 4;
-    ((u8 *)arg0)[11] = arg1;
-    ((u8 *)arg0)[12] = arg1 >> 8;
-    ((u8 *)arg0)[13] = arg2;
-    ((u8 *)arg0)[14] = arg2 >> 8;
-    btu_hcif_send_cmd(arg0);
+    ((u16 *)((u8 *)cmdBuf + 2))[0] = 7;
+    ((u16 *)((u8 *)cmdBuf + 4))[0] = 0;
+    ((u8 *)cmdBuf)[8] = 0x28;
+    ((u8 *)cmdBuf)[9] = 0xC;
+    ((u8 *)cmdBuf)[10] = 4;
+    ((u8 *)cmdBuf)[11] = handle;
+    ((u8 *)cmdBuf)[12] = handle >> 8;
+    ((u8 *)cmdBuf)[13] = timeout;
+    ((u8 *)cmdBuf)[14] = timeout >> 8;
+    btu_hcif_send_cmd(cmdBuf);
 }
 
 /* Build and send the HCI Set_Host_Buffer_Size command with the given ACL/SCO sizes and counts. */
