@@ -481,9 +481,6 @@ void stepParticleSim(int arg0);
 extern "C" void integrateParticlePositions(void *);
 extern "C" void solveParticleConstraints(int);
 extern "C" void fillParticleSimOutputs(void*);
-#define IntegrateParticles integrateParticlePositions  // advance particle positions from velocity/acceleration
-#define SolveConstraints   solveParticleConstraints  // two passes of link/distance constraint corrections
-#define WriteOutputs       fillParticleSimOutputs  // fill the output vectors
 #pragma dont_inline on
 // Run one particle-simulation step: integrate positions, solve constraints, then write outputs.
 extern "C" void stepParticleSim(int state) {
@@ -491,9 +488,6 @@ extern "C" void stepParticleSim(int state) {
     solveParticleConstraints(state);
     fillParticleSimOutputs((void *)state);
 }
-#undef IntegrateParticles
-#undef SolveConstraints
-#undef WriteOutputs
 #pragma dont_inline reset
 #pragma force_active reset
 /* No-op hook: called from the global setup sequence (fn_80178DD4) among the
