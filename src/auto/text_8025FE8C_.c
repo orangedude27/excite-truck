@@ -27,7 +27,7 @@ extern u8 *selectorWindowState;
 #pragma pop
 extern u8 lbl_8055BAC0;
 extern u8 lbl_8055BAB8;
-extern s32 lbl_802FA6A8[];
+extern s32 sBottomBarArtNames[];
 extern u8 lbl_8055B860;
 #pragma push
 #pragma small_data off
@@ -1100,7 +1100,7 @@ struct SelectorDataGroup {
     return 0;
 }
 #pragma cplusplus off
-extern s32 lbl_802FA6A8[];
+extern s32 sBottomBarArtNames[];
 extern u8 lbl_8055B860;
 #pragma push
 #pragma scheduling invalid_target
@@ -1193,7 +1193,7 @@ void fn_80261688(void *item, s32 keyCode, s32 delta, s32 handler) {
 #pragma pop
 s32 fn_80261948(s32 *indexPtr) {
     /* Return the bottom-bar art filename (bar4_bot_e/s/m.art) selected by *indexPtr. */
-    s32 *p = lbl_802FA6A8;
+    s32 *p = sBottomBarArtNames;
     s32 artNames[3];
     artNames[0] = *p++;
     artNames[1] = *p++;
