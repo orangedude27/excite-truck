@@ -473,7 +473,7 @@ extern "C" void fn_801679F0(void) {
 #pragma cplusplus reset
 #pragma pop
 
-s32 fn_80167D58(s32 object, s32 deleteFlag) {
+s32 deleteScalarIfFlagged(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
