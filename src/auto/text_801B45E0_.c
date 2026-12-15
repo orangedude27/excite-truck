@@ -326,7 +326,7 @@ struct ReplayFrame {
 };
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" int fn_801B4C1C(int, int);
+extern "C" int isTickAtOrAfterReplayBase(int, int);
 extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext, float *outFraction, int tick) {
     int frameIndex;
     int dataOffset;
@@ -342,7 +342,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
     dataOffset = frame->dataOfs;
     memoryPool = *(void **)((char *)queue + 4);
     *outCurrent = (void *)((F801B49D4 *)memoryPool)->f1(dataOffset, 0x2200);
-    if (fn_801B4C1C((int)queue, tick) != 0) {
+    if (isTickAtOrAfterReplayBase((int)queue, tick) != 0) {
         *outNext = *outCurrent;
     } else {
         frame = ((volatile ReplayFrame *(*)(void *, int))getNextReplayFrame)(queue, frameIndex);
@@ -387,7 +387,7 @@ int getReplayQueueFrameTick(int queueState) {
 int getPreviousReplayFrameTick(int arg0);
 
 #pragma scheduling invalid_target
-int fn_801B4C1C(int queue, int tick) {
+int isTickAtOrAfterReplayBase(int queue, int tick) {
     /* Return whether tick has reached the current replay frame's base tick: test it against the frame tick reported for the queue (getPreviousReplayFrameTick). */
     int frameTick = (int)getPreviousReplayFrameTick(queue);
     int tickCopy = tick;
@@ -446,46 +446,64 @@ extern const float lbl_80562668, lbl_8056266C, lbl_80562670, lbl_80562674, lbl_8
 extern const double lbl_80562688;
 int fn_801B4D80(void *arg0, int p1, int p2, float arg3)
 {
-  void *arg1 = (void *) p1;
-  void *arg2 = (void *) p2;
-  float a;
-  float b;
-  float c;
-  float d;
-  float f;
-  float t;
-  float e;
-  unsigned short x;
-  x = *((unsigned short *) (((char *) arg2) + 6));
-  *((int *) arg0) = *((int *) arg1);
-  *((int *) (((char *) arg0) + 4)) = *(((unsigned char *) arg1) + 4);
-  a = (lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
-  a = (a > lbl_80562674) ? (a) : (lbl_80562674);
-  t = lbl_8056266C + (a * lbl_80562670);
-  x = *((unsigned short *) (((char *) arg1) + 6));
-  b = (lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
-  x = *((unsigned short *) (((char *) arg2) + 8));
-  b = (b > lbl_80562674) ? (b) : (lbl_80562674);
-  c = lbl_8056266C + (b * lbl_80562670);
-  *((float *) (((char *) arg0) + 8)) = c + (arg3 * (t - c));
-  d = (lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
-  d = (d > lbl_80562674) ? (d) : (lbl_80562674);
-  t = lbl_8056267C + (d * lbl_80562680);
-  x = *((unsigned short *) (((char *) arg1) + 8));
-  e = (lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
-  x = *((unsigned short *) (((char *) arg2) + 10));
-  e = (e > lbl_80562674) ? (e) : (lbl_80562674);
-  c = lbl_8056267C + (e * lbl_80562680);
-  *((float *) (((char *) arg0) + 12)) = c + (arg3 * (t - c));
-  d = ((lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) & 0xFFu) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
-  d = (d > ((float) lbl_80562674)) ? (d) : (lbl_80562674);
-  t = lbl_8056267C + (d * lbl_80562680);
-  x = *((unsigned short *) (((char *) arg1) + 10));
-  f = (lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
-  f = (f > lbl_80562674) ? (f) : (lbl_80562674);
-  c = lbl_8056267C + (f * lbl_80562680);
-  *((float *) (((char *) arg0) + 16)) = c + (arg3 * (t - c));
-  return (int) arg0;
+    struct Out {
+        int f0;
+        int f4;
+        float f8;
+        float fC;
+        float f10;
+    };
+    struct In {
+        int f0;
+        unsigned char f4;
+        unsigned char f5;
+        unsigned short f6;
+        unsigned short f8;
+        unsigned short fA;
+    };
+    struct Out *out = (struct Out *)arg0;
+    const struct In *arg1 = (const struct In *)p1;
+    const struct In *arg2 = (const struct In *)p2;
+    float a, b, c, t;
+    unsigned short x;
+
+    x = arg2->f6;
+    out->f0 = arg1->f0;
+    out->f4 = arg1->f4;
+
+    a = (lbl_80562668 < (((float)x - lbl_80562674) / lbl_80562678)) ? lbl_80562668 : (((float)x - lbl_80562674) / lbl_80562678);
+    a = (a > lbl_80562674) ? a : lbl_80562674;
+    t = lbl_8056266C + a * lbl_80562670;
+
+    x = arg1->f6;
+    b = (lbl_80562668 < (((float)x - lbl_80562674) / lbl_80562678)) ? lbl_80562668 : (((float)x - lbl_80562674) / lbl_80562678);
+    b = (b > lbl_80562674) ? b : lbl_80562674;
+    c = lbl_8056266C + b * lbl_80562670;
+    x = arg2->f8;
+    out->f8 = c + arg3 * (t - c);
+
+    a = (lbl_80562668 < (((float)x - lbl_80562674) / lbl_80562678)) ? lbl_80562668 : (((float)x - lbl_80562674) / lbl_80562678);
+    a = (a > lbl_80562674) ? a : lbl_80562674;
+    t = lbl_8056267C + a * lbl_80562680;
+
+    x = arg1->f8;
+    b = (lbl_80562668 < (((float)x - lbl_80562674) / lbl_80562678)) ? lbl_80562668 : (((float)x - lbl_80562674) / lbl_80562678);
+    b = (b > lbl_80562674) ? b : lbl_80562674;
+    c = lbl_8056267C + b * lbl_80562680;
+    x = arg2->fA;
+    out->fC = c + arg3 * (t - c);
+
+    a = (lbl_80562668 < (((float)x - lbl_80562674) / lbl_80562678)) ? lbl_80562668 : (((float)x - lbl_80562674) / lbl_80562678);
+    a = (a > lbl_80562674) ? a : lbl_80562674;
+    t = lbl_8056267C + a * lbl_80562680;
+
+    x = arg1->fA;
+    b = (lbl_80562668 < (((float)x - lbl_80562674) / lbl_80562678)) ? lbl_80562668 : (((float)x - lbl_80562674) / lbl_80562678);
+    b = (b > lbl_80562674) ? b : lbl_80562674;
+    c = lbl_8056267C + b * lbl_80562680;
+    out->f10 = c + arg3 * (t - c);
+
+    return (int)arg0;
 }
 void *__AXGetStudio_80178C90(void);
 int fn_801B4D80(void *, int, int, float);
@@ -569,7 +587,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
         releaseReplayFrameData((int)gReplayPacketQueue, gCurrentTick);
     }
 
-    if (fn_801B4C1C((int)gReplayPacketQueue, gCurrentTick) != 0)
+    if (isTickAtOrAfterReplayBase((int)gReplayPacketQueue, gCurrentTick) != 0)
         __AXDSPInitCallback_801769E0();
 }
 #pragma cplusplus off
