@@ -6,7 +6,7 @@ extern int sAnimViewerIndex;
 extern int sAnimViewerTimerStart;
 extern int sAnimViewerTimerFrozen;
 extern signed char sAnimViewerPaused;
-extern const char lbl_8055CC88;
+extern const char HEX_COLOR_FORMAT;
 extern const char sAnimTimeKey;
 extern float sZeroF;
 extern double atof(const char *);
@@ -38,7 +38,7 @@ typedef struct AnimSymbolEntry {
 int parseHexColorCode(const char *hexString) {
     int value;
     value = 0;
-    if (sscanf(hexString, &lbl_8055CC88, &value) == 1)
+    if (sscanf(hexString, &HEX_COLOR_FORMAT, &value) == 1)
         return value;
     return -1;
 }
