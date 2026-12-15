@@ -4955,7 +4955,7 @@ void fn_80062088(s32 volume) {
 }
 #pragma pop
 /* Return the DPD-enabled state for the given WPAD channel. */
-u32 fn_80062460(s32 chan) {
+u32 WPADiIsDPDEnabled(s32 chan) {
     WPADCB *cb = gWPADCBs[chan];
     BOOL enabled = OSDisableInterrupts();
     u32 dpdEnabled = *(u32 *)((u8 *)cb + 0x778);

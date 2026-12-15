@@ -138,14 +138,14 @@ void WPADiClearQueue(s32 chan) {
  * format failure on error, or when the DPD enabled state matches and there is no
  * format failure, notify KPAD that sampling is ready for this channel. */
 void WPADiSamplingCallback(s32 chan, s32 result) {
-    extern u32 fn_80062460(s32);
+    extern u32 WPADiIsDPDEnabled(s32);
     s32 dpdEnabled;
     KPADInsideStatus *status = &inside_kpads[chan];
     status->sampling_restart = 0;
     if (result != 0) {
         status->data_format_failed = 1;
     } else {
-        dpdEnabled = fn_80062460(chan);
+        dpdEnabled = WPADiIsDPDEnabled(chan);
         if (dpdEnabled == status->is_dpd_enabled && status->data_format_failed == 0) {
             KPADNotifySampling(chan);
         }

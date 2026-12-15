@@ -679,7 +679,7 @@ s32 read_kpad_stick(s32 chan, KPADInsideStatus *kp) {
     s32 result;
     KPADInsideStatus *chanKp;
     extern void reset_kpad(void *);
-    extern s32 fn_80062460(s32); /* WPAD's "DPD enabled" state for chan */
+    extern s32 WPADiIsDPDEnabled(s32); /* WPAD's "DPD enabled" state for chan */
     extern void KPADiControlDpdCallback(s32, u32); /* sample with DPD: the SDK's set_dpd_enable */
     extern void KPADiSamplingCallback(s32, u32); /* sample without DPD: the SDK's set_dpd_disable */
 
@@ -709,7 +709,7 @@ s32 read_kpad_stick(s32 chan, KPADInsideStatus *kp) {
             reset_kpad(kp);
             return 1;
         }
-        result = fn_80062460(chan);
+        result = WPADiIsDPDEnabled(chan);
         if (kp->is_dpd_enabled != 0 && result == 0) {
             KPADiControlDpdCallback(chan, devType);
             reset_kpad(kp);
