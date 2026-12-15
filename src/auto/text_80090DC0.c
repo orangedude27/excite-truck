@@ -8609,7 +8609,7 @@ found:
 }
 #pragma optimization_level 4
 /* Registers or clears the ACL-change callback in the BTM control block; returns 2 if a different callback is already set. */
-s32 fn_80078310(s32 callback)
+s32 setAclChangeCallback(s32 callback)
 {
     if (callback == 0) {
         *(s32 *)(lbl_803C0F78 + 0x4C8) = 0;
@@ -11883,7 +11883,7 @@ void bta_dm_enable(void *arg0) {
     ((void (*)(u16))btmSetDefaultLinkSuperTout)(*(u16 *)(lbl_802EE8F0 + 8));
     BTM_WritePageTimeout(*(u16 *)(lbl_802EE8F0 + 6));
     ((void (*)(u16))btmSetDefaultLinkPolicy)(*(u16 *)(lbl_802EE8F0 + 4));
-    fn_80078310((s32)bta_dm_acl_change_cback);
+    setAclChangeCallback((s32)bta_dm_acl_change_cback);
     fn_8007A240((void (*)(void *, void *))fn_8007301C);
     fn_80071078((s32)bta_dm_rm_cback);
     fn_80071088((s32)bta_dm_compress_cback);

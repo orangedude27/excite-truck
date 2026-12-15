@@ -1958,7 +1958,7 @@ u16 BTM_GetHCIConnHandle(u8 *arg0);
 #pragma optimization_level 3
 #pragma optimization_level 4
 /* Registers or clears the ACL-change callback in the BTM control block; returns 2 if a different callback is already set. */
-s32 fn_80078310(s32 callback)
+s32 setAclChangeCallback(s32 callback)
 {
     if (callback == 0) {
         *(s32 *)(lbl_803C0F78 + 0x4C8) = 0;
