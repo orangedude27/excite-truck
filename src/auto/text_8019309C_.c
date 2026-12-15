@@ -891,13 +891,14 @@ void smoothSteeringToward(void *driver, float target) {
 }
 #pragma pop
 #pragma scheduling on
-void setDriverBrake(void *obj, float input) {
-    /* Clamp the input to [0,1] (upper gLevelMax=1.0, lower lbl_80562144=0.0),
-       store it at +0x244 and pass it to fn_8018ADBC for the field at +0x25E4. */
-    float clamped = gLevelMax < input ? gLevelMax : input;
-    clamped = clamped > lbl_80562144 ? clamped : lbl_80562144;
-    *(float *)((char *)obj + 0x244) = clamped;
-    fn_8018ADBC(*(int *)((char *)obj + 0x294), (float)(double)clamped);
+void setDriverBrake(void *driver, float brakeRequest) {
+    /* Clamp the requested brake to [0,1] (1.0 = gLevelMax, 0.0 = lbl_80562144), remember
+     * it on the driver at +0x244 and forward it as the linked truck's (+0x294) physics brake
+     * scalar at +0x25E4. */
+    float brakeAmount = gLevelMax < brakeRequest ? gLevelMax : brakeRequest;
+    brakeAmount = brakeAmount > lbl_80562144 ? brakeAmount : lbl_80562144;
+    *(float *)((char *)driver + 0x244) = brakeAmount;
+    fn_8018ADBC(*(int *)((char *)driver + 0x294), (float)(double)brakeAmount);
 }
 
 void fn_801942F0(void *driver, int forceOn) {
