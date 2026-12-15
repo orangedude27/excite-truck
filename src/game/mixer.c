@@ -403,10 +403,10 @@ void* fn_802090CC(void) {
     return lbl_8055B4D8;
 }
 
-/* Open a mixer volume handle for `name`, initialized to full volume (1.0f);
+/* Open a mixer volume handle for `soundName`, initialized to full volume (1.0f);
  * return the new handle, or NULL when all MIXER_VOLUME_HANDLE_MAX slots are in
  * use. */
-void *allocMixerVolumeHandle(int name) {
+void *allocMixerVolumeHandle(const char *soundName) {
     struct MixerVolumeHandle *table = MIXER_VOLUME_HANDLES;
     int slotIndex = MIXER_VOLUME_HANDLE_COUNT;
     void *handle;
@@ -414,7 +414,7 @@ void *allocMixerVolumeHandle(int name) {
     if (((unsigned int)MIXER_VOLUME_HANDLE_COUNT) < MIXER_VOLUME_HANDLE_MAX) {
         MIXER_VOLUME_HANDLE_COUNT = MIXER_VOLUME_HANDLE_COUNT + 1;
         handle = (char *)table + slotIndex * 8;
-        *(int *)((char *)handle + 4) = name;
+        *(const char **)((char *)handle + 4) = soundName;
         *(float *)((char *)table + slotIndex * 8) = lbl_80563230;
     }
     return handle;
