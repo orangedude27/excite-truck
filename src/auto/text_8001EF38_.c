@@ -129,7 +129,7 @@ void addPendingCounterValue(void) {
 #undef AddPendingCounterValue
 }
 
-void fn_8001EF60(void* alarm) {
+void achievementCounterAlarmCallback(void* alarm) {
 #define CurrentPlayer      getCurrentIdentSlot
 #define GetAchCounterValue getAchievementCounterValue
     /* Alarm callback: read the current player's stored achievements counter value for the counter id carried by alarm. */

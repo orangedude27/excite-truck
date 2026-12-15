@@ -19,7 +19,7 @@ extern const char lbl_802FD2F4[];
 extern const char lbl_802FD308[];
 void fn_80018B74(void);
 void fn_8027DEAC(void);
-void fn_8001EF60(s32);
+void achievementCounterAlarmCallback(s32);
 s32 stricmp(const char *, const char *);
 extern char lbl_8055D588;
 extern u8 lbl_80357E0C[12];
@@ -602,7 +602,7 @@ __declspec(section ".data") extern void *lbl_802FD2DC;
     sResetRequested = 0;
 }
 void fn_80018B74(void) {
-#define ReadCurrentPlayerAchCounter fn_8001EF60
+#define ReadCurrentPlayerAchCounter achievementCounterAlarmCallback
 #define ACH_COUNTER_SCORE 0
     /* Alarm callback wrapper: read the current player's stored lifetime "score" (counter 0) achievement value. */
     ReadCurrentPlayerAchCounter(ACH_COUNTER_SCORE);
