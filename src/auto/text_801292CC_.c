@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055DFA8; /* id of the currently loaded stream bank */
+extern int gCurrentStreamBankId; /* id of the currently loaded stream bank */
 extern float lbl_80561238, lbl_8056123C, lbl_80561240; /* full/half/mute mix levels */
 extern char lbl_8032A588[0x14], lbl_80559978; /* "SpuQueueLoadBank!" and "%s.bnk" */
 extern char lbl_8032A59C[]; /* "SpuQueueUnloadBank!" */
@@ -16,7 +16,7 @@ extern int sprintf(char *, const char *, ...);
 #define gUnloadBankLog lbl_8032A59C /* "SpuQueueUnloadBank!" */
 #define sBankFileNameFmt lbl_80559978 /* "%s.bnk" */
 #define spuUnloadBank unloadStrmBank
-#define gLoadedBankId lbl_8055DFA8
+#define gLoadedBankId gCurrentStreamBankId
 #pragma scheduling invalid_target
 /* Loads a sound bank by id: logs the operation, formats "<id>.bnk", and stores the loaded bank handle. */
 /* Load a streamed sound bank by id: log the request, format the bank's "<id>.bnk" file name, and store the bank handle strmLoadBank returns. */ void loadStreamBankById(int bankId) {
