@@ -18,7 +18,7 @@ extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" const char lbl_80326C28[];
 extern "C" const char lbl_803267AC[];
 extern "C" const char lbl_80326C4C[];
-extern "C" unsigned char lbl_8041506C[];
+extern "C" unsigned char memorySoundArchive[];
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -2623,7 +2623,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     #define STRM_FORCE_PAUSE 0x4E
     #define STRM_VOICE       0x438
     #define STRM_NODE        0x08
-    #define STRM_PLAYER_LIST lbl_8041506C
+    #define STRM_PLAYER_LIST memorySoundArchive
     #define SND_STRM_CPP     lbl_80326768
     #define STRM_ASSERT_MSG  lbl_803267AC
     #define LINKLIST_CPP     lbl_80326C4C
@@ -2738,7 +2738,7 @@ extern "C" const char lbl_80326768[];
 extern "C" const char lbl_8032687C[];
 #pragma push
 #pragma small_data off
-extern "C" u8 lbl_8041506C[];
+extern "C" u8 memorySoundArchive[];
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void UpdateBufferAllPlayers__Q46nw4hbm3snd6detail10StrmPlayerFv(void);
