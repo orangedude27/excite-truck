@@ -216,14 +216,8 @@ void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
     uiAnime_scriptGetSetValue(channel, valuesOut, valueIn);
 }
 
-void alarmReloadLastLayout(void* alarm) {
-#define ReloadLayout   loadUiAnimLayoutFile
-#define LastLayoutName getLastLayoutName
-    /* Alarm callback: reload the animation/trail layout from the name recorded
-       as the last layout (a "__OOPS_NO_LAST_LAYOUT__" sentinel if none). */
-    ReloadLayout(alarm, LastLayoutName());
-#undef LastLayoutName
-#undef ReloadLayout
+/* Alarm callback: reload the animation/trail layout from the name recorded as the last layout (a "__OOPS_NO_LAST_LAYOUT__" sentinel if none). */ void alarmReloadLastLayout(void *alarm) {
+    loadUiAnimLayoutFile(alarm, getLastLayoutName());
 }
 
 extern void fn_80237A9C(void);
