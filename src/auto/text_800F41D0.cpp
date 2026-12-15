@@ -869,13 +869,13 @@ struct SoundFileBufferLayout {
     s32 currentStream;     // 0x21C stream being read; null when idle
 };
 
-extern "C" void *setupSoundFileBuffer(void *buffer, s32 setupId) {
+/* Set up a SoundArchiveLoader file buffer: record the setup id, clear the current stream, and initialise its embedded mutex. */ extern "C" void *setupSoundFileBuffer(void *fileBuffer, s32 setupId) {
     /* Set up a SoundArchiveLoader file buffer: record the id it was set up for,
        clear the current-stream pointer and initialise its embedded mutex. */
-    ((SoundFileBufferLayout *)buffer)->setupId = setupId;
-    ((SoundFileBufferLayout *)buffer)->currentStream = 0;
-    OSInitMutex(buffer);
-    return buffer;
+    ((SoundFileBufferLayout *)fileBuffer)->setupId = setupId;
+    ((SoundFileBufferLayout *)fileBuffer)->currentStream = 0;
+    OSInitMutex(fileBuffer);
+    return fileBuffer;
 }
 
 /* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
