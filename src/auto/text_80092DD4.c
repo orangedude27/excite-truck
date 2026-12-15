@@ -728,7 +728,7 @@ extern u8 lbl_803C4C40[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
 extern UINT8 lbl_802EED40[];
-extern void fn_80099F58(void *);
+extern void sdp_deactivate_ccb(void *);
 #include "revolution/BTE/stack/sdp/sdpint.h"
 typedef struct {
     UINT32 record_handle;
@@ -26994,7 +26994,7 @@ void sdp_connect_cfm(u16 cid, u16 result) {
             else
                 p_callback(0xFFF1);
         }
-        fn_80099F58(p_ccb);
+        sdp_deactivate_ccb(p_ccb);
     }
 }
 
@@ -27066,7 +27066,7 @@ void sdp_config_cfm(u16 cid, u16 *p_cfg_result) {
             callback = *(void (**)(u16))((u8 *)ccb + 0x414);
             if (callback != 0)
                 callback(0xFFF2);
-            fn_80099F58(ccb);
+            sdp_deactivate_ccb(ccb);
         }
     }
 }
@@ -27104,7 +27104,7 @@ void sdp_disconnect_ind(u16 handle, u8 reason) {
         reverseDelta = 3 - state;
         callback(result, stateDelta, state);
     }
-    fn_80099F58(ccb);
+    sdp_deactivate_ccb(ccb);
 }
 
 extern char lbl_8031A3E8[];
@@ -27173,7 +27173,7 @@ tCONN_CB *sdp_conn_originate(UINT8 *p_bd_addr) {
 
     if (lbl_803C4C40[0x4630] >= 2)
         fn_8007093C(0xA0001, log + 0x2C0);
-    fn_80099F58(p_ccb);
+    sdp_deactivate_ccb(p_ccb);
     return NULL;
 }
 
@@ -27192,7 +27192,7 @@ void sdp_disconnect(tCONN_CB *p_ccb, UINT16 reason) {
     if (*(void (**)(UINT16))((u8 *)p_ccb + 0x414) != 0) {
         (*(void (**)(UINT16))((u8 *)p_ccb + 0x414))(reason);
     }
-    fn_80099F58(p_ccb);
+    sdp_deactivate_ccb(p_ccb);
 }
 
 void sdp_disconnect_cfm(u16 cid, u16 result) {
@@ -27216,7 +27216,7 @@ void sdp_disconnect_cfm(u16 cid, u16 result) {
     p_callback = *(u16 (**)(u16))((u8 *)p_ccb + 0x414);
     if (p_callback != NULL)
         p_callback(*(u16 *)((u8 *)p_ccb + 0x472));
-    fn_80099F58(p_ccb);
+    sdp_deactivate_ccb(p_ccb);
 }
 
 #undef sdp_server_handle_client_req
@@ -27224,14 +27224,14 @@ void sdp_disconnect_cfm(u16 cid, u16 result) {
 void sdp_conn_timeout(tCONN_CB *p_ccb) {
     extern char lbl_8031A4B8[];
     extern u8 lbl_803C4C40[];
-    extern void fn_80099F58(void *);
+    extern void sdp_deactivate_ccb(void *);
     if (lbl_803C4C40[0x4630] >= 4) {
         fn_8007096C(0xA0003, lbl_8031A4B8, p_ccb->con_state, p_ccb->connection_id);
     }
     L2CA_DisconnectReq(p_ccb->connection_id);
     if (*(void (**)(UINT16))((u8 *)p_ccb + 0x414) != NULL)
         (*(void (**)(UINT16))((u8 *)p_ccb + 0x414))(0xFFF1);
-    fn_80099F58(p_ccb);
+    sdp_deactivate_ccb(p_ccb);
 }
 
 extern void process_service_search(tCONN_CB *, UINT16, UINT16, UINT8 *);
@@ -27657,7 +27657,7 @@ tCONN_CB *sdpu_allocate_ccb(void) {
     return NULL;
 }
 
-void fn_80099F58(void *arg0) {
+void sdp_deactivate_ccb(void *arg0) {
 #define ccb ((tCONN_CB_BUILD_VIEW *)arg0)
     /* Deactivate an SDP connection control block: stop its GKI timer and reset its state to idle. */
     fn_80070F90(&ccb->timer_entry);

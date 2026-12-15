@@ -728,7 +728,7 @@ extern u8 lbl_803C4C40[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
 extern UINT8 lbl_802EED40[];
-extern void fn_80099F58(void *);
+extern void sdp_deactivate_ccb(void *);
 #include "revolution/BTE/stack/sdp/sdpint.h"
 typedef struct {
     UINT32 record_handle;

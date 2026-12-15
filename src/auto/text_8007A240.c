@@ -727,7 +727,7 @@ extern u8 lbl_803C4C40[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
 extern UINT8 lbl_802EED40[];
-extern void fn_80099F58(void *);
+extern void sdp_deactivate_ccb(void *);
 #include "revolution/BTE/stack/sdp/sdpint.h"
 typedef struct {
     UINT32 record_handle;
@@ -4529,7 +4529,7 @@ extern void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 extern tCONN_CB *l2cu_find_lcb_by_handle_80099E54(UINT16 handle);
 
 
-extern void fn_80099F58(void *arg0);
+extern void sdp_deactivate_ccb(void *arg0);
 
 
 #pragma unroll off
