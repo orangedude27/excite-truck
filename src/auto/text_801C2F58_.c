@@ -79,7 +79,7 @@ extern void captureMatrixAndOpenTextEntry(void);
 extern void fn_801C6E40(void);
 extern void fn_801C80E8(void);
 extern void fn_801C811C(void);
-extern void fn_801C8150(void);
+extern void consoleSetInterludeIndex(void);
 extern void moveTimelineSelectionUp(void);
 extern void moveTimelineSelectionDown(void);
 extern void confirmTimelineTimeEdit(void);
@@ -2390,7 +2390,7 @@ void fn_801C80C8(void) {
 
 /* Debug menu item "Follow" (id 0x1b) of the AI-think interlude submenu: select the
  * follow behaviour, start the command's position at x 0 / z 5 and open the console
- * text field so the index to follow can be typed in (fn_801C8150 reads it back). */
+ * text field so the index to follow can be typed in (consoleSetInterludeIndex reads it back). */
 void fn_801C80E8(void) {
     sInterludeMode = 3;
     sInterludeZ = FLOAT_FIVE;
@@ -2411,7 +2411,7 @@ void fn_801C811C(void) {
     set_text_entry(1, showNearestObjectIndex, lbl_805629B4);
 }
 
-void fn_801C8150(void) {
+void consoleSetInterludeIndex(void) {
     /* Console callback: parse the integer typed into the input line into sInterludeIndex, then clear the line. */
     sInterludeIndex = atoi(sInputLine);
     strcpy(sInputLine, STR_EMPTY);
@@ -3017,7 +3017,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x1b0)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C8150;
+  items[0].callback = (void *) consoleSetInterludeIndex;
   items[0].id = 0x18;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1b0)));
