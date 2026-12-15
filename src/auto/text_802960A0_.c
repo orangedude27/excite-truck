@@ -339,7 +339,7 @@ void fn_802968E8(void *object) {
 
 #pragma push
 #pragma dont_inline on
-void fn_8029690C(arg0)
+void FlipBook_unref(arg0)
 void *arg0;
 {
     /* Decrement refcount; when it hits zero, unlink from list and destroy. */
@@ -512,8 +512,8 @@ extern "C" void *FlipBook_create(char *name, void *config) {
 void fn_80296D24(void) {}
 
 /* FlipBook_release: drop one reference to a FlipBook by tail-calling the
- * refcount-decrement/destroy routine fn_8029690C with the object still in r3. */
-void fn_80296D28(void) { fn_8029690C(); }
+ * refcount-decrement/destroy routine FlipBook_unref with the object still in r3. */
+void fn_80296D28(void) { FlipBook_unref(); }
 
 extern void fn_802960A0(float *, unsigned int, int, float, double, double, double, double);
 extern int lerpColorRGBA(unsigned int, unsigned int, float);
