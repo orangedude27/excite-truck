@@ -879,7 +879,7 @@ void *createCrushMaster(void) {
 #pragma pop
 /* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
    when deleteFlag > 0, then return object. */
-int deleteObjectIfDeleting31(int object, int deleteFlag) {
+int freeCppObjectIfDeleteFlag(int object, int deleteFlag) {
     extern int fn_80128668(void);
     if (object != 0 && deleteFlag > 0)
         fn_80128668();
