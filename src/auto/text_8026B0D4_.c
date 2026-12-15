@@ -7,14 +7,14 @@
 #include <macros.h>
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, int, int, int);
-extern unsigned char lbl_8055F4B0[1];
+extern unsigned char arenaEventPoolState[1];
 extern char arenaEventSlots[];
 extern void fn_8026B118(void);
 #pragma scheduling invalid_target
 void fn_8026B0D4(void) {
     /* Initializes a fixed-size object pool/storage (4 entries of 0x6C bytes) using callback fn_8026B118. */
 #define poolStorage arenaEventSlots
-#define poolState lbl_8055F4B0
+#define poolState arenaEventPoolState
 #define Pool_Init fn_8002F53C
 #define Pool_ClearState fn_8000D838
 #define Pool_ConstructEntry fn_8026B118
