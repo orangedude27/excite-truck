@@ -897,8 +897,8 @@ void fn_8017E764(void *arg0, int arg1)
   *((unsigned char *) ((((unsigned char *) arg1) + (*((unsigned int *) (src + 8)))) + 0x32)) = src[0x1FE];
 }
 #pragma small_data on
-#define BallGetXZIfPlaced fn_8017E930 /* report a placed ball's horizontal position and velocity */
-int fn_8017E930(void *body, void *outPosition, void *outVelocity) {
+#define BallGetXZIfPlaced getBallHorizontalMotion /* report a placed ball's horizontal position and velocity */
+int getBallHorizontalMotion(void *body, void *outPosition, void *outVelocity) {
     /* If the ball is placed, return its horizontal (x,z) position and velocity. */
     if (((BallBody *)body)->placed) {
         ((Vec2 *)outPosition)->x = ((BallBody *)body)->position.x;

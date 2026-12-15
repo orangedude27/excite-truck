@@ -220,7 +220,7 @@ struct Di718 {
     u8 flag350;                   /* 0x350 */
     u8 pad351[3];
 };
-extern void fn_8017E930(void *);
+extern void getBallHorizontalMotion(void *);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern s32 copyPadStateRecord(void *, s32);
 extern f32 fn_801429D0(f32, f32);
@@ -276,10 +276,10 @@ extern void applyDriverOptions();
 extern void fn_802E8524(int, int);
 
 /* Ball-body vtable method: `child` points 0x1EC into the owning object, so recover
- * the BallBody base and forward to fn_8017E930 (out params pass through in r4/r5),
+ * the BallBody base and forward to getBallHorizontalMotion (out params pass through in r4/r5),
  * which reports the placed ball's x/z position and velocity. */
 void fn_8017EB68(void *child) {
-    fn_8017E930((char *)child - 0x1EC);
+    getBallHorizontalMotion((char *)child - 0x1EC);
 }
 
 extern void getBallStatusText(void *);
