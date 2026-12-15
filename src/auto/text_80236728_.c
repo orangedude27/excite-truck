@@ -196,7 +196,7 @@ int fn_802368EC(void) {
 
 extern int fn_80215264(void);
 extern void fn_80236A5C(void*, int);
-extern void fn_80236960();
+extern void setUiAnimeValFileName();
 extern char *uiAnimeQueueTail;
 void fn_80236900(void) {
     /* Clear the +0x21 direction flag on the current uiAnime tail node. */
@@ -206,8 +206,8 @@ void fn_80236900(void) {
 }
 
 void fn_80236910(char *fileName) {
-    /* Forward a .val file name to ValFileAnimList_SetFileName (fn_80236960). */
-    fn_80236960(fileName);
+    /* Forward a .val file name to ValFileAnimList_SetFileName (setUiAnimeValFileName). */
+    setUiAnimeValFileName(fileName);
 }
 
 void fn_80236914(int channel, float *valuesOut, float valueIn) {
@@ -255,7 +255,7 @@ int fn_8023695C(char *name) { return getTrailStatus(name); }
  * name (via buildDefaultValFileName) when this buffer is still empty, and clears it again when it is done,
  * so a caller such as the credits screen (fn_80236910("a_credits.val")) can
  * point the loader at another file. */
-void fn_80236960(char *fileName) {
+void setUiAnimeValFileName(char *fileName) {
 #define VAL_FILE_NAME_SIZE 0x64 /* size of the name buffer lbl_80498664 */
     int remaining;
     char *buffer;
@@ -1216,7 +1216,7 @@ void updateTrailContexts(TrailMgr *mgr) {
     }
 }
 #pragma pop
-extern void fn_80236960();
+extern void setUiAnimeValFileName();
 extern float s_zeroTime;
 extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
