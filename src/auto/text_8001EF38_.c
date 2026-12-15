@@ -91,7 +91,7 @@ extern void* operatorNew(int, void*);
 extern void* operatorNewArray(int, void*);
 extern void Abend_Panic(const char*, ...);
 extern void Abend_Log(const char *, ...);
-s32 fn_8001F41C(const char* arg);
+s32 getCounterIndexByKey(const char* arg);
 #define VFN(o, off, T) ((T)(*(void***)(o))[(off) / 4])
 typedef struct VObj VObj;
 typedef struct VTbl {
@@ -262,7 +262,7 @@ void fn_8001EFF0(void) {
         l.p = (SrcCoef*)(l.base + 0xC8);
         for (l.i = 0; (l.obj = ((VObj*)sAchvValueFile)->vt->getAt((VObj*)sAchvValueFile, l.i)) != NULL; l.i++) {
             if (stricmp(l.obj->vt->getName(l.obj), l.base + 0x15C) == 0) {
-                l.idx = fn_8001F41C((char*)l.obj->vt->getAttr(l.obj, lbl_80558D5C));
+                l.idx = getCounterIndexByKey((char*)l.obj->vt->getAttr(l.obj, lbl_80558D5C));
                 if (l.idx >= 0 && l.idx < 8) {
                     if ((u32)l.idx < 8) {
                         l.res = (s32*)operatorNew(8, l.base + 0x174);
@@ -356,7 +356,7 @@ null_result:
 }
 
 #pragma scheduling 603
-s32 fn_8001F41C(const char* arg) {
+s32 getCounterIndexByKey(const char* arg) {
     SrcCoef* p = sSrcCoefTable;
     u32 idx = 0;
     for (;;) {
