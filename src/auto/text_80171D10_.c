@@ -275,34 +275,34 @@ int fn_80171EF8(const void *arg0, const void *arg1) {
 #pragma processor 750
 unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
 {
-  extern float fn_80129DC4(int, float, float);
+  extern float randFloatInRange(int, float, float);
   extern double cos(double);
-  extern int isPositionClear(void *);
-  extern float lbl_80561A44;
-  extern float lbl_80561A48;
-  float pos[2];
   extern double sin(double);
+  extern int isPositionClear(void *);
+  float pos[2];
   float off[2];
   float rad;
   float c;
-  float zero;
   float s;
-  float temp2;
-  zero = lbl_80561A44;
-  while ((arg1--) > 0)
+  float x;
+
+  while (arg1-- > 0)
   {
-    float temp;
+    float newY, newX, bx, by;
     off[0] = angle;
-    off[1] = zero;
-    rad = fn_80129DC4(3, zero, lbl_80561A48);
-    c = (float) cos(rad);
-    s = (float) sin(rad);
-    temp2 = off[1];
-    off[1] = (off[0] * s) + (temp2 * c);
-    temp = *(((float *) arg0) + 1);
-    pos[1] = temp + off[1];
-    off[0] = (angle * c) - (s * zero);
-    pos[0] = (*((float *) arg0)) + off[0];
+    off[1] = 0.0f;
+    rad = randFloatInRange(3, 0.0f, 6.2831855f);
+    x = off[0];
+    c = (float)cos(rad);
+    s = (float)sin(rad);
+    newY = x * s + off[1] * c;
+    newX = off[0] * c - off[1] * s;
+    off[1] = newY;
+    off[0] = newX;
+    bx = ((float *)arg0)[0];
+    by = ((float *)arg0)[1];
+    pos[1] = by + off[1];
+    pos[0] = bx + off[0];
     if (isPositionClear(pos) != 0)
     {
       break;
@@ -310,7 +310,7 @@ unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
     angle += step;
   }
 
-  return *((unsigned long long *) pos);
+  return *((unsigned long long *)pos);
 }
 #pragma push
 #pragma processor 750
@@ -1193,7 +1193,7 @@ extern "C" void deleteThreads__6SystemFv_80173A2C(void *self) {
 
 /* Returns non-zero if any of the `count` 0x1C-byte entries has byte 0x90 set
  * and byte 0x91 clear (count is read from offset 0x170). */
-int fn_80173A84(void *arg0) {
+int hasEntryFlag90SetFlag91Clear(void *arg0) {
     int entryCount = *(int *)((char *)arg0 + 0x170);
     int found = 0;
     int i;
