@@ -19,14 +19,14 @@ typedef struct Last8027AB54 {
     unsigned int unk_0C;
 } Last8027AB54;
 
-unsigned int sState_804A21E8[5];
-unsigned char sPad1_804A21FC[0x598 - 0x14];
-unsigned int sDtor1_804A2780[3];
-Obj8027AB54 sObj1_804A278C;
-unsigned int sDtor2_804A27C0[3];
-Obj8027AB54 sObj2_804A27CC;
-unsigned char sPad2_804A2800[0x1CF8 - 0x618];
-Last8027AB54 sLast_804A3EE0;
+unsigned int sState_804A21E8[5] = { 0 };
+unsigned char sPad1_804A21FC[0x598 - 0x14] = { 0 };
+unsigned int sDtor1_804A2780[3] = { 0 };
+Obj8027AB54 sObj1_804A278C = { { 0 }, 0 };
+unsigned int sDtor2_804A27C0[3] = { 0 };
+Obj8027AB54 sObj2_804A27CC = { { 0 }, 0 };
+unsigned char sPad2_804A2800[0x1CF8 - 0x618] = { 0 };
+Last8027AB54 sLast_804A3EE0 = { { 0 }, 0 };
 
 static inline void initState_8027AB54(unsigned int *p) {
     p[2] = 0;
