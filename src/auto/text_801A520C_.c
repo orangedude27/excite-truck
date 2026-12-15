@@ -338,10 +338,12 @@ extern "C" void fn_801A55BC(void *arg0) {
     *(unsigned char *)((char *)arg0 + 0x2704) = 0;
 }
 #pragma pop
-extern "C" void syncCarStateAndUpdateDriver(void *wrapper) {
-    /* Tick the shared state (syncCarStateEntry), then forward virtual d11 to the object held at +0x270C of the wrapper. */
+extern "C" void syncCarStateAndUpdateDriver(void *car) {
+    /* Sync the shared car/replay state (syncCarStateEntry), then forward
+       virtual slot 11 to the driver subobject bound at +0x270C by
+       constructLocalCar. */
     syncCarStateEntry();
-    ((Dummy_801A5660 *)*(void **)((char *)wrapper + 0x270C))->d11();
+    ((Dummy_801A5660 *)*(void **)((char *)car + 0x270C))->d11();
 }
 
 extern float lbl_805623CC, lbl_805623D0, lbl_805623D4, lbl_805623D8, lbl_805623DC, lbl_805623E0, lbl_805623E4, lbl_805623E8, lbl_805623F0;
