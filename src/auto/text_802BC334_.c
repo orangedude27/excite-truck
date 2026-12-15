@@ -60,7 +60,7 @@ extern "C" int fn_802BC39C(void *item) {
 
 void *findGridCell(short, short, short);
 int fn_802BC39C();
-/* Receiver-preserving tail call to fn_802BC39C (UMatItem_IsDyno): forwards the
+    /* Receiver-preserving tail call to UMatItem's is-dyno predicate: forwards the
    material item in r3 and its boolean result in r3, acting as the "is a dyno item"
    filter predicate in the material-item list. */
 void fn_802BC3DC(void) {
