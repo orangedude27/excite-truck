@@ -30,13 +30,13 @@ struct WsdFileHeader {
 };
 struct WsdFileReader { int ReadWaveParam(int, WaveData*, const void*) const; };
 }}}
-extern "C" void detachWsdPlayerHandle(void* handle) {
-    void* sound = *(void**)handle;
+/* Detaches a sound handle from its owner: clears the owner's back-reference at +0x1AC if it points at this handle, then clears the handle. */ extern "C" void detachWsdPlayerHandle(void* soundHandle) {
+    void* sound = *(void**)soundHandle;
     /* Clear the sound's back-reference (if it still points here), then the handle. */
-    if (sound && *(void**)((char*)sound + 0x1AC) == handle)
+    if (sound && *(void**)((char*)sound + 0x1AC) == soundHandle)
         *(void**)((char*)sound + 0x1AC) = 0;
-    if (*(void**)handle)
-        *(void**)handle = 0;
+    if (*(void**)soundHandle)
+        *(void**)soundHandle = 0;
 }
 
 extern "C" char lbl_803276F0[];
