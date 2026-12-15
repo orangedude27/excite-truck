@@ -937,7 +937,7 @@ enum {
  * filled.  lbl_8055D73C keeps a running total of the items written, which
  * fn_80031248 hands back, and the buffer is flushed to memory at the end.
  * Called by AXOutNewFrame and by the audio start-up AXOutInit. */
-void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
+/* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
 #define ccWritePtr  lbl_8055D744 /* write position in the current CC buffer */
 #define ccMessageId lbl_8055D73C /* running total of the items written */
 #define ccMode      lbl_8055D740 /* audio mode; 2 selects the DPL2 items */
@@ -946,17 +946,17 @@ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
 #define ccMask2     lbl_8055D732
 #define ccMask3     lbl_8055D730
 #define ccWaveTable lbl_802FEDA0 /* 4032-byte sine table the host reads */
-    void *buffer;
-    void *start;
+    void *value;
+    void *flushStart;
 
-    start = ccWritePtr;
+    flushStart = ccWritePtr;
     ccMessageId = (void *)0x1E83;
-    buffer = __AXGetStudio_800324C4();
+    value = __AXGetStudio_800324C4();
     *(u16 *)ccWritePtr = CC_TAG_STUDIO;
     ccWritePtr = (u8 *)ccWritePtr + 2;
-    *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+    *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
     ccWritePtr = (u8 *)ccWritePtr + 2;
-    *(u16 *)ccWritePtr = (u16)(u32)buffer;
+    *(u16 *)ccWritePtr = (u16)(u32)value;
     ccWritePtr = (u8 *)ccWritePtr + 2;
     ccMessageId = (void *)((u32)ccMessageId + 0x1096);
 
@@ -990,140 +990,140 @@ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
         break;
     }
 
-    buffer = __AXFXGetLfoSinTable_8003313C();
+    value = __AXFXGetLfoSinTable_8003313C();
     *(u16 *)ccWritePtr = CC_TAG_LFO_SIN;
     ccWritePtr = (u8 *)ccWritePtr + 2;
-    *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+    *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
     ccWritePtr = (u8 *)ccWritePtr + 2;
-    *(u16 *)ccWritePtr = (u16)(u32)buffer;
+    *(u16 *)ccWritePtr = (u16)(u32)value;
     ccWritePtr = (u8 *)ccWritePtr + 2;
     *(u16 *)ccWritePtr = CC_TAG_AUX_BEGIN;
     ccWritePtr = (u8 *)ccWritePtr + 2;
 
     if ((u32)ccMode == 2) {
-        TRKDispatchMessage(&buffer); /* AUX-A input */
-        if (buffer != 0) {
+        TRKDispatchMessage(&value); /* AUX-A input */
+        if (value != 0) {
             *(u16 *)ccWritePtr = CC_TAG_AUX_A_DPL2;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             *(u16 *)ccWritePtr = ccMask1;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxAInputDpl2(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxAInputDpl2(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxAOutput(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxAOutput(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxAOutputDpl2R(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxAOutputDpl2R(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxAOutputDpl2Ls(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxAOutputDpl2Ls(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxAOutputDpl2Rs(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxAOutputDpl2Rs(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             ccMessageId = (void *)((u32)ccMessageId + 0x6D3);
         }
-        __AXGetAuxAInput(&buffer); /* AUX-B input */
-        if (buffer != 0) {
+        __AXGetAuxAInput(&value); /* AUX-B input */
+        if (value != 0) {
             *(u16 *)ccWritePtr = CC_TAG_AUX_B_DPL2;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             *(u16 *)ccWritePtr = ccMask2;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxBInputDpl2(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxBInputDpl2(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxBOutput(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxBOutput(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxBOutputDpl2R(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxBOutputDpl2R(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxBOutputDpl2Ls(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxBOutputDpl2Ls(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxBOutputDpl2Rs(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxBOutputDpl2Rs(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             ccMessageId = (void *)((u32)ccMessageId + 0x6D3);
         }
     } else {
-        TRKDispatchMessage(&buffer); /* AUX-A input */
-        if (buffer != 0) {
+        TRKDispatchMessage(&value); /* AUX-A input */
+        if (value != 0) {
             *(u16 *)ccWritePtr = CC_TAG_AUX_A;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             *(u16 *)ccWritePtr = ccMask1;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxAOutput(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxAOutput(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             ccMessageId = (void *)((u32)ccMessageId + 0x4E1);
         }
-        __AXGetAuxAInput(&buffer); /* AUX-B input */
-        if (buffer != 0) {
+        __AXGetAuxAInput(&value); /* AUX-B input */
+        if (value != 0) {
             *(u16 *)ccWritePtr = CC_TAG_AUX_B;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             *(u16 *)ccWritePtr = ccMask2;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxBOutput(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxBOutput(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             ccMessageId = (void *)((u32)ccMessageId + 0x4E1);
         }
-        __AXGetAuxBInput(&buffer); /* AUX-C input */
-        if (buffer != 0) {
+        __AXGetAuxBInput(&value); /* AUX-C input */
+        if (value != 0) {
             *(u16 *)ccWritePtr = CC_TAG_AUX_C;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             *(u16 *)ccWritePtr = ccMask3;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            __AXGetAuxCOutput(&buffer);
-            *(u16 *)ccWritePtr = (u16)((u32)buffer >> 16);
+            __AXGetAuxCOutput(&value);
+            *(u16 *)ccWritePtr = (u16)((u32)value >> 16);
             ccWritePtr = (u8 *)ccWritePtr + 2;
-            *(u16 *)ccWritePtr = (u16)(u32)buffer;
+            *(u16 *)ccWritePtr = (u16)(u32)value;
             ccWritePtr = (u8 *)ccWritePtr + 2;
             ccMessageId = (void *)((u32)ccMessageId + 0x4E1);
         }
@@ -1192,7 +1192,7 @@ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
     *(u16 *)ccWritePtr = CC_TAG_END;
     ccWritePtr = (u8 *)ccWritePtr + 2;
     ccMessageId = (void *)((u32)ccMessageId + 0x1E);
-    DCFlushRange(start, 0x300);
+    DCFlushRange(flushStart, 0x300);
 #undef ccWaveTable
 #undef ccMask3
 #undef ccMask2
