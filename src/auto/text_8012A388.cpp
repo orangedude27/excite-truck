@@ -2833,24 +2833,24 @@ check_status:
 #define QUEUE_TAIL    4
 #define QUEUE_NODE_NEXT 4
 
-extern "C" void *popQueueFront(void *queue) {
-    void *next;
-    void *node;
-    void *result;
+/* Pop the front node off a queue: advance the head, reset the tail when empty, unlink the node, return it (or 0). */ extern "C" void *popQueueFront(void *head) {
+    void *nextNode;
+    void *front;
+    void *popped;
     /* Pop the front node: advance the head, reset the tail when the queue empties,
      * clear the removed node's link, and return that node (or 0 if empty). */
-    node = *(void **)queue;
-    result = 0;
-    if (node != 0) {
-        next = *(void **)((u8 *)node + QUEUE_NODE_NEXT);
-        result = node;
-        *(void **)queue = next;
-        if (next == 0) {
-            *(void **)((u8 *)queue + QUEUE_TAIL) = queue;
+    front = *(void **)head;
+    popped = 0;
+    if (front != 0) {
+        nextNode = *(void **)((u8 *)front + QUEUE_NODE_NEXT);
+        popped = front;
+        *(void **)head = nextNode;
+        if (nextNode == 0) {
+            *(void **)((u8 *)head + QUEUE_TAIL) = head;
         }
-        *(void **)((u8 *)node + QUEUE_NODE_NEXT) = 0;
+        *(void **)((u8 *)front + QUEUE_NODE_NEXT) = 0;
     }
-    return result;
+    return popped;
 }
 
 /* (Re)starts a queued resource request -- the handle a loader's queue node keeps
