@@ -1417,7 +1417,7 @@ int fn_8027F958(int *selection, void *collection) {
 
 extern int suppressUiKeySound(void);
 /* Menu action: report 1 while a UI object is selected; with no selection, signal back and report 0. */
-int isUiObjectSelected(void) {
+/* Returns 1 when a UI object is selected; with no selection, suppresses the UI key sound and returns 0. */ int isUiObjectSelected(void) {
 #define SELECTED_OBJECT lbl_8055F688
 #define SignalBack suppressUiKeySound
     extern unsigned int lbl_8055F688;
