@@ -2536,7 +2536,7 @@ struct Unk8012DFCCList {
 
 extern "C" s32 createStreamBuffer(s32, void * = 0);
 #pragma dont_inline on
-extern "C" void destroyResTocManager(void) {
+/* Destroy the singleton AsyncSetQ/external-TOC manager instance (gResTocManager) if present. */ extern "C" void destroyResTocManager(void) {
     /* Destroy the singleton AsyncSetQ/external-TOC manager instance (gResTocManager) if present. */
     if (gResTocManager) {
         delete gResTocManager;
