@@ -276,7 +276,7 @@ void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float display
 #pragma scheduling invalid_target
 /* Format a FloatGauge's value as a decimal string: the interpolated value
  * (min + value*(max-min)) is printed with the gauge's fixed decimal precision. */
-void fn_8022DA74(void *gauge, char *out) {
+void formatFloatGaugeValue(void *gauge, char *out) {
     register void *data = gauge;
     register float displayMax = *(volatile float *)((char *)gauge + 8);
     register float displayMin = *(volatile float *)((char *)data + 4);
