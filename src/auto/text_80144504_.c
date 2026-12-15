@@ -195,7 +195,6 @@ unsigned int fn_80144C68(unsigned int red, unsigned int green, unsigned int blue
     unsigned int high = (red << 24) | ((green << 16) & 0xFF0000);
     return low | high;
 }
-#pragma scheduling invalid_target
 #pragma scheduling on
 /* Linear interpolation: blend from a to b by factor t (a + t*(b-a)). */
 float fn_80144C80(float a, float b, float t) {
