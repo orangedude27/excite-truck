@@ -15,7 +15,7 @@ extern void Abend_Log(char *, ...);
 extern void MRModel_ReleaseModel(int);
 
 extern char lbl_8055FB18[4];
-extern void fn_802C0FD4(int *queue);
+extern void releaseModelHandleSlot(int *queue);
 #pragma push
 #pragma dont_inline on
 #pragma push
@@ -120,7 +120,7 @@ void updateSunDirection(int resourceId) {
 }
 #pragma scheduling on
 /* Release a handle slot if it holds a valid handle, then mark the slot empty. */
-void fn_802C0FD4(int *slot) {
+void releaseModelHandleSlot(int *slot) {
     s32 handle;
     handle = *slot;
     if (handle != -1) {
@@ -131,7 +131,7 @@ void fn_802C0FD4(int *slot) {
 
 /* Release the loaded "sky.mod" resource handle held in lbl_8055FB18, if any. */
 void fn_802C1018(void) {
-    fn_802C0FD4((int *)&lbl_8055FB18);
+    releaseModelHandleSlot((int *)&lbl_8055FB18);
 }
 #pragma pop
 
