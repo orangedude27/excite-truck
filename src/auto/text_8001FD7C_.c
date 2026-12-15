@@ -1139,7 +1139,7 @@ void fn_8002167C(void) {
     #undef HideOverlay
 }
 
-void fn_80021680(void) {
+void redrawTipsLoadingOverlay(void) {
     /* Audio-DSP case 1: redraw the loading/tips overlay — opaque white art, the overlay effect/message pass, then the "Tips:LOADING" text. */
     drawLoadbackPicture(0xFF);
     fn_800209A0(0xFF, lbl_805604B4);
@@ -1207,7 +1207,7 @@ int soundRunPendingRequest(void) {
             fn_800216C8();
             break;
         case 1:
-            fn_80021680();
+            redrawTipsLoadingOverlay();
             break;
         }
         {

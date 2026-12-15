@@ -149,7 +149,7 @@ void fn_802447C4(void *fadeState) {
     int scaled;
     int alpha;
     unsigned char result;
-    fn_80021680();
+    redrawTipsLoadingOverlay();
     elapsedMs = KERNEL_GetTimeMs() - *(int *)((char *)fade + 0x20);
     scaled = (elapsedMs << 8) - elapsedMs;
     alpha = 0xFF - scaled / (*(int *)((char *)fade + 0x24) - 0x32);
