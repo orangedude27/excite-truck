@@ -124,7 +124,7 @@ static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
 extern f32 lbl_80562478, sZeroF32;
 #pragma push
 #pragma processor 750
-void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void addBoxCorners(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     Vec v0, v1, v2, v3, v4, v5, v6, v7;
 
     v0.x = -farg0;
@@ -288,7 +288,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         f25 = x * 0.5f;
         f26 = y * 0.5f;
         f27 = z * 0.5f;
-        fn_801A9798(self, f25, f26, f27, f29);
+        addBoxCorners(self, f25, f26, f27, f29);
         if (type == 1) {
             object = operatorNew(0x38, names + 0xA8);
             if (object != 0) {
@@ -523,7 +523,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         x = *(float *)(c + 0x58);
         y = *(float *)(c + 0x5C);
         halfY = y * 0.5f;
-        fn_801A9798(self, x, halfY, x, f29);
+        addBoxCorners(self, x, halfY, x, f29);
         object = operatorNew(0x5C, names + 0x124);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
@@ -715,7 +715,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         f25 = x * 0.5f;
         f26 = y * 0.5f;
         f27 = z * 0.5f;
-        fn_801A9798(self, f25, f26, f27, f29);
+        addBoxCorners(self, f25, f26, f27, f29);
         object = operatorNew(0x38, names + 0xA8);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
