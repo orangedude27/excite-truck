@@ -2958,14 +2958,14 @@ extern "C" void fn_800FB358(void *arg0) {
     cmd->status = 0;
 }
 
-/* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
+/* Deleting-destructor helper for StrmPlayer/StrmSound element arrays: free the object via operator delete when `shouldDelete` is set, then return it. */
 extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete) {
-#define MemFree fn_80128668
+#define freeCppObject fn_80128668 /* operator delete: MemFreeRing(object, 3) */
     if (object != 0 && shouldDelete > 0) {
-        MemFree();
+        freeCppObject();
     }
     return object;
-#undef MemFree
+#undef freeCppObject
 }
 
 #pragma push
