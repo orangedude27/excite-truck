@@ -638,7 +638,7 @@ void noopPostRegisterHook(void) {
 extern void *lbl_8055E6D8;
 extern void fn_801B49C8(void *);
 extern int __dt__15shdStateMachineFv_801B496C();
-void fn_801B531C(void) {
+void shutdownReplayStateMachine(void) {
     /* Tear down the replay state-machine singleton if it was created, then clear its handle. */
     #define gReplayQueue  lbl_8055E6D8                        /* replay queue (shdStateMachine) singleton */
     #define DestroyQueue  __dt__15shdStateMachineFv_801B496C   /* shdStateMachine::~shdStateMachine */
