@@ -1605,7 +1605,7 @@ typedef struct ControllerWait {
  * seconds and sample the watched controller's ready flag (rjoy state record
  * +0x124, RjoyIsReady) once.  The per-frame update updateControllerWaitCountdown holds the timer
  * here while the controller stays ready and counts it down once it is not. */
-void restartControllerWaitCountdown(ControllerWait *wait) {
+/* Restart the controller-wait countdown: reset the timer to its full 2 seconds and sample the watched controller's ready flag once. */ void restartControllerWaitCountdown(ControllerWait *wait) {
     wait->timer = COUNTDOWN_SECONDS;
     wait->ready = RjoyIsReady(wait->controllerIndex);
 }
