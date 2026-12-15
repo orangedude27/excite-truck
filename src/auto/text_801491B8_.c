@@ -11,7 +11,7 @@ extern f32 lbl_80561648, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 fn_80141C9C(f32);
-extern s32 fn_80144C90(f32);
+extern s32 roundHalfAwayFromZero(f32);
 extern void fn_80142B60(void *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern s32 fn_8014ADD0(void *);
@@ -908,7 +908,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
                   *((u8 *) (r24 + 0x1260)) = 0;
                   *((s32 *) (r24 + 0x1254)) = fn_8014AEB8(it);
                   fn_8014AED8(it);
-                  if ((fn_80144C90(fn_8014AED8(it)) == 5) && ((*((s32 *) (r24 + 0x125C))) != 0))
+                  if ((roundHalfAwayFromZero(fn_8014AED8(it)) == 5) && ((*((s32 *) (r24 + 0x125C))) != 0))
                   {
                     fn_80142B60((void *) 1);
                   }
@@ -1643,7 +1643,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         f25 = (f25 - fn_8014C838(p8)) * f24;
         f27 = remapRange(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
         f30 = remapRange(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
-        count = fn_80144C90(fn_8014AED8(p8));
+        count = roundHalfAwayFromZero(fn_8014AED8(p8));
         if (fn_8014AD64(p8) > 0) {
             Rect *t;
             f24 = fn_8014C8F8(f27, lbl_80561648, sOneScale);
@@ -6797,7 +6797,7 @@ extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678,
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 fn_80141C9C(f32);
-extern s32 fn_80144C90(f32);
+extern s32 roundHalfAwayFromZero(f32);
 extern void fn_80142B60(void *);
 extern u8 lbl_8032D358[];
 extern u8 lbl_8032E1E4[];
