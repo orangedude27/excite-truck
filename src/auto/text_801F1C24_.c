@@ -1633,7 +1633,7 @@ void *destroyXFader(void *fader, int deleteFlag) {
 #undef DeleteObject
 }
 /* RealName: SwapTwoDwordByteOrder_801F3F44 */
-void fn_801F3F44(int unused, volatile unsigned char *buffer) {
+void swapTwoDwordByteOrder(int unused, volatile unsigned char *buffer) {
     /* Reverse the byte order of two 4-byte fields at offsets 0x2C and 0x30. */
     unsigned char temp;
     temp = buffer[0x2C]; buffer[0x2C] = buffer[0x2F]; buffer[0x2F] = temp;
