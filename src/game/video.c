@@ -701,7 +701,7 @@ void GXSetupFiveStageTevPipelineB(void) {
 }
 
 /* RealName: GXSetupTwoStageTevPipeline — the TEV pipeline render mode 5 installs
- * (the render-mode switch in gx.c calls this and later fn_802E0B68 to undo the
+ * (the render-mode switch in gx.c calls this and later GXResetTevSwapModes0To1Mode5 to undo the
  * swap selectors).  Two texture generators: texcoord 0 passes the vertex's
  * texcoord0 through unchanged (identity matrix), texcoord1 transforms the
  * vertex normal with texture matrix 4.  Two combiner stages:
@@ -740,7 +740,7 @@ void GXSetupFiveStageTevPipelineB(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Reset the TEV swap selectors to swap 0 for the first two stages. */
-/* Resets the TEV swap selectors of stages 0 and 1 back to swap 0 (identity ras/tex swap). Called after a two-stage TEV pipeline setup to undo its swap-mode changes. */ void fn_802E0B68(void) {
+/* Resets the TEV swap selectors of stages 0 and 1 back to swap 0 (identity ras/tex swap). Called after a two-stage TEV pipeline setup to undo its swap-mode changes. */ void GXResetTevSwapModes0To1Mode5(void) {
     GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
     GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
 }

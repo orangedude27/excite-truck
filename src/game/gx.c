@@ -2910,7 +2910,7 @@ extern int memcmp(const void *, const void *, unsigned long);
 extern void GXSetupTevPipelineMode1(void);
 extern void GXResetTevSwapMode0(void);
 extern void GXSetupTevPipelineMode5(void);
-extern void fn_802E0B68(void);
+extern void GXResetTevSwapModes0To1Mode5(void);
 extern void GXSetupTevPipelineMode2(void);
 extern void GXResetTevSwapModes0To1(void);
 extern void GXSetupIndirectTevPipeline(void);
@@ -2953,7 +2953,7 @@ extern "C" void gxApplyRenderRequest(void) {
             case 5:
                 gXformDirty = 1;
                 GXSetupTevPipelineMode5();
-                gPipelineResetCallback = fn_802E0B68;
+                gPipelineResetCallback = GXResetTevSwapModes0To1Mode5;
                 break;
             case 2:
                 gXformDirty = 1;
