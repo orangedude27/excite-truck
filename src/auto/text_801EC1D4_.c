@@ -28,7 +28,7 @@ struct Unk_801EEA64Iface {
 };
 #pragma cplusplus reset
 extern long gCarEffectIdTable[]; /* up to 8 live vehicle render objects, by render slot */
-extern char lbl_8033A300[];
+extern char sVehicleRenderVtable[];
 extern char lbl_8033A0B0[];
 __declspec(section ".sdata") extern char lbl_8055AFEC[];
 __declspec(section ".sdata") extern char lbl_8055AFF4[];
@@ -325,7 +325,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
   int idx;
   initBaseObject();
   *((int *) (a0 + 0x18C)) = 0;
-  *((void **) a0) = lbl_8033A300;
+  *((void **) a0) = sVehicleRenderVtable;
   *((int *) (a0 + 0x1DC)) = 0;
   *((int *) (a0 + 0x1E0)) = 0;
   *((int *) (a0 + 0x230)) = 0;
@@ -435,7 +435,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
   }
   return a0;
 }
-extern char lbl_8033A300[];
+extern char sVehicleRenderVtable[];
 extern void releaseVehicleRenderModel(void *);
 extern void fn_801EFFF8(long);
 extern void destroyXrayContext(long, long);
@@ -450,7 +450,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
     long wheelHandle;
 
     if (renderObject != 0) {
-        *(void **)renderObject = lbl_8033A300;
+        *(void **)renderObject = sVehicleRenderVtable;
         releaseVehicleRenderModel(renderObject);
 
         cursor = renderObject;
