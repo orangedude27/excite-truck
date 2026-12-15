@@ -941,7 +941,7 @@ s32 getCountdownWholeUnits(s32 *entry) {
     return (s32)__div2i(ticksRemaining, 0x412b);
 }
 
-s32 fn_80178C4C(void *entry) {
+s32 handleReplayTextCommand(void *entry) {
     /* Debug callback: print the entry's label string (+4) and return its u16 id (+0) plus four. */
     DBPrintf_80179758((char *)entry + 4);
     return *(u16 *)entry + 4;
@@ -1255,7 +1255,7 @@ void fn_80178DD4(int arg0)
   field[6] = var_r31;
   loadWeatherSounds(field, 1);
   fn_801D47F4();
-  registerReplayEventHandler(9, (void *) fn_80178C4C);
+  registerReplayEventHandler(9, (void *) handleReplayTextCommand);
   field = (int *) (&lbl_8055E418);
   seedRngSlot(4, lbl_8055E418, field[1]);
   field = (int *) (&lbl_8055E420);
@@ -1361,7 +1361,7 @@ extern "C" void destroyAllManagers(void);
     Element *element;
     /* Global shutdown/teardown: stops subsystems, frees arrays/objects, and clears related globals. */
     centerAllControllerSteering();
-    uninstallReplayEventHandler(fn_80178C4C);
+    uninstallReplayEventHandler(handleReplayTextCommand);
     releaseWeatherSounds(); shutdownSoundSystem(); destroyExtImpTabPool();
     freeRingAllocBlock(gameStateBlock);
     gameStateBlock = 0;
