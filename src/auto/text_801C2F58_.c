@@ -2179,7 +2179,7 @@ extern char emptyLineString[4];
 extern s32 sInterludeIndex;
 extern Vec lbl_80438498;
 extern char lbl_8055E83D;
-void resetMenuPositionAndEnableDebugMenu(void) {
+/* Debug-menu item: reset the menu position to the reference position, clear text-entry state, select the idle action, then enable the nearest-index debug menu. */ void resetMenuPositionAndEnableDebugMenu(void) {
     #define sMenuPosition     lbl_80438498
     #define debugRefPosition  lbl_80438268
     #define enterDebugMenuMode enableNearestIndexDebugMenu
