@@ -3364,12 +3364,13 @@ extern "C" s32 fn_800A8EE0(void *cache, s32 sector, s32 pageOut, s32 claimPage, 
 }
 
 extern "C" s32 VFiPFCACHE_DoReadPageWithWriteBack(void *, s32, s32, s32, s32);
-extern "C" s32 VFiPFCACHE_ReadDataPageFlushIfNeeded(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    /* Read/cache a page via the secondary list (offset 0x1634); return result if nonzero, else 0. */
-#define pageList ((s32)((u8 *)arg0 + 0x1634))
-    s32 temp_r3 = VFiPFCACHE_DoReadPageWithWriteBack(arg0, pageList, arg1, arg2, arg3);
-    return temp_r3 & ((s32)(-temp_r3 | temp_r3) >> 31);
-#undef pageList
+/* VFiPFCACHE_ReadDataPageAndFlushIfNeeded of the VF SDK: read the data-cache page
+   holding `sector` (the file-data page list at volume+0x1634), flushing a changed page
+   of another file first, and hand it back through *pageOut - claimed for the volume's
+   current file when `claim` is set.  Returns 0 on success, else the cache's error. */
+extern "C" s32 VFiPFCACHE_ReadDataPageFlushIfNeeded(void *volume, s32 sector, s32 pageOutAddr, s32 claim) {
+    s32 result = VFiPFCACHE_DoReadPageWithWriteBack(volume, (s32)((u8 *)volume + 0x1634), sector, pageOutAddr, claim);
+    return result & ((s32)(-result | result) >> 31);
 }
 
 /* Reads data sectors through the cache page at +0x1634, returning 0 on success or 0x10 if the sector is out of range. */
