@@ -3384,11 +3384,12 @@ extern "C" void fn_800EF8F8(void* object, f32 value) {
     OSRestoreInterrupts(level);
 }
 
-extern "C" void setSurroundPan2(void* object, f32 value) {
-    /* Set the float field at offset 0x30 of object with interrupts disabled. */
-    OSDisableInterrupts();
-    *(f32*)((u8*)object + 0x30) = value;
-    ((void (*)(void))OSRestoreInterrupts)();
+extern "C" void setSurroundPan2(void* seqPlayer, f32 surroundPan) {
+    /* nw4hbm::snd::detail::SeqPlayer::SetSurroundPan2 (vtable +0x3C): store
+       mExtSurroundPan2 (+0x30) atomically. */
+    u32 level = OSDisableInterrupts();
+    *(f32*)((u8*)seqPlayer + 0x30) = surroundPan;
+    OSRestoreInterrupts(level);
 }
 
 extern "C" void setField38Atomic(void* object, f32 value) {
