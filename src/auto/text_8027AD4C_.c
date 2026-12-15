@@ -645,7 +645,7 @@ void *getPlayerGroupSlot(void *slotIndex) {
 
 #pragma scheduling invalid_target
 /* Returns the slot at index `slotIndex` within the current player's 0x3B10-byte block in gEventPathGroups, offset by 0x2370. */
-void *getPlayerSecondaryListSlot(long slotIndex) {
+/* Returns the slot at slotIndex (0xBD0 bytes each, +0x2370 base) within the current player's 0x3B10-byte block of gEventPathGroups. */ void *getPlayerSecondaryListSlot(long slotIndex) {
     long playerOffset = getCurrentIdentSlot() * 0x3B10;
     char *playerBase = gEventPathGroups + playerOffset;
     long slotOffset = slotIndex * 0xBD0;
