@@ -33,7 +33,7 @@ extern f32 lbl_80562A08;
  * free list at 0x29C hands out. */
 typedef struct {
     /* 0x00 */ u32 unknown0[4];
-    /* 0x10 */ u8 paused;         // fn_801CCBA4 sets it, fn_801CCBB4 clears it
+    /* 0x10 */ u8 paused;         // setStatHandlerPaused sets it, fn_801CCBB4 clears it
     /* 0x11 */ s8 player[4];      // one byte per player slot
     /* 0x15 */ u8 pad15[3];
     /* 0x18 */ void *entries;     // entryCount stat entries, one pointer each
@@ -81,7 +81,7 @@ extern void pushAwardsRaceTime(int, int, f32);
 extern s32 *sStatHandler;
 extern unsigned char *getCarRecord();
 extern int getRealCarRecordCount(void);
-extern void fn_801CCBA4(void);
+extern void setStatHandlerPaused(void);
 extern void setRacerFlag(int);
 extern void clearRacerFlag(int);
 extern void destroyStatHandler(void);
@@ -172,7 +172,7 @@ void refreshAllParticipantFlags(void) {
 void fn_801CB464(void) {
 #define BootOptionBit_400 isBootOption400Set
 #define ChallengeSubTask_Active isChallengeTaskActive
-#define StatManager_Pause fn_801CCBA4
+#define StatManager_Pause setStatHandlerPaused
     /* Pause the stat manager unless a boot option or an active challenge sub-task blocks it. */
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
     StatManager_Pause();
@@ -1092,7 +1092,7 @@ void fn_801CC8FC(void *object) {
     }
 }
 
-void fn_801CCBA4(void) {
+void setStatHandlerPaused(void) {
     /* Set the paused flag of the award stat handler in sStatHandler. */
     ((StatHandler *)sStatHandler)->paused = 1;
 }
