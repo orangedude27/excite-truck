@@ -493,7 +493,7 @@ void fn_801B3B24(void) {
 
 }
 
-void shutdownCollisionSound(void) {
+/* Shut down the collision-sound subsystem: unregister its two replay event handlers, destroy the global collision-sound manager, and clear the global pointer. */ void shutdownCollisionSound(void) {
     /* Shut down this subsystem: unregister handlers getCollisionEventPayloadSize/handleReplayCollisionEvent, destroy the
        global object at collisionSoundManager, and clear the global pointer. */
     uninstallReplayEventHandler(getCollisionEventPayloadSize);
