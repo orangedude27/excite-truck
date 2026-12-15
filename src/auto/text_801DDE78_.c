@@ -57,11 +57,11 @@ s32 fn_801DDEAC(void) {
 /* Appends one tunable-parameter record (name, unit, value pointer/value, min, max, step) to the garage overlay's entry table. */
 void addTunableParamRecord(s32 name, f32* value, s32 unit, f32 min, f32 max, f32 step) {
     u32* entry;
-    s32 index = sParamCount;
-    entry = &sParamTable[index * 7];
+    s32 index = sTunableParamCount;
+    entry = &sTunableParamTable[index * 7];
     entry[0] = (u32)name;
     entry[1] = (u32)unit;
-    sParamCount = index + 1;
+    sTunableParamCount = index + 1;
     entry[2] = (u32)value;
     *(f32*)&entry[3] = *value;
     *(f32*)&entry[4] = min;
