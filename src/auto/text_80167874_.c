@@ -497,7 +497,7 @@ s32 deleteScalarIfFlagged(s32 object, s32 deleteFlag) {
     return object;
 }
 
-s32 fn_80167E18(s32 object, s32 deleteFlag) {
+s32 deleteScalarObject(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree
      * when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
