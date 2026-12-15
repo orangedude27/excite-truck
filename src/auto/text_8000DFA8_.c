@@ -47,7 +47,7 @@ extern f32 getScreenLayoutVerticalCentre(void);
 extern f32 getLayoutRegionSplitTop(s32);
 extern f32 getLayoutRegionTop(s32);
 extern s32 bigTextFontHandle;
-extern void fn_80234470(void);
+extern void shutdownTextRendering(void);
 extern void releaseFontBlock();
 
 extern s32 gQueuedQuadCount;
@@ -120,7 +120,7 @@ extern s32 lbl_80558A94;
 /* mrModelLoad: load a MODL resource by path (variant/flags select within it) and
  * create its instance; returns the handle mrModelUnload (MRModel_ReleaseModel) releases. */
 extern s32 mrModelCreateFromPath(s32, s32, s32);
-  extern void fn_80234470(void);
+  extern void shutdownTextRendering(void);
   extern s32 bigTextFontHandle;
   extern s32 gUiScaleFactor;
   extern s32 fn_8023441C(void);
@@ -1455,7 +1455,6 @@ extern void fn_8000E3B4(s32);
 extern void fn_8000E874(s32);
 extern void fn_8000EF74(s32);
 #pragma push
-#pragma processor gekko
 #pragma scheduling gekko
 void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     s32 idx;
@@ -2329,7 +2328,7 @@ void fn_8000F158(void) {
        text queue, then clear the cached default UI font handle. */
 #define defaultUiFontHandle  gDefaultUiFont
     releaseFontBlock(bigTextFontHandle);
-    fn_80234470();
+    shutdownTextRendering();
     defaultUiFontHandle = 0;
 #undef defaultUiFontHandle
 }
