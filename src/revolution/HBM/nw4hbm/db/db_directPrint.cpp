@@ -117,6 +117,43 @@ void DirectPrint_Init() {
 
 bool DirectPrint_IsActive() { return sInitialized && sFrameBufferInfo.frameMemory; }
 
+extern "C" void fillDebugRect(s32 x, s32 y, s32 width, s32 height) {
+    s32 right, bottom, startX, startY, cols, rows, row, col;
+    u16 *dest;
+    u32 w, h;
+    s32 endX, endY;
+    if (sFrameBufferInfo.frameMemory == 0)
+        return;
+    w = sFrameBufferInfo.frameWidth;
+    endX = w;
+    if (((w < 0x190) ? 1 : 2) == 2) {
+        x *= 2;
+        width *= 2;
+    }
+    right = x + width;
+    startX = x & (((u32)x >> 31) - 1);
+    if (right <= endX)
+        endX = right;
+    h = sFrameBufferInfo.frameHeight;
+    endY = h;
+    cols = endX - startX;
+    if (((h < 0x12C) ? 1 : 2) == 2) {
+        y *= 2;
+        height *= 2;
+    }
+    bottom = y + height;
+    startY = y & (((u32)y >> 31) - 1);
+    if (bottom <= endY)
+        endY = bottom;
+    rows = endY - startY;
+    dest = (u16 *)(sFrameBufferInfo.frameMemory + sFrameBufferInfo.frameRow * startY * 2 + startX * 2);
+    for (row = 0; row < rows; row++) {
+        for (col = 0; col < cols; col++)
+            *dest++ = 0x1080;
+        dest += sFrameBufferInfo.frameRow - cols;
+    }
+}
+
 void DirectPrint_EraseXfb(int posh, int posv, int sizeh, int sizev) {
     int posEndH, posEndV;
 
