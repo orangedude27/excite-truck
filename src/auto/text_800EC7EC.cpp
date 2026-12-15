@@ -1291,12 +1291,12 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800ECB38(void *self, 
 #pragma push
 #pragma opt_common_subs off
 extern "C" s32 fn_800ECB90(void *arg0, s32 arg1) {
-    extern u8 lbl_803230E8[];
+    extern u8 sSndMemorySoundArchiveCpp[];
     extern void Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv(void *, const void *);
     extern void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(void *, s32);
     extern void SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
     extern void SetStringChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
-    const char *file = (const char *)lbl_803230E8;
+    const char *file = (const char *)sSndMemorySoundArchiveCpp;
     if (arg1 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x43, file + 0x1C);
     }
@@ -1363,13 +1363,13 @@ extern "C" void *OpenStream__Q34nw4r3snd18MemorySoundArchiveCFPviUlUl(void *arch
     return (void *)streamAddr;
 }
 
-extern u8 lbl_803230E8[];
+extern u8 sSndMemorySoundArchiveCpp[];
 extern u8 lbl_8032318C[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char* file, int line, const char* fmt, ...);
 /* Report the nw4hbm warning that MemorySoundArchive could not open an external
  * stream (snd_MemorySoundArchive.cpp line 189), then return failure (null). */
 extern "C" s32 memorySoundArchiveOpenExtStream(void) {
-#define kSourceFile lbl_803230E8
+#define kSourceFile sSndMemorySoundArchiveCpp
 #define kCannotOpenMsg lbl_8032318C
     Warning__Q26nw4hbm2dbFPCciPCce((const char*)kSourceFile, 0xBD, (const char*)kCannotOpenMsg);
     return 0;
@@ -1434,7 +1434,7 @@ extern u8 lbl_803231C0[];
             *(s32 *)((u8 *)stream + 0x18) - offset;
         break;
     default:
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803230E8, 0xEC,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSndMemorySoundArchiveCpp, 0xEC,
                                      (const char *)lbl_803231C0);
     }
 }

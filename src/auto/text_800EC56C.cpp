@@ -675,7 +675,7 @@ extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
 extern "C" s32 fn_800F2824(void *, s32, void *);
 extern "C" s32 fn_800F282C(void *, s32, s32, void *);
 
-extern u8 lbl_803230E8[];
+extern u8 sSndMemorySoundArchiveCpp[];
 extern u8 lbl_8032318C[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char* file, int line, const char* fmt, ...);
 
