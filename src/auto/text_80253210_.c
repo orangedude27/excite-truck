@@ -4,14 +4,14 @@
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern void uiCameraEntryCtor(void);
-extern int lbl_8055F2F0;
+extern int sUiCameraDtorRecord;
 extern char gUiCameraTable[];
 #pragma scheduling invalid_target
 void initUiCameraTable(void) {
     /* Initialize the subsystem state and construct its fixed-size object array. */
     #define InitSubsystemState fn_8000D838
     #define ConstructArray     fn_8002F53C
-    #define gSubsystemState    lbl_8055F2F0
+    #define gSubsystemState    sUiCameraDtorRecord
     #define gObjectArray       gUiCameraTable
     #define ObjectCtor         uiCameraEntryCtor
 
