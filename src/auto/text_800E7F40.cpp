@@ -4149,10 +4149,10 @@ extern "C" void *fn_800E80B8(void *reader, const void *bank) {
     return reader;
 }
 
-extern "C" int deleteSoundCppObject(int object, int deleteFlag) {
+/* CodeWarrior deleting-dtor helper for nw4hbm snd: frees the element through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" int deleteSoundCppObject(int element, int flag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668();
-    return object;
+    if (element != 0 && flag > 0) fn_80128668();
+    return element;
 }
 
 void *nw4hbm::snd::detail::Bank::NoteOn(const nw4hbm::snd::detail::NoteOnInfo &noteInfo) const {
