@@ -271,7 +271,7 @@ extern "C" void *placedObjectList;
 extern "C" void *gResourceOwnerList;
 extern "C" {
 
-extern u8 lbl_8033B1EC[];
+extern u8 sObjectPropertiesName[];
 extern u8 lbl_8033B210[];
 extern u8 lbl_8033B024[];
 extern u32 placedObjectCreators[8];
@@ -1460,7 +1460,7 @@ extern "C" s32 isDynoNode(void *node) {
 }
 
 extern "C" s32 isNodeNamedObjectProperties(void *node) {
-#define kObjectPropertiesName lbl_8033B1EC
+#define kObjectPropertiesName sObjectPropertiesName
     /* Returns nonzero when the node's virtual name is "object_properties" (case-insensitive). */
     struct NameNode { virtual const char *getName(); };
     return stricmp(((NameNode *)node)->getName(), (const char *)kObjectPropertiesName) == 0;
