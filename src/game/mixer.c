@@ -559,7 +559,7 @@ enum SoundTimerState {
 /* RealName: SoundTimer_Start — begins/restarts a sound timer: record the current
  * millisecond count (kernel clock KERNEL_GetTimeMs) as its start time (+4) and set
  * the state to running (1) at +8. This layout is shared by the nearby timer helpers. */
-/* SoundTimer_Start: begin/restart a sound timer by stamping its start time at +4 with the kernel millisecond clock (KERNEL_GetTimeMs) and setting its state to running (1) at +8. */ void fn_80209310(void *timer) {
+/* SoundTimer_Start: begin/restart a sound timer by stamping its start time at +4 with the kernel millisecond clock (KERNEL_GetTimeMs) and setting its state to running (1) at +8. */ void soundTimerStart(void *timer) {
 #define startTime ((int *)((char *)timer + 4))
 #define state ((int *)((char *)timer + 8))
     *startTime = KERNEL_GetTimeMs();
@@ -568,7 +568,7 @@ enum SoundTimerState {
 #undef startTime
 }
 
-/* Start/restart a sound timer (same layout as fn_80209310 and the checker checkSoundTimer): stamp the start time at +4 with KERNEL_GetTimeMs and set the state to running (1) at +8. */ void startSoundTimer(void *timer) {
+/* Start/restart a sound timer (same layout as soundTimerStart and the checker checkSoundTimer): stamp the start time at +4 with KERNEL_GetTimeMs and set the state to running (1) at +8. */ void startSoundTimer(void *timer) {
 #define startTime ((int *)((char *)timer + 4))
 #define state ((int *)((char *)timer + 8))
     /* Initialize a timed object: record the current time as its start and set its state to 1 (running). */
