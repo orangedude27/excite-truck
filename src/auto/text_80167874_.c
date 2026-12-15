@@ -11,7 +11,7 @@
  * group covers the records [recordStart, recordStart + recordCount) of the
  * pool.  fn_80168104 skips a group while `active` is clear. */
 struct GroupEntry {
-    s32 id;          /* +0x00: group id, matched by enablePickupGroup / fn_801688FC */
+    s32 id;          /* +0x00: group id, matched by enablePickupGroup / disablePickupGroup */
     u8 active;       /* +0x04: group takes part in the update */
     u8 pad_05[3];
     f32 x;           /* +0x08: group centre, used for the distance test */
@@ -890,7 +890,7 @@ void enablePickupGroup(s32 groupId) {
     /* Switch on every group of the scene object manager (gPickupManager) whose
      * id matches groupId: set the active byte (+4) of each matching 0x20-byte
      * GroupEntry, which lets fn_80168104 update its records again.
-     * fn_801688FC(1) is the counterpart that switches them off. */
+     * disablePickupGroup(1) is the counterpart that switches them off. */
     u8 *base = (u8 *)gPickupManager + 0x20000; /* manager + 0x20000 */
     s32 i = 0;
     s32 offset = 0;
@@ -905,7 +905,7 @@ void enablePickupGroup(s32 groupId) {
     }
 }
 
-void fn_801688FC(s32 arg0) {
+void disablePickupGroup(s32 arg0) {
     /* Clear the active flag (byte at +4) on all 0x20-byte records whose id matches arg0. */
     u8 *base = (u8 *)gPickupManager + 0x20000;
     s32 i = 0;

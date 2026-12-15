@@ -2938,7 +2938,7 @@ s32 deleteTextEntryRecord(s32 object, s32 deleteFlag) {
 
       extern void fn_80128668();
 extern void fn_8016783C(void *arg0);
-extern void fn_801688FC(s32 arg0);
+extern void disablePickupGroup(s32 arg0);
 extern void updatePickups(void);
 extern void deactivateAllModelEntries(void);
 extern void *memset(void *arg0, s32 arg1, s32 arg2);
@@ -3397,7 +3397,7 @@ s32 deleteTextEntryRecord(s32, s32);
     fn_8016783C(object);
     if (master->coinEnabled != 0) {
         memset(master->coinRecords, 0, sizeof(master->coinRecords));
-        fn_801688FC(1);
+        disablePickupGroup(1);
         updatePickups();
     }
     deactivateAllModelEntries();
