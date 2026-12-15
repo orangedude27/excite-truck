@@ -387,11 +387,11 @@ int getReplayQueueFrameTick(int queueState) {
 int getPreviousReplayFrameTick(int arg0);
 
 #pragma scheduling invalid_target
-int isTickAtOrAfterReplayBase(int queue, int tick) {
+/* Return whether tick has reached the current replay frame's base tick (tick vs the frame tick reported by getPreviousReplayFrameTick for the queue). */ int isTickAtOrAfterReplayBase(int queue, int tick) {
     /* Return whether tick has reached the current replay frame's base tick: test it against the frame tick reported for the queue (getPreviousReplayFrameTick). */
     int frameTick = (int)getPreviousReplayFrameTick(queue);
-    int tickCopy = tick;
-    return tickCopy >= frameTick;
+    int currentTick = tick;
+    return currentTick >= frameTick;
 }
 /* Return the tick of the ReplayFrame before the replay queue's current frame (the first field of that frame in the FramePool). */ int getPreviousReplayFrameTick(int queueState) {
     /* Return the tick of the replay frame at the queue's adjusted current index (its previous/current frame): the first field of that frame in the FramePool. */
