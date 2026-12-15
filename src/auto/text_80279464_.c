@@ -1,10 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-/* Race-event bootstrap reset: clear the four controller entries (fn_80279370),
+/* Race-event bootstrap reset: clear the four controller entries (resetAllCarTableRecords),
  * then zero the event table (clearCarSetupTweakTable). The callback argument is unused. */
 void fn_80279464(void* unused) {
-    clearCarSetupTweakTable(fn_80279370(unused));
+    clearCarSetupTweakTable(resetAllCarTableRecords(unused));
 }
 
 extern void* fn_80279D3C(void*);

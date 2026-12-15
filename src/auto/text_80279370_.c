@@ -22,7 +22,7 @@ extern float lbl_805640E4;  /* 35.0f */
 void resetCarTableRecord(int index);
 /* Reset all four 0xA0-byte records in the global table to their defaults by
  * initializing each one in turn. */
-void fn_80279370(void) {
+void resetAllCarTableRecords(void) {
 #define InitEntry resetCarTableRecord
     int index;
 
