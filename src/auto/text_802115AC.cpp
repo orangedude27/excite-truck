@@ -1974,7 +1974,7 @@ extern "C" char sNoActiveWindowMessage[];
 extern "C" char lbl_8033D268[];
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_802149FC(s32 fileName) {
+extern "C" void loadTransitionOut(s32 fileName) {
 #define TRANSIT_DIR_OUT lbl_8033D268
     char path[0x64];
     /* RealName: LoadTransitionOut - build "transout\<name>" from fileName

@@ -230,7 +230,7 @@ extern int setActiveWindowMenuIndex();
 
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern void fn_802149C4(int);
-extern void fn_802149FC(int);
+extern void loadTransitionOut(int);
 extern int fn_8024C524(void);
 extern int selectIdentSlotForUse(int);
 extern int lbl_802FA538[];
@@ -363,7 +363,7 @@ unsigned int fn_8024C768(void)
     if (var_r16 == (-1))
     {
       lbl_8055F2CC = 1;
-      fn_802149FC(args[0]);
+      loadTransitionOut(args[0]);
     }
     else
     {
