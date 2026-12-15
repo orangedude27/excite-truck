@@ -1778,12 +1778,12 @@ extern s32 handleGlobalKeyInput(void);
     return ptr;
 }
 
-s32 destroyObjectIfCounted(s32 value, s32 count) {
+/* Returns ptr untouched; when ptr is non-null and count is positive it frees the object through fn_80128668 (MemFreeRing(ptr, 3)). */ s32 destroyObjectIfCounted(s32 ptr, s32 count) {
     /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
-    if (value != 0 && count > 0) {
+    if (ptr != 0 && count > 0) {
         fn_80128668();
     }
-    return value;
+    return ptr;
 }
 
 /* Returns ptr untouched; when ptr is non-null and shouldDelete is positive it releases the object through MemFreeRing(object, 3) (free call takes the object implicitly in r3). */ s32 destroyObjectOnDeleteRequest(s32 ptr, s32 shouldDelete) {
