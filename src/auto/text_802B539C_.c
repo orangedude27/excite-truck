@@ -63,7 +63,7 @@ int loadUMatTexture(int textureItem) {
 /* Release the cached texture handle at *handleSlot if set, then mark the slot as no texture (-2). */
 void releaseTextureSlot(int *handleSlot) { int handle = *handleSlot; if (handle != -2) { releaseTextureRef(handle); *handleSlot = -2; } }
 
-__declspec(section ".sdata") extern const char lbl_8055CE10[];
+__declspec(section ".sdata") extern const char sIncludeName[];
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
@@ -73,7 +73,7 @@ extern "C" int itemIsInclude(void *item) {
     public:
         virtual const char *getName();
     };
-    return stricmp((char *)&lbl_8055CE10, ((UMatNamedItem *)item)->getName()) == 0;
+    return stricmp((char *)&sIncludeName, ((UMatNamedItem *)item)->getName()) == 0;
 }
 #pragma cplusplus on
 extern "C" int itemIsGlobalParameters(void *arg0) {
