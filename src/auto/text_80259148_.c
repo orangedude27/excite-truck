@@ -346,7 +346,7 @@ void *destroyAchievementDialog(void *dialog, int shouldFree) {
     return dialog;
 }
 
-int fn_80259700(int object, int deleteFlag) {
+int freeObjectWhenDeleting4(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0)
         fn_80128668((void *)object);
