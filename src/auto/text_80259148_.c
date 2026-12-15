@@ -65,7 +65,7 @@ extern "C" void registerAchievementSounds(void) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void fn_802591D8(void) {
+extern "C" void destroyAchievementBannerSingleton(void) {
     /* RealName: DestroyAchievementBannerSingleton (destroys the global banner object at achievementBanner and clears it). */
     class AchievementBanner {
     public:
@@ -960,7 +960,7 @@ void fn_8025A204(void) {
         index++;
         entry += 2;
     } while (index < 7);
-    fn_802591D8();
+    destroyAchievementBannerSingleton();
 }
 #pragma pop
 
@@ -1073,7 +1073,7 @@ void fn_8025A50C(void) {
         default: ((void (*)(const char *, ...))Abend_Panic)(lbl_80344FE0, result); break;
         }
     }
-    ((void (*)(void))fn_802591D8)();
+    ((void (*)(void))destroyAchievementBannerSingleton)();
 }
 #pragma pop
 #pragma cplusplus on
