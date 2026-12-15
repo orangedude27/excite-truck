@@ -1587,7 +1587,7 @@ void drawPicture(s32, s32, float, float, float);
 #pragma pop
 
 /* UI element that waits for a controller to become ready: a countdown it restarts
- * from 2 seconds (fn_80248BD0) and holds while that controller is ready, then runs
+ * from 2 seconds (restartControllerWaitCountdown) and holds while that controller is ready, then runs
  * down -- showing UI group 0x1E -- until it closes the screen through requestFadeResult
  * (per-frame update updateControllerWaitCountdown, confirm handler handleControllerWaitConfirm). */
 typedef struct ControllerWait {
@@ -1605,7 +1605,7 @@ typedef struct ControllerWait {
  * seconds and sample the watched controller's ready flag (rjoy state record
  * +0x124, RjoyIsReady) once.  The per-frame update updateControllerWaitCountdown holds the timer
  * here while the controller stays ready and counts it down once it is not. */
-void fn_80248BD0(ControllerWait *wait) {
+void restartControllerWaitCountdown(ControllerWait *wait) {
     wait->timer = COUNTDOWN_SECONDS;
     wait->ready = RjoyIsReady(wait->controllerIndex);
 }
