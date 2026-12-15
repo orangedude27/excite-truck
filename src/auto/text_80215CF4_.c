@@ -7,7 +7,7 @@ extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void initLocalizedMessage(void *, void *);
 extern void initFloatGauge(void *, void *, float, float, float, float, float);
-extern void fn_80215EA8(void), fn_80215EC4(void), fn_80215F04(void), freeGlobalCppObjectOnDeleteFlag(void), fn_80215F5C(void);
+extern void fn_80215EA8(void), fn_80215EC4(void), fn_80215F04(void), freeGlobalCppObjectOnDeleteFlag(void), destroyFloatGauge(void);
 extern char lbl_8033D678[], lbl_8033D684[], lbl_8033D6F0[], lbl_80490510[];
 extern int lbl_8055B840, lbl_8055B848, lbl_8055B850, lbl_8055B858, lbl_8055EEF8;
 extern int lbl_8055EF00, lbl_8055EF04;
@@ -82,7 +82,7 @@ extern "C" void fn_80215CF4(void) {
     initLocalizedMessage(bss_138, &lbl_8055B858);
     initLocalizedMessage(bss_144, lbl_8033D684);
     initFloatGauge(bss_160, lbl_8055EF50, lbl_80563434, lbl_80563454, lbl_80563450, lbl_80563434, lbl_80563450);
-    __register_global_object(bss_160, &fn_80215F5C, bss_150);
+    __register_global_object(bss_160, &destroyFloatGauge, bss_150);
     bss_18C.f0 = 0;
     bss_18C.f4 = -1;
     bss_18C.f8 = 0;

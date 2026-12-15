@@ -115,7 +115,7 @@ s32 freeGlobalCppObjectOnDeleteFlag(s32 value, s32 count) {
 }
 
 /* If value is non-zero and count is positive, perform a side-effect callback; return value unchanged. */
-s32 fn_80215F5C(s32 value, s32 count) {
+s32 destroyFloatGauge(s32 value, s32 count) {
     if (value != 0 && count > 0) {
         fn_80128668();
     }
