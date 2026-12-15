@@ -524,10 +524,10 @@ void fn_801662FC(void)
 {
   unsigned char flag;
   unsigned char count;
-  count = (((lbl_8055E330 & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-  lbl_8055E330 = ((char) count) + 1;
-  flag = ((((unsigned char) count) == 255) ^ 0) & 0xFFFFFFFFFFFFFFFFu;
-  lbl_8055E329 = (unsigned char) flag;
+  count = lbl_8055E330;
+  flag = (unsigned char)((volatile unsigned int)__cntlzw(count - 0xff) >> 5);
+  lbl_8055E330 = count + 1;
+  lbl_8055E329 = flag;
   if (flag && lbl_8055E328)
   {
     if (!(((float) __fabs(lbl_8055E31C - lbl_805618D0)) <= s_floatEpsilon))
@@ -754,7 +754,7 @@ extern void fn_801662FC(void);
 extern float evalFloatRamp(void *);
 extern void fn_80166E54(void *);
 extern void retargetFloatRamp(float *, float);
-extern void fn_80166F3C(float *);
+extern void setRandomGateTime(float *);
 extern int fn_80166F78(float *);
 extern float samplePingPongLfo(float *);
 extern void updateEffectEntry(void *, void **);
@@ -833,7 +833,7 @@ extern "C" void fn_80166A24(void)
       if (fn_80166F78((float *) (temp_r31 + 0x1C)))
       {
         firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
-        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
+        ((void (*)(float *, float, float)) setRandomGateTime)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
         amount = remapRange(*((float *) (&gTuningParams)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
         active = (time > (*((float *) (params + 0x18)))) && (time < (*((float *) (params + 0x1C))));
         temp_r31[5] = active;
@@ -863,7 +863,7 @@ extern "C" void fn_80166A24(void)
         {
           ((Dummy8016707C *) getSceneCallbackSingleton())->v5(*((int *) temp_r31), 0);
         }
-        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x20), lbl_805618EC, lbl_805618E0);
+        ((void (*)(float *, float, float)) setRandomGateTime)((float *) (temp_r31 + 0x20), lbl_805618EC, lbl_805618E0);
       }
       if (active)
       {
@@ -971,7 +971,7 @@ void fn_80166E54(void *state) {
   }
 }
 
-void fn_80166F3C(float *out) {
+void setRandomGateTime(float *out) {
 #define gClock gameClock
     /* Store the global clock plus a slot-3 random offset; the caller passes the offset range in the incoming float argument registers. */
     *out = gClock + ((float (*)(int))randFloatInRange)(3);
