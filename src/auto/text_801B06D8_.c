@@ -1354,8 +1354,9 @@ extern "C" void queryActiveDeityNode(void *node, s32 paramA, s32 paramB, s32 *ou
 }
 #pragma cplusplus on
 extern "C" void evaluateActiveDeityNode(void *deitySlot, s32 nodeIndex, s32 value, s32 *result) {
-    /* Ask the active deity/AI-truck controller to evaluate a track node for the
-     * given 0x80-byte deity slot, returning its outcome through *result. */
+    /* Clear the result, then — when the active deity/AI-truck controller exists — ask it
+     * (vtable slot +0x10) to evaluate a track node for the given 0x80-byte deity slot:
+     * node id at +0x60, scratch area at +0x7C, outcome written to *result. */
     *result = 0;
     if (sSubtaskManager == 0) {
         return;
