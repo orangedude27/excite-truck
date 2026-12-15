@@ -433,7 +433,7 @@ extern "C" void setWsdPlayerSurroundPan2Atomic(void* wsdPlayer, float surroundPa
     OSRestoreInterrupts(level);
 }
 
-extern "C" void fn_80100A08(void* player, float value) {
+extern "C" void setWsdPlayerLpfFreqAtomic(void* player, float value) {
     /* Set the float field at offset 0x40 on this player with interrupts disabled. */
     int level = OSDisableInterrupts();
     *(float*)((char*)player + 0x40) = value;
