@@ -114,7 +114,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
     extern void __array_delete(void *, void *, s32, s32);
     extern void fn_80255758(void *, s32);
-    extern void fn_80018B24(void);
+    extern void carStatsShutdown(void);
     extern void freeCarClassObjects(void);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern s32 fn_80128314(s32);
@@ -337,7 +337,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     releaseTextureRef(*(s32 *)(m.screen + 0x20));
     __array_delete(m.res, MRollStatLabel_deletingDestructor, 0x28, 5);
     fn_80255758(m.work, -1);
-    fn_80018B24();
+    carStatsShutdown();
     freeCarClassObjects();
     *out = *(*(bool *)(g + 0x1c) ? (s32 *)(g + 0x18 + idx * 16 + 0x10) : (s32 *)(g + 0x18 + idx * 16 + 0x8));
     return result != -1;
@@ -1135,7 +1135,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     extern s32 getInputNibble(void);
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
     extern void __array_delete(void *, void *, s32, s32);
-    extern void fn_80018B24(void);
+    extern void carStatsShutdown(void);
     extern void freeCarClassObjects(void);
     extern void fn_80255758(void *, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
@@ -1287,7 +1287,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
         i++;
     }
     freeCarClassObjects();
-    fn_80018B24();
+    carStatsShutdown();
     *(void **)(stack+0x180)=sDescriptorUiVtable;
     object = *(void **)(stack+0x308);
     if (object) {

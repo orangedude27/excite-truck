@@ -134,7 +134,7 @@ s32 findCarStatsRecord(const char *chassisName) {
 /* RealName: CarStats_Shutdown (see the comment in the body). */
 #pragma cplusplus reset
 
-void fn_80018B24(void) {
+void carStatsShutdown(void) {
     /* RealName: CarStats_Shutdown
      * Tears down the car stats table that fn_8001880C built out of the
      * "car_stats.val" parameter file: marks the table unused, frees the
