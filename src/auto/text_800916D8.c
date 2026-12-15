@@ -4423,7 +4423,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
     extern void fn_80070954(u32, void *, u16);
     extern void rfc_send_disc();
     extern void rfc_port_closed(void *);
-    extern void fn_8009578C(void *);
+    extern void rfc_spend_tx_credit(void *);
     extern void rfc_send_ua();
     extern void Port_TimeOutCloseMux(void *);
 
@@ -4458,7 +4458,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
             *(u16 *)((u8 *)p_data + 6) = 0;
         }
         rfc_send_buf_uih(*(void **)(port + 0x6C), port[0xD], p_data);
-        fn_8009578C(p_port);
+        rfc_spend_tx_credit(p_port);
         return;
 
     case 1:
@@ -4816,7 +4816,7 @@ extern char lbl_80319F04[];
 #define PORT_FC_CREDIT          2       /* port_int.h: credit based flow control */
 
 extern char lbl_80319F28[];             
-#define rfc_dec_credit fn_8009578C /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
+#define rfc_dec_credit rfc_spend_tx_credit /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
 
 
 extern char lbl_80319F40[];

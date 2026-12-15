@@ -4062,8 +4062,8 @@ extern char lbl_80319F28[];             /* "rfc_inc_credit:%d" */
 extern void rfc_inc_credit(struct t_port_info *p_port, u8 credit);
 
 
-#define rfc_dec_credit fn_8009578C /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
-extern void fn_8009578C(void *arg0);
+#define rfc_dec_credit rfc_spend_tx_credit /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
+extern void rfc_spend_tx_credit(void *arg0);
 
 
 extern void rfc_check_send_cmd(void *p_mcb, void *p_cmd);

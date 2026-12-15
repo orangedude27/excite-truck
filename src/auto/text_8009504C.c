@@ -23913,7 +23913,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
     extern void fn_80070954(u32, void *, u16);
     extern void rfc_send_disc();
     extern void rfc_port_closed(void *);
-    extern void fn_8009578C(void *);
+    extern void rfc_spend_tx_credit(void *);
     extern void rfc_send_ua();
     extern void Port_TimeOutCloseMux(void *);
 
@@ -23948,7 +23948,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
             *(u16 *)((u8 *)p_data + 6) = 0;
         }
         rfc_send_buf_uih(*(void **)(port + 0x6C), port[0xD], p_data);
-        fn_8009578C(p_port);
+        rfc_spend_tx_credit(p_port);
         return;
 
     case 1:
@@ -25508,8 +25508,8 @@ void rfc_inc_credit(struct t_port_info *p_port, u8 credit) {
         PORT_FlowInd(*(void **)((u8 *)p_port + PORT_MCB), *((u8 *)p_port + PORT_DLCI), 1);
 }
 
-#define rfc_dec_credit fn_8009578C /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
-void fn_8009578C(void *arg0) {
+#define rfc_dec_credit rfc_spend_tx_credit /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
+void rfc_spend_tx_credit(void *arg0) {
     /* After sending a UIH frame, spend one TX credit; if none remain, stop sending until more arrive. */
     void *mcb = *(void **)((u8 *)arg0 + PORT_MCB);
     u16 credit;
