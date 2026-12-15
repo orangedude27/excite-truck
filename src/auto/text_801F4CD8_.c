@@ -1972,7 +1972,7 @@ int fn_801F7970(int object, int shouldDelete) {
 }
 
 extern int fn_80128668(void);
-int deleteObjectAndReturnIfFlagSet(int object, int deleteFlag) {
+/* Deleting-destructor helper: free the object with MemFree when the delete flag is set, then return the object. */ int deleteObjectAndReturnIfFlagSet(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
