@@ -5031,7 +5031,7 @@ void UUSB_Close(void *unused) {
     /* Close the USB HCI transport: clear the control-block state inside a
      * critical section, drain and free every queued ACL/SCO buffer, then hand
      * the device to the async close routine with its completion callback. */
-    gkiDisable();
+    fn_8006EBAC();
     uusbControl.state = 0;
     gkiEnable();
     if (uusbControl.acl_q.count != 0) {
