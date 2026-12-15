@@ -48,7 +48,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern s32 hudFrameTickMs;
 extern f32 hudFrameDeltaSeconds;
 extern void updateHudFrameDelta(void);
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern f32 lbl_80560130;
@@ -1587,7 +1587,7 @@ void runSceneUpdate(void) {
     ((f32 *)gSessionState)[SESSION_GAME_TIME_WORD] = ((f32 (*)(void))getGameTimeSeconds)();
     ((s32 *)gSessionState)[SESSION_RACER_COUNT_WORD] = ((s32 (*)(void))GetRacerCount)();
 
-    fn_80230B5C(matrix);
+    initDefaultViewMatrix(matrix);
     DrawList_loadMatrix(matrix);
 
     racerCount = ((s32 *)gSessionState)[SESSION_RACER_COUNT_WORD];
@@ -1637,7 +1637,7 @@ extern "C" void updateSessionCarInfo(void) {
     u32 *session;
     u32 **sessionPtr;
     updateHudFrameDelta();
-    fn_80230B5C(viewMatrix);
+    initDefaultViewMatrix(viewMatrix);
     DrawList_loadMatrix(viewMatrix);
     setCameraProjection(lbl_80560130, constFloat1000, lbl_8056019C);
     session = (u32 *)gSessionState;

@@ -85,7 +85,7 @@ int fn_802446F8(int object, int deleteFlag) {
     char displayListBuffer[56];
 
     __AXDSPInitCallback_800216B8();
-    fn_80230B5C(displayListBuffer);
+    initDefaultViewMatrix(displayListBuffer);
     beginUIFrame(displayListBuffer);
     drawFullscreenQuad(0xFF000000);
     fn_800216C8();

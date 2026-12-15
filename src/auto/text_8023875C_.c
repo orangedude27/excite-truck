@@ -17,7 +17,7 @@ extern unsigned char gTextPassActive;
 __declspec(section ".sdata") extern unsigned int sScreenWidth;
 __declspec(section ".sdata") extern unsigned int sScreenHeight;
 extern int releaseFontBlock(void);
-extern int fn_80230B5C(void *);
+extern int initDefaultViewMatrix(void *);
 extern int setCameraProjection(float, float, float);
 extern int DrawList_loadMatrix(void *, unsigned int, float);
 extern int fn_8012C33C(int);
@@ -102,7 +102,7 @@ void fn_80238920(void) {
     float viewMatrix[12];
 
     setCameraProjection(1.0f, sOverlayFarClip, sOverlayFov);
-    fn_80230B5C(&viewMatrix[0]);
+    initDefaultViewMatrix(&viewMatrix[0]);
     viewMatrix[11] = (float)(-((int)sScreenWidth / 2)) / lbl_8055FC88;
     ((void (*)(void *))DrawList_loadMatrix)(&viewMatrix[0]);
     text_pass_active = 1;

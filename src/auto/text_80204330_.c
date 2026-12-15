@@ -8,7 +8,7 @@ struct Text80204 {
     float unk_0x10;
     int unk_0x14, color, unk_0x1c;
 };
-extern void fn_80230B5C(void *), DrawList_loadMatrix(void *);
+extern void initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void flushQueuedDrawing(void), drawEntryText(void);
 extern int copyPadStateRecord(void *, int);
@@ -149,7 +149,7 @@ extern "C" int fn_802044E8(void) {
  char *area, *entry;
  int start, count, result, end, i;
  float step;
- fn_80230B5C(matrix);
+ initDefaultViewMatrix(matrix);
  DrawList_loadMatrix(matrix);
  setCameraProjection(lbl_80563168, lbl_80563170, lbl_80563188);
  ((Gui80204 *)lbl_8055ED44)->v5();

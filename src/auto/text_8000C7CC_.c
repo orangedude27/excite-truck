@@ -12,7 +12,7 @@ extern void fn_8000CD24(void);
 extern u32 isMenuSlotSelectable(s32);
 extern s32 fn_8000C840(void);
 extern char lbl_80558A7C[];
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void drawSolidQuad(s32, f32, f32, f32, f32);
@@ -263,7 +263,7 @@ extern "C" void fn_8000D1DC(void) {
     if (menuFrameCallback != 0) {
         ((void (*)(void))(u32)menuFrameCallback)();
     }
-    fn_80230B5C(matrix);
+    initDefaultViewMatrix(matrix);
     DrawList_loadMatrix(matrix);
     setCameraProjection(lbl_80560218, lbl_8056021C, lbl_80560220);
     drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
@@ -468,7 +468,7 @@ done:
 #undef SlotIsEnabled
 }
 
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void drawSolidQuad(s32, f32, f32, f32, f32);
@@ -502,7 +502,7 @@ register u8 *base = lbl_802FC058;
 register s32 *labelp;
 register s32 i, selected;
 register s32 *obj;
-fn_80230B5C(matrix);
+initDefaultViewMatrix(matrix);
 DrawList_loadMatrix(matrix);
 setCameraProjection(lbl_80560218, lbl_8056021C, lbl_80560220);
 drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);

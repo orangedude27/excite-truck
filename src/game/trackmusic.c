@@ -1027,7 +1027,7 @@ void AXFXSetHooks_80210950(void *allocHook, void *freeHook) {
 #undef s_AXFXFree
 
 #pragma cplusplus on
-extern "C" void fn_80230B5C(void *);
+extern "C" void initDefaultViewMatrix(void *);
 extern "C" void DrawList_loadMatrix(void *);
 extern "C" void setCameraProjection(float, float, float);
 extern "C" void drawSolidQuad(unsigned int, float, float, float, float);
@@ -1105,7 +1105,7 @@ extern "C" void fn_8021095C(void) {
     if (lbl_8055EEDC != 0) {
         ((void (*)(void))lbl_8055EEDC)();
     }
-    fn_80230B5C(matrix);
+    initDefaultViewMatrix(matrix);
     DrawList_loadMatrix(matrix);
     setCameraProjection(lbl_80563404, lbl_80563408, lbl_8056340C);
     drawSolidQuad(0x7F000000, lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C);

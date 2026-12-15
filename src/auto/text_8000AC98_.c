@@ -7,7 +7,7 @@ extern float lbl_805601FC, lbl_80560204;
 extern unsigned char gAudioHooksEnabled;
 extern int handleVolumeMenuEvent(int, int);
 extern void AXFXSetHooks_8020DE10(void (*)(void), int, unsigned char);
-extern int fn_80230B5C(int *);
+extern int initDefaultViewMatrix(int *);
 extern int DrawList_loadMatrix(int *);
 extern int setCameraProjection(float, float, float);
 extern int drawShadowedText(int, int, int *, float, float, float);
@@ -1113,7 +1113,7 @@ extern void runGameLoop(void *, int);
 /* Draw the "DEMO" overlay: default view matrix, load it, apply the demo camera projection, shadowed text, then flush queued drawing and reset alpha. */ void drawDemoOverlayScreen(void) {
     char viewMatrix[0x38];
 
-    fn_80230B5C((int *)viewMatrix);
+    initDefaultViewMatrix((int *)viewMatrix);
     DrawList_loadMatrix((int *)viewMatrix);
     setCameraProjection(lbl_805601F8, lbl_805601FC, lbl_80560200);
     ((int (*)(int, int, const char *, ...))drawShadowedText)(-0x100, 9, (const char *)&lbl_80558A48,
@@ -1125,7 +1125,7 @@ extern void runGameLoop(void *, int);
 #pragma scheduling on
 int handleSettingCommand(int, int, int);
 extern float lbl_805601FC, lbl_80560204;
-int fn_80230B5C(int *);
+int initDefaultViewMatrix(int *);
 int DrawList_loadMatrix(int *);
 int setCameraProjection(float, float, float);
 int drawShadowedText(int, int, int *, float, float, float);

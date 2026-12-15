@@ -86,7 +86,7 @@ extern void boundedSprintf(void*, ...);
   extern unsigned char gTipsZoomActive;
   extern void beginUIFrame(void*);
   extern void fn_80230B38(void*);
-  extern void fn_80230B5C(void*);
+  extern void initDefaultViewMatrix(void*);
   extern void fn_800209A0(int, float);
 void loadTipsOverlayResources(void);
 void drawTipsLoadingText(int);
@@ -1200,7 +1200,7 @@ int soundRunPendingRequest(void) {
     char buffer[0x38];
 
     if (s_pendingDspRequest != 0) {
-        fn_80230B5C(buffer);
+        initDefaultViewMatrix(buffer);
         beginUIFrame(buffer);
         switch (s_pendingDspRequest) {
         case 2:

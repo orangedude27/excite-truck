@@ -224,7 +224,7 @@ void fn_801DE150(void) {
 
 }
 
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void hudSetEntryText(void *, const char *, ...);
@@ -273,7 +273,7 @@ extern "C" void fn_801DE154(void) {
     DbgRec *p;
     f32 thr, lim, off;
     fn_801DDF0C();
-    fn_80230B5C(pad);
+    initDefaultViewMatrix(pad);
     DrawList_loadMatrix(pad);
     setCameraProjection(lbl_80562BD0, lbl_80562BD4, lbl_80562BD8);
     ((Gui *)lbl_8055E9C0)->v5();

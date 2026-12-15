@@ -95,7 +95,7 @@ extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void updateFrameData(void);
 extern void requestCameraMode(s32, s32, s32);
 extern void updateGameFrame(s32, s32);
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void fn_80012624(float);
@@ -594,7 +594,7 @@ void fn_80008F98(void)
     fn_802C87B4(0, 0, sScreenWidth, sScreenHeight);
     fn_801E81B8(1, 0);
     fn_802C87B4(0, 0, sScreenWidth, sScreenHeight);
-    fn_80230B5C((void *) tmp);
+    initDefaultViewMatrix((void *) tmp);
     fn_802C8638((void *) tmp);
     fn_802C974C(lbl_805601B8, lbl_805601D4, lbl_805601D8);
     spC = var_f27;
@@ -1048,7 +1048,7 @@ skip16:
         updateGameFrame(1, 0);
         KERNEL_GetTimeMs();
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-        fn_80230B5C(view);
+        initDefaultViewMatrix(view);
         DrawList_loadMatrix(view);
         setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
         if (var22 != 0) {

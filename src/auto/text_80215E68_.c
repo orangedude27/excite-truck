@@ -27,7 +27,7 @@ extern s32 drawUiWindowGroups(void);
 extern s32 sScreenWidth, sScreenHeight;
 extern void updateActiveUiWidgets(void);
 extern void UiMenu_RenderChildren(void *);
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void fn_8023108C(s32);
 extern void DrawList_loadMatrix(void *);
 extern void setSavedFadeColor(u32);
@@ -196,7 +196,7 @@ void fillRectOnCanvas(void *rect, s32 canvasState) {
 }
 
 extern s32 UiMenuGroup_QueryPressedOrHovered();
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void gxDrawPictureAt(s32, s32, f32, f32, f32);
@@ -232,7 +232,7 @@ s32 drawUiPointerPicture(void)
     goto done;
   }
   setCameraProjection(lbl_80563468, lbl_8056346C, lbl_80563470);
-  fn_80230B5C(scratch);
+  initDefaultViewMatrix(scratch);
   DrawList_loadMatrix(scratch);
   a = (f32)(sPointerScreenX ^ 0x80000000u);
   a -= lbl_80563474;
@@ -321,7 +321,7 @@ s32 drawUiWindowGroups(void)
     {
       obj = (u8 *) (*p);
       DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-      fn_80230B5C(matrix);
+      initDefaultViewMatrix(matrix);
       setCameraProjection(lbl_80563468, lbl_8056346C, lbl_80563470);
       raw = *((u32 *) (obj + 0x454));
       x = -((f32) ((s32) raw));

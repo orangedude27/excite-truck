@@ -2228,7 +2228,7 @@ void updateDebugViewerFrame(void) {
 extern char gDrawModelFlag;
 extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
-extern void fn_802B773C(void), DrawModelInstance(s32), fn_80230B5C(void *), DrawList_loadMatrix(void *);
+extern void fn_802B773C(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), fn_802B86F8(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
 extern void fn_802B7D4C(void), setupAdvancedDebugView(void), fn_802B7D1C(void), fn_802B7CF0(void);
 extern void fn_8001123C(s32), flushQueuedDrawing(void);
@@ -2252,7 +2252,7 @@ extern "C" void updateDebugViewer(void) {
     if (uiFrame != 0) {
         if ((u32)(viewMode - 2) <= 1U) fn_802B773C();
         if ((u8)modelFlag != 0 && modelHandle != -1) DrawModelInstance(modelHandle);
-        fn_80230B5C(viewMatrix); DrawList_loadMatrix(viewMatrix);
+        initDefaultViewMatrix(viewMatrix); DrawList_loadMatrix(viewMatrix);
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
         fn_802B86F8(); updateCurrentMaterialLabel();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();

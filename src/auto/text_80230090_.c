@@ -426,7 +426,7 @@ void fn_80230B38(void* alarm) {
 /* RealName: InitDefaultViewMatrix
  * Fill a 12-float (3x4) camera/view matrix with identity rotation and the
  * default Z translation: out[0,4,8] = 1.0, out[11] = -365.0, the rest 0.0. */
-void fn_80230B5C(void *out) {
+void initDefaultViewMatrix(void *out) {
     extern f32 lbl_8056364C;              /* .sdata2: -365.0f, default view Z translation */
     f32 *matrix = (f32 *)out;
     f32 zTranslation;

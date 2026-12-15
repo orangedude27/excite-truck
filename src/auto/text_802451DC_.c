@@ -108,7 +108,7 @@ extern char lbl_8055BE60, lbl_8055BE64;
 extern void DrawList_beginFrame(void);
 extern void DrawList_setViewport(int, int, int, int);
 extern void HomeMenu_applySavedFade(int);
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void gxDrawPicture(int, float, float, float, float, float, int);
@@ -183,7 +183,7 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
     DrawList_beginFrame();
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     HomeMenu_applySavedFade(2);
-    fn_80230B5C(obj);
+    initDefaultViewMatrix(obj);
     DrawList_loadMatrix(obj);
     setCameraProjection(1.0f, 1000.0f, 1.4399f);
     w = (float)(screenWidthPx + 1);
@@ -381,7 +381,7 @@ void fn_8024590C(int *a, int *b)
   DrawList_beginFrame();
   DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
   HomeMenu_applySavedFade(2);
-  fn_80230B5C(obj);
+  initDefaultViewMatrix(obj);
   DrawList_loadMatrix(obj);
   setCameraProjection(lbl_80563834, lbl_80563838, lbl_8056383C);
   w = (float) (screenWidthPx + 1);
@@ -536,22 +536,31 @@ extern char lbl_8034308C[];
 
 #pragma push
 #pragma opt_unroll_loops on
-extern "C" void fn_80245D74(void *arg0, void *arg1) {
+extern "C" void fn_80245D74(void *arg0, const void *arg1) {
+    struct Pair8 {
+        int v[2];
+    };
+    struct Arg1 {
+        char *name1;
+        char *name2;
+        const char *id;
+        int unk0C;
+        int unk10;
+        int count;
+        struct Pair8 items[4];
+    };
+    struct Desc5 {
+        unsigned int w[5];
+    };
     struct State {
         void *p1C;
-        unsigned int pad2C;
-        unsigned pad20;
+        unsigned int pad20;
         unsigned int pad24;
-        int pad28;
+        unsigned int pad28;
+        unsigned int pad2C;
         unsigned int i30;
         unsigned char c34;
         unsigned char c35;
-    };
-    struct Frame {
-        unsigned int args[5];
-        struct State state;
-        int buf[8];
-        unsigned int cfg[65];
     };
     struct Dummy {
         virtual void f0();
@@ -560,138 +569,119 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
         virtual void f3();
         virtual void f4();
     };
-    register void *a0 = arg0;
-    register void *a1 = arg1;
     char *base = (char *)mcStatusDesc;
-    struct Frame frame;
-    unsigned count;
-    register int i;
-    register char *name1;
-    char *name2;
-    long len1;
-    unsigned long len2;
-    int *s;
-    int *d;
-    register unsigned char temp;
-    int temp2;
-    temp = *(unsigned char *)((char *)a0 + 0x1D);
-    if (temp == 0) {
-        ((struct Dummy *)((char *)a0 + 4))->f2();
+    const struct Arg1 *p1 = (const struct Arg1 *)arg1;
+    struct Pair8 buf[4];
+    struct State state;
+    struct Desc5 args;
+    unsigned int cfg[65];
+    int i;
+    const char *id;
+
+    if (*(unsigned char *)((char *)arg0 + 0x1D) == 0) {
+        ((struct Dummy *)((char *)arg0 + 4))->f2();
         return;
     }
-    s = (int *)a1;
-    d = &frame.buf[0];
-    {
-        struct Pair8 {
-            int a;
-            int b;
-        };
-        int n = s[5];
-        i = 0;
-        *(void **)((char *)a0 + 0x20) = a1;
+
+    *(const void **)((char *)arg0 + 0x20) = arg1;
 #pragma unroll 8
-        for (; i < n; i++) {
-            ((struct Pair8 *)frame.buf)[i] = ((struct Pair8 *)a1)[3 + i];
-        }
+    for (i = 0; i < p1->count; i++) {
+        buf[i] = p1->items[i];
+    }
 #pragma unroll 8
-        for (; i < 4; i++) {
-            ((struct Pair8 *)frame.buf)[i].a = 0;
-            ((struct Pair8 *)frame.buf)[i].b = 0;
-        }
+    for (; i < 4; i++) {
+        buf[i].v[0] = 0;
+        buf[i].v[1] = 0;
     }
-    temp2 = ((int *)a1)[2];
-    frame.state.p1C = (void *)lbl_80343148;
-    frame.state.c34 = 1;
-    frame.state.i30 = 0;
-    frame.state.c35 = 1;
-    if (temp2) {
-        frame.state.c35 = 0;
+
+    id = p1->id;
+    state.p1C = (void *)lbl_80343148;
+    state.c34 = 1;
+    state.i30 = 0;
+    state.c35 = 1;
+    if (id) {
+        state.c35 = 0;
     }
-    frame.cfg[1] = 5;
-    frame.cfg[2] = (unsigned int)&frame.state.p1C;
-    frame.cfg[3] = 0;
-    frame.cfg[4] = 0;
-    frame.cfg[0] = (unsigned int)&lbl_8055BE68;
-    frame.cfg[7] = (unsigned int)&syncActiveWindowGroups;
-    frame.cfg[5] = (unsigned int)&lbl_8055BAC0;
-    frame.cfg[8] = 0;
-    frame.cfg[6] = 8;
-    name1 = *(char **)a1;
-    frame.cfg[9] = 0;
-    len1 = strlen(name1);
-    frame.cfg[13] = (unsigned int)len1;
-    frame.cfg[11] = 3;
-    frame.cfg[10] = (unsigned int)&lbl_8055BE70;
-    frame.cfg[12] = (unsigned int)name1;
-    frame.cfg[14] = 0;
-    name2 = *(char **)((char *)a1 + 4);
-    len2 = strlen(name2);
-    frame.cfg[18] = (unsigned int)len2;
-    frame.cfg[15] = (unsigned int)&lbl_8055BE78;
-    frame.cfg[17] = (unsigned int)name2;
-    frame.cfg[16] = 3;
-    frame.cfg[19] = 0;
-    frame.cfg[20] = (unsigned int)(base + 0xDC);
-    frame.cfg[25] = (unsigned int)(base + 0xDC);
-    frame.cfg[21] = 0;
-    frame.cfg[22] = 0;
-    frame.cfg[23] = (unsigned int)frame.buf[1];
-    frame.cfg[24] = 0;
-    frame.cfg[26] = 3;
-    frame.cfg[27] = (unsigned int)frame.buf[0];
-    frame.cfg[28] = 0;
-    frame.cfg[29] = 0;
-    frame.cfg[31] = 0;
-    frame.cfg[30] = (unsigned int)(base + 0xE8);
-    frame.cfg[32] = 0;
-    frame.cfg[33] = (unsigned int)frame.buf[3];
-    frame.cfg[34] = 0;
-    frame.cfg[36] = 3;
-    frame.cfg[35] = (unsigned int)(base + 0xE8);
-    frame.cfg[37] = (unsigned int)frame.buf[2];
-    frame.cfg[38] = 0;
-    frame.cfg[39] = 0;
-    frame.cfg[41] = 0;
-    frame.cfg[40] = (unsigned int)(base + 0xF4);
-    frame.cfg[42] = 0;
-    frame.cfg[43] = (unsigned int)frame.buf[5];
-    frame.cfg[44] = 0;
-    frame.cfg[46] = 3;
-    frame.cfg[45] = (unsigned int)(base + 0xF4);
-    frame.cfg[47] = (unsigned int)frame.buf[4];
-    frame.cfg[48] = 0;
-    frame.cfg[49] = 0;
-    frame.cfg[51] = 0;
-    frame.cfg[50] = (unsigned int)(base + 0x100);
-    frame.cfg[52] = 0;
-    frame.cfg[53] = (unsigned int)frame.buf[7];
-    frame.cfg[54] = 0;
-    frame.cfg[56] = 3;
-    frame.cfg[55] = (unsigned int)(base + 0x100);
-    frame.cfg[57] = (unsigned int)frame.buf[6];
-    frame.cfg[58] = 0;
-    frame.cfg[59] = 0;
-    frame.cfg[60] = (unsigned int)lbl_80498890[0];
-    frame.cfg[61] = (unsigned int)lbl_80498890[1];
-    frame.cfg[62] = (unsigned int)lbl_80498890[2];
-    frame.cfg[63] = (unsigned int)lbl_80498890[3];
-    frame.cfg[64] = (unsigned int)lbl_80498890[4];
-    frame.args[0] = (unsigned int)lbl_802FA364[0];
-    frame.args[1] = (unsigned int)lbl_802FA364[1];
-    frame.args[2] = (unsigned int)lbl_802FA364[2];
-    frame.args[3] = (unsigned int)lbl_802FA364[3];
-    frame.args[4] = (unsigned int)lbl_802FA364[4];
-    {
-        int id = ((int *)a1)[2];
-        frame.args[0] = (int)id ? (unsigned int)id : (unsigned int)(base + 0xCC);
-    }
-    frame.args[1] = (unsigned int)&frame.cfg[0];
+
+    cfg[2] = (unsigned int)&state.p1C;
+    cfg[3] = 0;
+    cfg[1] = 5;
+    cfg[0] = (unsigned int)&lbl_8055BE68;
+    cfg[4] = 0;
+    cfg[6] = 8;
+    cfg[5] = (unsigned int)&lbl_8055BAC0;
+    cfg[7] = (unsigned int)&syncActiveWindowGroups;
+    cfg[8] = 0;
+    cfg[9] = 0;
+
+    cfg[13] = (unsigned int)strlen(p1->name1);
+    cfg[11] = 3;
+    cfg[10] = (unsigned int)&lbl_8055BE70;
+    cfg[12] = (unsigned int)p1->name1;
+    cfg[14] = 0;
+
+    cfg[18] = (unsigned int)strlen(p1->name2);
+    cfg[20] = (unsigned int)(base + 0xDC);
+    cfg[25] = (unsigned int)(base + 0xDC);
+    cfg[16] = 3;
+    cfg[15] = (unsigned int)&lbl_8055BE78;
+    cfg[17] = (unsigned int)p1->name2;
+    cfg[19] = 0;
+
+    cfg[21] = 0;
+    cfg[22] = 0;
+    cfg[23] = (unsigned int)buf[0].v[1];
+    cfg[24] = 0;
+    cfg[26] = 3;
+    cfg[27] = (unsigned int)buf[0].v[0];
+    cfg[28] = 0;
+    cfg[29] = 0;
+    cfg[31] = 0;
+    cfg[30] = (unsigned int)(base + 0xE8);
+    cfg[32] = 0;
+    cfg[33] = (unsigned int)buf[1].v[1];
+    cfg[34] = 0;
+    cfg[36] = 3;
+    cfg[35] = (unsigned int)(base + 0xE8);
+    cfg[37] = (unsigned int)buf[1].v[0];
+    cfg[38] = 0;
+    cfg[39] = 0;
+    cfg[41] = 0;
+    cfg[40] = (unsigned int)(base + 0xF4);
+    cfg[42] = 0;
+    cfg[43] = (unsigned int)buf[2].v[1];
+    cfg[44] = 0;
+    cfg[46] = 3;
+    cfg[45] = (unsigned int)(base + 0xF4);
+    cfg[47] = (unsigned int)buf[2].v[0];
+    cfg[48] = 0;
+    cfg[49] = 0;
+    cfg[51] = 0;
+    cfg[50] = (unsigned int)(base + 0x100);
+    cfg[52] = 0;
+    cfg[53] = (unsigned int)buf[3].v[1];
+    cfg[54] = 0;
+    cfg[56] = 3;
+    cfg[55] = (unsigned int)(base + 0x100);
+    cfg[57] = (unsigned int)buf[3].v[0];
+    cfg[58] = 0;
+    cfg[59] = 0;
+    cfg[60] = (unsigned int)lbl_80498890[0];
+    cfg[61] = (unsigned int)lbl_80498890[1];
+    cfg[62] = (unsigned int)lbl_80498890[2];
+    cfg[63] = (unsigned int)lbl_80498890[3];
+    cfg[64] = (unsigned int)lbl_80498890[4];
+
+    args = *(struct Desc5 *)lbl_802FA364;
+    args.w[0] = p1->id ? (unsigned int)p1->id : (unsigned int)(base + 0xCC);
+    args.w[1] = (unsigned int)&cfg[0];
+
     requestSpeakerRefreshSkip();
-    if (((int *)a1)[2]) {
+    if (p1->id) {
         playUiSound(5);
     }
-    runDescriptorUiFlow((int *)frame.args, -999, -999, 1);
-    *(void **)((char *)a0 + 0x20) = 0;
+    runDescriptorUiFlow((int *)&args, -999, -999, 1);
+    *(void **)((char *)arg0 + 0x20) = 0;
 }
 #pragma pop
 

@@ -33,7 +33,7 @@ extern Names8020D2D4 lbl_802F9E58;
 __declspec(section ".sdata") extern char lbl_8055B630[], lbl_8055B638[], lbl_8055B63C[];
 extern float lbl_80563324, lbl_80563328, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C;
 extern float lbl_80563340, lbl_80563344, lbl_80563348, lbl_8056334C, lbl_80563350, lbl_80563354, lbl_80563358, lbl_8056335C;
-extern void fn_80230B5C(void *);
+extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void drawSolidQuad(int, float, float, float, float);
@@ -313,7 +313,7 @@ extern "C" void fn_8020D2D4(void)
   {
     ((void (*)(void)) sVolMenuDrawCallback)();
   }
-  fn_80230B5C(buf130);
+  initDefaultViewMatrix(buf130);
   DrawList_loadMatrix(buf130);
   setCameraProjection(lbl_8056331C, lbl_80563324, lbl_80563328);
   f21 = lbl_8056332C * ((float) KERNEL_GetTimeMs());
