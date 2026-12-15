@@ -4212,7 +4212,7 @@ extern "C" void *fn_800E80B8(void *reader, const void *bank) {
     return reader;
 }
 
-extern "C" int fn_800E80F0(int object, int deleteFlag) {
+extern "C" int deleteSoundCppObject(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;

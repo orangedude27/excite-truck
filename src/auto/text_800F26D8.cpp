@@ -4,7 +4,7 @@ extern "C" const char lbl_80324868[];
 extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void*, void*);
 extern "C" void* GetBaseAddress__Q46nw4hbm3snd6detail13SeqFileReaderCFv(void*);
 extern "C" void *fn_800E80B8(void *);
-extern "C" int fn_800E80F0(int, int);
+extern "C" int deleteSoundCppObject(int, int);
 extern "C" void *NoteOn__Q46nw4hbm3snd6detail4BankCFRCQ46nw4hbm3snd6detail10NoteOnInfo(void *, const void *);
 extern "C" const char lbl_80325B88[];
 extern "C" const char lbl_80325110[];
@@ -2055,7 +2055,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
         detail_GetFileWaveDataAddress__Q36nw4hbm3snd18SoundArchivePlayerCFUl_800F6490(
             *(void **)((u8 *)this + 4), *(u32 *)scratch.bankInfo);
     if (waveAddress == 0) {
-        ((int (*)(int, int))fn_800E80F0)((int)scratch.reader, -1);
+        ((int (*)(int, int))deleteSoundCppObject)((int)scratch.reader, -1);
         return 0;
     }
     if (waveAddress == 0) {
@@ -2067,7 +2067,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
     void *sound =
         NoteOn__Q46nw4hbm3snd6detail4BankCFRCQ46nw4hbm3snd6detail10NoteOnInfo(
             scratch.reader, (const void *)&noteOnInfo);
-    ((int (*)(int, int))fn_800E80F0)((int)scratch.reader, -1);
+    ((int (*)(int, int))deleteSoundCppObject)((int)scratch.reader, -1);
     return sound;
 }
 
