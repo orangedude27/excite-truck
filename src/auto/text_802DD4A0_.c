@@ -87,13 +87,13 @@ void createBlurTexture(void) {
  * If the global cached texture object exists, releases its owned resource at +0x40
  * and frees the object, then clears the global pointer.
  */
-void freeCachedBlurTexture(void) {
+/* Gfx_DestroyCachedTexObj: releases the cached texture object's owned resource (+0x40) and frees it, then clears the global. */ void freeCachedBlurTexture(void) {
 #define sCachedTexObj cachedBlurTexture
-    void *temp_r31 = sCachedTexObj;
+    void *cachedTexObj = sCachedTexObj;
 
-    if (temp_r31 != 0) {
-        freeNewArrayBlock(*(int*)((char*)temp_r31 + 0x40));
-        fn_80128668(temp_r31);
+    if (cachedTexObj != 0) {
+        freeNewArrayBlock(*(int*)((char*)cachedTexObj + 0x40));
+        fn_80128668(cachedTexObj);
     }
     sCachedTexObj = 0;
 #undef sCachedTexObj
