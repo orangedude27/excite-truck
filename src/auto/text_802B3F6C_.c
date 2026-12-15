@@ -62,7 +62,7 @@ typedef struct SkagList_802B4BDC {
 #define SKAG_LIST (*(SkagList_802B4BDC * volatile *)gSkagList)
 
 /* One cell of a skagbag lookup table: what is at a (x, y) point (fn_802B4BC0
- * indexes them) and how many records it holds (fn_802B4F10 checks it). */
+ * indexes them) and how many records it holds (getSkagbagCellItem checks it). */
 typedef struct SkagCell_802B4BDC {
     int object;    /* +0x00 void *object */
     int count;     /* +0x04 */
@@ -407,12 +407,13 @@ void fn_802B40F8(void)
 }
 #pragma pop
 int randomIntInRange(int, int, int);
-#pragma processor 750
+#pragma push
+#pragma scheduling 603
 int fn_802B475C(void* arg0) {
-    int count = *(int*)((char*)arg0 + 4);
-    int index = randomIntInRange(0, 0, count);
+    int index = randomIntInRange(0, 0, *(int*)((char*)arg0 + 4));
     return ((int*)*(void**)arg0)[index];
 }
+#pragma pop
 extern void fn_802B4BD8(void);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int randomIntInRange(int, int, int);
@@ -759,7 +760,7 @@ record_test:
 #pragma push
 #pragma scheduling 603
 #pragma inline_depth(0)
-void *fn_802B4F10(void *out, int x, int y, int a, int b) {
+void *getSkagbagCellItem(void *out, int x, int y, int a, int b) {
     int result = 0;
     int r = fn_802B40B0(a, b);
     if (r != 0) {

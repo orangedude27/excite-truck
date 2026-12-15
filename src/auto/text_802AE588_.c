@@ -905,7 +905,7 @@ block_22:
                         if (fn_802B0124(sp140) == 0) {
                             temp_r4_6 = *(s16 *)((u8 *)(temp_r3_5) + (4)) - temp_r30;
                             temp_r14_3 = *(s16 *)((u8 *)(temp_r26) + (2)) - temp_r30;
-                            var_r27 = fn_802B4F10(&sp10, temp_r4_6, temp_r14_3, (s16) (temp_r30 * 2), fn_802B0118(sp140));
+                            var_r27 = getSkagbagCellItem(&sp10, temp_r4_6, temp_r14_3, (s16) (temp_r30 * 2), fn_802B0118(sp140));
                         }
                         temp_f21 = fn_8014C8B4(lbl_80564B38, lbl_80564BA0, lbl_80564B38, lbl_80564B80, *(f32 *)((u8 *)(temp_r26) + (8)));
                         fn_802B0114();
