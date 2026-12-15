@@ -1144,7 +1144,7 @@ s32 fn_801602CC(void *header) {
 #pragma dont_inline reset
 
 extern float fn_80160588(void *, void *, void *);
-extern float fn_801605C8(void *, void *, void *);
+extern float vec2CrossZ(void *, void *, void *);
 extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, lbl_80561800, lbl_80561828;
 #pragma push
 #pragma processor 750
@@ -1175,7 +1175,7 @@ float __repair_t_1;
   dist = fn_80160588(arg2, desc4, ((char *) arg2) + 0x10) - (*temp);
   if ((dist > lbl_805617D4) && (dist < arg3))
   {
-    pos = fn_801605C8(arg2, desc4, ((char *) arg2) + 0x10);
+    pos = vec2CrossZ(arg2, desc4, ((char *) arg2) + 0x10);
     height = *((float *) (((char *) arg1) + 0xC));
     low = (-lbl_80561800) * lbl_805617DC;
     temp2 = pos + height;
@@ -1254,7 +1254,7 @@ float fn_80160588(void * __restrict arg0, void * __restrict arg1, void * __restr
 }
 
 #pragma scheduling on
-f32 fn_801605C8(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
+f32 vec2CrossZ(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
     volatile f32 d[2];
     f32 result2;
     f32 result1;
