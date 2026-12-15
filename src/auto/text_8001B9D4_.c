@@ -1,7 +1,7 @@
 #include <types.h>
 
 extern void *getContestSlotEntry();
-extern s32 lbl_80558CDC;
+extern s32 sContestNameKey;
 extern s32 fn_8001D020(s32, s32, s32, const char *, s32, s32, f32);
 
 extern char sRealStatInvalidCompareFmt[];
@@ -1280,7 +1280,7 @@ void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) 
 #pragma cplusplus on
 extern "C" s32 getContestName(s32 contestIdx) {
 #define getContestEntry getContestSlotEntry
-#define kNameKey lbl_80558CDC
+#define kNameKey sContestNameKey
     class NamedEntry {
     public:
         virtual void v0(s32, s32);
