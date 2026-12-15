@@ -1268,9 +1268,9 @@ s32 drawTerrainMarker(s16 x, s16 y, s32 arg2, s32 arg3, f32 farg0) {
     f32 scale;
     s16 scaleValue;
 
-    p1.x = lbl_80564C88 + 2.0f * (f32)x;
+    p1.x = lbl_80564C88 + (f32)x * lbl_80564C58;
     p1.y = 0.0f;
-    p1.z = lbl_80564C88 + 2.0f * (f32)y;
+    p1.z = lbl_80564C88 + (f32)y * lbl_80564C58;
     height = 0.5f + fn_801DCF48(0, p1.x, p1.z);
     p1.y = height;
     p2 = p1;
