@@ -1816,17 +1816,17 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
 #pragma pop
 #pragma cplusplus reset
 
-void initRegionGroupDefaults(void) {
-    unsigned char *ptr = gRegionGroups;
-    memset(ptr, 0, 0x64);
-    *(int *)(ptr + 0x18) = 0;
-    *(int *)(ptr + 0x1C) = 1;
-    *(int *)(ptr + 0x2C) = 1;
-    *(int *)(ptr + 0x30) = 1;
-    *(int *)(ptr + 0x40) = 2;
-    *(int *)(ptr + 0x44) = 3;
-    *(int *)(ptr + 0x54) = 5;
-    *(int *)(ptr + 0x58) = 3;
+/* Zero the 5 RegionGroup records (0x14-byte stride) and seed their group counts/cursors, then load the camera tables from camera3.val. */ void initRegionGroupDefaults(void) {
+    unsigned char *groups = gRegionGroups;
+    memset(groups, 0, 0x64);
+    *(int *)(groups + 0x18) = 0;
+    *(int *)(groups + 0x1C) = 1;
+    *(int *)(groups + 0x2C) = 1;
+    *(int *)(groups + 0x30) = 1;
+    *(int *)(groups + 0x40) = 2;
+    *(int *)(groups + 0x44) = 3;
+    *(int *)(groups + 0x54) = 5;
+    *(int *)(groups + 0x58) = 3;
     loadCameraValTables();
 }
 extern int lbl_8055F54C;
