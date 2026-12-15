@@ -401,9 +401,10 @@ void SeqTrack::SetModDepth(f32 depth) {
     mParserTrackParam.lfoParam.depth = depth;
 }
 
-void SeqTrack::SetModSpeed(f32 param1) {
+// Sets the speed of the track's LFO pitch modulation, under an interrupt lock.
+void SeqTrack::SetModSpeed(f32 speed) {
     ut::AutoInterruptLock lock;
-    mParserTrackParam.lfoParam.speed = param1;
+    mParserTrackParam.lfoParam.speed = speed;
 }
 
 void SeqTrack::SetMainSend(f32 param1) {
