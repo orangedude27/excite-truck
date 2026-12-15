@@ -1111,14 +1111,14 @@ void Camera_ResetSlots(void) {
 /* Shut down the sound subsystem: unregister the event handler, free the captured keyframe list, destroy and null the sound object, and release the mixer volume handle. */ extern "C" void shutdownSoundSystem(void) {
     /* Shut down sound subsystems, unregister the event handler, and release the sound object. */
     extern void EventUnInstallHandler(void *);
-    extern void fn_80278288(void);
+    extern void freeCapturedKeyframes(void);
     extern void fn_802733F0(void);
     extern void releaseMixerVolumeHandle(void *);
     extern int fn_8026A554(int *);
     extern void *lbl_8055F490;
     extern int lbl_8055F494;
     EventUnInstallHandler((void *)fn_8026A554);
-    fn_80278288();
+    freeCapturedKeyframes();
     fn_802733F0();
     class SoundObject {
     public:
@@ -1143,7 +1143,7 @@ extern int lbl_8055F494;
 extern void *getCameraRecord(int);
 extern void fn_802735F4(int, int);
 extern void EventUnInstallHandler(void *);
-extern void fn_80278288(void);
+extern void freeCapturedKeyframes(void);
 extern void fn_802733F0(void);
 extern void releaseMixerVolumeHandle(void *);
 extern float sCurrentGameTime;
@@ -1591,7 +1591,7 @@ void fn_80268358(void *arg0) {
     frame.entries[2] = e0[2];
     frame.entries[5] = e0[5];
     frame.entries[4] = e0[4];
-    frame.entries[6] = e1[0];
+    frame.entries[6] = *(float *)(lbl_803467E8 + (lbl_8055F4A4 << 5));
     frame.entries[7] = e1[1];
     frame.entries[8] = e1[2];
     frame.entries[9] = e1[3];
@@ -1640,9 +1640,9 @@ void fn_80268358(void *arg0) {
         } while (inner < 2);
         matPtr = frame.mats;
         for (i = 0; i < 2; i++) {
-            frame.v60[0] = entryPtr[0];
-            frame.v60[1] = entryPtr[1];
-            frame.v60[2] = entryPtr[2];
+            ((int *)frame.v60)[0] = ((int *)entryPtr)[0];
+            ((int *)frame.v60)[1] = ((int *)entryPtr)[1];
+            ((int *)frame.v60)[2] = ((int *)entryPtr)[2];
             VECMAT_80268358(frame.v54, frame.v60, matPtr);
             frame.v54[0] += matPtr[9];
             frame.v54[1] += matPtr[10];
@@ -1654,9 +1654,9 @@ void fn_80268358(void *arg0) {
         }
         matPtr = frame.mats;
         for (i = 0; i < 2; i++) {
-            frame.v48[0] = entryPtr[3];
-            frame.v48[1] = entryPtr[4];
-            frame.v48[2] = entryPtr[5];
+            ((int *)frame.v48)[0] = ((int *)entryPtr)[3];
+            ((int *)frame.v48)[1] = ((int *)entryPtr)[4];
+            ((int *)frame.v48)[2] = ((int *)entryPtr)[5];
             VECMAT_80268358(frame.v3C, frame.v48, matPtr);
             frame.v3C[0] += matPtr[9];
             frame.v3C[1] += matPtr[10];
