@@ -29168,7 +29168,7 @@ typedef enum {
 } EUARTError;
 
 /* Initializes EUART enable sentinel from console type (devkits only). */
-s32 fn_8009D000(void) {
+s32 initEuartConsole(void) {
     if (!(OSGetConsoleType() & 0x10000000)) {
         lbl_8055DCA4 = 0;
         return 2;
