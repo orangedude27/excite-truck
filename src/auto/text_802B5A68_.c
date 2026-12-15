@@ -517,7 +517,7 @@ void stampReferenceTime(void) {
     sRefSeconds = (float)val / gMsPerSecond;
 }
 
-void fn_802B6228(void) {
+void restartBrushRefreshTimer(void) {
     /* Update the secondary timer accumulator in seconds. */
     s32 val = KERNEL_GetTimeMs();
     gBrushRefreshWindow = (float)val / gMsPerSecond;
@@ -547,7 +547,7 @@ extern int strcmp(const char *, const char *);
  *
  * sDropdownTable is 4 ControlEntry records covering the two dropdowns:
  *   "layer_dropdown" (stampReferenceTime) and a nameless entry whose test isLayerChangeRequested
- *   accepts any "layer:<n>" text, then "brush_dropdown" (fn_802B6228) and its
+ *   accepts any "layer:<n>" text, then "brush_dropdown" (restartBrushRefreshTimer) and its
  *   nameless "brush:<n>" test fn_802B5E8C.  An entry matches when its own name
  *   equals *name, or when it has no name and its test function accepts *name;
  *   the entry found is called with the name and a pointer to itself, which
@@ -1524,7 +1524,7 @@ extern "C" void setupBrushColumn(void) {
      * lbl_804BE7D8 is the brush list { entries; count; capacity }; every entry is
      * 0x128 bytes and starts with the file name fn_802B6AC0() read off disk.
      * gBrushRefreshWindow is a pair of seconds: [1] a base stamp and [0] the reference
-     * time fn_802B6228() stores.  While (now - [1]) is still under [0] the panel
+     * time restartBrushRefreshTimer() stores.  While (now - [1]) is still under [0] the panel
      * rescans with fn_802B6AC0() and lists every brush of the current folder
      * ("kRowFormat" plus the entry name), each pushed down one more row step --
      * or the "none" text when the folder has none.  Past that window only the
@@ -1558,7 +1558,7 @@ extern "C" void setupBrushColumn(void) {
 #define kPanelRoot      gDebugHandler   /* the "tedash.val" debug panel */
 #define kBrushList      lbl_804BE7D8   /* { entries; count; capacity }, 0x128 each */
 #define kSelectedBrush  lbl_8055FA2C   /* brush picked from the drop-down */
-#define kRefSeconds     gBrushRefreshWindow   /* reference time, fn_802B6228() */
+#define kRefSeconds     gBrushRefreshWindow   /* reference time, restartBrushRefreshTimer() */
 #define kBaseSeconds    ((f32 *)&gBrushRefreshWindow)[1] /* base stamp */
 #define kMsPerSecond    gMsPerSecond   /* 1000.0f */
 
