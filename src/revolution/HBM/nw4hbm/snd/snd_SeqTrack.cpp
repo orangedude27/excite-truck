@@ -359,6 +359,7 @@ void SeqTrack::SetSilence(bool silence, int fadeTime) {
     }
 }
 
+// Sets the track's external volume under an interrupt lock.
 void SeqTrack::SetVolume(f32 volume) {
     ut::AutoInterruptLock lock;
     mExtVolume = volume;
