@@ -294,7 +294,7 @@ void fn_80149210(int *object) {
     object[1] = (object[1] + 1) % 4;
 }
 
-s32 fn_80149234(void *object) {
+s32 getPaletteColor(void *object) {
     /* Returns the color from the 4-entry palette at lbl_802F93D0 selected by the object's color-index field. */
     S4_80149234 palette;
     palette = *(S4_80149234 *)lbl_802F93D0;
