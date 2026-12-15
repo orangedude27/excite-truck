@@ -585,7 +585,7 @@ extern "C" s32 fn_8012C33C(s32);
 extern "C" s32 loadStamp(s32);
 extern "C" s32 gxCanvasLoad(s32);
 extern "C" void *constructCollisionSpace(void *, s32, s32, s32);
-extern "C" void *fn_802226D4(s32);
+extern "C" void *constructPictureObject(s32);
 #pragma use_lmw_stmw off
 extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 height, s32 unused) {
     extern int lbl_8033D528[];
@@ -632,7 +632,7 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
     if (stricmp(dot + 1, lbl_8055B744) == 0) {
         obj = operatorNew(8, lbl_8055B748);
         if (obj)
-            return ((void *(*)(void *, s32))fn_802226D4)(obj, (s32)path);
+            return ((void *(*)(void *, s32))constructPictureObject)(obj, (s32)path);
         return obj;
     }
     ((s32 (*)(const char *, const char *, ...))Abend_Panic)(lbl_8033CDA4, dot + 1);

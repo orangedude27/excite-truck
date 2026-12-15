@@ -6203,7 +6203,7 @@ extern "C" void measureTextItemBounds(void *item, s32 gridX, s32 gridY, s32 *out
     *outBottom = gridX + fontGlyphHeight(gtext->font);
 }
 #pragma scheduling on
-extern "C" void *fn_802226D4(void *self, s32 resourceId) {
+extern "C" void *constructPictureObject(void *self, s32 resourceId) {
     /* RealName: InitWithVTableAndResource_802226D4. Initialize object with vtable pictureObjectVTable and store resource loaded from resourceId. */
     extern char pictureObjectVTable[];
     extern s32 ArtSetGet(s32);
