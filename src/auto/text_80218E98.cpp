@@ -8504,7 +8504,7 @@ extern "C" void fn_80226758(void *self) {
  * rejects (returns 0) when the object's state pointer at +0x264 is set and its
  * value differs from the current state id stored at +0x260.
  */
-extern "C" s32 fn_802268A0(void *arg0, s32 commandId) {
+extern "C" s32 canHandleGridMessage(void *arg0, s32 commandId) {
     s32 *statePtr = *(s32 **)((u8 *)arg0 + 0x264);
     if (statePtr != 0 && *(s32 *)((u8 *)arg0 + 0x260) != *statePtr)
         return 0;
