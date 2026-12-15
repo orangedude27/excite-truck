@@ -174,10 +174,10 @@ test:
     return node;
 }
 
-void *allocateUIContextNode(s32 value) {
+/* Allocate a cnode for the UI context list, storing the value with a null next link. */ void *allocateUIContextNode(s32 initialValue) {
     /* Allocate a cnode for the UI context list, storing value with a null next link. */
     void *node = ((void *(*)(s32, void *))acquireCNode)(8, &lbl_8055B980);
-    ((s32 *)node)[0] = value;
+    ((s32 *)node)[0] = initialValue;
     ((s32 *)node)[1] = 0;
     return node;
 }
