@@ -344,7 +344,7 @@ extern s32 sColorPaletteB[];
 }
 
 #pragma cplusplus on
-extern "C" s32 getColor7Bit(Dummy_80149274 *colorSource) {
+/* Return the color source's packed color with each RGB byte reduced to 7 bits (high bit cleared). */ extern "C" s32 getColor7Bit(Dummy_80149274 *colorSource) {
     /* Return the source's packed color with the high bit cleared on each of the
      * three low (RGB) bytes, converting 8-bit channels to 7-bit. */
     return colorSource->d2() & 0xFF7F7F7F;
