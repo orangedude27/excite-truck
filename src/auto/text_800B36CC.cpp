@@ -911,7 +911,7 @@ extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
 
 
 extern "C" MEMAllocator gHomeButtonAllocator;
-extern "C" MEMAllocator* lbl_80559708;
+extern "C" MEMAllocator* gHomeButtonAllocatorPtr;
 extern "C" void* gHomeButton;
 extern "C" void* lbl_8055DDF0;
 extern "C" const char lbl_8031F4A4[];
@@ -19644,7 +19644,7 @@ extern "C" s32 WENCGetEncodeData(void *infoArg, u32 flag, const s16 *pcmData, s3
 }
 
 extern "C" void* fn_800C64DC(u32 size) {
-#define s_hbmAllocator lbl_80559708
+#define s_hbmAllocator gHomeButtonAllocatorPtr
     /* AXFX allocation hook: allocate `size` bytes from the home-button manager's allocator. */
     return MEMAllocFromAllocator(s_hbmAllocator, size);
 #undef s_hbmAllocator
@@ -19655,7 +19655,7 @@ extern "C" void* lbl_804075F0[];
 extern "C" u32 lbl_8055DD90;
 
 extern "C" void fn_800C64E8(u32 ptr) {
-#define s_hbmAllocator lbl_80559708
+#define s_hbmAllocator gHomeButtonAllocatorPtr
     /* AXFX free hook: release `ptr` back to the home-button manager's allocator. */
     MEMFreeToAllocator(s_hbmAllocator, (void*)ptr);
 #undef s_hbmAllocator
@@ -19670,7 +19670,7 @@ extern "C" void initHomeButton(void *homeButtonInfo) {
                                MEMCreateExpHeapEx(*(void **)((u8 *)homeButtonInfo + 0x10),
                                                   *(u32 *)((u8 *)homeButtonInfo + 0x24), 0),
                                0x20);
-    lbl_80559708 = &gHomeButtonAllocator;
+    gHomeButtonAllocatorPtr = &gHomeButtonAllocator;
     lbl_8055DDF0 = &gHomeButtonAllocator;
     homeButtonObj = MEMAllocFromAllocator(&gHomeButtonAllocator, 0x758);
     if (homeButtonObj != NULL) {
@@ -19688,7 +19688,7 @@ extern "C" void initHomeButton(void *homeButtonInfo) {
  * the HBM heap. */
 extern "C" void shutdownHomeButtonController(void) {
 #define s_homeButtonInstance gHomeButton
-#define s_hbmAllocator lbl_80559708
+#define s_hbmAllocator gHomeButtonAllocatorPtr
     deleteHomeButtonController(s_homeButtonInstance, -1);
     MEMFreeToAllocator(s_hbmAllocator, s_homeButtonInstance);
     s_homeButtonInstance = NULL;
@@ -19915,7 +19915,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
  * Deleting destructor of the home-button overlay controller: the 0x758-byte
  * singleton in gHomeButton that initHomeButton builds.  Every resource it owns is
  * destroyed through its own deleting destructor and then handed back to the
- * home-button heap lbl_80559708:
+ * home-button heap gHomeButtonAllocatorPtr:
  *
  *   +0x1F4, +0x1E0   single resources (+0x1E0 is the pane accessor)
  *   +0x1E4[4]        the four group accessors, only when the init block pointed
@@ -19939,44 +19939,44 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
     u8 *resourceSlot;
     if (controller != 0) {
         ((HomeButtonResource *)*(void **)(self + 0x1F4))->deleteThis(-1);
-        MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0x1F4));
+        MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0x1F4));
         ((HomeButtonResource *)*(void **)(self + 0x1E0))->deleteThis(-1);
-        MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0x1E0));
+        MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0x1E0));
         if (*(s32 *)((u8 *)*(void **)(self + 4) + 0x20) == 0) {
             resourceSlot = self;
             for (index = 0; index < 4; resourceSlot += 4, index++) {
                 ((HomeButtonResource *)*(void **)(resourceSlot + 0x1E4))->deleteThis(-1);
-                MEMFreeToAllocator(lbl_80559708, *(void **)(resourceSlot + 0x1E4));
+                MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(resourceSlot + 0x1E4));
             }
         }
         resourceSlot = self;
         for (index = 0; index < *(s32 *)(self + 0xC); resourceSlot += 4, index++) {
             ((HomeButtonResource *)*(void **)(resourceSlot + 0x268))->deleteThis(-1);
-            MEMFreeToAllocator(lbl_80559708, *(void **)(resourceSlot + 0x268));
+            MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(resourceSlot + 0x268));
         }
         resourceSlot = self;
         for (index = 0; index < 0xF; index++, resourceSlot += 4) {
             ((HomeButtonResource *)*(void **)(resourceSlot + 0x3C0))->deleteThis(-1);
-            MEMFreeToAllocator(lbl_80559708, *(void **)(resourceSlot + 0x3C0));
+            MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(resourceSlot + 0x3C0));
         }
         resourceSlot = self;
         for (index = 0; index < 0x4A; index++, resourceSlot += 4) {
             ((HomeButtonResource *)*(void **)(resourceSlot + 0x298))->deleteThis(-1);
-            MEMFreeToAllocator(lbl_80559708, *(void **)(resourceSlot + 0x298));
+            MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(resourceSlot + 0x298));
         }
-        MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0x1FC));
+        MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0x1FC));
         ((HomeButtonSoundControl *)*(void **)(self + 0x1F8))->deleteThis(-1);
-        MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0x1F8));
+        MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0x1F8));
         resourceSlot = self;
         for (index = 0; index < 4; index++, resourceSlot += 4) {
             deleteHbController(*(void **)(resourceSlot + 0x254), -1);
-            MEMFreeToAllocator(lbl_80559708, *(void **)(resourceSlot + 0x254));
+            MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(resourceSlot + 0x254));
         }
         ((HomeButtonResource1F0 *)*(void **)(self + 0x264))->deleteThis(-1);
-        MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0x264));
+        MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0x264));
         *(void **)(self + 0x264) = 0;
-        MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0xA4));
-        MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0xA8));
+        MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0xA4));
+        MEMFreeToAllocator(gHomeButtonAllocatorPtr, *(void **)(self + 0xA8));
         fn_800D67B8((s32)(self + 0x200), -1);
         if (flag > 0)
             ((void (*)(void *))fn_80128668)(controller);
@@ -20018,7 +20018,7 @@ void fn_800C6CE8(void *arg0)
   temp = (unsigned char *) arg0;
   fn_800C7774(temp);
   parseQuotedFieldTable(arg0);
-  acc = MEMAllocFromAllocator(lbl_80559708, 0xb0);
+  acc = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0xb0);
   if (acc != 0)
   {
     acc = __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(acc);
@@ -20037,7 +20037,7 @@ void fn_800C6CE8(void *arg0)
     loop_goto_1:
     if (i < 4)
     {
-      void *q = MEMAllocFromAllocator(lbl_80559708, 0x24);
+      void *q = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x24);
       if (q != 0)
       {
         q = fn_800D6EEC(q);
@@ -20053,7 +20053,7 @@ void fn_800C6CE8(void *arg0)
     }
 
   }
-  container = MEMAllocFromAllocator(lbl_80559708, 0x24);
+  container = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, 0x24);
   if (container != 0)
   {
     container = fn_800D6EEC(container);
@@ -23300,7 +23300,7 @@ extern "C" void fn_800C7774(u8 *self)
         len1++;
         p++;
     }
-    buf = MEMAllocFromAllocator(lbl_80559708, len1 + 1);
+    buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
     *(void **)(self + 0xA4) = buf;
     if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x318, file + 0xCE0);
     strncpy(*(char **)(self + 0xA4), start, len1);
@@ -23314,7 +23314,7 @@ extern "C" void fn_800C7774(u8 *self)
         len2++;
         p++;
     }
-    buf = MEMAllocFromAllocator(lbl_80559708, len2 + 1);
+    buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len2 + 1);
     *(void **)(self + 0xA8) = buf;
     if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x322, file + 0xD08);
     strncpy(*(char **)(self + 0xA8), start, len2);

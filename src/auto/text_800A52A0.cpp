@@ -911,7 +911,7 @@ extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
 
 
 extern "C" MEMAllocator gHomeButtonAllocator;
-extern "C" MEMAllocator* lbl_80559708;
+extern "C" MEMAllocator* gHomeButtonAllocatorPtr;
 extern "C" void* gHomeButton;
 extern "C" void* lbl_8055DDF0;
 extern "C" const char lbl_8031F4A4[];
