@@ -7,9 +7,9 @@ struct Obj_80009CEC {
     unsigned char buf[28];
 };
 
-static int sState_8034F3B0[5];
-static int sDtorLink_8034F3C4[3];
-static struct Obj_80009CEC sObj_8034F3D0;
+static int sState_8034F3B0[5] = {0};
+static int sDtorLink_8034F3C4[3] = {0};
+static struct Obj_80009CEC sObj_8034F3D0 = {0};
 
 extern void fn_8000D838(void *);
 extern void destroyRegisteredGlobalObject(void);
