@@ -41,7 +41,7 @@ __declspec(section ".rodata") extern long lbl_8034E260;
 extern long jumptable_8034E2F8[];
 extern int OSReport(const char *, ...);
 extern char lbl_8034E370[];
-extern char lbl_80560061;
+extern char gSdCardPresent;
 extern int lbl_80560068;
 extern int pcmSampleBuffer;
 extern int pcmBufferSize;
@@ -186,7 +186,7 @@ extern "C" void fn_802E9BCC(void *obj) {
 void mp3SdInsertedCallback(long slot) {
     /* SD card insert callback: log insertion and flag the card present. */
     OSReport((const char *)&lbl_8034E370, slot);
-    *(volatile char *)&lbl_80560061 = 1;
+    *(volatile char *)&gSdCardPresent = 1;
     ++*(volatile int *)&lbl_80560068;
 }
 #pragma scheduling on
@@ -207,7 +207,7 @@ extern int scanSongDirectory(void *, int);
 /* MP3 SD-card-removed handler: logs the event char, clears the SD-present flag and bumps the SD insert count. */ void Mp3SdCardRemovedCallback(int eventChar) {
     /* Log SD card removal, clear the ready flag, and bump the callback counter. */
     OSReport((const char *)&lbl_8034E390, eventChar);
-    *(volatile char *)&lbl_80560061 = 0;
+    *(volatile char *)&gSdCardPresent = 0;
     ++*(volatile int *)&lbl_80560068;
 }
 #pragma scheduling on
@@ -236,7 +236,7 @@ void fn_802E9CF0(void) {
         Abend_Panic(strings + 0x15C);
     if (dispatchVfDriveRequest(0, 0, 0, base + 0xB8) != 0)
         Abend_Panic(strings + 0x170);
-    lbl_80560061 = ((unsigned char *)(base + 0xB8))[9] >> 4 & 1;
+    gSdCardPresent = ((unsigned char *)(base + 0xB8))[9] >> 4 & 1;
 }
 
 #pragma dont_inline on
@@ -266,7 +266,7 @@ void reportCardCheckFailures(void) {
 #pragma dont_inline reset
 
 #pragma pop
-extern char lbl_80560061, lbl_8055D2A4;
+extern char gSdCardPresent, lbl_8055D2A4;
 #pragma push
 #pragma scheduling invalid_target
 void fn_802E9E54(unsigned char *dst, unsigned char *src, int count) {
@@ -484,7 +484,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
  * that holds no .mp3 at all, search the default music folder 8 levels deep. */
 /* Rebuilds the playable-song table: clears its count, then scans the SD card's music directory (and the default folder if empty) for .mp3 files. */ void rebuildSongList(void) {
     #define songCount         lbl_8056007C /* songs in the table lbl_80508818 */
-    #define sdCardPresent     lbl_80560061 /* set by the SD mount/attach callbacks */
+    #define sdCardPresent     gSdCardPresent /* set by the SD mount/attach callbacks */
     #define musicDirPath      lbl_8055D274 /* directory to look in first */
     #define defaultMusicDir   lbl_8055D2A4 /* 0x20-byte path, searched recursively */
     #define ScanSongDirectory scanSongDirectory
