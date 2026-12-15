@@ -643,7 +643,7 @@ void *clearGateChallengeEntryList(void *challenge, s32 deleteFlag) {
 }
 #undef freeCppObject
 
-s32 destroyChallengeObjectOnDelete(s32 object, s32 deleteFlag) {
+/* Deleting destructor of a challenge-system object with no data members: when the object is non-null and deleteFlag is positive it hands it to the game's operator delete (fn_80128668, MemFreeRing id 3), then returns the object. */ s32 destroyChallengeObjectOnDelete(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
