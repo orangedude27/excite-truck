@@ -2042,11 +2042,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
         break;
     }
 }
-#pragma push
-#pragma dont_inline off
-#pragma scheduling on
-#pragma cplusplus off
-void fn_8012D33C(u32 *arg0, u32 *arg1)
+extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
 {
   unsigned char v4 = arg1[4];
   u32 v2 = arg1[2];
@@ -2075,8 +2071,6 @@ void fn_8012D33C(u32 *arg0, u32 *arg1)
   arg0[11] = v11;
   arg0[12] = v12;
 }
-#pragma cplusplus on
-#pragma pop
 /* Readiness hook for a resource-set load request.  advanceResourceSetLoad tests it once the
    request is in state 2 (LOAD_REQ_STATUS) and its stream handle (LOAD_REQ_HANDLE)
    reports data, before closing the stream and consuming the 13-word block header
