@@ -12,7 +12,7 @@ extern double lbl_80564CB8;
 extern char lbl_8034AA74[];
 extern char lbl_8034AA84[];
 extern char lbl_8034AA90[];
-extern char lbl_8055CF00[];
+extern char lbl_8055CF00[4];
 void fn_802B9B40(void *);
 void fn_802B9B2C(void *);
 void *destroyRenderEntryRecord(void *, s32);
@@ -327,291 +327,279 @@ int fn_802B9100(void) {
 #pragma processor 750
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-void fn_802B9108 ( short arg0 ) {
-  float __repair_entry_f28;
-typedef struct Node {
-void * data ;
-s32 used ;
-s32 capacity ;
-struct Node * next ;
-}
-Node ;
-typedef struct Pool {
-void * unused ;
-Node * nodes ;
-s32 used ;
-s32 capacity ;
-}
-Pool ;
-struct Frame {
-float vec1 [ 2 ] ;
-float vec2 [ 2 ] ;
-short sz ;
-void * grid ;
-s32 gridCount ;
-s32 mgr_pad ;
-void * * items ;
-s32 itemCount ;
-s32 itemCap ;
-void * itemBuf [ 64 ] ;
-}
-frame ;
-float k1 ;
-float k2 ;
-float f27 ;
-float f28 ;
-s32 denom ;
-s32 gridCount ;
-register s32 i ;
-s32 off ;
-s32 idx ;
-void * entry ;
-s32 kind ;
-s32 __repair_phase_kind;
-void * node ;
-register s32 v1 ;
-s32 v2 ;
-s16 v3 ;
-s16 v4 ;
-s32 gx ;
-s32 gy ;
+void fn_802B9108(short arg0) {
+    typedef struct Node {
+        void *data;
+        volatile s32 used;
+        s32 capacity;
+        struct Node *next;
+    } Node;
+    typedef struct Pool {
+        void *itemBuf;
+        Node *nodes;
+        volatile s32 used;
+        s32 capacity;
+        Node *nodeArray;
+    } Pool;
+    struct Frame {
+        float vec1[2];
+        float vec2[2];
+        s16 sz;
+        void *grid;
+        s32 gridCount;
+        Pool *mgr;
+        void **items;
+        s32 itemCount;
+        s32 itemCap;
+        void *itemBuf[64];
+    } frame;
+    s32 denom;
+    s32 rows;
+    s32 gridCount;
+    Pool *mgr;
+    s32 i;
+    s32 off;
+    float k1;
+    float k2;
 
+    denom = arg0 * 2;
+    frame.sz = arg0;
+    rows = 0x400 / denom;
+    gridCount = rows * rows;
+    frame.gridCount = gridCount;
+    frame.grid = ((void *(*)(void *, void *, int, int, int))constructNewArray)(
+        ((void *(*)(int, void *))operatorNewArray)(gridCount * 8 + 0x10, lbl_8055CF00),
+        fn_802B9B40, 0, 8, gridCount);
+    mgr = (Pool *)operatorNew(0x14, lbl_8034AA84);
+    if (mgr != 0) {
+        s32 cap = (gridCount * 6) / 4;
+        Node *recs = (Node *)((void *(*)(void *, void *, void *, int, int))constructNewArray)(
+            ((void *(*)(int, void *))operatorNewArray)(cap * 0x10 + 0x10, &lbl_8055CEF0),
+            fn_802B9B2C, (void *)destroyRenderEntryRecord, 0x10, cap);
+        mgr->nodes = recs;
+        mgr->capacity = cap;
+        mgr->used = 0;
+        mgr->nodeArray = recs;
+        mgr->itemBuf = ((void *(*)(int, void *))operatorNewArray)(cap * 0x10, lbl_8034AA74);
+        off = 0;
+        for (i = 0; i < mgr->capacity; i++) {
+            s32 idx = mgr->used;
+            Node *node;
+            mgr->used = idx + 1;
+            node = &mgr->nodes[idx];
+            node->data = (char *)mgr->itemBuf + off;
+            off += 0x10;
+            node->capacity = 4;
+            node->used = 0;
+        }
+        mgr->used = 0;
+    }
+    frame.mgr = mgr;
 
-void * * cell ;
-void * * p ;
-register void * item ;
-s32 found ;
-s32 ii ;
-s32 cellIdx ;
-register Node * * cellPtr ;
-Node * tail ;
-register void * slot ;
-Node * newNode ;
-s32 used ;
-s32 fx ;
-s32 fy ;
-void * record ;
-register s32 savedCount ;
-Node * cellNode ;
+    k1 = lbl_80564CB0;
+    k2 = lbl_80564CC8;
+    for (i = 0, off = 0; i < *(s32 *)(sRenderEntryList + 4); i++, off += 4) {
+        void *entry = *(void **)(*(char **)sRenderEntryList + off);
+        s32 kind = fn_802B9ACC(*(void **)((char *)entry + 0xC));
+        switch (kind) {
+        case 0:
+        case 1:
+            if (frame.sz == 4) {
+                float halfCell = (float)frame.sz * k1;
+                float cellSize = k2 * halfCell;
+                void *node = *(void **)((char *)entry + 0xC);
+                while (node != 0) {
+                    s16 minX, minY, maxX, maxY;
+                    s32 x, y;
+                    fn_801602B0(frame.vec1);
+                    fn_801602B0(frame.vec2);
+                    fn_802B9AA4(((void *(*)(void *))fn_802B9AC8)(node), frame.vec1, frame.vec2);
+                    minX = (s16)((halfCell + cellSize * fn_80141C9C(frame.vec1[0] / cellSize)) / k1);
+                    minY = (s16)((halfCell + cellSize * fn_80141C9C(frame.vec1[1] / cellSize)) / k1);
+                    maxX = (s16)((cellSize * fn_802B9A80(frame.vec2[0] / cellSize) - halfCell) / k1);
+                    maxY = (s16)((cellSize * fn_802B9A80(frame.vec2[1] / cellSize) - halfCell) / k1);
+                    for (x = minX; x <= maxX; x = (s16)(x + frame.sz * 2)) {
+                        for (y = minY; y <= maxY; y = (s16)(y + frame.sz * 2)) {
+                            insertRoadObjectIntoGrid(&frame.sz, (s32)node, x, y);
+                        }
+                    }
+                    node = *(void **)((char *)node + 0x10);
+                }
+            }
+            break;
+        case 2:
+            {
+                void *node = *(void **)((char *)entry + 0xC);
+                while (node != 0) {
+                    void *pp = ((void *(*)(void *))fn_802B9960)(node);
+                    if (frame.sz == (s16)fn_802B9920(fn_802B9954(pp))) {
+                        s16 y = (s16)fn_802B9914(pp);
+                        insertRoadObjectIntoGrid(&frame.sz, (s32)node, fn_802B9954(pp), y);
+                    }
+                    node = *(void **)((char *)node + 0x10);
+                }
+            }
+            break;
+        }
+    }
 
-void * obj ;
-void * glist ;
-s32 cnt ;
-s32 cnt2 ;
-register s32 gc ;
-long knd ;
-void * pp ;
-void * recs ;
-void * mgr ;
-frame . sz = arg0 ;
-gridCount = ( 0x400 / ( denom = arg0 * 2 ) ) * ( 0x400 / denom ) ;
-frame . gridCount = gridCount ;
-frame . grid = ( ( void * ( * ) ( void * , void * , int , int , int ) ) constructNewArray ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( gridCount * 8 + 0x10 , lbl_8055CF00 ) , fn_802B9B40 , 0 , 8 , gridCount ) ;
-mgr = operatorNew ( 0x14 , lbl_8034AA84 ) ;
-if ( mgr ) {
-recs = ( ( void * ( * ) ( void * , void * , int , int , int ) ) constructNewArray ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( ( gy = ( gridCount * 6 ) / 4 ) * 0x10 + 0x10 , & lbl_8055CEF0 ) , fn_802B9B2C , ( int ) destroyRenderEntryRecord , 0x10 , gy ) ;
-( ( void * * ) mgr ) [ 1 ] = recs ;
-( ( s32 * ) mgr ) [ 3 ] = gy ;
-( ( s32 * ) mgr ) [ 2 ] = 0 ;
-( ( void * * ) mgr ) [ 4 ] = recs ;
-( ( void * * ) mgr ) [ 0 ] = ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( gy * 0x10 , lbl_8034AA74 ) ;
-for ( i = 0 ;
-i < ( ( s32 * ) mgr ) [ 3 ] ;
-i ++ ) {
-idx = ( ( s32 * ) mgr ) [ 2 ] ;
-( ( s32 * ) mgr ) [ 2 ] = idx + 1 ;
-cell = ( void * * ) ( ( char * ) recs + idx * 0x10 ) ;
-* cell = ( char * ) ( ( void * * ) mgr ) [ 0 ] + (off = 0) ;
-off += 0x10 ;
-( ( s32 * ) cell ) [ 2 ] = 4 ;
-( ( s32 * ) cell ) [ 1 ] = 0 ;
-}
-( ( s32 * ) mgr ) [ 2 ] = 0 ;
-}
-k1 = lbl_80564CB0 ;
-k2 = lbl_80564CC8 ;
-for ( i = 0 , off = 0 ;
-( unsigned ) i < * ( s32 * ) ( sRenderEntryList + 4 ) ;
-i ++ , off += 4 ) {
-kind = fn_802B9ACC ( ( char * ) ( entry = * ( void * * ) ( * ( char * * ) sRenderEntryList + off ) ) + 0xC ) ;
-if ( kind != 2 ) {
-if ( kind < 2 ) {
-if ( 0 <= kind ) {
-__repair_entry_f28 = f28; if ( frame . sz == 4 ) {
-node = * ( void * * ) ( ( char * ) entry + 0xC ) ;
-f27 = ( float ) frame . sz * k1 ;
-f28 = k2 * f27 ;
-while ( node ) {
-fn_801602B0 ( frame . vec1 ) ;
-fn_801602B0 ( frame . vec2 ) ;
-fn_802B9AA4 ( ( ( void * ( * ) ( void * ) ) fn_802B9AC8 ) ( node ) , frame . vec1 , frame . vec2 ) ;
-v1 = ( s16 ) ( ( f27 + __repair_entry_f28 * fn_80141C9C ( frame . vec1 [ 0 ] / __repair_entry_f28 ) ) / k1 ) ;
-v3 = ( s16 ) ( ( __repair_entry_f28 * fn_802B9A80 ( frame . vec2 [ 0 ] / __repair_entry_f28 ) - f27 ) / k1 ) ;
-v4 = ( s16 ) ( ( __repair_entry_f28 * fn_802B9A80 ( frame . vec2 [ 1 ] / __repair_entry_f28 ) - f27 ) / k1 ) ;
-v2 = ( s16 ) ( ( f27 + __repair_entry_f28 * fn_80141C9C ( frame . vec1 [ 1 ] / __repair_entry_f28 ) ) / k1 ) ;
-for ( v1 = v1 ;
-v1 <= (unsigned)v3 ;
-v1 = ( s16 ) ( ( u32 ) v1 + frame . sz * 2 ) ) {
-for ( v2 = v2 ;
-v2 <= v4 ;
-v2 = ( s16 ) ( v2 + frame . sz * 2 ) ) {
-insertRoadObjectIntoGrid ( & frame . sz , ( s32 ) node , v1 , v2 ) ;
-}
-}
-node = * ( void * * ) ( ( char * ) node + 0x10 ) ;
-}
-}
-}
-}
-}
-else {
-node = * ( void * * ) ( ( char * ) entry + 0xC ) ;
-while ( node != 0 ) {
-pp = ( ( void * ( * ) ( void * ) ) fn_802B9960 ) ( node ) ;
-if ( frame . sz == fn_802B9920 ( fn_802B9954 ( pp ) ) ) {
-insertRoadObjectIntoGrid ( & frame . sz , ( s32 ) node , fn_802B9954 ( pp ) , fn_802B9914 ( pp ) ) ;
-}
-node = * ( void * * ) ( ( char * ) node + 0x10 ) ;
-}
-}
-}
-if ( frame . sz > 4 && frame . sz <= 8 ) {
-s32 __block_gx ;
-__block_gx = frame . sz - 0x200 ;
-idx = denom ;
-for ( ;
-__block_gx < 0x200 ;
-__block_gx += idx ) {
-gy = frame . sz - 0x200 ;
-for ( ;
-gy < 0x200 ;
-gy += ( unsigned ) idx ) {
-frame . items = frame . itemBuf ;
-frame . itemCap = 0x40 ;
-frame . itemCount = 0 ;
-for ( idx = 0 ;
-idx < 4 ;
-idx ++ ) {
-cell = ( void * * ) fn_802B8EB8 ( ( short ) __block_gx , ( short ) gy , frame . sz , idx ) ;
-p = * cell ;
-while ( * p != 0 ) {
-item = * p ;
-__repair_phase_kind = ( ( s32 * ) item ) [ 2 ] ;
-if ( ( u32 ) __repair_phase_kind <= 1U ) {
-found = - 1 ;
-for ( ii = 0 ;
-ii < frame . itemCount ;
-ii ++ ) {
-if ( frame . items [ ii ] == item ) {
-found = ii ;
-break ;
-}
-}
-if ( found == - 1 && frame . itemCount + 1 <= frame . itemCap && ( ( u32 ) __repair_phase_kind != 1U || frame . sz <= 4 ) ) {
-frame . itemCount += 1 ;
-frame . items [ frame . itemCount ] = item ;
-}
-}
-p ++ ;
-}
-}
-for ( ii = 0 ;
-ii < frame . itemCount ;
-ii ++ ) {
-cellIdx = ( ( gy - frame . sz + 0x200 ) / denom ) * ( 0x400 / denom ) + ( ( __block_gx - frame . sz + 0x200 ) / denom ) ;
-cellPtr = ( Node * * ) ( ( char * ) frame . grid + cellIdx * 8 ) ;
-tail = cellPtr [ 1 ] ;
-slot = 0 ;
-if ( tail == 0 || tail -> used + 1 > tail -> capacity ) {
-newNode = 0 ;
-if ( ( ( Pool * ) mgr ) -> used + 1 <= ( ( Pool * ) mgr ) -> capacity ) {
-used = ( ( Pool * ) mgr ) -> used ;
-newNode = & ( ( Pool * ) mgr ) -> nodes [ used ] ;
-( ( Pool * ) mgr ) -> used = used + 1 ;
-newNode -> used = 0 ;
-newNode -> next = 0 ;
-}
-if ( newNode ) {
-if ( cellPtr [ 0 ] == 0 ) cellPtr [ 0 ] = newNode ;
-if ( cellPtr [ 1 ] != 0 ) cellPtr [ 1 ] -> next = newNode ;
-cellPtr [ 1 ] = newNode ;
-newNode -> next = 0 ;
-tail = cellPtr [ 1 ] ;
-slot = ( char * ) tail -> data + tail -> used * 4 ;
-tail -> used = tail -> used + 1 ;
-}
-}
-else {
-slot = ( char * ) tail -> data + tail -> used * 4 ;
-tail -> used = tail -> used + 1 ;
-}
-if ( slot ) * ( void * * ) slot = frame . items [ ii ] ;
-}
-frame . items = 0 ;
-frame . itemCount = 0 ;
-frame . itemCap = 0 ;
-}
-}
-}
-fx = arg0 - 0x200 ;
-for ( ;
-fx < 0x200 ;
-fx += denom ) {
-s32 __block_fy ;
-__block_fy = arg0 - 0x200 ;
-for ( ;
-__block_fy < 0x200 ;
-__block_fy += denom ) {
-record = findGridCell ( ( short ) fx , ( short ) __block_fy , arg0 ) ;
-glist = lbl_8055FA80 ;
-cnt2 = ( ( __block_fy - frame . sz + 0x200 ) / denom ) * ( 0x400 / denom ) + ( ( fx - frame . sz + 0x200 ) / denom ) ;
-cellNode = * ( Node * * ) ( ( char * ) frame . grid + cnt2 * 8 ) ;
-savedCount = ( ( s32 * ) glist ) [ 1 ] ;
-while ( cellNode ) {
-denom = cellNode -> used ;
-for ( ii = 0 ;
-( s32 ) ii < denom ;
-ii ++ ) {
-item = ( ( void * * ) cellNode -> data ) [ ii ] ;
-knd = ( ( s32 * ) item ) [ 2 ] ;
-if ( knd == 2U && ( ( int ( * ) ( void * ) ) fn_802B9100 ) ( record ) == 0 ) {
-glist = lbl_8055FA80 ;
-( ( s32 * ) glist ) [ 1 ] = gc + 1 ;
-gc = ( ( s32 * ) glist ) [ 1 ] ;
-( ( void * * * ) glist ) [ 0 ] [ gc ] = item ;
-denom = 0 ;
-if ( ( u32 ) ( ( s32 * ) item ) [ 2 ] == 2U ) {
-obj = ( ( void * ( * ) ( ) ) fn_802B59CC ) ( ) ;
-if ( ( ( s32 ( * * ) ( void * , void * , s32 ) ) ( * ( void * * ) obj ) ) [ 12 ] ( obj , lbl_8034AA90 , 1 ) != 0 ) denom = 1 ;
-}
-if ( denom != 0 ) ( ( s32 * ) record ) [ 2 ] |= 0x800000 ;
-}
-if ( ( u32 ) ( ( s32 * ) item ) [ 2 ] == 2U ) ( ( s32 * ) record ) [ 2 ] |= 0x1000000 ;
-}
-cellNode = cellNode -> next ;
-}
-glist = lbl_8055FA80 ;
-gc = ( ( s32 * ) glist ) [ 1 ] ;
-( ( s32 * ) glist ) [ 1 ] = gc + 1 ;
-( ( void * * * ) glist ) [ 0 ] [ gc ] = 0 ;
-( ( void * * ) record ) [ 0 ] = ( char * ) ( ( void * * * ) glist ) [ 0 ] + savedCount * 4 ;
-}
-}
-if ( mgr ) {
-freeStoredBufferAndClear ( mgr ) ;
-if ( ( char * ) mgr + 4 != 0 ) {
-freeArrayWithCallback ( ( ( s32 * ) mgr ) [ 4 ] , ( void ( * ) ( void ) ) destroyRenderEntryRecord ) ;
-if ( ( char * ) mgr + 4 != 0 ) {
-( ( s32 * ) mgr ) [ 2 ] = 0 ;
-( ( s32 * ) mgr ) [ 1 ] = 0 ;
-( ( s32 * ) mgr ) [ 3 ] = 0 ;
-}
-}
-fn_80128668 ( mgr ) ;
-}
-if ( frame . grid != 0 ) {
-freeNewArrayBlock ( ( s32 ) frame . grid - 0x10 ) ;
-}
+    {
+        s32 sz0 = frame.sz;
+        if (sz0 > 4 && sz0 <= 8) {
+            s32 gx, gy;
+            s32 step = sz0 * 2;
+            for (gx = sz0 - 0x200; gx < 0x200; gx += step) {
+                for (gy = sz0 - 0x200; gy < 0x200; gy += step) {
+                    s32 corner;
+                    frame.items = frame.itemBuf;
+                    frame.itemCap = 0x40;
+                    frame.itemCount = 0;
+                    for (corner = 0; corner < 4; corner++) {
+                        void **cell = (void **)fn_802B8EB8((s16)gx, (s16)gy, sz0, corner);
+                        void **p = (void **)*cell;
+                        while (*p != 0) {
+                            void *item = *p;
+                            u32 itemKind = ((u32 *)item)[2];
+                            if (itemKind <= 1U) {
+                                s32 found;
+                                s32 ii;
+                                for (ii = 0; ii < frame.itemCount; ii++) {
+                                    if (frame.items[ii] == *p) {
+                                        found = ii;
+                                        goto found_item;
+                                    }
+                                }
+                                found = -1;
+                            found_item:
+                                if (found == -1 && frame.itemCount + 1 <= frame.itemCap && (itemKind != 1U || frame.sz <= 4)) {
+                                    s32 cnt = frame.itemCount;
+                                    frame.itemCount = cnt + 1;
+                                    frame.items[cnt] = *p;
+                                }
+                            }
+                            p++;
+                        }
+                    }
+                    {
+                        s32 ii;
+                        for (ii = 0; ii < frame.itemCount; ii++) {
+                            void *item = frame.items[ii];
+                            s32 sz = frame.sz;
+                            s32 d = sz * 2;
+                            s32 cellIdx = ((gy - sz + 0x200) / d) * (0x400 / d) + ((gx - sz + 0x200) / d);
+                            Node **cellPtr = (Node **)((char *)frame.grid + cellIdx * 8);
+                            Pool *pool = frame.mgr;
+                            Node *tail = cellPtr[1];
+                            void **slot = 0;
+                            if (tail == 0 || tail->used + 1 > tail->capacity) {
+                                Node *newNode = 0;
+                                if (pool->used + 1 <= pool->capacity) {
+                                    s32 u = pool->used;
+                                    pool->used = u + 1;
+                                    newNode = &pool->nodes[u];
+                                    newNode->used = 0;
+                                    newNode->next = 0;
+                                }
+                                if (newNode != 0) {
+                                    if (cellPtr[0] == 0) {
+                                        cellPtr[0] = newNode;
+                                    }
+                                    if (cellPtr[1] != 0) {
+                                        cellPtr[1]->next = newNode;
+                                    }
+                                    cellPtr[1] = newNode;
+                                    newNode->next = 0;
+                                    tail = cellPtr[1];
+                                    {
+                                        s32 u = tail->used;
+                                        tail->used = u + 1;
+                                        slot = (void **)((char *)tail->data + u * 4);
+                                    }
+                                }
+                            } else {
+                                s32 u = tail->used;
+                                tail->used = u + 1;
+                                slot = (void **)((char *)tail->data + u * 4);
+                            }
+                            if (slot != 0) {
+                                *slot = item;
+                            }
+                        }
+                    }
+                    frame.items = 0;
+                    frame.itemCount = 0;
+                    frame.itemCap = 0;
+                }
+            }
+        }
+    }
+
+    {
+        s32 fx, fy;
+        for (fx = arg0 - 0x200; fx < 0x200; fx += denom) {
+            for (fy = arg0 - 0x200; fy < 0x200; fy += denom) {
+                void *record = findGridCell((s16)fx, (s16)fy, arg0);
+                void *glist = lbl_8055FA80;
+                s32 savedCount = ((s32 *)glist)[1];
+                s32 sz = frame.sz;
+                s32 d = sz * 2;
+                s32 cellIdx = ((fy - sz + 0x200) / d) * (0x400 / d) + ((fx - sz + 0x200) / d);
+                Node *cellNode = *(Node **)((char *)frame.grid + cellIdx * 8);
+                while (cellNode != 0) {
+                    s32 used = cellNode->used;
+                    s32 ii;
+                    for (ii = 0; ii < used; ii++) {
+                        void *item = ((void **)cellNode->data)[ii];
+                        if (((u32 *)item)[2] != 2U || ((int (*)(void *))fn_802B9100)(record) == 0) {
+                            s32 flag = 0;
+                            s32 gc;
+                            glist = lbl_8055FA80;
+                            gc = ((s32 *)glist)[1];
+                            ((s32 *)glist)[1] = gc + 1;
+                            ((void ***)glist)[0][gc] = item;
+                            if (((u32 *)item)[2] == 2U) {
+                                void *obj = ((void *(*)(void))fn_802B59CC)();
+                                if (((s32 (**)(void *, void *, s32))(*(void **)obj))[12](obj, lbl_8034AA90, 1) != 0) {
+                                    flag = 1;
+                                }
+                            }
+                            if (flag != 0) {
+                                ((s32 *)record)[2] |= 0x800000;
+                            }
+                            if (((u32 *)item)[2] == 2U) {
+                                ((s32 *)record)[2] |= 0x1000000;
+                            }
+                        }
+                    }
+                    cellNode = cellNode->next;
+                }
+                glist = lbl_8055FA80;
+                {
+                    s32 gc = ((s32 *)glist)[1];
+                    ((s32 *)glist)[1] = gc + 1;
+                    ((void ***)glist)[0][gc] = 0;
+                }
+                ((void **)record)[0] = (char *)((void ***)lbl_8055FA80)[0] + savedCount * 4;
+            }
+        }
+    }
+
+    if (frame.mgr != 0) {
+        Pool *m = frame.mgr;
+        freeStoredBufferAndClear(m);
+        if ((char *)m + 4 != 0) {
+            freeArrayWithCallback((s32)m->nodeArray, (void (*)(void))destroyRenderEntryRecord);
+            if ((char *)m + 4 != 0) {
+                m->nodes = 0;
+                m->used = 0;
+                m->capacity = 0;
+            }
+        }
+        fn_80128668(m);
+    }
+    if (frame.grid != 0) {
+        freeNewArrayBlock((s32)frame.grid - 0x10);
+    }
 }
 #pragma dont_inline off
 #pragma pop
