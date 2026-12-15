@@ -1428,13 +1428,13 @@ extern "C" int fn_800A6048(void) {
     return 0;
 }
 
-extern "C" s32 fn_800B7FC4(s32);
+extern "C" s32 pfkDeleteSemaphore(s32);
 extern "C" s32 releaseResourceSlot(void *slotEntry) {
-    /* Validate and release a slot entry: return error codes if busy fields are set or fn_800B7FC4 fails, else clear in-use flag and decrement global count at resourceManagerState+2. */
+    /* Validate and release a slot entry: return error codes if busy fields are set or pfkDeleteSemaphore fails, else clear in-use flag and decrement global count at resourceManagerState+2. */
     volatile u32 *slotFlags = (volatile u32 *)slotEntry;
     if (*(s16 *)((u8 *)slotEntry + 0xC) != 0) return 0x10;
     if (*(s16 *)((u8 *)slotEntry + 0xE) != 0) return 0x11;
-    if (fn_800B7FC4(*(s32 *)((u8 *)slotEntry + 0x14)) != 0) return 0x13;
+    if (pfkDeleteSemaphore(*(s32 *)((u8 *)slotEntry + 0x14)) != 0) return 0x13;
     *slotFlags &= ~1;
     *(volatile u16 *)((u8 *)&resourceManagerState + 2) -= 1;
     return 0;
@@ -5376,7 +5376,7 @@ extern "C" s32 pfkCreateSemaphore(void *arg0);
 
 #pragma dont_inline reset
 extern "C" const char lbl_8031B218[];
-extern "C" s32 fn_800B7FC4(s32 semaphore);
+extern "C" s32 pfkDeleteSemaphore(s32 semaphore);
 
 
 extern "C" void OSReport(const char *, ...);

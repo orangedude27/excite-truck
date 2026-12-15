@@ -963,7 +963,7 @@ extern "C" int fn_800A6048(void);
 extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord);
 
 
-extern "C" s32 fn_800B7FC4(s32);
+extern "C" s32 pfkDeleteSemaphore(s32);
 extern "C" s32 releaseResourceSlot(void *arg0);
 
 
@@ -2708,7 +2708,7 @@ extern "C" s32 pfkCreateSemaphore(void *arg0);
 
 #pragma dont_inline reset
 extern "C" const char lbl_8031B218[];
-extern "C" s32 fn_800B7FC4(s32 semaphore);
+extern "C" s32 pfkDeleteSemaphore(s32 semaphore);
 
 
 extern "C" void OSReport(const char *, ...);

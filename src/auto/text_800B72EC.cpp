@@ -970,7 +970,7 @@ extern "C" int fn_800A6048(void);
 extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord);
 
 
-extern "C" s32 fn_800B7FC4(s32);
+extern "C" s32 pfkDeleteSemaphore(s32);
 extern "C" s32 releaseResourceSlot(void *arg0);
 
 
@@ -2845,7 +2845,7 @@ extern "C" s32 fn_800B76E8(s8 drive) {
 extern "C" void finalizeVolumeLock(void *object) {
     /* If the low flag is set, release the semaphore handle at offset 8 and clear the flags. */
     if ((*(u32 *)object & 1) != 0) {
-        fn_800B7FC4(*(s32 *)((u8 *)object + 8));
+        pfkDeleteSemaphore(*(s32 *)((u8 *)object + 8));
         *(u32 *)object = 0;
     }
 }
@@ -2893,7 +2893,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void) {
     pfkReleaseSemaphore(*(int *)(VF_HANDLE_STREAM(file) + 0x288));
     if (VF_STREAM_WRITE_BYTES(VF_HANDLE_STREAM(file)) == 0 &&
         *(int *)(VF_HANDLE_STREAM(file) + 0x280) == 0 && (int)lbl_8055DD10 != 0) {
-        fn_800B7FC4(*(int *)(VF_HANDLE_STREAM(file) + 0x288));
+        pfkDeleteSemaphore(*(int *)(VF_HANDLE_STREAM(file) + 0x288));
         *(int *)(VF_HANDLE_STREAM(file) + 0x288) = 0;
         lbl_8055DD10 = (void *)((int)lbl_8055DD10 - 1);
     }
@@ -3151,7 +3151,7 @@ extern "C" void dispatchSecondStatusCallback(u32 status) {
 
 #pragma dont_inline reset
 extern "C" const char lbl_8031B218[];
-extern "C" s32 fn_800B7FC4(s32 semaphore) {
+extern "C" s32 pfkDeleteSemaphore(s32 semaphore) {
 #define s_invalidDeleteSemaphoreMsg lbl_8031B218 /* "prfile2:ERR pfk_delete_semaphore() Invalid Param\n" */
     /* Validate a semaphore handle before deleting it: report and fail with -2 when null. */
     if (semaphore == 0) {
