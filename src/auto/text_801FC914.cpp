@@ -1200,12 +1200,12 @@ extern "C" int fillPathSpawnEntry(void *, void *);
 extern const char lbl_8033B638[];
 extern const char lbl_8033B654[];
 extern char lbl_8033B760[];
-extern "C" void drawModelInstanceChain(void *unused, void *head) {
+/* Draws every model instance in a linked node list (instance id at +4, next at +0xC) via DrawModelInstance. */ extern "C" void drawModelInstanceChain(void *unused, void *headNode) {
     /* Walks a linked list of model-instance nodes, updating each one's visibility/distance via DrawModelInstance. Node layout: +4 instance id, +0xC next. */
-    void *node = head;
-    while (node != 0) {
-        DrawModelInstance(*(int *)((char *)node + 4));
-        node = *(void **)((char *)node + 0xC);
+    void *curNode = headNode;
+    while (curNode != 0) {
+        DrawModelInstance(*(int *)((char *)curNode + 4));
+        curNode = *(void **)((char *)curNode + 0xC);
     }
 }
 
