@@ -234,7 +234,7 @@ void fn_8001FEB8(void) {
 }
 
 #pragma dont_inline on
-/* Start/reset the tips overlay: stamp both timers with the current time, clear the pause timer, mark the overlay active and not paused. */
+/* Start/reset the tips overlay: stamp the start and camera timers with the current time, clear the pause timer, mark the overlay active and not paused. */
 void startTipsOverlay(void) {
 #pragma scheduling off
     int now;
