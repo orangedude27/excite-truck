@@ -7282,19 +7282,15 @@ done:
     }
 }
 
-/* Clean up a UI image widget: advance the global timers, then release the
- * image resource it holds (if any). */
+/* Per-frame movie-widget update: decay the widget's fade timers, then advance the
+ * movie record at +0x254 (if any) through moviePlay. */
 extern "C" void updateMovieWidgetFrame(void *widget) {
-#define tickGlobalTimers updateWidgetFadeTimersThunk
-#define releaseImageResource moviePlay
-    s32 imageRes;
-    tickGlobalTimers();
-    imageRes = *(s32 *)((u8 *)widget + 0x254);
-    if (imageRes != 0) {
-        ((void (*)(s32))releaseImageResource)(imageRes);
+    s32 movieRecord;
+    updateWidgetFadeTimersThunk();
+    movieRecord = *(s32 *)((u8 *)widget + 0x254);
+    if (movieRecord != 0) {
+        ((void (*)(s32))moviePlay)(movieRecord);
     }
-#undef releaseImageResource
-#undef tickGlobalTimers
 }
 
 extern "C" void fn_802ED038(s32, f32, f32, f32, f32);
