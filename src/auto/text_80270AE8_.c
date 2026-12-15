@@ -1816,7 +1816,6 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
 #pragma pop
 #pragma cplusplus reset
 
-#pragma scheduling invalid_target
 void fn_80273354(void) {
     unsigned char *ptr = gRegionGroups;
     memset(ptr, 0, 0x64);
