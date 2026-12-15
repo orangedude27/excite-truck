@@ -200,7 +200,7 @@ extern "C" void* initLinearPathTMH(void*);
 
 extern "C" const char lbl_8033B5F8[];
 extern "C" void fn_801FE550(void *);
-extern "C" void fn_801FC994(void) {
+extern "C" void createHermitePathTMH(void) {
     /* Allocate the 0x98-byte "HermitePathTMH" object and install its vtable through fn_801FE550. */
     void *path = operatorNew(0x98, lbl_8033B5F8);
     if (path != 0) {
