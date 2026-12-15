@@ -226,7 +226,7 @@ struct TruckPose { char pad[0x54]; float dir[3]; float pos[3]; };
 f32 lerpByRemainingFraction(f32 numerator, f32 from, f32 to, f32 denominator) {
 #define kOne lbl_80562140
 #define kZero lbl_80562144
-    /* Lerp from `from` to `to` by 1 - numerator/denominator, clamped into [0,1]. */
+    /* Blend `from` toward `to` by the clamped remaining fraction 1 - numerator/denominator. */
     f32 t = kOne - numerator / denominator;
     t = (kOne < t) ? kOne : t;
     t = (t > kZero) ? t : kZero;
