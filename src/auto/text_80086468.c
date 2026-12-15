@@ -17333,10 +17333,10 @@ void hidh_search_callback(UINT16 sdp_result) {
 }
 
 /* Initialize the HID host control block to its default state. */
-void hidh_init(void) {
-    u8 *cb = hidHostCb;
-    memset(cb, 0, 0x404);
-    cb[0x401] = 0;
+/* Initialize the HID host control block to its default state (SDK HID_HostInit): clear all 16 device slots and flags, reset trace_level. */ void hidh_init(void) {
+    u8 *hidhCb = hidHostCb;
+    memset(hidhCb, 0, 0x404);
+    hidhCb[0x401] = 0;
 }
 
 extern u8 hidHostCb[];
