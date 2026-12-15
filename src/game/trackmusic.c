@@ -975,7 +975,7 @@ extern long gTrackMusicResource;
 extern long lbl_8055EEF0;
 extern long gTrackMusicCurrentSong;
 /* Create the track-music overlay layout resource and open the dash sound's mixer volume handle. */
-void fn_802108C8(void) {
+void initTrackMusicResources(void) {
 #define sTrackMusicResource gTrackMusicResource
 #define sTrackMusicHandle lbl_8055EEF0
 #define OverlayLayoutCreate createSaveObject
