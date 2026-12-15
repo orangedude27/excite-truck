@@ -1383,7 +1383,7 @@ f32 fn_8014C838(void *node) { return *(f32 *)((u8 *)node + 0x10); }
 s32 fn_8014C840(void *it) { return ((s32 *)it)[1]; }
 
 /* Advance the iterator to its next node and return whether a current node remains. */
-s32 fn_8014C848(void *iter) {
+s32 advanceNodeIterator(void *iter) {
     void *next = ((void **)iter)[2];
     ((void **)iter)[1] = next;
     if (next != 0) {
@@ -1633,7 +1633,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 }
             }
         }
-        fn_8014C848(it);
+        advanceNodeIterator(it);
     }
 
     p8 = *(u8 **)(p8 + 0x1254);
