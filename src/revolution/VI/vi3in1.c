@@ -159,12 +159,12 @@ void __VISetYUVSEL(VIBool outsel) {
     WaitMicroTime(2);
 }
 
-void __VISetFilter4EURGB60(VITiming timing) {
-    u8 buffer[2];
+/* Tell the AVE encoder (I2C 0xE0) to use the 4:4:4 filter with the EURGB60 pedestal setup, then wait for the transfer to settle. */ void __VISetFilter4EURGB60(VITiming timing) {
+    u8 cmd[2];
 
-    buffer[1] = timing;
-    buffer[0] = 0x6E;
-    __VISendI2CData((u8)0xE0, buffer, 2);
+    cmd[1] = timing;
+    cmd[0] = 0x6E;
+    __VISendI2CData((u8)0xE0, cmd, 2);
     WaitMicroTime(2);
 }
 
