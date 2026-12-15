@@ -1071,17 +1071,17 @@ s32 fn_8014ADD0(void *arg0) {
 }
 
 /* Advance an iterator: promote next to current, load the following node/key, and report if current is valid. */
-s32 advanceListIterator(void *arg0) {
-    void *next = ((void **)arg0)[2];
-    ((void **)arg0)[1] = next;
+/* Advance the iterator to its cached next node, re-cache that node's next (+0x11C) and prev (+0x120) links, and return whether the new current is valid. */ s32 advanceListIterator(void *iter) {
+    void *next = ((void **)iter)[2];
+    ((void **)iter)[1] = next;
     if (next != 0) {
-        ((void **)arg0)[2] = *(void **)((u8 *)next + 0x11C);
-        ((s32 *)arg0)[3] = *(s32 *)((u8 *)next + 0x120);
+        ((void **)iter)[2] = *(void **)((u8 *)next + 0x11C);
+        ((s32 *)iter)[3] = *(s32 *)((u8 *)next + 0x120);
     } else {
-        ((s32 *)arg0)[3] = 0;
-        ((void **)arg0)[2] = 0;
+        ((s32 *)iter)[3] = 0;
+        ((void **)iter)[2] = 0;
     }
-    return ((void **)arg0)[1] != 0;
+    return ((void **)iter)[1] != 0;
 }
 
 void fn_8014AE1C(void *list, void *newNode) {
