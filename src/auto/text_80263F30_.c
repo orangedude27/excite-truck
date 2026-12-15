@@ -1116,20 +1116,20 @@ void fn_80265598(void *obj) {
  * clear the field at 0x14, publish it as the global current object, and zero
  * the float at 0x1C. */
 void fn_802655A4(void *obj) {
-    extern void *lbl_8055F44C;
+    extern void *gCreditsObject;
     extern char lbl_80346558[];
     extern float lbl_80563BF0;
     void *vtable = lbl_80346558;
     float initialValue = lbl_80563BF0;
     *(void **)obj = vtable;
     *(int *)((char *)obj + 0x14) = 0;
-    lbl_8055F44C = obj;
+    gCreditsObject = obj;
     *(float *)((char *)obj + 0x1C) = initialValue;
 }
 
 int destroyCreditsObject(int arg0, int arg1) {
-    extern void *lbl_8055F44C;
-#define currentObject lbl_8055F44C
+    extern void *gCreditsObject;
+#define currentObject gCreditsObject
     /* Destructor-like cleanup: clear current object pointer and free if requested. */
     if (arg0 != 0) {
         currentObject = 0;
@@ -1338,7 +1338,7 @@ extern void requestSpeakerRefreshSkip(void);
 extern void requestFade(int);
 extern char lbl_803464EC[];
 #define sFadeOutTrailName lbl_803464EC /* "fade_out" trail/achievement name */
-extern void *lbl_8055F44C;
+extern void *gCreditsObject;
 extern unsigned char lbl_8055F450;
 int fn_80128668(void);
 #pragma push
@@ -1410,7 +1410,7 @@ extern void checkFadeOutTrailDone(void);
 
 /* True when a credits transition is pending (the current object's +0x20 flag) or the credits are skippable; false otherwise. */
 int fn_80265B5C(void) {
-#define currentObject lbl_8055F44C
+#define currentObject gCreditsObject
 #define gCreditsSkipFlag lbl_8055F450
     int result = 1;
     void *obj = currentObject;
