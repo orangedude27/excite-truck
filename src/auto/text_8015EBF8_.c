@@ -88,12 +88,12 @@ extern "C" int isCircleNode(void **node) {
 #pragma push
 #pragma cplusplus on
 /* Returns nonzero when a named scene object's name is "eraser" (case-insensitive). */
-extern "C" int isEraserNode(void **object) {
+/* Returns nonzero when a scene object's name is "eraser" (case-insensitive). */ extern "C" int isEraserNode(void **node) {
     class NameNode {
     public:
         virtual char *getName();
     };
-    return stricmp(((NameNode *)object)->getName(), (const char *)ERASER_NAME) == 0;
+    return stricmp(((NameNode *)node)->getName(), (const char *)ERASER_NAME) == 0;
 }
 #pragma cplusplus reset
 #pragma pop
