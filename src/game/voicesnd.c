@@ -32,7 +32,7 @@ extern void SpuSampleReleaseRef(void *);
 extern void VoiceMixer_clearSlot(void *, int, int);
 extern int lbl_8055EE0C;
 extern void *lbl_8055EE10;
-extern char lbl_8033C35C[];
+extern char kVoiceMixerName[];
 extern char sDefaultVoiceEntry[];
 extern int stricmp(const char *, const char *);
 extern char lbl_8033C368[];
@@ -94,7 +94,7 @@ void *voiceSndFindEntryByName(void *name) {
 
 /* Allocate and construct the voice-mixer device, then register it with the mixer device registry (mode 0). */
 void createVoiceMixerDevice(void) {
-    void *mixer = (void *)operatorNew(0xC, lbl_8033C35C);
+    void *mixer = (void *)operatorNew(0xC, kVoiceMixerName);
     if (mixer != 0)
         mixer = ((void *(*)(void *))VoiceMixerDevice_Init)(mixer);
     ((int (*)(void *, int))RegisterMixerDevice)(mixer, 0);
@@ -1108,7 +1108,7 @@ extern int operatorNew(int, void *);
 extern void *objectPoolConstruct(void *, int, int);
 extern int objectPoolAlloc(void *);
 extern char lbl_8033C368[];
-extern char lbl_8033C35C[];
+extern char kVoiceMixerName[];
 extern char voiceEntryTable[];
 extern void VoiceMixerDevice_Init();
 extern int RegisterMixerDevice(int);
