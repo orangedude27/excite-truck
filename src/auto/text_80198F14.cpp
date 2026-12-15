@@ -17,6 +17,12 @@ static inline void CornerV3Copy(CornerV3* d, const CornerV3* s) {
     ((u32*)d)[1] = ((const u32*)s)[1];
     ((u32*)d)[2] = ((const u32*)s)[2];
 }
+#pragma cplusplus off
+static inline void copyVec12(void* d, const void* s) {
+    struct V12 { s32 a, b, c; };
+    *(struct V12*)d = *(const struct V12*)s;
+}
+#pragma cplusplus on
 
 static inline void fn801A1F98Transform(volatile f32 *dst, volatile f32 *src, f32 *matrix) {
     f32 x = src[0];
@@ -2058,55 +2064,119 @@ extern "C" s32 fn_8019D484(const Vec *p0, const Vec *v0, const Vec *p1, const Ve
 }
 
 s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
-    f32* aMat = *(f32**)((u8*)arg0 + 0xC);
-    f32* bMat = *(f32**)((u8*)arg1 + 0xC);
-    Vec aPos, bPos, p, q, aAxis, bAxis, diff, cross, mid, da, db, normal, center, delta;
-    f32 den, t0, t1;
-    f32 h0 = *(f32*)((u8*)arg0 + 0x28);
-    f32 h1 = *(f32*)((u8*)arg1 + 0x28);
-    aAxis.x = aMat[6]; aAxis.y = aMat[7]; aAxis.z = aMat[8];
-    bAxis.x = bMat[6]; bAxis.y = bMat[7]; bAxis.z = bMat[8];
-    aPos.x = aMat[9]; aPos.y = aMat[10]; aPos.z = aMat[11];
-    bPos.x = bMat[9]; bPos.y = bMat[10]; bPos.z = bMat[11];
-    diff.x = bPos.x - aPos.x; diff.y = bPos.y - aPos.y; diff.z = bPos.z - aPos.z;
+    f32 m[3][3];
+    Vec aPos, bPos, p, q, aAxis, bAxis, diff, cross, mid, d, delta, center, normal;
+    f32 den, t0, t1, h0, h1;
+
+    {
+        f32* m0 = *(f32**)((u8*)arg0 + 0xC);
+        f32* m1 = *(f32**)((u8*)arg1 + 0xC);
+        aPos.x = m0[9];
+        aPos.y = m0[10];
+        aPos.z = m0[11];
+        bPos.x = m1[9];
+        bPos.y = m1[10];
+        bPos.z = m1[11];
+    }
+    {
+        f32* m0 = *(f32**)((u8*)arg0 + 0xC);
+        aAxis.x = m0[6];
+        aAxis.y = m0[7];
+        aAxis.z = m0[8];
+    }
+    {
+        f32* m1 = *(f32**)((u8*)arg1 + 0xC);
+        bAxis.x = m1[6];
+        bAxis.y = m1[7];
+        bAxis.z = m1[8];
+    }
+    diff.x = bPos.x - aPos.x;
+    diff.y = bPos.y - aPos.y;
+    diff.z = bPos.z - aPos.z;
+
     PSVECCrossProduct(&aAxis, &bAxis, &cross);
     den = PSVECDotProduct(&cross, &cross);
+    h0 = *(f32*)((u8*)arg0 + 0x28);
+    h1 = *(f32*)((u8*)arg1 + 0x28);
     if (den < lbl_8056232C) {
-        mid.x = (aPos.x + bPos.x) * lbl_805622E8;
-        mid.y = (aPos.y + bPos.y) * lbl_805622E8;
-        mid.z = (aPos.z + bPos.z) * lbl_805622E8;
-        da.x = mid.x - aPos.x; da.y = mid.y - aPos.y; da.z = mid.z - aPos.z;
-        t0 = PSVECDotProduct(&aAxis, &da);
-        db.x = mid.x - bPos.x; db.y = mid.y - bPos.y; db.z = mid.z - bPos.z;
-        t1 = PSVECDotProduct(&bAxis, &db);
+        mid.x = aPos.x + bPos.x;
+        mid.y = aPos.y + bPos.y;
+        mid.z = aPos.z + bPos.z;
+        mid.x *= lbl_805622E8;
+        mid.y *= lbl_805622E8;
+        mid.z *= lbl_805622E8;
+        d.x = mid.x - aPos.x;
+        d.y = mid.y - aPos.y;
+        d.z = mid.z - aPos.z;
+        t0 = PSVECDotProduct(&aAxis, &d);
+        d.x = mid.x - bPos.x;
+        d.y = mid.y - bPos.y;
+        d.z = mid.z - bPos.z;
+        t1 = PSVECDotProduct(&bAxis, &d);
     } else {
-        f32 tmp;
-        if ((f32)__fabs((f64)den) <= s_floatEpsilon) return 0;
-        tmp = cross.y * diff.z - diff.y * cross.z;
-        t0 = (cross.x * (diff.y * bAxis.z - bAxis.y * diff.z) + diff.x * (bAxis.y * cross.z - cross.y * bAxis.z) + bAxis.x * tmp) / den;
-        t1 = (cross.x * (diff.y * aAxis.z - aAxis.y * diff.z) + diff.x * (aAxis.y * cross.z - cross.y * aAxis.z) + aAxis.x * tmp) / den;
+        if (!((f32)__fabs((f64)den) <= s_floatEpsilon)) {
+            m[0][0] = diff.x; m[0][1] = bAxis.x; m[0][2] = cross.x;
+            m[1][0] = diff.y; m[1][1] = bAxis.y; m[1][2] = cross.y;
+            m[2][0] = diff.z; m[2][1] = bAxis.z; m[2][2] = cross.z;
+            t0 = (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+                + m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2])
+                + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])) / den;
+            m[0][1] = aAxis.x;
+            m[1][1] = aAxis.y;
+            m[2][1] = aAxis.z;
+            t1 = (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+                + m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2])
+                + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])) / den;
+        } else {
+            return 0;
+        }
     }
+
     if (!clamp) {
-        if (t0 < -h0 || t0 > h0 || t1 < -h1 || t1 > h1) return 0;
+        if (t0 < -h0 || t0 > h0 || t1 < -h1 || t1 > h1) {
+            return 0;
+        }
     } else {
         if (t0 < -h0) t0 = -h0;
         if (t0 > h0) t0 = h0;
         if (t1 < -h1) t1 = -h1;
         if (t1 > h1) t1 = h1;
     }
-    p.x = aPos.x + aAxis.x * t0; p.y = aPos.y + aAxis.y * t0; p.z = aPos.z + aAxis.z * t0;
-    q.x = bPos.x + bAxis.x * t1; q.y = bPos.y + bAxis.y * t1; q.z = bPos.z + bAxis.z * t1;
-    delta.x = q.x - p.x; delta.y = q.y - p.y; delta.z = q.z - p.z;
+
+    p.x = aPos.x + aAxis.x * t0;
+    p.y = aPos.y + aAxis.y * t0;
+    p.z = aPos.z + aAxis.z * t0;
+    q.x = bPos.x + bAxis.x * t1;
+    q.y = bPos.y + bAxis.y * t1;
+    q.z = bPos.z + bAxis.z * t1;
+    delta.x = q.x - p.x;
+    delta.y = q.y - p.y;
+    delta.z = q.z - p.z;
     {
         f32 dist = PSVECMag(&delta);
         f32 depth;
         f32 scale;
-        if ((f32)__fabs((f64)dist) <= s_floatEpsilon) return 0;
-        depth = *(f32*)((u8*)arg0 + 0x24) + *(f32*)((u8*)arg1 + 0x24) - dist;
-        if (depth < s_floatZero) return 0;
+        if ((f32)__fabs((f64)dist) <= s_floatEpsilon) {
+            return 0;
+        }
+        {
+            f32 r1 = *(f32*)((u8*)arg1 + 0x24);
+            f32 r0 = *(f32*)((u8*)arg0 + 0x24);
+            depth = r0 + r1 - dist;
+        }
+        if (depth < s_floatZero) {
+            return 0;
+        }
         scale = lbl_805622DC / dist;
-        normal.x = delta.x * scale; normal.y = delta.y * scale; normal.z = delta.z * scale;
-        center.x = (p.x + q.x) * lbl_805622E8; center.y = (p.y + q.y) * lbl_805622E8; center.z = (p.z + q.z) * lbl_805622E8;
+        center.x = p.x + q.x;
+        center.y = p.y + q.y;
+        center.z = p.z + q.z;
+        center.x *= lbl_805622E8;
+        center.y *= lbl_805622E8;
+        center.z *= lbl_805622E8;
+        normal.x = delta.x * scale;
+        normal.y = delta.y * scale;
+        normal.z = delta.z * scale;
         resolveShapeContact(arg3 ? arg3 : arg0, arg1, &center, &normal, 0, 0, depth, s_floatZero, s_floatZero);
     }
     return 1;
@@ -4516,6 +4586,8 @@ extern "C" s32 intersectRayBox(void *box, s32 rayOrigin, s32 rayDirection, s32 h
 #pragma paired_single reset
 #pragma paired reset
 extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
+char *__repair_addr;
+
     struct V {
         virtual void* a0() = 0; virtual void* a1() = 0; virtual void* a2() = 0; virtual void* a3() = 0;
         virtual void* a4() = 0; virtual void* a5() = 0; virtual void* a6() = 0; virtual void* a7() = 0;
@@ -4524,10 +4596,12 @@ extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
         virtual void* a16() = 0; virtual void* a17() = 0; virtual void* f() = 0;
     };
     void* result = ((V*)arg1)->f();
-    s32 x = *(s32*)((u8*)result + 0x24);
     s32 y = *(s32*)((u8*)result + 0x28);
+    s32 x = *(s32*)((u8*)result + 0x24);
     *(s32*)arg0 = x;
-    *(s32*)((u8*)arg0 + 4) = y;
+__repair_addr = (char *)((u8*)arg0 + 4);
+
+    *(s32*)(__repair_addr) = y;
     *(s32*)((u8*)arg0 + 8) = *(s32*)((u8*)result + 0x2C);
 }
 
