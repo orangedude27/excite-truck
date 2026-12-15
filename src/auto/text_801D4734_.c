@@ -2732,11 +2732,11 @@ fail:
  * of its vtable (lbl_80338A78 + 0x48).  The class holds nothing that needs
  * cleaning up, so this only hands the object to the delete entry point when it
  * is being deleted rather than destroyed in place, and returns it. */
-int destroyLightningASE(int object, int deleteFlag) {
-    if (object != 0 && deleteFlag > 0) {
+/* LightningASE deleting destructor: hands the object to MemFree when deleting (shouldDelete > 0), then returns it. */ int destroyLightningASE(int self, int shouldDelete) {
+    if (self != 0 && shouldDelete > 0) {
         fn_80128668(); /* MemFree; `object` is still in the argument register */
     }
-    return object;
+    return self;
 }
 
 int fn_801D770C(int object, int deleteFlag) {
