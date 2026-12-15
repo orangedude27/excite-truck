@@ -223,7 +223,7 @@ int freeObjectWhenDeleting6(int object, int deleteFlag) {
     return thisPtr;
 }
 #pragma scheduling on
-int fn_8027D634(int object, int deleteFlag) {
+int freeObjectWhenDeleting7(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
