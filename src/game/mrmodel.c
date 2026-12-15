@@ -730,7 +730,7 @@ void ModelDisplayNode_PoolInit(void *entry) {
 
 extern void freeNewArrayBlock(void *);
 extern void MRModel_GetResourceName(void *);
-extern const char lbl_8034B258[];
+extern const char mrModelEndNotDestroyedMsg[];
 extern const char lbl_8034B294[];
 extern int (*fn_802E30C8_varargs)(const char *, ...);
 
@@ -774,7 +774,7 @@ struct MasterList {
 
     for (instanceId = 0; instanceId < gModelInstances[0]; instanceId++) {
         if (*(int *)((char *)gModelInstances[2] + instanceId * 0x10) > 0) {
-            ((void (*)(const char *, ...))Abend_Log)(lbl_8034B258, instanceId);
+            ((void (*)(const char *, ...))Abend_Log)(mrModelEndNotDestroyedMsg, instanceId);
             ((void (*)(const char *, ...))Abend_Log)(lbl_8034B294, ((int (*)(int))MRModel_GetResourceName)(instanceId));
         }
     }
