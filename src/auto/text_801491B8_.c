@@ -305,7 +305,7 @@ void fn_80149210(int *object) {
 extern s32 lbl_8055E240;
 extern f32 lbl_80561714, lbl_80561718;
 #pragma cplusplus on
-extern "C" s32 fn_80149274(Dummy_80149274 *colorSource) {
+extern "C" s32 getColor7Bit(Dummy_80149274 *colorSource) {
     /* Return the source's packed color with the high bit cleared on each of the
      * three low (RGB) bytes, converting 8-bit channels to 7-bit. */
     return colorSource->d2() & 0xFF7F7F7F;
