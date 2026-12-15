@@ -90,7 +90,7 @@ extern void pushAwardsStatInt(int, int, int);
 extern void pushAwardsStatValue(int, int, f32);
 extern void queueAwardPlace(int, int);
 extern signed char sStatManagerActive;
-extern void fn_801CEA28(void *);
+extern void releaseStatRecordBuffer(void *);
 extern void releaseOwnedBufferSlot(void *);
 typedef struct {
     s32 field0;
@@ -2172,8 +2172,8 @@ int canAccessStats(void) {
 /* Deleting destructor for the int stat-record object (vtable lbl_80338024): release its two record items at +8/+0xC, switch to the base vtable, run the base cleanup (frees the owned buffer at +0), and free the object when shouldDelete. */ void *destroyIntStatRecord(void *self, s32 shouldDelete) {
     if (self != 0) {
         *(void **)((char *)self + 4) = &lbl_80338024[0];
-        fn_801CEA28((char *)self + 8);
-        fn_801CEA28((char *)self + 0xC);
+        releaseStatRecordBuffer((char *)self + 8);
+        releaseStatRecordBuffer((char *)self + 0xC);
         if (self != 0) {
             void (*cleanup)(void *);
             cleanup = releaseEffectOwnedBuffer;
@@ -2186,7 +2186,7 @@ int canAccessStats(void) {
     return self;
 }
 /* Free the buffer stored at the given slot and clear the slot. */
-void fn_801CEA28(void *slot) {
+void releaseStatRecordBuffer(void *slot) {
     void *buffer = *(void **)slot;
     if (buffer != NULL) {
         fn_80128668(buffer);
