@@ -50,6 +50,9 @@ extern char lbl_803498E0[];
 extern char lbl_803498EC[];
 #pragma push
 #pragma scheduling 603
+/* Allocate the 64-record chain-link fence table (0x54-byte records), clear each
+   record's word 2, register the fence texture and hook event type 6 so the
+   handler updates the record table. */
 void initChainLinkFence(void) {
     s32 i;
     chainLinkRecords = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
