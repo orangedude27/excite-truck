@@ -12,7 +12,7 @@ extern long loadFontTexture(void *);
 extern long ArtSetGet(void *);
 extern long sRankFontFileName[];
 extern long sCarMarkerArtSetName[];
-void fn_802A7BE8(void) {
+void loadCarMarkerResources(void) {
     #define sRankFont          sRankFontTextureBlock
     #define gCarMarkerArtSet   carMarkerArtSet
     #define FONT_FILE_NAME     sRankFontFileName  /* "uifnt_o.gtx" */
