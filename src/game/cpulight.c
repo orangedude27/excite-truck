@@ -425,12 +425,12 @@ void CpuLight_InvalidatePositionArray(void) {
     gCpuLightCachedVertexCount = 0;
 }
 
-void cpulightSetTexture(int arg0, void *arg1) {
-    if (arg1 != 0) {
-        *(int *)((char *)arg1 + 0xEC) = gGxDrawSyncCount;
-        (*(int *)((char *)arg1 + 0xF0))++;
+/* Stores tex in CPU-light texture slot `slot` (stamp it with the current draw-sync count and usage counter), counts the active slots, and marks the light state dirty. */ void cpulightSetTexture(int slot, void *tex) {
+    if (tex != 0) {
+        *(int *)((char *)tex + 0xEC) = gGxDrawSyncCount;
+        (*(int *)((char *)tex + 0xF0))++;
     }
-    gCpuLightTextures[arg0] = arg1;
+    gCpuLightTextures[slot] = tex;
     for (gCpuLightNumTex = 0; gCpuLightNumTex < 3 && gCpuLightTextures[gCpuLightNumTex] != 0; gCpuLightNumTex++) {
     }
     gCpuLightTexDirty = 1;
