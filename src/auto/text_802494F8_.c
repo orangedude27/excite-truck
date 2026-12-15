@@ -558,7 +558,7 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void *this_,
     return this_;
 }
 
-s32 fn_8024A16C(s32 object, s32 deleteFlag) {
+s32 safeDeleteObject12(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
