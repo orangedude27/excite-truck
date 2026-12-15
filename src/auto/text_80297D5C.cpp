@@ -965,10 +965,10 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
 }
 #pragma pop
   extern "C" float getGameTimeSeconds(void);
-extern "C" void* fn_802997F4(void*, int);
-/* Initializes an entry returned by fn_802997F4: clears id, sets state to 2, records current time. */
+extern "C" void* findAnimationSlot(void*, int);
+/* Initializes an entry returned by findAnimationSlot: clears id, sets state to 2, records current time. */
 extern "C" void initEffectEntry(void *container, unsigned int index) {
-    void *entry = fn_802997F4(container, index);
+    void *entry = findAnimationSlot(container, index);
     *(int *)entry = -1;
     *(int *)((char *)entry + 0x34) = 2;
     *(float *)((char *)entry + 0x38) = getGameTimeSeconds();
@@ -1109,7 +1109,7 @@ extern "C" int fn_802996B0(void *arg0, int *out)
 }
 #pragma opt_propagation reset
 
-extern "C" void *fn_802997F4(void *slots, int id) {
+extern "C" void *findAnimationSlot(void *slots, int id) {
     void *slot = slots;
     int slotIndex;
     /* RealName: FindAnimationSlot - scan the four 0x40-byte animation slots and
@@ -2196,7 +2196,7 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
 #pragma pop
 
 #pragma push
-#pragma processor 603
+#pragma processor 750
 extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f, float, float, float, float)
 {
   float b;
@@ -2224,8 +2224,8 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   temp2 = p[9] + (a * neg);
   b = p[7];
   c = p[8];
-  h = lbl_8056460C * f;
   v[1] = p[10] + (b * neg);
+  h = lbl_8056460C * f;
   v[0] = temp2;
   v[2] = p[11] + (c * neg);
   v[3] = v[0] + (p[3] * h);
@@ -2238,9 +2238,9 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   v[10] = v[4] + (b * h);
   v[11] = v[5] + (c * h);
   updateDrawListActiveFlag(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
-  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
-  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
-  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, (0, sp8));
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[3], v[4], v[5], (0, sp10), (0, spC));
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[6], v[7], v[8], (0, sp14), (0, sp8));
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[9], v[10], v[11], (0, sp10), (0, sp8));
   neg2 = -f;
   a2 = p[0];
   b2 = p[1];
@@ -2259,10 +2259,11 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   v[10] = v[4] + (b2 * h2);
   v[11] = v[5] + (c2 * h2);
   updateDrawListActiveFlag(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
-  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
-  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
-  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, sp8);
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, v[3], v[4], v[5], (0, sp10), (0, spC));
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[6], v[7], v[8], (0, sp14), (0, sp8));
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, v[9], v[10], v[11], (0, sp10), (0, sp8));
 }
+#pragma pop
 /* One 0x38-byte drawing slot per track of the note renderer: the object the
  * drawNoteSprites / fn_8029B824 / resetBackfireMan family walks starts with an array
  * of these, getTrackCount() of them, one per track. */
