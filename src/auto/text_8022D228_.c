@@ -191,8 +191,8 @@ char *UITable_GetCell(void *table, int row, int column) {
  * Returns a pointer to the text of a UITable cell (after the tag byte) and,
  * if outTag is non-null, stores the cell's signed tag byte there.
  */
-char *UITable_ReadCellText(void *arg0, int row, int column, int *outTag) {
-    char *cell = UITable_GetCell(arg0, row, column);
+/* Returns a pointer to the text of a UITable cell (after its tag byte) and, if outTag is non-null, stores the cell's signed tag byte there. */ char *UITable_ReadCellText(void *table, int row, int column, int *outTag) {
+    char *cell = UITable_GetCell(table, row, column);
     if (outTag != 0) *outTag = (signed char)*cell;
     return cell + 1;
 }
