@@ -1078,7 +1078,7 @@ extern char sObjectFileNumberedName[];
 /* Initialize one 16-byte ring-set entry: store its index, run the allocator
  * bookkeeping hook, reset its float value (sZeroScale is 0.0f) at +0xC,
  * then return the entry. */
-void *initPlayerdataEntry(void *entry, s32 index) {
+/* Initialize one ring-set entry: store its index, run the allocator bookkeeping hook, reset its float value (sZeroScale, 0.0f) at +0xC, then return the entry. */ void *initPlayerdataEntry(void *entry, s32 index) {
     *(s32 *)((u8 *)entry + 4) = index;
     getCurrentIdentSlot();
     *(f32 *)((u8 *)entry + 0xC) = sZeroScale;
