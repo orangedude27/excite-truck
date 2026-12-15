@@ -1729,15 +1729,16 @@ extern "C" void fn_801FF354(void *poolTable) {
 #undef s_pathPoolTable
 }
 
-extern "C" void* destroyPathPools(void* pool, int shouldFree) {
-    /* Clear the global path-pool pointer; optionally free the pool object. */
-    if (pool != 0) {
+extern "C" void* destroyPathPools(void* table, int shouldFree) {
+    /* Destructor of the path-pool member: drop the global gPathPoolTable and,
+     * when shouldFree > 0, free the pool object itself. Returns the pointer. */
+    if (table != 0) {
         gPathPoolTable = 0;
         if (shouldFree > 0) {
-            fn_80128668(pool);
+            fn_80128668(table);
         }
     }
-    return pool;
+    return table;
 }
 
 /* Advance the in-use drones of every pool in a PathPoolTable (count at +0x2C0) by dt. */ extern "C" void updatePathPools(void* table, float dt) {
