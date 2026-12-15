@@ -1742,12 +1742,12 @@ void resetRingSetModels(void *controller) {
 }
 #pragma scheduling on
 /* Release the stored entry handle at offset 0x24 (if set) and clear it to -1. */
-void releaseSetMapMarkerHandle(void *obj)
+/* Release the stored map-marker record handle at offset 0x24 of a ring-set entry, if any. */ void releaseSetMapMarkerHandle(void *entry)
 {
-    s32 value = *(s32 *)((u8 *)obj + 0x24);
+    s32 value = *(s32 *)((u8 *)entry + 0x24);
     if (value != -1) {
         fn_8001B450(value);
-        *(s32 *)((u8 *)obj + 0x24) = -1;
+        *(s32 *)((u8 *)entry + 0x24) = -1;
     }
 }
 
