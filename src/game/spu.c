@@ -356,7 +356,7 @@ int SpuResetCallback(int request) {
 
 extern void SpuSpeaker_SetVolume(int, float);
 #pragma dont_inline spuSpeakerApplyConfiguredVolumes
-/* Copy the configured Wii Remote speaker volume into all four remote-speaker channels. */ void spuSpeakerApplyConfiguredVolumes(void) {
+/* Copy the configured WPAD speaker volume into all four remote-speaker channels. */ /* Copy the configured Wii Remote speaker volume into all four remote-speaker channels. */ void spuSpeakerApplyConfiguredVolumes(void) {
 #define spuSetRemoteSpeakerVolume SpuSpeaker_SetVolume
 #define getWpadSpeakerVolume ConfigGetWpadSpeakerVolume
     /* Copy the configured Wii Remote speaker volume into all four remote-speaker channels. */
