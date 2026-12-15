@@ -2109,7 +2109,7 @@ extern "C" s32 fn_8021B3A0(void *widget) {
 
 extern "C" s32 gxCanvasFillRect(s32, s32, s32, s32, s32);
 /* Set the canvas state, then draw the object's stored rectangle. */
-extern "C" void fn_8021B3BC(void *object, s32 canvasState) {
+extern "C" void fillStoredRectOnCanvas(void *object, s32 canvasState) {
     gxCanvasSwitch(canvasState);
     gxCanvasFillRect(*(s32 *)((u8 *)object + 0x244), *(s32 *)((u8 *)object + 0x248), *(s32 *)((u8 *)object + 0x24C), *(s32 *)((u8 *)object + 0x250), *(s32 *)((u8 *)object + 0x254));
 }
