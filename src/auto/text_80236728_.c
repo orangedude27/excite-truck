@@ -85,7 +85,7 @@ void initUiAnime(void) {
     uiAnimeQueueTail = 0;
     uiAnimeStarted = 1;
 }
-void fn_80236774(void) {
+void stopUiAnime(void) {
 #define sUiAnimeStarted uiAnimeStarted
     /* Mark the uiAnime system as stopped so it can be started again. */
     sUiAnimeStarted = 0;
