@@ -2106,12 +2106,11 @@ void addSoundSampleToTimeline(void) {
 #pragma auto_inline off
 /* Enable the debug text/menu mode and install showNearestObjectIndex as the active handler. */
 void enableNearestIndexDebugMenu(void) {
-    lbl_8055E83C = 1;
+    sInterludeMenuFlag = 1;
     setDebugTextEntryActive(1);
-    lbl_8055E83A = 1;
-    lbl_8055E868 = showNearestObjectIndex;
+    sTextFieldFlag = 1;
+    sMenuAction = showNearestObjectIndex;
 }
-
 void fn_801C791C(void) {
     /* Enter debug text/menu mode and select debug curve mode 2 (end-point/loop path). */
     enableNearestIndexDebugMenu();
