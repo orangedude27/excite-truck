@@ -2963,7 +2963,7 @@ extern "C" void removeNodeToFreeList(void *list, void *targetNode) {
 }
 
 /* Tear down the resource handle at +0x4C and clear the node's handle/state fields. */
-extern "C" void destroyMountRequest(void *node) {
+/* Release and destroy the stream resource handle at node+0x4C, then clear the handle and the node's state byte. */ extern "C" void destroyMountRequest(void *node) {
     releaseStreamObject(*(s32 *)((u8 *)node + 0x4C));
     destroyResourceHandle(*(s32 *)((u8 *)node + 0x4C));
     *(s32 *)((u8 *)node + 0x4C) = 0;
