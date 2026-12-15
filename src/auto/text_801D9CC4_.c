@@ -83,12 +83,12 @@ void fn_801D9F28(void *player) {
 extern int fn_80128668(void);
 extern float lbl_80562B38;
 extern int strcmp(const char *, const char *);
-int freeObjectIfDeleting(int object, int deleteFlag) {
+/* Deleting-destructor helper: frees the object with MemFree when deleting (shouldDelete > 0), then returns it. */ int freeObjectIfDeleting(int self, int shouldDelete) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (self != 0 && shouldDelete > 0) {
         fn_80128668();
     }
-    return object;
+    return self;
 }
 
 #pragma scheduling invalid_target
@@ -281,50 +281,65 @@ extern double sin(double);
 extern double __fabs(double);
 extern int findPathSegment(void *, void **, void **, float *);
 extern float __fabsf(float);
+#pragma push
+#pragma scheduling 603
 #pragma processor 750
 int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     float *a = 0, *b = 0;
     float t = 0.0f;
-    float tr[3], ax[3], qb[4], qa[4], dl[3], q[4];
+    float q[4], dl[3], qa[4], qb[4], ax[3], tr[3];
     float inv, sc, len, w, omt;
     float *m = (float *)arg1, *d = (float *)arg2, *r = (float *)arg3;
-    float temp;
-    float temp2;
-    float temp3;
-    float temp4;
     if (findPathSegment(arg0, (void **)&a, (void **)&b, &t) != 0) {
-        { __typeof__(a[1]) t0 = a[1], t1 = b[1]; tr[0] = t * (t1 - t0) + t0; }
-        temp3 = b[3];
-        temp2 = temp3;
-        { __typeof__(a[2]) t0 = a[2], t1 = b[2]; tr[1] = t * (t1 - t0) + t0; }
-        temp4 = a[3];
-        temp = t * (temp2 - temp4) + temp4;
-        tr[2] = temp;
-        m[0xB] = tr[2];
-        m[0xA] = tr[1];
+        tr[2] = t * (b[3] - a[3]) + a[3];
+        tr[1] = t * (b[2] - a[2]) + a[2];
+        tr[0] = t * (b[1] - a[1]) + a[1];
+        m[11] = tr[2];
+        m[10] = tr[1];
         m[9] = tr[0];
         omt = 1.0f - t;
-        q[3] = b[7] * t + a[7] * omt;
-        q[2] = b[6] * t + a[6] * omt;
-        q[1] = b[5] * t + a[5] * omt;
-        q[0] = b[4] * t + a[4] * omt;
-        inv = 1.0f / (float)mslSqrt(q[0]*q[0] + (q[1]*q[1] + (q[3]*q[3] + q[2]*q[2])));
-        q[1] *= inv; q[2] *= inv; q[0] *= inv; q[3] *= inv;
-        m[0] = 1.0f - (q[1]*(q[1]+q[1]) + q[2]*(q[2]+q[2]));
-        m[4] = 1.0f - (q[0]*(q[0]+q[0]) + q[2]*(q[2]+q[2]));
-        m[6] = q[0]*(q[2]+q[2]) + q[3]*(q[1]+q[1]);
-        m[8] = 1.0f - (q[0]*(q[0]+q[0]) + q[1]*(q[1]+q[1]));
-        m[1] = q[0]*(q[1]+q[1]) + q[3]*(q[2]+q[2]);
-        m[3] = q[0]*(q[1]+q[1]) - q[3]*(q[2]+q[2]);
-        m[2] = (q[2]+q[2]) - q[3] * q[0] * (q[1]+q[1]);
-        m[7] = q[1]*(q[2]+q[2]) - q[3]*(q[0]+q[0]);
-        m[5] = q[1]*(q[2]+q[2]) + q[3]*(q[0]+q[0]);
-        len = b[0] - a[0];
-        w = 1e-5f;
-        sc = 1.0f / (len > w ? len : w);
-        dl[0] = b[1] - a[1];
-        dl[1] = b[2] - a[2];
-        dl[2] = b[3] - a[3];
+        q[3] = a[7] * omt + b[7] * t;
+        q[2] = a[6] * omt + b[6] * t;
+        q[1] = a[5] * omt + b[5] * t;
+        q[0] = a[4] * omt + b[4] * t;
+        inv = 1.0f / (float)mslSqrt(q[0] * q[0] + (q[1] * q[1] + (q[3] * q[3] + q[2] * q[2])));
+        q[1] *= inv;
+        q[2] *= inv;
+        q[0] *= inv;
+        q[3] *= inv;
+        {
+            float x2 = q[0] + q[0];
+            float y2 = q[1] + q[1];
+            float z2 = q[2] + q[2];
+            float xx = q[0] * x2;
+            float yy = q[1] * y2;
+            float zz = q[2] * z2;
+            float xy = q[0] * y2;
+            float xz = q[0] * z2;
+            float yz = q[1] * z2;
+            float wx = q[3] * x2;
+            float wy = q[3] * y2;
+            float wz = q[3] * z2;
+            m[0] = 1.0f - (yy + zz);
+            m[4] = 1.0f - (xx + zz);
+            m[6] = xz + wy;
+            m[3] = xy - wz;
+            m[1] = xy + wz;
+            m[7] = yz - wx;
+            m[2] = xz - wy;
+            m[5] = yz + wx;
+            m[8] = 1.0f - (xx + yy);
+        }
+        {
+            float *pa = a;
+            float *pb = b;
+            len = pb[0] - pa[0];
+            w = 1e-5f;
+            sc = 1.0f / (w > len ? w : len);
+            dl[0] = pb[1] - pa[1];
+            dl[1] = pb[2] - pa[2];
+            dl[2] = pb[3] - pa[3];
+        }
         d[0] = dl[0] * sc;
         d[1] = dl[1] * sc;
         d[2] = dl[2] * sc;
@@ -334,11 +349,11 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
         qa[3] = a[7] * -1.0f;
         qb[0] = b[4] + qa[0];
         qb[1] = b[5] + qa[1];
-        qb[3] = b[7] + qa[3];
         qb[2] = b[6] + qa[2];
+        qb[3] = b[7] + qa[3];
         len = fn_8002EFA8(qb[3]);
         w = sin(len);
-        if ((float)__fabs(w) > 1.1920929e-7f) {
+        if ((float)__fabs(w) > s_floatEpsilon) {
             inv = 2.0f * len / w;
             ax[0] = qb[0] * inv;
             ax[1] = qb[1] * inv;
