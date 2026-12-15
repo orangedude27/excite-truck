@@ -285,15 +285,15 @@ extern void releaseTextureRef(int);
     (*entries)[(*count)++] = drawEntry;
 }
 #pragma pop
-/* MlistSetEntryFlag: set bit 0x40 in a material-list entry's u16 flags at +0x12; a nonzero clearFlag clears it instead. Entries are 32 bytes in the table at +0x24. */ void mlistSetEntryFlag(void *list, int entryIndex, int clearFlag) {
-    /* RealName: MlistSetEntryFlag. Sets bit 0x40 in the u16 flags at +0x12 of
-     * material-list entry entryIndex (32-byte entries in the table at +0x24);
-     * a nonzero clearFlag clears the bit instead. */
+/* Sets bit 0x40 in the u16 flags at +0x12 of the 32-byte material-list entry
+ * `entryIndex` (entry table lives at +0x24 of `mlist`); a nonzero clearFlag
+ * clears the bit instead. */
+void mlistSetEntryFlag(void *mlist, int entryIndex, int clearFlag) {
     if (clearFlag != 0) {
-        unsigned short *flags = (unsigned short *)(*(char **)((char *)list + 0x24) + (entryIndex << 5) + 0x12);
+        unsigned short *flags = (unsigned short *)(*(char **)((char *)mlist + 0x24) + (entryIndex << 5) + 0x12);
         *flags &= ~0x40;
     } else {
-        unsigned short *flags = (unsigned short *)(*(char **)((char *)list + 0x24) + (entryIndex << 5) + 0x12);
+        unsigned short *flags = (unsigned short *)(*(char **)((char *)mlist + 0x24) + (entryIndex << 5) + 0x12);
         *flags |= 0x40;
     }
 }
