@@ -17,7 +17,6 @@ extern float lbl_802FAC60[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void drawBillboardParticle(void *arg0, int arg1, float scale, double x0, double y0, double z0)
 {
   struct SignTable
