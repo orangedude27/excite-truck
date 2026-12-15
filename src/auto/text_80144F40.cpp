@@ -1220,7 +1220,7 @@ extern "C" void fn_80128668(void *);
 extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(void * = 0);
 extern "C" void OVEditRemoveLayout(void *);
-extern "C" void fn_80146584(void *);
+extern "C" void releaseOwnedBuffer(void *);
 extern "C" void destroyOverlayCacheEntry(void *);
 extern "C" void releaseNamedItemTable(void *);
 extern "C" void releaseOverlayLayoutNamedItemTable(void *);
@@ -1257,7 +1257,7 @@ extern "C" void freeArrayWithCallback(s32, void *);
             releaseValueFile(valueFile);
             *(void **)((u8 *)obj + 0x28) = NULL;
         }
-        fn_80146584((u8 *)obj + 0x4C);
+        releaseOwnedBuffer((u8 *)obj + 0x4C);
         destroyOverlayCacheEntry((u8 *)obj + 0x48);
         releaseNamedItemTable((u8 *)obj + 0x2C);
         releaseOverlayLayoutNamedItemTable((u8 *)obj + 0x30);
@@ -1270,7 +1270,7 @@ extern "C" void freeArrayWithCallback(s32, void *);
     return obj;
 }
 
-extern "C" void fn_80146584(void *object) {
+extern "C" void releaseOwnedBuffer(void *object) {
     /* Free the owned buffer at offset 0 and clear the pointer. */
     void *buffer = *(void **)object;
 
