@@ -57,7 +57,7 @@ s32 fn_80263070(void *obj) {
     return *((u8 *)obj + 0x1C) == 0;
 }
 
-s32 fn_80263080(void) {
+s32 previousMenuPage(void) {
 #define menuPageIndex activeMenuPage
 #define Menu_RefreshState updateUiAnimationClock
     /* Decrement the menu page index, clamping at 0, then refresh the menu state. */
@@ -269,7 +269,7 @@ void fn_8026311C(void) {
     s.sp160 = 0;
     s.sp168 = 6;
     s.sp164 = (s32)lbl_8055B860;
-    s.sp16C = (s32 *)&fn_80263080;
+    s.sp16C = (s32 *)&previousMenuPage;
     s.sp170 = 0;
     s.sp174 = 0x126;
     s.sp17C = 6;
