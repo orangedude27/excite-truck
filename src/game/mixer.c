@@ -17,7 +17,7 @@ extern int registerReloadCallback(int, int);
 extern void *memset(void *, int, unsigned int);
 
 extern float baseEffectsVolume;
-extern float lbl_8055B4D4;
+extern float effectiveMasterVolume;
 extern float scaleByVolumeHandles(float);
 extern char lbl_80489258[];
 
@@ -85,7 +85,7 @@ float scaleByVolumeHandles(float baseVolume) {
 }
 
 #define gBaseEffectsVolume baseEffectsVolume
-#define gEffectiveMasterVolume lbl_8055B4D4
+#define gEffectiveMasterVolume effectiveMasterVolume
 #define gApplyVolumeHandles scaleByVolumeHandles
 /* Recompute the effective master volume from the base effects volume and all active mixer volume handles; the pointer argument is unused. */ void UpdateMasterVolume(float *unusedVolume) {
     gEffectiveMasterVolume = gApplyVolumeHandles(gBaseEffectsVolume);
@@ -352,7 +352,7 @@ extern "C" void RegisterMixerDevice(void *devicePtr, int mode) {
 #pragma cplusplus reset
 /* Return the effective master volume (relative to the configured effects volume), recomputed by UpdateMasterVolume from the active mixer volume handles. */
 float getEffectiveMasterVolume(void) {
-    return lbl_8055B4D4;
+    return effectiveMasterVolume;
 }
 
 #pragma cplusplus on
