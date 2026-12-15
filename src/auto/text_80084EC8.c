@@ -16674,11 +16674,8 @@ BOOL btsnd_hcic_write_pin_type_800854B0(u32 pin_type) {
     return TRUE;
 }
 
-void btsndHcicWriteClassOfDevice(void *arg0, void *arg1) {
-    /* Build and send HCI Write_Class_of_Device (0x0C24) with the 3-byte device class from arg1. */
-    u8 *cmdBuf = (u8 *)arg0;
-    u8 *devClass = (u8 *)arg1;
-
+void btsndHcicWriteClassOfDevice(u8 *cmdBuf, u8 *devClass) {
+    /* Build and send HCI Write_Class_of_Device (0x0C24) with the 3-byte device class from devClass. */
     ((u16 *)(cmdBuf + 2))[0] = 6;
     ((u16 *)(cmdBuf + 4))[0] = 0;
     cmdBuf[8] = 0x24;
