@@ -418,7 +418,7 @@ extern "C" void shutdownPopups(void) {
 #pragma cplusplus reset
 
 #pragma scheduling invalid_target
-void initPopupState(void) {
+/* Initialize popup system state: load the persisted popups-seen flags from save data and reset the popup queue. */ void initPopupState(void) {
     /* Load saved "popups_seen" flags, reset popup cursor and clear queued popup count. */
 #define sPopupsSeenFlags gPopupsSeen
 #define sPopupQueueIndex gPopupQueueIndex
