@@ -40,7 +40,7 @@ static int sDtorLink3[3] = {0};      /* static-destructor chain link for sObj3 *
 static GlobalList sObj3 = {0};       /* the EBI record-entry list (+0xE0) */
 
 extern void fn_8000D838(void *);
-extern void fn_80287668(void);
+extern void safeDeleteObject20(void);
 extern void resetAndFreeObjectCopy(void);
 extern void resetAndFreeObject(void);
 extern void __register_global_object(void *, void (*)(void), void *);
@@ -65,7 +65,7 @@ extern int lbl_8055F670;
     lbl_8055F678 = 0x7f000000;
     sObj1.unk14 = 0;
     sObj1.vtable = lbl_803489C0;
-    __register_global_object(&sObj1, fn_80287668, sDtorLink1);
+    __register_global_object(&sObj1, safeDeleteObject20, sDtorLink1);
 
     sObj2.data = sObj2.storage;
     sObj2.count = 0;
