@@ -501,7 +501,7 @@ void dispatchSceneNodes(s32 node) {
     ((s32 (*)(s32, s32 *))visitSceneNodes)(node, &dispatchVtable);
 }
 
-extern s32 fn_801EB96C(s32 *, s32);
+extern s32 cacheGetterResult(s32 *, s32);
 /* Initialize 24 cached values by calling each getter in the descriptor table and storing its result in the corresponding slot. */
 /* Call each of the 24 getters in gEBGetterTable and store the results in the gEBCachedValues slots. */ void cacheEBValues(void) {
 #define descriptorTable gEBGetterTable
@@ -510,7 +510,7 @@ extern s32 fn_801EB96C(s32 *, s32);
     s32 *cacheSlot = cachedValues;
     u32 index = 0;
     for (; index < 0x18; index++, descriptor += 2, cacheSlot++) {
-        fn_801EB96C(cacheSlot, descriptor[1]);
+        cacheGetterResult(cacheSlot, descriptor[1]);
     }
 #undef descriptorTable
 #undef cachedValues
@@ -551,7 +551,7 @@ void fn_801EB968(void) {
 
 }
 
-s32 fn_801EB96C(s32 *cacheSlot, s32 getter) {
+s32 cacheGetterResult(s32 *cacheSlot, s32 getter) {
     /* Calls a zero-argument getter, stores its result in a cache slot, and returns that value. */
     register s32 (*get)(void) = (s32 (*)(void))getter;
     register s32 *slot = cacheSlot;
@@ -991,6 +991,6 @@ void fn_801EC19C(void) {
 
 }
 extern s32 gEBGetterTable[];
-extern s32 fn_801EB96C(s32 *, s32);
+extern s32 cacheGetterResult(s32 *, s32);
 extern void applyWordRelocation(void *, s32);
 #pragma dont_inline on
