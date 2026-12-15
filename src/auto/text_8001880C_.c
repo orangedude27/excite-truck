@@ -39,7 +39,7 @@ struct Dir_8001880C {
 #pragma cplusplus reset
 int stricmp(const char *, const char *);
 extern u8 sCarStatsInUse;
-extern s32 lbl_8055D574;
+extern s32 sCarStatDir;
 extern s32 sCarStatsRecords;
 extern s32 sCarStatsCount;
 extern const char sCarStatsNotFoundMsg[];
@@ -62,10 +62,10 @@ extern "C" void fn_8001880C(void)
   u32 n;
   const int zero = 0;
   sCarStatsInUse = 1;
-  lbl_8055D574 = (s32) getValueFile(base + zero);
+  sCarStatDir = (s32) getValueFile(base + zero);
   sCarStatsCount = 0;
   idx = 0;
-  while ((item1 = ((Dir_8001880C *) lbl_8055D574)->getAt(idx)) != 0)
+  while ((item1 = ((Dir_8001880C *) sCarStatDir)->getAt(idx)) != 0)
   {
     if ((stricmp(item1->getName(), base + 0x10) == 0) && (item1->hasKey(lbl_80558C28) != 0))
     {
@@ -77,7 +77,7 @@ extern "C" void fn_8001880C(void)
   sCarStatsRecords = (s32) operatorNewArray(sCarStatsCount * 0x2C, base + 0x1C);
   off = 0;
   count = 0;
-  while ((item2 = ((Dir_8001880C *) lbl_8055D574)->getAt(count)) != 0)
+  while ((item2 = ((Dir_8001880C *) sCarStatDir)->getAt(count)) != 0)
   {
     if ((stricmp(item2->getName(), base + 0x10) == 0) && (item2->hasKey(lbl_80558C28) != 0))
     {
@@ -149,7 +149,7 @@ void carStatsShutdown(void) {
     };                     /* sizeof == 0x2C, the table's record size */
 
 #define carStatsInUse sCarStatsInUse /* cleared once the table is released */
-#define carStatDir    lbl_8055D574 /* directory of "car_stats.val" */
+#define carStatDir    sCarStatDir /* directory of "car_stats.val" */
 #define carStatTable  sCarStatsRecords /* CarStat records, carStatCount of them */
 #define carStatCount  sCarStatsCount /* records in carStatTable */
 #define MemFree       freeNewArrayBlock  /* free off the heap the block came from */
