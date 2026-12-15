@@ -711,6 +711,7 @@ extern f32 lbl_8056182C;
 extern f64 mslSqrt(f32, f32, f32);
 f32 PSVECDotProduct(void *, void *);
 #pragma push
+#pragma processor 750
 #pragma dont_inline on
 s32 fn_8015F7A0(s32 arg0, void *arg1, void *arg2)
 {
