@@ -482,9 +482,9 @@ int FileDisk_readAsync(void *file, void *dst, int len) {
 }
 
 #pragma scheduling invalid_target
-/* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ /* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ int FileDisk_writeReadOnly(void *file) {
+/* FileDisk vtable slot 0x0C write method: DVD files are read-only, so panic with the path (fileDisk+0x40) and return -1. */ /* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ /* FileDisk_write (vtable slot 0x0C): DVD files are read-only, so panic with the file's path (file+0x40, FileDisk.pathText) and return -1. */ int FileDisk_writeReadOnly(void *fileDisk) {
     /* FileDisk::write — DVD files are read-only, so panic with the file's path. */
-    Abend_Panic(fileCdMsgWriteNotSupported, (char *)file + 0x40);
+    Abend_Panic(fileCdMsgWriteNotSupported, (char *)fileDisk + 0x40);
     return -1;
 }
 #pragma scheduling on
