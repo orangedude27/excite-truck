@@ -974,7 +974,7 @@ extern "C" void initEffectEntry(void *slots, unsigned int id) {
     *(float *)((char *)entry + 0x38) = getGameTimeSeconds();
 }
 
-extern "C" void resetAnimationEntries(void* manager) {
+/* Reset the four 0x40-byte animation entries to id = -1, state = 0 and start time 0.0f. */ extern "C" void resetAnimationEntries(void* manager) {
     /* RealName: ResetAnimationEntries (symbols can't be renamed yet).
      * Reset the four 0x40-byte animation entries to id = -1, state = 0
      * and a start time of 0.0f. */
