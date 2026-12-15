@@ -24,7 +24,7 @@ void __register_global_object(InitObj *, void (*)(void), InitObj *);
 
 #pragma push
 #pragma scheduling 603
-void fn_8016B6DC(void) {
+void initModelGlobalStatics(void) {
     fn_8000D838(lbl_8055E358);
 
     sObj1.unk0 = 0;
