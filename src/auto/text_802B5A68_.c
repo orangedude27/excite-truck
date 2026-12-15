@@ -355,7 +355,7 @@ void fn_802B5E58(s32 text) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-u32 fn_802B5E8C(s32 text) {
+u32 hasBrushValue(s32 text) {
     /* Returns a nonzero mask if the "brush" value in text parses (parseTaggedInt did not return -1), else 0. */
     s32 parsedValue = parseTaggedInt(sBrushTag, text);
     return (u32)((-1 - parsedValue) | (parsedValue + 1)) >> 31;
@@ -549,7 +549,7 @@ extern int strcmp(const char *, const char *);
  * sDropdownTable is 4 ControlEntry records covering the two dropdowns:
  *   "layer_dropdown" (stampReferenceTime) and a nameless entry whose test isLayerChangeRequested
  *   accepts any "layer:<n>" text, then "brush_dropdown" (restartBrushRefreshTimer) and its
- *   nameless "brush:<n>" test fn_802B5E8C.  An entry matches when its own name
+ *   nameless "brush:<n>" test hasBrushValue.  An entry matches when its own name
  *   equals *name, or when it has no name and its test function accepts *name;
  *   the entry found is called with the name and a pointer to itself, which
  *   restarts that dropdown's reference timer.  runEditorMenuControlAction walks the
