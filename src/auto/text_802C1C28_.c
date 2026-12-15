@@ -250,7 +250,7 @@ short coordToRoadTexelIndex(int coord) {
 
 void freeSimpleTgaBuffer(void *);
 #pragma dont_inline on
-void releaseRoadOpacityTexture(void) {
+/* ReleaseRoadOpacity: closes the road opacity texture handle slot, then frees the road opacity TGA buffer (if loaded) and clears the pointer. */ void releaseRoadOpacityTexture(void) {
     /* RealName: ReleaseRoadOpacity - release the road opacity texture handle and
      * free the texture descriptor object, clearing the descriptor global. */
     releaseTextureSlotIfValid((int *)&gRoadOpacityTexHandle);
