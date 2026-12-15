@@ -261,7 +261,7 @@ void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float display
     }
     *(float *)((char *)gauge + 0x14) = tick / (displayMax - displayMin);
 }
-int fn_8022DA34(int object, int deleteFlag) {
+int deleteFloatGauge(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
