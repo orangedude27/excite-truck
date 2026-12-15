@@ -72,7 +72,7 @@ extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
 }
 #pragma cplusplus off
 
-int safeDeleteObject6(int object, int deleteFlag) {
+/* Deleting-destructor helper: free obj via the ring allocator when it is non-null and deleteIt is set, then return it. */ int safeDeleteObject6(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
