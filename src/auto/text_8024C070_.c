@@ -105,7 +105,7 @@ void fn_8024C070(void) {
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
-int fn_8024C24C(int object, int deleteFlag) {
+int safeDeleteObject8(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
