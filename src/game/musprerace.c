@@ -18,7 +18,7 @@ extern s32 fn_8012E938(s32 *);
 extern s32 fn_80128690(void);
 extern void fn_80128684(void);
 extern void fn_80128678(void);
-extern void fn_802064D0(s32 *);
+extern void notifyMixerOfResource(s32 *);
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -152,7 +152,7 @@ void fn_8020C2AC(void) {
             if ((u8)tmp == 0) {
                 fn_80128684();
             }
-            fn_802064D0((s32 *)&sPreRaceSongName);
+            notifyMixerOfResource((s32 *)&sPreRaceSongName);
             if (*(s8 *)base != 0) {
                 *(void **)((char *)base + 0x20) = (void *)createSoundObject((const char *)base, 0);
             }
@@ -214,7 +214,7 @@ extern s32 fn_8012E938(s32 *);
 extern s32 fn_80128690(void);
 extern void fn_80128684(void);
 extern void fn_80128678(void);
-extern void fn_802064D0(s32 *);
+extern void notifyMixerOfResource(s32 *);
 extern s8 gSelectedSongReady;
 extern s8 gPreRaceSngReady;
 extern s8 gPostRaceSngReady;

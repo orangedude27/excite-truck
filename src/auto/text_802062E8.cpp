@@ -224,7 +224,7 @@ extern "C" void fn_802064C8(void) {
 extern "C" void fn_802064CC(void) {
 }
 
-extern "C" void fn_802064D0(int arg0) {
+extern "C" void notifyMixerOfResource(int arg0) {
     struct Callback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
