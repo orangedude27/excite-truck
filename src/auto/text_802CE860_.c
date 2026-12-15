@@ -15,81 +15,49 @@ extern int addMeshVertex(int, int, float, float, float, float, float);
 extern float lbl_80564F70, lbl_80564F74, lbl_80564F78, lbl_80564F7C;
 extern float lbl_802FAC60[];
 #pragma push
+#pragma cplusplus on
+#pragma scheduling 603
 #pragma processor 750
 #pragma use_lmw_stmw off
-void drawBillboardParticle(void *arg0, int arg1, float scale, double x0, double y0, double z0)
+extern "C" void *DrawList_getCurrentMatrix(void);
+extern "C" int addMeshVertex(int, int, float, float, float, float, float);
+extern "C" void drawBillboardParticle(void *arg0, int arg1, float scale, float x0, float y0, float z0)
 {
-  struct SignTable
-  {
-    float v[3];
-  };
-  struct Locals
-  {
-    volatile float output[3];
-    float signs[3];
-    volatile float homes[3];
-  };
-  struct Locals local;
-  float coeff0;
-  float zero;
-  float coeff1;
-  float xBase;
-  float yBase;
-  float zBase;
-  float x;
-  float y;
-  float *a;
-  float *b;
-  int i;
-  a = (float *) DrawList_getCurrentMatrix();
-  b = (float *) DrawList_getCurrentMatrix();
-  *((struct SignTable *) local.signs) = *((struct SignTable *) lbl_802FAC60);
-  coeff0 = lbl_80564F78;
-  zero = lbl_80564F70;
-  coeff1 = lbl_80564F7C;
-  local.homes[0] = x0;
-  local.homes[1] = y0;
-  local.homes[2] = z0;
-  xBase = (float) x0;
-  yBase = (float) y0;
-  zBase = (float) z0;
-  x = local.signs[arg1 & 1];
-  y = local.signs[arg1 & 2];
-  for (i = 0; i < 4; i++)
-  {
-    float f4;
-    float f5;
-    float dx;
-    float dy;
-    float q;
-    float t;
-    float u;
-    float v;
-    float w;
-    float xx;
-    float yy;
-    float zz;
-    f4 = (i & 1) ? (lbl_80564F70) : (lbl_80564F74);
-    f5 = (i & 2) ? (lbl_80564F70) : (lbl_80564F74);
-    dx = (coeff0 * f4) - zero;
-    dy = zero + (coeff1 * f5);
-    q = scale * (dx * x);
-    t = scale * (dy * y);
-    u = xBase + (a[0] * q);
-    v = yBase + (a[1] * q);
-    w = ((double) zBase) + (a[2] * q);
-    xx = u + (b[3] * t);
-    yy = v + (b[4] * t);
-    zz = w + (b[5] * t);
-    local.output[0] = xx;
-    local.output[1] = yy;
-    local.output[2] = zz;
-    if (addMeshVertex((int) arg0, i >= 2, xx, yy, zz, f4, f5) != 0)
-    {
-      break;
+    struct Vec3 {
+        float x, y, z;
+        Vec3() {}
+        Vec3(float ix, float iy, float iz) : x(ix), y(iy), z(iz) {}
+        void addScaled(const Vec3 &v, float s) {
+            x += v.x * s;
+            y += v.y * s;
+            z += v.z * s;
+        }
+    };
+    struct Mtx34 {
+        Vec3 right;
+        Vec3 up;
+        Vec3 fwd;
+        Vec3 pos;
+    };
+    const Mtx34 *m0 = (const Mtx34 *)DrawList_getCurrentMatrix();
+    const Mtx34 *m1 = (const Mtx34 *)DrawList_getCurrentMatrix();
+    Vec3 center(x0, y0, z0);
+    float signs[3] = { 1.0f, -1.0f, -1.0f };
+    int i;
+    for (i = 0; i < 4; i++) {
+        float u = (i & 1) ? 1.0f : 0.0f;
+        float v = (i & 2) ? 1.0f : 0.0f;
+        float dx = 2.0f * u - 1.0f;
+        float q = scale * (dx * signs[arg1 & 1]);
+        Vec3 pos = center;
+        pos.addScaled(m0->right, q);
+        float dy = 1.0f + -2.0f * v;
+        float t = scale * (dy * signs[arg1 & 2]);
+        pos.addScaled(m1->up, t);
+        if (addMeshVertex((int)arg0, i >= 2, pos.x, pos.y, pos.z, u, v) != 0) {
+            break;
+        }
     }
-  }
-
 }
-#pragma scheduling on
+#pragma cplusplus off
 #pragma pop
