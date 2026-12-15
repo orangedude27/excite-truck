@@ -215,7 +215,7 @@ void fn_802B0904(void) {
 }
 
 #pragma scheduling invalid_target
-void initTrisDebugAndBlockPool(void) {
+/* Register the "last-gmat-tris" and "last-wmap-tris" debug counters, then build the block pool manager. */ void initTrisDebugAndBlockPool(void) {
     /* Register the "last-gmat-tris" and "last-wmap-tris" entries, then build the pool manager. */
     registerDebugCounter(sLastGmatTrisName, &gLastGmatTrisCount);
     registerDebugCounter(sLastWmapTrisName, &gLastWmapTrisCount);
