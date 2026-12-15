@@ -29504,17 +29504,17 @@ void fn_8006CAA8(u32 event, u8 *data) {
 
 #pragma push
 #pragma opt_propagation off
-void wudAppCallback(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, u32 appId) {
+/* WUD application-data callback: app_id 3 (HID) reports go to the registered HID-receive callback; other ids are logged as invalid. */ void wudAppCallback(void *reportHandle, void *reportData, void *reportLength, void *devHandle, void *devField, u32 appId) {
 #define kWudControlBlock wudCB
 #define kHidRecvCallbackOffset 0x66C
 #define kInvalidAppIdMsg lbl_803140D0
 #define DebugPrintf DBPrintf_8006CFA8
     /* Dispatch a WUD event with app_id 3 to the registered HID-receive callback; other ids are logged as invalid. */
-    u32 *ptr = (u32 *)&kWudControlBlock;
+    u32 *controlBlock = (u32 *)&kWudControlBlock;
     void (*func)(void *, void *, void *);
     if (appId == 3) {
-        func = (void (*)(void *, void *, void *))ptr[kHidRecvCallbackOffset / 4];
-        if (func) func(arg0, arg1, arg2);
+        func = (void (*)(void *, void *, void *))controlBlock[kHidRecvCallbackOffset / 4];
+        if (func) func(reportHandle, reportData, reportLength);
     } else {
         DebugPrintf(kInvalidAppIdMsg, appId);
     }
