@@ -66,7 +66,7 @@ extern void uiTableClear();
 extern void initDriverSystem(void);
 extern void shutdownDriverInterfaces(void);
 extern void uiTableDestroy(void *, int);
-extern int fn_802E85B8(int, void *, int, int, void *, int, void *, int);
+extern int getControllerSocketName(int, void *, int, int, void *, int, void *, int);
 extern int getCurrentIdentSlot(void);
 extern int getIdentSlotName(void);
 extern int lbl_8055BC58;
@@ -119,7 +119,7 @@ void fn_8023D4B8(int arg0) {
     recs[4].type = 6; recs[4].name = &lbl_8055B860; recs[4].arg = (void *)fn_8023DD80; recs[4].x = 0; recs[4].id = 0xD;
     recs[5].type = 6; recs[5].name = &lbl_8055B860; recs[5].arg = 0; recs[5].x = -1; recs[5].id = 0x1B;
     recs[6].type = 6; recs[6].name = &lbl_8055B860; recs[6].arg = (void *)fn_8023DFB0; recs[6].x = 0; recs[6].id = 0x6F;
-    r7 = ((int (*)(int))fn_802E85B8)(arg0);
+    r7 = ((int (*)(int))getControllerSocketName)(arg0);
     recs[7].name = lbl_803419EC; recs[7].type = 3; recs[7].arg = (void *)r7; recs[7].x = 0; recs[7].id = 0;
     getCurrentIdentSlot();
     i = getIdentSlotName();

@@ -588,7 +588,7 @@ void MRollMenuItem_addEntry(void *menu, s32 entryId) {
 
 #pragma scheduling invalid_target
 /* Construct an MRoll menu item: bind its vtable, owner and followed value, copy the empty or controller-socket name, then refresh every entry's selected flag and displayed value. */ void *MRollMenuItem_constructor(void *menuItemOut, int *valuePtr, void *ownerObj) {
-    extern unsigned char *fn_802E85B8(int);
+    extern unsigned char *getControllerSocketName(int);
     extern char lbl_80342650[];
     extern char lbl_8055BD60;
 #define gMRollMenuItemVtable lbl_80342650
@@ -641,7 +641,7 @@ void MRollMenuItem_addEntry(void *menu, s32 entryId) {
             }
         }
     } else {
-        char *nameSource = (char *)fn_802E85B8(*item->payload);
+        char *nameSource = (char *)getControllerSocketName(*item->payload);
         int remaining = 0x20;
         char *nameDest = item->name;
         while ((signed char)(*nameDest++ = *nameSource++) != 0) {
@@ -1726,7 +1726,7 @@ extern "C" s32 getCurrentCollectionItem(void *self) {
 extern void hideActiveWindowGroup(s32);
 extern void showActiveWindowGroup(s32);
 extern void Abend_Panic(char *, ...);
-extern u8 *fn_802E85B8(s32);
+extern u8 *getControllerSocketName(s32);
 extern char lbl_80342840[];
 extern char lbl_8055BD60;
 #pragma push
@@ -1795,7 +1795,7 @@ void fn_80242738(void *arg0, s32 arg1)
     }
     else
     {
-      src = fn_802E85B8(selected);
+      src = getControllerSocketName(selected);
       dst = widget + 0x39;
       n = 0x20;
       goto copy_check1;
@@ -2008,7 +2008,7 @@ extern s32 RjoyIsPadConnected(s32);
 #pragma cplusplus on
 extern "C" s32 lbl_8055F1F8;
 extern "C" s32 RjoyIsPadConnected(s32);
-extern "C" u8 *fn_802E85B8(s32);
+extern "C" u8 *getControllerSocketName(s32);
 extern "C" void hideActiveWindowGroup(s32);
 extern "C" void showActiveWindowGroup(s32);
 extern "C" void Abend_Panic(char *, ...);
@@ -2061,7 +2061,7 @@ copy_check0:
                     if (c != 0) goto copy_check_loop0;
 copy_done0:;
                 } else {
-                    src = fn_802E85B8(selected);
+                    src = getControllerSocketName(selected);
                     n = 0x20;
                     dst = widget + 0x39;
                     goto copy_check1;
@@ -2335,7 +2335,7 @@ copy_check0:
                 if (c != 0) goto copy_loop0;
 copy_done0:;
             } else {
-                src = fn_802E85B8(**(s32 **)(obj + 0x34)); dst = obj + 0x39; n = 0x20;
+                src = getControllerSocketName(**(s32 **)(obj + 0x34)); dst = obj + 0x39; n = 0x20;
                 goto copy_check1;
 copy_loop1:
                 --n; if (n > 0) goto copy_check1;
