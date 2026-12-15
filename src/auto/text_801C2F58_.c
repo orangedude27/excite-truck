@@ -1838,7 +1838,7 @@ void fn_801C7388(void) {
  * Removes the selected debug timeline entry and clamps the selection to the
  * last remaining entry.
  */
-void deleteSelectedTimelineEntry(void) {
+/* Remove the selected debug timeline entry and clamp the selection to the last remaining entry. */ void deleteSelectedTimelineEntry(void) {
     s32 lastIndex;
 
     if (sTimelineCount > 0) {
