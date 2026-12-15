@@ -2439,7 +2439,7 @@ void wudShutdown(void) {
 }
 
 /* WUDGetStatus: return the library status (WUDCB +0x688, WUD_LIB_STATUS_*), read with interrupts off. */
-s8 wudGetStatus(void) {
+/* Returns the WUD library status byte (control block +0x688) with interrupts disabled. */ s8 wudGetStatus(void) {
     u32 enabled = OSDisableInterrupts();
     u8 libStatus = wudCB[0x688];
     OSRestoreInterrupts(enabled);
