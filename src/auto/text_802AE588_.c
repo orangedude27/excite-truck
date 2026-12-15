@@ -1201,9 +1201,10 @@ loop_119:
 }
 #pragma scheduling on
 #pragma dont_inline reset
-/* Append a 0x1C-byte corner descriptor to the count-prefixed array in *list.
- * The record holds corner x/y, a size and corner id, a float value and four
- * per-corner attribute pointers; *list is the next append index. */
+/* Append one 0x1C-byte corner record to the count-prefixed wave-corner array:
+ * *list holds the append index (and the array's first 4 bytes), records begin at
+ * list+0 and each is +4 x, +6 y, +8 size, +10 corner id, +12 value (float),
+ * +16/+20/+24/+28 four per-corner attribute pointers. */
 void appendWaveCornerRecord(int *list, short x, short y, short size, short corner, int attrA, int attrB, int attrD, float value, int attrC) {
     int index = *list;
     char *entry;
