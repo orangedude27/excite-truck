@@ -42,7 +42,7 @@ extern int isBootOption400Set(void);
 extern void clearEventPathGroups(void);
 extern void retireSingleMovie(void);
 extern char lbl_803412D8[];
-extern char lbl_803412EC[];
+extern char e3DemoModeMsg[];
 #pragma dont_inline on
 #pragma scheduling 603
 /* Demo main mode: log entry, then run the demo/attract loop (runAttractMenu).
@@ -56,7 +56,7 @@ void enterDemoMode(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
    (Abend_Log prints "mmain: e3 demo mode!"; unloadModeResources flushes models;
    loadKioskDemoResources / loadMainMenuResources load modes 0x132 / 0x12F.) */
 void enterE3DemoMode(void) {
-    Abend_Log(lbl_803412EC);
+    Abend_Log(e3DemoModeMsg);
     unloadModeResources();
     loadKioskDemoResources();
     runKioskDemoSelection();
