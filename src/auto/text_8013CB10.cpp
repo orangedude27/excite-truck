@@ -4778,12 +4778,12 @@ extern "C" void fn_80128668(void);
 /* fn_80128668 is the project-wide C++ deallocator: operator delete, freeing the
  * object through MemFreeRing with allocation source id 3 ("new"). */
 #define freeCppObject fn_80128668
-extern "C" s32 deleteTrivialObjectIfDeleting2(s32 object, s32 deleteFlag) {
+/* Free the object via the C++ deallocator when deleteFlag is positive, then return it. */ extern "C" s32 deleteTrivialObjectIfDeleting2(s32 objectPtr, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper for the class whose destructor is
      * empty: free the object through the C++ deallocator when deleteFlag is
      * positive, then return the object pointer. */
-    if (object != 0 && deleteFlag > 0) freeCppObject();
-    return object;
+    if (objectPtr != 0 && deleteFlag > 0) freeCppObject();
+    return objectPtr;
 }
 #undef freeCppObject
 
