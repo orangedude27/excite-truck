@@ -851,12 +851,12 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 }
 #pragma pop
 /* Free the texture-coordinate buffer at +0xC and the paired position buffer block at +0x0 (cookie at -0x10). */
-void freeClothBuffers(void *entry) {
-    int positionBlock;
-    freeNewArrayBlock(*(int *)((char *)entry + 0xC));
-    positionBlock = *(int *)entry;
-    if (positionBlock != 0) {
-        freeNewArrayBlock(positionBlock - 0x10);
+/* Free the cloth entry's texture-coordinate buffer at +0xC and its paired position buffer block at +0x0 (cookie at -0x10). */ void freeClothBuffers(void *clothEntry) {
+    int positionBuffer;
+    freeNewArrayBlock(*(int *)((char *)clothEntry + 0xC));
+    positionBuffer = *(int *)clothEntry;
+    if (positionBuffer != 0) {
+        freeNewArrayBlock(positionBuffer - 0x10);
     }
 }
 
