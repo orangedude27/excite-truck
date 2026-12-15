@@ -1172,7 +1172,7 @@ void *nw4r::snd::detail::PoolImpl::AllocImpl() {
 }
 
 /* Push a node onto the head of a singly linked intrusive list, with interrupts disabled. */
-extern "C" void pushNodeOntoListAtomic(void **head, void *node) {
+/* Push a node onto the head of a singly linked intrusive list, with interrupts disabled. */ extern "C" void pushNodeOntoListAtomic(void **head, void *node) {
     u32 interruptLevel = OSDisableInterrupts();
     *(void **)node = *head;
     *head = node;
