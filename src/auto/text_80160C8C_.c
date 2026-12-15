@@ -1325,14 +1325,11 @@ extern s32 getContestSlotCount();
 extern const char sTutorialParamName[];
 
 int countTutorialContests(void) {
-    /* Counts how many consecutive tutorial indices are valid (stops at the first invalid index). */
-#define Tutorial_GetIndex findTutorialContest
-    int index = 0;
+    int index;
 
-    while (Tutorial_GetIndex(index) >= 0)
-        index++;
+    for (index = 0; findTutorialContest(index) >= 0; index++)
+        ;
 
-#undef Tutorial_GetIndex
     return index;
 }
 
