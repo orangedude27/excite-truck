@@ -318,13 +318,16 @@ extern "C" void shutdownEffectResources(void) {
     longSparkSystem = 0;
 }
 #pragma cplusplus off
+/* Deleting-destructor helper: free the object through C++ operator delete
+ * (fn_80128668, MemFreeRing mode 3) when count is positive, then return it. */
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
 s32 freeObjectWhenDeleting9(s32 object, s32 count) {
-    /* If the object pointer is valid and count is positive, free it via fn_80128668 (heap free, mode 3); returns the pointer unchanged. */
     if (object != 0 && count > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
+#undef freeCppObject
 
 extern void clearGlassShards(void *);
 #pragma cplusplus on
