@@ -31,7 +31,7 @@ void initTireListTable(void) {
 #pragma pop
 /* Release the heap-allocated "tire_list" table (undoing its 0x10 allocator header)
  * and clear the global pointer. */
-void freeTireListTable(void) {
+/* Release the heap-allocated tire-list table (undoing its 0x10 allocator header) and clear the global pointer. */ void freeTireListTable(void) {
     if (gTireListBuffer != 0) {
         memFree(gTireListBuffer - ALLOC_HEADER_SIZE);
     }
