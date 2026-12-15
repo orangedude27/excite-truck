@@ -6451,8 +6451,9 @@ extern "C" s32 freeCppObjectIfCountPositive(s32 ptr, s32 count) {
     return ptr;
 }
 
+/* fn_80128668 is the project-wide C++ deallocator (operator delete: frees a "new"
+ * object via MemFreeRing, allocation source id 3); project name freeCppObject. */
 extern "C" s32 freeCppObjectWhenDeleting(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
