@@ -560,10 +560,10 @@ extern "C" s32 fn_80128668(void *);
 extern u8 lbl_8041B138[];
 #pragma pop
 extern u8 lbl_8055DE80;
+/* Deleting-destructor helper: free the object with operator delete when `deleteFlag` is positive, then return it. */
 extern "C" s32 freeObjectWhenDeleteFlagSet(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        ((s32 (*)(void))fn_80128668)();
+        ((s32 (*)(void))fn_80128668)(); /* fn_80128668 = operator delete: MemFreeRing(object, 3) */
     }
     return object;
 }
