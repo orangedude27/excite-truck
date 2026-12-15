@@ -517,7 +517,7 @@ extern char lbl_8034308C[];
  * if the layout/subobject was not successfully loaded (0x1D == 0) invoke
  * virtual slot 1 on the embedded subobject at offset +4, then notify the
  * UI system (playUiSound) with reason 4. */
-extern "C" void fn_80245D2C(void *object) {
+extern "C" void closeDialogLayout(void *object) {
     unsigned char layoutLoaded;
 
     *(unsigned char *)((char *)object + 0x1C) = 0;
