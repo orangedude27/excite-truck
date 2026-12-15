@@ -559,7 +559,7 @@ extern s32 findValueTableEntry(void*, const char*);
 /* Looks up entry `index` of a named-value table (RealName: ValueTable_GetByIndex):
    writes the entry's name word and value word to outName/outValue, returning 1;
    returns 0 when the index is out of range. */
-s32 fn_80132098(void* table, s32 index, void* outName, void* outValue) {
+s32 valueTableGetByIndex(void* table, s32 index, void* outName, void* outValue) {
     u32 (*entries)[2];
     if (index >= 0 && index < *(s32*)((char*)table + 0xC)) {
         entries = (u32 (*)[2])*(u32*)((char*)table + 0x10);
