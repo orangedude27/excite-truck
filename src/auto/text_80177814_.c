@@ -539,7 +539,7 @@ void createPhobStaticSoundArchive(void) {
 #pragma scheduling on
 /* Allocate the 0x1FC-byte "WheelPhob" DisposeCallbackManager and construct it
    through constructWheelPhob (the new object stays in r3 for the constructor call). */
-void fn_80178290(void) {
+void WheelPhob_create(void) {
     void *manager = (void *)operatorNew(0x1FC, &lbl_80331938);
     if (manager != 0) {
         constructWheelPhob(manager);
