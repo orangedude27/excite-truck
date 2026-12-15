@@ -224,16 +224,16 @@ extern "C" void fn_802064C8(void) {
 extern "C" void fn_802064CC(void) {
 }
 
-extern "C" void notifyMixerOfResource(int arg0) {
-    struct Callback {
+extern "C" void notifyMixerOfResource(int resource) {
+    struct MixerResourceCallback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
         virtual void f8(); virtual void f9(); virtual void f10();
-        virtual void call(int);
+        virtual void notifyResource(int);
     };
-    /* RealName: Mixer_NotifyCurrentDevice? Dispatch event arg0 to the current mixer's vtable slot 13. */
+    /* Select the current mixer device, then call its resource-notify virtual (vtable slot 13) with the resource handle, e.g. a pre-race song name. */
     GetSelectedMixerDevice();
-    ((Callback *)GetMixerDevice())->call(arg0);
+    ((MixerResourceCallback *)GetMixerDevice())->notifyResource(resource);
 }
 
 /* No-op virtual callback stub in the audio mixer's device callback group, next
