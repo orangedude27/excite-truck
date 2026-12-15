@@ -610,12 +610,12 @@ extern "C" void fn_800F26D8(void *self) {
     *(u8 *)((u8 *)self + 9) = 0;
 }
 
-extern "C" s32 deleteMemorySoundArchiveElement(s32 object, s32 deleteFlag) {
+/* CodeWarrior deleting-dtor helper for MemorySoundArchive: frees the element through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" s32 deleteMemorySoundArchiveElement(s32 element, s32 flag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (element != 0 && flag > 0) {
         fn_80128668();
     }
-    return object;
+    return element;
 }
 
 extern "C" s32 fn_800F273C(void *obj) __attribute__((noinline)) {
