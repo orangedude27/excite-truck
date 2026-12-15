@@ -342,7 +342,7 @@ extern "C" const char lbl_80326A28[];
 extern "C" const char lbl_80326C7C[];
 extern "C" const char lbl_80326C58[];
 extern "C" void fn_800FB358(void *);
-extern "C" s32 fn_800FB374(s32, s32);
+extern "C" s32 deleteStrmElementIfDeleting(s32, s32);
 
 /* Set envelope sustain level (valid range 0-16); panics on out-of-range value. */
 extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi_800F0E9C(void *self, int sustainLevel) {
@@ -2924,7 +2924,7 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     vp[0xa0 / 4] = zero;
     *(void **)(p + 0xa4) = tail;
     *(void **)(p + 0xa8) = tail;
-    ((Init8)fn_8002F53C)(p + 0xac, (void *)fn_800FB358, (void *)fn_800FB374, 0x1c, 0x20, vtable, head0, tail);
+    ((Init8)fn_8002F53C)(p + 0xac, (void *)fn_800FB358, (void *)deleteStrmElementIfDeleting, 0x1c, 0x20, vtable, head0, tail);
     vp[0x438 / 4] = zero;
     u32 offset, i;
     i = 0;
@@ -2959,7 +2959,7 @@ extern "C" void fn_800FB358(void *arg0) {
 }
 
 /* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
-extern "C" s32 fn_800FB374(s32 object, s32 shouldDelete) {
+extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete) {
 #define MemFree fn_80128668
     if (object != 0 && shouldDelete > 0) {
         MemFree();
