@@ -197,7 +197,7 @@ void fn_801CB4DC(void) {
 }
 
 /* If not blocked and in the default mode, clears the active flag and runs cleanup. */
-void deactivateStatManager(void) {
+/* Unless a boot option or challenge task blocks it, clear the stat manager active flag and destroy the stat handler. */ void deactivateStatManager(void) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     sStatManagerActive = 0;
     destroyStatHandler();
