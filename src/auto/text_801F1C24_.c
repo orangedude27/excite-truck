@@ -1574,7 +1574,7 @@ void fn_801F3E64(void) {
 #pragma push
 #pragma small_data off
 #pragma pop
-void fn_801F3E68(int unused, unsigned char *buffer) {
+void indexToBitMask(int unused, unsigned char *buffer) {
     unsigned char b0 = buffer[0x2C];
     unsigned char b1 = buffer[0x2D];
     /* Byte-swap the 4-byte field at +0x2C in place, then turn the resulting
