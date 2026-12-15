@@ -58,7 +58,7 @@ extern void velocityAtPoint(void *, void *, void *);
 extern void appendEventRecord(s32, void *, s32);
 extern void fn_801B5360(s32, void *, s32);
 extern void fn_801B85E0(void *, void *, void *, void *);
-extern void fn_801B3084(void *, void *, void *, void *);
+extern void dispatchEntityContact(void *, void *, void *, void *);
 extern f32 lbl_80562620, lbl_80562628, lbl_8056262C, lbl_80562634, lbl_80562638, lbl_8056263C, lbl_80562640, lbl_80562644, lbl_80562648;
 #pragma pack(push, 1)
 typedef struct Cp38_801B34DC { f64 d0; s32 w0; f64 d1; s32 w1; f64 d2; s32 w2; f64 d3; s32 w3; s32 w4; s32 w5; } Cp38_801B34DC;
@@ -460,7 +460,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
   {
     r26 = getCarObjectFromContainer(arg1);
     fn_801B85E0(r31, r26, pos, &a);
-    fn_801B3084(r31, r26, pos, &a);
+    dispatchEntityContact(r31, r26, pos, &a);
   }
   if (arg5 == 0x6E)
   {

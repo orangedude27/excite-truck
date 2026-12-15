@@ -2130,7 +2130,7 @@ void* fn_801B307C(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B3084(void *entityA, void *entityB, s32 pos, s32 vec) {
+extern "C" void dispatchEntityContact(void *entityA, void *entityB, s32 pos, s32 vec) {
     /* Contact-event forwarder: if the primary object exists, read each entity's id
        (+0x1EC) and pass both ids plus the contact position/vector to its virtual
        handler. */
