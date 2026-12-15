@@ -770,7 +770,7 @@ extern s32 drawUiFrame(s32);
 #pragma cplusplus on
 /* Look up a draw-style object by index through the global System's virtual factory,
  * then draw its 9-slice frame using the color stored at offset 0x18. */
-extern "C" void drawUiStyleFrame(s32 index) {
+/* Fetch the UI style object for `index` from the global style factory's vtable and draw its 9-slice frame tinted with the style's colour at +0x18. */ extern "C" void drawUiStyleFrame(s32 index) {
     struct StyleFactory {
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual void *getStyle(s32);
