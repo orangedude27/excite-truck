@@ -77,19 +77,13 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
 }
 #pragma pop
 void shutdownIdentInfoSystem(void) {
-#define gIdentInfoBlock  identInfoBlock
-#define gIdentInfoSlots  identSlots
-#define MemFree          freeRingAllocBlock
     /* Shut the IdentInfo subsystem down: drop its slot table, hand the block
-     * it was allocated from (named "IdentInfo") back and forget its address. */
+     * it was allocated from back to the ring allocator and forget its address. */
     int zero;
     zero = 0;
-    gIdentInfoSlots = (int *)zero;
-    MemFree(gIdentInfoBlock);
-    gIdentInfoBlock = zero;
-#undef MemFree
-#undef gIdentInfoSlots
-#undef gIdentInfoBlock
+    identSlots = (int *)zero;
+    freeRingAllocBlock(identInfoBlock);
+    identInfoBlock = zero;
 }
 
 #pragma push
