@@ -6287,11 +6287,11 @@ extern "C" void* __dt__14CollisionSpaceFv_80222998(void* this_, s32 flag) {
     return this_;
 }
 
-extern "C" void checkCollisionSpaceImage(void *object) {
+/* Query the CollisionSpace's image art (+0x4) frame count; if the art holds frames the count helper is invoked a second time and the result discarded (matching the original binary). */ extern "C" void checkCollisionSpaceImage(void *space) {
     /* Dispose of an object's art-set handle at +0x4: if it still holds pictures,
      * the picture-count helper is invoked a second time (as in the original). */
-    if (gxGetImageFrameCount(*(s32 *)((u8 *)object + 4)) != 0) {
-        gxGetImageFrameCount(*(s32 *)((u8 *)object + 4));
+    if (gxGetImageFrameCount(*(s32 *)((u8 *)space + 4)) != 0) {
+        gxGetImageFrameCount(*(s32 *)((u8 *)space + 4));
     }
 }
 
