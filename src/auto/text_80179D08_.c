@@ -629,10 +629,10 @@ extern int lbl_80331C28[64];
 #define MemorySoundArchiveVtable lbl_80331C28
 #pragma scheduling off
 /* Construct a MemorySoundArchive: run the base initializer, then install this class's vtable. */
-void** MemorySoundArchiveCtor(void** self) {
-    SoundArchiveBaseCtor(self);
-    *self = &MemorySoundArchiveVtable;
-    return self;
+/* MemorySoundArchive constructor: run the stream-object base init, then install the class vtable. */ void** MemorySoundArchiveCtor(void** archive) {
+    SoundArchiveBaseCtor(archive);
+    *archive = &MemorySoundArchiveVtable;
+    return archive;
 }
 
 typedef struct { int a, b; } Pair8;
