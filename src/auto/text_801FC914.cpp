@@ -171,7 +171,7 @@ extern "C" float setGlobalDrawScalar(float);
 extern "C" void MRModel_SetInstanceTransform(void*, void*);
   #pragma scheduling invalid_target
 /* Allocate and construct an 8-byte HermiteDroneTMH object with its vtable and a zeroed field at +4. */
-extern "C" void fn_801FC9CC(void) {
+extern "C" void createHermiteDroneTMH(void) {
     void *object = operatorNew(8, (const char *)&lbl_8033B608);
     if (object != 0) {
         *(void **)object = (void *)&vtbl_HermiteDroneTMH[0];
