@@ -1,14 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+/* The five words at the head of the global UI/menu state; they are handed to the
+   menu builders as one UI text/item descriptor. */
 typedef struct {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
     int unk10;
-} RootState;
+} MenuUiState;
 
+/* A global UI widget instance: vtable (base then derived), a float payload and flags. */
 typedef struct {
     void *volatile vtable;
     int unk4;
@@ -18,8 +21,9 @@ typedef struct {
     int unk14;
     float unk18;
     int unk1C;
-} GlobalObj1;
+} GlobalWidget;
 
+/* A fixed-capacity list: data points at the inline storage until the list outgrows it. */
 typedef struct {
     void *data;
     int count;
@@ -27,13 +31,13 @@ typedef struct {
     int storage[30];
 } GlobalList;
 
-RootState gUiMenuState = {0};
-static int sDtorLink1[3] = {0};
-static GlobalObj1 sObj1 = {0};
-static int sDtorLink2[4] = {0};
-static GlobalList sObj2 = {0};
-static int sDtorLink3[3] = {0};
-static GlobalList sObj3 = {0};
+MenuUiState gUiMenuState = {0};
+static int sDtorLink1[3] = {0};      /* static-destructor chain link for sObj1 */
+static GlobalWidget sObj1 = {0};     /* the global UI widget (+0x20 in gUiMenuState) */
+static int sDtorLink2[4] = {0};      /* static-destructor chain link for sObj2 */
+static GlobalList sObj2 = {0};       /* the global list of live UI widgets (+0x50) */
+static int sDtorLink3[3] = {0};      /* static-destructor chain link for sObj3 */
+static GlobalList sObj3 = {0};       /* the EBI record-entry list (+0xE0) */
 
 extern void fn_8000D838(void *);
 extern void fn_80287668(void);
