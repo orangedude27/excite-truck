@@ -419,7 +419,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_80100894(void *self,
     ((void (*)(void))OSRestoreInterrupts)();
 }
 
-extern "C" void fn_80100988(void* obj, float value) {
+extern "C" void setWsdPlayerPan2Atomic(void* obj, float value) {
     /* Set the float field at offset 0x34 under interrupt disable. */
     int interruptLevel = OSDisableInterrupts();
     *(float*)((char*)obj + 0x34) = value;
@@ -760,7 +760,7 @@ extern "C" float fn_801013BC(void* player) {
 }
 
 extern "C" float fn_801013C4(void* player) {
-    /* Return the sound player's float parameter at +0x34 (the field fn_80100988 sets). */
+    /* Return the sound player's float parameter at +0x34 (the field setWsdPlayerPan2Atomic sets). */
     return *(float*)((char*)player + 0x34);
 }
 
