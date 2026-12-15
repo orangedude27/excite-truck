@@ -2895,7 +2895,7 @@ extern void (*gPipelineResetCallback)(void);
 #pragma pop
 #pragma scheduling on
 void GXResetSceneLightsPipeline(void) {
-#define ResetTevSwapModes fn_802DFAF4
+#define ResetTevSwapModes GXResetTevSwapSelectorStages0And1
     /* Restore callback for the scene-lights pipeline: fall back to one unlit color channel and clear the TEV swap selectors. */
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR1, GX_DISABLE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
