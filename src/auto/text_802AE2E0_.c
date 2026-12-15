@@ -13,12 +13,12 @@ extern u8 valueFileListResetFlag;
 #pragma opt_common_subs off
 #pragma dont_inline on
 /* Append the object created for the given argument to the global object list. */
-void appendValueFileObject(void *arg) {
-    int object = getQuietValueFile(arg);
-    if (object) {
-        int *items = (int *)valueFileObjectList[0];
+/* Appends the value file created for arg to the global value-file object list, if one was created. */ void appendValueFileObject(void *arg) {
+    int valueFile = getQuietValueFile(arg);
+    if (valueFile) {
+        int *slots = (int *)valueFileObjectList[0];
         int index = valueFileObjectList[1]++;
-        items[index] = object;
+        slots[index] = valueFile;
     }
 }
 
