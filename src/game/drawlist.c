@@ -734,7 +734,7 @@ void DrawList_setupMode3(void) {
 
 #pragma scheduling invalid_target
 /* For a valid texture index (not -1/-2) raise the draw guard and record whether mode is 1 in the FOV flag; for an invalid index clear both. Then select the texture through selectTexture. */
-void selectViewTexture(int textureIndex, int mode) {
+/* Select a texture and set view flags: a valid slot (not -1/-2) marks the view active and forces recalc when mode is 1; an invalid slot clears both. */ void selectViewTexture(int textureIndex, int mode) {
 #define gViewMode    lbl_8055FC74
 #define gForceRecalc lbl_8055FC75
     /* Select a texture and set the view flags: a valid slot marks the view active
