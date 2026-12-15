@@ -560,10 +560,10 @@ int getMaxExcitePoints(s32 unused) {
     register const char *entry;
 
     target = sUnlockableMaxExcitePointsName;
-    for (i = 0, offset = 0; i < *(volatile s32 *)(sUnlockableTable + 4); offset += 0x14, i++) {
-        entry = *(const char **)((u8 *)*(void **)sUnlockableTable + offset);
+    for (i = 0, offset = 0; i < *(volatile s32 *)(lbl_80357E0C + 4); offset += 0x14, i++) {
+        entry = *(const char **)((u8 *)*(void **)lbl_80357E0C + offset);
         if (stricmp(entry, target) == 0) {
-            return *(s32 *)((u8 *)*(void **)sUnlockableTable + i * 0x14 + 8);
+            return *(s32 *)((u8 *)*(void **)lbl_80357E0C + i * 0x14 + 8);
         }
     }
     ((s32 (*)(const char *, ...))Abend_Panic)(sUnlockableNotFoundFmt, target);
