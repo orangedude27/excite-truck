@@ -1942,7 +1942,7 @@ void fn_801F78DC(void *unused, void *owner, void *object) {
 extern const char lbl_8033AECC[];
 extern const char lbl_8033AED8[];
 #pragma scheduling invalid_target
-void *fn_801F78F0(void) {
+void *createFabricTmh(void) {
     void **object = operatorNew(4, (void *)lbl_8033AECC);
     /* Allocate a FabricTMH instance and point it at its vtable. */
     if (object != 0) {
