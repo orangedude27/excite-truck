@@ -23,22 +23,22 @@ extern unsigned char lbl_803438C0[];
 extern int lbl_8055F250;
 extern int lbl_8055F258;
 
+#pragma push
+#pragma scheduling 603
+#pragma opt_propagation off
 void fn_80249468(void) {
-    unsigned char *base = (unsigned char *)gMenuFooter;
-    unsigned char *obj;
-
     fn_8000D838(&lbl_8055F250);
-    obj = base + 0x68;
-    *(void **)(obj + 0x24) = obj;
-    *(int *)(base + 0x00) = 0;
-    ((int *)base)[1] = 0x7B;
-    ((int *)base)[2] = 0;
-    ((int *)base)[3] = 0;
-    ((int *)base)[4] = 0;
+    gMenuFooter[1] = 0x7B;
+    gMenuFooter[0] = 0;
+    gMenuFooter[2] = 0;
+    gMenuFooter[3] = 0;
+    gMenuFooter[4] = 0;
     lbl_8055F258 = 0x7F000000;
-    *(char *)(obj + 0x14) = 0;
-    *(int *)(obj + 0x18) = -1;
-    *(char *)(obj + 0x1C) = 0;
-    *(void **)(obj + 0x20) = lbl_803438C0;
-    __register_global_object(obj, safeDeleteObject7, base + 0x58);
+    sMenuFooterObj.f14 = 0;
+    sMenuFooterObj.f18 = -1;
+    sMenuFooterObj.f1c = 0;
+    sMenuFooterObj.f20 = lbl_803438C0;
+    sMenuFooterObj.f24 = &sMenuFooterObj;
+    __register_global_object(&sMenuFooterObj, safeDeleteObject7, sDtorLink_80498948);
 }
+#pragma pop
