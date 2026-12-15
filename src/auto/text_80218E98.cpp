@@ -3267,14 +3267,14 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     }
 }
 
-extern "C" s32 getChoiceListDisplayState(void *widget) {
+/* Choice-list display-state query: 0 when the tracked entry (+0x2BC) is unset, 4 when the active flag (+0x1B) is clear, else 1 when the tracked selection id equals the widget's cell id (+0x2C0). */ extern "C" s32 getChoiceListDisplayState(void *listWidget) {
     /* Status query: 0 if no status pointer is set, 4 if the +0x1B flag is clear,
      * otherwise 1 when the pointed-to status equals the +0x2C0 expected value. */
-    s32 *statusPtr = *(s32 **)((u8 *)widget + 0x2BC);
-    if (statusPtr == 0)
+    s32 *trackedIdPtr = *(s32 **)((u8 *)listWidget + 0x2BC);
+    if (trackedIdPtr == 0)
         return 0;
-    if (*(u8 *)((u8 *)widget + 0x1B) != 0)
-        return *statusPtr == *(s32 *)((u8 *)widget + 0x2C0);
+    if (*(u8 *)((u8 *)listWidget + 0x1B) != 0)
+        return *trackedIdPtr == *(s32 *)((u8 *)listWidget + 0x2C0);
     return 4;
 }
 
