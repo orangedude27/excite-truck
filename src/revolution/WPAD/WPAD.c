@@ -41,7 +41,7 @@ extern u8 wpadKeyMod;
 extern u8 wpadKeyAdd;
 extern u8 wpadKeyMult;
 extern u8 wpadKeySeed;
-extern void* lbl_8055DC14;
+extern void* gWpadMotorEnabled;
 extern u8 wpadChannelInUse[WPAD_MAX_CONTROLLERS];
 extern u8 lbl_8055DC11;
 extern u8 lbl_8055DC1A;
@@ -963,7 +963,7 @@ void fn_8005E298(void)
       temp_r3 = SCGetWpadSensorBarPosition();
       lbl_8055DC18 = (temp_r3 - 1) == 0;
       temp_r3_2 = SCGetWpadMotorMode();
-      lbl_8055DC14 = (void *) ((temp_r3_2 - 1) == 0);
+      gWpadMotorEnabled = (void *) ((temp_r3_2 - 1) == 0);
       var_r3 = SCGetWpadSpeakerVolume();
       if (var_r3 > 0x7FU)
       {
@@ -2026,7 +2026,7 @@ void WPADControlMotor(s32 chan, u32 command) {
         return;
     }
 
-    if (!lbl_8055DC14 && (command != WPAD_MOTOR_STOP ||
+    if (!gWpadMotorEnabled && (command != WPAD_MOTOR_STOP ||
                          *(BOOL*)((u8*)p + 0x814) != TRUE)) {
         OSRestoreInterrupts(enabled);
         return;
@@ -3330,7 +3330,7 @@ extern WPADCB* _wpdcb[WPAD_MAX_CONTROLLERS];
 // Global flags
 extern u8 wpadResetDone;
 #define _reset wpadResetDone /* WPADReset guard: set once the subsystem is torn down */
-extern void* lbl_8055DC14;
+extern void* gWpadMotorEnabled;
 extern u8 lbl_80393058[0x468];
 extern OSAlarm lbl_8038F4C0;
 extern u8 lbl_8055DC19;
@@ -4469,14 +4469,14 @@ s32 WPADiRequestStatusAsync(s32 channel, s32 statusReportOut, void* commandCallb
 // Caches the WPAD motor-enabled setting (from SCGetWpadMotorMode) with interrupts disabled.
 void fn_80060750(void* enable) {
     BOOL interrupts = OSDisableInterrupts();
-    lbl_8055DC14 = enable;
+    gWpadMotorEnabled = enable;
     OSRestoreInterrupts(interrupts);
 }
 
-/* Returns the WPAD motor/rumble-enabled setting (lbl_8055DC14) atomically. */
+/* Returns the WPAD motor/rumble-enabled setting (gWpadMotorEnabled) atomically. */
 void* fn_80060784(void) {
     BOOL interruptsEnabled = OSDisableInterrupts();
-    void* motorMode = lbl_8055DC14;
+    void* motorMode = gWpadMotorEnabled;
     OSRestoreInterrupts(interruptsEnabled);
     return motorMode;
 }
@@ -5497,7 +5497,7 @@ extern const char lbl_803122F4[];
         return;
     }
     *(s32*)(controlBlock + 0x7fc) = WPAD_ERR_COMMUNICATION_ERROR;
-    rumble = *(u32*)(controlBlock + 0x814) & (u32)lbl_8055DC14;
+    rumble = *(u32*)(controlBlock + 0x814) & (u32)gWpadMotorEnabled;
     OSRestoreInterrupts(enabled);
 
     if (reportID == RPTID_SET_RUMBLE) {
