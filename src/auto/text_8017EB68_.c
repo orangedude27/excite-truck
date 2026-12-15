@@ -1836,7 +1836,7 @@ extern f32 lbl_80561C8C;
     }
     return (s32)*(Unk8017Object **)((u8 *)table + entry_offset);
 }
-int fn_801813D8(int object, int deleteFlag) {
+int deleteObjectWithFlag(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
