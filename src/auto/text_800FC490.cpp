@@ -2182,7 +2182,7 @@ extern "C" void setStrmPlayerMainOutVolume(void *player, f32 value) {
 }
 
 /* Return the sound player's float field at offset 0x45C (the value set by setStrmPlayerMainOutVolume). */
-extern "C" f32 fn_800FC5F8(void *player) { return *(f32 *)((u8 *)player + 0x45C); }
+extern "C" f32 getStrmPlayerMainOutVolume(void *player) { return *(f32 *)((u8 *)player + 0x45C); }
 
 extern "C" void fn_800FC600(void *object, f32 value) {
     /* Set the float field at offset 0x460 of object with interrupts disabled. */
