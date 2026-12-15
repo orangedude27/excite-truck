@@ -2049,12 +2049,12 @@ void setVoicePairState(void *voices, s32 state) {
     }
 }
 
-void resumeVoicePair(void *voices) {
+/* Resume a StreamPlayer's voice pair: set both AX voices to state 1 and clear the paused flag at +0x38. */ void resumeVoicePair(void *streamPlayer) {
 #define SetVoicePairState setVoicePairState
     /* Start the voice pair: set both AX voices to state 1 (running) and clear
      * the owning StreamPlayer's paused flag (+0x38 into the voice block). */
-    SetVoicePairState(voices, 1);
-    *(s32 *)((u8 *)voices + 0x38) = 0;
+    SetVoicePairState(streamPlayer, 1);
+    *(s32 *)((u8 *)streamPlayer + 0x38) = 0;
 #undef SetVoicePairState
 }
 
