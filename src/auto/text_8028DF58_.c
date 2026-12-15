@@ -908,7 +908,7 @@ extern "C" void groupEmittersByTexture(int *list, int prevTex, int nextTex)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void regroupEmittersByTexture(int *arg0)
+extern "C" void regroupEmittersByTexture(int *emitterList)
 {
     struct EfListCtor {
         void *item[64];
@@ -916,19 +916,22 @@ extern "C" void regroupEmittersByTexture(int *arg0)
         EfListCtor() : count(0) {}
     };
     EfListCtor lists[9];
-    int last;
-    int index;
-    int i;
+    int lastTex;
+    int outIndex;
+    int group;
 
-    sortEmittersByPriority((int)lists, arg0);
-    last = EF_NO_TEXTURE;
-    index = 0;
-    for (i = 0; i < 9; i++) {
-        int result = findNextSharedEmitterTexture((int *)lists, i, last);
-        groupEmittersByTexture((int *)&lists[i], last, result);
-        memcpy((char *)arg0 + index * 4, &lists[i], lists[i].count * 4);
-        last = result;
-        index += lists[i].count;
+    /* Sorts emitterList into nine priority buckets, then regroups each bucket by
+     * the texture it shares with a later bucket (EF_NO_TEXTURE when none) and
+     * copies the reordered emitters back over emitterList in place. */
+    sortEmittersByPriority((int)lists, emitterList);
+    lastTex = EF_NO_TEXTURE;
+    outIndex = 0;
+    for (group = 0; group < 9; group++) {
+        int result = findNextSharedEmitterTexture((int *)lists, group, lastTex);
+        groupEmittersByTexture((int *)&lists[group], lastTex, result);
+        memcpy((char *)emitterList + outIndex * 4, &lists[group], lists[group].count * 4);
+        lastTex = result;
+        outIndex += lists[group].count;
     }
 }
 #pragma cplusplus reset
