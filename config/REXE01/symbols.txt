@@ -4234,7 +4234,7 @@ GetWaveSoundData__Q46nw4hbm3snd18SoundArchivePlayer11WsdCallbackCFPQ46nw4hbm3snd
 LoadHeader__Q46nw4hbm3snd18SoundArchivePlayer12StrmCallbackCFPFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv_vPvUlUl = .text:0x800F73E4; // type:function size:0x144
 LoadStream__Q46nw4hbm3snd18SoundArchivePlayer12StrmCallbackCFPvUlliUllbRQ56nw4hbm3snd6detail10StrmPlayer11LoadCommandUlUl = .text:0x800F7528; // type:function size:0x164
 CancelLoading__Q46nw4hbm3snd18SoundArchivePlayer12StrmCallbackCFUlUl = .text:0x800F768C; // type:function size:0x34
-__dt__Q46nw4hbm3snd6detail15DisposeCallbackFv = .text:0x800F76C0; // type:function size:0x40
+disposeCallbackDestroy = .text:0x800F76C0; // type:function size:0x40
 Execute__Q46nw4hbm3snd18SoundArchivePlayer11SeqLoadTaskFv = .text:0x800F7700; // type:function size:0x110
 Cancel__Q46nw4hbm3snd18SoundArchivePlayer11SeqLoadTaskFv = .text:0x800F7810; // type:function size:0x54
 Execute__Q46nw4hbm3snd18SoundArchivePlayer18StrmHeaderLoadTaskFv = .text:0x800F7864; // type:function size:0x2A4
