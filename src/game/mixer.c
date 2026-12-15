@@ -568,10 +568,9 @@ enum SoundTimerState {
 #undef startTime
 }
 
-/* Start/restart a sound timer (same layout as soundTimerStart and the checker checkSoundTimer): stamp the start time at +4 with KERNEL_GetTimeMs and set the state to running (1) at +8. */ void startSoundTimer(void *timer) {
+/* Start/restart a sound timer: stamp the start time at +4 with KERNEL_GetTimeMs and set the state to running (1) at +8. Same layout as soundTimerStart and checkSoundTimer. */ void startSoundTimer(void *timer) {
 #define startTime ((int *)((char *)timer + 4))
 #define state ((int *)((char *)timer + 8))
-    /* Initialize a timed object: record the current time as its start and set its state to 1 (running). */
     *startTime = KERNEL_GetTimeMs();
     *state = 1;
 #undef startTime
