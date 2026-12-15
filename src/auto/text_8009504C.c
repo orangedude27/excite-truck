@@ -25953,7 +25953,7 @@ tSDP_RECORD *sdp_db_find_record(UINT32 handle) {
     return NULL;
 }
 
-void *sdp_find_attribute(void *record, u32 firstId, u32 lastId) {
+/* Returns the first attribute of an SDP record whose data ID is in [firstId, lastId], or NULL when the record has none. */ void *sdp_find_attribute(void *record, u32 firstId, u32 lastId) {
     u16 numAttrs = *(u16 *)((u8 *)record + 8);
     u8 *attr = (u8 *)record + 0xC;
     u16 index = 0;
