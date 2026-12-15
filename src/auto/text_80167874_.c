@@ -886,7 +886,7 @@ extern s32 strcollThunk(s32, s32 *, s32);
 extern char coinStripPrefix[];
 extern s32 gPickupManager;
 extern s32 gObjectPrevPositions[];
-void enablePickupGroup(s32 groupId) {
+/* Set the active flag of every pickup-manager group whose id matches, re-enabling it for updatePickupGroups (disablePickupGroup turns groups off). */ void enablePickupGroup(s32 groupId) {
     /* Switch on every group of the scene object manager (gPickupManager) whose
      * id matches groupId: set the active byte (+4) of each matching 0x20-byte
      * GroupEntry, which lets fn_80168104 update its records again.
