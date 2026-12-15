@@ -1417,7 +1417,7 @@ int fn_801F3AC0(int object, int deleteFlag) {
     return object;
 }
 
-void fn_801F3B00(void *self, int source) {
+void fogColorLoad(void *self, int source) {
     /* FogColorTMH's load method: take the colour word out of the source
      * parameter block's raw 16-byte value field (the one at +0x2C that
      * getTMHParamValueField points at), keep it as this parameter's colour and mark the
