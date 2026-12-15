@@ -221,7 +221,7 @@ s32 handleReplayCollisionEvent(void *payload) {
    collisionSoundManager is the global collision-sound manager; fn_801B3DBC clears its
    16 per-pair sound records (played object / key / time). lbl_80435C50 is the
    8-entry table of last-play times by sound id, zeroed so a sound can retrigger. */
-void fn_801B34A4(void) {
+void resetAllCollisionSounds(void) {
     fn_801B3DBC((void*)collisionSoundManager);
     memset(lbl_80435C50, 0, 0x20);
 }

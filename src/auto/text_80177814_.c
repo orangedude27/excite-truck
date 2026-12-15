@@ -1433,7 +1433,7 @@ extern "C" void resetMorphGroups(void);
 extern "C" void __AXDSPInitCallback_801B8BE8(void);
 extern "C" void initPopupState(void);
 extern "C" void resetArenaEventState(void);
-extern "C" void fn_801B34A4(void);
+extern "C" void resetAllCollisionSounds(void);
 extern "C" void fn_8026B6D0(void);
 extern "C" void updateTreeHits(void);
 extern "C" void fn_80134998(void);
@@ -1499,7 +1499,7 @@ extern "C" void fn_80179320(void)
   __AXDSPInitCallback_801B8BE8();
   initPopupState();
   resetArenaEventState();
-  fn_801B34A4();
+  resetAllCollisionSounds();
   fn_8026B6D0();
   updateTreeHits();
   fn_80134998();
