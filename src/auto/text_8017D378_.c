@@ -948,7 +948,7 @@ extern float floatOnePointZero;
         if (*triggerFlag != 0) {
             soundId = *(short *)fn_8017EAF4(param);
             shortData = fn_8017EAFC(param);
-            fn_8017DEE0(obj, fn_8017EB04(param), shortData, soundId, floatOnePointZero);
+            fn_8017DEE0(obj, (fn_8017DEE0_ptr)fn_8017EB04(param), (fn_8017DEE0_ptr)shortData, soundId, floatOnePointZero);
             flags = s_optionFlags;
             isEnabled = 0;
             if ((flags & 1) && (flags & 8)) isEnabled = 1;
