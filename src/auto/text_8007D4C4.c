@@ -1411,7 +1411,7 @@ extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 
 extern void BTA_HhRemoveDev(u8);
-extern u8 fn_80073E5C(u8 *);
+extern u8 wudDeleteSecDevice(u8 *);
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on

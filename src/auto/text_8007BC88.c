@@ -1420,7 +1420,7 @@ extern void wudRegisterDevice(void);
 
 
 extern void BTA_HhRemoveDev(u8);
-extern u8 fn_80073E5C(u8 *);
+extern u8 wudDeleteSecDevice(u8 *);
 extern int wudRemoveDevice(void *addr);
 
 
@@ -1890,7 +1890,7 @@ extern void fn_80073CA8(void);
 extern u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted);
 
 
-extern u8 fn_80073E5C(u8 *bd_addr);
+extern u8 wudDeleteSecDevice(u8 *bd_addr);
 
 
 /* Event code posted by this no-payload BTA device-manager request, and the

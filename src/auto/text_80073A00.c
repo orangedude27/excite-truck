@@ -1420,7 +1420,7 @@ extern void wudRegisterDevice(void);
 
 
 extern void BTA_HhRemoveDev(u8);
-extern u8 fn_80073E5C(u8 *);
+extern u8 wudDeleteSecDevice(u8 *);
 extern int wudRemoveDevice(void *addr);
 
 
@@ -2059,7 +2059,7 @@ u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted) {
 }
 
 /* Delete a BTM security device record by BD address under the BTE lock. */
-u8 fn_80073E5C(u8 *bd_addr) {
+u8 wudDeleteSecDevice(u8 *bd_addr) {
     u8 deleteResult;
     fn_8006EAD0();
     deleteResult = BTM_SecDeleteDevice(bd_addr);
