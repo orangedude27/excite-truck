@@ -321,11 +321,11 @@ extern "C" s32 fn_80149274(Dummy_80149274 *colorSource) {
     obj[0x18] = (u8)(s32)clampedValue;
 }
 
-extern s32 lbl_802F93E0[];
+extern s32 sColorNameTable[];
 /* Returns the indexed entry from a 4-element table selected by the object's index field. */
 s32 fn_8014931C(void *object) {
     S4_80149234 tableCopy;
-    tableCopy = *(S4_80149234 *)lbl_802F93E0;
+    tableCopy = *(S4_80149234 *)sColorNameTable;
     return tableCopy.v[((s32 *)object)[1]];
 }
 
