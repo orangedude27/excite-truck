@@ -1322,25 +1322,27 @@ f32 fn_801605C8(void * __restrict arg0, void * __restrict arg1, void * __restric
     d[1] = dy;
     return result1 + result2;
 }
-void *fn_8016060C(void *arg0, void *arg1)
+void *fn_8016060C(void * __restrict arg0, void * __restrict arg1)
 {
-  f32 *dst = (f32 *) arg0;
-  f32 *src;
-  f32 x = ((f32 *) arg1)[6];
-  f32 y = ((f32 *) arg1)[8];
+  f32 *dst = (f32 *)arg0;
+  f32 *src = (f32 *)arg1;
+  f32 y;
+  f32 x;
   f32 magnitude;
   f32 limit;
-  f32 inputX;
-  f32 outputX;
   f32 inputY;
+  f32 inputX;
   f32 outputY;
+  f32 outputX;
   f32 clamped;
   f32 normalizedY;
   f32 scale;
   f32 normalizedX;
+  x = src[6];
+  y = src[8];
   dst[0] = x;
   dst[1] = y;
-  magnitude = (f32) mslSqrt((((double) x) * x) + (y * y), y, x);
+  magnitude = (f32)((f64 (*)(f32))mslSqrt)(x * x + y * y);
   limit = lbl_8056182C;
   if (limit > magnitude)
   {
