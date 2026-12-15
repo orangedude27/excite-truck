@@ -27,7 +27,7 @@ extern s32 showConfirmDialog(s32, s32, s32);
 __declspec(section ".data") extern s32 lbl_8034109C;
 #pragma pop
 extern s32 lbl_8055BB00;
-extern s32 lbl_8055F110;
+extern s32 gOptionsMenuWidget;
 extern void *sEraseDataWidget;
 extern s32 lbl_802FA040[];
 extern s32 gStateWords4[];
@@ -422,7 +422,7 @@ void fn_80239F74(void) {
     s.s64 = 0;
     s.sp40 = 0;
     s.s2C = (s32 *)&lbl_80340DF8;
-    lbl_8055F110 = (s32)&s.s2C;
+    gOptionsMenuWidget = (s32)&s.s2C;
     rv = fn_8027B8C0(1);
     *(f32 *)&s.s10 = lbl_80563730;
     *(f32 *)&s.s14 = lbl_80563734;
@@ -569,7 +569,7 @@ void fn_80239F74(void) {
         break;
     }
     if (flag == 0 && &s.s2C != 0) {
-        lbl_8055F110 = 0;
+        gOptionsMenuWidget = 0;
         s.sA0[3] = (s32)&lbl_803410D8;
         freeNewArrayBlock(s.sA0[4]);
         s.sC0[3] = (s32)&lbl_8034109C;
@@ -590,11 +590,11 @@ extern s32 setDisplayMode(s32);
 extern s32 lbl_8055BB00;
 extern void *sEraseDataWidget;
 extern s32 fn_80128668();
-extern s32 lbl_8055F110;
+extern s32 gOptionsMenuWidget;
 s32 fn_8023A5AC(s32 arg0, s32 arg1) {
     /* Clear the global object pointer; optionally free the object. */
     if (arg0 != 0) {
-        lbl_8055F110 = 0;
+        gOptionsMenuWidget = 0;
         if (arg1 > 0) fn_80128668();
     }
     return arg0;
@@ -693,7 +693,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023A7D8(void *this_, s32 shouldDelete) {
 s32 fn_8023A8B0(void) {
     /* PSSystem state query: true while the global system object exists and its
        active/ready flag (byte +0x18) is set. Cleared when the system is torn down. */
-    register s32 *system = (s32 *)lbl_8055F110;
+    register s32 *system = (s32 *)gOptionsMenuWidget;
     if (system != 0 && *((unsigned char *)system + 0x18) != 0) return 1;
     return 0;
 }
