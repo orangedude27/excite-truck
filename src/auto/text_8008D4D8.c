@@ -713,7 +713,7 @@ extern void DBPrintf_8006CFA8(const char *, ...);
 extern u8 lbl_80393058[];
 extern char lbl_80313238[];
 extern u8 lbl_803C0D48[];
-extern u8 lbl_803C3C38[];
+extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
 typedef s32 hidh_trans_t;
 extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u16 data, u8 report_id, BT_HDR *buf);
@@ -7312,7 +7312,7 @@ void bta_hh_get_acl_q_info(void) {
 
     count = 0;
     memset(info, 0, 0x1E);
-    config = lbl_803C3C38;
+    config = hidHostCb;
     entry_base = lbl_803C0D48;
     for (i = 0; i < 0x10; i++) {
         u8 *entry = entry_base + ((u32)i << 5);
@@ -17091,18 +17091,18 @@ s32 HID_HostGetSDPRecord(void *addr, void *p_db, u32 db_len, void *sdp_cback) {
     /* Start SDP discovery for a HID (Human Interface Device, UUID 0x1124) service
      * record at addr, storing the DB/callback in the HID host control block and
      * marking SDP busy; returns 0 on success, 0x10 if busy, or 3 on request failure. */
-    extern u8 lbl_803C3C38[];
+    extern u8 hidHostCb[];
     extern void hidh_search_callback(u16);
     tSDP_UUID uuid_list;
 
-    if (lbl_803C3C38[0x380] != 0) return 0x10;
-    *(void **)(lbl_803C3C38 + 0x388) = p_db;
+    if (hidHostCb[0x380] != 0) return 0x10;
+    *(void **)(hidHostCb + 0x388) = p_db;
     uuid_list.len = 2;
     uuid_list.uu.uuid16 = 0x1124;
     SDP_InitDiscoveryDb(p_db, db_len, 1, &uuid_list, 0, NULL);
     if (SDP_ServiceSearchRequest(addr, p_db, hidh_search_callback)) {
-        *(void **)(lbl_803C3C38 + 0x384) = sdp_cback;
-        lbl_803C3C38[0x380] = 1;
+        *(void **)(hidHostCb + 0x384) = sdp_cback;
+        hidHostCb[0x380] = 1;
         return 0;
     }
     return 3;
@@ -17177,7 +17177,7 @@ typedef void (*tHID_HOST_DEV_CALLBACK)(UINT8 dev_handle, UINT8 event, UINT32 dat
 #define HID_DEV_CONNECTED                 1
 
 /* hh_cb.l2cap_cfg: the L2CAP config options every HID channel is opened with. */
-#define hh_cb_l2cap_cfg               (lbl_803C3C38 + 0x344)
+#define hh_cb_l2cap_cfg               (hidHostCb + 0x344)
 
 typedef struct {
     /* 0x10 */ u8 conn_state;        /* HID_CONN_STATE_* */
@@ -17209,37 +17209,37 @@ typedef struct {
    sdp_busy 0x380, sdp_cback 0x384, p_sdp_db 0x388, sdp_rec 0x38c, reg_flag 0x400
    and trace_level 0x401. */
 #define HIDH_MAX_DEVICES        16
-#define hh_cb_devices           (lbl_803C3C38)
+#define hh_cb_devices           (hidHostCb)
 #define hh_cb_dev(d)            ((tHID_HOST_DEV_CTB_VIEW *)(hh_cb_devices + (d) * sizeof(tHID_HOST_DEV_CTB_VIEW)))
-#define hh_cb_callback          (*(tHID_HOST_DEV_CALLBACK *)(lbl_803C3C38 + 0x340))
-#define hh_cb_trace_level       (lbl_803C3C38[0x401])
+#define hh_cb_callback          (*(tHID_HOST_DEV_CALLBACK *)(hidHostCb + 0x340))
+#define hh_cb_trace_level       (hidHostCb[0x401])
 
 /* SDP search callback of HID_HostGetSDPRecord: pulls the device's Human Interface
    Service record out of the discovery database into hh_cb.sdp_rec, collects the
    optional attributes into an attribute mask and reports both to the
    application's callback. */
 void hidh_search_callback(UINT16 sdp_result) {
-    tSDP_DISCOVERY_DB *p_db = *(tSDP_DISCOVERY_DB **)(lbl_803C3C38 + 0x388);  // hh_cb.p_sdp_db
+    tSDP_DISCOVERY_DB *p_db = *(tSDP_DISCOVERY_DB **)(hidHostCb + 0x388);  // hh_cb.p_sdp_db
     tSDP_DISC_REC *p_rec;
     tSDP_DISC_ATTR *p_attr;
     tSDP_DISC_ATTR *p_subattr1;
     tSDP_DISC_ATTR *p_subattr2;
     tSDP_DISC_ATTR *p_repdesc;
     tBT_UUID hid_uuid;
-    tHID_DEV_SDP_INFO *p_nvi = (tHID_DEV_SDP_INFO *)(lbl_803C3C38 + 0x38c);  // &hh_cb.sdp_rec
+    tHID_DEV_SDP_INFO *p_nvi = (tHID_DEV_SDP_INFO *)(hidHostCb + 0x38c);  // &hh_cb.sdp_rec
     UINT16 attr_mask = 0;
     UINT16 len;
 
     hid_uuid.len = LEN_UUID_16;
     hid_uuid.uu.uuid16 = UUID_SERVCLASS_HUMAN_INTERFACE;
 
-    lbl_803C3C38[0x380] = FALSE;  // hh_cb.sdp_busy
+    hidHostCb[0x380] = FALSE;  // hh_cb.sdp_busy
     if (sdp_result != SDP_SUCCESS) {
-        (*(tHID_HOST_SDP_CALLBACK *)(lbl_803C3C38 + 0x384))(sdp_result, 0, NULL);
+        (*(tHID_HOST_SDP_CALLBACK *)(hidHostCb + 0x384))(sdp_result, 0, NULL);
         return;
     }
     if ((p_rec = SDP_FindServiceUUIDInDb(p_db, &hid_uuid, NULL)) == NULL) {
-        (*(tHID_HOST_SDP_CALLBACK *)(lbl_803C3C38 + 0x384))(HID_SDP_NO_SERV_UUID, 0, NULL);
+        (*(tHID_HOST_SDP_CALLBACK *)(hidHostCb + 0x384))(HID_SDP_NO_SERV_UUID, 0, NULL);
         return;
     }
     memset(p_nvi, 0, sizeof(tHID_DEV_SDP_INFO));
@@ -17252,7 +17252,7 @@ void hidh_search_callback(UINT16 sdp_result) {
         || ((p_subattr2 = p_subattr1->attr_value.v.p_sub_attr) == NULL)
         || ((p_repdesc = p_subattr2->p_next_attr) == NULL)
         || (SDP_DISC_ATTR_TYPE(p_repdesc->attr_len_type) != TEXT_STR_DESC_TYPE)) {
-        (*(tHID_HOST_SDP_CALLBACK *)(lbl_803C3C38 + 0x384))(HID_SDP_MANDATORY_MISSING, 0, NULL);
+        (*(tHID_HOST_SDP_CALLBACK *)(hidHostCb + 0x384))(HID_SDP_MANDATORY_MISSING, 0, NULL);
         return;
     }
     len = SDP_DISC_ATTR_LEN(p_repdesc->attr_len_type);
@@ -17327,19 +17327,19 @@ void hidh_search_callback(UINT16 sdp_result) {
         attr_mask |= HID_SUP_TOUT_AVLBL;
         p_nvi->sup_timeout = p_attr->attr_value.v.u16;
     }
-    *(tSDP_DISC_REC **)(lbl_803C3C38 + 0x3FC) = p_rec;  // hh_cb.sdp_rec.p_sdp_layer_rec
-    (*(tHID_HOST_SDP_CALLBACK *)(lbl_803C3C38 + 0x384))(SDP_SUCCESS, attr_mask,
-                                                       lbl_803C3C38 + 0x38c);
+    *(tSDP_DISC_REC **)(hidHostCb + 0x3FC) = p_rec;  // hh_cb.sdp_rec.p_sdp_layer_rec
+    (*(tHID_HOST_SDP_CALLBACK *)(hidHostCb + 0x384))(SDP_SUCCESS, attr_mask,
+                                                       hidHostCb + 0x38c);
 }
 
 /* Initialize the HID host control block to its default state. */
 void hidh_init(void) {
-    u8 *cb = lbl_803C3C38;
+    u8 *cb = hidHostCb;
     memset(cb, 0, 0x404);
     cb[0x401] = 0;
 }
 
-extern u8 lbl_803C3C38[];
+extern u8 hidHostCb[];
 extern u8 lbl_803C3AF0[];
 extern u8 hidh_conn_reg(void);
 extern u8 hidh_conn_initiate();
@@ -17348,7 +17348,7 @@ extern u8 hidh_conn_initiate();
 tHID_STATUS HID_HostRegister(void *dev_cback) {
     tHID_STATUS st;
 
-    if (lbl_803C3C38[0x400] != FALSE)
+    if (hidHostCb[0x400] != FALSE)
         return HID_ERR_ALREADY_REGISTERED;
     if (dev_cback == NULL)
         return HID_ERR_INVALID_PARAM;
@@ -17356,14 +17356,14 @@ tHID_STATUS HID_HostRegister(void *dev_cback) {
     if (st != HID_SUCCESS)
         return st;
     hh_cb_callback = (tHID_HOST_DEV_CALLBACK)dev_cback;
-    lbl_803C3C38[0x400] = TRUE;
+    hidHostCb[0x400] = TRUE;
     return HID_SUCCESS;
 }
 
 #pragma push
 #pragma use_lmw_stmw off
 u8 HID_HostDeregister(void) {
-    extern u8 lbl_803C3C38[];
+    extern u8 hidHostCb[];
     extern u8 hidh_conn_disconnect(u32);
     extern void fn_80070F90(void *);
     extern void fn_80089248(void);
@@ -17375,18 +17375,18 @@ u8 HID_HostDeregister(void) {
 
     /* Deregister the HID host: disconnect and clear every active device,
      * then deregister the host connection channels and clear the registered flag. */
-    if (lbl_803C3C38[0x400] == 0)
+    if (hidHostCb[0x400] == 0)
         return 1;
     for (deviceIndex = 0; deviceIndex < 0x10; deviceIndex++) {
-        u8 isRegistered = lbl_803C3C38[0x400];
+        u8 isRegistered = hidHostCb[0x400];
         u8 isInUse;
         if (isRegistered == 0)
             continue;
         if ((u8)deviceIndex > 0x10)
             continue;
         entryOffset = ((u8)deviceIndex) * 0x34;
-        deviceEntry = lbl_803C3C38 + entryOffset;
-        isInUse = lbl_803C3C38[entryOffset];
+        deviceEntry = hidHostCb + entryOffset;
+        isInUse = hidHostCb[entryOffset];
         if (isInUse == 0)
             continue;
         if (isRegistered == 0 || (u8)deviceIndex > 0x10 || isInUse == 0)
@@ -17404,7 +17404,7 @@ clear_entry:
         *(u16 *)(deviceEntry + 0x14) = 0;
     }
     fn_80089248();
-    lbl_803C3C38[0x400] = 0;
+    hidHostCb[0x400] = 0;
     return 0;
 }
 
@@ -17416,7 +17416,7 @@ u8 HID_HostAddDev(u8 *addr, u16 attr_mask, u8 *handle) {
     s32 ctr;
     u8 value;
 
-    p = lbl_803C3C38;
+    p = hidHostCb;
     if (p[0x400] == 0)
         return 1;
     index = 0;
@@ -17428,7 +17428,7 @@ search:
             goto search;
     }
     if (index == 0x10) {
-        p = lbl_803C3C38;
+        p = hidHostCb;
         index = 0;
         for (ctr = 2; ctr != 0; ctr--) {
             if (p[0] == 0)
@@ -17469,7 +17469,7 @@ scan_done:
     if (index == 0x10)
         return 3;
     offset = index * 0x34;
-    p = lbl_803C3C38;
+    p = hidHostCb;
     if (p[offset] == 0) {
         p[offset] = 1;
         memcpy(p + offset + 1, addr, 6);
@@ -17486,7 +17486,7 @@ scan_done:
 #pragma use_lmw_stmw on
 u8 HID_HostRemoveDev(u32 dev_handle) {
     extern u8 hidh_conn_disconnect(u32);
-    register u8 *devices = lbl_803C3C38;
+    register u8 *devices = hidHostCb;
     u8 *deviceEntry;
     u32 entryOffset;
     u8 disconnecting = 1;
@@ -17513,7 +17513,7 @@ u8 HID_HostRemoveDev(u32 dev_handle) {
     hidh_conn_disconnect(dev_handle);
 clear_entry:
     deviceEntry[0] = cleared;
-    lbl_803C3C38[entryOffset + 0x10] = cleared;
+    hidHostCb[entryOffset + 0x10] = cleared;
     *(u16 *)(devices + entryOffset + 0x16) = 0;
     *(u16 *)(devices + entryOffset + 0x14) = 0;
     return 0;
@@ -17521,7 +17521,7 @@ clear_entry:
 #pragma pop
 u8 HID_HostOpenDev(u32 arg0) {
     /* Open a registered HID host device by handle and initiate its connection. */
-    u8 *entry = lbl_803C3C38;
+    u8 *entry = hidHostCb;
     s32 offset;
     if (entry[0x400] == 0)
         return 1;
@@ -17541,19 +17541,19 @@ u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param,
     char *messages = lbl_80317720;
     u8 status = 0;
 
-    if (lbl_803C3C38[0x400] == 0) {
-        if (lbl_803C3C38[0x401] >= 1)
+    if (hidHostCb[0x400] == 0) {
+        if (hidHostCb[0x401] >= 1)
             fn_8007093C(0x1E0000, &messages[0]);
         status = 1;
     }
     if ((dev_handle > 0x10) ||
-        (*((u8 *)lbl_803C3C38 + dev_handle * 0x34) == 0)) {
-        if (lbl_803C3C38[0x401] >= 1)
+        (*((u8 *)hidHostCb + dev_handle * 0x34) == 0)) {
+        if (hidHostCb[0x401] >= 1)
             fn_8007093C(0x1E0000, messages + 0x18);
         status = 5;
     }
-    if (*((u8 *)lbl_803C3C38 + dev_handle * 0x34 + 0xA) != 1) {
-        if (lbl_803C3C38[0x401] >= 1)
+    if (*((u8 *)hidHostCb + dev_handle * 0x34 + 0xA) != 1) {
+        if (hidHostCb[0x401] >= 1)
             fn_80070954(0x1E0000, messages + 0x30, dev_handle);
         status = 4;
     }
@@ -17571,9 +17571,9 @@ u8 HID_HostCloseDev(u8 dev_handle) {
     tHID_HOST_DEV_VIEW *device;
     struct HBase { tHID_HOST_DEV_VIEW *p; } hb;
     tHID_HOST_DEV_VIEW **pdevices = &hb.p;
-    if (lbl_803C3C38[0x400] == 0)
+    if (hidHostCb[0x400] == 0)
         return 1;
-    *pdevices = (tHID_HOST_DEV_VIEW *)lbl_803C3C38;
+    *pdevices = (tHID_HOST_DEV_VIEW *)hidHostCb;
     if (dev_handle > 0x10 || (device = &(*pdevices)[dev_handle])->in_use == 0)
         return 5;
     device->conn_tries = 1;
@@ -17631,11 +17631,11 @@ s32 HID_HostSetSecurityLevel(void *serv_name, u8 sec_lvl) {
 
 u8 hidh_conn_reg(void) {
     /* Register HID control/interrupt L2CAP PSMs and initialize HID control block state. */
-    extern unsigned char lbl_803C3C38[];
+    extern unsigned char hidHostCb[];
     extern unsigned char lbl_802EEC18[];
     extern char lbl_80317838[];
     extern char lbl_80317858[];
-    unsigned char *hidhCb = lbl_803C3C38;
+    unsigned char *hidhCb = hidHostCb;
 
     hidhCb[0x346] = 1;
     *(UINT16 *)(hidhCb + 0x348) = 0x280;
@@ -17665,8 +17665,8 @@ u8 hidh_conn_reg(void) {
 u8 hidh_conn_disconnect(u32 deviceIndex) {
     u8 *connBase;
 
-    connBase = lbl_803C3C38 + deviceIndex * 0x34;
-    if (lbl_803C3C38[0x401] >= 4) {
+    connBase = hidHostCb + deviceIndex * 0x34;
+    if (hidHostCb[0x401] >= 4) {
         fn_8007093C(0x1E0003, lbl_8031787C);
     }
     if (*(u16 *)(connBase + 0x14) == 0) {
@@ -17691,7 +17691,7 @@ done:
 extern u8 lbl_8031787C[];
 void hidh_sec_check_complete_term(u8 *bd_addr, void *p_ref_data, u8 res) {
     /* HID security procedure callback: on success when connection is in pairing state, send L2CAP connect response and config request; on failure, mark failure and disconnect any active L2CAP channels. */
-    u8 *hidhCb = lbl_803C3C38;
+    u8 *hidhCb = hidHostCb;
     u8 *conn = p_ref_data;
     u8 connIndex = (u8)(((u8 *)p_ref_data - hidhCb) / 0x34);
     u8 *connRec;
@@ -17704,8 +17704,8 @@ void hidh_sec_check_complete_term(u8 *bd_addr, void *p_ref_data, u8 res) {
     }
     if (res != 0) {
         *(u16 *)(conn + 0x1A) = 0xF;
-        connRec = lbl_803C3C38 + connIndex * 0x34;
-        if (lbl_803C3C38[0x401] >= 4) {
+        connRec = hidHostCb + connIndex * 0x34;
+        if (hidHostCb[0x401] >= 4) {
             fn_8007093C(0x1E0003, lbl_8031787C);
         }
         if (*(u16 *)(connRec + 0x14) != 0 || *(u16 *)(connRec + 0x16) != 0) {
@@ -17798,7 +17798,7 @@ void hidh_proc_repage_timeout(TIMER_LIST_ENT *p_tle) {
     UINT32 handle = p_tle->param;
     UINT8 index = (UINT8)handle;
     UINT8 one = 1;
-    UINT8 *callbackBase = lbl_803C3C38;
+    UINT8 *callbackBase = hidHostCb;
     UINT8 *device = callbackBase + index * 0x34;
     UINT16 cid;
     UINT32 deviceHandle;
@@ -17813,9 +17813,9 @@ void hidh_proc_repage_timeout(TIMER_LIST_ENT *p_tle) {
         cid = L2CA_ConnectReq(0x11, device + 1);
         *(UINT16 *)(device + 0x14) = cid;
         if (cid == 0) {
-            if (lbl_803C3C38[0x401] >= 2)
+            if (hidHostCb[0x401] >= 2)
                 fn_8007093C(0x1E0001, lbl_8031799C);
-            callbackBase = lbl_803C3C38;
+            callbackBase = hidHostCb;
             deviceHandle = (device - callbackBase) / 0x34;
             deviceHandle = deviceHandle / 0x34;
             (*((void (**)(UINT8, UINT32, UINT8, void *))(callbackBase + 0x340)))(
@@ -17825,7 +17825,7 @@ void hidh_proc_repage_timeout(TIMER_LIST_ENT *p_tle) {
         }
     }
 
-    callbackBase = lbl_803C3C38;
+    callbackBase = hidHostCb;
     *(UINT8 *)(callbackBase + p_tle->param * 0x34 + 0xC) += 1;
     callback = (void (**)(UINT8, UINT32, UINT8, void *))(callbackBase + 0x340);
     (*callback)((UINT8)p_tle->param, 2,
@@ -17838,22 +17838,22 @@ void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void *p_ref_data, UINT8 res) 
        report status via the registered callback. */
     u8 *p_dev = (u8 *)p_ref_data;
     char *strings = lbl_80317838;
-    u8 dhandle = (u8)((p_dev - lbl_803C3C38) / 0x34);
+    u8 dhandle = (u8)((p_dev - hidHostCb) / 0x34);
     u8 *record_failure;
     u8 *record_success;
     u16 cid;
 
     if (res == 0 && p_dev[0x10] == 6) {
-        if (lbl_803C3C38[0x401] >= 4)
+        if (hidHostCb[0x401] >= 4)
             fn_8007093C(0x1E0003, strings + 0x180);
         *(u16 *)(p_dev + 0x1A) = 0;
-        record_success = lbl_803C3C38 + dhandle * 0x34;
+        record_success = hidHostCb + dhandle * 0x34;
         cid = L2CA_ConnectReq(0x13, record_success + 1);
         *(u16 *)(p_dev + 0x16) = cid;
         if (cid == 0) {
-            if (lbl_803C3C38[0x401] >= 2)
+            if (hidHostCb[0x401] >= 2)
                 fn_8007093C(0x1E0001, strings + 0x1A0);
-            if (lbl_803C3C38[0x401] >= 4)
+            if (hidHostCb[0x401] >= 4)
                 fn_8007093C(0x1E0003, strings + 0x44);
             if (*(u16 *)(record_success + 0x14) != 0 || *(u16 *)(record_success + 0x16) != 0) {
                 record_success[0x10] = 5;
@@ -17864,15 +17864,15 @@ void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void *p_ref_data, UINT8 res) 
             } else {
                 record_success[0x10] = 0;
             }
-            ((void (*)(u8, u32, u32, void *))(*(void **)(lbl_803C3C38 + 0x340)))(dhandle, 1, 0x200, 0);
+            ((void (*)(u8, u32, u32, void *))(*(void **)(hidHostCb + 0x340)))(dhandle, 1, 0x200, 0);
             return;
         }
         p_dev[0x10] = 2;
     }
     if (res != 0 && p_dev[0x10] == 6) {
         *(u16 *)(p_dev + 0x1A) = 0xF;
-        record_failure = lbl_803C3C38 + dhandle * 0x34;
-        if (lbl_803C3C38[0x401] >= 4)
+        record_failure = hidHostCb + dhandle * 0x34;
+        if (hidHostCb[0x401] >= 4)
             fn_8007093C(0x1E0003, strings + 0x44);
         if (*(u16 *)(record_failure + 0x14) != 0 || *(u16 *)(record_failure + 0x16) != 0) {
             record_failure[0x10] = 5;
@@ -18225,20 +18225,20 @@ void hidh_l2cif_cong_ind(u32 cid, s32 congested) {
     u8 *found = 0;
 
     for (handle = 0; handle < 0x10; handle++) {
-        u8 *entry = (u8 *)lbl_803C3C38 + handle * 0x34;
+        u8 *entry = (u8 *)hidHostCb + handle * 0x34;
         if (entry[0] != 0 && entry[0x10] != 0 &&
             (cid == *(u16 *)(entry + 0x14) ||
              cid == *(u16 *)(entry + 0x16)))
             break;
     }
     if (handle != 0x10)
-        found = (u8 *)lbl_803C3C38 + handle * 0x34 + 0x10;
+        found = (u8 *)hidHostCb + handle * 0x34 + 0x10;
 
     if (found == 0) {
-        if (*((u8 *)lbl_803C3C38 + 0x401) >= 2)
+        if (*((u8 *)hidHostCb + 0x401) >= 2)
             ((void (*)(u32, void *, u32))fn_80070954)(0x1E0001, lbl_80317B80, cid);
     } else {
-        if (*((u8 *)lbl_803C3C38 + 0x401) >= 4)
+        if (*((u8 *)hidHostCb + 0x401) >= 4)
             ((void (*)(u32, void *, u32, s32))fn_8007096C)(0x1E0003, lbl_80317BB8, cid, congested);
         if (congested != 0)
             found[1] |= 0x20;
@@ -18364,7 +18364,7 @@ UINT8 hidh_conn_snd_data(UINT8 dhandle, s32 trans_type, UINT8 param,
     u8 *temp_r3_3;
     u8 *temp_r3_4;
 
-    temp_r27 = lbl_803C3C38 + (dhandle * 0x34);
+    temp_r27 = hidHostCb + (dhandle * 0x34);
     var_r21 = 0;
     var_r20 = 0;
     if (temp_r27[0x11] & 0x20) {
@@ -18465,7 +18465,7 @@ block_28:
 }
 u8 hidh_conn_initiate(u32 dev_handle) {
     /* Initiates HID host control L2CAP connection for the given device handle, updating state and invoking the status callback on failure. */
-    u8 *device = lbl_803C3C38 + dev_handle * 0x34;
+    u8 *device = hidHostCb + dev_handle * 0x34;
     u16 cid;
     u32 cbIndex;
 
@@ -18480,10 +18480,10 @@ u8 hidh_conn_initiate(u32 dev_handle) {
     *(u16 *)(device + 0x14) = cid;
 
     if (cid == 0) {
-        if (lbl_803C3C38[0x401] >= 2)
+        if (hidHostCb[0x401] >= 2)
             fn_8007093C(0x1e0001, lbl_8031799C);
-        cbIndex = (u32)((device - lbl_803C3C38) / 0x34) / 0x34U;
-        ((void (*)(u8, u32, u8, void *))(*(void **)(lbl_803C3C38 + 0x340)))((u8)cbIndex, 1, 0xe, 0);
+        cbIndex = (u32)((device - hidHostCb) / 0x34) / 0x34U;
+        ((void (*)(u8, u32, u8, void *))(*(void **)(hidHostCb + 0x340)))((u8)cbIndex, 1, 0xe, 0);
     } else {
         device[0x10] = 1;
     }

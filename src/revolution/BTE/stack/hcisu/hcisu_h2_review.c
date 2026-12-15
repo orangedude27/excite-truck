@@ -821,11 +821,11 @@ void HID_DevInit(void) {
 }
 
 /* ---- HID_HostRegister@0x80086A10 ---- */
-extern u8 lbl_803C3C38[]; // hidh_cb
+extern u8 hidHostCb[]; // hidh_cb
 extern u8 hidh_conn_reg(void);
 
 u32 HID_HostRegister(void* p_cback) {
-    u8* cb = lbl_803C3C38;
+    u8* cb = hidHostCb;
     u8 status;
 
     if (cb[0x400] != 0) {
@@ -851,7 +851,7 @@ u32 HID_HostRegister(void* p_cback) {
 extern u32 hidh_conn_initiate(u16 dev);
 
 u32 HID_HostOpenDev(u16 dev) {
-    u8* cb = lbl_803C3C38;
+    u8* cb = hidHostCb;
 
     if (cb[0x400] == 0) {
         return 1;

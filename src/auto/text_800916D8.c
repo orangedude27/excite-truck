@@ -712,7 +712,7 @@ extern void DBPrintf_8006CFA8(const char *, ...);
 extern u8 lbl_80393058[];
 extern char lbl_80313238[];
 extern u8 lbl_803C0D48[];
-extern u8 lbl_803C3C38[];
+extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
 typedef s32 hidh_trans_t;
 extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u16 data, u8 report_id, BT_HDR *buf);
@@ -2941,7 +2941,7 @@ typedef void (*tHID_HOST_DEV_CALLBACK)(UINT8 dev_handle, UINT8 event, UINT32 dat
 #define HID_DEV_CONNECTED                 1
 
 /* hh_cb.l2cap_cfg: the L2CAP config options every HID channel is opened with. */
-#define hh_cb_l2cap_cfg               (lbl_803C3C38 + 0x344)
+#define hh_cb_l2cap_cfg               (hidHostCb + 0x344)
 
 typedef struct {
     /* 0x10 */ u8 conn_state;        /* HID_CONN_STATE_* */
@@ -2973,12 +2973,12 @@ typedef struct {
    sdp_busy 0x380, sdp_cback 0x384, p_sdp_db 0x388, sdp_rec 0x38c, reg_flag 0x400
    and trace_level 0x401. */
 #define HIDH_MAX_DEVICES        16
-#define hh_cb_devices           (lbl_803C3C38)
+#define hh_cb_devices           (hidHostCb)
 #define hh_cb_dev(d)            ((tHID_HOST_DEV_CTB_VIEW *)(hh_cb_devices + (d) * sizeof(tHID_HOST_DEV_CTB_VIEW)))
-#define hh_cb_callback          (*(tHID_HOST_DEV_CALLBACK *)(lbl_803C3C38 + 0x340))
-#define hh_cb_trace_level       (lbl_803C3C38[0x401])
+#define hh_cb_callback          (*(tHID_HOST_DEV_CALLBACK *)(hidHostCb + 0x340))
+#define hh_cb_trace_level       (hidHostCb[0x401])
 
-extern u8 lbl_803C3C38[];
+extern u8 hidHostCb[];
 extern u8 lbl_803C3AF0[];
 extern u8 hidh_conn_reg(void);
 extern u8 hidh_conn_initiate();
