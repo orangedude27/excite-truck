@@ -3856,10 +3856,10 @@ extern "C" void *fn_80142C28(void *manager, void *current) {
 #pragma dont_inline off
 /* The car's model instance group list: two floats at +0x2C/+0x30 (a size pair, e.g. bounds). */
 struct ModelGroupList { u8 pad0[0x2C]; f32 lo; f32 hi; };
-extern "C" void initCarEntryFromModel(void *out, u8 *car) {
+/* Store the model group-list's hi-lo size pair into entry+0x128, looking the model up by the car's id at +0x59C. */ extern "C" void initCarEntryFromModel(void *entry, u8 *car) {
     /* Store the model group-list's hi-lo size pair into out+0x128, looking the model up by the car's id at +0x59C. */
     struct ModelGroupList *model = (struct ModelGroupList *)mrModelGetInstanceGroupList(*(s32 *)(car + 0x59C));
-    *(f32 *)((u8 *)out + 0x128) = model->hi - model->lo;
+    *(f32 *)((u8 *)entry + 0x128) = model->hi - model->lo;
 }
 
 extern "C" u8 *getRegisteredObject(s32);
