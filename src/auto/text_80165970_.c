@@ -755,7 +755,7 @@ extern float evalFloatRamp(void *);
 extern void fn_80166E54(void *);
 extern void retargetFloatRamp(float *, float);
 extern void setRandomGateTime(float *);
-extern int fn_80166F78(float *);
+extern int hasTimeElapsed(float *);
 extern float samplePingPongLfo(float *);
 extern void updateEffectEntry(void *, void **);
 extern float sCurrentGameTime, lbl_80561898, lbl_805618D0, lbl_805618E0, lbl_805618EC;
@@ -830,7 +830,7 @@ extern "C" void fn_80166A24(void)
         stateValue = *((float *) (temp_r31 + 0x30));
       }
       delta = time - stateValue;
-      if (fn_80166F78((float *) (temp_r31 + 0x1C)))
+      if (hasTimeElapsed((float *) (temp_r31 + 0x1C)))
       {
         firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
         ((void (*)(float *, float, float)) setRandomGateTime)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
@@ -853,7 +853,7 @@ extern "C" void fn_80166A24(void)
         fn_80166E54(*((void **) (temp_r31 + 0x58)));
       }
       active = delta > (*((float *) (params + 0x2C)));
-      if ((delta > (*((float *) (params + 0x28)))) && fn_80166F78((float *) (temp_r31 + 0x20)))
+      if ((delta > (*((float *) (params + 0x28)))) && hasTimeElapsed((float *) (temp_r31 + 0x20)))
       {
         if (active)
         {
@@ -978,7 +978,7 @@ void setRandomGateTime(float *out) {
 #undef gClock
 }
 
-int fn_80166F78(float *time) {
+int hasTimeElapsed(float *time) {
     /* True once the global clock (gameClock) has passed *time. */
     return gameClock > *time;
 }
