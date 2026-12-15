@@ -121,7 +121,7 @@ extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028EE28(void *);
 extern void fn_8028ED80(void *);
-extern void fn_8028F2EC(int *);
+extern void regroupEmittersByTexture(int *);
 extern int findNextSharedEmitterTexture(int *, int, int);
 extern void groupEmittersByTexture(int *, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -139,12 +139,12 @@ struct EmitterListPool {
 typedef int lbl_804B34B0_t;
 #pragma push
 #pragma small_data off
-/* Commits the pending primary emitter list: if the first of the nine EfList groups (gPrimaryEmitterList) has emitters, run the sorter/compactor fn_8028F2EC and make its first emitter current (gCurrentEmitter); always clears gEmitterCommitPending. */ void commitPrimaryEmitterList(void) {
+/* Commits the pending primary emitter list: if the first of the nine EfList groups (gPrimaryEmitterList) has emitters, run the sorter/compactor regroupEmittersByTexture and make its first emitter current (gCurrentEmitter); always clears gEmitterCommitPending. */ void commitPrimaryEmitterList(void) {
     /* Commit the current emitter from the primary sort list (lbl_804B34B0_arr):
        if it has entries, finalize/sort the list and record its first item as
        the current one (gCurrentEmitter), then clear the pending flag (gEmitterCommitPending). */
     if (*((int *)((char *)&lbl_804B34B0_arr[0] + 0x100)) > 0) {
-        fn_8028F2EC(lbl_804B34B0_arr);
+        regroupEmittersByTexture(lbl_804B34B0_arr);
         gCurrentEmitter = lbl_804B34B0_arr[0];
     }
     gEmitterCommitPending = 0;
@@ -175,7 +175,7 @@ void fn_8028DFFC(void) {
 #define hasPendingItem gEmitterCommitPending
     /* If the primary list has items, finalize/sort it and remember its first item; clear pending flag. */
     if (*((int *)((char *)&primaryList[0] + 0x100)) > 0) {
-        fn_8028F2EC(primaryList);
+        regroupEmittersByTexture(primaryList);
         currentItem = primaryList[0];
     }
     hasPendingItem = 0;
@@ -755,7 +755,7 @@ test:
  * `listA` whose texture is not `excludeTexId` (the one the previous list
  * already carried over), look for an emitter of `listB` drawn with the same
  * texture.  findNextSharedEmitterTexture calls it on a list and the next non-empty one, and
- * fn_8028F2EC uses the handle it returns to keep that texture together across
+ * regroupEmittersByTexture uses the handle it returns to keep that texture together across
  * the two runs; EF_NO_TEXTURE means the lists share no texture. */
 /* First texture the two priority-group emitter lists have in common: for every emitter of listA whose texture is not excludeTexId (the one the previous group already carried over), look for an emitter of listB drawn with the same texture and return that handle; EF_NO_TEXTURE means they share none. */ int findSharedEmitterTexture(int *listA, int *listB, int excludeTexId) {
     int outerListCount;
@@ -908,7 +908,7 @@ extern "C" void groupEmittersByTexture(int *list, int prevTex, int nextTex)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_8028F2EC(int *arg0)
+extern "C" void regroupEmittersByTexture(int *arg0)
 {
     struct EfListCtor {
         void *item[64];
@@ -2137,6 +2137,6 @@ extern unsigned char lbl_8055F73C;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
-extern void fn_8028F2EC();
+extern void regroupEmittersByTexture();
 extern int gCurrentEmitter;
 extern unsigned char gEmitterCommitPending;
