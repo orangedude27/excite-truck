@@ -1500,6 +1500,8 @@ extern float lbl_805624AC, lbl_805624F0, lbl_805624F4, lbl_805624F8;
 #pragma opt_lifetimes off
 void fn_801AC544(void *arg0)
 {
+    int record_index;
+    int unused_choice;
   struct Point
   {
     float x;
@@ -1578,9 +1580,11 @@ void fn_801AC544(void *arg0)
         {
           temp2 = m[6];
           temp3 = m[0];
-          a.x = (v[2] * temp2) + ((v[1] * m[3]) + (v[0] * temp3));
-          a.y = (m[7] * v[2]) + ((m[1] * v[0]) + (((0, v[1])) * m[4]));
-          a.z = (m[8] * v[2]) + ((v[0] * m[2]) + (v[1] * m[5]));
+          record_index = 2;
+          unused_choice = arg0 ? 1 : 2;
+          a.x = (v[record_index] * temp2) + ((v[1] * m[3]) + (v[0] * temp3));
+          a.y = (m[7] * v[record_index]) + ((m[1] * v[0]) + (((0, v[1])) * m[4]));
+          a.z = (m[8] * v[record_index]) + ((v[0] * m[record_index]) + (v[1] * m[5]));
         }
         a.x += m[9];
         a.y += m[10];
@@ -1619,9 +1623,9 @@ void fn_801AC544(void *arg0)
           }
           else
           {
-            b.x = (v[2] * ((0, m[6]))) + ((v[0] * ((float) m[0])) + (v[1] * m[3]));
-            b.y = (v[2] * m[7]) + ((v[0, 0] * m[1]) + (v[1] * m[4]));
-            b.z = (v[2] * m[8]) + ((v[0] * m[2]) + (v[1] * ((0, m[5]))));
+            b.x = (v[record_index] * ((0, m[6]))) + ((v[0] * ((float) m[0])) + (v[1] * m[3]));
+            b.y = (v[record_index] * m[7]) + ((v[0, 0] * m[1]) + (v[1] * m[4]));
+            b.z = (v[record_index] * m[8]) + ((v[0] * m[record_index]) + (v[1] * ((0, m[5]))));
           }
           b.x += m[9];
           b.y += m[10];
@@ -1632,8 +1636,8 @@ void fn_801AC544(void *arg0)
             {
               float t = ((float) j) / divisor;
               float s = one - t;
-              points[npoints].x = (((0, b.x)) * s) + (a.x * t);
               points[npoints].y = (b.y * s) + (a.y * t);
+              points[npoints].x = (((0, b.x)) * s) + (a.x * t);
               points[npoints].z = (b.z * s) + (a.z * t);
               points[npoints].a = one;
               points[npoints].b = one;
@@ -2361,7 +2365,7 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
     ((ObstacleVtbl *)obstacle)->postEventForVehicle(scaledVelocity, contactPoint, 100, 0);
 }
 #pragma pop
-void fn_801ADA38(void *object, int enable) {
+void setObstacleActive(void *object, int enable) {
     /* If enabled, dispatch the default event table (lbl_80335940) to this object/its peers via activateObstacleWithEvent; otherwise clear the active flag at +0x220. */
     int *event;
     if (enable) {
