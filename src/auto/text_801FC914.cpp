@@ -1729,7 +1729,7 @@ extern "C" void fn_801FF354(void *poolTable) {
 #undef s_pathPoolTable
 }
 
-extern "C" void* fn_801FF364(void* pool, int shouldFree) {
+extern "C" void* destroyPathPools(void* pool, int shouldFree) {
     /* Clear the global path-pool pointer; optionally free the pool object. */
     if (pool != 0) {
         gPathPoolTable = 0;
@@ -1971,7 +1971,7 @@ extern "C" void* __array_delete(void*, void*, int, int);
  * 0x20 inline elements at offset 4 (0x70 bytes each) using fn_801FCED8 as the
  * element destructor (__array_delete runs the destructor over the array). */
 SHMainMenu::~SHMainMenu() {
-    fn_801FF364((char *)this + 0xE08, -1);
+    destroyPathPools((char *)this + 0xE08, -1);
     __array_delete((char *)this + 4, (void *)fn_801FCED8, 0x70, 0x20);
 }
 #pragma dont_inline on
