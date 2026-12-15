@@ -501,7 +501,7 @@ void emitEffectEntryJittered(void *emitter, int param, float *basePos, float ang
 void *memset(void *, int, unsigned int);
 #pragma push
 #pragma small_data off
-int clearEffectArgs(void *effectArgs) {
+/* Zeroes the 0x8C-byte nw4r::ef effect-creation descriptor before its fields are filled, and returns it. */ int clearEffectArgs(void *effectArgs) {
     /* Zero the 0x8C-byte nw4r::ef effect creation descriptor before its fields are filled. */
     memset(effectArgs, 0, 0x8Cu);
     return (int)effectArgs;
