@@ -238,7 +238,7 @@ u8 VFiPFENT_CalcCheckSum(struct PF_DIR_ENT* p_ent) {
 /* Copy a directory entry's 11-byte short name into the PF_DIR_ENT, mapping the CP932
    lead byte 0x05 to 0xE5 (SDK VFiPFENT_LoadShortNameFromBuf). */
 void VFiPFENT_LoadEntryShortName(struct PF_DIR_ENT* p_ent, const u8* buf) {
-    getShortNameTmpCall(p_ent->short_name, buf, buf[11]);
+    getFatShortName((u8*)p_ent->short_name, (u8*)buf, buf[11]);
     if (p_ent->short_name[0] == 5) {
         p_ent->short_name[0] = 0xE5;
     }
