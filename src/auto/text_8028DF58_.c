@@ -2074,8 +2074,9 @@ void fn_80290FC4(void *arg0, void *arg1, int arg2)
   }
 }
 extern int fn_80128668(void *);
+/* CodeWarrior deleting-destructor helper: free the object through the ring
+ * allocator when deleteFlag is set, then return it. */
 int freeObjectWhenDeleting10(int object, int deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668((void *)object);
     }
