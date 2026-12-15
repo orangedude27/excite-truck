@@ -921,10 +921,14 @@ void fn_801E87B8(long object) {
     lbl_8055EB3C[lbl_8055EB34++] = object;
 }
 void registerWorldObject(long element) {
-    /* Records an element into the global registry list and appends it to the
-     * registry array, advancing the element count. */
+    /* Add an element to both global registries: the scene-object list (fn_801E87B8)
+     * and the world-object table, advancing its count. */
+#define wobjectTable lbl_8055EB40 /* world:wobjects[], appended here */
+#define wobjectCount lbl_8055EB38 /*   entries in use */
     fn_801E87B8(element);
-    lbl_8055EB40[lbl_8055EB38++] = element;
+    wobjectTable[wobjectCount++] = element;
+#undef wobjectTable
+#undef wobjectCount
 }
 
 extern void *sShutdownHook;
