@@ -504,18 +504,19 @@ void videoRingFlushSlot(void *ring) {
 }
 
 #pragma dont_inline reset
-/* Advances the Bink video ring's current slot index (+0x114), wrapping at the slot count (+0x100), and clears the buffer flag of the new current slot (flag array at +0x1D0, one int per slot). Called each frame by BinkMovie_Update. */
+/* Advances the Bink movie ring's current slot index (+0x114), wrapping at the slot count (+0x100), and clears the buffer flag (+0x1D0) of the new current slot. Called each frame by BinkMovie_Update. */
 void advanceVideoRing(void *ring) {
 #define currentIndex ((int *)((char *)ring + 0x114))
 #define slotCount ((int *)((char *)ring + 0x100))
-    /* Advance the video ring's current slot (wrapping at the slot count) and clear that slot's flag. */
+#define slotFlag(index) (*(int *)((char *)ring + 0x1D0 + (index) * 4))
     int index = *currentIndex + 1;
     if (index >= *slotCount)
         index = 0;
-    if (*(int *)((char *)ring + 0x1D0 + index * 4))
-        *(int *)((char *)ring + 0x1D0 + index * 4) = 0;
+    if (slotFlag(index))
+        slotFlag(index) = 0;
 #undef currentIndex
 #undef slotCount
+#undef slotFlag
 }
 
 #pragma push
