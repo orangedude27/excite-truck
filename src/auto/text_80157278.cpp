@@ -4025,7 +4025,7 @@ extern "C" s32 getFirstValidTrackerTime(void* tracker) {
 #undef ENTRY_VALUE_OFFSET
 }
 
-extern "C" s32 fn_8015D7CC(void* list) {
+extern "C" s32 getLastValidTrackerTime(void* list) {
     /* Scan a list of 0x38-byte entries backwards; return the +0x14 value of the
      * last entry whose +0x14 value is non-negative, or 0 if none qualifies. */
     struct { u8* v; } baseBox;
