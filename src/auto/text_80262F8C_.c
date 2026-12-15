@@ -30,7 +30,7 @@ s32 fn_80262F8C(s32 ptr, s32 count) {
     return ptr;
 }
 
-void fn_80262FCC(void *arg0) {
+void resetTimedUiGroup(void *arg0) {
     /* Initialize this object's timer field at 0x18, clear the flag at 0x1C, and hide UI group 0x1D. */
     *(f32 *)((u8 *)arg0 + 0x18) = getActiveTimeSeconds();
     *((u8 *)arg0 + 0x1C) = 0;

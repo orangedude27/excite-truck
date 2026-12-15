@@ -3138,7 +3138,7 @@ extern "C" void fn_80215CC8(void) {
 
 /* Empty default hook at vtable slot 0x3C of the UI-group timeout controller.
  * That class (base vtable lbl_8033D618) hides UI group 0x1D when started (its
- * slot 0xC fn_80262FCC / fn_802876A8 stores the start time at +0x18, clears
+ * slot 0xC resetTimedUiGroup / fn_802876A8 stores the start time at +0x18, clears
  * the expired flag at +0x1C and hides the group) and shows the group again
  * once the 1.5 s timer expires (slot 0x1C tickTimedUiGroup / tickTimedUiGroupCopy; slot 0x58
  * reports whether it is still running).  The two global instances registered
@@ -3159,7 +3159,7 @@ extern "C" void fn_80215CD4(void) {
 /* Base default for vtable slot 0x48 of the timed UI-group controller class
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
  * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0).  That
- * class hides UI group 0x1D when started (slot 0xC fn_80262FCC / fn_802876A8)
+ * class hides UI group 0x1D when started (slot 0xC resetTimedUiGroup / fn_802876A8)
  * and shows it again once its 1.5 s timer expires (slot 0x1C tickTimedUiGroup /
  * tickTimedUiGroupCopy), while slot 0x58 reports whether it is still running.  None of
  * the three vtables overrides this slot, so the default does nothing. */
