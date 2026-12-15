@@ -15,10 +15,11 @@ typedef struct {
     f32 unk_0x34;
 } Unk801E4E44State;
 
-extern Unk801E4E44Vertex batchVertices[];
-extern u16 lbl_80487B18[];
+Unk801E4E44Vertex batchVertices[60];
+u16 lbl_80487B18[176];
 #define sMeshIndices lbl_80487B18 /* u16 triangle-index buffer of the active mesh batch */
-extern Unk801E4E44State lbl_80487C88;
+f32 batchCenter[4];
+Unk801E4E44State lbl_80487C88;
 extern s32 batchVertexCount, batchIndexCount, batchDrawMode;
 void flushMeshBatch(void);
 
