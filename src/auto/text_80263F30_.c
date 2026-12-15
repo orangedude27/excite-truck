@@ -1398,12 +1398,12 @@ int freeObjectWhenDeleting5(int object, int deleteFlag) {
     return object;
 }
 
-int destroyCreditsExtraDelayItem(int object, int deleteFlag) {
+/* CodeWarrior deleting destructor of the credits extra_delay item (vtable lbl_803465B8 slot 0x8): the item holds only its delay (+0x18) and timer (+0x1C) floats, so it just frees itself through the ring heap when shouldFree is set and returns the pointer. */ int destroyCreditsExtraDelayItem(int item, int shouldFree) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) {
+    if (item != 0 && shouldFree > 0) {
         fn_80128668();
     }
-    return object;
+    return item;
 }
 
 int safeDeleteObject18(int object, int deleteFlag) {
