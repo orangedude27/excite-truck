@@ -4000,12 +4000,13 @@ homebutton::gui::PaneManager::~PaneManager() {
 #pragma pop
 /* Deleting-destructor helper: free `object` when `shouldDelete` is set, then return it. */
 extern "C" s32 freeIfRequested(s32 object, s32 shouldDelete) {
-#define MemFree fn_80128668
+    /* Free object when shouldDelete is set (r3 already holds it as the callee's argument); return the object. */
+#define freeRingCppObject fn_80128668
     if (object != 0 && shouldDelete > 0) {
-        MemFree();
+        freeRingCppObject();
     }
     return object;
-#undef MemFree
+#undef freeRingCppObject
 }
 
 extern "C" s32 fn_800D014C(s32 object, s32 deleteFlag) {
