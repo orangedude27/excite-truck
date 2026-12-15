@@ -11,7 +11,7 @@ extern s32 getCameraFlags(void);
 extern void setCameraFlags(s32);
 #pragma small_data off
 typedef struct { s32 *data; s32 count; char pad[0x40]; } IdList;
-extern IdList lbl_8034F3D0;
+extern IdList gSoundTestCommandIds;
 extern char lbl_802FB8F0[];
 extern char lbl_8034F3B0[];
 #pragma small_data on
@@ -149,11 +149,11 @@ extern void fn_801E85BC(int);
 extern void fn_801E85CC(int);
 extern void drawUITextf(int, int, const char *, ...);
 extern int sprintf(char *, const char *, ...);
-#define ID_LIST (&lbl_8034F3D0)
+#define ID_LIST (&gSoundTestCommandIds)
 static inline void IdList_Add(s32 *src) {
-    s32 *data = lbl_8034F3D0.data;
-    s32 n = lbl_8034F3D0.count;
-    lbl_8034F3D0.count = n + 1;
+    s32 *data = gSoundTestCommandIds.data;
+    s32 n = gSoundTestCommandIds.count;
+    gSoundTestCommandIds.count = n + 1;
     data[n] = *src;
 }
 #define ID_PUSH(v) { s32 n_ = ID_LIST->count; ID_LIST->count = n_ + 1; ID_LIST->data[n_] = (v); }
@@ -185,8 +185,8 @@ void fn_80008390(void) {
    collected in the IdList (fn_80008390). */
 s32 isSoundTestCommand(s32 id) {
     s32 i;
-    s32 *ids = lbl_8034F3D0.data;
-    s32 count = lbl_8034F3D0.count;
+    s32 *ids = gSoundTestCommandIds.data;
+    s32 count = gSoundTestCommandIds.count;
     for (i = 0; i < count; i++) {
         if (id == ids[i])
             return 1;
