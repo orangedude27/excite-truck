@@ -94,7 +94,7 @@ void fn_80244738(void) {
 }
 
 /* Load race.res and cache timing/state on the arg object. */
-void fn_8024477C(void *arg0) {
+void loadRaceResAndStartTipsOverlay(void *arg0) {
     extern int sRaceResName[];
 #define raceResName sRaceResName
     WaitForNamedResource(&raceResName);
