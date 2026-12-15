@@ -1397,7 +1397,7 @@ int freeObjectWhenDeleting5(int object, int deleteFlag) {
     return object;
 }
 
-int fn_80265BDC(int object, int deleteFlag) {
+int destroyCreditsExtraDelayItem(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
