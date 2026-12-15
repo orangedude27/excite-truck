@@ -774,7 +774,7 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
     releaseValueFile(stuntDef);
 }
 // Return the bonus-category name string for a tracker, indexed by its GetType() category.
-extern "C" s32 fn_801577F0(Unk801577F0* tracker) {
+extern "C" s32 getBonusCategoryName(Unk801577F0* tracker) {
     return sBonusCategoryNames[tracker->GetType()];
 }
 
