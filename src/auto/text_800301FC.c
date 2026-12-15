@@ -2,7 +2,7 @@
 extern u32 lbl_8055D6E8;
 extern s32 lbl_8055D6AC;
 extern s32 lbl_8055D6DC;
-extern void *lbl_8055D6E0;
+extern void *trkEventCallback;
 extern void TRKInitializeEventQueue(void);
 extern u32 lbl_80558DD8;
 extern u32 lbl_8035BF20[];
@@ -103,7 +103,7 @@ extern s32 lbl_8055D6D0, lbl_8055D6D4;
 #define sStarted      lbl_8055D6A8 /* TRKConstructEvent clears it again */
 #define sVersionBanner lbl_80558DD0 /* "<< RVL_SDK - ... build: ..." string */
 #define sPendingEvent lbl_8055D6DC /* callback, or 1 to build the event queue */
-#define sEventCallback lbl_8055D6E0 /* what TRKGetNextEvent calls back */
+#define sEventCallback trkEventCallback /* what TRKGetNextEvent calls back */
 
 void TRKPostEvent(s32 event) {
     /* Bring the MetroTRK debug nub up, once: register the library's version
@@ -181,7 +181,7 @@ void TRKConstructEvent(void) {
 /* Handle a debug-interface interrupt on a scratch OS context: invoke the pending
    TRK callback (or build the event queue), then restore the previous context. */
 void TRKGetNextEvent(void *unused, void *restoreContext) {
-#define sEventCallback lbl_8055D6E0
+#define sEventCallback trkEventCallback
 #define sPendingEvent lbl_8055D6DC
 #define sInCallback lbl_8055D6AC
     u8 context[0x2D0];

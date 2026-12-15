@@ -1,6 +1,6 @@
 #include <types.h>
 
-extern u32 lbl_8055D6E0;
+extern u32 trkEventCallback;
 
 // MetroTRK query stub: always reports true (1).
 u32 fn_800300F4(void) {
@@ -20,9 +20,9 @@ void EnableMetroTRKInterrupts(void) {
 
 /* Atomically replace the MetroTRK callback handler and return the previous one. */
 u32 setCallbackIntDisabled(u32 value) {
-    u32 old = lbl_8055D6E0;
+    u32 old = trkEventCallback;
     BOOL enabled = OSDisableInterrupts();
-    lbl_8055D6E0 = value;
+    trkEventCallback = value;
     OSRestoreInterrupts(enabled);
     return old;
 }
