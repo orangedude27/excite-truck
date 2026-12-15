@@ -165,12 +165,12 @@ void freeFanInfoGrids(void) {
     }
 }
 
-void freeOwnedFanInfoGrid(void *arg0) {
+/* Frees the FanInfo grid buffer owned at offset 0 of the owner block, if set, and clears the pointer. */ void freeOwnedFanInfoGrid(void *owner) {
     /* If a FanInfo grid buffer is owned at offset 0, free it and clear the pointer. */
-    void *gridBuffer = *(void **)arg0;
+    void *gridBuffer = *(void **)owner;
     if (gridBuffer != NULL) {
         freeNewArrayBlock(gridBuffer);
-        *(void **)arg0 = NULL;
+        *(void **)owner = NULL;
     }
 }
 
@@ -194,13 +194,15 @@ void fn_802BE7F4(void) {}
 #pragma dont_inline on
 void fn_802BE7F8(void) {
     s32 *p;
+    s32 f;
     initFanInfoGrids();
     gFallbackFanCell.ptr = &lbl_8055FAC8;
     p = (s32 *)&gFallbackFanCell;
-    p[2] = 0x200;
+    f = 0x200;
+    p[2] = f;
     p[2] |= 0x84;
     p[1] = 0;
-    gFallbackFanCell.flags |= 0x800000;
+    p[2] |= 0x800000;
 }
 /* Thin shutdown wrapper for freeFanInfoGrids: frees every allocated FanInfo cell grid. */
 void freeAllFanGridCells(void) { freeFanInfoGrids(); }
