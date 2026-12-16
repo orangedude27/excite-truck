@@ -54,7 +54,7 @@ public:
     virtual void release(int destroyFlag);              // 0x08 FileCd_release
     virtual int create(void *owner, char *path);        // 0x0C FileCd_create: "create not supported"
     virtual void *open(void *owner, char *path);        // 0x10 FileCd_open
-    virtual int openWritable(void *owner, char *path);  // 0x14 fn_802E4250: "open writable not supported"
+    virtual int openWritable(void *owner, char *path);  // 0x14 FileCd_openWritable: "open writable not supported"
     virtual int openAtEnd(void *owner, char *path);     // 0x18 FileDisk_open: opens, then seeks to the end
     virtual void close(void *file);                     // 0x1C FileCd_close: releases the node
     virtual void report(void);                          // 0x20 fn_802E442C: OSReport("%s") with no argument
@@ -274,7 +274,7 @@ extern const char lbl_8034D104[];
 /* FileCd::openWritable (vtable slot 0x14): the disc file layer has nothing to
  * write to, so it only reports the attempt and fails.  The message's %s is
  * never filled in -- the path is not passed down. */
-/* FileCd::openWritable (vtable slot 0x14): the disc file layer cannot write, so it only logs the attempt and fails. The message's %s is left unfilled because the path is not passed down. */ int fn_802E4250(void) {
+/* FileCd::openWritable (vtable slot 0x14): the disc file layer cannot write, so it only logs the attempt and fails. The message's %s is left unfilled because the path is not passed down. */ int FileCd_openWritable(void) {
     Abend_Log(fileCdMsgOpenWritableNotSupported);
     return 0;
 }
