@@ -54,9 +54,9 @@ extern unsigned char lbl_802FACF8[];
 extern unsigned char sTexMtx2x4Template[];
 extern unsigned char gCpuLightTwoPassAlpha, gAlphaCompareRef;
 #pragma scheduling invalid_target
-/* Clear the blend-override flag, copy the first bound texture's alpha-reference byte
- * (offset 0xE4) into gAlphaCompareRef, and set GX alpha compare to pass alpha > reference. */
-/* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ /* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ void setupCpuLightAlphaCompare(void) {
+/* Clear the two-pass-alpha flag and configure GX alpha compare to pass alpha greater
+   than the alpha reference byte (0xE4) of the first bound CPU-light texture. */
+void setupCpuLightAlphaCompare(void) {
     gCpuLightTwoPassAlpha = 0;
     gAlphaCompareRef = ((unsigned char *)gCpuLightTextures[0])[0xE4];
     GXSetAlphaCompare(4, ((unsigned char *)gCpuLightTextures[0])[0xE4], 1, 0, 0);
