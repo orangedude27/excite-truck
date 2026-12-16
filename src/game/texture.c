@@ -349,7 +349,7 @@ int texIsExtractionName(const unsigned char *path) {
 
 #pragma dont_inline texNameHasPathSeparator
 /* Return nonzero when the path string contains a '/' separator. */
-int texNameHasPathSeparator(const char *path) { return strchr(path, '/') != 0; }
+/* True when a texture name contains a '/' separator (a path rather than a bare name). */ int texNameHasPathSeparator(const char *path) { return strchr(path, '/') != 0; }
 
 /* Returns the trailing name after '/' for a '*'-prefixed extraction path (warning if the separator is missing); otherwise returns the path unchanged. */
 int texGetExtractionName(int path) {
