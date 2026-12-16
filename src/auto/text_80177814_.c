@@ -648,11 +648,11 @@ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
 
 #pragma dont_inline off
 
-extern int fn_801E2640(void *, void *, void *, int, void *, void *, void *, int, int);
+extern int raycastCollisionWorld(void *, void *, void *, int, void *, void *, void *, int, int);
 int collisionRaycast(void *start, void *end, void *outHit, int flags, void *outValue, void *outObject, int filter) {
     /* Collision raycast from start toward end against the global object list at
        activeObjectList (count in activeObjectCount); writes hit position/value/object to the out params. */
-    return fn_801E2640(start, end, outHit, flags, outValue, outObject, &activeObjectList[0], activeObjectCount, filter);
+    return raycastCollisionWorld(start, end, outHit, flags, outValue, outObject, &activeObjectList[0], activeObjectCount, filter);
 }
 
 extern float lbl_80561B64;
