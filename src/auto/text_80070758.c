@@ -5315,7 +5315,7 @@ poll_check:
 typedef int (*ShutdownCallbackFn)(int);
 /* If a shutdown callback is installed at gShutdownCallback, invoke it with 0 for a
  * nonnegative status or 1 for a negative one; otherwise return the status unchanged. */
-int dispatchShutdownCallback(int status) {
+/* Invoke the shutdown callback installed at gShutdownCallback with 0 when status looks healthy (its low byte is nonnegative) or 1 when it looks faulty; with no callback installed the status is returned unchanged. */ int dispatchShutdownCallback(int status) {
     ShutdownCallbackFn callback = (ShutdownCallbackFn)lbl_8055DC74;
 
     if (callback == 0) {
