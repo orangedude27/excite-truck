@@ -292,9 +292,9 @@ extern char lbl_803398E4[];
 
 /* Look up an MRJT sound-archive item by name, copying its value to outValue when
  * that buffer is given. Returns 1 if an item with the name exists, 0 otherwise. */
-s32 hasMRJTItem(s32 name, s32 outValue) {
+/* 1 when the sound archive has an MRJT item with this name, copying its value text to valueOut when given. */ s32 hasMRJTItem(s32 itemName, s32 valueOut) {
     extern s32 findMRJTItemByName(s32, s32, s32);
-    return findMRJTItemByName(name, outValue, 0) != 0;
+    return findMRJTItemByName(itemName, valueOut, 0) != 0;
 }
 
 /* Releases the referenced resource if present, then returns the handle object to its pool. */
