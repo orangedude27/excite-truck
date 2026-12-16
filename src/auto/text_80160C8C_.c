@@ -2421,7 +2421,7 @@ u8 fn_80163864(void *obj) {
 /* On event type 5, while this object's stop flag (+0x56D) is still clear: set
  * the flag at +0x56C when progressValue reaches the value at +0x570, then set
  * the stop flag. */
-void fn_8016386C(void *obj, s32 eventType, s32 carIndex, s32 progressValue) {
+void handleProgressUpdateEvent(void *obj, s32 eventType, s32 carIndex, s32 progressValue) {
     if (eventType == 5 && *((u8 *)obj + 0x56D) == 0) {
         if (progressValue >= *((s32 *)((char *)obj + 0x570))) {
             *((u8 *)obj + 0x56C) = 1;
