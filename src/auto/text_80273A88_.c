@@ -67,10 +67,10 @@ void fn_80273AA4(PoolRecord *record) {
     record->state = 0;
 }
 #pragma scheduling on
-int newCameraTypeRecord(int object) {
+/* Pool constructor for the 32-entry camera type record pool: run the record's default initializer in place and return the record address. */ int newCameraTypeRecord(int recordAddress) {
     /* Pool constructor callback: initialize the object in place via initCameraTypeRecord, then return it. */
     initCameraTypeRecord();
-    return object;
+    return recordAddress;
 }
 
 void fn_80273AEC(void) {
