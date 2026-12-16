@@ -131,7 +131,7 @@ extern "C" void spawnEventDustEffect(void*, s32);
 extern "C" void createLargeDustEffect(void*, s32);
 extern "C" void *destroyDustRamp(void*, s32);
 extern "C" int s_dustTrailHandlerVtable[];
-extern "C" int lbl_8055F870;
+extern "C" int gTrailEffectHandle;
 extern "C" float lbl_80564734;
 extern "C" float lbl_80564744;
 extern "C" void fn_802A4524(void*);
@@ -609,20 +609,20 @@ extern "C" void fn_802A1CC4(void) {
         *(f32 *)(config + 0x6C) = lbl_80564730;
         *(f32 *)(config + 0x64) = lbl_80564730;
         *(f32 *)(config + 0x74) = lbl_80564744;
-        lbl_8055F870 = ((int (*)(void *, void *, void *, int, f32, f32, f32, f32, f32, f32))createParticleEffect)(
+        gTrailEffectHandle = ((int (*)(void *, void *, void *, int, f32, f32, f32, f32, f32, f32))createParticleEffect)(
             config, lbl_803499F4, name, 0,
             lbl_80564740, lbl_8056473C, lbl_80564738,
             lbl_80564734, lbl_80564730, lbl_8056472C);
     } else {
-        lbl_8055F870 = 0;
+        gTrailEffectHandle = 0;
     }
 }
-/* Destroy the effect emitter cached in lbl_8055F870 (created earlier by
+/* Destroy the effect emitter cached in gTrailEffectHandle (created earlier by
  * createParticleEffect) if one is live, then clear the global so it is not freed twice. */
 extern "C" void destroyCachedTrailEffect(void) {
-    if (lbl_8055F870 != 0) {
-        destroyEffect((void *)lbl_8055F870);
-        lbl_8055F870 = 0;
+    if (gTrailEffectHandle != 0) {
+        destroyEffect((void *)gTrailEffectHandle);
+        gTrailEffectHandle = 0;
     }
 }
 
