@@ -2312,13 +2312,11 @@ __declspec(section ".data") extern char lbl_802FC580[];
 }
 
 void shutdownUiFontHandles(void) {
-    /* Shut down UI text: release the big-text texture, free the active font and
-       text queue, then clear the cached default UI font handle. */
-#define defaultUiFontHandle  gDefaultUiFont
+    /* Release what initUiFontHandles loaded: the big-text texture, then the active
+       font and text queue, and clear the cached default UI font handle. */
     releaseFontBlock(bigTextFontHandle);
     shutdownTextRendering();
-    defaultUiFontHandle = 0;
-#undef defaultUiFontHandle
+    gDefaultUiFont = 0;
 }
 
 extern void formatOrdinalText(void *, s32, s32);
