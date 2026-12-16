@@ -66,13 +66,11 @@ extern u64 KERNEL_GetTimeUs(void);
 #pragma scheduling 603
 #pragma dont_inline on
 s32 fn_801274C8(void) {
-    register u8 *base = gProfilerChannels;
-    s32 * const end = gProfilerIndexList.next + gProfilerIndexList.zero;
-    s32 i = 0;
+    s32 *end = gProfilerIndexList.next + gProfilerIndexList.zero;
+    s32 i;
     s32 *p;
-    while ((p = (gProfilerIndexList.zero - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL) {
-        base[*p * 0x48 + 0x42] = 1;
-        i++;
+    for (i = 0; (p = (gProfilerIndexList.zero - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL; i++) {
+        gProfilerChannels[*p * 0x48 + 0x42] = 1;
     }
     return (s32)p;
 }
