@@ -2,7 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #include <types.h>
-struct State { s32 *next; s32 size; s32 zero; };
+/* Header of the profiler's index list: data points just past this struct,
+   capacity is the room in words, count is how many words are in use. */
+struct State { s32 *data; s32 capacity; s32 count; };
 extern struct State gProfilerIndexList;
 
 struct Channel {
@@ -66,10 +68,10 @@ extern u64 KERNEL_GetTimeUs(void);
 #pragma scheduling 603
 #pragma dont_inline on
 s32 fn_801274C8(void) {
-    s32 *end = gProfilerIndexList.next + gProfilerIndexList.zero;
+    s32 *end = gProfilerIndexList.data + gProfilerIndexList.count;
     s32 i;
     s32 *p;
-    for (i = 0; (p = (gProfilerIndexList.zero - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL; i++) {
+    for (i = 0; (p = (gProfilerIndexList.count - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL; i++) {
         gProfilerChannels[*p * 0x48 + 0x42] = 1;
     }
     return (s32)p;
