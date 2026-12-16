@@ -49,7 +49,7 @@ s32 getActiveVehicle(void) {
  * passes it to syncSuspensionTuning to reset the vehicle's tuning floats.
  */
 s32 fn_801DDEAC(void) {
-    return activeVehicle() + TUNE_BLOCK_OFFSET;
+    return getActiveVehicle() + TUNE_BLOCK_OFFSET;
 }
 #pragma push
 #pragma scheduling invalid_target
