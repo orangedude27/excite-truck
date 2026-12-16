@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma ppc_psq_save off
-extern int lbl_8055ED6C;
+extern int gMpovCarTexture;
 extern void releaseTextureRef(void);
 extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
@@ -225,7 +225,7 @@ void drawSplitScreenRacerProgress(void)
       DrawList_endMeshPass();
       DrawList_RestoreNormalMode();
     }
-    if (lbl_8055ED6C != (-2))
+    if (gMpovCarTexture != (-2))
     {
       ((void (*)(int)) DrawList_beginProjection)(0);
       beginDrawListPass(4);
@@ -367,16 +367,16 @@ void drawSplitScreenStartFinishText(void) {
 void fn_802061F8(void) {
 #define kMpovCarTexPath lbl_8033BC40
     /* Load the "mpov_car.tex" texture and cache its handle for the post-race cleanup in releaseCarTextureCache. */
-    lbl_8055ED6C = RegisterTextureByName(kMpovCarTexPath, 0);
+    gMpovCarTexture = RegisterTextureByName(kMpovCarTexPath, 0);
 #undef kMpovCarTexPath
 }
 
 typedef void (*ReleaseTextureFn)(int);
 void releaseCarTextureCache(void) {
     /* Release the "mpov_car.tex" texture cached by fn_802061F8, if any (-2 means none loaded). */
-    if (lbl_8055ED6C != -2) {
-        ((ReleaseTextureFn)releaseTextureRef)(lbl_8055ED6C);
-        lbl_8055ED6C = -2;
+    if (gMpovCarTexture != -2) {
+        ((ReleaseTextureFn)releaseTextureRef)(gMpovCarTexture);
+        gMpovCarTexture = -2;
     }
 }
 
