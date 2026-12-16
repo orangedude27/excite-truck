@@ -718,7 +718,7 @@ extern "C" void fn_80245D74(void *arg0, const void *arg1) {
 }
 
 extern int ArtSetGet(void *);
-extern int requestSpeakerRefreshSkip(int, int, int, int, void *, int, int, int);
+extern int requestSpeakerRefreshSkip(void);
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern int strlen(const char *);
 extern char lbl_803430CC[];
@@ -729,7 +729,6 @@ extern int lbl_80498890[5];
 extern int lbl_802FA350[5];
 #pragma cplusplus on
 #pragma small_data off
-#pragma scheduling invalid_target
 extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
     struct Frame {
         unsigned int args[5];
@@ -791,15 +790,12 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
     frame.args[4] = lbl_802FA350[4];
     frame.args[1] = (unsigned int)&frame.config[0];
 
-    requestSpeakerRefreshSkip(lbl_802FA350[4], lbl_802FA350[3], lbl_802FA350[2],
-                lbl_802FA350[0], lbl_802FA350, lbl_80498890[1],
-                lbl_80498890[0], 5);
+    requestSpeakerRefreshSkip();
     runDescriptorUiFlow((int *)frame.args, -0x3E7, -0x3E7, 1);
     frame.state.object = &barWidgetVTable;
     if (frame.state.result != 0)
         releaseArtSet(frame.state.result);
 }
-#pragma scheduling on
 #pragma small_data on
 #pragma cplusplus reset
 
