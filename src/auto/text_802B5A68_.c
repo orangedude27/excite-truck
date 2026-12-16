@@ -262,7 +262,7 @@ s32 parseObjectPropertyInt(s32 text) {
 #undef TAG_OBJECT
 }
 
-u32 fn_802B5DA0(void) {
+u32 hasObjectProperty(void) {
     /* Branchless "parsed value != -1" test on parseObjectPropertyInt's result: 1 when the
        "object" property parsed successfully, 0 when it returned -1. */
     s32 parsedValue = ((s32 (*)())parseObjectPropertyInt)();
