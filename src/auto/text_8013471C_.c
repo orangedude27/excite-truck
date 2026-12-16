@@ -100,7 +100,7 @@ void __AXDSPInitCallback_80134770(void) {
 
 extern char lbl_8032BBE8[];
 extern f32 lbl_805612E8, lbl_805612EC, lbl_805612F0, lbl_805612F8, lbl_805612FC, lbl_80561300;
-extern f32 aiBaseDistance, lbl_8055E0A4;
+extern f32 aiBaseDistance, aiBaseDistanceAlt;
 extern f32 getAiConfigFloat(s32, f32);
 extern void buildAiSkillSpeedTable(void*, void*);
 extern f32 getPathProgress(void);
@@ -159,7 +159,7 @@ void fn_8013477C(void *arg0) {
     Abend_Log(strings + 0x28, (lbl_8055E0A8 = f0 = f2 * f1, f0 / f2), f2);
     f1 = getPathProgress();
     f0 = f1 * lbl_80561300;
-    lbl_8055E0A4 = getAiConfigFloat((s32)(strings + 0x44), f0);
+    aiBaseDistanceAlt = getAiConfigFloat((s32)(strings + 0x44), f0);
     createProxer(*(s32 *)&aiCarCount);
     getSceneState();
     fn_80139044();
@@ -433,9 +433,9 @@ s32 formatDriverLabel(s32 slot, s32 dst) {
  * computed in fn_8013477C when the driver is initialized. */
 f32 getAiBaseDistance(void) {
     extern f32 aiBaseDistance;
-    extern f32 lbl_8055E0A4;
+    extern f32 aiBaseDistanceAlt;
 #define AI_BASE_NORMAL aiBaseDistance
-#define AI_BASE_ALT    lbl_8055E0A4
+#define AI_BASE_ALT    aiBaseDistanceAlt
     if (getActivePhysicsCommandFlags() & 0x800) {
         return AI_BASE_ALT;
     }
