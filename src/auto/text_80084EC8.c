@@ -16608,14 +16608,14 @@ void btsndHcicWritePageTimeout(void *cmdBuf, u16 pageTout) {
 /* Builds an HCI Write_Scan_Enable command (opcode 0x0C1A) in a caller-supplied
    BT_HDR buffer: one-byte parameter carrying the scan-enable bitmask, then sends
    it with btu_hcif_send_cmd. */
-void btsndHcicWriteScanEnable(u8 *pCmdBuf, u8 scanEnable) {
-    *(u16 *)(pCmdBuf + 2) = 4;
-    *(u16 *)(pCmdBuf + 4) = 0;
-    pCmdBuf[8] = 0x1A;
-    pCmdBuf[9] = 0x0C;
-    pCmdBuf[10] = 1;
-    pCmdBuf[11] = scanEnable;
-    btu_hcif_send_cmd(pCmdBuf);
+/* Build the HCI Write_Scan_Enable command (opcode 0x0C1A, one parameter byte = scan-enable bitmask) in the caller's BT_HDR buffer and queue it for the controller. */ void btsndHcicWriteScanEnable(u8 *pBuf, u8 scanEnable) {
+    *(u16 *)(pBuf + 2) = 4;
+    *(u16 *)(pBuf + 4) = 0;
+    pBuf[8] = 0x1A;
+    pBuf[9] = 0x0C;
+    pBuf[10] = 1;
+    pBuf[11] = scanEnable;
+    btu_hcif_send_cmd(pBuf);
 }
 
 /* RealName: btsnd_hcic_write_page_scan_activity */
