@@ -4,7 +4,7 @@
 
 void AIRegisterDMACallback_800591F0(s32);
 void fn_802D992C(void);
-void fn_802D98F8(void);
+void onPowerButtonPressed(void);
 extern s32 lbl_8055FE3C;
 extern u8 lbl_8055FE40;
 extern s32 lbl_8055FE44;
@@ -19,7 +19,7 @@ extern int __cntlzw(unsigned int);
 extern char lbl_8034C828[];
 extern char lbl_8055FE41;
 #pragma scheduling invalid_target
-void fn_802D98F8(void) {
+void onPowerButtonPressed(void) {
     /* Power-button callback: log the press and set the flag that drives the shutdown sequence. */
     OSReport(lbl_8034C828);
     lbl_8055FE41 = 1;
@@ -189,7 +189,7 @@ BOOL fn_802D9C04(void) {
 /* Registers the AI DMA callback (the DVD state poller) and the power/reset callback. */
 void registerAIDmaAndPowerCallbacks(void) {
     AIRegisterDMACallback_800591F0((s32)fn_802D992C);
-    OSSetPowerCallback((OSStateCallback)fn_802D98F8);
+    OSSetPowerCallback((OSStateCallback)onPowerButtonPressed);
 }
 
 void unregisterAIDmaCallback(void) {
