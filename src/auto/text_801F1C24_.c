@@ -908,7 +908,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern float *GXInitLightAttnA_80144B44(void *, float, float, float);
     extern unsigned int fn_80144C68(int,int,int,int);
     extern void fn_8001BA68(void *);
-    extern void fn_801C0E60(void *,void *,void *);
+    extern void fv3_sub_vec3(void *,void *,void *);
     extern void mat3x4Copy(void *,void *);
     extern int vec3Copy();
     extern void transformPoint(void *,void *,void *);
@@ -930,7 +930,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         float v1,v,u1,u,fu,fv;
         fn_8001BA68(vec);
         pos = (char *)p + 0x20;
-        fn_801C0E60(vec,pos,(char *)camera + 0x24);
+        fv3_sub_vec3(vec,pos,(char *)camera + 0x24);
         fn_801F3198(vec);
         frame = (int)(scale0 * (-((float (*)(float,float))fn_801F3174)(vec[0],vec[2]) / scale1));
         if (frame < 0) frame += 32;
