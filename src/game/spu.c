@@ -1341,18 +1341,10 @@ int fn_802E6AD0(int resetRequest) {
 }
 
 #pragma scheduling invalid_target
-/* Call the SPU idle hook, then register the SPU reset callback under the "DTK" tag in the kernel reset list. */ void fn_802E6B04(void) {
-#define registerResetCallback KERNEL_AddResetCallback
-#define spuResetCallback      fn_802E6AD0
-#define spuCallbackTag        lbl_8055D1F0
-#define spuIdleNoop           fn_802E7770
-    /* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */
-    spuIdleNoop();
-    registerResetCallback(spuResetCallback, &spuCallbackTag);
-#undef spuIdleNoop
-#undef spuCallbackTag
-#undef spuResetCallback
-#undef registerResetCallback
+/* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void fn_802E6B04(void) {
+    /* Call the SPU idle hook, then register the SPU reset callback under the "DTK" tag in the kernel reset list. */
+    fn_802E7770();
+    KERNEL_AddResetCallback(fn_802E6AD0, &lbl_8055D1F0);
 }
 #pragma scheduling on
 /* No-op sound-system teardown hook: called from the SPU shutdown (Spu_Shutdown)
