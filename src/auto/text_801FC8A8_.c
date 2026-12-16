@@ -10,7 +10,7 @@ extern const float lbl_80563028;
 extern char lbl_8033B5C8[];
 #pragma scheduling on
 /* Initialize the track.grf resource by setting its default EB scale to 2.0 and loading "track.grf". */
-void fn_801FC8A8(void) {
+void initTrackGrfResource(void) {
     fn_801EBEF4(lbl_80563028);
     loadEBResource(lbl_8033B5C8);
 }
@@ -27,14 +27,14 @@ void fn_801FC8D8(void) {
 #pragma dont_inline on
 /* Initialize the track.grf EB resource (default parameter value and resource load), then report success. */
 int fn_801FC8DC(void) {
-#define InitTrackGrf fn_801FC8A8
+#define InitTrackGrf initTrackGrfResource
     InitTrackGrf();
     return 1;
 #undef InitTrackGrf
 }
 
 /* Release the "track.grf" EB resource: the shutdown half of the pair whose init
- * is fn_801FC8A8 / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> shutdownEBSceneContext), which
+ * is initTrackGrfResource / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> shutdownEBSceneContext), which
  * releases the two resource handles gSoundModelHandle / gParamModelHandle, clears the
  * 24-entry cached subsystem table gEBCachedValues and frees the EB context
  * gEBSceneContext (or resets the UI subsystems when there is none).  The race's
