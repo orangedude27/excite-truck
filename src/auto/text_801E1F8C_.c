@@ -37,7 +37,7 @@ extern char lbl_8033989C[];
 void gatherPhobLists(void *, s32 *, f32 *);
 s32 rayCastTrackMesh(void *, f32 *, f32 *, s32, s32 *);
 void Abend_Log(const char *, ...);
-void fn_801A47C8(void);
+void enableAllCollisionGroup(void);
 void prepareCollisionGroup(int);
 void buildObstacleParamRegistry(int *, int);
 #pragma use_lmw_stmw off
@@ -200,7 +200,7 @@ void fn_801E21B4(void *collisionGroup) {
 /* Enable every solid in both active collision groups by marking each entry active. */ void enableAllCollisionGroups(void) {
 #define gPrimaryCollisionGroup primaryCollisionGroup
 #define gSecondaryCollisionGroup secondaryCollisionGroup
-#define CollisionGroup_enableAll fn_801A47C8
+#define CollisionGroup_enableAll enableAllCollisionGroup
     if (gPrimaryCollisionGroup != 0)
         ((void (*)(void *))CollisionGroup_enableAll)(gPrimaryCollisionGroup);
     if (gSecondaryCollisionGroup != 0)
