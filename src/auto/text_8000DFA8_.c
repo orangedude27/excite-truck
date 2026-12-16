@@ -2311,7 +2311,7 @@ __declspec(section ".data") extern char lbl_802FC580[];
     return outBuffer;
 }
 
-void fn_8000F158(void) {
+void shutdownUiFontHandles(void) {
     /* Shut down UI text: release the big-text texture, free the active font and
        text queue, then clear the cached default UI font handle. */
 #define defaultUiFontHandle  gDefaultUiFont
