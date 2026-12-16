@@ -57,7 +57,7 @@ extern s32 gFrameCount;
 extern void velocityAtPoint(void *, void *, void *);
 extern void appendEventRecord(s32, void *, s32);
 extern void fn_801B5360(s32, void *, s32);
-extern void fn_801B85E0(void *, void *, void *, void *);
+extern void forwardContactToArenaMaster(void *, void *, void *, void *);
 extern void dispatchEntityContact(void *, void *, void *, void *);
 extern f32 lbl_80562620, lbl_80562628, lbl_8056262C, lbl_80562634, lbl_80562638, lbl_8056263C, lbl_80562640, lbl_80562644, lbl_80562648;
 #pragma pack(push, 1)
@@ -459,7 +459,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
   if ((r31 != (s->w4 * 0)) && (arg5 == 0x6D))
   {
     r26 = getCarObjectFromContainer(arg1);
-    fn_801B85E0(r31, r26, pos, &a);
+    forwardContactToArenaMaster(r31, r26, pos, &a);
     dispatchEntityContact(r31, r26, pos, &a);
   }
   if (arg5 == 0x6E)
