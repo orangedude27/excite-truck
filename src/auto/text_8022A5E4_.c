@@ -396,11 +396,11 @@ int UIStyle_getPadding(int styleIndex, int axis, int side) {
 #pragma push
 #pragma dont_inline on
 /* Counts occurrences of ch in the NUL-terminated str (callers pass '\n' to count lines). */
-int textCountChar(const char *str, char ch) {
+/* Counts occurrences of ch in the NUL-terminated str, e.g. newline characters to count lines. */ int textCountChar(const char *text, char character) {
     int count = 0;
-    while (*str != 0) {
-        if (*str == ch) count++;
-        str++;
+    while (*text != 0) {
+        if (*text == character) count++;
+        text++;
     }
     return count;
 }
