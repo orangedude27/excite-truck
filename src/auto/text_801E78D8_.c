@@ -1623,7 +1623,7 @@ void fn_801E96D8(long arg0)
 }
 
 #pragma pop
-void releaseCourseModel(void) {
+/* Release the loaded course model, if one is loaded, then clear its handle. */ void releaseCourseModel(void) {
     /* Release the current model, if one is loaded, then clear its handle. */
     long modelHandle = sCourseModelHandle;
     if (modelHandle != -1) MRModel_ReleaseModel(modelHandle);
