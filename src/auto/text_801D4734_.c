@@ -865,7 +865,7 @@ int fn_801D544C(void) {
 extern float lbl_80562B04;
 /* Update the global effect manager's target position from the given vector and
  * add 3.0 (lbl_80562B04) to its timer at gActionSequenceEffect+4; self is unused. */
-void updateActionSequenceEffectPosition(void *self, void *position) {
+/* Set the action-sequence 3D-sound effect position from the given vector and advance its timer by 3.0. */ void updateActionSequenceEffectPosition(void *self, void *position) {
     float oldTimer;
     float posY;
     float posX;
