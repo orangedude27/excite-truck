@@ -1652,7 +1652,7 @@ long __dt__HeapVehicleRenderObject(long self, long shouldDelete) {
     return self;
 }
 
-void bindVehicleRenderObjects(void *renderState, void *vehicle) {
+/* Look up the vehicle's render object by its render slot and point the effect render state's three sub-block fields (0x16C/0x170/0x174) at that object's parts (+0x44/+0xC8/+0x148), then refresh the effect state from the vehicle. */ void bindVehicleRenderObjects(void *renderState, void *vehicle) {
     unsigned int slot;
     unsigned int renderObject;
     /* Look up the vehicle's render-object slot in the per-slot table, store three
