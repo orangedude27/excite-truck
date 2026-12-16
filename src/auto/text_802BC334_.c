@@ -1134,19 +1134,14 @@ void fn_802BDD54(void) {
     drawTreeVolumes();
 }
 
+/* Per-frame tree pass: latches the frame clock, advances the tree hit-swing
+ * animation, then draws the tree volumes. */
 void drawEffectDebug(void) {
-#define getCurrentTime getGameTimeSeconds
-#define updateEffectTransforms updateTreeHitSwings
-#define isDebugDrawEnabled fn_8020403C
-#define drawDebugEntries drawTreeVolumes
-    /* Per-frame debug draw: read the current time to drive effect transforms, then draw debug entries when enabled. */
-    getCurrentTime();
-    updateEffectTransforms();
-    if (isDebugDrawEnabled() != 0) drawDebugEntries();
-#undef drawDebugEntries
-#undef isDebugDrawEnabled
-#undef updateEffectTransforms
-#undef getCurrentTime
+    getGameTimeSeconds();
+    updateTreeHitSwings();
+    if (fn_8020403C() != 0) {
+        drawTreeVolumes();
+    }
 }
 
 extern int lbl_8055FAA8;
