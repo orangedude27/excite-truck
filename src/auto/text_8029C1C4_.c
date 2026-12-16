@@ -36,7 +36,7 @@ extern int isWaterPoolNearCamera(void *);
 extern int isShallowWaterAreaNearCamera(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_8029CD14(void);
+extern void destroyWaterSplashEmitter(void);
 extern void destroyShallowWaterAreas(void);
 extern void destroyWaterPools(void);
 extern void fn_8029C650(void);
@@ -82,11 +82,11 @@ extern int isPointInViewVolumeNoStatus(void *);
 }
 
 /* Subsystem teardown step during game shutdown: release the cached water effect
- * (fn_8029CD14), the texture-pattern animation pointers (destroyShallowWaterAreas), the 3D
+ * (destroyWaterSplashEmitter), the texture-pattern animation pointers (destroyShallowWaterAreas), the 3D
  * water pools (destroyWaterPools), then the remaining resource (fn_8029C650).
  * fn_8029C3EC is an empty placeholder. */
 void fn_8029C22C(void) {
-    fn_8029CD14();
+    destroyWaterSplashEmitter();
     destroyShallowWaterAreas();
     destroyWaterPools();
     fn_8029C650();
@@ -579,7 +579,7 @@ extern "C" void fn_8029CBA0(void) {
 #pragma small_data on
 #pragma cplusplus reset
 #pragma pop
-void fn_8029CD14(void) {
+void destroyWaterSplashEmitter(void) {
     /* Water subsystem shutdown: if the cached water effect is still allocated,
        destroy its emitter (destroyEffect) and clear the handle. */
     if (waterSplashEmitter != 0) {
