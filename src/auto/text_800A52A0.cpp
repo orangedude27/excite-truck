@@ -964,11 +964,11 @@ extern "C" s32 releaseResourceSlotThunk(s32 handle) {
 }
 
 #pragma dont_inline on
-extern "C" s32 releaseCacheHandle(s32 handle) {
+/* Release a request slot (freeResourceSlot) and normalize its status to 0/nonzero by masking it with its own sign. */ extern "C" s32 releaseCacheHandle(s32 handle) {
     /* Release a cache handle: clear its in-use flag and decrement the global
        in-use count, then pass back the zero status from that operation. */
-    s32 result = freeResourceSlot((s32 *)handle);
-    return result & ((-result | result) >> 31);
+    s32 status = freeResourceSlot((s32 *)handle);
+    return status & ((-status | status) >> 31);
 }
 #pragma dont_inline reset
 
