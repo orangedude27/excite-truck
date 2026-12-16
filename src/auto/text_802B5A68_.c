@@ -291,7 +291,7 @@ extern s32 gDebugInputState[26];
 extern void fn_802B83CC(void);
 extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
-extern s32 lbl_8055FA28;
+extern s32 gSelectedLayer;
 extern float sRefSeconds;
 extern float lbl_80564C5C;
 extern s32 rebuildLayerSpawnLists(s32);
@@ -333,10 +333,10 @@ extern s32 KERNEL_GetTimeMs(void);
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Parse the "layer" tag from `text` (a string passed as a number) into the
- * selected-layer global lbl_8055FA28; parseTaggedInt returns -1 when absent.
+ * selected-layer global gSelectedLayer; parseTaggedInt returns -1 when absent.
  * Then reset the reference time sRefSeconds to -100.0f (lbl_80564C5C). */
 void applyLayerTagAndResetRefTime(s32 text) {
-    lbl_8055FA28 = parseTaggedInt(lbl_8055CE48, text);
+    gSelectedLayer = parseTaggedInt(lbl_8055CE48, text);
     sRefSeconds = lbl_80564C5C;
 }
 
@@ -1356,7 +1356,7 @@ void rebuildDirtyTerrainBlocks(void) {
  *     world position to a debug-draw hook, an empty stub in this build.
  * Every other mode ignores the sample. */
 #define viewMode       gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
-#define brushLayer     lbl_8055FA28 /* water layer the viewer paints, from its drop-down */
+#define brushLayer     gSelectedLayer /* water layer the viewer paints, from its drop-down */
 #define dirtyBounds    gTerrainDirtyBounds /* s16[4]: minX, maxX, minY, maxY painted since the last rebuild */
 #define paintLayer     paintWaterLayer  /* blend a value into one cell of a water layer */
 #define drawMarker     drawTerrainMarker  /* draw a terrain marker at a grid cell */
@@ -1655,7 +1655,7 @@ __declspec(section ".sdata") extern const char lbl_8055CEB0[];
  * lists every water layer of the current entry ("layer:%d" plus the name
  * getWaterLayerName() answers), each pushed down one more row step -- or "No Layers"
  * when the entry has none.  Past that window only the selected layer
- * (lbl_8055FA28) is shown. */
+ * (gSelectedLayer) is shown. */
 s32 rebuildDebugWaterLayerList(void) {
     class DebugUi {
     public:
@@ -1683,7 +1683,7 @@ s32 rebuildDebugWaterLayerList(void) {
 #define kLayersCaption lbl_8055CEB0    /* "Layers" */
 #define kFormatS       lbl_8055CE70    /* "%s" */
 #define kPanelRoot     gDebugHandler    /* the "tedash.val" debug panel */
-#define kSelectedLayer lbl_8055FA28    /* layer picked from the drop-down */
+#define kSelectedLayer gSelectedLayer    /* layer picked from the drop-down */
 #define kRefSeconds    sRefSeconds    /* reference time, stampReferenceTime() */
 #define kBaseSeconds   ((f32 *)&sRefSeconds)[1] /* base stamp */
 #define kMsPerSecond   gMsPerSecond    /* 1000.0f */
