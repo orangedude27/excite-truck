@@ -340,14 +340,10 @@ void applyLayerTagAndResetRefTime(s32 text) {
     sRefSeconds = kInvalidRefSeconds;
 }
 
-/* Parses the "brush" tag from `text` (a string passed as a number) into
- * gSelectedBrush, via parseTaggedInt which returns -1 when the tag is absent, then
- * resets gBrushRefreshWindow to -100.0f (the constant kInvalidRefSeconds). */
+/* Parses the "brush:<n>" tag from `text` into gSelectedBrush (parseTaggedInt
+ * returns -1 when the tag is absent), then invalidates the brush refresh timer
+ * by storing kInvalidRefSeconds (-100.0f) in gBrushRefreshWindow. */
 void parseBrushTag(s32 text) {
-    extern s32 gSelectedBrush;
-    extern float gBrushRefreshWindow;
-    extern float kInvalidRefSeconds;
-    extern const char sBrushTag[];
     gSelectedBrush = parseTaggedInt(sBrushTag, text);
     gBrushRefreshWindow = kInvalidRefSeconds;
 }
