@@ -504,10 +504,10 @@ void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
 }
 #pragma scheduling reset
 /* Add two 3D vectors component-wise and store the result in out. */
-void addVec3(float *out, float *a, float *b) {
-    float x = a[0] + b[0];
-    float y = a[1] + b[1];
-    float z = a[2] + b[2];
+void addVec3(float *out, float *srcA, float *srcB) {
+    float x = srcA[0] + srcB[0];
+    float y = srcA[1] + srcB[1];
+    float z = srcA[2] + srcB[2];
     out[0] = x;
     out[1] = y;
     out[2] = z;
