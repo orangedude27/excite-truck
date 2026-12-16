@@ -1436,7 +1436,7 @@ void fn_802B0144(void) {
 #undef isDebugDrawReady
 }
 #pragma dont_inline reset
-void drawEffectDebugOverlay(void) {
+/* Per-frame debug-overlay pass: when the debug-draw workspace is allocated, bracket the effect/particle debug entries with the debug-draw begin/end calls. */ void drawEffectDebugOverlay(void) {
 #define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw enableCpuLighting
 #define drawEffectDebug fn_802BDD58
