@@ -2641,7 +2641,7 @@ extern "C" void fn_80215470(void *widget) {
 /* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x4C (vf17):
  * the widget's update handler, run right after its switch-on flag at +0x244 is
  * set (fn_80229FF0 raises the flag and dispatches it; the layout wrapper's
- * slot 0x34 handler fn_80215A48 sets its own flags and forwards the call to
+ * slot 0x34 handler widgetWrapperPress sets its own flags and forwards the call to
  * the widget at +0x244).  The slider overrides it as fn_8021CE8C, which re-runs
  * its press handler vf13 while that flag is set, and its release handler
  * handleSliderRelease runs this update before clearing the flag.  The base widget has
@@ -2945,7 +2945,7 @@ extern "C" void fn_80215A2C(void *wrapper) {
     ((VfObj *)*(void **)((u8 *)wrapper + 0x244))->vf16();
 }
 
-extern "C" void fn_80215A48(void *wrapper) {
+extern "C" void widgetWrapperPress(void *wrapper) {
     /* Widget wrapper: set the +0x19 flag and, when the +0x1A option is set,
      * flag +0x234, then dispatch vf17 (vtable slot 0x4C) on the widget at +0x244. */
     register u32 one = 1;
