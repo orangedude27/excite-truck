@@ -4281,7 +4281,7 @@ void fn_8006EC20(void) {
 
 void fn_8006EC24(s32 event, s32 status) {
     /* UUSB transport callback: only the device-close event (4) is handled; it forwards
-       the signed close status to the shutdown-callback dispatcher fn_80070B24. */
+       the signed close status to the shutdown-callback dispatcher dispatchShutdownCallback. */
     if (event != 4) {
         if (event >= 4) {
             return;
@@ -4291,7 +4291,7 @@ void fn_8006EC24(s32 event, s32 status) {
         }
         return;
     }
-    fn_80070B24((s8)status);
+    dispatchShutdownCallback((s8)status);
 }
 
 __declspec(section ".sdata") extern u8 lbl_80560CF8[];
@@ -5328,7 +5328,7 @@ void bteShutdownStack(s32 shutdownCallback) {
 typedef int (*ShutdownCallbackFn)(int);
 /* If a shutdown callback is installed at gShutdownCallback, invoke it with 0 for a
  * nonnegative status or 1 for a negative one; otherwise return the status unchanged. */
-int fn_80070B24(int status) {
+int dispatchShutdownCallback(int status) {
     ShutdownCallbackFn callback = (ShutdownCallbackFn)lbl_8055DC74;
 
     if (callback == 0) {
