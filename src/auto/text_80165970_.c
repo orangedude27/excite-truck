@@ -1357,11 +1357,11 @@ extern char lbl_8032FFC4[];
 /* Returns whether the +0x28 float of the indexed 0x88-byte automation entry
  * (from the gAutomationList effect list) is below the timing threshold at
  * gTuningParams+0x68. */
-int isRacerProgressBelowThreshold(int entryIndex) {
-    unsigned char **holder = *(unsigned char ***)&gAutomationList;
-    int offset = entryIndex * 0x88;
-    unsigned char *items = *holder;
-    return *(float *)(items + offset + 0x28) <
+/* Returns whether automation entry `entryIndex` is falling behind: its last known progress time (+0x28) is under the "rj_plon" tuning threshold at gTuningParams+0x68. Gates the path-following assist for a lagging racer. */ int isRacerProgressBelowThreshold(int entryIndex) {
+    unsigned char **list = *(unsigned char ***)&gAutomationList;
+    int entryOffset = entryIndex * 0x88;
+    unsigned char *entries = *list;
+    return *(float *)(entries + entryOffset + 0x28) <
            *(float *)((char *)&gTuningParams + 0x68);
 }
 #pragma pop
