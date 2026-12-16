@@ -1696,7 +1696,7 @@ extern float lbl_8056460C; /* 2.0f */
 
 /* Reset the float field (+0x24) of one 0x2C-byte slot in the global animation
  * table to its default value (onePointZero, 1.0f). */
-extern "C" void fn_8029A890(void *slots, void *slotIndex) {
+extern "C" void setBoostFireSlotLifetime(void *slots, void *slotIndex) {
     *(float *)((char *)slots + (int)slotIndex * 0x2C + 0x24) = onePointZero;
 }
 
@@ -2648,7 +2648,7 @@ extern "C" void spawnTorchFireEffects(void* torchFireMan) {
 #pragma scheduling on
 extern "C" void releaseTextureRef(int);
 extern float minusOneConstant;
-extern "C" void fn_8029A890(void*, void*);
+extern "C" void setBoostFireSlotLifetime(void*, void*);
 extern "C" void fn_8029BA94(void*, void*);
 extern "C" int fn_8029C024(int*);
 extern "C" int fn_8029C054(int*);
@@ -2784,7 +2784,7 @@ int fn_8029BFF8(void* payload) {
 extern void* gBoostFireEffects;
 #pragma dont_inline on
 extern "C" int fn_8029C024(int *__restrict arg0) {
-#define ResetSlotFloat fn_8029A890
+#define ResetSlotFloat setBoostFireSlotLifetime
 #define gAnimTable     gBoostFireEffects
     /* Event 0xD handler: reset one slot's float field in the global animation
      * table, taking the slot index from the 4-byte payload. */
