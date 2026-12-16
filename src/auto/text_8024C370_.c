@@ -663,10 +663,10 @@ void createNewProfile(void) {
     }
 }
 #pragma dont_inline reset
-void useExistingProfile(void) {
+/* "Use existing profile" action: show the save-slot select dialog and, if the player chose a slot, make that ident slot the current identity. */ void useExistingProfile(void) {
     /* "Use existing profile": ask which slot to use, then make that slot the current identity. */
-    int slot;
-    if (((int (*)(int *))fn_8024CF48)(&slot) != 0) selectIdentSlot(slot);
+    int selectedSlot;
+    if (((int (*)(int *))fn_8024CF48)(&selectedSlot) != 0) selectIdentSlot(selectedSlot);
 }
 
 extern double lbl_80563938;
