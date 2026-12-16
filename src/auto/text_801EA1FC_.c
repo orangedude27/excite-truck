@@ -59,7 +59,7 @@ void refreshCameraProjectionForPlayer(s32 playerIndex, f32 fov) {
 
 #pragma dont_inline reset
 /* Recompute the derived scale, then refresh the projection/FOV view parameters with the fixed near/far/fov constants. */
-void setupSceneCameraProjection(void) {
+/* Scene-init camera setup: refresh the cached default FOV, then apply the wide projection (near 1.0, far 1000.0, FOV 67.5 deg). */ void setupSceneCameraProjection(void) {
     cacheDefaultFovRadians();
     setCameraProjection(fixedNearPlane, distantFarPlane, distantFovRadians);
 }
