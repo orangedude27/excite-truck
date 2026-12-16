@@ -9555,7 +9555,7 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
     if (temp_r28 != 0) temp_r28(0);
 }
 
-void fn_80085DC4(void *pCmdBuf, u8 scanType) {
+void btsndHcicWriteInquiryScanType(void *pCmdBuf, u8 scanType) {
     /* Build a one-parameter HCI "Write Inquiry Scan Type" command (opcode 0x0C43)
        in a caller-supplied BT_HDR buffer: len=4, offset=0, opcode, parameter length
        and the scan type, then hand the buffer to btu_hcif_send_cmd. */
@@ -10103,7 +10103,7 @@ tBTM_STATUS BTM_SetInquiryScanType(UINT16 scan_type) {
         if ((u8)btmIsDeviceUp() != 0) {
             p_cmd_buf = GKI_getpoolbuf(2);
             if (p_cmd_buf != 0) {
-                fn_80085DC4(p_cmd_buf, (u8)scan_type);
+                btsndHcicWriteInquiryScanType(p_cmd_buf, (u8)scan_type);
                 *(u16 *)(btmControlBlock + 0x16A4) = scan_type;
                 goto done;
             }
