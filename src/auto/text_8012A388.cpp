@@ -365,156 +365,84 @@ static inline void Swap4(u8 *q) {
 
 extern "C" void byteSwapRst0Header(s32 arg0)
 {
-  u8 *p = (u8 *) arg0;
-  s32 s48;
-  s32 s44;
-  char s40;
-  s32 s3C;
-  s32 s38;
-  s32 s30;
-  s32 s2C;
-  s32 s34;
-  s32 s28;
-  volatile unsigned int s24;
-  s32 s20;
-  s32 s1C;
-  s32 s18;
-  s32 s14;
-  s32 s10;
-  s32 sC;
-  s32 s8;
-  u8 k21;
-  u8 k29;
-  u8 k28;
-  u8 k25;
-  u8 k24;
-  u8 k20;
-  u8 k1D;
-  u8 k1C;
-  u8 k19;
-  u8 k18;
-  u8 k15;
-  u8 k12;
-  u8 k11;
-  u8 k10;
-  u8 kD;
-  u8 k9;
-  u8 b0;
-  volatile long b1;
-  u8 b2;
-  u8 b3;
-  u8 kC;
-  u8 b4;
-  u8 b5;
-  u8 b6;
-  u8 b7;
-  u8 b8;
-  u8 bB;
-  s48 = p[0xA];
-  kD = p[0xD];
-  k9 = p[9];
-  s8 = p[0xF];
-  kC = p[0xC];
-  sC = p[0xE];
-  s10 = p[0x13];
-  k10 = p[0x10];
-  s14 = p[0x12];
-  k11 = p[0x11];
-  s18 = p[0x17];
-  k12 = p[0x14];
-  s1C = p[0x16];
-  k15 = p[0x15];
-  s20 = p[0x1B];
-  k18 = p[0x18];
-  s24 = p[0x1A];
-  k19 = p[0x19];
-  s28 = p[0x1F];
-  k1C = p[0x1C];
-  s2C = p[0x1E];
-  k1D = p[0x1D];
-  s30 = p[0x23];
-  k20 = p[0x20];
-  s34 = p[0x22];
-  k21 = p[0x21];
-  s38 = p[0x27];
-  k24 = p[0x24];
-  s3C = p[0x26];
-  k25 = p[0x25];
-  s40 = p[0x2B];
-  b0 = p[0];
-  k28 = p[0x28];
-  s44 = p[0x2A];
-  k29 = p[0x29];
-  b1 = p[1];
-  b2 = p[2];
-  b3 = p[3];
-  b4 = p[4] & 0xFFFFu;
-  b5 = p[5];
-  b6 = p[6];
-  b8 = p[8];
-  b7 = p[7];
-  bB = p[0xB];
-  ((u8 *) arg0)[9] = (u8) s48;
-  ((u8 *) arg0)[0xC] = (u8) s8;
-  ((u8 *) arg0)[0xD] = (u8) sC;
-  ((u8 *) arg0)[0x10] = (u8) s10;
-  ((u8 *) arg0)[0x11] = (u8) s14;
-  ((u8 *) arg0)[0x14] = (u8) s18;
-  ((u8 *) arg0)[0x15] = (u8) s1C;
-  ((u8 *) arg0)[0x18] = (u8) s20;
-  ((u8 *) arg0)[0x19] = (u8) s24;
-  ((u8 *) arg0)[0x1C] = (u8) s28;
-  ((u8 *) arg0)[0x1D] = (u8) s2C;
-  ((u8 *) arg0)[0x20] = (u8) s30;
-  ((u8 *) arg0)[0x21] = (u8) s34;
-  ((u8 *) arg0)[0x24] = (u8) s38;
-  ((u8 *) arg0)[0x25] = (u8) s3C;
-  ((u8 *) arg0)[0x28] = (u8) s40;
-  ((u8 *) arg0)[0x29] = (u8) s44;
-  ((u8 *) arg0)[0] = b3;
-  ((u8 *) arg0)[3] = b0;
-  ((u8 *) arg0)[1] = b2;
-  ((u8 *) arg0)[2] = b1;
-  ((u8 *) arg0)[4] = b7;
-  ((u8 *) arg0)[7] = b4;
-  ((u8 *) arg0)[5] = b6;
-  ((u8 *) arg0)[6] = b5;
-  ((u8 *) arg0)[8] = bB;
-  ((u8 *) arg0)[0xB] = b8;
-  ((u8 *) arg0)[0xA] = k9;
-  ((u8 *) arg0)[0xF] = kC;
-  ((u8 *) arg0)[0xE] = kD;
-  ((u8 *) arg0)[0x13] = k10;
-  ((u8 *) arg0)[0x12] = k11;
-  ((u8 *) arg0)[0x17] = k12;
-  ((u8 *) arg0)[0x16] = k15;
-  ((u8 *) arg0)[0x1B] = k18;
-  ((u8 *) arg0)[0x1A] = k19;
-  ((u8 *) arg0)[0x1F] = k1C;
-  ((u8 *) arg0)[0x1E] = k1D;
-  ((u8 *) arg0)[0x23] = k20;
-  ((u8 *) arg0)[0x22] = k21;
-  ((u8 *) arg0)[0x27] = k24;
-  ((u8 *) arg0)[0x26] = k25;
-  ((u8 *) arg0)[0x2B] = k28;
-  ((u8 *) arg0)[0x2A] = k29;
+  u8 *p = (u8 *)arg0;
+  volatile s32 s48, s44, s40, s3C, s38, s34, s30, s2C, s28, s24, s20, s1C, s18, s14, s10, sC, s8;
+  u8 k9, kC, kD, k10, k11, k14, k15, k18, k19, k1C, k1D, k20, k21, k24, k25, k28, k29;
+  u8 b0, b1, b2, b3, b4, b5, b6, b7, b8, bB;
+  u8 t;
+
+  t = p[0xA];  k9  = p[0x9];  s48 = t;
+  t = p[0xF];  kC  = p[0xC];  s8  = t;
+  t = p[0xE];  kD  = p[0xD];  sC  = t;
+  t = p[0x13]; k10 = p[0x10]; s10 = t;
+  t = p[0x12]; k11 = p[0x11]; s14 = t;
+  t = p[0x17]; k14 = p[0x14]; s18 = t;
+  t = p[0x16]; k15 = p[0x15]; s1C = t;
+  t = p[0x1B]; k18 = p[0x18]; s20 = t;
+  t = p[0x1A]; k19 = p[0x19]; s24 = t;
+  t = p[0x1F]; k1C = p[0x1C]; s28 = t;
+  t = p[0x1E]; k1D = p[0x1D]; s2C = t;
+  t = p[0x23]; k20 = p[0x20]; s30 = t;
+  t = p[0x22]; k21 = p[0x21]; s34 = t;
+  t = p[0x27]; k24 = p[0x24]; s38 = t;
+  t = p[0x26]; k25 = p[0x25]; s3C = t;
+  t = p[0x2B]; k28 = p[0x28]; s40 = t;
+  t = p[0x2A]; k29 = p[0x29]; s44 = t;
+
+  t = (u8)s48; b0 = p[0x0]; p[0x9] = t;
+  t = (u8)s8;  b3 = p[0x3]; p[0xC] = t;
+  t = (u8)sC;  b1 = p[0x1]; p[0xD] = t;
+  t = (u8)s10; b2 = p[0x2]; p[0x10] = t;
+  t = (u8)s14; b4 = p[0x4]; p[0x11] = t;
+  b7 = p[0x7]; t = (u8)s18; b5 = p[0x5]; b6 = p[0x6]; p[0x14] = t;
+  t = (u8)s1C; b8 = p[0x8]; bB = p[0xB]; p[0x15] = t;
+  t = (u8)s20; p[0x0] = b3; p[0x18] = t;
+  t = (u8)s24; p[0x3] = b0; p[0x19] = t;
+  t = (u8)s28; p[0x1] = b2; p[0x1C] = t;
+  t = (u8)s2C; p[0x2] = b1; p[0x1D] = t;
+  t = (u8)s30; p[0x4] = b7; p[0x20] = t;
+  t = (u8)s34; p[0x7] = b4; p[0x21] = t;
+  t = (u8)s38; p[0x5] = b6; p[0x24] = t;
+  t = (u8)s3C; p[0x6] = b5; p[0x25] = t;
+  t = (u8)s40; p[0x8] = bB; p[0x28] = t;
+  t = (u8)s44;
+  p[0xB] = b8;
+  p[0xA] = k9;
+  p[0xF] = kC;
+  p[0xE] = kD;
+  p[0x13] = k10;
+  p[0x12] = k11;
+  p[0x17] = k14;
+  p[0x16] = k15;
+  p[0x1B] = k18;
+  p[0x1A] = k19;
+  p[0x1F] = k1C;
+  p[0x1E] = k1D;
+  p[0x23] = k20;
+  p[0x22] = k21;
+  p[0x27] = k24;
+  p[0x26] = k25;
+  p[0x2B] = k28;
+  p[0x29] = t;
+  p[0x2A] = k29;
+
   {
     u8 c = p[0x2C];
-    u8 e = p[0x30];
-    u8 f = p[0x31] ^ 0;
+    u8 e = p[0x2F];
     u8 d = p[0x2D];
-    do
-    {
-      p[0x2C] = p[0x2F];
-      p[0x2F] = c;
-      p[0x2D] = p[0x2E];
-      p[0x2E] = d;
-    }
-    while (0);
-    p[0x30] = p[0x33];
-    p[0x33] = e;
-    p[0x31] = p[0x32];
-    p[0x32] = f;
+    u8 f = p[0x2E];
+    u8 g = p[0x30];
+    u8 h = p[0x33];
+    u8 i = p[0x31];
+    u8 j = p[0x32];
+    p[0x2C] = e;
+    p[0x2F] = c;
+    p[0x2D] = f;
+    p[0x2E] = d;
+    p[0x30] = h;
+    p[0x33] = g;
+    p[0x31] = j;
+    p[0x32] = i;
   }
 }
 
@@ -3566,15 +3494,15 @@ extern "C" const char STR_RESOURCE_TYPE_MISMATCH[];
     return request;
 }
 /* Return the 0x800-aligned size of an open resource: round_up(base + size) - round_down(base). */
-extern "C" s32 getResourceSizeAligned(void *handle) {
+/* Return the 0x800-aligned size of an open resource request: its entry's archive offset plus the manager data offset and entry size, rounded up, minus the rounded-down base. */ extern "C" s32 getResourceSizeAligned(void *request) {
 #define ALIGN_UP 0x7FF        /* round-up addend */
 #define ALIGN_MASK 0xFFFFF800 /* ~0x7FF */
     s32 base;
-    void *block;
-    block = *(void **)((u8 *)handle + 4);
-    base = *(s32 *)((u8 *)block + 0x2C) +
-           *(s32 *)((u8 *)*(void **)((u8 *)handle + 8) + 0x80);
-    return ((base + *(s32 *)((u8 *)block + 0x28) + ALIGN_UP) & ALIGN_MASK) -
+    void *entry;
+    entry = *(void **)((u8 *)request + 4);
+    base = *(s32 *)((u8 *)entry + 0x2C) +
+           *(s32 *)((u8 *)*(void **)((u8 *)request + 8) + 0x80);
+    return ((base + *(s32 *)((u8 *)entry + 0x28) + ALIGN_UP) & ALIGN_MASK) -
            (base & ALIGN_MASK);
 #undef ALIGN_MASK
 #undef ALIGN_UP
