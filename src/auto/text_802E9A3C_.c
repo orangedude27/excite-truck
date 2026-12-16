@@ -1397,9 +1397,9 @@ long fn_802EC370(Mp3Stream *stream) { return stream->length; }
 #pragma pop
 /* File-backed MP3 stream vtable method (slot +0xC): passes the stream's VFFile
    handle (offset 4) to fn_800B7C64 and returns whether it succeeded (result == 0). */
-long mp3FileStreamSeek(void *stream) {
-    long unused;
-    return ((long (*)(long, long, long))fn_800B7C64)(((long *)stream)[1], unused, 0) == 0;
+/* File-stream seek virtual (vtable +0xC): forward the stream's VF handle to the seek status helper (which runs vfSeekFile on it) and return nonzero when the seek succeeded. */ long mp3FileStreamSeek(void *stream) {
+    long seekOffset;
+    return ((long (*)(long, long, long))fn_800B7C64)(((long *)stream)[1], seekOffset, 0) == 0;
 }
 
 /* Virtual size() of the file-backed MP3 stream: return its file size (offset +8). */
