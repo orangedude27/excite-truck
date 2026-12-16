@@ -3,12 +3,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern s32 fn_8000D838(void *);
-extern s32 lbl_8055D5C0;
+extern s32 sStatRecordDtorRecord;
 #pragma small_data off
 __declspec(section ".data") extern s32 gEmptyStatTableSentinel;
 void initStatRecordModule(void) {
 #define RegisterStaticDtor fn_8000D838
-#define sDtorRecord        lbl_8055D5C0
+#define sDtorRecord        sStatRecordDtorRecord
     /* Register this module's static-destructor record, then clear the sentinel word. */
     RegisterStaticDtor(&sDtorRecord);
     gEmptyStatTableSentinel = 0;
