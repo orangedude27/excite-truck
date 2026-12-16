@@ -649,10 +649,12 @@ extern "C" void **createStreamObject(int *dataBlock, int blockSize) {
 #pragma dont_inline off
 
 extern int raycastCollisionWorld(void *, void *, void *, int, void *, void *, void *, int, int);
-int collisionRaycast(void *start, void *end, void *outHit, int flags, void *outValue, void *outObject, int filter) {
-    /* Collision raycast from start toward end against the global object list at
-       activeObjectList (count in activeObjectCount); writes hit position/value/object to the out params. */
-    return raycastCollisionWorld(start, end, outHit, flags, outValue, outObject, &activeObjectList[0], activeObjectCount, filter);
+/* Raycast from rayStart toward rayEnd through the collision world: hitPosition receives the
+   hit point, *surfaceValue the surface value and *hitObject the object that was hit; shapeContext
+   is handed to each shape's ray test (callers pass their normal output buffer), filter is an
+   optional value filter. The active object list is used as the fallback collidable set. */
+int collisionRaycast(void *rayStart, void *rayEnd, void *hitPosition, int shapeContext, void *surfaceValue, void *hitObject, int filter) {
+    return raycastCollisionWorld(rayStart, rayEnd, hitPosition, shapeContext, surfaceValue, hitObject, &activeObjectList[0], activeObjectCount, filter);
 }
 
 extern float lbl_80561B64;
