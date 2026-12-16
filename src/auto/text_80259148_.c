@@ -1389,7 +1389,7 @@ extern void scaleAddVec3(void *, void *, void *);
 extern void fn_8001BA68(void *);
 extern void Mtx33MultVec(void *, void *, void *);
 extern void fv3_sub_vec3(void *, void *, void *);
-extern void fn_801BFE7C(void *, void *, void *);
+extern void addVec3(void *, void *, void *);
 extern int setDrawListColor(int);
 extern int setLightAmbientColor(int);
 extern float setGlobalDrawScalar(float);
@@ -1442,7 +1442,7 @@ void fn_8025AE18(void *arg0) {
         GXInitLightAttnA_801BFEBC(vec, x, y, z);
         Mtx33MultVec(vec, vec, obj + 0x54);
         fv3_sub_vec3(obj + 0x78, obj + 0x78, vec);
-        fn_801BFE7C(obj + 0x78, obj + 0x78, other + 0x24);
+        addVec3(obj + 0x78, obj + 0x78, other + 0x24);
     }
     color[0] = lbl_80563B24; color[1] = lbl_80563B28; color[2] = lbl_80563B2C;
     a = setDrawListColor(0xFF646464);

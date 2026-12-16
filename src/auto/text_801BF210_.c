@@ -82,7 +82,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern long fn_801BFEB4(long);
   extern void fn_801BFEB0(void);
   extern void transformPoint(float *, float *, const float *);
-  extern void fn_801BFE7C(float *, float *, float *);
+  extern void addVec3(float *, float *, float *);
   extern void fn_801BFB2C(char *, float *, FV3 *);
   extern void fn_801BF75C(float *, const float *, const float *, int);
   extern int fn_801BF754(int);
@@ -203,8 +203,8 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     }
     fn_8001BA68(frame.sp14);
     fn_8001BA68(frame.sp20);
-    fn_801BFE7C(frame.sp14, arg3, arg2);
-    fn_801BFE7C(frame.sp20, arg4, arg2);
+    addVec3(frame.sp14, arg3, arg2);
+    addVec3(frame.sp20, arg4, arg2);
     *((int *) (((char *) found) + 0x21C)) = 0;
     *((int *) (((char *) found) + 0x220)) = 0;
     *((int *) (((char *) found) + 0x228)) = 0;
@@ -504,7 +504,7 @@ void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
 }
 #pragma scheduling reset
 /* Add two 3D vectors component-wise and store the result in out. */
-void fn_801BFE7C(float *out, float *a, float *b) {
+void addVec3(float *out, float *a, float *b) {
     float x = a[0] + b[0];
     float y = a[1] + b[1];
     float z = a[2] + b[2];
