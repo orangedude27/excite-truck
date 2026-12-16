@@ -19,7 +19,7 @@
 extern void *savedStatePtr;
 extern u16 gKeyHistory;
 void pollInput(void);
-extern s32 lbl_8055FF5C;
+extern s32 lastInputTick;
 extern u16 lastInputWord;
 extern u16 lbl_804FC418[];
 extern s32 HomeMenu_isActive(void);
@@ -36,7 +36,7 @@ void InitKeyHistorySubsystem(void) {
     /* Boot-time init of the screenshot/key-history subsystem: reset the last-input
        timestamp, clear the recent-key history, invalidate the saved-state pointer
        (a negative value means "no state captured"), then run the init hook. */
-#define lastInputTime  lbl_8055FF5C
+#define lastInputTime  lastInputTick
 #define gSavedStatePtr savedStatePtr
     lastInputTime = 0;
     ClearKeyHistory();
@@ -130,7 +130,7 @@ s32 fn_802E47F8(void) {
     // four-entry recent-key ring (first empty slot, else rotate the oldest out).
 #define s_keyHistory gKeyHistory
 #define inputHistoryBuffer lbl_804FC418
-#define lastInputTime lbl_8055FF5C
+#define lastInputTime lastInputTick
     volatile u16 *recentKeys;
     u32 idx;
     u16 slot1, slot2, slot3;
