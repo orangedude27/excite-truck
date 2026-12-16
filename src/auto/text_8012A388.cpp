@@ -2800,7 +2800,7 @@ check_status:
 #undef REQ_NAME_INDEX
 }
 
-extern "C" void *allocResTocMountNode(void *poolHeader) {
+/* Take a node from the manager's mount-node pool: unlink the free-list head and push it on the in-use list, or return 0 when the pool is empty. */ extern "C" void *allocResTocMountNode(void *poolHeader) {
     ResTocNodePool *pool = (ResTocNodePool *)poolHeader;
     ResTocMount *node = pool->freeList;
     ResTocMount *result = 0;
