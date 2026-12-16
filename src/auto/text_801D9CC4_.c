@@ -384,9 +384,9 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     return 0;
 }
 
+/* Return nonzero when the path follower has a path (+4) and its current time (+0xC)
+ * is still at or before zero, i.e. it sits at the start of the path. */
 int isAtPathStart(void *player) {
-    /* Return whether a path-bearing object's current time (+0xC) is at or before
-     * zero, or false when it has no path (+4). */
     if (*(void **)((char *)player + 4) != 0)
         return *(float *)((char *)player + 0xC) <= lbl_80562B38;
     return 0;
