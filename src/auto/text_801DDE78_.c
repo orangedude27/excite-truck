@@ -15,7 +15,7 @@ extern u32 lbl_80339478[];
 extern u32 sTunableParamTable[];
 #define sParamCount sTunableParamCount /* number of records gathered in sParamTable */
 #define sParamTable sTunableParamTable /* 28-byte tunable-parameter records */
-#define activeVehicle fn_801DDE78 /* currently selected vehicle value */
+#define activeVehicle getActiveVehicle /* currently selected vehicle value */
 #define TUNE_BLOCK_OFFSET 0x32C   /* offset to a vehicle's tunable-parameter block */
 /* One tunable-parameter record of sParamTable, as addTunableParamRecord gathers them. */
 typedef struct TunableParam {
@@ -30,7 +30,7 @@ typedef struct TunableParam {
 s32 createSaveObject(void*);
 extern u32 gCarTable[];
 s32 getVehicleSlotIndex(s32);
-s32 fn_801DDE78(void);
+s32 getActiveVehicle(void);
 void addTunableParamRecord(s32, f32*, s32, f32, f32, f32);
 s32 KERNEL_GetTimeMs(void);
 typedef struct DbgRec { s32 a; s32 b; s32 c; s32 d; f32 e; s32 f; s32 g; s32 h; } DbgRec;
@@ -40,13 +40,13 @@ typedef struct UnkObj { UnkFunc2 *vtable; } UnkObj;
 /* Return the currently selected value from the gCarTable table, using the
    index that getVehicleSlotIndex reports for slot 0; callers treat it as the active
    vehicle identifier when gathering the garage's tunable parameters. */
-s32 fn_801DDE78(void) {
+s32 getActiveVehicle(void) {
     return gCarTable[getVehicleSlotIndex(0)];
 }
 
 /**
  * Returns the address of the active vehicle's tunable-parameter block: the
- * vehicle value from fn_801DDE78 plus the 0x32C block offset. The caller
+ * vehicle value from getActiveVehicle plus the 0x32C block offset. The caller
  * passes it to syncSuspensionTuning to reset the vehicle's tuning floats.
  */
 s32 fn_801DDEAC(void) {
@@ -86,7 +86,7 @@ void fn_801DDF0C(void)
   f32 *ptr;
   f32 off;
   f32 thr;
-  value = fn_801DDE78();
+  value = getActiveVehicle();
   if (value != ((u32) lbl_8055E9C8))
   {
     sp8 = lbl_803394A4;
