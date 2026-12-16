@@ -28,7 +28,7 @@ DECL_SECTION(".extabindex") const ScalbnExtabIndex eti_8000494C = {
  * splitting x with frexp and reassembling with ldexp. The mantissa is frexp's
  * return value in f1 and ldexp's argument in f1, so it never touches memory —
  * the code holds x in f1 across both calls. */
-double fdlibm_scalbn(double x, int n) {
+/* scalbn(x, n): multiply x by 2**n via frexp (split mantissa/exponent), add n to the exponent and ldexp back; x is held in f1 across both calls, so no memory traffic. */ double fdlibm_scalbn(double x, int n) {
     int exponent;
     x = frexp(x, &exponent);
     exponent += n;
