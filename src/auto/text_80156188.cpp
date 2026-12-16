@@ -129,7 +129,7 @@ extern "C" void fn_801561E0(s32 subobjectThis) {
 
 extern "C" u8 *gameStrrchr(void *, s32);
 #pragma dont_inline stripFileExtension
-extern "C" void stripFileExtension(u8 *path) {
+/* Strip a file extension by replacing the last '.' in the path with a null terminator. */ extern "C" void stripFileExtension(u8 *path) {
     /* Strip a file extension by replacing the last '.' in the string with a null terminator. */
     u8 *dot = gameStrrchr(path, '.');
     if (dot != 0) {
