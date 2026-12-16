@@ -364,11 +364,10 @@ void drawSplitScreenStartFinishText(void) {
     DrawList_loadMatrix(&cam);
 }
 #pragma pop
+/* Load the split-screen car icon texture ("mpov_car.tex") and cache its slot
+   handle; releaseCarTextureCache frees it after the race. */
 void loadSplitScreenCarTexture(void) {
-#define kMpovCarTexPath sMpovCarTexPath
-    /* Load the "mpov_car.tex" texture and cache its handle for the post-race cleanup in releaseCarTextureCache. */
-    gMpovCarTexture = RegisterTextureByName(kMpovCarTexPath, 0);
-#undef kMpovCarTexPath
+    gMpovCarTexture = RegisterTextureByName(sMpovCarTexPath, 0);
 }
 
 typedef void (*ReleaseTextureFn)(int);
