@@ -811,6 +811,16 @@ extern s32 sUiFontTextureName;
 #pragma pop
 
 #pragma small_data on
+/* A UI selector widget driven by the callbacks below: the cursor index lives in
+   the caller's variable pointed to at +0x20, and +0x28 flags a pending redraw. */
+typedef struct UiSelector {
+    unsigned char pad00[0x1C];
+    s32 count;              /* 0x1C: number of selectable entries */
+    s32 *index;             /* 0x20: pointer to the caller's active index */
+    s32 pad24;              /* 0x24 */
+    unsigned char changed;  /* 0x28: set when the selection moved */
+} UiSelector;
+
 void fn_8023ACCC(void) {
     /* Intentionally empty callback in the UI selector code: does no work. */
 }
