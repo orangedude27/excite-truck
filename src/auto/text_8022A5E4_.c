@@ -179,7 +179,7 @@ void fn_8022A7D0(void) {
 
 #pragma push
 #pragma dont_inline on
-int fn_8022A7D4(const char *resourceName) {
+int isImageResourceName(const char *resourceName) {
     /* Nonzero if the resource name contains the ".img" extension (lbl_8055B8B0),
        selecting the image loader at the resource-dispatch site. */
     return strstr(resourceName, lbl_8055B8B0) != 0;
@@ -1431,7 +1431,7 @@ void *UIStyle_get(int styleIndex) {
     *(int *)(dest + 0x70) = 0;
 
     if (resourceName != 0) {
-        if (fn_8022A7D4(resourceName) != 0) {
+        if (isImageResourceName(resourceName) != 0) {
             *(int *)(dest + 0x68) = gxGetImageArt(resourceName);
         } else if (fn_8022A804(resourceName) != 0) {
             *(int *)(dest + 0x6C) = ArtSetGet(resourceName);
