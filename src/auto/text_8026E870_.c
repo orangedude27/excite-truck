@@ -162,7 +162,7 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
 }
 #pragma processor reset
 #pragma scheduling invalid_target
-int fn_8026EA14(int mode) {
+int isSupportedCameraMode(int mode) {
     /* Nonzero if mode is one of the supported values {4, 5, 6, 8, 23}:
        the bit at index mode-4 is set in the mask 0x80017. */
     unsigned int modeBit = mode - 4;
@@ -581,7 +581,7 @@ f32 temp;
     cond24 = f1 > floatZeroConst;
     if (*(u8 *)((char *)arg2 + 0x138) != 0 || cond24) {
         *(f32 *)((char *)arg2 + 0xC) = floatZeroConst;
-        if (fn_8026EA14(arg1) == 0 && arg0 != 0x17) {
+        if (isSupportedCameraMode(arg1) == 0 && arg0 != 0x17) {
             *(s32 *)((char *)arg2 + 0x18) = 4;
             *(f32 *)((char *)arg2 + 0x8) = floatZeroConst;
         } else {
@@ -590,13 +590,14 @@ f32 temp;
         if ((*(s32 *)((char *)arg2 + 0x18) != 0x17 && arg0 != 0x17) || *(u8 *)((char *)arg2 + 0x139) != 0) {
             *(f32 *)((char *)arg2 + 0x8) = floatZeroConst;
         }
-        if (fn_8026EA14(arg1) == 0 || *(u8 *)((char *)arg2 + 0x139) != 0 || cond24) {
+        if (isSupportedCameraMode(arg1) == 0 || *(u8 *)((char *)arg2 + 0x139) != 0 || cond24) {
             *(s32 *)((char *)arg2 + 0x114) = *(s32 *)((char *)arg2 + 0xE4);
-            *(f32 *)((char *)arg2 + 0x114) += *(f32 *)((char *)arg2 + 0xD8) * lbl_80563EC4;
+            f5 = lbl_80563EC4;
+            *(f32 *)((char *)arg2 + 0x114) += *(f32 *)((char *)arg2 + 0xD8) * f5;
             *(s32 *)((char *)arg2 + 0x118) = *(s32 *)((char *)arg2 + 0xE8);
             *(s32 *)((char *)arg2 + 0x11C) = *(s32 *)((char *)arg2 + 0xEC);
-            *(f32 *)((char *)arg2 + 0x118) += *(f32 *)((char *)arg2 + 0xDC) * lbl_80563EC4;
-            *(f32 *)((char *)arg2 + 0x11C) += *(f32 *)((char *)arg2 + 0xE0) * lbl_80563EC4;
+            *(f32 *)((char *)arg2 + 0x118) += *(f32 *)((char *)arg2 + 0xDC) * f5;
+            *(f32 *)((char *)arg2 + 0x11C) += *(f32 *)((char *)arg2 + 0xE0) * f5;
             *(s32 *)((char *)arg2 + 0xF0) = *(s32 *)((char *)arg2 + 0xC0);
             *(s32 *)((char *)arg2 + 0xF4) = *(s32 *)((char *)arg2 + 0xC4);
             *(s32 *)((char *)arg2 + 0xF8) = *(s32 *)((char *)arg2 + 0xC8);
