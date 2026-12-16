@@ -10,7 +10,7 @@ extern int splitRegionTable[37];
 void initSplitRegionTable(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED5E0 = initSplitRegionTable;
 #pragma scheduling invalid_target
-void initSplitRegionTable(void) {
+/* Static initializer: register the split-region table's destructor node and clear its entry count. */ void initSplitRegionTable(void) {
 #define registerStaticDtor fn_8000D838
 #define gTexCopyCacheDtorNode gSplitRegionDtorNode
 #define gTexCopyCache splitRegionTable
