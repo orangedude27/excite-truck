@@ -1157,7 +1157,7 @@ extern char lbl_803140D0[];
 extern char lbl_80315048[];
 extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
-extern s32 fn_8008128C(void *);
+extern s32 btmSecReadTrustedMask(void *);
 extern char lbl_803140E8[];
 extern char lbl_8031A2C0[];
 extern char lbl_8031A2EC[];
@@ -11947,7 +11947,7 @@ void bta_dm_bond(u8 *p_data)
 {
     /* Start bonding with the device in the message, supplying its stored link key if present. */
     u32 linkKey[2];
-    void *p_key = (void *)fn_8008128C(p_data + 8);
+    void *p_key = (void *)btmSecReadTrustedMask(p_data + 8);
     if (p_key != 0) {
         memcpy(linkKey, p_key, 8);
     } else {
@@ -11959,7 +11959,7 @@ void bta_dm_bond(u8 *p_data)
 void bta_dm_pin_reply(u8 *p_msg) {
     /* Reply to a PIN code request using BTA DM message fields and the device's trusted mask. */
     u32 trusted_mask[2];
-    void *p_trusted = (void *)fn_8008128C(p_msg + 8);
+    void *p_trusted = (void *)btmSecReadTrustedMask(p_msg + 8);
 
     if (p_trusted != 0) {
         memcpy(trusted_mask, p_trusted, 8);
@@ -11998,7 +11998,7 @@ typedef struct {
 #define BTA_DM_LAST_SERVICE_ID  0x17
 
 #define bta_service_id_to_btm_srv_id_lkup_tbl   lbl_802EE9C0
-#define BTM_ReadTrustedMask                     fn_8008128C  /* -> device record + 0x10 */
+#define BTM_ReadTrustedMask                     btmSecReadTrustedMask  /* -> device record + 0x10 */
 
 /* Sends the application's answer to a device authorization request back to BTM:
  * the peer's current trusted-service mask is copied, a permanent grant sets the
@@ -14539,7 +14539,7 @@ void btm_sec_collision_timeout(void) {
 
 /* BTM_ReadTrustedMask: return a pointer to the trusted-service mask at +0x10 of
  * the security record for bdAddr, or NULL if the device is unknown. */
-s32 fn_8008128C(void *bdAddr) {
+s32 btmSecReadTrustedMask(void *bdAddr) {
     void *p_dev_rec = btm_find_dev(bdAddr);
     if (p_dev_rec != NULL) {
         return (s32)p_dev_rec + 0x10;

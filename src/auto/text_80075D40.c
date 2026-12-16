@@ -1157,7 +1157,7 @@ extern char lbl_803140D0[];
 extern char lbl_80315048[];
 extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
-extern s32 fn_8008128C(void *);
+extern s32 btmSecReadTrustedMask(void *);
 extern char lbl_803140E8[];
 extern char lbl_8031A2C0[];
 extern char lbl_8031A2EC[];
@@ -2760,7 +2760,7 @@ typedef struct {
 #define BTA_DM_LAST_SERVICE_ID  0x17
 
 #define bta_service_id_to_btm_srv_id_lkup_tbl   lbl_802EE9C0
-#define BTM_ReadTrustedMask                     fn_8008128C  /* -> device record + 0x10 */
+#define BTM_ReadTrustedMask                     btmSecReadTrustedMask  /* -> device record + 0x10 */
 
 
 extern void bta_dm_inq_results_cb(u8 *);
