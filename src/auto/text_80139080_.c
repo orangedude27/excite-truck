@@ -6,7 +6,7 @@ extern int fn_8000D838(void *);
 extern s32 lbl_8055E108;
 extern s32 lbl_8055E110;
 extern s32 lbl_8055E114;
-void initGlobalObjectDefaults(void) {
+/* Static constructor: register the destructor node for the global object at lbl_8055E108, then mark its two fields (+0x8, +0xC) 0xFFFF0000 (unset). */ void initGlobalObjectDefaults(void) {
     /* Static constructor: register a destructor node for lbl_8055E108, then
      * initialize the record's two 0xFFFF0000 fields. */
     fn_8000D838(&lbl_8055E108);
