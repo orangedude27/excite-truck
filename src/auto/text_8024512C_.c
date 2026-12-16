@@ -28,7 +28,7 @@ extern void __register_global_object(void *, void *, void *);
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
-void initSaveInterface(void) {
+/* Static initializer (__sinit) of the global save interface: reset the save-config flags, store the interface's callbacks, defaults and menu text scale 0, then register its destructor. */ void initSaveInterface(void) {
     fn_8000D838(lbl_8055F238);
     lbl_80498890[0] = 0;
     lbl_80498890[2] = 0;
