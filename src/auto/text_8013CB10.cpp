@@ -791,15 +791,15 @@ extern "C" u32 findLastPathNodeAtOrBefore(u8 *group, f32 key) {
 
 /* Look up entry info through the accessor returned by getDeitySlot and return
  * its 32-bit field at +0x10. */
-extern "C" s32 getEntryInfoValue(s32 index) {
+/* Read the 32-bit entry-info field at +0x10 of the current entry; the parameter is unused (the accessor is fetched through the getDeitySlot trampoline). */ extern "C" s32 getEntryInfoValue(s32 unusedIndex) {
     struct TEntryInfoAccessor {
         virtual void d0();
         virtual void d1();
         virtual u8 *getInfo();
     };
     TEntryInfoAccessor *accessor = (TEntryInfoAccessor *)((void *(*)(void))getDeitySlot)();
-    u8 *info = accessor->getInfo();
-    return *(s32 *)(info + 0x10);
+    u8 *entryInfo = accessor->getInfo();
+    return *(s32 *)(entryInfo + 0x10);
 }
 
 /* qsort-style three-way float compare: 0 when |a-b| is within the zero epsilon, else the sign of a-b (+1.0f/-1.0f from the shared .sdata2 constants). */ extern "C" s32 compareFloatsWithEpsilon_2(f32 a, f32 b) {
