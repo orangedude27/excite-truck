@@ -2986,7 +2986,7 @@ void fn_80196DC4(void *arg0)
 }
 /* Returns 1 when the racer registered at slotIndex is missing or inactive
  * (+0x2A4 clear) -- i.e. the slot has no live racer; 0 when one is active. */
-int fn_8019700C(int slotIndex) {
+int isRacerSlotInactive(int slotIndex) {
     void *racer = gAIDriverTable[slotIndex];
     int isInactive = 1;
     if (!racer)
@@ -3303,7 +3303,7 @@ void fn_8019743C(AIDriver *o, void *arg1) {
         if(t<f) diff=f-t;
         else { f=o->rightBound; if(t>f) diff=f-t; }
         if((float)__fabs(diff)>lbl_80562148) {
-            if(fn_8019700C(o->sideCarId)) {
+            if(isRacerSlotInactive(o->sideCarId)) {
                 o->flags|=0x40;
                 out[2]-=lbl_80562170;
             }
