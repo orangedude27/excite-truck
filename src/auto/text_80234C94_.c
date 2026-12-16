@@ -689,19 +689,18 @@ extern const char STR_ART_HEIGHT_MISSING[];
     return *(float *)((char *)picture + 0x10);
 }
 #pragma dont_inline reset
-int countArtSetEntries(void *resourceSet) {
-    /* Count the entries in the linked list hanging off +0x88 of the resource
-       set, following each node's +0x18 next pointer; a null set has zero. */
-    void *node;
+int countArtSetEntries(ArtSet *artSet) {
+    /* Count the pictures in an art set's picture list; a null set has none. */
+    ArtPicture *picture;
     int count;
 
-    if (resourceSet == 0) {
+    if (artSet == 0) {
         return 0;
     }
-    node = *(void **)((char *)resourceSet + 0x88);
+    picture = artSet->pictures;
     count = 0;
-    while (node != 0) {
-        node = *(void **)((char *)node + 0x18);
+    while (picture != 0) {
+        picture = picture->next;
         count++;
     }
     return count;
