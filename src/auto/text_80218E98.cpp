@@ -2153,6 +2153,88 @@ static void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
 #pragma always_inline reset
 
 #pragma dont_inline on
+/* Styled dynamic text widget constructor (layout node factory case): base-construct the
+ * label, install gStyledTextWidgetVtable, allocate a UI style from the layout descriptor,
+ * then build the widget's local transform from the descriptor's position/rotation fields. */
+extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    f32 matrix[12];
+    f32 matrix2[9];
+    f32 vec[3];
+    f32 rot[3];
+    f32 transformed[3];
+    f32 transformed2[3];
+    f32 vector2[3];
+    s32 made;
+    f32 zero;
+    f32 one;
+
+    constructDynamicTextWidget(arg0, *(s32 *)((u8 *)arg1 + 8), *(s32 *)((u8 *)arg1 + 0xC),
+        (const char *)arg2, 8, arg3, *(s32 *)((u8 *)arg1 + 0x10));
+    *(void **)arg0 = (void *)&gStyledTextWidgetVtable;
+
+    s32 parms[22] = {0};
+    *(u8 *)((u8 *)arg0 + 0x36C) = (u8)(*(u32 *)((u8 *)arg1 + 4) >> 31);
+    parms[0] = (s32)((u8 *)arg1 + 0x20);
+    *(f32 *)&parms[1] = *(f32 *)((u8 *)arg1 + 0x1C);
+    parms[2] = *(s32 *)((u8 *)arg1 + 4);
+    parms[3] = *(s32 *)((u8 *)arg1 + 0x90);
+    parms[4] = *(s32 *)((u8 *)arg1 + 0x90);
+    parms[7] = *(s32 *)((u8 *)arg1 + 0x84);
+    parms[10] = *(s32 *)((u8 *)arg1 + 0x94);
+    parms[11] = *(s32 *)((u8 *)arg1 + 0x94);
+    parms[14] = *(s32 *)((u8 *)arg1 + 0x84);
+    made = UIStyle_allocate(parms);
+    *(s32 *)((u8 *)arg0 + 0x368) = made;
+    *(s32 *)((u8 *)arg0 + 0x250) = made;
+    updateWidgetBounds(arg0);
+
+    zero = zeroScalar;
+    one = oneScalar;
+    matrix[0] = one;
+    matrix[1] = zero;
+    matrix[2] = zero;
+    matrix[3] = zero;
+    matrix[4] = one;
+    matrix[5] = zero;
+    matrix[6] = zero;
+    matrix[7] = zero;
+    matrix[8] = one;
+    matrix[9] = zero;
+    matrix[10] = zero;
+    matrix[11] = zero;
+
+    vec[0] = 0.0f;
+    vec[1] = 0.0f;
+    vec[2] = 0.0f;
+    vec[0] = (f32)*(s32 *)((u8 *)arg1 + 8) - lbl_805634F0;
+    vec[1] = lbl_805634F4 - (f32)*(s32 *)((u8 *)arg1 + 0xC);
+    Rot3Vec_8021B460(matrix, vec, transformed);
+    matrix[9] += transformed[0];
+    matrix[10] += transformed[1];
+    matrix[11] += transformed[2];
+
+    memcpy(&vector2[2], (u8 *)arg1 + 0xA4, 4);
+    memcpy(&vector2[1], (u8 *)arg1 + 0xA8, 4);
+    memcpy(&vector2[0], (u8 *)arg1 + 0xAC, 4);
+    if (zeroScalar == vector2[2] && zeroScalar == vector2[1] && zeroScalar == vector2[0]) {
+        *(s32 *)((u8 *)arg0 + 0x370) = 0;
+    } else {
+        rot[0] = lbl_805634F8 * vector2[2];
+        rot[1] = lbl_805634F8 * vector2[1];
+        rot[2] = lbl_805634F8 * vector2[0];
+        ((void (*)(void *, f32 *))buildEulerRotationMatrix)(matrix2, rot);
+        mat33Mul(matrix, matrix2, matrix);
+        vec[0] = -vec[0];
+        vec[1] = -vec[1];
+        Rot3Vec_8021B460(matrix, vec, transformed2);
+        matrix[9] += transformed2[0];
+        matrix[10] += transformed2[1];
+        matrix[11] += transformed2[2];
+        *(s32 *)((u8 *)arg0 + 0x370) = ((s32 (*)(f32 *, f32))uiContextNewFromTransform)(matrix, oneScalar);
+    }
+    return arg0;
+}
+
 /* UIStyle_release releases one UI style record (counterpart of UIStyle_allocate); its
  * rename to uiStyleRelease is blocked by the unconfigured leftover
  * src/game/iy_nw4r_snd.cpp (ninja: unknown target), so alias it locally. */
