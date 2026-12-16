@@ -587,19 +587,19 @@ void fn_801BE400(int index, float *m, float scale)
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-/* Copy the 3-vector at offset 0x40 of orientation entry csList[slot][entry]
- * into the caller's output vector. */
-void getCornerPosition(int slot, int entry, void *out) {
+/* Copy the current position of wheel/corner `corner` (0..3) of the given vehicle
+ * slot's csList record (corner xyz at +0x40, 0x10 bytes per corner) into out. */
+void getCornerPosition(int slot, int corner, float *out) {
     float *p;
     float x, y, z;
     p = (float *)(slot * 0x1F0 + csRecords); /* csList */
-    p = (float *)((char *)p + entry * 0x10);
+    p = (float *)((char *)p + corner * 0x10);
     z = p[18];
     y = p[17];
     x = p[16];
-    ((float *)out)[0] = x;
-    ((float *)out)[1] = y;
-    ((float *)out)[2] = z;
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
 }
 #pragma opt_propagation on
 #pragma scheduling on
