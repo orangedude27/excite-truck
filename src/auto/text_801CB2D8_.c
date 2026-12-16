@@ -2107,14 +2107,14 @@ int fn_801CE874(int index) {
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern int getCurrentIdentSlot(void);
 extern void *getContestRecordEntry(s32, s32, s32);
-extern int fn_80160AB4(void);
+extern int getActiveRank(void);
 extern void getCachedStatValues(s32 *, s32 *);
 #pragma dont_inline on
 int canAccessStats(void) {
     /* Stat-access check: 1 when stats may be touched, 0 only when neither the
      * ident-slot record nor the cached stat state holds a usable index.
      * The manager-unavailable case also answers 1. The limit is the rank bound
-     * from fn_80160AB4; a record's index is the word at +0x8, the cached one is
+     * from getActiveRank; a record's index is the word at +0x8, the cached one is
      * the value at sStatHandler+0x2B0 (getCachedStatValues). */
     s32 cachedIndex;
     s32 cachedValue;
@@ -2126,7 +2126,7 @@ int canAccessStats(void) {
 
     if (statManagerIsUnavailable() != 0) return 1;
 
-    limit = fn_80160AB4();
+    limit = getActiveRank();
     lfoTable2 = __AXFXGetLfoSinTable_801769CC();
     lfoTable1 = __AXFXGetLfoSinTable_801769CC();
     record = (void *)getCurrentIdentSlot();

@@ -212,12 +212,12 @@ int getStatHandlerRank(void) {
    rank) and passes it to the rank-value lookup getStatTableValue. The alarm itself
    is unused. */
 void fn_80160A90(void *alarm) {
-    getStatTableValue(fn_80160AB4(alarm));
+    getStatTableValue(getActiveRank(alarm));
 }
 
 #pragma dont_inline on
 /* Return the rank override from getRankOverride if valid, else the active stat handler's rank; the alarm argument is unused. */
-int fn_80160AB4(void *alarm) {
+int getActiveRank(void *alarm) {
     int rank = getRankOverride();
     if (rank != -1) {
         return rank;
