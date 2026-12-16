@@ -85,7 +85,9 @@ void buildIA8LookupRows(void *dest, unsigned int size, int rowStride) {
         }
     }
 }
-#pragma optimization_level 2
+#pragma push
+#pragma scheduling on
+#pragma optimization_level 4
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
