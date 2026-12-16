@@ -187,7 +187,7 @@ BOOL fn_802D9C04(void) {
 }
 
 /* Registers the AI DMA callback (the DVD state poller) and the power/reset callback. */
-void registerAIDmaAndPowerCallbacks(void) {
+/* Registers the AI DMA callback (the DVD state poller) and the power/reset callback. */ void registerAIDmaAndPowerCallbacks(void) {
     AIRegisterDMACallback_800591F0((s32)fn_802D992C);
     OSSetPowerCallback((OSStateCallback)onPowerButtonPressed);
 }
