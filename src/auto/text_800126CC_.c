@@ -284,7 +284,7 @@ extern void fn_8022D0D8(void *arg0, int arg1);
 extern void appendSuffixToStringList(void *arg0, int arg1, int arg2);
 extern int getLeagueData(int arg0);
 extern int findRaceEventIndex(void *arg0);
-extern int fn_8013C9A4(void);
+extern int getCarClassTypeByName(void);
 extern int findChassisClassType(int arg0);
 extern void assertEveFieldAbsent(char *arg0, void *arg1, char *arg2);
 extern int findEventIdByName(void);
@@ -396,7 +396,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
   if (((int (*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0xC))))(a2, base + 0x18C) != 0)
   {
     ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) a2))) + 0x14))))(a2, base + 0x18C);
-    temp = fn_8013C9A4();
+    temp = getCarClassTypeByName();
     *((int *) (obj + 0x74)) = temp;
     if (temp == 6)
     {
