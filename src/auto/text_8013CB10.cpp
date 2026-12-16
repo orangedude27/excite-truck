@@ -2973,7 +2973,7 @@ extern "C" void *ringBufPop(RingBuf8013D2C4 *);
 extern "C" s32 isNearlyZero(f32);
 extern "C" u8 fn_80141FA0(void *);
 extern "C" s32 suddenDeathAdjustLevel(void *, f32);
-extern "C" s32 fn_801420D4(void *);
+extern "C" s32 isSpinning(void *);
 extern "C" void fn_80142104(void *);
 extern "C" ZoneState28 getZoneState28Copy(ZoneState28);
 extern "C" s32 advanceToNextZone(void *);
@@ -3109,7 +3109,7 @@ extern "C" void fn_80141574(char *arg0) {
                             }
                         }
                         getRegisteredObject(i);
-                        f32 vf = fn_801420D4(e) != 0 ? lbl_80561498 : kZeroScalar;
+                        f32 vf = isSpinning(e) != 0 ? lbl_80561498 : kZeroScalar;
                         *(f32 *)(e + 0x108) = fn_801429D0(vf, *(f32 *)(e + 0x108) - f29);
                         if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
                             fn_80142B60((void *)*(s32 *)(self + 0x27C));
@@ -3436,7 +3436,7 @@ extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
 done:
     return stillActive;
 }
-extern "C" s32 fn_801420D4(void *entity) {
+extern "C" s32 isSpinning(void *entity) {
     /* Nonzero when the entity's float field at 0x2690 is meaningfully nonzero,
        i.e. its magnitude exceeds the near-zero epsilon in s_floatEpsilon[0]. */
     return !((f32)__fabs((f64)*(f32 *)((u8 *)entity + 0x2690)) <= s_floatEpsilon[0]);
