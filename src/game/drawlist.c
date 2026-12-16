@@ -116,7 +116,7 @@ extern void HomeMenu_beginFrame(void);
 extern int gCurrentModelColor;
 extern void gxSetFogColor(unsigned char, unsigned char, unsigned char);
 extern float gCameraNearClip;
-extern float lbl_8055FC3C;
+extern float gCameraFarClip;
 extern float lbl_8055FC40;
 extern float lbl_804C144C[3];
 extern unsigned char gDrawListActive;
@@ -696,7 +696,7 @@ void fn_802C8E70(const float *arg0, float *arg1)
 float fn_802C8FEC(void) { return lbl_8055FC6C; }
 
 extern float s_floatEpsilon[];
-extern float gCameraNearClip, lbl_8055FC3C;
+extern float gCameraNearClip, gCameraFarClip;
 #pragma scheduling on
 int fn_802C8FF4(float *arg0, float arg1) {
     float x;
@@ -706,7 +706,7 @@ int fn_802C8FF4(float *arg0, float arg1) {
 
     z = arg0[2];
     if (z > gCameraNearClip + (*(float *)&s_floatEpsilon) &&
-        z < lbl_8055FC3C - (*(float *)&s_floatEpsilon)) {
+        z < gCameraFarClip - (*(float *)&s_floatEpsilon)) {
         x = arg0[0];
         if (x >= (float)(int)lbl_8055FC5C - arg1 &&
             x < arg1 + (float)((int)lbl_8055FC5C + (int)lbl_8055FC64)) {
@@ -841,7 +841,7 @@ extern float lbl_80564F20, lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
 /* Test whether a 3D point lies inside the current view volume, optionally reporting a status byte and the point's view-space depth. */ int isPointInViewVolume(const float *position, unsigned char *status, float *depth, float tolerance) {
 #define gViewMatrix        lbl_804C1410
 #define gNearClip          gCameraNearClip
-#define gFarClip           lbl_8055FC3C
+#define gFarClip           gCameraFarClip
 #define gRightSlope        lbl_8055FC44
 #define gUpSlope           lbl_8055FC50
 #define gRightSlack        lbl_8055FC54
@@ -927,7 +927,7 @@ int isPointInViewVolumeNoStatus(void *position, float tolerance) {
 extern int fn_802C9638(void *, unsigned char *, float);
 extern void setCameraProjection(float, float, float);
 extern float gCameraNearClip;
-extern float lbl_8055FC3C;
+extern float gCameraFarClip;
 extern float lbl_8055FC40;
 extern float lbl_804C144C[];
 extern float lbl_80564F24, lbl_80564F28, lbl_8055FC88;
@@ -941,7 +941,7 @@ extern void gxSetProjectionParams(float, float, float, float);
 void scaleClipPlanes(float scale) {
 #define gViewBackup lbl_804C144C
 #define gNearClip   gCameraNearClip
-#define gFarClip    lbl_8055FC3C
+#define gFarClip    gCameraFarClip
     /* Scale the current near/far clip planes by a factor, back up the originals
        in the view backup triple, then reapply the projection. */
     float newNear;
@@ -973,7 +973,7 @@ void DrawList_reapplyProjection(void) {
  * at out, then apply the caller's new values through setCameraProjection. */
 void *DrawList_saveProjection(void *out) {
 #define gNearClip gCameraNearClip
-#define gFarClip  lbl_8055FC3C
+#define gFarClip  gCameraFarClip
 #define gFov      lbl_8055FC40
     ((float *)out)[0] = gNearClip;
     ((float *)out)[1] = gFarClip;
@@ -1014,7 +1014,7 @@ extern int setTexelScale();
 /* Apply near/far/FOV inputs and recompute derived camera projection angles and slopes. */ void setCameraProjection(float nearClip, float farClip, float fov) {
 #define gViewBackup  lbl_804C144C
 #define gNearClip    gCameraNearClip
-#define gFarClip     lbl_8055FC3C
+#define gFarClip     gCameraFarClip
 #define gFov         lbl_8055FC40
 #define gViewAngle   lbl_8055FC4C
 #define gRightSlope  lbl_8055FC44
@@ -1106,7 +1106,7 @@ extern int setTexelScale();
 /* Aliases for the view/projection parameters maintained by setCameraProjection. */
 #define sTangent lbl_8055FC44
 #define sViewX   gCameraNearClip
-#define sViewY   lbl_8055FC3C
+#define sViewY   gCameraFarClip
 #define sSine    lbl_8055FC48
 /* DrawList: copy the current projection tangent, view X/Y and view-angle sine into the output floats. */ void DrawList_getViewParams(float *outTan, float *outViewX, float *outViewY, float *outSin) {
     /* Snapshot the current view/projection parameters: projection tangent, view X/Y and the view-angle sine. */
@@ -1250,7 +1250,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
     #define sScaleX lbl_8055D020
     #define sScaleY lbl_8055D024
     #define gNearClip gCameraNearClip
-    #define gFarClip lbl_8055FC3C
+    #define gFarClip gCameraFarClip
     #define gHalfPi lbl_80564F28
     int sideBarWidth;
     int topBarHeight;
