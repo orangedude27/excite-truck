@@ -5298,7 +5298,7 @@ poll_check:
 #undef gShutdownCallback
 }
 
-void bteShutdownStack(s32 shutdownCallback) {
+/* Shut down the BTE/BTA stack: record the shutdown callback, cancel the periodic BTU alarm, close the HCI transport, and shut down GKI. */ void bteShutdownStack(s32 shutdownCallback) {
 #define gShutdownCallback lbl_8055DC74
 #define btPeriodicAlarm lbl_803C0A20
 #define closeHciTransport fn_80070820
