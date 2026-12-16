@@ -154,8 +154,9 @@ struct Fn801A67C4Vt {
     virtual void d8(); virtual void d9();
 };
 #pragma cplusplus reset
+/* Reset the car's saved transform state (shared car/trailer init path), then
+ * initialize the object's camera fields (+0x2700.. block). */
 void resetCarPoseAndInitCameraFields(void *object) {
-    /* Initialize the object: run the shared transform/state setup path, then its type-specific field initialization. */
     resetCarToSavedPose();
     initCameraFields(object);
 }
