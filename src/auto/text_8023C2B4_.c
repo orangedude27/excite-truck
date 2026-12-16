@@ -17,7 +17,7 @@ typedef struct { s32 w[5]; } Fn8023C55C_Rec;
 
 /* Menu callback: hide UI group 0x1F when the nearby-racer score flag
  * (fn_8027AA48) is off, so that overlay is not left on screen. */
-void fn_8023C2B4(void) {
+void hideDetailPanelUnlessAlternateMode(void) {
     if (fn_8027AA48() == 0) {
         hideActiveWindowGroup(0x1F);
     }
@@ -106,7 +106,7 @@ extern s32 lbl_8055BAB8;
 extern s32 lbl_8055BAC0;
 extern s32 fn_8023C2E4(void *);
 extern s32 uiAnimeScriptGetSetValue(void *);
-extern void fn_8023C2B4(void);
+extern void hideDetailPanelUnlessAlternateMode(void);
 extern s32 fn_8023C3CC(void);
 extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
@@ -172,7 +172,7 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 
     menu.entries[6].type = 8;
     menu.entries[6].label = &lbl_8055BAC0;
-    menu.entries[6].value = (void *)fn_8023C2B4;
+    menu.entries[6].value = (void *)hideDetailPanelUnlessAlternateMode;
     menu.entries[6].flags = 0;
     menu.entries[6].id = 0;
 
@@ -229,7 +229,7 @@ void fn_8023C55C(void *arg0) {
     data[23] = 2;
     data[26] = 8;
     data[25] = (s32)&lbl_8055BAC0;
-    data[27] = (s32)fn_8023C2B4;
+    data[27] = (s32)hideDetailPanelUnlessAlternateMode;
     data[28] = 0;
     data[29] = 0;
     data[30] = s[0];
