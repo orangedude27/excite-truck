@@ -74,7 +74,7 @@ typedef struct RoadObject {
 #define Mem_freeArray       freeNewArrayBlock
 extern int lbl_802FAB40[];
 extern void fn_802C21B8(void), fn_802C28C0(void), DrawList_ResetAndBeginMode2(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
-extern void fn_802CADD0(int,int), gxLoadTexMtx(int,void*,...);
+extern void bindTextureSlotToUnit(int,int), gxLoadTexMtx(int,void*,...);
 extern void drawCpuLightIndexedMode0(int,int,void*,int), drawCpuLightIndexedMode1(int,int,void*,int);
 int isResourceRegistered(void);
 extern double cos(double);
@@ -1869,8 +1869,8 @@ unsigned int fn_802BB0FC(int a, int b)
         fn_802C28C0();
         DrawList_ResetAndBeginMode2();
         fn_802DC278();
-        fn_802CADD0(entry->state, 1);
-        fn_802CADD0(((int (*)(void)) fn_802C21B8)(), 2);
+        bindTextureSlotToUnit(entry->state, 1);
+        bindTextureSlotToUnit(((int (*)(void)) fn_802C21B8)(), 2);
         matrix = *((RenderMatrix *) lbl_802FAB40);
         ((void (*)(int, void *)) gxLoadTexMtx)(2, &matrix);
         node = entry->nodes;
@@ -1898,8 +1898,8 @@ unsigned int fn_802BB0FC(int a, int b)
           node = node->next;
         }
 
-        fn_802CADD0(-1, 1);
-        fn_802CADD0(-1, 2);
+        bindTextureSlotToUnit(-1, 1);
+        bindTextureSlotToUnit(-1, 2);
         fn_802DC27C();
         DrawList_RestoreNormalMode();
         break;
@@ -1963,8 +1963,8 @@ void fn_802BB3B8(int a, int b) {
             fn_802DC134(); DrawList_RestoreNormalMode();
         break; } case 2: {
             fn_802C28C0(); DrawList_ResetAndBeginMode2(); fn_802DC278();
-            fn_802CADD0(entry->state,1);
-            fn_802CADD0(((int (*)(void))fn_802C21B8)(),2);
+            bindTextureSlotToUnit(entry->state,1);
+            bindTextureSlotToUnit(((int (*)(void))fn_802C21B8)(),2);
             matrix = *(RenderMatrix *)lbl_802FAB40;
             ((void (*)(int,void *))gxLoadTexMtx)(2,&matrix);
             node = entry->nodes;
@@ -1985,7 +1985,7 @@ void fn_802BB3B8(int a, int b) {
                 }
                 node = node->next;
             }
-            fn_802CADD0(-1,1); fn_802CADD0(-1,2); fn_802DC27C(); DrawList_RestoreNormalMode();
+            bindTextureSlotToUnit(-1,1); bindTextureSlotToUnit(-1,2); fn_802DC27C(); DrawList_RestoreNormalMode();
         break; } }
         continue;
 clear_nodes:

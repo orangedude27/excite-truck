@@ -16,7 +16,7 @@ extern int fn_802B1BE4(void *);
 extern void fn_802B1BEC(void);
 extern void fn_802B1758(void *);
 extern int setViewRangeEnabled(int);
-extern void fn_802CADD0(int, int);
+extern void bindTextureSlotToUnit(int, int);
 extern int __AXGetStackHead_802BC30C(int);
 extern void fn_802C28C0(void);
 extern void DrawList_ResetAndBeginMode2();
@@ -733,13 +733,13 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
         for (slotGroupIndex = 0; slotGroupIndex < fn_802B1AF0((char *)materialSet + 0xC); slotGroupIndex++) {
             objEntry = fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 4;
             if (gDebugAltDrawPath != 0) {
-                fn_802CADD0(*(int *)(fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 0x7C), 1);
-                fn_802CADD0(__AXGetStackHead_802BC30C(slotGroupIndex), 2);
+                bindTextureSlotToUnit(*(int *)(fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 0x7C), 1);
+                bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 2);
             } else {
                 for (objEntryIndex = 0; objEntryIndex < fn_802B1B38((void *)objEntry); objEntryIndex++) {
-                    fn_802CADD0(*(int *)fn_802B1B40((int *)objEntry, objEntryIndex), objEntryIndex + 1);
+                    bindTextureSlotToUnit(*(int *)fn_802B1B40((int *)objEntry, objEntryIndex), objEntryIndex + 1);
                 }
-                fn_802CADD0(__AXGetStackHead_802BC30C(slotGroupIndex), 3);
+                bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 3);
             }
             cacheBase = fn_802B1B28((int *)((char *)materialSet + 0x318), 0);
             cacheCount = fn_802B1BE4((char *)materialSet + 0x318);
@@ -758,13 +758,13 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                 }
             }
             if (gDebugAltDrawPath != 0) {
-                fn_802CADD0(-1, 1);
-                fn_802CADD0(-1, 2);
+                bindTextureSlotToUnit(-1, 1);
+                bindTextureSlotToUnit(-1, 2);
             } else {
                 for (cacheBase = 0; cacheBase < fn_802B1B38((void *)objEntry); cacheBase++) {
-                    fn_802CADD0(-1, cacheBase + 1);
+                    bindTextureSlotToUnit(-1, cacheBase + 1);
                 }
-                fn_802CADD0(-1, 3);
+                bindTextureSlotToUnit(-1, 3);
             }
         }
         CpuLight_ResetFrameState();

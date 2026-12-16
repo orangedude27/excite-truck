@@ -4,7 +4,7 @@
 // auto/text_802DD430_.c pending a promotion pass.
 #include "revolution/GX/GXHardware.h"
 extern void GXSetAlphaCompare(int, unsigned char, int, unsigned char, int);
-extern void fn_802CADD0(int, int);
+extern void bindTextureSlotToUnit(int, int);
 extern void GXSetupCpuLightTevPipeline(void);
 extern void *lbl_8055FEB4;
 extern unsigned char lbl_8055FEB0, lbl_8055FEB9, lbl_8055FEBB, gAlphaCompareRef;
@@ -613,7 +613,7 @@ void drawCpuLightIndexedMode1(int positionArray, int vertexCount, unsigned short
 /* Prepare the CPU-light draw state for one draw mode: reset the cached GX state and texture matrix, bind the mode's texture to unit 1, load the two CPU-light textures into texmaps 0/1, set alpha compare to always-pass, and configure the two-stage TEV/blend pipeline. */ void cpulightSetupDrawForMode(int drawMode) {
     cpulightResetGxCache();
     loadCpuLightTexMtxScaled();
-    fn_802CADD0(drawMode, 1);
+    bindTextureSlotToUnit(drawMode, 1);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, GX_TEXMAP0);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[1] + 0x24, GX_TEXMAP1);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
@@ -740,7 +740,7 @@ int sampleCpuLightTexelPair(int x, unsigned int y) {
     return result;
 }
 
-extern void fn_802CADD0(int, int);
+extern void bindTextureSlotToUnit(int, int);
 extern void GXLoadPosMtxImm(float (*)[4], unsigned int);
 extern void GXCallDisplayList(void *, unsigned int);
 extern void PSMTXScale(float (*)[4], float, float, float);
@@ -774,7 +774,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     
     cpulightResetGxCache();
     lbl_8055FEB4 = 0;
-    fn_802CADD0(arg1, 1);
+    bindTextureSlotToUnit(arg1, 1);
     buildViewXform();
     base = gCpuLightTextures;
     tex1 = base[1];
@@ -893,7 +893,7 @@ void fn_802DC8B4(void)
     *((int *) (gCpuLightBillboardBatch + 4)) = 0;
     *((void **) (gCpuLightBillboardBatch + 0x214)) = 0;
   }
-  fn_802CADD0(-1, 1);
+  bindTextureSlotToUnit(-1, 1);
   CpuLight_InvalidatePositionArray();
 }
 #pragma pop
@@ -1107,7 +1107,7 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
     lbl_8055D148 = texScale;
     cpulightResetGxCache();
     if (texSlot1 != -2) {
-        fn_802CADD0(texSlot1, 1);
+        bindTextureSlotToUnit(texSlot1, 1);
     }
     cpulightSetupGxForMode(2);
     if (indTexSlot != -2) {
@@ -1163,7 +1163,7 @@ void CpuLight_EndIndirectPass(void) {
 #define indirectPassRunning lbl_8055FEC0
 #define ClearIndTexMtxFlag gxClearIndTexMtxFlag /* gRenderRequest[13]: indirect tex matrix loaded */
 #define ForgetPositionArray CpuLight_InvalidatePositionArray /* cached position array + vertex count */
-#define BindTextureSlot fn_802CADD0 /* (texture handle, texcoord slot) */
+#define BindTextureSlot bindTextureSlotToUnit /* (texture handle, texcoord slot) */
 #define NO_TEXTURE (-1) /* BindTextureSlot's "clear this slot" handle */
 #define TEXCOORD_SLOT_INDIRECT 1 /* the slot the indirect pass' texture sits in */
 
