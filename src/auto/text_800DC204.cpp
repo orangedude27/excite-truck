@@ -194,7 +194,7 @@ extern "C" void MEMFreeToAllocator(s32, void* = 0);
 extern "C" s32 lbl_8055DDF0;
 extern "C" const char lbl_8031F728[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-extern "C" s32 fn_800D4428(void);
+extern "C" s32 constructAnimTransformBasic(void);
 extern "C" int strncmp(const char *, const char *, unsigned int);
 struct AlphaColor { u8 r, g, b, a; };
 /* Pane+0x28 is the pane's nw4hbm::lyt::Material: Pane::FindMaterialByName compares
@@ -1230,7 +1230,7 @@ extern "C" void *CreateAnimTransform__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16Re
             case 0x524C5450: case 0x524C4D43: case 0x524C414E: case 0x524C5041:
             case 0x524C5643: case 0x524C5453: case 0x524C5649: {
                 void *obj=(void *)MEMAllocFromAllocator(lbl_8055DDF0,0x20);
-                if (obj) obj=(void *)fn_800D4428();
+                if (obj) obj=(void *)constructAnimTransformBasic();
                 else { Warning__Q26nw4hbm2dbFPCciPCce(msg,0x2F,msg+0xC8); obj=0; }
                 if (obj) {
                     ((void (*)(void *,void *,void *))(*(void ***)obj)[3])(obj,block,accessor);

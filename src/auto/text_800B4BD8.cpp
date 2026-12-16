@@ -22765,7 +22765,7 @@ extern "C" char lbl_8031F168[];
 /* Construct an nw4r::lyt::AnimTransformBasic: install the vtable at +0 and
  * zero all fields, except the animation frame at +0x10 which starts at the
  * default value held in lbl_80560E60 (0.0f). */
-extern "C" void fn_800D4428(void *self) {
+extern "C" void constructAnimTransformBasic(void *self) {
     f32 initialFrame = lbl_80560E60;
     char *vtable = lbl_8031F168;
     s32 zero = 0;
