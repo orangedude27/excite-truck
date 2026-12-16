@@ -4484,7 +4484,7 @@ BOOL hcisu_h2_open(tHCI_CFG *pHciConfig) {
     return result;
 }
 
-void fn_8006F220(void) {
+void hcisu_h2_transport_close(void) {
     /* Close the HCI-H2 USB transport: mark the control block inactive, close
        the USB device, then run the final transport cleanup. */
     hcisu_h2_cb.at_0x1E = 0;
