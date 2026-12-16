@@ -209,7 +209,7 @@ extern f32 lbl_80561A30;
  * trigger in the master's array so firePendingTriggers may fire them again.  The array
  * base is at +0x8 and the number of triggers in use at +0xC, each trigger being
  * 0x28 bytes. */
-void fn_80171A4C(void *triggerMaster) {
+void resetTriggerFiredFlags(void *triggerMaster) {
     #pragma scheduling invalid_target
     int offset;
     int count;
