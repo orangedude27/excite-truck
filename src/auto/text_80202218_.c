@@ -61,7 +61,7 @@ extern int mrModelCreateFromPath(int, int, int);
 #pragma dont_inline on
 /* Selects the modpool index-search radius passed as the base to computeWrappedModPoolSlotIndex:
  * the single-racer radius when there is exactly one racer, else the default. */
-int getModPoolSearchRadius(void) {
+/* Returns the modpool index-search radius: the single-racer radius when exactly one racer is present, otherwise the default radius. */ int getModPoolSearchRadius(void) {
     int racerCount = GetRacerCount();
     if (racerCount == 1) {
         return gModPoolRadiusSingleRacer;
