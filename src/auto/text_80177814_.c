@@ -1619,8 +1619,8 @@ void fn_801795B0(void) {
 #undef ClearReplayFlag
 }
 
-/* Register vehicle in the global object table at objIndex. Player/racer vehicles
- * (type 0x50 at +0x1F0) are also indexed by their player slot (+0x260 & 3) in
+/* Register vehicle in the global object table (registeredObjects) at objIndex. Player/racer
+ * vehicles (type 0x50 at +0x1F0) are also indexed by their player slot (+0x260 & 3) in
  * lbl_80430590 so they can be looked up by split-screen player. */
 void registerVehicleInObjectTable(void *vehicle, int objIndex) {
     ((void **)registeredObjects)[objIndex] = vehicle;
