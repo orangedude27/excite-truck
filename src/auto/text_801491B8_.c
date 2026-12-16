@@ -4818,7 +4818,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 /* Returns a mode-dependent tuning value: 5.0 when the record count is 2, 9.0 otherwise. */
-f32 fn_8015454C(void) {
+f32 getRecordLayoutValue(void) {
     if (getRecordEntryCount() == 2) return sTwoPlayerLayoutValue;
     return sDefaultLayoutValue;
 }
