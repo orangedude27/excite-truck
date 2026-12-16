@@ -52,7 +52,7 @@ struct ModelIdList {
     s32 count;
 };
 
-extern int lbl_8055B410;
+extern int gModPoolRadiusDefault;
 extern int gModPoolRadiusSingleRacer;
 extern int GetRacerCount(void);
 extern int isResourceRegistered(void);
@@ -66,7 +66,7 @@ int getModPoolSearchRadius(void) {
     if (racerCount == 1) {
         return gModPoolRadiusSingleRacer;
     }
-    return lbl_8055B410;
+    return gModPoolRadiusDefault;
 }
 #pragma pop
 
