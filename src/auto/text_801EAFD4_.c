@@ -18,7 +18,7 @@ public:
     virtual void p4(); virtual void p5(); virtual void setVisible(s32);
 };
 #pragma cplusplus reset
-extern char lbl_8033A048[];
+extern char gModelNodeReleaseVtable[];
 extern char lbl_80339E88[];
 extern s32 *gEBSceneContext;
 extern s32 gParamModelHandle;
@@ -494,10 +494,10 @@ void fn_801EB820(void) {
 }
 
 #pragma dont_inline on
-/* Walk the node tree rooted at node using a dispatch context whose vtable is lbl_8033A048. */
+/* Walk the node tree rooted at node using a dispatch context whose vtable is gModelNodeReleaseVtable. */
 void dispatchSceneNodes(s32 node) {
     s32 dispatchVtable;
-    dispatchVtable = (s32)lbl_8033A048;
+    dispatchVtable = (s32)gModelNodeReleaseVtable;
     ((s32 (*)(s32, s32 *))visitSceneNodes)(node, &dispatchVtable);
 }
 
