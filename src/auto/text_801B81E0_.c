@@ -695,10 +695,10 @@ int modeTimerPastIntro(void) {
 
 extern float modeTimer;
 extern float lbl_8056274C;
-extern void fn_801CB6B4(int, int, int);
+extern void checkAwardGate(int, int, int);
 /* Callback adapter: ignores its user-data pointer and forwards the id and event id to the event gate with event category 2. */
 void fn_801B8A10(void* context, int id, int eventId) {
-    fn_801CB6B4(id, eventId, 2);
+    checkAwardGate(id, eventId, 2);
 }
 
 #pragma cplusplus on

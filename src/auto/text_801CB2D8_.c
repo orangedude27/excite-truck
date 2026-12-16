@@ -248,7 +248,7 @@ done:
     return;
 }
 #pragma scheduling on
-void fn_801CB6B4(void) {
+void checkAwardGate(void) {
     /* Gate check shared by the neighbouring event dispatchers: probe the flag from isBootOption400Set,
        and only when it is clear probe isChallengeTaskActive; no action follows either result. */
     if (isBootOption400Set() == 0) {

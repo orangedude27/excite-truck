@@ -800,7 +800,7 @@ void fn_801B157C(void *state, s32 eventId) {
        and, when event dispatch is enabled, notify the event system with its id. */
     p->active = 1;
     p->timer = sCurrentGameTime;
-    if (sDeityMode) fn_801CB6B4(p->id, eventId, 2);
+    if (sDeityMode) checkAwardGate(p->id, eventId, 2);
 }
 
 extern void fn_8000D7F8(s32, f32);
