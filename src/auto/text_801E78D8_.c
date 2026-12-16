@@ -1178,7 +1178,7 @@ void setRacePhase(void *phase) {
 }
 /* Scale the global unit direction (windDirection[0..2]) by its stored magnitude
  * (windDirection[3]) and write the resulting 3D vector to outVec. */
-void getWindVector(float *outVec) {
+/* Scale the global unit wind direction by its stored magnitude and write the 3D vector to outVec. */ void getWindVector(float *outVec) {
     float magnitude = windDirection[3];
     outVec[0] = windDirection[0] * magnitude;
     outVec[1] = windDirection[1] * magnitude;
