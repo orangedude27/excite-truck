@@ -251,7 +251,7 @@ void heapNoopHook(void) {
 }
 
 /* Increment the persistent call counter; on wraparound to zero, invoke fn_80127954 (the elapsed-time refresh callback). */
-void fn_801279B8(void) {
+void tickFrameCounter(void) {
     if (++lbl_8055DF34 != 0) {
         return;
     }
