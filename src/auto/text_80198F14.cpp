@@ -6212,7 +6212,7 @@ extern "C" void fn_801A47B0(s32* offsetPtr, s32 base) {
 /* CollisionGroup::enableAll: mark every solid in the group active by setting
  * the byte at +0x40 of each entry pointer in the group's array to 1.
  * The group holds a count at +0 and a pointer to the solid array at +4. */
-extern "C" void enableAllCollisionGroup(void* group) {
+/* Set the active byte (+0x40) of every solid in the collision group's array to 1. */ extern "C" void enableAllCollisionGroup(void* group) {
     s32 offset;
     s32 index;
     index = 0;
