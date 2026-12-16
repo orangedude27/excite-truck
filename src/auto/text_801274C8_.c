@@ -62,6 +62,8 @@ extern u64 gProfilerTotalUs;
 extern u64 gProfilerLastSampleUs;
 extern u64 KERNEL_GetTimeUs(void);
 
+#pragma push
+#pragma scheduling 603
 #pragma dont_inline on
 s32 fn_801274C8(void) {
     register u8 *base = gProfilerChannels;
@@ -74,6 +76,7 @@ s32 fn_801274C8(void) {
     }
     return (s32)p;
 }
+#pragma pop
 #pragma push
 #pragma scheduling 603
 /* Initializes the profiler: clears the channel table and index buffer, takes the first time
