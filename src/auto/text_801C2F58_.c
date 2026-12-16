@@ -78,7 +78,7 @@ extern void loadSelectedInterludeFile(void);
 extern void captureMatrixAndOpenTextEntry(void);
 extern void fn_801C6E40(void);
 extern void fn_801C80E8(void);
-extern void fn_801C811C(void);
+extern void debugSelectTimelineEventType4(void);
 extern void consoleSetInterludeIndex(void);
 extern void moveTimelineSelectionUp(void);
 extern void moveTimelineSelectionDown(void);
@@ -2407,7 +2407,7 @@ void fn_801C80E8(void) {
 
 /* Debug-menu callback for the type-4 timeline event item: select event type 4,
  * load its default float bounds, and open the on-screen text field for editing. */
-void fn_801C811C(void) {
+void debugSelectTimelineEventType4(void) {
     lbl_8055E854 = 4;
     lbl_8055E860 = lbl_805629B4;
     lbl_8055E85C = lbl_80562970;
@@ -2994,7 +2994,7 @@ void fn_801C855C(void)
   items[3].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
   items[4].name = (void *) (base + 0x888);
-  items[4].callback = (void *) fn_801C811C;
+  items[4].callback = (void *) debugSelectTimelineEventType4;
   items[4].id = 0x1b;
   items[4].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
