@@ -8,6 +8,8 @@ extern s32 lbl_8042FB10[];
 extern s32 lbl_8055E198;
 extern s32 lbl_8055E19C;
 extern s32 lbl_8055E1A0;
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
 void fn_8013CAB4(void) {
     s32 w;
     s32 v;
@@ -25,3 +27,5 @@ void fn_8013CAB4(void) {
     *(volatile s32 *)&lbl_8055E198 = w;
     *(volatile s32 *)&lbl_8055E1A0 = w;
 }
+#pragma opt_dead_assignments reset
+#pragma opt_propagation reset
