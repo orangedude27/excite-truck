@@ -2,7 +2,20 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 __declspec(section ".sdata") extern char lbl_8055F238[];
-extern char lbl_80498890[];
+int lbl_80498890[5] = {0};
+static int sDtorLink_804988A4[3] = {0};
+static struct SaveInterface {
+    char *f0;
+    char *f4;
+    int f8;
+    int fC;
+    int f10;
+    int f14;
+    float f18;
+    char f1C;
+    char f1D;
+    int f20;
+} sSaveInterface_804988B0 = {0};
 extern char lbl_80342FD0[];
 extern char lbl_80342FEC[];
 extern float menuTextZero;
@@ -11,28 +24,29 @@ extern void *gSaveInterface;
 extern void fn_8000D838(void *);
 extern void destroySaveInterface(void);
 extern void __register_global_object(void *, void *, void *);
+
+#pragma push
+#pragma scheduling 603
+#pragma opt_propagation off
 void fn_8024512C(void) {
-    char *base;
-    char *obj;
-    base = lbl_80498890;
     fn_8000D838(lbl_8055F238);
-    obj = base + 0x20;
-    *(float *)(obj + 0x18) = menuTextZero;
-    *(int *)(base + 0x0) = 0;
-    *(int *)(base + 0x8) = 0;
-    *(int *)(base + 0x4) = 0x7B;
-    *(int *)(base + 0xC) = 0;
-    *(int *)(base + 0x10) = 0;
+    lbl_80498890[0] = 0;
+    lbl_80498890[2] = 0;
+    lbl_80498890[1] = 0x7B;
+    lbl_80498890[3] = 0;
+    lbl_80498890[4] = 0;
     lbl_8055F240 = 0x7F000000;
-    *(char **)(base + 0x20) = lbl_80342FD0;
-    *(char **)(obj + 4) = lbl_80342FEC;
-    *(int *)(obj + 8) = 0;
-    *(int *)(obj + 0xC) = 0;
-    *(int *)(obj + 0x10) = 0;
-    *(int *)(obj + 0x14) = 0;
-    gSaveInterface = obj;
-    *(char *)(obj + 0x1C) = 0;
-    *(char *)(obj + 0x1D) = 0;
-    *(int *)(obj + 0x20) = 0;
-    __register_global_object(obj, destroySaveInterface, base + 0x14);
+    sSaveInterface_804988B0.f0 = lbl_80342FD0;
+    sSaveInterface_804988B0.f4 = lbl_80342FEC;
+    sSaveInterface_804988B0.f8 = 0;
+    sSaveInterface_804988B0.fC = 0;
+    sSaveInterface_804988B0.f10 = 0;
+    sSaveInterface_804988B0.f14 = 0;
+    sSaveInterface_804988B0.f18 = menuTextZero;
+    gSaveInterface = &sSaveInterface_804988B0;
+    sSaveInterface_804988B0.f1C = 0;
+    sSaveInterface_804988B0.f1D = 0;
+    sSaveInterface_804988B0.f20 = 0;
+    __register_global_object(&sSaveInterface_804988B0, destroySaveInterface, sDtorLink_804988A4);
 }
+#pragma pop
