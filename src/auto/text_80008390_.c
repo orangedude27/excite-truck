@@ -84,7 +84,7 @@ extern void updateUiAnimationClock(s32);
 extern void startDspIfIdle(void);
 extern s32 getOverlayFadeValue(void);
 extern s32 SoundTest_keyToCommand(s32);
-extern s32 fn_80008F68(s32);
+extern s32 isSoundTestModeCommand(s32);
 extern void fn_8026DDD8(s32);
 extern void selectNextFreeCarSlot(s32);
 extern void fn_801E882C(void);
@@ -514,7 +514,7 @@ void updateReplayOverlay(s32 inputAction) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_80008F68(s32 command) {
+s32 isSoundTestModeCommand(s32 command) {
     /* Sound-test command filter: true for 0x15 and the 2..5 audio-mode/flag commands. */
     switch (command) {
     case 0x15:
@@ -926,7 +926,7 @@ skip16:
             if (getOverlayFadeValue() != 0) {
                 var15 = 0;
                 var15 = SoundTest_keyToCommand((unsigned short)var15);
-                if (var15 != 0 && fn_80008F68(var15) == 0) {
+                if (var15 != 0 && isSoundTestModeCommand(var15) == 0) {
                     s32 cur = p27[1];
                     if (cur - *(s32 *)(p28 + 8) >= 0xBB8) {
                         if (cur - *(s32 *)(p28 + 4) >= 0x258)
