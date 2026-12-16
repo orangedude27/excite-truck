@@ -27,7 +27,7 @@ extern char gFixedViewMode;
 
 #pragma dont_inline on
 /* Convert the stored field-of-view angle (lbl_80562E38, 61.5 degrees) to radians and cache it in gCachedFovRadians for the camera projection setup. */
-void fn_801EA1FC(void) {
+void cacheDefaultFovRadians(void) {
     f32 angleRadians = lbl_80562E38;
     angleRadians = lbl_80562E3C * angleRadians;
     gCachedFovRadians = angleRadians;
@@ -60,7 +60,7 @@ void refreshCameraProjectionForPlayer(s32 playerIndex, f32 fov) {
 #pragma dont_inline reset
 /* Recompute the derived scale, then refresh the projection/FOV view parameters with the fixed near/far/fov constants. */
 void setupSceneCameraProjection(void) {
-    fn_801EA1FC();
+    cacheDefaultFovRadians();
     setCameraProjection(fixedNearPlane, lbl_80562E48, lbl_80562E4C);
 }
 void fn_801EA318(void) {
