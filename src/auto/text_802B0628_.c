@@ -1006,12 +1006,12 @@ void fn_802B1BF0(void *pointBuffer, void *outPoint, int index) {
 }
 
 int fn_802B1C14(void *layerSet) {
-    // Return the number of water layers in a layer set (paired with fn_802B1C1C).
+    // Return the number of water layers in a layer set (paired with getWaterLayerName).
     return ((int *)layerSet)[4];
 }
 
 extern char gUnknownLayerName[];
-void *fn_802B1C1C(void *layerSet, int layerIndex) {
+void *getWaterLayerName(void *layerSet, int layerIndex) {
     /* Return the name string of a water layer in the set, or "<unknown>" when the index is out of range. */
     if (layerIndex >= 0 && layerIndex < ((int *)layerSet)[4]) {
         return *(void **)((char *)((int *)layerSet)[3] + layerIndex * 0x80 + 0x70);

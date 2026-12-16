@@ -1640,7 +1640,7 @@ extern "C" void setupBrushColumn(void) {
 #pragma cplusplus reset
 
 extern "C" s32 fn_802B1C14(s32);
-extern "C" s32 fn_802B1C1C(s32, s32);
+extern "C" s32 getWaterLayerName(s32, s32);
 __declspec(section ".sdata") extern const char lbl_8055CEB0[];
 /* Debug overlay: rebuild the water-layer list in the "tedash.val" debug panel.
  *
@@ -1653,7 +1653,7 @@ __declspec(section ".sdata") extern const char lbl_8055CEB0[];
  * sRefSeconds is a pair of seconds: [1] a base stamp and [0] the reference
  * time stampReferenceTime() stores.  While (now - [1]) is still under [0] the panel
  * lists every water layer of the current entry ("layer:%d" plus the name
- * fn_802B1C1C() answers), each pushed down one more row step -- or "No Layers"
+ * getWaterLayerName() answers), each pushed down one more row step -- or "No Layers"
  * when the entry has none.  Past that window only the selected layer
  * (lbl_8055FA28) is shown. */
 s32 rebuildDebugWaterLayerList(void) {
@@ -1734,7 +1734,7 @@ s32 rebuildDebugWaterLayerList(void) {
             while (i < fn_802B1C14(layerSet)) {
                 ((void (*)(void *, s32, const char *, ...))boundedSprintf)(label, 0x20, kLayerFormat, i);
                 row.name = label;
-                formatDebugTextEntry(&row, kFormatS, fn_802B1C1C(layerSet, i));
+                formatDebugTextEntry(&row, kFormatS, getWaterLayerName(layerSet, i));
                 *(f32 *)((u8 *)&row + 8) += rowStep;
                 i++;
             }
@@ -1742,7 +1742,7 @@ s32 rebuildDebugWaterLayerList(void) {
     } else {
         /* Settled: only the layer the drop-down selected. */
         void *entry = ((void *(*)(void))getCurrentMaterialSet)();
-        hudSetEntryText(&row, kFormatS, fn_802B1C1C(*(s32 *)((u8 *)entry + 4), kSelectedLayer));
+        hudSetEntryText(&row, kFormatS, getWaterLayerName(*(s32 *)((u8 *)entry + 4), kSelectedLayer));
     }
 
 #undef kLayerDropdown
