@@ -4,14 +4,14 @@
 extern void shutdownEBSceneContext(void);
 extern void stepEBWithoutScene(void);
 extern void stepEBScene(void);
-extern void fn_801EBEF4(float);
+extern void setRenderScaleXSquared(float);
 extern void loadEBResource(void *);
 extern const float sTrackGrfDefaultScale;
 extern char sTrackGrfResourceName[];
 #pragma scheduling on
 /* Initialize the track.grf resource by setting its default EB scale to 2.0 and loading "track.grf". */
 void initTrackGrfResource(void) {
-    fn_801EBEF4(sTrackGrfDefaultScale);
+    setRenderScaleXSquared(sTrackGrfDefaultScale);
     loadEBResource(sTrackGrfResourceName);
 }
 

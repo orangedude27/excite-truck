@@ -842,7 +842,7 @@ extern f32 gClipPlaneScale;
 extern void fn_802B0144(void);
 void fn_801EB634_keep(void);
 /* Store the square of scale into the first of the two global render scale factors. */
-void fn_801EBEF4(f32 scale) {
+void setRenderScaleXSquared(f32 scale) {
     gRenderScaleFactors[0] = scale * scale;
 }
 
