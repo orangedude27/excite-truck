@@ -269,7 +269,7 @@ extern "C" void *allocAsyncResource(u32 size, void *name) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void primeAsyncResourcePool(void) {
+/* Prime the shared fixed-size pool: grab one 0x18-byte "baz" element (creating the pool if needed) and push it back onto its free list. */ extern "C" void primeAsyncResourcePool(void) {
     /* Prime the shared fixed-size pool: grab one 0x18-byte element (creating the pool if needed) and push it back onto its free list. */
     void *element = allocAsyncResource(0x18, &sAsyncResourceBaz);
     objectPoolFree(sAsyncResourcePool, element);
