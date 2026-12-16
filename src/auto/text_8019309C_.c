@@ -132,7 +132,7 @@ public:
 #pragma cplusplus reset
   
   extern char lbl_8055A4B8[8]; /* "console" */
-extern float lbl_80562178, lbl_8056217C, lbl_8055E558;
+extern float lbl_80562178, lbl_8056217C, gAiRemainingWeightMin;
 extern float sAIEaseStep, lbl_8056224C;
 extern void applyPhysicsImpulse(void *, float *, float *, float);
 extern void fn_80193D30(void *);
@@ -239,7 +239,7 @@ f32 lerpByRemainingFraction(f32 numerator, f32 from, f32 to, f32 denominator) {
 /* Return 1 - numerator/denominator, clamped between a minimum weight and 1. */
 float clampRemainingFraction(float numerator, float denominator) {
 #define kOne gLevelMax
-#define kMinWeight lbl_8055E558
+#define kMinWeight gAiRemainingWeightMin
     float t = kOne - numerator / denominator;
     float minWeight = kMinWeight;
     t = (kOne < t) ? kOne : t;
@@ -599,7 +599,7 @@ public:
         lbl_8055E56C = getAiConfigFloat(table + 0x70, gLevelMax);
         lbl_8055E568 = getAiConfigFloat(table + 0x80, gLevelMax);
         lbl_8055E564 = getAiConfigFloat(table + 0x94, gLevelMax);
-        lbl_8055E558 = getAiConfigFloat(table + 0xA4, lbl_8056215C);
+        gAiRemainingWeightMin = getAiConfigFloat(table + 0xA4, lbl_8056215C);
         getAiConfigFloat(table + 0xB4, gLevelMax);
         lbl_8055E544 = gLevelMax;
         sShakeOffsetMin = getAiConfigFloat(table + 0xC4, lbl_80562184);
