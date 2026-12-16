@@ -5,11 +5,11 @@
 extern s32 fn_8000D838(void *);
 struct S8013 { char pad[0x240]; s32 entryCount; };
 extern struct S8013 lineInfoCache;
-extern s32 lbl_8055E178;
+extern s32 lineInfoCacheDtorNode;
 #pragma scheduling invalid_target
 void resetLineInfoCache(void) {
     /* Reset the line-info resource cache: register its static destructor node, then clear its entry count. */
-    fn_8000D838(&lbl_8055E178);
+    fn_8000D838(&lineInfoCacheDtorNode);
     lineInfoCache.entryCount = 0;
 }
 #pragma scheduling on
