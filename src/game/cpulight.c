@@ -452,11 +452,9 @@ void enableCpuLighting(void) {
 void disableCpuLighting(void) {
     /* Disable CPU lighting: reinitialize the GX/TEV render state, reset TEV stage 0's
      * constant-alpha selector, and clear the CPU-lighting enabled flag. */
-#define gCpuLightEnabled gCpuLightEnableFlag
     gxInitRenderState();
     GXSetTevKAlphaSel(0, 0);
-    gCpuLightEnabled = 0;
-#undef gCpuLightEnabled
+    gCpuLightEnableFlag = 0;
 }
 
 #pragma dont_inline on
