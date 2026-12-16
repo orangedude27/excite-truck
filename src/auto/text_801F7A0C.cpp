@@ -723,7 +723,7 @@ extern "C" const f32 sOneInchInMeters;
 
 extern "C" const char lbl_8033B018[];
 /* Returns nonzero when `typeName` is the "animation" object type, compared case-insensitively. */
-extern "C" s32 fn_801F812C(const char *typeName) {
+extern "C" s32 isAnimationObjectType(const char *typeName) {
     return stricmp(typeName, lbl_8033B018) == 0;
 }
 
