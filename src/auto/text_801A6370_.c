@@ -50,7 +50,7 @@ float fn_801A6390(int arg0, int arg1) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-float fn_801A63C4(int endTick, int startTick) {
+float tickGapToTime(int endTick, int startTick) {
     /* Elapsed time between two tick stamps: fn_801A6390 turns the gap into
        seconds on one time base, then this rescales onto the spline's time base. */
     return (lbl_80562428 * fn_801A6390(endTick, startTick)) / lbl_8056241C;
@@ -404,13 +404,13 @@ extern "C" void fn_801A69F4(void *arg0, float *arg1)
   double yden;
   char *temp;
   temp = p + 0x2700;
-  a0 = fn_801A63C4(k, *((int *) ((*((char **) temp)) + 4)));
+  a0 = tickGapToTime(k, *((int *) ((*((char **) temp)) + 4)));
   t[0] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x1e)), *((float *) (p + 0x2708)), *((float *) (p + 0x272c)), a0);
   t[1] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x22)), *((float *) (p + 0x270c)), *((float *) (p + 0x2730)), a0);
   t[2] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x26)), *((float *) (p + 0x2710)), *((float *) (p + 0x2734)), a0);
-  a = fn_801A63C4(*((int *) ((*((char **) (p + 0x2700))) + 0x51)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
-  b = fn_801A63C4(*((int *) ((*((char **) (p + 0x2700))) + 4)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
-  c = fn_801A63C4(k, *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
+  a = tickGapToTime(*((int *) ((*((char **) (p + 0x2700))) + 0x51)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
+  b = tickGapToTime(*((int *) ((*((char **) (p + 0x2700))) + 4)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
+  c = tickGapToTime(k, *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
   d = c + c;
   ab = a - b;
   ak = a - lbl_80562440;
@@ -732,14 +732,14 @@ extern "C" void fn_801A6C14(void *arg0)
 #pragma scheduling invalid_target
 /* Spherical interpolation of a move's rotation quaternion at the current time.
  * fromKey/toKey are animation keyframe records: +4 is the tick stamp and +0x2A
- * the four-float quaternion. fn_801A63C4 converts tick gaps to time, so the
+ * the four-float quaternion. tickGapToTime converts tick gaps to time, so the
  * ratio here is (elapsed from the earlier key) / (span between the two keys);
  * that 0..1 factor feeds fn_8012F57C's quaternion slerp into outQuat. */
 float slerpMoveRotation(int outQuat, const void *fromKey, void *toKey, int nowTick) {
     float blend;
     float span;
-    span = fn_801A63C4(*(int *)((char *)toKey + 4), *(const int *)((const char *)fromKey + 4));
-    blend = fn_801A63C4(nowTick, *(const int *)((const char *)fromKey + 4));
+    span = tickGapToTime(*(int *)((char *)toKey + 4), *(const int *)((const char *)fromKey + 4));
+    blend = tickGapToTime(nowTick, *(const int *)((const char *)fromKey + 4));
     blend /= span;
     fn_8012F57C(outQuat, (char *)fromKey + 0x2A, (char *)toKey + 0x2A, blend);
     return blend;
