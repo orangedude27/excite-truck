@@ -39,7 +39,7 @@ typedef struct UnkObj { UnkFunc2 *vtable; } UnkObj;
 /* Return the currently selected value from the gCarTable table, using the
    index that getVehicleSlotIndex reports for slot 0; callers treat it as the active
    vehicle identifier when gathering the garage's tunable parameters. */
-s32 getActiveVehicle(void) {
+/* Return the active (slot 0) vehicle's gCarTable entry, used as the garage tuning target. */ s32 getActiveVehicle(void) {
     return gCarTable[getVehicleSlotIndex(0)];
 }
 
