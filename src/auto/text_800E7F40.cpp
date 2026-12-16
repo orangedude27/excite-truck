@@ -4142,11 +4142,11 @@ extern "C" void fn_800E80B4(void) {
 }
 
 extern "C" void *__ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv(void *self, const void *bank);
-extern "C" void *initBankFileReader(void *reader, const void *bank) {
+/* Construct a BankFileReader over the given bank file, then clear its wave-file pointer (+0xC) so a later SetWaveFile() can supply it; returns the reader. */ extern "C" void *initBankFileReader(void *pReader, const void *pBankFile) {
     /* Construct a scratch BankFileReader over the bank file and clear its wave-file address field at +0xC. */
-    __ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv(reader, bank);
-    *(int *)((char *)reader + 0xC) = 0;
-    return reader;
+    __ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv(pReader, pBankFile);
+    *(int *)((char *)pReader + 0xC) = 0;
+    return pReader;
 }
 
 /* CodeWarrior deleting-dtor helper for nw4hbm snd: frees the element through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" int deleteSoundCppObject(int element, int flag) {
