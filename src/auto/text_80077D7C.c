@@ -2730,7 +2730,7 @@ extern BOOLEAN l2c_link_hci_disc_comp(UINT16, UINT8);
 
 #pragma cplusplus on
 #pragma cplusplus reset
-int btu_hcif_send_cmd(arg0)
+int btu_hcif_send_cmd_dup(arg0)
 void *arg0;
 {
     u8 *msg = (u8 *)arg0;
