@@ -1,7 +1,7 @@
 #include <types.h>
 
 /* Competitor table (see CompetitorTable below), inside the static race block
-   that starts at lbl_80435740. */
+   that starts at staticRaceBlock. */
 extern int lbl_80435780[];
 extern float getCompetitorScore(int, float *);
 extern void *getRaceResultByIndex(int);
@@ -27,7 +27,7 @@ extern signed char gResultsReady;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float lbl_80435740[];
+extern float staticRaceBlock[];
 extern const char lbl_80335980[];
 extern const char lbl_80335990[];
 extern const char lbl_803359AC[];
@@ -37,7 +37,7 @@ extern int operatorNewArray(int, const char *);
 extern int carTypeIsReal(int, void *);
 extern float lbl_80562574;
 extern void createRecordMgr(void);
-/* End-of-race bookkeeping.  One static block at lbl_80435740 holds
+/* End-of-race bookkeeping.  One static block at staticRaceBlock holds
  *   +0x000  one { score, spare } f32 pair per competitor (Pair8)
  *   +0x040  lbl_80435780: the competitor table (CompetitorTable)
  * and it points at the tables the race allocates on the heap:
@@ -586,7 +586,7 @@ void createRaceResultTables(Src *arg0)
   int *p;
   int *q;
   int i;
-  char *base = (char *) lbl_80435740;
+  char *base = (char *) staticRaceBlock;
   gResultsReady = 1;
   q = (int *) lbl_803359BC;
   do { p = (int *) operatorNew(0x24, lbl_80335980);
@@ -619,7 +619,7 @@ void createRaceResultTables(Src *arg0)
   gRaceResultTable = q;
   gRecordMgr = ((int (*)(void *)) createRecordMgr)(arg0); } while (0);
   {
-    Ent78 *dst = (Ent78 *) (((char *) lbl_80435740) + 0x40);
+    Ent78 *dst = (Ent78 *) (((char *) staticRaceBlock) + 0x40);
     int *dcount = (int *) (((char *) dst) + 0x3C0);
     *dcount = 0;
     for (i = 0; i < (*((int *) (((char *) arg0) + 0x3E0))); i++)
@@ -767,7 +767,7 @@ extern void logDeityStuffQualifyInfo(int, int, float);
 #pragma dont_inline on
 void fn_801AF6FC(void)
 {
-  register CompetitorTable *tbl = (CompetitorTable *) (((char *) lbl_80435740) + 0x40);
+  register CompetitorTable *tbl = (CompetitorTable *) (((char *) staticRaceBlock) + 0x40);
   register int mode;
   register unsigned int notTwo;
   register float *value;
@@ -800,7 +800,7 @@ void fn_801AF6FC(void)
   }
   if (mode == 1)
   {
-    value = (float *) lbl_80435740;
+    value = (float *) staticRaceBlock;
     for (dataIndex = 0; dataIndex < tbl->count; dataIndex++, value += 2)
     {
       value[0] = getCompetitorRaceTime(dataIndex, value + 1);
@@ -909,8 +909,8 @@ done:
 float getCompetitorScore(int competitorId, float *spareOut) {
     /* Read competitorId's {score, spare} pair from the static race block: return
        its score and, when spareOut is non-null, store its spare value there. */
-    if (spareOut != 0) *spareOut = *(float *)((char *)lbl_80435740 + 4 + (competitorId << 3));
-    return lbl_80435740[competitorId * 2];
+    if (spareOut != 0) *spareOut = *(float *)((char *)staticRaceBlock + 4 + (competitorId << 3));
+    return staticRaceBlock[competitorId * 2];
 }
 
 /* Allocate the 4-byte RecordMgr (operatorNew tag "RecordMgr") and run its constructor
@@ -928,7 +928,7 @@ void deleteRecordMgr(int recordMgr) { deleteAndFreeObject(recordMgr, 1); }
 extern int operatorNew(int, const char *);
 extern void initRecordMgr(int *);
 extern const char lbl_803359A0[];
-extern float lbl_80435740[];
+extern float staticRaceBlock[];
 
 void initRecordMgr(int *recordMgr) {
     /* RecordMgr constructor: clear the object's first field. */
@@ -970,7 +970,7 @@ void fn_801AFAB0(void) {
 extern int operatorNew(int, const char *);
 extern void initRecordMgr(int *);
 extern const char lbl_803359A0[];
-extern float lbl_80435740[];
+extern float staticRaceBlock[];
 extern int *gRaceResultTable;
 extern unsigned char *getCarRecord(int);
 extern int queryArenaMasterState(void);
