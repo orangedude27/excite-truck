@@ -227,7 +227,7 @@ void releaseTipsOverlayResources(void) {
 }
 
 /* Restart action on the tips/results overlay: pause it, stamp the pause time, then request a physics restart. */
-void restartRaceFromTipsOverlay(void) {
+/* X press on the tips overlay: pause the overlay, stamp the pause time, then restart the race. */ void restartRaceFromTipsOverlay(void) {
     OVERLAY_PAUSED = 1;
     TIPS_WAIT_MS = GetTimeMs();
     RestartPhysics();
