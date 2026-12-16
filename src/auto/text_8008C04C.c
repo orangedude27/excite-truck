@@ -26304,7 +26304,7 @@ extern void sdp_snd_service_search_req(tCONN_CB *, u8, u8 *);
 /* Start SDP discovery on a newly connected channel: an attribute search moves
  * to the search-attribute state (disc_state=3) to process the combined response,
  * otherwise reset num_handles and send a service search request. */
-void fn_8009757C(u8 *p_ccb) {
+void sdpDiscConnected(u8 *p_ccb) {
     if (p_ccb[0x475]) {
         p_ccb[0x474] = 3;
         process_service_search_attr_rsp((tCONN_CB *)p_ccb, NULL, 0);
@@ -27028,7 +27028,7 @@ stored:
     ((u8 *)lcb)[1] |= 2;
     if (((u8 *)lcb)[1] & 4) {
         ((u8 *)lcb)[0] = 3;
-        if (((u8 *)lcb)[1] & 1) fn_8009757C((u8 *)lcb);
+        if (((u8 *)lcb)[1] & 1) sdpDiscConnected((u8 *)lcb);
         else btu_start_timer((u8 *)lcb + 8, 5, 0x1E);
     }
 }
@@ -27053,7 +27053,7 @@ void sdp_config_cfm(u16 cid, u16 *p_cfg_result) {
         if (flags & 2) {
             *((u8 *)ccb) = 3;
             if (*((u8 *)ccb + 1) & 1)
-                fn_8009757C((u8 *)ccb);
+                sdpDiscConnected((u8 *)ccb);
             else
                 btu_start_timer((u8 *)ccb + 8, 5, 0x1E);
         }
