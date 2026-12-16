@@ -5156,9 +5156,9 @@ extern "C" s32 fn_800D1E5C(void *soundPlayer, s32 channel) {
 // Returns nonzero when the given sound is playing on a remote-speaker channel.
 // Each slot is 0x68 bytes: +0x50 holds the active sound handle (nonzero while
 // playing) and +0x58 the id of the sound currently playing on that channel.
-extern "C" s32 remoteSpkIsSoundPlaying(void *soundPlayer, s32 channel, s32 soundId) {
-    void *slot = (u8 *)soundPlayer + channel * 0x68;
-    if (((s32 *)slot)[0x50 / 4] != 0 && soundId == ((s32 *)slot)[0x58 / 4]) {
+/* Return nonzero when soundId is the sound playing on this RemoteSpk channel (slot +0x50 handle set, +0x58 id matches). */ extern "C" s32 remoteSpkIsSoundPlaying(void *remoteSpk, s32 chan, s32 id) {
+    void *slot = (u8 *)remoteSpk + chan * 0x68;
+    if (((s32 *)slot)[0x50 / 4] != 0 && id == ((s32 *)slot)[0x58 / 4]) {
         return 1;
     }
     return 0;
