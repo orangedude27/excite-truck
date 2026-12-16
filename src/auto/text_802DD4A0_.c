@@ -651,7 +651,7 @@ void fn_802DD898(void *arg0, float farg0, float farg1)
   }
 }
 #pragma pop
-void fn_802DE774(void) {
+void resetSplitRegionTable(void) {
     /* Clear the texture-copy cache by resetting its valid-entry count to zero. */
 #define gTexCopyCache splitRegionTable
     *(int *)((char *)gTexCopyCache + 0x90) = 0;
