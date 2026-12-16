@@ -1985,15 +1985,11 @@ void fn_801815D4(void *arg0, int minValue) {
     ((MinTracker *)arg0)->minValue = minValue;
 }
 
-/* Clamp a level to [0,1] and store it in the object's field at +0x20. */
-void setDriverStatClamped(void *obj, float level) {
-#define MAX_LEVEL gConstOne  /* 1.0f */
-#define MIN_LEVEL gConstZero  /* 0.0f */
-    float clamped = MAX_LEVEL < level ? MAX_LEVEL : level;
-    clamped = clamped > MIN_LEVEL ? clamped : MIN_LEVEL;
-    *(float *)((char *)obj + 0x20) = clamped;
-#undef MIN_LEVEL
-#undef MAX_LEVEL
+/* Clamp a requested level to [0,1] and store it in the driver's field at +0x20. */
+void setDriverStatClamped(void *driver, float level) {
+    float clamped = gConstOne < level ? gConstOne : level;
+    clamped = clamped > gConstZero ? clamped : gConstZero;
+    *(float *)((char *)driver + 0x20) = clamped;
 }
 
 extern int inputPressedOnce(void *);
