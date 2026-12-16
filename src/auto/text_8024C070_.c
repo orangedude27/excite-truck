@@ -125,7 +125,7 @@ void fn_8024C070(void) {
 
 /* Step a ring buffer's index forward one slot (wrapping at cnt), then copy that
    element into the queue's output slot. */
-void stepQueueForward(CircularQueue *queue) {
+/* Advance a circular queue's index one slot (wrapping at cnt), then copy that element into the queue's output slot. */ void stepQueueForward(CircularQueue *queue) {
     int nextIndex = (queue->idx + 1) % queue->cnt;
     queue->idx = nextIndex;
     *queue->out = queue->buf[nextIndex];
