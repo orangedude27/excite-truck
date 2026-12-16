@@ -43,7 +43,7 @@ float fn_801A6370(float pos, float vel, float accel, float dt) {
 }
 #pragma dont_inline reset
 
-float fn_801A6390(int arg0, int arg1) {
+float ticksToSeconds(int arg0, int arg1) {
     int delta = arg0 - arg1;
     return lbl_8056241C * (float)delta;
 }
@@ -51,9 +51,9 @@ float fn_801A6390(int arg0, int arg1) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 float tickGapToTime(int endTick, int startTick) {
-    /* Elapsed time between two tick stamps: fn_801A6390 turns the gap into
+    /* Elapsed time between two tick stamps: ticksToSeconds turns the gap into
        seconds on one time base, then this rescales onto the spline's time base. */
-    return (lbl_80562428 * fn_801A6390(endTick, startTick)) / lbl_8056241C;
+    return (lbl_80562428 * ticksToSeconds(endTick, startTick)) / lbl_8056241C;
 }
 #pragma scheduling on
 #pragma dont_inline off
@@ -252,7 +252,7 @@ char *__repair_addr;
     int flag = *(const int *)((char *)arg0 + 0x2704);
     int ret;
     if (flag > 0) {
-        float v = fn_801A6390(gFrameCount, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4));
+        float v = ticksToSeconds(gFrameCount, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4));
         ret = (v > lbl_80562434);
     } else {
         ret = 0;
