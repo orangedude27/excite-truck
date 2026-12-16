@@ -71,7 +71,7 @@ extern void fn_802E4C14(s32);
 extern void swapCarStatePairTmp(u32, u32);
 extern void fn_80178DD4(void);
 extern void runCatchUpFrameUpdates(void);
-extern void fn_80179110(void);
+extern void startRaceStepSequence(void);
 extern void globalShutdown(void);
 extern void runPostRaceObjectUpdates(void);
 extern void fn_801B235C(void);
@@ -854,7 +854,7 @@ void applyPendingPhysicsCommand(void) {
             applyPendingPhysicsCommand();
             break;
         case 3:
-            fn_80179110();
+            startRaceStepSequence();
             runCatchUpFrameUpdates();
             sPhysicsState = 6;
             break;

@@ -1267,7 +1267,7 @@ void fn_80178DD4(int arg0)
 #pragma pop
 extern void fn_801B2C6C(void);
 extern void fn_801B5354(void);
-void fn_80179110(void) {
+void startRaceStepSequence(void) {
 #define gStepCount raceStepCount
     /* Advance the audio subsystem one step: run the two update hooks, then
      * increment the global step counter. */
@@ -1423,7 +1423,7 @@ void bumpRaceStepCount(void) {
 
 void* fn_80179318(void) {
     /* raceStepCount is the global step counter advanced by the audio update
-     * hooks (fn_80179110 / bumpRaceStepCount); return its current value. */
+     * hooks (startRaceStepSequence / bumpRaceStepCount); return its current value. */
     #define gStepCount raceStepCount
     return (void *)gStepCount;
     #undef gStepCount
