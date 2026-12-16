@@ -1084,12 +1084,7 @@ void fn_801F17C8(int unused) {
 extern int gWheelEntryTable[64];
 extern char sWheelEntryDuplicateMsg[];
 void Abend_Panic(const char *, ...);
-int wheelSlotOffset(int, int);
-#pragma push
-#pragma small_data off
-#pragma pop
-int wheelSlotOffset();
-/* Return the wheel-entry pointer held in the (car, wheel) slot table gWheelEntryTable for the current car/wheel indices. */
+int wheelSlotOffset(int carId, int wheelId);
 #pragma push
 #pragma dont_inline on
 /* Return the wheel entry registered for this car and wheel: the slot table is
