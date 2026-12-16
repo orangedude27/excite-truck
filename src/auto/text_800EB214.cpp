@@ -469,13 +469,13 @@ extern "C" void fn_800EB41C(void* env) {
     *(f32*)((u8*)env + 4) = initialVolume;
 }
 
-extern "C" f32 envGeneratorGetVolume(void* env) {
+/* Return an EnvGenerator's linear volume ratio: a silent attack (status 0, zero attack factor) is volume 0, otherwise current volume / 10 converted to a ratio. */ extern "C" f32 envGeneratorGetVolume(void* pEnv) {
     /* Get an envelope's volume ratio: a silent attack (state 0 with a zero
      * attack factor) maps to the zero-volume ratio, otherwise scale the
      * current envelope volume by 1/10 before converting to a ratio. */
-    if (*(s32*)env == 0 && lbl_80560FF0 == *(f32*)((u8*)env + 0x10))
+    if (*(s32*)pEnv == 0 && lbl_80560FF0 == *(f32*)((u8*)pEnv + 0x10))
         return CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560FF0);
-    return CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(*(f32*)((u8*)env + 4) / lbl_80560FF4);
+    return CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(*(f32*)((u8*)pEnv + 4) / lbl_80560FF4);
 }
 
 extern const f32 lbl_80560FF8;
