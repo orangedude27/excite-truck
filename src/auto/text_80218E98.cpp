@@ -4929,7 +4929,7 @@ extern "C" void fn_8021FC40(void *arg0, s32 arg1) {
         temp_r29, var_r28);
 }
 #pragma pop
-extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" s32 gxDrawPictureUV(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
@@ -4965,7 +4965,7 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
     x = (f32)(slider->left - centerX);
     y = (f32)(centerY - top);
     gxDrawPicture(slider->trackImg, active, x, y, 0.0f, fullRange, z);
-    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(slider->fillImg, active, x, y, 0.0f, (f32)progress, z, 0.0f, 0.0f, (f32)progress / fullRange, 1.0f);
+    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))gxDrawPictureUV)(slider->fillImg, active, x, y, 0.0f, (f32)progress, z, 0.0f, 0.0f, (f32)progress / fullRange, 1.0f);
 }
 #pragma pop
 
@@ -5060,7 +5060,7 @@ extern "C" void fn_802200AC(void *arg0) {
     s32 b;
     s32 colorA;
     s32 colorB;
-    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(
+    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))gxDrawPictureUV)(
         *(s32 *)((u8 *)arg0 + 0x254), enabled, sp14 + t, sp10 + (height - range) * floatHalf, zeroScalar, progress, height, zeroScalar, zeroScalar, scale, sp14, t);
     a = fn_80211660(0);
     b = fn_80211660(1);
