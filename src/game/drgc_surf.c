@@ -1475,7 +1475,7 @@ extern s32 drIsKnownSurfFormat(void *);
 /* Periodic callback: filter the alarm, then apply the resulting display-list update. */
 void drUpdateDisplayList(void *displayList) {
     /* Validate the display-list object (NDL2 magic) and replay its GX display list when its normalized state flags changed. */
-    fn_802D5F88(((s32 (*)(void *))drIsKnownSurfFormat)(displayList));
+    ((void (*)(const void *))fn_802D5F88)(((const void *(*)(void *))drIsKnownSurfFormat)(displayList));
 }
 
 
