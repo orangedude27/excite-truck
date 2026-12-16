@@ -68,9 +68,9 @@ extern void releaseValueFile(Obj *arg);
 extern void resolveLocalizedMessage(int *arg);
 extern void *getLocalizedText();
 extern void fn_8013072C(char *, int, int);
-#pragma inline off(fn_801302E0)
+#pragma inline off(findLocaleMessageText)
 #pragma inline off(fn_801305C4)
-extern int fn_801302E0(void *);
+extern int findLocaleMessageText(void *);
 
 __declspec(section ".sdata") extern char ordinalFormatString;
 extern char localeKeyOutOfBoundsScore[];
@@ -322,7 +322,7 @@ void releaseCurrentLocale(void) {
 #undef sLocaleLanguages
 }
 
-int fn_801302E0(void *arg0) {
+int findLocaleMessageText(void *arg0) {
     char *base = (char *)&sLocaleDataBlock;
     int offset, index;
     if (*(void **)(base + 4) != 0) {
@@ -880,7 +880,7 @@ extern char messageStrings[];
 /* Locale string lookup: return the localized message registered for `key` in
    the loaded message table, or the literal "???" (lbl_80559B00) if not found. */
 void *getLocalizedText(void *key) {
-    int message = fn_801302E0(key);
+    int message = findLocaleMessageText(key);
     switch (message) {
     case 0:
         return lbl_80559B00;
@@ -892,7 +892,7 @@ void *getLocalizedText(void *key) {
 /* Return the message id registered for a locale key (0 when the key is absent
  * from the loaded message table); callers use it to test key existence. */
 int lookupMessageId(void *key) {
-    return fn_801302E0(key);
+    return findLocaleMessageText(key);
 }
 
 /* Tail-call wrapper: resolve a message key to its localized text via getLocalizedText. */
@@ -922,7 +922,7 @@ void initLocalizedMessage(int *msg, int key) {
  * current message-table generation, on a miss fall back to the raw key as text. */
 void resolveLocalizedMessage(int *msg) {
     int resolved;
-    resolved = fn_801302E0((void *)msg[0]);
+    resolved = findLocaleMessageText((void *)msg[0]);
     msg[1] = resolved;
     if (resolved == 0) {
         msg[1] = msg[0];
