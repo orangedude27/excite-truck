@@ -5235,7 +5235,7 @@ extern u8 btaDmIsDeviceUp(void);
  * handler fiber-switches into the BTU task's message handler, then poll
  * BTA_DmIsDeviceUp until the device reports up. */
 int bteInitStack(void) {
-#define gShutdownCallback  lbl_8055DC74   /* shutdown-callback slot (written by fn_80070AF0) */
+#define gShutdownCallback  lbl_8055DC74   /* shutdown-callback slot (written by bteShutdownStack) */
 #define p_hcisu_cfg        lbl_8055DC6C   /* tHCI_CFG* handed to the transport's open (bte.h) */
 #define p_hcisu_if         lbl_8055DC68   /* registered HCI transport interface (bte.h) */
 #define uusbHcisuIf        lbl_802EE8D8   /* const tHCI_IF table: init/open/close/send/handle_event */
@@ -5298,7 +5298,7 @@ poll_check:
 #undef gShutdownCallback
 }
 
-void fn_80070AF0(s32 shutdownCallback) {
+void bteShutdownStack(s32 shutdownCallback) {
 #define gShutdownCallback lbl_8055DC74
 #define btPeriodicAlarm lbl_803C0A20
 #define closeHciTransport fn_80070820
@@ -29699,7 +29699,7 @@ void fn_8006BAD8(u32 event, u8 *data)
     }
     case 1: {
         DBPrintf_8006CFA8((char *)strings + 0x740);
-        fn_80070AF0((s32)usbCloseDoneCallback);
+        bteShutdownStack((s32)usbCloseDoneCallback);
         break;
     }
     case 2: {

@@ -5264,7 +5264,7 @@ poll_check:
     return 0;
 }
 
-void fn_80070AF0(s32 shutdownCallback) {
+void bteShutdownStack(s32 shutdownCallback) {
 #define gShutdownCallback lbl_8055DC74
 #define btPeriodicAlarm lbl_803C0A20
 #define closeHciTransport fn_80070820
@@ -29662,7 +29662,7 @@ void fn_8006BAD8(u32 event, u8 *data)
     }
     case 1: {
         DBPrintf_8006CFA8((char *)strings + 0x740);
-        fn_80070AF0((s32)usbCloseDoneCallback);
+        bteShutdownStack((s32)usbCloseDoneCallback);
         break;
     }
     case 2: {
