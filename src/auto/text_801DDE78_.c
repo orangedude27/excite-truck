@@ -432,7 +432,7 @@ extern void applyVehicleTuning(s32);
     case KEY_RESET:
         if ((s32)editRow == -1) {
             edited = 1;
-            vehicle = activeVehicle();
+            vehicle = getActiveVehicle();
             entry = (TunableParam *)sParamTable;
             for (i = 0; i < sParamCount; i++) {
                 *entry->value = entry->defaultVal;
