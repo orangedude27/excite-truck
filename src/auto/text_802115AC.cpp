@@ -2788,7 +2788,7 @@ extern "C" void *destroyCanvasImage(void *object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void drawGridItem(void *layout, s32 x, s32 y, u32 index) {
+/* Grid layout: if a draw callback is set, blit item `index` at (x, y - rowStep * (index % columns)). */ extern "C" void drawGridItem(void *layout, s32 x, s32 y, u32 index) {
     /* Grid layout: if a draw callback is set, draw item `index` at (x, y - rowStep * (index % columns)). */
     u32 columns = *(u32 *)((u8 *)layout + 0xC);
     s32 drawCallback = *(s32 *)((u8 *)layout + 4);
