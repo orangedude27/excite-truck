@@ -902,7 +902,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern float fn_801F3174(void);
     extern void fn_801F3198(void *);
     extern void fn_801F3158(float *,float *);
-    extern void fn_801F3124(unsigned int *,unsigned int *);
+    extern void copyBillboardVertex(unsigned int *,unsigned int *);
     extern float lbl_80562F48, lbl_80562F50, lbl_80562F54, lbl_80562F58, lbl_80562F5C, lbl_80562F60, lbl_80562F64;
     extern unsigned short lbl_802F9B20[6];
     extern float *GXInitLightAttnA_80144B44(void *, float, float, float);
@@ -944,10 +944,10 @@ void fn_801F2E88(void *arg0, void *arg1) {
         ((float *)base)[4]=u;
         ((float *)base)[5]=v;
         base[3]=fn_80144C68(255,255,255,255);
-        fn_801F3124(vertices[0],base);
-        fn_801F3124(vertices[1],base);
-        fn_801F3124(vertices[2],base);
-        fn_801F3124(vertices[3],base);
+        copyBillboardVertex(vertices[0],base);
+        copyBillboardVertex(vertices[1],base);
+        copyBillboardVertex(vertices[2],base);
+        copyBillboardVertex(vertices[3],base);
         *(struct BillboardIndices *)indices = *(struct BillboardIndices *)lbl_802F9B20;
         ((float *)vertices[3])[4]=u1;
         ((float *)vertices[1])[4]=u1;
@@ -970,7 +970,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
 #pragma pop
 /* Copy one 24-byte billboard vertex template (four attribute words followed by two UV
    floats) from the source record into the destination vertex. */
-void fn_801F3124(unsigned int *dst, unsigned int *srcRecord) {
+void copyBillboardVertex(unsigned int *dst, unsigned int *srcRecord) {
     unsigned int word3, word2, word1, word0;
     float float1, float0;
     volatile unsigned int *srcWords = (volatile unsigned int *)srcRecord;
