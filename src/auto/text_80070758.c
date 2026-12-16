@@ -5644,11 +5644,11 @@ void bta_sys_conn_open_8007116C(s32 connId, s32 param1, s32 param2) {
 }
 
 /* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 5. */
-void btaSysScoClose(void *arg0, void *arg1, void *arg2) {
+/* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 5 (SCO close). */ void btaSysScoClose(void *btaId, void *param1, void *param2) {
     void (*callback)(int, void *, void *, void *) =
         *(void (**)(int, void *, void *, void *))(sBtaSys + 0x84);
     if (callback != 0)
-        callback(5, arg0, arg1, arg2);
+        callback(5, btaId, param1, param2);
 }
 
 /* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 6. */
