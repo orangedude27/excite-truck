@@ -2952,7 +2952,7 @@ extern "C" void fn_80141558(void *params, s32 points, s32 count, s32 color) {
 extern "C" u8 *fn_80142D3C(void *, s32);
 extern "C" s32 fn_80142D34(void);
 extern "C" s32 ringBufPeek(RingBuf8013D2C4 *, s32);
-extern "C" void fn_80142948(void *);
+extern "C" void startTimer(void *);
 extern "C" s32 isTimerRunning(void *);
 extern "C" u8 *fn_801421C0(u8 *);
 extern "C" void fn_801421C84(void *, s32);
@@ -3061,7 +3061,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 if (isTimerRunning(self + 0x84) != 0)
                                     *(f32 *)(self + 0x9C) = *(f32 *)(self + 0x9C) + *(f32 *)(cfg + 0x34);
                                 else {
-                                    fn_80142948(self + 0x84);
+                                    startTimer(self + 0x84);
                                     *(f32 *)(self + 0x9C) = *(f32 *)(cfg + 0x34);
                                 }
                                 break;
@@ -3071,7 +3071,7 @@ extern "C" void fn_80141574(char *arg0) {
                                     *(s32 *)(e + 0x100) = *(s32 *)(e + 0x100) + 1;
                                 } else {
                                     if (*(s32 *)(e + 0x100) > 0)
-                                        fn_80142948(e + 0xD0);
+                                        startTimer(e + 0xD0);
                                     *(s32 *)(e + 0x100) = 0;
                                 }
                                 fn_80142650(e);
@@ -3084,7 +3084,7 @@ extern "C" void fn_80141574(char *arg0) {
                                     if (*(s32 *)(e + 0x100) == *(s32 *)(cfg + 4)) {
                                         s32 fc = *(s32 *)(e + 0xFC);
                                         *(s32 *)(e + 0xFC) = fc + 1;
-                                        fn_80142948(self + 0x74);
+                                        startTimer(self + 0x74);
                                     }
                                     ((void (*)(void *, void *))getZoneState28Copy)(e + 0x64, e + 0x48);
                                     fn_80142B60((void *)*(s32 *)(self + 0x278));
@@ -3101,7 +3101,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 if (isTimerRunning(self + 0x7C) != 0)
                                     *(f32 *)(self + 0x98) = *(f32 *)(self + 0x98) + f28;
                                 else {
-                                    fn_80142948(self + 0x7C);
+                                    startTimer(self + 0x7C);
                                     *(f32 *)(self + 0x98) = f28;
                                 }
                                 break;
@@ -3126,13 +3126,13 @@ extern "C" void fn_80141574(char *arg0) {
                                 rr = (u32)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0);
                             }
                             if (*(f32 *)(self + 0x94) > f31)
-                                fn_80142948(self + 0x8C);
+                                startTimer(self + 0x8C);
                         } else if (isTimerRunning(self + 0x8C) == 0) {
                             *(f32 *)(self + 0x94) = f31;
                         }
                     }
                     if (isTimerRunning(self + 0x74) != 0 && isTimerRunning(self + 0x6C) != 0)
-                        fn_80142948(self + 0x6C);
+                        startTimer(self + 0x6C);
                     if (flag != 0 || isNearlyZero(*(f32 *)(e + 0x94)) != 0 ||
                         *(s32 *)(cfg + 0x14) == *(s32 *)(self + 0x68) || *(s32 *)(e + 0x124) < 0) {
                         if (isNearlyZero(*(f32 *)(e + 0x94)) != 0)
@@ -3725,7 +3725,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
     return 0;
 }
 
-extern "C" void fn_80142948(void *timer) {
+extern "C" void startTimer(void *timer) {
     /* Record the current game time (getGameElapsedSeconds) as this timer's start stamp at
        offset +4; isTimerRunning measures elapsed time against the duration at +0. */
     *(f32 *)((u8 *)timer + 4) = getGameElapsedSeconds(timer);
