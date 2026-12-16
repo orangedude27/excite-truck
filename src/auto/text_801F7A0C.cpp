@@ -716,7 +716,7 @@ extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" void fn_80128668(void);
 extern "C" const char sKeyDropHeight[];
 extern "C" const f32 sOneInchInMeters;
-extern "C" s32 isCompositeObjectType(const char *typeName) {
+/* Nonzero when typeName is the "composite" object type (case-insensitive). */ extern "C" s32 isCompositeObjectType(const char *typeName) {
     /* Non-zero when typeName names the "composite" resource type (case-insensitive). */
     return stricmp(typeName, sCompositeTypeName) == 0;
 }
