@@ -7373,7 +7373,7 @@ extern "C" void *constructImageWidget(void *widget, void *descriptor) {
 /* Draw this UI image's owned resource (the handle at +0x254), if present,
  * using the cached position/size floats at +0x244..+0x250 and z=0
  * (zeroScalar) through the image draw wrapper gxDrawPicture. */
-extern "C" void fn_80224328(void *self) {
+extern "C" void drawImageWidget(void *self) {
     s32 resource = *(s32 *)((u8 *)self + 0x254);
     if (resource)
         gxDrawPicture(resource, 0, *(f32 *)((u8 *)self + 0x244), *(f32 *)((u8 *)self + 0x248), zeroScalar, *(f32 *)((u8 *)self + 0x24C), *(f32 *)((u8 *)self + 0x250));
