@@ -1366,7 +1366,7 @@ extern "C" void evaluateActiveDeityNode(void *deitySlot, s32 nodeIndex, s32 valu
 #pragma cplusplus off
 
 extern s32 buildBoundSetList(const char *);
-extern void fn_80204A1C(const char *, u8 *);
+extern void addToggleRow(const char *, u8 *);
 extern s32 *fn_801769D8(u8);
 extern s32 operatorNewArray(s32, void *);
 extern void *constructNewArray(void *, void *, s32, s32);
@@ -1405,7 +1405,7 @@ extern void *constructSubtaskTmgr(s32);
     void *manager;
     s_resourceContainer = buildBoundSetList(resourceBase + 0xF8);
     s_secondaryResourceContainer = buildBoundSetList(resourceBase + 0x10C);
-    fn_80204A1C(resourceBase + 0x120, &lbl_8055E692);
+    addToggleRow(resourceBase + 0x120, &lbl_8055E692);
     flags = *(u32 *)((u8 *)config + 4);
     mode = (flags >> 8) & 1;
     sDeityMode = mode;

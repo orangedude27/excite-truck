@@ -83,7 +83,7 @@ extern void initializeVehiclePools(int, signed char);
 extern void fn_801AFC28(void);
 extern void fn_80181AFC(void);
 extern void fn_8018C50C(void);
-extern void fn_80204A1C(void *, void *);
+extern void addToggleRow(void *, void *);
 extern unsigned char lbl_8055A3B6;
 extern int gCarCount;
 extern int lbl_8055E4D4;
@@ -534,7 +534,7 @@ extern void carStateFadeColors(int, float);
     }
 
     lbl_8055A3B6 = 0;
-    fn_80204A1C(&lbl_80332478, &lbl_8055A3AC);
+    addToggleRow(&lbl_80332478, &lbl_8055A3AC);
     lbl_8055E4F6 = 0;
     fn_8018C50C();
 }

@@ -292,7 +292,7 @@ int handleTuneDashKey(int key) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_80204A1C(int label, int valuePtr)
+void addToggleRow(int label, int valuePtr)
 {
   /* Append a byte/toggle GUI row: label, value pointer, type flag 0. */
   int index;
