@@ -753,7 +753,7 @@ extern "C" s32 fn_80128668(void);
 }
 
 extern s32 (*sUiFlowResultCallback)(s32 *);
-extern "C" s32 fn_80212214(s32 bits) {
+extern "C" s32 bitcastWord(s32 bits) {
     /* Bit-preserving cast: copy the argument's 32 bits into the s32 result via memcpy. */
     s32 value;
     memcpy(&value, &bits, 4);
@@ -911,8 +911,8 @@ extern "C" char lbl_8055B7F0;
 extern "C" float __fabsf(float);
 #pragma paired_single off
 #pragma small_data on
-extern "C" s32 fn_80212214(s32);
-#pragma dont_inline fn_80212214
+extern "C" s32 bitcastWord(s32);
+#pragma dont_inline bitcastWord
 extern "C" char lbl_8055B758[8];
 extern "C" char lbl_8055B760[8];
 extern "C" char lbl_8055B768[8];
@@ -975,8 +975,8 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             if (primary == 0) {
                 child = findLayoutNode(arg2, (char *)arg1 + 0x41, 7);
                 if (child != 0) {
-                    s32 v1 = fn_80212214(*(s32 *)((char *)arg1 + 0x9C));
-                    s32 v2 = fn_80212214(*(s32 *)((char *)arg1 + 0xA0));
+                    s32 v1 = bitcastWord(*(s32 *)((char *)arg1 + 0x9C));
+                    s32 v2 = bitcastWord(*(s32 *)((char *)arg1 + 0xA0));
                     node = operatorNew(0x2C8, strings + 0x308);
                     if (node != 0) node = (void *)constructMemoryCardResource(node,
                         *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
