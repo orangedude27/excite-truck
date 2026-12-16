@@ -82,7 +82,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void fn_80287F90(float*, s32, const char*, const char*, float*, float, float, void*);
     extern "C" void* constructNewArray(void*, void(*)(), s32, s32, s32);
     extern "C" void* operatorNewArray(u32, void*);
-  extern "C" int fn_8029C054(int*);
+  extern "C" int boostFireActivateEventHandler(int*);
   extern "C" int EventUnInstallHandler(void*);
   extern "C" void* destroyRingFireSet(void*, int);
   extern "C" void* destroyEffectDrawObject(void*, int);
@@ -1676,7 +1676,7 @@ extern float lbl_8056460C; /* 2.0f */
     *(void **)((char *)manager + 0x160) =
         ((void *(*)(void *, const char *, int))createParticleEffect)(
             args.desc, lbl_803494FC, lbl_8055CA8C);
-    Event_RegisterHandler((void *)fn_8029C054, 0xE);
+    Event_RegisterHandler((void *)boostFireActivateEventHandler, 0xE);
     Event_RegisterHandler((void *)boostFireStartEventHandler, 0xD);
     return manager;
 }
@@ -1685,7 +1685,7 @@ extern float lbl_8056460C; /* 2.0f */
 /* Destructor for the boost-fire effects object: uninstalls its 0xD/0xE event handlers, destroys the sub-effect at +0x160 and optionally frees it. */ extern "C" void* destroyBoostFireEffects(void *effects, int shouldFree) {
     if (effects != 0) {
         EventUnInstallHandler((void *)boostFireStartEventHandler);
-        EventUnInstallHandler((void *)fn_8029C054);
+        EventUnInstallHandler((void *)boostFireActivateEventHandler);
         destroyEffect(*(void **)((char *)effects + 0x160));
         if (shouldFree > 0) {
             fn_80128668(effects);
@@ -2651,7 +2651,7 @@ extern float minusOneConstant;
 extern "C" void setBoostFireSlotLifetime(void*, void*);
 extern "C" void fn_8029BA94(void*, void*);
 extern "C" int boostFireStartEventHandler(int*);
-extern "C" int fn_8029C054(int*);
+extern "C" int boostFireActivateEventHandler(int*);
 extern "C" void* createFXSequence(char*);
 struct TorchFireRecord {
     unsigned int f0;
@@ -2791,7 +2791,7 @@ extern "C" int boostFireStartEventHandler(int *__restrict payload) {
     return 4;
 }
 #pragma dont_inline reset
-extern "C" int fn_8029C054(int *__restrict arg0) {
+extern "C" int boostFireActivateEventHandler(int *__restrict arg0) {
 #define gTorchFireState gBoostFireEffects
 #define markSlotActive  markBoostFireSlotActive
     /* Event handler (type 0xE) of the global torch-fire effect manager: read a
