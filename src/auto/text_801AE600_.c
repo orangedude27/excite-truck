@@ -906,9 +906,9 @@ done:
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma small_data on
+/* Read competitorId's {score, spare} pair from the static race block: return
+   its score and, when spareOut is non-null, store its spare value there. */
 float getCompetitorScore(int competitorId, float *spareOut) {
-    /* Read competitorId's {score, spare} pair from the static race block: return
-       its score and, when spareOut is non-null, store its spare value there. */
     if (spareOut != 0) *spareOut = *(float *)((char *)staticRaceBlock + 4 + (competitorId << 3));
     return staticRaceBlock[competitorId * 2];
 }
