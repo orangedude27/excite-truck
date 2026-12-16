@@ -29,7 +29,7 @@ extern void shutdownEffectResources(void);
 extern void shutdownTerrainTrailHandlers(void);
 extern void shutdownSmokeSystems(void);
 extern void releaseAllModelGroups(void);
-extern void fn_802881D4(void);
+extern void destroyCarEffectTable(void);
 extern void destroyCarSnapshotPool(void);
 extern void fn_802A86A4(void);
 extern void resetPrimaryEmitterPlayback(void);
@@ -277,7 +277,7 @@ void initGameSubsystems(s32 initOptions) {
     shutdownTerrainTrailHandlers();
     shutdownSmokeSystems();
     releaseAllModelGroups();
-    fn_802881D4();
+    destroyCarEffectTable();
     destroyCarSnapshotPool();
 }
 
@@ -344,7 +344,7 @@ extern void shutdownEffectResources(void);
 extern void shutdownTerrainTrailHandlers(void);
 extern void shutdownSmokeSystems(void);
 extern void releaseAllModelGroups(void);
-extern void fn_802881D4(void);
+extern void destroyCarEffectTable(void);
 extern void destroyCarSnapshotPool(void);
 extern void fn_802A86A4(void);
 extern void resetPrimaryEmitterPlayback(void);
@@ -756,7 +756,7 @@ void initCarEffectTable(void) {
     }
 }
 
-void fn_802881D4(void) {
+void destroyCarEffectTable(void) {
     /* Tear down the global per-car effect table: run the entry destructor
        (destroyCarEffectEntry) over every element and free the array, then clear it. */
     freeArrayWithCallback(gCarEffectTable, destroyCarEffectEntry);
