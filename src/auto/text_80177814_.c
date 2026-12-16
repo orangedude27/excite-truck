@@ -586,12 +586,12 @@ extern char objectProviderTable[];
 /* Look up a provider by its four-character id in the table at objectProviderTable,
    an array of 0xC-byte records (id, reserved, create callback) terminated by a
    zero id.  Returns the matching record, or NULL when none matches. */
-char *findObjectProvider(long id) {
+/* Look up an object-provider record by four-character id (e.g. "CAR ", "PCAR") in the zero-terminated objectProviderTable of 0xC-byte records (id, reserved, create callback); returns the record or NULL. */ char *findObjectProvider(long fourcc) {
     char *entry = objectProviderTable;
     int entryId;
 
     while ((entryId = *(int *)entry) != 0) {
-        if ((unsigned long)entryId == (unsigned long)id) {
+        if ((unsigned long)entryId == (unsigned long)fourcc) {
             return entry;
         }
         entry += 0xC;
