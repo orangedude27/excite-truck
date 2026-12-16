@@ -293,7 +293,7 @@ extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
 extern s32 gSelectedLayer;
 extern float sRefSeconds;
-extern float lbl_80564C5C;
+extern float kInvalidRefSeconds;
 extern s32 rebuildLayerSpawnLists(s32);
 extern s32 refreshSkagbagFieldCache(s32);
 extern s32 sscanf(const char *, const char *, ...);
@@ -334,22 +334,22 @@ extern s32 KERNEL_GetTimeMs(void);
 #pragma scheduling invalid_target
 /* Parse the "layer" tag from `text` (a string passed as a number) into the
  * selected-layer global gSelectedLayer; parseTaggedInt returns -1 when absent.
- * Then reset the reference time sRefSeconds to -100.0f (lbl_80564C5C). */
+ * Then reset the reference time sRefSeconds to -100.0f (kInvalidRefSeconds). */
 void applyLayerTagAndResetRefTime(s32 text) {
     gSelectedLayer = parseTaggedInt(lbl_8055CE48, text);
-    sRefSeconds = lbl_80564C5C;
+    sRefSeconds = kInvalidRefSeconds;
 }
 
 /* Parses the "brush" tag from `text` (a string passed as a number) into
  * gSelectedBrush, via parseTaggedInt which returns -1 when the tag is absent, then
- * resets gBrushRefreshWindow to -100.0f (the constant lbl_80564C5C). */
+ * resets gBrushRefreshWindow to -100.0f (the constant kInvalidRefSeconds). */
 void fn_802B5E58(s32 text) {
     extern s32 gSelectedBrush;
     extern float gBrushRefreshWindow;
-    extern float lbl_80564C5C;
+    extern float kInvalidRefSeconds;
     extern const char sBrushTag[];
     gSelectedBrush = parseTaggedInt(sBrushTag, text);
-    gBrushRefreshWindow = lbl_80564C5C;
+    gBrushRefreshWindow = kInvalidRefSeconds;
 }
 
 #pragma push
@@ -375,7 +375,7 @@ void fn_802B5EC4(void) {
 void fn_802B5EE8(void)
 {
   register s32 v = gDebugViewMode + 1;
-  lbl_8055FA18 = lbl_80564C5C;
+  lbl_8055FA18 = kInvalidRefSeconds;
   v %= 4;
   gDebugViewMode = v & 0xFFFF;
   *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0;
