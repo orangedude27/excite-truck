@@ -560,7 +560,7 @@ extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
 extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void startMusic(void), playUiSingleMovie(void), fn_80019708(void);
-extern void setActiveController(int), createNewProfile(void), fn_8024CFB4(void);
+extern void setActiveController(int), createNewProfile(void), useExistingProfile(void);
 extern void runCareerScreen(int), fn_80260954(int), launchHeadToHeadMode(void);
 extern void initLocalizedMessage(void *, const char *), resolveLocalizedMessage(void *);
 extern void openMessageDialog(void *, void *), fn_80239F74(void);
@@ -691,7 +691,7 @@ s32 fn_80246AE8(void) {
             action = fn_80247C18();
             switch (action) {
             case -1: createNewProfile(); break;   /* make a new profile */
-            case 0: fn_8024CFB4(); break;    /* use an existing profile */
+            case 0: useExistingProfile(); break;    /* use an existing profile */
             case 1: runCareerScreen(0); break;   /* the three career screens */
             case 2: runCareerScreen(1); break;
             case 3: runCareerScreen(2); break;

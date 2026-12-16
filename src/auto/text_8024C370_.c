@@ -634,7 +634,7 @@ int pickNewProfileSlot(int *selectedSlot) {
     fn_8024CC54(selectedSlot, fn_8024CEF0, 1);
 }
 #pragma pop
-/* Show the save-slot select dialog with no confirmation callback and store the chosen slot in *selectedSlot (0 = cancelled); the "Use existing profile" action (fn_8024CFB4). */
+/* Show the save-slot select dialog with no confirmation callback and store the chosen slot in *selectedSlot (0 = cancelled); the "Use existing profile" action (useExistingProfile). */
 int fn_8024CF48(int *selectedSlot) {
     fn_8024CC54(selectedSlot, 0, 0);
 }
@@ -663,7 +663,7 @@ void createNewProfile(void) {
     }
 }
 #pragma dont_inline reset
-void fn_8024CFB4(void) {
+void useExistingProfile(void) {
     /* "Use existing profile": ask which slot to use, then make that slot the current identity. */
     int slot;
     if (((int (*)(int *))fn_8024CF48)(&slot) != 0) selectIdentSlot(slot);
