@@ -1766,7 +1766,7 @@ void fn_802B7CF0(void) {
     setupBrushColumn();
 }
 
-void fn_802B7D1C(void) {
+void setupMaterialMapDebugPanel(void) {
     /* Build the "tedash.val" debug panel: wire the Save-Material-Maps control, then set up the brush and layer columns. */
     buildSavePanelTextEntries(lbl_8034A8B0);
     setupBrushColumn();
@@ -2216,7 +2216,7 @@ extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
 extern void fn_802B773C(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), fn_802B86F8(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
-extern void fn_802B7D4C(void), setupAdvancedDebugView(void), fn_802B7D1C(void), fn_802B7CF0(void);
+extern void fn_802B7D4C(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), fn_802B7CF0(void);
 extern void drawAllHudLists(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" void updateDebugViewer(void) {
@@ -2242,7 +2242,7 @@ extern "C" void updateDebugViewer(void) {
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
         fn_802B86F8(); updateCurrentMaterialLabel();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
-        switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: fn_802B7D1C(); break; case 3: fn_802B7CF0(); break; }
+        switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: setupMaterialMapDebugPanel(); break; case 3: fn_802B7CF0(); break; }
         modeName = getDebugViewModeName(viewMode % 4);
         formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
         ((UiFrame *)uiFrame)->finishFrame();
