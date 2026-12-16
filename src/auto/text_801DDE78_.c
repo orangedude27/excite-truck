@@ -15,7 +15,6 @@ extern u32 lbl_80339478[];
 extern u32 sTunableParamTable[];
 #define sParamCount sTunableParamCount /* number of records gathered in sParamTable */
 #define sParamTable sTunableParamTable /* 28-byte tunable-parameter records */
-#define activeVehicle getActiveVehicle /* currently selected vehicle value */
 #define TUNE_BLOCK_OFFSET 0x32C   /* offset to a vehicle's tunable-parameter block */
 /* One tunable-parameter record of sParamTable, as addTunableParamRecord gathers them. */
 typedef struct TunableParam {
