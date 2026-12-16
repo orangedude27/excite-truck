@@ -2510,7 +2510,7 @@ s32 setCachedCullMode(s32);
 void beginModelBatch(void);
 void submitModelBatch(void);
 void mrModelFlushDisplayEntries(void);
-extern "C" void finalizeStaticObjectSystem(void) {
+/* Startup finalizer: build the sorted GOB table, serialize the static-object list, run the setup hook, clear the active flag. */ extern "C" void finalizeStaticObjectSystem(void) {
 #define serializeStaticObjects fn_801B5D30
 #define finishStaticObjectSetup fn_801792F4
 #define staticObjectList staticObjectListHead
