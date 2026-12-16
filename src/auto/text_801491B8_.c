@@ -1285,13 +1285,14 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void showPaneText(void *textEntry) {
-    struct TextEntryObj {
+/* Point the HUD text pane at the layout's text entry textKey and draw that text
+ * line straight away: the pane's third virtual slot is its text setter. */
+extern "C" void showPaneText(void *textPane, const char *textKey) {
+    struct TextPane {
         virtual void v0();
-        virtual void v1();
+        virtual void setText(const char *textKey);
     };
-    /* Run the entry's virtual hook, then print the text line it returns. */
-    ((TextEntryObj *)textEntry)->v1();
+    ((TextPane *)textPane)->setText(textKey);
     drawEntryText();
 }
 #pragma cplusplus reset
