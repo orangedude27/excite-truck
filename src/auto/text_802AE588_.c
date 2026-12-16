@@ -1436,7 +1436,7 @@ void fn_802B0144(void) {
 #undef isDebugDrawReady
 }
 #pragma dont_inline reset
-void fn_802B0254(void) {
+void drawEffectDebugOverlay(void) {
 #define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw enableCpuLighting
 #define drawEffectDebug fn_802BDD58
