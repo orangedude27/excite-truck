@@ -1209,8 +1209,8 @@ typedef struct tHCI_CFG {
     u16 at_0x02; // at 0x2
 } tHCI_CFG;
 
-extern hcisu_h2_cb_t lbl_803BD1A0;
-#define hcisu_h2_cb lbl_803BD1A0
+extern hcisu_h2_cb_t hcisu_h2_cb_bss;
+#define hcisu_h2_cb hcisu_h2_cb_bss
 extern void UUSB_Register(tUUSB *uusb);
 extern void UUSB_Open(tUUSB *uusb, void *cback);
 extern s32 IUSB_OpenLib(void);
@@ -4438,7 +4438,7 @@ void hcisu_h2_send_msg_now(u8 *queue, s32 arg1)
         }
         if (*(u16 *)(msg + 6) != 0 && --*(u16 *)(msg + 6) == 0) {
             *(u16 *)msg = (short)0x1900;
-            GKI_send_msg(((u8 *)&lbl_803BD1A0)[0x1F], 0, (BT_HDR *)msg);
+            GKI_send_msg(((u8 *)&hcisu_h2_cb_bss)[0x1F], 0, (BT_HDR *)msg);
             return;
         }
     check:

@@ -1208,8 +1208,8 @@ typedef struct tHCI_CFG {
     u16 at_0x02; // at 0x2
 } tHCI_CFG;
 
-extern hcisu_h2_cb_t lbl_803BD1A0;
-#define hcisu_h2_cb lbl_803BD1A0
+extern hcisu_h2_cb_t hcisu_h2_cb_bss;
+#define hcisu_h2_cb hcisu_h2_cb_bss
 extern void UUSB_Register(tUUSB *uusb);
 extern void UUSB_Open(tUUSB *uusb, void *cback);
 extern s32 IUSB_OpenLib(void);
