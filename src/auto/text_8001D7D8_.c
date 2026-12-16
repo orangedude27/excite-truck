@@ -32,10 +32,10 @@ void initEffectDataBlock(int *effectData) {
 }
 
 /* Fill an info array from a handle via fn_8001D8B4 and return the array pointer. */
-int *readGradeInfo(int *values, void *handle) {
+/* Fill an 11-int grade info block from a looked-up grade record (via fn_8001D8B4) and return the block. */ int *readGradeInfo(int *gradeInfo, void *grade) {
     extern void fn_8001D8B4();
-    fn_8001D8B4(values, handle);
-    return values;
+    fn_8001D8B4(gradeInfo, grade);
+    return gradeInfo;
 }
 
 typedef struct { int (*f0)(); int (*f1)(); int (*f2)(); int (*f3)(); int (*f4)(); int (*f5)(); int (*f6)(); int (*f7)(); int (*f8)(); } Vtbl;
