@@ -2548,7 +2548,7 @@ extern "C" const char lbl_80326464[];
 #define sSoundSystemInitialized       lbl_8055DE60   /* sound-system init flag */
 #define sSoundSystemCppFile           lbl_803263B8   /* "snd_SoundSystem.cpp" */
 #define sFailedAssertionResult        lbl_80326400   /* "NW4HBM:Failed assertion result" */
-#define getTaskThreadInstance         GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv    /* TaskThread singleton accessor */
+
 
 #define shutdownEmissionManager       fn_800E2F84    /* EmissionManager shutdown: stop/free AxVoices, unregister AI/AUX callbacks */
 
