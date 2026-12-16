@@ -483,7 +483,7 @@ f32 getBaseAiListLength(void) {
 
 /* Pick the list length used by aiCountToDistance: when the physics command's 0x100 flag is set,
    use the computed fallback length (calcFallbackAiListLength), otherwise the fixed base (getBaseAiListLength). */
-f32 getAiListLength(void) {
+/* Pick the AI list length used by aiCountToDistance: when the active physics command's 0x100 flag is set, use the computed fallback length, otherwise the fixed base length. */ f32 getAiListLength(void) {
     if ((getActivePhysicsCommandFlags() >> 8) & 1) {
         return calcFallbackAiListLength();
     }
