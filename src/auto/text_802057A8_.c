@@ -5,7 +5,7 @@
 extern int gMpovCarTexture;
 extern void releaseTextureRef(void);
 extern int RegisterTextureByName(const char *, int);
-extern char lbl_8033BC40[];
+extern char sMpovCarTexPath[];
 extern int GetRacerCount(void);
 extern unsigned char setViewRangeEnabled(unsigned char);
 extern void drawSplitScreenCenterBands(void);
@@ -365,7 +365,7 @@ void drawSplitScreenStartFinishText(void) {
 }
 #pragma pop
 void loadSplitScreenCarTexture(void) {
-#define kMpovCarTexPath lbl_8033BC40
+#define kMpovCarTexPath sMpovCarTexPath
     /* Load the "mpov_car.tex" texture and cache its handle for the post-race cleanup in releaseCarTextureCache. */
     gMpovCarTexture = RegisterTextureByName(kMpovCarTexPath, 0);
 #undef kMpovCarTexPath
