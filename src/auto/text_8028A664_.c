@@ -196,7 +196,7 @@ struct EfSettings {
 extern void resetSparkSystem(s32);
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
-extern s32 fn_80287B94(s32, s32, f32, f32, f32);
+extern s32 randomIntBetween(s32, s32, f32, f32, f32);
 extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 
 extern s32 shortSparkSystem;
@@ -950,7 +950,7 @@ extern f32 getGameTimeSeconds(void);
 extern s32 fxSpawnQueue[];
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
-extern s32 fn_80287B94(s32, s32, f32, f32, f32);
+extern s32 randomIntBetween(s32, s32, f32, f32, f32);
 extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 s32 fn_8028BA9C(void *arg0) {
     f32 c, b, a, scale;
@@ -966,7 +966,7 @@ s32 fn_8028BA9C(void *arg0) {
     values[0] = a;
     values[1] = b;
     values[2] = c;
-    temp = ((s32 (*)(s32, s32))fn_80287B94)(0x18, 0x30);
+    temp = ((s32 (*)(s32, s32))randomIntBetween)(0x18, 0x30);
     fn_8028CD80(glassShardSystem, temp, arg0, values, lbl_80564394);
     return 0x1C;
 }

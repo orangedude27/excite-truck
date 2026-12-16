@@ -496,7 +496,7 @@ void fn_80287B58(void) {
 }
 #pragma dont_inline reset
 
-s32 fn_80287B94(s32 min, s32 max) {
+s32 randomIntBetween(s32 min, s32 max) {
     /* Return a pseudo-random integer in [min, max). */
     return min + randomIntBelow(max - min);
 }

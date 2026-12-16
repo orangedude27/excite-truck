@@ -966,7 +966,7 @@ void getObjectBoundingSphere(void *object, float *center, float *radius) {
     *radius = *(float *)((char *)object + 0x60);
 }
 
-extern int fn_80287B94(int, int);
+extern int randomIntBetween(int, int);
 extern void fn_8029DF64(void *, int, int, float);
 extern void fn_8029DDB8(void *);
 #pragma push
@@ -982,8 +982,8 @@ extern void fn_8029DDB8(void *);
     if (*(float *)(pool + 0x34) >= 1.0f - s_floatEpsilon) {
         float range = *(float *)(pool + 0x28);
         rippleStrength = randFloatBetween(-range, range);
-        rippleRow = fn_80287B94(1, *(int *)(pool + 0x10) - 2);
-        fn_8029DF64(pool, fn_80287B94(1, *(int *)(pool + 0xC) - 2), rippleRow, rippleStrength);
+        rippleRow = randomIntBetween(1, *(int *)(pool + 0x10) - 2);
+        fn_8029DF64(pool, randomIntBetween(1, *(int *)(pool + 0xC) - 2), rippleRow, rippleStrength);
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24) - 1.0f;
     } else {
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24);
