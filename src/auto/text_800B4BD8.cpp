@@ -21368,7 +21368,7 @@ extern "C" void playRemoteSpeakerSound(void *spk, void *unused, s32 soundId) {
     }
 }
 
-extern "C" s32 fn_800D1E78(void *, s32, s32);
+extern "C" s32 remoteSpkIsSoundPlaying(void *, s32, s32);
 #pragma dont_inline
 int homebutton::Controller::isPlayingSoundId(int soundId) const {
     /* Return nonzero if the controller's sound player is playing soundId on
@@ -21376,7 +21376,7 @@ int homebutton::Controller::isPlayingSoundId(int soundId) const {
     if (fn_800D1E5C(m_soundPlayer, m_channel) == 0) {
         return 0;
     }
-    return fn_800D1E78(m_soundPlayer, m_channel, soundId);
+    return remoteSpkIsSoundPlaying(m_soundPlayer, m_channel, soundId);
 }
 /* Clear a controller's remote-speaker tone tracking flags (m_soundActive and m_stopTiming). */
 extern "C" void fn_800D1300(void *arg0) {
@@ -21806,7 +21806,7 @@ extern "C" s32 fn_800D1E5C(void *soundPlayer, s32 channel) {
 // Returns nonzero when the given sound is playing on a remote-speaker channel.
 // Each slot is 0x68 bytes: +0x50 holds the active sound handle (nonzero while
 // playing) and +0x58 the id of the sound currently playing on that channel.
-extern "C" s32 fn_800D1E78(void *soundPlayer, s32 channel, s32 soundId) {
+extern "C" s32 remoteSpkIsSoundPlaying(void *soundPlayer, s32 channel, s32 soundId) {
     void *slot = (u8 *)soundPlayer + channel * 0x68;
     if (((s32 *)slot)[0x50 / 4] != 0 && soundId == ((s32 *)slot)[0x58 / 4]) {
         return 1;

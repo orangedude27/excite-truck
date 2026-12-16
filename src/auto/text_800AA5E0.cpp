@@ -4932,7 +4932,7 @@ extern "C" s32 WPADiIsSpeakerEnabled(void *);
 extern "C" void playRemoteSpeakerSound(void *spk, void *unused, s32 soundId);
 
 
-extern "C" s32 fn_800D1E78(void *, s32, s32);
+extern "C" s32 remoteSpkIsSoundPlaying(void *, s32, s32);
 #pragma dont_inline
 int homebutton::Controller::isPlayingSoundId(int soundId) const {
     /* Return nonzero if the controller's sound player is playing soundId on
@@ -4940,7 +4940,7 @@ int homebutton::Controller::isPlayingSoundId(int soundId) const {
     if (fn_800D1E5C(m_soundPlayer, m_channel) == 0) {
         return 0;
     }
-    return fn_800D1E78(m_soundPlayer, m_channel, soundId);
+    return remoteSpkIsSoundPlaying(m_soundPlayer, m_channel, soundId);
 }
 extern "C" void fn_800D1300(void *arg0);
 
@@ -5018,7 +5018,7 @@ extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *remoteSpk, s32 chan);
 extern "C" s32 fn_800D1E5C(void *soundPlayer, s32 channel);
 
 
-extern "C" s32 fn_800D1E78(void *soundPlayer, s32 channel, s32 soundId);
+extern "C" s32 remoteSpkIsSoundPlaying(void *soundPlayer, s32 channel, s32 soundId);
 
 
 extern "C" s32 fn_800D1EA8(void *remoteSpk, s32 channel);

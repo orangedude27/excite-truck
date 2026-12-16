@@ -20,7 +20,7 @@ extern "C" u32 fn_80060CC0(void* p, u32 a, u32 b);
 extern "C" void WPADSetSamplingCallback(void* p, void* cb);
 extern "C" void WPADSetSamplingCallback_800603D0(void* p, void* cb);
 extern "C" u32 fn_800D1E5C(void* p, void* dev);
-extern "C" u32 fn_800D1E78(void* p, void* dev, u32 id);
+extern "C" u32 remoteSpkIsSoundPlaying(void* p, void* dev, u32 id);
 
 struct Controller {
     void* m_pad;       // at 0x0
@@ -64,7 +64,7 @@ extern "C" u32 isPlayingSoundId__Q210homebutton10ControllerCFi(
     u32 result;
 
     if (fn_800D1E5C(self->m_samplingCb, self->m_pad)) {
-        result = fn_800D1E78(self->m_samplingCb, self->m_pad, id);
+        result = remoteSpkIsSoundPlaying(self->m_samplingCb, self->m_pad, id);
     } else {
         result = 0;
     }
