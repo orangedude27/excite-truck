@@ -1448,7 +1448,6 @@ void fn_802B0144(void) {
         endDebugDraw();
     }
 #undef endDebugDraw
-#undef drawEffectDebug
 #undef beginDebugDraw
 #undef isDebugDrawReady
 }
