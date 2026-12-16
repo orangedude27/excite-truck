@@ -284,7 +284,7 @@ extern "C" void loadJumpCamCircles(void) {
 #undef heartSfx
 #undef whoshSfx
 }
-void fn_8026B69C(void) {
+void shutdownFeedbackSfx(void) {
     /* Tear down the thread lists: reset the active slot count and delete both thread groups. */
     jumpCamCircleCount = 0;
     deleteThreads__6SystemFv_8026B178(&lbl_8055F4CC);
