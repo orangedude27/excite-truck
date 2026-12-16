@@ -26,7 +26,7 @@ void drawCanvasChar(s32, s32, s32, s32);
 extern void releaseResource(void);
 
 /* One drawing canvas, the object every gxCanvas* routine in this file works
-   on.  The one being drawn on is the pointer kept in lbl_8055FC00
+   on.  The one being drawn on is the pointer kept in gxCurrentCanvas
    (gxCanvasSwitch swaps it); fn_802C2CE8 builds one from scratch. */
 typedef struct GxCanvas {
     /* 0x00 pixel format: 5 keeps 4-byte pixels (rowBytes = width * 4),
@@ -56,7 +56,7 @@ typedef struct GxCanvas {
 #define CANVAS_FORMAT_RGBA  5    /* GxCanvas.format: 4-byte pixels */
 #define CANVAS_FORMAT_NONE  6    /* GxCanvas.format: 4-byte sized, undrawn */
 
-extern s32 lbl_8055FC00; /* the canvas the gxCanvas* routines below draw on:
+extern s32 gxCurrentCanvas; /* the canvas the gxCanvas* routines below draw on:
                           * {s8 format; u8 flags; void *pixels; s32 width, height,
                            *  rowBytes; s32 minX, minY, maxX, maxY;} — format 5 keeps 4-byte pixels
  *  (rowBytes = width * 4), every other format 2-byte ones; +0x14..+0x20 is
@@ -212,7 +212,7 @@ void fn_802C2FC4(void) {
     canvas->maxY = canvas->height;
 }
 
-#define sCurrentCanvas lbl_8055FC00 /* the canvas the gxCanvas* routines draw on */
+#define sCurrentCanvas gxCurrentCanvas /* the canvas the gxCanvas* routines draw on */
 /* Make a canvas the current drawing target and return the canvas it replaced. */ s32 gxCanvasSwitch(s32 newCanvas) {
     s32 oldCanvas;
 
@@ -308,7 +308,7 @@ extern void Abend_Panic(const char *, ...);
      * flag is left alone; a 16-bit one takes the colour's high half through
      * gxPlotPixel16, a 4-byte (format 5) one through gxCanvasPlotPixel565, and format 6
      * (undrawable in this build) only triggers a bad-format panic. */
-    GxCanvas *canvas = (GxCanvas *)lbl_8055FC00;
+    GxCanvas *canvas = (GxCanvas *)gxCurrentCanvas;
     u8 format;
     s32 is16Bit;
     if (canvas->flags & CANVAS_FLAG_NO_DRAW) return;
@@ -331,11 +331,11 @@ extern void Abend_Panic(const char *, ...);
 /* Plot a 16-bit pixel at (x, y) on the active canvas: inside the clip bounds, write the low half of packedValue when the canvas format is 3, otherwise its high half. */
 /* Plot a 16-bit pixel at (x, y) on the active canvas when it is inside the clip bounds, writing the low half of packedValue for format 3 and the high half otherwise. */ void gxPlotPixel16(s32 x, s32 y, u32 color) {
     u32 halfColor;
-    if (gxCanvasPointInClipRect((void *)lbl_8055FC00, x, y) != 0) {
+    if (gxCanvasPointInClipRect((void *)gxCurrentCanvas, x, y) != 0) {
         halfColor = color >> 16;
-        if ((s8)*(u8 *)lbl_8055FC00 == 3)
+        if ((s8)*(u8 *)gxCurrentCanvas == 3)
             halfColor = color & 0xFFFF;
-        *(u16 *)gxCanvasGetPixelAddr((void *)lbl_8055FC00, x, y) = (u16)halfColor;
+        *(u16 *)gxCanvasGetPixelAddr((void *)gxCurrentCanvas, x, y) = (u16)halfColor;
     }
 }
 #pragma pop
@@ -358,19 +358,19 @@ extern void Abend_Panic(const char *, ...);
 
 /* Fill a rectangle on the active GxCanvas, dispatching by pixel format to the 16-bit, RGBA4444, or 4-byte RGBA filler. */
 void gxCanvasFillRect(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
-    s8 format = *(s8 *)lbl_8055FC00;
+    s8 format = *(s8 *)gxCurrentCanvas;
     s32 is16Bit = 0;
     if (format != CANVAS_FORMAT_RGBA && format != CANVAS_FORMAT_NONE)
         is16Bit = 1;
     if (is16Bit != 0) {
-        if (*(volatile s8 *)lbl_8055FC00 != CANVAS_FORMAT_RGBA4444) {
+        if (*(volatile s8 *)gxCurrentCanvas != CANVAS_FORMAT_RGBA4444) {
             gxCanvasFillRect16(x0, y0, x1, y1, color);
             return;
         }
         gxCanvasFillRectRGBA4444(x0, y0, x1, y1, color);
         return;
     }
-    if (*(volatile s8 *)lbl_8055FC00 != CANVAS_FORMAT_RGBA)
+    if (*(volatile s8 *)gxCurrentCanvas != CANVAS_FORMAT_RGBA)
         return;
     gxCanvasFillRectRGBA(x0, y0, x1, y1, color);
 }
@@ -395,19 +395,19 @@ void gxCanvasFillRect16(s32 x0, s32 y0, s32 x1, s32 y1, u32 color)
   {
     return;
   }
-  if (!gxCanvasClipRect((void *) lbl_8055FC00, &x0, &y0, &x1, &y1))
+  if (!gxCanvasClipRect((void *) gxCurrentCanvas, &x0, &y0, &x1, &y1))
   {
     return;
   }
   pixel = color >> 16;
   width = x1 - x0;
   height = y1 - y0;
-  if ((s8) ((GxCanvas *) lbl_8055FC00)->format == 3)
+  if ((s8) ((GxCanvas *) gxCurrentCanvas)->format == 3)
   {
     pixel = (u16) color;
   }
-  p = (u16 *) gxCanvasGetPixelAddr((void *) lbl_8055FC00, x0, y0);
-  skip = (((GxCanvas *) lbl_8055FC00)->rowBytes - (width * 2)) / 2;
+  p = (u16 *) gxCanvasGetPixelAddr((void *) gxCurrentCanvas, x0, y0);
+  skip = (((GxCanvas *) gxCurrentCanvas)->rowBytes - (width * 2)) / 2;
   do
   {
     n = width;
@@ -435,14 +435,14 @@ void gxCanvasFillRectRGBA(s32 x0, s32 y0, s32 x1, s32 y1, u32 packedColor) {
     s32 width, height, rowSkip, colCount;
     u32 *pixels;
     if (x1 == x0 || y1 == y0) return;
-    if (!gxCanvasClipRect((void *)lbl_8055FC00, &x0, &y0, &x1, &y1)) return;
+    if (!gxCanvasClipRect((void *)gxCurrentCanvas, &x0, &y0, &x1, &y1)) return;
     rgba = ((packedColor >> 8) & 0xF80000) | 0xFF000000;
     rgba = (rgba & ~0xFC00) | ((packedColor >> 11) & 0xFC00);
     width = x1 - x0;
     height = y1 - y0;
     rgba = (rgba & ~0xF8) | ((packedColor >> 13) & 0xF8);
-    pixels = (u32 *)gxCanvasGetPixelAddr32((void *)lbl_8055FC00, x0, y0);
-    rowSkip = (((GxCanvas *)lbl_8055FC00)->rowBytes - width * 4) / 4;
+    pixels = (u32 *)gxCanvasGetPixelAddr32((void *)gxCurrentCanvas, x0, y0);
+    rowSkip = (((GxCanvas *)gxCurrentCanvas)->rowBytes - width * 4) / 4;
     do {
         colCount = width;
         do {
@@ -467,15 +467,15 @@ void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
     u32 skip;
     u16 *p;
     if (x1 == x0 || y1 == y0) return;
-    if (!gxCanvasClipRect((void *)lbl_8055FC00, &x0, &y0, &x1, &y1)) return;
+    if (!gxCanvasClipRect((void *)gxCurrentCanvas, &x0, &y0, &x1, &y1)) return;
     low = (s32)((color * 8) & 0xF8) >> 4;
     width = x1 - x0;
     packed = __rlwinm(color, 29, 20, 23);
     packed = __rlwimi(packed, color, 30, 24, 27);
     pixel = low | packed;
     height = y1 - y0;
-    p = (u16 *)gxCanvasGetPixelAddr((void *)lbl_8055FC00, x0, y0);
-    skip = (*(s32 *)((u8 *)lbl_8055FC00 + 0x10) - width * 2);
+    p = (u16 *)gxCanvasGetPixelAddr((void *)gxCurrentCanvas, x0, y0);
+    skip = (*(s32 *)((u8 *)gxCurrentCanvas + 0x10) - width * 2);
     skip = (u32)((u8 *)(skip >> 31) + skip) & ~1;
     do {
         n = width;
@@ -930,12 +930,12 @@ void gxCanvasCopy32to16(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s3
 /* Blit the whole source canvas onto the global canvas at (dstX,dstY), unless the
    global canvas's no-draw flag (bit 2 at +1) suppresses drawing. */
 void gxCanvasBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
-    if ((((GxCanvas *)lbl_8055FC00)->flags & 4) != 0) {
+    if ((((GxCanvas *)gxCurrentCanvas)->flags & 4) != 0) {
         fn_802DB2C8();
         return;
     }
     gxCanvasBlitRect((s32)canvas, 0, 0, canvas->width, canvas->height,
-        lbl_8055FC00, dstX, dstY);
+        gxCurrentCanvas, dstX, dstY);
 }
 
 void gxCanvasAlphaBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {

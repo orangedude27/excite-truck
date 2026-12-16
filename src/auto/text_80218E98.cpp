@@ -1048,7 +1048,7 @@ __repair_addr = (char *)((u8*)target + 0x454);
 /* Draw this menu text widget (its draw method, vtable slot 0x24 of the widget
  * vtables lbl_8033F768 and sMenuTextWidgetVtable): first make arg1 the canvas drawing
  * happens on -- gxCanvasSwitch swaps it into gxcanvas' current-canvas global
- * lbl_8055FC00 -- then hand the text drawer UIStyle_drawText the widget's +0x250
+ * gxCurrentCanvas -- then hand the text drawer UIStyle_drawText the widget's +0x250
  * field (an argument the drawer no longer uses), its own offsets +0x244 and
  * +0x248, the string vf32() (vtable 0x88) answers with, and the draw style
  * vf31() (vtable 0x84) answers with: bit 0 marks the entry the menu cursor
