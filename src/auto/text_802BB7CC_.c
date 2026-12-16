@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_8012C33C(void);
+int isResourceRegistered(void);
 int RegisterTextureByName(int, int);
 /* Destroys/resets a 12-byte object, zeroing its three fields, and frees it when deleting > 0. */
 /* Global-object destructor for the render entry: zeroes its three 32-bit fields and frees it (ring id 3) when shouldDelete > 0. */ void *destroyGlobalRenderEntry(void *entry, int shouldDelete) {
@@ -35,7 +35,7 @@ int RegisterTextureByName(int, int);
 #pragma dont_inline on
 /* Load a texture slot by name (used by loadMatMapLayers): register the texture by name (type 0) when the path is valid and its resource resolves, else return -2. */ int loadTextureByPath(int texturePath) {
     int isReady = 0;
-    if (texturePath != 0 && fn_8012C33C() != 0) isReady = 1;
+    if (texturePath != 0 && isResourceRegistered() != 0) isReady = 1;
     if (isReady != 0) return RegisterTextureByName(texturePath, 0);
     return -2;
 }

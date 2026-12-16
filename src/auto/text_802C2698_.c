@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 extern void fn_80128668(void *);
-extern s32 fn_8012C33C(void *);
+extern s32 isResourceRegistered(void *);
 extern s32 RegisterTextureByName(void *, s32);
 extern s32 createRenderTargetTexture(s32, s32, s32, s32);
 extern void freeTextureSlot();
@@ -14,7 +14,7 @@ extern s32 lbl_8055FB70;
 // The level's "swlmap" light map, held as two src/game/texture.c slots: the
 // swlmap.tex file when the disc has it, otherwise a 512x512 "rtarg" render
 // target the game draws the map into itself (renderSwlMapFallback).
-#define ResFindFile fn_8012C33C        /* is this resource name in the archive? */
+#define ResFindFile isResourceRegistered        /* is this resource name in the archive? */
 #define TextureLoad RegisterTextureByName        /* load a .tex file into a slot; the slot number */
 #define RenderTargetCreate createRenderTargetTexture /* make a "rtarg" render-target slot, width, height */
 #define RenderTargetFree freeTextureSlot   /* free a render-target slot */

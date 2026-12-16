@@ -515,7 +515,7 @@ s32 getContestVarTable(void) {
     return *(s32 *)((char *)getContestEntry(current_contest_index) + 0x20);
 }
 
-extern s32 fn_8012C33C(void *);
+extern s32 isResourceRegistered(void *);
 extern s32 lbl_8055E814;
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
@@ -538,7 +538,7 @@ void fn_801C3D88(void *arg0) {
     }
     sEveLeaderPlayerBit = 0;
     sTimelineEntryCount = 0;
-    if (fn_8012C33C(arg0) != 0) {
+    if (isResourceRegistered(arg0) != 0) {
         register void *obj = getValueFile(arg0);
         unsigned val = lbl_8055E814;
         if ((u32)val == 0) {

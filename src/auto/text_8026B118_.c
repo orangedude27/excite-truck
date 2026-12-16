@@ -102,7 +102,7 @@ extern "C" void addJumpCamCircle(void *entryObject) {
 extern int *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(int);
 extern void *gameStrcat(char *, const char *);
-extern int fn_8012C33C(char *);
+extern int isResourceRegistered(char *);
 extern void *getValueFile(char *);
 extern void releaseValueFile(void *);
 extern int Abend_Log(const char *, ...);
@@ -154,7 +154,7 @@ extern "C" void loadJumpCamCircles(void) {
         dot = strchr(name, '.');
         if (dot) *dot = iteratorOrZero;
         gameStrcat(name, (const char *)&lbl_8055C504);
-        if (!fn_8012C33C(name)) {
+        if (!isResourceRegistered(name)) {
             Abend_Log(base + 0xC, name);
             return;
         }

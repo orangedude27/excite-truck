@@ -1124,7 +1124,7 @@ void fn_8025A50C(void) {
 
 extern char lbl_80345208[];
 __declspec(section ".sdata") extern char lbl_8055C384[];
-extern int fn_8012C33C(char *);
+extern int isResourceRegistered(char *);
 extern int mrModelCreateFromPath(char *, int, int);
 extern char *gameStrrchr(char *, int);
 extern int strlen(char *);
@@ -1203,7 +1203,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
                 }
             }
         }
-        if (fn_8012C33C(resourcePath))
+        if (isResourceRegistered(resourcePath))
             *(int *)((char *)obj + 0x50) = mrModelCreateFromPath(resourcePath, 0, 0);
     }
     one = kFloatZero;

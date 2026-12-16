@@ -26,7 +26,7 @@ extern s32 gSoundModelHandle;
 extern f32 lbl_8055EBA4;
 extern f32 lbl_80562E6C;
 extern void *getResourceData(s32, u32 *, void *, void *, u8 *);
-extern s32 fn_8012C33C(void *);
+extern s32 isResourceRegistered(void *);
 extern s32 findMRJTItemValue(void *, f32 **);
 extern void fn_801EB6A8(s32);
 extern void fn_802CDDC8(void *, s32);
@@ -623,7 +623,7 @@ no_resource:
 common:
     gEBDefaultValue = lbl_80562E6C;
     archivePath = strings + 0x194;
-    if (fn_8012C33C(archivePath) != 0) {
+    if (isResourceRegistered(archivePath) != 0) {
         handle = mrModelCreateFromPath(archivePath, 0, 0);
         gParamHandle = handle;
         valueOut = 0;

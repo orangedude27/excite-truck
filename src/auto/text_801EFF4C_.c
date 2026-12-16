@@ -349,7 +349,7 @@ extern char lbl_8033A3F0[];
 #define WHEELMOD_LOD_SLOW_SLOT 0x28       /* &((WheelMod *)0)->lods[side].slowRemap[0] */
 #define WHEELMOD_LOD_FAST_SLOT 0x30       /* ... .fastRemap[0]; the LOD table starts at 0x28 */
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" int fn_8012C33C(char *);
+extern "C" int isResourceRegistered(char *);
 extern "C" int mrModelCreateFromPath(char *, int, int);
 extern "C" void MRModel_GetBoundingBoxArray(int, float *);
 extern double fabs(double);
@@ -407,14 +407,14 @@ extern "C" double __fabs(double);
             labels[1] = wheelmod_label_right;
             sprintf(name, wheelmod_fmt_lod_side, baseName, lodIndex, *pLabel);
 
-            if (!fn_8012C33C(name)) {
+            if (!isResourceRegistered(name)) {
                 sprintf(name, wheelmod_fmt_lod, baseName, lodIndex);
             }
 
             /* the first LOD may fall back to the second one's models, "<base>1<L|R>.mod" */
-            if (!fn_8012C33C(name) && lodIndex == 0) {
+            if (!isResourceRegistered(name) && lodIndex == 0) {
                 sprintf(name, wheelmod_fmt_one_side, baseName, *pLabel);
-                if (!fn_8012C33C(name)) {
+                if (!isResourceRegistered(name)) {
                     sprintf(name, (const char *)&wheelmod_fmt_one, baseName);
                 }
                 borrowed = 1;
@@ -482,7 +482,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
         for (table->count = 0; table->count < WHEELMOD_MAX_LODS; table->count++) {
             boundedSprintf(model, 0x40, strings + 0x60, valueName, table->count + 1);
             boundedSprintf(lodValue, 0x20, (char *)&lbl_8055B0C8, table->count);
-            if (!fn_8012C33C(model)) break;
+            if (!isResourceRegistered(model)) break;
             table->lods[table->count].model = mrModelCreateFromPath(model, 0, 0);
             value = ((WheelLodResource *)arg1)->getValue(lodValue);
             table->lods[table->count].distSq = value * value;
@@ -516,7 +516,7 @@ extern int wheelmod_key_shadow;
 extern char wheelmod_invalid_class_msg[];
 extern char wheelmod_key_dimensions[];
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" int fn_8012C33C(char *);
+extern "C" int isResourceRegistered(char *);
 extern "C" void *getValueFile(void *);
 extern "C" void releaseValueFile(void *);
 extern "C" void readWheelModLods(void *, void *, char *);
@@ -539,7 +539,7 @@ extern "C" void initWheelMod(int wheel, const char *className) {
     strncpy((char *)wheel, className, 0x10);
     *(char *)(wheel + 0xF) = 0;
     sprintf(nameBuffer, (const char *)&wheelmod_val_file_fmt, className);
-    if (fn_8012C33C(nameBuffer) == 0) {
+    if (isResourceRegistered(nameBuffer) == 0) {
         Abend_Panic(wheelmod_invalid_class_msg, className);
     }
     resource = (WheelClassResource *)getValueFile(nameBuffer);

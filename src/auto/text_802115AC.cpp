@@ -684,7 +684,7 @@ extern "C" int isUiModeInactive(void) {
 }
 #pragma scheduling on
 extern "C" void *operatorNew(s32, const char *);
-extern "C" s32 fn_8012C33C(s32);
+extern "C" s32 isResourceRegistered(s32);
 extern "C" s32 loadStamp(s32);
 extern "C" s32 gxCanvasLoad(s32);
 extern "C" void *constructCollisionSpace(void *, s32, s32, s32);
@@ -714,7 +714,7 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
         canvas = (CanvasImage *)operatorNew(16, lbl_8055B730);
         if (canvas) {
             canvas->vtable = lbl_8033D504;
-            if (fn_8012C33C((s32)path)) {
+            if (isResourceRegistered((s32)path)) {
                 obj = (void *)gxCanvasLoad((s32)path);
                 canvas->value = obj;
                 canvas->count = *(s32 *)((char *)obj + 12) / countDivisor;
@@ -1640,7 +1640,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     v27 = sScreenHeight;
     {
         char *msg = (char *)((u8 *)(*(void **)((u8 *)arg1 + 0xC)) + 4);
-        if (msg != NULL && strstr(msg, lbl_8055B788) != NULL && fn_8012C33C((s32)msg) != 0) {
+        if (msg != NULL && strstr(msg, lbl_8055B788) != NULL && isResourceRegistered((s32)msg) != 0) {
             s32 res = gxGetImageArt((char *)msg);
             if (gxGetImageWidth((void *)res) > 0) {
                 if (gxGetImageHeight((void *)res) > 0) {

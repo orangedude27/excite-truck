@@ -38,7 +38,7 @@ extern float lbl_80560428, lbl_8056042C, lbl_80560430, lbl_80560434, lbl_8056043
 extern void *operatorNew(int, void*);
 extern void* ArtSetGet(void*);
 extern void findDecalTrackCrossing(void*, float*);
-extern int fn_8012C33C(void*);
+extern int isResourceRegistered(void*);
 extern void* getValueFile(void*);
 extern void releaseValueFile(void*);
 extern int createRenderTargetTexture(int, int, int, int);
@@ -141,7 +141,7 @@ extern "C" void* fn_80019C68(int arg0) {
  ++lbl_8055D5B8;
  } else ++lbl_8055D5B8;
  alloc=base+12;
- if(fn_8012C33C(alloc)) {
+ if(isResourceRegistered(alloc)) {
  p=lbl_80358508+arg0*0x48;
  *(int*)p=-2; *(int*)(p+4)=-2; *(int*)(p+8)=-2; *(int*)(p+12)=-2; *(int*)(p+20)=-2; *(int*)(p+24)=-2;
  resource=getValueFile(alloc);
@@ -885,7 +885,7 @@ extern float lbl_80560438;
 extern void* operatorNew(int, void*);
 extern void* ArtSetGet(void*);
 extern void findDecalTrackCrossing(void*, float*);
-extern int fn_8012C33C(void*);
+extern int isResourceRegistered(void*);
 extern void* getValueFile(void*);
 extern void releaseValueFile(void*);
 extern int createRenderTargetTexture(int, int, int, int);

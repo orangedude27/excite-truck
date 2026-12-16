@@ -261,7 +261,7 @@ extern "C" void loadWaterConfig(void) {
      * hand them to the water-surface setters fn_802C8230 / fn_802C8234. */
     extern char lbl_80349560[];   /* water string pool: +0x18 "amplitude", +0x70 "flat_water", +0x7C "flatwtr.mod" */
     extern int lbl_8055CAAC;      /* "period" */
-    extern int fn_8012C33C(void *);
+    extern int isResourceRegistered(void *);
     extern int mrModelCreateFromPath(void *, int, int);
     extern void **findParamObject(void *);
     extern void fn_802C8230(float), fn_802C8234(float);
@@ -280,7 +280,7 @@ extern "C" void loadWaterConfig(void) {
     char *resourcePath = base + 0x7C;   /* "flatwtr.mod" */
     int result;
     void *obj;
-    if (fn_8012C33C(resourcePath)) result = mrModelCreateFromPath(resourcePath, 0, 0); else result = -1;
+    if (isResourceRegistered(resourcePath)) result = mrModelCreateFromPath(resourcePath, 0, 0); else result = -1;
     waterModelHandle = result;
     obj = findParamObject(ifaceName);
     if (obj) {

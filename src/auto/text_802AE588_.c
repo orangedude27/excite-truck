@@ -70,7 +70,7 @@ extern float lbl_80564B60;
 extern float lbl_80564B64;
 extern float f32Half;
 extern double lbl_80564B70;
-    extern unsigned char fn_8012C33C(void *);
+    extern unsigned char isResourceRegistered(void *);
     struct ETConfigPaths;
     struct ETConfigName {
     char text[0xC];
@@ -286,7 +286,7 @@ void fn_802AE7C0(void) {
     float footing[8];
     float start;
     int i;
-    lbl_8055F980 = fn_8012C33C(lbl_8034A020); /* "swlmap.tex" present? */
+    lbl_8055F980 = isResourceRegistered(lbl_8034A020); /* "swlmap.tex" present? */
     allocWaveTableWorkspace(0x400); /* grid pyramid over the 1024-unit world */
     fn_802BE7F8();
     fn_802B40F8();
@@ -1614,7 +1614,7 @@ void* getWaterLayerMode(void) {
 }
 
 char isSoftWaterMapPresent(void) {
-    /* Returns lbl_8055F980, the startup flag (set by fn_8012C33C on
+    /* Returns lbl_8055F980, the startup flag (set by isResourceRegistered on
      * "swlmap.tex") recording whether the soft-water map texture is present;
      * callers use it to pick the no-texture fallback when it is 0. */
     return lbl_8055F980;

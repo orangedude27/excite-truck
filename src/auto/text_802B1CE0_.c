@@ -53,7 +53,7 @@ extern void clearMaterialPoolElement(void *);
 extern void releaseMaterialDataBlock(void);
 extern void *destroyMaterialPoolElement(void *, int);
 
-int fn_8012C33C(void);
+int isResourceRegistered(void);
 int RegisterTextureByName(int, int);
 extern void fn_80128668(void *);
 /* Scalar deleting destructor helper: clears the object's three-word header
@@ -73,10 +73,10 @@ extern void fn_80128668(void *);
 }
 
 int registerTextureSlotByName(int textureName) {
-    /* Register the named texture when the name resolves to a resource entry (fn_8012C33C takes its path in r3, so the name rides along); otherwise return -2. */
+    /* Register the named texture when the name resolves to a resource entry (isResourceRegistered takes its path in r3, so the name rides along); otherwise return -2. */
     int isValid = 0;
 
-    if (textureName != 0 && fn_8012C33C() != 0) isValid = 1;
+    if (textureName != 0 && isResourceRegistered() != 0) isValid = 1;
     if (isValid != 0) return RegisterTextureByName(textureName, 0);
     return -2;
 }

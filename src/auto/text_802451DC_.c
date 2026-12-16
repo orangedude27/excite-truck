@@ -489,7 +489,7 @@ void fn_8024590C(int *a, int *b)
 }
 #pragma pop
 
-extern int fn_8012C33C(void *, void *);
+extern int isResourceRegistered(void *, void *);
 extern int playUiSound(int);
 extern char lbl_8034308C[];
 #pragma cplusplus on
@@ -503,7 +503,7 @@ extern char lbl_8034308C[];
         virtual void f3();
     };
     *(unsigned char *)((char *)dialogObj + 0x1C) = 1;
-    layoutLoaded = ((int (*)(void *))fn_8012C33C)(lbl_8034308C);
+    layoutLoaded = ((int (*)(void *))isResourceRegistered)(lbl_8034308C);
     *(unsigned char *)((char *)dialogObj + 0x1D) = layoutLoaded;
     if (layoutLoaded == 0) {
         ((Dummy *)((char *)dialogObj + 4))->f0();

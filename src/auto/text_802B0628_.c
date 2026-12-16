@@ -36,7 +36,7 @@ void releaseBufferPointer(void *);
 void freeArrayWithCallback(int, void (*)(void));
 void *resetAndFreeBlockObject(void *, int);
 void fn_80128668(void *);
-int fn_8012C33C(void);
+int isResourceRegistered(void);
 int RegisterTextureByName(int, int);
 void **fn_802B59CC(void);
 extern char lbl_8034A078[];
@@ -67,10 +67,10 @@ extern char isSoftWaterMapPresent(void);
 void registerDebugCounter(void *, void *);
 void initBlockPoolManager(void);
 /* Register texture `name` (scene id 0) when it resolves to a registered resource; otherwise return the invalid handle -2. */ int loadTextureByName(int name) {
-    /* If arg0 is non-null and fn_8012C33C() is active, load via RegisterTextureByName(arg0, 0);
+    /* If arg0 is non-null and isResourceRegistered() is active, load via RegisterTextureByName(arg0, 0);
        otherwise return -2. */
     int valid = 0;
-    if (name != 0 && fn_8012C33C() != 0) valid = 1;
+    if (name != 0 && isResourceRegistered() != 0) valid = 1;
     if (valid != 0) return RegisterTextureByName(name, 0);
     return -2;
 }

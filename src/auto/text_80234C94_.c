@@ -4,7 +4,7 @@ extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
 extern const char STR_ART_WIDTH_MISSING[];
 extern float sArtZeroFloat;
-extern int fn_8012C33C(const char *);
+extern int isResourceRegistered(const char *);
 extern int RegisterTextureByName(const char *, int);
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -208,7 +208,7 @@ extern unsigned char lbl_803406B0[];
 extern void startFadeIn(void);
 #pragma scheduling invalid_target
 /* Load the STAB table named by resourceName into artSet's linked list of ArtPicture rectangles at +0x88 (texture rect columns 0-3, width from column 4, height from column 5); panic with lbl_803406B0 if the resource is not registered. */ void ArtSet_loadPictures(void *artSet, const char *resourceName) {
-    if (fn_8012C33C(resourceName)) {
+    if (isResourceRegistered(resourceName)) {
         void *table = loadStabResource(resourceName);
         int rowCount = fn_8012F2E8();
         void *lastPicture = 0;
@@ -292,7 +292,7 @@ void *ArtSetGet(const char *resourceName) {
     ArtSet *artSet;
     char *dot;
     CopyStrB_8023512C(resourceName, 0x80, fullName);
-    if (fn_8012C33C(resourceName) == 0) {
+    if (isResourceRegistered(resourceName) == 0) {
         /* Resource missing: log it and fall back to the placeholder art. */
         Abend_Log(tbl + 0x120, resourceName);
         CopyStrI_8023512C(tbl + 0x140, 0x80, fullName);
@@ -777,7 +777,7 @@ extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
 extern const char STR_ART_WIDTH_MISSING[];
 extern float sArtZeroFloat;
-extern int fn_8012C33C(const char *);
+extern int isResourceRegistered(const char *);
 extern int RegisterTextureByName(const char *, int);
 #pragma scheduling invalid_target
 /* If the name is valid, append a new 0x2C-byte entry to the pool: copy up to 0x21
@@ -789,7 +789,7 @@ void addDynoTexEntry(DynoTexPool *namePool, int userValue, const char *name) {
     int remaining;
     DynoTexEntry *entry;
     int resourceId;
-    if (fn_8012C33C(name) != 0) {
+    if (isResourceRegistered(name) != 0) {
         resourceId = RegisterTextureByName(name, 0);
         entry = (DynoTexEntry *)((char *)namePool->entries + (namePool->count++) * 0x2C);
         cursor = (char *)entry;
@@ -891,5 +891,5 @@ extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
 extern const char STR_ART_WIDTH_MISSING[];
 extern float sArtZeroFloat;
-extern int fn_8012C33C(const char *);
+extern int isResourceRegistered(const char *);
 extern int RegisterTextureByName(const char *, int);

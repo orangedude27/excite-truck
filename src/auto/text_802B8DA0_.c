@@ -76,7 +76,7 @@ extern int lbl_802FAB40[];
 extern void fn_802C21B8(void), fn_802C28C0(void), DrawList_ResetAndBeginMode2(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
 extern void fn_802CADD0(int,int), gxLoadTexMtx(int,void*,...);
 extern void drawCpuLightIndexedMode0(int,int,void*,int), drawCpuLightIndexedMode1(int,int,void*,int);
-int fn_8012C33C(void);
+int isResourceRegistered(void);
 extern double cos(double);
 extern double sin(double);
 extern void *operatorNew(int, void *);
@@ -144,7 +144,7 @@ int releaseTextureRef(void);
  * Returns the texture handle, or -2 if the path is null or unavailable. */
 /* Load the texture named by path once its resource is ready; returns the texture handle, or -2 if path is null/not ready. */ int loadTextureFromPath(int path) {
     int isReady = 0;
-    if (path != 0 && fn_8012C33C() != 0) isReady = 1;
+    if (path != 0 && isResourceRegistered() != 0) isReady = 1;
     if (isReady != 0) return RegisterTextureByName(path, 0);
     return -2;
 }

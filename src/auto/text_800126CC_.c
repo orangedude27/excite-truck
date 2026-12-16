@@ -547,7 +547,7 @@ extern char lbl_80558B68[4];
 extern char lbl_80558B70[4];
 extern char lbl_80558B78[4];
 extern int stricmp();
-extern int fn_8012C33C();
+extern int isResourceRegistered();
 extern int fieldMatchesCurrentMode();
 extern void fn_80012B50();
 #pragma cplusplus on
@@ -565,7 +565,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
     if (a0 != 0) {
         for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), lbl_80558B68) == 0) {
-                if (fn_8012C33C(obj->get(lbl_80558B1C)) == 0)
+                if (isResourceRegistered(obj->get(lbl_80558B1C)) == 0)
                     Abend_Panic(base + 0x488, obj->get(lbl_80558B1C));
                 obj->set(lbl_80558B1C, 0);
                 ((void (*)())registerResourceObject)();
@@ -604,7 +604,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
 }
 #pragma cplusplus reset
 extern char lbl_802FCB74[];
-extern int fn_8012C33C(void);
+extern int isResourceRegistered(void);
 extern int getValueFile(int);
 extern void fn_8001335C(int, int);
 #pragma scheduling invalid_target
@@ -615,7 +615,7 @@ extern void fn_8001335C(int, int);
     int *table;
     if (object == 0)
         return;
-    if (fn_8012C33C() == 0)
+    if (isResourceRegistered() == 0)
         return;
     handle = getValueFile(object);
     table = (int *)resourceHandleTable;
@@ -781,6 +781,6 @@ typedef struct ContestEntry {
 }
 #pragma scheduling reset
 extern char lbl_802FCB74[];
-extern int fn_8012C33C(void);
+extern int isResourceRegistered(void);
 extern int getValueFile(int);
 extern void fn_8001335C(int, int);

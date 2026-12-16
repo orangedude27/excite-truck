@@ -130,7 +130,7 @@ void clearUiKeySoundSuppression(void) {
 extern char lbl_8055B868[];
 extern char lbl_8055B870[];
 extern char lbl_8033D808[];
-extern int fn_8012C33C(char *);
+extern int isResourceRegistered(char *);
 extern int gxGetImageArt(char *);
 extern void *pushIdentityUIContext();
 extern void uiContextRelease();
@@ -187,7 +187,7 @@ extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int
     *(int *)(group + 8) = 0;
     if (backgroundPath != (char *)0 && (signed char)*backgroundPath != 0) {
         if (strstr(backgroundPath, lbl_8055B868 /* ".img" */) != (char *)0) {
-            if (fn_8012C33C(backgroundPath) != 0) {
+            if (isResourceRegistered(backgroundPath) != 0) {
                 *(int *)(group + 8) = gxGetImageArt(backgroundPath);
             } else {
                 Abend_Log(lbl_8033D808 /* "UI: missing background %s" */, backgroundPath);

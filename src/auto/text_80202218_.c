@@ -55,7 +55,7 @@ struct ModelIdList {
 extern int lbl_8055B410;
 extern int lbl_8055ECD4;
 extern int GetRacerCount(void);
-extern int fn_8012C33C(void);
+extern int isResourceRegistered(void);
 extern int mrModelCreateFromPath(int, int, int);
 #pragma push
 #pragma dont_inline on
@@ -73,7 +73,7 @@ int getModPoolSearchRadius(void) {
 /* Load a model by path if the model system is available. Returns the model handle, or -1 on failure. */
 /* Creates a model instance from a registered resource path, or returns -1 if the path is not registered. */ int loadModelIfRegistered(int modelPath) {
     int modelHandle = -1;
-    if (fn_8012C33C() != 0) {
+    if (isResourceRegistered() != 0) {
         modelHandle = mrModelCreateFromPath(modelPath, 0, 0);
     }
     return modelHandle;

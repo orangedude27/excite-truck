@@ -199,7 +199,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801E2FAC(long self, long shouldDe
 }
 
 extern void *objectPoolAlloc(void *);
-extern s32 fn_8012C33C(char *);
+extern s32 isResourceRegistered(char *);
 extern s32 mrModelCreateFromPath(char *, s32, s32);
 extern void Abend_Log(const char *, ...);
 extern char lbl_803398E4[];
@@ -266,7 +266,7 @@ extern char lbl_803398E4[];
     handle[25] = item[19];
     if ((path[0] != 0) && (strchr(path, '.') != 0))
     {
-      if (fn_8012C33C(path) != 0)
+      if (isResourceRegistered(path) != 0)
       {
         if (variant >= 0)
         {

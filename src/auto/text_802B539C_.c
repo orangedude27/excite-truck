@@ -18,7 +18,7 @@ extern "C" void getQuietValueFile(int);
 extern "C" void Abend_Panic(const char *, ...);
 #pragma cplusplus off
 extern const char s_umatLabelTable[];
-int fn_8012C33C(void);
+int isResourceRegistered(void);
 int RegisterTextureByName(int, int);
 extern void releaseValueFile(int);
 extern void MRModel_ReleaseModel(int);
@@ -55,7 +55,7 @@ int loadUMatTexture(int textureItem) {
        return its load handle; otherwise return -2 (no texture). */
     int canLoad = 0;
 
-    if (textureItem != 0 && fn_8012C33C() != 0) canLoad = 1;
+    if (textureItem != 0 && isResourceRegistered() != 0) canLoad = 1;
     if (canLoad != 0) return RegisterTextureByName(textureItem, 0);
     return -2;
 }

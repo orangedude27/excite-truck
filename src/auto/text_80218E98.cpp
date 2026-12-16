@@ -73,7 +73,7 @@ extern "C" f32 lbl_80563530;
 extern "C" void *sJ2DTextBoxVtable[];
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" char lbl_8033DCE8[];
-extern "C" s32 fn_8012C33C(void *);
+extern "C" s32 isResourceRegistered(void *);
 extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
 
 extern "C" void refreshScrollListWidget(void *);
@@ -9416,7 +9416,7 @@ extern "C" void drawSwfElement(void *element) {
         *(s32 *)((u8 *)modelView + 4) = -1;
         *(f32 *)((u8 *)modelView + 0x38) = initialSpin;
         *(f32 *)((u8 *)modelView + 0x3C) = initialSpin;
-        if (fn_8012C33C((u8 *)config + 0x40) != 0)
+        if (isResourceRegistered((u8 *)config + 0x40) != 0)
             *(s32 *)((u8 *)modelView + 4) = mrModelCreateFromPath((void *)((s32)config + 0x40), 0, 0);
 
         itemCount = *(u32 *)((u8 *)config + 0x9C);
@@ -10714,12 +10714,12 @@ extern "C" void *destroySpinningModelView(void *self, s32 deletingFlag) {
     return self;
 }
 
-extern "C" s32 fn_8012C33C(void *);
+extern "C" s32 isResourceRegistered(void *);
 extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
 /* Release the model-view's mrModel handle, then reload it from a resource path when that resource exists. */ extern "C" void modelViewReload(void *view, void *path) {
 #define MrModel_ReleaseHandle MRModel_ReleaseModel
 #define MrModel_LoadHandle mrModelCreateFromPath
-#define Resource_Exists fn_8012C33C
+#define Resource_Exists isResourceRegistered
     /* Reload the model-view's mrModel handle from a resource path when the resource exists. */
     s32 modelHandle = *(s32 *)((u8 *)view + 4);
     if (modelHandle != -1) {

@@ -556,7 +556,7 @@ extern int sZOnlyTexName[];
         (int)MRModel_GetTextureNode(textureHandle, baseId, nodeKey);
 }
 #pragma pop
-extern int fn_8012C33C(char *);
+extern int isResourceRegistered(char *);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern int registerTexture(char *, int);
 extern int getTextureSlotDiffFlag(void);
@@ -579,7 +579,7 @@ void registerItemTexture(void *item, int slot, int subKeyKind, int suffix) {
     resolveModelResourceName(resName, 0x100, (char *)item + 4, slot);
     if (suffix != 0) {
         boundedSprintf(suffixedName, 0x100, lbl_8055D010, suffix, resName);
-        if (fn_8012C33C(suffixedName) != 0) {
+        if (isResourceRegistered(suffixedName) != 0) {
             char *src = suffixedName;
             int count = 0x100;
             char *dst = resName;

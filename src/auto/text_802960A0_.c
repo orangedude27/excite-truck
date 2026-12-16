@@ -285,7 +285,7 @@ extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *, int);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
-extern int fn_8012C33C(void *);
+extern int isResourceRegistered(void *);
 extern void *constructNewArray(void *, void *, void *, int, int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern char lbl_80349348[], lbl_80349354[];
@@ -445,7 +445,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
     book = FlipBook_findByName(name);
     if (book == 0) {
         valid = 0;
-        if (fn_8012C33C(name) != 0) {
+        if (isResourceRegistered(name) != 0) {
             iterator = (Iterator *)getValueFile(name);
             frameCount = 0;
             FlipBookFrame_initDefaults(defaultFrame);

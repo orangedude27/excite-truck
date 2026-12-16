@@ -281,7 +281,7 @@ void *quad;
 extern char lbl_803403DC[]; /* "gBack: Texture %s not found for background." */
 extern char lbl_8055B98C;
 extern float lbl_805635E8, lbl_805635EC, lbl_805635F0, lbl_805635F4, lbl_805635F8; /* 30, 0.18, 4.5, 0.0015, 0.035: default overlay layout */
-extern int fn_8012C33C(void *);
+extern int isResourceRegistered(void *);
 extern int RegisterTextureByName(void *, int);
 void initOverlayQuad(void *);
 #pragma push
@@ -301,7 +301,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
     if (textureName == 0) return 0;
     ((void *(*)(void))findOverlayQuadByName)();
     quad = operatorNew(0xb4, &lbl_8055B98C);
-    if (fn_8012C33C(textureName) != 0) {
+    if (isResourceRegistered(textureName) != 0) {
         *(int *)((char *)quad + 0x30) = RegisterTextureByName(textureName, 0);
         *(int *)((char *)quad + 0x80) = texScale;
     } else {

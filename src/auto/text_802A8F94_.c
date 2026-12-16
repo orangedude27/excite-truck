@@ -180,7 +180,7 @@ extern u8 gZoneLiteCrossPos;
 extern volatile f32 gZoneLiteSideNormal[2];
 extern volatile f32 gZoneLitePlaneNormal[2];
 extern char sZoneLiteTextureName[];
-extern s32 fn_8012C33C(s32);
+extern s32 isResourceRegistered(s32);
 extern void findDecalTrackCrossing(void *, void *);
 extern void fn_802A9090();
 extern s32 mrModelCreateFromPath(s32, s32, s32);
@@ -211,7 +211,7 @@ void initZoneLiteDisplay(void) {
         *(f32 *)&gZoneLiteSideNormal = planeY;
         *((f32 *)&gZoneLiteSideNormal + 1) = -planeX;
         do {
-            if (fn_8012C33C(slot[0]) != 0)
+            if (isResourceRegistered(slot[0]) != 0)
                 slot[1] = mrModelCreateFromPath(slot[0], 0, 0);
             i++;
             slot += 2;

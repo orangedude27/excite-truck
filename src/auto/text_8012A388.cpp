@@ -1553,7 +1553,7 @@ read_rest:
 #pragma pop
 /* Return nonzero if the given resource path resolves to a registered entry;
    the index of the found entry is written to a throwaway local and ignored. */
-extern "C" s32 fn_8012C33C(char *path) {
+extern "C" s32 isResourceRegistered(char *path) {
     s32 index;
     return findResourceEntry(path, &index, 0) != 0;
 }

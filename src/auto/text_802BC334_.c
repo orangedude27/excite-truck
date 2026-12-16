@@ -12,7 +12,7 @@ extern void fn_802C2914(void *);
 extern int sActiveTreeHandle;
 extern int sTreeVolumeList;
 extern void *sTreeSystemThread;
-int fn_8012C33C(void);
+int isResourceRegistered(void);
 extern float lbl_80564D14;
 extern float lbl_80564D18;
 int RegisterTextureByName(int, int);
@@ -36,7 +36,7 @@ __declspec(section ".data") extern int lbl_8034AB38;
 /* Returns a handle for the given resource path if valid and initialized, or -2 on failure. */
 /* Register texture `name` (scene id 0) when it resolves to a registered resource; otherwise return the invalid handle -2. */ int loadTreeTextureByName(int name) {
     int valid = 0;
-    if (name != 0 && fn_8012C33C() != 0) valid = 1;
+    if (name != 0 && isResourceRegistered() != 0) valid = 1;
     if (valid != 0) return RegisterTextureByName(name, 0);
     return -2;
 }
@@ -117,7 +117,7 @@ int registerTreeModelTexture(void *__restrict model) {
      * the model's resource (its entry at model+4), panic if the resource system
      * is not up, then load the texture by name. */
     int textureName = ResourceEntry_GetName(*(int *)((char *)model + 4));
-    if (fn_8012C33C() == 0)
+    if (isResourceRegistered() == 0)
         Abend_Panic((const char *)&lbl_8034AB38, textureName);
     return callWithCallback(&loadTreeTextureByName, textureName);
 }

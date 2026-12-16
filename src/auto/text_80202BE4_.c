@@ -676,7 +676,7 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
   }
 }
 #pragma pop
-extern s32 fn_8012C33C(char *);
+extern s32 isResourceRegistered(char *);
 extern void boundedSprintf(char *, s32, const char *, ...);
 extern s32 RegisterTextureByName(const char *, s32);
 extern s32 setTextureSlotName(s32, const char *);
@@ -708,7 +708,7 @@ void fn_80203C50(unsigned int arg0)
   for (i = 0; i < 0x5A; i++)
   {
     boundedSprintf(name, 0x20, base + 0x30, i);
-    if (fn_8012C33C(name) != 0)
+    if (isResourceRegistered(name) != 0)
     {
       resource = RegisterTextureByName(name, 0);
       count = gNumberedTextureList.count;

@@ -379,7 +379,7 @@ s32 fn_80231718(s32 primary) {
 }
 
 extern s32 sprintf(char *, const char *, ...);
-extern s32 fn_8012C33C(const char *);
+extern s32 isResourceRegistered(const char *);
 extern s32 loadFontTexture(const char *);
 extern char lbl_8055B9A0;
 #pragma push
@@ -389,7 +389,7 @@ s32 loadOutlineFontTexture(s32 fontName) {
 #define kOutlineNameFmt lbl_8055B9A0 /* "_ol_%s" */
     char outlineName[0x18];
     sprintf(outlineName, &kOutlineNameFmt, fontName);
-    if (fn_8012C33C(outlineName) != 0) return loadFontTexture(outlineName);
+    if (isResourceRegistered(outlineName) != 0) return loadFontTexture(outlineName);
     return 0;
 #undef kOutlineNameFmt
 }

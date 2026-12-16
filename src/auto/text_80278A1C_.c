@@ -29,7 +29,7 @@ typedef Node_80279254 CarResourceNode;
 #define Mem_freeObject       fn_80128668
 
 extern void* operatorNew(s32, const char*);
-extern s32 fn_8012C33C(char*);
+extern s32 isResourceRegistered(char*);
 extern void* getValueFile(char*);
 extern void releaseValueFile(void*);
 extern void Abend_Log(const char*, ...);
@@ -343,12 +343,12 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
     sprintf(physicsPath, layoutStrings + 0xF4, resourceName);
     *(void**)(resource + 0x2438) = getValueFile(physicsPath);
     sprintf(physicsPath, layoutStrings + 0x108, resourceName);
-    if (fn_8012C33C(physicsPath) == 0) {
+    if (isResourceRegistered(physicsPath) == 0) {
         sprintf(physicsPath, layoutStrings + 0x118, resourceName);
     }
     boneFile = getValueFile(physicsPath);
     sprintf(boneModPath, layoutStrings + 0x128, resourceName);
-    if (fn_8012C33C(boneModPath) != 0) {
+    if (isResourceRegistered(boneModPath) != 0) {
         boneModFile = getValueFile(boneModPath);
     } else {
         boneModFile = NULL;

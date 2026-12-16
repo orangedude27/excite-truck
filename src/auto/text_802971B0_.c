@@ -186,7 +186,7 @@ extern "C" s32 isSequenceNode(void *valueNode) {
     return maxEndTime;
 }
 
-extern s32 fn_8012C33C(void);
+extern s32 isResourceRegistered(void);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, const char *, s32);
@@ -212,7 +212,7 @@ extern char lbl_803493B4[];
     s32 firstIndex;
     s32 nodesSize;
     sequence = 0;
-    if (fn_8012C33C() != 0) {
+    if (isResourceRegistered() != 0) {
         iterator = getValueFile(path);
         seqCount = 0;
         firstIndex = 0;

@@ -1239,7 +1239,7 @@ loop_27:
 }
 
 #pragma cplusplus on
-extern "C" int fn_8012C33C(void *);
+extern "C" int isResourceRegistered(void *);
 extern "C" void Abend_Log(void *, ...);
 extern "C" void fn_8025539C(void *, s32);
 void fn_8025539C(void *arg0, s32 arg1) {
@@ -1291,7 +1291,7 @@ char *__repair_addr;
     strings = gStringPool;
     temp = strings + 0x128;
     manager = temp;
-    if (fn_8012C33C(manager) != 0) {
+    if (isResourceRegistered(manager) != 0) {
         obj = getValueFile(manager);
         if (((Factory *)obj)->test(arg1) != 0) {
             result = ((Factory *)obj)->get(arg1);

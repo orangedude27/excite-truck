@@ -20,7 +20,7 @@ extern int releaseFontBlock(void);
 extern int initDefaultViewMatrix(void *);
 extern int setCameraProjection(float, float, float);
 extern int DrawList_loadMatrix(void *, unsigned int, float);
-extern int fn_8012C33C(int);
+extern int isResourceRegistered(int);
 extern int loadFontTexture(int);
 extern unsigned char sUiFontLoaded;
 extern float lbl_8055FC88;
@@ -69,7 +69,7 @@ void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
     candidates[0] = uiFontTextureFileName;
     candidates[1] = uiFontTextureAltName;
     do {
-        if (fn_8012C33C(*cursor) != 0) {
+        if (isResourceRegistered(*cursor) != 0) {
             uiFontHandle = loadFontTexture(candidates[index]);
             return;
         }

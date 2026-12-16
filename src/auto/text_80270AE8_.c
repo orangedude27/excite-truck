@@ -543,7 +543,7 @@ extern const char lbl_8055C5A0[];
     extern int lbl_8055F548;
     extern int cameraRegionCount;
     extern unsigned char lbl_8055F55B;
-    extern int fn_8012C33C(void *);
+    extern int isResourceRegistered(void *);
     extern void *getValueFile(void *);
     extern void releaseValueFile(void *);
     extern int fn_80272028(void *, void *);
@@ -562,7 +562,7 @@ extern const char lbl_8055C5A0[];
     cameraRegionCount = 0;
     lbl_8055F548 = 0;
     fn_80277740();
-    if (fn_8012C33C(rootNode) != 0) {
+    if (isResourceRegistered(rootNode) != 0) {
         iterator = (Iterator *)getValueFile(rootNode);
         cameraTable = lbl_8049A2C8;
         regionTable = cameraRegionDefs;
@@ -580,7 +580,7 @@ extern const char lbl_8055C5A0[];
             index += 1;
         }
         releaseValueFile(iterator);
-    } else if (fn_8012C33C(stringBase + 0x334) != 0) {
+    } else if (isResourceRegistered(stringBase + 0x334) != 0) {
         register Iterator *iterator;
         register Item *node;
         register int index;

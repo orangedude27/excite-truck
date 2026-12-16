@@ -2440,7 +2440,7 @@ void fn_8014E7D8(void) {
 extern void WaitForNamedResource(void *);
 extern char *getEveRecord(s32);
 extern void *getDifficultyProperty(void *, s32, s32);
-extern s32 fn_8012C33C(void *);
+extern s32 isResourceRegistered(void *);
 extern void *getQuietValueFile(const char *);
 extern double ceil(double);
 extern f32 lbl_80559EB0;
@@ -2503,7 +2503,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
         WaitForNamedResource(strings + 0x5A4);
         ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(
             pathBuffer, 0x104, (char *)(strings + 0x5DC), entryName, fileText + 8);
-        if (fn_8012C33C(pathBuffer) == 0) {
+        if (isResourceRegistered(pathBuffer) == 0) {
             ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(
                 pathBuffer, 0x104, (char *)(strings + 0x5E8), entryName, fileText + 8);
         }
@@ -5291,7 +5291,7 @@ void fn_80154D30(char *p) {
         else {
             memset(shortname,0,8); strncpy(shortname,name,3);
             ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path2,0x40,(char *)strings+0xd84,shortname,found);
-            if(fn_8012C33C(path2)) *(s32 *)(entry+0xaa0)=RegisterTextureByName(path2,0);
+            if(isResourceRegistered(path2)) *(s32 *)(entry+0xaa0)=RegisterTextureByName(path2,0);
             else { ((void (*)(char *,...))Abend_Log)((char *)strings+0xd90,path2); *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0); }
         }
         *(s32 *)(entry+0x9f4)=BonusGroup_create(*(void **)(entry+0x9ec),*(s32 *)(entry+0x9e4),&sBonusScoreValue);

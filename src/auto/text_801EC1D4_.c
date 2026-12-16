@@ -1244,7 +1244,7 @@ void fn_801EE0D0(long table, long index) {
 
 extern void *getValueFile(void *);
 __declspec(section ".sdata") extern char lbl_8055AFFC[], lbl_8055B000[], lbl_8055B004[], lbl_8055B00C[];
-extern int fn_8012C33C(void *);
+extern int isResourceRegistered(void *);
 extern void releaseValueFile(void *);
 extern int fn_801E320C(int, int);
 extern void *mrModelGetInstanceGroupList(int);
@@ -1347,7 +1347,7 @@ loop8:
 loop16:
         boundedSprintf(buf10, 0x10, lbl_8055B030, j2);
         boundedSprintf(bufA0, 0x40, base + 0xD8, arg1, have, j2 + 1);
-        if (p3_6->mC(buf10) != 0 && fn_8012C33C(bufA0) != 0) {
+        if (p3_6->mC(buf10) != 0 && isResourceRegistered(bufA0) != 0) {
             *(void **)((char *)node + 0x400) = (void *)mrModelCreateFromPath(bufA0, 0, (int)arg4);
             *(float *)((char *)node + 0x404) = p3_6->m24(buf10);
             j2++;
@@ -1373,7 +1373,7 @@ loop16:
         void *node3;
         int k3, j3;
         boundedSprintf(buf20, 0x20, lbl_8055B048, (int)buf120);
-        if (fn_8012C33C(buf20) == 0) boundedSprintf(buf20, 0x20, lbl_8055B050, buf120);
+        if (isResourceRegistered(buf20) == 0) boundedSprintf(buf20, 0x20, lbl_8055B050, buf120);
         node3 = arg0;
         j3 = 0;
         k3 = 0;
@@ -1401,7 +1401,7 @@ loop16:
     if (h) h = ((int (*)(int, int))createXrayContext)(h, (int)node);
     *(int *)((char *)arg0 + 0x3F0) = h;
     boundedSprintf(big2A0, 0x100, base + 0x118, arg1);
-    if (fn_8012C33C(big2A0) == 0) boundedSprintf(big2A0, 0x100, base + 0x128, arg1);
+    if (isResourceRegistered(big2A0) == 0) boundedSprintf(big2A0, 0x100, base + 0x128, arg1);
     {
         void *node4;
         VObj_801EE0E0 *p15_4;

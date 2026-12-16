@@ -9,7 +9,7 @@ extern char sGravFKey;
 extern float lbl_805644D4;
 extern void loadCarChunkModels(void *, void *);
 extern void *initEffectCarColors(void *);
-extern int fn_8012C33C(void *);
+extern int isResourceRegistered(void *);
 extern void boundedSprintf(void *, int, const char *, int, int);
 extern int mrModelCreateFromPath(void *, int, int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -770,7 +770,7 @@ void spawnCarChunk(void *effect, const float *position, const float *velocity, s
     goto check;
 loop:
     ((void (*)(void *, int, const char *, ...))boundedSprintf)(name, 0x20, lbl_80349250, (int)modelBase, chunkSys->modelCount + 1);
-    if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
+    if (isResourceRegistered(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     chunkSys->models[chunkSys->modelCount] = mrModelCreateFromPath(name, 0, 0);
     count = chunkSys->modelCount;
@@ -1186,7 +1186,7 @@ void spawnTerrainChunk(void *effect, const float *position, const float *velocit
 }
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-extern int fn_8012C33C(void *);
+extern int isResourceRegistered(void *);
 extern void boundedSprintf(void *, int, const char *, int, int);
 extern void registerModelNameOverrides(void *, int, u8 *);
 extern int mrModelCreateFromPath(void *, int, int);
@@ -1208,7 +1208,7 @@ extern char lbl_80349250[];
     goto check;
 loop:
     ((void (*)(void *, int, const char *, ...))boundedSprintf)(name, 0x20, lbl_80349250, modelBase, chunkSys->modelCount + 1);
-    if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
+    if (isResourceRegistered(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)
         registerModelNameOverrides(name, instance, (u8 *)remapTexture);
@@ -1588,7 +1588,7 @@ void fn_80294408(void *arg0, const float *arg1, const float *arg2)
     goto check;
 loop:
     ((void (*)(void *, int, const char *, ...))boundedSprintf)(name, 0x20, lbl_80349250, modelBase, sys->modelCount + 1);
-    if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
+    if (isResourceRegistered(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)
         registerModelNameOverrides(name, instance, (u8 *)remapTexture);

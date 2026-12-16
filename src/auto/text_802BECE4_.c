@@ -23,7 +23,7 @@ extern float lbl_8055FB04, lbl_80564DF0;
 extern void fn_802BEDFC(void);
 extern int getSceneEntryCount(void);
 extern int createWaterQuad(void);
-extern int fn_8012C33C();
+extern int isResourceRegistered();
 extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
@@ -331,7 +331,7 @@ void fn_802BF160(void)
             Abend_Log(lbl_8034AD78);
         }
     }
-    if (fn_8012C33C(sGenSurfModPath) != 0) {
+    if (isResourceRegistered(sGenSurfModPath) != 0) {
         sGenSurfModel = mrModelCreateFromPath(sGenSurfModPath, 0, 0);
     } else {
         sGenSurfModel = -1;
@@ -585,13 +585,13 @@ void *initWaterEnvMap(void *self) {
     ((struct WaterEnvMap *)self)->vtable = lbl_8034AE40;
     ((struct WaterEnvMap *)self)->target = createRenderTargetTexture(0x100, 0x100, 0, 0);
     worldPath = fileNames + 0xFC; /* "worldmodel.mod" */
-    if (fn_8012C33C(worldPath) != 0) {
+    if (isResourceRegistered(worldPath) != 0) {
         ((struct WaterEnvMap *)self)->worldModel = mrModelCreateFromPath((int)worldPath, 0, 0);
     } else {
         ((struct WaterEnvMap *)self)->worldModel = -1;
     }
     envPath = fileNames + 0x10C; /* "wenv_mod.mod" */
-    if (fn_8012C33C(envPath) != 0) {
+    if (isResourceRegistered(envPath) != 0) {
         ((struct WaterEnvMap *)self)->envModel = mrModelCreateFromPath((int)envPath, 0, 0);
     } else {
         ((struct WaterEnvMap *)self)->envModel = -1;
@@ -600,7 +600,7 @@ void *initWaterEnvMap(void *self) {
         table = (char *)operatorNew(0x1B8, lbl_8055CF84); /* "skybox" heap */
         if (table != 0) {
             sunPath = fileNames + 0x11C; /* "env_sun.tex" */
-            if (fn_8012C33C(sunPath) != 0) {
+            if (isResourceRegistered(sunPath) != 0) {
                 ((struct EnvFaces *)table)->sunTexture = RegisterTextureByName(sunPath, 0);
             } else {
                 ((struct EnvFaces *)table)->sunTexture = -2;
@@ -973,16 +973,16 @@ void *initWaterQuad(void *arg0)
   *((int *) (((char *) arg0) + 0x2C54)) = -2;
   *((int *) (((char *) arg0) + 0x2C58)) = 0;
   lbl_8055FB04 = initial;
-  if (fn_8012C33C(lbl_8034ACA0 + 0x154) == 0)
+  if (isResourceRegistered(lbl_8034ACA0 + 0x154) == 0)
   {
     return arg0;
   }
-  if (fn_8012C33C(resourceA) != 0)
+  if (isResourceRegistered(resourceA) != 0)
   {
     *((int *) (((char *) arg0) + 0x2C50)) = fn_802CAC28(resourceA, 0);
   }
   *((int *) (((char *) arg0) + 0x2C58)) = createWaterEnvMap();
-  if (fn_8012C33C(resourceB) != 0)
+  if (isResourceRegistered(resourceB) != 0)
   {
     *((int *) (((char *) arg0) + 0x2C54)) = fn_802CAC28(resourceB, 0);
   }
@@ -1449,7 +1449,7 @@ unsigned char fn_802C0D3C(void *object) {
 
 extern int getSceneEntryCount(void);
 extern int createWaterQuad(void);
-extern int fn_8012C33C();
+extern int isResourceRegistered();
 extern int mrModelCreateFromPath(int, int, int);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
