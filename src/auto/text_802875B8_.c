@@ -756,7 +756,7 @@ void initCarEffectTable(void) {
     }
 }
 
-void destroyCarEffectTable(void) {
+/* Free every entry of the global car-effect table via destroyCarEffectEntry, free the array, clear the global. */ void destroyCarEffectTable(void) {
     /* Tear down the global per-car effect table: run the entry destructor
        (destroyCarEffectEntry) over every element and free the array, then clear it. */
     freeArrayWithCallback(gCarEffectTable, destroyCarEffectEntry);
