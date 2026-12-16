@@ -100,7 +100,7 @@ void __AXDSPInitCallback_80134770(void) {
 
 extern char lbl_8032BBE8[];
 extern f32 lbl_805612E8, lbl_805612EC, lbl_805612F0, lbl_805612F8, lbl_805612FC, lbl_80561300;
-extern f32 lbl_8055E0A0, lbl_8055E0A4;
+extern f32 aiBaseDistance, lbl_8055E0A4;
 extern f32 getAiConfigFloat(s32, f32);
 extern void buildAiSkillSpeedTable(void*, void*);
 extern f32 getPathProgress(void);
@@ -145,14 +145,14 @@ void fn_8013477C(void *arg0) {
 #pragma scheduling on
     buildAiSkillSpeedTable(obj, arg0);
     value = getAiConfigFloat((s32)(strings + 0x0C), lbl_805612F0);
-    lbl_8055E0A0 = value;
+    aiBaseDistance = value;
     if (value < lbl_805612F4) {
 #pragma peephole off
 #pragma opt_peephole off
         temp = lbl_805612E8 * getAiConfigFloat((s32)(strings + 0), lbl_805612EC);
 #pragma opt_peephole reset
 #pragma peephole reset
-        lbl_8055E0A0 = getPathProgress() - temp;
+        aiBaseDistance = getPathProgress() - temp;
     }
     f1 = getAiConfigFloat((s32)(strings + 0x1C), lbl_805612FC);
     f2 = lbl_805612F8;
@@ -432,9 +432,9 @@ s32 formatDriverLabel(s32 slot, s32 dst) {
  * when physics flag 0x800 is set, otherwise the normal value. Both floats are
  * computed in fn_8013477C when the driver is initialized. */
 f32 getAiBaseDistance(void) {
-    extern f32 lbl_8055E0A0;
+    extern f32 aiBaseDistance;
     extern f32 lbl_8055E0A4;
-#define AI_BASE_NORMAL lbl_8055E0A0
+#define AI_BASE_NORMAL aiBaseDistance
 #define AI_BASE_ALT    lbl_8055E0A4
     if (getActivePhysicsCommandFlags() & 0x800) {
         return AI_BASE_ALT;
