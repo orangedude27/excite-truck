@@ -29613,7 +29613,7 @@ void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
     DBPrintf_8006CFA8((char *)strings + 0xd30, dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45], dev[0x59]);
 }
 
-void fn_8006BAA4(u32 result) {
+void usbCloseDoneCallback(u32 result) {
     /* USB-close completion callback: on success clear the USB state flags; otherwise log a close-failure warning. */
     u32 *wcb = (u32 *)&wudCB;
     if (result == 0) {
@@ -29660,7 +29660,7 @@ void fn_8006BAD8(u32 event, u8 *data)
     }
     case 1: {
         DBPrintf_8006CFA8((char *)strings + 0x740);
-        fn_80070AF0((s32)fn_8006BAA4);
+        fn_80070AF0((s32)usbCloseDoneCallback);
         break;
     }
     case 2: {
