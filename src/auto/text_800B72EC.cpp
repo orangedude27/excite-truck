@@ -5992,7 +5992,7 @@ extern "C" void fn_800C4CF4(void *, s32, s32, s32, s8, s32);
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800BDF4C(BDF4CState *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 arg6) {
     struct LocalFrame { s16 spA0[12]; s16 spE0; s16 spE2; s32 spE4; s32 spE8; s8 spEC; s32 table; };
-    volatile LocalFrame  space;
+    volatile LocalFrame space;
     s16 scratch2C[2], scratch78[4];
     space.table = 0x802F0000;
     s16 *spCursor;
@@ -6005,7 +6005,6 @@ extern "C" s32 fn_800BDF4C(BDF4CState *arg0, void *arg1, s32 arg2, s32 arg3, s32
     u8 flags[2][2], secondary[2][2], modeBits[2][2];
     s32 rowBits[2][2];
     s16 status;
-    s32 temp_r0_2;
     s32 temp_r4_2, var_r5, temp_r0_5, temp_r0_6, temp_r0_7;
     u32 temp_r0_4, var_ctr, var_ctr_2;
     u8 temp_r4_3, temp_r4_4;
@@ -6073,7 +6072,6 @@ extern "C" s32 fn_800BDF4C(BDF4CState *arg0, void *arg1, s32 arg2, s32 arg3, s32
     }
     for (s8 pass = 0; pass < space.spEC; ++pass) {
         for (s8 i = 0; i < (s8)*(u8 *)arg0; ++i) {
-            s32 index = pass * 2 + i;
             s32 value;
             samplesC[pass][i] = fn_800BDE18(arg0->field278, arg2, 0xC, &arg0->field8);
             samples9[pass][i] = fn_800BDE18(arg0->field278, arg2, 9, &arg0->field8);
@@ -6236,7 +6234,6 @@ block61:
         s16 *p20a = (s16 *)((u8 *)arg0 + 0x20);
         s16 *p20b = (s16 *)((u8 *)arg0 + 0x20);
         s16 *pC8 = (s16 *)((u8 *)arg0 + 0xC8);
-        s16 *pC8aux = (s16 *)((u8 *)arg0 + 0xC8);
         s16 *pBBA0 = (s16 *)((u8 *)arg0 + 0xBAB0);
         u8 *outRing = (u8 *)arg0 + 0xCD70;
         s32 row;
@@ -6311,7 +6308,7 @@ block61:
             }
             p40 += 2; p58 += 2; pB0 += 6; p50 += 2; p90 += 2; p2C += 1;
             p78 += 2; p68 += 2; p70 += 2; p60 += 2; p48 += 2;
-            pC8 += 0x24; pC8aux += 0x24; p20a += 0x15; p20b += 0x15;
+            pC8 += 0x24; p20a += 0x15; p20b += 0x15;
             pBBA0 += 0x4B0; row += 1;
         }
     }
@@ -8632,6 +8629,7 @@ extern "C" void fn_800C2F98(s32 *in, s32 *out, s32 *negOut) {
 }
 
 extern "C" const s32 lbl_8031D790[];
+#define K(i) ((s32)lbl_8031D790[i])
 extern "C" void fn_800C3088(volatile s32 *out, const volatile s32 *a, const volatile s32 *b, const volatile s32 *c) {
     s32 term1;
     s32 term2;
