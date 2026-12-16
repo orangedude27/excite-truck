@@ -47,7 +47,7 @@ typedef struct Vec { float x, y, z; } Vec;
     resetPhobState(phob);
 }
 #pragma scheduling on
-void resetObjectFully(void *object) {
+/* Fully reset a phob: refresh its per-frame stream state and child transforms, then restore its default motion and matrix state. */ void resetObjectFully(void *object) {
     /* Fully reset the object: refresh per-frame state/child transforms, then restore its default motion and matrix state. */
     updateStreamObject(object);
     resetPhobState(object);
