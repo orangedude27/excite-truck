@@ -159,7 +159,7 @@ extern void advanceResourceSetLoad(void);
 extern "C" u32 fn_8012D3D0(void);
 /* advanceResourceSetLoad: two args (object*, char* path list), returns s32. */
 extern "C" void fn_8012D33C(u32 *, u32 *);
-extern "C" void fn_8012D1A8(s32 arg0);
+extern "C" void teardownResourceSet(s32 arg0);
 extern "C" s32 loadResourceFromNameList(void *, s32, s32);
 
 #pragma use_lmw_stmw off
@@ -1655,7 +1655,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
             gResourceSetList = self + 4;
             *(s32 *)(self + 0xB8) = 3;
         } else {
-            fn_8012D1A8((s32)arg0);
+            teardownResourceSet((s32)arg0);
             ((void (*)(void *))resourceLoadFailHook)(self + 0x24);
             value = *(s32 *)(self + 0xBC);
             *(s32 *)(self + 0xBC) = value + 1;
@@ -1994,7 +1994,7 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern "C" void fn_8012D1A8(s32 arg0) {
+extern "C" void teardownResourceSet(s32 arg0) {
     u8 *self = (u8 *)arg0;
     s32 off;
     s32 i;
@@ -2079,11 +2079,11 @@ extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
 extern "C" u32 fn_8012D3D0(void) { return 1; }
 
 extern "C" void pumpResourceSetLoad(s32);
-extern "C" void fn_8012D1A8(s32 arg0);
+extern "C" void teardownResourceSet(s32 arg0);
 extern "C" void releaseStreamObject(s32 object) {
     /* Advance the object: process pending data, then clean up finished state. */
     pumpResourceSetLoad(object);
-    fn_8012D1A8(object);
+    teardownResourceSet(object);
 }
 
 #pragma scheduling on
@@ -2281,10 +2281,10 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
 }
 
 /* Destroys the resource/object handle: refreshes and tears down its state, frees its data buffer, clears state, resets parser linkage, and releases the handle. */
-/* Destroy a resource handle: pump pending set loads, tear down its state (fn_8012D1A8), free the +0xC8 data block, clear +0xB8, destroy the resource-set node embedded at +4, and return the handle to the async pool. */ extern "C" void destroyResourceHandle(s32 handle) {
+/* Destroy a resource handle: pump pending set loads, tear down its state (teardownResourceSet), free the +0xC8 data block, clear +0xB8, destroy the resource-set node embedded at +4, and return the handle to the async pool. */ extern "C" void destroyResourceHandle(s32 handle) {
     if (handle != 0) {
         pumpResourceSetLoad(handle);
-        fn_8012D1A8(handle);
+        teardownResourceSet(handle);
         freePhysBlock(*(s32 *)((char *)handle + 0xC8));
         *(s32 *)((char *)handle + 0xB8) = 0;
         destroyResourceSet((void *)(handle + 4), -1);
@@ -2855,7 +2855,7 @@ check_status:
 
 /* (Re)starts a queued resource request -- the handle a loader's queue node keeps
  * at +0x4C.  Runs the request's state machine once (pumpResourceSetLoad), releases
- * whatever it holds right now (fn_8012D1A8), rewinds its cursor into the
+ * whatever it holds right now (teardownResourceSet), rewinds its cursor into the
  * candidate-name list (+0xBC) and starts loading from nameList again
  * (loadResourceFromNameList), which opens the first candidate that resolves.  The loader
  * calls this for a request whose status (getLoadState) is 0, i.e. one that never
@@ -2864,7 +2864,7 @@ check_status:
 #define REQ_NAME_INDEX 0xBC /* which candidate of the name list the request is on */
     void *request = handle;
     pumpResourceSetLoad((s32)request);
-    fn_8012D1A8((s32)request);
+    teardownResourceSet((s32)request);
     *(s32 *)((u8 *)request + REQ_NAME_INDEX) = 0;
     /* loadResourceFromNameList is prototyped with a third, unused argument; called with the
      * two it uses. */
