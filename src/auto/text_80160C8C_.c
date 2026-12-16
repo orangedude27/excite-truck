@@ -1506,7 +1506,7 @@ extern "C" void resetChallengeTitlePopups(void *challenge, s32 arg1) {
 }
 #pragma cplusplus off
 /* Shows popup 8 when the DSP capability flag read by isDebugModeEnabled is clear. */
-void fn_80162214(void) {
+void notifyDebugModeDisabled(void) {
     if (isDebugModeEnabled() == 0) {
         tryShowPopup(8, 0);
     }
