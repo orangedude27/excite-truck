@@ -50,7 +50,7 @@ void releaseTrackGrf(void) {
  * (fn_802B0144) and, when the UI flag lbl_8055EB2C is 1, hands the current
  * player's progress (player config +0x34, getPlayerProgress) to the active screen
  * object (renderWaterReflection).  The per-frame scene step stepSceneFrame calls it
- * before fn_801FC908, which does the same for the loaded-context case. */
+ * before stepSceneWithEBContext, which does the same for the loaded-context case. */
 void stepSceneWithoutEBContext(void) {
 #define StepEBWithoutScene stepEBWithoutScene
     StepEBWithoutScene();
@@ -64,7 +64,7 @@ void stepSceneWithoutEBContext(void) {
  * tick -- or, with no context loaded, the menu-side update drawFallbackScene.
  * stepSceneFrame calls it after its sibling step for the empty case,
  * stepSceneWithoutEBContext. */
-void fn_801FC908(void) {
+void stepSceneWithEBContext(void) {
 #define StepEBScene stepEBScene
     StepEBScene();
 #undef StepEBScene

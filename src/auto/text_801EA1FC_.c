@@ -5,7 +5,7 @@
 extern f32 getPlayerProgress(s32);
 extern void stepSceneWithoutEBContext(void);
 extern void drawWeatherLayer(void);
-extern void fn_801FC908(s32);
+extern void stepSceneWithEBContext(s32);
 extern void setModelColor(s32);
 extern void setSavedFadeColor(s32);
 extern void setViewScaleRange(f32, f32, f32);
@@ -129,7 +129,7 @@ void fn_801EA400(void) {
     frameCachedSubsystems();
 }
 
-/* Per-frame scene step: save the player's view value (config +0x34), refresh the camera projection, step the UI-only scene case (stepSceneWithoutEBContext), refresh projection again, draw the weather layer, refresh projection, then step the EB scene (fn_801FC908) with param. */ void stepSceneFrame(s32 drawList, s32 param) {
+/* Per-frame scene step: save the player's view value (config +0x34), refresh the camera projection, step the UI-only scene case (stepSceneWithoutEBContext), refresh projection again, draw the weather layer, refresh projection, then step the EB scene (stepSceneWithEBContext) with param. */ void stepSceneFrame(s32 drawList, s32 param) {
     /* Save the current entity's progress, reset/update scene state, then
        restore progress and advance the scene with the given parameter. */
     f32 savedProgress = getPlayerProgress(-1);
@@ -138,7 +138,7 @@ void fn_801EA400(void) {
     refreshCameraProjectionForPlayer(-1, savedProgress);
     drawWeatherLayer();
     refreshCameraProjection(-1, savedProgress);
-    fn_801FC908(param);
+    stepSceneWithEBContext(param);
 }
 
 char isFixedViewMode(void) {
