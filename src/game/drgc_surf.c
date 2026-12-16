@@ -1056,7 +1056,7 @@ void fn_802D5F88(s32 arg0) {
        (byte at +8, numbered from 10); some formats fall back to conventional handling. */
     register void *surface = arg0;
     register int layout;
-    fn_802D5F88((s32)surface);
+    ((void (*)(const void *))fn_802D5F88)(surface);
     layout = (int)((u8 *)surface)[8];
     switch (layout - 10) {
     case 0: drDrawSurfLayout10(surface); break;
