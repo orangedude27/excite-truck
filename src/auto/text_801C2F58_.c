@@ -2407,7 +2407,7 @@ void selectInterludeFollow(void) {
 
 /* Debug-menu callback for the type-4 timeline event item: select event type 4,
  * load its default float bounds, and open the on-screen text field for editing. */
-void debugSelectTimelineEventType4(void) {
+/* Debug-menu callback: select timeline event type 4, load its default float bounds (0.0 to 5.0), and open the text field for editing. */ void debugSelectTimelineEventType4(void) {
     lbl_8055E854 = 4;
     sTimelineEventBoundMax = lbl_805629B4;
     sTimelineEventBoundMin = lbl_80562970;
