@@ -2957,7 +2957,7 @@ extern "C" void *constructSliderTabArrowWidget(void *widget, s32 x, s32 y, s32 i
     return (void *)((char *)widget + 0);
 }
 
-extern "C" void updateSliderTabArrowImage(void *item) {
+/* Slider-tab arrow widget: call First() on the tab image (+0x254) when the arrow direction (+0x258) is positive, otherwise Second(). */ extern "C" void updateSliderTabArrowImage(void *item) {
     /* Call First() on the +0x254 helper when the +0x258 count is positive, otherwise Second(). */
     if (*(s32 *)((u8 *)item + 0x258) > 0) {
         (*(Fn8021C9D8Object **)((u8 *)item + 0x254))->First();
