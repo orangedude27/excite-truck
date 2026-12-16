@@ -64,7 +64,7 @@ void initCarInfo(void) {
 }
 #pragma scheduling on
 /* Tear down the car manager: free its info block and clear the two globals. */
-void fn_801EA56C(void) {
+void destroyCarInfo(void) {
 #define freeCarInfo fn_80128668
 #define gCarInfoBlock carMgrInfo
 #define gCarInfoActive lbl_8055EB7C

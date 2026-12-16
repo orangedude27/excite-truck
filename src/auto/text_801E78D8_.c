@@ -230,7 +230,7 @@ void fn_801E7C1C(long sceneData) {
     extern void freeNewArrayBlock(void *);
     extern void fn_801DCE10(void);
     extern void destroyRaceResultTables(void);
-    extern void fn_801EA56C(void);
+    extern void destroyCarInfo(void);
     extern void deactivateView(void);
     extern void fn_801FFB70(void);
     extern void fn_801EFF70(void);
@@ -301,7 +301,7 @@ void fn_801E7C1C(long sceneData) {
     sceneEntryCount = 0;
     updateProgressMessage(strings + MSG_GHOST_SAVE, PROGRESS_STEP);
     destroyRaceResultTables();
-    fn_801EA56C();
+    destroyCarInfo();
     deactivateView();
     fn_801FFB70();
     fn_801EFF70();
