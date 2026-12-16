@@ -3844,13 +3844,13 @@ extern "C" void *ringBufPushSlot(void *ringStruct) {
 /* Advance from `current` to the next 0x24-byte item in the array held by the
  * 0x14-byte entry selected by manager's table (+0x64) and index (+0x68),
  * wrapping back to the first item past the last one. */
-extern "C" void *nextArrayItemWrapped(void *manager, void *current) {
-    u8 *table = (u8 *)*(void **)((u8 *)manager + 0x64);
+/* Advance from current to the next 0x24-byte item in the array of the entry selected by the manager's table (+0x64) and index (+0x68), wrapping to the first item past the last. */ extern "C" void *nextArrayItemWrapped(void *manager, void *current) {
+    u8 *tableList = (u8 *)*(void **)((u8 *)manager + 0x64);
     s32 index = *(s32 *)((u8 *)manager + 0x68);
-    u8 *entry = *(u8 **)(table + 4) + index * 0x14;
-    u8 *array = *(u8 **)(entry + 4);
-    u8 *end = array + *(s32 *)entry * 0x24;
-    if (current == end - 0x24) return array;
+    u8 *entrySlot = *(u8 **)(tableList + 4) + index * 0x14;
+    u8 *items = *(u8 **)(entrySlot + 4);
+    u8 *itemsEnd = items + *(s32 *)entrySlot * 0x24;
+    if (current == itemsEnd - 0x24) return items;
     return (u8 *)current + 0x24;
 }
 
