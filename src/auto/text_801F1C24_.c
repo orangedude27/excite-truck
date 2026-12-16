@@ -970,7 +970,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
 #pragma pop
 /* Copy one 24-byte billboard vertex template (four attribute words followed by two UV
    floats) from the source record into the destination vertex. */
-void copyBillboardVertex(unsigned int *dst, unsigned int *srcRecord) {
+/* Copy one 24-byte billboard vertex template (four attribute words, then two UV floats) from srcRecord into dst. */ void copyBillboardVertex(unsigned int *dst, unsigned int *srcRecord) {
     unsigned int word3, word2, word1, word0;
     float float1, float0;
     volatile unsigned int *srcWords = (volatile unsigned int *)srcRecord;
