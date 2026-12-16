@@ -7,12 +7,12 @@ extern s32 lbl_8055E590;
 extern s32 lbl_8055E598;
 extern s32 lbl_8055E59C;
 /* Register this subsystem's static-destructor node (lbl_8055E590) and reset its two state words to the 0xFFFF0000 sentinel. */
-void fn_801A51DC(void) {
+void initShapeDebugBeam(void) {
     fn_8000D838(&lbl_8055E590);
     lbl_8055E598 = 0xFFFF0000;
     lbl_8055E59C = 0xFFFF0000;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801A51DC_0)(void) = fn_801A51DC;
+__declspec(section ".ctors") void (* const _ctor_fn_801A51DC_0)(void) = initShapeDebugBeam;
 #pragma force_active reset
