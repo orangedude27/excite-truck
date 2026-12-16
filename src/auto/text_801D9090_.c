@@ -637,9 +637,10 @@ extern float lbl_80562B2C;
 extern int strcmp(const char *, const char *);
 extern void setMorphAudioWeight(int, float);
 extern void applyMorphGroupWeight(void *, float);
-/* Returns 1 if the morph group's morph-region list contains a node whose region id matches `regionId`. */
-int morphGroupHasRegion(void *group, int regionId) {
-    void *node = *(void **)((char *)group + 0x24);
+/* Return 1 if the morph group's "morph_region" list (head at +0x24) holds a node
+ * whose region id (+8) equals regionId, else 0. */
+int morphGroupHasRegion(struct MorphGroup *group, int regionId) {
+    void *node = group->morphRegions;
     while (node != 0) {
         if (*(int *)((char *)node + 8) == regionId)
             return 1;
