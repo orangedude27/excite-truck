@@ -69,13 +69,13 @@ typedef struct {
 #pragma push
 #pragma scheduling invalid_target
 /* Install the memory-backed MP3 stream vtable and buffer, mark the stream open, and return it. */
-long *openMp3StreamMemory(long buffer, long length) {
+/* Point the global MP3 stream at a memory buffer (installing the memory-source vtable), mark it open and return it. */ long *openMp3StreamMemory(long buffer, long bufferSize) {
     Mp3Stream *stream = (Mp3Stream *)gMp3Stream;
     mp3StreamOpen = 1;
     if (stream != 0) {
         stream->file = buffer;
         stream->vtable = (long *)&mp3MemoryStreamVtable;
-        stream->length = length;
+        stream->length = bufferSize;
     }
     return (long *)stream;
 }
