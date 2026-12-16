@@ -6446,7 +6446,7 @@ extern "C" void fn_801A4E28(void) {
 }
 #pragma pop
 /* Release the global subsystem handle trackMesh if set, then clear it. */
-extern "C" void releaseTrackMesh(void) {
+/* Release the global trackMesh resource handle if set, then clear it. */ extern "C" void releaseTrackMesh(void) {
     if (trackMesh != 0) {
         ((void (*)(s32))releaseResourceHandle)(trackMesh);
         trackMesh = 0;
