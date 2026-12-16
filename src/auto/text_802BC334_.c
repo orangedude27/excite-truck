@@ -1,4 +1,4 @@
-void fn_802BD814(void);
+void drawTreeVolumes(void);
 #include "revolution/MTX/mtxtypes.h"
 extern int lbl_8034AC48, lbl_8055FAA8, lbl_8055FAAC;
 extern void initTreeHit(void);
@@ -1128,17 +1128,17 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802BDCFC(long self, long shouldDe
     return self;
 }
 
-/* Forward to the instanced debug-entry drawer (drawDebugEntries / fn_802BD814),
+/* Forward to the instanced debug-entry drawer (drawDebugEntries / drawTreeVolumes),
  * used here to draw pending entries during a scene transition. */
 void fn_802BDD54(void) {
-    fn_802BD814();
+    drawTreeVolumes();
 }
 
 void drawEffectDebug(void) {
 #define getCurrentTime getGameTimeSeconds
 #define updateEffectTransforms updateTreeHitSwings
 #define isDebugDrawEnabled fn_8020403C
-#define drawDebugEntries fn_802BD814
+#define drawDebugEntries drawTreeVolumes
     /* Per-frame debug draw: read the current time to drive effect transforms, then draw debug entries when enabled. */
     getCurrentTime();
     updateEffectTransforms();
@@ -1569,7 +1569,7 @@ extern float lbl_80564D3C, lbl_80564D40, lbl_80564D44, lbl_80564D48;
 #pragma use_lmw_stmw off
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void fn_802BD814(void)
+extern "C" void drawTreeVolumes(void)
 {
   float constant40;
   float constant3C;

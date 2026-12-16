@@ -87,7 +87,7 @@ int registerTextureSlotByName(int textureName) {
  *   'NDL2' - the entry count stored at +0x1C, less the 2 words that head it
  * Any other format falls back to a cost of 1000.  fn_802BCBDC stores the
  * result in each tree class entry's near/far cost fields (+0x14 / +0x24);
- * fn_802BD814 adds that cost up for every instance it draws and skips the
+ * drawTreeVolumes adds that cost up for every instance it draws and skips the
  * second pass once it exceeds 10. */
 int getTreeModelDrawCost(void *model) {
 #define TAG_SIND 0x53494E44 /* 'SIND' model format */
