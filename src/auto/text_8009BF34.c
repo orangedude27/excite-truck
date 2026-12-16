@@ -10112,7 +10112,7 @@ result:
     return status;
 }
 
-extern void fn_80085DF4(void *, UINT8);
+extern void btsndHcicWriteInquiryMode(void *, UINT8);
 extern u8 btmIsDeviceUp(void);
 tBTM_STATUS BTM_SetInquiryMode(UINT8 mode) {
     /* Set HCI inquiry mode (standard/extended) if supported and controller is ready. */
@@ -10122,7 +10122,7 @@ tBTM_STATUS BTM_SetInquiryMode(UINT8 mode) {
     if (!btmIsDeviceUp()) return BTM_WRONG_MODE;
     cmdBuf = GKI_getpoolbuf(2);
     if (cmdBuf == 0) goto fail;
-    fn_80085DF4(cmdBuf, mode);
+    btsndHcicWriteInquiryMode(cmdBuf, mode);
     goto done;
 fail:
     return BTM_NO_RESOURCES;
@@ -29949,7 +29949,7 @@ extern u8 lbl_803151D8[];
 extern char lbl_80319EC0[];
 extern char lbl_8031669C[];
 /* Build an HCI Write Inquiry Mode command (opcode 0x0C45) with the given mode and send it. */
-void fn_80085DF4(void *cmdBuf, u8 mode) {
+void btsndHcicWriteInquiryMode(void *cmdBuf, u8 mode) {
     *(u16 *)((u8 *)cmdBuf + 2) = 4;
     *(u16 *)((u8 *)cmdBuf + 4) = 0;
     *(u8 *)((u8 *)cmdBuf + 8) = 0x45;
