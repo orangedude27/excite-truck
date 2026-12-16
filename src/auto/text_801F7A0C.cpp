@@ -716,7 +716,7 @@ extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" void fn_80128668(void);
 extern "C" const char sKeyDropHeight[];
 extern "C" const f32 sOneInchInMeters;
-extern "C" s32 fn_801F80FC(const char *typeName) {
+extern "C" s32 isCompositeObjectType(const char *typeName) {
     /* Non-zero when typeName names the "composite" resource type (case-insensitive). */
     return stricmp(typeName, lbl_8033B00C) == 0;
 }
@@ -813,7 +813,7 @@ extern "C" void *createPlacedObject(void *node, s32 transform, s32 copyName) {
             break;
         }
     }
-    if (fn_801F80FC(typeName) == 0) {  /* not a "composite": it is placed in the world itself */
+    if (isCompositeObjectType(typeName) == 0) {  /* not a "composite": it is placed in the world itself */
         const char *s = ((Node *)node)->getString(OBJ_KEY_MODEL);
         s32 n = 0x10;
         char *d = obj->model;
