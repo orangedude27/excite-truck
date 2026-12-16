@@ -29520,7 +29520,7 @@ void fn_8006CF80(void) {
 }
 
 extern char lbl_803140FC[];
-extern char lbl_80313794[];
+extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
 /* BTA HID-host call-out for a closed connection: emit the "bta_hh_co_close()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_close_act. */
 void fn_8006CF90(void) {
@@ -29660,7 +29660,7 @@ void usbCloseDoneCallback(u32 result) {
         *(u8 *)((u8 *)wcb + 0x688) = 0;
         return;
     }
-    DBPrintf_8006CFA8(lbl_80313794);
+    DBPrintf_8006CFA8(sUsbCloseFailureMsg);
 }
 
 u8 WUDGetLinkNumber(void);

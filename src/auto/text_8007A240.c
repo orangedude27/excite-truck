@@ -4738,7 +4738,7 @@ extern void fn_8006CF80(void);
 
 
 extern char lbl_803140FC[];
-extern char lbl_80313794[];
+extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
 extern void fn_8006CF90(void);
 

@@ -4862,7 +4862,7 @@ u8 WUDGetLinkNumber(void);
 #pragma pop
 
 extern char lbl_803140FC[];
-extern char lbl_80313794[];
+extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
 
 
