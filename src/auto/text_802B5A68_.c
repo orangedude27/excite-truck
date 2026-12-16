@@ -1766,7 +1766,7 @@ void fn_802B7CF0(void) {
     setupBrushColumn();
 }
 
-void setupMaterialMapDebugPanel(void) {
+/* Builds the debug viewer's mode-2 "Material-Map" panel each frame: wire the Save-Material-Maps control, then set up the brush column and the water-layer list. */ void setupMaterialMapDebugPanel(void) {
     /* Build the "tedash.val" debug panel: wire the Save-Material-Maps control, then set up the brush and layer columns. */
     buildSavePanelTextEntries(lbl_8034A8B0);
     setupBrushColumn();
