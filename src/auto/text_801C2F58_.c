@@ -58,7 +58,7 @@ extern void DBPrintf_80179758(const char *, ...);
  * entry of type 5, taking the behaviour from sInterludeMode, the index from
  * sInterludeIndex (typed into the text field) and the position from sInterludeX/Z. */
 #define sInterludeMode lbl_8055E854 /* entry+0x210: behaviour picked from the submenu (0 = Park, 3 = Follow) */
-#define sInterludeX    lbl_8055E85C /* entry+0x21C: x, from the debug cursor when set by the position submenu */
+#define sInterludeX    sTimelineEventBoundMin /* entry+0x21C: x, from the debug cursor when set by the position submenu */
 #define sInterludeZ    lbl_8055E860 /* entry+0x220: z */
 
 __declspec(section ".sdata") extern char lbl_8055AAF0[], lbl_8055AAF4[], lbl_8055AAF8[];
@@ -66,7 +66,7 @@ extern void File_writef(s32, const char *, ...);
 extern double fn_8002EFA8(double);
 extern f32 lbl_805629BC;
 extern f64 atof(const char *);
-extern f32 lbl_8055E85C;
+extern f32 sTimelineEventBoundMin;
 extern f32 lbl_8055E860;
 extern f32 lbl_805629B4;
 extern char lbl_8055AA4C[6];
@@ -2374,7 +2374,7 @@ void fn_801C7FE4(void) {
 }
 #pragma opt_propagation reset
 extern f32 lbl_805629B4;
-extern f32 lbl_8055E85C, lbl_8055E860;
+extern f32 sTimelineEventBoundMin, lbl_8055E860;
 extern s32 lbl_8055E854;
 extern void enableNearestIndexDebugMenu(void);
 /* "Park" debug-menu callback (id 0x18): select interlude mode 0 (Park) and reopen
@@ -2410,7 +2410,7 @@ void selectInterludeFollow(void) {
 void debugSelectTimelineEventType4(void) {
     lbl_8055E854 = 4;
     lbl_8055E860 = lbl_805629B4;
-    lbl_8055E85C = lbl_80562970;
+    sTimelineEventBoundMin = lbl_80562970;
     sTextFieldFlag = 1;
     sMenuAction = showNearestObjectIndex;
     set_text_entry(1, showNearestObjectIndex, lbl_805629B4);
@@ -2430,7 +2430,7 @@ void fn_801C8190(void) {
     #undef enterDebugMenuMode
 }
 
-extern f32 lbl_8055E85C;
+extern f32 sTimelineEventBoundMin;
 extern f32 lbl_8055E860;
 extern f32 lbl_8055A958;
 extern s32 sInterludeIndex;
