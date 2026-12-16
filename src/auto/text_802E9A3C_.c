@@ -16,12 +16,12 @@ extern int spuSetVoiceVolume(int, float);
 extern char lbl_805600C8;
 extern void *gMusicDashSongCount;
 extern int fn_802EBD40(void);
-extern long lbl_80507600[];
+extern long gMp3Stream[];
 extern char lbl_8034E9C8[];
 __declspec(section ".rodata") extern long lbl_8034E9B0;
 __declspec(section ".data") extern char lbl_805584A0;
 extern long fn_800B7BDC(long);
-/* The game's MP3 stream source, the one object at lbl_80507600.  It plays
+/* The game's MP3 stream source, the one object at gMp3Stream.  It plays
  * either from a VF file (openMp3StreamFile installs vtable lbl_8034E9B0) or from a
  * block of memory (openMp3StreamMemory installs lbl_8034E9C8); the four virtual slots
  * are close/destroy, seek, size and read(dst, size). */
@@ -70,7 +70,7 @@ typedef struct {
 #pragma scheduling invalid_target
 /* Install the memory-backed MP3 stream vtable and buffer, mark the stream open, and return it. */
 long *openMp3StreamMemory(long buffer, long length) {
-    Mp3Stream *stream = (Mp3Stream *)lbl_80507600;
+    Mp3Stream *stream = (Mp3Stream *)gMp3Stream;
     mp3StreamOpen = 1;
     if (stream != 0) {
         stream->file = buffer;
@@ -99,7 +99,7 @@ extern "C" long *openMp3StreamFile(long path) {
     long info[8];
     register Mp3Stream *obj;
 
-    obj = (Mp3Stream *)lbl_80507600;
+    obj = (Mp3Stream *)gMp3Stream;
     mp3StreamOpen = 1;
     if (obj != 0) {
         obj->vtable = (long *)&mp3StreamFile_vtable;
@@ -124,7 +124,7 @@ extern "C" long *openMp3StreamFile(long path) {
  * lbl_8034E9B0, which fn_802E9BCC calls as destroy(1) when the stream is torn
  * down.  It installs the destructor's vtable, closes the VF file the stream
  * plays from, and clears the "stream open" flag when the delete flag is set;
- * the stream is the static object at lbl_80507600, so there is nothing to
+ * the stream is the static object at gMp3Stream, so there is nothing to
  * free here. */
 /* Deleting destructor of the file-backed MP3 stream: installs the destructor vtable, closes the VF file, and clears the stream-open flag when deleting. */ void *destroyMp3StreamFile(Mp3Stream *stream, long deleteFlag) {
     long fileHandle;
@@ -220,7 +220,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma scheduling invalid_target
 void fn_802E9CF0(void) {
     char *strings = (char *)&lbl_8034E260;
-    char *base = (char *)lbl_80507600;
+    char *base = (char *)gMp3Stream;
     char *config = base + 0xC4;
     char *state;
     *(void *volatile *)(base + 0xC4) = base + 0xD8;
@@ -531,7 +531,7 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
     register char *destination;
 
     result = 0;
-    globalBase = (char *)lbl_80507600;
+    globalBase = (char *)gMp3Stream;
     messageBase = (char *)&lbl_8034E260;
     if (selector <= -2) {
         index = -2 - selector;
