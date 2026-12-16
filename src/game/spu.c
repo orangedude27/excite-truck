@@ -1327,20 +1327,17 @@ void fn_802E6AC4(void) {
     gSpuResetPending = 1;
 }
 
-int fn_802E6AD0(int resetRequest) {
+/* Kernel reset notification meaning "a real reset happened". */
 #define KERNEL_RESET_NOTIFY 1
-#define invokeCallback fn_802E7774
-#define flagSpuReset fn_802E6AC4
-    /* SPU reset callback registered with KERNEL_AddResetCallback: on a real reset
-     * notification, invoke the routine that flags the SPU to reset itself. Always
-     * returns 0. */
+
+/* SPU reset callback registered with KERNEL_AddResetCallback: on a real reset
+ * notification, invoke the routine that flags the SPU to reset itself. Always
+ * returns 0. */
+int fn_802E6AD0(int resetRequest) {
     if (resetRequest == KERNEL_RESET_NOTIFY) {
-        invokeCallback(flagSpuReset);
+        fn_802E7774(fn_802E6AC4);
     }
     return 0;
-#undef flagSpuReset
-#undef invokeCallback
-#undef KERNEL_RESET_NOTIFY
 }
 
 #pragma scheduling invalid_target
