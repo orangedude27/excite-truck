@@ -630,12 +630,12 @@ void fn_800060B8(void *state) {
     *(float *)((u8 *)state + 0x18) = defaultValue;
 }
 
-/* No-op companion hook to fn_800060E0 (sound-mode DSP init); reserved callback
+/* No-op companion hook to setDspSoundMode (sound-mode DSP init); reserved callback
  * slot kept for ABI compatibility, with no work to do in this build. */
 void fn_800060DC(void) {
 }
 
-void fn_800060E0(u8 isMode2, u8 isMode1) {
+void setDspSoundMode(u8 isMode2, u8 isMode1) {
 #define gDspInitConfig lbl_8055D340
 #define SignalDspInit __AXDSPInitCallback_801769E0
 #define StartDsp startDspIfIdle
@@ -922,7 +922,7 @@ void stepMenuSelection(void *menu, s32 delta) {
         case 3:
             if (key == 0x58) {
                 s32 selection = *(s32 *)((u8 *)screen + 0x10);
-                ((void (*)(s32, s32))fn_800060E0)((selection - 2) == 0, (selection - 1) == 0);
+                ((void (*)(s32, s32))setDspSoundMode)((selection - 2) == 0, (selection - 1) == 0);
                 playNextDashSound();
                 handled = 1;
             } else if ((u32)key == 0x126 || (u32)key == 0x128) {
