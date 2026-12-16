@@ -173,10 +173,11 @@ int assignCarToDriverSlot(void *player, int slotIndex, signed char value) {
     return applied;
 }
 
+/* Return the mode byte (+0x2FD, written by assignCarToDriverSlot) of the AIDriver
+ * registered at slotIndex if that driver is enabled (+0x2A4); otherwise 0. */
 u8 getSlotDriverMode(void *unused, int slotIndex) {
     void *entry;
 
-    /* Read the +0x2FD marker of the racer registered at slotIndex, if active. */
     entry = gAIDriverTable[slotIndex];
     if (entry != 0 && *((u8 *)entry + 0x2A4) != 0)
         return *((u8 *)entry + 0x2FD);
