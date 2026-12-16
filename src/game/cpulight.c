@@ -14,7 +14,7 @@ extern void drawFifoTriangles(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetNumChans(int);
 extern void GXSetChanCtrl(int, int, int, int, int, int, int);
-extern unsigned char lbl_8055FEB8;
+extern unsigned char gCpuLightEnableFlag;
 extern double lbl_80565058, lbl_80565070;
 extern float lbl_80565050, lbl_80565060, lbl_80565064, lbl_80565068, lbl_80565078;
 extern void GXSetNumTexGens(unsigned char);
@@ -35,7 +35,7 @@ extern int gGxDrawSyncCount;
 extern void gxInitRenderState(void);
 extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetBlendMode(int, int, int, int);
-extern unsigned char gCpuLightMode, lbl_8055FEB8;
+extern unsigned char gCpuLightMode, gCpuLightEnableFlag;
 extern signed char gCpuLightTexDirty;
 extern int gCpuLightCachedTevAlpha, gCpuLightNumTex;
 #pragma push
@@ -436,20 +436,23 @@ void CpuLight_InvalidatePositionArray(void) {
     gCpuLightTexDirty = 1;
 }
 
+#pragma push
+#pragma optimization_level 2
 void enableCpuLighting(void) {
+    unsigned char enable;
     gxApplyTransformRecord(0);
     drawFifoTriangles(0, 0, 0, 0);
-    GXSetZMode(1, 3, 1);
-    GXSetNumChans(1);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
-    lbl_8055FEB8 = 1;
+    enable = 1;
+    GXSetZMode(enable, 3, enable);
+    GXSetNumChans(enable);
+    GXSetChanCtrl(4, 0, enable, enable, 0, 0, 2);
+    gCpuLightEnableFlag = enable;
 }
-
-#pragma scheduling on
+#pragma pop
 void disableCpuLighting(void) {
     /* Disable CPU lighting: reinitialize the GX/TEV render state, reset TEV stage 0's
      * constant-alpha selector, and clear the CPU-lighting enabled flag. */
-#define gCpuLightEnabled lbl_8055FEB8
+#define gCpuLightEnabled gCpuLightEnableFlag
     gxInitRenderState();
     GXSetTevKAlphaSel(0, 0);
     gCpuLightEnabled = 0;
@@ -475,7 +478,7 @@ extern void GXSetZMode(int, int, int);
 extern void GXSetNumChans(int);
 extern void GXSetChanCtrl(int, int, int, int, int, int, int);
 extern u8 gCpuLightMode;
-extern u8 lbl_8055FEB8;
+extern u8 gCpuLightEnableFlag;
 extern int gGxDrawSyncCount, gCpuLightNumTex;
 extern signed char gCpuLightTexDirty;
 extern int gCpuLightCachedTevAlpha;
