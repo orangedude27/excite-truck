@@ -2837,10 +2837,10 @@ extern "C" void* initSphereShape(void* shape, void* owner, s32 byteSwap) {
 }
 /* Add the translation vector held in source (+0x30) into the destination Vec,
  * component by component. */
-extern "C" void addOffsetVector(void* source, Vec* vec) {
-    vec->x += *(f32*)((u8*)source + 0x30);
-    vec->y += *(f32*)((u8*)source + 0x34);
-    vec->z += *(f32*)((u8*)source + 0x38);
+/* Add the translation vector at offsetVector+0x30 into a Vec's x, y, z components. */ extern "C" void addOffsetVector(void* offsetVector, Vec* vec) {
+    vec->x += *(f32*)((u8*)offsetVector + 0x30);
+    vec->y += *(f32*)((u8*)offsetVector + 0x34);
+    vec->z += *(f32*)((u8*)offsetVector + 0x38);
 }
 
 /* Rotate the object's local input point (+0x28) by the world 3x3 matrix at +0xC and add that matrix's
