@@ -67,7 +67,7 @@ void fn_801EA318(void) {
     /* Empty stub (returns immediately). */
 }
 
-extern s32 fn_80012954(s32);
+extern s32 classifyCurrentEventValue(s32);
 extern void setCameraScaleMultiplier(f32);
 extern f32 fixedFovRadians;
 #pragma push
@@ -82,7 +82,7 @@ extern f32 fixedFovRadians;
     s32 modeFlag;
     *(f32 *)gViewSettings = defaultScale;
     setCameraScaleMultiplier(defaultScale);
-    modeFlag = (unsigned int)__cntlzw(fn_80012954(*eventIdPtr) - 2) >> 5;
+    modeFlag = (unsigned int)__cntlzw(classifyCurrentEventValue(*eventIdPtr) - 2) >> 5;
     nearPlane = fixedNearPlane;
     farPlane = *(f32 *)gViewSettings;
     fovAngle = fixedFovRadians;

@@ -189,7 +189,7 @@ int fn_80012938(float value) {
 #pragma dont_inline reset
 
 #pragma dont_inline fn_80012938
-void fn_80012954(void) {
+void classifyCurrentEventValue(void) {
     /* Look up the data record tied to the first contest entry's event id, then
        classify the record's float field at 0x78 against the threshold. */
     char *record = getEveRecord(*(int *)((char *)getContestSlotEntry() + 4));
