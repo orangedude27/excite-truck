@@ -5652,10 +5652,10 @@ void bta_sys_conn_open_8007116C(s32 connId, s32 param1, s32 param2) {
 }
 
 /* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 6. */
-void btaSysIdle(void *btaId, void *conHdl, void *pCb) {
+/* Notifies the BTA power-management callback (sBtaSys+0x84) of BTA_SYS_CONN_IDLE (6) for a subsystem; no-op when none is registered. */ void btaSysIdle(void *btaId, void *appId, void *peerAddr) {
     extern u8 sBtaSys[];
     void (*callback)(s32, void *, void *, void *) = *(void (**)(s32, void *, void *, void *))(sBtaSys + 0x84);
-    if (callback != 0) callback(6, btaId, conHdl, pCb);
+    if (callback != 0) callback(6, btaId, appId, peerAddr);
 }
 
 /* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 7. */
