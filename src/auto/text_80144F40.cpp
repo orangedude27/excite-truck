@@ -2089,7 +2089,7 @@ struct DrawStyle80147BD0 {
     s32 blueAlpha = ((alpha & 0xFF) << 24) | ((blue & 0xFF) << 16);
     return redGreen | blueAlpha;
 }
-#pragma scheduling invalid_target
+#pragma pop
 extern "C" void interpolateHudEntry(void *arg0, s32 arg1, s32 arg2, f32 arg3)
 {
   union Pair
