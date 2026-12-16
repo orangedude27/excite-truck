@@ -261,7 +261,7 @@ int isWaveTableWorkspaceReady(void) {
 }
   #pragma dont_inline reset
   
-void fn_802AE7C0(void) {
+void setFallbackSceneColors(void) {
     /* Set the two packed RGB colors in the GX draw state: a muted blue-gray (0x555766) and a cream white (0xFFF5D9). */
     setDrawListColor(0x555766);
     setLightAmbientColor(0xFFF5D9);
@@ -1409,7 +1409,7 @@ void fn_802B0144(void) {
     applyPostRaceUiState();
     fn_80202718();
     drawShadowVolumes(0);
-    fn_802AE7C0();
+    setFallbackSceneColors();
 }
 #pragma dont_inline on
 /* Debug draw pass: if the buffer for the debug overlay is allocated, save GX
