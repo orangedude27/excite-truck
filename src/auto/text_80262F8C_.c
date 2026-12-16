@@ -505,10 +505,10 @@ done:
 /* Mirror the current menu page selection into a menu item's two flags: set the
  * s32 at +0x1C and the byte at +0x29 when the item's page id (+0x20) matches
  * activeMenuPage (the current page index), clear them otherwise. */
-void updateItemActiveState(void *item) {
-    s32 pageIndex;
-    pageIndex = activeMenuPage;
-    if (pageIndex == *(s32 *)((u8 *)item + 0x20)) {
+/* Mark a settings-menu item selected (highlight value at +0x1C, active byte at +0x29) while its page id (+0x20) is the active menu page. */ void updateItemActiveState(void *item) {
+    s32 currentPage;
+    currentPage = activeMenuPage;
+    if (currentPage == *(s32 *)((u8 *)item + 0x20)) {
         *(s32 *)((u8 *)item + 0x1C) = 1;
         *((u8 *)item + 0x29) = 1;
     } else {
