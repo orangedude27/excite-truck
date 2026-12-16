@@ -97,7 +97,7 @@ typedef struct {
     s32 field4;
     s32 field8;
 } Struct_801CE670;
-void fn_801CDE00(s32);
+void initStatBlockFields(s32);
 void fn_801CE6CC(void);
 void fn_801CE6A0(void);
 void fn_801CE69C(void);
@@ -1830,12 +1830,12 @@ render_item:
  * sStatHandler+0x2C0, but only once the required tables are loaded. */
 void initStatManagerBlock(void) {
     if (statManagerIsUnavailable() == 0) {
-        fn_801CDE00((s32)sStatHandler + 0x2C0);
+        initStatBlockFields((s32)sStatHandler + 0x2C0);
     }
 }
 
 #pragma dont_inline on
-void fn_801CDE00(s32 arg0) {
+void initStatBlockFields(s32 arg0) {
     extern char lbl_80337AC8[];
     extern char lbl_8055AB30[4];
     extern char lbl_8055AB3C[4];
