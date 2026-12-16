@@ -67,7 +67,7 @@ struct XmlObj2 { XmlVTab2 *vt; };
 // split_file divides it into the game's real files (file_status shows its range).
 // UIStyle_getTextBounds (0x8022ACFC) lives below; fn_8022CA2C is UIStyle_get.
 
-__declspec(section ".sdata") extern char lbl_8055B8B0[];
+__declspec(section ".sdata") extern char sImgExtension[];
 extern char gUIStyleRecords[];
 struct Record74 {
     unsigned char b0;
@@ -180,9 +180,9 @@ void fn_8022A7D0(void) {
 #pragma push
 #pragma dont_inline on
 int isImageResourceName(const char *resourceName) {
-    /* Nonzero if the resource name contains the ".img" extension (lbl_8055B8B0),
+    /* Nonzero if the resource name contains the ".img" extension (sImgExtension),
        selecting the image loader at the resource-dispatch site. */
-    return strstr(resourceName, lbl_8055B8B0) != 0;
+    return strstr(resourceName, sImgExtension) != 0;
 }
 
 int fn_8022A804(const char *resourceName) {
