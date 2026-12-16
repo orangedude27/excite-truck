@@ -1091,7 +1091,7 @@ void fn_801C0E4C(void *out, void *a, void *b) {
     PSVECCrossProduct(a, b, out);
 }
 
-void vec3_sub(float *out, float *lhs, float *rhs) {
+/* Subtract two 3D vectors component-wise: out = lhs - rhs. */ void vec3_sub(float *out, float *lhs, float *rhs) {
     /* Subtract two 3D vectors component-wise: out = lhs - rhs. */
     fv3_sub((const FV3 *)lhs, (const FV3 *)rhs, (FV3 *)out);
 }
