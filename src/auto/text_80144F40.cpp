@@ -1522,7 +1522,7 @@ extern "C" void fn_80146824(void *arg0) {
 extern "C" f32 scaledTextWidth(const char *, f32);
 extern "C" void releaseArtSet();
 extern "C" void drawTextEntry(void *, u32);
-extern "C" void copyStringBounded(u8 *dst, const s8 *src, s32 maxLen) {
+/* Bounded string copy: copies bytes from src to dst until NUL, or NUL-terminates at maxLen on truncation. */ extern "C" void copyStringBounded(u8 *dst, const s8 *src, s32 maxLen) {
     /* Bounded string copy: copy bytes from src to dst until NUL, or NUL-terminate at maxLen on truncation. */
     goto copy;
     for (;;) {
