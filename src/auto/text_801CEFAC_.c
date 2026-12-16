@@ -40,7 +40,7 @@ extern char lbl_80338060[];
 extern void Abend_Log(char *, ...);
 #pragma scheduling invalid_target
 /* Log that cutscene replay playback has started and set the in-playback flag. */
-void fn_801CEFE8(void) {
+void startReplayPlayback(void) {
     Abend_Log(sLogReplayStart);
     sReplayPlayback = 1;
 }

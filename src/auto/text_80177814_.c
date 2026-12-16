@@ -1585,11 +1585,11 @@ extern "C" void fn_80179320(void)
     }
 }
 
-void fn_801CEFE8(void);
+void startReplayPlayback(void);
 void fn_801AED5C(void);
 void pauseStatManagerIfAllowed(void);
 void fn_80179588(void) {
-#define StartReplayPlayback fn_801CEFE8
+#define StartReplayPlayback startReplayPlayback
 #define SetReplayFlag       fn_801AED5C
 #define PauseStatManager    pauseStatManagerIfAllowed
     /* Begin cutscene replay playback: post the start message, set the
