@@ -1935,9 +1935,9 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
 }
 #pragma opt_common_subs reset
 #pragma scheduling on
-f32 frameCountToStep(s32 frames) {
+/* Convert a frame count into a float step: FRAME_STEP (0.05 sec) per frame. */ f32 frameCountToStep(s32 frameCount) {
     // Convert a frame count into a float step, advancing FRAME_STEP (0.05) per frame.
-    return FRAME_STEP * (f32)frames;
+    return FRAME_STEP * (f32)frameCount;
 }
 
 extern s32 getSelectedDebugEntry(void *);
