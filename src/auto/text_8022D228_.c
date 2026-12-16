@@ -501,11 +501,11 @@ void fn_8022DF00(void *gauge, int *valuePtrOut, int *typeOut) {
 }
 
 /* An int gauge: +0x04 int *value it owns, +0x08 min, +0x0C max, +0x10 a printf
- * format for the value (fn_8022DB34).  fn_8022DF14 / fn_8022DF48 step it up and
+ * format for the value (fn_8022DB34).  intGaugeStepUp / fn_8022DF48 step it up and
  * down inside [min, max], fn_8022DF7C / fn_8022DF9C test value != max / min,
  * normalizeRangeValue normalizes it and interpolateGaugeValue interpolates into it.
  * (The float gauges next door keep their value pointer at +0x18 instead.) */
-void fn_8022DF14(void *gauge) {
+void intGaugeStepUp(void *gauge) {
     /* Step an int gauge's value up by one, held inside its [min, max] range. */
     int value;
     int max;
@@ -530,7 +530,7 @@ void fn_8022DF14(void *gauge) {
 /* Step an int gauge's value down by one, held inside its [min, max] range:
  * value = max(min, min(max, *valuePtr - 1)).  The gauge points at the value it
  * owns at +0x04 and keeps its low and high limits at +0x08 and +0x0C;
- * fn_8022DF14 is the step-up half of the pair, and fn_8022DF9C / fn_8022DF7C
+ * intGaugeStepUp is the step-up half of the pair, and fn_8022DF9C / fn_8022DF7C
  * say whether stepping down / up would change the value at all. */
 void fn_8022DF48(void *gauge) {
     int value;
