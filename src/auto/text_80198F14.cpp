@@ -156,7 +156,7 @@ extern "C" void fn_801796EC(s32, s32*, s32);
 extern "C" s32 fn_8012C4E4(void*, void*, s32);
 extern "C" s32 fn_801CFF18(s32, s32);
 extern "C" void notifyListeners(void);
-extern "C" void fn_801CFF14(void);
+extern "C" void releaseResourceHandle(void);
 extern "C" s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
 extern s32 trackMesh;
 extern "C" s32 loadTrackMesh(void*);
@@ -5912,7 +5912,7 @@ extern "C" void *__dt__Q28PSSystem7SeqHeapFv_801A3FB8(void *thisPtr, s32 deleteF
     /* PSSystem::SeqHeap destructor: install vtable, destroy owned heap object, then optionally free. */
     if (thisPtr != 0) {
         *(void **)thisPtr = &sMeshShapeVtable;
-        ((void (*)(void *))fn_801CFF14)(*(void **)((u8 *)thisPtr + 0x24));
+        ((void (*)(void *))releaseResourceHandle)(*(void **)((u8 *)thisPtr + 0x24));
         if (deleteFlag > 0)
             ((void (*)(void *))fn_80128668)(thisPtr);
     }
@@ -6448,14 +6448,14 @@ extern "C" void fn_801A4E28(void) {
 /* Release the global subsystem handle trackMesh if set, then clear it. */
 extern "C" void releaseTrackMesh(void) {
     if (trackMesh != 0) {
-        ((void (*)(s32))fn_801CFF14)(trackMesh);
+        ((void (*)(s32))releaseResourceHandle)(trackMesh);
         trackMesh = 0;
     }
 }
 
 extern "C" void notifyListeners(void);
 extern s32 trackMesh;
-extern void fn_801CFF14(void);
+extern void releaseResourceHandle(void);
 extern s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
 /* Ray-cast against the cached "track.msh" mesh (trackMesh); on a hit, record result code 0x6E in *resultCodeOut and return 1. */
 extern "C" s32 rayCastTrackMesh(Vec *origin, Vec *dir, f32 *ioDist, Vec *normalOut, s32 *resultCodeOut) {

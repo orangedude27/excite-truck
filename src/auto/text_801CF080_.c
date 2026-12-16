@@ -360,7 +360,7 @@ static inline void Mesh_SwapVec(volatile Vec *v) {
     Mesh_Swap32(&v->z);
 }
 
-#pragma push
+#pragma scheduling 603
 void swapMeshBytes(void *arg0)
 {
   volatile Mesh *mesh = (volatile Mesh *) arg0;
@@ -425,8 +425,6 @@ void swapMeshBytes(void *arg0)
   }
 
 }
-#pragma pop
-
 
 extern s32 getResourceData(s32, s32 *, s32, s32, u8 *);
 extern void swapMeshBytes(void *);
@@ -447,7 +445,7 @@ extern void swapMeshBytes(void *);
 }
 #pragma scheduling on
 /* Release a resource reference (tail-calls the resource manager's release path). */
-void fn_801CFF14(void) {
+void releaseResourceHandle(void) {
     releaseResource();
 }
 
