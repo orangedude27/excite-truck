@@ -624,7 +624,7 @@ extern "C" s32 fn_801321BC(void **valueNode) {
 extern double atof(const char*);
 extern double atof(const char *);
 #pragma cplusplus on
-extern "C" f32 fn_801321EC(void **valueNode) {
+extern "C" f32 valueNodeStringToFloat(void **valueNode) {
     /* Read this value node's string and convert it to a float. */
     class ValueNode {
     public:
