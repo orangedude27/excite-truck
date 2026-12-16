@@ -863,7 +863,7 @@ extern char lbl_8032BF70[];
 }
 
 /* Find the first IDEAL_EXT_TIMING extension record in the racing-line resource's list. */
-void *findIdealExtTimingExt(void *res) {
+/* Find the first timing extension record (type 0) in the IdealLineRes extension list, or 0 when there is none. */ void *findIdealExtTimingExt(void *res) {
     struct IdealResExt *ext = *(struct IdealResExt **)((char *)res + IDEAL_RES_EXT_LIST);
     void *result = 0;
     while (ext) {
