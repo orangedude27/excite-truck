@@ -505,7 +505,7 @@ void fn_8022DF00(void *gauge, int *valuePtrOut, int *typeOut) {
  * down inside [min, max], fn_8022DF7C / fn_8022DF9C test value != max / min,
  * normalizeRangeValue normalizes it and interpolateGaugeValue interpolates into it.
  * (The float gauges next door keep their value pointer at +0x18 instead.) */
-void intGaugeStepUp(void *gauge) {
+/* Step an int gauge's value up by one, clamped to its [min, max] range; stepGaugeValueDown is the opposite half. */ void intGaugeStepUp(void *gauge) {
     /* Step an int gauge's value up by one, held inside its [min, max] range. */
     int value;
     int max;
