@@ -662,16 +662,16 @@ void fn_802715C4(void *out, void *effect)
 #pragma opt_propagation reset
 extern f32 gEffectAngleMinRad;
 extern f32 gEffectAngleMaxRad;
-f32 getClampedEffectAngleRadians(void *effect) {
+/* Convert a camera effect's interpolated C angle (+0x18, in degrees) to radians and clamp it to [gEffectAngleMinRad, gEffectAngleMaxRad]. */ f32 getClampedEffectAngleRadians(void *effect) {
     /* Return the effect field at +0x18 scaled by lbl_80563F4C and clamped to [gEffectAngleMaxRad, gEffectAngleMinRad]. */
-    f32 scaled;
+    f32 angleRadians;
     f32 result;
-    f32 raw;
-    raw = *(f32 *)((u8 *)effect + 0x18);
-    scaled = lbl_80563F4C;
+    f32 angleDegrees;
+    angleDegrees = *(f32 *)((u8 *)effect + 0x18);
+    angleRadians = lbl_80563F4C;
     result = gEffectAngleMaxRad;
-    scaled *= raw;
-    result = (result < scaled) ? result : scaled;
+    angleRadians *= angleDegrees;
+    result = (result < angleRadians) ? result : angleRadians;
     result = (result > gEffectAngleMinRad) ? result : gEffectAngleMinRad;
     return result;
 }
