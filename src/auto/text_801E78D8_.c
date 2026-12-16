@@ -145,7 +145,7 @@ void fn_801E7984(long arg0) {
     p[1] = 0; p[2] = 0; p[3] = 0;
     p = (long *)(base + 0x10);
     randomizeWindDirection(); lbl_8055EB10 = 1;
-    PumpSystemTasks(); fn_801EA2E8();
+    PumpSystemTasks(); setupSceneCameraProjection();
     lbl_8055EB3C = operatorNewArray(0xb40, strings + 0x10);
     lbl_8055EB40 = operatorNewArray(0xb40, strings + 0x20);
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;

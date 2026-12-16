@@ -59,7 +59,7 @@ void refreshCameraProjectionForPlayer(s32 playerIndex, f32 fov) {
 
 #pragma dont_inline reset
 /* Recompute the derived scale, then refresh the projection/FOV view parameters with the fixed near/far/fov constants. */
-void fn_801EA2E8(void) {
+void setupSceneCameraProjection(void) {
     fn_801EA1FC();
     setCameraProjection(fixedNearPlane, lbl_80562E48, lbl_80562E4C);
 }
