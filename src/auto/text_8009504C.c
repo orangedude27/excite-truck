@@ -5625,7 +5625,7 @@ void fn_80071264(void *arg0, void *arg1, void *arg2) {
 }
 
 /* Notifies the BTA system callback registered at +0x84 in lbl_803C0AD8 with event code 7. */
-void fn_80071298(void *arg0, void *arg1, void *arg2) {
+void btaSysBusy(void *arg0, void *arg1, void *arg2) {
     extern u8 lbl_803C0AD8[];
     void (*callback)(s32, void *, void *, void *) = *(void (**)(s32, void *, void *, void *))(lbl_803C0AD8 + 0x84);
     if (callback != 0) callback(7, arg0, arg1, arg2);
@@ -7176,7 +7176,7 @@ second_trace:
             0x504, strings + 0x2CC, msg);
     }
 data_done:
-    fn_80071298((void *)0x17, (void *)(u32)cb[0x15], cb + 8);
+    btaSysBusy((void *)0x17, (void *)(u32)cb[0x15], cb + 8);
     fn_80071264((void *)0x17, (void *)(u32)cb[0x15], cb + 8);
     (*(void (**)(u16, void *))(lbl_803C0D48 + 0x224))(
         *(u16 *)(cb + 0x10), cfm);
@@ -7390,14 +7390,14 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
 
     /* anything but a control transaction counts as traffic for power management */
     if (p_cmd[8] != HID_TRANS_CONTROL) {
-        fn_80071298((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_busy */
+        btaSysBusy((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_busy */
         fn_80071264((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_idle */
         return;
     }
     if (p_cmd[9] == BTA_HH_CTRL_SUSPEND)
         btaSysScoClose((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_sco_close */
     else if (p_cmd[9] == BTA_HH_CTRL_EXIT_SUSPEND)
-        fn_80071298((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_busy */
+        btaSysBusy((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_busy */
 #undef btaHhCback
 }
 
