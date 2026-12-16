@@ -2291,12 +2291,12 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
 
 /* Copy a 0x24-byte table record's X/Y (+0x18/+0x1C) into outVec and its value
  * (+0x20) into outValue, write the 0x21F tag, and report success (1). */
-int getCarTargetMarker(void *table, float *outVec, float *outValue, int index, int unused, int *outTag) {
-    char *p = (char *)table + index * 0x24;
-    *outTag = 0x21F;
-    outVec[0] = *(float *)(p + 0x18);
-    outVec[1] = *(float *)(p + 0x1C);
-    *outValue = *(float *)(p + 0x20);
+/* Fills the caller's marker data from the car's 0x24-byte target-marker record: ground position (X, Z) at +0x18/+0x1C into outPosition, the fade/scale value at +0x20 into outValue, and marker kind 0x21F into outTypeTag; always reports success. */ int getCarTargetMarker(void *records, float *outPosition, float *outFade, int carIndex, int unused, int *outTypeTag) {
+    char *record = (char *)records + carIndex * 0x24;
+    *outTypeTag = 0x21F;
+    outPosition[0] = *(float *)(record + 0x18);
+    outPosition[1] = *(float *)(record + 0x1C);
+    *outFade = *(float *)(record + 0x20);
     return 1;
 }
 
