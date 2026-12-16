@@ -241,7 +241,7 @@ extern "C" void notifyMixerOfResource(int resource) {
 extern "C" void fn_80206514(void) {
 }
 
-extern "C" void resetSelectedMixer(void) {
+/* Select the current mixer device and invoke its reset virtual callback (slot 12). */ extern "C" void resetSelectedMixer(void) {
     extern void GetSelectedMixerDevice(void);
     extern void *GetMixerDevice(void);
     /* Select the current mixer, then invoke its f12 virtual callback. */
