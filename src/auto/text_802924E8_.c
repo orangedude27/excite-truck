@@ -93,7 +93,7 @@ void fn_80292618(void) {
 }
 
 /* Empty the global chunk cache. */
-void fn_8029261C(void) {
+void emptyGlobalChunkCache(void) {
     fn_80292EB4(gChunkCache);
 }
 
@@ -246,7 +246,7 @@ typedef struct ChunkCacheEntry {
 } ChunkCacheEntry;
 
 /* The cache: CHUNK_CACHE_SLOTS rows, then the number in use at +0x180
- * (fn_80292EA8/fn_80292EB4 clear it, clearChunkCache/fn_8029261C build and drop it). */
+ * (fn_80292EA8/fn_80292EB4 clear it, clearChunkCache/emptyGlobalChunkCache build and drop it). */
 #define CHUNK_CACHE_SLOTS 16
 typedef struct ChunkCache {
     ChunkCacheEntry entry[CHUNK_CACHE_SLOTS];  /* +0x00 */
