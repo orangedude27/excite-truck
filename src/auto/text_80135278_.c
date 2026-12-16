@@ -165,7 +165,7 @@ float fn_80135278(float *a, float *b, float *c) {
 #pragma dont_inline on
 /* RealName: PathFollower_Reset. Reinitialize a path follower: reset its sample
  * and tuning fields via resetPathFollowerState, then clear the field at +0x30. */
-void resetPathFollower(Unk_80135278 *follower) {
+/* Reinitialize a path follower: restore its sample and tuning defaults, then clear its target field at +0x30. */ void resetPathFollower(Unk_80135278 *follower) {
     resetPathFollowerState(follower);
     follower->unk_30 = 0;
 }
