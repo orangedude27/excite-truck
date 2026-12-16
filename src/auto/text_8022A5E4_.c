@@ -1,4 +1,4 @@
-__declspec(section ".sdata") extern char lbl_8055B8B8[];
+__declspec(section ".sdata") extern char sArtExtension[];
 __declspec(section ".sdata") extern char lbl_8055B918[], lbl_8055B920[];
 
 typedef struct { unsigned int w[22]; } Cfg58;
@@ -186,9 +186,9 @@ void fn_8022A7D0(void) {
 }
 
 int isArchiveResourceName(const char *resourceName) {
-    /* Nonzero if the resource name contains the ".art" extension (lbl_8055B8B8),
+    /* Nonzero if the resource name contains the ".art" extension (sArtExtension),
        selecting the archive loader at the resource-dispatch site. */
-    return strstr(resourceName, lbl_8055B8B8) != 0;
+    return strstr(resourceName, sArtExtension) != 0;
 }
 #pragma pop
 
