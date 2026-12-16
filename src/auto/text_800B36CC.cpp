@@ -13994,7 +13994,7 @@ extern "C" s32 initSdCardDevice(s32 doInit) {
 }
 
 #pragma dont_inline reset
-extern "C" s32 fn_800BA160(s32 handle) {
+extern "C" s32 vfCheckSdReady(s32 handle) {
     /* Validate the device handle: 1 for a null handle, otherwise 0 if the
        device-ready flag at +0x10 is set, or 6 (not ready) if it is clear. */
     if (handle == 0) return 1;
