@@ -2986,7 +2986,7 @@ void fn_80196DC4(void *arg0)
 }
 /* Returns 1 when the racer registered at slotIndex is missing or inactive
  * (+0x2A4 clear) -- i.e. the slot has no live racer; 0 when one is active. */
-int isRacerSlotInactive(int slotIndex) {
+/* Return 1 when the driver slot slotIndex holds no racer or an inactive one (live flag +0x2A4 clear), 0 when a live racer is registered. */ int isRacerSlotInactive(int slotIndex) {
     void *racer = gAIDriverTable[slotIndex];
     int isInactive = 1;
     if (!racer)
