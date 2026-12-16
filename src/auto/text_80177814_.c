@@ -1086,7 +1086,7 @@ extern void fn_801C1B9C(void);
 extern void resetDebugActionTimeline(void);
 extern void initDebugTimeline(void);
 extern void activateStatManager(void);
-extern void fn_801CEC80(void);
+extern void initDamageCarInfoTable(void);
 extern void fn_801CEFAC(void);
 extern void initAllManagers(void);
 extern void fn_801D21C0(void);
@@ -1168,7 +1168,7 @@ void fn_80178DD4(int arg0)
   initTireListTable();
   fn_801B06C8();
   InitAlarmEventQueue();
-  fn_801CEC80();
+  initDamageCarInfoTable();
   initVehicleAndAudioState();
   initGarageOverlay();
   __AXFXGetLfoSinTable_801769CC();

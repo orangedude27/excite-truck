@@ -7,7 +7,7 @@ int operatorNewArray(int, const void *);
 void resetDamageCarInfoTable(void);
 extern const char lbl_80338050[];
 #pragma scheduling invalid_target
-void fn_801CEC80(void) {
+void initDamageCarInfoTable(void) {
     /* Allocate the "dmg_car_info" table (eight 0x30-byte records) and reset it to the inactive state. */
     gDamageCarInfo = operatorNewArray(0x180, lbl_80338050);
     resetDamageCarInfoTable();
