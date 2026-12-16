@@ -11,7 +11,7 @@ extern float lbl_80565134;
 extern void spuSpeakerConnectCallback(int, int);
 extern float gRemoteSpeakerVolumes[];
 extern int lbl_8055D1EC;
-extern int lbl_8055D1F0;
+extern int gSpuResetCallbackTag;
 extern void fn_802E7770(void);
 extern int callCallbackIfSet(void (*callback)(void));
 extern void KERNEL_AddResetCallback(void *arg0, void *arg1);
@@ -1344,7 +1344,7 @@ void flagSpuReset(void) {
 /* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void spuRegisterResetCallback(void) {
     /* Call the SPU idle hook, then register the SPU reset callback under the "DTK" tag in the kernel reset list. */
     fn_802E7770();
-    KERNEL_AddResetCallback(spuResetCallback, &lbl_8055D1F0);
+    KERNEL_AddResetCallback(spuResetCallback, &gSpuResetCallbackTag);
 }
 #pragma scheduling on
 /* No-op sound-system teardown hook: called from the SPU shutdown (Spu_Shutdown)
