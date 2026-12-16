@@ -494,7 +494,7 @@ extern s32 isDeitySlotPcarRecord(s32);
     return 1;
 }
 #pragma cplusplus reset
-s32 getPlayerDeityRequestValue(void) {
+/* Return the request value (+0x4C) of the deity (AI-truck) slot owned by the player's vehicle, found via getVehicleSlotIndex() in the 0x80-byte slot table. */ s32 getPlayerDeityRequestValue(void) {
     /* Return the +0x4C value field of the deity/AI-truck slot selected by
      * getVehicleSlotIndex() out of the 0x80-byte-slot table sDeitySlotTable. */
     return *(s32 *)((u8 *)sDeitySlotTable + (getVehicleSlotIndex() << 7) + 0x4C);
