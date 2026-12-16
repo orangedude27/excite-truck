@@ -1339,7 +1339,7 @@ extern char sIntStatTypeRejectedMsg[];
 #pragma push
 #pragma scheduling invalid_target
 /* Report a fatal panic ("StatHandler: data type \"int\" is not accepted here!") via Abend_Panic and return 0 (unreachable). */
-s32 fn_801CD100(void) {
+s32 panicIntStatTypeNotAccepted(void) {
     ((void (*)(const char*, ...))Abend_Panic)(sIntStatTypeRejectedMsg);
     return 0;
 }
