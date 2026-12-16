@@ -1368,7 +1368,7 @@ extern "C" u8 resourceManagerState[];
 extern "C" u8 resourceLoadBuffer[];
 /* Initialize the global resource-manager state: zero its 0xA2C-byte state
  * buffer resourceManagerState with a memset-style clear, then report success. */
-extern "C" int resourceManagerInit(void) {
+/* Initialize the resource manager: zero its 0xA2C-byte state buffer and report success. */ extern "C" int resourceManagerInit(void) {
     vfMemset((const char *)&resourceManagerState, 0, 0xA2C);
     return 0;
 }
