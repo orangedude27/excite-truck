@@ -262,11 +262,11 @@ s32 parseObjectPropertyInt(s32 text) {
 #undef TAG_OBJECT
 }
 
-u32 hasObjectProperty(void) {
-    /* Branchless "parsed value != -1" test on parseObjectPropertyInt's result: 1 when the
-       "object" property parsed successfully, 0 when it returned -1. */
-    s32 parsedValue = ((s32 (*)())parseObjectPropertyInt)();
-    return (u32)((-1 - parsedValue) | (parsedValue + 1)) >> 31;
+u32 hasObjectProperty(s32 text) {
+    /* Debug text parser predicate: 1 when the line's "object" property parses
+       (parseObjectPropertyInt did not return -1), else 0. */
+    s32 objectIndex = ((s32 (*)(s32))parseObjectPropertyInt)(text);
+    return (u32)((-1 - objectIndex) | (objectIndex + 1)) >> 31;
 }
 
 #pragma pop
