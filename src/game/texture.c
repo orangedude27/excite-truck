@@ -347,9 +347,9 @@ int texIsExtractionName(const unsigned char *path) {
     return ((signed char)*path - 0x2A) == 0;
 }
 
-#pragma dont_inline fn_802CA7F4
+#pragma dont_inline texNameHasPathSeparator
 /* Return nonzero when the path string contains a '/' separator. */
-int fn_802CA7F4(const char *path) { return strchr(path, '/') != 0; }
+int texNameHasPathSeparator(const char *path) { return strchr(path, '/') != 0; }
 
 /* Returns the trailing name after '/' for a '*'-prefixed extraction path (warning if the separator is missing); otherwise returns the path unchanged. */
 int texGetExtractionName(int path) {
@@ -404,7 +404,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
     strings = (int)textureStrings;
     if (strlen((char *)path_value) >= 0x10 &&
         ((int (*)(const char *))texIsExtractionName)((char *)path_value) == 0 &&
-        fn_802CA7F4((char *)path_value) == 0) {
+        texNameHasPathSeparator((char *)path_value) == 0) {
         Abend_Panic((const char *)(strings + 0x2B8), (char *)path_value, strlen((char *)path_value), 0x10);
     }
     if (strlen((char *)path_value) >= 0x20)
