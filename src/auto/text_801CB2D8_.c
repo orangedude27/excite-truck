@@ -1487,7 +1487,7 @@ found:
 extern char sRealStatTypeRejectedMsg[];
 #pragma push
 #pragma scheduling invalid_target
-s32 fn_801CD49C(void) {
+s32 panicRealStatTypeNotAccepted(void) {
 #define PanicAbort Abend_Panic
 #define kRealTypeRejectedMsg sRealStatTypeRejectedMsg
     /* Fatal panic: this stat handler cannot accept a "real" data type. */
