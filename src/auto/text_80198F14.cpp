@@ -2989,13 +2989,13 @@ extern "C" void fn_8019F1D4(void* arg0, void* arg1, void* arg2) {
 }
 extern "C" void fn_8019F248(void *shape) {
     extern f32 lbl_80562300;
-    extern s32 lbl_8055E598;
+    extern s32 gShapeBeamColor;
     extern void drawSphereAt(void*, s32, f32);
     /* Clamp the shape's +0x24 scale to a minimum of 0.2, then pass its +0x34
-       position and the clamped scale to drawSphereAt via handle lbl_8055E598. */
+       position and the clamped scale to drawSphereAt via handle gShapeBeamColor. */
     f32 scale = *(f32*)((u8*)shape + 0x24);
     scale = (scale > lbl_80562300) ? scale : lbl_80562300;
-    drawSphereAt((u8*)shape + 0x34, lbl_8055E598, scale);
+    drawSphereAt((u8*)shape + 0x34, gShapeBeamColor, scale);
 }
 
 extern "C" void Abend_Log(const char *, ...);
@@ -5092,17 +5092,17 @@ extern "C" f32 fn_801A2CA4(void* object) {
 }
 
 extern "C" void fn_801A2CAC(void *shape) {
-    extern s32 lbl_8055E598;
+    extern s32 gShapeBeamColor;
     extern void drawSphereAt(s32, s32, s32, f32);
-    /* Matrix/translation setup via handle lbl_8055E598: pass the child
+    /* Matrix/translation setup via handle gShapeBeamColor: pass the child
      * referenced at +0xC (its matrix at +0x24) and this shape's +0x24 scale. */
     s32 child = *(s32 *)((u8 *)shape + 0xC);
-    drawSphereAt(child + 0x24, lbl_8055E598, child, *(f32 *)((u8 *)shape + 0x24));
+    drawSphereAt(child + 0x24, gShapeBeamColor, child, *(f32 *)((u8 *)shape + 0x24));
 }
 
 extern char sRingShapeVtable;
 extern void drawSphereAt(s32, s32, s32, f32);
-extern s32 lbl_8055E598;
+extern s32 gShapeBeamColor;
 __declspec(section ".data") extern char sRingShapeVtable;
 /* Ring ("RING") collision-shape constructor used by the shape factory: run the
    shared base-shape constructor, install sRingShapeVtable, and when the data
@@ -5349,10 +5349,10 @@ extern "C" void fn_801A2EC8(void) {
   }
 }
 extern "C" void fn_801A3174(void *shape) {
-    /* Forward to drawSphereAt (matrix/translation setup via handle lbl_8055E598):
+    /* Forward to drawSphereAt (matrix/translation setup via handle gShapeBeamColor):
      * the child referenced at +0xC (its +0x24 position) and a scale formed by
      * adding the two floats at +0x24 and +0x28 of this shape. */
-    ((void (*)(s32, s32, f32))drawSphereAt)(*(s32*)((u8*)shape + 0xC) + 0x24, lbl_8055E598, *(f32*)((u8*)shape + 0x24) + *(f32*)((u8*)shape + 0x28));
+    ((void (*)(s32, s32, f32))drawSphereAt)(*(s32*)((u8*)shape + 0xC) + 0x24, gShapeBeamColor, *(f32*)((u8*)shape + 0x24) + *(f32*)((u8*)shape + 0x28));
 }
 
 extern char lbl_80333778[];
@@ -5750,7 +5750,7 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
   f32 out[3];
   f32 *entry = (f32 *) (((u8 *) arg0) + 0x3C);
   const f32 *m0 = *((const f32 **) (((u8 *) arg0) + 0xC));
-  s32 g = lbl_8055E598;
+  s32 g = gShapeBeamColor;
   s32 i = 0;
   u32 t1 = ((u32 *) m0)[10];
   u32 t0 = ((u32 *) m0)[9];
