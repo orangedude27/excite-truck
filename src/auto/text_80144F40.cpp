@@ -2,7 +2,7 @@
 #include <stdarg.h>
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *getQuietValueFile(s32);
-extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
+extern "C" void copyStringBounded(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
@@ -14,7 +14,7 @@ extern "C" u8 legacyTextCoords;
 
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *getQuietValueFile(s32);
-extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
+extern "C" void copyStringBounded(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
@@ -956,7 +956,7 @@ extern "C" void createSaveObject(s32 arg0) {
         *(s32 *)(object + 0x48) = 0;
         *(s32 *)(object + 0x4C) = 0;
         object[4] = 0;
-        ((void (*)(u8 *, const s8 *, s32, s32))fn_80146BD4)(dst, src, 0x20, 0);
+        ((void (*)(u8 *, const s8 *, s32, s32))copyStringBounded)(dst, src, 0x20, 0);
     }
     *(void **)(object + 0x28) = getQuietValueFile(arg0);
     if (*(void **)(object + 0x28) != 0) {
@@ -1522,7 +1522,7 @@ extern "C" void fn_80146824(void *arg0) {
 extern "C" f32 scaledTextWidth(const char *, f32);
 extern "C" void releaseArtSet();
 extern "C" void drawTextEntry(void *, u32);
-extern "C" void fn_80146BD4(u8 *dst, const s8 *src, s32 maxLen) {
+extern "C" void copyStringBounded(u8 *dst, const s8 *src, s32 maxLen) {
     /* Bounded string copy: copy bytes from src to dst until NUL, or NUL-terminate at maxLen on truncation. */
     goto copy;
     for (;;) {
