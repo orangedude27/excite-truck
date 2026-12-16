@@ -9,7 +9,7 @@ struct Entry_801A75B4 { const char *name; char pad[20]; };
 typedef struct InputBindingName {
     int words[8];
 } InputBindingName;
-extern float fn_801A7F98();
+extern float getInputValue();
 extern float lbl_80562458;
 extern const float lbl_80562468;
 extern float lbl_8056246C;
@@ -541,7 +541,7 @@ void fn_801A7A5C(void)
                         return 1;
                     }
                 } else {
-                    value = ((float (*)(void *))fn_801A7F98)(&local);
+                    value = ((float (*)(void *))getInputValue)(&local);
                     if ((float)__fabs(fn_801A85E8(&local)) < lbl_80562460 && value > lbl_80562468) {
                         *(int *)binding = local.unk0;
                         *((int *)binding + 1) = local.unk4;
@@ -637,7 +637,7 @@ extern "C" void writeControlBindingText(char *dst, int len, const char *keySpec)
 #pragma dont_inline reset
 
 void reenableKeyboardInput(void) {
-    /* Re-enable keyboard input by clearing the flag that makes fn_801A7F98
+    /* Re-enable keyboard input by clearing the flag that makes getInputValue
      * ignore keyboard scan codes; called when a session starts and ends. */
     extern char lbl_8055E5C8;
 #define gKeyboardInputDisabled lbl_8055E5C8
@@ -647,7 +647,7 @@ void reenableKeyboardInput(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-float fn_801A7F98(input)
+float getInputValue(input)
 int *input;
 {
     /* Return the normalized (0..1) value of an input binding. input[0] is the
@@ -901,7 +901,7 @@ float fn_801A85E8(void *arg0)
   ((struct Config *) (base + 0x320))->flags[0] = active->flags[0];
   ((struct Config *) (base + 0x320))->flags[1] = active->flags[1];
   ((struct Config *) (base + 0x320))->flags[2] = active->flags[2];
-  result = fn_801A7F98(arg0);
+  result = getInputValue(arg0);
   row->floats[0] = snapshot.floats[0];
   copyF0 = snapshot.floats[1];
   copyF1 = snapshot.floats[2];
@@ -1167,10 +1167,10 @@ int fn_801A8A10(void *arg0)
 
 #pragma scheduling on
 #pragma dont_inline isControlValuePressed
-/* Return 1 when the control value from fn_801A7F98 exceeds the 0.2 press threshold. */
+/* Return 1 when the control value from getInputValue exceeds the 0.2 press threshold. */
 int isControlValuePressed(void) {
 #define PRESS_THRESHOLD lbl_80562470  /* 0.2f */
-    return fn_801A7F98() > PRESS_THRESHOLD;
+    return getInputValue() > PRESS_THRESHOLD;
 #undef PRESS_THRESHOLD
 }
 
@@ -1316,13 +1316,13 @@ int fn_801A902C(void) {
     return INPUT_BINDING_MAX_INDEX;
 }
 
-void fn_801A9050(void *outBinding, int nameIndex) {
+void fn_801A9050(void *arg0, int arg1) {
     volatile int zeros[8];
     const char **table = (const char **)gControlBindingTable;
-    const char *name = *(const char **)((char *)table + nameIndex * 8);
+    const char *name = *(const char **)((char *)table + arg1 * 8);
     zeros[0] = 0; zeros[1] = 0; zeros[2] = 0; zeros[3] = 0;
     zeros[4] = 0; zeros[5] = 0; zeros[6] = 0; zeros[7] = 0;
-    ((void (*)(void *, const char *, int *))findInputBindingByName)(outBinding, name, (int *)zeros);
+    ((void (*)(void *, const char *, int *))findInputBindingByName)(arg0, name, (int *)zeros);
 }
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */ void getInputBindingName(char *outName, int maxLen, const char *keySpec) {
