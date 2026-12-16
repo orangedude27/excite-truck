@@ -522,7 +522,7 @@ unsigned char *fourCCToString(long code) {
 }
 #pragma dont_inline off
 
-void fn_80178224(void) {
+void createNetCar(void) {
     /* Log a "NetCar" debug event (id 0x2780) via the ring buffer; if accepted, construct the NetCar task object. */
     if (operatorNew(0x2780, &netCarClassName) != 0)
         constructNetCar();
