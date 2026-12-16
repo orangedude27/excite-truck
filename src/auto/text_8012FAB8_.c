@@ -879,13 +879,13 @@ extern char messageStrings[];
 #pragma use_lmw_stmw on
 /* Locale string lookup: return the localized message registered for `key` in
    the loaded message table, or the literal "???" (lbl_80559B00) if not found. */
-void *getLocalizedText(void *key) {
-    int message = findLocaleMessageText(key);
-    switch (message) {
+/* Return the localized text registered for a locale key, or the literal "???" when the key is not in the loaded message table. */ void *getLocalizedText(void *key) {
+    int text = findLocaleMessageText(key);
+    switch (text) {
     case 0:
         return lbl_80559B00;
     default:
-        return (void *)message;
+        return (void *)text;
     }
 }
 #pragma scheduling on
