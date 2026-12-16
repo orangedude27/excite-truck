@@ -372,7 +372,7 @@ void fn_802061F8(void) {
 }
 
 typedef void (*ReleaseTextureFn)(int);
-void releaseCarTextureCache(void) {
+/* Release the cached "mpov_car.tex" texture (gMpovCarTexture) if one is loaded (-2 means none), then reset the cache to empty. */ void releaseCarTextureCache(void) {
     /* Release the "mpov_car.tex" texture cached by fn_802061F8, if any (-2 means none loaded). */
     if (gMpovCarTexture != -2) {
         ((ReleaseTextureFn)releaseTextureRef)(gMpovCarTexture);
