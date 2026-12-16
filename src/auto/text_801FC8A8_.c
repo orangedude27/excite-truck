@@ -51,7 +51,7 @@ void releaseTrackGrf(void) {
  * player's progress (player config +0x34, getPlayerProgress) to the active screen
  * object (renderWaterReflection).  The per-frame scene step stepSceneFrame calls it
  * before fn_801FC908, which does the same for the loaded-context case. */
-void fn_801FC904(void) {
+void stepSceneWithoutEBContext(void) {
 #define StepEBWithoutScene stepEBWithoutScene
     StepEBWithoutScene();
 #undef StepEBWithoutScene
@@ -63,7 +63,7 @@ void fn_801FC904(void) {
  * setup picked by the camera-mode flag (isFixedViewMode) and the scene object
  * tick -- or, with no context loaded, the menu-side update drawFallbackScene.
  * stepSceneFrame calls it after its sibling step for the empty case,
- * fn_801FC904. */
+ * stepSceneWithoutEBContext. */
 void fn_801FC908(void) {
 #define StepEBScene stepEBScene
     StepEBScene();
