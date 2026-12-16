@@ -18,7 +18,7 @@ extern void *getCurrentModeObject(void);
   extern s32 getExtraAiLayoutUnits(void);
   extern f32 calcFallbackAiListLength(void);
   extern f32 getBaseAiListLength(void);
-  extern s32 fn_801769A8(void);
+  extern s32 getActivePhysicsCommandFlags(void);
   extern void *allocAIDriver(void);
       /* getAiDriver takes bits arg; see definition */
   extern void *allocNullDriver(void);
@@ -436,7 +436,7 @@ f32 getAiBaseDistance(void) {
     extern f32 lbl_8055E0A4;
 #define AI_BASE_NORMAL lbl_8055E0A0
 #define AI_BASE_ALT    lbl_8055E0A4
-    if (fn_801769A8() & 0x800) {
+    if (getActivePhysicsCommandFlags() & 0x800) {
         return AI_BASE_ALT;
     }
     return AI_BASE_NORMAL;
@@ -444,9 +444,9 @@ f32 getAiBaseDistance(void) {
 #undef AI_BASE_NORMAL
 }
   
-/* Report extra layout units: this build always answers 0; the config word read via fn_801769A8 is ignored. */
+/* Report extra layout units: this build always answers 0; the config word read via getActivePhysicsCommandFlags is ignored. */
 s32 getExtraAiLayoutUnits(void) {
-    fn_801769A8();
+    getActivePhysicsCommandFlags();
     return 0;
 }
 
@@ -484,7 +484,7 @@ f32 getBaseAiListLength(void) {
 /* Pick the list length used by aiCountToDistance: when the physics command's 0x100 flag is set,
    use the computed fallback length (calcFallbackAiListLength), otherwise the fixed base (getBaseAiListLength). */
 f32 getAiListLength(void) {
-    if ((fn_801769A8() >> 8) & 1) {
+    if ((getActivePhysicsCommandFlags() >> 8) & 1) {
         return calcFallbackAiListLength();
     }
     return getBaseAiListLength();

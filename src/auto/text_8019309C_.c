@@ -293,46 +293,50 @@ void fn_8019321C(void *arg0, void *arg1, const void *arg2)
 }
 #pragma processor reset
 extern float gLevelMax, lbl_80562148;
-void fn_8019330C(void *arg0, void *arg1, const void *arg2)
-{
-  float stack[8];
-  float dy;
-  float x = *((const float *) (((const char *) arg2) + 0x18));
-  float y = *((const float *) (((const char *) arg2) + 0x20));
-  float magnitude = (x * x) + ((double) (y * y));
-  float length;
-  float denom;
-  float scale;
-  float sx;
-  float sy;
-  float nsx;
-  float dx;
-  float temp;
-  float temp2;
-  stack[2] = x;
-  stack[3] = y;
-  length = (float) mslSqrt(magnitude);
-  denom = (lbl_80562148 > length) ? (lbl_80562148) : (length);
-  temp = *((const float *) (((const char *) arg2) + 0x24));
-  stack[6] = temp;
-  temp2 = (scale = gLevelMax / denom) * stack[2];
-  sx = temp2;
-  scale = stack[3] * scale;
-  stack[7] = *((const float *) (((const char *) arg2) + 0x2C));
-  dy = (*((const float *) (((const char *) arg1) + 4))) - stack[7];
-  stack[2] = sx;
-  stack[3] = scale;
-  stack[4] = scale;
-  nsx = -sx;
-  stack[5] = nsx;
-  dx = (*((const float *) arg1)) - stack[6];
-  *((float *) (((char *) arg0) + 4)) = (dx * sx) + (dy * scale);
-  *((float *) arg0) = ((dy * ((float) ((double) (-sx))))) + ((scale * dx));
-  stack[1] = dy;
-  stack[0] = dx;
-}
+#pragma push
+#pragma scheduling 603
+void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
+    float d[2];
+    float m[6];
+    const float *src = (const float *)arg2;
+    const float *pt = (const float *)arg1;
+    float *out = (float *)arg0;
+    float y;
+    float x;
+    float len;
+    float floor;
+    float clamped;
+    float scale;
+    float normDirY;
+    float normDirX;
 
-#pragma scheduling off
+    x = src[6];
+    y = src[8];
+    len = x * x + y * y;
+    m[0] = x;
+    m[1] = y;
+    len = (float)mslSqrt(len);
+    floor = lbl_80562148;
+    if (floor > len) {
+        clamped = floor;
+    } else {
+        clamped = len;
+    }
+    scale = gLevelMax / clamped;
+    m[4] = src[9];
+    m[5] = src[11];
+    normDirX = m[0] * scale;
+    normDirY = m[1] * scale;
+    m[0] = normDirX;
+    m[1] = normDirY;
+    m[2] = normDirY;
+    m[3] = -normDirX;
+    d[0] = pt[0] - m[4];
+    d[1] = pt[1] - m[5];
+    out[0] = d[0] * m[2] + d[1] * m[3];
+    out[1] = d[0] * m[0] + d[1] * m[1];
+}
+#pragma pop
 /* Projects the 2D point (used as both input and output) into the local frame of the object's vehicle at +0x294 (+0x70). */
 void transformPointToVehicleLocal(void *owner, void *point) {
     fn_8019330C(point, point, (owner = *(void **)((char *)owner + 0x294), (void *)((char *)owner + 0x70)));
@@ -653,7 +657,7 @@ extern char lbl_80333284[], lbl_80333294[];
 #pragma processor 750
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" int fn_801769A8(void);
+extern "C" int getActivePhysicsCommandFlags(void);
 extern "C" void fn_80193D30(void *arg0)
 {
 int __repair_literal;
@@ -700,7 +704,7 @@ int __repair_literal;
   *((float *) (p + 0x204)) = -1000.0f;
   *((float *) (p + 0x200)) = fn_80193D20();
   *((float *) (p + 0x20C)) = 0.0f;
-  if (fn_801769A8() & 0x800)
+  if (getActivePhysicsCommandFlags() & 0x800)
   {
     void *vehicle = *((void **) (p + 0x294));
     if ((*((int *) (((char *) vehicle) + 0x1F0))) != 0x50)
@@ -1268,7 +1272,7 @@ float smoothPingPongInterp(float start, float end, float period, float phase) {
     return start + eased * (end - start);
 }
 extern float getAiRateScale(void);
-extern int fn_801769A8(void);
+extern int getActivePhysicsCommandFlags(void);
 extern float fn_801B3064(void);
 extern void *getDeitySlot(int);
 extern float getAIGapDistance(void);
@@ -1311,7 +1315,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
     out[1] += *(float *)(driver + 0x5C) * rateScale;
     rateScale = getAiRateScale();
 
-    if (fn_801769A8() & 0x400) {
+    if (getActivePhysicsCommandFlags() & 0x400) {
         float endValue = sCurrentGameTime;
         float elapsed = fn_801B3064();
         float ratio = ((endValue - elapsed) - gLevelMin) / lbl_805621D8;

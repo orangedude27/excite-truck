@@ -2069,7 +2069,7 @@ extern void placeCameraMode18(void *);
 extern void applyCameraViewMatrix(void *);
 extern void fn_80276044(void *);
 extern void fn_80276054(void *);
-extern int fn_801769A8(void);
+extern int getActivePhysicsCommandFlags(void);
 extern void fn_80268358(void *);
 extern void fn_80273490(int, void *);
 extern void fn_80273604(void *, int);
@@ -2242,7 +2242,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
         break;
 
       case 26:
-        if ((fn_801769A8() >> 8) & 1)
+        if ((getActivePhysicsCommandFlags() >> 8) & 1)
       {
         fn_80268358(p);
       }

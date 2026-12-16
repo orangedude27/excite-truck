@@ -404,9 +404,9 @@ void startDspIfIdle(void) {
     physicsDebugStreamOffset += getMessageDataSize(*(s32 *)chunk);
 }
 
-s32 fn_801769A8(void);
+s32 getActivePhysicsCommandFlags(void);
 extern u8 sActivePhysicsCommand[12];
-s32 fn_801769A8(void) {
+s32 getActivePhysicsCommandFlags(void) {
     // Return the flags of the currently active physics command.
     return ((PhysicsCommand*)sActivePhysicsCommand)->flags;
 }

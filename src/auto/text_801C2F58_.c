@@ -611,7 +611,7 @@ typedef struct Unk_80437D88 Unk_80437D88;
 extern s32 lbl_8055E800, lbl_8055E7F4, sTimelineEntryCount;
 extern char lbl_8055E7FC, lbl_8055E7E8, lbl_8055E7E9, lbl_8055E7E3;
 extern f32 lbl_805629A8;
-extern u32 fn_801769A8(void);
+extern u32 getActivePhysicsCommandFlags(void);
 extern s32 getVehicleSlotIndex(s32);
 extern void fn_8020C8FC(void);
 extern void fn_8020C8F8(void);
@@ -702,7 +702,7 @@ extern void fn_8020C8F8(void);
         fn_8020C8F8();
         sPendingFlag = 0;
     }
-    debugFlag = (fn_801769A8() >> 14) & 1;
+    debugFlag = (getActivePhysicsCommandFlags() >> 14) & 1;
     sDebugEnabled = debugFlag;
     if (debugFlag != 0) {
         memset(sActionBuffer, zeroValue, 0xA0);

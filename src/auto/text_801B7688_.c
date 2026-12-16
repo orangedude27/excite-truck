@@ -10,7 +10,7 @@ void applyPathSample(int, int, int, float, float, float);
 double mslSqrt(float);
 void setupGroundCameraFrame(int, float *, float *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern int fn_801769A8(void);
+extern int getActivePhysicsCommandFlags(void);
 extern int fn_801769B8(void);
 extern int fn_801796B4(void);
 /* Determine a control/result state for a physics command request.
@@ -37,7 +37,7 @@ extern int fn_801796B4(void);
         case 0x52:
             if (isIdleMode != 0) mode = 0;
             if (activeMode == 1) mode = 3;
-            if (fn_801769A8() & 0x400) mode = 4;
+            if (getActivePhysicsCommandFlags() & 0x400) mode = 4;
             break;
         case 0x53:
             break;

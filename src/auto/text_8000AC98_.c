@@ -729,7 +729,7 @@ extern int fn_80161C70(void);
 extern void fn_8000D048(void *, void *, int);
 extern void setActiveController(int);
 extern void updateAllPadStates(void);
-extern int fn_801769A8(void);
+extern int getActivePhysicsCommandFlags(void);
 extern int isInputPending(void);
 extern int readLatestKey(void);
 extern int fn_8020DE1C(void);
@@ -783,7 +783,7 @@ void GameLoop_handleHomeAndKeys(void) {
 
     setActiveController(-1);
     updateAllPadStates();
-    if ((fn_801769A8() & 0x4000) == 0) {
+    if ((getActivePhysicsCommandFlags() & 0x4000) == 0) {
         pollPlayerInputEvents();
     }
 
@@ -794,7 +794,7 @@ void GameLoop_handleHomeAndKeys(void) {
     key &= ~((-value | value) >> 31);
     if ((unsigned short)key == 0)
         return;
-    if ((fn_801769A8() & 0x4000) != 0) {
+    if ((getActivePhysicsCommandFlags() & 0x4000) != 0) {
         keyCode = key & 0xFFFF;
         if (keyCode != 0x58 && keyCode != 0xD)
             goto call_key;

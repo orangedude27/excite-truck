@@ -2,7 +2,7 @@
 extern void drawScaledText(s32, s32, void *, f32, f32, f32, ...);
 extern void *getSceneState(void);
 extern s32 sendUiEventToArenaMaster(s32, s32);
-extern s32 fn_801769A8(void);
+extern s32 getActivePhysicsCommandFlags(void);
 extern s32 isPlayerOutOfRace(s32);
 extern s32 fn_80005678(void);
 extern s32 isRaceNotGreen(void);
@@ -226,7 +226,7 @@ extern "C" void selectPlayerHudOverlays(void) {
     OverlayManager *overlayManager;
     OverlayCursor *entryCursor;
     s32 playerCount, player;
-    if (fn_801769A8() & 0x4000) { /* physics asks for an interlude */
+    if (getActivePhysicsCommandFlags() & 0x4000) { /* physics asks for an interlude */
         setAllPlayerHudOverlays((s32)OVERLAY_MGR->interlude);
         return;
     }
