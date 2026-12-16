@@ -39,7 +39,7 @@ struct CarMgrTail {
 };                  /* 0x5E0, 0x28 bytes; the block ends at 0x608 */
 
 extern s32 carMgrInfo;
-extern s32 lbl_8055EB7C;
+extern s32 gCarInfoActive;
 extern char lbl_80339E08[];
 extern s32 isRCarInPlay(void);
 extern void fn_80128668(s32);
@@ -49,7 +49,7 @@ extern unsigned int memset(void *, int, unsigned int);
 /* Initialize the car manager info block (0x608 bytes tagged "CarMgr::info") and seed its trailing slot table with indices 0..7. */
 void initCarInfo(void) {
     void *infoBlock;
-    lbl_8055EB7C = 1;
+    gCarInfoActive = 1;
     infoBlock = operatorNew(0x608, lbl_80339E08);
     carMgrInfo = (s32)infoBlock;
     memset(infoBlock, 0, 0x608);
@@ -68,7 +68,7 @@ void initCarInfo(void) {
 void destroyCarInfo(void) {
     fn_80128668(carMgrInfo);
     carMgrInfo = 0;
-    lbl_8055EB7C = 0;
+    gCarInfoActive = 0;
 }
 
 #pragma push
