@@ -105,19 +105,19 @@ extern int constructReplayStateMachine();
 extern int lbl_80335E10[];
 extern int lbl_80335E28[];
 #pragma pop
-void clearFramePool(void *self) {
+/* Zero all ten int fields (0x00..0x24) of the replay frame pool, leaving its frame-record array and backing buffer untouched. */ void clearFramePool(void *framePool) {
     /* Reset a frame/resource object to a blank state by zeroing all ten of its
      * int fields (0x00..0x24), in the same order as destroyFramePool's teardown. */
-    *(int *)((char *)self + 0x00) = 0;
-    *(int *)((char *)self + 0x14) = 0;
-    *(int *)((char *)self + 0x10) = 0;
-    *(int *)((char *)self + 0x0C) = 0;
-    *(int *)((char *)self + 0x08) = 0;
-    *(int *)((char *)self + 0x04) = 0;
-    *(int *)((char *)self + 0x18) = 0;
-    *(int *)((char *)self + 0x24) = 0;
-    *(int *)((char *)self + 0x20) = 0;
-    *(int *)((char *)self + 0x1C) = 0;
+    *(int *)((char *)framePool + 0x00) = 0;
+    *(int *)((char *)framePool + 0x14) = 0;
+    *(int *)((char *)framePool + 0x10) = 0;
+    *(int *)((char *)framePool + 0x0C) = 0;
+    *(int *)((char *)framePool + 0x08) = 0;
+    *(int *)((char *)framePool + 0x04) = 0;
+    *(int *)((char *)framePool + 0x18) = 0;
+    *(int *)((char *)framePool + 0x24) = 0;
+    *(int *)((char *)framePool + 0x20) = 0;
+    *(int *)((char *)framePool + 0x1C) = 0;
 }
 
 #pragma push
