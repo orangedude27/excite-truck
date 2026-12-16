@@ -723,7 +723,7 @@ extern "C" const f32 sOneInchInMeters;
 
 extern "C" const char sAnimationTypeName[];
 /* Returns nonzero when `typeName` is the "animation" object type, compared case-insensitively. */
-extern "C" s32 isAnimationObjectType(const char *typeName) {
+/* Nonzero when typeName is the "animation" object type (case-insensitive). */ extern "C" s32 isAnimationObjectType(const char *typeName) {
     return stricmp(typeName, sAnimationTypeName) == 0;
 }
 
