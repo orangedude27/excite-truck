@@ -1025,20 +1025,20 @@ int fn_801C0454(void *arg0) {
     }
 }
 /* Initialize the 3x3 matrix at out to the identity (1.0 on the diagonal, 0.0 elsewhere). */
-void setIdentityMat3(void *out)
+/* Initialize the 3x3 matrix at out to the identity (1.0 on the diagonal, 0.0 elsewhere). */ void setIdentityMat3(void *out)
 {
     float *m = (float *)out;
-    float zero = lbl_805628B8;
-    float one = lbl_805628BC;
-    m[1] = zero;
-    m[0] = one;
-    m[2] = zero;
-    m[3] = zero;
-    m[4] = one;
-    m[5] = zero;
-    m[6] = zero;
-    m[7] = zero;
-    m[8] = one;
+    float zeroF = lbl_805628B8;
+    float oneF = lbl_805628BC;
+    m[1] = zeroF;
+    m[0] = oneF;
+    m[2] = zeroF;
+    m[3] = zeroF;
+    m[4] = oneF;
+    m[5] = zeroF;
+    m[6] = zeroF;
+    m[7] = zeroF;
+    m[8] = oneF;
 }
 
 #pragma pop
