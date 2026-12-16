@@ -7,7 +7,7 @@ extern void GXSetAlphaCompare(int, unsigned char, int, unsigned char, int);
 extern void bindTextureSlotToUnit(int, int);
 extern void GXSetupCpuLightTevPipeline(void);
 extern void *lbl_8055FEB4;
-extern unsigned char lbl_8055FEB0, lbl_8055FEB9, lbl_8055FEBB, gAlphaCompareRef;
+extern unsigned char gCpuLightTwoPassAlpha, lbl_8055FEB9, lbl_8055FEBB, gAlphaCompareRef;
 extern unsigned char gCpuLightBillboardBatch[];
 extern void gxApplyTransformRecord(int);
 extern void drawFifoTriangles(int, int, int, int);
@@ -52,12 +52,12 @@ extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 extern unsigned char cpuLightParams[];
 extern unsigned char lbl_802FACF8[];
 extern unsigned char sTexMtx2x4Template[];
-extern unsigned char lbl_8055FEB0, gAlphaCompareRef;
+extern unsigned char gCpuLightTwoPassAlpha, gAlphaCompareRef;
 #pragma scheduling invalid_target
 /* Clear the blend-override flag, copy the first bound texture's alpha-reference byte
  * (offset 0xE4) into gAlphaCompareRef, and set GX alpha compare to pass alpha > reference. */
 /* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ /* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ void fn_802DB2D4(void) {
-    lbl_8055FEB0 = 0;
+    gCpuLightTwoPassAlpha = 0;
     gAlphaCompareRef = ((unsigned char *)gCpuLightTextures[0])[0xE4];
     GXSetAlphaCompare(4, ((unsigned char *)gCpuLightTextures[0])[0xE4], 1, 0, 0);
 }
@@ -790,7 +790,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     if (lbl_8055FEBB != 0) {
         if (useAlt != 0) GXSetupThreeStageTevPipelineAlt();
         else GXSetupTwoStageTevPipelineNoAlt();
-        lbl_8055FEB0 = 0;
+        gCpuLightTwoPassAlpha = 0;
     } else {
         if (lbl_8055FEB9 != 0) {
             if (useAlt != 0) GXSetupAltTextureTevPipeline();
@@ -798,7 +798,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
             validateCpuLightTex();
         } else if (useAlt != 0) GXSetupThreeStageTevPipeline();
         else GXSetupModulateAddTevPipeline();
-        lbl_8055FEB0 = (*(unsigned int *)((unsigned char *)tex1 + 0xE0) >> 3) & 1;
+        gCpuLightTwoPassAlpha = (*(unsigned int *)((unsigned char *)tex1 + 0xE0) >> 3) & 1;
     }
     GXSetAlphaCompare(4, *((unsigned char *)tex1 + 0xE4), 1, 0, 0);
     gAlphaCompareRef = *((unsigned char *)tex1 + 0xE4);
@@ -899,7 +899,7 @@ void fn_802DC8B4(void)
 #pragma pop
 
 #pragma scheduling on
-extern unsigned char lbl_8055FEB0, lbl_8055FEB9, lbl_8055FEBB;
+extern unsigned char gCpuLightTwoPassAlpha, lbl_8055FEB9, lbl_8055FEBB;
 extern void *lbl_8055FEB4;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
@@ -1069,14 +1069,14 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
         fn_802D2F70((int)input);
         if (lbl_8055FEB4 != state) {
             lbl_8055FEB4 = state;
-            if (lbl_8055FEB0 != 0) {
+            if (gCpuLightTwoPassAlpha != 0) {
                 fn_802D6B7C(state);
                 return;
             }
             fn_802D6B78(state);
             return;
         }
-        if (lbl_8055FEB0 != 0) {
+        if (gCpuLightTwoPassAlpha != 0) {
             drSetPassAlphaZState(0);
             GXCallDisplayList(*(void **)((unsigned char *)state + 0x30), *(unsigned int *)((unsigned char *)state + 0x2C));
             drSetPassAlphaZState(1);
