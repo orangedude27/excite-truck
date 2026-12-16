@@ -1994,10 +1994,10 @@ extern "C" s32 getDeviceValue(void *device) {
 
 /* Reads the device's info record into *info; forwards the copy helper's result
  * through a sign mask (zero when it reports success). */
-extern "C" s32 getDeviceInfo(s32 device, void *info) {
+/* Copy the device driver's info record into *p_info; pass the helper's result through a sign mask (zero when it succeeds). */ extern "C" s32 getDeviceInfo(s32 p_device, void *p_info) {
     s32 result;
 
-    result = copyDriverInfoRecord(*(s32 *)((u8 *)device + 4), info);
+    result = copyDriverInfoRecord(*(s32 *)((u8 *)p_device + 4), p_info);
     return result & ((s32)(-result | result) >> 0x1F);
 }
 
