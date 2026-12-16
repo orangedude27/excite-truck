@@ -1049,7 +1049,7 @@ extern "C" s32 copyDriverInfoRecord(s32, void *);
 extern "C" s32 getDeviceValue(void *device);
 
 
-extern "C" s32 fn_800A71E0(s32 device, void *info);
+extern "C" s32 getDeviceInfo(s32 device, void *info);
 
 
 extern "C" s32 bindRequestToDevice(void *, s32);
@@ -6658,10 +6658,10 @@ extern "C" s32 closeVolumeDevice(void *volume);
 
 
 extern "C" s32 openDeviceForMount(void *);
-extern "C" s32 fn_800A71E0(s32, void *);
+extern "C" s32 getDeviceInfo(s32, void *);
 extern "C" s32 fn_800A5AE4(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
-/* What fn_800A71E0 reads off a device: five words copied straight out of it,
+/* What getDeviceInfo reads off a device: five words copied straight out of it,
  * of which the mount uses the last two. */
 struct VFiPFDeviceInfo {
     u32 word0; /* 0x00 */

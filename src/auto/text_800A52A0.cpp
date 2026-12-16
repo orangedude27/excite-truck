@@ -1994,7 +1994,7 @@ extern "C" s32 getDeviceValue(void *device) {
 
 /* Reads the device's info record into *info; forwards the copy helper's result
  * through a sign mask (zero when it reports success). */
-extern "C" s32 fn_800A71E0(s32 device, void *info) {
+extern "C" s32 getDeviceInfo(s32 device, void *info) {
     s32 result;
 
     result = copyDriverInfoRecord(*(s32 *)((u8 *)device + 4), info);
@@ -8961,10 +8961,10 @@ done:
     return 0;
 }
 extern "C" s32 openDeviceForMount(void *);
-extern "C" s32 fn_800A71E0(s32, void *);
+extern "C" s32 getDeviceInfo(s32, void *);
 extern "C" s32 fn_800A5AE4(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
-/* What fn_800A71E0 reads off a device: five words copied straight out of it,
+/* What getDeviceInfo reads off a device: five words copied straight out of it,
  * of which the mount uses the last two. */
 struct VFiPFDeviceInfo {
     u32 word0; /* 0x00 */
@@ -9026,7 +9026,7 @@ struct VFiPFDeviceInfo {
         }
         return -1;
     }
-    if (fn_800A71E0((s32)VF_VOL_DEVICE(p), &info)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return -1; }
+    if (getDeviceInfo((s32)VF_VOL_DEVICE(p), &info)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return -1; }
     if (info.flags & VF_DEV_WRITE_PROTECTED) VF_VOL_FLAGS(p) |= VF_VOL_WRITE_PROTECTED;
     else VF_VOL_FLAGS(p) &= ~VF_VOL_WRITE_PROTECTED;
     if (info.flags & VF_DEV_HAS_VALUE) { s32 v = info.value; VF_VOL_FLAGS(p) |= VF_VOL_GIVE_VALUE; VF_VOL_DEVICE_VALUE(p) = v; }
