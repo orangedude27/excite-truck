@@ -56,7 +56,7 @@ extern void *memset(void *, int, unsigned int);
 #define Pool_Alloc  objectPoolAlloc /* void *(void *pool): pop one element */
 #define Pool_Free   objectPoolFree /* (void *pool, void *element): push one back */
 
-extern void fn_802E6B04(void);
+extern void spuRegisterResetCallback(void);
       extern char lbl_8033C388[];
     #define kUnfreedSoundFmt lbl_8033C388
     extern void voiceSndTeardownHook(void);
@@ -172,7 +172,7 @@ int initVoiceMixer(void *mixer) {
     workBuffer = operatorNewArray(kVoiceWorkBufferSize, lbl_8033C37C);
     *(void **)((char *)mixer + 4) = workBuffer;
     memset(workBuffer, 0, kVoiceWorkBufferSize);
-    fn_802E6B04();
+    spuRegisterResetCallback();
     return 1;
     #undef kVoiceWorkBufferSize
 }

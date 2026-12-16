@@ -428,7 +428,7 @@ void Spu_Init(void) {
     extern void AXSetVoiceState(int, int);
     extern void spuSetVoiceType(int, int);
     extern void AIRegisterDMACallback(void *);
-    extern void fn_802E6B04(void);
+    extern void spuRegisterResetCallback(void);
     extern void OSCreateAlarm(void *);
     extern long long OSGetTime(void);
     extern void OSSetPeriodicAlarm(void *, long long, long long, void *);
@@ -481,7 +481,7 @@ void Spu_Init(void) {
     ((void (*)(void *, void *, int, int))spuCopyAndFlush)((void *)gAramLastEnd, buf, SPU_ARAM_SIZE, 1);
     freeNewArrayBlock((int)buf);
     AIRegisterDMACallback((void *)SpuVoiceRefillCallback);
-    fn_802E6B04();
+    spuRegisterResetCallback();
     OSCreateAlarm(lbl_804FC690);
     now = OSGetTime();
     /* the alarm that pumps stream data to the Wii remote speakers */
@@ -1341,7 +1341,7 @@ void flagSpuReset(void) {
 }
 
 #pragma scheduling invalid_target
-/* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void fn_802E6B04(void) {
+/* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void spuRegisterResetCallback(void) {
     /* Call the SPU idle hook, then register the SPU reset callback under the "DTK" tag in the kernel reset list. */
     fn_802E7770();
     KERNEL_AddResetCallback(spuResetCallback, &lbl_8055D1F0);
