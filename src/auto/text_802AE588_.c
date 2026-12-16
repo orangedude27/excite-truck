@@ -30,7 +30,7 @@ extern s32 fn_802B0124(void *);
 extern s32 fn_802B0130(void *);
 extern float fn_801DCF48(int, float, float);
 extern void enableCpuLighting(void);
-extern void fn_802BDD58(void);
+extern void drawEffectDebug(void);
 extern void disableCpuLighting(void);
 extern void drawMaterialSetGroups(int);
 extern void fn_802B4E30(void);
@@ -1444,7 +1444,7 @@ void fn_802B0144(void) {
      * update and draw the effect/particle debug entries, then restore GX state. */
     if (isDebugDrawReady() != 0) {
         beginDebugDraw();
-        fn_802BDD58();
+        drawEffectDebug();
         endDebugDraw();
     }
 #undef endDebugDraw

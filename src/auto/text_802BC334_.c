@@ -1134,7 +1134,7 @@ void fn_802BDD54(void) {
     fn_802BD814();
 }
 
-void fn_802BDD58(void) {
+void drawEffectDebug(void) {
 #define getCurrentTime getGameTimeSeconds
 #define updateEffectTransforms updateTreeHitSwings
 #define isDebugDrawEnabled fn_8020403C
