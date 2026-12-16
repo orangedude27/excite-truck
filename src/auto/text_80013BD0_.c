@@ -193,7 +193,7 @@ extern "C" void fn_80013DF0(s32 screen) {
     }
 }
 #pragma pop
-void fn_80013EAC(s32 screen, s32 count, s32 arg2) {
+void setLapReadout(s32 screen, s32 count, s32 arg2) {
     /* Set up the lap readout on a screen's RaceOverlay: get its "raceovr.val" layout, clamp the count to at least 1, then configure the label text. */
     void *obj = *(void **)((u8 *)sRaceOverlays[screen] + 0x50);
     s32 value = 1;
@@ -1220,95 +1220,67 @@ void drawCountsHud(void *overlay) {
 #pragma pop
 void buildEulerRotationMatrix();
 #pragma push
-#pragma use_lmw_stmw off
-void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c)
+#pragma scheduling 603
+void fn_80015770(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
 {
-  f32 vec[4];
-  f32 mtx[12];
-  f32 verts[4][3];
-  f32 *p;
-  f32 *q;
-  unsigned short i;
-  f32 z;
-  f32 ox;
-  f32 oy;
-  f32 oz;
-  f32 k1;
-  f32 k2;
-  ox = (f32) x;
-  oy = (f32) y;
-  vec[0] = lbl_80560360;
-  vec[1] = lbl_80560360;
-  vec[2] = c;
-  buildEulerRotationMatrix(mtx, vec);
-  z = lbl_80560360;
-  oz = (f32) z;
-  mtx[9] = x;
-  mtx[10] = y;
-  mtx[11] = z;
-  k1 = lbl_805603BC;
-  k2 = lbl_805603E8;
-  p = verts[0];
-  q = p;
-  for (i = 0; (i < 4) != 0; i++)
-  {
-    p[1] = ((i % 2) != 0) ? (b * k1) : ((-b) * k1);
-    p[0] = (i < 2) ? (a - k2) : (lbl_805603EC);
-    p[2] = z;
-    if (p == q)
-    {
-      f32 m0 = mtx[0];
-      f32 vy = p[1];
-      f32 m1 = mtx[1];
-      f32 m2 = mtx[2];
-      f32 m7 = mtx[7];
-      f32 m6 = mtx[6];
-      f32 vx = p[0];
-      f32 vz = p[2];
-      f32 m4 = mtx[4];
-      f32 m5 = mtx[5];
-      f32 m8 = mtx[8];
-      f32 m3 = mtx[3];
-      p[1] = ((vx * m1) + (vy * m4)) + (m7 * vz);
-      p[0] = ((vx * m0) + (vy * m3)) + (vz * m6);
-      p[2] = ((vy * m5) + (vz * m8)) + (vx * m2);
-    }
-    else
-    {
-      f32 vz = p[2];
-      f32 m0 = mtx[0];
-      f32 vx = p[0];
-      f32 m2 = mtx[2];
-      f32 m1 = mtx[1];
-      f32 m3 = mtx[3];
-      f32 vy = p[1];
-      f32 m4 = mtx[4];
-      f32 m5 = mtx[5];
-      f32 m6 = mtx[6];
-      f32 m8 = mtx[8];
-      f32 m7 = mtx[7];
-      p[0] = ((m3 * vy) + (m6 * vz)) + (vx * m0);
-      p[1] = ((p[0] * m1) + (vy * m4)) + (vz * m7);
-      p[2] = ((p[1] * m2) + (vy * m5)) + (vz * m8);
-    }
-    p[0] = p[0] + ox;
-    p[1] = p[1] + oy;
-    p[2] = p[2] + oz;
-    q += 3;
-    p += 3;
-  }
+    f32 vec[4];
+    f32 mtx[12];
+    f32 verts[4][3];
+    f32 *p;
+    f32 *q;
+    s32 i;
+    f32 z;
+    f32 k1;
+    f32 k2;
 
-  DrawList_ResetAndBeginMode2(*((s32 *) (((u8 *) arg0) + 0x44)));
-  beginMeshPass(4);
-  p = verts[0];
-  for (i = 0; i < 4; i++)
-  {
-    p += 3;
-    addMeshVertex(-1, i > 1, p[-3], p[-2], p[-1], ((i % 2) != 0) ? (lbl_805603F0) : (lbl_80560368), (i < 2) ? (lbl_805603F4) : (lbl_80560368));
-  }
+    vec[0] = lbl_80560360;
+    vec[1] = lbl_80560360;
+    vec[2] = c;
+    buildEulerRotationMatrix(mtx, vec);
+    z = lbl_80560360;
+    mtx[9] = x;
+    mtx[10] = y;
+    mtx[11] = z;
+    k1 = lbl_805603BC;
+    k2 = lbl_805603E8;
+    p = verts[0];
+    q = p;
+    for (i = 0; i < 4; i++) {
+        p[1] = (i % 2) != 0 ? (b * k1) : (-b * k1);
+        p[0] = (i < 2) ? (a - k2) : lbl_805603EC;
+        p[2] = z;
+        if (p == q) {
+            f32 vx = p[0];
+            f32 vy = p[1];
+            f32 vz = p[2];
+            p[0] = (mtx[6] * vz) + ((mtx[0] * vx) + (mtx[3] * vy));
+            p[1] = (mtx[7] * vz) + ((mtx[1] * vx) + (mtx[4] * vy));
+            p[2] = (mtx[8] * vz) + ((mtx[2] * vx) + (mtx[5] * vy));
+        } else {
+            p[0] = (mtx[6] * p[2]) + ((mtx[0] * p[0]) + (mtx[3] * p[1]));
+            p[1] = (mtx[7] * p[2]) + ((mtx[1] * p[0]) + (mtx[4] * p[1]));
+            p[2] = (mtx[8] * p[2]) + ((mtx[2] * p[0]) + (mtx[5] * p[1]));
+        }
+        p[0] += mtx[9];
+        p[1] += mtx[10];
+        p[2] += mtx[11];
+        q += 3;
+        p += 3;
+    }
 
-  endMeshPass();
-  DrawList_RestoreNormalMode();
+    DrawList_ResetAndBeginMode2(*(s32 *)((u8 *)arg0 + 0x44));
+    beginMeshPass(4);
+    p = verts[0];
+    for (i = 0; i < 4; i++) {
+        s32 flag = i > 1;
+        f32 u = (i % 2) != 0 ? lbl_805603F0 : lbl_80560368;
+        f32 v = (i < 2) ? lbl_805603F4 : lbl_80560368;
+        addMeshVertex(-1, flag, p[0], p[1], p[2], u, v);
+        p += 3;
+    }
+
+    endMeshPass();
+    DrawList_RestoreNormalMode();
 }
 #pragma pop
 void mat33SetRotationZ(void *, f32);

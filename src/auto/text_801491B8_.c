@@ -4669,7 +4669,7 @@ extern void hudPrintFormatted(void *, s32, void *, ...);
 extern void interpolateHudEntry(void *, s32, s32, f32);
 extern void *fn_80013DF0(s32, f32);
 extern s32 findLapNumberElement(s32);
-extern void fn_80013EAC(s32, s32, s32);
+extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *fn_80204CF0(void);
 extern f32 lbl_805616E4, lbl_80561694, lbl_8056168C, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
@@ -4809,7 +4809,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted(buf8, r26, buf28, smooth);
-            fn_80013EAC(arg1, 0, r27);
+            setLapReadout(arg1, 0, r27);
         }
     }
     }
