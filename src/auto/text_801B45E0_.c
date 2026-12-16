@@ -105,7 +105,7 @@ extern int constructReplayStateMachine();
 extern int lbl_80335E10[];
 extern int lbl_80335E28[];
 #pragma pop
-void fn_801B45E0(void *self) {
+void clearFramePool(void *self) {
     /* Reset a frame/resource object to a blank state by zeroing all ten of its
      * int fields (0x00..0x24), in the same order as destroyFramePool's teardown. */
     *(int *)((char *)self + 0x00) = 0;
@@ -124,7 +124,7 @@ void fn_801B45E0(void *self) {
 #pragma cplusplus on
 /* Deleting destructor for the replay frame pool: run the vmem object's destroying
  * destructor (delete flag 1) to free the backing buffer, free the frame record array
- * at +0x18, clear all ten int fields (0x00..0x24) in fn_801B45E0's reset order, and
+ * at +0x18, clear all ten int fields (0x00..0x24) in clearFramePool's reset order, and
  * free the pool itself via fn_80128668 when shouldDelete is set. Returns self. */
 extern "C" void *destroyFramePool(void *self, int shouldDelete) {
     int zero;
@@ -282,7 +282,7 @@ int fn_801B4818(void) { return 0x100000; }
     int base;
     int offset;
     int size;
-    ((void (*)(void *))fn_801B45E0)((void *)(self + 4));
+    ((void (*)(void *))clearFramePool)((void *)(self + 4));
     size = ((int (*)(int))fn_801B4818)(self);
     ((void (*)(int, int *, int *, int))logReplayAllocation)(self, &base, &offset, size);
     ((void (*)(void *, int, int))initFramePool)((void *)(self + 4), offset, base);
