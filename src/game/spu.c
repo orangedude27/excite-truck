@@ -1323,7 +1323,7 @@ int* fn_802E6ABC(void) {
 
 /* Flag an SPU reset as pending: registered as the reset callback by spuResetCallback,
  * this asks the SPU to re-initialize itself on its next pass. */
-void fn_802E6AC4(void) {
+void flagSpuReset(void) {
     gSpuResetPending = 1;
 }
 
@@ -1335,7 +1335,7 @@ void fn_802E6AC4(void) {
  * returns 0. */
 int spuResetCallback(int resetRequest) {
     if (resetRequest == KERNEL_RESET_NOTIFY) {
-        fn_802E7774(fn_802E6AC4);
+        fn_802E7774(flagSpuReset);
     }
     return 0;
 }
