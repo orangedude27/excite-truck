@@ -6,7 +6,7 @@ extern int fn_8000D838(void *);
 extern s32 lbl_8055E6F8;
 extern s32 lbl_8055E700;
 extern s32 lbl_8055E704;
-void fn_801B6484(void) {
+void initPhobModuleState(void) {
     /* Register a static-destructor record at lbl_8055E6F8, then initialize the
      * two words following it (offsets +8 and +0xC) to 0xFFFF0000. */
     fn_8000D838(&lbl_8055E6F8);
@@ -15,5 +15,5 @@ void fn_801B6484(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801B6484_0)(void) = fn_801B6484;
+__declspec(section ".ctors") void (* const _ctor_fn_801B6484_0)(void) = initPhobModuleState;
 #pragma force_active reset
