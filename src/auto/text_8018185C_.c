@@ -294,7 +294,7 @@ void fn_801819A0(void *dst, const float * __restrict arg1, void *arg2, float sca
     values[3] = d * farg1;
     fn_8018185C(dst, values);
 }
-float fn_80181A14(void *truck) {
+float getDirtyScaledTruckValue(void *truck) {
 #define dirtyParams sDirtyTruckParams
 #define normalParams normalTruckParams
     /* Scale the object's value at +0x2d8 by a tuning factor picked from the dirty or normal parameter table, based on the dirty flag at +0x259d. */
@@ -1570,7 +1570,7 @@ extern void PSVECNormalize(const void *, void *);
 extern float PSVECMag(const void *);
 extern void carPostUpdate(void);
 extern int fn_801D04A8(int);
-extern float fn_80181A14(void *);
+extern float getDirtyScaledTruckValue(void *);
 extern float fn_80181A48(void *);
 extern int fn_8018B06C(void *);
 extern float lbl_80561CAC;
