@@ -1487,14 +1487,10 @@ found:
 extern char sRealStatTypeRejectedMsg[];
 #pragma push
 #pragma scheduling invalid_target
+/* Fatal guard for the real (float) stat-handler overload: report 'StatHandler: data type "real" is not accepted here!' through Abend_Panic and never return. */
 s32 panicRealStatTypeNotAccepted(void) {
-#define PanicAbort Abend_Panic
-#define kRealTypeRejectedMsg sRealStatTypeRejectedMsg
-    /* Fatal panic: this stat handler cannot accept a "real" data type. */
-    ((void (*)(char *, ...))PanicAbort)(kRealTypeRejectedMsg);
+    ((void (*)(const char *, ...))Abend_Panic)(sRealStatTypeRejectedMsg);
     return 0;
-#undef kRealTypeRejectedMsg
-#undef PanicAbort
 }
 
 extern void addPendingCounterValue(int, int);
