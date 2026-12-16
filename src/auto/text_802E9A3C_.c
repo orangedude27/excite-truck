@@ -23,7 +23,7 @@ __declspec(section ".data") extern char lbl_805584A0;
 extern long fn_800B7BDC(long);
 /* The game's MP3 stream source, the one object at lbl_80507600.  It plays
  * either from a VF file (openMp3StreamFile installs vtable lbl_8034E9B0) or from a
- * block of memory (fn_802E9A3C installs lbl_8034E9C8); the four virtual slots
+ * block of memory (openMp3StreamMemory installs lbl_8034E9C8); the four virtual slots
  * are close/destroy, seek, size and read(dst, size). */
 typedef struct {
     long *vtable; /* 0x00 lbl_8034E9B0 (file) or lbl_8034E9C8 (memory) */
@@ -69,7 +69,7 @@ typedef struct {
 #pragma push
 #pragma scheduling invalid_target
 /* Install the memory-backed MP3 stream vtable and buffer, mark the stream open, and return it. */
-long *fn_802E9A3C(long buffer, long length) {
+long *openMp3StreamMemory(long buffer, long length) {
     Mp3Stream *stream = (Mp3Stream *)lbl_80507600;
     mp3StreamOpen = 1;
     if (stream != 0) {
@@ -539,7 +539,7 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
             long off = index * 8;
             table = (long *)(globalBase + 0xA0);
             if (*(long *)((char *)table + (unsigned)off) != 0) {
-                result = fn_802E9A3C(*(long *)((char *)table + (int)off),
+                result = openMp3StreamMemory(*(long *)((char *)table + (int)off),
                                      *(long *)((char *)table + off + 4));
             }
         }
@@ -1121,26 +1121,27 @@ void initMp3Music(void)
   extern void fn_802EAB28(void);
   extern void fn_802E9EB8(void);
   int i;
-  int off;
-  int h;
   float f;
+  int *pcmRead = &pcmReadPos;
+  int *streamSlots = &spuStreamSlots;
+  int *chanSlots = &spuChannelSlots;
+
   lbl_8055D260 = -1;
-  lbl_8055D25C = 0xAC44;
+  lbl_8055D264 = 0xAC44;
   lbl_80560078 = (void *) (-1);
+  lbl_8055D25C = *(volatile int *)&lbl_8055D264;
   mp3DecodeBuffer = (int) operatorNewArray(0xED80, ((char *) (&lbl_8034E260)) + 0x6BC);
   pcmBufferSize = 0x47FC0;
-  ((long (*)(char *, ...)) Abend_Log)(((char *) (&lbl_8034E260)) + 0x6C8, pcmBufferSize / 1024);
+  ((long (*)(char *, ...)) Abend_Log)(((char *) (&lbl_8034E260)) + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
   pcmSampleBuffer = (int) operatorNewArray(((pcmBufferSize + 0x1200) * 2) - (pcmBufferSize + 0x1200), &lbl_8055D2D8);
   lbl_805600AC = 0x1E000;
-  mp3ChunkBuffer = (int) operatorNewArray((lbl_805600AC * 2) - lbl_805600AC, &lbl_8055D2E0);
+  mp3ChunkBuffer = (int) operatorNewArray(((*(volatile int *)&lbl_805600AC) * 2) - (*(volatile int *)&lbl_805600AC), &lbl_8055D2E0);
   pcmWritePos = 0x2400;
-  i = 0;
-  off = 0;
-  do
+  for (i = 0; i < 2; i++)
   {
-    *((volatile int *) (((char *) (&pcmReadPos)) + off)) = 0;
-    *((volatile int *) (((char *) (&spuStreamSlots)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, readPcmStreamSamples, i);
-    *((volatile int *) (((char *) (&spuChannelSlots)) + off)) = spuChannelAllocate();
+    pcmRead[i] = 0;
+    streamSlots[i] = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, readPcmStreamSamples, i);
+    ((volatile int *)chanSlots)[i] = spuChannelAllocate();
     if (i == 0)
     {
       f = lbl_805651CC;
@@ -1149,35 +1150,26 @@ void initMp3Music(void)
     {
       f = lbl_805651C0;
     }
-    spuSetVoicePan(*((volatile int *) (((char *) (&spuChannelSlots)) + off)), f);
-    i++;
-    off += 4;
+    spuSetVoicePan(((volatile int *)chanSlots)[i], f);
   }
-  while (i < 2);
-  i = 0;
-  off = 0;
-  do
+  for (i = 0; i < 2; i++)
   {
-    spuSetVoiceVolume(*((volatile int *) (((char *) (&spuChannelSlots)) + off)), lbl_805651C4);
-    spuSetVoiceRate(*((volatile int *) (((char *) (&spuChannelSlots)) + off)), lbl_805651C4);
-    spuChannelStartLoop(*((volatile int *) (((char *) (&spuChannelSlots)) + off)));
-    i++;
-    off += 4;
+    spuSetVoiceVolume(chanSlots[i], lbl_805651C4);
+    spuSetVoiceRate(chanSlots[i], lbl_805651C4);
+    spuChannelStartLoop(chanSlots[i]);
   }
-  while (i < (1 + 1));
-  off = 0;
   gSoundEnabled = 0;
   OSInitMutex(&lbl_805584A0);
   fn_802E9CF0();
   InitSDFileSystemHandle();
   lbl_80560062 = 1;
-  lbl_80560063 = off;
-  if (OSCreateThread(&lbl_805584B8, fn_802EAB28, 0, (&lbl_805544A0) + 0x3FE0, 0x3FE0, 14, 1) == 0)
+  lbl_80560063 = 0;
+  if (OSCreateThread(lbl_805584B8, fn_802EAB28, 0, lbl_805544A0 + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
     Abend_Panic(((char *) (&lbl_8034E260)) + 0x6E0);
   }
   KERNEL_AddResetCallback(fn_802EBE00, &lbl_8055D2E8);
-  OSResumeThread(&lbl_805584B8);
+  OSResumeThread(lbl_805584B8);
   addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
 }
 
