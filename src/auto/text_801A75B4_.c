@@ -1167,11 +1167,11 @@ int fn_801A8A10(void *arg0)
 
 #pragma scheduling on
 #pragma dont_inline isControlValuePressed
-/* Return 1 when the control value from getInputValue exceeds the 0.2 press threshold. */
+/* Reports whether the control this call is watching is held past the 0.2 travel
+ * threshold: getInputValue (handed the input spec in r3) gives the control's
+ * 0..1 value, so anything above the threshold counts as a press. */
 int isControlValuePressed(void) {
-#define PRESS_THRESHOLD inputPressThreshold  /* 0.2f */
-    return getInputValue() > PRESS_THRESHOLD;
-#undef PRESS_THRESHOLD
+    return getInputValue() > inputPressThreshold;
 }
 
 #pragma push
