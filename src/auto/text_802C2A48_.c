@@ -150,7 +150,7 @@ void setViewScaleRange(float startValue, float endValue, float steps) {
 
 void initSplitScreenRegions(void);
 void setSplitRegionCopyValue(void);
-void fn_802DD750(void);
+void splitRegionNoop(void);
 void fn_802DE774(void);
 /* Thunk: initialize the split-screen view-region coefficient table for the
  * given region/player count (initSplitScreenRegions). */
@@ -161,9 +161,9 @@ void fn_802C2C60(void) { initSplitScreenRegions(); }
    table at splitRegionTable. */
 void fn_802C2C64(void) { setSplitRegionCopyValue(); }
 
-/* No-op tail-call wrapper: forwards to the empty fn_802DD750, so the arguments
+/* No-op tail-call wrapper: forwards to the empty splitRegionNoop, so the arguments
    callers pass are ignored and nothing is changed. */
-void fn_802C2C68(void) { fn_802DD750(); }
+void fn_802C2C68(void) { splitRegionNoop(); }
 
 /* Thunk: reset the split-screen view-region table by clearing its entry count
  * (fn_802DE774). */

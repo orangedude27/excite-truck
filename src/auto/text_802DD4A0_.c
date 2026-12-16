@@ -141,7 +141,7 @@ void setSplitRegionCopyValue(int index, float value) {
     *(float *)((char *)splitRegionTable + (index * 0x24) + 0x20) = value;
 }
 
-void fn_802DD750(void) {
+void splitRegionNoop(void) {
     /* Empty no-op in the split-screen view-region / texture-copy cache group,
        sitting between setSplitRegionCopyValue (cache write) and fn_802DD754.  When reached
        through the fn_802C2C68 tail-call wrapper the caller's arguments are
