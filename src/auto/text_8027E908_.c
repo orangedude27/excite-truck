@@ -2635,7 +2635,7 @@ increment:
 #pragma cplusplus on
 extern "C" int getCurrentIdentSlot(void);
 extern "C" int statValueIsSet(void *);
-extern "C" int fn_8001BE94(void *, int, int, int, int);
+extern "C" int initRecordValueInPlace(void *, int, int, int, int);
 extern "C" int getStatCurrentValue(void *);
 extern "C" int formatTime(void *, int, int);
 extern "C" int getLocalizedText(int);
@@ -2709,7 +2709,7 @@ extern "C" int fn_80283B58(void) {
                 }
                 a = obj->sub->f9();
                 b = obj->sub->f8();
-                fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
+                initRecordValueInPlace(tmp, getCurrentIdentSlot(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
                     formatTime(base + 0x140, 0x14, 3);
@@ -2810,7 +2810,7 @@ extern "C" int fn_80283E28(void) {
                 }
                 a = obj->sub->f9();
                 b = obj->sub->f8();
-                fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
+                initRecordValueInPlace(tmp, getCurrentIdentSlot(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
                     formatTime(base + 0x140, 0x14, 3);
@@ -4139,7 +4139,7 @@ extern "C" void fn_80286A34(void *arg0) {
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             a = obj->sub->f9();
                             b = obj->sub->f8();
-                            fn_8001BE94(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
+                            initRecordValueInPlace(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
                             if (statValueIsSet(tmp.buf) != 0) {
                                 getStatCurrentValue(tmp.buf);
                                 formatTime(base + 0x140, 0x14, 3);
@@ -4177,7 +4177,7 @@ extern "C" void fn_80286A34(void *arg0) {
                             while ((*d++ = *s++) != 0) { if (--c <= 0) { d[-1] = 0; break; } }
                             a = obj->sub->f9();
                             b = obj->sub->f8();
-                            fn_8001BE94(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
+                            initRecordValueInPlace(tmp.buf, getCurrentIdentSlot(), 0x20507, b, a);
                             if (statValueIsSet(tmp.buf) != 0) {
                                 getStatCurrentValue(tmp.buf);
                                 formatTime(base + 0x140, 0x14, 3);
@@ -4264,7 +4264,7 @@ static inline void fn_80286A34_select(int idx) {
             for (c = 0x20;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
             a = obj->sub->vt->v9(obj->sub);
             b = obj->sub->vt->v8(obj->sub);
-            fn_8001BE94(tmp, getCurrentIdentSlot(), 0x20507, b, a);
+            initRecordValueInPlace(tmp, getCurrentIdentSlot(), 0x20507, b, a);
             if (statValueIsSet(tmp) != 0) {
                 getStatCurrentValue(tmp);
                 formatTime(base + 0x140, 0x14, 3);

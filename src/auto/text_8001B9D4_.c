@@ -419,7 +419,7 @@ void fn_8001BE70(void *obj) {
     *(u8 *)(bytes + 0x20) = 0;
 }
 #pragma scheduling reset
-void *fn_8001BE94(void *dest, int val, size_t count) {
+void *initRecordValueInPlace(void *dest, int val, size_t count) {
     /* memset-style wrapper: fill dest by delegating to initRecordValue with the
      * same three arguments, then return the original destination pointer. */
     ((void *(*)())initRecordValue)(dest, val, count);

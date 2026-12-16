@@ -114,9 +114,12 @@ void fn_8025C054(void)
   int running;
   Menu menu;
   void *temp;
+  void *temp2;
   menu.entries[0].type = 8;
   menu.entries[0].label = &lbl_8055BAC0;
-  menu.entries[0].value = (void *) fn_8025C04C;
+  temp2 = (void *) fn_8025C04C;
+  temp = temp2;
+  menu.entries[0].value = temp;
   menu.entries[0].flags = 0;
   menu.entries[0].id = 0;
   menu.entries[1].type = 8;
@@ -232,7 +235,7 @@ extern char *getVehicleByIndex(int);
 extern void *getContestRecordEntry(int, int, int, int);
 extern void decodeEntryRef(EntryRef_8025C204 *, int);
 extern int statValueIsSet(void *);
-extern void *fn_8001BE94(void *, int, int, int, int);
+extern void *initRecordValueInPlace(void *, int, int, int, int);
 extern float getStatCurrentValue(void *);
 extern void *operatorNewArray(int, void *);
 extern void freeNewArrayBlock(void *);
@@ -438,7 +441,7 @@ void fn_8025C204(int arg0, int arg1) {
     if (isNotSpecial) {
         s = getLocalizedText(base + 0x5C);
     }
-    fn_8001BE94(rec48, getCurrentIdentSlot(), 0x20507, arg0, arg1);
+    initRecordValueInPlace(rec48, getCurrentIdentSlot(), 0x20507, arg0, arg1);
     if (statValueIsSet(rec48) != 0) {
         formatTime(str14, 0x14, 3, getStatCurrentValue(rec48));
     } else {

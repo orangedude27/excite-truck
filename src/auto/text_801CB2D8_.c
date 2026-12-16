@@ -377,7 +377,7 @@ extern char lbl_80338010[];
 extern void *operatorNew(s32, void *);
 extern s32 getContestSlotCount(void);
 extern void *fn_8001C070(void *, s32, s32, s32, s32);
-extern void *fn_8001BE94(void *, s32, s32, s32, s32);
+extern void *initRecordValueInPlace(void *, s32, s32, s32, s32);
 extern void initRecordValue(void *, s32, s32, s32, s32);
 extern s32 statValueIsSet(void *);
 extern s32 recordSortsBefore(void *, void *);
@@ -460,7 +460,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
         if (c.result) {
             item_3 = operatorNew(0x24, c.base + 0x64);
             if (item_3) {
-                item_3 = fn_8001BE94(item_3, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
+                item_3 = initRecordValueInPlace(item_3, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
             *(void **)c.result = item_3;
             *(void **)((char *)c.result + 4) = lbl_80338010;
@@ -493,7 +493,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
             if (c.best >= 0) {
                 item_4 = operatorNew(0x24, c.base + 0x64);
                 if (item_4) {
-                    item_4 = fn_8001BE94(item_4, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
+                    item_4 = initRecordValueInPlace(item_4, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                 }
                 *(void **)((char *)c.result + 8) = item_4;
             }
@@ -577,7 +577,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
     if (*(s32 *)(obj + 8) == 0 || sStatHandler == 0) {
         return;
     }
-    fn_8001BE94(sp8, getCurrentIdentSlot(), 0x20507, key[0], key[1]);
+    initRecordValueInPlace(sp8, getCurrentIdentSlot(), 0x20507, key[0], key[1]);
     isX = *(s32 *)((u8 *)getContestSlotEntry(key[0]) + 8) == 0x180302;
     s2 = isX ? getLocalizedText(strings + 0x108) : getLocalizedText(strings + 0x120);
     s1 = isX ? getLocalizedText(strings + 0xC4) : getLocalizedText(strings + 0xE0);
