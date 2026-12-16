@@ -23,7 +23,7 @@ typedef struct Names8020D2D4 {
 class Dummy_8020D2D4 {
 public:
     virtual void m0(const char *);
-    virtual void m1(const char *);
+    virtual Item8020D2D4 *m1(const char *);
     virtual void m2(const char *);
     virtual Item8020D2D4 *m3(const char *);
 };
