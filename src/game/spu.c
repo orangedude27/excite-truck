@@ -13,7 +13,7 @@ extern float gRemoteSpeakerVolumes[];
 extern int lbl_8055D1EC;
 extern int lbl_8055D1F0;
 extern void fn_802E7770(void);
-extern int fn_802E7774(void (*arg0)(void));
+extern int callCallbackIfSet(void (*arg0)(void));
 extern void KERNEL_AddResetCallback(void *arg0, void *arg1);
 extern int TRKReadBuffer_ui32(void);
 extern float ConfigGetWpadSpeakerVolume(void);
@@ -1335,7 +1335,7 @@ void flagSpuReset(void) {
  * returns 0. */
 int spuResetCallback(int resetRequest) {
     if (resetRequest == KERNEL_RESET_NOTIFY) {
-        fn_802E7774(flagSpuReset);
+        callCallbackIfSet(flagSpuReset);
     }
     return 0;
 }
