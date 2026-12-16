@@ -453,7 +453,7 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
         ((TaskIf *)node)->vf2();
     OSRestoreInterrupts(level);
 }
-extern "C" void *fn_800FE648(void) {
+extern "C" void *GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv(void) {
     /* Get the shared sound TaskThread object; on first use clear its created
        flag and mark the one-time setup as done. */
     s8 initialized = (s8)lbl_8055DE80;

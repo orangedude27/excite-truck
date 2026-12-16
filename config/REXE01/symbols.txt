@@ -4380,7 +4380,7 @@ AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hb
 TaskManager_Execute = .text:0x800FE1D0; // type:function size:0x38
 ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv = .text:0x800FE208; // type:function size:0x2D8
 CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl = .text:0x800FE4E0; // type:function size:0x168
-fn_800FE648 = .text:0x800FE648; // type:function size:0x30
+GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv = .text:0x800FE648; // type:function size:0x30
 Create__Q46nw4hbm3snd6detail10TaskThreadFl = .text:0x800FE678; // type:function size:0xC8
 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv = .text:0x800FE740; // type:function size:0xC4
 fn_800FE804 = .text:0x800FE804; // type:function size:0x10
