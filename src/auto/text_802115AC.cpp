@@ -866,7 +866,7 @@ extern "C" char lbl_8055B7A8[];
 extern "C" s32 lbl_8055EF50;
 extern "C" f32 s_floatEpsilon;
 extern "C" f32 lbl_80563454;
-extern "C" void fn_80215298(s32 *, s32 *, s32 *, s32 *, s32, s32, u32);
+extern "C" void computeWidgetLayoutSpan(s32 *, s32 *, s32 *, s32 *, s32, s32, u32);
 extern "C" s32 constructValueRowsWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" s32 constructCursorIconWidget(void *, s32, s32, s32, s32, s32);
 extern "C" s32 lbl_8055B754;
@@ -1269,7 +1269,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 ((s32 (*)(s32, s32))fn_80215270)(1, 2), 1, text);
             results[2] = node; count = 3;
         } else {
-            fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
+            computeWidgetLayoutSpan(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
             void *node = operatorNew(0x2BC, lbl_8055B7B0);
             if (node != 0) node = (void *)initSelectorWidget(node, b,
@@ -1281,7 +1281,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 49: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0x10);
-        fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
+        computeWidgetLayoutSpan(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
             *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
         void *node = operatorNew(0x26C, strings + 0x47C);
         if (node != 0) node = (void *)constructValueRowsWidget(node, a, b, c, d,
@@ -1296,7 +1296,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *node;
         s32 size = *(s32 *)((char *)arg1 + 0x14);
         if (size > 0 && size - 0x25 > 10) {
-            fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
+            computeWidgetLayoutSpan(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
             node = operatorNew(0x2C4, lbl_8055B758);
             if (node != 0) node = (void *)initChoiceListWidget(node, b,
@@ -2455,7 +2455,7 @@ extern "C" s32 fn_80215270(s32 column, s32 row) {
 
 /* Derive four layout coordinates from a node's x, y and unsigned width: the base x,
  * x plus half the width (rounded toward zero), x plus the width minus 0x1A, and y plus 4. */
-extern "C" void fn_80215298(s32 *outX, s32 *outHalfX, s32 *outEndX, s32 *outY, s32 x, s32 y, u32 width) {
+extern "C" void computeWidgetLayoutSpan(s32 *outX, s32 *outHalfX, s32 *outEndX, s32 *outY, s32 x, s32 y, u32 width) {
     *outX = x;
     *outEndX = x + width - 0x1A;
     *outHalfX = x + ((((s32)((u32)width >> 31)) + (s32)width) >> 1);
