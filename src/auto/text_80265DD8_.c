@@ -2479,7 +2479,7 @@ void requestCameraMode(int value, int objectIndex, int state) {
 
 #pragma dont_inline on
 /* Point the indexed camera at the object with index subjectIndex. */
-void cameraSetWantedSubject(int subjectIndex, int cameraIndex) {
+/* Ask the camera with index cameraIndex to follow the object with index subjectIndex. */ void cameraSetWantedSubject(int subjectIndex, int cameraIndex) {
     ((Camera *)getCameraRecord(cameraIndex))->wantedSubject = subjectIndex;
 }
 extern void fn_802735F4(int, int);
