@@ -320,7 +320,7 @@ extern int sScreenWidth, sScreenHeight;
 extern unsigned int cacheGeneration;
 extern unsigned char lbl_8055ED70, lbl_8055ED71;
 extern void *DrawList_getCurrentMatrix(void);
-extern void fn_802C88FC();
+extern void buildOrthoProjectionMatrix();
 extern void DrawList_loadMatrix(void *);
 extern void initLocalizedMessage(void *, void *);
 extern void resolveLocalizedMessage(void);
@@ -343,7 +343,7 @@ void drawSplitScreenStartFinishText(void) {
     cam.b = src->b;
     cam.c = src->c;
     cam.d = src->d;
-    fn_802C88FC(&buf);
+    buildOrthoProjectionMatrix(&buf);
     buf.m[3] *= lbl_80563194;
     buf.m[4] *= lbl_80563194;
     buf.m[5] *= lbl_80563194;

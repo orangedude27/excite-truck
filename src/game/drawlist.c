@@ -450,7 +450,7 @@ extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern double lbl_80564F10;
 extern float lbl_80564F18, lbl_80564F1C;
 #pragma scheduling on
-void fn_802C88FC(float *orthoMtx) {
+void buildOrthoProjectionMatrix(float *orthoMtx) {
 #define gViewportX      lbl_8055FC5C
 #define gViewportY      lbl_8055FC60
 #define gViewportWidth  lbl_8055FC64
@@ -597,15 +597,15 @@ void DrawList_setupMode2(void) {
 }
 
 #pragma use_lmw_stmw off
-/* Save the current draw-list matrix (lbl_804C1410) into the backup slot (sSavedDrawListMatrix) and flag that a save is active, then build a perspective projection matrix with fn_802C88FC, load it as the current GX matrix, and reset material/vertex state while selecting texture slot `texSlot`. */
-/* Begin a draw-list projection pass: save the current world matrix, build the projection matrix (fn_802C88FC), load it, then reset GX state on texSlot via mode-2 setup. Twin of DrawList_beginOrthoProjection. */ /* Save the current draw-list matrix into its backup slot and flag the save, then build a perspective projection matrix, load it as the current GX matrix, and reset material/vertex state while selecting the given texture slot. */ void DrawList_beginProjection(int texSlot) {
+/* Save the current draw-list matrix (lbl_804C1410) into the backup slot (sSavedDrawListMatrix) and flag that a save is active, then build a perspective projection matrix with buildOrthoProjectionMatrix, load it as the current GX matrix, and reset material/vertex state while selecting texture slot `texSlot`. */
+/* Begin a draw-list projection pass: save the current world matrix, build the projection matrix (buildOrthoProjectionMatrix), load it, then reset GX state on texSlot via mode-2 setup. Twin of DrawList_beginOrthoProjection. */ /* Save the current draw-list matrix into its backup slot and flag the save, then build a perspective projection matrix, load it as the current GX matrix, and reset material/vertex state while selecting the given texture slot. */ void DrawList_beginProjection(int texSlot) {
     struct DlMtx34 *currentMtx = (struct DlMtx34 *)lbl_804C1410;
     struct DlMtx34 *savedMtx = (struct DlMtx34 *)sSavedDrawListMatrix;
     float projMtx[12];
 
     *savedMtx = *currentMtx;
     sDrawListMatrixSaved = 1;
-    fn_802C88FC(projMtx);
+    buildOrthoProjectionMatrix(projMtx);
     DrawList_loadMatrix((unsigned int *)projMtx);
     ((void (*)(int))DrawList_ResetAndBeginMode2)(texSlot);
 }
