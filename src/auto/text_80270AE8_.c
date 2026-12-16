@@ -230,10 +230,10 @@ int getCurrentCameraType(void) {
     }
 }
 #pragma pop
-int getCameraSlotCategory(int sourceType) {
+/* Map a camera-slot record's raw type (its +0x5C field) to a grouping category: 1 for type 0, 2 for type 1, 0 for anything else. */ int getCameraSlotCategory(int recordType) {
     /* Map a record's raw type (its +0x5C field) to a display category:
      * type 0 -> 1, type 1 -> 2, anything else -> 0. */
-    switch (sourceType) {
+    switch (recordType) {
     case 0: return 1;
     case 1: return 2;
     default: return 0;
