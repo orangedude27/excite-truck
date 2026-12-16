@@ -1122,9 +1122,9 @@ int getWheelEntry(int carId, int wheelId) {
     gWheelEntryTable[slotIndex] = 0;
 }
 #pragma pop
-int wheelSlotOffset(int index, int base) {
-    /* Compute the address offset for an element at index in a 4-byte stride table. */
-    return base + index * 4;
+/* Slot index into gWheelEntryTable (4 wheels per car): wheelId + carId * 4. */
+int wheelSlotOffset(int wheelId, int carId) {
+    return carId + wheelId * 4;
 }
 
 extern char sWheelModInvalidStatePanic[];
