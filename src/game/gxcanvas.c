@@ -929,7 +929,7 @@ void gxCanvasCopy32to16(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s3
 #pragma pop
 /* Blit the whole source canvas onto the global canvas at (dstX,dstY), unless the
    global canvas's no-draw flag (bit 2 at +1) suppresses drawing. */
-void gxCanvasBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
+/* Blit the whole of canvas onto the current canvas (gxCurrentCanvas) at (dstX,dstY); if that canvas has the no-draw flag (bit 2) set, only call the empty gxCanvasNoDrawHook instead. */ void gxCanvasBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
     if ((((GxCanvas *)gxCurrentCanvas)->flags & 4) != 0) {
         gxCanvasNoDrawHook();
         return;
