@@ -179,7 +179,7 @@ void fn_8022A7D0(void) {
 
 #pragma push
 #pragma dont_inline on
-int isImageResourceName(const char *resourceName) {
+/* Nonzero if the resource name carries the ".img" extension, selecting the image loader at the resource-dispatch site. */ int isImageResourceName(const char *resourceName) {
     /* Nonzero if the resource name contains the ".img" extension (sImgExtension),
        selecting the image loader at the resource-dispatch site. */
     return strstr(resourceName, sImgExtension) != 0;
