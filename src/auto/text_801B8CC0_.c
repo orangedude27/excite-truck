@@ -19,7 +19,7 @@ extern float lbl_8056279C;
 extern float lbl_805627A0;
 extern float lbl_805627A4;
 extern char lbl_80336A30[];
-extern void fn_8017B4AC(void *, void *);
+extern void applySpinImpulse(void *, void *);
 extern void fn_8018ADA4(void *, float);
 extern void applySpringForce(void *);
 extern void Abend_Log(const char *, ...);
@@ -710,7 +710,7 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
     turn.y = angularDelta.y * lbl_8056277C;
     turn.z = lbl_80562750;
     turn.x = lbl_80562750;
-    fn_8017B4AC(car, &turn);
+    applySpinImpulse(car, &turn);
 
     if (car->towed == 0) {
         fn_8018ADA4(car, car->flag275C != 0 ? lbl_80562780 : lbl_80562750);

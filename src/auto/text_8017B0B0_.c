@@ -208,7 +208,7 @@ void applyForceAtPoint(void *body, const float *force, const float *point) {
     }
 }
 #pragma opt_propagation reset
-void fn_8017B4AC(float * __restrict state, float * __restrict delta) {
+void applySpinImpulse(float * __restrict state, float * __restrict delta) {
     /* In-place vec3 add: translate the vector at offset 0x13C of state by delta. */
     float x = state[0x13C / 4] + delta[0];
     float y = state[0x140 / 4] + delta[1];

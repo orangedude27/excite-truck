@@ -2420,7 +2420,7 @@ int isPlayerCar(int carIndex) {
 
 extern int randomInt(int, int);
 extern void fn_8018A174(void *);
-extern void fn_8017B4AC(void *, float *, float, float);
+extern void applySpinImpulse(void *, float *, float, float);
 extern float lbl_80562240;
 #pragma cplusplus on
 /* If a player car ranks at or after this driver's controller rank, set the driver's spin flag (+0x2A7)
@@ -2452,7 +2452,7 @@ extern "C" void applyRandomSpinToVehicle(void *driver) {
             spinImpulse[0] = *(float *)((char *)controller + 0x3C) * spinRate;
             spinImpulse[1] = *(float *)((char *)controller + 0x40) * spinRate;
             spinImpulse[2] = *(float *)((char *)controller + 0x44) * spinRate;
-            fn_8017B4AC(*(void **)((char *)driver + 0x294), spinImpulse, spinRate, scaledMass);
+            applySpinImpulse(*(void **)((char *)driver + 0x294), spinImpulse, spinRate, scaledMass);
         }
     }
 }

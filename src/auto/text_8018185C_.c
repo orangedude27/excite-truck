@@ -1344,7 +1344,7 @@ extern void fn_801BEB1C(int, int *);
 extern float PSVECDotProduct(const void *, const void *);
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C;
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C, gInvulnSoundTimers;
-extern void fn_8017B4AC(void *, void *);
+extern void applySpinImpulse(void *, void *);
 extern float lbl_80561DA0, lbl_80561CDC, lbl_80561CD8;
 extern float lbl_80561DA4, lbl_80561DA8, lbl_80561CE4, lbl_80561D98, lbl_80561DAC;
 extern void appendEventRecord(int, void *, int);
@@ -1421,7 +1421,7 @@ void fn_80183E7C(void *arg0) {
                     vec[0] = *(float *)(self + 0x48) * factor;
                     vec[1] = *(float *)(self + 0x4c) * factor;
                     vec[2] = *(float *)(self + 0x50) * factor;
-                    fn_8017B4AC(self, vec);
+                    applySpinImpulse(self, vec);
                 }
             }
         }
@@ -1497,7 +1497,7 @@ void fn_80183E7C(void *arg0) {
                         out[0] = v[0] * scale;
                         out[1] = v[1] * scale;
                         out[2] = v[2] * scale;
-                        fn_8017B4AC(self, out);
+                        applySpinImpulse(self, out);
                     }
                 }
             }
@@ -1522,7 +1522,7 @@ void fn_80183E7C(void *arg0) {
                 vec[1] = *(float *)(self + 0x128) * lbl_80561DBC;
                 vec[2] = *(float *)(self + 0x12c) * lbl_80561DBC;
                 if (!(fabsf(*(float *)(self + 0x2650)) <= s_floatEpsilon))
-                    fn_8017B4AC(self, vec);
+                    applySpinImpulse(self, vec);
                 *(int *)(self + 0x2648) = mode + 1;
                 {
                     float *a = (float *)&stack_space[0x1d8];

@@ -98,7 +98,7 @@ extern s32 trackMesh;
 extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
 extern "C" s32 fn_8019A820(void*, void*, s32, s32, s32, f32);
 extern "C" s32 probeContactTwice(void*, void*, void*, s32, s32, f32);
-extern "C" void fn_8017B4AC(void*, Vec*);
+extern "C" void applySpinImpulse(void*, Vec*);
 extern "C" f32 fn_8019DF88(void*, f32*, void*, f32*, f32*, f32, f32);
 // 3x3 matrix times vector; the original inlines it with a src == dst check, so both branches are emitted.
 #pragma always_inline on
@@ -1300,7 +1300,7 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
         p40.x+=p28.x;p40.y+=p28.y;p40.z+=p28.z;
         dot=-PSVECDotProduct((Vec*)((u8*)body+0x124),&p64)*farg0*lbl_8056232C;
         p1c.x=p64.x*dot;p1c.y=p64.y*dot;p1c.z=p64.z*dot;
-        fn_8017B4AC(body,&p1c);
+        applySpinImpulse(body,&p1c);
         { typedef void(*Call)(void*,Vec*,Vec*,s32,s32); Call call=(Call)(*(u32*)(*(u32*)arg0+0x1c)); call(arg0,&p40,&p70,sp8,0); }
         scale=lbl_80562330*fn_8019DF88((u8*)body+0x60,(f32*)&p4c,(void*)((u8*)body+0x148),(f32*)&p70,(f32*)&p64,*(f32*)((u8*)body+0xd4),s_floatZero);
         if(scale>s_floatZero){

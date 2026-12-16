@@ -341,7 +341,7 @@ extern f32 PSVECMag(void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern f32 PSVECDotProduct(void *, void *);
 extern void fn_8017B81C(void);
-extern void fn_8017B4AC(void *, void *);
+extern void applySpinImpulse(void *, void *);
 extern s32 probeGroundSurface(void *, void *);
 extern f32 lbl_80562578, lbl_80562588, lbl_80562598, lbl_8056259C;
 extern f32 lbl_805625A0, lbl_805625A4, lbl_805625A8, lbl_805625AC;
@@ -415,12 +415,12 @@ void fn_801B02E0(void *arg0)
       vec[0] *= factor;
       vec[1] *= factor;
       vec[2] *= factor;
-      fn_8017B4AC(arg0, vec);
+      applySpinImpulse(arg0, vec);
       scale = PSVECDotProduct(self + 0x3C, self + 0x118) / velocityMag;
       axis[1] = lbl_805625AC * scale;
       axis[0] = lbl_80562578;
       axis[2] = lbl_80562578;
-      fn_8017B4AC(arg0, axis);
+      applySpinImpulse(arg0, axis);
       {
         s32 x;
         s32 y;
