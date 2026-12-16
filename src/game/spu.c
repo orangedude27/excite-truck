@@ -13,7 +13,7 @@ extern float gRemoteSpeakerVolumes[];
 extern int lbl_8055D1EC;
 extern int lbl_8055D1F0;
 extern void fn_802E7770(void);
-extern int callCallbackIfSet(void (*arg0)(void));
+extern int callCallbackIfSet(void (*callback)(void));
 extern void KERNEL_AddResetCallback(void *arg0, void *arg1);
 extern int TRKReadBuffer_ui32(void);
 extern float ConfigGetWpadSpeakerVolume(void);
