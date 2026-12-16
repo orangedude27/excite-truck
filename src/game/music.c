@@ -35,7 +35,7 @@ void setMusicVolumeSetting(f32 volume) {
 
 #pragma scheduling invalid_target
 /* Music-playback enable: log "music: play!" and set the music-enabled flag. */
-/* Music_Play: log "music: play!" and set the global music-play flag (musicPlayFlag) to 1; paired with stopMusic (stop) and fn_8020A640 (status). */ void startMusic(void) {
+/* Enable music playback: log "music: play!" and set the global music-play flag. */ /* Music_Play: log "music: play!" and set the global music-play flag (musicPlayFlag) to 1; paired with stopMusic (stop) and fn_8020A640 (status). */ void startMusic(void) {
     Abend_Log(lbl_8033C308);
     musicPlayFlag = 1;
 }
