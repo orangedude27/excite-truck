@@ -6812,10 +6812,10 @@ extern "C" void selectPrevEnabledItem(void *);
     return color;
 }
 
-extern "C" void highlightWidgetEntry(void *menu) {
+/* Commits pending tracked binding changes, then sets the widget's +0x414 highlight marker to 1.0 so the current entry is highlighted. */ extern "C" void highlightWidgetEntry(void *widget) {
     /* Commit pending tracked changes, then set the +0x414 marker to 1.0 so the current entry highlights. */
-    updateWidgetBindings(menu);
-    *(f32 *)((u8 *)menu + 0x414) = oneScalar;
+    updateWidgetBindings(widget);
+    *(f32 *)((u8 *)widget + 0x414) = oneScalar;
 }
 
 /* No-op hook: the text/menu widget code forwards its object here after
