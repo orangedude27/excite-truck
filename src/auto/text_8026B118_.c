@@ -284,7 +284,7 @@ extern "C" void loadJumpCamCircles(void) {
 #undef heartSfx
 #undef whoshSfx
 }
-void shutdownFeedbackSfx(void) {
+/* Tear down the feedback SFX loaded by loadFeedbackSfx: reset the jump-cam circle count and destroy the whosh/heart sound objects. */ void shutdownFeedbackSfx(void) {
     /* Tear down the thread lists: reset the active slot count and delete both thread groups. */
     jumpCamCircleCount = 0;
     deleteThreads__6SystemFv_8026B178(&lbl_8055F4CC);
