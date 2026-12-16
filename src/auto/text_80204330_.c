@@ -292,7 +292,7 @@ int handleTuneDashKey(int key) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void addToggleRow(int label, int valuePtr)
+/* Append a byte/toggle GUI row (type flag 0) to the entry table, capped at 64 rows. */ void addToggleRow(int label, int valuePtr)
 {
   /* Append a byte/toggle GUI row: label, value pointer, type flag 0. */
   int index;
