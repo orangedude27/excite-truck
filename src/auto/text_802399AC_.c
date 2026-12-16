@@ -826,10 +826,11 @@ void fn_8023ACCC(void) {
 }
 
 /* Step the selector's current index back by one with wraparound and flag it changed. */
-void stepSelectorBackward(void *selector) {
-    s32 count = *(s32 *)((char *)selector + 0x1C);
-    s32 *index = *(s32 **)((char *)selector + 0x20);
-    *(unsigned char *)((char *)selector + 0x28) = 1;
+void stepSelectorBackward(UiSelector *selector) {
+    /* Step the selector's active index back one entry, wrapping to the last, and flag it changed. */
+    s32 count = selector->count;
+    s32 *index = selector->index;
+    selector->changed = 1;
     *index = (count + *index - 1) % count;
 }
 
