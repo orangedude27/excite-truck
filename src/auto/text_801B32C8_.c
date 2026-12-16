@@ -531,15 +531,15 @@ void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
     return obj;
 }
 
-void initCollisionSoundSlot(void* object) {
+/* Construct a collision sound slot: install its vtable, zero the six floats at +4..+0x18, clear the owned child at +0x1C. */ void initCollisionSoundSlot(void* slot) {
     /* Construct a pool element: install the vtable (sCollisionSoundSlotVTable), zero the six floats at +4..+0x18, and clear the owned child at +0x1C. */
-    u8* bytes = (u8*)object;
+    u8* bytes = (u8*)slot;
     f32 zero = lbl_80562624;
-    s32 i;
+    s32 offset;
 
     *(void**)bytes = (void*)&sCollisionSoundSlotVTable;
-    for (i = 4; i < 0x1C; i += 4) {
-        *(f32*)(bytes + i) = zero;
+    for (offset = 4; offset < 0x1C; offset += 4) {
+        *(f32*)(bytes + offset) = zero;
     }
     *(s32*)(bytes + 0x1C) = 0;
 }
