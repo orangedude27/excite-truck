@@ -177,15 +177,15 @@ void freeFanInfoGrids(void) {
 #pragma scheduling invalid_target
 /* Map world coordinates (x, y) to a linear cell index in the square FanInfo grid for
  * this cell size; the grid covers -0x200..0x200 on each axis. */
-s32 fanGridCellIndex(s32 x, s32 y, s32 cellSize) {
+/* Map world coordinates to a linear index in the square FanInfo grid of the given cell size (the grid spans -0x200..0x200 on each axis). */ s32 fanGridCellIndex(s32 worldX, s32 worldY, s32 cellSize) {
     s32 cellSpan;
-    s32 cellsPerRow;
-    y -= cellSize;
+    s32 gridWidth;
+    worldY -= cellSize;
     cellSpan = cellSize * 2;
-    y = (y + 0x200) / cellSpan;
-    cellsPerRow = 0x400 / cellSpan;
-    x = (x - cellSize + 0x200) / cellSpan;
-    return x + y * cellsPerRow;
+    worldY = (worldY + 0x200) / cellSpan;
+    gridWidth = 0x400 / cellSpan;
+    worldX = (worldX - cellSize + 0x200) / cellSpan;
+    return worldX + worldY * gridWidth;
 }
 #pragma scheduling on
 /* Intentionally empty no-op; placeholder post-processing hook after the terrain-cell height pass. */
