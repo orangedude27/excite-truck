@@ -3675,7 +3675,7 @@ s32 fn_80151604(void) { return 0; }
 }
 
 #pragma cplusplus on
-extern "C" void fn_80151654(void *entityPool, void *msgParam, int messageId) {
+extern "C" void invokeEntityMessageCallback(void *entityPool, void *msgParam, int messageId) {
     struct Obj {
         virtual void v0();
         virtual void v1();
