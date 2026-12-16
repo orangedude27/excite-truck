@@ -548,7 +548,7 @@ extern "C" f32 sCurrentGameTime;
 extern "C" void *destroyPathGroup(void *, s32);
 extern "C" void pathNodeElementCtor(void);
 
-extern "C" s32 fn_8013D1F0(s32);
+extern "C" s32 getEntryInfoValue(s32);
 
 extern "C" s32 isActiveGameplay(void) {
     /* 1 while the game-flow state reported by getGameFlowState is 2 (active gameplay). */
@@ -791,7 +791,7 @@ extern "C" u32 findLastPathNodeAtOrBefore(u8 *group, f32 key) {
 
 /* Look up entry info through the accessor returned by getDeitySlot and return
  * its 32-bit field at +0x10. */
-extern "C" s32 fn_8013D1F0(s32 index) {
+extern "C" s32 getEntryInfoValue(s32 index) {
     struct TEntryInfoAccessor {
         virtual void d0();
         virtual void d1();
@@ -2944,7 +2944,7 @@ extern "C" f32 fn_801429E0(f32, f32);
 extern "C" void fn_801429F0(void *);
 extern "C" void fn_801421D8(void *, void *);
 extern "C" s32 fn_8013CBC0(void *, s32);
-extern "C" s32 fn_8013D1F0(s32);
+extern "C" s32 getEntryInfoValue(s32);
 extern "C" void fn_8013EB0C(void *, s32);
 extern "C" u32 updateResultsOverlayRow(void *, void *);
 extern "C" void fn_80141C84(void *, s32);
@@ -3004,7 +3004,7 @@ extern "C" void fn_80141574(char *arg0) {
             f30 = getCurrentGameTime();
             if (*(u8 *)(e + 0x118) != 0 && *(s32 *)(e + 0x11C) != 1) {
                 if (fn_801B306C() <= f31) {
-                    if (((s32 (*)(void *, f32))fn_80142D34)(self, f30) == 0 && *(void **)(e + 0x104) == 0 && fn_8013D1F0(i) > 0) {
+                    if (((s32 (*)(void *, f32))fn_80142D34)(self, f30) == 0 && *(void **)(e + 0x104) == 0 && getEntryInfoValue(i) > 0) {
                         *(void **)(e + 0x104) = fn_80142C9C((u8 *)self, i);
                         initCarEntryFromModel(e, (u8 *)getRegisteredObject(i));
                     }
@@ -3650,6 +3650,7 @@ extern "C" void fn_80142650(void *arg0)
 #pragma processor 750
 extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
 {
+#pragma scheduling 603
   u8 *table;
   f32 scale;
   u8 *items;
@@ -4793,10 +4794,10 @@ extern "C" s32 fn_8014444C(void) { return 0; }
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 fn_80144454(void) { return 0; }
 
-extern "C" s32 fn_8013D1F0(s32);
+extern "C" s32 getEntryInfoValue(s32);
 #pragma scheduling invalid_target
-/* Vtable callback: ignore the receiver and report whether the entry-info field at +0x10 (via fn_8013D1F0) is below 10. */ /* Vtable callback: ignore the receiver, look up the current entry-info field (+0x10) through fn_8013D1F0 and report whether it is below 10. */ extern "C" s32 isEntryInfoBelowTen(s32 self, s32 index) {
-    return fn_8013D1F0(index) < 10;
+/* Vtable callback: ignore the receiver and report whether the entry-info field at +0x10 (via getEntryInfoValue) is below 10. */ /* Vtable callback: ignore the receiver, look up the current entry-info field (+0x10) through getEntryInfoValue and report whether it is below 10. */ extern "C" s32 isEntryInfoBelowTen(s32 self, s32 index) {
+    return getEntryInfoValue(index) < 10;
 }
 /* Vtable callback that ignores its first argument and returns the second unchanged. */
 extern "C" s32 fn_80144494(s32 self, s32 value) { return value; }
