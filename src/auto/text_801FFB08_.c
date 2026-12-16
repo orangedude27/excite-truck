@@ -13,7 +13,7 @@ extern char gDrivmodMessages[];
 extern char gEmptyHelper[];
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_801E320C(int, void *);
+extern int hasMRJTItem(int, void *);
 extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
@@ -111,7 +111,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
   float c;
   char *base = gDrivmodMessages;
   gDrivmodName = arg0;
-  if (fn_801E320C(arg1, &lbl_8055B3E0) == 0)
+  if (hasMRJTItem(arg1, &lbl_8055B3E0) == 0)
   {
     Abend_Log(base + 0x24, arg0);
     return 0;
@@ -224,7 +224,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
   return o;
 }
 #pragma pop
-extern int fn_801E320C(int, void *);
+extern int hasMRJTItem(int, void *);
 extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
@@ -264,8 +264,8 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     int h;
 
     gDrivmodName = arg0;
-    if (fn_801E320C(arg1, &lbl_8055B3E0)) return fn_801FFB74(arg0, arg1, arg2);
-    if (!fn_801E320C(arg1, &lbl_8055B408)) return 0;
+    if (hasMRJTItem(arg1, &lbl_8055B3E0)) return fn_801FFB74(arg0, arg1, arg2);
+    if (!hasMRJTItem(arg1, &lbl_8055B408)) return 0;
 
     o = operatorNew(0xD0, (base + 0x40));
     memset(o, 0, 0xD0);

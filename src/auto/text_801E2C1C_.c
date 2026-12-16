@@ -292,7 +292,7 @@ extern char lbl_803398E4[];
 
 /* Look up an MRJT sound-archive item by name, copying its value to outValue when
  * that buffer is given. Returns 1 if an item with the name exists, 0 otherwise. */
-s32 fn_801E320C(s32 name, s32 outValue) {
+s32 hasMRJTItem(s32 name, s32 outValue) {
     extern s32 findMRJTItemByName(s32, s32, s32);
     return findMRJTItemByName(name, outValue, 0) != 0;
 }
