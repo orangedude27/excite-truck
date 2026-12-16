@@ -1652,7 +1652,7 @@ long __dt__HeapVehicleRenderObject(long self, long shouldDelete) {
     return self;
 }
 
-void fn_801EEF44(void *renderState, void *vehicle) {
+void bindVehicleRenderObjects(void *renderState, void *vehicle) {
     unsigned int slot;
     unsigned int renderObject;
     /* Look up the vehicle's render-object slot in the per-slot table, store three
