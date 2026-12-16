@@ -7,12 +7,12 @@ extern void stepEBScene(void);
 extern void fn_801EBEF4(float);
 extern void loadEBResource(void *);
 extern const float sTrackGrfDefaultScale;
-extern char lbl_8033B5C8[];
+extern char sTrackGrfResourceName[];
 #pragma scheduling on
 /* Initialize the track.grf resource by setting its default EB scale to 2.0 and loading "track.grf". */
 void initTrackGrfResource(void) {
     fn_801EBEF4(sTrackGrfDefaultScale);
-    loadEBResource(lbl_8033B5C8);
+    loadEBResource(sTrackGrfResourceName);
 }
 
 /* Shut the "track.grf" EB resource down: tail-call the shared EB teardown
