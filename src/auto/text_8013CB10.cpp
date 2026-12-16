@@ -570,17 +570,34 @@ extern "C" f32 getCurrentGameTime(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 extern "C" void renderRectToTopLeft(void *arg0) {
-    /* Shift the 2D position at +0x4/+0x8 back by half the velocity at +0x10/+0x14
-     * (lbl_80561498 is 0.5). Declaration order fixes the FPR allocation. */
-    f32 dy;
+    /* The 0x28-byte HUD render record: a kind, the screen position at +0x4/+0x8,
+     * a corner-mapping mode, the size at +0x10/+0x14 and the four parameters the
+     * corners are drawn with from +0x18.
+     * Move the position back by half the size, i.e. from the record's
+     * centre-anchored position to the top-left corner of the sprite. Declaration
+     * order fixes the FPR allocation. */
+    struct RenderRect {
+        u32 kind;
+        f32 x;
+        f32 y;
+        u32 mode;
+        f32 sizeX;
+        f32 sizeY;
+        f32 p18;
+        f32 p1C;
+        f32 p20;
+        f32 p24;
+    };
+    f32 sizeY;
     f32 half;
-    f32 dx;
+    f32 sizeX;
+    RenderRect *rect = (RenderRect *)arg0;
 
-    dx = *(f32 *)((u8 *)arg0 + 0x10);
+    sizeX = rect->sizeX;
     half = lbl_80561498;
-    dy = *(f32 *)((u8 *)arg0 + 0x14);
-    *(f32 *)((u8 *)arg0 + 4) = *(f32 *)((u8 *)arg0 + 4) - dx * half;
-    *(f32 *)((u8 *)arg0 + 8) = *(f32 *)((u8 *)arg0 + 8) - dy * half;
+    sizeY = rect->sizeY;
+    rect->x = rect->x - sizeX * half;
+    rect->y = rect->y - sizeY * half;
 }
 
 extern "C" f32 lbl_805614A8;
