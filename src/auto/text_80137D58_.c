@@ -483,15 +483,15 @@ void *findHighestIndexNode(void *arg0) {
     return best;
 }
 
-void *findLowestIndexNode(void *arg0) {
+/* Return the ring node with the smallest path index, using sentinel as the ring's start/end node. */ void *findLowestIndexNode(void *sentinel) {
     /* Return the node with the smallest path index in the circular line-node
        ring, using arg0 as the sentinel that ends the scan. */
     struct IndexedLineNode *node;
     struct IndexedLineNode *best;
 
-    node = ((struct IndexedLineNode *)arg0)->next;
-    best = (struct IndexedLineNode *)arg0;
-    while (node != arg0) {
+    node = ((struct IndexedLineNode *)sentinel)->next;
+    best = (struct IndexedLineNode *)sentinel;
+    while (node != sentinel) {
         if (node->index < best->index) {
             best = node;
         }
