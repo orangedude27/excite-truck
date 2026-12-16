@@ -3089,7 +3089,7 @@ extern "C" void WaitForNamedResource(s32 resName) {
 }
 #pragma pop
 
-extern "C" s32 fn_8012E938(s32 name) {
+extern "C" s32 isResourceSetRegistered(s32 name) {
     /* Return nonzero if a resource set with this directory name is already
        registered in the global resource-manager list (gResourceSetList). */
     return findResourceSetByName(gResourceSetList, (const char *)name) != 0;

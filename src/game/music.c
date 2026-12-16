@@ -66,7 +66,7 @@ int sprintf(char*, const char*, ...);
 void updateMusicPlayback(void);
 extern void WaitForNamedResource(void*);
 extern void *initSoundObjectChecked(char*, s32, s32, s32);
-extern s32 fn_8012E938(char*);
+extern s32 isResourceSetRegistered(char*);
 extern char lbl_8055B570;
 extern char lbl_8055B574;
 extern const char lbl_8033C2A8[];
@@ -189,7 +189,7 @@ void updateMusicPlayback(void) {
         do {
             if (*flag == 0) {
                 sprintf(buf, &gSongPathFormat, *name);
-                if (fn_8012E938(buf) != 0) {
+                if (isResourceSetRegistered(buf) != 0) {
                     WaitForNamedResource(buf);
                     sprintf(buf, lbl_8033C2A8, *name, zero == 1 ? &lbl_8055B570 : &lbl_8055B574);
                     slot[0] = (s32)initSoundObjectChecked(buf, 0, slot[1], 0x70);

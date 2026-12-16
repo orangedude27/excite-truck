@@ -14,7 +14,7 @@ extern s8 gPreRaceSngReady;
 extern s8 gPostRaceSngReady;
 extern f32 lbl_805632DC;
 extern void WaitForNamedResource(s32 *);
-extern s32 fn_8012E938(s32 *);
+extern s32 isResourceSetRegistered(s32 *);
 extern s32 fn_80128690(void);
 extern void fn_80128684(void);
 extern void fn_80128678(void);
@@ -146,7 +146,7 @@ void fn_8020C2AC(void) {
             flag = (u8 *)&gPostRaceSngReady;
             break;
         }
-        if (*flag == 0 && fn_8012E938(sel) != 0) {
+        if (*flag == 0 && isResourceSetRegistered(sel) != 0) {
             WaitForNamedResource(sel);
             tmp = fn_80128690();
             if ((u8)tmp == 0) {
@@ -210,7 +210,7 @@ extern s8 gPreRaceSngReady;
 extern s8 gPostRaceSngReady;
 extern f32 lbl_805632DC;
 extern void WaitForNamedResource(s32 *);
-extern s32 fn_8012E938(s32 *);
+extern s32 isResourceSetRegistered(s32 *);
 extern s32 fn_80128690(void);
 extern void fn_80128684(void);
 extern void fn_80128678(void);

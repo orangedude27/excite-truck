@@ -45,7 +45,7 @@ extern char lbl_804904D0[];
 extern char lbl_8033C95C[];
 extern long *lbl_8055B650;
 extern long *lbl_8055B654;
-extern int fn_8012E938(int);
+extern int isResourceSetRegistered(int);
 extern void WaitForNamedResource(void);
 extern long openMp3Resource(long, long);
 extern char gTrackMusicBuffers[16];
@@ -101,7 +101,7 @@ extern long gSngPathFormat;
     /* Load and register the three track-music song paths once each, then log the path used. */
     char pathBuffer[0x40];
     if ((unsigned char)gSongLoaded0 == 0) {
-        if (fn_8012E938(buildSngSongPath((long)gSongName0, (long)pathBuffer, 0x40)) != 0) {
+        if (isResourceSetRegistered(buildSngSongPath((long)gSongName0, (long)pathBuffer, 0x40)) != 0) {
             buildSngSongPath((long)gSongName0, (long)pathBuffer, 0x40);
             WaitForNamedResource();
             openMp3Resource(0, formatMp3Path((int)gSongName0, (int)pathBuffer, 0x40));
@@ -110,7 +110,7 @@ extern long gSngPathFormat;
         }
     }
     if ((unsigned char)gSongLoaded1 == 0) {
-        if (fn_8012E938(buildSngSongPath((long)gSongName1, (long)pathBuffer, 0x40)) != 0) {
+        if (isResourceSetRegistered(buildSngSongPath((long)gSongName1, (long)pathBuffer, 0x40)) != 0) {
             buildSngSongPath((long)gSongName1, (long)pathBuffer, 0x40);
             WaitForNamedResource();
             openMp3Resource(1, formatMp3Path((int)gSongName1, (int)pathBuffer, 0x40));
@@ -119,7 +119,7 @@ extern long gSngPathFormat;
         }
     }
     if ((unsigned char)gSongLoaded2 == 0) {
-        if (fn_8012E938(buildSngSongPath((long)gSongName2, (long)pathBuffer, 0x40)) != 0) {
+        if (isResourceSetRegistered(buildSngSongPath((long)gSongName2, (long)pathBuffer, 0x40)) != 0) {
             buildSngSongPath((long)gSongName2, (long)pathBuffer, 0x40);
             WaitForNamedResource();
             openMp3Resource(2, formatMp3Path((int)gSongName2, (int)pathBuffer, 0x40));
