@@ -267,7 +267,6 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     extern float lbl_80562D0C;
     extern float lbl_80562D10;
     extern float PSVECMag(float *);
-    extern void fn_801E3640(void *, float *);
     extern int fn_801E36F0(int);
     extern unsigned short lbl_802F99E8[];
     extern void DrawList_ResetAndBeginMode2(int);
