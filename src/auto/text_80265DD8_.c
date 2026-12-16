@@ -2701,11 +2701,12 @@ void setCameraScaleMultiplier(float scale) {
     cameraScaleMultiplier = scale;
 }
 
-/* Camera callback: set the crash-volume slot for the camera named by *indexPtr to HALF_SECOND (0.5f) when the index is in range. */
+/* Camera callback: set the 0.5s crash-volume timer of the camera named by
+ * *indexPtr, unless the index is out of range. */
 int Camera_SetTimerToHalf(int *indexPtr) {
     int cameraIndex = *indexPtr;
     if (cameraIndex >= 0 && (unsigned int)cameraIndex < 8U) {
-        lbl_80499980[cameraIndex] = HALF_SECOND;
+        sCameraTimers[cameraIndex] = HALF_SECOND;
     }
     return 4;
 }
