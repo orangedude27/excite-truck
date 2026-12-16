@@ -237,7 +237,7 @@ f32 lerpByRemainingFraction(f32 numerator, f32 from, f32 to, f32 denominator) {
 }
 
 /* Return 1 - numerator/denominator, clamped between a minimum weight and 1. */
-float fn_801931EC(float numerator, float denominator) {
+float clampRemainingFraction(float numerator, float denominator) {
 #define kOne gLevelMax
 #define kMinWeight lbl_8055E558
     float t = kOne - numerator / denominator;
@@ -1164,7 +1164,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   scalePart = c184A488 * v2e4;
   alt = c1C0A488 * lbl_8055E568;
   scale = lbl_8055E544 * scalePart;
-  __repair_weight_1 = ((float (*)(float, float, float, float, float, float, float)) fn_801931EC)(arg2, v2cc, c1C0A488, lbl_8055E544, scalePart, c184A488, lbl_8055A488);
+  __repair_weight_1 = ((float (*)(float, float, float, float, float, float, float)) clampRemainingFraction)(arg2, v2cc, c1C0A488, lbl_8055E544, scalePart, c184A488, lbl_8055A488);
   flag = 1;
   mode = *((int *) (((char *) arg0) + 0x268));
   if ((mode != 0) && (mode != 3))
