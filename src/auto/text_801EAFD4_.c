@@ -495,10 +495,10 @@ void fn_801EB820(void) {
 
 #pragma dont_inline on
 /* Walk the node tree rooted at node using a dispatch context whose vtable is gModelNodeReleaseVtable. */
-void dispatchSceneNodes(s32 node) {
-    s32 dispatchVtable;
-    dispatchVtable = (s32)gModelNodeReleaseVtable;
-    ((s32 (*)(s32, s32 *))visitSceneNodes)(node, &dispatchVtable);
+/* Walk the scene node tree rooted at node with a temporary visitor context whose virtual callback releases each model node (releaseEBModelNode). */ void dispatchSceneNodes(s32 node) {
+    s32 dispatchContext;
+    dispatchContext = (s32)gModelNodeReleaseVtable;
+    ((s32 (*)(s32, s32 *))visitSceneNodes)(node, &dispatchContext);
 }
 
 extern s32 cacheGetterResult(s32 *, s32);
