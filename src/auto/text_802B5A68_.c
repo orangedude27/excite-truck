@@ -335,7 +335,7 @@ extern s32 KERNEL_GetTimeMs(void);
 /* Parse the "layer" tag from `text` (a string passed as a number) into the
  * selected-layer global lbl_8055FA28; parseTaggedInt returns -1 when absent.
  * Then reset the reference time sRefSeconds to -100.0f (lbl_80564C5C). */
-void fn_802B5E24(s32 text) {
+void applyLayerTagAndResetRefTime(s32 text) {
     lbl_8055FA28 = parseTaggedInt(lbl_8055CE48, text);
     sRefSeconds = lbl_80564C5C;
 }
