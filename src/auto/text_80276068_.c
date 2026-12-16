@@ -21,16 +21,16 @@ extern void *memcpy(void *, const void *, unsigned int);
 #pragma scheduling invalid_target
 /* Returns 1 when the camera mode is one of the chase/replay modes fn_80276DC8
  * keeps as-is (4, 5, 6, 9 and 23); 0 for a mode that needs the default fallback. */
-int isCameraModeWithSourceState(int cameraMode) {
-    unsigned int modeBit = cameraMode - 4;
-    int isValid = 0;
-    if (modeBit > 0x13)
+/* Return 1 when cameraMode is one of the camera modes {4, 5, 6, 9, 23} whose camera state is kept from the source record, else 0. */ int isCameraModeWithSourceState(int cameraMode) {
+    unsigned int bitIndex = cameraMode - 4;
+    int isSourceMode = 0;
+    if (bitIndex > 0x13)
         goto done;
-    if (!((1U << modeBit) & 0x80027))
+    if (!((1U << bitIndex) & 0x80027))
         goto done;
-    isValid = 1;
+    isSourceMode = 1;
 done:
-    return isValid;
+    return isSourceMode;
 }
 #pragma scheduling on
 extern float s_floatEpsilon[], lbl_80564048, lbl_8056404C, lbl_80564050;
