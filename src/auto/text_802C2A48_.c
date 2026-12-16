@@ -167,4 +167,4 @@ void splitScreenNoop(void) { splitRegionNoop(); }
 
 /* Thunk: reset the split-screen view-region table by clearing its entry count
  * (resetSplitRegionTable). */
-void fn_802C2C6C(void) { resetSplitRegionTable(); }
+void clearSplitScreenViewRegions(void) { resetSplitRegionTable(); }

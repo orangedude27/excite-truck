@@ -215,7 +215,7 @@ void fn_801E7C1C(long sceneData) {
     extern void HomeMenu_setMode(long);
     extern void fn_80203FE8(void);
     extern void shutdownModPool(void);
-    extern void fn_802C2C6C(void);
+    extern void clearSplitScreenViewRegions(void);
     extern void PostProgressMessage(const char *, long, long, float);
     extern void fn_801EA390(void);
     extern void updateProgressMessage(const char *, float);
@@ -269,7 +269,7 @@ void fn_801E7C1C(long sceneData) {
     fn_801E797C();
     fn_80203FE8();
     shutdownModPool();
-    fn_802C2C6C();
+    clearSplitScreenViewRegions();
     PostProgressMessage(strings + MSG_WORLD_END, 1, 1, WORLD_END_TARGET);
     fn_801EA390();
     updateProgressMessage(strings + MSG_PHYSICS_STOP, PROGRESS_STEP);
