@@ -2933,8 +2933,7 @@ extern f32 fn_8018AE3C(void *);
 int fn_80193010(void) { return 0x20; }
 
 void translatePositionBy(float * __restrict dst, float * __restrict src) {
-    /* Translate in place: add src[0..2] to the x/y/z components of dst, which
-     * live at dst[4..6]. */
+    /* Add the delta vector src[0..2] in place to the position vec3 at offset 0x10 of dst (its x/y/z at dst[4..6]). */
     float x = dst[4] + src[0];
     float y = dst[5] + src[1];
     float z = dst[6] + src[2];
