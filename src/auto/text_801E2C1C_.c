@@ -286,7 +286,7 @@ extern char lbl_803398E4[];
   return handle;
 }
 /* Allocates a child record from *record and stores a back-pointer to record at offset 4. */
-void fn_801E31D8(s32 *record) {
+void createLinkedModelHandle(s32 *record) {
     *(s32 **)((u8 *)((void *(*)(s32))createModelHandle)(*record) + 4) = record;
 }
 

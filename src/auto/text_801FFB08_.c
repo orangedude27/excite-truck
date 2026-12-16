@@ -17,7 +17,7 @@ extern int fn_801E320C(int, void *);
 extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
-extern int fn_801E31D8(int, void *, int);
+extern int createLinkedModelHandle(int, void *, int);
 extern int mrModelCreateFromPath(void *, int, int);
 extern int findMRBNGroup(void);
 extern void getNodeWorldTranslation(float *, int);
@@ -122,8 +122,8 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
   if (1)
   {
     ((int *) o)[7] = createModelHandle(arg1, &lbl_8055B3E8, -1);
-    ((int *) o)[8] = fn_801E31D8(((int *) o)[7], &lbl_8055B3F0, -1);
-    ((int *) o)[9] = fn_801E31D8(((int *) o)[7], &lbl_8055B3F8, -1);
+    ((int *) o)[8] = createLinkedModelHandle(((int *) o)[7], &lbl_8055B3F0, -1);
+    ((int *) o)[9] = createLinkedModelHandle(((int *) o)[7], &lbl_8055B3F8, -1);
     ((int *) o)[10] = createModelHandle(arg1, &lbl_8055B400, -1);
     ((int *) o)[2] = mrModelCreateFromPath(base + 0x4C, 0, 0);
     ((int *) o)[3] = findMRBNGroup();
@@ -228,7 +228,7 @@ extern int fn_801E320C(int, void *);
 extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
-extern int fn_801E31D8(int, void *, int);
+extern int createLinkedModelHandle(int, void *, int);
 extern int mrModelCreateFromPath(void *, int, int);
 extern int findMRBNGroup(void);
 extern void getNodeWorldTranslation(float *, int);
@@ -257,7 +257,6 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     struct { struct Vec3 v; float pad[2]; } bufA[7];
     float out198[0x1c0];
     struct Pair *srcPair;
-    int *tc;
     float *o;
     char *p;
     char *base = gDrivmodMessages;
@@ -268,11 +267,11 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     if (fn_801E320C(arg1, &lbl_8055B3E0)) return fn_801FFB74(arg0, arg1, arg2);
     if (!fn_801E320C(arg1, &lbl_8055B408)) return 0;
 
-    o = operatorNew(0xD0, base + 0x40);
+    o = operatorNew(0xD0, (base + 0x40));
     memset(o, 0, 0xD0);
     ((int *)o)[7] = createModelHandle(arg1, &lbl_8055B3E8, -1);
-    ((int *)o)[8] = fn_801E31D8(((int *)o)[7], &lbl_8055B3F0, -1);
-    ((int *)o)[9] = fn_801E31D8(((int *)o)[7], &lbl_8055B3F8, -1);
+    ((int *)o)[8] = createLinkedModelHandle(((int *)o)[7], &lbl_8055B3F0, -1);
+    ((int *)o)[9] = createLinkedModelHandle(((int *)o)[7], &lbl_8055B3F8, -1);
     ((int *)o)[10] = createModelHandle(arg1, &lbl_8055B400, -1);
     ((int *)o)[2] = mrModelCreateFromPath(base + 0x4C, 0, 0);
     ((int *)o)[3] = findMRBNGroup();
@@ -334,22 +333,21 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
         } while (--i > 0);
     }
 
-    tc = (int *)lbl_802F9CC0;
-    bufC_[0] = (int *)tc[0];
+    bufC_[0] = (int *)((int *)lbl_802F9CC0)[0];
     bufC_[1] = (int *)(o + 37);
-    bufC_[2] = (int *)tc[2];
-    bufC_[3] = (int *)tc[3];
+    bufC_[2] = (int *)((int *)lbl_802F9CC0)[2];
+    bufC_[3] = (int *)((int *)lbl_802F9CC0)[3];
     bufC_[4] = (int *)(o + 25);
-    bufC_[5] = (int *)tc[5];
-    bufC_[6] = (int *)tc[6];
+    bufC_[5] = (int *)((int *)lbl_802F9CC0)[5];
+    bufC_[6] = (int *)((int *)lbl_802F9CC0)[6];
     bufC_[7] = (int *)(o + 37);
-    bufC_[8] = (int *)tc[8];
-    bufC_[9] = (int *)tc[9];
+    bufC_[8] = (int *)((int *)lbl_802F9CC0)[8];
+    bufC_[9] = (int *)((int *)lbl_802F9CC0)[9];
     bufC_[10] = (int *)(o + 25);
-    bufC_[11] = (int *)tc[11];
-    bufC_[12] = (int *)tc[12];
+    bufC_[11] = (int *)((int *)lbl_802F9CC0)[11];
+    bufC_[12] = (int *)((int *)lbl_802F9CC0)[12];
     bufC_[13] = (int *)(o + 13);
-    bufC_[14] = (int *)tc[14];
+    bufC_[14] = (int *)((int *)lbl_802F9CC0)[14];
 
     h = createParticleSim(7, 6, 5);
     fn_801C1CBC(h, 7, bufA, 6, bufBPair, 5, bufC_);
