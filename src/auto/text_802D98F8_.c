@@ -19,7 +19,7 @@ extern int __cntlzw(unsigned int);
 extern char powerButtonMessage[];
 extern char powerButtonPressedFlag;
 #pragma scheduling invalid_target
-void onPowerButtonPressed(void) {
+/* Power-button callback: logs POWER BUTTON! and sets powerButtonPressedFlag, which drives the shutdown sequence. */ void onPowerButtonPressed(void) {
     /* Power-button callback: log the press and set the flag that drives the shutdown sequence. */
     OSReport(powerButtonMessage);
     powerButtonPressedFlag = 1;
