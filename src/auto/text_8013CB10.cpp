@@ -3725,7 +3725,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
     return 0;
 }
 
-extern "C" void startTimer(void *timer) {
+/* Stamp the timer's start point (+4) with the current game-elapsed time; isTimerRunning measures elapsed time against the duration at +0. */ extern "C" void startTimer(void *timer) {
     /* Record the current game time (getGameElapsedSeconds) as this timer's start stamp at
        offset +4; isTimerRunning measures elapsed time against the duration at +0. */
     *(f32 *)((u8 *)timer + 4) = getGameElapsedSeconds(timer);
