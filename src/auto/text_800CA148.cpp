@@ -5222,16 +5222,16 @@ extern "C" void wpadStopFastSync(void);
     }
 }
 
-extern "C" void homeButtonDispatchEvent(s32 event, s32 value) {
+/* Home-button manager event hook: set the manager's event-1 state byte at +0x8A, then forward (event, value) to the event callback registered at +0x1B8 if there is one. */ extern "C" void homeButtonDispatchEvent(s32 event, s32 value) {
     /* Home-button manager event hook: flag the +0x8a state for event 1, then forward the event to the callback registered at +0x1b8. */
     if (event == 1) {
         *(u8 *)((u8 *)gHomeButton + 0x8a) = 1;
     }
-    void *callback = *(void **)((u8 *)gHomeButton + 0x1b8);
-    if (callback == NULL) {
+    void *eventHandler = *(void **)((u8 *)gHomeButton + 0x1b8);
+    if (eventHandler == NULL) {
         return;
     }
-    (*(void (*)(s32, s32))callback)(event, value);
+    (*(void (*)(s32, s32))eventHandler)(event, value);
 }
 
 extern "C" void fn_800CAB04(void *, s32);
