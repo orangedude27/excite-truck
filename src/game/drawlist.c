@@ -1352,7 +1352,7 @@ int DrawList_BeginAlphaOverlay(unsigned int tintColor) {
 
 /* Finish an alpha-only overlay pass: blend the saved-tint alpha mask back over
    the screen, reset GX to its default state and resume normal rendering. */
-void DrawList_EndAlphaOverlay(void) {
+/* Finish the alpha-only overlay pass: blend the saved tint colour back over the screen, reset GX to its default state and return to normal rendering. */ void DrawList_EndAlphaOverlay(void) {
     gxCompositeAlphaOverlay(sOverlayTint);
     gxResetDefaultState();
     sRenderMode = RENDER_MODE_NORMAL;
