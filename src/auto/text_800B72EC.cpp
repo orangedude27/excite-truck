@@ -4488,16 +4488,16 @@ extern "C" s32 vfsSdDeviceRead(s32 handle, s32 addr, s32 lba, s32 count, s32 out
     return VFiPFSD_readSectors((void *)count, addr, lba, sectorSize, (s32 *)outPtr);
 }
 
-extern "C" s32 vfSdClearInitFlag(s32 handle) {
-    u32 flags;
+/* Clear the device's "initialized" flag (bit 1) in the global SD/IOS state block for a valid handle; a null handle is rejected with 1. */ extern "C" s32 vfSdClearInitFlag(s32 deviceHandle) {
+    u32 stateFlags;
 
     /* Clear the device's "initialized" flag (bit 1) in the global SD/IOS state
      * block for a valid handle; a null handle is rejected with 1. */
-    if (handle == 0) {
+    if (deviceHandle == 0) {
         return 1;
     }
-    flags = *(volatile u32 *)VFiPFSD_state;
-    if (flags & 2) {
+    stateFlags = *(volatile u32 *)VFiPFSD_state;
+    if (stateFlags & 2) {
         *(volatile s32 *)VFiPFSD_state &= 0xFFFFFFFD;
     }
     return 0;
