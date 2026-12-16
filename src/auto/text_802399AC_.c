@@ -71,7 +71,7 @@ extern s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
 extern void* lbl_8055BAC8;
 s32 getActiveWindowMenuIndex(void);
 /* Return nonzero when the current player's secondary list (index 1) is valid. */
-s32 isSecondaryEventListValid(void) {
+/* Nonzero when the current player's secondary event list (slot 1) validates, i.e. every entry in it is valid. */ s32 isSecondaryEventListValid(void) {
     return isCurrentPlayerSecondaryListValid(1) != 0;
 }
 
