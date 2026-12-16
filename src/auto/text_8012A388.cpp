@@ -2080,10 +2080,10 @@ extern "C" u32 fn_8012D3D0(void) { return 1; }
 
 extern "C" void pumpResourceSetLoad(s32);
 extern "C" void teardownResourceSet(s32 arg0);
-extern "C" void releaseStreamObject(s32 object) {
+/* Pump the resource set's load state machine, then tear down whatever it holds. */ extern "C" void releaseStreamObject(s32 resourceSet) {
     /* Advance the object: process pending data, then clean up finished state. */
-    pumpResourceSetLoad(object);
-    teardownResourceSet(object);
+    pumpResourceSetLoad(resourceSet);
+    teardownResourceSet(resourceSet);
 }
 
 #pragma scheduling on
