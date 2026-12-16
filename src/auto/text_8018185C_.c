@@ -3125,10 +3125,10 @@ int fn_8018B084(void *car) {
     return *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x20);
 }
 
-void stampCarPhysicsTime(void *object) {
+/* Run the physics update for this car (its object pointer stays in r3), then stamp the car's +0x26DC sample time with the current game time. */ void stampCarPhysicsTime(void *car) {
     /* Run the physics helper, then stamp this car's +0x26DC sample time with the current game time. */
     fn_8017D2C8();
-    *(float *)((unsigned char *)object + 0x26dc) = sCurrentGameTime;
+    *(float *)((unsigned char *)car + 0x26dc) = sCurrentGameTime;
 }
 
 /* Set this object's integer field at offset 0x2610 to value. */
