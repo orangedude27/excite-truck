@@ -983,19 +983,17 @@ extern "C" void samplePathAtDistance(PathSample *out, Unk_80135278 *self, float 
 #pragma cplusplus reset
 
 #pragma scheduling invalid_target
-/* Initialize a path-projection state (no node, fraction 0, 10000 limit) and
- * project a point onto the path. */
-void samplePathAtPoint(void *stateOut, s32 path, s32 point) {
-    typedef struct { void *node; float frac; s32 unk8; } ProjectionState;
-    ProjectionState *st = (ProjectionState *)stateOut;
-    float f = lbl_80561320;
-    st->node = 0;
-    st->unk8 = 0x2710;
-    st->frac = f;
-    fn_801355C0((void *)path, point, 0, stateOut, 0);
+/* Fill `sample` with the place a world point projects onto: start from "not
+ * found" (no stretch, fraction 0, tag PATH_SAMPLE_NOT_FOUND), then let
+ * fn_801355C0 search the follower's path for the stretch the point sits
+ * beside and overwrite the sample with it. */
+void samplePathAtPoint(PathSample *sample, void *path, void *point) {
+    float zero = lbl_80561320;
+    sample->node = 0;
+    sample->tag = PATH_SAMPLE_NOT_FOUND;
+    sample->fraction = zero;
+    fn_801355C0(path, (s32)point, 0, sample, 0);
 }
-#pragma push
-#pragma scheduling 603
 float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
 {
   register s32 unk34;
