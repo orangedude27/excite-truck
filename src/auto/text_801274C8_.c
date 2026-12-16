@@ -67,14 +67,14 @@ extern u64 KERNEL_GetTimeUs(void);
 #pragma push
 #pragma scheduling 603
 #pragma dont_inline on
-s32 Profiler_MarkActiveChannels(void) {
-    s32 *end = gProfilerIndexList.data + gProfilerIndexList.count;
+/* Set the active flag on each channel named by the profiler's index list, from newest entry down. */ s32 Profiler_MarkActiveChannels(void) {
+    s32 *listEnd = gProfilerIndexList.data + gProfilerIndexList.count;
     s32 i;
-    s32 *p;
-    for (i = 0; (p = (gProfilerIndexList.count - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL; i++) {
-        gProfilerChannels[*p * 0x48 + 0x42] = 1;
+    s32 *entry;
+    for (i = 0; (entry = (gProfilerIndexList.count - i - 1 >= 0) ? (listEnd - i - 1) : NULL) != NULL; i++) {
+        gProfilerChannels[*entry * 0x48 + 0x42] = 1;
     }
-    return (s32)p;
+    return (s32)entry;
 }
 #pragma pop
 #pragma push
