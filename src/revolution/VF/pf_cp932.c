@@ -154,7 +154,7 @@ s32 VFiPFCODE_CP932_Unicode2OEM(const u16* uc_src, s8* cp932_dst) {
 /* CP932 OEM character-width callback of the VF codec table: convert one OEM
  * character to Unicode and return the OEM (source) side of the packed
  * character-width result, i.e. how many OEM bytes the character occupies. */
-s32 cp932OemCharWidth(const s8* oemBytes) {
+/* CP932 OEM character width: convert one OEM character to Unicode and return its OEM byte count. */ s32 cp932OemCharWidth(const s8* oemBytes) {
     u16 ucScratch;
     s32 width;
     s16 oemWidth;
