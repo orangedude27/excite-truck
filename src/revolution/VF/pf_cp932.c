@@ -2,7 +2,7 @@
 
 /* Excite Truck symbol-name aliases */
 #define VFiPFCODE_CP932_OEMCharWidth cp932OemCharWidth
-#define VFiPFCODE_CP932_UnicodeCharWidth fn_800B72B0
+#define VFiPFCODE_CP932_UnicodeCharWidth cp932UnicodeCharWidth
 #define VFiPFCODE_CP932_isUnicodeMBchar fn_800B72E4
 
 s32 VFiPFCODE_CP932_OEM2Unicode(const s8* cp932_src, u16* uc_dst) {

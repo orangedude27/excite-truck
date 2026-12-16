@@ -396,7 +396,7 @@ extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
 extern "C" s16 cp932OemCharWidth(s32);
-extern "C" s16 fn_800B72B0(s32);
+extern "C" s16 cp932UnicodeCharWidth(s32);
 extern "C" s32 fn_800B72E4(void);
 extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
@@ -2603,7 +2603,7 @@ extern "C" s16 cp932OemCharWidth(s32 oemText);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32 arg0, s32 arg1);
 
 
-extern "C" s16 fn_800B72B0(s32 unicode);
+extern "C" s16 cp932UnicodeCharWidth(s32 unicode);
 
 
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32*);
