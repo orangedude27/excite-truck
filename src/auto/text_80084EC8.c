@@ -9521,7 +9521,7 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
     if (temp_r28 != 0) temp_r28(0);
 }
 
-void btsndHcicWriteInquiryScanType(void *pCmdBuf, u8 scanType) {
+/* Build the HCI Write_Inquiry_Scan_Type command (opcode 0x0C43, one parameter byte = scan type) in the caller's BT_HDR buffer and queue it for the controller. */ void btsndHcicWriteInquiryScanType(void *pCmdBuf, u8 scanType) {
     /* Build a one-parameter HCI "Write Inquiry Scan Type" command (opcode 0x0C43)
        in a caller-supplied BT_HDR buffer: len=4, offset=0, opcode, parameter length
        and the scan type, then hand the buffer to btu_hcif_send_cmd. */
