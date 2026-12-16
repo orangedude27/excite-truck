@@ -467,7 +467,7 @@ struct IndexedLineNode {
     struct IndexedLineNode *next;   /* +0x14 next node in the ring */
 };
 
-void *findHighestIndexNode(void *arg0) {
+/* Return the node with the highest index/priority in a line's circular node list. */ void *findHighestIndexNode(void *arg0) {
     struct LineNode *node;
     struct LineNode *best;
 
