@@ -1108,7 +1108,7 @@ extern void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data);
 extern u8 lbl_80315CA0[];
 extern u8 lbl_80559060[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
-extern u8 lbl_803C0AD8[];
+extern u8 sBtaSys[];
 extern u8 lbl_8055DC80;
 extern u8 *lbl_80559038;
 extern void bta_hh_trace_dev_db(void);
@@ -1782,7 +1782,7 @@ extern void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout);
 #pragma pop
 
 extern unsigned char lbl_803C0A50[];
-extern unsigned char lbl_803C0AD8[];
+extern unsigned char sBtaSys[];
 extern void fn_80070F90(void *p_tle);
 
 

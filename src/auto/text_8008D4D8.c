@@ -1109,7 +1109,7 @@ extern void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data);
 extern u8 lbl_80315CA0[];
 extern u8 lbl_80559060[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
-extern u8 lbl_803C0AD8[];
+extern u8 sBtaSys[];
 extern u8 lbl_8055DC80;
 extern u8 *lbl_80559038;
 extern void bta_hh_trace_dev_db(void);
@@ -5546,7 +5546,7 @@ void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout) {
 #pragma pop
 
 extern unsigned char lbl_803C0A50[];
-extern unsigned char lbl_803C0AD8[];
+extern unsigned char sBtaSys[];
 void fn_80070F90(void *p_tle) {
     /* Remove a timer entry from the main BTU timer queue (btu_cb.timer_queue at lbl_803C0A50+0x40). */
     GKI_remove_from_timer_list((void *)(lbl_803C0A50 + 0x40), p_tle);
@@ -5575,14 +5575,14 @@ void bdAddrCopy(void *dst_addr, const void *src_addr) {
 
 /* Register a BTA system connection callback in the system control block's
  * prm_cb slot (offset 0x80), e.g. bta_dm_rm_cback for role management. */
-void fn_80071078(s32 callback) { *(s32 *)(lbl_803C0AD8 + 0x80) = callback; }
+void fn_80071078(s32 callback) { *(s32 *)(sBtaSys + 0x80) = callback; }
 
 /* Register the BTA DM compression callback in slot +0x88 of the system control block. */
-void fn_80071088(s32 callback) { *(s32 *)(lbl_803C0AD8 + 0x88) = callback; }
+void fn_80071088(s32 callback) { *(s32 *)(sBtaSys + 0x88) = callback; }
 
 /* Register the BTA system callback stored at offset 0x84 of the system control block. */
 void fn_80071098(s32 callback) {
-    #define sBtaSysCb lbl_803C0AD8
+    #define sBtaSysCb sBtaSys
     *(s32 *)(sBtaSysCb + 0x84) = callback;
     #undef sBtaSysCb
 }
@@ -5591,53 +5591,53 @@ typedef void (*tConnOpenCb)(u8, u8, u16);
 /* Notify registered BTA system connection-open callbacks (event 0) with the given id/app/peer. */
 void bta_sys_conn_open(s32 id, s32 app_id, s32 peer_addr) {
     typedef void (*tConnOpenCb2)(s32, s32, s32, s32);
-    tConnOpenCb2 *callbacks = (tConnOpenCb2 *)lbl_803C0AD8;
+    tConnOpenCb2 *callbacks = (tConnOpenCb2 *)sBtaSys;
     if (callbacks[0x80 / 4] != 0) callbacks[0x80 / 4](0, id, app_id, peer_addr);
-    callbacks = (tConnOpenCb2 *)lbl_803C0AD8;
+    callbacks = (tConnOpenCb2 *)sBtaSys;
     if (callbacks[0x84 / 4] != 0) callbacks[0x84 / 4](0, id, app_id, peer_addr);
-    callbacks = (tConnOpenCb2 *)lbl_803C0AD8;
+    callbacks = (tConnOpenCb2 *)sBtaSys;
     if (callbacks[0x88 / 4] != 0) callbacks[0x88 / 4](0, id, app_id, peer_addr);
 }
 
 void bta_sys_conn_open_8007116C(s32 connId, s32 param1, s32 param2) {
-    /* Notifies registered BTA system connection-open callbacks (at offsets 0x80/0x84/0x88 in lbl_803C0AD8) with event=1. */
+    /* Notifies registered BTA system connection-open callbacks (at offsets 0x80/0x84/0x88 in sBtaSys) with event=1. */
     typedef void (*tConnOpenCb2)(s32, s32, s32, s32);
-    tConnOpenCb2 *callbacks = (tConnOpenCb2 *)lbl_803C0AD8;
+    tConnOpenCb2 *callbacks = (tConnOpenCb2 *)sBtaSys;
     if (callbacks[0x80 / 4] != 0) callbacks[0x80 / 4](1, connId, param1, param2);
-    callbacks = (tConnOpenCb2 *)lbl_803C0AD8;
+    callbacks = (tConnOpenCb2 *)sBtaSys;
     if (callbacks[0x84 / 4] != 0) callbacks[0x84 / 4](1, connId, param1, param2);
-    callbacks = (tConnOpenCb2 *)lbl_803C0AD8;
+    callbacks = (tConnOpenCb2 *)sBtaSys;
     if (callbacks[0x88 / 4] != 0) callbacks[0x88 / 4](1, connId, param1, param2);
 }
 
-/* Notifies the BTA system callback registered at +0x84 in lbl_803C0AD8 with event code 5. */
+/* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 5. */
 void btaSysScoClose(void *arg0, void *arg1, void *arg2) {
     void (*callback)(int, void *, void *, void *) =
-        *(void (**)(int, void *, void *, void *))(lbl_803C0AD8 + 0x84);
+        *(void (**)(int, void *, void *, void *))(sBtaSys + 0x84);
     if (callback != 0)
         callback(5, arg0, arg1, arg2);
 }
 
-/* Notifies the BTA system callback registered at +0x84 in lbl_803C0AD8 with event code 6. */
+/* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 6. */
 void btaSysIdle(void *arg0, void *arg1, void *arg2) {
-    extern u8 lbl_803C0AD8[];
-    void (*callback)(s32, void *, void *, void *) = *(void (**)(s32, void *, void *, void *))(lbl_803C0AD8 + 0x84);
+    extern u8 sBtaSys[];
+    void (*callback)(s32, void *, void *, void *) = *(void (**)(s32, void *, void *, void *))(sBtaSys + 0x84);
     if (callback != 0) callback(6, arg0, arg1, arg2);
 }
 
-/* Notifies the BTA system callback registered at +0x84 in lbl_803C0AD8 with event code 7. */
+/* Notifies the BTA system callback registered at +0x84 in sBtaSys with event code 7. */
 void btaSysBusy(void *arg0, void *arg1, void *arg2) {
-    extern u8 lbl_803C0AD8[];
-    void (*callback)(s32, void *, void *, void *) = *(void (**)(s32, void *, void *, void *))(lbl_803C0AD8 + 0x84);
+    extern u8 sBtaSys[];
+    void (*callback)(s32, void *, void *, void *) = *(void (**)(s32, void *, void *, void *))(sBtaSys + 0x84);
     if (callback != 0) callback(7, arg0, arg1, arg2);
 }
 
 /* Initialize the BTA system control block: clear state, initialize the protocol timer,
  * record the owning GKI task id, and cache the configured trace level. */
 void bta_sys_init(void) {
-    memset(lbl_803C0AD8, 0, 0x8C);
-    fn_80071510(lbl_803C0AD8 + 0x68, 0x3E8, lbl_80559038[3]);
-    lbl_803C0AD8[0x7D] = fn_8006EB80();
+    memset(sBtaSys, 0, 0x8C);
+    fn_80071510(sBtaSys + 0x68, 0x3E8, lbl_80559038[3]);
+    sBtaSys[0x7D] = fn_8006EB80();
     lbl_8055DC80 = lbl_80559038[4];
 }
 
@@ -5645,7 +5645,7 @@ void bta_sys_init(void) {
 void bta_sys_event(BT_HDR *msg) {
     extern char lbl_80315010[];
     extern char lbl_80315024[];
-    extern u8 lbl_803C0AD8[];
+    extern u8 sBtaSys[];
     extern void fn_80070954(u32, void *, u16);
     extern void fn_80073A00(void);
     u8 subsystemId;
@@ -5654,15 +5654,15 @@ void bta_sys_event(BT_HDR *msg) {
     if (lbl_8055DC80 >= 4)
         fn_80070954(0x503, lbl_80315010, msg->event);
     subsystemId = msg->event >> 8;
-    /* lbl_803C0AD8+0x7E: system disabled flag */
-    if (lbl_803C0AD8[0x7E] != 0) {
+    /* sBtaSys+0x7E: system disabled flag */
+    if (sBtaSys[0x7E] != 0) {
         if (msg->event == 0x101)
             fn_80073A00();
         GKI_freebuf(msg);
         return;
     }
-    if (subsystemId < 0x1A && *(void **)(lbl_803C0AD8 + subsystemId * 4) != 0) {
-        void *handlerReg = *(void **)(lbl_803C0AD8 + subsystemId * 4);
+    if (subsystemId < 0x1A && *(void **)(sBtaSys + subsystemId * 4) != 0) {
+        void *handlerReg = *(void **)(sBtaSys + subsystemId * 4);
         shouldFree = ((u8 (*)(BT_HDR *))*(void **)handlerReg)(msg);
     } else if (lbl_8055DC80 >= 2) {
         fn_80070954(0x501, lbl_80315024, subsystemId);
@@ -5673,8 +5673,8 @@ void bta_sys_event(BT_HDR *msg) {
 
 void fn_8007141C(void) {
     /* BTA system timer tick: advance the protocol timer queue unless system timers are disabled. */
-    #define timersDisabled lbl_803C0AD8[0x7C] /* tBTA_SYS_CB.timers_disabled */
-    #define sPtimCb lbl_803C0AD8 + 0x68 /* &tBTA_SYS_CB.ptim_cb */
+    #define timersDisabled sBtaSys[0x7C] /* tBTA_SYS_CB.timers_disabled */
+    #define sPtimCb sBtaSys + 0x68 /* &tBTA_SYS_CB.ptim_cb */
     if (timersDisabled == 0) {
         ptim_timer_update((tPTIM_CB *)(sPtimCb));
     }
@@ -5684,24 +5684,24 @@ void fn_8007141C(void) {
 
 void fn_8007143C(u32 subsystemId, u32 callback) {
     // Register a subsystem's event callback in the BTA system control block's callback table.
-    ((u32 *)lbl_803C0AD8)[subsystemId & 0xFF] = callback;
+    ((u32 *)sBtaSys)[subsystemId & 0xFF] = callback;
 }
 
 void btaPostTaskMsg(void *msg) {
     /* Post msg to the BTA task's GKI mailbox: task id at +0x7D of the BTA
-     * system control block (lbl_803C0AD8), mailbox id at +2 of lbl_80559038. */
-    GKI_send_msg(lbl_803C0AD8[0x7D], lbl_80559038[2], msg);
+     * system control block (sBtaSys), mailbox id at +2 of lbl_80559038. */
+    GKI_send_msg(sBtaSys[0x7D], lbl_80559038[2], msg);
 }
 
 /* Stops a BTA system timer by removing the given timer-list entry from the
  * system control block's ptim queue (stopProtocolTimer stops the timer if it empties). */
 void fn_8007148C(s32 p_tle) {
-    stopProtocolTimer((void **)((u8 *)&lbl_803C0AD8 + 0x68), p_tle, &lbl_803C0AD8);
+    stopProtocolTimer((void **)((u8 *)&sBtaSys + 0x68), p_tle, &sBtaSys);
 }
 
 /* BTA system start timer: schedule p_tle with event 'type' after 'timeout' ms on the BTA system protocol timer. */
 void fn_8007146C(s32 p_tle, u16 type, s32 timeout) {
-    ptim_start_timer((tPTIM_CB *)((u8 *)&lbl_803C0AD8 + 0x68), (TIMER_LIST_ENT *)p_tle, type, timeout);
+    ptim_start_timer((tPTIM_CB *)((u8 *)&sBtaSys + 0x68), (TIMER_LIST_ENT *)p_tle, type, timeout);
 }
 
 /* Out-of-line tail call to BTM_CancelRemoteDeviceName(): abandons a pending
@@ -6167,7 +6167,7 @@ void fn_80073A1C(void) {
 void bta_dm_send_hci_reset(void) {
     u8 *buf;
 
-    lbl_803C0AD8[0x7E] = 1;
+    sBtaSys[0x7E] = 1;
     buf = GKI_getpoolbuf(2);
     if (buf != NULL) {
         fn_80085384(buf, 0);
@@ -12731,7 +12731,7 @@ void bta_sys_disable(void) {
     void *disableCallback;
     s32 index;
 
-    moduleSlot = (void **)&lbl_803C0AD8;
+    moduleSlot = (void **)&sBtaSys;
     for (index = 0; index < 0x1A; index++) {
         module = *moduleSlot;
         if (module != NULL) {
