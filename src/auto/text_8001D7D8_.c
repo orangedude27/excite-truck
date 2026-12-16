@@ -31,8 +31,8 @@ void initEffectDataBlock(int *effectData) {
     effectData[4] = -1;
 }
 
-/* Fill an info array from a handle via fn_8001D8B4 and return the array pointer. */
-/* Fill the grade-info block (current grade index and per-grade rank thresholds) from a grade record and return the block. */ /* Fill an 11-int grade info block from a looked-up grade record (via fn_8001D8B4) and return the block. */ int *readGradeInfo(int *info, void *gradeRecord) {
+/* Fill the grade-info block (current grade index and per-grade rank thresholds) from a grade record and return the block. */
+int *readGradeInfo(int *info, void *gradeRecord) {
     extern void fn_8001D8B4();
     fn_8001D8B4(info, gradeRecord);
     return info;
