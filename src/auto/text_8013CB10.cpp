@@ -2968,7 +2968,7 @@ extern "C" void fn_80142B78(void *, f32);
 extern "C" s32 fn_80142B94(s32, s32, s32);
 extern "C" s32 fn_80142BB4(RingBuf8013D2C4 *);
 extern "C" void *ringBufPushSlot(void *);
-extern "C" void *fn_80142C28(void *, void *);
+extern "C" void *nextArrayItemWrapped(void *, void *);
 extern "C" void initCarEntryFromModel(void *, u8 *);
 extern "C" u8 *fn_80142C9C(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
@@ -3015,7 +3015,7 @@ extern "C" void fn_80141574(char *arg0) {
                         if (*(u8 *)(*(u8 **)(e + 0x104) + 0x1E) != 0) {
                             switch (fn_8013CBC0(e, i)) {
                             case 1:
-                                *(void **)(e + 0x104) = fn_80142C28(self, *(void **)(e + 0x104));
+                                *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 break;
                             case 2: {
                                 void *r = ringBufPushSlot(self + 0xC0);
@@ -3024,7 +3024,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 *(void **)((u8 *)r + 8) = *(void **)(e + 0x104);
                                 *(s32 *)(e + 0x110) = *(s32 *)(e + 0x110) + 1;
                                 *(s32 *)(e + 0x10C) = *(s32 *)(e + 0x10C) + 1;
-                                *(void **)(e + 0x104) = fn_80142C28(self, *(void **)(e + 0x104));
+                                *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 s32 idx = fn_80142B94(fn_80142BB4((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
                                 fn_80142B78((void *)*(s32 *)(self + 0x274), *(f32 *)(tab + idx * 4));
                                 fn_80142B60((void *)*(s32 *)(self + 0x274));
@@ -3036,7 +3036,7 @@ extern "C" void fn_80141574(char *arg0) {
                             case 1: {
                                 fn_801429F0(e);
                                 *(f32 *)(e + 0x108) = fn_801429D0(fn_801429E0(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
-                                *(void **)(e + 0x104) = fn_80142C28(self, *(void **)(e + 0x104));
+                                *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 s32 c = *(s32 *)(e + 0xC);
                                 *(s32 *)(e + 0xC) = c + 1;
                                 if (isTimerRunning(e + 0xA8) == 0)
@@ -3073,9 +3073,9 @@ extern "C" void fn_80141574(char *arg0) {
                                     fn_80142B60((void *)*(s32 *)(self + 0x278));
                                     fn_80142104(e);
                                     void *np = (void *)((u8 *)base + n * 0x24);
-                                    *(void **)(e + 0x104) = fn_80142C28(self, np);
+                                    *(void **)(e + 0x104) = nextArrayItemWrapped(self, np);
                                 } else {
-                                    *(void **)(e + 0x104) = fn_80142C28(self, *(void **)(e + 0x104));
+                                    *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                     fn_80142B60((void *)*(s32 *)(self + 0x270));
                                 }
                                 f32 f2 = *(f32 *)(fn_801421C0(self) + 8);
@@ -3844,7 +3844,7 @@ extern "C" void *ringBufPushSlot(void *ringStruct) {
 /* Advance from `current` to the next 0x24-byte item in the array held by the
  * 0x14-byte entry selected by manager's table (+0x64) and index (+0x68),
  * wrapping back to the first item past the last one. */
-extern "C" void *fn_80142C28(void *manager, void *current) {
+extern "C" void *nextArrayItemWrapped(void *manager, void *current) {
     u8 *table = (u8 *)*(void **)((u8 *)manager + 0x64);
     s32 index = *(s32 *)((u8 *)manager + 0x68);
     u8 *entry = *(u8 **)(table + 4) + index * 0x14;
