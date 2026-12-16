@@ -112,7 +112,7 @@ void fn_8018C510(void);
 void __AXDSPInitCallback_801AFC38(void);
 void destroyVehiclePools(void);
 extern float sDirtyTruckParams[];
-extern float lbl_80434908[];
+extern float normalTruckParams[];
 extern float lbl_80434950[];
 extern float gCarTable[];
 extern unsigned char lbl_8055E4F4;
@@ -296,7 +296,7 @@ void fn_801819A0(void *dst, const float * __restrict arg1, void *arg2, float sca
 }
 float fn_80181A14(void *truck) {
 #define dirtyParams sDirtyTruckParams
-#define normalParams lbl_80434908
+#define normalParams normalTruckParams
     /* Scale the object's value at +0x2d8 by a tuning factor picked from the dirty or normal parameter table, based on the dirty flag at +0x259d. */
     float factor;
     if (*((unsigned char *)truck + 0x259d) != 0) factor = dirtyParams[6];
@@ -322,7 +322,7 @@ float fn_80181A48(void *arg0) {
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
 float fn_80181A94(void) {
 #define alternateParams lbl_80434950
-#define normalParams    lbl_80434908
+#define normalParams    normalTruckParams
     if (lbl_8055E4F4) return alternateParams[14];
     return normalParams[2];
 #undef normalParams
@@ -332,7 +332,7 @@ float fn_80181A94(void) {
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
 float fn_80181AC0(void) {
 #define alternateParams lbl_80434950
-#define normalParams    lbl_80434908
+#define normalParams    normalTruckParams
     if (lbl_8055E4F4) return alternateParams[15];
     return normalParams[3];
 #undef normalParams
