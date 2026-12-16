@@ -26,7 +26,7 @@ struct Fn801A6C14Dispatch {
 #pragma cplusplus reset
 
 extern float lbl_80562418;
-extern float lbl_8056241C;
+extern float secondsPerTick;
 extern double lbl_80562420;
 extern float lbl_80562428;
 extern float *getMoveBlendParams(void);
@@ -45,7 +45,7 @@ float fn_801A6370(float pos, float vel, float accel, float dt) {
 
 float ticksToSeconds(int arg0, int arg1) {
     int delta = arg0 - arg1;
-    return lbl_8056241C * (float)delta;
+    return secondsPerTick * (float)delta;
 }
 
 #pragma dont_inline on
@@ -53,7 +53,7 @@ float ticksToSeconds(int arg0, int arg1) {
 float tickGapToTime(int endTick, int startTick) {
     /* Elapsed time between two tick stamps: ticksToSeconds turns the gap into
        seconds on one time base, then this rescales onto the spline's time base. */
-    return (lbl_80562428 * ticksToSeconds(endTick, startTick)) / lbl_8056241C;
+    return (lbl_80562428 * ticksToSeconds(endTick, startTick)) / secondsPerTick;
 }
 #pragma scheduling on
 #pragma dont_inline off
