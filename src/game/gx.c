@@ -700,7 +700,7 @@ void initGraphicsSubsystem(void) {
     extern void fn_802CF830(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void fn_80127468(void), initializeVI(void), setHeapPendingSize(int), selectHeapRing(void);
     extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
-    extern void HomeMenu_endFrame(void), fn_802DACD4(void), fn_802D9C18(void), BoneHandleAlloc_init(void);
+    extern void HomeMenu_endFrame(void), fn_802DACD4(void), registerAIDmaAndPowerCallbacks(void), BoneHandleAlloc_init(void);
     extern void fn_802CFF5C(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
@@ -757,7 +757,7 @@ void initGraphicsSubsystem(void) {
     fn_80127468();
     ((void (*)(void))gxRegisterResetCallback)();
     fn_802DACD4();
-    fn_802D9C18();
+    registerAIDmaAndPowerCallbacks();
     viSetPreRetraceCallback((int)fn_802CF10C);
     fn_80127468();
     BoneHandleAlloc_init();
