@@ -14,7 +14,7 @@ extern float lbl_80562458;
 extern const float lbl_80562468;
 extern float lbl_8056246C;
 extern int isKeyPressed(unsigned char);
-extern float lbl_80562470;
+extern float inputPressThreshold;
 extern char lbl_8055A850;
 extern void *findInputBinding(const char *);
 extern int gControllerConfig[]; /* 4 controller configs of 0x64 bytes, reset by the caller's flag */
@@ -1169,7 +1169,7 @@ int fn_801A8A10(void *arg0)
 #pragma dont_inline isControlValuePressed
 /* Return 1 when the control value from getInputValue exceeds the 0.2 press threshold. */
 int isControlValuePressed(void) {
-#define PRESS_THRESHOLD lbl_80562470  /* 0.2f */
+#define PRESS_THRESHOLD inputPressThreshold  /* 0.2f */
     return getInputValue() > PRESS_THRESHOLD;
 #undef PRESS_THRESHOLD
 }
