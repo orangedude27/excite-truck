@@ -149,7 +149,7 @@ char isFixedViewMode(void) {
     return gFixedViewMode;
 }
 
-void fn_801EA478(s32 playerIndex) {
+void updateCameraProjectionFromProgress(s32 playerIndex) {
     /* Reads this player's current progress value (left in f1) and updates the scene state with it. */
     f32 progress = fn_801E8738(playerIndex);
     refreshCameraProjection(playerIndex, progress);

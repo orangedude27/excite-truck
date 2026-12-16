@@ -3805,7 +3805,7 @@ extern char lbl_8055AB18[], lbl_8055AB20[], lbl_8055AB24[], lbl_8055AB28[], lbl_
 extern char lbl_8055A964[], lbl_8055A968[], lbl_8055A974[], lbl_8055A984[], lbl_8055A98C[];
 extern void *fn_801E8718(s32);
 extern void DrawList_loadMatrix(void *);
-extern void fn_801EA478(s32);
+extern void updateCameraProjectionFromProgress(s32);
 extern void drawSphereAt(void *, s32, f32);
 extern void invalidateIndex(void *);
 extern f32 getGroundHeightAt(void *, f32, f32);
@@ -3982,7 +3982,7 @@ void fn_801CA67C(void)
     if ((u8) lbl_8055E83A != 0) fn_801C9830();
     if (sTimelineEntryCount > 0 && lbl_8055E828 < sTimelineEntryCount) {
         DrawList_loadMatrix(fn_801E8718(0));
-        fn_801EA478(0);
+        updateCameraProjectionFromProgress(0);
         copy = *(DebugTimelineEntry *) ((char *)(s32) sTimelineEntryTable + lbl_8055E828 * 0x30c);
         switch (copy.mode) {
         case 4:
