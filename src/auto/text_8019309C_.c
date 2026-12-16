@@ -173,7 +173,7 @@ int assignCarToDriverSlot(void *player, int slotIndex, signed char value) {
     return applied;
 }
 
-u8 fn_801930DC(void *unused, int slotIndex) {
+u8 getSlotDriverMode(void *unused, int slotIndex) {
     void *entry;
 
     /* Read the +0x2FD marker of the racer registered at slotIndex, if active. */
@@ -3280,11 +3280,11 @@ void fn_8019743C(AIDriver *o, void *arg1) {
                     sw=(sw>>1)&1;
                     if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
                     fw=side->carId;
-                    md=((int (*)(void *, int))fn_801930DC)(o,fw);
+                    md=((int (*)(void *, int))getSlotDriverMode)(o,fw);
                     fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,fw,md)==0;
                 } else {
-                    if((sw&2) && ((int (*)(void *, int))fn_801930DC)(o,o->primarySide.data.carId)) { sw=1; md=1; }
-                    else if((sw&1) && ((int (*)(void *, int))fn_801930DC)(o,o->secondarySide.data.carId)) {sw=0; md=1;}
+                    if((sw&2) && ((int (*)(void *, int))getSlotDriverMode)(o,o->primarySide.data.carId)) { sw=1; md=1; }
+                    else if((sw&1) && ((int (*)(void *, int))getSlotDriverMode)(o,o->secondarySide.data.carId)) {sw=0; md=1;}
                     else {sw=1;md=0;}
                     if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
                     fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,side->carId,md)==0;
