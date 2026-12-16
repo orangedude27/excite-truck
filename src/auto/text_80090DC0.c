@@ -448,7 +448,7 @@ extern void fn_8007F588(s8);
 extern void btm_sco_init_defaults(void);
 
 extern void BTM_SendHciReset(void (*)(void));
-extern void fn_80085384(u8 *, u8);
+extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
@@ -6170,7 +6170,7 @@ void bta_dm_send_hci_reset(void) {
     sBtaSys[0x7E] = 1;
     buf = GKI_getpoolbuf(2);
     if (buf != NULL) {
-        fn_80085384(buf, 0);
+        btsndHcicWriteScanEnable(buf, 0);
     }
     BTM_SendHciReset(fn_80073A1C);
 }
@@ -10029,7 +10029,7 @@ after_win:
     if (cmdBuf == 0) goto no_buf_scan;
     if (*(u16 *)(btmControlBlock + 0x169A) != 0) scanEnable |= 2;
     *(u16 *)(btmControlBlock + 0x1698) = (u16)discoverMode;
-    fn_80085384(cmdBuf, scanEnable);
+    btsndHcicWriteScanEnable(cmdBuf, scanEnable);
     goto after_scan;
 no_buf_scan:
     return 3;
@@ -10132,7 +10132,7 @@ done:
 }
 
 extern u8 lbl_8031637C[];
-extern void fn_80085384(u8 *, u8);
+extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 tBTM_STATUS BTM_SetConnectability(UINT16 page_mode, UINT16 window, UINT16 interval) {
     /* Sets BR/EDR page scan connectability (mode 0/1), updating page scan
@@ -10190,7 +10190,7 @@ after_first_error:
         if (*(u16 *)(btmCb + 0x1698) != 0)
             scanEnable |= 1;
         *(u16 *)(btmCb + 0x169A) = (u16)connectableMode;
-        fn_80085384(cmdBuf, scanEnable);
+        btsndHcicWriteScanEnable(cmdBuf, scanEnable);
         goto done;
 no_buffer_second:
         return 3;
@@ -16619,7 +16619,7 @@ void btsndHcicWritePageTimeout(void *cmdBuf, u16 pageTout) {
 /* Builds an HCI Write_Scan_Enable command (opcode 0x0C1A) in a caller-supplied
    BT_HDR buffer: one-byte parameter carrying the scan-enable bitmask, then sends
    it with btu_hcif_send_cmd. */
-void fn_80085384(u8 *pCmdBuf, u8 scanEnable) {
+void btsndHcicWriteScanEnable(u8 *pCmdBuf, u8 scanEnable) {
     *(u16 *)(pCmdBuf + 2) = 4;
     *(u16 *)(pCmdBuf + 4) = 0;
     pCmdBuf[8] = 0x1A;

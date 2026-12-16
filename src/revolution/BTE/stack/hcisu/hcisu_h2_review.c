@@ -79,7 +79,7 @@ typedef struct bta_sys_cb_t {
 
 extern bta_sys_cb_t bta_sys_cb;
 extern void* GKI_getpoolbuf(u16 pool);
-extern void fn_80085384(void* p_buf, u8 scan_enable);
+extern void btsndHcicWriteScanEnable(void* p_buf, u8 scan_enable);
 extern void fn_80073A1C(void);
 extern void BTM_SendHciReset(void (*callback)(void));
 
@@ -89,7 +89,7 @@ void bta_dm_send_hci_reset(void) {
     bta_sys_cb.events_disabled = TRUE;
 
     if ((p_buf = GKI_getpoolbuf(2)) != NULL) {
-        fn_80085384(p_buf, 0);
+        btsndHcicWriteScanEnable(p_buf, 0);
     }
 
     BTM_SendHciReset(fn_80073A1C);

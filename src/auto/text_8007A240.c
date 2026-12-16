@@ -448,7 +448,7 @@ extern void fn_8007F588(s8);
 extern void btm_sco_init_defaults(void);
 
 extern void BTM_SendHciReset(void (*)(void));
-extern void fn_80085384(u8 *, u8);
+extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void RFCOMM_Init(void);
 extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
@@ -2641,7 +2641,7 @@ extern void fn_80085DF4(void *, UINT8);
 extern u8 btmIsDeviceUp(void);
 
 extern u8 lbl_8031637C[];
-extern void fn_80085384(u8 *, u8);
+extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 
 extern u8 lbl_803163D0[];
@@ -3351,7 +3351,7 @@ extern s32 btsnd_hcic_switch_role_8008515C(BD_ADDR bdAddr, UINT8 role);
 extern void btsndHcicWritePageTimeout(void *cmdBuf, u16 pageTout);
 
 
-extern void fn_80085384(u8 *pCmdBuf, u8 scanEnable);
+extern void btsndHcicWriteScanEnable(u8 *pCmdBuf, u8 scanEnable);
 
 
 extern void btsndHcicWritePageScanActivity(u8 *cmdBuf, u16 interval, u16 window);
