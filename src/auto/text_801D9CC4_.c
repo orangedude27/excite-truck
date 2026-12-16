@@ -384,7 +384,7 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     return 0;
 }
 
-int fn_801DA688(void *player) {
+int isAtPathStart(void *player) {
     /* Return whether a path-bearing object's current time (+0xC) is at or before
      * zero, or false when it has no path (+4). */
     if (*(void **)((char *)player + 4) != 0)

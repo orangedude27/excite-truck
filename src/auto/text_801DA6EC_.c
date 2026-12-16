@@ -373,7 +373,7 @@ extern int fn_801DA294(int, void *, float *, float *);
 extern void setNodeTransformAndVectors(int, void *, float *, float *);
 extern float queryGroundHeight(float, float);
 extern int hasReachedPathEnd(int);
-extern int fn_801DA688(int);
+extern int isAtPathStart(int);
 #pragma push
 #pragma scheduling invalid_target
 /* Advance each active pathman slot: step its timer, sample and scale its bounds, write them back, and retire finished slots. */ void updatePathmanSlots(void *space) {
@@ -420,7 +420,7 @@ extern int fn_801DA688(int);
                 else
                     slot[0x18] = 0;
             }
-        } else if (fn_801DA688(*(int *)(slot + 0x28)) != 0 && slot[0x19] == 0) {
+        } else if (isAtPathStart(*(int *)(slot + 0x28)) != 0 && slot[0x19] == 0) {
             slot[0x18] = 0;
         }
     }
