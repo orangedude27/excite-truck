@@ -2236,7 +2236,7 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
 #define RES_TOC_EXT_PATH ((char *)&lbl_805599E0)  // ".toc"
 
 struct ResTocMount {  // one resource set whose load is in flight, 0x50 bytes
-    void *poolNext;   // 0x00: next node of the pool list it is on, free or in use (fn_8012E460)
+    void *poolNext;   // 0x00: next node of the pool list it is on, free or in use (allocResTocMountNode)
     ResTocMount *next;
     s32 uses;         // 0x08: times this set has been asked for (queueResourceSetTocLoad)
     char name[0x40];  // 0x0C: resource set name, e.g. "tracks"
@@ -2251,7 +2251,7 @@ struct ResTocMountList {
 struct ResTocNodePool {  // the manager's fixed pool of mount nodes, at +0x8
     ResTocMount *nodes;    // +0x00: the node array (the manager's own storage)
     s32 capacity;          // +0x04: how many nodes it holds (0x20)
-    ResTocMount *inUse;    // +0x08: nodes handed out, chained at poolNext (fn_8012E460)
+    ResTocMount *inUse;    // +0x08: nodes handed out, chained at poolNext (allocResTocMountNode)
     ResTocMount *freeList; // +0x0C: nodes up for grabs, chained at poolNext
 };
 
@@ -2495,7 +2495,7 @@ extern "C" s32 getLoadState(s32);
 extern "C" void *popQueueFront(void *);
 extern "C" void restartQueuedResourceLoad(void *, s32);
 extern "C" void waitForResLoadQueue(void *);
-extern "C" void *fn_8012E460(void *);
+extern "C" void *allocResTocMountNode(void *);
 extern "C" s32 readListSlot(s32 *);
 extern "C" const char lbl_8032ACE0[];
 #pragma use_lmw_stmw off
@@ -2522,10 +2522,10 @@ extern "C" void queueResourceSetTocLoad(s32 setName) {
     }
     if (alreadyMounted != 0) goto check;
     Abend_Log(lbl_8032ACE0, (const char *)setName);
-    mountNode = (ResTocMount *)fn_8012E460((ResTocNodePool *)&tocManager->pool);
+    mountNode = (ResTocMount *)allocResTocMountNode((ResTocNodePool *)&tocManager->pool);
     if (mountNode == 0) {
         waitForResLoadQueue(tocManager);
-        mountNode = (ResTocMount *)fn_8012E460((ResTocNodePool *)&tocManager->pool);
+        mountNode = (ResTocMount *)allocResTocMountNode((ResTocNodePool *)&tocManager->pool);
     }
     if (mountNode == 0) goto check;
     initResTocMount(mountNode, (const char *)setName, (s32)loadTocFile(&tocManager->unk_0x4, (const char *)setName));
@@ -2800,7 +2800,7 @@ check_status:
 #undef REQ_NAME_INDEX
 }
 
-extern "C" void *fn_8012E460(void *poolHeader) {
+extern "C" void *allocResTocMountNode(void *poolHeader) {
     ResTocNodePool *pool = (ResTocNodePool *)poolHeader;
     ResTocMount *node = pool->freeList;
     ResTocMount *result = 0;
