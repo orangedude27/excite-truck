@@ -647,7 +647,7 @@ extern "C" void drawPlayerScene(void) {
     extern void stepSceneFrame(void *, long);
     extern void DrawList_setViewport(long, long, long, long);
     extern void DrawList_loadMatrix(void *);
-    extern void fn_802C2C64(long);
+    extern void setSplitScreenRegionCopyValue(long);
     extern void fn_80203EC0(void);
     extern void beginModelBatch(void);
     extern void submitModelBatch(void);
@@ -698,7 +698,7 @@ extern "C" void drawPlayerScene(void) {
     DrawList_setViewport(viewportLeft, viewportTop, viewportRight, viewportBottom);
     DrawList_loadMatrix(drawList);
     GetPlayerCameraFloat54(-1);
-    fn_802C2C64((long)(*(void * volatile *)&CurrentPlayerIndex));
+    setSplitScreenRegionCopyValue((long)(*(void * volatile *)&CurrentPlayerIndex));
     stepSceneFrame(drawList, 0);
     fn_80203EC0();
     beginModelBatch();
