@@ -658,7 +658,7 @@ extern "C" void drawPlayerScene(void) {
     extern void drawEffectDebugOverlay(void);
     extern void drawDebugOverlayPass(void);
     extern void fn_80203EF4(void);
-    extern void fn_80203EC4(void);
+    extern void bindShadowMapTexture(void);
     extern void drawPlayerEffects(long);
     extern void *CurrentPlayerIndex;
     extern long sScreenWidth, sScreenHeight;
@@ -724,7 +724,7 @@ extern "C" void drawPlayerScene(void) {
     drawEffectDebugOverlay();
     drawDebugOverlayPass();
     fn_80203EF4();
-    fn_80203EC4();
+    bindShadowMapTexture();
     drawPlayerEffects(0);
     drawCourseModel();
     {

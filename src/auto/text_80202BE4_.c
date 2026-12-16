@@ -16,7 +16,7 @@ typedef struct {
 void releaseTextureHandle(s32* arg0);
 void releaseCachedResources(void);
 void setupCarPreviewScreen(void);
-void fn_80203EC4(void);
+void bindShadowMapTexture(void);
 extern void releaseTextureRef(s32);
 extern void freeTextureSlot(void);
 extern void Texture_BindShadowMap(s32);
@@ -805,7 +805,7 @@ void fn_80203EC0(void) {
 /* When scene state (lbl_8055ED14) equals 2 -- fn_80202BE4 is false for that value
  * -- resolve the shadow/SWL map's texture-slot record via Texture_BindShadowMap.
  * sShadowMapTexture is that map's texture-slot index. */
-void fn_80203EC4(void) {
+void bindShadowMapTexture(void) {
     if (fn_80202BE4() == 0) {
         Texture_BindShadowMap(sShadowMapTexture);
     }
