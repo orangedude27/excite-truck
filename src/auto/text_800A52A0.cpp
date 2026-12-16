@@ -877,7 +877,7 @@ public:
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern "C" int fn_800A6048();
+extern "C" int resourceManagerInit();
 extern "C" s32 releaseResourceSlot(void *);
 s32 fn_800B75C4(void);
 void fn_800C4BD0(void) __attribute__((noreturn));
@@ -933,8 +933,8 @@ extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 sColonChar;
 
 extern "C" void fn_800A5954(void) {
-    /* Wrapper: fn_800A6048 zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
-    fn_800A6048();
+    /* Wrapper: resourceManagerInit zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
+    resourceManagerInit();
 }
 
 extern "C" s32 getDeviceValue(void *);
@@ -1368,7 +1368,7 @@ extern "C" u8 resourceManagerState[];
 extern "C" u8 resourceLoadBuffer[];
 /* Initialize the global resource-manager state: zero its 0xA2C-byte state
  * buffer resourceManagerState with a memset-style clear, then report success. */
-extern "C" int fn_800A6048(void) {
+extern "C" int resourceManagerInit(void) {
     vfMemset((const char *)&resourceManagerState, 0, 0xA2C);
     return 0;
 }

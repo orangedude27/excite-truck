@@ -827,7 +827,7 @@ public:
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern "C" int fn_800A6048();
+extern "C" int resourceManagerInit();
 extern "C" s32 releaseResourceSlot(void *);
 s32 fn_800B75C4(void);
 void fn_800C4BD0(void) __attribute__((noreturn));
@@ -957,7 +957,7 @@ static inline s32 fn_800ACDF8ClearPage(void *arg0, s32 arg1) {
 }
 extern "C" u8 resourceManagerState[];
 extern "C" u8 resourceLoadBuffer[];
-extern "C" int fn_800A6048(void);
+extern "C" int resourceManagerInit(void);
 
 
 extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord);
