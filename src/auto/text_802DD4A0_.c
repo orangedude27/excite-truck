@@ -136,14 +136,14 @@ void initSplitScreenRegions(int numRegions) {
     *(unsigned char *)((char *)cachedBlurTexture + 0x4D) = 0;
 }
 
-void fn_802DD738(int index, float value) {
+void setSplitRegionCopyValue(int index, float value) {
     /* Set the +0x20 field of the index-th 0x24-byte entry in the texture-copy cache table. */
     *(float *)((char *)splitRegionTable + (index * 0x24) + 0x20) = value;
 }
 
 void fn_802DD750(void) {
     /* Empty no-op in the split-screen view-region / texture-copy cache group,
-       sitting between fn_802DD738 (cache write) and fn_802DD754.  When reached
+       sitting between setSplitRegionCopyValue (cache write) and fn_802DD754.  When reached
        through the fn_802C2C68 tail-call wrapper the caller's arguments are
        ignored and nothing changes; compiles to a bare 'blr'. */
 }
@@ -218,7 +218,8 @@ extern float lbl_805650A8,lbl_805650AC,lbl_805650B0,lbl_805650B4;
 extern float lbl_805650B8,lbl_805650BC,lbl_805650C0,lbl_805650C4;
 extern void GXSetArray(unsigned int,void *,unsigned int);
 extern void GXBegin(unsigned char,unsigned char,unsigned short);
-#pragma scheduling invalid_target
+#pragma push
+#pragma processor 750
 void fn_802DD898(void *arg0, float farg0, float farg1)
 {
   register float scale = lbl_805650A8;
@@ -313,7 +314,7 @@ void fn_802DD898(void *arg0, float farg0, float farg1)
   v[(i * 6) + 1] = (*((float *) (((char *) box) + 0x8))) + ((yh - (*((float *) (((char *) box) + 0x8)))) * t97);
   v[(i * 6) + 2] = z;
   uh = (*((float *) (((char *) box) + 0x14))) - f31;
-  v[(i * 6) + 3] = ((*((float *) (((char *) box) + 0x10))) + f31) + ((uh - ((*((float *) (((char *) box) + 0x10))) + f31)) * t09);
+  v[(i * 6) + 3] = ((*((float *) (((char *) box) + 0x10))) + f31) + ((uh - ((*((float *) (((char *) box) + 0x10))) + f31)) * t97);
   vh = (*((float *) (((char *) box) + 0x1C))) - f30;
   vl = (*((float *) (((char *) box) + 0x18))) + f30;
   v[(i * 6) + 4] = vl + ((vh - vl) * t97);
@@ -649,7 +650,7 @@ void fn_802DD898(void *arg0, float farg0, float farg1)
     goto __repair_rows;
   }
 }
-#pragma scheduling on
+#pragma pop
 void fn_802DE774(void) {
     /* Clear the texture-copy cache by resetting its valid-entry count to zero. */
 #define gTexCopyCache splitRegionTable
