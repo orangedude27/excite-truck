@@ -162,18 +162,18 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
 }
 #pragma processor reset
 #pragma scheduling invalid_target
-int isSupportedCameraMode(int mode) {
+/* Return 1 when cameraMode is one of the supported camera modes {4, 5, 6, 8, 23}, else 0. */ int isSupportedCameraMode(int cameraMode) {
     /* Nonzero if mode is one of the supported values {4, 5, 6, 8, 23}:
        the bit at index mode-4 is set in the mask 0x80017. */
-    unsigned int modeBit = mode - 4;
-    int isValid = 0;
-    if (modeBit > 0x13)
+    unsigned int bitIndex = cameraMode - 4;
+    int isSupported = 0;
+    if (bitIndex > 0x13)
         goto done;
-    if (!((1U << modeBit) & 0x80017))
+    if (!((1U << bitIndex) & 0x80017))
         goto done;
-    isValid = 1;
+    isSupported = 1;
 done:
-    return isValid;
+    return isSupported;
 }
 #pragma scheduling on
 
