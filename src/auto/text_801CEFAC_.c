@@ -45,7 +45,7 @@ void startReplayPlayback(void) {
     sReplayPlayback = 1;
 }
 #pragma scheduling on
-void fn_801CF01C(void) {
+void endReplayPlayback(void) {
     /* Log that cutscene replay playback ended and clear the in-playback flag. */
     char *message;
     message = sLogReplayEnd;
