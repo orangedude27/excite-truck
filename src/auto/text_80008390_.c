@@ -514,7 +514,7 @@ void updateReplayOverlay(s32 inputAction) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 isSoundTestModeCommand(s32 command) {
+/* Sound-test command filter: true for the audio-mode commands 2..5 and command 0x15, which the sound-test input handler must not gate on the repeat-rate filter. */ s32 isSoundTestModeCommand(s32 command) {
     /* Sound-test command filter: true for 0x15 and the 2..5 audio-mode/flag commands. */
     switch (command) {
     case 0x15:
