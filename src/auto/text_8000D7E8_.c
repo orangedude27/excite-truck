@@ -5,6 +5,6 @@ extern char gStaticDtorRecord[4];
 extern void fn_8000D838(void *record);
 /* Register gStaticDtorRecord as a static-destructor record (see fn_8000D838) so
  * its destructor runs at shutdown. */
-void fn_8000D7E8(void) {
+void registerDtor_8055D428(void) {
     fn_8000D838(gStaticDtorRecord);
 }
