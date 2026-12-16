@@ -168,7 +168,7 @@ void *getEventContestEntry(int eventId, int contestIndex) {
 extern void *getContestSlotEntry();
 extern char *getEveRecord(int);
 extern const char *getRaceEventDisplayName(int);
-extern int fn_80012938(float);
+extern int classifyAboveThreshold(float);
 extern volatile float lbl_80560358;
 /* Look up the display name for the current contest record's event type
  * (field +0x8); the lookup logs a message for unknown IDs. */
@@ -180,7 +180,7 @@ void getCurrentEventName(void) {
 
 #pragma dont_inline on
 /* Classifies value against the 16.0 threshold: 2 when above it, 1 otherwise. */
-int fn_80012938(float value) {
+int classifyAboveThreshold(float value) {
     if (value > kClassifyThreshold) {
         return 2;
     }
@@ -188,12 +188,12 @@ int fn_80012938(float value) {
 }
 #pragma dont_inline reset
 
-#pragma dont_inline fn_80012938
+#pragma dont_inline classifyAboveThreshold
 void classifyCurrentEventValue(void) {
     /* Look up the data record tied to the first contest entry's event id, then
        classify the record's float field at 0x78 against the threshold. */
     char *record = getEveRecord(*(int *)((char *)getContestSlotEntry() + 4));
-    fn_80012938(*(float *)(record + 0x78));
+    classifyAboveThreshold(*(float *)(record + 0x78));
 }
 
 #pragma use_lmw_stmw off
