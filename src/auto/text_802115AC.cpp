@@ -2961,8 +2961,9 @@ extern "C" void widgetWrapperPress(void *wrapper) {
 extern "C" s32 widgetWrapperOnMessage(void *, s32);
 #pragma scheduling invalid_target
 extern "C" s32 widgetWrapperRelease(void *arg0, s32 arg1) {
-    /* Widget wrapper: clear the +0x19 flag, propagate +0x1A into +0x234, then
-     * tailcall vf18 (vtable slot 0x50) on the widget at +0x244 and return its status. */
+    /* Widget-wrapper release hook: clear the pressed flag (+0x19), mark the widget
+       dirty when its layout option (+0x1A) is set, then forward vf18 (vtable slot
+       0x50) to the wrapped widget at +0x244 and return its status. */
     u8 *wrapper = (u8 *)arg0;
     wrapper[0x19] = 0;
     if (wrapper[0x1A] != 0) {
