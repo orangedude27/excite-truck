@@ -2146,17 +2146,17 @@ public:
 
 #pragma cplusplus off
 #pragma small_data off
-void resetDebugHoverState(void) {
+/* Per-frame reset of the debug viewer's text highlight: empty the hovered-name buffer, and the selected-name buffer too unless the UI is holding a selection (flag bit 0 at +0xC). */ void resetDebugHoverState(void) {
     /* Clear the shared UI state's secondary name filter (str2); clear its
      * primary filter (str1) too unless the flag bit at +0xC is set. */
-    s8 zero = 0;
-    s8 value = (s8)((Struct804BFF80 *)&gDebugInputState)->str1[0];
-    ((Struct804BFF80 *)&gDebugInputState)->str2[0] = zero;
-    if (value == 0)
+    s8 emptyStringByte = 0;
+    s8 selectedNameChar = (s8)((Struct804BFF80 *)&gDebugInputState)->str1[0];
+    ((Struct804BFF80 *)&gDebugInputState)->str2[0] = emptyStringByte;
+    if (selectedNameChar == 0)
         return;
     if (((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1)
         return;
-    ((Struct804BFF80 *)&gDebugInputState)->str1[0] = zero;
+    ((Struct804BFF80 *)&gDebugInputState)->str1[0] = emptyStringByte;
 }
 s32 fn_802B8728(void) {
     /* Registered update-check callback: true while the state byte at gDebugInputState+0x34 is zero. */
