@@ -494,7 +494,7 @@ extern s32 isDeitySlotPcarRecord(s32);
     return 1;
 }
 #pragma cplusplus reset
-s32 fn_801B0F18(void) {
+s32 getPlayerDeityRequestValue(void) {
     /* Return the +0x4C value field of the deity/AI-truck slot selected by
      * getVehicleSlotIndex() out of the 0x80-byte-slot table sDeitySlotTable. */
     return *(s32 *)((u8 *)sDeitySlotTable + (getVehicleSlotIndex() << 7) + 0x4C);
@@ -558,7 +558,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
     if (isResource == 0) {
         if (reserveDeityRank(itemIndex, &value) != 0) {
             s32 found = 0;
-            void *thresholdObject = (void *)((s32 (*)(s32))fn_801B0F18)(0);
+            void *thresholdObject = (void *)((s32 (*)(s32))getPlayerDeityRequestValue)(0);
             s32 threshold = *(s32 *)((u8 *)thresholdObject + 0x10);
             void *node = state.head;
             for (; ((s32 (*)(void *, void *))marchRayUntilHit)(node, (u8 *)node + 8) != 0; node = *(void **)((u8 *)node + 0x14)) {
