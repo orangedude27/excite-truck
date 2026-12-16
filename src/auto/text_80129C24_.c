@@ -84,7 +84,7 @@ void initRngSlot(int slotIndex) {
 }
 
 #pragma dont_inline on
-int randomIntInRange(int slot, int min, int max) {
+/* Draw a random integer in [min, max) from RNG slot `slot`. */ int randomIntInRange(int slot, int min, int max) {
     /* Draw a random integer in [min, max) from RNG slot `slot`. */
     return min + randomInt(slot, max - min);
 }
