@@ -507,7 +507,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
 
 /* Tears down the terrain morph ("wl model") system: releases the wlmap model,
  * then frees the morph-group list and the oml model-set list. */
-void teardownWlModelSystem(void) {
+/* Release the wlmap model, then free the morph-group list and the oml model-set list. */ void teardownWlModelSystem(void) {
     MRModel_ReleaseModel(wlMapModel);
     freeMorphGroupList((int *)&morphGroupList);
     freeOmlModelSetList((int *)&omlList);
