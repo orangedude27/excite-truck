@@ -303,7 +303,7 @@ void fn_80149210(int *object) {
 }
 
 extern s32 lbl_8055E240;
-extern f32 sTwoPlayerLayoutValue, lbl_80561718;
+extern f32 sTwoPlayerLayoutValue, sDefaultLayoutValue;
 #pragma cplusplus on
 /* Return the color source's packed color with each RGB byte reduced to 7 bits (high bit cleared). */ extern "C" s32 getColor7Bit(Dummy_80149274 *colorSource) {
     /* Return the source's packed color with the high bit cleared on each of the
@@ -4820,7 +4820,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
 /* Returns a mode-dependent tuning value: 5.0 when the record count is 2, 9.0 otherwise. */
 f32 fn_8015454C(void) {
     if (getRecordEntryCount() == 2) return sTwoPlayerLayoutValue;
-    return lbl_80561718;
+    return sDefaultLayoutValue;
 }
 
 /* BetaRace: log each car's race score ("  car %d scored %d") and copy it into the
