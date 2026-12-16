@@ -10254,7 +10254,7 @@ extern "C" void *gTabItemBoxVtable[];
 extern "C" void releaseFontBlock(void *);
 extern "C" void drawBoxBackground(s32, f32, f32, f32, f32);
 extern "C" f64 lbl_805634B8;
-extern "C" void fn_80229A94(void *self) {
+extern "C" void pressWidgetAndNotify(void *self) {
     /* Mark the object active (and flag +0x234 when the +0x1A option is set), then dispatch Call with the two stored arguments. */
     register u32 one = 1;
     *(u8 *)((u8 *)self + 0x19) = one;
