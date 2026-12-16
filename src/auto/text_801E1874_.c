@@ -329,7 +329,7 @@ extern "C" void applyWeatherCarFloats(void *raceState) {
     }
 }
 #pragma pop
-int *getWeatherState(void) {
+/* Return the weather state block, loading the level's weather parameters on first use. */ int *getWeatherState(void) {
     /* Return the weather state, loading the level's weather parameters on first use. */
     if ((unsigned char)gWeatherLoaded == 0)
         loadWeatherState();
