@@ -53,7 +53,7 @@ struct ModelIdList {
 };
 
 extern int lbl_8055B410;
-extern int lbl_8055ECD4;
+extern int gModPoolRadiusSingleRacer;
 extern int GetRacerCount(void);
 extern int isResourceRegistered(void);
 extern int mrModelCreateFromPath(int, int, int);
@@ -64,7 +64,7 @@ extern int mrModelCreateFromPath(int, int, int);
 int getModPoolSearchRadius(void) {
     int racerCount = GetRacerCount();
     if (racerCount == 1) {
-        return lbl_8055ECD4;
+        return gModPoolRadiusSingleRacer;
     }
     return lbl_8055B410;
 }
@@ -169,7 +169,7 @@ void fn_802023D4(void) {
     void *buffer;
 
     config = lbl_8033B9F8;
-    lbl_8055ECD4 = 7;
+    gModPoolRadiusSingleRacer = 7;
     state = lbl_804888B8;
     manager = getValueFile(config);
     interface = ((Manager *)manager)->get(config + 0x10);
