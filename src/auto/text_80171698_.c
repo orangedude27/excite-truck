@@ -205,21 +205,20 @@ extern f32 lbl_80561A30;
     }
 }
 #pragma pop
-/* TriggerMaster reset: clear the "already fired" byte (trigger+0x24) of every
- * trigger in the master's array so firePendingTriggers may fire them again.  The array
- * base is at +0x8 and the number of triggers in use at +0xC, each trigger being
- * 0x28 bytes. */
+/* Clear the "already fired" flag (trigger+0x24) of every trigger in the master's
+ * array so firePendingTriggers may fire them again.  The array base is at +0x8 and
+ * the number of triggers in use at +0xC, each trigger being 0x28 bytes. */
 void resetTriggerFiredFlags(void *triggerMaster) {
     #pragma scheduling invalid_target
-    int offset;
-    int count;
-    count = 0;
-    offset = 0;
-    while (count < *(int *)((char *)triggerMaster + 12)) {
+    int triggerOffset;
+    int triggerIndex;
+    triggerIndex = 0;
+    triggerOffset = 0;
+    while (triggerIndex < *(int *)((char *)triggerMaster + 12)) {
         unsigned char *triggers = *(unsigned char **)((char *)triggerMaster + 8);
-        count++;
-        triggers[offset + 0x24] = 0;
-        offset += 0x28;
+        triggerIndex++;
+        triggers[triggerOffset + 0x24] = 0;
+        triggerOffset += 0x28;
     }
 }
 
