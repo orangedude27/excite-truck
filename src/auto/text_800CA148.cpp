@@ -3897,7 +3897,7 @@ extern "C" void HomeButton_startRumble(void *controller);
 
 
 #pragma dont_inline on
-extern "C" void fn_800D15B4(void *controller);
+extern "C" void HomeButton_stopRumble(void *controller);
 
 #pragma dont_inline reset
 
@@ -5125,7 +5125,7 @@ extern "C" s32 transPaneName;
 extern "C" void updateHomeButtonPanes(void *homeButton, s32 slotStates);
 
 #pragma pop
-extern "C" void fn_800D15B4(void *);
+extern "C" void HomeButton_stopRumble(void *);
 extern "C" f32 lbl_80560DF8;
 extern "C" void updateHomeButtonPanes(void *, s32);
 extern "C" void fn_800C81F0(void *arg0, s32 arg1);
@@ -5183,12 +5183,12 @@ extern "C" void fn_800CA064(void) {
     }
 }
 
-extern "C" void fn_800D15B4(void*);
+extern "C" void HomeButton_stopRumble(void*);
 /* OSAlarm callback for the rumble-motor timeout: the alarm's user data is the
- * homebutton::Controller whose motor fn_800D15B4 silences. */
+ * homebutton::Controller whose motor HomeButton_stopRumble silences. */
 extern "C" void fn_800CA148(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    fn_800D15B4(OSGetAlarmUserData(alarm));
+    HomeButton_stopRumble(OSGetAlarmUserData(alarm));
 }
 
 extern "C" void wpadStartFastSync(void);

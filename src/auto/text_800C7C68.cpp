@@ -3891,7 +3891,7 @@ extern "C" void HomeButton_startRumble(void *controller);
 
 
 #pragma dont_inline on
-extern "C" void fn_800D15B4(void *controller);
+extern "C" void HomeButton_stopRumble(void *controller);
 
 #pragma dont_inline reset
 
@@ -5248,7 +5248,7 @@ extern "C" void updateHomeButtonPanes(void *homeButton, s32 slotStates) {
     *(s32 *)(base + 0x78) = 0;
 }
 #pragma pop
-extern "C" void fn_800D15B4(void *);
+extern "C" void HomeButton_stopRumble(void *);
 extern "C" f32 lbl_80560DF8;
 extern "C" void updateHomeButtonPanes(void *, s32);
 extern "C" void fn_800C81F0(void *arg0, s32 arg1) {
@@ -5285,12 +5285,12 @@ extern "C" void fn_800C81F0(void *arg0, s32 arg1) {
                     *a = zero;
                     *b = zero;
                     if (*((u8 *)controller + 0x1C))
-                        fn_800D15B4(controller);
+                        HomeButton_stopRumble(controller);
                 }
             } else {
                 *a -= *(f32 *)(*(u8 **)(self + 4) + 0x28);
                 if (*a <= zero && *(s32 *)(self + 0x10) == 0x11) {
-                    fn_800D15B4(controller);
+                    HomeButton_stopRumble(controller);
                     *a = zero;
                     *b = one;
                 }
@@ -6057,7 +6057,7 @@ extern "C" void fn_800CA064(void) {
     }
 }
 
-extern "C" void fn_800D15B4(void*);
+extern "C" void HomeButton_stopRumble(void*);
 
 extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);

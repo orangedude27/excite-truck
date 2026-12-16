@@ -4815,7 +4815,7 @@ extern "C" s32 WPADControlMotor(s32, s32);
 #pragma dont_inline on
 /* Stop this controller's WPAD rumble motor if it is running: clear the
  * motor-active flag at +0x1C and switch the motor off on its channel. */
-extern "C" void fn_800D15B4(void *controller) {
+extern "C" void HomeButton_stopRumble(void *controller) {
     s32 channel = *(s32 *)controller;
     if (channel >= 4) return;
     if (*(u8 *)((u8 *)controller + 0x1C) == 0) return;
@@ -6417,7 +6417,7 @@ extern "C" s32 transPaneName;
 extern "C" void updateHomeButtonPanes(void *homeButton, s32 slotStates);
 
 #pragma pop
-extern "C" void fn_800D15B4(void *);
+extern "C" void HomeButton_stopRumble(void *);
 extern "C" f32 lbl_80560DF8;
 extern "C" void updateHomeButtonPanes(void *, s32);
 extern "C" void fn_800C81F0(void *arg0, s32 arg1);
@@ -6475,7 +6475,7 @@ extern "C" void fn_800CA064(void) {
     }
 }
 
-extern "C" void fn_800D15B4(void*);
+extern "C" void HomeButton_stopRumble(void*);
 
 extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);
