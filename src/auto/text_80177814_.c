@@ -504,7 +504,7 @@ int isSpecialGameMode(int modeId) {
     }
 }
 #pragma scheduling on
-unsigned char *fourCCToString(long code) {
+/* Stores a 32-bit four-character code in the shared fourCCScratch buffer, byte-swaps it in place so it reads in order as a C string, and returns the buffer. */ unsigned char *fourCCToString(long code) {
     /* Store a 32-bit four-character code in the static scratch buffer and
      * reverse its four bytes in place so it reads in order as a string. */
     volatile unsigned char *buf = &fourCCScratch;
