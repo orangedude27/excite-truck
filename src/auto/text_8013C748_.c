@@ -15,10 +15,10 @@ public:
 
 void *findCarClassEntryByType();
 
-extern int lbl_8055E188;
+extern int sCarClassManager;
 void releaseValueFile(int);
 void resetCarClassEntries(void);
-#define CarClassManager lbl_8055E188   /* loaded "carclass.val" search manager */
+#define CarClassManager sCarClassManager   /* loaded "carclass.val" search manager */
 #define ClearClassCache resetCarClassEntries    /* clear cached objects in the class registry */
 #define ReleaseLoaded   releaseValueFile    /* release a loaded resource */
 
@@ -97,7 +97,7 @@ extern "C" void resetCarClassEntries(void);
 extern "C" void *findCarClassEntryByName(const char *);
 extern "C" char str_carclass_val[];
 extern "C" char str_carclass_no_file[];
-extern "C" int lbl_8055E188;
+extern "C" int sCarClassManager;
 #pragma cplusplus on
 #pragma dont_inline on
 /* Loads carclass.val and registers each returned search object into the car-class registry by name, skipping type-6 entries; panics if the value file is missing. */ extern "C" void loadCarClassObjects(void) {
@@ -110,8 +110,8 @@ extern "C" int lbl_8055E188;
     int objectIndex;
 
     resetCarClassEntries();
-    lbl_8055E188 = getValueFile((int)str_carclass_val);
-    if (lbl_8055E188 != 0) {
+    sCarClassManager = getValueFile((int)str_carclass_val);
+    if (sCarClassManager != 0) {
         objectIndex = 0;
         goto get_object;
     }
@@ -124,7 +124,7 @@ loop_body:
     }
     objectIndex += 1;
 get_object:
-    managerObject = ((SearchManager *)lbl_8055E188)->get(objectIndex);
+    managerObject = ((SearchManager *)sCarClassManager)->get(objectIndex);
     if (managerObject != 0) {
         goto loop_body;
     }
