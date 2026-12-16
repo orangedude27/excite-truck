@@ -19,8 +19,8 @@ extern s32 lbl_8055E1FC;
 extern s32 lbl_8055E20C;
 extern s32 lbl_8055E210;
 extern s32 lbl_8055E214;
-extern s32 lbl_8055E218;
-extern s32 lbl_8055E220;
+extern s32 lbl_8055E218[2];
+extern s32 lbl_8055E220[2];
 
 #pragma push
 #pragma scheduling 603
@@ -30,8 +30,8 @@ void fn_801490E0(void) {
     lbl_8055E20C = (s32)lbl_8032D338;
     lbl_8055E210 = (s32)lbl_8032D31C;
     lbl_8055E214 = (s32)lbl_8032D300;
-    lbl_8055E218 = (s32)lbl_8032D2E4;
-    lbl_8055E220 = (s32)lbl_8032D2C8;
+    lbl_8055E218[0] = (s32)lbl_8032D2E4;
+    lbl_8055E220[0] = (s32)lbl_8032D2C8;
     lbl_8055E1F8 = 0xFFFF0000;
     lbl_8042FBA0[0] = 0;
     lbl_8042FBA0[1] = 0x7B;
@@ -39,8 +39,8 @@ void fn_801490E0(void) {
     lbl_8042FBA0[3] = 0;
     lbl_8042FBA0[4] = 0;
     lbl_8055E1FC = 0x7F000000;
-    ((s32 *)&lbl_8055E218)[1] = 0;
-    ((s32 *)&lbl_8055E220)[1] = 0;
+    lbl_8055E218[1] = 0;
+    lbl_8055E220[1] = 0;
     sGlobalObj_8042FBC0[0] = (s32)&sGlobalObj_8042FBC0[3];
     sGlobalObj_8042FBC0[2] = 0x28;
     sGlobalObj_8042FBC0[1] = 0;
