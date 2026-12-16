@@ -5038,9 +5038,9 @@ extern "C" void fn_800D1AE4(OSAlarm *spk) {
 extern void* OSGetAlarmUserData(void);
 /* Retry-alarm handler: re-enable the remote speaker (WPAD_SPEAKER_ON) for the slot
  * stored as the alarm's user data, answering through remoteSpkSpeakerCommandCallback. */
-extern "C" void remoteSpkRetrySpeakerOn(void) {
-    void *speakerSlot = OSGetAlarmUserData();
-    fn_80060CC0(speakerSlot, WPAD_SPEAKER_ON, (u32)&remoteSpkSpeakerCommandCallback);
+/* Retry-alarm handler: ask WPAD to turn this slot's remote speaker back on, answered by remoteSpkSpeakerCommandCallback. */ extern "C" void remoteSpkRetrySpeakerOn(void) {
+    void *slot = OSGetAlarmUserData();
+    fn_80060CC0(slot, WPAD_SPEAKER_ON, (u32)&remoteSpkSpeakerCommandCallback);
 }
 
 /* WPAD's answer to "turn this slot's Wii Remote speaker on" - the callback
