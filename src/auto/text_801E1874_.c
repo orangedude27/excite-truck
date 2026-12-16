@@ -272,14 +272,14 @@ extern "C" void releaseWeatherSounds(void) {
     }
 }
 #pragma pop
+/* Start the rain/thunder sound state from the level's lightning flag: quiet mode
+ * when lightning is on, zeroed rain volume/target and no thunderclap due. */
 void startWeatherSounds(void) {
-    /* Start the weather sound state: set mode from the level's lightning flag,
-     * zero the rain volume/target and mark no thunderclap due. */
-    int lightningFlag = lbl_8055EA22;
-    *((float *)&lbl_804874B8 + 1) = lbl_80562CAC;
-    *(int *)&lbl_804874B8 = (-lightningFlag | lightningFlag) >> 31 & 1;
-    *((float *)&lbl_804874B8 + 2) = lbl_80562CAC;
-    *((float *)&lbl_804874B8 + 3) = lbl_80562CC8;
+    int lightningFlag = gLightningOn;
+    ((WeatherSound *)gWeatherSound)->volume = lbl_80562CAC;
+    ((WeatherSound *)gWeatherSound)->mode = (-lightningFlag | lightningFlag) >> 31 & 1;
+    ((WeatherSound *)gWeatherSound)->targetVolume = lbl_80562CAC;
+    ((WeatherSound *)gWeatherSound)->strikeAt = lbl_80562CC8;
 }
 
 extern int loadWeatherState(void);
