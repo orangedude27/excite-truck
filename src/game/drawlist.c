@@ -1330,7 +1330,7 @@ void* fn_802C9C50(void) {
     return lbl_8055FC5C;
 }
 
-/* setCullMode: set the cached cull mode (cachedCullMode), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ /* setCullMode: set the cached cull mode (cachedCullMode), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ int setCachedCullMode(int cullMode) {
+/* Sets the cached cull mode (cachedCullMode), reapplies it through gxApplyCullMode, and returns the mode it replaced so callers can restore it afterwards. */ /* setCullMode: set the cached cull mode (cachedCullMode), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ /* setCullMode: set the cached cull mode (cachedCullMode), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ int setCachedCullMode(int cullMode) {
     /* Set the cached cull mode, apply it to GX, and return the previous value. */
     int previousCullMode = cachedCullMode;
     cachedCullMode = cullMode;
