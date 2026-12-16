@@ -116,7 +116,7 @@ s32 fn_802A9F90(s32 *args) {
 /* Trail-state callback (registered with id 0x11): args[0] selects a 0x108-byte
  * per-entry record in gCarEffectEntries; set that record's flag byte at 0xEC and copy
  * the low byte of args[1] into its byte at 0xF4. Returns 8 bytes of args consumed. */
-s32 fn_802A9FB0(void *args) {
+s32 stunSparkEventHandler(void *args) {
     extern int gCarEffectEntries;
     unsigned char value = *((unsigned char *)args + 4);
     int blockOffset = *(int *)args * 0x108;
@@ -892,7 +892,7 @@ void fn_802AB21C(void) {
     lbl_8055CC64 = fn_802CAC28(base->name4, 0);
     fn_801EEFDC(fn_802A9F30, 0xF);
     fn_801EEFDC(fn_802A9F90, 0x10);
-    fn_801EEFDC(fn_802A9FB0, 0x11);
+    fn_801EEFDC(stunSparkEventHandler, 0x11);
     *(char *)&lbl_8055F92C = (*(int *)((char *)getSceneState() + 4) == 0x180304);
 }
 #pragma pop
@@ -909,7 +909,7 @@ void fn_802AB500(void) {}
     extern void freeNewArrayBlock(void *);
     extern void releaseTextureRef(int);
     extern s32 fn_802A9F30(void *), fn_802A9F90(s32 *);
-    extern s32 fn_802A9FB0(void *);
+    extern s32 stunSparkEventHandler(void *);
     extern unsigned char lbl_8055F92C;
     extern void *gUiStunParts;
     extern int gCarEffectEntries, lbl_8055CC60, lbl_8055CC64;
@@ -919,7 +919,7 @@ void fn_802AB500(void) {}
     lbl_8055F92C = 0;
     EventUnInstallHandler((void (*)(void))fn_802A9F30);
     EventUnInstallHandler((void (*)(void))fn_802A9F90);
-    EventUnInstallHandler((void (*)(void))fn_802A9FB0);
+    EventUnInstallHandler((void (*)(void))stunSparkEventHandler);
 
     object = (int *)gUiStunParts;
     if (object) {
