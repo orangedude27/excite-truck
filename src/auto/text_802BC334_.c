@@ -1136,7 +1136,7 @@ void fn_802BDD54(void) {
 
 /* Per-frame tree pass: latches the frame clock, advances the tree hit-swing
  * animation, then draws the tree volumes. */
-void drawEffectDebug(void) {
+void updateAndDrawTreeVolumes(void) {
     getGameTimeSeconds();
     updateTreeHitSwings();
     if (fn_8020403C() != 0) {
