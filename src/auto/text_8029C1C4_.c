@@ -39,7 +39,7 @@ extern int isShallowWaterAreaNearCamera(void *);
 extern void destroyWaterSplashEmitter(void);
 extern void destroyShallowWaterAreas(void);
 extern void destroyWaterPools(void);
-extern void fn_8029C650(void);
+extern void releaseWaterModelHandle(void);
 extern void fn_8029C3EC(void);
 extern void *destroyWaterPool(void *, int);
 extern int waterSplashEmitter;
@@ -83,13 +83,13 @@ extern int isPointInViewVolumeNoStatus(void *);
 
 /* Subsystem teardown step during game shutdown: release the cached water effect
  * (destroyWaterSplashEmitter), the texture-pattern animation pointers (destroyShallowWaterAreas), the 3D
- * water pools (destroyWaterPools), then the remaining resource (fn_8029C650).
+ * water pools (destroyWaterPools), then the remaining resource (releaseWaterModelHandle).
  * fn_8029C3EC is an empty placeholder. */
 void destroyWaterSubsystems(void) {
     destroyWaterSplashEmitter();
     destroyShallowWaterAreas();
     destroyWaterPools();
-    fn_8029C650();
+    releaseWaterModelHandle();
     fn_8029C3EC();
 }
 
@@ -291,7 +291,7 @@ extern "C" void loadWaterConfig(void) {
 }
 #pragma pop
 
-void fn_8029C650(void) {
+void releaseWaterModelHandle(void) {
     /* Release the current model's handle; -1 means no model is loaded. */
     int modelHandle = waterModelHandle;
     if (modelHandle == -1) return;
