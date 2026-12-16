@@ -4879,7 +4879,7 @@ _end:
 /* Return the REXE01 global WPAD data-report format, read atomically with
  * interrupts disabled. `chan` is unused: this build keeps one format for all
  * controllers instead of a per-channel value. */
-u32 fn_80062054(s32 chan) {
+u32 readWpadSpeakerVolume(s32 chan) {
 #pragma unused(chan)
     BOOL enabled = OSDisableInterrupts();
     u32 format = gWpadSpeakerVolume;

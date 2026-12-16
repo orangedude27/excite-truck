@@ -5073,7 +5073,7 @@ extern "C" u32* fn_800C7C68(void) {
 #undef gSharedStorageWord
 }
 
-extern "C" u8 fn_80062054(void);
+extern "C" u8 readWpadSpeakerVolume(void);
 extern "C" void setWpadSpeakerVolume(s32);
 extern "C" f32 lbl_80560DDC,lbl_80560DE0,lbl_80560DE4;
 extern "C" f32 lbl_80560DD0,lbl_80560DE8;
@@ -5084,7 +5084,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
     u8 *cursor;
     s32 i, eventIndex;
     void *spec;
-    *(s32 *)((u8 *)home + 0x80) = (s32)(lbl_80560DDC + lbl_80560DE0 * (f32)fn_80062054());
+    *(s32 *)((u8 *)home + 0x80) = (s32)(lbl_80560DDC + lbl_80560DE0 * (f32)readWpadSpeakerVolume());
     setWpadSpeakerVolume(0x7f);
     for (cursor = (u8 *)home, i = 0; i < 4; i++) {
         ((void (*)(void *, f32))fn_800D1204)(*(void **)(cursor + 0x254), (f32)*(s32 *)((u8 *)home + 0x80) / 10.0f);
