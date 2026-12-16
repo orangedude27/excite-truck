@@ -18,7 +18,7 @@ typedef s32 (*UnkFunc)(s32);
 
 extern s32 gDebugViewMode;
 extern float lbl_8055FA18;
-extern s32 lbl_8055FA2C;
+extern s32 gSelectedBrush;
 extern u8 lbl_8055FA58;
 extern s32 fn_80204054(void *, s32, s32, void *, s32, s32);
 extern void *DrawList_getCurrentMatrix(void);
@@ -341,14 +341,14 @@ void applyLayerTagAndResetRefTime(s32 text) {
 }
 
 /* Parses the "brush" tag from `text` (a string passed as a number) into
- * lbl_8055FA2C, via parseTaggedInt which returns -1 when the tag is absent, then
+ * gSelectedBrush, via parseTaggedInt which returns -1 when the tag is absent, then
  * resets gBrushRefreshWindow to -100.0f (the constant lbl_80564C5C). */
 void fn_802B5E58(s32 text) {
-    extern s32 lbl_8055FA2C;
+    extern s32 gSelectedBrush;
     extern float gBrushRefreshWindow;
     extern float lbl_80564C5C;
     extern const char sBrushTag[];
-    lbl_8055FA2C = parseTaggedInt(sBrushTag, text);
+    gSelectedBrush = parseTaggedInt(sBrushTag, text);
     gBrushRefreshWindow = lbl_80564C5C;
 }
 
@@ -1450,9 +1450,9 @@ void fn_802B773C(void) {
     lbl_8055FA58 = 0;
     if (state->f34 != 0)
         return;
-    if (lbl_8055FA2C < 0)
+    if (gSelectedBrush < 0)
         return;
-    if (lbl_8055FA2C >= ((s32 *)&lbl_804BE7D8)[1])
+    if (gSelectedBrush >= ((s32 *)&lbl_804BE7D8)[1])
         return;
     if (fn_80204054(sp8, 0, 0, DrawList_getCurrentMatrix(), state->f1, state->f2) == 0)
         return;
@@ -1468,12 +1468,12 @@ void fn_802B773C(void) {
         gTerrainDirtyBounds[3] = -0x400;
         gTerrainDirtyBounds[1] = -0x400;
         fn_802B6F34(sp8,
-                    (u8 *)(lbl_804BE7D8 + lbl_8055FA2C * 0x128),
+                    (u8 *)(lbl_804BE7D8 + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
         rebuildDirtyTerrainBlocks();
     } else if ((state->f3 & 2) == 0) {
         fn_802B6F34(sp8,
-                    (u8 *)(lbl_804BE7D8 + ((lbl_8055FA2C * 37) << 3)),
+                    (u8 *)(lbl_804BE7D8 + ((gSelectedBrush * 37) << 3)),
                     (void (*)(s16, s16, u8))fn_802B7420);
     }
 }
@@ -1519,7 +1519,7 @@ extern "C" void setupBrushColumn(void) {
      * rescans with fn_802B6AC0() and lists every brush of the current folder
      * ("kRowFormat" plus the entry name), each pushed down one more row step --
      * or the "none" text when the folder has none.  Past that window only the
-     * brush the drop-down selected (lbl_8055FA2C) is shown. */
+     * brush the drop-down selected (gSelectedBrush) is shown. */
     class DebugUi {
     public:
         virtual void v0();
@@ -1548,7 +1548,7 @@ extern "C" void setupBrushColumn(void) {
 #define kFormatS        lbl_8055CE70   /* "%s" */
 #define kPanelRoot      gDebugHandler   /* the "tedash.val" debug panel */
 #define kBrushList      lbl_804BE7D8   /* { entries; count; capacity }, 0x128 each */
-#define kSelectedBrush  lbl_8055FA2C   /* brush picked from the drop-down */
+#define kSelectedBrush  gSelectedBrush   /* brush picked from the drop-down */
 #define kRefSeconds     gBrushRefreshWindow   /* reference time, restartBrushRefreshTimer() */
 #define kBaseSeconds    ((f32 *)&gBrushRefreshWindow)[1] /* base stamp */
 #define kMsPerSecond    gMsPerSecond   /* 1000.0f */
@@ -2066,7 +2066,7 @@ s32 redrawBrushPreview(s32 arg0)
   {
     return;
   }
-  index = lbl_8055FA2C;
+  index = gSelectedBrush;
   if (index < 0)
   {
     return;
