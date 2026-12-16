@@ -2,10 +2,10 @@
  * subsystem, and start/end cutscene replay playback with a debug log. */
 
 extern char lbl_8055AB50;
-extern char lbl_8055E8A0;
+extern char replayPlaybackActive;
 extern char lbl_8055E8A1;
 #define sReplayMode      lbl_8055AB50 /* nonzero while replay mode is active */
-#define sReplayPlayback  lbl_8055E8A0 /* nonzero while cutscene replay is playing */
+#define sReplayPlayback  replayPlaybackActive /* nonzero while cutscene replay is playing */
 #define sReplayAuxFlag   lbl_8055E8A1 /* secondary flag raised on entering replay */
 extern void fn_801AED68(void);
 extern void fn_801AED5C(void);
