@@ -904,7 +904,7 @@ void setDriverBrake(void *driver, float brakeRequest) {
     fn_8018ADBC(*(int *)((char *)driver + 0x294), (float)(double)brakeAmount);
 }
 
-void updateVehicleAIDriving(void *driver, int forceOn) {
+/* Set the linked vehicle's AI-driving flag (+0x267C) when driver flag bit 0x20 is set or forceOn is nonzero; clear it otherwise. */ void updateVehicleAIDriving(void *driver, int forceOn) {
     /* Set the linked vehicle's flag at +0x267C when the driver's drive word has bit 0x20 or the caller's condition holds; otherwise clear it. */
     if ((*(int *)((unsigned char *)driver + 0x2D0) & 0x20) || forceOn != 0) {
         *(int *)((unsigned char *)*(void **)((unsigned char *)driver + 0x294) + 0x267C) = 1;
