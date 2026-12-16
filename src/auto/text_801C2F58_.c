@@ -77,7 +77,7 @@ __declspec(section ".sdata") extern char lbl_8055AB00[], lbl_8055AB08[];
 extern void loadSelectedInterludeFile(void);
 extern void captureMatrixAndOpenTextEntry(void);
 extern void fn_801C6E40(void);
-extern void fn_801C80E8(void);
+extern void selectInterludeFollow(void);
 extern void debugSelectTimelineEventType4(void);
 extern void consoleSetInterludeIndex(void);
 extern void moveTimelineSelectionUp(void);
@@ -2396,7 +2396,7 @@ void fn_801C80C8(void) {
 /* Debug menu item "Follow" (id 0x1b) of the AI-think interlude submenu: select the
  * follow behaviour, start the command's position at x 0 / z 5 and open the console
  * text field so the index to follow can be typed in (consoleSetInterludeIndex reads it back). */
-void fn_801C80E8(void) {
+void selectInterludeFollow(void) {
     sInterludeMode = 3;
     sInterludeZ = FLOAT_FIVE;
     sInterludeX = FLOAT_ZERO;
@@ -2989,7 +2989,7 @@ void fn_801C855C(void)
   items[2].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
   items[3].name = (void *) (&lbl_8055AAC0);
-  items[3].callback = (void *) fn_801C80E8;
+  items[3].callback = (void *) selectInterludeFollow;
   items[3].id = 0x1b;
   items[3].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
