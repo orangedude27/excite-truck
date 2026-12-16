@@ -52,7 +52,7 @@ public:
 class FileCd {
 public:
     virtual void release(int destroyFlag);              // 0x08 FileCd_release
-    virtual int create(void *owner, char *path);        // 0x0C fn_802E4070: "create not supported"
+    virtual int create(void *owner, char *path);        // 0x0C FileCd_create: "create not supported"
     virtual void *open(void *owner, char *path);        // 0x10 FileCd_open
     virtual int openWritable(void *owner, char *path);  // 0x14 fn_802E4250: "open writable not supported"
     virtual int openAtEnd(void *owner, char *path);     // 0x18 FileDisk_open: opens, then seeks to the end
@@ -185,7 +185,7 @@ extern const char lbl_8034D0C0[];
 #pragma scheduling invalid_target
 /* FileCd::create (vtable slot 0x0C): the disc file layer cannot create files,
  * so it only reports the attempt and fails.  The message's %s is never filled in. */
-int fn_802E4070(void) {
+int FileCd_create(void) {
 #define logAbnormalEnd Abend_Log
     logAbnormalEnd(fileCdMsgCreateNotSupported);
     return 0;
