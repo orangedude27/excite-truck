@@ -938,7 +938,7 @@ extern double sin(double);
 extern double cos(double);
 extern void gxSetProjectionParams(float, float, float, float);
 #pragma scheduling invalid_target
-void scaleClipPlanes(float scale) {
+/* Scale near/far clip planes by a factor, keeping the originals in gViewBackupState. */ void scaleClipPlanes(float factor) {
 #define gViewBackup gViewBackupState
 #define gNearClip   gCameraNearClip
 #define gFarClip    gCameraFarClip
@@ -950,8 +950,8 @@ void scaleClipPlanes(float scale) {
     float oldFar;
     oldNear = gNearClip;
     oldFar = gFarClip;
-    newNear = oldNear * scale;
-    newFar = oldFar * scale;
+    newNear = oldNear * factor;
+    newFar = oldFar * factor;
     gViewBackup[0] = oldNear;
     gViewBackup[1] = oldFar;
     gNearClip = newNear;
