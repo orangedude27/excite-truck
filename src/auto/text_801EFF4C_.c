@@ -1209,7 +1209,7 @@ void drawWorldObjectModel(void *object) {
 
 #pragma dont_inline off
 void copyTransformFields(void);
-int getWheelEntry(void);
+int getWheelEntry();
 #pragma push
 #pragma cplusplus on
 struct WheelMtx {
