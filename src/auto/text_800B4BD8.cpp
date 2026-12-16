@@ -445,7 +445,7 @@ extern "C" s32 initializeVfFileSystem(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
-extern "C" s16 fn_800B7200(s32);
+extern "C" s16 cp932OemCharWidth(s32);
 extern "C" s16 fn_800B72B0(s32);
 extern "C" s32 fn_800B72E4(void);
 extern "C" void initVolumeLock(void *);
@@ -11350,7 +11350,7 @@ done:
     vfManagerBlock[0x60 / 4] = 1;
     vfManagerBlock[0x48 / 4] = (s32)VFiPFCODE_CP932_OEM2Unicode;
     vfManagerBlock[0x4C / 4] = (s32)VFiPFCODE_CP932_Unicode2OEM;
-    vfManagerBlock[0x50 / 4] = (s32)fn_800B7200;
+    vfManagerBlock[0x50 / 4] = (s32)cp932OemCharWidth;
     vfManagerBlock[0x54 / 4] = (s32)VFiPFCODE_CP932_isOEMMBchar;
     vfManagerBlock[0x58 / 4] = (s32)fn_800B72B0;
     vfManagerBlock[0x5C / 4] = (s32)fn_800B72E4;
@@ -12135,7 +12135,7 @@ extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32 arg0, u32 *arg1) {
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 /* Convert a CP932 (Shift-JIS) OEM character to Unicode, then return the high
  * halfword of the packed conversion result (the character's byte count). */
-extern "C" s16 fn_800B7200(s32 oemText) {
+extern "C" s16 cp932OemCharWidth(s32 oemText) {
     u16 unicode;
     s16 count;
     s16 low;

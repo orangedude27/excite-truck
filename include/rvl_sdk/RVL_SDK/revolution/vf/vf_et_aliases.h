@@ -23,7 +23,7 @@
 #define VFiPFPATH_InitTokenOfPath fn_800B3330
 #define VFiPFPATH_SplitPath fn_800B36C4
 
-#define VFiPFCODE_CP932_OEMCharWidth fn_800B7200
+#define VFiPFCODE_CP932_OEMCharWidth cp932OemCharWidth
 #define VFiPFCODE_CP932_UnicodeCharWidth fn_800B72B0
 #define VFiPFCODE_CP932_isUnicodeMBchar fn_800B72E4
 #endif
