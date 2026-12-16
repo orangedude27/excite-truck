@@ -589,7 +589,7 @@ extern void fn_802E2A54(void);
 extern void initHeapManager(int);
 extern void ConfigReadSystemSettings(void);
 extern void StreamBegin(void);
-extern void fn_802E46B0(void);
+extern void InitKeyHistorySubsystem(void);
 extern void initBgTasks(void);
 extern void initNandSaveSubsystem(void);
 extern void profilerInit(void);
@@ -646,7 +646,7 @@ int KERNEL_Init(void) {
     initHeapManager(0x02000000);
     ConfigReadSystemSettings();
     StreamBegin();
-    fn_802E46B0();
+    InitKeyHistorySubsystem();
     initBgTasks();
     initNandSaveSubsystem();
     profilerInit();

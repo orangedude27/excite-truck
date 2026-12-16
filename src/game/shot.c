@@ -1,5 +1,5 @@
 // shot — screenshot capture ("shot%02d.tga").
-// Symbols renamed so far: initShotHooks (fn_802E46AC), initShot (fn_802E46B0),
+// Symbols renamed so far: initShotHooks (fn_802E46AC), initShot (InitKeyHistorySubsystem),
 // invalidateSavedState (fn_802E46E4), readLatestKey, isInputPending,
 // ClearKeyHistory, recordInput (recordInputHistory), matchKeySequence
 // (MatchKeySequence), inputNibble (getInputNibble), keyPressed (isKeyPressed),
@@ -26,13 +26,13 @@ extern s32 HomeMenu_isActive(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern void ClearKeyHistory(void);
 #pragma dont_inline on
-/* No-op screenshot subsystem init hook, called once at boot by fn_802E46B0. */
+/* No-op screenshot subsystem init hook, called once at boot by InitKeyHistorySubsystem. */
 void fn_802E46AC(void) {}
 #pragma dont_inline off
 
 #pragma dont_inline on
 #pragma dont_inline off
-void fn_802E46B0(void) {
+void InitKeyHistorySubsystem(void) {
     /* Boot-time init of the screenshot/key-history subsystem: reset the last-input
        timestamp, clear the recent-key history, invalidate the saved-state pointer
        (a negative value means "no state captured"), then run the init hook. */
