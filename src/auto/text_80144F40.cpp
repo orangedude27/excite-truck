@@ -2366,7 +2366,7 @@ extern "C" void *lbl_8032D1D8;
 extern "C" f32 gameYToScreenY(f32);
 extern "C" f32 sZeroDepth;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" void fn_80148100(void *pane) {
+extern "C" void drawPaneQuad(void *pane) {
     /* Draw an untextured quad from the 2D pane descriptor at `pane`: x/y/width/height, coordinate mode and draw state. */
     f32 x = *(f32 *)((u8 *)pane + 4);
     f32 y = *(f32 *)((u8 *)pane + 8);
@@ -2420,7 +2420,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
 /* Does nothing: the first of the five default (unimplemented) virtuals of this
  * file's UI class group -- the run of stubs fn_80148218 / fn_8014821C /
  * fn_80148224 / fn_80148228 / fn_8014822C that sits between the 2D-drawing
- * helpers (fn_80148100 .. popScreenOffset) and the adapter sub-object's virtuals
+ * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
  * (fn_80148230 .. fn_80148280, vtable lbl_8032D214).  Nothing in the game's
  * code names them, so they run only through the pointer table they sit in. */
 extern "C" void fn_80148218(void) {
@@ -2441,7 +2441,7 @@ extern "C" void fn_80148224(void) {
 
 /* No-op default implementation: the last of the four unimplemented virtual
  * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 that sit between
- * this file's 2D-drawing helpers (fn_80148100 .. popScreenOffset) and the adapter
+ * this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset) and the adapter
  * sub-object's virtuals (fn_80148230 .. fn_80148280, vtable lbl_8032D214).
  * Nothing in the game's code calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
@@ -3013,7 +3013,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
 
 /* No-op default implementation: the last of the five unimplemented virtual
  * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 / fn_8014822C
- * that sit between this file's 2D-drawing helpers (fn_80148100 .. popScreenOffset)
+ * that sit between this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset)
  * and the adapter sub-object's virtuals (fn_80148230 .. fn_80148280, vtable
  * lbl_8032D214).  Nothing calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */

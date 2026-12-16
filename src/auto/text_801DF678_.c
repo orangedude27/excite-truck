@@ -424,7 +424,7 @@ extern int isPhysicsReady(void);
 extern int isSubTaskChallengeOver(void);
 extern float getGameTimeSeconds(void);
 extern float fn_802C9A50(void);
-extern void fn_80148100(void *);
+extern void drawPaneQuad(void *);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -477,7 +477,7 @@ extern "C" void drawWhiteoutFlash(void) {
             *(int *)((char *)whiteoutPane + 0x18) = ((int)(opacity * WO_ALPHA_SCALE + WO_MIN_ALPHA) << 24) | 0xFFFFFF;
             temp = fn_802C9A50();
             *(float *)((char *)whiteoutPane + 0x10) = (float)WO_REF_WIDTH / temp;
-            fn_80148100(whiteoutPane);
+            drawPaneQuad(whiteoutPane);
         }
     }
 
