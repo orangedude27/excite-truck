@@ -580,7 +580,7 @@ extern "C" void finalizeVolumeLock(void *);
 extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 releaseResourceSlotThunk(s32);
 extern "C" s32 releaseCacheHandle(s32);
-extern "C" s32 fn_800A71A0(s32 *);
+extern "C" s32 freeResourceSlot(s32 *);
 extern "C" void dispatchFirstStatusCallback(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
   extern "C" Unk800B7E18Callback sdCardStatusCallback2;
@@ -1037,7 +1037,7 @@ extern "C" s32 acquireDeviceRequestSlot(void *device, s32 param, s32 *outHandle)
 
 #pragma pop
 
-extern "C" s32 fn_800A71A0(s32 *handle);
+extern "C" s32 freeResourceSlot(s32 *handle);
 
 
 #pragma dont_inline reset
@@ -6428,7 +6428,7 @@ extern "C" s32 vfPollVolumeStatus(void *volume, s32 arg);
 extern "C" s32 sendDeviceCommand(void *arg0, s32 arg1);
 
 
-extern "C" s32 fn_800A71A0(s32 *);
+extern "C" s32 freeResourceSlot(s32 *);
 extern "C" s32 closeDeviceOperation(void *);
 extern "C" s32 clearDeviceCallbacks(void *);
 extern "C" s32 volReadSectors(void *arg0, s32 a, s32 b, s32 c, s32 d);

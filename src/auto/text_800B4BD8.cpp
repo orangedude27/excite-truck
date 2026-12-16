@@ -630,7 +630,7 @@ extern "C" void finalizeVolumeLock(void *);
 extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 releaseResourceSlotThunk(s32);
 extern "C" s32 releaseCacheHandle(s32);
-extern "C" s32 fn_800A71A0(s32 *);
+extern "C" s32 freeResourceSlot(s32 *);
 extern "C" void dispatchFirstStatusCallback(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
   extern "C" Unk800B7E18Callback sdCardStatusCallback2;
@@ -967,7 +967,7 @@ extern "C" s32 vfAcquireDeviceRequest(void *loader, s32 param, s32 *outHandle) {
 extern "C" s32 releaseCacheHandle(s32 handle) {
     /* Release a cache handle: clear its in-use flag and decrement the global
        in-use count, then pass back the zero status from that operation. */
-    s32 result = fn_800A71A0((s32 *)handle);
+    s32 result = freeResourceSlot((s32 *)handle);
     return result & ((-result | result) >> 31);
 }
 #pragma dont_inline reset
@@ -1947,7 +1947,7 @@ found:
 #pragma pop
 
 /* Release a cache handle: clear its in-use flag and decrement the global in-use count. */
-extern "C" s32 fn_800A71A0(s32 *handle) {
+extern "C" s32 freeResourceSlot(s32 *handle) {
     *(volatile u32 *)handle &= 0xFFFFFFFE;
     *(volatile u16 *)&resourceManagerState -= 1;
     return 0;
@@ -26880,7 +26880,7 @@ zero: return 0;
 #undef GetParsedValue
 }
 
-extern "C" s32 fn_800A71A0(s32 *);
+extern "C" s32 freeResourceSlot(s32 *);
 extern "C" s32 closeDeviceOperation(void *);
 extern "C" s32 clearDeviceCallbacks(void *);
 /* Read from the volume's device and, on a 0x15 (partial/OK) result, record the
