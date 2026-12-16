@@ -2564,7 +2564,7 @@ extern "C" const char lbl_80326464[];
                                          (const char *)sFailedAssertionResult);
         }
 
-        getTaskThreadInstance();
+        GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv();
         if (Destroy__Q46nw4hbm3snd6detail10TaskThreadFv() == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSoundSystemCppFile, 0x91,
                                          (const char *)sFailedAssertionResult);
