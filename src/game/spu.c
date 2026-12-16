@@ -1321,7 +1321,7 @@ int* fn_802E6ABC(void) {
     return &lbl_8055D1EC;
 }
 
-/* Flag an SPU reset as pending: registered as the reset callback by fn_802E6AD0,
+/* Flag an SPU reset as pending: registered as the reset callback by spuResetCallback,
  * this asks the SPU to re-initialize itself on its next pass. */
 void fn_802E6AC4(void) {
     gSpuResetPending = 1;
@@ -1333,7 +1333,7 @@ void fn_802E6AC4(void) {
 /* SPU reset callback registered with KERNEL_AddResetCallback: on a real reset
  * notification, invoke the routine that flags the SPU to reset itself. Always
  * returns 0. */
-int fn_802E6AD0(int resetRequest) {
+int spuResetCallback(int resetRequest) {
     if (resetRequest == KERNEL_RESET_NOTIFY) {
         fn_802E7774(fn_802E6AC4);
     }
@@ -1344,7 +1344,7 @@ int fn_802E6AD0(int resetRequest) {
 /* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void fn_802E6B04(void) {
     /* Call the SPU idle hook, then register the SPU reset callback under the "DTK" tag in the kernel reset list. */
     fn_802E7770();
-    KERNEL_AddResetCallback(fn_802E6AD0, &lbl_8055D1F0);
+    KERNEL_AddResetCallback(spuResetCallback, &lbl_8055D1F0);
 }
 #pragma scheduling on
 /* No-op sound-system teardown hook: called from the SPU shutdown (Spu_Shutdown)
