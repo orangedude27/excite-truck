@@ -20,7 +20,7 @@ void initTrackGrfResource(void) {
  * gParamModelHandle, then destroys the gEBContext singleton gEBSceneContext and
  * frees its block -- or, when no context is loaded, brings down the whole
  * list of engine subsystems (runUIFallbackCleanup) instead. */
-void fn_801FC8D8(void) {
+void shutdownTrackGrf(void) {
     shutdownEBSceneContext();
 }
 
@@ -34,13 +34,13 @@ int initializeTrackGrf(void) {
 }
 
 /* Release the "track.grf" EB resource: the shutdown half of the pair whose init
- * is initTrackGrfResource / initializeTrackGrf.  Tail-calls fn_801FC8D8 (-> shutdownEBSceneContext), which
+ * is initTrackGrfResource / initializeTrackGrf.  Tail-calls shutdownTrackGrf (-> shutdownEBSceneContext), which
  * releases the two resource handles gSoundModelHandle / gParamModelHandle, clears the
  * 24-entry cached subsystem table gEBCachedValues and frees the EB context
  * gEBSceneContext (or resets the UI subsystems when there is none).  The race's
  * WorldEndCommon (endWorldCommon) calls this while tearing the world down. */
 void fn_801FC900(void) {
-#define ReleaseTrackGrf fn_801FC8D8
+#define ReleaseTrackGrf shutdownTrackGrf
     ReleaseTrackGrf();
 #undef ReleaseTrackGrf
 }
