@@ -5,14 +5,14 @@
 #include <macros.h>
 #pragma small_data off
 extern void fn_8000D838(void *);
-extern int lbl_8055FEC8;
+extern int gSplitRegionDtorNode;
 extern int splitRegionTable[37];
 void initSplitRegionTable(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED5E0 = initSplitRegionTable;
 #pragma scheduling invalid_target
 void initSplitRegionTable(void) {
 #define registerStaticDtor fn_8000D838
-#define gTexCopyCacheDtorNode lbl_8055FEC8
+#define gTexCopyCacheDtorNode gSplitRegionDtorNode
 #define gTexCopyCache splitRegionTable
     /* Static initializer for the texture-copy cache: register its destructor node, then clear the active entry count. */
     registerStaticDtor(&gTexCopyCacheDtorNode);
