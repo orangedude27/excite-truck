@@ -2136,7 +2136,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8021B404(
 }
 
 #pragma always_inline on
-static inline void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
+static void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
     if (dst == src) {
         f32 x = src[0] * m[0] + src[1] * m[3] + src[2] * m[6];
         f32 y = src[0] * m[1] + src[1] * m[4] + src[2] * m[7];
