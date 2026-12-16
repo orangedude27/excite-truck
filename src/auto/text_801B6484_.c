@@ -5,13 +5,13 @@
 extern int fn_8000D838(void *);
 extern s32 sPhobShutdownRecord;
 extern s32 sPhobStateWord0;
-extern s32 lbl_8055E704;
+extern s32 sPhobStateWord1;
 void initPhobModuleState(void) {
     /* Register a static-destructor record at sPhobShutdownRecord, then initialize the
      * two words following it (offsets +8 and +0xC) to 0xFFFF0000. */
     fn_8000D838(&sPhobShutdownRecord);
     sPhobStateWord0 = 0xFFFF0000;
-    lbl_8055E704 = 0xFFFF0000;
+    sPhobStateWord1 = 0xFFFF0000;
 }
 
 #pragma force_active on
