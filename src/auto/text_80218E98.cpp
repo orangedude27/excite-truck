@@ -10254,7 +10254,7 @@ extern "C" void *gTabItemBoxVtable[];
 extern "C" void releaseFontBlock(void *);
 extern "C" void drawBoxBackground(s32, f32, f32, f32, f32);
 extern "C" f64 lbl_805634B8;
-extern "C" void pressWidgetAndNotify(void *self) {
+/* Widget press handler: set the pressed flag (+0x19), mark it dirty if the +0x1A option is set, then invoke Call with the stored arguments (+4/+8). */ extern "C" void pressWidgetAndNotify(void *self) {
     /* Mark the object active (and flag +0x234 when the +0x1A option is set), then dispatch Call with the two stored arguments. */
     register u32 one = 1;
     *(u8 *)((u8 *)self + 0x19) = one;
