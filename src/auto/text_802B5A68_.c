@@ -1081,12 +1081,12 @@ void fn_802B6AC0(void) {
 }
 #pragma pop
 __declspec(section ".sdata") extern s32 lbl_8055CEA0;
-s32 isDebugCoordOutOfRange(s32 x, s32 y) {
+/* Debug terrain viewer bounds check: 1 when either mapped coordinate lies outside [-0x200, 0x200], 0 when both are inside. */ s32 isDebugCoordOutOfRange(s32 xCoord, s32 yCoord) {
     /* Return 1 if either coordinate lies outside [-0x200, 0x200], else 0. */
-    s32 outOfBounds = 0;
-    if ((x < -0x200) || (x > 0x200) || (y < -0x200) || (y > 0x200))
-        outOfBounds = 1;
-    return outOfBounds;
+    s32 outOfRange = 0;
+    if ((xCoord < -0x200) || (xCoord > 0x200) || (yCoord < -0x200) || (yCoord > 0x200))
+        outOfRange = 1;
+    return outOfRange;
 }
 
 /* Return the debug-view cell step for the current view mode: 2->2, 3->4, 5->1, otherwise 0. */ s32 getDebugViewScale(void) {
