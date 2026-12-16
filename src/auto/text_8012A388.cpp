@@ -101,7 +101,7 @@ class Unk8012A570 { public: virtual ~Unk8012A570(); };
 
 extern "C" s32 sAsyncResourcePoolRefCount;
 extern "C" void **sAsyncResourcePool;
-extern "C" u32 lbl_805599A0;
+extern "C" u32 sAsyncResourceBaz;
 extern "C" u8 sAsyncResourcePoolName[];
 extern "C" s32 gAsyncResourceSetUseCount;
 extern "C" void **gAsyncResourceSetPool;
@@ -271,7 +271,7 @@ extern "C" void *allocAsyncResource(u32 size, void *name) {
 #pragma scheduling invalid_target
 extern "C" void primeAsyncResourcePool(void) {
     /* Prime the shared fixed-size pool: grab one 0x18-byte element (creating the pool if needed) and push it back onto its free list. */
-    void *element = allocAsyncResource(0x18, &lbl_805599A0);
+    void *element = allocAsyncResource(0x18, &sAsyncResourceBaz);
     objectPoolFree(sAsyncResourcePool, element);
 }
 #pragma pop
