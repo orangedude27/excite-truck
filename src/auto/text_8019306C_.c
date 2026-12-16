@@ -5,13 +5,13 @@
 extern int fn_8000D838(void *);
 extern s32 gModuleDtorRecord;
 extern s32 gModuleStateWord0;
-extern s32 lbl_8055E514;
+extern s32 gModuleStateWord1;
 void fn_8019306C(void) {
     /* Register a static-destructor record at gModuleDtorRecord, then initialize the
      * two words following it (offsets +8 and +0xC) to 0xFFFF0000. */
     fn_8000D838(&gModuleDtorRecord);
     gModuleStateWord0 = 0xFFFF0000;
-    lbl_8055E514 = 0xFFFF0000;
+    gModuleStateWord1 = 0xFFFF0000;
 }
 
 #pragma force_active on
