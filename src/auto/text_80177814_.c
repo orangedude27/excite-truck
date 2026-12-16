@@ -492,12 +492,12 @@ long fn_801781B8(void) { return 0; }
 #pragma scheduling invalid_target
 int isSpecialGameMode(int modeId) {
     /* True when the game/mode id is one of the special modes 19, 21, 24, 26 or 31. */
-    switch (modeId - 0x13) {
-    case 0:
-    case 2:
-    case 5:
-    case 7:
-    case 12:
+    switch (modeId - 19) {
+    case 0:  /* mode 19 */
+    case 2:  /* mode 21 */
+    case 5:  /* mode 24 */
+    case 7:  /* mode 26 */
+    case 12: /* mode 31 */
         return 1;
     default:
         return 0;
