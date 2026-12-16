@@ -85,7 +85,7 @@ extern int isPointInViewVolumeNoStatus(void *);
  * (destroyWaterSplashEmitter), the texture-pattern animation pointers (destroyShallowWaterAreas), the 3D
  * water pools (destroyWaterPools), then the remaining resource (releaseWaterModelHandle).
  * fn_8029C3EC is an empty placeholder. */
-void destroyWaterSubsystems(void) {
+/* Water subsystem teardown during game shutdown: free the splash emitter, shallow-water texture-pattern objects, 3D water pools, then the remaining water model resource. */ void destroyWaterSubsystems(void) {
     destroyWaterSplashEmitter();
     destroyShallowWaterAreas();
     destroyWaterPools();
