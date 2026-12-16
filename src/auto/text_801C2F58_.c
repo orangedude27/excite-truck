@@ -2397,12 +2397,12 @@ void fn_801C80C8(void) {
  * follow behaviour, start the command's position at x 0 / z 5 and open the console
  * text field so the index to follow can be typed in (consoleSetInterludeIndex reads it back). */
 void selectInterludeFollow(void) {
-    sInterludeMode = 3;
+    sInterludeMode = 3; /* Follow behaviour of the interlude */
     sInterludeZ = FLOAT_FIVE;
     sInterludeX = FLOAT_ZERO;
     sTextFieldFlag = 1;
     sMenuAction = menu_action_active;
-    set_text_entry(1);
+    set_text_entry(1); /* open the console text field for the index to follow */
 }
 
 /* Debug-menu callback for the type-4 timeline event item: select event type 4,
