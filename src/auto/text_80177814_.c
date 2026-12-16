@@ -1276,7 +1276,7 @@ extern void fn_801B5354(void);
     gStepCount += 1;
 #undef gStepCount
 }
-extern int fn_802E4C18(int);
+extern int setVmemTrackingEnabled(int);
 extern int fn_801787B4(void *);
 extern void fn_80177F40(void);
 extern long sFrameStepTimer[];
@@ -1573,12 +1573,12 @@ extern "C" void fn_80179320(void)
   fn_801777A8();
 }
 #pragma cplusplus off
-/* Enable a flag via fn_802E4C18, query iteration count for sFrameStepTimer via fn_801787B4, then run fn_80177F40 that many times. */
+/* Enable a flag via setVmemTrackingEnabled, query iteration count for sFrameStepTimer via fn_801787B4, then run fn_80177F40 that many times. */
 /* Enable the vmem hook, ask the frame-step timer for the number of simulation updates that are due, and run the main per-frame update (fn_80177F40) that many times. */ void runCatchUpFrameUpdates(void) {
     long stepCount;
     long step;
 
-    fn_802E4C18(1);
+    setVmemTrackingEnabled(1);
     stepCount = fn_801787B4(&sFrameStepTimer);
     step = 0;
     while (step < stepCount) {

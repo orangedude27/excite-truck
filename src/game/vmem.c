@@ -21,7 +21,7 @@ void fn_802E4C14(void) {
 
 /* No-op vmem hook: called with a flag at frame end (endFrameFlush) and tick start
  * (stepPhysicsStateMachine); the argument is ignored and the body does nothing. */
-void fn_802E4C18(void) {
+void setVmemTrackingEnabled(void) {
 }
 
 #pragma dont_inline on
