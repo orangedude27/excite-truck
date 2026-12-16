@@ -238,9 +238,9 @@ f32 lerpByRemainingFraction(f32 numerator, f32 from, f32 to, f32 denominator) {
 
 /* Return the remaining fraction 1 - numerator/denominator, clamped to [gAiRemainingWeightMin, 1]. */
 float clampRemainingFraction(float numerator, float denominator) {
-    float t = gLevelMax - numerator / denominator;
+    float t = 1.0f - numerator / denominator;
     float minWeight = gAiRemainingWeightMin;
-    t = (gLevelMax < t) ? gLevelMax : t;
+    t = (1.0f < t) ? 1.0f : t;
     if (t > minWeight) return t;
     return minWeight;
 }
