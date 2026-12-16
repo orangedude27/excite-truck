@@ -5,7 +5,7 @@
 #pragma scheduling 603
 extern char gRegionGroups[];
 extern float lbl_8055F538;
-extern float gEffectAngleMinRad, lbl_8055F544, lbl_8055F560;
+extern float gEffectAngleMinRad, gEffectAngleMaxRad, lbl_8055F560;
 extern float lbl_80563FA0, lbl_80563FA4, lbl_80563F9C;
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
@@ -24,7 +24,7 @@ void fn_802739B8(void) {
     char *base = gRegionGroups;
     fn_8000D838(&lbl_8055F538);
     gEffectAngleMinRad = lbl_80563FA0;
-    lbl_8055F544 = lbl_80563FA4;
+    gEffectAngleMaxRad = lbl_80563FA4;
     fn_8002F53C(base + 0x70, fn_80273B48, safeDeleteObject17, 0x60, 0xC8);
     __register_global_object(0, fn_80273AEC, base + 0x64);
     fn_8002F53C(base + 0x4B70, fn_80273ABC, 0, 0x60, 0x20);

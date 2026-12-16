@@ -661,15 +661,15 @@ void fn_802715C4(void *out, void *effect)
 }
 #pragma opt_propagation reset
 extern f32 gEffectAngleMinRad;
-extern f32 lbl_8055F544;
+extern f32 gEffectAngleMaxRad;
 f32 fn_802715F0(void *effect) {
-    /* Return the effect field at +0x18 scaled by lbl_80563F4C and clamped to [lbl_8055F544, gEffectAngleMinRad]. */
+    /* Return the effect field at +0x18 scaled by lbl_80563F4C and clamped to [gEffectAngleMaxRad, gEffectAngleMinRad]. */
     f32 scaled;
     f32 result;
     f32 raw;
     raw = *(f32 *)((u8 *)effect + 0x18);
     scaled = lbl_80563F4C;
-    result = lbl_8055F544;
+    result = gEffectAngleMaxRad;
     scaled *= raw;
     result = (result < scaled) ? result : scaled;
     result = (result > gEffectAngleMinRad) ? result : gEffectAngleMinRad;
