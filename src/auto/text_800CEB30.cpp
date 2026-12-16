@@ -4815,12 +4815,12 @@ extern "C" s32 WPADControlMotor(s32, s32);
 #pragma dont_inline on
 /* Stop this controller's WPAD rumble motor if it is running: clear the
  * motor-active flag at +0x1C and switch the motor off on its channel. */
-extern "C" void HomeButton_stopRumble(void *controller) {
-    s32 channel = *(s32 *)controller;
-    if (channel >= 4) return;
-    if (*(u8 *)((u8 *)controller + 0x1C) == 0) return;
-    *(u8 *)((u8 *)controller + 0x1C) = 0;
-    WPADControlMotor(channel, 0);
+/* Stop the WPAD rumble motor of a homebutton controller if it is running. */ extern "C" void HomeButton_stopRumble(void *pCtrl) {
+    s32 chan = *(s32 *)pCtrl;
+    if (chan >= 4) return;
+    if (*(u8 *)((u8 *)pCtrl + 0x1C) == 0) return;
+    *(u8 *)((u8 *)pCtrl + 0x1C) = 0;
+    WPADControlMotor(chan, 0);
 }
 #pragma dont_inline reset
 
