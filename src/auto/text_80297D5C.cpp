@@ -76,7 +76,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_80288A40(void*, float*);
       extern "C" void destroyEffect(void*);
     extern "C" void* destroyBoostFireEffects(void*, int);
-    extern "C" int fn_8029C024(int*);
+    extern "C" int boostFireStartEventHandler(int*);
     extern "C" int sceneObjectMatchesName(void *, const char *);
     extern "C" void* getModelEffectVector(float*, s32, const char*, const char*);
     extern "C" void fn_80287F90(float*, s32, const char*, const char*, float*, float, float, void*);
@@ -1677,14 +1677,14 @@ extern float lbl_8056460C; /* 2.0f */
         ((void *(*)(void *, const char *, int))createParticleEffect)(
             args.desc, lbl_803494FC, lbl_8055CA8C);
     Event_RegisterHandler((void *)fn_8029C054, 0xE);
-    Event_RegisterHandler((void *)fn_8029C024, 0xD);
+    Event_RegisterHandler((void *)boostFireStartEventHandler, 0xD);
     return manager;
 }
 #pragma scheduling on
 /* Destructor-like cleanup: unregisters handlers, releases owned subobject, and optionally frees the object. */
 /* Destructor for the boost-fire effects object: uninstalls its 0xD/0xE event handlers, destroys the sub-effect at +0x160 and optionally frees it. */ extern "C" void* destroyBoostFireEffects(void *effects, int shouldFree) {
     if (effects != 0) {
-        EventUnInstallHandler((void *)fn_8029C024);
+        EventUnInstallHandler((void *)boostFireStartEventHandler);
         EventUnInstallHandler((void *)fn_8029C054);
         destroyEffect(*(void **)((char *)effects + 0x160));
         if (shouldFree > 0) {
@@ -2650,7 +2650,7 @@ extern "C" void releaseTextureRef(int);
 extern float minusOneConstant;
 extern "C" void setBoostFireSlotLifetime(void*, void*);
 extern "C" void fn_8029BA94(void*, void*);
-extern "C" int fn_8029C024(int*);
+extern "C" int boostFireStartEventHandler(int*);
 extern "C" int fn_8029C054(int*);
 extern "C" void* createFXSequence(char*);
 struct TorchFireRecord {
@@ -2783,7 +2783,7 @@ int fn_8029BFF8(void* payload) {
 
 extern void* gBoostFireEffects;
 #pragma dont_inline on
-extern "C" int fn_8029C024(int *__restrict arg0) {
+extern "C" int boostFireStartEventHandler(int *__restrict arg0) {
 #define ResetSlotFloat setBoostFireSlotLifetime
 #define gAnimTable     gBoostFireEffects
     /* Event 0xD handler: reset one slot's float field in the global animation
