@@ -6074,7 +6074,7 @@ extern "C" s32 fn_801A40F8(void *arg0, f32 * __restrict arg1, f32 *arg2, s32 arg
     }
     return 0;
 }
-extern "C" void fn_801A442C(void* source, void* outFirst, void* outSecond) {
+extern "C" void copyVec3Pair(void* source, void* outFirst, void* outSecond) {
     /* Copy the two 3D vectors at offsets 0x28 and 0x34 of source into outFirst and outSecond. */
     f32 firstZ, firstY, firstX, secondZ, secondY, secondX;
     firstX = *(f32*)((u8*)source + 0x28);
