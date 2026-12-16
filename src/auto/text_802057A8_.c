@@ -364,7 +364,7 @@ void drawSplitScreenStartFinishText(void) {
     DrawList_loadMatrix(&cam);
 }
 #pragma pop
-void fn_802061F8(void) {
+void loadSplitScreenCarTexture(void) {
 #define kMpovCarTexPath lbl_8033BC40
     /* Load the "mpov_car.tex" texture and cache its handle for the post-race cleanup in releaseCarTextureCache. */
     gMpovCarTexture = RegisterTextureByName(kMpovCarTexPath, 0);
@@ -373,7 +373,7 @@ void fn_802061F8(void) {
 
 typedef void (*ReleaseTextureFn)(int);
 /* Release the cached "mpov_car.tex" texture (gMpovCarTexture) if one is loaded (-2 means none), then reset the cache to empty. */ void releaseCarTextureCache(void) {
-    /* Release the "mpov_car.tex" texture cached by fn_802061F8, if any (-2 means none loaded). */
+    /* Release the "mpov_car.tex" texture cached by loadSplitScreenCarTexture, if any (-2 means none loaded). */
     if (gMpovCarTexture != -2) {
         ((ReleaseTextureFn)releaseTextureRef)(gMpovCarTexture);
         gMpovCarTexture = -2;
