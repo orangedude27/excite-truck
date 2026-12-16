@@ -33,10 +33,10 @@ void fn_801CEFD4(int enabled) {
     }
 }
 
-extern char lbl_8033807C[];
+extern char csReplayEndMsg[];
 extern char csReplayStartMsg[];
 #define sLogReplayStart  csReplayStartMsg /* "CSReplayStartReplayPlayback" */
-#define sLogReplayEnd    lbl_8033807C /* "CSReplayEndReplayPlayback" */
+#define sLogReplayEnd    csReplayEndMsg /* "CSReplayEndReplayPlayback" */
 extern void Abend_Log(char *, ...);
 #pragma scheduling invalid_target
 /* Log that cutscene replay playback has started and set the in-playback flag. */
