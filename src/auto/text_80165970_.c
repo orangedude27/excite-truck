@@ -573,6 +573,9 @@ void fn_801663C8(int count, const void *records, const void *config)
   int i;
   float value;
   int notDefault;
+  int type;
+  Holder *h;
+  Entry *p;
   lbl_8055E324 = computeContestTotalTime((int) config);
   loadOrbitTuning();
   obj = *((void **) (((char *) getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())) + 0x20));
@@ -592,11 +595,11 @@ void fn_801663C8(int count, const void *records, const void *config)
   *((int *) (((char *) holder) + 4)) = 0;
   for (i = 0; i < count; i++)
   {
-    int type = ((Record *) records)[i].type;
-    Holder *h = (0, *((Holder **) (&gAutomationList)));
-    Entry *p = &h->entries[h->used++];
+    notDefault = ((Record *) records)[i].type == 0x50;
+    h = (0, *((Holder **) (&gAutomationList)));
+    p = &h->entries[h->used++];
     p->id = i;
-    p->flag = (signed char) (type == 0x50);
+    p->flag = (signed char) notDefault;
   }
 
   lbl_8055E32A = (notDefault = (*((int *) (((char *) config) + 4))) != 0x180304);
@@ -1354,7 +1357,7 @@ extern char lbl_8032FFC4[];
 /* Returns whether the +0x28 float of the indexed 0x88-byte automation entry
  * (from the gAutomationList effect list) is below the timing threshold at
  * gTuningParams+0x68. */
-int fn_80167728(int entryIndex) {
+int isRacerProgressBelowThreshold(int entryIndex) {
     unsigned char **holder = *(unsigned char ***)&gAutomationList;
     int offset = entryIndex * 0x88;
     unsigned char *items = *holder;

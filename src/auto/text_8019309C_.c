@@ -3831,7 +3831,7 @@ extern float lbl_805622B4, lbl_805622C0, lbl_805622C4, lbl_805622C8;
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(const void *);
 extern void fn_801DCF48(float *, float, float);
-extern int getAutomationByte5E(int), getAutomationEntryByte5F(int), getAutomationEntryByte60(int), fn_80167728(int);
+extern int getAutomationByte5E(int), getAutomationEntryByte5F(int), getAutomationEntryByte60(int), isRacerProgressBelowThreshold(int);
 extern int fn_80167758(void), fn_80167768(float);
 void fn_80198530(AIDriver *o)
 {
@@ -4098,7 +4098,7 @@ void fn_80198530(AIDriver *o)
     float diff = o->input28 - o->speed;
     v = v < diff ? v : diff;
     v = v > 0.0f ? v : 0.0f;
-    if (((v > 0.0f) && (__fabsf(f30) < lbl_80562274)) && (fn_80167728(o->carIndex) != 0))
+    if (((v > 0.0f) && (__fabsf(f30) < lbl_80562274)) && (isRacerProgressBelowThreshold(o->carIndex) != 0))
     {
       float *a5;
       float mag;
