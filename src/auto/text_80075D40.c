@@ -2419,7 +2419,7 @@ extern void *fn_8007A394(void);
 extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 
 
-extern void fn_80085E24(void *, u8);
+extern void btsndHcicWritePageScanType(void *, u8);
 
 extern void btsndHcicWriteInquiryMode(void *, UINT8);
 extern u8 btmIsDeviceUp(void);
