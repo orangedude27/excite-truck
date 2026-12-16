@@ -19829,7 +19829,7 @@ extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
     fn_800CEF60(base, *(void * volatile *)((u8 *)base + 0x5C8), 0);
 }
 #pragma pop
-extern "C" void fn_800C687C(void) {
+extern "C" void homeButtonShutdownAndFreeHeap(void) {
     /* Shut down the home-button sound manager, then destroy the frame heap backing its allocator. */
     HomeButton_shutdownSound(gHomeButton);
     MEMDestroyFrmHeap(*(MEMiHeapHead **)(lbl_804075F0 + 1));
