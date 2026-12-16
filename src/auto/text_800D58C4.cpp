@@ -330,7 +330,7 @@ extern "C" s32 fn_800D591C(void* resource) {
 #pragma dont_inline reset
 
 #pragma dont_inline isValidLayoutResourceHeader
-extern "C" s32 isValidLayoutResourceHeader(void* resource, u32 signature) {
+/* Validate a layout resource header: matching fourCC signature, byte-order marker 0xFEFF and version 8. */ extern "C" s32 isValidLayoutResourceHeader(void* resource, u32 signature) {
     /* Validate a layout resource header: matching fourCC signature, byte-order marker 0xFEFF and version 8. */
     s32 result = 0;
     if (signature == *(u32*)resource &&
