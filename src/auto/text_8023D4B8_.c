@@ -404,7 +404,7 @@ loop_1:
 /* Reset every configurable control to its defaults: apply the default name/value entries
    to the parent context (lbl_8055F19C), then refill the control rows in the control
    context (lbl_8055F190). */
-int resetControlDefaults() {
+/* Reset every configurable control to its default bindings: apply the default name/value entries to the parent options object, then refill the control rows in the control context. */ int resetControlDefaults() {
     applyControlDefaults(lbl_8055F19C, 1, 1);
     refreshControlBindings(lbl_8055F190);
 }
