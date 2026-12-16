@@ -729,18 +729,27 @@ extern int lbl_80498890[5];
 extern int lbl_802FA350[5];
 #pragma cplusplus on
 #pragma small_data off
-extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
-    struct Frame {
-        unsigned int args[5];
-        int pad;
-        struct {
-            void *object;
-            int unused[4];
-            int zero;
-            float value;
-            int result;
-        } state;
-        unsigned int config[20];
+extern "C" void fn_802462A0(void *arg0, void *arg1) {
+    struct Header {
+        unsigned int v[5];
+    };
+    struct State {
+        void *object;
+        int unused[4];
+        int zero;
+        float value;
+        int result;
+        State(float v) {
+            object = &barWidgetVTable;
+            zero = 0;
+            value = v;
+            result = ArtSetGet(&lbl_803430CC);
+        }
+        ~State() {
+            object = &barWidgetVTable;
+            if (result != 0)
+                releaseArtSet(result);
+        }
     };
     struct Dummy {
         virtual void f0();
@@ -748,31 +757,37 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
         virtual void f2();
         virtual void f3();
     };
-    struct Frame frame;
 
     if (*(unsigned char *)((char *)arg0 + 0x1D) == 0) {
         ((Dummy *)((char *)arg0 + 4))->f3();
         return;
     }
-    frame.state.value = *(float *)((char *)arg1 + 8);
-    frame.state.object = &barWidgetVTable;
-    frame.state.zero = 0;
-    frame.state.result = ArtSetGet(&lbl_803430CC);
 
-    frame.config[3] = strlen(*(char **)arg1);
+    struct Frame {
+        Header args;
+        int pad;
+        State state;
+        unsigned int config[20];
+        Frame(float v) : state(v) {}
+    };
+    Frame frame(*(float *)((char *)arg1 + 8));
+
+    unsigned int len1 = strlen(*(char **)arg1);
     frame.config[1] = 3;
     frame.config[0] = (unsigned int)&lbl_8055BE70;
     frame.config[2] = *(int *)arg1;
+    frame.config[3] = len1;
     frame.config[4] = 0;
 
+    unsigned int len2 = strlen(*(char **)((char *)arg1 + 4));
     frame.config[5] = (unsigned int)&lbl_8055BE78;
     frame.config[6] = 3;
     frame.config[7] = *(int *)((char *)arg1 + 4);
-    frame.config[8] = strlen(*(char **)((char *)arg1 + 4));
+    frame.config[8] = len2;
     frame.config[9] = 0;
 
-    frame.config[10] = (unsigned int)&lbl_803430D8;
     frame.config[11] = 5;
+    frame.config[10] = (unsigned int)&lbl_803430D8;
     frame.config[12] = (unsigned int)&frame.state;
     frame.config[13] = 0;
     frame.config[14] = 0;
@@ -783,18 +798,11 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
     frame.config[19] = lbl_80498890[4];
 
     *(int *)((char *)arg0 + 0x24) = 0;
-    frame.args[0] = lbl_802FA350[0];
-    frame.args[1] = lbl_802FA350[1];
-    frame.args[2] = lbl_802FA350[2];
-    frame.args[3] = lbl_802FA350[3];
-    frame.args[4] = lbl_802FA350[4];
-    frame.args[1] = (unsigned int)&frame.config[0];
+    frame.args = *(Header *)lbl_802FA350;
+    frame.args.v[1] = (unsigned int)frame.config;
 
     requestSpeakerRefreshSkip();
-    runDescriptorUiFlow((int *)frame.args, -0x3E7, -0x3E7, 1);
-    frame.state.object = &barWidgetVTable;
-    if (frame.state.result != 0)
-        releaseArtSet(frame.state.result);
+    runDescriptorUiFlow((int *)frame.args.v, -0x3E7, -0x3E7, 1);
 }
 #pragma small_data on
 #pragma cplusplus reset
@@ -903,7 +911,7 @@ extern float getPictureWidth(int, int);
 extern float getPictureHeight(int, int);
 extern void drawPicture(int, int, float, float, float);
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
-extern void fn_80235758(int, int, int, float, float, float, float, float, float, float, float);
+extern void gxDrawPictureQuad(int, int, int, float, float, float, float, float, float, float, float);
 #pragma push
 #pragma processor 750
 /* Draw the gauge.
@@ -916,7 +924,7 @@ extern void fn_80235758(int, int, int, float, float, float, float, float, float,
  * With a bar image, that width is spent on the fill row's left cap, then on
  * the stretchable middle, then on the right cap; whichever piece the fill
  * stops inside is drawn showing only the covered part of its texture
- * (fn_80235758's u1 argument is the fraction to show).  The frame row is then
+ * (gxDrawPictureQuad's u1 argument is the fraction to show).  The frame row is then
  * drawn over the whole bar at its natural size.  Without an image the fill is
  * just a plain rectangle of the widget's own box. */
 /* Draw the gauge: center the bar in the widget box and draw the fill fraction using the image's left cap, stretchable middle and right cap, then overlay the frame; without an image, draw a plain filled rectangle. */ void drawBarWidget(struct BarWidget *widget) {
@@ -941,19 +949,19 @@ extern void fn_80235758(int, int, int, float, float, float, float, float, float,
 
         if (fillWidth < leftWidth) {
             /* stops inside the left cap: show only that much of it */
-            fn_80235758(widget->image, BAR_PIECE_FILL_LEFT, -1, x, y, fillWidth, barHeight, BAR_Z, BAR_Z, fillWidth/leftWidth, BAR_TEX_V);
+            gxDrawPictureQuad(widget->image, BAR_PIECE_FILL_LEFT, -1, x, y, fillWidth, barHeight, BAR_Z, BAR_Z, fillWidth/leftWidth, BAR_TEX_V);
         } else if (fillWidth < leftWidth+midWidth) {
             /* covers the left cap and part of the middle */
             drawPicture(widget->image, BAR_PIECE_FILL_LEFT, x, y, BAR_Z);
             partWidth = fillWidth-leftWidth;
-            fn_80235758(widget->image, BAR_PIECE_FILL_MID, -1, x+leftWidth, y, partWidth, barHeight, BAR_Z, BAR_Z, partWidth/midWidth, BAR_TEX_V);
+            gxDrawPictureQuad(widget->image, BAR_PIECE_FILL_MID, -1, x+leftWidth, y, partWidth, barHeight, BAR_Z, BAR_Z, partWidth/midWidth, BAR_TEX_V);
         } else {
             /* covers the middle too, and eats into the right cap */
             drawPicture(widget->image, BAR_PIECE_FILL_LEFT, x, y, BAR_Z);
             drawPictureScaled(widget->image, BAR_PIECE_FILL_MID, -1, x+leftWidth, y, BAR_Z, midWidth, barHeight);
             midX = x+leftWidth;
             partWidth = (fillWidth-leftWidth)-midWidth;
-            fn_80235758(widget->image, BAR_PIECE_FILL_RIGHT, -1, midWidth+midX, y, partWidth, barHeight, BAR_Z, BAR_Z, partWidth/rightWidth, BAR_TEX_V);
+            gxDrawPictureQuad(widget->image, BAR_PIECE_FILL_RIGHT, -1, midWidth+midX, y, partWidth, barHeight, BAR_Z, BAR_Z, partWidth/rightWidth, BAR_TEX_V);
         }
 
         /* frame over the full width */

@@ -470,7 +470,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float dy, float u0, float v0, float u1, float v1) {
+void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx, float dy, float u0, float v0, float u1, float v1) {
     Idx_80235CBC ids;
     Vtx_80235CBC t3, t2, t1, t0;
     struct Frame {

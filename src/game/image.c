@@ -94,7 +94,7 @@ int gxIsPointInsideImage(int image, int x, int y) {
 #pragma dont_inline reset
 extern void drawPicture(void);
 extern void drawPictureScaled(void*, void*, int);
-extern void fn_80235758(void*, float, float, float, float, float, float, int);
+extern void gxDrawPictureQuad(void*, float, float, float, float, float, float, int);
 /* If the art set is non-null, draw its picture at pictureIndex and (x,y,z); the additional arguments are forwarded unchanged by the tail call to drawPicture. A null handle is ignored. */
 void gxDrawPictureAt(void* artSet) { if (artSet != 0) drawPicture(); }
 
@@ -106,10 +106,10 @@ void gxDrawPicture(void* artSet, void* picture) { if (artSet != 0) drawPictureSc
 /* Guarded image-draw wrapper: if artSet is non-null, draw picture `pictureIndex`
    as a textured quad with color -1 (use the texture's own tint). The caller's
    third float (unusedZ) is discarded; the rest are forwarded to the drawer. */
-/* If artSet is non-null, draw picture `pictureIndex` with color -1 (the texture's own tint), forwarding x/y plus width, height and UVs to fn_80235758. The caller's third float (unusedZ) is dropped and the remaining floats shift down one register. */ void fn_802C5334(void* artSet, int pictureIndex, float x, float y, float unusedZ,
+/* If artSet is non-null, draw picture `pictureIndex` with color -1 (the texture's own tint), forwarding x/y plus width, height and UVs to gxDrawPictureQuad. The caller's third float (unusedZ) is dropped and the remaining floats shift down one register. */ void fn_802C5334(void* artSet, int pictureIndex, float x, float y, float unusedZ,
                  float width, float height, float u0, float v0, float u1, float v1) {
     if (artSet != 0)
-        ((void (*)(void*, int, int, float, float, float, float, float, float, float, float))fn_80235758)(
+        ((void (*)(void*, int, int, float, float, float, float, float, float, float, float))gxDrawPictureQuad)(
             artSet, pictureIndex, -1, x, y, width, height, u0, v0, u1, v1);
 }
 

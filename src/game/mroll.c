@@ -1274,7 +1274,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
 extern float lbl_80563780, lbl_80563784, lbl_80563788, lbl_8056378C, lbl_80563790, lbl_80563794;
 extern float getActiveTimeSeconds();
 extern void drawPictureScaled(int, int, unsigned, float, float, float, float, float);
-extern void fn_80235758(int, int, unsigned, float, float, float, float, float, float, float, float);
+extern void gxDrawPictureQuad(int, int, unsigned, float, float, float, float, float, float, float, float);
 extern s32 fn_80211660(s32);
 extern float getPictureHeight(s32, s32);
 extern float getPictureWidth(s32, s32);
@@ -1325,13 +1325,13 @@ void fn_80241820(void *arg0) {
                 } else if (x > sx) {
                     float p = cw - ((x + cw) - (sx + w));
                     float q = p / cw;
-                    fn_80235758(*(int *)(self + 0x44), 3, col, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
-                    fn_80235758(*(int *)(self + 0x44), 6, white, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 3, col, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 6, white, x, sy, p, h, gZeroF32, gZeroF32, q, lbl_80563764);
                 } else {
                     float p = cw - (sx - x);
                     float q = (cw - p) / cw;
-                    fn_80235758(*(int *)(self + 0x44), 3, col, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
-                    fn_80235758(*(int *)(self + 0x44), 6, white, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 3, col, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
+                    gxDrawPictureQuad(*(int *)(self + 0x44), 6, white, sx, sy, p, h, q, gZeroF32, lbl_80563764, lbl_80563764);
                 }
             }
         }
