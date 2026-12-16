@@ -9326,19 +9326,19 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
 
 /* Set up the 4-byte-aligned bump arena: the cursor is arenaStart rounded up to
  * a multiple of 4, and the end marker is arenaStart + arenaSize - 4. */
-void initDecodeArena(s32 arenaStart, s32 arenaSize) {
-    u32 alignTemp;
-    s32 pad;
-    s32 end;
-    alignTemp = (u32)arenaStart << 0x1E;
-    pad = (u32)arenaStart >> 0x1F;
-    alignTemp = alignTemp - pad;
-    end = arenaStart + arenaSize;
-    alignTemp = (alignTemp << 2) | (alignTemp >> 0x1E);
-    pad = alignTemp + pad;
-    gArenaEnd = end - 4;
-    pad = 4 - pad;
-    gArenaCursor = (void *)((u32)arenaStart + pad);
+/* Start the bump arena: gArenaCursor = arenaStart rounded up to a 4-byte boundary (always advanced by at least one word) and gArenaEnd = arenaStart + arenaSize - 4 (last usable word start). */ void initDecodeArena(s32 arenaStart, s32 arenaSize) {
+    u32 mod4;
+    s32 padTo4;
+    s32 limit;
+    mod4 = (u32)arenaStart << 0x1E;
+    padTo4 = (u32)arenaStart >> 0x1F;
+    mod4 = mod4 - padTo4;
+    limit = arenaStart + arenaSize;
+    mod4 = (mod4 << 2) | (mod4 >> 0x1E);
+    padTo4 = mod4 + padTo4;
+    gArenaEnd = limit - 4;
+    padTo4 = 4 - padTo4;
+    gArenaCursor = (void *)((u32)arenaStart + padTo4);
 }
 
 extern "C" void* allocFromArena(s32 size) {
