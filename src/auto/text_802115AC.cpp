@@ -2960,7 +2960,7 @@ extern "C" void fn_80215A48(void *wrapper) {
 #pragma dont_inline reset
 extern "C" s32 widgetWrapperOnMessage(void *, s32);
 #pragma scheduling invalid_target
-extern "C" s32 fn_80215A74(void *arg0, s32 arg1) {
+extern "C" s32 widgetWrapperRelease(void *arg0, s32 arg1) {
     /* Widget wrapper: clear the +0x19 flag, propagate +0x1A into +0x234, then
      * tailcall vf18 (vtable slot 0x50) on the widget at +0x244 and return its status. */
     u8 *wrapper = (u8 *)arg0;
