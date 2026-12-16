@@ -85,7 +85,7 @@ extern int isPointInViewVolumeNoStatus(void *);
  * (destroyWaterSplashEmitter), the texture-pattern animation pointers (destroyShallowWaterAreas), the 3D
  * water pools (destroyWaterPools), then the remaining resource (fn_8029C650).
  * fn_8029C3EC is an empty placeholder. */
-void fn_8029C22C(void) {
+void destroyWaterSubsystems(void) {
     destroyWaterSplashEmitter();
     destroyShallowWaterAreas();
     destroyWaterPools();
@@ -162,7 +162,7 @@ void fn_8029C22C(void) {
 }
 #pragma pop
 /* Empty teardown placeholder: called last by the game-shutdown routine
- * fn_8029C22C after the remaining effects resources are released; does nothing. */
+ * destroyWaterSubsystems after the remaining effects resources are released; does nothing. */
 void fn_8029C3EC(void) {
 }
 
