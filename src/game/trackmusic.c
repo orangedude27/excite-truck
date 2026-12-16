@@ -1403,8 +1403,8 @@ extern float lbl_80563404;
 extern void resumeSoundManager(void);
 extern void Sound_start(void);
 #pragma scheduling on
-/* Restore track-music volume to full, resume sound, and run the DSP init hook. */
-/* Restore track-music volume to full, resume sound, then run the DSP init hook. */ void TrackMusic_restoreFullVolume(void) {
+/* Restore the track-music volume to full, resume sound, then run the DSP init hook. */
+void TrackMusic_restoreFullVolume(void) {
     float fullVolume = 1.0f;
     setSoundGroupVolume(gTrackMusicDashHandle, fullVolume);
     resumeSoundManager();
