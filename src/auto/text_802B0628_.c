@@ -1011,7 +1011,7 @@ int fn_802B1C14(void *layerSet) {
 }
 
 extern char gUnknownLayerName[];
-void *getWaterLayerName(void *layerSet, int layerIndex) {
+/* Return the name string of water layer layerIndex in the layer set (name pointer at +0x70 of each 0x80-byte layer), or gUnknownLayerName when the index is out of range. */ void *getWaterLayerName(void *layerSet, int layerIndex) {
     /* Return the name string of a water layer in the set, or "<unknown>" when the index is out of range. */
     if (layerIndex >= 0 && layerIndex < ((int *)layerSet)[4]) {
         return *(void **)((char *)((int *)layerSet)[3] + layerIndex * 0x80 + 0x70);
