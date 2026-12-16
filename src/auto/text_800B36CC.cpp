@@ -14028,7 +14028,7 @@ extern "C" s32 vfsSdDeviceRead(s32 handle, s32 addr, s32 lba, s32 count, s32 out
     return VFiPFSD_readSectors((void *)count, addr, lba, sectorSize, (s32 *)outPtr);
 }
 
-extern "C" s32 fn_800BA204(s32 handle) {
+extern "C" s32 vfSdClearInitFlag(s32 handle) {
     u32 flags;
 
     /* Clear the device's "initialized" flag (bit 1) in the global SD/IOS state
