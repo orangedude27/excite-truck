@@ -208,14 +208,14 @@ void applyForceAtPoint(void *body, const float *force, const float *point) {
     }
 }
 #pragma opt_propagation reset
-void applySpinImpulse(float * __restrict state, float * __restrict delta) {
-    /* In-place vec3 add: translate the vector at offset 0x13C of state by delta. */
-    float x = state[0x13C / 4] + delta[0];
-    float y = state[0x140 / 4] + delta[1];
-    float z = state[0x144 / 4] + delta[2];
-    state[0x13C / 4] = x;
-    state[0x140 / 4] = y;
-    state[0x144 / 4] = z;
+void applySpinImpulse(float * __restrict body, float * __restrict impulse) {
+    /* Add the spin impulse vector to the phob body's angular-velocity accumulator at offset 0x13C (in-place vec3 add). */
+    float x = body[0x13C / 4] + impulse[0];
+    float y = body[0x140 / 4] + impulse[1];
+    float z = body[0x144 / 4] + impulse[2];
+    body[0x13C / 4] = x;
+    body[0x140 / 4] = y;
+    body[0x144 / 4] = z;
 }
 
 #pragma push
