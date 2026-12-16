@@ -22,32 +22,28 @@ extern s32 lbl_8055E214;
 extern s32 lbl_8055E218;
 extern s32 lbl_8055E220;
 
+#pragma push
+#pragma scheduling 603
+#pragma opt_propagation off
 void fn_801490E0(void) {
-    s32 *const base = lbl_8042FBA0;
-    s32 *sub;
-    s32 *p220;
-    s32 *p218;
-    s32 v7f = 0x7F000000;
     fn_8000D838(&lbl_8055E1F0);
     lbl_8055E20C = (s32)lbl_8032D338;
     lbl_8055E210 = (s32)lbl_8032D31C;
-    sub = base + 8;
-    lbl_8055E1F8 = 0xFFFF0000;
-    base[0] = 0;
-    base[1] = 0x7B;
     lbl_8055E214 = (s32)lbl_8032D300;
     lbl_8055E218 = (s32)lbl_8032D2E4;
-    base[2] = 0;
-    base[3] = 0;
-    base[4] = 0;
-    lbl_8055E1FC = v7f;
-    p218 = (s32 *)&lbl_8055E218;
-    p220 = (s32 *)&lbl_8055E220;
     lbl_8055E220 = (s32)lbl_8032D2C8;
-    p218[1] = 0;
-    p220[1] = 0;
-    sub[0] = (s32)(sub + 3);
-    sub[2] = 0x28;
-    sub[1] = 0;
-    __register_global_object(sub, destroyStringObject, base + 5);
+    lbl_8055E1F8 = 0xFFFF0000;
+    lbl_8042FBA0[0] = 0;
+    lbl_8042FBA0[1] = 0x7B;
+    lbl_8042FBA0[2] = 0;
+    lbl_8042FBA0[3] = 0;
+    lbl_8042FBA0[4] = 0;
+    lbl_8055E1FC = 0x7F000000;
+    ((s32 *)&lbl_8055E218)[1] = 0;
+    ((s32 *)&lbl_8055E220)[1] = 0;
+    sGlobalObj_8042FBC0[0] = (s32)&sGlobalObj_8042FBC0[3];
+    sGlobalObj_8042FBC0[2] = 0x28;
+    sGlobalObj_8042FBC0[1] = 0;
+    __register_global_object(sGlobalObj_8042FBC0, destroyStringObject, sDtorLink_8042FBB4);
 }
+#pragma pop
