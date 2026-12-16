@@ -2455,7 +2455,7 @@ extern "C" s32 fn_80215270(s32 column, s32 row) {
 
 /* Derive four layout coordinates from a node's x, y and unsigned width: the base x,
  * x plus half the width (rounded toward zero), x plus the width minus 0x1A, and y plus 4. */
-extern "C" void computeWidgetLayoutSpan(s32 *outX, s32 *outHalfX, s32 *outEndX, s32 *outY, s32 x, s32 y, u32 width) {
+/* Compute a layout node's widget span: left x, centre x, right x (x + width - 0x1A) and y + 4. */ extern "C" void computeWidgetLayoutSpan(s32 *outX, s32 *outHalfX, s32 *outEndX, s32 *outY, s32 x, s32 y, u32 width) {
     *outX = x;
     *outEndX = x + width - 0x1A;
     *outHalfX = x + ((((s32)((u32)width >> 31)) + (s32)width) >> 1);
