@@ -79,7 +79,7 @@ void shutdownDrawAndTextureState(void) {
     DrawList_UnregisterCallbackAndShutdown();
     destroyJointPool();
     shutdownTextureState();
-    fn_802CF5FC();
+    gxShutdownNoop();
 }
 
 void HomeMenu_endFrame(void);

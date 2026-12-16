@@ -682,7 +682,7 @@ void setVideoParam(void) {
     /* No-op SetVideoParam hook called during menu video-mode setup; video parameters are not programmed on this platform. */
 }
 
-void fn_802CF5FC(void) {
+void gxShutdownNoop(void) {
     /* No-op hook in the global teardown path (shutdownDrawAndTextureState); nothing to release. */
 }
 
