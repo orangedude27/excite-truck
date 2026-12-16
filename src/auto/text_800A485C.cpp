@@ -606,7 +606,7 @@ extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" s32 fn_800B76E8(s8);
 extern "C" s32 strNCmpWide(u16 *, u16 *, s32);
-extern "C" s32 fn_800A4BF4(s32, u16 *, s16 *);
+extern "C" s32 divideWidth(s32, u16 *, s16 *);
 
 struct NandEntry {
     u32 key;
@@ -2272,7 +2272,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text);
 extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unicodeName);
 
 
-extern "C" s32 fn_800A4BF4(s32, u16 *, s16 *);
+extern "C" s32 divideWidth(s32, u16 *, s16 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *dst, s32 src, s32 unused);
 
 
@@ -2607,7 +2607,7 @@ extern "C" s16 cp932UnicodeCharWidth(s32 unicode);
 
 
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32*);
-extern "C" s32 fn_800A4BF4(s32, u16*, s16*);
+extern "C" s32 divideWidth(s32, u16*, s16*);
 extern "C" s32 fn_800B72E4(void);
 
 
@@ -6227,10 +6227,10 @@ copy:
     return 0;
 }
 
-/* Pack two 16-bit halfwords into one 32-bit word: highWord in the high half, lowWord in the low (fn_800A4BF4 splits them back). */
+/* Pack two 16-bit halfwords into one 32-bit word: highWord in the high half, lowWord in the low (divideWidth splits them back). */
 extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord) { return (highWord << 16) + lowWord; }
 
-extern "C" s32 fn_800A4BF4(s32 packed, u16 *outLength, s16 *inLength) {
+extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength) {
     /* Unpack a Unicode-conversion callback result: high halfword is the bytes written (*outLength), low halfword the UTF-16 units consumed (*inLength). */
     *outLength = (u32)packed >> 16;
     *inLength = packed;

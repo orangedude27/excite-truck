@@ -656,7 +656,7 @@ extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" s32 fn_800B76E8(s8);
 extern "C" s32 strNCmpWide(u16 *, u16 *, s32);
-extern "C" s32 fn_800A4BF4(s32, u16 *, s16 *);
+extern "C" s32 divideWidth(s32, u16 *, s16 *);
 
 struct NandEntry {
     u32 key;
@@ -10271,7 +10271,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromShortname(s8 *shortName) {
 
 typedef s32 (*UnicodeLengthCallback)(const u16 *, void *);
 extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text) {
-    /* Compute encoded byte length of a UTF-16 path by converting each character via the callback at vfManagerBlock+0x4C and fn_800A4BF4. */
+    /* Compute encoded byte length of a UTF-16 path by converting each character via the callback at vfManagerBlock+0x4C and divideWidth. */
     struct Scratch {
         void *state;
         s16 inputLength;
@@ -10283,7 +10283,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text) {
 
     while (text[inputIndex] != 0) {
         callback = *(UnicodeLengthCallback *)((u8 *)vfManagerBlock + 0x4C);
-        fn_800A4BF4(callback(text + inputIndex, &scratch.state),
+        divideWidth(callback(text + inputIndex, &scratch.state),
                     (u16 *)&scratch.outputLength, &scratch.inputLength);
         outputTotal += scratch.outputLength;
         inputIndex += scratch.inputLength >> 1;
@@ -10295,7 +10295,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text) {
 /* Convert a UTF-16 path into a NUL-terminated normal (single-byte) filename.
  * With the Unicode flag set, each character becomes '.', ' ' or '_'; otherwise
  * the library's conversion callback at vfManagerBlock+0x4C encodes each character,
- * reporting bytes written and UTF-16 units consumed via fn_800A4BF4. */
+ * reporting bytes written and UTF-16 units consumed via divideWidth. */
 extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unicodeName) {
     struct ConvertScratch {
         s16 inputLength;
@@ -10331,7 +10331,7 @@ extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unic
         s32 offset = 0;
         while (unicodeName[offset] != 0) {
             s32 result = ((s32 (*)(u8 *, u8 *))vfManagerBlock[0x4C / 4])((u8 *)unicodeName + offset * 2, dst);
-            fn_800A4BF4(result, (u16 *)&state.outputLength, &state.inputLength);
+            divideWidth(result, (u16 *)&state.outputLength, &state.inputLength);
             dst += state.outputLength;
             offset += state.inputLength >> 1;
         }
@@ -10341,7 +10341,7 @@ extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unic
     return 0;
 }
 
-extern "C" s32 fn_800A4BF4(s32, u16 *, s16 *);
+extern "C" s32 divideWidth(s32, u16 *, s16 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *dst, s32 src, s32 unused) {
     /* Converts a UTF-8/encoded path string to UTF-16 units by repeatedly invoking the character transform callback at vfManagerBlock+0x48. */
     s32 offset;
@@ -10353,7 +10353,7 @@ extern "C" s32 VFiPFPATH_transformInUnicode(s16 *dst, s32 src, s32 unused) {
         s32 result = ((s32 (*)(const char *, s16 *))(*(u32 *)((u8 *)vfManagerBlock + 0x48)))(source + offset, dst);
         s16 inLen;
         s16 outLen;
-        fn_800A4BF4(result, (u16 *)&inLen, &outLen);
+        divideWidth(result, (u16 *)&inLen, &outLen);
         ++count;
         dst = (s16 *)((u8 *)dst + (outLen & ~1));
         offset += inLen;
@@ -12140,7 +12140,7 @@ extern "C" s16 cp932OemCharWidth(s32 oemText) {
     s16 count;
     s16 low;
     s32 packed = VFiPFCODE_CP932_OEM2Unicode(oemText, &unicode);
-    fn_800A4BF4(packed, (u16 *)&count, &low);
+    divideWidth(packed, (u16 *)&count, &low);
     return count;
 }
 
@@ -12163,12 +12163,12 @@ extern "C" s16 cp932UnicodeCharWidth(s32 unicode) {
     u16 count;
     s16 low;
     s32 packed = VFiPFCODE_CP932_Unicode2OEM(unicode, &oem);
-    fn_800A4BF4(packed, &count, &low);
+    divideWidth(packed, &count, &low);
     return low;
 }
 
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32*);
-extern "C" s32 fn_800A4BF4(s32, u16*, s16*);
+extern "C" s32 divideWidth(s32, u16*, s16*);
 /* CP932 code-conversion callback installed in the codec table at
  * vfManagerBlock+0x5C; this implementation reports a default of 0. */
 extern "C" s32 fn_800B72E4(void) { return 0; }
@@ -26412,10 +26412,10 @@ extern "C" s32 strNCmpWide(u16 *left, u16 *right, s32 count) {
     return 0;
 }
 
-/* Pack two 16-bit halfwords into one 32-bit word: highWord in the high half, lowWord in the low (fn_800A4BF4 splits them back). */
+/* Pack two 16-bit halfwords into one 32-bit word: highWord in the high half, lowWord in the low (divideWidth splits them back). */
 extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord) { return (highWord << 16) + lowWord; }
 
-extern "C" s32 fn_800A4BF4(s32 packed, u16 *outLength, s16 *inLength) {
+extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength) {
     /* Unpack a Unicode-conversion callback result: high halfword is the bytes written (*outLength), low halfword the UTF-16 units consumed (*inLength). */
     *outLength = (u32)packed >> 16;
     *inLength = packed;
