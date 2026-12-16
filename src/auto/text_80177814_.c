@@ -934,11 +934,11 @@ extern u8 lbl_804305C0[];
     s64 projectedNowUs = *(s64 *)&entry[2] + (s64)framesSinceStart * 0x412b;
     return KERNEL_GetTimeUs() - projectedNowUs;
 }
-s32 getCountdownWholeUnits(s32 *entry) {
+/* Convert a countdown entry's remaining microseconds (see getCountdownRemainingUs) into whole 16683-us frame units. */ s32 getCountdownWholeUnits(s32 *countdownEntry) {
     /* Convert an entry's remaining tick count into whole time units:
      * getCountdownRemainingUs returns ticks, and 0x412b ticks make one unit. */
-    s64 ticksRemaining = getCountdownRemainingUs(entry);
-    return (s32)__div2i(ticksRemaining, 0x412b);
+    s64 remainingTicks = getCountdownRemainingUs(countdownEntry);
+    return (s32)__div2i(remainingTicks, 0x412b);
 }
 
 /* Replay command handler for opcode 9: log the command's embedded text (debug builds), then report the 4-byte header plus the u16 length at +0 as the bytes consumed. */ s32 handleReplayTextCommand(void *command) {
