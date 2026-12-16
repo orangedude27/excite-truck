@@ -25,7 +25,7 @@ int fn_802B9100(void);
 void freeStoredBufferAndClear(void *);
 s32 fn_802B9ACC(void *);
 void fn_802B9AA4(void *, float *, float *);
-int fn_802B9920(int);
+int gridCellSizeForCoord(int);
 short fn_802B9954(void *);
 int fn_802B9914(void *);
 
@@ -433,7 +433,7 @@ void fn_802B9108(short arg0) {
                 void *node = *(void **)((char *)entry + 0xC);
                 while (node != 0) {
                     void *pp = ((void *(*)(void *))fn_802B9960)(node);
-                    if (frame.sz == (s16)fn_802B9920(fn_802B9954(pp))) {
+                    if (frame.sz == (s16)gridCellSizeForCoord(fn_802B9954(pp))) {
                         s16 y = (s16)fn_802B9914(pp);
                         insertRoadObjectIntoGrid(&frame.sz, (s32)node, fn_802B9954(pp), y);
                     }
@@ -634,7 +634,7 @@ extern short gridCellSizeTable[];
 #pragma scheduling invalid_target
 /* Look up a power-of-two cell size for a signed grid coordinate: bias by 0x200 so it is
    nonnegative, wrap to 0..31, then read the lowest-set-bit table gridCellSizeTable. */
-int fn_802B9920(int coord) {
+int gridCellSizeForCoord(int coord) {
     short idx;
     idx = coord + 0x200;
     idx %= 32;
