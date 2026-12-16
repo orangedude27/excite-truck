@@ -65,7 +65,7 @@ struct Gui80204 {
 /* Tune Dash: true while the 3.5-second (3500 ms) intro/lockout window is still
  * active, i.e. the elapsed time since the screen's timestamp (getGuiElapsedMs)
  * is below 3500 ms. */
-int isTuneDashIntroActive(void) {
+/* True while the Tune Dash 3.5-second intro/lockout window is still active. */ int isTuneDashIntroActive(void) {
     return getGuiElapsedMs() < 3500;
 }
 #pragma push
