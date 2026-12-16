@@ -939,7 +939,7 @@ void fn_801ED694(long renderObj) {
     }
 }
 
-extern float fn_801E8738(int);
+extern float getPlayerProgress(int);
 extern void setCameraProjection(float, float, float);
 extern void HomeMenu_applySavedFade(int);
 extern int fn_801E7E2C(void);
@@ -976,7 +976,7 @@ void drawVehicleInteriorView(void *arg0)
   float t[3];
   int i;
   int res;
-  setCameraProjection(lbl_80562E9C, lbl_80562EA0, fn_801E8738(-1));
+  setCameraProjection(lbl_80562E9C, lbl_80562EA0, getPlayerProgress(-1));
   HomeMenu_applySavedFade(2);
   if (fn_801E7E2C() != (-1))
   {

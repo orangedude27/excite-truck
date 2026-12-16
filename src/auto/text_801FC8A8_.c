@@ -48,7 +48,7 @@ void fn_801FC900(void) {
 /* Scene step for the case where no EB scene context (gEBContext,
  * gEBSceneContext) is loaded: tail-call stepEBWithoutScene, which ticks the UI
  * (fn_802B0144) and, when the UI flag lbl_8055EB2C is 1, hands the current
- * player's progress (player config +0x34, fn_801E8738) to the active screen
+ * player's progress (player config +0x34, getPlayerProgress) to the active screen
  * object (renderWaterReflection).  The per-frame scene step stepSceneFrame calls it
  * before fn_801FC908, which does the same for the loaded-context case. */
 void fn_801FC904(void) {

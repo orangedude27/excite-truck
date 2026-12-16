@@ -1046,7 +1046,7 @@ void setSkyFlag(void *obj, int value) {
 
 extern float lbl_80562F64, lbl_80562F70;
 extern double cos(double);
-extern float fn_801E8738(int);
+extern float getPlayerProgress(int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 
 /* One of the 32 direction planes of the sky dome: the normal and the angle
@@ -1108,7 +1108,7 @@ void updateSkyPlaneMask(struct Sky *sky) {
         sky->matrix[11] = camera->position[2];
         if (sky->mode == 1) {
             mask = 1;
-            baseAngle = lbl_80562F64 * (lbl_80562F70 * fn_801E8738(-1));
+            baseAngle = lbl_80562F64 * (lbl_80562F70 * getPlayerProgress(-1));
             i = 0;
             anglePlane = plane;
             do {

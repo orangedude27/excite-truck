@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #include <types.h>
-extern f32 fn_801E8738(s32);
+extern f32 getPlayerProgress(s32);
 extern void fn_801FC904(void);
 extern void drawWeatherLayer(void);
 extern void fn_801FC908(s32);
@@ -132,7 +132,7 @@ void fn_801EA400(void) {
 /* Per-frame scene step: save the player's view value (config +0x34), refresh the camera projection, step the UI-only scene case (fn_801FC904), refresh projection again, draw the weather layer, refresh projection, then step the EB scene (fn_801FC908) with param. */ void stepSceneFrame(s32 drawList, s32 param) {
     /* Save the current entity's progress, reset/update scene state, then
        restore progress and advance the scene with the given parameter. */
-    f32 savedProgress = fn_801E8738(-1);
+    f32 savedProgress = getPlayerProgress(-1);
     refreshCameraProjection(-1, savedProgress);
     fn_801FC904();
     refreshCameraProjectionForPlayer(-1, savedProgress);
@@ -151,7 +151,7 @@ char isFixedViewMode(void) {
 
 void updateCameraProjectionFromProgress(s32 playerIndex) {
     /* Reads this player's current progress value (left in f1) and updates the scene state with it. */
-    f32 progress = fn_801E8738(playerIndex);
+    f32 progress = getPlayerProgress(playerIndex);
     refreshCameraProjection(playerIndex, progress);
 }
 

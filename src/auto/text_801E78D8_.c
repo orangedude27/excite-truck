@@ -875,7 +875,7 @@ void *fn_801E8718(long playerIndex) {
 
 /* Returns the float at +0x34 of a player's 0xE0-byte config record; a negative
  * index selects the current player. */
-float fn_801E8738(long playerIndex) {
+float getPlayerProgress(long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
