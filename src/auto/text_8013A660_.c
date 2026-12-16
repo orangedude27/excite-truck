@@ -61,15 +61,13 @@ int fn_8013A6C4(void *entryA, void *entryB) {
 }
 
 int getDifficultyPrefix(int difficultyIndex) {
-#define gDifficultyPrefixes difficultyPrefixes
     int prefixes[3];
-    int *cursor = gDifficultyPrefixes;
+    int *cursor = difficultyPrefixes;
     /* Returns the difficulty prefix string ("easy_", "medium_" or "hard_") for the given index. */
     prefixes[0] = *cursor++;
     prefixes[1] = *cursor++;
     prefixes[2] = *cursor;
     return prefixes[difficultyIndex];
-#undef gDifficultyPrefixes
 }
 
 #pragma push
