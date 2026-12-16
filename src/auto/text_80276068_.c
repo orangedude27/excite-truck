@@ -15,13 +15,13 @@ extern void *findCameraEntryByName();
 extern void Camera_GetTransformAndFov(int, void *, float *);
 extern void setupCameraBlendRecord(void *, void *, float, float, float, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
-#pragma dont_inline fn_80276068
+#pragma dont_inline isCameraModeWithSourceState
 #pragma dont_inline getCameraBlendFactor
 #pragma dont_inline setupCameraBlendRecord
 #pragma scheduling invalid_target
 /* Returns 1 when the camera mode is one of the chase/replay modes fn_80276DC8
  * keeps as-is (4, 5, 6, 9 and 23); 0 for a mode that needs the default fallback. */
-int fn_80276068(int cameraMode) {
+int isCameraModeWithSourceState(int cameraMode) {
     unsigned int modeBit = cameraMode - 4;
     int isValid = 0;
     if (modeBit > 0x13)
@@ -754,7 +754,7 @@ void fn_80276DC8(int arg0)
   v[1] = *((Vec *) (((char *) dst) + 0x64));
   v[2] = *((Vec *) (((char *) dst) + 0x70));
   v[3] = *((Vec *) (((char *) dst) + 0x7C));
-  if ((fn_80276068(dst->unk_14) == 0) || ((*((int *) (((char *) src->unk_140) + 0x24))) == 0))
+  if ((isCameraModeWithSourceState(dst->unk_14) == 0) || ((*((int *) (((char *) src->unk_140) + 0x24))) == 0))
   {
     float t;
     float *dir;
