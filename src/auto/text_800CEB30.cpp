@@ -3847,14 +3847,14 @@ extern "C" s32 update__Q310homebutton3gui9ComponentFiffUlUlUlPv(void *self, int 
 // Return the byte flag at offset 0x24 of the given GUI component.
 extern "C" u8 fn_800CFDB4(void *component) { return *((u8 *)((u8 *)component + 0x24)); }
 
-extern "C" void setComponentVectorProperty(void *component, s32 propertyMask, void *values) {
+/* If any of the requested property bits are enabled in the component's +0x1C mask, copy the three floats at vec into the component vector at +0xC and set its dirty byte at +0x18. */ extern "C" void setComponentVectorProperty(void *component, s32 propertyMask, void *vec) {
     /* If any bit of propertyMask is enabled in the component's mask at +0x1C,
      * copy the three floats at values into its vector (+0xC..+0x14) and mark
      * the component changed at +0x18. */
     if (propertyMask & *(s32 *)((u8 *)component + 0x1C)) {
-        *(f32 *)((u8 *)component + 0xC) = *(f32 *)values;
-        *(f32 *)((u8 *)component + 0x10) = *(f32 *)((u8 *)values + 4);
-        *(f32 *)((u8 *)component + 0x14) = *(f32 *)((u8 *)values + 8);
+        *(f32 *)((u8 *)component + 0xC) = *(f32 *)vec;
+        *(f32 *)((u8 *)component + 0x10) = *(f32 *)((u8 *)vec + 4);
+        *(f32 *)((u8 *)component + 0x14) = *(f32 *)((u8 *)vec + 8);
         *((u8 *)component + 0x18) = 1;
     }
 }
