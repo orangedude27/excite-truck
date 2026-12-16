@@ -532,7 +532,7 @@ void intGaugeStepUp(void *gauge) {
  * owns at +0x04 and keeps its low and high limits at +0x08 and +0x0C;
  * intGaugeStepUp is the step-up half of the pair, and fn_8022DF9C / fn_8022DF7C
  * say whether stepping down / up would change the value at all. */
-void stepGaugeValueDown(void *gauge) {
+/* Step an int gauge's value down by one, clamped to its [min, max] range; stepGaugeValueUp is the opposite half. */ void stepGaugeValueDown(void *gauge) {
     int value;
     int max;
     int *valuePtr;
