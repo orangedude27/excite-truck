@@ -2095,7 +2095,7 @@ int fn_801CE874(int index) {
     return *getCarRecord();
 }
 
-unsigned int statManagerIsUnavailable(void) {
+/* Return 1 when the stats record count is at least 2, else 0, as a branchless compare. */ unsigned int statManagerIsUnavailable(void) {
     /* Stat-manager flag (StatManager_IsUnavailable): 1 when the record count from getRecordEntryCount is >= 2, else 0. */
     int recordCount = getRecordEntryCount();
     int flipped = recordCount ^ 1;
