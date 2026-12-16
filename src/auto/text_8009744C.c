@@ -26299,7 +26299,7 @@ extern void sdp_snd_service_search_req(tCONN_CB *, u8, u8 *);
 /* Start SDP discovery on a newly connected channel: an attribute search moves
  * to the search-attribute state (disc_state=3) to process the combined response,
  * otherwise reset num_handles and send a service search request. */
-void sdpDiscConnected(u8 *p_ccb) {
+/* On an SDP connection up event: finish a pending attribute search, else reset num_handles and restart the service search. */ void sdpDiscConnected(u8 *p_ccb) {
     if (p_ccb[0x475]) {
         p_ccb[0x474] = 3;
         process_service_search_attr_rsp((tCONN_CB *)p_ccb, NULL, 0);
