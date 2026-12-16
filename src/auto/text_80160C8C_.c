@@ -2421,12 +2421,12 @@ u8 fn_80163864(void *obj) {
 /* On event type 5, while this object's stop flag (+0x56D) is still clear: set
  * the flag at +0x56C when progressValue reaches the value at +0x570, then set
  * the stop flag. */
-void handleProgressUpdateEvent(void *obj, s32 eventType, s32 carIndex, s32 progressValue) {
-    if (eventType == 5 && *((u8 *)obj + 0x56D) == 0) {
-        if (progressValue >= *((s32 *)((char *)obj + 0x570))) {
-            *((u8 *)obj + 0x56C) = 1;
+/* On a progress-update event (type 5) while the timed run/challenge is still going (+0x56D clear): raise the progress-reached flag (+0x56C) once progressValue reaches the target at +0x570, then stop the run. */ void handleProgressUpdateEvent(void *challengeMgr, s32 eventType, s32 carIndex, s32 progressValue) {
+    if (eventType == 5 && *((u8 *)challengeMgr + 0x56D) == 0) {
+        if (progressValue >= *((s32 *)((char *)challengeMgr + 0x570))) {
+            *((u8 *)challengeMgr + 0x56C) = 1;
         }
-        *((u8 *)obj + 0x56D) = 1;
+        *((u8 *)challengeMgr + 0x56D) = 1;
     }
 }
 
