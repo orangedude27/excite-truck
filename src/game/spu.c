@@ -1341,7 +1341,7 @@ void flagSpuReset(void) {
 }
 
 #pragma scheduling invalid_target
-/* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void spuRegisterResetCallback(void) {
+/* Run the SPU idle hook, then register spuResetCallback under the "DTK" tag in the kernel reset list. */ /* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void spuRegisterResetCallback(void) {
     /* Call the SPU idle hook, then register the SPU reset callback under the "DTK" tag in the kernel reset list. */
     fn_802E7770();
     KERNEL_AddResetCallback(spuResetCallback, &gSpuResetCallbackTag);
