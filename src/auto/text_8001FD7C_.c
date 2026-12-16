@@ -227,7 +227,7 @@ void releaseTipsOverlayResources(void) {
 }
 
 /* Restart action on the tips/results overlay: pause it, stamp the pause time, then request a physics restart. */
-void fn_8001FEB8(void) {
+void restartRaceFromTipsOverlay(void) {
     OVERLAY_PAUSED = 1;
     TIPS_WAIT_MS = GetTimeMs();
     RestartPhysics();
@@ -1047,7 +1047,7 @@ int updateResultsOverlay(void) {
         if (!lbl_8055D645 && !getOverlayFadeValue() && !getInputNibble()) {
             switch (keyCode) {
                 case 0x58:
-                    fn_8001FEB8();
+                    restartRaceFromTipsOverlay();
                     break;
                 case 0x1B:
                     fn_8002017C();
