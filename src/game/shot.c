@@ -16,7 +16,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055D1C0;
+extern void *savedStatePtr;
 extern u16 gKeyHistory;
 void pollInput(void);
 extern s32 lbl_8055FF5C;
@@ -37,7 +37,7 @@ void InitKeyHistorySubsystem(void) {
        timestamp, clear the recent-key history, invalidate the saved-state pointer
        (a negative value means "no state captured"), then run the init hook. */
 #define lastInputTime  lbl_8055FF5C
-#define gSavedStatePtr lbl_8055D1C0
+#define gSavedStatePtr savedStatePtr
     lastInputTime = 0;
     ClearKeyHistory();
     gSavedStatePtr = (void *)-1;
@@ -47,7 +47,7 @@ void InitKeyHistorySubsystem(void) {
 }
 void fn_802E46E4(void) {
     /* Invalidate the saved-state pointer (a negative value means "no state captured"). */
-#define gSavedStatePtr lbl_8055D1C0
+#define gSavedStatePtr savedStatePtr
     gSavedStatePtr = (void*)-1;
 #undef gSavedStatePtr
 }
@@ -203,7 +203,7 @@ u8 isKeyPressed(s32 keyCode) {
 /* When a saved-state pointer is valid, zero a 64-word scratch snapshot on the stack; otherwise do nothing. */ void pollInput(void) {
     /* When a saved state exists, zero a 64-word stack scratch area (the clearing
        itself is the only effect of this routine). */
-#define gSavedStatePtr lbl_8055D1C0
+#define gSavedStatePtr savedStatePtr
     if ((s32)gSavedStatePtr >= 0) {
         u32 zeroedState[64] = {0};
     }
