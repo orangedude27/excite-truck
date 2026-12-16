@@ -15,7 +15,7 @@ extern unsigned char lbl_8055E45E;
 extern int lbl_80430870[];
 extern int lbl_80430590[];
 extern int lbl_804305A0[];
-extern int lbl_80430830[];
+extern int registeredObjects[];
 
 extern long getCountdownWholeUnits(long *);
 extern float animLerpScale;
@@ -1623,16 +1623,16 @@ void fn_801795B0(void) {
  * (type 0x50 at +0x1F0) are also indexed by their player slot (+0x260 & 3) in
  * lbl_80430590 so they can be looked up by split-screen player. */
 void registerVehicleInObjectTable(void *vehicle, int objIndex) {
-    ((void **)lbl_80430830)[objIndex] = vehicle;
+    ((void **)registeredObjects)[objIndex] = vehicle;
     if (*(int *)((char *)vehicle + 0x1F0) == 0x50) {
         lbl_80430590[(*(unsigned char *)((char *)vehicle + 0x260) & 3)] = objIndex;
     }
 }
 
 /* Look up a registered vehicle/object by index in the 8-entry global object table
- * (lbl_80430830); returns NULL for an out-of-range index. */
+ * (registeredObjects); returns NULL for an out-of-range index. */
 int getRegisteredObject(int objIndex) {
-    if (objIndex < 8) return lbl_80430830[objIndex];
+    if (objIndex < 8) return registeredObjects[objIndex];
     return 0;
 }
 

@@ -39,7 +39,7 @@ extern void* trailerCarList[];
 
 /* The trailer cars.  One "trlr_car" (alloc tag lbl_803369C0, vtable
    lbl_803369D0, 0x2760 bytes) per player index, kept in trailerCarList next to
-   the player it trails (lbl_80430830, handed out by getRegisteredObject).
+   the player it trails (registeredObjects, handed out by getRegisteredObject).
    updateTrailerCar places one every frame and resetTrailerCar (vtable+0x10) resets it;
    both hand the pose they work out to fn_80189CB4 at vtable+0x54. */
 

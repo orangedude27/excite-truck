@@ -618,7 +618,7 @@ struct TreeHitEvent {  /* the 0x20-byte payload of efx event 10, fn_801796EC */
     int eventId;       /* 0x1C the class slot's "efx_event_id" */
 };                     /* 0x20 */
 
-struct PlayerObject {  /* one of the eight players of lbl_80430830, getRegisteredObject */
+struct PlayerObject {  /* one of the eight players of registeredObjects, getRegisteredObject */
     u8 pad0[0x6C];
     s16 heading;       /* 0x6C */
     u8 pad6E[0x118 - 0x6E];
