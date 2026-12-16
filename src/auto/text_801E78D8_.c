@@ -158,7 +158,7 @@ void fn_801E7984(long arg0) {
     fn_801EA394(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(arg0);
     fn_80136764(); fn_8013477C(arg0); initStaticGobSubsystem(arg0); fn_80265D8C(arg0);
     updateProgressMessage(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
-    fn_801FC8DC(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
+    initializeTrackGrf(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
     fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); buildScenePhysicsObjects(arg0);
     PumpSystemTasks(); initGameSubsystems(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();

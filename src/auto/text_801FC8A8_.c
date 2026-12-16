@@ -26,7 +26,7 @@ void fn_801FC8D8(void) {
 
 #pragma dont_inline on
 /* Initialize the track.grf EB resource (default parameter value and resource load), then report success. */
-int fn_801FC8DC(void) {
+int initializeTrackGrf(void) {
 #define InitTrackGrf initTrackGrfResource
     InitTrackGrf();
     return 1;
@@ -34,7 +34,7 @@ int fn_801FC8DC(void) {
 }
 
 /* Release the "track.grf" EB resource: the shutdown half of the pair whose init
- * is initTrackGrfResource / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> shutdownEBSceneContext), which
+ * is initTrackGrfResource / initializeTrackGrf.  Tail-calls fn_801FC8D8 (-> shutdownEBSceneContext), which
  * releases the two resource handles gSoundModelHandle / gParamModelHandle, clears the
  * 24-entry cached subsystem table gEBCachedValues and frees the EB context
  * gEBSceneContext (or resets the UI subsystems when there is none).  The race's
