@@ -17,7 +17,7 @@ typedef struct { s32 w[5]; } Fn8023C55C_Rec;
 
 /* Menu callback: hide UI group 0x1F when the nearby-racer score flag
  * (fn_8027AA48) is off, so that overlay is not left on screen. */
-void hideDetailPanelUnlessAlternateMode(void) {
+/* Settings-menu row callback: hide UI window group 0x1F unless the alternate gameplay/display mode flag is on. */ void hideDetailPanelUnlessAlternateMode(void) {
     if (fn_8027AA48() == 0) {
         hideActiveWindowGroup(0x1F);
     }
