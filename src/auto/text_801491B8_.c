@@ -3024,7 +3024,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern void probeGroundSurface(void *, void *);
     extern void *getSessionOwner(void);
     extern void MRModel_GetBoundingBoxArray(s32, f32 *);
-    extern void fn_80136594(void *, void *, const Vec2 &);
+    extern void samplePathAtPoint(void *, void *, const Vec2 &);
     extern f64 mslSqrt(f32);
     extern void PSVECCrossProduct(const f32 *, const f32 *, f32 *);
     extern f64 fn_8002EFA8(f32);
@@ -3286,7 +3286,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
                 mtx[9] = *(f32 *)(self + 0x0);
                 mtx[10] = *(f32 *)(self + 0x4);
                 mtx[11] = *(f32 *)(self + 0x8);
-                fn_80136594(&trackRes, track, Vec2(*(f32 *)(self + 0x0), *(f32 *)(self + 0x8)));
+                samplePathAtPoint(&trackRes, track, Vec2(*(f32 *)(self + 0x0), *(f32 *)(self + 0x8)));
                 {
                     u8 *next = *(u8 **)(trackRes.node + 0x14);
                     u8 *node = trackRes.node;

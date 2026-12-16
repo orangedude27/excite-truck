@@ -275,7 +275,7 @@ extern "C" void *fn_80178A9C(void);
 extern "C" void *fn_80178AA4(void);
 extern "C" f64 mslSqrt(f32);
 extern "C" s32 probeGroundSurface(void *, f32 *);
-extern "C" s32 fn_80136594(void **, s32, f32 *, f32);
+extern "C" s32 samplePathAtPoint(void **, s32, f32 *, f32);
 extern "C" s32 getSessionOwner(void);
 extern "C" f32 PSVECSquareDistance(void *, void *);
 extern "C" void fn_802A9BFC(void *, void *, s32, s32, s32, s32, s32, f32);
@@ -3977,7 +3977,7 @@ extern "C" void fn_80142D4C(void *arg0)
           s32 handle = getSessionOwner();
           pair[0] = coords[1];
           pair[1] = coords[3];
-          fn_80136594((void **) (&out), handle, pair, coords[3]);
+          samplePathAtPoint((void **) (&out), handle, pair, coords[3]);
           *((f32 *) (item + 0x18)) = (*((f32 *) (((u8 *) out.ptr) + 0x1C))) + ((*((f32 *) (((u8 *) out.ptr) + 0x18))) * out.weight);
         }
       }

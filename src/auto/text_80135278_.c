@@ -985,7 +985,7 @@ extern "C" void samplePathAtDistance(PathSample *out, Unk_80135278 *self, float 
 #pragma scheduling invalid_target
 /* Initialize a path-projection state (no node, fraction 0, 10000 limit) and
  * project a point onto the path. */
-void fn_80136594(void *stateOut, s32 path, s32 point) {
+void samplePathAtPoint(void *stateOut, s32 path, s32 point) {
     typedef struct { void *node; float frac; s32 unk8; } ProjectionState;
     ProjectionState *st = (ProjectionState *)stateOut;
     float f = lbl_80561320;

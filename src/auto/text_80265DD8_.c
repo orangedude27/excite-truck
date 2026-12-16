@@ -216,7 +216,7 @@ extern double cos(float);
 extern double sin(float);
 extern float PSVECSquareDistance(void *, void *);
 typedef struct { float *p; float f; } Res_80266388;
-extern void fn_80136594(Res_80266388 *, void *, void *);
+extern void samplePathAtPoint(Res_80266388 *, void *, void *);
 extern void *getDeitySlot(int);
 typedef double (*DblFn_80266388)(int, float, float);
 void fn_8026A2C8(void);
@@ -538,7 +538,7 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
         cam = camobj->vt->m18(camobj);
         t11 = matrix[11]; t9 = matrix[9];
         p2[0] = t9; p2[1] = t11;
-        fn_80136594(&r, cam, p2);
+        samplePathAtPoint(&r, cam, p2);
         base = lbl_8055C4CC + (r.p[7] + r.p[6] * r.f);
         count = ((int (*)(void))fn_8026A2C8)();
         best = lbl_8055F49C;
@@ -550,7 +550,7 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
             opos = (float *)(o + 0x60);
             tq2 = opos[2]; tq0 = opos[0];
             q[0] = tq0; q[1] = tq2;
-            fn_80136594(&r2, cam, q);
+            samplePathAtPoint(&r2, cam, q);
             d = (r2.p[7] + r2.p[6] * r2.f) - base;
             if (d < zero) {
                 void *c4 = *(void **)((char *)cam + 4);
@@ -637,7 +637,7 @@ void fn_80266A0C(float *fs, int unused, void *pos) {
         cam = camobj->vt->m18(camobj);
         t9 = fs[0x7C / 4]; t11 = fs[0x84 / 4];
         p2[0] = t9; p2[1] = t11;
-        fn_80136594(&r, cam, p2);
+        samplePathAtPoint(&r, cam, p2);
         base = lbl_8055C4CC + (r.p[7] + r.p[6] * r.f);
         count = ((int (*)(void))fn_8026A2C8)();
         best = lbl_8055F49C;
@@ -649,7 +649,7 @@ void fn_80266A0C(float *fs, int unused, void *pos) {
             opos = (float *)(o + 0x60);
             tq0 = opos[0]; tq2 = opos[2];
             q[0] = tq0; q[1] = tq2;
-            fn_80136594(&r2, cam, q);
+            samplePathAtPoint(&r2, cam, q);
             d = (r2.p[7] + r2.p[6] * r2.f) - base;
             if (d < zero) {
                 void *c4 = *(void **)((char *)cam + 4);

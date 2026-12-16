@@ -24,7 +24,7 @@ void releaseParamObject(int *arg0);
 void releaseParamEntryRegistry(int *arg0);
 extern float lbl_805617D0;
 int stricmp(const char *, const char *);
-void fn_80136594(int *, void *, void *);
+void samplePathAtPoint(int *, void *, void *);
 /* Deleting-destructor: clear the list header's items/count/capacity fields, then
    free the object through operator delete (MemFreeRing, pool 3) when shouldDelete > 0. */
 /* Clear the bonus-listener-list header's item/count/capacity fields, then free the object (MemFreeRing, pool 3) if shouldDelete > 0; returns the pointer. */ void* destroyBonusListenerList(void* listenerList, s32 shouldDelete) {
@@ -47,7 +47,7 @@ void fn_80136594(int *, void *, void *);
 /* Convert a sample offset from a stream position into frames (1/60 s) relative to the stream base. */
 /* Project the point at entry+4 onto the stream and store the frame number (1/60 s) relative to the stream's base sample in entry[0]. */ void streamFrameAtPoint(unsigned short *entry, void *stream) {
     int sample;
-    fn_80136594(&sample, stream, (char *)entry + 4);
+    samplePathAtPoint(&sample, stream, (char *)entry + 4);
     *entry = (sample - ((int *)((void **)stream)[11])[7]) / 60;
 }
 
