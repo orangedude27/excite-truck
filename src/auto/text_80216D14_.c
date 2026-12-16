@@ -1202,7 +1202,7 @@ extern "C" void updateActiveUiWidgets(void *group) {
 #pragma scheduling on
 #pragma pop
 extern float lbl_80563494, lbl_80563498;
-extern int fn_80215228(void);
+extern int isLastLayoutUnset(void);
 extern void screenToCentered(float *,float *,int,int);
 extern void gxDrawPictureAt(void *,int,float,float,float);
 extern void setSavedFadeColor(unsigned int);
@@ -1233,7 +1233,7 @@ extern void *getCurrentUIContext(void);
     if (*(void **)((char*)base+8)) {
         screenToCentered(&x,&y,0,0);
         gxDrawPictureAt(*(void **)((char*)base+8),0,x,y,uiMenuZero);
-    } else if(fn_80215228() && !*(unsigned char *)((char*)base+0xde4)) {
+    } else if(isLastLayoutUnset() && !*(unsigned char *)((char*)base+0xde4)) {
         setSavedFadeColor(0xff000000); HomeMenu_applySavedFade(3);
     }
     zero=uiMenuZero; one=lbl_80563494; limit=lbl_80563498;

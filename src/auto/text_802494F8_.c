@@ -1145,7 +1145,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     return object;
 }
 
-extern s32 fn_80215228(void);
+extern s32 isLastLayoutUnset(void);
 extern s32 fn_8024A6EC(s32 *, void *);
 extern s32 fn_8024ACB4(s32 *, s32, void *);
 extern u8 lbl_8055F298;
@@ -1171,7 +1171,7 @@ u8 fn_8024B070(s32 *arg0, s32 **arg1) {
     } else {
         sp8 = 0;
     }
-    if (fn_80215228() != 0) {
+    if (isLastLayoutUnset() != 0) {
         lbl_8055F298 = 0;
     }
     while (lbl_8055F298 != 0 || fn_8024A6EC(&sp8, arg1) != 0) {
