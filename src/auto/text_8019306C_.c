@@ -6,7 +6,7 @@ extern int fn_8000D838(void *);
 extern s32 gModuleDtorRecord;
 extern s32 gModuleStateWord0;
 extern s32 gModuleStateWord1;
-void fn_8019306C(void) {
+void initModuleState7(void) {
     /* Register a static-destructor record at gModuleDtorRecord, then initialize the
      * two words following it (offsets +8 and +0xC) to 0xFFFF0000. */
     fn_8000D838(&gModuleDtorRecord);
@@ -15,5 +15,5 @@ void fn_8019306C(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8019306C_0)(void) = fn_8019306C;
+__declspec(section ".ctors") void (* const _ctor_fn_8019306C_0)(void) = initModuleState7;
 #pragma force_active reset
