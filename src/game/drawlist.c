@@ -573,7 +573,7 @@ void DrawList_setupMode2(void) {
  * then run the mode-2 draw-list setup: select texture slot `texSlot` and set
  * the draw mode to 2. Like DrawList_beginMode2Draw, but resets to the default instead of
  * applying a queued draw record first. */
-/* Resets GX material/vertex state to its default (applyNullTransformRecord), then runs mode-2 draw-list setup on texSlot. Like DrawList_beginMode2Draw, but resets to the default instead of applying a queued draw record first. */ void DrawList_ResetAndBeginMode2(int texSlot) {
+/* Resets GX material/vertex state to its default via applyNullTransformRecord, then runs mode-2 draw-list setup on texSlot. Like DrawList_beginMode2Draw, but resets to the default instead of applying a queued draw record first. */ /* Resets GX material/vertex state to its default (applyNullTransformRecord), then runs mode-2 draw-list setup on texSlot. Like DrawList_beginMode2Draw, but resets to the default instead of applying a queued draw record first. */ void DrawList_ResetAndBeginMode2(int texSlot) {
     applyNullTransformRecord(texSlot);
     ((void (*)(int))DrawList_setupMode2)(texSlot);
 }
