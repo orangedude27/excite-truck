@@ -143,7 +143,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern float lbl_805645E0;
     __declspec(section ".data") extern float s_floatEpsilon;
     #pragma scheduling invalid_target
-extern "C" int integerSquareRoot(void *rootOut, int square) {
+/* If square is the square of an integer 1..15, store its root through rootOut and return 1; otherwise return 0. */ extern "C" int integerSquareRoot(void *rootOut, int square) {
     /* If square is the square of an integer 1..15, store its root through rootOut and return 1; otherwise return 0. */
     int root;
     for (root = 1; root < 0x10; ++root) {
