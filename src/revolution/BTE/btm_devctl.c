@@ -155,7 +155,7 @@ void BTM_DeviceReset(tBTM_CMPL_CB *p_cb)
 	}
 }
 
-void BTM_SendHciReset(tBTM_CMPL_CB *p_cb)
+void BTM_SendHciReset_dup(tBTM_CMPL_CB *p_cb)
 {
 	if (!btm_cb.devcb.p_reset_cmpl_cb || btm_cb.devcb.p_reset_cmpl_cb == p_cb
 	    || btm_cb.devcb.p_reset_only_cmpl_cb == p_cb)
