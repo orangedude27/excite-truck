@@ -154,7 +154,7 @@ struct Fn801A67C4Vt {
     virtual void d8(); virtual void d9();
 };
 #pragma cplusplus reset
-void fn_801A6524(void *object) {
+void resetCarPoseAndInitCameraFields(void *object) {
     /* Initialize the object: run the shared transform/state setup path, then its type-specific field initialization. */
     resetCarToSavedPose();
     initCameraFields(object);
