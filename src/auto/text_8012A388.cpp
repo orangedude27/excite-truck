@@ -1553,9 +1553,9 @@ read_rest:
 #pragma pop
 /* Return nonzero if the given resource path resolves to a registered entry;
    the index of the found entry is written to a throwaway local and ignored. */
-extern "C" s32 isResourceRegistered(char *path) {
-    s32 index;
-    return findResourceEntry(path, &index, 0) != 0;
+/* Report whether a resource path resolves to a registered entry (the entry index is not needed). */ extern "C" s32 isResourceRegistered(char *resPath) {
+    s32 entryIndex;
+    return findResourceEntry(resPath, &entryIndex, 0) != 0;
 }
 
 #pragma use_lmw_stmw off
