@@ -29962,7 +29962,7 @@ extern char lbl_8031669C[];
 
 /* Build and send an HCI "Write Page Scan Type" command (opcode 0x0C47):
  * the single parameter selects standard (0) or interlaced (1) page scan. */
-void btsndHcicWritePageScanType(void *pCmdBuf, u8 scanType) {
+/* Build the HCI Write_Page_Scan_Type command (opcode 0x0C47, one parameter byte = scan type) in the caller's BT_HDR buffer and queue it for the controller. */ void btsndHcicWritePageScanType(void *pCmdBuf, u8 scanType) {
     *(u16 *)((u8 *)pCmdBuf + 2) = 4;
     *(u16 *)((u8 *)pCmdBuf + 4) = 0;
     *(u8 *)((u8 *)pCmdBuf + 8) = 0x47;
