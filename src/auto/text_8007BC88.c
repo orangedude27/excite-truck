@@ -1787,7 +1787,7 @@ extern void fn_80070F90(void *p_tle);
 
 
 extern void (*lbl_803C0AD8_callback)(void);
-extern void fn_80070FA4(void *dst_addr, const void *src_addr);
+extern void bdAddrCopy(void *dst_addr, const void *src_addr);
 
 
 typedef void (*tConnOpenCb)(u8, u8, u16);
@@ -1817,7 +1817,7 @@ extern u32 lbl_802EE9C0[];
 #define bta_dm_cb_pin_bd_addr   (btaDmControlBlock + 0xF8)   /* pin_bd_addr */
 #define bta_dm_cb_pin_dev_class (btaDmControlBlock + 0xFE)   /* pin_dev_class */
 /* bdcpy() of bd.h: the six byte BD_ADDR copy. */
-#define bdcpy fn_80070FA4
+#define bdcpy bdAddrCopy
 /* This build's BD_NAME_LEN (the reference headers say 248): a device name in a
  * DM security event is this long, the terminating NUL included. */
 #define DM_BD_NAME_LEN 0x21
@@ -1852,7 +1852,7 @@ extern void fn_80073464(void);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-extern void fn_80070FA4(void *, const void *);
+extern void bdAddrCopy(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
 extern void fn_80073464(void);
 
@@ -2581,7 +2581,7 @@ extern void fn_80072A98(void *);
  * the ones this revision uses.
  */
 #define bta_dm_search_cb                        lbl_803C0B98
-#define bdcpy                                   fn_80070FA4  /* copy a BD_ADDR */
+#define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C

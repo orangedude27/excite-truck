@@ -1683,7 +1683,7 @@ extern unsigned char lbl_803C0A50[];
 extern unsigned char lbl_803C0AD8[];
 
 extern void (*lbl_803C0AD8_callback)(void);
-void fn_80070FA4(void *dst_addr, const void *src_addr);
+void bdAddrCopy(void *dst_addr, const void *src_addr);
 
 typedef void (*tConnOpenCb)(u8, u8, u16);
 
@@ -1705,7 +1705,7 @@ extern u32 lbl_802EE9C0[];
 #define bta_dm_cb_pin_bd_addr   (btaDmControlBlock + 0xF8)   /* pin_bd_addr */
 #define bta_dm_cb_pin_dev_class (btaDmControlBlock + 0xFE)   /* pin_dev_class */
 /* bdcpy() of bd.h: the six byte BD_ADDR copy. */
-#define bdcpy fn_80070FA4
+#define bdcpy bdAddrCopy
 /* This build's BD_NAME_LEN (the reference headers say 248): a device name in a
  * DM security event is this long, the terminating NUL included. */
 #define DM_BD_NAME_LEN 0x21
@@ -1735,7 +1735,7 @@ static UINT8 bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_
     void (*callback)(int, void *);
 
     #pragma unused(dev_class)
-    fn_80070FA4(sec_event, bd_addr);
+    bdAddrCopy(sec_event, bd_addr);
     memcpy(sec_event + 6, bd_name, 0x1F);
     sec_event[0x25] = 0;
     memcpy(sec_event + 0xFF, link_key, 0x10);
@@ -1754,7 +1754,7 @@ static UINT8 bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev
 
     #pragma unused(dev_class)
     if (result != 0) {
-        fn_80070FA4(auth_cmpl_event, bd_addr);
+        bdAddrCopy(auth_cmpl_event, bd_addr);
         memcpy(auth_cmpl_event + 6, bd_name, 0x1F);
         auth_cmpl_event[0x25] = 0;
         auth_cmpl_event[0x10F] = 0;
@@ -1776,7 +1776,7 @@ extern void bta_dm_discover_next_device(void);
 extern void fn_80073464(void);
 #pragma opt_propagation off
 #pragma opt_propagation reset
-extern void fn_80070FA4(void *, const void *);
+extern void bdAddrCopy(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
 
 extern u8 lbl_803C0B68[];
@@ -2923,7 +2923,7 @@ void bta_dm_search_start(void *p_msg);
  * the ones this revision uses.
  */
 #define bta_dm_search_cb                        lbl_803C0B98
-#define bdcpy                                   fn_80070FA4  /* copy a BD_ADDR */
+#define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C

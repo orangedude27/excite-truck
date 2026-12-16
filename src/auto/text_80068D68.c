@@ -5609,7 +5609,7 @@ void fn_80070F90(void *p_tle) {
 
 extern void (*lbl_803C0AD8_callback)(void);
 /* bdcpy() of bd.h: copy a 6-byte Bluetooth device address (BD_ADDR). */
-void fn_80070FA4(void *dst_addr, const void *src_addr) {
+void bdAddrCopy(void *dst_addr, const void *src_addr) {
     const unsigned char *src = (const unsigned char *)src_addr;
     unsigned char *dst = (unsigned char *)dst_addr;
     dst[0] = src[0];
@@ -5778,7 +5778,7 @@ u8 bta_dm_authorize_cback(const void *bd_addr, const void *dev_class, const char
     u8 service_index = 1;
     u32 (*dm_callback)(u32, void *);
 
-    fn_80070FA4(sec_event, bd_addr);
+    bdAddrCopy(sec_event, bd_addr);
     strncpy((char *)sec_event + 0x06, bd_name, 0x20);
     while (service_index < 0x18) {
         if (lbl_802EE9C0[service_index] == service_id) {
@@ -5804,7 +5804,7 @@ u8 bta_dm_authorize_cback(const void *bd_addr, const void *dev_class, const char
 #define bta_dm_cb_pin_bd_addr   (btaDmControlBlock + 0xF8)   /* pin_bd_addr */
 #define bta_dm_cb_pin_dev_class (btaDmControlBlock + 0xFE)   /* pin_dev_class */
 /* bdcpy() of bd.h: the six byte BD_ADDR copy. */
-#define bdcpy fn_80070FA4
+#define bdcpy bdAddrCopy
 /* This build's BD_NAME_LEN (the reference headers say 248): a device name in a
  * DM security event is this long, the terminating NUL included. */
 #define DM_BD_NAME_LEN 0x21
@@ -5867,7 +5867,7 @@ u8 bta_dm_pin_cback(u8 *bd_addr, u8 *pin_info, u8 *pin_name) {
         return 0xB;
 
     if (pin_name[0] == 0) {
-        fn_80070FA4(btaDmControlBlock + 0xF8, bd_addr);
+        bdAddrCopy(btaDmControlBlock + 0xF8, bd_addr);
         btaDmControlBlock[0xFE] = pin_info[0];
         btaDmControlBlock[0xFF] = pin_info[1];
         btaDmControlBlock[0x100] = pin_info[2];
@@ -5879,7 +5879,7 @@ u8 bta_dm_pin_cback(u8 *bd_addr, u8 *pin_info, u8 *pin_name) {
             fn_8007093C(0x501, lbl_80315088);
     }
 
-    fn_80070FA4(sec_event, bd_addr);
+    bdAddrCopy(sec_event, bd_addr);
     sec_event[0xFE] = pin_info[0];
     sec_event[0xFF] = pin_info[1];
     sec_event[0x100] = pin_info[2];
@@ -5899,7 +5899,7 @@ static UINT8 bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_
     void (*callback)(int, void *);
 
     #pragma unused(dev_class)
-    fn_80070FA4(sec_event, bd_addr);
+    bdAddrCopy(sec_event, bd_addr);
     memcpy(sec_event + 6, bd_name, 0x1F);
     sec_event[0x25] = 0;
     memcpy(sec_event + 0xFF, link_key, 0x10);
@@ -5918,7 +5918,7 @@ static UINT8 bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev
 
     #pragma unused(dev_class)
     if (result != 0) {
-        fn_80070FA4(auth_cmpl_event, bd_addr);
+        bdAddrCopy(auth_cmpl_event, bd_addr);
         memcpy(auth_cmpl_event + 6, bd_name, 0x1F);
         auth_cmpl_event[0x25] = 0;
         auth_cmpl_event[0x10F] = 0;
@@ -5977,7 +5977,7 @@ void bta_dm_acl_change_cback(u8 *bd_addr, s32 unused1, s32 unused2, s32 unused3,
 {
     BT_HDR *p_msg = GKI_getbuf(0x12);
     if (p_msg != NULL) {
-        fn_80070FA4((u8 *)p_msg + 0xB, bd_addr);
+        bdAddrCopy((u8 *)p_msg + 0xB, bd_addr);
         ((u8 *)p_msg)[0xA] = is_new;
         p_msg->event = 0x105;
         btaPostTaskMsg(p_msg);
@@ -6054,7 +6054,7 @@ s2done:
     ((void (*)(int, void *))(*(void **)(btaDmControlBlock + 0x50)))(BTA_DM_LINK_DOWN_EVT, secEvent);
 }
 #pragma opt_propagation reset
-extern void fn_80070FA4(void *, const void *);
+extern void bdAddrCopy(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
 void fn_80073464(void) {
     /* Disable-timer callback: report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held at +0x50. */
@@ -6065,7 +6065,7 @@ void fn_80073464(void) {
 void bta_dm_rssi_cback(unsigned char *p_data) {
     unsigned char event[8];
     if (p_data[0] == 0) {
-        fn_80070FA4(event, p_data + 3);
+        bdAddrCopy(event, p_data + 3);
         event[6] = 1;
         event[7] = p_data[2];
         ((void (**)(int, void *)) (btaDmControlBlock + 0x50))[0](7, event);
@@ -6076,7 +6076,7 @@ void bta_dm_rssi_cback(unsigned char *p_data) {
 void bta_dm_link_quality_cback(unsigned char *p_result) {
     unsigned char event[9];
     if (p_result[0] == 0) {
-        fn_80070FA4(event, p_result + 3);
+        bdAddrCopy(event, p_result + 3);
         event[6] = 2;
         event[8] = p_result[2];
         ((void (**)(int, void *)) (btaDmControlBlock + 0x50))[0](7, event);
@@ -6140,7 +6140,7 @@ void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr) {
                     current = base + offset;
                     current[7] = id;
                     current[6] = service;
-                    fn_80070FA4(current, (void *)addr);
+                    bdAddrCopy(current, (void *)addr);
                     current[8] = 1;
                     if (lbl_8055DC80 >= 4)
                         ((void (*)(u32, void *, u8, u8, u8))fn_80070984)(0x503, lbl_8031510C, base[offset + 7], base[offset + 6], base[offset + 8]);
@@ -6339,7 +6339,7 @@ void BTA_DmPinReply(u8 *bd_addr, u8 accept, u8 pin_len, u8 *pin_code) {
     u8 *msg = GKI_getbuf(0x20);
     if (msg != 0) {
         *(u16 *)msg = 0x107;
-        fn_80070FA4(msg + 8, bd_addr);
+        bdAddrCopy(msg + 8, bd_addr);
         msg[0xE] = accept;
         if (accept != 0) {
             msg[0xF] = pin_len;
@@ -6562,7 +6562,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
         entry = lbl_803C0D18 + j * 9;
         entry[7] = id;
         entry[8] = app_id;
-        fn_80070FA4(entry + 1, peer_addr);
+        bdAddrCopy(entry + 1, peer_addr);
         lbl_803C0D18[0]++;
     }
     for (i = 0; i < btaDmControlBlock[77]; i++) {
@@ -6659,7 +6659,7 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
         for (i = 0; i < 3; i++) {
             if (btaDmControlBlock[i * 0x20 + 0xB6] == 0) {
                 btaDmControlBlock[i * 0x20 + 0xB6] = 1;
-                fn_80070FA4(btaDmControlBlock + i * 0x20 + 0xB0, peer_addr);
+                bdAddrCopy(btaDmControlBlock + i * 0x20 + 0xB0, peer_addr);
                 *(void (**)(void *))(btaDmControlBlock + i * 0x20 + 0xA0) = bta_dm_pm_timer_cback;
                 fn_8007146C((s32)(btaDmControlBlock + i * 0x20 + 0x98), 0, timeout);
                 return;
@@ -6745,7 +6745,7 @@ done:
         eventMsg = GKI_getbuf(0xE);
         if (eventMsg != 0) {
             *(u16 *)eventMsg = 0x10A;
-            fn_80070FA4((u8 *)eventMsg + 8,
+            bdAddrCopy((u8 *)eventMsg + 8,
                          btaDmControlBlock + 0xB0 + ((u32)slotIndex << 5));
             btaPostTaskMsg(eventMsg);
         }
@@ -6976,7 +6976,7 @@ void bta_hh_sdp_cmpl(void *arg0, u8 *status) {
         fn_80070954(0x504, lbl_803152B0, status[0]);
     memset(eventData, 0, 8);
     eventData[7] = *((u8 *)arg0 + 0x16);
-    fn_80070FA4(eventData, (u8 *)arg0 + 8);
+    bdAddrCopy(eventData, (u8 *)arg0 + 8);
     hciStatus = status[0];
     if (hciStatus == 0) {
         if (*((u8 *)arg0 + 0x19) == 0) {
@@ -7025,7 +7025,7 @@ void bta_hh_open_cmpl_act(void *arg0, void *arg1) {
     else handle = dev[0x16];
     memset(local, 0, 8);
     local[7] = handle;
-    fn_80070FA4(local, dev + 8);
+    bdAddrCopy(local, dev + 8);
     cb = lbl_803C0D48;
     cb[0x22D]++;
     fn_8006CF80(dev[0x16], dev[0x13], *(u16 *)(dev + 0xE), dev[0x15]);
@@ -7067,7 +7067,7 @@ void bta_hh_open_act(void *arg0, void *arg1) {
 
     devCb[0x19] = 1;
     memset(sdpData, 0, 0x10);
-    fn_80070FA4(sdpData + 2, devCb + 8);
+    bdAddrCopy(sdpData + 2, devCb + 8);
     bta_hh_start_sdp(arg0, sdpData);
 }
 
@@ -7144,7 +7144,7 @@ void bta_hh_handsk_act(u8 *p_cb, s32 *p_data) {
         if (p_data[2] != 0) status = 8;
         conn[6] = status;
         conn[7] = p_cb[0x16];
-        fn_80070FA4(conn, p_cb + 8);
+        bdAddrCopy(conn, p_cb + 8);
         (*(cback_t *)(lbl_803C0D48 + 0x224))(*(u16 *)(p_cb + 0x10), conn);
         bta_hh_trace_dev_db();
         *(u16 *)(p_cb + 0x10) = 0;
@@ -7260,7 +7260,7 @@ void bta_hh_close_act(u8 *p_cb, u8 *p_data) {
         conn[7] = handle;
         res = (reason == 0xF) ? 0xC : 6;
         conn[6] = res;
-        fn_80070FA4(conn, p_cb + 8);
+        bdAddrCopy(conn, p_cb + 8);
         HID_HostCloseDev(p_cb[0x16]);
         (*(void (**)(u32, void *, void *))(lbl_803C0D48 + 0x224))(2, conn, lbl_803C0D48);
         bta_hh_trace_dev_db();
@@ -7323,7 +7323,7 @@ void bta_hh_maint_dev_act(void *devCbArg, void *eventArg) {
         goto default_case;
     }
 add:
-    fn_80070FA4(&resultCb, &((u32 *)eventArg)[2]);
+    bdAddrCopy(&resultCb, &((u32 *)eventArg)[2]);
     if (*(u8 *)((u8 *)devCbArg + 0x16) == 0xFF) {
         if (HID_HostAddDev((u8 *)eventArg + 8, *(u16 *)((u8 *)eventArg + 0xE), &hostDevHandle) == 0) {
             resultCb.status = 0;
@@ -7341,7 +7341,7 @@ trace:
     goto finish;
 remove:
     resultCb.dev = (u8)*(u16 *)((u8 *)eventArg + 6);
-    fn_80070FA4(&resultCb, (u8 *)devCbArg + 8);
+    bdAddrCopy(&resultCb, (u8 *)devCbArg + 8);
     if (*(u8 *)((u8 *)devCbArg + 0x1C) != 3 && HID_HostRemoveDev(resultCb.dev) == 0) {
         resultCb.status = 0;
         bta_hh_clean_up_kdev(devCbArg);
@@ -7561,7 +7561,7 @@ void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask) {
         *(u16 *)(p_buf + 6) = 0xFF;
         p_buf[0xE] = sec_mask;
         p_buf[0xF] = proto_mode;
-        fn_80070FA4(p_buf + 8, dev_bda);
+        bdAddrCopy(p_buf + 8, dev_bda);
         btaPostTaskMsg(p_buf);
     } else if (lbl_8055DC80 >= 1) {
         fn_8007093C(0x500, lbl_803156D0);
@@ -7672,14 +7672,14 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
             switch (event) {
             case 0x1700:
                 callback_event = 2;
-                fn_80070FA4(callback_data, (u8 *)p_data + 8);
+                bdAddrCopy(callback_data, (u8 *)p_data + 8);
                 callback_data[6] = 9;
                 callback_data[7] = 0xFF;
                 break;
             case 0x170A:
                 callback_event = *(volatile u16 *)((u8 *)p_data + 0x10);
                 if (callback_event == 0xB) {
-                    fn_80070FA4(callback_data, (u8 *)p_data + 8);
+                    bdAddrCopy(callback_data, (u8 *)p_data + 8);
                     callback_data[6] = 9;
                     callback_data[7] = 0xFF;
                 } else {
@@ -7856,7 +7856,7 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
 
     for (i = 0; i < 0x10; i++) {
         if (lbl_803C0D48[(i << 5) + 0x28] == 0) {
-            fn_80070FA4(lbl_803C0D48 + ((u32)i << 5) + 0x18, bd_addr);
+            bdAddrCopy(lbl_803C0D48 + ((u32)i << 5) + 0x18, bd_addr);
             break;
         }
     }
@@ -12134,7 +12134,7 @@ void bta_dm_discover(void *data) {
     *(u32 *)(search + 0x10) = 0;
     search[0x20] = 0;
     BTM_SecAddRmtNameNotifyCallback(remote_name_cb);
-    fn_80070FA4(search + 0x1A, input + 8);
+    bdAddrCopy(search + 0x1A, input + 8);
 
     if (*(u32 *)(search + 8) != 0) {
         bta_dm_find_services(search + 0x1A);
@@ -12149,7 +12149,7 @@ void bta_dm_discover(void *data) {
         fn_8007148C((s32)(lbl_803C0B98 + 0x58));
         msg_buf = GKI_getbuf(0x110);
         if (msg_buf != 0) {
-            fn_80070FA4((u8 *)msg_buf + 8, lbl_803C0B98 + 0x1A);
+            bdAddrCopy((u8 *)msg_buf + 8, lbl_803C0B98 + 0x1A);
             *((u8 *)msg_buf + 0xE) = 0;
             *(u16 *)msg_buf = 0x204;
             btaPostTaskMsg(msg_buf);
@@ -12166,7 +12166,7 @@ void bta_dm_discover(void *data) {
  * the ones this revision uses.
  */
 #define bta_dm_search_cb                        lbl_803C0B98
-#define bdcpy                                   fn_80070FA4  /* copy a BD_ADDR */
+#define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     fn_8007146C
 #define bta_sys_stop_timer                      fn_8007148C
@@ -12689,7 +12689,7 @@ void bta_dm_discover_next_device(void) {
                 current[0x20] = zero;
                 *(u32 *)(current + 0xC) = value;
             }
-            fn_80070FA4(current + 0x1A, (u8 *)*(void **)(current + 4) + 2);
+            bdAddrCopy(current + 0x1A, (u8 *)*(void **)(current + 4) + 2);
             bta_dm_find_services((u8 *)*(void **)(current + 4) + 2);
         }
     } else {
@@ -12720,7 +12720,7 @@ void bta_dm_inq_results_cb(u8 *p_inq) {
     volatile u8 result[0x108];
     void *p_inq_info;
 
-    fn_80070FA4((void *)result, p_inq + 2);
+    bdAddrCopy((void *)result, p_inq + 2);
     memcpy((void *)(result + 6), p_inq + 8, 3);
     result[9] = p_inq[0xE];
     p_inq_info = BTM_InqDbRead(p_inq + 2);
@@ -12759,7 +12759,7 @@ void bta_dm_remname_cback(u8 *p_remote_name) {
     msg = GKI_getbuf(0x110);
     if (msg != 0) {
         bd_addr = *(u8 **)(lbl_803C0B98 + 4) + 2;
-        fn_80070FA4((u8 *)msg + 8, bd_addr);
+        bdAddrCopy((u8 *)msg + 8, bd_addr);
         strncpy((char *)msg + 0xE, (char *)p_remote_name + 4, 0x20);
         *(u16 *)msg = 0x204;
         btaPostTaskMsg(msg);
