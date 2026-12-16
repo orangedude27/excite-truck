@@ -4,7 +4,7 @@
 extern unsigned int sScreenWidth, sScreenHeight, gFrameBufferStride, screenWidthPx, screenHeightPx, gSelectedVideoModeId;
 extern unsigned char gDefaultPixelFormat;
 extern float sViewRangeZero;
-extern float lbl_80564EDC;
+extern float sViewRangeOne;
 extern unsigned char lbl_8055FBA8;
 void *Vid_GetVideoModeInfo(int);
 void selectVideoMode(int);
@@ -44,7 +44,7 @@ void setViewScaleRange(float, float, float);
 #define InitSomeStateB DrawList_init
 #define SetDrawColor setModelColor
 #define SetViewFloats setViewScaleRange
-#define gOneFloat lbl_80564EDC
+#define gOneFloat sViewRangeOne
 #define SetViewEnable setViewRangeEnabled
 #define FinalizeSceneInit initAnimBufferPool
     /* Initialize menu/scene video mode 2 and reset related render/state flags. */
