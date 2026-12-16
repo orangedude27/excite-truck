@@ -17,12 +17,12 @@ extern void *GXGetCurrentGXThread(void);
 extern void fn_802D3DAC(void);
 extern int __cntlzw(unsigned int);
 extern char lbl_8034C828[];
-extern char lbl_8055FE41;
+extern char powerButtonPressedFlag;
 #pragma scheduling invalid_target
 void onPowerButtonPressed(void) {
     /* Power-button callback: log the press and set the flag that drives the shutdown sequence. */
     OSReport(lbl_8034C828);
-    lbl_8055FE41 = 1;
+    powerButtonPressedFlag = 1;
 }
 #pragma scheduling on
 
@@ -122,7 +122,7 @@ extern void shutdownDrawAndTextureState(void);
         KERNEL_Reset(0);
         lbl_8055FE38 = 0;
     }
-    if ((u8)lbl_8055FE41 != 0)
+    if ((u8)powerButtonPressedFlag != 0)
         KERNEL_Reset(2);
     if (*(volatile s32 *)&lbl_8055FE3C != 1)
         lbl_8055FE4C = 0;
@@ -133,7 +133,7 @@ extern void shutdownDrawAndTextureState(void);
         driveState = *(volatile s32 *)&lbl_8055FE3C;
         if (driveState == 0)
             break;
-        if ((u8)lbl_8055FE41 != 0)
+        if ((u8)powerButtonPressedFlag != 0)
             KERNEL_Reset(2);
         if (driveState == 1) {
             register subsystemClear = (u32)__cntlzw((u32)lbl_8055FE39) >> 5;
