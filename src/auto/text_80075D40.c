@@ -1692,7 +1692,7 @@ void bdAddrCopy(void *dst_addr, const void *src_addr);
 typedef void (*tConnOpenCb)(u8, u8, u16);
 
 
-void fn_80071230(void *arg0, void *arg1, void *arg2);
+void btaSysScoClose(void *arg0, void *arg1, void *arg2);
 
 void fn_80071264(void *arg0, void *arg1, void *arg2);
 
@@ -1937,7 +1937,7 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
         return;
     }
     if (p_cmd[9] == BTA_HH_CTRL_SUSPEND)
-        fn_80071230((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_sco_close */
+        btaSysScoClose((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_sco_close */
     else if (p_cmd[9] == BTA_HH_CTRL_EXIT_SUSPEND)
         fn_80071298((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_busy */
 #undef btaHhCback
