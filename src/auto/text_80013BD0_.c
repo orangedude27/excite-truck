@@ -193,14 +193,14 @@ extern "C" void fn_80013DF0(s32 screen) {
     }
 }
 #pragma pop
-void setLapReadout(s32 screen, s32 count, s32 arg2) {
+/* Set the lap readout on one screen's race overlay: clamp the lap number to at least 1 and update the lap title/numerator without the total-laps denominator. */ void setLapReadout(s32 screenIndex, s32 currentLap, s32 totalLaps) {
     /* Set up the lap readout on a screen's RaceOverlay: get its "raceovr.val" layout, clamp the count to at least 1, then configure the label text. */
-    void *obj = *(void **)((u8 *)sRaceOverlays[screen] + 0x50);
-    s32 value = 1;
-    if (count >= 1) {
-        value = count;
+    void *overlay = *(void **)((u8 *)sRaceOverlays[screenIndex] + 0x50);
+    s32 clampedLap = 1;
+    if (currentLap >= 1) {
+        clampedLap = currentLap;
     }
-    updateLapInfoHud(obj, value, arg2, 0);
+    updateLapInfoHud(overlay, clampedLap, totalLaps, 0);
 }
 
 #pragma cplusplus on
