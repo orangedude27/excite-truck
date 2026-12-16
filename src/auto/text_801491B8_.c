@@ -2382,7 +2382,7 @@ extern void freeNewArrayBlock(s32);
 extern void *betamasterInstance;
 extern s32 sPuddleTag;
 #pragma cplusplus on
-extern "C" s32 getBetaraceEntryState(s32 index) {
+/* Query the betarace entry handler's state word (virtual slot 0x38) for this player; 0 when the betarace manager does not exist. */ extern "C" s32 getBetaraceEntryState(s32 playerIndex) {
     struct BonusEntryObj {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -2392,7 +2392,7 @@ extern "C" s32 getBetaraceEntryState(s32 index) {
     u8 *manager = (u8 *)betamasterInstance;
     /* Query the v12() value of the bonus-entry object for this index (0 if no table). */
     if (manager != 0) {
-        BonusEntryObj *entryObj = *(BonusEntryObj **)(manager + index * 0xC0 + 0x9F4);
+        BonusEntryObj *entryObj = *(BonusEntryObj **)(manager + playerIndex * 0xC0 + 0x9F4);
         return entryObj->v12();
     }
     return 0;
