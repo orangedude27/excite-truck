@@ -419,11 +419,12 @@ void fn_8001BE70(void *obj) {
     *(u8 *)(bytes + 0x20) = 0;
 }
 #pragma scheduling reset
-void *initRecordValueInPlace(void *dest, int val, size_t count) {
-    /* memset-style wrapper: fill dest by delegating to initRecordValue with the
-     * same three arguments, then return the original destination pointer. */
-    ((void *(*)())initRecordValue)(dest, val, count);
-    return dest;
+void *initRecordValueInPlace(void *recordValue, s32 context, s32 flags, s32 recordSet, s32 entryIndex) {
+    /* Fill in recordValue exactly like initRecordValue (see the RecordValue struct),
+       then hand the same pointer back so callers can initialise a record in place
+       inside an expression. */
+    initRecordValue(recordValue, context, flags, recordSet, entryIndex);
+    return recordValue;
 }
 
 s32 fn_8001BC18(s32 arg0);
