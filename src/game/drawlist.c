@@ -450,7 +450,7 @@ extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern double lbl_80564F10;
 extern float lbl_80564F18, lbl_80564F1C;
 #pragma scheduling on
-void buildOrthoProjectionMatrix(float *orthoMtx) {
+/* Builds an orthographic projection matrix for the current viewport (gViewportX/Y/Width/Height) into orthoMtx. */ void buildOrthoProjectionMatrix(float *orthoMtx) {
 #define gViewportX      lbl_8055FC5C
 #define gViewportY      lbl_8055FC60
 #define gViewportWidth  lbl_8055FC64
