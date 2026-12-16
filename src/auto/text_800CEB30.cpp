@@ -5091,11 +5091,11 @@ done:
     return;
 }
 
-extern "C" void remoteSpkRetrySpeakerPlay(void) {
+/* Retry-alarm handler: re-issue the remote speaker play command for this slot, answered by RemoteSpk_handleAction. */ extern "C" void remoteSpkRetrySpeakerPlay(void) {
     /* Retry-alarm handler: re-issue the speaker play command (WPAD_SPEAKER_PLAY)
      * for the slot stored as the alarm's user data, answered by RemoteSpk_handleAction. */
-    void *speakerSlot = OSGetAlarmUserData();
-    fn_80060CC0(speakerSlot, WPAD_SPEAKER_PLAY, (u32)&RemoteSpk_handleAction);
+    void *slot = OSGetAlarmUserData();
+    fn_80060CC0(slot, WPAD_SPEAKER_PLAY, (u32)&RemoteSpk_handleAction);
 }
 
 /* RemoteSpk callback: action 0 enables the speaker entry flag, -1 clears it, -2 rearms the per-entry OSAlarm to re-dispatch the speaker play command. */ extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
