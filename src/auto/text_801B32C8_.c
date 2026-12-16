@@ -32,7 +32,7 @@ extern void buildSoundPools(void*);
 extern void fn_801B4204(void*);
 extern void uninstallReplayEventHandler(void*);
 extern s32 handleReplayCollisionEvent(void*);
-extern void fn_801B3C64(void*);
+extern void initCollisionSoundSlot(void*);
 extern void* destroyCollisionSoundManager(void*, s32);
 extern void initSoundSlotPool(void*);
 extern s32 collisionSoundManager;
@@ -505,7 +505,7 @@ void fn_801B3B24(void) {
 #pragma scheduling invalid_target
 /* Initialize this object, including the pool at offset 0x2FC and its subsystems. */
 /* Initialize the collision manager: build the collision-sound slot pool at +0x2FC, the sound pools, the collision-pair nodes and tree, and the 3D sound slots. */ void *initCollisionManager(void *self) {
-    fn_8002F53C((u8 *)self + 0x2FC, fn_801B3C64, destroyCollisionSoundSlot, 0x2C, 0x10);
+    fn_8002F53C((u8 *)self + 0x2FC, initCollisionSoundSlot, destroyCollisionSoundSlot, 0x2C, 0x10);
     buildSoundPools(self);
     fn_801B4204(self);
     initSoundSlotPool(self);
@@ -531,7 +531,7 @@ void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
     return obj;
 }
 
-void fn_801B3C64(void* object) {
+void initCollisionSoundSlot(void* object) {
     /* Construct a pool element: install the vtable (sCollisionSoundSlotVTable), zero the six floats at +4..+0x18, and clear the owned child at +0x1C. */
     u8* bytes = (u8*)object;
     f32 zero = lbl_80562624;
