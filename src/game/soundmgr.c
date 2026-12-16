@@ -813,9 +813,9 @@ extern "C" void SoundMgr_registerSoundStub(void) {
 	((void (*)(void))fn_80208408)();
 }
 
-/* Return nonzero for the positional sound classes (engine, tyre squeal, crash,
- * engine start, wind) that SoundMgr_playSound may give a 3D voice. */
-/* Return nonzero for the positional sound classes (engine, tyre squeal, crash, engine start, wind) that SoundMgr_playSound may voice in 3D. */ extern "C" signed long SoundMgr_isPositionalClass(void* soundMgr, signed long sndClass) {
+/* Return nonzero for the sound classes that may be voiced in 3D: engine,
+   tyre squeal, crash, engine start and wind. */
+extern "C" signed long SoundMgr_isPositionalClass(void* soundMgr, signed long sndClass) {
     switch (sndClass) {
         case SNDCLASS_ENGINE:
         case SNDCLASS_TIRESQUEAL:
