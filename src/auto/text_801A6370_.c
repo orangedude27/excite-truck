@@ -50,7 +50,7 @@ float ticksToSeconds(int arg0, int arg1) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-float tickGapToTime(int endTick, int startTick) {
+/* Time between two tick stamps on the spline's time base: ticksToSeconds turns the gap into seconds, then splineTimeScale rescales it. slerpMoveRotation divides two of these to get a 0..1 blend weight, and the spline evaluation uses them as segment times. */ float tickGapToTime(int endTick, int startTick) {
     /* Elapsed time between two tick stamps: ticksToSeconds turns the gap into
        seconds on one time base, then this rescales onto the spline's time base. */
     return (splineTimeScale * ticksToSeconds(endTick, startTick)) / secondsPerTick;
