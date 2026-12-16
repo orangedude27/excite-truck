@@ -365,12 +365,10 @@ void drawSplitScreenStartFinishText(void) {
 }
 #pragma pop
 void fn_802061F8(void) {
-#define gMpovCarTexture lbl_8055ED6C
 #define kMpovCarTexPath lbl_8033BC40
     /* Load the "mpov_car.tex" texture and cache its handle for the post-race cleanup in releaseCarTextureCache. */
-    gMpovCarTexture = RegisterTextureByName(kMpovCarTexPath, 0);
+    lbl_8055ED6C = RegisterTextureByName(kMpovCarTexPath, 0);
 #undef kMpovCarTexPath
-#undef gMpovCarTexture
 }
 
 typedef void (*ReleaseTextureFn)(int);
