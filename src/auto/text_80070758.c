@@ -5659,7 +5659,7 @@ void btaSysIdle(void *arg0, void *arg1, void *arg2) {
 }
 
 /* Notifies the BTA system callback registered at +0x84 in lbl_803C0AD8 with event code 7. */
-void btaSysBusy(void *arg0, void *arg1, void *arg2) {
+/* Report connection traffic for a BTA subsystem: forward the busy event (7) to the power-management callback registered in the BTA system control block. */ void btaSysBusy(void *arg0, void *arg1, void *arg2) {
     extern u8 lbl_803C0AD8[];
     void (*callback)(s32, void *, void *, void *) = *(void (**)(s32, void *, void *, void *))(lbl_803C0AD8 + 0x84);
     if (callback != 0) callback(7, arg0, arg1, arg2);
