@@ -887,8 +887,8 @@ SoundArchivePlayer::SeqLoadCallback::LoadData(detail::SeqSound::NotifyAsyncEndCa
     return RESULT_ASYNC;
 }
 
-void SoundArchivePlayer::SeqLoadCallback::CancelLoading(u32 userData) const {
-    detail::TaskManager::GetInstance().CancelByTaskId(userData);
+void SoundArchivePlayer::SeqLoadCallback::CancelLoading(u32 taskId) const {
+    detail::TaskManager::GetInstance().CancelByTaskId(taskId);
 }
 
 detail::Channel* SoundArchivePlayer::SeqNoteOnCallback::NoteOn(detail::SeqPlayer* seqPlayer, int bankNo,
