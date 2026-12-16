@@ -721,7 +721,7 @@ void createProxer(s32 carCount) {
 }
 
 /* Tear down the global Proxer object: destroy the current instance (freeing it), then clear both global instance pointers. */
-void fn_801378D0(void) {
+void shutdownProxer(void) {
 #define destroyProxer destroyProxerTable
 #define gProxerCurrent currentProxer
 #define gProxerDefault defaultProxer

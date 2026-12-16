@@ -193,7 +193,7 @@ extern void fn_8015F558(void);
 extern void fn_8013A1EC(void);
 extern void fn_8013B56C(void);
 extern void shutdownAutomationSystem(void);
-extern void fn_801378D0(void);
+extern void shutdownProxer(void);
 extern void __AXDSPInitCallback_80134770(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -226,7 +226,7 @@ skip_clear:
         slotPtr++;
     } while (slotIndex < 8);
     __AXDSPInitCallback_80134770();
-    fn_801378D0();
+    shutdownProxer();
 }
 #pragma dont_inline off
 #pragma scheduling on
