@@ -505,7 +505,7 @@ extern void initLateralDirectionScaleChecked(void *);
 extern float gLevelMax, gLevelMin, lbl_80562178, lbl_8056217C;
 extern void applyPhysicsImpulse(void *, float *, float *, float);
 extern void fn_80193D30(void *);
-extern void fn_801942F0(void *, int);
+extern void updateVehicleAIDriving(void *, int);
 extern int Abend_Log(const char *, ...);
 extern char lbl_80333198[];
 /* Connects/activates this AI driver for its vehicle: if already connected, logs an
@@ -520,7 +520,7 @@ extern char lbl_80333198[];
         vehicle = *(void **)((unsigned char *)driver + 0x294);
         *(unsigned char *)((unsigned char *)driver + 0x2A4) = 1;
         *(float *)((unsigned char *)driver + 0x24C) = *(float *)((unsigned char *)vehicle + 0x5B0);
-        fn_801942F0(driver, 1);
+        updateVehicleAIDriving(driver, 1);
         fn_80193D30(driver);
     }
 }
@@ -904,7 +904,7 @@ void setDriverBrake(void *driver, float brakeRequest) {
     fn_8018ADBC(*(int *)((char *)driver + 0x294), (float)(double)brakeAmount);
 }
 
-void fn_801942F0(void *driver, int forceOn) {
+void updateVehicleAIDriving(void *driver, int forceOn) {
     /* Set the linked vehicle's flag at +0x267C when the driver's drive word has bit 0x20 or the caller's condition holds; otherwise clear it. */
     if ((*(int *)((unsigned char *)driver + 0x2D0) & 0x20) || forceOn != 0) {
         *(int *)((unsigned char *)*(void **)((unsigned char *)driver + 0x294) + 0x267C) = 1;
@@ -1893,7 +1893,7 @@ void fn_801958D8(void *arg0) {
 
     fn_80195B28(arg0, gLevelMin);
     speedDelta = *(float *)(driver + 0x26C) - *(float *)(driver + 0x1F4);
-    fn_801942F0(arg0, speedDelta > gLevelMax);
+    updateVehicleAIDriving(arg0, speedDelta > gLevelMax);
 
     phase = *(int *)(driver + 0x260);
     switch (phase) {
@@ -4006,7 +4006,7 @@ void fn_80198530(AIDriver *o)
   }
   if ((o->flags & 0x140) == 0x140)
   {
-    fn_801942F0(o, 0);
+    updateVehicleAIDriving(o, 0);
     fn_8018ADCC(o->vehicle, 1.0f);
   }
   else
