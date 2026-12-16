@@ -1651,7 +1651,7 @@ void hcisu_h2_transport_close(void) {
     uusbClose();
 }
 
-int fn_8006F254(s32 msg) {
+int hcisuH2SendMsg(s32 msg) {
     /* Send one HCI-H2 message immediately through the USB transport; return 1. */
     hcisu_h2_send_msg_now((u8 *)&hcisu_h2_cb, msg);
     return 1;
