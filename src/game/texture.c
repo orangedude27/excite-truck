@@ -615,8 +615,9 @@ void texSelectSlot(register int slotIndex) {
             gxBindTexture(entry[0x28 / 4], 0);
     }
 }
-/* Bind the texture of slot textureSlot (no texture for -1) to unitIndex via cpulightSetTexture. */
-/* Bind the texture held in slot textureSlot to GPU texture unit unitIndex; a slot of -1 binds no texture (handle 0). Each slot record is 0x4C bytes with its GPU handle at +0x28. */ void bindTextureSlotToUnit(int textureSlot, int unitIndex) {
+/* Bind the texture held in slot textureSlot to GPU texture unit unitIndex; a slot of -1
+   binds no texture (handle 0).  A slot record is 0x4C bytes with its handle at +0x28. */
+void bindTextureSlotToUnit(int textureSlot, int unitIndex) {
     int recordOffset;
     char *slotTable;
     if (textureSlot == -1) {
