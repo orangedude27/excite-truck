@@ -1484,12 +1484,12 @@ found:
 
 #pragma pop
 
-extern char lbl_80337D00[];
+extern char sRealStatTypeRejectedMsg[];
 #pragma push
 #pragma scheduling invalid_target
 s32 fn_801CD49C(void) {
 #define PanicAbort Abend_Panic
-#define kRealTypeRejectedMsg lbl_80337D00
+#define kRealTypeRejectedMsg sRealStatTypeRejectedMsg
     /* Fatal panic: this stat handler cannot accept a "real" data type. */
     ((void (*)(char *, ...))PanicAbort)(kRealTypeRejectedMsg);
     return 0;
