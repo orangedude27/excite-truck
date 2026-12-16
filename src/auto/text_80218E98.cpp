@@ -9540,8 +9540,8 @@ extern "C" void HomeMenu_applySavedFade(s32);
 extern "C" void DrawList_restoreViewport(void *, s32);
 /* Callback wrapper: invoke updateTextBoxDisplay on the given object (passed as a raw
  * pointer), supplying the global float setting returned by getFrameDeltaTime(). */
-extern "C" void updateTextBoxWidget(s32 object) {
-    updateTextBoxDisplay(object, getFrameDeltaTime());
+/* Widget virtual-method wrapper: refresh the text box display with the frame delta time. */ extern "C" void updateTextBoxWidget(s32 widget) {
+    updateTextBoxDisplay(widget, getFrameDeltaTime());
 }
 
 /* Forward vf4() to the child VfObj stored at +0x268 of the given container. */
