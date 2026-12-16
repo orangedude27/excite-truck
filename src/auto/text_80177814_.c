@@ -1101,7 +1101,7 @@ extern void fn_801E0710(void);
 extern void loadWeatherSounds(void *, int);
 extern void fn_801E2188(void);
 extern void initCollisionSystem(void);
-extern void fn_801FA978(void);
+extern void finalizeStaticObjectSystem(void);
 extern void beginPreRaceMusic(void);
 extern void Camera_Init(void);
 extern void loadFeedbackSfx(void);
@@ -1187,7 +1187,7 @@ void fn_80178DD4(int arg0)
   PumpSystemTasks();
   fn_801E0710();
   fn_801B8318();
-  fn_801FA978();
+  finalizeStaticObjectSystem();
   registeredElements = (void **) operatorNewArray(0x800, table + 0x230);
   fn_801E2188();
   field = (int *) (base + 0x2A0);
