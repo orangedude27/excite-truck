@@ -1092,13 +1092,12 @@ int wheelSlotOffset();
 /* Return the wheel-entry pointer held in the (car, wheel) slot table gWheelEntryTable for the current car/wheel indices. */
 #pragma push
 #pragma dont_inline on
-int getWheelEntry(void) {
-    return gWheelEntryTable[wheelSlotOffset()];
+/* Return the wheel entry registered for this car and wheel: the slot table is
+ * indexed by carId * 4 + wheelId. */
+int getWheelEntry(int carId, int wheelId) {
+    return gWheelEntryTable[wheelSlotOffset(carId, wheelId)];
 }
 #pragma pop
-#pragma push
-#pragma use_lmw_stmw off
-#pragma small_data off
 /* Register a wheel entry in the (car, wheel) slot table gWheelEntryTable, panicking if the slot is already occupied. */ void registerWheelEntry(void *entry) {
     /* Register a wheel entry in the (car, wheel) slot table, warning if the slot is already occupied. */
     int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8), *(int *)((char *)entry + 0xC));
