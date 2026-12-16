@@ -183,13 +183,11 @@ void *FileDisk_allocNode(void)
 extern const char lbl_8034D0C0[];
 #define fileCdMsgCreateNotSupported lbl_8034D0C0 /* "filecd: create not supported (%s)" */
 #pragma scheduling invalid_target
-/* FileCd::create (vtable slot 0x0C): the disc file layer cannot create files,
- * so it only reports the attempt and fails.  The message's %s is never filled in. */
+/* FileCd::create (vtable slot 0x0C): the disc file layer cannot create files, so it
+   only reports the attempt and fails. */
 int FileCd_create(void) {
-#define logAbnormalEnd Abend_Log
-    logAbnormalEnd(fileCdMsgCreateNotSupported);
+    Abend_Log(fileCdMsgCreateNotSupported);
     return 0;
-#undef logAbnormalEnd
 }
 
 #pragma push
