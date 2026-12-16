@@ -700,16 +700,16 @@ void fn_8013776C(void *arg0) {
     }
 }
 
-float predictTruckFutureX(void *candidate)
+/* Predict a car's future X from its proximity row: proxRow.x + meetingTime * proxRow.speed. */ float predictTruckFutureX(void *car)
 {
-    float time;
-    float *relation;
-    int offset = (*(int *)((char *)candidate + 0x18)) * (*(int *)(defaultProxer + 0xC));
+    float meetingTime;
+    float *meetingData;
+    int rowOffset = (*(int *)((char *)car + 0x18)) * (*(int *)(defaultProxer + 0xC));
     int base;
-    float *row = (float *)(*(int *)(defaultProxer + 0x10) + offset);
-    relation = *(float **)candidate;
+    float *proxRow = (float *)(*(int *)(defaultProxer + 0x10) + rowOffset);
+    meetingData = *(float **)car;
     /* Predict a car's future X from its proximity row: row.x + meetingTime * row.speed. */
-    return row[0] + ((time = relation[1]) * row[2]);
+    return proxRow[0] + ((meetingTime = meetingData[1]) * proxRow[2]);
 }
 
 /* Allocate and initialize the global Proxer object for the given car count, storing it as the current and default instance. */
