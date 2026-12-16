@@ -311,7 +311,7 @@ extern void mat33Mul(void *, void *, void *);
 extern void fn_8001BA68(void *);
 extern void addVec3(void *, void *, void *);
 extern void vec3_sub(void *, void *, void *);
-extern void fn_801C7254(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void transpose3x3Matrix(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void Mtx33MultVec(void *, void *, void *);
 extern void fn_802C7A38(s32, void *, s32);
 #pragma use_lmw_stmw off
@@ -435,7 +435,7 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
       sp14box.v[6] = b6;
       sp14box.v[7] = b7;
       sp14box.v[8] = b8;
-      fn_801C7254(sp14box.v, b7, b6, b5, b4, b3, b2, b1);
+      transpose3x3Matrix(sp14box.v, b7, b6, b5, b4, b3, b2, b1);
       base = &sp68[idx * 12];
       dst = base;
       mat33Mul(dst, sp38, sp14box.v);

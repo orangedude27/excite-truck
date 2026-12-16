@@ -4165,7 +4165,7 @@ extern f32 lbl_805629BC;
 extern char lbl_80336EA8[];
 extern double fn_8002EFA8(double);
 extern void fn_80144CD0(f32 *, f32 *, f32 *);
-extern void fn_801C7254(void *);
+extern void transpose3x3Matrix(void *);
 extern double fabs(double);
 #pragma push
 #pragma processor 750
@@ -4224,7 +4224,7 @@ void fn_801C6E40(void) {
     if (lbl_8055E830 > 0.01f) {
         s32 k;
         swz = *(Mtx33_t *)mat;
-        fn_801C7254(&swz);
+        transpose3x3Matrix(&swz);
         mat33Mul((s32)&delta.rot, (void *)(base + 0x498), (s32)&swz);
         fn_80144CD0((f32 *)&delta.vec, (f32 *)&((Transform_t *)(base + 0x498))->pos, (f32 *)mat);
         {
@@ -4288,7 +4288,7 @@ void fn_801C6E40(void) {
     setDebugTextEntryActive(0);
 }
 #pragma pop
-void fn_801C7254(void *matrix) {
+void transpose3x3Matrix(void *matrix) {
     /* Transpose a row-major 3x3 matrix in place by swapping its off-diagonal pairs. */
     f32 *m = (f32 *)matrix;
     f32 t;
