@@ -90,7 +90,7 @@ typedef struct Sound {
     unsigned char releaseOnce;    /* 0x4C: give its voices back once */
 } Sound;
 
-/* The level's rain-and-thunder sound state.  fn_801E1E30 starts it from the
+/* The level's rain-and-thunder sound state.  startWeatherSounds starts it from the
  * weather's lightning flag, loadWeatherSounds loads the two sounds and releaseWeatherSounds
  * hands them back; stepWeatherSounds steps it once a frame while `mode` is up, and
  * applyWeatherCarFloats hands the rained-off loudness at +0x04 to the tracks. */
@@ -272,7 +272,7 @@ extern "C" void releaseWeatherSounds(void) {
     }
 }
 #pragma pop
-void fn_801E1E30(void) {
+void startWeatherSounds(void) {
     /* Start the weather sound state: set mode from the level's lightning flag,
      * zero the rain volume/target and mark no thunderclap due. */
     int lightningFlag = lbl_8055EA22;

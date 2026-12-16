@@ -1450,7 +1450,7 @@ extern "C" void resetAwardsAndRefreshFlags(void);
 extern "C" void fn_801D481C(void);
 extern "C" void initDebugActionTimeline(void);
 extern "C" void musicPreRaceInit(void);
-extern "C" void fn_801E1E30(void);
+extern "C" void startWeatherSounds(void);
 extern "C" void updateAllManagers(void);
 extern "C" void fn_801777A8(void);
 extern "C" void resetTerrainWeights(void);
@@ -1566,7 +1566,7 @@ extern "C" void fn_80179320(void)
   fn_801D481C();
   initDebugActionTimeline();
   musicPreRaceInit();
-  fn_801E1E30();
+  startWeatherSounds();
   updateAllManagers();
   fn_801777A8();
 }
