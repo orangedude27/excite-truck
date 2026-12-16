@@ -3426,10 +3426,10 @@ extern "C" void fn_800A90F8(void *volume, s32 sector) {
     VFiPFCACHE_SearchForPage((s32)volume, *(s32 *)((u8 *)volume + 0x1634), sector);
 }
 
-extern "C" s32 vfFlushFatPages(void *volume) {
+/* Flush this volume's in-use cache pages (dirty field at +0x1630) and pass back the first flush error. */ extern "C" s32 vfFlushFatPages(void *volume) {
     /* Flush this volume's in-use cache pages and pass back the first error code. */
-    s32 result = ((s32 (*)(void *, s32))vfFlushCachePageList)(volume, *(s32 *)((u8 *)volume + 0x1630));
-    return result & ((s32)(-result | result) >> 31);
+    s32 firstError = ((s32 (*)(void *, s32))vfFlushCachePageList)(volume, *(s32 *)((u8 *)volume + 0x1630));
+    return firstError & ((s32)(-firstError | firstError) >> 31);
 }
 
 extern "C" s32 fn_800A9138(void *arg0, u32 arg1) {
