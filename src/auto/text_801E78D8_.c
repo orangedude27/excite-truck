@@ -164,7 +164,7 @@ void fn_801E7984(long arg0) {
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     updateProgressMessage(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); dropProgressMessage(strings + 0x4c, 1);
-    fn_8000D878(); fn_802C2C60(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
+    fn_8000D878(); initSplitScreenViewRegions(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
     Abend_Log(strings + 0x60, KERNEL_GetTimeMs() - start);
     HomeMenu_setMode(1); PumpSystemTasks();
 }
@@ -444,7 +444,7 @@ void updateFrameData(void) {
     sLastFrameTime = *temp2;
     playerFrameData = temp2;
     if ((long)lbl_8055EB2C != *(long *)(obj + 0x394)) {
-        fn_802C2C60();
+        initSplitScreenViewRegions();
         lbl_8055EB2C = (void *)*(long *)(obj + 0x394);
     }
     lbl_8055EB20 = 1;

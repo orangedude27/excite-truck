@@ -154,7 +154,7 @@ void splitRegionNoop(void);
 void resetSplitRegionTable(void);
 /* Thunk: initialize the split-screen view-region coefficient table for the
  * given region/player count (initSplitScreenRegions). */
-void fn_802C2C60(void) { initSplitScreenRegions(); }
+void initSplitScreenViewRegions(void) { initSplitScreenRegions(); }
 
 /* Tail-call wrapper: forwards the region index (r3) and float value (f1) left
    by the caller to setSplitRegionCopyValue, which stores it in the texture-copy cache
