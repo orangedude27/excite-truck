@@ -459,7 +459,7 @@ extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern char lbl_80313464[];
 extern char lbl_8031347C[];
-extern u32 lbl_8055DC30;
+extern u32 gWudReady;
 extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
@@ -4849,7 +4849,7 @@ u8 WUDGetLinkNumber(void);
 
 extern char lbl_803140FC[];
 extern char lbl_80313794[];
-extern u32 lbl_8055DC30;
+extern u32 gWudReady;
 
 
 void WUDStoredLinkKeyCallback(void *msg);

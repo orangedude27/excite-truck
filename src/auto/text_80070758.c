@@ -460,7 +460,7 @@ extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern char lbl_80313464[];
 extern char lbl_8031347C[];
-extern u32 lbl_8055DC30;
+extern u32 gWudReady;
 extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
@@ -2247,7 +2247,7 @@ s32 fn_8006A460(s32 arg0) {
     u64 now;
     u32 scale;
 
-    if ((ready = lbl_8055DC30, base = wudCB, setup = base, ready != 0)) {
+    if ((ready = gWudReady, base = wudCB, setup = base, ready != 0)) {
         return 0;
     }
     old_state = OSDisableInterrupts();
@@ -2344,7 +2344,7 @@ s32 fn_8006A460(s32 arg0) {
     scale = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
     ((void (*)(void *, u64, u32, u32, void (*)(void)))OSSetPeriodicAlarm)(
         setup + 0x690, now, 0, scale, (void (*)(void))fn_8006A39C);
-    lbl_8055DC30 = 1;
+    gWudReady = 1;
     return 1;
 }
 
@@ -29521,7 +29521,7 @@ void fn_8006CF80(void) {
 
 extern char lbl_803140FC[];
 extern char lbl_80313794[];
-extern u32 lbl_8055DC30;
+extern u32 gWudReady;
 /* BTA HID-host call-out for a closed connection: emit the "bta_hh_co_close()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_close_act. */
 void fn_8006CF90(void) {
     DBPrintf_8006CFA8(lbl_803140FC);
@@ -29656,7 +29656,7 @@ void usbCloseDoneCallback(u32 result) {
     /* USB-close completion callback: on success clear the USB state flags; otherwise log a close-failure warning. */
     u32 *wcb = (u32 *)&wudCB;
     if (result == 0) {
-        lbl_8055DC30 = 0;
+        gWudReady = 0;
         *(u8 *)((u8 *)wcb + 0x688) = 0;
         return;
     }
