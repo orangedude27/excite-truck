@@ -3675,7 +3675,7 @@ s32 fn_80151604(void) { return 0; }
 }
 
 #pragma cplusplus on
-extern "C" void invokeEntityMessageCallback(void *entityPool, void *msgParam, int messageId) {
+/* Message 0x3EB handler: indexes the entity pool by the index at msgParam+0x1EC and invokes the v7 callback of the object at record+0x9E4. */ extern "C" void invokeEntityMessageCallback(void *entityPool, void *msgParam, int messageId) {
     struct Obj {
         virtual void v0();
         virtual void v1();
