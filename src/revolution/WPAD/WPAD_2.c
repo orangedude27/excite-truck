@@ -4876,15 +4876,15 @@ _end:
 #undef WPADiSendWriteDataCmdInline
 #undef WPADiSendWriteDataInline
 #undef WPADiSendGetContStatInline
-/* Return the REXE01 global WPAD data-report format, read atomically with
- * interrupts disabled. `chan` is unused: this build keeps one format for all
- * controllers instead of a per-channel value. */
+/* Returns the cached WPAD speaker volume (0..0x7F), read with interrupts
+ * disabled. `chan` is unused: this build keeps one volume for all controllers
+ * instead of a per-channel value. */
 u32 readWpadSpeakerVolume(s32 chan) {
 #pragma unused(chan)
     BOOL enabled = OSDisableInterrupts();
-    u32 format = gWpadSpeakerVolume;
+    u32 volume = gWpadSpeakerVolume;
     OSRestoreInterrupts(enabled);
-    return format;
+    return volume;
 }
 
 // Caches the WPAD speaker volume (clamped to 0..0x7F) with interrupts disabled.
