@@ -429,19 +429,15 @@ s32 formatDriverLabel(s32 slot, s32 dst) {
 }
 #pragma dont_inline reset
 /* Pick the AI-driver base amount consumed by aiCountToDistance: the alternate value
- * when physics flag 0x800 is set, otherwise the normal value. Both floats are
- * computed in fn_8013477C when the driver is initialized. */
+ * when the physics command carries flag 0x800, otherwise the normal value. Both floats
+ * are computed when the AI driver is initialized. */
 f32 getAiBaseDistance(void) {
     extern f32 aiBaseDistance;
     extern f32 aiBaseDistanceAlt;
-#define AI_BASE_NORMAL aiBaseDistance
-#define AI_BASE_ALT    aiBaseDistanceAlt
     if (getActivePhysicsCommandFlags() & 0x800) {
-        return AI_BASE_ALT;
+        return aiBaseDistanceAlt;
     }
-    return AI_BASE_NORMAL;
-#undef AI_BASE_ALT
-#undef AI_BASE_NORMAL
+    return aiBaseDistance;
 }
   
 /* Report extra layout units: this build always answers 0; the config word read via getActivePhysicsCommandFlags is ignored. */
