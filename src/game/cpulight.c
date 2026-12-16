@@ -56,7 +56,7 @@ extern unsigned char gCpuLightTwoPassAlpha, gAlphaCompareRef;
 #pragma scheduling invalid_target
 /* Clear the blend-override flag, copy the first bound texture's alpha-reference byte
  * (offset 0xE4) into gAlphaCompareRef, and set GX alpha compare to pass alpha > reference. */
-/* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ /* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ void fn_802DB2D4(void) {
+/* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ /* Clear the blend-override flag, take the alpha-reference byte from the first bound CPU-light texture, and configure GX alpha compare to pass alpha greater than that reference. */ void setupCpuLightAlphaCompare(void) {
     gCpuLightTwoPassAlpha = 0;
     gAlphaCompareRef = ((unsigned char *)gCpuLightTextures[0])[0xE4];
     GXSetAlphaCompare(4, ((unsigned char *)gCpuLightTextures[0])[0xE4], 1, 0, 0);
@@ -184,7 +184,7 @@ void loadCpuLightTexMtxScaled(void) {
 }
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-/* Layout of a CPU-light texture record (the same object fn_802DB2D4 reads at 0xE4):
+/* Layout of a CPU-light texture record (the same object setupCpuLightAlphaCompare reads at 0xE4):
  * the primary GX TexObj is embedded at 0x24, an optional second map at 0x78, and the
  * byte at 0xCC flags that the second map exists. */
 #define CPULIGHT_TEX_PRIMARY_OFF   0x24
@@ -238,7 +238,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
 
     if ((unsigned char)gCpuLightTexDirty != 0) {
         gCpuLightTexDirty = 0;
-        fn_802DB2D4();
+        setupCpuLightAlphaCompare();
         copyCpuLightTextures(texObjs, mode);
         numTevStages = cpulightLoadTexObjsAndSetTev(texObjs, mode);
         switch (mode) {
