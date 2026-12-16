@@ -11930,7 +11930,7 @@ void bta_dm_enable(void *arg0) {
     BTM_WritePageTimeout(*(u16 *)(lbl_802EE8F0 + 6));
     ((void (*)(u16))btmSetDefaultLinkPolicy)(*(u16 *)(lbl_802EE8F0 + 4));
     setAclChangeCallback((s32)bta_dm_acl_change_cback);
-    btmReadLocalDeviceAddr((void (*)(void *, void *))fn_8007301C);
+    btmReadLocalDeviceAddrDupe((void (*)(void *, void *))fn_8007301C);
     fn_80071078((s32)bta_dm_rm_cback);
     fn_80071088((s32)bta_dm_compress_cback);
     fn_8007403C();

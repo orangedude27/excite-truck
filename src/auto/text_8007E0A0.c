@@ -2104,7 +2104,7 @@ extern void btmSecDevReset(void);
 
 /* BTM_ReadLocalDeviceAddr: hand the local BD_ADDR (btm_cb+0x630) and the BTM
  * control block to cb, if one was supplied, then report success. */
-tBTM_STATUS btmReadLocalDeviceAddr(void (*cb)(void *, void *)) {
+tBTM_STATUS btmReadLocalDeviceAddrDupe(void (*cb)(void *, void *)) {
     if (cb != 0) cb(btmControlBlock + 0x630, btmControlBlock);
     return 0;
 }
