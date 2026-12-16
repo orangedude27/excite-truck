@@ -1826,8 +1826,8 @@ render_item:
         }
     }
 }
-/* StatManager_InitBlock: build the stats/awards manager's stat block at
- * sStatHandler+0x2C0, but only once the required tables are loaded. */
+/* Build the stats/awards manager's stat block at sStatHandler+0x2C0 via
+ * initStatBlockFields, but only once the manager is available (tables loaded). */
 void initStatManagerBlock(void) {
     if (statManagerIsUnavailable() == 0) {
         initStatBlockFields((s32)sStatHandler + 0x2C0);
