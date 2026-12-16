@@ -54,7 +54,7 @@ extern u64 lbl_8055DF28;
 extern s32 lbl_8055DF28_unused;
 extern s32 lbl_8055DF2C;
 extern s32 lbl_8055DF30;
-extern s32 fn_801274C8(void);
+extern s32 Profiler_MarkActiveChannels(void);
 extern void fn_8012766C(void);
 extern u32 lbl_8055DF34;
 extern u64 lbl_8055DF38;
@@ -67,7 +67,7 @@ extern u64 KERNEL_GetTimeUs(void);
 #pragma push
 #pragma scheduling 603
 #pragma dont_inline on
-s32 fn_801274C8(void) {
+s32 Profiler_MarkActiveChannels(void) {
     s32 *end = gProfilerIndexList.data + gProfilerIndexList.count;
     s32 i;
     s32 *p;
@@ -211,7 +211,7 @@ void fn_8012766C(void) {
 #pragma scheduling on
 void fn_80127930(void* alarm) {
 #define clearSoundSystem fn_8012766C
-#define markActiveSoundChannels fn_801274C8
+#define markActiveSoundChannels Profiler_MarkActiveChannels
     /* Reset the sound system: clear all channel/group state, then mark the active channels and groups. */
     clearSoundSystem();
     markActiveSoundChannels();
