@@ -1388,7 +1388,7 @@ extern void Abend_Log(const char *, ...);
 extern void scaleAddVec3(void *, void *, void *);
 extern void fn_8001BA68(void *);
 extern void Mtx33MultVec(void *, void *, void *);
-extern void fv3_sub_vec3(void *, void *, void *);
+extern void vec3_sub(void *, void *, void *);
 extern void addVec3(void *, void *, void *);
 extern int setDrawListColor(int);
 extern int setLightAmbientColor(int);
@@ -1441,7 +1441,7 @@ void fn_8025AE18(void *arg0) {
         x = fn_8025B0A8(&ranges[0]);
         GXInitLightAttnA_801BFEBC(vec, x, y, z);
         Mtx33MultVec(vec, vec, obj + 0x54);
-        fv3_sub_vec3(obj + 0x78, obj + 0x78, vec);
+        vec3_sub(obj + 0x78, obj + 0x78, vec);
         addVec3(obj + 0x78, obj + 0x78, other + 0x24);
     }
     color[0] = lbl_80563B24; color[1] = lbl_80563B28; color[2] = lbl_80563B2C;

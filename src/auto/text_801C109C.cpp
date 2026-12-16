@@ -17,7 +17,7 @@ float fn_8017F70C(float);
 void transformPoint(int *, float *, int);
 void fn_801C0124(int, float *, float);
 float fn_801C0E44(float *);
-void fv3_sub_vec3(float *, float *, int *);
+void vec3_sub(float *, float *, int *);
 void scaleAddVec3(float *, float *, float *, float);
 extern float lbl_80562900, lbl_80562904, lbl_8056290C;
 extern float lbl_80562934, lbl_80562938, lbl_8056293C, lbl_80562940, lbl_80562944;
@@ -998,7 +998,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             }
             transformPoint((int *)(*(int *)((char *)effect + 0x24) + vecOff), viewPos, mtx);
             fn_8001BA68(dirVec);
-            fv3_sub_vec3(dirVec, localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
+            vec3_sub(dirVec, localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
             f24 = fn_801429D0(fn_801C0E44(dirVec), lbl_8056293C);
             scaleAddVec3(normalSum, normalSum, dirVec, f29 * *(float *)(*(int *)((char *)effect + 0x34) + vecIdx));
             scaleAddVec3(hitSum, hitSum, (float *)(*(int *)((char *)effect + 0x24) + vecOff), f24);

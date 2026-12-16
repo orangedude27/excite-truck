@@ -310,7 +310,7 @@ s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
 extern void mat33Mul(void *, void *, void *);
 extern void fn_8001BA68(void *);
 extern void addVec3(void *, void *, void *);
-extern void fv3_sub_vec3(void *, void *, void *);
+extern void vec3_sub(void *, void *, void *);
 extern void fn_801C7254(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void Mtx33MultVec(void *, void *, void *);
 extern void fn_802C7A38(s32, void *, s32);
@@ -442,10 +442,10 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
       fn_8001BA68(sp8);
       Mtx33MultVec(sp8, b + 9, dst);
       tail = base + 9;
-      fv3_sub_vec3(tail, b + 9, sp8);
+      vec3_sub(tail, b + 9, sp8);
       dst = base + 9;
       addVec3(tail, dst, &sp38[9]);
-      fv3_sub_vec3(tail, dst, b + 9);
+      vec3_sub(tail, dst, b + 9);
     }
     b += 14;
     a += 12;

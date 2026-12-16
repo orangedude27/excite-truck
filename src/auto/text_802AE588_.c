@@ -992,7 +992,7 @@ block_22:
                                     temp_f1_5 = temp_f31 * (f32) (temp_r7_3 + (temp_r30 * (s16) *var_r22));
                                     *(f32 *)((u8 *)(var_r21) + (0)) = temp_f1_5;
                                     *(f32 *)((u8 *)(var_r21) + (8)) = (f32) (temp_f31 * (f32) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r23)));
-                                    fv3_sub_vec3(var_r21, var_r20, &sp120, temp_r30, temp_r7_3, temp_f1_5);
+                                    vec3_sub(var_r21, var_r20, &sp120, temp_r30, temp_r7_3, temp_f1_5);
                                 }
                             }
                             if ((u16) *(var_r15 + temp_r31) == -1U) {

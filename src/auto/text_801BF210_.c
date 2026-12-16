@@ -867,7 +867,7 @@ int fn_801C0454(void *arg0) {
     extern void orthonormalizeBasisInPlace(void *);
     extern float fn_801C0E44(FV3 *v);
     extern void fn_801C0E4C(void *, void *, void *);
-    extern void fv3_sub_vec3(float *, float *, float *);
+    extern void vec3_sub(float *, float *, float *);
     extern float lbl_805628C8;
     extern float lbl_805628F0;
     extern float lbl_805628F4;
@@ -921,8 +921,8 @@ int fn_801C0454(void *arg0) {
                 }
                 fn_80144DC8(&frame.sp100[0]);
                 vec3Copy(&frame.sp100[9], &frame.pts[*(int *)((char *)arg0 + 0x21C)].x);
-                fv3_sub_vec3(&frame.sp100[0], &frame.pts[*(int *)((char *)arg0 + 0x224)].x, &frame.pts[*(int *)((char *)arg0 + 0x220)].x);
-                fv3_sub_vec3(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);
+                vec3_sub(&frame.sp100[0], &frame.pts[*(int *)((char *)arg0 + 0x224)].x, &frame.pts[*(int *)((char *)arg0 + 0x220)].x);
+                vec3_sub(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);
                 fn_801C0E4C(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
                 f31 = fn_80144CC8(lbl_805628FC);
                 if (((float (*)(void *))fn_801C0E44)(&frame.sp100[6]) > f31) {
@@ -1091,7 +1091,7 @@ void fn_801C0E4C(void *out, void *a, void *b) {
     PSVECCrossProduct(a, b, out);
 }
 
-void fv3_sub_vec3(float *out, float *lhs, float *rhs) {
+void vec3_sub(float *out, float *lhs, float *rhs) {
     /* Subtract two 3D vectors component-wise: out = lhs - rhs. */
     fv3_sub((const FV3 *)lhs, (const FV3 *)rhs, (FV3 *)out);
 }
