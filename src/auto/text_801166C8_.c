@@ -9906,7 +9906,7 @@ void fn_80127468(OSAlarm *alarm, OSContext *ctx) {
 
 /* Platform exit hook: run the registered exit callbacks for this group, then
  * log "PlatExitProcess(%d)" with the same value. */
-void platExitProcess(s32 exitCode) {
+/* Platform exit hook: run the registered exit callbacks for this group, then log "PlatExitProcess(%d)" with the same value. */ void platExitProcess(s32 exitCode) {
     runExitCallbackGroup(exitCode);
     KERNEL_PlatExitProcess(exitCode);
 }
