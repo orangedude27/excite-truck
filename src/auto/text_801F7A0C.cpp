@@ -709,7 +709,7 @@ done:
 #pragma scheduling on
 
 extern "C" int stricmp(const char *, const char *);
-extern "C" const char lbl_8033B00C[];
+extern "C" const char sCompositeTypeName[];
 extern "C" __declspec(section ".sdata") const char lbl_8055B2C4[];
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
@@ -718,7 +718,7 @@ extern "C" const char sKeyDropHeight[];
 extern "C" const f32 sOneInchInMeters;
 extern "C" s32 isCompositeObjectType(const char *typeName) {
     /* Non-zero when typeName names the "composite" resource type (case-insensitive). */
-    return stricmp(typeName, lbl_8033B00C) == 0;
+    return stricmp(typeName, sCompositeTypeName) == 0;
 }
 
 extern "C" const char lbl_8033B018[];
