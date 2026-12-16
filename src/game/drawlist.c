@@ -450,41 +450,40 @@ extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern double lbl_80564F10;
 extern float lbl_80564F18, lbl_80564F1C;
 #pragma scheduling on
-volatile long long fn_802C88FC(float *arg0)
-{
-  float value;
-  float fill;
-  float y;
-  float z;
-  float scale;
-  float temp2;
-  float temp3;
-  float temp4;
-  float temp5;
-  float temp6;
-  float temp7;
-  scale = lbl_80564F18;
-  fill = lbl_80564F00;
-  temp3 = (float) ((s32) lbl_8055FC64);
-  temp2 = scale * temp3;
-  value = lbl_80564EF8;
-  y = temp2 / lbl_8055FC44;
-  z = value / lbl_8055D020;
-  arg0[4] = lbl_80564F1C;
-  arg0[2] = fill;
-  arg0[3] = fill;
-  arg0[5] = fill;
-  arg0[0] = value;
-  arg0[1] = fill;
-  arg0[6] = fill;
-  arg0[7] = fill;
-  temp4 = (float) ((s32) lbl_8055FC64);
-  arg0[8] = value;
-  temp6 = (float) ((s32) lbl_8055FC68);
-  arg0[10] = ((float) ((s32) lbl_8055FC60)) + (scale * temp6);
-  arg0[11] = (-(y * z));
-  temp5 = (float) ((s32) lbl_8055FC5C);
-  arg0[9] = temp5 + (scale * temp4);
+void fn_802C88FC(float *orthoMtx) {
+#define gViewportX      lbl_8055FC5C
+#define gViewportY      lbl_8055FC60
+#define gViewportWidth  lbl_8055FC64
+#define gViewportHeight lbl_8055FC68
+#define gRightSlope     lbl_8055FC44
+#define gFarValue       lbl_8055D020
+    float halfExtent;
+    float ty;
+    float tx;
+
+    halfExtent = (0.5f * (float)(int)gViewportWidth) / gRightSlope;
+    halfExtent *= 1.0f / gFarValue;
+
+    orthoMtx[0] = 1.0f;
+    orthoMtx[1] = 0.0f;
+    orthoMtx[2] = 0.0f;
+    orthoMtx[3] = 0.0f;
+    orthoMtx[4] = -1.0f;
+    orthoMtx[5] = 0.0f;
+    orthoMtx[6] = 0.0f;
+    orthoMtx[7] = 0.0f;
+    orthoMtx[8] = 1.0f;
+    ty = (float)(int)gViewportY + 0.5f * (float)(int)gViewportHeight;
+    tx = (float)(int)gViewportX + 0.5f * (float)(int)gViewportWidth;
+    orthoMtx[11] = -halfExtent;
+    orthoMtx[10] = ty;
+    orthoMtx[9] = tx;
+#undef gViewportX
+#undef gViewportY
+#undef gViewportWidth
+#undef gViewportHeight
+#undef gRightSlope
+#undef gFarValue
 }
 /* Builds the 12-float ortho projection matrix into orthoMtx: scale rows from the
  * viewport size (gViewportX/Y/Width/Height), the right-slope (gRightSlope) and the
