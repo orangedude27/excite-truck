@@ -2957,7 +2957,7 @@ extern "C" void *constructSliderTabArrowWidget(void *widget, s32 x, s32 y, s32 i
     return (void *)((char *)widget + 0);
 }
 
-extern "C" void fn_8021C9D8(void *item) {
+extern "C" void updateSliderTabArrowImage(void *item) {
     /* Call First() on the +0x254 helper when the +0x258 count is positive, otherwise Second(). */
     if (*(s32 *)((u8 *)item + 0x258) > 0) {
         (*(Fn8021C9D8Object **)((u8 *)item + 0x254))->First();
