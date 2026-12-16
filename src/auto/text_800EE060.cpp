@@ -469,7 +469,7 @@ extern "C" void fn_800EB41C(void* env) {
     *(f32*)((u8*)env + 4) = initialVolume;
 }
 
-extern "C" f32 fn_800EB430(void* env) {
+extern "C" f32 envGeneratorGetVolume(void* env) {
     /* Get an envelope's volume ratio: a silent attack (state 0 with a zero
      * attack factor) maps to the zero-volume ratio, otherwise scale the
      * current envelope volume by 1/10 before converting to a ratio. */

@@ -119,7 +119,7 @@ extern "C" void setVoiceVolume(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void setVoiceExpress(s32, f32);
 extern "C" void setVoiceMainSend(s32, f32);
-extern "C" f32 fn_800EB430(void *);
+extern "C" f32 envGeneratorGetVolume(void *);
 extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;
 extern f32 lbl_80560FC8;

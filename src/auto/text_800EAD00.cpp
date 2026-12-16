@@ -270,7 +270,7 @@ extern "C" void setVoiceVolume(s32, f32);
 extern "C" void fn_800E5594(s32, s32);
 extern "C" void setVoiceExpress(s32, f32);
 extern "C" void setVoiceMainSend(s32, f32);
-extern "C" f32 fn_800EB430(void *);
+extern "C" f32 envGeneratorGetVolume(void *);
 extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;
 extern f32 lbl_80560FC8;
@@ -312,7 +312,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
         }
         temp_f31 *= (f32)var_r0 / lbl_80560FC8;
         var_f30 = lbl_80560FC4;
-        var_f30 *= fn_800EB430(((char *)arg0 + 8));
+        var_f30 *= envGeneratorGetVolume(((char *)arg0 + 8));
         if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1)
             var_f30 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560FCC * temp_f22);
         if (((s32) *(s32 *)((char *)((char *)arg0 + 8)) == 3) && (lbl_80560FC0 == (temp_f31 * var_f30))) {
@@ -384,7 +384,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
         }
         temp_f21 = GetValue__Q46nw4hbm3snd6detail3LfoCFv(((char *)arg0 + 0x20));
         var_f19 = lbl_80560FC4;
-        var_f19 = var_f19 * fn_800EB430(((char *)arg0 + 8));
+        var_f19 = var_f19 * envGeneratorGetVolume(((char *)arg0 + 8));
         if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1)
             var_f19 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560FCC * temp_f21);
         temp_r31 = OSDisableInterrupts();
