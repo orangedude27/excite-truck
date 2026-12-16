@@ -185,7 +185,7 @@ void fn_8022A7D0(void) {
     return strstr(resourceName, sImgExtension) != 0;
 }
 
-int isArchiveResourceName(const char *resourceName) {
+/* Nonzero if the resource name carries the ".art" extension, selecting the archive loader at the resource-dispatch site. */ int isArchiveResourceName(const char *resourceName) {
     /* Nonzero if the resource name contains the ".art" extension (sArtExtension),
        selecting the archive loader at the resource-dispatch site. */
     return strstr(resourceName, sArtExtension) != 0;
