@@ -721,10 +721,10 @@ extern "C" const f32 sOneInchInMeters;
     return stricmp(typeName, sCompositeTypeName) == 0;
 }
 
-extern "C" const char lbl_8033B018[];
+extern "C" const char sAnimationTypeName[];
 /* Returns nonzero when `typeName` is the "animation" object type, compared case-insensitively. */
 extern "C" s32 isAnimationObjectType(const char *typeName) {
-    return stricmp(typeName, lbl_8033B018) == 0;
+    return stricmp(typeName, sAnimationTypeName) == 0;
 }
 
 #pragma push
