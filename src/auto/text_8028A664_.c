@@ -771,7 +771,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 #pragma pop
 extern s32 gPaintSplatHandle;
 extern void destroyEffect();
-void destroyPaintSplatEmitter(void) {
+/* Destroy the built-in paint-splat emitter if it exists and clear its handle. */ void destroyPaintSplatEmitter(void) {
     /* Destroy the built-in paint-splat emitter if present, then clear its handle. */
 #define gPaintSplatEmitter gPaintSplatHandle
 #define destroyEmitter destroyEffect
