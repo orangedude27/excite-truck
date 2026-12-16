@@ -323,8 +323,8 @@ extern "C" s32 fn_800D591C(void* resource) {
 }
 #pragma dont_inline reset
 
-#pragma dont_inline fn_800D5944
-extern "C" s32 fn_800D5944(void* resource, u32 signature) {
+#pragma dont_inline isValidLayoutResourceHeader
+extern "C" s32 isValidLayoutResourceHeader(void* resource, u32 signature) {
     /* Validate a layout resource header: matching fourCC signature, byte-order marker 0xFEFF and version 8. */
     s32 result = 0;
     if (signature == *(u32*)resource &&
@@ -1106,7 +1106,7 @@ s32 nw4hbm::lyt::Layout::Build(const void *arg1, nw4hbm::lyt::ResourceAccessor *
         Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAB, msg + 0x10);
     if (arg1 == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAC, msg + 0x40);
-    if (fn_800D5944((void *)arg1, 0x524C5954) == 0)
+    if (isValidLayoutResourceHeader((void *)arg1, 0x524C5954) == 0)
         return 0;
     size = *(const u16 *)((const u8 *)arg1 + 6);
     if (size != 8)
