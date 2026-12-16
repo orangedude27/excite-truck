@@ -569,7 +569,7 @@ extern "C" f32 getCurrentGameTime(void) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void fn_8013CB90(void *arg0) {
+extern "C" void renderRectToTopLeft(void *arg0) {
     /* Shift the 2D position at +0x4/+0x8 back by half the velocity at +0x10/+0x14
      * (lbl_80561498 is 0.5). Declaration order fixes the FPR allocation. */
     f32 dy;
@@ -1885,10 +1885,10 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
 extern "C" void hudPrintFormatted(void *, void *, const char *, f64, ...);
 extern "C" f32 lbl_8056154C;
 extern "C" void drawEntryText(void *arg0);
-extern "C" void fn_8013CB90(void *arg0);
+extern "C" void renderRectToTopLeft(void *arg0);
 /* The 0x28-byte sprite record the HUD art carries: a screen position and a
  * size, plus the four parameters drawArtPanel draws the corners with.
- * fn_8013CB90 rewinds its position by half its size and fn_80147EE0 scales the
+ * renderRectToTopLeft rewinds its position by half its size and fn_80147EE0 scales the
  * size (and the position with it). */
 struct RenderData {
     /* 0x00 */ u32 kind;
@@ -1966,7 +1966,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         data = *(RenderData *)result;
         *(f32 *)&data.pos[0] = *(f32 *)((u8 *)firstResult + 4);
         *(f32 *)&data.pos[1] = *(f32 *)((u8 *)firstResult + 8);
-        fn_8013CB90(&data);
+        renderRectToTopLeft(&data);
         fn_80147EE0(&data, scale);
         delta = (progress - 0.2f) / -0.2f;
         factor = (1.0f < delta) ? 1.0f : delta;
@@ -2481,8 +2481,8 @@ extern f32 getCurrentGameTime(void);
             *(f32 *)(sp8 + 0x1C) = *(f32 *)((u8 *)temp_r3 + 0x1C);
             *(f32 *)(sp8 + 0x20) = *(f32 *)((u8 *)temp_r3 + 0x20);
             *(f32 *)(sp8 + 0x24) = *(f32 *)((u8 *)temp_r3 + 0x24);
-            fn_8013CB90(sp30);
-            fn_8013CB90(sp58);
+            renderRectToTopLeft(sp30);
+            renderRectToTopLeft(sp58);
             if (*(s32 *)((u8 *)item + 0x60) > 0) {
                 f32 delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 f32 x = *(f32 *)((u8 *)item + 0xD8);
@@ -4835,7 +4835,7 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
     extern char lbl_8032C988[]; /* "next_gate" */
     extern void drawEntryText();
     /* The sprite record the art carries: the screen point at +4/+8 (floats to
-     * fn_8013CB90, copied here as words), a mode word, the size at +0x10/+0x14
+     * renderRectToTopLeft, copied here as words), a mode word, the size at +0x10/+0x14
      * and the four parameters the corners are drawn with from +0x18. */
     struct Pair { u32 xBits; u32 yBits; };
     struct Sprite { u32 kind; Pair position; u32 mode; f32 dx, dy; f32 p18, p1C, p20, p24; };
@@ -4869,7 +4869,7 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
     }
     if (result != 0) {
         sprite = *(Sprite *)result;
-        fn_8013CB90(&sprite);
+        renderRectToTopLeft(&sprite);
         fn_80147EE0(&sprite, scale);
         drawArtPanel(&sprite, (void *)-1, *(s32 *)((u8 *)hud + 0xAC));
     }
