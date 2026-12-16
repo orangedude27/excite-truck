@@ -579,7 +579,7 @@ extern "C" void fn_8029CBA0(void) {
 #pragma small_data on
 #pragma cplusplus reset
 #pragma pop
-void destroyWaterSplashEmitter(void) {
+/* Destroy the cached water-splash emitter via destroyEffect and clear the handle, if one is allocated. */ void destroyWaterSplashEmitter(void) {
     /* Water subsystem shutdown: if the cached water effect is still allocated,
        destroy its emitter (destroyEffect) and clear the handle. */
     if (waterSplashEmitter != 0) {
