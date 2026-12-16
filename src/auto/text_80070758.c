@@ -12518,7 +12518,7 @@ void fn_80072524(void) {
 }
 
 /* Frees the BTA device-search control block's pending buffer (+0x14) if present and clears the pointer. */
-void btaDmFreeSdpDb(void) {
+/* Release the SDP discovery database (bta_dm_search_cb.p_sdp_db, cb+0x14) if one is held, then clear the slot. */ void btaDmFreeSdpDb(void) {
     if (*(void **)(lbl_803C0B98 + 0x14) != 0) {
         GKI_freebuf(*(void **)(lbl_803C0B98 + 0x14));
         *(void **)(lbl_803C0B98 + 0x14) = 0;
