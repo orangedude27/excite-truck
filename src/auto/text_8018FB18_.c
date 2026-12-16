@@ -2932,7 +2932,7 @@ extern f32 fn_8018AE3C(void *);
 /* Returns the fixed size (0x20 bytes) of this object type. */
 int fn_80193010(void) { return 0x20; }
 
-void fn_80193018(float * __restrict dst, float * __restrict src) {
+void translatePositionBy(float * __restrict dst, float * __restrict src) {
     /* Translate in place: add src[0..2] to the x/y/z components of dst, which
      * live at dst[4..6]. */
     float x = dst[4] + src[0];
