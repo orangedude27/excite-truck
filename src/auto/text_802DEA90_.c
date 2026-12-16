@@ -7,10 +7,10 @@
 extern void fn_8000D838(void *);
 extern int lbl_8055FEC8;
 extern int splitRegionTable[37];
-void fn_802DEA90(void);
-DECL_SECTION(".ctors") funcptr_t D_802ED5E0 = fn_802DEA90;
+void initSplitRegionTable(void);
+DECL_SECTION(".ctors") funcptr_t D_802ED5E0 = initSplitRegionTable;
 #pragma scheduling invalid_target
-void fn_802DEA90(void) {
+void initSplitRegionTable(void) {
 #define registerStaticDtor fn_8000D838
 #define gTexCopyCacheDtorNode lbl_8055FEC8
 #define gTexCopyCache splitRegionTable
