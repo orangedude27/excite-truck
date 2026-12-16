@@ -224,7 +224,7 @@ void fn_801E7C1C(long sceneData) {
     extern void shutdownAiCarInfo(void);
     extern void fn_80265D90(void);
     extern void destroyClothSystems(void);
-    extern void fn_801E9BE4(void);
+    extern void releaseCourseModel(void);
     extern void shutdownStaticGobSubsystem(void);
     extern void shutdownArenaMaster(void);
     extern void freeNewArrayBlock(void *);
@@ -279,7 +279,7 @@ void fn_801E7C1C(long sceneData) {
     shutdownAiCarInfo();
     fn_80265D90();
     destroyClothSystems();
-    fn_801E9BE4();
+    releaseCourseModel();
     shutdownStaticGobSubsystem();
     shutdownArenaMaster();
     for (index = 0, byteOffset = 0; index < objectCount; byteOffset += 4, index++) {
@@ -1623,7 +1623,7 @@ void fn_801E96D8(long arg0)
 }
 
 #pragma pop
-void fn_801E9BE4(void) {
+void releaseCourseModel(void) {
     /* Release the current model, if one is loaded, then clear its handle. */
     long modelHandle = sCourseModelHandle;
     if (modelHandle != -1) MRModel_ReleaseModel(modelHandle);
