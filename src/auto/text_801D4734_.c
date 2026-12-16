@@ -228,7 +228,7 @@ void *findActionSequenceByName(const char *name) {
     return lookupActionSequence(name);
 }
 
-void fn_801D5454(void *, void *);
+void updateActionSequenceEffectPosition(void *, void *);
 void startOrStopActionSequence(void *, int);
 int actionSequenceHasRumble(void *);
 #pragma push
@@ -237,7 +237,7 @@ int actionSequenceHasRumble(void *);
 /* Apply a state change to a registered action sequence and, when requested and it has rumble, update the effect position. */ void applyActionSequenceState(int handle, int state, int updatePosition, float *position) {
     startOrStopActionSequence((void *)handle, state);
     if (updatePosition != 0 && actionSequenceHasRumble((void *)handle) != 0) {
-        fn_801D5454((void *)handle, (void *)position);
+        updateActionSequenceEffectPosition((void *)handle, (void *)position);
     }
 }
 #pragma pop
@@ -865,7 +865,7 @@ int fn_801D544C(void) {
 extern float lbl_80562B04;
 /* Update the global effect manager's target position from the given vector and
  * add 3.0 (lbl_80562B04) to its timer at gActionSequenceEffect+4; self is unused. */
-void fn_801D5454(void *self, void *position) {
+void updateActionSequenceEffectPosition(void *self, void *position) {
     float oldTimer;
     float posY;
     float posX;
