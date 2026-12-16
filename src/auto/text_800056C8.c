@@ -59,7 +59,7 @@ extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
 extern void fn_800066B4(void *);
 extern s32 isSceneActive(void);
-extern u8 lbl_8055D340[4];
+extern u8 gDspModeConfig[4];
 extern s32 tickAwardsScreenWaiting(void);
 extern s32 drawAwardsStep(void);
 extern void drawAwardsList(void *);
@@ -607,8 +607,8 @@ extern "C" void fn_80005C88(void) {
 }
 
 void fn_800060A0(void *object) {
-    /* Clear the DSP-initialized flag (lbl_8055D340[1]) and reset the object's field at +0x8. */
-    lbl_8055D340[1] = 0;
+    /* Clear the DSP-initialized flag (gDspModeConfig[1]) and reset the object's field at +0x8. */
+    gDspModeConfig[1] = 0;
     ((s32 *)object)[2] = 0;
 }
 
@@ -636,7 +636,7 @@ void fn_800060DC(void) {
 }
 
 void setDspSoundMode(u8 isMode2, u8 isMode1) {
-#define gDspInitConfig lbl_8055D340
+#define gDspInitConfig gDspModeConfig
 #define SignalDspInit __AXDSPInitCallback_801769E0
 #define StartDsp startDspIfIdle
     /* Store the chosen sound-mode flags into the DSP init config bytes, then
@@ -1685,7 +1685,7 @@ void fn_80007498(void) {
 }
 
 /* DSP init config bytes: [0] mode-2 flag, [1] DSP-initialized flag, [2] mode-1 flag. */
-#define gDspInitFlags lbl_8055D340
+#define gDspInitFlags gDspModeConfig
 
 /* Return nonzero when the DSP is initialized (flag 1) and mode 2 (flag 0) is selected. */
 s32 fn_8000749C(void) {
@@ -2014,7 +2014,7 @@ extern "C" void initResultsOverlay(void *self) {
     ((s32 *)self)[2] = 0;
     ((s32 *)self)[4] = 0;
     if (fn_801CB8FC() == 0) ((s32 *)self)[4] = 1;
-    lbl_8055D340[1] = 1;
+    gDspModeConfig[1] = 1;
 }
 #pragma cplusplus off
 /* Constant predicate/callback used by the game-setting code: always returns 1 (true). */
