@@ -459,7 +459,7 @@ void disableCpuLighting(void) {
 
 #pragma dont_inline on
 /* Reset the CPU-light GX vertex-array/pipeline state, then set the current lighting mode byte (gCpuLightMode). */
-/* Reset the CPU-light GX state, then set the current lighting mode byte. */ void fn_802DBF00(signed char lightMode) {
+/* Reset the CPU-light GX state, then set the current lighting mode byte. */ void setCpuLightMode(signed char lightMode) {
     cpulightResetGxCache();
     gCpuLightMode = lightMode;
 }

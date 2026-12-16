@@ -21,7 +21,7 @@ extern int __AXGetStackHead_802BC30C(int);
 extern void fn_802C28C0(void);
 extern void DrawList_ResetAndBeginMode2();
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802DBF00(void);
+extern void setCpuLightMode(void);
 extern void CpuLight_ResetFrameState(void);
 extern void drawLitBillboardBatch(int, int, int, int, int, int);
 extern void fn_802BB0FC(int, int);
@@ -729,7 +729,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
             fn_802C28C0();
         }
         fn_802B05EC();
-        fn_802DBF00();
+        setCpuLightMode();
         for (slotGroupIndex = 0; slotGroupIndex < fn_802B1AF0((char *)materialSet + 0xC); slotGroupIndex++) {
             objEntry = fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 4;
             if (gDebugAltDrawPath != 0) {
