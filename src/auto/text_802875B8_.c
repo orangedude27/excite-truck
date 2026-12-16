@@ -217,7 +217,7 @@ void initTransientWorldSystems(s32 scene) {
  * subsystems (counterpart to the setup in initTransientWorldSystems); called during teardown. */
 void teardownTransientWorldSystems(void) {
     clearAnimViewerTable();
-    fn_802978E4();
+    teardownStaticShadows();
     fn_8029261C();
     fn_8028E0F0();
     releaseTrackedValueFiles();
