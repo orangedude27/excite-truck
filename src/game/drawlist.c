@@ -118,7 +118,7 @@ extern void gxSetFogColor(unsigned char, unsigned char, unsigned char);
 extern float gCameraNearClip;
 extern float gCameraFarClip;
 extern float lbl_8055FC40;
-extern float lbl_804C144C[3];
+extern float gViewBackupState[3];
 extern unsigned char gDrawListActive;
 extern int addMeshVertex(void);
 extern int beginMeshPass(void);
@@ -929,7 +929,7 @@ extern void setCameraProjection(float, float, float);
 extern float gCameraNearClip;
 extern float gCameraFarClip;
 extern float lbl_8055FC40;
-extern float lbl_804C144C[];
+extern float gViewBackupState[];
 extern float lbl_80564F24, lbl_80564F28, lbl_8055FC88;
 extern float lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
 extern double __ieee754_tan(double);
@@ -939,7 +939,7 @@ extern double cos(double);
 extern void gxSetProjectionParams(float, float, float, float);
 #pragma scheduling invalid_target
 void scaleClipPlanes(float scale) {
-#define gViewBackup lbl_804C144C
+#define gViewBackup gViewBackupState
 #define gNearClip   gCameraNearClip
 #define gFarClip    gCameraFarClip
     /* Scale the current near/far clip planes by a factor, back up the originals
@@ -963,10 +963,10 @@ void scaleClipPlanes(float scale) {
 }
 #pragma scheduling on
 /* Restores the backed-up view/projection parameters by reapplying the saved
- * triple in lbl_804C144C[0..2] through setCameraProjection. */
+ * triple in gViewBackupState[0..2] through setCameraProjection. */
 void DrawList_reapplyProjection(void) {
     /* Reapply the backed-up near/far/FOV triple to refresh the derived view/projection values. */
-    setCameraProjection(lbl_804C144C[0], lbl_804C144C[1], lbl_804C144C[2]);
+    setCameraProjection(gViewBackupState[0], gViewBackupState[1], gViewBackupState[2]);
 }
 
 /* Save the current near/far planes and field of view into the 3-float vector
@@ -1012,7 +1012,7 @@ extern int setTexelScale();
 #pragma push
 #pragma processor 750
 /* Apply near/far/FOV inputs and recompute derived camera projection angles and slopes. */ void setCameraProjection(float nearClip, float farClip, float fov) {
-#define gViewBackup  lbl_804C144C
+#define gViewBackup  gViewBackupState
 #define gNearClip    gCameraNearClip
 #define gFarClip     gCameraFarClip
 #define gFov         lbl_8055FC40
