@@ -185,7 +185,7 @@ void fn_8022A7D0(void) {
     return strstr(resourceName, sImgExtension) != 0;
 }
 
-int fn_8022A804(const char *resourceName) {
+int isArchiveResourceName(const char *resourceName) {
     /* Nonzero if the resource name contains the ".art" extension (lbl_8055B8B8),
        selecting the archive loader at the resource-dispatch site. */
     return strstr(resourceName, lbl_8055B8B8) != 0;
@@ -1433,7 +1433,7 @@ void *UIStyle_get(int styleIndex) {
     if (resourceName != 0) {
         if (isImageResourceName(resourceName) != 0) {
             *(int *)(dest + 0x68) = gxGetImageArt(resourceName);
-        } else if (fn_8022A804(resourceName) != 0) {
+        } else if (isArchiveResourceName(resourceName) != 0) {
             *(int *)(dest + 0x6C) = ArtSetGet(resourceName);
         } else {
             *(int *)(dest + 0x64) = loadStamp(resourceName);
