@@ -4288,12 +4288,12 @@ void fn_801C6E40(void) {
     setDebugTextEntryActive(0);
 }
 #pragma pop
-void transpose3x3Matrix(void *matrix) {
+/* Transpose a row-major 3x3 matrix in place by swapping its off-diagonal pairs. */ void transpose3x3Matrix(void *matrix) {
     /* Transpose a row-major 3x3 matrix in place by swapping its off-diagonal pairs. */
     f32 *m = (f32 *)matrix;
-    f32 t;
+    f32 tmp;
 
-    t = m[1]; m[1] = m[3]; m[3] = t;
-    t = m[2]; m[2] = m[6]; m[6] = t;
-    t = m[5]; m[5] = m[7]; m[7] = t;
+    tmp = m[1]; m[1] = m[3]; m[3] = tmp;
+    tmp = m[2]; m[2] = m[6]; m[6] = tmp;
+    tmp = m[5]; m[5] = m[7]; m[7] = tmp;
 }
