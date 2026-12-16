@@ -3,7 +3,7 @@
 
 #include <types.h>
 #define FC48 (*(const float *)&gConstOne)
-#define FC4C (*(const float *)&lbl_80561C4C)
+#define FC4C (*(const float *)&gConstZero)
 #define FC7C (*(const float *)&lbl_80561C7C)
 #define FC80 (*(const float *)&lbl_80561C80)
 #define FC84 (*(const float *)&lbl_80561C84)
@@ -14,7 +14,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 
 extern float gConstOne;
-extern float lbl_80561C4C;
+extern float gConstZero;
 extern float lbl_80561C7C;
 extern float lbl_80561C80;
 extern float lbl_80561C84;
@@ -256,7 +256,7 @@ extern int fn_80128668(void);
 extern double fabs(double);
 extern float gConstOne;
 extern float lbl_80561C58;
-extern float lbl_80561C4C;
+extern float gConstZero;
 extern float lbl_80561C98;
 extern float lbl_80561C9C;
 extern void centerControllerSteering(void);
@@ -301,7 +301,7 @@ void fn_8017EB78(void *child) {
 /* Shapes a signed analog axis into a [-1,1] response: clamp (1+deadSpot+overshoot)*|input| - deadSpot to [0,1], then reapply the sign. */ float shapeAnalogAxis(float input, float deadSpot, float overshoot) {
     /* Shape a signed analog input into a signed [-1,1] response: clamp
      * (1 + deadSpot + overshoot)*|input| - deadSpot into [0,1]
-     * (gConstOne = 1.0f, lbl_80561C4C = 0.0f), then reapply the sign. */
+     * (gConstOne = 1.0f, gConstZero = 0.0f), then reapply the sign. */
     float absInput = (float)__fabs(input);
     float response = gConstOne;
     float scaled = response + deadSpot;
@@ -309,8 +309,8 @@ void fn_8017EB78(void *child) {
     scaled = scaled * absInput;
     scaled = scaled - deadSpot;
     response = response < scaled ? response : scaled;
-    response = response > lbl_80561C4C ? response : lbl_80561C4C;
-    if (input >= lbl_80561C4C) return response;
+    response = response > gConstZero ? response : gConstZero;
+    if (input >= gConstZero) return response;
     return -response;
 }
 
@@ -418,7 +418,7 @@ void updateDriverControls(f32 dt) {
 #define sUnexpectedUseMsg lbl_80331E28  /* "I don't expect PhysDriverUpdate (fg) to be used" */
 #define sControllerMsg    lbl_80332280  /* "driver: controller changed for player %d" */
 #define K_ONE             gConstOne  /* 1.0f */
-#define K_ZERO            lbl_80561C4C  /* 0.0f */
+#define K_ZERO            gConstZero  /* 0.0f */
 #define K_RAMP_GAIN       lbl_80561C50  /* 1.9f: extra steering ramp on top of the base */
 #define K_RAMP_BASE       lbl_80561C54  /* 2.5f: steering ramp, times steer_speed */
 #define K_MINUS_ONE       lbl_80561C58  /* -1.0f */
@@ -838,11 +838,11 @@ void fn_8017F718(void *arg0) {
     v->flag5E = 1;
     value = gConstOne;
     value = value < (v->pad60 - gConstOne) ? value : (v->pad60 - gConstOne);
-    value = value > lbl_80561C4C ? value : lbl_80561C4C;
+    value = value > gConstZero ? value : gConstZero;
     value2 = gConstOne;
     v->pad64 = value;
     value2 = value2 < v->pad60 ? value2 : v->pad60;
-    value2 = value2 > lbl_80561C4C ? value2 : lbl_80561C4C;
+    value2 = value2 > gConstZero ? value2 : gConstZero;
     value = v->level2C[2];
     v->pad60 = value2;
     value = value > lbl_80561C94 ? value : lbl_80561C94;
@@ -883,7 +883,7 @@ void fn_8017F718(void *arg0) {
             virtual int f21();
         };
         if (((Callback *)v)->f21() != 0) {
-            v->pad60 = lbl_80561C4C;
+            v->pad60 = gConstZero;
         }
     }
 #pragma pop
@@ -1067,7 +1067,7 @@ void fn_8017FF4C(f32 dt) {
         f32 k50;
         f32 k54;
         updatePointerState(1);
-        zero = lbl_80561C4C;
+        zero = gConstZero;
         k70 = lbl_80561C70;
         k6C = lbl_80561C6C;
         k68 = lbl_80561C68;
@@ -1199,7 +1199,7 @@ void fn_8017FF4C(f32 dt) {
                 if (isControlValuePressed(activeSlot)) {
                     player->pad0C[5] = fn_801429E0(player->pad0C[5] + up * dt, gConstOne);
                 } else {
-                    player->pad0C[5] = fn_801429D0(player->pad0C[5] - down * dt, lbl_80561C4C);
+                    player->pad0C[5] = fn_801429D0(player->pad0C[5] - down * dt, gConstZero);
                 }
             } else {
                 player->pad0C[5] = shapeAnalogAxis(fn_801A7F98(activeSlot), player->level2C[3], player->level2C[4]);
@@ -1213,7 +1213,7 @@ void fn_8017FF4C(f32 dt) {
                 if (isControlValuePressed(&player->slot[7])) {
                     player->pad0C[6] = fn_801429E0(player->pad0C[6] + up * dt, gConstOne);
                 } else {
-                    player->pad0C[6] = fn_801429D0(player->pad0C[6] - down * dt, lbl_80561C4C);
+                    player->pad0C[6] = fn_801429D0(player->pad0C[6] - down * dt, gConstZero);
                 }
             } else {
                 player->pad0C[6] = shapeAnalogAxis(fn_801A7F98(&player->slot[7]), player->level2C[3], player->level2C[4]);
@@ -1341,7 +1341,7 @@ void fn_8017FF4C(f32 dt) {
     } else {
         struct Di718 **playerPtr;
         s32 playerIdx;
-        dt = lbl_80561C4C;
+        dt = gConstZero;
         playerPtr = (struct Di718 **)driverInterfaces;
         for (playerIdx = 0; playerIdx < 4; playerIdx++, playerPtr++) {
             player = *playerPtr;
@@ -1482,7 +1482,7 @@ void applyDriverOptions(void) {
     f88 = lbl_80561C88;
     f8C = lbl_80561C8C;
     f90 = lbl_80561C90;
-    f4C = lbl_80561C4C;
+    f4C = gConstZero;
     table = driverInterfaces;
     keyBase1 = lbl_802F9530;
     keyBase2 = lbl_802F9540;
@@ -1518,7 +1518,7 @@ void applyDriverOptions(void) {
         {
             float limit;
             v->pad64 = fn_8014C8F8(v->pad60 - f48, 0.0f, f48);
-            limit = lbl_80561C4C;
+            limit = gConstZero;
             v->pad60 = fn_8014C8F8(v->pad60, limit, gConstOne);
             limit = lbl_80561C94;
             v->level2C[2] = fn_801429D0(v->level2C[2], limit);
@@ -1690,7 +1690,7 @@ void applyDriverOptions(void) {
 struct DriverInterface30C { u8 pad[0x30c]; f32 field; };
 
 /* The float literals this unit keeps in .sdata2. */
-#define F_ZERO lbl_80561C4C  /* 0.0f */
+#define F_ZERO gConstZero  /* 0.0f */
 #define F_ONE gConstOne   /* 1.0f */
 #define F_TENTH lbl_80561C8C /* 0.1f */
 
@@ -1960,10 +1960,10 @@ extern void centerControllerSteering(void);
 extern float lbl_80561C98;
 extern float lbl_80561C9C;
 /* Normalize the stat at +0x1C as (1.1 - 1.2 * value), then clamp to [0,1]
- * (lbl_80561C4C = 0.0f, gConstOne = 1.0f). */
-/* Convert the driver stat at +0x1C to a 0..1 factor as (1.1 - 1.2 * value), clamped (lbl_80561C4C = 0.0f, gConstOne = 1.0f). */ float driverStatToUnitFactor(void *driver) {
+ * (gConstZero = 0.0f, gConstOne = 1.0f). */
+/* Convert the driver stat at +0x1C to a 0..1 factor as (1.1 - 1.2 * value), clamped (gConstZero = 0.0f, gConstOne = 1.0f). */ float driverStatToUnitFactor(void *driver) {
     float scaled = lbl_80561C98 - lbl_80561C9C * *(float *)((char *)driver + 0x1C);
-    float clamped = lbl_80561C4C;
+    float clamped = gConstZero;
     clamped = clamped > scaled ? clamped : scaled;
     if (gConstOne < clamped) return gConstOne;
     return clamped;
@@ -1988,7 +1988,7 @@ void fn_801815D4(void *arg0, int minValue) {
 /* Clamp a level to [0,1] and store it in the object's field at +0x20. */
 void setDriverStatClamped(void *obj, float level) {
 #define MAX_LEVEL gConstOne  /* 1.0f */
-#define MIN_LEVEL lbl_80561C4C  /* 0.0f */
+#define MIN_LEVEL gConstZero  /* 0.0f */
     float clamped = MAX_LEVEL < level ? MAX_LEVEL : level;
     clamped = clamped > MIN_LEVEL ? clamped : MIN_LEVEL;
     *(float *)((char *)obj + 0x20) = clamped;
