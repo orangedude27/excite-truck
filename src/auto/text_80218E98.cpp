@@ -10127,7 +10127,7 @@ extern "C" s32 fn_802298A4(s32 widget) {
     return widget + 0x258;
 }
 
-extern "C" s32 fn_802298AC(void *self) {
+extern "C" s32 getWidgetStatusFlags(void *self) {
     /* Status bits: bit 1 (2) if this widget's active flag (+0x18) is set,
      * bit 0 (1) if the byte pointed to by +0x254 is nonzero. */
     s32 status = 0;
