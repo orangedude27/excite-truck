@@ -10,7 +10,7 @@ extern void setModelColor(s32);
 extern void setSavedFadeColor(s32);
 extern void setViewScaleRange(f32, f32, f32);
 extern f32 gCachedFovRadians;
-extern f32 lbl_80562E38;
+extern f32 defaultFovDegrees;
 extern f32 lbl_80562E3C;
 extern f32 fixedNearPlane;
 extern f32 fixedFarPlane;
@@ -26,9 +26,9 @@ extern u8 gViewSettings[5];
 extern char gFixedViewMode;
 
 #pragma dont_inline on
-/* Convert the stored field-of-view angle (lbl_80562E38, 61.5 degrees) to radians and cache it in gCachedFovRadians for the camera projection setup. */
+/* Convert the stored field-of-view angle (defaultFovDegrees, 61.5 degrees) to radians and cache it in gCachedFovRadians for the camera projection setup. */
 void cacheDefaultFovRadians(void) {
-    f32 angleRadians = lbl_80562E38;
+    f32 angleRadians = defaultFovDegrees;
     angleRadians = lbl_80562E3C * angleRadians;
     gCachedFovRadians = angleRadians;
 }
