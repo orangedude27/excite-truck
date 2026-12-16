@@ -753,7 +753,7 @@ extern "C" s32 fn_80128668(void);
 }
 
 extern s32 (*sUiFlowResultCallback)(s32 *);
-extern "C" s32 bitcastWord(s32 bits) {
+/* Copy the argument's 32 bits into an s32 result via memcpy (bit-preserving identity; sibling of fn_80212248's s32-to-float bitcast). */ extern "C" s32 bitcastWord(s32 bits) {
     /* Bit-preserving cast: copy the argument's 32 bits into the s32 result via memcpy. */
     s32 value;
     memcpy(&value, &bits, 4);
