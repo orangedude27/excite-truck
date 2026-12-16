@@ -275,10 +275,10 @@ void loadSwfData(void *arg0, s32 arg1)
 }
 #pragma pop
 #pragma scheduling on
-s32 resetAnimState(s32 state) {
+/* Reset the SWF animator state at animState (initAnimState) and return the same handle. */ s32 resetAnimState(s32 animState) {
     // Reset the timed frame-animator state at `state` and return the same handle.
-    initAnimState((void *)state);
-    return state;
+    initAnimState((void *)animState);
+    return animState;
 }
 
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */ s32 deleteSw2MovieState(s32 object, s32 deleteFlag) {
