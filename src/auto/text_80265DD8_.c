@@ -1743,7 +1743,7 @@ extern int getActiveRacerCount(void);
 #pragma dont_inline on
 /* Returns 1 when the camera mode is one of the chase/replay modes that get the
  * crash-volume crowd cheer (modes 4, 5, 6, 8, 9 and 23); 0 otherwise. */
-int fn_80268BA4(int cameraMode) {
+int isCrowdCheerCameraMode(int cameraMode) {
     unsigned int modeBit = cameraMode - 4;
     int isCheerMode = 0;
     if (modeBit > 0x13)
@@ -2076,7 +2076,7 @@ extern void fn_80273604(void *, int);
 extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
 extern void Abend_Panic(char *, ...);
-extern int fn_80268BA4(int);
+extern int isCrowdCheerCameraMode(int);
 extern float lbl_80563CBC, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
 #pragma scheduling invalid_target
 void fn_802693F4(char *p, unsigned char *flag, int arg)
@@ -2376,7 +2376,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
   fn_80278360(p);
   *((int *) (p + 4)) = *((int *) (p + 0x10));
   *((float *) (p + 0x194)) = *((float *) (p + 0xbc));
-  if (((fn_80268BA4(*((int *) (p + 0x10))) != 0) && ((*((unsigned char *) (p + 0x138))) == 0)) && ((*((unsigned char *) (p + 0x139))) == 0))
+  if (((isCrowdCheerCameraMode(*((int *) (p + 0x10))) != 0) && ((*((unsigned char *) (p + 0x138))) == 0)) && ((*((unsigned char *) (p + 0x139))) == 0))
   {
     f31 = sCurrentGameTime;
     f29 = lbl_80563CE8 * lbl_8055C4B0;
