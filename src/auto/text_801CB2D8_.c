@@ -248,9 +248,10 @@ done:
     return;
 }
 #pragma scheduling on
-void checkAwardGate(void) {
-    /* Gate check shared by the neighbouring event dispatchers: probe the flag from isBootOption400Set,
-       and only when it is clear probe isChallengeTaskActive; no action follows either result. */
+/* Event/award gate the progress dispatchers call as (progressId, eventId, category):
+ * it evaluates the gate (boot option bit 0x400, then an active challenge sub-task) and
+ * dispatches nothing in this build. */
+void checkAwardGate(int progressId, int eventId, int category) {
     if (isBootOption400Set() == 0) {
         if (isChallengeTaskActive() != 0) return;
     }
