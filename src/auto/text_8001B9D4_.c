@@ -508,9 +508,13 @@ return_one:
 typedef void *(*FillMemFn)();
 /* memset-style wrapper: fill count bytes at dest with the byte val via the
  * low-level fill routine, then return the original dest pointer. */
-void *initRecordValueInPlaceCopy(void *dest, int val, size_t count) {
-    ((FillMemFn)initRecordValue)(dest, val, count);
-    return dest;
+void *initRecordValueInPlaceCopy(void *recordValue, s32 context, s32 flags) {
+    /* Byte-identical out-of-line copy of initRecordValueInPlace (initRecordValueInPlace).
+       Only the first three arguments are spelled out: the unprototyped call leaves
+       r6/r7 (recordSet, entryIndex) untouched, so initRecordValue still receives
+       them as the caller passed them (the cast also keeps MWCC from inlining it). */
+    ((void *(*)())initRecordValue)(recordValue, context, flags);
+    return recordValue;
 }
 
 #pragma dont_inline on
