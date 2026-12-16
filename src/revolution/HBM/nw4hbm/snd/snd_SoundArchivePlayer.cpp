@@ -887,6 +887,7 @@ SoundArchivePlayer::SeqLoadCallback::LoadData(detail::SeqSound::NotifyAsyncEndCa
     return RESULT_ASYNC;
 }
 
+// Cancels the pending sequence-load task with the given taskId.
 void SoundArchivePlayer::SeqLoadCallback::CancelLoading(u32 taskId) const {
     detail::TaskManager::GetInstance().CancelByTaskId(taskId);
 }
