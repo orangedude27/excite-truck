@@ -828,7 +828,7 @@ float fn_801B8B00(void) {
 extern int getRecordEntryCount(void);
 /* Returns a status flag word: 0x160B when the stored record count exceeds one,
  * otherwise 0x564B. */
-int fn_801B8B08(void) {
+int getDriverCountStatusWord(void) {
     int recordCount = getRecordEntryCount();
     int statusFlags;
     if (recordCount > 1) {
