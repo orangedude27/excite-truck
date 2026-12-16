@@ -805,7 +805,7 @@ void fn_80203EC0(void) {
 /* When scene state (lbl_8055ED14) equals 2 -- fn_80202BE4 is false for that value
  * -- resolve the shadow/SWL map's texture-slot record via Texture_BindShadowMap.
  * sShadowMapTexture is that map's texture-slot index. */
-void bindShadowMapTexture(void) {
+/* In the shadow-map scene state, bind the shadow/SWL map's render-target texture slot. */ void bindShadowMapTexture(void) {
     if (fn_80202BE4() == 0) {
         Texture_BindShadowMap(sShadowMapTexture);
     }
