@@ -4766,18 +4766,18 @@ extern "C" char lbl_8031F168[];
 /* Construct an nw4r::lyt::AnimTransformBasic: install the vtable at +0 and
  * zero all fields, except the animation frame at +0x10 which starts at the
  * default value held in lbl_80560E60 (0.0f). */
-extern "C" void constructAnimTransformBasic(void *self) {
+/* Construct an nw4r::lyt::AnimTransformBasic: install the vtable at +0 and zero all fields, except the animation frame at +0x10 which starts at 0.0f. */ extern "C" void constructAnimTransformBasic(void *transform) {
     f32 initialFrame = lbl_80560E60;
     char *vtable = lbl_8031F168;
     s32 zero = 0;
-    *(s32 *)((u8 *)self + 4) = zero;
-    *(s32 *)((u8 *)self + 8) = zero;
-    *(s32 *)((u8 *)self + 0xC) = zero;
-    *(f32 *)((u8 *)self + 0x10) = initialFrame;
-    *(void **)self = vtable;
-    *(s32 *)((u8 *)self + 0x14) = zero;
-    *(s32 *)((u8 *)self + 0x18) = zero;
-    *(s16 *)((u8 *)self + 0x1C) = zero;
+    *(s32 *)((u8 *)transform + 4) = zero;
+    *(s32 *)((u8 *)transform + 8) = zero;
+    *(s32 *)((u8 *)transform + 0xC) = zero;
+    *(f32 *)((u8 *)transform + 0x10) = initialFrame;
+    *(void **)transform = vtable;
+    *(s32 *)((u8 *)transform + 0x14) = zero;
+    *(s32 *)((u8 *)transform + 0x18) = zero;
+    *(s16 *)((u8 *)transform + 0x1C) = zero;
 }
 
 void nw4hbm::lyt::AnimTransformBasic::SetResource(const nw4hbm::lyt::res::AnimationBlock *resource, nw4hbm::lyt::ResourceAccessor *accessor)
