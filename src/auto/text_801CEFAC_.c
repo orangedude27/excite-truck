@@ -34,8 +34,8 @@ void fn_801CEFD4(int enabled) {
 }
 
 extern char lbl_8033807C[];
-extern char lbl_80338060[];
-#define sLogReplayStart  lbl_80338060 /* "CSReplayStartReplayPlayback" */
+extern char csReplayStartMsg[];
+#define sLogReplayStart  csReplayStartMsg /* "CSReplayStartReplayPlayback" */
 #define sLogReplayEnd    lbl_8033807C /* "CSReplayEndReplayPlayback" */
 extern void Abend_Log(char *, ...);
 #pragma scheduling invalid_target
