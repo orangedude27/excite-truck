@@ -1157,7 +1157,7 @@ extern void fn_80267EE0(void);
 extern int fn_801C5B68(void *, int);
 extern void requestJumpCamCameraMode(int, int), fn_80268E94(void *, int), fn_8020655C(void *, int);
 extern void *getRegisteredObject(int);
-extern int isPhysicsReady(void), fn_8026B734(int, float *);
+extern int isPhysicsReady(void), getJumpCamSlotValue(int, float *);
 extern float fn_801B8950(int), PSVECDotProduct(void *, void *);
 extern double __ieee754_tan(float), fabs(double);
 extern int gFrameCount;
@@ -1265,7 +1265,7 @@ void fn_802678E8(void *arg0, int arg1)
   *((float *) (((char *) arg0) + 0x34)) = __ieee754_tan(0.5f * (*((float *) (p + 0xbc))));
   if (isPhysicsReady() == 0)
   {
-    if (fn_8026B734(*((int *) (p + 0x20)), &frame.height))
+    if (getJumpCamSlotValue(*((int *) (p + 0x20)), &frame.height))
     {
       height = frame.height;
       goto set_height;

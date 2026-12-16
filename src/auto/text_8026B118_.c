@@ -317,7 +317,7 @@ void updateAllJumpCamSlots(void) {
 
 /* If slot slotIndex is active (its 'on' byte set), copy that slot's float value
  * (Ent.v at +8) into *outValue and return 1; otherwise return 0. */
-int fn_8026B734(int slotIndex, float *outValue) {
+int getJumpCamSlotValue(int slotIndex, float *outValue) {
     int offset = slotIndex << 4;
     volatile unsigned char *table = jumpCamSlotStates;
     if (table[offset] != 0) {
