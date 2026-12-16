@@ -116,13 +116,13 @@ s32 fn_802A9F90(s32 *args) {
 /* Trail-state callback (registered with id 0x11): args[0] selects a 0x108-byte
  * per-entry record in gCarEffectEntries; set that record's flag byte at 0xEC and copy
  * the low byte of args[1] into its byte at 0xF4. Returns 8 bytes of args consumed. */
-s32 stunSparkEventHandler(void *args) {
+/* Event handler (id 0x11) for the stunt-car effect state: for the entry named by payload[0], set the stun-spark trigger flag (+0xEC) and store payload[1]'s low byte (+0xF4); reports 8 payload bytes consumed. */ s32 stunSparkEventHandler(void *payload) {
     extern int gCarEffectEntries;
-    unsigned char value = *((unsigned char *)args + 4);
-    int blockOffset = *(int *)args * 0x108;
-    register unsigned char one = 1;
-    *(unsigned char *)(gCarEffectEntries + blockOffset + (s32)0xEC) = one;
-    *(unsigned char *)(gCarEffectEntries + blockOffset + (unsigned)0xF4) = value;
+    unsigned char partValue = *((unsigned char *)payload + 4);
+    int entryOffset = *(int *)payload * 0x108;
+    register unsigned char triggerFlag = 1;
+    *(unsigned char *)(gCarEffectEntries + entryOffset + (s32)0xEC) = triggerFlag;
+    *(unsigned char *)(gCarEffectEntries + entryOffset + (unsigned)0xF4) = partValue;
     return 8;
 }
 #pragma opt_propagation reset
