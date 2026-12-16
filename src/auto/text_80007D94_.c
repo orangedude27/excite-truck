@@ -29,7 +29,7 @@ extern EventNameEntry gEventNameTable[]; /* event-id/name table */
 extern const char s_cantFindEventTypeMsg[];
 extern const char lbl_80558998[1];
 extern const char s_unknownString[1];
-extern const char lbl_805589A8[1];
+extern const char kInvalidEventName[1];
 void fn_80279464(void);
 void loadMainMenuResources(void);
 void releaseValueFile(void*);
@@ -223,7 +223,7 @@ const char* getRaceEventName(s32 index) {
     return *(const char **)((u8 *)&gRaceEvents + index * 0xC);
 
 done:
-    return lbl_805589A8;
+    return kInvalidEventName;
 }
 
 /* Returns the display-string field (offset 4) of the race-event table entry selected by the caller's name lookup. */
