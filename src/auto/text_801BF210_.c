@@ -863,7 +863,7 @@ int fn_801C0454(void *arg0) {
     extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
     extern float fn_80144CC8(float);
     extern void concatTransform34(void *, void *, void *, int);
-    extern void fn_801C0D3C(void *);
+    extern void setIdentityMat3(void *);
     extern void orthonormalizeBasisInPlace(void *);
     extern float fn_801C0E44(FV3 *v);
     extern void fn_801C0E4C(void *, void *, void *);
@@ -928,7 +928,7 @@ int fn_801C0454(void *arg0) {
                 if (((float (*)(void *))fn_801C0E44)(&frame.sp100[6]) > f31) {
                     orthonormalizeBasisInPlace(&frame.sp100[0]);
                 } else {
-                    fn_801C0D3C(&frame.sp100[0]);
+                    setIdentityMat3(&frame.sp100[0]);
                 }
                 ((void (*)(void *, void *, void *))concatTransform34)(frame.sp130, (char *)arg0 + 0x230, &frame.sp100[0]);
                 {
@@ -1025,7 +1025,7 @@ int fn_801C0454(void *arg0) {
     }
 }
 /* Initialize the 3x3 matrix at out to the identity (1.0 on the diagonal, 0.0 elsewhere). */
-void fn_801C0D3C(void *out)
+void setIdentityMat3(void *out)
 {
     float *m = (float *)out;
     float zero = lbl_805628B8;
