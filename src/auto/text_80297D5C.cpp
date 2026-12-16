@@ -2791,17 +2791,12 @@ extern "C" int boostFireStartEventHandler(int *__restrict payload) {
     return 4;
 }
 #pragma dont_inline reset
-extern "C" int boostFireActivateEventHandler(int *__restrict arg0) {
-#define gTorchFireState gBoostFireEffects
-#define markSlotActive  markBoostFireSlotActive
-    /* Event handler (type 0xE) of the global torch-fire effect manager: read a
-     * slot index from the payload, set the +0x28 active flag of that 0x2C-byte
-     * slot in the global table, and report the 4 payload bytes consumed. */
-    int slotIndex = *arg0;
-    markSlotActive(gTorchFireState, (void*)slotIndex);
+/* Event 0xE handler of the boost-fire effect manager: read a slot index from
+ * the 4-byte payload, mark that slot active (+0x28) and report the payload bytes consumed. */
+extern "C" int boostFireActivateEventHandler(int *__restrict payload) {
+    int slotIndex = *payload;
+    markBoostFireSlotActive(gBoostFireEffects, (void *)slotIndex);
     return 4;
-#undef markSlotActive
-#undef gTorchFireState
 }
 
   extern "C" void setRaceEffectEntryEnabled(void*, void*, int);
