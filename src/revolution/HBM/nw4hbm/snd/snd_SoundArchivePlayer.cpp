@@ -1015,6 +1015,7 @@ detail::StrmPlayer::StrmCallback::Result SoundArchivePlayer::StrmCallback::LoadS
     return RESULT_ASYNC;
 }
 
+// Cancels the pending stream-data load task belonging to userId; userData is unused.
 void SoundArchivePlayer::StrmCallback::CancelLoading(u32 userId, u32 userData) const {
     detail::TaskManager::GetInstance().CancelByTaskId(userId);
 }
