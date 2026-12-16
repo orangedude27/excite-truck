@@ -753,15 +753,15 @@ extern "C" s32 fn_80128668(void);
 }
 
 extern s32 (*sUiFlowResultCallback)(s32 *);
-/* Copy the argument's 32 bits into an s32 result via memcpy (bit-preserving identity; sibling of fn_80212248's s32-to-float bitcast). */ extern "C" s32 bitcastWord(s32 bits) {
+/* Copy the argument's 32 bits into an s32 result via memcpy (bit-preserving identity; sibling of bitsToFloat's s32-to-float bitcast). */ extern "C" s32 bitcastWord(s32 bits) {
     /* Bit-preserving cast: copy the argument's 32 bits into the s32 result via memcpy. */
     s32 value;
     memcpy(&value, &bits, 4);
     return value;
 }
 
-#pragma dont_inline fn_80212248
-extern "C" float fn_80212248(s32 bits) {
+#pragma dont_inline bitsToFloat
+extern "C" float bitsToFloat(s32 bits) {
     /* Bit-preserving cast: reinterpret the argument's 32 bits as a float via memcpy. */
     float value;
     memcpy(&value, &bits, 4);
@@ -901,10 +901,10 @@ extern void *constructKeyBindingWidget(void *, s32, s32, s32, s32, s32);
 extern void *fn_802230A4(void *, s32, s32, s32, s32);
 extern void *ImageWidget_construct(void *, void *, s32);
 extern void *MovieWidget_construct(void *, void *, s32);
-extern f32 fn_80212248(s32);
+extern f32 bitsToFloat(s32);
 extern void *constructValueSlider(void *, void *, s32, s32, f32, f32);
-extern "C" float fn_80212248(s32);
-#pragma dont_inline fn_80212248
+extern "C" float bitsToFloat(s32);
+#pragma dont_inline bitsToFloat
 extern "C" char lbl_8055B7E0;
 extern "C" char lbl_8055B7E8;
 extern "C" char lbl_8055B7F0;
