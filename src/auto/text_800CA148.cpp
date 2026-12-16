@@ -5222,7 +5222,7 @@ extern "C" void wpadStopFastSync(void);
     }
 }
 
-extern "C" void fn_800CA234(s32 event, s32 value) {
+extern "C" void homeButtonDispatchEvent(s32 event, s32 value) {
     /* Home-button manager event hook: flag the +0x8a state for event 1, then forward the event to the callback registered at +0x1b8. */
     if (event == 1) {
         *(u8 *)((u8 *)gHomeButton + 0x8a) = 1;
