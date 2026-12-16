@@ -3089,10 +3089,10 @@ extern "C" void WaitForNamedResource(s32 resName) {
 }
 #pragma pop
 
-extern "C" s32 isResourceSetRegistered(s32 name) {
+extern "C" s32 isResourceSetRegistered(s32 dirName) {
     /* Return nonzero if a resource set with this directory name is already
        registered in the global resource-manager list (gResourceSetList). */
-    return findResourceSetByName(gResourceSetList, (const char *)name) != 0;
+    return findResourceSetByName(gResourceSetList, (const char *)dirName) != 0;
 }
 
 /* Ensures the resource named by arg0 is loaded via the external-TOC manager: locates its owning set/mount, then waits for that resource to become ready. */
