@@ -1694,7 +1694,7 @@ typedef void (*tConnOpenCb)(u8, u8, u16);
 
 void btaSysScoClose(void *arg0, void *arg1, void *arg2);
 
-void fn_80071264(void *arg0, void *arg1, void *arg2);
+void btaSysIdle(void *arg0, void *arg1, void *arg2);
 
 void btaSysBusy(void *arg0, void *arg1, void *arg2);
 
@@ -1933,7 +1933,7 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
     /* anything but a control transaction counts as traffic for power management */
     if (p_cmd[8] != HID_TRANS_CONTROL) {
         btaSysBusy((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_busy */
-        fn_80071264((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_idle */
+        btaSysIdle((void *)BTA_ID_HH, (void *)(u32)p_cb[0x15], p_cb + 8); /* bta_sys_idle */
         return;
     }
     if (p_cmd[9] == BTA_HH_CTRL_SUSPEND)
