@@ -17,16 +17,16 @@ extern char lbl_805600C8;
 extern void *gMusicDashSongCount;
 extern int fn_802EBD40(void);
 extern long gMp3Stream[];
-extern char lbl_8034E9C8[];
+extern char mp3MemoryStreamVtable[];
 __declspec(section ".rodata") extern long lbl_8034E9B0;
 __declspec(section ".data") extern char lbl_805584A0;
 extern long fn_800B7BDC(long);
 /* The game's MP3 stream source, the one object at gMp3Stream.  It plays
  * either from a VF file (openMp3StreamFile installs vtable lbl_8034E9B0) or from a
- * block of memory (openMp3StreamMemory installs lbl_8034E9C8); the four virtual slots
+ * block of memory (openMp3StreamMemory installs mp3MemoryStreamVtable); the four virtual slots
  * are close/destroy, seek, size and read(dst, size). */
 typedef struct {
-    long *vtable; /* 0x00 lbl_8034E9B0 (file) or lbl_8034E9C8 (memory) */
+    long *vtable; /* 0x00 lbl_8034E9B0 (file) or mp3MemoryStreamVtable (memory) */
     long file;    /* 0x04 VFFile handle, or the buffer to play from */
     long size;    /* 0x08 file size; the buffer's read position */
     long length;  /* 0x0C the buffer's size */
@@ -74,7 +74,7 @@ long *openMp3StreamMemory(long buffer, long length) {
     mp3StreamOpen = 1;
     if (stream != 0) {
         stream->file = buffer;
-        stream->vtable = (long *)&lbl_8034E9C8;
+        stream->vtable = (long *)&mp3MemoryStreamVtable;
         stream->length = length;
     }
     return (long *)stream;
@@ -1370,7 +1370,7 @@ fail:
     return 0;
 }
 
-/* Memory-backed MP3 stream "size" virtual (vtable slot 0x10 of lbl_8034E9C8): return the buffer's total length. */
+/* Memory-backed MP3 stream "size" virtual (vtable slot 0x10 of mp3MemoryStreamVtable): return the buffer's total length. */
 long fn_802EC370(Mp3Stream *stream) { return stream->length; }
 
 /* Reads count bytes from the stream's buffer at its current position (+8) into
