@@ -1424,9 +1424,9 @@ extern "C" s32 initTocLibSubsystem(void) {
 extern "C" void queueResourceSetTocLoad(s32);
 extern "C" void WaitForNamedResource(s32);
 /* Queue the named resource for loading, then wait until it has finished. */
-extern "C" void queueAndWaitForResourceSet(s32 resName) {
-    queueResourceSetTocLoad(resName);
-    WaitForNamedResource(resName);
+/* Queue the named resource set for loading and wait until it finishes. */ extern "C" void queueAndWaitForResourceSet(s32 setName) {
+    queueResourceSetTocLoad(setName);
+    WaitForNamedResource(setName);
 }
 
 extern "C" void releaseResourceSet(void *);
