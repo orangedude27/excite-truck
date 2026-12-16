@@ -662,7 +662,7 @@ void fn_802715C4(void *out, void *effect)
 #pragma opt_propagation reset
 extern f32 gEffectAngleMinRad;
 extern f32 gEffectAngleMaxRad;
-f32 fn_802715F0(void *effect) {
+f32 getClampedEffectAngleRadians(void *effect) {
     /* Return the effect field at +0x18 scaled by lbl_80563F4C and clamped to [gEffectAngleMaxRad, gEffectAngleMinRad]. */
     f32 scaled;
     f32 result;
@@ -986,7 +986,7 @@ float __repair_r_1;
         case 12:
         {
           float tmp[3];
-          float f = fn_802715F0(e);
+          float f = getClampedEffectAngleRadians(e);
           fn_802715C4(tmp, e);
           fn_80266A0C(o, tmp, e, f);
           break;
@@ -995,7 +995,7 @@ float __repair_r_1;
         case 0:
         {
           float tmp[3];
-          float f = fn_802715F0(e);
+          float f = getClampedEffectAngleRadians(e);
           fn_802715C4(tmp, e);
           fn_80274F74(o, tmp, f);
           break;
