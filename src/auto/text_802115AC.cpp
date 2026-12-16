@@ -2420,7 +2420,7 @@ extern "C" void showConfirmDialog(s32 headingMsg, s32 bodyMsg, s32 flag) {
     fn_80214FE0(headingMsg, bodyMsg, 0, flag);
 }
 
-extern "C" s32 isLastLayoutUnset(void) {
+/* Return TRUE when the current layout name (lbl_8055B6B0) equals the "__OOPS_NO_LAST_LAYOUT__" sentinel, i.e. no last layout is recorded. */ extern "C" s32 isLastLayoutUnset(void) {
     /* Return TRUE when the stored last-layout name matches the current layout name (case-insensitive). */
     return stricmp((const char *)kNoLastLayoutSentinel, lbl_8055B6B0) == 0;
 }
