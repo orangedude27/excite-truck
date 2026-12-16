@@ -230,7 +230,7 @@ int getCurrentCameraType(void) {
     }
 }
 #pragma pop
-int fn_80270D1C(int sourceType) {
+int getCameraSlotCategory(int sourceType) {
     /* Map a record's raw type (its +0x5C field) to a display category:
      * type 0 -> 1, type 1 -> 2, anything else -> 0. */
     switch (sourceType) {
@@ -374,7 +374,7 @@ int fn_80270EC4(void *arg0, int arg1)
       i = 0;
       while (i < cameraSlotCount)
       {
-        if (category == fn_80270D1C(*((int *) ((*((char **) record)) + 0x5C))))
+        if (category == getCameraSlotCategory(*((int *) ((*((char **) record)) + 0x5C))))
         {
           struct SortEntry *out = (struct SortEntry *) (((char *) entries) + __block_byteOffset);
           ((struct SortEntry *) (((char *) entries) + __block_byteOffset))->record = record;
@@ -1479,7 +1479,7 @@ __repair_addr = (char *)((char *)slot->def + 0xC);
     radius = *(float *)(__repair_addr);
     totalLen = *(float *)((char *)*(void **)((char *)arg1 + 0x2C) + 8);
     radiusSq = radius * radius;
-    *(int *)((char *)arg1 + 0xC) = fn_80270D1C(*(int *)((char *)slot->def + 0x5C));
+    *(int *)((char *)arg1 + 0xC) = getCameraSlotCategory(*(int *)((char *)slot->def + 0x5C));
 
     count = 0;
     two = lbl_80563F8C;
