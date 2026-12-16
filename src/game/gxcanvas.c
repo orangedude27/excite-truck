@@ -37,7 +37,7 @@ typedef struct GxCanvas {
     u8 format;
     /* 0x01 flags; fn_802C2CE8 starts a fresh canvas at 0x82.  Bit 0x4 marks
      * a canvas that must not be drawn on: the plotters return without
-     * writing, and gxCanvasBlitWhole only calls the empty fn_802DB2C8. */
+     * writing, and gxCanvasBlitWhole only calls the empty gxCanvasNoDrawHook. */
     u8 flags;
     void *pixels; /* 0x04 first pixel of the first row */
     s32 width;    /* 0x08 pixels per row */
@@ -62,7 +62,7 @@ extern s32 gxCurrentCanvas; /* the canvas the gxCanvas* routines below draw on:
  *  (rowBytes = width * 4), every other format 2-byte ones; +0x14..+0x20 is
  *  the clip rectangle gxCanvasPointInClipRect/gxCanvasClipRect test against */
 extern void gxCanvasBlitRect(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void fn_802DB2C8(void);
+extern void gxCanvasNoDrawHook(void);
 extern void gxCanvasFillRect16(s32, s32, s32, s32, u32);
 extern void gxCanvasFillRectRGBA(s32, s32, s32, s32, u32);
 extern void gxCanvasFillRectRGBA4444(s32, s32, s32, s32, u32);
@@ -931,7 +931,7 @@ void gxCanvasCopy32to16(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s3
    global canvas's no-draw flag (bit 2 at +1) suppresses drawing. */
 void gxCanvasBlitWhole(GxCanvas *canvas, s32 dstX, s32 dstY) {
     if ((((GxCanvas *)gxCurrentCanvas)->flags & 4) != 0) {
-        fn_802DB2C8();
+        gxCanvasNoDrawHook();
         return;
     }
     gxCanvasBlitRect((s32)canvas, 0, 0, canvas->width, canvas->height,
@@ -1549,7 +1549,7 @@ extern void gxCanvasCopy16to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasBlitRect32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasCopy16to32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasCopy32to16(s32,s32,s32,s32,s32,s32,s32,s32);
-extern void fn_802DB2C8(void);
+extern void gxCanvasNoDrawHook(void);
 extern void gxCanvasFillRect16(s32, s32, s32, s32, u32);
 extern void gxCanvasFillRectRGBA4444(s32, s32, s32, s32, u32);
 extern void gxCanvasFillRectRGBA(s32, s32, s32, s32, u32);

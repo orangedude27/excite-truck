@@ -41,5 +41,5 @@ void Texture_ShadowMapTraceHook(void) {}
 
 /* No-op blit hook: gxCanvasBlitWhole calls this instead of drawing when the global
    canvas's "no draw" flag (bit 2) is set; this build does nothing. */
-void fn_802DB2C8(void) {}
+void gxCanvasNoDrawHook(void) {}
 
