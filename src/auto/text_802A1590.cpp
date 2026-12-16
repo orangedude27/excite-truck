@@ -619,7 +619,7 @@ extern "C" void fn_802A1CC4(void) {
 }
 /* Destroy the effect emitter cached in gTrailEffectHandle (created earlier by
  * createParticleEffect) if one is live, then clear the global so it is not freed twice. */
-extern "C" void destroyCachedTrailEffect(void) {
+/* Destroy the particle emitter cached in gTrailEffectHandle (created by the trail spawner) if one is live, then clear the handle so it is not freed twice. */ extern "C" void destroyCachedTrailEffect(void) {
     if (gTrailEffectHandle != 0) {
         destroyEffect((void *)gTrailEffectHandle);
         gTrailEffectHandle = 0;
