@@ -2366,15 +2366,15 @@ extern "C" void *lbl_8032D1D8;
 extern "C" f32 gameYToScreenY(f32);
 extern "C" f32 sZeroDepth;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" void drawPaneQuad(void *pane) {
+/* Draw the 2D pane `pane` as an untextured quad: its rectangle x/y/width/height through the screen-space transforms, filled with its packed colour (+0x18) and placed with its coordinate mode (+0xC). */ extern "C" void drawPaneQuad(void *pane) {
     /* Draw an untextured quad from the 2D pane descriptor at `pane`: x/y/width/height, coordinate mode and draw state. */
     f32 x = *(f32 *)((u8 *)pane + 4);
     f32 y = *(f32 *)((u8 *)pane + 8);
     f32 width = *(f32 *)((u8 *)pane + 0x10);
     f32 height = *(f32 *)((u8 *)pane + 0x14);
-    s32 drawState = *(s32 *)((u8 *)pane + 0x18);
+    s32 color = *(s32 *)((u8 *)pane + 0x18);
     s32 mode = *(s32 *)((u8 *)pane + 0xC);
-    drawScreenQuad(drawState, -1, mode, x, y, width, height,
+    drawScreenQuad(color, -1, mode, x, y, width, height,
         sZeroDepth, sZeroDepth, sZeroDepth, sZeroDepth);
 }
 
