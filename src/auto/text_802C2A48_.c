@@ -83,12 +83,12 @@ void shutdownDrawAndTextureState(void) {
 }
 
 void HomeMenu_endFrame(void);
-void fn_80127468(void);
+void serviceBackgroundTasks(void);
 void fn_801279B8(void);
 void fn_802E4C18(int);
 void endFrameFlush(void) {
 #define ResetGxState HomeMenu_endFrame
-#define ResumeWaitingThread fn_80127468
+#define ResumeWaitingThread serviceBackgroundTasks
 #define TickFrameCounter fn_801279B8
 #define VmemHook fn_802E4C18
     /* End-of-frame flush: reset GX globals, wake a waiting thread, tick the
