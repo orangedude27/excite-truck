@@ -1743,7 +1743,7 @@ extern int getActiveRacerCount(void);
 #pragma dont_inline on
 /* Returns 1 when the camera mode is one of the chase/replay modes that get the
  * crash-volume crowd cheer (modes 4, 5, 6, 8, 9 and 23); 0 otherwise. */
-int isCrowdCheerCameraMode(int cameraMode) {
+/* True when the camera mode (+0x10 of the camera state) is one of the chase/replay modes 4, 5, 6, 8, 9 or 23, where the crash sound gives its level to the cheer3.sfx crowd cheer. */ int isCrowdCheerCameraMode(int cameraMode) {
     unsigned int modeBit = cameraMode - 4;
     int isCheerMode = 0;
     if (modeBit > 0x13)
