@@ -55,7 +55,7 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
 #pragma cplusplus reset
 #pragma pop
 /* Player slot of a racer vehicle: objects registered in the 8-entry object
- * table (lbl_80430830, see getRegisteredObject/fn_801795D8) carry their type at +0x1F0
+ * table (lbl_80430830, see getRegisteredObject/registerVehicleInObjectTable) carry their type at +0x1F0
  * and, for a player/racer vehicle (type 0x50), their split-screen player slot
  * in the low two bits of +0x260.  Anything that is not a racer vehicle reports
  * slot 0; the caller turns the slot into that player's 0x38-byte record
