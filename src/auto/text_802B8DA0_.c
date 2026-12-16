@@ -634,11 +634,11 @@ extern short gridCellSizeTable[];
 #pragma scheduling invalid_target
 /* Look up a power-of-two cell size for a signed grid coordinate: bias by 0x200 so it is
    nonnegative, wrap to 0..31, then read the lowest-set-bit table gridCellSizeTable. */
-int gridCellSizeForCoord(int coord) {
-    short idx;
-    idx = coord + 0x200;
-    idx %= 32;
-    return gridCellSizeTable[idx];
+/* Returns the road grid cell size for a signed grid coordinate: bias by 0x200 so it is nonnegative, wrap to 0..31, then read the lowest-set-bit cell-size table. */ int gridCellSizeForCoord(int coord) {
+    short cellIndex;
+    cellIndex = coord + 0x200;
+    cellIndex %= 32;
+    return gridCellSizeTable[cellIndex];
 }
 #pragma scheduling on
 #pragma pop
