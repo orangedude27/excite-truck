@@ -24174,7 +24174,7 @@ void rfc_set_port_state(void *, void *);
  * retry with RTC and then fall back to no flow control at all.
  * (rfc_int.h: rfc_process_rpn(tRFC_MCB *p_mcb, BOOLEAN is_command,
  *                             BOOLEAN is_request, MX_FRAME *p_frame)) */
-void rfc_process_rpn(struct tRFC_MCB *p_mcb, BOOLEAN is_command, void *is_request, MX_FRAME *p_frame) {
+/* Handle an RFCOMM Port Negotiation (RPN) command/response on a DLCI. */ void rfc_process_rpn(struct tRFC_MCB *p_mcb, BOOLEAN is_command, void *request_only, MX_FRAME *p_frame) {
     tPORT_STATE port_pars;
     tPORT_VIEW *p_port;
     tPORT_VIEW *p_rsp_port;
@@ -24190,7 +24190,7 @@ void rfc_process_rpn(struct tRFC_MCB *p_mcb, BOOLEAN is_command, void *is_reques
         PORT_PortNegInd(p_mcb, p_frame->dlci, (u8 *)&port_pars, p_frame->u.rpn.param_mask);
         return;
     }
-    if (is_command != 0 && is_request != 0) {
+    if (is_command != 0 && request_only != 0) {
         /* the peer only wants to know our parameters: send them back as a reply */
         port_pars = p_port->peer_port_pars;
         rfc_send_rpn(p_mcb, p_frame->dlci, 0, &p_port->peer_port_pars, 0);
