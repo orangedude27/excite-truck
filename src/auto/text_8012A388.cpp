@@ -1371,7 +1371,7 @@ done:
 }
 
 extern "C" void *loadResourceSetByName(const char *);
-extern "C" void fn_8012748C(s32);
+extern "C" void platExitProcess(s32);
 extern "C" const char lbl_8032AB2C[];
 extern "C" const char lbl_8032AB58[];
 #pragma push
@@ -1397,7 +1397,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
         } while (tries < 10);
         if (p == 0) {
             Abend_Log(lbl_8032AB58, arg0);
-            fn_8012748C(2);
+            platExitProcess(2);
         }
     } else ++*(s32 *)((char *)p + 0x9C);
     return p;
