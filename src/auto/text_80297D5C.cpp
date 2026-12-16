@@ -1700,7 +1700,7 @@ extern "C" void setBoostFireSlotLifetime(void *slots, void *slotIndex) {
     *(float *)((char *)slots + (int)slotIndex * 0x2C + 0x24) = onePointZero;
 }
 
-extern "C" void fn_8029A8A4(void *slots, void *slotIndex) {
+extern "C" void markBoostFireSlotActive(void *slots, void *slotIndex) {
     /* Set the +0x28 active flag of one 0x2C-byte slot in the global animation table. */
     *(unsigned char *)((char *)slots + (int)slotIndex * 0x2C + 0x28) = 1u;
 }
@@ -2793,7 +2793,7 @@ extern "C" int boostFireStartEventHandler(int *__restrict payload) {
 #pragma dont_inline reset
 extern "C" int fn_8029C054(int *__restrict arg0) {
 #define gTorchFireState gBoostFireEffects
-#define markSlotActive  fn_8029A8A4
+#define markSlotActive  markBoostFireSlotActive
     /* Event handler (type 0xE) of the global torch-fire effect manager: read a
      * slot index from the payload, set the +0x28 active flag of that 0x2C-byte
      * slot in the global table, and report the 4 payload bytes consumed. */
