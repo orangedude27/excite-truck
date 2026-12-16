@@ -5821,7 +5821,7 @@ extern void bitReverseFFTBuffer(void *);
 extern void fn_80124AD8(void *, void *);
 extern void reorderFFT16ResultFwd(void *);
 extern void fftFixed8(void *);
-extern void fn_80125098(void *);
+extern void fftRadix2Butterfly(void *);
 /* Run the forward radix-4 complex FFT over `length` floats in `samples` (in place): prepare twiddles, pick a bulk or fixed-size stage path by length, then bit-reverse the result through scratch table `ip`. */ void fftForwardTransform(register s32 length, register void *samples, register s32 ip, register s32 nw, register void *w) {
     /* Dispatches to size-specific transform/copy helpers based on element count:
      * for large counts (>0x20) computes a quarter-size, prepares data, runs one
@@ -5854,7 +5854,7 @@ extern void fn_80125098(void *);
         if (length == 8) {
             fftFixed8(samples);
         } else if (length == 4) {
-            fn_80125098(samples);
+            fftRadix2Butterfly(samples);
         }
     }
 }
@@ -5885,7 +5885,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * n == 32 and n == 16: their fixed butterfly (fn_80123E98, fn_80124AD8)
      * followed by the fixed permutation that orders it.
      * n == 8 and n == 4: a single stage of four (fftInverseFixed8) or two
-     * (fn_80125098) samples. */
+     * (fftRadix2Butterfly) samples. */
     register s32 m;
     if (count > 0x20) {
         m = count >> 2;
@@ -5913,7 +5913,7 @@ extern void fn_80122518(s32, u8 *, void *);
         if (count == 8) {
             fftInverseFixed8(data);
         } else if (count == 4) {
-            fn_80125098(data);
+            fftRadix2Butterfly(data);
         }
     }
 }
@@ -8714,7 +8714,7 @@ void fftFixed8(void *data) {
 /* Radix-2 DIF FFT butterfly (the n==4 base case): `data` holds two complex
  * samples as re/im float pairs; replace them in place with their sum (first
  * pair) and difference (second pair). */
-void fn_80125098(void *data) {
+void fftRadix2Butterfly(void *data) {
     f32 im1, re1, im0, re0;
     f32 reDiff, reSum, imDiff, imSum;
     re0 = *(f32 *)((u8 *)data + 0);
