@@ -16,12 +16,12 @@ extern void OSReport(const char *, ...);
 extern void *GXGetCurrentGXThread(void);
 extern void fn_802D3DAC(void);
 extern int __cntlzw(unsigned int);
-extern char lbl_8034C828[];
+extern char powerButtonMessage[];
 extern char powerButtonPressedFlag;
 #pragma scheduling invalid_target
 void onPowerButtonPressed(void) {
     /* Power-button callback: log the press and set the flag that drives the shutdown sequence. */
-    OSReport(lbl_8034C828);
+    OSReport(powerButtonMessage);
     powerButtonPressedFlag = 1;
 }
 #pragma scheduling on
