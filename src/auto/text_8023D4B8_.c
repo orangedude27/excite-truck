@@ -54,7 +54,7 @@ extern void *lbl_8055F190;
 extern void applyControlDefaults(void *, int, int);
 extern void refreshControlBindings(void *);
   extern void *lbl_8055F18C;
-  extern s32 fn_8023DD4C(void);
+  extern s32 resetControlDefaults(void);
   extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
   extern char gControlInfoTable[];
@@ -404,7 +404,7 @@ loop_1:
 /* Reset every configurable control to its defaults: apply the default name/value entries
    to the parent context (lbl_8055F19C), then refill the control rows in the control
    context (lbl_8055F190). */
-int fn_8023DD4C() {
+int resetControlDefaults() {
     applyControlDefaults(lbl_8055F19C, 1, 1);
     refreshControlBindings(lbl_8055F190);
 }
@@ -461,7 +461,7 @@ int __repair_literal;
     };
 
     if (lbl_8055F194 >= 0x11) {
-        fn_8023DD4C();
+        resetControlDefaults();
         return 0;
     }
 
@@ -534,7 +534,7 @@ __repair_literal = 2;
 }
 
 s32 fn_8023DFB0(void) {
-#define ResetControlsToDefaults fn_8023DD4C
+#define ResetControlsToDefaults resetControlDefaults
     /* Control-config screen command handler: reset every configurable control to its defaults, then report success. */
     ResetControlsToDefaults();
     return 0;
@@ -851,7 +851,7 @@ void fn_8023E550(int record) {
     cycleControlBindingEntry(record, -1);
 }
 
-  extern s32 fn_8023DD4C(void);
+  extern s32 resetControlDefaults(void);
   extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
   extern char gControlInfoTable[];
