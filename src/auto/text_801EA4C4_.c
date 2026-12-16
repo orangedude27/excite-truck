@@ -63,17 +63,12 @@ void initCarInfo(void) {
     *(s32 *)(carMgrInfo + 0x604) = 7;
 }
 #pragma scheduling on
-/* Tear down the car manager: free its info block and clear the two globals. */
+/* Tear down the car manager: free its info block (operator delete) and clear the
+ * allocated flag and the block pointer. */
 void destroyCarInfo(void) {
-#define freeCarInfo fn_80128668
-#define gCarInfoBlock carMgrInfo
-#define gCarInfoActive lbl_8055EB7C
-    freeCarInfo(*(s32 *)&gCarInfoBlock);
-    gCarInfoBlock = 0;
-    gCarInfoActive = 0;
-#undef gCarInfoActive
-#undef gCarInfoBlock
-#undef freeCarInfo
+    fn_80128668(carMgrInfo);
+    carMgrInfo = 0;
+    lbl_8055EB7C = 0;
 }
 
 #pragma push
