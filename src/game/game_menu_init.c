@@ -384,7 +384,7 @@ int resolveMenuEntry(const char *menuName)
         if (!resolved) MenuLog(logBase + 0x1b0, menuName);
     }
     if (resolved) {
-        fn_8020A600();
+        startMusic();
         gameDoEvent(eventIndex, entryIndex);
     } else if (selectionString[0] != '\0') {
         MenuLog(logBase + 0x1dc, selectionString);

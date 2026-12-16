@@ -95,7 +95,7 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
     if (isDirectToTrackOptionSet() == 0) {
         initPlayerGroupEventEntries();
     }
-    fn_8020A600();
+    startMusic();
 }
 
 #pragma scheduling invalid_target

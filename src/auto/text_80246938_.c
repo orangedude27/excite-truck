@@ -559,7 +559,7 @@ s32 fn_8024739C(void) {
 extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
 extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
-extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
+extern void startMusic(void), playUiSingleMovie(void), fn_80019708(void);
 extern void setActiveController(int), createNewProfile(void), fn_8024CFB4(void);
 extern void runCareerScreen(int), fn_80260954(int), launchHeadToHeadMode(void);
 extern void initLocalizedMessage(void *, const char *), resolveLocalizedMessage(void *);
@@ -616,9 +616,11 @@ s32 fn_80246AE8(void) {
     void *textPtr;
 
     lbl_8055F25C = KERNEL_GetTimeMs();
+    do {
     frame.text.unk14 = 0;
     frame.text.vtable = (s32)lbl_80343780;
     textPtr = &frame.text;
+    } while (0);
     frame.text.artSet = ArtSetGet(lbl_80343970);
     lbl_80498908[0] = 0;
     frame.menu.entries[0].type = 5;
@@ -675,7 +677,7 @@ s32 fn_80246AE8(void) {
     int priorSlot;
 
     gDemoRunning = 1;
-    fn_8020A600();  /* let the music play */
+    startMusic();  /* let the music play */
     playUiSingleMovie();  /* and show the "uisingle" movie on its own */
     goto check_a;
     for (;;) {
@@ -1396,7 +1398,7 @@ void* destroyUiGroupObject(void *object, s32 shouldDelete) {
 
 extern s32 fn_8020A640(void);
 extern s32 lbl_802FA498[5];
-extern void fn_8020A600(void);
+extern void startMusic(void);
 #pragma opt_propagation off
 #pragma cplusplus on
 extern "C" char lbl_803432B4[];
@@ -1429,7 +1431,7 @@ extern "C" char lbl_803432B4[];
     struct TextObj textElement;
     void *textPtr;
     if (fn_8020A640() == 0) {
-        fn_8020A600();
+        startMusic();
     }
     textElement.f14 = 0;
     textElement.vt = textElementVtable;
