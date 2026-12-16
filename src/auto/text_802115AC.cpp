@@ -21,7 +21,7 @@ extern "C" void UITable_WriteCell(s32, s32, s32, const char *, s32);
 extern "C" void *initTagProcessorFields(void *, const char *, const char *, s32, s32);
 extern "C" void *stringListInitNames(void *, s32 *, s32, s32);
 extern "C" s32 createSoundObject(const char *, s32);
-extern u8 lbl_8033CAE8[];
+extern u8 kNoLastLayoutSentinel[];
 extern "C" unsigned char gUiSoundGroups[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *lbl_8055B6B0;
@@ -216,7 +216,7 @@ extern "C" char hashNameFormat[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned long);
-extern u8 lbl_8033CAE8[];
+extern u8 kNoLastLayoutSentinel[];
 extern "C" s32 fn_80214E10(s32, s32, s32);
 extern "C" s32 fn_802152CC(void);
 #pragma small_data on
@@ -300,7 +300,7 @@ extern "C" s32 fn_80211678(u8 *obj) {
 extern "C" void fn_80211690(s32 arg0)
 {
   char **srow;
-  const char *base = (const char *) lbl_8033CAE8;
+  const char *base = (const char *) kNoLastLayoutSentinel;
   int drow_index;
   S12Ptr tbl;
   S3Word w3;
@@ -939,7 +939,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     s32 i;
     s32 type;
     s32 a, b, c, d;
-    register const char *strings = (const char *)lbl_8033CAE8;
+    register const char *strings = (const char *)kNoLastLayoutSentinel;
     register const char *data = (const char *)lbl_80490510;
     *(s32 *)&lbl_8055EF38 = *(s32 *)((char *)arg1 + 0x8C);
     type = *(s32 *)((char *)arg1 + 0);
@@ -1402,7 +1402,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         if (node != 0) node = (void *)constructListWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18),
-            third != 0 ? *(s32 *)((char *)third + 8) : (s32)((char *)lbl_8033CAE8 + 0x380),
+            third != 0 ? *(s32 *)((char *)third + 8) : (s32)((char *)kNoLastLayoutSentinel + 0x380),
             first != 0 ? *(s32 *)((char *)first + 8) : lbl_8055EF4C,
             second != 0 ? *(s32 *)((char *)second + 8) : lbl_8055EF24);
         results[0] = node; count = 1;
@@ -1411,7 +1411,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 20: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xB);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
-            (s32)((char *)lbl_8033CAE8 + 0x380);
+            (s32)((char *)kNoLastLayoutSentinel + 0x380);
         void *node = operatorNew(0x260, strings + 0x4B0);
         if (node != 0) node = (void *)initPanelWidget(node,
             *(s32 *)((char *)arg1 + 8) - 3,
@@ -1435,7 +1435,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 21: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xB);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
-            (s32)((char *)lbl_8033CAE8 + 0x380);
+            (s32)((char *)kNoLastLayoutSentinel + 0x380);
         void *node = operatorNew(0x260, strings + 0x4C8);
         if (node != 0) node = (void *)initPanelWidget(node,
             *(s32 *)((char *)arg1 + 8) + 0x15,
@@ -1462,7 +1462,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *node = operatorNew(0x274, lbl_8055B7D8);
         if (node != 0) node = (void *)constructKeyBindingWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
-            child != 0 ? *(s32 *)((char *)child + 0xC) : (s32)((char *)lbl_8033CAE8 + 0x4D4),
+            child != 0 ? *(s32 *)((char *)child + 0xC) : (s32)((char *)kNoLastLayoutSentinel + 0x4D4),
             child != 0 ? *(s32 *)((char *)child + 8) : (s32)((char *)data + 0x1E0), 6);
         results[0] = node; count = 1; break;
     }
@@ -1611,7 +1611,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
 #pragma paired_single reset
 void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     register void *head = *(void **)((u8 *)arg1 + 4);
-    register u8 *base = lbl_8033CAE8;
+    register u8 *base = kNoLastLayoutSentinel;
     register void *node;
     register s32 v28;
     register s32 v27;
@@ -1868,7 +1868,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     default:
         break;
     }
-    dst = lbl_8033CAE8;
+    dst = kNoLastLayoutSentinel;
     remaining = 0x64;
     goto copy_char;
 count_check:
@@ -1894,7 +1894,7 @@ copy_done:
 extern "C" s32 isSingleMovieMode(void);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" u8 lbl_8033CAE8[];
+extern "C" u8 kNoLastLayoutSentinel[];
 extern "C" s32 lbl_80490510[];
 extern "C" s32 lbl_802F9EA4[];
 extern "C" u8 lbl_8055B860;
@@ -1905,7 +1905,7 @@ extern "C" s32 loadTransitionFile(void *arg0) {
     struct MapS *map;
     s32 *values;
     s32 args[20];
-    u8 *base = lbl_8033CAE8;
+    u8 *base = kNoLastLayoutSentinel;
     if (isSingleMovieMode() == 0) {
         s32 m0, m2, m3, m4;
         Abend_Log((const char *)(base + 0x72C), arg0);
@@ -2422,7 +2422,7 @@ extern "C" void showConfirmDialog(s32 headingMsg, s32 bodyMsg, s32 flag) {
 
 extern "C" s32 isLastLayoutUnset(void) {
     /* Return TRUE when the stored last-layout name matches the current layout name (case-insensitive). */
-    return stricmp((const char *)lbl_8033CAE8, lbl_8055B6B0) == 0;
+    return stricmp((const char *)kNoLastLayoutSentinel, lbl_8055B6B0) == 0;
 }
 
 extern void *lbl_8055EF38;
@@ -2432,10 +2432,10 @@ extern "C" void* getCurrentItemIndex(void) {
     return gCurrentItemIndex;
 }
 
-extern u8 lbl_8033CAE8[];
+extern u8 kNoLastLayoutSentinel[];
 // Return the base of the layout string table, whose first entry is the "__OOPS_NO_LAST_LAYOUT__" sentinel.
 extern "C" void *getLastLayoutName(void) {
-    return lbl_8033CAE8;
+    return kNoLastLayoutSentinel;
 }
 
 /* gWidgetControlTable: 3 rows by 4 columns of widget control values in .bss,

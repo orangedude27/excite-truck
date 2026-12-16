@@ -2445,7 +2445,7 @@ extern f32 lbl_805634FC; /* 25.0f, icon width/height */
 }
 
 /* Text readout widget (0x2B4 bytes), built by constructIntTextReadout (vtable lbl_8033ECB8,
- * UI layout node type 7, alloc tag lbl_8033CAE8 + 0x44C) and by constructFloatTextReadout
+ * UI layout node type 7, alloc tag kNoLastLayoutSentinel + 0x44C) and by constructFloatTextReadout
  * (vtable lbl_8033EF68).  The base widget (constructUiWidgetBase / constructMenuTextWidget) keeps its box
  * at +0x04/+0x08 (left/top) and +0x10, the values it watches at +0x30 (stride 0x10,
  * count +0x230, added by addWidgetNotifyData), a text scroll offset at +0x244/+0x248, a draw
