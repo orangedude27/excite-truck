@@ -3,13 +3,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8000D838(void *);
-extern s32 lbl_8055E508;
+extern s32 gModuleDtorRecord;
 extern s32 lbl_8055E510;
 extern s32 lbl_8055E514;
 void fn_8019306C(void) {
-    /* Register a static-destructor record at lbl_8055E508, then initialize the
+    /* Register a static-destructor record at gModuleDtorRecord, then initialize the
      * two words following it (offsets +8 and +0xC) to 0xFFFF0000. */
-    fn_8000D838(&lbl_8055E508);
+    fn_8000D838(&gModuleDtorRecord);
     lbl_8055E510 = 0xFFFF0000;
     lbl_8055E514 = 0xFFFF0000;
 }
