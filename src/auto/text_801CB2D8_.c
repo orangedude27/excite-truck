@@ -376,7 +376,7 @@ extern char lbl_80337AC8[];
 extern char lbl_80338010[];
 extern void *operatorNew(s32, void *);
 extern s32 getContestSlotCount(void);
-extern void *fn_8001C070(void *, s32, s32, s32, s32);
+extern void *initRecordValueInPlaceCopy(void *, s32, s32, s32, s32);
 extern void *initRecordValueInPlace(void *, s32, s32, s32, s32);
 extern void initRecordValue(void *, s32, s32, s32, s32);
 extern s32 statValueIsSet(void *);
@@ -414,7 +414,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
         if (c.result) {
             item_1 = operatorNew(0x24, c.base + 0x4C);
             if (item_1) {
-                item_1 = fn_8001C070(item_1, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
+                item_1 = initRecordValueInPlaceCopy(item_1, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
             *(void **)c.result = item_1;
             *(void **)((char *)c.result + 4) = lbl_80338024;
@@ -447,7 +447,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
             if (c.best >= 0) {
                 item_2 = operatorNew(0x24, c.base + 0x4C);
                 if (item_2) {
-                    item_2 = fn_8001C070(item_2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
+                    item_2 = initRecordValueInPlaceCopy(item_2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                 }
                 *(void **)((char *)c.result + 8) = item_2;
             }
