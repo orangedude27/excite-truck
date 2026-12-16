@@ -39,7 +39,7 @@ int initializeTrackGrf(void) {
  * 24-entry cached subsystem table gEBCachedValues and frees the EB context
  * gEBSceneContext (or resets the UI subsystems when there is none).  The race's
  * WorldEndCommon (endWorldCommon) calls this while tearing the world down. */
-void fn_801FC900(void) {
+void releaseTrackGrf(void) {
 #define ReleaseTrackGrf shutdownTrackGrf
     ReleaseTrackGrf();
 #undef ReleaseTrackGrf

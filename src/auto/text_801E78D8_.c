@@ -236,7 +236,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801EFF70(void);
     extern void releaseCachedResources(void);
     extern void mrModelClearNameOverrides(void);
-    extern void fn_801FC900(void);
+    extern void releaseTrackGrf(void);
     extern void teardownTransientWorldSystems(void);
     extern void fn_8000D7F4(void *);
     extern void fn_80136768(void);
@@ -307,7 +307,7 @@ void fn_801E7C1C(long sceneData) {
     fn_801EFF70();
     releaseCachedResources();
     mrModelClearNameOverrides();
-    fn_801FC900();
+    releaseTrackGrf();
     teardownTransientWorldSystems();
     if ((unsigned char)sceneOwnedElsewhere == 0) {
         fn_8000D7F4(sceneData);
