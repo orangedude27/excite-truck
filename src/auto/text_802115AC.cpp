@@ -761,7 +761,7 @@ extern s32 (*sUiFlowResultCallback)(s32 *);
 }
 
 #pragma dont_inline bitsToFloat
-extern "C" float bitsToFloat(s32 bits) {
+/* Reinterpret the 32-bit integer argument's bits as a float via memcpy. */ extern "C" float bitsToFloat(s32 bits) {
     /* Bit-preserving cast: reinterpret the argument's 32 bits as a float via memcpy. */
     float value;
     memcpy(&value, &bits, 4);
