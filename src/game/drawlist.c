@@ -1169,9 +1169,8 @@ void DrawList_applyGlobalDirection(void) {
 }
 
 #pragma dont_inline on
-/* Set the global draw scalar gGlobalDrawScalar to value, apply it through
- * DrawList_applyGlobalDirection, and return the previous value (float analog of setLightAmbientColor). */
-/* setGlobalDrawScalar: set the global draw scalar (gGlobalDrawScalar) to value, reapply the draw direction via DrawList_applyGlobalDirection, and return the previous scalar; the float analog of setLightAmbientColor. */ float setGlobalDrawScalar(float value) {
+/* Set the global draw scalar to value, reapply the draw direction, and return the previous scalar. */
+float setGlobalDrawScalar(float value) {
     float previous = gGlobalDrawScalar;
     gGlobalDrawScalar = value;
     DrawList_applyGlobalDirection();
