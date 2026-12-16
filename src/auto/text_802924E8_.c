@@ -23,7 +23,7 @@ extern void loadTerrainChunkModels(void*, int, int, int);
 extern void releaseTerEffectModels(void*);
 extern unsigned char gChunkCache[];
 extern void fn_80292EA8(void *);
-extern void fn_80292EB4(void *);
+extern void emptyChunkCache(void *);
 extern int releaseChunkCacheRef(unsigned char *, void *);
 extern unsigned char rotationAxisTable[];
 extern float lbl_805644D8;
@@ -94,7 +94,7 @@ void fn_80292618(void) {
 
 /* Empty the global chunk cache. */
 void emptyGlobalChunkCache(void) {
-    fn_80292EB4(gChunkCache);
+    emptyChunkCache(gChunkCache);
 }
 
 #pragma cplusplus on
@@ -246,7 +246,7 @@ typedef struct ChunkCacheEntry {
 } ChunkCacheEntry;
 
 /* The cache: CHUNK_CACHE_SLOTS rows, then the number in use at +0x180
- * (fn_80292EA8/fn_80292EB4 clear it, clearChunkCache/emptyGlobalChunkCache build and drop it). */
+ * (fn_80292EA8/emptyChunkCache clear it, clearChunkCache/emptyGlobalChunkCache build and drop it). */
 #define CHUNK_CACHE_SLOTS 16
 typedef struct ChunkCache {
     ChunkCacheEntry entry[CHUNK_CACHE_SLOTS];  /* +0x00 */
@@ -512,7 +512,7 @@ void fn_80292EA8(void *cache) {
     ((ChunkCache *)cache)->count = 0;
 }
 
-void fn_80292EB4(void *cache) {
+void emptyChunkCache(void *cache) {
     /* Empty the chunk cache by resetting its in-use count to zero (see ChunkCache.count). */
     ((ChunkCache *)cache)->count = 0;
 }
