@@ -67,7 +67,7 @@ void fn_80273AA4(PoolRecord *record) {
     record->state = 0;
 }
 #pragma scheduling on
-int fn_80273ABC(int object) {
+int newCameraTypeRecord(int object) {
     /* Pool constructor callback: initialize the object in place via initCameraTypeRecord, then return it. */
     initCameraTypeRecord();
     return object;
@@ -549,6 +549,13 @@ void fn_802749FC(void *arg0, void *arg1)
 {
 #pragma opt_common_subs off
   extern float PSVECDotProduct(float *, float *);
+  struct MtxWords { unsigned int word[12]; };
+  struct TransformObj {
+    unsigned char pad0[0x58];
+    struct MtxWords mtx;
+    unsigned char pad1[0x38];
+    struct MtxWords srcMtx;
+  };
   struct 
   {
     int sp8;
@@ -560,171 +567,173 @@ void fn_802749FC(void *arg0, void *arg1)
     float pad[2];
     float sp48[3];
   } local;
-  unsigned int m11;
-  unsigned int m10;
-  unsigned int m9;
-  unsigned int m8;
-  unsigned int m7;
-  unsigned int m6;
-  unsigned int m5;
-  unsigned int m4;
-  unsigned int m3;
-  unsigned int m2;
-  unsigned int m1;
-  unsigned int m0;
-  float temp_f0;
   float temp_f0_2;
   float temp_f0_3;
   float temp_f1;
   float temp_f1_2;
-  float temp_f1_3;
   float temp_f2;
   float temp_f2_2;
-  float temp_f2_3;
   float temp_f3;
   float temp_f3_3;
   float temp_f3_4;
   float temp_f4;
   float temp_f5;
-  float temp_f6;
   float temp_f3_2;
-  float temp_f6_2;
-  float temp_f7;
   float temp_f7_2;
   float temp_f8;
   float var_f3;
   float var_f5;
-  if (((int) (*((unsigned char *) (((char *) arg0) + 0x138)))) != 0)
+
+  if (*(unsigned char *)((char *)arg0 + 0x138) != 0)
   {
-    float zero = lbl_80563FAC;
-    float one = lbl_80563FB0;
-    *((float *) (((char *) arg0) + 0x28)) = one;
-    *((float *) (((char *) arg0) + 0x2C)) = zero;
-    *((float *) (((char *) arg0) + 0x30)) = one;
-    *((float *) (((char *) arg0) + 0x34)) = one;
-    *((float *) (((char *) arg0) + 0x38)) = one;
-    *((float *) (((char *) arg0) + 0x3C)) = one;
+    *(float *)((char *)arg0 + 0x28) = 0.0f;
+    *(float *)((char *)arg0 + 0x2C) = 1.0f;
+    *(float *)((char *)arg0 + 0x30) = 0.0f;
+    *(float *)((char *)arg0 + 0x34) = 0.0f;
+    *(float *)((char *)arg0 + 0x38) = 0.0f;
+    *(float *)((char *)arg0 + 0x3C) = 0.0f;
   }
-  m0 = *((volatile unsigned int *) (((char *) arg0) + 0xC0));
-  m1 = *((volatile unsigned int *) (((char *) arg0) + 0xC4));
-  m2 = *((volatile unsigned int *) (((char *) arg0) + 0xC8));
-  m3 = *((volatile unsigned int *) (((char *) arg0) + 0xCC));
-  m4 = *((volatile unsigned int *) (((char *) arg0) + 0xD0));
-  m5 = *((volatile unsigned int *) (((char *) arg0) + 0xD4));
-  m6 = *((volatile unsigned int *) (((char *) arg0) + 0xD8));
-  m7 = *((volatile unsigned int *) (((char *) arg0) + 0xDC));
-  m8 = *((volatile unsigned int *) (((char *) arg0) + 0xE0));
-  m9 = *((volatile unsigned int *) (((char *) arg0) + 0xE4));
-  m10 = *((volatile unsigned int *) (((char *) arg0) + 0xE8));
-  m11 = *((volatile unsigned int *) (((char *) arg0) + 0xEC));
-  *((unsigned int *) (((char *) arg0) + 0x58)) = m0;
-  *((unsigned int *) (((char *) arg0) + 0x5C)) = m1;
-  *((unsigned int *) (((char *) arg0) + 0x60)) = m2;
-  *((unsigned int *) (((char *) arg0) + 0x64)) = m3;
-  *((unsigned int *) (((char *) arg0) + 0x68)) = m4;
-  *((unsigned int *) (((char *) arg0) + 0x6C)) = m5;
-  *((unsigned int *) (((char *) arg0) + 0x70)) = m6;
-  *((unsigned int *) (((char *) arg0) + 0x74)) = m7;
-  *((unsigned int *) (((char *) arg0) + 0x78)) = m8;
-  *((unsigned int *) (((char *) arg0) + 0x7C)) = m9;
-  *((unsigned int *) (((char *) arg0) + 0x80)) = m10;
-  *((unsigned int *) (((char *) arg0) + 0x84)) = m11;
-  if ((&local.sp30[0]) == arg1)
+
+  ((struct TransformObj *)arg0)->mtx = ((struct TransformObj *)arg0)->srcMtx;
+
   {
-    temp_f6 = *((float *) (((char *) arg1) + 4));
-    temp_f0 = *((float *) (((char *) arg1) + 0));
-    temp_f7 = *((float *) (((char *) arg1) + 8));
-    local.sp30[0] = (temp_f7 * (*((float *) ((char *) (((char *) arg0) + 0x70))))) + ((temp_f0 * (*((float *) ((char *) (((char *) arg0) + 0x58))))) + (temp_f6 * (*((float *) ((char *) (((char *) arg0) + 0x64))))));
-    local.sp30[1] = (temp_f7 * (*((float *) ((char *) (((char *) arg0) + 0x74))))) + ((temp_f0 * (*((float *) ((char *) (((char *) arg0) + 0x5C))))) + (temp_f6 * (*((float *) ((char *) (((char *) arg0) + 0x68))))));
-    local.sp30[2] = (temp_f7 * (*((float *) ((char *) (((char *) arg0) + 0x78))))) + ((temp_f0 * (*((float *) ((char *) (((char *) arg0) + 0x60))))) + (temp_f6 * (*((float *) ((char *) (((char *) arg0) + 0x6C))))));
+    float *result = &local.sp30[0];
+    float *vector = (float *)arg1;
+    if (result == vector)
+    {
+      float m00, m01, m02, m10, m11, m20, m21, m12, m22;
+      float o0, o1, o2;
+      float x = vector[0], y = vector[1], z = vector[2];
+      m10 = *(float *)((char *)arg0 + 0x64);
+      m00 = *(float *)((char *)arg0 + 0x58);
+      m11 = *(float *)((char *)arg0 + 0x68);
+      m01 = *(float *)((char *)arg0 + 0x5C);
+      m12 = *(float *)((char *)arg0 + 0x6C);
+      m02 = *(float *)((char *)arg0 + 0x60);
+      m20 = *(float *)((char *)arg0 + 0x70);
+      m21 = *(float *)((char *)arg0 + 0x74);
+      m22 = *(float *)((char *)arg0 + 0x78);
+      o0 = z * m20 + (x * m00 + y * m10);
+      o1 = z * m21 + (x * m01 + y * m11);
+      o2 = z * m22 + (x * m02 + y * m12);
+      result[0] = o0;
+      result[1] = o1;
+      result[2] = o2;
+    }
+    else
+    {
+      float m00, m01, m02, m10, m11, m12, m20, m21, m22;
+      m10 = *(float *)((char *)arg0 + 0x64);
+      m00 = *(float *)((char *)arg0 + 0x58);
+      m20 = *(float *)((char *)arg0 + 0x70);
+      result[0] = vector[2] * m20 + (vector[0] * m00 + vector[1] * m10);
+      m11 = *(float *)((char *)arg0 + 0x68);
+      m01 = *(float *)((char *)arg0 + 0x5C);
+      m21 = *(float *)((char *)arg0 + 0x74);
+      result[1] = vector[2] * m21 + (vector[0] * m01 + vector[1] * m11);
+      m12 = *(float *)((char *)arg0 + 0x6C);
+      m02 = *(float *)((char *)arg0 + 0x60);
+      m22 = *(float *)((char *)arg0 + 0x78);
+      result[2] = vector[2] * m22 + (vector[0] * m02 + vector[1] * m12);
+    }
   }
-  else
-  {
-    local.sp30[0] = ((*((float *) (((char *) arg1) + 8))) * (*((float *) ((char *) (((char *) arg0) + 0x70))))) + (((*((float *) (((char *) arg1) + 0))) * (*((float *) ((char *) (((char *) arg0) + 0x58))))) + ((*((float *) (((char *) arg1) + 4))) * (*((float *) ((char *) (((char *) arg0) + 0x64))))));
-    local.sp30[1] = ((*((float *) (((char *) arg1) + 8))) * (*((float *) ((char *) (((char *) arg0) + 0x74))))) + (((*((float *) (((char *) arg1) + 0))) * (*((float *) ((char *) (((char *) arg0) + 0x5C))))) + ((*((float *) (((char *) arg1) + 4))) * (*((float *) ((char *) (((char *) arg0) + 0x68))))));
-    local.sp30[2] = ((*((float *) (((char *) arg1) + 8))) * (*((float *) ((char *) (((char *) arg0) + 0x78))))) + (((*((float *) (((char *) arg1) + 0))) * (*((float *) ((char *) (((char *) arg0) + 0x60))))) + ((*((float *) (((char *) arg1) + 4))) * (*((float *) ((char *) (((char *) arg0) + 0x6C))))));
-  }
-  *((float *) ((char *) (((char *) arg0) + 0x7C))) = (float) ((*((float *) ((char *) (((char *) arg0) + 0x7C)))) + local.sp30[0]);
-  *((float *) ((char *) (((char *) arg0) + 0x80))) = (float) ((*((float *) ((char *) (((char *) arg0) + 0x80)))) + local.sp30[1]);
-  *((float *) ((char *) (((char *) arg0) + 0x84))) = (float) ((*((float *) ((char *) (((char *) arg0) + 0x84)))) + local.sp30[2]);
+
+  *(float *)((char *)arg0 + 0x7C) += local.sp30[0];
+  *(float *)((char *)arg0 + 0x80) += local.sp30[1];
+  *(float *)((char *)arg0 + 0x84) += local.sp30[2];
+
   local.sp8 = 0;
-  if (((signed char) lbl_8055F584) == 0)
+  if ((signed char)lbl_8055F584 == 0)
   {
-    temp_f0_2 = (float) cos(lbl_80563FB8);
+    temp_f0_2 = (float)cos(lbl_80563FB8);
     lbl_8055F584 = 1;
     lbl_8055F580 = temp_f0_2;
   }
-  if (queryGroundPosAtXZ(((char *) (*((void **) (((char *) arg0) + 0x140)))) + 0x6C, &local.sp3C, &local.sp48[0], &local.sp8, *((float *) ((char *) (((char *) arg0) + 0xE4))), *((float *) ((char *) (((char *) arg0) + 0xEC)))) == 0)
+
+  if (queryGroundPosAtXZ(*(char **)((char *)arg0 + 0x140) + 0x6C, &local.sp3C, &local.sp48[0], &local.sp8, *(float *)((char *)arg0 + 0xE4), *(float *)((char *)arg0 + 0xEC)) == 0)
   {
-    local.sp48[0] = *((float *) (((char *) arg0) + 0xCC));
-    local.sp48[1] = *((float *) (((char *) arg0) + 0xD0));
-    local.sp48[2] = *((float *) (((char *) arg0) + 0xD4));
+    local.sp48[0] = *(float *)((char *)arg0 + 0xCC);
+    local.sp48[1] = *(float *)((char *)arg0 + 0xD0);
+    local.sp48[2] = *(float *)((char *)arg0 + 0xD4);
   }
   else
   {
-    temp_f0_3 = (PSVECDotProduct(&local.sp48[0], (float *) (((unsigned int) arg0) + 0xCC)) - lbl_8055F580) / (lbl_80563FAC - lbl_8055F580);
-    var_f5 = lbl_80563FB0;
-    var_f5 = (var_f5 > temp_f0_3) ? (var_f5) : (temp_f0_3);
+    temp_f0_3 = (PSVECDotProduct(&local.sp48[0], (float *)((char *)arg0 + 0xCC)) - lbl_8055F580) / (1.0f - lbl_8055F580);
+    var_f5 = 0.0f;
+    var_f5 = (var_f5 > temp_f0_3) ? var_f5 : temp_f0_3;
     temp_f4 = local.sp48[0] * var_f5;
     temp_f3 = local.sp48[1] * var_f5;
     temp_f2 = local.sp48[2] * var_f5;
     local.sp48[0] = temp_f4;
-    temp_f1 = lbl_80563FAC - var_f5;
+    temp_f1 = 1.0f - var_f5;
     local.sp48[1] = temp_f3;
     local.sp48[2] = temp_f2;
-    local.sp48[0] = temp_f4 + ((*((float *) (((char *) arg0) + 0xCC))) * temp_f1);
-    local.sp48[1] = temp_f3 + ((*((float *) (((char *) arg0) + 0xD0))) * temp_f1);
-    local.sp48[2] = temp_f2 + ((*((float *) (((char *) arg0) + 0xD4))) * temp_f1);
+    local.sp48[0] = temp_f4 + (*(float *)((char *)arg0 + 0xCC) * temp_f1);
+    local.sp48[1] = temp_f3 + (*(float *)((char *)arg0 + 0xD0) * temp_f1);
+    local.sp48[2] = temp_f2 + (*(float *)((char *)arg0 + 0xD4) * temp_f1);
   }
-  if (((int) (*((unsigned char *) (((char *) arg0) + 0x138)))) != 0)
+
+  if (*(unsigned char *)((char *)arg0 + 0x138) != 0)
   {
-    var_f3 = lbl_80563FB0;
+    var_f3 = 0.0f;
   }
   else
   {
-    var_f3 = lbl_80563FDC;
+    var_f3 = 0.9f;
   }
-  temp_f5 = (*((float *) ((char *) (((char *) arg0) + 0x28)))) * var_f3;
-  temp_f8 = (*((float *) ((char *) (((char *) arg0) + 0x2C)))) * var_f3;
-  temp_f7_2 = (*((float *) ((char *) (((char *) arg0) + 0x30)))) * var_f3;
-  *((float *) (((char *) arg0) + 0x28)) = temp_f5;
-  var_f3 = lbl_80563FAC - var_f3;
-  *((float *) (((char *) arg0) + 0x2C)) = temp_f8;
-  *((float *) (((char *) arg0) + 0x30)) = temp_f7_2;
+  temp_f5 = *(float *)((char *)arg0 + 0x28) * var_f3;
+  temp_f8 = *(float *)((char *)arg0 + 0x2C) * var_f3;
+  temp_f7_2 = *(float *)((char *)arg0 + 0x30) * var_f3;
+  *(float *)((char *)arg0 + 0x28) = temp_f5;
+  var_f3 = 1.0f - var_f3;
+  *(float *)((char *)arg0 + 0x2C) = temp_f8;
+  *(float *)((char *)arg0 + 0x30) = temp_f7_2;
   temp_f3_2 = temp_f5 + (local.sp48[0] * var_f3);
-  *((float *) (((char *) arg0) + 0x28)) = temp_f3_2;
+  *(float *)((char *)arg0 + 0x28) = temp_f3_2;
   temp_f3_3 = temp_f8 + (local.sp48[1] * var_f3);
-  *((float *) (((char *) arg0) + 0x2C)) = temp_f3_3;
-  temp_f3_4 = local.sp48[2] * var_f3;
-  *((float *) (((char *) arg0) + 0x64)) = (float) ((temp_f3_2 * lbl_80563FC4) + ((*((float *) (((char *) arg0) + 0xCC))) * lbl_80563FC4));
-  *((float *) (((char *) arg0) + 0x68)) = (float) ((temp_f3_3 * lbl_80563FC4) + ((*((float *) (((char *) arg0) + 0xD0))) * lbl_80563FC4));
-  temp_f2_2 = temp_f7_2 + temp_f3_4;
-  temp_f1_2 = temp_f2_2 * lbl_80563FC4;
-  *((float *) (((char *) arg0) + 0x30)) = temp_f2_2;
-  *((float *) (((char *) arg0) + 0x6C)) = (float) (temp_f1_2 + ((*((float *) (((char *) arg0) + 0xD4))) * lbl_80563FC4));
-  PSVECCrossProduct((char *) (((char *) arg0) + 0x64), (char *) (((char *) arg0) + 0x70), (char *) (((char *) arg0) + 0x58));
-  PSVECCrossProduct((void *) (((unsigned int) arg0) + 0x58), (void *) (((unsigned int) arg0) + 0x64), (void *) (((unsigned int) arg0) + 0x70));
-  local.spC[0] = *((float *) ((char *) (((char *) arg0) + 0x58)));
-  local.spC[1] = *((float *) ((char *) (((char *) arg0) + 0x5C)));
-  local.spC[2] = *((float *) ((char *) (((char *) arg0) + 0x60)));
-  temp_f2_3 = *((float *) ((char *) (((char *) arg0) + 0x78)));
-  temp_f1_3 = *((float *) ((char *) (((char *) arg0) + 0x74)));
-  local.sp24[0] = *((float *) ((char *) (((char *) arg0) + 0x70)));
-  local.sp24[1] = temp_f1_3;
-  local.sp24[2] = temp_f2_3;
+  *(float *)((char *)arg0 + 0x2C) = temp_f3_3;
+  temp_f2_2 = temp_f7_2 + (local.sp48[2] * var_f3);
+  *(float *)((char *)arg0 + 0x30) = temp_f2_2;
+  *(float *)((char *)arg0 + 0x64) = (temp_f3_2 / 2.0f) + (*(float *)((char *)arg0 + 0xCC) / 2.0f);
+  *(float *)((char *)arg0 + 0x68) = (temp_f3_3 / 2.0f) + (*(float *)((char *)arg0 + 0xD0) / 2.0f);
+  *(float *)((char *)arg0 + 0x6C) = (temp_f2_2 / 2.0f) + (*(float *)((char *)arg0 + 0xD4) / 2.0f);
+
+  PSVECCrossProduct((char *)arg0 + 0x64, (char *)arg0 + 0x70, (char *)arg0 + 0x58);
+  PSVECCrossProduct((char *)arg0 + 0x58, (char *)arg0 + 0x64, (char *)arg0 + 0x70);
+
+  {
+    float x, y, z;
+    z = *(float *)((char *)arg0 + 0x60);
+    y = *(float *)((char *)arg0 + 0x5C);
+    x = *(float *)((char *)arg0 + 0x58);
+    local.spC[0] = x;
+    local.spC[1] = y;
+    local.spC[2] = z;
+  }
+  {
+    float x2, y2, z2;
+    z2 = *(float *)((char *)arg0 + 0x78);
+    y2 = *(float *)((char *)arg0 + 0x74);
+    x2 = *(float *)((char *)arg0 + 0x70);
+    local.sp24[0] = x2;
+    local.sp24[1] = y2;
+    local.sp24[2] = z2;
+  }
+
   PSVECCrossProduct(&local.sp24[0], &local.spC[0], &local.sp18[0]);
   PSVECNormalize(&local.spC[0], &local.spC[0]);
   PSVECNormalize(&local.sp18[0], &local.sp18[0]);
   PSVECCrossProduct(&local.spC[0], &local.sp18[0], &local.sp24[0]);
-  *((float *) (((char *) arg0) + 0x58)) = local.spC[0];
-  *((float *) (((char *) arg0) + 0x5C)) = local.spC[1];
-  *((float *) (((char *) arg0) + 0x60)) = local.spC[2];
-  *((float *) (((char *) arg0) + 0x64)) = local.sp18[0];
-  *((float *) (((char *) arg0) + 0x68)) = local.sp18[1];
-  *((float *) (((char *) arg0) + 0x6C)) = local.sp18[2];
-  *((float *) (((char *) arg0) + 0x70)) = local.sp24[0];
-  *((float *) (((char *) arg0) + 0x74)) = local.sp24[1];
-  *((float *) (((char *) arg0) + 0x78)) = local.sp24[2];
+
+  *(float *)((char *)arg0 + 0x58) = local.spC[0];
+  *(float *)((char *)arg0 + 0x5C) = local.spC[1];
+  *(float *)((char *)arg0 + 0x60) = local.spC[2];
+  *(float *)((char *)arg0 + 0x64) = local.sp18[0];
+  *(float *)((char *)arg0 + 0x68) = local.sp18[1];
+  *(float *)((char *)arg0 + 0x6C) = local.sp18[2];
+  *(float *)((char *)arg0 + 0x70) = local.sp24[0];
+  *(float *)((char *)arg0 + 0x74) = local.sp24[1];
+  *(float *)((char *)arg0 + 0x78) = local.sp24[2];
 }
 #pragma pop
 extern float lbl_80563FA8;
