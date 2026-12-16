@@ -1333,7 +1333,7 @@ void flagSpuReset(void) {
 /* SPU reset callback registered with KERNEL_AddResetCallback: on a real reset
  * notification, invoke the routine that flags the SPU to reset itself. Always
  * returns 0. */
-int spuResetCallback(int resetRequest) {
+/* SPU reset callback (registered with KERNEL_AddResetCallback): on a KERNEL_RESET_NOTIFY it invokes flagSpuReset to flag the SPU for re-init; always returns 0. */ int spuResetCallback(int resetRequest) {
     if (resetRequest == KERNEL_RESET_NOTIFY) {
         callCallbackIfSet(flagSpuReset);
     }
