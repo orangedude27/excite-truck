@@ -2496,7 +2496,7 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void Update();
 };
-extern "C" void fn_801BEAEC(s32, s32, void*);
+extern "C" void getCornerPosition(s32, s32, void*);
 extern "C" void fn_801BEB44(s32, s32, void*, f32*);
 struct Fn801A4548Hdr { s32 count; u8* list; s32 count2; u8* shorts; s32 unk10; void* fn; };
 static inline void Fn801A4548Swap2(u8* q) {
@@ -3744,7 +3744,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                     f32 eps = lbl_805622D8;
                     do {
                         f32 *bm;
-                        fn_801BEAEC(e, k, &corner);
+                        getCornerPosition(e, k, &corner);
                         bm = *(f32 **)(other + 0xC);
                         q.x = corner.x - bm[9];
                         q.y = corner.y - bm[10];
@@ -3867,7 +3867,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             s32 k = 0;
             f32 scale = lbl_805623B8;
             do {
-                fn_801BEAEC(e, k, &polyPoint);
+                getCornerPosition(e, k, &polyPoint);
                 size.x = *(f32 *)(obj + 0x3C) * scale;
                 size.y = *(f32 *)(obj + 0x40) * scale;
                 size.z = *(f32 *)(obj + 0x44) * scale;
@@ -3908,7 +3908,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             f32 zero = lbl_805622D4;
             push = lbl_805623BC;
             do {
-                fn_801BEAEC(e, k, &tmp);
+                getCornerPosition(e, k, &tmp);
                 ((u32 *)&v)[0] = ((u32 *)&tmp)[0];
                 ((u32 *)&v)[1] = ((u32 *)&tmp)[1];
                 ((u32 *)&v)[2] = ((u32 *)&tmp)[2];
@@ -3981,7 +3981,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             f32 one = s_floatOne;                      /* 1.0f */
             f32 minDist = lbl_805622D4;                  /* 0.001f: what counts as a hit */
             do {
-                fn_801BEAEC(body, k, &corner);           /* where corner k is this frame */
+                getCornerPosition(body, k, &corner);           /* where corner k is this frame */
                 Vec v = corner;
                 v.x += *(f32*)(carObj + 0x48) * one;        /* dragged along by the car's velocity */
                 v.y += *(f32*)(carObj + 0x4C) * one;

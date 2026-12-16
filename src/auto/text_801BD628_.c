@@ -589,7 +589,7 @@ void fn_801BE400(int index, float *m, float scale)
 #pragma opt_propagation off
 /* Copy the 3-vector at offset 0x40 of orientation entry csList[slot][entry]
  * into the caller's output vector. */
-void fn_801BEAEC(int slot, int entry, void *out) {
+void getCornerPosition(int slot, int entry, void *out) {
     float *p;
     float x, y, z;
     p = (float *)(slot * 0x1F0 + csRecords); /* csList */
