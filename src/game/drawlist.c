@@ -115,7 +115,7 @@ extern void fn_802CC60C(void);
 extern void HomeMenu_beginFrame(void);
 extern int gCurrentModelColor;
 extern void gxSetFogColor(unsigned char, unsigned char, unsigned char);
-extern float lbl_8055FC38;
+extern float gCameraNearClip;
 extern float lbl_8055FC3C;
 extern float lbl_8055FC40;
 extern float lbl_804C144C[3];
@@ -685,7 +685,7 @@ void fn_802C8E70(const float *arg0, float *arg1)
   ry = (dz * m[5]) + (ry = (dx * ((0, m[3]))) + ((0, dy * m[4])));
   rz = (dz * m[8]) + (rz = (dy * m[7]) + (dx * m[6]));
   arg1[0] = rx; arg1[1] = ry; arg1[2] = rz;
-  limit = (lbl_8055FC38 > rz) ? (lbl_8055FC38) : (rz);
+  limit = (gCameraNearClip > rz) ? (gCameraNearClip) : (rz);
   sy = (scale = lbl_80564EF8 / (lbl_8055FC44 * limit)) * (-arg1[1]); 
   v1 = lbl_80564EF8 + (scale * arg1[0]); v2 = lbl_80564EF8 + (lbl_8055FC6C * sy);
   arg1[0] = ((float) (((int) lbl_8055FC5C) & 0xFF)) + ((lbl_80564F18 * ((float) ((int) lbl_8055FC64))) * v1);
@@ -696,7 +696,7 @@ void fn_802C8E70(const float *arg0, float *arg1)
 float fn_802C8FEC(void) { return lbl_8055FC6C; }
 
 extern float s_floatEpsilon[];
-extern float lbl_8055FC38, lbl_8055FC3C;
+extern float gCameraNearClip, lbl_8055FC3C;
 #pragma scheduling on
 int fn_802C8FF4(float *arg0, float arg1) {
     float x;
@@ -705,7 +705,7 @@ int fn_802C8FF4(float *arg0, float arg1) {
     int result = 0;
 
     z = arg0[2];
-    if (z > lbl_8055FC38 + (*(float *)&s_floatEpsilon) &&
+    if (z > gCameraNearClip + (*(float *)&s_floatEpsilon) &&
         z < lbl_8055FC3C - (*(float *)&s_floatEpsilon)) {
         x = arg0[0];
         if (x >= (float)(int)lbl_8055FC5C - arg1 &&
@@ -840,7 +840,7 @@ extern float lbl_80564F20, lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
 /* Test whether a 3D point lies inside the current view volume, optionally reporting a status byte and the point's view-space depth. */
 /* Test whether a 3D point lies inside the current view volume, optionally reporting a status byte and the point's view-space depth. */ int isPointInViewVolume(const float *position, unsigned char *status, float *depth, float tolerance) {
 #define gViewMatrix        lbl_804C1410
-#define gNearClip          lbl_8055FC38
+#define gNearClip          gCameraNearClip
 #define gFarClip           lbl_8055FC3C
 #define gRightSlope        lbl_8055FC44
 #define gUpSlope           lbl_8055FC50
@@ -926,7 +926,7 @@ int isPointInViewVolumeNoStatus(void *position, float tolerance) {
 #pragma dont_inline off
 extern int fn_802C9638(void *, unsigned char *, float);
 extern void setCameraProjection(float, float, float);
-extern float lbl_8055FC38;
+extern float gCameraNearClip;
 extern float lbl_8055FC3C;
 extern float lbl_8055FC40;
 extern float lbl_804C144C[];
@@ -940,7 +940,7 @@ extern void gxSetProjectionParams(float, float, float, float);
 #pragma scheduling invalid_target
 void scaleClipPlanes(float scale) {
 #define gViewBackup lbl_804C144C
-#define gNearClip   lbl_8055FC38
+#define gNearClip   gCameraNearClip
 #define gFarClip    lbl_8055FC3C
     /* Scale the current near/far clip planes by a factor, back up the originals
        in the view backup triple, then reapply the projection. */
@@ -972,7 +972,7 @@ void DrawList_reapplyProjection(void) {
 /* Save the current near/far planes and field of view into the 3-float vector
  * at out, then apply the caller's new values through setCameraProjection. */
 void *DrawList_saveProjection(void *out) {
-#define gNearClip lbl_8055FC38
+#define gNearClip gCameraNearClip
 #define gFarClip  lbl_8055FC3C
 #define gFov      lbl_8055FC40
     ((float *)out)[0] = gNearClip;
@@ -1013,7 +1013,7 @@ extern int setTexelScale();
 #pragma processor 750
 /* Apply near/far/FOV inputs and recompute derived camera projection angles and slopes. */ void setCameraProjection(float nearClip, float farClip, float fov) {
 #define gViewBackup  lbl_804C144C
-#define gNearClip    lbl_8055FC38
+#define gNearClip    gCameraNearClip
 #define gFarClip     lbl_8055FC3C
 #define gFov         lbl_8055FC40
 #define gViewAngle   lbl_8055FC4C
@@ -1105,7 +1105,7 @@ extern int setTexelScale();
 #pragma pop
 /* Aliases for the view/projection parameters maintained by setCameraProjection. */
 #define sTangent lbl_8055FC44
-#define sViewX   lbl_8055FC38
+#define sViewX   gCameraNearClip
 #define sViewY   lbl_8055FC3C
 #define sSine    lbl_8055FC48
 /* DrawList: copy the current projection tangent, view X/Y and view-angle sine into the output floats. */ void DrawList_getViewParams(float *outTan, float *outViewX, float *outViewY, float *outSin) {
@@ -1249,7 +1249,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
     #define gRoundBias lbl_80564F18
     #define sScaleX lbl_8055D020
     #define sScaleY lbl_8055D024
-    #define gNearClip lbl_8055FC38
+    #define gNearClip gCameraNearClip
     #define gFarClip lbl_8055FC3C
     #define gHalfPi lbl_80564F28
     int sideBarWidth;
