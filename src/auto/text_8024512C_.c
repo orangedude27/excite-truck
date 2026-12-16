@@ -28,7 +28,7 @@ extern void __register_global_object(void *, void *, void *);
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
-void fn_8024512C(void) {
+void initSaveInterface(void) {
     fn_8000D838(lbl_8055F238);
     lbl_80498890[0] = 0;
     lbl_80498890[2] = 0;
