@@ -1449,22 +1449,22 @@ extern "C" s32 bindRequestToDevice(void *device, s32 request) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" s32 copyDriverInfoRecord(s32 device, void *info) {
+/* Copy the device driver's five-word info record (device+0x18..+0x28) into the caller's VFiPFDeviceInfo; volatile reads and declaration order are kept because the match depends on them. */ extern "C" s32 copyDriverInfoRecord(s32 deviceRec, void *pInfo) {
     /* Copy the device driver's five-word info record into *info (VFiPFDeviceInfo):
      * word0/word1/word2, then flags and the value handed back to the device.
      * Volatile loads keep the word order; declaration order fixes the registers. */
     u32 word1; u32 word0;
-    word0 = *(volatile u32 *)((u8 *)device + 0x18);
-    word1 = *(volatile u32 *)((u8 *)device + 0x1C);
-    *(u32 *)((u8 *)info + 0x0) = word0;
-    *(u32 *)((u8 *)info + 0x4) = word1;
+    word0 = *(volatile u32 *)((u8 *)deviceRec + 0x18);
+    word1 = *(volatile u32 *)((u8 *)deviceRec + 0x1C);
+    *(u32 *)((u8 *)pInfo + 0x0) = word0;
+    *(u32 *)((u8 *)pInfo + 0x4) = word1;
     u32 flags; u32 word2;
-    word2 = *(volatile u32 *)((u8 *)device + 0x20);
-    flags = *(volatile u32 *)((u8 *)device + 0x24);
-    *(u32 *)((u8 *)info + 0x8) = word2;
-    *(u32 *)((u8 *)info + 0xC) = flags;
-    u32 value = *(volatile u32 *)((u8 *)device + 0x28);
-    *(u32 *)((u8 *)info + 0x10) = value;
+    word2 = *(volatile u32 *)((u8 *)deviceRec + 0x20);
+    flags = *(volatile u32 *)((u8 *)deviceRec + 0x24);
+    *(u32 *)((u8 *)pInfo + 0x8) = word2;
+    *(u32 *)((u8 *)pInfo + 0xC) = flags;
+    u32 value = *(volatile u32 *)((u8 *)deviceRec + 0x28);
+    *(u32 *)((u8 *)pInfo + 0x10) = value;
     return 0;
 }
 #pragma dont_inline reset
