@@ -2291,7 +2291,7 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
 
 /* Copy a 0x24-byte table record's X/Y (+0x18/+0x1C) into outVec and its value
  * (+0x20) into outValue, write the 0x21F tag, and report success (1). */
-int fn_80175A38(void *table, float *outVec, float *outValue, int index, int unused, int *outTag) {
+int getCarTargetMarker(void *table, float *outVec, float *outValue, int index, int unused, int *outTag) {
     char *p = (char *)table + index * 0x24;
     *outTag = 0x21F;
     outVec[0] = *(float *)(p + 0x18);
