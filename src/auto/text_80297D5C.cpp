@@ -2783,16 +2783,12 @@ int fn_8029BFF8(void* payload) {
 
 extern void* gBoostFireEffects;
 #pragma dont_inline on
-extern "C" int boostFireStartEventHandler(int *__restrict arg0) {
-#define ResetSlotFloat setBoostFireSlotLifetime
-#define gAnimTable     gBoostFireEffects
-    /* Event 0xD handler: reset one slot's float field in the global animation
-     * table, taking the slot index from the 4-byte payload. */
-    int value = *arg0;
-    ResetSlotFloat(gAnimTable, (void *)value);
+/* Event 0xD handler of the boost-fire effect manager: read a slot index from
+ * the 4-byte payload and reset that slot's lifetime to its 1.0s default. */
+extern "C" int boostFireStartEventHandler(int *__restrict payload) {
+    int slotIndex = *payload;
+    setBoostFireSlotLifetime(gBoostFireEffects, (void *)slotIndex);
     return 4;
-#undef ResetSlotFloat
-#undef gAnimTable
 }
 #pragma dont_inline reset
 extern "C" int fn_8029C054(int *__restrict arg0) {
