@@ -170,7 +170,6 @@ typedef struct PhysicsCommand {
 #define sPendingCommand     lbl_804303D4 /* the PhysicsCommand waiting its turn */
 #define STR_PHYS_FADER_ACTIVE lbl_803316B4 /* "physics: hey, phys-fader was active! (new race mode)" */
 
-#pragma opt_common_subs off
 void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
 {
   s32 v0 = arg2[0];
