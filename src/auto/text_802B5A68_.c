@@ -2146,7 +2146,7 @@ public:
 
 #pragma cplusplus off
 #pragma small_data off
-void fn_802B86F8(void) {
+void resetDebugHoverState(void) {
     /* Clear the shared UI state's secondary name filter (str2); clear its
      * primary filter (str1) too unless the flag bit at +0xC is set. */
     s8 zero = 0;
@@ -2215,7 +2215,7 @@ extern char gDrawModelFlag;
 extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
 extern void fn_802B773C(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
-extern void setCameraProjection(float,float,float), fn_802B86F8(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
+extern void setCameraProjection(float,float,float), resetDebugHoverState(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
 extern void fn_802B7D4C(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), fn_802B7CF0(void);
 extern void drawAllHudLists(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
@@ -2240,7 +2240,7 @@ extern "C" void updateDebugViewer(void) {
         if ((u8)modelFlag != 0 && modelHandle != -1) DrawModelInstance(modelHandle);
         initDefaultViewMatrix(viewMatrix); DrawList_loadMatrix(viewMatrix);
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
-        fn_802B86F8(); updateCurrentMaterialLabel();
+        resetDebugHoverState(); updateCurrentMaterialLabel();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
         switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: setupMaterialMapDebugPanel(); break; case 3: fn_802B7CF0(); break; }
         modeName = getDebugViewModeName(viewMode % 4);
