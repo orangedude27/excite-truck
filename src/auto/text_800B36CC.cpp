@@ -1439,7 +1439,7 @@ extern "C" s32 bindRequestToDevice(void *device, s32 request) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" s32 fn_800A6268(s32 device, void *info) {
+extern "C" s32 copyDriverInfoRecord(s32 device, void *info) {
     /* Copy the device driver's five-word info record into *info (VFiPFDeviceInfo):
      * word0/word1/word2, then flags and the value handed back to the device.
      * Volatile loads keep the word order; declaration order fixes the registers. */
@@ -1965,7 +1965,7 @@ extern "C" void recordRequestResult(void *request, s32 result) {
     (*(s32 *)((u8 *)request + 0x14)) = result;
 }
 
-extern "C" s32 fn_800A6268(s32, void *);
+extern "C" s32 copyDriverInfoRecord(s32, void *);
 extern "C" s32 getDeviceValue(void *device) {
     /* Return the device's result/parsed-value word at +0x14 (the field recordRequestResult writes). */
     return (*(s32 *)((u8 *)device + 0x14));
@@ -1976,7 +1976,7 @@ extern "C" s32 getDeviceValue(void *device) {
 extern "C" s32 fn_800A71E0(s32 device, void *info) {
     s32 result;
 
-    result = fn_800A6268(*(s32 *)((u8 *)device + 4), info);
+    result = copyDriverInfoRecord(*(s32 *)((u8 *)device + 4), info);
     return result & ((s32)(-result | result) >> 0x1F);
 }
 

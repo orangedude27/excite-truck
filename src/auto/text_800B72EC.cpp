@@ -980,7 +980,7 @@ extern "C" s32 bindRequestToDevice(void *device, s32 request);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" s32 fn_800A6268(s32 device, void *info);
+extern "C" s32 copyDriverInfoRecord(s32 device, void *info);
 
 #pragma dont_inline reset
 
@@ -1057,7 +1057,7 @@ extern "C" s32 fn_800A71C4(u32 *record);
 extern "C" void recordRequestResult(void *request, s32 result);
 
 
-extern "C" s32 fn_800A6268(s32, void *);
+extern "C" s32 copyDriverInfoRecord(s32, void *);
 extern "C" s32 getDeviceValue(void *device);
 
 
