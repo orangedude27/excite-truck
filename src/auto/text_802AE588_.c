@@ -1444,7 +1444,7 @@ void fn_802B0144(void) {
      * update and draw the effect/particle debug entries, then restore GX state. */
     if (isDebugDrawReady() != 0) {
         beginDebugDraw();
-        drawEffectDebug();
+        fn_802BDD58();
         endDebugDraw();
     }
 #undef endDebugDraw
