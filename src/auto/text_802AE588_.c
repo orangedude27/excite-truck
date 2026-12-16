@@ -261,7 +261,7 @@ int isWaveTableWorkspaceReady(void) {
 }
   #pragma dont_inline reset
   
-void setFallbackSceneColors(void) {
+/* Set the fallback scene's draw-list and light-ambient packed RGB colors. */ void setFallbackSceneColors(void) {
     /* Set the two packed RGB colors in the GX draw state: a muted blue-gray (0x555766) and a cream white (0xFFF5D9). */
     setDrawListColor(0x555766);
     setLightAmbientColor(0xFFF5D9);
