@@ -256,16 +256,16 @@ extern int __cntlzw(unsigned int);
 #pragma push
 #pragma dont_inline on
 /* Parse the "object:"-tagged integer from a text line via parseTaggedInt; returns -1 when absent. */
-s32 fn_802B5D94(s32 text) {
+s32 parseObjectPropertyInt(s32 text) {
 #define TAG_OBJECT lbl_8055CE40
     return parseTaggedInt(TAG_OBJECT, text);
 #undef TAG_OBJECT
 }
 
 u32 fn_802B5DA0(void) {
-    /* Branchless "parsed value != -1" test on fn_802B5D94's result: 1 when the
+    /* Branchless "parsed value != -1" test on parseObjectPropertyInt's result: 1 when the
        "object" property parsed successfully, 0 when it returned -1. */
-    s32 parsedValue = ((s32 (*)())fn_802B5D94)();
+    s32 parsedValue = ((s32 (*)())parseObjectPropertyInt)();
     return (u32)((-1 - parsedValue) | (parsedValue + 1)) >> 31;
 }
 
@@ -358,13 +358,13 @@ void parseBrushTag(s32 text) {
 }
 #pragma pop
 extern void* gDebugEntryIndex;
-extern s32 fn_802B5D94();
+extern s32 parseObjectPropertyInt();
 
-/* Store the index parsed from the "object" property (fn_802B5D94) into the
+/* Store the index parsed from the "object" property (parseObjectPropertyInt) into the
    current object index gDebugEntryIndex, later used to pick an entry from the
    parsed object list. */
 void fn_802B5EC4(void) {
-    gDebugEntryIndex = (void*)fn_802B5D94();
+    gDebugEntryIndex = (void*)parseObjectPropertyInt();
 }
 
 #pragma scheduling on
@@ -1898,7 +1898,7 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
   s32 var_r0;
   s32 var_r0_2;
   var_r30 = 0;
-  temp_r29 = fn_802B5D94(arg1);
+  temp_r29 = parseObjectPropertyInt(arg1);
   temp_r3 = ((void *(*)(void)) getCurrentMaterialSet)();
   work.items = work.entries;
   work.capacity = 0x10;
