@@ -8714,21 +8714,21 @@ void fftFixed8(void *data) {
 /* Radix-2 DIF FFT butterfly (the n==4 base case): `data` holds two complex
  * samples as re/im float pairs; replace them in place with their sum (first
  * pair) and difference (second pair). */
-void fftRadix2Butterfly(void *data) {
+/* Radix-2 DIF FFT butterfly (n==4): replace the two complex pairs in place with sum and difference. */ void fftRadix2Butterfly(void *samples) {
     f32 im1, re1, im0, re0;
     f32 reDiff, reSum, imDiff, imSum;
-    re0 = *(f32 *)((u8 *)data + 0);
-    re1 = *(f32 *)((u8 *)data + 8);
-    im0 = *(f32 *)((u8 *)data + 4);
-    im1 = *(f32 *)((u8 *)data + 12);
+    re0 = *(f32 *)((u8 *)samples + 0);
+    re1 = *(f32 *)((u8 *)samples + 8);
+    im0 = *(f32 *)((u8 *)samples + 4);
+    im1 = *(f32 *)((u8 *)samples + 12);
     reDiff = re0 - re1;
     reSum = re0 + re1;
     imDiff = im0 - im1;
     imSum = im0 + im1;
-    *(f32 *)((u8 *)data + 8) = reDiff;
-    *(f32 *)((u8 *)data + 0) = reSum;
-    *(f32 *)((u8 *)data + 4) = imSum;
-    *(f32 *)((u8 *)data + 12) = imDiff;
+    *(f32 *)((u8 *)samples + 8) = reDiff;
+    *(f32 *)((u8 *)samples + 0) = reSum;
+    *(f32 *)((u8 *)samples + 4) = imSum;
+    *(f32 *)((u8 *)samples + 12) = imDiff;
 }
 
 #pragma push
