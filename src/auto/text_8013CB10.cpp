@@ -3436,10 +3436,10 @@ extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
 done:
     return stillActive;
 }
-extern "C" s32 isSpinning(void *entity) {
+/* Nonzero when the vehicle's spin (slip angle at +0x2690) is larger than the near-zero epsilon, i.e. it is sliding/spinning rather than gripping. */ extern "C" s32 isSpinning(void *obj) {
     /* Nonzero when the entity's float field at 0x2690 is meaningfully nonzero,
        i.e. its magnitude exceeds the near-zero epsilon in s_floatEpsilon[0]. */
-    return !((f32)__fabs((f64)*(f32 *)((u8 *)entity + 0x2690)) <= s_floatEpsilon[0]);
+    return !((f32)__fabs((f64)*(f32 *)((u8 *)obj + 0x2690)) <= s_floatEpsilon[0]);
 }
 
 /* Clears the three pending-event counters on the zone object at +0xE8, +0x104 and +0x100. */
