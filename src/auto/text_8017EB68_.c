@@ -1986,7 +1986,7 @@ void fn_801815D4(void *arg0, int minValue) {
 }
 
 /* Clamp a level to [0,1] and store it in the object's field at +0x20. */
-void fn_801815DC(void *obj, float level) {
+void setDriverStatClamped(void *obj, float level) {
 #define MAX_LEVEL lbl_80561C48  /* 1.0f */
 #define MIN_LEVEL lbl_80561C4C  /* 0.0f */
     float clamped = MAX_LEVEL < level ? MAX_LEVEL : level;
