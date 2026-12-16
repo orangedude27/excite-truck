@@ -118,7 +118,7 @@ typedef struct Camera {
 #define CAMERA_MODE_NONE  10      /* nothing chosen yet */
 #define sCameras          lbl_80499080 /* Camera[CAMERA_COUNT] */
 /* Eight countdown timers, one per camera slot: ticked down to zero every frame
- * by fn_802678E8, restarted to HALF_SECOND by fn_8026A554 and read back through
+ * by fn_802678E8, restarted to HALF_SECOND by Camera_SetTimerToHalf and read back through
  * the bounds-checked fn_8026A520.  Camera_ResetSlots clears them all to 0.0f. */
 #define sCameraTimers     lbl_80499980
 #define FLOAT_ZERO        lbl_80563C20 /* 0.0f */
@@ -866,7 +866,7 @@ void fn_802671CC(PhysCamFrame *frame, int arg1)
 }
 #pragma pop
 
-extern int fn_8026A554(int *);
+extern int Camera_SetTimerToHalf(int *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -881,7 +881,7 @@ extern int fn_8026A554(int *);
  * view angle.  Then the camera helpers in the 0x8026E870..0x80278214 units
  * are initialised, the two ambience sounds the cameras drive are opened -
  * a volume slot for "crash_vol" and a sound object for "cheer3.sfx" - the
- * module installs its category-13 callback (fn_8026A554), and Camera_ResetSlots
+ * module installs its category-13 callback (Camera_SetTimerToHalf), and Camera_ResetSlots
  * lays the per-frame defaults on top.
  */
 /* Initialise the camera module at boot: reset all camera records to identity transforms and no subject/mode, set the default view angle, initialise the camera helpers and ambience sounds, install the camera callback and apply per-frame defaults. */ void Camera_Init(void) {
@@ -993,7 +993,7 @@ extern int fn_8026A554(int *);
     fn_8027045C();
     sCrashVolume = sound_volume_open(STR_CRASH_VOL);
     sCheerSound = sound_object_create(STR_CHEER3_SFX, 0);
-    callback_install((void *)fn_8026A554, 0xD);
+    callback_install((void *)Camera_SetTimerToHalf, 0xD);
     Camera_ResetSlots();
 }
 #pragma pop
@@ -1114,10 +1114,10 @@ void Camera_ResetSlots(void) {
     extern void freeCapturedKeyframes(void);
     extern void fn_802733F0(void);
     extern void releaseMixerVolumeHandle(void *);
-    extern int fn_8026A554(int *);
+    extern int Camera_SetTimerToHalf(int *);
     extern void *lbl_8055F490;
     extern int lbl_8055F494;
-    EventUnInstallHandler((void *)fn_8026A554);
+    EventUnInstallHandler((void *)Camera_SetTimerToHalf);
     freeCapturedKeyframes();
     fn_802733F0();
     class SoundObject {
@@ -2702,7 +2702,7 @@ void setCameraScaleMultiplier(float scale) {
 }
 
 /* Camera callback: set the crash-volume slot for the camera named by *indexPtr to HALF_SECOND (0.5f) when the index is in range. */
-int fn_8026A554(int *indexPtr) {
+int Camera_SetTimerToHalf(int *indexPtr) {
     int cameraIndex = *indexPtr;
     if (cameraIndex >= 0 && (unsigned int)cameraIndex < 8U) {
         lbl_80499980[cameraIndex] = HALF_SECOND;
