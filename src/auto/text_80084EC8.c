@@ -29950,14 +29950,14 @@ extern u8 lbl_803151D8[];
 extern char lbl_80319EC0[];
 extern char lbl_8031669C[];
 /* Build an HCI Write Inquiry Mode command (opcode 0x0C45) with the given mode and send it. */
-void btsndHcicWriteInquiryMode(void *cmdBuf, u8 mode) {
-    *(u16 *)((u8 *)cmdBuf + 2) = 4;
-    *(u16 *)((u8 *)cmdBuf + 4) = 0;
-    *(u8 *)((u8 *)cmdBuf + 8) = 0x45;
-    *(u8 *)((u8 *)cmdBuf + 9) = 0x0C;
-    *(u8 *)((u8 *)cmdBuf + 10) = 1;
-    *(u8 *)((u8 *)cmdBuf + 11) = mode;
-    btu_hcif_send_cmd(cmdBuf);
+/* Build the HCI Write_Inquiry_Mode command (opcode 0x0C45, one parameter byte = inquiry mode) in the caller's BT_HDR buffer and queue it for the controller. */ void btsndHcicWriteInquiryMode(void *pBuf, u8 inquiryMode) {
+    *(u16 *)((u8 *)pBuf + 2) = 4;
+    *(u16 *)((u8 *)pBuf + 4) = 0;
+    *(u8 *)((u8 *)pBuf + 8) = 0x45;
+    *(u8 *)((u8 *)pBuf + 9) = 0x0C;
+    *(u8 *)((u8 *)pBuf + 10) = 1;
+    *(u8 *)((u8 *)pBuf + 11) = inquiryMode;
+    btu_hcif_send_cmd(pBuf);
 }
 
 /* Build and send an HCI "Write Page Scan Type" command (opcode 0x0C47):
