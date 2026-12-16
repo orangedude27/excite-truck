@@ -1285,7 +1285,7 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8014C72C(void *textEntry) {
+extern "C" void showPaneText(void *textEntry) {
     struct TextEntryObj {
         virtual void v0();
         virtual void v1();

@@ -145,7 +145,7 @@ extern "C" float lbl_80562C38;
 extern "C" float fn_8014AEC8(void *);
 extern "C" int isNearlyZero(float);
 extern "C" void *GetRacerCount(void);
-extern "C" void fn_8014C72C(void *, void *);
+extern "C" void showPaneText(void *, void *);
 extern "C" float fn_8014C8F8(float, float, float);
 extern "C" float getGlobalTimeScale(void);
 extern "C" float getGameTimeSeconds(void);
@@ -224,7 +224,7 @@ extern "C" int fn_801DF93C(int arg0)
   }
   if (((int) GetRacerCount()) > 1)
   {
-    fn_8014C72C(*((void **) (mgr + 0xE4)), lbl_8055AE58);
+    showPaneText(*((void **) (mgr + 0xE4)), lbl_8055AE58);
     return 1;
   }
   entry = mgr + (subject * 0x1C);
@@ -261,7 +261,7 @@ extern "C" int fn_801DF93C(int arg0)
     fn_80144C68((unsigned char) ((int) (lbl_80562C28 * opacity)), 0xFF, 0xFF, 0xFF);
     if ((*((unsigned char *) (entry + 0xC))) == 0)
     {
-      fn_8014C72C(*((void **) (mgr + 0xE4)), base + 0xE4);
+      showPaneText(*((void **) (mgr + 0xE4)), base + 0xE4);
     }
     if (isNearlyZero(f31) != 0)
     {
@@ -295,7 +295,7 @@ extern "C" int fn_801DF93C(int arg0)
         fn_8014C75C((float *) (((char *) &m2) + 4), (const float *) (&pair));
         fn_801DFE44((int) &m2, *((int *) (mgr + 0xEC)));
       }
-      fn_8014C72C(*((void **) (mgr + 0xE4)), base + 0x13C);
+      showPaneText(*((void **) (mgr + 0xE4)), base + 0x13C);
     }
   }
   if ((isNearlyZero(f31) == 0) && ((*((unsigned char *) (entry + 0xC))) != 0))

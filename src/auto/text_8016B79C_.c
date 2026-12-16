@@ -13,7 +13,7 @@ extern "C" f32 fn_80144C80(f32, f32, f32);
 extern "C" void hudSetEntryText(void *, const void *, ...);
 extern "C" void drawEntryText(void *);
 extern "C" void hudDrawWidgetArt(void *, void *, const void *, s32);
-extern "C" void fn_8014C72C(void *, const void *);
+extern "C" void showPaneText(void *, const void *);
 extern "C" f32 remapRange(f32, f32, f32, f32, f32);
 extern "C" void CopyTextEntry(void *, void *);
 
@@ -2515,7 +2515,7 @@ sF8.color |= (temp_r3 << 0x18);
             hudDrawWidgetArt(temp_r28, &sDC, base + 0x70C, 0);
             break;
         }
-        fn_8014C72C(temp_r28, base + 0x718);
+        showPaneText(temp_r28, base + 0x718);
     }
 }
 #pragma pop
