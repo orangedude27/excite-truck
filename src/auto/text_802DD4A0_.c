@@ -144,7 +144,7 @@ void setSplitRegionCopyValue(int index, float value) {
 void splitRegionNoop(void) {
     /* Empty no-op in the split-screen view-region / texture-copy cache group,
        sitting between setSplitRegionCopyValue (cache write) and fn_802DD754.  When reached
-       through the fn_802C2C68 tail-call wrapper the caller's arguments are
+       through the splitScreenNoop tail-call wrapper the caller's arguments are
        ignored and nothing changes; compiles to a bare 'blr'. */
 }
 

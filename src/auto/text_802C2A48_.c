@@ -163,7 +163,7 @@ void setSplitScreenRegionCopyValue(void) { setSplitRegionCopyValue(); }
 
 /* No-op tail-call wrapper: forwards to the empty splitRegionNoop, so the arguments
    callers pass are ignored and nothing is changed. */
-void fn_802C2C68(void) { splitRegionNoop(); }
+void splitScreenNoop(void) { splitRegionNoop(); }
 
 /* Thunk: reset the split-screen view-region table by clearing its entry count
  * (resetSplitRegionTable). */

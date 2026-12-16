@@ -19,7 +19,7 @@ extern int getActiveRacerCount(void);
 extern void fn_8020C900(int);
 extern void pauseSoundManager(void);
 extern void resumeSoundManager(void);
-extern void fn_802C2C68(int, int);
+extern void splitScreenNoop(int, int);
 extern void fn_80176A00(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
 extern int sKeyCirclePoint, sKeyCircleRadius;
@@ -215,7 +215,7 @@ extern "C" void loadJumpCamCircles(void) {
                     o[0x4B] = 1;
                     o[0x49] = 1;
                 }
-                fn_802C2C68(0, 1);
+                splitScreenNoop(0, 1);
                 fn_80176A00(2);
                 ((struct Ent *)((char *)jumpCamSlotStates + off))->v = lbl_80563D70;
             }
@@ -258,7 +258,7 @@ extern "C" void loadJumpCamCircles(void) {
                     }
                 }
             } else {
-                fn_802C2C68(-1, 0);
+                splitScreenNoop(-1, 0);
                 resumeSoundManager();
                 fn_80176A00(1);
                 fn_8020C900(0);
