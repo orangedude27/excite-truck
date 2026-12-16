@@ -7,7 +7,7 @@ struct S8013 { char pad[0x240]; s32 entryCount; };
 extern struct S8013 lineInfoCache;
 extern s32 lbl_8055E178;
 #pragma scheduling invalid_target
-void fn_8013C714(void) {
+void resetLineInfoCache(void) {
     /* Reset the line-info resource cache: register its static destructor node, then clear its entry count. */
     fn_8000D838(&lbl_8055E178);
     lineInfoCache.entryCount = 0;
@@ -15,5 +15,5 @@ void fn_8013C714(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8013C714_0)(void) = fn_8013C714;
+__declspec(section ".ctors") void (* const _ctor_fn_8013C714_0)(void) = resetLineInfoCache;
 #pragma force_active reset
