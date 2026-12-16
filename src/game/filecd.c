@@ -271,10 +271,9 @@ extern char lbl_8034D130[];
 extern const char lbl_8034D104[];
 #define fileCdMsgOpenWritableNotSupported lbl_8034D104 /* "filecd: open writable not supported (%s)" */
 #pragma scheduling invalid_target
-/* FileCd::openWritable (vtable slot 0x14): the disc file layer has nothing to
- * write to, so it only reports the attempt and fails.  The message's %s is
- * never filled in -- the path is not passed down. */
-/* FileCd::openWritable (vtable slot 0x14): the disc file layer cannot write, so it only logs the attempt and fails. The message's %s is left unfilled because the path is not passed down. */ int FileCd_openWritable(void) {
+/* FileCd::openWritable (vtable slot 0x14): the disc file layer cannot write, so it only
+   logs the attempt and fails.  The message's %s stays unfilled: the path is not passed. */
+int FileCd_openWritable(void) {
     Abend_Log(fileCdMsgOpenWritableNotSupported);
     return 0;
 }
