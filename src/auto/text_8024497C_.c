@@ -237,7 +237,7 @@ extern void screenToCentered(float *, float *, int, int);
 extern int gxGetImageWidth(int);
 extern int fontGlyphHeight(int);
 extern void findChassisClassType(int);
-extern int fn_8013C9C8(void);
+extern int getCarClassNameByType(void);
 extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern void drawTextLine(const char *, int, int, int, float, float, float, float, float);
@@ -336,7 +336,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
         if (stricmp((char *)entry[0], &unl_type_car) == 0) {
             /* the car's display name, through the object tables */
             findChassisClassType(entry[1]);
-            sprintf(desc, &unl_desc_car, fn_8013C9C8());
+            sprintf(desc, &unl_desc_car, getCarClassNameByType());
         } else if (stricmp((char *)entry[0], &unl_type_track) == 0) {
             strcpy(desc, &unl_desc_track);
         } else {
