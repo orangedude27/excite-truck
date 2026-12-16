@@ -237,7 +237,7 @@ f32 lerpByRemainingFraction(f32 numerator, f32 from, f32 to, f32 denominator) {
 }
 
 /* Return 1 - numerator/denominator, clamped between a minimum weight and 1. */
-float clampRemainingFraction(float numerator, float denominator) {
+/* Return the remaining fraction 1 - numerator/denominator clamped to [gAiRemainingWeightMin, 1]. */ float clampRemainingFraction(float numerator, float denominator) {
 #define kOne gLevelMax
 #define kMinWeight gAiRemainingWeightMin
     float t = kOne - numerator / denominator;
