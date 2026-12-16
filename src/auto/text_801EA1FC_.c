@@ -14,7 +14,7 @@ extern f32 defaultFovDegrees;
 extern f32 degToRadFactor;
 extern f32 fixedNearPlane;
 extern f32 fixedFarPlane;
-extern f32 lbl_80562E48;
+extern f32 distantFarPlane;
 extern f32 lbl_80562E4C;
 extern f32 getPlayerNearPlane(void);
 extern f32 getPlayerFarPlane(s32);
@@ -61,7 +61,7 @@ void refreshCameraProjectionForPlayer(s32 playerIndex, f32 fov) {
 /* Recompute the derived scale, then refresh the projection/FOV view parameters with the fixed near/far/fov constants. */
 void setupSceneCameraProjection(void) {
     cacheDefaultFovRadians();
-    setCameraProjection(fixedNearPlane, lbl_80562E48, lbl_80562E4C);
+    setCameraProjection(fixedNearPlane, distantFarPlane, lbl_80562E4C);
 }
 void fn_801EA318(void) {
     /* Empty stub (returns immediately). */
