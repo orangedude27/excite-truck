@@ -151,15 +151,18 @@ s32 VFiPFCODE_CP932_Unicode2OEM(const u16* uc_src, s8* cp932_dst) {
     return VFiPFCODE_Combine_Width(2, 2);
 }
 
-s32 VFiPFCODE_CP932_OEMCharWidth(const s8* buf) {
-    u16 tmp;
+/* CP932 OEM character-width callback of the VF codec table: convert one OEM
+ * character to Unicode and return the OEM (source) side of the packed
+ * character-width result, i.e. how many OEM bytes the character occupies. */
+s32 cp932OemCharWidth(const s8* oemBytes) {
+    u16 ucScratch;
     s32 width;
-    s16 oem_width;
-    s16 uni_width;
+    s16 oemWidth;
+    s16 uniWidth;
 
-    width = VFiPFCODE_CP932_OEM2Unicode(buf, &tmp);
-    VFiPFCODE_Divide_Width(width, &oem_width, &uni_width);
-    return oem_width;
+    width = VFiPFCODE_CP932_OEM2Unicode(oemBytes, &ucScratch);
+    VFiPFCODE_Divide_Width(width, &oemWidth, &uniWidth);
+    return oemWidth;
 }
 
 u32 VFiPFCODE_CP932_isOEMMBchar(s8 cp932, u32 num) {
