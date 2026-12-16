@@ -23,7 +23,7 @@ extern int KERNEL_GetTimeMs(void);
 int getGuiElapsedMs(void);
 extern const float lbl_80563168, lbl_8056316C, lbl_80563170, lbl_80563174, kFadeAlphaMax, kFadeAlphaSlope;
 extern double lbl_80563180;
-extern char lbl_80488BD0[];
+extern char sGuiRowTable[];
 struct Entry80204 { int unk_0x0, unk_0x4, unk_0x8; float unk_0xc, unk_0x10, unk_0x14; };
 #pragma dont_inline on
 void stampGuiTimestamp(void) {
@@ -160,7 +160,7 @@ extern "C" int fn_802044E8(void) {
     value.unk_0x0=c->unk_0x0;
     { int t1=c->unk_0x4; int t2=*(int *)&c->y; value.unk_0x4=t1; *(int *)&value.y=t2; }
     value.unk_0xc=c->unk_0xc; value.unk_0x10=c->unk_0x10; value.unk_0x14=c->unk_0x14; value.color=c->color; value.unk_0x1c=c->unk_0x1c;
-    entry = lbl_80488BD0 + start*0x18;
+    entry = sGuiRowTable + start*0x18;
     end = start + count;
     for (i=start; i<end && i<sGuiRowCount; entry+=0x18,++i) {
      if (i==sGuiSelection) label.color=value.color=selected;
@@ -234,7 +234,7 @@ int handleTuneDashKey(int key) {
         row = sGuiSelection;
         if (row < 0 || row >= sGuiRowCount)
             goto update;
-        entry = (struct Entry *)lbl_80488BD0 + row;
+        entry = (struct Entry *)sGuiRowTable + row;
         switch (entry->type) {
         case 1:
             if ((unsigned int)key == 0x127u) {
@@ -266,7 +266,7 @@ int handleTuneDashKey(int key) {
 /* Appends a float slider row (label, value pointer, min, max, step) to the GUI settings menu table. */
 /* Append a float slider row (type 1) to the Tune Dash GUI entry table: label, value pointer, lo, hi, step; capped at 64 rows. */ void addFloatSliderRow(int label, int valuePtr, float min, float max, float step) {
 #define sGuiEntryCount sGuiRowCount
-#define sGuiEntries lbl_80488BD0
+#define sGuiEntries sGuiRowTable
     int index;
     char *entry;
     int newCount;
@@ -303,7 +303,7 @@ void addToggleRow(int label, int valuePtr)
     return;
   }
   index = index;
-  entry = lbl_80488BD0 + (index * 0x18);
+  entry = sGuiRowTable + (index * 0x18);
   *((int *) (entry + 0)) = label;
   sGuiRowCount = index + 1;
   *((int *) (entry + 4)) = 0;
