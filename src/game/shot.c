@@ -1,5 +1,5 @@
 // shot — screenshot capture ("shot%02d.tga").
-// Symbols renamed so far: initShotHooks (fn_802E46AC), initShot (InitKeyHistorySubsystem),
+// Symbols renamed so far: initShotHooks (keyHistoryInitHook), initShot (InitKeyHistorySubsystem),
 // invalidateSavedState (fn_802E46E4), readLatestKey, isInputPending,
 // ClearKeyHistory, recordInput (recordInputHistory), matchKeySequence
 // (MatchKeySequence), inputNibble (getInputNibble), keyPressed (isKeyPressed),
@@ -27,7 +27,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern void ClearKeyHistory(void);
 #pragma dont_inline on
 /* No-op screenshot subsystem init hook, called once at boot by InitKeyHistorySubsystem. */
-void fn_802E46AC(void) {}
+void keyHistoryInitHook(void) {}
 #pragma dont_inline off
 
 #pragma dont_inline on
@@ -41,7 +41,7 @@ void InitKeyHistorySubsystem(void) {
     lastInputTime = 0;
     ClearKeyHistory();
     gSavedStatePtr = (void *)-1;
-    fn_802E46AC();
+    keyHistoryInitHook();
 #undef lastInputTime
 #undef gSavedStatePtr
 }
