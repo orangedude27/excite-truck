@@ -174,7 +174,7 @@ float Anim_GetRelativeStartTime(void *segment, void *root, float *baseTime) {
     sAnimViewerPaused = 1;
 }
 
-void fn_802AC49C(void) {
+void clearAnimViewerTable(void) {
     /* Reset the loaded-animation count to zero, emptying the animation table. */
 #define sAnimCount sAnimViewerCount
     sAnimCount = 0;

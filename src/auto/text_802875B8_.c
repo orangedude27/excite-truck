@@ -216,7 +216,7 @@ void initTransientWorldSystems(s32 scene) {
 /* Clears the transient per-world state of the effect, shadow, render and object-list
  * subsystems (counterpart to the setup in initTransientWorldSystems); called during teardown. */
 void teardownTransientWorldSystems(void) {
-    fn_802AC49C();
+    clearAnimViewerTable();
     fn_802978E4();
     fn_8029261C();
     fn_8028E0F0();
