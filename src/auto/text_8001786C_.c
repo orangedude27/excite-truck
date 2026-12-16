@@ -140,11 +140,11 @@ void buildBaseEntryList(EntryPairList *list) {
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-s32 containsValue(void *key, s32 values, s32 count) {
-    s32 i;
+/* Linear membership test: true when word matches any of the count 32-bit words at values (used on the {count, values} exclusion lists). */ s32 containsValue(void *word, s32 values, s32 count) {
+    s32 index;
     /* Linear membership test: true when key matches one of the count words. */
-    for (i = 0; i < count; i++) {
-        if ((s32)key == *(s32 *)(values + i * 4)) return 1;
+    for (index = 0; index < count; index++) {
+        if ((s32)word == *(s32 *)(values + index * 4)) return 1;
     }
     return 0;
 }
