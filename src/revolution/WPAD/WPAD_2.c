@@ -4888,7 +4888,7 @@ u32 readWpadSpeakerVolume(s32 chan) {
 }
 
 // Caches the WPAD speaker volume (clamped to 0..0x7F) with interrupts disabled.
-void setWpadSpeakerVolume(s32 volume) {
+/* Atomically caches the WPAD speaker volume (0..0x7F) into gWpadSpeakerVolume. */ void setWpadSpeakerVolume(s32 volume) {
     BOOL interrupts = OSDisableInterrupts();
     gWpadSpeakerVolume = volume;
     OSRestoreInterrupts(interrupts);
