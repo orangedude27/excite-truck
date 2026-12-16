@@ -1010,13 +1010,13 @@ int fn_802B1C14(void *layerSet) {
     return ((int *)layerSet)[4];
 }
 
-extern char lbl_8034A270[];
+extern char gUnknownLayerName[];
 void *fn_802B1C1C(void *layerSet, int layerIndex) {
     /* Return the name string of a water layer in the set, or "<unknown>" when the index is out of range. */
     if (layerIndex >= 0 && layerIndex < ((int *)layerSet)[4]) {
         return *(void **)((char *)((int *)layerSet)[3] + layerIndex * 0x80 + 0x70);
     }
-    return &lbl_8034A270;
+    return &gUnknownLayerName;
 }
 
 int getMaterialSurfaceId(void *rowTable, int surfaceIndex, int variant) {
