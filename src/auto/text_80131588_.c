@@ -609,7 +609,7 @@ extern char strValueTableCantFindEntry[];
 extern int atoi(const char*);
 extern int atoi();
 #pragma cplusplus on
-extern "C" s32 valueNodeStringToInt(void **valueNode) {
+/* Read this value node's string via its virtual getString and convert it to an integer with atoi. */ extern "C" s32 valueNodeStringToInt(void **valueNode) {
     /* Read this value node's string and convert it to an integer. */
     class ValueNode {
     public:
