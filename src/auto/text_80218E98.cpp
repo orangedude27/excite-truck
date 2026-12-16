@@ -6812,7 +6812,7 @@ extern "C" void selectPrevEnabledItem(void *);
     return color;
 }
 
-extern "C" void fn_80223728(void *menu) {
+extern "C" void highlightWidgetEntry(void *menu) {
     /* Commit pending tracked changes, then set the +0x414 marker to 1.0 so the current entry highlights. */
     updateWidgetBindings(menu);
     *(f32 *)((u8 *)menu + 0x414) = oneScalar;
