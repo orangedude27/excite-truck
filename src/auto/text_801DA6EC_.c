@@ -429,6 +429,26 @@ extern int isAtPathStart(int);
 extern int sscanf(const char *, const char *, ...);
 extern void DBPrintf_8013B490(const char *, ...);
 extern char lbl_8055ADB8;
+static inline int fn_801DB13C_apply(void *arg0, const char *filter, char *text) {
+    int matchAll = strcmp(filter, lbl_8055ADB0) == 0;
+    float value = lbl_80562B50;
+    char *entry = (char *)arg0 + 8;
+    int found = 0;
+    int i = 0;
+    int one = 1;
+    while (i < *(int *)((char *)arg0 + 0x5808)) {
+        if ((matchAll != 0 || strcmp(entry, filter) == 0) &&
+            ((int (*)(int, void *))catalogSelectEntry)(*(int *)(entry + 0x28), text) != 0) {
+            seekPathCursor(*(int *)(entry + 0x28), f32Zero2);
+            *(unsigned char *)(entry + 0x18) = (unsigned char)one;
+            found = 1;
+            *(float *)(entry + 0x1C) = value;
+        }
+        entry += 0x2C;
+        i++;
+    }
+    return found;
+}
 #pragma push
 #pragma scheduling invalid_target
 int fn_801DB13C(void *arg0, const char *arg1) {
