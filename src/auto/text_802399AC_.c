@@ -1359,10 +1359,9 @@ void fn_8023B574(void *option) {
 /* Menu action 0x1e/0x1d: when either list is active, mute it, then put up the
  * confirm message box for the secondary list and restore the list states. */
 s32 confirmEraseData(s32 arg0) {
-    s32 flag1D;
     s32 flag1E;
+    s32 flag1D;
     s32 result;
-    s32 bodyMsg;
 
     flag1E = UIIsGroupVisible(0x1e);
     flag1D = UIIsGroupVisible(0x1d);
@@ -1372,9 +1371,7 @@ s32 confirmEraseData(s32 arg0) {
     if (flag1D) {
         hideActiveWindowGroup(0x1d);
     }
-    bodyMsg = getLocalizedText(lbl_80340B58);
-    getCurrentIdentSlot();
-    result = showConfirmDialog(getIdentSlotName(), bodyMsg, 0);
+    result = showConfirmDialog(((s32 (*)(s32))getIdentSlotName)(getCurrentIdentSlot()), getLocalizedText(lbl_80340B58), 0);
     if (flag1D) {
         showActiveWindowGroup(0x1d);
     }
