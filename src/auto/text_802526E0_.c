@@ -200,7 +200,6 @@ extern double lbl_805639F0;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void runVehicleSimStep(void)
 {
   int a;
