@@ -1346,32 +1346,20 @@ void *constructChassisList(s32 count) {
 #pragma pop
 void fn_80250108(void *arg0) {
     extern f32 getFrameDeltaTime(void);
-    extern const f32 lbl_80563964, lbl_80563968, lbl_8056396C, lbl_80563970;
-    f32 limit, speed, subtract, threshold;
     f32 dt = getFrameDeltaTime();
-    s32 offset;
     s32 i;
-    f32 current;
-    f32 coef;
-    i = 0;
-    offset = 0;
-    speed = lbl_8056396C;
-    limit = 0.0f;
-    coef = lbl_80563968;
-    current = *(f32 *)((u8 *)arg0 + 0x28);
-    *(f32 *)((u8 *)arg0 + 0x28) = current + coef * ((f32)*(s32 *)((u8 *)arg0 + 0x2C) - *(f32 *)((u8 *)arg0 + 0x28));
-    subtract = lbl_80563970;
-    threshold = lbl_80563964;
-    for (; i < *(s32 *)((u8 *)arg0 + 0x1C); offset += 12, i++) {
-        u8 *entry = *(u8 **)((u8 *)arg0 + 0x18) + offset;
+    f32 current = *(f32 *)((u8 *)arg0 + 0x28);
+    *(f32 *)((u8 *)arg0 + 0x28) = current + 0.2f * ((f32)*(s32 *)((u8 *)arg0 + 0x2C) - current);
+    for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x1C); i++) {
+        u8 *entry = *(u8 **)((u8 *)arg0 + 0x18) + i * 12;
         if (*(s32 *)(entry + 4) != *(s32 *)entry) {
-            *(f32 *)(entry + 8) += speed * dt;
-            if (*(f32 *)(entry + 8) >= threshold) {
+            *(f32 *)(entry + 8) += 6.0f * dt;
+            if (*(f32 *)(entry + 8) >= 1.0f) {
                 *(s32 *)entry = *(s32 *)(entry + 4);
-                *(f32 *)(entry + 8) -= subtract;
+                *(f32 *)(entry + 8) -= 2.0f;
             }
         } else {
-            f32 value = *(f32 *)(entry + 8) + speed * dt;
+            f32 value = *(f32 *)(entry + 8) + 6.0f * dt;
             if (0.0f < value) value = 0.0f;
             *(f32 *)(entry + 8) = value;
         }
