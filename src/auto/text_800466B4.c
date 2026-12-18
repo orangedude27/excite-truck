@@ -346,7 +346,7 @@ s32 select_1obj_first(void *arg0)
       }
     }
   }
-  while ((++op1) < (kp->kobj_sample + WPAD_DPD_MAX_OBJECTS));
+  while ((++op1) < (&kp->kobj_sample[WPAD_DPD_MAX_OBJECTS]));
   return 0;
 }
 #pragma pop
