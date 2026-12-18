@@ -641,8 +641,8 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
         }
         p++;
     }
-    out = p;
     room = descriptor[1] - (p - *(char **)descriptor) - 1;
+    out = p;
     while ((*out++ = *input++) != 0) {
         if (--room <= 0) {
             out[-1] = 0;
@@ -652,6 +652,8 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
     return p;
 }
 s32 createStatRecord(s32 arg0, s32 arg1, s32 arg2) {
+char *__repair_addr;
+
     s32 room;
     char *p;
     char *out;
@@ -665,7 +667,9 @@ s32 createStatRecord(s32 arg0, s32 arg1, s32 arg2) {
     char *input = (char *)arg2;
     void *temp;
     list = gStatSlots[arg0];
-    count = *(s32 *)((u8 *)list + 4);
+__repair_addr = (char *)((u8 *)list + 4);
+
+    count = *(s32 *)(__repair_addr);
     if (count + 1 > *(s32 *)((u8 *)list + 8)) {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, arg0, 0x280);
     }
@@ -677,28 +681,7 @@ s32 createStatRecord(s32 arg0, s32 arg1, s32 arg2) {
     *(s32 *)((u8 *)list + 4) = count + 1;
     entry = records + offset;
     *(s32 *)entry = arg1;
-    descriptor = gStatArchiveDesc;
-    *((u8 *)descriptor + 8) = 0;
-    p = *(char **)descriptor;
-    while (*p != 0 && p - *(char **)descriptor < descriptor[1]) {
-        if (stricmp(p, input) == 0) {
-            goto done;
-        } else {
-            while (*p != 0) {
-                p++;
-            }
-            p++;
-        }
-    }
-    out = p;
-    room = descriptor[1] - (p - *(char **)descriptor) - 1;
-    while ((*out++ = *input++) != 0) {
-        if (--room <= 0) {
-            out[-1] = 0;
-            break;
-        }
-    }
-done:
+    p = internStatString(gStatArchiveDesc, input);
     *(char **)(entry + 4) = p;
     *(u8 *)(entry + 0x10) = 0;
     *(u8 *)(entry + 0x1C) = 0;
