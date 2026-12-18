@@ -111,22 +111,21 @@ void fn_802E3EB8(void) {}
 
 #pragma processor 750
 #pragma scheduling invalid_target
-void *FileDisk_allocNode(void)
+void *FileDisk_allocNode(int size, const char *tag)
 {
   unsigned char *p = fdoPool;
-  int stride = 0x91;
   int i;
   for (i = 0; i < 0x10; i++)
   {
     if (!(*p))
     {
-      p = &fdoPool[i * stride];
+      p = &fdoPool[i * 0x91];
       *p = 1;
       return p + 1;
     }
-    p += stride;
+    p += 0x91;
   }
-  Abend_Panic(lbl_8034D038);
+  Abend_Panic(lbl_8034D038, tag);
   return (void *) lbl_8055FF40;
 }
 #pragma scheduling on
