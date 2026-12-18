@@ -164,15 +164,15 @@ f32 smoothStep(f32 x) {
 #pragma scheduling invalid_target
 #pragma push
 #pragma cplusplus on
-extern "C" void findLapBody0Element(s32 screen) {
-    /* Dispatch v3 ("lap_body_0") on the race-overlay layout at +0x50 of
-     * screen's RaceOverlay. */
-    class Obj {
+extern "C" void *findLapBody0Element(s32 screen) {
+    /* Look up the "lap_body_0" element of screen's race HUD layout (+0x50 of its
+       RaceOverlay); callers read the returned 0x20-byte element entry. */
+    class Layout {
     public:
         virtual void v0();
-        virtual void v3(void *);
+        virtual void *findElement(void *name); /* 0xC: stricmp over the element list */
     };
-    ((Obj *)*(void **)((u8 *)sRaceOverlays[screen] + 0x50))->v3(MSG_LAP_BODY_0);
+    return ((Layout *)*(void **)((u8 *)sRaceOverlays[screen] + 0x50))->findElement(MSG_LAP_BODY_0);
 }
 #pragma pop
 #pragma push
