@@ -2182,6 +2182,8 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
     return 1;
 }
 
+#pragma push
+#pragma scheduling 603
 #pragma processor 750
 extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
 {
@@ -2215,7 +2217,7 @@ extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
     return result;
   }
 }
-
+#pragma pop
 extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
     struct Interface {
         virtual ~Interface() {}
@@ -2947,7 +2949,8 @@ extern "C" void fn_8019F1B4(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ((s32 (*)(s32, s32, s32, s32, void *, void *, f32))intersectRaySphere)(arg1, arg2, arg3, arg4, (u8 *)obj + 0x34, obj, *(f32 *)((u8 *)obj + 0x24));
 }
 
-#pragma processor reset
+#pragma push
+#pragma scheduling 603
 extern "C" void fn_8019F1D4(void* arg0, void* arg1, void* arg2) {
     volatile f32* out1 = (volatile f32*)arg1;
     volatile f32* out2 = (volatile f32*)arg2;
@@ -3074,11 +3077,10 @@ extern "C" void fn_8019F414(void *arg0) {
     f32 x, y, z, ybase, xpartial, ypartial;
 
     temp_r6 = *(void **)((u8*)arg0 + 0x54);
-    temp_r4 = *(void **)((u8*)arg0 + 4);
     sp[0] = *(u32*)((u8*)temp_r6 + 0x30);
     sp[1] = *(u32*)((u8*)temp_r6 + 0x34);
     sp[2] = *(u32*)((u8*)temp_r6 + 0x38);
-    z = ((f32*)sp)[2] - *(f32*)((u8*)temp_r4 + 0x38);
+    z = ((f32*)sp)[2] - *(f32*)((u8*)(temp_r4 = *(void **)((u8*)arg0 + 4)) + 0x38);
     ybase = (lbl_8056237C + *(f32*)((u8*)arg0 + 0x24)) + *(f32*)((u8*)temp_r6 + 0xC);
     xpartial = ((f32*)sp)[0] - *(f32*)((u8*)temp_r4 + 0x30);
     ypartial = ((f32*)sp)[1] - *(f32*)((u8*)temp_r4 + 0x34);
@@ -5229,7 +5231,7 @@ extern "C" void fn_801A2EC8(void) {
 }
 
 #pragma scheduling on
-/* Compute the world-space AABB of a box: transform its eight half-extent corners through the matrix at box+0xC and expand outMin/outMax. */ extern "C" void fn_801A2ECC(const void *box, f32 *outMin, f32 *outMax)
+/* Compute the world-space AABB of a box: transform its eight half-extent corners through the matrix at box+0xC and expand outMin/outMax. */ extern "C" void computeBoxWorldAabb(const void *box, f32 *outMin, f32 *outMax)
 {
   f32 worldPoint[3];
   f32 localCorners[24];
