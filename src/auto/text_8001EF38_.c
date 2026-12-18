@@ -336,6 +336,7 @@ void fn_8001EFF0(void) {
         }
     }
 }
+#pragma cplusplus off
 #pragma scheduling on
 /* Shutdown step (run from shutdownAchievementSystem's alarm callback): free the
  * threshold list attached to each of the 8 lifetime-counter slots of
