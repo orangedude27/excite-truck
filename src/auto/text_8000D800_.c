@@ -5,14 +5,14 @@
 extern char sModuleShutdownRecord[4];
 extern int fn_8000D838(void*);
 extern u32 sMaxValueSentinel;
-void fn_8000D800(void);
+void initModuleShutdownAndMaxSentinel(void);
 
 #pragma section ".ctors$00"
-DECL_SECTION(".ctors$00") funcptr_t D_802ED084 = fn_8000D800;
+DECL_SECTION(".ctors$00") funcptr_t D_802ED084 = initModuleShutdownAndMaxSentinel;
 
 #pragma section ".ctors$00"
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
-void fn_8000D800(void)
+void initModuleShutdownAndMaxSentinel(void)
 {
 #define s_initRecord sModuleShutdownRecord
 #define STATIC_DTOR_LIST_END 0x7f000000
@@ -23,5 +23,5 @@ void fn_8000D800(void)
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8000D800_0)(void) = fn_8000D800;
+__declspec(section ".ctors") void (* const _ctor_fn_8000D800_0)(void) = initModuleShutdownAndMaxSentinel;
 #pragma force_active reset
