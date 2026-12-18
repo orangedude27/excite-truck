@@ -240,6 +240,11 @@ double __ieee754_acos(double x) {
 #define asin_pio4_hi lbl_80560708 /*  7.85398163397448278999e-01: pi/4 */
 #define asin_nan     (*(float *)&lbl_80558DB0) /* MSL NAN: a float quiet NaN */
 
+/* asin(x), from MSL's e_asin.c: x + x*x^2*R(x^2) with the rational R = pS/qS on
+ * [0, 0.5].  Past 0.5 the argument is folded with asin(x) =
+ * pi/2 - 2*asin(sqrt((1-x)/2)), evaluated as pio2_hi - (2*(s+s*z*R(z)) - pio2_lo)
+ * above 0.975 and through pio4_hi plus the correction c below it.
+ * |x| > 1 gives NaN, |x| == 1 gives +-pi/2. */
 double __ieee754_asin(x)
 double x;
 {
@@ -248,39 +253,41 @@ double x;
 
     hx = __HI(x);
     ix = hx & 0x7fffffff;
-    if (ix >= 0x3ff00000) {
+    if (ix >= 0x3ff00000) { /* |x| >= 1 */
         if (((ix - 0x3ff00000) | __LO(x)) == 0)
-            return lbl_80560688 * x + lbl_80560690 * x;
-        return *(float *)&lbl_80558DB0;
-    } else if (ix < 0x3fe00000) {
-        if (ix < 0x3e400000) {
-            if (lbl_80560698 + x > lbl_805606A0)
-                return x;
+            /* asin(1) = +-pi/2 with inexact */
+            return asin_pio2_hi * x + asin_pio2_lo * x;
+        return asin_nan; /* asin(|x|>1) is NaN */
+    } else if (ix < 0x3fe00000) { /* |x| < 0.5 */
+        if (ix < 0x3e400000) { /* |x| < 2**-27 */
+            if (asin_huge + x > asin_one)
+                return x; /* return x with inexact if x != 0 */
         } else
             t = x * x;
-        p = t * (lbl_805606A8 + t * (lbl_805606B0 + t * (lbl_805606B8 + t * (lbl_805606C0 + t * (lbl_805606C8 + lbl_805606D0 * t)))));
-        q = lbl_805606A0 + t * (lbl_805606D8 + t * (lbl_805606E0 + t * (lbl_805606E8 + lbl_805606F0 * t)));
+        p = t * (asin_pS0 + t * (asin_pS1 + t * (asin_pS2 + t * (asin_pS3 + t * (asin_pS4 + asin_pS5 * t)))));
+        q = asin_one + t * (asin_qS1 + t * (asin_qS2 + t * (asin_qS3 + asin_qS4 * t)));
         r = p / q;
         *(volatile double *)&w = r;
         return x + x * r;
     }
-    w = lbl_805606A0 - __fabs(x);
-    t = lbl_805606F8 * w;
-    p = t * (lbl_805606A8 + t * (lbl_805606B0 + t * (lbl_805606B8 + t * (lbl_805606C0 + t * (lbl_805606C8 + lbl_805606D0 * t)))));
-    q = lbl_805606A0 + t * (lbl_805606D8 + t * (lbl_805606E0 + t * (lbl_805606E8 + lbl_805606F0 * t)));
+    /* 1 > |x| >= 0.5 */
+    w = asin_one - __fabs(x);
+    t = asin_half * w;
+    p = t * (asin_pS0 + t * (asin_pS1 + t * (asin_pS2 + t * (asin_pS3 + t * (asin_pS4 + asin_pS5 * t)))));
+    q = asin_one + t * (asin_qS1 + t * (asin_qS2 + t * (asin_qS3 + asin_qS4 * t)));
     s = mslSqrt(t);
-    if (ix >= 0x3FEF3333) {
+    if (ix >= 0x3FEF3333) { /* |x| > 0.975 */
         r = p / q;
         *(volatile double *)&w = r;
-        t = lbl_80560688 - (2.0 * (s + s * r) - lbl_80560690);
+        t = asin_pio2_hi - (2.0 * (s + s * r) - asin_pio2_lo);
     } else {
         w = s;
-        __LO(w) = 0;
-        c = (t - w * w) / (s + w);
+        __LO(w) = 0; /* high part of sqrt(t) */
+        c = (t - w * w) / (s + w); /* correction so w + c ~ sqrt(t) */
         r = p / q;
-        p = 2.0 * s * r - (lbl_80560690 - 2.0 * c);
-        q = lbl_80560708 - 2.0 * w;
-        t = lbl_80560708 - (p - q);
+        p = 2.0 * s * r - (asin_pio2_lo - 2.0 * c);
+        q = asin_pio4_hi - 2.0 * w;
+        t = asin_pio4_hi - (p - q);
     }
     if (hx > 0)
         return t;
