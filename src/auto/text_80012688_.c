@@ -7,20 +7,15 @@ extern char sShutdownRecord[4];
 extern u32 sEndOfTableSentinel;
 extern void fn_8000D838(void *record);
 
-/* Static constructor (.ctors entry D_802ED094): register this module's static-destructor
- * record so its destructor runs at exit, then seed the following word with the
- * end-of-table sentinel. */
+/* Static constructor: register this module's shutdown record so its destructor runs at
+   exit, then seed the following word with the 0x7F000000 end-of-table sentinel. */
 void initShutdownRecordAndTableSentinel(void) {
-#define RegisterStaticDtor fn_8000D838
-#define StaticDtorRecord   sShutdownRecord
-#define EndOfTableSentinel sEndOfTableSentinel
-#define STATIC_DTOR_LIST_END 0x7f000000
-    RegisterStaticDtor(&StaticDtorRecord);
-    EndOfTableSentinel = STATIC_DTOR_LIST_END;
-#undef STATIC_DTOR_LIST_END
-#undef EndOfTableSentinel
-#undef StaticDtorRecord
-#undef RegisterStaticDtor
+#define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
+#define END_OF_TABLE_SENTINEL 0x7f000000
+    registerStaticDtorRecord(&sShutdownRecord);
+    sEndOfTableSentinel = END_OF_TABLE_SENTINEL;
+#undef END_OF_TABLE_SENTINEL
+#undef registerStaticDtorRecord
 }
 
 #pragma force_active on
