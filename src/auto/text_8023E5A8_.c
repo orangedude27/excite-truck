@@ -757,45 +757,6 @@ int fn_8023F4B8(void) {
 extern unsigned char lbl_8055BD2C;
 #pragma use_lmw_stmw off
 extern int __cntlzw(unsigned int);
-#pragma push
-#pragma cplusplus on
-extern "C" {
-void *fn_8023E5A8(void);
-void fn_8023F9E8(void);
-int runDescriptorUiFlow(void *, int, int, int);
-}
-struct ConfirmDialogEntry {
-    const void *label;
-    s32 type;
-    const void *value;
-    s32 flags;
-    s32 id;
-};
-struct ConfirmDialogHeader {
-    void *layout;
-    struct ConfirmDialogEntry *entries;
-    s32 pad[3];
-};
-static inline int runConfirmDialog(
-    const void *s0, const void *s1, const void *s2, const void *s3,
-    const void *s4, const void *s5, const void *s6, const void *s7)
-{
-    ConfirmDialogEntry data[11];
-    data[0].type = 6; data[0].label = &lbl_8055B860; data[0].value = 0; data[0].flags = -2; data[0].id = 0xD;
-    data[1].type = 6; data[1].label = &lbl_8055B860; data[1].value = (const void *)fn_8023F9E8; data[1].flags = -1; data[1].id = 0x1B;
-    data[2].type = 3; data[2].label = &lbl_8055BCA0; data[2].value = s0; data[2].flags = 4; data[2].id = 0;
-    data[3].type = 3; data[3].label = &lbl_8055BCD8; data[3].value = s1; data[3].flags = 4; data[3].id = 0;
-    data[4].type = 3; data[4].label = &lbl_8055BCE0; data[4].value = s2; data[4].flags = 4; data[4].id = 0;
-    data[5].type = 3; data[5].label = &lbl_8055BCE8; data[5].value = s3; data[5].flags = 4; data[5].id = 0;
-    data[6].type = 3; data[6].label = &lbl_8055BCF0; data[6].value = s4; data[6].flags = 4; data[6].id = 0;
-    data[7].type = 3; data[7].label = &lbl_8055BCF8; data[7].value = s5; data[7].flags = 4; data[7].id = 0;
-    data[8].type = 3; data[8].label = &lbl_8055BD08; data[8].value = s6; data[8].flags = 4; data[8].id = 0;
-    data[9].type = 3; data[9].label = &lbl_8055BD00; data[9].value = s7; data[9].flags = 4; data[9].id = 0;
-    data[10] = *(const ConfirmDialogEntry *)lbl_804987E0;
-    ConfirmDialogHeader args = { fn_8023E5A8(), data };
-    return runDescriptorUiFlow(&args, -999, -999, 1) == -2;
-}
-#pragma pop
 #pragma optimization off
 int fn_8023F694(void) {
     int data[55];
