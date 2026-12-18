@@ -3222,23 +3222,23 @@ static inline void sub_801973FC(Vec2_801973FC *out, float *a, float *b) {
 static inline float dot_801973FC(float *a, Vec2_801973FC *b) {
     return a[0] * b->x + a[1] * b->y;
 }
-float computeSteeringDot(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
+/* Returns dir . (projected - current): dot product of a steering direction with the offset of the projected point from the current output vector. */ float computeSteeringDot(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
     volatile float d[2];
-    float r2;
-    float r1;
-    float dy;
-    float dx;
+    float dotY;
+    float dotX;
+    float offsetY;
+    float offsetX;
     float y;
     float x;
-    dx = arg1[0] - ((float *)arg2)[0];
-    dy = arg1[1] - ((float *)arg2)[1];
+    offsetX = arg1[0] - ((float *)arg2)[0];
+    offsetY = arg1[1] - ((float *)arg2)[1];
     x = arg0[0];
     y = arg0[1];
-    r1 = x * dx;
-    d[0] = dx;
-    r2 = y * dy;
-    d[1] = dy;
-    return r1 + r2;
+    dotX = x * offsetX;
+    d[0] = offsetX;
+    dotY = y * offsetY;
+    d[1] = offsetY;
+    return dotX + dotY;
 }
 
 #pragma push
