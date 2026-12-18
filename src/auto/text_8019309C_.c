@@ -2267,16 +2267,13 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
 {
   float temp_f5;
   double mag0;
-  float abs0;
   float sp8;
-  int var_r0;
   float spC;
-  temp_f5 = farg0 - farg1;
-  temp_f5 += 1.33333f;
+  int var_r0;
+  temp_f5 = (farg0 - farg1) + 1.33333f;
   temp_f5 /= farg2;
   mag0 = __fabs((double) farg0);
-  abs0 = (float) mag0;
-  if (abs0 < 0.1f)
+  if (((float) mag0) < 0.1f)
   {
     *arg1 = 1.0f;
     *arg0 = 0.0f;
@@ -2294,10 +2291,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
     int s0 = (*((int *) (&sp8))) & 0x80000000;
     if (s0 != s1)
     {
-      if (1)
-      {
-        goto different_sign;
-      }
+      goto different_sign;
     }
   }
   direct_case:
@@ -2309,9 +2303,8 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
   {
     double d = __fabs((double) temp_f5);
     *arg0 = 0.0f;
-    *arg1 = ((float) d) / 11.772f;
+    *arg1 = (float) d / 11.772f;
   }
-
   finish:
   if (farg0 > 0.0f)
   {
@@ -3731,7 +3724,7 @@ extern float lbl_80562298, lbl_8056229C, lbl_805622A0, lbl_805622A4, lbl_8056227
 void fn_801981A0(void *arg0, void *arg1) {
     AIDriver *o = (AIDriver *)arg0;
     AIDriverControlOut *p = (AIDriverControlOut *)arg1;
-    float c, temp_f3;
+    float temp_f3, c;
     float var_f4, var_f5, temp_f6, temp_f7, temp_f2, temp_f0, temp_f0_2, temp_f0_3, temp_f1;
     float var_f0, var_f1, temp_f3b, temp_f3c, one;
     int temp_r5, var_r0, var_r4;
@@ -3776,7 +3769,10 @@ void fn_801981A0(void *arg0, void *arg1) {
                 o->followCooldown = 0x1E;
             }
             if (o->followCooldown == 0 && o->aiMode != 3) {
-                var_f4 = lbl_8056227C * lbl_8055A488 * lbl_8055E564;
+                {
+                    float base = lbl_8056227C * lbl_8055A488;
+                    var_f4 = base * lbl_8055E564;
+                }
                 var_f5 = lbl_8056217C - gLevelMax;
                 temp_f0_3 = (var_f5 * ((temp_f7 - o->followTargetX) - lbl_8056229C)) / lbl_805622A0;
                 var_f5 = (var_f5 < temp_f0_3) ? var_f5 : temp_f0_3;
@@ -3792,7 +3788,7 @@ void fn_801981A0(void *arg0, void *arg1) {
                     o->followTimer = one;
                     var_f1 = (o->laneSide == 1) ? one : gLevelMax;
                     var_f0 = ((o->followLateral - (lbl_8056221C * (lbl_80562174 * var_f1))) > gLevelMin) ? gLevelMax : lbl_805621A4;
-                    var_f1 = o->followBias + (lbl_805622A4 * var_f5 * -var_f0);
+                    var_f1 = o->followBias + ((-var_f0) * (lbl_805622A4 * var_f5));
                     var_f1 = (var_f4 < var_f1) ? var_f4 : var_f1;
                     temp_f0_3 = -var_f4;
                     var_f1 = (var_f1 > temp_f0_3) ? var_f1 : temp_f0_3;
