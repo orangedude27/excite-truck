@@ -429,7 +429,9 @@ if (arg2 > 0)
   }
   } while (0);
 }
-void StackAlloc_copyInt(int arg0, void *arg1, int arg2) {
+void StackAlloc_copyInt(int arg0, const void *arg1, int arg2);
+#pragma opt_propagation on
+void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
     extern int lbl_804DB458[];
     extern signed char lbl_8055FE58;
     int *var_r3;
