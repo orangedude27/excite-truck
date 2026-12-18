@@ -2213,13 +2213,16 @@ extern "C" void fn_800A76B4(void *arg0, s32 arg1) {
     for (index = 0; index < 0x1A; index++) {
         u8 *entry = (u8 *)resourceManagerState + index * 0x28;
         s32 flags = *(s32 *)(entry + 0x61C);
+        s32 *dev = (s32 *)(entry + 0x61C);
+        s32 temp;
 
-        if ((flags & 1) != 0 && *(void **)(entry + 0x620) == arg0) {
-            *(s32 *)(entry + 0x61C) = flags | 2;
-            if (arg1 == 0 && *(void (**)(void))(entry + 0x640) != 0) {
-                (*(void (**)(void))(entry + 0x640))();
-            } else if (*(void (**)(void))(entry + 0x63C) != 0) {
-                (*(void (**)(void))(entry + 0x63C))();
+        temp = flags & 1;
+        if (temp != 0 && *(void **)(entry + 0x620) == arg0) {
+            *dev = flags | 2;
+            if (arg1 == 0 && *(void (**)(void *))(entry + 0x640) != 0) {
+                (*(void (**)(void *))(entry + 0x640))(dev);
+            } else if (*(void (**)(void *))(entry + 0x63C) != 0) {
+                (*(void (**)(void *))(entry + 0x63C))(dev);
             }
         }
     }
@@ -8854,22 +8857,14 @@ extern "C" void mediaGoneCallback(u32 arg0) {
     }
 }
 #pragma opt_propagation reset
-extern "C" void mediaPresentCallback(u32 arg0)
-{
-  u8 *ptr = ((u8 *) vfManagerBlock) + 0xA0;
-  s32 i;
-  for (i = 0; i < 13; i++, ptr += 0x3F90)
-  {
-    if ((*((u32 *) (ptr + 0x1FBC))) == arg0)
-    {
-      *((u16 *) (ptr + 0x1F8C)) |= 0x14;
+extern "C" void mediaPresentCallback(u32 arg0) {
+    VFiPFVolume *vol = (VFiPFVolume *)((u8 *)vfManagerBlock + 0xA0);
+    s32 i;
+    for (i = 0; i < 26; vol++, i++) {
+        if ((u32)vol->device == arg0) {
+            vol->flags |= 0x14;
+        }
     }
-    if ((*((u32 *) (ptr + ((0, 0x3F84))))) == arg0)
-    {
-      *((u16 *) (ptr + 0x3F54)) |= 0x14;
-    }
-  }
-
 }
 
 /* Return whether media is present in this volume's drive: the
