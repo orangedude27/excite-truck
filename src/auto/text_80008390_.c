@@ -164,7 +164,8 @@ void fn_80008390(void) {
     ID_LIST->count = 0;
     if (getRecordEntryCount() > 1) IdList_Add(&lbl_805601B0);
     if (lbl_8055D370 == 0) {
-        IdList_Add((p = lbl_802ED6D8)); IdList_Add(p + 1); IdList_Add(p + 2); IdList_Add(p + 3);
+        p = base;
+        IdList_Add(p); IdList_Add(p + 1); IdList_Add(p + 2); IdList_Add(p + 3);
     } else {
         p = base + 4;
         IdList_Add(p); IdList_Add(p + 1); IdList_Add(p + 2); IdList_Add(p + 3); IdList_Add(p + 4);
