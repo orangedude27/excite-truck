@@ -4719,8 +4719,6 @@ void decodeRunLengthBandBlock(void *band, void *reader) {
     *(u32 *)reader = value; *(u32 *)((u8 *)reader + 8) = bitCount;
 }
 
-#pragma push
-#pragma scheduling 603
 void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
  u32 *p;
  u32 bits, n, width, tree, sign, mask;
@@ -4764,7 +4762,6 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
  } else {dst=M2C_FIELD(arg0,u8**,0x2C);M2C_FIELD(arg0,u8**,4)=dst;M2C_FIELD(arg0,u8**,0)=dst+4;}
  M2C_FIELD(arg1,u32**,4)=p;M2C_FIELD(arg1,u32*,0)=bits;M2C_FIELD(arg1,u32*,8)=n;
 }
-#pragma pop
 
 #pragma push
 #pragma opt_propagation on
