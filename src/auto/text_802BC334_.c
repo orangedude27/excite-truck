@@ -873,9 +873,6 @@ extern "C" void fn_802BD5B0(void *arg0, int arg1) {
 int fn_802BD694(int value, int delta) { return value + delta; }
 
 #pragma push
-#pragma inline_depth(0)
-#pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void fn_802BD69C(void *arg0, int arg1)
 {
   extern int fn_802BD80C(int, int);
