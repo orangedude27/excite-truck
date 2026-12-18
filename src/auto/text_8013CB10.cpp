@@ -4899,7 +4899,7 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
 #pragma optimize reset
 #pragma pop
 // fn_80140B98 - quaternion-based vector transformation
-extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2);
+
 // Event dispatch and transition controls recovered from 0x801433A8.
 struct EventChild433A8 {
     virtual void d0(); virtual void d1(); virtual void d2();
