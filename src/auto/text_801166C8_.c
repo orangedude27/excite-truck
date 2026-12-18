@@ -8763,38 +8763,34 @@ void fn_801250CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         a[k + 1] -= yi;
     }
 }
-#pragma pop
+#pragma push
+#pragma processor gekko
+#pragma scheduling on
+#pragma opt_common_subs on
+#pragma opt_lifetimes on
+#pragma use_lmw_stmw off
 void fn_801252D8(s32 n, f32 *a, s32 m, f32 *w) {
-    s32 half = n >> 1;
-    f32 *p = a;
-    f32 *q = w;
-    s32 j;
-    s32 i = 0;
-    s32 step = (m * 2) / half;
-    p += 2;
+    s32 j, k, kk, ks, half;
+    f32 wkr, wki, xr, xi, yr, yi;
+    half = n >> 1;
+    ks = (m * 2) / half;
+    kk = 0;
     for (j = 2; j < half; j += 2) {
-        f32 x, y, t, v, z, c, re, im;
-        s32 off;
-        i += step;
-        off = n - j;
-        x = p[0];
-        y = w[m - i];
-        t = x - a[off];
-        z = 0.5f - y;
-        v = p[1] + a[off + 1];
-        q += step;
-        c = *q;
-        re = z * t + c * v;
-        im = z * v - c * t;
-        p[0] = x - re;
-        p[1] -= im;
-        a[off] += re;
-        a[off + 1] -= im;
-        p += 2;
+        k = n - j;
+        kk += ks;
+        wkr = 0.5f - w[m - kk];
+        wki = w[kk];
+        xr = a[j] - a[k];
+        xi = a[j + 1] + a[k + 1];
+        yr = wkr * xr + wki * xi;
+        yi = wkr * xi - wki * xr;
+        a[j] -= yr;
+        a[j + 1] -= yi;
+        a[k] += yr;
+        a[k + 1] -= yi;
     }
 }
-#pragma push
-#pragma opt_lifetimes off
+#pragma pop
 void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
 {
   f32 *tw = arg3;
