@@ -65,6 +65,7 @@ void fn_8023CA54(void) {
     lbl_8055F178 = 1;
     LoadIntOptionValue(4, "race_music_enabled", &lbl_8055F178);
 }
+#pragma pop
 s32 fn_8023CB54(void) {
     // Initializes sound options: parses the [SOUND] (section 4) block of the BOPT options file
     // (warning if it fails), then registers the sound debug variables.
