@@ -1231,7 +1231,7 @@ extern void fn_8025AD88(void);
 extern void vec3Copy(void *, void *);
 extern float fn_80144CC8(float);
 extern float fn_801429D0(float, float);
-extern void fn_8025AD8C(void *, float *, float *, float *, float);
+extern void approachVector3(void *, float *, float *, float *, float);
 extern float fn_8025ADF4(float);
 extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
 extern float fn_8017F70C(float);
@@ -1283,7 +1283,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
                     (sUnitFloat - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
                 *(float *)(info + 4));
         }
-        fn_8025AD8C((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, v8, farg0);
+        approachVector3((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, v8, farg0);
         GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
         fn_801F3198((char *)arg0 + 0x90);
     }
@@ -1336,7 +1336,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
 void fn_8025AD88(void) { PSVECDotProduct(); }
 
 #pragma scheduling invalid_target
-void fn_8025AD8C(void *unused, float *out, float *a, float *b, float t)
+void approachVector3(void *unused, float *out, float *a, float *b, float t)
 {
   float bx;
   float by;
