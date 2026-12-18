@@ -189,6 +189,7 @@ body2:
         freeSimpleTgaBuffer(image);
     }
 }
+#pragma pop
 void loadMatMapLayers(void) {
     /* Loads the six material-map layers (matmap/matmap2 times b/g/r), saving each
      * layer's file handle and the texture index it maps to, panicking when a layer
