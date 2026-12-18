@@ -113,6 +113,11 @@ extern char lbl_8055C504, lbl_8055C50C;
 #pragma push
 #pragma cplusplus on
 extern "C" void loadJumpCamCircles(void) {
+#pragma pool_data on
+    static char sJumpFile[] = "jump_file";
+    static char sErrOpen[] = "JumpCam: Could not open jump file %s!";
+    static char sLoaded[] = "JumpCam: Loaded %d jumps from file %s";
+    static char sNoFile[] = "JumpCam: no jumps file";
     class FileName {
     public:
         virtual void v00();
@@ -130,14 +135,7 @@ extern "C" void loadJumpCamCircles(void) {
     public:
         virtual const char *getName();
     };
-    struct Pool {
-        char ui[0xC];
-        char effectsVolume[0x28];
-        char heartSfx[0x28];
-        char whoshSfx[0x28];
-    };
     char name[12];
-    char *base = (char *)lbl_80346988;
     register int iteratorOrZero = 0;
     void *obj;
     FileName *nameObj;
@@ -148,14 +146,14 @@ extern "C" void loadJumpCamCircles(void) {
     jumpCamCircleCount = iteratorOrZero;
     obj = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     nameObj = *(FileName **)((char *)obj + 0x20);
-    dot = nameObj->getFileName(((Pool *)base)->ui, 0);
+    dot = nameObj->getFileName(sJumpFile, 0);
     if (dot != 0) {
         strncpy(name, dot, 11);
         dot = strchr(name, '.');
         if (dot) *dot = iteratorOrZero;
         gameStrcat(name, (const char *)&lbl_8055C504);
         if (!isResourceRegistered(name)) {
-            Abend_Log(base + 0xC, name);
+            Abend_Log(sErrOpen, name);
             return;
         }
         iteratorOrZero = (int)getValueFile(name);
@@ -169,10 +167,11 @@ extern "C" void loadJumpCamCircles(void) {
             }
         } while (entry);
         releaseValueFile(it);
-        Abend_Log(base + 0x34, jumpCamCircleCount, name);
+        Abend_Log(sLoaded, jumpCamCircleCount, name);
         return;
     }
-    Abend_Log(base + 0x5C);
+    Abend_Log(sNoFile);
+#pragma pool_data reset
 }
 
 #pragma cplusplus reset
