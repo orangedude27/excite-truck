@@ -1055,15 +1055,13 @@ int fn_802EBD40(void) {
     register unsigned int *tb;
     register unsigned int multiplier;
     register int elapsed;
-    unsigned int clock;
     lbl_80560062 = 0;
     ((void (*)(char *, ...))Abend_Log)(base + 0x65C);
-    tb = (unsigned int *)0x80000000;
-    multiplier = 0x10624DD3;
     elapsed = 0;
+    multiplier = 0x10624DD3;
+    tb = (unsigned int *)0x80000000;
     while ((unsigned char)lbl_80560063 == 0) {
-        clock = tb[0x3E] >> 2;
-        ((void (*)(int, int))OSSleepTicks)(0, (clock / 1000) + ((clock / 250) & 0x0FFFFFFC));
+        OSSleepTicks((unsigned int)(5 * ((*(unsigned int *)0x800000F8 >> 2) / 1000)));
         elapsed += 5;
         if (elapsed > 0x3E8) {
             ((void (*)(char *, ...))Abend_Log)(base + 0x67C);
