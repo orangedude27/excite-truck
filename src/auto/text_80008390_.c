@@ -151,8 +151,8 @@ extern void drawUITextf(int, int, const char *, ...);
 extern int sprintf(char *, const char *, ...);
 #define ID_LIST (&gSoundTestCommandIds)
 static inline void IdList_Add(s32 *src) {
-    s32 n = gSoundTestCommandIds.count;
     s32 *data = gSoundTestCommandIds.data;
+    s32 n = gSoundTestCommandIds.count;
     gSoundTestCommandIds.count = n + 1;
     data[n] = *src;
 }
