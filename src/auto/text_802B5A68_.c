@@ -413,6 +413,8 @@ extern "C" void exportSceneCallbackEntries(s32 collection) {
 }
 #pragma cplusplus reset
 #pragma pop
+#pragma push
+#pragma use_lmw_stmw off
 void fn_802B5F98(void) {
     register char *base = lbl_8034A598;
     s32 index, i, j;
@@ -882,7 +884,7 @@ loop_body:
     offset += 0x28;
     i++;
 loop_test:
-    if (((s32 *)&gDebugRecordList)[1] > i)
+    if (i < ((s32 *)gDebugRecordList)[1])
         goto loop_body;
 }
 #pragma use_lmw_stmw reset
