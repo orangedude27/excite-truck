@@ -197,7 +197,6 @@ extern void resetSparkSystem(s32);
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
 extern s32 randomIntBetween(s32, s32, f32, f32, f32);
-extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 
 extern s32 shortSparkSystem;
 extern s32 longSparkSystem;
