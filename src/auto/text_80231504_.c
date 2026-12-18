@@ -643,7 +643,7 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
   spC = farg0;
   sp10 = farg1;
   sp14 = arg2;
-  lbl_8055F074 = arg2 == 0xFF000000;
+  *(s8 *)&lbl_8055F074 = arg2 == 0xFF000000;
   ((void (*)(u8 **, u8 **)) fn_80232024)((u8 **) (&sp8), (u8 **) (&sp14));
   var_r31 = 1;
   if ((*((u32 *) (((u8 *) arg1) + 8))) != 0)
@@ -666,11 +666,11 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
     }
     if (arg4 != 0)
     {
-      ((void (*)(s32 *, s32)) beginTextDrawWithColorEx)((s32 *) var_r29, arg4);
+      beginTextDrawWithColorEx((s32 *) var_r29, arg4, var_r5);
     }
     else
     {
-      beginTextDrawWithColor((s32 *) var_r29, var_r5 & 0xFFFF);
+      beginTextDrawWithColor((s32 *) var_r29, var_r5);
     }
     rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
     {
@@ -688,7 +688,6 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
     }
     var_r31 -= 1;
   }
-
 }
 
 /* Allocate and clear the 0x16C-byte gText font-tracker cache (gTexBlockCache); panic with the double-init message if one is already allocated. */ void initTextFontTracker(void) {
@@ -1303,21 +1302,23 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
       beginTextDrawWithColor((s32 *) base, arg);
       while (((s8) text[pos]) != 0)
       {
-        u8 *g;
-        u16 code;
-        s32 off;
         u8 *next;
-        u8 *p = &((u8 *)text)[pos];
-        u8 ch = ((u8 *)text)[pos];
+        u8 *p;
+        s32 off;
+        u16 code;
+        u8 *g;
+        u8 ch;
+        p = &((u8 *)text)[pos];
+        ch = ((u8 *)text)[pos];
         if ((ch & 0xF0) == 0xE0)
         {
-          next = p + 3;
           code = (((ch & 0xF) << 12) | ((p[1] & 0x3F) << 6)) | (p[2] & 0x3F);
+          next = p + 3;
         }
         else if ((ch & 0xE0) == 0xC0)
         {
-          next = p + 2;
           code = ((ch & 0x1F) << 6) | __rlwinm(p[1], 0, 26, 23);
+          next = p + 2;
         }
         else
         {
