@@ -892,17 +892,18 @@ void fn_80217EC0(void *arg0, int arg1, int arg2) {
     int keyIndex;
     char *item;
     int direction;
-    int value;
     int score;
     int eligible;
     float threshold;
+    int temp;
 
     if (count < 1) return;
     last = -1;
     keyIndex = 0;
     scan = (char *)arg0;
     for (; keyIndex < count; scan += 8, keyIndex++) {
-        if (*(int *)((char *)arg0 + 0x498) == *(int *)(scan + 0x4A0))
+        temp = *(int *)((char *)arg0 + 0x498);
+        if (temp == *(int *)(scan + 0x4A0))
             last = keyIndex;
     }
     threshold = uiMenuZero;
@@ -935,17 +936,19 @@ eligible_check:
                 if (deltaY * direction <= 10) goto next_candidate;
             }
             if (arg1 != 0) {
-                value = getAbs(deltaY) - 10;
-                value &= ~(value >> 31);
+                int raw = getAbs(deltaY) - 10;
+                int value = raw & ~(raw >> 31);
+                int dist;
                 direction = arg2 != 0 ? -1 : 1;
-                score = deltaX * direction;
-                score += value * 300;
+                dist = deltaX * direction;
+                score = dist + value * 300;
             } else {
-                value = getAbs(deltaX) - 10;
-                value &= ~(value >> 31);
+                int raw = getAbs(deltaX) - 10;
+                int value = raw & ~(raw >> 31);
+                int dist;
                 direction = arg2 != 0 ? -1 : 1;
-                score = deltaY * direction;
-                score += value * 300;
+                dist = deltaY * direction;
+                score = dist + value * 300;
             }
             if (score < best) {
                 bestIndex = candidateIndex;
