@@ -8735,41 +8735,35 @@ void fftFixed8(void *data) {
 }
 
 #pragma push
+#pragma processor gekko
+#pragma scheduling on
+#pragma opt_common_subs on
+#pragma opt_lifetimes on
 #pragma use_lmw_stmw off
-#pragma opt_lifetimes off
 void fn_801250CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 half = arg0 >> 1;
-    f32 *b = (f32 *)arg1;
-    f32 *w = (f32 *)arg3;
-    f32 *p = b + 2;
-    f32 *q = w;
-    s32 j;
-    s32 i = 0;
-    s32 step = (arg2 * 2) / half;
-    for (j = 2; j < half; j += 2) {
-        f32 x, y, t, v, z, c, re, im;
-        s32 off;
-        i += step;
-        off = arg0 - j;
-        x = p[0];
-        y = w[arg2 - i];
-        t = x - b[off];
-        z = 0.5f - y;
-        v = p[1] + b[off + 1];
-        q += step;
-        c = *q;
-        re = z * t - c * v;
-        im = c * t + z * v;
-        p[0] = x - re;
-        p[1] -= im;
-        b[off] += re;
-        b[off + 1] -= im;
-        p += 2;
+    s32 j, k, kk, ks, m;
+    f32 wkr, wki, xr, xi, yr, yi;
+    f32 *a = (f32 *)arg1;
+    f32 *c = (f32 *)arg3;
+    m = arg0 >> 1;
+    ks = (arg2 * 2) / m;
+    kk = 0;
+    for (j = 2; j < m; j += 2) {
+        k = arg0 - j;
+        kk += ks;
+        wkr = 0.5f - c[arg2 - kk];
+        wki = c[kk];
+        xr = a[j] - a[k];
+        xi = a[j + 1] + a[k + 1];
+        yr = wkr * xr - wki * xi;
+        yi = wkr * xi + wki * xr;
+        a[j] -= yr;
+        a[j + 1] -= yi;
+        a[k] += yr;
+        a[k + 1] -= yi;
     }
 }
 #pragma pop
-#pragma push
-#pragma use_lmw_stmw off
 void fn_801252D8(s32 n, f32 *a, s32 m, f32 *w) {
     s32 half = n >> 1;
     f32 *p = a;
