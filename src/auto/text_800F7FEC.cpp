@@ -2249,28 +2249,30 @@ extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F8540(void* self, 
     return self;
 }
 
-#pragma use_lmw_stmw off
+#pragma opt_common_subs off
 extern "C" void *__dt__Q36nw4hbm3snd11SoundPlayerFv(void *arg0, s32 arg1) {
-    class Dummy {
-    public:
-        virtual void v0() {}
-        virtual void v1() {}
-        virtual void v2() {}
-        virtual void v3() {}
-        virtual void destroy(s32) {}
+    struct StoppableSound {
+        virtual ~StoppableSound();
+        virtual void unusedVirtual0();
+        virtual void unusedVirtual1();
+        virtual void unusedVirtual2();
+        virtual void stopAllSound(s32);
     };
-    register void *it;
-    register void *head;
-    register void *node;
     if (arg0 != 0) {
-        head = (char *)arg0 + 4;
-        it = *(void **)head;
-        while (it != head) {
-            node = it;
-            it = *(void **)it;
-            if (node == 0)
+        struct { void *head; } cursor;
+        cursor.head = *(void **)((u8 *)arg0 + 4);
+        void *&head = cursor.head;
+        struct { void *end; } sentinel;
+        sentinel.end = (u8 *)arg0 + 4;
+        void *&end = sentinel.end;
+        void *soundNode;
+        while (head != end) {
+            soundNode = head;
+            head = *(void **)soundNode;
+            if (soundNode == 0) {
                 Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803262E8, 0x23D, (const char *)lbl_803262C4);
-            ((Dummy *)((char *)node - 0xC0))->destroy(0);
+            }
+            ((StoppableSound *)((u8 *)soundNode - 0xC0))->stopAllSound(0);
         }
         if ((char *)arg0 + 0x18)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)arg0 + 0x18, 0);
@@ -2283,8 +2285,6 @@ extern "C" void *__dt__Q36nw4hbm3snd11SoundPlayerFv(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs off
 void Update__Q36nw4hbm3snd11SoundPlayerFv(void *player) {
     /* Advance every sound on this SoundPlayer's priority list once, then re-sort
      * the list by priority. The list is a nw4 LinkList with a sentinel at +4 of
