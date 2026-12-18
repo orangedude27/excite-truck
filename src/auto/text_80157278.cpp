@@ -2084,7 +2084,7 @@ extern "C" void BonusTracker_updateStandalone(void* tracker) {
 extern f32 lbl_8056179C;
 #pragma push
 #pragma processor 750
-extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
+extern "C" f32 BonusTracker_updateCountdown(Fn80159C34Obj* arg0, const void* arg1) {
  s32 n; f32 value = arg0->m254 - 0.016683306f, result = 0.0f; s32 done; s32 tmp2620;
  value = (result > value) ? result : value;
  tmp2620 = *(s32*)((u8*)arg1 + 0x2620);
