@@ -892,6 +892,15 @@ void SoundArchivePlayer::SeqLoadCallback::CancelLoading(u32 taskId) const {
     detail::TaskManager::GetInstance().CancelByTaskId(taskId);
 }
 
+extern "C" s32 fn_80128668(void);
+extern "C" /* Returns the object untouched; when it is non-null and shouldDestroy is positive it releases it through MemFreeRing(object, 3) (the free call takes the object implicitly in r3). */ s32 disposeCallbackDestroy(s32 object, s32 shouldDestroy) {
+    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+    if (object != 0 && shouldDestroy > 0) {
+        fn_80128668();
+    }
+    return object;
+}
+
 detail::Channel* SoundArchivePlayer::SeqNoteOnCallback::NoteOn(detail::SeqPlayer* seqPlayer, int bankNo,
                                                                const detail::NoteOnInfo& noteOnInfo) {
     if (!mSoundArchivePlayer.IsAvailable()) {
