@@ -9875,10 +9875,7 @@ char getGamePadState(void) {
 #pragma opt_propagation on
 #pragma scheduling on
 extern char lbl_8055DF08;
-/* Returns the mode-exit request flag polled by mode loops to break out and tear down. */
-char getModeExitRequest(void) {
-    return lbl_8055DF08;
-}
+char getModeExitRequest(void);
 
 void clearModeExitRequest(void) {
     /* Clear the global mode-exit request flag read by getModeExitRequest; mode loops poll
