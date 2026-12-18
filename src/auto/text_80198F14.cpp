@@ -2658,7 +2658,7 @@ extern "C" s32 fn_8019EA7C(void* arg0, void* arg1) {
     f32 temp_f3;
     f32 temp_f4;
     volatile f32 sp[9];
-    u16 res;
+    s32 res = 0;
 
     temp_r3 = ((Fn8019EA7CDispatch*)arg1)->Get();
     temp_r5 = *(void**)((u8*)arg0 + 0xC);
@@ -2669,7 +2669,8 @@ extern "C" s32 fn_8019EA7C(void* arg0, void* arg1) {
     sp[6] = temp_f4;
     sp[1] = temp_f2;
     sp[5] = temp_f1 - *(f32*)((u8*)temp_r3 + 0x2C);
-    return (u16)fn_8019E874(arg0, (void**)arg1, temp_r5, temp_f1, temp_f2, temp_f3, temp_f4) != 0;
+    res = (res | fn_8019E874(arg0, (void**)arg1, temp_r5, temp_f1, temp_f2, temp_f3, temp_f4)) != 0;
+    return res;
 }
 #pragma use_lmw_stmw on
 /* Byte-swap all four 16-bit fields of each 8-byte hierarchy node in a SOLB resource's table, recursing into the four children of every node whose child-start index (+4) is non-zero. */ extern "C" void byteSwapHierarchyNodes(s32 baseRaw, s32 index) {
@@ -4866,7 +4867,9 @@ extern "C" void fn_801A2674(void*, s32, s32, f32);
 extern "C" void *fn_801A25F8(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   f32 init = 1.0f;
-  *((void **) arg0) = lbl_80333818;
+  void **temp;
+  temp = (void **) arg0;
+  *temp = lbl_80333818;
   *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
   *((s32 *) (((u8 *) arg0) + 0x30)) = arg2;
   *((s32 *) (((u8 *) arg0) + 4)) = arg3;
@@ -5750,8 +5753,8 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
   const f32 *m0 = *((const f32 **) (((u8 *) arg0) + 0xC));
   s32 g = gShapeBeamColor;
   s32 i = 0;
-  u32 t1 = ((u32 *) m0)[10];
   u32 t0 = ((u32 *) m0)[9];
+  u32 t1 = ((u32 *) m0)[10];
   ((u32 *) pos)[0] = t0;
   ((u32 *) pos)[1] = t1;
   ((u32 *) pos)[2] = ((u32 *) m0)[11];
@@ -6354,7 +6357,9 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
     };
     register void* vtable = lbl_803336F8;
     s32 t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    t0 = *(volatile s32*)((char*)arg4 + 0x00);
+    s32 temp;
+    temp = *(volatile s32*)((char*)arg4 + 0x00);
+    t0 = temp;
     t2 = *(volatile s32*)((char*)arg4 + 0x08);
     t3 = *(volatile s32*)((char*)arg4 + 0x0C);
     t4 = *(volatile s32*)((char*)arg4 + 0x10);
