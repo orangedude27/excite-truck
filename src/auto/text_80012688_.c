@@ -4,7 +4,7 @@
 #include "types.h"
 
 extern char sShutdownRecord[4];
-extern u32 lbl_8055D4E8;
+extern u32 sEndOfTableSentinel;
 extern void fn_8000D838(void *record);
 
 /* Static constructor (.ctors entry D_802ED094): register this module's static-destructor
@@ -13,7 +13,7 @@ extern void fn_8000D838(void *record);
 void fn_80012688(void) {
 #define RegisterStaticDtor fn_8000D838
 #define StaticDtorRecord   sShutdownRecord
-#define EndOfTableSentinel lbl_8055D4E8
+#define EndOfTableSentinel sEndOfTableSentinel
 #define STATIC_DTOR_LIST_END 0x7f000000
     RegisterStaticDtor(&StaticDtorRecord);
     EndOfTableSentinel = STATIC_DTOR_LIST_END;
