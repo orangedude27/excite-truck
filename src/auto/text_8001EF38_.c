@@ -274,7 +274,7 @@ struct ValueNode_8001EFF0 {
 #pragma cplusplus off
 #pragma pop
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void fn_8001EFF0(void) {
     struct L {
         s32 *res;
