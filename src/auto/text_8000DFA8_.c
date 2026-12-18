@@ -156,9 +156,9 @@ void loadDashArrowModel(const char *modelPath) {
     sArrowModelHandle = mrModelCreateFromPath((s32)modelPath, 0, 0);
 }
 
+/* Unload the dash HUD arrow model held in sArrowModelHandle and reset the handle to
+   MODEL_INVALID (-1). */
 void unloadDashArrowModel(void) {
-    // Unload the model held in sArrowModelHandle (via mrModelUnload/MRModel_ReleaseModel)
-    // and reset its handle to MODEL_INVALID (-1).
     MRModel_ReleaseModel(sArrowModelHandle);
     sArrowModelHandle = -1;
 }
