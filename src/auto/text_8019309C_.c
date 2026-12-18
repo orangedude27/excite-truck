@@ -3424,13 +3424,14 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
         virtual void d3();
         virtual void *call();
     };
-    AIDriver *p = (AIDriver *)arg0;
+    unsigned char *p = (unsigned char *)arg0;
     float vals[2];
     float rate;
     float motion;
     float field3C;
     float field38;
     float term1;
+    float k;
     float term2;
     float height;
     float sum;
@@ -3438,37 +3439,37 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
     int update;
     void *obj;
     void *result;
-    p->targetHitCount += 1;
+    *(int *)(p + 0x100) += 1;
     update = 1;
-    if (p->hasTargetHit != 0)
-        update = p->targetHitTime > farg0;
+    if (p[0xFC] != 0)
+        update = *(float *)(p + 0xEC) > farg0;
     if (update) {
-        p->targetHitTime = farg0;
+        *(float *)(p + 0xEC) = farg0;
         obj = getRegisteredObject(arg1);
         vals[0] = *(float *)((char *)obj + 0x88);
         vals[1] = *(float *)((char *)obj + 0x90);
         obj = getDeitySlotThunk(arg1);
         result = ((VObj *)obj)->call();
         if (result) {
-            float v0, v1, k;
-            p->hasTargetHit = 1;
-            rate = p->heightRate;
+            float v0, v1;
+            p[0xFC] = 1;
+            rate = *(float *)(p + 0x27C);
             motion = rate * farg0;
             v1 = vals[1];
             field3C = *(float *)((char *)result + 0x3C);
             field38 = *(float *)((char *)result + 0x38);
             v0 = vals[0];
             term1 = field3C * v1;
-            v0 *= field38;
-            height = p->baseHeight + motion;
-            sum = v0 + term1;
-            p->targetHitOffset = farg1;
-            p->targetHitId = arg1;
+            term2 = field38 * v0;
+            height = *(float *)(p + 0x278) + motion;
+            sum = term2 + term1;
+            *(float *)(p + 0xF8) = farg1;
+            *(int *)(p + 0x114) = arg1;
             k = 1.1f;
             output = k * sum;
-            p->targetHitHeight = height;
-            p->targetHitArg2 = farg2;
-            p->targetHitOutput = output;
+            *(float *)(p + 0x108) = height;
+            *(float *)(p + 0x110) = farg2;
+            *(float *)(p + 0x104) = output;
         }
     }
 }
