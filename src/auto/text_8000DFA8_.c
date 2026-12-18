@@ -116,7 +116,7 @@ extern UnkF22C *saveDataObject;
 extern void MRModel_ReleaseModel(s32);
 /* Handle of the UI arrow model ("hlparrow.mod") loadDashArrowModel loads at startup and
  * fn_8000F1B4 unloads again. */
-extern s32 lbl_80558A94;
+extern s32 sArrowModelHandle;
 /* mrModelLoad: load a MODL resource by path (variant/flags select within it) and
  * create its instance; returns the handle mrModelUnload (MRModel_ReleaseModel) releases. */
 extern s32 mrModelCreateFromPath(s32, s32, s32);
@@ -152,7 +152,7 @@ extern char sCountdownHighSoundName[];
 #pragma scheduling on
 void loadDashArrowModel(const char *modelPath) {
 #define mrModelLoad mrModelCreateFromPath
-#define arrowModel  lbl_80558A94
+#define arrowModel  sArrowModelHandle
     /* Load one of the UI's models by name -- the startup fn_8000F884 passes the
      * "hlparrow.mod" entry of its string table -- with mrModelLoad, and keep the
      * instance handle this module's shutdown fn_8000F1B4 unloads.  (rename_symbol
@@ -164,10 +164,10 @@ void loadDashArrowModel(const char *modelPath) {
 }
 
 void fn_8000F1B4(void) {
-    // Unload the model held in lbl_80558A94 (via mrModelUnload/MRModel_ReleaseModel)
+    // Unload the model held in sArrowModelHandle (via mrModelUnload/MRModel_ReleaseModel)
     // and reset its handle to MODEL_INVALID (-1).
-    MRModel_ReleaseModel(lbl_80558A94);
-    lbl_80558A94 = -1;
+    MRModel_ReleaseModel(sArrowModelHandle);
+    sArrowModelHandle = -1;
 }
 
 /* Initializes the 3-2-1 countdown assets: caches the handle from ArtSetGet and loads the two sound objects. */
