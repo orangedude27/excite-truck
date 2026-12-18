@@ -136,30 +136,23 @@ int instanceId;
 }
 #pragma scheduling invalid_target
 void MRModel_LinkDisplayEntry(void *a, void *b, int x, int y, signed char z) {
-    unsigned char *entry;
-    register int count = gDisplayEntryPool[0];
-    register int limit = gDisplayEntryPool[1];
-    unsigned char *base;
-    register int offset;
-    if (count < limit) {
-        offset = count * 0x14;
-        base = (unsigned char *)(unsigned long)gDisplayEntryPool[2];
-        gDisplayEntryPool[0] = count + 1;
-        entry = base + offset;
+    struct DisplayEntry *entry;
+    if (gDisplayEntryPool[0] < gDisplayEntryPool[1]) {
+        entry = (struct DisplayEntry *)gDisplayEntryPool[2] + gDisplayEntryPool[0]++;
     } else {
         entry = 0;
     }
     if (entry == 0)
         return;
-    *(int *)(entry + 0) = *(int *)((char *)a + 12);
-    *(signed char *)(entry + 4) = z;
-    *(int *)(entry + 8) = x;
+    entry->surface = *(int *)((char *)a + 12);
+    entry->status = z;
+    entry->transformId = x;
     if ((*(unsigned int *)((char *)a + 4) & 1) != 0)
-        *(int *)(entry + 12) = y;
+        entry->entryId = y;
     else
-        *(int *)(entry + 12) = -1;
-    *(void **)(entry + 16) = *(void **)((char *)b + 8);
-    *(void **)((char *)b + 8) = entry;
+        entry->entryId = -1;
+    entry->next = *(struct DisplayEntry **)((char *)b + 8);
+    *(struct DisplayEntry **)((char *)b + 8) = entry;
 }
 /* Empty the display-entry pool by resetting its used-count (gDisplayEntryPool[0]) to zero. */ void mrModelResetDisplayEntries(void) {
     /* Reset the used-count at +0 of the display entry pool gDisplayEntryPool, emptying it. */
