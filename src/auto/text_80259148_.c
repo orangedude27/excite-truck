@@ -890,11 +890,11 @@ void fn_8025A204(void) {
     register int zero = 0;
     ((void (*)(void))registerAchievementSounds)();
     base = sNullFloat;
+    index = 0;
     lbl_80498EAC[0] = base;
     lbl_80498EAC[1] = lbl_80563AEC;
     lbl_80498EAC[2] = base;
     lbl_8055F398 = lbl_80563AF0;
-    index = 0;
     entry = lbl_80344EA0;
     do {
         float f;
@@ -910,14 +910,15 @@ void fn_8025A204(void) {
         fn_8001EFB0((void *)&state.object);
         if (lbl_8055F67C != 0) {
             state.next = state.selected + 0x32;
-            firstResult = getAchievementLevel(state.object, state.next);
         }
-        state.difference = (firstResult != getAchievementLevel(state.object, state.selected));
+        firstResult = getAchievementLevel(state.object, state.next);
+        s = getAchievementLevel(state.object, state.selected);
+        state.difference = (firstResult != s);
         state.number = (float)(int)state.selected;
         current = (int)(state.number + s_floatEpsilon);
         writeTextNumber(state.shortText, 0x14, current);
         firstResult = 1;
-        if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
+        if (state.dialog != 0 && (state.flag != 0 || state.difference == 0))
             firstResult = zero;
         current = getAchievementLevel(state.object, current);
         state.saved = current;
@@ -954,7 +955,8 @@ void fn_8025A204(void) {
         s = state.selected;
         state.dialog = 1;
         if (n != s) {
-            ((void (*)(void *, void *))(*(void ***)achievementBanner)[14])(achievementBanner, lbl_80344DE0);
+            void **vt = *(void ***)achievementBanner;
+            ((void (*)(void *, void *))vt[14])(achievementBanner, lbl_80344DE0);
             fn_8025978C((void **)&text);
         }
         index++;
@@ -1249,7 +1251,7 @@ extern float lbl_80498EAC[3];
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void fn_8025AA90(void *arg0, float farg0) {
+void updateAchievementBannerOrientation(void *arg0, float farg0) {
     unsigned char info[0x60];
     float rot[9];
     float v50[3];
