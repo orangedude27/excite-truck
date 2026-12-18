@@ -357,9 +357,9 @@ int setStringOption(int section, int key, char *valueStr) {
 }
 #pragma push
 #pragma scheduling 603
-int fn_80133780(void *arg0, void *arg1)
+int fn_80133780(const void *arg0, const void *arg1)
 {
-  int result = (*((int *) (((char *) arg0) + 4))) - (*((int *) (((char *) arg1) - ((-4) & 0xFFFF))));
+  int result = (*((const int *) (((const char *) arg0) + 4))) - (*((const int *) (((const char *) arg1) - ((-4) & 0xFFFF))));
   switch (result)
   {
     case 0:
@@ -374,8 +374,8 @@ int fn_80133780(void *arg0, void *arg1)
   return result;
 }
 #pragma pop
-extern void qsort(void *, int, int, int (*)(void *, void *));
-int fn_80133780(void *, void *);
+extern void qsort(void *, int, int, int (*)(const void *, const void *));
+int fn_80133780(const void *, const void *);
 #pragma scheduling invalid_target
 void fn_801337C8(void) {
     /* Sort the options table's entries in place by section, then by key. */
