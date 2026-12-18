@@ -11,15 +11,16 @@ void initModuleShutdownAndMaxSentinel(void);
 DECL_SECTION(".ctors$00") funcptr_t D_802ED084 = initModuleShutdownAndMaxSentinel;
 
 #pragma section ".ctors$00"
-/* Static initializer: registers a static-destructor record, then sets its associated word. */
+/* Static constructor: chain this module's shutdown record onto the global static-destructor
+   list so it is destroyed at exit, then prime the module's 0x7F000000 (unbounded max) sentinel. */
 void initModuleShutdownAndMaxSentinel(void)
 {
-#define s_initRecord sModuleShutdownRecord
-#define STATIC_DTOR_LIST_END 0x7f000000
-    fn_8000D838(&s_initRecord);
-    sMaxValueSentinel = STATIC_DTOR_LIST_END;
-#undef STATIC_DTOR_LIST_END
-#undef s_initRecord
+#define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
+#define MAX_VALUE_SENTINEL 0x7f000000
+    registerStaticDtorRecord(&sModuleShutdownRecord);
+    sMaxValueSentinel = MAX_VALUE_SENTINEL;
+#undef MAX_VALUE_SENTINEL
+#undef registerStaticDtorRecord
 }
 
 #pragma force_active on
