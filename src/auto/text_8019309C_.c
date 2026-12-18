@@ -3222,10 +3222,23 @@ static inline void sub_801973FC(Vec2_801973FC *out, float *a, float *b) {
 static inline float dot_801973FC(float *a, Vec2_801973FC *b) {
     return a[0] * b->x + a[1] * b->y;
 }
-float fn_801973FC(float *arg0, float *arg1, void *arg2) {
-    float temp_f3 = arg1[0] - ((float *)arg2)[0];
-    float temp_f2 = arg1[1] - ((float *)arg2)[1];
-    return arg0[0] * temp_f3 + arg0[1] * temp_f2;
+float fn_801973FC(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
+    volatile float d[2];
+    float r2;
+    float r1;
+    float dy;
+    float dx;
+    float y;
+    float x;
+    dx = arg1[0] - ((float *)arg2)[0];
+    dy = arg1[1] - ((float *)arg2)[1];
+    x = arg0[0];
+    y = arg0[1];
+    r1 = x * dx;
+    d[0] = dx;
+    r2 = y * dy;
+    d[1] = dy;
+    return r1 + r2;
 }
 
 #pragma push
