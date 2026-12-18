@@ -8929,6 +8929,8 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
     }
 }
 
+#pragma push
+#pragma use_lmw_stmw on
 void fn_80125960(void *arg0, s32 arg1, void *arg2, void *arg3) {
     s32 sp8[64];
     s32 *var_r12;
