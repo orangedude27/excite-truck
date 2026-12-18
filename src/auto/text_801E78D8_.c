@@ -125,18 +125,18 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void beginWorldCommon(long arg0) {
+/* "WorldBeginCommon": build the world for a race scene - wait for race.res, reset the world globals and object tables, then bring up the track, physics, sound groups, cloth, arena and rendering subsystems in the original call order, logging the total time. */ void beginWorldCommon(long scene) {
     /* Initialize the scene and its subsystems in the original call order. */
     static unsigned long sBss0[4];
     static long sBss1[4];
     static unsigned char sBssPad[0xE0];
     static unsigned char sBss100[0x3F8];
-    long start;
-    unsigned sp8;
-    buildSceneSoundGroupTable(arg0);
-    start = KERNEL_GetTimeMs();
+    long startTime;
+    unsigned viewFlags;
+    buildSceneSoundGroupTable(scene);
+    startTime = KERNEL_GetTimeMs();
     WaitForNamedResource("race.res");
-    memcpy(sBss100, (void *)arg0, 0x3f8);
+    memcpy(sBss100, (void *)scene, 0x3f8);
     lbl_8055EB12 = 1;
     lbl_8055EB30 = (void *)getRecordEntryCount();
     lbl_8055EB2C = (void *)-1;
@@ -151,22 +151,22 @@ void beginWorldCommon(long arg0) {
     lbl_8055EB40 = operatorNewArray(0xb40, "world:wobjects[]");
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
     updateProgressMessage(lbl_8055AF18, lbl_80562DA4);
-    Event_ClearAllHandlers(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
+    Event_ClearAllHandlers(); memset(&viewFlags, 0, 4); viewFlags = *(long *)(scene + 0x3e0);
     PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); fn_801EFF4C(); initCarInfo();
-    createRaceResultTables(arg0); PumpSystemTasks(); fn_80176460(arg0 + 0x3e4, arg0, &sp8);
-    if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(arg0);
-    fn_801EA1D8(); initTransientWorldSystems(arg0); initClothSystems(); resetViewToDefaults(arg0 + 0x3e4);
-    fn_801EA394(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(arg0);
-    fn_80136764(); fn_8013477C(arg0); initStaticGobSubsystem(arg0); fn_80265D8C(arg0);
+    createRaceResultTables(scene); PumpSystemTasks(); fn_80176460(scene + 0x3e4, scene, &viewFlags);
+    if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(scene);
+    fn_801EA1D8(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
+    fn_801EA394(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(scene);
+    fn_80136764(); fn_8013477C(scene); initStaticGobSubsystem(scene); fn_80265D8C(scene);
     updateProgressMessage("load track", lbl_80562DA0); fn_801DCE0C(0);
-    initializeTrackGrf(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
-    fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); buildScenePhysicsObjects(arg0);
-    PumpSystemTasks(); initGameSubsystems(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
+    initializeTrackGrf(scene); getContestSlotEntry(*(long *)(scene + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
+    fn_801FA298(scene); fn_801E96D8(scene); fn_801EC11C(); buildScenePhysicsObjects(scene);
+    PumpSystemTasks(); initGameSubsystems(scene); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     updateProgressMessage("Textures", lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); dropProgressMessage("-WorldBeginCommon", 1);
     fn_8000D878(); initSplitScreenViewRegions(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
-    Abend_Log("WorldBeginCommon: %d msec", KERNEL_GetTimeMs() - start);
+    Abend_Log("WorldBeginCommon: %d msec", KERNEL_GetTimeMs() - startTime);
     HomeMenu_setMode(1); PumpSystemTasks();
 }
 #pragma pop
