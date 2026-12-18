@@ -1112,7 +1112,7 @@ char isSceneActive(void) {
 }
 
 /* Consume the first restart-request flag: report 1 only while the game is not tearing down (gSceneActive == 0) and byte 0 of the restart flags is set, then clear it. */
-s32 fn_80009C8C(void) {
+s32 consumeGameRestartRequest(void) {
     s32 restartRequested = 0;
 
     if ((u8)gSceneActive == 0 && (u8)gRestartRequestFlags != 0)

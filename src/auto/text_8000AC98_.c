@@ -968,7 +968,7 @@ extern int fn_800074C4(void);
 extern int fn_8000749C(void);
 extern int fn_80009C80(void);
 extern int consumeRestartRequest(void);
-extern int fn_80009C8C(void);
+extern int consumeGameRestartRequest(void);
 extern void finalizePendingAwardsIfIdle(void);
 extern void fn_8001EFB4(void);
 #pragma push
@@ -1051,7 +1051,7 @@ state_check:
         fn_80128678();
     }
     requestPhysicsMode(0x1200, 0);
-    if (fn_80009C8C() != 0) {
+    if (consumeGameRestartRequest() != 0) {
         goto restart;
     }
 
