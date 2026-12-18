@@ -4,7 +4,7 @@
 
 extern char sModuleShutdownRecord[4];
 extern int fn_8000D838(void*);
-extern u32 lbl_8055D440;
+extern u32 sMaxValueSentinel;
 void fn_8000D800(void);
 
 #pragma section ".ctors$00"
@@ -17,7 +17,7 @@ void fn_8000D800(void)
 #define s_initRecord sModuleShutdownRecord
 #define STATIC_DTOR_LIST_END 0x7f000000
     fn_8000D838(&s_initRecord);
-    lbl_8055D440 = STATIC_DTOR_LIST_END;
+    sMaxValueSentinel = STATIC_DTOR_LIST_END;
 #undef STATIC_DTOR_LIST_END
 #undef s_initRecord
 }
