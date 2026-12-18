@@ -89,40 +89,25 @@ int fn_8020CF68(void) {
 #pragma push
 #pragma scheduling invalid_target
 void fn_8020CF6C(int arg0) {
-    if (arg0 == 1)
-        goto case_one;
-    if (arg0 < 1) {
-        if (arg0 >= 0)
-            goto case_zero;
-        return;
-    }
-    if (arg0 == 4)
-        goto case_four;
-    return;
-
-case_zero: {
-        float value = lbl_80563318;
-        value += sMusicVolume;
+    switch (arg0) {
+    case 0: {
+        float value = lbl_80563318 + sMusicVolume;
         if (value < lbl_8056331C)
-            sMusicVolume = lbl_8056331C;
-        else
             sMusicVolume = value;
-        setMusicMixerVolume(sMusicVolume);
-        return;
-    }
-
-case_one: {
-        float value = lbl_80563318 + sEffectsVolume;
-        if (value < lbl_8056331C)
-            sEffectsVolume = lbl_8056331C;
         else
-            sEffectsVolume = value;
-        return;
+            sMusicVolume = lbl_8056331C;
+        setMusicMixerVolume(sMusicVolume);
+        break;
     }
-
-case_four:
-    advanceGameState();
-    return;
+    case 1: {
+        float value = lbl_80563318 + sEffectsVolume;
+        sEffectsVolume = (value < lbl_8056331C) ? value : lbl_8056331C;
+        break;
+    }
+    case 4:
+        advanceGameState();
+        break;
+    }
 }
 #pragma pop
 extern float lbl_80563318;
@@ -284,6 +269,7 @@ void fn_8020D29C(void) {
 #pragma use_lmw_stmw off
 extern "C" void fn_8020D2D4(void)
 {
+  unsigned long z;
   char buf130[0x30];
   char buf110[32];
   char bufF0[32];
@@ -316,7 +302,8 @@ extern "C" void fn_8020D2D4(void)
   initDefaultViewMatrix(buf130);
   DrawList_loadMatrix(buf130);
   setCameraProjection(lbl_8056331C, lbl_80563324, lbl_80563328);
-  f21 = lbl_8056332C * ((float) KERNEL_GetTimeMs());
+  f21 = lbl_8056332C;
+  f21 *= ((float) KERNEL_GetTimeMs());
   drawSolidQuad(0x7F000000 & 0xFFu, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C);
   if (sVolMenuLayout != 0)
   {
@@ -341,7 +328,7 @@ extern "C" void fn_8020D2D4(void)
           int isSel;
           char *name;
           {
-            unsigned long z;
+            
             for (z = 0; z < 8; z++)
             {
               ((unsigned int *) buf110)[z] = 0;
@@ -368,8 +355,10 @@ extern "C" void fn_8020D2D4(void)
             {
             }
             {
-              int n = 0x20;
-              char *d = buf110;
+              
+              char *d;
+              z = 0x20;
+              d = buf110;
               do
               {
                 volatile char c = *(name++);
@@ -383,8 +372,8 @@ extern "C" void fn_8020D2D4(void)
                 }
                 while (0);
               }
-              while ((--n) > 0);
-              if (n <= 0)
+              while ((--z) > 0);
+              if (z <= 0)
               {
                 d[-1] = 0;
               }
@@ -397,20 +386,22 @@ extern "C" void fn_8020D2D4(void)
           boundedSprintf(bufD0, 0x20, lbl_8055B63C, i);
           isSel = i == sVolMenuSelection;
           {
-            Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(bufD0);
+            Item8020D2D4 *it;
+            it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(bufD0);
             spB0.h = it->h;
             spB0.e = it->e;
             spB0.f = it->f;
             spB0.color = it->color;
           }
-          sp8 = 0xFF;
           spC = f24;
+          sp8 = 0xFF;
           if (isSel)
           {
             computeHighlightPulse(&sp8, &spC, &spB0.color, 1);
           }
           {
-            Item8020D2D4 *it = ((Dummy_8020D2D4 *) (sVolMenuLayout & 0xFF))->m3(bufF0);
+            Item8020D2D4 *it;
+            it = ((Dummy_8020D2D4 *) (sVolMenuLayout & 0xFF))->m3(bufF0);
             if (it != 0)
             {
               sp94.h = it->h;
@@ -438,10 +429,12 @@ extern "C" void fn_8020D2D4(void)
           }
           if (isSel && ((i <= (5 - 1)) & 0xFFFFu))
           {
-            int a = 1;
-            int b = 1;
+            int a;
+            int b;
             unsigned int c30;
             unsigned int c24;
+            a = 1;
+            b = 1;
             switch (i)
             {
               case 0:
@@ -477,7 +470,8 @@ extern "C" void fn_8020D2D4(void)
             c24 = -1;
             if (a == 0)
             {
-              float f = ((f21 - lbl_8055EE98) - f24) / f26;
+              float f;
+              f = ((f21 - lbl_8055EE98) - f24) / f26;
               if (f25 < f)
               {
                 f = f25;
@@ -490,7 +484,8 @@ extern "C" void fn_8020D2D4(void)
             }
             if (b == 0)
             {
-              float f = ((f21 - lbl_8055EE9C) - f24) / f26;
+              float f;
+              f = ((f21 - lbl_8055EE9C) - f24) / f26;
               if (f25 < f)
               {
                 f = f25;
@@ -503,7 +498,8 @@ extern "C" void fn_8020D2D4(void)
             }
             boundedSprintf(buf58, 0x20, fmt - (-0xAC), bufD0);
             {
-              Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
+              Item8020D2D4 *it;
+              it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
               if (it != 0)
               {
                 float f;
@@ -527,7 +523,8 @@ extern "C" void fn_8020D2D4(void)
             }
             boundedSprintf(buf58, 0x20, fmt + 0xCC, bufD0);
             {
-              Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
+              Item8020D2D4 *it;
+              it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
               if (it != 0)
               {
                 float f;
@@ -540,7 +537,7 @@ extern "C" void fn_8020D2D4(void)
                 {
                   f = f25;
                 }
-                if (f < (f24 + 1))
+                if ((f24 + 1) > f)
                 {
                   f = f24;
                 }
@@ -552,7 +549,7 @@ extern "C" void fn_8020D2D4(void)
           }
           if ((i == (2 & 0xFFFFFFFFu)) && (fn_8020CF68() == 0))
           {
-            spB0.color = ((spB0.color & 0x00FF0000) | ((spB0.color >> 1) & 0x7F000000)) | ((spB0.color & 0xFFFF) & 0xFFu);
+            z = ((spB0.color & 0xFFFF) & 0xFFu); spB0.color = ((spB0.color & 0x00FF0000) | ((spB0.color >> 1) & 0x7F000000)) | z;
           }
           hudSetEntryText(&spB0, lbl_8055B638, buf110);
             i++;
