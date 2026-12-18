@@ -29,7 +29,7 @@ extern int sScreenWidth;
 extern int sScreenHeight;
 extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
 extern float lbl_805631A0, lbl_805631A4, lbl_805631A8;
-#pragma scheduling generic
+#pragma scheduling invalid_target
 void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg4, float arg5) {
     float coords[3];
     float fx;
@@ -47,7 +47,6 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
     ((void (*)(int, int, float, float, float, float, float))updateDrawListActiveFlag)(
         arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
-#pragma scheduling invalid_target
 /* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to DrawList_beginProjection/DBC/E48/D74. */
 /* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */ void drawSplitScreenDivider(void) {
     DrawList_beginProjection(-1);
