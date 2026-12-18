@@ -481,6 +481,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
     }
     return result;
 }
+#pragma pop
 /* Rebuild the list of playable songs: empty the song table's count and, while an
  * SD card is in, scan the directory the game was pointed at (no recursion).  If
  * that holds no .mp3 at all, search the default music folder 8 levels deep. */
