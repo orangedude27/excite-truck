@@ -164,7 +164,7 @@ f32 smoothStep(f32 x) {
 #pragma scheduling invalid_target
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80013DF0(s32 screen) {
+extern "C" void findLapBody0Element(s32 screen) {
     /* Dispatch v3 ("lap_body_0") on the race-overlay layout at +0x50 of
      * screen's RaceOverlay. */
     class Obj {

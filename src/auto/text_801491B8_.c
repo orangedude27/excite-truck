@@ -4548,7 +4548,7 @@ extern s32 fn_80160A90(void);
 extern f32 parseScaledTextNumber(void *, void *);
 extern void hudPrintFormatted(void *, s32, void *, ...);
 extern void interpolateHudEntry(void *, s32, s32, f32);
-extern void *fn_80013DF0(s32, f32);
+extern void *findLapBody0Element(s32, f32);
 extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
@@ -4669,7 +4669,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * sOneScale;
         v1 = lbl_80561648 + fv;
-        r30 = (s32)fn_80013DF0(arg1, fv);
+        r30 = (s32)findLapBody0Element(arg1, fv);
         r26 = findLapNumberElement(arg1);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
