@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-extern char lbl_8055D4E0[4];
+extern char sShutdownRecord[4];
 extern u32 lbl_8055D4E8;
 extern void fn_8000D838(void *record);
 
@@ -12,7 +12,7 @@ extern void fn_8000D838(void *record);
  * end-of-table sentinel. */
 void fn_80012688(void) {
 #define RegisterStaticDtor fn_8000D838
-#define StaticDtorRecord   lbl_8055D4E0
+#define StaticDtorRecord   sShutdownRecord
 #define EndOfTableSentinel lbl_8055D4E8
 #define STATIC_DTOR_LIST_END 0x7f000000
     RegisterStaticDtor(&StaticDtorRecord);
