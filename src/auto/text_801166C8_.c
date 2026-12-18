@@ -3191,8 +3191,10 @@ extern void dvdStreamClose(void*);
 extern s32 dvdStreamSetPause(void*, s32);
 s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     s32 entry;
+    s32 temp;
     memset(arg0, 0, 0x144);
-    if (arg2 & 0x800000) {
+    temp = arg2 & 0x800000;
+    if (temp) {
         u32 v13 = *(u32*)((u8*)arg1 + 0x34);
         u32 v12 = *(u32*)((u8*)arg1 + 0x30);
         u32 size = *(volatile u32*)((u8*)arg1 + 0x2C);
@@ -4717,13 +4719,14 @@ void decodeRunLengthBandBlock(void *band, void *reader) {
     *(u32 *)reader = value; *(u32 *)((u8 *)reader + 8) = bitCount;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
  u32 *p;
- u32 bits, n, width, tree, rem, sign, mask, code;
+ u32 bits, n, width, tree, sign, mask;
  s32 out;
  u32 w2;
  u8 *dst, *table, *lut;
- u32 v, c;
  if(M2C_FIELD(arg0,u32*,0)!=M2C_FIELD(arg0,u32*,4)) return;
  n=M2C_FIELD(arg1,u32*,8); width=M2C_FIELD(arg0,u32*,0x28); p=M2C_FIELD(arg1,u32**,4); bits=M2C_FIELD(arg1,u32*,0);
  if(n<width){u32 x=*p++; out=(bits|(x<<n))&(-1U>>(32-width)); bits=x>>(width-n); n=n+32-width;} else {out=bits&(-1U>>(32-width)); bits>>=width; n-=width;}
@@ -4735,24 +4738,24 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
   if(sign&1) out=-20-out;
   mask=-1U>>(32-w2);
   do {
-   u32 w;
-   w=*(u32*)((u8*)arg2+tree*4+0x100);
+   u32 w = *(u32*)((u8*)arg2+tree*4+0x100);
+   u32 v, c;
    out--;
    if(n>=w){
-    code=(*(u8**)((u8*)arg2+tree*4+0x140))[bits&(-1U>>(32-w))];
-    tree=((u8 (*)[16])arg2)[tree][code&15]; code>>=4; bits>>=code; n-=code;
+    u32 entry=(*(u8**)((u8*)arg2+tree*4+0x140))[bits&(-1U>>(32-w))];
+    tree=((u8 (*)[16])arg2)[tree][entry&15]; entry>>=4; bits>>=entry; n-=entry;
    } else {
     u32 x=*p;
-    code=(*(u8**)((u8*)arg2+tree*4+0x140))[(bits|(x<<n))&(-1U>>(32-w))];
-    tree=((u8 (*)[16])arg2)[tree][code&15]; code>>=4;
-    if(n>=code){bits>>=code;n-=code;} else {p++; bits=x>>(code-n); n=n+32-code;}
+    u32 entry=(*(u8**)((u8*)arg2+tree*4+0x140))[(bits|(x<<n))&(-1U>>(32-w))];
+    tree=((u8 (*)[16])arg2)[tree][entry&15]; entry>>=4;
+    if(n>=entry){bits>>=entry;n-=entry;} else {p++; bits=x>>(entry-n); n=n+32-entry;}
    }
    if(n>=w2){
-    c=table[bits&mask]; v=lut[c&15]; c>>=4; bits>>=c; n-=c;
+    u32 entry=table[bits&mask]; v=lut[entry&15]; entry>>=4; bits>>=entry; n-=entry;
    } else {
     u32 x=*p;
-    c=table[(bits|(x<<n))&mask]; v=lut[c&15]; c>>=4;
-    if(n>=c){bits>>=c;n-=c;} else {p++; bits=x>>(c-n); n=n+32-c;}
+    u32 entry=table[(bits|(x<<n))&mask]; v=lut[entry&15]; entry>>=4;
+    if(n>=entry){bits>>=entry;n-=entry;} else {p++; bits=x>>(entry-n); n=n+32-entry;}
    }
    c=v|(tree<<4); v=c&127; if(c&128)v=(u8)(-v); *dst++=v+128;
   } while(out>0);
@@ -4761,6 +4764,7 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
  } else {dst=M2C_FIELD(arg0,u8**,0x2C);M2C_FIELD(arg0,u8**,4)=dst;M2C_FIELD(arg0,u8**,0)=dst+4;}
  M2C_FIELD(arg1,u32**,4)=p;M2C_FIELD(arg1,u32*,0)=bits;M2C_FIELD(arg1,u32*,8)=n;
 }
+#pragma pop
 
 #pragma push
 #pragma opt_propagation on
