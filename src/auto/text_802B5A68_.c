@@ -455,6 +455,7 @@ void fn_802B5F98(void) {
     closeFileHandle(&handle);
 }
 #pragma pop
+#pragma pop
 /* Re-selects the material set the "tedash.val" debug viewer is on, then toggles
  * the memory-allocation subsystem's disable flag (clears it, then sets it). */
 void fn_802B618C(void) {
