@@ -392,7 +392,7 @@ extern void *createSaveObject(void *);
 /* Reset an object's state fields to defaults: a count of 6, an inactive
  * distance of -1000.0, two zero flags and two unit scale factors.
  * Volatile stores preserve the required initialization order. */
-void fn_80014638(void *arg0) {
+void resetObjectDefaults(void *arg0) {
     f32 unit = lbl_80560368;
     s32 zero = 0;
     f32 inactive = lbl_80560398;
