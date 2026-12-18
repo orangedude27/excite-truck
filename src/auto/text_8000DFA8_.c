@@ -115,7 +115,7 @@ extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const 
 extern UnkF22C *saveDataObject;
 extern void MRModel_ReleaseModel(s32);
 /* Handle of the UI arrow model ("hlparrow.mod") loadDashArrowModel loads at startup and
- * fn_8000F1B4 unloads again. */
+ * unloadDashArrowModel unloads again. */
 extern s32 sArrowModelHandle;
 /* mrModelLoad: load a MODL resource by path (variant/flags select within it) and
  * create its instance; returns the handle mrModelUnload (MRModel_ReleaseModel) releases. */
@@ -156,7 +156,7 @@ void loadDashArrowModel(const char *modelPath) {
     sArrowModelHandle = mrModelCreateFromPath((s32)modelPath, 0, 0);
 }
 
-void fn_8000F1B4(void) {
+void unloadDashArrowModel(void) {
     // Unload the model held in sArrowModelHandle (via mrModelUnload/MRModel_ReleaseModel)
     // and reset its handle to MODEL_INVALID (-1).
     MRModel_ReleaseModel(sArrowModelHandle);
@@ -606,7 +606,7 @@ extern "C" void shutdownUiModule(void) {
     releaseContinuePromptArtSet();  /* release the global ArtSet */
     releaseHudIconArtSet();  /* release the cached ArtSet */
     releaseInterludeBannerResources();  /* free the interlude banner resources */
-    fn_8000F1B4();  /* unload the arrow model */
+    unloadDashArrowModel();  /* unload the arrow model */
     releaseHudArtSets();  /* release the two HUD display lists' art sets */
     shutdownCountdown();  /* shut down the 3-2-1 countdown */
     shutdownFrameArt();  /* release the UI frame art set */
