@@ -269,29 +269,20 @@ void reportCardCheckFailures(void) {
 extern char gSdCardPresent, lbl_8055D2A4;
 #pragma push
 #pragma scheduling invalid_target
-void fn_802E9E54(unsigned char *dst, unsigned char *src, int count) {
-    unsigned char next;
-    goto check;
-body:
-    if (*src < 0x80) {
-        unsigned char ch = *(volatile unsigned char *)src;
-        count--;
-        src++;
-        *dst = ch;
-        dst++;
-        goto check;
+void fn_802E9E54(unsigned char *dst, const unsigned char *src, int count) {
+    while (count > 1 && (signed char)*src != 0) {
+        if (*src < 0x80) {
+            *dst++ = *src++;
+            count--;
+        } else {
+            *dst++ = '?';
+            src++;
+            count--;
+            if ((signed char)*src != 0) {
+                src++;
+            }
+        }
     }
-    src++;
-    next = *src;
-    count--;
-    *dst = 0x3F;
-    dst++;
-    if ((signed char)next == 0) goto check;
-    src++;
-check:
-    if (count <= 1) goto done;
-    if ((signed char)*src != 0) goto body;
-done:
     *dst = 0;
 }
 
