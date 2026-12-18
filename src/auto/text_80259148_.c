@@ -1261,56 +1261,54 @@ void fn_8025AA90(void *arg0, float farg0) {
     float v8[3];
     unsigned int flags40, flags50;
     float color0, color1, sum, d1;
-    if (*(int *)((char *)arg0 + 0x50) != -1) {
-        if (((unsigned char *)arg0)[0x4A] == 0) return;
-        {
-            if (copyPadStateRecord(info, 0) != 0) {
-                flags40 = *(int *)(info + 0x40);
-                color0 = (flags40 & 2) ? sUnitFloat : sNullFloat;
-                color1 = (flags40 & 8) ? lbl_80563AEC : sNullFloat;
-                sum = color1 + color0;
-                lbl_8055F398 += farg0 * (lbl_80563B08 * sum);
-                fn_8001BA68(v8);
-                flags50 = *(int *)(info + 0x50);
-                if (flags50 & 0x20) {
-                    vec3Copy(v8, (float *)(info + 0x54));
-                } else {
-                    GXInitLightAttnA_801BFEBC(v8,
-                        *(float *)(info + 0),
-                        -fn_8025ADF4(fn_801429D0(sNullFloat,
-                            (sUnitFloat - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
-                        *(float *)(info + 4));
-                }
-                fn_8025AD8C((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, v8, farg0);
-                GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
-                fn_801F3198((char *)arg0 + 0x90);
-            }
-            GXInitLightAttnA_80144B44(v14, sUnitFloat, sNullFloat, sNullFloat);
-            GXInitLightAttnA_80144B44(v20, sNullFloat, sNullFloat, sUnitFloat);
-            d1 = fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)(v14, (char *)arg0 + 0x90));
-            fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)((char *)arg0 + 0x90, v20));
-            if (d1 > lbl_80563B0C) {
-                fn_8001BA68(v2C);
-                fn_8001BA68(v38);
-                fn_8001BA68(v44);
-                fn_801C0E4C(v44, v14, (char *)arg0 + 0x90);
-                fn_801C0E4C(v2C, (char *)arg0 + 0x90, v44);
-                fn_801C0E4C(v38, (char *)arg0 + 0x90, v20);
-                d1 = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, d1);
-                lerpVector3(v50, v2C, v38, d1);
-                fn_801C0E4C((char *)arg0 + 0x9C, v50, (char *)arg0 + 0x90);
-                fn_801F3198((char *)arg0 + 0x9C);
-                fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
-            } else {
-                fn_801C0E4C((char *)arg0 + 0x9C, v14, (char *)arg0 + 0x90);
-                fn_801F3198((char *)arg0 + 0x9C);
-                fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
-            }
-            mat33SetRotationY(rot, lbl_8055F398);
-            mat33Mul((char *)arg0 + 0x84, rot, (char *)arg0 + 0x84);
-            mat33Mul((char *)arg0 + 0x84, (char *)arg0 + 0x84, DrawList_getCurrentMatrix());
-        }
+    if (*(int *)((char *)arg0 + 0x50) == -1 || ((unsigned char *)arg0)[0x4A] == 0) {
+        return;
     }
+    if (copyPadStateRecord(info, 0) != 0) {
+        flags40 = *(int *)(info + 0x40);
+        color0 = (flags40 & 2) ? sUnitFloat : sNullFloat;
+        color1 = (flags40 & 8) ? lbl_80563AEC : sNullFloat;
+        sum = color1 + color0;
+        lbl_8055F398 += farg0 * (lbl_80563B08 * sum);
+        fn_8001BA68(v8);
+        flags50 = *(int *)(info + 0x50);
+        if (flags50 & 0x20) {
+            vec3Copy(v8, (float *)(info + 0x54));
+        } else {
+            GXInitLightAttnA_801BFEBC(v8,
+                *(float *)(info + 0),
+                -fn_8025ADF4(fn_801429D0(sNullFloat,
+                    (sUnitFloat - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
+                *(float *)(info + 4));
+        }
+        fn_8025AD8C((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, v8, farg0);
+        GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
+        fn_801F3198((char *)arg0 + 0x90);
+    }
+    GXInitLightAttnA_80144B44(v14, sUnitFloat, sNullFloat, sNullFloat);
+    GXInitLightAttnA_80144B44(v20, sNullFloat, sNullFloat, sUnitFloat);
+    d1 = fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)(v14, (char *)arg0 + 0x90));
+    fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)((char *)arg0 + 0x90, v20));
+    if (d1 > lbl_80563B0C) {
+        fn_8001BA68(v2C);
+        fn_8001BA68(v38);
+        fn_8001BA68(v44);
+        fn_801C0E4C(v44, v14, (char *)arg0 + 0x90);
+        fn_801C0E4C(v2C, (char *)arg0 + 0x90, v44);
+        fn_801C0E4C(v38, (char *)arg0 + 0x90, v20);
+        d1 = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, d1);
+        lerpVector3(v50, v2C, v38, d1);
+        fn_801C0E4C((char *)arg0 + 0x9C, v50, (char *)arg0 + 0x90);
+        fn_801F3198((char *)arg0 + 0x9C);
+        fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
+    } else {
+        fn_801C0E4C((char *)arg0 + 0x9C, v14, (char *)arg0 + 0x90);
+        fn_801F3198((char *)arg0 + 0x9C);
+        fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
+    }
+    mat33SetRotationY(rot, lbl_8055F398);
+    mat33Mul((char *)arg0 + 0x84, rot, (char *)arg0 + 0x84);
+    mat33Mul((char *)arg0 + 0x84, (char *)arg0 + 0x84, DrawList_getCurrentMatrix());
 }
 #pragma pop
 /* Linearly interpolate two 3D vectors component-wise: out = a + t*(b-a). */
@@ -1427,7 +1425,8 @@ void fn_8025AE18(void *arg0) {
         Abend_Log(lbl_80345218);
     } else {
         float temp;
-        t = lbl_80563B18 * values[index - 1];
+        float *vp = values;
+        t = lbl_80563B18 * vp[index - 1];
         size = t * lbl_80563B1C;
         ratio = size / fn_8025B0C4(lbl_80563B1C * lbl_8055F39C);
         temp = lbl_80563B20 + size;
