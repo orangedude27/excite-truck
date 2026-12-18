@@ -671,6 +671,7 @@ void fn_8020B344(void) {
     ((Obj *)self)->destroy(1);
 }
 
+#ifndef VOICESND_TYPES_DEFINED
 // ---------------------------------------------------------------------------
 // One sound of the sound player: 0x54 bytes allocated as "Voicesnd" by
 // fn_8020AF18, with the vtable lbl_8033C3F4.
@@ -714,6 +715,7 @@ typedef struct VoiceSnd {
     unsigned int limit;     // at 0x4C  ms after which the sound is dropped
     unsigned int elapsed;   // at 0x50  ms the sound has been playing
 } VoiceSnd;
+#endif /* !VOICESND_TYPES_DEFINED */
 
 // The sound library's voices: 32 slots of which spuChannelAllocate grabs one, and
 // the mix values the mixer voiceMixerUpdate hands to the AX voice every frame.
