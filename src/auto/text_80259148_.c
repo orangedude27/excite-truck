@@ -1251,65 +1251,74 @@ extern float lbl_80498EAC[3];
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma opt_propagation off
+/* Per-frame update of the achievement banner's 3D orientation (skipped while the
+ * model handle at +0x50 is unset or the visible flag at +0x4A is clear).  The
+ * shared light direction lbl_80498EAC follows the pad's stick (or the stick's
+ * analog position), the button flags spin the angle lbl_8055F398 and an
+ * orthonormal basis is built in the banner's orientation matrix at +0x84 -- from
+ * the light direction, falling back to a second axis when it lies too close
+ * (over 0.707, the 45 degrees cosine, and blended in up to 0.996) to the X axis.
+ * The basis is then rotated about Y by that angle and multiplied into the current
+ * view matrix. */
 void updateAchievementBannerOrientation(void *arg0, float farg0) {
-    unsigned char info[0x60];
-    float rot[9];
-    float v50[3];
-    float v44[3];
-    float v38[3];
-    float v2C[3];
-    float v20[3];
-    float v14[3];
-    float v8[3];
-    unsigned int flags40, flags50;
-    float color0, color1, sum, d1;
+    unsigned char pad[0x60];
+    float spin[9];
+    float blended[3];
+    float xCrossRow1[3];
+    float row1CrossZ[3];
+    float row1CrossX[3];
+    float zAxis[3];
+    float xAxis[3];
+    float stickDir[3];
+    unsigned int buttons, stickFlags;
+    float spinRight, spinLeft, spinRate, alignment;
     if (*(int *)((char *)arg0 + 0x50) == -1 || ((unsigned char *)arg0)[0x4A] == 0) {
         return;
     }
-    if (copyPadStateRecord(info, 0) != 0) {
-        flags40 = *(int *)(info + 0x40);
-        color0 = (flags40 & 2) ? sUnitFloat : sNullFloat;
-        color1 = (flags40 & 8) ? lbl_80563AEC : sNullFloat;
-        sum = color1 + color0;
-        lbl_8055F398 += farg0 * (lbl_80563B08 * sum);
-        fn_8001BA68(v8);
-        flags50 = *(int *)(info + 0x50);
-        if (flags50 & 0x20) {
-            vec3Copy(v8, (float *)(info + 0x54));
+    if (copyPadStateRecord(pad, 0) != 0) {
+        buttons = *(int *)(pad + 0x40);
+        spinRight = (buttons & 2) ? sUnitFloat : sNullFloat;
+        spinLeft = (buttons & 8) ? lbl_80563AEC : sNullFloat;
+        spinRate = spinLeft + spinRight;
+        lbl_8055F398 += farg0 * (lbl_80563B08 * spinRate);
+        fn_8001BA68(stickDir);
+        stickFlags = *(int *)(pad + 0x50);
+        if (stickFlags & 0x20) {
+            vec3Copy(stickDir, (float *)(pad + 0x54));
         } else {
-            GXInitLightAttnA_801BFEBC(v8,
-                *(float *)(info + 0),
+            GXInitLightAttnA_801BFEBC(stickDir,
+                *(float *)(pad + 0),
                 -floatSqrt(fn_801429D0(sNullFloat,
-                    (sUnitFloat - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
-                *(float *)(info + 4));
+                    (sUnitFloat - fn_80144CC8(*(float *)(pad + 0))) + fn_80144CC8(*(float *)(pad + 4)))),
+                *(float *)(pad + 4));
         }
-        approachVector3((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, v8, farg0);
+        approachVector3((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, stickDir, farg0);
         GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
         fn_801F3198((char *)arg0 + 0x90);
     }
-    GXInitLightAttnA_80144B44(v14, sUnitFloat, sNullFloat, sNullFloat);
-    GXInitLightAttnA_80144B44(v20, sNullFloat, sNullFloat, sUnitFloat);
-    d1 = fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)(v14, (char *)arg0 + 0x90));
-    fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)((char *)arg0 + 0x90, v20));
-    if (d1 > lbl_80563B0C) {
-        fn_8001BA68(v2C);
-        fn_8001BA68(v38);
-        fn_8001BA68(v44);
-        fn_801C0E4C(v44, v14, (char *)arg0 + 0x90);
-        fn_801C0E4C(v2C, (char *)arg0 + 0x90, v44);
-        fn_801C0E4C(v38, (char *)arg0 + 0x90, v20);
-        d1 = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, d1);
-        lerpVector3(v50, v2C, v38, d1);
-        fn_801C0E4C((char *)arg0 + 0x9C, v50, (char *)arg0 + 0x90);
+    GXInitLightAttnA_80144B44(xAxis, sUnitFloat, sNullFloat, sNullFloat);
+    GXInitLightAttnA_80144B44(zAxis, sNullFloat, sNullFloat, sUnitFloat);
+    alignment = fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)(xAxis, (char *)arg0 + 0x90));
+    fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)((char *)arg0 + 0x90, zAxis));
+    if (alignment > lbl_80563B0C) {
+        fn_8001BA68(row1CrossX);
+        fn_8001BA68(row1CrossZ);
+        fn_8001BA68(xCrossRow1);
+        fn_801C0E4C(xCrossRow1, xAxis, (char *)arg0 + 0x90);
+        fn_801C0E4C(row1CrossX, (char *)arg0 + 0x90, xCrossRow1);
+        fn_801C0E4C(row1CrossZ, (char *)arg0 + 0x90, zAxis);
+        alignment = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, alignment);
+        lerpVector3(blended, row1CrossX, row1CrossZ, alignment);
+        fn_801C0E4C((char *)arg0 + 0x9C, blended, (char *)arg0 + 0x90);
         fn_801F3198((char *)arg0 + 0x9C);
         fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
     } else {
-        fn_801C0E4C((char *)arg0 + 0x9C, v14, (char *)arg0 + 0x90);
+        fn_801C0E4C((char *)arg0 + 0x9C, xAxis, (char *)arg0 + 0x90);
         fn_801F3198((char *)arg0 + 0x9C);
         fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
     }
-    mat33SetRotationY(rot, lbl_8055F398);
-    mat33Mul((char *)arg0 + 0x84, rot, (char *)arg0 + 0x84);
+    mat33SetRotationY(spin, lbl_8055F398);
+    mat33Mul((char *)arg0 + 0x84, spin, (char *)arg0 + 0x84);
     mat33Mul((char *)arg0 + 0x84, (char *)arg0 + 0x84, DrawList_getCurrentMatrix());
 }
 #pragma pop
