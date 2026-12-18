@@ -220,52 +220,37 @@ s32 getCarMgrEntry(s32 index) {
     return carMgrInfo + (index * sizeof(struct CarMgrEntry));
 }
 
-#pragma scheduling invalid_target
-void fn_801EA9DC(s32 arg0, void *arg1) {
-    u8 *entry;
-    s32 value0;
-    s32 value;
-    s32 index;
-    s32 word;
-    u8 byte;
-    f32 first;
-    f32 second;
-    value0 = *(volatile s32 *)arg1;
-    value = *(volatile s32 *)((u8 *)arg1 + 4);
-    entry = (u8 *)*(s32 *)&carMgrInfo + arg0 * 0xBC;
-    *(s32 *)(entry + 0x0C) = value0;
-    index = value - 1;
-    word = *(volatile s32 *)((u8 *)arg1 + 8);
-    *(s32 *)(entry + 0x10) = value;
-    first = *(volatile f32 *)((u8 *)arg1 + 0x0C);
-    *(s32 *)(entry + 0x14) = word;
-    word = *(volatile s32 *)((u8 *)arg1 + 0x10);
-    *(f32 *)(entry + 0x18) = first;
-    second = *(volatile f32 *)((u8 *)arg1 + 0x14);
-    *(s32 *)(entry + 0x1C) = word;
-    first = *(volatile f32 *)((u8 *)arg1 + 0x18);
-    *(f32 *)(entry + 0x20) = second;
-    second = *(volatile f32 *)((u8 *)arg1 + 0x1C);
-    *(f32 *)(entry + 0x24) = first;
-    first = *(volatile f32 *)((u8 *)arg1 + 0x20);
-    *(f32 *)(entry + 0x28) = second;
-    word = *(volatile s32 *)((u8 *)arg1 + 0x24);
-    *(f32 *)(entry + 0x2C) = first;
-    byte = *(volatile u8 *)((u8 *)arg1 + 0x28);
-    *(s32 *)(entry + 0x30) = word;
-    first = *(volatile f32 *)((u8 *)arg1 + 0x2C);
-    *(u8 *)(entry + 0x34) = byte;
-    word = *(volatile s32 *)((u8 *)arg1 + 0x30);
-    *(f32 *)(entry + 0x38) = first;
-    value0 = *(volatile s32 *)((u8 *)arg1 + 0x34);
-    *(s32 *)(entry + 0x3C) = word;
-    *(s32 *)(entry + 0x40) = value0;
-    if (index < 0) index = *(s32 *)((u8 *)(*(s32 *)&carMgrInfo) + 0x5E0) - 1;
-    value = *(s32 *)((u8 *)(*(s32 *)&carMgrInfo) + 0x5E0) - 1;
-    if (value < index) index = value;
-    *(s32 *)((u8 *)(*(s32 *)&carMgrInfo) + (index << 2) + 0x5E8) = arg0;
-}
+#pragma push
 #pragma scheduling on
+#pragma cplusplus on
+extern "C" void fn_801EA9DC(s32 arg0, const void *arg1) {
+    struct CarLive {
+        s32 f00;
+        s32 f04;
+        s32 f08;
+        f32 f0C;
+        s32 f10;
+        f32 f14;
+        f32 f18;
+        f32 f1C;
+        f32 f20;
+        s32 f24;
+        u8 f28;
+        f32 f2C;
+        s32 f30;
+        s32 f34;
+    };
+    const struct CarLive *src = (const struct CarLive *)arg1;
+    struct CarLive *dst = (struct CarLive *)((u8 *)carMgrInfo + arg0 * 0xBC + 0x0C);
+    s32 index = src->f04 - 1;
+    s32 maxIdx;
+    *dst = *src;
+    if (index < 0) index = *(s32 *)((u8 *)carMgrInfo + 0x5E0) - 1;
+    maxIdx = *(s32 *)((u8 *)carMgrInfo + 0x5E0) - 1;
+    if (maxIdx < index) index = maxIdx;
+    *(s32 *)((u8 *)carMgrInfo + (index << 2) + 0x5E8) = arg0;
+}
+#pragma pop
 /* CarMgr::info: give record `index` the car type `carType` and say whether that
    type puts the car in play at all.  A 'P' car is always in play; an 'R' car
    only while isRCarInPlay agrees (it is a stub that always says no in this
