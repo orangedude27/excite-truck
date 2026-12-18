@@ -156,10 +156,6 @@ static inline void IdList_Add(s32 *src) {
     gSoundTestCommandIds.count = n + 1;
     data[n] = *src;
 }
-static inline void IdList_AddRange(s32 *src, s32 n) {
-    s32 i;
-    for (i = 0; i < n; i++) IdList_Add(src + i);
-}
 #define ID_PUSH(v) { s32 n_ = ID_LIST->count; ID_LIST->count = n_ + 1; ID_LIST->data[n_] = (v); }
 void fn_80008390(void) {
     s32 *base = lbl_802ED6D8;
