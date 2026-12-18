@@ -244,6 +244,36 @@ void shutdownAchievementSystem(void* alarm) {
 #undef clearAchievementBlocks
 }
 
+#pragma push
+#pragma cplusplus on
+struct ValueNode_8001EFF0 {
+    virtual char *getName();
+    virtual ValueNode_8001EFF0 *getAt(s32);
+    virtual void *f10();
+    virtual s32 getAttr(char *);
+    virtual void *f18();
+    virtual s32 getAttr2(char *);
+    virtual void *f20();
+    virtual void *f24();
+    virtual void *f28();
+    virtual void *f2C();
+    virtual void *f30();
+    virtual void *f34();
+    virtual void *f38();
+    virtual void *f3C();
+    virtual void *f40();
+    virtual void *f44();
+    virtual void *f48();
+    virtual void *f4C();
+    virtual void *f50();
+    virtual void *f54();
+    virtual void *f58();
+    virtual void *f5C();
+    virtual ValueNode_8001EFF0 *getChild(s32);
+};
+#pragma cplusplus off
+#pragma pop
+
 #pragma scheduling invalid_target
 void fn_8001EFF0(void) {
     struct L {
