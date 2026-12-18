@@ -2099,7 +2099,7 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
  if (arg0->v37() != 0) { n = *(s32*)((u8*)arg0 + 0xc); s32 cur = arg0->v21(); if (cur == n - 1) done = 1; }
  if ((f32)__fabs(arg0->m254) <= s_floatEpsilon[0] || done) {
   if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = F32_ONE; arg0->m264 = 0; arg0->m25c = full; result = temp; }
-  if (!done) { if (arg0->m260 > 0) { s32 res = arg0->m258; if (res != 0) pushAwardStatEvent((void*)res, *(s32*)((u8*)arg0 + 4)); arg0->m260 = 0; } }
+  if (!done) { s32 count = arg0->m260; if (count > 0) { if (arg0->m258 != 0) ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)arg0->m258, *(s32*)((u8*)arg0 + 4), count); arg0->m260 = 0; } }
  } else if (arg0->m264 > 0) arg0->v32();
  return result;
 }
