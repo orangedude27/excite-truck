@@ -34,7 +34,6 @@ extern void setSavedFadeColor(u32);
 extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void HomeMenu_applySavedFade(s32);
 extern void setCameraProjection(f32, f32, f32);
-extern s32 drawUiPointerPicture(void);
 extern s32 isUiModeInactive(void);
 extern s32 isBootOption400Set(void);
 extern s32 uiFrameNoopHook(void);
