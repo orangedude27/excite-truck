@@ -216,34 +216,38 @@ extern "C" void fn_8012A46C(void *data, const char *label) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma scheduling 603
+#pragma pool_strings off
+#pragma readonly_strings off
+#pragma pool_data on
 extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
-#pragma scheduling invalid_target
-    register const char *strings = lbl_8032A630;
     register char *buffer;
     s32 result;
 
     buffer = (char *)arg3 + *(s32 *)((char *)arg2 + 0x2C) - 8;
     *(void **)((char *)arg2 + 0x3C) = buffer;
-    fn_8012A46C(buffer + 8, strings);
+    fn_8012A46C(buffer + 8, "toc fixup");
     result = (u32)__cntlzw((u32)*(s32 *)((char *)arg2 + 0x30) -
                            (u32)computeCRC32((char *)*(void **)((char *)arg2 + 0x3C) + 8,
                                             *(s32 *)((char *)arg2 + 0x28))) >> 5;
     if (result) {
         if (*(u32 *)((char *)arg2 + 0x34) & 8) {
-            Abend_Log(strings + 0xC);
-            Abend_Log(strings + 0x34);
-            Abend_Log(strings + 0x5C);
-            Abend_Log(strings + 0xC);
-            Abend_Panic(strings + 0x88, arg0, arg1, arg2);
+            Abend_Log("*************************************");
+            Abend_Log("** DID YOU KNOW? Only non-resident **");
+            Abend_Log("**   resources may be extracted!   **");
+            Abend_Log("*************************************");
+            Abend_Panic("%s[%d]/%s was already resident!", arg0, arg1, arg2);
         }
         *(u32 *)((char *)arg2 + 0x34) |= 8;
     } else {
-        Abend_Log(strings + 0xA8, arg0, arg1, arg2);
+        Abend_Log("res: crc failure on %s[%d]/%s", arg0, arg1, arg2);
     }
     return result;
 }
+#pragma pop
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Lazily create the shared AsyncResource block pool, pop one element from it and bump the live-user count on success (size/name are ignored; the layout is fixed). */
 extern "C" void *allocAsyncResource(u32 size, void *name) {
     if (sAsyncResourcePoolRefCount == 0) {
