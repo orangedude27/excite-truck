@@ -394,16 +394,14 @@ extern "C" void fn_801B5B04(void *arg0, void **arg1, s32 arg2) {
     base = lbl_805626A0;
     item = arg1;
     for (i = 0; i < arg2; i++) {
-        void *temp;
-        temp = *item;
-        obj = temp;
+        obj = *item;
         obj = *(void **)((u8 *)obj + 0x3C);
         ((V *)obj)->m12(outA, outB);
-        lbl_80435EB8[1] = outA[2] - base;
         lbl_80435EB8[0] = outA[0] - base;
+        lbl_80435EB8[1] = outA[2] - base;
         lbl_80435EB8[2] = base + outB[0];
         lbl_80435EB8[3] = base + outB[2];
-        quadTreeAddObject(*item, i, arg0, 0, lbl_805626A4, lbl_805626A4, lbl_805626A8, lbl_805626A8, base + outB[0], outA[2] - base);
+        ((void (*)(void *, s32, void *, s32, f32, f32, f32, f32))quadTreeAddObject)(*item, i, arg0, 0, lbl_805626A4, lbl_805626A4, lbl_805626A8, lbl_805626A8);
         item++;
     }
 }
@@ -518,10 +516,9 @@ void *fn_801B5D30(s32 *arg0)
   {
     ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp1[2], destroyQuadSquare);
   }
-  obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((lbl_8055E6EC * 2) + (lbl_8055E6E8 * 8)) + size) + 0x18);
+  obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((lbl_8055E6EC << 1) + (lbl_8055E6E8 << 3)) + size) + 0x18);
   obj->count = count;
   p = ((u8 *) obj) + 0x18;
-  ;
   ec = lbl_8055E6EC;
   obj->e6ec = ec;
   obj->p = (s32) (((u8 *) obj) + 0x18);
