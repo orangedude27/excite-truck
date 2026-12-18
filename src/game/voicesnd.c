@@ -378,7 +378,6 @@ void VoiceSnd_shutdown(void) {
     Spu_shutdown();
 }
 
-#define VOICESND_TYPES_DEFINED
 // ---------------------------------------------------------------------------
 // One sound of the sound player: 0x54 bytes allocated as "Voicesnd" by
 // fn_8020AF18, with the vtable lbl_8033C3F4.
