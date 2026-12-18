@@ -738,51 +738,6 @@ void fn_8020B344(void) {
     ((Obj *)self)->destroy(1);
 }
 
-#ifndef VOICESND_TYPES_DEFINED
-// ---------------------------------------------------------------------------
-// One sound of the sound player: 0x54 bytes allocated as "Voicesnd" by
-// fn_8020AF18, with the vtable lbl_8033C3F4.
-//     +0x08 VoiceSnd_Destroy  destroy
-//     +0x10 VoiceSnd_hasSound  has a sound loaded
-//     +0x14 VoiceSnd_loadByName  load another sound by name
-//     +0x18 VoiceSnd_playOnce  play once
-//     +0x1C VoiceSnd_playLooping  play, looping
-//     +0x20 VoiceSnd_releaseVoices  release the voices
-//     +0x24 VoiceSnd_getState  state
-//     +0x28 VoiceSnd_mute  mute
-//     +0x2C VoiceSnd_unmute  unmute
-// VoiceMixerDevice_Update pushes the mix values below into the voices every frame.
-typedef struct SoundGroup {
-    char name[0x20]; // at 0x00  group name, from the sound configuration
-    float volume;    // at 0x20  volume set for that group
-} SoundGroup;
-
-typedef struct VoiceSnd {
-    void *vtable;           // at 0x00  lbl_8033C3F4
-    int state;              // at 0x04  1 = playing, 2 = muted, 3 = stopped
-    void *voice;            // at 0x08  voice of the main sound
-    void *voice2;           // at 0x0C  voice of the second sound, or 0
-    void *sound;            // at 0x10  main sound resource
-    void *sound2;           // at 0x14  second resource, played hard right
-    SoundGroup *group;      // at 0x18  volume group the sound belongs to
-    float volume;           // at 0x1C
-    float pan;              // at 0x20  -1 = left, 1 = right
-    float rate;             // at 0x24
-    float surroundPan;      // at 0x28  rear balance, surround mode only
-    float unused2c;         // at 0x2C  its setter does nothing
-    float unused30;         // at 0x30  its setter does nothing
-    float unused34;         // at 0x34  its setter does nothing
-    int auxFlags;           // at 0x38  effect sends, see the mixer voiceMixerUpdate
-    unsigned char unscaled; // at 0x3C  ignore the per-frame volume scale
-    unsigned char loop;     // at 0x3D  set by the play call that started it
-    unsigned char mute;     // at 0x3E  set while the sound is muted
-    int index;              // at 0x40  slot in the player's list
-    int time;               // at 0x44  frames since the sound started
-    float length;         // at 0x48  length of the sound, in seconds
-    unsigned int limit;     // at 0x4C  ms after which the sound is dropped
-    unsigned int elapsed;   // at 0x50  ms the sound has been playing
-} VoiceSnd;
-#endif /* !VOICESND_TYPES_DEFINED */
 
 // The sound library's voices: 32 slots of which spuChannelAllocate grabs one, and
 // the mix values the mixer voiceMixerUpdate hands to the AX voice every frame.
