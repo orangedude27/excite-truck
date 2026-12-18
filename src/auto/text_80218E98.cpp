@@ -4831,7 +4831,10 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
 #pragma pop
 extern "C" s32 hitTestSliderWidget(void *, s32, s32);
 #pragma push
-#pragma scheduling invalid_target
+#pragma processor gekko
+#pragma scheduling on
+#pragma opt_common_subs on
+#pragma opt_lifetimes off
 extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
     register s32 temp_r3;
     register s32 temp_r4;
@@ -4839,9 +4842,6 @@ extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
     register s32 temp_r6;
     s32 span;
     s32 step;
-    f32 high;
-    f32 low;
-    f32 range;
     f32 dist;
     f32 fraction;
     f32 result;
@@ -4856,24 +4856,22 @@ extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
     temp_r4 = *(s32 *)((u8 *)arg0 + 0x26C);
     temp_r3 = *(s32 *)((u8 *)arg0 + 0x264);
     temp_r6 = temp_r5 - 1;
-    high = *(f32 *)((u8 *)arg0 + 0x24C);
-    low = *(f32 *)((u8 *)arg0 + 0x248);
-    range = high - low;
     span = temp_r4 - temp_r4 / temp_r5;
     temp_r3 = arg1 - temp_r3;
-    dist = ((f32)temp_r3 * range) / (f32)span;
-    fraction = ((f32)temp_r6 * (low + dist - low)) / range;
+    dist = ((f32)temp_r3 * (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248))) / (f32)span;
+    fraction = ((f32)temp_r6 * (*(f32 *)((u8 *)arg0 + 0x248) + dist - *(f32 *)((u8 *)arg0 + 0x248))) /
+               (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248));
     step = (s32)(lbl_80563518 + fraction);
-    result = low + (((f32)step * range) / (f32)temp_r6);
-    if (result < low) {
-        result = low;
+    result = *(f32 *)((u8 *)arg0 + 0x248) +
+             (((f32)step * (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248))) / (f32)temp_r6);
+    if (result < *(f32 *)((u8 *)arg0 + 0x248)) {
+        result = *(f32 *)((u8 *)arg0 + 0x248);
     }
     if (result > *(f32 *)((u8 *)arg0 + 0x24C)) {
         result = *(f32 *)((u8 *)arg0 + 0x24C);
     }
     **(f32 **)((u8 *)arg0 + 0x250) = result;
 }
-#pragma scheduling on
 #pragma pop
 /* Hit test of the horizontal slider: 1 when the cursor position (x, y) lies
  * inside the slider track's box, widened by SLIDER_HIT_MARGIN pixels on every
