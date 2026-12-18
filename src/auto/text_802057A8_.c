@@ -29,7 +29,7 @@ extern int sScreenWidth;
 extern int sScreenHeight;
 extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
 extern float lbl_805631A0, lbl_805631A4, lbl_805631A8;
-#pragma scheduling reset
+#pragma scheduling off
 void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg4, float arg5) {
     float coords[3];
     float fx;
