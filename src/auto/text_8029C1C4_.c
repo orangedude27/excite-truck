@@ -997,6 +997,7 @@ void fn_8029D644(void *arg0)
   int offset;
   char *source;
   int i;
+  int j;
   int count;
   char *other;
   char *buffers[2];
@@ -1024,9 +1025,10 @@ void fn_8029D644(void *arg0)
     bufferTable = buffers;
     for (mode = 1; mode < (*((int *) (((char *) arg0) + 0x10))); mode++)
     {
+      i = 0;
       source = bufferTable[mode & 1];
       other = bufferTable[1 - (mode & 1)];
-      for (i = 0, offset = 0; i < (*((int *) (((char *) arg0) + 0xC))); offset += 0x18, i++)
+      for (offset = 0; i < (*((int *) (((char *) arg0) + 0xC))); offset += 0x18, i++)
       {
         fn_8029DB78(arg0, (void *) (((unsigned long) source) + offset), i, mode);
         row = (GridRecord_8029D644 *) (other + offset);
@@ -1462,7 +1464,7 @@ void fn_8029E49C(int unused, void *arg1, int arg2)
     float sp1C;
   } s;
   float *f = (float *) arg1;
-  float *m = (float *) ((((char *) arg1) - (-(arg2 * 0x3C))) + 0x70);
+  float *m = (float *) (((char *) arg1 + 0x70) + (arg2 * 0x3C));
   float temp_f1;
   float temp_f2;
   float temp_f3;
