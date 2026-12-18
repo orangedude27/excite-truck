@@ -1590,6 +1590,7 @@ void fn_80290160(void *arg0, void *arg1, void *arg2, float farg0)
   *((float *) (((char *) arg1) + 8)) = al;
   *((float *) (((char *) arg1) + 4)) = an;
 }
+#pragma pop
 extern void *DrawList_getCurrentMatrix(void);
 extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern float PSVECDotProduct(float *, float *);
