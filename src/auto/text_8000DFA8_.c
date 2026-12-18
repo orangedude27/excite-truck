@@ -114,7 +114,7 @@ extern f32 gFloatOne;
 extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 extern UnkF22C *saveDataObject;
 extern void MRModel_ReleaseModel(s32);
-/* Handle of the UI arrow model ("hlparrow.mod") fn_8000F188 loads at startup and
+/* Handle of the UI arrow model ("hlparrow.mod") loadDashArrowModel loads at startup and
  * fn_8000F1B4 unloads again. */
 extern s32 lbl_80558A94;
 /* mrModelLoad: load a MODL resource by path (variant/flags select within it) and
@@ -150,7 +150,7 @@ extern char sCountdownHighSoundName[];
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-void fn_8000F188(const char *modelPath) {
+void loadDashArrowModel(const char *modelPath) {
 #define mrModelLoad mrModelCreateFromPath
 #define arrowModel  lbl_80558A94
     /* Load one of the UI's models by name -- the startup fn_8000F884 passes the
@@ -507,7 +507,7 @@ u32 __repair_phase_id;
     u8 *p;
     s32 n;
 
-    ((void (*)(s32))fn_8000F188)((s32)(base + 0x1D0));
+    ((void (*)(s32))loadDashArrowModel)((s32)(base + 0x1D0));
     ((void (*)(s32, s32))loadHudArtSets)((s32)(base + 0x1E0), (s32)(base + 0x1F0));
     ((void (*)(s32))initCountdown)((s32)(base + 0x200));
     ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
