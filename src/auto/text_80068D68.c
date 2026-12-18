@@ -2689,7 +2689,7 @@ void fn_8006AED4(s32 arg0) {
     packet[2] = (u8)(header >> 16);
     packet[3] = (u8)(header >> 24);
     for (L.i = 0; L.i < L.length; L.i++)
-        packet[L.i + 4] = *(volatile u8 *)&lbl_803135C0[L.i + 8];
+        packet[L.i + 4] = *(volatile u8 *)((u32)&lbl_803135C0[0] + L.i + 8);
     lbl_8055DC40 = L.length;
     BTM_VendorSpecificCommand(0xFC4C, (u8)(L.length + 4), packet, WUDiDownloadPatchCallback);
 }
