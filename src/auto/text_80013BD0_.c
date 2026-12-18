@@ -392,18 +392,18 @@ extern void *createSaveObject(void *);
 /* Reset an object's state fields to defaults: a count of 6, an inactive
  * distance of -1000.0, two zero flags and two unit scale factors.
  * Volatile stores preserve the required initialization order. */
-void resetObjectDefaults(void *arg0) {
-    f32 unit = lbl_80560368;
+/* Reset an object's state fields: 6 entries, an inactive offset of -1000.0, a cleared flag, a cleared index and unit scale factors. The volatile stores keep the original initialization order. */ void resetObjectDefaults(void *object) {
+    f32 unitScale = lbl_80560368;
     s32 zero = 0;
-    f32 inactive = lbl_80560398;
-    s32 initial = 6;
-    volatile u8 *dst = (volatile u8 *)arg0;
-    *(s32 volatile *)(dst + 0x14) = initial;
-    *(f32 volatile *)(dst + 0x1C) = inactive;
-    *(u8 volatile *)(dst + 0x20) = zero;
-    *(f32 volatile *)(dst + 0x2C) = unit;
-    *(f32 volatile *)(dst + 0x28) = unit;
-    *(s32 volatile *)(dst + 0x24) = zero;
+    f32 inactiveOffset = lbl_80560398;
+    s32 entryCount = 6;
+    volatile u8 *fields = (volatile u8 *)object;
+    *(s32 volatile *)(fields + 0x14) = entryCount;
+    *(f32 volatile *)(fields + 0x1C) = inactiveOffset;
+    *(u8 volatile *)(fields + 0x20) = zero;
+    *(f32 volatile *)(fields + 0x2C) = unitScale;
+    *(f32 volatile *)(fields + 0x28) = unitScale;
+    *(s32 volatile *)(fields + 0x24) = zero;
 }
 #pragma scheduling reset
 extern u8 lbl_802FCE18[];
