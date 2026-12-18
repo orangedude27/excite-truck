@@ -410,6 +410,7 @@ static inline u32 GetOffsetFromPtr_(void* start, void* end) {
     return (u32)end - (u32)start;
 }
 
+#pragma opt_common_subs on
 void* AllocFromHead_(MEMiHeapHead* heap, u32 size, s32 align) {
     extern void* AllocUsedBlockFromFreeBlock_(MEMiExpHeapHead*, MEMiExpHeapMBlock*, void*, u32, u16);
     BOOL isFastAlloc;
