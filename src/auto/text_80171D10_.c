@@ -2310,19 +2310,17 @@ int fn_80175A68(void *unused, float *arg0, float *arg1, int arg2, void *unused2,
   float *p;
   float first;
   float s;
-  float af4;
-      Vec3f v;
+  Vec3f v;
   p = (float *) getRegisteredObject(arg2);
   first = p[0x54 / 4];
   s = lbl_80561AF0;
-  af4 = lbl_80561AF4;
   v.a[0] = (first * s) + p[0x60 / 4];
   v.a[1] = (p[0x58 / 4] * s) + p[0x64 / 4];
-  v.a[2] = (0, (p[0x5C / 4] * s) + p[0x68 / 4]);
+  v.a[2] = (p[0x5C / 4] * s) + p[0x68 / 4];
   arg0[0] = v.a[0];
   arg0[1] = v.a[2];
   *arg3 = 0x21F;
-  *arg1 = af4;
+  *arg1 = 88.0f / 9.0f;
   return 1;
 }
 extern int fn_801B3050(int);
