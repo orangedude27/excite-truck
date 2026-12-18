@@ -4736,7 +4736,7 @@ extern "C" char sliderFillImageName[];
 
 extern "C" f32 lbl_80563518;
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
 {
   s32 *idx = *((s32 **) (((u8 *) arg0) + 0x274));
@@ -4754,16 +4754,12 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
   {
     case 0x127:
     {
-      f32 min = *((f32 *) (((u8 *) arg0) + 0x248));
-      f32 max = *((f32 *) (((u8 *) arg0) + 0x24c));
       s32 n = (*((s32 *) (((u8 *) arg0) + 0x254))) - 1;
-      f32 span = max - min;
-      f32 delta = old - min;
-      s32 step = ((s32) (lbl_80563518 + ((((f32) n) * delta) / span))) + 1;
-      f32 t = min + ((((f32) step) * span) / ((f32) n));
-      if (t < min)
+      s32 step = ((s32) (lbl_80563518 + ((((f32) n) * (old - *((f32 *) (((u8 *) arg0) + 0x248)))) / (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))))) + 1;
+      f32 t = *((f32 *) (((u8 *) arg0) + 0x248)) + ((((f32) step) * (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))) / ((f32) n));
+      if (t < (*((f32 *) (((u8 *) arg0) + 0x248))))
       {
-        t = min;
+        t = *((f32 *) (((u8 *) arg0) + 0x248));
       }
       if (t > (*((f32 *) (((u8 *) arg0) + 0x24c))))
       {
@@ -4779,16 +4775,12 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
 
     case 0x125:
     {
-      f32 min = *((f32 *) (((u8 *) arg0) + 0x248));
-      f32 max = *((f32 *) (((u8 *) arg0) + 0x24c));
       s32 n = (*((s32 *) (((u8 *) arg0) + 0x254))) - 1;
-      f32 delta = old - min;
-      f32 span = max - min;
-      s32 step = ((s32) (lbl_80563518 + ((delta * ((f32) n)) / span))) - 1;
-      f32 t = min + ((((f32) step) * span) / ((f32) n));
-      if (t < min)
+      s32 step = ((s32) (lbl_80563518 + ((((f32) n) * (old - *((f32 *) (((u8 *) arg0) + 0x248)))) / (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))))) - 1;
+      f32 t = *((f32 *) (((u8 *) arg0) + 0x248)) + ((((f32) step) * (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))) / ((f32) n));
+      if (t < (*((f32 *) (((u8 *) arg0) + 0x248))))
       {
-        t = min;
+        t = *((f32 *) (((u8 *) arg0) + 0x248));
       }
       if (t > (*((f32 *) (((u8 *) arg0) + 0x24c))))
       {
