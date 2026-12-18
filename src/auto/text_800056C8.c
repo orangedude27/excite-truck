@@ -1862,11 +1862,11 @@ void fn_80007848(void) {
 }
 
 /* UI message callback: only handle message 0x3E8 when the context is null, forwarding the low 16 bits of param to sendUiEventToArenaMaster; otherwise return 0. */
-s32 onArenaUiMessage(void *obj, void *context, s32 msg, void *param) {
+s32 onArenaUiMessage(void *obj, void *context, s32 message, void *param) {
     if (context != 0) {
         return 0;
     }
-    if ((u32)msg == 0x3E8) {
+    if ((u32)message == 0x3E8) {
         return sendUiEventToArenaMaster((s32)context, (s32)((u32)param & 0xFFFF));
     }
     return 0;
