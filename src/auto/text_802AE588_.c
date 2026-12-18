@@ -1323,17 +1323,18 @@ unsigned short fn_802B0070(int point) {
     return appendPointToBuffer(lbl_8055F974, point);
 }
 
+#pragma push
 #pragma scheduling on
+#pragma opt_propagation on
 void fn_802B009C(void *arg0, int arg1, int arg2, int arg3) {
     float *out = (float *)arg0;
-    float x = (float)arg2 * 2.0f;
-    float z;
-    z = (float)arg3 * 2.0f;
+    float x = (float)arg2 * gridCellSize;
+    float z = (float)arg3 * gridCellSize;
     out[0] = x;
     out[2] = z;
     out[1] = fn_801DCF48(arg1, x, z);
 }
-#pragma scheduling reset
+#pragma pop
 /* No-op hook: callers pass the address of a Vec-like slot to be initialized
  * (five 12-byte slots at the call site), but this build leaves them untouched. */
 void fn_802B0114(void) {
@@ -1561,23 +1562,23 @@ extern s32 getMaterialSurfaceId(s32, s32, s32);
     }
     return result;
 }
-#pragma dont_inline reset
-#pragma dont_inline off
-s32 fn_802B04D4(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" s32 fn_802B04D4(void *arg0) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f1;
     f32 temp_f2;
-    s32 var_r0;
-    void *modePtr;
+    u32 var_r0;
+    s32 mode;
     s16 intX;
     s16 intZ;
 
     if ((u8)lbl_8055F981 != 0) {
         return queryGroundHeight(*(f32 *)arg0, *(f32 *)((char *)arg0 + 8)) < lbl_80564BB0;
     }
-    modePtr = gWaterLayerMode;
-    if ((s32)modePtr >= 0) {
+    mode = (s32)gWaterLayerMode;
+    if (mode >= 0) {
         var_r0 = 0;
         temp_f2 = playAreaHalfExtent;
         temp_f0 = gridCellSize;
@@ -1601,6 +1602,7 @@ s32 fn_802B04D4(void *arg0) {
     }
     return 0;
 }
+#pragma pop
 extern void fn_802C10C8(void);
 /* Fallback for the EB-disabled path of drawWeatherLayer (weather draw): tail-calls
  * fn_802C10C8 to run the sun/light per-frame tick (updateSunLightEffects) instead. */
