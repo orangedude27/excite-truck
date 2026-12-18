@@ -2777,42 +2777,6 @@ extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
 #pragma processor gekko
 #pragma scheduling on
 #pragma opt_common_subs on
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-namespace {
-class TmpAutoInterruptLock {
-public:
-    TmpAutoInterruptLock() { mOldState = OSDisableInterrupts(); }
-    ~TmpAutoInterruptLock() { OSRestoreInterrupts(mOldState); }
-private:
-    int mOldState;
-};
-}
-static inline unsigned int TmpGetDspAddr(void *v, int off) {
-    TmpAutoInterruptLock lock;
-    unsigned char *pos = *(unsigned char **)((char *)v + 0xC) + 0x138;
-    if (pos == 0) return 0;
-    return ((unsigned int)*(unsigned short *)(pos + off) << 16) + *(unsigned short *)(pos + off + 2);
-}
-static inline unsigned int TmpGetSample(const void *base, unsigned int dspAddr, int format) {
-    unsigned int addr = (unsigned int)base;
-    if (addr != 0) addr += 0x80000000;
-    unsigned int sample = 0;
-    switch (format) {
-    case 0: {
-        unsigned int rem = dspAddr - addr * 2;
-        sample = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
-        break;
-    }
-    case 25: sample = dspAddr - addr; break;
-    case 10: sample = dspAddr - (addr >> 1); break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
-    }
-    return sample;
-}
-#pragma pop
-
 #pragma use_lmw_stmw off
 extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
     struct Holder { const void *v; } h;
