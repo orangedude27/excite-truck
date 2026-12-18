@@ -1453,6 +1453,21 @@ extern "C" int fn_802808D0(void) {
             }
             return -1;
         }
+        static int isActive(void *entry) {
+            int active = 0;
+            if (*(void **)((char *)entry + 0x60) != 0) {
+                if (fn_80019714() != 0 ||
+                    ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
+                    active = 1;
+                }
+            }
+            return active;
+        }
+        static int getSlot(void *key) {
+            if (*(unsigned char *)((char *)key + 0x64) != 0)
+                return 5;
+            return find(lbl_804B3048.items, lbl_804B3048.count, key);
+        }
     };
     extern int fn_80019714(void);
     extern int playUiSound(int);
@@ -1464,20 +1479,10 @@ extern "C" int fn_802808D0(void) {
 
     index = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
     if (index >= 0) {
-        void *entry = lbl_804B3048.items[index];
-        int active = 0;
-        if (*(void **)((char *)entry + 0x60) != 0) {
-            if (fn_80019714() == 0 &&
-                ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
-                active = 1;
-            }
-        }
-        if (active) {
+        if (Finder::isActive(lbl_804B3048.items[index])) {
             ((void (*)(char *, int, const char *, ...))boundedSprintf)(
                 buffer, 0x1E, lbl_80348480,
-                ((*(unsigned char *)((char *)lbl_8055F688 + 0x64) != 0)
-                    ? 5
-                    : Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688)) + 1);
+                Finder::getSlot((void *)lbl_8055F688) + 1);
             fn_80236954(buffer);
             return 1;
         }
@@ -1782,10 +1787,12 @@ extern "C" int fn_80280F7C(void) {
         if (j < 0)
             goto finish;
         *(volatile unsigned char *)lbl_804B3068 = 0;
-        if (j >= 0) {
+        if (j < 0)
+            goto clear;
+        {
             int selectedCount = *(volatile int *)((char *)&lbl_804B3048 + 4);
             if (j >= selectedCount)
-                goto reset;
+                goto clear;
             void *item = lbl_804B3048.items[j];
             lbl_8055F688 = (unsigned int)item;
             if (item != 0 && *(Obj * volatile *)((char *)item + 0x60) != 0) {
@@ -1807,11 +1814,12 @@ copy_test:
         }
     }
     goto finish;
-reset:
+clear:
     *(volatile unsigned int *)&lbl_8055F688 = 0;
     goto finish;
-finish:
+reset:
     suppressUiKeySound();
+finish:
     return 0;
 }
 #pragma scheduling reset
