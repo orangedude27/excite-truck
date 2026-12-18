@@ -3872,7 +3872,7 @@ extern "C" s32 fn_800AFBA8(void *arg0, u16 arg1, u32 *result, void *page) {
     u32 sector;
     u32 copy;
     s32 status;
-    u32 offset;
+    struct { u32 v; } offsetH; u32 &offset = offsetH.v;
     offset=(u16)(arg1+((u32)arg1>>1));
     sector=(u16)(*(u32*)(ctx+0x28)+(offset>>*(u8*)(ctx+0x20)));
     copy=1;
@@ -3888,8 +3888,9 @@ retry:
     } else {
         if(*(u32*)(pg+0x18)!=sector) {
             if(*(u16*)(pg+2)==1) {
-                for(status=0;(u16)status<*(u8*)(ctx+0x22);status++)
-                    VFiPFFAT_WriteSectorToCache(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+(u16)status**(u32*)(ctx+0xc),0,*(u16*)ctx);
+                u16 i;
+                for(i=0;i<*(u8*)(ctx+0x22);i++)
+                    VFiPFFAT_WriteSectorToCache(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+i**(u32*)(ctx+0xc),0,*(u16*)ctx);
             }
             status=VFiPFCACHE_ReadPageBytes(arg0,*(void**)(pg+8),sector,0,*(u16*)ctx);
             if(status) goto retry;
