@@ -570,11 +570,12 @@ int getMaxExcitePoints(s32 unused) {
     return 0;
 }
 #pragma pop
-/* Releases the unlock/properties manager object and clears its global pointer. */
+/* Release the unlockable-properties manager loaded from common.res/unlock.val and
+   clear the global pointer. */
 void shutdownUnlockManager(void) {
-    s32 manager = (s32)sUnlockManager;
-    releaseValueFile(manager);
-    sUnlockManager = 0;
+    void *manager = gUnlockableProperties;
+    releaseValueFile((s32)manager);
+    gUnlockableProperties = 0;
 }
 
 void *getUnlockableEntry(s32 index) {
