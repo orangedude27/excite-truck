@@ -40,30 +40,31 @@ extern void LoadIntOptionValue(s32, void *, s32 *);
 extern void SetEffectsVolume(f32);
 extern void SetSoundQuality(s32);
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_8023CA54(void) {
     s32 zero = 0;
-    char *base = (char *)&lbl_803414D0;
     lbl_8055F160 = zero;
-    LoadBoolOptionValue(4, (s32 *)&base[0], &lbl_8055F160);
+    LoadBoolOptionValue(4, (s32 *)"music_enabled", &lbl_8055F160);
     lbl_8055F164 = lbl_80563738;
-    LoadFloatOption(4, base + 0x10, &lbl_8055F164);
+    LoadFloatOption(4, "music_volume", &lbl_8055F164);
     lbl_8055F168 = lbl_80563738;
-    LoadFloatOption(4, base + 0x20, &lbl_8055F168);
+    LoadFloatOption(4, "spotter_volume", &lbl_8055F168);
     lbl_8055F16C = lbl_80563738;
-    LoadFloatOption(4, base + 0x30, &lbl_8055F16C);
+    LoadFloatOption(4, "effects_volume", &lbl_8055F16C);
     SetEffectsVolume(lbl_8055F16C);
     lbl_8055F17C = zero;
-    LoadIntOptionValue(4, &lbl_8055BB70, &lbl_8055F17C);
+    LoadIntOptionValue(4, "quality", &lbl_8055F17C);
     SetSoundQuality(lbl_8055F17C);
     lbl_8055F170 = lbl_80563738;
-    LoadFloatOption(4, base + 0x40, &lbl_8055F170);
+    LoadFloatOption(4, "tire_volume", &lbl_8055F170);
     lbl_8055F174 = lbl_80563738;
-    LoadFloatOption(4, base + 0x4C, &lbl_8055F174);
+    LoadFloatOption(4, "video_volume", &lbl_8055F174);
     lbl_8055F178 = 1;
-    LoadIntOptionValue(4, base + 0x5C, &lbl_8055F178);
+    LoadIntOptionValue(4, "race_music_enabled", &lbl_8055F178);
 }
-#pragma pop
 s32 fn_8023CB54(void) {
     // Initializes sound options: parses the [SOUND] (section 4) block of the BOPT options file
     // (warning if it fails), then registers the sound debug variables.
