@@ -46,7 +46,7 @@ extern char sBinkMovieNameTag[];
 #include <revolution/GX/GXAttr.h>
 #include <revolution/GX/GXPixel.h>
 extern void *gSimpleHeap;
-extern void fn_802D3144(void);
+extern void gxApplyRequestedBlendMode(void);
 extern void GXSetNumIndStages(u8);
 extern void GXSetTevDirect(GXTevStageID);
 extern void fn_80118DC0(void *);
@@ -173,7 +173,7 @@ void GXResetTevSwapModes0To4(void) {
 /* Reset TEV stage 0 to the identity colour/alpha swap, then reapply the
    currently configured blend mode. */
 void GXResetTevSwapModeAndBlend(void) {
-#define gxApplyBlendMode fn_802D3144
+#define gxApplyBlendMode gxApplyRequestedBlendMode
     GXSetTevSwapMode(0, 0, 0);
     gxApplyBlendMode();
 #undef gxApplyBlendMode
@@ -224,7 +224,7 @@ void GXSetupIndirectTevPipeline(void) {
     GXSetTevSwapModeTable(swapTableId, colorChannel, colorChannel, colorChannel, alphaChannel);
     GXSetTevSwapMode(0, 0, 0);
     GXSetTevSwapMode(1, 0, 0);
-    fn_802D3144();
+    gxApplyRequestedBlendMode();
     GXSetNumIndStages(0);
     GXSetTevDirect(1);
 }
@@ -450,7 +450,7 @@ void GXResetWaterBumpTevPipelineB(void) {
     /* Reset both TEV stages' swap selectors, then refresh the shared blend state. */
     GXSetTevSwapMode(GX_TEVSTAGE0, (GXTevSwapSel)0, (GXTevSwapSel)0);
     GXSetTevSwapMode(GX_TEVSTAGE1, (GXTevSwapSel)0, (GXTevSwapSel)0);
-    fn_802D3144();
+    gxApplyRequestedBlendMode();
 }
 #pragma scheduling on
 /* Configure texcoord generation and a two-stage TEV combiner that modulates by a texture with constant alpha, then adds the previous color and texture. */ void GXSetupModulateAddTevPipeline(void) {

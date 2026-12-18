@@ -1265,7 +1265,7 @@ int fn_802CFFA0(int size) {
 
 void setRequestedBlendMode(unsigned short blendMode) {
     /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
-       The pipeline rebuild (fn_802D3144) compares this with the applied copy gAppliedBlendMode. */
+       The pipeline rebuild (gxApplyRequestedBlendMode) compares this with the applied copy gAppliedBlendMode. */
     gRequestedBlendMode = blendMode;
 }
 
@@ -3218,7 +3218,7 @@ void* gxGetSceneTexObj(void) {
 
 #pragma scheduling on
 #pragma dont_inline on
-void fn_802D3144(void) {
+void gxApplyRequestedBlendMode(void) {
     if ((unsigned int)gRequestedBlendMode == (unsigned int)gNoBlendMode) {
         GXSetBlendMode(0, 0, 0, 5);
     } else {
@@ -3684,7 +3684,7 @@ int isTileCaptureActive(void) {
 
 extern unsigned short gRequestedBlendMode;
 /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
-   The pipeline rebuild (fn_802D3144) compares this with the applied copy gAppliedBlendMode. */
+   The pipeline rebuild (gxApplyRequestedBlendMode) compares this with the applied copy gAppliedBlendMode. */
 void fn_802D3ECC(unsigned short blendMode) {
     gRequestedBlendMode = blendMode;
 }
