@@ -168,13 +168,8 @@ call_four:
 
 /* Options-menu stepper: advance the menu selection index (wrapped mod 3). */
 void fn_8020D0CC(int arg0) {
-    struct { int sum; int num; } t;
-    int r;
-    t.sum = arg0 + sVolMenuSelection;
-    t.num = t.sum + 3;
-    r = t.num % 3;
-    sVolMenuSelection = r;
-    if (r == 2 && (((int (*)(void))fn_8020CF68)() == 0)) {
+    sVolMenuSelection = (arg0 + sVolMenuSelection + 3) % 3;
+    if (sVolMenuSelection == 2 && fn_8020CF68() == 0) {
         sVolMenuSelection = (arg0 + sVolMenuSelection + 3) % 3;
     }
     updateUiAnimationClock(1);
@@ -255,10 +250,8 @@ void initVolumeOptionsMenu(void) {
 #undef VOLUME_MIN
 }
 void fn_8020D29C(void) {
-    float volume = 1.0f;
-    int id = sVolMenuHandle;
-    lbl_8055EE94 = 0;
-    setSoundGroupVolume(id, volume);
+    *(unsigned char *)&lbl_8055EE94 = 0;
+    setSoundGroupVolume(sVolMenuHandle, 1.0f);
     resumeSoundManager();
     Sound_start();
 }
