@@ -252,14 +252,14 @@ double x;
     if (ix >= 0x3FEF3333) {
         r = p / q;
         *(volatile double *)&w = r;
-        t = lbl_80560688 - (lbl_80560700 * (s + s * r) - lbl_80560690);
+        t = lbl_80560688 - (2.0 * (s + s * r) - lbl_80560690);
     } else {
         w = s;
         __LO(w) = 0;
         c = (t - w * w) / (s + w);
         r = p / q;
-        p = r * (lbl_80560700 * s) - (lbl_80560690 - lbl_80560700 * c);
-        q = lbl_80560708 - lbl_80560700 * w;
+        p = 2.0 * s * r - (lbl_80560690 - 2.0 * c);
+        q = lbl_80560708 - 2.0 * w;
         t = lbl_80560708 - (p - q);
     }
     if (hx > 0)
