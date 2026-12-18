@@ -1757,12 +1757,13 @@ extern "C" void fn_8013ED74(void *arg0) {
                     if (list.count + 1 > list.cap) break;
                     p = item;
                     v = 0;
-                    do {
+                    __repair_rows: {
                         probeGroundSurface(item + 0x1C, (f32 *)p);
                         *(f32 *)(p + 4) += spread;
                         v++;
                         p += 0xC;
-                    } while ((u32)v < 2);
+                    }
+if ((u32)v < 2) goto __repair_rows;
                     e = &list.data[list.count++];
                     e->item = item;
                     e->dist = (f32)mslSqrt(dist);
@@ -1781,13 +1782,11 @@ extern "C" void fn_8013ED74(void *arg0) {
     if (list.count > 0) {
         f32 v = readFrameTime();
         if (!((f32)__fabs((f64)v) <= *(f32 *)&s_floatEpsilon)) {
-            u32 pp;
-            s32 off;
+            u32 off;
             k = 0;
             off = 0;
             for (; k < list.count; off += 8, k++) {
                 it = *(u8 **)((u8 *)list.data + off);
-                pp = *(u32 *)((u8 *)list.data + off);
                 if (it[0x1E] == 0) {
                     w = 0;
                     do {
@@ -2564,8 +2563,8 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
         }
     }
 }
-extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2) {
-    f32* p = (f32*)arg1;
+extern "C" void fn_80140B98(void *arg0, const void *arg1, s32 arg2) {
+    const f32* p = (const f32*)arg1;
     Vec m[4];
     Vec mid;
     f32 z1 = p[5], z0 = p[2];
@@ -2587,16 +2586,16 @@ extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2) {
     m[1].z = kZeroScalar;
     PSVECCrossProduct(&m[0], &m[1], &m[2]);
     f32 denom = lbl_80561584;
-    f32 scale = PSQUATMultiply(arg1, (u8*)arg1 + 0xC) / denom;
+    f32 scale = PSQUATMultiply((void*)arg1, (u8*)arg1 + 0xC) / denom;
     f32 s0 = m[0].x * scale;
     f32 s1 = m[0].y * scale;
     f32 s2 = m[0].z * scale;
     f32 s3 = m[1].x * scale;
+    f32 s7 = m[2].y * scale;
+    f32 s8 = m[2].z * scale;
     f32 s4 = m[1].y * scale;
     f32 s5 = m[1].z * scale;
     f32 s6 = m[2].x * scale;
-    f32 s7 = m[2].y * scale;
-    f32 s8 = m[2].z * scale;
     m[0].x = s0;
     m[0].y = s1;
     m[0].z = s2;
@@ -3615,19 +3614,18 @@ extern "C" void fn_80142650(void *arg0)
     if (lbl_8055E1BC != 0)
     {
       f32 x = *((f32 *) (base + 0x94));
-      f32 progress = lbl_805614AC;
       f32 f = x + (lbl_8056149C / lbl_8056149C);
-      progress = (progress < f) ? (progress) : (f);
-      progress = (progress > kZeroScalar) ? (progress) : (kZeroScalar);
-      f64 r = progress;
+      f32 a = (lbl_805614AC < f) ? lbl_805614AC : f;
+      f32 progress = (a > kZeroScalar) ? a : kZeroScalar;
+      f32 r = (f32)(f64)progress;
       *((f32 *) (base + 0x94)) = progress;
-      if (x < ((f32) r))
+      if (x < r)
       {
-        *((f32 *) (base + 0xEC)) = ((f32) r) - x;
+        *((f32 *) (base + 0xEC)) = r - x;
       }
       else
       {
-        s32 close = ((f32) __fabs(r)) <= (*((f32 *) (&s_floatEpsilon)));
+        s32 close = ((f32) __fabs((f64)r)) <= (*((f32 *) (&s_floatEpsilon)));
         if (close != 0)
         {
           if (!(((0, (f32) __fabs((f64) x))) <= (*((f32 *) (&s_floatEpsilon)))))
@@ -3768,18 +3766,17 @@ extern "C" void fn_801429F0(void *arg0) {
     if (lbl_8055E1BC != 0) goto done;
     if (lbl_8055E1BC == 0) goto done;
 
-    f32 old;
-    f32 var_f2 = lbl_805614AC;
-    old = *(f32 *)(p + 0x94);
-    var_f2 = (var_f2 < (old + lbl_8056149C / lbl_8056149C)) ? var_f2 : (old + lbl_8056149C / lbl_8056149C);
-    var_f2 = (var_f2 > kZeroScalar) ? var_f2 : kZeroScalar;
-    *(f32 *)(p + 0x94) = var_f2;
-    if (old < (f32)(f64)var_f2) {
-        *(f32 *)(p + 0xEC) = (f32)(f64)var_f2 - old;
+    f32 old = *(f32 *)(p + 0x94);
+    f32 c1 = lbl_805614AC;
+    c1 = (c1 < (old + lbl_8056149C / lbl_8056149C)) ? c1 : (old + lbl_8056149C / lbl_8056149C);
+    f32 c2 = (c1 > kZeroScalar) ? c1 : kZeroScalar;
+    *(f32 *)(p + 0x94) = c2;
+    if (old < (f32)(f64)c2) {
+        *(f32 *)(p + 0xEC) = (f32)(f64)c2 - old;
         goto done;
     }
-    var_f2 = (f32)__fabs((f64)(f32)(f64)var_f2);
-    s32 close = var_f2 <= s_floatEpsilon[0];
+    f32 av = (f32)__fabs((f64)(f32)(f64)c2);
+    s32 close = av <= s_floatEpsilon[0];
     if (close == 0) goto done;
     old = (f32)__fabs((f64)old);
     if (old <= s_floatEpsilon[0]) goto done;
