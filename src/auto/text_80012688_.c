@@ -10,7 +10,7 @@ extern void fn_8000D838(void *record);
 /* Static constructor (.ctors entry D_802ED094): register this module's static-destructor
  * record so its destructor runs at exit, then seed the following word with the
  * end-of-table sentinel. */
-void fn_80012688(void) {
+void initShutdownRecordAndTableSentinel(void) {
 #define RegisterStaticDtor fn_8000D838
 #define StaticDtorRecord   sShutdownRecord
 #define EndOfTableSentinel sEndOfTableSentinel
@@ -24,5 +24,5 @@ void fn_80012688(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80012688_0)(void) = fn_80012688;
+__declspec(section ".ctors") void (* const _ctor_fn_80012688_0)(void) = initShutdownRecordAndTableSentinel;
 #pragma force_active reset
