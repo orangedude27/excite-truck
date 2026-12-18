@@ -9159,6 +9159,7 @@ s32 __repair_phase_temp_r24;
         var_r31 += temp_r30;
     }
 }
+#pragma pop
 
 extern void fn_80125664(void *p0, void *p1, void *p2, void *p3);
 /* Run the inverse DCT (fn_80125664) on the coefficients into dst, selecting a
