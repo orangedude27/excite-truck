@@ -3131,7 +3131,7 @@ void easeAIDriverOutputPoint(void *driver, void *out) {
 
 extern int getAutomationFlag5C(int);
 extern int fn_8015FBCC(void *, float *, int, int, float, float);
-extern float fn_801973FC(float *, float *, void *);
+extern float computeSteeringDot(float *, float *, void *);
 typedef struct { float x, y; } Vec2_801973FC;
 extern float lbl_80562160, lbl_8056222C, lbl_80562268, lbl_8056226C;
 #pragma processor 750
@@ -3185,7 +3185,7 @@ void steerAIDriverOutputVector(void *state, float *out) {
             adjusted = adjusted < upper ? adjusted : upper;
             adjusted = adjusted > lower ? adjusted : lower;
             driverCurrent = adjusted;
-            driverDot = fn_801973FC(dir, projected, out);
+            driverDot = computeSteeringDot(dir, projected, out);
             {
                 out[0] = projected[0];
                 out[1] = projected[1];
@@ -3222,7 +3222,7 @@ static inline void sub_801973FC(Vec2_801973FC *out, float *a, float *b) {
 static inline float dot_801973FC(float *a, Vec2_801973FC *b) {
     return a[0] * b->x + a[1] * b->y;
 }
-float fn_801973FC(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
+float computeSteeringDot(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
     volatile float d[2];
     float r2;
     float r1;
@@ -3697,12 +3697,12 @@ int fn_80197FE4(void *arg0, void *arg1)
 }
 #pragma push
 #pragma scheduling gekko
-void fn_8019813C(void *arg0, void *arg1, float arg2, float arg3) {
-    u8 should_update = 1;
+void fn_8019813C(void * __restrict arg0, void * __restrict arg1, float arg2, float arg3) {
+    int index;
+    int should_update = 1;
     float event_time;
     float result;
     float weight;
-    int index;
 
     if (*((u8 *)arg0 + 0x11C) != 0 && arg2 > *((float *)((char *)arg0 + 0x124))) {
         should_update = 0;
@@ -3710,13 +3710,12 @@ void fn_8019813C(void *arg0, void *arg1, float arg2, float arg3) {
     if (should_update == 0) {
         return;
     }
-    should_update = 1;
     event_time = *((float *)((char *)arg1 + 0x10));
     weight = *((volatile float *)((char *)arg1 + 4));
-    result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
     index = *((int *)((char *)arg1 + 0x18));
+    result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
 
-    *((u8 *)arg0 + 0x11C) = should_update;
+    *((u8 *)arg0 + 0x11C) = 1;
     *((float *)((char *)arg0 + 0x128)) = arg3;
     *((float *)((char *)arg0 + 0x124)) = arg2;
     *((float *)((char *)arg0 + 0x12C)) = weight;
