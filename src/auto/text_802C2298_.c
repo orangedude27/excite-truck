@@ -63,14 +63,8 @@ extern "C" void fn_802C2298(void) {
             record->modelId = mrModelCreateFromPath(
                 (int)((Entry *)entry)->create((void *)&lbl_8055CFE0, temp_r5, *(void **)boatModelList),
                 0, 0);
-            const Vec3 &values = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);
-            value0 = values.x;
-            arg1 = lbl_80564E90;
-            record->position[0] = value0;
-            arg2 = lbl_80564E94;
-            record->position[1] = values.y;
-            record->position[2] = values.z;
-            record->angle = randFloatInRange(0, arg1, arg2);
+            *(Vec3 *)record->position = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);
+            record->angle = randFloatInRange(0, 0.0f, 10.0f);
             boundedSprintf(query, 0x20, (void *)&lbl_8055CFD8, index++);
             entry = ((Iterator *)iterator)->find(query);
         }
