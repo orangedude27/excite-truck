@@ -440,14 +440,14 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
         char pad31[3];
         void *next;
     };
-    int index = 0;
-    DtbItem *item;
     Node *node;
     int i = 0;
     int slot;
     int result;
     int capacity;
     int limit;
+    DtbItem *item;
+    int index = 0;
     void *value;
     void **array;
     char valueName[0x20];
