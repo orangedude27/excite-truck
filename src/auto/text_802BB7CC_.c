@@ -107,6 +107,7 @@ extern void freeSimpleTgaBuffer(void *);
 extern int saveSimpleTga(int, void *);
 extern char *strchr(const char *, int);
 extern char lbl_8055CF18;
+#pragma push
 #pragma scheduling off
 int dumpMatMapLayers(void *arg0, int arg1) {
 #pragma scheduling invalid_target
