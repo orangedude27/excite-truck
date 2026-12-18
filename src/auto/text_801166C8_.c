@@ -4720,7 +4720,7 @@ void decodeRunLengthBandBlock(void *band, void *reader) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 603
 void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
  u32 *p;
  u32 bits, n, width, tree, sign, mask;
