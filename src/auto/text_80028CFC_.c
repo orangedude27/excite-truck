@@ -73,10 +73,8 @@ unsigned char *strncpy(unsigned char *dst, const unsigned char *src, int n) {
     return dst;
 }
 
-/* Append src to dst (strcat): find the end of dst, copy src over it including
- * its terminating NUL, and return dst. */
-#define strcat gameStrcat
-unsigned char *strcat(unsigned char *dst, const unsigned char *src) {
+/* gameStrcat: append src to the end of dst, NUL included, and return dst. */
+unsigned char *gameStrcat(unsigned char *dst, const unsigned char *src) {
     const unsigned char *srcPtr = src - 1;
     unsigned char *dstEnd = dst - 1;
     while (*++dstEnd != 0) {
