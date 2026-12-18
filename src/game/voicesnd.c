@@ -20,7 +20,7 @@ extern const char lbl_8033C510[];
 extern void spuSetVoiceVolume(float);
 extern float getEffectiveMasterVolume(void), fn_802091CC(void);
 extern int getSoundMode(void), KERNEL_GetTimeMs(void);
-extern void fn_802E625C(int);
+extern void spuSetSoundMode(int);
 extern void spuSetVoicePan(void *, float), spuSetVoiceSurroundPan(void *, float), fn_802E6234(void *, float), fn_802E6238(void *, float), fn_802E623C(void *, float), spuSetVoiceRate(void *, float), spuSetVoiceAuxFlags(void *, int);
 __declspec(section ".data") extern float s_floatEpsilon;
 extern float lbl_8055B590, lbl_8055B594, lbl_805632B8;
@@ -406,7 +406,7 @@ extern "C" void VoiceMixerDevice_Update(void *arg0) {
             case 1: break;
             case 2: mode = 2; break;
             }
-            fn_802E625C(mode);
+            spuSetSoundMode(mode);
             handle = (*(void **)((char *)(p) + (8)));
             if (handle) {
                 v = (*(float *)((char *)(p) + (0x1c))) * (*(float *)((char *)((*(void **)((char *)(p) + (0x18)))) + (0x20)));

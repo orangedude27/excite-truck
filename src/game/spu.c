@@ -1055,7 +1055,7 @@ void SpuSpeaker_SetVolume(int channel, float volume) {
 }
 
 /* Set the sound output mode (0 = mono, 2 = surround). */
-void fn_802E625C(void* mode) {
+void spuSetSoundMode(void* mode) {
     SoundOutputMode = mode;
 }
 
