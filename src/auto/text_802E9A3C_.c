@@ -1075,6 +1075,8 @@ int fn_802EBD40(void) {
 #pragma dont_inline reset
 #pragma scheduling on
 
+#pragma push
+#pragma dont_inline on
 int fn_802EBE00(int request) {
 #define KERNEL_RESET_NOTIFY 1
 #define mp3WaitForAck fn_802EBD40
