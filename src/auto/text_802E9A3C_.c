@@ -1048,6 +1048,7 @@ int readPcmStreamSamples(void *dstBuf, int reqBytes, int stream) {
 done:
     return reqBytes;
 }
+#pragma dont_inline fn_802EBD40
 int fn_802EBD40(void) {
     extern void OSSleepTicks(unsigned long long);
     char *base = (char *)&lbl_8034E260;
