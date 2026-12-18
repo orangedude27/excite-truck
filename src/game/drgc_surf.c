@@ -389,8 +389,9 @@ void fn_802D4458(void *arg0) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_802D479C(const void *arg0)
+void fn_802D479C(void *arg0)
 {
+    f32 __repair_pin_0 = .0039215686f;
   s32 count = *((s32 *) (((u8 *) arg0) + 0x1C));
   u8 *src = *((u8 **) (((u8 *) arg0) + 0x20));
   f32 b[3];
@@ -399,6 +400,7 @@ void fn_802D479C(const void *arg0)
   u8 *vertex;
   f32 *out;
   float temp;
+  f32 temp3;
   if (base != 0)
   {
     f32 *table = gSurfAngleTable;
@@ -409,9 +411,12 @@ void fn_802D479C(const void *arg0)
       f32 a[3];
       f32 t0 = table[vertex[0x18]];
       f32 t1 = table[vertex[0x19]];
-      temp = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0xE))));
+      float temp2;
+      temp3 = (f32) (*((s16 *) (vertex + 0xE)));
+      temp = 0.0039215686f * temp3;
       a[1] = temp;
-      a[2] = .0039215686f * ((f32) (*((s16 *) (vertex + 0x10))));
+      temp2 = (__repair_pin_0 = .0039215686f) * ((f32) (*((s16 *) (vertex + 0x10))));
+      a[2] = temp2;
       a[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0xC))));
       b[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x12))));
       b[1] = 0.0039215686f * ((0, (f32) (*((s16 *) (vertex + 0x14)))));
@@ -507,6 +512,7 @@ void fn_802D4988(void *arg0) {
 #pragma pop
 
 #pragma push
+#pragma scheduling 603
 #pragma processor 750
 void fn_802D4C44(void *arg0) {
     extern s32 gxAllocDisplayListBuffer(s32);
@@ -1036,12 +1042,11 @@ void fn_802D5B8C(void *arg0)
 }
 
 #pragma dont_inline on
-void fn_802D5F88(s32 arg0) {
-    u32 flags = *(u32 *)((u8 *)arg0 + 0xC);
-    u32 normalized = flags & 0xFFCFFFFF;
-    u8 mode = *(u8 *)((u8 *)arg0 + 9);
+void fn_802D5F88(const void *arg0) {
+    register u32 normalized = *(const u32 *)((const u8 *)arg0 + 0xC) & 0xFFCFFFFF;
+    register u8 mode = *(const u8 *)((const u8 *)arg0 + 9);
     if (normalized != gCachedVertexFormat) {
-        GXCallDisplayList(*(void **)((u8 *)arg0 + 0x10), (u32)*(u8 *)((u8 *)arg0 + 0xB) << 5);
+        GXCallDisplayList(*(void * const *)((const u8 *)arg0 + 0x10), (u32)*(const u8 *)((const u8 *)arg0 + 0xB) << 5);
         gCachedVertexFormat = normalized;
         gCachedVertexMode = mode;
     }
