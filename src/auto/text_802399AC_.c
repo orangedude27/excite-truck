@@ -290,7 +290,7 @@ extern "C" s32 applyOptionsAndToggleEraseDataGroup(void) {
 unsigned char fn_80239F6C(void *widget) { return *(unsigned char *)((char *)widget + 0x20); }
 
 extern s32 fn_802C83C4(void);
-extern s32 fn_802090CC(void);
+extern s32 getSoundMode(void);
 extern s32 fn_80210570(void);
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 extern void *constructVideoListCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
@@ -346,7 +346,7 @@ void fn_80239F74(void) {
         s32 *s274; s32 s278; s32 *s27C; s32 s280, s284;
         s32 s288, s28C, s290, s294, s298;
     } Frame;
-    extern s32 fn_802C83C4(void), fn_802090CC(void), fn_80210570(void);
+    extern s32 fn_802C83C4(void), getSoundMode(void), fn_80210570(void);
     extern s32 getLocalizedText(void *);
     extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
     extern void *constructStringMultiCustomSequence(register void *, register s32, register s32, ...);
@@ -377,7 +377,7 @@ void fn_80239F74(void) {
     a = getLocalizedText(base + 0x134);
     b = getLocalizedText(base + 0x120);
     constructVideoListCustom((void *)s.buf0, (s32)p, b, a, 0);
-    t = fn_802090CC();
+    t = getSoundMode();
     p[2] = t;
     p[3] = t;
     {

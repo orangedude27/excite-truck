@@ -19,7 +19,7 @@ extern void Abend_Panic(const char *, ...);
 extern const char lbl_8033C510[];
 extern void spuSetVoiceVolume(float);
 extern float getEffectiveMasterVolume(void), fn_802091CC(void);
-extern int fn_802090CC(void), KERNEL_GetTimeMs(void);
+extern int getSoundMode(void), KERNEL_GetTimeMs(void);
 extern void fn_802E625C(int);
 extern void spuSetVoicePan(void *, float), spuSetVoiceSurroundPan(void *, float), fn_802E6234(void *, float), fn_802E6238(void *, float), fn_802E623C(void *, float), spuSetVoiceRate(void *, float), spuSetVoiceAuxFlags(void *, int);
 __declspec(section ".data") extern float s_floatEpsilon;
@@ -401,7 +401,7 @@ extern "C" void VoiceMixerDevice_Update(void *arg0) {
         p = (*(void ***)((char *)(arg0) + (4)))[i];
         if (p) {
             mode = 1;
-            switch (fn_802090CC()) {
+            switch (getSoundMode()) {
             case 0: mode = 0; break;
             case 1: break;
             case 2: mode = 2; break;
