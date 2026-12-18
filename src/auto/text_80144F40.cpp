@@ -941,40 +941,37 @@ extern "C" void createSaveObject(s32 arg0) {
     };
     u8 *object;
     object = (u8 *)operatorNew(0x50, &lbl_8032D0EC);
-    if (object == 0)
-        return;
-    fn_80146C1C((void **)object);
-    *(void **)object = &sOverlayLayoutVtable;
-    fn_80146C08(object + 0x40, (s32)object);
-    *(s32 *)(object + 0x2C) = 0;
-    {
-        u8 *dst = object + 5;
-        const s8 *src = (const s8 *)arg0;
-        *(s32 *)(object + 0x30) = 0;
-        *(s32 *)(object + 0x34) = 0;
-        *(s32 *)(object + 0x3C) = 0;
-        *(s32 *)(object + 0x48) = 0;
-        *(s32 *)(object + 0x4C) = 0;
-        object[4] = 0;
-        ((void (*)(u8 *, const s8 *, s32, s32))copyStringBounded)(dst, src, 0x20, 0);
-    }
-    *(void **)(object + 0x28) = getQuietValueFile(arg0);
-    if (*(void **)(object + 0x28) != 0) {
-        legacyTextCoords = 1;
-        if (((Config *)*(void **)(object + 0x28))->has(lbl_80559E20) != 0) {
-            void *properties = ((Config *)*(void **)(object + 0x28))->getObject(lbl_80559E20);
-            s32 value = ((Properties *)properties)->set(lbl_80559E28, 1) ^ 1;
-            s32 half = value >> 1;
-            value = (value & 1) - half;
-            legacyTextCoords = (s8)((u32)value >> 31);
+    if (object != 0) {
+        fn_80146C1C((void **)object);
+        *(void **)object = &sOverlayLayoutVtable;
+        fn_80146C08(object + 0x40, (s32)object);
+        *(s32 *)(object + 0x2C) = 0;
+        {
+            u8 *dst = object + 5;
+            const s8 *src = (const s8 *)arg0;
+            *(s32 *)(object + 0x30) = 0;
+            *(s32 *)(object + 0x34) = 0;
+            *(s32 *)(object + 0x3C) = 0;
+            *(s32 *)(object + 0x48) = 0;
+            *(s32 *)(object + 0x4C) = 0;
+            object[4] = 0;
+            ((void (*)(u8 *, const s8 *, s32, s32))copyStringBounded)(dst, src, 0x20, 0);
         }
-        *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), sArtSectionName);
-        *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), sTextSectionName);
-        *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), sGartSectionName);
-        *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
-        fn_80146824(object);
+        *(void **)(object + 0x28) = getQuietValueFile(arg0);
+        if (*(void **)(object + 0x28) != 0) {
+            legacyTextCoords = 1;
+            if (((Config *)*(void **)(object + 0x28))->has(lbl_80559E20) != 0) {
+                void *properties = ((Config *)*(void **)(object + 0x28))->getObject(lbl_80559E20);
+                legacyTextCoords = ((Properties *)properties)->set(lbl_80559E28, 1) < 1;
+            }
+            *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), sArtSectionName);
+            *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), sTextSectionName);
+            *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), sGartSectionName);
+            *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
+            fn_80146824(object);
+        }
+        OVEditPushLayout(object);
     }
-    OVEditPushLayout(object);
     releaseObjectIfNoConfig(object);
 }
 #pragma small_data on
