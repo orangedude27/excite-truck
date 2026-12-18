@@ -220,6 +220,26 @@ double __ieee754_acos(double x) {
     }
 }
 
+/* MSL e_asin.c constants (see src/MSL/e_asin.c); the game's .sdata2 keeps
+ * them unnamed, so alias them to the reference names. */
+#define asin_pio2_hi lbl_80560688 /*  1.57079632679489655800e+00: pi/2 */
+#define asin_pio2_lo lbl_80560690 /*  6.12323399573676603587e-17: pi/2 low bits */
+#define asin_huge    lbl_80560698 /*  1.0e+300 */
+#define asin_one     lbl_805606A0 /*  1.0 */
+#define asin_pS0     lbl_805606A8 /*  1.66666666666666657415e-01 */
+#define asin_pS1     lbl_805606B0 /* -3.25565818622400915405e-01 */
+#define asin_pS2     lbl_805606B8 /*  2.01212532134862925881e-01 */
+#define asin_pS3     lbl_805606C0 /* -4.00555345006794114027e-02 */
+#define asin_pS4     lbl_805606C8 /*  7.91534994289814532176e-04 */
+#define asin_pS5     lbl_805606D0 /*  3.47933107596021167570e-05 */
+#define asin_qS1     lbl_805606D8 /* -2.40339491173441421878e+00 */
+#define asin_qS2     lbl_805606E0 /*  2.02094576023350569471e+00 */
+#define asin_qS3     lbl_805606E8 /* -6.88283971605453293030e-01 */
+#define asin_qS4     lbl_805606F0 /*  7.70381505559019352791e-02 */
+#define asin_half    lbl_805606F8 /*  0.5 */
+#define asin_pio4_hi lbl_80560708 /*  7.85398163397448278999e-01: pi/4 */
+#define asin_nan     (*(float *)&lbl_80558DB0) /* MSL NAN: a float quiet NaN */
+
 double __ieee754_asin(x)
 double x;
 {
