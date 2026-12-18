@@ -11644,19 +11644,20 @@ extern "C" s32 getDefaultVolume(void) {
         if ((p[0] & 1) && key == p[1]) { result = vfManagerBlock[i * 3 + 2]; break; }
     }
     if (i == 4) {
-        s32 k = key;
-        s32 *e = vfManagerBlock;
-        e[0x22] &= 1;
-        if (e[0x22] && k == e[0x23]) found = 1;
-        else {
-            e += 4;
-            e[0x20] &= 1;
-            if (e[0x20] && k == e[0x21]) found = 1;
-            else {
-                e[0x22] &= 1;
-                if (e[0x22] && k == e[0x23]) found = 1;
-                else found = 0;
+        {
+            struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
+            VfMgr *m = (VfMgr *)vfManagerBlock;
+            s32 k = key;
+            s32 j;
+            for (j = 1; j < 4; j++) {
+                m->ent[j].flag &= 1;
+                if (m->ent[j].flag && k == m->ent[j].key) {
+                    found = 1;
+                    goto found_done;
+                }
             }
+            found = 0;
+        found_done:;
         }
         if (found) {
             p = vfManagerBlock + 3;
