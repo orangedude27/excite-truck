@@ -1475,19 +1475,11 @@ int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float 
       diff[1] = q[1] - state->y;
       diff[2] = q[2] - state->z;
       PSVECNormalize(diff, diff);
-      {
-        float w = state->w;
-        step = lbl_80564F18 * (result - w);
-        temp = state->x + (diff[0] * step);
-        new_w = lbl_80564F18 * (w + result);
-        state->x = temp;
-        state->y = ((float) state->y) + (diff[1] * step);
-        {
-          float z_step = diff[2] * step;
-          state->w = new_w;
-          state->z = z_step + state->z;
-        }
-      }
+      step = 0.5f * (result - state->w);
+      state->x += diff[0] * step;
+      state->y += diff[1] * step;
+      state->z += diff[2] * step;
+      state->w = 0.5f * (state->w + result);
     }
   }
   ((void (*)(void *, int, int, float, float, float, float, float)) addDrawListVertexThunk)(state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
