@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 
-extern char lbl_8055D438[4];
+extern char sModuleShutdownRecord[4];
 extern int fn_8000D838(void*);
 extern u32 lbl_8055D440;
 void fn_8000D800(void);
@@ -14,7 +14,7 @@ DECL_SECTION(".ctors$00") funcptr_t D_802ED084 = fn_8000D800;
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
 void fn_8000D800(void)
 {
-#define s_initRecord lbl_8055D438
+#define s_initRecord sModuleShutdownRecord
 #define STATIC_DTOR_LIST_END 0x7f000000
     fn_8000D838(&s_initRecord);
     lbl_8055D440 = STATIC_DTOR_LIST_END;
