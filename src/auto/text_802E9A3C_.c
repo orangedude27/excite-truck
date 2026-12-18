@@ -1217,6 +1217,7 @@ void shutdownMp3Music(void) {
     freeNewArrayBlock(mp3ChunkBuffer);
     mp3ChunkBuffer = 0;
 }
+#pragma pop
 
 /* Get the number of music tracks found by the last music dash (gMusicDashSongCount). */
 void* getTrackMusicSongCount(void) {
