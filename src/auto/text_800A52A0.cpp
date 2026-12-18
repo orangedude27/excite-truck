@@ -8834,29 +8834,21 @@ extern "C" void VFipf_memcpy(void *, const void *, u32);
     VF_VOLUME(volume)->name[0xB] = 0;
 }
 
-#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation on
 extern "C" void mediaGoneCallback(u32 arg0) {
+    VFiPFVolume *vol = (VFiPFVolume *)((u8 *)vfManagerBlock + 0xA0);
     s32 i;
-    u8 *ptr = (u8 *)vfManagerBlock + 0xA0;
-    for (i = 0; i < 13; i++, ptr += 0x3F90) {
-        if (i == 13) continue;
-        if (*(u32 *)(ptr + 0x1FBC) == arg0) {
-            u16 value = *(u16 *)(ptr + 0x1F8C);
-            if (value & 8) {
-                *(u16 *)(ptr + 0x1F8C) = value | 0x20;
+    for (i = 0; i < 26; vol++, i++) {
+        if ((u32)vol->device == arg0) {
+            if (vol->flags & 8) {
+                vol->flags |= 0x20;
             }
-            *(u16 *)(ptr + 0x1F8C) &= ~0xC;
-        }
-        if (*(u32 *)(ptr + 0x3F84) == arg0) {
-            u16 value = *(u16 *)(ptr + 0x3F54);
-            if (value & 8) {
-                *(u16 *)(ptr + 0x3F54) = value | 0x20;
-            }
-            *(u16 *)(ptr + 0x3F54) &= ~0xC;
+            vol->flags &= ~0xC;
         }
     }
 }
-#pragma opt_propagation reset
+#pragma pop
 extern "C" void mediaPresentCallback(u32 arg0) {
     VFiPFVolume *vol = (VFiPFVolume *)((u8 *)vfManagerBlock + 0xA0);
     s32 i;
