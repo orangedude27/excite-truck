@@ -121,33 +121,34 @@ void buildSceneSoundGroupTable(long scene) {
 /* Reset the global sound-group count to zero during scene init, clearing all registered sound groups. */
 void fn_801E797C(void) { setSoundGroupCount(0); }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_801E7984(long arg0) {
     /* Initialize the scene and its subsystems in the original call order. */
-    register char *base;
-    register char *strings;
+    static unsigned long sBss0[4];
+    static long sBss1[4];
+    static unsigned char sBssPad[0xE0];
+    static unsigned char sBss100[0x3F8];
     long start;
     unsigned sp8;
-    long *p;
-    strings = lbl_80339BA0; base = (char *)sSlotConfigIdCache;
     buildSceneSoundGroupTable(arg0);
     start = KERNEL_GetTimeMs();
-    WaitForNamedResource(strings);
-    memcpy(base + 0x100, (void *)arg0, 0x3f8);
+    WaitForNamedResource("race.res");
+    memcpy(sBss100, (void *)arg0, 0x3f8);
     lbl_8055EB12 = 1;
     lbl_8055EB30 = (void *)getRecordEntryCount();
     lbl_8055EB2C = (void *)-1;
     updateProgressMessage(lbl_8055AF14, lbl_80562DA0);
     initTuneDashGui(); PumpSystemTasks();
     lbl_8055EB0C = -1; playerFrameData = 0; lbl_8055EB1C = 0; lbl_8055EB20 = 0;
-    memset(base, 0, 0x10);
-    *(long *)(base + 0x10) = 0;
-    p[1] = 0; p[2] = 0; p[3] = 0;
-    p = (long *)(base + 0x10);
+    memset(sBss0, 0, 0x10);
+    sBss1[0] = 0; sBss1[1] = 0; sBss1[2] = 0; sBss1[3] = 0;
     randomizeWindDirection(); lbl_8055EB10 = 1;
     PumpSystemTasks(); setupSceneCameraProjection();
-    lbl_8055EB3C = operatorNewArray(0xb40, strings + 0x10);
-    lbl_8055EB40 = operatorNewArray(0xb40, strings + 0x20);
+    lbl_8055EB3C = operatorNewArray(0xb40, "world:objects[]");
+    lbl_8055EB40 = operatorNewArray(0xb40, "world:wobjects[]");
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
     updateProgressMessage(lbl_8055AF18, lbl_80562DA4);
     Event_ClearAllHandlers(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
@@ -157,18 +158,18 @@ void fn_801E7984(long arg0) {
     fn_801EA1D8(); initTransientWorldSystems(arg0); initClothSystems(); resetViewToDefaults(arg0 + 0x3e4);
     fn_801EA394(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(arg0);
     fn_80136764(); fn_8013477C(arg0); initStaticGobSubsystem(arg0); fn_80265D8C(arg0);
-    updateProgressMessage(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
+    updateProgressMessage("load track", lbl_80562DA0); fn_801DCE0C(0);
     initializeTrackGrf(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
     fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); buildScenePhysicsObjects(arg0);
     PumpSystemTasks(); initGameSubsystems(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
-    updateProgressMessage(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
-    fn_802023D4(); PumpSystemTasks(); dropProgressMessage(strings + 0x4c, 1);
+    updateProgressMessage("Textures", lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
+    fn_802023D4(); PumpSystemTasks(); dropProgressMessage("-WorldBeginCommon", 1);
     fn_8000D878(); initSplitScreenViewRegions(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
-    Abend_Log(strings + 0x60, KERNEL_GetTimeMs() - start);
+    Abend_Log("WorldBeginCommon: %d msec", KERNEL_GetTimeMs() - start);
     HomeMenu_setMode(1); PumpSystemTasks();
 }
-#pragma scheduling on
+#pragma pop
 
 /* Begin a race scene: clear the "scene owned elsewhere" flag lbl_8055EB11 (sceneOwnedElsewhere) so fn_801E7984 (WorldBeginCommon) sets up the world normally. */
 void fn_801E7C1C(long sceneData) {
