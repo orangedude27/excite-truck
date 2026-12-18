@@ -310,6 +310,8 @@ void drApplyTexDescState(void *arg0, const void *arg1)
 
 #pragma push
 #pragma dont_inline on
+#pragma scheduling gekko
+#pragma processor gekko
 void convertPaletteToCluts(void *arg0, void *arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned short __repair_narrow_0;
