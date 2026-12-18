@@ -357,21 +357,18 @@ int setStringOption(int section, int key, char *valueStr) {
 }
 #pragma push
 #pragma scheduling 603
-int fn_80133780(const void *arg0, const void *arg1)
-{
-  int result = (*((const int *) (((const char *) arg0) + 4))) - (*((const int *) (((const char *) arg1) - ((-4) & 0xFFFF))));
-  switch (result)
-  {
-    case 0:
-      result = strcollThunk(((0, (char *) arg0)) + 0x24, ((char *) arg1) + 0x24, 0x13);
-      break;
-
-    default:
-      break;
-
-  }
-
-  return result;
+int fn_80133780(const void *arg0, const void *arg1) {
+    const OptionEntry *a = (const OptionEntry *)arg0;
+    const OptionEntry *b = (const OptionEntry *)arg1;
+    int result = a->section - b->section;
+    switch (result) {
+        case 0:
+            result = strcollThunk((char *)a->name, (char *)b->name, 0x13);
+            break;
+        default:
+            break;
+    }
+    return result;
 }
 #pragma pop
 extern void qsort(void *, int, int, int (*)(const void *, const void *));
