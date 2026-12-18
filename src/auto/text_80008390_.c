@@ -1111,7 +1111,8 @@ char isSceneActive(void) {
     return gSceneActive;
 }
 
-/* Consume the first restart-request flag: report 1 only while the game is not tearing down (gSceneActive == 0) and byte 0 of the restart flags is set, then clear it. */
+/* Consume the full-game restart request (byte 0 of gRestartRequestFlags): report 1 only
+   while the game is not tearing down (gSceneActive == 0) and the flag is set, then clear it. */
 s32 consumeGameRestartRequest(void) {
     s32 restartRequested = 0;
 
