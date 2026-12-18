@@ -449,24 +449,30 @@ typedef struct VoiceMixer {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void VoiceMixerDevice_Update(void *arg0) {
-    class VoiceObj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); };
+/* "Voice Mixer" device method, callback-table slot +0x20 (the mixer's per-frame
+ * update): refresh the volume scale and the gain, then for every active VoiceSnd
+ * apply the current sound mode and push its volume, pan, rate and aux flags into
+ * its one or two voices.  Each playing sound adds this tick's delta to its play
+ * time and is released once that passes its limit; finally the SPU voices are
+ * mixed down (voiceMixerUpdate). */
+extern "C" void VoiceMixerDevice_Update(VoiceMixer *mixer) {
+    class VoiceSndVirt { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void releaseVoices(); };
+    VoiceSnd *snd;
     float low, high, volume, x, v;
-    void *p;
-    int i, j, mode, now;
+    int slot, voiceIndex, mode, now;
     void *handle;
-    lbl_8055B590 = getEffectiveMasterVolume();
-    lbl_8055B594 = fn_802091CC();
-    lbl_8055EDF8++;
+    VOLUME_SCALE = getEffectiveMasterVolume();
+    VOICE_GAIN = fn_802091CC();
+    MIXER_TICKS++;
     now = KERNEL_GetTimeMs();
-    lbl_8055EE00 = now - (*(int *)((char *)(arg0) + (8)));
-    if (lbl_8055EE00 > 200U) lbl_8055EE00 = 200;
-    high = fVolumeDefault;
-    (*(int *)((char *)(arg0) + (8))) = now;
+    MIXER_DELTA_MS = now - mixer->lastUpdateTime;
+    if (MIXER_DELTA_MS > 200U) MIXER_DELTA_MS = 200;
+    high = FLOAT_ONE;
+    mixer->lastUpdateTime = now;
     low = 0.0f;
-    for (i = 0; i < 512; i++) {
-        p = (*(void ***)((char *)(arg0) + (4)))[i];
-        if (p) {
+    for (slot = 0; slot < 512; slot++) {
+        snd = (VoiceSnd *)(*(void ***)((char *)mixer + 4))[slot];
+        if (snd) {
             mode = 1;
             switch (getSoundMode()) {
             case 0: mode = 0; break;
@@ -474,51 +480,51 @@ extern "C" void VoiceMixerDevice_Update(void *arg0) {
             case 2: mode = 2; break;
             }
             spuSetSoundMode(mode);
-            handle = (*(void **)((char *)(p) + (8)));
+            handle = snd->voice;
             if (handle) {
-                v = (*(float *)((char *)(p) + (0x1c))) * (*(float *)((char *)((*(void **)((char *)(p) + (0x18)))) + (0x20)));
-                if ((*(unsigned char *)((char *)(p) + (0x3e)))) {
-                    volume = lbl_805632B0;
+                v = snd->volume * snd->group->volume;
+                if (snd->mute) {
+                    volume = FLOAT_ZERO;
                 } else {
-                    v = (*(unsigned char *)((char *)(p) + (0x3c))) ? v : v * lbl_8055B590;
-                    volume = gVoiceMasterVolume * v;
+                    v = snd->unscaled ? v : v * VOLUME_SCALE;
+                    volume = MASTER_VOLUME * v;
                 }
-                if ((*(void **)((char *)(p) + (0xc)))) {
-                    x = high + -(*(float *)((char *)(p) + (0x20)));
+                if (snd->voice2) {
+                    // Two resources: one per channel, the pan splits the volume.
+                    x = high + -snd->pan;
                     if (high < x) x = high;
                     x = x > low ? x : low;
                     ((void (*)(void *, float))spuSetVoiceVolume)(handle, volume * x);
-                    spuSetVoicePan((*(void **)((char *)(p) + (8))), lbl_805632B8);
-                    x = high + (*(float *)((char *)(p) + (0x20)));
+                    spuSetVoicePan(snd->voice, FLOAT_NEG_ONE);
+                    x = high + snd->pan;
                     if (high < x) x = high;
                     x = x > low ? x : low;
-                    ((void (*)(void *, float))spuSetVoiceVolume)((*(void **)((char *)(p) + (0xc))), volume * x);
-                    spuSetVoicePan((*(void **)((char *)(p) + (0xc))), fVolumeDefault);
+                    ((void (*)(void *, float))spuSetVoiceVolume)(snd->voice2, volume * x);
+                    spuSetVoicePan(snd->voice2, FLOAT_ONE);
                 } else {
                     ((void (*)(void *, float))spuSetVoiceVolume)(handle, volume);
-                    spuSetVoicePan((*(void **)((char *)(p) + (8))), (*(float *)((char *)(p) + (0x20))));
+                    spuSetVoicePan(snd->voice, snd->pan);
                 }
-                for (j = 0; j < 2; j++) {
+                for (voiceIndex = 0; voiceIndex < 2; voiceIndex++) {
                     void *voice;
-                    if (j == 0) voice = (*(void **)((char *)(p) + (8)));
-                    else voice = (*(void **)((char *)(p) + (0xc)));
+                    if (voiceIndex == 0) voice = snd->voice;
+                    else voice = snd->voice2;
                     if (voice) {
-                        spuSetVoiceSurroundPan(voice, (*(float *)((char *)(p) + (0x28))));
-                        fn_802E6234(voice, (*(float *)((char *)(p) + (0x2c))));
-                        fn_802E6238(voice, (*(float *)((char *)(p) + (0x30))));
-                        fn_802E623C(voice, (*(float *)((char *)(p) + (0x34))));
-                        spuSetVoiceRate(voice, (*(float *)((char *)(p) + (0x24))));
-                        spuSetVoiceAuxFlags(voice, (*(int *)((char *)(p) + (0x38))));
+                        spuSetVoiceSurroundPan(voice, snd->surroundPan);
+                        fn_802E6234(voice, snd->unused2c);  // these three
+                        fn_802E6238(voice, snd->unused30);  // setters do
+                        fn_802E623C(voice, snd->unused34);  // nothing here
+                        spuSetVoiceRate(voice, snd->rate);
+                        spuSetVoiceAuxFlags(voice, snd->auxFlags);
                     }
                 }
             }
-            if ((*(int *)((char *)(p) + (4))) == 1) {
-                (*(int *)((char *)(p) + (0x44)))++;
-                if (!(*(unsigned char *)((char *)(p) + (0x3e))) && !((float)__fabs((*(float *)((char *)(p) + (0x24)))) <= s_floatEpsilon)) (*(unsigned int *)((char *)(p) + (0x50))) += lbl_8055EE00;
-                if (!(*(unsigned char *)((char *)(p) + (0x3d))) && (*(unsigned int *)((char *)(p) + (0x50))) > (*(unsigned int *)((char *)(p) + (0x4c))))
-                    ((VoiceObj *)p)->v6();
+            if (snd->state == 1) {
+                snd->time++;
+                if (!snd->mute && !((float)__fabs(snd->rate) <= s_floatEpsilon)) snd->elapsed += MIXER_DELTA_MS;
+                if (!snd->loop && snd->elapsed > snd->limit) ((VoiceSndVirt *)snd)->releaseVoices();
             } else {
-                (*(unsigned int *)((char *)(p) + (0x50))) = 0;
+                snd->elapsed = 0;
             }
         }
     }
