@@ -11532,10 +11532,13 @@ block_25:
         return result;
     }
     flags = *(u16 *)((u8 *)arg0 + 0x1F8C);
-    switch (flags & 8) {
-    case 0: return 9;
-    default: return -((flags >> 1) & 1) & 0xB;
+    if ((flags & 8) == 0) {
+        return 9;
     }
+    if ((flags & 2) != 0) {
+        return 0xB;
+    }
+    return 0;
 }
 
 struct CacheKey { u32 flag; s32 key; };
