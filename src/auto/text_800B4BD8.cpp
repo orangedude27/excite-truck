@@ -11200,48 +11200,48 @@ extern "C" s32 VFiPFFAT_WriteSectorToCache(void *volume, void *src, u32 sector, 
 extern "C" s32 VFiPFMountVolume(void *);
 extern "C" s32 vfFormatFat(void *);
 extern "C" s32 sendDeviceCommand(void *, s32);
-#pragma opt_strength_reduction off
+#pragma push
+#pragma opt_strength_reduction on
 extern "C" s32 fn_800B5988(void *arg0) {
     s32 sp8;
-    
+    s32 r;
     u32 i;
     u8 *slot;
     u16 hdr;
     s32 n;
     *(s32 *)((u8 *)arg0 + 0x1F80) = 0;
     *(s32 *)((u8 *)arg0 + 0x1F84) = 0;
-    n = VFiPFMountVolume(arg0);
-    if (n != 0) return n;
+    r = VFiPFMountVolume(arg0);
+    if (r != 0) return r;
     hdr = *(u16 *)arg0;
     if (hdr == 0 || (hdr & 0x1FF)) return 0xF;
     n = (hdr >> 9) & 0x7F;
     if (n > *(u16 *)((u8 *)arg0 + 0x1628) || n * 2 > *(u16 *)((u8 *)arg0 + 0x162A)) return 0x1E;
-    n = VFiPFCACHE_InitCaches(arg0);
-    if (n != 0) return n;
+    r = VFiPFCACHE_InitCaches(arg0);
+    if (r != 0) return r;
     {
         u16 f = *(u16 *)((u8 *)arg0 + 0x1F8C) | 8;
         *(u16 *)((u8 *)arg0 + 0x1F8C) = f;
         if (!(f & 8)) {
-            n = 9;
+            r = 9;
         } else {
             s32 hit;
             ((void (*)(s32 *))fn_800B78F0)(&sp8);
             *(u32 *)((u8 *)arg0 + 0x1654) |= 1;
             {
-                CacheEnt *e = (CacheEnt *)vfManagerBlock;
+                struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
+                VfMgr *m = (VfMgr *)vfManagerBlock;
                 s32 key = sp8;
-                e[0x88 / 8].flag &= 1;
-                if (e[0x88 / 8].flag && key == e[0x88 / 8].key) hit = 1;
-                else {
-                    CacheEnt *g = e + 2;
-                    g[0x80 / 8].flag &= 1;
-                    if (g[0x80 / 8].flag && key == g[0x80 / 8].key) hit = 1;
-                    else {
-                        g[0x88 / 8].flag &= 1;
-                        if (g[0x88 / 8].flag && key == g[0x88 / 8].key) hit = 1;
-                        else hit = 0;
+                s32 j;
+                for (j = 1; j < 4; j++) {
+                    m->ent[j].flag &= 1;
+                    if (m->ent[j].flag && key == m->ent[j].key) {
+                        hit = 1;
+                        goto hit_done;
                     }
                 }
+                hit = 0;
+            hit_done:;
             }
             if (hit) {
                 *(u32 *)((u8 *)arg0 + 0x189C) |= 1;
@@ -11252,26 +11252,27 @@ extern "C" s32 fn_800B5988(void *arg0) {
                 s32 rr = VFiPFENT_initSlot((s32)arg0, slot);
                 s32 proceed = (rr == 0);
                 if (proceed) {
-                    n = 0;
+                    r = 0;
                 } else {
-                    n = rr;
+                    r = rr;
                     goto done;
                 }
             }
-            n = 0;
+            r = 0;
         }
     }
 done:
-    if (n == 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x40)) {
-        n = sendDeviceCommand(arg0, *(s32 *)((u8 *)arg0 + 0x1FC4));
-        if (n == 0 && !(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x80)) {
-            n = vfFormatFat(arg0);
-            if (n == 0) n = vfFinishFormat(arg0);
+    if (r == 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x40)) {
+        r = sendDeviceCommand(arg0, *(s32 *)((u8 *)arg0 + 0x1FC4));
+        if (r == 0 && !(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x80)) {
+            r = vfFormatFat(arg0);
+            if (r == 0) r = vfFinishFormat(arg0);
         }
     }
-    if (n != 0) *(u16 *)((u8 *)arg0 + 0x1F8C) &= ~8;
-    return n;
+    if (r != 0) *(u16 *)((u8 *)arg0 + 0x1F8C) &= ~8;
+    return r;
 }
+#pragma pop
 /* Unmount a mounted VFiPF volume: finalize files/dirs, flush and free the caches, unmount it, then drop the device hooks and the mount count. Returns 0 on success, otherwise an error. */ extern "C" s32 unmountVolume(void *volume, s32 force) {
     /* Unmount a mounted VFiPF volume: finalize files/dirs, flush and free the caches, unmount it, then drop the device hooks and the mount count. Returns 0 on success, otherwise an error. */
     s32 error = 0;
@@ -11550,8 +11551,10 @@ static inline s32 CacheKeyFind(s32 key) {
     if (CacheKeyMatch(e + 2, key)) return 1;
     return 0;
 }
-#pragma dont_inline reset
-#pragma unroll 1
+#pragma push
+#pragma inline_depth(8)
+#pragma dont_inline off
+#pragma unroll 2
 extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     s32 key;
     u32 i;
@@ -11562,13 +11565,21 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     ((void (*)(s32 *))fn_800B78F0)(&key);
     for (i = 1; i < 4; i++) {
         if ((vol->cache[i].flag & 1) && key == vol->cache[i].key) {
-            memcpy(arg1, &vol->cache[i].data, sizeof(CacheSlotData));
+            u32 *d = (u32 *)arg1 - 1;
+            u32 *s = (u32 *)&vol->cache[i].data - 1;
+            u32 j = 0x48;
+            do {
+                u32 a = s[1];
+                u32 b = *(s += 2);
+                d[1] = a;
+                *(d += 2) = b;
+            } while (--j);
             break;
         }
     }
     if (i == 4) {
-        s32 k = key;
         s32 *e = vfManagerBlock;
+        s32 k = key;
         e[0x22] &= 1;
         if (e[0x22] && k == e[0x23]) found = 1;
         else {
@@ -11584,22 +11595,39 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
         if (found) {
             for (i = 1; i < 4; i++) {
                 if ((vol->cache[i].flag & 1) == 0) {
+                    u32 *d;
+                    u32 *s;
+                    u32 j;
                     vol->cache[i].flag |= 1;
                     vol->cache[i].key = key;
-                    memcpy(arg1, &vol->cache[i].data, sizeof(CacheSlotData));
+                    d = (u32 *)arg1 - 1;
+                    s = (u32 *)&vol->cache[i].data - 1;
+                    j = 0x48;
+                    do {
+                        u32 a = s[1];
+                        u32 b = *(s += 2);
+                        d[1] = a;
+                        *(d += 2) = b;
+                    } while (--j);
                     break;
                 }
             }
         } else {
-            memcpy(arg1, &vol->cache[0].data, sizeof(CacheSlotData));
+            u32 *d = (u32 *)arg1 - 1;
+            u32 *s = (u32 *)&vol->cache[0].data - 1;
+            u32 j = 0x48;
+            do {
+                u32 a = s[1];
+                u32 b = *(s += 2);
+                d[1] = a;
+                *(d += 2) = b;
+            } while (--j);
         }
     }
     vfLockRelease((u8 *)vfManagerBlock + 0x64);
     return 0;
 }
-#pragma unroll reset
-#pragma dont_inline on
-#pragma opt_propagation off
+#pragma pop
 extern "C" s32 getDefaultVolume(void) {
     s32 result, found;
     u32 i;
