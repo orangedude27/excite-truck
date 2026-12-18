@@ -499,10 +499,11 @@ extern "C" void fn_802A50F8(void) {
     frame.init.c[27] = lbl_8056485C;
     frame.init.c[25] = lbl_8056485C;
     frame.init.c[23] = lbl_8056485C;
-    initPtr = &frame.init;
-    u8 *p1c = base + 0x1c;
-    u8 *p80 = base + 0x80;
-    weatherParticleEffect = createParticleEffect(initPtr, p80, p1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
+    {
+        u8 *p1 = base + 0x1c;
+        u8 *p2 = base + 0x80;
+        weatherParticleEffect = createParticleEffect(&frame.init, p2, p1, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
+    }
     entry = particleEffectEntryPool;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
@@ -1008,6 +1009,7 @@ void fn_802A5FE4(void *arg0) {
     Obj802A5FE4 *o = (Obj802A5FE4 *)arg0;
     f32 saved;
     s32 scaled, t;
+    f32 one, c888, c884;
     s32 i, j;
     if (o->count >= 1) {
         saved = fn_802C9A4C(particleLog2Ten);
@@ -1034,15 +1036,15 @@ void fn_802A5FE4(void *arg0) {
             j = 0;
             while (j < sScreenHeight / 64 + 1) {
                 s32 h = sScreenHeight;
-                ((void (*)(s32, s32, s32, s32, u32, f32, f32, f32, f32))drawTexturedScreenQuad)(
+                ((void (*)(s32, s32, s32, s32, f32, f32, f32, f32, u32))drawTexturedScreenQuad)(
                     i << 6, j << 6,
                     sScreenWidth < ((i + 1) << 6) ? sScreenWidth : ((i + 1) << 6),
                     h < ((j + 1) << 6) ? h : ((j + 1) << 6),
-                    0x6EFFFFFF,
                     o->x14 + (f32)(i * 7) / 3.0f,
                     o->y18 + (f32)(j * 7) / 5.0f,
                     (1.0f + o->x14) + (f32)(i * 7) / 3.0f,
-                    (1.0f + o->y18) + (f32)(j * 7) / 5.0f);
+                    (1.0f + o->y18) + (f32)(j * 7) / 5.0f,
+                    0x6EFFFFFF);
                 j++;
             }
             i++;
