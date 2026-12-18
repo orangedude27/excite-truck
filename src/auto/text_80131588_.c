@@ -743,6 +743,7 @@ extern "C" Vec2 parseVec2Value(void *node, s32 index) {
 }
 #pragma small_data off
 #pragma cplusplus on
+typedef struct { f32 m[12]; } Mat43_80132584;
 extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
 {
   typedef struct
