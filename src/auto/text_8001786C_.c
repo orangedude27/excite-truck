@@ -377,7 +377,7 @@ void BuildEntryPairs(s32 *pairList, s32 numPairs, s32 *exclusions) {
 #pragma scheduling reset
 /* Whether the fixed roster holds exactly one driver/vehicle entry. */
 s32 hasSingleBaseEntry(void) {
-    return GetBaseEntryCount() == 1;
+    return getRecordEntryCount() == 1;
 }
 
 extern void* getEveRecord(s32);
