@@ -2567,7 +2567,7 @@ extern "C" void fn_8016FE1C(void *obj) {
 
 extern f32 sZeroScale, lbl_80561984, lbl_805619A4, lbl_80561A0C, lbl_805619D0, sCurrentGameTime;
 extern "C" void MRModel_SetInstanceTransform(s32, void *);
-extern "C" void DrawList_setAlpha(void);
+extern "C" void DrawList_setAlpha(float);
 extern "C" void DrawList_resetAlpha(void);
 #pragma push
 #pragma processor 750
