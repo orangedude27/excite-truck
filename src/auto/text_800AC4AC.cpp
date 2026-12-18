@@ -1520,7 +1520,7 @@ extern "C" s32 fn_800AC4AC(void *arg0, s32 arg1) {
     if (rv != 0) {
         *(s32 *)self = cnt;
         ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, 0);
-        goto done;
+        goto check;
     }
     sec = *(u32 *)(self + 0x44);
     if (sec == 0xFFFFFFFF) {
@@ -1531,6 +1531,7 @@ extern "C" s32 fn_800AC4AC(void *arg0, s32 arg1) {
         if (sp8 == 0x20) r = rv;
     }
     rv = r & ((-r | r) >> 31);
+check:
     switch (rv) {
     case 0: goto zero;
     default: goto done;
@@ -3342,13 +3343,13 @@ extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp
     u32 maxValue;
     u32 bound;
     s32 result;
-    entry = (u8 *)lbl_802EEF40;
+    u32 *table = lbl_802EEF40;
     tableType = *(s32 *)((u8 *)arg0 + 0x1C);
-    entry = tableType * 0x14 + entry;
+    table += tableType * 5;
     expected = arg2;
     *arg3 = -1;
     output = arg3;
-    maxValue = ((u32 *)entry)[1];
+    maxValue = table[1];
     object = arg0;
     result = ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(
         object, -1, &page, &pageIndex);
