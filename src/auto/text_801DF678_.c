@@ -66,50 +66,77 @@ extern int stricmp(const char *, const char *);
 extern char sNw4rEffectVTable[], lbl_803395D8[], lbl_80339744[];
 __declspec(section ".sdata") extern const char lbl_8055AE44[], lbl_8055AE4C[];
 extern void *gEffectManager;
+#pragma push
+#pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_801DF6FC(void) {
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
+#pragma cplusplus on
+extern "C" void fn_801DF6FC(void) {
+    struct VFile {
+        virtual void *getList(const char *);
+    };
+    struct VList {
+        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+        virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+        virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+        virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+        virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+        virtual void f20(); virtual void f21();
+        virtual void *getEntry(int);
+    };
+    struct VEntry {
+        virtual char *getType();
+        virtual void f1();
+        virtual void f2();
+        virtual char *getStr(const char *);
+        virtual void f4();
+        virtual void f5();
+        virtual void f6();
+        virtual float getFloat(const char *);
+    };
     int zero = 0;
-    char *base = lbl_803395D8;
     void *obj;
     int j;
-    void *entry;
-    void *list;
-    void *iter;
+    VEntry *entry;
+    VList *list;
+    VFile *iter;
     int i;
     char *p;
     char *entry_dst;
     int i_a1;
     int n;
     float f, keep;
-    obj = operatorNew(0x1B4, (void *)&base[0]);
+    obj = operatorNew(0x1B4, (void *)"crashmode");
     if (obj) {
         *(void **)obj = sNw4rEffectVTable;
         registerManager(obj);
         *(void **)obj = lbl_80339744;
         gEffectManager = obj;
-        *(int *)((char *)obj + 0xE4) = createSaveObject(base + 0xC);
-        *(int *)((char *)obj + 0xF0) = RegisterTextureByName(base + 0x1C, 0);
-        *(int *)((char *)obj + 0xE8) = RegisterTextureByName(base + 0x28, 0);
-        *(int *)((char *)obj + 0xEC) = RegisterTextureByName(base + 0x34, 0);
-        *(int *)((char *)obj + 0xF4) = RegisterTextureByName(base + 0x40, 0);
-        *(int *)((char *)obj + 0xF8) = createSoundObject(base + 0x50, 1);
+        *(int *)((char *)obj + 0xE4) = createSaveObject((void *)"crashlyt.val");
+        *(int *)((char *)obj + 0xF0) = RegisterTextureByName((void *)"boost1.tex", 0);
+        *(int *)((char *)obj + 0xE8) = RegisterTextureByName((void *)"zonetex.tex", 0);
+        *(int *)((char *)obj + 0xEC) = RegisterTextureByName((void *)"tapbut.tex", 0);
+        *(int *)((char *)obj + 0xF4) = RegisterTextureByName((void *)"betatex2.tex", 0);
+        *(int *)((char *)obj + 0xF8) = createSoundObject((void *)"crashbst.sfx", 1);
         for (i = 0; i < 3; i++) {
-            *(int *)((char *)obj + i * 4 + 0xFC) = createSoundObject(base + 0x60, 1);
+            *(int *)((char *)obj + i * 4 + 0xFC) = createSoundObject((void *)"crashpump.sfx", 1);
         }
         *(int *)((char *)obj + 0x108) = zero;
-        *(int *)((char *)obj + 0x10C) = createSoundObject(base + 0x70, 1);
+        *(int *)((char *)obj + 0x10C) = createSoundObject((void *)"crashfail.sfx", 1);
         *(int *)((char *)obj + 0x1B0) = zero;
-        iter = getValueFile(base + 0x80);
+        iter = (VFile *)getValueFile((void *)"crash.val");
         if (iter) {
-            list = ((void *(*)(void *, void *))(*(void ***)iter)[2])(iter, base + 0x8C);
-            for (j = 0; (entry = ((void *(*)(void *, int))(*(void ***)list)[0x18])(list, j)) != 0; j++) {
-                p = ((char *(*)(void *))(*(void ***)entry)[2])(entry);
-                if (stricmp(p, lbl_8055AE44) == 0) {
-      char *q;
+            list = (VList *)iter->getList("crash_scores");
+            for (j = 0; (entry = (VEntry *)list->getEntry(j)) != 0; j++) {
+                p = entry->getType();
+                if (stricmp(p, "score") == 0) {
+                    char *q;
                     char *p_a1;
-                    keep = ((float (*)(void *, const char *))(*(void ***)entry)[9])(entry, lbl_8055AE44);
-                    p_a1 = ((char *(*)(void *, const char *))(*(void ***)entry)[5])(entry, lbl_8055AE4C);
-                    f = ((float (*)(void *, const char *))(*(void ***)entry)[9])(entry, base + 0x9C);
+                    keep = entry->getFloat("score");
+                    p_a1 = entry->getStr("name");
+                    f = entry->getFloat("damage_thresh");
                     n = *(int *)((char *)obj + 0x1B0);
                     *(int *)((char *)obj + 0x1B0) = n + 1;
                     entry_dst = (char *)obj + n * 0x28;
@@ -129,6 +156,7 @@ void fn_801DF6FC(void) {
         }
     }
 }
+#pragma pop
 #pragma push
 #pragma processor 750
 __declspec(section ".sdata") extern char lbl_8055AE58[];
