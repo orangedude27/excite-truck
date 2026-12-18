@@ -227,6 +227,8 @@ s32 confirmTrackMusicChange(void) {
     return 1;
 }
 #pragma pop
+#pragma push
+#pragma scheduling 603
 #pragma dont_inline on
 void applyAudioVideoOptions(void *__restrict arg0, s32 arg1) {
     s32 *p = (s32 *)arg0;
@@ -239,6 +241,8 @@ void applyAudioVideoOptions(void *__restrict arg0, s32 arg1) {
     if (arg1 != 0 || p[2] != p[3]) NullMixerSetSoundMode(p[2]);
 }
 #pragma dont_inline reset
+#pragma pop
+#pragma processor gekko
 
 #pragma push
 #pragma cplusplus on
