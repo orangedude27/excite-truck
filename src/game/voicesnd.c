@@ -754,13 +754,8 @@ void fn_8020B344(void) {
 #define SND_Name(res) fn_802E6ABC((int)(res))
 #define SND_ReportGrabFailed() fn_80207938()  // "sound: %08d: grab failed (%s)"
 
-// Volume knobs: the master volume is 0 while the sound is switched off
-// (initVoiceMixer); the scale is refreshed every frame by VoiceMixerDevice_Update.
-#define MASTER_VOLUME gVoiceMasterVolume
-#define VOLUME_SCALE lbl_8055B590
-#define FLOAT_ZERO lbl_805632B0
-#define FLOAT_ONE fVolumeDefault
-#define FLOAT_NEG_ONE lbl_805632B8
+// The volume knobs (MASTER_VOLUME, VOLUME_SCALE, FLOAT_ZERO, FLOAT_ONE,
+// FLOAT_NEG_ONE) are defined above, next to VoiceMixerDevice_Update.
 
 #pragma push
 #pragma processor 750
