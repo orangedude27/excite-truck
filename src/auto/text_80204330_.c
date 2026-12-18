@@ -127,7 +127,7 @@ extern "C" void shutdownTuneDashGui(void) {
  #pragma use_lmw_stmw off
  #pragma scheduling invalid_target
  #pragma cplusplus on
-extern "C" int fn_802044E8(void) {
+extern "C" int drawTuneDashGui(void) {
  char *base = sTuneDashStrings;
  unsigned char input[0x64];
  float matrix[12];

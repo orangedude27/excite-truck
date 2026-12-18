@@ -53,9 +53,9 @@ void fn_8000ACAC(void) {
     return;
 }
 
-/* Run the normal per-frame scene update only when no blocking UI screen is active (fn_802044E8 returns 0). */
+/* Run the normal per-frame scene update only when no blocking UI screen is active (drawTuneDashGui returns 0). */
 void fn_8000ACB0(void) {
-#define UiHasActiveScreen fn_802044E8
+#define UiHasActiveScreen drawTuneDashGui
 #define RunSceneUpdate    runSceneUpdate
     if (UiHasActiveScreen() == 0) {
         RunSceneUpdate();
@@ -64,7 +64,7 @@ void fn_8000ACB0(void) {
 #undef RunSceneUpdate
 }
 
-int fn_802044E8(void);
+int drawTuneDashGui(void);
 int runSceneUpdate();
 int handleTuneDashKey(void);
 int dispatchInputEvent(int);
