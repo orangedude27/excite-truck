@@ -1232,7 +1232,7 @@ extern void vec3Copy(void *, void *);
 extern float fn_80144CC8(float);
 extern float fn_801429D0(float, float);
 extern void approachVector3(void *, float *, float *, float *, float);
-extern float fn_8025ADF4(float);
+extern float floatSqrt(float);
 extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
 extern float fn_8017F70C(float);
 extern void fn_801F3198(void *);
@@ -1279,7 +1279,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
         } else {
             GXInitLightAttnA_801BFEBC(v8,
                 *(float *)(info + 0),
-                -fn_8025ADF4(fn_801429D0(sNullFloat,
+                -floatSqrt(fn_801429D0(sNullFloat,
                     (sUnitFloat - fn_80144CC8(*(float *)(info + 0))) + fn_80144CC8(*(float *)(info + 4)))),
                 *(float *)(info + 4));
         }
@@ -1369,7 +1369,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   out[1] = ry; out[2] = az + pz;
 }
 #pragma scheduling on
-float fn_8025ADF4(float value) {
+float floatSqrt(float value) {
     // Single-precision square root: call the double sqrt wrapper and round the result back to float.
     return (float)mslSqrt(value);
 }
