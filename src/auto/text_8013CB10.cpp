@@ -1194,9 +1194,7 @@ extern "C" void fn_8013DF24(void *arg0, void *arg1, void *arg2) {
     f32 one = 1.0f;
     f32 temp;
     do {
-        f32 temp2;
-        temp2 = from[0];
-        s[0] = temp2;
+        s[0] = from[0];
         s[1] = from[2];
         e[0] = to[0];
         e[1] = to[2];
@@ -1205,11 +1203,10 @@ extern "C" void fn_8013DF24(void *arg0, void *arg1, void *arg2) {
         f32 length = (f32)mslSqrt(d[0] * d[0] + d[1] * d[1]);
         i++;
         f32 scale = one / length;
+        d[0] *= scale;
+        d[1] *= scale;
         c[0] = out[0];
-        temp = d[0];
-        d[0] = temp * (one / length);
         o[0] = c[0] - s[0];
-        d[1] = d[1] * (one / length);
         c[1] = out[2];
         o[1] = c[1] - s[1];
         from += 3;
