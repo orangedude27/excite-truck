@@ -526,17 +526,15 @@ u32 fn_80116F8C(void *arg0) {
     temp_r0 = data[0x40 / 4];
     if (temp_r0 < temp_r4) {
         temp_r30 = temp_r4 - temp_r0;
-        temp_r29 = (temp_r30 * 0x3E8) / ((data[0x78 / 4] * (data[0x70 / 4] * data[0x74 / 4])) >> 3);
-        temp_r6 = data[0x38 / 4] - temp_r30;
-        temp_r9 = data[0x2C / 4];
-        data[0x38 / 4] = temp_r6;
-        if (temp_r6 < temp_r9) {
-            temp_r28 = temp_r9 - temp_r6;
-            data[0x38 / 4] = temp_r6 + data[0x28 / 4];
-            memset((void *)temp_r9, 0, temp_r30 - temp_r28);
+        temp_r29 = (u32)(temp_r30 * 0x3E8) / (u32)((data[0x78 / 4] * (data[0x70 / 4] * data[0x74 / 4])) >> 3);
+        data[0x38 / 4] -= temp_r30;
+        if (data[0x38 / 4] < data[0x2C / 4]) {
+            temp_r28 = data[0x2C / 4] - data[0x38 / 4];
+            data[0x38 / 4] += data[0x28 / 4];
+            memset((void *)data[0x2C / 4], 0, temp_r30 - temp_r28);
             memset((void *)data[0x38 / 4], 0, temp_r28);
         } else {
-            memset((void *)temp_r6, 0, temp_r30);
+            memset((void *)data[0x38 / 4], 0, temp_r30);
         }
         data[0x40 / 4] = data[0x40 / 4] + temp_r30;
         return temp_r29;
@@ -4764,7 +4762,8 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
  M2C_FIELD(arg1,u32**,4)=p;M2C_FIELD(arg1,u32*,0)=bits;M2C_FIELD(arg1,u32*,8)=n;
 }
 
-#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation on
 void fn_8011D378(void *arg0, void *arg1, void *arg2) {
     u32 *src;
     u32 value, remain, index, node, bit, mask;
@@ -4798,7 +4797,7 @@ void fn_8011D378(void *arg0, void *arg1, void *arg2) {
         else { bit = value; value >>= 1; remain--; }
         if (bit & 1) count = -20 - count;
         mask = 0xffffffffU >> (32 - width);
-        do {
+        __repair_rows: {
             u32 n = *(u32 *)((u8 *)arg2 + node * 4 + 0x100);
             u32 tmp;
             count--;
@@ -4829,7 +4828,8 @@ void fn_8011D378(void *arg0, void *arg1, void *arg2) {
                 else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
             }
             *out++ = tmp | (node << 4);
-        } while (count > 0);
+        }
+if (count > 0) goto __repair_rows;
         if (count < -22) memset(*(u8 **)((u8 *)arg0 + 0x2c), **(u8 **)((u8 *)arg0 + 0x2c), -(count + 21));
         *(u32 *)((u8 *)arg2 + 0x180) = node;
     } else {
@@ -4839,7 +4839,7 @@ void fn_8011D378(void *arg0, void *arg1, void *arg2) {
     *(u32 **)((u8 *)arg1 + 4) = src;
     *(u32 *)arg1 = value; *(u32 *)((u8 *)arg1 + 8) = remain;
 }
-#pragma opt_propagation reset
+#pragma pop
 /* Decode one block of a band whose samples come from a Huffman lookup table,
  * publishing the decoded range and advancing the bit reader. */
 void decodeHuffmanBandBlock(void* state, BitReader8011 *reader) {
@@ -5485,12 +5485,14 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
         gAxfxBufferPtrs = (void **)newBuffer;
         gAxfxBufferSizes = (u32 *)newSizes;
     }
-    base = (u32)gAxfxPendingSize;
-    rounded = arg1 + 0x1F;
-    extra = (0x21 + ((base >> 5) & 0x1F) - ((rounded >> 5) & 0x1F)) & 0x1F;
-    arg1 = rounded & ~0x1F;
-    arg1 += extra << 5;
-    gAxfxPendingSize = (void *)(base + arg1);
+    {
+        u8 *basePtr = (u8 *)gAxfxPendingSize;
+        rounded = arg1 + 0x1F;
+        extra = ((((u32)basePtr >> 5) & 0x1F) + 0x21 - ((rounded >> 5) & 0x1F)) & 0x1F;
+        arg1 = rounded & ~0x1F;
+        arg1 += extra << 5;
+        gAxfxPendingSize = basePtr + arg1;
+    }
     gAxfxBufferSizes[gAxfxBufferCount] = arg1;
     gAxfxBufferPtrs[gAxfxBufferCount++] = arg0;
 }
