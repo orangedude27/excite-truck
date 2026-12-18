@@ -1897,6 +1897,11 @@ extern unsigned char gCarRecordTable[];
 
 #pragma cplusplus on
 extern "C" void fn_80191860(void *arg0, void *arg1) {
+    struct Entry {
+        void *ptr;
+        int flag;
+        const char *name;
+    };
     class ObjA {
     public:
         virtual void f0();
@@ -1910,27 +1915,16 @@ extern "C" void fn_80191860(void *arg0, void *arg1) {
     };
     class ObjB {
     public:
-        virtual void f0(int *);
+        virtual void f0(Entry *);
     };
-    extern int lbl_802F9550[];
-    int buf[9];
-    int v;
-    int a0p4 = (int)((char *)arg0 + 4);
-    int a0p5 = (int)((char *)arg0 + 5);
-    int *p = lbl_802F9550;
-    *(volatile int *)&buf[0] = *p++;
-    *(volatile int *)&buf[3] = p[2];
-    *(volatile int *)&buf[1] = p[0];
-    *(volatile int *)&buf[2] = p[1];
-    buf[4] = p[3];
-    buf[5] = p[4];
-    buf[6] = p[5];
-    buf[7] = p[6];
-    buf[8] = p[7];
-    buf[0] = a0p4;
-    buf[3] = a0p5;
-    v = ((int (*)(int, int, int, int, int, int, int, int))fn_8018B06C)(*(int *)((char *)arg0 + 0x34), lbl_802F9550[8], a0p4, lbl_802F9550[7], lbl_802F9550[6], lbl_802F9550[5], lbl_802F9550[4], lbl_802F9550[2]);
-    ((ObjA *)*(void **)((char *)arg0 + 0x38))->f7(v);
+    extern char lbl_80332EEC[];
+    extern char lbl_80332EFC[];
+    Entry buf[3] = {
+        { (char *)arg0 + 4, 1, lbl_80332EEC },
+        { (char *)arg0 + 5, 1, lbl_80332EFC },
+        { 0, 0, 0 },
+    };
+    ((ObjA *)*(void **)((char *)arg0 + 0x38))->f7(((int (*)(int))fn_8018B06C)(*(int *)((char *)arg0 + 0x34)));
     ((ObjB *)arg1)->f0(buf);
 }
 #pragma cplusplus off
