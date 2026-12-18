@@ -116,9 +116,9 @@ void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
 
     result = (void *)arg0;
     handle = mrModelCreateFromPath(arg0, arg2, 0);
-    entry = findMRBNGroup();
+    entry = ((s32 *(*)(s32))findMRBNGroup)(handle);
     if (entry == 0) {
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_80339A48, result, (void *)handle);
+        ((void (*)(const char *, ...))Abend_Panic)(lbl_80339A48, result);
     }
     result = operatorNew(0x73C, (const char *)&lbl_8055AEF8);
     memset(result, 0, 0x73C);
