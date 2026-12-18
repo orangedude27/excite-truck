@@ -426,9 +426,9 @@ typedef struct VoiceSnd {
 // The Voice Mixer device (gVoiceMixerVtable) as its per-frame tick sees it: the
 // callback table, the 0x200 slots of active sounds and the previous tick's time.
 typedef struct VoiceMixer {
-    char *callbacks;                            // at 0x00  gVoiceMixerVtable
-    VoiceSnd *sounds[VOICESOUND_POOL_CAPACITY]; // at 0x04  one slot per pooled VoiceSound
-    unsigned int lastUpdateTime;                // at 0x08  ms of the previous tick
+    char *callbacks;             // at 0x00  gVoiceMixerVtable
+    VoiceSnd **sounds;           // at 0x04  0x200-slot table of active sounds
+    unsigned int lastUpdateTime; // at 0x08  ms of the previous tick
 } VoiceMixer;
 
 // Volume knobs: the master volume is 0 while the sound is switched off
