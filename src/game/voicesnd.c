@@ -382,7 +382,7 @@ void VoiceSnd_shutdown(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_8020AC2C(void *arg0) {
+extern "C" void VoiceMixerDevice_Update(void *arg0) {
     class VoiceObj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); };
     float low, high, volume, x, v;
     void *p;
@@ -683,7 +683,7 @@ void fn_8020B344(void) {
 //     +0x24 VoiceSnd_getState  state
 //     +0x28 VoiceSnd_mute  mute
 //     +0x2C VoiceSnd_unmute  unmute
-// fn_8020AC2C pushes the mix values below into the voices every frame.
+// VoiceMixerDevice_Update pushes the mix values below into the voices every frame.
 typedef struct SoundGroup {
     char name[0x20]; // at 0x00  group name, from the sound configuration
     float volume;    // at 0x20  volume set for that group
@@ -731,7 +731,7 @@ typedef struct VoiceSnd {
 #define SND_ReportGrabFailed() fn_80207938()  // "sound: %08d: grab failed (%s)"
 
 // Volume knobs: the master volume is 0 while the sound is switched off
-// (initVoiceMixer); the scale is refreshed every frame by fn_8020AC2C.
+// (initVoiceMixer); the scale is refreshed every frame by VoiceMixerDevice_Update.
 #define MASTER_VOLUME gVoiceMasterVolume
 #define VOLUME_SCALE lbl_8055B590
 #define FLOAT_ZERO lbl_805632B0
@@ -1087,7 +1087,7 @@ void fn_8020BCB0(void) {
  * slot +0x5C setParam(void *paramBlock): receive the parameter block a Sound3D
  * queued at Sound3D+0x50, handed over once by Sound3D::update (Sound3D_update),
  * which clears the queue right after.  A voice sound takes its mix values from
- * its sound group and the per-frame mixer fn_8020AC2C instead, so the block is
+ * its sound group and the per-frame mixer VoiceMixerDevice_Update instead, so the block is
  * ignored here -- as it is in the null backend's "Null Sound" (fn_8020940C). */
 void fn_8020BCB4(void *snd, void *paramBlock) {
 
