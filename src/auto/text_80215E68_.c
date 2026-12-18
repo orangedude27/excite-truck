@@ -211,7 +211,7 @@ extern f32 lbl_80563478;
 #pragma push
 #pragma scheduling invalid_target
 #pragma fp_contract on
-s32 drawUiPointerPicture(void)
+void drawUiPointerPicture(void)
 {
   u8 scratch[0x30];
   s32 temp_r31;
@@ -220,7 +220,7 @@ s32 drawUiPointerPicture(void)
   f32 b;
   if (sPrimaryUiGroup != 0)
   {
-    temp_r31 = UiMenuGroup_QueryPressedOrHovered();
+    temp_r31 = UiMenuGroup_QueryPressedOrHovered(sPrimaryUiGroup);
   }
   else
   {
