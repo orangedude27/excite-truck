@@ -877,7 +877,6 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     releaseTextureRef(entry->textureId);
 }
 
-#pragma scheduling invalid_target
 void stepClothWithWind(void *arg0, float *arg1, float arg2)
 {
   extern float constOne;
