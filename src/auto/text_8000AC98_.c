@@ -54,7 +54,7 @@ void fn_8000ACAC(void) {
 }
 
 /* Run the normal per-frame scene update only when no blocking UI screen is active (drawTuneDashGui returns 0). */
-void fn_8000ACB0(void) {
+void runSceneUpdateUnlessGuiActive(void) {
 #define UiHasActiveScreen drawTuneDashGui
 #define RunSceneUpdate    runSceneUpdate
     if (UiHasActiveScreen() == 0) {
