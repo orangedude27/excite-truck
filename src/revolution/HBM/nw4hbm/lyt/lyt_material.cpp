@@ -549,6 +549,7 @@ ChanCtrl* Material::GetChanCtrlAry() {
     return detail::ConvertOffsToPtr<ChanCtrl>(mpGXMem, CalcOffsetChanCtrlAry(mGXMemCap));
 }
 
+// Returns the material's material-color array resolved from its stored GX-memory offset.
 const ut::Color* Material::GetMatColAry() const {
     return detail::ConvertOffsToPtr<ut::Color>(mpGXMem, CalcOffsetMatColAry(mGXMemCap));
 }
