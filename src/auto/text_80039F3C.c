@@ -55,8 +55,13 @@ extern void cbForNandOpenFile(int);
 #define sNandDvderrorFileInfo lbl_8037B640
 #define sDvderrorPath lbl_80302368
 #define sDvderrorDirPath lbl_80302384
-/* NAND close callback: report success (1) or failure (2) through the registered error-report callback, if any. */
-void cbForNandCloseFile(int result) { if (sNandErrorReportCallback != 0) { sNandErrorReportCallback(result == 0 ? 1 : 2, 0); } }
+/* NAND close callback: report success (1) or failure (2) through the registered
+   error-report callback, if one is installed. */
+void cbForNandCloseFile(int result) {
+    if (sNandErrorReportCallback != 0) {
+        sNandErrorReportCallback(result == 0 ? 1 : 2, 0);
+    }
+}
 
 /* Completion callback for the NANDWriteAsync of /shared2/test/dvderror.dat: close the
  * file and, if that fails, report failure (2) through the registered error callback. */
