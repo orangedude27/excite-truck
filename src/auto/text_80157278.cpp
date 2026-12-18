@@ -2084,24 +2084,29 @@ extern "C" void BonusTracker_updateStandalone(void* tracker) {
 extern f32 lbl_8056179C;
 #pragma push
 #pragma processor 750
-extern "C" f32 BonusTracker_updateCountdown(Fn80159C34Obj* arg0, const void* arg1) {
- s32 n; f32 value = arg0->m254 - 0.016683306f, result = 0.0f; s32 done; s32 tmp2620;
- value = (result > value) ? result : value;
- tmp2620 = *(s32*)((u8*)arg1 + 0x2620);
- *(f32*)((u8*)arg0 + 0x254) = value;
- if (tmp2620 == 0 && ((Unk801577F0*)arg0)->v35() == 0) {
-  f32 v2 = arg0->m254;
-  v2 = (v2 > lbl_8056179C) ? v2 : lbl_8056179C;
-  arg0->m254 = v2;
-  value = v2;
+/* One frame of a countdown bonus tracker: decay the hold timer (m254) by one 60 Hz
+   frame, held at its minimum while the car is idle and the record is still running.
+   When the timer expires or the last record is reached, score the accrued multiplier,
+   refresh the tracker and push the pending award-stat events; otherwise cancel a
+   pending bonus. Returns the value scored, or 0. */
+extern "C" f32 BonusTracker_updateCountdown(Fn80159C34Obj* tracker, const void* player) {
+ s32 recordCount; f32 timer = tracker->m254 - 0.016683306f, score = 0.0f; s32 atLastRecord; s32 vehicleState;
+ timer = (score > timer) ? score : timer;
+ vehicleState = *(s32*)((u8*)player + 0x2620);
+ *(f32*)((u8*)tracker + 0x254) = timer;
+ if (vehicleState == 0 && ((Unk801577F0*)tracker)->v35() == 0) {
+  f32 held = tracker->m254;
+  held = (held > lbl_8056179C) ? held : lbl_8056179C;
+  tracker->m254 = held;
+  timer = held;
  }
- result = F32_ZERO; done = 0;
- if (arg0->v37() != 0) { n = *(s32*)((u8*)arg0 + 0xc); s32 cur = arg0->v21(); if (cur == n - 1) done = 1; }
- if ((f32)__fabs(arg0->m254) <= s_floatEpsilon[0] || done) {
-  if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = F32_ONE; arg0->m264 = 0; arg0->m25c = full; result = temp; }
-  if (!done) { s32 count = arg0->m260; if (count > 0) { if (arg0->m258 != 0) ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)arg0->m258, *(s32*)((u8*)arg0 + 4), count); arg0->m260 = 0; } }
- } else if (arg0->m264 > 0) arg0->v32();
- return result;
+ score = F32_ZERO; atLastRecord = 0;
+ if (tracker->v37() != 0) { recordCount = *(s32*)((u8*)tracker + 0xc); s32 current = tracker->v21(); if (current == recordCount - 1) atLastRecord = 1; }
+ if ((f32)__fabs(tracker->m254) <= s_floatEpsilon[0] || atLastRecord) {
+  if (tracker->m264 > 0) { f32 temp = tracker->m25c * tracker->v18(tracker->v21()); tracker->v33(&temp); tracker->v31(); f32 full = F32_ONE; tracker->m264 = 0; tracker->m25c = full; score = temp; }
+  if (!atLastRecord) { s32 count = tracker->m260; if (count > 0) { if (tracker->m258 != 0) ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)tracker->m258, *(s32*)((u8*)tracker + 4), count); tracker->m260 = 0; } }
+ } else if (tracker->m264 > 0) tracker->v32();
+ return score;
 }
 #pragma pop
 extern "C" void displayStuntTypeText(Unk8015A368C* object) {
