@@ -173,10 +173,8 @@ void GXResetTevSwapModes0To4(void) {
 /* Reset TEV stage 0 to the identity colour/alpha swap, then reapply the
    currently configured blend mode. */
 void GXResetTevSwapModeAndBlend(void) {
-#define gxApplyBlendMode gxApplyRequestedBlendMode
     GXSetTevSwapMode(0, 0, 0);
-    gxApplyBlendMode();
-#undef gxApplyBlendMode
+    gxApplyRequestedBlendMode();
 }
 #pragma scheduling on
 /* Set up the two-stage indirect-texture TEV pipeline used by render mode 2
