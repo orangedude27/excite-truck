@@ -150,17 +150,10 @@ extern char sCountdownHighSoundName[];
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
+/* Load the dash HUD's arrow model ("hlparrow.mod") and keep its instance handle,
+   which this module's shutdown routine releases again. */
 void loadDashArrowModel(const char *modelPath) {
-#define mrModelLoad mrModelCreateFromPath
-#define arrowModel  sArrowModelHandle
-    /* Load one of the UI's models by name -- the startup fn_8000F884 passes the
-     * "hlparrow.mod" entry of its string table -- with mrModelLoad, and keep the
-     * instance handle this module's shutdown fn_8000F1B4 unloads.  (rename_symbol
-     * is refused here, so the suggested name DashUI_LoadArrowModel only lives in
-     * this comment.) */
-    arrowModel = mrModelLoad((s32)modelPath, 0, 0);
-#undef arrowModel
-#undef mrModelLoad
+    sArrowModelHandle = mrModelCreateFromPath((s32)modelPath, 0, 0);
 }
 
 void fn_8000F1B4(void) {
