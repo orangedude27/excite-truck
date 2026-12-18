@@ -129,26 +129,27 @@ extern char lbl_80339F6C[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_801EB13C(void *arg0, s32 arg1) {
-#define SWAP32(p) { u8 t0 = (p)[0]; (p)[0] = (p)[3]; (p)[3] = t0; { u8 t1 = (p)[1]; (p)[1] = (p)[2]; (p)[2] = t1; } }
+#define SWAP32(p, a, b) { a = (p)[0]; (p)[0] = (p)[3]; (p)[3] = a; b = (p)[1]; (p)[1] = (p)[2]; (p)[2] = b; }
     u8 *v = (u8 *)arg0;
+    u8 a0, a1, a2, a3, b0, b1, b2, b3;
     u32 offset, address;
-    unsigned int i;
+    int i;
     (void)arg1;
 
-    SWAP32(v + 8);
-    SWAP32(v + 4);
-    SWAP32(v + 12);
+    SWAP32(v + 8, a0, b1);
+    SWAP32(v + 4, a1, b0);
+    SWAP32(v + 12, a2, b2);
     offset = *(u32 *)(v + 8);
     address = (u32)v + offset;
     *(u32 *)(v + 8) = address;
     ((void (*)(void *, char *))mrModelFixupResource)((void *)address, lbl_80339F6C);
     if (*(s32 *)v == 1) {
-        SWAP32(v + 0x10);
-        SWAP32(v + 0x14);
-        SWAP32(v + 0x18);
-        SWAP32(v + 0x1C);
+        SWAP32(v + 0x10, a0, a2);
+        SWAP32(v + 0x14, b1, b2);
+        SWAP32(v + 0x18, a1, a3);
+        SWAP32(v + 0x1C, b0, b3);
         for (i = 0; i < 3; i++) {
-            SWAP32(v + 0x20 + i * 4);
+            SWAP32(v + 0x20 + i * 4, a0, b0);
         }
     }
 #undef SWAP32
