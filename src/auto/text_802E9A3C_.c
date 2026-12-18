@@ -1301,12 +1301,15 @@ extern void OSSleepTicks(unsigned long long);
 #pragma push
 #pragma dont_inline on
 void fn_802EC1E4(void) {
-    unsigned int *timebase;
-    int start;
+    register unsigned int *timebase;
+    register int start;
+    register unsigned int multiplier;
+    unsigned int clock;
     int current;
     requestMp3Abort();
     ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E95C);
     start = KERNEL_GetTimeMs();
+    multiplier = 0x10624DD3;
     timebase = (unsigned int *)0x80000000;
     while ((unsigned char)lbl_805600C8 != 0) {
         current = KERNEL_GetTimeMs();
@@ -1314,7 +1317,7 @@ void fn_802EC1E4(void) {
             ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E980);
             break;
         }
-        ((void (*)(int, int))OSSleepTicks)(0, (timebase[0x3E] >> 2) / 1000 + (((timebase[0x3E] >> 2) / 250) & 0x0FFFFFFC));
+        OSSleepTicks((unsigned int)(5 * ((*(unsigned int *)0x800000F8 >> 2) / 1000)));
     }
 }
 #pragma pop
