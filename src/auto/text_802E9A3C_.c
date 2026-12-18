@@ -412,6 +412,8 @@ void fn_802E9EB8(void) {
 // appending each one to the song table lbl_80508818 -- 100 entries of 0x610:
 // the directory it was found in (0x200), its file name (0x208) and that name
 // with every non-ASCII byte replaced by '?' (0x208). lbl_8056007C counts them.
+#pragma push
+#pragma dont_inline on
 int scanSongDirectory(void *dirPath, int maxDepth) {
     /* Recursively scan a directory for .mp3 files and append each one to the
        100-entry song table: directory, file name, and an ASCII-safe name copy. */
