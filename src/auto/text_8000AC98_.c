@@ -53,15 +53,11 @@ void fn_8000ACAC(void) {
     return;
 }
 
-/* Run the normal per-frame scene update only when no blocking UI screen is active (drawTuneDashGui returns 0). */
+/* Run the normal per-frame scene update only when the Tune Dash GUI screen is not open. */
 void runSceneUpdateUnlessGuiActive(void) {
-#define UiHasActiveScreen drawTuneDashGui
-#define RunSceneUpdate    runSceneUpdate
-    if (UiHasActiveScreen() == 0) {
-        RunSceneUpdate();
+    if (drawTuneDashGui() == 0) {
+        runSceneUpdate();
     }
-#undef UiHasActiveScreen
-#undef RunSceneUpdate
 }
 
 int drawTuneDashGui(void);
