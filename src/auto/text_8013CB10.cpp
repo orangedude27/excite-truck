@@ -2613,7 +2613,7 @@ extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma pop
 extern "C" void fn_8013EB30(void *);
-extern "C" void fn_80140B98(void *, void *, s32);
+
 extern "C" void fn_80141558(void *, s32, s32, s32);
 struct StageVec {
     f32 *buf;
