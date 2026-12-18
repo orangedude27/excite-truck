@@ -71,8 +71,11 @@ void fn_801CEDDC(void)
   register int j;
   step = lbl_80562A24;
   max = lbl_80562A28;
-  minw.v = lbl_80562A20;
-  decayw.v = lbl_80562A30;
+  {
+    register float t = lbl_80562A30;
+    minw.v = lbl_80562A20;
+    decayw.v = t;
+  }
   threshold = lbl_80562A2C;
   for (i = 0; i < 8; i++)
   {
