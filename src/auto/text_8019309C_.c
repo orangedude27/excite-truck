@@ -3222,21 +3222,22 @@ static inline void sub_801973FC(Vec2_801973FC *out, float *a, float *b) {
 static inline float dot_801973FC(float *a, Vec2_801973FC *b) {
     return a[0] * b->x + a[1] * b->y;
 }
-/* Returns dir . (projected - current): dot product of a steering direction with the offset of the projected point from the current output vector. */ float computeSteeringDot(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
+/* Returns dir . (projected - current): the 2D dot product of a steering direction with the offset of the projected point from the current output vector. */
+float computeSteeringDot(float * __restrict dir, float * __restrict projected, void * __restrict current) {
     volatile float d[2];
     float dotY;
     float dotX;
     float offsetY;
     float offsetX;
-    float y;
-    float x;
-    offsetX = arg1[0] - ((float *)arg2)[0];
-    offsetY = arg1[1] - ((float *)arg2)[1];
-    x = arg0[0];
-    y = arg0[1];
-    dotX = x * offsetX;
+    float dirY;
+    float dirX;
+    offsetX = projected[0] - ((float *)current)[0];
+    offsetY = projected[1] - ((float *)current)[1];
+    dirX = dir[0];
+    dirY = dir[1];
+    dotX = dirX * offsetX;
     d[0] = offsetX;
-    dotY = y * offsetY;
+    dotY = dirY * offsetY;
     d[1] = offsetY;
     return dotX + dotY;
 }
