@@ -434,63 +434,12 @@ void StackAlloc_copyInt(int arg0, const void *arg1, int arg2);
 void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
     extern int lbl_804DB458[];
     extern signed char lbl_8055FE58;
-    int *var_r3;
-    int *var_r4;
-    int temp_r0;
-    int temp_r0_2;
-    int temp_r6;
-    int temp_r7;
-    int temp_r7_2;
-    int var_ctr_2;
-    int var_r8;
-    int var_r9 = 0;
-    unsigned int var_ctr;
-    int *var_r7;
-    int *var_r8_2;
-
-    if (arg2 > 0) {
-        temp_r7 = arg2 - 8;
-        if (arg2 > 8) {
-            var_r8 = 0;
-            if (arg2 >= 0 && arg2 <= 0x7FFFFFFE)
-                var_r8 = 1;
-            if (var_r8 != 0) {
-                var_ctr = (unsigned int)(temp_r7 + 7) >> 3;
-                var_r7 = (int *)arg1;
-                var_r8_2 = &lbl_804DB458[arg0];
-                if (temp_r7 > 0) {
-                    do {
-                        var_r9 += 8;
-                        var_r8_2[0] = var_r7[0];
-                        var_r8_2[1] = var_r7[1];
-                        var_r8_2[2] = var_r7[2];
-                        var_r8_2[3] = var_r7[3];
-                        var_r8_2[4] = var_r7[4];
-                        temp_r6 = var_r7[6];
-                        var_r8_2[5] = var_r7[5];
-                        temp_r0 = var_r7[7];
-                        var_r7 += 8;
-                        var_r8_2[6] = temp_r6;
-                        var_r8_2[7] = temp_r0;
-                        var_r8_2 += 8;
-                        var_ctr -= 1;
-                    } while (var_ctr != 0);
-                }
-            }
-        }
-        temp_r7_2 = var_r9 * 4;
-        var_ctr_2 = arg2 - var_r9;
-        var_r4 = (int *)((char *)arg1 + temp_r7_2);
-        var_r3 = (int *)((char *)lbl_804DB458 + temp_r7_2 + (arg0 * 4));
-        if (var_r9 < arg2) {
-            do {
-                temp_r0_2 = *var_r4;
-                var_r4 += 1;
-                *var_r3 = temp_r0_2;
-                var_r3 += 1;
-                var_ctr_2 -= 1;
-            } while (var_ctr_2 != 0);
-        }
+    const int *src = (const int *)arg1;
+    int i;
+    int temp;
+    for (i = 0; i < arg2; i++) {
+        temp = arg0 + i;
+        lbl_804DB458[temp] = src[i];
     }
     lbl_8055FE58 = 1;
 }
@@ -892,8 +841,8 @@ void StackAlloc_applyCurrent(void *arg0) {
             memcpy(var_r29->data, sp8, 0x3C0);
             ctx->current = var_r29;
         }
+        var_r31 = ctx->current;
     }
-    var_r31 = ctx->current;
     entry = (struct StackAllocRecord *)var_r31;
     if (entry->elemType == 0) {
         ((void (*)(void *, void *, int))ctx->copyVec3)(
