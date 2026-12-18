@@ -92,7 +92,7 @@ void fn_80265D84(void) {}
 void fn_80265D88(void) {}
 
 /* No-op scene-init subsystem hook: called from the scene setup sequence
- * (fn_801E7984) with the scene-data pointer; this build leaves it empty. */
+ * (beginWorldCommon) with the scene-data pointer; this build leaves it empty. */
 void fn_80265D8C(void *sceneData) {}
 
 /* No-op subsystem-shutdown stub: called from WorldEndCommon (endWorldCommon)

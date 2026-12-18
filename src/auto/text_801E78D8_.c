@@ -90,7 +90,7 @@ extern float lbl_80562E00, lbl_80562E04, lbl_80562E08;
 extern unsigned char lbl_8055AF24;
 extern void setSoundGroupCount();
 extern void setSoundGroupTableEntry(long, long);
-extern void fn_801E7984();
+extern void beginWorldCommon();
 extern char lbl_8055EB11;
 extern long lbl_80487CF0[];
 extern unsigned char lbl_80487DE0[];
@@ -125,7 +125,7 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_801E7984(long arg0) {
+void beginWorldCommon(long arg0) {
     /* Initialize the scene and its subsystems in the original call order. */
     static unsigned long sBss0[4];
     static long sBss1[4];
@@ -171,10 +171,10 @@ void fn_801E7984(long arg0) {
 }
 #pragma pop
 
-/* Begin a race scene: clear the "scene owned elsewhere" flag lbl_8055EB11 (sceneOwnedElsewhere) so fn_801E7984 (WorldBeginCommon) sets up the world normally. */
+/* Begin a race scene: clear the "scene owned elsewhere" flag lbl_8055EB11 (sceneOwnedElsewhere) so beginWorldCommon (WorldBeginCommon) sets up the world normally. */
 void fn_801E7C1C(long sceneData) {
     lbl_8055EB11 = 0;
-    fn_801E7984(sceneData);
+    beginWorldCommon(sceneData);
 }
 
 #pragma cplusplus on
@@ -182,12 +182,12 @@ void fn_801E7C1C(long sceneData) {
 #pragma push
 #pragma opt_propagation off
 /* WorldEndCommon: end the race by logging progress, stopping physics and effects, finalizing and freeing every world object, clearing world state, then shutting subsystems down in reverse start order and optionally freeing the scene. */ extern "C" void endWorldCommon(void *sceneData) {
-    /* WorldEndCommon: the counterpart of fn_801E7984 (WorldBeginCommon).  Ends the
+    /* WorldEndCommon: the counterpart of beginWorldCommon (WorldBeginCommon).  Ends the
      * race.  Opens a "WorldEndCommon" progress record, stops the physics and the
      * effects, lets every object in the world object table run its first virtual
      * method before the object and wobject tables are freed, clears the world's
      * own state, then shuts the remaining race subsystems down in the reverse
-     * order fn_801E7984 started them. */
+     * order beginWorldCommon started them. */
     #define stageStrings        lbl_80339BA0  /* this stage's progress strings */
     #define MSG_WORLD_END       0x7C          /*   "WorldEndCommon" */
     #define MSG_PHYSICS_STOP    0x8C          /*   "PhysicsStop" */
@@ -356,7 +356,7 @@ extern void endWorldCommon(void *);
 /* Entry point that ends the race: tail-calls the game's own "WorldEndCommon"
  * shutdown (its progress name, lbl_80339BA0 + 0x7C) for the scene described by
  * sceneData.  Counterpart of fn_801E7C1C, which clears the "scene is owned
- * elsewhere" flag and calls WorldBeginCommon (fn_801E7984). */
+ * elsewhere" flag and calls WorldBeginCommon (beginWorldCommon). */
 void endRaceEntry(void *sceneData) {
     endWorldCommon(sceneData);
 }

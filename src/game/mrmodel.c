@@ -185,34 +185,34 @@ void mrModelSortDisplayEntries(void) {
     extern s8 gModelDisplayDirty;
     extern void qsort(void *, unsigned int, unsigned int, int (*)(void *, void *));
     int level;
-    unsigned int sourceOffset;
-    int sourceIndex;
+    int sourceOffset;
+    
     int itemIndex;
     int count;
     int itemOffset;
     void *table;
-    int *list;
+    void **list;
 
     if (*(volatile unsigned char *)&gModelDisplayDirty == 0)
         return;
     lbl_804C1390[0] = 0;
-    for (sourceIndex = 0, sourceOffset = 0;
-         sourceIndex < *(volatile int *)gModelDisplayEntryPool;
-         sourceOffset += 0x10, sourceIndex++) {
-        void *entry = (char *)(void *)(unsigned long)*(volatile int *)((char *)gModelDisplayEntryPool + 8) + sourceOffset;
+    for (level = 0;
+         level < gModelDisplayEntryPool[0];
+         level++) {
+        void *entry = (char *)(void *)(unsigned long)gModelDisplayEntryPool[2] + level * 0x10;
         if (*(unsigned short *)((char *)entry + 4) != 0) {
-            void **slot;
+            int *slot;
             if (lbl_804C1390[0] < lbl_804C1390[1]) {
-                slot = (void **)(void *)lbl_804C1390[2] + lbl_804C1390[0]++;
+                slot = (int *)lbl_804C1390[2] + lbl_804C1390[0]++;
             } else {
                 slot = 0;
             }
             if (slot)
-                *slot = entry;
+                *slot = (int)entry;
         }
     }
 
-    list = lbl_804C1390;
+    list = (void **)lbl_804C1390;
     count = lbl_804C1390[0];
     qsort((void *)list[2], count, 4, (int (*)(void *, void *))mrModelCompareDisplayEntries);
     level = 1;
@@ -221,14 +221,14 @@ void mrModelSortDisplayEntries(void) {
     for (itemIndex = 0, itemOffset = 0;
          itemIndex < lbl_804C1390[0];
          itemOffset += 4, itemIndex++) {
-        void *entry = *(void **)((char *)(void *)list[2] + itemOffset);
+        void *entry = *(void **)((char *)list[2] + itemOffset);
         while (level < ((int (*)(unsigned int))fn_802C54CC)(*(short *)((char *)entry + 6)) && level <= 9) {
             level++;
-            count = (int)((char *)(void *)list[2] + itemOffset -
+            count = (int)((char *)list[2] + itemOffset -
                           (char *)*(void **)table) / 4;
             *(int *)((char *)table + 4) = count;
             table = MRModel_GetDetailLevelRecord(level);
-            *(void **)table = (char *)(void *)list[2] + itemOffset;
+            *(void **)table = (char *)list[2] + itemOffset;
         }
     }
     count = (int)((char *)(void *)lbl_804C1390[2] +
@@ -1225,7 +1225,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 #pragma dont_inline reset
 
 /* Empty model-system hook, invoked once from the world/race init sequence
- * (fn_801E7984) alongside the other subsystem resets. This build needs no model
+ * (beginWorldCommon) alongside the other subsystem resets. This build needs no model
  * state set up here, so it does nothing. */
 void fn_802C6C30(void) { }
 

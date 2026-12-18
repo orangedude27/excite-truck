@@ -185,7 +185,7 @@ int createArenaMaster(void *__restrict sceneData) {
 #pragma scheduling 603
 #pragma dont_inline on
 /* The arena-event fields at the end of the scene definition that WorldBeginCommon
- * (fn_801E7984) receives. */
+ * (beginWorldCommon) receives. */
 struct ArenaEventScene {
     char pad[0x3E4];
     int contestIndex; /* +0x3E4: index into contestEntryTable */
