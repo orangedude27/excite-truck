@@ -1227,7 +1227,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
 
 extern int copyPadStateRecord(void *, int);
 extern void fn_8001BA68();
-extern void fn_8025AD88(void);
+extern void vec3DotProduct(void);
 extern void vec3Copy(void *, void *);
 extern float fn_80144CC8(float);
 extern float fn_801429D0(float, float);
@@ -1289,8 +1289,8 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
     }
     GXInitLightAttnA_80144B44(v14, sUnitFloat, sNullFloat, sNullFloat);
     GXInitLightAttnA_80144B44(v20, sNullFloat, sNullFloat, sUnitFloat);
-    d1 = fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)(v14, (char *)arg0 + 0x90));
-    fn_8017F70C(((float (*)(void *, void *))fn_8025AD88)((char *)arg0 + 0x90, v20));
+    d1 = fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)(v14, (char *)arg0 + 0x90));
+    fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)((char *)arg0 + 0x90, v20));
     if (d1 > lbl_80563B0C) {
         fn_8001BA68(v2C);
         fn_8001BA68(v38);
@@ -1333,7 +1333,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
 }
 
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */
-void fn_8025AD88(void) { PSVECDotProduct(); }
+void vec3DotProduct(void) { PSVECDotProduct(); }
 
 #pragma scheduling invalid_target
 void approachVector3(void *unused, float *out, float *a, float *b, float t)
