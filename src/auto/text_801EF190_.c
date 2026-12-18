@@ -36,31 +36,33 @@ typedef struct { Vec801EF x, y, z, pos; } Matrix801EF;
     MRModel_GetBoundingBox((void *)boundsId, &out1, &out2, &out3, &out4, &out5, &out6);
     return out4 - out3;
 }
-#pragma scheduling on
+#pragma push
+#pragma readonly_strings off
+#pragma pool_strings off
 void **createXrayContext(void **arg0, void *arg1) {
-    Lbl801EF *L = (Lbl801EF *)lbl_8033A380;
-    *arg0 = operatorNew(0x4C, &L->s0[0]);
+    *arg0 = operatorNew(0x4C, "xray_context");
     *(void **)*arg0 = mrModelCreateFromPath(arg1, 0, 0);
     *((float *)*arg0 + 9) = -1.0f;
-    *((void **)*arg0 + 1) = mrModelCreateFromPath(L->s10, 0, 0);
-    *((void **)*arg0 + 10) = mrModelCreateFromPath(L->s1C, 0, 0);
-    *((void **)*arg0 + 2) = createModelHandle(**(void ***)arg0, L->s28, -1);
-    *((void **)*arg0 + 3) = createModelHandle(**(void ***)arg0, L->s34, -1);
+    *((void **)*arg0 + 1) = mrModelCreateFromPath("spin_l.mod", 0, 0);
+    *((void **)*arg0 + 10) = mrModelCreateFromPath("spin_r.mod", 0, 0);
+    *((void **)*arg0 + 2) = createModelHandle(**(void ***)arg0, "mount_ul", -1);
+    *((void **)*arg0 + 3) = createModelHandle(**(void ***)arg0, "mount_ll", -1);
     *((void **)*arg0 + 6) = createLinkedModelHandle(*((void **)*arg0 + 3), lbl_8055B098, -1);
     *((void **)*arg0 + 4) = createLinkedModelHandle(*((void **)*arg0 + 3), lbl_8055B0A0, -1);
-    *((void **)*arg0 + 5) = createModelHandle(**(void ***)arg0, L->s40, -1);
+    *((void **)*arg0 + 5) = createModelHandle(**(void ***)arg0, "shock_ul", -1);
     *((void **)*arg0 + 7) = createModelHandle(**(void ***)arg0, lbl_8055B0A8, -1);
     *((float *)*arg0 + 8) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 4)));
     *((float *)*arg0 + 18) = 1.0f;
-    *((void **)*arg0 + 11) = createModelHandle(**(void ***)arg0, L->s4C, -1);
-    *((void **)*arg0 + 12) = createModelHandle(**(void ***)arg0, L->s58, -1);
+    *((void **)*arg0 + 11) = createModelHandle(**(void ***)arg0, "mount_ur", -1);
+    *((void **)*arg0 + 12) = createModelHandle(**(void ***)arg0, "mount_lr", -1);
     *((void **)*arg0 + 15) = createLinkedModelHandle(*((void **)*arg0 + 12), lbl_8055B098, -1);
     *((void **)*arg0 + 13) = createLinkedModelHandle(*((void **)*arg0 + 12), lbl_8055B0A0, -1);
-    *((void **)*arg0 + 14) = createModelHandle(**(void ***)arg0, L->s64, -1);
+    *((void **)*arg0 + 14) = createModelHandle(**(void ***)arg0, "shock_ur", -1);
     *((void **)*arg0 + 16) = createModelHandle(**(void ***)arg0, lbl_8055B0B0, -1);
     *((float *)*arg0 + 17) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 13)));
     return arg0;
 }
+#pragma pop
 /* Destroy the xray_context object referenced by *contextPtr: release all of its
    model handles (spin/mount/shock parts) in the original order, free the context,
    clear the handle pointer, and optionally free the pointer itself. */
