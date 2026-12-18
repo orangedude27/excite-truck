@@ -653,153 +653,149 @@ int fn_8023F2C4(void)
 }
 
 extern unsigned char lbl_8055BD28;
-#pragma scheduling on
-int fn_8023F4B8(void)
-{
-  struct Desc
-  {
-    void *p0;
-    int n1;
-    int n2;
-    int n3;
-    int n4;
-    void *p5;
-    int n6;
-    void (*callback)(void);
-    int n8;
-    int n9;
-    void *p10;
-    int n11;
-    void *p12;
-    int n13;
-    int n14;
-    void *p15;
-    int n16;
-    void *p17;
-    int n18;
-    int n19;
-    void *p20;
-    int n21;
-    void *p22;
-    int n23;
-    int n24;
-    void *p25;
-    int n26;
-    void *p27;
-    int n28;
-    int n29;
-    void *p30;
-    int n31;
-    void *p32;
-    int n33;
-    int n34;
-    void *p35;
-    int n36;
-    void *p37;
-    int n38;
-    int n39;
-    void *p40;
-    int n41;
-    void *p42;
-    int n43;
-    int n44;
-    void *p45;
-    int n46;
-    void *p47;
-    int n48;
-    int n49;
-    int n50;
-    int n51;
-    int n52;
-    int n53;
-    int n54;
-  };
-  long long v52;
-  struct Data
-  {
-    void *first;
-    void *second;
-    int zero[3];
-    volatile struct Desc values;
-  };
-  struct Data data;
-  register int pC = (int) (lbl_80341CC8 + 0x3E8);
-  register int firstVal;
-  char v51;
-  int v53;
-  int v54;
-  data.values.callback = fn_8023F9E8;
-  data.values.p0 = &lbl_8055B860;
-  data.values.p5 = &lbl_8055B860;
-  data.values.n8 = -1;
-  data.values.n1 = 6;
-  data.values.n6 = 6;
-  data.values.n3 = -2;
-  data.values.p25 = &lbl_8055BCE8;
-  data.values.n4 = 0xD;
-  data.values.n9 = 0x1B;
-  data.values.p12 = (void *) (lbl_80341CC8 + 0x44c);
-  data.values.p30 = &lbl_8055BCF0;
-  data.values.p10 = &lbl_8055BCA0;
-  data.values.p15 = &lbl_8055BCD8;
-  data.values.p20 = &lbl_8055BCE0;
-  data.values.p35 = &lbl_8055BCF8;
-  v51 = *((int *) (lbl_804987E0 + 4));
-  v52 = *((int *) (lbl_804987E0 + 8));
-  v53 = *((int *) (lbl_804987E0 + 12));
-  v54 = *((int *) (lbl_804987E0 + 16));
-  data.values.n2 = 0;
-  data.values.n11 = 3;
-  data.values.n13 = 4;
-  data.values.n14 = 0;
-  data.values.n16 = 3;
-  data.values.p17 = (void *) (lbl_80341CC8 + 0x458);
-  data.values.n18 = 4;
-  data.values.n19 = 0;
-  data.values.n21 = 3;
-  data.values.p22 = (void *) (lbl_80341CC8 + 0x478);
-  data.values.n23 = 4;
-  data.values.n24 = 0;
-  data.values.n26 = 3;
-  data.values.p27 = (void *) (lbl_80341CC8 + 0x490);
-  data.values.n28 = 4;
-  data.values.n29 = 0;
-  data.values.n31 = 3;
-  data.values.p32 = &lbl_8055BCB8;
-  data.values.n33 = 4;
-  data.values.n34 = 0;
-  data.values.n36 = 3;
-  data.values.p37 = &lbl_8055BCB8;
-  data.values.n38 = 4;
-  data.values.n39 = 0;
-  data.values.n41 = 3;
-  data.values.p40 = &lbl_8055BD08;
-  data.values.p42 = &lbl_8055BD28;
-  data.values.n43 = 4;
-  data.values.n44 = 0;
-  data.values.n46 = 3;
-  data.values.p45 = &lbl_8055BD00;
-  data.values.p47 = (void *) pC;
-  data.values.n48 = 4;
-  data.values.n49 = 0;
-  firstVal = *((int *) (lbl_804987E0 + 0));
-  data.values.n50 = firstVal;
-  data.values.n51 = v51;
-  data.values.n52 = v52;
-  data.values.n53 = v53;
-  data.values.n54 = v54;
-  data.first = 0;
-  data.second = 0;
-  data.zero[0] = 0;
-  data.zero[1] = 0;
-  data.zero[2] = 0;
-  data.first = fn_8023E5A8();
-  data.second = (void *) (&data.values);
-  return (((int (*)(void *, int, int, int, int, int, int, int)) runDescriptorUiFlow)((void *) (&data), -0x3E7, -0x3E7, 1, firstVal, 3, 4, 0) + 2) == 0;
+#pragma push
+#pragma opt_common_subs off
+int fn_8023F4B8(void) {
+    struct Header {
+        s32 v[5];
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct Menu {
+        struct MenuEntry entries[10];
+        struct Header footer;
+    };
+    struct Menu menu;
+    struct Header header;
+    register s32 f0 = lbl_804987E0[0];
+    register s32 f1 = lbl_804987E0[1];
+    register s32 f2 = lbl_804987E0[2];
+    register s32 f3 = lbl_804987E0[3];
+    register s32 f4 = lbl_804987E0[4];
+
+    menu.entries[0].label = &lbl_8055B860;
+    menu.entries[0].type = 6;
+    menu.entries[0].value = 0;
+    menu.entries[0].flags = -2;
+    menu.entries[0].id = 0xD;
+
+    menu.entries[1].label = &lbl_8055B860;
+    menu.entries[1].type = 6;
+    menu.entries[1].value = (void *)fn_8023F9E8;
+    menu.entries[1].flags = -1;
+    menu.entries[1].id = 0x1B;
+
+    menu.entries[2].label = &lbl_8055BCA0;
+    menu.entries[2].type = 3;
+    menu.entries[2].value = (void *)(lbl_80341CC8 + 0x44C);
+    menu.entries[2].flags = 4;
+    menu.entries[2].id = 0;
+
+    menu.entries[3].label = &lbl_8055BCD8;
+    menu.entries[3].type = 3;
+    menu.entries[3].value = (void *)(lbl_80341CC8 + 0x458);
+    menu.entries[3].flags = 4;
+    menu.entries[3].id = 0;
+
+    menu.entries[4].label = &lbl_8055BCE0;
+    menu.entries[4].type = 3;
+    menu.entries[4].value = (void *)(lbl_80341CC8 + 0x478);
+    menu.entries[4].flags = 4;
+    menu.entries[4].id = 0;
+
+    menu.entries[5].label = &lbl_8055BCE8;
+    menu.entries[5].type = 3;
+    menu.entries[5].value = (void *)(lbl_80341CC8 + 0x490);
+    menu.entries[5].flags = 4;
+    menu.entries[5].id = 0;
+
+    menu.entries[6].label = &lbl_8055BCF0;
+    menu.entries[6].type = 3;
+    menu.entries[6].value = &lbl_8055BCB8;
+    menu.entries[6].flags = 4;
+    menu.entries[6].id = 0;
+
+    menu.entries[7].label = &lbl_8055BCF8;
+    menu.entries[7].type = 3;
+    menu.entries[7].value = &lbl_8055BCB8;
+    menu.entries[7].flags = 4;
+    menu.entries[7].id = 0;
+
+    menu.entries[8].label = &lbl_8055BD08;
+    menu.entries[8].type = 3;
+    menu.entries[8].value = &lbl_8055BD28;
+    menu.entries[8].flags = 4;
+    menu.entries[8].id = 0;
+
+    menu.entries[9].label = &lbl_8055BD00;
+    menu.entries[9].type = 3;
+    menu.entries[9].value = (void *)(lbl_80341CC8 + 0x3E8);
+    menu.entries[9].flags = 4;
+    menu.entries[9].id = 0;
+
+    menu.footer.v[0] = f0;
+    menu.footer.v[1] = f1;
+    menu.footer.v[2] = f2;
+    menu.footer.v[3] = f3;
+    menu.footer.v[4] = f4;
+
+    header.v[0] = 0;
+    header.v[1] = 0;
+    header.v[2] = 0;
+    header.v[3] = 0;
+    header.v[4] = 0;
+    header.v[0] = (s32)fn_8023E5A8();
+    header.v[1] = (s32)&menu;
+    return (runDescriptorUiFlow(header.v, -999, -999, 1) + 2) == 0;
 }
+#pragma pop
 extern unsigned char lbl_8055BD2C;
 #pragma use_lmw_stmw off
 extern int __cntlzw(unsigned int);
+#pragma push
+#pragma cplusplus on
+extern "C" {
+void *fn_8023E5A8(void);
+void fn_8023F9E8(void);
+int runDescriptorUiFlow(void *, int, int, int);
+}
+struct ConfirmDialogEntry {
+    const void *label;
+    s32 type;
+    const void *value;
+    s32 flags;
+    s32 id;
+};
+struct ConfirmDialogHeader {
+    void *layout;
+    struct ConfirmDialogEntry *entries;
+    s32 pad[3];
+};
+static inline int runConfirmDialog(
+    const void *s0, const void *s1, const void *s2, const void *s3,
+    const void *s4, const void *s5, const void *s6, const void *s7)
+{
+    ConfirmDialogEntry data[11];
+    data[0].type = 6; data[0].label = &lbl_8055B860; data[0].value = 0; data[0].flags = -2; data[0].id = 0xD;
+    data[1].type = 6; data[1].label = &lbl_8055B860; data[1].value = (const void *)fn_8023F9E8; data[1].flags = -1; data[1].id = 0x1B;
+    data[2].type = 3; data[2].label = &lbl_8055BCA0; data[2].value = s0; data[2].flags = 4; data[2].id = 0;
+    data[3].type = 3; data[3].label = &lbl_8055BCD8; data[3].value = s1; data[3].flags = 4; data[3].id = 0;
+    data[4].type = 3; data[4].label = &lbl_8055BCE0; data[4].value = s2; data[4].flags = 4; data[4].id = 0;
+    data[5].type = 3; data[5].label = &lbl_8055BCE8; data[5].value = s3; data[5].flags = 4; data[5].id = 0;
+    data[6].type = 3; data[6].label = &lbl_8055BCF0; data[6].value = s4; data[6].flags = 4; data[6].id = 0;
+    data[7].type = 3; data[7].label = &lbl_8055BCF8; data[7].value = s5; data[7].flags = 4; data[7].id = 0;
+    data[8].type = 3; data[8].label = &lbl_8055BD08; data[8].value = s6; data[8].flags = 4; data[8].id = 0;
+    data[9].type = 3; data[9].label = &lbl_8055BD00; data[9].value = s7; data[9].flags = 4; data[9].id = 0;
+    data[10] = *(const ConfirmDialogEntry *)lbl_804987E0;
+    ConfirmDialogHeader args = { fn_8023E5A8(), data };
+    return runDescriptorUiFlow(&args, -999, -999, 1) == -2;
+}
+#pragma pop
 #pragma optimization off
 int fn_8023F694(void) {
     int data[55];
