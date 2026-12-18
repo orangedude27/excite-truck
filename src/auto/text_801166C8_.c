@@ -7170,14 +7170,12 @@ void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
   f32 *w = (f32 *)arg3;
   s32 k;
   s32 m;
-  s32 step;
 
   while (n > 0x80)
   {
     for (m = n; m < arg0; m *= 4)
     {
-      step = m * 4;
-      for (k = m - n; k < arg0; k += step)
+      for (k = m - n; k < arg0; k += (m * 4))
       {
         fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[arg2 - (n >> 1)]);
         fftApplyConjTwiddles(n, &a[m + k], &w[arg2 - n]);
@@ -7190,8 +7188,7 @@ void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
 
   for (m = n; m < arg0; m *= 4)
   {
-    step = m * 4;
-    for (k = m - n; k < arg0; k += step)
+    for (k = m - n; k < arg0; k += (m * 4))
     {
       fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[arg2 - (n >> 1)]);
       fftSplitCore(n, &a[k], arg2, w);
