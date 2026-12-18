@@ -5231,124 +5231,128 @@ extern "C" void fn_801A2EC8(void) {
 }
 
 #pragma scheduling on
-/* Compute the world-space AABB of a box: transform its eight half-extent corners through the matrix at box+0xC and expand outMin/outMax. */ extern "C" void computeBoxWorldAabb(const void *box, f32 *outMin, f32 *outMax)
+/* World-space AABB of a box shape: build its eight corners from the radius (+0x24)
+ * and half height (+0x28) -- the horizontal half extent is radius+halfHeight --
+ * transform them by the shape's matrix at box+0xC and expand outMin/outMax around
+ * that matrix's translation.  Sibling of computeBoxBounds. */
+extern "C" void computeBoxWorldAabb(const void *box, f32 *outMin, f32 *outMax)
 {
-  f32 worldPoint[3];
-  f32 localCorners[24];
+  f32 worldCorner[3];
+  f32 corners[24];
   register f32 halfA;
   register f32 halfB;
   register f32 halfC;
   halfB = *((f32 *) (((char *) box) + 0x28));
   halfA = *((f32 *) (((char *) box) + 0x24));
   halfC = halfA + halfB;
-  localCorners[0] = -halfC;
-  localCorners[1] = -halfC;
-  localCorners[2] = -halfB;
-  localCorners[3] = -halfC;
-  localCorners[4] = -halfC;
-  localCorners[5] = halfB;
-  localCorners[6] = -halfC;
-  localCorners[7] = halfC;
-  localCorners[8] = -halfB;
-  localCorners[9] = -halfC;
-  localCorners[10] = halfC;
-  localCorners[11] = halfB;
-  localCorners[12] = halfC;
-  localCorners[13] = -halfC;
-  localCorners[14] = -halfB;
-  localCorners[15] = halfC;
-  localCorners[16] = -halfC;
-  localCorners[17] = halfB;
-  localCorners[18] = halfC;
-  localCorners[19] = halfC;
-  localCorners[20] = -halfB;
-  localCorners[21] = halfC;
-  localCorners[22] = halfC;
-  localCorners[23] = halfB;
-  f32 *transform = *(f32 **) (((char *) box) + 0xC);
-  outMin[0] = transform[9];
-  outMin[1] = transform[10];
-  outMin[2] = transform[11];
-  transform = *(f32 **) (((char *) box) + 0xC);
-  outMax[0] = transform[9];
-  outMax[1] = transform[10];
-  outMax[2] = transform[11];
-  f32 *dst = worldPoint;
-  f32 *compare = localCorners;
-  f32 *corner = localCorners;
-  int cornerIdx = 0;
-  for (; cornerIdx < 8; cornerIdx++)
+  corners[0] = -halfC;
+  corners[1] = -halfC;
+  corners[2] = -halfB;
+  corners[3] = -halfC;
+  corners[4] = -halfC;
+  corners[5] = halfB;
+  corners[6] = -halfC;
+  corners[7] = halfC;
+  corners[8] = -halfB;
+  corners[9] = -halfC;
+  corners[10] = halfC;
+  corners[11] = halfB;
+  corners[12] = halfC;
+  corners[13] = -halfC;
+  corners[14] = -halfB;
+  corners[15] = halfC;
+  corners[16] = -halfC;
+  corners[17] = halfB;
+  corners[18] = halfC;
+  corners[19] = halfC;
+  corners[20] = -halfB;
+  corners[21] = halfC;
+  corners[22] = halfC;
+  corners[23] = halfB;
+  f32 *matrix = *(f32 **) (((char *) box) + 0xC);
+  outMin[0] = matrix[9];
+  outMin[1] = matrix[10];
+  outMin[2] = matrix[11];
+  matrix = *(f32 **) (((char *) box) + 0xC);
+  outMax[0] = matrix[9];
+  outMax[1] = matrix[10];
+  outMax[2] = matrix[11];
+  f32 *worldOut = worldCorner;
+  f32 *cornerGuard = corners;
+  f32 *cornerIn = corners;
+  int cornerIndex = 0;
+  for (; cornerIndex < 8; cornerIndex++)
   {
-    transform = *(f32 **) (((char *) box) + 0xC);
-    if (dst == compare)
+    matrix = *(f32 **) (((char *) box) + 0xC);
+    if (worldOut == cornerGuard)
     {
       f32 cx, cy, cz;
       f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
-      m3 = transform[3]; m4 = transform[4]; m5 = transform[5];
-      m0 = transform[0]; m1 = transform[1]; m2 = transform[2];
-      m6 = transform[6]; m7 = transform[7]; m8 = transform[8];
-      cx = corner[0]; cy = corner[1]; cz = corner[2];
+      m3 = matrix[3]; m4 = matrix[4]; m5 = matrix[5];
+      m0 = matrix[0]; m1 = matrix[1]; m2 = matrix[2];
+      m6 = matrix[6]; m7 = matrix[7]; m8 = matrix[8];
+      cx = cornerIn[0]; cy = cornerIn[1]; cz = cornerIn[2];
       f32 t0 = cz * m6 + (cx * m0 + cy * m3);
       f32 t1 = cz * m7 + (cx * m1 + cy * m4);
       f32 t2 = cz * m8 + (cx * m2 + cy * m5);
-      dst[0] = t0;
-      dst[1] = t1;
-      dst[2] = t2;
+      worldOut[0] = t0;
+      worldOut[1] = t1;
+      worldOut[2] = t2;
     }
     else
     {
       f32 m3, cx, m0, cy, m6, cz, m4, m1, m7, m5, m2, m8;
-      m3 = transform[3];
-      cy = corner[1];
-      m0 = transform[0];
-      cx = corner[0];
-      m6 = transform[6];
-      cz = corner[2];
-      dst[0] = cx * m0 + cy * m3 + cz * m6;
-      m4 = transform[4];
-      m1 = transform[1];
-      m7 = transform[7];
-      dst[1] = cx * m1 + cy * m4 + cz * m7;
-      m5 = transform[5];
-      m2 = transform[2];
-      m8 = transform[8];
-      dst[2] = cx * m2 + cy * m5 + cz * m8;
+      m3 = matrix[3];
+      cy = cornerIn[1];
+      m0 = matrix[0];
+      cx = cornerIn[0];
+      m6 = matrix[6];
+      cz = cornerIn[2];
+      worldOut[0] = cx * m0 + cy * m3 + cz * m6;
+      m4 = matrix[4];
+      m1 = matrix[1];
+      m7 = matrix[7];
+      worldOut[1] = cx * m1 + cy * m4 + cz * m7;
+      m5 = matrix[5];
+      m2 = matrix[2];
+      m8 = matrix[8];
+      worldOut[2] = cx * m2 + cy * m5 + cz * m8;
     }
-    worldPoint[0] += transform[9];
-    worldPoint[1] += transform[10];
-    worldPoint[2] += transform[11];
+    worldCorner[0] += matrix[9];
+    worldCorner[1] += matrix[10];
+    worldCorner[2] += matrix[11];
     {
-      f32 p = worldPoint[0]; f32 m = outMin[0];
+      f32 p = worldCorner[0]; f32 m = outMin[0];
       m = (m < p) ? (m) : (p);
       outMin[0] = m;
     }
     {
-      f32 p = worldPoint[1]; f32 m = outMin[1];
+      f32 p = worldCorner[1]; f32 m = outMin[1];
       m = (m < p) ? (m) : (p);
       outMin[1] = m;
     }
     {
-      f32 p = worldPoint[2]; f32 m = outMin[2];
+      f32 p = worldCorner[2]; f32 m = outMin[2];
       m = (m < p) ? (m) : (p);
       outMin[2] = m;
     }
     {
-      f32 p = worldPoint[0]; f32 m = outMax[0];
+      f32 p = worldCorner[0]; f32 m = outMax[0];
       m = (m > p) ? (m) : (p);
       outMax[0] = m;
     }
     {
-      f32 p = worldPoint[1]; f32 m = outMax[1];
+      f32 p = worldCorner[1]; f32 m = outMax[1];
       m = (m > p) ? (m) : (p);
       outMax[1] = m;
     }
     {
-      f32 p = worldPoint[2]; f32 m = outMax[2];
+      f32 p = worldCorner[2]; f32 m = outMax[2];
       m = (m > p) ? (m) : (p);
       outMax[2] = m;
     }
-    compare += 3;
-    corner += 3;
+    cornerGuard += 3;
+    cornerIn += 3;
   }
 }
 extern "C" void fn_801A3174(void *shape) {
