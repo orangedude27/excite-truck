@@ -743,16 +743,20 @@ extern "C" s32 fn_8013CFF0(const f32 *arg0, const f32 *arg1, f32 *arg2) {
     f32 temp3;
     f32 temp4;
     f32 temp5;
-    { __typeof__(arg0[0]) t0 = arg0[0], t1 = arg0[3]; mid[0] = t0 + (t1 - t0) * 0.5f; }
     temp5 = arg0[5];
     temp3 = arg0[2];
-    temp4 = arg0[1];
-    temp2 = arg0[4] - temp4;
-    mid[2] = temp3 + (temp5 - temp3) * 0.5f;
-    temp = arg0[1] + temp2 * 0.5f;
-    mid[1] = temp;
-    diff[1] = mid[1] - arg1[10];
+    temp = temp3 + (temp5 - temp3) * 0.5f;
+    temp5 = arg0[4];
+    temp3 = arg0[1];
+    temp2 = temp3 + (temp5 - temp3) * 0.5f;
+    
+    temp5 = arg0[3];
+    temp4 = (arg0[0]) + (temp5 - (arg0[0])) * 0.5f;
+    mid[1] = temp2;
+    mid[0] = temp4;
+    mid[2] = temp;
     diff[0] = mid[0] - arg1[9];
+    diff[1] = mid[1] - arg1[10];
     diff[2] = mid[2] - arg1[11];
     dot = PSVECDotProduct(diff, diff);
     ret = 0;
