@@ -25866,7 +25866,7 @@ UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle)
 #define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in btcb of the BTE trace/debug level */
 #define BTE_TRACE_LEVEL_QUERY  0xFF    /* passed to leave the stored level unchanged (query only) */
 
-u8 setBteTraceLevel(u8 level) {
+/* Set the BTE trace level in btcb, or read it unchanged when level is BTE_TRACE_LEVEL_QUERY (0xFF). */ u8 setBteTraceLevel(u8 level) {
     /* Set the BTE trace level in the control block, or read it unchanged when level is BTE_TRACE_LEVEL_QUERY (0xFF). */
     if (level != BTE_TRACE_LEVEL_QUERY) btcb[BTE_TRACE_LEVEL_OFFSET] = level;
     return btcb[BTE_TRACE_LEVEL_OFFSET];
