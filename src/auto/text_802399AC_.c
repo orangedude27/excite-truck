@@ -54,7 +54,7 @@ __declspec(section ".sdata") extern char lbl_8055BADC[];
 __declspec(section ".sdata") extern char lbl_8055BAE8[];
 __declspec(section ".sdata") extern char lbl_8055BAF0[];
 __declspec(section ".sdata") extern char lbl_8055BAF8[];
-__declspec(section ".sdata") extern char lbl_8055BAB8[];
+__declspec(section ".sdata") extern char dbgEmptyLabel[];
 extern s32 sanitizeIdentName(void);
 extern s32 openSoundOptionsMenu(void);
 extern s32 fn_8023C958(void);
@@ -151,7 +151,7 @@ void fn_80239AC0(void)
         vals[55] = (s32)(sUIOptionsMessages + 0x60); vals[56] = 0; vals[57] = (s32)confirmEraseData; vals[58] = 6; vals[59] = 0;
         vals[60] = (s32)&lbl_8055BAF0; vals[61] = 0; vals[62] = 0; vals[63] = 0xc; vals[64] = 0;
         vals[65] = (s32)&lbl_8055BAF8; vals[66] = 0; vals[67] = 0; vals[68] = 0xd; vals[69] = 0;
-        vals[70] = (s32)&lbl_8055BAB8; vals[71] = 8; vals[72] = (s32)uiAnimeScriptGetSetValue; vals[73] = 2; vals[74] = 0;
+        vals[70] = (s32)&dbgEmptyLabel; vals[71] = 8; vals[72] = (s32)uiAnimeScriptGetSetValue; vals[73] = 2; vals[74] = 0;
         *(UiItem *)&vals[75] = *(UiItem *)&gStateWords4;
         args = *(UiItem *)&lbl_802FA040;
         args.b = (s32)vals;

@@ -3,7 +3,7 @@
 extern void uiAnimeScriptGetSetValue(void);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_804987E0[5];
-extern unsigned char lbl_8055BAC0, lbl_8055BABC, lbl_8055BAB8, lbl_8055BC98, lbl_8055BCA0;
+extern unsigned char lbl_8055BAC0, lbl_8055BABC, dbgEmptyLabel, lbl_8055BC98, lbl_8055BCA0;
 extern unsigned char lbl_802FA280[];
 extern unsigned char lbl_80341CE4[];
 typedef unsigned char u8;
@@ -101,7 +101,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
 
     p_cf0 = (int)&lbl_80341CF0;
     c10 = 10;
-    p_bab8 = (int)&lbl_8055BAB8;
+    p_bab8 = (int)&dbgEmptyLabel;
     p_6914 = (int)uiAnimeScriptGetSetValue;
     c2 = 2;
 

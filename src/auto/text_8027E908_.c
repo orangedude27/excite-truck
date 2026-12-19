@@ -341,12 +341,12 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
     int cm2 = -2;
     int c13 = 13;
     int *atable = (int *)&lbl_802FA848;
-    int *bp = (int *)&gUiMenuState;
-    int b0 = bp[0];
-    int b1 = bp[1];
-    int b2 = bp[2];
-    int b3 = bp[3];
-    int b4 = bp[4];
+    CareerMenuItem *bp = (CareerMenuItem *)&gUiMenuState;
+    int b0 = (int)bp->name;
+    int b1 = bp->type;
+    int b2 = (int)bp->data;
+    int b3 = bp->a;
+    int b4 = bp->b;
     int a0 = *atable++;
     int a2 = atable[1];
     int a3 = atable[2];
@@ -427,7 +427,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     extern char lbl_804B3018[];
     extern int lbl_8055C7D8;
     extern int lbl_8055C7D0;
-    extern int lbl_8055BAB8;
+    extern int dbgEmptyLabel;
     char buffer[100];
     int objects[6][5];
     int desc[5];
@@ -481,7 +481,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     minusTwo = -2;
     thirteen = 13;
     eight = 8;
-    bab8 = (int)&lbl_8055BAB8;
+    bab8 = (int)&dbgEmptyLabel;
     two = 2;
     objects[2][0] = (int)&lbl_8055C7D8;
     objects[2][1] = three;
@@ -916,7 +916,7 @@ int fn_8027F958(int *selection, void *collection) {
         struct Fn8027F834List list;
     };
     extern char lbl_80347E50[];
-    extern int lbl_8055BAB8, lbl_8055BAC0, lbl_8055C7EC;
+    extern int dbgEmptyLabel, lbl_8055BAC0, lbl_8055C7EC;
     extern int lbl_8055C7F0, lbl_8055C7F8, lbl_8055C800, lbl_8055C808, lbl_8055C810;
     extern int lbl_8055F68C, lbl_8055F690;
     extern void *lbl_8055F694;
@@ -1236,7 +1236,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[30].value = (void *)(&isUiObjectSelected);
     stack.menu.entries[30].flags = (int)(-1);
     stack.menu.entries[30].id = (int)(0x1B);
-    stack.menu.entries[31].label = (void *)(&lbl_8055BAB8);
+    stack.menu.entries[31].label = (void *)(&dbgEmptyLabel);
     stack.menu.entries[31].type = (int)(8);
     stack.menu.entries[31].value = (void *)(&fn_8027EE74);
     stack.menu.entries[31].flags = (int)(2);

@@ -106,7 +106,7 @@ extern void onAchievementScriptValue(int, float);
 extern char lbl_803450F8[];
 extern int lbl_80498E98[5];
 extern int lbl_802FA63C[5];
-extern char lbl_8055BAB8[];
+extern char dbgEmptyLabel[];
 extern char lbl_8055B860[];
 extern char lbl_8055C260[];
 extern char lbl_8055C264[];
@@ -117,7 +117,7 @@ extern char lbl_8055C284[];
 extern char lbl_8055C28C[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
-__declspec(section ".sdata") extern char lbl_8055BAB8[];
+__declspec(section ".sdata") extern char dbgEmptyLabel[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 __declspec(section ".sdata") extern char lbl_8055C260[];
 __declspec(section ".sdata") extern char lbl_8055C264[];
@@ -236,7 +236,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(void **)(((char *)frame + 0x188 - 8)) = button;
     *(void **)(((char *)frame + 0x174 - 8)) = onAchievementScriptValue;
     *(int *)(((char *)frame + 0x170 - 8)) = 8;
-    *(void **)(((char *)frame + 0x16C - 8)) = lbl_8055BAB8;
+    *(void **)(((char *)frame + 0x16C - 8)) = dbgEmptyLabel;
     *(int *)(((char *)frame + 0x178 - 8)) = 2;
     *(int *)(((char *)frame + 0x17C - 8)) = 0;
     *(int *)(((char *)frame + 0x180 - 8)) = 0;
@@ -553,7 +553,7 @@ int fn_8025978C(void **arg0)
   *((void **) ((((char *) frame) + 0x268) - 8)) = (void *) onAchievementScriptValue;
   *((void **) ((((char *) frame) + 0x264) - 8)) = ((char *) arg0) + 0x60;
   *((int *) ((((char *) frame) + 0x260) - 8)) = 8;
-  *((void **) ((((char *) frame) + 0x25C) - 8)) = (void *) lbl_8055BAB8;
+  *((void **) ((((char *) frame) + 0x25C) - 8)) = (void *) dbgEmptyLabel;
   *((void **) ((((char *) frame) + 0x27C) - 8)) = arg0;
   *((int *) ((((char *) frame) + 0x280) - 8)) = 0;
   *((int *) ((((char *) frame) + 0x26C) - 8)) = 2;

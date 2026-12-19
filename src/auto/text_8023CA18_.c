@@ -95,7 +95,7 @@ extern s32 lbl_8055BB78;
 extern s32 lbl_8055BB80;
 extern s32 lbl_8055BB88;
 extern s32 lbl_8055BB90;
-extern s32 lbl_8055BAB8;
+extern s32 dbgEmptyLabel;
 extern s32 lbl_8055BABC;
 extern s32 lbl_8055BAC0;
 extern s32 GetSelectedMixerDevice(void);
@@ -290,7 +290,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[77] = (s32)fn_8023CA50;
     fr.big[78] = 1;
     fr.big[79] = 0;
-    fr.big[80] = (s32)&lbl_8055BAB8;
+    fr.big[80] = (s32)&dbgEmptyLabel;
     fr.big[81] = 8;
     fr.big[82] = (s32)uiAnimeScriptGetSetValue;
     fr.big[83] = 2;

@@ -9,7 +9,7 @@ extern int uiAnimeScriptGetSetValue;
 extern int lbl_802FA520[];
 extern int sModuleStaticBlock[];
 extern int lbl_80563920, lbl_80563924, lbl_80563928, lbl_8056392C;
-extern const char lbl_8055C010, lbl_8055BAB8, lbl_8055B860;
+extern const char lbl_8055C010, dbgEmptyLabel, lbl_8055B860;
 extern char lbl_80343ECC[];
 typedef struct {
     unsigned char flag;
@@ -79,7 +79,7 @@ void fn_8024C070(void) {
     frame.args[2] = 0;
     frame.args[3] = (int)&frame.object;
     frame.args[4] = 0;
-    frame.args[5] = (int)&lbl_8055BAB8;
+    frame.args[5] = (int)&dbgEmptyLabel;
     frame.args[6] = 8;
     frame.args[7] = (int)&uiAnimeScriptGetSetValue;
     frame.args[8] = 2;

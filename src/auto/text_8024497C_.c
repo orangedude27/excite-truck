@@ -5,7 +5,7 @@ extern char unlockListVTable[];
 extern char lbl_80342E38[];
 extern int lbl_802FA338[5];
 extern int lbl_80498878[5];
-extern char lbl_8055BE20, lbl_8055B860, lbl_8055BAB8;
+extern char lbl_8055BE20, lbl_8055B860, dbgEmptyLabel;
 extern void uiAnimeScriptGetSetValue(void);
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
@@ -114,7 +114,7 @@ void fn_802449A0(void) {
     e[3].id = 0x1B;
 
     e[4].type = 8;
-    e[4].label = &lbl_8055BAB8;
+    e[4].label = &dbgEmptyLabel;
     e[4].value = (void *)uiAnimeScriptGetSetValue;
     e[4].flags = 2;
     e[4].id = 0;

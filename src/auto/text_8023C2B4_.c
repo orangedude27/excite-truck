@@ -102,7 +102,7 @@ extern s32 getLocalizedText(char *);
 extern void *constructStringMultiSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern s32 gSettingsSavedValues[];
 extern s32 lbl_8055B860;
-extern s32 lbl_8055BAB8;
+extern s32 dbgEmptyLabel;
 extern s32 lbl_8055BAC0;
 extern s32 fn_8023C2E4(void *);
 extern s32 uiAnimeScriptGetSetValue(void *);
@@ -165,7 +165,7 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     menu.entries[4].id = 0x127;
 
     menu.entries[5].type = 8;
-    menu.entries[5].label = &lbl_8055BAB8;
+    menu.entries[5].label = &dbgEmptyLabel;
     menu.entries[5].value = (void *)uiAnimeScriptGetSetValue;
     menu.entries[5].flags = 2;
     menu.entries[5].id = 0;
@@ -225,7 +225,7 @@ void fn_8023C55C(void *arg0) {
     data[21] = 8;
     data[18] = 3;
     data[22] = (s32)uiAnimeScriptGetSetValue;
-    data[20] = (s32)&lbl_8055BAB8;
+    data[20] = (s32)&dbgEmptyLabel;
     data[23] = 2;
     data[26] = 8;
     data[25] = (s32)&lbl_8055BAC0;

@@ -1238,7 +1238,7 @@ extern int runDescriptorUiFlow();
 extern int lbl_80498F58[5];
 extern int lbl_802FA73C[5];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
-__declspec(section ".sdata") extern char lbl_8055BAB8[];
+__declspec(section ".sdata") extern char dbgEmptyLabel[];
 extern void startFadeInTrail(void);
 extern void updateFadeInTrail(void);
 #pragma push
@@ -1277,7 +1277,7 @@ void startFadeIn(void)
     fadeInMenu.entries[0].id = 0;
 
     fadeInMenu.entries[1].type = 8;
-    fadeInMenu.entries[1].label = (void *)lbl_8055BAB8;
+    fadeInMenu.entries[1].label = (void *)dbgEmptyLabel;
     fadeInMenu.entries[1].value = (void *)updateFadeInTrail;
     fadeInMenu.entries[1].flags = 2;
     fadeInMenu.entries[1].id = 0;
@@ -1352,7 +1352,7 @@ extern void checkFadeOutTrailDone(void);
   fadeOutMenu.entries[0].id = 0;
 
   fadeOutMenu.entries[1].type = 8;
-  fadeOutMenu.entries[1].label = (void *)lbl_8055BAB8;
+  fadeOutMenu.entries[1].label = (void *)dbgEmptyLabel;
   fadeOutMenu.entries[1].value = (void *)checkFadeOutTrailDone;
   fadeOutMenu.entries[1].flags = 2;
   fadeOutMenu.entries[1].id = 0;

@@ -204,7 +204,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 lbl_80343D78[];
     extern s32 sModuleParameterBlock[];
     extern int lbl_8055B860;
-    extern s32 lbl_8055BAB8;
+    extern s32 dbgEmptyLabel;
     extern s32 lbl_8055BABC;
     extern s32 lbl_8055BAC0;
     extern s32 lbl_8055BF10, lbl_8055BF14, lbl_8055BF18;
@@ -462,7 +462,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     entries[65] = (s32)&lbl_8055BF58; entries[66] = 0xD; entries[67] = (s32)sp58; entries[68] = 0; entries[69] = 0;
     entries[70] = (s32)&lbl_8055BF60; entries[71] = 0xD; entries[72] = (s32)sp58; entries[73] = 1; entries[74] = 0;
     entries[75] = 0; entries[76] = 5; entries[77] = (s32)(sp58 + 0x34); entries[78] = 0; entries[79] = 0;
-    entries[80] = (s32)&lbl_8055BAB8; entries[81] = 8; entries[82] = (s32)uiAnimeScriptGetSetValue; entries[83] = 2; entries[84] = 0;
+    entries[80] = (s32)&dbgEmptyLabel; entries[81] = 8; entries[82] = (s32)uiAnimeScriptGetSetValue; entries[83] = 2; entries[84] = 0;
     entries[85] = sModuleParameterBlock[0]; entries[86] = sModuleParameterBlock[1]; entries[87] = sModuleParameterBlock[2]; entries[88] = sModuleParameterBlock[3]; entries[89] = sModuleParameterBlock[4];
 
     {

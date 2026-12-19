@@ -20,7 +20,7 @@ extern int lbl_802FA5E0[5], sRecordTableEndEntry[5];
 extern char lbl_80344CD4[];
 extern char lbl_80344CF0[];
 extern int lbl_80563AA8, lbl_80563AB0;
-extern int lbl_8055B860, lbl_8055BAB8, lbl_8055C1D8, lbl_8055C1E0, lbl_8055C1E8, lbl_8055C1F0;
+extern int lbl_8055B860, dbgEmptyLabel, lbl_8055C1D8, lbl_8055C1E0, lbl_8055C1E8, lbl_8055C1F0;
 extern void uiAnimeScriptGetSetValue(void);
 int getEveRecordCount(void);
 void *getEveRecord(int);
@@ -106,7 +106,7 @@ extern "C" void fn_80257284(void) {
         Entry(13, &lbl_8055C1F0, selector.valueTable, 1, 0),
         Entry(3, lbl_80344CD4, ((void *(*)(int))getIdentSlotName)(getCurrentIdentSlot()), 0, 0),
         Entry(6, &lbl_8055B860, 0, -1, 0x1B),
-        Entry(8, &lbl_8055BAB8, (void *)uiAnimeScriptGetSetValue, 2, 0),
+        Entry(8, &dbgEmptyLabel, (void *)uiAnimeScriptGetSetValue, 2, 0),
         *(Entry *)sRecordTableEndEntry,
     };
 
