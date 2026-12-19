@@ -1763,7 +1763,7 @@ s32 rebuildDebugWaterLayerList(void) {
 extern void lbl_8034A898(void);
 void buildSavePanelTextEntries(void *);
 void setupBrushColumn(void);
-void fn_802B7CF0(void) {
+void setupSaveRoadOpacityDebugPanel(void) {
     /* Build the "Save Road-Opacity Map" debug panel: wire the save control, then set up the record list. */
     buildSavePanelTextEntries(lbl_8034A898);
     setupBrushColumn();
@@ -2219,7 +2219,7 @@ extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
 extern void fn_802B773C(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), resetDebugHoverState(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
-extern void fn_802B7D4C(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), fn_802B7CF0(void);
+extern void fn_802B7D4C(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), setupSaveRoadOpacityDebugPanel(void);
 extern void drawAllHudLists(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" void updateDebugViewer(void) {
@@ -2245,7 +2245,7 @@ extern "C" void updateDebugViewer(void) {
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
         resetDebugHoverState(); updateCurrentMaterialLabel();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
-        switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: setupMaterialMapDebugPanel(); break; case 3: fn_802B7CF0(); break; }
+        switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: setupMaterialMapDebugPanel(); break; case 3: setupSaveRoadOpacityDebugPanel(); break; }
         modeName = getDebugViewModeName(viewMode % 4);
         formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
         ((UiFrame *)uiFrame)->finishFrame();
