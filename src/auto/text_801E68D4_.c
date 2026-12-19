@@ -102,7 +102,7 @@ extern char lbl_8055AEF8;
 extern float lbl_80562D78;
 extern float lbl_80562D7C;
 #pragma scheduling on
-void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
+void *createAnimPlayer(s32 arg0, s32 arg1, s32 arg2) {
     void *result;
     s32 handle;
     s32 *entry;
@@ -164,7 +164,7 @@ void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
     }
     return result;
 }
-/* Free an animation player object (the 0x73C-byte AnimPlayer that fn_801E6A3C
+/* Free an animation player object (the 0x73C-byte AnimPlayer that createAnimPlayer
  * builds): hand its streaming buffer slot back to the 8-slot pool, release its
  * resource entry and model handle, then return the object's memory to the
  * allocator. */

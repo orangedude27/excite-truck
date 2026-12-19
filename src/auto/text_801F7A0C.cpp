@@ -410,7 +410,7 @@ extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
 {
   volatile u8 *dst = (volatile u8 *) arg0;
   s32 i;
-  F7B10Obj *const obj = (F7B10Obj *) arg1;
+  F7B10Obj *obj = (F7B10Obj *) arg1;
   if (decodeEncodedRecord(arg1, (char) arg2, arg0, 0x30) != 0)
   {
     volatile u8 *p = dst;
@@ -3195,34 +3195,34 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
     void *obj = operatorNew(0x54, heap);
     if (obj != 0) {
         f32 value, zero, x;
-        value = lbl_80563014;
         zero = gZero;
+        value = lbl_80563014;
         *(volatile void **)obj = sBaseShapeVtable;
-        *(volatile s32 *)((u8 *)obj + 0xC) = 0;
-        *(volatile s32 *)((u8 *)obj + 4) = 0;
-        *(volatile s32 *)((u8 *)obj + 8) = 0;
+        *(s32 *)((u8 *)obj + 0xC) = 0;
+        *(s32 *)((u8 *)obj + 4) = 0;
+        *(s32 *)((u8 *)obj + 8) = 0;
         x = *(f32 *)((u8 *)arg0 + 0x58);
-        *(volatile s32 *)((u8 *)obj + 0x18) = 0x53504852;
-        *(volatile f32 *)((u8 *)obj + 0x10) = temp_f31;
-        *(volatile f32 *)((u8 *)obj + 0x14) = value;
-        *(volatile s32 *)((u8 *)obj + 0x20) = 0x64;
-        *(volatile s32 *)((u8 *)obj + 0x1C) = 0;
-        *(volatile void **)obj = sSphrShapeVtable;
-        *(volatile f32 *)((u8 *)obj + 0x34) = zero;
-        *(volatile f32 *)((u8 *)obj + 0x24) = x;
-        *(volatile f32 *)((u8 *)obj + 0x38) = zero;
-        *(volatile f32 *)((u8 *)obj + 0x3C) = zero;
-        *(volatile f32 *)((u8 *)obj + 0x40) = zero;
-        *(volatile f32 *)((u8 *)obj + 0x44) = zero;
-        *(volatile f32 *)((u8 *)obj + 0x48) = zero;
-        *(volatile u8 *)((u8 *)obj + 0x4C) = 0;
-        *(volatile f32 *)((u8 *)obj + 0x50) = zero;
-        *(volatile f32 *)((u8 *)obj + 0x28) = zero;
-        *(volatile f32 *)((u8 *)obj + 0x2C) = zero;
+        *(s32 *)((u8 *)obj + 0x18) = 0x53504852;
+        *(f32 *)((u8 *)obj + 0x10) = temp_f31;
+        *(f32 *)((u8 *)obj + 0x14) = value;
+        *(s32 *)((u8 *)obj + 0x20) = 0x64;
+        *(s32 *)((u8 *)obj + 0x1C) = 0;
+        *(void **)obj = sSphrShapeVtable;
+        *(f32 *)((u8 *)obj + 0x24) = x;
+        *(f32 *)((u8 *)obj + 0x34) = zero;
+        *(f32 *)((u8 *)obj + 0x38) = zero;
+        *(f32 *)((u8 *)obj + 0x3C) = zero;
+        *(f32 *)((u8 *)obj + 0x40) = zero;
+        *(f32 *)((u8 *)obj + 0x44) = zero;
+        *(f32 *)((u8 *)obj + 0x48) = zero;
+        *(u8 *)((u8 *)obj + 0x4C) = 0;
+        *(f32 *)((u8 *)obj + 0x50) = zero;
+        *(f32 *)((u8 *)obj + 0x28) = zero;
+        *(f32 *)((u8 *)obj + 0x2C) = zero;
         sp8 = zero;
         spC = zero;
         sp10 = zero;
-        *(volatile f32 *)((u8 *)obj + 0x30) = zero;
+        *(f32 *)((u8 *)obj + 0x30) = zero;
     } else {
         addOffsetVector();
     }
@@ -3279,7 +3279,7 @@ done:
 #undef vtable_801FC228
 }
 
-extern "C" void *fn_801E6A3C(s32, s32, s32);
+extern "C" void *createAnimPlayer(s32, s32, s32);
 extern "C" void *loadAnimResource(char *);
 extern "C" void fn_801E6CC8(void *, s32);
 extern "C" s32 randomIntInRange(s32, s32, s32);
@@ -3326,7 +3326,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
         *(const char **)((u8 *)object + 0x64) = lbl_8055B3B0;
         void *resource = *(void **)((u8 *)arg1 + 0x34);
         *(void **)((u8 *)object + 0x30) =
-            fn_801E6A3C(*(s32 *)((u8 *)arg0 + 0x13c),
+            createAnimPlayer(*(s32 *)((u8 *)arg0 + 0x13c),
                         *(u8 *)((u8 *)arg0 + 0x165) != 0, 0);
         register long i = 0;
         *(s32 *)((u8 *)object + 0x54) = *(s32 *)((u8 *)arg0 + 0x160);
@@ -3362,10 +3362,9 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
                 startAnimPlayer(*(void **)((u8 *)object + 0x30), 0, gZero);
             }
         }
-        register u32 zero = 0;
-        *(u8 *)((u8 *)object + 0x5a) = zero;
-        register int a = *(u32 *)((u8 *)arg0 + 0x10c);
-        u32 b = *(u32 *)((u8 *)arg0 + 0x110);
+        *(u8 *)((u8 *)object + 0x5a) = 0;
+        u32 a = *(u32 *)((u8 *)arg0 + 0x10c);
+        register u32 b = *(u32 *)((u8 *)arg0 + 0x110);
         *(u32 *)((u8 *)object + 4) = b;
         *(u32 *)object = a;
         b = *(u32 *)((u8 *)arg0 + 0x118);
@@ -3388,7 +3387,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
         *(u32 *)((u8 *)object + 0x28) = b;
         a = *(u32 *)((u8 *)arg0 + 0x138);
         *(u32 *)((u8 *)object + 0x2c) = a;
-        *(u32 *)((u8 *)object + 0x68) = zero;
+        *(u32 *)((u8 *)object + 0x68) = 0;
         *(u8 *)((u8 *)object + 0x58) = lbl_8055EC40;
     }
     fn_801FC4D8((void **)&sStageAnimList, object);
