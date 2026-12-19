@@ -406,8 +406,8 @@ extern void *getVehicleSlotRecord(void *, s32);
 }
 #pragma scheduling invalid_target
 #pragma scheduling on
-void resetStatRecord(void *obj) {
-    u8 *bytes = (u8 *)obj;
+/* Refresh a stat record: cache its table entry's value field into +0x1C and clear its dirty flag at +0x20. */ void resetStatRecord(void *record) {
+    u8 *bytes = (u8 *)record;
     /* Cache the +8 field of table element [index] (table pointer at +0x18,
        index at +0xC, 0xC-byte stride) into +0x1C, then clear the byte at +0x20. */
     *(s32 *)(bytes + 0x1C) =
