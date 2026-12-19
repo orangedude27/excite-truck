@@ -513,31 +513,31 @@ s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
 extern void memset(void *, int, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
-u32 drainStreamPlayer(void *arg0) {
-    s32 temp_r30;
-    u32 temp_r29;
-    s32 temp_r28;
-    u32 temp_r0;
-    u32 temp_r4;
+/* Drain `end - cur` bytes from the player's source ring (read cursor +0x38 back toward start +0x2C, wrapping by ring size +0x28, zeroing consumed bytes, growing free counter +0x40) and return the elapsed milliseconds at the stream's format rates (+0x70/+0x74/+0x78). */ u32 drainStreamPlayer(void *player) {
+    s32 delta;
+    u32 elapsedMs;
+    s32 wrapAmt;
+    u32 cur;
+    u32 end;
     u32 temp_r6;
     u32 temp_r9;
-    u32 *data = (u32 *)arg0;
-    temp_r4 = data[0x4C / 4];
-    temp_r0 = data[0x40 / 4];
-    if (temp_r0 < temp_r4) {
-        temp_r30 = temp_r4 - temp_r0;
-        temp_r29 = (u32)(temp_r30 * 0x3E8) / (u32)((data[0x78 / 4] * (data[0x70 / 4] * data[0x74 / 4])) >> 3);
-        data[0x38 / 4] -= temp_r30;
+    u32 *data = (u32 *)player;
+    end = data[0x4C / 4];
+    cur = data[0x40 / 4];
+    if (cur < end) {
+        delta = end - cur;
+        elapsedMs = (u32)(delta * 0x3E8) / (u32)((data[0x78 / 4] * (data[0x70 / 4] * data[0x74 / 4])) >> 3);
+        data[0x38 / 4] -= delta;
         if (data[0x38 / 4] < data[0x2C / 4]) {
-            temp_r28 = data[0x2C / 4] - data[0x38 / 4];
+            wrapAmt = data[0x2C / 4] - data[0x38 / 4];
             data[0x38 / 4] += data[0x28 / 4];
-            memset((void *)data[0x2C / 4], 0, temp_r30 - temp_r28);
-            memset((void *)data[0x38 / 4], 0, temp_r28);
+            memset((void *)data[0x2C / 4], 0, delta - wrapAmt);
+            memset((void *)data[0x38 / 4], 0, wrapAmt);
         } else {
-            memset((void *)data[0x38 / 4], 0, temp_r30);
+            memset((void *)data[0x38 / 4], 0, delta);
         }
-        data[0x40 / 4] = data[0x40 / 4] + temp_r30;
-        return temp_r29;
+        data[0x40 / 4] = data[0x40 / 4] + delta;
+        return elapsedMs;
     }
     return 0;
 }
