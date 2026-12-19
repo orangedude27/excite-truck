@@ -1070,7 +1070,7 @@ extern void fn_80179320(void);
 extern void initExtImpTabPool(int);
 extern void fn_80181FEC(void);
 extern void initVehicleAndAudioState(void);
-extern void fn_801A4E28(void);
+extern void initTrackMesh(void);
 extern void fn_801AD5EC(void);
 extern void fn_801AE4C4(void);
 extern void initTireListTable(void);
@@ -1166,7 +1166,7 @@ void fn_80178DD4(int arg0)
   resetReplayState();
   initPhobPools();
   initCollisionSoundManager();
-  fn_801A4E28();
+  initTrackMesh();
   initTireListTable();
   fn_801B06C8();
   InitAlarmEventQueue();
