@@ -856,7 +856,7 @@ extern f32 gViewMtx[9];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802D5838(void *arg0)
+void drDrawSurfLightExtrude(void *arg0)
 {
   f32 *dst; f32 *src; f32 *norm; s32 count; f32 new_var; f32 *base; s32 i; f32 *m; f32 v[3]; f32 *L; f32 thresh; s32 cull;
   count = *((s32 *) (((u8 *) arg0) + 0x1C));
@@ -1077,7 +1077,7 @@ void fn_802D5F88(const void *arg0) {
     case 3: drDrawSurfLayout13(surface); break;
     case 6:
     case 8: if (fn_802DAC64()) drDrawSurfPosNormals(surface); else drDrawSurfPosNormalsMorph(surface); break;
-    case 7: fn_802D5838(surface); break;
+    case 7: drDrawSurfLightExtrude(surface); break;
     case 10: drDrawSurfLayout20(surface); break;
     case 11: fn_802D479C(surface); break;
     case 14: fn_802D4988(surface); break;
@@ -1559,7 +1559,7 @@ void mrModelEmptyGroupHook(void) {
 }
 
 void fn_802D6C4C(f32 extrudeScale) {
-    /* Set the global vertex-extrusion scale read by the surface drawers (fn_802D5838 offsets vertices along their normals by this amount). */
+    /* Set the global vertex-extrusion scale read by the surface drawers (drDrawSurfLightExtrude offsets vertices along their normals by this amount). */
     lbl_8055FDE0 = extrudeScale;
 }
 
