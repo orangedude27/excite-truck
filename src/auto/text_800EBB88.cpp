@@ -381,11 +381,11 @@ extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw off
 
 #pragma pop
-extern "C" void frameHeapInitLinkList(void *arg0) {
+/* Init an empty FrameHeap link list: zero the head/tail counts at +0/+4 and point the +8 sentinel links at itself. */ extern "C" void frameHeapInitLinkList(void *heap) {
     /* Initialize a nw4r sound FrameHeap's intrusive link list: clear the head/tail
        slots at +0/+4 and make the sentinel node at +8 link to itself (empty list). */
-    volatile s32 *links = (volatile s32 *)arg0;
-    s32 *sentinel = (s32 *)((u8 *)arg0 + 8);
+    volatile s32 *links = (volatile s32 *)heap;
+    s32 *sentinel = (s32 *)((u8 *)heap + 8);
     links[2] = 0;
     links[3] = 0;
     links[0] = 0;
