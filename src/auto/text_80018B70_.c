@@ -416,15 +416,6 @@ static inline s32 fn_80019144_find_inl(const char *name) {
     }
     return -1;
 }
-static inline s32 fn_80019144_find_base_inl(char *base, const char *name) {
-    s32 offset;
-    s32 i;
-    for (i = 0, offset = 0; i < *(volatile s32 *)(base + 4); offset += 0x10, i++) {
-        if (stricmp(*(const char **)((char *)sUnlockableLimits + offset), name) == 0)
-            return i;
-    }
-    return -1;
-}
 static inline char *fn_80019144_entry_inl(const char *name) {
     s32 index;
     char *entry;
