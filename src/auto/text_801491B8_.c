@@ -1417,7 +1417,7 @@ extern float fabsf(float);
 }
 
 /* Clamp value to the inclusive range [min, max]. */
-float fn_8014C8F8(float value, float min, float max) {
+float clampFloat(float value, float min, float max) {
     float clamped = max;
     clamped = clamped < value ? clamped : value;
     clamped = clamped > min ? clamped : min;
@@ -1617,7 +1617,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             drawEntryText(&t80);
                         }
                         for (f28 = lbl_80561648; f28 <= fn_8014AED8((void *)fn_8014C9CC(it)); f28 += f24) {
-                            f27 = fn_8014C8F8(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
+                            f27 = clampFloat(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
                             copyDrawRectDescriptor(&r148, &r120);
                             fn_80147EE0(&r148, remapRange(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
@@ -1647,7 +1647,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         count = roundHalfAwayFromZero(fn_8014AED8(p8));
         if (fn_8014AD64(p8) > 0) {
             Rect *t;
-            f24 = fn_8014C8F8(f27, lbl_80561648, sOneScale);
+            f24 = clampFloat(f27, lbl_80561648, sOneScale);
             f28 = remapRange(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
             names = *(LabelNames_8014CA48 *)lbl_802F9458;
             names.c = (count >= 5) ? fn_8014C830((s32)p8) : fn_8014C828((s32)p8);

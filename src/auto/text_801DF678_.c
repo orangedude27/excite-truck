@@ -174,7 +174,7 @@ extern "C" float fn_8014AEC8(void *);
 extern "C" int isNearlyZero(float);
 extern "C" void *GetRacerCount(void);
 extern "C" void showPaneText(void *, void *);
-extern "C" float fn_8014C8F8(float, float, float);
+extern "C" float clampFloat(float, float, float);
 extern "C" float getGlobalTimeScale(void);
 extern "C" float getGameTimeSeconds(void);
 extern "C" float fn_801429D0(float, float);
@@ -257,7 +257,7 @@ extern "C" int fn_801DF93C(int arg0)
   }
   entry = mgr + (subject * 0x1C);
   (*((Pane **) (mgr + 0xE4)))->update();
-  opacity = fn_8014C8F8(*((float *) (entry + 4)), sSlipZero, lbl_80562C20);
+  opacity = clampFloat(*((float *) (entry + 4)), sSlipZero, lbl_80562C20);
   f27 = lbl_8055AE40 / getGlobalTimeScale();
   f30 = f27 / lbl_80562C24;
   now = getGameTimeSeconds();

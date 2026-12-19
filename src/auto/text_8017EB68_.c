@@ -226,7 +226,7 @@ extern s32 copyPadStateRecord(void *, s32);
 extern f32 fn_801429D0(f32, f32);
 extern f32 fn_801429E0(f32, f32);
 extern f32 fn_80144C80(f32, f32, f32);
-extern f32 fn_8014C8F8(f32, f32, f32);
+extern f32 clampFloat(f32, f32, f32);
 extern s32 fn_80179300(void);
 extern void updateRumbleParameters(void *);
 float fn_8017F70C(float);
@@ -402,7 +402,7 @@ void updateDriverControls(f32 dt) {
 #define FloatMax          fn_801429D0
 #define FloatMin          fn_801429E0
 #define LerpTo            fn_80144C80   /* a + t * (b - a) */
-#define ClampTo           fn_8014C8F8   /* value, low, high */
+#define ClampTo           clampFloat   /* value, low, high */
 #define LogPrint          Abend_Log
 #define PanicPrint        Abend_Panic
 #define PollInput         updatePointerState
@@ -1288,7 +1288,7 @@ void fn_8017FF4C(f32 dt) {
                 f32 leftAxis = getInputValue(&player->slot[20]);
                 f32 steerInput = shapeAnalogAxis(-leftAxis + getInputValue(&player->slot[21]), lbl_80561C60, lbl_80561C74);
                 f32 maxStep = k78 * dt;
-                player->pad30C[8] += fn_8014C8F8(steerInput - player->pad30C[8], -maxStep, maxStep);
+                player->pad30C[8] += clampFloat(steerInput - player->pad30C[8], -maxStep, maxStep);
             }
 
             player->flag338 = isControlValuePressed(&player->slot[22]);
@@ -1517,9 +1517,9 @@ void applyDriverOptions(void) {
         v->flag5E = 1;
         {
             float limit;
-            v->pad64 = fn_8014C8F8(v->pad60 - f48, 0.0f, f48);
+            v->pad64 = clampFloat(v->pad60 - f48, 0.0f, f48);
             limit = gConstZero;
-            v->pad60 = fn_8014C8F8(v->pad60, limit, gConstOne);
+            v->pad60 = clampFloat(v->pad60, limit, gConstOne);
             limit = lbl_80561C94;
             v->level2C[2] = fn_801429D0(v->level2C[2], limit);
             limit = lbl_80561C94;
@@ -1926,15 +1926,13 @@ extern "C" float fn_80181498(void *arg0) {
         virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20(); virtual int f21();
     };
-    float a;
-    float b;
-    a = *(float *)((char *)arg0 + 0xC);
-    a = (a > 1.0f) ? a : 1.0f;
-    b = *(float *)((char *)arg0 + 0xC);
-    b = (b < -1.0f) ? -1.0f : b;
+    float a = (*(float *)((char *)arg0 + 0xC) > 1.0f) ? *(float *)((char *)arg0 + 0xC) : 1.0f;
+    float b = (*(float *)((char *)arg0 + 0xC) < -1.0f) ? -1.0f : *(float *)((char *)arg0 + 0xC);
     a = (a < (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10))) ? (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10)) : a;
     a = (a > b) ? b : a;
-    a = (((Callback *)arg0)->f21() != 0) ? *(float *)((char *)arg0 + 0xC) : a;
+    if (((Callback *)arg0)->f21() != 0) {
+        a = *(float *)((char *)arg0 + 0xC);
+    }
     return a;
 }
 #pragma pop

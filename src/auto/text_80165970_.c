@@ -751,7 +751,7 @@ extern char lbl_8032FF6C[];
 extern float sCurrentGameTime;
 extern float fn_801429D0(float, float);
 extern float remapRange(float, float, float, float, float);
-extern float fn_8014C8F8(float, float);
+extern float clampFloat(float, float);
 extern void *getSceneCallbackSingleton(void);
 extern void fn_801662FC(void);
 extern float evalFloatRamp(void *);
@@ -842,7 +842,7 @@ extern "C" void fn_80166A24(void)
         temp_r31[5] = active;
         if (active)
         {
-          amount = ((float (*)(float, float, float)) fn_8014C8F8)(amount, *((float *) (params + 0x20)), *((float *) (params + 0x24)));
+          amount = ((float (*)(float, float, float)) clampFloat)(amount, *((float *) (params + 0x20)), *((float *) (params + 0x24)));
         }
         retargetFloatRamp((float *) (temp_r31 + 8), (*((float *) (params + 0x54))) + (amount * lbl_8055E31C));
       }
