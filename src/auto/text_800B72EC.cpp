@@ -5396,20 +5396,16 @@ extern "C" s32 IPC_initHeap(void) {
 #undef gIpcErrorText
 }
 
-#pragma push
-#pragma processor 750
-#pragma opt_strength_reduction off
-extern "C" s32 fn_800BBEA4(IosDevice *dev, s32 arg1, s32 *arg2, s32 arg3) {
-    s32 cmd = arg1;
+#pragma processor gekko
+extern "C" s32 fn_800BBEA4(IosDevice *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     const char *str = sdCardMessages;
     s32 r30 = 3;
-    s32 field10 = dev->field10;
+    s32 field10 = *(s32 *)((u8 *)arg0 + 0x10);
     s32 res;
-    s32 *out = arg2;
 
     if (sdLibHeap < 0) {
         res = (s32)0xC1000000;
-    } else if (dev->state == 0) {
+    } else if (*(s32 *)((u8 *)arg0 + 0x24) == 0) {
         res = (s32)0xC1000000;
     } else {
         OSLockMutex(sdCardMutex);
@@ -5419,10 +5415,11 @@ extern "C" s32 fn_800BBEA4(IosDevice *dev, s32 arg1, s32 *arg2, s32 arg3) {
         } else {
             sdCardBusy = 1;
             OSUnlockMutex(sdCardMutex);
-            if (dev->state == 1) {
+
+            if (*(u32 *)((u8 *)arg0 + 0x24) == 1) {
                 s32 sp18[6];
-                res = runSdCardCommand(dev->fd, 7, 3, 2, 0, 0, 0, 0, 0, (s32)sp18, 0, 0);
-                dev->state = 2;
+                res = runSdCardCommand(*(s32 *)arg0, 7, 3, 2, 0, 0, 0, 0, 0, (s32)sp18, 0, 0);
+                *(s32 *)((u8 *)arg0 + 0x24) = 2;
                 if (res == (s32)0xC1000003) {
                     res = 0;
                 } else if (res != 0) {
@@ -5433,49 +5430,54 @@ extern "C" s32 fn_800BBEA4(IosDevice *dev, s32 arg1, s32 *arg2, s32 arg3) {
                     goto end;
                 }
             }
-            if (out == 0 || arg3 == 0) {
+
+            if (arg2 == 0 || arg3 == 0) {
                 sdCardBusy = 0;
                 res = (s32)0xC1000000;
             } else {
-                switch (cmd) {
+                switch (arg1) {
                 case 9:
                 case 10:
                     r30 = 3;
                     break;
+
                 case 0x33:
-                    res = readSdCardScr(dev, out);
+                    res = readSdCardScr(arg0, arg2);
                     sdCardBusy = 0;
                     goto end;
+
                 case 0x29:
                     res = 0;
-                    if (out != 0) {
-                        res = IOS_Ioctl(dev->fd, 0xC, 0, 0, (void *)sdIoctlBuffer, 4);
+                    if (arg2 != 0) {
+                        res = IOS_Ioctl(*(s32 *)arg0, 0xC, 0, 0, (void *)sdIoctlBuffer, 4);
                         if (res != 0) {
                             OSReport(str + 0x5E8, res);
                         } else {
-                            *out = *sdIoctlBuffer;
+                            *arg2 = *sdIoctlBuffer;
                         }
                     }
                     sdCardBusy = 0;
                     goto end;
+
                 case 3:
                     res = 0;
-                    *out = dev->field10;
+                    *arg2 = *(s32 *)((u8 *)arg0 + 0x10);
                     sdCardBusy = 0;
                     goto end;
                 }
-                res = runSdCardCommand(dev->fd, cmd, 3, r30, field10, 0, 0, 0, 0, (s32)out, 0, 0);
+
+                res = runSdCardCommand(*(s32 *)arg0, arg1, 3, r30, field10, 0, 0, 0, 0, (s32)arg2, 0, 0);
                 sdCardBusy = 0;
             }
         }
     }
+
 end:
     if (res != 0) {
         OSReport(str + 0x36C, str + 0x5A0, res);
     }
     return res;
 }
-#pragma pop
 typedef s32 (*FnBB0A8)(s32,s32,s32,s32,s32,s32,s32,s32);
 extern "C" s32 getSdHostControllerRegister(void *, s32, s32 *, s32);
 extern "C" s32 setSdHostControllerRegister(void *, s32, s32 *, s32);
@@ -5851,6 +5853,7 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
     s8 row, i;
     s32 i2, n = arg0 * 0x12;
     if (arg3 & 7) {
+        s8 i;
         for (row = 0; row < arg2; ++row, arg4 = (s32 *)((u8 *)arg4 + 0x2400)) {
             for (i = 1; i < arg0; ++i) {
                 s16 k = (s16)(0x10 * i + 2 * i);
@@ -5882,10 +5885,10 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
             for (j = 0; j < 4; ++j) {
                 s32 si = d[0], x = a[0], co = c[0], y = b[0];
                 b[0] = (s32)(((s64)y * co) >> 24) - (s32)(((s64)x * si) >> 24);
-                a[0] = ((s32)(((s64)y * si) >> 24)) + ((s32)(((s64)x * co) >> 24));
+                a[0] = ((s32)(((s64)y * si) >> 24)) + (s32)(((s64)x * co) >> 24);
                 si = d[1]; x = a[1]; co = c[1]; y = b[-1];
                 b[-1] = (s32)(((s64)y * co) >> 24) - (s32)(((s64)x * si) >> 24);
-                a[1] = ((s32)(((s64)y * si) >> 24)) + ((s32)(((s64)x * co) >> 24));
+                a[1] = ((s32)(((s64)y * si) >> 24)) + (s32)(((s64)x * co) >> 24);
                 a += 2; b -= 2; c += 2; d += 2;
             }
         }
@@ -8597,15 +8600,15 @@ extern "C" void fn_800C2F98(s32 *in, s32 *out, s32 *negOut) {
     value = in[4]; out[4] = value; negOut[-4] = zero;
     value = in[5]; out[5] = value; negOut[-5] = zero;
 
-    coefficient = *k++;
     s32 sample = in[6];
+    coefficient = *k++;
     product = (s64)sample * coefficient;
     coefficient = *k++;
     second = (s64)sample * coefficient;
-    result = (s32)(product >> 20);
-    negative = (s32)(second >> 20);
-    out[6] = result;
-    negOut[-6] = negative;
+    s32 res = (s32)(product >> 20);
+    s32 neg = (s32)(second >> 20);
+    out[6] = res;
+    negOut[-6] = neg;
 
     value = in[7];
     coefficient = *k++;
@@ -9504,12 +9507,12 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     {
       ((void (*)(s32, s32, s32, s32)) applySynthStages)(arg1, arg3 + var_r16, *((s16 *) (((u8 *) arg0) + 0x27C)), 1);
     }
-    ++var_r22;
     var_r28 += 0x100;
     var_r27 += 0x40;
     var_r17 += 0x80;
     var_r26 += 0x20;
     var_r16 += 0x40;
+    ++var_r22;
   }
   while (var_r22 < 0x12);
 }
@@ -9598,17 +9601,21 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
 #pragma pop
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2)
 {
-    s32 i;
-    for (i = 0; i < 4; i++)
+    int record_index;
+    int unused_choice;
+    s32 i = 0;
+    for (; i < 4; i++)
     {
         s32 b, a, s, d;
         b = arg1[0]; a = arg0[0]; s = a + b; d = a - b;
-        arg0[0] = s; arg1[0] = (s32)(((s64)arg2[0] * d) >> 24);
-        b = arg1[1]; a = arg0[1]; s = a + b; d = a - b;
-        arg0[1] = s; arg1[1] = (s32)(((s64)arg2[1] * d) >> 24);
+        arg0[0] = s; arg1[0] = (s32)(((s64)d * arg2[0]) >> 24);
+        unused_choice = arg0 ? 1 : 2;
+        b = arg1[(1)]; a = arg0[(1)]; s = a + b; d = a - b;
+        arg0[(1)] = s; arg1[(1)] = (s32)(((s64)arg2[(1)] * d) >> 24);
         b = arg1[2]; a = arg0[2]; s = a + b; d = a - b;
         arg0[2] = s; arg1[2] = (s32)(((s64)arg2[2] * d) >> 24);
-        b = arg1[3]; a = arg0[3]; s = a + b; d = a - b;
+        b = arg1[3]; a = arg0[3]; s = a + b; d = a;
+ d -= b;
         arg0[3] = s; arg1[3] = (s32)(((s64)arg2[3] * d) >> 24);
         arg0 += 4;
         arg1 += 4;
@@ -9616,6 +9623,8 @@ extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2)
     }
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -9632,7 +9641,7 @@ void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
         arg1 += 16;
     }
 }
-
+#pragma pop
 void fftButterflyStride4(s32 *sum, s32 *diff, s32 *scales) {
     /* One butterfly stage of the fixed-point FFT: over 4 groups of 4 lanes, store
      * each pair's sum in `sum` and the difference scaled by a per-lane
@@ -10239,9 +10248,13 @@ extern "C" void *memorySoundArchiveCtor(void *);
 extern "C" s32 fn_800ECB90(void *, s32);
 extern "C" void fn_800CEF60(void *, void *, s32);
 #pragma push
-#pragma opt_propagation off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
-    const Fn800C6774Msgs *msgs = (const Fn800C6774Msgs *)lbl_8031D840;
+    static char s_hbmbase_file[0x4C] = "HBMBase.cpp";
+    static char s_hbmbase_assert_msg[0x34] = "NW4HBM:Failed assertion mpMemorySoundArchive";
+    static char s_hbmbase_setup_msg[] = "Cannot setup MemorySoundArchive";
     void *base;
     void *block;
 
@@ -10261,10 +10274,10 @@ extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
         *(void **)((u8 *)base + 0x5C8) = block;
     }
     if (*(void * volatile *)((u8 *)base + 0x5C8) == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce(msgs->file, (s32)0xEFC, msgs->msg4C);
+        Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, (s32)0xEFC, s_hbmbase_assert_msg);
     }
     if (fn_800ECB90(*(void * volatile *)((u8 *)base + 0x5C8), arg0) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(msgs->file, (s32)0xF01, msgs->msg80);
+        Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, (s32)0xF01, s_hbmbase_setup_msg);
     }
     fn_800CEF60(base, *(void * volatile *)((u8 *)base + 0x5C8), 0);
 }
