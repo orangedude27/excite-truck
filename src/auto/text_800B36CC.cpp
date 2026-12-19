@@ -654,7 +654,7 @@ extern "C" char s_nandCurrentDir[];
 extern "C" s32 VFiPFSD_lread(s32, s32, s32, s32, s32 *);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
-extern "C" s32 fn_800B76E8(s8);
+extern "C" s32 unmountDriveChecked(s8);
 extern "C" s32 strNCmpWide(u16 *, u16 *, s32);
 extern "C" s32 divideWidth(s32, u16 *, s16 *);
 
@@ -12370,8 +12370,8 @@ extern "C" s32 initVfiP(s32 flags, s32 callback) {
 #pragma dont_inline reset
 
 extern "C" s32 unmountDriveByLetter(s8, s32);
-#pragma dont_inline fn_800B76E8
-extern "C" s32 fn_800B76E8(s8 drive) {
+#pragma dont_inline unmountDriveChecked
+extern "C" s32 unmountDriveChecked(s8 drive) {
     typedef s32 (*UnmountFn)(s8);
     typedef s32 (*StatusFn)(void);
     /* Unmount drive letter `drive` (unmountDriveByLetter), then map its FRESULT to -1/0/1 (vfStatusToTriState).
@@ -12652,7 +12652,7 @@ extern "C" void dispatchSecondStatusCallback(u32 status) {
 #pragma dont_inline on
 extern "C" s32 checkCardUnmountFail(s8 slot) {
     /* Normalize the slot status to -1, 0, or 1. */
-    s32 temp_r3 = fn_800B76E8(slot);
+    s32 temp_r3 = unmountDriveChecked(slot);
     s32 result;
     if (temp_r3 == -1) {
         result = -1;
@@ -12719,7 +12719,7 @@ extern "C" s32 pfkDeleteSemaphore(s32 semaphore) {
 
 extern "C" void OSReport(const char *, ...);
 extern "C" s32 OSWaitSemaphore(void *);
-extern "C" s32 fn_800B76E8(s8);
+extern "C" s32 unmountDriveChecked(s8);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" const char lbl_8031B24C[];
@@ -13520,7 +13520,7 @@ extern "C" s32 NANDInit(void);
 extern "C" s32 NANDGetCurrentDir(char *);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
-extern "C" s32 fn_800B76E8(s8);
+extern "C" s32 unmountDriveChecked(s8);
 extern "C" s32 fn_800B94D4(void *object, s32 value) {
     /* Construct an object: install vtable lbl_802F31F8 at +0 and store value at +4. */
     *(s32 *)((u8 *)object + 4) = value;

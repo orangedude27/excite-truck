@@ -604,7 +604,7 @@ extern "C" char s_nandCurrentDir[];
 extern "C" s32 VFiPFSD_lread(s32, s32, s32, s32, s32 *);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
-extern "C" s32 fn_800B76E8(s8);
+extern "C" s32 unmountDriveChecked(s8);
 extern "C" s32 strNCmpWide(u16 *, u16 *, s32);
 extern "C" s32 divideWidth(s32, u16 *, s16 *);
 
@@ -6249,8 +6249,8 @@ extern "C" s32 initVfiP(s32 flags, s32 callback);
 #pragma dont_inline reset
 
 extern "C" s32 unmountDriveByLetter(s8, s32);
-#pragma dont_inline fn_800B76E8
-extern "C" s32 fn_800B76E8(s8 drive);
+#pragma dont_inline unmountDriveChecked
+extern "C" s32 unmountDriveChecked(s8 drive);
 
 
 extern "C" void initVolumeLock(void *state);
@@ -6312,7 +6312,7 @@ extern "C" s32 pfkDeleteSemaphore(s32 semaphore);
 
 extern "C" void OSReport(const char *, ...);
 extern "C" s32 OSWaitSemaphore(void *);
-extern "C" s32 fn_800B76E8(s8);
+extern "C" s32 unmountDriveChecked(s8);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" const char lbl_8031B24C[];
@@ -6389,7 +6389,7 @@ extern "C" s32 NANDInit(void);
 extern "C" s32 NANDGetCurrentDir(char *);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
-extern "C" s32 fn_800B76E8(s8);
+extern "C" s32 unmountDriveChecked(s8);
 
 extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1);
 
