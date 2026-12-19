@@ -211,40 +211,40 @@ extern f32 sViewCenterY;
 #pragma push
 #pragma scheduling invalid_target
 #pragma fp_contract on
-void drawUiPointerPicture(void)
+/* Draws the UI pointer picture at the pointer's screen position, centered to view coordinates, when a widget is pressed/hovered or the pointer art id is set. */ void drawUiPointerPicture(void)
 {
-  u8 scratch[0x30];
-  s32 temp_r31;
-  f32 a;
-  f32 *new_var;
-  f32 b;
+  u8 viewMatrix[0x30];
+  s32 widgetHandle;
+  f32 x;
+  f32 *xPtr;
+  f32 y;
   if (sPrimaryUiGroup != 0)
   {
-    temp_r31 = UiMenuGroup_QueryPressedOrHovered(sPrimaryUiGroup);
+    widgetHandle = UiMenuGroup_QueryPressedOrHovered(sPrimaryUiGroup);
   }
   else
   {
-    temp_r31 = 0;
+    widgetHandle = 0;
   }
-  if ((temp_r31 == 0) && (lbl_8055EF7C == 0))
+  if ((widgetHandle == 0) && (lbl_8055EF7C == 0))
   {
     goto done;
   }
   setCameraProjection(lbl_80563468, lbl_8056346C, lbl_80563470);
-  initDefaultViewMatrix(scratch);
-  DrawList_loadMatrix(scratch);
-  a = (f32)(sPointerScreenX ^ 0x80000000u);
-  a -= sViewCenterX;
-  b = (f32)(sPointerScreenY ^ 0x80000000u);
-  new_var = &a;
-  b = sViewCenterY - b;
-  if (temp_r31 != 0)
+  initDefaultViewMatrix(viewMatrix);
+  DrawList_loadMatrix(viewMatrix);
+  x = (f32)(sPointerScreenX ^ 0x80000000u);
+  x -= sViewCenterX;
+  y = (f32)(sPointerScreenY ^ 0x80000000u);
+  xPtr = &x;
+  y = sViewCenterY - y;
+  if (widgetHandle != 0)
   {
-    gxDrawPictureAt(temp_r31, 0, a, b, lbl_80563458);
+    gxDrawPictureAt(widgetHandle, 0, x, y, lbl_80563458);
   }
   else
   {
-    gxDrawPictureAt(lbl_8055EF7C, 0, *new_var, b, lbl_80563458);
+    gxDrawPictureAt(lbl_8055EF7C, 0, *xPtr, y, lbl_80563458);
   }
   done:
   ;
