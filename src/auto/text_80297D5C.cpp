@@ -2377,7 +2377,7 @@ extern "C" void fn_8029B43C(void*, void*, unsigned char, float, float, float, fl
 #pragma use_lmw_stmw off
 extern "C" void fn_8029B824(void *arg0)
 {
-  int value;
+  unsigned int value;
   char *item;
   int i;
   char *entry;
@@ -2415,7 +2415,7 @@ extern "C" void fn_8029B824(void *arg0)
         scratch[6] = x;
         scratch[1] = y;
         scratch[5] = z;
-        fn_8029B43C(arg0, entry, *((unsigned char *) (entry + 0x34)), scale, az, y, x, (*((float *) (item + 0x0C))) * scale);
+        fn_8029B43C(arg0, entry, *((unsigned char *) (entry + 0x34)), scale, az, y, scratch[6], (*((float *) (item + 0x0C))) * scale);
         ++j;
       }
 
@@ -2492,7 +2492,8 @@ extern "C" void tickBackfireManager(void* backfireMan) {
 extern "C" void *getTrackNote(void *, int);
 extern "C" int lbl_802FA9F0[];
 extern float lbl_805645C4;
-#pragma scheduling invalid_target
+#pragma push
+#pragma opt_dead_code off
 extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     struct Args {
         int index;
@@ -2506,7 +2507,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     int size;
     void *info;
     int value;
-    int flag;
+    u32 flag;
 
     if (((const Args *)arg1)->index < 0)
         return;
@@ -2515,7 +2516,9 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     if (index >= count)
         return;
     record = (char *)arg0 + index * 0x14;
-    switch (*(volatile unsigned int *)(record + 4) & 0xF) {
+    flag = *(u32 *)(record + 4) & 0xF;
+    enum State { kWait = 1, kBig = 0x80000000U };
+    switch ((State)flag) {
     case 1:
         info = getNoteTrack(index);
         index = ((const Args *)arg1)->index;
@@ -2538,9 +2541,11 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
             value = ((const Args *)arg1)->value % size;
             *(int *)(record + 0x14) = (int)getTrackNote(info, value);
         }
+        break;
+    default:
+        break;
     }
 }
-#pragma scheduling invalid_target
 /* Advance one 0x14-byte behaviour record in 'mgr' (record 'recordIndex'). 'update' == 0
    resets the record's state and clears its item pointer; otherwise a state-3 record becomes 1
    and a state-2 record waits out its cooldown before picking a pseudo-random item from the
@@ -2769,16 +2774,12 @@ extern "C" void createTorchFireEffect(void *effectOut) {
 }
 #pragma scheduling on
 int fn_8029BFF8(void* payload) {
-#define backfireTable gBackfireMan
-#define updateBackfireRecord fn_8029BA94
     /* Per-frame backfire event handler registered for event type 4 by the
      * BackfireMan constructor: interpret the payload as a backfire request and
      * apply it to the matching record of the global backfire table, then report
      * the 16 payload bytes consumed. */
-    updateBackfireRecord(backfireTable, payload);
+    fn_8029BA94(gBackfireMan, payload);
     return 0x10;
-#undef updateBackfireRecord
-#undef backfireTable
 }
 
 extern void* gBoostFireEffects;
