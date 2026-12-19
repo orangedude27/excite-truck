@@ -29,7 +29,7 @@ extern f32 lbl_8055F164;
 extern f32 gSpotterVolume;
 extern f32 lbl_8055F16C;
 extern f32 gTireVolume;
-extern f32 lbl_8055F174;
+extern f32 gVideoVolume;
 extern s32 lbl_8055F178;
 extern s32 lbl_8055F17C;
 extern s32 lbl_8055BB70;
@@ -60,8 +60,8 @@ void initSoundOptions(void) {
     SetSoundQuality(lbl_8055F17C);
     gTireVolume = lbl_80563738;
     LoadFloatOption(4, "tire_volume", &gTireVolume);
-    lbl_8055F174 = lbl_80563738;
-    LoadFloatOption(4, "video_volume", &lbl_8055F174);
+    gVideoVolume = lbl_80563738;
+    LoadFloatOption(4, "video_volume", &gVideoVolume);
     lbl_8055F178 = 1;
     LoadIntOptionValue(4, "race_music_enabled", &lbl_8055F178);
 }
@@ -168,7 +168,7 @@ void fn_8023CC84(char *arg0) {
     fr.obj.a70[5] = (s32)fr.obj.a98;
     fr.obj.a70[6] = (s32)&gSpotterVolume;
     fr.obj.a70[7] = (s32)&gTireVolume;
-    fr.obj.a70[8] = (s32)&lbl_8055F174;
+    fr.obj.a70[8] = (s32)&gVideoVolume;
     fr.obj.a70[9] = 0;
     if (fr.obj.a70[9] != 0) {
         *(u8 *)((char *)fr.obj.a70[9] + 0x34) = 1;
@@ -222,7 +222,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[14] = 0;
     fr.big[15] = (s32)p4c;
     fr.big[16] = 9;
-    fr.big[17] = (s32)&lbl_8055F174;
+    fr.big[17] = (s32)&gVideoVolume;
     fr.big[18] = *(s32 *)&fr.fl[9];
     fr.big[19] = *(s32 *)&fr.fl[8];
     fr.big[20] = (s32)pb8;
@@ -307,7 +307,7 @@ void fn_8023CC84(char *arg0) {
     setBoolOption(4, lbl_803414D0, lbl_8055F160);
     setFloatOption(4, lbl_803414D0 + 0x20, gSpotterVolume);
     setFloatOption(4, lbl_803414D0 + 0x40, gTireVolume);
-    setFloatOption(4, lbl_803414D0 + 0x4C, lbl_8055F174);
+    setFloatOption(4, lbl_803414D0 + 0x4C, gVideoVolume);
     setIntOption(4, lbl_803414D0 + 0x5C, lbl_8055F178);
     stringListDestroy(fr.obj.a48, -1);
     fr.obj.a5c = (s32)gSoundOptionsVTable;
