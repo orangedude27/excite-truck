@@ -1591,17 +1591,11 @@ void startReplayPlayback(void);
 void setArenaEventReplayFlag(void);
 void pauseStatManagerIfAllowed(void);
 void startCutsceneReplayPlayback(void) {
-#define StartReplayPlayback startReplayPlayback
-#define SetReplayFlag       setArenaEventReplayFlag
-#define PauseStatManager    pauseStatManagerIfAllowed
     /* Begin cutscene replay playback: post the start message, set the
      * replay-active flag and enter playback, then pause the stat manager. */
-    StartReplayPlayback();
-    SetReplayFlag();
-    PauseStatManager();
-#undef StartReplayPlayback
-#undef SetReplayFlag
-#undef PauseStatManager
+    startReplayPlayback();
+    setArenaEventReplayFlag();
+    pauseStatManagerIfAllowed();
 }
 
 void endReplayPlayback(void);
