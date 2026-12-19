@@ -28,7 +28,7 @@ extern u8 lbl_80320474[];
 extern u8 lbl_80320570[];
 extern u8 lbl_80320688[];
 #pragma pop
-extern "C" void* fn_800D4F98(void* pList, void* pTransform);
+extern "C" void* searchAnimationLinkList(void* pList, void* pTransform);
 
 extern "C" void GetVtxPos__Q34nw4r3lyt4PaneCFv(void* this_);
 extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(
@@ -82,7 +82,7 @@ extern "C" void* FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTrans
     void* result;
     void* pBind;
 
-    result = fn_800D4F98(&((u8*)this_)[0x1C], pAnimTrans);
+    result = searchAnimationLinkList(&((u8*)this_)[0x1C], pAnimTrans);
     if (result != NULL) {
         return result;
     }

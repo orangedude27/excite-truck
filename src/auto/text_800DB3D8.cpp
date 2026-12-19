@@ -141,7 +141,7 @@ extern "C" void GXSetTevSwapMode(u32, u32, u32);
 extern "C" void GXSetTevSwapModeTable(u32, u32, u32, u32, u32);
 extern "C" f32 SinFIdx__Q24nw4r4mathFf(f32);
 
-extern "C" void fn_800D4F98(void *);
+extern "C" void searchAnimationLinkList(void *);
 extern "C" f32 lbl_80560E8C;
 extern "C" f32 lbl_80560E88;
 extern "C" f32 lbl_80560E90;
@@ -3421,7 +3421,7 @@ extern "C" void fn_800DB1E0(char* material) {
     /* Material::FindAnimationLink thunk: advance from the Material to its
      * animation-link list (ut::detail::LinkListImpl at +0x18) and forward to
      * the circular-list search by animation transform. */
-    fn_800D4F98(material + 0x18);
+    searchAnimationLinkList(material + 0x18);
 }
 
 extern "C" void fn_800DB1E8(void *obj, void *unused, s32 flag) {
@@ -3491,7 +3491,7 @@ extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f
 }
 #pragma opt_propagation reset
 extern "C" s32 fn_80128668();
-extern "C" void fn_800D4F98(void*);
+extern "C" void searchAnimationLinkList(void*);
 extern "C" s32 fn_800DB398(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree
      * when deleting, then return it. */
@@ -3608,6 +3608,10 @@ extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *self, s32 del) {
 extern "C" const char lbl_8031FF90[];
 extern "C" const char lbl_80320250[];
 extern "C" const char lbl_8032022C[];
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane(void* arg0, void* arg1) {
     register void* iterator = (u8*)arg0 + 0x14;
     register const char* messages = &lbl_8031FF90[0];
@@ -3624,7 +3628,7 @@ extern "C" void AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane(void* arg0, 
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((u8*)parent + 0x10, &slot, (u8*)child + 4);
     *(void**)((u8*)child + 0xC) = parent;
 }
-
+#pragma pop
 extern "C" void fn_800DB76C(f32 *out, void *self, f32 *arg2) {
     struct VR2 {
         f32 y;
@@ -4170,7 +4174,7 @@ extern "C" void* FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTrans
         virtual void unknown0x1C();
         virtual void* FindAnimationLink(void* pAnimTransform);
     };
-    void* link = ((void*(*)(void*, void*))fn_800D4F98)((u8*)pane + 0x1C, pAnimTransform);
+    void* link = ((void*(*)(void*, void*))searchAnimationLinkList)((u8*)pane + 0x1C, pAnimTransform);
     if (link != 0) return link;
     Material* material = *(Material**)((u8*)pane + 0x28);
     if (material != 0) {
@@ -4205,7 +4209,7 @@ extern "C" void SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTrans
         virtual void d19();
        virtual void setRecursive(void *, u32, u32);
     };
-    void *animLink = ((void *(*)(void *))fn_800D4F98)((u8 *)self + 0x1C);
+    void *animLink = ((void *(*)(void *))searchAnimationLinkList)((u8 *)self + 0x1C);
     if (animLink != 0) {
         u32 leadingZeros = __cntlzw((u32)enable);
         s32 disabled = leadingZeros / 0x20;

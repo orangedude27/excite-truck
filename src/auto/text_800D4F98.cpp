@@ -4896,7 +4896,7 @@ extern "C" const char lbl_8031F1A8[];
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2)
+extern "C" void *searchAnimationLinkList(void *arg0, u32 arg1, u32 arg2)
 {
   static char s_lyt_anim_file[0x2B0] = "lyt_animation.cpp";
   u32 sentinel;

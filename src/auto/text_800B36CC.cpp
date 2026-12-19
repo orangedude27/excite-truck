@@ -22997,7 +22997,7 @@ extern "C" const char lbl_8031F1FC[];
 extern "C" const char lbl_8031F1D8[];
 extern "C" const char lbl_8031F1CC[];
 extern "C" const char lbl_8031F1A8[];
-extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2)
+extern "C" void *searchAnimationLinkList(void *arg0, u32 arg1, u32 arg2)
 {
   u32 sentinel;
   const char *file = lbl_8031EE58;
