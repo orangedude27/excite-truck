@@ -4283,7 +4283,7 @@ void fn_8006EC20(void) {
 #undef app_mem_free
 }
 
-void uusbEventCallback(s32 event, s32 status) {
+/* UUSB transport callback: forwards the signed close status of the device-close event (4) to dispatchShutdownCallback; all other events are ignored. */ void uusbEventCallback(s32 event, s32 status) {
     /* UUSB transport callback: only the device-close event (4) is handled; it forwards
        the signed close status to the shutdown-callback dispatcher dispatchShutdownCallback. */
     if (event != 4) {
