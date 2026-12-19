@@ -207,7 +207,7 @@ extern f32 lbl_80563468;
 extern f32 lbl_8056346C;
 extern f32 lbl_80563470;
 extern f32 sViewCenterX;
-extern f32 lbl_80563478;
+extern f32 sViewCenterY;
 #pragma push
 #pragma scheduling invalid_target
 #pragma fp_contract on
@@ -237,7 +237,7 @@ void drawUiPointerPicture(void)
   a -= sViewCenterX;
   b = (f32)(sPointerScreenY ^ 0x80000000u);
   new_var = &a;
-  b = lbl_80563478 - b;
+  b = sViewCenterY - b;
   if (temp_r31 != 0)
   {
     gxDrawPictureAt(temp_r31, 0, a, b, lbl_80563458);
