@@ -316,13 +316,14 @@ extern void sortSoeventClassTable(void);
 typedef struct { u8 first[0x14]; u8 second[0x10]; u8 third[4]; } Blk801D21C0;
 #pragma push
 #pragma dont_inline on
-#pragma opt_propagation off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_801D21C0(void) {
-    register u8 *base = lbl_803382A8;
     soeventClassCount = 0;
-    readSoeventValueFile(base + 0x14 - 0x14);
-    readSoeventValueFile(base + 0x14);
-    readSoeventValueFile(base + 0x24);
+    readSoeventValueFile("race.res/sobj.val");
+    readSoeventValueFile("trk_sobj.val");
+    readSoeventValueFile("trackwob.val");
     sortSoeventClassTable();
 }
 #pragma pop
