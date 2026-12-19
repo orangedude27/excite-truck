@@ -21883,7 +21883,7 @@ extern "C" s32 MapFile_Exists__Q26nw4hbm2dbFv(void);
 extern "C" s32 MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl(u32, u8 *, u32);
 #pragma push
 #pragma opt_strength_reduction off
-extern "C" void fn_800D1F7C(s32 *arg0, s32 arg1) {
+extern "C" void dbPrintStackTrace(s32 *arg0, s32 arg1) {
     u8 scratch[0x104];
     const Fn800D1F7CStringTable *messages =
         (const Fn800D1F7CStringTable *)lbl_8031E9D0;
@@ -21939,7 +21939,7 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
     if (debugConsoleHead != 0) {
         fn_800D3634(0);
     }
-    ((void (*)(s32 *))fn_800D1F7C)((s32 *)vlist);
+    ((void (*)(s32 *))dbPrintStackTrace)((s32 *)vlist);
     if (debugConsoleHead != 0) {
         Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(debugConsoleHead, strings + 0x60, file, line);
         Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void *)3, debugConsoleHead, msg, vlist);

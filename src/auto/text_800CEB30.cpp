@@ -5202,7 +5202,7 @@ extern "C" s32 MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl(u32, u8 *, u32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void fn_800D1F7C(s32 *arg0, s32 arg1) {
+extern "C" void dbPrintStackTrace(s32 *arg0, s32 arg1) {
     u8 scratch[0x104];
     u32 temp_r28;
     u32 var_r27;
@@ -5256,7 +5256,7 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
     if (debugConsoleHead != 0) {
         fn_800D3634(0);
     }
-    ((void (*)(s32 *))fn_800D1F7C)((s32 *)vlist);
+    ((void (*)(s32 *))dbPrintStackTrace)((s32 *)vlist);
     if (debugConsoleHead != 0) {
         Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(debugConsoleHead, strings + 0x60, file, line);
         Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void *)3, debugConsoleHead, msg, vlist);
