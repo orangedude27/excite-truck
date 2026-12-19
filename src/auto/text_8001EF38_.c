@@ -275,22 +275,23 @@ struct ValueNode_8001EFF0 {
 #pragma pop
 
 #pragma scheduling 603
-void fn_8001EFF0(void) {
+#pragma cplusplus on
+extern "C" void fn_8001EFF0(void) {
     struct L {
         s32 *res;
         s32 idx;
         char *base;
         s32 j;
-        VObj *child;
-        VObj *obj;
+        ValueNode_8001EFF0 *obj;
         s32 i;
         SrcCoef *p;
         u32 n;
+        ValueNode_8001EFF0 *child;
     } l;
 
-    l.n = 0;
     l.base = lbl_802FDE68;
     l.p = (SrcCoef*)(l.base + 0xC8);
+    l.n = 0;
     do {
         l.p->unk8 = getLocalizedText(l.p->unk4);
         l.n++;
@@ -299,29 +300,29 @@ void fn_8001EFF0(void) {
     sAchvValueFile = getQuietValueFile(l.base + 0x148);
     if (sAchvValueFile != 0) {
         l.p = (SrcCoef*)(l.base + 0xC8);
-        for (l.i = 0; (l.obj = ((VObj*)sAchvValueFile)->vt->getAt((VObj*)sAchvValueFile, l.i)) != NULL; l.i++) {
-            if (stricmp(l.obj->vt->getName(l.obj), l.base + 0x15C) == 0) {
-                l.idx = getCounterIndexByKey((char*)l.obj->vt->getAttr(l.obj, lbl_80558D5C));
+        for (l.i = 0; (l.obj = ((ValueNode_8001EFF0*)sAchvValueFile)->getAt(l.i)) != 0; l.i++) {
+            if (stricmp(l.obj->getName(), l.base + 0x15C) == 0) {
+                l.idx = getCounterIndexByKey((char*)l.obj->getAttr(lbl_80558D5C));
                 if (l.idx >= 0 && l.idx < 8) {
                     if ((u32)l.idx < 8) {
                         l.res = (s32*)operatorNew(8, l.base + 0x174);
-                        if (l.res != NULL) {
+                        if (l.res != 0) {
                             l.res[0] = 0;
                             l.res[1] = 0;
-                            for (l.j = 0; (l.child = l.obj->vt->getChild(l.obj, l.j)) != NULL; l.j++) {
-                                if (stricmp(l.child->vt->getName(l.child), lbl_80558D6C) == 0) {
+                            for (l.j = 0; (l.child = l.obj->getChild(l.j)) != 0; l.j++) {
+                                if (stricmp(l.child->getName(), lbl_80558D6C) == 0) {
                                     l.res[1]++;
                                 }
                             }
                             if (l.res[1] == 0) {
-                                Abend_Panic(lbl_802FE0FC, l.obj->vt->getName(l.obj));
+                                Abend_Panic(lbl_802FE0FC, l.obj->getName());
                             }
                             l.res[0] = (s32)operatorNewArray(l.res[1] * 8, lbl_802FE0EC);
                             l.res[1] = 0;
-                            for (l.j = 0; (l.child = l.obj->vt->getChild(l.obj, l.j)) != NULL; l.j++) {
-                                if (stricmp(l.child->vt->getName(l.child), lbl_80558D64) == 0) {
-                                    *(s32*)(l.res[0] + l.res[1] * 8) = l.child->vt->getAttr2(l.child, lbl_802FE0E0);
-                                    ((s32*)(l.res[0] + l.res[1] * 8))[1] = l.child->vt->getAttr(l.child, lbl_802FE0D4);
+                            for (l.j = 0; (l.child = l.obj->getChild(l.j)) != 0; l.j++) {
+                                if (stricmp(l.child->getName(), lbl_80558D64) == 0) {
+                                    *(s32*)(l.res[0] + l.res[1] * 8) = l.child->getAttr2(lbl_802FE0E0);
+                                    ((s32*)(l.res[0] + l.res[1] * 8))[1] = l.child->getAttr(lbl_802FE0D4);
                                     l.res[1]++;
                                 }
                             }
@@ -329,8 +330,8 @@ void fn_8001EFF0(void) {
                         l.p[l.idx].unkC = l.res;
                     }
                 } else {
-                    s32 name = l.obj->vt->getAttr(l.obj, lbl_80558D5C);
-                    Abend_Log(l.base + 0x188, l.obj->vt->getName(l.obj), name);
+                    s32 name = l.obj->getAttr(lbl_80558D5C);
+                    Abend_Log(l.base + 0x188, l.obj->getName(), name);
                 }
             }
         }
@@ -775,7 +776,7 @@ int __repair_phase_arg0;
 extern s32 getOverlayFadeValue(void);
 // TRUE when the race manager's state field at +0xDB0 is clear (no physics step
 // or transition in progress) — the gate that allows achievements to be recorded.
-s32 canRecordAchievements(void) {
+/* True while the overlay fade is fully cleared (0), i.e. gameplay is live and achievement counters may be updated. */ s32 canRecordAchievements(void) {
     return getOverlayFadeValue() == 0;
 }
 
