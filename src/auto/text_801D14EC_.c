@@ -17,7 +17,7 @@ typedef struct {
     Rec801D rec[8];
 } Obj801D;
 extern unsigned char *gCarTable[];
-extern float lbl_80562A58, lbl_80562A6C, lbl_80562A70, lbl_80562A74, lbl_80562A78, lbl_80562A7C, lbl_80562A80, lbl_80562A84, lbl_80562A88, lbl_80562A8C;
+extern float sEngineZero, lbl_80562A6C, lbl_80562A70, lbl_80562A74, lbl_80562A78, lbl_80562A7C, lbl_80562A80, lbl_80562A84, lbl_80562A88, lbl_80562A8C;
 extern int getAbs(int);
 #pragma scheduling invalid_target
 extern char lbl_80338238[];
@@ -35,7 +35,7 @@ void createCarelemgrSecond(void) {
 }
 #pragma scheduling on
 
-extern float lbl_80562A58;
+extern float sEngineZero;
 void fn_801D1540();
 /* Tail-call trampoline into fn_801D1540. */
 void fn_801D153C(void) {
@@ -89,7 +89,7 @@ void fn_801D1540(Obj801D *p, int idx)
     float t;
     float u;
     float z;
-    float zero = lbl_80562A58;
+    float zero = sEngineZero;
     float dscale = lbl_80562A68;
     float cscale = lbl_80562A64;
     float last = lbl_80562A60;
@@ -195,7 +195,7 @@ void fn_801D1540(Obj801D *p, int idx)
 /* Resets the dynamic state of a car-engine sound object (the Obj801D header
  * at offsets 0x00-0x1C) to zero/zero-float, leaving its curve tables intact. */
 void resetCarEngineSoundState(int obj, int idx) {
-    float zero = lbl_80562A58;
+    float zero = sEngineZero;
     *(int *)((char *)obj + 0x10) = 0;
     *(float *)obj = zero;
     *(float *)((char *)obj + 4) = zero;
@@ -378,7 +378,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D1AB4(long self, long shouldDe
 }
 
 extern int gCarStateRecords;
-extern float lbl_80562A58;
+extern float sEngineZero;
 extern int freeNewArrayBlock(int);
 /* Free the car-element array (allocated with a 0x10-byte header before the pointer) and clear its global. */
 /* Free the car-element array (header 0x10 bytes before the pointer) and clear the global. */ void freeCarStateRecords(void) {
@@ -395,7 +395,7 @@ void fn_801D1B44(void) {
 
 extern int activeCarCount;
 extern int lbl_8055ABD8;
-extern float lbl_80562A58;
+extern float sEngineZero;
 void fn_801D183C(int, int);
 void fn_801D153C(void);
 int operatorNewArray(int, int *);
