@@ -1,6 +1,6 @@
 // voicesnd — voice sounds (SndVoice::Set3D, VoiceSoundMixer, sounds.val).
 // Recovered TU window 0x8020A6AC..0x8020BCB8+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_8020BCB8 (+ .ctors slot 0x802ED390) remains in
+// Static-init thunk initStaticSentinelRecord (+ .ctors slot 0x802ED390) remains in
 // auto/text_8020BCB8_.c pending a promotion pass.
 extern void *spuChannelAllocate(int);
 extern void fn_802E6ABC(int);
