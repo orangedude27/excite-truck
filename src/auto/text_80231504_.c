@@ -487,6 +487,7 @@ void fn_80231ADC(void) {
 #pragma scheduling invalid_target
 void fn_80231AF0(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
     register char *curText;
+    s32 off;
     f32 spC;
     f32 sp8;
     f32 half;
@@ -511,7 +512,7 @@ void fn_80231AF0(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 
                 Fn80231AF0_Entry *e;
                 const char *name = *(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
                 if (strcollThunk(curText + 1, name, strlen(name)) == 0) {
-                    e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
+                    e = &((Fn80231AF0_Table *)gArtSetRecords)->entries[i];
                     if (e->unkC != 0) {
                         f32 r = w / getPictureHeight(e->unkC, e->unk10);
                         f32 t = r * getPictureWidth(e->unkC, e->unk10);
@@ -519,7 +520,7 @@ void fn_80231AF0(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 
                     } else {
                         adv = w * e->scale;
                     }
-                    skip = strlen(((Fn80231AF0_Table *)gArtSetRecords)->entries[i].name) + 1;
+                    skip = strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + (u32)i * 0x1C)) + 1;
                     goto have;
                 }
                 eo += 0x1C;
@@ -626,68 +627,75 @@ extern void beginTextDrawWithColorEx(s32 *, s32, s32);
 extern void endTextDrawPass(void);
 extern void drawGlyphQuad(void *, s32, f32, f32, f32, f32, f32, f32);
 #pragma opt_peephole off
-void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5)
+void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 drawFlags, f32 x, f32 y, f32 scale, f32 z, f32 alpha, f32 extraSpacing)
 {
-  s32 sp14;
-  f32 sp10;
-  f32 spC;
-  s32 sp8;
-  f32 temp_f31;
-  f32 rate;
-  f32 tmpRate;
-  s32 var_r31;
-  s32 temp_r30;
-  u8 *var_r29;
-  s32 var_r5;
-  sp8 = (s32) arg0;
-  spC = farg0;
-  sp10 = farg1;
-  sp14 = arg2;
-  *(s8 *)&lbl_8055F074 = arg2 == 0xFF000000;
-  ((void (*)(u8 **, u8 **)) fn_80232024)((u8 **) (&sp8), (u8 **) (&sp14));
-  var_r31 = 1;
-  if ((*((u32 *) (((u8 *) arg1) + 8))) != 0)
-  {
-    var_r31 = 2;
-  }
-  rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
-  tmpRate = ((f32) ((u8 *) arg1)[4]) * farg2;
-  temp_f31 = tmpRate * rate;
-  applyTextAlignmentOffset((u8 *) sp8, (u8 *) arg1, &spC, &sp10, arg3, farg2, farg4);
-  while (var_r31 > (0 * 0))
-  {
-    var_r5 = sp14;
-    temp_r30 = var_r31 == 2;
-    var_r29 = (u8 *) arg1;
-    if (temp_r30 != 0)
+    /* Draw one line of text: skip the leading marker byte, apply the TEXT_ALIGN_*
+     * alignment offset to the pen point, then run the line-layout callback
+     * (lbl_8055B9A8) once per pass — the main pass with the font itself, plus a
+     * second outline pass with the merged color (fn_80231718) and the font's
+     * secondary font set (font[8]) when it has one. After each pass, draw the
+     * queued picture records (fn_80231780) or clear them (outline pass). */
+    s32 textColor;
+    f32 penY;
+    f32 penX;
+    s32 textPtr;
+    f32 scaledHeight;
+    f32 rate;
+    f32 tmpRate;
+    s32 passCount;
+    s32 isOutlinePass;
+    u8 *targetFont;
+    s32 drawColor;
+    textPtr = (s32) textBytes;
+    penX = x;
+    penY = y;
+    textColor = color;
+    /* Opaque-black lines expand glyph quads by half during the coordinate transform. */
+    *(s8 *)&lbl_8055F074 = color == 0xFF000000;
+    ((void (*)(u8 **, u8 **)) fn_80232024)((u8 **) (&textPtr), (u8 **) (&textColor));
+    passCount = 1;
+    if ((*((u32 *) (((u8 *) fontId) + 8))) != 0)
     {
-      var_r29 = *((u8 **) (((u8 *) arg1) + 8));
-      var_r5 = fn_80231718(var_r5);
-    }
-    if (arg4 != 0)
-    {
-      beginTextDrawWithColorEx((s32 *) var_r29, arg4, var_r5);
-    }
-    else
-    {
-      beginTextDrawWithColor((s32 *) var_r29, var_r5);
+        passCount = 2;
     }
     rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
+    tmpRate = ((f32) ((u8 *) fontId)[4]) * scale;
+    scaledHeight = tmpRate * rate;
+    applyTextAlignmentOffset((u8 *) textPtr, (u8 *) fontId, &penX, &penY, alignFlags, scale, alpha);
+    while (passCount > 0)
     {
-      f32 rateProduct = farg2 * rate;
-      ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32)) lbl_8055B9A8)((u8 *) sp8, var_r29, spC, sp10, farg3, temp_f31, rateProduct, farg4, farg5);
+        drawColor = textColor;
+        isOutlinePass = passCount == 2;
+        targetFont = (u8 *) fontId;
+        if (isOutlinePass != 0)
+        {
+            targetFont = *((u8 **) (((u8 *) fontId) + 8));
+            drawColor = fn_80231718(drawColor);
+        }
+        if (drawFlags != 0)
+        {
+            beginTextDrawWithColorEx((s32 *) targetFont, drawFlags, drawColor);
+        }
+        else
+        {
+            beginTextDrawWithColor((s32 *) targetFont, drawColor);
+        }
+        rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
+        {
+            f32 rateProduct = scale * rate;
+            ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32)) lbl_8055B9A8)((u8 *) textPtr, targetFont, penX, penY, z, scaledHeight, rateProduct, alpha, extraSpacing);
+        }
+        endTextDrawPass();
+        if (isOutlinePass != 0)
+        {
+            fn_80231ADC();
+        }
+        else
+        {
+            fn_80231780((void *) drawFlags);
+        }
+        passCount -= 1;
     }
-    endTextDrawPass();
-    if (temp_r30 != 0)
-    {
-      fn_80231ADC();
-    }
-    else
-    {
-      fn_80231780((void *) arg4);
-    }
-    var_r31 -= 1;
-  }
 }
 
 /* Allocate and clear the 0x16C-byte gText font-tracker cache (gTexBlockCache); panic with the double-init message if one is already allocated. */ void initTextFontTracker(void) {
@@ -942,6 +950,7 @@ void fn_80232930(void) {
 f32 getTextWidth(s32 font, char *text, f32 extra) {
     register f32 height;
     register f32 width;
+    register f32 scale = extra;
     f64 escapeWidth;
     f32 escapeScale;
     register s32 index;
@@ -959,12 +968,12 @@ f32 getTextWidth(s32 font, char *text, f32 extra) {
     u8 first;
 
     if (text == NULL) {
-        return lbl_8056368C;
+        return 0.0f;
     }
 
-    width = lbl_8056368C;
+    width = 0.0f;
     index = 0;
-    height = width;
+    height = 0.0f;
     strlen(text);
     recordCount = (u8 *)(&((s32 *)gArtSetRecords)[1]);
     goto char_test;
@@ -1021,7 +1030,7 @@ match:
 char_test:
     if ((s8)*(volatile u8 *)(text + index) != 0) goto char_body;
 
-    height *= extra;
+    height *= scale;
     return (width + height) * *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
 }
 /* Return a font's height byte (stored at offset 4), used as the glyph size for text layout and scaling. */
@@ -1583,7 +1592,6 @@ f32 fn_8023400C(s32 arg0) {
     register s32 tokenIndex;
     register s32 tokenOffset;
     u8 *character;
-    const char *token;
     register u8 *next;
     register u8 *entry;
     register u8 *glyphs;
@@ -1607,9 +1615,11 @@ char_body:
     escapeScale = (f32)*(u8 *)(font + 4);
 
     if ((s8)*(volatile u8 *)(text + index) == '\\') {
-        character = (u8 *)text + index + 1;
+        u8 *temp;
+        temp = (u8 *)text + index + 1;
+        character = temp;
         for (tokenIndex = 0, tokenOffset = 0; tokenIndex < *(s32 *)recordCount; tokenOffset += 0x1C, tokenIndex++) {
-            token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
+            const char *token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
             if (strcollThunk((const char *)character, token, strlen(token)) == 0) {
                 entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
                 if (*(s32 *)(entry + 0xC) != 0) {
