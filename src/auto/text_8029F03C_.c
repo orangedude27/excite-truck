@@ -868,7 +868,6 @@ extern float lbl_805646C4;
 extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
-#pragma scheduling 603
 #pragma cplusplus off
 void emitEffectParticles(void *arg0, EffectEventParams *params) {
     struct Result {
@@ -879,17 +878,17 @@ void emitEffectParticles(void *arg0, EffectEventParams *params) {
     float b[3];
     float a0, a1, a2;
     float b0, b1, b2;
-    unsigned char flag;
     int i;
+    unsigned char flag;
 
     fn_802A0098(&out, arg0, params);
     for (i = 0; i < out.count; i++) {
         a2 = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
         a1 = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
         a0 = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
-        a[0] = a0;
         a[1] = a1;
         a[2] = a2;
+        a[0] = a0;
 
         b2 = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
         b1 = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
