@@ -212,7 +212,7 @@ typedef struct AIDriver {
     float speedScale;          /* +0x2F0 */
     float maxSlotCount;        /* +0x2F4 */
     unsigned char pad2F8[0x004];
-    unsigned char unk2FC;      /* +0x2FC */
+    unsigned char assignedCarId; /* +0x2FC */
     unsigned char unk2FD;      /* +0x2FD */
     unsigned char pad2FE[0x002];
     int unk300;                /* +0x300 */
