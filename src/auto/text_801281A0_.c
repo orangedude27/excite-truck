@@ -924,12 +924,12 @@ void fn_801290CC(void *arena, void *block) {
     return block;
 }
 
-extern char lbl_8032A498[];
+extern char sLiteAllocatorUsageMsg[];
 #pragma scheduling invalid_target
 void fn_80129138(void *allocator) {
     /* Log the lite allocator's usage ("using <used>K/<total>K"), converting
      * its byte counters at +8 and +0xC to KiB. */
-    Abend_Log(lbl_8032A498,
+    Abend_Log(sLiteAllocatorUsageMsg,
         (void *)(*(s32 *)((u8 *)allocator + 8) / 1024),
         (void *)(*(s32 *)((u8 *)allocator + 0xC) / 1024));
 }
