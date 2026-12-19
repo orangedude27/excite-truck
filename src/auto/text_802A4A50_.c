@@ -93,7 +93,7 @@ s32 destroyEffect(void);
 s32 destroySnowSystem(s32, s32);
 void *destroyRainSystem(void *, s32);
 s32 getRecordEntryCount(void);
-s32 fn_802A5384(s32);
+s32 spawnWeatherSystem(s32);
 void fn_802A53B0(void *, s32);
 s32 registerCarCallback(void *);
 s32 collectMistChildItems(void);
@@ -204,7 +204,7 @@ extern "C" void initWeatherResources(void) {
     };
     u8 *stringBase = lbl_80349BF0;
     s32 weatherState = (s32)getWeatherState();
-    if (getRecordEntryCount() == 1) fn_802A5384(weatherState);
+    if (getRecordEntryCount() == 1) spawnWeatherSystem(weatherState);
     registerCarCallback((void *)fn_802A53B0);
     collectMistChildItems();
     snowQuadTexture = RegisterTextureByName((char *)stringBase + 0x28, 0);
@@ -566,7 +566,7 @@ void *fn_802A5AE8(void *, s32, s32);
 void spawnRainSystem(f32);
 #define SpawnRainSystem spawnRainSystem /* creates the "rain system" effect (resource 0x44) */
 #define SpawnSnowSystem createSnowSystem /* creates the "snow system" effect (resource 0xBC) */
-s32 fn_802A5384(s32 modePtr) {
+s32 spawnWeatherSystem(s32 modePtr) {
     /* Select a weather effect from the mode at `modePtr`: 1 spawns the rain
      * system, 2 the snow system; any other value does nothing. */
     s32 mode = *(s32 *)modePtr;
