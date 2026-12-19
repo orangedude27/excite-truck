@@ -54,7 +54,7 @@ extern void *gPathManInstance;
 extern void *fn_801D9F28(void);
 extern int fn_801D9CC4(int);
 extern void initTableCatalog(int, int);
-extern char *fn_801DA03C(int, int);
+extern char *catalogEntryName(int, int);
 extern float sampleBaseGroundHeight(int, int, int);
 extern int attachObjectToNamedEmitters(unsigned char *, int);
 extern char lbl_8055ADA0;
@@ -109,7 +109,7 @@ copied:
     record[0x19] = 0;
     i = 0;
     for (;;) {
-        text = fn_801DA03C(*(int *)(record + 0x28), i++);
+        text = catalogEntryName(*(int *)(record + 0x28), i++);
         if (text == 0)
             break;
         if (strstr(text, &lbl_8055ADA8) != 0) {
@@ -120,8 +120,8 @@ copied:
     record[0x18] = record[0x19];
     flag = record[0x19];
     if (flag != 0) {
-        *(float *)(record + 0x1C) = lbl_80562B50;
-        record[0x10] = 0;
+        *(float *)(record + 0x1C) = 1.0f;
+        *(volatile unsigned char *)(record + 0x10) = 0;
     } else {
         zero[0] = flag;
         zero[2] = flag;
@@ -130,7 +130,7 @@ copied:
         *(float *)(record + 0x14) = (*(float *)&zero[1]) - result;
         goto finished;
     }
-    *(float *)(record + 0x14) = f32Zero2;
+    *(float *)(record + 0x14) = 0.0f;
 finished:
     attachObjectToNamedEmitters(name, value);
 }
@@ -172,7 +172,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
     }
     result = 0;
     if (count > 0) {
-        s32 c2;
+        unsigned char c2;
         int len;
         unsigned char *dst;
         unsigned char *src;
@@ -198,7 +198,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
             *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, lbl_8033924C);
         }
         for (i = 0; i < count; i++) {
-            (*(void ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[i];
+            (*(char ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[i];
         }
     }
     return result;
@@ -430,7 +430,7 @@ extern int sscanf(const char *, const char *, ...);
 extern void DBPrintf_8013B490(const char *, ...);
 extern char lbl_8055ADB8;
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling on
 int fn_801DB13C(void *arg0, const char *arg1) {
     char key[64];
     char text[64];
