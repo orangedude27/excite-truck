@@ -5,7 +5,7 @@ extern void *sParticleDtorRecord;
 extern int sParticleIdSentinel;
 void fn_8000D838(void *);
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
-void fn_801C1070(void) {
+void initParticleDtorAndIdSentinel(void) {
 #define s_initRecord sParticleDtorRecord
 #define s_value      sParticleIdSentinel
     fn_8000D838(&s_initRecord);
@@ -15,5 +15,5 @@ void fn_801C1070(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801C1070_0)(void) = fn_801C1070;
+__declspec(section ".ctors") void (* const _ctor_fn_801C1070_0)(void) = initParticleDtorAndIdSentinel;
 #pragma force_active reset
