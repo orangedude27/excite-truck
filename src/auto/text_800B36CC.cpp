@@ -9001,7 +9001,7 @@ extern "C" s32 vfUpdateMountState(void *);
 #define FN786C_RET s32
 extern "C" FN786C_RET vfWriteComplete(void *);
 /* Close one of a volume's file handles - the work behind the public close,
- * which runs here on the file thread (fn_800B74E0) and answers 0 or -1.
+ * which runs here on the file thread (vfFileAlarmCloseHandler) and answers 0 or -1.
  *
  * The volume is taken from the handle's stream and locked for the whole
  * operation; vfUpdateMountState first carries out any mount or unmount waiting on it
@@ -12280,7 +12280,7 @@ extern "C" s32 detachDriveMasked(s8 drive) {
 #pragma dont_inline reset
 
 extern "C" void* VFiPFFILE_p_fclose(void*);
-extern "C" void fn_800B74E0(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void vfFileAlarmCloseHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     /* File-thread alarm callback: the alarm pointer doubles as the file handle
        to close; fold the close result into vfStatusToMask's 0/-1 status mask. */
@@ -12544,7 +12544,7 @@ extern "C" s32 detachDriveSlot(s8 slotChar) {
 
 extern "C" s32 vfCloseFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B74E0)();
+    s32 value = ((s32 (*)(void))vfFileAlarmCloseHandler)();
     return (-value | value) >> 31;
 }
 

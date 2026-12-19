@@ -2723,7 +2723,7 @@ extern "C" s32 detachDriveMasked(s8 driveLetter) {
 #pragma dont_inline reset
 
 extern "C" void* VFiPFFILE_p_fclose(void*);
-extern "C" void fn_800B74E0(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void vfFileAlarmCloseHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     /* File-thread alarm callback: the alarm pointer doubles as the file handle
        to close; fold the close result into vfStatusToMask's 0/-1 status mask. */
@@ -2990,7 +2990,7 @@ extern "C" s32 detachDriveSlot(s8 slotChar) {
 extern "C" s32 vfCloseFile(void) {
     /* Close the VF file whose handle arrives in r3: run the file-thread close worker
        on it and fold its status into vfStatusToMask's 0/-1 mask (0 on success). */
-    s32 status = ((s32 (*)(void))fn_800B74E0)();
+    s32 status = ((s32 (*)(void))vfFileAlarmCloseHandler)();
     return (-status | status) >> 31;
 }
 
