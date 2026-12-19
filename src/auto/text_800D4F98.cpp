@@ -4896,41 +4896,41 @@ extern "C" const char lbl_8031F1A8[];
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void *searchAnimationLinkList(void *arg0, u32 arg1, u32 arg2)
+/* Searches a circular animation-link list for the link whose AnimTransform (+8) equals pAnimTransform; returns 0 when not found. */ extern "C" void *searchAnimationLinkList(void *pAnimList, u32 pAnimTransform, u32 arg2)
 {
   static char s_lyt_anim_file[0x2B0] = "lyt_animation.cpp";
-  u32 sentinel;
-  u32 node;
-  if (arg0 == 0)
+  u32 endSentinel;
+  u32 link;
+  if (pAnimList == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(s_lyt_anim_file, 0x22F, "NW4HBM:Pointer must not be NULL (pAnim00)");
   }
-  if (arg1 == 0)
+  if (pAnimTransform == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(s_lyt_anim_file, 0x230, "NW4HBM:Pointer must not be NULL (pAnim01)");
   }
-  node = *((u32 *) (((u8 *) arg0) + 4));
-  sentinel = (u32) arg0;
-  sentinel += 4;
-  while (node != sentinel)
+  link = *((u32 *) (((u8 *) pAnimList) + 4));
+  endSentinel = (u32) pAnimList;
+  endSentinel += 4;
+  while (link != endSentinel)
   {
-    if (node == 0)
+    if (link == 0)
     {
       Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
     }
-    if (arg1 == (*((u32 *) (node + 8))))
+    if (pAnimTransform == (*((u32 *) (link + 8))))
     {
-      if (node == 0)
+      if (link == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
       }
-      if (node == 0)
+      if (link == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1CC, 0x193, lbl_8031F1A8);
       }
-      return (void *) node;
+      return (void *) link;
     }
-    node = *((u32 *) node);
+    link = *((u32 *) link);
   }
 
   return 0;
