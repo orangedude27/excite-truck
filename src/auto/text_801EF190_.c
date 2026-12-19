@@ -17,7 +17,7 @@ extern char lbl_8033A380[];
 typedef struct { char s0[0x10], s10[0xC], s1C[0xC], s28[0xC], s34[0xC], s40[0xC], s4C[0xC], s58[0xC], s64[0xC]; } Lbl801EF;
 extern char strShaft[4];
 extern char strSpring[4];
-extern char lbl_8055B0A8[4];
+extern char strSpringL[4];
 extern char lbl_8055B0B0[4];
 extern float lbl_80562EE8;
 extern float lbl_80562EEC;
@@ -50,7 +50,7 @@ void **createXrayContext(void **arg0, void *arg1) {
     *((void **)*arg0 + 6) = createLinkedModelHandle(*((void **)*arg0 + 3), strShaft, -1);
     *((void **)*arg0 + 4) = createLinkedModelHandle(*((void **)*arg0 + 3), strSpring, -1);
     *((void **)*arg0 + 5) = createModelHandle(**(void ***)arg0, "shock_ul", -1);
-    *((void **)*arg0 + 7) = createModelHandle(**(void ***)arg0, lbl_8055B0A8, -1);
+    *((void **)*arg0 + 7) = createModelHandle(**(void ***)arg0, strSpringL, -1);
     *((float *)*arg0 + 8) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 4)));
     *((float *)*arg0 + 18) = 1.0f;
     *((void **)*arg0 + 11) = createModelHandle(**(void ***)arg0, "mount_ur", -1);
