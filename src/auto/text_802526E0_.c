@@ -155,12 +155,10 @@ void fn_8025280C(void *arg0,f32 amount) {
 /* Reset the camera system: release the camera state pools and rewind the next
  * camera slot index to zero. */
 void shutdownUiCameras(void) {
-#define FreeCameraPools destroyVehiclePools
-#define nextCameraSlot gNextUiCameraSlot
-    FreeCameraPools();
-    nextCameraSlot = 0;
-#undef FreeCameraPools
-#undef nextCameraSlot
+    /* Tear down the UI cameras: release the camera state pools and rewind the
+     * next camera slot index to zero. */
+    destroyVehiclePools();
+    gNextUiCameraSlot = 0;
 }
 
 #pragma scheduling invalid_target
