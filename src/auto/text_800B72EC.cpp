@@ -279,7 +279,7 @@ extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
-extern "C" void fn_800A4D4C(void *, void *);
+extern "C" void setPathLocalStr(void *, void *);
 extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 strLenBytes(s32);
@@ -8722,6 +8722,7 @@ extern "C" void applySynthStages(s32 table, s32 out, s32 index, s32 mode) {
 #pragma use_lmw_stmw on
 extern "C" void synthSampleBlock(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
 {
+  s32 s;
   s32 *win = (s32 *) arg0;
   s32 *c = (s32 *) arg1;
   s16 *out = (s16 *) arg3;
@@ -8739,18 +8740,18 @@ extern "C" void synthSampleBlock(void *arg0, void *arg1, s32 arg2, s32 arg3, s32
       a += ((s64) s) * c[0];
     }
     {
-      s32 s = win[(n + 0x3E0) & 0x3FF];
+      s = win[(n + 0x3E0) & 0x3FF];
       a += ((s64) s) * c[8];
       b += ((s64) s) * (-c[0]);
     }
     {
-      s32 s = win[(n + 0x60) & 0x3FF];
+      s = win[(n + 0x60) & 0x3FF];
       a += ((s64) s) * c[1];
       b += ((s64) s) * c[9];
     }
     {
-      s32 s = win[(n + 0x380) & 0x3FF];
       a += ((s64) s) * (-c[9]);
+      s32 s = win[(n + 0x380) & 0x3FF];
       b += ((s64) s) * c[1];
     }
     {
@@ -8795,7 +8796,7 @@ extern "C" void synthSampleBlock(void *arg0, void *arg1, s32 arg2, s32 arg3, s32
     }
     {
       s32 s = win[(n + 0x180) & 0x3FF];
-      a += ((s64) ((unsigned char) s)) * c[6];
+      a += ((s64) s) * c[6];
       b += ((s64) s) * c[14];
     }
     {
@@ -12927,7 +12928,7 @@ extern "C" void NANDSetUserData(void* block, s32 data);
 extern "C" s32 getStrPosCode(void *arg0);
 
 
-extern "C" void fn_800A4D4C(void *path, void *name);
+extern "C" void setPathLocalStr(void *path, void *name);
 
 
 extern "C" s32 fn_800A4D74(void *pathName, u32 selector);

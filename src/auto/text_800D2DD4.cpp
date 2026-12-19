@@ -279,7 +279,7 @@ extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
-extern "C" void fn_800A4D4C(void *, void *);
+extern "C" void setPathLocalStr(void *, void *);
 extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 strLenBytes(s32);
@@ -6133,7 +6133,7 @@ extern "C" void NANDSetUserData(void* block, s32 data);
 extern "C" s32 getStrPosCode(void *arg0);
 
 
-extern "C" void fn_800A4D4C(void *path, void *name);
+extern "C" void setPathLocalStr(void *path, void *name);
 
 
 extern "C" s32 fn_800A4D74(void *pathName, u32 selector);

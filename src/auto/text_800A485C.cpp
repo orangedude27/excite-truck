@@ -279,7 +279,7 @@ extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
-extern "C" void fn_800A4D4C(void *, void *);
+extern "C" void setPathLocalStr(void *, void *);
 extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 strLenBytes(s32);
@@ -6265,7 +6265,7 @@ extern "C" s32 getStrPosCode(void *arg0) {
 
 /* Set the selected string of a PF path/string context: use the context's own
    string in single-byte mode (or when no alternate name is given), else name. */
-extern "C" void fn_800A4D4C(void *path, void *name) {
+extern "C" void setPathLocalStr(void *path, void *name) {
     VFiPFStrPos *ctx = (VFiPFStrPos *)path;
     if (ctx->code == 1 || (s32)name == 0) {
         ctx->end = (u8 *)ctx->pos;

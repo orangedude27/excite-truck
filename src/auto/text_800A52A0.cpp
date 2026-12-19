@@ -329,7 +329,7 @@ extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
 extern "C" s32 initPathStringRange(void *, s32, u32);
-extern "C" void fn_800A4D4C(void *, void *);
+extern "C" void setPathLocalStr(void *, void *);
 extern "C" s32 VFiPFENT_InitIterator(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 strLenBytes(s32);
@@ -3591,31 +3591,33 @@ extern "C" s32 getEntryInfo(void *arg0) {
     if (result != 0) {
         return result;
     }
-    fn_800A4D4C(local.path, object + 0x1C);
+    setPathLocalStr(local.path, object + 0x1C);
     goto process;
-    do {
+
 retry:
-        if (!(M2C_FIELD(arg0, u32 *, 0x10) < 0xF423F)) {
-            return 10;
-        }
+    if (M2C_FIELD(arg0, u32 *, 0x10) >= 0xF423F) {
+        return 10;
+    }
 
 process:
-        *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
-        VFiPFENT_InitIterator(local.input, local.temp,
-                    (s32)M2C_FIELD(arg0, void **, 8),
-                    (s32)(local.parsed + 0x234));
-        result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
-            local.input, local.parsed, (s32)M2C_FIELD(arg0, u32 *, 0x10),
-            (s32)local.path, (s32)M2C_FIELD(arg0, u8 *, 0x1B), 0,
-            &local.valueC, (s32 *)&local.value8);
-        if (result != 0) {
-            return result;
-        }
-        M2C_FIELD(arg0, u32 *, 0x10) = local.value8 + 1;
-        if ((local.value8 - 0xF0000) == 0x423F) {
-            return 3;
-        }
-    } while (local.value8 < 0xF423F);
+    *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
+    VFiPFENT_InitIterator(local.input, local.temp,
+                (s32)M2C_FIELD(arg0, void **, 8),
+                (s32)(local.parsed + 0x234));
+    result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
+        local.input, local.parsed, (s32)M2C_FIELD(arg0, u32 *, 0x10),
+        (s32)local.path, (s32)M2C_FIELD(arg0, u8 *, 0x1B), 0,
+        &local.valueC, (s32 *)&local.value8);
+    if (result != 0) {
+        return result;
+    }
+    M2C_FIELD(arg0, u32 *, 0x10) = local.value8 + 1;
+    if ((local.value8 - 0xF0000) == 0x423F) {
+        return 3;
+    }
+    if (local.value8 < 0xF423F) {
+        goto retry;
+    }
 
     strCopyBytes((char *)(object + 0x22D), (char *)(local.parsed + 0x20E));
     if ((M2C_FIELD(arg0, u32 *, 0x14) & 2) == 2) {
@@ -3657,7 +3659,7 @@ process:
                 key0 == *(u32 *)(entry + 0x2A8) &&
                 key1 == *(u32 *)(entry + 0x2B4) &&
                 key2 == *(u16 *)(entry + 0x2B8)) {
-                *(u32 *)(object + 0x228) = *(u32 *)(volume + index * 0x29C + 0x2A4);
+                *(u32 *)(object + 0x228) = *(u32 *)((volume + 0x2A4) + (index * 0x29C));
                 *(u16 *)(object + 0x224) = *(u16 *)((u8 *)M2C_FIELD(arg0, void **, 8) + index * 0x29C + 0x2A0);
                 *(u16 *)(object + 0x226) = *(u16 *)((u8 *)M2C_FIELD(arg0, void **, 8) + index * 0x29C + 0x2A2);
                 object[0x22C] = ((u8 *)M2C_FIELD(arg0, void **, 8))[index * 0x29C + 0x298];
@@ -8674,7 +8676,7 @@ extern "C" void NANDSetUserData(void* block, s32 data);
 extern "C" s32 getStrPosCode(void *arg0);
 
 
-extern "C" void fn_800A4D4C(void *path, void *name);
+extern "C" void setPathLocalStr(void *path, void *name);
 
 
 extern "C" s32 fn_800A4D74(void *pathName, u32 selector);
