@@ -1293,22 +1293,22 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800ECB38(void *self, 
 #pragma pool_strings off
 #pragma readonly_strings off
 #pragma opt_common_subs off
-extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *arg0, s32 arg1) {
+/* MemorySoundArchive::Setup: bind the in-memory archive image (asserting it is non-null and 4-byte aligned), initialise the embedded SoundArchiveFileReader at +0x10C and point it at the image's INFO and string chunks, then cache the image pointer at +0x108. Returns 1. */ extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *self, s32 soundArchiveData) {
     extern void Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv(void *, const void *);
     extern void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(void *, s32);
     extern void SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
     extern void SetStringChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
-    if (arg1 == 0) {
+    if (soundArchiveData == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce("snd_MemorySoundArchive.cpp", 0x43, "NW4HBM:Pointer must not be NULL (soundArchiveData)");
     }
-    if (((u32)arg1 & 3) != 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce("snd_MemorySoundArchive.cpp", 0x44, "NW4HBM:Alignment Error(0x%x)\nsoundArchiveData must be aligned to 4 bytes boundary.", arg1);
+    if (((u32)soundArchiveData & 3) != 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce("snd_MemorySoundArchive.cpp", 0x44, "NW4HBM:Alignment Error(0x%x)\nsoundArchiveData must be aligned to 4 bytes boundary.", soundArchiveData);
     }
-    Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv((u8 *)arg0 + 0x10C, (const void *)arg1);
-    detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(arg0, (s32)((u8 *)arg0 + 0x10C));
-    SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl((u8 *)arg0 + 0x10C, (const void *)(*(u32 *)((u8 *)arg0 + 0x124) + (u32)arg1), *(u32 *)((u8 *)arg0 + 0x128));
-    SetStringChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl((u8 *)arg0 + 0x10C, (const void *)(*(u32 *)((u8 *)arg0 + 0x11C) + (u32)arg1), *(u32 *)((u8 *)arg0 + 0x120));
-    *(s32 *)((u8 *)arg0 + 0x108) = arg1;
+    Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv((u8 *)self + 0x10C, (const void *)soundArchiveData);
+    detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(self, (s32)((u8 *)self + 0x10C));
+    SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl((u8 *)self + 0x10C, (const void *)(*(u32 *)((u8 *)self + 0x124) + (u32)soundArchiveData), *(u32 *)((u8 *)self + 0x128));
+    SetStringChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl((u8 *)self + 0x10C, (const void *)(*(u32 *)((u8 *)self + 0x11C) + (u32)soundArchiveData), *(u32 *)((u8 *)self + 0x120));
+    *(s32 *)((u8 *)self + 0x108) = soundArchiveData;
     return 1;
 }
 #pragma pop
