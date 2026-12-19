@@ -3339,7 +3339,7 @@ extern "C" s32 vfFlushFatPages(void *volume) {
     return result & ((s32)(-result | result) >> 31);
 }
 
-extern "C" s32 fn_800A9138(void *arg0, u32 arg1) {
+extern "C" s32 vfFlushDataCacheSpecific(void *arg0, u32 arg1) {
     s32 result = 0;
     void *head;
     void *node;
@@ -9101,7 +9101,7 @@ queued_write:
                 VF_VOL_ERROR(VF_STREAM_ENTRY_VOLUME(VF_HANDLE_STREAM(file))) = result;
                 VF_HANDLE_ERROR(file) = result;
             } else {
-                result = ((s32 (*)(void *, u32))fn_800A9138)(volume, (u32)file);
+                result = ((s32 (*)(void *, u32))vfFlushDataCacheSpecific)(volume, (u32)file);
                 if (result != 0) {
                     VF_LAST_ERROR = result;
                     VF_VOL_ERROR(VF_STREAM_ENTRY_VOLUME(VF_HANDLE_STREAM(file))) = result;

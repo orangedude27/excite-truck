@@ -3310,7 +3310,7 @@ extern "C" void fn_800A90F8(void *volume, s32 sector) {
     return firstError & ((s32)(-firstError | firstError) >> 31);
 }
 
-extern "C" s32 fn_800A9138(void *arg0, u32 arg1) {
+extern "C" s32 vfFlushDataCacheSpecific(void *arg0, u32 arg1) {
     s32 result = 0;
     void *head;
     void *node;
