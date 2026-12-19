@@ -49,7 +49,7 @@ extern int pcmWritePos;
 extern char gMp3ThreadRunning;
 extern char gMp3ThreadExited;
 extern char mp3AbortBlockingMsg[];
-extern char lbl_8034E980[];
+extern char mp3AbortTimedOutMsg[];
 extern int KERNEL_GetTimeMs(void);
 extern long Abend_Log(char *, long);
 /* One song of the table lbl_80508818 (and of its playlist copy gScannedSongTable):
@@ -1309,7 +1309,7 @@ void waitForMp3Abort(void) {
     while ((unsigned char)lbl_805600C8 != 0) {
         current = KERNEL_GetTimeMs();
         if (current - start > 0xBB8) {
-            ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E980);
+            ((long (*)(char *, ...))Abend_Log)((char *)&mp3AbortTimedOutMsg);
             break;
         }
         OSSleepTicks((unsigned int)(5 * ((*(unsigned int *)0x800000F8 >> 2) / 1000)));
