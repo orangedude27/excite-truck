@@ -2995,9 +2995,11 @@ extern "C" s32 vfCloseFile(void) {
 }
 
 extern "C" s32 vfGetFileInfo(void) {
-    // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B7504)();
-    return (-value | value) >> 31;
+    /* Fill the file-info buffer whose pointer arrives in r4 for the VF file handle in
+       r3: run the file-thread GetFileInfo worker and fold its status into
+       vfStatusToMask's 0/-1 mask (0 on success). */
+    s32 status = ((s32 (*)(void))fn_800B7504)();
+    return (-status | status) >> 31;
 }
 
 /* Forwards VFipf2_fopen()'s result to callers, keeping the zero case explicit. */
