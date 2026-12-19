@@ -23,7 +23,7 @@ extern void fn_802AFF6C(void *);
 extern void fn_802AFF80(void *, short);
 extern void resetPointListAndAppend(void *, short);
 extern unsigned short fn_802B0070(int);
-extern void fn_802B009C(void *, int, int, int);
+extern void getTerrainGridCellPosition(void *, int, int, int);
 extern void fn_802B0114(void);
 extern s32 fn_802B0118(void *);
 extern s32 fn_802B0124(void *);
@@ -915,7 +915,7 @@ block_22:
                         fn_802B0114();
                         temp_r14_4 = (s32) &sp120 & ((s32) (-var_r27 | var_r27) >> 0x1F);
                         fn_8001BA68(&sp68);
-                        fn_802B009C(&sp68, 0, (int)*(s16 *)((u8 *)(temp_r3_5) + 4), (int)*(s16 *)((u8 *)(temp_r26) + 2));
+                        getTerrainGridCellPosition(&sp68, 0, (int)*(s16 *)((u8 *)(temp_r3_5) + 4), (int)*(s16 *)((u8 *)(temp_r26) + 2));
                         if (temp_r14_4 != 0) {
                             vec3Copy(temp_r14_4, &sp68);
                         }
@@ -940,7 +940,7 @@ block_22:
                                 temp_r4_9 = (s16) (&sp58)[temp_r4_8];
                                 temp_r14_5 = *(s16 *)((u8 *)(temp_r3_5) + (4)) + (temp_r4_9 * fn_802B0130(temp_r26));
                                 temp_r6_4 = *(s16 *)((u8 *)(temp_r26) + (6));
-                                fn_802B009C(&sp74, 0, temp_r14_5, (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + ((s16) (&sp60)[temp_r6_4] * fn_802B0130(temp_r26))));
+                                getTerrainGridCellPosition(&sp74, 0, temp_r14_5, (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + ((s16) (&sp60)[temp_r6_4] * fn_802B0130(temp_r26))));
                             } else {
                                 fn_802B1BF0(lbl_8055F974, &sp74);
                             }
@@ -1007,10 +1007,10 @@ block_22:
                                         fn_802B1BF0(lbl_8055F974, &sp8C);
                                     } else {
                                         temp_r7_4 = *(s16 *)((u8 *)(temp_r3_5) + (4));
-                                        fn_802B009C(&sp8C, 0, (s16) (temp_r7_4 + (temp_r30 * (s16) *var_r22)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r23)));
+                                        getTerrainGridCellPosition(&sp8C, 0, (s16) (temp_r7_4 + (temp_r30 * (s16) *var_r22)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r23)));
                                     }
                                     fn_8001BA68(&sp98);
-                                    fn_802B009C(&sp98, 0, temp_r4_10, sp148);
+                                    getTerrainGridCellPosition(&sp98, 0, temp_r4_10, sp148);
                                     lerpVector3(&spA4, &sp8C, &sp98, temp_f21);
                                     *(var_r15 + temp_r31) = fn_802B0070((int)&spA4);
                                 }
@@ -1326,7 +1326,7 @@ unsigned short fn_802B0070(int point) {
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation on
-void fn_802B009C(void *arg0, int arg1, int arg2, int arg3) {
+void getTerrainGridCellPosition(void *arg0, int arg1, int arg2, int arg3) {
     float *out = (float *)arg0;
     float x = (float)arg2 * gridCellSize;
     float z = (float)arg3 * gridCellSize;
