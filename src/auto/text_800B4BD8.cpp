@@ -12576,7 +12576,7 @@ extern "C" s32 vfCloseFile(void) {
     return (-value | value) >> 31;
 }
 
-extern "C" s32 fn_800B7C08(void) {
+extern "C" s32 vfGetFileInfo(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
     s32 value = ((s32 (*)(void))fn_800B7504)();
     return (-value | value) >> 31;
