@@ -842,7 +842,6 @@ extern float lbl_805646BC;
 #pragma opt_lifetimes off
 extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const EffectEventParams *arg1)
 {
-#pragma opt_lifetimes on
   float span = arg0[1] * PSVECMag(&arg1->values[3]);
   float width = lbl_805646BC;
   width = (width < span) ? (width) : (span);
@@ -850,9 +849,9 @@ extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Effec
   out->data[0] = arg1->values[0] + arg0[12];
   out->data[(((1 & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF] = arg1->values[1] + arg0[13];
   out->data[2] = (0, arg1->values[2] + arg0[14]);
-  out->data[3] = arg1->values[3] * arg0[15];
-  out->data[4] = ((0, arg1->values[4])) * arg0[16];
   out->data[5] = arg1->values[5] * arg0[15];
+  out->data[4] = ((0, arg1->values[4])) * arg0[16];
+  out->data[3] = arg1->values[3] * arg0[15];
   out->data[6] = arg0[4] + (arg0[6] * width);
   out->data[7] = arg0[5] + (arg0[7] * width);
   out->data[8] = arg0[8] + (arg0[10] * width);
@@ -945,8 +944,7 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
         b[2] = b2;
         b[0] = b0;
 
-        TargetObj *obj = *(TargetObj **)((char *)arg0 + 0x70);
-        obj->call(a, b, params->unk_0x18, -1);
+        (*(TargetObj **)((char *)arg0 + 0x70))->call(a, b, params->unk_0x18, -1);
     }
 }
 #pragma pop
@@ -1016,10 +1014,10 @@ body:
             else next = bias + next;
             colors = (unsigned int *)gScreenRectTab;
             old = colors[i];
-            alpha = (int)next + (int)(old >> 24);
+            alpha = (int)next;
+            alpha += (int)(old >> 24);
             old = ((-alpha & ~alpha) >> 31); alpha = alpha & old;
-            clamped = 255;
-            if (255 > alpha) clamped = alpha;
+            if (255 <= alpha) { clamped = 255; } else { clamped = alpha; }
             objectColor = *(unsigned int *)((char *)obj + 0x4C);
             output = (objectColor & 0x00FF0000) | ((unsigned int)clamped << 24) | (objectColor & 0x0000FFFF);
             colors[i] = output;
