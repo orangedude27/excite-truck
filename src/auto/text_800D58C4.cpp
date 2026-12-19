@@ -318,7 +318,7 @@ struct GroupPaneDispatch_800D58C4 {
 /* Compare two 20-byte material names (Material::mName, ResName[0x14]) for equality; used by Pane/Window::FindMaterialByName. */ extern "C" int materialNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x14) == 0; }
 
 #pragma dont_inline on
-extern "C" s32 checkLayoutResourceFormat(void* resource) {
+/* Returns true if the layout resource header has the big-endian byte-order marker (0xFEFF) and format version 8. */ extern "C" s32 checkLayoutResourceFormat(void* resource) {
     /* Check the byte-order marker (0xFEFF) and version (8) of a layout resource header. */
     s32 result = 0;
     if (*(u16*)((u8*)resource + 4) == 0xFEFF &&
