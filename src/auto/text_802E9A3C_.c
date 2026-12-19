@@ -15,7 +15,7 @@ extern int spuSetVoiceVolume(int, float);
 
 extern char lbl_805600C8;
 extern void *gMusicDashSongCount;
-extern int fn_802EBD40(void);
+extern int waitForMp3ThreadExit(void);
 extern long gMp3Stream[];
 extern char mp3MemoryStreamVtable[];
 __declspec(section ".rodata") extern long lbl_8034E9B0;
@@ -1042,7 +1042,7 @@ int readPcmStreamSamples(void *dstBuf, int reqBytes, int stream) {
 done:
     return reqBytes;
 }
-int fn_802EBD40(void) {
+int waitForMp3ThreadExit(void) {
     extern void OSSleepTicks(unsigned long long);
     char *base = (char *)&lbl_8034E260;
     register unsigned int *tb;
@@ -1070,7 +1070,7 @@ int fn_802EBD40(void) {
 #pragma dont_inline on
 int fn_802EBE00(int request) {
 #define KERNEL_RESET_NOTIFY 1
-#define mp3WaitForAck fn_802EBD40
+#define mp3WaitForAck waitForMp3ThreadExit
     /* Reset callback registered in initMp3Music: when the reset is actually on,
      * run the MP3 routine that waits for the stream to acknowledge
      * (gMp3ThreadExited), logging status and timing out after a few seconds. */
@@ -1199,7 +1199,7 @@ void shutdownMp3Music(void) {
         slotState++;
     } while (i < 2);
     removeBgCallback(fn_802E9EB8);
-    fn_802EBD40();
+    waitForMp3ThreadExit();
     reportCardCheckFailures();
     freeNewArrayBlock(mp3DecodeBuffer);
     mp3DecodeBuffer = 0;
