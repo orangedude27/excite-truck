@@ -731,7 +731,7 @@ extern "C" const char sAnimationTypeName[];
 #pragma small_data on
 #pragma pop
 extern "C" const f32 gZero;
-extern "C" s32 isSoundTypeName(const char *typeName) {
+/* Non-zero when typeName names the "sound" object type, case-insensitively. */ extern "C" s32 isSoundTypeName(const char *typeName) {
     /* Non-zero when typeName names the "sound" object type, compared case-insensitively. */
     return stricmp(typeName, kSoundTypeName) == 0;
 }
