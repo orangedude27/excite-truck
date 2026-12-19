@@ -1083,7 +1083,7 @@ void voiceMixerUpdate(void) {
     extern void AXSetVoiceSrcParams(void *, void *);
     extern void AXSetVoiceTempo(void *, float);
     extern void AXSetVoiceRemoteMixEnable(void *, int);
-    extern void fn_80033CD8(void *, void *);
+    extern void AXSetVoiceRemoteMix(void *, void *);
     extern int fn_802D9BF0(void);
     extern int HomeMenu_isActive(void);
     int off;
@@ -1294,7 +1294,7 @@ void voiceMixerUpdate(void) {
                             sp60[4] = t;
                             sp60[6] = t;
                         }
-                        fn_80033CD8(*(void **)(v + 4), &sp60[0]);
+                        AXSetVoiceRemoteMix(*(void **)(v + 4), &sp60[0]);
                     }
                     if (VU8(0x23) != 0 && wasPlaying == 0) AXSetVoiceState(VI(4), 1);
                 }

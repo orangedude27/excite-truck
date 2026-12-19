@@ -3493,7 +3493,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *, i
 extern "C" void CalcAXPBRMTMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP11_AXPBRMTMIX(void *, int, int, void *);
 extern "C" void axUpdateVoiceParams(void *, void *);
 extern "C" void AXSetVoiceRemoteMixEnable(void *, int);
-extern "C" void fn_80033CD8(void *, void *);
+extern "C" void AXSetVoiceRemoteMix(void *, void *);
 extern "C" void UpdateAxMix__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
     char axMix[0x30];
     char axRmtMix[0x20];
@@ -3513,7 +3513,7 @@ extern "C" void UpdateAxMix__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
             } else {
                 CalcAXPBRMTMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP11_AXPBRMTMIX(self, rowIdx, slotIdx, axRmtMix);
                 AXSetVoiceRemoteMixEnable(*((void **)(slot + 0xC)), 1);
-                fn_80033CD8(*((void **)(slot + 0xC)), axRmtMix);
+                AXSetVoiceRemoteMix(*((void **)(slot + 0xC)), axRmtMix);
             }
             slot += 4;
             slotIdx++;

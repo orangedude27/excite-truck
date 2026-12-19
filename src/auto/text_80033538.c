@@ -235,7 +235,7 @@ void AXSetVoiceRemoteMixEnable(void *voice, short enable) {
 }
 
 #pragma opt_strength_reduction off
-void fn_80033CD8(void *arg0, void *arg1)
+void AXSetVoiceRemoteMix(void *arg0, void *arg1)
 {
   int state;
   unsigned short flags = 0;
