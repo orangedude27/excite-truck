@@ -71,7 +71,7 @@ extern void runExitCallbackGroup(s32);
 extern void KERNEL_PlatExitProcess(s32);
 extern void* exitCallbackGroups[];
 extern u8 lbl_802F6A40[];
-extern u8 lbl_8041D508[];
+extern u8 binkLastError[];
 extern u32 lbl_80559950;
 extern void *gAxfxPendingSize;
 extern u32 gAxfxBufferCount;
@@ -451,7 +451,7 @@ void *BinkMgr_AllocMem(void *bink, s32 size) {
 // Copies a null-terminated error message into the global last-error buffer.
 void BinkMgr_SetError(const u8 *message) {
     const u8 *src = message;
-    u8 *dst = lbl_8041D508;
+    u8 *dst = binkLastError;
     u8 c;
     do {
         c = *src;
@@ -463,7 +463,7 @@ void BinkMgr_SetError(const u8 *message) {
     } while (1);
 }
 
-extern u8 lbl_8041D508[];
+extern u8 binkLastError[];
 extern s32 (*sVideoInitCallback)(s32);
 extern s32 sVideoInitResult;
 extern s32 sActiveStreamVoices;
@@ -928,7 +928,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         memset(local.state, 0, 0x388);
         *(s32 *)(local.state + 0x2A0) = binkGetTimeMs();
     }
-    lbl_8041D508[0] = 0;
+    binkLastError[0] = 0;
     if (arg1 & 0x04000000) {
         memcpy(local.header, arg0, 0x2C);
     } else {
@@ -936,7 +936,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
             openStream = (s32 (*)(void *, void *, s32))lbl_8055DED8;
         lbl_8055DED8 = 0;
         if (openStream(local.state + 0xF0, arg0, arg1) == 0) {
-            if ((s8)lbl_8041D508[0] == 0)
+            if ((s8)binkLastError[0] == 0)
                 BinkMgr_SetError(lbl_802F6528);
             return 0;
         }
