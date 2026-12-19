@@ -4,7 +4,7 @@
 extern void *sDtorRecordNegOneBlob;
 extern int sDtorRecordNegOneWord;
 void fn_8000D838(void *);
-void fn_802C0D44(void) {
+void initStaticDtorRecordNegOneSentinel(void) {
     /* Static initializer: register sDtorRecordNegOneBlob as a static-destructor record,
        then set the adjacent float sentinel (sDtorRecordNegOneWord) to 0xFFFF0000 (-1.0f). */
     fn_8000D838(&sDtorRecordNegOneBlob);
@@ -12,5 +12,5 @@ void fn_802C0D44(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802C0D44_0)(void) = fn_802C0D44;
+__declspec(section ".ctors") void (* const _ctor_fn_802C0D44_0)(void) = initStaticDtorRecordNegOneSentinel;
 #pragma force_active reset
