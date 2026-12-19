@@ -1450,7 +1450,7 @@ extern float lbl_80564658;
 extern float lbl_8056465C;
 extern float floatMinusOne;
 extern float lbl_80564664;
-extern float lbl_80564668;
+extern float floatFive;
 extern float lbl_80564674;
 void emitWheelSplash(int unused, void *arg1, int arg2)
 {
@@ -1527,7 +1527,7 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
     {
       var_f1 = floatMinusOne;
     }
-    var_f5 = lbl_80564668;
+    var_f5 = floatFive;
     temp_f3 = lbl_80564664 + (floatZeroPointOne * (f[20] * var_f1));
     s.sp8 = f[13] + (f[0] * temp_f3);
     s.spC = f[14] + (f[1] * temp_f3);
@@ -1913,7 +1913,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     {
       sideSign = floatMinusOne;
     }
-    forwardDistance = lbl_80564668;
+    forwardDistance = floatFive;
     sideDistance = lbl_80564664 + (floatZeroPointOne * (pose[20] * sideSign));
     splash.startX = pose[13] + (pose[0] * sideDistance);
     splash.startY = pose[14] + (pose[1] * sideDistance);
