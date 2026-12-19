@@ -122,38 +122,42 @@ extern f32 lbl_80562D44, lbl_80562D48;
 #pragma processor 750
 #pragma use_lmw_stmw off
 void addBatchQuad(f32 x, f32 y, f32 z) {
-    Unk801E4E44Vertex *v0, *v1, *v2, *v3;
+    /* Add a 2-triangle quad to the active mesh batch: four vertices spanning +/- batchCenter[3]
+     * (half size) in x around the point, offset by batchCenter[0..2], with UV corners 0 and 1;
+     * flushes the batch first if the extra 4 vertices / 6 indices would overflow it. */
+    Unk801E4E44Vertex *nearLeft, *nearRight, *farLeft, *farRight;
     f32 dx;
 
     if (batchVertexCount + 4 > 60 || batchIndexCount + 6 > 174) {
         flushMeshBatch();
     }
 
-    v0 = &batchVertices[batchVertexCount];
+    nearLeft = &batchVertices[batchVertexCount];
     dx = x - batchCenter[3];
-    v0->x = dx;
-    v0->y = y;
-    v0->z = z;
+    nearLeft->x = dx;
+    nearLeft->y = y;
+    nearLeft->z = z;
 
-    v1 = &batchVertices[batchVertexCount + 1];
-    v1->x = x + batchCenter[3];
-    v1->y = y;
-    v1->z = z;
+    nearRight = &batchVertices[batchVertexCount + 1];
+    nearRight->x = x + batchCenter[3];
+    nearRight->y = y;
+    nearRight->z = z;
 
-    v2 = &batchVertices[batchVertexCount + 2];
-    v2->x = v0->x + batchCenter[0];
-    v2->y = v0->y + batchCenter[1];
-    v2->z = v0->z + batchCenter[2];
+    farLeft = &batchVertices[batchVertexCount + 2];
+    farLeft->x = nearLeft->x + batchCenter[0];
+    farLeft->y = nearLeft->y + batchCenter[1];
+    farLeft->z = nearLeft->z + batchCenter[2];
 
-    v3 = &batchVertices[batchVertexCount + 3];
-    v3->x = v1->x + batchCenter[0];
-    v3->y = v1->y + batchCenter[1];
-    v3->z = v1->z + batchCenter[2];
+    farRight = &batchVertices[batchVertexCount + 3];
+    farRight->x = nearRight->x + batchCenter[0];
+    farRight->y = nearRight->y + batchCenter[1];
+    farRight->z = nearRight->z + batchCenter[2];
 
-    v0->unk_0x10 = v2->unk_0x10 = lbl_80562D44;
-    v1->unk_0x10 = v3->unk_0x10 = lbl_80562D48;
-    v0->unk_0x14 = v1->unk_0x14 = lbl_80562D48;
-    v2->unk_0x14 = v3->unk_0x14 = lbl_80562D44;
+    /* UV corners: u = 0 / 1, v = 1 / 0 across the quad (lbl_80562D44 = 0.0f, lbl_80562D48 = 1.0f). */
+    nearLeft->unk_0x10 = farLeft->unk_0x10 = lbl_80562D44;
+    nearRight->unk_0x10 = farRight->unk_0x10 = lbl_80562D48;
+    nearLeft->unk_0x14 = nearRight->unk_0x14 = lbl_80562D48;
+    farLeft->unk_0x14 = farRight->unk_0x14 = lbl_80562D44;
 
     batchVertexCount += 3;
     if (batchVertexCount > 2) {
