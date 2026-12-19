@@ -134,45 +134,49 @@ extern double lbl_805640B0;
 #pragma push
 #pragma scheduling invalid_target
 extern char strPercentS;
-void captureCscriptKeyframe(const void *arg0) {
-    struct Key {
-        int a[12];
-        float f;
+/* Captures one cscript-movie keyframe: copies the object's camera matrix at 0x58
+ * (twelve ints) and its value at 0xBC into the next free slot of the 2-slot
+ * keyframe list, keeping keys at least 2 frames apart. When the keyframe cannot
+ * be stored (not recording, list full, or just started), logs
+ * "script: out of nodes!" once via the "%s" passthrough. */
+void captureCscriptKeyframe(const void *obj) {
+    struct CscriptKeyframe {
+        int mat[12];
+        float value;
         int frame;
     };
-    const int *src = (const int *)arg0;
-    struct Key *dst;
-    int count;
+    const int *src = (const int *)obj;
+    struct CscriptKeyframe *key;
     unsigned char rec = *(unsigned char *)&cscriptRecording;
 
-    if (rec && gCapturedKeyCount == 0 && gFrameCount > 10) {
+    if (rec && gKeyframeCount == 0 && gFrameCount > 10) {
         return;
     }
-    if (!rec || gCapturedKeyCount >= 2) {
-        goto report_once;
+    if (!rec || gKeyframeCount >= 2) {
+        goto reportOnce;
     }
-    if (gCapturedKeyCount != 0) {
-        if (gFrameCount - ((struct Key *)lbl_8055F5B0)[gCapturedKeyCount - 1].frame < 2) {
+    if (gKeyframeCount != 0) {
+        if (gFrameCount - ((struct CscriptKeyframe *)gKeyframeList)[gKeyframeCount - 1].frame < 2) {
             return;
         }
     }
-    dst = &((struct Key *)lbl_8055F5B0)[gCapturedKeyCount++];
-    dst->frame = gFrameCount;
-    dst->a[0] = src[0x16];
-    dst->a[1] = src[0x17];
-    dst->a[2] = src[0x18];
-    dst->a[3] = src[0x19];
-    dst->a[4] = src[0x1A];
-    dst->a[5] = src[0x1B];
-    dst->a[6] = src[0x1C];
-    dst->a[7] = src[0x1D];
-    dst->a[8] = src[0x1E];
-    dst->a[9] = src[0x1F];
-    dst->a[10] = src[0x20];
-    dst->a[11] = src[0x21];
-    dst->f = *(const float *)((const char *)arg0 + 0xBC);
+    key = &((struct CscriptKeyframe *)gKeyframeList)[gKeyframeCount++];
+    key->frame = gFrameCount;
+    key->mat[0] = src[0x16];
+    key->mat[1] = src[0x17];
+    key->mat[2] = src[0x18];
+    key->mat[3] = src[0x19];
+    key->mat[4] = src[0x1A];
+    key->mat[5] = src[0x1B];
+    key->mat[6] = src[0x1C];
+    key->mat[7] = src[0x1D];
+    key->mat[8] = src[0x1E];
+    key->mat[9] = src[0x1F];
+    key->mat[10] = src[0x20];
+    key->mat[11] = src[0x21];
+    key->value = *(const float *)((const char *)obj + 0xBC);
     return;
-report_once:
+reportOnce:
     if (!*(unsigned char *)&cscriptOutOfNodesWarned) {
         *(unsigned char *)&cscriptOutOfNodesWarned = 1;
         Abend_Log(&strPercentS, cscriptMsgOutOfNodes);
