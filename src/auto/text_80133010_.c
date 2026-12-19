@@ -357,9 +357,9 @@ int setStringOption(int section, int key, char *valueStr) {
 }
 #pragma push
 #pragma scheduling 603
-int compareOptionEntries(const void *arg0, const void *arg1) {
-    const OptionEntry *a = (const OptionEntry *)arg0;
-    const OptionEntry *b = (const OptionEntry *)arg1;
+/* qsort comparator for the options table: order entries by section number, and entries of the same section by their key name (locale collation), so the saved file lists one section at a time. */ int compareOptionEntries(const void *leftPtr, const void *rightPtr) {
+    const OptionEntry *a = (const OptionEntry *)leftPtr;
+    const OptionEntry *b = (const OptionEntry *)rightPtr;
     int result = a->section - b->section;
     switch (result) {
         case 0:
