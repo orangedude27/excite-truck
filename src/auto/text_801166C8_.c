@@ -449,7 +449,7 @@ void *BinkMgr_AllocMem(void *bink, s32 size) {
 }
 
 // Copies a null-terminated error message into the global last-error buffer.
-void fn_80116E2C(const u8 *message) {
+void BinkMgr_SetError(const u8 *message) {
     const u8 *src = message;
     u8 *dst = lbl_8041D508;
     u8 c;
@@ -937,7 +937,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         lbl_8055DED8 = 0;
         if (openStream(local.state + 0xF0, arg0, arg1) == 0) {
             if ((s8)lbl_8041D508[0] == 0)
-                fn_80116E2C(lbl_802F6528);
+                BinkMgr_SetError(lbl_802F6528);
             return 0;
         }
         ((s32 (*)(void *, s32, void *, s32))*(void **)(local.state + 0xF0))(
@@ -946,7 +946,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
     magic = *(u32 *)local.header;
     if ((magic != 0x664B4942 && magic != 0x674B4942 && magic != 0x684B4942 && magic != 0x694B4942) ||
         *(s32 *)(local.state + 0x110) != 0) {
-        fn_80116E2C((const u8 *)(lbl_802F6528 + 0x14));
+        BinkMgr_SetError((const u8 *)(lbl_802F6528 + 0x14));
 err_close:
         if ((arg1 & 0x04000000) == 0) {
             ((void (*)(void *))*(void **)(local.state + 0x104))(local.state + 0xF0);
@@ -954,7 +954,7 @@ err_close:
         return 0;
     }
     if (*(s32 *)(local.header + 8) == 0) {
-        fn_80116E2C((const u8 *)(lbl_802F6528 + 0x25));
+        BinkMgr_SetError((const u8 *)(lbl_802F6528 + 0x25));
         goto err_close;
     }
     height = *(u32 *)(local.header + 0x18);
@@ -1045,7 +1045,7 @@ err_close:
         allocated = ((struct BinkObj *(*)(void *, s32))BinkMgr_AllocMem)(local.state, 0x388);
         if (allocated == 0) {
 err_oom:
-            fn_80116E2C((const u8 *)(lbl_802F6528 + 0x59));
+            BinkMgr_SetError((const u8 *)(lbl_802F6528 + 0x59));
             goto err_close;
         }
         memcpy(allocated, local.state, 0x388);
@@ -1076,7 +1076,7 @@ err_oom:
                 allocated->field_EC,
                 (allocated->field_CC + 1) << 2);
             if (allocated->field_110 != 0) {
-                fn_80116E2C((const u8 *)(lbl_802F6528 + 0x68));
+                BinkMgr_SetError((const u8 *)(lbl_802F6528 + 0x68));
                 goto err_close;
             }
         }
