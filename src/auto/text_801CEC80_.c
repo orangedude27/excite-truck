@@ -49,6 +49,9 @@ void fn_801CECB4(void) {
 
 #pragma push
 #pragma scheduling 603
+/* Update the damage-car info table: for each of the eight records' four slots, advance
+ * the elapsed time, deactivate slots that expired, and decay the offset of slots that
+ * are past the decay start. */
 void updateDamageCarInfoTable(void)
 {
   extern int gDamageCarInfo;
@@ -61,47 +64,47 @@ void updateDamageCarInfoTable(void)
   {
     float v;
   };
-  register struct FW minw;
-  register struct FW decayw;
-  register float threshold;
-  register float max;
-  register float step;
-  register char *p;
-  register int i;
-  register int j;
-  step = sDamageCarElapsedStep;
-  max = sDamageCarMaxElapsed;
+  register struct FW minOffset;
+  register struct FW decayRate;
+  register float decayStart;
+  register float maxElapsed;
+  register float elapsedStep;
+  register char *slotPtr;
+  register int entryIndex;
+  register int slotIndex;
+  elapsedStep = sDamageCarElapsedStep;
+  maxElapsed = sDamageCarMaxElapsed;
   {
     register float t = sDamageCarDecayStep;
-    minw.v = sDamageCarZero;
-    decayw.v = t;
+    minOffset.v = sDamageCarZero;
+    decayRate.v = t;
   }
-  threshold = sDamageCarDecayStart;
-  for (i = 0; i < 8; i++)
+  decayStart = sDamageCarDecayStart;
+  for (entryIndex = 0; entryIndex < 8; entryIndex++)
   {
-    p = ((char *) gDamageCarInfo) + (i * 0x30);
-    for (j = 0; j < 4; j++)
+    slotPtr = ((char *) gDamageCarInfo) + (entryIndex * 0x30);
+    for (slotIndex = 0; slotIndex < 4; slotIndex++)
     {
-      if ((*((int *) p)) >= 0)
+      if ((*((int *) slotPtr)) >= 0)
       {
-        register float v = (*((float *) (p + 4))) + step;
-        *((float *) (p + 4)) = v;
-        if (((double) v) > max)
+        register float elapsed = (*((float *) (slotPtr + 4))) + elapsedStep;
+        *((float *) (slotPtr + 4)) = elapsed;
+        if (((double) elapsed) > maxElapsed)
         {
-          *((int *) p) = -1;
+          *((int *) slotPtr) = -1;
         }
         else
-          if ((*((float *) (p + 4))) > threshold)
+          if ((*((float *) (slotPtr + 4))) > decayStart)
         {
-          register float speed = (0, (*((float *) (p + 8))) - decayw.v);
-          if (minw.v > speed)
+          register float offset = (0, (*((float *) (slotPtr + 8))) - decayRate.v);
+          if (minOffset.v > offset)
           {
-            speed = minw.v;
+            offset = minOffset.v;
           }
-          *((float *) (p + 8)) = speed;
+          *((float *) (slotPtr + 8)) = offset;
         }
       }
-      p += 0xc;
+      slotPtr += 0xc;
     }
 
   }
