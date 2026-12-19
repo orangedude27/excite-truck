@@ -458,7 +458,7 @@ void fn_802B5F98(void) {
 #pragma pop
 /* Re-selects the material set the "tedash.val" debug viewer is on, then toggles
  * the memory-allocation subsystem's disable flag (clears it, then sets it). */
-void refreshTedashMaterialSet(void) {
+/* Re-selects the "tedash.val" debug viewer's material set, bracketed by clearing then setting the heap verbose flag. */ void refreshTedashMaterialSet(void) {
 #define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     getMaterialSetAt(matSetIndex);
     clearHeapVerboseFlag();
