@@ -160,7 +160,7 @@ extern "C" void releaseResourceHandle(void);
 extern "C" s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
 extern s32 trackMesh;
 extern "C" s32 loadTrackMesh(void*);
-extern s32 lbl_803336EC[];
+extern s32 trackMeshResourceName[];
 extern "C" void updateShapeTransform(void*);
 extern "C" void runVehicleSoeventInstance(void);
 extern "C" void notifySoeventListeners(void*, void*, void*, void*);
@@ -2623,7 +2623,7 @@ dispatch:
     return fn_8019E500(arg0, arg1);
 main:
     Fn8019E874Xf b = *((Fn8019E874Obj*)arg1)->GetXf();
-    Fn8019E874Xf a = **(Fn8019E874Xf**)((u8*)arg0 + 0xC);
+    Fn8019E874Xf a = *(Fn8019E874Xf*)((u8*)*(void**)((u8*)arg0 + 0xC));
     f32 dx = a.pos.x - b.pos.x;
     f32 dy = a.pos.y - b.pos.y;
     f32 dz = a.pos.z - b.pos.z;
@@ -6449,7 +6449,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
 #pragma pop
 extern "C" void fn_801A4E28(void) {
     /* Static initializer: load the "track.msh" mesh resource and cache its pointer in trackMesh. */
-    trackMesh = loadTrackMesh(&lbl_803336EC[0]);
+    trackMesh = loadTrackMesh(&trackMeshResourceName[0]);
 }
 #pragma pop
 /* Release the global subsystem handle trackMesh if set, then clear it. */
