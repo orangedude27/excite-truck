@@ -1295,20 +1295,20 @@ void requestMp3Abort(void) {
 extern void OSSleepTicks(unsigned long long);
 #pragma push
 #pragma dont_inline on
-void waitForMp3Abort(void) {
-    register unsigned int *timebase;
-    register int start;
-    register unsigned int multiplier;
-    unsigned int clock;
-    int current;
+/* Request an abort of the current MP3 track and block until the stream thread clears the flag, logging "timed out" if it takes more than 3 seconds. */ void waitForMp3Abort(void) {
+    register unsigned int *osGlobals;
+    register int startMs;
+    register unsigned int divMagic;
+    unsigned int busClock;
+    int currentMs;
     requestMp3Abort();
     ((long (*)(char *, ...))Abend_Log)((char *)&mp3AbortBlockingMsg);
-    start = KERNEL_GetTimeMs();
-    multiplier = 0x10624DD3;
-    timebase = (unsigned int *)0x80000000;
+    startMs = KERNEL_GetTimeMs();
+    divMagic = 0x10624DD3;
+    osGlobals = (unsigned int *)0x80000000;
     while ((unsigned char)lbl_805600C8 != 0) {
-        current = KERNEL_GetTimeMs();
-        if (current - start > 0xBB8) {
+        currentMs = KERNEL_GetTimeMs();
+        if (currentMs - startMs > 0xBB8) {
             ((long (*)(char *, ...))Abend_Log)((char *)&mp3AbortTimedOutMsg);
             break;
         }
