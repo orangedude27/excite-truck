@@ -1101,10 +1101,10 @@ extern double lbl_80564DF8;
 extern int fn_802DD42C(int, float);
 extern void DrawList_getViewParams(float *, float *, float *, float *, float);
 extern double mslSqrt(double, double);
-extern int fn_802C9C50(void);
-extern int fn_802C9C40(void);
-extern int fn_802C9C38(void);
-extern int fn_802C9C48(void);
+extern unsigned int fn_802C9C50(void);
+extern unsigned int fn_802C9C40(void);
+extern unsigned int fn_802C9C38(void);
+extern unsigned int fn_802C9C48(void);
 extern void normalizeVector(float *);
 extern int lerpPackedColor(int, int, float);
 extern void fn_802C8E70(void *, float *, float, float, float, float);
@@ -1219,16 +1219,16 @@ extern void fn_802C03F0(void *arg0)
   PSVECCrossProduct(&s[60], &s[15], &s[57]);
   f21 = lbl_80564E00;
   f24 = lbl_80564E14;
+  f17 = lbl_80564E10;
   f22 = lbl_80564DAC;
   f26 = lbl_80564E18;
   f31 = lbl_80564E0C;
-  f17 = lbl_80564E10;
   f14 = sOnePointZero;
   f23 = f22 * (f21 - f16);
   f25 = f22 * (f24 - f15);
   d200 = (double) (f14 - s[127]);
   dZero = (double) lbl_80564D90;
-  r27 = 0; r28 = 0;
+  r28 = 0; r27 = 0;
   do
   {
     s[55] = s[94];
