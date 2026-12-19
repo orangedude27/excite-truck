@@ -1346,7 +1346,7 @@ void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3)
   }
   data[index] = cvt;
 }
-int fn_8029DFE0(void *arg0, void *arg1) {
+int WaterPool_ContainsPoint(void *arg0, void *arg1) {
     extern float lbl_805646A0, lbl_8056465C, lbl_80564634;
     struct Delta { float x, z; };
     volatile struct Delta delta;
@@ -1443,7 +1443,7 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
 }
 extern float randFloatBetween(float, float);
 extern void emitEffectEntryJittered(int, float *, float *, float);
-extern int fn_8029DFE0();
+extern int WaterPool_ContainsPoint();
 extern float lbl_80564628;
 extern float lbl_80564634;
 extern float lbl_80564658;
@@ -1516,7 +1516,7 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
   s.sp14 += f[9];
   s.sp18 = temp_f2 + f[10];
   s.sp1C = temp_f1 + f[11];
-  if (fn_8029DFE0((void *) unused, &s.sp14))
+  if (WaterPool_ContainsPoint((void *) unused, &s.sp14))
   {
     s.sp18 += lbl_8056465C;
     if ((*((float *) m)) > lbl_80564628)
