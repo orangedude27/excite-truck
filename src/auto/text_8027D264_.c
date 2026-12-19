@@ -347,7 +347,7 @@ extern "C" void setContestFriendlyName(void *__restrict selection) {
 #pragma cplusplus off
 #pragma scheduling on
 /* Getter, vtable slot 8 of the effect vtable effectSlotVtable: the int at +0x34, the
- * value fn_8027D858 matches against the effect's five thresholds at +0x14 when
+ * value findEffectThresholdIndex matches against the effect's five thresholds at +0x14 when
  * the valid flag at +0x38 is set. */
 int fn_8027D850(void *effect) {
     return *(int *)((char *)effect + 0x34);
@@ -356,7 +356,7 @@ typedef int (*Fn8027D858)(void *, int);
 #pragma cplusplus on
 /* If obj's id-valid flag (byte at 0x38) is set, call the vtable's slot-0x30 method
  * with the id at 0x34 and return its result; otherwise return -1. */
-extern "C" int fn_8027D858(void *obj) {
+extern "C" int findEffectThresholdIndex(void *obj) {
     class EffectObj {
     public:
         virtual void v0();
