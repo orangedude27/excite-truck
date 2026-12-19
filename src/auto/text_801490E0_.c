@@ -33,6 +33,10 @@ extern s32 sFieldColorA[2];
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
+/* Module static constructor (.ctors) for the parameter-field widget unit: links the
+ * module's static-destructor record, seeds the field colours and state block, installs
+ * the vtables of the five field widgets (Move, Resize, Scale, two colour fields) and
+ * registers the global inline-buffer string for deletion at shutdown. */
 void initParamFieldStaticState(void) {
     /* Link this module's static-destructor record onto the global chain. */
     fn_8000D838(&sUnitDtorRecord);
