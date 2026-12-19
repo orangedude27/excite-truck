@@ -63,7 +63,7 @@ extern void *getPlayerConfigLong(s32);
 extern void *createSaveObject(void *);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80176A00(s32);
-extern void fn_80179588(void);
+extern void startCutsceneReplayPlayback(void);
 extern void restartPhysicsFade(void);
 extern s32 fn_8026DDD0(void);
 extern s32 fn_801CB8FC(void);
@@ -818,7 +818,7 @@ void fn_80009534(void) {
     lbl_8034F44C[0] = var15;
     lbl_8055D370 = var16;
     fn_80176A00(1);
-    fn_80179588();
+    startCutsceneReplayPlayback();
     restartPhysicsFade();
     var23 = 1;
     var22 = 0;
