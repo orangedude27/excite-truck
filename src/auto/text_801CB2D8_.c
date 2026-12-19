@@ -1997,12 +1997,12 @@ void fn_801CE6A0(void) {
 }
 
 /* Initialize a 3-word descriptor with a fixed kind tag (1) and two caller values. */
-void makeDescriptorKind1(Struct_801CE670 *out, s32 value1, s32 value2) {
-    Struct_801CE670 node;
-    node.field4 = value1;
-    node.field0 = 1;
-    node.field8 = value2;
-    *out = node;
+/* Build a 3-word descriptor with fixed kind tag 1 and the two caller values, for the stat manager's descriptor tables. */ void makeDescriptorKind1(Struct_801CE670 *out, s32 firstValue, s32 secondValue) {
+    Struct_801CE670 desc;
+    desc.field4 = firstValue;
+    desc.field0 = 1;
+    desc.field8 = secondValue;
+    *out = desc;
 }
 
 /* No-op stub. */
