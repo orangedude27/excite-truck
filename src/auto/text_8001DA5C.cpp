@@ -281,7 +281,7 @@ extern "C" void fn_8001DF04(void) {
 /* Show the continue-prompt HUD overlay via its virtual apply; the two arguments
  * are placeholders and are ignored by the overlay. */
 extern "C" void showContinueMenu(void) {
-    ((CollisionEntry *)hudOverlays[OVERLAY_CONTINUE])->apply(9, 17);
+    ((HudOverlayPane *)hudOverlays[OVERLAY_CONTINUE])->apply(9, 17);
 }
 #pragma scheduling on
 /* Update the out-of-time HUD overlay with zeroed arguments (hide/reset it). */
