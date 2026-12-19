@@ -641,17 +641,17 @@ void refreshCameraSlotTable(void) {
 }
 
 typedef float f32;
-extern f32 lbl_80563F4C;
-#define DEG_TO_RAD lbl_80563F4C /* pi / 180: converts degrees to radians */
+extern f32 degToRadScale;
+#define DEG_TO_RAD degToRadScale /* pi / 180: converts degrees to radians */
 #pragma opt_propagation off
 /* Convert the three angles (degrees) in effect at +0xC/+0x10/+0x14 to radians
-   by multiplying with lbl_80563F4C (pi/180), and store them to out[0..2]. */
+   by multiplying with degToRadScale (pi/180), and store them to out[0..2]. */
 void convertEffectAnglesToRadians(void *out, void *effect)
 {
   f32 scale, degX, degY, degZ;
   f32 radZ, radY, radX;
   degZ = *((f32 *) (((u8 *) effect) + 0x14));
-  scale = lbl_80563F4C;
+  scale = degToRadScale;
   degY = *((f32 *) (((u8 *) effect) + 0x10));
   degX = *((f32 *) (((u8 *) effect) + 0xC));
   radZ = scale * degZ;
@@ -665,12 +665,12 @@ void convertEffectAnglesToRadians(void *out, void *effect)
 extern f32 gEffectAngleMinRad;
 extern f32 gEffectAngleMaxRad;
 /* Convert a camera effect's interpolated C angle (+0x18, in degrees) to radians and clamp it to [gEffectAngleMinRad, gEffectAngleMaxRad]. */ f32 getClampedEffectAngleRadians(void *effect) {
-    /* Return the effect field at +0x18 scaled by lbl_80563F4C and clamped to [gEffectAngleMaxRad, gEffectAngleMinRad]. */
+    /* Return the effect field at +0x18 scaled by degToRadScale and clamped to [gEffectAngleMaxRad, gEffectAngleMinRad]. */
     f32 angleRadians;
     f32 result;
     f32 angleDegrees;
     angleDegrees = *(f32 *)((u8 *)effect + 0x18);
-    angleRadians = lbl_80563F4C;
+    angleRadians = degToRadScale;
     result = gEffectAngleMaxRad;
     angleRadians *= angleDegrees;
     result = (result < angleRadians) ? result : angleRadians;
@@ -959,7 +959,7 @@ float __repair_r_1;
       switch (e->mode)
       {
         case 1:
-          fn_80274730(o, lbl_80563F4C * e->curC, lbl_80563F44, lbl_80563F44, lbl_80563F48);
+          fn_80274730(o, degToRadScale * e->curC, lbl_80563F44, lbl_80563F44, lbl_80563F48);
           break;
 
         case 5:
@@ -2003,7 +2003,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern u8 lbl_80346BA0[];
   extern char lbl_80347310[];
   extern float lbl_80563F48;
-  extern float lbl_80563F4C;
+  extern float degToRadScale;
   extern float lbl_80563F50;
   extern float lbl_80563F9C;
   u8 *table;
@@ -2096,7 +2096,7 @@ void fn_80273604(void *arg0, s32 arg1)
       }
       transformPoint(((u8 *) arg0) + 0x7C, scratch.pos, ((u8 *) arg0) + 0xC0);
       mat33Mul(((u8 *) arg0) + 0x58, scratch.matrix, ((u8 *) arg0) + 0xC0);
-      *((float *) (((u8 *) arg0) + 0xBC)) = (*((float *) (state + 0x20))) * lbl_80563F4C;
+      *((float *) (((u8 *) arg0) + 0xBC)) = (*((float *) (state + 0x20))) * degToRadScale;
       return;
     }
 
