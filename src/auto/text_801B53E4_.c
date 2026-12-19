@@ -41,7 +41,7 @@ struct BpxObject {
 };
 
 extern f32 lbl_80562690;
-extern f32 lbl_805626A0;
+extern f32 sObjectBoxMargin;
 extern f32 lbl_805626A4;
 extern f32 lbl_805626A8;
 extern f32 lbl_80435EB8[4];
@@ -391,7 +391,7 @@ extern "C" void quadTreeAddObjectLinks(void *arg0, void **arg1, s32 arg2) {
     s32 i;
     void *obj;
 
-    base = lbl_805626A0;
+    base = sObjectBoxMargin;
     item = arg1;
     for (i = 0; i < arg2; i++) {
         obj = *item;
