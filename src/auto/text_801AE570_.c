@@ -4,7 +4,7 @@
 
 #include <static_dtor.h>
 
-extern StaticDtorRecord lbl_8055E5F8; /* this module's record, in .sbss */
+extern StaticDtorRecord gRaceResultDtorRecord; /* this module's record, in .sbss */
 extern int lbl_8055E600;              /* state word right behind it */
 void fn_8000D838(void *);
 void initRaceResultModule(void);
@@ -14,7 +14,7 @@ DECL_SECTION(".ctors$00") funcptr_t D_802ED23C = initRaceResultModule;
 
 void initRaceResultModule(void) {
 #define RegisterStaticDtor fn_8000D838
-#define s_dtorRecord       lbl_8055E5F8
+#define s_dtorRecord       gRaceResultDtorRecord
 #define s_stateWord        lbl_8055E600
     /* C++ static initializer (its .ctors entry is at 0x802ED23C) of the module
      * whose code starts at fn_801AE600: chain this module's static-destructor
