@@ -1763,7 +1763,7 @@ s32 rebuildDebugWaterLayerList(void) {
 extern void sSaveRoadOpacityPanelTitle(void);
 void buildSavePanelTextEntries(void *);
 void setupBrushColumn(void);
-void setupSaveRoadOpacityDebugPanel(void) {
+/* Build the debug viewer's mode-3 "Save Road-Opacity Map" panel each frame: wire the save control, then set up the brush column. */ void setupSaveRoadOpacityDebugPanel(void) {
     /* Build the "Save Road-Opacity Map" debug panel: wire the save control, then set up the record list. */
     buildSavePanelTextEntries(sSaveRoadOpacityPanelTitle);
     setupBrushColumn();
