@@ -201,7 +201,7 @@ void resetSlotThrottleHold(void *unused, int slotIndex) {
 }
 
 #pragma dont_inline on
-void fn_8019315C(void *unused, int slotIndex) {
+void incrementSlotDriverCounter(void *unused, int slotIndex) {
     /* Increment the +0x300 counter of the racer registered at slotIndex, if any. */
     void *entry = gAIDriverTable[slotIndex];
     if (entry) ++*(int *)((char *)entry + 0x300);
@@ -1831,35 +1831,31 @@ extern void Abend_Panic(const char *, ...);
 void fn_801958D8(void *arg0) {
     void *tmp;
     int state;
-    int cur;
-    float f;
-    tmp = *(void **)((char *)arg0 + 0x288);
-    state = *(int *)((char *)tmp + 0x24);
-    cur = *(int *)((char *)arg0 + 0x268);
-    if (cur != state) {
+
+    int oldState;
+    tmp = *((void **)((char *)arg0 + 0x288));
+    oldState = *((int *)((char *)arg0 + 0x268));
+    state = *((int *)((char *)tmp + 0x24));
+    if (oldState != state) {
         switch (state) {
         case 0:
-            *(float *)((char *)arg0 + 0x1E4) = *(float *)((char *)arg0 + 0x26C);
-            *(float *)((char *)arg0 + 0x2B8) = *(float *)((char *)tmp + 0x34);
-            *(int *)((char *)arg0 + 0x260) = 0;
+            *((float *)((char *)arg0 + 0x1E4)) = *((float *)((char *)arg0 + 0x26C));
+            *((float *)((char *)arg0 + 0x2B8)) = *((float *)((char *)tmp + 0x34));
+            *((int *)((char *)arg0 + 0x260)) = 0;
             break;
         case 1:
-            *(float *)((char *)arg0 + 0x1E8) = lbl_805621A0;
+            *((float *)((char *)arg0 + 0x1E8)) = -1000.0f;
             break;
-        case 3: {
-            float val = *(float *)((char *)arg0 + 0x26C);
-            float cmp = *(float *)((char *)arg0 + 0x278);
-            f = (cmp > gLevelMin) ? gLevelMax : lbl_805621A4;
-            *(float *)((char *)arg0 + 0x1DC) = val;
-            *(float *)((char *)arg0 + 0x2C0) = f;
+        case 3:
+            *((float *)((char *)arg0 + 0x1DC)) = *((float *)((char *)arg0 + 0x26C));
+            *((float *)((char *)arg0 + 0x2C0)) =
+                (*((float *)((char *)arg0 + 0x278)) > 0.0f) ? 1.0f : -1.0f;
             break;
-        }
         default:
             Abend_Panic(lbl_803332D8);
             break;
         }
-        cur = state;
-        *(int *)((char *)arg0 + 0x268) = cur;
+        *((int *)((char *)arg0 + 0x268)) = state;
     }
 }
 
@@ -3477,7 +3473,7 @@ extern "C" void recordTruckTargetHit(void *driverObject, int targetId, float hit
 #pragma cplusplus reset
 #pragma scheduling on
 extern float lbl_8055A48C, lbl_80562194, lbl_8056227C, lbl_80562280, gLevelMax, gLevelMin, lbl_805621A4, lbl_8056215C, lbl_80562284, lbl_80562288, lbl_80562268, lbl_80562274, lbl_8056228C;
-extern void fn_8019315C(void *, int);
+extern void incrementSlotDriverCounter(void *, int);
 extern int assignCarToDriverSlot(void *, int, signed char);
 #pragma cplusplus on
 void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
@@ -3501,7 +3497,7 @@ void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
       float absDiff;
       float limit;
 
-      fn_8019315C(o, o->targetHitId);
+      incrementSlotDriverCounter(o, o->targetHitId);
       i = o->targetHitId;
       other = (AIDriver *)gAIDriverTable[i];
       lerpWidth = f31 + (((float) __fabs((double) o->targetHitOutput)) * (f30 - f31));
