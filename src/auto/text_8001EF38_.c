@@ -117,7 +117,7 @@ typedef struct VTbl {
 struct VObj { VTbl* vt; };
 /* Initialize the achievements module: register the ACHV archive block and build
  * the lifetime-counter coefficient table from it. */
-void initAchievementsSubsystem(void) {
+/* Initialize the achievements module: register the ACHV archive block, then build the lifetime-counter value table from the value file. */ void initAchievementsSubsystem(void) {
     initAchievements();
     buildAchievementCounterValues();
 }
