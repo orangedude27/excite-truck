@@ -394,7 +394,8 @@ s32 fn_8000D764(void) {
 }
 
 extern s32 isBootOption400Set(void);
-/* Return 1 when boot option bit 0x400 (lbl_8055D5A0 bit 10) is clear. */
+/* Return 1 when boot option bit 0x400 (lbl_8055D5A0 bit 10) is clear; when clear,
+ * every menu slot is offered (isMenuSlotSelectable). */
 s32 isBootOption400Clear(void) {
     return isBootOption400Set() == 0;
 }
