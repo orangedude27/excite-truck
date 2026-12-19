@@ -61,12 +61,12 @@ void fn_80018B70(void) {
 
 /* qsort comparator for unlockable records: order by value ascending, using the
  * original collection index as a stable tiebreaker when values are equal. */
-s32 compareUnlockableEntries(void *arg0, void *arg1) {
+/* qsort comparator for unlockable records: order by value ascending, using the original collection index as a stable tiebreaker when values are equal. */ s32 compareUnlockableEntries(void *lhs, void *rhs) {
     s32 diff;
 
-    diff = ((UnlockableEntry *)arg0)->value - ((UnlockableEntry *)arg1)->value;
+    diff = ((UnlockableEntry *)lhs)->value - ((UnlockableEntry *)rhs)->value;
     if (diff == 0) {
-        return ((UnlockableEntry *)arg0)->sortIndex - ((UnlockableEntry *)arg1)->sortIndex;
+        return ((UnlockableEntry *)lhs)->sortIndex - ((UnlockableEntry *)rhs)->sortIndex;
     }
     return diff;
 }
