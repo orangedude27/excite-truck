@@ -36,7 +36,7 @@ void stampGuiTimestamp(void) {
 }
 #pragma dont_inline off
 
-int getGuiElapsedMs(void) {
+/* Milliseconds elapsed since stampGuiTimestamp stamped sGuiOpenTimeMs when the screen opened. */ int getGuiElapsedMs(void) {
 #define getCurrentTime KERNEL_GetTimeMs
 #define sGuiTimestamp  sGuiOpenTimeMs
     /* Return the milliseconds elapsed since the GUI timestamp was set;
