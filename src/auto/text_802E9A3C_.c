@@ -1353,7 +1353,7 @@ void fn_802EC32C(long stream, long deleteFlag) {
 
 /* Set the stream's current position (+8) to pos when it lies in [0, size) (size at +C);
  * return 1 on success, 0 when out of range. */
-long seekMp3Stream(void *stream, long pos) {
+/* Set the MP3 stream's current position (+8) to pos when it lies in [0, size); return 1 on success, 0 when out of range. */ long seekMp3Stream(void *stream, long pos) {
     if (pos < 0)
         goto fail;
     if (pos >= *(long *)((char *)stream + 0xC))
