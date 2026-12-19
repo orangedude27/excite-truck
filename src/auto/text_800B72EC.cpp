@@ -3025,10 +3025,10 @@ extern "C" void fn_800B7C60(void) {
     return (-status | status) >> 31;
 }
 
-extern "C" s32 vfFindFirstFile(void) {
+/* Find the first directory entry matching the wildcard path in r3 (attr mask r4, find-data buffer r5) by running findFirstFileByPath, and fold its status into vfStatusToMask's 0/-1 mask (0 on success). */ extern "C" s32 vfFindFirstFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))findFirstFileByPath)();
-    return (-value | value) >> 31;
+    s32 status = ((s32 (*)(void))findFirstFileByPath)();
+    return (-status | status) >> 31;
 }
 
 extern "C" s32 fn_800B7CBC(void) {
