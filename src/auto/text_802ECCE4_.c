@@ -128,7 +128,7 @@ s32 retireSingleMovie(void) {
 #pragma dont_inline reset
 
 /* Stop the current single movie, then play the "uisingle" movie on its own. */
-void playUiSingleMovie(void) {
+/* Retire the current single movie, then queue the "uisingle" movie by name. */ void playUiSingleMovie(void) {
     retireSingleMovie();
     playSingleMovie(sUiSingleMovieName);
 }
