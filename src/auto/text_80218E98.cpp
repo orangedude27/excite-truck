@@ -4733,80 +4733,88 @@ extern "C" char sliderFillImageName[];
 extern "C" f32 lbl_80563518;
 #pragma push
 #pragma opt_common_subs on
-extern "C" s32 handleStepSliderKey(void *arg0, s32 arg1)
+/* Key handler of the step slider built by constructHSlider (vtable lbl_8033E878).
+ * While the cached selection entry at +0x274 still matches the slider's cursor id
+ * at +0x278, LEFT/RIGHT move the bound value (+0x250) by one of its stepCount
+ * (+0x254) discrete positions, clamped to [minValue, maxValue] (+0x248/+0x24C) --
+ * 0.005f is the rounding bias that turns the current value into a step index --
+ * and skip the key sound when the value cannot move.  UP/DOWN move the parent
+ * menu's selection when it has more than one entry.  Returns whether the key was
+ * used. */
+extern "C" s32 handleStepSliderKey(void *sliderArg, s32 key)
 {
-  s32 *idx = *((s32 **) (((u8 *) arg0) + 0x274));
-  if (idx == 0)
+  s32 *selectedEntry = *((s32 **) (((u8 *) sliderArg) + 0x274));
+  if (selectedEntry == 0)
   {
     return 0;
   }
-  if ((*((s32 *) (((u8 *) arg0) + 0x278))) != (*idx))
+  if ((*((s32 *) (((u8 *) sliderArg) + 0x278))) != (*selectedEntry))
   {
     return 0;
   }
-  f32 *value = *((f32 **) (((u8 *) arg0) + 0x250));
-  f32 old = *value;
-  switch (arg1)
+  f32 *valuePtr = *((f32 **) (((u8 *) sliderArg) + 0x250));
+  f32 oldValue = *valuePtr;
+  switch (key)
   {
-    case 0x127:
+    case MENU_KEY_RIGHT:
     {
-      s32 n = (*((s32 *) (((u8 *) arg0) + 0x254))) - 1;
-      s32 step = ((s32) (lbl_80563518 + ((((f32) n) * (old - *((f32 *) (((u8 *) arg0) + 0x248)))) / (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))))) + 1;
-      f32 t = *((f32 *) (((u8 *) arg0) + 0x248)) + ((((f32) step) * (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))) / ((f32) n));
-      if (t < (*((f32 *) (((u8 *) arg0) + 0x248))))
+      s32 lastStep = (*((s32 *) (((u8 *) sliderArg) + 0x254))) - 1;
+      s32 stepIndex = ((s32) (lbl_80563518 + ((((f32) lastStep) * (oldValue - *((f32 *) (((u8 *) sliderArg) + 0x248)))) / (*((f32 *) (((u8 *) sliderArg) + 0x24c)) - *((f32 *) (((u8 *) sliderArg) + 0x248)))))) + 1;
+      f32 newValue = *((f32 *) (((u8 *) sliderArg) + 0x248)) + ((((f32) stepIndex) * (*((f32 *) (((u8 *) sliderArg) + 0x24c)) - *((f32 *) (((u8 *) sliderArg) + 0x248)))) / ((f32) lastStep));
+      if (newValue < (*((f32 *) (((u8 *) sliderArg) + 0x248))))
       {
-        t = *((f32 *) (((u8 *) arg0) + 0x248));
+        newValue = *((f32 *) (((u8 *) sliderArg) + 0x248));
       }
-      if (t > (*((f32 *) (((u8 *) arg0) + 0x24c))))
+      if (newValue > (*((f32 *) (((u8 *) sliderArg) + 0x24c))))
       {
-        t = *((f32 *) (((u8 *) arg0) + 0x24c));
+        newValue = *((f32 *) (((u8 *) sliderArg) + 0x24c));
       }
-      *value = t;
-      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&s_floatEpsilon))))
+      *valuePtr = newValue;
+      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) sliderArg) + 0x250)))) - oldValue))) <= (*((f32 *) (&s_floatEpsilon))))
       {
         suppressUiKeySound();
       }
       return 1;
     }
 
-    case 0x125:
+    case MENU_KEY_LEFT:
     {
-      s32 n = (*((s32 *) (((u8 *) arg0) + 0x254))) - 1;
-      s32 step = ((s32) (lbl_80563518 + ((((f32) n) * (old - *((f32 *) (((u8 *) arg0) + 0x248)))) / (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))))) - 1;
-      f32 t = *((f32 *) (((u8 *) arg0) + 0x248)) + ((((f32) step) * (*((f32 *) (((u8 *) arg0) + 0x24c)) - *((f32 *) (((u8 *) arg0) + 0x248)))) / ((f32) n));
-      if (t < (*((f32 *) (((u8 *) arg0) + 0x248))))
+      s32 lastStep = (*((s32 *) (((u8 *) sliderArg) + 0x254))) - 1;
+      s32 stepIndex = ((s32) (lbl_80563518 + ((((f32) lastStep) * (oldValue - *((f32 *) (((u8 *) sliderArg) + 0x248)))) / (*((f32 *) (((u8 *) sliderArg) + 0x24c)) - *((f32 *) (((u8 *) sliderArg) + 0x248)))))) - 1;
+      f32 newValue = *((f32 *) (((u8 *) sliderArg) + 0x248)) + ((((f32) stepIndex) * (*((f32 *) (((u8 *) sliderArg) + 0x24c)) - *((f32 *) (((u8 *) sliderArg) + 0x248)))) / ((f32) lastStep));
+      if (newValue < (*((f32 *) (((u8 *) sliderArg) + 0x248))))
       {
-        t = *((f32 *) (((u8 *) arg0) + 0x248));
+        newValue = *((f32 *) (((u8 *) sliderArg) + 0x248));
       }
-      if (t > (*((f32 *) (((u8 *) arg0) + 0x24c))))
+      if (newValue > (*((f32 *) (((u8 *) sliderArg) + 0x24c))))
       {
-        t = *((f32 *) (((u8 *) arg0) + 0x24c));
+        newValue = *((f32 *) (((u8 *) sliderArg) + 0x24c));
       }
-      *value = t;
-      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&s_floatEpsilon))))
+      *valuePtr = newValue;
+      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) sliderArg) + 0x250)))) - oldValue))) <= (*((f32 *) (&s_floatEpsilon))))
       {
         suppressUiKeySound();
       }
       return 1;
     }
 
-    case 0x126:
+    case MENU_KEY_UP:
     {
-      void *obj = *((void **) (((u8 *) arg0) + 0x2C));
-      if ((*((s32 *) (((u8 *) obj) + 0x494))) > 1)
+      void *parent = *((void **) (((u8 *) sliderArg) + 0x2C));
+      if ((*((s32 *) (((u8 *) parent) + 0x494))) > 1)
       {
-        selectPreviousMenuEntry((s32) obj);
+        selectPreviousMenuEntry((s32) parent);
         return 1;
       }
       break;
     }
 
-    case 0x128:
+    case MENU_KEY_DOWN:
     {
-      void *obj = *((void **) (((u8 *) arg0) + 0x2C));
-      if ((*((s32 *) (((u8 *) obj) + 0x494))) > 1)
+      void *parent = *((void **) (((u8 *) sliderArg) + 0x2C));
+      if ((*((s32 *) (((u8 *) parent) + 0x494))) > 1)
       {
-        selectNextMenuEntry((s32) obj);
+        selectNextMenuEntry((s32) parent);
         return 1;
       }
       break;
