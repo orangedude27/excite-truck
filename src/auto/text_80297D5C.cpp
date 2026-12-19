@@ -2111,7 +2111,7 @@ extern "C" void* getTrackNote(void*, int);
 extern "C" int EventUnInstallHandler(void*);
 extern "C" int torchFireManEventHandler(void*);
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void*, int);
-extern "C" int fn_8029BFF8(void*);
+extern "C" int backfireEventHandler(void*);
 extern const char* sBffaceTexName;
 extern const char* sBfedgeTexName;
 extern const char sBackfirePanicText[];
@@ -2427,14 +2427,14 @@ extern "C" void fn_8029B824(void *arg0)
 
 }
 #pragma pop
-/* Allocates and constructs the BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): initializes its ExhaustTorchMan, stores it, registers fn_8029BFF8 on event slot 4, resets per-track backfire state, and returns the BackfireMan. */
-/* Construct a BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): allocate and init it, store it at *self, register fn_8029BFF8 on event slot 4, reset per-track backfire state, return self. */ extern "C" void* constructBackfireMan(void* self) {
+/* Allocates and constructs the BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): initializes its ExhaustTorchMan, stores it, registers backfireEventHandler on event slot 4, resets per-track backfire state, and returns the BackfireMan. */
+/* Construct a BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): allocate and init it, store it at *self, register backfireEventHandler on event slot 4, reset per-track backfire state, return self. */ extern "C" void* constructBackfireMan(void* self) {
     int backfireMan = operatorNew(0x1FC, lbl_80349550);
     if (backfireMan != 0) {
         backfireMan = ExhaustTorchMan_init((void*)backfireMan);
     }
     *(int*)self = backfireMan;
-    Event_RegisterHandler((void*)fn_8029BFF8, 4);
+    Event_RegisterHandler((void*)backfireEventHandler, 4);
     resetBackfireMan(self);
     return self;
 }
@@ -2448,7 +2448,7 @@ extern "C" int Event_RegisterHandler(void*, int);
    deleting-destructor flag is set. */
 void* destroyBackfireMan(void* backfireMan, int deletingFlag) {
     if (backfireMan != 0) {
-        EventUnInstallHandler((void*)fn_8029BFF8);
+        EventUnInstallHandler((void*)backfireEventHandler);
         ((void (*)(void*, int))__dt__Q210JASDrumSet5TPercFv_8029AE88)(*(void**)backfireMan, 1);
         if (deletingFlag > 0) {
             fn_80128668(backfireMan);
@@ -2773,7 +2773,7 @@ extern "C" void createTorchFireEffect(void *effectOut) {
     *(void**)effectOut = ((void* (*)(void*, void*, void*))createParticleEffect)(argsBuffer + 0x18, sTorchFireEffectName, gEffectTextureRef);
 }
 #pragma scheduling on
-int fn_8029BFF8(void* payload) {
+int backfireEventHandler(void* payload) {
     /* Per-frame backfire event handler registered for event type 4 by the
      * BackfireMan constructor: interpret the payload as a backfire request and
      * apply it to the matching record of the global backfire table, then report
