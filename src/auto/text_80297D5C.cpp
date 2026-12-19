@@ -2494,7 +2494,7 @@ extern "C" int lbl_802FA9F0[];
 extern float lbl_805645C4;
 #pragma push
 #pragma opt_dead_code off
-extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
+extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg1) {
     struct Args {
         int index;
         float rate;
@@ -2654,7 +2654,7 @@ extern "C" void spawnTorchFireEffects(void* torchFireMan) {
 extern "C" void releaseTextureRef(int);
 extern float minusOneConstant;
 extern "C" void setBoostFireSlotLifetime(void*, void*);
-extern "C" void fn_8029BA94(void*, void*);
+extern "C" void updateBackfireRecord(void*, void*);
 extern "C" int boostFireStartEventHandler(int*);
 extern "C" int boostFireActivateEventHandler(int*);
 extern "C" void* createFXSequence(char*);
@@ -2778,7 +2778,7 @@ int fn_8029BFF8(void* payload) {
      * BackfireMan constructor: interpret the payload as a backfire request and
      * apply it to the matching record of the global backfire table, then report
      * the 16 payload bytes consumed. */
-    fn_8029BA94(gBackfireMan, payload);
+    updateBackfireRecord(gBackfireMan, payload);
     return 0x10;
 }
 
