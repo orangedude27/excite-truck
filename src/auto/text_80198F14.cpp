@@ -2290,43 +2290,43 @@ extern f32 fltRayEpsilon;
 extern f32 fltMinMag;
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" s32 intersectRaySphere(const f32 *arg0, const f32 *arg1, f32 *arg2, f32 *arg3, const f32 *arg4, void *arg5, f32 farg0) {
-    f32 dx = arg0[0] - arg4[0];
-    f32 dy = arg0[1] - arg4[1];
-    f32 dz = arg0[2] - arg4[2];
+/* Ray-sphere intersection: solve the quadratic, and if the near hit is closer than *bestDist, store the distance and normalized center-to-hit normal. */ extern "C" s32 intersectRaySphere(const f32 *rayOrigin, const f32 *rayDir, f32 *bestDist, f32 *hitNormal, const f32 *sphereCenter, void *unused, f32 radius) {
+    f32 dx = rayOrigin[0] - sphereCenter[0];
+    f32 dy = rayOrigin[1] - sphereCenter[1];
+    f32 dz = rayOrigin[2] - sphereCenter[2];
     f32 delta[3];
-    f32 val;
-    f32 dot2;
+    f32 twiceProj;
+    f32 deltaLenSq;
     f32 radiusSq;
-    f32 valueSq;
-    f32 t;
-    f32 mag;
-    f32 scale;
-    f32 norm;
+    f32 projSq;
+    f32 disc;
+    f32 sqrtDisc;
+    f32 hitT;
+    f32 invMag;
     delta[0] = dx;
     delta[1] = dy;
     delta[2] = dz;
-    val = fltTwo * PSVECDotProduct((const Vec *)delta, (const Vec *)arg1);
-    dot2 = PSVECDotProduct((const Vec *)delta, (const Vec *)delta);
-    radiusSq = farg0 * farg0;
-    valueSq = val * val;
-    t = valueSq - fltFour * (dot2 - radiusSq);
-    if (t > fltRayEpsilon) {
-        mag = (f32)mslSqrt(t);
-        scale = fltHalf * (-val - mag);
-        if (scale >= s_floatZero && scale < *arg2) {
-            *arg2 = scale;
-            arg3[0] = delta[0] + arg1[0] * scale;
-            arg3[1] = delta[1] + arg1[1] * scale;
-            arg3[2] = delta[2] + arg1[2] * scale;
-            mag = PSVECMag((const Vec *)arg3);
-            norm = s_floatOne / (fltMinMag > mag ? fltMinMag : mag);
-            f32 o0 = arg3[0] * norm;
-            f32 o1 = arg3[1] * norm;
-            f32 o2 = arg3[2] * norm;
-            arg3[0] = o0;
-            arg3[1] = o1;
-            arg3[2] = o2;
+    twiceProj = fltTwo * PSVECDotProduct((const Vec *)delta, (const Vec *)rayDir);
+    deltaLenSq = PSVECDotProduct((const Vec *)delta, (const Vec *)delta);
+    radiusSq = radius * radius;
+    projSq = twiceProj * twiceProj;
+    disc = projSq - fltFour * (deltaLenSq - radiusSq);
+    if (disc > fltRayEpsilon) {
+        sqrtDisc = (f32)mslSqrt(disc);
+        hitT = fltHalf * (-twiceProj - sqrtDisc);
+        if (hitT >= s_floatZero && hitT < *bestDist) {
+            *bestDist = hitT;
+            hitNormal[0] = delta[0] + rayDir[0] * hitT;
+            hitNormal[1] = delta[1] + rayDir[1] * hitT;
+            hitNormal[2] = delta[2] + rayDir[2] * hitT;
+            sqrtDisc = PSVECMag((const Vec *)hitNormal);
+            invMag = s_floatOne / (fltMinMag > sqrtDisc ? fltMinMag : sqrtDisc);
+            f32 o0 = hitNormal[0] * invMag;
+            f32 o1 = hitNormal[1] * invMag;
+            f32 o2 = hitNormal[2] * invMag;
+            hitNormal[0] = o0;
+            hitNormal[1] = o1;
+            hitNormal[2] = o2;
             return 1;
         }
     }
