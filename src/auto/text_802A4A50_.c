@@ -1002,7 +1002,7 @@ void fn_802A5CA4(void *arg0)
 #pragma processor 750
 #pragma scheduling on
 #pragma use_lmw_stmw off
-void drawWeatherOverlay(void *arg0) {
+/* Draw the weather overlay when the effect is active: a point-sprite batch for the particles (point size scaled by 1/PSVECMag of the wind vector, clamped to 0xff) with per-point fallback projection if the batch overflows, then a full-screen grid of 64px textured quads (0x6EFFFFFF) offset by the drift floats at +0x14/+0x18. */ void drawWeatherOverlay(void *arg0) {
     Obj802A5FE4 *o = (Obj802A5FE4 *)arg0;
     f32 saved;
     s32 scaled, t;
