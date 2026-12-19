@@ -405,8 +405,6 @@ extern void fn_801E53A8(void *, void *, void *, int, float);
 #pragma fp_contract on
 #pragma use_lmw_stmw off
 void fn_8028D7C0(int arg0) {
-    register float scale;
-    register double bias;
     register int outerOffset;
     register int offset;
     register int *table;
@@ -415,30 +413,18 @@ void fn_8028D7C0(int arg0) {
     register int inner;
     register int *item;
 
-    bias = lbl_805643F8;
-    scale = lbl_805643F4;
     table = (int *)((char *)&sSkidHandlers + arg0 * 0x1C);
     outer = 0;
     outerOffset = 0;
     while (outer < sSkidSlotCount) {
-        int *temp;
-        temp = (int *)((char *)table[5] + outerOffset);
-        group = temp;
+        group = (int *)((char *)table[5] + outerOffset);
         inner = 0;
         offset = 0;
         while (inner < group[1]) {
             item = (int *)((char *)group[0] + offset);
-            {
-                double raw;
-                float value;
-                *(unsigned int *)&raw = 0x43300000;
-                *((unsigned int *)&raw + 1) =
-                    *(unsigned short *)((char *)item + 0x24);
-                value = (float)(raw - bias);
-                fn_801E53A8(item, (char *)item + 0xC, (char *)item + 0x18,
-                            *((unsigned char *)item + 0x26) != 0,
-                            scale * value);
-            }
+            fn_801E53A8(item, (char *)item + 0xC, (char *)item + 0x18,
+                        *((unsigned char *)item + 0x26) != 0,
+                        (1.0f / 65280.0f) * (float)*(unsigned short *)((char *)item + 0x24));
             offset += 0x28;
             inner++;
         }
