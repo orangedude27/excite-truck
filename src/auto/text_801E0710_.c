@@ -495,7 +495,7 @@ float getVec2Distance(const void *pointA, const void *pointB) {
 }
 
 /* 2D vector scaled-add: dst = base + dir * scale, computed component-wise. */
-void addScaledVec2(f32 *dst, f32 *base, f32 *dir, f32 scale) {
+/* 2D vector scaled-add: dst = base + dir * scale, component-wise. */ void addScaledVec2(f32 *dst, f32 *base, f32 *dir, f32 scale) {
     f32 outX = base[0] + dir[0] * scale;
     f32 outY = base[1] + dir[1] * scale;
     dst[0] = outX;
