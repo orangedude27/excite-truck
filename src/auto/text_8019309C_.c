@@ -1021,11 +1021,13 @@ extern float lbl_8055A488;
 extern float lbl_8056215C;
 #pragma dont_inline on
 /* Initialize the driver's lateral direction scale via initLateralDirectionScale, except in a
- * specific race state: when the object at +0x294 has kind 0x50, skip unless the
+ * specific race state: when the vehicle at +0x294 has kind 0x50, skip unless the
  * object at +0x288 holds 3 at +0x24. */
 void initLateralDirectionScaleChecked(void *driver) {
-    if (*(int *)((unsigned char *)*(void **)((unsigned char *)driver + 0x294) + 0x1F0) == 0x50) {
-        if (*(int *)((unsigned char *)*(void **)((unsigned char *)driver + 0x288) + 0x24) != 3) {
+    void *vehicle = *(void **)((unsigned char *)driver + 0x294);
+    if (*(int *)((unsigned char *)vehicle + 0x1F0) == 0x50) {
+        void *slot = *(void **)((unsigned char *)driver + 0x288);
+        if (*(int *)((unsigned char *)slot + 0x24) != 3) {
             return;
         }
         initLateralDirectionScale(driver);
