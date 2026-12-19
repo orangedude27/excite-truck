@@ -2796,7 +2796,7 @@ extern "C" void findFirstFileByPath(void *pattern, s32 attrMask, s32 findData) {
 }
 
 extern "C" void* openFileByInfo(void*);
-extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void vfFindNextFileHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     // Alarm callback: resolve the file state for this alarm (openFileByInfo), then fold the result into a nonzero sign mask (vfStatusToMask).
     vfStatusToMask((s32)openFileByInfo(alarm));
@@ -3033,7 +3033,7 @@ extern "C" void fn_800B7C60(void) {
 
 /* Advance the directory search whose find-data buffer arrives in r3 by running the find-next worker (openFileByInfo on that buffer), and fold its status into vfStatusToMask's 0/-1 mask (0 while entries remain). */ extern "C" s32 vfFindNextFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 status = ((s32 (*)(void))fn_800B7684)();
+    s32 status = ((s32 (*)(void))vfFindNextFileHandler)();
     return (-status | status) >> 31;
 }
 

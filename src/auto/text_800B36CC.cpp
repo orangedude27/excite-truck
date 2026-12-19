@@ -12351,7 +12351,7 @@ extern "C" void findFirstFileByPath(void *path, s32 arg1, s32 arg2) {
 }
 
 extern "C" void* openFileByInfo(void*);
-extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void vfFindNextFileHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     // Alarm callback: resolve the file state for this alarm (openFileByInfo), then fold the result into a nonzero sign mask (vfStatusToMask).
     vfStatusToMask((s32)openFileByInfo(alarm));
@@ -12582,7 +12582,7 @@ extern "C" s32 vfFindFirstFile(void) {
 
 extern "C" s32 vfFindNextFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B7684)();
+    s32 value = ((s32 (*)(void))vfFindNextFileHandler)();
     return (-value | value) >> 31;
 }
 
