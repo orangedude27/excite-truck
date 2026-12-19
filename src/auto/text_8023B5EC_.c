@@ -5,13 +5,13 @@ void fn_802E712C(void);
 void fn_802E6CA4(int);
 int fn_802E6CA8(void);
 
-void fn_8023B5EC(void);
+void beginSaveGameFlow(void);
 void InitMenuSelectionState(void);
 void PrepareMenuSelectionLookup(void);
 #pragma dont_inline on
 /* Kick off the memory-card save flow: invoke the two card hooks (the second
    with argument 1), then load and validate the chunked MCSH save file. */
-void fn_8023B5EC(void) {
+void beginSaveGameFlow(void) {
     fn_802E712C();
     fn_802E6CA4(1);
     fn_802E6CA8();
@@ -21,7 +21,7 @@ void fn_8023B5EC(void) {
 /* Run the memory-card save flow, then set up the per-slot control schemes
    and menu option defaults. */
 void prepareMenuSelection(void) {
-    fn_8023B5EC();
+    beginSaveGameFlow();
     InitMenuSelectionState();
     PrepareMenuSelectionLookup();
 }

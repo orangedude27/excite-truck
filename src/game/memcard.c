@@ -94,7 +94,7 @@ loop_check:
 #pragma dont_inline off
 
 /* No-op second memory-card hook: called with flag 1 at the start of the save
- * flow (fn_8023B5EC), between fn_802E712C and the MCSH load fn_802E6CA8. */
+ * flow (beginSaveGameFlow), between fn_802E712C and the MCSH load fn_802E6CA8. */
 void fn_802E6CA4(void) {}
 
 #pragma use_lmw_stmw off
@@ -132,13 +132,13 @@ int fn_802E6CA8(void)
   }
   else
   {
-    size = *((int *) (allocation + 0x204C));
-    if (size != payloadSize)
+    int fileSize = *((int *) (allocation + 0x204C));
+    if (fileSize != payloadSize)
     {
-      Abend_Log(messages + 0x68, size, payloadSize);
+      Abend_Log(messages + 0x68, fileSize, payloadSize);
     }
     else
-      if (((((*((unsigned int *) (allocation + 0x2040))) != 0x4D435348) || ((*((unsigned int *) (allocation + 0x2044))) != 4)) || ((*((unsigned int *) (allocation + 0x2048))) != 0x20D0)) || (((unsigned int) size) != ((unsigned int) payloadSize)))
+      if (((((*((unsigned int *) (allocation + 0x2040))) != 0x4D435348) || ((*((unsigned int *) (allocation + 0x2044))) != 4)) || ((*((unsigned int *) (allocation + 0x2048))) != 0x20D0)) || (((unsigned int) fileSize) != ((unsigned int) payloadSize)))
     {
       Abend_Log(messages + 0x88);
       Abend_Log(messages + 0xB0, *((unsigned int *) (allocation + 0x2040)), *((unsigned int *) (allocation + 0x2044)), *((unsigned int *) (allocation + 0x2048)), *((unsigned int *) (allocation + 0x204C)));
