@@ -260,13 +260,13 @@ extern void shuffleWordList(void *);
 void fn_80017C18(void *arg0, s32 *arg1)
 {
   char *__repair_addr;
-  register s32 k;
-  register s32 *items;
-  register void *cursor;
-  register s32 i;
-  register s32 n;
-  register void *object;
-  register s32 *entry;
+  s32 *entry;
+  s32 *items;
+  void *cursor;
+  s32 i;
+  s32 n;
+  void *object;
+  s32 k;
   s32 j;
   s32 offset;
   unsigned long target;
@@ -619,7 +619,7 @@ extern void *getContestSlotEntry(s32);
 }
 
 /* Set the forced entry-count override (gForcedEntryCount) to atoi()'s result. */
-void fn_80018794(void) {
+void setForceEntryCount(void) {
     gForcedEntryCount = (void*)atoi();
 }
 
