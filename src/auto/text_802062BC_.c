@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055ED60;
+extern void *s_splitScreenDtorRecord;
 extern int s_splitScreenObjectState;
 void fn_8000D838(void *);
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
 void fn_802062BC(void) {
-#define s_initRecord lbl_8055ED60
+#define s_initRecord s_splitScreenDtorRecord
 #define s_value      s_splitScreenObjectState
     fn_8000D838(&s_initRecord);
     s_value = 0xFFFF0000;
