@@ -201,7 +201,7 @@ extern void initDebugResources(void), Sound_start(void);
 extern void *memset(void *, int, unsigned int);
 extern void LoadIntOptionValue(int, void *, int *);
 extern int isAllowedSettingValue(int);
-extern void fn_80265D74(void), fn_80128678(void), resumeSoundManager(void), fn_80127930(void);
+extern void fn_80265D74(void), setHeapVerboseFlag(void), resumeSoundManager(void), fn_80127930(void);
 extern void gxResetFrameCopyState(int);
 extern void fn_8000AEC4(void);
 extern int Abend_Log();
@@ -283,7 +283,7 @@ void fn_8000AF1C(void *arg0)
     setActiveGameState(state);
   }
   fn_80265D74();
-  fn_80128678();
+  setHeapVerboseFlag();
   resumeSoundManager();
   fn_80127930();
   gxResetFrameCopyState(0);
@@ -1040,7 +1040,7 @@ state_check:
         do {
             fn_80009C80();
         } while (consumeRestartRequest() != 0);
-        fn_80128678();
+        setHeapVerboseFlag();
     }
     requestPhysicsMode(0x1200, 0);
     if (consumeGameRestartRequest() != 0) {

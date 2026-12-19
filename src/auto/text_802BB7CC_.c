@@ -339,7 +339,7 @@ extern char kFmtAtCoordSum[];
 #pragma pop
 extern int fn_80128690(void);
 extern void clearHeapVerboseFlag(void);
-extern void fn_80128678(void);
+extern void setHeapVerboseFlag(void);
 extern int dumpMatMapLayers(void *, int);
 extern int sMatMapFileName;
 extern int sMatMap2FileName;
@@ -362,7 +362,7 @@ void setupMaterialMapImages(void) {
     dumpMatMapLayers(&sMatMap2FileName, 3);
     checksOff = (unsigned char)checksOffBefore;
     if (checksOff == 0)
-        fn_80128678(); /* turn them back on */
+        setHeapVerboseFlag(); /* turn them back on */
 }
 #pragma pop
 extern const char sInvalidChecksumMessage[];

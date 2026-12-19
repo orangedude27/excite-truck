@@ -17,7 +17,7 @@ extern void WaitForNamedResource(s32 *);
 extern s32 isResourceSetRegistered(s32 *);
 extern s32 fn_80128690(void);
 extern void clearHeapVerboseFlag(void);
-extern void fn_80128678(void);
+extern void setHeapVerboseFlag(void);
 extern void notifyMixerOfResource(s32 *);
 
 typedef signed char s8;
@@ -170,7 +170,7 @@ void fn_8020C2AC(void) {
             }
             *flag = one;
             if ((u8)tmp == 0) {
-                fn_80128678();
+                setHeapVerboseFlag();
             }
         }
         idx++;
@@ -213,7 +213,7 @@ extern void WaitForNamedResource(s32 *);
 extern s32 isResourceSetRegistered(s32 *);
 extern s32 fn_80128690(void);
 extern void clearHeapVerboseFlag(void);
-extern void fn_80128678(void);
+extern void setHeapVerboseFlag(void);
 extern void notifyMixerOfResource(s32 *);
 extern s8 gSelectedSongReady;
 extern s8 gPreRaceSngReady;

@@ -2542,7 +2542,7 @@ extern s32 valueFileLoadHumanReadable(void *, void *, void *);
 extern void clearHeapVerboseFlag(void);
 extern void queueAndWaitForResourceSet(void *);
 extern void releaseResourceSetStub(void *);
-extern void fn_80128678(void);
+extern void setHeapVerboseFlag(void);
 /* Debug-menu callback: ask valueFileLoadHumanReadable for the dir/name of the selected interlude file ("intrlude.txt"), build a "%s/%s" path, load its resource set and report on the console line; the load branch is dead on this platform because valueFileLoadHumanReadable is a stub that always returns 0. */ void loadSelectedInterludeFile(void) {
     /* Load the selected interlude file from the debug menu: query path/name parts, build the file path, load it, and report status. */
     char filePath[256];
@@ -2556,7 +2556,7 @@ extern void fn_80128678(void);
         queueAndWaitForResourceSet(nameOut);
         fn_801C3D88(filePath);
         releaseResourceSetStub(nameOut);
-        fn_80128678();
+        setHeapVerboseFlag();
         sprintf(sDebugConsoleLine, stringPool + 0x52c);
     } else {
         sprintf(sDebugConsoleLine, stringPool + 0x544);

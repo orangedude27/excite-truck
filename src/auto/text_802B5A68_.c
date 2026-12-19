@@ -379,7 +379,7 @@ void fn_802B5EE8(void)
 extern s32 gDebugViewMode;
 extern float lbl_8055FA18;
 __declspec(section ".data") extern s32 lbl_804BE7D8;
-extern s32 fn_80128678(void);
+extern s32 setHeapVerboseFlag(void);
 extern s32 clearHeapVerboseFlag(void);
 extern void *getSceneCallbackSingleton(void);
 extern s32 fn_802A7BDC(s32, s32);
@@ -409,7 +409,7 @@ extern "C" void exportSceneCallbackEntries(s32 collection) {
         fn_802A7BDC(collection, entry);
         itemCount++;
     } while (itemCount < 10);
-    fn_80128678();
+    setHeapVerboseFlag();
 }
 #pragma cplusplus reset
 #pragma pop
@@ -462,7 +462,7 @@ void fn_802B618C(void) {
 #define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     getMaterialSetAt(matSetIndex);
     clearHeapVerboseFlag();
-    fn_80128678();
+    setHeapVerboseFlag();
 #undef matSetIndex
 }
 
@@ -1053,7 +1053,7 @@ void fn_802B6AC0(void) {
                 }
                 freeSimpleTgaBuffer();
             }
-            if ((u8)exists == 0) fn_80128678();
+            if ((u8)exists == 0) setHeapVerboseFlag();
             if (entry->width == 0) {
                 s32 remaining = 0x20;
                 entryName = entry->name;
