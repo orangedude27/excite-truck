@@ -4,7 +4,7 @@
 extern float lbl_80561BA8;
 extern void *memset(void *, int, unsigned int);
 extern void removeFromPhobList(unsigned int, void *);
-extern void fn_801AE158(void *);
+extern void resetPhobAcceleration(void *);
 extern int gExtImpTabPool;
 extern int gExtImpTabCount;
 extern int gExtImpTabCapacity;
@@ -104,7 +104,7 @@ typedef struct Vec { float x, y, z; } Vec;
     node = *(void **)((char *)phob + 0xD0);
     *(int *)((char *)phob + 0x184) = 0;
     while (node != 0) {
-        fn_801AE158(node);
+        resetPhobAcceleration(node);
         node = *(void **)node;
     }
 }

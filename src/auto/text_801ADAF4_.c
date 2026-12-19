@@ -291,7 +291,7 @@ extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
 }
 #pragma cplusplus off
 /* Zero the 3-component acceleration (acc) vector at +0x1C..+0x24 of an entity. */
-void fn_801AE158(void *obj) {
+void resetPhobAcceleration(void *obj) {
     struct { f32 x; f32 y; f32 z; } zeroVec;
     zeroVec.x = floatZeroPointZero;
     zeroVec.y = floatZeroPointZero;
