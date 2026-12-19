@@ -61,15 +61,15 @@ extern void fn_80128668(void *);
 
 /* Returns 1 for a linkable scene resource: its +0x18 fourCC equals 0x424F5820 ("BOX ",
  * written here as the add-and-compare the compiler produced) and its +0x20 kind is 0x6E. */
-s32 isBpxBoxObjectLinkable(void *obj) {
-    s32 isLinkable;
+/* Return 1 when obj is a linkable BPX scene resource: fourCC at +0x18 is "BOX " and kind at +0x20 is 0x6E. */ s32 isBpxBoxObjectLinkable(void *obj) {
+    s32 linkable;
 
-    isLinkable = 0;
+    linkable = 0;
     if (((u32)(*(s32 *)((u8 *)obj + 0x18) + 0xBDB10000) == 0x5820U) &&
         (*(s32 *)((u8 *)obj + 0x20) == 0x6E)) {
-        isLinkable = 1;
+        linkable = 1;
     }
-    return isLinkable;
+    return linkable;
 }
 
 /* Write the two ground-plane ends of a BPX object's segment into plusEnd/minusEnd: position (matrix [9..11]) offset by +-length along direction (matrix [6..8]), Y forced to zero. */ void computeBpxGroundSegmentEnds(void *object, Vec *plusEnd, Vec *minusEnd) {
