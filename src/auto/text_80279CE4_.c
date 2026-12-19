@@ -84,7 +84,7 @@ void clearCarSetupTweakTable(void) {
     } while (index < 0x20);
 }
 
-/* No-op first-stage alarm handler: the alarm callback fn_80279488 forwards its
+/* No-op first-stage alarm handler: the alarm callback runAlarmHandlerStages forwards its
  * result to fn_802793AC; both stages are empty in this build. */
 void fn_80279D3C(void) {
 }
