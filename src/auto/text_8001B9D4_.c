@@ -652,13 +652,7 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
     return p;
 }
 s32 createStatRecord(s32 arg0, s32 arg1, s32 arg2) {
-char *__repair_addr;
-
-    s32 room;
     char *p;
-    char *out;
-    char c;
-    s32 *descriptor;
     void *list;
     s32 count;
     char *records;
@@ -667,9 +661,7 @@ char *__repair_addr;
     char *input = (char *)arg2;
     void *temp;
     list = gStatSlots[arg0];
-__repair_addr = (char *)((u8 *)list + 4);
-
-    count = *(s32 *)(__repair_addr);
+    count = *(s32 *)((u8 *)list + 4);
     if (count + 1 > *(s32 *)((u8 *)list + 8)) {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, arg0, 0x280);
     }
@@ -845,7 +837,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             ((void (*)(void *, s32, s32, f32))fn_801308E4)((void *)a2, a3, 1, f);
             break;
         default:
-            ((void (*)(const char *))Abend_Panic)(base + 0x218);
+            ((void (*)(const char *, ...))Abend_Panic)(base + 0x218, arg0 & 0x1FC00);
         case 0x4000:
             ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CA4, f);
             break;
@@ -873,7 +865,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             break;
         }
         default:
-            ((void (*)(const char *))Abend_Panic)(base + 0x294);
+            ((void (*)(const char *, ...))Abend_Panic)(base + 0x294, arg0 & 0x1FC00);
         case 0x4000:
             ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CCC, a1);
             break;
