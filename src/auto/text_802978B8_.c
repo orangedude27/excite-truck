@@ -89,12 +89,12 @@ void fn_80297980(void) {
 void staticShadowFrameTeardown(void) {
 }
 
-void fn_80297A08();
+void addShadowListener();
 void addStaticShadow(void *, void *, int, float, float);
 /* Public entry point for registering a static-shadow listener: tail-calls the
- * internal list-appender (fn_80297A08), passing the caller's object pointer through. */
+ * internal list-appender (addShadowListener), passing the caller's object pointer through. */
 void fn_80297988(void) {
-    fn_80297A08();
+    addShadowListener();
 }
 
 /* Thin wrapper that forwards a static-shadow registration to addStaticShadow:
@@ -144,7 +144,7 @@ extern "C" void notifySceneListeners(void) {
 #define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
 #define gListenerList  lbl_804B4F10 /* array of registered listener pointers */
 /* Register a shadow listener: append its pointer to the bounded listener list (max 0x40 entries). */
-void fn_80297A08(int listener) {
+void addShadowListener(int listener) {
     int index = gListenerCount;
     if (index >= 0x40) return;
     gListenerList[index] = listener;
