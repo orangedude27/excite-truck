@@ -75,7 +75,7 @@ extern char lbl_80338024[];
 extern char lbl_80338038[];
 #pragma pop
 extern int evaluateFloatStat(int);
-extern void fn_8001BF0C(int, f32);
+extern void setResourceFloatOverride(int, f32);
 extern int isChallengeTaskActive(void);
 extern void pushAwardsRaceTime(int, int, f32);
 extern s32 *sStatHandler;
@@ -2222,11 +2222,11 @@ fail:
 #undef FreeOwnedBuffer
 }
 
-/* Check/apply a float value against up to three handles stored at +0x0, +0x8, +0xC: requires +0x0 to pass evaluateFloatStat, applies fn_8001BF0C to it, and optional handles at +0x8/+0xC must also pass evaluateFloatStat when non-null. */
-/* Float twin (paired with the integer variant above): value must pass the primary record's evaluateFloatStat, then becomes its override via fn_8001BF0C; optional records at +0x8/+0xC must also accept value. Returns 0 on first refusal, 1 when all accept. */ s32 trySetFloatStatOverride(void *records, f32 value) {
+/* Check/apply a float value against up to three handles stored at +0x0, +0x8, +0xC: requires +0x0 to pass evaluateFloatStat, applies setResourceFloatOverride to it, and optional handles at +0x8/+0xC must also pass evaluateFloatStat when non-null. */
+/* Float twin (paired with the integer variant above): value must pass the primary record's evaluateFloatStat, then becomes its override via setResourceFloatOverride; optional records at +0x8/+0xC must also accept value. Returns 0 on first refusal, 1 when all accept. */ s32 trySetFloatStatOverride(void *records, f32 value) {
     s32 primaryRecord = *(s32 *)records;
     if (((s32 (*)(s32, f32))evaluateFloatStat)(primaryRecord, value) == 0) goto fail;
-    fn_8001BF0C(primaryRecord, value);
+    setResourceFloatOverride(primaryRecord, value);
     if (*(s32 *)((char *)records + 8) != 0 &&
         ((s32 (*)(s32, f32))evaluateFloatStat)(*(s32 *)((char *)records + 8), value) == 0) goto fail;
     if (*(s32 *)((char *)records + 0xC) != 0 &&

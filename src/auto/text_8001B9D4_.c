@@ -442,7 +442,7 @@ extern void setResourceOverrideField();
 extern void setResourceOverrideField(void *arg0, s32 arg1);
 typedef void (*ResourceFieldSetter)(s32, s32);
 /* Store the bit pattern of `value` as an override value in the resource record. */
-void fn_8001BF0C(s32 record, f32 value) {
+void setResourceFloatOverride(s32 record, f32 value) {
     f32 temp = value;
     ((ResourceFieldSetter)setResourceOverrideField)(record, *(s32 *)&temp);
 }
