@@ -370,7 +370,7 @@ extern void Abend_Log(const char *, ...);
 
 extern void fn_801B30D0(s32);
 extern void Deity_startPathFollow(s32);
-extern s32 fn_801B8928(s32, void *, s32);
+extern s32 forwardSlotRequest(s32, void *, s32);
 extern void resolvePcarRequestNode(void *, void *);
 extern void fn_801B08FC(void *, void *);
 #pragma cplusplus on
@@ -400,7 +400,7 @@ extern void fn_801B08FC(void *, void *);
         fn_801B30D0(slotIndex);
         Deity_startPathFollow(slotIndex);
     }
-    if (fn_801B8928(slotIndex, scratch.request, 0) != 0) goto done;
+    if (forwardSlotRequest(slotIndex, scratch.request, 0) != 0) goto done;
     if (sSubtaskManager != 0 &&
         ((RequestValidator *)sSubtaskManager)->validate(scratch.request, slotIndex,
             *(s32 *)((u8 *)*(void * volatile *)&sDeitySlotTable + 0x7C), 0) != 0) goto done;
