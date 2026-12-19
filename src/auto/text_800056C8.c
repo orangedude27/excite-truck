@@ -1681,6 +1681,12 @@ void fn_80007498(void) {
 /* DSP init config bytes: [0] mode-2 flag, [1] DSP-initialized flag, [2] mode-1 flag. */
 #define gDspInitFlags gDspModeConfig
 
+enum {
+    DSP_MODE2_FLAG = 0,  /* gDspModeConfig[0]: mode-2 selected */
+    DSP_INIT_FLAG = 1,   /* gDspModeConfig[1]: DSP initialized */
+    DSP_MODE1_FLAG = 2   /* gDspModeConfig[2]: mode-1 selected */
+};
+
 /* Return nonzero when the DSP is initialized (flag 1) and mode 2 (flag 0) is selected. */
 s32 isDspMode2Selected(void) {
     s32 enabled = 0;
