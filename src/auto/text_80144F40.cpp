@@ -924,7 +924,7 @@ extern "C" void OVEditRemoveLayout(void *layoutPtr) {
 #pragma processor 750
 #pragma scheduling on
 #pragma small_data off
-extern "C" void createSaveObject(s32 arg0) {
+/* Create an OverlayLayout object for the ".val" file `valName`: copy the name, load the value file, collect its art/text/gart-set entries and push the layout onto the overlay queue. */ extern "C" void createSaveObject(s32 valName) {
     struct Config {
         virtual void *getObject(const char *);
         virtual void a1();
@@ -948,7 +948,7 @@ extern "C" void createSaveObject(s32 arg0) {
         *(s32 *)(object + 0x2C) = 0;
         {
             u8 *dst = object + 5;
-            const s8 *src = (const s8 *)arg0;
+            const s8 *src = (const s8 *)valName;
             *(s32 *)(object + 0x30) = 0;
             *(s32 *)(object + 0x34) = 0;
             *(s32 *)(object + 0x3C) = 0;
@@ -957,7 +957,7 @@ extern "C" void createSaveObject(s32 arg0) {
             object[4] = 0;
             ((void (*)(u8 *, const s8 *, s32, s32))copyStringBounded)(dst, src, 0x20, 0);
         }
-        *(void **)(object + 0x28) = getQuietValueFile(arg0);
+        *(void **)(object + 0x28) = getQuietValueFile(valName);
         if (*(void **)(object + 0x28) != 0) {
             legacyTextCoords = 1;
             if (((Config *)*(void **)(object + 0x28))->has(lbl_80559E20) != 0) {
