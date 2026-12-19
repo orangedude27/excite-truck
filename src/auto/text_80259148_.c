@@ -1391,7 +1391,7 @@ extern void fn_8025B134(void);
 extern void copyNineWords(void *, const void *);
 extern float fn_8025B0A8(void *);
 extern float fn_8025B0C4(float);
-extern void fn_80144D80(void *, float, float, float);
+extern void buildScaleMatrix3x3(void *, float, float, float);
 extern void MRModel_GetBoundingBoxArray(int, void *);
 extern void Abend_Log(const char *, ...);
 extern void scaleAddVec3(void *, void *, void *);
@@ -1427,7 +1427,7 @@ void fn_8025AE18(void *arg0) {
     copyNineWords(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
     other = (char *)getCurrentUIContext();
     x = *(float *)(other + 0x38);
-    fn_80144D80(matrix, x, x, x);
+    buildScaleMatrix3x3(matrix, x, x, x);
     mat33Mul(obj + 0x54, obj + 0x54, matrix);
     MRModel_GetBoundingBoxArray(*(int *)(obj + 0x50), ranges);
     *(struct RenderWords5 *)values = *(struct RenderWords5 *)lbl_802FA628;
