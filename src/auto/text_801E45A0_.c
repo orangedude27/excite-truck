@@ -1,13 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055EA58;
+extern void *sDtorRecordTailBlob;
 extern int lbl_8055EA60;
 void fn_8000D838(void *);
 void fn_801E45A0(void) {
-    /* Static initializer: register lbl_8055EA58 as a static-destructor record,
+    /* Static initializer: register sDtorRecordTailBlob as a static-destructor record,
        then set the adjacent float sentinel (lbl_8055EA60) to 0xFFFF0000 (-1.0f). */
-    fn_8000D838(&lbl_8055EA58);
+    fn_8000D838(&sDtorRecordTailBlob);
     lbl_8055EA60 = 0xFFFF0000;
 }
 
