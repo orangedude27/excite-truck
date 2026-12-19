@@ -2881,7 +2881,7 @@ extern "C" void transformInputToWorld(void* effect) {
 }
 
 #define gZeroFloat s_floatZero /* 0.0f, shared constant in .sdata2 */
-extern "C" void resetShapeContactCache(void* sphereShape) {
+/* Reset a collision shape's cached contact state: zero the six contact floats at +0x34..+0x48 and clear the active flag at +0x4C. */ extern "C" void resetShapeContactCache(void* sphereShape) {
     /* Reset a collision shape's cached runtime state: zero the two stored
        contact vectors at +0x34..+0x48 and clear the active flag at +0x4C. */
     f32 zero = gZeroFloat;
@@ -3556,7 +3556,9 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
         object->field44 = zero; object->field48 = zero;
         object->field4C = 0; object->field50 = zero;
         object->field28 = x; object->field2C = y; object->field30 = z;
-        if (type != 0) addOffsetVector((void *)type, (Vec *)((u8 *)object + 0x28));
+        if (type != 0) {
+            addOffsetVector((void *)type, (Vec *)&object->field28);
+        }
     }
     addCollisionGroupChild(arg0, object);
 }
