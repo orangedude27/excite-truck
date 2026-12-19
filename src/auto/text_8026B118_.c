@@ -113,6 +113,7 @@ extern char s_valExtension, s_jumpEntryName;
 #pragma push
 #pragma cplusplus on
 extern "C" void loadJumpCamCircles(void) {
+/* Load the JumpCam trigger circles listed in the "jump_file" value file for the current contest slot. */
 #pragma pool_data on
     static char sJumpFile[] = "jump_file";
     static char sErrOpen[] = "JumpCam: Could not open jump file %s!";
@@ -136,28 +137,28 @@ extern "C" void loadJumpCamCircles(void) {
         virtual const char *getName();
     };
     char name[12];
-    register int iteratorOrZero = 0;
-    void *obj;
+    register int zeroOrHandle = 0;
+    void *slot;
     FileName *nameObj;
     register Iterator *it;
     register int index;
     register Entry *entry;
     char *dot;
-    jumpCamCircleCount = iteratorOrZero;
-    obj = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
-    nameObj = *(FileName **)((char *)obj + 0x20);
+    jumpCamCircleCount = zeroOrHandle;
+    slot = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
+    nameObj = *(FileName **)((char *)slot + 0x20);
     dot = nameObj->getFileName(sJumpFile, 0);
     if (dot != 0) {
         strncpy(name, dot, 11);
         dot = strchr(name, '.');
-        if (dot) *dot = iteratorOrZero;
+        if (dot) *dot = zeroOrHandle;
         gameStrcat(name, (const char *)&s_valExtension);
         if (!isResourceRegistered(name)) {
             Abend_Log(sErrOpen, name);
             return;
         }
-        iteratorOrZero = (int)getValueFile(name);
-        it = (Iterator *)iteratorOrZero;
+        zeroOrHandle = (int)getValueFile(name);
+        it = (Iterator *)zeroOrHandle;
         index = 0;
         do {
             entry = (Entry *)it->next(index++);
