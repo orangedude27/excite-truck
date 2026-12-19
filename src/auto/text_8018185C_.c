@@ -87,7 +87,7 @@ extern void addToggleRow(void *, void *);
 extern unsigned char lbl_8055A3B6;
 extern int gCarCount;
 extern int lbl_8055E4D4;
-extern unsigned char lbl_8055E4F4;
+extern unsigned char gLfoModeFlag;
 extern unsigned char lbl_8055E4F6;
 extern float lbl_80561CD8;
 extern float lbl_80561D34;
@@ -115,7 +115,7 @@ extern float sDirtyTruckParams[];
 extern float normalTruckParams[];
 extern float lbl_80434950[];
 extern float gCarTable[];
-extern unsigned char lbl_8055E4F4;
+extern unsigned char gLfoModeFlag;
 extern const float lbl_80561CC4;
 extern const float lbl_80561CC8;
 extern void fn_8018185C(void *, const float *);
@@ -309,7 +309,7 @@ float fn_80181A48(void *arg0) {
     float f;
     if (*((unsigned char *)arg0 + 0x259D)) {
         p += 18;
-    } else if (lbl_8055E4F4) {
+    } else if (gLfoModeFlag) {
         p += 26;
     } else {
         p += 8;
@@ -321,7 +321,7 @@ float fn_80181A48(void *arg0) {
 float fn_80181A94(void) {
 #define alternateParams lbl_80434950
 #define normalParams    normalTruckParams
-    if (lbl_8055E4F4) return alternateParams[14];
+    if (gLfoModeFlag) return alternateParams[14];
     return normalParams[2];
 #undef normalParams
 #undef alternateParams
@@ -331,7 +331,7 @@ float fn_80181A94(void) {
 float fn_80181AC0(void) {
 #define alternateParams lbl_80434950
 #define normalParams    normalTruckParams
-    if (lbl_8055E4F4) return alternateParams[15];
+    if (gLfoModeFlag) return alternateParams[15];
     return normalParams[3];
 #undef normalParams
 #undef alternateParams
@@ -522,7 +522,7 @@ extern void carStateFadeColors(int, float);
     unsigned int lfoMode = (lfoConfig >> 19) & 1;
 
     gCarCount = 0;
-    lbl_8055E4F4 = (unsigned char)lfoMode;
+    gLfoModeFlag = (unsigned char)lfoMode;
     ((void (*)(int, unsigned int))initializeVehiclePools)(8, lfoMode);
     fn_801AFC28();
     lbl_8055E4D4 = 1;
