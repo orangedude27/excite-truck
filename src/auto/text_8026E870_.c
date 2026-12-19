@@ -42,7 +42,7 @@ extern f32 lbl_80563E98;
 extern f32 lbl_80563E9C;
 extern f32 lbl_80563EA0;
 extern double lbl_80563EB0;
-extern s32 lbl_8049A208[];
+extern s32 gCameraShakeProfile[];
 extern s32 fn_8026F408(s32);
 extern f32 QueryGroundHeightAtXZ(void *, f32, f32);
 extern s32 raycastGroundDown(Vec *, f32 *, s32, s32, s32, f32, f32);
@@ -504,17 +504,17 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     f0 = entry[1];
     f2 = floatZeroConst;
     f2 = f2 > f0 ? f2 : f0;
-    f3 = ((f32 *)lbl_8049A208)[3];
-    f0 = lbl_80563EA8 + ((f32 *)lbl_8049A208)[2];
+    f3 = ((f32 *)gCameraShakeProfile)[3];
+    f0 = lbl_80563EA8 + ((f32 *)gCameraShakeProfile)[2];
     f3 = f3 > f0 ? f3 : f0;
     f4_2 = floatOneConst;
-    f1_4 = (f2 - ((f32 *)lbl_8049A208)[2]) / (f3 - ((f32 *)lbl_8049A208)[2]);
+    f1_4 = (f2 - ((f32 *)gCameraShakeProfile)[2]) / (f3 - ((f32 *)gCameraShakeProfile)[2]);
     f4_3 = f4_2 < f1_4 ? f4_2 : f1_4;
     f4_4 = f4_3 > floatZeroConst ? f4_3 : floatZeroConst;
     f4_5 = floatZeroConst + f4_4 * floatOneConst;
     f0 = lbl_80563E4C * f4_5;
-    ((Vec *)arg1)->y = ((Vec *)arg1)->y + ((f32 *)lbl_8049A208)[0] * f4_5;
-    ((Vec *)arg2)->y = ((Vec *)arg2)->y + ((f32 *)lbl_8049A208)[1] * f4_5;
+    ((Vec *)arg1)->y = ((Vec *)arg1)->y + ((f32 *)gCameraShakeProfile)[0] * f4_5;
+    ((Vec *)arg2)->y = ((Vec *)arg2)->y + ((f32 *)gCameraShakeProfile)[1] * f4_5;
     f1_5 = f1_4 < f0 ? f1_4 : f0;
     f1_6 = floatOneConst;
     fn_8026ED64((s32 *)arg0, (Vec *)arg1, (Vec *)arg2, f1_6);
@@ -1047,13 +1047,13 @@ extern f32 sCameraScaleType6;
 extern f32 sCameraScaleTypeDefault;
 extern f32 sCameraScaleType6;
 extern f32 sCameraScaleType6;
-extern s32 lbl_8049A208[];
+extern s32 gCameraShakeProfile[];
 /* Initialize the global 4-float response/shake profile to (8, 0, 0, 80): two Y amplitudes and a range. */
 void fn_8027045C(void) {
-    ((f32 *)&lbl_8049A208)[0] = lbl_80563ED8;
-    ((f32 *)&lbl_8049A208)[1] = floatZeroConst;
-    ((f32 *)&lbl_8049A208)[2] = floatZeroConst;
-    ((f32 *)&lbl_8049A208)[3] = lbl_80563F1C;
+    ((f32 *)&gCameraShakeProfile)[0] = lbl_80563ED8;
+    ((f32 *)&gCameraShakeProfile)[1] = floatZeroConst;
+    ((f32 *)&gCameraShakeProfile)[2] = floatZeroConst;
+    ((f32 *)&gCameraShakeProfile)[3] = lbl_80563F1C;
 }
 
 /* Reset the 16-float cameraPitchCurveTable array (4 entries x 4 floats) to zero (floatZeroConst). */
