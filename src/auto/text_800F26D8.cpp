@@ -602,7 +602,7 @@ extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
 
 /* Base sub-object constructor for a sound-archive: install the vtable at +0,
  * clear the pointer at +4, and set the two byte fields at +8 (0x2F) and +9 (0). */
-extern "C" void fn_800F26D8(void *self) {
+extern "C" void memorySoundArchiveBaseCtor(void *self) {
     extern char lbl_80324848[]; /* vtable for this base sub-object */
     *(s32 *)self = (s32)lbl_80324848;
     *(s32 *)((u8 *)self + 4) = 0;
