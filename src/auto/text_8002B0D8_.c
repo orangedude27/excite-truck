@@ -82,7 +82,7 @@ static const double
 static double zero;
 
 
-extern double lbl_80560AE0;
+extern double gLog2e;
 extern double lbl_80560AD0;
 extern double lbl_80560A98;
 extern double __kernel_tan(int, double, double);
@@ -1742,7 +1742,7 @@ double __ieee754_sqrt(double x)
 
 /* Base-2 logarithm: scale the caller's natural log (passed in f1 to the no-arg ln wrapper) by log2(e) = 1/ln(2). */
 double mslLog2(void) {
-    return lbl_80560AE0 * fn_8002EFB8();
+    return gLog2e * fn_8002EFB8();
 }
 
 /* MSL nan(): a stub that ignores the tag and just returns (the caller leaves a quiet NaN in f1). */
