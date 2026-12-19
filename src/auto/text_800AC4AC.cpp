@@ -5454,7 +5454,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 }
 
 /* Move where a file handle reads from - the seek of the file API, run on the
- * file thread by fn_800B75EC.
+ * file thread by vfFileAlarmSeekHandler.
  *
  * The volume the handle's stream belongs to is locked and any mount or unmount
  * waiting on it carried out first (VFiPFVOL_UpdateMountState), and the stream still has to be

@@ -2770,7 +2770,7 @@ extern "C" s32 vfFread(s32 buffer, s32 size, s32 count, s32 file) {
 }
 
 extern "C" s32 vfSeekFile(void *, u32, s32);
-extern "C" void fn_800B75EC(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void vfFileAlarmSeekHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     /* File-thread alarm callback: run the VFiPFFILE seek (vfSeekFile) with the
      * alarm as its handle and normalize the returned status via vfStatusToMask. */
@@ -3021,7 +3021,7 @@ extern "C" void fn_800B7C60(void) {
 
 /* Seek the VF file in r3 to (offset r4, whence r5) by running the file-thread seek worker (which calls vfSeekFile) and fold its status into vfStatusToMask's 0/-1 mask (0 on success). */ extern "C" s32 vfSeekFileMasked(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 status = ((s32 (*)(void))fn_800B75EC)();
+    s32 status = ((s32 (*)(void))vfFileAlarmSeekHandler)();
     return (-status | status) >> 31;
 }
 

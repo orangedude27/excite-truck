@@ -9223,7 +9223,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 }
 
 /* Move where a file handle reads from - the seek of the file API, run on the
- * file thread by fn_800B75EC.
+ * file thread by vfFileAlarmSeekHandler.
  *
  * The volume the handle's stream belongs to is locked and any mount or unmount
  * waiting on it carried out first (VFiPFVOL_UpdateMountState), and the stream still has to be
@@ -12354,7 +12354,7 @@ extern "C" s32 vfFread(s32 buffer, s32 size, s32 count, s32 file) {
 }
 
 extern "C" s32 vfSeekFile(void *, u32, s32);
-extern "C" void fn_800B75EC(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void vfFileAlarmSeekHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     /* File-thread alarm callback: run the VFiPFFILE seek (vfSeekFile) with the
      * alarm as its handle and normalize the returned status via vfStatusToMask. */
@@ -12598,7 +12598,7 @@ extern "C" void fn_800B7C60(void) {
 
 extern "C" s32 vfSeekFileMasked(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B75EC)();
+    s32 value = ((s32 (*)(void))vfFileAlarmSeekHandler)();
     return (-value | value) >> 31;
 }
 
