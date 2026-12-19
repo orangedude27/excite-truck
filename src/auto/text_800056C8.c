@@ -1548,14 +1548,8 @@ extern "C" void resetHudOverlays(void) {
 /* Reset the HUD: rebuild every overlay's initial state, then rebase the HUD
  * frame timer to the current millisecond tick so the next frame delta is small. */
 void resetHudState(void) {
-#define ResetOverlays resetHudOverlays
-#define GetCurrentTimeMs KERNEL_GetTimeMs
-#define hudFrameTimerBase hudFrameTickMs
-    ResetOverlays();
-    hudFrameTimerBase = GetCurrentTimeMs();
-#undef ResetOverlays
-#undef GetCurrentTimeMs
-#undef hudFrameTimerBase
+    resetHudOverlays();
+    hudFrameTickMs = KERNEL_GetTimeMs();
 }
 
 extern s32 getGameStateSub(void);
