@@ -432,7 +432,7 @@ s32 getStatBaseValueFieldAddr(s32 arg0);
 
 /* Read the float field at offset 0x1C of a resource record, via its
  * address helper. */
-f32 getStatCurrentValue(s32 record) {
+/* Read the current value (float) at offset 0x1C of a stat record via the record-address helper. */ f32 getStatCurrentValue(s32 record) {
     return *(f32 *)((s32 (*)(s32))fn_8001BC20)(record);
 }
 
