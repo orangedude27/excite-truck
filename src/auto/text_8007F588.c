@@ -1231,7 +1231,7 @@ extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
 extern char lbl_803131A4[];
-extern s32 fn_80068DB8(void *size);
+extern s32 wudAppMemAlloc(void *size);
 
 
 extern char lbl_803131B4[];
@@ -1588,7 +1588,7 @@ extern void GKIDisable(void);
 extern void fn_8006EBF0(void);
 
 
-extern s32 fn_80068DB8();
+extern s32 wudAppMemAlloc();
 extern s32 fn_8006EBF4(void);
 
 

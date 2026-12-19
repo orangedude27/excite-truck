@@ -1239,7 +1239,7 @@ void WPADDbgPrint(const char *fmt, ...) {
 
 extern char lbl_803131A4[];
 /* Logs and dispatches an application memory allocation through the WUD callback table. */
-s32 fn_80068DB8(void *size) {
+s32 wudAppMemAlloc(void *size) {
 #define sAppMemAllocLog lbl_803131A4
     DBPrintf_8006CFA8(sAppMemAllocLog);
     return (*(s32 (**)(void *))(wudCB + 0x674))(size);
@@ -4216,10 +4216,10 @@ void GKIDisable(void) {
 void fn_8006EBF0(void) {
 }
 
-extern s32 fn_80068DB8();
+extern s32 wudAppMemAlloc();
 s32 fn_8006EBF4(void) {
     // Forwards the app allocator's result (GKI uses this to obtain a memory pool); the zero case is kept explicit.
-    s32 result = fn_80068DB8();
+    s32 result = wudAppMemAlloc();
     if (result == 0) {
         result = 0;
     }

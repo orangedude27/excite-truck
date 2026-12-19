@@ -1232,7 +1232,7 @@ extern void OSCancelAlarm(OSAlarm *alarm);
 
 
 extern char lbl_803131A4[];
-s32 fn_80068DB8(void *size);
+s32 wudAppMemAlloc(void *size);
 
 extern char lbl_803131B4[];
 void fn_80068E08(s32 block);
@@ -1542,7 +1542,7 @@ static void gki_remove_pool_from_list_del(UINT8 pool_id) {
 
 #pragma dont_inline on
 
-extern s32 fn_80068DB8();
+extern s32 wudAppMemAlloc();
 
 extern void fn_80068E08(s32);
 
