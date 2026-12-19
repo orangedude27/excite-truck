@@ -4910,13 +4910,13 @@ extern "C" void fn_8021FC40(void *arg0, s32 arg1) {
 
     var_r28 = 0;
     temp_r5 = *(s32 **)((u8 *)arg0 + 0x274);
-    if (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) { var_r28 = 1; }
-    if (var_r28 != 0) {
-        temp_r31 = *(s32 *)((u8 *)arg0 + 8);
-        temp_r30 = *(s32 *)((u8 *)arg0 + 4);
-        clipImageHalvesHorizontal(arg1, *(s32 *)((u8 *)arg0 + 0x25C),
-            temp_r30, temp_r31, ((VfObj *)arg0)->vf28(), var_r28);
+    if (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) {
+        var_r28 = 1;
     }
+    temp_r31 = *(s32 *)((u8 *)arg0 + 8);
+    temp_r30 = *(s32 *)((u8 *)arg0 + 4);
+    clipImageHalvesHorizontal(arg1, *(s32 *)((u8 *)arg0 + 0x25C),
+        temp_r30, temp_r31, ((VfObj *)arg0)->vf28(), var_r28);
 
     clipImageHalvesHorizontal(arg1, *(s32 *)((u8 *)arg0 + 0x260),
         *(s32 *)((u8 *)arg0 + 4) + 5, *(s32 *)((u8 *)arg0 + 8) + 5,
