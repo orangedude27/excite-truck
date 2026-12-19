@@ -814,8 +814,9 @@ static UINT8 find_conn_by_cid(UINT16 cid)
 	return xx;
 }
 
-/* hidh_conn_dereg() lives in the auto unit at 0x80089248 (the original's last
- * function of this range); defining it here would duplicate the symbol.
+/* The HID connection deregistration helper is matched in the auto unit at
+ * 0x80089248, the original's last function of this range; defining it here
+ * would duplicate the symbol.
  */
 
 static void hidh_conn_retry(UINT8 dhandle)
