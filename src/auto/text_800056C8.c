@@ -1687,11 +1687,11 @@ enum {
     DSP_MODE1_FLAG = 2   /* gDspModeConfig[2]: mode-1 selected */
 };
 
-/* Return nonzero when the DSP is initialized (flag 1) and mode 2 (flag 0) is selected. */
+/* Return nonzero when the DSP is initialized (DSP_INIT_FLAG) and mode 2 (DSP_MODE2_FLAG) is selected. */
 s32 isDspMode2Selected(void) {
     s32 enabled = 0;
-    if (gDspInitFlags[1] != 0) {
-        if (gDspInitFlags[0] != 0) enabled = 1;
+    if (gDspInitFlags[DSP_INIT_FLAG] != 0) {
+        if (gDspInitFlags[DSP_MODE2_FLAG] != 0) enabled = 1;
     }
     return enabled;
 }
