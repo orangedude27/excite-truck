@@ -3306,17 +3306,23 @@ extern "C" void SetAxAdpcm__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7A
     }
 }
 
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
     AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
-    const char *file = lbl_803221A8;
+    static char s_file[0x258] = "snd_AxVoice.cpp";
+    static char s_msg1[0x48] = "NW4HBM:Failed assertion channelIndex < CHANNEL_MAX";
+    static char s_msg2[] = "NW4HBM:Failed assertion param != NULL";
     if (channelIndex >= 2) {
-        Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x458, file + 0x258);
+        Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x458, s_msg1);
     }
 
     unsigned short loop[3];
     if (format == 0) {
         if (param == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x45C, file + 0x2A0);
+            Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x45C, s_msg2);
         }
         loop[0] = param[0];
         loop[1] = param[1];
@@ -3331,7 +3337,7 @@ extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6deta
         axSetVoiceAdpcmLoop(voice->axVoice[channelIndex][i], loop);
     }
 }
-
+#pragma pop
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void AXSetVoiceAdpcmParams(void *, void *);
