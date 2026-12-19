@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sDtorRecordNegOneBlob;
-extern int lbl_8055FAD8;
+extern int sDtorRecordNegOneWord;
 void fn_8000D838(void *);
 void fn_802C0D44(void) {
     /* Static initializer: register sDtorRecordNegOneBlob as a static-destructor record,
-       then set the adjacent float sentinel (lbl_8055FAD8) to 0xFFFF0000 (-1.0f). */
+       then set the adjacent float sentinel (sDtorRecordNegOneWord) to 0xFFFF0000 (-1.0f). */
     fn_8000D838(&sDtorRecordNegOneBlob);
-    lbl_8055FAD8 = 0xFFFF0000;
+    sDtorRecordNegOneWord = 0xFFFF0000;
 }
 
 #pragma force_active on
