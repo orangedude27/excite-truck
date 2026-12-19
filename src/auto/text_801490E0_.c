@@ -16,7 +16,7 @@ static s32 sGlobalObj_8042FBC0[3 + 40] = {0};
 extern s32 sUnitDtorRecord;
 extern s32 sFieldColorRed;
 extern s32 sFieldColorBlack50;
-extern s32 lbl_8055E20C;
+extern s32 sFieldMove;
 extern s32 lbl_8055E210;
 extern s32 lbl_8055E214;
 extern s32 lbl_8055E218[2];
@@ -34,7 +34,7 @@ void initParamFieldStaticState(void) {
     lbl_8042FBA0[2] = 0;
     lbl_8042FBA0[3] = 0;
     lbl_8042FBA0[4] = 0;
-    lbl_8055E20C = (s32)lbl_8032D338;
+    sFieldMove = (s32)lbl_8032D338;
     lbl_8055E210 = (s32)lbl_8032D31C;
     lbl_8055E214 = (s32)lbl_8032D300;
     lbl_8055E218[0] = (s32)lbl_8032D2E4;

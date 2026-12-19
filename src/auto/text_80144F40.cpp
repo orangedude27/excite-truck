@@ -1383,7 +1383,7 @@ extern "C" void freeArrayWithCallback(s32, void *);
 
 extern "C" char lbl_8032D114[];
 extern "C" char lbl_8032D124[];
-extern "C" char lbl_8055E20C[];
+extern "C" char sFieldMove[];
 extern "C" char lbl_8055E210[];
 extern "C" char lbl_8055E214[];
 extern "C" char lbl_8055E218[];
@@ -1393,7 +1393,7 @@ extern "C" f32 lbl_80561610;
 extern "C" char lbl_8032D114[];
 extern "C" char lbl_8032D124[];
 extern "C" __declspec(section ".sdata") char dsaBufHeapName[];
-extern "C" __declspec(section ".sdata") char lbl_8055E20C[];
+extern "C" __declspec(section ".sdata") char sFieldMove[];
 extern "C" __declspec(section ".sdata") char lbl_8055E210[];
 extern "C" __declspec(section ".sdata") char lbl_8055E214[];
 extern "C" __declspec(section ".sdata") char lbl_8055E218[];
@@ -1452,7 +1452,7 @@ extern "C" void fn_80146824(void *arg0) {
             ((Data *)owner->proxy->data)->count++;
         fn_80145B50(r1, 0);
         r1->value = owner->block2C->base + i * 0x28;
-        r1->label = lbl_8055E20C;
+        r1->label = sFieldMove;
         r1 = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
         fn_80145B50(r1, 1);
@@ -1464,7 +1464,7 @@ extern "C" void fn_80146824(void *arg0) {
             ((Data *)owner->proxy->data)->count++;
         fn_80145B50(r, 0);
         r->value = owner->block30->base + i * 0x20;
-        r->label = lbl_8055E20C;
+        r->label = sFieldMove;
         r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
         fn_80145B50(r, 1);
@@ -1481,7 +1481,7 @@ extern "C" void fn_80146824(void *arg0) {
             ((Data *)owner->proxy->data)->count++;
         fn_80145B50(r, 0);
         r->value = owner->block34->base + i * 0x1C;
-        r->label = lbl_8055E20C;
+        r->label = sFieldMove;
         r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
         fn_80145B50(r, 1);
