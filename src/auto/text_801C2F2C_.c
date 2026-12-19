@@ -4,7 +4,7 @@
 extern void *sWireframeDtorRecord;
 extern int gWireframeColor;
 void fn_8000D838(void *);
-void fn_801C2F2C(void) {
+void initWireframeDtorRecord(void) {
     // Initialize a global object: register its static-destructor record (tag 0x31)
     // on the global destructor chain via fn_8000D838, then set its state word to
     // the 0xFFFF0000 sentinel (gWireframeColor is the object's field at +8).
@@ -13,5 +13,5 @@ void fn_801C2F2C(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801C2F2C_0)(void) = fn_801C2F2C;
+__declspec(section ".ctors") void (* const _ctor_fn_801C2F2C_0)(void) = initWireframeDtorRecord;
 #pragma force_active reset
