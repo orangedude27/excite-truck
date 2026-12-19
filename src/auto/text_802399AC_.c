@@ -2,6 +2,16 @@
 typedef signed long s32;
 typedef s32 (*UnkFunc)(s32);
 extern s32 sOptionsState[];
+/* Options-screen state words shared by the audio/video options page: the pending
+ * value of each setting followed by the value last applied to the hardware. */
+typedef struct OptionsState {
+    s32 displayMode;         /* +0x00 pending display mode */
+    s32 appliedDisplayMode;  /* +0x04 display mode in effect */
+    s32 soundMode;           /* +0x08 pending sound mode */
+    s32 appliedSoundMode;    /* +0x0C sound mode in effect */
+    float musicVolume;       /* +0x10 music volume 0..1 */
+    float effectsVolume;     /* +0x14 sound-effects volume 0..1 */
+} OptionsState;
 extern s32 SetEffectsVolume(float);
 extern s32 NullMixerSetSoundMode(s32);
 extern s32 setMusicVolumeSetting(float);
