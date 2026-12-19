@@ -87,7 +87,7 @@ extern int strncmp(const char *, const char *, unsigned int);
 extern char *strcpy(char *, const char *);
 extern void *memset(void *, int, unsigned int);
 extern int DVDGetCurrentDir(char **, char *);
-extern char lbl_8034D038[];
+extern char fileCdMsgOutOfNodes[];
 extern char fileCdMsgNodeNotFound[];
 extern unsigned int lbl_8055FF40;
 extern void Abend_Panic(void *, ...);
@@ -125,7 +125,7 @@ void *FileDisk_allocNode(int size, const char *tag)
     }
     p += 0x91;
   }
-  Abend_Panic(lbl_8034D038, tag);
+  Abend_Panic(fileCdMsgOutOfNodes, tag);
   return (void *) lbl_8055FF40;
 }
 #pragma scheduling on
