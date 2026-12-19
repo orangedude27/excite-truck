@@ -1299,7 +1299,7 @@ extern "C" void *openFileByInfo(void *fileArg);
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *, void *, s32);
 #define RET_fn_800B3BEC s32
 extern "C" RET_fn_800B3BEC getFatShortName(u8 *, u8 *, u8);
-extern "C" s32 fn_800B317C(s32, s32);
+extern "C" s32 vfPathCmpNameUni(s32, s32);
 extern "C" s32 VFiPFPATH_cmpName(void *, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
@@ -2165,7 +2165,7 @@ s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
 extern "C" s32 fn_800B3754(s32, s32 *, s32);
 extern "C" s32 fn_800AF574(void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
-extern "C" s32 fn_800B317C(s32 name, s32 pattern);
+extern "C" s32 vfPathCmpNameUni(s32 name, s32 pattern);
 
 
 extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *, u8 *, s32 *);

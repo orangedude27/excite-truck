@@ -18,7 +18,7 @@
 #define VFiPFENT_ITER_IteratorInitialize VFiPFENT_ITER_Initialize
 #define VFiPFFAT_InitFFD VFiPFENT_InitIterator
 #define VFiPFPATH_GetNextCharOfPattern VFiPFPATH_readNextChar
-#define VFiPFPATH_cmpNameUni fn_800B317C
+#define VFiPFPATH_cmpNameUni vfPathCmpNameUni
 #define VFiPFPATH_cmpTailSFN fn_800B3304
 #define VFiPFPATH_InitTokenOfPath fn_800B3330
 #define VFiPFPATH_SplitPath fn_800B36C4
