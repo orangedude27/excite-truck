@@ -69,7 +69,7 @@ extern s32 showActiveWindowGroup(s32);
 extern s32 gCarEffectTable;
 extern s32 gCarEffectIdTable[];
 extern s32 getRenderObjectModel(s32);
-extern s32 findMRJTItemValue(s32, s32);
+extern s32 findMRJTItemValue(void *archiveCtx, const char *name, void **outValue);
 extern s32 freeArrayWithCallback(s32, void *(*)(void *, s32));
 extern void *destroyCarEffectEntry(void *, s32);
 extern void Abend_Panic(const char *, ...);
