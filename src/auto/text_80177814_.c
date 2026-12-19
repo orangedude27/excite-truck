@@ -1091,7 +1091,7 @@ extern void activateStatManager(void);
 extern void initDamageCarInfoTable(void);
 extern void fn_801CEFAC(void);
 extern void initAllManagers(void);
-extern void fn_801D21C0(void);
+extern void loadSoeventValueFiles(void);
 extern void fn_801D4734(void);
 extern void fn_801D47F4(void);
 extern void initTerrainMorphData(void);
@@ -1180,7 +1180,7 @@ void fn_80178DD4(int arg0)
   beginPreRaceMusic();
   loadFeedbackSfx();
   fn_801C1B9C();
-  fn_801D21C0();
+  loadSoeventValueFiles();
   __AXDSPInitCallback_801D32D0();
   initTerrainMorphData();
   fn_801D4734();

@@ -319,7 +319,7 @@ typedef struct { u8 first[0x14]; u8 second[0x10]; u8 third[4]; } Blk801D21C0;
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_801D21C0(void) {
+void loadSoeventValueFiles(void) {
     soeventClassCount = 0;
     readSoeventValueFile("race.res/sobj.val");
     readSoeventValueFile("trk_sobj.val");
