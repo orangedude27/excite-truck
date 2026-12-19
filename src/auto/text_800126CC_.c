@@ -172,7 +172,7 @@ extern int classifyAboveThreshold(float);
 extern volatile float lbl_80560358;
 /* Look up the display name for the current contest record's event type
  * (field +0x8); the lookup logs a message for unknown IDs. */
-void getCurrentEventName(void) {
+/* Look up the display name for the current contest slot entry's event type (field +0x8). */ void getCurrentEventName(void) {
     getRaceEventDisplayName(*(int *)((char *)getContestSlotEntry() + 8));
 }
 
