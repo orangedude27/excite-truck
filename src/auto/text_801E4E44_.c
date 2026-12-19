@@ -123,15 +123,15 @@ extern f32 lbl_80562D44, lbl_80562D48;
 #pragma use_lmw_stmw off
 void fn_801E5174(f32 x, f32 y, f32 z) {
     Unk801E4E44Vertex *v0, *v1, *v2, *v3;
-    s32 temp;
+    f32 dx;
 
-    temp = batchVertexCount + 4;
-    if (temp > 60 || batchIndexCount + 6 > 174) {
+    if (batchVertexCount + 4 > 60 || batchIndexCount + 6 > 174) {
         flushMeshBatch();
     }
 
     v0 = &batchVertices[batchVertexCount];
-    v0->x = x - batchCenter[3];
+    dx = x - batchCenter[3];
+    v0->x = dx;
     v0->y = y;
     v0->z = z;
 
