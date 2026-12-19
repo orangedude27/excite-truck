@@ -1883,7 +1883,7 @@ int fn_801D67E0(int object) {
     return ((UnkStruct_801D701C *)object)->state;
 }
 
-int fn_801D67E8(int effect) {
+int startTrackEffectASE(int effect) {
     /* If a timed effect is ready, record the current global tick as its start and mark it running. */
     if (((int *)effect)[1] == TIMED_EFFECT_READY) {
         ((int *)effect)[4] = gFrameCount;
