@@ -1,13 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055EDF0[4];
+extern char s_sentinelDtorRecord[4];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055EE14;
 /* Static initializer: registers a static-destructor record, then seeds its associated word with the 0x7f000000 sentinel. */
 void initStaticSentinelRecord(void)
 {
-#define s_initRecord lbl_8055EDF0
+#define s_initRecord s_sentinelDtorRecord
 #define s_value      lbl_8055EE14
     fn_8000D838(&s_initRecord);
     s_value = 0x7f000000;
