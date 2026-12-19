@@ -1843,7 +1843,7 @@ found:
 #pragma pop
 
 /* Release a cache handle: clear its in-use flag and decrement the global in-use count. */
-extern "C" s32 freeResourceSlot(s32 *handle) {
+/* Release a cache handle: clear its in-use flag and decrement the resource manager's global in-use count; always returns 0. */ extern "C" s32 freeResourceSlot(s32 *handle) {
     *(volatile u32 *)handle &= 0xFFFFFFFE;
     *(volatile u16 *)&resourceManagerState -= 1;
     return 0;
