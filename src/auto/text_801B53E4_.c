@@ -44,7 +44,7 @@ extern f32 lbl_80562690;
 extern f32 sObjectBoxMargin;
 extern f32 sWorldBoxMin;
 extern f32 sWorldBoxMax;
-extern f32 lbl_80435EB8[4];
+extern f32 gObjectBox[4];
 extern void quadTreeAddObject(void *, s32, void *, s32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80562698, lbl_8056269C;
 extern s32 lbl_8055E6EC;
@@ -194,7 +194,7 @@ void linkNearbyBpxObjects(s32 listHead) {
 void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f32 y0, f32 x1, f32 y1, f32 unused1, f32 unused2) {
     #define QUARTER        lbl_80562698 /* 0.5f: where a square is cut into four */
     #define MIN_SQUARE     lbl_8056269C /* 50.0f: a square this small is not cut again */
-    #define ObjectBox      lbl_80435EB8 /* the object's box: minX, minY, maxX, maxY */
+    #define ObjectBox      gObjectBox /* the object's box: minX, minY, maxX, maxY */
     #define NOT_IN_ANY     lbl_80335E88 /* "sol:add_object(): Object not in any square" */
     #define CHILDREN_TAG   lbl_80335EB4 /* "QuadTree::children": what a child array is called */
     #define LeafPool       lbl_8055E6F4 /* the records hung on squares come from here */
@@ -397,10 +397,10 @@ extern "C" void quadTreeAddObjectLinks(void *arg0, void **arg1, s32 arg2) {
         obj = *item;
         obj = *(void **)((u8 *)obj + 0x3C);
         ((V *)obj)->m12(outA, outB);
-        lbl_80435EB8[0] = outA[0] - base;
-        lbl_80435EB8[1] = outA[2] - base;
-        lbl_80435EB8[2] = base + outB[0];
-        lbl_80435EB8[3] = base + outB[2];
+        gObjectBox[0] = outA[0] - base;
+        gObjectBox[1] = outA[2] - base;
+        gObjectBox[2] = base + outB[0];
+        gObjectBox[3] = base + outB[2];
         ((void (*)(void *, s32, void *, s32, f32, f32, f32, f32))quadTreeAddObject)(*item, i, arg0, 0, sWorldBoxMin, sWorldBoxMin, sWorldBoxMax, sWorldBoxMax);
         item++;
     }
