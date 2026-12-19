@@ -1742,7 +1742,7 @@ int fn_801D6500(int effect) {
     return ((int *)effect)[1];
 }
 
-/* Start a ready timed effect: when its state is READY (1), record the current frame tick as its start tick (+0x1C), move it to RUNNING (2) and report success (1). An effect that is not ready is left alone and reports failure (0). */
+/* Start a ready timed effect cue: when its state is READY (1), record the current frame tick as its start tick (+0x1C), move it to RUNNING (2) and report success (1). A cue that is not ready is left alone and reports failure (0). */
 int startReadyTimedEffect(int effect) {
     if (((int *)effect)[1] == TIMED_EFFECT_READY) {
         ((int *)effect)[7] = gFrameCount;
