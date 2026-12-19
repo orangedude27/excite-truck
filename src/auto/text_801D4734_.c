@@ -9,7 +9,7 @@
 #include <math.h>
 
 /* One loaded action sequence: a table of the "action_sequence_file" value
- * file (actseq.val), built by fn_801D4B34/ActionSequence_load and updated every frame
+ * file (actseq.val), built by initActionSequence/ActionSequence_load and updated every frame
  * by updateActionSequence.  Its *_ASE elements are the events it hands out. */
 enum ActionSequenceState {
     ACTION_SEQ_UNLOADED = 0, /* no table loaded yet */
@@ -344,7 +344,7 @@ extern char *strchr(char *, int);
 #pragma dont_inline on
 #pragma push
 #pragma scheduling invalid_target
-void *fn_801D4B34(void *object) {
+void *initActionSequence(void *object) {
     /* Initialize an ActionSequence: clear state, set inline element storage, and mark it ready with space for 16 elements. */
     *(void **)object = ActionSequenceVtable;
     *(int *)((char *)object + 4) = 0;
@@ -929,7 +929,7 @@ extern "C" void loadActionSequences(char *valueFile) {
     struct Releasable { virtual void release(int); };
     extern void *getQuietValueFile(void);
     extern void releaseValueFile(void *);
-    extern void *fn_801D4B34(void *);
+    extern void *initActionSequence(void *);
     extern int ActionSequence_load(void *, void *);
     extern void *operatorNew(int, void *);
     extern void Abend_Log(const char *, const char *);
@@ -949,7 +949,7 @@ body:
     name = node->name();
     if (stricmp(name, strings + 0x150 /* "action_sequence" */) == 0) {
         sequence = operatorNew(0x13c, strings + 0x160 /* "ActionSequence" */);
-        if (sequence) sequence = fn_801D4B34(sequence);
+        if (sequence) sequence = initActionSequence(sequence);
         if (ActionSequence_load(sequence, node)) {
             int count = actionSequenceList[1];
             void **items = (void **)actionSequenceList[0];
