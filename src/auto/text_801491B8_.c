@@ -796,17 +796,17 @@ extern s32 getGradeRank(s32);
 /* Returns a non-negative amount: the sound's lower extent (sub-object at +0x68,
  * float at +0x8D4) minus the state's position at +0x2C, clamped to zero; a
  * negative position also yields zero. */
-f32 getRemainingSoundExtent(void *state, void *sound) {
-    f32 pos;
-    f32 bound;
-    void *info;
-    pos = *(f32 *)((u8 *)state + 0x2C);
-    if (pos < SOUND_DBG_ZERO) return SOUND_DBG_ZERO;
-    info = *(void **)((u8 *)sound + 0x68);
-    bound = *(f32 *)((u8 *)info + 0x8D4);
-    pos = bound - pos;
-    if (SOUND_DBG_ZERO > pos) return SOUND_DBG_ZERO;
-    return pos;
+/* Return how far the sound still is from its lower extent: max(0, sub-object(+0x68)->0x8D4 - state->0x2C), clamped to SOUND_DBG_ZERO. */ f32 getRemainingSoundExtent(void *state, void *sound) {
+    f32 position;
+    f32 lowerExtent;
+    void *soundObj;
+    position = *(f32 *)((u8 *)state + 0x2C);
+    if (position < SOUND_DBG_ZERO) return SOUND_DBG_ZERO;
+    soundObj = *(void **)((u8 *)sound + 0x68);
+    lowerExtent = *(f32 *)((u8 *)soundObj + 0x8D4);
+    position = lowerExtent - position;
+    if (SOUND_DBG_ZERO > position) return SOUND_DBG_ZERO;
+    return position;
 }
 
 void fn_80149F2C(void *arg0, void *arg1, void *arg2)
