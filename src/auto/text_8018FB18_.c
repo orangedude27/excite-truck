@@ -1896,7 +1896,7 @@ extern unsigned char gCarRecordTable[];
 }
 
 #pragma cplusplus on
-extern "C" void fn_80191860(void *arg0, void *arg1) {
+extern "C" void setDriveAssistMenuEntries(void *arg0, void *arg1) {
     struct Entry {
         void *ptr;
         int flag;
