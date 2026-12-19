@@ -420,7 +420,7 @@ extern long UITable_ReadCellText(void *, int, int, int *);
 extern void saveControlBindingOption(const char *, int, int);
 extern void applyDriverOptions(void);
 extern void *initControlBindingEntry(void *, void *);
-extern void fn_8023E504(void *, int *);
+extern void resolveSelectedControlBinding(void *, int *);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" int fn_8023DD80(void) {
@@ -514,7 +514,7 @@ __repair_literal = 2;
         BindingRecord saveRec;
         saveRec.contextId = (int)lbl_8055F19C;
         saveRec.terminator = 0;
-        fn_8023E504(&entry, (int *)&saveRec);
+        resolveSelectedControlBinding(&entry, (int *)&saveRec);
         saveControlBindingOption((char *)&saveRec, (int)((char **)gDefaultControls)[lbl_8055F194 * 2],
             (int)((Interface *)lbl_8055F198)->query());
         refreshControlBindings(lbl_8055F190);
@@ -812,7 +812,7 @@ test:
     return self;
 }
 
-void fn_8023E504(void *config, int *out) {
+void resolveSelectedControlBinding(void *config, int *out) {
     /* Resolve the selected entry in a config: if its index at +0x10 is -1
        (nothing selected), clear the output; otherwise look the entry up by
        index and write the result through out. */
