@@ -3,7 +3,7 @@
 
 extern void *boatModelList[];
 extern void MRModel_ReleaseModel(void *);
-extern char lbl_8034AFE8[];
+extern char sBoatValFile[];
 extern char lbl_8055CFD0;
 extern char lbl_8055CFD8;
 extern char lbl_8055CFE0;
@@ -50,7 +50,7 @@ extern "C" void loadBoatModels(void) {
     void **entry;
 
     *(int *)((char *)boatModelList + 4) = 0;
-    manager = (void **)getQuietValueFile(lbl_8034AFE8);
+    manager = (void **)getQuietValueFile(sBoatValFile);
     if (manager != 0) {
         iterator = ((Manager *)manager)->get((void *)&lbl_8055CFD0);
         index = 0;
