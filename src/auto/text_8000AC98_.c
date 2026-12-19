@@ -149,12 +149,12 @@ void setActiveGameState(int gameState) {
     gLastInputNibble = getInputNibble();
 }
 
-int fn_80129374(int, int);
-/* Apply the given setting to both channels 0 and 1 via fn_80129374. */
+int setStreamBankChannelLevel(int, int);
+/* Apply the given setting to both channels 0 and 1 via setStreamBankChannelLevel. */
 /* Sets the mix level for both stream-bank channels (0 and 1) to the given enable flag's level. */ void applyToBothChannels(int enabled) {
     int channel = 0;
     do {
-        fn_80129374(channel, enabled);
+        setStreamBankChannelLevel(channel, enabled);
         channel++;
     } while (channel < 2);
 }
