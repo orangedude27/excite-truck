@@ -2313,15 +2313,12 @@ extern "C" s32 intersectRaySphere(const f32 *arg0, const f32 *arg1, f32 *arg2, f
     t = valueSq - lbl_80562350 * (dot2 - radiusSq);
     if (t > lbl_80562354) {
         mag = (f32)mslSqrt(t);
-        f32 scale2 = lbl_805622E8 * (-val - mag);
-        if (scale2 >= s_floatZero && scale2 < *arg2) {
-            *arg2 = scale2;
-            f32 sx = arg1[0] * scale2;
-            f32 sy = arg1[1] * scale2;
-            f32 sz = arg1[2] * scale2;
-            arg3[0] = delta[0] + sx;
-            arg3[1] = delta[1] + sy;
-            arg3[2] = delta[2] + sz;
+        scale = lbl_805622E8 * (-val - mag);
+        if (scale >= s_floatZero && scale < *arg2) {
+            *arg2 = scale;
+            arg3[0] = delta[0] + arg1[0] * scale;
+            arg3[1] = delta[1] + arg1[1] * scale;
+            arg3[2] = delta[2] + arg1[2] * scale;
             mag = PSVECMag((const Vec *)arg3);
             norm = s_floatOne / (lbl_80562358 > mag ? lbl_80562358 : mag);
             f32 o0 = arg3[0] * norm;
