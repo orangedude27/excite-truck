@@ -733,44 +733,44 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
 extern "C" f32 kTorchCameraRadiusSq;
 extern "C" f32 kTorchPlaneBias;
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
-extern "C" s32 isTorchInCameraRange(const f32 *arg0, const f32 *arg1, f32 *arg2) {
-    f32 dot;
+/* True when a torch prop's segment (two 3-float endpoints) is within 525 units of the camera eye and in front of its view plane; the midpoint is tested first, then the segment's far endpoint, and *outDistSq gets the squared eye distance. cameraMatrix holds the view direction at +0x18 and the eye at +0x24. */ extern "C" s32 isTorchInCameraRange(const f32 *torch, const f32 *cameraMatrix, f32 *outDistSq) {
+    f32 distSq;
     f32 mid[3];
-    f32 diff[3];
-    s32 ret;
-    f32 temp;
-    f32 temp2;
-    f32 temp3;
-    f32 temp4;
-    f32 temp5;
-    temp5 = arg0[5];
-    temp3 = arg0[2];
-    temp = temp3 + (temp5 - temp3) * 0.5f;
-    temp5 = arg0[4];
-    temp3 = arg0[1];
-    temp2 = temp3 + (temp5 - temp3) * 0.5f;
+    f32 rel[3];
+    s32 hit;
+    f32 vx;
+    f32 vy;
+    f32 p0;
+    f32 vz;
+    f32 p1;
+    p1 = torch[5];
+    p0 = torch[2];
+    vx = p0 + (p1 - p0) * 0.5f;
+    p1 = torch[4];
+    p0 = torch[1];
+    vy = p0 + (p1 - p0) * 0.5f;
     
-    temp5 = arg0[3];
-    temp4 = (arg0[0]) + (temp5 - (arg0[0])) * 0.5f;
-    mid[1] = temp2;
-    mid[0] = temp4;
-    mid[2] = temp;
-    diff[0] = mid[0] - arg1[9];
-    diff[1] = mid[1] - arg1[10];
-    diff[2] = mid[2] - arg1[11];
-    dot = PSVECDotProduct(diff, diff);
-    ret = 0;
-    if (dot < kTorchCameraRadiusSq) {
-        ret = PSVECDotProduct(diff, arg1 + 6) > kTorchPlaneBias;
-        if (!ret) {
-            diff[0] = arg0[3] - arg1[9];
-            diff[1] = arg0[4] - arg1[10];
-            diff[2] = arg0[5] - arg1[11];
-            ret = PSVECDotProduct(diff, arg1 + 6) > kTorchPlaneBias;
+    p1 = torch[3];
+    vz = (torch[0]) + (p1 - (torch[0])) * 0.5f;
+    mid[1] = vy;
+    mid[0] = vz;
+    mid[2] = vx;
+    rel[0] = mid[0] - cameraMatrix[9];
+    rel[1] = mid[1] - cameraMatrix[10];
+    rel[2] = mid[2] - cameraMatrix[11];
+    distSq = PSVECDotProduct(rel, rel);
+    hit = 0;
+    if (distSq < kTorchCameraRadiusSq) {
+        hit = PSVECDotProduct(rel, cameraMatrix + 6) > kTorchPlaneBias;
+        if (!hit) {
+            rel[0] = torch[3] - cameraMatrix[9];
+            rel[1] = torch[4] - cameraMatrix[10];
+            rel[2] = torch[5] - cameraMatrix[11];
+            hit = PSVECDotProduct(rel, cameraMatrix + 6) > kTorchPlaneBias;
         }
-        if (ret && arg2 != 0) *arg2 = dot;
+        if (hit && outDistSq != 0) *outDistSq = distSq;
     }
-    return ret;
+    return hit;
 }
 
 /* Find the last PathNode of this PathGroup (0x24-byte nodes) whose +0x18 key is <= key;
