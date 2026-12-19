@@ -3003,7 +3003,7 @@ extern "C" s32 vfGetFileInfo(void) {
 }
 
 /* Forwards VFipf2_fopen()'s result to callers, keeping the zero case explicit. */
-extern "C" s32 fn_800B7C34(void) {
+extern "C" s32 vfOpenFile(void) {
     s32 result = ((s32 (*)(void))VFipf2_fopen)();
     if (result == 0) {
         result = 0;

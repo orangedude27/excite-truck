@@ -82,9 +82,9 @@ typedef struct {
 #pragma scheduling on
 #pragma pop
 extern char lbl_8055D258; /* "r": the read-only mode VFFileOpen gets */
-extern long fn_800B7C34(long, void *);
+extern long vfOpenFile(long, void *);
 extern long vfGetFileInfo(long, long *);
-#define VFFileOpen      fn_800B7C34 /* open a VF file (VFipf2_fopen thunk): handle or 0 */
+#define VFFileOpen      vfOpenFile /* open a VF file (VFipf2_fopen thunk): handle or 0 */
 #define VFFileInfo      vfGetFileInfo /* fill a file-info buffer (VFiPFFILE_GetFileInfo): 0/1 mask */
 #pragma push
 #pragma scheduling invalid_target
