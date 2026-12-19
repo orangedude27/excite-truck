@@ -1039,190 +1039,63 @@ extern "C" s32 isValidBootSector(void *);
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800A5AE4(void *arg0, void *arg1)
 {
-  s32 var_r30 = 0;
-  u16 var_r3;
-  u16 var_r3_2;
-  u16 var_r3_3;
-  u32 var_r3_4;
-  u16 var_r3_6;
-  u32 var_r3_5;
-  u16 var_r3_7;
-  u16 var_r3_9;
-  u16 var_r5;
-  u16 temp_r3;
-  u32 var_r0;
-  u32 raw;
-  u32 temp_r4;
-  u32 temp_r4_2;
-  void **new_var;
-  u32 temp_r4_3;
-  s32 temp_r0_6;
-  new_var = &arg1;
-  if (isValidBootSector(*new_var) == 0)
-  {
-    var_r30 = 3;
-  }
-  else
-  {
-    if ((((u32) (*new_var)) + 0xB) & 1)
-    {
-      var_r3 = ((*((u8 *) (((u8 *) (*new_var)) + 0xB))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 12))) << 8) & 0xFF00);
-    }
-    else
-    {
-      var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0xC));
-      var_r3 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-    }
-    *((u16 *) (((u8 *) arg0) + 0)) = var_r3;
-    *((u8 *) (((u8 *) arg0) + 6)) = *((u8 *) (((u8 *) (*new_var)) + 0xD));
-    if ((((u32) (*new_var)) + 0xE) & 1)
-    {
-      var_r3_2 = ((*((u8 *) (((u8 *) (*new_var)) + 0xE))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 15))) << 8) & 0xFF00);
-    }
-    else
-    {
-      var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0xE));
-      var_r3_2 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-    }
-    *((u16 *) (((u8 *) arg0) + 2)) = var_r3_2;
-    *((u8 *) (((u8 *) arg0) + 7)) = *((u8 *) (((u8 *) (*new_var)) + 0x10));
-    if ((((u32) (*new_var)) + 0x11) & 1)
-    {
-      var_r3_3 = ((*((u8 *) (((u8 *) (*new_var)) + 0x11))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 18))) << 8) & 0xFF00);
-    }
-    else
-    {
-      var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x12));
-      var_r3_3 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-    }
-    *((u16 *) (((u8 *) arg0) + 4)) = var_r3_3;
-    *((u8 *) (((u8 *) arg0) + 0x1A)) = *((u8 *) (((u8 *) (*(&arg1))) + 0x15));
-    if ((((u32) (*(&arg1))) + 0x13) & 1)
-    {
-      raw = ((*((u8 *) (((u8 *) (*new_var)) + 0x13))) & 0xFF) | (((*((u8 *) (((u8 *) arg1) + 20))) << 8) & 0xFF00);
-    }
-    else
-    {
-      var_r5 = *((u16 *) (((u8 *) arg1) + 0x14));
-      raw = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-    }
-    var_r3_4 = (u16) raw;
-    if (var_r3_4 == 0)
-    {
-      temp_r4 = *((u32 *) (((u8 *) (*new_var)) + 0x20));
-      var_r3_5 = ((temp_r4 >> 24) & 0xFF) | ((temp_r4 >> 8) & 0xFF00) | ((temp_r4 << 8) & 0xFF0000) | (temp_r4 << 24);
-    }
-    else
-    {
-      var_r3_5 = var_r3_4;
-    }
-    *((s32 *) (((u8 *) arg0) + 8)) = var_r3_5;
-    if ((((u32) arg1) + 0x16) & 1)
-    {
-      raw = ((*((u8 *) (((u8 *) (*new_var)) + 0x16))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 23))) << 8) & 0xFF00);
-    }
-    else
-    {
-      var_r5 = *((u16 *) (((u8 *) arg1) + 0x16));
-      raw = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-    }
-    var_r3_6 = (u16) raw;
-    if (var_r3_6 == 0)
-    {
-      temp_r4_2 = *((u32 *) (((u8 *) arg1) + 0x24));
-      var_r0 = ((temp_r4_2 >> 24) & 0xFF) | ((temp_r4_2 >> 8) & 0xFF00) | ((temp_r4_2 << 8) & 0xFF0000) | (temp_r4_2 << 24);
-    }
-    else
-    {
-      var_r0 = var_r3_6;
-    }
-    *((s32 *) (((u8 *) arg0) + 0xC)) = var_r0;
-    vfComputeFatGeometry(arg0);
-    temp_r0_6 = *((s32 *) (((u8 *) arg0) + 0x1C));
-    switch (temp_r0_6)
-    {
-      case 0:
+  u32 totSec16;
+  s32 err = 0;
+  u8 *buf = (u8 *)arg1;
+  u8 *vol = (u8 *)arg0;
+  u32 fatSz16;
+  u32 fsVer;
+  u16 extFlags;
 
-      case 1:
-        if (var_r3_6 == 0)
-      {
-        var_r30 = 4;
+  if (isValidBootSector(buf) == 0) {
+    err = 3;
+  } else {
+    *(u16 *)(vol + 0x00) = VF_BPB_LE16(buf, 0x0B, 0x0C);
+    *(u8 *)(vol + 0x06) = buf[0x0D];
+    *(u16 *)(vol + 0x02) = VF_BPB_LE16(buf, 0x0E, 0x0E);
+    *(u8 *)(vol + 0x07) = buf[0x10];
+    *(u16 *)(vol + 0x04) = VF_BPB_LE16(buf, 0x11, 0x12);
+    *(u8 *)(vol + 0x1A) = buf[0x15];
+    totSec16 = VF_BPB_LE16(buf, 0x13, 0x14);
+    *(u32 *)(vol + 0x08) = (totSec16 == 0) ? VF_BPB_LE32(buf + 0x20) : totSec16;
+    fatSz16 = VF_BPB_LE16(buf, 0x16, 0x16);
+    *(u32 *)(vol + 0x0C) = (fatSz16 == 0) ? VF_BPB_LE32(buf + 0x24) : fatSz16;
+    vfComputeFatGeometry(vol);
+    switch (*(s32 *)(vol + 0x1C)) {
+    case 0:
+    case 1:
+      if (fatSz16 == 0) {
+        err = 4;
       }
-        break;
-
-      case 2:
-        if ((var_r3_4 != 0) || (var_r3_6 != 0))
-      {
-        var_r30 = 4;
+      break;
+    case 2:
+      if (totSec16 != 0 || fatSz16 != 0) {
+        err = 4;
       }
-        if ((((u32) (*(&arg1))) + 0x2A) & 1)
-      {
-        raw = ((*((u8 *) (((u8 *) arg1) + 0x2A))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 43))) << 8) & 0xFF00);
+      fsVer = VF_BPB_LE16(buf, 0x2A, 0x2A);
+      *(u16 *)(vol + 0x18) = VF_BPB_LE16(buf, 0x28, 0x28);
+      *(u32 *)(vol + 0x10) = VF_BPB_LE32(buf + 0x2C);
+      *(u16 *)(vol + 0x14) = VF_BPB_LE16(buf, 0x30, 0x30);
+      *(u16 *)(vol + 0x16) = VF_BPB_LE16(buf, 0x32, 0x32);
+      *(u32 *)(vol + 0x2C) = *(u32 *)(vol + 0x30) + ((*(u32 *)(vol + 0x10) - 2) << *(u8 *)(vol + 0x21));
+      if (fsVer != 0) {
+        err = 4;
       }
-      else
-      {
-        var_r5 = *((u16 *) (((u8 *) arg1) + 0x2A));
-        raw = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-      }
-        var_r3_7 = (u16) raw;
-        if ((((u32) (*(&arg1))) + 0x28) & 1)
-      {
-        temp_r4_3 = ((*((u8 *) (((u8 *) (*new_var)) + 0x28))) & 0xFF) | (((*((u8 *) (((u8 *) arg1) + 41))) << 8) & 0xFF00);
-      }
-      else
-      {
-        var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x28));
-        temp_r4_3 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-      }
-        *((u16 *) (((u8 *) arg0) + 0x18)) = temp_r4_3;
-        temp_r4_3 = *((u32 *) (((u8 *) arg1) + 0x2C));
-        *((s32 *) (((u8 *) arg0) + 0x10)) = ((temp_r4_3 >> 24) & 0xFF) | ((temp_r4_3 >> 8) & 0xFF00) | ((temp_r4_3 << 8) & 0xFF0000) | (temp_r4_3 << 24);
-        if ((((u32) arg1) + 0x30) & 1)
-      {
-        var_r3_9 = ((*((u8 *) (((u8 *) arg1) + 0x30))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 49))) << 8) & 0xFF00);
-      }
-      else
-      {
-        var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x30));
-        var_r3_9 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-      }
-        *((u16 *) (((u8 *) arg0) + 0x14)) = var_r3_9;
-        if ((((u32) (*(&arg1))) + 0x32) & 1)
-      {
-        var_r5 = ((*((u8 *) (((u8 *) arg1) + 0x32))) & 0xFF) | (((*((u8 *) (((u8 *) (*new_var)) + 51))) << 8) & 0xFF00);
-      }
-      else
-      {
-        var_r5 = *((u16 *) (((u8 *) (*new_var)) + 0x32));
-        var_r5 = ((var_r5 >> 8) & 0xFF) | ((var_r5 & 0xFF) << 8);
-      }
-        *((u16 *) (((u8 *) arg0) + 0x16)) = var_r5;
-        *((s32 *) (((u8 *) arg0) + 0x2C)) = (*((s32 *) (((u8 *) arg0) + 0x30))) + (((*((s32 *) (((u8 *) arg0) + 0x10))) - 2) << (*((u8 *) (((u8 *) arg0) + 0x21))));
-        if (var_r3_7 != 0)
-      {
-        var_r30 = 4;
-      }
-        break;
-
-      default:
-        var_r30 = 4;
-        break;
-
+      break;
+    default:
+      err = 4;
+      break;
     }
-
-    temp_r3 = *((u16 *) (((u8 *) arg0) + 0x18));
-    if (temp_r3 & 0x80)
-    {
-      *((u8 *) (((u8 *) arg0) + 0x22)) = 1;
-      *((s32 *) (((u8 *) arg0) + 0x28)) = (*((u16 *) (((u8 *) arg0) + 2))) + ((temp_r3 & 7) * (*((s32 *) (((u8 *) arg0) + 0xC))));
-    }
-    else
-    {
-      *((u8 *) (((u8 *) arg0) + 0x22)) = *((u8 *) (((u8 *) arg0) + 7));
-      *((s32 *) (((u8 *) arg0) + 0x28)) = *((u16 *) (((u8 *) arg0) + 2));
+    extFlags = *(u16 *)(vol + 0x18);
+    if (extFlags & 0x80) {
+      *(u8 *)(vol + 0x22) = 1;
+      *(u32 *)(vol + 0x28) = *(u16 *)(vol + 0x02) + (extFlags & 7) * *(u32 *)(vol + 0x0C);
+    } else {
+      *(u8 *)(vol + 0x22) = *(u8 *)(vol + 0x07);
+      *(u32 *)(vol + 0x28) = *(u16 *)(vol + 0x02);
     }
   }
-  return var_r30;
+  return err;
 }
 /* ---------------------------------------------------------------------
  * The FSInfo sector of a FAT32 volume - the sector right after the boot
