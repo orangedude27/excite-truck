@@ -306,7 +306,7 @@ extern "C" void getContestDisplayName(void *__restrict selection) {
     void *props = *(void **)((char *)entry + 0x20);
     ((PropertyBag *)props)->getNamedKey((int)&kNameKey);
 }
-extern "C" void getEventDisplayNameForSelection(const void *selection) {
+/* UI callback: resolve a selection's contest entry and pass its event id to the event-name lookup. */ extern "C" void getEventDisplayNameForSelection(const void *selection) {
     /* UI callback: read the contest id from selection+0xC, look up its 0x28-byte
      * contest entry, and pass the entry's event id (entry+8) to the event-name lookup. */
     int contestId = *(const int *)((const char *)selection + 0xC);
