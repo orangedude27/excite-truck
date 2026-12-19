@@ -241,6 +241,15 @@ Material::Material() {
     memset(mName, 0, sizeof(mName));
 }
 
+/* Compiler-generated TexSRT::operator= (copy translate, rotate and scale). */
+extern "C" nw4hbm::lyt::TexSRT& __as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT(
+        nw4hbm::lyt::TexSRT* pDst, const nw4hbm::lyt::TexSRT& src) {
+    pDst->translate = src.translate;
+    pDst->rotate = src.rotate;
+    pDst->scale = src.scale;
+    return *pDst;
+}
+
 Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
     mAnimList() {
     Init();
