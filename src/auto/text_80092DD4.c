@@ -17369,7 +17369,7 @@ u8 HID_HostDeregister(void) {
     extern u8 hidHostCb[];
     extern u8 hidh_conn_disconnect(u32);
     extern void fn_80070F90(void *);
-    extern void fn_80089248(void);
+    extern void hidh_conn_deregister(void);
     u8 *deviceEntry;
     u32 deviceIndex;
     u32 entryOffset;
@@ -17406,7 +17406,7 @@ clear_entry:
         *(u16 *)(deviceEntry + 0x16) = 0;
         *(u16 *)(deviceEntry + 0x14) = 0;
     }
-    fn_80089248();
+    hidh_conn_deregister();
     hidHostCb[0x400] = 0;
     return 0;
 }
@@ -18496,7 +18496,7 @@ u8 hidh_conn_initiate(u32 dev_handle) {
 extern char lbl_80317CC8[];
 extern char lbl_80317CFC[];
 extern char lbl_80318C8C[];
-void fn_80089248(void)
+void hidh_conn_deregister(void)
 {
     // Deregisters the Bluetooth HID control and interrupt L2CAP PSMs during BTE stack shutdown.
     L2CA_Deregister(HID_PSM_CONTROL);
