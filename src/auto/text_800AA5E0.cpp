@@ -1992,7 +1992,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     extern s32 VFiPFPATH_transformInUnicode(s16 *, s32);
     extern s32 VFiPFENT_LoadEntryShortName(void *, void *);
     extern s32 VFiPFENT_ITER_seek(void *, s32);
-    extern s32 fn_800AC4AC(void *, s32);
+    extern s32 vfDirIterNextEntry(void *, s32);
     extern s32 fn_800B3754(s32, s32 *, s32);
     extern s32 VFiPFFSTR_ParsePathNumber(s32, s32 *);
     extern s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
@@ -2131,7 +2131,7 @@ loop_16:
                 }
                 goto block_107;
             }
-            var_r23 = fn_800AC4AC(self, 0);
+            var_r23 = vfDirIterNextEntry(self, 0);
             goto loop_16;
         }
         return 0;
@@ -2505,7 +2505,7 @@ s32 fn_800AEBA0(void *, u32, u32 *);
 s32 readVolumeData(void *, void *, u16, s32, u32 *, s32);
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 fn_800AC4AC(void *arg0, s32 arg1);
+extern "C" s32 vfDirIterNextEntry(void *arg0, s32 arg1);
 
 #pragma pop
 extern "C" void VFiPFPATH_getLongNameformShortName(void *, void *, s32);

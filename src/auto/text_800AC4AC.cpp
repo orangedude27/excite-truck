@@ -1473,7 +1473,7 @@ s32 fn_800AEBA0(void *, u32, u32 *);
 s32 readVolumeData(void *, void *, u16, s32, u32 *, s32);
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 fn_800AC4AC(void *arg0, s32 arg1) {
+extern "C" s32 vfDirIterNextEntry(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     u8 *vol;
     u32 a, b, p44, c;
