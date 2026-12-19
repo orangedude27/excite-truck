@@ -796,7 +796,7 @@ void fn_8001C714(void) {
 
 #pragma processor 750
 #pragma scheduling invalid_target
-s32 formatOptionValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
     extern char sRealStatInvalidCompareFmt[];
     extern char lbl_80558CA4;
     extern char lbl_80558CAC;
@@ -810,64 +810,64 @@ s32 formatOptionValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern int boundedSprintf();
     extern int formatOrdinalString();
     extern s32 Abend_Panic(const char *);
-    char *base = sRealStatInvalidCompareFmt;
-    s32 a3 = arg3;
-    s32 a2 = arg2;
-    s32 a1 = arg1;
-    s32 sp8 = arg1;
-    s32 outer = arg0 & 0x300;
+    char *msgBase = sRealStatInvalidCompareFmt;
+    s32 bufSize2 = bufSize;
+    s32 buffer2 = buffer;
+    s32 value2 = value;
+    s32 valueBits = value;
+    s32 outer = optionId & 0x300;
     switch (outer) {
     case 0x100: {
-        f32 f = *(f32 *)&sp8;
-        switch (arg0 & 0x1FC00) {
+        f32 f = *(f32 *)&valueBits;
+        switch (optionId & 0x1FC00) {
         case 0x400:
-            ((void (*)(void *, s32, f32))formatTenthsTime)((void *)a2, a3, f);
+            ((void (*)(void *, s32, f32))formatTenthsTime)((void *)buffer2, bufSize2, f);
             break;
         case 0x800:
-            ((void (*)(void *, s32, s32, f32))fn_801308E4)((void *)a2, a3, 1, f);
+            ((void (*)(void *, s32, s32, f32))fn_801308E4)((void *)buffer2, bufSize2, 1, f);
             break;
         default:
-            ((void (*)(const char *, ...))Abend_Panic)(base + 0x218, arg0 & 0x1FC00);
+            ((void (*)(const char *, ...))Abend_Panic)(msgBase + 0x218, optionId & 0x1FC00);
         case 0x4000:
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CA4, f);
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CA4, f);
             break;
         }
         break;
     }
     case 0x200: {
-        switch (arg0 & 0x1FC00) {
+        switch (optionId & 0x1FC00) {
         case 0x1000: {
-            char *sfx = (a1 == 1) ? &lbl_80558CB4 : &lbl_80558CBC;
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CAC, a1, sfx);
+            char *sfx = (value2 == 1) ? &lbl_80558CB4 : &lbl_80558CBC;
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CAC, value2, sfx);
             break;
         }
         case 0x2000:
-            ((s32 (*)(s32, s32))formatOrdinalString)(a1, a2);
+            ((s32 (*)(s32, s32))formatOrdinalString)(value2, buffer2);
             break;
         case 0x8000: {
-            s32 v = ((s32 (*)(void *))getLocalizedText)(base + 0x260);
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CC4, a1 * 0x168, (void *)(v + 1));
+            s32 v = ((s32 (*)(void *))getLocalizedText)(msgBase + 0x260);
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CC4, value2 * 0x168, (void *)(v + 1));
             break;
         }
         case 0x10000: {
-            s32 v = ((s32 (*)(void *))getLocalizedText)(base + 0x278);
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CAC, a1, (void *)(v + 1));
+            s32 v = ((s32 (*)(void *))getLocalizedText)(msgBase + 0x278);
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CAC, value2, (void *)(v + 1));
             break;
         }
         default:
-            ((void (*)(const char *, ...))Abend_Panic)(base + 0x294, arg0 & 0x1FC00);
+            ((void (*)(const char *, ...))Abend_Panic)(msgBase + 0x294, optionId & 0x1FC00);
         case 0x4000:
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, &lbl_80558CCC, a1);
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CCC, value2);
             break;
         }
         break;
     }
     default:
-        ((void (*)(const char *, ...))Abend_Panic)(base + 0x2D8, arg0 & 0x300);
-        ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)a2, a3, base + 0x2FC);
+        ((void (*)(const char *, ...))Abend_Panic)(msgBase + 0x2D8, optionId & 0x300);
+        ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, msgBase + 0x2FC);
         break;
     }
-    return a2;
+    return buffer2;
 }
 extern const char kStatInvalidIndexMsg[];
 /* Look up a record/stat entry by index in gStatTypeTable (3-word entries, id in low byte), returning the entry's first word or 0 and reporting invalid indices. */
