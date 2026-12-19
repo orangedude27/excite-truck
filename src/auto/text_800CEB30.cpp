@@ -4455,7 +4455,7 @@ extern "C" void fn_800D0BA0(void) {
     return;
 }
 
-extern "C" void setManagerEventHandler(void *target, void *handler) {
+/* homebutton::gui::Manager::setEventHandler: install `eventHandler` as the manager's EventHandler (mpEventHandler at +0x04) and, when non-null, have it point back at this manager through its setManager virtual (vtable +0xC). */ extern "C" void setManagerEventHandler(void *manager, void *eventHandler) {
     class Dispatch {
     public:
         virtual ~Dispatch();
@@ -4463,9 +4463,9 @@ extern "C" void setManagerEventHandler(void *target, void *handler) {
     };
     /* Store the handler in the target's +4 slot, then invoke its virtual call
      * method once with the target. */
-    *(void **)((u8 *)target + 4) = handler;
-    if (handler != 0) {
-        ((Dispatch *)handler)->call(target);
+    *(void **)((u8 *)manager + 4) = eventHandler;
+    if (eventHandler != 0) {
+        ((Dispatch *)eventHandler)->call(manager);
     }
 }
 
