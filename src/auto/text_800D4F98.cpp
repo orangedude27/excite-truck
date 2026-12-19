@@ -2162,7 +2162,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2);
 #pragma opt_propagation reset
 extern "C" s32 detachDriveByLetter(s8);
 s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
-extern "C" s32 fn_800B3754(s32, s32 *, s32);
+extern "C" s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
 extern "C" s32 fn_800AF574(void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 vfPathCmpNameUni(s32 name, s32 pattern);
@@ -2241,7 +2241,7 @@ extern "C" u8 lbl_80559210, lbl_80559214;
 extern "C" u16 fn_800B25CC(s32 *, s32);
 extern "C" s32 fn_800B4D5C(s32 *, u32, u32);
 
-extern "C" s32 fn_800B3754(s32 arg0, s32 *arg1, s32 arg2);
+extern "C" s32 vfPathMatchFileNameWithPattern(s32 arg0, s32 *arg1, s32 arg2);
 
 
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *nameField, void *name, s32 flags);

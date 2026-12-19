@@ -4655,7 +4655,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     extern s32 VFiPFENT_LoadEntryShortName(void *, void *);
     extern s32 fn_800AB378(void *, s32);
     extern s32 vfDirIterNextEntry(void *, s32);
-    extern s32 fn_800B3754(s32, s32 *, s32);
+    extern s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
     extern s32 fn_800B5070(s32, s32 *);
     extern s32 fn_800B5324(void *, u8 *, u32, u32, u32, u32 *, s32);
     extern const char lbl_805591F0[];
@@ -4780,7 +4780,7 @@ loop_16:
                     return 3;
                 }
                 VFiPFENT_LoadEntryShortName(arg1, self + 0x4C);
-                if (fn_800B3754((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
+                if (vfPathMatchFileNameWithPattern((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
                     VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, self + 0x4C);
                     *(s32 *)((u8 *)arg1 + 0x238) = *(s32 *)(self + 0x44);
                     *(u16 *)((u8 *)arg1 + 0x23C) = *(u16 *)(self + 0x48);
@@ -4842,7 +4842,7 @@ loop_106_body:
             *(s16 *)arg1 = 0;
         }
         VFiPFENT_LoadEntryShortName(arg1, self + 0x4C);
-        if (((s32)((u8 *)arg1)[0x20A] != 0) && (((u8 *)arg1)[0x20B] == 1) && (((u8 *)arg1)[0x20C] == ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)((u8 *)arg1)) && (fn_800B3754((s32)arg1, (s32 *)arg2, 1) != 0)) {
+        if (((s32)((u8 *)arg1)[0x20A] != 0) && (((u8 *)arg1)[0x20B] == 1) && (((u8 *)arg1)[0x20C] == ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)((u8 *)arg1)) && (vfPathMatchFileNameWithPattern((s32)arg1, (s32 *)arg2, 1) != 0)) {
             VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, self + 0x4C);
             *(s32 *)((u8 *)arg1 + 0x238) = *(s32 *)(self + 0x44);
             *(u16 *)((u8 *)arg1 + 0x23C) = *(u16 *)(self + 0x48);
@@ -4853,7 +4853,7 @@ loop_106_body:
             *arg5 = 1;
             return 0;
         }
-        if (fn_800B3754((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
+        if (vfPathMatchFileNameWithPattern((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
             if ((self[0x58] & 0x18) != 0) {
                 
                 VFiPFPATH_getLongNameformShortName((void *)((u8 *)arg1 + 0x20E), nameBuf, self[0x58]);
@@ -9749,14 +9749,14 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
 #pragma opt_propagation reset
 extern "C" s32 detachDriveByLetter(s8);
 s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
-extern "C" s32 fn_800B3754(s32, s32 *, s32);
+extern "C" s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
 extern "C" s32 fn_800AF574(void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 vfPathCmpNameUni(s32 name, s32 pattern) {
-extern s32 fn_800B3754(s32, s32 *, s32);
+extern s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
 // Match a directory entry's short filename against a search pattern via
-// fn_800B3754 in wide-character mode (flag 1); 0 means the pattern matched.
-return fn_800B3754(name, (s32 *)pattern, 1) == 0;
+// vfPathMatchFileNameWithPattern in wide-character mode (flag 1); 0 means the pattern matched.
+return vfPathMatchFileNameWithPattern(name, (s32 *)pattern, 1) == 0;
 }
 
 extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *, u8 *, s32 *);
@@ -10009,7 +10009,7 @@ extern "C" u8 lbl_80559210, lbl_80559214;
 extern "C" u16 fn_800B25CC(s32 *, s32);
 extern "C" s32 fn_800B4D5C(s32 *, u32, u32);
 
-extern "C" s32 fn_800B3754(s32 arg0, s32 *arg1, s32 arg2) {
+extern "C" s32 vfPathMatchFileNameWithPattern(s32 arg0, s32 *arg1, s32 arg2) {
 struct {
 s32 sp10[4];
 volatile s32 sp20;
