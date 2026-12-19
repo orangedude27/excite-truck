@@ -44,7 +44,7 @@ extern void SetSoundQuality(s32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_8023CA54(void) {
+void initSoundOptions(void) {
     s32 zero = 0;
     lbl_8055F160 = zero;
     LoadBoolOptionValue(4, (s32 *)"music_enabled", &lbl_8055F160);
@@ -72,7 +72,7 @@ s32 fn_8023CB54(void) {
 #define OPTIONS_SECTION_SOUND 4
     loadDefaultOptionsForSection(OPTIONS_SECTION_SOUND);
 #undef OPTIONS_SECTION_SOUND
-    fn_8023CA54();
+    initSoundOptions();
     return 0;
 }
 
@@ -101,7 +101,7 @@ extern void setFloatOption(s32, void *, f32);
 extern void setBoolOption(s32, void *, u8);
 extern void setIntOption(s32, void *, s32);
 extern void uiAnimeScriptGetSetValue(void);
-extern void fn_8023CA54(void);
+extern void initSoundOptions(void);
 extern void fn_8023CBA4(void);
 struct A48Obj { s32 a48[5]; s32 a5c; s32 pad[4]; s32 a70[10]; s32 a98[64]; };
 struct Frame8023 { f32 fl[10]; s32 result; s32 argStruct[5]; struct A48Obj obj; s32 big[90]; };
@@ -152,7 +152,7 @@ void fn_8023CC84(char *arg0) {
     char *p4c, *pb8, *pc4, *p10, *p40, *pd8, *pe4, *pf0;
     char *base = lbl_803414D0;
     fr.argStruct[0] = (s32)arg0;
-    fn_8023CA54();
+    initSoundOptions();
     if (lbl_8055F160 == 0) {
         lbl_8055F164 = lbl_8056373C;
     }
