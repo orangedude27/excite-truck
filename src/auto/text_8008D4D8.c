@@ -5875,7 +5875,7 @@ static UINT8 bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev
     return 0;
 }
 
-void fn_8007301C(void *pSecEvent) {
+void btaDmLocalAddrCallback(void *pSecEvent) {
     /* Invoke the registered BTA Device Manager security callback (bta_dm_cb.p_sec_cback) with event 0 and pSecEvent, if one is registered. */
     void (**pSecCback)(int, void *);
     pSecCback = (void (**)(int, void *))&bta_dm_cb_p_sec_cback;
@@ -11884,7 +11884,7 @@ void bta_dm_enable(void *arg0) {
     BTM_WritePageTimeout(*(u16 *)(lbl_802EE8F0 + 6));
     ((void (*)(u16))btmSetDefaultLinkPolicy)(*(u16 *)(lbl_802EE8F0 + 4));
     setAclChangeCallback((s32)bta_dm_acl_change_cback);
-    btmReadLocalDeviceAddr((void (*)(void *, void *))fn_8007301C);
+    btmReadLocalDeviceAddr((void (*)(void *, void *))btaDmLocalAddrCallback);
     fn_80071078((s32)bta_dm_rm_cback);
     fn_80071088((s32)bta_dm_compress_cback);
     fn_8007403C();
