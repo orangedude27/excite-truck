@@ -3,7 +3,7 @@
 
 extern int pointerEventReadIndex;
 extern int pointerEventWriteIndex;
-extern int lbl_8055DF58;
+extern int currentPointerX;
 extern int lbl_8055DF5C;
 extern int lbl_8055DF60;
 extern int pointerEventRing[][5];
@@ -28,7 +28,7 @@ void PumpAndPopPointerEvent(int record) {
 
 void fn_80127A84(int *outX, int *outY, int *outButtons) {
     /* Copy the current pointer X/Y position and button bitmask into the caller's outputs. */
-    *outX = lbl_8055DF58;
+    *outX = currentPointerX;
     *outY = lbl_8055DF5C;
     *outButtons = lbl_8055DF60;
 }
