@@ -1417,7 +1417,7 @@ extern float fabsf(float);
 }
 
 /* Clamp value to the inclusive range [min, max]. */
-float clampFloat(float value, float min, float max) {
+/* Clamp value to the inclusive range [min, max]. */ float clampFloat(float value, float min, float max) {
     float clamped = max;
     clamped = clamped < value ? clamped : value;
     clamped = clamped > min ? clamped : min;
