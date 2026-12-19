@@ -147,11 +147,7 @@ void fn_8013477C(void *arg0) {
     value = getAiConfigFloat((s32)(strings + 0x0C), lbl_805612F0);
     aiBaseDistance = value;
     if (value < lbl_805612F4) {
-#pragma peephole off
-#pragma opt_peephole off
         temp = lbl_805612E8 * getAiConfigFloat((s32)(strings + 0), lbl_805612EC);
-#pragma opt_peephole reset
-#pragma peephole reset
         aiBaseDistance = getPathProgress() - temp;
     }
     f1 = getAiConfigFloat((s32)(strings + 0x1C), lbl_805612FC);
@@ -169,7 +165,7 @@ void fn_8013477C(void *arg0) {
     entry = obj;
     out = aiCarInfoSlots;
     i = 0;
-    while (i < *(s32 *)(obj + 0x3C0)) {
+    while (*(s32 *)(obj + 0x3C0) > i) {
         if (*(s32 *)entry != 0x53) {
             slot = operatorNew(8, strings + 0x58);
             if (slot != 0) {
@@ -238,7 +234,7 @@ void fn_80134994(void) {
   
 /* Resets the AI subsystem: clears per-car state, reinitializes the AI car-info and
  * proximity tables, then resets the Proxer tracker (the last hook is a no-op). */
-void fn_80134998(void) {
+void resetAiSubsystem(void) {
     fn_8013BC34();
     fn_80166898();
     fn_80137904();
@@ -273,17 +269,20 @@ void rearmAiCarProximityRecords(void) {
 extern s32 gFrameCount;
 #pragma dont_inline on
 s32 fn_80134A44(s32 arg0) {
-    if (arg0 == -1) goto tail;
-    switch (arg0) {
+    s32 mode;
+    switch (mode) {
     case 0:
+        if (arg0 >= 0) {
+            if ((arg0 + gFrameCount) & 1)
+                return arg0;
+        }
+        break;
     case 1:
     case 2:
-        return (arg0 + gFrameCount) & 1;
-    default:
-        return arg0;
+        break;
+    case -1:
+        return gFrameCount & 1;
     }
-tail:
-    return gFrameCount & 1;
 }
 #pragma dont_inline reset
 

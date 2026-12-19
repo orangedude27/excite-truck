@@ -1438,7 +1438,7 @@ extern "C" void resetArenaEventState(void);
 extern "C" void resetAllCollisionSounds(void);
 extern "C" void fn_8026B6D0(void);
 extern "C" void updateTreeHits(void);
-extern "C" void fn_80134998(void);
+extern "C" void resetAiSubsystem(void);
 extern "C" void fn_801B265C(void);
 extern "C" void fn_801AED74(void);
 extern "C" void enableAllCollisionGroups(void);
@@ -1504,7 +1504,7 @@ extern "C" void fn_80179320(void)
   resetAllCollisionSounds();
   fn_8026B6D0();
   updateTreeHits();
-  fn_80134998();
+  resetAiSubsystem();
   fn_801B265C();
   fn_801AED74();
   enableAllCollisionGroups();
