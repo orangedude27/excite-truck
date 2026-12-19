@@ -2020,7 +2020,7 @@ extern s32 sTypedSampleNumber;
 extern char lbl_8055E83A;
 extern char lbl_8055E83C;
 extern void (*lbl_8055E868)(void);
-extern s32 lbl_8055E848;
+extern s32 sDebugCurveMode;
 extern int atoi(const char *);
 extern char sDebugPosFlag;
 extern char lbl_8055E83D;
@@ -2118,13 +2118,13 @@ void enableNearestIndexDebugMenu(void) {
 void fn_801C791C(void) {
     /* Enter debug text/menu mode and select debug curve mode 2 (end-point/loop path). */
     enableNearestIndexDebugMenu();
-    lbl_8055E848 = 2;
+    sDebugCurveMode = 2;
 }
 
 /* Debug-menu callback: restore the idle menu action and clear the curve mode, returning the idle handler. */
 void (*fn_801C7944(void))(void) {
     sTextFieldFlag = 1;
-    lbl_8055E848 = 0;
+    sDebugCurveMode = 0;
     sMenuAction = menu_action_idle;
     return menu_action_idle;
 }
@@ -2267,7 +2267,7 @@ void fn_801C7C04(void) {
     setDebugTextEntryActive(0);
     obj = appendTimelineEntry();
     *(s32 *)(obj + 8) = 4;
-    *(s32 *)(obj + 0x210) = lbl_8055E848;
+    *(s32 *)(obj + 0x210) = sDebugCurveMode;
     strcpy(obj + 0x10, base + 0x4F8);
     strcpy(obj + 0x110, base + 0x5F8);
     *(s32 *)(obj + 0xC) = parseWhoListMask((s32)obj + 0x10);
