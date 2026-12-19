@@ -386,7 +386,7 @@ s32 VFiPFPATH_cmpName(const s8* sShort, struct PF_STR* p_pattern, u32 is_short_s
 }
 
 /* Nonzero when the short file name differs from the tail pattern. */
-s32 VFiPFPATH_cmpTailSFN(const s8* sfn_name, const s8* pattern) {
+s32 vfPathCmpTailSFN(const s8* sfn_name, const s8* pattern) {
     return VFipf_strcmp(sfn_name, pattern) != 0;
 }
 
