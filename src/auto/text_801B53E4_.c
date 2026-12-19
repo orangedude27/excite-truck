@@ -180,7 +180,7 @@ void linkNearbyBpxObjects(s32 listHead) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* sol: hang one object on the quad tree.  `square` is the node covering
- * x0,y0 - x1,y1 (fn_801B5B04 starts every object at the whole world box) and
+ * x0,y0 - x1,y1 (quadTreeAddObjectLinks starts every object at the whole world box) and
  * `object`/`index` are the ObjectLink being added and its place in the array
  * that function walks.  The square is cut into four at its middle and the
  * quadrants overlapping the object's box (ObjectBox) are kept.  If none is
@@ -189,7 +189,7 @@ void linkNearbyBpxObjects(s32 listHead) {
  * too small to cut again (its longer side under MIN_SQUARE) the object is hung
  * on the square's object list and counted; else it goes into every kept
  * quadrant, so an object sitting on a border ends up in each square touching
- * it.  The last two floats are handed over by fn_801B5B04 but never read, and
+ * it.  The last two floats are handed over by quadTreeAddObjectLinks but never read, and
  * the recursion drops them. */
 void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f32 y0, f32 x1, f32 y1, f32 unused1, f32 unused2) {
     #define QUARTER        lbl_80562698 /* 0.5f: where a square is cut into four */
@@ -376,7 +376,7 @@ void fn_801B5AE4(void) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void fn_801B5B04(void *arg0, void **arg1, s32 arg2) {
+extern "C" void quadTreeAddObjectLinks(void *arg0, void **arg1, s32 arg2) {
     class V {
     public:
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
@@ -508,7 +508,7 @@ void *fn_801B5D30(s32 *arg0)
   lbl_8055E6E8++;
   lbl_8055E6F0 = 0;
   lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
-  fn_801B5B04(tmp1, buf, count);
+  quadTreeAddObjectLinks(tmp1, buf, count);
   freeNewArrayBlock(buf);
   freeNewArrayBlock(lbl_8055E6F4);
   lbl_8055E6F4 = NULL;
@@ -532,7 +532,7 @@ void *fn_801B5D30(s32 *arg0)
   lbl_8055E6E8++;
   lbl_8055E6F0 = 0;
   lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
-  fn_801B5B04(tmp2, (void **) obj->p, obj->count);
+  quadTreeAddObjectLinks(tmp2, (void **) obj->p, obj->count);
   memset(gBpxBuildWorkspace, 0, 0x1C);
   *((s32 *) gBpxBuildWorkspace) = 0;
   *((s32 *) (gBpxBuildWorkspace + 8)) = lbl_8055E6E8;
