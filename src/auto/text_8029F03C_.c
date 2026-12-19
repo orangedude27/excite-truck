@@ -868,6 +868,7 @@ extern float lbl_805646C4;
 extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
+#pragma scheduling 603
 #pragma cplusplus off
 void emitEffectParticles(void *arg0, EffectEventParams *params) {
     struct Result {
