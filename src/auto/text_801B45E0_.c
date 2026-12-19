@@ -239,18 +239,18 @@ int fn_801B47D4(int ring, int index) {
 }
 
 #pragma dont_inline on
-int countUsedFrames(int pool) {
+/* Number of used frames in the ring buffer: read-index (+0x20) to write-index (+0x24) distance, wrapping the frame count (+0x1C). */ int countUsedFrames(int ring) {
     /* Used frames in the ring buffer: distance from the read index (+0x20) to
        the write index (+0x24), wrapping around the frame count (+0x1C). */
     unsigned int readIndex;
     unsigned int writeIndex;
 
-    writeIndex = *(unsigned int *)(pool + 0x24);
-    readIndex = *(unsigned int *)(pool + 0x20);
+    writeIndex = *(unsigned int *)(ring + 0x24);
+    readIndex = *(unsigned int *)(ring + 0x20);
     if (readIndex < writeIndex) {
         return writeIndex - readIndex;
     }
-    return writeIndex + (*(int *)(pool + 0x1C) - readIndex);
+    return writeIndex + (*(int *)(ring + 0x1C) - readIndex);
 }
 #pragma dont_inline off
 
