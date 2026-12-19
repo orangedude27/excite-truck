@@ -799,7 +799,7 @@ extern void *memset(void *, int, unsigned int);
 #pragma opt_propagation off
 #pragma scheduling on
 void StackAlloc_applyCurrent(void *arg0) {
-    extern void *lbl_8055FE60;
+    extern void *s_applyingRecord;
     extern char sStackAllocInsufficientMem[];
     extern void Abend_Panic(char *, ...);
     extern int memcpy(void *, const void *, unsigned int);
@@ -813,7 +813,7 @@ void StackAlloc_applyCurrent(void *arg0) {
     void *name;
     int size;
 
-    lbl_8055FE60 = var_r31;
+    s_applyingRecord = var_r31;
     if (var_r31 == 0) {
         entry = (struct StackAllocRecord *)ctx->current;
         if ((unsigned int)entry + 0x10000 == 0xFFFF) {
