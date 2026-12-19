@@ -136,7 +136,7 @@ void noopTaskInitializer(void) {
 
 extern void resetCarToSavedPose(void);
 extern void initCameraFields(void *);
-extern void fn_801A67B0(void *);
+extern void setCameraMoveRunning(void *);
 extern void *KERNEL_GetTimeMs(void);
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
@@ -182,7 +182,7 @@ void initCameraFields(void *arg0) {
     *(float *)((char *)arg0 + 0x2728) = 0.0f;
     memset(*(void **)((char *)arg0 + 0x2700), 0, 0xE7);
     if (*(unsigned char *)((char *)arg0 + 0x2740))
-        fn_801A67B0(arg0);
+        setCameraMoveRunning(arg0);
 }
 #pragma opt_propagation reset
 extern void fn_80182074(void);
@@ -241,25 +241,19 @@ extern void fn_80265D44(void);
 #pragma dont_inline on
 #pragma scheduling reset
 int fn_801A6724(void *arg0) {
-char *__repair_addr;
-
-    int flag = *(const int *)((char *)arg0 + 0x2704);
-    int ret;
-    if (flag > 0) {
-        float v = ticksToSeconds(gFrameCount, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4));
-        ret = (v > lbl_80562434);
+    unsigned int ret;
+    if (*(int *)((char *)arg0 + 0x2704) > 0) {
+        ret = ticksToSeconds(gFrameCount, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4)) > lbl_80562434;
     } else {
         ret = 0;
-__repair_addr = (char *)((char *)arg0 + 0x277C);
-
-        if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)(__repair_addr) > 0x7D0)) {
+        if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)((char *)arg0 + 0x277C) > 0x7D0)) {
             ret = 1;
         }
     }
     return ret;
 }
 extern float lbl_80562438;
-void fn_801A67B0(void *camera) {
+void setCameraMoveRunning(void *camera) {
     /* When a move starts attached, mark the followed move as running (0x2704 = 1)
        and seed the camera's up/side vector block (0x11C) with -1.0f. */
     float negativeOne = lbl_80562438;
