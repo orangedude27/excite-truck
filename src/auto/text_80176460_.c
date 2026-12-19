@@ -32,7 +32,7 @@ void armPhysicsFadeOut(void);
 extern void bumpRaceStepCount(void);
 extern u8 lbl_80430558[];
 extern s32 lbl_804303D4[];
-extern void fn_801AED68(void);
+extern void disableArenaEvent(void);
 extern void setArenaEventReplayFlag(void);
 extern s32 isReplayModeActive(void);
 extern void setGameFrameCount(s32);
@@ -922,7 +922,7 @@ void armPhysicsFadeIn(void) {
  * replay is running, then promote the command into the active slot. */
 void commitPendingPhysicsCommand(void) {
     if (sPendingCommand[0] != PHYS_MODE_NONE) {
-        fn_801AED68();
+        disableArenaEvent();
         if (sPendingCommand[1] & PHYS_FLAG_200) {
             setArenaEventReplayFlag();
         }

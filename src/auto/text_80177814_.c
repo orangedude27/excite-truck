@@ -1600,11 +1600,11 @@ void startCutsceneReplayPlayback(void) {
 
 void endReplayPlayback(void);
 void resumeStatManager(void);
-void fn_801AED68(void);
+void disableArenaEvent(void);
 void fn_801795B0(void) {
 #define EndReplayPlayback endReplayPlayback
 #define ResumeStatManager resumeStatManager
-#define ClearReplayFlag   fn_801AED68
+#define ClearReplayFlag   disableArenaEvent
     /* End cutscene replay playback: post the end message and clear the
      * in-playback flag, resume the stat manager, then clear the replay flag. */
     EndReplayPlayback();
