@@ -561,7 +561,7 @@ check:
     }
 }
 #pragma pop
-void setSunFlareColor(int color) {
+/* When the lens flare is active, replace the low 24 bits (RGB) of the packed color word at settings+0x18 with `color`, keeping its high byte. */ void setSunFlareColor(int color) {
     unsigned int packedColor;
     unsigned int *settings;
     unsigned int rgb;
