@@ -2263,59 +2263,59 @@ extern float gLevelMax, gLevelMin;
 extern const float lbl_80562230, lbl_80562234, lbl_80562238;
 extern float __fabsf(float);
 #pragma opt_propagation off
-void computeAiThrottleBrake(float *arg0, float *arg1, int *arg2, float farg0, float farg1, float farg2)
+/* Map an AI driver's inputs (accel pedal, speed·dir dot, brake pedal) to throttle, brake and gear direction; near-zero accel coasts, opposite signs brake instead of driving. */ void computeAiThrottleBrake(float *throttleOut, float *brakeOut, int *dirOut, float accel, float speedDot, float brakeIn)
 {
-  float temp_f5;
-  double mag0;
-  float sp8;
-  float spC;
-  int var_r0;
-  temp_f5 = (farg0 - farg1) + 1.33333f;
-  temp_f5 /= farg2;
-  mag0 = __fabs((double) farg0);
-  if (((float) mag0) < 0.1f)
+  float ratio;
+  double accelMag;
+  float ratioCopy;
+  float dotCopy;
+  int dir;
+  ratio = (accel - speedDot) + 1.33333f;
+  ratio /= brakeIn;
+  accelMag = __fabs((double) accel);
+  if (((float) accelMag) < 0.1f)
   {
-    *arg1 = 1.0f;
-    *arg0 = 0.0f;
-    *arg2 = 0;
+    *brakeOut = 1.0f;
+    *throttleOut = 0.0f;
+    *dirOut = 0;
     return;
   }
-  if (((float) __fabs((double) farg1)) < 0.444444f)
+  if (((float) __fabs((double) speedDot)) < 0.444444f)
   {
     goto direct_case;
   }
-  spC = farg1;
-  sp8 = temp_f5;
+  dotCopy = speedDot;
+  ratioCopy = ratio;
   {
-    int s1 = (*((int *) (&spC))) & 0x80000000;
-    int s0 = (*((int *) (&sp8))) & 0x80000000;
+    int s1 = (*((int *) (&dotCopy))) & 0x80000000;
+    int s0 = (*((int *) (&ratioCopy))) & 0x80000000;
     if (s0 != s1)
     {
       goto different_sign;
     }
   }
   direct_case:
-  *arg0 = ((float) __fabs((double) temp_f5)) / 4.905f;
+  *throttleOut = ((float) __fabs((double) ratio)) / 4.905f;
 
-  *arg1 = 0.0f;
+  *brakeOut = 0.0f;
   goto finish;
   different_sign:
   {
-    double d = __fabs((double) temp_f5);
-    *arg0 = 0.0f;
-    *arg1 = (float) d / 11.772f;
+    double d = __fabs((double) ratio);
+    *throttleOut = 0.0f;
+    *brakeOut = (float) d / 11.772f;
   }
   finish:
-  if (farg0 > 0.0f)
+  if (accel > 0.0f)
   {
-    var_r0 = 1;
+    dir = 1;
   }
   else
   {
-    var_r0 = -1;
+    dir = -1;
   }
 
-  *arg2 = var_r0;
+  *dirOut = dir;
 }
 #pragma opt_propagation reset
   extern float computeVehicleFactor(int);
