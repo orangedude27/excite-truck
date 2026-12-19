@@ -3,13 +3,13 @@
 
 extern char sDtorRecordHighBlob[4];
 extern int fn_8000D838(void*);
-extern unsigned int lbl_8055F460;
+extern unsigned int sDtorRecordHighWord;
 void initStaticDtorRecordHighWord(void)
 {
     /* Static initializer: register sDtorRecordHighBlob as a static-destructor record,
-       then set the adjacent large-float sentinel (lbl_8055F460) to 0x7f000000. */
+       then set the adjacent large-float sentinel (sDtorRecordHighWord) to 0x7f000000. */
     fn_8000D838(&sDtorRecordHighBlob);
-    lbl_8055F460 = 0x7f000000;
+    sDtorRecordHighWord = 0x7f000000;
 }
 
 #pragma force_active on
