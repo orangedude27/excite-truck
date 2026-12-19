@@ -1964,13 +1964,9 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021AF9C(void *self, 
 extern double lbl_805634B8;
 extern float floatHalf;
 extern "C" void fn_8021AFF4(void *arg0) {
-    f32 denom = (f32)(*(s32 *)((u8 *)arg0 + 0x260) - 1);
-    f32 half = floatHalf;
-    f32 step = (*(f32 *)((u8 *)arg0 + 0x25C) - *(f32 *)((u8 *)arg0 + 0x258)) / denom;
-    f32 temp;
+    f32 step = (*(f32 *)((u8 *)arg0 + 0x25C) - *(f32 *)((u8 *)arg0 + 0x258)) / (f32)(*(s32 *)((u8 *)arg0 + 0x260) - 1);
     *(f32 *)*(void **)((u8 *)arg0 + 0x254) += (f32)*(s32 *)((u8 *)arg0 + 0x264) * step;
-    temp = *(f32 *)*(void **)((u8 *)arg0 + 0x254) / step;
-    *(f32 *)*(void **)((u8 *)arg0 + 0x254) = step * (f32)(s32)(temp + half);
+    *(f32 *)*(void **)((u8 *)arg0 + 0x254) = step * (f32)(s32)(0.5f + *(f32 *)*(void **)((u8 *)arg0 + 0x254) / step);
     if (*(f32 *)*(void **)((u8 *)arg0 + 0x254) < *(f32 *)((u8 *)arg0 + 0x258)) {
         *(f32 *)*(void **)((u8 *)arg0 + 0x254) = *(f32 *)((u8 *)arg0 + 0x258);
     }
@@ -5885,16 +5881,16 @@ extern "C" s32 lbl_8055FBE4;
 extern "C" void drawCanvasText(s32, s32, const char *, s32);
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_80221F9C(void *arg0, s32 arg1) {
-    s32 var_r31;
+extern "C" void fn_80221F9C(s32 temp_r23, s32 arg1) {
+    u32 var_r31;
     s32 temp_r30;
     s32 temp_r29;
     s32 temp_r28;
-    s32 var_r27;
+    long var_r27;
     s32 var_r20;
     s32 var_r25;
     unsigned int var_r26;
-    s32 temp_r23;
+    void *arg0;
     s32 var_r22;
     void *temp_r21;
     s32 temp_r18;
@@ -5902,6 +5898,7 @@ extern "C" void fn_80221F9C(void *arg0, s32 arg1) {
     s32 temp_r20;
     unsigned int var_r18;
     register s32 *items;
+    arg0 = (void *)(s32)temp_r23;
     gxCanvasSwitch(arg1);
     temp_r18 = *(s32 *)((u8 *)arg0 + 4);
     temp_r20 = *(s32 *)((u8 *)arg0 + 8);
@@ -5927,7 +5924,7 @@ outer_body:
         var_r27 = 0;
         while (var_r20 < *(s32 *)((u8 *)temp_r21 + 8)) {
             if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
-                gxCanvasFillRect(var_r24 + 1, var_r26, var_r24 + 0x31, temp_r23 + var_r27 + 0x13, temp_r30);
+                gxCanvasFillRect(var_r24 + 1, var_r26, var_r24 + 0x31, var_r27 + temp_r23 + 0x13, temp_r30);
             temp_r18 = temp_r30;
             if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
                 temp_r18 = temp_r28;
