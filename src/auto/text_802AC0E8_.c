@@ -1112,7 +1112,7 @@ void pauseArtAnim(void *manager, int animIndex) {
     }
 }
 
-void resumeArtAnim(int **manager, int animIndex) {
+/* Unpause an animation entry: clear its pause flag (+0x69) if set. */ void resumeArtAnim(int **manager, int animIndex) {
     unsigned char *entry;
     /* Unpause an animation entry: clear its pause flag (+0x69) if it is set. */
     entry = (unsigned char *)**manager + animIndex * 0x74;
