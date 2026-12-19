@@ -1596,7 +1596,7 @@ extern void fn_80068E08(s32);
 extern void fn_8006EC20(void);
 
 
-extern void fn_8006EC24(s32 event, s32 status);
+extern void uusbEventCallback(s32 event, s32 status);
 
 
 __declspec(section ".sdata") extern u8 lbl_80560CF8[];
@@ -1638,7 +1638,7 @@ BOOL hcisu_h2_open(tHCI_CFG *pHciConfig) {
     hcisu_h2_cb.at_0x1E = 2;
 
     UUSB_Register(&usbDevice);
-    UUSB_Open(&usbDevice, fn_8006EC24);
+    UUSB_Open(&usbDevice, uusbEventCallback);
 
     return result;
 }

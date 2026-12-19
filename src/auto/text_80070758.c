@@ -4234,7 +4234,7 @@ void fn_8006EC20(void) {
 #undef app_mem_free
 }
 
-void fn_8006EC24(s32 event, s32 status) {
+void uusbEventCallback(s32 event, s32 status) {
     /* UUSB transport callback: only the device-close event (4) is handled; it forwards
        the signed close status to the shutdown-callback dispatcher dispatchShutdownCallback. */
     if (event != 4) {
@@ -4479,7 +4479,7 @@ BOOL hcisu_h2_open(tHCI_CFG *pHciConfig) {
     hcisu_h2_cb.at_0x1E = 2;
 
     UUSB_Register(&usbDevice);
-    UUSB_Open(&usbDevice, fn_8006EC24);
+    UUSB_Open(&usbDevice, uusbEventCallback);
 
     return result;
 }

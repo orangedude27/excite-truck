@@ -32,7 +32,7 @@ typedef struct tHCI_CFG {
 extern hcisu_h2_cb_t hcisu_h2_cb;
 extern void UUSB_Register(tUUSB* uusb);
 extern void UUSB_Open(tUUSB* uusb, void* cback);
-extern void fn_8006EC24(void* data, u32 len, u32 param);
+extern void uusbEventCallback(void* data, u32 len, u32 param);
 
 BOOL hcisu_h2_open(tHCI_CFG* p_cfg) {
     tUUSB uusb;
@@ -46,7 +46,7 @@ BOOL hcisu_h2_open(tHCI_CFG* p_cfg) {
     hcisu_h2_cb.at_0x1E = 2;
 
     UUSB_Register(&uusb);
-    UUSB_Open(&uusb, fn_8006EC24);
+    UUSB_Open(&uusb, uusbEventCallback);
 
     return result;
 }
