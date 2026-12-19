@@ -113,17 +113,17 @@ extern void constructProxPair(void *);
     proxer->time = getPathProgress();
     return proxer;
 }
-void constructProxPair(void *arg0) {
+/* Clears a fresh ProxPair record: invalid car indices, zeroed displacement/speed/velocity fields, and the near flag lowered. */ void constructProxPair(void *pair) {
     /* Element constructor for the ProxPair pool: clear the two car indices, the
      * displacement/speed/velocity fields and the near flag of a fresh record. */
     f32 value = f_zero;
-    ((ProxPair *)arg0)->indexB = -1;
-    ((ProxPair *)arg0)->dVelocity = value;
-    ((ProxPair *)arg0)->dSpeed = value;
-    ((ProxPair *)arg0)->dz = value;
-    ((ProxPair *)arg0)->dx = value;
-    ((ProxPair *)arg0)->indexA = -1;
-    ((ProxPair *)arg0)->near = 0;
+    ((ProxPair *)pair)->indexB = -1;
+    ((ProxPair *)pair)->dVelocity = value;
+    ((ProxPair *)pair)->dSpeed = value;
+    ((ProxPair *)pair)->dz = value;
+    ((ProxPair *)pair)->dx = value;
+    ((ProxPair *)pair)->indexA = -1;
+    ((ProxPair *)pair)->near = 0;
 }
 
 #pragma dont_inline on
@@ -265,7 +265,9 @@ void setProxerRowActive(void *proxer, s32 carIndex, signed char active) {
 }
 
 #pragma push
-#pragma scheduling 603
+#pragma opt_lifetimes on
+#pragma processor gekko
+#pragma scheduling on
 void fn_80136EA4(void *arg0, s32 arg1) {
     s32 values[3];
     s32 *source;
@@ -286,6 +288,7 @@ void fn_80136EA4(void *arg0, s32 arg1) {
     destination += 0x18;
     fn_801376A8((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
 }
+#pragma pop
 extern void *getDeitySlotThunk(int);
 extern void fn_8013776C(void*);
 #pragma push
