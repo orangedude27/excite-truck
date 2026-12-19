@@ -10251,35 +10251,41 @@ extern "C" void fn_800CEF60(void *, void *, s32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) {
+/* Home Button sound bring-up (HBMBase.cpp): create the HBM frame heap over heapBuffer
+ * and point the shared gHbmAllocator at it, make sure the AI/tracker subsystem is
+ * running, start nw4hbm's sound system, then allocate and construct the
+ * MemorySoundArchive from the loaded HBM archive data and install it on the
+ * gHomeButton singleton (+0x5C8) before handing it to the archive player setup.
+ * Panics when the archive cannot be allocated or set up. */
+extern "C" void HBMBase_setupMemorySoundArchive(s32 soundArchiveData, void *heapBuffer, u32 heapSize) {
     static char s_hbmbase_file[0x4C] = "HBMBase.cpp";
     static char s_hbmbase_assert_msg[0x34] = "NW4HBM:Failed assertion mpMemorySoundArchive";
     static char s_hbmbase_setup_msg[] = "Cannot setup MemorySoundArchive";
-    void *base;
-    void *block;
+    void *homeButton;
+    void *archive;
 
     MEMInitAllocatorForFrmHeap((MEMAllocator *)gHbmAllocator,
-                               MEMCreateFrmHeapEx(arg1, arg2, 0), 0x20);
-    base = gHomeButton;
+                               MEMCreateFrmHeapEx(heapBuffer, heapSize, 0), 0x20);
+    homeButton = gHomeButton;
     if (AIGetDMAStatus() == 0) {
         TRKPostEvent(0);
         ((s32 (*)(void))TRKMessageSend)();
     }
     InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(4, 3);
-    block = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, 0x150);
-    if (block != NULL) {
-        if (block != NULL) {
-            block = memorySoundArchiveCtor(block);
+    archive = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, 0x150);
+    if (archive != NULL) {
+        if (archive != NULL) {
+            archive = memorySoundArchiveCtor(archive);
         }
-        *(void **)((u8 *)base + 0x5C8) = block;
+        *(void **)((u8 *)homeButton + 0x5C8) = archive;
     }
-    if (*(void * volatile *)((u8 *)base + 0x5C8) == NULL) {
+    if (*(void * volatile *)((u8 *)homeButton + 0x5C8) == NULL) {
         Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, (s32)0xEFC, s_hbmbase_assert_msg);
     }
-    if (Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(*(void * volatile *)((u8 *)base + 0x5C8), arg0) == 0) {
+    if (Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(*(void * volatile *)((u8 *)homeButton + 0x5C8), soundArchiveData) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, (s32)0xF01, s_hbmbase_setup_msg);
     }
-    fn_800CEF60(base, *(void * volatile *)((u8 *)base + 0x5C8), 0);
+    fn_800CEF60(homeButton, *(void * volatile *)((u8 *)homeButton + 0x5C8), 0);
 }
 #pragma pop
 /* Shut down the home-button sound manager, then destroy the frame heap backing its allocator. */ extern "C" void homeButtonShutdownAndFreeHeap(void) {
