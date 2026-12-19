@@ -4252,9 +4252,11 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
   {
     goto fail;
   }
+  f32 neg_extent;
+  f32 clamped;
   f32 extent = *((f32 *) (((u8 *) arg0) + 0x28));
-  f32 neg_extent = -extent;
-  f32 clamped = (extent < t1) ? extent : t1;
+  neg_extent = -extent;
+  clamped = (extent < t1) ? extent : t1;
   clamped = (clamped > neg_extent) ? clamped : neg_extent;
   t1 = clamped;
   if (!((t0 > s_floatZero) && (t0 < (*arg3))))
@@ -4275,9 +4277,7 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
   q.z = center->z + (axis->z * t);
   if (PSVECSquareDistance(&p, &q) < ((*((f32 *) (((u8 *) arg0) + 0x24))) * (*((f32 *) (((u8 *) arg0) + 0x24)))))
   {
-    f32 temp;
-    temp = p.x - q.x;
-    arg4->x = temp;
+    arg4->x = p.x - q.x;
     arg4->y = p.y - q.y;
     arg4->z = p.z - q.z;
     f32 mag = PSVECMag(arg4);
