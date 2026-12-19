@@ -4178,7 +4178,7 @@ fail_main:
 #pragma pop
 // Forwards the incoming argument registers to the VFiPFPATH iterator in findVFiPDirectoryEntry and
 // returns its two result words through out1/out2 (a-f are deliberate garbage forwarders).
-extern "C" void fn_800AABE0(void) {
+extern "C" void forwardVFiPDirectoryEntryArgs(void) {
     s32 out1;
     s32 out2;
     s32 a, b, c, d, e, f;
@@ -8640,7 +8640,7 @@ extern "C" void fn_800B36C4(s32, s32, s32);
 
     if ((mode & 2) != 0) {
         ((s32 (*)(void *, void *, s32, s32))VFiPFENT_InitIterator)(frame.pad38, &frame.valueC, (s32)frame.volumeCtx50C, (s32)&frame.output514);
-        status = ((s32 (*)(void *, void *, s32, void *, s32, s32))fn_800AABE0)(
+        status = ((s32 (*)(void *, void *, s32, void *, s32, s32))forwardVFiPDirectoryEntryArgs)(
             frame.pad38, frame.entryState, 0, frame.pathDir, 0x7F, 0);
         if (status != 0)
             return 3;

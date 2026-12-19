@@ -1516,7 +1516,7 @@ fail_main:
 #pragma pop
 // Forwards the incoming argument registers to the VFiPFPATH iterator in findVFiPDirectoryEntry and
 // returns its two result words through out1/out2 (a-f are deliberate garbage forwarders).
-extern "C" void fn_800AABE0(void) {
+extern "C" void forwardVFiPDirectoryEntryArgs(void) {
     s32 out1;
     s32 out2;
     s32 a, b, c, d, e, f;
