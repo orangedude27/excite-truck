@@ -134,7 +134,7 @@ extern char profileTitleKey[];
 int getLocalizedText(const char *);
 int showConfirmBox(void *, void *, int);
 #pragma dont_inline on
-int storeSaveDataAndRefreshMenu(void) {
+/* Menu "save" action: write the save image to the memory card, then rebuild the ident-slot name/state arrays shown in the driver menu. */ int storeSaveDataAndRefreshMenu(void) {
     /* Menu "save" action: write the save image to the memory card, then rebuild the per-slot name/state arrays shown in the menu. */
     writeMemCardSaveImage();
     refreshIdentSlotDisplay();
