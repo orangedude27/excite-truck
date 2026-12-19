@@ -1,5 +1,6 @@
 /* Excite Truck symbol-name alias */
 #define WPADiCheckContInputs fn_8005E09C
+#undef WPADiCheckContInputs
 
 #include <revolution/version.h>
 #include <revolution/vi/vi_fwd.h>
