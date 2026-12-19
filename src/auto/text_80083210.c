@@ -724,7 +724,7 @@ extern u8 lbl_803C0B98[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
 extern void fn_80070F90(void *ptr);
-extern u8 lbl_803C4C40[];
+extern u8 btcb[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
 extern UINT8 lbl_802EED40[];
@@ -759,20 +759,20 @@ typedef struct {
     UINT16                  num_records;
     tSDP_RECORD_BUILD_VIEW  record[SDP_MAX_RECORDS];
 } tSDP_DB_BUILD_VIEW;
-#define sdp_cb_server_db_view   ((tSDP_DB_BUILD_VIEW *)(lbl_803C4C40 + 0x121C))
+#define sdp_cb_server_db_view   ((tSDP_DB_BUILD_VIEW *)(btcb + 0x121C))
 
-/* lbl_803C4C40 is the SDP control block (tSDP_CB of stack/sdp/sdpint.h).  Its
+/* btcb is the SDP control block (tSDP_CB of stack/sdp/sdpint.h).  Its
    server database starts at 0x121C - di_primary_handle, brcm_di_registered at
    0x1220, num_records at 0x1222 and record[] at 0x1224 - and sdp_cb.trace_level
    is at 0x4630.  The header's tSDP_DB only serves for the first three fields;
    its record[] is followed by the wrong-sized records. */
-#define sdp_cb_server_db        ((tSDP_DB *)(lbl_803C4C40 + 0x121C))
+#define sdp_cb_server_db        ((tSDP_DB *)(btcb + 0x121C))
 /* sdp_cb.server_db.num_records.  Reading it through tSDP_DB schedules the record
    pointer's setup differently, so the server-database loops count with this. */
-#define sdp_cb_num_records      (*(UINT16 *)(lbl_803C4C40 + 0x1222))
-#define sdp_cb_record_db        ((tSDP_RECORD_BUILD_VIEW *)(lbl_803C4C40 + 0x1224))
-#define sdp_cb_trace_level      (lbl_803C4C40[0x4630])
-#define sdp_cb_max_attr_list_size   (*(UINT16 *)(lbl_803C4C40 + 0x462C))
+#define sdp_cb_num_records      (*(UINT16 *)(btcb + 0x1222))
+#define sdp_cb_record_db        ((tSDP_RECORD_BUILD_VIEW *)(btcb + 0x1224))
+#define sdp_cb_trace_level      (btcb[0x4630])
+#define sdp_cb_max_attr_list_size   (*(UINT16 *)(btcb + 0x462C))
 
 /* sdp_utils.c's sdpu_find_ccb_by_cid(): looks an SDP connection up in sdp_cb.ccb[]
    (SDP_MAX_CONNECTIONS blocks of 0x478 at sdp_cb + 0x3C) by its L2CAP CID.  It is
@@ -841,7 +841,7 @@ typedef struct {
 
 /* sdp_cb.ccb[]: the SDP_MAX_CONNECTIONS connection control blocks, after the
    control block's tL2CAP_CFG_INFO. */
-#define sdp_cb_ccb    ((tCONN_CB_BUILD_VIEW *)(lbl_803C4C40 + 0x3C))
+#define sdp_cb_ccb    ((tCONN_CB_BUILD_VIEW *)(btcb + 0x3C))
 extern char lbl_80317A54[];
 extern char lbl_80317A80[];
 #include "revolution/BTE/stack/include/wbt_api.h"
@@ -25808,7 +25808,7 @@ UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle)
     unsigned len;
     s32 i;
     void *attr;
-    if (*p_handle == 0) *p_handle = *(UINT32 *)(lbl_803C4C40 + 0x121C);
+    if (*p_handle == 0) *p_handle = *(UINT32 *)(btcb + 0x121C);
     record = sdp_db_find_record(*p_handle);
     if (record != NULL) {
         memset(p_device_info, 0, 0xFA);
@@ -25853,13 +25853,13 @@ UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle)
     return result;
 }
 
-#define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in lbl_803C4C40 of the BTE trace/debug level */
+#define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in btcb of the BTE trace/debug level */
 #define BTE_TRACE_LEVEL_QUERY  0xFF    /* passed to leave the stored level unchanged (query only) */
 
 u8 setBteTraceLevel(u8 level) {
     /* Set the BTE trace level in the control block, or read it unchanged when level is BTE_TRACE_LEVEL_QUERY (0xFF). */
-    if (level != BTE_TRACE_LEVEL_QUERY) lbl_803C4C40[BTE_TRACE_LEVEL_OFFSET] = level;
-    return lbl_803C4C40[BTE_TRACE_LEVEL_OFFSET];
+    if (level != BTE_TRACE_LEVEL_QUERY) btcb[BTE_TRACE_LEVEL_OFFSET] = level;
+    return btcb[BTE_TRACE_LEVEL_OFFSET];
 }
 
 extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 uuid_len, int nest_level);
@@ -25930,8 +25930,8 @@ BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 uuid_le
 
 /* Find a server database record by its handle. Returns NULL if not found. */
 tSDP_RECORD *sdp_db_find_record(UINT32 handle) {
-    u8 *start = &lbl_803C4C40[0x1224];
-    u8 *end = &lbl_803C4C40[0] + 0x1224 + (u32)(*(u16 *)&lbl_803C4C40[0x1222]) * 0x298;
+    u8 *start = &btcb[0x1224];
+    u8 *end = &btcb[0] + 0x1224 + (u32)(*(u16 *)&btcb[0x1222]) * 0x298;
     u8 *record;
 
     for (record = start; record < end; record += 0x298) {
@@ -25991,28 +25991,28 @@ u32 SDP_CreateRecord(void) {
 /* Delete a service record from the SDP server database by handle, compacting the record array and fixing attribute value pointers; handle 0 clears the database. */
 BOOLEAN SDP_DeleteRecord(UINT32 handle) {
     UINT16 recordIndex, shiftIndex, attrIndex;
-    tSDP_RECORD_VIEW *record = (tSDP_RECORD_VIEW *)(lbl_803C4C40 + 0x1224);
+    tSDP_RECORD_VIEW *record = (tSDP_RECORD_VIEW *)(btcb + 0x1224);
 
-    if (handle == 0 || *(UINT16 *)(lbl_803C4C40 + 0x1222) == 0) {
-        *(UINT16 *)(lbl_803C4C40 + 0x1222) = 0;
-        *(UINT32 *)(lbl_803C4C40 + 0x121C) = 0;
-        lbl_803C4C40[0x1220] = 0;
+    if (handle == 0 || *(UINT16 *)(btcb + 0x1222) == 0) {
+        *(UINT16 *)(btcb + 0x1222) = 0;
+        *(UINT32 *)(btcb + 0x121C) = 0;
+        btcb[0x1220] = 0;
         return TRUE;
     }
 
-    for (recordIndex = 0; recordIndex < *(UINT16 *)(lbl_803C4C40 + 0x1222); recordIndex++, record++) {
+    for (recordIndex = 0; recordIndex < *(UINT16 *)(btcb + 0x1222); recordIndex++, record++) {
         if (record->record_handle == handle) {
-            for (shiftIndex = recordIndex; shiftIndex < *(UINT16 *)(lbl_803C4C40 + 0x1222); shiftIndex++, record++) {
+            for (shiftIndex = recordIndex; shiftIndex < *(UINT16 *)(btcb + 0x1222); shiftIndex++, record++) {
                 *record = *(record + 1);
                 for (attrIndex = 0; attrIndex < record->num_attributes; attrIndex++) {
                     record->attribute[attrIndex].value_ptr -= sizeof(tSDP_RECORD_VIEW);
                 }
             }
 
-            *(UINT16 *)(lbl_803C4C40 + 0x1222) -= 1;
-            if (*(UINT32 *)(lbl_803C4C40 + 0x121C) == handle) {
-                *(UINT32 *)(lbl_803C4C40 + 0x121C) = 0;
-                lbl_803C4C40[0x1220] = 0;
+            *(UINT16 *)(btcb + 0x1222) -= 1;
+            if (*(UINT32 *)(btcb + 0x121C) == handle) {
+                *(UINT32 *)(btcb + 0x121C) = 0;
+                btcb[0x1220] = 0;
             }
             return TRUE;
         }
@@ -26117,7 +26117,7 @@ BOOLEAN SDP_AddUuidSequence(UINT32 handle, UINT16 attr_id, UINT16 num_uuids, UIN
         p += 3;
 
         if ((p - buff) > max_len) {
-            if (lbl_803C4C40[0x4630] >= 2) {
+            if (btcb[0x4630] >= 2) {
                 fn_8007096C(0xA0001, lbl_80319FCC, uuidIndex, num_uuids);
             }
             break;
@@ -26271,8 +26271,8 @@ void sdp_snd_service_search_req(tCONN_CB *p_ccb, u8 num_uuid, u8 *p_uuid_list) {
 
     p = sdpu_build_uuid_seq(p_param_len + 2, *(u16 *)(p_db + 0xC), p_db + 0x10);
     p_next = p + 3;
-    p[0] = *(u16 *)(lbl_803C4C40 + 0x462E) >> 8;
-    p[1] = *(u16 *)(lbl_803C4C40 + 0x462E);
+    p[0] = *(u16 *)(btcb + 0x462E) >> 8;
+    p[1] = *(u16 *)(btcb + 0x462E);
     p[2] = num_uuid;
 
     if (num_uuid != 0 && p_uuid_list != NULL) {
@@ -26345,7 +26345,7 @@ void sdp_disc_server_rsp(tCONN_CB *p_ccb, BT_HDR *p_msg) {
     }
 
     if (invalid_pdu) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_8007096C(0xA0001, lbl_8031A028, rsp_pdu,
                         *(UINT8 *)((UINT8 *)p_ccb + 0x474));
         sdp_disconnect(p_ccb, 0xFFF3);
@@ -26367,14 +26367,14 @@ void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len) {
     orig = ccb->num_handles;
     ccb->num_handles += cur_handles;
     if (ccb->num_handles == 0) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_8007093C(0xA0001, lbl_8031A050);
         sdp_disconnect((tCONN_CB *)p_ccb, 0xFFF0);
         return;
     }
 
-    if (ccb->num_handles > *(UINT16 *)(lbl_803C4C40 + 0x462E))
-        ccb->num_handles = *(UINT16 *)(lbl_803C4C40 + 0x462E);
+    if (ccb->num_handles > *(UINT16 *)(btcb + 0x462E))
+        ccb->num_handles = *(UINT16 *)(btcb + 0x462E);
 
     for (xx = orig; xx < ccb->num_handles; xx++)
         BE_STREAM_TO_UINT32(ccb->handles[xx], p_reply);
@@ -26644,21 +26644,21 @@ UINT8 *save_attr_seq(tCONN_CB *p_ccb, UINT8 *p, UINT8 *p_msg_end) {
     type = *p;
     pNext = p + 1;
     if ((type >> 3) != 6) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_80070954(0xA0001, logBase + 0x50, type);
         return NULL;
     }
 
     p = sdpu_get_len_from_type(pNext, type, &seqLen);
     if (p + seqLen > p_msg_end) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             ((void (*)(u32, void *, u32))fn_80070954)(0xA0001, logBase + 0x78, seqLen);
         return NULL;
     }
 
     pRec = add_record(*(void **)((u8 *)p_ccb + 0x410), (u8 *)p_ccb + 2);
     if (pRec == NULL) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_8007093C(0xA0001, logBase + 0x98);
         return NULL;
     }
@@ -26668,7 +26668,7 @@ UINT8 *save_attr_seq(tCONN_CB *p_ccb, UINT8 *p, UINT8 *p_msg_end) {
         type = *p++;
         p = sdpu_get_len_from_type(p, type, &attrLen);
         if ((type >> 3) != 1 || attrLen != 2) {
-            if (lbl_803C4C40[0x4630] >= 2)
+            if (btcb[0x4630] >= 2)
                 ((void (*)(u32, void *, u32, u32))fn_8007096C)(
                     0xA0001, logBase + 0xA8, type, attrLen);
             return NULL;
@@ -26678,7 +26678,7 @@ UINT8 *save_attr_seq(tCONN_CB *p_ccb, UINT8 *p, UINT8 *p_msg_end) {
         p += 2;
         p = add_attr(p, *(tSDP_DISCOVERY_DB **)((u8 *)p_ccb + 0x410), pRec, attrId, NULL, 0);
         if (p == NULL) {
-            if (lbl_803C4C40[0x4630] >= 2)
+            if (btcb[0x4630] >= 2)
                 fn_8007093C(0xA0001, logBase + 0x98);
             return NULL;
         }
@@ -26904,8 +26904,8 @@ void sdp_init(void) {
     char *log = lbl_8031A188;
     u8 *reg_info;
     register u32 zero = 0;
-    memset(lbl_803C4C40, 0, 0x4634);
-    cb = lbl_803C4C40;
+    memset(btcb, 0, 0x4634);
+    cb = btcb;
     reg_info = cb + 0x4604;
     cb[2] = 1;
     *(u16 *)(cb + 4) = 0x100;
@@ -26948,8 +26948,8 @@ void sdp_connect_ind(u8 *addr, u16 cid, u16 psm, u8 status) {
         memcpy((u8 *)p_ccb + 2, addr, 6);
         *(u16 *)((u8 *)p_ccb + 0x22) = cid;
         L2CA_ConnectRsp(addr, status, cid, 0, 0);
-        L2CA_ConfigReq(cid, (tL2CAP_CFG_INFO *)lbl_803C4C40);
-        if (lbl_803C4C40[0x4630] >= 4) {
+        L2CA_ConfigReq(cid, (tL2CAP_CFG_INFO *)btcb);
+        if (btcb[0x4630] >= 4) {
             fn_80070954(0xA0003, lbl_8031A200, *(u16 *)((u8 *)p_ccb + 0x22));
         }
     }
@@ -26968,15 +26968,15 @@ void sdp_connect_cfm(u16 cid, u16 result) {
 
     p_ccb = l2cu_find_lcb_by_handle_80099E54(handle);
     if (p_ccb == NULL) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_80070954(0xA0001, log + 0xB0, handle);
     } else if (status == 0 && p_ccb->con_state == 1) {
         p_ccb->con_state = 2;
-        L2CA_ConfigReq(handle, (tL2CAP_CFG_INFO *)lbl_803C4C40);
-        if (lbl_803C4C40[0x4630] >= 4)
+        L2CA_ConfigReq(handle, (tL2CAP_CFG_INFO *)btcb);
+        if (btcb[0x4630] >= 4)
             fn_80070954(0xA0003, log + 0xDC, p_ccb->connection_id);
     } else {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_8007096C(0xA0001, log + 0x108, status, p_ccb->connection_id);
         p_callback = *(u16 (**)(u16))((u8 *)p_ccb + 0x414);
         if (p_callback != NULL) {
@@ -26997,7 +26997,7 @@ void sdp_config_ind(u16 cid, void *config) {
     tCONN_CB *lcb = l2cu_find_lcb_by_handle_80099E54(cid);
     u16 mtu;
     if (lcb == NULL) {
-        if (lbl_803C4C40[0x4630] >= 2) fn_80070954(0xA0001, lbl_8031A2C0, cid);
+        if (btcb[0x4630] >= 2) fn_80070954(0xA0001, lbl_8031A2C0, cid);
         return;
     }
     if (((u8 *)config)[2] == 0) {
@@ -27016,7 +27016,7 @@ stored:
     ((u8 *)config)[2] = 0;
     *(u16 *)config = 0;
     L2CA_ConfigRsp(cid, config);
-    if (lbl_803C4C40[0x4630] >= 4) fn_80070954(0xA0003, lbl_8031A2EC, cid);
+    if (btcb[0x4630] >= 4) fn_80070954(0xA0003, lbl_8031A2EC, cid);
     ((u8 *)lcb)[1] |= 2;
     if (((u8 *)lcb)[1] & 4) {
         ((u8 *)lcb)[0] = 3;
@@ -27032,12 +27032,12 @@ void sdp_config_cfm(u16 cid, u16 *p_cfg_result) {
     u8 flags;
     void (*callback)(u16);
 
-    if (lbl_803C4C40[0x4630] >= 4) {
+    if (btcb[0x4630] >= 4) {
         fn_8007096C(0xA0003, messages + 0x190, cid, *p_cfg_result);
     }
     ccb = l2cu_find_lcb_by_handle_80099E54(cid);
     if (ccb == 0) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_80070954(0xA0001, messages + 0x138, cid);
     } else if (*p_cfg_result == 0) {
         flags = *((u8 *)ccb + 1) | 4;
@@ -27050,7 +27050,7 @@ void sdp_config_cfm(u16 cid, u16 *p_cfg_result) {
                 btu_start_timer((u8 *)ccb + 8, 5, 0x1E);
         }
     } else {
-        if (lbl_803C4C40[0x4630] >= 4)
+        if (btcb[0x4630] >= 4)
             fn_80070954(0xA0003, messages + 0x1BC, *((u16 *)((u8 *)ccb + 0x22)));
         if (*((u8 *)ccb) != 1) {
             L2CA_DisconnectReq(*((u16 *)((u8 *)ccb + 0x22)));
@@ -27076,7 +27076,7 @@ void sdp_disconnect_ind(u16 handle, u8 reason) {
     u16 result;
     ccb = (u8 *)l2cu_find_lcb_by_handle_80099E54(handle);
     if (ccb == 0) {
-        if (lbl_803C4C40[0x4630] >= 2) {
+        if (btcb[0x4630] >= 2) {
             fn_80070954(0xA0001, lbl_8031A360, handle);
         }
         return;
@@ -27084,7 +27084,7 @@ void sdp_disconnect_ind(u16 handle, u8 reason) {
     if (reason != 0) {
         L2CA_DisconnectRsp(handle);
     }
-    if (lbl_803C4C40[0x4630] >= 4) {
+    if (btcb[0x4630] >= 4) {
         fn_80070954(0xA0003, lbl_8031A38C, handle);
     }
     callback = *(void (**)(u16, s32, u8))(ccb + 0x414);
@@ -27147,12 +27147,12 @@ tCONN_CB *sdp_conn_originate(UINT8 *p_bd_addr) {
 
     p_ccb = sdpu_allocate_ccb();
     if (p_ccb == NULL) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_8007093C(0xA0001, log + 0x28C);
         return NULL;
     }
 
-    if (lbl_803C4C40[0x4630] >= 4)
+    if (btcb[0x4630] >= 4)
         fn_8007093C(0xA0003, log + 0x2A8);
 
     ((UINT8 *)p_ccb)[1] |= 1;
@@ -27164,7 +27164,7 @@ tCONN_CB *sdp_conn_originate(UINT8 *p_bd_addr) {
         return p_ccb;
     }
 
-    if (lbl_803C4C40[0x4630] >= 2)
+    if (btcb[0x4630] >= 2)
         fn_8007093C(0xA0001, log + 0x2C0);
     sdp_deactivate_ccb(p_ccb);
     return NULL;
@@ -27172,9 +27172,9 @@ tCONN_CB *sdp_conn_originate(UINT8 *p_bd_addr) {
 
 void sdp_disconnect(tCONN_CB *p_ccb, UINT16 reason) {
     /* Disconnect an SDP connection: log if tracing, request L2CAP disconnect if not yet connected (storing reason), else invoke disconnect callback and free the control block. */
-    extern u8 lbl_803C4C40[];
+    extern u8 btcb[];
     extern char lbl_8031A344[];
-    if (lbl_803C4C40[0x4630] >= 4) {
+    if (btcb[0x4630] >= 4) {
         fn_80070954(0xA0003, lbl_8031A344, p_ccb->connection_id);
     }
     if (p_ccb->con_state != 1) {
@@ -27198,12 +27198,12 @@ void sdp_disconnect_cfm(u16 cid, u16 result) {
 
     p_ccb = l2cu_find_lcb_by_handle_80099E54(handle);
     if (p_ccb == NULL) {
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_80070954(0xA0001, lbl_8031A460, handle);
         return;
     }
 
-    if (lbl_803C4C40[0x4630] >= 4)
+    if (btcb[0x4630] >= 4)
         fn_80070954(0xA0003, lbl_8031A490, handle);
 
     p_callback = *(u16 (**)(u16))((u8 *)p_ccb + 0x414);
@@ -27216,9 +27216,9 @@ void sdp_disconnect_cfm(u16 cid, u16 result) {
 /* Handle SDP connection timeout: disconnect L2CAP, report failure, and release the control block. */
 void sdp_conn_timeout(tCONN_CB *p_ccb) {
     extern char lbl_8031A4B8[];
-    extern u8 lbl_803C4C40[];
+    extern u8 btcb[];
     extern void sdp_deactivate_ccb(void *);
-    if (lbl_803C4C40[0x4630] >= 4) {
+    if (btcb[0x4630] >= 4) {
         fn_8007096C(0xA0003, lbl_8031A4B8, p_ccb->con_state, p_ccb->connection_id);
     }
     L2CA_DisconnectReq(p_ccb->connection_id);
@@ -27263,7 +27263,7 @@ void sdp_server_handle_client_req(tCONN_CB *p_ccb, BT_HDR *p_msg) {
         break;
     default:
         sdpu_build_n_send_error(p_ccb, trans_num, 3, NULL);
-        if (lbl_803C4C40[0x4630] >= 2)
+        if (btcb[0x4630] >= 2)
             fn_80070954(0xA0001, lbl_8031A4E8, opcode);
         break;
     }
@@ -27325,7 +27325,7 @@ void sdp_server_handle_client_req(tCONN_CB *p_ccb, BT_HDR *p_msg) {
     }
 
     if ((p_buf = (BT_HDR *)GKI_getpoolbuf(2)) == NULL) {
-        if (lbl_803C4C40[0x4630] >= 1)
+        if (btcb[0x4630] >= 1)
             fn_8007093C(0xA0000, lbl_8031A50C);
         return;
     }
@@ -27438,7 +27438,7 @@ static void process_service_attr_req(tCONN_CB *arg0, UINT16 arg1, UINT16 arg2, U
 build_response:
     buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (buf == NULL) {
-        if (lbl_803C4C40[0x4630] >= 1) {
+        if (btcb[0x4630] >= 1) {
             fn_8007093C(0xA0000, lbl_8031A50C);
         }
         return;
@@ -27580,7 +27580,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 
     p_buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {
-        if (lbl_803C4C40[0x4630] >= 1)
+        if (btcb[0x4630] >= 1)
             fn_8007093C(0xA0000, lbl_8031A50C);
         return;
     }
@@ -27619,7 +27619,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 
 /* Find L2CAP connection control block by handle in the L2CB table (4 entries, stride 0x478, base+0x3C). */
 tCONN_CB *l2cu_find_lcb_by_handle_80099E54(UINT16 handle) {
-    u8 *ccb = lbl_803C4C40 + 0x3C;
+    u8 *ccb = btcb + 0x3C;
     int i;
     for (i = 0; i < 4; i++, ccb += 0x478) {
         if (ccb[0] != 0 && *(UINT16 *)(ccb + 0x22) == handle) return (tCONN_CB *)ccb;
@@ -27738,12 +27738,12 @@ void sdpu_build_n_send_error(tCONN_CB *p_ccb, UINT16 trans_num, UINT16 error_cod
     UINT16 rsp_param_len;
     UINT8 *p_buf;
 
-    if (lbl_803C4C40[0x4630] >= 2)
+    if (btcb[0x4630] >= 2)
         fn_8007096C(0xA0001, lbl_8031A56C, error_code, p_ccb->connection_id);
 
     p_buf = (UINT8 *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {
-        if (lbl_803C4C40[0x4630] >= 1)
+        if (btcb[0x4630] >= 1)
             fn_8007093C(0xA0000, lbl_8031A5A4);
         return;
     }

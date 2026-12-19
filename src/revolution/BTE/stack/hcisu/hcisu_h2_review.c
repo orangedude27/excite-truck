@@ -1092,11 +1092,11 @@ BOOL SDP_ServiceSearchAttributeRequest(void* bd_addr, u32 p1, u32 p2) {
 /* ---- sdp_db_find_record@0x800968A8 ---- */
 /* sdp_db records: count u16 @0x1222, records @0x1224, stride 0x298,
  * handle u32 @record+0. */
-extern u8 lbl_803C4C40[]; // sdp_db
+extern u8 btcb[]; // sdp_db
 
 void* sdp_db_find_record(u32 record_handle) {
-    u8* start = &lbl_803C4C40[0x1224];
-    u8* end = start + (u32)(*(u16*)&lbl_803C4C40[0x1222]) * 0x298;
+    u8* start = &btcb[0x1224];
+    u8* end = start + (u32)(*(u16*)&btcb[0x1222]) * 0x298;
     u8* p;
 
     for (p = start; p < end; p += 0x298) {
@@ -1109,16 +1109,16 @@ void* sdp_db_find_record(u32 record_handle) {
 }
 
 /* ---- sdpu_allocate_ccb@0x80099EE4 ---- */
-/* sdp ccb pool @lbl_803C4C40+0x3C, stride 0x478, in-use byte @+0,
+/* sdp ccb pool @btcb+0x3C, stride 0x478, in-use byte @+0,
  * self-link @+0x18. */
 void* sdpu_allocate_ccb(void) {
     u8* p_ccb;
     u32 i;
 
-    p_ccb = &lbl_803C4C40[0x3C];
+    p_ccb = &btcb[0x3C];
 
     for (i = 0; i < 4; i++) {
-        p_ccb = &lbl_803C4C40[0x3C + i * 0x478];
+        p_ccb = &btcb[0x3C + i * 0x478];
 
         if (*(u8*)p_ccb == 0) {
             memset(p_ccb, 0, 0x478);

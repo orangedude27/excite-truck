@@ -724,7 +724,7 @@ extern u8 lbl_803C0B98[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
 extern void fn_80070F90(void *ptr);
-extern u8 lbl_803C4C40[];
+extern u8 btcb[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
 extern UINT8 lbl_802EED40[];
@@ -759,20 +759,20 @@ typedef struct {
     UINT16                  num_records;
     tSDP_RECORD_BUILD_VIEW  record[SDP_MAX_RECORDS];
 } tSDP_DB_BUILD_VIEW;
-#define sdp_cb_server_db_view   ((tSDP_DB_BUILD_VIEW *)(lbl_803C4C40 + 0x121C))
+#define sdp_cb_server_db_view   ((tSDP_DB_BUILD_VIEW *)(btcb + 0x121C))
 
-/* lbl_803C4C40 is the SDP control block (tSDP_CB of stack/sdp/sdpint.h).  Its
+/* btcb is the SDP control block (tSDP_CB of stack/sdp/sdpint.h).  Its
    server database starts at 0x121C - di_primary_handle, brcm_di_registered at
    0x1220, num_records at 0x1222 and record[] at 0x1224 - and sdp_cb.trace_level
    is at 0x4630.  The header's tSDP_DB only serves for the first three fields;
    its record[] is followed by the wrong-sized records. */
-#define sdp_cb_server_db        ((tSDP_DB *)(lbl_803C4C40 + 0x121C))
+#define sdp_cb_server_db        ((tSDP_DB *)(btcb + 0x121C))
 /* sdp_cb.server_db.num_records.  Reading it through tSDP_DB schedules the record
    pointer's setup differently, so the server-database loops count with this. */
-#define sdp_cb_num_records      (*(UINT16 *)(lbl_803C4C40 + 0x1222))
-#define sdp_cb_record_db        ((tSDP_RECORD_BUILD_VIEW *)(lbl_803C4C40 + 0x1224))
-#define sdp_cb_trace_level      (lbl_803C4C40[0x4630])
-#define sdp_cb_max_attr_list_size   (*(UINT16 *)(lbl_803C4C40 + 0x462C))
+#define sdp_cb_num_records      (*(UINT16 *)(btcb + 0x1222))
+#define sdp_cb_record_db        ((tSDP_RECORD_BUILD_VIEW *)(btcb + 0x1224))
+#define sdp_cb_trace_level      (btcb[0x4630])
+#define sdp_cb_max_attr_list_size   (*(UINT16 *)(btcb + 0x462C))
 
 /* sdp_utils.c's sdpu_find_ccb_by_cid(): looks an SDP connection up in sdp_cb.ccb[]
    (SDP_MAX_CONNECTIONS blocks of 0x478 at sdp_cb + 0x3C) by its L2CAP CID.  It is
@@ -841,7 +841,7 @@ typedef struct {
 
 /* sdp_cb.ccb[]: the SDP_MAX_CONNECTIONS connection control blocks, after the
    control block's tL2CAP_CFG_INFO. */
-#define sdp_cb_ccb    ((tCONN_CB_BUILD_VIEW *)(lbl_803C4C40 + 0x3C))
+#define sdp_cb_ccb    ((tCONN_CB_BUILD_VIEW *)(btcb + 0x3C))
 extern char lbl_80317A54[];
 extern char lbl_80317A80[];
 #include "revolution/BTE/stack/include/wbt_api.h"
@@ -4211,7 +4211,7 @@ extern char lbl_80319F40[];
 
 extern void *sdp_find_attribute(void *, u32, u32);
 
-#define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in lbl_803C4C40 of the BTE trace/debug level */
+#define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in btcb of the BTE trace/debug level */
 #define BTE_TRACE_LEVEL_QUERY  0xFF    /* passed to leave the stored level unchanged (query only) */
 
 
@@ -4578,7 +4578,7 @@ static void process_service_attr_req(tCONN_CB *arg0, UINT16 arg1, UINT16 arg2, U
 build_response:
     buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (buf == NULL) {
-        if (lbl_803C4C40[0x4630] >= 1) {
+        if (btcb[0x4630] >= 1) {
             fn_8007093C(0xA0000, lbl_8031A50C);
         }
         return;
@@ -4720,7 +4720,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 
     p_buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {
-        if (lbl_803C4C40[0x4630] >= 1)
+        if (btcb[0x4630] >= 1)
             fn_8007093C(0xA0000, lbl_8031A50C);
         return;
     }
