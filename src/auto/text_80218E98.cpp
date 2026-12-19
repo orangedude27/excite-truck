@@ -7108,7 +7108,7 @@ extern "C" void ImageWidget_draw(void *widget) {
 }
 #pragma processor pop
 /* Refresh this widget's match flag: store 0.0f at +0x25C when the cached id at +0x24C equals the watched object's id at +0xC, otherwise 1.0f, then notify watchers through updateWidgetBindings. */
-extern "C" void updateWidgetWatchMatchFlag(void *widget) {
+/* Stores a 0/1 float match flag at +0x25C when the cached id (+0x24C) equals the watched object's id (+0xC), then notifies watchers via updateWidgetBindings. */ extern "C" void updateWidgetWatchMatchFlag(void *widget) {
 #define FLOAT_ZERO zeroScalar
 #define FLOAT_ONE  oneScalar
     void *watchedObj = *(void **)((u8 *)widget + 0x264);
