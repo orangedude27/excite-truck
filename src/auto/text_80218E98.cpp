@@ -4893,7 +4893,7 @@ extern "C" s32 hitTestSliderWidget(void *widget, s32 x, s32 y) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8021FC40(void *arg0, s32 arg1) {
+extern "C" void drawSliderWidgetHalves(void *arg0, s32 arg1) {
     s32 *temp_r5;
     s32 temp_r31;
     s32 temp_r30;
