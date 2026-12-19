@@ -88,7 +88,7 @@ extern char lbl_80330AEC[];
 extern char gRingChallengeStrings[];
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void Abend_Panic(const char *, ...);
-extern void fn_8001B450(s32);
+extern void releaseMapMarkerSlot(s32);
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
 extern FloatPair8016A6B0 findMapMarkerPosition(const char *, s32);
 extern s32 fn_8001B308(void *, s32, s32);
@@ -1193,7 +1193,7 @@ void initInlineItemList(void *list) {
  *   +0x48  ring-set list: pointer to the array of 0x14-byte ring-set entries
  *   +0x50  map "mapgems.art" object the marker is drawn on
  *   +0x54  queue slot of the pending map marker, -1 when none (fn_8001B308 /
- *          fn_8001B450 reserve and release it)
+ *          releaseMapMarkerSlot reserve and release it)
  *   +0x5C  index of the selected ring set
  *   +0x6C  number of ring sets
  *   +0x74  difficulty selector: 0 = 5 rings, 1 = 10 rings, 2 = 15 rings
@@ -1286,7 +1286,7 @@ void initInlineItemList(void *list) {
         activateModelEntry(setName);                  /* reset that set's gems */
         if (RCM_MAP_MARKER(master) != -1) {
             if (RCM_MAP_MARKER(master) != -1) {
-                fn_8001B450(RCM_MAP_MARKER(master)); /* release the old marker */
+                releaseMapMarkerSlot(RCM_MAP_MARKER(master)); /* release the old marker */
                 RCM_MAP_MARKER(master) = -1;
             }
         }
@@ -1640,7 +1640,7 @@ void refreshRingSetMapMarker(void *controller)
     oldMarkerSlot = *(s32 *)((u8 *)ctrl + 0x24);
     if (oldMarkerSlot != -1) {
         if (oldMarkerSlot != -1) {
-            fn_8001B450(oldMarkerSlot);
+            releaseMapMarkerSlot(oldMarkerSlot);
             *(s32 *)((u8 *)ctrl + 0x24) = -1;
         }
     }
@@ -1689,7 +1689,7 @@ void refreshRingSetMapMarker(void *controller)
 
 extern f32 sCurrentGameTime;
 extern f32 lbl_80561998;
-extern void fn_8001B450(s32);
+extern void releaseMapMarkerSlot(s32);
 extern void setPooledObjectFlag(void *, s8);
 void resetRingSetModels(void *controller) {
     /* Format the controller's selected ring set's "set_<index>_<5|10|15>" name for
@@ -1745,7 +1745,7 @@ void resetRingSetModels(void *controller) {
 {
     s32 value = *(s32 *)((u8 *)entry + 0x24);
     if (value != -1) {
-        fn_8001B450(value);
+        releaseMapMarkerSlot(value);
         *(s32 *)((u8 *)entry + 0x24) = -1;
     }
 }
@@ -1821,7 +1821,7 @@ void resetChallengeSetEntry(void *set, s32 setIndex) {
         }
     }
     if (*(s32 *)((u8 *)set + 0x24) != -1) {
-        fn_8001B450(*(s32 *)((u8 *)set + 0x24));
+        releaseMapMarkerSlot(*(s32 *)((u8 *)set + 0x24));
         *(s32 *)((u8 *)set + 0x24) = -1;
     }
 }
