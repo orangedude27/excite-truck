@@ -6146,7 +6146,7 @@ static inline void Swap4(u8* q) {
 extern "C" void fn_801A4538(void*);
 #pragma push
 #pragma dont_inline off
-extern "C" void* fn_801A4548(s32 arg0) {
+extern "C" void* loadSolbResource(s32 arg0) {
     s32 size;
     u8 ok = 0;
     Fn801A4548Hdr* h = (Fn801A4548Hdr*)((s32 (*)(s32, s32, s32*, s32, s32, s32))getResourceData)(arg0, 0x534F424C, &size, 0, 0, (s32)&ok);
@@ -6174,7 +6174,7 @@ extern "C" void* fn_801A4548(s32 arg0) {
             u8 okv = ok;
             if (q) ((void (*)(s32, s32, s32))fn_801A4B5C)(q, okv, a2);
         }
-        h->fn=(void*)fn_801A4548;
+        h->fn=(void*)loadSolbResource;
     }
     return h;
 }

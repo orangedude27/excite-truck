@@ -2526,7 +2526,7 @@ void mrModelFlushDisplayEntries(void);
 #undef serializeStaticObjects
 }
 
-extern "C" void *fn_801A4548(void *);
+extern "C" void *loadSolbResource(void *);
 extern "C" void fn_801EA1E0(void *, s32, f32, f32);
 extern "C" void fn_80204050(void);
 extern "C" u8 lbl_8033B384[];
@@ -2534,7 +2534,7 @@ extern "C" u8 lbl_8033B384[];
  * the matching id, release the resource, run the terrain hook, then initialize unbound
  * nodes in the two static-object lists. */
 /* Applies the stage's "track.sol" resource: links each solid entry to the static object with the matching id, releases the resource, runs the terrain hook, then initializes unbound nodes in the two static-object lists. */ extern "C" void applyTrackSol(void) {
-    void *solData = fn_801A4548(lbl_8033B384);
+    void *solData = loadSolbResource(lbl_8033B384);
     s32 objIndex, entryIndex;
     if (solData != 0) {
         for (objIndex = 0; objIndex < staticGobCount; objIndex++) {
