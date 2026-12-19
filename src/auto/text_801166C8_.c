@@ -7211,41 +7211,43 @@ void fftSplitFlatLoops(s32 length, void *data, s32 twiddleOffset, void *twiddleB
   fftSplitCore(n, &a[length - n], twiddleOffset, w);
 }
 #pragma scheduling reset
-void fftSplitLeafMirror(s32 n, void *data, s32 index, void *table) {
-    s32 size, half;
-    s32 step, i, di, step8;
-    f32 *p;
-    half = n >> 1;
-    size = n >> 2;
-    while (size > 0x80) {
-        for (step = size; step < half; step *= 4) {
-            di = step * 2;
-            step8 = step * 8;
-            for (i = step - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di, p = (f32 *)((u8 *)p + step8)) {
-                fftApplyTwiddles(size, p, (f32 *)((u8 *)table + (index - (size >> 1)) * 4));
-                fftApplyTwiddles(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - (size >> 1)) * 4));
+void fftSplitLeafMirror(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
+    s32 n;
+    s32 half;
+    f32 *a = (f32 *)data;
+    f32 *w = (f32 *)twiddleBase;
+    s32 k;
+    s32 span;
+
+    half = length >> 1;
+    n = length >> 2;
+
+    while (n > 0x80) {
+        for (span = n; span < half; span *= 4) {
+            for (k = span - n; k < half; k += span * 2) {
+                fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[twiddleOffset - (n >> 1)]);
+                fftApplyTwiddles(n, (volatile f32 *)&a[half + k], &w[twiddleOffset - (n >> 1)]);
             }
-            for (i = di - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di * 2, p = (f32 *)((u8 *)p + step * 16)) {
-                fftApplyConjTwiddles(size, p, (f32 *)((u8 *)table + (index - size) * 4));
-                fftApplyConjTwiddles(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - size) * 4));
+            for (k = span * 2 - n; k < half; k += span * 4) {
+                fftApplyConjTwiddles(n, &a[k], &w[twiddleOffset - n]);
+                fftApplyConjTwiddles(n, &a[half + k], &w[twiddleOffset - n]);
             }
         }
-        size >>= 2;
+        n >>= 2;
     }
-    for (step = size; step < half; step *= 4) {
-        di = step * 2;
-        step8 = step * 8;
-        for (i = step - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di, p = (f32 *)((u8 *)p + step8)) {
-            fftApplyTwiddles(size, p, (f32 *)((u8 *)table + (index - (size >> 1)) * 4));
-            fftSplitCore(size, p, index, table);
-            fftApplyTwiddles(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - (size >> 1)) * 4));
-            fftSplitCore(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
+
+    for (span = n; span < half; span *= 4) {
+        for (k = span - n; k < half; k += span * 2) {
+            fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[twiddleOffset - (n >> 1)]);
+            fftSplitCore(n, &a[k], twiddleOffset, w);
+            fftApplyTwiddles(n, (volatile f32 *)&a[half + k], &w[twiddleOffset - (n >> 1)]);
+            fftSplitCore(n, &a[half + k], twiddleOffset, w);
         }
-        for (i = di - size, p = (f32 *)((u8 *)data + i * 4); i < half; i += di * 2, p = (f32 *)((u8 *)p + step * 16)) {
-            fftApplyConjTwiddles(size, p, (f32 *)((u8 *)table + (index - size) * 4));
-            fftSplitCoreMirror(size, p, index, table);
-            fftApplyConjTwiddles(size, (f32 *)((u8 *)data + (half + i) * 4), (f32 *)((u8 *)table + (index - size) * 4));
-            fftSplitCoreMirror(size, (f32 *)((u8 *)data + (half + i) * 4), index, table);
+        for (k = span * 2 - n; k < half; k += span * 4) {
+            fftApplyConjTwiddles(n, &a[k], &w[twiddleOffset - n]);
+            fftSplitCoreMirror(n, &a[k], twiddleOffset, w);
+            fftApplyConjTwiddles(n, &a[half + k], &w[twiddleOffset - n]);
+            fftSplitCoreMirror(n, &a[half + k], twiddleOffset, w);
         }
     }
 }
