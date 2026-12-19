@@ -39,18 +39,13 @@ extern unsigned long long OSGetTime(void);
 extern unsigned long long __div2i(unsigned long long, unsigned long long);
 extern char lbl_80302384[];
 extern void fn_8003A10C(int);
+extern char lbl_8037B6D0[];
 extern int NANDPrivateCreateDirAsync(const char *, int, int, void (*)(int), void *);
 extern void (*lbl_8055D8D0)(int, int);
 extern int NANDCloseAsync(void *, void *, void *);
 extern int NANDWriteAsync(void *, void *, int, void *, void *);
 extern int NANDPrivateOpenAsync(const char *, void *, int, void *, void *);
-#pragma push
-#pragma pool_data on
-static char lbl_8037B640[0x90] = {0};
-static char lbl_8037B6D0[0xD0] = {0};
-char lbl_8037B7A0[0x80] = {0};
-#pragma pop
-extern char lbl_80302368[];
+extern char lbl_8037B640[], lbl_80302368[];
 extern void cbForNandCloseFile(int);
 extern void cbForNandWriteFile(int);
 extern void cbForNandOpenFile(int);
