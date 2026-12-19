@@ -6,7 +6,7 @@ extern void fn_80297A80(void);
 extern void *operatorNewArray(int, const char *);
 extern void *constructNewArray(void (*)(void), int, int, int);
 extern int lbl_804B4F10[];
-void fn_80297998(void);
+void clearShadowListeners(void);
 extern unsigned char shadowVolumeFailLogged;
 extern void *s_logFormatString;
 extern const char s_shadowVolumesFailedMessage[];
@@ -53,7 +53,7 @@ extern void allocStaticShadowRecords(void);
 /* Initialize the static-shadow module: clear the listener list, allocate the shadow record array, and seed the shadow-volume handle with its sentinel. */
 void initStaticShadows(void) {
 #define shadowVolumeHandle s_shadowVolumeTint
-    fn_80297998();
+    clearShadowListeners();
     allocStaticShadowRecords();
     shadowVolumeHandle = (void*)0x50000000;
 #undef shadowVolumeHandle
@@ -112,7 +112,7 @@ void fn_80297990(void* shadowVolumeHandle) {
 
 
     
-void fn_80297998(void) {
+void clearShadowListeners(void) {
     /* Clear the shadow-listener list by resetting the registered-listener count to zero. */
 #define gListenerCount lbl_8055F7A4
     gListenerCount = 0;
@@ -213,8 +213,6 @@ void drawShadowVolumeRecords(void) {
     float zero;
     float one;
     float five;
-    float speed;
-    float value;
 
     camera = DrawList_getCurrentMatrix();
     cameraPosition = *(TmpVec *)((char *)camera + 0x24);
@@ -225,6 +223,8 @@ void drawShadowVolumeRecords(void) {
     five = lbl_80564588;
 
     for (; i < lbl_8055F7AC; offset += 0x40, i++) {
+        float speed;
+        float value;
         float cur;
         float tmp;
         float t;
