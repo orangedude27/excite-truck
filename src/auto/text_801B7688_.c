@@ -147,7 +147,7 @@ void applyPathSample(int placement, int pathFollower, int startType, float heigh
 }
 #pragma pop
 
-float getCurrentLeagueCarLength(void) {
+/* Return the carLength field (+0x04) of the currently selected AI driver league. */ float getCurrentLeagueCarLength(void) {
 #define getCurrentLeague getLeagueData
     /* Return the carLength field (+0x04) of the currently selected AI driver
      * league; passing -1 to getCurrentLeague selects the active league. */
