@@ -957,7 +957,7 @@ extern float lbl_8055D0B4;
 extern int isDirectToTrackOptionSet(void);
 extern int fn_80019B78(void);
 extern int fn_800074C4(void);
-extern int fn_8000749C(void);
+extern int isDspMode2Selected(void);
 extern int fn_80009C80(void);
 extern int consumeRestartRequest(void);
 extern int consumeGameRestartRequest(void);
@@ -1035,7 +1035,7 @@ state_check:
     if (fn_800074C4() != 0) {
         goto restart;
     }
-    if (fn_8000749C() != 0) {
+    if (isDspMode2Selected() != 0) {
         clearHeapVerboseFlag();
         do {
             fn_80009C80();

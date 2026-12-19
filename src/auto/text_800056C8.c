@@ -1682,7 +1682,7 @@ void fn_80007498(void) {
 #define gDspInitFlags gDspModeConfig
 
 /* Return nonzero when the DSP is initialized (flag 1) and mode 2 (flag 0) is selected. */
-s32 fn_8000749C(void) {
+s32 isDspMode2Selected(void) {
     s32 enabled = 0;
     if (gDspInitFlags[1] != 0) {
         if (gDspInitFlags[0] != 0) enabled = 1;
