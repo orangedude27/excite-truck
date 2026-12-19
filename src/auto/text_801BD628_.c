@@ -688,12 +688,12 @@ extern int csRecords;
 extern int ccRecords;
 extern int cxBuffer;
 extern int vehicleSlotIndex;
-void getVehicleRecordArrays(int *outStates, int *outAngles, int *outWheels, int *outExtra, int *outCount) {
+void getVehicleRecordArrays(int *outMassRecords, int *outCsRecords, int *outCcRecords, int *outCxBuffer, int *outCount) {
     /* Copy the four global parallel-array base pointers and their element count into the caller's outputs. */
-    *outStates = massRecords;
-    *outAngles = csRecords;
-    *outWheels = ccRecords;
-    *outExtra = cxBuffer;
+    *outMassRecords = massRecords;
+    *outCsRecords = csRecords;
+    *outCcRecords = ccRecords;
+    *outCxBuffer = cxBuffer;
     *outCount = vehicleSlotIndex;
 }
 
