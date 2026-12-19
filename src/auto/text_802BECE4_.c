@@ -1069,7 +1069,7 @@ extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
 }
 #pragma cplusplus off
 #pragma cplusplus on
-extern "C" void fn_802C03B4(void *self) {
+extern "C" void updateWaterQuadChildEffect(void *self) {
     class Child {
     public:
         virtual void v0();
