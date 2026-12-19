@@ -918,7 +918,7 @@ s32 fn_8023AE74(void *selector) {
 }
 
 /* Return whether the selector's current index (offset 0x1C) can be advanced: it is below count (offset 0x14) minus one. */
-s32 canAdvanceSelectorIndex(void *selector) {
+/* Return 1 when the selector's +0x1C index can advance (is below count at +0x14 minus one). */ s32 canAdvanceSelectorIndex(void *selector) {
     return *(s32 *)*(s32 **)((char *)selector + 0x1C) < (*(s32 *)((char *)selector + 0x14) - 1);
 }
 
