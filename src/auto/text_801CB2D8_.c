@@ -1,7 +1,7 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 extern void fn_802E317C(const char *, ...);
 extern void *memset(void *, int, unsigned long);
-extern void fn_8001BE70(void *);
+extern void resetStatRecord(void *);
 extern void resetAnimPlayer(void);
 extern unsigned int statManagerIsUnavailable(void);
 #include "revolution/BTE/stack/btm/btm_int.h"
@@ -801,7 +801,7 @@ void resetStatHandler(void *object) {
     byteOffset = 0;
     while (index < handler->entryCount) {
         statEntry = *(void **)((u8 *)handler->entries + byteOffset);
-        if (statEntry != 0) fn_8001BE70(*(void **)statEntry);
+        if (statEntry != 0) resetStatRecord(*(void **)statEntry);
         byteOffset += 4;
         ++index;
     }
@@ -979,7 +979,7 @@ void fn_801CC8FC(void *object) {
     byteOffset = 0;
     for (; index < handler->entryCount; byteOffset += 4, ++index) {
         entry = *(void **)((char *)handler->entries + byteOffset);
-        if (entry) fn_8001BE70(*(void **)entry);
+        if (entry) resetStatRecord(*(void **)entry);
     }
     /* index is still zero from here on: the reset values are written from it. */
     index = 0;
