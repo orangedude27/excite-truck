@@ -439,7 +439,7 @@ extern "C" const char lbl_803246D4[];
 
 extern "C" f32 lbl_8056107C;
 
-extern "C" void *fn_800F0728(void *, s32, void *);
+extern "C" void *seqPlayerNoteOn(void *, s32, void *);
 extern "C" void fn_800EA8A0(void *, s32, s32, f32);
 extern "C" void SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void SetDecay__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);

@@ -551,7 +551,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
     OSRestoreInterrupts(interruptLevel);
 }
 
-extern "C" void *fn_800F0728(void *, s32, void *);
+extern "C" void *seqPlayerNoteOn(void *, s32, void *);
 extern "C" void fn_800EA8A0(void *, s32, s32, f32);
 extern "C" void SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void SetDecay__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
@@ -582,7 +582,7 @@ extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
   block.values[0]=*(s32*)(p+0x64); block.values[1]=key; block.values[2]=vel; block.values[3]=reuse?-1:arg3;
   block.values[4]=(s8)p[0x85]; block.values[5]=*(u8*)((u8*)owner+0x91)+p[0x88];
   block.values[6]=*(s32*)((u8*)*(void**)(p+0xb4)+0x8c); block.values[8]=(s32)p;
-  c=fn_800F0728(*(void**)(p+0xb4),*(s32*)(p+0x60),block.values); if(!c)return 0;
+  c=seqPlayerNoteOn(*(void**)(p+0xb4),*(s32*)(p+0x60),block.values); if(!c)return 0;
   u32 t=OSDisableInterrupts(); *(void**)((u8*)c+0xe4)=*(void**)(p+0xb8); *(void**)(p+0xb8)=c; OSRestoreInterrupts(t);
  }
  if(p[0x8b]!=255) SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi((u8*)c+8,p[0x8b]);

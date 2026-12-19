@@ -3895,7 +3895,7 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void) {
 #pragma pop
 /* Forward an event to the virtual callback stored at +0x94 on this player,
  * passing the player and the two event arguments. */
-extern "C" void fn_800F0728(void *player, s32 arg1, s32 arg2) {
+extern "C" void seqPlayerNoteOn(void *player, s32 arg1, s32 arg2) {
     class Callback {
     public:
         virtual void f0();

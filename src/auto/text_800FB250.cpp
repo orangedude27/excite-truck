@@ -551,7 +551,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
     OSRestoreInterrupts(interruptLevel);
 }
 
-extern "C" void *fn_800F0728(void *, s32, void *);
+extern "C" void *seqPlayerNoteOn(void *, s32, void *);
 extern "C" void fn_800EA8A0(void *, s32, s32, f32);
 extern "C" void SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void SetDecay__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
@@ -582,7 +582,7 @@ extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
   block.values[0]=*(s32*)(p+0x64); block.values[1]=key; block.values[2]=vel; block.values[3]=reuse?-1:arg3;
   block.values[4]=(s8)p[0x85]; block.values[5]=*(u8*)((u8*)owner+0x91)+p[0x88];
   block.values[6]=*(s32*)((u8*)*(void**)(p+0xb4)+0x8c); block.values[8]=(s32)p;
-  c=fn_800F0728(*(void**)(p+0xb4),*(s32*)(p+0x60),block.values); if(!c)return 0;
+  c=seqPlayerNoteOn(*(void**)(p+0xb4),*(s32*)(p+0x60),block.values); if(!c)return 0;
   u32 t=OSDisableInterrupts(); *(void**)((u8*)c+0xe4)=*(void**)(p+0xb8); *(void**)(p+0xb8)=c; OSRestoreInterrupts(t);
  }
  if(p[0x8b]!=255) SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi((u8*)c+8,p[0x8b]);
@@ -2897,7 +2897,8 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     u8 *p = (u8 *)arg0;
     volatile u32 *vp = (volatile u32 *)p;
     u32 zero = 0;
-    void *it;
+    struct { void *node; } listCursor;
+    void *&insertPosRef = listCursor.node;
     void *head0 = p + 0x98;
     void *tail = p + 0xa4;
     void *vtable = (void *)lbl_80326A28;
@@ -2918,16 +2919,18 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     *(void **)(p + 0xa8) = tail;
     ((Init8)fn_8002F53C)(p + 0xac, (void *)fn_800FB358, (void *)deleteStrmElementIfDeleting, 0x1c, 0x20, vtable, head0, tail);
     vp[0x438 / 4] = zero;
+    listCursor.node = p + 0x98;
     u32 offset, i;
     i = 0;
     offset = 0;
     do {
         u8 *node = p + 0xac + offset;
         *(void **)(node + 4) = arg0;
+        listCursor.node = p + 0x98;
         if (node == 0)
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326C7C, 0x233, lbl_80326C58);
-        it = p + 0x98;
-        Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(p + 0x94, (void **)&it, node + 0x14);
+        void *insertPos = insertPosRef;
+        Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(p + 0x94, (void **)&insertPos, node + 0x14);
         ++i;
         offset += 0x1c;
     } while (i < 0x20);
