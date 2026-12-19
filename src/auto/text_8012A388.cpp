@@ -6,7 +6,7 @@ struct E7FC { char pad[0x28]; int v28; unsigned int v30; };
 #define RES_ENTRY_IN_USE 2    /* a reference is held (set by ResourceGet) */
 #define RES_ENTRY_ALLOCATED 4 /* LoadEntryData allocated the object for it */
 #define RES_ENTRY_LOADED 8    /* the entry's data is loaded and CRC-checked */
-/* Bits tested together when two entries share a name (fn_8012B50C). */
+/* Bits tested together when two entries share a name (checkResEntryNameClash). */
 #define RES_ENTRY_NAME_PRIMARY   0x20 /* set on the entry found first for a name */
 #define RES_ENTRY_NAME_DUPLICATE 0x10 /* set on a later entry with the same name */
 
@@ -901,7 +901,7 @@ extern "C" u8 *skipResWildcard(u8 *path, s8 *hasWildcard) {
     return path;
 }
 #pragma scheduling on
-extern "C" s32 fn_8012B50C(void *existingEntry, void *duplicateEntry) {
+extern "C" s32 checkResEntryNameClash(void *existingEntry, void *duplicateEntry) {
     /* Name-clash check: true when the entry found first for a name is flagged
        as the primary and a later, duplicate-named entry is flagged as a
        duplicate. Used by findResourceEntry while resolving resources by path. */
@@ -945,7 +945,7 @@ extern "C" void *findResourceEntry(char *path, s32 *entryIndexOut, u32 flags) {
             for (index = 0, entryOffset = 0; index < *(s32 *)(manager + 0x88); entryOffset += 0x44, index++) {
                 if (stricmp((char *)(*(u8 **)(manager + 0x60) + entryOffset), name) == 0) {
                     if (*entryIndexOut != -1) {
-                        fn_8012B50C((char *)*(u8 **)(foundManager + 0x60) + *entryIndexOut * 0x44,
+                        checkResEntryNameClash((char *)*(u8 **)(foundManager + 0x60) + *entryIndexOut * 0x44,
                                     (char *)*(u8 **)(manager + 0x60) + entryOffset);
                     } else {
                         foundManager = manager;
