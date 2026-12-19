@@ -5,11 +5,11 @@ extern void *sDtorRecord_8055F828;
 extern int sDtorRecordStateWord_8055F830;
 void fn_8000D838(void *);
 /* Static initializer: register the destructor record at sDtorRecord_8055F828, then seed its associated state word with the 0xFFFF0000 sentinel. */
-void initRecordAndFloatSentinel(void) {
+void initDtorRecordAndStateSentinel(void) {
     fn_8000D838(&sDtorRecord_8055F828);
     sDtorRecordStateWord_8055F830 = 0xFFFF0000;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802A0D34_0)(void) = initRecordAndFloatSentinel;
+__declspec(section ".ctors") void (* const _ctor_fn_802A0D34_0)(void) = initDtorRecordAndStateSentinel;
 #pragma force_active reset
