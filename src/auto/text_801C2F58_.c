@@ -3445,7 +3445,7 @@ void callShutdownDebugMenuTable(void) {
 #pragma scheduling on
 /* Return a pointer to the index-th NUL-terminated string in a packed string
  * blob (nth_string): skip index strings, each terminated by a NUL byte. */
-char *nthPackedString(char *blob, s32 index) {
+/* Return a pointer to the index-th NUL-terminated string in a packed string blob (nth_string): skip index strings, each terminated by a NUL byte. */ char *nthPackedString(char *blob, s32 index) {
     s32 i;
     for (i = 0; i < index; i++) {
         while (*blob != 0) blob++;
