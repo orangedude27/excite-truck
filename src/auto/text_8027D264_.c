@@ -315,7 +315,7 @@ extern "C" void getContestDisplayName(void *__restrict selection) {
 
 #pragma push
 #pragma processor 750
-extern "C" void getRaceEventDisplayNameForSelection(const void *arg0) {
+/* UI callback: resolve a selection's contest entry and pass its event-type id to the race event display-name lookup. */ extern "C" void getRaceEventDisplayNameForSelection(const void *arg0) {
     #define GetStateEntry getContestSlotEntry
     #define LookupEventTypeName getRaceEventDisplayName
     /* Validate the event-type id stored at +8 of the per-slot state entry
