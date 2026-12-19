@@ -1062,7 +1062,7 @@ void fn_8029D644(void *arg0)
   DrawList_RestoreNormalMode();
 }
 
-extern void fn_8029E49C(int, void *, int);
+extern void emitWheelSplash(int, void *, int);
 extern void fn_8029E130(void *, float *, float *, float);
 /* For a vehicle inside a 3D water pool, emit wheel splashes and place an effect at its transformed position when it is within the pool radius. */ void WaterPool_VehicleSplash(int pool, void **__restrict nearRecord) {
     extern void getRenderObjectModel(int);
@@ -1090,7 +1090,7 @@ extern void fn_8029E130(void *, float *, float *, float);
         return;
     for (wheelIndex = 0, wheelOffset = 0; wheelIndex < 4; wheelIndex++, wheelOffset += 0x3C) {
         if ((*(int *)(near[0] + wheelOffset + 0x9C) & 8) == 0)
-            fn_8029E49C(pool, near[0], wheelIndex);
+            emitWheelSplash(pool, near[0], wheelIndex);
     }
     objectIndex = *(unsigned *)(near + 1);
     getRenderObjectModel(objectIndex < 8 ? gCarEffectIdTable[objectIndex] : 0);
@@ -1452,7 +1452,7 @@ extern float lbl_80564660;
 extern float lbl_80564664;
 extern float lbl_80564668;
 extern float lbl_80564674;
-void fn_8029E49C(int unused, void *arg1, int arg2)
+void emitWheelSplash(int unused, void *arg1, int arg2)
 {
   struct Locals
   {
@@ -1661,8 +1661,7 @@ void fn_8029E8E0(float *arg0, int arg1) {
                 float z2 = sp8.z * sp8.z;
                 float x2 = sp8.x * sp8.x;
                 float y = f30 + sp8.y;
-                float len2 = x2 + z2;
-                radius = y * y + len2;
+                radius = y * y + ((float) (x2 + z2));
                 norm = (float)mslSqrt(radius);
                 norm = f31 / norm;
                 a = (i > 1);
