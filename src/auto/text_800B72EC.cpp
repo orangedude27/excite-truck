@@ -2674,7 +2674,7 @@ extern "C" s32 fn_800B73CC(s32 cond, s32 value) {
 }
 
 /* Normalize a status/FRESULT code: 0 and 1 pass through, any other value becomes -1. */
-extern "C" s32 vfStatusToTriState(s32 status) {
+/* Normalize a vf status/FRESULT: 0 and 1 pass through, anything else becomes -1. */ extern "C" s32 vfStatusToTriState(s32 status) {
     if (status == 0) return 0;
     if (status == 1) return 1;
     return -1;
