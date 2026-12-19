@@ -4,7 +4,7 @@ extern int isResourceRegistered(const char *);
 extern int getValueFile(const char *);
 extern int sprintf(char *, const char *, ...);
 extern const char kCarEffectPathFormat[];
-extern const char lbl_80348A30[];
+extern const char sExhaustNameFormatAlt[];
 extern const char lbl_80348A40[];
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -561,7 +561,7 @@ void loadCarEffectItems(void *arg0, int arg1, int arg2) {
     char name[0x20];
     const char *format;
 
-    format = (arg2 & 0x100000) ? lbl_80348A30 : lbl_80348A40;
+    format = (arg2 & 0x100000) ? sExhaustNameFormatAlt : lbl_80348A40;
     *(int *)((char *)arg0 + 0x24) = 0;
     while (*(int *)((char *)arg0 + 0x24) < 8) {
         sprintf(name, format, *(int *)((char *)arg0 + 0x24) + 1);
@@ -582,7 +582,7 @@ extern s32 getValueFile(const char *);
 extern void loadCarEffectItems(void *, s32, s32);
 extern int sprintf(char *, const char *, ...);
 extern const char lbl_80348A40[];
-extern const char lbl_80348A30[];
+extern const char sExhaustNameFormatAlt[];
 extern const char kCarEffectPathFormat[];
 #pragma push
 #pragma cplusplus on
