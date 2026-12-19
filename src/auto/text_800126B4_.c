@@ -19,7 +19,7 @@ void setupVehicleIds(void *context, CarStateConfig *config) {
     fn_801EA4B4(config->vehicleIds, config->vehicleCount);
 }
 
-/* fn_801EA4B8 is a tail-call thunk for fn_80279848, which frees the "cs_block"
+/* fn_801EA4B8 is a tail-call thunk for freeCarStateTable, which frees the "cs_block"
  * held in gCarStateTable and clears the pointer. */
 extern void fn_801EA4B8(void);
 
