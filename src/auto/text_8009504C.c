@@ -25609,7 +25609,7 @@ BOOLEAN SDP_ServiceSearchAttributeRequest(UINT8 *p_bd_addr, tSDP_DISCOVERY_DB *p
     return TRUE;
 }
 
-void *sdpFindAttributeInRec(void **p_rec, u32 attr) {
+/* SDP_FindAttributeInRec: walk a discovered record's attribute list and return the attribute whose ID matches attr, or NULL if none does. */ void *sdpFindAttributeInRec(void **p_rec, u32 attr) {
     /* SDP_FindAttributeInRec: walk a discovered record's attribute list and
      * return the attribute whose ID matches attr, or NULL if none does. */
     tSDP_DISC_ATTR *p_attr = (tSDP_DISC_ATTR *)*p_rec;
