@@ -463,7 +463,7 @@ extern u32 gWudReady;
 extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
-extern void fn_8006EB88(void);
+extern void GKI_enableRVL(void);
 extern void fn_80071508(u8);
 extern void stopProtocolTimer(void *, s32, void *);
 extern u8 fn_80089E20(u8);
@@ -1455,7 +1455,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf);
 void *GKI_dequeue(BUFFER_Q *p_q);
 
 extern void GKIDisable(void);
-extern void fn_8006EB88(void);
+extern void GKI_enableRVL(void);
 extern u8 fn_8006EB80(void);
 extern u32 lbl_803946C0[];
 extern u8 wudCB[0x1000];
