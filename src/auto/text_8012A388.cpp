@@ -891,7 +891,7 @@ extern "C" char *gameStrrchr(char *, int);
 #pragma pop
 
 #pragma scheduling invalid_target
-extern "C" u8 *fn_8012B4E4(u8 *path, s8 *hasWildcard) {
+extern "C" u8 *skipResWildcard(u8 *path, s8 *hasWildcard) {
     /* Detect a leading '*' wildcard in a resource path: report it through
        hasWildcard and skip the character when present. */
     s8 ch = (s8)*path;
@@ -933,7 +933,7 @@ extern "C" void *findResourceEntry(char *path, s32 *entryIndexOut, u32 flags) {
 
     allowNotReady = flags & 1;
     suppressErrors = (flags >> 1) & 1;
-    path = (char *)fn_8012B4E4((u8 *)path, (s8 *)&hasWildcard);
+    path = (char *)skipResWildcard((u8 *)path, (s8 *)&hasWildcard);
     splitResourcePath(dir, 0x100, name, 0x100, path);
     if (hasWildcard != 0 && (s8)dir[0] == 0) {
         Abend_Log(lbl_8032A970, path);
