@@ -18,7 +18,7 @@ extern char lbl_8055A070[4];
 #define CIRCLE_NAME lbl_8055A070 /* .sdata string "circle" */
 __declspec(section ".sdata") extern char lbl_8055A078[];
 #define ERASER_NAME lbl_8055A078 /* .sdata string "eraser" */
-extern int lbl_8055E29C;
+extern int gParamEntryRegistry;
 extern int lbl_8055E2A0;
 void releaseParamObject(int *arg0);
 void releaseParamEntryRegistry(int *arg0);
@@ -162,7 +162,7 @@ enum {
     PARAM_TYPE_LEFT_ARROW = 1,
     PARAM_TYPE_RIGHT_ARROW = 2
 };
-#define gParamRegistry lbl_8055E29C
+#define gParamRegistry gParamEntryRegistry
 #define gArrowValue lbl_805617D4
 #define PARAM_KEY_PACKED lbl_8055A080
 #define PARAM_KEY_NAME1 lbl_8055A084
@@ -309,8 +309,8 @@ extern "C" void fn_8015EF84(void **arg0) {
                 radius = ((Object *)obj)->getRadius(lbl_8055A090);
                 radius2 = radius * radius;
                 i = 0;
-                while (i < (*(EntryArray * volatile *)&lbl_8055E29C)->count) {
-                    EntryArray *table = (EntryArray *)lbl_8055E29C;
+                while (i < (*(EntryArray * volatile *)&gParamEntryRegistry)->count) {
+                    EntryArray *table = (EntryArray *)gParamEntryRegistry;
                     Entry *entry = &table->items[i];
                     volatile Vec2 diff;
                     f32 dy = coords.v.y - entry->pos.y;
@@ -458,7 +458,7 @@ void fillTubeParamEntry(void *, void *);
                 if (isUsableTube(candidate)) {
                     int entryIndex;
                     void *entryArray;
-                    volatile int *entryRecord = (volatile int *)lbl_8055E29C;
+                    volatile int *entryRecord = (volatile int *)gParamEntryRegistry;
                     entryArray = (void *)entryRecord[0];
                     entryIndex = entryRecord[1]++;
                     node = (char *)entryArray + entryIndex * 0x10;
@@ -481,7 +481,7 @@ extern void *operatorNewArray(int, int);
 extern void qsortWrapper(void *, int, int, void *);
 extern int fn_8015F3EC(unsigned short *, unsigned short *);
 extern char lbl_8032F4A0[];
-extern int lbl_8055A098, lbl_8055E29C, lbl_8055E2A0;
+extern int lbl_8055A098, gParamEntryRegistry, lbl_8055E2A0;
 #pragma push
 #pragma scheduling 603
 /* Collects, per index, the registry entry that first reaches it, into the arrow buffer. */
@@ -498,11 +498,11 @@ void fn_8015F3FC(void *arg0)
   int *array;
   int *out;
   int *items;
-  if ((*((volatile int *) (lbl_8055E29C + 4))) <= 0)
+  if ((*((volatile int *) (gParamEntryRegistry + 4))) <= 0)
   {
     return;
   }
-  qsortWrapper(*((void **) lbl_8055E29C), *((volatile int *) (lbl_8055E29C + 4)), 0x10, fn_8015F3EC);
+  qsortWrapper(*((void **) gParamEntryRegistry), *((volatile int *) (gParamEntryRegistry + 4)), 0x10, fn_8015F3EC);
   count = (*((unsigned int *) ((*((int *) (((char *) arg0) + 0x2c))) + 0x18))) >> 16;
   dst = (int *) operatorNew(0x10, lbl_8032F4A0);
   if (!dst)
@@ -533,16 +533,16 @@ void fn_8015F3FC(void *arg0)
   }
   for (; i < count; i++)
   {
-    max = *((volatile int *) (lbl_8055E29C + 4));
-    while ((index < (max - 1)) && ((*((unsigned short *) (((char *) (*((int *) lbl_8055E29C))) + offset))) < i))
+    max = *((volatile int *) (gParamEntryRegistry + 4));
+    while ((index < (max - 1)) && ((*((unsigned short *) (((char *) (*((int *) gParamEntryRegistry))) + offset))) < i))
     {
       offset += 0x10;
       index++;
     }
 
-    if ((index == ((*((volatile int *) (lbl_8055E29C + 4))) - 1)) && ((*((unsigned short *) (((char *) (*((int *) lbl_8055E29C))) + offset))) < i))
+    if ((index == ((*((volatile int *) (gParamEntryRegistry + 4))) - 1)) && ((*((unsigned short *) (((char *) (*((int *) gParamEntryRegistry))) + offset))) < i))
     {
-      src = (int *) (*((int *) lbl_8055E29C));
+      src = (int *) (*((int *) gParamEntryRegistry));
       out = *((int **) (&lbl_8055E2A0));
       items = (int *) out[0];
       outIndex = out[1];
@@ -551,7 +551,7 @@ void fn_8015F3FC(void *arg0)
     }
     else
     {
-      src = (int *) (((char *) (*((int *) lbl_8055E29C))) + offset);
+      src = (int *) (((char *) (*((int *) gParamEntryRegistry))) + offset);
       out = *((int **) (&lbl_8055E2A0));
       items = (int *) out[0];
       outIndex = out[1];
@@ -568,7 +568,7 @@ void fn_8015F554(void) {
 
 void fn_8015F558(void) {
     // Releases the module's two global parameter structures: the derived item-pointer array at
-    // lbl_8055E2A0 and the parameter-entry registry (gParamRegistry) at lbl_8055E29C.
+    // lbl_8055E2A0 and the parameter-entry registry (gParamRegistry) at gParamEntryRegistry.
     releaseParamObject(&lbl_8055E2A0);
     releaseParamEntryRegistry(&gParamRegistry);
 }
@@ -592,7 +592,7 @@ void fn_8015F558(void) {
 }
 
 /* Frees the entry record `slot` points at - the module's global one,
-   lbl_8055E29C, that buildObstacleParamRegistry builds: first the entry array the record owns
+   gParamEntryRegistry, that buildObstacleParamRegistry builds: first the entry array the record owns
    (whose block starts 0x10 before the pointer kept at +0x0C), then the record
    itself, and clears the slot. */
 /* Release the parameter-entry record the slot points at (the module's global gParamRegistry): free the entry array behind its +0x0C pointer, clear and free the record, and empty the slot. */ void releaseParamEntryRegistry(int *slot) {
@@ -639,13 +639,13 @@ extern void *constructNewArray(void *, void (*)(void *), void (*)(void *), int, 
 extern void fn_8015F79C(void);
 extern char lbl_8032F4AC[], lbl_8032F4B8[];
 __declspec(section ".sdata") extern char lbl_8055A0A0[];
-extern int lbl_8055A098, lbl_8055E29C;
+extern int lbl_8055A098, gParamEntryRegistry;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* buildObstacleParamRegistry: load the "aiobst.val" resource and build the global
- * parameter registry (lbl_8055E29C, gParamRegistry).  Counts the valid tube/track
+ * parameter registry (gParamEntryRegistry, gParamRegistry).  Counts the valid tube/track
  * entries in the given collision-group list plus the "circle" children of the
  * file's "objects" collection; when any are found, allocates the 0x10-byte entry
  * record and array, then collects the tube entries and registers the collection
@@ -685,7 +685,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
             *(s32 *)((char *)entryRecord + 4) = 0;
             *(void **)((char *)entryRecord + 0xC) = entryArray;
         }
-        lbl_8055E29C = (s32)entryRecord;
+        gParamEntryRegistry = (s32)entryRecord;
         collectTubeParamEntries(arg0, arg1, processContext);
         fn_8015EF84(itemObject);
         registerCollectionParams(itemObject, processContext);
@@ -728,25 +728,20 @@ extern f32 lbl_805617DC;
 extern f32 lbl_80561808;
 s32 fn_8015F848(f32 *arg0, f32 farg0)
 {
-#pragma scheduling invalid_target
   f32 *var_r5;
   f32 *var_r6;
   f32 *temp_r7;
   f32 threshold;
-  f32 multiplier;
+  f32 half;
   f32 temp_f6;
-  f32 product;
-  f32 spacing;
   f32 temp_f2;
-  s32 temp_r0;
   s32 var_r9;
   s32 var_r8;
+  threshold = sSpectrumBinScale;
+  half = 0.5f;
   var_r5 = arg0;
   var_r8 = -1;
   var_r9 = 0;
-  threshold = sSpectrumBinScale;
-  multiplier = lbl_805617DC;
-  spacing = lbl_80561808;
   do
   {
     temp_f6 = *var_r5;
@@ -754,14 +749,10 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
     {
       if (var_r8 > 0)
       {
-        temp_r0 = var_r8 * 8;
-        temp_r7 = (f32 *) (((char *) arg0) + temp_r0);
-        product = farg0;
-        product = product * multiplier;
-        if ((((f32) fabs((double) ((*temp_r7) - temp_f6))) < product) && ((threshold * ((f32) (var_r9 - var_r8))) < spacing))
+        temp_r7 = (f32 *) (((char *) arg0) + (var_r8 * 8));
+        if ((((f32) fabs((double) ((*temp_r7) - temp_f6))) < (farg0 * 0.5f)) && ((threshold * ((f32) (var_r9 - var_r8))) < 3.289f))
         {
           var_r6 = temp_r7;
-#pragma ctrloop on
           for (; var_r8 <= var_r9; var_r6 = (f32 *) (((char *) var_r6) + 8), var_r8++)
           {
             temp_f2 = *var_r5;
@@ -769,7 +760,7 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
             temp_f6 = (temp_f6 < temp_f2) ? (temp_f6) : (temp_f2);
             *var_r6 = temp_f6;
           }
-#pragma ctrloop reset
+
         }
       }
       var_r8 = var_r9;
@@ -969,8 +960,8 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
         do {
             fn_801602D4(table, (int *)p26, sp50, sp8, lim);
             p26 = (s32 *)((char *)p26 + 0x10);
-            if ((s32)p26 > fn_801602BC((s32 *)lbl_8055E29C, fn_801602CC((void *)lbl_8055E29C) - 1)) {
-                p26 = (s32 *)fn_801602BC((s32 *)lbl_8055E29C, 0);
+            if ((s32)p26 > fn_801602BC((s32 *)gParamEntryRegistry, fn_801602CC((void *)gParamEntryRegistry) - 1)) {
+                p26 = (s32 *)fn_801602BC((s32 *)gParamEntryRegistry, 0);
             }
             n++;
         } while (n < 0x32);
