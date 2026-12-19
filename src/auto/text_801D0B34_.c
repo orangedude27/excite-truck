@@ -61,11 +61,11 @@ void fn_801D0BF4(void) {
     return 0;
 }
 #pragma scheduling on
-void addEntry(int arg0, int arg1, int arg2)
+/* Append an entry to the global registry (sEntryTable) pairing object with its (key, subKey) lookup pair (stored in the entry's first/second fields), then advance the live count. */ void addEntry(int object, int key, int subKey)
 {
-    sEntryTable[sEntryCount].second = arg2;
-    sEntryTable[sEntryCount].first = arg1;
-    sEntryTable[sEntryCount].value = arg0;
+    sEntryTable[sEntryCount].second = subKey;
+    sEntryTable[sEntryCount].first = key;
+    sEntryTable[sEntryCount].value = object;
     sEntryCount++;
 }
 void fn_801D0C84(unsigned int arg0)
