@@ -3,12 +3,12 @@
 
 extern char s_sentinelDtorRecord[4];
 extern int fn_8000D838(void*);
-extern unsigned int lbl_8055EE14;
+extern unsigned int s_sentinelWord;
 /* Static initializer: registers a static-destructor record, then seeds its associated word with the 0x7f000000 sentinel. */
 void initStaticSentinelRecord(void)
 {
 #define s_initRecord s_sentinelDtorRecord
-#define s_value      lbl_8055EE14
+#define s_value      s_sentinelWord
     fn_8000D838(&s_initRecord);
     s_value = 0x7f000000;
 #undef s_value
