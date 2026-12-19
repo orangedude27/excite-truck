@@ -332,7 +332,7 @@ void __VISetRGBOverDrive(void);
 void __VISetTrapFilter(void);
 void __VISetWSS(void);
 void __VISetYUVSEL(u8);
-u64 fn_8002FD30(u32, u32, s32, void*);
+u64 shiftLeft64(u32, u32, s32, void*);
 void fn_80039CD8(void*, u32);
 void fn_80039CE0(void);
 void fn_8005BAEC(u8);
@@ -1104,11 +1104,10 @@ void fn_80059D90(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 p
         actualAcv = 0;
     }
 
-    actualAcv = equ | (actualAcv << 4);
+    regs[0] = equ | (actualAcv << 4);
     regs[7] = actualPrbOdd;
     MARK_CHANGED(0);
     MARK_CHANGED(7);
-    regs[0] = actualAcv;
     MARK_CHANGED(6);
     regs[6] = actualPsbOdd;
     MARK_CHANGED(9);

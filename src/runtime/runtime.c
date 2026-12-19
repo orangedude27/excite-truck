@@ -458,7 +458,7 @@ L10:
     blr
 }
 
-asm s64 fn_8002FD30(s64 x, register int n) {
+asm s64 shiftLeft64(s64 x, register int n) {
     // clang-format off
     nofralloc
 
