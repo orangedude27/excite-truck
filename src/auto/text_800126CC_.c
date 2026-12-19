@@ -648,7 +648,7 @@ extern void fn_8001335C(int, int);
 #pragma scheduling invalid_target
 /* qsort comparator: order records by the primary value at +0x68, breaking ties
  * with the secondary value at +0x6C. */
-int compareEveRecords(void *lhs, void *rhs) {
+/* qsort comparator: order eve records by the primary value at +0x68, breaking ties with the secondary value at +0x6C. */ int compareEveRecords(void *lhs, void *rhs) {
     int rhsPrimary = ((int *)rhs)[0x1A];
     int lhsPrimary = ((int *)lhs)[0x1A];
     if (lhsPrimary == rhsPrimary) {
