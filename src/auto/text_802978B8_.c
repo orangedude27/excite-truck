@@ -58,7 +58,7 @@ void initStaticShadows(void) {
 }
 
 #define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
-void teardownStaticShadows(void) {
+/* Shut down the static-shadow module: release its shadows and clear the listener count. */ void teardownStaticShadows(void) {
     /* Shut down the static-shadow module: release its shadows and clear the listener count. */
     destroyStaticShadows();
     gListenerCount = 0;
