@@ -13,7 +13,7 @@ extern char lbl_8032D338[];
 s32 lbl_8042FBA0[5] = {0};
 static s32 sDtorLink_8042FBB4[3] = {0};
 static s32 sGlobalObj_8042FBC0[3 + 40] = {0};
-extern s32 lbl_8055E1F0;
+extern s32 sUnitDtorRecord;
 extern s32 lbl_8055E1F8;
 extern s32 lbl_8055E1FC;
 extern s32 lbl_8055E20C;
@@ -26,7 +26,7 @@ extern s32 lbl_8055E220[2];
 #pragma scheduling 603
 #pragma opt_propagation off
 void initParamFieldStaticState(void) {
-    fn_8000D838(&lbl_8055E1F0);
+    fn_8000D838(&sUnitDtorRecord);
     lbl_8055E1F8 = 0xFFFF0000;
     lbl_8042FBA0[1] = 0x7B;
     lbl_8042FBA0[0] = 0;
