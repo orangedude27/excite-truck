@@ -1031,7 +1031,7 @@ float GetPlayerSpeed(long playerIndex) {
 #undef sSpeedScaleTable
 }
 #pragma scheduling on
-long GetPlayerEntryFlag(long playerIndex) {
+/* Return flag bit 0 of the player's 0x38-byte draw-list entry (negative index selects the current player). */ long GetPlayerEntryFlag(long playerIndex) {
     /* Return flag bit 0 of the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30)) & 1;
