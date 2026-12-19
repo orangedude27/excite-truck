@@ -1972,13 +1972,13 @@ void initStatBlockFields(s32 arg0) {
 #pragma pop
 #pragma paired_single off
 #pragma scheduling invalid_target
-void makeDescriptorKind5(Struct_801CE670 *out, s32 value1, s32 value2) {
+/* Build a 3-word descriptor with fixed kind tag 5 and the two caller values, for the stat manager's descriptor tables. */ void makeDescriptorKind5(Struct_801CE670 *out, s32 value1, s32 value2) {
     /* Initialize a 3-word descriptor with a fixed kind tag (5) and two caller values. */
-    Struct_801CE670 node;
-    node.field4 = value1;
-    node.field0 = 5;
-    node.field8 = value2;
-    *out = node;
+    Struct_801CE670 desc;
+    desc.field4 = value1;
+    desc.field0 = 5;
+    desc.field8 = value2;
+    *out = desc;
 }
 
 /* No-op stub. */
