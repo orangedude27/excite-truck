@@ -682,7 +682,7 @@ void checkPlayerGroupListValid(void) {
     isCurrentPlayerGroupListValid();
 }
 
-void fn_8027DE6C(void) {
+void initAttractMenuState(void) {
     /* Reset the effect and score state: release cached effect references, rebuild
        the effects for mode 0x130, and refresh the current player's score entry. */
     clearEventPathGroups();

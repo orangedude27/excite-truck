@@ -572,7 +572,7 @@ extern void setIdentSlotName(const char *, int);
 extern s32 getInputNibble(void);
 extern void initLeagueEntry(int, int), runSingleEventSelection(void);
 extern void fn_8025812C(void), fn_8025C054(void), fn_800196FC(void), updateTutorialLevelSize(void);
-extern void fn_8027DE6C(void), startCredits(int,int,int);
+extern void initAttractMenuState(void), startCredits(int,int,int);
 extern void Abend_Panic(const char *, ...);
 extern s32 lbl_802FA38C[5];
 extern char lbl_803432C0[];
@@ -724,7 +724,7 @@ s32 fn_80246AE8(void) {
             case 10: fn_8025812C(); break;
             case 11: fn_8025C054(); break;
             case 12: fn_800196FC(); break;   /* ask for a quit/reset */
-            case 13: updateTutorialLevelSize(); fn_8027DE6C(); break;
+            case 13: updateTutorialLevelSize(); initAttractMenuState(); break;
             case 14: startCredits(1,1,1); break;
             case 15: again = 0; break;       /* back out to the attract screen */
             case 16: case 17: break;         /* nothing bound to these entries */
