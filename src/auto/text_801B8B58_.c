@@ -1,13 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *sFileDtorRecord;
+extern void *sUnitDtorListNode;
 extern int sUnitDtorStateWord;
 extern void fn_8000D838(void*);
-/* Register the static-destructor record at sFileDtorRecord and set its trailing word to 0xffff0000. */
+/* Register the static-destructor record at sUnitDtorListNode and set its trailing word to 0xffff0000. */
 void initUnitDtorRecord(void)
 {
-    fn_8000D838(&sFileDtorRecord);
+    fn_8000D838(&sUnitDtorListNode);
     sUnitDtorStateWord = 0xffff0000;
 }
 
