@@ -4244,7 +4244,7 @@ u8 fn_8006EB80(void) {
 }
 
 #pragma dont_inline on
-void GKI_enableRVL(void) {
+/* BTE SDK GKI_enable (ROM copy): pop the saved interrupt state and restore interrupts. */ void GKI_enableRVL(void) {
     // GKI_enable: leave a critical section by popping the saved interrupt state and restoring interrupts.
     gki_cb.os.int_index--;
     OSRestoreInterrupts(gki_cb.os.int_state[gki_cb.os.int_index]);
