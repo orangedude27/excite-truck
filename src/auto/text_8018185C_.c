@@ -275,7 +275,7 @@ void fn_8018185C(void *arg0, const float *arg1)
 }
 #pragma scheduling on
 
-void fn_801819A0(void *dst, const float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
+void fn_801819A0(void *dst, float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
     float b, a, d, c;
     float values[6];
     float temp;
@@ -537,7 +537,7 @@ extern void carStateFadeColors(int, float);
 #pragma pop
 /* Global-teardown step: run the (currently empty) reset hook, clear the
  * DSP-init flag, and free the physics allocation pools. */
-void fn_80181FC4(void) {
+void teardownAudioAndPhysics(void) {
     fn_8018C510();
     __AXDSPInitCallback_801AFC38();
     destroyVehiclePools();
