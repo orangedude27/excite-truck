@@ -1076,7 +1076,7 @@ void voiceMixerUpdate(void) {
     extern void fn_80031C6C(int);
     extern void SetVoiceMixMode(void *, int);
     extern void spuSetVoiceType(int, int);
-    extern void fn_80033584(void *, void *);
+    extern void axUpdateVoiceParams(void *, void *);
     extern void AXSetVoiceVolumeDelta(void *, void *);
     extern void AXSetVoiceSampleAddress(void *, void *);
     extern void AXSetVoiceAdpcmParams(void *, void *);
@@ -1278,7 +1278,7 @@ void voiceMixerUpdate(void) {
                         sp80[2] = 32767.0f * (f4 * f2);
                         sp80[16] = 32767.0f * (f1 * f0);
                         sp80[12] = 32767.0f * (f4 * f0);
-                        fn_80033584(*(void **)(v + 4), &sp80[0]);
+                        axUpdateVoiceParams(*(void **)(v + 4), &sp80[0]);
                         r16 = VI(0x18);
                         flags |= r16;
                         if (r16 != 0) AXSetVoiceRemoteMixEnable(*(void **)(v + 4), 1);

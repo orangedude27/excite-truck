@@ -25,7 +25,7 @@ void spuSetVoiceType(void *voice, short type) {
 }
 
 #pragma opt_strength_reduction on
-void fn_80033584(void *arg0, void *arg1)
+void axUpdateVoiceParams(void *arg0, void *arg1)
 {
   int state;
   unsigned int flags = 0;

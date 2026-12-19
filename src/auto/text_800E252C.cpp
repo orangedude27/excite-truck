@@ -807,12 +807,14 @@ extern "C" void fn_800E2F84(void *self)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
       }
-      void *node = *((void **) (base + 0x18));
+      void *node;
+      void *voice;
+      node = *((void **) (base + 0x18));
       if (node == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
       }
-      void *voice = ((char *) node) - 0x1A8;
+      voice = ((char *) node) - 0x1A8;
       if (voice == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
@@ -3489,7 +3491,7 @@ done:
 
 extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *, int, int, void *);
 extern "C" void CalcAXPBRMTMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP11_AXPBRMTMIX(void *, int, int, void *);
-extern "C" void fn_80033584(void *, void *);
+extern "C" void axUpdateVoiceParams(void *, void *);
 extern "C" void AXSetVoiceRemoteMixEnable(void *, int);
 extern "C" void fn_80033CD8(void *, void *);
 extern "C" void UpdateAxMix__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
@@ -3505,7 +3507,7 @@ extern "C" void UpdateAxMix__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
         slotIdx = 0;
         while (slotIdx < *((int *)((char *)self + 0x108))) {
             CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(self, rowIdx, slotIdx, axMix);
-            fn_80033584(*((void **)(slot + 0xC)), axMix);
+            axUpdateVoiceParams(*((void **)(slot + 0xC)), axMix);
             if (*((unsigned int *)((char *)self + 0x13C)) <= 1) {
                 AXSetVoiceRemoteMixEnable(*((void **)(slot + 0xC)), 0);
             } else {
