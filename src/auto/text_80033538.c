@@ -27,136 +27,36 @@ void spuSetVoiceType(void *voice, short type) {
 #pragma opt_strength_reduction on
 void fn_80033584(void *arg0, void *arg1)
 {
-  short state;
+  int state;
   unsigned int flags = 0;
   unsigned short *out = (unsigned short *) (((char *) arg0) + 0x14C);
   unsigned short *in = (unsigned short *) arg1;
   unsigned short v;
   state = OSDisableInterrupts();
-  v = in[0]; out[0] = v;
-  if (v)
-  {
-    flags |= 0x1;
-  }
-  {
-    unsigned short *d = out + 1;
-    unsigned short *s = in + 2;
-    v = in[1]; d[0] = v;
-    if (v)
-    {
-      flags |= 0x5;
-    }
-    v = s[0]; d[1] = v;
-    if (v)
-    {
-      flags |= 0x2;
-    }
-    v = s[1]; d[2] = v;
-    if (v)
-    {
-      flags |= 0x6;
-    }
-    v = s[2]; d[3] = v;
-    if (v)
-    {
-      flags |= 0x10000;
-    }
-    v = s[3]; d[4] = v;
-    if (v)
-    {
-      flags |= 0x50000;
-    }
-    v = s[4]; d[5] = v;
-    if (v)
-    {
-      flags |= 0x20000;
-    }
-    v = s[5]; d[6] = v;
-    if (v)
-    {
-      flags |= 0x60000;
-    }
-    v = s[6]; d[7] = v;
-    if (v)
-    {
-      flags |= 0x200000;
-    }
-    v = s[7]; d[8] = v;
-    if (v)
-    {
-      flags |= 0xA00000;
-    }
-    v = s[8]; d[9] = v;
-    if (v)
-    {
-      flags |= 0x400000;
-    }
-    v = s[9]; d[10] = v;
-    if (v)
-    {
-      flags |= 0xC00000;
-    }
-    v = s[10]; d[11] = v;
-    if (v)
-    {
-      flags |= 0x04000000;
-    }
-    v = s[11]; d[12] = v;
-    if (v)
-    {
-      flags |= 0x14000000;
-    }
-    v = s[12]; d[13] = v;
-    if (v)
-    {
-      flags |= 0x08000000;
-    }
-    v = s[13]; d[14] = v;
-    if (v)
-    {
-      flags |= 0x18000000;
-    }
-    v = s[14]; d[15] = v;
-    if (v)
-    {
-      flags |= 0x8;
-    }
-    v = s[15]; d[16] = v;
-    if (v)
-    {
-      flags |= 0x18;
-    }
-    v = s[16]; d[17] = v;
-    if (v)
-    {
-      flags |= 0x80000;
-    }
-    v = s[17]; d[18] = v;
-    if (v)
-    {
-      flags |= 0x180000;
-    }
-    v = s[18]; d[19] = v;
-    if (v)
-    {
-      flags |= 0x01000000;
-    }
-    v = s[19]; d[20] = v;
-    if (v)
-    {
-      flags |= 0x03000000;
-    }
-    v = s[20]; d[21] = v;
-    if (v)
-    {
-      flags |= 0x20000000;
-    }
-    v = s[21]; d[22] = v;
-    if (v)
-    {
-      flags |= 0x60000000;
-    }
-  }
+  v = *in++; *out++ = v; if (v) flags |= 0x1;
+  v = *in++; *out++ = v; if (v) flags |= 0x5;
+  v = *in++; *out++ = v; if (v) flags |= 0x2;
+  v = *in++; *out++ = v; if (v) flags |= 0x6;
+  v = *in++; *out++ = v; if (v) flags |= 0x10000;
+  v = *in++; *out++ = v; if (v) flags |= 0x50000;
+  v = *in++; *out++ = v; if (v) flags |= 0x20000;
+  v = *in++; *out++ = v; if (v) flags |= 0x60000;
+  v = *in++; *out++ = v; if (v) flags |= 0x200000;
+  v = *in++; *out++ = v; if (v) flags |= 0xA00000;
+  v = *in++; *out++ = v; if (v) flags |= 0x400000;
+  v = *in++; *out++ = v; if (v) flags |= 0xC00000;
+  v = *in++; *out++ = v; if (v) flags |= 0x04000000;
+  v = *in++; *out++ = v; if (v) flags |= 0x14000000;
+  v = *in++; *out++ = v; if (v) flags |= 0x08000000;
+  v = *in++; *out++ = v; if (v) flags |= 0x18000000;
+  v = *in++; *out++ = v; if (v) flags |= 0x8;
+  v = *in++; *out++ = v; if (v) flags |= 0x18;
+  v = *in++; *out++ = v; if (v) flags |= 0x80000;
+  v = *in++; *out++ = v; if (v) flags |= 0x180000;
+  v = *in++; *out++ = v; if (v) flags |= 0x01000000;
+  v = *in++; *out++ = v; if (v) flags |= 0x03000000;
+  v = *in++; *out++ = v; if (v) flags |= 0x20000000;
+  v = *in++; *out++ = v; if (v) flags |= 0x60000000;
   *((unsigned int *) (((char *) arg0) + 0x144)) = flags;
   *((unsigned int *) (((char *) arg0) + 0x1C)) |= 0x12;
   OSRestoreInterrupts(state);
