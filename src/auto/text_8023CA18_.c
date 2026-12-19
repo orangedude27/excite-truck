@@ -71,7 +71,7 @@ void initSoundOptions(void) {
 #undef OPTIONS_SECTION_SOUND
 }
 #pragma pop
-s32 loadSoundOptions(void) {
+/* Sound-options init handler: fills the defaults of the [SOUND] (section 4) options block, then loads every sound option into its global. */ s32 loadSoundOptions(void) {
     // Initializes sound options: parses the [SOUND] (section 4) block of the BOPT options file
     // (warning if it fails), then registers the sound debug variables.
 #define OPTIONS_SECTION_SOUND 4
