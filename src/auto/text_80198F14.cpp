@@ -4236,7 +4236,7 @@ extern "C" void* initCapsuleShape(void* shape, void* owner, s32 byteSwap) {
 #pragma pop
 extern f32 s_floatZero, lbl_805622D4, s_floatOne;
 #pragma use_lmw_stmw off
-extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg4)
+extern "C" s32 intersectRayCapsule(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg4)
 {
   f32 t0 = s_floatZero;
   f32 t1 = s_floatZero;
@@ -5756,8 +5756,8 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
   s32 i = 0;
   u32 t0 = ((u32 *) m0)[9];
   u32 t1 = ((u32 *) m0)[10];
-  ((u32 *) pos)[0] = t0;
   ((u32 *) pos)[1] = t1;
+  ((u32 *) pos)[0] = t0;
   ((u32 *) pos)[2] = ((u32 *) m0)[11];
   for (; i < *((s32 *) (((u8 *) arg0) + 0xBC)); entry += 4, i++)
   {
