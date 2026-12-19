@@ -357,7 +357,7 @@ int setStringOption(int section, int key, char *valueStr) {
 }
 #pragma push
 #pragma scheduling 603
-int fn_80133780(const void *arg0, const void *arg1) {
+int compareOptionEntries(const void *arg0, const void *arg1) {
     const OptionEntry *a = (const OptionEntry *)arg0;
     const OptionEntry *b = (const OptionEntry *)arg1;
     int result = a->section - b->section;
@@ -372,12 +372,12 @@ int fn_80133780(const void *arg0, const void *arg1) {
 }
 #pragma pop
 extern void qsort(void *, int, int, int (*)(const void *, const void *));
-int fn_80133780(const void *, const void *);
+int compareOptionEntries(const void *, const void *);
 #pragma scheduling invalid_target
 void fn_801337C8(void) {
     /* Sort the options table's entries in place by section, then by key. */
     OptionTable *table = (OptionTable *)optionsTable;
-    qsort(table->entries, table->count, sizeof(OptionEntry), fn_80133780);
+    qsort(table->entries, table->count, sizeof(OptionEntry), compareOptionEntries);
 }
 #pragma scheduling on
 __declspec(section ".data") extern int __current_locale;
@@ -435,13 +435,17 @@ check_invalid:
 
 #pragma dont_inline on
 int optionStringToInt(const char *arg0) {
-    char *p = skipLeadingWhitespace((char *)arg0);
+int __repair_literal;
+
+    const char *p = skipLeadingWhitespace((char *)arg0);
     int isnum = 0;
     int isDigit;
     int c = (signed char)*p;
     int ctypeTable;
+__repair_literal = 0;
 
-    if (c < 0) goto set_invalid;
+
+    if (c < __repair_literal) goto set_invalid;
     if (c < 0x100) goto check_invalid;
 set_invalid:
     isnum = 1;
@@ -449,7 +453,7 @@ check_invalid:
     if (isnum != 0)
         isDigit = 0;
     else {
-        isDigit = *(unsigned short *)(*(int *)((ctypeTable = *(int *)((char *)&__current_locale + 0x38)) + 8) + (c << 1)) & 8;
+        isDigit = *(unsigned short *)((c << 1) + *(int *)((ctypeTable = *(int *)((char *)&__current_locale + 0x38)) + 8)) & 8;
     }
     if (isDigit != 0 || *p == '-')
         return atoi(p);
@@ -458,8 +462,8 @@ check_invalid:
 
 extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
-#pragma scheduling invalid_target
-#pragma dont_inline on
+#pragma push
+#pragma opt_lifetimes off
 float optionStringToFloat(const char *arg0)
 {
   char *p = skipLeadingWhitespace((char *) arg0);
@@ -489,7 +493,6 @@ float optionStringToFloat(const char *arg0)
 
   }
 
-
   lookup:
   {
     int table = *((int *) (((char *) (&__current_locale)) + 0x38));
@@ -504,7 +507,7 @@ float optionStringToFloat(const char *arg0)
 
   return (float) ((unsigned int) optionStringToBool(p));
 }
-#pragma opt_propagation off
+#pragma pop
 /* Read one line from the text at *srcPtr into dst for readOptionsFile's BOPT parser: skip leading whitespace (ctype table bit 0x100), copy up to dstCapacity-1 bytes until CR/LF, NUL-terminate, advance the source cursor, and return whether any bytes were copied. */
 /* Skip leading whitespace in the text at *srcPtr, copy up to dstCapacity-1 bytes until CR/LF into dst (NUL-terminated), advance the source cursor, and return whether any bytes were copied. */ int readOptionLine(char **srcPtr, int srcRemaining, char *dst, int dstCapacity) {
     char *src;
@@ -729,7 +732,11 @@ check:
     }
     return 0;
 }
-#pragma peephole on
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_propagation on
+#pragma scheduling on
+#pragma use_lmw_stmw off
 int removeOptionEntry(int value) {
     int idx = 0;
     int *p;
@@ -750,6 +757,7 @@ check:
     p = (int *)optionsTable;
     if (idx < p[1]) goto loop;
 }
+#pragma pop
 extern char lbl_8042F558[], lbl_8032BAC8[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
