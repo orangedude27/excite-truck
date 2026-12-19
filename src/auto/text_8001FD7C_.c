@@ -1172,7 +1172,7 @@ extern int getStatValueIndex(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
 #pragma dont_inline on
 /* True while the tips/results overlay is being shown and is not paused. */
-int isTipsOverlayShown(void) {
+/* True while the tips overlay is being shown and not paused. */ int isTipsOverlayShown(void) {
     int active = 0;
     if (OVERLAY_ON) {
         if (!OVERLAY_PAUSED) active = 1;
