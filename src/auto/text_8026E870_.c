@@ -46,7 +46,7 @@ extern s32 lbl_8049A208[];
 extern s32 fn_8026F408(s32);
 extern f32 QueryGroundHeightAtXZ(void *, f32, f32);
 extern s32 raycastGroundDown(Vec *, f32 *, s32, s32, s32, f32, f32);
-extern f32 fn_8026A520(s32);
+extern f32 Camera_GetTimer(s32);
 extern f32 cameraPitchCurveTable[];
 extern f32 cameraPitchLimit;
 extern f32 pitchCosScaleQuarter;
@@ -491,7 +491,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
             f4_1 = f4_1 < f0 ? f4_1 : f0;
             entry[1] = f4_1;
         }
-        if ((f32)(unsigned int)(fn_8026A520(*(s32 *)((char *)sub + 0x1EC)) > floatZeroConst) != floatZeroConst) {
+        if ((f32)(unsigned int)(Camera_GetTimer(*(s32 *)((char *)sub + 0x1EC)) > floatZeroConst) != floatZeroConst) {
             f1_2 = lbl_80563E9C + entry[3];
             f1_3 = f1_2 < floatOneConst ? f1_2 : floatOneConst;
             entry[3] = f1_3;

@@ -119,7 +119,7 @@ typedef struct Camera {
 #define sCameras          lbl_80499080 /* Camera[CAMERA_COUNT] */
 /* Eight countdown timers, one per camera slot: ticked down to zero every frame
  * by fn_802678E8, restarted to HALF_SECOND by Camera_SetTimerToHalf and read back through
- * the bounds-checked fn_8026A520.  Camera_ResetSlots clears them all to 0.0f. */
+ * the bounds-checked Camera_GetTimer.  Camera_ResetSlots clears them all to 0.0f. */
 #define sCameraTimers     lbl_80499980
 #define FLOAT_ZERO        lbl_80563C20 /* 0.0f */
 #define FLOAT_ONE         lbl_80563C2C /* 1.0f */
@@ -2689,7 +2689,7 @@ void fn_8026A51C(void) {
 }
 
 /* Return the crash-volume timer for the given camera index, or 0.0 when the index is out of range. */
-float fn_8026A520(int cameraIndex) {
+float Camera_GetTimer(int cameraIndex) {
     if (cameraIndex >= 0 && (unsigned int)cameraIndex < 8U) {
         return lbl_80499980[cameraIndex];
     }
