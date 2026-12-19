@@ -3738,18 +3738,20 @@ check:
     }
 }
 
-extern "C" void guiComponentInit(void *object) {
-    /* Clear the bytes at +4..+0xB and the flag at +0x18 of the object. */
-    u8 *bytes = (u8 *)object;
-    bytes[0x18] = 0;
-    bytes[4] = 0;
-    bytes[5] = 0;
-    bytes[6] = 0;
-    bytes[7] = 0;
-    bytes[8] = 0;
-    bytes[9] = 0;
-    bytes[0xA] = 0;
-    bytes[0xB] = 0;
+extern "C" void guiComponentInit(void *component) {
+    /* homebutton::gui::Component::init(): reset the dragging flag (mbDragging at
+       +0x18) and clear the eight per-point "pointed" flags (mabPointed[0..7],
+       +0x04..+0x0B) that the pad-point event handling sets. */
+    GuiComponentState *self = (GuiComponentState *)component;
+    self->dragging = 0;
+    self->pointed[0] = 0;
+    self->pointed[1] = 0;
+    self->pointed[2] = 0;
+    self->pointed[3] = 0;
+    self->pointed[4] = 0;
+    self->pointed[5] = 0;
+    self->pointed[6] = 0;
+    self->pointed[7] = 0;
 }
 
 /* Register a GUI component with this manager and append its list node (allocated via manager allocator or fallback). */
