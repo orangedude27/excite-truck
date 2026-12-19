@@ -43,4 +43,4 @@ void fn_8000829C(void) {
     initLocalizedMessage(dst + 0x9E, src + 0x7A);
     initLocalizedMessage(dst + 0xA1, src + 0x7F);
 }
-#pragma scheduling reset
+#pragma pop
