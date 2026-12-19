@@ -74,7 +74,9 @@ extern char lbl_8034D098[];
 #define FileCdVTable lbl_8034D098        /* FileCd's vtable */
 extern void DVDInit(void);
 extern void OSReport(const char *, ...);
-extern unsigned char fdoPool[0x10 * 0x91];
+#define FDO_POOL_SLOTS 0x10   /* number of DVD file nodes the pool holds */
+#define FDO_NODE_STRIDE 0x91  /* one node: used flag byte + FileDisk body */
+extern unsigned char fdoPool[FDO_POOL_SLOTS * FDO_NODE_STRIDE];
 extern unsigned int lbl_8055D1B4;
 extern unsigned int lbl_8055D1B8;
 #define fdoPoolName lbl_8055D1B4    /* "fdo": the node pool FileDisk_allocNode hands out */
