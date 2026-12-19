@@ -4502,7 +4502,7 @@ void hcisu_h2_send_msg_now(u8 *queue, s32 arg1)
 #pragma pop
 /* Initialize the HCI-H2 USB transport control block: clear its state and counter
    bytes, then store the USB device id, endpoint and pending receive byte count. */
-void fn_8006F18C(u8 deviceId, u8 endpoint, u16 pendingBytes) {
+void hcisuH2Init(u8 deviceId, u8 endpoint, u16 pendingBytes) {
     hcisu_h2_cb_t *cb = &hcisu_h2_cb;
     cb->pad[0x1E] = 0;
     cb->pad[0x1A] = 0;
