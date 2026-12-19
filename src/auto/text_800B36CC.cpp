@@ -12288,7 +12288,7 @@ extern "C" void vfFileAlarmCloseHandler(OSAlarm *alarm, OSContext *ctx) {
 }
 
 extern "C" void* VFiPFFILE_GetFileInfo(void*, void*);
-extern "C" void fn_800B7504(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void vfGetFileInfoAlarm(OSAlarm *alarm, OSContext *ctx) {
     /* File-thread alarm callback: retrieve info for the file object carried in
        `alarm` into `ctx` (the info buffer), then fold the result into
        vfStatusToMask's 0/-1 status mask. */
@@ -12550,7 +12550,7 @@ extern "C" s32 vfCloseFile(void) {
 
 extern "C" s32 vfGetFileInfo(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B7504)();
+    s32 value = ((s32 (*)(void))vfGetFileInfoAlarm)();
     return (-value | value) >> 31;
 }
 
