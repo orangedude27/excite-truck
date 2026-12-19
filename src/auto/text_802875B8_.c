@@ -1,5 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern void fn_80287D70(void *, int, int);
+extern void loadCarEffectItems(void *, int, int);
 extern int isResourceRegistered(const char *);
 extern int getValueFile(const char *);
 extern int sprintf(char *, const char *, ...);
@@ -552,12 +552,12 @@ void loadCarEffectEntry(int effectEntry, void *carName, int effectId, int flags)
     if (isResourceRegistered(path) != 0) {
         *(void **)effectEntry = (void *)getValueFile(path);
     }
-    fn_80287D70((void *)effectEntry, effectId, flags);
+    loadCarEffectItems((void *)effectEntry, effectId, flags);
 }
 #pragma dont_inline reset
   
   #pragma scheduling invalid_target
-void fn_80287D70(void *arg0, int arg1, int arg2) {
+void loadCarEffectItems(void *arg0, int arg1, int arg2) {
     char name[0x20];
     const char *format;
 
@@ -579,7 +579,7 @@ void fn_80287D70(void *arg0, int arg1, int arg2) {
 extern void copyLookupName(void *, s32, s32);
 extern s32 isResourceRegistered(const char *);
 extern s32 getValueFile(const char *);
-extern void fn_80287D70(void *, s32, s32);
+extern void loadCarEffectItems(void *, s32, s32);
 extern int sprintf(char *, const char *, ...);
 extern const char lbl_80348A40[];
 extern const char lbl_80348A30[];
