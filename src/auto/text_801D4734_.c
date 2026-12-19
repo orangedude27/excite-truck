@@ -4337,7 +4337,7 @@ int fn_801D8EFC(void *object) {
 
 /* Starts a ready timed cue: switches its state from READY to RUNNING and stamps
  * the current game time (sCurrentGameTime) as its start time. Returns 1 if it started. */
-int fn_801D8F04(void *cue) {
+int startTriggerCue(void *cue) {
     if (*(int *)((char *)cue + 4) == TIMED_EFFECT_READY) {
         *(int *)((char *)cue + 4) = TIMED_EFFECT_RUNNING;
         *(float *)((char *)cue + 0x20) = sCurrentGameTime;
