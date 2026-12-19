@@ -2115,7 +2115,7 @@ void enableNearestIndexDebugMenu(void) {
     sTextFieldFlag = 1;
     sMenuAction = showNearestObjectIndex;
 }
-void selectDebugCurveMode2(void) {
+/* Enter debug text/menu mode and select debug curve mode 2 (end-point/loop path). */ void selectDebugCurveMode2(void) {
     /* Enter debug text/menu mode and select debug curve mode 2 (end-point/loop path). */
     enableNearestIndexDebugMenu();
     sDebugCurveMode = 2;
