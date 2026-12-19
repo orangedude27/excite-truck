@@ -178,7 +178,7 @@ extern "C" void initUiWidgetFields(void *, s32, s32, s32, s32, s32);
 extern "C" s32 drawOverlayQuad(s32);
 extern "C" s32 updateOverlayQuadFrame(s32);
 
-class Fn80229AE4Dispatch {
+class WidgetNotifyTarget {
 public:
     virtual void v0();
     virtual void v1();
@@ -186,6 +186,7 @@ public:
     virtual void v3();
     virtual void Call(s32, s32, s32, s32);
 };
+typedef WidgetNotifyTarget Fn80229AE4Dispatch;
 
 class Fn80229A94Dispatch {
 public:
