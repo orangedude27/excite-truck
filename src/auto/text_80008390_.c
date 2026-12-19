@@ -67,7 +67,7 @@ extern void fn_80179588(void);
 extern void restartPhysicsFade(void);
 extern s32 fn_8026DDD0(void);
 extern s32 fn_801CB8FC(void);
-extern void fn_80007210(void);
+extern void resetHudState(void);
 extern void setPlayerSlotState(s32, s32);
 extern s32 isFrameLimitReached(void);
 extern void __AXDSPInitCallback_801769E0(void);
@@ -835,7 +835,7 @@ void fn_80009534(void) {
         goto skip16;
     var16 = 1;
 skip16:
-    fn_80007210();
+    resetHudState();
     setPlayerSlotState(0, 0);
     KERNEL_GetTimeMs();
     p28 = lbl_8034F44C;

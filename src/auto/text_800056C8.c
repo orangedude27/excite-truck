@@ -1497,7 +1497,7 @@ extern "C" void resetSessionModeFlags(void);
  * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; resetHudPaneStates resets the six
  * screen managers, resetMessageState the message/text state and resetSessionModeFlags the session's mode
  * flags.  Called once startup finishes (startupGameManagers), on a mode change (fn_8000AEC4) and
- * from fn_80007210.
+ * from resetHudState.
  */
 extern "C" void resetHudOverlays(void) {
     class Overlay {
@@ -1547,7 +1547,7 @@ extern "C" void resetHudOverlays(void) {
 #pragma cplusplus reset
 /* Reset the HUD: rebuild every overlay's initial state, then rebase the HUD
  * frame timer to the current millisecond tick so the next frame delta is small. */
-void fn_80007210(void) {
+void resetHudState(void) {
 #define ResetOverlays resetHudOverlays
 #define GetCurrentTimeMs KERNEL_GetTimeMs
 #define hudFrameTimerBase hudFrameTickMs
