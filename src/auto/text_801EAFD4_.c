@@ -128,7 +128,7 @@ extern void mrModelFixupResource(void *, void *, u8, u8, u8, u8, u8, u8);
 extern char lbl_80339F6C[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_801EB13C(void *arg0, s32 arg1) {
+void fixupSimpleModelResource(void *arg0, s32 arg1) {
 #define SWAP32(p, a, b) { a = (p)[0]; (p)[0] = (p)[3]; (p)[3] = a; b = (p)[1]; (p)[1] = (p)[2]; (p)[2] = b; }
     u8 *v = (u8 *)arg0;
     u8 a0, a1, a2, a3, b0, b1, b2, b3;
@@ -159,7 +159,7 @@ void fn_801EB13C(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void applyWordRelocation(void *, s32);
 extern "C" void applyFieldRelocation(void *, s32);
-extern "C" void fn_801EB13C(void *, s32);
+extern "C" void fixupSimpleModelResource(void *, s32);
 extern "C" s32 isKnownModelType(s32);
 extern "C" s32 getCachedModelSystem(void *);
 extern "C" void Abend_Panic(const char *, ...);
@@ -319,7 +319,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             byteB = modelData[2];
             modelData[1] = byteB;
             modelData[2] = byteA;
-            fn_801EB13C((void *)*(u32 *)NODE->data, byteA);
+            fixupSimpleModelResource((void *)*(u32 *)NODE->data, byteA);
             if (*(s32 *)(*(s32 *)((u8 *)*(volatile s32 *)NODE->data + 8)) <= 0) {
                 *(s32 *)NODE->data = zero;
             }
