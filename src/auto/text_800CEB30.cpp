@@ -477,6 +477,16 @@ extern "C" s32 sdCommandAsyncComplete(s32, void *);
   };
   }
   }
+/* The state homebutton::gui::Component::init() resets, laid out as in
+   include/rvl_sdk/RVL_SDK/revolution/hbm/homebutton/HBMGUIManager.hpp:
+   the eight per-pad-point "pointed" flags and the dragging flag. */
+typedef struct {
+    u8 vtable[4];   /* 0x00 Interface vtable */
+    u8 pointed[8];  /* 0x04 bool mabPointed[8] */
+    u8 dragPos[12]; /* 0x0C Vec mDragStartPos */
+    u8 dragging;    /* 0x18 bool mbDragging */
+} GuiComponentState;
+
 extern "C" void getVolumeByPath(s32 arg0);
 extern "C" s32 vfUpdateMountState(void *);
 extern "C" void vfLockRelease(void *arg0);
