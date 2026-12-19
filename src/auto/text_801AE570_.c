@@ -17,6 +17,6 @@ void initRaceResultModule(void) {
      * whose code starts at fn_801AE600: chain this module's static-destructor
      * record onto the global list, then set the module's state word to the
      * 0xFFFF0000 "nothing set yet" sentinel. */
-    linkStaticDtorRecord(&gRaceResultDtorRecord);
+    fn_8000D838(&gRaceResultDtorRecord);
     gRaceResultStateWord = 0xFFFF0000;
 }
