@@ -390,7 +390,7 @@ void fn_801EB6A4(void) {
 #pragma scheduling invalid_target
 extern "C" s32 mrModelCreateInstance(const char *, s32, s32, s32);
 extern "C" void mrModelRegisterTextures(s32);
-extern "C" char lbl_80339FD4[];
+extern "C" char sUnexpectedDisplayNodeType[];
 extern "C" s32 sGrafResName;
 extern "C" void initDisplayList(s32 arg0) {
     struct FirstDispatch {
@@ -460,7 +460,7 @@ state4:
         }
         goto next;
 error:
-        Abend_Panic(lbl_80339FD4, type);
+        Abend_Panic(sUnexpectedDisplayNodeType, type);
 next:
         node = (s32 *)node[1];
     }
