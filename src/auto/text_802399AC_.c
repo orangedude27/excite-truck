@@ -14,7 +14,7 @@ extern s32 fn_80128668();
 extern s32 freeNewArrayBlock(s32);
 #pragma push
 #pragma small_data off
-extern char lbl_80340B58[];
+extern char sUIOptionsMessages[];
 #pragma pop
 extern s32 isCurrentPlayerSecondaryListValid(s32);
 extern s32 setActiveWindowMenuIndex(void *);
@@ -133,13 +133,13 @@ void fn_80239AC0(void)
         vals[10] = (s32)&lbl_8055B860; vals[11] = 6; vals[12] = 0; vals[13] = -1; vals[14] = 0x1b;
         vals[15] = (s32)&lbl_8055BACC; vals[16] = 0; vals[17] = 0; vals[18] = 0; vals[19] = 0;
         vals[20] = (s32)&lbl_8055BAD4; vals[21] = 0; vals[22] = 0; vals[23] = 8; vals[24] = 0;
-        vals[25] = (s32)(lbl_80340B58 + 0x2c); vals[26] = 0; vals[27] = 0; vals[28] = 3; vals[29] = 0;
+        vals[25] = (s32)(sUIOptionsMessages + 0x2c); vals[26] = 0; vals[27] = 0; vals[28] = 3; vals[29] = 0;
         vals[30] = (s32)&lbl_8055BADC; vals[31] = 0; vals[32] = 0; vals[33] = 0xa; vals[34] = 0;
-        vals[35] = (s32)(lbl_80340B58 + 0x38); vals[36] = 0; vals[37] = 0; vals[38] = 0xb; vals[39] = 0;
+        vals[35] = (s32)(sUIOptionsMessages + 0x38); vals[36] = 0; vals[37] = 0; vals[38] = 0xb; vals[39] = 0;
         vals[40] = (s32)&lbl_8055BAE8; vals[41] = 0; vals[42] = 0; vals[43] = 0x10; vals[44] = 0;
-        vals[45] = (s32)(lbl_80340B58 + 0x44); vals[46] = 0; vals[47] = 0; vals[48] = 4; vals[49] = 0;
-        vals[50] = (s32)(lbl_80340B58 + 0x50); vals[51] = 0; vals[52] = 0; vals[53] = 5; vals[54] = 0;
-        vals[55] = (s32)(lbl_80340B58 + 0x60); vals[56] = 0; vals[57] = (s32)confirmEraseData; vals[58] = 6; vals[59] = 0;
+        vals[45] = (s32)(sUIOptionsMessages + 0x44); vals[46] = 0; vals[47] = 0; vals[48] = 4; vals[49] = 0;
+        vals[50] = (s32)(sUIOptionsMessages + 0x50); vals[51] = 0; vals[52] = 0; vals[53] = 5; vals[54] = 0;
+        vals[55] = (s32)(sUIOptionsMessages + 0x60); vals[56] = 0; vals[57] = (s32)confirmEraseData; vals[58] = 6; vals[59] = 0;
         vals[60] = (s32)&lbl_8055BAF0; vals[61] = 0; vals[62] = 0; vals[63] = 0xc; vals[64] = 0;
         vals[65] = (s32)&lbl_8055BAF8; vals[66] = 0; vals[67] = 0; vals[68] = 0xd; vals[69] = 0;
         vals[70] = (s32)&lbl_8055BAB8; vals[71] = 8; vals[72] = (s32)uiAnimeScriptGetSetValue; vals[73] = 2; vals[74] = 0;
@@ -199,7 +199,7 @@ void fn_80239AC0(void)
         case 16:
             break;
         default:
-            Abend_Panic(lbl_80340B58 + 0x6c);
+            Abend_Panic(sUIOptionsMessages + 0x6c);
             break;
         }
         if (done) {
@@ -366,7 +366,7 @@ void fn_80239F74(void) {
     extern f32 lbl_80563734;
     Frame s;
     s32 *p;
-    char * const base = lbl_80340B58;
+    char * const base = sUIOptionsMessages;
     s32 * const g = gStateWords4;
     s32 a, b, c, t, rv, r, flag;
 
@@ -1371,7 +1371,7 @@ s32 confirmEraseData(s32 arg0) {
     if (flag1D) {
         hideActiveWindowGroup(0x1d);
     }
-    result = showConfirmDialog(((s32 (*)(s32))getIdentSlotName)(getCurrentIdentSlot()), getLocalizedText(lbl_80340B58), 0);
+    result = showConfirmDialog(((s32 (*)(s32))getIdentSlotName)(getCurrentIdentSlot()), getLocalizedText(sUIOptionsMessages), 0);
     if (flag1D) {
         showActiveWindowGroup(0x1d);
     }
