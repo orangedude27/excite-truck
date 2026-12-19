@@ -146,7 +146,7 @@ check:
     initCarStateEntries();
 }
 #pragma pop
-void freeCarStateTable(void) {
+/* Free the "cs_block" carstate table back to the ring-buffer heap and clear the global. */ void freeCarStateTable(void) {
     // Free the carstate block ("cs_block") held in gCarStateTable back to the
     // ring-buffer heap via freeNewArrayBlock, then clear the global pointer.
     freeNewArrayBlock((s32)gCarStateTable);
