@@ -372,7 +372,7 @@ int fn_80270EC4(void *arg0, int arg1)
       count = 0;
       __block_byteOffset = 0;
       i = 0;
-      while (i < cameraSlotCount)
+      while (i < (*((volatile int *) (&cameraSlotCount))))
       {
         if (category == getCameraSlotCategory(*((int *) ((*((char **) record)) + 0x5C))))
         {
@@ -398,13 +398,15 @@ int fn_80270EC4(void *arg0, int arg1)
       {
         int j;
         int last;
+        struct SortEntry *p;
         qsort(entries, count, 8, (int (*)(const void *, const void *)) compareCameraSlotsByValue);
+        p = entries;
         last = count - 1;
         {
           float threshold = *((float *) ((((char *) (*((void **) (((char *) arg0) + 0x2C)))) + groupOffset) + 8));
-          for (j = 0; j < last; j++)
+          for (j = 0; j < last; j++, p++)
           {
-            smoothAdjacentCameraSlots(&entries[j], &entries[j + 1], threshold);
+            smoothAdjacentCameraSlots(p, &entries[j + 1], threshold);
           }
 
           smoothAdjacentCameraSlots(&entries[last], &entries[0], threshold);
@@ -644,7 +646,7 @@ extern f32 lbl_80563F4C;
 #pragma opt_propagation off
 /* Convert the three angles (degrees) in effect at +0xC/+0x10/+0x14 to radians
    by multiplying with lbl_80563F4C (pi/180), and store them to out[0..2]. */
-void fn_802715C4(void *out, void *effect)
+void convertEffectAnglesToRadians(void *out, void *effect)
 {
   f32 scale, degX, degY, degZ;
   f32 radZ, radY, radX;
@@ -987,7 +989,7 @@ float __repair_r_1;
         {
           float tmp[3];
           float f = getClampedEffectAngleRadians(e);
-          fn_802715C4(tmp, e);
+          convertEffectAnglesToRadians(tmp, e);
           fn_80266A0C(o, tmp, e, f);
           break;
         }
@@ -996,7 +998,7 @@ float __repair_r_1;
         {
           float tmp[3];
           float f = getClampedEffectAngleRadians(e);
-          fn_802715C4(tmp, e);
+          convertEffectAnglesToRadians(tmp, e);
           fn_80274F74(o, tmp, f);
           break;
         }
