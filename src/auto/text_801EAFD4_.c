@@ -28,7 +28,7 @@ extern f32 lbl_80562E6C;
 extern void *getResourceData(s32, u32 *, void *, void *, u8 *);
 extern s32 isResourceRegistered(void *);
 extern s32 findMRJTItemValue(void *, f32 **);
-extern void fn_801EB6A8(s32);
+extern void initDisplayList(s32);
 extern void fn_802CDDC8(void *, s32);
 extern void Abend_Panic(const char *, ...);
 extern void initWorldGridWaterFallback(void);
@@ -392,7 +392,7 @@ extern "C" s32 mrModelCreateInstance(const char *, s32, s32, s32);
 extern "C" void mrModelRegisterTextures(s32);
 extern "C" char lbl_80339FD4[];
 extern "C" s32 lbl_8055AFC0;
-extern "C" void fn_801EB6A8(s32 arg0) {
+extern "C" void initDisplayList(s32 arg0) {
     struct FirstDispatch {
         virtual void unused0();
         virtual void unused1();
@@ -436,14 +436,14 @@ state0:
         item = node;
         i = 0;
         while (i < node[5]) {
-            fn_801EB6A8(item[7]);
+            initDisplayList(item[7]);
             item += 2;
             i++;
         }
         goto next;
 state_special:
         fn_801EAFD4(node);
-        fn_801EB6A8(node[2]);
+        initDisplayList(node[2]);
         goto next;
 state4:
         child = (s32 *)node[2];
@@ -612,7 +612,7 @@ void fn_801EB968(void) {
         fn_802CDDC8((void *)gEBContext[1], gEBContext[1]);
         fn_802CDDC8((void *)gEBContext[2], gEBContext[2]);
     }
-    fn_801EB6A8(*gEBContext);
+    initDisplayList(*gEBContext);
     ((void (*)(void))initCachedSubsystems)();
     goto common;
 
