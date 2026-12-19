@@ -6447,8 +6447,8 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
     return arg0;
 }
 #pragma pop
+/* Static initializer: load the "track.msh" mesh resource and cache its handle in trackMesh. */
 extern "C" void initTrackMesh(void) {
-    /* Static initializer: load the "track.msh" mesh resource and cache its pointer in trackMesh. */
     trackMesh = loadTrackMesh(&trackMeshResourceName[0]);
 }
 #pragma pop
