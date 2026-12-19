@@ -416,7 +416,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
     #define childPathFmt   lbl_8055D294 /* "%s/%s" */
     #define mp3Extension   lbl_8055D29C /* ".mp3" */
     extern void boundedSprintf(char *, long, const char *, ...);
-    extern int fn_800B7C90(char *, int, char *);
+    extern int vfFindFirstFile(char *, int, char *);
     extern int fn_800B7CBC(char *);
     extern char *gameStrrchr(char *, int);
     extern int strcmp(const char *, const char *);
@@ -436,7 +436,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
     int result;
 
     boundedSprintf(pattern, 0x100, &findPatternFmt, (char *)dirPath);
-    result = fn_800B7C90(pattern, 0x71, findData);
+    result = vfFindFirstFile(pattern, 0x71, findData);
     if (result == 0) {
         baseName = findData + 0x22D;
         do {

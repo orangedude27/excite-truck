@@ -3025,7 +3025,7 @@ extern "C" void fn_800B7C60(void) {
     return (-status | status) >> 31;
 }
 
-extern "C" s32 fn_800B7C90(void) {
+extern "C" s32 vfFindFirstFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
     s32 value = ((s32 (*)(void))findFirstFileByPath)();
     return (-value | value) >> 31;
