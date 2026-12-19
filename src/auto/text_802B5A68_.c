@@ -2033,13 +2033,13 @@ void fn_802B83CC(void) {
     }
 }
 /* Rescale the UI state's X and Y fields from the live framebuffer resolution to the fixed 640x480 reference grid. */
-void scaleDebugInputToReferenceResolution(void *state) {
+/* Rescale the input state's X/Y fields from the live framebuffer resolution to the fixed 640x480 reference grid. */ void scaleDebugInputToReferenceResolution(void *inputState) {
 #define REF_WIDTH  0x280
 #define REF_HEIGHT 0x1E0
 #define CUR_FB_WIDTH  sScreenWidth
 #define CUR_FB_HEIGHT sScreenHeight
-    *(s32 *)((u8 *)state + 4) = (*(s32 *)((u8 *)state + 4) * REF_WIDTH) / CUR_FB_WIDTH;
-    *(s32 *)((u8 *)state + 8) = (*(s32 *)((u8 *)state + 8) * REF_HEIGHT) / CUR_FB_HEIGHT;
+    *(s32 *)((u8 *)inputState + 4) = (*(s32 *)((u8 *)inputState + 4) * REF_WIDTH) / CUR_FB_WIDTH;
+    *(s32 *)((u8 *)inputState + 8) = (*(s32 *)((u8 *)inputState + 8) * REF_HEIGHT) / CUR_FB_HEIGHT;
 #undef CUR_FB_HEIGHT
 #undef CUR_FB_WIDTH
 #undef REF_HEIGHT
