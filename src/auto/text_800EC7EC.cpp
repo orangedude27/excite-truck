@@ -1289,19 +1289,20 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800ECB38(void *self, 
 }
 
 #pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 #pragma opt_common_subs off
 extern "C" s32 fn_800ECB90(void *arg0, s32 arg1) {
-    extern u8 sSndMemorySoundArchiveCpp[];
     extern void Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv(void *, const void *);
     extern void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(void *, s32);
     extern void SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
     extern void SetStringChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);
-    const char *file = (const char *)sSndMemorySoundArchiveCpp;
     if (arg1 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x43, file + 0x1C);
+        Panic__Q26nw4hbm2dbFPCciPCce("snd_MemorySoundArchive.cpp", 0x43, "NW4HBM:Pointer must not be NULL (soundArchiveData)");
     }
     if (((u32)arg1 & 3) != 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(&file[0x50] - 0x50, 0x44, file + 0x50, arg1);
+        Panic__Q26nw4hbm2dbFPCciPCce("snd_MemorySoundArchive.cpp", 0x44, "NW4HBM:Alignment Error(0x%x)\nsoundArchiveData must be aligned to 4 bytes boundary.", arg1);
     }
     Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv((u8 *)arg0 + 0x10C, (const void *)arg1);
     detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(arg0, (s32)((u8 *)arg0 + 0x10C));
