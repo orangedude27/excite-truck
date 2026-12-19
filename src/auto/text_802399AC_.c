@@ -707,11 +707,11 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023A7D8(void *this_, s32 shouldDelete) {
     return obj;
 }
 #pragma pop
-s32 isOptionsMenuWidgetReady(void) {
+/* True while the options-menu widget is the current widget (gOptionsMenuWidget) and its +0x18 validity flag — the all-player-group-entries-valid snapshot taken at menu build — is set. */ s32 isOptionsMenuWidgetReady(void) {
     /* PSSystem state query: true while the global system object exists and its
        active/ready flag (byte +0x18) is set. Cleared when the system is torn down. */
-    register s32 *system = (s32 *)gOptionsMenuWidget;
-    if (system != 0 && *((unsigned char *)system + 0x18) != 0) return 1;
+    register s32 *widget = (s32 *)gOptionsMenuWidget;
+    if (widget != 0 && *((unsigned char *)widget + 0x18) != 0) return 1;
     return 0;
 }
 
