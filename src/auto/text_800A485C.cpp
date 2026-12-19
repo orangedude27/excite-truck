@@ -6176,7 +6176,7 @@ finish:
 #pragma scheduling on
 #pragma push
 #pragma dont_inline on
-extern "C" s32 strLenWide(s32 str) {
+/* Return the number of 16-bit code units in the NUL-terminated UTF-16 string at str (a wcslen for u16; callers multiply by 2 for a byte count). */ extern "C" s32 strLenWide(s32 str) {
     /* Return the number of 16-bit code units in the NUL-terminated UTF-16 string at str
        (a wcslen for u16; callers multiply the result by 2 to get a byte count). */
     u8 *stringStart = (u8 *)str;
