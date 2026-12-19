@@ -1558,7 +1558,7 @@ void mrModelNoopGroupHook(void) {
 void mrModelEmptyGroupHook(void) {
 }
 
-void fn_802D6C4C(f32 extrudeScale) {
+void drSetExtrudeScale(f32 extrudeScale) {
     /* Set the global vertex-extrusion scale read by the surface drawers (drDrawSurfLightExtrude offsets vertices along their normals by this amount). */
     gExtrudeScale = extrudeScale;
 }

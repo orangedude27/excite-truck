@@ -14,7 +14,7 @@ extern const char lbl_8034B314[];
 #pragma small_data off
 extern void mrModelEmptyGroupHook(void);
 extern void mrModelNoopGroupHook(void);
-extern void fn_802D6C4C(float);
+extern void drSetExtrudeScale(float);
 #pragma pop
 void VisitGroupIds(void *, void *);
 extern int groupDrawMask;
@@ -677,8 +677,7 @@ void MRModel_initEntryPools(void) {
     gModelInstances[0] = 0;
 
     gDisplayEntryPool[1] = 0x800;
-    memory = operatorNewArray(0xA000, jumpTable + 0x58);
-    gDisplayEntryPool[2] = (int)memory;
+    gDisplayEntryPool[2] = (int)operatorNewArray(0xA000, jumpTable + 0x58);
     gDisplayEntryPool[0] = 0;
 
     gModelDisplayEntryPool[1] = 0x400;
@@ -1322,12 +1321,22 @@ s32 mrModelNeedsSubKeys(void *model) {
 
 extern const char lbl_8034B378[];
 extern const char lbl_8034B3A4[];
-int mrModelCreateInstance(int arg0, int arg1, int arg2, int arg3) {
+int mrModelCreateInstance(int arg0in, int arg1in, int arg2in, int arg3in) {
     int count = gModelInstances[0];
     char *scan = (char *)(unsigned long)gModelInstances[2];
-    char *found = 0;
+    int arg0;
+    int arg1;
+    int arg2;
+    int arg3;
+    char *found;
     char *empty;
     int i;
+
+    arg3 = arg3in;
+    arg0 = arg0in;
+    arg1 = arg1in;
+    arg2 = arg2in;
+    found = 0;
     empty = 0;
 
     for (i = 0; i < count; i++) {
@@ -2078,7 +2087,7 @@ void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask,
         node.vector[1] += vec[1] * scale;
         node.vector[2] += vec[2] * scale;
         if (fn_802C9638(node.vector, &node.status, scale + *(float *)((char *)*(void **)((char *)instance + 4) + 0x1C)) != 0) {
-            fn_802D6C4C(extraScale);
+            drSetExtrudeScale(extraScale);
             mrModelStatusHook(node.status);
             MRModelSetTransform((void *)transform);
             groupList = mrModelGetInstanceGroupList(instanceId);
