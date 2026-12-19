@@ -596,7 +596,7 @@ extern int drawPictureScaled(int, int, s32, f32, f32, f32, f32, f32);
 #pragma scheduling invalid_target
 /* Format a stat type's display text into buf (at most bufSize bytes): look up the
  * value index for statTypeId in the current profile/stage/difficulty context and,
- * when found, write it with formatOptionValue (fn_8001BA70); otherwise copy the
+    * when found, write it with fn_8001BA70; otherwise copy the
  * "---" fallback string, truncated to bufSize with the last byte NUL-ed. */
 void getStatValueText(int statTypeId, unsigned char *buf, int bufSize) {
     char ch;
