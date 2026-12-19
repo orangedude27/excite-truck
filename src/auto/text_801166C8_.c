@@ -449,7 +449,7 @@ void *BinkMgr_AllocMem(void *bink, s32 size) {
 }
 
 // Copies a null-terminated error message into the global last-error buffer.
-void BinkMgr_SetError(const u8 *message) {
+/* Copy a NUL-terminated error message into the 256-byte global binkLastError buffer, byte by byte, stopping after the terminator. */ void BinkMgr_SetError(const u8 *message) {
     const u8 *src = message;
     u8 *dst = binkLastError;
     u8 c;
