@@ -563,7 +563,6 @@ void loadCarEffectEntry(int effectEntry, void *carName, int effectId, int flags)
 }
 #pragma dont_inline reset
   
-  #pragma scheduling invalid_target
 /* Cache a car-effect entry's 8 MRJT item values: look up "exhaust1".."exhaust8"
  * (or the "_20" variants when the car's flags carry 0x100000) and store each in
  * items[0..7], keeping the found count in entry->count; stop at the first miss. */
