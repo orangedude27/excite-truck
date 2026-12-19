@@ -79,7 +79,7 @@ enum { ANIMTARGET_VERTEXCOLOR_MAX = VERTEXCOLOR_NUM * 4 };
 extern void* FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(void*, void*);
 extern "C" const char lbl_8031E8FC[];
 extern "C" const char lbl_8031E8D8[];
-extern "C" int fn_800D58F0(const char*, const char*);
+extern "C" int materialNameEquals(const char*, const char*);
 extern "C" int lbl_8055DDF0;
 extern "C" const char lbl_80320CFC[];
 extern "C" void MEMFreeToAllocator(int, void*);
@@ -262,13 +262,13 @@ void* nw4hbm::lyt::Window::FindMaterialByName(const char* name, bool searchChild
     u8* pane = (u8*)this;
     int offset;
     int i;
-    if (*(void**)(pane + 0x28) != 0 && fn_800D58F0((char*)*(void**)(pane + 0x28) + 4, name) != 0)
+    if (*(void**)(pane + 0x28) != 0 && materialNameEquals((char*)*(void**)(pane + 0x28) + 4, name) != 0)
         return *(void**)(pane + 0x28);
     i = 0;
     offset = 0;
     while (i < *(u8*)(pane + 0x100)) {
         void* candidate = *(void**)(*(u8**)(pane + 0xFC) + offset + 4);
-        if (fn_800D58F0((char*)candidate + 4, name) != 0)
+        if (materialNameEquals((char*)candidate + 4, name) != 0)
             return *(void**)(*(u8**)(pane + 0xFC) + i * 8 + 4);
         offset += 8;
         i++;

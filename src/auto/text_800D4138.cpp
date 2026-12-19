@@ -4758,7 +4758,7 @@ extern "C" u16 fn_800D441C(void *holder) {
     return *(u16 *)(*(u8 **)((u8 *)holder + 0xC) + 8);
 }
 
-extern "C" s32 fn_800D58F0(const void *, const void *);
+extern "C" s32 materialNameEquals(const void *, const void *);
 extern "C" void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
 extern "C" void *lbl_8055DDF0;
 extern "C" f32 lbl_80560E60;
@@ -4862,7 +4862,7 @@ void nw4hbm::lyt::AnimTransformBasic::Bind(nw4hbm::lyt::Material *material) {
     while (index < *(u16 *)((u8 *)*(void **)((u8 *)this + 0xC) + 0xE)) {
         u8 *content = (u8 *)*(void **)((u8 *)this + 0xC) + *(s32 *)(contentOffsets + index * 4);
         if (content[0x15] == 1) {
-            if (((s32 (*)(void *, void *))fn_800D58F0)((u8 *)material + 4, content) != 0) {
+            if (((s32 (*)(void *, void *))materialNameEquals)((u8 *)material + 4, content) != 0) {
                 u8 *link = (u8 *)*(void **)((u8 *)this + 0x18) + index * 0x10;
                 *(void **)(link + 8) = (u8 *)this;
                 *(u16 *)(link + 0xC) = index;

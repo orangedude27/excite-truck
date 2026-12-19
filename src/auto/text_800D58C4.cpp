@@ -315,7 +315,7 @@ struct GroupPaneDispatch_800D58C4 {
 /* Compare two 16-byte nw4hbm::lyt resource names (Pane/Group mName, ResName[0x10]) for equality; FindPaneByName and FindGroupByName use it to match names. */ extern "C" s32 resNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x10) == 0; }
 
 /* Compares two layout name strings (up to 0x14 characters) for equality. */
-extern "C" int fn_800D58F0(const char *name, const char *other) { return strncmp(name, other, 0x14) == 0; }
+extern "C" int materialNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x14) == 0; }
 
 #pragma dont_inline on
 extern "C" s32 fn_800D591C(void* resource) {
@@ -3702,7 +3702,7 @@ extern "C" void* FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const char*
     }
     return 0;
 }
-extern "C" int fn_800D58F0(const char*, const char*);
+extern "C" int materialNameEquals(const char*, const char*);
 extern "C" const char lbl_8031E8FC[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" const char lbl_8031F1D8[];
@@ -3717,7 +3717,7 @@ extern "C" void* FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const c
         virtual void* find(const char*, bool);
     };
     void* material = *(void**)((u8*)self + 0x28);
-    if (material != 0 && ((int (*)(const char*, const char*))fn_800D58F0)((const char*)((u8*)material + 4), name))
+    if (material != 0 && ((int (*)(const char*, const char*))materialNameEquals)((const char*)((u8*)material + 4), name))
         return *(void**)((u8*)self + 0x28);
     if (recursive) {
         u8* pane = (u8*)self;
