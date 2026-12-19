@@ -5202,41 +5202,41 @@ extern "C" s32 MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl(u32, u8 *, u32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void dbPrintStackTrace(s32 *arg0, s32 arg1) {
-    u8 scratch[0x104];
-    u32 temp_r28;
-    u32 var_r27;
-    s32 var_r0;
+/* Dumps a stack trace: prints the header, then walks up to 16 stack frames (back-chain pointers in the 0x80000000 stack region), printing each frame address, back-chain and link-register save, and resolving the saved LR to a symbol name through the loaded map files. */ extern "C" void dbPrintStackTrace(s32 *frame, s32 unused) {
+    u8 symbolName[0x104];
+    u32 lrSave;
+    u32 depth;
+    s32 resolved;
     dbPrintf("-------------------------------- TRACE\n");
     dbPrintf("Address:   BackChain   LR save\n");
-    var_r27 = 0;
+    depth = 0;
 loop_1:
-    if (arg0 == 0)
+    if (frame == 0)
         goto done;
-    if (arg0 == (s32 *)0xFFFFFFFF)
+    if (frame == (s32 *)0xFFFFFFFF)
         goto done;
-    if (((u32)arg0 & 0x80000000) == 0)
+    if (((u32)frame & 0x80000000) == 0)
         goto done;
-    dbPrintf("%08X:  %08X    %08X ", arg0, *(s32 *)arg0, *((s32 *)arg0 + 1));
-    temp_r28 = (u32)*((s32 *)arg0 + 1);
+    dbPrintf("%08X:  %08X    %08X ", frame, *(s32 *)frame, *((s32 *)frame + 1));
+    lrSave = (u32)*((s32 *)frame + 1);
     if (MapFile_Exists__Q26nw4hbm2dbFv() == 0) {
-        var_r0 = 0;
-    } else if (temp_r28 < 0x80000000 || temp_r28 > 0x82FFFFFF) {
-        var_r0 = 0;
+        resolved = 0;
+    } else if (lrSave < 0x80000000 || lrSave > 0x82FFFFFF) {
+        resolved = 0;
     } else {
         typedef s32 (*CheckFn)(s32, s32, s32);
-        if (((CheckFn)MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl)(temp_r28, (s32)scratch, 0x104) != 0) {
-            dbPrintf("%s\n", scratch);
-            var_r0 = 1;
+        if (((CheckFn)MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl)(lrSave, (s32)symbolName, 0x104) != 0) {
+            dbPrintf("%s\n", symbolName);
+            resolved = 1;
         } else {
-            var_r0 = 0;
+            resolved = 0;
         }
     }
-    if (var_r0 == 0)
+    if (resolved == 0)
         dbPrintf("\n");
-    var_r27 += 1;
-    arg0 = (s32 *)*(s32 *)arg0;
-    if (var_r27 < 0x10)
+    depth += 1;
+    frame = (s32 *)*(s32 *)frame;
+    if (depth < 0x10)
         goto loop_1;
 done:
     return;
