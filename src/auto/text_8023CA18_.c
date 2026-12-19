@@ -26,7 +26,7 @@ void fn_8023CA50(void) {}
 extern char lbl_803414D0[];
 extern u8 lbl_8055F160;
 extern f32 lbl_8055F164;
-extern f32 lbl_8055F168;
+extern f32 gSpotterVolume;
 extern f32 lbl_8055F16C;
 extern f32 lbl_8055F170;
 extern f32 lbl_8055F174;
@@ -50,8 +50,8 @@ void initSoundOptions(void) {
     LoadBoolOptionValue(4, (s32 *)"music_enabled", &lbl_8055F160);
     lbl_8055F164 = lbl_80563738;
     LoadFloatOption(4, "music_volume", &lbl_8055F164);
-    lbl_8055F168 = lbl_80563738;
-    LoadFloatOption(4, "spotter_volume", &lbl_8055F168);
+    gSpotterVolume = lbl_80563738;
+    LoadFloatOption(4, "spotter_volume", &gSpotterVolume);
     lbl_8055F16C = lbl_80563738;
     LoadFloatOption(4, "effects_volume", &lbl_8055F16C);
     SetEffectsVolume(lbl_8055F16C);
@@ -166,7 +166,7 @@ void fn_8023CC84(char *arg0) {
     fr.obj.a70[2] = (s32)&lbl_8055F17C;
     fr.obj.a70[4] = (s32)&lbl_8055F164;
     fr.obj.a70[5] = (s32)fr.obj.a98;
-    fr.obj.a70[6] = (s32)&lbl_8055F168;
+    fr.obj.a70[6] = (s32)&gSpotterVolume;
     fr.obj.a70[7] = (s32)&lbl_8055F170;
     fr.obj.a70[8] = (s32)&lbl_8055F174;
     fr.obj.a70[9] = 0;
@@ -175,7 +175,7 @@ void fn_8023CC84(char *arg0) {
         *(f32 *)((char *)fr.obj.a70[9] + 0x28) = lbl_8056373C;
     }
     {
-        f32 v = lbl_8055F168;
+        f32 v = gSpotterVolume;
         if (v != *(f32 *)((char *)fr.obj.a70[9] + 8)) {
             *(u8 *)((char *)fr.obj.a70[9] + 0x4D) = 1;
             *(f32 *)((char *)fr.obj.a70[9] + 8) = v;
@@ -232,7 +232,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[24] = *(s32 *)&fr.fl[6];
     fr.big[25] = (s32)pc4;
     fr.big[26] = 9;
-    fr.big[27] = (s32)&lbl_8055F168;
+    fr.big[27] = (s32)&gSpotterVolume;
     fr.big[28] = *(s32 *)&fr.fl[5];
     fr.big[29] = *(s32 *)&fr.fl[4];
     fr.big[30] = (s32)p10;
@@ -305,7 +305,7 @@ void fn_8023CC84(char *arg0) {
     lbl_8055F160 = (lbl_8055F164 > lbl_80563740) ? 1 : 0;
     setFloatOption(4, lbl_803414D0 + 0x10, lbl_8055F164);
     setBoolOption(4, lbl_803414D0, lbl_8055F160);
-    setFloatOption(4, lbl_803414D0 + 0x20, lbl_8055F168);
+    setFloatOption(4, lbl_803414D0 + 0x20, gSpotterVolume);
     setFloatOption(4, lbl_803414D0 + 0x40, lbl_8055F170);
     setFloatOption(4, lbl_803414D0 + 0x4C, lbl_8055F174);
     setIntOption(4, lbl_803414D0 + 0x5C, lbl_8055F178);
