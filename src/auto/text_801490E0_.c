@@ -20,7 +20,7 @@ extern s32 sFieldMove;
 extern s32 sFieldResize;
 extern s32 sFieldScale;
 extern s32 sFieldColorB[2];
-extern s32 lbl_8055E220[2];
+extern s32 sFieldColorA[2];
 
 #pragma push
 #pragma scheduling 603
@@ -39,8 +39,8 @@ void initParamFieldStaticState(void) {
     sFieldScale = (s32)lbl_8032D300;
     sFieldColorB[0] = (s32)lbl_8032D2E4;
     sFieldColorB[1] = 0;
-    lbl_8055E220[0] = (s32)lbl_8032D2C8;
-    lbl_8055E220[1] = 0;
+    sFieldColorA[0] = (s32)lbl_8032D2C8;
+    sFieldColorA[1] = 0;
     sGlobalObj_8042FBC0[0] = (s32)&sGlobalObj_8042FBC0[3];
     sGlobalObj_8042FBC0[2] = 0x28;
     sGlobalObj_8042FBC0[1] = 0;

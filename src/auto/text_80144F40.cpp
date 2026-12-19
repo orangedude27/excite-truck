@@ -1387,7 +1387,7 @@ extern "C" char sFieldMove[];
 extern "C" char sFieldResize[];
 extern "C" char sFieldScale[];
 extern "C" char sFieldColorB[];
-extern "C" char lbl_8055E220[];
+extern "C" char sFieldColorA[];
 extern "C" f32 lbl_8056160C;
 extern "C" f32 lbl_80561610;
 extern "C" char lbl_8032D114[];
@@ -1397,7 +1397,7 @@ extern "C" __declspec(section ".sdata") char sFieldMove[];
 extern "C" __declspec(section ".sdata") char sFieldResize[];
 extern "C" __declspec(section ".sdata") char sFieldScale[];
 extern "C" __declspec(section ".sdata") char sFieldColorB[];
-extern "C" __declspec(section ".sdata") char lbl_8055E220[];
+extern "C" __declspec(section ".sdata") char sFieldColorA[];
 extern "C" __declspec(section ".sdata") f32 lbl_8056160C;
 extern "C" __declspec(section ".sdata") f32 lbl_80561610;
 extern "C" __declspec(section ".sdata") f32 sZeroDepth;
@@ -1491,7 +1491,7 @@ extern "C" void fn_80146824(void *arg0) {
             ((Data *)owner->proxy->data)->count++;
         fn_80145B50(r, 2);
         r->value = owner->block34->base + i * 0x1C;
-        r->label = lbl_8055E220;
+        r->label = sFieldColorA;
     }
     register f32 third;
     register f32 second;
