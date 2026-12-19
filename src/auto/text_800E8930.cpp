@@ -4547,7 +4547,7 @@ extern "C" void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *self, int target) {
     int newTotal = (int)((float)target * current);
     if (elapsed >= total) current = fields->end;
     else current = fields->start + (float)elapsed * (fields->end - fields->start) / (float)total;
-    fields->end = lbl_80560FB0;
+    fields->end = 0.0f;
     fields->start = current;
     fields->total = newTotal;
     fields->elapsed = 0;
