@@ -22,8 +22,8 @@ void fn_801CECB4(void) {
 /* Reset the eight "dmg_car_info" records to the inactive state.  Each record is 0x30 bytes and
  * holds four 0xC-byte slots {int carId; float t4; float t8}: carId becomes -1, the floats 0.0f. */
 /* Reset the eight 0x30-byte dmg_car_info records to inactive: each of the four 0xC-byte slots gets carId -1 and 0.0f floats. */ void resetDamageCarInfoTable(void) {
-    extern float lbl_80562A20;
-    register float zeroValue = lbl_80562A20;
+    extern float sDamageCarZero;
+    register float zeroValue = sDamageCarZero;
     register char *entryPtr;
     register int entryOffset = 0;
     register int inactiveId = -1;
@@ -52,7 +52,7 @@ void fn_801CECB4(void) {
 void updateDamageCarInfoTable(void)
 {
   extern int gDamageCarInfo;
-  extern float lbl_80562A20;
+  extern float sDamageCarZero;
   extern float sDamageCarElapsedStep;
   extern float sDamageCarMaxElapsed;
   extern float sDamageCarDecayStart;
@@ -73,7 +73,7 @@ void updateDamageCarInfoTable(void)
   max = sDamageCarMaxElapsed;
   {
     register float t = sDamageCarDecayStep;
-    minw.v = lbl_80562A20;
+    minw.v = sDamageCarZero;
     decayw.v = t;
   }
   threshold = sDamageCarDecayStart;
@@ -108,7 +108,7 @@ void updateDamageCarInfoTable(void)
 
 }
 #pragma pop
-extern float lbl_80562A20;
+extern float sDamageCarZero;
 extern void *getRegisteredObject(void);
 extern void refreshDamageCarSlots(void *);
 extern void *getRegisteredObject();
@@ -127,7 +127,7 @@ void populateDamageCarSlots(void *manager) {
     register char *dstSlot;
     register int recordIndex;
     register int slotIndex;
-    zeroValue = lbl_80562A20;
+    zeroValue = sDamageCarZero;
     record = (char *)manager + 4;
     recordIndex = 0;
     zeroInt = 0;
