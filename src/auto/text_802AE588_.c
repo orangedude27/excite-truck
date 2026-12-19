@@ -22,7 +22,7 @@ extern int fn_802AFF5C(int *, int);
 extern void fn_802AFF6C(void *);
 extern void fn_802AFF80(void *, short);
 extern void resetPointListAndAppend(void *, short);
-extern unsigned short fn_802B0070(int);
+extern unsigned short appendPointToGlobalState(int);
 extern void getTerrainGridCellPosition(void *, int, int, int);
 extern void fn_802B0114(void);
 extern s32 fn_802B0118(void *);
@@ -945,9 +945,9 @@ block_22:
                                 fn_802B1BF0(lbl_8055F974, &sp74);
                             }
                             lerpVector3(&sp80, &sp74, &sp68, temp_f21);
-                            var_r0_5 = fn_802B0070((int)&sp80);
+                            var_r0_5 = appendPointToGlobalState((int)&sp80);
                         } else {
-                            var_r0_5 = fn_802B0070((int)&sp68);
+                            var_r0_5 = appendPointToGlobalState((int)&sp68);
                         }
                         resetPointListAndAppend(&sp20, var_r0_5);
                         var_r21 = &spF0;
@@ -1012,7 +1012,7 @@ block_22:
                                     fn_8001BA68(&sp98);
                                     getTerrainGridCellPosition(&sp98, 0, temp_r4_10, sp148);
                                     lerpVector3(&spA4, &sp8C, &sp98, temp_f21);
-                                    *(var_r15 + temp_r31) = fn_802B0070((int)&spA4);
+                                    *(var_r15 + temp_r31) = appendPointToGlobalState((int)&spA4);
                                 }
                             }
                             if ((u16) *var_r24 == -1U) {
@@ -1317,7 +1317,7 @@ extern int appendPointToBuffer(int, int);
 extern float getGroundHeightAndNormal(int, float, float);
 extern double lbl_80564B70;
 typedef union { double d; u32 u[2]; } Cvt802B;
-unsigned short fn_802B0070(int point) {
+unsigned short appendPointToGlobalState(int point) {
     /* Append the 3-float point at `point` to the global object lbl_8055F974's
      * point array (appendPointToBuffer) and return the new entry's 16-bit index. */
     return appendPointToBuffer(lbl_8055F974, point);
