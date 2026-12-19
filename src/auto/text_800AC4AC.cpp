@@ -1473,7 +1473,7 @@ s32 fn_800AEBA0(void *, u32, u32 *);
 s32 readVolumeData(void *, void *, u16, s32, u32 *, s32);
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 vfDirIterNextEntry(void *arg0, s32 arg1) {
+/* Advance a directory iterator to its next 32-byte entry: when the position crosses the current cluster's end, look up the next cluster in the FAT (fn_800AEBA0) or fall back to the sequential entry, recompute the entry's sector, then readVolumeData 0x20 bytes at it (0x11 on a short read, 0x10 if no sector, 0xE if the FAT lookup fails); returns the iterator status on failure. */ extern "C" s32 vfDirIterNextEntry(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     u8 *vol;
     u32 a, b, p44, c;
