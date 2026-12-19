@@ -2413,7 +2413,6 @@ ret1:
     return !(*maxT < s_floatZero);
 }
 
-#pragma scheduling invalid_target
 extern "C" s32 intersectRayOBB(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0, f32 f1, f32 f2)
 {
   Vec origin;
@@ -6150,10 +6149,10 @@ extern "C" void* fn_801A4548(s32 arg0) {
     u8 ok = 0;
     Fn801A4548Hdr* h = (Fn801A4548Hdr*)((s32 (*)(s32, s32, s32*, s32, s32, s32))getResourceData)(arg0, 0x534F424C, &size, 0, 0, (s32)&ok);
     if (h && ok) {
-        register s32* lp = (s32*)&h->list;
+        s32* lp = (s32*)&h->list;
         Fn801A4548Swap4((u8*)h);
         Fn801A4548Swap4((u8*)h+8);
-        Fn801A4548Swap4((u8*)h+4);
+        Fn801A4548Swap4((u8*)lp);
         Fn801A4548Swap4((u8*)h+12);
         Fn801A4548Swap4((u8*)h+16);
         fn_801A4768(lp, (s32)h);
