@@ -110,7 +110,7 @@ extern "C" char lbl_8055B880;
 extern "C" void *sImageWidgetVtable[];
 extern "C" void *TopTabDisplayVTable[];
 extern "C" void Abend_Log(const char *, ...);
-extern "C" s32 fn_8022D1B4(const char *);
+extern "C" s32 countStringListEntries(const char *);
 extern "C" const char lbl_8033D940[];
 
 extern "C" s32 stricmp(const char *, const char *);
@@ -3242,7 +3242,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     *(s32 *)((u8 *)obj + 0x254) = selectedIndexPtr;
     *(s32 *)((u8 *)obj + 0x258) = 0;
     *(s32 *)((u8 *)obj + 0x2B8) =
-        operatorNewArray((void *)(fn_8022D1B4(stringList) * 4), lbl_8033D940);
+        operatorNewArray((void *)(countStringListEntries(stringList) * 4), lbl_8033D940);
 
     char *option;
     for (option = (char *)stringList; *option != 0; option += strlen(option) + 1) {

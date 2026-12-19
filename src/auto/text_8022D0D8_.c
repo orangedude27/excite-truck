@@ -45,7 +45,7 @@ extern unsigned int strlen(const char *);
 }
 #pragma pop
 /* Count the NUL-terminated strings in a double-NUL-terminated string list (stops at the empty string that ends the list). */
-int fn_8022D1B4(unsigned char *list) {
+int countStringListEntries(unsigned char *list) {
     int count;
     unsigned char *cursor;
     unsigned char c;

@@ -855,7 +855,7 @@ extern "C" s32 lbl_8055EF48;
 extern "C" s32 lbl_8055EF4C;
 extern "C" s32 constructValueStepperWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 constructSliderBar(void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_8022D1B4(s32);
+extern "C" s32 countStringListEntries(s32);
 extern "C" s32 constructHSlider(void *, s32, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 constructFloatSliderWidget(void *, s32, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 constructFloatTextReadout(void *, s32, s32, s32, s32, s32, f32, f32);
@@ -1143,7 +1143,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             if (child != 0) {
                 text = *(s32 *)((char *)child + 8);
                 value = 0;
-                flags = fn_8022D1B4(*(s32 *)((char *)child + 0xC));
+                flags = countStringListEntries(*(s32 *)((char *)child + 0xC));
             } else {
                 text = lbl_8055EF4C; value = 0; flags = 5;
             }
