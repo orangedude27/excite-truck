@@ -5,7 +5,7 @@ typedef signed long s32;
 extern void *lbl_8055E5A8;
 extern s32 lbl_8055E5B0;
 void fn_8000D838(void *);
-void fn_801A6344(void) {
+void ctorInitGlobalDtorRecord(void) {
     // Initialize a global object: register its static-destructor record (tag 0x31)
     // on the global destructor chain via fn_8000D838, then set its state word to
     // the 0xFFFF0000 sentinel (lbl_8055E5B0 is the object's field at +8).
@@ -14,5 +14,5 @@ void fn_801A6344(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801A6344_0)(void) = fn_801A6344;
+__declspec(section ".ctors") void (* const _ctor_fn_801A6344_0)(void) = ctorInitGlobalDtorRecord;
 #pragma force_active reset
