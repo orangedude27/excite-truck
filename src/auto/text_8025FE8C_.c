@@ -1256,7 +1256,7 @@ typedef struct DbgMenuItem {
     int b;
 } DbgMenuItem;
 
-void setDbgMenuCallbackItem(void *arg0, s32 arg1) {
+/* Fills a debug-menu item as a kind-8 callback entry invoking arg1, with the shared empty label as its name. */ void setDbgMenuCallbackItem(void *arg0, s32 arg1) {
     /* Set up a debug-menu item that invokes `arg1` when selected (kind 8). */
     DbgMenuItem *item = (DbgMenuItem *)arg0;
     item->data = (void *)arg1;
