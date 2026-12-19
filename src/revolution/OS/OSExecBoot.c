@@ -22,7 +22,7 @@ static u32 SavedRegionStart;
 /* Copies the saved MEM1 region bounds, recorded at boot from the exec params,
  * into @p saveStart and @p saveEnd. __OSBootDol forwards them to the reboot
  * call so that this region survives the DOL launch. */
-void fn_800523F0(u32* saveStart, u32* saveEnd) {
+void getSavedMem1Region(u32* saveStart, u32* saveEnd) {
     *saveStart = SavedRegionStart;
     *saveEnd = SavedRegionEnd;
 }

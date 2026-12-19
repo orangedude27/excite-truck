@@ -3,7 +3,7 @@
 
 extern char lbl_80558F48[4];
 
-extern void fn_800523F0(u32* saveStart, u32* saveEnd);
+extern void getSavedMem1Region(u32* saveStart, u32* saveEnd);
 extern void fn_8004E538(s32 doloffset, u32 restartCode, void* regionStart,
                         void* regionEnd, BOOL argsUseDefault, s32 argc,
                         char** argv);
@@ -17,7 +17,7 @@ void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv) {
     void* saveStart;
     void* saveEnd;
 
-    fn_800523F0((u32*)&saveStart, (u32*)&saveEnd);
+    getSavedMem1Region((u32*)&saveStart, (u32*)&saveEnd);
     sprintf(doloffInString, lbl_80558F48, doloffset);
     argvlen = 0;
 
