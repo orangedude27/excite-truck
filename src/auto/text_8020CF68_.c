@@ -252,7 +252,7 @@ void initVolumeOptionsMenu(void) {
 #undef volTimeVolumeUp
 #undef VOLUME_MIN
 }
-void closeVolumeOptionsPanel(void) {
+/* Close the options-menu volume panel: clear volMenuActive (lbl_8055EE94), put the "volume-dash" mixer group back to full volume, resume the sound manager and restart the sound system, undoing the mute openVolumeOptionsPanel applied. */ void closeVolumeOptionsPanel(void) {
     *(unsigned char *)&lbl_8055EE94 = 0;
     setSoundGroupVolume(sVolMenuHandle, 1.0f);
     resumeSoundManager();
