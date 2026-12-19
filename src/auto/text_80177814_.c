@@ -316,7 +316,7 @@ void fn_80265D84(void);
 void fn_80265D88(void);
 void updateGreenFlag(void);
 void updateAllJumpCamSlots(void);
-void fn_801CEDDC(void);
+void updateDamageCarInfoTable(void);
 void reportSoeventSpawns(void);
 void musicPreRaceUpdate(void);
 void updatePopupSoundState(void);
@@ -386,7 +386,7 @@ void fn_80177F40(void)
   fn_80265D84();
   updateGreenFlag();
   updateAllJumpCamSlots();
-  fn_801CEDDC();
+  updateDamageCarInfoTable();
   reportSoeventSpawns();
   musicPreRaceUpdate();
   updatePopupSoundState();

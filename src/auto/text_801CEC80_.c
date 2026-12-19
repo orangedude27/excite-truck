@@ -49,7 +49,7 @@ void fn_801CECB4(void) {
 
 #pragma push
 #pragma scheduling 603
-void fn_801CEDDC(void)
+void updateDamageCarInfoTable(void)
 {
   extern int gDamageCarInfo;
   extern float lbl_80562A20;
