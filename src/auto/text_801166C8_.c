@@ -8775,7 +8775,7 @@ void fn_801250CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
 #pragma use_lmw_stmw off
-void fftFinalCombine(s32 n, f32 *a, s32 m, f32 *w) {
+/* Final stage of the packed real FFT: for each pair (j, n-j) rotate the difference a[j]-a[n-j] by the twiddle (0.5 - tw[m-kk], tw[kk]) and add it back to both halves, turning the half-size transform into the full complex spectrum. */ void fftFinalCombine(s32 n, f32 *a, s32 m, f32 *w) {
     s32 j, k, kk, ks, half;
     f32 wkr, wki, xr, xi, yr, yi;
     half = n >> 1;
