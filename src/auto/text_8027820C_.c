@@ -134,7 +134,7 @@ extern double lbl_805640B0;
 #pragma push
 #pragma scheduling invalid_target
 extern char lbl_8055C660;
-void fn_80278360(const void *arg0) {
+void captureCscriptKeyframe(const void *arg0) {
     struct Key {
         int a[12];
         float f;

@@ -2058,7 +2058,7 @@ extern float lbl_80563CBC, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC
 extern char lbl_80346848[];
 extern void advanceRegionGroupCursor(void *);
 extern int fn_8026A698(void *, int);
-extern void fn_80278360(void *);
+extern void captureCscriptKeyframe(void *);
 extern void Camera_updateReplaySpin(void *);
 extern void fn_802704E4(void *);
 extern void placeCameraMode10And16(int, void *);
@@ -2373,7 +2373,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
     }
 
   }
-  fn_80278360(p);
+  captureCscriptKeyframe(p);
   *((int *) (p + 4)) = *((int *) (p + 0x10));
   *((float *) (p + 0x194)) = *((float *) (p + 0xbc));
   if (((isCrowdCheerCameraMode(*((int *) (p + 0x10))) != 0) && ((*((unsigned char *) (p + 0x138))) == 0)) && ((*((unsigned char *) (p + 0x139))) == 0))
