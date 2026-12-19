@@ -1963,15 +1963,15 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021AF9C(void *self, 
 
 extern double lbl_805634B8;
 extern float floatHalf;
-extern "C" void updateFloatValueStep(void *arg0) {
-    f32 step = (*(f32 *)((u8 *)arg0 + 0x25C) - *(f32 *)((u8 *)arg0 + 0x258)) / (f32)(*(s32 *)((u8 *)arg0 + 0x260) - 1);
-    *(f32 *)*(void **)((u8 *)arg0 + 0x254) += (f32)*(s32 *)((u8 *)arg0 + 0x264) * step;
-    *(f32 *)*(void **)((u8 *)arg0 + 0x254) = step * (f32)(s32)(0.5f + *(f32 *)*(void **)((u8 *)arg0 + 0x254) / step);
-    if (*(f32 *)*(void **)((u8 *)arg0 + 0x254) < *(f32 *)((u8 *)arg0 + 0x258)) {
-        *(f32 *)*(void **)((u8 *)arg0 + 0x254) = *(f32 *)((u8 *)arg0 + 0x258);
+/* Advance a float range-slider's watched value (+0x254) by stepScale (+0x264) value steps, round it to the nearest whole step, then clamp it into [rangeMin(+0x258), rangeMax(+0x25C)]. */ extern "C" void updateFloatValueStep(void *widget) {
+    f32 valueStep = (*(f32 *)((u8 *)widget + 0x25C) - *(f32 *)((u8 *)widget + 0x258)) / (f32)(*(s32 *)((u8 *)widget + 0x260) - 1);
+    *(f32 *)*(void **)((u8 *)widget + 0x254) += (f32)*(s32 *)((u8 *)widget + 0x264) * valueStep;
+    *(f32 *)*(void **)((u8 *)widget + 0x254) = valueStep * (f32)(s32)(0.5f + *(f32 *)*(void **)((u8 *)widget + 0x254) / valueStep);
+    if (*(f32 *)*(void **)((u8 *)widget + 0x254) < *(f32 *)((u8 *)widget + 0x258)) {
+        *(f32 *)*(void **)((u8 *)widget + 0x254) = *(f32 *)((u8 *)widget + 0x258);
     }
-    if (*(f32 *)*(void **)((u8 *)arg0 + 0x254) > *(f32 *)((u8 *)arg0 + 0x25C)) {
-        *(f32 *)*(void **)((u8 *)arg0 + 0x254) = *(f32 *)((u8 *)arg0 + 0x25C);
+    if (*(f32 *)*(void **)((u8 *)widget + 0x254) > *(f32 *)((u8 *)widget + 0x25C)) {
+        *(f32 *)*(void **)((u8 *)widget + 0x254) = *(f32 *)((u8 *)widget + 0x25C);
     }
 }
 extern "C" char lbl_8033F5D0[];
