@@ -162,7 +162,7 @@ void* fn_800165D4(void) {
  * index of a 0xA8-byte entry; return that entry's address (getVehicleByIndex hands
  * out entries: the first gVehicleInfoCount of them live in the dynamic table
  * gVehicleInfoList, the rest in the static table sBaseVehicleTable). */
-void *findRecordById(int id) {
+void *findVehicleByCarDefId(int id) {
     return (void *)getVehicleByIndex(*(int *)((char *)findCarDefById(id) + 0x4C));
 }
 

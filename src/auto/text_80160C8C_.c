@@ -1338,7 +1338,7 @@ int countTutorialContests(void) {
 extern s32 getIdentSlotName(void);
 extern void *getContestSlotEntry(void);
 extern void *getCarDef(s32);
-extern void *findRecordById(s32);
+extern void *findVehicleByCarDefId(s32);
 extern void *findRecordByName(s32);
 extern s32 getVehicleByNumber(s32);
 extern s32 setIdentSlotName(s32);
@@ -1395,7 +1395,7 @@ __declspec(section ".data") extern char sPlayerColorParamName[];
 
         ((void (*)(s32, s32))initLeagueEntry)(getInputNibble(), driverIndex);
         driverId = *(s32 **)((char *)getCarDef(driverIndex) + 4);
-        vehicleNumber = *(s32 **)((char *)findRecordById((s32)driverId) + 4);
+        vehicleNumber = *(s32 **)((char *)findVehicleByCarDefId((s32)driverId) + 4);
         if (((TutorialParamTable *)*(void **)((char *)contest + 0x20))->has(sPlayerCarParamName)) {
             vehicleNumber = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
                 ((TutorialParamTable *)*(void **)((char *)contest + 0x20))->set(sPlayerCarParamName), 0) + 4);
