@@ -2674,24 +2674,30 @@ extern u32 wudDownloadTotal;
 extern u8 wudDownloadData[];
 extern void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *);
 #pragma unroll 8
-void WUDiStartDownloadCallback(s32 arg0) {
-    u8 packet[0x100];
-    struct { s32 length; s32 i; } L;
+/* Completion callback of the 0xFC4F install-patch vendor command (registered by
+ * fn_80069FE8): unless the completion pointer is null (a controller error, which
+ * just reinitializes the BT stack), send the first chunk of the patch download --
+ * the 4-byte download header followed by up to 0xFB (WUD_MAX_DOWNLOAD_CHUNK) bytes
+ * of wudDownloadData -- through VSC 0xFC4C, whose callback
+ * WUDiDownloadPatchCallback chains the remaining chunks. */
+void WUDiStartDownloadCallback(s32 p_vsc_cmpl) {
+    u8 downloadPacket[0x100];
+    struct { s32 length; s32 i; } chunk;
     u32 header;
-    if (arg0 == 0) {
+    if (p_vsc_cmpl == 0) {
         wudInitSub();
         return;
     }
-    L.length = (u8)(wudDownloadTotal >= 0xFB ? 0xFB : wudDownloadTotal);
+    chunk.length = (u8)(wudDownloadTotal >= 0xFB ? 0xFB : wudDownloadTotal);
     header = wudDownloadHeader;
-    packet[0] = (u8)header;
-    packet[1] = (u8)(header >> 8);
-    packet[2] = (u8)(header >> 16);
-    packet[3] = (u8)(header >> 24);
-    for (L.i = 0; L.i < L.length; L.i++)
-        packet[L.i + 4] = *(volatile u8 *)((u32)&wudDownloadData[0] + L.i + 8);
-    wudDownloadOffset = L.length;
-    BTM_VendorSpecificCommand(0xFC4C, (u8)(L.length + 4), packet, WUDiDownloadPatchCallback);
+    downloadPacket[0] = (u8)header;
+    downloadPacket[1] = (u8)(header >> 8);
+    downloadPacket[2] = (u8)(header >> 16);
+    downloadPacket[3] = (u8)(header >> 24);
+    for (chunk.i = 0; chunk.i < chunk.length; chunk.i++)
+        downloadPacket[chunk.i + 4] = *(volatile u8 *)((u32)&wudDownloadData[0] + chunk.i + 8);
+    wudDownloadOffset = chunk.length;
+    BTM_VendorSpecificCommand(0xFC4C, (u8)(chunk.length + 4), downloadPacket, WUDiDownloadPatchCallback);
 }
 void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     /* Continuation callback for the 0xFC4C patch-download VSC: send the next chunk
