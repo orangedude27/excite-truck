@@ -2713,13 +2713,12 @@ extern "C" void attachVfDrivers(s32* drivers, void* context) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" s32 detachDriveMasked(s8 drive) {
-    typedef s32 (*StatusFn)(void);
-    /* Detach the drive named by `drive` (detachDriveByLetter), then map its status
+extern "C" s32 detachDriveMasked(s8 driveLetter) {
+    /* Detach the drive named by `driveLetter` (detachDriveByLetter), then map its status
        to a 0/-1 success mask (vfStatusToMask). The no-arg cast is a trampoline that
        leaves r3, holding the detach result, live for the mapping call. */
-    detachDriveByLetter(drive);
-    return ((StatusFn)vfStatusToMask)();
+    detachDriveByLetter(driveLetter);
+    return ((s32 (*)(void))vfStatusToMask)();
 }
 #pragma dont_inline reset
 
