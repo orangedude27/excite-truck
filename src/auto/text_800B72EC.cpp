@@ -10245,7 +10245,7 @@ extern "C" s32 TRKPostEvent(void *);
 extern "C" s32 TRKMessageSend(void *);
 extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32, s32);
 extern "C" void *memorySoundArchiveCtor(void *);
-extern "C" s32 fn_800ECB90(void *, s32);
+extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *, s32);
 extern "C" void fn_800CEF60(void *, void *, s32);
 #pragma push
 #pragma pool_data on
@@ -10276,7 +10276,7 @@ extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) 
     if (*(void * volatile *)((u8 *)base + 0x5C8) == NULL) {
         Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, (s32)0xEFC, s_hbmbase_assert_msg);
     }
-    if (fn_800ECB90(*(void * volatile *)((u8 *)base + 0x5C8), arg0) == 0) {
+    if (Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(*(void * volatile *)((u8 *)base + 0x5C8), arg0) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, (s32)0xF01, s_hbmbase_setup_msg);
     }
     fn_800CEF60(base, *(void * volatile *)((u8 *)base + 0x5C8), 0);

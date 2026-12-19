@@ -1293,7 +1293,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800ECB38(void *self, 
 #pragma pool_strings off
 #pragma readonly_strings off
 #pragma opt_common_subs off
-extern "C" s32 fn_800ECB90(void *arg0, s32 arg1) {
+extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *arg0, s32 arg1) {
     extern void Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv(void *, const void *);
     extern void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(void *, s32);
     extern void SetInfoChunk__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCvUl(void *, const void *, u32);

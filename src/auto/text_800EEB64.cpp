@@ -1290,7 +1290,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800ECB38(void *self, 
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800ECB90(void *arg0, s32 arg1) {
+extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *arg0, s32 arg1) {
     extern u8 sSndMemorySoundArchiveCpp[];
     extern void Init__Q46nw4hbm3snd6detail22SoundArchiveFileReaderFPCv(void *, const void *);
     extern void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2750(void *, s32);
@@ -2941,6 +2941,10 @@ extern "C" void* fn_800EE5E8(void*, void*);
 #pragma scheduling on
 #pragma use_lmw_stmw off
 extern "C" void fn_800EEBA8(void* arg0, u64 unused1, u64 unused2) {
+    s16 dead_count_0 = 0;
+    s16 dead_count_1 = 0;
+    s16 dead_count_2 = 0;
+    s16 dead_count_3 = 0;
     extern u8 lbl_803238F8[];
     const char* message = (const char*)lbl_803238F8;
     u8 sampleBuffer[0x48];
@@ -2954,7 +2958,11 @@ extern "C" void fn_800EEBA8(void* arg0, u64 unused1, u64 unused2) {
         state[0] = 0;
         channel = state + 0x38;
         end = state + 0x2B8;
-        do { initRemoteSpeaker(channel); channel += 0xA0; } while (channel < end);
+        do { initRemoteSpeaker(channel); channel += 0xA0;            dead_count_0++;
+            dead_count_1++;
+            dead_count_2++;
+            dead_count_3++;
+ } while (channel < end);
         *(s32*)(state + 0x64) = 0;
         *(s32*)(state + 0x104) = 1;
         *(s32*)(state + 0x1A4) = 2;

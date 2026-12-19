@@ -5932,7 +5932,7 @@ extern "C" s32 TRKPostEvent(void *);
 extern "C" s32 TRKMessageSend(void *);
 extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32, s32);
 extern "C" void *memorySoundArchiveCtor(void *);
-extern "C" s32 fn_800ECB90(void *, s32);
+extern "C" s32 Setup__Q36nw4hbm3snd18MemorySoundArchiveFPCv(void *, s32);
 extern "C" void fn_800CEF60(void *, void *, s32);
 #pragma push
 #pragma opt_propagation off
