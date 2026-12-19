@@ -3310,23 +3310,23 @@ extern "C" void fn_800A90F8(void *volume, s32 sector) {
     return firstError & ((s32)(-firstError | firstError) >> 31);
 }
 
-extern "C" s32 vfFlushDataCacheSpecific(void *arg0, u32 arg1) {
+/* Write back every dirty data-cache page of the volume whose owner signature (+0x1C, at the list head volume+0x1634 and along p_next) is 0 or matches `signature`; stop at the first I/O error. Used by file close to push a file's cached pages to disk. */ extern "C" s32 vfFlushDataCacheSpecific(void *p_vol, u32 signature) {
     s32 result = 0;
-    void *head;
-    void *node;
-    if (*(u32 *)((u8 *)arg0 + 0x1624) & 7) {
-        head = *(void **)((u8 *)arg0 + 0x1634);
-        if (*(u32 *)((u8 *)head + 0x1C) == 0 || *(u32 *)((u8 *)head + 0x1C) == arg1) {
-            result = ((s32 (*)(void *, void *))flushDirtyBlock)(arg0, head);
+    void *page;
+    void *next;
+    if (*(u32 *)((u8 *)p_vol + 0x1624) & 7) {
+        page = *(void **)((u8 *)p_vol + 0x1634);
+        if (*(u32 *)((u8 *)page + 0x1C) == 0 || *(u32 *)((u8 *)page + 0x1C) == signature) {
+            result = ((s32 (*)(void *, void *))flushDirtyBlock)(p_vol, page);
             if (result != 0) return result;
         }
-        node = *(void **)((u8 *)head + 0x20);
-        while (node != head) {
-            if (*(u32 *)((u8 *)node + 0x1C) == 0 || *(u32 *)((u8 *)node + 0x1C) == arg1) {
-                result = ((s32 (*)(void *, void *))flushDirtyBlock)(arg0, node);
+        next = *(void **)((u8 *)page + 0x20);
+        while (next != page) {
+            if (*(u32 *)((u8 *)next + 0x1C) == 0 || *(u32 *)((u8 *)next + 0x1C) == signature) {
+                result = ((s32 (*)(void *, void *))flushDirtyBlock)(p_vol, next);
                 if (result != 0) return result;
             }
-            node = *(void **)((u8 *)node + 0x20);
+            next = *(void **)((u8 *)next + 0x20);
         }
     }
     return result;
