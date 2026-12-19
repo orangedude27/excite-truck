@@ -15,7 +15,7 @@ extern float lbl_80562EE0;
 extern float lbl_80562EE4;
 extern char lbl_8033A380[];
 typedef struct { char s0[0x10], s10[0xC], s1C[0xC], s28[0xC], s34[0xC], s40[0xC], s4C[0xC], s58[0xC], s64[0xC]; } Lbl801EF;
-extern char lbl_8055B098[4];
+extern char strShaft[4];
 extern char lbl_8055B0A0[4];
 extern char lbl_8055B0A8[4];
 extern char lbl_8055B0B0[4];
@@ -47,7 +47,7 @@ void **createXrayContext(void **arg0, void *arg1) {
     *((void **)*arg0 + 10) = mrModelCreateFromPath("spin_r.mod", 0, 0);
     *((void **)*arg0 + 2) = createModelHandle(**(void ***)arg0, "mount_ul", -1);
     *((void **)*arg0 + 3) = createModelHandle(**(void ***)arg0, "mount_ll", -1);
-    *((void **)*arg0 + 6) = createLinkedModelHandle(*((void **)*arg0 + 3), lbl_8055B098, -1);
+    *((void **)*arg0 + 6) = createLinkedModelHandle(*((void **)*arg0 + 3), strShaft, -1);
     *((void **)*arg0 + 4) = createLinkedModelHandle(*((void **)*arg0 + 3), lbl_8055B0A0, -1);
     *((void **)*arg0 + 5) = createModelHandle(**(void ***)arg0, "shock_ul", -1);
     *((void **)*arg0 + 7) = createModelHandle(**(void ***)arg0, lbl_8055B0A8, -1);
@@ -55,7 +55,7 @@ void **createXrayContext(void **arg0, void *arg1) {
     *((float *)*arg0 + 18) = 1.0f;
     *((void **)*arg0 + 11) = createModelHandle(**(void ***)arg0, "mount_ur", -1);
     *((void **)*arg0 + 12) = createModelHandle(**(void ***)arg0, "mount_lr", -1);
-    *((void **)*arg0 + 15) = createLinkedModelHandle(*((void **)*arg0 + 12), lbl_8055B098, -1);
+    *((void **)*arg0 + 15) = createLinkedModelHandle(*((void **)*arg0 + 12), strShaft, -1);
     *((void **)*arg0 + 13) = createLinkedModelHandle(*((void **)*arg0 + 12), lbl_8055B0A0, -1);
     *((void **)*arg0 + 14) = createModelHandle(**(void ***)arg0, "shock_ur", -1);
     *((void **)*arg0 + 16) = createModelHandle(**(void ***)arg0, lbl_8055B0B0, -1);
