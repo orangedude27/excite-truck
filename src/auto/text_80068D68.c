@@ -3822,7 +3822,7 @@ static void gki_remove_pool_from_list_local(UINT8 pool_id)
     }
 }
 
-extern s32 fn_8006EBF4(void);
+extern s32 gkiOsMalloc(void);
 #pragma use_lmw_stmw off
 UINT8 GKI_create_pool(UINT16 size, UINT16 count, UINT8 permission, void *p_mem_pool)
 {
@@ -3848,7 +3848,7 @@ UINT8 GKI_create_pool(UINT16 size, UINT16 count, UINT8 permission, void *p_mem_p
     mem_needed = (tempsize + BUFFER_PADDING_SIZE) * count;
 
     if (!p_mem_pool)
-        p_mem_pool = ((void *(*)(UINT32))fn_8006EBF4)(mem_needed);
+        p_mem_pool = ((void *(*)(UINT32))gkiOsMalloc)(mem_needed);
 
     if (p_mem_pool) {
         gki_init_free_queue(xx, size, count, p_mem_pool);
@@ -4277,7 +4277,7 @@ void fn_8006EBF0(void) {
 }
 
 extern s32 wudAppMemAlloc();
-s32 fn_8006EBF4(void) {
+s32 gkiOsMalloc(void) {
     // Forwards the app allocator's result (GKI uses this to obtain a memory pool); the zero case is kept explicit.
     s32 result = wudAppMemAlloc();
     if (result == 0) {

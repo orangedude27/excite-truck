@@ -1538,7 +1538,7 @@ static void gki_remove_pool_from_list_local(UINT8 pool_id)
     }
 }
 
-extern s32 fn_8006EBF4(void);
+extern s32 gkiOsMalloc(void);
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
@@ -1590,7 +1590,7 @@ extern void fn_8006EBF0(void);
 
 
 extern s32 wudAppMemAlloc();
-extern s32 fn_8006EBF4(void);
+extern s32 gkiOsMalloc(void);
 
 
 extern void fn_80068E08(s32);
