@@ -631,8 +631,8 @@ extern "C" void fn_801B8914(void) {
 #pragma scheduling invalid_target
 /* Forward a per-slot request to the arena master's f42 vtable method, which
  * validates it (the tail call returns its status: nonzero rejects the request). */
-extern "C" void forwardSlotRequest(void *slotIndex, void *request, void *flags) {
-    ((Dummy_801B8318 *)gArenaMaster)->f42(slotIndex, request, flags);
+/* Forward a per-slot request to the arena master's f42 vtable method; it validates and returns the status (nonzero rejects). */ extern "C" void forwardSlotRequest(void *slot, void *req, void *reqFlags) {
+    ((Dummy_801B8318 *)gArenaMaster)->f42(slot, req, reqFlags);
 }
 #pragma scheduling on
 #pragma cplusplus off
