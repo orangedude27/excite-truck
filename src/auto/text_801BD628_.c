@@ -688,7 +688,7 @@ extern int csRecords;
 extern int ccRecords;
 extern int cxBuffer;
 extern int vehicleSlotIndex;
-void fn_801BEDA8(int *outStates, int *outAngles, int *outWheels, int *outExtra, int *outCount) {
+void getVehicleRecordArrays(int *outStates, int *outAngles, int *outWheels, int *outExtra, int *outCount) {
     /* Copy the four global parallel-array base pointers and their element count into the caller's outputs. */
     *outStates = massRecords;
     *outAngles = csRecords;

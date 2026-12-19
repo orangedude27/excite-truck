@@ -193,7 +193,7 @@ void fn_80252C78(void) {
     #undef nextCameraSlot
 }
 
-extern void fn_801BEDA8(int *, int *, int *, int *, int *);
+extern void getVehicleRecordArrays(int *, int *, int *, int *, int *);
 extern void carPostUpdate(void);
 extern void fn_801BF1B4(void);
 extern void fn_8025280C(void *, float);
@@ -227,7 +227,7 @@ void runVehicleSimStep(void)
   int j;
   float phase;
 
-  fn_801BEDA8(&a, &b, &c, &d, &count);
+  getVehicleRecordArrays(&a, &b, &c, &d, &count);
   for (i = 0; i < count; i++)
   {
     fn_8025280C((void *) (a + (i * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));

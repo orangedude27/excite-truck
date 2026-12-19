@@ -1562,7 +1562,7 @@ extern int isDebugModeEnabled(void);
 extern void fn_80196A9C(void);
 extern void fn_801C56AC(void);
 extern void **getArenaMaster(void);
-extern void fn_801BEDA8(void *, void *, void *, void *, void *);
+extern void getVehicleRecordArrays(void *, void *, void *, void *, void *);
 extern void fn_80183E7C(void *);
 extern void updateVehicleNodeForces(void *, void *);
 extern void fn_8017C7C8(void *, float *, float *);
@@ -1659,7 +1659,7 @@ void updateVehiclePhysics(void) {
     r18 = getArenaMaster();
     ((void (*)(void *))(*(void ***)r18)[0xC8 / 4])(r18);
     frame.sp78 = 0;
-    fn_801BEDA8(&frame.sp88, &frame.sp84, &frame.sp80, &frame.sp7c, &frame.sp78);
+    getVehicleRecordArrays(&frame.sp88, &frame.sp84, &frame.sp80, &frame.sp7c, &frame.sp78);
     table = (void **)gCarTable;
     f18 = lbl_80561CAC;
     f14 = lbl_80561D34;
