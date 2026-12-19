@@ -44,7 +44,7 @@ int fn_80138BE4(float a, float b) {
 #pragma dont_inline on
 /* Near-zero test for the motion-crossing solver (motion_is_zero): true when
  * |value| is within the small tolerance 10 * s_floatEpsilon[0]. */
-int motionIsZero(float value) {
+/* Near-zero test for the motion-crossing solver: true when |value| is within the small tolerance 10 * s_floatEpsilon[0]. */ int motionIsZero(float value) {
     return (float)__fabs((double)value) <= kMotionEpsilonScale * s_floatEpsilon[0];
 }
 #pragma dont_inline reset
