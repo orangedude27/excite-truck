@@ -566,7 +566,7 @@ void *fn_802A5AE8(void *, s32, s32);
 void spawnRainSystem(f32);
 #define SpawnRainSystem spawnRainSystem /* creates the "rain system" effect (resource 0x44) */
 #define SpawnSnowSystem createSnowSystem /* creates the "snow system" effect (resource 0xBC) */
-s32 spawnWeatherSystem(s32 modePtr) {
+/* Spawn the rain weather system (mode 1) or the snow weather system (mode 2) at intensity 1.0f; other modes do nothing. */ s32 spawnWeatherSystem(s32 modePtr) {
     /* Select a weather effect from the mode at `modePtr`: 1 spawns the rain
      * system, 2 the snow system; any other value does nothing. */
     s32 mode = *(s32 *)modePtr;
