@@ -528,7 +528,7 @@ extern "C" s32 sdCommandAsyncComplete(s32, void *);
   }
   }
 extern "C" void getVolumeByPath(s32 arg0);
-extern "C" s32 fn_800B6004(void *);
+extern "C" s32 vfUpdateMountState(void *);
 extern "C" void vfLockRelease(void *arg0);
 extern "C" s32 vfLockAcquire(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
@@ -8940,7 +8940,7 @@ enum {
 #define VF_DEV_FAILED               0x15
 #define VF_ERR_DEVICE_RETRY         0x1000
 
-/* What fn_800B6004 reports for a volume, and what a file operation answers
+/* What vfUpdateMountState reports for a volume, and what a file operation answers
  * with.  The mount code calls the same 0xA VF_ERR_NO_DEVICE. */
 #define VF_ERR_NOT_MOUNTED          9  /* no media, or nothing mounted */
 #define VF_ERR_BAD_REQUEST          10 /* the request does not fit the file */
@@ -8962,7 +8962,7 @@ enum {
  * pf2_fopen (VFipf2_fopen), which parses the mode and the path first.
  *
  * The volume's recursive lock is held over the whole operation, and
- * fn_800B6004 first carries out any mount or unmount waiting on the volume
+ * vfUpdateMountState first carries out any mount or unmount waiting on the volume
  * and says whether it can be used at all.  A write-protected volume still
  * lets an open for writing get as far as the open itself - the same
  * allowance close() makes - so the handle is created and the error recorded
@@ -8979,7 +8979,7 @@ extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused 
     *handleOut = 0;
     volume = ((u8 *(*)(void))getVolumeByPath)();
     VFiPFLOCK_Acquire(VF_VOL_LOCK(volume));
-    result = fn_800B6004(volume);
+    result = vfUpdateMountState(volume);
     if (result != 0 && (result != VF_ERR_WRITE_PROTECTED || mode != VF_MODE_WRITE)) {
         VFiPFLOCK_Release((void *)((volatile u8 *)volume + 0x1F90));
         VF_LAST_ERROR = result;
@@ -8997,14 +8997,14 @@ extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused 
     return result;
 }
 
-extern "C" s32 fn_800B6004(void *);
+extern "C" s32 vfUpdateMountState(void *);
 #define FN786C_RET s32
 extern "C" FN786C_RET vfWriteComplete(void *);
 /* Close one of a volume's file handles - the work behind the public close,
  * which runs here on the file thread (fn_800B74E0) and answers 0 or -1.
  *
  * The volume is taken from the handle's stream and locked for the whole
- * operation; fn_800B6004 first carries out any mount or unmount waiting on it
+ * operation; vfUpdateMountState first carries out any mount or unmount waiting on it
  * and says whether it can be used at all.  A write-protected volume still
  * lets a file opened for writing get this far, so that the write it queued is
  * dropped rather than left hanging.  The stream has to be one that is open,
@@ -9036,7 +9036,7 @@ extern "C" FN786C_RET vfWriteComplete(void *);
     }
 
     vfLockAcquire(volume + 0x1F90);
-    status = fn_800B6004(volume);
+    status = vfUpdateMountState(volume);
     if (status != 0 && (status != VF_ERR_WRITE_PROTECTED || VF_HANDLE_MODE(file) != VF_MODE_WRITE)) {
         vfLockRelease(volume + 0x1F90);
         VF_LAST_ERROR = status;
@@ -11014,7 +11014,7 @@ struct VFiPFVolume {
 #define VF_VOL_KEEP_FAT        0x0080 /* mount: leave the FAT as it is */
 
 /* The VF instance (vfManagerBlock) counts the volumes it holds mounted; every
- * mount and every unmount of VFiPFVOL_UpdateMountState/fn_800B6004 moves it. */
+ * mount and every unmount of VFiPFVOL_UpdateMountState/vfUpdateMountState moves it. */
 #define VF_MOUNT_COUNT         vfManagerBlock[13]
 
 /* One drive slot, and the drive letters 'A'..'Z' they are named by. */
@@ -11380,7 +11380,7 @@ done:
  * waiting mount is only cleared.
  *
  * Returns the mount's own error when it fails, otherwise 0 while the file
- * system is mounted and VF_ERR_NOT_MOUNTED when it is not.  fn_800B6004 is this
+ * system is mounted and VF_ERR_NOT_MOUNTED when it is not.  vfUpdateMountState is this
  * same routine answering VF_ERR_WRITE_PROTECTED for write-protected media.
  */
 extern "C" s32 VFiPFVOL_UpdateMountState(void *volume) {
@@ -11463,7 +11463,7 @@ extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
-extern "C" s32 fn_800B6004(void *arg0) {
+extern "C" s32 vfUpdateMountState(void *arg0) {
     s32 result;
     u16 flags;
     if (VFiPFVOL_IsMediaPresent(arg0) != 0) {

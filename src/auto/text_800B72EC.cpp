@@ -478,7 +478,7 @@ extern "C" s32 sdCommandAsyncComplete(s32, void *);
   }
   }
 extern "C" void getVolumeByPath(s32 arg0);
-extern "C" s32 fn_800B6004(void *);
+extern "C" s32 vfUpdateMountState(void *);
 extern "C" void vfLockRelease(void *arg0);
 extern "C" s32 vfLockAcquire(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
@@ -2082,7 +2082,7 @@ enum {
 #define VF_DEV_FAILED               0x15
 #define VF_ERR_DEVICE_RETRY         0x1000
 
-/* What fn_800B6004 reports for a volume, and what a file operation answers
+/* What vfUpdateMountState reports for a volume, and what a file operation answers
  * with.  The mount code calls the same 0xA VF_ERR_NO_DEVICE. */
 #define VF_ERR_NOT_MOUNTED          9  /* no media, or nothing mounted */
 #define VF_ERR_BAD_REQUEST          10 /* the request does not fit the file */
@@ -2103,7 +2103,7 @@ enum {
 extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused */);
 
 
-extern "C" s32 fn_800B6004(void *);
+extern "C" s32 vfUpdateMountState(void *);
 #define FN786C_RET s32
 extern "C" FN786C_RET vfWriteComplete(void *);
 extern "C" void *VFiPFFILE_p_fclose(void *file);
@@ -2472,7 +2472,7 @@ struct VFiPFVolume {
 #define VF_VOL_KEEP_FAT        0x0080 /* mount: leave the FAT as it is */
 
 /* The VF instance (vfManagerBlock) counts the volumes it holds mounted; every
- * mount and every unmount of VFiPFVOL_UpdateMountState/fn_800B6004 moves it. */
+ * mount and every unmount of VFiPFVOL_UpdateMountState/vfUpdateMountState moves it. */
 #define VF_MOUNT_COUNT         vfManagerBlock[13]
 
 /* One drive slot, and the drive letters 'A'..'Z' they are named by. */
@@ -2519,7 +2519,7 @@ extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
-extern "C" s32 fn_800B6004(void *arg0);
+extern "C" s32 vfUpdateMountState(void *arg0);
 
 
 struct CacheKey { u32 flag; s32 key; };
