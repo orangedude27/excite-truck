@@ -2033,7 +2033,7 @@ void fn_802B83CC(void) {
     }
 }
 /* Rescale the UI state's X and Y fields from the live framebuffer resolution to the fixed 640x480 reference grid. */
-void fn_802B84E4(void *state) {
+void scaleDebugInputToReferenceResolution(void *state) {
 #define REF_WIDTH  0x280
 #define REF_HEIGHT 0x1E0
 #define CUR_FB_WIDTH  sScreenWidth
@@ -2111,14 +2111,14 @@ void applyUiEventConfig(void *config) {
         gDebugInputState[2] = ((s32 *)config)[2];
         gDebugInputState[3] = ((s32 *)config)[3];
         gDebugInputState[4] = ((s32 *)config)[4];
-        fn_802B84E4(gDebugInputState);
+        scaleDebugInputToReferenceResolution(gDebugInputState);
         fn_802B83CC();
         redrawBrushPreview(gDebugInputState[0]);
     }
 }
 #pragma pop
 extern void fn_802B83CC(void);
-extern void fn_802B84E4(void *);
+extern void scaleDebugInputToReferenceResolution(void *);
 extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
 #pragma cplusplus on
