@@ -759,7 +759,7 @@ int fn_8001B308(const void *arg0, int arg1, int arg2) {
 }
 #define gMapMarkerRecords lbl_803583C8 /* the 16-entry array of 0x14-byte ring-challenge map markers */
 /* Release a map-marker record: clear its active flag (+0x10) and reset its id fields (+0, +4) to the free state. */
-void releaseMapMarkerSlot(int index) {
+/* Release a map-marker slot: clear its active flag (+0x10) and reset its ids to the free state (0, -1). */ void releaseMapMarkerSlot(int index) {
     *(gMapMarkerRecords + index * 0x14 + 0x10) = 0;
     *(int *)&gMapMarkerRecords[index * 0x14] = 0;
     *(int *)&gMapMarkerRecords[index * 0x14 + 4] = -1;
