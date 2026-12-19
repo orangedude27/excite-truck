@@ -126,17 +126,17 @@ extern float sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_80563320;
 extern char sMusicVolumeOptionKey[], sEffectsVolumeOptionKey[];
 extern void advanceGameState(void);
-void decreaseVolumeSetting(int arg0) {
+/* Volume panel "down" command for the selected row: lower the music volume (row 0, pushed to the music mixer at once) or the effects volume (row 1) by sVolumeStep, clamped to 0.0; row 4 leaves the panel through the menu state machine in reverse. */ void decreaseVolumeSetting(int selection) {
     float value;
-    if (arg0 == 1)
+    if (selection == 1)
         goto case_one;
-    if (arg0 >= 1)
+    if (selection >= 1)
         goto check_four;
-    if (arg0 >= 0)
+    if (selection >= 0)
         goto case_zero;
     return;
 check_four:
-    if (arg0 == 4)
+    if (selection == 4)
         goto call_four;
     return;
 case_zero:
