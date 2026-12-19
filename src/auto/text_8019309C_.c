@@ -2263,7 +2263,7 @@ extern float gLevelMax, gLevelMin;
 extern const float lbl_80562230, lbl_80562234, lbl_80562238;
 extern float __fabsf(float);
 #pragma opt_propagation off
-void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, float farg2)
+void computeAiThrottleBrake(float *arg0, float *arg1, int *arg2, float farg0, float farg1, float farg2)
 {
   float temp_f5;
   double mag0;
@@ -3916,7 +3916,7 @@ void fn_80198530(AIDriver *o)
     o->input28 = v;
   }
   gearDir = 1;
-  fn_80196250(&throttle, &brake, &gearDir, o->input28, PSVECDotProduct(o->vehicle->dir, o->vehicle->vel), o->input2C);
+  computeAiThrottleBrake(&throttle, &brake, &gearDir, o->input28, PSVECDotProduct(o->vehicle->dir, o->vehicle->vel), o->input2C);
   f31 = 0.0f;
   if ((o->aiMode == 1) && (fn_801B3064() < o->currentTime))
   {
