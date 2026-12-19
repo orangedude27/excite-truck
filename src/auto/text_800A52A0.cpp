@@ -3314,17 +3314,16 @@ extern "C" s32 fn_800A9138(void *arg0, u32 arg1) {
     s32 result = 0;
     void *head;
     void *node;
-    void *self = arg0;
     if (*(u32 *)((u8 *)arg0 + 0x1624) & 7) {
         head = *(void **)((u8 *)arg0 + 0x1634);
-        if (*(u32 *)((u8 *)head + 0x1C) != 0 && *(u32 *)((u8 *)head + 0x1C) == arg1) {
-            result = ((s32 (*)(void *, void *))flushDirtyBlock)(self, head);
+        if (*(u32 *)((u8 *)head + 0x1C) == 0 || *(u32 *)((u8 *)head + 0x1C) == arg1) {
+            result = ((s32 (*)(void *, void *))flushDirtyBlock)(arg0, head);
             if (result != 0) return result;
         }
         node = *(void **)((u8 *)head + 0x20);
         while (node != head) {
-            if (*(u32 *)((u8 *)node + 0x1C) != 0 && *(u32 *)((u8 *)node + 0x1C) == arg1) {
-                result = ((s32 (*)(void *, void *))flushDirtyBlock)(self, node);
+            if (*(u32 *)((u8 *)node + 0x1C) == 0 || *(u32 *)((u8 *)node + 0x1C) == arg1) {
+                result = ((s32 (*)(void *, void *))flushDirtyBlock)(arg0, node);
                 if (result != 0) return result;
             }
             node = *(void **)((u8 *)node + 0x20);
