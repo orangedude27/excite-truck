@@ -733,7 +733,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
 }
 #pragma pop
 #pragma dont_inline reset
-extern f32 fn_80149F00(void *, void *);
+extern f32 getRemainingSoundExtent(void *, void *);
 extern s32 getGradeRank(s32);
 /* Update a sound-debug readout: derive a phase index from the sound's frame, pick the frame/voice value, flag a voice sub-object on change, and store the extent and its band. */ void updateSoundDebugReadout(void *state, void *sound, s32 arg2) {
     /* Update a sound-debug readout: derive a phase index from the sound's frame, pick the
@@ -753,7 +753,7 @@ extern s32 getGradeRank(s32);
     }
     words[0] = index;
     if (getRecordPlayerCount() > 1) {
-        rate = fn_80149F00(state, sound);
+        rate = getRemainingSoundExtent(state, sound);
         value = *(int *)((char *)state + 0x10) == 0
             ? *(int *)((char *)state + 0x14) + (int)((f32)*(int *)((char *)state + 0x18) * rate)
             : 0;
@@ -796,7 +796,7 @@ extern s32 getGradeRank(s32);
 /* Returns a non-negative amount: the sound's lower extent (sub-object at +0x68,
  * float at +0x8D4) minus the state's position at +0x2C, clamped to zero; a
  * negative position also yields zero. */
-f32 fn_80149F00(void *state, void *sound) {
+f32 getRemainingSoundExtent(void *state, void *sound) {
     f32 pos;
     f32 bound;
     void *info;
@@ -1931,7 +1931,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     a = (Rec *)((Acc *)arg1)->get(storage);
     ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(storage, 0x64, strs + 0x398, arg2);
     b = (Rec *)((Acc *)arg1)->get(storage);
-    rate = ((f32 (*)(void *, void *))fn_80149F00)((u8 *)arg0 + 0x6C, arg0);
+    rate = ((f32 (*)(void *, void *))getRemainingSoundExtent)((u8 *)arg0 + 0x6C, arg0);
     if (a != 0 && b != 0) {
         time = (f32)fn_8002EFB4(rate, lbl_805616A0);
         if (time < lbl_8056163C) {
