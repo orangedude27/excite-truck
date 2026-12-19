@@ -961,7 +961,7 @@ extern void *initSoundSearchResult(void *, const char *, void *);
 extern void selectSoundMatchById(void *, s32);
 extern s32 fn_8024B874(s32);
 extern s32 getMatchEntryString(void *, s32);
-extern s32 fn_8024B8A4(void *, s32);
+extern s32 getSoundMatchValue(void *, s32);
 extern s32 fn_8024B8CC(s32);
 extern s32 fn_8024B8D4(s32);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
@@ -1008,7 +1008,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[51] = (s32)label;
     config.words[54] = zero;
     config.words[55] = zero;
-    config.words[59] = fn_8024B8A4(work, 0);
+    config.words[59] = getSoundMatchValue(work, 0);
     config.words[57] = zero;
     config.words[56] = (s32)label;
     config.words[58] = zero;
@@ -1020,7 +1020,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[61] = (s32)label;
     config.words[64] = zero;
     config.words[65] = zero;
-    config.words[69] = fn_8024B8A4(work, 1);
+    config.words[69] = getSoundMatchValue(work, 1);
     config.words[67] = zero;
     config.words[66] = (s32)label;
     config.words[68] = zero;
@@ -1032,7 +1032,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[71] = (s32)label;
     config.words[74] = zero;
     config.words[75] = zero;
-    config.words[79] = fn_8024B8A4(work, 2);
+    config.words[79] = getSoundMatchValue(work, 2);
     config.words[77] = zero;
     config.words[76] = (s32)label;
     config.words[78] = zero;
@@ -1044,7 +1044,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[81] = (s32)label;
     config.words[84] = zero;
     config.words[85] = zero;
-    config.words[89] = fn_8024B8A4(work, 3);
+    config.words[89] = getSoundMatchValue(work, 3);
     config.words[87] = zero;
     config.words[86] = (s32)label;
     config.words[88] = zero;
@@ -1056,7 +1056,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[91] = (s32)label;
     config.words[94] = zero;
     config.words[95] = zero;
-    config.words[99] = fn_8024B8A4(work, 4);
+    config.words[99] = getSoundMatchValue(work, 4);
     config.words[97] = zero;
     config.words[96] = (s32)label;
     config.words[98] = zero;
@@ -1576,7 +1576,7 @@ s32 getMatchEntryString(void *config, s32 index) {
     return (s32)&gEmptyString;
 }
 
-s32 fn_8024B8A4(void *config, s32 index) {
+s32 getSoundMatchValue(void *config, s32 index) {
     /* Return the first s32 of the indexed entry in the config's entry array, or -1 when out of range. */
     s32 **entries;
     if (index < *(s32 *)((char *)config + 0x1C)) {
