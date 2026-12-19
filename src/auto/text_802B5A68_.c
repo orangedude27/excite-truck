@@ -384,7 +384,7 @@ extern s32 clearHeapVerboseFlag(void);
 extern void *getSceneCallbackSingleton(void);
 extern s32 fn_802A7BDC(s32, s32);
 extern void setupMaterialMapImages(void);
-extern void fn_802C21C0(void);
+extern void reloadRoadOpacityTexture(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
@@ -472,7 +472,7 @@ void fn_802B5F98(void) {
 void fn_802B61B8(void) {
 #define viewMode gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define setupMaterialMap setupMaterialMapImages  /* rebuilds the "matmap"/"matmap2" images */
-#define reloadRoadOpacity fn_802C21C0 /* reloads the "roadopac.tga" texture */
+#define reloadRoadOpacity reloadRoadOpacityTexture /* reloads the "roadopac.tga" texture */
     if (viewMode == 3) {
         goto call_c;
     }
