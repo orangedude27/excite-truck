@@ -801,8 +801,8 @@ extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void dispatch(); virtual void v11(); virtual void v12();
     };
-    /* Call the slot-0x30 hook on this player's own HUD overlay, the fallback
-     * pointer at +0x1C of its entry in the overlay manager's per-player table. */
+    /* Call the slot-0x30 hook on this player's HUD overlay: the fallback pointer
+     * at +0x1C of its entry in the overlay manager's per-player table. */
     s32 *entry = (s32 *)&lbl_8034EEB8;
     entry += playerIndex * 4;
     ((Dummy *)entry[7])->dispatch();
