@@ -1042,26 +1042,26 @@ int readPcmStreamSamples(void *dstBuf, int reqBytes, int stream) {
 done:
     return reqBytes;
 }
-int waitForMp3ThreadExit(void) {
+/* Ask the MP3 worker thread to stop (gMp3ThreadRunning = 0) and wait up to a second for it to report that it exited (gMp3ThreadExited), logging each step. */ int waitForMp3ThreadExit(void) {
     extern void OSSleepTicks(unsigned long long);
-    char *base = (char *)&lbl_8034E260;
-    register unsigned int *tb;
-    register unsigned int multiplier;
-    register int elapsed;
+    char *msgBase = (char *)&lbl_8034E260;
+    register unsigned int *regBase;
+    register unsigned int divMagic;
+    register int waitedMs;
     gMp3ThreadRunning = 0;
-    ((void (*)(char *, ...))Abend_Log)(base + 0x65C);
-    elapsed = 0;
-    multiplier = 0x10624DD3;
-    tb = (unsigned int *)0x80000000;
+    ((void (*)(char *, ...))Abend_Log)(msgBase + 0x65C);
+    waitedMs = 0;
+    divMagic = 0x10624DD3;
+    regBase = (unsigned int *)0x80000000;
     while ((unsigned char)gMp3ThreadExited == 0) {
         OSSleepTicks((unsigned int)(5 * ((*(unsigned int *)0x800000F8 >> 2) / 1000)));
-        elapsed += 5;
-        if (elapsed > 0x3E8) {
-            ((void (*)(char *, ...))Abend_Log)(base + 0x67C);
+        waitedMs += 5;
+        if (waitedMs > 0x3E8) {
+            ((void (*)(char *, ...))Abend_Log)(msgBase + 0x67C);
             break;
         }
     }
-    ((void (*)(char *, ...))Abend_Log)(base + 0x6A8);
+    ((void (*)(char *, ...))Abend_Log)(msgBase + 0x6A8);
 }
 #pragma dont_inline reset
 #pragma scheduling on
