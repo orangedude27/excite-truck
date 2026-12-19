@@ -87,21 +87,21 @@ extern float lbl_80561490;
 #define DEFAULT_CURV_T   lbl_80561490 /* 0.0  */
 #define DEFAULT_CURV_DIST lbl_8056148C /* 60.0 */
 #pragma dont_inline on
-void setDefaultLineParams(void *arg0) {
+/* Fills a resource's line-parameter block (+0x00..+0x10) with the defaults: min_t=0.5, max_t=1.5, min_dist=13, curv_t=0, curv_dist=60. */ void setDefaultLineParams(void *resource) {
     /* Fill a resource's line parameters with the defaults: min_t=0.5, max_t=1.5,
      * min_dist=13, curv_t=0, curv_dist=60. */
     float curvT, curvDist, minDist, maxT, minT;
-    float *params = (float *)arg0;
+    float *lineParams = (float *)resource;
     minT = DEFAULT_MIN_T;
     maxT = DEFAULT_MAX_T;
     minDist = DEFAULT_MIN_DIST;
     curvDist = DEFAULT_CURV_DIST;
     curvT = DEFAULT_CURV_T;
-    params[0] = minT;
-    params[1] = maxT;
-    params[2] = minDist;
-    params[4] = curvDist;
-    params[3] = curvT;
+    lineParams[0] = minT;
+    lineParams[1] = maxT;
+    lineParams[2] = minDist;
+    lineParams[4] = curvDist;
+    lineParams[3] = curvT;
 }
 #pragma dont_inline reset
 
