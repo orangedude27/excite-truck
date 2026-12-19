@@ -454,7 +454,7 @@ extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
 extern void btsndHcicWriteClassOfDevice(void *, void *);
 extern void hidh_init(void);
-extern void DBPrintf_8006CFA8(const char *, ...);
+extern void debugPrint(const char *, ...);
 extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern char lbl_80313464[];
@@ -709,7 +709,7 @@ extern tBTM_STATUS BTM_WriteStoredLinkKey(UINT8, BD_ADDR *, LINK_KEY *, tBTM_CMP
 extern void SCFlushAsync(void *);
 extern void btaDmSearchCancel(void);
 extern void WUDStoredLinkKeyCallback(void *);
-extern void DBPrintf_8006CFA8(const char *, ...);
+extern void debugPrint(const char *, ...);
 extern u8 lbl_80393058[];
 extern char lbl_80313238[];
 extern u8 lbl_803C0D48[];
@@ -1240,7 +1240,7 @@ extern char lbl_803131A4[];
 /* Logs and dispatches an application memory allocation through the WUD callback table. */
 s32 wudAppMemAlloc(void *size) {
 #define sAppMemAllocLog lbl_803131A4
-    DBPrintf_8006CFA8(sAppMemAllocLog);
+    debugPrint(sAppMemAllocLog);
     return (*(s32 (**)(void *))(wudCB + 0x674))(size);
 #undef sAppMemAllocLog
 }
@@ -1249,7 +1249,7 @@ extern char lbl_803131B4[];
 /* Logs and dispatches an application memory free through the WUD callback table. */
 void fn_80068E08(s32 block) {
 #define sAppMemFreeLog lbl_803131B4
-    DBPrintf_8006CFA8(sAppMemFreeLog);
+    debugPrint(sAppMemFreeLog);
     ((void (*)(s32))(*(u32 *)(wudCB + 0x678)))(block);
 #undef sAppMemFreeLog
 }
@@ -1268,7 +1268,7 @@ void SyncFlushCallback(s32 status) {
     enum { WUD_STATE_SYNC_COMPLETE = 23 };
     enum { SC_STATUS_OK = 0 };
 
-    DBPrintf_8006CFA8(lbl_803131C4 /* "SyncFlushCallback() : %d, Sync: %d\n" */, status,
+    debugPrint(lbl_803131C4 /* "SyncFlushCallback() : %d, Sync: %d\n" */, status,
                       wudCB[0xC] /* _wcb.syncState */);
     if (wudCB[0xC] != WUD_STATE_START) {
         if (status == SC_STATUS_OK)
@@ -1281,10 +1281,10 @@ void SyncFlushCallback(s32 status) {
 /* WUD SC flush completion callback for delete: logs the status and delete state,
  * and advances delete state to 8 if it was non-zero. */
 void DeleteFlushCallback(s32 status) {
-    extern void DBPrintf_8006CFA8(const char *, ...);
+    extern void debugPrint(const char *, ...);
     extern u8 lbl_803131E8[];
     extern u8 wudCB[];
-    DBPrintf_8006CFA8((const char *)lbl_803131E8, status, wudCB[0xD]);
+    debugPrint((const char *)lbl_803131E8, status, wudCB[0xD]);
     if (wudCB[0xD] != 0) wudCB[0xD] = 8;
 }
 
@@ -1292,12 +1292,12 @@ void DeleteFlushCallback(s32 status) {
  * the pending shutdown alarm, sets the shutdown state to 3, and posts the
  * shutdown work message. */
 void fn_80068F28(s32 result) {
-    extern void DBPrintf_8006CFA8(const char *, ...);
+    extern void debugPrint(const char *, ...);
     extern char lbl_80313210[];
     extern u8 wudCB[];
     extern void OSCancelAlarm(OSAlarm *);
     extern void postBtaDisableEvent(void);
-    DBPrintf_8006CFA8(lbl_80313210, result, wudCB[0x11]);
+    debugPrint(lbl_80313210, result, wudCB[0x11]);
     OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
     wudCB[0x11] = 3;
     postBtaDisableEvent();
@@ -1462,7 +1462,7 @@ s32 fn_80069178(void) {
         index++;
     } while ((u32)index < 0xA);
 
-    DBPrintf_8006CFA8(lbl_80313238, count);
+    debugPrint(lbl_80313238, count);
     if (SCSetBtDeviceInfoArray(lbl_80393058) != 0) {
         return 0x19;
     }
@@ -1513,7 +1513,7 @@ s32 fn_800692D0(void) {
     if (callback != 0) {
         ((void (*)(u8, u8))callback)(1, base[0x666]);
     }
-    DBPrintf_8006CFA8(lbl_80313258);
+    debugPrint(lbl_80313258);
     return 0;
 }
 
@@ -1728,9 +1728,9 @@ void fn_80069408(void) {
         } else {
             u8 *info = base + 0xC68;
             void *di = WUDiGetDevInfo(info + 0x40);
-            DBPrintf_8006CFA8((const char *)(strings + 0x1B4));
-            DBPrintf_8006CFA8((const char *)(strings + 0x1CC), ((u8 *)di)[0x40], ((u8 *)di)[0x41], ((u8 *)di)[0x42], ((u8 *)di)[0x43], ((u8 *)di)[0x44], ((u8 *)di)[0x45]);
-            DBPrintf_8006CFA8((const char *)(strings + 0x1F8), ((u8 *)di)[0x46], ((u8 *)di)[0x47], ((u8 *)di)[0x48], ((u8 *)di)[0x49], ((u8 *)di)[0x4A], ((u8 *)di)[0x4B], ((u8 *)di)[0x4C], ((u8 *)di)[0x4D], ((u8 *)di)[0x4E], ((u8 *)di)[0x4F], ((u8 *)di)[0x50], ((u8 *)di)[0x51], ((u8 *)di)[0x52], ((u8 *)di)[0x53], ((u8 *)di)[0x54], ((u8 *)di)[0x55]);
+            debugPrint((const char *)(strings + 0x1B4));
+            debugPrint((const char *)(strings + 0x1CC), ((u8 *)di)[0x40], ((u8 *)di)[0x41], ((u8 *)di)[0x42], ((u8 *)di)[0x43], ((u8 *)di)[0x44], ((u8 *)di)[0x45]);
+            debugPrint((const char *)(strings + 0x1F8), ((u8 *)di)[0x46], ((u8 *)di)[0x47], ((u8 *)di)[0x48], ((u8 *)di)[0x49], ((u8 *)di)[0x4A], ((u8 *)di)[0x4B], ((u8 *)di)[0x4C], ((u8 *)di)[0x4D], ((u8 *)di)[0x4E], ((u8 *)di)[0x4F], ((u8 *)di)[0x50], ((u8 *)di)[0x51], ((u8 *)di)[0x52], ((u8 *)di)[0x53], ((u8 *)di)[0x54], ((u8 *)di)[0x55]);
             state->b[0xE] = 2;
             BTM_WriteStoredLinkKey(1, (BD_ADDR *)((u8 *)di + 0x40), (LINK_KEY *)((u8 *)di + 0x46), WUDStoredLinkKeyCallback);
             state->b[0xC] = 8;
@@ -1796,7 +1796,7 @@ void fn_80069408(void) {
             v = state->b[0x664];
             OSRestoreInterrupts(interrupts);
             if (v == 4) {
-                DBPrintf_8006CFA8((const char *)(strings + 0x250));
+                debugPrint((const char *)(strings + 0x250));
                 btaDmSearchCancel();
                 state->b[0xC] = 0x1A;
                 return;
@@ -1811,7 +1811,7 @@ void fn_80069408(void) {
     case 0x1A:
         break;
     default:
-        DBPrintf_8006CFA8((const char *)(strings + 0x280));
+        debugPrint((const char *)(strings + 0x280));
         return;
     }
 }
@@ -2048,17 +2048,17 @@ void fn_80069FE8(void)
         if (base[0xE] == 0) {
             OSCancelAlarm((OSAlarm *)(base + 0x690));
             fn_8007A2C8((u16 *)version);
-            DBPrintf_8006CFA8((const char *)(strings + 0x2C0), version[0]);
-            DBPrintf_8006CFA8((const char *)(strings + 0x2D8), *(u16 *)(version + 2));
-            DBPrintf_8006CFA8((const char *)(strings + 0x2F0), version[4]);
-            DBPrintf_8006CFA8((const char *)(strings + 0x308), *(u16 *)(version + 8));
-            DBPrintf_8006CFA8((const char *)(strings + 0x320), *(u16 *)(version + 6));
-            DBPrintf_8006CFA8((const char *)(strings + 0x338), *(u16 *)(version + 2) & 0xFFF);
+            debugPrint((const char *)(strings + 0x2C0), version[0]);
+            debugPrint((const char *)(strings + 0x2D8), *(u16 *)(version + 2));
+            debugPrint((const char *)(strings + 0x2F0), version[4]);
+            debugPrint((const char *)(strings + 0x308), *(u16 *)(version + 8));
+            debugPrint((const char *)(strings + 0x320), *(u16 *)(version + 6));
+            debugPrint((const char *)(strings + 0x338), *(u16 *)(version + 2) & 0xFFF);
 
             if ((*(u16 *)(version + 2) & 0xFFF) == 0xA7) {
                 volatile u8 *addr = wudDownloadData;
                 u32 first, second, byte;
-                DBPrintf_8006CFA8((const char *)(strings + 0x360));
+                debugPrint((const char *)(strings + 0x360));
                 second = addr[7];
                 first = addr[3];
                 byte = addr[2];
@@ -2134,8 +2134,8 @@ u8 fn_8006A1DC(void) {
             dev[0x57] = two;
             *(u16 *)(dev + 0x5E) = value - 0x7F8C;
             dev[0x58] = three;
-            DBPrintf_8006CFA8(strings + 0x1CC, (u8)*(dev + 0x40), *(dev + 0x41), *(dev + 0x42), *(dev + 0x43), *(dev + 0x44), *(dev + 0x45));
-            DBPrintf_8006CFA8(strings + 0x390, dev);
+            debugPrint(strings + 0x1CC, (u8)*(dev + 0x40), *(dev + 0x41), *(dev + 0x42), *(dev + 0x43), *(dev + 0x44), *(dev + 0x45));
+            debugPrint(strings + 0x390, dev);
         }
         entry += 0x46;
         addr += 0x46;
@@ -2330,12 +2330,12 @@ s32 fn_8006A460(s32 arg0) {
     *(u8 *)(setup + 0x10) = one;
     OSRestoreInterrupts(old_state);
 
-    DBPrintf_8006CFA8(lbl_80313464);
+    debugPrint(lbl_80313464);
     bteInitStack();
     fn_80071508(lbl_8055DC34);
     fn_80089E20(lbl_8055DC34);
     fn_80096670(lbl_8055DC34);
-    DBPrintf_8006CFA8(lbl_8031347C);
+    debugPrint(lbl_8031347C);
     SCInit();
 
     OSCreateAlarm((OSAlarm *)(setup + 0x690));
@@ -2366,7 +2366,7 @@ void wudShutdown(void) {
     u32 periodTicks;
 
     /* Shut down WUD: log, clear visibility flags, stop discovery, and schedule the shutdown alarm. */
-    DBPrintf_8006CFA8(wudShutdownLogMsg);
+    debugPrint(wudShutdownLogMsg);
 
     interrupts = OSDisableInterrupts();
     wudControl[0x66B] = 0;
@@ -2442,7 +2442,7 @@ void (*WUDSetSyncSimpleCallback(void (*callback)(s32, s32)))(s32, s32) {
     void (*previousCallback)(s32, s32);
     s32 enabled;
 
-    DBPrintf_8006CFA8(lbl_803134A0);
+    debugPrint(lbl_803134A0);
     enabled = OSDisableInterrupts();
     previousCallback = *(void (**)(s32, s32))(wudCB + 4);
     *(void (**)(s32, s32))(wudCB + 4) = callback;
@@ -2503,7 +2503,7 @@ s32 WUDStartFastSyncSimple(void) {
     BOOL interrupts;
     void (*callback)(s32, s32);
 
-    DBPrintf_8006CFA8(lbl_803134F0);
+    debugPrint(lbl_803134F0);
     started = StartSyncDevice(1, -1, 0);
     interrupts = OSDisableInterrupts();
     callback = *(void (**)(s32, s32))(wudCB + 4);
@@ -2522,7 +2522,7 @@ s32 wudStopSyncSimple(void) {
     s32 result;
     register WUDSyncControlView *wudCb;
 
-    DBPrintf_8006CFA8(lbl_80313520);
+    debugPrint(lbl_80313520);
     wudCb = (WUDSyncControlView *)wudCB;
     result = 0;
     interrupts = OSDisableInterrupts();
@@ -2539,7 +2539,7 @@ s32 wudStopSyncSimple(void) {
 /* Disable a Wi-Fi channel for WUD: once the library is ready, program the Bluetooth
  * AFH channel range to avoid the given channel (0 disables all channels). */
 s32 WUDSetDisableChannel(s8 afhChannel) {
-    extern void DBPrintf_8006CFA8(const char *, ...);
+    extern void debugPrint(const char *, ...);
     extern u8 BTM_SetAfhChannels(u8, u8);
     extern char lbl_80313550[];
     extern char lbl_80313568[];
@@ -2553,7 +2553,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
     s32 libStatus;
     s32 enabled;
     u8 status;
-    DBPrintf_8006CFA8(lbl_80313550);
+    debugPrint(lbl_80313550);
     if (afhChannel < 0 || afhChannel > 0xD) return 0;
     enabled = OSDisableInterrupts();
     libStatus = p->libStatus;
@@ -2571,7 +2571,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
             if (last > 0x4E) last = 0x4E;
         }
         status = BTM_SetAfhChannels((u8)first, (u8)last);
-        DBPrintf_8006CFA8(lbl_80313568, status);
+        debugPrint(lbl_80313568, status);
         success = 1;
     }
 #undef WUD_LIB_STATUS_3
@@ -2581,12 +2581,12 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
 /* Sets the WUD HID-receive callback in wudCB+0x66C (see "WUDSetHidRecvCallback()\n") and returns the previous value. */
 s32 wudSetHidRecvCallback(s32 arg0)
 {
-    extern void DBPrintf_8006CFA8(const char *, ...);
+    extern void debugPrint(const char *, ...);
     extern const char lbl_80313584[];
     s32 previousCallback;
     s32 enabled;
 
-    DBPrintf_8006CFA8(lbl_80313584);
+    debugPrint(lbl_80313584);
     enabled = OSDisableInterrupts();
     previousCallback = *(s32 *)(wudCB + 0x66C);
     *(s32 *)(wudCB + 0x66C) = arg0;
@@ -2597,11 +2597,11 @@ s32 wudSetHidRecvCallback(s32 arg0)
 s32 fn_8006AE20(s32 arg0)
 {
     /* Set the HID connection callback in the WUD control block and return the previous one. */
-    extern void DBPrintf_8006CFA8(const char *, ...);
+    extern void debugPrint(const char *, ...);
     extern const char lbl_803135A0[];
     s32 prev;
     s32 enabled;
-    DBPrintf_8006CFA8(lbl_803135A0);
+    debugPrint(lbl_803135A0);
     enabled = OSDisableInterrupts();
     prev = *(s32 *)(wudCB + 0x670);
     *(s32 *)(wudCB + 0x670) = arg0;
@@ -2768,7 +2768,7 @@ void wudInitSub(void) {
     deviceClass[0] = devClass0;
     deviceClass[1] = devClass1;
     deviceClass[2] = devClass2;
-    DBPrintf_8006CFA8(sWudInitSubMsg, devClass1, devClass0,
+    debugPrint(sWudInitSubMsg, devClass1, devClass0,
                       devName3, devName2, devName1, devName0);
     BTA_DmSetDeviceName((char *)deviceName);
     BTM_SetDeviceClass(deviceClass);
@@ -2811,11 +2811,11 @@ void wudRegisterDevice(void) {
     volatile u16 sp10;
     f64 argData;
     status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
-    DBPrintf_8006CFA8((const char *)(base + 0x5D8), status);
+    debugPrint((const char *)(base + 0x5D8), status);
     if (memcmp(info, base + 0x1A0, 0x10) == 0) {
         sp10 = 0xD9;
         sp14 = (u32)base;
-        DBPrintf_8006CFA8((const char *)(base + 0x5F0));
+        debugPrint((const char *)(base + 0x5F0));
         argData = *(f64 *)&sp10;
         BTA_HhAddDev(info + 0x40, *(u16 *)(info + 0x5E), info[0x57], info[0x58], &argData);
     }
@@ -2841,20 +2841,20 @@ int wudRemoveDevice(void *addr) {
        and security records when matching, updates active device counts, clears the record, and
        restores interrupts. */
     interrupts = OSDisableInterrupts();
-    DBPrintf_8006CFA8((const char *)(strings + 0x600));
+    debugPrint((const char *)(strings + 0x600));
     deviceInfo = WUDiGetDevInfo((u8 *)addr);
     if (deviceInfo != 0) {
-        DBPrintf_8006CFA8((const char *)(strings + 0x618),
+        debugPrint((const char *)(strings + 0x618),
                           deviceInfo[0x56], deviceInfo[0x40], deviceInfo[0x41], deviceInfo[0x42],
                           deviceInfo[0x43], deviceInfo[0x44], deviceInfo[0x45]);
-        DBPrintf_8006CFA8((const char *)(strings + 0x650));
+        debugPrint((const char *)(strings + 0x650));
         if (memcmp(deviceInfo, strings + 0x1A0, 0x10) == 0) {
-            DBPrintf_8006CFA8((const char *)(strings + 0x674));
-            DBPrintf_8006CFA8((const char *)(strings + 0x688), deviceInfo[0x56]);
+            debugPrint((const char *)(strings + 0x674));
+            debugPrint((const char *)(strings + 0x688), deviceInfo[0x56]);
             BTA_HhRemoveDev(deviceInfo[0x56]);
         }
         status = wudDeleteSecDevice(deviceInfo + 0x40);
-        DBPrintf_8006CFA8((const char *)(strings + 0x698), status);
+        debugPrint((const char *)(strings + 0x698), status);
         if (deviceInfo[0x5B] == 0)
             state[0x12]--;
         else
@@ -2923,7 +2923,7 @@ void *WUDiGetNewDevInfo(void) {
         entry = base;
         for (i = 0; i < 10; i++) {
             if (entry[0xBD] == 0) {
-                DBPrintf_8006CFA8(lbl_8031377C, i);
+                debugPrint(lbl_8031377C, i);
                 result = &((struct WUDView *)base)->stdDevs[i];
                 break;
             }
@@ -3094,7 +3094,7 @@ s32 fn_8006CFA0(void) {
 }
 
 /* Debug printf stub (no-op). */
-void DBPrintf_8006CFA8(const char *fmt, ...) {
+void debugPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
 
@@ -29330,15 +29330,15 @@ void fn_8006CAA8(u32 event, u8 *data) {
     u8 *pInfo;
     switch (event) {
     case 0:
-        DBPrintf_8006CFA8((char *)lbl_80313E90);
+        debugPrint((char *)lbl_80313E90);
         *(u32 *)(base + 0x6C0) |= 1;
         break;
     case 1:
-        DBPrintf_8006CFA8((char *)strings + 0x14);
+        debugPrint((char *)strings + 0x14);
         break;
     case 2: {
-        DBPrintf_8006CFA8((char *)strings + 0x28);
-        DBPrintf_8006CFA8((char *)strings + 0x3C, data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint((char *)strings + 0x28);
+        debugPrint((char *)strings + 0x3C, data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
         if (data[6] == 0) {
             pInfo = lbl_803935C8;
             if (memcmp(lbl_803935C8 + 0x40, data, 6) != 0) {
@@ -29370,7 +29370,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
                 (*(void (**)(u32, s32))(base + 0x670))(data[7], 1);
             }
         } else {
-            DBPrintf_8006CFA8((char *)strings + 0x70, data[6]);
+            debugPrint((char *)strings + 0x70, data[6]);
             if (memcmp(data, lbl_803935C8 + 0x40, 6) == 0 && base[0xC] != 0 && lbl_803935C8[0x59] == 2) {
                 if (WUDiGetDevInfo(data) != 0 && data[6] == 12) {
                     wudRemoveDevice(data);
@@ -29382,9 +29382,9 @@ void fn_8006CAA8(u32 event, u8 *data) {
         break;
     }
     case 3: {
-        DBPrintf_8006CFA8((char *)strings + 0x80);
+        debugPrint((char *)strings + 0x80);
         base[0x664]--;
-        DBPrintf_8006CFA8((char *)strings + 0x94, data[1], data[0]);
+        debugPrint((char *)strings + 0x94, data[1], data[0]);
         ((u32 *)lbl_80393628)[data[1]] = 0;
         lbl_80394680[data[1]] = 0;
         lbl_803946A0[data[1]] = 0;
@@ -29394,40 +29394,40 @@ void fn_8006CAA8(u32 event, u8 *data) {
         break;
     }
     case 4:
-        DBPrintf_8006CFA8((char *)strings + 0xB8);
+        debugPrint((char *)strings + 0xB8);
         break;
     case 5:
-        DBPrintf_8006CFA8((char *)strings + 0xCC);
+        debugPrint((char *)strings + 0xCC);
         break;
     case 6:
-        DBPrintf_8006CFA8((char *)strings + 0xE0);
+        debugPrint((char *)strings + 0xE0);
         break;
     case 7:
-        DBPrintf_8006CFA8((char *)strings + 0xF8);
+        debugPrint((char *)strings + 0xF8);
         break;
     case 8:
-        DBPrintf_8006CFA8((char *)strings + 0x110);
+        debugPrint((char *)strings + 0x110);
         break;
     case 9:
-        DBPrintf_8006CFA8((char *)strings + 0x128);
+        debugPrint((char *)strings + 0x128);
         break;
     case 10:
-        DBPrintf_8006CFA8((char *)strings + 0x140);
+        debugPrint((char *)strings + 0x140);
         break;
     case 11: {
-        DBPrintf_8006CFA8((char *)strings + 0x158);
-        DBPrintf_8006CFA8((char *)strings + 0x16C, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint((char *)strings + 0x158);
+        debugPrint((char *)strings + 0x16C, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
         pInfo = WUDiGetDevInfo(data);
         pInfo[0x56] = data[7];
         break;
     }
     case 12: {
-        DBPrintf_8006CFA8((char *)strings + 0x1AC);
-        DBPrintf_8006CFA8((char *)strings + 0x16C, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint((char *)strings + 0x1AC);
+        debugPrint((char *)strings + 0x16C, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
         break;
     }
     case 13:
-        DBPrintf_8006CFA8((char *)strings + 0x1C0);
+        debugPrint((char *)strings + 0x1C0);
         break;
     case 15: {
         *(u16 *)(base + 0x6C4) = *(u16 *)(data + 0);
@@ -29458,7 +29458,7 @@ void wudAppCallback(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, 
 #define kWudControlBlock wudCB
 #define kHidRecvCallbackOffset 0x66C
 #define kInvalidAppIdMsg lbl_803140D0
-#define DebugPrintf DBPrintf_8006CFA8
+#define DebugPrintf debugPrint
     /* Dispatch a WUD event with app_id 3 to the registered HID-receive callback; other ids are logged as invalid. */
     u32 *ptr = (u32 *)&kWudControlBlock;
     void (*func)(void *, void *, void *);
@@ -29476,7 +29476,7 @@ void wudAppCallback(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, 
 #pragma pop
 /* BTA HID-host call-out for an opened connection: emit the "bta_hh_co_open()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_open_cmpl_act. */
 void fn_8006CF80(void) {
-    DBPrintf_8006CFA8(lbl_803140E8);
+    debugPrint(lbl_803140E8);
 }
 
 extern char lbl_803140FC[];
@@ -29484,12 +29484,12 @@ extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
 /* BTA HID-host call-out for a closed connection: emit the "bta_hh_co_close()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_close_act. */
 void fn_8006CF90(void) {
-    DBPrintf_8006CFA8(lbl_803140FC);
+    debugPrint(lbl_803140FC);
 }
 
 /* Logs a wireless USB device status callback and reports a fatal USB error. */
 void WUDDeviceStatusCallback(u32 deviceStatus) {
-    DBPrintf_8006CFA8(lbl_80313BB0);
+    debugPrint(lbl_80313BB0);
     if (deviceStatus == 2) {
         OSReport(lbl_80313BCC);
     }
@@ -29510,21 +29510,21 @@ void WUDStoredLinkKeyCallback(void *msg) {
     wcb = wudCB;         /* _wcb, the WUD control block */
     switch (((tBTM_STORED_LINK_KEYS_EVT *)msg)->event) {
     case BTM_CB_EVT_RETURN_LINK_KEYS: /* the controller returned its stored link keys */
-        DBPrintf_8006CFA8(fmt + 0xb2c); /* "BTM_CB_EVT_RETURN_LINK_KEYS\n" */
+        debugPrint(fmt + 0xb2c); /* "BTM_CB_EVT_RETURN_LINK_KEYS\n" */
         pPair = (tBTM_BD_ADDR_LINK_KEY_PAIR *)((tBTM_RETURN_LINK_KEYS_EVT *)msg + 1);
         i = 0;
         while (i < ((tBTM_RETURN_LINK_KEYS_EVT *)msg)->num_keys) {
             pInfo = (u8 *)WUDiGetDevInfo(pPair->bd_addr);
-            DBPrintf_8006CFA8(fmt + 0xb4c, pPair->bd_addr[0], pPair->bd_addr[1], pPair->bd_addr[2],
+            debugPrint(fmt + 0xb4c, pPair->bd_addr[0], pPair->bd_addr[1], pPair->bd_addr[2],
                               pPair->bd_addr[3], pPair->bd_addr[4], pPair->bd_addr[5]);
-            DBPrintf_8006CFA8(fmt + 0xb78, pPair->link_key[0],  pPair->link_key[1],  pPair->link_key[2],
+            debugPrint(fmt + 0xb78, pPair->link_key[0],  pPair->link_key[1],  pPair->link_key[2],
                               pPair->link_key[3],  pPair->link_key[4],  pPair->link_key[5],
                               pPair->link_key[6],  pPair->link_key[7],  pPair->link_key[8],
                               pPair->link_key[9],  pPair->link_key[10], pPair->link_key[11],
                               pPair->link_key[12], pPair->link_key[13], pPair->link_key[14],
                               pPair->link_key[15]);
             if (pInfo == 0) {
-                DBPrintf_8006CFA8(fmt + 0xbd4); /* "this device is not stored in NAND\n" */
+                debugPrint(fmt + 0xbd4); /* "this device is not stored in NAND\n" */
                 pNewInfo = (u8 *)WUDiGetNewDevInfo();
                 if (pNewInfo == 0) { /* none free: borrow a simple-mode entry nobody uses */
                     for (i = 0; i < 6; i++) {
@@ -29549,7 +29549,7 @@ void WUDStoredLinkKeyCallback(void *msg) {
                     pInfo[0x5c] = 3;
                 }
                 memcpy(wcb + 0x67c, pPair->bd_addr, BD_ADDR_LEN); /* _wcb.pairAddr */
-                DBPrintf_8006CFA8(fmt + 0xbf8, wcb[0x67c], wcb[0x67d], wcb[0x67e],
+                debugPrint(fmt + 0xbf8, wcb[0x67c], wcb[0x67d], wcb[0x67e],
                                   wcb[0x67f], wcb[0x680], wcb[0x681]);
             }
             pPair++;
@@ -29557,24 +29557,24 @@ void WUDStoredLinkKeyCallback(void *msg) {
         }
         break;
     case BTM_CB_EVT_READ_STORED_LINK_KEYS:
-        DBPrintf_8006CFA8(fmt + 0xc20); /* "BTM_CB_EVT_READ_STORED_LINK_KEYS\n" */
-        DBPrintf_8006CFA8(fmt + 0xc44, ((tBTM_READ_STORED_LINK_KEY_COMPLETE *)msg)->status,
+        debugPrint(fmt + 0xc20); /* "BTM_CB_EVT_READ_STORED_LINK_KEYS\n" */
+        debugPrint(fmt + 0xc44, ((tBTM_READ_STORED_LINK_KEY_COMPLETE *)msg)->status,
                           ((tBTM_READ_STORED_LINK_KEY_COMPLETE *)msg)->max_keys,
                           ((tBTM_READ_STORED_LINK_KEY_COMPLETE *)msg)->read_keys);
         wcb[0xe] = 0; /* _wcb.linkKeyState = WUD_STATE_START */
         break;
     case BTM_CB_EVT_WRITE_STORED_LINK_KEYS:
-        DBPrintf_8006CFA8(fmt + 0xc70); /* "BTM_CB_EVT_WRITE_STORED_LINK_KEYS\n" */
-        DBPrintf_8006CFA8(fmt + 0xc94, ((tBTM_WRITE_STORED_LINK_KEY_COMPLETE *)msg)->status,
+        debugPrint(fmt + 0xc70); /* "BTM_CB_EVT_WRITE_STORED_LINK_KEYS\n" */
+        debugPrint(fmt + 0xc94, ((tBTM_WRITE_STORED_LINK_KEY_COMPLETE *)msg)->status,
                           ((tBTM_WRITE_STORED_LINK_KEY_COMPLETE *)msg)->num_keys);
         wcb[0xe] = 0;
         break;
     case BTM_CB_EVT_DELETE_STORED_LINK_KEYS:
-        DBPrintf_8006CFA8(fmt + 0xcb0); /* "BTM_CB_EVT_DELETE_STORED_LINK_KEYS\n" */
-        DBPrintf_8006CFA8(fmt + 0xc94, ((tBTM_DELETE_STORED_LINK_KEY_COMPLETE *)msg)->status,
+        debugPrint(fmt + 0xcb0); /* "BTM_CB_EVT_DELETE_STORED_LINK_KEYS\n" */
+        debugPrint(fmt + 0xc94, ((tBTM_DELETE_STORED_LINK_KEY_COMPLETE *)msg)->status,
                           ((tBTM_DELETE_STORED_LINK_KEY_COMPLETE *)msg)->num_keys);
         if (((tBTM_DELETE_STORED_LINK_KEY_COMPLETE *)msg)->num_keys == 0) {
-            DBPrintf_8006CFA8(fmt + 0xcd4); /* "WARNING: no entry is deleted\n" */
+            debugPrint(fmt + 0xcd4); /* "WARNING: no entry is deleted\n" */
         }
         wcb[0xe] = 0;
         break;
@@ -29591,8 +29591,8 @@ void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
     u8 *strings = lbl_803130C8;
     u8 *dev;
 
-    DBPrintf_8006CFA8((char *)strings + 0xd04);
-    DBPrintf_8006CFA8((char *)strings + 0xd20, arg);
+    debugPrint((char *)strings + 0xd04);
+    debugPrint((char *)strings + 0xd20, arg);
 
     dev = WUDiGetDevInfo(addr);
     if (dev == 0) {
@@ -29609,7 +29609,7 @@ void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
         break;
     }
 
-    DBPrintf_8006CFA8((char *)strings + 0xd30, dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45], dev[0x59]);
+    debugPrint((char *)strings + 0xd30, dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45], dev[0x59]);
 }
 
 void usbCloseDoneCallback(u32 result) {
@@ -29620,7 +29620,7 @@ void usbCloseDoneCallback(u32 result) {
         *(u8 *)((u8 *)wcb + 0x688) = 0;
         return;
     }
-    DBPrintf_8006CFA8(sUsbCloseFailureMsg);
+    debugPrint(sUsbCloseFailureMsg);
 }
 
 u8 WUDGetLinkNumber(void);
@@ -29642,12 +29642,12 @@ void fn_8006BAD8(u32 event, u8 *data)
     OSTime now;
     u32 scale;
     u8 *wcb = base;
-    DBPrintf_8006CFA8((char *)strings + 0x6ec);
+    debugPrint((char *)strings + 0x6ec);
     switch (event) {
     case 0: {
         memcpy(wcb + 0x682, data, 6);
-        DBPrintf_8006CFA8((char *)strings + 0x708);
-        DBPrintf_8006CFA8((char *)strings + 0x718, wcb[0x682], wcb[0x683], wcb[0x684], wcb[0x685], wcb[0x686], wcb[0x687]);
+        debugPrint((char *)strings + 0x708);
+        debugPrint((char *)strings + 0x718, wcb[0x682], wcb[0x683], wcb[0x684], wcb[0x685], wcb[0x686], wcb[0x687]);
         BTA_HhEnable(0x12, fn_8006CAA8);
         wcb[0xF] = 1;
         OSCreateAlarm((OSAlarm *)(wcb + 0x690));
@@ -29658,12 +29658,12 @@ void fn_8006BAD8(u32 event, u8 *data)
         break;
     }
     case 1: {
-        DBPrintf_8006CFA8((char *)strings + 0x740);
+        debugPrint((char *)strings + 0x740);
         bteShutdownStack((s32)usbCloseDoneCallback);
         break;
     }
     case 2: {
-        DBPrintf_8006CFA8((char *)strings + 0x754);
+        debugPrint((char *)strings + 0x754);
         if (wcb[0x669] == 0)
             pinSrc = wcb + 0x682;
         else
@@ -29682,10 +29682,10 @@ void fn_8006BAD8(u32 event, u8 *data)
         break;
     }
     case 3: {
-        DBPrintf_8006CFA8((char *)strings + 0x768);
-        DBPrintf_8006CFA8((char *)strings + 0x780, data[0], data[1], data[2], data[3], data[4], data[5]);
-        DBPrintf_8006CFA8((char *)strings + 0x7a8, data[0xFF], data[0x100], data[0x101], data[0x102], data[0x103], data[0x104], data[0x105], data[0x106], data[0x107], data[0x108], data[0x109], data[0x10A], data[0x10B], data[0x10C], data[0x10D], data[0x10E]);
-        DBPrintf_8006CFA8((char *)strings + 0x804, data[0x10F]);
+        debugPrint((char *)strings + 0x768);
+        debugPrint((char *)strings + 0x780, data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint((char *)strings + 0x7a8, data[0xFF], data[0x100], data[0x101], data[0x102], data[0x103], data[0x104], data[0x105], data[0x106], data[0x107], data[0x108], data[0x109], data[0x10A], data[0x10B], data[0x10C], data[0x10D], data[0x10E]);
+        debugPrint((char *)strings + 0x804, data[0x10F]);
         if (data[0x10F] == 0)
             break;
         pInfo = WUDiGetDevInfo(data);
@@ -29699,13 +29699,13 @@ void fn_8006BAD8(u32 event, u8 *data)
         break;
     }
     case 4: {
-        DBPrintf_8006CFA8((char *)strings + 0x814);
+        debugPrint((char *)strings + 0x814);
         break;
     }
     case 5: {
         char *msg;
-        DBPrintf_8006CFA8((char *)strings + 0x82c);
-        DBPrintf_8006CFA8((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint((char *)strings + 0x82c);
+        debugPrint((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
         pInfo = WUDiGetDevInfo(data);
         if (pInfo == 0) {
             work_5 = base + 0xC68;
@@ -29717,7 +29717,7 @@ void fn_8006BAD8(u32 event, u8 *data)
             msg = (char *)strings + 0x8a0;
             if (pInfo == 0)
                 msg = (char *)strings + 0x894;
-            DBPrintf_8006CFA8((char *)strings + 0x86c, msg, data[0], data[1], data[2], data[3], data[4], data[5]);
+            debugPrint((char *)strings + 0x86c, msg, data[0], data[1], data[2], data[3], data[4], data[5]);
             break;
         }
         st = 3;
@@ -29728,9 +29728,9 @@ void fn_8006BAD8(u32 event, u8 *data)
         break;
     }
     case 6: {
-        DBPrintf_8006CFA8((char *)strings + 0x8b0);
-        DBPrintf_8006CFA8((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
-        DBPrintf_8006CFA8((char *)strings + 0x8c8, data[6]);
+        debugPrint((char *)strings + 0x8b0);
+        debugPrint((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint((char *)strings + 0x8c8, data[6]);
         pInfo = WUDiGetDevInfo(data);
         {
             u8 *work6 = base + 0xC68;
@@ -29755,7 +29755,7 @@ void fn_8006BAD8(u32 event, u8 *data)
                     wcb[0xC] = 0xFF;
                     wcb[0x665]--;
                 } else {
-                    DBPrintf_8006CFA8((char *)strings + 0x8d4);
+                    debugPrint((char *)strings + 0x8d4);
                 }
             }
         }
@@ -29766,11 +29766,11 @@ void fn_8006BAD8(u32 event, u8 *data)
         break;
     }
     case 7: {
-        DBPrintf_8006CFA8((char *)strings + 0x914);
+        debugPrint((char *)strings + 0x914);
         break;
     }
     case 8: {
-        DBPrintf_8006CFA8((char *)strings + 0x930);
+        debugPrint((char *)strings + 0x930);
         break;
     }
     }
@@ -29791,7 +29791,7 @@ void btaDmSearchCallback(s32 searchEvent, void *arg) {
 
     switch (searchEvent) {
     case BTA_DM_INQ_RES_EVT:
-        DBPrintf_8006CFA8(debugFormats + 0x96C,
+        debugPrint(debugFormats + 0x96C,
                            eventData[0], eventData[1], eventData[2], eventData[3], eventData[4], eventData[5], eventData[6],
                            eventData[7], eventData[8], (s8)eventData[9]);
         rssiValue = eventData[9];
@@ -29815,7 +29815,7 @@ write_timeout:
         BTM_WritePageTimeout(pageTimeout);
         break;
     case BTA_DM_INQ_CMPL_EVT:
-        DBPrintf_8006CFA8(debugFormats + 0x9B0);
+        debugPrint(debugFormats + 0x9B0);
         break;
     case BTA_DM_DISC_RES_EVT:
         memcpy(lbl_803934C0, eventData, 6);
@@ -29823,24 +29823,24 @@ write_timeout:
         dbSearchTime = *(u32 *)(eventData + 0x100);
         *(u32 *)(lbl_803934C0 + 0x100) = dbSearchTime;
         lbl_8055DC49++;
-        DBPrintf_8006CFA8(debugFormats + 0x9C4,
+        debugPrint(debugFormats + 0x9C4,
                            lbl_803934C0[0], lbl_803934C0[1],
                            lbl_803934C0[2], lbl_803934C0[3],
                            lbl_803934C0[4], lbl_803934C0[5],
                            lbl_803934C0 + 6, dbSearchTime);
         break;
     case BTA_DM_DISC_CMPL_EVT:
-        DBPrintf_8006CFA8(debugFormats + 0xA04);
+        debugPrint(debugFormats + 0xA04);
         wudCB[0xC] = 4;
         break;
     case BTA_DM_SEARCH_CANCEL_CMPL_EVT:
-        DBPrintf_8006CFA8(debugFormats + 0xA18);
+        debugPrint(debugFormats + 0xA18);
         lbl_8055DC49 = 0;
         memset(lbl_803934C0, 0, 0x108);
         wudCB[0xC] = 4;
         break;
     default:
-        DBPrintf_8006CFA8(debugFormats + 0xA28);
+        debugPrint(debugFormats + 0xA28);
         break;
     }
 }
@@ -29868,8 +29868,8 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     (void)len;
     switch (event) {
     case 8:
-        DBPrintf_8006CFA8((const char *)strings + 0xA58);
-        DBPrintf_8006CFA8((const char *)strings + 0x598);
+        debugPrint((const char *)strings + 0xA58);
+        debugPrint((const char *)strings + 0x598);
         enabled_8 = OSDisableInterrupts();
         syncCallback = *(WUDSyncCallback *)wudCB;
         busyEnabled = OSDisableInterrupts();
@@ -29887,7 +29887,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
             syncCallback(result, 0);
             break;
         }
-        DBPrintf_8006CFA8((const char *)strings + 0x410);
+        debugPrint((const char *)strings + 0x410);
         started = StartSyncDevice(0, 3, 0);
         enabled_8 = OSDisableInterrupts();
         syncCallback = *(WUDSyncCallback *)wudCB;
@@ -29898,8 +29898,8 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
         break;
 
     case 9:
-        DBPrintf_8006CFA8((const char *)strings + 0xA70);
-        DBPrintf_8006CFA8((const char *)strings + 0x5BC);
+        debugPrint((const char *)strings + 0xA70);
+        debugPrint((const char *)strings + 0x5BC);
         enabled_9 = OSDisableInterrupts();
         clearCallback = *(WUDClearCallback *)(state + 8);
         busyEnabled = OSDisableInterrupts();
@@ -29918,7 +29918,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
             break;
         }
 
-        DBPrintf_8006CFA8((const char *)lbl_803130C8 + 0x470);
+        debugPrint((const char *)lbl_803130C8 + 0x470);
         enabled_9 = OSDisableInterrupts();
         libStatus = (s8)state[0x688];
         OSRestoreInterrupts(enabled_9);
@@ -29944,12 +29944,12 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
         break;
 
     case 10:
-        DBPrintf_8006CFA8((const char *)strings + 0xA88, pData[1]);
+        debugPrint((const char *)strings + 0xA88, pData[1]);
         state[0x689] = pData[1];
         break;
 
     case 16:
-        DBPrintf_8006CFA8((const char *)strings + 0xAAC, pData[1]);
+        debugPrint((const char *)strings + 0xAAC, pData[1]);
         OSPanic(&lbl_80558FE8, 0xD9C,
                 (const char *)strings + 0xAD4);
         break;

@@ -1,5 +1,5 @@
 #define _wcb wudCB
-#define WUD_DEBUGPrint DBPrintf_8006CFA8
+#define WUD_DEBUGPrint debugPrint
 
 #include <private/wud.h>
 #include <private/wud/WUDHidHost.h>

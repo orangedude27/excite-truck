@@ -454,7 +454,7 @@ extern void rfcomm_l2cap_if_init(void);
 extern int btu_hcif_send_cmd();
 extern void btsndHcicWriteClassOfDevice(void *, void *);
 extern void hidh_init(void);
-extern void DBPrintf_8006CFA8(const char *, ...);
+extern void debugPrint(const char *, ...);
 extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern char lbl_80313464[];
@@ -708,7 +708,7 @@ extern tBTM_STATUS BTM_WriteStoredLinkKey(UINT8, BD_ADDR *, LINK_KEY *, tBTM_CMP
 extern void SCFlushAsync(void *);
 extern void btaDmSearchCancel(void);
 extern void WUDStoredLinkKeyCallback(void *);
-extern void DBPrintf_8006CFA8(const char *, ...);
+extern void debugPrint(const char *, ...);
 extern u8 lbl_80393058[];
 extern char lbl_80313238[];
 extern u8 lbl_803C0D48[];
@@ -1368,7 +1368,7 @@ void (*WUDSetSyncSimpleCallback(void (*callback)(s32, s32)))(s32, s32) {
     void (*previousCallback)(s32, s32);
     s32 enabled;
 
-    DBPrintf_8006CFA8(lbl_803134A0);
+    debugPrint(lbl_803134A0);
     enabled = OSDisableInterrupts();
     previousCallback = *(void (**)(s32, s32))(wudCB + 4);
     *(void (**)(s32, s32))(wudCB + 4) = callback;
