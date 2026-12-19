@@ -619,7 +619,7 @@ extern void *getContestSlotEntry(s32);
 }
 
 /* Set the forced entry-count override (gForcedEntryCount) to atoi()'s result. */
-void setForceEntryCount(void) {
+/* Store atoi()'s result (the config's forced-entry-count value, passed through in r3) as the entry-count override. */ void setForceEntryCount(void) {
     gForcedEntryCount = (void*)atoi();
 }
 
