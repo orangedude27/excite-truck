@@ -5188,6 +5188,8 @@ extern "C" void HomeButton_stopRumble(void*);
  * homebutton::Controller whose motor HomeButton_stopRumble silences. */
 extern "C" void homeButtonStopRumbleAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
+    /* OSAlarm callback for the rumble-motor timeout: the alarm's user data is the
+       homebutton::Controller whose motor HomeButton_stopRumble silences. */
     HomeButton_stopRumble(OSGetAlarmUserData(alarm));
 }
 
