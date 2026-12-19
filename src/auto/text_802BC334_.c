@@ -593,14 +593,14 @@ extern "C" void finalizeTreeVolumes(void) {
 
 /* Returns the cached value at +4 of the first item in the container held at entry+0x58,
  * or 0 when the entry's context (+4) or the container is null. */
-int getTreeVolumeFirstPointValue(void *entry) {
-    int value = 0;
-    if (*(int *)((char *)entry + 4) != 0) {
-        void **container = *(void ***)((char *)entry + 0x58);
-        if (container != 0)
-            value = *(int *)((char *)*container + 4);
+/* Cached value (+0x04) of a tree volume's first frame-list point, or 0 when the volume has no param object (+0x04) or no treelist wrapper (+0x58). */ int getTreeVolumeFirstPointValue(void *treeVolume) {
+    int pointValue = 0;
+    if (*(int *)((char *)treeVolume + 4) != 0) {
+        void **frameList = *(void ***)((char *)treeVolume + 0x58);
+        if (frameList != 0)
+            pointValue = *(int *)((char *)*frameList + 4);
     }
-    return value;
+    return pointValue;
 }
 
 int strcmp(const char *, const char *);
