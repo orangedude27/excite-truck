@@ -119,7 +119,7 @@ __declspec(section ".sdata") extern char fmt_percent_s[];
 /* Menu "load" action: reload the save image from the memory card, then rebuild
  * the per-slot name/state arrays displayed in the menu. */
 int fn_8024C524(void) {
-    fn_802E712C();
+    memCardPreReadHook();
     loadMemCardSaveData();
     refreshIdentSlotDisplay();
     return 0;

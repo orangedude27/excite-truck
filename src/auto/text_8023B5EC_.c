@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_802E712C(void);
+void memCardPreReadHook(void);
 void fn_802E6CA4(int);
 int loadMemCardSaveData(void);
 
@@ -12,7 +12,7 @@ void PrepareMenuSelectionLookup(void);
 /* Kick off the memory-card save flow: invoke the two card hooks (the second
    with argument 1), then load and validate the chunked MCSH save file. */
 void beginSaveGameFlow(void) {
-    fn_802E712C();
+    memCardPreReadHook();
     fn_802E6CA4(1);
     loadMemCardSaveData();
 }
