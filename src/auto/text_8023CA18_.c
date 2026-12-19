@@ -44,26 +44,31 @@ extern void SetSoundQuality(s32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
+/* Loads every [SOUND] (section 4) option with its default — volumes default to
+ * 1.0f, music flags to 0 (race music to 1) — then applies the effects volume
+ * and sound quality; the race-music flag is only read here. */
 void initSoundOptions(void) {
+#define OPTIONS_SECTION_SOUND 4
     s32 zero = 0;
     optMusicEnabled = zero;
-    LoadBoolOptionValue(4, (s32 *)"music_enabled", &optMusicEnabled);
+    LoadBoolOptionValue(OPTIONS_SECTION_SOUND, (s32 *)"music_enabled", &optMusicEnabled);
     optMusicVolume = sDefaultVolume;
-    LoadFloatOption(4, "music_volume", &optMusicVolume);
+    LoadFloatOption(OPTIONS_SECTION_SOUND, "music_volume", &optMusicVolume);
     gSpotterVolume = sDefaultVolume;
-    LoadFloatOption(4, "spotter_volume", &gSpotterVolume);
+    LoadFloatOption(OPTIONS_SECTION_SOUND, "spotter_volume", &gSpotterVolume);
     optEffectsVolume = sDefaultVolume;
-    LoadFloatOption(4, "effects_volume", &optEffectsVolume);
+    LoadFloatOption(OPTIONS_SECTION_SOUND, "effects_volume", &optEffectsVolume);
     SetEffectsVolume(optEffectsVolume);
     optSoundQuality = zero;
-    LoadIntOptionValue(4, "quality", &optSoundQuality);
+    LoadIntOptionValue(OPTIONS_SECTION_SOUND, "quality", &optSoundQuality);
     SetSoundQuality(optSoundQuality);
     gTireVolume = sDefaultVolume;
-    LoadFloatOption(4, "tire_volume", &gTireVolume);
+    LoadFloatOption(OPTIONS_SECTION_SOUND, "tire_volume", &gTireVolume);
     gVideoVolume = sDefaultVolume;
-    LoadFloatOption(4, "video_volume", &gVideoVolume);
+    LoadFloatOption(OPTIONS_SECTION_SOUND, "video_volume", &gVideoVolume);
     gRaceMusicEnabled = 1;
-    LoadIntOptionValue(4, "race_music_enabled", &gRaceMusicEnabled);
+    LoadIntOptionValue(OPTIONS_SECTION_SOUND, "race_music_enabled", &gRaceMusicEnabled);
+#undef OPTIONS_SECTION_SOUND
 }
 #pragma pop
 s32 fn_8023CB54(void) {
