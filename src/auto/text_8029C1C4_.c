@@ -501,7 +501,7 @@ extern int createParticleEffect(void *, void *, void *, float, float, float, flo
 extern void clearEffectArgs(int *);
 extern int numWaterPools, numShallowWaterAreas, waterSplashEmitter;
 extern int lbl_8055CAC8, lbl_8055CAD0, lbl_8055CAD8;
-extern float lbl_8056464C, lbl_80564654, waterOne, waterHalf, floatMinusOne;
+extern float lbl_8056464C, lbl_80564654, waterOne, waterHalf, waterMinusOne;
 #pragma push
 #pragma small_data off
 extern unsigned char lbl_8034968C[], lbl_80349698[];
@@ -1448,7 +1448,7 @@ extern float waterZero;
 extern float waterTenth;
 extern float waterOne;
 extern float waterHalf;
-extern float floatMinusOne;
+extern float waterMinusOne;
 extern float waterFifth;
 extern float floatFive;
 extern float floatPi;
@@ -1525,7 +1525,7 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
     }
     else
     {
-      var_f1 = floatMinusOne;
+      var_f1 = waterMinusOne;
     }
     var_f5 = floatFive;
     temp_f3 = waterFifth + (waterTenth * (f[20] * var_f1));
@@ -1543,7 +1543,7 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
     }
     else
     {
-      var_f31 = floatMinusOne;
+      var_f31 = waterMinusOne;
     }
     emitEffectEntryJittered(waterSplashEmitter, &s.sp14, &s.sp8, (-var_f31) * randFloatBetween(waterZero, floatPi));
   }
@@ -1911,7 +1911,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     }
     else
     {
-      sideSign = floatMinusOne;
+      sideSign = waterMinusOne;
     }
     forwardDistance = floatFive;
     sideDistance = waterFifth + (waterTenth * (pose[20] * sideSign));
@@ -1929,7 +1929,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     }
     else
     {
-      emitSideSign = floatMinusOne;
+      emitSideSign = waterMinusOne;
     }
     emitEffectEntryJittered(waterSplashEmitter, &splash.worldX, &splash.startX, (-emitSideSign) * randFloatBetween(waterZero, floatPi));
   }
