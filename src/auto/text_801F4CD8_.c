@@ -1097,7 +1097,7 @@ check:
 }
 #pragma dont_inline off
 
-extern void fn_801E8CB8(float *, float *);
+extern void getWindDirection(float *, float *);
 extern float randFloatBetween(float, float);
 extern float lbl_80562FE4;
 #pragma push
@@ -1122,7 +1122,7 @@ void fn_801F6778(float *out, int count, float *angles, float offset, float scale
   float f6;
   int i;
   buf[0] = lbl_80562FE4;
-  fn_801E8CB8(&buf[1], &buf[0]);
+  getWindDirection(&buf[1], &buf[0]);
   d1 = buf[2];
   m = buf[0];
   f6 = m * scale;

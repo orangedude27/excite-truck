@@ -1090,7 +1090,7 @@ void setRacePhase(void *phase) {
 }
 #pragma opt_propagation reset
 /* Advances the global wind one step of its random walk.  gWind holds the unit
- * wind direction in [0..2] and its strength in [3] (getWindVector and fn_801E8CB8
+ * wind direction in [0..2] and its strength in [3] (getWindVector and getWindDirection
  * hand them to the cloth/wind users).  Every axis takes a random offset of
  * +/-0.05; when the vertical component leaves +/-WIND_MAX_SLOPE the two
  * horizontal axes are pushed outward, along the way they already point, by
@@ -1186,7 +1186,7 @@ void setRacePhase(void *phase) {
     outVec[2] = windDirection[2] * magnitude;
 }
 
-void fn_801E8CB8(float *outDir, float *outMagnitude) {
+void getWindDirection(float *outDir, float *outMagnitude) {
     // Copies the global unit direction (windDirection[0..2]) into outDir and its magnitude (windDirection[3]) into outMagnitude.
     outDir[0] = windDirection[0];
     outDir[1] = windDirection[1];
