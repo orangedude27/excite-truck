@@ -206,7 +206,7 @@ struct WidgetRect {
 extern "C" void destroyWidgetBase(void *, unsigned int);
 
 extern "C" void fn_80221E7C(void);
-extern "C" s32 fn_80215270(s32, s32);
+extern "C" s32 getWidgetControlValue(s32, s32);
 extern "C" void fn_8022E4BC(s32);
 extern "C" void unloadLayout(s32);
 extern "C" s32 fn_80211678(u8 *);
@@ -274,10 +274,10 @@ extern "C" s32 requestFade(s32);
     return obj;
 }
 
-/* Tail-call forwarder to fn_80215270: reads a value out of gWidgetControlTable
+/* Tail-call forwarder to getWidgetControlValue: reads a value out of gWidgetControlTable
  * (lbl_80490528) by column and row. */
 extern "C" s32 fn_8021165C(s32 column, s32 row) {
-    return fn_80215270(column, row);
+    return getWidgetControlValue(column, row);
 }
 
 extern s32 lbl_8055EF1C;
@@ -1150,7 +1150,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         }
         void *node = operatorNew(0x264, strings + 0x428);
         if (node != 0) {
-            s32 control = ((s32 (*)(s32, s32))fn_80215270)(0, 1);
+            s32 control = ((s32 (*)(s32, s32))getWidgetControlValue)(0, 1);
             node = (void *)constructValueStepperWidget(node,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC) + 1,
                 text, value, flags, -1, control);
@@ -1167,7 +1167,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         }
         node = operatorNew(0x264, strings + 0x428);
         if (node != 0) {
-            s32 control = ((s32 (*)(s32, s32))fn_80215270)(1, 1);
+            s32 control = ((s32 (*)(s32, s32))getWidgetControlValue)(1, 1);
             node = (void *)constructValueStepperWidget(node,
                 *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0xE,
                 *(s32 *)((char *)arg1 + 0xC) + 1,
@@ -1200,7 +1200,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             void *node0 = operatorNew(0x268, strings + 0x440);
             if (node0 != 0) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
-                s32 control = ((s32 (*)(s32, s32))fn_80215270)(0, 1);
+                s32 control = ((s32 (*)(s32, s32))getWidgetControlValue)(0, 1);
                 s32 state = getAbs(*(s32 *)((char *)arg1 + 0x9C));
                 node0 = (void *)constructFloatSliderWidget(node0,
                     *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC) + 1,
@@ -1210,7 +1210,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             void *node1 = operatorNew(0x268, strings + 0x440);
             if (node1 != 0) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
-                s32 control = ((s32 (*)(s32, s32))fn_80215270)(1, 1);
+                s32 control = ((s32 (*)(s32, s32))getWidgetControlValue)(1, 1);
                 s32 state = getAbs(*(s32 *)((char *)arg1 + 0x9C));
                 node1 = (void *)constructFloatSliderWidget(node1,
                     *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0xE,
@@ -1260,13 +1260,13 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             if (node != 0) node = (void *)constructSliderTabArrowWidget(node,
                 *(s32 *)((char *)arg1 + 8) + 1,
                 *(s32 *)((char *)arg1 + 0xC) + 2,
-                ((s32 (*)(s32, s32))fn_80215270)(0, 2), -1, text);
+                ((s32 (*)(s32, s32))getWidgetControlValue)(0, 2), -1, text);
             results[1] = node;
             node = operatorNew(0x25C, strings + 0x464);
             if (node != 0) node = (void *)constructSliderTabArrowWidget(node,
                 *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0xF,
                 *(s32 *)((char *)arg1 + 0xC) + 2,
-                ((s32 (*)(s32, s32))fn_80215270)(1, 2), 1, text);
+                ((s32 (*)(s32, s32))getWidgetControlValue)(1, 2), 1, text);
             results[2] = node; count = 3;
         } else {
             computeWidgetLayoutSpan(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
@@ -1422,13 +1422,13 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *second = operatorNew(0x25C, strings + 0x4BC);
         if (second != 0) second = (void *)constructArrowButtonWidget(second,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
-            text, -1, ((s32 (*)(s32, s32))fn_80215270)(2, 0));
+            text, -1, ((s32 (*)(s32, s32))getWidgetControlValue)(2, 0));
         results[1] = second;
         void *third = operatorNew(0x25C, strings + 0x4BC);
         if (third != 0) third = (void *)constructArrowButtonWidget(third,
             *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x18) - 0x12,
             *(s32 *)((char *)arg1 + 0xC) + 3, text, 1,
-            ((s32 (*)(s32, s32))fn_80215270)(3, 0));
+            ((s32 (*)(s32, s32))getWidgetControlValue)(3, 0));
         results[2] = third; count = 3;
         break;
     }
@@ -1446,13 +1446,13 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *second = operatorNew(0x25C, strings + 0x4BC);
         if (second != 0) second = (void *)constructArrowButtonWidget(second,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
-            text, -1, ((s32 (*)(s32, s32))fn_80215270)(0, 0));
+            text, -1, ((s32 (*)(s32, s32))getWidgetControlValue)(0, 0));
         results[1] = second;
         void *third = operatorNew(0x25C, strings + 0x4BC);
         if (third != 0) third = (void *)constructArrowButtonWidget(third,
             *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0x12,
             *(s32 *)((char *)arg1 + 0xC) + 3, text, 1,
-            ((s32 (*)(s32, s32))fn_80215270)(1, 0));
+            ((s32 (*)(s32, s32))getWidgetControlValue)(1, 0));
         results[2] = third; count = 3;
         break;
     }
@@ -2444,7 +2444,7 @@ extern "C" void *getLastLayoutName(void) {
 
 /* Look up a widget control value by column and row in the row-major table;
  * rows 3 and above fall back to row 1. */
-extern "C" s32 fn_80215270(s32 column, s32 row) {
+extern "C" s32 getWidgetControlValue(s32 column, s32 row) {
     s32 *rowPtr;
     if (row >= 3) {
         row = 1;
