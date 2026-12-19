@@ -798,65 +798,68 @@ extern char sStackAllocInsufficientMem[];
 extern void *memset(void *, int, unsigned int);
 #pragma opt_propagation off
 #pragma scheduling on
-void StackAlloc_applyCurrent(void *arg0) {
+/* Apply a queued bone-table write: use `record` when given, else the arena's current
+ * record (queueing a zeroed 0x50-Vec3 record first when current is -1), then the
+ * companion 4-byte write, and restore the allocator status byte. */
+void StackAlloc_applyCurrent(void *record) {
     extern void *s_applyingRecord;
     extern char sStackAllocInsufficientMem[];
     extern void Abend_Panic(char *, ...);
     extern int memcpy(void *, const void *, unsigned int);
-    unsigned char sp8[0x3C0];
-    void *var_r31 = arg0;
-    struct StackAlloc *ctx = (struct StackAlloc *)boneHandleAlloc;
+    unsigned char zeroData[0x3C0];
+    void *applyRecord = record;
+    struct StackAlloc *alloc = (struct StackAlloc *)boneHandleAlloc;
     struct StackAllocRecord *entry;
-    struct StackAllocRecord *var_r29;
+    struct StackAllocRecord *newRecord;
     int *allocPtr;
     char *format;
     void *name;
     int size;
 
-    s_applyingRecord = var_r31;
-    if (var_r31 == 0) {
-        entry = (struct StackAllocRecord *)ctx->current;
-        if ((unsigned int)entry + 0x10000 == 0xFFFF) {
-            memset(sp8, 0, 0x3C0);
-            ctx->initialized = 0;
-            var_r31 = (void *)1;
-            if (*(volatile int *)&ctx->used + 0x3E0 > *(volatile int *)&ctx->capacity) {
+    s_applyingRecord = applyRecord;
+    if (applyRecord == 0) {
+        entry = (struct StackAllocRecord *)alloc->current;
+        if ((unsigned int)entry + 0x10000 == 0xFFFF) {  /* current == -1: nothing queued yet */
+            memset(zeroData, 0, 0x3C0);
+            alloc->initialized = 0;
+            applyRecord = (void *)1;
+            if (*(volatile int *)&alloc->used + 0x3E0 > *(volatile int *)&alloc->capacity) {
                 format = sStackAllocInsufficientMem;
-                name = ctx->name;
-                Abend_Panic(format, name, 0x3D8, (size = *(volatile int *)&ctx->capacity) / 0x400);
-                var_r29 = 0;
+                name = alloc->name;
+                Abend_Panic(format, name, 0x3D8, (size = *(volatile int *)&alloc->capacity) / 0x400);
+                newRecord = 0;
             } else {
-                allocPtr = (int *)(*(volatile unsigned char **)&ctx->buffer + *(volatile int *)&ctx->used);
-                *allocPtr++ = (int)var_r31;
-                var_r29 = (struct StackAllocRecord *)allocPtr;
-                *(int *)(*(volatile unsigned char **)&ctx->buffer + *(volatile int *)&ctx->used + 0x3DC) = 0x3D8;
-                ctx->used += 0x3E0;
+                allocPtr = (int *)(*(volatile unsigned char **)&alloc->buffer + *(volatile int *)&alloc->used);
+                *allocPtr++ = (int)applyRecord;
+                newRecord = (struct StackAllocRecord *)allocPtr;
+                *(int *)(*(volatile unsigned char **)&alloc->buffer + *(volatile int *)&alloc->used + 0x3DC) = 0x3D8;
+                alloc->used += 0x3E0;
             }
-            var_r29->kind = 7;
-            var_r29->index = 0;
-            var_r29->count = 0x50;
-            var_r29->elemType = 0;
-            var_r29->next = 0;
-            var_r29->status = (unsigned char)var_r31;
-            memcpy(var_r29->data, sp8, 0x3C0);
-            ctx->current = var_r29;
+            newRecord->kind = 7;
+            newRecord->index = 0;
+            newRecord->count = 0x50;
+            newRecord->elemType = 0;
+            newRecord->next = 0;
+            newRecord->status = (unsigned char)applyRecord;
+            memcpy(newRecord->data, zeroData, 0x3C0);
+            alloc->current = newRecord;
         }
-        var_r31 = ctx->current;
+        applyRecord = alloc->current;
     }
-    entry = (struct StackAllocRecord *)var_r31;
+    entry = (struct StackAllocRecord *)applyRecord;
     if (entry->elemType == 0) {
-        ((void (*)(void *, void *, int))ctx->copyVec3)(
+        ((void (*)(void *, void *, int))alloc->copyVec3)(
             *(void **)((unsigned char *)entry + 4), entry->data, entry->count);
     } else {
-        ((void (*)(void *, void *, int))ctx->copyMtx)(
+        ((void (*)(void *, void *, int))alloc->copyMtx)(
             *(void **)((unsigned char *)entry + 4), entry->data, entry->count);
     }
-    var_r29 = (struct StackAllocRecord *)entry->next;
-    if (var_r29 != 0) {
-        ((void (*)(void *, void *, int))ctx->copyInt)(
-            *(void **)var_r29, (unsigned char *)var_r29 + 8, *(int *)((unsigned char *)var_r29 + 4));
+    newRecord = (struct StackAllocRecord *)entry->next;
+    if (newRecord != 0) {
+        ((void (*)(void *, void *, int))alloc->copyInt)(
+            *(void **)newRecord, (unsigned char *)newRecord + 8, *(int *)((unsigned char *)newRecord + 4));
     }
-    ctx->status = entry->status;
+    alloc->status = entry->status;
 }
 void fn_802DABA4(const float *arg0)
 {
