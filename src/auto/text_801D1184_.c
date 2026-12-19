@@ -148,7 +148,7 @@ void fn_801D1458(void *arg0, int entryIndex) {
 }
 
 // Zeroes the eight float fields of one 0x34-byte entry (element-init callback).
-void initCarEntry(void* entry) {
+/* Zero the eight float fields (0x8..0x20) of one 0x34-byte car entry; element-init callback for allocateCarEntryArray. */ void initCarEntry(void* entry) {
     float zero = lbl_80562A4C;
     *(float*)((char*)entry+0x18)=zero; *(float*)((char*)entry+0x14)=zero;
     *(float*)((char*)entry+0x10)=zero; *(float*)((char*)entry+0xc)=zero;
