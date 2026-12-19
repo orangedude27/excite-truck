@@ -504,9 +504,9 @@ extern s32 isDeitySlotPcarRecord(s32);
 
 #pragma dont_inline on
 /* Return 1 when the two fixed-point values differ by less than 0x20000, else 0. */
-u32 isFixedWithinEpsilon(u32 a, u32 b) {
-    u32 absDiff = b - a;
-    if (a > b) absDiff = a - b;
+/* Return 1 when two fixed-point values differ by less than 0x20000, else 0. */ u32 isFixedWithinEpsilon(u32 x, u32 y) {
+    u32 absDiff = y - x;
+    if (x > y) absDiff = x - y;
     return (0x20000U << __cntlzw(absDiff ^ 0x20000)) >> 31;
 }
 #pragma dont_inline reset
