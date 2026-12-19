@@ -1741,7 +1741,7 @@ double __ieee754_sqrt(double x)
 }
 
 /* Base-2 logarithm: scale the caller's natural log (passed in f1 to the no-arg ln wrapper) by log2(e) = 1/ln(2). */
-double mslLog2(void) {
+/* Base-2 logarithm: take the natural log of the argument left in f1 by the caller (mslLog) and scale it by log2(e) = 1/ln(2). */ double mslLog2(void) {
     return gLog2e * mslLog();
 }
 
