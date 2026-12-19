@@ -71,7 +71,7 @@ void initSoundOptions(void) {
 #undef OPTIONS_SECTION_SOUND
 }
 #pragma pop
-s32 fn_8023CB54(void) {
+s32 loadSoundOptions(void) {
     // Initializes sound options: parses the [SOUND] (section 4) block of the BOPT options file
     // (warning if it fails), then registers the sound debug variables.
 #define OPTIONS_SECTION_SOUND 4
@@ -222,7 +222,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[9] = 0;
     fr.big[10] = (s32)&lbl_8055BB80;
     fr.big[11] = 0;
-    fr.big[12] = (s32)fn_8023CB54;
+    fr.big[12] = (s32)loadSoundOptions;
     fr.big[13] = 0;
     fr.big[14] = 0;
     fr.big[15] = (s32)p4c;
