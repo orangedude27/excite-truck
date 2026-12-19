@@ -235,33 +235,38 @@ void AXSetVoiceRemoteMixEnable(void *voice, short enable) {
 }
 
 #pragma opt_strength_reduction off
-void AXSetVoiceRemoteMix(void *arg0, void *arg1)
+/* AX voice parameter-block setter: copy the 16 remote-mix (DSP mixer) halfword
+ * gains of `mixValues` into the voice's mix block at +0x210, record which of them
+ * are non-zero in the mask at +0x20E (so the mixer can skip the silent ones), and
+ * flag both blocks for re-sync (0x06000000 in the reinit word at +0x1C).
+ * Interrupts stay off for the whole update because the DSP reads the block. */
+void AXSetVoiceRemoteMix(void *paramBlock, void *mixValues)
 {
-  int state;
-  unsigned short flags = 0;
-  unsigned short *out = (unsigned short *) (((char *) arg0) + 0x210);
-  unsigned short *in = (unsigned short *) arg1;
-  unsigned short v;
-  state = OSDisableInterrupts();
-  v = *in++; *out++ = v; if (v) flags |= 0x1;
-  v = *in++; *out++ = v; if (v) flags |= 0x2;
-  v = *in++; *out++ = v; if (v) flags |= 0x4;
-  v = *in++; *out++ = v; if (v) flags |= 0x8;
-  v = *in++; *out++ = v; if (v) flags |= 0x10;
-  v = *in++; *out++ = v; if (v) flags |= 0x20;
-  v = *in++; *out++ = v; if (v) flags |= 0x40;
-  v = *in++; *out++ = v; if (v) flags |= 0x80;
-  v = *in++; *out++ = v; if (v) flags |= 0x100;
-  v = *in++; *out++ = v; if (v) flags |= 0x200;
-  v = *in++; *out++ = v; if (v) flags |= 0x400;
-  v = *in++; *out++ = v; if (v) flags |= 0x800;
-  v = *in++; *out++ = v; if (v) flags |= 0x1000;
-  v = *in++; *out++ = v; if (v) flags |= 0x2000;
-  v = *in++; *out++ = v; if (v) flags |= 0x4000;
-  v = *in++; *out++ = v; if (v) flags |= 0x8000;
-  *((unsigned short *) (((char *) arg0) + 0x20e)) = flags;
-  *((unsigned int *) (((char *) arg0) + 0x1c)) |= 0x06000000;
-  OSRestoreInterrupts(state);
+  int savedInterruptState;
+  unsigned short activeMask = 0;
+  unsigned short *dst = (unsigned short *) (((char *) paramBlock) + 0x210);
+  unsigned short *src = (unsigned short *) mixValues;
+  unsigned short value;
+  savedInterruptState = OSDisableInterrupts();
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x1;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x2;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x4;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x8;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x10;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x20;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x40;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x80;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x100;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x200;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x400;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x800;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x1000;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x2000;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x4000;
+  value = *src++; *dst++ = value; if (value) activeMask |= 0x8000;
+  *((unsigned short *) (((char *) paramBlock) + 0x20e)) = activeMask;
+  *((unsigned int *) (((char *) paramBlock) + 0x1c)) |= 0x06000000;
+  OSRestoreInterrupts(savedInterruptState);
 }
 void *__AXGetCurrentProfile(void)
 {
