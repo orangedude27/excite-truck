@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *s_staticInitNode;
-extern int lbl_8055E8B0;
+extern int s_staticInitWord;
 void fn_8000D838(void *);
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
 void registerStaticInitRecord(void) {
 #define s_initRecord s_staticInitNode
-#define s_value      lbl_8055E8B0
+#define s_value      s_staticInitWord
     fn_8000D838(&s_initRecord);
     s_value = 0xFFFF0000;
 #undef s_value
