@@ -5,11 +5,11 @@ extern char lbl_8055EE18[4];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055EE20;
 /* Static initializer: register the destructor record at lbl_8055EE18, then seed its associated state word with the 0x7f000000 sentinel. */
-void fn_8020C114(void) {
+void initStaticDtorRecord(void) {
     fn_8000D838(&lbl_8055EE18);
     lbl_8055EE20 = 0x7f000000;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8020C114_0)(void) = fn_8020C114;
+__declspec(section ".ctors") void (* const _ctor_fn_8020C114_0)(void) = initStaticDtorRecord;
 #pragma force_active reset
