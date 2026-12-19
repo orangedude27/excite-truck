@@ -23,7 +23,7 @@ extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
-extern s32 getIdentSlotName(void);
+extern char *getIdentSlotName(s32);
 extern s32 showConfirmDialog(s32, s32, s32);
 #pragma push
 #pragma small_data off
