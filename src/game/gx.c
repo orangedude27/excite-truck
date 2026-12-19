@@ -1334,19 +1334,21 @@ extern __declspec(section ".data") char lbl_804C97D0[0x60];
 #pragma push
 #pragma cplusplus off
 #pragma scheduling generic
-typedef struct GxLightState_802D0160 {
-    unsigned char c0[4];
-    unsigned char c1[4];
+/* Pending TEV color state block (lbl_804C97D0): two RGBA colors, then a
+ * dirty flag at +0x5C that marks it for re-application. */
+typedef struct GxPendingTevState {
+    unsigned char color0[4];
+    unsigned char color1[4];
     unsigned char pad[0x54];
     unsigned char dirty;
-} GxLightState_802D0160;
-void gxSetPendingTevColor1(unsigned char a, unsigned char b, unsigned char c) {
+} GxPendingTevState;
+void gxSetPendingTevColor1(unsigned char r, unsigned char g, unsigned char b) {
     extern char lbl_804C97D0[0x60];
-    GxLightState_802D0160 *p = (GxLightState_802D0160 *)&lbl_804C97D0;
-    p->c1[0] = a;
-    p->c1[1] = b;
-    p->c1[2] = c;
-    p->c1[3] = 0xFF;
+    GxPendingTevState *p = (GxPendingTevState *)&lbl_804C97D0;
+    p->color1[0] = r;
+    p->color1[1] = g;
+    p->color1[2] = b;
+    p->color1[3] = 0xFF;
     p->dirty = 1;
 }
 void fn_802D0188(unsigned char a, unsigned char b, unsigned char c) {
