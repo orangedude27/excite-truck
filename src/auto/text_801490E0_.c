@@ -9,7 +9,7 @@ extern char lbl_8032D2C8[];
 extern char lbl_8032D2E4[];
 extern char lbl_8032D300[];
 extern char lbl_8032D31C[];
-extern char lbl_8032D338[];
+extern char sVtblFieldMove[];
 s32 lbl_8042FBA0[5] = {0};
 static s32 sDtorLink_8042FBB4[3] = {0};
 static s32 sGlobalObj_8042FBC0[3 + 40] = {0};
@@ -34,7 +34,7 @@ void initParamFieldStaticState(void) {
     lbl_8042FBA0[2] = 0;
     lbl_8042FBA0[3] = 0;
     lbl_8042FBA0[4] = 0;
-    sFieldMove = (s32)lbl_8032D338;
+    sFieldMove = (s32)sVtblFieldMove;
     sFieldResize = (s32)lbl_8032D31C;
     sFieldScale = (s32)lbl_8032D300;
     sFieldColorB[0] = (s32)lbl_8032D2E4;
