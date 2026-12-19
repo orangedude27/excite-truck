@@ -4,7 +4,7 @@
 extern void *sDtorRecordTailBlob;
 extern int sDtorRecordTailWord;
 void fn_8000D838(void *);
-void fn_801E45A0(void) {
+void initStaticDtorRecordTail(void) {
     /* Static initializer: register sDtorRecordTailBlob as a static-destructor record,
        then set the adjacent float sentinel (sDtorRecordTailWord) to 0xFFFF0000 (-1.0f). */
     fn_8000D838(&sDtorRecordTailBlob);
@@ -12,5 +12,5 @@ void fn_801E45A0(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801E45A0_0)(void) = fn_801E45A0;
+__declspec(section ".ctors") void (* const _ctor_fn_801E45A0_0)(void) = initStaticDtorRecordTail;
 #pragma force_active reset
