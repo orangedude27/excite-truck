@@ -2136,7 +2136,7 @@ extern "C" s32 randomIntInRange(s32, s32, s32);
 
 extern "C" int fn_8020402C(void);
 extern "C" int initObjectResources();
-extern "C" void fn_801FA298(void) {
+extern "C" void initObjectResourcesIfIdle(void) {
     // During world setup, build the stage's static-object/animation groups from the
     // "objects" resource data (initObjectResources), but only if that has not been done yet
     // (fn_8020402C reports an active setup).

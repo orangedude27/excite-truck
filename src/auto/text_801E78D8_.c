@@ -160,7 +160,7 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
     fn_80136764(); fn_8013477C(scene); initStaticGobSubsystem(scene); fn_80265D8C(scene);
     updateProgressMessage("load track", lbl_80562DA0); fn_801DCE0C(0);
     initializeTrackGrf(scene); getContestSlotEntry(*(long *)(scene + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
-    fn_801FA298(scene); fn_801E96D8(scene); fn_801EC11C(); buildScenePhysicsObjects(scene);
+    initObjectResourcesIfIdle(scene); fn_801E96D8(scene); fn_801EC11C(); buildScenePhysicsObjects(scene);
     PumpSystemTasks(); initGameSubsystems(scene); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     updateProgressMessage("Textures", lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
