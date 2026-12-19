@@ -3,12 +3,12 @@
 
 extern char s_staticDtorNode[4];
 extern int fn_8000D838(void*);
-extern unsigned int lbl_8055F0D0;
+extern unsigned int s_initSentinelWord;
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
 void fn_80238BC8(void)
 {
 #define s_initRecord s_staticDtorNode
-#define s_value      lbl_8055F0D0
+#define s_value      s_initSentinelWord
     fn_8000D838(&s_initRecord);
     s_value = 0x7f000000;
 #undef s_value
