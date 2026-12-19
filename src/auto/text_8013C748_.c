@@ -23,14 +23,14 @@ void resetCarClassEntries(void);
 #define ReleaseLoaded   releaseValueFile    /* release a loaded resource */
 
 extern char sCarClassRegistry[];
+/* Clear the cached object pointer (+8) of every 12-byte car-class registry entry
+ * in the table at sCarClassRegistry, stopping at the null-name terminator. */
 void resetCarClassEntries(void) {
     #pragma scheduling invalid_target
-    /* Clear the cached object pointer (+8) of every car-class registry entry in the
-     * table at sCarClassRegistry, stopping at the terminator entry whose name is null. */
-    int *entry = (int *)&sCarClassRegistry;
-    while (*entry != 0) {
-        entry[2] = 0;
-        entry += 3;
+    int *classEntry = (int *)&sCarClassRegistry;
+    while (*classEntry != 0) {
+        classEntry[2] = 0;
+        classEntry += 3;
     }
 }
 
