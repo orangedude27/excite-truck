@@ -504,7 +504,7 @@ extern s32 isDeitySlotPcarRecord(s32);
 
 #pragma dont_inline on
 /* Return 1 when the two fixed-point values differ by less than 0x20000, else 0. */
-u32 fn_801B0F48(u32 a, u32 b) {
+u32 isFixedWithinEpsilon(u32 a, u32 b) {
     u32 absDiff = b - a;
     if (a > b) absDiff = a - b;
     return (0x20000U << __cntlzw(absDiff ^ 0x20000)) >> 31;
@@ -564,7 +564,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
             s32 threshold = *(s32 *)((u8 *)thresholdObject + 0x10);
             void *node = state.head;
             for (; ((s32 (*)(void *, void *))marchRayUntilHit)(node, (u8 *)node + 8) != 0; node = *(void **)((u8 *)node + 0x14)) {
-                if (fn_801B0F48(*(u32 *)((u8 *)node + 0x10), (u32)threshold) != 0) {
+                if (isFixedWithinEpsilon(*(u32 *)((u8 *)node + 0x10), (u32)threshold) != 0) {
                     found = 1;
                     break;
                 }
