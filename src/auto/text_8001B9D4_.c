@@ -788,7 +788,7 @@ found:
 typedef s32 *(*StatTypeGetter)(void);
 /* Pass the message-pointer field (+8) of the stat-type entry returned by
  * getStatTypeInfo to the message mapper getLocalizedText. */
-void getStatTypeDisplayName(void) {
+/* Resolve the display name of the stat type passed in r3: look up its stat-type entry and map the entry's message key at +0x8 through the locale message table. */ void getStatTypeDisplayName(void) {
     getLocalizedText(*(s32 *)((u8 *)((StatTypeGetter)getStatTypeInfo)() + 8));
 }
 
