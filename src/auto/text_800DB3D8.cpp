@@ -306,7 +306,7 @@ struct GroupPaneDispatch_800D58C4 {
     virtual void *GetResource(const void *, u32);
 };
 /* Compare two 16-byte layout names (e.g. group names) for equality. */
-extern "C" s32 fn_800D58C4(const char *name, const char *other) { return strncmp(name, other, 0x10) == 0; }
+extern "C" s32 resNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x10) == 0; }
 
 /* Compares two layout name strings (up to 0x14 characters) for equality. */
 extern "C" int fn_800D58F0(const char *name, const char *other) { return strncmp(name, other, 0x14) == 0; }
@@ -915,7 +915,7 @@ extern "C" void* FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(void* contai
     while (node != end) {
         if (node == 0)
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F6B8, 0x23D, lbl_8031F694);
-        if (((int (*)(const char*, const char*))fn_800D58C4)((const char*)node + 0x14, name)) {
+        if (((int (*)(const char*, const char*))resNameEquals)((const char*)node + 0x14, name)) {
             if (node == 0)
                 Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F6B8, 0x23D, lbl_8031F694);
             void* group = (u8*)node - 4;
@@ -3731,10 +3731,10 @@ extern "C" void fn_800DB960(void) {
 extern "C" void* FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const char* name, bool recursive) {
     /* Find a child pane by name (self's own name at +0xB4 is checked first);
        when recursive, search all child panes depth-first through the child list. */
-    extern s32 fn_800D58C4(void*);
+    extern s32 resNameEquals(void*);
     extern const char lbl_8031E8FC[];
     extern const char lbl_8031E8D8[];
-    if (fn_800D58C4((u8*)self + 0xB4))
+    if (resNameEquals((u8*)self + 0xB4))
         return self;
     if (recursive) {
         u8* pane = (u8*)self;
