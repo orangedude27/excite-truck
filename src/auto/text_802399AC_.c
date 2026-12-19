@@ -889,8 +889,8 @@ s32 fn_8023ADD0(void *selector) {
 }
 
 /* Return 1 when the selector's +0x18 index can advance (is below count - 1). */
-s32 canStepSequenceForward(void *selector) {
-    return *(s32 *)*(s32 **)((char *)selector + 0x18) < (*(s32 *)((char *)selector + 0x14) - 1);
+/* Return 1 when the sequence's cursor (the +0x18 pointer target) is below count - 1, so a forward step can advance. */ s32 canStepSequenceForward(void *sequence) {
+    return *(s32 *)*(s32 **)((char *)sequence + 0x18) < (*(s32 *)((char *)sequence + 0x14) - 1);
 }
 
 /* Return the value in the selector's +0x10 table at its current +0x18 index. */
