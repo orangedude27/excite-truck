@@ -88,8 +88,11 @@ int fn_8020CF68(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void increaseVolumeSetting(int arg0) {
-    switch (arg0) {
+/* Volume panel "up" command for the selected row: raise the music volume (row 0,
+ * pushed to the music mixer at once) or the effects volume (row 1) by sVolumeStep,
+ * clamped to 1.0; row 4 leaves the panel through the menu state machine. */
+void increaseVolumeSetting(int selection) {
+    switch (selection) {
     case 0: {
         float value = sVolumeStep + sMusicVolume;
         if (value < lbl_8056331C)
