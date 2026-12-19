@@ -3019,10 +3019,10 @@ extern "C" void fn_800B7C60(void) {
     fn_800B75C4();
 }
 
-extern "C" s32 vfSeekFileMasked(void) {
+/* Seek the VF file in r3 to (offset r4, whence r5) by running the file-thread seek worker (which calls vfSeekFile) and fold its status into vfStatusToMask's 0/-1 mask (0 on success). */ extern "C" s32 vfSeekFileMasked(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B75EC)();
-    return (-value | value) >> 31;
+    s32 status = ((s32 (*)(void))fn_800B75EC)();
+    return (-status | status) >> 31;
 }
 
 extern "C" s32 fn_800B7C90(void) {
