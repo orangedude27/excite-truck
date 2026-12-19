@@ -16781,15 +16781,15 @@ s32 btsnd_hcic_reset_800857CC(void) {
     return 1;
 }
 
-void btsndHcicReadBufferSize(void *pCmdBuf) {
+/* Fill a caller-supplied BT_HDR with HCI Read_Buffer_Size (opcode 0x1005, 3-byte params) and send it via btu_hcif_send_cmd. */ void btsndHcicReadBufferSize(void *cmdBuf) {
     /* Build and send HCI Read_Buffer_Size (opcode 0x1005, no parameters) in a
        caller-supplied BT_HDR buffer. */
-    ((u16 *)((u8 *)pCmdBuf + 2))[0] = 3;
-    ((u16 *)((u8 *)pCmdBuf + 4))[0] = 0;
-    ((u8 *)pCmdBuf)[8] = 5;
-    ((u8 *)pCmdBuf)[9] = 0x10;
-    ((u8 *)pCmdBuf)[10] = 0;
-    btu_hcif_send_cmd(pCmdBuf);
+    ((u16 *)((u8 *)cmdBuf + 2))[0] = 3;
+    ((u16 *)((u8 *)cmdBuf + 4))[0] = 0;
+    ((u8 *)cmdBuf)[8] = 5;
+    ((u8 *)cmdBuf)[9] = 0x10;
+    ((u8 *)cmdBuf)[10] = 0;
+    btu_hcif_send_cmd(cmdBuf);
 }
 
 /* Builds and sends an HCI command buffer (opcode 0x1009, no parameters); returns 1 on success, 0 on allocation failure. */
