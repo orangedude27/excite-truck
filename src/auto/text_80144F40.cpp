@@ -1781,7 +1781,7 @@ extern "C" void DrawList_RestoreNormalMode(void);
 #pragma scheduling on
 #pragma pop
 #pragma dont_inline reset
-extern "C" f32 measureStyledTextWidth(void *value, const char *text) {
+/* Measure the UI-font width of `text` (dropping a leading 0x01 tag byte) and scale it by the style's size field at value+0x10; returns sZeroDepth when value is null. */ extern "C" f32 measureStyledTextWidth(void *value, const char *text) {
     /* Parse a number from text (skipping a leading 0x01 tag byte), scaled by the
        value object's +0x10 field; return 0.0f when there is no value object. */
     if (value != 0) {
