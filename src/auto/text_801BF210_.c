@@ -647,7 +647,7 @@ long getPanelChildByIndex(void *panel, long index) {
 }
 
 /* Scale a 3-component vector component-wise: out = src * scale. */
-void scaleVec3(float *out, float *src, float scale) {
+/* Scale a 3-component vector component-wise: out = src * scale. */ void scaleVec3(float *out, float *src, float scale) {
     float z, y, x;
     x = src[0];
     y = src[1];
