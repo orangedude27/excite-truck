@@ -2773,12 +2773,12 @@ extern "C" void createTorchFireEffect(void *effectOut) {
     *(void**)effectOut = ((void* (*)(void*, void*, void*))createParticleEffect)(argsBuffer + 0x18, sTorchFireEffectName, gEffectTextureRef);
 }
 #pragma scheduling on
-int backfireEventHandler(void* payload) {
+/* Per-frame backfire event handler: apply the payload backfire request to the global backfire table, then report the 16 payload bytes consumed. */ int backfireEventHandler(void* backfireRequest) {
     /* Per-frame backfire event handler registered for event type 4 by the
      * BackfireMan constructor: interpret the payload as a backfire request and
      * apply it to the matching record of the global backfire table, then report
      * the 16 payload bytes consumed. */
-    updateBackfireRecord(gBackfireMan, payload);
+    updateBackfireRecord(gBackfireMan, backfireRequest);
     return 0x10;
 }
 
