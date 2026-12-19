@@ -319,12 +319,8 @@ float fn_80181A48(void *arg0) {
 }
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
 float getLfoAwareTruckTuningValue(void) {
-#define alternateParams alternateTruckParams
-#define normalParams    normalTruckParams
-    if (gLfoModeFlag) return alternateParams[14];
-    return normalParams[2];
-#undef normalParams
-#undef alternateParams
+    if (gLfoModeFlag) return alternateTruckParams[14];
+    return normalTruckParams[2];
 }
 
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
