@@ -682,7 +682,7 @@ void checkPlayerGroupListValid(void) {
     isCurrentPlayerGroupListValid();
 }
 
-void initAttractMenuState(void) {
+/* Attract-menu setup: free event-path groups, seed contest results, rebuild player-group entries, refresh career results. */ void initAttractMenuState(void) {
     /* Reset the effect and score state: release cached effect references, rebuild
        the effects for mode 0x130, and refresh the current player's score entry. */
     clearEventPathGroups();
