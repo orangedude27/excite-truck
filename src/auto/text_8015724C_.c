@@ -3,12 +3,12 @@
 
 #include <types.h>
 
-extern void *lbl_8055E270;
+extern void *sTitleModuleDtorRecord;
 extern s32 sStaticStateSentinel;
 void fn_8000D838(void *);
-/* Register the static record at lbl_8055E270 with fn_8000D838 (tag it and push it onto the global destructor chain), then set the adjacent word sStaticStateSentinel to 0xFFFF0000. */
+/* Register the static record at sTitleModuleDtorRecord with fn_8000D838 (tag it and push it onto the global destructor chain), then set the adjacent word sStaticStateSentinel to 0xFFFF0000. */
 void fn_8015724C(void) {
-    fn_8000D838(&lbl_8055E270);
+    fn_8000D838(&sTitleModuleDtorRecord);
     sStaticStateSentinel = 0xFFFF0000;
 }
 
