@@ -352,7 +352,7 @@ outer_test:
 #pragma cplusplus off
 
 /* Return the material set at `index`, wrapping around the set list. */
-void *getMaterialSetAt(unsigned int index) {
+/* Return the material set at `index` of the UMatSetList, wrapping around the list. */ void *getMaterialSetAt(unsigned int index) {
     unsigned int count = UMatSetList.count;
     struct UMatSet *entries = UMatSetList.entries;
     return &entries[index % count];
