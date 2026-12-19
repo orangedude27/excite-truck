@@ -5867,16 +5867,16 @@ extern "C" void registerPanelField(void *panel, s32 fieldId, void *value, s32 si
 extern "C" char sGetGroupNotFoundMsg[];
 #pragma push
 #pragma scheduling 603
-extern "C" s32 getUiCustomControlGroup(void *arg0) {
+/* Return the index of the single set bit in the control's widget group mask, panicking if none matches. */ extern "C" s32 getUiCustomControlGroup(void *control) {
     extern char sGetGroupNotFoundMsg[];
-    void *sub = *(void**)((u8*)arg0 + 0x14);
-    u32 group = *(u32*)((u8*)sub + 0x238);
-    for (s32 i = 0; i < 32; i++) {
-        if (group == (1u << i)) {
-            return i;
+    void *widget = *(void**)((u8*)control + 0x14);
+    u32 mask = *(u32*)((u8*)widget + 0x238);
+    for (s32 bit = 0; bit < 32; bit++) {
+        if (mask == (1u << bit)) {
+            return bit;
         }
     }
-    Abend_Panic(sGetGroupNotFoundMsg, group);
+    Abend_Panic(sGetGroupNotFoundMsg, mask);
     return 0;
 }
 #pragma pop
