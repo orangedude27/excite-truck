@@ -1344,24 +1344,24 @@ void *constructChassisList(s32 count) {
     return chassisList;
 }
 #pragma pop
-void animateMenuHighlightValues(void *arg0) {
+/* Smooths the menu's selection value (+0x28) toward the selected index (+0x2C) and advances each entry's highlight pulse at 6.0 per second, wrapping when it reaches a flag change. */ void animateMenuHighlightValues(void *menu) {
     extern f32 getFrameDeltaTime(void);
-    f32 dt = getFrameDeltaTime();
-    s32 i;
-    f32 current = *(f32 *)((u8 *)arg0 + 0x28);
-    *(f32 *)((u8 *)arg0 + 0x28) = current + 0.2f * ((f32)*(s32 *)((u8 *)arg0 + 0x2C) - current);
-    for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x1C); i++) {
-        u8 *entry = *(u8 **)((u8 *)arg0 + 0x18) + i * 12;
-        if (*(s32 *)(entry + 4) != *(s32 *)entry) {
-            *(f32 *)(entry + 8) += 6.0f * dt;
-            if (*(f32 *)(entry + 8) >= 1.0f) {
-                *(s32 *)entry = *(s32 *)(entry + 4);
-                *(f32 *)(entry + 8) -= 2.0f;
+    f32 deltaTime = getFrameDeltaTime();
+    s32 index;
+    f32 current = *(f32 *)((u8 *)menu + 0x28);
+    *(f32 *)((u8 *)menu + 0x28) = current + 0.2f * ((f32)*(s32 *)((u8 *)menu + 0x2C) - current);
+    for (index = 0; index < *(s32 *)((u8 *)menu + 0x1C); index++) {
+        u8 *animEntry = *(u8 **)((u8 *)menu + 0x18) + index * 12;
+        if (*(s32 *)(animEntry + 4) != *(s32 *)animEntry) {
+            *(f32 *)(animEntry + 8) += 6.0f * deltaTime;
+            if (*(f32 *)(animEntry + 8) >= 1.0f) {
+                *(s32 *)animEntry = *(s32 *)(animEntry + 4);
+                *(f32 *)(animEntry + 8) -= 2.0f;
             }
         } else {
-            f32 value = *(f32 *)(entry + 8) + 6.0f * dt;
+            f32 value = *(f32 *)(animEntry + 8) + 6.0f * deltaTime;
             if (0.0f < value) value = 0.0f;
-            *(f32 *)(entry + 8) = value;
+            *(f32 *)(animEntry + 8) = value;
         }
     }
 }
