@@ -268,7 +268,7 @@ extern "C" void fn_8001DF04(void) {
 /* Refresh the overheat HUD overlay for the given racer (its virtual apply method). */
 /* Virtual apply: refresh the overheat HUD overlay for one racer (no fade-in). */ extern "C" void applyOverheatHudOverlay(s32 playerIndex) {
     void *overlay = hudOverlays[OVERLAY_OVERHEAT];
-    ((CollisionEntry *)overlay)->apply(playerIndex, 0);
+    ((HudOverlayPane *)overlay)->apply(playerIndex, 0);
 }
 #pragma scheduling invalid_target
 /* Refresh the lap-title HUD overlay for the given racer via its virtual apply. */
