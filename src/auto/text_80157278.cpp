@@ -1825,7 +1825,7 @@ void noopTrackerPreHook(void** contextPtr) {
 }
 
 /* Set the record player's enable flags: mode 1 sets flag 0x270, mode 0 sets flag 0x271. */
-extern "C" void fn_80158F38(void* player, s32 unused, s32 mode) {
+extern "C" void recordPlayerSetFlag(void* player, s32 unused, s32 mode) {
     if (mode == 1) {
         *((u8*)player + 0x270) = 1;
     } else if (mode == 0) {
