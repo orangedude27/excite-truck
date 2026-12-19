@@ -339,94 +339,26 @@ void fn_80033CD8(void *arg0, void *arg1)
 {
   int state;
   unsigned short flags = 0;
-  unsigned short *in = (unsigned short *) arg1;
   unsigned short *out = (unsigned short *) (((char *) arg0) + 0x210);
+  unsigned short *in = (unsigned short *) arg1;
   unsigned short v;
-  state = (((OSDisableInterrupts() & 0xFF) & 0xFF) & 0xFF) & 0xFF;
-  v = in[0]; out[0] = v;
-  if (v)
-  {
-    flags |= 0x1;
-  }
-  {
-    register unsigned short *d = out + 1;
-    register unsigned short *s = in + 2;
-    v = in[1]; d[0] = v;
-    if (v)
-    {
-      flags |= 0x2;
-    }
-    v = s[0]; d[1] = v;
-    if (v)
-    {
-      flags |= 0x4;
-    }
-    v = s[1]; d[2] = v;
-    if (v)
-    {
-      flags |= 0x8;
-    }
-    v = s[2]; d[3] = v;
-    if (v)
-    {
-      flags |= 0x10;
-    }
-    v = s[3]; d[4] = v;
-    if (v)
-    {
-      flags |= 0x20;
-    }
-    v = s[4]; d[5] = v;
-    if (v)
-    {
-      flags |= 0x40;
-    }
-    v = s[5]; d[6] = v;
-    if (v)
-    {
-      flags |= 0x80;
-    }
-    v = s[6]; d[7] = v;
-    if (v)
-    {
-      flags |= 0x100;
-    }
-    v = s[7]; d[8] = v;
-    if (v)
-    {
-      flags |= 0x200;
-    }
-    v = s[8]; d[9] = v;
-    if (v)
-    {
-      flags |= 0x400;
-    }
-    v = s[9]; d[10] = v;
-    if (v)
-    {
-      flags |= 0x800;
-    }
-    v = s[10]; d[11] = v;
-    if (v)
-    {
-      flags |= 0x1000;
-    }
-    v = s[11]; d[12] = v;
-    if (v)
-    {
-      flags |= 0x2000;
-    }
-    v = s[12]; d[13] = v;
-    if (v)
-    {
-      flags |= 0x4000;
-    }
-    v = s[13]; d[14] = v;
-    if (v)
-    {
-      flags |= 0x8000;
-    }
-  }
+  state = OSDisableInterrupts();
+  v = *in++; *out++ = v; if (v) flags |= 0x1;
+  v = *in++; *out++ = v; if (v) flags |= 0x2;
+  v = *in++; *out++ = v; if (v) flags |= 0x4;
+  v = *in++; *out++ = v; if (v) flags |= 0x8;
+  v = *in++; *out++ = v; if (v) flags |= 0x10;
+  v = *in++; *out++ = v; if (v) flags |= 0x20;
+  v = *in++; *out++ = v; if (v) flags |= 0x40;
+  v = *in++; *out++ = v; if (v) flags |= 0x80;
+  v = *in++; *out++ = v; if (v) flags |= 0x100;
+  v = *in++; *out++ = v; if (v) flags |= 0x200;
+  v = *in++; *out++ = v; if (v) flags |= 0x400;
+  v = *in++; *out++ = v; if (v) flags |= 0x800;
+  v = *in++; *out++ = v; if (v) flags |= 0x1000;
+  v = *in++; *out++ = v; if (v) flags |= 0x2000;
+  v = *in++; *out++ = v; if (v) flags |= 0x4000;
+  v = *in++; *out++ = v; if (v) flags |= 0x8000;
   *((unsigned short *) (((char *) arg0) + 0x20e)) = flags;
   *((unsigned int *) (((char *) arg0) + 0x1c)) |= 0x06000000;
   OSRestoreInterrupts(state);
