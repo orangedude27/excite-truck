@@ -3856,18 +3856,18 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
     }
     if (temp_r6 != 0)
     {
-      s32 t2 = *((s32 *) (((u8 *) temp_r6) + 8));
-      if (var_r5 < t2)
+      temp_r4_2 = *((s32 *) (((u8 *) temp_r6) + 8));
+      if (var_r5 < temp_r4_2)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = -1;
-        var_r5 = t2;
+        var_r5 = temp_r4_2;
       }
-      s32 *p = *((s32 **) (((u8 *) arg0) + 0x248));
-      s32 t4 = p[1] + p[2];
-      if (var_r5 >= t4)
+      temp_r4_3 = *((s32 **) (((u8 *) arg0) + 0x248));
+      temp_r4_4 = *((s32 *) (((u8 *) temp_r4_3) + 4)) + *((s32 *) (((u8 *) temp_r4_3) + 8));
+      if (var_r5 >= temp_r4_4)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = 1;
-        var_r5 = t4 - 1;
+        var_r5 = temp_r4_4 - 1;
       }
     }
     if ((var_r5 >= 0) && (var_r5 < (*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x244)))) + 8)))))
@@ -5866,13 +5866,13 @@ extern "C" char lbl_8033DA2C[];
 extern "C" s32 fn_80221EA8(void *arg0) {
     extern char lbl_8033DA2C[];
     void *sub = *(void**)((u8*)arg0 + 0x14);
+    u32 group = *(u32*)((u8*)sub + 0x238);
     for (s32 i = 0; i < 32; i++) {
-        u32 mask = 1u << i;
-        if (*(u32*)((u8*)sub + 0x238) == mask) {
+        if (group == (1u << i)) {
             return i;
         }
     }
-    Abend_Panic(lbl_8033DA2C);
+    Abend_Panic(lbl_8033DA2C, group);
     return 0;
 }
 #pragma pop
@@ -8728,8 +8728,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     memcpy(&x, arg + 0xA4, 4);
     memcpy(&y, arg + 0xA8, 4);
     memcpy(&z, arg + 0xAC, 4);
-    f32 lim = *(f32 *)s_floatEpsilon;
-    if (! (lim >= (f32)__fabs((double)x)) || ! (lim >= (f32)__fabs((double)y)) || ! (lim >= (f32)__fabs((double)z)))
+    if (!(*(f32 *)s_floatEpsilon >= (f32)__fabs((double)x)) || !(*(f32 *)s_floatEpsilon >= (f32)__fabs((double)y)) || !(*(f32 *)s_floatEpsilon >= (f32)__fabs((double)z)))
         applyPictureEulerRotation(self, x, y, z);
     return self;
 }
