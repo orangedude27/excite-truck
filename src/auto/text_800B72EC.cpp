@@ -2988,9 +2988,10 @@ extern "C" s32 detachDriveSlot(s8 slotChar) {
 }
 
 extern "C" s32 vfCloseFile(void) {
-    // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B74E0)();
-    return (-value | value) >> 31;
+    /* Close the VF file whose handle arrives in r3: run the file-thread close worker
+       on it and fold its status into vfStatusToMask's 0/-1 mask (0 on success). */
+    s32 status = ((s32 (*)(void))fn_800B74E0)();
+    return (-status | status) >> 31;
 }
 
 extern "C" s32 fn_800B7C08(void) {
