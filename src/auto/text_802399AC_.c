@@ -848,7 +848,7 @@ void stepSelectorBackward(UiSelector *selector) {
 }
 
 /* Advance the selector's current index by one with wraparound and flag it changed. */
-void fn_8023AD00(void *selector) {
+void stepSelectorForward(void *selector) {
     s32 *index = *(s32 **)((char *)selector + 0x20);
     *(unsigned char *)((char *)selector + 0x28) = 1;
     *index = (*index + 1) % *(s32 *)((char *)selector + 0x1C);
