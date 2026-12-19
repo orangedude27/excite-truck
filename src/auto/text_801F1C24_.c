@@ -1518,6 +1518,32 @@ extern void *constructNewArray(void *, void *, int, int, int);
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
+typedef struct PointVec { float x, y, z; } PointVec;
+typedef struct PointEntry {
+    int id;          /* 0x00 */
+    PointVec pos;    /* 0x04 */
+    void *data;      /* 0x10 */
+    float value;     /* 0x14 */
+} PointEntry;
+typedef struct PointEntryList {
+    void *vtbl;           /* 0x00 */
+    PointEntry *entries;  /* 0x04: 16 entries */
+    int count;            /* 0x08 */
+} PointEntryList;
+static inline void pointEntryListAdd(PointEntryList *list, int id, const PointVec *pos, void *data, float value) {
+    PointEntry *e;
+    if (list->count >= 0x10) {
+        Abend_Panic((const void *)&lbl_8033AA24);
+    }
+    e = &list->entries[list->count];
+    e->id = id;
+    e->pos.x = pos->x;
+    e->pos.y = pos->y;
+    e->pos.z = pos->z;
+    e->data = data;
+    e->value = value;
+    list->count++;
+}
 #pragma processor 750
 #pragma scheduling invalid_target
 void fn_801F3D34(void *arg0, int arg1, void *arg2) {
@@ -1852,12 +1878,12 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4
         virtual void v16() = 0;
         virtual float get(int) = 0;
     };
+    int count;
+    unsigned value;
     void *path;
     void *obj;
     register void *newobj;
     void *item;
-    unsigned value;
-    int count;
     float f;
 
     obj = *(void **)((char *)arg0 + 4);
