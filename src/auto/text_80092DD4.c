@@ -24514,7 +24514,7 @@ void RFCOMM_LineStatusReq(void *p_mcb, u8 dlci, u8 status) {
     rfc_port_timer_start(port, 0x3c);
 }
 
-void rfcommDlcReleaseReq(void *p_mcb, u8 dlci) {
+/* RFCOMM_DlcReleaseReq: post RFC_EVENT_CLOSE to the state machine of the DLC identified by dlci on this multiplexer. */ void rfcommDlcReleaseReq(void *p_mcb, u8 dlci) {
     /* RFCOMM_DlcReleaseReq: ask the port state machine to close the DLC identified by dlci on the multiplexer. */
 #define RFC_EVENT_CLOSE 0xC
     rfc_port_sm_execute(port_find_mcb_dlci_port(p_mcb, dlci), RFC_EVENT_CLOSE, 0);
