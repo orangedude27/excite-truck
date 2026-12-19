@@ -1353,17 +1353,11 @@ void resetHudList0(void);
 void resetHudList1(void);
 void resetHudList2(void);
 void clearAllHudLists(void) {
-#define ResetHudList_0 resetHudList0 /* clears the gHudList0 list */
-#define ResetHudList_1 resetHudList1 /* clears the gHudList1 list */
-#define ResetHudList_2 resetHudList2 /* clears the lbl_803514A0 list */
     /* Empty all three HUD display lists: clear each list's entry count and
      * active flag. Counterpart to drawAllHudLists, which draws all three. */
-    ResetHudList_0();
-    ResetHudList_1();
-    ResetHudList_2();
-#undef ResetHudList_0
-#undef ResetHudList_1
-#undef ResetHudList_2
+    resetHudList0();
+    resetHudList1();
+    resetHudList2();
 }
 
 typedef struct Unk80350F88Entry {
