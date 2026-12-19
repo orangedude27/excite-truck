@@ -186,7 +186,6 @@ public:
     virtual void v3();
     virtual void Call(s32, s32, s32, s32);
 };
-typedef WidgetNotifyTarget Fn80229AE4Dispatch;
 
 class Fn80229A94Dispatch {
 public:
