@@ -1896,7 +1896,7 @@ extern unsigned char gCarRecordTable[];
 }
 
 #pragma cplusplus on
-extern "C" void setDriveAssistMenuEntries(void *arg0, void *arg1) {
+/* Publish the auto-shifting and auto-clutch flags (+4/+5) as a checkbox-style 3-entry list ("auto_shifting", "auto_clutch", terminator) for the menu object at menu, and send the current car record value (fn_8018B06C of +0x34) to the setup's value interface at +0x38. */ extern "C" void setDriveAssistMenuEntries(void *self, void *menu) {
     struct Entry {
         void *ptr;
         int flag;
@@ -1920,12 +1920,12 @@ extern "C" void setDriveAssistMenuEntries(void *arg0, void *arg1) {
     extern char lbl_80332EEC[];
     extern char lbl_80332EFC[];
     Entry buf[3] = {
-        { (char *)arg0 + 4, 1, lbl_80332EEC },
-        { (char *)arg0 + 5, 1, lbl_80332EFC },
+        { (char *)self + 4, 1, lbl_80332EEC },
+        { (char *)self + 5, 1, lbl_80332EFC },
         { 0, 0, 0 },
     };
-    ((ObjA *)*(void **)((char *)arg0 + 0x38))->f7(((int (*)(int))fn_8018B06C)(*(int *)((char *)arg0 + 0x34)));
-    ((ObjB *)arg1)->f0(buf);
+    ((ObjA *)*(void **)((char *)self + 0x38))->f7(((int (*)(int))fn_8018B06C)(*(int *)((char *)self + 0x34)));
+    ((ObjB *)menu)->f0(buf);
 }
 #pragma cplusplus off
 
