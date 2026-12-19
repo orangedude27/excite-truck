@@ -1449,7 +1449,7 @@ extern float floatZeroPointOne;
 extern float waterOne;
 extern float waterHalf;
 extern float floatMinusOne;
-extern float lbl_80564664;
+extern float waterFifth;
 extern float floatFive;
 extern float floatPi;
 void emitWheelSplash(int unused, void *arg1, int arg2)
@@ -1528,11 +1528,11 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
       var_f1 = floatMinusOne;
     }
     var_f5 = floatFive;
-    temp_f3 = lbl_80564664 + (floatZeroPointOne * (f[20] * var_f1));
+    temp_f3 = waterFifth + (floatZeroPointOne * (f[20] * var_f1));
     s.sp8 = f[13] + (f[0] * temp_f3);
     s.spC = f[14] + (f[1] * temp_f3);
     s.sp10 = f[15] + (f[2] * temp_f3);
-    temp_f0_2 = lbl_80564664 + (floatZeroPointOne * f[20]);
+    temp_f0_2 = waterFifth + (floatZeroPointOne * f[20]);
     var_f5 = (var_f5 < temp_f0_2) ? (var_f5) : (temp_f0_2);
     s.sp8 += f[3] * var_f5;
     s.spC += f[4] * var_f5;
@@ -1914,11 +1914,11 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
       sideSign = floatMinusOne;
     }
     forwardDistance = floatFive;
-    sideDistance = lbl_80564664 + (floatZeroPointOne * (pose[20] * sideSign));
+    sideDistance = waterFifth + (floatZeroPointOne * (pose[20] * sideSign));
     splash.startX = pose[13] + (pose[0] * sideDistance);
     splash.startY = pose[14] + (pose[1] * sideDistance);
     splash.startZ = pose[15] + (pose[2] * sideDistance);
-    maxForwardDistance = lbl_80564664 + (floatZeroPointOne * pose[20]);
+    maxForwardDistance = waterFifth + (floatZeroPointOne * pose[20]);
     forwardDistance = (forwardDistance < maxForwardDistance) ? (forwardDistance) : (maxForwardDistance);
     splash.startX += pose[3] * forwardDistance;
     splash.startY += pose[4] * forwardDistance;
