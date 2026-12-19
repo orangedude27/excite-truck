@@ -4494,7 +4494,12 @@ extern "C" void fn_800E8ADC(void *sound) {
         *(unsigned char *)((char *)sound + 0x64) = 1;
 }
 
-extern "C" void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *self, int target) {
+extern "C" void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *self, int frames) {
+    /* nw4r::snd::detail::BasicSound::Stop — stops the sound by ramping its volume to 0:
+     * the ramp starts at the current fade position and runs `frames` * that position
+     * frames, resets the elapsed counter, clears the voice's fade state and marks the
+     * sound stop-pending (+0x69 = 1). If there is no usable playing voice, just stops
+     * it immediately. */
     struct SoundObj {
         virtual ~SoundObj();
         virtual void x1(); virtual void x2(); virtual void x3();
@@ -4523,37 +4528,39 @@ extern "C" void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *self, int target) {
         virtual int isPlaying();
         virtual int isReady();
     };
-    struct Fields {
+    struct RampFields {
         unsigned char pad[0x44];
-        float start; float end;
-        int total; int elapsed;
+        float start;   /* 0x44 ramp start value */
+        float end;     /* 0x48 ramp end value */
+        int total;     /* 0x4C ramp length in frames */
+        int elapsed;   /* 0x50 frames elapsed */
         unsigned char pad2[0x12];
-        unsigned char flags[4];
+        unsigned char flags[4]; /* 0x66 fade/stop state flags */
     };
     SoundObj *sound = (SoundObj *)self;
     SoundObj *voice = sound->get();
-    register Fields *fields = (Fields *)self;
-    if (target == 0 || ((VoiceObj *)voice)->valid() == 0 ||
+    register RampFields *ramp = (RampFields *)self;
+    if (frames == 0 || ((VoiceObj *)voice)->valid() == 0 ||
         ((VoiceObj *)voice)->isPlaying() == 0 || ((VoiceObj *)voice)->isReady() != 0) {
         sound->stop();
         return;
     }
     int elapsed, total;
-    total = fields->total;
-    elapsed = fields->elapsed;
-    float current;
-    if (elapsed >= total) current = fields->end;
-    else current = fields->start + (float)elapsed * (fields->end - fields->start) / (float)total;
-    int newTotal = (int)((float)target * current);
-    if (elapsed >= total) current = fields->end;
-    else current = fields->start + (float)elapsed * (fields->end - fields->start) / (float)total;
-    fields->end = 0.0f;
-    fields->start = current;
-    fields->total = newTotal;
-    fields->elapsed = 0;
+    total = ramp->total;
+    elapsed = ramp->elapsed;
+    float currentRamp;
+    if (elapsed >= total) currentRamp = ramp->end;
+    else currentRamp = ramp->start + (float)elapsed * (ramp->end - ramp->start) / (float)total;
+    int stopFrames = (int)((float)frames * currentRamp);
+    if (elapsed >= total) currentRamp = ramp->end;
+    else currentRamp = ramp->start + (float)elapsed * (ramp->end - ramp->start) / (float)total;
+    ramp->end = 0.0f;
+    ramp->start = currentRamp;
+    ramp->total = stopFrames;
+    ramp->elapsed = 0;
     sound->clear(0);
-    fields->flags[0] = 0; fields->flags[1] = 0;
-    fields->flags[2] = 0; fields->flags[3] = 1;
+    ramp->flags[0] = 0; ramp->flags[1] = 0;
+    ramp->flags[2] = 0; ramp->flags[3] = 1;
 }
 
 #pragma dont_inline off
