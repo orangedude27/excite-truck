@@ -4,7 +4,7 @@
 extern char lbl_8055F930[4];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055F938;
-void fn_802AE2B4(void) {
+void initAuto10StaticDtor(void) {
     /* Static initializer (the .ctors entry at 0x802ED544): hang this module's
      * static-destructor node (lbl_8055F930) on the runtime's global chain via
      * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the module's
@@ -14,5 +14,5 @@ void fn_802AE2B4(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802AE2B4_0)(void) = fn_802AE2B4;
+__declspec(section ".ctors") void (* const _ctor_fn_802AE2B4_0)(void) = initAuto10StaticDtor;
 #pragma force_active reset
