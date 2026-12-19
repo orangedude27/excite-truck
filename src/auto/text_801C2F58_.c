@@ -266,8 +266,8 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
 #pragma dont_inline on
 /* Test two floats for approximate equality within the game's epsilon (2^-23):
  * the timeline sorter uses this to detect entries recorded at the same time. */
-s32 floatsNearlyEqual(f32 a, f32 b) {
-    f32 difference = a - b;
+/* Test two floats for approximate equality within the game's epsilon (2^-23); the timeline sorter uses it to spot entries recorded at the same time. */ s32 floatsNearlyEqual(f32 x, f32 y) {
+    f32 difference = x - y;
     f64 absDifference = __fabs((f64)difference);
     return (f32)absDifference <= s_floatEpsilon[0];
 }
