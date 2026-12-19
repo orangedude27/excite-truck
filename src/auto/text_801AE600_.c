@@ -407,7 +407,7 @@ extern int compareFloatsWithEpsilon(float, float);
 extern void *getRaceResultByIndex(int);
 /* Set the global arena-event flag (lbl_8055E634) to 1/true, then notify the
  * arena-event master via fn_801B8778 (its f46 virtual call). */
-void fn_801AED5C(void) {
+void setArenaEventReplayFlag(void) {
 #define sArenaEventFlag lbl_8055E634
     sArenaEventFlag = 1;
 #undef sArenaEventFlag

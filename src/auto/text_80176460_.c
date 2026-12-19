@@ -33,7 +33,7 @@ extern void bumpRaceStepCount(void);
 extern u8 lbl_80430558[];
 extern s32 lbl_804303D4[];
 extern void fn_801AED68(void);
-extern void fn_801AED5C(void);
+extern void setArenaEventReplayFlag(void);
 extern s32 isReplayModeActive(void);
 extern void setGameFrameCount(s32);
 extern void applyPendingPhysicsCommand(void);
@@ -162,7 +162,7 @@ typedef struct PhysicsCommand {
 
 #define PHYS_MODE_NONE      4       /* no command pending */
 #define PHYS_FLAG_100       0x100   /* dropped while lbl_8055E3E4 is set */
-#define PHYS_FLAG_200       0x200   /* commitPendingPhysicsCommand also calls fn_801AED5C */
+#define PHYS_FLAG_200       0x200   /* commitPendingPhysicsCommand also calls setArenaEventReplayFlag */
 #define PHYS_FLAG_APPLY_NOW 0x1000  /* take the command through at once */
 #define PHYS_FLAG_FADE      0x8000  /* fade, unless one is already running */
 #define PHYS_FLAG_REFADE    0x10000 /* mark the fade done, then fade again */
@@ -924,7 +924,7 @@ void commitPendingPhysicsCommand(void) {
     if (sPendingCommand[0] != PHYS_MODE_NONE) {
         fn_801AED68();
         if (sPendingCommand[1] & PHYS_FLAG_200) {
-            fn_801AED5C();
+            setArenaEventReplayFlag();
         }
     }
     if (isReplayModeActive() == 0) {

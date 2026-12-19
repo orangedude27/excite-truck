@@ -1588,11 +1588,11 @@ extern "C" void fn_80179320(void)
 }
 
 void startReplayPlayback(void);
-void fn_801AED5C(void);
+void setArenaEventReplayFlag(void);
 void pauseStatManagerIfAllowed(void);
 void startCutsceneReplayPlayback(void) {
 #define StartReplayPlayback startReplayPlayback
-#define SetReplayFlag       fn_801AED5C
+#define SetReplayFlag       setArenaEventReplayFlag
 #define PauseStatManager    pauseStatManagerIfAllowed
     /* Begin cutscene replay playback: post the start message, set the
      * replay-active flag and enter playback, then pause the stat manager. */

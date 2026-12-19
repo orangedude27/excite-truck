@@ -8,7 +8,7 @@ extern char lbl_8055E8A1;
 #define sReplayPlayback  replayPlaybackActive /* nonzero while cutscene replay is playing */
 #define sReplayAuxFlag   lbl_8055E8A1 /* secondary flag raised on entering replay */
 extern void fn_801AED68(void);
-extern void fn_801AED5C(void);
+extern void setArenaEventReplayFlag(void);
 /* Enter replay mode: raise the replay and auxiliary flags while clearing the
  * in-playback flag. */
 void fn_801CEFAC(void) {
@@ -29,7 +29,7 @@ void fn_801CEFD4(int enabled) {
     if (enabled) {
         fn_801AED68();
     } else {
-        fn_801AED5C();
+        setArenaEventReplayFlag();
     }
 }
 
