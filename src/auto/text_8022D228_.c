@@ -370,7 +370,7 @@ void fn_8022DC20(IndexSelector *selector) {
 
 #pragma dont_inline on
 // Wraps the index at +0xC into [0, count) by subtracting the count at +0x10.
-void fn_8022DC40(void *obj, int index) {
+void setSelectorIndexWrapped(void *obj, int index) {
     int count;
     *(int *)((char *)obj + 0xC) = index;
     goto check;
@@ -383,13 +383,13 @@ check:
 #pragma dont_inline off
 
 /* Read the IndexSelector's element at `index` without keeping the change: wrap the index in, fetch values[index], restore the saved index. */ int peekSelectorElementAt(void *selector, int index) {
-    /* Temporarily set the index at +0xC to arg1 via fn_8022DC40, fetch the element
+    /* Temporarily set the index at +0xC to arg1 via setSelectorIndexWrapped, fetch the element
      * at that index with fn_8022DBD4, then restore the saved index and return it. */
     int saved = *(int *)((char *)selector + 0xC);
     int value;
-    fn_8022DC40(selector, index);
+    setSelectorIndexWrapped(selector, index);
     value = fn_8022DBD4(selector);
-    fn_8022DC40(selector, saved);
+    setSelectorIndexWrapped(selector, saved);
     return value;
 }
 
