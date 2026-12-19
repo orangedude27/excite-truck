@@ -5199,16 +5199,16 @@ extern "C" s32 fn_800D40B4(s32, s32, s32, void *, void *);
 extern "C" s32 MapFile_Exists__Q26nw4hbm2dbFv(void);
 extern "C" s32 MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl(u32, u8 *, u32);
 #pragma push
-#pragma opt_strength_reduction off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_800D1F7C(s32 *arg0, s32 arg1) {
     u8 scratch[0x104];
-    const Fn800D1F7CStringTable *messages =
-        (const Fn800D1F7CStringTable *)lbl_8031E9D0;
     u32 temp_r28;
     u32 var_r27;
     s32 var_r0;
-    dbPrintf(messages->header + 0);
-    dbPrintf(messages->summary);
+    dbPrintf("-------------------------------- TRACE\n");
+    dbPrintf("Address:   BackChain   LR save\n");
     var_r27 = 0;
 loop_1:
     if (arg0 == 0)
@@ -5217,7 +5217,7 @@ loop_1:
         goto done;
     if (((u32)arg0 & 0x80000000) == 0)
         goto done;
-    dbPrintf(messages->node, arg0, *(s32 *)arg0, *((s32 *)arg0 + 1));
+    dbPrintf("%08X:  %08X    %08X ", arg0, *(s32 *)arg0, *((s32 *)arg0 + 1));
     temp_r28 = (u32)*((s32 *)arg0 + 1);
     if (MapFile_Exists__Q26nw4hbm2dbFv() == 0) {
         var_r0 = 0;
@@ -5226,14 +5226,14 @@ loop_1:
     } else {
         typedef s32 (*CheckFn)(s32, s32, s32);
         if (((CheckFn)MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl)(temp_r28, (s32)scratch, 0x104) != 0) {
-            dbPrintf(lbl_805597D8, scratch);
+            dbPrintf("%s\n", scratch);
             var_r0 = 1;
         } else {
             var_r0 = 0;
         }
     }
     if (var_r0 == 0)
-        dbPrintf(lbl_805597DC);
+        dbPrintf("\n");
     var_r27 += 1;
     arg0 = (s32 *)*(s32 *)arg0;
     if (var_r27 < 0x10)
