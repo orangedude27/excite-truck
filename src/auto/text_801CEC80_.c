@@ -56,7 +56,7 @@ void updateDamageCarInfoTable(void)
   extern float sDamageCarElapsedStep;
   extern float sDamageCarMaxElapsed;
   extern float sDamageCarDecayStart;
-  extern float lbl_80562A30;
+  extern float sDamageCarDecayStep;
   struct FW
   {
     float v;
@@ -72,7 +72,7 @@ void updateDamageCarInfoTable(void)
   step = sDamageCarElapsedStep;
   max = sDamageCarMaxElapsed;
   {
-    register float t = lbl_80562A30;
+    register float t = sDamageCarDecayStep;
     minw.v = lbl_80562A20;
     decayw.v = t;
   }
