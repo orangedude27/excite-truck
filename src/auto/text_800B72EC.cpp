@@ -3004,11 +3004,14 @@ extern "C" s32 vfGetFileInfo(void) {
 
 /* Forwards VFipf2_fopen()'s result to callers, keeping the zero case explicit. */
 extern "C" s32 vfOpenFile(void) {
-    s32 result = ((s32 (*)(void))VFipf2_fopen)();
-    if (result == 0) {
-        result = 0;
+    /* Open a VF file: the path (r3) and C-style mode string (r4) reach VFipf2_fopen
+       through a no-arg trampoline; its handle comes back in r3 and a failed open is
+       normalized to 0. */
+    s32 handle = ((s32 (*)(void))VFipf2_fopen)();
+    if (handle == 0) {
+        handle = 0;
     }
-    return result;
+    return handle;
 }
 
 /* Tail-call thunk: forwards to fn_800B75C4 with no arguments. */
