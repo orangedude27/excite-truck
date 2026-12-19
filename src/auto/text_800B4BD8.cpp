@@ -11202,32 +11202,32 @@ extern "C" s32 vfFormatFat(void *);
 extern "C" s32 sendDeviceCommand(void *, s32);
 #pragma push
 #pragma opt_strength_reduction on
-extern "C" s32 vfMountVolume(void *arg0) {
+/* Mount a volume for use: mount the FAT volume, check the device's geometry header against the cache limits (0xF bad header, 0x1E too many slots), init caches, mark the mount state (flag 8), match the current task key against the manager's cache entries, initialize the four 0x248-byte directory slots, and when flag 0x40 is set run the device command and format the volume; clear flag 8 and return the error on failure. */ extern "C" s32 vfMountVolume(void *vol) {
     s32 sp8;
     s32 r;
     u32 i;
     u8 *slot;
     u16 hdr;
     s32 n;
-    *(s32 *)((u8 *)arg0 + 0x1F80) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1F84) = 0;
-    r = VFiPFMountVolume(arg0);
+    *(s32 *)((u8 *)vol + 0x1F80) = 0;
+    *(s32 *)((u8 *)vol + 0x1F84) = 0;
+    r = VFiPFMountVolume(vol);
     if (r != 0) return r;
-    hdr = *(u16 *)arg0;
+    hdr = *(u16 *)vol;
     if (hdr == 0 || (hdr & 0x1FF)) return 0xF;
     n = (hdr >> 9) & 0x7F;
-    if (n > *(u16 *)((u8 *)arg0 + 0x1628) || n * 2 > *(u16 *)((u8 *)arg0 + 0x162A)) return 0x1E;
-    r = VFiPFCACHE_InitCaches(arg0);
+    if (n > *(u16 *)((u8 *)vol + 0x1628) || n * 2 > *(u16 *)((u8 *)vol + 0x162A)) return 0x1E;
+    r = VFiPFCACHE_InitCaches(vol);
     if (r != 0) return r;
     {
-        u16 f = *(u16 *)((u8 *)arg0 + 0x1F8C) | 8;
-        *(u16 *)((u8 *)arg0 + 0x1F8C) = f;
+        u16 f = *(u16 *)((u8 *)vol + 0x1F8C) | 8;
+        *(u16 *)((u8 *)vol + 0x1F8C) = f;
         if (!(f & 8)) {
             r = 9;
         } else {
             s32 hit;
             ((void (*)(s32 *))fn_800B78F0)(&sp8);
-            *(u32 *)((u8 *)arg0 + 0x1654) |= 1;
+            *(u32 *)((u8 *)vol + 0x1654) |= 1;
             {
                 struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
                 VfMgr *m = (VfMgr *)vfManagerBlock;
@@ -11244,12 +11244,12 @@ extern "C" s32 vfMountVolume(void *arg0) {
             hit_done:;
             }
             if (hit) {
-                *(u32 *)((u8 *)arg0 + 0x189C) |= 1;
-                *(s32 *)((u8 *)arg0 + 0x18A0) = sp8;
+                *(u32 *)((u8 *)vol + 0x189C) |= 1;
+                *(s32 *)((u8 *)vol + 0x18A0) = sp8;
             }
-            slot = (u8 *)arg0 + 0x165C;
+            slot = (u8 *)vol + 0x165C;
             for (i = 0; i < 4; i++, slot += 0x248) {
-                s32 rr = VFiPFENT_initSlot((s32)arg0, slot);
+                s32 rr = VFiPFENT_initSlot((s32)vol, slot);
                 s32 proceed = (rr == 0);
                 if (proceed) {
                     r = 0;
@@ -11262,14 +11262,14 @@ extern "C" s32 vfMountVolume(void *arg0) {
         }
     }
 done:
-    if (r == 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x40)) {
-        r = sendDeviceCommand(arg0, *(s32 *)((u8 *)arg0 + 0x1FC4));
-        if (r == 0 && !(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x80)) {
-            r = vfFormatFat(arg0);
-            if (r == 0) r = vfFinishFormat(arg0);
+    if (r == 0 && (*(u16 *)((u8 *)vol + 0x1F8C) & 0x40)) {
+        r = sendDeviceCommand(vol, *(s32 *)((u8 *)vol + 0x1FC4));
+        if (r == 0 && !(*(u16 *)((u8 *)vol + 0x1F8C) & 0x80)) {
+            r = vfFormatFat(vol);
+            if (r == 0) r = vfFinishFormat(vol);
         }
     }
-    if (r != 0) *(u16 *)((u8 *)arg0 + 0x1F8C) &= ~8;
+    if (r != 0) *(u16 *)((u8 *)vol + 0x1F8C) &= ~8;
     return r;
 }
 #pragma pop
