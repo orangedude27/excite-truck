@@ -118,7 +118,7 @@ __declspec(section ".sdata") extern char fmt_percent_s[];
 #pragma dont_inline on
 /* Menu "load" action: reload the save image from the memory card, then rebuild
  * the per-slot name/state arrays displayed in the menu. */
-int reloadSaveDataAndRefreshMenu(void) {
+/* Menu "load" action: reload the save image from the memory card, then rebuild the ident-slot name/state arrays shown in the driver menu. */ int reloadSaveDataAndRefreshMenu(void) {
     memCardPreReadHook();
     loadMemCardSaveData();
     refreshIdentSlotDisplay();
