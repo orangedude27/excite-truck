@@ -4236,52 +4236,53 @@ extern "C" void* initCapsuleShape(void* shape, void* owner, s32 byteSwap) {
 #pragma pop
 extern f32 s_floatZero, lbl_805622D4, s_floatOne;
 #pragma use_lmw_stmw off
-extern "C" s32 intersectRayCapsule(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg4)
+/* Ray-vs-capsule contact: intersect the ray with the capsule axis (times clamped to +/- half-height); if the hit is within (0, *maxTime) and within the radius, store the hit time in *maxTime and the normalized contact normal in normal, and return 1. */
+extern "C" s32 intersectRayCapsule(void *shape, Vec *rayOrigin, Vec *rayDir, f32 *maxTime, Vec *normal)
 {
-  f32 t0 = s_floatZero;
-  f32 t1 = s_floatZero;
-  Vec *mat = *((Vec **) (((u8 *) arg0) + 0xC));
+  f32 rayTime = s_floatZero;
+  f32 axisTime = s_floatZero;
+  Vec *mat = *((Vec **) (((u8 *) shape) + 0xC));
   Vec *axis = (Vec *) (((u8 *) mat) + 0x18);
   Vec *center = (Vec *) (((u8 *) mat) + 0x24);
-  if (intersectMovingLines(arg1, arg2, center, axis, &t0, &t1) == 0)
+  if (intersectMovingLines(rayOrigin, rayDir, center, axis, &rayTime, &axisTime) == 0)
   {
     goto fail;
   }
-  f32 neg_extent;
-  f32 clamped;
-  f32 extent = *((f32 *) (((u8 *) arg0) + 0x28));
-  neg_extent = -extent;
-  clamped = (extent < t1) ? extent : t1;
-  clamped = (clamped > neg_extent) ? clamped : neg_extent;
-  t1 = clamped;
-  if (!((t0 > s_floatZero) && (t0 < (*arg3))))
+  f32 negHalfHeight;
+  f32 clampedAxisTime;
+  f32 halfHeight = *((f32 *) (((u8 *) shape) + 0x28));
+  negHalfHeight = -halfHeight;
+  clampedAxisTime = (halfHeight < axisTime) ? halfHeight : axisTime;
+  clampedAxisTime = (clampedAxisTime > negHalfHeight) ? clampedAxisTime : negHalfHeight;
+  axisTime = clampedAxisTime;
+  if (!((rayTime > s_floatZero) && (rayTime < (*maxTime))))
   {
     goto fail;
   }
-  Vec p;
-  Vec q;
-  f32 t = (f32) ((f64) clamped);
-  f32 rx = arg1->x + arg2->x * t0;
-  f32 ry = arg1->y + arg2->y * t0;
-  f32 rz = arg1->z + arg2->z * t0;
-  p.x = rx;
-  p.y = ry;
-  p.z = rz;
-  q.x = center->x + (axis->x * t);
-  q.y = center->y + (axis->y * t);
-  q.z = center->z + (axis->z * t);
-  if (PSVECSquareDistance(&p, &q) < ((*((f32 *) (((u8 *) arg0) + 0x24))) * (*((f32 *) (((u8 *) arg0) + 0x24)))))
+  Vec rayPoint;
+  Vec axisPoint;
+  f32 t = (f32) ((f64) clampedAxisTime);
+  f32 px = rayOrigin->x + rayDir->x * rayTime;
+  f32 py = rayOrigin->y + rayDir->y * rayTime;
+  f32 pz = rayOrigin->z + rayDir->z * rayTime;
+  rayPoint.x = px;
+  rayPoint.y = py;
+  rayPoint.z = pz;
+  axisPoint.x = center->x + (axis->x * t);
+  axisPoint.y = center->y + (axis->y * t);
+  axisPoint.z = center->z + (axis->z * t);
+  if (PSVECSquareDistance(&rayPoint, &axisPoint) < ((*((f32 *) (((u8 *) shape) + 0x24))) * (*((f32 *) (((u8 *) shape) + 0x24)))))
   {
-    arg4->x = p.x - q.x;
-    arg4->y = p.y - q.y;
-    arg4->z = p.z - q.z;
-    f32 mag = PSVECMag(arg4);
+    normal->x = rayPoint.x - axisPoint.x;
+    normal->y = rayPoint.y - axisPoint.y;
+    normal->z = rayPoint.z - axisPoint.z;
+    f32 mag = PSVECMag(normal);
     f32 denom = (lbl_805622D4 > mag) ? (lbl_805622D4) : (mag);
     f32 scale = s_floatOne / denom;
-    arg4->x *= scale;
-    arg4->y *= scale;
-    arg4->z *= scale;
-    *arg3 = t0;
+    normal->x *= scale;
+    normal->y *= scale;
+    normal->z *= scale;
+    *maxTime = rayTime;
     return 1;
   }
   fail:
