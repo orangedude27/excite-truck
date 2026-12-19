@@ -1413,7 +1413,7 @@ extern "C" s32 isReservedName(s32);
 extern "C" s32 VFiPFENT_findFreeEntries(void *outEntry, u32 neededEntries, void *dir, void *freeSectors, s32 name, s32 *outPosition);
 
 #pragma pop
-extern "C" void fn_800AAED8(void);
+extern "C" void forwardVFiPFENTFindFreeEntries(void);
 
 
 extern "C" const char lbl_8031B168[];
@@ -4694,7 +4694,7 @@ struct VFiPFDirEntry {
  * those plus the short-name one (VFiPFENT_findFreeEntries); the entries then go in 0x20 bytes
  * at a time, moving to the next sector of the directory once the offset runs
  * past a sector.  A name that needs none has room looked for for its single
- * entry (fn_800AAED8).  fn_800AB0C0 writes the short-name entry itself, last.
+ * entry (forwardVFiPFENTFindFreeEntries).  fn_800AB0C0 writes the short-name entry itself, last.
  *
  * The frame's scratch bytes hold, in order: where in the directory the run of
  * free entries was found (+0x00), how many bytes the last write moved (+0x04),
@@ -4801,7 +4801,7 @@ struct VFiPFDirEntry {
         }
         ent->entrySector = sector;
     } else {
-        result = ((s32 (*)(void *, u32, void *, s32 *, s32))fn_800AAED8)(
+        result = ((s32 (*)(void *, u32, void *, s32 *, s32))forwardVFiPFENTFindFreeEntries)(
             entry, 1, frame.prefix + 0x40, (s32 *)(frame.prefix + 8), name);
         if (result != 0) {
             return result;

@@ -1683,7 +1683,7 @@ done:
 #pragma pop
 /* Tail-call the create-file directory scan (VFiPFENT_findFreeEntries), forwarding the five
    incoming argument registers and passing &outPosition as the sixth argument. */
-extern "C" void fn_800AAED8(void) {
+extern "C" void forwardVFiPFENTFindFreeEntries(void) {
     s32 outPosition;
     s32 entryObj, neededEntries, dir, freeSectors, fileName;
     ((void (*)(s32, s32, s32, s32, s32, void *))VFiPFENT_findFreeEntries)(entryObj, neededEntries, dir, freeSectors, fileName, &outPosition);
