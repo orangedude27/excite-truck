@@ -3540,14 +3540,14 @@ extern "C" void fn_801D83CC(void *obj) {
 
 /* One "EmbeddedTrackEffect_ASE" action-sequence cue (its name comes back from
  * fn_801D8504): readEmbeddedTrackEffectAse reads its parameters out of the action-sequence
- * value table, fn_801D8518 starts it and updateEmbeddedTrackEffectAse fires the effect id once
+ * value table, startEmbeddedTrackEffectAse starts it and updateEmbeddedTrackEffectAse fires the effect id once
  * its delay has run out, until its length does. */
 struct EmbeddedTrackEffectAse {
     void *typeInfo; /* 0x00 the class's type/vtable table */
     int state;      /* 0x04, enum TimedEffectState; 1 once read */
     int length;     /* 0x08 the value file's "length" in ticks: seconds * 59.94 */
     int delay;      /* 0x0C the value file's "delay" in ticks */
-    int startTime;  /* 0x10 the tick fn_801D8518 started the cue at */
+    int startTime;  /* 0x10 the tick startEmbeddedTrackEffectAse started the cue at */
     int effectId;   /* 0x14 the id of the value file's "effect" name */
 };
 
@@ -3564,7 +3564,7 @@ struct EmbeddedTrackEffectAse {
        59.94 ticks per second, then ask that table for the effect its "effect"
        key names (with the length in ticks) and look the name up in the sound
        system's emitter name table -- an unknown name (-1) refuses the cue.
-       The cue is left ready (state 1): fn_801D8518 starts it and updateEmbeddedTrackEffectAse
+       The cue is left ready (state 1): startEmbeddedTrackEffectAse starts it and updateEmbeddedTrackEffectAse
        fires that emitter id every frame from the delay until the length ends. */
     /* The action-sequence value table (actseq.val) an element reads itself
      * from; the two leading vtable entries are the destructor pair, so the
@@ -3614,7 +3614,7 @@ int fn_801D8510(void *element) {
     return ((AseElementHeader *)element)->state;
 }
 
-int fn_801D8518(int effect) {
+int startEmbeddedTrackEffectAse(int effect) {
     /* If a timed effect is ready, record the current global tick as its start and mark it running. */
     if (((int *)effect)[1] == TIMED_EFFECT_READY) {
         ((int *)effect)[4] = gFrameCount;
