@@ -2305,7 +2305,7 @@ extern float lbl_80561AF0;
 extern float lbl_80561AF4;
 extern void *getRegisteredObject(int);
 #pragma scheduling on
-int fn_80175A68(void *unused, float *arg0, float *arg1, int arg2, void *unused2, int *arg3)
+int getCarAheadTargetMarker(void *unused, float *arg0, float *arg1, int arg2, void *unused2, int *arg3)
 {
   float *p;
   float first;
