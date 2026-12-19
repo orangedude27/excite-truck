@@ -33,7 +33,7 @@ struct BpxObject {
     u8 pad_10[8];
     u32 magic;    /* +0x18: 'BPX ' */
     u8 pad_1C[4];
-    u32 kind;     /* +0x20: what the object is; fn_801B53E4 filters on it */
+    u32 kind;     /* +0x20: what the object is; isBpxBoxObjectLinkable filters on it */
     u8 pad_24[8];
     f32 length;   /* +0x2C: how far each end sits from the position */
     u8 pad_30[4];
@@ -61,7 +61,7 @@ extern void fn_80128668(void *);
 
 /* Returns 1 for a linkable scene resource: its +0x18 fourCC equals 0x424F5820 ("BOX ",
  * written here as the add-and-compare the compiler produced) and its +0x20 kind is 0x6E. */
-s32 fn_801B53E4(void *obj) {
+s32 isBpxBoxObjectLinkable(void *obj) {
     s32 isLinkable;
 
     isLinkable = 0;
@@ -144,12 +144,12 @@ void linkNearbyBpxObjects(s32 listHead) {
     threshold = LINK_SQ_DISTANCE;
     link = (struct ObjectLink *)listHead;
     while (link != NULL) {
-        if (fn_801B53E4(link->object) != 0) {
+        if (isBpxBoxObjectLinkable(link->object) != 0) {
             a = (struct BpxObject *)fn_801B54A8(link);
             computeBpxGroundSegmentEnds(link->object, &start, &end);
             otherLink = (struct ObjectLink *)listHead;
             while (otherLink != NULL) {
-                if (fn_801B53E4(otherLink->object) != 0) {
+                if (isBpxBoxObjectLinkable(otherLink->object) != 0) {
                     b = (struct BpxObject *)fn_801B54A8(otherLink);
                     computeBpxGroundSegmentEnds(otherLink->object, &otherStart, &otherEnd);
                     if (PSVECSquareDistance(&start, &otherStart) < threshold) {
