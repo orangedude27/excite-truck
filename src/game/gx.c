@@ -872,7 +872,7 @@ void fn_802CF850(void) {
     extern void GXSetCopyClear(unsigned char *, int);
     extern unsigned long fn_802CE9FC(unsigned long);
     extern void fn_802D0188(unsigned char, unsigned char, unsigned char);
-    extern void fn_802D0160(unsigned char, unsigned char, unsigned char);
+    extern void gxSetPendingTevColor1(unsigned char, unsigned char, unsigned char);
     extern void gxSetGlobalAlpha(float);
     extern void fn_802D01B0(float *, float);
     extern void gxSetViewportRect(int, int, int, int);
@@ -955,7 +955,7 @@ void fn_802CF850(void) {
     ((void (*)(unsigned char, unsigned char, unsigned char, void *, void *, void *, float))fn_802D0188)(
         0xFF, 0xFF, 0xFF, (void *)sBssA0_802CF850, (void *)sViewTo_802D18E8, (void *)sViewFrom_802D18E8, lbl_80564F8C);
 
-    fn_802D0160(0x20, 0x20, 0x20);
+    gxSetPendingTevColor1(0x20, 0x20, 0x20);
     gxSetGlobalAlpha(lbl_80564F8C);
     spC[0] = lbl_80564F88;
     spC[1] = lbl_80564F90;
@@ -1340,7 +1340,7 @@ typedef struct GxLightState_802D0160 {
     unsigned char pad[0x54];
     unsigned char dirty;
 } GxLightState_802D0160;
-void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
+void gxSetPendingTevColor1(unsigned char a, unsigned char b, unsigned char c) {
     extern char lbl_804C97D0[0x60];
     GxLightState_802D0160 *p = (GxLightState_802D0160 *)&lbl_804C97D0;
     p->c1[0] = a;
@@ -1813,25 +1813,29 @@ void fn_802D09E8(void) {
                     gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
             }
         }
-        if ((long)tileCaptureIndex < (long)(gTileGridWidth * gTileGridHeight)) {
-            rem = (long)tileCaptureIndex % gTileGridWidth;
-            div = (long)tileCaptureIndex / gTileGridWidth;
-            Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
-            ((void (*)(int,int,int,int,int,int))fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
-                        gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight,
-                        gXfbBlock[2]);
-            tileCaptureIndex++;
+        {
+            register int total = gTileGridWidth * gTileGridHeight;
+            if ((long)tileCaptureIndex < total) {
+                rem = (long)tileCaptureIndex % gTileGridWidth;
+                div = (long)tileCaptureIndex / gTileGridWidth;
+                Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
+                ((void (*)(int,int,int,int,int,int))fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
+                            gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight,
+                            gXfbBlock[2]);
+                tileCaptureIndex++;
+            }
         }
         if ((long)tileCaptureIndex >= (long)(gTileGridWidth * gTileGridHeight)) {
             tileCaptureActive = 0;
             tileCaptureIndex = -1;
             closeFileHandle(&lbl_8055D10C);
             lbl_8055D10C = -1;
-            val = KERNEL_GetTimeMs();
-            cvt.w[0] = 0x43300000;
-            cvt.w[1] = (unsigned int)(val - lbl_8055FDC4) ^ 0x80000000U;
-            Abend_Log(base + 0x468, tileCaptureFilename, lbl_8055FDC4,
-                        lbl_80564F80 * (cvt.d - lbl_80564FB0));
+            {
+                float sec;
+                val = KERNEL_GetTimeMs();
+                sec = lbl_80564F80 * (float)(val - lbl_8055FDC4);
+                Abend_Log(base + 0x468, tileCaptureFilename, lbl_8055FDC4, sec);
+            }
         }
     }
 }
@@ -1890,7 +1894,9 @@ void fn_802D0C98(void) {
     temp_r31 = (unsigned short)GXSetDispCopyYScale(
         GXGetYScaleFactor(*(unsigned short *)((unsigned char *)gCurrentRenderMode + 6),
                           *(unsigned short *)((unsigned char *)gCurrentRenderMode + 8)));
-    GXSetDispCopySrc(0, 0, *(unsigned short *)((display = (unsigned char *)gCurrentRenderMode) + 4), *(unsigned short *)(display + 6));
+    GXSetDispCopySrc(0, 0,
+                     *(unsigned short *)((display = (unsigned char *)gCurrentRenderMode) + 4),
+                     *(unsigned short *)(display + 6));
     GXSetDispCopyDst(*(unsigned short *)((unsigned char *)gCurrentRenderMode + 4), temp_r31);
     GXSetCopyFilter(*((unsigned char *)gCurrentRenderMode + 0x19),
                     (unsigned char *)gCurrentRenderMode + 0x1A, 1,
@@ -2268,7 +2274,7 @@ void gxInitPointLight(void *light, const float *a, const float *b, const unsigne
     unsigned char rgba[4];
     float vec[3];
     float bx, by, bz, x, y, z, mag, nz;
-    float vx, vy, vz, k;
+    float vz, vx, vy, k;
     rgba[0]=color[0]; rgba[1]=color[1]; rgba[2]=color[2]; rgba[3]=color[3];
     GXInitLightColor(light, rgba);
     x=a[0]+b[0];
@@ -2277,10 +2283,10 @@ void gxInitPointLight(void *light, const float *a, const float *b, const unsigne
     vec[0]=x; vec[1]=y; vec[2]=z;
     mag=PSVECMag(vec);
     mag = mag > lbl_80564F80 ? mag : lbl_80564F80;
-    vz=vec[2]; vx=vec[0]; vy=vec[1];
+    vx=vec[0]; vy=vec[1]; vz=vec[2];
     k=lbl_80564F90/mag;
     bx=b[0];
-    z=vz*k; x=vx*k; y=vy*k;
+    x=vx*k; y=vy*k; z=vz*k;
     by=b[1]; bz=-b[2];
     nz=-z;
     vec[0]=x; vec[1]=y; vec[2]=z;
@@ -3300,6 +3306,7 @@ extern void GXSetTevOp(int, int);
 extern float lbl_80564FE0, lbl_80564FE4;
 #pragma push
 #pragma scheduling 603
+#pragma opt_common_subs off
 void gxDrawFullscreenQuad(void) {
     register float zero = 0.0f;
     register float one = 1.0f;
@@ -3318,7 +3325,7 @@ void gxDrawFullscreenQuad(void) {
     ident[2][1] = zero;
     ident[2][2] = zero;
     ident[2][3] = zero;
-    transformToGXPosMtx(mtx, ident + 0);
+    transformToGXPosMtx(mtx, ident);
     GXLoadPosMtxImm(mtx, 0);
     C_MTXOrtho(proj, lbl_80564F88, lbl_80564FBC, lbl_80564F88, lbl_80564FE0, lbl_80564F8C, lbl_80564FCC);
     GXSetProjection(proj, 1);
@@ -3339,6 +3346,7 @@ void gxDrawFullscreenQuad(void) {
     gGxParams[0] = 1;
     gXformDirty = 1;
 }
+#pragma pop
 /* Finish the alpha-overlay pass: copy the framebuffer's viewport region into the
    screen texture, set TEV/blend state to tint it with the overlay color, and
    draw it back over the screen as a fullscreen quad. */

@@ -1140,14 +1140,14 @@ void DrawList_resetAlpha(void) {
 }
 
 extern int gCurrentDrawListColor;
-extern void fn_802D0160(unsigned char, unsigned char, unsigned char);
+extern void gxSetPendingTevColor1(unsigned char, unsigned char, unsigned char);
 /* Set the current packed drawlist color, forward its RGB components to
- * fn_802D0160, and return the previous packed color. */
+ * gxSetPendingTevColor1, and return the previous packed color. */
 int setDrawListColor(int packedColor)
 {
     int previousColor = gCurrentDrawListColor;
     gCurrentDrawListColor = packedColor;
-    fn_802D0160((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF);
+    gxSetPendingTevColor1((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF);
     return previousColor;
 }
 
