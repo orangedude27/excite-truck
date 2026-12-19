@@ -1754,13 +1754,17 @@ extern "C" int suppressUiKeySound(void);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" int prevEntryOnPage(void) {
-    class Obj { public:
+    /* Menu action: step the selection backward to the previous entry on the same page
+     * (same getKey) as the current one and show that entry's text in the selection
+     * buffer; with nothing selected, play the key-suppress sound. */
+    class Object {
+    public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
-        virtual void f8(); virtual void *f11(); virtual const char *f12();
+        virtual void f8(); virtual void *getKey(); virtual const char *getText();
     };
-    struct Finder {
-        static int find(void **items, int count, void *key) {
+    struct ItemFinder {
+        static int indexOf(void **items, int count, void *key) {
             int i;
             for (i = 0; i < count; ++items, ++i) {
                 if (*items == key)
@@ -1769,40 +1773,47 @@ extern "C" int prevEntryOnPage(void) {
             return -1;
         }
     };
+    unsigned int selected;
+    void *pageKey;
+    int index;
+    void *item;
+    Object *object;
+    int prevIndex;
+
     if (*(volatile unsigned int *)&lbl_8055F688 == 0)
         goto reset;
-    unsigned int key = *(volatile unsigned int *)&lbl_8055F688;
-    int i = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)key);
-    void *firstItem = lbl_804B3048.items[i];
-    if (*(Obj * volatile *)((char *)firstItem + 0x60) != 0) {
-        Obj *obj = *(Obj **)((char *)firstItem + 0x60);
-        void *identity = obj->f11();
-        int j = i - 1;
-        while (j >= 0) {
-            Obj *prev = *(Obj **)((char *)lbl_804B3048.items[j] + 0x60);
-            if (prev != 0 && identity == prev->f11())
+    selected = *(volatile unsigned int *)&lbl_8055F688;
+    index = ItemFinder::indexOf(lbl_804B3048.items, lbl_804B3048.count, (void *)selected);
+    item = lbl_804B3048.items[index];
+    if (*(Object * volatile *)((char *)item + 0x60) != 0) {
+        object = *(Object **)((char *)item + 0x60);
+        pageKey = object->getKey();
+        prevIndex = index - 1;
+        while (prevIndex >= 0) {
+            Object *prevObject = *(Object **)((char *)lbl_804B3048.items[prevIndex] + 0x60);
+            if (prevObject != 0 && pageKey == prevObject->getKey())
                 break;
-            j--;
+            prevIndex--;
         }
-        if (j < 0)
+        if (prevIndex < 0)
             goto finish;
         *(volatile unsigned char *)lbl_804B3068 = 0;
-        if (j < 0)
+        if (prevIndex < 0)
             goto clear;
         {
-            int selectedCount = *(volatile int *)((char *)&lbl_804B3048 + 4);
-            if (j >= selectedCount)
+            int count = *(volatile int *)((char *)&lbl_804B3048 + 4);
+            if (prevIndex >= count)
                 goto clear;
-            void *item = lbl_804B3048.items[j];
+            item = lbl_804B3048.items[prevIndex];
             lbl_8055F688 = (unsigned int)item;
-            if (item != 0 && *(Obj * volatile *)((char *)item + 0x60) != 0) {
-                Obj *selected = *(Obj **)((char *)item + 0x60);
-                const char *src = selected->f12();
-                int n = 100;
+            if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
+                Object *selectedObject = *(Object **)((char *)item + 0x60);
+                const char *src = selectedObject->getText();
+                int remaining = 100;
                 char *dst = (char *)lbl_804B3068;
                 goto copy_test;
                 for (;;) {
-                    if (--n <= 0) {
+                    if (--remaining <= 0) {
                         dst[-1] = 0;
                         break;
                     }
