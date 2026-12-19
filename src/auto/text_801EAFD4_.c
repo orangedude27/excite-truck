@@ -392,7 +392,7 @@ extern "C" s32 mrModelCreateInstance(const char *, s32, s32, s32);
 extern "C" void mrModelRegisterTextures(s32);
 extern "C" char sUnexpectedDisplayNodeType[];
 extern "C" s32 sGrafResName;
-extern "C" void initDisplayList(s32 arg0) {
+/* Recursively initialize the display list: type-0 nodes walk their stride-2 child array, 0x101/0x103 nodes probe their type field then recurse, type-4 nodes create a "graf" model instance and run the model-system/scene-context dispatches; anything else panics. */ extern "C" void initDisplayList(s32 firstNode) {
     struct FirstDispatch {
         virtual void unused0();
         virtual void unused1();
@@ -417,7 +417,7 @@ extern "C" void initDisplayList(s32 arg0) {
     s32 type;
     register s32 i;
 
-    node = (s32 *)arg0;
+    node = (s32 *)firstNode;
     while (node != 0) {
         type = node[0];
         if (type == 4) goto state4;
