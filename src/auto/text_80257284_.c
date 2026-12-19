@@ -249,7 +249,6 @@ extern "C" void buildProfileSelectorTable(void *arg0, void *arg1) {
     selector->built = 1;
 }
 
-#pragma scheduling invalid_target
 extern "C" void fn_802576EC(void *arg0) {
     char *self = (char *)arg0;
     char *entry;
