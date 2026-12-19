@@ -9224,7 +9224,7 @@ success:
 }
 
 void btm_dev_timeout(struct _tle *arg0) {
-    extern void fn_80085828(void *);
+    extern void btsndHcicReadBufferSize(void *);
     extern void btsndHcicWriteClassOfDevice(void *, void *);
     if (*(u32 *)((u8 *)arg0 + 0x10) == 1) {
         switch (btmControlBlock[0x64E]) {
@@ -9241,7 +9241,7 @@ void btm_dev_timeout(struct _tle *arg0) {
             btu_start_timer((TIMER_LIST_ENT *)(btmControlBlock + 0x574), 1, 1);
             buf = GKI_getpoolbuf(2);
             if (buf != NULL) {
-                fn_80085828(buf);
+                btsndHcicReadBufferSize(buf);
             }
             memcpy(btmControlBlock + 0x648, btmControlBlock + 0x648, 3);
             if (btmControlBlock[0x64E] != 0 && btmControlBlock[0x64E] != 1) {
@@ -9280,7 +9280,7 @@ void btm_dev_timeout(struct _tle *arg0) {
             {
                 void *buf = GKI_getpoolbuf(2);
                 if (buf != NULL) {
-                    fn_80085828(buf);
+                    btsndHcicReadBufferSize(buf);
                 }
             }
             return;
@@ -9328,7 +9328,7 @@ void btm_reset_complete(void) {
     extern u8 btmControlBlock[];
     extern char lbl_803160F0[];
     extern void fn_8007093C(u32, void *);
-    extern void fn_80085828();
+    extern void btsndHcicReadBufferSize();
     void (*callback)(void *);
     void *buf;
     u8 *p;
@@ -9363,7 +9363,7 @@ void btm_reset_complete(void) {
         btu_start_timer(btmControlBlock + 0x574, 1, 1);
         buf = GKI_getpoolbuf(2);
         if (buf != 0)
-            ((void (*)(void *))fn_80085828)(buf);
+            ((void (*)(void *))btsndHcicReadBufferSize)(buf);
     }
 
     memcpy(btmControlBlock + 0x648, btmControlBlock + 0x648, 3);
@@ -16835,7 +16835,7 @@ s32 btsnd_hcic_reset_800857CC(void) {
     return 1;
 }
 
-void fn_80085828(void *pCmdBuf) {
+void btsndHcicReadBufferSize(void *pCmdBuf) {
     /* Build and send HCI Read_Buffer_Size (opcode 0x1005, no parameters) in a
        caller-supplied BT_HDR buffer. */
     ((u16 *)((u8 *)pCmdBuf + 2))[0] = 3;
