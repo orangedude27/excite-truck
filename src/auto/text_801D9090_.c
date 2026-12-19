@@ -418,6 +418,10 @@ struct Node1D94DC {
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int mrModelCreateFromPath(int, int, int);
 extern "C" void buildModelListFromDtb(void **head, DtbManager801D9394 *manager, const char *name) {
+    /* For every DTB item named `name` in the sub-table `manager` (initTerrainMorphData
+     * passes "oml" from wlmodels.val), build a 0x38-byte node holding the parsed
+     * "gidx%d" morph-group child links and the created "model%d" model instances, and
+     * push it onto the `head` list. */
     struct DtbItem {
         virtual const char *getName();
         virtual void f1();
@@ -427,20 +431,21 @@ extern "C" void buildModelListFromDtb(void **head, DtbManager801D9394 *manager, 
         virtual void f5();
         virtual int parse(const char *, int);
     };
-    struct Node {
-        void **children;
-        int childCount;
-        int childLimit;
-        char pad0C[8];
-        void **values;
-        int valueCount;
-        int valueCapacity;
-        char pad20[0x10];
-        unsigned char active;
+    /* 0x38-byte list node; child slots live inline at node+0x0C, model slots at node+0x20. */
+    struct ListNode {
+        void **children;       /* 0x00 points at the inline child slots */
+        int childCount;        /* 0x04 */
+        int childLimit;        /* 0x08 always 2 */
+        char pad0C[8];         /* 0x0C inline child slot storage */
+        void **values;         /* 0x14 points at the inline model slots */
+        int valueCount;        /* 0x18 */
+        int valueCapacity;     /* 0x1C always 4 */
+        char pad20[0x10];      /* 0x20 inline model slot storage */
+        unsigned char active;  /* 0x30 cleared for new nodes */
         char pad31[3];
-        void *next;
+        void *next;            /* 0x34 */
     };
-    Node *node;
+    ListNode *node;
     int i = 0;
     int slot;
     int result;
@@ -450,13 +455,13 @@ extern "C" void buildModelListFromDtb(void **head, DtbManager801D9394 *manager, 
     int index = 0;
     void *value;
     void **array;
-    char valueName[0x20];
-    char key[0x20];
-    extern const char lbl_8055AD80;
-    extern const char lbl_8055AD88;
+    char modelName[0x20];
+    char childName[0x20];
+    extern const char lbl_8055AD80;   /* "gidx%d" */
+    extern const char lbl_8055AD88;   /* "model%d" */
     while ((item = (DtbItem *)manager->getAt(index)) != 0) {
         if (strcmp(item->getName(), name) == 0) {
-            node = (Node *)operatorNew(0x38, name);
+            node = (ListNode *)operatorNew(0x38, name);
             if (node != 0) {
                 node->children = (void **)((char *)node + 0xC);
                 node->childLimit = 2;
@@ -464,10 +469,11 @@ extern "C" void buildModelListFromDtb(void **head, DtbManager801D9394 *manager, 
                 node->values = (void **)((char *)node + 0x20);
                 node->valueCapacity = 4;
                 node->valueCount = 0;
+                /* Children: parse "gidx0"/"gidx1" and resolve each index down the morph-group list. */
                 i = 0;
                 while (i < node->childLimit) {
-                    boundedSprintf(key, 0x20, &lbl_8055AD80, i);
-                    result = item->parse(key, -1);
+                    boundedSprintf(childName, 0x20, &lbl_8055AD80, i);
+                    result = item->parse(childName, -1);
                     if (result < 0)
                         break;
                     value = fn_801D9260(result);
@@ -477,14 +483,15 @@ extern "C" void buildModelListFromDtb(void **head, DtbManager801D9394 *manager, 
                     node->childCount = slot + 1;
                     array[slot] = value;
                 }
+                /* Models: create one instance per "model%d" path, up to the child count. */
                 capacity = 1 << node->childCount;
                 limit = node->valueCapacity;
                 if (capacity < limit)
                     limit = capacity;
                 i = 0;
                 while (i < limit) {
-                    boundedSprintf(valueName, 0x20, &lbl_8055AD88, i);
-                    result = (int)item->getString(valueName);
+                    boundedSprintf(modelName, 0x20, &lbl_8055AD88, i);
+                    result = (int)item->getString(modelName);
                     value = (void *)mrModelCreateFromPath(result, 0, 0);
                     slot = node->valueCount;
                     ++i;
