@@ -2759,7 +2759,7 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
     return ((s32 (*)(s32, s32))fn_800B73CC)(result, handle);
 }
 
-extern "C" s32 fn_800B1EB8(s32, s32, s32, s32, s32 *);
+extern "C" s32 vfReadFile(s32 buffer, s32 size, s32 count, s32 file, s32 *bytesRead);
 extern "C" s32 vfFread(s32 buffer, s32 size, s32 count, s32 file) {
     /* fread-style convenience wrapper: forwards to the locked file-read helper
        and returns the number of bytes actually read (its error code is ignored). */
