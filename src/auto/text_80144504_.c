@@ -255,7 +255,7 @@ void fn_80144D64(s32 *dst, s32 *src) {
  dst[0] = w0; dst[1] = w1; dst[2] = w2;
 }
 
-void buildScaleMatrix3x3(f32 *out, f32 sx, f32 sy, f32 sz) {
+/* Fill out[0..8] with a row-major 3x3 scale matrix: sx, sy, sz on the diagonal and zero (sSmoothZero) everywhere else. */ void buildScaleMatrix3x3(f32 *out, f32 sx, f32 sy, f32 sz) {
     /* Build a 3x3 diagonal (scale) matrix: sx, sy, sz on the diagonal, zero elsewhere. */
     f32 zero = sSmoothZero;
     out[0] = sx;
