@@ -871,7 +871,7 @@ void fn_802CF850(void) {
     extern void GXSetZCompLoc(int);
     extern void GXSetCopyClear(unsigned char *, int);
     extern unsigned long fn_802CE9FC(unsigned long);
-    extern void fn_802D0188(unsigned char, unsigned char, unsigned char);
+    extern void gxSetPendingTevColor0(unsigned char, unsigned char, unsigned char);
     extern void gxSetPendingTevColor1(unsigned char, unsigned char, unsigned char);
     extern void gxSetGlobalAlpha(float);
     extern void fn_802D01B0(float *, float);
@@ -952,7 +952,7 @@ void fn_802CF850(void) {
     sBssA0_802CF850[0] = lbl_80564F8C; sBssA0_802CF850[1] = lbl_80564F88; sBssA0_802CF850[2] = lbl_80564F88;
     gXformDirty = 1;
     sBssGap_B0_802CF850[0] = 1;
-    ((void (*)(unsigned char, unsigned char, unsigned char, void *, void *, void *, float))fn_802D0188)(
+    ((void (*)(unsigned char, unsigned char, unsigned char, void *, void *, void *, float))gxSetPendingTevColor0)(
         0xFF, 0xFF, 0xFF, (void *)sBssA0_802CF850, (void *)sViewTo_802D18E8, (void *)sViewFrom_802D18E8, lbl_80564F8C);
 
     gxSetPendingTevColor1(0x20, 0x20, 0x20);
@@ -1351,7 +1351,7 @@ typedef struct GxPendingTevState {
     p->color1[3] = 0xFF;
     p->dirty = 1;
 }
-void fn_802D0188(unsigned char a, unsigned char b, unsigned char c) {
+void gxSetPendingTevColor0(unsigned char a, unsigned char b, unsigned char c) {
     extern char lbl_804C97D0[0x60];
     lbl_804C97D0[0] = a;
     lbl_804C97D0[1] = b;

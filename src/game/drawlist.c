@@ -1152,12 +1152,12 @@ int setDrawListColor(int packedColor)
 }
 
 extern int gLightAmbientColor;
-extern void fn_802D0188(unsigned char, unsigned char, unsigned char);
+extern void gxSetPendingTevColor0(unsigned char, unsigned char, unsigned char);
 /* Set the current packed light-ambient RGB color, forward its R/G/B components to the GX color setter, and return the previous packed color. */
 int setLightAmbientColor(int packedColor) {
     int previousColor = gLightAmbientColor;
     gLightAmbientColor = packedColor;
-    fn_802D0188((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF);
+    gxSetPendingTevColor0((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF);
     return previousColor;
 }
 
