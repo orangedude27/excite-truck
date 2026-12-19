@@ -2081,7 +2081,7 @@ int fn_801D6C34(int element) {
 }
 
 /* If the timer object is idle (state 1), stamp its start field with the current global tick (gFrameCount), switch it to the active state (2) and report success. */
-int fn_801D6C3C(int self) {
+int startSoundEffectAse(int self) {
     if (((int *)self)[1] == 1) {
         ((int *)self)[4] = gFrameCount;
         ((int *)self)[1] = 2;
