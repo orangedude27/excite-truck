@@ -133,7 +133,7 @@ extern const char cscriptMsgOutOfNodes[];
 extern double lbl_805640B0;
 #pragma push
 #pragma scheduling invalid_target
-extern char lbl_8055C660;
+extern char strPercentS;
 void captureCscriptKeyframe(const void *arg0) {
     struct Key {
         int a[12];
@@ -175,7 +175,7 @@ void captureCscriptKeyframe(const void *arg0) {
 report_once:
     if (!*(unsigned char *)&cscriptOutOfNodesWarned) {
         *(unsigned char *)&cscriptOutOfNodesWarned = 1;
-        Abend_Log(&lbl_8055C660, cscriptMsgOutOfNodes);
+        Abend_Log(&strPercentS, cscriptMsgOutOfNodes);
     }
 }
 
