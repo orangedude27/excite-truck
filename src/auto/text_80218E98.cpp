@@ -1963,7 +1963,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021AF9C(void *self, 
 
 extern double lbl_805634B8;
 extern float floatHalf;
-extern "C" void fn_8021AFF4(void *arg0) {
+extern "C" void updateFloatValueStep(void *arg0) {
     f32 step = (*(f32 *)((u8 *)arg0 + 0x25C) - *(f32 *)((u8 *)arg0 + 0x258)) / (f32)(*(s32 *)((u8 *)arg0 + 0x260) - 1);
     *(f32 *)*(void **)((u8 *)arg0 + 0x254) += (f32)*(s32 *)((u8 *)arg0 + 0x264) * step;
     *(f32 *)*(void **)((u8 *)arg0 + 0x254) = step * (f32)(s32)(0.5f + *(f32 *)*(void **)((u8 *)arg0 + 0x254) / step);
