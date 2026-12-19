@@ -1101,7 +1101,7 @@ extern void fn_801DEC18(void);
 extern void fn_801DF6FC(void);
 extern void fn_801E0710(void);
 extern void loadWeatherSounds(void *, int);
-extern void fn_801E2188(void);
+extern void initTrackCollisionGroup(void);
 extern void initCollisionSystem(void);
 extern void finalizeStaticObjectSystem(void);
 extern void beginPreRaceMusic(void);
@@ -1191,7 +1191,7 @@ void fn_80178DD4(int arg0)
   fn_801B8318();
   finalizeStaticObjectSystem();
   registeredElements = (void **) operatorNewArray(0x800, table + 0x230);
-  fn_801E2188();
+  initTrackCollisionGroup();
   field = (int *) (base + 0x2A0);
   *field = var_r31;
   field[1] = var_r31;
@@ -1389,7 +1389,7 @@ extern "C" void destroyAllManagers(void);
 #pragma cplusplus off
 /* Tail-call thunk for external callers of fn_801E21B4, which caches its
  * argument as the active secondary collision group (the primary one is cached
- * by fn_801E2188): the pointer passes straight through the branch. */
+ * by initTrackCollisionGroup): the pointer passes straight through the branch. */
 void fn_801792F4(void) {
     fn_801E21B4();
 }

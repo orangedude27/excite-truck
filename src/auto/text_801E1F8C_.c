@@ -139,7 +139,7 @@ void testQueryAgainstSolid(void *solid, E2640Query *query) {
 
 void *loadSolbResource(void *);
 extern void *sTrackSolName[];
-void fn_801E2188(void) {
+void initTrackCollisionGroup(void) {
     /* Static initializer: load the "track.sol" collision-group resource and cache
      * the resulting pointer as the primary collision group in primaryCollisionGroup. */
     primaryCollisionGroup = loadSolbResource(&sTrackSolName[0]);
@@ -147,7 +147,7 @@ void fn_801E2188(void) {
 
 void fn_801E21B4(void *collisionGroup) {
     /* Cache `collisionGroup` as the active secondary collision group, paired
-     * with the primary group cached by fn_801E2188. */
+     * with the primary group cached by initTrackCollisionGroup. */
     #define gSecondaryCollisionGroup secondaryCollisionGroup
     gSecondaryCollisionGroup = collisionGroup;
     #undef gSecondaryCollisionGroup
