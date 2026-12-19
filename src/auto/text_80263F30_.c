@@ -922,7 +922,7 @@ extern "C" void fn_80264FE4(void *arg0)
 
 #pragma cplusplus off
 /* Constructor for a "firetext" credits line (class vtable lbl_80346618): set the vtable, clear the anchor/font/text/length fields, and give it a default start time. */
-void initCreditsFiretextItem(void *item) {
+/* Initialize a credits item as a firetext line: set vtable, clear anchor/font/text/length, default start time. */ void initCreditsFiretextItem(void *item) {
     extern char lbl_80346618[];
     extern float lbl_80563BF0;
     float startTime = lbl_80563BF0;
