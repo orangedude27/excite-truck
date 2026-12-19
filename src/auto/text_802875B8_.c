@@ -564,20 +564,23 @@ void loadCarEffectEntry(int effectEntry, void *carName, int effectId, int flags)
 #pragma dont_inline reset
   
   #pragma scheduling invalid_target
-void loadCarEffectItems(void *arg0, int arg1, int arg2) {
+/* Cache a car-effect entry's 8 MRJT item values: look up "exhaust1".."exhaust8"
+ * (or the "_20" variants when the car's flags carry 0x100000) and store each in
+ * items[0..7], keeping the found count in entry->count; stop at the first miss. */
+void loadCarEffectItems(void *entryBuffer, s32 archiveCtx, s32 flags) {
+    CarEffectItems *entry = (CarEffectItems *)entryBuffer;
     char name[0x20];
     const char *format;
 
-    format = (arg2 & 0x100000) ? sExhaustNameFormatAlt : sExhaustNameFormat;
-    *(int *)((char *)arg0 + 0x24) = 0;
-    while (*(int *)((char *)arg0 + 0x24) < 8) {
-        sprintf(name, format, *(int *)((char *)arg0 + 0x24) + 1);
-        if (((int (*)(int, char *, int *))findMRJTItemValue)(
-                arg1, name,
-                (int *)((char *)arg0 + (*(int *)((char *)arg0 + 0x24) << 2) + 4)) == 0) {
+    format = (flags & 0x100000) ? sExhaustNameFormatAlt : sExhaustNameFormat;
+    entry->count = 0;
+    while (entry->count < 8) {
+        sprintf(name, format, entry->count + 1);
+        if (findMRJTItemValue((void *)archiveCtx, name,
+                              (void **)&entry->items[entry->count]) == 0) {
             return;
         }
-        (*(int *)((char *)arg0 + 0x24))++;
+        entry->count++;
     }
 }
 #pragma scheduling on
