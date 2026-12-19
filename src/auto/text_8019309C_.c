@@ -1142,7 +1142,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   float c1C0A488;
   float scalePart;
   float c184;
-  unsigned int flag;
+  int flag;
   int mode;
   current = f[0x228 / 4];
   t = (f[0x26C / 4] - f[0x22C / 4]) / f[0x230 / 4];
@@ -1150,9 +1150,9 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   factor = (factor > gLevelMin) ? (factor) : (gLevelMin);
   f[0x220 / 4] = current + (factor * (high - current));
   weight = sampleAutomationEntry(*((int *) (((char *) arg0) + 0x290)), &sample);
-  c184 = lbl_80562184;
+  c184 = 5.0f;
   v2e4 = f[0x2E4 / 4];
-  c1C0 = lbl_805621C0;
+  c1C0 = 1.5f;
   v2cc = f[0x2CC / 4];
   f[0x220 / 4] = f[0x220 / 4] + (weight * (sample - f[0x220 / 4]));
   c184A488 = c184 * lbl_8055A488;
@@ -3408,7 +3408,13 @@ extern Obj *getDeitySlotThunk(int);
 extern float lbl_80562194;
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float farg1, float farg2) {
+/* Record a hit on this driver's truck target: bump the hit counter and, when the
+ * hit is newer than the one recorded (or the first one), resolve the target's
+ * position through getRegisteredObject/getDeitySlotThunk and, if the target
+ * transform comes back, store the target id, the predicted and raw lateral
+ * offsets, the ramp height (baseHeight + heightRate * hitTime) and the 1.1-scaled
+ * position projected onto the transform's x/y axes. */
+extern "C" void recordTruckTargetHit(void *driverObject, int targetId, float hitTime, float predictedOffset, float rawOffset) {
     class VObj {
     public:
         virtual void d0();
@@ -3417,52 +3423,52 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
         virtual void d3();
         virtual void *call();
     };
-    unsigned char *p = (unsigned char *)arg0;
-    float vals[2];
-    float rate;
-    float motion;
-    float field3C;
-    float field38;
-    float term1;
-    float k;
-    float term2;
+    AIDriver *driver = (AIDriver *)driverObject;
+    float objectPos[2];
+    float heightRate;
+    float heightRise;
+    float axisY;
+    float axisX;
+    float termY;
+    float scale;
+    float termX;
     float height;
-    float sum;
+    float projected;
     float output;
     int update;
-    void *obj;
-    void *result;
-    *(int *)(p + 0x100) += 1;
+    void *object;
+    void *transform;
+    driver->targetHitCount += 1;
     update = 1;
-    if (p[0xFC] != 0)
-        update = *(float *)(p + 0xEC) > farg0;
+    if (driver->hasTargetHit != 0)
+        update = driver->targetHitTime > hitTime;
     if (update) {
-        *(float *)(p + 0xEC) = farg0;
-        obj = getRegisteredObject(arg1);
-        vals[0] = *(float *)((char *)obj + 0x88);
-        vals[1] = *(float *)((char *)obj + 0x90);
-        obj = getDeitySlotThunk(arg1);
-        result = ((VObj *)obj)->call();
-        if (result) {
-            float v0, v1;
-            p[0xFC] = 1;
-            rate = *(float *)(p + 0x27C);
-            motion = rate * farg0;
-            v1 = vals[1];
-            field3C = *(float *)((char *)result + 0x3C);
-            field38 = *(float *)((char *)result + 0x38);
-            v0 = vals[0];
-            term1 = field3C * v1;
-            term2 = field38 * v0;
-            height = *(float *)(p + 0x278) + motion;
-            sum = term2 + term1;
-            *(float *)(p + 0xF8) = farg1;
-            *(int *)(p + 0x114) = arg1;
-            k = 1.1f;
-            output = k * sum;
-            *(float *)(p + 0x108) = height;
-            *(float *)(p + 0x110) = farg2;
-            *(float *)(p + 0x104) = output;
+        driver->targetHitTime = hitTime;
+        object = getRegisteredObject(targetId);
+        objectPos[0] = *(float *)((char *)object + 0x88);
+        objectPos[1] = *(float *)((char *)object + 0x90);
+        object = getDeitySlotThunk(targetId);
+        transform = ((VObj *)object)->call();
+        if (transform) {
+            float pos0, pos1;
+            driver->hasTargetHit = 1;
+            heightRate = driver->heightRate;
+            heightRise = heightRate * hitTime;
+            pos1 = objectPos[1];
+            axisY = *(float *)((char *)transform + 0x3C);
+            axisX = *(float *)((char *)transform + 0x38);
+            pos0 = objectPos[0];
+            termY = axisY * pos1;
+            termX = axisX * pos0;
+            height = driver->baseHeight + heightRise;
+            projected = termX + termY;
+            driver->targetHitOffset = predictedOffset;
+            driver->targetHitId = targetId;
+            scale = 1.1f;
+            output = scale * projected;
+            driver->targetHitHeight = height;
+            driver->targetHitArg2 = rawOffset;
+            driver->targetHitOutput = output;
         }
     }
 }
