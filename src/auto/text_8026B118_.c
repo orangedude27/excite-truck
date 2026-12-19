@@ -109,7 +109,7 @@ extern int Abend_Log(const char *, ...);
 extern char *strchr(const char *, int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern int stricmp(const char *, const char *);
-extern char s_valExtension, lbl_8055C50C;
+extern char s_valExtension, s_jumpEntryName;
 #pragma push
 #pragma cplusplus on
 extern "C" void loadJumpCamCircles(void) {
@@ -161,7 +161,7 @@ extern "C" void loadJumpCamCircles(void) {
         index = 0;
         do {
             entry = (Entry *)it->next(index++);
-            if (entry && stricmp(entry->getName(), (const char *)&lbl_8055C50C) == 0) {
+            if (entry && stricmp(entry->getName(), (const char *)&s_jumpEntryName) == 0) {
                 addJumpCamCircle(entry);
                 jumpCamCircleCount++;
             }
