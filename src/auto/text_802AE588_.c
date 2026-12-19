@@ -1265,7 +1265,7 @@ void fn_802AFF6C(void *list) {
 
 #pragma opt_propagation off
 /* Append value to a bounded short list: struct { short* items; u16 count; u16 capacity; }, ignoring writes past capacity. */
-void appendShortToList(void *list, short value) {
+/* Append a short to the bounded list header {short* items; u16 count; u16 capacity}, ignoring writes past capacity. */ void appendShortToList(void *list, short value) {
     unsigned int count = *(unsigned short *)((char *)list + 4);
     u32 capacity = *(unsigned short *)((char *)list + 6);
     short *items;
