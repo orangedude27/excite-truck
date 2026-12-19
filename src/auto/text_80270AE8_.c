@@ -646,7 +646,7 @@ extern f32 degToRadScale;
 #pragma opt_propagation off
 /* Convert the three angles (degrees) in effect at +0xC/+0x10/+0x14 to radians
    by multiplying with degToRadScale (pi/180), and store them to out[0..2]. */
-void convertEffectAnglesToRadians(void *out, void *effect)
+/* Convert the effect's three degree angles (+0xC/+0x10/+0x14) to radians via degToRadScale, storing them to out[0..2]. */ void convertEffectAnglesToRadians(void *out, void *effect)
 {
   f32 scale, degX, degY, degZ;
   f32 radZ, radY, radX;
