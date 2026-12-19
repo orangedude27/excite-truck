@@ -7294,7 +7294,7 @@ extern "C" void updateMovieWidgetFrame(void *widget) {
 extern "C" void fn_802ED038(s32, f32, f32, f32, f32);
 extern "C" void moviePlay(void);
 extern "C" void *lbl_8033E2CC[];
-extern "C" void fn_8022419C(void *self) {
+extern "C" void drawMovieWidget(void *self) {
     /* If this image widget owns a resource at +0x254, forward it along with the
      * cached position/size floats at +0x244..+0x250 to the update wrapper. */
     s32 resource = *(s32 *)((u8 *)self + 0x254);
