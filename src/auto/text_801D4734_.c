@@ -1883,11 +1883,11 @@ int fn_801D67E0(int object) {
     return ((UnkStruct_801D701C *)object)->state;
 }
 
-int startTrackEffectASE(int effect) {
+/* Start a ready TrackEffect_ASE element: stamp the start time from the frame clock and mark it running; answers whether the cue started. */ int startTrackEffectASE(int element) {
     /* If a timed effect is ready, record the current global tick as its start and mark it running. */
-    if (((int *)effect)[1] == TIMED_EFFECT_READY) {
-        ((int *)effect)[4] = gFrameCount;
-        ((int *)effect)[1] = TIMED_EFFECT_RUNNING;
+    if (((int *)element)[1] == TIMED_EFFECT_READY) {
+        ((int *)element)[4] = gFrameCount;
+        ((int *)element)[1] = TIMED_EFFECT_RUNNING;
         return 1;
     }
     return 0;
