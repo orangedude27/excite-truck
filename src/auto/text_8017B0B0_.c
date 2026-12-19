@@ -304,16 +304,16 @@ void applyExternalImpulse(void *phob, int sourceId, int mergeKey, const Vec *dir
 extern float lbl_80561BA8;
 #pragma scheduling off
 /* Reset an object's accumulated motion/force fields (+0x188..+0x1A0) and the flag at +0x1E4 to zero; a subset of resetPhobState's full reset. */
-void clearPhobImpulseState(void *object) {
+/* Zeroes a phob body's accumulated impulse/torque fields (+0x188..+0x1A0) and its external-impulse entry count (+0x1E4); a subset of resetPhobState's full reset. */ void clearPhobImpulseState(void *phob) {
     float zero = lbl_80561BA8;
-    *(int *)((char *)object + 0x1E4) = 0;
-    *(float *)((char *)object + 0x188) = zero;
-    *(float *)((char *)object + 0x18C) = zero;
-    *(float *)((char *)object + 0x190) = zero;
-    *(float *)((char *)object + 0x194) = zero;
-    *(float *)((char *)object + 0x198) = zero;
-    *(float *)((char *)object + 0x19C) = zero;
-    *(float *)((char *)object + 0x1A0) = zero;
+    *(int *)((char *)phob + 0x1E4) = 0;
+    *(float *)((char *)phob + 0x188) = zero;
+    *(float *)((char *)phob + 0x18C) = zero;
+    *(float *)((char *)phob + 0x190) = zero;
+    *(float *)((char *)phob + 0x194) = zero;
+    *(float *)((char *)phob + 0x198) = zero;
+    *(float *)((char *)phob + 0x19C) = zero;
+    *(float *)((char *)phob + 0x1A0) = zero;
 }
 
 extern float PSVECDotProduct(const void *, const void *);
