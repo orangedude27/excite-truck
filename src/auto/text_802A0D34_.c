@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sDtorRecord_8055F828;
-extern int s_floatSentinel_8055F830;
+extern int sDtorRecordStateWord_8055F830;
 void fn_8000D838(void *);
 /* Static initializer: register the destructor record at sDtorRecord_8055F828, then seed its associated state word with the 0xFFFF0000 sentinel. */
 void initRecordAndFloatSentinel(void) {
     fn_8000D838(&sDtorRecord_8055F828);
-    s_floatSentinel_8055F830 = 0xFFFF0000;
+    sDtorRecordStateWord_8055F830 = 0xFFFF0000;
 }
 
 #pragma force_active on
