@@ -1267,13 +1267,13 @@ extern "C" f32 GetValue__Q46nw4hbm3snd6detail3LfoCFv(void *__restrict lfo) {
     /* Initialize this sound-archive object: run base init, clear +0x108,
      * install vtable lbl_80323238, and init the embedded object at +0x10C. */
     extern void memorySoundArchiveBaseCtor(void *);
-    extern void fn_800F2D28(void *, void *);
+    extern void soundPlayerCtor(void *, void *);
     extern u8 lbl_80323238[];
 
     memorySoundArchiveBaseCtor(self);
     *(s32 *)((u8 *)self + 0x108) = 0;
     *(u8 **)self = lbl_80323238;
-    fn_800F2D28((u8 *)self + 0x10C, lbl_80323238);
+    soundPlayerCtor((u8 *)self + 0x10C, lbl_80323238);
     return self;
 }
 

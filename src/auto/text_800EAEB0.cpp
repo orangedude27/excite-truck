@@ -1267,13 +1267,13 @@ extern "C" void *memorySoundArchiveCtor(void *arg0) {
     /* Initialize this sound-archive object: run base init, clear +0x108,
      * install vtable lbl_80323238, and init the embedded object at +0x10C. */
     extern void memorySoundArchiveBaseCtor(void *);
-    extern void fn_800F2D28(void *, void *);
+    extern void soundPlayerCtor(void *, void *);
     extern u8 lbl_80323238[];
 
     memorySoundArchiveBaseCtor(arg0);
     *(s32 *)((u8 *)arg0 + 0x108) = 0;
     *(u8 **)arg0 = lbl_80323238;
-    fn_800F2D28((u8 *)arg0 + 0x10C, lbl_80323238);
+    soundPlayerCtor((u8 *)arg0 + 0x10C, lbl_80323238);
     return arg0;
 }
 
