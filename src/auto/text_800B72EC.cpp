@@ -10251,7 +10251,7 @@ extern "C" void fn_800CEF60(void *, void *, s32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
+extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) {
     static char s_hbmbase_file[0x4C] = "HBMBase.cpp";
     static char s_hbmbase_assert_msg[0x34] = "NW4HBM:Failed assertion mpMemorySoundArchive";
     static char s_hbmbase_setup_msg[] = "Cannot setup MemorySoundArchive";

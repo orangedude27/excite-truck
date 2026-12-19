@@ -19803,7 +19803,7 @@ extern "C" s32 fn_800ECB90(void *, s32);
 extern "C" void fn_800CEF60(void *, void *, s32);
 #pragma push
 #pragma opt_propagation off
-extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
+extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) {
     const Fn800C6774Msgs *msgs = (const Fn800C6774Msgs *)lbl_8031D840;
     void *base;
     void *block;

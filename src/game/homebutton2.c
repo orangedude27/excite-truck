@@ -239,7 +239,7 @@ extern s32 updateHomeButtonManager(void *);
 extern s32 fn_800C673C(void);
 extern s32 fn_800C6768(void);
 extern void fn_800C675C(void);
-extern void fn_800C6774(s32, s32, s32);
+extern void HBMBase_setupMemorySoundArchive(s32, s32, s32);
 extern void homeButtonShutdownAndFreeHeap(void);
 extern void HomeButton_updateSound(void);
 extern s32 fn_802D9BF0(void);
@@ -277,7 +277,7 @@ void HomeMenu_processRequest(void) {
             Abend_Log(logFormat, statusText);
             HomeMenu_active = 1;
             for (channel = 0; channel < 4; channel++) WPADControlMotor(channel, 0);
-            fn_800C6774(gHomeBtn2UiRes, gHomeBtn2UiBuffer, 0x19000);
+            HBMBase_setupMemorySoundArchive(gHomeBtn2UiRes, gHomeBtn2UiBuffer, 0x19000);
             fn_800C65C4();
             HomeMenu_isWidescreen();
             fn_800C675C();
