@@ -3024,7 +3024,9 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     u8 *buf0 = (u8 *)arg3;
     u32 t0;
     u32 first;
-    if (stream->error != 0)
+    s32 temp;
+    temp = stream->error;
+    if (temp != 0)
         return 0;
     t0 = binkGetTimeMs();
     if ((s32)seek != -1 && stream->consumerOffset != (u32)seek) {
@@ -3063,6 +3065,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
         }
     }
     if (stream->bufferStart == 0) {
+        u32 work;
         work = binkGetTimeMs();
         total = dvdReadSync(&stream->fileInfo, (u32)stream->readOffset, (s32)arg3, arg4);
         if (total < arg4) {
@@ -3091,6 +3094,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
             timing->totalTime += now - t0;
         }
     } else {
+        u32 first;
         rd = &stream->consumerOffset;
         while (arg4 != 0 && stream->error == 0) {
             dvdStreamQueueRead(arg0);
@@ -3315,8 +3319,8 @@ void fn_8011AF94(f32 *arg0, s32 arg1, void *arg2, f32 *arg3, s32 arg4) {
     f32 var_f1;
     f32 var_f29;
     f32 var_f28;
-    u32 *var_r5_2;
     u32 *var_r5;
+    u32 *var_r5_2;
     f32 *var_r8;
     s32 temp_r0;
     s32 temp_r18;
@@ -3418,8 +3422,8 @@ decode:
         var_r5_2 = (u32 *)arg4 + var_r28;
         while (var_r29 > (u32)(*var_r5_2 * 2)) {
             var_f29 = *var_r4_2;
-            var_r4_2++;
             var_r5_2++;
+            var_r4_2++;
             var_r28++;
             var_f28 = -var_f29;
         }
@@ -3429,8 +3433,7 @@ decode:
         var_r8 = arg3 + var_r28;
         temp_r9 = -1U >> (0x20 - var_r0_3);
         temp_r18 = var_r29 - var_r3;
-        if (var_r3 < var_r29) {
-            for (var_ctr = 0; var_ctr < temp_r18; var_ctr++) {
+        for (var_ctr = 0; (u32)var_ctr < (u32)temp_r18; var_ctr++) {
                 if (var_r3 == (u32)(*var_r7 * 2)) {
                     var_f29 = *var_r8;
                     var_r7++;
@@ -3471,7 +3474,6 @@ decode:
                 }
                 var_r3++;
             }
-        }
     }
     goto outer_test;
 
@@ -3485,6 +3487,8 @@ outer_test:
 #pragma push
 #pragma opt_dead_assignments off
 s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 output, u32 *input, u32 bands, f32 gain_in, s32 arg8) {
+int __repair_literal;
+
   f32 gain;
     f32 buffer[4096];
     f32 factors[26];
@@ -3500,12 +3504,14 @@ s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 outpu
     bits.count = 0;
     bits.value = 0;
     if (mode) {
-        if (bits.count < 2) {
+__repair_literal = 2;
+
+        if (bits.count < __repair_literal) {
             bits.value = *bits.next >> (2 - bits.count);
             bits.count += 30;
             bits.next++;
         } else {
-            bits.value = (s16)bits.value >> 2;
+            bits.value = (s32)bits.value >> 2;
             bits.count -= 2;
         }
     }
@@ -7163,43 +7169,46 @@ void fftSplitRecursiveMirror(s32 length, void *data, s32 twiddleOffset, void *tw
     fftSplitLeafMirror(length, data, twiddleOffset, twiddleBase);
 }
 #pragma scheduling 750
-void fftSplitFlatLoops(s32 arg0, void *arg1, s32 arg2, void *arg3)
+void fftSplitFlatLoops(s32 length, void *data, s32 twiddleOffset, void *twiddleBase)
 {
-  s32 n = arg0 >> 2;
-  f32 *a = (f32 *)arg1;
-  f32 *w = (f32 *)arg3;
+  /* Flat (loop-based) FFT leaf: apply the remaining radix-4 stage twiddles in nested
+     loops while the quarter block is larger than 0x80 complex points, then finish each
+     quarter with the butterfly cores fftSplitCore / fftSplitCoreMirror. */
+  s32 n = length >> 2;
+  f32 *a = (f32 *) data;
+  f32 *w = (f32 *) twiddleBase;
   s32 k;
-  s32 m;
+  s32 span;
 
   while (n > 0x80)
   {
-    for (m = n; m < arg0; m *= 4)
+    for (span = n; span < length; span *= 4)
     {
-      for (k = m - n; k < arg0; k += (m * 4))
+      for (k = span - n; k < length; k += (span * 4))
       {
-        fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[arg2 - (n >> 1)]);
-        fftApplyConjTwiddles(n, &a[m + k], &w[arg2 - n]);
-        fftApplyTwiddles(n, (volatile f32 *)&a[k + m * 2], &w[arg2 - (n >> 1)]);
+        fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[twiddleOffset - (n >> 1)]);
+        fftApplyConjTwiddles(n, &a[span + k], &w[twiddleOffset - n]);
+        fftApplyTwiddles(n, (volatile f32 *)&a[k + span * 2], &w[twiddleOffset - (n >> 1)]);
       }
     }
-    fftApplyTwiddles(n, (volatile f32 *)&a[arg0 - n], &w[arg2 - (n >> 1)]);
+    fftApplyTwiddles(n, (volatile f32 *)&a[length - n], &w[twiddleOffset - (n >> 1)]);
     n >>= 2;
   }
 
-  for (m = n; m < arg0; m *= 4)
+  for (span = n; span < length; span *= 4)
   {
-    for (k = m - n; k < arg0; k += (m * 4))
+    for (k = span - n; k < length; k += (span * 4))
     {
-      fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[arg2 - (n >> 1)]);
-      fftSplitCore(n, &a[k], arg2, w);
-      fftApplyConjTwiddles(n, &a[m + k], &w[arg2 - n]);
-      fftSplitCoreMirror(n, &a[m + k], arg2, w);
-      fftApplyTwiddles(n, (volatile f32 *)&a[k + m * 2], &w[arg2 - (n >> 1)]);
-      fftSplitCore(n, &a[k + m * 2], arg2, w);
+      fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[twiddleOffset - (n >> 1)]);
+      fftSplitCore(n, &a[k], twiddleOffset, w);
+      fftApplyConjTwiddles(n, &a[span + k], &w[twiddleOffset - n]);
+      fftSplitCoreMirror(n, &a[span + k], twiddleOffset, w);
+      fftApplyTwiddles(n, (volatile f32 *)&a[k + span * 2], &w[twiddleOffset - (n >> 1)]);
+      fftSplitCore(n, &a[k + span * 2], twiddleOffset, w);
     }
   }
-  fftApplyTwiddles(n, (volatile f32 *)&a[arg0 - n], &w[arg2 - (n >> 1)]);
-  fftSplitCore(n, &a[arg0 - n], arg2, w);
+  fftApplyTwiddles(n, (volatile f32 *)&a[length - n], &w[twiddleOffset - (n >> 1)]);
+  fftSplitCore(n, &a[length - n], twiddleOffset, w);
 }
 #pragma scheduling reset
 void fftSplitLeafMirror(s32 n, void *data, s32 index, void *table) {
