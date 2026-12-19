@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *sDtorRecord_8055F828;
+extern void *sDtorRecordLowPair;
 extern int sDtorRecordStateWord_8055F830;
 void fn_8000D838(void *);
-/* Static initializer: register the destructor record at sDtorRecord_8055F828, then seed its associated state word with the 0xFFFF0000 sentinel. */
+/* Static initializer: register the destructor record at sDtorRecordLowPair, then seed its associated state word with the 0xFFFF0000 sentinel. */
 void initDtorRecordAndStateSentinel(void) {
-    fn_8000D838(&sDtorRecord_8055F828);
+    fn_8000D838(&sDtorRecordLowPair);
     sDtorRecordStateWord_8055F830 = 0xFFFF0000;
 }
 
