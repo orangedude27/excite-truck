@@ -2482,7 +2482,6 @@ extern "C" s32 intersectRayOBB(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0,
   }
   return 0;
 }
-#pragma scheduling reset
 
 extern "C" u8 lbl_80435020[];
 extern f32 lbl_8056236C;
