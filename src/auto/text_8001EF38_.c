@@ -70,7 +70,7 @@ void freeNewArrayBlock(s32);
 void releaseValueFile(s32);
 s32 getAchievementCounterValue();
 s32 releaseAchievementAttachments();
-s32 fn_8001F388();
+s32 getSrcCoefResolvedId();
 s32 getCounterLevelModelName();
 s32 stricmp(const char*, const char*);
 extern void* memset(void*, int, unsigned long);
@@ -146,7 +146,7 @@ s32 fn_8001EF98(s32 counterId, s32 profileIndex) {
 }
 
 s32 fn_8001EF9C(s32 coefIndex) {
-#define GetAchCoefId fn_8001F388
+#define GetAchCoefId getSrcCoefResolvedId
     /* Thunk: return the resolved id of the achievements source-coefficient entry at coefIndex. */
     return GetAchCoefId(coefIndex);
 #undef GetAchCoefId
@@ -376,7 +376,7 @@ f32* __AXFXGetSrcCoef(u32 index) {
 }
 
 #pragma dont_inline on
-s32 fn_8001F388(s32 arg) {
+s32 getSrcCoefResolvedId(s32 arg) {
     /* Return the resolved id (unk8) of the achievements source-coefficient entry at index `arg`. */
     return ((SrcCoef*)__AXFXGetSrcCoef(arg))->unk8;
 }
