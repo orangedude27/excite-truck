@@ -1436,7 +1436,8 @@ int *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(int *sel
 
 extern void addDrawListVertexThunk(void);
 #pragma scheduling invalid_target
-int blendVertexOrientation(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4)
+/* Blend the vertex's orientation quaternion into the wrapper's accumulated one, forward the vertex (id, emit, x, y, z, u, v) to the draw list, and return the frame count before this one. */
+int blendVertexOrientation(void *wrapper, int id, int emit, float qx, float qy, float qz, float u, float v)
 {
   struct State
   {
@@ -1447,45 +1448,44 @@ int blendVertexOrientation(void *arg0, int arg1, int arg2, float farg0, float fa
     float w;
     int count;
   };
-  struct State *state = (struct State *) arg0;
+  struct State *state = (struct State *) wrapper;
   float q[3];
   float diff[3];
-  float result;
+  float dot;
   float step;
-  float new_w;
-  int old_count;
+  int oldCount;
   if (state->count == 0)
   {
     float zero = lbl_80564F00;
-    state->x = farg0;
-    state->y = farg1;
-    state->z = farg2;
+    state->x = qx;
+    state->y = qy;
+    state->z = qz;
     state->w = zero;
   }
   else
   {
-    q[0] = farg0;
-    q[1] = farg1;
-    q[2] = farg2;
-    result = ((float (*)(void *, float *)) PSQUATMultiply)(&state->x, q);
-    if (result > state->w)
+    q[0] = qx;
+    q[1] = qy;
+    q[2] = qz;
+    dot = ((float (*)(void *, float *)) PSQUATMultiply)(&state->x, q);
+    if (dot > state->w)
     {
       float temp;
       diff[0] = q[0] - state->x;
       diff[1] = q[1] - state->y;
       diff[2] = q[2] - state->z;
       PSVECNormalize(diff, diff);
-      step = 0.5f * (result - state->w);
+      step = 0.5f * (dot - state->w);
       state->x += diff[0] * step;
       state->y += diff[1] * step;
       state->z += diff[2] * step;
-      state->w = 0.5f * (state->w + result);
+      state->w = 0.5f * (state->w + dot);
     }
   }
-  ((void (*)(void *, int, int, float, float, float, float, float)) addDrawListVertexThunk)(state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
-  old_count = state->count;
-  state->count = old_count + 1;
-  return old_count;
+  ((void (*)(void *, int, int, float, float, float, float, float)) addDrawListVertexThunk)(state->callback, id, emit, qx, qy, qz, u, v);
+  oldCount = state->count;
+  state->count = oldCount + 1;
+  return oldCount;
 }
 /* Submit the object's draw handle at +0 only when its position at +4 is inside
  * the view volume (tolerance at +0x10). */
