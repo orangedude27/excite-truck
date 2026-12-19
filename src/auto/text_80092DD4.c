@@ -21880,7 +21880,7 @@ void PORT_StartInd(void *arg0) {
     /* RFCOMM port indication: trace and answer start request based on port/MCB slot availability. */
     extern char lbl_803192B0[];
     extern void fn_8007093C(u32, void *);
-    extern void fn_800934D8(void *, s16);
+    extern void rfcommStartRsp(void *, s16);
     u8 *entry;
     s32 i;
     if (lbl_803C4828[0x414] >= 4) {
@@ -21889,11 +21889,11 @@ void PORT_StartInd(void *arg0) {
     for (i = 0, entry = lbl_803C4828 + 0x68; i < 5; i++, entry += 0xA4) {
         void *current = *(void **)(entry + 0x6C);
         if (current == 0 || current == arg0) {
-            fn_800934D8(arg0, 0);
+            rfcommStartRsp(arg0, 0);
             return;
         }
     }
-    fn_800934D8(arg0, 1);
+    rfcommStartRsp(arg0, 1);
 }
 
 void PORT_ParNegInd(void *mcb, u8 dlci, u16 mtu, u8 mode, u8 param) {
@@ -24383,7 +24383,7 @@ void rfc_set_port_state(void *portState, void *frame) {
     }
 }
 
-void fn_800934D8(void *p_mcb, s16 startStatus) {
+void rfcommStartRsp(void *p_mcb, s16 startStatus) {
     /* RFCOMM multiplexer start confirmation: pass the L2CAP connect status to the mux state machine as RFC_MX_EVENT_START_RSP. */
     s16 statusWord;
 
