@@ -128,7 +128,7 @@ int catalogContainsName(char **catalog, const char *name) {
 #pragma use_lmw_stmw reset
 
 /* Return a pointer to the name field (offset 4) of the 0x18-byte table entry at index, or NULL if index is out of range. */
-void *catalogEntryName(int **catalog, int index) {
+/* Return a pointer to the name field (offset 4) of the 0x18-byte catalog entry at index, or NULL if index is out of range. */ void *catalogEntryName(int **catalog, int index) {
     int *table = *catalog;
     if (index < *table) {
         return (char *)table + index * 0x18 + 4;
