@@ -1691,14 +1691,14 @@ s32 isDspMode2Selected(void) {
 }
 
 /* Return nonzero when the DSP is initialized (flag 1) and mode 1 (flag 2) is selected. */
-s32 isDspMode1Selected(void) {
-    s32 enabled = 0;
+/* Return nonzero when the DSP is initialized (flag 1) and mode 1 (flag 2) is selected. */ s32 isDspMode1Selected(void) {
+    s32 selected = 0;
     if (gDspInitFlags[1] != 0) {
         if (gDspInitFlags[2] != 0) {
-            enabled = 1;
+            selected = 1;
         }
     }
-    return enabled;
+    return selected;
 }
 
 extern s32 handleGlobalKeyInput(void);
