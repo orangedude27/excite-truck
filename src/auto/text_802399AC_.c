@@ -239,7 +239,7 @@ s32 confirmTrackMusicChange(void) {
 #pragma push
 #pragma scheduling 603
 #pragma dont_inline on
-void applyAudioVideoOptions(void *__restrict statePtr, s32 forceApply) {
+/* Push the options state's volumes into the mixer, and apply/log the display mode and set the sound mode only when they changed (or forceApply is set). */ void applyAudioVideoOptions(void *__restrict statePtr, s32 forceApply) {
     OptionsState *state = (OptionsState *)statePtr;
     SetEffectsVolume(state->effectsVolume);
     setMusicVolumeSetting(state->musicVolume);
