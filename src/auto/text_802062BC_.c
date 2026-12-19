@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_8055ED60;
-extern int lbl_8055ED68;
+extern int s_splitScreenObjectState;
 void fn_8000D838(void *);
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
 void fn_802062BC(void) {
 #define s_initRecord lbl_8055ED60
-#define s_value      lbl_8055ED68
+#define s_value      s_splitScreenObjectState
     fn_8000D838(&s_initRecord);
     s_value = 0xFFFF0000;
 #undef s_value
