@@ -2115,7 +2115,7 @@ void enableNearestIndexDebugMenu(void) {
     sTextFieldFlag = 1;
     sMenuAction = showNearestObjectIndex;
 }
-void fn_801C791C(void) {
+void selectDebugCurveMode2(void) {
     /* Enter debug text/menu mode and select debug curve mode 2 (end-point/loop path). */
     enableNearestIndexDebugMenu();
     sDebugCurveMode = 2;
@@ -2860,7 +2860,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x30, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x50)) = items;
   items[0].name = (void *) (base + 0x7d8);
-  items[0].callback = (void *) fn_801C791C;
+  items[0].callback = (void *) selectDebugCurveMode2;
   items[0].id = 0xd;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x50)));
