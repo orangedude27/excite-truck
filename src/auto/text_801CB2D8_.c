@@ -104,7 +104,7 @@ void fn_801CE69C(void);
 void fn_801CE698(void);
 void makeDescriptorKind5(Struct_801CE670*, s32, s32);
 void makeDescriptorKind1(Struct_801CE670*, s32, s32);
-void fn_801CE6D0(Struct_801CE670*, s32, s32);
+void makeDescriptorKind3(Struct_801CE670*, s32, s32);
 extern void refreshAllParticipantFlags(void);
 extern void fn_801CC470(void);
 extern void resetAwardHandler(void);
@@ -1859,7 +1859,7 @@ void initStatBlockFields(s32 arg0) {
     *(void **)((char *)arg0 + 8) = tmp;
     s31 = ((s32 (*)())fn_80204CF0)();
     memset(dest, 0, sizeof(dest));
-    fn_801CE6D0(&s1, (s32)(base + 0x358), (s32)((char *)arg0 + 0x18));
+    makeDescriptorKind3(&s1, (s32)(base + 0x358), (s32)((char *)arg0 + 0x18));
     dest[0] = s1.field0; dest[1] = s1.field4; dest[2] = s1.field8;
     makeDescriptorKind1(&s2, (s32)(base + 0x368), (s32)((void *(*)(void*,s32,s32))fn_801CE6CC)((char *)arg0 + 0x20, s1.field4, s1.field0));
     dest[3] = s2.field0; dest[4] = s2.field4; dest[5] = s2.field8;
@@ -2016,7 +2016,7 @@ extern void fillResultPanelText(void *, void *);
 extern void applyEffectTimeline(void *);
 extern void showContinueMenu(void);
 // Initializes a 3-word descriptor with a fixed kind tag (3) and two caller values.
-void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
+void makeDescriptorKind3(Struct_801CE670 *out, s32 value1, s32 value2) {
     Struct_801CE670 node;
     node.field4 = value1;
     node.field0 = 3;
