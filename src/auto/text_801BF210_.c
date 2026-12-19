@@ -72,7 +72,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern int fn_801C0170(void *);
   extern int fn_801C0168(void *);
   extern void fn_801C014C(void *, float *);
-  extern void fn_801C0124(float *, float *, float);
+  extern void scaleVec3(float *, float *, float);
   extern long getPanelChildByIndex(void *, long);
   extern long fn_801C00F0(void *);
   extern void setSpherePosition(void *, float *);
@@ -173,7 +173,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     *((int *) (((char *) found) + 0x1F8)) = fn_801C0168((void *) ((long) (*((int *) (((char *) found) + 0x1EC)))));
     fn_801C014C(found, arg2);
     fn_8001BA68(frame.sp8);
-    fn_801C0124(frame.sp8, arg2, lbl_805628C0);
+    scaleVec3(frame.sp8, arg2, lbl_805628C0);
     cb = getPanelChildByIndex(found, 0);
     if (cb != 0)
     {
@@ -647,7 +647,7 @@ long getPanelChildByIndex(void *panel, long index) {
 }
 
 /* Scale a 3-component vector component-wise: out = src * scale. */
-void fn_801C0124(float *out, float *src, float scale) {
+void scaleVec3(float *out, float *src, float scale) {
     float z, y, x;
     x = src[0];
     y = src[1];
