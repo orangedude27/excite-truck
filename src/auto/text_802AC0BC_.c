@@ -4,7 +4,7 @@
 extern void *lbl_8055F918;
 extern int lbl_8055F920;
 extern void fn_8000D838(void *);
-void fn_802AC0BC(void) {
+void initStaticSentinelState(void) {
     // Initialize a global object: register its static-destructor record (tag 0x31)
     // on the global destructor chain via fn_8000D838, then set its state word to
     // the 0xFFFF0000 sentinel (lbl_8055F920 is the object's field at +8).
@@ -13,5 +13,5 @@ void fn_802AC0BC(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802AC0BC_0)(void) = fn_802AC0BC;
+__declspec(section ".ctors") void (* const _ctor_fn_802AC0BC_0)(void) = initStaticSentinelState;
 #pragma force_active reset
