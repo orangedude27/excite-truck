@@ -1401,7 +1401,7 @@ extern void btaDmSearchCancel(void);
 
 s32 WUDSetDisableChannel(s8 afhChannel);
 
-extern u32 lbl_8055DC3C;
+extern u32 wudDownloadHeader;
 extern u32 lbl_8055DC40;
 extern u32 lbl_8055DC44;
 extern u8 wudDownloadData[];
