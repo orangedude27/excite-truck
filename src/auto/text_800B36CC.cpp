@@ -9800,7 +9800,7 @@ compare:
 
 /* Returns 1 when the two names differ: the boolean form of the string
  * comparison in strCmpBytes (which returns the first differing byte). */
-extern "C" s32 fn_800B3304(void *left, void *right) {
+extern "C" s32 vfPathCmpTailSFN(void *left, void *right) {
     return strCmpBytes((u8 *)left, (u8 *)right) != 0;
 }
 
@@ -27587,7 +27587,7 @@ extern "C" s32 setupSdCard(void *device) {
     return ioctlStatus;
 }
 
-extern "C" s32 fn_800B3304(void *, void *);
+extern "C" s32 vfPathCmpTailSFN(void *, void *);
 #pragma scheduling on
 extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *templateArg, s32 *bitmap) {
     struct Iter {
@@ -27639,7 +27639,7 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
                     }
                     strCopyBytes(local0, (char *)templateArg);
                     VFiPFPATH_parseShortNameNumeric(local0, (u32)state);
-                    if (fn_800B3304(shortName, local0) == 0 &&
+                    if (vfPathCmpTailSFN(shortName, local0) == 0 &&
                         (u32)state >= firstIndex &&
                         (u32)state < firstIndex + *(u32 *)((u8 *)context + 0x1F74) * 32) {
                         index = (u32)state - firstIndex;

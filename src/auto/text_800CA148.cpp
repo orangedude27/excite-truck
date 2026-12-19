@@ -2207,7 +2207,7 @@ extern "C" u8 lbl_80559218;
 extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch);
 
 
-extern "C" s32 fn_800B3304(void *left, void *right);
+extern "C" s32 vfPathCmpTailSFN(void *left, void *right);
 
 
 extern "C" void fn_800B3330(void *cursor, s32 firstChar, s32 code);
@@ -6630,7 +6630,7 @@ extern "C" s32 runSdCardCommand(s32 fd, s32 command, s32 type, s32 responseKind,
 extern "C" s32 setupSdCard(void *device);
 
 
-extern "C" s32 fn_800B3304(void *, void *);
+extern "C" s32 vfPathCmpTailSFN(void *, void *);
 #pragma scheduling on
 extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *templateArg, s32 *bitmap);
 
