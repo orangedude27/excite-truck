@@ -956,7 +956,7 @@ extern char lbl_802FC02C[];
 extern float lbl_8055D0B4;
 extern int isDirectToTrackOptionSet(void);
 extern int fn_80019B78(void);
-extern int fn_800074C4(void);
+extern int isDspMode1Selected(void);
 extern int isDspMode2Selected(void);
 extern int fn_80009C80(void);
 extern int consumeRestartRequest(void);
@@ -1032,7 +1032,7 @@ state_check:
         fn_8001EFB8();
     }
 
-    if (fn_800074C4() != 0) {
+    if (isDspMode1Selected() != 0) {
         goto restart;
     }
     if (isDspMode2Selected() != 0) {
