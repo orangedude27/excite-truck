@@ -520,11 +520,11 @@ typedef s32 (*ValueGetter)(void);
     return *(s32 *)((ValueGetter)getStatBaseValueFieldAddr)();
 }
 
-/* Read the 32-bit field at offset 0x1C of the surrounding object: the getter
-   statCurrentValueFieldAddr adds 0x1C to the object pointer still left in r3; dereference it. */
+/* Return the stat record's cached 32-bit value at +0x1C: the address helper
+   adds 0x1C to the record pointer still left in r3; the cast drops the argument
+   so the helper sees only the pointer already in r3. */
 s32 getStatCurrentValueInt(void) {
-    typedef s32 (*FieldGetter)(void);
-    return *(s32 *)((FieldGetter)statCurrentValueFieldAddr)();
+    return *(s32 *)((s32 (*)(void))statCurrentValueFieldAddr)();
 }
 
 #pragma dont_inline reset
