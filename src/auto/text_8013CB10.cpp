@@ -550,7 +550,7 @@ extern "C" void pathNodeElementCtor(void);
 
 extern "C" s32 getEntryInfoValue(s32);
 
-extern "C" s32 isActiveGameplay(void) {
+/* Returns 1 while the game-flow state (getGameFlowState) is 2, i.e. active gameplay; 0 otherwise. */ extern "C" s32 isActiveGameplay(void) {
     /* 1 while the game-flow state reported by getGameFlowState is 2 (active gameplay). */
     return getGameFlowState() == 2;
 }
