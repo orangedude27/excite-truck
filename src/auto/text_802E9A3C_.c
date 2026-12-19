@@ -46,7 +46,7 @@ extern int gSdInsertCount;
 extern int pcmSampleBuffer;
 extern int pcmBufferSize;
 extern int pcmWritePos;
-extern char lbl_80560062;
+extern char gMp3ThreadRunning;
 extern char lbl_80560063;
 extern char lbl_8034E95C[];
 extern char lbl_8034E980[];
@@ -562,7 +562,7 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
         *arg1 = ((Obj *)result)->callback();
     } else {
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x2D8, selector);
-        if ((unsigned char)lbl_80560062 != 0) {
+        if ((unsigned char)gMp3ThreadRunning != 0) {
             ((void (*)(int, int))OSSleepTicks)(0,
                 (((*(volatile unsigned int *)0x800000F8) >> 2) / 1000) * 1000);
         }
@@ -940,7 +940,7 @@ void fn_802EAB28(void) {
             }
         }
         OSUnlockMutex(&lbl_805584A0);
-        if ((unsigned char)lbl_80560062 == 0) break;
+        if ((unsigned char)gMp3ThreadRunning == 0) break;
     }
     if (curNode != 0) fn_802E9BCC(curNode);
     lbl_80560063 = 1;
@@ -1048,7 +1048,7 @@ int fn_802EBD40(void) {
     register unsigned int *tb;
     register unsigned int multiplier;
     register int elapsed;
-    lbl_80560062 = 0;
+    gMp3ThreadRunning = 0;
     ((void (*)(char *, ...))Abend_Log)(base + 0x65C);
     elapsed = 0;
     multiplier = 0x10624DD3;
@@ -1156,7 +1156,7 @@ void initMp3Music(void)
   OSInitMutex(&lbl_805584A0);
   fn_802E9CF0();
   InitSDFileSystemHandle();
-  lbl_80560062 = 1;
+  gMp3ThreadRunning = 1;
   lbl_80560063 = 0;
   if (OSCreateThread(lbl_805584B8, fn_802EAB28, 0, lbl_805544A0 + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
