@@ -1740,12 +1740,12 @@ extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 i
 extern void uusbClose(void);
 
 
-extern void fn_80070820(void);
+extern void hcisuClose(void);
 extern void fn_8007079C(u16 *p_buf, u16 event);
 
 
 extern u32 fn_8009B0E0(void);
-extern void fn_80070820(void);
+extern void hcisuClose(void);
 
 
 extern void fn_80070844(void *p_msg);

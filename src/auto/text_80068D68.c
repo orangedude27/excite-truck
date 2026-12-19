@@ -5151,7 +5151,7 @@ void uusbClose(void) {
     GKI_enableRVL();
 }
 
-extern void fn_80070820(void);
+extern void hcisuClose(void);
 void fn_8007079C(u16 *p_buf, u16 event) {
     /* Stamp an HCI message with its event code, then hand the buffer to the
      * registered HCI-SU transport's send callback (interface +0xC); if no
@@ -5180,7 +5180,7 @@ void bte_hcisu_task(void) {
 extern u32 fn_8009B0E0(void);
 /* Close the registered BTE HCI transport interface (sHcisuIf) by invoking
  * its close callback, if one is registered. */
-void fn_80070820(void) {
+void hcisuClose(void) {
     if (sHcisuIf != NULL && sHcisuIf->close != NULL) {
         ((void (*)(void))sHcisuIf->close)();
     }
@@ -5330,7 +5330,7 @@ poll_check:
 void bteShutdownStack(s32 shutdownCallback) {
 #define gShutdownCallback lbl_8055DC74
 #define btPeriodicAlarm lbl_803C0A20
-#define closeHciTransport fn_80070820
+#define closeHciTransport hcisuClose
     /* Shut down the BTE/BTA stack: record the shutdown callback, cancel the periodic BTU alarm, close the HCI transport, and shut down GKI. */
     gShutdownCallback = shutdownCallback;
     OSCancelAlarm(&btPeriodicAlarm);

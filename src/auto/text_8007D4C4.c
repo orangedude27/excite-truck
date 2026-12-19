@@ -1607,7 +1607,7 @@ typedef enum {
 extern void DCInvalidateRange(const void* buf, u32 len);
 extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 ioctl, void (*callback)(void), void* callbackArg, s32 async);
 
-extern void fn_80070820(void);
+extern void hcisuClose(void);
 void fn_8007079C(u16 *p_buf, u16 event);
 
 
