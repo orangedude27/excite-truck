@@ -1349,11 +1349,11 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
     }
 }
 
-void fn_80010EF0(void);
+void resetHudList0(void);
 void fn_80010F08(void);
 void fn_80010F20(void);
 void clearAllHudLists(void) {
-#define ResetHudList_0 fn_80010EF0 /* clears the gHudList0 list */
+#define ResetHudList_0 resetHudList0 /* clears the gHudList0 list */
 #define ResetHudList_1 fn_80010F08 /* clears the gHudList1 list */
 #define ResetHudList_2 fn_80010F20 /* clears the lbl_803514A0 list */
     /* Empty all three HUD display lists: clear each list's entry count and
@@ -1400,7 +1400,7 @@ extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     }
 }
 #pragma scheduling off
-void fn_80010EF0(void) {
+void resetHudList0(void) {
     /* Clear the HUD display list at gHudList0: zero its entry count at
      * +0x288 and its active flag at +0x4. */
     s8 *list;
