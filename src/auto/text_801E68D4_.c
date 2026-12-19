@@ -102,7 +102,7 @@ extern char lbl_8055AEF8;
 extern float lbl_80562D78;
 extern float lbl_80562D7C;
 #pragma scheduling on
-void *createAnimPlayer(s32 arg0, s32 arg1, s32 arg2) {
+/* Create the "mranm" anim player: load the model's MRBN bone set (panic if absent), allocate and zero the 0x73C-byte player, and preset its per-frame transform slots. */ void *createAnimPlayer(s32 modelPath, s32 flag, s32 modelArg) {
     void *result;
     s32 handle;
     s32 *entry;
@@ -110,12 +110,12 @@ void *createAnimPlayer(s32 arg0, s32 arg1, s32 arg2) {
     float *src;
     u8 *base;
     s32 i;
-    float zero;
-    float one;
-    float initial;
+    float fOne;
+    float fZero;
+    float fInit;
 
-    result = (void *)arg0;
-    handle = mrModelCreateFromPath(arg0, arg2, 0);
+    result = (void *)modelPath;
+    handle = mrModelCreateFromPath(modelPath, modelArg, 0);
     entry = ((s32 *(*)(s32))findMRBNGroup)(handle);
     if (entry == 0) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80339A48, result);
@@ -123,43 +123,43 @@ void *createAnimPlayer(s32 arg0, s32 arg1, s32 arg2) {
     result = operatorNew(0x73C, (const char *)&lbl_8055AEF8);
     memset(result, 0, 0x73C);
     *(s32 *)((u8 *)result + 8) = fn_801E5990(entry);
-    initial = 0.0f;
+    fInit = 0.0f;
     *(s32 **)((u8 *)result + 4) = entry;
     *(s32 *)result = handle;
-    *(float *)((u8 *)result + 0x38) = initial;
+    *(float *)((u8 *)result + 0x38) = fInit;
     *(s32 *)((u8 *)result + 0x10) = 0;
     *(s32 *)((u8 *)result + 0x18) = 0;
     *(s32 *)((u8 *)result + 0x1C) = -1;
     *((u8 *)result + 0xD) = 0;
-    if (arg1 == 1) {
+    if (flag == 1) {
         *((u8 *)result + 0xD) = 1;
     }
-    one = 0.0f;
+    fZero = 0.0f;
     *(s32 *)((u8 *)result + 0x14) = 0;
     base = (u8 *)result;
-    zero = 1.0f;
+    fOne = 1.0f;
     dst = (float *)(base + 0x3C);
     *((u8 *)result + 0xC) = 0;
     src = (float *)(base + 0x53C);
     i = 0;
     while (i < *(s32 *)((u8 *)result + 8) + 1) {
-        dst[0] = one;
+        dst[0] = fZero;
         i++;
-        dst[1] = one;
-        dst[2] = one;
-        dst[3] = zero;
-        dst[4] = one;
-        dst[5] = one;
-        dst[6] = one;
-        dst[7] = zero;
-        dst[9] = one;
-        dst[8] = one;
+        dst[1] = fZero;
+        dst[2] = fZero;
+        dst[3] = fOne;
+        dst[4] = fZero;
+        dst[5] = fZero;
+        dst[6] = fZero;
+        dst[7] = fOne;
+        dst[9] = fZero;
+        dst[8] = fZero;
         dst += 10;
-        src[0] = one;
-        src[1] = one;
-        src[2] = one;
+        src[0] = fZero;
+        src[1] = fZero;
+        src[2] = fZero;
         src += 4;
-        *(float *)(base + 0x548) = zero;
+        *(float *)(base + 0x548) = fOne;
         base += 0x10;
     }
     return result;
