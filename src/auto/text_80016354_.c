@@ -238,11 +238,7 @@ void *getBaseDriver(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
  * table sBaseDrivers) keeps the index of its VehicleInfo at +0x4C, and getVehicleByIndex
  * turns such an index into the record (dynamic table first, then the fixed one). */
 void *getDriverVehicle(int index) {
-#define GetDriverByIndex  getBaseDriver /* DriverInfo *by index in the fixed table */
-#define GetVehicleByIndex getVehicleByIndex /* VehicleInfo *by index */
-    return (void *)GetVehicleByIndex(*(int *)((char *)GetDriverByIndex(index) + 0x4C));
-#undef GetVehicleByIndex
-#undef GetDriverByIndex
+    return (void *)getVehicleByIndex(*(int *)((char *)getBaseDriver(index) + 0x4C));
 }
 
 extern void *gBaseEntryCount;
