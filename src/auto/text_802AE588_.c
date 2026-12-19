@@ -1317,7 +1317,7 @@ extern int appendPointToBuffer(int, int);
 extern float getGroundHeightAndNormal(int, float, float);
 extern double lbl_80564B70;
 typedef union { double d; u32 u[2]; } Cvt802B;
-unsigned short appendPointToGlobalState(int point) {
+/* Append the 3-float point at `point` to the global point buffer owned by lbl_8055F974 and return the entry's u16 index. */ unsigned short appendPointToGlobalState(int point) {
     /* Append the 3-float point at `point` to the global object lbl_8055F974's
      * point array (appendPointToBuffer) and return the new entry's 16-bit index. */
     return appendPointToBuffer(lbl_8055F974, point);
