@@ -926,7 +926,7 @@ void fn_801290CC(void *arena, void *block) {
 
 extern char sLiteAllocatorUsageMsg[];
 #pragma scheduling invalid_target
-void fn_80129138(void *allocator) {
+void logLiteAllocatorUsage(void *allocator) {
     /* Log the lite allocator's usage ("using <used>K/<total>K"), converting
      * its byte counters at +8 and +0xC to KiB. */
     Abend_Log(sLiteAllocatorUsageMsg,
