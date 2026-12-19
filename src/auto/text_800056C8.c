@@ -1852,7 +1852,7 @@ void fn_800077E4(void *arg0) {
 }
 /* If the input object's 0x20 flag is clear, queue a value-0x20 one-shot override
  * for the current player (session + 0x1C). */
-void fn_80007848(void) {
+void queueKeepHiddenOverrideForPlayer(void) {
     void *session = lbl_8055D350;
     void *input = *(void **)((u8 *)session + 0x2C);
     if ((*(u32 *)((u8 *)input + 0x2C0) & 0x20) != 0) {
