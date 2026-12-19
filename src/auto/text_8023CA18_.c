@@ -24,7 +24,7 @@ extern char gSoundOptionsVTable[];
 void fn_8023CA50(void) {}
 
 extern char lbl_803414D0[];
-extern u8 lbl_8055F160;
+extern u8 optMusicEnabled;
 extern f32 lbl_8055F164;
 extern f32 gSpotterVolume;
 extern f32 lbl_8055F16C;
@@ -46,8 +46,8 @@ extern void SetSoundQuality(s32);
 #pragma readonly_strings off
 void initSoundOptions(void) {
     s32 zero = 0;
-    lbl_8055F160 = zero;
-    LoadBoolOptionValue(4, (s32 *)"music_enabled", &lbl_8055F160);
+    optMusicEnabled = zero;
+    LoadBoolOptionValue(4, (s32 *)"music_enabled", &optMusicEnabled);
     lbl_8055F164 = lbl_80563738;
     LoadFloatOption(4, "music_volume", &lbl_8055F164);
     gSpotterVolume = lbl_80563738;
@@ -153,7 +153,7 @@ void fn_8023CC84(char *arg0) {
     char *base = lbl_803414D0;
     fr.argStruct[0] = (s32)arg0;
     initSoundOptions();
-    if (lbl_8055F160 == 0) {
+    if (optMusicEnabled == 0) {
         lbl_8055F164 = lbl_8056373C;
     }
     p7c = base + 0x7C;
@@ -302,9 +302,9 @@ void fn_8023CC84(char *arg0) {
     if (runDescriptorUiFlow(fr.argStruct, -999, -999, 1, 0, lbl_804987A0[4], 8, 0x100) == -2) {
         fn_8023CBA4();
     }
-    lbl_8055F160 = (lbl_8055F164 > lbl_80563740) ? 1 : 0;
+    optMusicEnabled = (lbl_8055F164 > lbl_80563740) ? 1 : 0;
     setFloatOption(4, lbl_803414D0 + 0x10, lbl_8055F164);
-    setBoolOption(4, lbl_803414D0, lbl_8055F160);
+    setBoolOption(4, lbl_803414D0, optMusicEnabled);
     setFloatOption(4, lbl_803414D0 + 0x20, gSpotterVolume);
     setFloatOption(4, lbl_803414D0 + 0x40, gTireVolume);
     setFloatOption(4, lbl_803414D0 + 0x4C, gVideoVolume);
