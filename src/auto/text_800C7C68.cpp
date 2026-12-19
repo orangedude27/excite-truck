@@ -829,7 +829,7 @@ public:
 
 extern "C" int resourceManagerInit();
 extern "C" s32 releaseResourceSlot(void *);
-s32 fn_800B75C4(void);
+s32 vfFread(void);
 void fn_800C4BD0(void) __attribute__((noreturn));
 extern "C" void fn_80128668(void);
 inline void homebutton::gui::PaneManager::operator delete(void *p) {
@@ -2626,7 +2626,7 @@ extern "C" void* VFiPFFILE_p_fclose(void*);
 extern "C" void* VFiPFFILE_GetFileInfo(void*, void*);
 
 extern "C" s32 fn_800B1EB8(s32, s32, s32, s32, s32 *);
-extern "C" s32 fn_800B75C4(s32 buffer, s32 size, s32 count, s32 file);
+extern "C" s32 vfFread(s32 buffer, s32 size, s32 count, s32 file);
 
 
 extern "C" s32 vfSeekFile(void *, u32, s32);

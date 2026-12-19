@@ -879,7 +879,7 @@ public:
 
 extern "C" int resourceManagerInit();
 extern "C" s32 releaseResourceSlot(void *);
-s32 fn_800B75C4(void);
+s32 vfFread(void);
 void fn_800C4BD0(void) __attribute__((noreturn));
 extern "C" void fn_80128668(void);
 inline void homebutton::gui::PaneManager::operator delete(void *p) {
@@ -12317,7 +12317,7 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
 }
 
 extern "C" s32 fn_800B1EB8(s32, s32, s32, s32, s32 *);
-extern "C" s32 fn_800B75C4(s32 buffer, s32 size, s32 count, s32 file) {
+extern "C" s32 vfFread(s32 buffer, s32 size, s32 count, s32 file) {
     /* fread-style convenience wrapper: forwards to the locked file-read helper
        and returns the number of bytes actually read (its error code is ignored). */
     s32 bytesRead;
@@ -12563,9 +12563,9 @@ extern "C" s32 vfOpenFile(void) {
     return result;
 }
 
-/* Tail-call thunk: forwards to fn_800B75C4 with no arguments. */
+/* Tail-call thunk: forwards to vfFread with no arguments. */
 extern "C" void fn_800B7C60(void) {
-    fn_800B75C4();
+    vfFread();
 }
 
 extern "C" s32 vfSeekFileMasked(void) {
