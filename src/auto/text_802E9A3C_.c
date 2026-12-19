@@ -1287,7 +1287,7 @@ void fn_802EC1C0(float volume) {
 #pragma dont_inline reset
 #pragma pop
 /* Request an abort of the current MP3 track: set when the song changes, then
- * polled by fn_802EC1E4 until the stream thread clears it. */
+ * polled by waitForMp3Abort until the stream thread clears it. */
 void requestMp3Abort(void) {
     gMp3AbortRequested = 1;
 }
@@ -1295,7 +1295,7 @@ void requestMp3Abort(void) {
 extern void OSSleepTicks(unsigned long long);
 #pragma push
 #pragma dont_inline on
-void fn_802EC1E4(void) {
+void waitForMp3Abort(void) {
     register unsigned int *timebase;
     register int start;
     register unsigned int multiplier;

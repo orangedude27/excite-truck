@@ -70,7 +70,7 @@ extern void Abend_Log(const char *, ...);
 extern void requestMp3Abort(void);
 extern float lbl_80563400;
 extern void fn_802EC1C0();
-extern void fn_802EC1E4();
+extern void waitForMp3Abort();
 extern long clearTrackMusicRequest();
 extern long getTrackMusicSongCount(void);
 // Returns the "no song" sentinel (-1). Callers sometimes pass a mode argument (0/1/2), but this stub ignores it and always reports no song.
@@ -763,7 +763,7 @@ extern "C" void trackMusicShutdown(void) {
     class ReleaseableObject { public: virtual void release(long); };
     ((void (*)(float))fn_802EC1C0)(0.0f);
     clearTrackMusicRequest();
-    fn_802EC1E4();
+    waitForMp3Abort();
     if (gTrackMusicResource != 0) {
         ((ReleaseableObject *)gTrackMusicResource)->release(1);
     }
