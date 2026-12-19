@@ -276,7 +276,7 @@ test:
 #define gParticleTime     lbl_8055F738
 #define gAllowParticleAdd lbl_8055F73C
 
-void beginParticleUpdatePass(void) {
+/* Start a particle update pass: stamp this frame's game time and allow particle adds. */ void beginParticleUpdatePass(void) {
     /* Start a particle update pass: take this frame's time from the frame data
      * block (getGameTimeSeconds) and allow particle adds until the pass ends. */
     gParticleTime = getGameTimeSeconds();
