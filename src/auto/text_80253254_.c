@@ -1353,14 +1353,14 @@ __repair_addr = (char *)((char *)arg0 + 0xEC);
 void shutdownUiResources(void) {
     extern u8 sCurrentUiView;
     extern void runUIFallbackCleanup(void);
-    extern void fn_80252BC8(void);
+    extern void shutdownUiCameras(void);
     extern void shutdownUiStunPartEffect(void);
     extern void fn_801EFF70(void);
     extern void releaseCachedResources(void);
     extern void mrModelClearNameOverrides(void);
     if (sCurrentUiView != 0) {
         runUIFallbackCleanup();
-        fn_80252BC8();
+        shutdownUiCameras();
     }
     shutdownUiStunPartEffect();
     fn_801EFF70();

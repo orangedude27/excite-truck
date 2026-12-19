@@ -154,7 +154,7 @@ void fn_8025280C(void *arg0,f32 amount) {
 
 /* Reset the camera system: release the camera state pools and rewind the next
  * camera slot index to zero. */
-void fn_80252BC8(void) {
+void shutdownUiCameras(void) {
 #define FreeCameraPools destroyVehiclePools
 #define nextCameraSlot gNextUiCameraSlot
     FreeCameraPools();
