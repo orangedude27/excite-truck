@@ -291,7 +291,7 @@ s32 getStatBaseValueFieldAddr(s32 record) { return record + 0x14; }
 
 /* Address helper: returns a pointer to the field at offset +0x1C of `record`.
  * Called through casts by field accessors such as getStatCurrentValue / getStatCurrentValueInt. */
-s32 fn_8001BC20(s32 record) { return record + 0x1C; }
+s32 statCurrentValueFieldAddr(s32 record) { return record + 0x1C; }
 
 void setResourceOverrideField(void *record, s32 value) {
     /* Store an override value in the record's field at +0x1C and flag it present at +0x20. */
@@ -433,7 +433,7 @@ s32 getStatBaseValueFieldAddr(s32 arg0);
 /* Read the float field at offset 0x1C of a resource record, via its
  * address helper. */
 /* Read the current value (float) at offset 0x1C of a stat record via the record-address helper. */ f32 getStatCurrentValue(s32 record) {
-    return *(f32 *)((s32 (*)(s32))fn_8001BC20)(record);
+    return *(f32 *)((s32 (*)(s32))statCurrentValueFieldAddr)(record);
 }
 
 extern void setResourceOverrideField();
@@ -521,10 +521,10 @@ s32 getStatBaseValueInt(void) {
 }
 
 /* Read the 32-bit field at offset 0x1C of the surrounding object: the getter
-   fn_8001BC20 adds 0x1C to the object pointer still left in r3; dereference it. */
+   statCurrentValueFieldAddr adds 0x1C to the object pointer still left in r3; dereference it. */
 s32 getStatCurrentValueInt(void) {
     typedef s32 (*FieldGetter)(void);
-    return *(s32 *)((FieldGetter)fn_8001BC20)();
+    return *(s32 *)((FieldGetter)statCurrentValueFieldAddr)();
 }
 
 #pragma dont_inline reset
