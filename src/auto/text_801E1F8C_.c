@@ -138,11 +138,11 @@ void testQueryAgainstSolid(void *solid, E2640Query *query) {
 #pragma dont_inline reset
 
 void *loadSolbResource(void *);
-extern void *lbl_80339890[];
+extern void *sTrackSolName[];
 void fn_801E2188(void) {
     /* Static initializer: load the "track.sol" collision-group resource and cache
      * the resulting pointer as the primary collision group in primaryCollisionGroup. */
-    primaryCollisionGroup = loadSolbResource(&lbl_80339890[0]);
+    primaryCollisionGroup = loadSolbResource(&sTrackSolName[0]);
 }
 
 void fn_801E21B4(void *collisionGroup) {
