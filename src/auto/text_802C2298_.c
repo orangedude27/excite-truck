@@ -6,7 +6,7 @@ extern void MRModel_ReleaseModel(void *);
 extern char sBoatValFile[];
 extern char sBoatsKey;
 extern char sBoatKeyFmt;
-extern char lbl_8055CFE0;
+extern char sModelKey;
 extern char lbl_8055CFE8;
 extern float lbl_80564E90;
 extern float lbl_80564E94;
@@ -61,7 +61,7 @@ extern "C" void loadBoatModels(void) {
             *(int *)((char *)boatModelList + 4) = temp_r5 + 1;
             record = (struct BoatModel *)((char *)*(void **)boatModelList + temp_r5 * 0x14);
             record->modelId = mrModelCreateFromPath(
-                (int)((Entry *)entry)->create((void *)&lbl_8055CFE0, temp_r5, *(void **)boatModelList),
+                (int)((Entry *)entry)->create((void *)&sModelKey, temp_r5, *(void **)boatModelList),
                 0, 0);
             *(Vec3 *)record->position = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);
             record->angle = randFloatInRange(0, 0.0f, 10.0f);
