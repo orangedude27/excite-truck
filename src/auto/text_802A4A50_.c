@@ -156,7 +156,7 @@ void *fn_801E7E34(void);
 extern float fn_802C9A4C(float);
 extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
-extern void fn_801E5174(void *, float, float, float);
+extern void addBatchQuad(void *, float, float, float);
 extern void endPointBatch(void);
 extern void DrawList_RestoreNormalMode(void);
 extern f32 particleLog2Ten;
@@ -1019,7 +1019,7 @@ void fn_802A5CA4(void *arg0)
             off = 0;
             while (k < o->count) {
                 f32 *e = (f32 *)((char *)o->pts + off);
-                fn_801E5174(e, e[0], e[1], e[2]);
+                addBatchQuad(e, e[0], e[1], e[2]);
                 off += 0xC;
                 k++;
             }
@@ -1446,7 +1446,7 @@ extern float fn_802C9A4C(float);
 extern int DrawList_getCurrentMatrix(void);
 extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
-extern void fn_801E5174(void *, float, float, float);
+extern void addBatchQuad(void *, float, float, float);
 extern void endPointBatch(void);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
@@ -1467,7 +1467,7 @@ void drawRainParticles(void *system) {
             offset = 0;
             while (i < rain->count) {
                 f32 *position = (f32 *)((char *)rain->pts + offset);
-                fn_801E5174(position, position[0], position[1], position[2]);
+                addBatchQuad(position, position[0], position[1], position[2]);
                 offset += 0xC;
                 i++;
             }

@@ -121,7 +121,7 @@ extern f32 lbl_80562D44, lbl_80562D48;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801E5174(f32 x, f32 y, f32 z) {
+void addBatchQuad(f32 x, f32 y, f32 z) {
     Unk801E4E44Vertex *v0, *v1, *v2, *v3;
     f32 dx;
 
