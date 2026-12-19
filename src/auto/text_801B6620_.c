@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sDtorRecordGuardBlob;
-extern int lbl_8055E720;
+extern int sDtorRecordGuardWord;
 void fn_8000D838(void *);
 /* Register the static-destructor record at sDtorRecordGuardBlob and set its trailing word to 0xFFFF0000. */
 void initStaticDtorRecordGuard(void) {
     fn_8000D838(&sDtorRecordGuardBlob);
-    lbl_8055E720 = 0xFFFF0000;
+    sDtorRecordGuardWord = 0xFFFF0000;
 }
 
 #pragma force_active on
