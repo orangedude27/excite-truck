@@ -47,7 +47,7 @@ extern int pcmSampleBuffer;
 extern int pcmBufferSize;
 extern int pcmWritePos;
 extern char gMp3ThreadRunning;
-extern char lbl_80560063;
+extern char gMp3ThreadExited;
 extern char lbl_8034E95C[];
 extern char lbl_8034E980[];
 extern int KERNEL_GetTimeMs(void);
@@ -943,7 +943,7 @@ void fn_802EAB28(void) {
         if ((unsigned char)gMp3ThreadRunning == 0) break;
     }
     if (curNode != 0) fn_802E9BCC(curNode);
-    lbl_80560063 = 1;
+    gMp3ThreadExited = 1;
 }
 #pragma pop
 extern int pcmReadPos;
@@ -1053,7 +1053,7 @@ int fn_802EBD40(void) {
     elapsed = 0;
     multiplier = 0x10624DD3;
     tb = (unsigned int *)0x80000000;
-    while ((unsigned char)lbl_80560063 == 0) {
+    while ((unsigned char)gMp3ThreadExited == 0) {
         OSSleepTicks((unsigned int)(5 * ((*(unsigned int *)0x800000F8 >> 2) / 1000)));
         elapsed += 5;
         if (elapsed > 0x3E8) {
@@ -1073,7 +1073,7 @@ int fn_802EBE00(int request) {
 #define mp3WaitForAck fn_802EBD40
     /* Reset callback registered in initMp3Music: when the reset is actually on,
      * run the MP3 routine that waits for the stream to acknowledge
-     * (lbl_80560063), logging status and timing out after a few seconds. */
+     * (gMp3ThreadExited), logging status and timing out after a few seconds. */
     if (request == KERNEL_RESET_NOTIFY) {
         mp3WaitForAck();
     }
@@ -1157,7 +1157,7 @@ void initMp3Music(void)
   fn_802E9CF0();
   InitSDFileSystemHandle();
   gMp3ThreadRunning = 1;
-  lbl_80560063 = 0;
+  gMp3ThreadExited = 0;
   if (OSCreateThread(lbl_805584B8, fn_802EAB28, 0, lbl_805544A0 + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
     Abend_Panic(((char *) (&lbl_8034E260)) + 0x6E0);
