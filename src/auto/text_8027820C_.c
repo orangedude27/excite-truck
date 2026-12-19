@@ -134,102 +134,49 @@ extern double lbl_805640B0;
 #pragma push
 #pragma scheduling invalid_target
 extern char lbl_8055C660;
-void fn_80278360(const void *arg0)
-{
-  register unsigned char state;
-  int count;
-  int *base;
-  volatile int *dst;
-  volatile int *src;
-  int now;
-  int age;
-  int old;
-  int first;
-  int first_1;
-  int first_2;
-  int second;
-  int offset;
-  float f;
-  unsigned char temp;
-  state = *((volatile unsigned char *) (&cscriptRecording));
-  if (state == 0)
-  {
-    goto record;
-  }
-  first_1 = *((volatile int *) (&gCapturedKeyCount));
-  if (first_1 != 0)
-  {
-    goto record;
-  }
-  now = *((volatile int *) (&gFrameCount));
-  if (now > 10)
-  {
-    return;
-  }
-  if (temp == 0)
-  {
-    goto report_once;
-  }
-  count = *((volatile int *) (&gCapturedKeyCount));
-  if (count >= 2)
-  {
-    goto report_once;
-  }
-  if (count == 0)
-  {
-    goto report_once;
-  }
-  base = (int *) lbl_8055F5B0;
-  old = *((int *) ((((char *) base) + ((count - 1) * 0x38)) + 0x34));
-  age = gFrameCount - old;
-  if (age < 2)
-  {
-    return;
-  }
-  record:
-  src = (volatile int *) arg0;
+void fn_80278360(const void *arg0) {
+    struct Key {
+        int a[12];
+        float f;
+        int frame;
+    };
+    const int *src = (const int *)arg0;
+    struct Key *dst;
+    int count;
+    unsigned char rec = *(unsigned char *)&cscriptRecording;
 
-  count = *((volatile int *) (&gCapturedKeyCount));
-  base = (int *) (*((volatile int *) (&lbl_8055F5B0)));
-  offset = count * (0x38 & 0xFFFFFFFFFFFFFFFFu);
-  now = *((volatile int *) (&gFrameCount));
-  second = src[0x17];
-  first_1 = src[0x16];
-  *((volatile int *) (&gCapturedKeyCount)) = count + 1;
-  dst = (volatile int *) (((char *) base) + offset);
-  offset = src[0x18];
-  dst[13] = now;
-  now = src[0x19];
-  dst[0] = first_1;
-  first_2 = src[0x1A];
-  dst[1] = second;
-  second = src[0x1B];
-  dst[2] = offset;
-  offset = src[0x1C];
-  dst[3] = now;
-  now = src[0x1D];
-  dst[4] = first_2;
-  first = src[0x1E];
-  dst[5] = second;
-  second = src[0x1F];
-  dst[6] = offset;
-  offset = src[0x20];
-  dst[7] = now;
-  now = src[0x21];
-  dst[8] = first;
-  f = *((volatile float *) (((char *) src) + 0xBC));
-  dst[9] = second;
-  dst[10] = offset;
-  dst[11] = now;
-  *((volatile float *) (((char *) dst) + 0x30)) = f;
-  return;
-  report_once:
-  if (((((lbl_8055F5C9 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) == 0)
-  {
-    lbl_8055F5C9 = 1;
-    Abend_Log(&lbl_8055C660, lbl_803475D8);
-  }
-
+    if (rec && gCapturedKeyCount == 0 && gFrameCount > 10) {
+        return;
+    }
+    if (!rec || gCapturedKeyCount >= 2) {
+        goto report_once;
+    }
+    if (gCapturedKeyCount != 0) {
+        if (gFrameCount - ((struct Key *)lbl_8055F5B0)[gCapturedKeyCount - 1].frame < 2) {
+            return;
+        }
+    }
+    dst = &((struct Key *)lbl_8055F5B0)[gCapturedKeyCount++];
+    dst->frame = gFrameCount;
+    dst->a[0] = src[0x16];
+    dst->a[1] = src[0x17];
+    dst->a[2] = src[0x18];
+    dst->a[3] = src[0x19];
+    dst->a[4] = src[0x1A];
+    dst->a[5] = src[0x1B];
+    dst->a[6] = src[0x1C];
+    dst->a[7] = src[0x1D];
+    dst->a[8] = src[0x1E];
+    dst->a[9] = src[0x1F];
+    dst->a[10] = src[0x20];
+    dst->a[11] = src[0x21];
+    dst->f = *(const float *)((const char *)arg0 + 0xBC);
+    return;
+report_once:
+    if (!*(unsigned char *)&lbl_8055F5C9) {
+        *(unsigned char *)&lbl_8055F5C9 = 1;
+        Abend_Log(&lbl_8055C660, lbl_803475D8);
+    }
 }
 
 #pragma push
@@ -276,7 +223,7 @@ void fn_8027847C(void *arg0) {
         if (*(unsigned char *)&moviePlayingBack && gFrameCount!=lbl_8055F5C4) {
             lbl_8055F5C4=gFrameCount;
             frame=gFrameCount-playStartTick;
-            if (frame>=0 && frame<=playEndTick-playStartTick && playStartTick<=playEndTick && frame%2==0) {
+            if (!(frame<0 || frame>playEndTick-playStartTick || playStartTick>playEndTick || frame%2!=0)) {
                 Abend_Log(base+0xa8,frame);
                 boundedSprintf(buffer,256,base+0xd0,sPendingMovieName,frame/2);
                 gxSetTileGrid(2,2,1);
