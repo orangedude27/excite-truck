@@ -163,30 +163,24 @@ void resetCarPoseAndInitCameraFields(void *object) {
 
 #pragma opt_propagation off
 void initCameraFields(void *arg0) {
-    float zero;
-    float one;
-    void *tmp;
     *(int *)((char *)arg0 + 0x2778) = 4;
-    tmp = KERNEL_GetTimeMs();
-    zero = sZeroConst;
-    one = sOneConst;
-    *(void **)((char *)arg0 + 0x277C) = tmp;
-    *(float *)((char *)arg0 + 0x273C) = one;
-    *(float *)((char *)arg0 + 0x2738) = one;
+    *(void **)((char *)arg0 + 0x277C) = KERNEL_GetTimeMs();
+    *(float *)((char *)arg0 + 0x273C) = 1.0f;
+    *(float *)((char *)arg0 + 0x2738) = 1.0f;
     *(int *)((char *)arg0 + 0x2704) = 0;
-    *(float *)((char *)arg0 + 0x272C) = zero;
-    *(float *)((char *)arg0 + 0x2730) = zero;
-    *(float *)((char *)arg0 + 0x2734) = zero;
-    *(float *)((char *)arg0 + 0x2708) = zero;
-    *(float *)((char *)arg0 + 0x270C) = zero;
-    *(float *)((char *)arg0 + 0x2710) = zero;
-    *(float *)((char *)arg0 + 0x2714) = zero;
-    *(float *)((char *)arg0 + 0x2718) = zero;
-    *(float *)((char *)arg0 + 0x271C) = zero;
-    *(float *)((char *)arg0 + 0x2720) = zero;
-    *(float *)((char *)arg0 + 0x2724) = zero;
-    *(float *)((char *)arg0 + 0x2728) = zero;
-    memset(*(void **)((char *)arg0 + 0x2700), 0);
+    *(float *)((char *)arg0 + 0x272C) = 0.0f;
+    *(float *)((char *)arg0 + 0x2730) = 0.0f;
+    *(float *)((char *)arg0 + 0x2734) = 0.0f;
+    *(float *)((char *)arg0 + 0x2708) = 0.0f;
+    *(float *)((char *)arg0 + 0x270C) = 0.0f;
+    *(float *)((char *)arg0 + 0x2710) = 0.0f;
+    *(float *)((char *)arg0 + 0x2714) = 0.0f;
+    *(float *)((char *)arg0 + 0x2718) = 0.0f;
+    *(float *)((char *)arg0 + 0x271C) = 0.0f;
+    *(float *)((char *)arg0 + 0x2720) = 0.0f;
+    *(float *)((char *)arg0 + 0x2724) = 0.0f;
+    *(float *)((char *)arg0 + 0x2728) = 0.0f;
+    memset(*(void **)((char *)arg0 + 0x2700), 0, 0xE7);
     if (*(unsigned char *)((char *)arg0 + 0x2740))
         fn_801A67B0(arg0);
 }
