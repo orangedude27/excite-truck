@@ -1517,10 +1517,10 @@ fail_main:
 // Forwards the incoming argument registers to the VFiPFPATH iterator in findVFiPDirectoryEntry and
 // returns its two result words through out1/out2 (a-f are deliberate garbage forwarders).
 extern "C" void forwardVFiPDirectoryEntryArgs(void) {
-    s32 out1;
-    s32 out2;
-    s32 a, b, c, d, e, f;
-    ((void (*)(s32, s32, s32, s32, s32, s32, void *, void *))findVFiPDirectoryEntry)(a, b, c, d, e, f, &out1, &out2);
+    /* Forwards the caller's incoming argument registers to findVFiPDirectoryEntry, returning its two result words via stack output pointers. */
+    s32 outValue, outIndex;
+    s32 dir, entryInfo, entryName, readArg0, readArg1, readArg2;
+    ((s32 (*)(s32, s32, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(dir, entryInfo, entryName, readArg0, readArg1, readArg2, &outValue, &outIndex);
 }
 
 extern "C" s32 fatSectorToPhysicalAddress(s32, s32, s32, s32);
