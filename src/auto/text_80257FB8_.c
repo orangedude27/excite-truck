@@ -67,7 +67,7 @@ void updateChallengeProgressUI(void) {
 extern int getActiveWindowMenuIndex(void);
 extern int gSavedMenuIndex;
 /* Cache the active UI window's menu index (getActiveWindowMenuIndex) into the global at gSavedMenuIndex. */
-int fn_80258104(void) {
+int saveActiveWindowMenuIndex(void) {
     gSavedMenuIndex = getActiveWindowMenuIndex();
     return 0;
 }
