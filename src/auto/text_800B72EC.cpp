@@ -913,7 +913,7 @@ extern "C" s32 vfComputeFatGeometry(void *arg0);
 extern "C" s32 vfComputeFatGeometry(void *);
 extern "C" s32 isValidBootSector(void *);
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1);
+extern "C" s32 vfParseBootSector(register void *arg0, void *arg1);
 
 /* ---------------------------------------------------------------------
  * The FSInfo sector of a FAT32 volume - the sector right after the boot
@@ -12041,18 +12041,24 @@ extern "C" void fn_800C776C(void *obj, s32 value) {
     ((u32 *)obj)[0x24 / 4] = (u32)value;
 }
 
-#pragma opt_lifetimes reset
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_800C7774(u8 *self)
 {
     const char *file = (const char *)lbl_8031D840;
     char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
-    char *p = start;
-    s32 len1 = 0;
+    char *p;
+    s32 len1;
     s32 len2;
     s32 count;
     s32 i;
     u8 *q;
     void *buf;
+
+    len1 = 0;
+    p = start;
 
     while (*p != 0) {
         if (*p == ',') break;
@@ -12094,6 +12100,7 @@ extern "C" void fn_800C7774(u8 *self)
     *(s32 *)(self + 8) = count;
     *(s32 *)(self + 0xC) = count * 3;
 }
+#pragma pop
 extern "C" void parseQuotedFieldTable(void *obj) {
     /* Parse a quoted UTF-16 string in place and store pointers to each quoted field
      * into a 7-column by 6-row table embedded in the context object. */
@@ -12973,7 +12980,7 @@ extern "C" s32 closeVolumeDevice(void *volume);
 
 extern "C" s32 openDeviceForMount(void *);
 extern "C" s32 getDeviceInfo(s32, void *);
-extern "C" s32 fn_800A5AE4(void *, void *);
+extern "C" s32 vfParseBootSector(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
 /* What getDeviceInfo reads off a device: five words copied straight out of it,
  * of which the mount uses the last two. */

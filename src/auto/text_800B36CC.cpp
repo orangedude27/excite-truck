@@ -1029,7 +1029,7 @@ extern "C" s32 vfComputeFatGeometry(void *arg0) {
 extern "C" s32 vfComputeFatGeometry(void *);
 extern "C" s32 isValidBootSector(void *);
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
+extern "C" s32 vfParseBootSector(register void *arg0, void *arg1)
 {
   s32 var_r30 = 0;
   u16 temp;
@@ -10034,8 +10034,10 @@ s32 var_r29_2;
 u32 temp_r4;
 u16 temp_r29;
 u16 var_r31_2;
+u16 var_r3_3;
 u32 var_r4;
 u32 var_r3;
+u32 result_r0;
 u32 temp_r6;
 
 var_r0 = copy[0];
@@ -10080,10 +10082,11 @@ temp_r6 = frame.sp2C;
 if (temp_r6 > 0x20A) {
 var_r31_2 = 0;
 } else {
-var_r0 = 0;
-s32 *data = (s32 *)frame.sp20;
+s32 *data;
+data = (s32 *)frame.sp20;
 var_r4 = *(u16 *)((u8 *)data + temp_r6);
 frame.sp2C = temp_r6 + 2;
+var_r0 = 0;
 if ((var_r4 >= 0x61) && (var_r4 <= 0x7A)) {
 var_r0 = 1;
 }
@@ -10119,11 +10122,11 @@ var_r3_2 = 0;
 if (((u16)var_r29_2 >= 0x61) && ((u16)var_r29_2 <= 0x7A)) {
 var_r3_2 = 1;
 }
+var_r3_3 = (u16)var_r29_2;
 if (var_r3_2 != 0) {
-var_r31_2 = (u16)var_r29_2 - 0x20;
-} else {
-var_r31_2 = (u16)var_r29_2;
+var_r3_3 -= 0x20;
 }
+var_r31_2 = var_r3_3;
 }
 }
 u16 r5v = VFiPFPATH_readNextChar(frame.sp10, arg2);
@@ -26745,7 +26748,7 @@ done:
 
 extern "C" s32 openDeviceForMount(void *);
 extern "C" s32 getDeviceInfo(s32, void *);
-extern "C" s32 fn_800A5AE4(void *, void *);
+extern "C" s32 vfParseBootSector(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
 /* What getDeviceInfo reads off a device: five words copied straight out of it,
  * of which the mount uses the last two. */
@@ -26824,7 +26827,7 @@ struct VFiPFDeviceInfo {
         processDeviceRequest(VF_VOL_DEVICE(p), 0);
         return result;
     }
-    if (fn_800A5AE4(object, page->buffer)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return 7; }
+    if (vfParseBootSector(object, page->buffer)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return 7; }
     VF_VOL_FREE_CLUSTERS(p) = -1;
     VF_VOL_NEXT_CLUSTER(p) = -1;
     if (VF_VOL_FAT_TYPE(p) == VF_FAT_TYPE_32) {

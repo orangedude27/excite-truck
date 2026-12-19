@@ -1037,7 +1037,7 @@ extern "C" s32 isValidBootSector(void *);
 #define VF_BPB_LE16(b, off, aoff) ((((u32)((b) + (off))) & 1) ? (u16)((b)[off] | ((b)[(off) + 1] << 8)) : (u16)(((*(u16 *)((b) + (aoff)) >> 8) & 0xFF) | ((*(u16 *)((b) + (aoff)) & 0xFF) << 8)))
 #define VF_BPB_LE32(p) ((*(u32 *)(p) >> 24) | ((*(u32 *)(p) >> 8) & 0xFF00) | ((*(u32 *)(p) << 8) & 0xFF0000) | (*(u32 *)(p) << 24))
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800A5AE4(void *arg0, void *arg1)
+extern "C" s32 vfParseBootSector(void *arg0, void *arg1)
 {
   u32 totSec16;
   s32 err = 0;
@@ -8823,7 +8823,7 @@ done:
 }
 extern "C" s32 openDeviceForMount(void *);
 extern "C" s32 getDeviceInfo(s32, void *);
-extern "C" s32 fn_800A5AE4(void *, void *);
+extern "C" s32 vfParseBootSector(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
 /* What getDeviceInfo reads off a device: five words copied straight out of it,
  * of which the mount uses the last two. */
@@ -8902,7 +8902,7 @@ struct VFiPFDeviceInfo {
         processDeviceRequest(VF_VOL_DEVICE(p), 0);
         return result;
     }
-    if (fn_800A5AE4(object, page->buffer)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return 7; }
+    if (vfParseBootSector(object, page->buffer)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return 7; }
     VF_VOL_FREE_CLUSTERS(p) = -1;
     VF_VOL_NEXT_CLUSTER(p) = -1;
     if (VF_VOL_FAT_TYPE(p) == VF_FAT_TYPE_32) {

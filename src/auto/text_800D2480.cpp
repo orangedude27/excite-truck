@@ -906,7 +906,7 @@ extern "C" s32 vfComputeFatGeometry(void *arg0);
 extern "C" s32 vfComputeFatGeometry(void *);
 extern "C" s32 isValidBootSector(void *);
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1);
+extern "C" s32 vfParseBootSector(register void *arg0, void *arg1);
 
 /* ---------------------------------------------------------------------
  * The FSInfo sector of a FAT32 volume - the sector right after the boot
@@ -6189,7 +6189,7 @@ extern "C" s32 closeVolumeDevice(void *volume);
 
 extern "C" s32 openDeviceForMount(void *);
 extern "C" s32 getDeviceInfo(s32, void *);
-extern "C" s32 fn_800A5AE4(void *, void *);
+extern "C" s32 vfParseBootSector(void *, void *);
 extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *, void *, u32 *, u32 *);
 /* What getDeviceInfo reads off a device: five words copied straight out of it,
  * of which the mount uses the last two. */
