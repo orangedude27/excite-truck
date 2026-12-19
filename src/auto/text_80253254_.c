@@ -90,7 +90,7 @@ void fn_80253258(void)
   v1[0] = 0.0f;
   v1[1] = 250.0f;
   v1[2] = -150.0f;
-  v2[0] = v1[0] * (-1.0f);
+  v2[0] = (-1.0f) * v1[0];
   v2[1] = v1[1] * ((0, -1.0f));
   v2[2] = v1[2] * ((0, -1.0f));
   PSVECNormalize(v2, v2);
@@ -103,8 +103,6 @@ void resetUiCarObject(void *arg0) {
         int val;
     };
     extern void *memset(void *, int, unsigned long);
-    extern float lbl_80563A04;
-    extern float lbl_80563A14;
 
     *(unsigned char *)((char *)arg0 + 0x0) = 0;
     *(int *)((char *)arg0 + 0x14) = -1;
@@ -114,95 +112,90 @@ void resetUiCarObject(void *arg0) {
     *(unsigned char *)((char *)arg0 + 0x400) = 0;
     memset((char *)arg0 + 0x28, 0, 0x3D8);
 
-    {
-        float zero = lbl_80563A04;
-        float one = lbl_80563A14;
+    ((struct Struct_802532BC_Offset28 *)arg0)->val = -1;
 
-        ((struct Struct_802532BC_Offset28 *)arg0)->val = -1;
+    *(float *)((char *)arg0 + 0x598) = 1.0f;
+    *(float *)((char *)arg0 + 0x59C) = 0.0f;
+    *(float *)((char *)arg0 + 0x5A0) = 0.0f;
+    *(float *)((char *)arg0 + 0x5A4) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x598) = one;
-        *(float *)((char *)arg0 + 0x59C) = zero;
-        *(float *)((char *)arg0 + 0x5A0) = zero;
-        *(float *)((char *)arg0 + 0x5A4) = zero;
+    *(float *)((char *)arg0 + 0x5A8) = 1.0f;
+    *(float *)((char *)arg0 + 0x5AC) = 0.0f;
+    *(float *)((char *)arg0 + 0x5B0) = 0.0f;
+    *(float *)((char *)arg0 + 0x5B4) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x5A8) = one;
-        *(float *)((char *)arg0 + 0x5AC) = zero;
-        *(float *)((char *)arg0 + 0x5B0) = zero;
-        *(float *)((char *)arg0 + 0x5B4) = zero;
+    *(float *)((char *)arg0 + 0x5B8) = 1.0f;
+    *(float *)((char *)arg0 + 0x5BC) = 0.0f;
+    *(float *)((char *)arg0 + 0x5C0) = 0.0f;
+    *(float *)((char *)arg0 + 0x5C4) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x5B8) = one;
-        *(float *)((char *)arg0 + 0x5BC) = zero;
-        *(float *)((char *)arg0 + 0x5C0) = zero;
-        *(float *)((char *)arg0 + 0x5C4) = zero;
+    *(float *)((char *)arg0 + 0x5D8) = 1.0f;
+    *(float *)((char *)arg0 + 0x5DC) = 0.0f;
+    *(float *)((char *)arg0 + 0x5E0) = 0.0f;
+    *(float *)((char *)arg0 + 0x5E4) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x5D8) = one;
-        *(float *)((char *)arg0 + 0x5DC) = zero;
-        *(float *)((char *)arg0 + 0x5E0) = zero;
-        *(float *)((char *)arg0 + 0x5E4) = zero;
+    *(float *)((char *)arg0 + 0x5E8) = 1.0f;
+    *(float *)((char *)arg0 + 0x5EC) = 0.0f;
+    *(float *)((char *)arg0 + 0x5F0) = 0.0f;
+    *(float *)((char *)arg0 + 0x5F4) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x5E8) = one;
-        *(float *)((char *)arg0 + 0x5EC) = zero;
-        *(float *)((char *)arg0 + 0x5F0) = zero;
-        *(float *)((char *)arg0 + 0x5F4) = zero;
+    *(float *)((char *)arg0 + 0x5F8) = 1.0f;
+    *(float *)((char *)arg0 + 0x5FC) = 0.0f;
+    *(float *)((char *)arg0 + 0x600) = 0.0f;
+    *(float *)((char *)arg0 + 0x604) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x5F8) = one;
-        *(float *)((char *)arg0 + 0x5FC) = zero;
-        *(float *)((char *)arg0 + 0x600) = zero;
-        *(float *)((char *)arg0 + 0x604) = zero;
+    *(float *)((char *)arg0 + 0x608) = 1.0f;
+    *(float *)((char *)arg0 + 0x60C) = 0.0f;
+    *(float *)((char *)arg0 + 0x610) = 0.0f;
+    *(float *)((char *)arg0 + 0x614) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x608) = one;
-        *(float *)((char *)arg0 + 0x60C) = zero;
-        *(float *)((char *)arg0 + 0x610) = zero;
-        *(float *)((char *)arg0 + 0x614) = zero;
+    *(float *)((char *)arg0 + 0x618) = 1.0f;
+    *(float *)((char *)arg0 + 0x61C) = 0.0f;
+    *(float *)((char *)arg0 + 0x620) = 0.0f;
+    *(float *)((char *)arg0 + 0x624) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x618) = one;
-        *(float *)((char *)arg0 + 0x61C) = zero;
-        *(float *)((char *)arg0 + 0x620) = zero;
-        *(float *)((char *)arg0 + 0x624) = zero;
+    *(float *)((char *)arg0 + 0x628) = 1.0f;
+    *(float *)((char *)arg0 + 0x62C) = 0.0f;
+    *(float *)((char *)arg0 + 0x630) = 0.0f;
+    *(float *)((char *)arg0 + 0x634) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x628) = one;
-        *(float *)((char *)arg0 + 0x62C) = zero;
-        *(float *)((char *)arg0 + 0x630) = zero;
-        *(float *)((char *)arg0 + 0x634) = zero;
+    *(float *)((char *)arg0 + 0x638) = 1.0f;
+    *(float *)((char *)arg0 + 0x63C) = 0.0f;
+    *(float *)((char *)arg0 + 0x640) = 0.0f;
+    *(float *)((char *)arg0 + 0x644) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x638) = one;
-        *(float *)((char *)arg0 + 0x63C) = zero;
-        *(float *)((char *)arg0 + 0x640) = zero;
-        *(float *)((char *)arg0 + 0x644) = zero;
+    *(float *)((char *)arg0 + 0x648) = 1.0f;
+    *(float *)((char *)arg0 + 0x64C) = 0.0f;
+    *(float *)((char *)arg0 + 0x650) = 0.0f;
+    *(float *)((char *)arg0 + 0x654) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x648) = one;
-        *(float *)((char *)arg0 + 0x64C) = zero;
-        *(float *)((char *)arg0 + 0x650) = zero;
-        *(float *)((char *)arg0 + 0x654) = zero;
+    *(float *)((char *)arg0 + 0x658) = 1.0f;
+    *(float *)((char *)arg0 + 0x65C) = 0.0f;
+    *(float *)((char *)arg0 + 0x660) = 0.0f;
+    *(float *)((char *)arg0 + 0x664) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x658) = one;
-        *(float *)((char *)arg0 + 0x65C) = zero;
-        *(float *)((char *)arg0 + 0x660) = zero;
-        *(float *)((char *)arg0 + 0x664) = zero;
+    *(float *)((char *)arg0 + 0x668) = 1.0f;
+    *(float *)((char *)arg0 + 0x66C) = 0.0f;
+    *(float *)((char *)arg0 + 0x670) = 0.0f;
+    *(float *)((char *)arg0 + 0x674) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x668) = one;
-        *(float *)((char *)arg0 + 0x66C) = zero;
-        *(float *)((char *)arg0 + 0x670) = zero;
-        *(float *)((char *)arg0 + 0x674) = zero;
+    *(float *)((char *)arg0 + 0x678) = 1.0f;
+    *(float *)((char *)arg0 + 0x67C) = 0.0f;
+    *(float *)((char *)arg0 + 0x680) = 0.0f;
+    *(float *)((char *)arg0 + 0x684) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x678) = one;
-        *(float *)((char *)arg0 + 0x67C) = zero;
-        *(float *)((char *)arg0 + 0x680) = zero;
-        *(float *)((char *)arg0 + 0x684) = zero;
+    *(float *)((char *)arg0 + 0x688) = 1.0f;
+    *(float *)((char *)arg0 + 0x68C) = 0.0f;
+    *(float *)((char *)arg0 + 0x690) = 0.0f;
+    *(float *)((char *)arg0 + 0x694) = 0.0f;
 
-        *(float *)((char *)arg0 + 0x688) = one;
-        *(float *)((char *)arg0 + 0x68C) = zero;
-        *(float *)((char *)arg0 + 0x690) = zero;
-        *(float *)((char *)arg0 + 0x694) = zero;
-
-        *(float *)((char *)arg0 + 0x420) = zero;
-        *(float *)((char *)arg0 + 0x424) = zero;
-        *(float *)((char *)arg0 + 0x428) = zero;
-    }
+    *(float *)((char *)arg0 + 0x420) = 0.0f;
+    *(float *)((char *)arg0 + 0x424) = 0.0f;
+    *(float *)((char *)arg0 + 0x428) = 0.0f;
 
     memset((char *)arg0 + 0x45C, 0, 0x138);
 
-    *(float *)((char *)arg0 + 0x594) = lbl_80563A04;
+    *(float *)((char *)arg0 + 0x594) = 0.0f;
 }
 #pragma scheduling invalid_target
 /* Initializes a wheel buffer object: sets up base state, captures a timing value, and creates front/rear wheel buffers. */
@@ -300,7 +293,7 @@ extern "C" void fn_80253510(void *arg0, unsigned char *arg1) {
 
     labels = gStringPool;
     format = lbl_8055C128;
-    boundedSprintf(stack.sp38, 0x100, format, arg1);
+    do { boundedSprintf(stack.sp38, 0x100, format, arg1); } while (0);
     var_r4 = arg1;
     var_r6 = (unsigned char *)arg0 + 0x400;
     var_r5 = 0x20;
