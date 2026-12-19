@@ -221,27 +221,27 @@ extern "C" void fn_8012A46C(void *data, const char *label) {
 #pragma pool_strings off
 #pragma readonly_strings off
 #pragma pool_data on
-extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
+/* CRC-check one TOC entry's extracted data: point its header at base+offset-8 ("toc fixup"), return 1 on a match (set RES_ENTRY_LOADED, or panic if already loaded) and log a crc failure otherwise. */ extern "C" s32 verifyResEntryCrc(void *name, s32 index, void *entryObj, void *base) {
     register char *buffer;
     s32 result;
 
-    buffer = (char *)arg3 + *(s32 *)((char *)arg2 + 0x2C) - 8;
-    *(void **)((char *)arg2 + 0x3C) = buffer;
+    buffer = (char *)base + *(s32 *)((char *)entryObj + 0x2C) - 8;
+    *(void **)((char *)entryObj + 0x3C) = buffer;
     fn_8012A46C(buffer + 8, "toc fixup");
-    result = (u32)__cntlzw((u32)*(s32 *)((char *)arg2 + 0x30) -
-                           (u32)computeCRC32((char *)*(void **)((char *)arg2 + 0x3C) + 8,
-                                            *(s32 *)((char *)arg2 + 0x28))) >> 5;
+    result = (u32)__cntlzw((u32)*(s32 *)((char *)entryObj + 0x30) -
+                           (u32)computeCRC32((char *)*(void **)((char *)entryObj + 0x3C) + 8,
+                                            *(s32 *)((char *)entryObj + 0x28))) >> 5;
     if (result) {
-        if (*(u32 *)((char *)arg2 + 0x34) & 8) {
+        if (*(u32 *)((char *)entryObj + 0x34) & 8) {
             Abend_Log("*************************************");
             Abend_Log("** DID YOU KNOW? Only non-resident **");
             Abend_Log("**   resources may be extracted!   **");
             Abend_Log("*************************************");
-            Abend_Panic("%s[%d]/%s was already resident!", arg0, arg1, arg2);
+            Abend_Panic("%s[%d]/%s was already resident!", name, index, entryObj);
         }
-        *(u32 *)((char *)arg2 + 0x34) |= 8;
+        *(u32 *)((char *)entryObj + 0x34) |= 8;
     } else {
-        Abend_Log("res: crc failure on %s[%d]/%s", arg0, arg1, arg2);
+        Abend_Log("res: crc failure on %s[%d]/%s", name, index, entryObj);
     }
     return result;
 }
