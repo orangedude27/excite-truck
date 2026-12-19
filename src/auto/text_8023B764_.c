@@ -41,7 +41,7 @@ extern void setupVehicleIds(void *, void *, s32, s32);
 extern void buildReversedEntryPairs(s32 *, s32, void *);
 extern void setupRaceEntryState(void *, s32 *);
 extern s32 isWidescreenMode(void);
-extern void fn_802CED50(s32, s32, s32, s32);
+extern void setScreenCaptureRect(s32, s32, s32, s32);
 extern const char lbl_80341308[];
 /* Queries the "mirror_mode" setting for the given key/index through the
  * resource lookup in Difficulty_ReadBool; returns nonzero when it is enabled. */
@@ -51,7 +51,7 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Submit the event screen's GX region (640-wide pixel x/y/width/height, widescreen-dependent) to fn_802CED50. */ void submitEventScreenRect(void) {
+/* Submit the event screen's GX region (640-wide pixel x/y/width/height, widescreen-dependent) to setScreenCaptureRect. */ void submitEventScreenRect(void) {
     /* Compute a horizontal scissor/rect region and submit it; values depend on isWidescreenMode(). */
     s32 leftEdge;
     s32 rightEdge;
@@ -62,7 +62,7 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
         leftEdge = 0x136;
         rightEdge = 0x1BC;
     }
-    fn_802CED50((leftEdge * 0x280) / 512, 0x188, ((rightEdge - leftEdge) * 0x280) / 512, 0x1F);
+    setScreenCaptureRect((leftEdge * 0x280) / 512, 0x188, ((rightEdge - leftEdge) * 0x280) / 512, 0x1F);
 }
 #pragma scheduling on
 #pragma dont_inline reset

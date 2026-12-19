@@ -386,7 +386,7 @@ void gxDrawDoneCallback(void) {
 #pragma scheduling 750
 #pragma push
 #pragma scheduling generic
-void fn_802CED50(int arg0, int arg1, int arg2, int arg3) {
+void setScreenCaptureRect(int arg0, int arg1, int arg2, int arg3) {
     unsigned char *state = gScreenCaptureBuf;
     *(int *)(state + 4) = arg0;
     *(int *)(state + 8) = arg1;
