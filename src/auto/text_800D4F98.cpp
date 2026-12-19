@@ -273,7 +273,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
 extern "C" u32 fn_800A4C04(u8 *);
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
-extern "C" s32 fn_800A4D74(void *, u32);
+extern "C" s32 getStrPosForm(void *, u32);
 extern "C" s16 parseNumericPathToken(void *, u32, u32);
 extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
@@ -2303,7 +2303,7 @@ extern "C" u8 lbl_80559231;
 extern "C" s32 isReservedName(s32 name);
 
 
-extern "C" s32 fn_800A4D74(void *, u32);
+extern "C" s32 getStrPosForm(void *, u32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
@@ -6383,7 +6383,7 @@ extern "C" s32 getStrPosCode(void *arg0);
 extern "C" void setPathLocalStr(void *path, void *name);
 
 
-extern "C" s32 fn_800A4D74(void *pathName, u32 selector);
+extern "C" s32 getStrPosForm(void *pathName, u32 selector);
 
 
 extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused);

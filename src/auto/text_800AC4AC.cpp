@@ -273,7 +273,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
 extern "C" u32 fn_800A4C04(u8 *);
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
-extern "C" s32 fn_800A4D74(void *, u32);
+extern "C" s32 getStrPosForm(void *, u32);
 extern "C" s16 parseNumericPathToken(void *, u32, u32);
 extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
@@ -4738,9 +4738,9 @@ struct VFiPFDirEntry {
             return result;
         }
         if ((u32)getStrPosCode((void *)name) == 1U) {
-            ((s32 (*)(void *, s32))VFiPFPATH_transformInUnicode)(entry, fn_800A4D74((void *)name, 1));
+            ((s32 (*)(void *, s32))VFiPFPATH_transformInUnicode)(entry, getStrPosForm((void *)name, 1));
         } else {
-            ((void (*)(void *, void *))strCopyWide)(entry, (void *)(u32)fn_800A4D74((void *)name, 1));
+            ((void (*)(void *, void *))strCopyWide)(entry, (void *)(u32)getStrPosForm((void *)name, 1));
         }
     } else {
         ent->first = 0; /* nothing was parsed out of the name */
@@ -4864,7 +4864,7 @@ extern "C" void fn_800B36C4(s32, s32, s32);
             if (charCount > 0xFF)
                 return 1;
             VFiPFPATH_transformFromUnicodeToNormal((u16 *)frame.unicodeName,
-                (u16 *)fn_800A4D74(frame.pathDir, 1));
+                (u16 *)getStrPosForm(frame.pathDir, 1));
         }
     }
     setPathLocalStr(frame.pathDir, frame.unicodeName);
@@ -5942,7 +5942,7 @@ extern "C" u8 lbl_80559231;
 extern "C" s32 isReservedName(s32 name);
 
 
-extern "C" s32 fn_800A4D74(void *, u32);
+extern "C" s32 getStrPosForm(void *, u32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
@@ -9315,7 +9315,7 @@ extern "C" s32 getStrPosCode(void *arg0);
 extern "C" void setPathLocalStr(void *path, void *name);
 
 
-extern "C" s32 fn_800A4D74(void *pathName, u32 selector);
+extern "C" s32 getStrPosForm(void *pathName, u32 selector);
 
 
 extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused);

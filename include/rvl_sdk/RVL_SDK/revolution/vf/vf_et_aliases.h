@@ -12,7 +12,7 @@
 #define VFiPFCODE_Divide_Width divideWidth
 #define VFiPF_GET_LE_U16 fn_800A4C04
 #define VFiPFSTR_GetCodeMode getStrPosCode
-#define VFiPFSTR_GetStrPos fn_800A4D74
+#define VFiPFSTR_GetStrPos getStrPosForm
 #define VFiPFSTR_StrLen fn_800A4F08
 #define VFiPFENT_LoadShortNameFromBuf VFiPFENT_LoadEntryShortName
 #define VFiPFENT_ITER_IteratorInitialize VFiPFENT_ITER_Initialize
