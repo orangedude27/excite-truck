@@ -2025,7 +2025,7 @@ extern s32 lbl_8055E848;
 extern int atoi(const char *);
 extern char sDebugPosFlag;
 extern char lbl_8055E83D;
-extern Vec lbl_80438250;
+extern Vec savedDebugPosition;
 #ifndef UNK_80437D88_DEFINED
 #define UNK_80437D88_DEFINED
 typedef struct Unk_80437D88 {
@@ -2134,7 +2134,7 @@ void (*fn_801C7944(void))(void) {
 void saveDebugReferencePosition(void) {
     /* Copy the debug reference position into the saved debug position slot. */
     Vec *src = &lbl_80438268;
-    Vec *dst = &lbl_80438250;
+    Vec *dst = &savedDebugPosition;
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
