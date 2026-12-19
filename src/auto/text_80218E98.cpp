@@ -4733,7 +4733,7 @@ extern "C" char sliderFillImageName[];
 extern "C" f32 lbl_80563518;
 #pragma push
 #pragma opt_common_subs on
-extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
+extern "C" s32 handleStepSliderKey(void *arg0, s32 arg1)
 {
   s32 *idx = *((s32 **) (((u8 *) arg0) + 0x274));
   if (idx == 0)
