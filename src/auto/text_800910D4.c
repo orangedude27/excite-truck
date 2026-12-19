@@ -1227,7 +1227,7 @@ extern s32 lbl_80559054;
 extern s32 lbl_8055DC78;
 extern s32 lbl_8055DC7C;
 extern void initBteProfiles(void);
-extern void fn_8008251C(void);
+extern void initBteCoreLayers(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
 

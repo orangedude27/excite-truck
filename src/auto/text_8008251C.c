@@ -1228,7 +1228,7 @@ extern s32 lbl_80559054;
 extern s32 lbl_8055DC78;
 extern s32 lbl_8055DC7C;
 extern void initBteProfiles(void);
-extern void fn_8008251C(void);
+extern void initBteCoreLayers(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
 extern char lbl_803131A4[];
@@ -2843,7 +2843,7 @@ extern void btu_hcif_link_key_notification_evt(u8 *p, u16 evt_len);
 
 // Initialize the core BTE Bluetooth stack layers (BTM, L2CAP, SDP) and the
 // discovery database; called during stack bring-up by initBteLayers.
-void fn_8008251C(void) {
+void initBteCoreLayers(void) {
     btm_init();
     l2c_init();
     sdp_init();
