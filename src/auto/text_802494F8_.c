@@ -960,7 +960,7 @@ void *destroyArchiveList(void *object, int shouldDelete) {
 extern void *initSoundSearchResult(void *, const char *, void *);
 extern void selectSoundMatchById(void *, s32);
 extern s32 fn_8024B874(s32);
-extern s32 fn_8024B87C(void *, s32);
+extern s32 getMatchEntryString(void *, s32);
 extern s32 fn_8024B8A4(void *, s32);
 extern s32 fn_8024B8CC(s32);
 extern s32 fn_8024B8D4(s32);
@@ -1002,7 +1002,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[47] = five;
     config.words[50] = zero;
 
-    config.words[53] = fn_8024B87C(work, 0);
+    config.words[53] = getMatchEntryString(work, 0);
     label = name + 0x16c;
     config.words[52] = three;
     config.words[51] = (s32)label;
@@ -1014,7 +1014,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[58] = zero;
     config.words[60] = zero;
 
-    config.words[63] = fn_8024B87C(work, 1);
+    config.words[63] = getMatchEntryString(work, 1);
     label = name + 0x178;
     config.words[62] = three;
     config.words[61] = (s32)label;
@@ -1026,7 +1026,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[68] = zero;
     config.words[70] = zero;
 
-    config.words[73] = fn_8024B87C(work, 2);
+    config.words[73] = getMatchEntryString(work, 2);
     label = name + 0x184;
     config.words[72] = three;
     config.words[71] = (s32)label;
@@ -1038,7 +1038,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[78] = zero;
     config.words[80] = zero;
 
-    config.words[83] = fn_8024B87C(work, 3);
+    config.words[83] = getMatchEntryString(work, 3);
     label = name + 0x190;
     config.words[82] = three;
     config.words[81] = (s32)label;
@@ -1050,7 +1050,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[88] = zero;
     config.words[90] = zero;
 
-    config.words[93] = fn_8024B87C(work, 4);
+    config.words[93] = getMatchEntryString(work, 4);
     label = name + 0x19c;
     config.words[92] = three;
     config.words[91] = (s32)label;
@@ -1253,8 +1253,8 @@ extern char lbl_80343B54[];
 void fn_8024B260(arg0)
 void *arg0;
 {
-    s32 selected;
     s32 one;
+    s32 selected;
     s32 i;
     s32 offset;
     char *search;
@@ -1566,7 +1566,7 @@ s32 fn_8024B874(s32 base) { return base + 0x64; }
 
 /* Return the s32 at offset 4 of the indexed entry in the config's entry array,
  * or a pointer to an empty string when the index is out of range. */
-s32 fn_8024B87C(void *config, s32 index) {
+s32 getMatchEntryString(void *config, s32 index) {
     extern s32 gEmptyString;
     s32 **entries;
     if (index < *(s32 *)((char *)config + 0x1C)) {
