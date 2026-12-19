@@ -466,32 +466,25 @@ void fn_802B5F98(void) {
 #undef matSetIndex
 }
 
-/* "tedash.val" debug viewer: run the setup for the current view mode. Road-Opacity
- * (3) reloads the road-opacity texture, Material-Map (2) rebuilds the matmap images;
- * "Objects" and "Advanced" need no extra setup. */
+/* Debug viewer: run the setup for the current view mode. Road-Opacity (3) reloads the
+ * road-opacity texture; Material-Map (2) rebuilds the matmap images; the rest need none. */
 void setupCurrentDebugView(void) {
-#define viewMode gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
-#define setupMaterialMap setupMaterialMapImages  /* rebuilds the "matmap"/"matmap2" images */
-#define reloadRoadOpacity reloadRoadOpacityTexture /* reloads the "roadopac.tga" texture */
-    if (viewMode == 3) {
+    if (gDebugViewMode == 3) {
         goto call_c;
     }
-    if (viewMode >= 3) {
+    if (gDebugViewMode >= 3) {
         goto done;
     }
-    if (viewMode >= 2) {
+    if (gDebugViewMode >= 2) {
         goto call_b;
     }
 done:
     return;
 call_b:
-    setupMaterialMap();
+    setupMaterialMapImages();
     return;
 call_c:
-    reloadRoadOpacity();
-#undef viewMode
-#undef setupMaterialMap
-#undef reloadRoadOpacity
+    reloadRoadOpacityTexture();
 }
 
 extern char lbl_8034A980[];
