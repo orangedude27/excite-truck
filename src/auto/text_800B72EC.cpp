@@ -2798,7 +2798,7 @@ extern "C" void findFirstFileByPath(void *pattern, s32 attrMask, s32 findData) {
 extern "C" void* openFileByInfo(void*);
 extern "C" void vfFindNextFileHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    // Alarm callback: resolve the file state for this alarm (openFileByInfo), then fold the result into a nonzero sign mask (vfStatusToMask).
+    /* Find-next handler: resolve the file state through openFileByInfo, then fold the result into vfStatusToMask's 0/-1 mask. */
     vfStatusToMask((s32)openFileByInfo(alarm));
 }
 
