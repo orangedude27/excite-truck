@@ -426,7 +426,7 @@ void *initRecordValueInPlace(void *recordValue, s32 context, s32 flags, s32 reco
 s32 getStatBaseValueFieldAddr(s32 arg0);
 #pragma dont_inline reset
 /* Read the f32 field at offset +0x14 of record via its accessor. */
-f32 getStatBaseValue(s32 record) {
+/* Read the f32 base-value field at offset +0x14 of a stat record via its address accessor. */ f32 getStatBaseValue(s32 record) {
     return *(f32 *)((s32 (*)(s32))getStatBaseValueFieldAddr)(record);
 }
 
