@@ -128,7 +128,7 @@ char fn_80278358(void) {
     return cscriptRecording;
 }
 
-extern char lbl_8055F5C9;
+extern char cscriptOutOfNodesWarned;
 extern const char lbl_803475D8[];
 extern double lbl_805640B0;
 #pragma push
@@ -173,8 +173,8 @@ void captureCscriptKeyframe(const void *arg0) {
     dst->f = *(const float *)((const char *)arg0 + 0xBC);
     return;
 report_once:
-    if (!*(unsigned char *)&lbl_8055F5C9) {
-        *(unsigned char *)&lbl_8055F5C9 = 1;
+    if (!*(unsigned char *)&cscriptOutOfNodesWarned) {
+        *(unsigned char *)&cscriptOutOfNodesWarned = 1;
         Abend_Log(&lbl_8055C660, lbl_803475D8);
     }
 }
