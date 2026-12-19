@@ -176,7 +176,7 @@ void addBatchQuad(f32 x, f32 y, f32 z) {
 #pragma pop
 /* End the current mesh pass: flush/compact the vertex and index buffers
  * (flushMeshBatch) and reset the mesh mode (batchDrawMode) to 0 (idle). */
-void endPointBatch(void) {
+/* End the current mesh pass: flush/compact the vertex and index buffers (flushMeshBatch) and return the draw mode to idle (0). */ void endPointBatch(void) {
     flushMeshBatch();
     batchDrawMode = 0;
 }
