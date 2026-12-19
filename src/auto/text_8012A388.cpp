@@ -901,7 +901,7 @@ extern "C" char *gameStrrchr(char *, int);
     return path;
 }
 #pragma scheduling on
-extern "C" s32 checkResEntryNameClash(void *existingEntry, void *duplicateEntry) {
+/* Name-clash check for findResourceEntry: true when the first entry for a name is flagged primary (0x20) and the later same-named entry is flagged duplicate (0x10). */ extern "C" s32 checkResEntryNameClash(void *existingEntry, void *duplicateEntry) {
     /* Name-clash check: true when the entry found first for a name is flagged
        as the primary and a later, duplicate-named entry is flagged as a
        duplicate. Used by findResourceEntry while resolving resources by path. */
