@@ -8,10 +8,10 @@ void resetRaceEventBootstrap(void* unused) {
 }
 
 extern void* alarmHandlerFirstStage(void*);
-extern void fn_802793AC(void*);
+extern void alarmHandlerSecondStage(void*);
 void runAlarmHandlerStages(void* alarm) {
-    /* Alarm callback: run the alarmHandlerFirstStage and fn_802793AC handlers (both currently no-ops). */
-    fn_802793AC(alarmHandlerFirstStage(alarm));
+    /* Alarm callback: run the alarmHandlerFirstStage and alarmHandlerSecondStage handlers (both currently no-ops). */
+    alarmHandlerSecondStage(alarmHandlerFirstStage(alarm));
 }
 
 extern void *getSceneState(void);
