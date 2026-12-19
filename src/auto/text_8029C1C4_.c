@@ -1222,7 +1222,7 @@ void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
         ((lo + (int)((float)(hi - lo) * (lbl_80564658 - proj[1] * proj[1]))) << 24);
 }
 #pragma pop
-extern float lbl_8056462C, lbl_80564634, lbl_80564640, lbl_80564658, lbl_80564694, lbl_80564698;
+extern float lbl_8056462C, floatZeroPointOne, lbl_80564640, lbl_80564658, lbl_80564694, lbl_80564698;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -1252,9 +1252,9 @@ void fn_8029DDB8(void *arg0)
   unsigned char *new_var;
   float center;
   float result;
-  scale = lbl_80564634 * (*((float *) (base + 0x20)));
+  scale = floatZeroPointOne * (*((float *) (base + 0x20)));
   center = lbl_8056462C + scale;
-  amp = ((float (*)(float, float)) readFrameTime)(scale, lbl_80564634);
+  amp = ((float (*)(float, float)) readFrameTime)(scale, floatZeroPointOne);
   y = 1;
   coeff = lbl_80564694 * (lbl_80564658 - (*((float *) (base + 0x1C))));
   amp = coeff * amp;
@@ -1347,7 +1347,7 @@ void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3)
   data[index] = cvt;
 }
 int WaterPool_ContainsPoint(void *arg0, void *arg1) {
-    extern float lbl_805646A0, lbl_8056465C, lbl_80564634;
+    extern float lbl_805646A0, lbl_8056465C, floatZeroPointOne;
     struct Delta { float x, z; };
     volatile struct Delta delta;
     float x, z, u, v, upper;
@@ -1377,7 +1377,7 @@ int WaterPool_ContainsPoint(void *arg0, void *arg1) {
     }
     if (inside &&
         *(float *)((char *)arg1 + 4) <
-            *(float *)((char *)arg0 + 0x3C) - lbl_80564634)
+            *(float *)((char *)arg0 + 0x3C) - floatZeroPointOne)
         result = 1;
     return result;
 }
@@ -1386,7 +1386,7 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  extern float randFloatBetween(float,float);
  extern void fn_8028E584(int,float *,float *);
  float origin[3], outpos[3], outvel[3], delta[2], direction[2], hit[2], perpendicular[2];
- extern float lbl_80564628,lbl_80564634,lbl_80564640,lbl_8056464C,lbl_80564658,lbl_8056465C,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
+ extern float lbl_80564628,floatZeroPointOne,lbl_80564640,lbl_8056464C,lbl_80564658,lbl_8056465C,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
  float cap, lift;
  float height, reach, length, inv, scale, x, z, vertical;
  int iz, count, ix, i;
@@ -1445,7 +1445,7 @@ extern float randFloatBetween(float, float);
 extern void emitEffectEntryJittered(int, float *, float *, float);
 extern int WaterPool_ContainsPoint();
 extern float lbl_80564628;
-extern float lbl_80564634;
+extern float floatZeroPointOne;
 extern float lbl_80564658;
 extern float lbl_8056465C;
 extern float lbl_80564660;
@@ -1528,11 +1528,11 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
       var_f1 = lbl_80564660;
     }
     var_f5 = lbl_80564668;
-    temp_f3 = lbl_80564664 + (lbl_80564634 * (f[20] * var_f1));
+    temp_f3 = lbl_80564664 + (floatZeroPointOne * (f[20] * var_f1));
     s.sp8 = f[13] + (f[0] * temp_f3);
     s.spC = f[14] + (f[1] * temp_f3);
     s.sp10 = f[15] + (f[2] * temp_f3);
-    temp_f0_2 = lbl_80564664 + (lbl_80564634 * f[20]);
+    temp_f0_2 = lbl_80564664 + (floatZeroPointOne * f[20]);
     var_f5 = (var_f5 < temp_f0_2) ? (var_f5) : (temp_f0_2);
     s.sp8 += f[3] * var_f5;
     s.spC += f[4] * var_f5;
@@ -1731,7 +1731,7 @@ extern float lbl_805646A8;
 /* Whether point (x,y,z) is inside water area's XZ footprint and below its surface.
  * The footprint is the box spanned by the corners area[0..2] and area[9..11] (x,z
  * ranges taken in either order), widened by the float epsilon s_floatEpsilon
- * (2^-23); the surface is area[1] - 0.1f (lbl_80564634). Callers use it to decide
+ * (2^-23); the surface is area[1] - 0.1f (floatZeroPointOne). Callers use it to decide
  * whether a water splash should be emitted at the point. */
 
 /* True when pos (world x,y,z) lies inside water area's XZ footprint (widened by FLT_EPSILON) and below its surface (area[1] - 0.1f). */ int isPointInWaterArea(void *area, void *pos)
@@ -1802,7 +1802,7 @@ extern float lbl_805646A8;
       inXZBounds = 1;
     }
   }
-  if (inXZBounds && (point[1] < (region[1] - lbl_80564634)))
+  if (inXZBounds && (point[1] < (region[1] - floatZeroPointOne)))
   {
     result = 1;
   }
@@ -1914,11 +1914,11 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
       sideSign = lbl_80564660;
     }
     forwardDistance = lbl_80564668;
-    sideDistance = lbl_80564664 + (lbl_80564634 * (pose[20] * sideSign));
+    sideDistance = lbl_80564664 + (floatZeroPointOne * (pose[20] * sideSign));
     splash.startX = pose[13] + (pose[0] * sideDistance);
     splash.startY = pose[14] + (pose[1] * sideDistance);
     splash.startZ = pose[15] + (pose[2] * sideDistance);
-    maxForwardDistance = lbl_80564664 + (lbl_80564634 * pose[20]);
+    maxForwardDistance = lbl_80564664 + (floatZeroPointOne * pose[20]);
     forwardDistance = (forwardDistance < maxForwardDistance) ? (forwardDistance) : (maxForwardDistance);
     splash.startX += pose[3] * forwardDistance;
     splash.startY += pose[4] * forwardDistance;
