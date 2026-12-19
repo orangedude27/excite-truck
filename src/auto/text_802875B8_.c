@@ -559,24 +559,19 @@ void loadCarEffectEntry(int effectEntry, void *carName, int effectId, int flags)
   #pragma scheduling invalid_target
 void fn_80287D70(void *arg0, int arg1, int arg2) {
     char name[0x20];
-    const char *format = ((arg2 & 0x100000) != 0) ? lbl_80348A30 : lbl_80348A40;
+    const char *format;
 
-    if ((arg2 & 0x100000) != 0) {
-        *(volatile int *)((char *)arg0 + 0x24) = 0;
-        return;
-    }
-
-    do {
-        sprintf(name, format, arg2 + 1);
+    format = (arg2 & 0x100000) ? lbl_80348A30 : lbl_80348A40;
+    *(int *)((char *)arg0 + 0x24) = 0;
+    while (*(int *)((char *)arg0 + 0x24) < 8) {
+        sprintf(name, format, *(int *)((char *)arg0 + 0x24) + 1);
         if (((int (*)(int, char *, int *))findMRJTItemValue)(
                 arg1, name,
-                (int *)((char *)arg0 +
-                        (*(volatile int *)((char *)arg0 + 0x24) << 2) + 4)) == 0) {
+                (int *)((char *)arg0 + (*(int *)((char *)arg0 + 0x24) << 2) + 4)) == 0) {
             return;
         }
-        ++*(volatile int *)((char *)arg0 + 0x24);
-        arg2 = *(volatile int *)((char *)arg0 + 0x24);
-    } while (arg2 < 8);
+        (*(int *)((char *)arg0 + 0x24))++;
+    }
 }
 #pragma scheduling on
 
