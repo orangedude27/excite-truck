@@ -25,7 +25,7 @@ void spuSetVoiceType(void *voice, short type) {
 }
 
 #pragma opt_strength_reduction on
-void axUpdateVoiceParams(void *arg0, void *arg1)
+/* Copy the 24 u16 AX voice parameters into the voice block at +0x14C with interrupts off, packing a nonzero-active flag (2 bits per parameter) into +0x144 and marking the voice state (+0x1C |= 0x12). */ void axUpdateVoiceParams(void *arg0, void *arg1)
 {
   int state;
   unsigned int flags = 0;
