@@ -782,7 +782,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
 }
 
 #pragma push
-#pragma processor 750
+#pragma opt_peephole off
 void fn_802AB21C(void) {
     typedef struct StuntStrings {
         char name1[12];
@@ -803,7 +803,7 @@ void fn_802AB21C(void) {
     float t13;
     float t31;
     base = (const StuntStrings *)lbl_80349DC8;
-    buffer = operatorNewArray(0x850, base->name1 - 0);
+    buffer = operatorNewArray(0x850, lbl_80349DC8);
     gCarEffectEntries = (int)constructNewArray(buffer, fn_802AB500, 0, 0x108, 8);
     r29 = (int *)operatorNew(8, base->name2);
     if (r29 != NULL) {
@@ -888,11 +888,11 @@ void fn_802AB21C(void) {
     }
     gUiStunParts = r29;
     initCarEffectEntries();
-    lbl_8055CC60 = fn_802CAC28(base->name3, 0);
-    lbl_8055CC64 = fn_802CAC28(base->name4, 0);
-    fn_801EEFDC(fn_802A9F30, 0xF);
-    fn_801EEFDC(fn_802A9F90, 0x10);
-    fn_801EEFDC(stunSparkEventHandler, 0x11);
+    lbl_8055CC60 = RegisterTextureByName(base->name3, 0);
+    lbl_8055CC64 = RegisterTextureByName(base->name4, 0);
+    Event_RegisterHandler(fn_802A9F30, 0xF);
+    Event_RegisterHandler(fn_802A9F90, 0x10);
+    Event_RegisterHandler(stunSparkEventHandler, 0x11);
     *(char *)&lbl_8055F92C = (*(int *)((char *)getSceneState() + 4) == 0x180304);
 }
 #pragma pop
@@ -1105,7 +1105,7 @@ void fn_802AB9E0(float time) { fn_8028E070(time); }
  * by the frame time and disallow further adds (delegates to endParticleUpdatePass). */
 void fn_802AB9E4(void) { endParticleUpdatePass(); }
 
-extern void fn_8028DFFC(void);
+extern void initEffectsSystem(void);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
 extern void commitPrimaryEmitter(void);
@@ -1130,7 +1130,7 @@ extern float lbl_8055CC80;
     float t13;
     register float t31;
     float t3, t2;
-    extern void fn_8028DFFC(void);
+    extern void initEffectsSystem(void);
     extern void *operatorNew(int, const char *);
     extern void clearEffectArgs(void *);
     extern void commitPrimaryEmitter(void);
@@ -1139,7 +1139,7 @@ extern float lbl_8055CC80;
     extern float lbl_8055CC80;
     extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
     extern void *gUiStunParts;
-    fn_8028DFFC();
+    initEffectsSystem();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
     if (parts != NULL) {
         clearEffectArgs(&defs.sparkDef);

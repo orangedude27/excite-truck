@@ -158,7 +158,7 @@ void fn_8028ED74(void *);
 void fn_8028EE1C(void *);
 void resetEffectPlayback(int);
 float getGameTimeSeconds(void);
-void fn_8028DFFC(void) {
+void initEffectsSystem(void) {
 #define initEffectEmitters initEffectEmitterLists
 #define gEffectsReady      sEffectsReady
     /* Initialise the effect emitter lists, then flag the effect system as ready. */
