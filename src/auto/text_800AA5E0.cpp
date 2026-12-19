@@ -4431,7 +4431,7 @@ extern "C" void* fn_800C64DC(u32 size);
 
 
 extern "C" void HomeButton_shutdownSound(void*);
-extern "C" void* lbl_804075F0[];
+extern "C" void* gHbmAllocator[];
 extern "C" u32 lbl_8055DD90;
 
 extern "C" void fn_800C64E8(u32 ptr);

@@ -10106,7 +10106,7 @@ extern "C" void* fn_800C64DC(u32 size) {
 }
 
 extern "C" void HomeButton_shutdownSound(void*);
-extern "C" void* lbl_804075F0[];
+extern "C" void* gHbmAllocator[];
 extern "C" u32 lbl_8055DD90;
 
 extern "C" void fn_800C64E8(u32 ptr) {
@@ -10258,7 +10258,7 @@ extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) 
     void *base;
     void *block;
 
-    MEMInitAllocatorForFrmHeap((MEMAllocator *)lbl_804075F0,
+    MEMInitAllocatorForFrmHeap((MEMAllocator *)gHbmAllocator,
                                MEMCreateFrmHeapEx(arg1, arg2, 0), 0x20);
     base = gHomeButton;
     if (AIGetDMAStatus() == 0) {
@@ -10266,7 +10266,7 @@ extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) 
         ((s32 (*)(void))TRKMessageSend)();
     }
     InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(4, 3);
-    block = MEMAllocFromAllocator((MEMAllocator *)lbl_804075F0, 0x150);
+    block = MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator, 0x150);
     if (block != NULL) {
         if (block != NULL) {
             block = memorySoundArchiveCtor(block);
@@ -10285,7 +10285,7 @@ extern "C" void HBMBase_setupMemorySoundArchive(s32 arg0, void *arg1, u32 arg2) 
 /* Shut down the home-button sound manager, then destroy the frame heap backing its allocator. */ extern "C" void homeButtonShutdownAndFreeHeap(void) {
     /* Shut down the home-button sound manager, then destroy the frame heap backing its allocator. */
     HomeButton_shutdownSound(gHomeButton);
-    MEMDestroyFrmHeap(*(MEMiHeapHead **)(lbl_804075F0 + 1));
+    MEMDestroyFrmHeap(*(MEMiHeapHead **)(gHbmAllocator + 1));
 }
 
 /* Updates the home button sound archive player and, for the first four slots,
