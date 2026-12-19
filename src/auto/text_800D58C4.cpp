@@ -318,7 +318,7 @@ struct GroupPaneDispatch_800D58C4 {
 /* Compare two 20-byte material names (Material::mName, ResName[0x14]) for equality; used by Pane/Window::FindMaterialByName. */ extern "C" int materialNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x14) == 0; }
 
 #pragma dont_inline on
-extern "C" s32 fn_800D591C(void* resource) {
+extern "C" s32 checkLayoutResourceFormat(void* resource) {
     /* Check the byte-order marker (0xFEFF) and version (8) of a layout resource header. */
     s32 result = 0;
     if (*(u16*)((u8*)resource + 4) == 0xFEFF &&
@@ -1232,7 +1232,7 @@ extern "C" void *CreateAnimTransform__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16Re
     char *block;
     if (lbl_8055DDF0==0) Panic__Q26nw4hbm2dbFPCciPCce(msg,0x127,msg+0x10);
     if (resource==0) Panic__Q26nw4hbm2dbFPCciPCce(msg,0x128,msg+0xDC);
-    if (fn_800D591C((void *)resource)==0) return 0;
+    if (checkLayoutResourceFormat((void *)resource)==0) return 0;
     unsigned short count=*(unsigned short *)((char *)resource+6);
     if (count!=8) Panic__Q26nw4hbm2dbFPCciPCce(msg,0x137,msg+0x6C,count>>8,count&0xFF,0,8);
     block=(char *)resource+*(unsigned short *)((char *)resource+0xC);
