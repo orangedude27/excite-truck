@@ -747,7 +747,7 @@ void applyTrackSelectionDeltas(void) {
 }
 #pragma dont_inline reset
 // Sets the bits in mask in a flags word when enable is true, else clears them.
-void setFlagBits(s32 *flags, s32 mask, s32 enable) {
+/* Set the bits in mask within a flags word when enable is true, otherwise clear them. */ void setFlagBits(s32 *flags, s32 mask, s32 enable) {
     if (enable) {
         *flags |= mask;
         return;
