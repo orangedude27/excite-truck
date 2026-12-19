@@ -388,7 +388,7 @@ extern int dispatchActiveGameState(void *);
 /* Frame callback installed while a popup is showing: run the active handler
    (dispatchActiveGameState) and then draw the current popup (drawPopup).  Passing the
    handler's result on is a trampoline that keeps it live in r3. */
-void fn_8000B288(void* unused) {
+void dispatchAndDrawPopup(void* unused) {
     drawPopup(((int (*)(void *))dispatchActiveGameState)(unused));
 }
 
@@ -403,11 +403,11 @@ extern void drawFullscreenQuad(int);
 extern void DrawList_shutdown(void);
 extern void fn_802D08C4(int);
 extern void endFrameFlush(void);
-/* Render and advance one game frame: begin the draw list, update the game with the popup callback (fn_8000B288) when a popup is open or the normal state callback (dispatchActiveGameState), draw the whiteout flash, letterbox bars and fade overlay, end the draw list, then run the post-frame hooks. */ void renderGameFrame(void) {
+/* Render and advance one game frame: begin the draw list, update the game with the popup callback (dispatchAndDrawPopup) when a popup is open or the normal state callback (dispatchActiveGameState), draw the whiteout flash, letterbox bars and fade overlay, end the draw list, then run the post-frame hooks. */ void renderGameFrame(void) {
     /* Main per-frame render/update step: prepares draw state, runs player updates with mode-specific callback, then finalizes rendering. */
     DrawList_beginFrame();
     updateGameFrame(1, fn_801DF060() != 0
-        ? (void (*)(void *))fn_8000B288
+        ? (void (*)(void *))dispatchAndDrawPopup
         : (void (*)(void *))dispatchActiveGameState);
     drawWhiteoutFlash();
     DrawList_drawLetterboxBars(0);
