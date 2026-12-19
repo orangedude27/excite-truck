@@ -302,7 +302,7 @@ class Freeable28_800C6A1C { public: virtual void d0(); virtual void d1(); virtua
 extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 VFiPFCACHE_ReadPageBytes(void *, void *, u32, u32, s32);
 extern "C" s32 readFatClusterSector(void *, void *, u32);
-extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
+extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
 extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
@@ -1537,7 +1537,7 @@ extern "C" s32 readFatClusterSector(void *volume, void *page, u32 cluster);
 #define VFiPFCACHE_ReadPage        VFiPFCACHE_ReadPageBytes   /* bytes of a volume's cached sector into memory */
 #define VFiPFCACHE_WritePage       VFiPFFAT_WriteSectorToCache   /* memory into bytes of a volume's cached sector */
 
-#define VFiPFFAT_GetEntry12        fn_800AFBA8   /* FAT12: the 12-bit entry of a cluster */
+#define VFiPFFAT_GetEntry12        readFat12EntryViaCache   /* FAT12: the 12-bit entry of a cluster */
 #define VFiPFFAT_GetEntry16        fn_800B00E8   /* FAT16: the 16-bit entry of a cluster */
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
@@ -1762,7 +1762,7 @@ extern "C" s32 VFiPFFreeClusters(void *walk, s32 firstCluster, s32 chainPos, s32
 
 
 extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
-extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
+extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
 extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0);
@@ -1828,7 +1828,7 @@ extern "C" s32 VFiPFFAT_SetEntry12Page(void *fatCtx, s32 clusterNum, u32 newValu
 
 #pragma push
 #pragma opt_propagation on
-extern "C" s32 fn_800AFBA8(void *arg0, u16 arg1, u32 *result, void *page);
+extern "C" s32 readFat12EntryViaCache(void *arg0, u16 arg1, u32 *result, void *page);
 
 #pragma pop
 extern "C" s32 readFat16ClusterEntry(void *stream, s32 sampleIndex, s32 *outSample);

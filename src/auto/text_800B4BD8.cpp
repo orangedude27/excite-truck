@@ -352,7 +352,7 @@ class Freeable28_800C6A1C { public: virtual void d0(); virtual void d1(); virtua
 extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 VFiPFCACHE_ReadPageBytes(void *, void *, u32, u32, s32);
 extern "C" s32 readFatClusterSector(void *, void *, u32);
-extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
+extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
 extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
@@ -5607,7 +5607,7 @@ keepGoing:
 #define VFiPFCACHE_ReadPage        VFiPFCACHE_ReadPageBytes   /* bytes of a volume's cached sector into memory */
 #define VFiPFCACHE_WritePage       VFiPFFAT_WriteSectorToCache   /* memory into bytes of a volume's cached sector */
 
-#define VFiPFFAT_GetEntry12        fn_800AFBA8   /* FAT12: the 12-bit entry of a cluster */
+#define VFiPFFAT_GetEntry12        readFat12EntryViaCache   /* FAT12: the 12-bit entry of a cluster */
 #define VFiPFFAT_GetEntry16        fn_800B00E8   /* FAT16: the 16-bit entry of a cluster */
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
@@ -5910,7 +5910,7 @@ loop_body:
     context = *(void **)((u8 *)file + 0x34);
     switch (*(s32 *)((u8 *)context + 0x1C)) {
     case 0:
-        result = ((s32 (*)(void *, u16, s32 *, void *))fn_800AFBA8)(context, (u16)current, (s32 *)&end, userData);
+        result = ((s32 (*)(void *, u16, s32 *, void *))readFat12EntryViaCache)(context, (u16)current, (s32 *)&end, userData);
         break;
     case 1:
         result = fn_800B00E8(context, current, (u32 *)&end, userData);
@@ -6031,7 +6031,7 @@ extern "C" s32 VFiPFFAT_ReadClusterPage(void *arg0, u32 arg1, s32 arg2, s32 *arg
     if (*(s32 *)(p + 0x1C) == 0 || *arg4 == 0) {
         switch (*(s32 *)(*(u8 **)(p + 0x34) + 0x1C)) {
         case 0:
-            result = ((s32 (*)(void *, u16, s32 *, void *))fn_800AFBA8)(*(void **)(p + 0x34), (u16)arg1, arg3, arg5);
+            result = ((s32 (*)(void *, u16, s32 *, void *))readFat12EntryViaCache)(*(void **)(p + 0x34), (u16)arg1, arg3, arg5);
             break;
         case 1:
             result = fn_800B00E8(*(void **)(p + 0x34), arg1, (u32 *)arg3, arg5);
@@ -7099,7 +7099,7 @@ extern "C" s32 fatSectorToPhysicalAddress(s32 fileInfo, s32 sector, s32 modeFlag
 }
 
 extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
-extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
+extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
 extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0) {
@@ -7135,7 +7135,7 @@ dispatch:
     type = *(s32 *)((u8 *)object + 0x1C);
     switch (type) {
     case 0:
-        result = fn_800AFBA8(object, (u16)arg1, &value, pageForRead);
+        result = readFat12EntryViaCache(object, (u16)arg1, &value, pageForRead);
         break;
     case 1:
         result = fn_800B00E8(object, arg1, &value, pageForRead);
@@ -7639,7 +7639,7 @@ extern "C" s32 VFiPF_setFatEntry12(void *volume, s32 clusterIndex, s32 entryValu
 }
 #pragma push
 #pragma opt_propagation on
-extern "C" s32 fn_800AFBA8(void *arg0, u16 arg1, u32 *result, void *page) {
+extern "C" s32 readFat12EntryViaCache(void *arg0, u16 arg1, u32 *result, void *page) {
     u8 *ctx=(u8*)arg0;
     u8 *pg=(u8*)page;
     u32 sector;
