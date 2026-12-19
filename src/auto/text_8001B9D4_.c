@@ -515,7 +515,7 @@ void *initRecordValueInPlaceCopy(void *recordValue, s32 context, s32 flags) {
 
 #pragma dont_inline on
 typedef s32 (*ValueGetter)(void);
-s32 getStatBaseValueInt(void) {
+/* Read the s32 base-value field at +0x14 of the stat record passed through in r3 (the address helper keeps the incoming register, so the call is made through a no-arg pointer cast). */ s32 getStatBaseValueInt(void) {
     // Call the pointer-returning helper (getStatBaseValueFieldAddr) and read the s32 it points at.
     return *(s32 *)((ValueGetter)getStatBaseValueFieldAddr)();
 }
