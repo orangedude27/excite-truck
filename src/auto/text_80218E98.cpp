@@ -2702,7 +2702,7 @@ done:
 }
 #pragma pop
 /* Status query: 0 if no status pointer is set, otherwise 1 when the pointed-to status equals the +0x2AC expected value. */
-extern "C" s32 fn_8021C318(void *widget) {
+extern "C" s32 isSelectorOnWidgetCell(void *widget) {
     s32 *statusPtr = *(s32 **)((u8 *)widget + 0x2A8);
     if (statusPtr == 0) return 0;
     return *statusPtr == *(s32 *)((u8 *)widget + 0x2AC);
