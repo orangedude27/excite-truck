@@ -2287,7 +2287,7 @@ extern f32 fltTwo;
 extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
 extern f32 fltFour;
 extern f32 fltRayEpsilon;
-extern f32 lbl_80562358;
+extern f32 fltMinMag;
 #pragma processor 750
 #pragma scheduling invalid_target
 extern "C" s32 intersectRaySphere(const f32 *arg0, const f32 *arg1, f32 *arg2, f32 *arg3, const f32 *arg4, void *arg5, f32 farg0) {
@@ -2320,7 +2320,7 @@ extern "C" s32 intersectRaySphere(const f32 *arg0, const f32 *arg1, f32 *arg2, f
             arg3[1] = delta[1] + arg1[1] * scale;
             arg3[2] = delta[2] + arg1[2] * scale;
             mag = PSVECMag((const Vec *)arg3);
-            norm = s_floatOne / (lbl_80562358 > mag ? lbl_80562358 : mag);
+            norm = s_floatOne / (fltMinMag > mag ? fltMinMag : mag);
             f32 o0 = arg3[0] * norm;
             f32 o1 = arg3[1] * norm;
             f32 o2 = arg3[2] * norm;
