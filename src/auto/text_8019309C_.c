@@ -211,12 +211,12 @@ void resetSlotThrottleHold(void *unused, int slotIndex) {
 #pragma dont_inline on
 
 
-u8 getSlotDriverHitFlag(void *unused, int slotIndex) {
-    void *entry;
+/* Return the +0x2FE hit flag (cleared on a 0x6D target collision) of the racer registered at slotIndex, or 0 if the slot is empty. */ u8 getSlotDriverHitFlag(void *unused, int slotIndex) {
+    void *racer;
 
     /* Read the +0x2FE byte of the racer registered at slotIndex, if one is registered. */
-    entry = gAIDriverTable[slotIndex];
-    if (entry != 0) return *((u8 *)entry + 0x2FE);
+    racer = gAIDriverTable[slotIndex];
+    if (racer != 0) return *((u8 *)racer + 0x2FE);
     return 0;
 }
 #pragma dont_inline reset
