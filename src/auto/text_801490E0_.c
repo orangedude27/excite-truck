@@ -10,12 +10,20 @@ extern char sVtblFieldColorB[];
 extern char sVtblFieldScale[];
 extern char sVtblFieldResize[];
 extern char sVtblFieldMove[];
+/* Per-module state block: word 1 is seeded with 0x7B, the rest is cleared. */
 s32 lbl_8042FBA0[5] = {0};
-static s32 sDtorLink_8042FBB4[3] = {0};
-static s32 sGlobalObj_8042FBC0[3 + 40] = {0};
+/* Three-word link node that __register_global_object keeps for the string below. */
+static s32 sStringDtorLink_8042FBB4[3] = {0};
+/* This unit's inline-buffer string: {char *buf; s32 len; s32 cap} in front of a
+ * 160-byte buffer that buf points into; destroyStringObject frees it at exit. */
+static s32 sInlineStringObject[3 + 40] = {0};
+/* This module's 8-byte static-destructor record {u8 tag; void *next}. */
 extern s32 sUnitDtorRecord;
+/* 0xAARRGGBB colours seeded at startup: opaque red and 50%-alpha black. */
 extern s32 sFieldColorRed;
 extern s32 sFieldColorBlack50;
+/* The parameter-field widget objects: a vtable pointer, plus the current
+ * palette/channel index for the two colour ones. */
 extern s32 sFieldMove;
 extern s32 sFieldResize;
 extern s32 sFieldScale;
@@ -26,7 +34,9 @@ extern s32 sFieldColorA[2];
 #pragma scheduling 603
 #pragma opt_propagation off
 void initParamFieldStaticState(void) {
+    /* Link this module's static-destructor record onto the global chain. */
     fn_8000D838(&sUnitDtorRecord);
+    /* Seed the field-widget colours and clear the module state block. */
     sFieldColorRed = 0xFFFF0000;
     lbl_8042FBA0[1] = 0x7B;
     lbl_8042FBA0[0] = 0;
@@ -34,6 +44,8 @@ void initParamFieldStaticState(void) {
     lbl_8042FBA0[2] = 0;
     lbl_8042FBA0[3] = 0;
     lbl_8042FBA0[4] = 0;
+    /* Install the vtables of the five layout-field widgets: Move, Resize, Scale
+     * and the two colour fields (whose second word starts at index 0). */
     sFieldMove = (s32)sVtblFieldMove;
     sFieldResize = (s32)sVtblFieldResize;
     sFieldScale = (s32)sVtblFieldScale;
@@ -41,9 +53,11 @@ void initParamFieldStaticState(void) {
     sFieldColorB[1] = 0;
     sFieldColorA[0] = (s32)sVtblFieldColorA;
     sFieldColorA[1] = 0;
-    sGlobalObj_8042FBC0[0] = (s32)&sGlobalObj_8042FBC0[3];
-    sGlobalObj_8042FBC0[2] = 0x28;
-    sGlobalObj_8042FBC0[1] = 0;
-    __register_global_object(sGlobalObj_8042FBC0, destroyStringObject, sDtorLink_8042FBB4);
+    /* Give the global string its inline buffer and length, then register it for
+     * deletion at shutdown. */
+    sInlineStringObject[0] = (s32)&sInlineStringObject[3];
+    sInlineStringObject[2] = 0x28;
+    sInlineStringObject[1] = 0;
+    __register_global_object(sInlineStringObject, destroyStringObject, sStringDtorLink_8042FBB4);
 }
 #pragma pop
