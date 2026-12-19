@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 // Symbol guide (the project cannot rename game symbols yet): loadRaceEvents
-// (loadRaceEventTable), freeRaceEventConfig (releaseRaceEventConfig), initRaceEvents (fn_80007F40),
+// (loadRaceEventTable), freeRaceEventConfig (releaseRaceEventConfig), initRaceEvents (initRaceEventSubsystem),
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
 // (getRaceEventDisplayName), getEventId (findEventIdByName), getRaceEventCount,
 // findRaceEventIndex, getRaceEventName,
@@ -135,7 +135,7 @@ void releaseRaceEventConfig(void) {
 #pragma dont_inline reset
 
 /* Bootstrap the race-event subsystem: parse the config, then reset controllers. */
-void fn_80007F40(void) {
+void initRaceEventSubsystem(void) {
     loadRaceEventTable();
     resetRaceEventBootstrap();
     loadMainMenuResources();
