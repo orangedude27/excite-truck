@@ -260,7 +260,7 @@ extern "C" void fn_8001DF04(void) {
    for the given player. */
 /* Forward a player's score/star count to the score and grade HUD overlays so both start their update animations. */ extern "C" void notifyScoreOverlayUpdate(s32 playerIndex, s32 stars) {
     ((HudOverlayPane*)hudOverlays[OVERLAY_SCORE])->apply(playerIndex, stars);
-    ((CollisionEntry*)hudOverlays[OVERLAY_GRADE])->apply(playerIndex, stars);
+    ((HudOverlayPane*)hudOverlays[OVERLAY_GRADE])->apply(playerIndex, stars);
 }
 
 // Invalid-target scheduling reuses r5 for the object base before passing the zero argument.
