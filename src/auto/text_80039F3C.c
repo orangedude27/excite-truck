@@ -44,9 +44,12 @@ extern void (*lbl_8055D8D0)(int, int);
 extern int NANDCloseAsync(void *, void *, void *);
 extern int NANDWriteAsync(void *, void *, int, void *, void *);
 extern int NANDPrivateOpenAsync(const char *, void *, int, void *, void *);
+#pragma push
+#pragma pool_data on
 static char lbl_8037B640[0x90];
 static char lbl_8037B6D0[0xD0];
 char lbl_8037B7A0[0x80];
+#pragma pop
 extern char lbl_80302368[];
 extern void cbForNandCloseFile(int);
 extern void cbForNandWriteFile(int);
