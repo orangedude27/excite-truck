@@ -411,31 +411,33 @@ static inline u32 GetOffsetFromPtr_(void* start, void* end) {
 }
 
 #pragma opt_common_subs on
-/* Find the smallest free block that fits size at align (first fit in fast-allocation mode), then split it and return its memory. */ void* AllocFromHead_(MEMiHeapHead* heap, u32 size, s32 align) {
+/* Find the smallest free block in the heap that fits size at align (the first fitting block
+ * in fast-allocation mode), split it off and return its memory, or 0 if nothing fits. */
+void* AllocFromHead_(MEMiHeapHead* heap, u32 size, s32 align) {
     extern void* AllocUsedBlockFromFreeBlock_(MEMiExpHeapHead*, MEMiExpHeapMBlock*, void*, u32, u16);
     BOOL isFastAlloc;
-    MEMiExpHeapMBlock* it;
-    MEMiExpHeapHead* exp;
+    MEMiExpHeapMBlock* freeBlk;
+    MEMiExpHeapHead* expHeap;
     MEMiExpHeapMBlock* bestBlk;
     u32 bestBlkSize;
     void* bestMemPtr;
-    exp = (MEMiExpHeapHead*)(heap + 1);
-    isFastAlloc = exp->allocMode == MEM_EXP_HEAP_ALLOC_FAST;
+    expHeap = (MEMiExpHeapHead*)(heap + 1);
+    isFastAlloc = expHeap->allocMode == MEM_EXP_HEAP_ALLOC_FAST;
     bestBlk = 0;
     bestBlkSize = 0xFFFFFFFF;
     bestMemPtr = 0;
-    for (it = exp->freeMBlocks.head; it != 0; it = it->next) {
+    for (freeBlk = expHeap->freeMBlocks.head; freeBlk != 0; freeBlk = freeBlk->next) {
         void* start;
         void* end;
-        do { do { start = it + 1; } while (0); } while (0);
-        if (it->size >= size + ((u32)(end = (void*)((align + (u32)start - 1) & ~(align - 1))) - (u32)start) && bestBlkSize > it->size) {
-            do { bestBlk = it; } while (0);
-            bestBlkSize = it->size;
+        do { do { start = freeBlk + 1; } while (0); } while (0);
+        if (freeBlk->size >= size + ((u32)(end = (void*)((align + (u32)start - 1) & ~(align - 1))) - (u32)start) && bestBlkSize > freeBlk->size) {
+            do { bestBlk = freeBlk; } while (0);
+            bestBlkSize = freeBlk->size;
             bestMemPtr = end;
             if (isFastAlloc || bestBlkSize == size) break;
         }
     }
-    return bestBlk != 0 ? AllocUsedBlockFromFreeBlock_(exp, bestBlk, bestMemPtr, size, 0) : 0;
+    return bestBlk != 0 ? AllocUsedBlockFromFreeBlock_(expHeap, bestBlk, bestMemPtr, size, 0) : 0;
 }
 
 #pragma pop
