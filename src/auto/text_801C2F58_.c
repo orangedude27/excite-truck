@@ -508,10 +508,9 @@ extern char lbl_8055E7E9;
 extern char lbl_8055E7E3;
 extern s32 sEveLeaderPlayerBit;
 
+/* Returns the parameter-table object (ContestEntry+0x20) of the contest currently being
+ * raced; the debug menu here uses it as the scene's named-variable table. */
 s32 getContestVarTable(void) {
-    /* The contest being raced, looked up in the global contest table: returns
-     * its parameter table object (ContestEntry+0x20), which the debug menu here
-     * uses as the scene's named-variable table. */
     return *(s32 *)((char *)getContestEntry(current_contest_index) + 0x20);
 }
 
