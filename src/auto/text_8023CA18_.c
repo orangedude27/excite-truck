@@ -30,7 +30,7 @@ extern f32 gSpotterVolume;
 extern f32 lbl_8055F16C;
 extern f32 gTireVolume;
 extern f32 gVideoVolume;
-extern s32 lbl_8055F178;
+extern s32 gRaceMusicEnabled;
 extern s32 lbl_8055F17C;
 extern s32 lbl_8055BB70;
 extern f32 lbl_80563738;
@@ -62,8 +62,8 @@ void initSoundOptions(void) {
     LoadFloatOption(4, "tire_volume", &gTireVolume);
     gVideoVolume = lbl_80563738;
     LoadFloatOption(4, "video_volume", &gVideoVolume);
-    lbl_8055F178 = 1;
-    LoadIntOptionValue(4, "race_music_enabled", &lbl_8055F178);
+    gRaceMusicEnabled = 1;
+    LoadIntOptionValue(4, "race_music_enabled", &gRaceMusicEnabled);
 }
 #pragma pop
 s32 fn_8023CB54(void) {
@@ -257,7 +257,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[49] = 0;
     fr.big[50] = (s32)pd8;
     fr.big[51] = 7;
-    fr.big[52] = (s32)&lbl_8055F178;
+    fr.big[52] = (s32)&gRaceMusicEnabled;
     fr.big[53] = (s32)p90;
     fr.big[54] = 0;
     fr.big[55] = (s32)&lbl_8055BB90;
@@ -308,7 +308,7 @@ void fn_8023CC84(char *arg0) {
     setFloatOption(4, lbl_803414D0 + 0x20, gSpotterVolume);
     setFloatOption(4, lbl_803414D0 + 0x40, gTireVolume);
     setFloatOption(4, lbl_803414D0 + 0x4C, gVideoVolume);
-    setIntOption(4, lbl_803414D0 + 0x5C, lbl_8055F178);
+    setIntOption(4, lbl_803414D0 + 0x5C, gRaceMusicEnabled);
     stringListDestroy(fr.obj.a48, -1);
     fr.obj.a5c = (s32)gSoundOptionsVTable;
     if (fr.obj.a70[9] != 0) {
