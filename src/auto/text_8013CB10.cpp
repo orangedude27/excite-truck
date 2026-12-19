@@ -1188,13 +1188,13 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
 
 #pragma push
 #pragma processor 750
-extern "C" void projectNodeOntoNeighborLine(void *arg0, void *arg1, void *arg2) {
-    f32 *from = (f32 *)arg1;
-    f32 *to = (f32 *)arg2;
-    f32 *out = (f32 *)arg0;
+/* Projects both XZ positions of a flagged path node onto the line through its nearest unflagged before/after neighbors, flattening Y to 0. */ extern "C" void projectNodeOntoNeighborLine(void *node, void *before, void *after) {
+    f32 *from = (f32 *)before;
+    f32 *to = (f32 *)after;
+    f32 *out = (f32 *)node;
     f32 s[2], e[2], d[2], c[2], o[2];
     u32 i = 0;
-    f32 unit = 0.0f;
+    f32 flatY = 0.0f;
     f32 one = 1.0f;
     f32 temp;
     do {
@@ -1219,7 +1219,7 @@ extern "C" void projectNodeOntoNeighborLine(void *arg0, void *arg1, void *arg2) 
         c[0] = s[0] + d[0] * p;
         c[1] = s[1] + d[1] * p;
         out[0] = c[0];
-        out[1] = unit;
+        out[1] = flatY;
         out[2] = c[1];
         out += 3;
     } while (i < 2);
