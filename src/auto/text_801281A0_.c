@@ -837,7 +837,7 @@ extern "C" void padStackArenaToAlignment(void *allocator, s32 alignment) {
 #pragma cplusplus off
 /* Log the light stack allocator's peak usage ("Max alloc <max>K/<total>K"),
  * converting its byte counters at +0x10 and +0xC to KiB. */
-void fn_80128F68(void *allocator) {
+void logLightStackAllocatorPeak(void *allocator) {
     Abend_Log(sLightStackMaxAllocMsg,
         (void *)(*(s32 *)((u8 *)allocator + 0x10) / 1024),
         (void *)(*(s32 *)((u8 *)allocator + 0xC) / 1024));
