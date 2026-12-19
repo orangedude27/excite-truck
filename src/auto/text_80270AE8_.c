@@ -1840,7 +1840,7 @@ extern int lbl_8055F54C;
  * while preserving the field at offset 0xC. */
 #define reinitCurrentObject refreshCameraSlotTable
 #pragma dont_inline on
-void resetCameraSlotState(void) {
+/* Refresh the camera slot table and invalidate the cached camera type so the next update re-applies the current mode. */ void resetCameraSlotState(void) {
     /* Reinitialize the current object's camera state and invalidate the cached camera
      * type, so the next update sees its mode as newly selected and re-applies it. */
     reinitCurrentObject();
