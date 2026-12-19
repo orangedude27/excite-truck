@@ -256,8 +256,8 @@ void loadInterludeBannerResources(const char *artName, const char *valueFontName
     }
 }
 
+/* Load the ArtSet for the given resource path and cache its handle in the global. */
 void loadContinuePromptArtSet(const char *resourceName) {
-    /* Load the ArtSet for the given resource path and cache its handle in the global. */
     gContinuePromptArtSet = ArtSetGet(resourceName);
 }
 
@@ -488,14 +488,13 @@ void fn_8000F884(void) {
     extern s32 lbl_80558AA0;
     extern s32 lbl_80558A9C;
     extern f32 lbl_8055D4D8;
-    extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4;
     s32 *tab = lbl_802FC2A8;
     char *base = (char *)tab;
     s32 count;
     u32 id;
-u32 __repair_phase_id;
+    u32 id2;
     s32 handle;
-    
+s32 __repair_result_handle;
     f32 c;
     u8 *p;
     s32 n;
@@ -529,20 +528,20 @@ u32 __repair_phase_id;
                 *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
                 *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
             }
-            c = lbl_805602E8;
+            c = 13.0f;
             ((f32 *)sArtSetHolderObject)[0] = c;
             ((f32 *)sArtSetHolderObject)[1] = c;
             ((f32 *)sArtSetHolderObject)[3] = c;
             ((f32 *)sArtSetHolderObject)[2] = c;
         }
     } else {
-        __repair_phase_id = lbl_80558A9C;
-        handle = ArtSetGet(__repair_phase_id);
+        id2 = lbl_80558A9C;
+        handle = ArtSetGet(id2);
         sArtSetHolderObject[0x14] = handle;
         if (handle == 0) {
-            Abend_Log(lbl_802FC5CC, __repair_phase_id);
+            Abend_Log(lbl_802FC5CC, id2);
         } else if (countArtSetEntries(handle) < 4) {
-            Abend_Log(lbl_802FC590, __repair_phase_id);
+            Abend_Log(lbl_802FC590, id2);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
             sArtSetHolderObject[0x15] = 0x66000000;
@@ -554,7 +553,7 @@ u32 __repair_phase_id;
                 *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
                 *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
             }
-            c = lbl_805602EC;
+            c = 23.0f;
             ((f32 *)sArtSetHolderObject)[0] = c;
             ((f32 *)sArtSetHolderObject)[1] = c;
             ((f32 *)sArtSetHolderObject)[3] = c;
@@ -562,9 +561,9 @@ u32 __repair_phase_id;
         }
     }
     if (count > 2) {
-        lbl_8055D4D8 = lbl_805602F0;
+        lbl_8055D4D8 = 128.0f;
     } else {
-        lbl_8055D4D8 = lbl_805602F4;
+        lbl_8055D4D8 = 240.0f;
     }
     if (count == 1) {
         tab[1] = 0;
