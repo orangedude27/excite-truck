@@ -269,21 +269,21 @@ void reportCardCheckFailures(void) {
 extern char gSdCardPresent, lbl_8055D2A4;
 #pragma push
 #pragma scheduling invalid_target
-void copyAsciiSongName(unsigned char *dst, const unsigned char *src, int count) {
-    while (count > 1 && (signed char)*src != 0) {
+/* Copy a song file name into a display buffer, keeping ASCII bytes and writing one '?' for each multi-byte (Shift-JIS) character, stopping one short of capacity to keep the result terminated. */ void copyAsciiSongName(unsigned char *dest, const unsigned char *src, int capacity) {
+    while (capacity > 1 && (signed char)*src != 0) {
         if (*src < 0x80) {
-            *dst++ = *src++;
-            count--;
+            *dest++ = *src++;
+            capacity--;
         } else {
-            *dst++ = '?';
+            *dest++ = '?';
             src++;
-            count--;
+            capacity--;
             if ((signed char)*src != 0) {
                 src++;
             }
         }
     }
-    *dst = 0;
+    *dest = 0;
 }
 
 void fn_802E9EB8(void) {
