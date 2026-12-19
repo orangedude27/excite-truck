@@ -1357,11 +1357,11 @@ s32 fn_802B0130(void *entry) {
     return (s32)(((u32)field >> 31) + field) >> 1;
 }
 
-extern int fn_801E8718(int);
+extern int getPlayerDrawListSlot(int);
 extern void fn_802AEB3C();
-/* fn_801E8718(-1) returns the active entry's 0x38-byte transform snapshot;
+/* getPlayerDrawListSlot(-1) returns the active entry's 0x38-byte transform snapshot;
  * fn_802AEB3C consumes that pointer (still in r3) to rebuild its state. */
-#define getActiveState fn_801E8718
+#define getActiveState getPlayerDrawListSlot
 #define rebuildState   fn_802AEB3C
 /* Rebuild the active entry's state: fetch its transform snapshot, then run the
  * full state/geometry setup that consumes the returned pointer. */

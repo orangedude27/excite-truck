@@ -2155,7 +2155,7 @@ inline void fn_801FA2C4_setAnim(u8 *p, s32 mode) {
         startAnimPlayer(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)randomIntInRange)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), gZero);
 }
 extern "C" f32 readFrameTime(void);
-extern "C" u8 *fn_801E8718(s32);
+extern "C" u8 *getPlayerDrawListSlot(s32);
 extern "C" f32 PSVECSquareDistance(const void *, const void *);
 extern "C" void fn_801E6E9C(void *, f32);
 extern "C" s32 isAnimClipFinished(void *);
@@ -2198,7 +2198,7 @@ extern "C" void fn_80203FF8(void);
     statePlaying = 0;
     /* Every distance-controlled animation of the stage, in turn. */
     for (; node != 0; node = *(u8 **)(node + 0x68)) {
-        s32 close = PSVECSquareDistance(fn_801E8718(0) + 0x24, node + 0x24) < *(f32 *)(node + 0x5c);
+        s32 close = PSVECSquareDistance(getPlayerDrawListSlot(0) + 0x24, node + 0x24) < *(f32 *)(node + 0x5c);
         s32 active;
         s32 near;
         s32 state = *(s32 *)(node + 0x60);

@@ -885,7 +885,7 @@ void initSnowEmitter(void *emitter) {
 }
 #pragma opt_propagation reset
 extern f32 lbl_8056488C;
-extern void *fn_801E8718();
+extern void *getPlayerDrawListSlot();
 extern void fn_802A62CC(void *, s32);
 extern s32 checkPlayerEntryFlags(s32);
 extern f32 PSVECDotProduct(f32 *, f32 *);
@@ -916,7 +916,7 @@ void fn_802A5CA4(void *arg0)
     s32 matrix[12];
   } w;
   struct Obj *obj = (struct Obj *) arg0;
-  s32 *source = (s32 *) fn_801E8718(obj->model);
+  s32 *source = (s32 *) getPlayerDrawListSlot(obj->model);
   s32 a;
   s32 b;
   b = source[0]; a = source[1]; w.matrix[0] = b; w.matrix[1] = a;
@@ -1353,7 +1353,7 @@ void fn_802A6A7C(void *arg0)
     f32 vel[3];
     f32 axis[3];
   } *obj = (struct Obj *) arg0;
-  f32 *m = (f32 *) fn_801E8718(((struct Obj *) arg0)->model);
+  f32 *m = (f32 *) getPlayerDrawListSlot(((struct Obj *) arg0)->model);
   f32 disp[3];
   f32 in[3];
   long pad;
@@ -1849,7 +1849,7 @@ void scatterWeatherParticles(s32 system)
 }
 extern f32 PSVECSquareDistance(const void *, const void *);
 extern double mslSqrt(double);
-extern void *fn_801E8718(s32);
+extern void *getPlayerDrawListSlot(s32);
 extern f32 lbl_805648CC;
 extern f32 lbl_805648D0;
 extern f32 lbl_805648D4;
@@ -1869,7 +1869,7 @@ void updateMistItemFog(void *arg0)
   Obj802A775C *new_var2;
   void *cam;
   f32 temp;
-  cam = ((u8 *) fn_801E8718(0)) + 0x24;
+  cam = ((u8 *) getPlayerDrawListSlot(0)) + 0x24;
   distSq = PSVECSquareDistance(cam, &obj->posX);
   temp = obj->radius * obj->radius;
   if (distSq > temp)

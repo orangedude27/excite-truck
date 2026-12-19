@@ -1114,7 +1114,7 @@ void fn_8028BD5C(s32 effectList) {
 }
 
 extern s32 getCurrentPlayerIndex(void);
-extern void *fn_801E8718(void);
+extern void *getPlayerDrawListSlot(void);
 extern s32 checkPlayerEntryFlags(s32);
 extern void fn_8028C11C(void *, s32 *, s32 *);
 extern void DrawList_ResetAndBeginMode2(s32);
@@ -1135,7 +1135,7 @@ extern f32 fn_802C9A4C(f32);
         s32 p6;
     };
     s32 playerIndex = getCurrentPlayerIndex();
-    struct State *player = (struct State *)fn_801E8718();
+    struct State *player = (struct State *)getPlayerDrawListSlot();
     struct State transform;
     struct Pair *slot;
 

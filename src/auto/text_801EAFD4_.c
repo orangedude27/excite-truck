@@ -711,7 +711,7 @@ typedef struct {
 } EBContext;
 
 extern void MlistClear(s32);
-extern void fn_801E8718(s32);
+extern void getPlayerDrawListSlot(s32);
 extern f32 getPlayerProgress(s32);
 extern void renderWaterReflection(f32);
 extern s32 GetRacerCount(void);
@@ -756,7 +756,7 @@ void fn_801EBD14(void) {
     /* In multiplayer, notify the player's race slot of its current value. */
     if (GetRacerCount() > 1) {
         waterValue = getPlayerProgress(playerIndex);
-        fn_801E8718(playerIndex);
+        getPlayerDrawListSlot(playerIndex);
         renderWaterReflection(waterValue);
     }
 }
@@ -769,7 +769,7 @@ void fn_801EBD14(void) {
         fn_802B0144();
         if (GetRacerCount() == 1) {
             reflectionValue = getPlayerProgress(-1);
-            fn_801E8718(-1);
+            getPlayerDrawListSlot(-1);
             renderWaterReflection(reflectionValue);
         }
     }

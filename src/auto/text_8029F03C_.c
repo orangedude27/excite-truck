@@ -956,7 +956,7 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 extern float lbl_805646BC, lbl_805646C0, lbl_805646C8;
-extern "C" void *fn_801E8718(int);
+extern "C" void *getPlayerDrawListSlot(int);
 extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int GetRacerCount(void);
 #pragma push
@@ -984,7 +984,7 @@ void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
 body:
     {
         float dot;
-        struct Entry *entry = (struct Entry *)fn_801E8718(i);
+        struct Entry *entry = (struct Entry *)getPlayerDrawListSlot(i);
         float radius;
         copy = *entry;
         point.x = pos->values[0] + *(float *)((char *)obj + 0x30);

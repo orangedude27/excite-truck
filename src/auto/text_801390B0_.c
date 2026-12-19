@@ -59,7 +59,7 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
  * and, for a player/racer vehicle (type 0x50), their split-screen player slot
  * in the low two bits of +0x260.  Anything that is not a racer vehicle reports
  * slot 0; the caller turns the slot into that player's 0x38-byte record
- * (fn_801E8718). */
+ * (getPlayerDrawListSlot). */
 int fn_801392F8(void *vehicle) {
     if (*(int *)((unsigned char *)vehicle + 0x1F0) == 0x50) {
         return *(unsigned char *)((unsigned char *)vehicle + 0x260) & 3;
@@ -82,7 +82,7 @@ extern float lbl_80561408;
 extern void drawArtPanel(void *, int, int);
 extern int getRegisteredObject(int);
 extern int fn_801392F8(void *);
-extern void *fn_801E8718(long);
+extern void *getPlayerDrawListSlot(long);
 extern double mslSqrt(float x);
 extern float PSVECMag(void *);
 extern int isArenaSlotAvailable(int);
@@ -96,6 +96,7 @@ extern double __fabs(double);
 #pragma processor 603
 #pragma use_lmw_stmw off
 void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
+int *temp2;
 #pragma dont_inline on
     float v[30];
     float f25, f28, f23, f24, f26, f27, f29, f30, f31, f22, f21;
@@ -107,15 +108,16 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     o1 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFB8);
     drawArtPanel(o1, -1, arg1);
     o2 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFC8);
-    *(int *)&v[10] = *(int *)(o2 + 4);
+    { __typeof__(v[10]) __load_first = v[10]; temp2 = (int *) & __load_first; }
+    *temp2 = *(int *)(o2 + 4);
     *(int *)&v[11] = *(int *)(o2 + 8);
     v[0] = *(float *)(o2 + 0x10);
     v[1] = *(float *)(o2 + 0x14);
     v[8] = v[10] + v[0];
     v[9] = v[11] + v[1];
-    ip = fn_801E8718(fn_801392F8((void *)getRegisteredObject(arg2)));
-    if (s_floatEpsilon <= (float)__fabs((double)*(float *)(ip + 0x18)) ||
-        s_floatEpsilon <= (float)__fabs((double)*(float *)(ip + 0x20))) {
+    ip = getPlayerDrawListSlot(fn_801392F8((void *)getRegisteredObject(arg2)));
+    if ((float)__fabs((double)*(float *)(ip + 0x18)) > s_floatEpsilon ||
+        (float)__fabs((double)*(float *)(ip + 0x20)) > s_floatEpsilon) {
         float temp;
         temp = *(float *)(ip + 0x18);
         ex = temp;
@@ -183,7 +185,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
                     t3 = f26 * farg0;
                     cl0 = (mag - t3) / (f27 * farg0 - t3);
                     if (f25 < cl0) cl0 = f25;
-                    if (cl0 <= f28) cl0 = f28;
+                    cl0 = cl0 <= f28 ? f28 : cl0;
                     f22 = f25 + cl0 * f29;
                     t3 = f27 * farg0;
                     cl1 = (mag - t3) / (f30 * farg0 - t3);
@@ -192,7 +194,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
                     f21 = f25 + cl1 * f31;
                     if (mag > farg0) {
                         t4 = PSVECMag((void *)&v[12]);
-                        if (s_floatEpsilon < (float)__fabs((double)t4)) {
+                        if ((float)__fabs((double)t4) > s_floatEpsilon) {
                             k = farg0 / t4;
                             v[12] *= k;
                             v[13] *= k;

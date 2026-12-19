@@ -2145,12 +2145,13 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
     dst->z = src->z;
 }
 
-#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation on
 funcptr_t fn_801C7990(void) {
     Unk_80437D88 *s = &lbl_80437D88;
-    Vec *src = &s->f_4E0;
-    Vec *dst1 = &s->f_6F8;
-    Vec *dst2 = &s->f_4D4;
+    register Vec *src = &s->f_4E0;
+    register Vec *dst1 = &s->f_6F8;
+    register Vec *dst2 = &s->f_4D4;
 
     dst1->x = src->x;
     dst1->y = src->y;
@@ -2162,7 +2163,6 @@ funcptr_t fn_801C7990(void) {
     lbl_8055E868 = fn_801C7964;
     return fn_801C7964;
 }
-#pragma opt_propagation reset
 void resetDebugPosition(void) {
     /* Debug-menu item callback: reset the debug position slot to the reference position,
      * clear the position flag, pick the idle menu action and re-enable the debug menu. */
@@ -2366,9 +2366,13 @@ void fn_801C7FE4(void) {
     strcpy((char *)obj + 0x114, (char *)base + 0x5F8);
     *(s32 *)((char *)obj + 0x10) = parseWhoListMask((s32)obj + 0x14);
     *(s32 *)((char *)obj + 0x10) &= ~parseWhoListMask((s32)obj + 0x114);
-    *(f32 *)((char *)obj + 0x214) = *(f32 *)((char *)base + 0x4E0);
-    ((f32 *)((char *)obj + 0x218))[0] = ((f32 *)((char *)base + 0x4E0))[1];
-    ((f32 *)((char *)obj + 0x218))[1] = ((f32 *)((char *)base + 0x4E0))[2];
+    {
+        Vec *src = (Vec *)((char *)base + 0x4E0);
+        Vec *dst = (Vec *)((char *)obj + 0x214);
+        dst->x = src->x;
+        dst->y = src->y;
+        dst->z = src->z;
+    }
     sprintf((char *)base + 0x238, lbl_80336FB0, *(f32 *)obj);
     qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
@@ -3301,7 +3305,7 @@ void menuActivate(f32 arg0)
   strcpy(sDebugConsoleLine, emptyLineString);
   entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (gDebugMenuIndex * 0x10))))[gDebugMenuItem];
   entry->callback(entry);
-  id = *((s32 *) (((int) ((*((u32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (gDebugMenuItem << 4))) + 0x8));
+  id = *((s32 *) (((int) ((*((s32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (u32)(gDebugMenuItem << 4))) + 0x8));
   if (id == 0x22)
   {
     gDebugMenuIndex = lbl_8055E870;
@@ -3803,7 +3807,7 @@ extern f32 lbl_805629D0;
 extern f32 lbl_805629D8;
 extern char lbl_8055AB18[], lbl_8055AB20[], lbl_8055AB24[], lbl_8055AB28[], lbl_8055AB2C[];
 extern char lbl_8055A964[], lbl_8055A968[], lbl_8055A974[], lbl_8055A984[], lbl_8055A98C[];
-extern void *fn_801E8718(s32);
+extern void *getPlayerDrawListSlot(s32);
 extern void DrawList_loadMatrix(void *);
 extern void updateCameraProjectionFromProgress(s32);
 extern void drawSphereAt(void *, s32, f32);
@@ -3981,7 +3985,7 @@ void fn_801CA67C(void)
     }
     if ((u8) lbl_8055E83A != 0) fn_801C9830();
     if (sTimelineEntryCount > 0 && lbl_8055E828 < sTimelineEntryCount) {
-        DrawList_loadMatrix(fn_801E8718(0));
+        DrawList_loadMatrix(getPlayerDrawListSlot(0));
         updateCameraProjectionFromProgress(0);
         copy = *(DebugTimelineEntry *) ((char *)(s32) sTimelineEntryTable + lbl_8055E828 * 0x30c);
         switch (copy.mode) {

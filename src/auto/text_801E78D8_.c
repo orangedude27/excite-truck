@@ -427,19 +427,19 @@ void updateFrameData(void) {
     typedef struct { long a[8]; } Copy32;
     typedef struct { long a[2]; } Copy8;
     char *obj;
-    long long t0, t1;
-    long i, j;
     float g, h;
+    long i, j;
     char *dst;
     char *src;
     float scale;
     unsigned long idx;
+    long long t0, t1;
     t0 = ((long long (*)())KERNEL_GetTimeUs)();
     obj = (char *)waitForPhysicsInit();
-    if (lbl_80562DB4 < ((*(float *)obj) - sLastFrameTime)) g = ((*(float *)obj) - sLastFrameTime); else g = lbl_80562DB4;
-    if (g > lbl_80562DB8) g = lbl_80562DB8; else g = g;
+    if (0.5f < ((*(float *)obj) - sLastFrameTime)) g = ((*(float *)obj) - sLastFrameTime); else g = 0.5f;
+    if (g > -0.5f) g = -0.5f; else g = g;
     h = (float)(double)g;
-    if (h > lbl_80562DBC) h = lbl_80562DBC; else h = h;
+    if (h > 0.0f) h = 0.0f; else h = h;
     sDeltaTimeSeconds = h;
     temp2 = (float *)obj;
     sLastFrameTime = *temp2;
@@ -868,7 +868,7 @@ long getPlayerConfigLong(long playerIndex) {
 }
 
 extern unsigned char lbl_80487D00[];
-void *fn_801E8718(long playerIndex) {
+void *getPlayerDrawListSlot(long playerIndex) {
     /* Return a pointer to the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return lbl_80487D00 + playerIndex * 0x38;

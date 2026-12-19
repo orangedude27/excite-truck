@@ -924,7 +924,7 @@ s32 CompareCarDistanceRecords(void *arg0, void *arg1) {
 }
 
 extern s32 GetRacerCount(void);
-extern void *fn_801E8718(s32);
+extern void *getPlayerDrawListSlot(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern f32 GetPlayerSpeed(s32);
 extern s32 GetPlayerEntryFlag(s32);
@@ -977,7 +977,7 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
   id = ids;
   for (playerIdx = 0; playerIdx < count; playerIdx++)
   {
-    source = (struct Entry *) fn_801E8718(playerIdx);
+    source = (struct Entry *) getPlayerDrawListSlot(playerIdx);
     entry->first[0] = source->first[0];
     entry->first[1] = source->first[1];
     entry->first[2] = source->first[2];

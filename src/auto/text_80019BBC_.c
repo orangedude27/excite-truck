@@ -285,7 +285,7 @@ static inline void transformBasis(f32 *dst, const f32 *src,
     }
 }
 extern s32 GetPlayerCarIndex(s32);
-extern void *fn_801E8718(s32);
+extern void *getPlayerDrawListSlot(s32);
 extern double atan2Thunk(f32, f32);
 extern void *getCarRecord(s32);
 extern s32 getRealCarRecordCount(void);
@@ -359,7 +359,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     s.objKey = *(s32 *)((u8 *)obj + 0x44);
     s.resource = GetPlayerCarIndex(s.objKey);
     s.global = lbl_8055D5B4;
-    source = (u32 *)fn_801E8718(s.objKey);
+    source = (u32 *)getPlayerDrawListSlot(s.objKey);
     destination = frame.matrix;
     b = source[6]; a = source[8]; destination[6] = b;
     c = source[0]; destination[8] = a;
@@ -395,7 +395,7 @@ recordLoop:
 recordCheck:
     if (index < *(s32 *)((u8 *)s.data + 0x44)) goto recordLoop;
 
-    source = (u32 *)fn_801E8718(s.objKey);
+    source = (u32 *)getPlayerDrawListSlot(s.objKey);
     destination2 = frame.matrix2;
     b = source[6]; a = source[8]; destination2[6] = b;
     c = source[0]; destination2[8] = a;
