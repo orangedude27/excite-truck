@@ -18,6 +18,26 @@ enum CarType {
     CAR_TYPE_T = 0x54  /* never a real car */
 };
 
+/* One car's live state for a frame (updateFrameData hands it to
+   updateCarRecordLiveState).  It is copied whole into the 0x0C-0x43 part of a
+   CarMgrEntry, so its fields line up with that part of the record. */
+struct CarFrameState {
+    s32 field00; /* 0x00 */
+    s32 rank;    /* 0x04 1-based place in the race; 0 when unranked */
+    s32 field08; /* 0x08 */
+    f32 f0C;     /* 0x0C */
+    s32 field10; /* 0x10 */
+    f32 f14;     /* 0x14 */
+    f32 f18;     /* 0x18 */
+    f32 f1C;     /* 0x1C */
+    f32 f20;     /* 0x20 */
+    s32 field24; /* 0x24 */
+    u8 field28;  /* 0x28 */
+    f32 f2C;     /* 0x2C */
+    s32 field30; /* 0x30 */
+    s32 field34; /* 0x34 */
+};               /* 0x38 */
+
 /* One car of the table.  fn_801EA59C installs a car from its definition (the
    word at +0x00 of it is the CarType, the 0x74 bytes after it are copied in
    whole), updateCarRecordLiveState refreshes 0x0C-0x40 from the live object every frame. */
