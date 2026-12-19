@@ -103,7 +103,7 @@ void applyGameLoopMenuState(s32 confirmCallback, s32 frameHandler, s32 selection
 }
 void applyGameLoopMenuState(s32, s32, s32);
 #define sAudioFlagD audioFlagD
-void fn_8000D048(void) {
+void enableAudioGameLoopMenu(void) {
     /* Initialize the audio state, then set audio flag D active. */
     ((void (*)(void))applyGameLoopMenuState)();
     sAudioFlagD = 1;

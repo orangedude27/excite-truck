@@ -718,7 +718,7 @@ extern int Sound_isActive(void);
 extern int fn_8000D764(void);
 extern int isTipsOverlayShown(void);
 extern int fn_80161C70(void);
-extern void fn_8000D048(void *, void *, int);
+extern void enableAudioGameLoopMenu(void *, void *, int);
 extern void setActiveController(int);
 extern void updateAllPadStates(void);
 extern int getActivePhysicsCommandFlags(void);
@@ -767,7 +767,7 @@ void GameLoop_handleHomeAndKeys(void) {
         gCurrentState == (void *)gGameStateTable) {
         value = fn_8000D764();
         if (value != -1) {
-            fn_8000D048((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
+            enableAudioGameLoopMenu((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
             setActiveGameState(1);
             gLastStateTick = value;
         }
