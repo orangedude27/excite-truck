@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sDtorRecordTailBlob;
-extern int lbl_8055EA60;
+extern int sDtorRecordTailWord;
 void fn_8000D838(void *);
 void fn_801E45A0(void) {
     /* Static initializer: register sDtorRecordTailBlob as a static-destructor record,
-       then set the adjacent float sentinel (lbl_8055EA60) to 0xFFFF0000 (-1.0f). */
+       then set the adjacent float sentinel (sDtorRecordTailWord) to 0xFFFF0000 (-1.0f). */
     fn_8000D838(&sDtorRecordTailBlob);
-    lbl_8055EA60 = 0xFFFF0000;
+    sDtorRecordTailWord = 0xFFFF0000;
 }
 
 #pragma force_active on
