@@ -2285,7 +2285,7 @@ extern "C" f32 fn_8019DDEC(void *obj) {
 extern f32 fltHalf;
 extern f32 fltTwo;
 extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
-extern f32 lbl_80562350;
+extern f32 fltFour;
 extern f32 lbl_80562354;
 extern f32 lbl_80562358;
 #pragma processor 750
@@ -2310,7 +2310,7 @@ extern "C" s32 intersectRaySphere(const f32 *arg0, const f32 *arg1, f32 *arg2, f
     dot2 = PSVECDotProduct((const Vec *)delta, (const Vec *)delta);
     radiusSq = farg0 * farg0;
     valueSq = val * val;
-    t = valueSq - lbl_80562350 * (dot2 - radiusSq);
+    t = valueSq - fltFour * (dot2 - radiusSq);
     if (t > lbl_80562354) {
         mag = (f32)mslSqrt(t);
         scale = fltHalf * (-val - mag);
