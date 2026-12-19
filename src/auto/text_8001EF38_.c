@@ -11,7 +11,7 @@ extern char sScoringLimiterMsg[];
 
 /* One of the 8 lifetime counters (sSrcCoefTable): the short key a caller
  * looks it up by ("score", "win", ...), its "Achievements:<KEY>" archive
- * key, the id resolved by getLocalizedText and the value list fn_8001EFF0 builds. */
+ * key, the id resolved by getLocalizedText and the value list buildAchievementCounterValues builds. */
 typedef struct SrcCoef {
     s32 unk0;
     s32 unk4;
@@ -20,14 +20,14 @@ typedef struct SrcCoef {
 } SrcCoef;
 
 /* One row of a lifetime counter's threshold list, read off one "level" child
- * node of the ACHV archive by fn_8001EFF0: the value the counter has to reach
+ * node of the ACHV archive by buildAchievementCounterValues: the value the counter has to reach
  * and the model name that goes with it. */
 typedef struct AchThreshold {
     s32 threshold; /* "threshhold" attribute */
     s32 model;     /* "model_name" attribute */
 } AchThreshold;    /* 8 bytes; the rows are kept in rising order */
 
-/* What SrcCoef.unkC points at: the rows fn_8001EFF0 allocated for one
+/* What SrcCoef.unkC points at: the rows buildAchievementCounterValues allocated for one
  * counter, and how many of them there are. */
 typedef struct AchThresholdList {
     AchThreshold* rows; /* at 0x00, count * 8 bytes */
@@ -89,7 +89,7 @@ s32 getCounterLevelCount();
 extern void MemcardRegisterChunk(int, int, void *, int, void (*)(long));
 extern void registerIdentCallback(void (*)(long, long));
 void initAchievements(void);
-void fn_8001EFF0(void);
+void buildAchievementCounterValues(void);
 extern char lbl_802FDE68[];
 extern char lbl_802FE0D4[], lbl_802FE0E0[], lbl_802FE0EC[], lbl_802FE0FC[];
 extern char lbl_80558D5C[8], lbl_80558D64[8], lbl_80558D6C[8];
@@ -119,7 +119,7 @@ struct VObj { VTbl* vt; };
  * the lifetime-counter coefficient table from it. */
 void initAchievementsSubsystem(void) {
     initAchievements();
-    fn_8001EFF0();
+    buildAchievementCounterValues();
 }
 
 void addPendingCounterValue(void) {
@@ -276,7 +276,7 @@ struct ValueNode_8001EFF0 {
 
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_8001EFF0(void) {
+extern "C" void buildAchievementCounterValues(void) {
     struct L {
         s32 *res;
         s32 idx;
@@ -642,7 +642,7 @@ no_coef:
 #pragma scheduling on
 /* RealName: Achievements_GetCounterLevelCount
  * How many threshold levels a lifetime counter has: the number of rows
- * fn_8001EFF0 built for it from the ACHV archive.  0 for a counter index
+ * buildAchievementCounterValues built for it from the ACHV archive.  0 for a counter index
  * outside the table or one with no threshold list at all. */
 /* Return how many threshold levels a lifetime counter has (0 if the index is out of range or has no threshold list). */ s32 getCounterLevelCount(s32 counter) {
     SrcCoef *base;
