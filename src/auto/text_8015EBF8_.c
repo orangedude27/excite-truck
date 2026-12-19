@@ -19,7 +19,7 @@ extern char lbl_8055A070[4];
 __declspec(section ".sdata") extern char lbl_8055A078[];
 #define ERASER_NAME lbl_8055A078 /* .sdata string "eraser" */
 extern int gParamEntryRegistry;
-extern int lbl_8055E2A0;
+extern int gSortedParamIndex;
 void releaseParamObject(int *arg0);
 void releaseParamEntryRegistry(int *arg0);
 extern float lbl_805617D0;
@@ -481,7 +481,7 @@ extern void *operatorNewArray(int, int);
 extern void qsortWrapper(void *, int, int, void *);
 extern int fn_8015F3EC(unsigned short *, unsigned short *);
 extern char lbl_8032F4A0[];
-extern int lbl_8055A098, gParamEntryRegistry, lbl_8055E2A0;
+extern int lbl_8055A098, gParamEntryRegistry, gSortedParamIndex;
 #pragma push
 #pragma scheduling 603
 /* Collects, per index, the registry entry that first reaches it, into the arrow buffer. */
@@ -514,7 +514,7 @@ void fn_8015F3FC(void *arg0)
   dst[2] = count;
   dst[1] = 0;
   dst[3] = (int) array;
-  *((int *) (&lbl_8055E2A0)) = (int) dst;
+  *((int *) (&gSortedParamIndex)) = (int) dst;
   if (count <= 0)
   {
     return;
@@ -543,7 +543,7 @@ void fn_8015F3FC(void *arg0)
     if ((index == ((*((volatile int *) (gParamEntryRegistry + 4))) - 1)) && ((*((unsigned short *) (((char *) (*((int *) gParamEntryRegistry))) + offset))) < i))
     {
       src = (int *) (*((int *) gParamEntryRegistry));
-      out = *((int **) (&lbl_8055E2A0));
+      out = *((int **) (&gSortedParamIndex));
       items = (int *) out[0];
       outIndex = out[1];
       out[1] = outIndex + 1;
@@ -552,7 +552,7 @@ void fn_8015F3FC(void *arg0)
     else
     {
       src = (int *) (((char *) (*((int *) gParamEntryRegistry))) + offset);
-      out = *((int **) (&lbl_8055E2A0));
+      out = *((int **) (&gSortedParamIndex));
       items = (int *) out[0];
       outIndex = out[1];
       out[1] = outIndex + 1;
@@ -568,8 +568,8 @@ void fn_8015F554(void) {
 
 void fn_8015F558(void) {
     // Releases the module's two global parameter structures: the derived item-pointer array at
-    // lbl_8055E2A0 and the parameter-entry registry (gParamRegistry) at gParamEntryRegistry.
-    releaseParamObject(&lbl_8055E2A0);
+    // gSortedParamIndex and the parameter-entry registry (gParamRegistry) at gParamEntryRegistry.
+    releaseParamObject(&gSortedParamIndex);
     releaseParamEntryRegistry(&gParamRegistry);
 }
 
@@ -943,7 +943,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
     int ctr, j, n;
     s32 ret = 0;
 
-    if ((void *)lbl_8055E2A0 != (void *)0) {
+    if ((void *)gSortedParamIndex != (void *)0) {
         obj2 = ((void *(*)(void *))(*(void ***) *(void **)((char *)arg0 + 0x270))[6])(*(void **)((char *)arg0 + 0x270));
         sub = *(void **)((char *)obj2 + 0x2C);
         idx = (*(s32 *)((char *)obj2 + 4) - *(s32 *)((char *)sub + 0x1C)) / 60;
@@ -951,8 +951,8 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
         tmp = *(f32 *)((char *)arg0 + 0x25D4) * lbl_80561814;
         lim = (lbl_80561818 > tmp) ? tmp : lbl_80561818;
         sp8 = arg2;
-        p26 = (s32 *)((s32 **)lbl_8055E2A0)[0][idx];
-        ((void (*)(void *, void *))fn_801606B8)(&sp8, *(void **)lbl_8055E2A0);
+        p26 = (s32 *)((s32 **)gSortedParamIndex)[0][idx];
+        ((void (*)(void *, void *))fn_801606B8)(&sp8, *(void **)gSortedParamIndex);
         hp = table;
         for (j = 0; j < 64; j++) { hp->x = lim; hp->y = 0; hp++; }
         normalizeHitDirection(sp50, (void *)sp68);
