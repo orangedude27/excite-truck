@@ -279,7 +279,7 @@ extern "C" void fn_8001DF04(void) {
 #pragma scheduling invalid_target
 /* Show the continue-prompt HUD overlay via its virtual apply; the two arguments
  * are placeholders and are ignored by the overlay. */
-extern "C" void showContinueMenu(void) {
+/* Show the continue-prompt HUD overlay pane via its virtual apply; the two arguments are placeholders the overlay ignores. */ extern "C" void showContinueMenu(void) {
     ((HudOverlayPane *)hudOverlays[OVERLAY_CONTINUE])->apply(9, 17);
 }
 #pragma scheduling on
