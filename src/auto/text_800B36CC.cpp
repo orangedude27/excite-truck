@@ -20386,7 +20386,7 @@ check:
     }
 }
 
-extern "C" void fn_800CFAC8(void *object) {
+extern "C" void guiComponentInit(void *object) {
     /* Clear the bytes at +4..+0xB and the flag at +0x18 of the object. */
     u8 *bytes = (u8 *)object;
     bytes[0x18] = 0;
