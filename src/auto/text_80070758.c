@@ -5130,7 +5130,7 @@ void fn_80070844(void *p_msg) {
     GKI_send_msg(A2DP_MEDIA_TASK, TASK_MBOX_0, p_msg);
 }
 
-void initBteProfiles(void) {
+/* Bring up the enabled Bluetooth profiles on top of BTE/BTA: RFCOMM, GAP, the HID device and the HID host. */ void initBteProfiles(void) {
     /* Bring up the enabled Bluetooth profiles after the core BTE/BTA layers:
      * RFCOMM, GAP and the HID device, then clear their shared control block. */
     RFCOMM_Init();
