@@ -31,7 +31,7 @@ extern s32 gHeapPendingSize;
 extern s32 gHeapReadyFlag;
 extern s32 gHeapBufferHandle;
 extern char lbl_8055DF81;
-extern char lbl_8032A448[];
+extern char sLightStackMaxAllocMsg[];
 void MemDumpRing(void *);
 
 s32 alignUp(s32, s32);
@@ -602,8 +602,8 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     u8 *p;
     s32 limit;
     s32 rounded;
-    u8 *beg;
     u8 *end;
+    u8 *beg;
     s32 peak;
     s32 cur;
     arg1 = ((s32 (*)(s32, s32))alignUp)(arg1, 0x40);
@@ -637,14 +637,12 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     limit = arg1 + *(s32 *)((u8 *)arg0 + 4) + 0x40;
     *(s32 *)((u8 *)arg0 + 4) = limit;
     if (limit < *(s32 *)((u8 *)arg0 + 8)) {
-        rounded = ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4);
-        *(u32 *)((u8 *)record + rounded + 0x40) = 0x53544B41;
+        u8 *tail = (u8 *)record + ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4);
+        *(u32 *)(tail + 0x40) = 0x53544B41;
     }
     peak = *(s32 *)((u8 *)arg0 + 0x14);
     cur = *(s32 *)((u8 *)arg0 + 4);
-    if (peak < cur)
-        peak = cur;
-    *(s32 *)((u8 *)arg0 + 0x14) = peak;
+    *(s32 *)((u8 *)arg0 + 0x14) = (peak < cur) ? cur : peak;
     end = (u8 *)record + arg1 + 0x40;
     beg = (u8 *)record + 0x40;
     if (end >= *(u8 **)((u8 *)arg0 + 0x1C))
@@ -719,13 +717,13 @@ done:
 }
 extern int strcmp(const char *, const char *);
 extern char lbl_80559970, lbl_80559974;
-#pragma push
-#pragma use_lmw_stmw off
-void fn_80128C5C(void *arg0, int arg1, int arg2) {
+#pragma scheduling on
+#pragma opt_lifetimes off
+void fn_80128C5C(int *arg0, int arg1, int arg2) {
     register char *text = gMemDebugStrings;
-    register int used;
-    register int count;
-    register int offset;
+    int used;
+    int count;
+    int offset;
     int equal;
     int useAlt;
     void *message;
@@ -768,7 +766,6 @@ void fn_80128C5C(void *arg0, int arg1, int arg2) {
         ((void (*)(void *, ...))Abend_Log)(text + 0x3F8);
     }
 }
-#pragma pop
 /* Verify every block of a ring heap: from offset 0 step by (the block's size
  * word at +0x28) + a 0x40 header while offset stays below the ring's limit at
  * +4, panicking with 'MemVerifyAll fails %x' if any block's signature word is
@@ -841,7 +838,7 @@ extern "C" void padStackArenaToAlignment(void *allocator, s32 alignment) {
 /* Log the light stack allocator's peak usage ("Max alloc <max>K/<total>K"),
  * converting its byte counters at +0x10 and +0xC to KiB. */
 void fn_80128F68(void *allocator) {
-    Abend_Log(lbl_8032A448,
+    Abend_Log(sLightStackMaxAllocMsg,
         (void *)(*(s32 *)((u8 *)allocator + 0x10) / 1024),
         (void *)(*(s32 *)((u8 *)allocator + 0xC) / 1024));
 }
