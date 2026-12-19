@@ -306,7 +306,7 @@ extern "C" void getContestDisplayName(void *__restrict selection) {
     void *props = *(void **)((char *)entry + 0x20);
     ((PropertyBag *)props)->getNamedKey((int)&kNameKey);
 }
-extern "C" void fn_8027D7B8(const void *selection) {
+extern "C" void getEventDisplayNameForSelection(const void *selection) {
     /* UI callback: read the contest id from selection+0xC, look up its 0x28-byte
      * contest entry, and pass the entry's event id (entry+8) to the event-name lookup. */
     int contestId = *(const int *)((const char *)selection + 0xC);
@@ -583,8 +583,8 @@ extern "C" void *createRecordCollection(int arg0)
   int bit2;
   int i;
   int cnt;
+  int filtered;
   int limit;
-  unsigned char filtered;
   int bit1;
   int bit1Zero;
   Ent_8027DB40 *e;
@@ -600,11 +600,7 @@ extern "C" void *createRecordCollection(int arg0)
     flagA = 1;
   }
   limit = getMaxExcitePoints();
-  filtered = 0;
-  if ((flagA == 0) && (((int (*)(int)) checkPlayerGroupListValid)(0) == 0))
-  {
-    filtered = 1;
-  }
+  filtered = ((flagA == 0) && (((int (*)(int)) checkPlayerGroupListValid)(0) == 0)) ? 1 : 0;
   cnt = 0;
   for (i = 0; i < getUnlockableCount(); i++)
   {
@@ -636,20 +632,12 @@ extern "C" void *createRecordCollection(int arg0)
       {
         bit1 = 0;
       }
-      b = 0;
-      if ((!(info[0xA0 / 4] & 2)) && (info[8 / 4] != info[4 / 4]))
-      {
-        b = 1;
-      }
+      b = ((!(info[0xA0 / 4] & 2)) && (info[8 / 4] != info[4 / 4])) ? 1 : 0;
       if ((bit1 == 0) && (bit2 != 0))
       {
         continue;
       }
-      c = 0;
-      if ((b != 0) && ((flagA != 0) || ((bit1Zero != 0) && (isUnlockableWithinLimits(e->id) != 0))))
-      {
-        c = 1;
-      }
+      c = ((b != 0) && ((flagA != 0) || ((bit1Zero != 0) && (isUnlockableWithinLimits(e->id) != 0)))) ? 1 : 0;
       obj->add(e->id, bit1, c);
     }
   }
