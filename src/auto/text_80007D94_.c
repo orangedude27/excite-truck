@@ -144,7 +144,7 @@ void initRaceEventSubsystem(void) {
 #pragma dont_inline releaseRaceEventConfig
 void releaseRaceEventConfig(void);
 #pragma dont_inline releaseRaceEventConfig
-void shutdownRaceEventSubsystem(void) {
+/* Tear down the race-event subsystem: release the per-controller model list, resume the pending alarm thread, then free the parsed config. */ void shutdownRaceEventSubsystem(void) {
     /* Tear down the race-event subsystem: release the per-controller model
        list, resume the pending alarm thread, then free the parsed config. */
     unloadModeResources();
