@@ -1186,7 +1186,7 @@ void fn_801F3514(void *arg0)
   extern char lbl_8033AC18[];
   extern int *getWeatherState();
   extern int setLightAmbientColor();
-  extern int fn_802923C4();
+  extern int setSunFlareColor();
   extern int DrawList_setGlobalDirection();
   extern void Abend_Log(const char *, ...);
   extern double mslSqrt(float);
@@ -1227,7 +1227,7 @@ void fn_801F3514(void *arg0)
     *((float *) (p + 0xC)) = c;
   }
   setLightAmbientColor(*((int *) (((char *) arg0) + 0x10)));
-  fn_802923C4(*((int *) (((char *) arg0) + 0x10)));
+  setSunFlareColor(*((int *) (((char *) arg0) + 0x10)));
   v[0] = (*((float *) (((char *) arg0) + 4))) * lbl_80562F48;
   v[1] = (*((float *) (((char *) arg0) + 8))) * lbl_80562F48;
   v[2] = (*((float *) (((char *) arg0) + 0xC))) * lbl_80562F48;

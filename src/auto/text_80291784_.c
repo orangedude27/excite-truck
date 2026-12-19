@@ -118,17 +118,12 @@ extern "C" int populateFlareTable(void *arg0, void *arg1, void *arg2) {
     register QueryObject_802917C0 *query_object;
     register Entry *entry;
     register Manager_802917C0 *manager = (Manager_802917C0 *)arg1;
-    register int zero = 0;
-    register float initial;
     register float result2;
-    register float scale;
     float best;
     register float result1;
     register float result3;
-    best = lbl_80564484;
-    initial = best;
-    scale = lbl_8056449C;
-    *(int *)((char *)base + 0x120) = zero;
+    best = 0.0f;
+    *(int *)((char *)base + 0x120) = 0;
     goto check_count;
 loop:
     query_object = manager->getQuery();
@@ -138,14 +133,14 @@ loop:
     result3 = randFloatInRange(0, lbl_80564498, lbl_80564494);
     result2 = query_object->getFloat((char *)&lbl_8055C924, result2);
     entry = (Entry *)((char *)base + *(int *)((char *)base + 0x120) * 0x24);
-    entry->x = initial; entry->y = initial; entry->z = initial;
+    entry->x = 0.0f; entry->y = 0.0f; entry->z = 0.0f;
     entry->id = RegisterTextureByName(query_object->getSetting((char *)&lbl_8055C930), 0);
     entry->unk10 = 0; entry->flags = 0;
-    entry->color = ((int)(result2 * scale) << 24) | 0x00FFFFFF;
+    entry->color = ((int)(255.0f * result2) << 24) | 0x00FFFFFF;
     entry->value1 = query_object->getFloat((char *)&lbl_8055C938, result1);
     entry->value2 = query_object->getFloat((char *)&lbl_8055C940, result3);
     best = (best > entry->value1) ? best : entry->value1;
-    *(int *)((char *)base + 0x120) = *(int *)((char *)base + 0x120) + 1;
+    (*(int *)((char *)base + 0x120))++;
 check_count:
     if (*(int *)((char *)base + 0x120) < 8) goto loop;
 finish:
@@ -347,8 +342,10 @@ void drawFlareQuad(void *arg0, int arg1) {
 
  extern double lbl_805644C0;
 #pragma push
+#pragma scheduling 603
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma opt_common_subs on
 void drawFlareTable(void *arg0) {
     float o[3];
     float d[3];
@@ -390,11 +387,15 @@ void drawFlareTable(void *arg0) {
     ent = (char *)arg0;
     for (i = 0; i < *(int *)((char *)arg0 + 0x120); ent += 0x24, i++) {
         float scale = (float)i * step + *(float *)(ent + 0x20) * k;
+        float vz, vy, vx;
         scale = 1.0f < scale ? 1.0f : scale;
         scale = scale > 0.0f ? scale : 0.0f;
-        v[2] = s[2] + scale * (e[2] - s[2]);
-        v[1] = s[1] + scale * (e[1] - s[1]);
-        v[0] = s[0] + scale * (e[0] - s[0]);
+        vz = s[2] + scale * (e[2] - s[2]);
+        vy = s[1] + scale * (e[1] - s[1]);
+        vx = s[0] + scale * (e[0] - s[0]);
+        v[2] = vz;
+        v[0] = vx;
+        v[1] = vy;
         fn_802C8E70(v, ent);
         if (*(unsigned char *)(ent + 0x14) != 0 && fn_802C8FF4(ent, lbl_80564484) != 0) {
             DrawList_beginOrthoProjection(*(int *)(ent + 0xC));
@@ -560,7 +561,7 @@ check:
     }
 }
 #pragma pop
-void fn_802923C4(int color) {
+void setSunFlareColor(int color) {
     unsigned int packedColor;
     unsigned int *settings;
     unsigned int rgb;
