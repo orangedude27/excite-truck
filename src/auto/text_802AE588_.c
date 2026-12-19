@@ -1326,13 +1326,16 @@ unsigned short fn_802B0070(int point) {
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation on
-void getTerrainGridCellPosition(void *arg0, int arg1, int arg2, int arg3) {
-    float *out = (float *)arg0;
-    float x = (float)arg2 * gridCellSize;
-    float z = (float)arg3 * gridCellSize;
-    out[0] = x;
-    out[2] = z;
-    out[1] = getGroundHeightAndNormal(arg1, x, z);
+/* Write the world-space point (x, height, z) of terrain grid cell (gridX, gridZ) to
+ * out; the cell coordinates are scaled by gridCellSize and normalOut is handed to the
+ * ground sampler (0 asks for the height only). */
+void getTerrainGridCellPosition(void *out, int normalOut, int gridX, int gridZ) {
+    float *point = (float *)out;
+    float x = (float)gridX * gridCellSize;
+    float z = (float)gridZ * gridCellSize;
+    point[0] = x;
+    point[2] = z;
+    point[1] = getGroundHeightAndNormal(normalOut, x, z);
 }
 #pragma pop
 /* No-op hook: callers pass the address of a Vec-like slot to be initialized
