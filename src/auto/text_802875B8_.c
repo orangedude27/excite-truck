@@ -212,7 +212,7 @@ void fn_8028777C(void) {
 void initTransientWorldSystems(s32 scene) {
     gCarCallbackCount = 0;
     resetWorldObjectList();  /* value-file object list back to "uninitialized" */
-    fn_8028DF58();           /* clear the current emitter and its slot state */
+    initEffectEmitterLists();           /* clear the current emitter and its slot state */
     clearChunkCache();
     initStaticShadows(scene);
     emptyInitStub();         /* placeholder steps: no work in this build */

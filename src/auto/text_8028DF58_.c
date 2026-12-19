@@ -153,13 +153,13 @@ typedef int lbl_804B34B0_t;
 extern unsigned char sEffectsReady;
 extern float lbl_80564420;
 extern int lbl_8055F748;
-void fn_8028DF58(void);
+void initEffectEmitterLists(void);
 void fn_8028ED74(void *);
 void fn_8028EE1C(void *);
 void resetEffectPlayback(int);
 float getGameTimeSeconds(void);
 void fn_8028DFFC(void) {
-#define initEffectEmitters fn_8028DF58
+#define initEffectEmitters initEffectEmitterLists
 #define gEffectsReady      sEffectsReady
     /* Initialise the effect emitter lists, then flag the effect system as ready. */
     initEffectEmitters();
@@ -221,7 +221,7 @@ test:
 #undef gParticleTime
 }
 #pragma scheduling on
-void fn_8028DF58(void) {
+void initEffectEmitterLists(void) {
     char *base = (char *)&gPrimaryEmitterList;
     char *p = base;
     fn_8028ED74(*(char (*)[0x104])&gPrimaryEmitterList);
