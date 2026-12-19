@@ -18,7 +18,7 @@ typedef struct { char s0[0x10], s10[0xC], s1C[0xC], s28[0xC], s34[0xC], s40[0xC]
 extern char strShaft[4];
 extern char strSpring[4];
 extern char strSpringL[4];
-extern char lbl_8055B0B0[4];
+extern char strSpringR[4];
 extern float lbl_80562EE8;
 extern float lbl_80562EEC;
 typedef struct { float x, y, z; } Vec801EF;
@@ -58,7 +58,7 @@ void **createXrayContext(void **arg0, void *arg1) {
     *((void **)*arg0 + 15) = createLinkedModelHandle(*((void **)*arg0 + 12), strShaft, -1);
     *((void **)*arg0 + 13) = createLinkedModelHandle(*((void **)*arg0 + 12), strSpring, -1);
     *((void **)*arg0 + 14) = createModelHandle(**(void ***)arg0, "shock_ur", -1);
-    *((void **)*arg0 + 16) = createModelHandle(**(void ***)arg0, lbl_8055B0B0, -1);
+    *((void **)*arg0 + 16) = createModelHandle(**(void ***)arg0, strSpringR, -1);
     *((float *)*arg0 + 17) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 13)));
     return arg0;
 }
