@@ -846,7 +846,7 @@ extern void getIdentSlotName(void);
 extern void setIdentSlotName(int arg0);
 extern void getInputNibble(void);
 extern void initLeagueEntry(int arg0);
-extern void fn_8001FD4C(int arg0);
+extern void setExcitePointsCapped(int arg0);
 extern void resetPlayerDriver(int arg0);
 extern void fn_802840F4(void);
 extern void fn_802840F8(void);
@@ -968,7 +968,7 @@ int __repair_phase_bab1;
       getCurrentIdentSlot();
       ((void (*)(int, int)) setIdentSlotName)(((int (*)(void)) getIdentSlotName)(), 0);
       ((void (*)(int, int)) initLeagueEntry)(((int (*)(void)) getInputNibble)(), 0);
-      fn_8001FD4C(((int (*)(int)) checkPlayerGroupListValid)(0) == 0);
+      setExcitePointsCapped(((int (*)(int)) checkPlayerGroupListValid)(0) == 0);
       t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
       if (((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0) != 0)
       {
@@ -992,7 +992,7 @@ int __repair_phase_bab1;
       runContestEvent((int) buf, key, arg1);
       lbl_8055C790 = (void *) (-1);
       resetPlayerDriver(0);
-      fn_8001FD4C(0);
+      setExcitePointsCapped(0);
       list = ((void *(*)(int)) cb)(arg1);
       fn_802840F4();
       if (((int *) buf)[2] > 0)

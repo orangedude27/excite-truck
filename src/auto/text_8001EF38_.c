@@ -783,7 +783,7 @@ extern s32 getOverlayFadeValue(void);
 extern s8 sCapExcitePoints;
 extern s32 sMaxExcitePoints;
 extern s32 getMaxExcitePoints(void);
-void fn_8001FD4C(s8 enabled) {
+void setExcitePointsCapped(s8 enabled) {
     /* Sets the excite-point cap flag and caches the MAX_EXCITE_POINTS unlockable value used by addAchievementCounterValue. */
     sCapExcitePoints = enabled;
     sMaxExcitePoints = getMaxExcitePoints();
