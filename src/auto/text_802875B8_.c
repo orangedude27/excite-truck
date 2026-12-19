@@ -70,6 +70,13 @@ extern s32 gCarEffectTable;
 extern s32 gCarEffectIdTable[];
 extern s32 getRenderObjectModel(s32);
 extern s32 findMRJTItemValue(void *archiveCtx, const char *name, void **outValue);
+/* One 0x28-byte per-car effect table entry: value-file handle, the 8 cached
+ * effect item values, and how many of them were found. */
+typedef struct {
+    s32 handle;
+    s32 items[8];
+    s32 count;
+} CarEffectItems;
 extern s32 freeArrayWithCallback(s32, void *(*)(void *, s32));
 extern void *destroyCarEffectEntry(void *, s32);
 extern void Abend_Panic(const char *, ...);
