@@ -2444,13 +2444,13 @@ extern "C" void *getLastLayoutName(void) {
 
 /* Look up a widget control value by column and row in the row-major table;
  * rows 3 and above fall back to row 1. */
-extern "C" s32 getWidgetControlValue(s32 column, s32 row) {
-    s32 *rowPtr;
+/* Look up a widget control value by column and row in the row-major 4-column table; rows 3 and above fall back to row 1. */ extern "C" s32 getWidgetControlValue(s32 column, s32 row) {
+    s32 *rowBase;
     if (row >= 3) {
         row = 1;
     }
-    rowPtr = gWidgetControlTable + (row * 4);
-    return rowPtr[column];
+    rowBase = gWidgetControlTable + (row * 4);
+    return rowBase[column];
 }
 
 /* Derive four layout coordinates from a node's x, y and unsigned width: the base x,
