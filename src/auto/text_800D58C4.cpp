@@ -315,7 +315,7 @@ struct GroupPaneDispatch_800D58C4 {
 /* Compare two 16-byte nw4hbm::lyt resource names (Pane/Group mName, ResName[0x10]) for equality; FindPaneByName and FindGroupByName use it to match names. */ extern "C" s32 resNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x10) == 0; }
 
 /* Compares two layout name strings (up to 0x14 characters) for equality. */
-extern "C" int materialNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x14) == 0; }
+/* Compare two 20-byte material names (Material::mName, ResName[0x14]) for equality; used by Pane/Window::FindMaterialByName. */ extern "C" int materialNameEquals(const char *name, const char *other) { return strncmp(name, other, 0x14) == 0; }
 
 #pragma dont_inline on
 extern "C" s32 fn_800D591C(void* resource) {
