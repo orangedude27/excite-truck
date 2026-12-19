@@ -2688,12 +2688,12 @@ void fn_8026A51C(void) {
     ((void (*)(void))fn_802693F4)();
 }
 
-/* Return the crash-volume timer for the given camera index, or 0.0 when the index is out of range. */
+/* Read back one camera slot's countdown timer, bounds-checked; 0.0f when out of range. */
 float Camera_GetTimer(int cameraIndex) {
     if (cameraIndex >= 0 && (unsigned int)cameraIndex < 8U) {
-        return lbl_80499980[cameraIndex];
+        return sCameraTimers[cameraIndex];
     }
-    return lbl_80563C20;
+    return FLOAT_ZERO;
 }
 
 /* Set the global camera scale multiplier (cameraScaleMultiplier) used in camera value calculations. */
