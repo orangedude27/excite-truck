@@ -1327,6 +1327,8 @@ void resolveSphereContact(void* objA, void* objB, s32 param0, s32 param1) {
 #pragma use_lmw_stmw off
 extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
 {
+    int record_index;
+    int unused_choice;
   void *objA = arg0;
   const Vec *point = arg1;
   void *objB = arg2;
@@ -1343,7 +1345,9 @@ extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
   f32 temp;
   f32 temp3;
   temp = dx * m[0];
-  local.x = (dz * m[2]) + (temp + (m[1] * dy));
+  record_index = 2;
+  unused_choice = arg0 ? 1 : 2;
+  local.x = (dz * m[record_index]) + (temp + (m[1] * dy));
   temp3 = dz * m[8];
   local.z = temp3 + ((dx * m[6]) + (dy * m[7]));
   local.y = (dz * m[5]) + ((dx * m[3]) + (dy * m[4]));
@@ -1351,9 +1355,7 @@ extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
   if ((local.z < halfHeight) && (local.z > (-halfHeight)))
   {
     f32 mag = (f32) mslSqrt((local.x * local.x) + (local.y * local.y));
-    f64 temp4;
-    temp4 = (f64) mag;
-    if (((f32) __fabs(temp4)) > s_floatEpsilon)
+    if (((f32) __fabs((f64) mag)) > s_floatEpsilon)
     {
       f32 radius = *((f32 *) (((u8 *) objB) + 0x24));
       f32 depth = farg0 + ((-mag) + radius);
@@ -1376,17 +1378,17 @@ extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
             f32 z = src[2];
             dst[0] = ((y * mw[3]) + (x * mw[0])) + (z * mw[6]);
             dst[1] = ((y * mw[4]) + (x * mw[1])) + (z * mw[7]);
-            dst[2] = ((y * mw[5]) + (x * mw[2])) + (z * mw[8]);
+            dst[record_index] = ((y * mw[5]) + (x * mw[record_index])) + (z * mw[8]);
           }
           else
           {
-            dst[0] = ((src[1] * mw[3]) + (src[0] * mw[0])) + (src[2] * mw[6]);
-            dst[1] = ((src[1] * mw[4]) + (src[0] * mw[1])) + (src[2] * mw[7]);
-            dst[2] = ((src[1] * mw[5]) + (src[0] * mw[2])) + (src[2] * mw[8]);
+            dst[0] = ((src[1] * mw[3]) + (src[0] * mw[0])) + (src[record_index] * mw[6]);
+            dst[1] = ((src[1] * mw[4]) + (src[0] * mw[1])) + (src[record_index] * mw[7]);
+            dst[record_index] = ((src[1] * mw[5]) + (src[0] * mw[record_index])) + (src[record_index] * mw[8]);
           }
           dst[0] += mw[9];
           dst[1] += mw[10];
-          dst[2] += mw[11];
+          dst[record_index] += mw[11];
         }
         normal.x = local.x;
         normal.y = local.y;
@@ -1403,13 +1405,13 @@ extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
             f32 z = src[2];
             dst[0] = ((y * mm[3]) + (x * mm[0])) + (z * mm[6]);
             dst[1] = ((y * mm[4]) + (x * mm[1])) + (z * mm[7]);
-            dst[2] = ((y * mm[5]) + (x * mm[2])) + (z * mm[8]);
+            dst[record_index] = ((y * mm[5]) + (x * mm[record_index])) + (z * mm[8]);
           }
           else
           {
-            dst[0] = ((src[1] * mm[3]) + (src[0] * mm[0])) + (src[2] * mm[6]);
-            dst[1] = ((src[1] * mm[4]) + (src[0] * mm[1])) + (src[2] * mm[7]);
-            dst[2] = ((src[1] * mm[5]) + (src[0] * mm[2])) + (src[2] * mm[8]);
+            dst[0] = ((src[1] * mm[3]) + (src[0] * mm[0])) + (src[record_index] * mm[6]);
+            dst[1] = ((src[1] * mm[4]) + (src[0] * mm[1])) + (src[record_index] * mm[7]);
+            dst[record_index] = ((src[1] * mm[5]) + (src[0] * mm[record_index])) + (src[record_index] * mm[8]);
           }
         }
         copy.x = worldNormal.x;
@@ -2647,7 +2649,7 @@ extern "C" s32 fn_8019E874(void*, void**, void*, f32, f32, f32, f32);
 extern void fn_8019AA34(void*, void*, void*, s32, s32, void*, f32, f32);
 extern void fn_8019A820(void*, s32, s32, s32, f32);
 #pragma use_lmw_stmw off
-extern "C" s32 fn_8019EA7C(void* arg0, void* arg1) {
+extern "C" s32 resolveBoxShapeContact(void* arg0, void* arg1) {
     void* temp_r3;
     void* temp_r5;
     f32 temp_f1;
@@ -3825,7 +3827,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             applyBoxInfluence(other, *(void **)(self + 0x17C), (s32)&center, 0);
         }
     } else if (tag == 0x54554245) {
-        fn_8019EA7C(other, *(void **)(self + 0x17C));
+        resolveBoxShapeContact(other, *(void **)(self + 0x17C));
     } else if (tag == 0x52494E47) {
         ((void (*)(void *))tickGroupChildren)(self);
         u8 *ent = self;
@@ -4413,13 +4415,13 @@ extern "C" const char lbl_80333650[];
         testShapeNodeContact(shapeNode, (s32)object);
         break;
     case 'BOX ':
-        fn_8019EA7C(object, shapeNode);
+        resolveBoxShapeContact(object, shapeNode);
         break;
     case 'TUBE':
         fn_8019DC04(object, shapeNode);
         break;
     case 'GRUP':
-        fn_8019EA7C(object, *(void**)((u8*)shapeNode + 0x17C));
+        resolveBoxShapeContact(object, *(void**)((u8*)shapeNode + 0x17C));
         break;
     default:
         Abend_Log(lbl_80333650, shapeType);
@@ -4541,7 +4543,7 @@ extern "C" void dispatchShapeContactByType(void* object, void* shape) {
         fn_8019BD54(shape, object, 0, 0);
         break;
     case 'TUBE':
-        fn_8019EA7C(shape, object);
+        resolveBoxShapeContact(shape, object);
         break;
     case 'GRUP':
         ((Fn801A401CDispatch*)shape)->Call(object);
@@ -6324,7 +6326,7 @@ void fn_801A49E8(void* solid) {
 extern "C" void notifySolidListeners(void);
 extern "C" void fn_8019BD54(void*, void*, s32, s32);
 extern "C" void applyBoxInfluence(void*, void*, s32, s32);
-extern "C" s32 fn_8019EA7C(void*, void*);
+extern "C" s32 resolveBoxShapeContact(void*, void*);
 extern f32 lbl_8056237C;
 extern f32 lbl_80562300;
 extern void addOffsetVector(void*, void*);
