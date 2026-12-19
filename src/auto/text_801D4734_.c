@@ -159,7 +159,7 @@ extern "C" void fn_801D4734(void) {
     extern void *createSound3D(void *, int, void *, void *);
     extern void loadActionSequences(char *);
     extern void *getContestSlotEntry(void *);
-    extern void **__AXFXGetLfoSinTable_801769CC(void);
+    extern void **getRaceStateBlock(void);
     char *base = &lbl_80338460;
     void *obj;
     void *manager;
@@ -172,7 +172,7 @@ extern "C" void fn_801D4734(void) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
     }
     loadActionSequences(base + 0xC);
-    manager = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
+    manager = getContestSlotEntry(*getRaceStateBlock());
     m = *(Mgr **)((char *)manager + 0x20);
     if (m->v1(base + 0x18) != 0) {
         char *r = m->v3(base + 0x18);
@@ -1994,7 +1994,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         virtual void v9();
         virtual int flag(char *, int);
         virtual Vec3 vector(char *);
-        virtual Vec3 vector2(char *, Vec3 = Vec3(f32Zero, f32Zero, f32Zero));
+        virtual Vec3 vector2(char *, Vec3);
     };
     char *base = &lbl_80338460;
     int id;
@@ -2023,7 +2023,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         return 0;
     }
     {
-        const Vec3 &v = obj->vector2(&lbl_8055ACD4, Vec3(f32Zero, f32Zero, f32Zero));
+        Vec3 v = obj->vector2(&lbl_8055ACD4, Vec3(f32Zero, f32Zero, f32Zero));
         ((float *)out)[9] = v.x;
         ((float *)out)[10] = v.y;
         ((float *)out)[11] = v.z;
@@ -3749,7 +3749,9 @@ extern "C" int fn_801D8634(void *out, void *obj) {
         *(int *)((char *)out + 0x18) = 1;
         result = 1;
         *(float *)((char *)out + 0x10) = 0.0f;
+        goto done;
     }
+done:
     return result;
 }
 

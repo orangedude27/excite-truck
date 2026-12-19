@@ -168,7 +168,7 @@ public:
 extern void NWC24Data_Init_801E1028(void *);
 extern void *releaseBoostAreaRecord(void *, s32);
 extern void fn_8002F53C(void *, void *, void *, s32, s32);
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern void *operatorNew(s32, void *);
 extern void fn_801E1038(void **);
 extern void *constructBoostAreaList(void *);
@@ -293,7 +293,7 @@ void fn_801E0710(void) {
     s32 value;
     void *base;
     void *row;
-    if (((u32 *)__AXFXGetLfoSinTable_801769CC())[1] & 0x200000) {
+    if (((u32 *)getRaceStateBlock())[1] & 0x200000) {
         obj = operatorNew(0xB78, ref + 0);
         if (obj != 0) {
             fn_801E1038((void **)obj);
@@ -371,7 +371,7 @@ void fn_801E0890(void *arg0) {
     void *p;
     register Cell_801E0890 *cell;
     f32 temp;
-    p = *(void **)((u8 *)getContestSlotEntry(*(s32 *)__AXFXGetLfoSinTable_801769CC()) + 0x20);
+    p = *(void **)((u8 *)getContestSlotEntry(*(s32 *)getRaceStateBlock()) + 0x20);
     ((void (*)(void *, void *, void *))(*(void ***)p)[6])(p, ref + 0x2C, ref + 0x3C);
     it = getQuietValueFile();
     if (it) {
@@ -665,9 +665,10 @@ void drawBoostArea(s32 arg0, s32 arg1)
     beginDrawListPass(height * ((width - 1) << 1));
     for (x = 1; x < (*((volatile s32 *) (((char *) desc) + 8))); x++)
     {
-      height = (((((((*((volatile s32 *) (((char *) desc) + 0xC))) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF;
+      height = *((volatile s32 *) (((char *) desc) + 0xC));
       base = (char *) (*((volatile s32 *) (((char *) desc) + 4)));
-      record = base + (((x - 1) * (height & 0xFFu)) * 0x18);
+      height = (x - 1) * height;
+      record = base + (height * 0x18);
       *((volatile s32 *) (record + 0xC)) = left;
       vval = *((f32 *) (record + 0x14));
       uval = *((f32 *) (record + 0x10));
@@ -688,7 +689,7 @@ void drawBoostArea(s32 arg0, s32 arg1)
       color = x - 1;
       for (y = 1; (h = *((volatile s32 *) (((char *) desc) + 0xC))) > y; y++)
       {
-        char *b = (char *) (*((volatile s32 *) (((char *) desc) + 4)));
+        char *b = (char *) desc[1];
         s32 h2 = *((volatile s32 *) (((char *) desc) + 0xC));
         *((volatile s32 *) ((b + ((y + (color * h)) * 0x18)) + 0xC)) = left;
         record = b + ((y + (color * h2)) * 0x18);
@@ -709,9 +710,7 @@ void drawBoostArea(s32 arg0, s32 arg1)
         zval = *((f32 *) (record + 8));
         updateDrawListActiveFlag(left, 1, xval, yval, zval, uval, vval);
       }
-
     }
-
     DrawList_endMeshPass();
   }
 }

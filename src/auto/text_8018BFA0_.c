@@ -5,7 +5,7 @@
 typedef struct { float m[12]; } Matrix8018;
 extern void PSVECCrossProduct(float *, float *, int *);
 extern float PSVECDotProduct(int *, float *);
-extern void *__AXFXGetLfoSinTable_801769CC();
+extern void *getRaceStateBlock();
 extern void buildEulerRotationMatrix(void *, void *);
 extern void mat33Mul(float *, int *, float *);
 extern int randomInt(int, int);
@@ -452,7 +452,7 @@ extern "C" void fn_8018C5A0(char *arg0, char *arg1)
       virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
       virtual float f8(void *, float);
     };
-    VCall_8018 *o = *((VCall_8018 **) (((char *) getContestSlotEntry(*((int *) __AXFXGetLfoSinTable_801769CC()))) + 0x20));
+    VCall_8018 *o = *((VCall_8018 **) (((char *) getContestSlotEntry(*((int *) getRaceStateBlock()))) + 0x20));
     float t = o->f8(base + 0x680, lbl_80561F88);
     *((float *) (((char *) arg0) + 0x5F4)) = (*((float *) (((char *) arg0) + 0x5F4))) * t;
   }
@@ -688,7 +688,7 @@ void fn_8018CB3C(char *arg0) {
                 var_f0_2 = (var_f0_2 < 0.0f) ? var_f0_2 : 0.0f;
                 M2C_FIELD(var_r20, float *, 0x10) = var_f0_2;
             } else if (temp_f0 < 0.045f) {
-                if ((M2C_FIELD(((void *(*)(void))__AXFXGetLfoSinTable_801769CC)(), int *, 4) & 0x4000) && (M2C_FIELD(var_r20, float *, 0x10) < 0.0f) && (randomInt(4, 0xA) < 1)) {
+                if ((M2C_FIELD(((void *(*)(void))getRaceStateBlock)(), int *, 4) & 0x4000) && (M2C_FIELD(var_r20, float *, 0x10) < 0.0f) && (randomInt(4, 0xA) < 1)) {
                     M2C_FIELD(var_r20, float *, 0xC) = 0.0f;
                     M2C_FIELD(var_r20, float *, 0x10) = 0.0f;
                     M2C_FIELD(var_r20, int *, 0x7C) = 0;
@@ -772,7 +772,7 @@ void fn_8018CB3C(char *arg0) {
             fn_8014452C((int *)&rotation4, rotated4[1], rotated4[0], rotated4[2]);
             ((Transform8018 *)(var_r20 + 0x48))->rot = ((Transform8018 *)(var_r20 + 0x18))->rot;
             ((Transform8018 *)(var_r20 + 0x48))->pos = ((Transform8018 *)(var_r20 + 0x18))->pos;
-            if (M2C_FIELD(((void *(*)(void))__AXFXGetLfoSinTable_801769CC)(), int *, 0x10) & 2) {
+            if (M2C_FIELD(((void *(*)(void))getRaceStateBlock)(), int *, 0x10) & 2) {
                 transform.rot = ((Transform8018 *)(arg0 + 0x70))->rot;
                 transform.pos = ((Transform8018 *)(arg0 + 0x70))->pos;
                 temp_f2_10 = transform.rot.m[0] * -1.0f;
@@ -1152,7 +1152,7 @@ extern "C" void resetTruckSlipState(void *truck) {
 #pragma cplusplus reset
 #pragma scheduling on
 float PSVECSquareDistance(float *, float *);         /* extern */
-void *__AXFXGetLfoSinTable_801769CC();              /* extern */
+void *getRaceStateBlock();              /* extern */
 void *getRegisteredObject(int);                             /* extern */
 int appendEventRecord(int, float *, int);       /* extern */
 int getArenaCarState(float, float, float, float, float, float);      /* extern */
@@ -1423,7 +1423,7 @@ block_11:
             spC0 = temp_r4;
             spC4 = M2C_FIELD(arg2, float *, 8);
             temp_f24 = PSVECMag(&spC8);
-            if (!(M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) & 0x4000) && (M2C_FIELD(arg0, float *, 0x2690) < lbl_80561FFC)) {
+            if (!(M2C_FIELD(getRaceStateBlock(), int *, 4) & 0x4000) && (M2C_FIELD(arg0, float *, 0x2690) < lbl_80561FFC)) {
                 if (!(temp_f24 < lbl_80562000) && (sCurrentGameTime >= (lbl_80561FE8 + M2C_FIELD(arg0, float *, 0x26D8))) && ((arg4 < 0) || (M2C_FIELD(arg0, float *, 0x25BC) <= s_floatEpsilon))) {
                     spB4 = spCC;
                     var_f1 = lbl_80561F74;
@@ -1445,7 +1445,7 @@ block_11:
                     } else if (arg5 == 0x73) {
                         var_f22 = temp_f1_2 * lbl_8055A460;
                     }
-                    if ((((arg4 >= 0) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > s_floatEpsilon)) || (!(var_f22 < lbl_80562008) && ((arg4 >= 0) || !(M2C_FIELD(arg0, float *, 0x25D4) < lbl_8056200C) || !(var_f22 < lbl_80562010)))) && (((unsigned int) (M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) + 0xFFE80000) != 0x304U) || ((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) || (arg4 < 0))) {
+                    if ((((arg4 >= 0) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > s_floatEpsilon)) || (!(var_f22 < lbl_80562008) && ((arg4 >= 0) || !(M2C_FIELD(arg0, float *, 0x25D4) < lbl_8056200C) || !(var_f22 < lbl_80562010)))) && (((unsigned int) (M2C_FIELD(getRaceStateBlock(), int *, 4) + 0xFFE80000) != 0x304U) || ((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) || (arg4 < 0))) {
                         resetTruckSlipState(arg0);
                         goto block_43;
                     }
@@ -1747,7 +1747,7 @@ loop_80:
                     } while (var_r20_3 < 0xD);
                 }
                 var_f22_3 = M2C_FIELD(arg0, float *, 0x2690);
-                if (M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) & 0x4000) {
+                if (M2C_FIELD(getRaceStateBlock(), int *, 4) & 0x4000) {
                     temp_r0_2 = M2C_FIELD(arg0, int *, 0x268C);
                     var_r17_2 = 0;
                     if (temp_r0_2 == 0) {
@@ -1904,50 +1904,35 @@ extern float lbl_80562040;
 void fn_8018F538(void *arg0, void *arg1) {
     unsigned char *src;
     unsigned char *dst;
-    register float bias;
-    register float scale;
-    register float upper;
-    register float divisor;
-    register float origin;
-    register float lower;
     float v;
-    float first;
-    float second;
-    int word;
     int i;
+    float lo = 0.0f;
+    float hi = 255.0f;
 
-    src = (unsigned char *)arg0 + 0;
-    lower = *(volatile float *)&lbl_80561F88;
-    dst = (unsigned char *)arg1 + 0;
-    first = *(float *)(src + 0x2690);
-    upper = *(volatile float *)&lbl_80561F74;
-    i = 0;
-    *(float *)(dst + 0x290) = first;
-    origin = *(volatile float *)&lbl_8056203C;
-    second = *(float *)(src + 0x2698);
-    divisor = *(volatile float *)&lbl_80562040;
-    *(float *)(dst + 0x294) = second;
-    scale = *(volatile float *)&lbl_80562038;
-    word = *(volatile int *)(src + 0x268C);
-    bias = *(volatile float *)&lbl_80561F8C;
-    *(int *)(dst + 0x298) = word;
+    src = (unsigned char *)arg0;
+    dst = (unsigned char *)arg1;
+    *(float *)(dst + 0x290) = *(float *)(src + 0x2690);
+    *(float *)(dst + 0x294) = *(float *)(src + 0x2698);
+    *(int *)(dst + 0x298) = *(int *)(src + 0x268C);
 
-    while (i < *(int *)((unsigned char *)arg0 + 0x5F8)) {
-        v = (*(float *)(src + 0x5FC) - origin) / divisor;
-        v = (lower < v) ? lower : v;
-        v = (v > upper) ? v : upper;
-        dst[0] = (unsigned char)(int)(bias + (upper + v * scale));
-        v = (*(float *)(src + 0x600) - origin) / divisor;
-        v = (lower < v) ? lower : v;
-        v = (v > upper) ? v : upper;
-        dst[1] = (unsigned char)(int)(bias + (upper + v * scale));
-        v = (*(float *)(src + 0x604) - origin) / divisor;
-        v = (lower < v) ? lower : v;
-        v = (v > upper) ? v : upper;
-        dst[2] = (unsigned char)(int)(bias + (upper + v * scale));
+    for (i = 0; i < *(int *)((unsigned char *)arg0 + 0x5F8); i++) {
+        v = (*(float *)(src + 0x5FC) - -0.508f) / 1.016f;
+        v = (1.0f < v) ? 1.0f : v;
+        v = (v > lo) ? v : lo;
+        dst[0] = (unsigned char)(int)(0.5f + (lo + v * hi));
+
+        v = (*(float *)(src + 0x600) - -0.508f) / 1.016f;
+        v = (1.0f < v) ? 1.0f : v;
+        v = (v > lo) ? v : lo;
+        dst[1] = (unsigned char)(int)(0.5f + (lo + v * hi));
+
+        v = (*(float *)(src + 0x604) - -0.508f) / 1.016f;
+        v = (1.0f < v) ? 1.0f : v;
+        v = (v > lo) ? v : lo;
+        dst[2] = (unsigned char)(int)(0.5f + (lo + v * hi));
+
         src += 0xC;
         dst += 4;
-        i++;
     }
 
     dst = (unsigned char *)arg1;
@@ -1996,53 +1981,87 @@ void resetSceneLights(void *sceneState) {
     }
 }
 
-void fn_8018F76C(void *arg0, int arg1) {
-    extern void fn_801BEB30(int, int *);
-    extern void updateCurrentEffectSlot(int, int, int, int, int);
-    extern float lbl_80562054;
-    extern float lbl_80561F98;
-    extern float lbl_80561F74;
-    extern float lbl_80561F9C;
-    extern char lbl_80332E40[];
+#pragma push
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" void fn_801BEB30(int, int *);
+extern "C" void updateCurrentEffectSlot(int, int, int, int, int);
+extern "C" float lbl_80562054;
+extern "C" float lbl_80561F98;
+extern "C" float lbl_80561F74;
+extern "C" float lbl_80561F9C;
+extern "C" char lbl_80332E40[];
+extern "C" void fn_8018F76C(void *arg0, int arg1) {
+    struct Vec3 {
+        float x, y, z;
+        Vec3() {}
+        Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+        void storeTo(float *dst) const { dst[0] = x; dst[1] = y; dst[2] = z; }
+    };
+    struct Vec4 {
+        float x, y, z, w;
+        Vec4() {}
+        Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+        Vec4 &operator=(const Vec4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+    };
+    struct CarRecord {
+        unsigned char pad0[0x70];
+        Vec4 wheelRadii;
+    };
+    struct LocalMtx33 {
+        float m[9];
+    };
+    struct RawVec3 {
+        int x, y, z;
+    };
     char *base = (char *)arg0;
     char *state = base + arg1 * 0x74;
-    struct { float tmp08; float tmp0c; void *p; float extra[7]; int itmp[4]; float out[3]; float vel[3]; float quat[4]; float mtx[9]; float pos[3]; } f;
-    int *qi;
-    float *qf;
-    typedef struct { float m[9]; } LocalMtx33;
-    LocalMtx33 *mi;
     if (*(int *)(state + 0x241C) & 8)
         ((void (*)(const char *, ...))Abend_Log)(lbl_80332E40, arg1, *(int *)(base + 0x1EC));
-    fn_801BEB30(*(int *)(base + 0x1EC), (int *)&f.p);
-    qi = (int *)((char *)f.p + 0x70);
-    f.itmp[3] = qi[3];
-    *(Vec_8018 *)&f.itmp[0] = *(Vec_8018 *)&qi[0];
-    f.quat[0] = ((float *)f.itmp)[0]; f.quat[1] = ((float *)f.itmp)[1]; f.quat[2] = ((float *)f.itmp)[2]; f.quat[3] = ((float *)f.itmp)[3];
-    f.quat[arg1] *= lbl_80562054;
-    qf = (float *)((char *)f.p + 0x70);
-    qf[0] = f.quat[0]; qf[1] = f.quat[1]; qf[2] = f.quat[2]; qf[3] = f.quat[3];
-    mi = (LocalMtx33 *)(base + 0x3C);
-    *(LocalMtx33 *)f.mtx = *mi;
-    f.pos[0] = *(float *)(state + 0x23D0);
-    f.pos[1] = *(float *)(state + 0x23D4);
-    f.pos[2] = *(float *)(state + 0x23D8);
-    f.pos[0] += f.mtx[3] * lbl_80561F98;
-    f.pos[1] += f.mtx[4] * lbl_80561F98;
-    f.pos[2] += f.mtx[5] * lbl_80561F98;
-    ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, f.vel, f.pos);
-    if ((float)__fabs((double)*(float *)(state + 0x23AC)) < lbl_80561F9C && *(float *)(state + 0x23AC) < lbl_80561F74) {
+    float pos[3];
+    float mtx[9];
+    float radii[4];
+    float vel[3];
+    float out[3];
+    int itmp[4];
+    CarRecord *p;
+    int raw0c;
+    float raw08;
+    fn_801BEB30(*(int *)(base + 0x1EC), (int *)&p);
+    CarRecord *rec = p;
+    int *qi = (int *)&rec->wheelRadii;
+    itmp[3] = qi[3];
+    raw08 = ((float *)itmp)[3];
+    *(RawVec3 *)&itmp[0] = *(RawVec3 *)&qi[0];
+    raw0c = *(int *)&raw08;
+    Vec3(((float *)itmp)[0], ((float *)itmp)[1], ((float *)itmp)[2]).storeTo(radii);
+    radii[3] = *(float *)&raw0c;
+    radii[arg1] *= lbl_80562054;
+    Vec4 v4(radii[0], radii[1], radii[2], radii[3]);
+    rec->wheelRadii = v4;
+    *(LocalMtx33 *)mtx = *(LocalMtx33 *)(base + 0x3C);
+    pos[0] = *(float *)(state + 0x23D0);
+    pos[1] = *(float *)(state + 0x23D4);
+    pos[2] = *(float *)(state + 0x23D8);
+    pos[0] += mtx[3] * lbl_80561F98;
+    pos[1] += mtx[4] * lbl_80561F98;
+    pos[2] += mtx[5] * lbl_80561F98;
+    ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, vel, pos);
+    float val = *(float *)(state + 0x23AC);
+    if ((float)__fabs((double)val) < lbl_80561F9C) {
         float k = *(float *)(state + 0x23AC);
-        f.out[0] = f.mtx[0] * k;
-        f.out[1] = f.mtx[1] * k;
-        f.out[2] = f.mtx[2] * k;
-        f.out[0] += *(float *)(base + 0x124);
-        f.out[1] += *(float *)(base + 0x128);
-        f.out[2] += *(float *)(base + 0x12C);
-        updateCurrentEffectSlot(*(int *)(base + 0x1EC), arg1, (int)f.mtx, (int)f.vel, (int)f.out);
+        out[0] = mtx[0] * k;
+        out[1] = mtx[1] * k;
+        out[2] = mtx[2] * k;
+        out[0] += *(float *)(base + 0x124);
+        out[1] += *(float *)(base + 0x128);
+        out[2] += *(float *)(base + 0x12C);
+        updateCurrentEffectSlot(*(int *)(base + 0x1EC), arg1, (int)mtx, (int)vel, (int)out);
     }
     *(int *)(state + 0x241C) |= 8;
 }
-
+#pragma cplusplus off
+#pragma pop
 extern void fn_801BF2A4(void *, int, float *, void *, void *, int, void *, float, float, float);
 extern float lbl_80561FE4;
 #pragma push

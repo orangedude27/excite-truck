@@ -13,7 +13,7 @@ extern s32 *getSceneState(void);
 extern u32 lbl_80559BD8;
 extern const char lbl_8032BC84[], sNullDriverName[], sParkDriverName[];
 extern const char NullDriverVtable[], ParkDriverVtable[];
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern void *getCurrentModeObject(void);
   extern s32 getExtraAiLayoutUnits(void);
   extern f32 calcFallbackAiListLength(void);
@@ -609,7 +609,7 @@ s32 fn_80134F40(void) {
 
 // Select an AX/effect factory implementation from global state/config, then allocate and construct an object with it.
 /* Create the AI "LocalCar (ai)" object: pick the driver (park if the current mode's flags bit 4 is set, else AI/arena/null from the default driver's type bits), allocate 0x2844 bytes and construct the car bound to it. */ void *createAiLocalCar(void) {
-    void *driver = __AXFXGetLfoSinTable_801769CC();
+    void *driver = getRaceStateBlock();
     s32 useParkDriver = 0;
     void *car;
     u32 driverBits;

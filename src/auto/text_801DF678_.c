@@ -193,7 +193,7 @@ extern "C" long long lerpVec2(const float *, const float *, float);
 extern "C" void fn_8014C75C(float *, const float *);
 extern "C" void hudPrintFormatted(void *, void *, void *, float, ...);
 extern "C" void *getLocalizedText(void *);
-extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
+extern "C" void *getRaceStateBlock(void);
 extern "C" int fn_801DF93C(int arg0)
 {
   struct Pane
@@ -338,7 +338,7 @@ extern "C" int fn_801DF93C(int arg0)
       hudPrintFormatted(obj5, obj6, getLocalizedText(base + 0x154), ease);
     }
   }
-  __AXFXGetLfoSinTable_801769CC();
+  getRaceStateBlock();
   return 1;
 }
 #pragma cplusplus off
@@ -622,7 +622,7 @@ void clearAllSlipRecords(void *manager) {
  * starts at the manager's +4 and holds gCarCount records, one per vehicle
  * of gCarTable. */
 
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern void dispatchBetaraceEvent(int, int, float);
 extern int isSceneActive(void);
 extern float PSVECDotProduct(void *, void *);
@@ -632,7 +632,7 @@ extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, sCurrentGameTime;
 extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C68, lbl_80562C6C, lbl_80562C70, lbl_80562C74;
 __declspec(section ".data") extern float s_floatEpsilon;
 
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern void dispatchBetaraceEvent(int, int, float);
 extern int isSceneActive(void);
 extern float PSVECDotProduct(void *, void *);
@@ -674,7 +674,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
     float fadeStep, chargeMin, chargeDecay, fullCharge, chargeMax, chargeStep, zero,
           slipScale, spinLimit, speedLimit, frameTime, time, sinceSlip, slipLimit,
           timerValue, timeDiv;
-    if ((((int *)__AXFXGetLfoSinTable_801769CC())[1] & 0x4000) != 0) return;   /* session flags */
+    if ((((int *)getRaceStateBlock())[1] & 0x4000) != 0) return;   /* session flags */
     vehicles = gCarTable;
     zero = sSlipZero; chargeStep = lbl_80562C4C; chargeMax = lbl_80562C68;
     entry = (struct SlipRecord *)((char *)manager + 4);
@@ -690,7 +690,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
             float spin = PSVECMag(vehicle + 0x124);
             float velocity = PSVECMag(vehicle + 0x118);
             entry->slip += frameTime * (lbl_8055AE34 * velocity + lbl_8055AE38 * spin);
-            muted = ((int *)__AXFXGetLfoSinTable_801769CC())[1] == 0x180201;
+            muted = ((int *)getRaceStateBlock())[1] == 0x180201;
             if (!muted && entry->elapsed > lbl_8055AE3C) {
                 entry->zone = -1;
                 zone = (char *)manager;

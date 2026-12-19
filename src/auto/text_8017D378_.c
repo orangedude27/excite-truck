@@ -137,24 +137,17 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
     void **lists[5];
     float diff[3], contact[3], impulse[3];
     int count;
-    register char *obj;
-    register void **node;
-    register void ***iter;
-    register void *result = getRegisteredObject(arg2);
-    register int i;
+    char *obj;
+    void **node;
+    void ***iter;
+    void *result = getRegisteredObject(arg2);
+    int i;
     float dist, rand, px, py, pz;
-    register float zero;
-    register float one;
-    struct { float value; } offsetStorage;
-    float &offset = offsetStorage.value;
-    register float factor;
+    float factor;
     count = 5;
     gatherPhobLists(lists, &count, pos);
-    one = floatOnePointZero;
-    offset = lbl_80561C00;
-    zero = lbl_80561BF0;
     iter = lists;
-    for (i=0; i<count; ) {
+    for (i = 0; i < count; iter++, i++) {
         node = (void **)**iter;
         while (node) {
             obj = (char *)node[0];
@@ -166,9 +159,9 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                 diff[1] = py - *(float *)(obj+0x64);
                 diff[2] = pz - *(float *)(obj+0x68);
                 dist = PSVECDotProduct(diff, diff);
-                if (dist < radius*radius && dist > zero) {
-                    if ((unsigned int)obj == (unsigned int)target) factor = floatOnePointZero;
-                    else factor = one - (float)mslSqrt(dist)/radius;
+                if (dist < radius*radius && dist > 0.0f) {
+                    if ((unsigned int)obj == (unsigned int)target) factor = 1.0f;
+                    else factor = 1.0f - (float)mslSqrt(dist)/radius;
                     PSVECNormalize(diff, diff);
                     contact[0] = *(float *)(obj+0x60) + diff[0];
                     contact[1] = *(float *)(obj+0x64) + diff[1];
@@ -181,7 +174,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                     contact[0] += *(float *)(obj+0x54)*rand;
                     contact[1] += *(float *)(obj+0x58)*rand;
                     contact[2] += *(float *)(obj+0x5c)*rand;
-                    diff[1] -= offset;
+                    diff[1] -= 0.15f;
                     impulse[0] = diff[0]*(-factor * strength);
                     impulse[1] = diff[1]*(-factor * strength);
                     impulse[2] = diff[2]*(-factor * strength);
@@ -190,8 +183,6 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
             }
             node = (void **)node[1];
         }
-        iter++;
-        i++;
     }
 }
 #pragma pop
@@ -726,7 +717,7 @@ float fn_8017E380(void) { extern float lbl_80561C2C; return lbl_80561C2C; }
 #pragma paired_single off
 void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
 {
-  extern void *__AXFXGetLfoSinTable_801769CC();
+  extern void *getRaceStateBlock();
   extern void *getDeitySlot(int);
   extern int probeGroundSurface(void *, void *);
   extern void invalidateIndex(void *);
@@ -758,7 +749,7 @@ float __repair_e_1;
   char *p;
   float t;
   float *out = (float *) arg1;
-  if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x10000)
+  if ((*((int *) (((char *) getRaceStateBlock()) + 4))) & 0x10000)
   {
     float *q = (float *) getRegisteredObject(*((int *) (((char *) arg0) + 0x1F8)));
     sp3C[0] = q[24] + (q[70] * lbl_80561C30);

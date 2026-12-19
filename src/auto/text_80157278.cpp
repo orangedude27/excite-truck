@@ -1129,7 +1129,7 @@ extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
 #pragma scheduling on
 extern "C" f32 F32_ONE;
 extern "C" f32 lbl_80561758;
-extern "C" void* __AXFXGetLfoSinTable_801769CC(void);
+extern "C" void* getRaceStateBlock(void);
 extern "C" f32 lbl_80561764;
 extern "C" char lbl_8032EC98[];
 #pragma small_data off
@@ -1612,7 +1612,7 @@ extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
         recordValue = *(f32*)(player->mData + recordIndex * 0x38 + 0x10);
     else
         recordValue = BONUS_NONE; /* 0.0f */
-    if ((*((u32*)__AXFXGetLfoSinTable_801769CC() + 1) & 0x200000) != 0) {
+    if ((*((u32*)getRaceStateBlock() + 1) & 0x200000) != 0) {
         if (*((u8*)player + 0x271) != 0) {  /* mode-0 enable flag */
             if (*((u8*)player + 0x270) != 0) scale = BONUS_DOUBLE; /* 2.0f, mode-1 flag */
             else scale = BONUS_FULL; /* 1.0f */

@@ -225,7 +225,7 @@ void resetTriggerFiredFlags(void *triggerMaster) {
 #pragma ppc_psq_save off
 #pragma push
 #pragma cplusplus on
-extern "C" s32 *__AXFXGetLfoSinTable_801769CC(void);
+extern "C" s32 *getRaceStateBlock(void);
 extern "C" void *getContestSlotEntry(s32);
 extern "C" void *readNumberedIntPairs(void);
 extern "C" s32 findActionSequenceByName(void);
@@ -319,7 +319,7 @@ extern "C" void loadTechDemoActZones(void *master) {
     char *entry;
     int slot;
     f32 *probe;
-    Mgr *mgr = *(Mgr **)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+    Mgr *mgr = *(Mgr **)((char *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
     int i = 0;
     f32 probeY = lbl_80561A34;
     Node *node;

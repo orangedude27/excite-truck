@@ -2060,7 +2060,7 @@ extern void *initPlaceBonusEntry(void *, s32);
 extern void *destroyGrowcoinArray(void *, s32);
 extern void *initGrowcoinArrayEntry(void *);
 extern void *destroyRaceEntry(void *, s32);
-extern void **__AXFXGetLfoSinTable_801769CC(void);
+extern void **getRaceStateBlock(void);
 extern void *getContestSlotEntry(void *);
 extern void fn_8002F53C(void *, ...);
 extern f32 getDifficultySettingFloat(void *);
@@ -2117,7 +2117,7 @@ extern "C" void *createBetamaster(void) {
         *(s32 *)(obj + 0x3C0) = vectorSize;
         *(s32 *)(obj + 0x3BC) = 0;
         ((void (*)(void *, void *, void *, s32, s32, s32, void *))fn_8002F53C)(obj + 0x454, initFn, cleanupFn, 0x240, 2, vectorSize, obj + 0x338);
-        LfoObj *lfo = *(LfoObj **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        LfoObj *lfo = *(LfoObj **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
         f64 value = lfo->eval((void *)(strings + 0x344), lbl_805616CC);
         *(f32 *)(obj + 0x8DC) = value;
         *(f32 *)(obj + 0x8E0) = (f32)value;
@@ -4915,8 +4915,8 @@ extern "C" void fn_80154754(u8 *self) {
         *(f32 *)(c.slot + 0xA38) = 0.0f;
         *(f32 *)(c.slot + 0xA40) = 0.0f;
         *(f32 *)(c.slot + 0xA44) = 0.0f;
-        c.lfo1 = __AXFXGetLfoSinTable_801769CC();
-        c.lfo2 = __AXFXGetLfoSinTable_801769CC();
+        c.lfo1 = getRaceStateBlock();
+        c.lfo2 = getRaceStateBlock();
         res = getContestRecordEntry(getCurrentIdentSlot(), c.lfo2[0], c.lfo1[2], 0);
         if (res != 0) {
             *(s32 *)(c.slot + 0xA08) = *(s32 *)((u8 *)res + 4);
@@ -5051,7 +5051,7 @@ extern "C" void fn_80154754(u8 *self) {
     c.base[0x8F0] = c.zero;
     *(f32 *)(c.base + 0x8DC) = *(f32 *)(c.base + 0x8E0);
     {
-        VLfo10_80154754 *lfo = *(VLfo10_80154754 **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        VLfo10_80154754 *lfo = *(VLfo10_80154754 **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
         *(f32 *)(c.base + 0x10) = lfo->eval(lbl_8032E05C, -1.0f);
     }
     {
@@ -5165,7 +5165,7 @@ void fn_80154D30(char *p) {
         *(s32 *)(entry+0x9e8)=!iscar;
         *(s32 *)(entry+0xa98)=RegisterTextureByName(strings+0xd5c,0);
         *(s32 *)(entry+0xa9c)=RegisterTextureByName(strings+0xd68,0);
-        name=getEveRecord(*(s32 *)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())+4))+8;
+        name=getEveRecord(*(s32 *)((char *)getContestSlotEntry(*getRaceStateBlock())+4))+8;
         found=0;
         ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path,0x40,(char *)strings+0xd78);
         LoadIntOptionValue((char *)getCurrentIdentSlot()+12,path,&found);
@@ -5194,9 +5194,9 @@ void fn_80154D30(char *p) {
         other=*(char **)(*(char **)(p+0x3b8)+off);
         fn_801EA1E0(other+12,1,*(f32 *)(other+8),*(f32 *)(other+0x10));
     }
-    table=__AXFXGetLfoSinTable_801769CC();
-    value=getDifficultyValue((s32)*__AXFXGetLfoSinTable_801769CC(),*(s32 *)((char *)table+8));
-    if(*(s32 *)((char *)__AXFXGetLfoSinTable_801769CC()+0x10)&1) value=lbl_80561724;
+    table=getRaceStateBlock();
+    value=getDifficultyValue((s32)*getRaceStateBlock(),*(s32 *)((char *)table+8));
+    if(*(s32 *)((char *)getRaceStateBlock()+0x10)&1) value=lbl_80561724;
     *(f32 *)(p+0x8dc)=value; *(f32 *)(p+0x8e0)=value;
     if(getRecordPlayerCount()>1) *(f32 *)(p+0x8d8)=lbl_80561728;
 }
@@ -6561,7 +6561,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
         }
     }
     clearAndFreeObject(&infoValue, -1);
-    triggerFile = getQuietValueFile((const char *)((StageProps *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
+    triggerFile = getQuietValueFile((const char *)((StageProps *)(*(void **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
     bool found;
     if (triggerFile != 0) {
         triggerIdx = 0;
@@ -6587,7 +6587,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
         found = false;
     }
     if (!found) {
-        stageProps = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        stageProps = *(void **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
         fallbackIdx = 0;
         while ((fallbackEntry = ((StageProps *)stageProps)->get(fallbackIdx)) != 0) {
             if (((ValueEntry *)fallbackEntry)->has(&sBound0Key) != 0) {

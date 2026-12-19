@@ -58,7 +58,7 @@ struct Dummy_80161D50 {
 };
 #pragma cplusplus off
 
-extern s32 *__AXFXGetLfoSinTable_801769CC(void);
+extern s32 *getRaceStateBlock(void);
 extern void fn_801796BC(unsigned char);
 extern void *getContestSlotEntry();
 extern void *operatorNew(s32, void *);
@@ -66,11 +66,11 @@ extern char lbl_8032F5DC[];
 extern char lbl_8032F71C[];
 extern char lbl_8032F760[];
 
-/* __AXFXGetLfoSinTable_801769CC is one of the game's three-instruction
+/* getRaceStateBlock is one of the game's three-instruction
  * address-of stubs (src/game/game_ax_stubs.c): it hands back &lbl_804303E0, the
  * current race's state block.  Its first word is the contest being raced, an
  * index into the global contest table (its AX name is a wrong symbol guess). */
-#define current_contest_index (*__AXFXGetLfoSinTable_801769CC())
+#define current_contest_index (*getRaceStateBlock())
 /* lbl_8032F5DC: the parameter-table element "challenge". */
 #define challenge_element lbl_8032F5DC
 /* lbl_8032F71C / lbl_8032F760: the allocation tag "chalsubtaskmgr" and the
@@ -468,7 +468,7 @@ extern "C" void buildContestEntries(void) {
     void *obj;
     s32 lst;
     text = (char *)sUiNamePool;
-    root = (Root *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
+    root = (Root *)getContestSlotEntry(*getRaceStateBlock());
     sCurrentContestEntry = 0;
     obj = operatorNew(0xC, text + 0x48);
     if (obj != 0) *(s32 *)obj = (s32)lbl_8032F790;

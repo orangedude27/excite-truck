@@ -424,7 +424,7 @@ void* getRequestedPhysicsMode(void) {
 
 extern u8 lbl_804303E0[];
 /* Get the shared AXFX LFO sine-table object. */
-void *__AXFXGetLfoSinTable_801769CC(void) {
+void *getRaceStateBlock(void) {
     #define s_lfoSinTable lbl_804303E0
     return s_lfoSinTable;
     #undef s_lfoSinTable

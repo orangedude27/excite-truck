@@ -70,7 +70,7 @@ void __AXDSPInitCallback_800B7860(void) {
  *   __AXGetStudio_80178C90     -> &lbl_80421F80
  *   __AXDSPInitCallback_80134770 -> s_flag = 0 (lbl_8055E0AC)
  *   __AXGetStackHead_80137CFC   -> sContextLeagueMap[arg*4]
- *   __AXFXGetLfoSinTable_801769CC -> &lbl_804303E0
+ *   getRaceStateBlock -> &lbl_804303E0
  *   __AXDSPInitCallback_801AFC38 -> s_flag = 0 (sEffectCount)
  *   __AXDSPInitCallback_801B8BE8 -> s_flag = 0 (gAlarmEventCount)
  *   __AXDSPInitCallback_801D0CF0 -> s_flag = 0 (lbl_8055E8E8)
@@ -128,7 +128,7 @@ u32 __AXGetStackHead_80137CFC(u32 arg) {
     return *(u32*)&sContextLeagueMap[arg * 4];
 }
 
-s32* __AXFXGetLfoSinTable_801769CC(void) {
+s32* getRaceStateBlock(void) {
     return (s32*)lbl_804303E0;
 }
 

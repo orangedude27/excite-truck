@@ -32,7 +32,7 @@ extern void fn_801AD148(void *, float *, void *, float, float, float);
 extern void fn_801AD28C(void *, float *, void *, void *, float, float, float);
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void* __AXFXGetLfoSinTable_801769CC(void);
+extern void* getRaceStateBlock(void);
 extern int trailerCarCount;
 extern float lbl_80562764;
 extern void* trailerCarList[];
@@ -435,7 +435,7 @@ extern "C" void *createTrailerCar(void) {
     int recordIndex;
     int emptyId;
     float slotFrequency;
-    if (((int *)__AXFXGetLfoSinTable_801769CC())[1] & 0x400) {
+    if (((int *)getRaceStateBlock())[1] & 0x400) {
         record = (char *)manager + 4;
         objectTable = trailerCarList;
         slotFrequency = lbl_80562764;
@@ -535,7 +535,7 @@ extern "C" void fn_801B92F0(void *arg0, int arg1)
     struct Work work;
   } frame;
   unsigned int word0;
-  unsigned int bits = ((unsigned int *) __AXFXGetLfoSinTable_801769CC())[1];
+  unsigned int bits = ((unsigned int *) getRaceStateBlock())[1];
   unsigned int word1;
   unsigned int *copySrc;
   float zero;

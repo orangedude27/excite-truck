@@ -413,14 +413,14 @@ void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
     setupGroundCameraFrame(camera, target, &direction[0]);
 }
 #pragma pop
-s32 *__AXFXGetLfoSinTable_801769CC(void);
+s32 *getRaceStateBlock(void);
 void *getContestSlotEntry(s32);
-/* __AXFXGetLfoSinTable_801769CC is one of the game's address-of stubs: it hands
+/* getRaceStateBlock is one of the game's address-of stubs: it hands
  * back the current race's state block, whose first word is the contest being
  * raced (its AX name is a wrong symbol guess).  getContestSlotEntry(i) answers with
  * entry i of the global contest table (contestEntryTable, stride 0x28); +0x20 of an
  * entry is that contest's parameter table object. */
-#define current_contest_index (*__AXFXGetLfoSinTable_801769CC())
+#define current_contest_index (*getRaceStateBlock())
 #define getContestEntry       getContestSlotEntry
 extern f32 lbl_80562990;
 extern f32 lbl_8055E7E4;
@@ -545,7 +545,7 @@ void fn_801C3D88(void *arg0) {
             void *cfg = (void *)getContestVarTable();
             register unsigned long r = (*(s32(**)(void *, char *))(*(u8 **)cfg + 0xc))(cfg, lbl_80336B00 + 0x130);
             if (!r) {
-                r = (s32)getEventNameById(__AXFXGetLfoSinTable_801769CC()[1]);
+                r = (s32)getEventNameById(getRaceStateBlock()[1]);
             } else {
                 r = (*(s32(**)(void *, char *))(*(u8 **)cfg + 0x14))(cfg, lbl_80336B00 + 0x130);
                 cfg = (void *)getContestVarTable();
@@ -926,7 +926,7 @@ __repair_literal = 4;
                 case 2:
                     ((u32 *)xz)[0] = *(u32 *)(rec + 0x218);
                     ((u32 *)xz)[1] = *(u32 *)(rec + 0x21c);
-                    if (__AXFXGetLfoSinTable_801769CC()[1] & 0x100) {
+                    if (getRaceStateBlock()[1] & 0x100) {
                         src = (struct PlayerXf *)(p + 0x274);
                         xf.place.m.rot = src->place.m.rot;
                         xf.place.m.trans = src->place.m.trans;
@@ -942,7 +942,7 @@ __repair_literal = 4;
                         place.pos = xf.place.pos;
                         place.unk3c = xf.place.unk3c;
                         place.id = xf.place.id;
-                    } else if (__AXFXGetLfoSinTable_801769CC()[1] & 0x100) {
+                    } else if (getRaceStateBlock()[1] & 0x100) {
                         u8 *obj;
                         lift = liftBase + (*(f32 *)(getLeagueData(-1) + 4) + getAIGapDistance());
                         obj = (u8 *)getDeitySlotThunk(j);
@@ -979,7 +979,7 @@ __repair_literal = 4;
                 place.pos.y = place.m.rot.m[7] * scale;
                 place.pos.z = place.m.rot.m[8] * scale;
                 (*(void (**)(u8 *, struct Placement *))(*(u8 **)p + 0x54))(p, &place);
-                if (carTypeIsReal(*(s32 *)(p + 0x1f0), 0) != 0 && (__AXFXGetLfoSinTable_801769CC()[1] & 0x1400)) {
+                if (carTypeIsReal(*(s32 *)(p + 0x1f0), 0) != 0 && (getRaceStateBlock()[1] & 0x1400)) {
                     updateTrailerCar(j);
                 }
                 n++;
@@ -3659,7 +3659,7 @@ extern "C" void saveInterludeTableFile(char *fileName) {
    if(varTable->find(formatPool+OFF_INTERLUDE_VAR_NAME)!=0) {
     valueTable=(DebugVarTable*)getContestVarTable();
     foundName=(s32)valueTable->valueOf(formatPool+OFF_INTERLUDE_VAR_NAME);
-   } else foundName=(s32)getEventNameById(__AXFXGetLfoSinTable_801769CC()[1]);
+   } else foundName=(s32)getEventNameById(getRaceStateBlock()[1]);
    tableName=foundName;
    break;
   default:

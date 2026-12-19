@@ -61,7 +61,7 @@ extern long gTrackMusicOrderCursor;
 extern long gGoallineSfx;
 extern long gTrackMusicResource;
 extern long gTrackMusicCurrentSong;
-extern long __AXFXGetLfoSinTable_801769CC();
+extern long getRaceStateBlock();
 extern long lbl_8055B674;
 extern char lbl_8033C970[];
 extern char lbl_8033C980[];
@@ -413,7 +413,7 @@ extern "C" void trackMusicSelectSongForEvent(void) {
     #define FOUND_MSG        lbl_8033C980   /* "TrackMusic: Found song %d (%s) for event %s" */
     /* Shared game-state getter (misnamed by decomp.wtf); its first word is the
      * current contest slot index. */
-    #define GAME_STATE_PTR   __AXFXGetLfoSinTable_801769CC
+    #define GAME_STATE_PTR   getRaceStateBlock
 
     char *eventName;
     int songIndex;
@@ -612,7 +612,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
     clearTrackMusicRequest();
     request = SELECTION;
     if (request == -2) {
-        audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
+        audioContainer = getContestSlotEntry(*(long *)getRaceStateBlock());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
         TrackMusic_initEntry(0, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
@@ -620,7 +620,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
             TrackMusic_clearContext(0, getCurrentIdentSlot());
         }
     } else if (request == -1) {
-        audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
+        audioContainer = getContestSlotEntry(*(long *)getRaceStateBlock());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
         TrackMusic_initEntry(1, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
@@ -629,7 +629,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
         }
     } else {
         songIndex = request + PAGE * SONGS_PER_PAGE;
-        audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
+        audioContainer = getContestSlotEntry(*(long *)getRaceStateBlock());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
         TrackMusic_initEntry(2, (const char *)gTrackMusicPathList.m_entries[songIndex],
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
@@ -942,7 +942,7 @@ void trackMusicUpdate(unsigned char mute) {
         if (fn_802EC124() == -1 && holdSongChange == 0) {
             fn_802EC11C(gTrackMusicCurrentSong);
             fn_802EC138();
-            resource = *(struct Dummy_802113D8 **)((char *)getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC()) + 0x20);
+            resource = *(struct Dummy_802113D8 **)((char *)getContestSlotEntry(*(long *)getRaceStateBlock()) + 0x20);
             resource->f6(&lbl_8055B674, lbl_8033C970);
             if (*(long *)findTrackMusicEntry() == 1 && gTrackMusicSongCount > 0) {
                 gTrackMusicCurrentSong = getNextTrackMusicIndex();
@@ -1283,7 +1283,7 @@ extern long activateDashSoundSlot(void);
         trackMusicSelection = SEL_OFF;
         if (trackMusicSongCount > 0) {
             trackMusicSelectSongForEvent();
-            scene = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
+            scene = getContestSlotEntry(*(long *)getRaceStateBlock());
             sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
             sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
             entryType = *(long *)findTrackMusicEntry();
@@ -1326,7 +1326,7 @@ extern long fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void pauseSoundManager(void);
 extern void setSoundGroupVolume(long, float);
-extern long __AXFXGetLfoSinTable_801769CC(void);
+extern long getRaceStateBlock(void);
 extern void *getContestSlotEntry(long);
 extern void *findTrackMusicEntry();
 extern char lbl_8033C970[];
@@ -1369,7 +1369,7 @@ void TrackMusic_initSelection(void) {
     trackMusicPrevSong = trackMusicCurrentSong;
     sResetOnStop = zero;
     sResetOnRandom = zero;
-    scene = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
+    scene = getContestSlotEntry(*(long *)getRaceStateBlock());
     sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
     sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
     entryType = *(long *)findTrackMusicEntry();

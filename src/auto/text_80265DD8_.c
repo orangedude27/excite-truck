@@ -885,7 +885,7 @@ extern int Camera_SetTimerToHalf(int *);
  * lays the per-frame defaults on top.
  */
 /* Initialise the camera module at boot: reset all camera records to identity transforms and no subject/mode, set the default view angle, initialise the camera helpers and ambience sounds, install the camera callback and apply per-frame defaults. */ void Camera_Init(void) {
-    extern void *__AXFXGetLfoSinTable_801769CC(void);
+    extern void *getRaceStateBlock(void);
     extern float FLOAT_ZERO, FLOAT_ONE, CAMERA_VIEW_ANGLE;
     extern int sCrashVolume;
     extern void *sCheerSound;
@@ -900,7 +900,7 @@ extern int Camera_SetTimerToHalf(int *);
     float angle, one, zero;
     int i;
 
-    __AXFXGetLfoSinTable_801769CC(); /* game-state object; result unused */
+    getRaceStateBlock(); /* game-state object; result unused */
     zero = FLOAT_ZERO;
     one = FLOAT_ONE;
     p = sCameras;

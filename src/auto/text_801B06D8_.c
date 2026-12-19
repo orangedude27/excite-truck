@@ -24,7 +24,7 @@ extern void *getDeitySlot(s32);
 extern s32 fn_80128668(void);
 void *destroyDeitySlot(void *, s32);
 extern void *constructDeitySlot(void *);
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern char sDeitySlotVtable[];
 extern f32 lbl_80562604;
 extern f32 s_unrankedSentinel;
@@ -301,7 +301,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
     }
 
   }
-  if (((*((s32 *) (((u8 *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x4000) == 0)
+  if (((*((s32 *) (((u8 *) getRaceStateBlock()) + 4))) & 0x4000) == 0)
   {
     resetCarToDefaultAppearance(self->get20());
     self->d11();
@@ -1420,7 +1420,7 @@ extern void *constructSubtaskTmgr(s32);
     sDeitySlotTable =
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))constructNewArray)(
             pool, constructDeitySlot, (void (*)(void))destroyDeitySlot, 0x80, slotCount);
-    __AXFXGetLfoSinTable_801769CC();
+    getRaceStateBlock();
     sDeitySlotCutoff = getContestLapCount();
     manager = ((InitObject *)getArenaMaster())->initialize();
     sSubtaskManager = manager;
@@ -1705,7 +1705,7 @@ check_second:
     return rankA > rankB;
 }
 #pragma cplusplus off
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern int isDirectToTrackOptionSet(void);
 extern f32 getAiQualifyTime(int);
 extern void updateDeitySlot(void *);
@@ -1736,7 +1736,7 @@ extern "C" void fn_801B265C(void) {
     register f32 temp_f31;
 
     sRaceActiveFlag = 1;
-    if ((*(s32 *)((u8 *)__AXFXGetLfoSinTable_801769CC() + 0x10) & 1) || isDirectToTrackOptionSet() != 0) {
+    if ((*(s32 *)((u8 *)getRaceStateBlock() + 0x10) & 1) || isDirectToTrackOptionSet() != 0) {
         if (lbl_8055E6B0 == 0) {
             lbl_8055E6B0 = 1;
             Abend_Log((const char *)&lbl_8055A8C0, lbl_80335BA8);

@@ -404,7 +404,7 @@ extern "C" void drawPaTimingHint(void) {
         virtual f32 getValue(const char *) = 0;
     };
     extern s32 isPaHintOptionSet(void);
-    extern s32 *__AXFXGetLfoSinTable_801769CC(void);
+    extern s32 *getRaceStateBlock(void);
     extern void *getContestSlotEntry(s32);
     extern void drawUiLabel(const char *, s32);
     extern f32 kPaHintWindowSeconds;
@@ -413,7 +413,7 @@ extern "C" void drawPaTimingHint(void) {
     void *sampleObject;
     u8 *strings = lbl_802FB0C8;
     if (isPaHintOptionSet() != 0) {
-        sampleObject = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        sampleObject = *(void **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
         deadlineTime = ((PaSampleValue *)sampleObject)->getValue((char *)strings + 0x24);
         sessionTime = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
         if (sessionTime > deadlineTime) {

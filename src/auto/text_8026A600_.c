@@ -48,7 +48,7 @@ extern void fn_80176A00(int);
 extern int getActiveRacerCount(void);
 extern int isArenaSlotAvailable(int);
 extern int fn_8026A38C(void);
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern float lbl_80563D08;
 extern float lbl_80563D30;
 extern float lbl_80563D34;
@@ -106,7 +106,7 @@ int fn_8026A698(void *arg0, int arg1) {
     }
     mode = *(int *)(p + 0x10);
     if (isReplayPlayback() != 0 || mode == 0x11 || mode == 0x15 ||
-        (*(int *)((char *)__AXFXGetLfoSinTable_801769CC() + 4) & 0x4000) || flag != 0) {
+        (*(int *)((char *)getRaceStateBlock() + 4) & 0x4000) || flag != 0) {
         if (*(unsigned char *)e) fn_80176A00(1);
         *(float *)(e + 0x60) = lbl_80563D18;
         *(unsigned char *)e = 0;

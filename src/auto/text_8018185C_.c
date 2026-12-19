@@ -69,7 +69,7 @@ extern float lbl_80561CDC;
 extern float lbl_80561DE0;
 extern float sWaveAmplitudeZ;
 __declspec(section ".data") extern float s_floatEpsilon;
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern int fn_8017D2C8();
 extern float sCurrentGameTime;
 extern float lbl_80561D2C;
@@ -78,7 +78,7 @@ extern int createParticleSimFromParams();
 extern void *loadCarMesh(void *);
 extern int destroyTexPatternAnimation(int);
 extern void releaseCarMeshResource();
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern void initializeVehiclePools(int, signed char);
 extern void fn_801AFC28(void);
 extern void fn_80181AFC(void);
@@ -451,7 +451,7 @@ void fn_80181AFC(void)
     *((float *) (((char *) temp_r3_2) + 0x34)) = (float) lbl_80561D1C;
     lbl_8055E4D8 = lbl_80561D20;
   }
-  if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x100000)
+  if ((*((int *) (((char *) getRaceStateBlock()) + 4))) & 0x100000)
   {
     temp_r31 = ((char *) base) + 0x20;
     addFloatSliderRow((int) ((void *) (names + 0x44)), (int) ((void *) (temp_r31 + 4)), lbl_80561CAC, lbl_80561CF0, lbl_80561D00);
@@ -461,7 +461,7 @@ void fn_80181AFC(void)
     addFloatSliderRow((int) ((void *) (names + 0xB8)), (int) ((void *) (temp_r31 + 8)), lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
     addFloatSliderRow((int) ((void *) (names + 0xE0)), (int) ((void *) temp_r31), lbl_80561CD0, lbl_80561D30, lbl_80561CD0);
   }
-  if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x80000)
+  if ((*((int *) (((char *) getRaceStateBlock()) + 4))) & 0x80000)
   {
     addFloatSliderRow((int) ((void *) (names + 0x100)), (int) ((void *) (((char *) base) + 0x68)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
     temp_r31_2 = ((char *) base) + 0x68;
@@ -514,7 +514,7 @@ extern void carStateFadeColors(int, float);
 }
 /* Car-system init: clear the car count, store the AXFX LFO mode, initialize the vehicle pools and car tables, then reset the related flags. */ void initVehicleAndAudioState(void) {
     /* Reset vehicle/audio state, read AXFX LFO config mode, and initialize related subsystems. */
-    unsigned int lfoConfig = *(unsigned int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4);
+    unsigned int lfoConfig = *(unsigned int *)((unsigned char *)getRaceStateBlock() + 4);
     unsigned int lfoMode = (lfoConfig >> 19) & 1;
 
     gCarCount = 0;
@@ -619,7 +619,7 @@ void fn_80182074(void *arg0, void *arg1) {
     v = *(int *)(b + 0xDC);
     *(int *)(a + 0x5A0) = v;
     if (!v) *(int *)(a + 0x5A0) = 0x0FF807FF;
-    if (*(int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4) & 0x400)
+    if (*(int *)((unsigned char *)getRaceStateBlock() + 4) & 0x400)
         *(int *)(a + 0x5A0) |= 0x80000000;
     *(int *)(a + 0x1EC) = *(int *)(b + 0xE0);
     *(int *)(a + 0x1F0) = *(int *)(b + 0x68);
@@ -715,7 +715,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(float *)(a + 0x5AC) = -(lbl_80561D48 * ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_8055A3D0, lbl_80561CAC));
     *(float *)(a + 0x5B0) = state.g6;
     *(float *)(a + 0x5A8) = lbl_80561D5C;
-    if ((unsigned int)(*(int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4) - 0x180000) != 0x201)
+    if ((unsigned int)(*(int *)((unsigned char *)getRaceStateBlock() + 4) - 0x180000) != 0x201)
         *(float *)(a + 0x5A8) = lbl_80561D60 * (*(float *)(a + 0x2C8) + ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x278, *(float *)(a + 0x5A8)));
     else if (lbl_8055E4F7 == 0) {
         lbl_8055E4F7 = 1;
@@ -782,7 +782,7 @@ void fn_80182074(void *arg0, void *arg1) {
     flag = 0;
     if (isPcar && isDifficultySettingOn(lbl_803322B0 + 0x2D8) != 0) flag = 1;
     *(signed char *)(a + 0x25C8) = flag;
-    if ((unsigned int)(*(int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4) - 0x180000) == 0x304)
+    if ((unsigned int)(*(int *)((unsigned char *)getRaceStateBlock() + 4) - 0x180000) == 0x304)
         *(signed char *)(a + 0x25C8) = 1;
     resetVehicleState(a);
 }
@@ -891,7 +891,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     maxY += pos.y;
     minZ += pos.z;
     maxZ += pos.z;
-    if (self->unk1F0 == 0x54 && !(*(int *)((char *)__AXFXGetLfoSinTable_801769CC() + 4) & 0x1000)) {
+    if (self->unk1F0 == 0x54 && !(*(int *)((char *)getRaceStateBlock() + 4) & 0x1000)) {
         maxZ -= lbl_80561D74;
     }
     self->rearZ = maxZ;
@@ -1455,7 +1455,7 @@ void fn_80183E7C(void *arg0) {
         }
     }
     {
-        unsigned int flags = *(unsigned int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4);
+        unsigned int flags = *(unsigned int *)((unsigned char *)getRaceStateBlock() + 4);
         int active;
         if ((flags & 0x20000) == 0)
             active = fabsf(*(float *)(self + 0x2690)) <= s_floatEpsilon;
@@ -2185,7 +2185,7 @@ void fn_8018956C(void *arg0, float *arg1, float *arg2, int mode, void *obj, int 
     } else {
         f28 = f28 * lbl_80561F04;
     }
-    if (!(*(int *)((char *)__AXFXGetLfoSinTable_801769CC() + 4) & 0x4000)) {
+    if (!(*(int *)((char *)getRaceStateBlock() + 4) & 0x4000)) {
         f28 = f28 * lbl_80561D34;
     }
     ((float *)dir2)[0] = ((float *)dir2)[0] * f28;
@@ -3029,7 +3029,7 @@ char *fn_8018AE5C(void) {
 
 /* Return an LFO scale factor based on the sine table state and object thresholds. */
 /* Return the crash-wave velocity scale for the caller's velocity vector: 0.5f (F_0_5) only when the LFO sine-table word +4 is NOT 0x00180304 AND the object's field 0x25bc is <= s_floatEpsilon AND field 0xd4 is <= sWaveAmplitudeZ; otherwise 1.0f (lbl_80561DE0). */ /* Return the crash-wave velocity scale: 1.0f (lbl_80561DE0) unless the shared LFO sine-table word +4 is 0x00180304 with the object still (field 0x25bc <= epsilon) and its wave amplitude (0xd4) <= sWaveAmplitudeZ, in which case the caller's velocity is halved via 0.5f (F_0_5). */ float getLfoWaveVelocityScale(void *object) {
-    void *table = __AXFXGetLfoSinTable_801769CC();
+    void *table = getRaceStateBlock();
     int cond;
     if (*(u32 *)((u8 *)table + 4) - 0x00180000U == 0x304U) {
         return lbl_80561DE0;

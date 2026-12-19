@@ -1054,7 +1054,7 @@ extern int raceCarCount;
 extern unsigned char lbl_8055E45C;
 extern void __AXDSPInitCallback_801D0CF0(void);
 extern void __AXDSPInitCallback_801D32D0(void);
-extern void __AXFXGetLfoSinTable_801769CC(void);
+extern void getRaceStateBlock(void);
 extern int *fn_801769D8(void);
 extern int PumpSystemTasks(void);
 extern int fn_801284E8(void *, int);
@@ -1173,7 +1173,7 @@ void fn_80178DD4(int arg0)
   initDamageCarInfoTable();
   initVehicleAndAudioState();
   initGarageOverlay();
-  __AXFXGetLfoSinTable_801769CC();
+  getRaceStateBlock();
   initDeitySlots();
   PumpSystemTasks();
   resetDebugActionTimeline();

@@ -9,7 +9,7 @@ void fn_801B7760(int, int, float, float);
 void applyPathSample(int, int, int, float, float, float);
 double mslSqrt(float);
 void setupGroundCameraFrame(int, float *, float *);
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern int getActivePhysicsCommandFlags(void);
 extern int fn_801769B8(void);
 extern int fn_801796B4(void);
@@ -24,7 +24,7 @@ extern int fn_801796B4(void);
     int isIdleMode;
     int physicsCommandFlags;
 
-    physicsCommandFlags = *((int *)__AXFXGetLfoSinTable_801769CC() + 1);
+    physicsCommandFlags = *((int *)getRaceStateBlock() + 1);
     mode = 1;
     if (physicsCommandFlags & 0x100) {
         activeMode = fn_801769B8();
@@ -174,7 +174,7 @@ extern "C" void *getSceneCallbackSingleton(float);
 extern "C" float fn_801B79AC(void);
 extern "C" float getAiRateScale(void);
 extern "C" void applyPathSample(int, int, int, float, float, float);
-extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
+extern "C" void *getRaceStateBlock(void);
 /* Set up an audio placement for start modes 1/2: derive the interpolation from
    the slot and active league, apply it through applyPathSample, then set the
    placement's three output coefficients. */
@@ -216,7 +216,7 @@ extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
         node = node->next;
     } while (node != head);
     float delta = best->value - baseOffset;
-    interp = ((int *)((char *)__AXFXGetLfoSinTable_801769CC() + 0x10))[0] & 1 ? interp : delta + interp;
+    interp = ((int *)((char *)getRaceStateBlock() + 0x10))[0] & 1 ? interp : delta + interp;
     applyPathSample((int)placement, voiceSource, 0, side, interp, lbl_80562708);
     if (*(int *)((char *)placement + 0x44) == 1) {
         float scale = getAiRateScale();

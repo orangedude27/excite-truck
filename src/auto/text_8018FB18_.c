@@ -105,7 +105,7 @@ extern char lbl_80332E94[], lbl_80332EA0[];
 #pragma use_lmw_stmw off
 #pragma inline off(allocReplayBuffers)
 #pragma cplusplus on
-extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
+extern "C" void *getRaceStateBlock(void);
 extern "C" void *getArenaMaster(void);
 extern "C" unsigned char lbl_8055E522;
 extern "C" void *operatorNew(s32, const void *);
@@ -193,7 +193,7 @@ extern "C" void createLocalPlayerCar(void) {
     };
     /* Session settings record: [0] = manager id, [1] = game mode id/flags.
      * session is reused for the PlayerDriver once the record has been read. */
-    void *session = __AXFXGetLfoSinTable_801769CC();
+    void *session = getRaceStateBlock();
     void *hybrid;
     void *driver;
     driver = (void *)((ModeMaster *)getArenaMaster())->getDriver();
@@ -2014,7 +2014,7 @@ extern void updateTrackingController(void *);
 extern char *fn_8018AE5C(void);
 extern f32 PSVECMag(const void *);
 extern f32 PSVECDotProduct(const void *, const void *);
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern int fn_8018B084(void *);
 extern void fn_80136EA4(int, int);
 extern void fn_8018ADA4(void *, f32);
@@ -2225,7 +2225,7 @@ void fn_80191AB4(void *arg0) {
     temp_r3 = (*(void ***)((char *)(arg0) + 0x38));
     temp_f31 = PSVECDotProduct(((u8 *)temp_r4 + 0x118), ((u8 *)temp_r4 + 0x54));
     (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x64))((*(void ***)((char *)(arg0) + 0x38)));
-    if ((*(s32 *)((char *)(__AXFXGetLfoSinTable_801769CC()) + 0x10)) & 2) {
+    if ((*(s32 *)((char *)(getRaceStateBlock()) + 0x10)) & 2) {
         var_f29 = lbl_80562094;
     } else {
         var_f29 = gConstFloatOne;
@@ -2247,7 +2247,7 @@ void fn_80191AB4(void *arg0) {
     temp_r3_6 = (*(void ***)((char *)(arg0) + 0x38));
     temp_r4_3 = (*(void **)((char *)(arg0) + 0x34));
     (*(s8 *)((char *)(temp_r4_3) + 0x260E)) = (*(s8 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x30))((*(void ***)((char *)(arg0) + 0x38)));
-    if ((*(s32 *)((char *)(__AXFXGetLfoSinTable_801769CC()) + 4)) & 0x20000) {
+    if ((*(s32 *)((char *)(getRaceStateBlock()) + 4)) & 0x20000) {
         var_f28 = gConstFloatOne;
     } else {
         var_f28 = gConstFloatHalf;

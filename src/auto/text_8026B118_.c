@@ -99,7 +99,7 @@ extern "C" void addJumpCamCircle(void *entryObject) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
-extern int *__AXFXGetLfoSinTable_801769CC(void);
+extern int *getRaceStateBlock(void);
 extern void *getContestSlotEntry(int);
 extern void *gameStrcat(char *, const char *);
 extern int isResourceRegistered(char *);
@@ -145,7 +145,7 @@ extern "C" void loadJumpCamCircles(void) {
     register Entry *entry;
     char *dot;
     jumpCamCircleCount = zeroOrHandle;
-    slot = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
+    slot = getContestSlotEntry(*getRaceStateBlock());
     nameObj = *(FileName **)((char *)slot + 0x20);
     dot = nameObj->getFileName(sJumpFile, 0);
     if (dot != 0) {

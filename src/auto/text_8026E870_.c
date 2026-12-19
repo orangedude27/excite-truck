@@ -804,7 +804,7 @@ s32 arg0;
 s32 arg1;
 void *arg2;
 {
-    extern void *__AXFXGetLfoSinTable_801769CC(void);
+    extern void *getRaceStateBlock(void);
     extern f32 scaleScalarByCameraPitch(void *, f32 *);
     extern void Abend_Log(char *, ...);
     extern s32 fn_8018B06C(void *);
@@ -827,7 +827,7 @@ void *arg2;
     unsigned long cond30;
     long cond29;
 
-    lfo = __AXFXGetLfoSinTable_801769CC();
+    lfo = getRaceStateBlock();
     bit = ((*(unsigned int *)((char *)lfo + 4) >> 0x11U) & 1);
     if (!((getActiveRacerCount() > 4 || bit != 0) && arg0 == 4)) {
         fn_8026F420(arg0, arg1, car);

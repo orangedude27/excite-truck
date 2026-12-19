@@ -227,7 +227,7 @@ static inline void LoadWidget8013D2C4(s32 *dst, const char *base, s32 off) {
 }
 extern "C" s32 lbl_8055E1C0;
 extern "C" void *fn_80145E70(const char *);
-extern "C" void **__AXFXGetLfoSinTable_801769CC(void);
+extern "C" void **getRaceStateBlock(void);
 extern "C" u8 *getContestSlotEntry(void *);
 extern "C" s32 fn_80171698(void);
 extern "C" s32 __AXGetStudio_8000AC2C(void);
@@ -923,11 +923,11 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
         }
     }
     *(s32 *)(self + 0x60) = 0;
-    u8 *mgr = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
+    u8 *mgr = getContestSlotEntry(*getRaceStateBlock());
     if (((V30 *)*(void **)(mgr + 0x20))->v30(base + 0x88, 1) != 0) {
         *(s32 *)(self + 0x60) = fn_80171698();
     }
-    mgr = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
+    mgr = getContestSlotEntry(*getRaceStateBlock());
     s32 res18 = ((V18 *)*(void **)(mgr + 0x20))->v18(base + 0x98, &lbl_80559D20);
     s32 studio = __AXGetStudio_8000AC2C();
     char buf[256];

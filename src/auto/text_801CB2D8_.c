@@ -64,7 +64,7 @@ typedef struct {
 
 extern int isBootOption400Set(void);
 extern int getCurrentIdentSlot(void);
-extern s32 *__AXFXGetLfoSinTable_801769CC(void);
+extern s32 *getRaceStateBlock(void);
 extern int getRecordEntryCount(void);
 extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
@@ -751,7 +751,7 @@ void fn_801CC470(void) {
         *(int *)((char *)object + 0x40) = createSaveObject(lbl_80337AC8 + 0x19C);
         *(int *)((char *)object + 0x2A4) = createSaveObject(lbl_80337AC8 + 0x1AC);
         *((unsigned char *)object + 0x10) = 0;
-        table = __AXFXGetLfoSinTable_801769CC();
+        table = getRaceStateBlock();
         *(s32 *)object = table[0];
         *((s32 *)object + 1) = table[2];
         *((unsigned char *)object + 0x11) = 1;
@@ -2101,7 +2101,7 @@ int fn_801CE874(int index) {
     return (unsigned int)(half - flipped) >> 31;
 }
 
-extern s32 *__AXFXGetLfoSinTable_801769CC(void);
+extern s32 *getRaceStateBlock(void);
 extern int getCurrentIdentSlot(void);
 extern void *getContestRecordEntry(s32, s32, s32);
 extern int getActiveRank(void);
@@ -2124,8 +2124,8 @@ int canAccessStats(void) {
     if (statManagerIsUnavailable() != 0) return 1;
 
     limit = getActiveRank();
-    lfoTable2 = __AXFXGetLfoSinTable_801769CC();
-    lfoTable1 = __AXFXGetLfoSinTable_801769CC();
+    lfoTable2 = getRaceStateBlock();
+    lfoTable1 = getRaceStateBlock();
     record = (void *)getCurrentIdentSlot();
     record = ((void *(*)(int, s32, s32, s32))getContestRecordEntry)((int)record, *lfoTable1, lfoTable2[2], 0);
     if (record != NULL) {

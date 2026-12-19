@@ -149,7 +149,7 @@ extern float lbl_8055E560, lbl_8055E570;
 extern int lbl_8055E578;
 extern float lbl_80562184, lbl_80562188, lbl_8056218C, lbl_80562190;
 extern float lbl_80562194, lbl_80562198, lbl_8056219C;
-extern void *__AXFXGetLfoSinTable_801769CC(void);
+extern void *getRaceStateBlock(void);
 extern void *getLeagueData(int);
 extern void formatDriverLabel(int, void *);
 extern float getAiConfigFloat(void *, float);
@@ -590,7 +590,7 @@ public:
         lbl_8055A488 = *(float *)getLeagueData(-1);
         lbl_8055A48C = *(float *)((char *)getLeagueData(-1) + 4);
         lbl_8055E580 = 1;
-        driverActionMode = ((int *)__AXFXGetLfoSinTable_801769CC())[1] != 0x180304;
+        driverActionMode = ((int *)getRaceStateBlock())[1] != 0x180304;
         lbl_8055E554 = *(float *)((char *)*(void **)((char *)*(void **)((char *)driver + 0x164) + 0x2C) + 8);
         lbl_8055E56C = getAiConfigFloat(table + 0x70, gLevelMax);
         lbl_8055E568 = getAiConfigFloat(table + 0x80, gLevelMax);
@@ -1931,7 +1931,7 @@ void fn_80195B28(void *arg0, float arg1) {
     unsigned int selected;
 
     if (p[0x234 / 4] < p[0x26C / 4] || 0.0f != arg1) {
-        table = (float *)__AXFXGetLfoSinTable_801769CC();
+        table = (float *)getRaceStateBlock();
         tableValue = *(unsigned int *)((char *)table + 4);
         if (((0x180201u - tableValue) | (tableValue - 0x180201u)) >> 31) {
             index = *(int *)((char *)arg0 + 0x268);
@@ -4049,7 +4049,7 @@ void fn_80198530(AIDriver *o)
     }
     f29 = lbl_8056227C;
     r28 = 0;
-    r4 = (((u32 *) __AXFXGetLfoSinTable_801769CC())[1] >> 19) & 1;
+    r4 = (((u32 *) getRaceStateBlock())[1] >> 19) & 1;
     if ((o->currentTime > o->boostCooldownTime) && (o->vehicle->state1F0 != 0x50))
     {
       r28 = 1;
