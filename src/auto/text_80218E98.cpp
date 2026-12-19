@@ -2702,10 +2702,10 @@ done:
 }
 #pragma pop
 /* Status query: 0 if no status pointer is set, otherwise 1 when the pointed-to status equals the +0x2AC expected value. */
-extern "C" s32 isSelectorOnWidgetCell(void *widget) {
-    s32 *statusPtr = *(s32 **)((u8 *)widget + 0x2A8);
-    if (statusPtr == 0) return 0;
-    return *statusPtr == *(s32 *)((u8 *)widget + 0x2AC);
+/* Returns 1 when the selector's current selection equals the widget's cached cell id (+0x2AC); 0 if no selection pointer is set. */ extern "C" s32 isSelectorOnWidgetCell(void *widget) {
+    s32 *selectionPtr = *(s32 **)((u8 *)widget + 0x2A8);
+    if (selectionPtr == 0) return 0;
+    return *selectionPtr == *(s32 *)((u8 *)widget + 0x2AC);
 }
 
 extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorObj, s32 param4, s32 lineHeight, s32 textY, s32 flags, s32 textId, s32 mode) {
