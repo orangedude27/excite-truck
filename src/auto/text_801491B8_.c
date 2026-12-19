@@ -1401,7 +1401,7 @@ s32 fn_8014C840(void *it) { return ((s32 *)it)[1]; }
 extern f32 s_floatEpsilon[];
 extern float fabsf(float);
 // Returns true when a and b are equal within the floating-point epsilon tolerance.
-s32 floatEqualEpsilon(f32 a, f32 b) {
+/* Returns true when a and b are equal within the floating-point epsilon tolerance. */ s32 floatEqualEpsilon(f32 a, f32 b) {
     f32 difference = a - b;
     f64 absDifference = __fabs((f64)difference);
     return (f32)absDifference <= s_floatEpsilon[0];
