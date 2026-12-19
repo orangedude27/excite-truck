@@ -30,7 +30,7 @@ extern int DCFlushRange(void *, unsigned long);
 extern void GXDisableBreakPt(void);
 extern void gxReportGPStatus(void);
 extern void fn_802D6C78(void);
-extern unsigned char lbl_804C5710[];
+extern unsigned char gScreenCaptureBuf[];
 extern unsigned char sXfbMemTag;
 extern void *gCurrentRenderMode;
 extern void *operatorNewArray(void *, void *);
@@ -387,7 +387,7 @@ void gxDrawDoneCallback(void) {
 #pragma push
 #pragma scheduling generic
 void fn_802CED50(int arg0, int arg1, int arg2, int arg3) {
-    unsigned char *state = lbl_804C5710;
+    unsigned char *state = gScreenCaptureBuf;
     *(int *)(state + 4) = arg0;
     *(int *)(state + 8) = arg1;
     *(int *)(state + 0xC) = arg2;
@@ -535,7 +535,7 @@ void fn_802CF10C(void)
   {
     OSReport(lbl_8034BF80);
   }
-  st = lbl_804C5710;
+  st = gScreenCaptureBuf;
   lbl_8055FD44++;
   gViFrameCount++;
   if (gViFrameCount < 5)
@@ -549,7 +549,7 @@ void fn_802CF10C(void)
       return;
     }
   }
-  if (lbl_804C5710[0] != 0)
+  if (gScreenCaptureBuf[0] != 0)
   {
     int *sti = (int *) st;
     int *fb = gXfbBlock;
@@ -3663,7 +3663,7 @@ void gxSetIndirectTexture(int texObj, signed char exponent, float scaleS, float 
 }
 
 extern unsigned long tileCaptureIndex;
-__declspec(section ".data") extern unsigned char lbl_804C5710[4];
+__declspec(section ".data") extern unsigned char gScreenCaptureBuf[4];
 extern int gViFrameCount;
 extern unsigned char gFadeMode;
 extern float lbl_80564F90;
@@ -3679,7 +3679,7 @@ extern int lbl_804C5710_int;
    frame counter, and clear both pending-copy flags in the state block. */
 /* Reset the framebuffer copy/fade state: set the fade mode, zero the frame counter, and clear both pending-copy flags. */ void gxResetFrameCopyState(unsigned char fadeMode) {
     unsigned char *copyState;
-    copyState = lbl_804C5710;
+    copyState = gScreenCaptureBuf;
     gFadeMode = fadeMode;
     gViFrameCount = 0;
     copyState[1] = 0;
@@ -3726,14 +3726,14 @@ extern int transformToGXPosMtx(void *, void *);
 extern int GXLoadPosMtxImm(void *, int);
 extern void gxLoadLightPosMtx(int, int);
 extern unsigned long tileCaptureIndex;
-extern unsigned char lbl_804C5710[4];
+extern unsigned char gScreenCaptureBuf[4];
 extern int gViFrameCount;
 extern unsigned char gFadeMode;
 extern unsigned char lbl_8055FD60;
 extern float lbl_80564F90;
 extern int GXSetDstAlpha(int, int);
 extern unsigned long tileCaptureIndex;
-extern unsigned char lbl_804C5710[4];
+extern unsigned char gScreenCaptureBuf[4];
 extern int gViFrameCount;
 extern unsigned char gFadeMode;
 extern unsigned char gAlphaCompareAppliedRef;
