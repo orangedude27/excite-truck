@@ -1227,7 +1227,7 @@ extern u8 lbl_80559050;
 extern s32 lbl_80559054;
 extern s32 lbl_8055DC78;
 extern s32 lbl_8055DC7C;
-extern void fn_80070854(void);
+extern void initBteProfiles(void);
 extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
@@ -5191,7 +5191,7 @@ void fn_80070844(void *p_msg) {
     GKI_send_msg(A2DP_MEDIA_TASK, TASK_MBOX_0, p_msg);
 }
 
-void fn_80070854(void) {
+void initBteProfiles(void) {
     /* Bring up the enabled Bluetooth profiles after the core BTE/BTA layers:
      * RFCOMM, GAP and the HID device, then clear their shared control block. */
     RFCOMM_Init();
@@ -5365,7 +5365,7 @@ void initBteLayers(void) {
     lbl_8055DC78 = 0;
     lbl_8055DC7C = 0;
     fn_8008251C();
-    fn_80070854();
+    initBteProfiles();
     bta_sys_init();
 }
 

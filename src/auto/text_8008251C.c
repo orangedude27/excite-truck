@@ -1227,7 +1227,7 @@ extern u8 lbl_80559050;
 extern s32 lbl_80559054;
 extern s32 lbl_8055DC78;
 extern s32 lbl_8055DC7C;
-extern void fn_80070854(void);
+extern void initBteProfiles(void);
 extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
@@ -1695,7 +1695,7 @@ extern void fn_80070820(void);
 extern void fn_80070844(void *p_msg);
 
 
-extern void fn_80070854(void);
+extern void initBteProfiles(void);
 
 
 extern void fn_8007093C(u32 trace_set_mask, void *fmt_str);
