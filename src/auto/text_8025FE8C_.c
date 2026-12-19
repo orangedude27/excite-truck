@@ -729,7 +729,7 @@ extern "C" void fn_80260954(s32 arg0) {
     return object;
 }
 
-void copyFiveWordBlock(s32 *dst, s32 *source) {
+/* Copy 5 words from source to dst, loading all five before storing any (no overlap aliasing). */ void copyFiveWordBlock(s32 *dst, s32 *source) {
     /* Copy a 5-word block from source to dst, reading through a volatile
      * pointer so all five words are loaded before any is written. */
     s32 fifth;
