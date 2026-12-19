@@ -710,7 +710,7 @@ done:
 
 extern "C" int stricmp(const char *, const char *);
 extern "C" const char sCompositeTypeName[];
-extern "C" __declspec(section ".sdata") const char lbl_8055B2C4[];
+extern "C" __declspec(section ".sdata") const char kSoundTypeName[];
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" void fn_80128668(void);
@@ -733,7 +733,7 @@ extern "C" const char sAnimationTypeName[];
 extern "C" const f32 gZero;
 extern "C" s32 isSoundTypeName(const char *typeName) {
     /* Non-zero when typeName names the "sound" object type, compared case-insensitively. */
-    return stricmp(typeName, lbl_8055B2C4) == 0;
+    return stricmp(typeName, kSoundTypeName) == 0;
 }
 
 /* Keys createPlacedObject reads out of the parameter node (the game's object/parameter files). */
@@ -1953,7 +1953,7 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
     nextStaticObjectId = 0x2710;
     activeAnimCount = zero;
     animPropertyManager = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
-    soundPropertyManager = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B2C4);
+    soundPropertyManager = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)kSoundTypeName);
     ((void (*)(void *))fn_8020401C)(stageContext);
     Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
 }
@@ -3417,7 +3417,7 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
     if (data != 0) {
         volatile s32 *input = (volatile s32 *)arg1;
         s32 a = input[9];
-        const char *name = lbl_8055B2C4;
+        const char *name = kSoundTypeName;
         s32 b = input[10];
         data->a = a;
         s32 c = input[11];
