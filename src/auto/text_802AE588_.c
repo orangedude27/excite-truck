@@ -1368,7 +1368,7 @@ extern void fn_802AEB3C();
 #define rebuildState   fn_802AEB3C
 /* Rebuild the active entry's state: fetch its transform snapshot, then run the
  * full state/geometry setup that consumes the returned pointer. */
-void fn_802B0144(void) {
+void refreshWaveGridFromActiveEntry(void) {
     getActiveState(-1);
     rebuildState();
 }

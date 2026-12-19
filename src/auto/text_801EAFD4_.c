@@ -715,7 +715,7 @@ extern void getPlayerDrawListSlot(s32);
 extern f32 getPlayerProgress(s32);
 extern void renderWaterReflection(f32);
 extern s32 GetRacerCount(void);
-extern void fn_802B0144(void);
+extern void refreshWaveGridFromActiveEntry(void);
 /* Clear both material lists of the EB scene context, if one is loaded. */
 void clearSceneMaterialLists(void) {
     if (gEBSceneContext != 0) {
@@ -766,7 +766,7 @@ void fn_801EBD14(void) {
 /* Step the EB effect when no scene context is active: rebuild state and, for a single player, apply the player's stored water-reflection value. */ void stepEBWithoutScene(void) {
     f32 reflectionValue;
     if (gEBSceneContext == 0) {
-        fn_802B0144();
+        refreshWaveGridFromActiveEntry();
         if (GetRacerCount() == 1) {
             reflectionValue = getPlayerProgress(-1);
             getPlayerDrawListSlot(-1);
@@ -842,7 +842,7 @@ extern f32 gClipPlaneScale;
     }
 }
 
-extern void fn_802B0144(void);
+extern void refreshWaveGridFromActiveEntry(void);
 void fn_801EB634_keep(void);
 /* Store the square of scale into the first of the two global render scale factors. */
 void setRenderScaleXSquared(f32 scale) {
