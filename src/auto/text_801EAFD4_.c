@@ -43,7 +43,7 @@ extern void resolveStoredPointer(void *, s32);
 #pragma dont_inline on
 /* Returns the type-specific field of a scene-graph node: field 7 for a type-0x103
  * node, field 3 for a type-0x101 node, and 0 for any other type. */
-s32 fn_801EAFD4(void *node) {
+s32 getSceneNodeField(void *node) {
     s32 type = *(s32 *)node;
     if (type == 0x103) {
         return ((s32 *)node)[7];
@@ -70,7 +70,7 @@ extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
     node = firstNode;
     while (node != 0) {
         if (node[0] & 0x100) {
-            fn_801EAFD4(node);
+            getSceneNodeField(node);
             visitSceneNodes((s32 *)node[2], context);
         } else {
             switch (node[0]) {
@@ -442,7 +442,7 @@ state0:
         }
         goto next;
 state_special:
-        fn_801EAFD4(node);
+        getSceneNodeField(node);
         initDisplayList(node[2]);
         goto next;
 state4:
