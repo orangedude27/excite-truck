@@ -201,7 +201,7 @@ void resetSlotThrottleHold(void *unused, int slotIndex) {
 }
 
 #pragma dont_inline on
-void incrementSlotDriverCounter(void *unused, int slotIndex) {
+/* Increment the +0x300 counter of the racer registered at slotIndex, if any. */ void incrementSlotDriverCounter(void *unused, int slotIndex) {
     /* Increment the +0x300 counter of the racer registered at slotIndex, if any. */
     void *entry = gAIDriverTable[slotIndex];
     if (entry) ++*(int *)((char *)entry + 0x300);
