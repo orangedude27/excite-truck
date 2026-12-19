@@ -87,8 +87,8 @@ int isFlagBitSet(int arg0);
 #pragma dont_inline on
 /* True for competitor id 0x50, the one racer the end-of-race tables keep lap
    times for: createRaceResultTables gives that competitor a CarLapTable slot and
-   reportLapCompetitorPlacing looks its placing up.  (Not renameable yet: keep fn_801AE600.) */
-int fn_801AE600(int competitorId) {
+   reportLapCompetitorPlacing looks its placing up.  (Not renameable yet: keep isLapTrackedCompetitor.) */
+int isLapTrackedCompetitor(int competitorId) {
     return competitorId == 0x50;
 }
 #pragma dont_inline reset
@@ -435,11 +435,11 @@ void fn_801AED74(void)
   register void *data;
   register int i;
   register int offset;
-  register int **table;
   register int j;
   register int count;
-  register int *entry;
+  register int **table;
   register int byteOffset;
+  register int *entry;
   register float value;
   register int zero;
   if ((*((unsigned char *) (&lbl_8055E634))) == 0)
@@ -450,7 +450,7 @@ void fn_801AED74(void)
     offset = 0;
     for (; i < base[1]; i++)
     {
-      int selected;
+      unsigned int selected;
       data = ((char *) base[0]) + offset;
       memset(data, 0, 0x1C);
       *((float *) (((char *) data) + 8)) = value;
@@ -469,61 +469,19 @@ void fn_801AED74(void)
       offset += 0x1C;
     }
 
-    table = (int **) gCarLapTable;
-    zero = 0;
-    for (j = 0; (j & 0xFFu) < 8; j += 4)
+    for (j = 0, table = (int **) gCarLapTable; j < 8; j++, table++)
     {
-      entry = table[j + 0];
+      entry = *table;
       if (entry != 0)
       {
         count = 0;
         byteOffset = 0;
         while (count < entry[1])
         {
-          *((short *) ((((char *) entry[0]) + byteOffset) + 6)) = zero;
+          *((short *) ((((char *) entry[0]) + byteOffset) + 6)) = 0;
           count++;
           byteOffset += 8;
         }
-
-      }
-      entry = table[j + 1];
-      if (entry != 0)
-      {
-        count = 0;
-        byteOffset = 0;
-        while (count < entry[1])
-        {
-          *((short *) ((((char *) entry[0]) + byteOffset) + 6)) = zero;
-          count++;
-          byteOffset += 8;
-        }
-
-      }
-      entry = table[j + 2];
-      if (entry != 0)
-      {
-        count = 0;
-        byteOffset = 0;
-        while (count < entry[1])
-        {
-          *((short *) ((((char *) entry[0]) + byteOffset) + 6)) = zero;
-          count++;
-          byteOffset += 8;
-        }
-
-      }
-      entry = table[j + 3];
-      if (entry != 0)
-      {
-        count = 0;
-        byteOffset = 0;
-        while (count < entry[1])
-        {
-          *((short *) ((((char *) entry[byteOffset * 0]) + byteOffset) + 6)) = zero;
-          count++;
-          byteOffset += 8;
-        }
-
       }
     }
 
@@ -640,7 +598,7 @@ void createRaceResultTables(Src *arg0)
       d->f74 = *((int *) (((char *) s) + 0x74));
       ((int *) (base + 0x408))[i] = i;
       (*dcount)++;
-      if (fn_801AE600(id) != 0)
+      if (isLapTrackedCompetitor(id) != 0)
       {
         int *r = (int *) gCarLapTable;
         int *t = (int *) operatorNew(8, lbl_803359AC);
