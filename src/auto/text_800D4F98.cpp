@@ -4892,18 +4892,22 @@ extern "C" const char lbl_8031F1FC[];
 extern "C" const char lbl_8031F1D8[];
 extern "C" const char lbl_8031F1CC[];
 extern "C" const char lbl_8031F1A8[];
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2)
 {
+  static char s_lyt_anim_file[0x2B0] = "lyt_animation.cpp";
   u32 sentinel;
-  const char *file = lbl_8031EE58;
   u32 node;
   if (arg0 == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x22F, file + 0x2B0);
+    Panic__Q26nw4hbm2dbFPCciPCce(s_lyt_anim_file, 0x22F, "NW4HBM:Pointer must not be NULL (pAnim00)");
   }
   if (arg1 == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(file, 0x230, file + 0x2DC);
+    Panic__Q26nw4hbm2dbFPCciPCce(s_lyt_anim_file, 0x230, "NW4HBM:Pointer must not be NULL (pAnim01)");
   }
   node = *((u32 *) (((u8 *) arg0) + 4));
   sentinel = (u32) arg0;
@@ -4931,9 +4935,7 @@ extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2)
 
   return 0;
 }
-
-#pragma push
-#pragma opt_common_subs off
+#pragma pop
 extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
     ARCDir dir;
     ARCDirEntry entry;
