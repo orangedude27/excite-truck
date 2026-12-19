@@ -1576,11 +1576,11 @@ s32 fn_8024B874(s32 base) { return base + 0x64; }
     return (s32)&gEmptyString;
 }
 
-s32 getSoundMatchValue(void *config, s32 index) {
+/* Return the value (first s32) of the indexed entry in the sound-search config's entry array, or -1 when the index is out of range. */ s32 getSoundMatchValue(void *soundConfig, s32 index) {
     /* Return the first s32 of the indexed entry in the config's entry array, or -1 when out of range. */
     s32 **entries;
-    if (index < *(s32 *)((char *)config + 0x1C)) {
-        entries = *(s32 ***)((char *)config + 0x18);
+    if (index < *(s32 *)((char *)soundConfig + 0x1C)) {
+        entries = *(s32 ***)((char *)soundConfig + 0x18);
         return *(s32 *)entries[index];
     }
     return -1;
