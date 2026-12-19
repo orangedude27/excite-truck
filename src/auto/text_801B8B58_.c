@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sFileDtorRecord;
-extern int lbl_8055E740;
+extern int sFileDtorUnset;
 extern void fn_8000D838(void*);
 /* Register the static-destructor record at sFileDtorRecord and set its trailing word to 0xffff0000. */
 void initUnitDtorRecord(void)
 {
     fn_8000D838(&sFileDtorRecord);
-    lbl_8055E740 = 0xffff0000;
+    sFileDtorUnset = 0xffff0000;
 }
 
 #pragma force_active on
