@@ -199,9 +199,7 @@ void fn_8001BA70(void) {
     /* Tail-call the handler that writes a config/stat option's localized value
      * into the caller's buffer; fn_8001C73C takes the option id, its selected
      * index, the destination and the length through the incoming r3-r6. */
-#define formatOptionValue fn_8001C73C
-    formatOptionValue();
-#undef formatOptionValue
+fn_8001C73C();
 }
 
 void lookupStatTypeById(void) {
@@ -724,10 +722,7 @@ extern const char lbl_802FD894[];
 extern const char lbl_802FD8C4[];
 #pragma use_lmw_stmw off
 void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-char *__repair_addr;
-
     s32 *descriptor;
-    char c;
     s32 room;
     s32 i;
     char *out;
@@ -744,7 +739,7 @@ char *__repair_addr;
     }
     freeEntry = 0;
     i = 0;
-    do {
+    __repair_rows: {
         if (*(u8 *)(record + 0x70) == 0) {
             freeEntry = record;
         } else if (*(s32 *)(record + 4) == val &&
@@ -754,7 +749,8 @@ char *__repair_addr;
         }
         i++;
         record += 0x74;
-    } while (i < 0xF0);
+    }
+if (i < 0xF0) goto __repair_rows;
 
     if (arg3 == 0) {
         return 0;
@@ -779,20 +775,15 @@ char *__repair_addr;
     }
     out = p;
     room = descriptor[1] - (p - *(char **)descriptor) - 1;
-    for (;;) {
+    while ((*out++ = *name++) != 0) {
         if (--room <= 0) {
             out[-1] = 0;
-            break;
-        }
-        if ((*out++ = *name++) == 0) {
             break;
         }
     }
 found:
     *(char **)freeEntry = p;
-__repair_addr = (char *)(freeEntry + 4);
-
-    *(s32 *)(__repair_addr) = val;
+    *(s32 *)(freeEntry + 4) = val;
     *(u8 *)(freeEntry + 0x70) = 1;
     return freeEntry;
 }
