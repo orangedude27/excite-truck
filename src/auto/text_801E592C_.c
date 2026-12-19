@@ -311,150 +311,55 @@ extern void mat33Mul(void *, void *, void *);
 extern void fn_8001BA68(void *);
 extern void addVec3(void *, void *, void *);
 extern void vec3_sub(void *, void *, void *);
-extern void transpose3x3Matrix(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void transpose3x3Matrix(void *);
 extern void Mtx33MultVec(void *, void *, void *);
 extern void fn_802C7A38(s32, void *, s32);
+#pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
 {
-  s32 sp68[0x180];
-  s32 sp38[12];
-  struct Sp14
-  {
-    s32 pad;
-    s32 v[9];
-  } sp14box;
-  s32 sp8[2];
-  register s32 *b;
-  register s32 *a;
-  register s32 temp;
-  register s32 i;
-  register s32 idx;
-  register s32 count;
-  register s32 *base;
-  register s32 *dst;
-  register s32 *tail;
-  s32 a10;
-  s32 a9;
-  s32 a8;
-  s32 a7;
-  s32 a6;
-  s32 a5;
-  s32 a4;
-  s32 a1;
-  s32 b8;
-  s32 a0;
-  s32 a2;
-  s32 a3;
-  s32 a11;
-  s32 b7;
-  s32 b6;
-  s32 b5;
-  s32 b4;
-  s32 b3;
-  s32 b2;
-  s32 b1;
-  s32 b0;
-  count = arg2;
-  if (arg3 != 0)
-  {
-    a0 = ((s32 *) arg1)[0];
-    a5 = ((s32 *) arg1)[5];
-    a1 = ((s32 *) arg1)[1];
-    a2 = ((s32 *) arg1)[2];
-    a3 = ((s32 *) arg1)[3];
-    a4 = ((s32 *) arg1)[4];
-    a8 = ((s32 *) arg1)[8];
-    a6 = ((s32 *) arg1)[6];
-    a7 = ((s32 *) arg1)[7];
-    a11 = ((s32 *) arg1)[11];
-    a9 = ((s32 *) arg1)[9];
-    a10 = ((s32 *) arg1)[10];
-    ((s32 *) arg3)[0] = a0;
-    ((s32 *) arg3)[1] = a1;
-    ((s32 *) arg3)[2] = a2;
-    ((s32 *) arg3)[3] = a3;
-    ((s32 *) arg3)[4] = a4;
-    ((s32 *) arg3)[5] = a5;
-    ((s32 *) arg3)[6] = a6;
-    ((s32 *) arg3)[7] = a7;
-    ((s32 *) arg3)[8] = a8;
-    ((s32 *) arg3)[9] = a9;
-    ((s32 *) arg3)[10] = a10;
-    ((s32 *) arg3)[11] = a11;
-  }
-  temp = ((s32 *) arg0)[3];
-  a = (s32 *) arg1;
-  b = (s32 *) (((u8 *) arg0) + 0x10);
-  i = 0;
-  while (i < count)
-  {
-    idx = b[13];
-    if (idx >= 0)
-    {
-      a0 = a[0];
-      a1 = a[1];
-      a2 = a[2];
-      a3 = a[3];
-      a4 = a[4];
-      a8 = a[8];
-      a5 = a[5];
-      a6 = a[6];
-      a7 = a[7];
-      a11 = a[11];
-      a9 = a[9];
-      a10 = a[10];
-      b0 = b[0];
-      b2 = b[2];
-      b1 = b[1];
-      b4 = b[4];
-      b3 = b[3];
-      b6 = b[6];
-      b5 = b[5];
-      b7 = b[7];
-      b8 = b[8];
-      sp38[0] = a0;
-      sp38[1] = a1;
-      sp38[2] = a2;
-      sp38[3] = a3;
-      sp38[4] = a4;
-      sp38[5] = a5;
-      sp38[6] = a6;
-      sp38[8] = a8;
-      sp38[7] = a7;
-      sp38[9] = a9;
-      sp38[10] = a10;
-      sp38[11] = a11;
-      sp14box.v[0] = b0;
-      sp14box.v[1] = b1;
-      sp14box.v[2] = b2;
-      sp14box.v[3] = b3;
-      sp14box.v[4] = b4;
-      sp14box.v[5] = b5;
-      sp14box.v[6] = b6;
-      sp14box.v[7] = b7;
-      sp14box.v[8] = b8;
-      transpose3x3Matrix(sp14box.v, b7, b6, b5, b4, b3, b2, b1);
-      base = &sp68[idx * 12];
-      dst = base;
-      mat33Mul(dst, sp38, sp14box.v);
-      fn_8001BA68(sp8);
-      Mtx33MultVec(sp8, b + 9, dst);
-      tail = base + 9;
-      vec3_sub(tail, b + 9, sp8);
-      dst = base + 9;
-      addVec3(tail, dst, &sp38[9]);
-      vec3_sub(tail, dst, b + 9);
-    }
-    b += 14;
-    a += 12;
-    i++;
-  }
+    typedef struct { f32 v[9]; } Mtx33;
+    typedef struct { f32 v[12]; } Mtx34;
+    struct Rec {
+        Mtx33 rot;
+        Vec pos;
+        s32 idx;
+    };
+    Mtx34 out[32];
+    Mtx34 src;
+    Mtx33 rot;
+    Vec tmp;
+    struct Rec *b;
+    Mtx34 *a;
+    s32 n;
+    s32 i;
+    s32 idx;
 
-  fn_802C7A38(0, sp68, temp);
+    if (arg3 != 0) {
+        *(Mtx34 *)arg3 = *(Mtx34 *)arg1;
+    }
+    n = ((s32 *)arg0)[3];
+    a = (Mtx34 *)arg1;
+    b = (struct Rec *)((u8 *)arg0 + 0x10);
+    for (i = 0; i < arg2; i++) {
+        idx = b->idx;
+        if (idx >= 0) {
+            src = *a;
+            rot = b->rot;
+            transpose3x3Matrix(&rot);
+            mat33Mul(&out[idx], &src, &rot);
+            fn_8001BA68(&tmp);
+            Mtx33MultVec(&tmp, &b->pos, &out[idx]);
+            vec3_sub(&out[idx].v[9], &b->pos, &tmp);
+            addVec3(&out[idx].v[9], &out[idx].v[9], &src.v[9]);
+            vec3_sub(&out[idx].v[9], &out[idx].v[9], &b->pos);
+        }
+        b++;
+        a++;
+    }
+    fn_802C7A38(0, out, n);
 }
-#pragma scheduling on
+#pragma pop
 /* Mtx3MultVec: transform the vector in by the 3x3 matrix m (three rows of three
    floats, out = in * m) and store the result in out.  When out and in are the
    same vector the source is read into registers first, so it is safe to
