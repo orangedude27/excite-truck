@@ -471,29 +471,11 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 }
 
 #pragma cplusplus on
-/* Remove pool->data[index] by moving the last entry into its slot. */
-static inline void ModelEntryPool_RemoveAt(ModelEntryPool *pool, s32 index) {
-    if (index >= 0 && index < pool->count) {
-        if (index != pool->count - 1) {
-            Entry28 *src = &pool->data[pool->count - 1];
-            Entry28 *dst = &pool->data[index];
-            struct Name30 { char v[30]; };
-            dst->flag = src->flag;
-            *(struct Name30 *)dst->name = *(struct Name30 *)src->name;
-            dst->handle = src->handle;
-            dst->id = src->id;
-        }
-        pool->count--;
-    }
-}
 extern "C" s32 fn_8016A8F8(void* alarm) {
     void* obj;
     Entry28* entry;
-    volatile Ctr804302F0* vc;
     u8* d;
     u8* s;
-    s32 sj;
-    s32 cur;
     s32 i;
     s32 n;
     s32 var24;
@@ -531,25 +513,20 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
             Abend_Log(&lbl_80330688, var24, entry->name);
         }
         if (entry->flag == 0) {
-            vc = &gModelEntryPool;
-            i = vc->count - 1;
-            if (i >= 0) {
-                n = vc->count;
-                if (i < n) {
-                    if (i != n - 1) {
-                        sj = (n - 1) * 0x28;
-                        d = (u8*)gModelEntryPool.data + i * 0x28;
-                        s = (u8*)gModelEntryPool.data + sj;
-                        d[0] = s[0];
-                        {
-                            struct Name30 { char v[30]; };
-                            *(struct Name30 *)(d + 1) = *(struct Name30 *)(s + 1);
-                        }
-                        *(s32*)(d + 0x20) = *(s32*)(s + 0x20);
-                        *(s32*)(d + 0x24) = *(s32*)(s + 0x24);
+            i = ((volatile Ctr804302F0 *)&gModelEntryPool)->count - 1;
+            if (i >= 0 && i < (n = ((volatile Ctr804302F0 *)&gModelEntryPool)->count)) {
+                if (i != n - 1) {
+                    s = (u8*)gModelEntryPool.data + (n - 1) * 0x28;
+                    d = (u8*)gModelEntryPool.data + i * 0x28;
+                    d[0] = s[0];
+                    {
+                        struct Name30 { char v[30]; };
+                        *(struct Name30 *)(d + 1) = *(struct Name30 *)(s + 1);
                     }
-                    vc->count = vc->count - 1;
+                    *(s32*)(d + 0x20) = *(s32*)(s + 0x20);
+                    *(s32*)(d + 0x24) = *(s32*)(s + 0x24);
                 }
+                gModelEntryPool.count--;
             }
         }
         var24++;
