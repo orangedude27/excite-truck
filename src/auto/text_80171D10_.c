@@ -2305,22 +2305,22 @@ extern float fltAheadScale;
 extern float lbl_80561AF4;
 extern void *getRegisteredObject(int);
 #pragma scheduling on
-int getCarAheadTargetMarker(void *unused, float *arg0, float *arg1, int arg2, void *unused2, int *arg3)
+/* Marker getter for a live car (same 6-argument interface as getCarTargetMarker): extrapolate the car's +0x54 vector 50 units ahead of its +0x60 position and write its X/Z as the marker position, with the 88/9 fade and type tag 0x21F; always reports success. */ int getCarAheadTargetMarker(void *records, float *outPosition, float *outFade, int carIndex, void *unusedArg, int *outTypeTag)
 {
-  float *p;
-  float first;
-  float s;
-  Vec3f v;
-  p = (float *) getRegisteredObject(arg2);
-  first = p[0x54 / 4];
-  s = fltAheadScale;
-  v.a[0] = (first * s) + p[0x60 / 4];
-  v.a[1] = (p[0x58 / 4] * s) + p[0x64 / 4];
-  v.a[2] = (p[0x5C / 4] * s) + p[0x68 / 4];
-  arg0[0] = v.a[0];
-  arg0[1] = v.a[2];
-  *arg3 = 0x21F;
-  *arg1 = 88.0f / 9.0f;
+  float *car;
+  float aheadX;
+  float aheadScale;
+  Vec3f ahead;
+  car = (float *) getRegisteredObject(carIndex);
+  aheadX = car[0x54 / 4];
+  aheadScale = fltAheadScale;
+  ahead.a[0] = (aheadX * aheadScale) + car[0x60 / 4];
+  ahead.a[1] = (car[0x58 / 4] * aheadScale) + car[0x64 / 4];
+  ahead.a[2] = (car[0x5C / 4] * aheadScale) + car[0x68 / 4];
+  outPosition[0] = ahead.a[0];
+  outPosition[1] = ahead.a[2];
+  *outTypeTag = 0x21F;
+  *outFade = 88.0f / 9.0f;
   return 1;
 }
 extern int fn_801B3050(int);
