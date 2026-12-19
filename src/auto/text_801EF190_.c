@@ -39,28 +39,28 @@ typedef struct { Vec801EF x, y, z, pos; } Matrix801EF;
 #pragma push
 #pragma readonly_strings off
 #pragma pool_strings off
-void **createXrayContext(void **arg0, void *arg1) {
-    *arg0 = operatorNew(0x4C, "xray_context");
-    *(void **)*arg0 = mrModelCreateFromPath(arg1, 0, 0);
-    *((float *)*arg0 + 9) = -1.0f;
-    *((void **)*arg0 + 1) = mrModelCreateFromPath("spin_l.mod", 0, 0);
-    *((void **)*arg0 + 10) = mrModelCreateFromPath("spin_r.mod", 0, 0);
-    *((void **)*arg0 + 2) = createModelHandle(**(void ***)arg0, "mount_ul", -1);
-    *((void **)*arg0 + 3) = createModelHandle(**(void ***)arg0, "mount_ll", -1);
-    *((void **)*arg0 + 6) = createLinkedModelHandle(*((void **)*arg0 + 3), strShaft, -1);
-    *((void **)*arg0 + 4) = createLinkedModelHandle(*((void **)*arg0 + 3), strSpring, -1);
-    *((void **)*arg0 + 5) = createModelHandle(**(void ***)arg0, "shock_ul", -1);
-    *((void **)*arg0 + 7) = createModelHandle(**(void ***)arg0, strSpringL, -1);
-    *((float *)*arg0 + 8) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 4)));
-    *((float *)*arg0 + 18) = 1.0f;
-    *((void **)*arg0 + 11) = createModelHandle(**(void ***)arg0, "mount_ur", -1);
-    *((void **)*arg0 + 12) = createModelHandle(**(void ***)arg0, "mount_lr", -1);
-    *((void **)*arg0 + 15) = createLinkedModelHandle(*((void **)*arg0 + 12), strShaft, -1);
-    *((void **)*arg0 + 13) = createLinkedModelHandle(*((void **)*arg0 + 12), strSpring, -1);
-    *((void **)*arg0 + 14) = createModelHandle(**(void ***)arg0, "shock_ur", -1);
-    *((void **)*arg0 + 16) = createModelHandle(**(void ***)arg0, strSpringR, -1);
-    *((float *)*arg0 + 17) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 13)));
-    return arg0;
+/* Build the xray (view-through-body) context: load the truck model plus spin_l/spin_r, attach UL/UR mount_ll/lr/ll mount handles with shaft/spring link children and springl/springr shock models, and record each shock's bounding-box height. */ void **createXrayContext(void **out, void *modelPath) {
+    *out = operatorNew(0x4C, "xray_context");
+    *(void **)*out = mrModelCreateFromPath(modelPath, 0, 0);
+    *((float *)*out + 9) = -1.0f;
+    *((void **)*out + 1) = mrModelCreateFromPath("spin_l.mod", 0, 0);
+    *((void **)*out + 10) = mrModelCreateFromPath("spin_r.mod", 0, 0);
+    *((void **)*out + 2) = createModelHandle(**(void ***)out, "mount_ul", -1);
+    *((void **)*out + 3) = createModelHandle(**(void ***)out, "mount_ll", -1);
+    *((void **)*out + 6) = createLinkedModelHandle(*((void **)*out + 3), strShaft, -1);
+    *((void **)*out + 4) = createLinkedModelHandle(*((void **)*out + 3), strSpring, -1);
+    *((void **)*out + 5) = createModelHandle(**(void ***)out, "shock_ul", -1);
+    *((void **)*out + 7) = createModelHandle(**(void ***)out, strSpringL, -1);
+    *((float *)*out + 8) = getBoundingBoxHeight(fn_801E3534(*((void **)*out + 4)));
+    *((float *)*out + 18) = 1.0f;
+    *((void **)*out + 11) = createModelHandle(**(void ***)out, "mount_ur", -1);
+    *((void **)*out + 12) = createModelHandle(**(void ***)out, "mount_lr", -1);
+    *((void **)*out + 15) = createLinkedModelHandle(*((void **)*out + 12), strShaft, -1);
+    *((void **)*out + 13) = createLinkedModelHandle(*((void **)*out + 12), strSpring, -1);
+    *((void **)*out + 14) = createModelHandle(**(void ***)out, "shock_ur", -1);
+    *((void **)*out + 16) = createModelHandle(**(void ***)out, strSpringR, -1);
+    *((float *)*out + 17) = getBoundingBoxHeight(fn_801E3534(*((void **)*out + 13)));
+    return out;
 }
 #pragma pop
 /* Destroy the xray_context object referenced by *contextPtr: release all of its
