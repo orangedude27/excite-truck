@@ -6,7 +6,7 @@ extern int lbl_8055E2B8;
 void fn_8000D838(void *);
 /* Registers this module's static-destructor record and sets its 32-bit aRGB
  * value to 0xFFFF0000 (opaque red). */
-void fn_80160AE8(void) {
+void initModuleDtorAndColorSentinel(void) {
 #define sDtorRecord lbl_8055E2B0 /* static-destructor record for this module */
 #define sColor lbl_8055E2B8      /* 32-bit aRGB value */
     fn_8000D838(&sDtorRecord);
@@ -16,5 +16,5 @@ void fn_80160AE8(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80160AE8_0)(void) = fn_80160AE8;
+__declspec(section ".ctors") void (* const _ctor_fn_80160AE8_0)(void) = initModuleDtorAndColorSentinel;
 #pragma force_active reset
