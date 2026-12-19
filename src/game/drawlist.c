@@ -37,7 +37,7 @@ struct ObjectPool {
 #define DRAWLIST_WRAPPER_SIZE   0x18 /* bytes per DrawListWrapper */
 
 /* DrawListWrapper: the pooled ("mrDrawList") object.  It owns the GenericDrawList
- * built by createGenericDrawList and carries the orientation fn_802C9E94 blends in from
+ * built by createGenericDrawList and carries the orientation blendVertexOrientation blends in from
  * frame to frame plus the number of frames blended so far. */
 struct DrawListWrapper {
     void *drawList;  /* 0x00 GenericDrawList this wrapper draws through */
@@ -258,7 +258,7 @@ extern int fn_80133010(void);
 extern void releaseCallbackSlot(int, void (*)(void));
 extern void mrModelEnd(void);
 extern int sDrawlistCallbackId;
-extern int fn_802C9E94(void *, int, int, float, float, float, float, float);
+extern int blendVertexOrientation(void *, int, int, float, float, float, float, float);
 extern int fn_801E7894(int);
 void DrawList_UnregisterCallbackAndShutdown(void) {
     /* Unregister the "mr" drawlist callback (fn_802C82C0) while the options table is active, invalidate its id, then shut down drawlists via mrModelEnd. */
@@ -1411,7 +1411,7 @@ extern void *createGenericDrawList(int);
 #define NewGenericDrawList createGenericDrawList
     /* DrawListWrapper constructor: creates the GenericDrawList of `listCount` entries
      * this wrapper draws through, then clears the orientation (x, y, z, w) that
-     * fn_802C9E94 blends in frame to frame and the number of frames blended. */
+     * blendVertexOrientation blends in frame to frame and the number of frames blended. */
     struct DrawListWrapper *list = (struct DrawListWrapper *)obj;
     void *drawList = NewGenericDrawList(listCount);
     float zero = lbl_80564F00;
@@ -1436,7 +1436,7 @@ int *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(int *sel
 
 extern void addDrawListVertexThunk(void);
 #pragma scheduling invalid_target
-int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4)
+int blendVertexOrientation(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4)
 {
   struct State
   {
@@ -1512,9 +1512,9 @@ void DrawListWrapper_delete(int *self) {
     __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(self, 1);
 }
 
-/* Tail-call thunk: forward to fn_802C9E94, the quaternion-interpolating draw-list callback. */
+/* Tail-call thunk: forward to blendVertexOrientation, the quaternion-interpolating draw-list callback. */
 void fn_802CA09C(void) {
-    ((int (*)(void))fn_802C9E94)();
+    ((int (*)(void))blendVertexOrientation)();
 }
 
 /* Tail-call thunk: forward `owner` to drawIfVisible, the view-visibility draw callback. */
