@@ -38,7 +38,7 @@ typedef struct EffectEventParams {
     int unk_0x1C;
 } EffectEventParams;
 extern void dispatchEffectRecord(void *);
-extern void fn_802A042C(void *, EffectEventParams *);
+extern void addEffectGlowToScreenFlash(void *, EffectEventParams *);
 extern void emitEffectParticles(void *, EffectEventParams *);
 extern void spawnEffectObject(void *, EffectEventParams *);
 extern void Abend_Log(const char *, ...);
@@ -961,7 +961,7 @@ extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int GetRacerCount(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_802A042C(void *arg0, EffectEventParams *arg1) {
+void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
     struct Entry { unsigned int words[12]; };
     struct Entry copy;
     float bias, scale, upper, lower;
@@ -1114,7 +1114,7 @@ check:
     params.unk_0x1C = *(int *)((char *)request + 0x28);
     pEffect = (unsigned char *)findTrackEffectRecord(params.unk_0x1C);
     if (pEffect != 0) {
-        fn_802A042C(pEffect, &params);
+        addEffectGlowToScreenFlash(pEffect, &params);
         if (pEffect[0x60] != 0)
             emitEffectParticles(pEffect, &params);
         if (pEffect[0x6C] != 0)
