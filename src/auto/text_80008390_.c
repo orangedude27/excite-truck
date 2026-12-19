@@ -207,7 +207,7 @@ void fn_80008390(void) {
 }
 #pragma dont_inline reset
 
-extern s32 fn_8000865C(void);
+extern s32 getSceneMirrorFlag(void);
 extern s32 copyPadStateRecord(void *, s32);
 extern s32 HomeMenu_isActive(void);
 extern s32 lbl_805589EC;
@@ -227,7 +227,7 @@ s32 updateUiModeFromPad(void) {
     /* Per-frame UI mode poller. When input is enabled (lbl_8055D37A clear) and
      * the home-button flag is clear, read controller 0's pad state into sp and
      * map its button word at +0x40 to a new mode: 8/2 toggle 0xC/0xD by the
-     * scene's mirror flag (fn_8000865C), 4 -> 7, 1 -> 0xE. Only bits in the
+     * scene's mirror flag (getSceneMirrorFlag), 4 -> 7, 1 -> 0xE. Only bits in the
      * 0x8B mask count as activity; with none and an idle timer past its
      * threshold, fall back to mode 4 (attract). A mode change resets the timer
      * to lbl_805601BC unless it reverts from 4; otherwise the old mode is kept.
@@ -235,13 +235,13 @@ s32 updateUiModeFromPad(void) {
     if (*(volatile u8 *)&lbl_8055D37A == 0 && HomeMenu_isActive() == 0 && copyPadStateRecord(sp, 0) != 0) {
         input = *(u32 *)(sp + 0x40);
         if (input == 8) {
-            s32 flag = fn_8000865C();
+            s32 flag = getSceneMirrorFlag();
             s32 mode = 0xC;
             if (flag != 0)
                 mode = 0xD;
             lbl_805589EC = mode;
         } else if (input == 2) {
-            s32 flag = fn_8000865C();
+            s32 flag = getSceneMirrorFlag();
             s32 mode = 0xD;
             if (flag != 0)
                 mode = 0xC;
@@ -279,7 +279,7 @@ s32 updateUiModeFromPad(void) {
 #pragma dont_inline on
 /* Return the active scene's mirror/reverse flag: bit 1 of the flags word at
  * +0x10 of the scene context returned by getSceneState. */
-s32 fn_8000865C(void) {
+s32 getSceneMirrorFlag(void) {
 #define getSceneContext getSceneState
     return (*(u32 *)((char *)getSceneContext() + 0x10) >> 1) & 1;
 #undef getSceneContext
@@ -448,9 +448,9 @@ void updateReplayOverlay(s32 inputAction) {
         /* Show the camera action the pad is currently mapped to (left/right swap in a
            mirrored scene). */
         if (action != 4) {
-            if (action == 13 && fn_8000865C() != 0) {
+            if (action == 13 && getSceneMirrorFlag() != 0) {
                 action = 12;
-            } else if (action == 12 && fn_8000865C() != 0) {
+            } else if (action == 12 && getSceneMirrorFlag() != 0) {
                 action = 13;
             }
             switch (action) {
