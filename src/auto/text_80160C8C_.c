@@ -69,7 +69,7 @@ extern char lbl_8032F760[];
 /* getRaceStateBlock is one of the game's three-instruction
  * address-of stubs (src/game/game_ax_stubs.c): it hands back &lbl_804303E0, the
  * current race's state block.  Its first word is the contest being raced, an
- * index into the global contest table (its AX name is a wrong symbol guess). */
+ * index into the global contest table. */
 #define current_contest_index (*getRaceStateBlock())
 /* lbl_8032F5DC: the parameter-table element "challenge". */
 #define challenge_element lbl_8032F5DC
