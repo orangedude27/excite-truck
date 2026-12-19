@@ -11463,32 +11463,32 @@ extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
-extern "C" s32 vfUpdateMountState(void *arg0) {
+/* Refresh a volume's mount state: if unmounted and media was present (or is gone), finalize all open files/dirs, poll the device status, clear the mount flags and manager count; if media is present but unmounted, mount it and re-count; return the mount error, 9 if not mounted, or 0xB if the volume is flagged busy. */ extern "C" s32 vfUpdateMountState(void *vol) {
     s32 result;
     u16 flags;
-    if (VFiPFVOL_IsMediaPresent(arg0) != 0) {
-        if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
-            VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
-            VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
-            if (vfPollVolumeStatus(arg0, 1) == 0) {
-                if (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) {
-                    *(s32 *)((u8 *)arg0 + 0x1654) = 0;
-                    *(s32 *)((u8 *)arg0 + 0x189C) = 0;
-                    *(s32 *)((u8 *)arg0 + 0x1AE4) = 0;
-                    *(s32 *)((u8 *)arg0 + 0x1D2C) = 0;
+    if (VFiPFVOL_IsMediaPresent(vol) != 0) {
+        if (fn_800A53DC(vol) != 0 && (*(u16 *)((u8 *)vol + 0x1F8C) & 8) == 0) {
+            VFiPFFILE_FinalizeAllFiles((u8 *)vol);
+            VFiPFDIR_FinalizeAllDirs((u8 *)vol);
+            if (vfPollVolumeStatus(vol, 1) == 0) {
+                if (*(u16 *)((u8 *)vol + 0x1F8C) & 8) {
+                    *(s32 *)((u8 *)vol + 0x1654) = 0;
+                    *(s32 *)((u8 *)vol + 0x189C) = 0;
+                    *(s32 *)((u8 *)vol + 0x1AE4) = 0;
+                    *(s32 *)((u8 *)vol + 0x1D2C) = 0;
                 }
-                *(u16 *)((u8 *)arg0 + 0x1F8C) = (u16)(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0xFFFFFFF7);
+                *(u16 *)((u8 *)vol + 0x1F8C) = (u16)(*(u16 *)((u8 *)vol + 0x1F8C) & 0xFFFFFFF7);
             }
-            fn_800A53E8(arg0);
+            fn_800A53E8(vol);
             vfManagerBlock[13] = vfManagerBlock[13] - 1;
         }
-        if (fn_800A53C0(arg0) != 0) {
-            if (!(*(u16 *)((u8 *)arg0 + 0x1F8C) & 8)) {
-                result = vfMountVolume(arg0);
+        if (fn_800A53C0(vol) != 0) {
+            if (!(*(u16 *)((u8 *)vol + 0x1F8C) & 8)) {
+                result = vfMountVolume(vol);
                 switch (result) {
                 case 0:
-                    *(u16 *)((u8 *)arg0 + 0x1FAC) = (u16)(*(u16 *)((u8 *)arg0 + 0x1FAC) & 0xFFF8);
-                    fn_800A53E8(arg0);
+                    *(u16 *)((u8 *)vol + 0x1FAC) = (u16)(*(u16 *)((u8 *)vol + 0x1FAC) & 0xFFF8);
+                    fn_800A53E8(vol);
                     vfManagerBlock[13] = vfManagerBlock[13] + 1;
                     goto block_13;
                 default:
@@ -11496,7 +11496,7 @@ extern "C" s32 vfUpdateMountState(void *arg0) {
                 }
             } else {
 block_13:
-                fn_800A53CC(arg0);
+                fn_800A53CC(vol);
                 result = 0;
             }
             if (result != 0) {
@@ -11507,23 +11507,23 @@ block_13:
             goto block_25;
         }
     } else {
-        if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
-            VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
-            VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
-            if (vfPollVolumeStatus(arg0, 1) == 0) {
-                if (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) {
-                    *(s32 *)((u8 *)arg0 + 0x1654) = 0;
-                    *(s32 *)((u8 *)arg0 + 0x189C) = 0;
-                    *(s32 *)((u8 *)arg0 + 0x1AE4) = 0;
-                    *(s32 *)((u8 *)arg0 + 0x1D2C) = 0;
+        if (fn_800A53DC(vol) != 0 && (*(u16 *)((u8 *)vol + 0x1F8C) & 8) == 0) {
+            VFiPFFILE_FinalizeAllFiles((u8 *)vol);
+            VFiPFDIR_FinalizeAllDirs((u8 *)vol);
+            if (vfPollVolumeStatus(vol, 1) == 0) {
+                if (*(u16 *)((u8 *)vol + 0x1F8C) & 8) {
+                    *(s32 *)((u8 *)vol + 0x1654) = 0;
+                    *(s32 *)((u8 *)vol + 0x189C) = 0;
+                    *(s32 *)((u8 *)vol + 0x1AE4) = 0;
+                    *(s32 *)((u8 *)vol + 0x1D2C) = 0;
                 }
-                *(u16 *)((u8 *)arg0 + 0x1F8C) = (u16)(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0xFFFFFFF7);
+                *(u16 *)((u8 *)vol + 0x1F8C) = (u16)(*(u16 *)((u8 *)vol + 0x1F8C) & 0xFFFFFFF7);
             }
-            fn_800A53E8(arg0);
+            fn_800A53E8(vol);
             vfManagerBlock[13] = vfManagerBlock[13] - 1;
         }
-        if (fn_800A53C0(arg0) != 0) {
-            fn_800A53CC(arg0);
+        if (fn_800A53C0(vol) != 0) {
+            fn_800A53CC(vol);
         }
 block_25:
         result = 0;
@@ -11531,7 +11531,7 @@ block_25:
     if (result != 0) {
         return result;
     }
-    flags = *(u16 *)((u8 *)arg0 + 0x1F8C);
+    flags = *(u16 *)((u8 *)vol + 0x1F8C);
     if ((flags & 8) == 0) {
         return 9;
     }
