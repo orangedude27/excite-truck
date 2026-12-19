@@ -376,16 +376,12 @@ extern "C" void loadTuningParams(void **arg0) {
 #pragma dont_inline reset
 #pragma pop
 void GetPlayerRacerObject(void) {
-#define GetPlayerVehicleIndex getVehicleSlotIndex
-#define GetRacerObject        getDeitySlot
     /* Fetch the reference racer object used for relative progress: resolve
      * player 0's vehicle index (-1 clamps to 0), then index the 0x80-byte
      * racer-object table. The object comes back in r3 from the second call,
      * so callers cast this to a void**-returning getter. */
-    GetPlayerVehicleIndex(-1);
-    GetRacerObject();
-#undef GetPlayerVehicleIndex
-#undef GetRacerObject
+    getVehicleSlotIndex(-1);
+    getDeitySlot();
 }
 
 #pragma push
