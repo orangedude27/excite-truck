@@ -376,9 +376,9 @@ f32* __AXFXGetSrcCoef(u32 index) {
 }
 
 #pragma dont_inline on
-s32 getSrcCoefResolvedId(s32 arg) {
+/* Return the resolved id (unk8) of the achievements source-coefficient entry at `index`. */ s32 getSrcCoefResolvedId(s32 index) {
     /* Return the resolved id (unk8) of the achievements source-coefficient entry at index `arg`. */
-    return ((SrcCoef*)__AXFXGetSrcCoef(arg))->unk8;
+    return ((SrcCoef*)__AXFXGetSrcCoef(index))->unk8;
 }
 
 /* Achievements_GetLevelModelName helper: return the model-name string of threshold
