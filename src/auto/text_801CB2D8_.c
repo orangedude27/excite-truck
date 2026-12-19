@@ -2016,12 +2016,12 @@ extern void fillResultPanelText(void *, void *);
 extern void applyEffectTimeline(void *);
 extern void showContinueMenu(void);
 // Initializes a 3-word descriptor with a fixed kind tag (3) and two caller values.
-void makeDescriptorKind3(Struct_801CE670 *out, s32 value1, s32 value2) {
-    Struct_801CE670 node;
-    node.field4 = value1;
-    node.field0 = 3;
-    node.field8 = value2;
-    *out = node;
+/* Build a 3-word descriptor with fixed kind tag 3 and the two caller values, for the stat manager's descriptor tables. */ void makeDescriptorKind3(Struct_801CE670 *out, s32 value1, s32 value2) {
+    Struct_801CE670 desc;
+    desc.field4 = value1;
+    desc.field0 = 3;
+    desc.field8 = value2;
+    *out = desc;
 }
 
 /* Per-frame refresh of the awards stat manager: refill the results panel text, fire its finish timeline, and show the continue menu once the panel reaches state 3. */ void updateAwardsResultPanel(void) {
