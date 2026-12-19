@@ -432,7 +432,7 @@ extern s32 RjoySetRumbleLevel(s32, f32, f32);
  * this widget overrides that method with a no-op, so it has an empty body. */
 void fn_8026381C(void) {}
 
-void fn_80263820(void *widget) {
+void flagWidgetOnLastMenuPage(void *widget) {
 #define menuPageIndex activeMenuPage
 #define menuPageMax gMenuPageMax
     /* Sets this widget's flag at +0x18 to 1 when the current menu page is the last page, else 0. */
