@@ -5,12 +5,12 @@ extern void *lbl_8055F750;
 extern int lbl_8055F758;
 extern void fn_8000D838(void *);
 /* Register the static-destructor record at lbl_8055F750 and set its trailing word to 0xffff0000. */
-void fn_802924BC(void)
+void initStaticDtorNode(void)
 {
     fn_8000D838(&lbl_8055F750);
     lbl_8055F758 = 0xffff0000;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802924BC_0)(void) = fn_802924BC;
+__declspec(section ".ctors") void (* const _ctor_fn_802924BC_0)(void) = initStaticDtorNode;
 #pragma force_active reset
