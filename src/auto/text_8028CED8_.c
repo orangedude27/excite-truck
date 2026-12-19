@@ -12,7 +12,7 @@ extern float fn_802C9A4C(float);
 extern void scaleClipPlanes(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern int beginMeshPassMode3(int, int, float);
-extern void fn_8028D7C0(int);
+extern void drawSkidMarksForHandler(int);
 extern void fn_801E58FC(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_reapplyProjection(void);
@@ -88,7 +88,7 @@ void fn_8028CF50(void) {
             if (skidDef[6] > 1) {
                 DrawList_ResetAndBeginMode2(skidDef[0]);
                 if (beginMeshPassMode3(skidDef[6], 4, widthScale * GetPlayerSpeed(-1)) != 0) {
-                    fn_8028D7C0(defIndex);
+                    drawSkidMarksForHandler(defIndex);
                     fn_801E58FC();
                 }
                 DrawList_RestoreNormalMode();
@@ -404,7 +404,7 @@ extern void fn_801E53A8(void *, void *, void *, int, float);
 #pragma scheduling invalid_target
 #pragma fp_contract on
 #pragma use_lmw_stmw off
-void fn_8028D7C0(int arg0) {
+void drawSkidMarksForHandler(int arg0) {
     register int outerOffset;
     register int offset;
     register int *table;
