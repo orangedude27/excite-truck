@@ -1570,7 +1570,7 @@ extern float PSVECDotProduct(const void *, const void *);
 extern void PSVECNormalize(const void *, void *);
 extern float PSVECMag(const void *);
 extern void carPostUpdate(void);
-extern int fn_801D04A8(int);
+extern int surfaceRecAt(int);
 extern float getDirtyScaledTruckValue(void *);
 extern float fn_80181A48(void *);
 extern int fn_8018B06C(void *);

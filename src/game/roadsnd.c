@@ -13,7 +13,7 @@ typedef float f32;
 extern f32 lbl_80563304;
 extern f32 lbl_80563308;
 extern f32 lbl_8056330C;
-extern void* fn_801D04A8(int);
+extern void* surfaceRecAt(int);
 extern char lbl_8033C660[];
 extern char lbl_8033C66C[];
 extern char lbl_8033C678[];
@@ -218,7 +218,7 @@ void fn_8020CD28(char *arg0)
   scale = lbl_80563304 * ((f32) (*((int *) (ctx + 0x2620))));
   for (i = 0; i < (*((int *) (arg0 + 8))); e += 0x24, i++)
   {
-    if ((*((int *) (((char *) fn_801D04A8(max & 0xFFFFu)) + 0x10))) == (*((int *) (e + 0x10))))
+    if ((*((int *) (((char *) surfaceRecAt(max & 0xFFFFu)) + 0x10))) == (*((int *) (e + 0x10))))
     {
       char *obj = *((char **) (e + 0xC));
       if (obj != (1 * 0))
