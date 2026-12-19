@@ -27,11 +27,12 @@ enum {
     OVERLAY_COUNT = 6
 };
 
-class CollisionEntry {
+class HudOverlayPane {
 public:
     virtual void unk0();
     virtual void apply(s32, s32);
 };
+typedef HudOverlayPane CollisionEntry;
 extern s32 gFrameCount;
 extern "C" void** betaresLayout;
 extern "C" void** betares2Layout;
