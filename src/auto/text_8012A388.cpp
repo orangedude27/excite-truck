@@ -3429,14 +3429,14 @@ extern "C" void shutdownResourceSystem(void) {
         Abend_Panic(sSetsRemainLoadedMsg);
     }
 }
-extern "C" void *getResourceNodeName(void *arg0) {
+/* Return the resource name recorded in the node header of a resource pointer (name at -8, resource tag 0x4D474921 at -4), or "res:unknown" when the tag does not match. */ extern "C" void *getResourceNodeName(void *resource) {
     /* Resource name for the diagnostic dump: the name recorded in the node header
      * at -8, or "res:unknown" when the tag at -4 is not the resource tag 0x4D474921. */
     void *name = (void *)&sUnknownResourceName;
 
-    if (arg0 != NULL &&
-        (u32)(*(u32 *)((u8 *)arg0 - 4) - 0x4D470000) == 0x4921U) {
-        name = *(void **)((u8 *)arg0 - 8);
+    if (resource != NULL &&
+        (u32)(*(u32 *)((u8 *)resource - 4) - 0x4D470000) == 0x4921U) {
+        name = *(void **)((u8 *)resource - 8);
     }
     return name;
 }
