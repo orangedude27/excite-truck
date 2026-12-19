@@ -296,8 +296,6 @@ extern "C" void fn_802576EC(void *arg0) {
         UITable_WriteCell(self + 0x54, *(int *)(self + 0x84), 0, UITable_ReadCellText(self + 0x54, *(int *)(self + 0x84), 0, 0), mode);
     }
 }
-#pragma scheduling on
-
 #pragma cplusplus reset
 
 /* Handle profile/record selector navigation events: 0x125/0x127 switch focus between the profile and record groups, 0x126/0x128 move the highlighted row in the focused group and mark its table modified. */ int handleProfileSelectorEvent(void *menu, int eventId) {
