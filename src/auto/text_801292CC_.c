@@ -47,9 +47,9 @@ void fn_80129360(int bankId, int flags) { unloadStrmBankEx(gLoadedBankId, bankId
 
 /* Set a stream-bank channel's mix level: channel 1 uses full scale and channel 0
  * half scale, unless the enable flag is clear, which mutes the channel. */
-void setStreamBankChannelLevel(int channel, int enabled) {
+/* Set a stream-bank channel's mix level: channel 1 gets full scale, any other channel half scale; the level is muted when `enabled` is clear. */ void setStreamBankChannelLevel(int channelId, int enabled) {
     float level;
-    if (channel == 1)
+    if (channelId == 1)
         level = FULL_LEVEL;
     else
         level = HALF_LEVEL;
