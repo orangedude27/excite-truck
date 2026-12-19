@@ -3,11 +3,11 @@
 
 extern char sUnitDtorNode[4];
 extern int fn_8000D838(void*);
-extern unsigned int lbl_8055EE20;
+extern unsigned int sUnitSentinelWord;
 /* Static initializer: register the destructor record at sUnitDtorNode, then seed its associated state word with the 0x7f000000 sentinel. */
 void initStaticDtorRecord(void) {
     fn_8000D838(&sUnitDtorNode);
-    lbl_8055EE20 = 0x7f000000;
+    sUnitSentinelWord = 0x7f000000;
 }
 
 #pragma force_active on
