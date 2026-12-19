@@ -443,7 +443,7 @@ extern void Sound_start(void);
 
 #pragma scheduling invalid_target
 /* Return true while a physics fade is in progress (fading in or out). */
-int isPhysicsFadeActive(void) {
+/* True while a physics fade ramp is mid-flight (not FADE_MODE_IDLE and not FADE_MODE_DONE). */ int isPhysicsFadeActive(void) {
     s32 mode = ((FadeState *)sFadeState)->mode;
     return mode != FADE_MODE_IDLE && mode != FADE_MODE_DONE;
 }
