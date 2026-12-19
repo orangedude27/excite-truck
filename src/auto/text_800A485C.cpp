@@ -6265,12 +6265,12 @@ extern "C" s32 getStrPosCode(void *arg0) {
 
 /* Set the selected string of a PF path/string context: use the context's own
    string in single-byte mode (or when no alternate name is given), else name. */
-extern "C" void setPathLocalStr(void *path, void *name) {
-    VFiPFStrPos *ctx = (VFiPFStrPos *)path;
-    if (ctx->code == 1 || (s32)name == 0) {
+/* VF VFiPFSTR_SetLocalStr: point a path string's local (narrow/OEM) form at p_local; in OEM mode, or with no separate local string, it is the string's own head. */ extern "C" void setPathLocalStr(void *p_str, void *p_local) {
+    VFiPFStrPos *ctx = (VFiPFStrPos *)p_str;
+    if (ctx->code == 1 || (s32)p_local == 0) {
         ctx->end = (u8 *)ctx->pos;
     } else {
-        ctx->end = (u8 *)name;
+        ctx->end = (u8 *)p_local;
     }
 }
 
