@@ -24383,12 +24383,12 @@ void rfc_set_port_state(void *portState, void *frame) {
     }
 }
 
-void rfcommStartRsp(void *p_mcb, s16 startStatus) {
+/* RFCOMM_StartRsp: hands the upper layer's start result to the multiplexer state machine as RFC_MX_EVENT_START_RSP. */ void rfcommStartRsp(void *p_mcb, s16 result) {
     /* RFCOMM multiplexer start confirmation: pass the L2CAP connect status to the mux state machine as RFC_MX_EVENT_START_RSP. */
-    s16 statusWord;
+    s16 resultWord;
 
-    statusWord = startStatus;
-    rfcMxSmExecute(p_mcb, RFC_MX_EVENT_START_RSP, &statusWord);
+    resultWord = result;
+    rfcMxSmExecute(p_mcb, RFC_MX_EVENT_START_RSP, &resultWord);
 }
 
 void RFCOMM_DlcEstablishReq(void *p_mcb, u8 dlci) {
