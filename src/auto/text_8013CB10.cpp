@@ -733,7 +733,7 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
 extern "C" f32 lbl_805614B4;
 extern "C" f32 lbl_805614B8;
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
-extern "C" s32 fn_8013CFF0(const f32 *arg0, const f32 *arg1, f32 *arg2) {
+extern "C" s32 isTorchInCameraRange(const f32 *arg0, const f32 *arg1, f32 *arg2) {
     f32 dot;
     f32 mid[3];
     f32 diff[3];
@@ -1751,7 +1751,7 @@ extern "C" void fn_8013ED74(void *arg0) {
                 } else {
                     ok = 0;
                 }
-                if (ok != 0 && fn_8013CFF0((f32 *)item, pos, &dist) != 0) {
+                if (ok != 0 && isTorchInCameraRange((f32 *)item, pos, &dist) != 0) {
                     Entry *e;
                     s32 v;
                     u8 *p;
