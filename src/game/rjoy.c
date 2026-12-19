@@ -174,7 +174,7 @@ void wpadAlloc(int size) {
 #pragma scheduling on
 extern float lbl_805651A0, lbl_805651A4;
 extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusStub(void);
-extern int fn_80128684(void);
+extern int clearHeapVerboseFlag(void);
 extern int Abend_Log(const char *, ...);
 __declspec(section ".rodata") extern int lbl_8034D8B4, lbl_8034D8E8;
 extern int gWpadAllocHandles[], gWpadAllocCount;
@@ -201,7 +201,7 @@ int wpadFree(unsigned int handle) {
 /* Reset callback: on a reset event, clear the save-state flag, shut WPAD down, and wait for the shutdown to complete. */ int handleResetEvent(int eventType, int shutdownMode) {
     /* On event type 1, trigger a WPAD shutdown/reconnect sequence and wait until the shutdown completes. */
     if (eventType == 1) {
-        fn_80128684();
+        clearHeapVerboseFlag();
         if (shutdownMode != 2) {
             wpadStopOnce();
         } else {
@@ -858,6 +858,6 @@ extern int lbl_802FAE80[4];
 extern float lbl_805651A0, lbl_805651A4;
 extern unsigned char lbl_80505978[];
 extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusStub(void);
-extern int fn_80128684(void);
+extern int clearHeapVerboseFlag(void);
 extern int lbl_8034D8B4, lbl_8034D8E8;
 extern int freeRingAllocBlock(int, int *);

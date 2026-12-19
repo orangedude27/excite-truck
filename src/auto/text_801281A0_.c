@@ -309,14 +309,14 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
 #pragma dont_inline reset
 
 #pragma scheduling on
-/* Set the save-state flag at lbl_8055DF88 to 1 (counterpart of fn_80128684; read by fn_80128690). */
+/* Set the save-state flag at lbl_8055DF88 to 1 (counterpart of clearHeapVerboseFlag; read by fn_80128690). */
 void fn_80128678(void) {
     lbl_8055DF88 = 1;
 }
 
 extern char lbl_8055DF88;
 /* Clear the save-state flag at lbl_8055DF88 (counterpart of fn_80128678, read by fn_80128690). */
-void fn_80128684(void) {
+void clearHeapVerboseFlag(void) {
     lbl_8055DF88 = 0;
 }
 

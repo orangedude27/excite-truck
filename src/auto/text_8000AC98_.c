@@ -212,8 +212,6 @@ extern int Abend_Log();
 #pragma scheduling invalid_target
 void fn_8000AF1C(void *arg0)
 {
-int __repair_literal;
-
   int zero = 0;
   char *config = gGameModeTable;
   int active;
@@ -255,9 +253,7 @@ int __repair_literal;
     {
       goto invalid;
     }
-__repair_literal = 0;
-
-    if ((*((int *) (&lbl_8034F5D8))) < __repair_literal)
+    if ((*((int *) (&lbl_8034F5D8))) < 0)
     {
       invalid:
       ((int (*)(const char *, ...)) Abend_Log)(config + 0x248, i);
@@ -297,7 +293,7 @@ __repair_literal = 0;
   #pragma pop
   
   extern void fn_80127954(void);
-extern void fn_80128684(void);
+extern void clearHeapVerboseFlag(void);
 extern void fn_80265D78(void);
 extern int setIntOption(int, int, int);
 extern void destroyDebugResources(void);
@@ -319,7 +315,7 @@ extern char lbl_802FBEC8[];
     int slot;
 
     fn_80127954();
-    fn_80128684();
+    clearHeapVerboseFlag();
     fn_80265D78();
     record = sPlayerRecords;
     slot = 0;
@@ -1040,7 +1036,7 @@ state_check:
         goto restart;
     }
     if (fn_8000749C() != 0) {
-        fn_80128684();
+        clearHeapVerboseFlag();
         do {
             fn_80009C80();
         } while (consumeRestartRequest() != 0);

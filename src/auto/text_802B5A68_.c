@@ -380,7 +380,7 @@ extern s32 gDebugViewMode;
 extern float lbl_8055FA18;
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern s32 fn_80128678(void);
-extern s32 fn_80128684(void);
+extern s32 clearHeapVerboseFlag(void);
 extern void *getSceneCallbackSingleton(void);
 extern s32 fn_802A7BDC(s32, s32);
 extern void setupMaterialMapImages(void);
@@ -399,7 +399,7 @@ extern "C" void exportSceneCallbackEntries(s32 collection) {
     s32 entry;
     SceneCallback *callback;
 
-    fn_80128684();
+    clearHeapVerboseFlag();
     itemCount = 0;
     do {
         callback = (SceneCallback *)getSceneCallbackSingleton();
@@ -461,7 +461,7 @@ void fn_802B5F98(void) {
 void fn_802B618C(void) {
 #define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     getMaterialSetAt(matSetIndex);
-    fn_80128684();
+    clearHeapVerboseFlag();
     fn_80128678();
 #undef matSetIndex
 }
@@ -1021,7 +1021,7 @@ void fn_802B6AC0(void) {
             entry->height = 0;
             entry->width = 0;
             exists = fn_80128690();
-            if ((u8)exists == 0) fn_80128684();
+            if ((u8)exists == 0) clearHeapVerboseFlag();
             ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.formatBuffer, 0x40, lbl_8055CE90, mode, scratch.path);
             texture = (struct Texture *)loadSimpleTga(scratch.formatBuffer);
             if (texture != 0) {

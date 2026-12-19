@@ -110,11 +110,11 @@ extern char lbl_8055CF18;
 #pragma push
 #pragma scheduling off
 int dumpMatMapLayers(void *arg0, int arg1) {
-#pragma scheduling invalid_target
+#pragma scheduling on
     struct Image {
         int width;
         int height;
-        int *pixels;
+        unsigned int *pixels;
     };
     struct Image *image;
     int *layers;
@@ -128,7 +128,6 @@ int dumpMatMapLayers(void *arg0, int arg1) {
     char *dst2;
     char *dot;
     char *name;
-    int idx;
 
     name = (char *)arg0;
     image = (struct Image *)allocSimpleTgaBuffer(0x200, 0x200);
@@ -143,8 +142,7 @@ int dumpMatMapLayers(void *arg0, int arg1) {
                         pix |= ((drSampleTexture((void *)*p, y, x) >> 8) & 0xFF) << shift;
                     }
                 }
-                idx = (image->height - 1 - x) * image->width + y;
-                image->pixels[idx] = pix;
+                image->pixels[(image->height - 1 - x) * image->width + y] = pix;
             }
         }
         dst = filename;
@@ -340,7 +338,7 @@ extern char kFmtAtCoordSum[];
 }
 #pragma pop
 extern int fn_80128690(void);
-extern void fn_80128684(void);
+extern void clearHeapVerboseFlag(void);
 extern void fn_80128678(void);
 extern int dumpMatMapLayers(void *, int);
 extern int sMatMapFileName;
@@ -359,7 +357,7 @@ void setupMaterialMapImages(void) {
     checksOffBefore = fn_80128690(); /* nonzero when the heap checks are already off */
     checksOff = (unsigned char)checksOffBefore;
     if (checksOff == 0)
-        fn_80128684(); /* turn the heap checks off while dumping */
+        clearHeapVerboseFlag(); /* turn the heap checks off while dumping */
     dumpMatMapLayers(&sMatMapFileName, 0);
     dumpMatMapLayers(&sMatMap2FileName, 3);
     checksOff = (unsigned char)checksOffBefore;
@@ -500,18 +498,13 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
                 else base = sp10[cur];
                 memset(sp8, 0, 6);
                 sp8[arg2] = arg3;
-                {
-                    for (k = 0; k < 6; ++k) {
-                        unsigned int byte = sp8[k];
-                        unsigned int previous = sp10[k];
-                        float b = (float)byte;
-                        float a = (float)previous;
-                        float f = a + farg0 * (b - a);
-                        const float half = lbl_80564D04;
-                        if (f < lbl_80564D00) f = f - half;
-                        else f = half + f;
-                        sp8[k] = (unsigned char)(int)f;
-                    }
+                for (k = 0; k < 6; ++k) {
+                    float b = (float)sp8[k];
+                    float a = (float)sp10[k];
+                    float f = a + farg0 * (b - a);
+                    if (f < 0.0f) f = f - 0.5f;
+                    else f = 0.5f + f;
+                    sp8[k] = (int)f & 0xFF;
                 }
                 if (cur != -1) {
                     old = sp8[cur];

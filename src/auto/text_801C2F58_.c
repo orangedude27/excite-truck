@@ -2539,7 +2539,7 @@ void parseInterludeDuration(void) {
 
 extern char lbl_8055AA68[6];
 extern s32 valueFileLoadHumanReadable(void *, void *, void *);
-extern void fn_80128684(void);
+extern void clearHeapVerboseFlag(void);
 extern void queueAndWaitForResourceSet(void *);
 extern void releaseResourceSetStub(void *);
 extern void fn_80128678(void);
@@ -2552,7 +2552,7 @@ extern void fn_80128678(void);
 
     if (valueFileLoadHumanReadable(stringPool + 0x51c, dirOut, nameOut) != 0) {
         sprintf(filePath, lbl_8055AA68, nameOut, dirOut);
-        fn_80128684();
+        clearHeapVerboseFlag();
         queueAndWaitForResourceSet(nameOut);
         fn_801C3D88(filePath);
         releaseResourceSetStub(nameOut);
