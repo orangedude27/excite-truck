@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sDtorRecordNode;
-extern int lbl_8055E770;
+extern int sDtorRecordStateWord;
 void fn_8000D838(void *);
 /* Register the static-destructor record at sDtorRecordNode, then mark its next link with the end-of-list sentinel. */
 void fn_801BA05C(void) {
 #define STATIC_DTOR_LIST_END 0xFFFF0000
     fn_8000D838(&sDtorRecordNode);
-    lbl_8055E770 = STATIC_DTOR_LIST_END;
+    sDtorRecordStateWord = STATIC_DTOR_LIST_END;
 #undef STATIC_DTOR_LIST_END
 }
 
