@@ -1037,7 +1037,7 @@ float GetPlayerSpeed(long playerIndex) {
     return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30)) & 1;
 }
 
-long fn_801E897C(long playerIndex) {
+long GetPlayerEntryFlag1(long playerIndex) {
     /* Return flag bit 1 of the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30) >> 1) & 1;

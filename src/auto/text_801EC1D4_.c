@@ -796,14 +796,14 @@ void drawVehicleParts(void *vehicleRender) {
 }
 
 extern long GetPlayerEntryFlag(long);
-extern long fn_801E897C(long);
+extern long GetPlayerEntryFlag1(long);
 extern void fn_801F1378(void *, void *, float);
 extern void fn_801EDD68(void *);
 extern unsigned char lbl_8055EBC4;
 #pragma push
 #pragma dont_inline on
 /* Draw pass of the vehicle this object renders, for the player that was picked
- * out of the four: the two player mode flags (GetPlayerEntryFlag / fn_801E897C, bits 0
+ * out of the four: the two player mode flags (GetPlayerEntryFlag / GetPlayerEntryFlag1, bits 0
  * and 1 of the player entry's flag word) decide between submitting the
  * vehicle's parts, or dropping them and rebuilding the four wheel instances.
  * In both cases the wheels are pinned to a fixed level of detail here rather
@@ -831,7 +831,7 @@ extern unsigned char lbl_8055EBC4;
                 slotBase += 4;
             } while (wheel < 4);
         }
-    } else if (fn_801E897C(-1) != 0 || lbl_8055EBC4 != 0) {
+    } else if (GetPlayerEntryFlag1(-1) != 0 || lbl_8055EBC4 != 0) {
         /* The vehicle is only being shown, not driven: reset the level-of-detail
          * scale, force every wheel to its first (nearest) model, and rebuild the
          * wheel instances from the vehicle's own data. */
@@ -1194,40 +1194,38 @@ void fn_801EDF18(void* arg0) {
     index = *(long*)((char*)arg0 + 0x480) - 1;
     while (index >= 0 && temp_f31 < (*(float*)((char*)arg0 + index * 8 + 0x404) * *(float*)((char*)arg0 + index * 8 + 0x404))) index--;
     if (index < 0) return;
-    if (*(long*)((char*)arg0 + 0x40) != GetPlayerCarIndex(-1)) goto process;
-    if (fn_801E89A4(-1) != 0) goto process;
-    return;
-process:
-    firstValue = *(volatile long*)((char*)arg0 + 0x28);
-    secondValue = *(volatile long*)((char*)arg0 + 0x2C);
-    settings.first = firstValue;
-    settings.second.bits = secondValue;
-    settings.third = *(volatile long*)((char*)arg0 + 0x30);
-    entry = fn_801EAC3C(arg0, settings.first);
-    vector[0] = lbl_80562E88;
-    vector[1] = lbl_80562E90;
-    vector[2] = lbl_80562E88;
-    result = 0;
-    if (queryGroundFromPoint(&entry, &settings, vector, &result, lbl_80562E88) != 0) {
-        dot = -PSVECDotProduct(vector, DrawList_getGlobalDrawDirection());
-        limit = lbl_80562E9C;
-        var_f29 = *(float*)((char*)arg0 + 0x2C) - settings.second.value;
-        limit = limit < dot ? limit : dot;
-        var_f30 = lbl_80562E90 / limit;
-    } else {
-        var_f29 = lbl_80562E88;
-        var_f30 = lbl_80562EC8;
+    if (*(long*)((char*)arg0 + 0x40) == GetPlayerCarIndex(-1) && fn_801E89A4(-1) == 0) return; else {
+        firstValue = *(volatile long*)((char*)arg0 + 0x28);
+        secondValue = *(volatile long*)((char*)arg0 + 0x2C);
+        settings.first = firstValue;
+        settings.second.bits = secondValue;
+        settings.third = *(volatile long*)((char*)arg0 + 0x30);
+        entry = fn_801EAC3C(arg0, settings.first);
+        vector[0] = lbl_80562E88;
+        vector[1] = lbl_80562E90;
+        vector[2] = lbl_80562E88;
+        result = 0;
+        if (queryGroundFromPoint(&entry, &settings, vector, &result, lbl_80562E88) != 0) {
+            dot = -PSVECDotProduct(vector, DrawList_getGlobalDrawDirection());
+            limit = lbl_80562E9C;
+            var_f29 = *(float*)((char*)arg0 + 0x2C) - settings.second.value;
+            limit = limit > dot ? limit : dot;
+            var_f30 = lbl_80562E90 / limit;
+        } else {
+            var_f29 = lbl_80562E88;
+            var_f30 = lbl_80562EC8;
+        }
+        mrModelDrawIfVisible(*(long*)((char*)arg0 + index * 8 + 0x400),
+                    (char*)arg0 + 0x4A0, -1,
+                    var_f30 * (var_f29 + *(float*)((char*)arg0 + 0x484)));
+        i = 0;
+        do {
+            fn_801F13F4(*(long*)((char*)arg0 + 0x4D4),
+                        temp_f31, var_f29 * var_f30);
+            i++;
+            arg0 = (char*)arg0 + 4;
+        } while (i < 4);
     }
-    mrModelDrawIfVisible(*(long*)((char*)arg0 + index * 8 + 0x400),
-                (char*)arg0 + 0x4A0, -1,
-                var_f30 * (var_f29 + *(float*)((char*)arg0 + 0x484)));
-    i = 0;
-    do {
-        fn_801F13F4(*(long*)((char*)arg0 + 0x4D4),
-                    temp_f31, var_f29 * var_f30);
-        i++;
-        arg0 = (char*)arg0 + 4;
-    } while (i < 4);
 }
 #pragma pop
 
