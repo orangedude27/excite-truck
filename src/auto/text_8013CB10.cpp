@@ -1026,7 +1026,7 @@ extern "C" s32 deleteTrivialObjectIfDeleting(s32 self, s32 deleteFlag) {
 
 extern "C" s32 countChildrenNamed(TObjC *, const char *);
 extern "C" s32 countEntriesNamed(TObj60 *, const char *);
-extern "C" void fn_8013DF24(void *, void *, void *);
+extern "C" void projectNodeOntoNeighborLine(void *, void *, void *);
 extern "C" void fn_8013E054(void *, void *, f32);
 extern "C" void fn_8013E19C(void *, f32);
 extern "C" void copyPathNode(void *, void *);
@@ -1088,7 +1088,7 @@ static inline void initPathGroup(PathGroup *group, TPathElement *element, PathGr
                 after = &group->nodes[(j + d) % group->count];
                 if (!after->data[0x1e]) break;
             }
-            fn_8013DF24(node, before, after);
+            projectNodeOntoNeighborLine(node, before, after);
         }
     }
     group->cfg.timeScale = getDifficultySettingFloat(base + 0x1e0);
@@ -1188,7 +1188,7 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
 
 #pragma push
 #pragma processor 750
-extern "C" void fn_8013DF24(void *arg0, void *arg1, void *arg2) {
+extern "C" void projectNodeOntoNeighborLine(void *arg0, void *arg1, void *arg2) {
     f32 *from = (f32 *)arg1;
     f32 *to = (f32 *)arg2;
     f32 *out = (f32 *)arg0;
