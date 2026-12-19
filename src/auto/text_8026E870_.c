@@ -1049,7 +1049,7 @@ extern f32 sCameraScaleType6;
 extern f32 sCameraScaleType6;
 extern s32 gCameraShakeProfile[];
 /* Initialize the global 4-float response/shake profile to (8, 0, 0, 80): two Y amplitudes and a range. */
-void initCameraShakeProfile(void) {
+/* Reset the global camera shake profile to (8, 0, 0, 80): two amplitudes and a range. */ void initCameraShakeProfile(void) {
     ((f32 *)&gCameraShakeProfile)[0] = lbl_80563ED8;
     ((f32 *)&gCameraShakeProfile)[1] = floatZeroConst;
     ((f32 *)&gCameraShakeProfile)[2] = floatZeroConst;
