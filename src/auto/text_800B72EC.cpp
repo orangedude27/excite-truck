@@ -2674,7 +2674,7 @@ extern "C" s32 fn_800B73CC(s32 cond, s32 value) {
 }
 
 /* Normalize a status/FRESULT code: 0 and 1 pass through, any other value becomes -1. */
-extern "C" s32 fn_800B73E4(s32 status) {
+extern "C" s32 vfStatusToTriState(s32 status) {
     if (status == 0) return 0;
     if (status == 1) return 1;
     return -1;
@@ -2818,11 +2818,11 @@ extern "C" s32 unmountDriveByLetter(s8, s32);
 extern "C" s32 fn_800B76E8(s8 drive) {
     typedef s32 (*UnmountFn)(s8);
     typedef s32 (*StatusFn)(void);
-    /* Unmount drive letter `drive` (unmountDriveByLetter), then map its FRESULT to -1/0/1 (fn_800B73E4).
+    /* Unmount drive letter `drive` (unmountDriveByLetter), then map its FRESULT to -1/0/1 (vfStatusToTriState).
        The no-arg casts are trampolines that leave r3, holding the result, live for the next call. */
-    extern void fn_800B73E4(void*);
+    extern void vfStatusToTriState(void*);
     ((UnmountFn)unmountDriveByLetter)(drive);
-    return ((StatusFn)fn_800B73E4)();
+    return ((StatusFn)vfStatusToTriState)();
 }
 
 /* Lazily initializes a volume lock block on first use: creates a 1-permit semaphore at +0x10, stores it at +8, zeroes count fields, sets the +0 flag. */ extern "C" void initVolumeLock(void *state) {
