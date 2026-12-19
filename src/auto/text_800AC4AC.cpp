@@ -3866,56 +3866,60 @@ extern "C" s32 VFiPF_setFatEntry12(void *volume, s32 clusterIndex, s32 entryValu
 }
 #pragma push
 #pragma opt_propagation on
-extern "C" s32 readFat12EntryViaCache(void *arg0, u16 arg1, u32 *result, void *page) {
-    u8 *ctx=(u8*)arg0;
-    u8 *pg=(u8*)page;
+/* Reads the FAT12 cluster entry of `cluster` (the 12-bit value at byte offset
+ * cluster + cluster/2 in the FAT region) through a cached FAT page, storing it in
+ * `result`. Fetches/re-reads cached pages as needed, flushing dirty sectors when the
+ * page is in write mode, and retries on error 0x1000 via the volume's remount callback. */
+extern "C" s32 readFat12EntryViaCache(void *volume, u16 cluster, u32 *result, void *page) {
+    u8 *fat=(u8*)volume;
+    u8 *cachePage=(u8*)page;
     u32 sector;
     u32 copy;
     s32 status;
     struct { u32 v; } offsetH; u32 &offset = offsetH.v;
-    offset=(u16)(arg1+((u32)arg1>>1));
-    sector=(u16)(*(u32*)(ctx+0x28)+(offset>>*(u8*)(ctx+0x20)));
+    offset=(u16)(cluster+((u32)cluster>>1));
+    sector=(u16)(*(u32*)(fat+0x28)+(offset>>*(u8*)(fat+0x20)));
     copy=1;
-    if(*(u16*)(ctx+0x18)&0x80) copy=*(u16*)(ctx+0x18)&7;
+    if(*(u16*)(fat+0x18)&0x80) copy=*(u16*)(fat+0x18)&7;
     status=0;
 retry:
-    if(status==0x1000 && *(s32 (**)(s32))(ctx+0x1fc0)) {
-        s32 action=(*(s32 (**)(s32))(ctx+0x1fc0))(*(s32*)(ctx+0x1f84));
+    if(status==0x1000 && *(s32 (**)(s32))(fat+0x1fc0)) {
+        s32 action=(*(s32 (**)(s32))(fat+0x1fc0))(*(s32*)(fat+0x1f84));
         if(action==0) { status=0; goto retry; }
-        if(action==1 && *(u8*)(ctx+0x22)>=2 && copy<*(u8*)(ctx+0x22)) {
-            status=0; copy++; sector+=*(u32*)(ctx+0xc); goto retry;
+        if(action==1 && *(u8*)(fat+0x22)>=2 && copy<*(u8*)(fat+0x22)) {
+            status=0; copy++; sector+=*(u32*)(fat+0xc); goto retry;
         }
     } else {
-        if(*(u32*)(pg+0x18)!=sector) {
-            if(*(u16*)(pg+2)==1) {
+        if(*(u32*)(cachePage+0x18)!=sector) {
+            if(*(u16*)(cachePage+2)==1) {
                 u16 i;
-                for(i=0;i<*(u8*)(ctx+0x22);i++)
-                    VFiPFFAT_WriteSectorToCache(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+i**(u32*)(ctx+0xc),0,*(u16*)ctx);
+                for(i=0;i<*(u8*)(fat+0x22);i++)
+                    VFiPFFAT_WriteSectorToCache(volume,*(void**)(cachePage+8),*(u32*)(cachePage+0x18)+i**(u32*)(fat+0xc),0,*(u16*)fat);
             }
-            status=VFiPFCACHE_ReadPageBytes(arg0,*(void**)(pg+8),sector,0,*(u16*)ctx);
+            status=VFiPFCACHE_ReadPageBytes(volume,*(void**)(cachePage+8),sector,0,*(u16*)fat);
             if(status) goto retry;
-            *(u32*)(pg+0x18)=sector;
+            *(u32*)(cachePage+0x18)=sector;
         }
-        u32 mask=*(u16*)ctx-1;
+        u32 mask=*(u16*)fat-1;
         offset &= mask;
         if(offset==mask) {
-            *result=(*(u8**)(pg+8))[offset];
-            if(*(u16*)(pg+2)==1) {
+            *result=(*(u8**)(cachePage+8))[offset];
+            if(*(u16*)(cachePage+2)==1) {
                 u16 i;
-                for(i=0;i<*(u8*)(ctx+0x22);i++)
-                    VFiPFFAT_WriteSectorToCache(arg0,*(void**)(pg+8),*(u32*)(pg+0x18)+i**(u32*)(ctx+0xc),0,*(u16*)ctx);
+                for(i=0;i<*(u8*)(fat+0x22);i++)
+                    VFiPFFAT_WriteSectorToCache(volume,*(void**)(cachePage+8),*(u32*)(cachePage+0x18)+i**(u32*)(fat+0xc),0,*(u16*)fat);
             }
-            status=VFiPFCACHE_ReadPageBytes(arg0,*(void**)(pg+8),sector+1,0,*(u16*)ctx);
+            status=VFiPFCACHE_ReadPageBytes(volume,*(void**)(cachePage+8),sector+1,0,*(u16*)fat);
             if(status) goto retry;
-            *(u32*)(pg+0x18)=sector+1;
-            *result+=(*(u8**)(pg+8))[0]<<8;
+            *(u32*)(cachePage+0x18)=sector+1;
+            *result+=(*(u8**)(cachePage+8))[0]<<8;
         } else {
-            u8 *buf=*(u8**)(pg+8);
+            u8 *buf=*(u8**)(cachePage+8);
             *result=(buf[offset+1]<<8)+buf[offset];
         }
     }
     if(status) { *result=-1; return status; }
-    if(arg1&1) *result>>=4; else *result&=0xfff;
+    if(cluster&1) *result>>=4; else *result&=0xfff;
     return 0;
 }
 #pragma pop
