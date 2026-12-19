@@ -7211,43 +7211,43 @@ void fftSplitFlatLoops(s32 length, void *data, s32 twiddleOffset, void *twiddleB
   fftSplitCore(n, &a[length - n], twiddleOffset, w);
 }
 #pragma scheduling reset
-void fftSplitLeafMirror(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
-    s32 n;
-    s32 half;
-    f32 *a = (f32 *)data;
-    f32 *w = (f32 *)twiddleBase;
+/* Leaf FFT for the mirror split branch: apply the remaining radix-4 stage twiddles over the two halves of the block (twiddles first, conjugate twiddles second), then finish each quarter with the butterfly cores fftSplitCore / fftSplitCoreMirror. */ void fftSplitLeafMirror(s32 length, void *samples, s32 twiddleOffset, void *twiddleTable) {
+    s32 quarterLength;
+    s32 halfLength;
+    f32 *re = (f32 *)samples;
+    f32 *twiddle = (f32 *)twiddleTable;
     s32 k;
     s32 span;
 
-    half = length >> 1;
-    n = length >> 2;
+    halfLength = length >> 1;
+    quarterLength = length >> 2;
 
-    while (n > 0x80) {
-        for (span = n; span < half; span *= 4) {
-            for (k = span - n; k < half; k += span * 2) {
-                fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[twiddleOffset - (n >> 1)]);
-                fftApplyTwiddles(n, (volatile f32 *)&a[half + k], &w[twiddleOffset - (n >> 1)]);
+    while (quarterLength > 0x80) {
+        for (span = quarterLength; span < halfLength; span *= 4) {
+            for (k = span - quarterLength; k < halfLength; k += span * 2) {
+                fftApplyTwiddles(quarterLength, (volatile f32 *)&re[k], &twiddle[twiddleOffset - (quarterLength >> 1)]);
+                fftApplyTwiddles(quarterLength, (volatile f32 *)&re[halfLength + k], &twiddle[twiddleOffset - (quarterLength >> 1)]);
             }
-            for (k = span * 2 - n; k < half; k += span * 4) {
-                fftApplyConjTwiddles(n, &a[k], &w[twiddleOffset - n]);
-                fftApplyConjTwiddles(n, &a[half + k], &w[twiddleOffset - n]);
+            for (k = span * 2 - quarterLength; k < halfLength; k += span * 4) {
+                fftApplyConjTwiddles(quarterLength, &re[k], &twiddle[twiddleOffset - quarterLength]);
+                fftApplyConjTwiddles(quarterLength, &re[halfLength + k], &twiddle[twiddleOffset - quarterLength]);
             }
         }
-        n >>= 2;
+        quarterLength >>= 2;
     }
 
-    for (span = n; span < half; span *= 4) {
-        for (k = span - n; k < half; k += span * 2) {
-            fftApplyTwiddles(n, (volatile f32 *)&a[k], &w[twiddleOffset - (n >> 1)]);
-            fftSplitCore(n, &a[k], twiddleOffset, w);
-            fftApplyTwiddles(n, (volatile f32 *)&a[half + k], &w[twiddleOffset - (n >> 1)]);
-            fftSplitCore(n, &a[half + k], twiddleOffset, w);
+    for (span = quarterLength; span < halfLength; span *= 4) {
+        for (k = span - quarterLength; k < halfLength; k += span * 2) {
+            fftApplyTwiddles(quarterLength, (volatile f32 *)&re[k], &twiddle[twiddleOffset - (quarterLength >> 1)]);
+            fftSplitCore(quarterLength, &re[k], twiddleOffset, twiddle);
+            fftApplyTwiddles(quarterLength, (volatile f32 *)&re[halfLength + k], &twiddle[twiddleOffset - (quarterLength >> 1)]);
+            fftSplitCore(quarterLength, &re[halfLength + k], twiddleOffset, twiddle);
         }
-        for (k = span * 2 - n; k < half; k += span * 4) {
-            fftApplyConjTwiddles(n, &a[k], &w[twiddleOffset - n]);
-            fftSplitCoreMirror(n, &a[k], twiddleOffset, w);
-            fftApplyConjTwiddles(n, &a[half + k], &w[twiddleOffset - n]);
-            fftSplitCoreMirror(n, &a[half + k], twiddleOffset, w);
+        for (k = span * 2 - quarterLength; k < halfLength; k += span * 4) {
+            fftApplyConjTwiddles(quarterLength, &re[k], &twiddle[twiddleOffset - quarterLength]);
+            fftSplitCoreMirror(quarterLength, &re[k], twiddleOffset, twiddle);
+            fftApplyConjTwiddles(quarterLength, &re[halfLength + k], &twiddle[twiddleOffset - quarterLength]);
+            fftSplitCoreMirror(quarterLength, &re[halfLength + k], twiddleOffset, twiddle);
         }
     }
 }
