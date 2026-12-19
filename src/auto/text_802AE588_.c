@@ -90,7 +90,7 @@ extern void loadMatMapLayers(void);
 extern void loadRoadOpacityTexture(void);
 extern void fn_802B9B68(void);
 extern void initTreeSystems(void);
-extern void fn_802C2298(void);
+extern void loadBoatModels(void);
 extern void initWaterSystem(void);
 extern void collectUMatSets(void);
 extern void *fn_802B59CC(void);
@@ -298,7 +298,7 @@ int isWaveTableWorkspaceReady(void) {
     loadRoadOpacityTexture();
     fn_802B9B68();
     initTreeSystems();
-    fn_802C2298();
+    loadBoatModels();
     if ((unsigned char)lbl_8055F980 == 0)
         initWaterSystem(); /* no swlmap texture: fall back */
     collectUMatSets();

@@ -17,7 +17,7 @@ extern int mrModelCreateFromPath(int, int, int);
 extern float randFloatInRange(int, float, float);
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_802C2298(void) {
+extern "C" void loadBoatModels(void) {
     struct Vec3 { float x, y, z; };
     struct BoatModel {
         int modelId;
