@@ -5,7 +5,7 @@ extern void *s_splitScreenDtorRecord;
 extern int s_splitScreenObjectState;
 void fn_8000D838(void *);
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
-void fn_802062BC(void) {
+void initSplitScreenStatics(void) {
 #define s_initRecord s_splitScreenDtorRecord
 #define s_value      s_splitScreenObjectState
     fn_8000D838(&s_initRecord);
@@ -15,5 +15,5 @@ void fn_802062BC(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802062BC_0)(void) = fn_802062BC;
+__declspec(section ".ctors") void (* const _ctor_fn_802062BC_0)(void) = initSplitScreenStatics;
 #pragma force_active reset
