@@ -10271,7 +10271,7 @@ extern "C" void fn_80229AC4(void *widget) {
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
 extern "C" u32 fn_80229ADC(void) { return 1; }
 
-extern "C" void fn_80229AE4(void *self, s32 value1, s32 value2) {
+extern "C" void forwardWidgetNotify(void *self, s32 value1, s32 value2) {
     /* Forward a call to this widget's dispatch target with its two stored arguments plus value1/value2. */
     void *dispatch = *(void **)((u8 *)self + 0x244);
     ((Fn80229AE4Dispatch *)dispatch)->Call(
