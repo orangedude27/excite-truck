@@ -227,7 +227,7 @@ extern unsigned char creditsItemList[];
        registering constructed items in the global credits item list. */
     extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
-    extern void fn_8026523C(void *), fn_80265558(void *), fn_802655A4(void *);
+    extern void initCreditsFiretextItem(void *), fn_80265558(void *), fn_802655A4(void *);
     extern void fillFiretextCreditsItem(void *, int, char *, float), fn_8026557C(void *, float), fn_80265610(void *, float);
     char *strings=lbl_80346338;
     char *type;
@@ -246,7 +246,7 @@ extern unsigned char creditsItemList[];
         *(int *)((char *)item+12)=0;
     } else if (stricmp(type,strings+0xf0)==0) {
         textItem=operatorNew(0xbc,strings+0xfc);
-        if (textItem) textItem=((void *(*)(void *))fn_8026523C)(textItem);
+        if (textItem) textItem=((void *(*)(void *))initCreditsFiretextItem)(textItem);
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
         line=props->getString(lbl_8055C474);
         fontId=props->getInt(lbl_8055C47C);
@@ -922,7 +922,7 @@ extern "C" void fn_80264FE4(void *arg0)
 
 #pragma cplusplus off
 /* Constructor for a "firetext" credits line (class vtable lbl_80346618): set the vtable, clear the anchor/font/text/length fields, and give it a default start time. */
-void fn_8026523C(void *item) {
+void initCreditsFiretextItem(void *item) {
     extern char lbl_80346618[];
     extern float lbl_80563BF0;
     float startTime = lbl_80563BF0;
