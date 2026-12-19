@@ -102,7 +102,7 @@ void fn_801CE6CC(void);
 void fn_801CE6A0(void);
 void fn_801CE69C(void);
 void fn_801CE698(void);
-void fn_801CE670(Struct_801CE670*, s32, s32);
+void makeDescriptorKind5(Struct_801CE670*, s32, s32);
 void fn_801CE6A4(Struct_801CE670*, s32, s32);
 void fn_801CE6D0(Struct_801CE670*, s32, s32);
 extern void refreshAllParticipantFlags(void);
@@ -1911,23 +1911,23 @@ void initStatBlockFields(s32 arg0) {
     dest[72] = s25.field0; dest[73] = s25.field4; dest[74] = s25.field8;
     fn_801CE6A4(&s26, (s32)(base + 0x4ec), (s32)((void *(*)(void*,s32,s32))fn_801CE698)((char *)arg0 + 0x264, s25.field4, s25.field0));
     dest[75] = s26.field0; dest[76] = s26.field4; dest[77] = s26.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&s27, (s32)(base + 0x4f8), (s32)((char *)arg0 + 0x2b8), s26.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&s27, (s32)(base + 0x4f8), (s32)((char *)arg0 + 0x2b8), s26.field4);
     dest[78] = s27.field0; dest[79] = s27.field4; dest[80] = s27.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&s28, (s32)(base + 0x358), (s32)((char *)arg0 + 0x2c8), s27.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&s28, (s32)(base + 0x358), (s32)((char *)arg0 + 0x2c8), s27.field4);
     dest[81] = s28.field0; dest[82] = s28.field4; dest[83] = s28.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&s29, (s32)(base + 0x458), (s32)((char *)arg0 + 0x2d8), s28.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&s29, (s32)(base + 0x458), (s32)((char *)arg0 + 0x2d8), s28.field4);
     dest[84] = s29.field0; dest[85] = s29.field4; dest[86] = s29.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&s30, (s32)(base + 0x468), (s32)((char *)arg0 + 0x2e8), s29.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&s30, (s32)(base + 0x468), (s32)((char *)arg0 + 0x2e8), s29.field4);
     dest[87] = s30.field0; dest[88] = s30.field4; dest[89] = s30.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&t1, (s32)lbl_8055AB3C, (s32)((char *)arg0 + 0x2f8), s30.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&t1, (s32)lbl_8055AB3C, (s32)((char *)arg0 + 0x2f8), s30.field4);
     dest[90] = t1.field0; dest[91] = t1.field4; dest[92] = t1.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&t2, (s32)lbl_8055AB40, (s32)((char *)arg0 + 0x308), t1.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&t2, (s32)lbl_8055AB40, (s32)((char *)arg0 + 0x308), t1.field4);
     dest[93] = t2.field0; dest[94] = t2.field4; dest[95] = t2.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&t3, (s32)lbl_8055AB44, (s32)((char *)arg0 + 0x318), t2.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&t3, (s32)lbl_8055AB44, (s32)((char *)arg0 + 0x318), t2.field4);
     dest[96] = t3.field0; dest[97] = t3.field4; dest[98] = t3.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&t4, (s32)lbl_8055AB48, (s32)((char *)arg0 + 0x328), t3.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&t4, (s32)lbl_8055AB48, (s32)((char *)arg0 + 0x328), t3.field4);
     dest[99] = t4.field0; dest[100] = t4.field4; dest[101] = t4.field8;
-    ((void (*)(Struct_801CE670*,s32,s32,s32))fn_801CE670)(&t5, (s32)lbl_8055AB4C, (s32)((char *)arg0 + 0x338), t4.field4);
+    ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&t5, (s32)lbl_8055AB4C, (s32)((char *)arg0 + 0x338), t4.field4);
     dest[102] = t5.field0; dest[103] = t5.field4; dest[104] = t5.field8;
     dest[107] = lbl_802FAA40[2]; dest[106] = lbl_802FAA40[1]; dest[105] = lbl_802FAA40[0];
     *(s32 *)((char *)arg0 + 0x1c) = addAnimByName(*(void **)((char *)arg0 + 8), base + 0x504, dest);
@@ -1972,7 +1972,7 @@ void initStatBlockFields(s32 arg0) {
 #pragma pop
 #pragma paired_single off
 #pragma scheduling invalid_target
-void fn_801CE670(Struct_801CE670 *out, s32 value1, s32 value2) {
+void makeDescriptorKind5(Struct_801CE670 *out, s32 value1, s32 value2) {
     /* Initialize a 3-word descriptor with a fixed kind tag (5) and two caller values. */
     Struct_801CE670 node;
     node.field4 = value1;
