@@ -2387,7 +2387,7 @@ tail:
     updateDriverSteeringDirection(controller);
 }
 
-int isPlayerCar(int carIndex) {
+/* True when the car at carIndex in the car table carries the player-car FourCC ('PCAR') at +0x10. */ int isPlayerCar(int carIndex) {
 #define CAR_TAG_PLAYER_CAR 0x50434152 /* 'PCAR' */
     /* True when the car at carIndex in the car table carries the player-car FourCC at +0x10. */
     return *(int *)(gCarTable[carIndex] + 0x10) == CAR_TAG_PLAYER_CAR;
