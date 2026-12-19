@@ -1219,7 +1219,7 @@ extern s32 uusb_get_devId(u32 arg0, u32 arg1);
 extern void UUSB_Close(void *uusb);
 void uusbClose(void);
 
-extern hcisu_if *lbl_8055DC68;
+extern hcisu_if *sHcisuIf;
 extern void *lbl_8055DC6C;
 extern s32 lbl_8055DC74;
 extern void GKI_freebuf(void *);
@@ -5096,8 +5096,8 @@ void fn_8007079C(u16 *p_buf, u16 event) {
      * registered HCI-SU transport's send callback (interface +0xC); if no
      * transport is registered, just release the buffer. */
     *p_buf = event;
-    if (lbl_8055DC68 != NULL) {
-        ((void (*)(void *))(*(u32 *)((u8 *)lbl_8055DC68 + 0xC)))(p_buf);
+    if (sHcisuIf != NULL) {
+        ((void (*)(void *))(*(u32 *)((u8 *)sHcisuIf + 0xC)))(p_buf);
     } else {
         GKI_freebuf(p_buf);
     }
@@ -5105,23 +5105,23 @@ void fn_8007079C(u16 *p_buf, u16 event) {
 
 void bte_hcisu_task(void) {
     /* Initialize and open the HCI transport interface if one is registered. */
-    if (lbl_8055DC68 != NULL) {
-        if (lbl_8055DC68->init != NULL) {
-            lbl_8055DC68->init(2, 1, 0x800);
+    if (sHcisuIf != NULL) {
+        if (sHcisuIf->init != NULL) {
+            sHcisuIf->init(2, 1, 0x800);
         }
 
-        if (lbl_8055DC68->open != NULL) {
-            lbl_8055DC68->open(lbl_8055DC6C);
+        if (sHcisuIf->open != NULL) {
+            sHcisuIf->open(lbl_8055DC6C);
         }
     }
 }
 
 extern u32 fn_8009B0E0(void);
-/* Close the registered BTE HCI transport interface (lbl_8055DC68) by invoking
+/* Close the registered BTE HCI transport interface (sHcisuIf) by invoking
  * its close callback, if one is registered. */
 void fn_80070820(void) {
-    if (lbl_8055DC68 != NULL && lbl_8055DC68->close != NULL) {
-        ((void (*)(void))lbl_8055DC68->close)();
+    if (sHcisuIf != NULL && sHcisuIf->close != NULL) {
+        ((void (*)(void))sHcisuIf->close)();
     }
 }
 
@@ -5237,7 +5237,7 @@ extern u8 btaDmIsDeviceUp(void);
 int bteInitStack(void) {
 #define gShutdownCallback  lbl_8055DC74   /* shutdown-callback slot (written by bteShutdownStack) */
 #define p_hcisu_cfg        lbl_8055DC6C   /* tHCI_CFG* handed to the transport's open (bte.h) */
-#define p_hcisu_if         lbl_8055DC68   /* registered HCI transport interface (bte.h) */
+#define p_hcisu_if         sHcisuIf   /* registered HCI transport interface (bte.h) */
 #define uusbHcisuIf        lbl_802EE8D8   /* const tHCI_IF table: init/open/close/send/handle_event */
 #define hcisuCfg           lbl_80559048   /* tHCI_CFG words consumed by hcisu_h2_open (UUSB ids) */
 #define btPeriodicAlarm    lbl_803C0A20   /* OSAlarm driving the BTU msg-handler fiber */
