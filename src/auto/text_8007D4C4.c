@@ -3876,7 +3876,7 @@ extern char lbl_80319350[];
 
 
 extern char lbl_80319240[];
-extern void fn_800939A0(void *, u8);
+extern void rfcommDlcReleaseReq(void *, u8);
 extern void RFCOMM_ControlReq(void *, u8, void *);
 
 extern int port_get_signal_changes();

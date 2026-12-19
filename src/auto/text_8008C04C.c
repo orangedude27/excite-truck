@@ -22114,7 +22114,7 @@ void PORT_PortNegInd(void *p_mcb, u8 dlci, u8 *p_pars, u16 param_mask) {
 }
 
 extern char lbl_80319240[];
-extern void fn_800939A0(void *, u8);
+extern void rfcommDlcReleaseReq(void *, u8);
 extern void RFCOMM_ControlReq(void *, u8, void *);
 /* RFCOMM port negotiation confirmation: find the port for (mcb,dlci), log via
  * trace, then on error mark/close it, else send control request or log. */
@@ -22132,7 +22132,7 @@ void PORT_PortNegCnf(void *p_mcb, u8 dlci, void *p_pars, u16 result) {
     }
     if (result != 0) {
         ((u8 *)p_port)[0x0E] = 0x0E;
-        fn_800939A0(p_mcb, ((u8 *)p_port)[0x0D]);
+        rfcommDlcReleaseReq(p_mcb, ((u8 *)p_port)[0x0D]);
         port_rfc_closed(p_port, 0x0E);
         return;
     }
@@ -24513,7 +24513,7 @@ void RFCOMM_LineStatusReq(void *p_mcb, u8 dlci, u8 status) {
     rfc_port_timer_start(port, 0x3c);
 }
 
-void fn_800939A0(void *p_mcb, u8 dlci) {
+void rfcommDlcReleaseReq(void *p_mcb, u8 dlci) {
     /* RFCOMM_DlcReleaseReq: ask the port state machine to close the DLC identified by dlci on the multiplexer. */
 #define RFC_EVENT_CLOSE 0xC
     rfc_port_sm_execute(port_find_mcb_dlci_port(p_mcb, dlci), RFC_EVENT_CLOSE, 0);

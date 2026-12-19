@@ -3573,7 +3573,7 @@ extern void PORT_ParNegCnf(void *p_mcb, u8 dlci, u16 mtu, u8 cl_type, u8 k);
 extern char lbl_80319350[];
 
 extern char lbl_80319240[];
-extern void fn_800939A0(void *, u8);
+extern void rfcommDlcReleaseReq(void *, u8);
 extern void RFCOMM_ControlReq(void *, u8, void *);
 
 extern int port_get_signal_changes();
@@ -3908,7 +3908,7 @@ extern void RFCOMM_FlowReq(void *p_mcb, u8 dlci, u8 enable);
 extern void RFCOMM_LineStatusReq(void *p_mcb, u8 dlci, u8 status);
 
 
-extern void fn_800939A0(void *p_mcb, u8 dlci);
+extern void rfcommDlcReleaseReq(void *p_mcb, u8 dlci);
 
 
 extern void rfcomm_data_req(void *p_mcb, u8 dlci, void *p_buf);
