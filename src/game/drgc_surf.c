@@ -25,7 +25,7 @@ typedef struct CacheEntry {
 extern u8 gVertexFormatCache[];
 extern s32 gxRenderStateFlags;
 extern u8 s_cullModeSwap;
-extern f32 lbl_8055FDE0;
+extern f32 gExtrudeScale;
 /* Vertex-format display-list cache: a table of CacheEntry at gVertexFormatCache,
  * a 0x4000-byte recording buffer and the number of lists cached so far. */
 extern s32 gVertexFormatCount;  // number of cached vertex-format lists
@@ -899,7 +899,7 @@ void drDrawSurfLightExtrude(void *arg0)
     {
       if (PSVECDotProduct(norm, v) < thresh)
       {
-        f32 k = lbl_8055FDE0;
+        f32 k = gExtrudeScale;
         dst[0] = src[0] + (v[0] * k);
         dst[1] = src[1] + (v[1] * k);
         dst[2] = src[2] + (v[2] * k);
@@ -1560,7 +1560,7 @@ void mrModelEmptyGroupHook(void) {
 
 void fn_802D6C4C(f32 extrudeScale) {
     /* Set the global vertex-extrusion scale read by the surface drawers (drDrawSurfLightExtrude offsets vertices along their normals by this amount). */
-    lbl_8055FDE0 = extrudeScale;
+    gExtrudeScale = extrudeScale;
 }
 
 extern float gSurfAngleTable[];
