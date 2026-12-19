@@ -2772,8 +2772,8 @@ extern "C" s32 vfFread(s32 buffer, s32 size, s32 count, s32 file) {
 extern "C" s32 vfSeekFile(void *, u32, s32);
 extern "C" void vfFileAlarmSeekHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    /* File-thread alarm callback: run the VFiPFFILE seek (vfSeekFile) with the
-     * alarm as its handle and normalize the returned status via vfStatusToMask. */
+    /* Alarm callback: run vfSeekFile on the file handle carried in the alarm and
+     * normalize its status via vfStatusToMask (ctx is unused). */
     vfStatusToMask((s32)((void *(*)(void *))vfSeekFile)(alarm));
 }
 
