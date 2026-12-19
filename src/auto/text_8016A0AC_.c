@@ -471,16 +471,31 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 }
 
 #pragma cplusplus on
+/* Remove pool->data[index] by moving the last entry into its slot. */
+static inline void ModelEntryPool_RemoveAt(ModelEntryPool *pool, s32 index) {
+    if (index >= 0 && index < pool->count) {
+        if (index != pool->count - 1) {
+            Entry28 *src = &pool->data[pool->count - 1];
+            Entry28 *dst = &pool->data[index];
+            struct Name30 { char v[30]; };
+            dst->flag = src->flag;
+            *(struct Name30 *)dst->name = *(struct Name30 *)src->name;
+            dst->handle = src->handle;
+            dst->id = src->id;
+        }
+        pool->count--;
+    }
+}
 extern "C" s32 fn_8016A8F8(void* alarm) {
     void* obj;
     Entry28* entry;
-    volatile ModelEntryPool* vc;
+    volatile Ctr804302F0* vc;
     u8* d;
     u8* s;
     s32 sj;
     s32 cur;
     s32 i;
-    register s32 n;
+    s32 n;
     s32 var24;
     obj = *(void**)((char*)fn_8000AC38() + 0x20);
     lbl_8055E364 = ((ObjVt*)obj)->f(&lbl_80330460, 0);
