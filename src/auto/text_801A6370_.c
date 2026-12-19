@@ -162,27 +162,27 @@ void resetCarPoseAndInitCameraFields(void *object) {
 }
 
 #pragma opt_propagation off
-void initCameraFields(void *arg0) {
-    *(int *)((char *)arg0 + 0x2778) = 4;
-    *(void **)((char *)arg0 + 0x277C) = KERNEL_GetTimeMs();
-    *(float *)((char *)arg0 + 0x273C) = 1.0f;
-    *(float *)((char *)arg0 + 0x2738) = 1.0f;
-    *(int *)((char *)arg0 + 0x2704) = 0;
-    *(float *)((char *)arg0 + 0x272C) = 0.0f;
-    *(float *)((char *)arg0 + 0x2730) = 0.0f;
-    *(float *)((char *)arg0 + 0x2734) = 0.0f;
-    *(float *)((char *)arg0 + 0x2708) = 0.0f;
-    *(float *)((char *)arg0 + 0x270C) = 0.0f;
-    *(float *)((char *)arg0 + 0x2710) = 0.0f;
-    *(float *)((char *)arg0 + 0x2714) = 0.0f;
-    *(float *)((char *)arg0 + 0x2718) = 0.0f;
-    *(float *)((char *)arg0 + 0x271C) = 0.0f;
-    *(float *)((char *)arg0 + 0x2720) = 0.0f;
-    *(float *)((char *)arg0 + 0x2724) = 0.0f;
-    *(float *)((char *)arg0 + 0x2728) = 0.0f;
-    memset(*(void **)((char *)arg0 + 0x2700), 0, 0xE7);
-    if (*(unsigned char *)((char *)arg0 + 0x2740))
-        setCameraMoveRunning(arg0);
+/* Reset the camera's followed move record and its runtime state: clear the 0x2700 record buffer, zero the move state/timer and the pose scalars (0x2708-0x2734, with 0x2738/0x273C at 1.0), clear the last game state (0x2778 = 4) and stamp the state-entry time (0x277C), then mark the move running if it is flagged as attached. */ void initCameraFields(void *camera) {
+    *(int *)((char *)camera + 0x2778) = 4;
+    *(void **)((char *)camera + 0x277C) = KERNEL_GetTimeMs();
+    *(float *)((char *)camera + 0x273C) = 1.0f;
+    *(float *)((char *)camera + 0x2738) = 1.0f;
+    *(int *)((char *)camera + 0x2704) = 0;
+    *(float *)((char *)camera + 0x272C) = 0.0f;
+    *(float *)((char *)camera + 0x2730) = 0.0f;
+    *(float *)((char *)camera + 0x2734) = 0.0f;
+    *(float *)((char *)camera + 0x2708) = 0.0f;
+    *(float *)((char *)camera + 0x270C) = 0.0f;
+    *(float *)((char *)camera + 0x2710) = 0.0f;
+    *(float *)((char *)camera + 0x2714) = 0.0f;
+    *(float *)((char *)camera + 0x2718) = 0.0f;
+    *(float *)((char *)camera + 0x271C) = 0.0f;
+    *(float *)((char *)camera + 0x2720) = 0.0f;
+    *(float *)((char *)camera + 0x2724) = 0.0f;
+    *(float *)((char *)camera + 0x2728) = 0.0f;
+    memset(*(void **)((char *)camera + 0x2700), 0, 0xE7);
+    if (*(unsigned char *)((char *)camera + 0x2740))
+        setCameraMoveRunning(camera);
 }
 #pragma opt_propagation reset
 extern void fn_80182074(void);
