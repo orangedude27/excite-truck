@@ -469,7 +469,7 @@ void fn_802B5F98(void) {
 /* "tedash.val" debug viewer: run the setup for the current view mode. Road-Opacity
  * (3) reloads the road-opacity texture, Material-Map (2) rebuilds the matmap images;
  * "Objects" and "Advanced" need no extra setup. */
-void fn_802B61B8(void) {
+void setupCurrentDebugView(void) {
 #define viewMode gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define setupMaterialMap setupMaterialMapImages  /* rebuilds the "matmap"/"matmap2" images */
 #define reloadRoadOpacity reloadRoadOpacityTexture /* reloads the "roadopac.tga" texture */
