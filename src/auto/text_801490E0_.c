@@ -25,7 +25,7 @@ extern s32 lbl_8055E220[2];
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
-void fn_801490E0(void) {
+void initParamFieldStaticState(void) {
     fn_8000D838(&lbl_8055E1F0);
     lbl_8055E1F8 = 0xFFFF0000;
     lbl_8042FBA0[1] = 0x7B;
