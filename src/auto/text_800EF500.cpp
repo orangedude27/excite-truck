@@ -3832,14 +3832,14 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void) {
 #pragma pop
 /* Forward an event to the virtual callback stored at +0x94 on this player,
  * passing the player and the two event arguments. */
-extern "C" void seqPlayerNoteOn(void *player, s32 arg1, s32 arg2) {
+/* SDK SeqPlayer::NoteOn: forwards (this, bankNo, noteOnInfo) to the NoteOnCallback at mParserParam.callback (+0x94), vtable slot 0x0C. */ extern "C" void seqPlayerNoteOn(void *seqPlayer, s32 bankNo, s32 noteOnInfo) {
     class Callback {
     public:
         virtual void f0();
         virtual void invoke(void *, s32, s32);
     };
-    Callback *callback = *(Callback **)((u8 *)player + 0x94);
-    callback->invoke(player, arg1, arg2);
+    Callback *callback = *(Callback **)((u8 *)seqPlayer + 0x94);
+    callback->invoke(seqPlayer, bankNo, noteOnInfo);
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook in the sound library. */
