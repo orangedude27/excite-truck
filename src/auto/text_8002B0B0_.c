@@ -7,7 +7,7 @@ f64 mslSqrt(f64);
 
 /* Single-precision sqrt: round the input to f32, take the double-precision
  * sqrt, then round the result back to f32 (used for vector lengths). */
-#define sqrt_f32 fn_8002B0B0
+#define sqrt_f32 sqrtSingle
 f32 sqrt_f32(f64 x) {
 #define sqrt_d mslSqrt
     return (f32) sqrt_d((f32) x);

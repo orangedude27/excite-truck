@@ -4,7 +4,7 @@
 extern float lbl_805627A8;
 extern float lbl_805627B0;
 extern float fn_8002B0A0(double);
-extern float fn_8002B0B0(double);
+extern float sqrtSingle(double);
 extern float lbl_805627AC;
 extern float lbl_805627B4;
 extern float lbl_805627B8;
@@ -304,7 +304,7 @@ void fn_801BA088(float *base, int arg1, int arg2, short arg3, int arg_sp0)
       orientationStep.y = quat.y - (orientationRate.y * h);
       orientationStep.z = quat.z - (orientationRate.z * h);
       orientationStep.w = quat.w - (orientationRate.w * h);
-      invNorm = ((float) d_one) / fn_8002B0B0((double) ((((orientationStep.x * orientationStep.x) + (orientationStep.y * orientationStep.y)) + (orientationStep.z * orientationStep.z)) + (orientationStep.w * orientationStep.w)));
+      invNorm = ((float) d_one) / sqrtSingle((double) ((((orientationStep.x * orientationStep.x) + (orientationStep.y * orientationStep.y)) + (orientationStep.z * orientationStep.z)) + (orientationStep.w * orientationStep.w)));
       quat.x = orientationStep.x * invNorm;
       quat.y = orientationStep.y * invNorm;
       quat.z = orientationStep.z * invNorm;
@@ -383,7 +383,7 @@ void fn_801BA088(float *base, int arg1, int arg2, short arg3, int arg_sp0)
     vel.y = p_a5->y;
     vel.z = p_a5->z;
     vel.w = p_a5->w;
-    speed = zero + fn_8002B0B0((double) (((vel.x * vel.x) + (vel.y * vel.y)) + (vel.z * vel.z)));
+    speed = zero + sqrtSingle((double) (((vel.x * vel.x) + (vel.y * vel.y)) + (vel.z * vel.z)));
     drag = speed * p_c6->x;
     forceAcc.x -= vel.x * drag;
     forceAcc.y -= vel.y * drag;
@@ -704,7 +704,7 @@ void fn_801BA088(float *base, int arg1, int arg2, short arg3, int arg_sp0)
         wheelAxis.x = wheelAxisOffsetLeft.x - wheelAxisOffsetRight.x;
         wheelAxis.y = wheelAxisOffsetLeft.y - wheelAxisOffsetRight.y;
       }
-      dnorm = ((float) d_one) / fn_8002B0B0((double) (((wheelAxis.x * wheelAxis.x) + (wheelAxis.y * wheelAxis.y)) + (wheelAxis.z * wheelAxis.z)));
+      dnorm = ((float) d_one) / sqrtSingle((double) (((wheelAxis.x * wheelAxis.x) + (wheelAxis.y * wheelAxis.y)) + (wheelAxis.z * wheelAxis.z)));
       wheelAxis.x *= dnorm;
       wheelAxis.y *= dnorm;
       wheelAxis.z *= dnorm;
@@ -879,7 +879,7 @@ void fn_801BA088(float *base, int arg1, int arg2, short arg3, int arg_sp0)
       }
       {
         float unclamped;
-        unclamped = zero + fn_8002B0B0((double) (((scaledSlip.x * scaledSlip.x) + (scaledSlip.y * scaledSlip.y)) + (scaledSlip.z * scaledSlip.z)));
+        unclamped = zero + sqrtSingle((double) (((scaledSlip.x * scaledSlip.x) + (scaledSlip.y * scaledSlip.y)) + (scaledSlip.z * scaledSlip.z)));
         mag = unclamped > c_814 ? unclamped : c_814;
       }
       vecs[idx18].w = ((float) d_one) * mag;
