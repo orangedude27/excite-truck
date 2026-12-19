@@ -561,24 +561,24 @@ extern "C" void fn_8001335C(int a0, int arg1) {
     };
     int i;
     Dummy *obj;
-    register char *base = evesValStrings;
+    char *base = evesValStrings;
     if (a0 != 0) {
         for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), lbl_80558B68) == 0) {
                 if (isResourceRegistered(obj->get(lbl_80558B1C)) == 0)
-                    Abend_Panic(base + 0x488, obj->get(lbl_80558B1C));
+                    Abend_Panic(evesValStrings + 0x488, obj->get(lbl_80558B1C));
                 obj->set(lbl_80558B1C, 0);
                 ((void (*)())registerResourceObject)();
             } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
                 if ((int)eveCount >= 0x23)
-                    Abend_Panic(base + 0x4B4, (int)eveCount - 1);
+                    Abend_Panic(evesValStrings + 0x4B4, (int)eveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
                     fn_80012B50(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
                     eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), lbl_80558B78) == 0) {
                 if (myoEveCount >= 0x23)
-                    Abend_Panic(base + 0x4E4, myoEveCount - 1);
+                    Abend_Panic(evesValStrings + 0x4E4, myoEveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
                     fn_80012B50(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
                     *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
@@ -648,7 +648,7 @@ extern void fn_8001335C(int, int);
 #pragma scheduling invalid_target
 /* qsort comparator: order records by the primary value at +0x68, breaking ties
  * with the secondary value at +0x6C. */
-int fn_800136FC(void *lhs, void *rhs) {
+int compareEveRecords(void *lhs, void *rhs) {
     int rhsPrimary = ((int *)rhs)[0x1A];
     int lhsPrimary = ((int *)lhs)[0x1A];
     if (lhsPrimary == rhsPrimary) {
@@ -668,8 +668,8 @@ void fn_80013724(void)
   else
     if (currentGameMode == 0x130)
   {
-    qsort(base + 0x98, (int) eveCount, 0x84, (void *) fn_800136FC);
-    qsort(base + 0x39B8, myoEveCount, 0x88, (void *) fn_800136FC);
+    qsort(base + 0x98, (int) eveCount, 0x84, (void *) compareEveRecords);
+    qsort(base + 0x39B8, myoEveCount, 0x88, (void *) compareEveRecords);
   }
   {
     int xcount = contestEntryCount;
