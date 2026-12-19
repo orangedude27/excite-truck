@@ -1926,6 +1926,8 @@ namespace homebutton {
         }
     }
 
+    /* Release a left-button press: drop the pane counters it held and start the
+       matching release/out animation when the press had actually been counted. */
     void HomeButton::startLeftEvent(const char* pName) {
         int idx;
         int btnNo = getPaneNo(pName);
