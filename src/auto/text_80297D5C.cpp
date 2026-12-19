@@ -2835,10 +2835,10 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
     }
 }
 #pragma pop
-int torchFireManEventHandler(void* entry) {
+/* Event-9 handler: add or update the 0x14-byte record for eventEntry in the gTorchFireMan UI state table, then report the record size 0x14. */ int torchFireManEventHandler(void* eventEntry) {
     // Add or update a 0x14-byte record (keyed by entry+0xC) in the UI state table
     // gTorchFireMan via updateTorchFireRecord, then report that record size to the caller.
-    updateTorchFireRecord(gTorchFireMan, entry);
+    updateTorchFireRecord(gTorchFireMan, eventEntry);
     return 0x14;
 }
 #include "types.h"
