@@ -1601,7 +1601,7 @@ void startCutsceneReplayPlayback(void) {
 void endReplayPlayback(void);
 void resumeStatManager(void);
 void disableArenaEvent(void);
-void fn_801795B0(void) {
+void stopReplayPlayback(void) {
 #define EndReplayPlayback endReplayPlayback
 #define ResumeStatManager resumeStatManager
 #define ClearReplayFlag   disableArenaEvent

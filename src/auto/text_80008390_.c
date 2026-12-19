@@ -108,7 +108,7 @@ extern void DrawList_shutdown(void);
 extern void updateFrameDeltaTime(void);
 extern void initPadStates(void);
 extern void endFrameFlush(void);
-extern void fn_801795B0(void);
+extern void stopReplayPlayback(void);
 extern void fn_801E86E8(void *, s32);
 extern char gRestartRequestFlags;
 extern char gSceneActive;
@@ -1082,7 +1082,7 @@ skip16:
         endFrameFlush();
     }
     pauseSoundManager();
-    fn_801795B0();
+    stopReplayPlayback();
     fn_801E86E8(p14, 0);
     fn_8026DDD8(var18);
     if (gReplayOverlay != 0) {
