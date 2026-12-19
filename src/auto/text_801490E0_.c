@@ -15,7 +15,7 @@ static s32 sDtorLink_8042FBB4[3] = {0};
 static s32 sGlobalObj_8042FBC0[3 + 40] = {0};
 extern s32 sUnitDtorRecord;
 extern s32 sFieldColorRed;
-extern s32 lbl_8055E1FC;
+extern s32 sFieldColorBlack50;
 extern s32 lbl_8055E20C;
 extern s32 lbl_8055E210;
 extern s32 lbl_8055E214;
@@ -30,7 +30,7 @@ void initParamFieldStaticState(void) {
     sFieldColorRed = 0xFFFF0000;
     lbl_8042FBA0[1] = 0x7B;
     lbl_8042FBA0[0] = 0;
-    lbl_8055E1FC = 0x7F000000;
+    sFieldColorBlack50 = 0x7F000000;
     lbl_8042FBA0[2] = 0;
     lbl_8042FBA0[3] = 0;
     lbl_8042FBA0[4] = 0;
