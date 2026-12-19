@@ -5908,11 +5908,12 @@ static UINT8 bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev
     return 0;
 }
 
-void btaDmLocalAddrCallback(void *pSecEvent) {
-    /* Invoke the registered BTA Device Manager security callback (bta_dm_cb.p_sec_cback) with event 0 and pSecEvent, if one is registered. */
+/* BTM_ReadLocalDeviceAddr callback: hand the local BD address to the registered
+ * DM security callback as event 0 (BTA_DM_INQ_RES_EVT), if one is registered. */
+void btaDmLocalAddrCallback(void *pLocalBdAddr) {
     void (**pSecCback)(int, void *);
     pSecCback = (void (**)(int, void *))&bta_dm_cb_p_sec_cback;
-    if (*pSecCback != 0) (*pSecCback)(0, pSecEvent);
+    if (*pSecCback != 0) (*pSecCback)(0, pLocalBdAddr);
 }
 
 /* Starts periodic link-quality/RSSI polling (saving the period and threshold in the DM control block) or stops the signal-strength timer when the request says stop. */ void btaDmSignalStrength(u8 *request) {
