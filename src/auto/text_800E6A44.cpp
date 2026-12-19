@@ -3310,7 +3310,7 @@ extern "C" void SetAxAdpcm__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7A
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
+/* Sets the ADPCM loop restart state (loopPredScale, loopYn1, loopYn2) on a channel's output voices: format 0 copies the supplied AdpcmLoopParam, any other format zeroes it. */ extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
     AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
     static char s_file[0x258] = "snd_AxVoice.cpp";
     static char s_msg1[0x48] = "NW4HBM:Failed assertion channelIndex < CHANNEL_MAX";
