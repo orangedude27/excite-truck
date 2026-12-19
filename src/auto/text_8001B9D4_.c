@@ -443,8 +443,8 @@ extern void setResourceOverrideField(void *arg0, s32 arg1);
 typedef void (*ResourceFieldSetter)(s32, s32);
 /* Store the bit pattern of `value` as an override value in the resource record. */
 void setResourceFloatOverride(s32 record, f32 value) {
-    f32 temp = value;
-    ((ResourceFieldSetter)setResourceOverrideField)(record, *(s32 *)&temp);
+    f32 bits = value;
+    ((ResourceFieldSetter)setResourceOverrideField)(record, *(s32 *)&bits);
 }
 
 #pragma push
