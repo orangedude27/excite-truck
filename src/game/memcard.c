@@ -95,7 +95,7 @@ loop_check:
 
 /* No-op second memory-card hook: called with flag 1 at the start of the save
  * flow (beginSaveGameFlow), between memCardPreReadHook and the MCSH load loadMemCardSaveData. */
-void fn_802E6CA4(void) {}
+void memCardSyncHook(void) {}
 
 #pragma use_lmw_stmw off
 int loadMemCardSaveData(void)

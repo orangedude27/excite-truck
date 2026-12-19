@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void memCardPreReadHook(void);
-void fn_802E6CA4(int);
+void memCardSyncHook(int);
 int loadMemCardSaveData(void);
 
 void beginSaveGameFlow(void);
@@ -13,7 +13,7 @@ void PrepareMenuSelectionLookup(void);
    with argument 1), then load and validate the chunked MCSH save file. */
 void beginSaveGameFlow(void) {
     memCardPreReadHook();
-    fn_802E6CA4(1);
+    memCardSyncHook(1);
     loadMemCardSaveData();
 }
 #pragma dont_inline reset
