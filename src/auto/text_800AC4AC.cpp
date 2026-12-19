@@ -4027,67 +4027,66 @@ extern "C" s32 setFatEntry16(void *cache, s32 cluster, u16 value, void *state, s
     return savedError;
 }
 
-extern "C" s32 fn_800B00E8(void *arg0, s32 arg1, u32 *arg2, void *arg3) {
-    u16 flags = *(u16 *)((u8 *)arg0 + 0x18);
-    u32 scaled = (u32)arg1 * 2;
-    u8 shift = *(u8 *)((u8 *)arg0 + 0x20);
-    u32 sector = (u16)(*(u32 *)((u8 *)arg0 + 0x28) +
+extern "C" s32 fn_800B00E8(void *volume, s32 cluster, u32 *outEntry, void *page) {
+    u16 flags = *(u16 *)((u8 *)volume + 0x18);
+    u32 scaled = (u32)cluster * 2;
+    u8 shift = *(u8 *)((u8 *)volume + 0x20);
+    u32 sector = (u16)(*(u32 *)((u8 *)volume + 0x28) +
                        (scaled >> shift));
-    void *object = arg0;
-    u32 *output = arg2;
-    void *descriptor = arg3;
-    u32 retry = 1;
-    s32 result;
+    void *vol = volume;
+    u32 *entryOut = outEntry;
+    void *fatPage = page;
+    u32 retry;
+    s32 status;
     u16 value;
-    if (flags & 0x80) {
-        u32 cached;
+    retry = 1;
+    if (flags & 0x80)
         retry = flags & 7;
-        cached = *(u32 *)((u8 *)descriptor + 0x18);
-        if (cached == sector)
-            goto read_value;
-        if (*(u16 *)((u8 *)descriptor + 2) == 1) {
+
+    if (*(u32 *)((u8 *)fatPage + 0x18) != sector) {
+        if (*(u16 *)((u8 *)fatPage + 2) == 1) {
             u16 i;
-            for (i = 0; i < *(u8 *)((u8 *)object + 0x22); i++) {
-                VFiPFFAT_WriteSectorToCache(object, *(void **)((u8 *)descriptor + 8),
-                            *(u32 *)((u8 *)descriptor + 0x18) +
-                                i * *(u32 *)((u8 *)object + 0xC),
-                            0, *(u16 *)object);
+            for (i = 0; i < *(u8 *)((u8 *)vol + 0x22); i++) {
+                VFiPFFAT_WriteSectorToCache(vol, *(void **)((u8 *)fatPage + 8),
+                            *(u32 *)((u8 *)fatPage + 0x18) +
+                                i * *(u32 *)((u8 *)vol + 0xC),
+                            0, *(u16 *)vol);
             }
         }
-    }
 fetch:
-    result = VFiPFCACHE_ReadPageBytes(object, *(void **)((u8 *)descriptor + 8),
-                         sector, 0, *(u16 *)object);
-    if (result == 0x1000) {
-        s32 (*callback)(void *) =
-            *(s32 (**)(void *))((u8 *)object + 0x1FC0);
-        if (callback != 0) {
-            s32 callbackResult =
-                callback(*(void **)((u8 *)object + 0x1F84));
-            if (callbackResult == 0)
-                goto check_result;
-            if (callbackResult == 1 &&
-                *(u8 *)((u8 *)object + 0x22) >= 2 &&
-                retry < *(u8 *)((u8 *)object + 0x22)) {
-                retry++;
-                sector += *(u32 *)((u8 *)object + 0xC);
-                goto check_result;
+        status = VFiPFCACHE_ReadPageBytes(vol, *(void **)((u8 *)fatPage + 8),
+                             sector, 0, *(u16 *)vol);
+        if (status == 0x1000) {
+            s32 (*retryCallback)(void *) =
+                *(s32 (**)(void *))((u8 *)vol + 0x1FC0);
+            if (retryCallback != 0) {
+                s32 callbackResult =
+                    retryCallback(*(void **)((u8 *)vol + 0x1F84));
+                if (callbackResult == 0)
+                    goto check_result;
+                if (callbackResult == 1 &&
+                    *(u8 *)((u8 *)vol + 0x22) >= 2 &&
+                    retry < *(u8 *)((u8 *)vol + 0x22)) {
+                    retry++;
+                    sector += *(u32 *)((u8 *)vol + 0xC);
+                    goto check_result;
+                }
             }
         }
-    }
-    if (result != 0)
-        return result;
-    *(u32 *)((u8 *)descriptor + 0x18) = sector;
+        if (status != 0)
+            return status;
+        *(u32 *)((u8 *)fatPage + 0x18) = sector;
 check_result:
-    if (result != 0)
-        goto fetch;
-read_value:
+        if (status != 0)
+            goto fetch;
+    }
+
     {
-        u8 *buf = *(u8 **)((u8 *)descriptor + 8);
-        u16 sz = *(volatile u16 *)object;
+        u8 *buf = *(u8 **)((u8 *)fatPage + 8);
+        u16 sz = *(volatile u16 *)vol;
         value = *(u16 *)(buf + (scaled & (sz - 1)));
     }
-    *output = ((value & 0xFF00) >> 8) | ((value & 0x00FF) << 8);
+    *entryOut = ((value & 0xFF00) >> 8) | ((value & 0x00FF) << 8);
     return 0;
 }
 #pragma pop
