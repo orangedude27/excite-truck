@@ -860,7 +860,7 @@ s32 fn_8023AD2C(void *selector) {
 }
 
 /* Return 1 when the selector's +0x20 index can advance (is below count - 1). */
-s32 fn_8023AD44(void *selector) {
+s32 canStepSelectorForward(void *selector) {
     return *(s32 *)*(s32 **)((char *)selector + 0x20) < (*(s32 *)((char *)selector + 0x1C) - 1);
 }
 
