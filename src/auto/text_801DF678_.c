@@ -41,9 +41,9 @@ extern char gEmptyPopupValue;
 }
 
 #pragma scheduling invalid_target
+/* Initialize one pool element: clear its counters, point its two default
+ * pointers at the shared empty value, and set the index word to -1. */
 void initPopupElem(void* elem) {
-    /* Initialize one pool element: clear its counters, point its two default
-     * pointers at the shared empty value, and set the index word to -1. */
     int zero = 0;
     void* ptr = &gEmptyPopupValue;
     *(int*)((char*)elem + 0x18) = zero;
