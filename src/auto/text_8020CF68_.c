@@ -57,7 +57,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 __declspec(section ".sdata") extern double lbl_80563360;
 extern int KERNEL_GetTimeMs(void);
 extern void activateDashSoundSlot(void);
-extern void fn_8020CF6C(int);
+extern void increaseVolumeSetting(int);
 extern double fabs(double);
 extern char sVolumeDashMixerName[], sVolLyoutSaveName[];
 extern float lbl_80563318;
@@ -88,7 +88,7 @@ int fn_8020CF68(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8020CF6C(int arg0) {
+void increaseVolumeSetting(int arg0) {
     switch (arg0) {
     case 0: {
         float value = lbl_80563318 + sMusicVolume;
@@ -168,7 +168,7 @@ call_four:
 
 /* Options-menu stepper: advance the menu selection index (wrapped mod 3). */
 void fn_8020D0CC(int arg0) {
-    sVolMenuSelection = (arg0 + sVolMenuSelection + 3) % 3;
+    sVolMenuSelection = (sVolMenuSelection + arg0 + 3) % 3;
     if (sVolMenuSelection == 2 && fn_8020CF68() == 0) {
         sVolMenuSelection = (arg0 + sVolMenuSelection + 3) % 3;
     }
@@ -652,7 +652,7 @@ int volumeMenuHandleMessage(int msg) {
             consumed = 0;
             break;
         }
-        fn_8020CF6C(menuSelection);
+        increaseVolumeSetting(menuSelection);
         break;
     case 0x58:
     case 0xD:
