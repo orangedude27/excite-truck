@@ -566,7 +566,7 @@ void fn_8015F554(void) {
     /* Reserved no-op hook called during AI car setup (fn_8013477C), after fn_8013A1E8 and before initGradeSchedule. */
 }
 
-void fn_8015F558(void) {
+void releaseObstacleParamData(void) {
     // Releases the module's two global parameter structures: the derived item-pointer array at
     // gSortedParamIndex and the parameter-entry registry (gParamRegistry) at gParamEntryRegistry.
     releaseParamObject(&gSortedParamIndex);

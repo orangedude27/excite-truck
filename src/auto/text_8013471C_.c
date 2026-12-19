@@ -185,7 +185,7 @@ void fn_8013477C(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma pop
 extern void fn_80160AE4(void);
-extern void fn_8015F558(void);
+extern void releaseObstacleParamData(void);
 extern void fn_8013A1EC(void);
 extern void fn_8013B56C(void);
 extern void shutdownAutomationSystem(void);
@@ -201,7 +201,7 @@ extern void __AXDSPInitCallback_80134770(void);
 
     /* Shut down AX/DSP-related subsystems, free/clear 8 tracked resource slots in aiCarInfoSlots, then reset DSP callback/state. */
     fn_80160AE4();
-    fn_8015F558();
+    releaseObstacleParamData();
     fn_8013A1EC();
     fn_8013B56C();
     shutdownAutomationSystem();
