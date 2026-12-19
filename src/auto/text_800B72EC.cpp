@@ -2725,8 +2725,8 @@ extern "C" s32 detachDriveMasked(s8 driveLetter) {
 extern "C" void* VFiPFFILE_p_fclose(void*);
 extern "C" void vfFileAlarmCloseHandler(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    /* File-thread alarm callback: the alarm pointer doubles as the file handle
-       to close; fold the close result into vfStatusToMask's 0/-1 status mask. */
+    /* Alarm callback for a queued file close: the alarm pointer doubles as the
+       file handle to close; fold the close result into vfStatusToMask's 0/-1 mask. */
     vfStatusToMask((s32)VFiPFFILE_p_fclose(alarm));
 }
 
