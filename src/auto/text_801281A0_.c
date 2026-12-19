@@ -341,7 +341,7 @@ const char* __AXGetStudio_80129164(void) {
     #undef s_studioName
 }
 
-s32 fn_80129170(void *region, u32 value) {
+s32 isValueInRegion(void *region, u32 value) {
     /* 1 when value falls in the half-open range [region[1], region[1] + region[3])
      * held by this memory-region descriptor, 0 otherwise. */
     u32 start = ((u32 *)region)[1];
