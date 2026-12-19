@@ -185,10 +185,10 @@ u8 getSlotDriverMode(void *unused, int slotIndex) {
 }
 
 /* Release the record's +0x2FC voice slot when it belongs to `playerId`: mark it 0xFF (unowned) and report success. */
-int releaseCarFromDriverSlot(void *record, int playerId) {
-    u8 targetId = playerId;
-    if (*((u8 *)record + 0x2FC) == targetId) {
-        *((u8 *)record + 0x2FC) = 0xFF;
+/* If the driver slot's assignedCarId (+0x2FC) equals carId, clear it to 0xFF (unassigned) and return 1; else return 0. */ int releaseCarFromDriverSlot(void *driver, int carId) {
+    u8 targetId = carId;
+    if (*((u8 *)driver + 0x2FC) == targetId) {
+        *((u8 *)driver + 0x2FC) = 0xFF;
         return 1;
     }
     return 0;
