@@ -26,7 +26,7 @@ extern u8 valueFileListResetFlag;
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void initValueFileObjectList(void) {
+/* Build the global value-file object list by loading the track effects, shifter track effects, and race resources, then mark the list initialized. */ void initValueFileObjectList(void) {
     appendValueFileObject("trkefx.val");
     appendValueFileObject("sh_trkefx.val");
     appendValueFileObject("race.res/efx.val");
