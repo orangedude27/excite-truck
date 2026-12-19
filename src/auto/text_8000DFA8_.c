@@ -1350,11 +1350,11 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
 }
 
 void resetHudList0(void);
-void fn_80010F08(void);
+void resetHudList1(void);
 void fn_80010F20(void);
 void clearAllHudLists(void) {
 #define ResetHudList_0 resetHudList0 /* clears the gHudList0 list */
-#define ResetHudList_1 fn_80010F08 /* clears the gHudList1 list */
+#define ResetHudList_1 resetHudList1 /* clears the gHudList1 list */
 #define ResetHudList_2 fn_80010F20 /* clears the lbl_803514A0 list */
     /* Empty all three HUD display lists: clear each list's entry count and
      * active flag. Counterpart to drawAllHudLists, which draws all three. */
@@ -1411,7 +1411,7 @@ void resetHudList0(void) {
     *(s8 *)(list + 0x4) = 0;
 }
 
-void fn_80010F08(void) {
+void resetHudList1(void) {
     /* Clear the second HUD display list (gHudList1): zero its entry count
        at +0x288 and its active flag at +0x4. */
     s8 *list;
