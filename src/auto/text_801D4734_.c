@@ -3614,11 +3614,13 @@ int fn_801D8510(void *element) {
     return ((AseElementHeader *)element)->state;
 }
 
-int startEmbeddedTrackEffectAse(int effect) {
-    /* If a timed effect is ready, record the current global tick as its start and mark it running. */
-    if (((int *)effect)[1] == TIMED_EFFECT_READY) {
-        ((int *)effect)[4] = gFrameCount;
-        ((int *)effect)[1] = TIMED_EFFECT_RUNNING;
+/* EmbeddedTrackEffectAse::Start: if the cue is ready, stamp its start with the
+ * current frame tick (gFrameCount), mark it running and answer that it started;
+ * otherwise leave it alone and answer 0. */
+int startEmbeddedTrackEffectAse(struct EmbeddedTrackEffectAse *effect) {
+    if (effect->state == TIMED_EFFECT_READY) {
+        effect->startTime = gFrameCount;
+        effect->state = TIMED_EFFECT_RUNNING;
         return 1;
     }
     return 0;
