@@ -79,7 +79,7 @@ void fn_802BC3DC(void) {
 #pragma scheduling on
 /* Grid cell size from a coordinate: the power of two equal to the lowest set bit
  * of (coord + 512) within 9 bits, or 512 when no such bit is set. */
-short gridCellSizeFromCoord(int coord) {
+/* Grid cell size from a coordinate: the power of two equal to the lowest set bit of (coord + 512) within 9 bits, or 512 when no such bit is set. */ short gridCellSizeFromCoord(int coord) {
     int mask = 0x1FF;
     short biased = coord + 0x200;
     while ((biased & mask) != 0)
