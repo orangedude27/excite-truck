@@ -55,7 +55,7 @@ void updateDamageCarInfoTable(void)
   extern float lbl_80562A20;
   extern float sDamageCarElapsedStep;
   extern float sDamageCarMaxElapsed;
-  extern float lbl_80562A2C;
+  extern float sDamageCarDecayStart;
   extern float lbl_80562A30;
   struct FW
   {
@@ -76,7 +76,7 @@ void updateDamageCarInfoTable(void)
     minw.v = lbl_80562A20;
     decayw.v = t;
   }
-  threshold = lbl_80562A2C;
+  threshold = sDamageCarDecayStart;
   for (i = 0; i < 8; i++)
   {
     p = ((char *) gDamageCarInfo) + (i * 0x30);
