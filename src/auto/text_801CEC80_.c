@@ -53,7 +53,7 @@ void updateDamageCarInfoTable(void)
 {
   extern int gDamageCarInfo;
   extern float lbl_80562A20;
-  extern float lbl_80562A24;
+  extern float sDamageCarElapsedStep;
   extern float lbl_80562A28;
   extern float lbl_80562A2C;
   extern float lbl_80562A30;
@@ -69,7 +69,7 @@ void updateDamageCarInfoTable(void)
   register char *p;
   register int i;
   register int j;
-  step = lbl_80562A24;
+  step = sDamageCarElapsedStep;
   max = lbl_80562A28;
   {
     register float t = lbl_80562A30;
