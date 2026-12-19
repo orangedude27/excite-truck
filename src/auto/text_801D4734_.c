@@ -2446,13 +2446,13 @@ int fn_801D720C(int element) {
     return ((int *)element)[1];
 }
 
-int startRingMasterASE(int self) {
-    /* Start method of a RingMaster_ASE action-sequence element: if it is ready
-     * (state 1), stamp its +0x2C start-time field with the current global tick
-     * sCurrentGameTime, switch it to running (state 2) and report success; else fail. */
-    if (((int *)self)[1] == 1) {
-        ((int *)self)[1] = 2;
-        *(float *)((char *)self + 0x2C) = sCurrentGameTime;
+int startRingMasterASE(int element) {
+    /* Start method of a RingMaster_ASE action-sequence element: if it is ready,
+     * stamp its +0x2C start-time field with the current global tick
+     * sCurrentGameTime, switch it to running and report success; else fail. */
+    if (((int *)element)[1] == TIMED_EFFECT_READY) {
+        ((int *)element)[1] = TIMED_EFFECT_RUNNING;
+        *(float *)((char *)element + 0x2C) = sCurrentGameTime;
         return 1;
     }
     return 0;
