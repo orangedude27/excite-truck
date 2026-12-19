@@ -220,7 +220,6 @@ extern s32 lbl_8055D6C0, lbl_8055D6C4, lbl_8055D6C8, lbl_8055D6CC;
 extern s32 lbl_8055D6D0, lbl_8055D6D4;
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void TRKInitializeNub(void)
 {
   s64 now = 0;
@@ -562,57 +561,26 @@ void TRKGetInput(void) {
     extern s32 lbl_8055D6F8;
     extern s32 lbl_8055D6F4;
     extern s32 lbl_8055D6F0;
-    u32 *first;
-    u32 *third;
+    u32 *a = (u32 *)lbl_8035BFA0;
+    u32 *b = a + 0x360;
+    u32 *c = a + 0x6C0;
     int i;
-    u32 *second;
 
     lbl_8055D728 = 0;
-    first = (u32 *)lbl_8035BFA0;
-    third = (u32 *)(lbl_8035BFA0 + 0x1B00);
     lbl_8055D724 = 0;
-    second = (u32 *)(lbl_8035BFA0 + 0xD80);
     lbl_8055D720 = 0;
     lbl_8055D71C = 0;
     lbl_8055D718 = 0;
     lbl_8055D714 = 0;
-    lbl_8055D6F0 = 2;
-    lbl_8055D6F4 = 1;
-    i = 0x20;
     lbl_8055D6F8 = 0;
-    do {
-        first[0] = 0;
-        second[0] = 0;
-        third[0] = 0;
-        first[1] = 0;
-        second[1] = 0;
-        third[1] = 0;
-        first[2] = 0;
-        second[2] = 0;
-        third[2] = 0;
-        first[3] = 0;
-        second[3] = 0;
-        third[3] = 0;
-        first[4] = 0;
-        second[4] = 0;
-        third[4] = 0;
-        first[5] = 0;
-        second[5] = 0;
-        third[5] = 0;
-        first[6] = 0;
-        second[6] = 0;
-        third[6] = 0;
-        first[7] = 0;
-        second[7] = 0;
-        third[7] = 0;
-        first[8] = 0;
-        first += 9;
-        second[8] = 0;
-        second += 9;
-        third[8] = 0;
-        third += 9;
-        i--;
-    } while (i != 0);
+    lbl_8055D6F4 = 1;
+    lbl_8055D6F0 = 2;
+
+    for (i = 0; i < 0x120; i++) {
+        *a++ = 0;
+        *b++ = 0;
+        *c++ = 0;
+    }
 }
 #pragma pop
 
@@ -1502,47 +1470,57 @@ extern void OSInitThreadQueue(void *);
 extern s32 DSPReset(void);
 extern void DSPInit(void);
 extern void DSPAssertInt(void *);
-#pragma scheduling on
-void fn_80032004(void) {
-    struct {
-        u8 pad[4];
-        u32 unk4;
-        u8 pad8[4];
-        void *unkC;
-        u32 unk10;
-        u32 unk14;
-        void *unk18;
-        u32 unk1C;
-        u32 unk20;
-        u16 unk24;
-        u16 unk26;
-        void (*unk28)(void);
-        void (*unk2C)(void);
-        void (*unk30)(void);
-        void (*unk34)(void);
-    } *task = (void *)AXDspTask;
-    register void **resource = (void **)lbl_802FFD60;
-    task->unk4 = 0;
-    lbl_8055D770 = 0;
-    task->unkC = resource;
-    task->unk10 = lbl_80558DE4;
-    task->unk14 = 0;
-    task->unk18 = lbl_8035FBD0;
-    task->unk1C = 0x2000;
-    task->unk20 = 0;
-    task->unk24 = lbl_80558DE0;
-    task->unk26 = lbl_80558DE2;
-    task->unk28 = __AXDSPInitCallback_80031F90;
-    task->unk2C = AXOutDspResumeCallback;
-    task->unk30 = __AXDSPDoneCallback;
-    task->unk34 = fn_80032000;
-    lbl_8055D76C = 0;
-    OSInitThreadQueue(&AXOutDspSleepQueue);
-    if (DSPReset() == 0) DSPInit();
-    DSPAssertInt(AXDspTask);
-    while (lbl_8055D770 == 0) {}
-}
+#pragma push
+#pragma opt_propagation off
+void fn_80032004(void)
+{
+  u16 new_var;
+  struct 
+  {
+    u8 pad[4];
+    u32 unk4;
+    u8 pad8[4];
+    void *unkC;
+    u32 unk10;
+    u32 unk14;
+    void *unk18;
+    u32 unk1C;
+    u32 unk20;
+    u16 unk24;
+    u16 unk26;
+    void (*unk28)(void);
+    void (*unk2C)(void);
+    void (*unk30)(void);
+    void (*unk34)(void);
+  } *task = (void *) AXDspTask;
+  register void **resource = (void **) lbl_802FFD60;
+  task->unk4 = 0;
+  lbl_8055D770 = 0;
+  new_var = lbl_80558DE4;
+  task->unkC = resource;
+  task->unk10 = new_var;
+  task->unk14 = 0;
+  task->unk18 = lbl_8035FBD0;
+  task->unk1C = 0x2000;
+  task->unk20 = 0;
+  task->unk24 = lbl_80558DE0;
+  task->unk26 = lbl_80558DE2;
+  task->unk28 = __AXDSPInitCallback_80031F90;
+  task->unk2C = AXOutDspResumeCallback;
+  task->unk30 = __AXDSPDoneCallback;
+  task->unk34 = fn_80032000;
+  lbl_8055D76C = 0;
+  OSInitThreadQueue(&AXOutDspSleepQueue);
+  if (DSPReset() == 0)
+  {
+    DSPInit();
+  }
+  DSPAssertInt(AXDspTask);
+  while (lbl_8055D770 == 0)
+  {
+  }
 
+}
 extern u32 setCallbackIntDisabled(u32);
 extern void AIStartDMA(void);
 extern s32 lbl_8055D768;
