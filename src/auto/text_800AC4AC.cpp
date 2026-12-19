@@ -4031,7 +4031,7 @@ extern "C" s32 setFatEntry16(void *cache, s32 cluster, u16 value, void *state, s
     return savedError;
 }
 
-extern "C" s32 readFatClusterEntryPage(void *volume, s32 cluster, u32 *outEntry, void *page) {
+/* Read a cluster's 16-bit FAT entry through the given cached FAT page, loading sectors on a miss and retrying via the volume's callback when the cache read fails. */ extern "C" s32 readFatClusterEntryPage(void *volume, s32 cluster, u32 *outEntry, void *page) {
     u16 flags = *(u16 *)((u8 *)volume + 0x18);
     u32 scaled = (u32)cluster * 2;
     u8 shift = *(u8 *)((u8 *)volume + 0x20);
