@@ -2958,7 +2958,7 @@ extern "C" u8 *fn_801421C0(u8 *);
 extern "C" void fn_801421C84(void *, s32);
 extern "C" f32 fn_801429D0(f32, f32);
 extern "C" f32 fn_801429E0(f32, f32);
-extern "C" void fn_801429F0(void *);
+extern "C" void updateCarEntryState(void *);
 extern "C" void fn_801421D8(void *, void *);
 extern "C" s32 fn_8013CBC0(void *, s32);
 extern "C" s32 getEntryInfoValue(s32);
@@ -3051,7 +3051,7 @@ extern "C" void fn_80141574(char *arg0) {
                         } else {
                             switch (fn_8013CBC0(e, i)) {
                             case 1: {
-                                fn_801429F0(e);
+                                updateCarEntryState(e);
                                 *(f32 *)(e + 0x108) = fn_801429D0(fn_801429E0(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 s32 c = *(s32 *)(e + 0xC);
@@ -3752,7 +3752,7 @@ extern "C" f32 fn_801429E0(f32 a, f32 b) {
 extern "C" f32 fabs(f32);
 #pragma push
 #pragma dont_inline off
-extern "C" void fn_801429F0(void *arg0) {
+extern "C" void updateCarEntryState(void *arg0) {
     u8 *p = (u8 *)arg0;
     *(f32 *)(p + 0xA4) = getGameElapsedSeconds(p + 0xA0);
     s32 temp_r0 = *(s32 *)(p + 0xE4);
