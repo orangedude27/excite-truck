@@ -113,19 +113,21 @@ void fn_802E3EB8(void) {}
 
 #pragma processor 750
 #pragma scheduling invalid_target
+/* Take a DVD file node out of the 16-slot "fdo" pool: mark the first free slot's
+ * used flag and return the node body after it; panic when the pool is full. */
 void *FileDisk_allocNode(int size, const char *tag)
 {
-  unsigned char *p = fdoPool;
-  int i;
-  for (i = 0; i < 0x10; i++)
+  unsigned char *slot = fdoPool;
+  int slotIndex;
+  for (slotIndex = 0; slotIndex < FDO_POOL_SLOTS; slotIndex++)
   {
-    if (!(*p))
+    if (!(*slot))
     {
-      p = &fdoPool[i * 0x91];
-      *p = 1;
-      return p + 1;
+      slot = &fdoPool[slotIndex * FDO_NODE_STRIDE];
+      *slot = 1;
+      return slot + 1;
     }
-    p += 0x91;
+    slot += FDO_NODE_STRIDE;
   }
   Abend_Panic(fileCdMsgOutOfNodes, tag);
   return (void *) lbl_8055FF40;
