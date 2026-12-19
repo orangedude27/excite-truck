@@ -448,10 +448,10 @@ extern "C" int getVirtualValueOrDefault(void *object, int argument, int fallback
 void callGameStateHandler(void) {
     /* Call the state handler registered in the current game-loop state's
      * 0x14-byte table entry (gGameModeTable indexed by gGameStateIndex), if any. */
-    void (*callback)(void);
-    callback = *(void (**)(void))(gGameModeTable + gGameStateIndex * 0x14);
-    if (callback != 0)
-        callback();
+    void (*handler)(void);
+    handler = *(void (**)(void))(gGameModeTable + gGameStateIndex * 0x14);
+    if (handler != 0)
+        handler();
 }
 
 /* Store the enable flag in gAudioHooksEnabled, switch to audio game state 0x12, then install (or remove) the AXFX volume-menu hooks. */ void setAudioHooksEnabled(unsigned char enabled) {
