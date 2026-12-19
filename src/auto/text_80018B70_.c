@@ -416,6 +416,15 @@ static inline s32 fn_80019144_find_inl(const char *name) {
     }
     return -1;
 }
+static inline s32 fn_80019144_find_base_inl(char *base, const char *name) {
+    s32 offset;
+    s32 i;
+    for (i = 0, offset = 0; i < *(volatile s32 *)(base + 4); offset += 0x10, i++) {
+        if (stricmp(*(const char **)(*(char **)base + offset), name) == 0)
+            return i;
+    }
+    return -1;
+}
 static inline char *fn_80019144_entry_inl(const char *name) {
     s32 index;
     char *entry;
@@ -482,23 +491,17 @@ static inline s32 fn_8001931C_find_inl(char *base, const char *name) {
 }
 #pragma push
 #pragma use_lmw_stmw off
-#pragma small_data off
-#pragma scheduling invalid_target
-void fn_8001931C(s32 name) {
-    register char *p;
-    register s32 name_r = name;
-    register char *strings = (char *)&sUnlockableItemNames;
-    s32 i;
-    s32 inRange;
-    s32 pastEnd;
+#pragma cplusplus on
+#pragma opt_lifetimes off
+extern "C" void fn_8001931C(s32 name) {
+    char *p;
+    char *strings;
 
-    i = fn_8001931C_find_inl((char *)&sUnlockableLimits, (const char *)name_r);
-    p = (char *)sUnlockableLimits + i * 0x10 + 4;
-    if (i < 0)
-        p = 0;
+    strings = (char *)&sUnlockableItemNames;
+    p = fn_80019144_entry_inl((const char *)name);
     if (p != 0) {
-        inRange = *(s32 *)p <= fn_8001EFC0(0, name_r);
-        pastEnd = fn_8001EFC0(1, name_r) >= *(s32 *)(p + 4);
+        bool inRange = *(s32 *)p <= fn_8001EFC0(0, name);
+        bool pastEnd = fn_8001EFC0(1, name) >= *(s32 *)(p + 4);
         if (pastEnd) {
             getLocalizedText(strings + 0x94);
             return;
