@@ -3752,12 +3752,13 @@ extern "C" f32 fn_801429E0(f32 a, f32 b) {
 extern "C" f32 fabs(f32);
 #pragma push
 #pragma dont_inline off
+/* Per-frame entry refresh: snapshot the two elapsed-time timers (+0xA4, +0xD4), move any pending counts (+0xE4, +0x100) into their +0xF4/+0xF0 slots, and advance the +0x94 counter toward its 1.0 cap, recording the increment at +0xEC when it moves off zero. */
 extern "C" void updateCarEntryState(void *arg0) {
     u8 *p = (u8 *)arg0;
     *(f32 *)(p + 0xA4) = getGameElapsedSeconds(p + 0xA0);
-    s32 temp_r0 = *(s32 *)(p + 0xE4);
-    if (temp_r0 > 0) {
-        *(s32 *)(p + 0xF4) = temp_r0;
+    s32 pending = *(s32 *)(p + 0xE4);
+    if (pending > 0) {
+        *(s32 *)(p + 0xF4) = pending;
         *(f32 *)(p + 0xF0) = getCurrentGameTime();
         *(s32 *)(p + 0xE4) = 0;
     }
@@ -3767,29 +3768,29 @@ extern "C" void updateCarEntryState(void *arg0) {
     if (lbl_8055E1BC != 0) goto done;
     if (lbl_8055E1BC == 0) goto done;
 
-    f32 old = *(f32 *)(p + 0x94);
-    f32 c1 = lbl_805614AC;
-    c1 = (c1 < (old + lbl_8056149C / lbl_8056149C)) ? c1 : (old + lbl_8056149C / lbl_8056149C);
-    f32 c2 = (c1 > kZeroScalar) ? c1 : kZeroScalar;
-    *(f32 *)(p + 0x94) = c2;
-    if (old < (f32)(f64)c2) {
-        *(f32 *)(p + 0xEC) = (f32)(f64)c2 - old;
+    f32 oldValue = *(f32 *)(p + 0x94);
+    f32 capped = lbl_805614AC;
+    capped = (capped < (oldValue + lbl_8056149C / lbl_8056149C)) ? capped : (oldValue + lbl_8056149C / lbl_8056149C);
+    f32 clamped = (capped > kZeroScalar) ? capped : kZeroScalar;
+    *(f32 *)(p + 0x94) = clamped;
+    if (oldValue < (f32)(f64)clamped) {
+        *(f32 *)(p + 0xEC) = (f32)(f64)clamped - oldValue;
         goto done;
     }
-    f32 av = (f32)__fabs((f64)(f32)(f64)c2);
-    s32 close = av <= s_floatEpsilon[0];
+    f32 absCapped = (f32)__fabs((f64)(f32)(f64)clamped);
+    s32 close = absCapped <= s_floatEpsilon[0];
     if (close == 0) goto done;
-    old = (f32)__fabs((f64)old);
-    if (old <= s_floatEpsilon[0]) goto done;
+    oldValue = (f32)__fabs((f64)oldValue);
+    if (oldValue <= s_floatEpsilon[0]) goto done;
 
-    temp_r0 = *(s32 *)(p + 0xE4);
-    if (temp_r0 > 0) {
-        *(s32 *)(p + 0xF4) = temp_r0;
+    pending = *(s32 *)(p + 0xE4);
+    if (pending > 0) {
+        *(s32 *)(p + 0xF4) = pending;
         *(f32 *)(p + 0xF0) = getCurrentGameTime();
         *(s32 *)(p + 0xE4) = 0;
     }
-    temp_r0 = *(s32 *)(p + 0x100);
-    if (temp_r0 > 0)
+    pending = *(s32 *)(p + 0x100);
+    if (pending > 0)
         *(f32 *)(p + 0xD4) = getGameElapsedSeconds(p + 0xD0);
     *(s32 *)(p + 0x100) = 0;
     *(f32 *)(p + 0xAC) = getGameElapsedSeconds(p + 0xA8);
