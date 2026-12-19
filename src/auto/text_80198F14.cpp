@@ -2649,27 +2649,27 @@ extern "C" s32 fn_8019E874(void*, void**, void*, f32, f32, f32, f32);
 extern void fn_8019AA34(void*, void*, void*, s32, s32, void*, f32, f32);
 extern void fn_8019A820(void*, s32, s32, s32, f32);
 #pragma use_lmw_stmw off
-extern "C" s32 resolveBoxShapeContact(void* arg0, void* arg1) {
-    void* temp_r3;
-    void* temp_r5;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f4;
+/* 'BOX ' shape handler: take the offset from the box node's transform to the object's own shape transform (+0x24/+0x28/+0x2C, kept in the volatile stack slots the match needs) and resolve the contact through fn_8019E874, reporting whether it reacted. */ extern "C" s32 resolveBoxShapeContact(void* object, void* shapeNode) {
+    void* boxXf;
+    void* ownXf;
+    f32 ownZ;
+    f32 deltaY;
+    f32 ownY;
+    f32 deltaX;
     volatile f32 sp[9];
-    s32 res = 0;
+    s32 hit = 0;
 
-    temp_r3 = ((Fn8019EA7CDispatch*)arg1)->Get();
-    temp_r5 = *(void**)((u8*)arg0 + 0xC);
-    temp_f3 = *(f32*)((u8*)temp_r5 + 0x28);
-    temp_f4 = *(f32*)((u8*)temp_r5 + 0x24) - *(f32*)((u8*)temp_r3 + 0x24);
-    temp_f1 = *(f32*)((u8*)temp_r5 + 0x2C);
-    temp_f2 = temp_f3 - *(f32*)((u8*)temp_r3 + 0x28);
-    sp[6] = temp_f4;
-    sp[1] = temp_f2;
-    sp[5] = temp_f1 - *(f32*)((u8*)temp_r3 + 0x2C);
-    res = (res | fn_8019E874(arg0, (void**)arg1, temp_r5, temp_f1, temp_f2, temp_f3, temp_f4)) != 0;
-    return res;
+    boxXf = ((Fn8019EA7CDispatch*)shapeNode)->Get();
+    ownXf = *(void**)((u8*)object + 0xC);
+    ownY = *(f32*)((u8*)ownXf + 0x28);
+    deltaX = *(f32*)((u8*)ownXf + 0x24) - *(f32*)((u8*)boxXf + 0x24);
+    ownZ = *(f32*)((u8*)ownXf + 0x2C);
+    deltaY = ownY - *(f32*)((u8*)boxXf + 0x28);
+    sp[6] = deltaX;
+    sp[1] = deltaY;
+    sp[5] = ownZ - *(f32*)((u8*)boxXf + 0x2C);
+    hit = (hit | fn_8019E874(object, (void**)shapeNode, ownXf, ownZ, deltaY, ownY, deltaX)) != 0;
+    return hit;
 }
 #pragma use_lmw_stmw on
 /* Byte-swap all four 16-bit fields of each 8-byte hierarchy node in a SOLB resource's table, recursing into the four children of every node whose child-start index (+4) is non-zero. */ extern "C" void byteSwapHierarchyNodes(s32 baseRaw, s32 index) {
