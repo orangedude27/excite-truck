@@ -210,7 +210,7 @@ void initVolumeOptionsMenu(void) {
 }
 #pragma cplusplus off
 /* Open the volume panel of the options menu (the "volume-dash" one set up by
- * initVolumeOptionsMenu; fn_8020D29C closes it again).
+ * initVolumeOptionsMenu; closeVolumeOptionsPanel closes it again).
  *
  * The panel edits the two volumes itself, so it first copies the values the
  * mixer and the music system are using into its editing slots and into a
@@ -252,7 +252,7 @@ void initVolumeOptionsMenu(void) {
 #undef volTimeVolumeUp
 #undef VOLUME_MIN
 }
-void fn_8020D29C(void) {
+void closeVolumeOptionsPanel(void) {
     *(unsigned char *)&lbl_8055EE94 = 0;
     setSoundGroupVolume(sVolMenuHandle, 1.0f);
     resumeSoundManager();
