@@ -42,7 +42,7 @@ extern void fn_80287978(void);
 extern long lbl_8055EB1C;
 extern void *lbl_8055EB2C;
 extern long sScreenWidth, sScreenHeight;
-extern unsigned char lbl_80487D00[];
+extern unsigned char sPlayerDrawListBase[];
 extern void *gCarEffectIdTable[];
 extern float lbl_80562DB4, lbl_80562DD0;
 
@@ -449,7 +449,7 @@ void updateFrameData(void) {
         lbl_8055EB2C = (void *)*(long *)(obj + 0x394);
     }
     lbl_8055EB20 = 1;
-    dst = (char *)lbl_80487D00;
+    dst = (char *)sPlayerDrawListBase;
     scale = lbl_80562DC0;
     i = 0; j = 0;
     while (i < (long)lbl_8055EB2C) {
@@ -556,7 +556,7 @@ extern "C" void drawSceneObjects(void) {
         carEntry = gCarEffectIdTable[carSlot];
     else
         carEntry = 0;
-    setupCarPreviewScreen(lbl_80487D00, (long)((unsigned char *)carEntry + 0x28),
+    setupCarPreviewScreen(sPlayerDrawListBase, (long)((unsigned char *)carEntry + 0x28),
                 ((long)lbl_8055EB2C - 1) == 0);
     fn_8001A1F0();
     fn_801EA394();
@@ -635,7 +635,7 @@ extern "C" void drawPlayerScene(void) {
 #define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
 #define ApplySurfaceAngleTable applySurfaceAngleTable /* per-entry surface-angle table setup */
 #define DrawSceneObjects drawSceneObjects       /* virtual method 2 on every scene object */
-#define sDrawListBase lbl_80487D00         /* 0x38-byte draw-list block, one per player slot */
+#define sDrawListBase sPlayerDrawListBase         /* 0x38-byte draw-list block, one per player slot */
 #define sCarEntries gCarEffectIdTable          /* 8 car-manager slots */
 #define sSceneObjectCount lbl_8055EB34    /* registered scene objects */
 #define sSceneObjectTable lbl_8055EB3C    /* pointers to the registered scene objects */
@@ -867,11 +867,11 @@ long getPlayerConfigLong(long playerIndex) {
 #undef CurrentPlayerIndex
 }
 
-extern unsigned char lbl_80487D00[];
+extern unsigned char sPlayerDrawListBase[];
 void *getPlayerDrawListSlot(long playerIndex) {
     /* Return a pointer to the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
-    return lbl_80487D00 + playerIndex * 0x38;
+    return sPlayerDrawListBase + playerIndex * 0x38;
 }
 
 /* Returns the float at +0x34 of a player's 0xE0-byte config record; a negative
@@ -893,7 +893,7 @@ float getPlayerProgress(long playerIndex) {
     long result;
 
     if (slot < 0) slot = (long)sCurrentPlayerIndex;
-    playerEntry = (unsigned char *)lbl_80487D00 + slot * 0x38;
+    playerEntry = (unsigned char *)sPlayerDrawListBase + slot * 0x38;
     stateFlags = *(long *)(playerEntry + 0x30);
     result = 1;
     if ((stateFlags & 0x10) == 0) {
@@ -1034,13 +1034,13 @@ float GetPlayerSpeed(long playerIndex) {
 /* Return flag bit 0 of the player's 0x38-byte draw-list entry (negative index selects the current player). */ long GetPlayerEntryFlag(long playerIndex) {
     /* Return flag bit 0 of the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
-    return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30)) & 1;
+    return (*(unsigned long *)(sPlayerDrawListBase + playerIndex * 0x38 + 0x30)) & 1;
 }
 
 long GetPlayerEntryFlag1(long playerIndex) {
     /* Return flag bit 1 of the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
-    return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30) >> 1) & 1;
+    return (*(unsigned long *)(sPlayerDrawListBase + playerIndex * 0x38 + 0x30) >> 1) & 1;
 }
 
 /* Return flag bit 2 of the player's 0xE0-byte config entry at +0x6C (a
@@ -1631,4 +1631,4 @@ void fn_801E96D8(long arg0)
     sCourseModelHandle = -1;
 }
 
-extern unsigned char lbl_80487D00[];
+extern unsigned char sPlayerDrawListBase[];
