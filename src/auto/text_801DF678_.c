@@ -41,7 +41,7 @@ extern char lbl_8055AE2C;
 }
 
 #pragma scheduling invalid_target
-void fn_801DF6D0(void* elem) {
+void initPopupElem(void* elem) {
     /* Initialize one pool element: clear its counters, point its two default
      * pointers at the shared empty value, and set the index word to -1. */
     int zero = 0;

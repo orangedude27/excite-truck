@@ -6,7 +6,7 @@ extern int __register_global_object(void *, void *, void *);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void destroyRegisteredContainer(void);
-extern void fn_801DF6D0(void);
+extern void initPopupElem(void);
 struct Elem {
     s8 f0;
     void *f4;
@@ -56,7 +56,7 @@ void fn_801DF3BC(void) {
 
     fn_8000D838(&lbl_8055E9D0);
     lbl_8055E9D8 = 0x7F000000;
-    fn_8002F53C(base, &fn_801DF6D0, 0, 0x1C, 9);
+    fn_8002F53C(base, &initPopupElem, 0, 0x1C, 9);
 
     c->elems = c->buf;
     c->capacity = 8;
