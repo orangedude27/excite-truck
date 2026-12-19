@@ -742,7 +742,7 @@ extern "C" void *GetLowestPrioritySound__Q46nw4hbm3snd6detail19ExternalSoundPlay
   return result;
 }
 #pragma pop
-extern "C" void fn_800EBB88(void *arg0) {
+extern "C" void frameHeapInitLinkList(void *arg0) {
     /* Initialize a nw4r sound FrameHeap's intrusive link list: clear the head/tail
        slots at +0/+4 and make the sentinel node at +8 link to itself (empty list). */
     volatile s32 *links = (volatile s32 *)arg0;

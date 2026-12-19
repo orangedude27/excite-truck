@@ -198,7 +198,7 @@ extern "C" const char lbl_80324EA4[];
 extern "C" const char lbl_80325640[];
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(void);
 extern "C" void UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(void *);
-extern "C" void fn_800EBB88(void*);
+extern "C" void frameHeapInitLinkList(void*);
 extern "C" f32 lbl_805610B8;
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void*, u32);
 typedef void (*DisposeCallback)(void*, unsigned long, void*);
@@ -2138,7 +2138,7 @@ void DetachSound__Q34nw4r3snd11SoundHandleFv(void **handle) {
 /* Initializes a SoundHeap: sets its vtable, constructs the embedded frame heap, and initializes the mutex. */
 /* Constructor of nw4hbm::snd::SoundHeap: sets its vtable, initializes the embedded frame-heap link list, and inits the mutex. */ extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self) {
     *(void **)self = (void *)SoundHeapVTable;
-    fn_800EBB88((char *)self + 0x1C);
+    frameHeapInitLinkList((char *)self + 0x1C);
     OSInitMutex((char *)self + 4);
     return self;
 }
