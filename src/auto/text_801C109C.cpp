@@ -37,6 +37,8 @@ extern "C" int freeNewArrayBlock(int);
 extern "C" int operatorNewArray(int, const char *);
 extern "C" char lbl_80336AF0[];
 extern "C" float lbl_80562908;
+#pragma push
+#pragma scheduling 603
 extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int *base = (int *)arg0;
     register float a, b, c, d;
@@ -50,11 +52,11 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     int size4 = arg1 * 0x30;
     int total = size3 + size4;
     int size = size2 + size1;
-    int memory = operatorNewArray(total + size, lbl_80336AF0);
+    int memory = operatorNewArray(size + total, lbl_80336AF0);
     int step12 = arg1 * 0xC;
+    int p = memory + step12;
     base[0] = memory;
     base[9] = memory;
-    int p = memory + step12;
     base[10] = p;
     p += step12;
     base[11] = p;
@@ -92,7 +94,7 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     *(float *)(arg0 + 0x60) = c;
     return arg0;
 }
-
+#pragma pop
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer()
  * -- CodeWarrior's deleting destructor.  createParticleSimFromParams allocates the 0x70-byte
  * object and initParticleSim stores at +0 the one block operatorNewArray made for all
@@ -785,7 +787,7 @@ extern "C" void PSVECCrossProduct(const float *, const float *, float *);
 #pragma use_lmw_stmw off
 extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 #pragma opt_common_subs off
-#pragma scheduling invalid_target
+#pragma scheduling 603
     char *base = (char *)arg0;
     volatile float cross[3];
     float delta[3];
@@ -1028,7 +1030,7 @@ extern "C" void fn_801C2BDC(void *obj, unsigned int *outCount, unsigned int *out
     *outExtra = *(unsigned int *)((unsigned char *)obj + 0x28);
 }
 
-extern "C" int lbl_8055E7C8;
+extern "C" int gWireframeColor;
 extern "C" float lbl_80562948;
 extern "C" void drawSolidBeam(float *, float *, int, float);
 struct Vec3f { float x, y, z; };
@@ -1066,7 +1068,7 @@ extern "C" void drawMeshWireframe(void *arg0, const float *arg1) {
     int count = *(int *)((char *)arg0 + 0x18);
     int i = 0;
     if (count > 0) {
-        color = lbl_8055E7C8;
+        color = gWireframeColor;
         for (; i < count; i++) {
             int *indices = (int *)(*(char **)((char *)arg0 + 0x48) + i * 0x14);
             int ia = indices[0];
