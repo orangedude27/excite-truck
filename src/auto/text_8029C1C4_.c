@@ -1451,7 +1451,7 @@ extern float lbl_8056465C;
 extern float floatMinusOne;
 extern float lbl_80564664;
 extern float floatFive;
-extern float lbl_80564674;
+extern float floatPi;
 void emitWheelSplash(int unused, void *arg1, int arg2)
 {
   struct Locals
@@ -1545,7 +1545,7 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
     {
       var_f31 = floatMinusOne;
     }
-    emitEffectEntryJittered(waterSplashEmitter, &s.sp14, &s.sp8, (-var_f31) * randFloatBetween(lbl_80564628, lbl_80564674));
+    emitEffectEntryJittered(waterSplashEmitter, &s.sp14, &s.sp8, (-var_f31) * randFloatBetween(lbl_80564628, floatPi));
   }
 }
 
@@ -1931,7 +1931,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
     {
       emitSideSign = floatMinusOne;
     }
-    emitEffectEntryJittered(waterSplashEmitter, &splash.worldX, &splash.startX, (-emitSideSign) * randFloatBetween(lbl_80564628, lbl_80564674));
+    emitEffectEntryJittered(waterSplashEmitter, &splash.worldX, &splash.startX, (-emitSideSign) * randFloatBetween(lbl_80564628, floatPi));
   }
 }
 
