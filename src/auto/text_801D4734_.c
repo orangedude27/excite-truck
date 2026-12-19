@@ -2441,12 +2441,12 @@ void *fn_801D7200(void) {
 }
 
 /* State getter of a RingMaster_ASE action-sequence element (vtable +0x18):
- * returns its +0x04 state word (1 ready, 2 running), as set by fn_801D7214. */
+ * returns its +0x04 state word (1 ready, 2 running), as set by startRingMasterASE. */
 int fn_801D720C(int element) {
     return ((int *)element)[1];
 }
 
-int fn_801D7214(int self) {
+int startRingMasterASE(int self) {
     /* Start method of a RingMaster_ASE action-sequence element: if it is ready
      * (state 1), stamp its +0x2C start-time field with the current global tick
      * sCurrentGameTime, switch it to running (state 2) and report success; else fail. */
