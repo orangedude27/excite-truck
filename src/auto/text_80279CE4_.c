@@ -381,7 +381,7 @@ char *getCarSetupTweakMatrix(char *tweakName) {
 #pragma scheduling on
 
 /* Initialize a 3x3 matrix (nine floats) to all 1.0. */
-void setMatrix3ToIdentity(float *matrix) {
+/* Initialize a 3x3 matrix (nine floats) to all 1.0. */ void setMatrix3ToIdentity(float *matrix) {
     float one = oneF32;
     matrix[0] = one;
     matrix[1] = one;
