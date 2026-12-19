@@ -5603,7 +5603,7 @@ void buildFFTTrigTable(s32, s32 *, f32 *);
 void fftForwardTransform(s32, void *, s32, s32, void *);
 void fftInverseRadix4Core(s32, void *, s32, s32, void *);
 void fn_801250CC(s32, s32, s32, s32);
-void fn_801252D8(s32, f32 *, s32, f32 *);
+void fftFinalCombine(s32, f32 *, s32, f32 *);
 /* Ooura in-place real FFT: sizes twiddle/work tables as needed, runs the forward or inverse stage passes by length, then applies the final two-point combine. */ void fftReal(s32 length, s32 direction, f32 *data, s32 table, s32 work) {
     /* Dispatch FFT-like forward/inverse passes: ensure twiddle/work sizes, run stage routines by length/direction, and apply final 2-point combine. */
     s32 size1;
@@ -5645,7 +5645,7 @@ void fn_801252D8(s32, f32 *, s32, f32 *);
     data[1] = temp_f1;
     data[0] = temp_f2 - temp_f1;
     if (length > 4) {
-        fn_801252D8(length, data, size2, (f32 *)((u8 *)work + size1 * 4));
+        fftFinalCombine(length, data, size2, (f32 *)((u8 *)work + size1 * 4));
         fftInverseRadix4Core(length, data, table + 8, size1, (void *)work);
     } else if (length == 4) {
         fftInverseRadix4Core(length, data, table + 8, size1, (void *)work);
@@ -5657,7 +5657,7 @@ void fn_801254E4(s32, f32 *, s32, f32 *);
  * sign < 0 is inverse.  info holds the twiddle/cosine table sizes and a
  * bit-reversal map; work holds the tables.  fn_80120834/buildFFTTrigTable build them,
  * fftForwardTransform/fftInverseRadix4Core are the complex-FFT stages, and fn_801250CC/
- * fn_801252D8/fn_801254E4 are the real-FFT folds; the two-point passes apply
+ * fftFinalCombine/fn_801254E4 are the real-FFT folds; the two-point passes apply
  * the DCT symmetry. */
 /* Ooura in-place real FFT/DCT: size twiddle/cosine tables in info/work, then apply sign-selected DCT symmetry passes over data. */ void fftDct(s32 count, s32 sign, f32 *samples, s32 params, s32 tables) {
     s32 twiddleLen;
@@ -5686,7 +5686,7 @@ void fn_801254E4(s32, f32 *, s32, f32 *);
         samples[1] = first - endValue;
         samples[0] = first + endValue;
         if (count > 4) {
-            fn_801252D8(count, samples, cosLen, (f32 *)tables + twiddleLen);
+            fftFinalCombine(count, samples, cosLen, (f32 *)tables + twiddleLen);
             fftInverseRadix4Core(count, samples, params + 8, twiddleLen, (void *)tables);
         } else if (count == 4) {
             fftInverseRadix4Core(count, samples, params + 8, twiddleLen, (void *)tables);
@@ -8775,7 +8775,7 @@ void fn_801250CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
 #pragma use_lmw_stmw off
-void fn_801252D8(s32 n, f32 *a, s32 m, f32 *w) {
+void fftFinalCombine(s32 n, f32 *a, s32 m, f32 *w) {
     s32 j, k, kk, ks, half;
     f32 wkr, wki, xr, xi, yr, yi;
     half = n >> 1;
