@@ -48,7 +48,7 @@ extern int pcmBufferSize;
 extern int pcmWritePos;
 extern char gMp3ThreadRunning;
 extern char gMp3ThreadExited;
-extern char lbl_8034E95C[];
+extern char mp3AbortBlockingMsg[];
 extern char lbl_8034E980[];
 extern int KERNEL_GetTimeMs(void);
 extern long Abend_Log(char *, long);
@@ -1302,7 +1302,7 @@ void waitForMp3Abort(void) {
     unsigned int clock;
     int current;
     requestMp3Abort();
-    ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E95C);
+    ((long (*)(char *, ...))Abend_Log)((char *)&mp3AbortBlockingMsg);
     start = KERNEL_GetTimeMs();
     multiplier = 0x10624DD3;
     timebase = (unsigned int *)0x80000000;
