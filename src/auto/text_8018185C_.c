@@ -119,7 +119,7 @@ extern unsigned char lbl_8055E4F4;
 extern const float lbl_80561CC4;
 extern const float lbl_80561CC8;
 extern void fn_8018185C(void *, const float *);
-extern void fn_8017B6A8(void *);
+extern void clearPhobImpulseState(void *);
 extern void fn_8018A750(void *, int);
 extern void fn_801B30C0(int, int, int);
 extern void fn_801BE400(int, float *, float);
@@ -607,22 +607,22 @@ extern unsigned char lbl_8055E4F7;
 extern void *memcpy(void *, const void *, unsigned int);
 void fn_80182074(void *arg0, void *arg1) {
     unsigned char *a = (unsigned char *)arg0;
-    unsigned char *b = (unsigned char *)arg1;
+    register unsigned char *b = (unsigned char *)arg1;
     void *node;
     V3 in, out1, out2;
     char path[0x50];
-    volatile PhysStateScalars state;
-    void *cfg, *chassis, *obj;
+    PhysStateScalars state;
     unsigned char c0, c1;
+    void *cfg, *chassis, *obj;
     int w0, w1, v, i, isPcar, flag;
 #define BCPY(OFF) c1 = *(unsigned char *)(b + OFF); c0 = *(unsigned char *)(b + OFF + 1); \
-    *(unsigned char *)(a + OFF + 0x88) = c1; *(unsigned char *)(a + OFF + 0x89) = c0;
+    *(unsigned char *)(a + OFF + 0x88) = (int)c1; *(unsigned char *)(a + OFF + 0x89) = c0;
     *(unsigned char *)(a + 0x2680) = 0;
     *(int *)(a + 0x59C) = *(int *)(b + 0xE4);
     *(int *)(a + 0x5A4) = *(int *)(b + 0xE8);
     v = *(int *)(b + 0xDC);
     *(int *)(a + 0x5A0) = v;
-    if (v == 0) *(int *)(a + 0x5A0) = 0x0FF807FF;
+    if (!v) *(int *)(a + 0x5A0) = 0x0FF807FF;
     if (*(int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4) & 0x400)
         *(int *)(a + 0x5A0) |= 0x80000000;
     *(int *)(a + 0x1EC) = *(int *)(b + 0xE0);
@@ -644,11 +644,11 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x264) = *(int *)(b + 0xDC);
     *(int *)(a + 0x26C) = fn_802792E4((char *)(a + 0x234));
     w1 = *(int *)(b + 0x18); w0 = *(int *)(b + 0x1C);
-    *(int *)(a + 0x274) = w1; *(int *)(a + 0x278) = w0;
+    *(int *)(a + 0x274) = (int)w1; *(int *)(a + 0x278) = w0;
     w1 = *(int *)(b + 0x20); w0 = *(int *)(b + 0x24);
     *(int *)(a + 0x27C) = w1; *(int *)(a + 0x280) = w0;
     w1 = *(int *)(b + 0x28); w0 = *(int *)(b + 0x2C);
-    *(int *)(a + 0x284) = w1; *(int *)(a + 0x288) = w0;
+    *(int *)(a + 0x284) = (unsigned)w1; *(int *)(a + 0x288) = w0;
     w1 = *(int *)(b + 0x30); w0 = *(int *)(b + 0x34);
     *(int *)(a + 0x28C) = w1; *(int *)(a + 0x290) = w0;
     w1 = *(int *)(b + 0x38); w0 = *(int *)(b + 0x3C);
@@ -659,10 +659,10 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x2A4) = w1; *(int *)(a + 0x2A8) = w0;
     *(int *)(a + 0x2AC) = *(int *)(b + 0x50);
     *(int *)(a + 0x2B0) = *(int *)(b + 0x54);
-    *(short *)(a + 0x2B4) = *(short *)(b + 0x58);
     *(int *)(a + 0x2B8) = *(int *)(b + 0x5C);
-    *(int *)(a + 0x2BC) = *(int *)(b + 0x60);
+    *(short *)(a + 0x2B4) = *(short *)(b + 0x58);
     *(int *)(a + 0x2C0) = *(int *)(b + 0x64);
+    *(int *)(a + 0x2BC) = *(int *)(b + 0x60);
     *(int *)(a + 0x328) = (int)findCarStateEntry(*(int *)(a + 0x25C));
     if (fn_8027AA48() == 0) *(int *)(a + 0x328) = 0;
     boundedSprintf(path, 0x50, lbl_803322B0 + 0x1D8, (char *)(a + 0x234));
@@ -671,20 +671,20 @@ void fn_80182074(void *arg0, void *arg1) {
     *(float *)(a + 0x5B4) = ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x1EC, lbl_80561CAC);
     *(float *)(a + 0x5B8) = ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x200, lbl_80561CAC);
     ((void (*)(V3 *, void *, char *))(*(void ***)chassis)[13])(&out2, chassis, lbl_803322B0 + 0x214);
-    *(float *)(a + 0x5C4) = out2.x;
     *(float *)(a + 0x5C8) = out2.y;
+    *(float *)(a + 0x5C4) = out2.x;
     *(float *)(a + 0x5CC) = out2.z;
-    *(float *)(a + 0x5D0) = out2.x * lbl_80561D40;
     *(float *)(a + 0x5D4) = out2.y + lbl_80561D44;
+    *(float *)(a + 0x5D0) = out2.x * lbl_80561D40;
+    in.y = *(float *)(a + 0x5D4);
     *(float *)(a + 0x5D8) = out2.z;
     in.x = *(float *)(a + 0x5D0);
-    in.y = *(float *)(a + 0x5D4);
     in.z = *(float *)(a + 0x5D8);
     ((void (*)(V3 *, void *, char *, V3 *))(*(void ***)chassis)[14])(&out1, chassis, lbl_803322B0 + 0x220, &in);
     *(float *)(a + 0x5D0) = out1.x;
     *(float *)(a + 0x5D4) = out1.y;
-    *(float *)(a + 0x5C4) = *(float *)(a + 0x5C4) * lbl_80561D48;
     *(float *)(a + 0x5C8) = *(float *)(a + 0x5C8) * lbl_80561D48;
+    *(float *)(a + 0x5C4) = *(float *)(a + 0x5C4) * lbl_80561D48;
     *(float *)(a + 0x5CC) = *(float *)(a + 0x5CC) * lbl_80561D48;
     *(float *)(a + 0x5D0) = out1.x * lbl_80561D48;
     *(float *)(a + 0x5D4) = out1.y * lbl_80561D48;
@@ -704,9 +704,9 @@ void fn_80182074(void *arg0, void *arg1) {
     state.g0 = state.g0 * (lbl_80561CDC * (*(float *)(a + 0x2F4) + *(float *)(a + 0x2F8)));
     state.g1 = state.g1 * *(float *)(a + 0x2FC);
     for (i = 0; i < 4; i++) {
-        obj = ((void *(*)(void *, char *))(*(void ***)cfg)[2])(cfg, (i == 0 || i == 1) ? lbl_8055A3C0 : lbl_8055A3C8);
         *(float *)(a + 0x23E8 + i * 0x74) = *(float *)(b + 0x10C + i * 4);
-        *(float *)(a + 0x23EC + i * 0x74) = lbl_80561D48 * ((float (*)(void *, char *, float))(*(void ***)obj)[10])(obj, lbl_803322B0 + 0x268, lbl_80561D50) - *(float *)(a + 0x23E8 + i * 0x74);
+        obj = ((void *(*)(void *, char *))(*(void ***)cfg)[2])(cfg, (i == 0 || (int)i == 1) ? lbl_8055A3C0 : lbl_8055A3C8);
+        *(float *)(a + 0x23EC + i * 0x74) = lbl_80561D48 * ((float (*)(void *, char *, float))(*(void ***)obj)[10])(obj, lbl_803322B0 + 0x268, lbl_80561D50) - *(float *)(a + 0x23E8 + (unsigned)i * 0x74);
         state.rec[i].value = *(float *)(a + 0x23E8 + i * 0x74);
     }
     *(float *)(b + 0x8) = state.m0 / lbl_80561D54;
@@ -727,10 +727,10 @@ void fn_80182074(void *arg0, void *arg1) {
     }
     *(float *)(a + 0x5DC) = ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x2B4, lbl_80561CAC);
     *(float *)(a + 0x5E0) = ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x2C4, *(float *)(a + 0x5DC));
-    *(signed char *)(a + 0x26E0) = ((signed char (*)(void *, char *, int))(*(void ***)chassis)[12])(chassis, lbl_8055A3E0, 0);
     *(float *)(a + 0x30) = *(float *)&state.t0;
-    *(float *)(a + 0x34) = *(float *)&state.t1;
     *(float *)(a + 0x38) = *(float *)&state.t2;
+    *(signed char *)(a + 0x26E0) = ((signed char (*)(void *, char *, int))(*(void ***)chassis)[12])(chassis, lbl_8055A3E0, 0);
+    *(float *)(a + 0x34) = *(float *)&state.t1;
     fn_8017A57C(a);
     if (*(int *)(a + 0x10) == 0x41434152) state.m11 = lbl_80561D64;
     *(float *)(a + 0x32C) = state.m0; *(float *)(a + 0x330) = state.m1;
@@ -749,30 +749,37 @@ void fn_80182074(void *arg0, void *arg1) {
     *(float *)(a + 0x394) = state.m26; *(float *)(a + 0x398) = state.m27;
     *(float *)(a + 0x39C) = state.m28; *(float *)(a + 0x3A0) = state.m29;
     *(float *)(a + 0x3A4) = state.m30; *(float *)(a + 0x3A8) = state.m31;
-    *(PhysRecBlock *)(a + 0x3AC) = *(PhysRecBlock *)state.rec;
     *(float *)(a + 0x43C) = state.g0; *(float *)(a + 0x440) = state.g1;
+    *(PhysRecBlock *)(a + 0x3AC) = *(PhysRecBlock *)state.rec;
     *(float *)(a + 0x444) = state.g2; *(float *)(a + 0x448) = state.g3;
-    *(float *)(a + 0x44C) = state.g4; *(float *)(a + 0x450) = state.g5;
     *(float *)(a + 0x454) = state.g6;
+    *(float *)(a + 0x44C) = state.g4; *(float *)(a + 0x450) = state.g5;
     *(int *)(a + 0x458) = state.t0; *(int *)(a + 0x45C) = state.t1; *(int *)(a + 0x460) = state.t2;
-    for (i = 0; i < 0x20; i++) *(float *)(a + 0x464 + i * 4) = *(float *)(a + 0x32C + i * 4);
+    i = 0;
+    loop_goto_1:
+    if ((unsigned)i < 0x20)
+    {
+        *(float *)(a + 0x464 + i * 4) = *(float *)(a + 0x32C + i * 4);
+        i++;
+        goto loop_goto_1;
+    }
     *(PhysRecBlock *)(a + 0x4E4) = *(PhysRecBlock *)(a + 0x3AC);
     for (i = 0; i < 7; i++) *(float *)(a + 0x574 + i * 4) = *(float *)(a + 0x43C + i * 4);
     *(int *)(a + 0x590) = *(int *)(a + 0x458); *(int *)(a + 0x594) = *(int *)(a + 0x45C); *(int *)(a + 0x598) = *(int *)(a + 0x460);
     ((void (*)(int, void *, int, int, float, float, float, float, float, float))fn_801BDA74)(*(int *)(a + 0x1EC), a + 0x32C, *(int *)(a + 0x45C), *(int *)(a + 0x458), *(float *)(a + 0x450), *(float *)(a + 0x44C), *(float *)(a + 0x448), *(float *)(a + 0x444), *(float *)(a + 0x440), *(float *)(a + 0x43C));
     node = 0;
     fn_801BEB30(*(int *)(a + 0x1EC), &node);
-    *(float *)(a + 0x23DC) = ((float *)node)[0]; *(float *)(a + 0x23E0) = ((float *)node)[1]; *(float *)(a + 0x23E4) = ((float *)node)[2];
     *(float *)(a + 0x2450) = ((float *)node)[4]; *(float *)(a + 0x2454) = ((float *)node)[5]; *(float *)(a + 0x2458) = ((float *)node)[6];
+    *(float *)(a + 0x23DC) = ((float *)node)[0]; *(float *)(a + 0x23E0) = ((float *)node)[1]; *(float *)(a + 0x23E4) = ((float *)node)[2];
     *(float *)(a + 0x24C4) = ((float *)node)[8]; *(float *)(a + 0x24C8) = ((float *)node)[9]; *(float *)(a + 0x24CC) = ((float *)node)[10];
     *(float *)(a + 0x2538) = ((float *)node)[12]; *(float *)(a + 0x253C) = ((float *)node)[13]; *(float *)(a + 0x2540) = ((float *)node)[14];
     ((void (*)(void *, void *))fn_801836DC)(a, b);
-    ((void (*)(void *, void *))fn_80182DF4)(a, b);
     fn_8018C5A0(a, b);
+    ((void (*)(void *, void *))fn_80182DF4)(a, b);
     fn_8018A654(a, b);
     isPcar = *(int *)(b) == 0x50434152;
     *(int *)(a + 0x257C) = fn_80209448(a, *(int *)(b));
-    if (isPcar) *(int *)(a + 0x2580) = SquealSound_create(a); else *(int *)(a + 0x2580) = 0;
+    if ((unsigned)isPcar) *(int *)(a + 0x2580) = SquealSound_create(a); else *(int *)(a + 0x2580) = 0;
     *(int *)(a + 0x2584) = fn_8020DE74(a);
     beginListenerContexts(*(int *)(a + 0x1EC));
     releaseValueFile(cfg);
@@ -2301,7 +2308,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((float *)((char *)arg0 + 0x140)) = 0.0f;
     *((float *)((char *)arg0 + 0x144)) = 0.0f;
 
-    fn_8017B6A8(arg0);
+    clearPhobImpulseState(arg0);
     clearTrailerCarPendingFlag(arg0);
 
     matrix = *(const Mtx48_89CB4 *)arg1;

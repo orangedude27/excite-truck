@@ -304,7 +304,7 @@ void applyExternalImpulse(void *phob, int sourceId, int mergeKey, const Vec *dir
 extern float lbl_80561BA8;
 #pragma scheduling off
 /* Reset an object's accumulated motion/force fields (+0x188..+0x1A0) and the flag at +0x1E4 to zero; a subset of resetPhobState's full reset. */
-void fn_8017B6A8(void *object) {
+void clearPhobImpulseState(void *object) {
     float zero = lbl_80561BA8;
     *(int *)((char *)object + 0x1E4) = 0;
     *(float *)((char *)object + 0x188) = zero;
