@@ -1342,7 +1342,7 @@ typedef struct GxPendingTevState {
     unsigned char pad[0x54];
     unsigned char dirty;
 } GxPendingTevState;
-void gxSetPendingTevColor1(unsigned char r, unsigned char g, unsigned char b) {
+/* Store the opaque RGB color into the pending TEV state's color1 slot (+4) and mark the block dirty. */ void gxSetPendingTevColor1(unsigned char r, unsigned char g, unsigned char b) {
     extern char lbl_804C97D0[0x60];
     GxPendingTevState *p = (GxPendingTevState *)&lbl_804C97D0;
     p->color1[0] = r;
