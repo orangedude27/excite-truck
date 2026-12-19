@@ -5652,12 +5652,12 @@ void fftFinalCombine(s32, f32 *, s32, f32 *);
     }
 }
 
-void fn_801254E4(s32, f32 *, s32, f32 *);
+void fftRealPairFold(s32, f32 *, s32, f32 *);
 /* Ooura in-place real FFT/DCT of count floats in data: sign >= 0 is forward,
  * sign < 0 is inverse.  info holds the twiddle/cosine table sizes and a
  * bit-reversal map; work holds the tables.  fn_80120834/buildFFTTrigTable build them,
  * fftForwardTransform/fftInverseRadix4Core are the complex-FFT stages, and fftRealForwardFold/
- * fftFinalCombine/fn_801254E4 are the real-FFT folds; the two-point passes apply
+ * fftFinalCombine/fftRealPairFold are the real-FFT folds; the two-point passes apply
  * the DCT symmetry. */
 /* Ooura in-place real FFT/DCT: size twiddle/cosine tables in info/work, then apply sign-selected DCT symmetry passes over data. */ void fftDct(s32 count, s32 sign, f32 *samples, s32 params, s32 tables) {
     s32 twiddleLen;
@@ -5692,7 +5692,7 @@ void fn_801254E4(s32, f32 *, s32, f32 *);
             fftInverseRadix4Core(count, samples, params + 8, twiddleLen, (void *)tables);
         }
     }
-    fn_801254E4(count, samples, cosLen, (f32 *)tables + twiddleLen);
+    fftRealPairFold(count, samples, cosLen, (f32 *)tables + twiddleLen);
     if (sign >= 0) {
         if (count > 4) {
             fftForwardTransform(count, samples, params + 8, twiddleLen, (void *)tables);
@@ -8800,7 +8800,7 @@ void fftRealForwardFold(s32 length, s32 samples, s32 cosLen, s32 cosTable) {
     }
 }
 #pragma pop
-void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
+void fftRealPairFold(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
 {
   f32 *tw = arg3;
   f32 *out = arg1 + 1;
