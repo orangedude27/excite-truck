@@ -8746,18 +8746,21 @@ void fftFixed8(void *data) {
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
 #pragma use_lmw_stmw off
-void fftRealForwardFold(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fftRealForwardFold(s32 length, s32 samples, s32 cosLen, s32 cosTable) {
+    /* Real-FFT forward fold: pair each sample j with its mirror length-j, scale the
+       pair by the cosine-table twiddle (0.5 - cos[cosLen-kk]) + i*cos[kk] and write the
+       combined real/imaginary halves back into the two slots. */
     s32 j, k, kk, ks, m;
     f32 wkr, wki, xr, xi, yr, yi;
-    f32 *a = (f32 *)arg1;
-    f32 *c = (f32 *)arg3;
-    m = arg0 >> 1;
-    ks = (arg2 * 2) / m;
+    f32 *a = (f32 *)samples;
+    f32 *c = (f32 *)cosTable;
+    m = length >> 1;
+    ks = (cosLen * 2) / m;
     kk = 0;
     for (j = 2; j < m; j += 2) {
-        k = arg0 - j;
+        k = length - j;
         kk += ks;
-        wkr = 0.5f - c[arg2 - kk];
+        wkr = 0.5f - c[cosLen - kk];
         wki = c[kk];
         xr = a[j] - a[k];
         xi = a[j + 1] + a[k + 1];
