@@ -211,7 +211,7 @@ void resetSlotThrottleHold(void *unused, int slotIndex) {
 #pragma dont_inline on
 
 
-u8 fn_80193184(void *unused, int slotIndex) {
+u8 getSlotDriverHitFlag(void *unused, int slotIndex) {
     void *entry;
 
     /* Read the +0x2FE byte of the racer registered at slotIndex, if one is registered. */
@@ -3555,7 +3555,7 @@ void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
         u = (u > 0.0f) ? u : 0.0f;
         curBlend = o->targetHitBlend;
         o->targetHitBlend = curBlend + (0.5f * ((gLevelMin + (u * gLevelMax)) - curBlend));
-        if (!((int (*)(void *, int)) fn_80193184)(o, o->targetHitId))
+        if (!((int (*)(void *, int)) getSlotDriverHitFlag)(o, o->targetHitId))
         {
           float z = out->speedOrThrottle;
           float b;
