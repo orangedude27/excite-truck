@@ -3,7 +3,7 @@
 
 /* Race-event bootstrap reset: clear the four controller entries (resetAllCarTableRecords),
  * then zero the event table (clearCarSetupTweakTable). The callback argument is unused. */
-void fn_80279464(void* unused) {
+void resetRaceEventBootstrap(void* unused) {
     clearCarSetupTweakTable(resetAllCarTableRecords(unused));
 }
 

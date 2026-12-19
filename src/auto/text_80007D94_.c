@@ -30,7 +30,7 @@ extern const char s_cantFindEventTypeMsg[];
 extern const char lbl_80558998[1];
 extern const char s_unknownString[1];
 extern const char kInvalidEventName[1];
-void fn_80279464(void);
+void resetRaceEventBootstrap(void);
 void loadMainMenuResources(void);
 void releaseValueFile(void*);
 void Abend_Panic(const char*, ...);
@@ -137,7 +137,7 @@ void releaseRaceEventConfig(void) {
 /* Bootstrap the race-event subsystem: parse the config, then reset controllers. */
 void fn_80007F40(void) {
     loadRaceEventTable();
-    fn_80279464();
+    resetRaceEventBootstrap();
     loadMainMenuResources();
 }
 
