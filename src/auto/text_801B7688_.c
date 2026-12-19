@@ -147,7 +147,7 @@ void applyPathSample(int placement, int pathFollower, int startType, float heigh
 }
 #pragma pop
 
-float fn_801B79AC(void) {
+float getCurrentLeagueCarLength(void) {
 #define getCurrentLeague getLeagueData
     /* Return the carLength field (+0x04) of the currently selected AI driver
      * league; passing -1 to getCurrentLeague selects the active league. */
@@ -155,7 +155,7 @@ float fn_801B79AC(void) {
 #undef getCurrentLeague
 }
 
-#pragma dont_inline fn_801B79AC
+#pragma dont_inline getCurrentLeagueCarLength
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -171,7 +171,7 @@ extern "C" void *getDeitySlotThunk(unsigned int);
 extern "C" unsigned int fn_801B3050(unsigned int);
 extern "C" float getAIGapDistance(void);
 extern "C" void *getSceneCallbackSingleton(float);
-extern "C" float fn_801B79AC(void);
+extern "C" float getCurrentLeagueCarLength(void);
 extern "C" float getAiRateScale(void);
 extern "C" void applyPathSample(int, int, int, float, float, float);
 extern "C" void *getRaceStateBlock(void);
@@ -197,11 +197,11 @@ extern "C" void *getRaceStateBlock(void);
     unsigned int slotIndex = slot;
     unsigned voiceSource = ((V1 *)getDeitySlotThunk(slotIndex))->v5();
     float interp = getAIGapDistance();
-    float carLength = fn_801B79AC();
+    float carLength = getCurrentLeagueCarLength();
     interp = lbl_8056270C + (carLength + interp);
     if (startType != 0x53 && startType != 0x54) slotIndex = fn_801B3050((unsigned)slotIndex);
     float side = (slotIndex & 1) ? lbl_80562700 : -lbl_80562700;
-    float negLength = -fn_801B79AC();
+    float negLength = -getCurrentLeagueCarLength();
     float phase = negLength * lbl_80562710;
     float baseOffset = lbl_80562714;
     unsigned long signBit = slotIndex >> 31;
