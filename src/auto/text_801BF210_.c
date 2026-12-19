@@ -73,7 +73,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern int fn_801C0168(void *);
   extern void fn_801C014C(void *, float *);
   extern void fn_801C0124(float *, float *, float);
-  extern long fn_801C00F8(void *, long);
+  extern long getPanelChildByIndex(void *, long);
   extern long fn_801C00F0(void *);
   extern void setSpherePosition(void *, float *);
   extern void translateTransformByPoint(float *, const float *);
@@ -174,7 +174,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     fn_801C014C(found, arg2);
     fn_8001BA68(frame.sp8);
     fn_801C0124(frame.sp8, arg2, lbl_805628C0);
-    cb = fn_801C00F8(found, 0);
+    cb = getPanelChildByIndex(found, 0);
     if (cb != 0)
     {
       if (((unsigned) (((int) fn_801C00F0((void *) cb)) - 0x53500000)) == 0x4852U)
@@ -638,7 +638,7 @@ extern void addOffsetVector(void *, void *);
 /* Returns the 4-byte type tag (four-character code) at offset +0x18 of `obj`, which callers compare against tags such as 'SPHR'. */
 long fn_801C00F0(void *obj) { return *(long *)((char *)obj + 0x18); }
 
-long fn_801C00F8(void *obj, long index) {
+long getPanelChildByIndex(void *obj, long index) {
     // Bounds-checked lookup of an entry in the pointer array embedded at +0x14 of obj (its length is at +0x24);
     // returns 0 when index is out of range.
     if (index >= 0 && index < *(long *)((char *)obj + 0x24))
@@ -788,7 +788,10 @@ static inline void helper_801C02F4(void *self, int flag) {
     }
 }
 
-#pragma opt_peephole off
+#pragma push
+#pragma scheduling reset
+#pragma opt_peephole reset
+#pragma opt_propagation reset
 void fn_801C02F4(void *arg0) {
     struct Mat43 {
         float m[4][3];
@@ -802,7 +805,7 @@ void fn_801C02F4(void *arg0) {
     *(int *)((char *)arg0 + 0x1EC) = 0;
     self = arg0;
     *(float *)((char *)arg0 + 0x218) = f;
-    if (*(int *)((char *)self + 0x1EC) != 0) {
+    if (*(int *)((char *)arg0 + 0x1EC) != 0) {
         *(int *)((char *)arg0 + 0x1F0) = 0;
     } else {
         *(int *)((char *)arg0 + 0x1F0) = -1;
@@ -846,7 +849,7 @@ void fn_801C02F4(void *arg0) {
         *(float *)((char *)self + 0x274) = f2;
     }
 }
-#pragma opt_peephole reset
+#pragma pop
 int fn_801C0440(void *sceneLight) {
     // Nonzero if this scene light is in use: +0x1EC holds its owner id (0 when free).
     return *(int *)((char *)sceneLight + 0x1EC) != 0;
