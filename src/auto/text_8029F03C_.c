@@ -961,71 +961,87 @@ extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int GetRacerCount(void);
 #pragma push
 #pragma scheduling invalid_target
+/* Add a track effect's glow to the per-view screen-flash colour: for every racer,
+   measure how close it is to the effect point (params position + record position) and,
+   inside the effect radius, blend the effect's alpha scale into the racer's flash colour. */
 void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
-    struct Entry { unsigned int words[12]; };
-    struct Entry copy;
-    float bias, scale, upper, lower;
+    /* First 0x30 bytes of a player's 0x38-byte draw-list slot; world position at +0x24. */
+    struct PlayerSlot {
+        unsigned int words[9];
+        struct Fn8029Vec position;
+    };
+    /* Part of a 0x78-byte track-effect record: position, radius, alpha scale and colour. */
+    struct TrackEffect {
+        unsigned char pad0[0x30];
+        struct Fn8029Vec position;
+        unsigned char pad1[0x8];
+        float radius;
+        float alphaScale;
+        unsigned int color;
+    };
+    struct PlayerSlot slot;
+    struct TrackEffect *effect;
+    float roundBias, alphaScale, minAmount, maxAmount;
     struct Fn8029Vec point;
     struct Fn8029Vec delta;
-    void *obj;
-    int i;
-    float radius2;
-    EffectEventParams *pos;
+    int racerIndex;
+    float radiusSq;
+    EffectEventParams *params;
 
-    lower = lbl_805646BC;
-    obj = arg0;
-    upper = lbl_805646B4;
-    pos = arg1;
-    scale = lbl_805646C0;
-    bias = lbl_805646C8;
-    i = 0;
+    maxAmount = lbl_805646BC;
+    effect = (struct TrackEffect *)arg0;
+    minAmount = lbl_805646B4;
+    params = arg1;
+    alphaScale = lbl_805646C0;
+    roundBias = lbl_805646C8;
+    racerIndex = 0;
 
     goto test;
 body:
     {
         float dot;
-        struct Entry *entry = (struct Entry *)getPlayerDrawListSlot(i);
+        struct PlayerSlot *slotSrc = (struct PlayerSlot *)getPlayerDrawListSlot(racerIndex);
         float radius;
-        copy = *entry;
-        point.x = pos->values[0] + *(float *)((char *)obj + 0x30);
-        point.y = pos->values[1] + *(float *)((char *)obj + 0x34);
-        point.z = pos->values[2] + *(float *)((char *)obj + 0x38);
-        radius = *(float *)((char *)obj + 0x44);
-        radius2 = radius * radius;
-        delta.x = point.x - *(float *)&copy.words[9];
-        delta.y = point.y - *(float *)&copy.words[10];
-        delta.z = point.z - *(float *)&copy.words[11];
+        slot = *slotSrc;
+        point.x = params->values[0] + effect->position.x;
+        point.y = params->values[1] + effect->position.y;
+        point.z = params->values[2] + effect->position.z;
+        radius = effect->radius;
+        radiusSq = radius * radius;
+        delta.x = point.x - slot.position.x;
+        delta.y = point.y - slot.position.y;
+        delta.z = point.z - slot.position.z;
         dot = PSVECDotProduct((const float *)&delta, (const float *)&delta);
-        if (dot < radius2) {
+        if (dot < radiusSq) {
             float base;
-            float amount = dot / radius2;
+            float amount = dot / radiusSq;
             register float next;
-            int clamped;
+            int finalAlpha;
             int alpha;
-            unsigned int *colors;
-            unsigned int old;
-            unsigned int objectColor;
+            unsigned int *flashColors;
+            unsigned int scratch;
+            unsigned int effectColor;
             long output;
-            if (lower < amount) amount = lower;
-            amount = (amount > upper) ? amount : upper;
-            base = scale * *(float *)((char *)obj + 0x48);
-            next = base + amount * (upper - base);
-            if (next < upper) next = next - bias;
-            else next = bias + next;
-            colors = (unsigned int *)gScreenRectTab;
-            old = colors[i];
+            if (maxAmount < amount) amount = maxAmount;
+            amount = (amount > minAmount) ? amount : minAmount;
+            base = alphaScale * effect->alphaScale;
+            next = base + amount * (minAmount - base);
+            if (next < minAmount) next = next - roundBias;
+            else next = roundBias + next;
+            flashColors = (unsigned int *)gScreenRectTab;
+            scratch = flashColors[racerIndex];
             alpha = (int)next;
-            alpha += (int)(old >> 24);
-            old = ((-alpha & ~alpha) >> 31); alpha = alpha & old;
-            if (255 <= alpha) { clamped = 255; } else { clamped = alpha; }
-            objectColor = *(unsigned int *)((char *)obj + 0x4C);
-            output = (objectColor & 0x00FF0000) | ((unsigned int)clamped << 24) | (objectColor & 0x0000FFFF);
-            colors[i] = output;
+            alpha += (int)(scratch >> 24);
+            scratch = ((-alpha & ~alpha) >> 31); alpha = alpha & scratch;
+            if (255 <= alpha) { finalAlpha = 255; } else { finalAlpha = alpha; }
+            effectColor = effect->color;
+            output = (effectColor & 0x00FF0000) | ((unsigned int)finalAlpha << 24) | (effectColor & 0x0000FFFF);
+            flashColors[racerIndex] = output;
         }
-        i++;
+        racerIndex++;
     }
 test:
-    if (i < GetRacerCount())
+    if (racerIndex < GetRacerCount())
         goto body;
 }
 #pragma pop
