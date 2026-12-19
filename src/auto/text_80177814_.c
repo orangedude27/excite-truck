@@ -1076,7 +1076,7 @@ extern void fn_801AE4C4(void);
 extern void initTireListTable(void);
 extern void fn_801B06C8(void);
 extern void initDeitySlots(void);
-extern void fn_801B2320(void);
+extern void Deity_snapshotScheduleBaseTime(void);
 extern void initCollisionSoundManager(void);
 extern void resetReplayState(void);
 extern void initReplayRecording(void);
@@ -1246,7 +1246,7 @@ void fn_80178DD4(int arg0)
   gameStateBlock = fn_801284E8(table + 0x23C, physicsDebugStreamOffset + 0x2EE8);
   fn_801AD5EC();
   PumpSystemTasks();
-  fn_801B2320();
+  Deity_snapshotScheduleBaseTime();
   initDebugTimeline();
   field = (int *) (base + 0x2C0);
   *(((unsigned char *) field) + 0x14) = 1;
