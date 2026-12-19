@@ -17,10 +17,6 @@ struct Hdr {
     struct Init init;
     char pad[0x1F0];
 };
-#pragma push
-#pragma pool_data on
-#pragma pool_strings off
-#pragma readonly_strings off
 void fn_8000829C(void) {
     register int *src = (int *)lbl_802FB6E0;
     register int *dst = (int *)lbl_8034EF20;
