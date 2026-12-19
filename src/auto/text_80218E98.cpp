@@ -4831,7 +4831,7 @@ extern "C" s32 hitTestSliderWidget(void *, s32, s32);
 #pragma scheduling on
 #pragma opt_common_subs on
 #pragma opt_lifetimes off
-extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void handleSliderDrag(void *arg0, s32 arg1, s32 arg2) {
     register s32 temp_r3;
     register s32 temp_r4;
     register s32 temp_r5;
