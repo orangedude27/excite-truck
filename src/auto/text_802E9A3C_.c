@@ -417,7 +417,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
     #define mp3Extension   lbl_8055D29C /* ".mp3" */
     extern void boundedSprintf(char *, long, const char *, ...);
     extern int vfFindFirstFile(char *, int, char *);
-    extern int fn_800B7CBC(char *);
+    extern int vfFindNextFile(char *);
     extern char *gameStrrchr(char *, int);
     extern int strcmp(const char *, const char *);
     extern int stricmp(const char *, const char *);
@@ -468,7 +468,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
             } else {
                 return OSReport(strings + 0x268);
             }
-        } while ((result = fn_800B7CBC(findData)) == 0);
+        } while ((result = vfFindNextFile(findData)) == 0);
     }
     return result;
 }

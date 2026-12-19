@@ -12580,7 +12580,7 @@ extern "C" s32 vfFindFirstFile(void) {
     return (-value | value) >> 31;
 }
 
-extern "C" s32 fn_800B7CBC(void) {
+extern "C" s32 vfFindNextFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
     s32 value = ((s32 (*)(void))fn_800B7684)();
     return (-value | value) >> 31;
