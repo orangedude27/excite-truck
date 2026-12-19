@@ -23,18 +23,16 @@ extern u8 valueFileListResetFlag;
 }
 
 #pragma push
-#pragma optimization_level 1
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void initValueFileObjectList(void) {
-    typedef struct { char a[0xC]; char b[0x10]; char c[0x10]; } Lists;
-    Lists *lists = (Lists *)lbl_80349FF0;
-    appendValueFileObject(lists->a);
-    appendValueFileObject(lists->b);
-    appendValueFileObject(lists->c);
+    appendValueFileObject("trkefx.val");
+    appendValueFileObject("sh_trkefx.val");
+    appendValueFileObject("race.res/efx.val");
     valueFileListInitialized = 1;
 }
-
-#pragma push
-#pragma optimization_level 4
+#pragma pop
 void resetWorldObjectList(void) {
     /* Reset the global object list on subsystem startup: mark it uninitialized,
      * raise its reset flag and clear the recorded entry count. */
