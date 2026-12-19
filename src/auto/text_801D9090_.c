@@ -23,7 +23,7 @@ extern int buildMorphRegions(void *, void *, const char *, int);
 // State of the terrain morph / "wl model" system. initTerrainMorphData builds all of it
 // at startup and teardownWlModelSystem releases it again.
 #define morphGroupList lbl_8055E96C    /* MorphGroup * list, one node per "morph_group" item */
-#define omlList lbl_8055E964           /* fn_801D9654's list of "oml" model sets */
+#define omlList lbl_8055E964           /* buildModelListFromDtb's list of "oml" model sets */
 #define wlMapModel lbl_8055E960        /* model handle of "wlmap.mod" (mrmodel) */
 #define morphUpdateFrozen lbl_8055E968 /* non-zero: applyMorphGroupWeight skips weight changes */
 
@@ -53,7 +53,7 @@ struct MorphGroup {
     struct MorphGroup *next; // 0x54
 };
 // One "oml" item of the oml_lists sub-table of wlmodels.val, built by
-// fn_801D9654 and linked into the list at lbl_8055E964; fn_801D91D8 fills in
+// buildModelListFromDtb and linked into the list at lbl_8055E964; fn_801D91D8 fills in
 // groups from the morph groups that name it. Its models are the 2^groupCount
 // variants of the set, one per combination of its groups being active.
 struct OmlModelSet {
@@ -262,7 +262,7 @@ extern "C" void initTerrainMorphData(void) {
     extern void *getQuietValueFile(void *);  // open a DTB value table by name
     extern void releaseValueFile(void *);   // release a DTB value table again
     extern void buildMorphGroupList(void **head, void *table, const char *name, void *regionTable);
-    extern void fn_801D9654(void *head, void *table, void *name, int);
+    extern void buildModelListFromDtb(void *head, void *table, void *name, int);
     extern int mrModelCreateFromPath(void *name, int, int); // mrmodel: load a model
     register char *base = wlDataNames;
     void *morphRegionTable; // "mregion.val": the morph region table
@@ -280,7 +280,7 @@ extern "C" void initTerrainMorphData(void) {
             wlModelTable = getQuietValueFile(base + nameModelsVal);
             if (wlModelTable != 0) {
                 subTable = ((struct DtbTable *)wlModelTable)->get(base + nameOmlLists);
-                fn_801D9654(&omlList, subTable, &lbl_8055AD60, 0);
+                buildModelListFromDtb(&omlList, subTable, &lbl_8055AD60, 0);
                 fn_801D91D8();
                 releaseValueFile(wlModelTable);
             }
@@ -417,7 +417,7 @@ struct Node1D94DC {
 #pragma cplusplus on
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int mrModelCreateFromPath(int, int, int);
-extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char *name) {
+extern "C" void buildModelListFromDtb(void **head, DtbManager801D9394 *manager, const char *name) {
     struct DtbItem {
         virtual const char *getName();
         virtual void f1();
