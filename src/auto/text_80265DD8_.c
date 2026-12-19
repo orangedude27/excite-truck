@@ -1013,7 +1013,7 @@ void Camera_ResetSlots(void) {
     extern double lbl_80563C38;
     extern int lbl_8055F494;
     extern float lbl_8055F48C;
-    extern void fn_802733C8(void);
+    extern void resetCameraSlotState(void);
     extern int getCurrentCameraTransform(int, int);
     extern void invalidateIndex(int *);
     extern void setSoundGroupVolume(int, float);
@@ -1023,7 +1023,7 @@ void Camera_ResetSlots(void) {
     volatile float matrix[12];
     int slot;
     float start, angle, one, zero;
-    fn_802733C8();
+    resetCameraSlotState();
     zero = lbl_80563C20;
     one = lbl_80563C2C;
     cam = (PhysCam *)lbl_80499080;
