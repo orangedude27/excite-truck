@@ -46,7 +46,7 @@ extern s32 isSingleMovieMode(void);
 // playSingleMovie declared at its definition below
 extern s32 popSingleMovie(void);
 // retireSingleMovie declared at its definition below
-extern char *lbl_8055D300; /* points at "uisingle": the movie to play when none was asked for */
+extern char *sUiSingleMovieName; /* points at "uisingle": the movie to play when none was asked for */
 extern void *operatorNew(s32, const char *);
 extern s32 initMovieRecord(void *, void *, s32);
 #pragma scheduling reset
@@ -130,7 +130,7 @@ s32 retireSingleMovie(void) {
 /* Stop the current single movie, then play the "uisingle" movie on its own. */
 void playUiSingleMovie(void) {
     retireSingleMovie();
-    playSingleMovie(lbl_8055D300);
+    playSingleMovie(sUiSingleMovieName);
 }
 
 s32 isSingleMovieMode(void) {
