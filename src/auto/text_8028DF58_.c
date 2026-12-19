@@ -276,7 +276,7 @@ test:
 #define gParticleTime     lbl_8055F738
 #define gAllowParticleAdd lbl_8055F73C
 
-void fn_8028E1A4(void) {
+void beginParticleUpdatePass(void) {
     /* Start a particle update pass: take this frame's time from the frame data
      * block (getGameTimeSeconds) and allow particle adds until the pass ends. */
     gParticleTime = getGameTimeSeconds();
@@ -587,7 +587,7 @@ extern "C" void fn_8028E654(void *arg0, void *arg1) {
         obj->v38(buf, obj, base + 0x1C8, inA);
         inB[0] = lbl_80564420; inB[1] = lbl_80564420; inB[2] = lbl_80564420;
         obj->v38(buf2, obj, base + 0x1D4, inB);
-        *(float *)(out + 0x60) = buf2[0] - buf[0]; *(float *)(out + 0x64) = buf[0];
+        { __typeof__(buf[0]) __load_first = buf[0]; *(float *)(out + 0x60) = buf2[0] - __load_first; } *(float *)(out + 0x64) = buf[0];
         *(float *)(out + 0x68) = buf2[1] - buf[1]; *(float *)(out + 0x6C) = buf[1];
         *(float *)(out + 0x70) = buf2[2] - buf[2]; *(float *)(out + 0x74) = buf[2];
     } else {
