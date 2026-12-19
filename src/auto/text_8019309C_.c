@@ -185,7 +185,7 @@ u8 getSlotDriverMode(void *unused, int slotIndex) {
 }
 
 /* Release the record's +0x2FC voice slot when it belongs to `playerId`: mark it 0xFF (unowned) and report success. */
-int fn_80193110(void *record, int playerId) {
+int releaseCarFromDriverSlot(void *record, int playerId) {
     u8 targetId = playerId;
     if (*((u8 *)record + 0x2FC) == targetId) {
         *((u8 *)record + 0x2FC) = 0xFF;
@@ -3276,8 +3276,8 @@ void fn_8019743C(AIDriver *o, void *arg1) {
         if(o->rightBound<o->leftBound) {
             if(o->primarySide.active && o->secondarySide.active) {
                 fw=o->primarySide.data.carId;
-                sw=(unsigned char)fn_80193110(o,o->secondarySide.data.carId);
-                sw|=((unsigned char)fn_80193110(o,fw))<<1;
+                sw=(unsigned char)releaseCarFromDriverSlot(o,o->secondarySide.data.carId);
+                sw|=((unsigned char)releaseCarFromDriverSlot(o,fw))<<1;
                 if(sw && sw!=3) {
                     sw=(sw>>1)&1;
                     if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
@@ -3299,8 +3299,8 @@ void fn_8019743C(AIDriver *o, void *arg1) {
             if(sw) o->rightBound=o->leftBound;
             else o->leftBound=o->rightBound;
         } else {
-            if(o->primarySide.active && (unsigned char)fn_80193110(o,o->primarySide.data.carId)) scale*=lbl_80562174;
-            if(o->secondarySide.active && (unsigned char)fn_80193110(o,o->secondarySide.data.carId)) scale*=lbl_80562174;
+            if(o->primarySide.active && (unsigned char)releaseCarFromDriverSlot(o,o->primarySide.data.carId)) scale*=lbl_80562174;
+            if(o->secondarySide.active && (unsigned char)releaseCarFromDriverSlot(o,o->secondarySide.data.carId)) scale*=lbl_80562174;
         }
         if(fw) { t=side->dist; if(o->unk2FD || t<lbl_805621DC) o->flags|=0x40; }
         t=o->baseHeight+lbl_8056215C*o->heightRate;
