@@ -134,7 +134,7 @@ extern char profileTitleKey[];
 int getLocalizedText(const char *);
 int showConfirmBox(void *, void *, int);
 #pragma dont_inline on
-int fn_8024C550(void) {
+int storeSaveDataAndRefreshMenu(void) {
     /* Menu "save" action: write the save image to the memory card, then rebuild the per-slot name/state arrays shown in the menu. */
     writeMemCardSaveImage();
     refreshIdentSlotDisplay();
@@ -380,7 +380,7 @@ unsigned int fn_8024C768(void)
         break;
 
       case 5:
-        fn_8024C550();
+        storeSaveDataAndRefreshMenu();
         break;
 
       default:
