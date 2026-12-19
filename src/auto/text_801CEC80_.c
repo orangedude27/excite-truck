@@ -13,7 +13,7 @@ extern const char lbl_80338050[];
     resetDamageCarInfoTable();
 }
 #pragma scheduling on
-void freeDamageCarInfoTable(void) {
+/* Free the dmg_car_info table and clear the global pointer. */ void freeDamageCarInfoTable(void) {
     /* Free the "dmg_car_info" table and clear the global pointer. */
     freeNewArrayBlock(gDamageCarInfo);
     gDamageCarInfo = 0;
