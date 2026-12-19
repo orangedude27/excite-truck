@@ -344,14 +344,15 @@ extern char *strchr(char *, int);
 #pragma dont_inline on
 #pragma push
 #pragma scheduling invalid_target
-void *initActionSequence(void *object) {
-    /* Initialize an ActionSequence: clear state, set inline element storage, and mark it ready with space for 16 elements. */
-    *(void **)object = ActionSequenceVtable;
-    *(int *)((char *)object + 4) = 0;
-    *(void **)((char *)object + 0x30) = (char *)object + 0x3C;
-    *(int *)((char *)object + 0x38) = 0x40;
-    *(int *)((char *)object + 0x34) = 0;
-    return object;
+struct ActionSequence *initActionSequence(struct ActionSequence *sequence) {
+    /* Initialize a freshly allocated ActionSequence: vtable, unloaded state and the
+     * inline element storage that holds up to 16 (0x40 bytes of) elements. */
+    sequence->vtable = ActionSequenceVtable;
+    sequence->state = ACTION_SEQ_UNLOADED;
+    sequence->elements = sequence->inlineElements;
+    sequence->elementCapacity = 0x40;
+    sequence->elementCount = 0;
+    return sequence;
 }
 #pragma pop
 #pragma dont_inline reset
