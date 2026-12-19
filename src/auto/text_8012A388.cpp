@@ -1227,7 +1227,7 @@ extern "C" void freeResourceSetNode(s32 listHeadPtr, void *node) {
     }
     fn_80128668(node);
 }
-extern "C" void unlinkListNode(void **headPtr, void *node) {
+/* Unlink node from the singly-linked list whose head pointer is *headPtr, chaining through each node's next pointer at +0xA8. */ extern "C" void unlinkListNode(void **headPtr, void *node) {
     // Unlink `node` from the singly-linked list whose head pointer is *headPtr;
     // consecutive nodes are chained through the pointer at offset 0xA8 of each node.
     void **link = headPtr;
