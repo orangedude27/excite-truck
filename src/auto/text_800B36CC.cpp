@@ -20426,7 +20426,7 @@ void homebutton::gui::Manager::addComponent(homebutton::gui::Component *componen
  * pointer that its update handler notifies on hover/press/motion/leave. */
 extern "C" void fn_800CFBB8(void *component, s32 value) { *(s32 *)((u8 *)component + 0x28) = value; }
 
-extern "C" s32 fn_800CFBC0(void *manager, s32 index) {
+extern "C" s32 getComponentByIndex(void *manager, s32 index) {
     /* Return, as an s32, the component stored at +4 of the index-th entry in the
      * manager's component list (the nw4r List at +8). */
     void *entry = List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs((char *)manager + 8, index & 0xffff);
