@@ -8710,15 +8710,17 @@ extern "C" void VFipf_memcpy(void *, const void *, u32);
 
 #pragma push
 #pragma opt_propagation on
-extern "C" void mediaGoneCallback(u32 arg0) {
+/* Media-change callback: for every volume slot attached to this device, clear
+ * its media-present/mounted flags and queue an unmount if it was mounted. */
+extern "C" void mediaGoneCallback(u32 device) {
     VFiPFVolume *vol = (VFiPFVolume *)((u8 *)vfManagerBlock + 0xA0);
     s32 i;
-    for (i = 0; i < 26; vol++, i++) {
-        if ((u32)vol->device == arg0) {
-            if (vol->flags & 8) {
-                vol->flags |= 0x20;
+    for (i = 0; i < VF_MAX_VOLUMES; vol++, i++) {
+        if ((u32)vol->device == device) {
+            if (vol->flags & VF_VOL_MOUNTED) {
+                vol->flags |= VF_VOL_UNMOUNT_PENDING;
             }
-            vol->flags &= ~0xC;
+            vol->flags &= ~(VF_VOL_MEDIA_PRESENT | VF_VOL_MOUNTED);
         }
     }
 }
