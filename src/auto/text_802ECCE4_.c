@@ -3,7 +3,7 @@
 // retireSingleMovie, playUiSingleMovie,
 // hasSingleMovie (isSingleMovieMode), openMovieRecord (movieOpen), movieNameMatches
 // (movieMatchesName), playMovie (moviePlay), destroyMovie (movieDestroy),
-// setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
+// setupMovieDraw (drawMovieFrame), movieFinished (movieHasFinished).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -207,7 +207,7 @@ void movieDestroy(void *movie) {
 extern void fn_802E13D8(void *);
 /* Tail-calls the movie video setup/draw routine fn_802E13D8 with the movie object
  * openBinkMovie opened for `record` (the handle stored at record+0x40). */
-void fn_802ED038(MoviePlayInfo *record) {
+void drawMovieFrame(MoviePlayInfo *record) {
     fn_802E13D8(record->handle);
 }
 

@@ -7291,7 +7291,7 @@ extern "C" void updateMovieWidgetFrame(void *widget) {
     }
 }
 
-extern "C" void fn_802ED038(s32, f32, f32, f32, f32);
+extern "C" void drawMovieFrame(s32, f32, f32, f32, f32);
 extern "C" void moviePlay(void);
 extern "C" void *lbl_8033E2CC[];
 extern "C" void drawMovieWidget(void *self) {
@@ -7299,7 +7299,7 @@ extern "C" void drawMovieWidget(void *self) {
      * cached position/size floats at +0x244..+0x250 to the update wrapper. */
     s32 resource = *(s32 *)((u8 *)self + 0x254);
     if (resource)
-        fn_802ED038(resource, *(f32 *)((u8 *)self + 0x244), *(f32 *)((u8 *)self + 0x248), *(f32 *)((u8 *)self + 0x24C), *(f32 *)((u8 *)self + 0x250));
+        drawMovieFrame(resource, *(f32 *)((u8 *)self + 0x244), *(f32 *)((u8 *)self + 0x248), *(f32 *)((u8 *)self + 0x24C), *(f32 *)((u8 *)self + 0x250));
 }
 
 /* Constructs a simple image widget (class vtable lbl_8033E2CC): runs the base widget
