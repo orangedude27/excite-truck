@@ -1068,7 +1068,7 @@ done:
 
 #pragma push
 #pragma dont_inline on
-int fn_802EBE00(int request) {
+int notifyMp3KernelReset(int request) {
 #define KERNEL_RESET_NOTIFY 1
 #define mp3WaitForAck waitForMp3ThreadExit
     /* Reset callback registered in initMp3Music: when the reset is actually on,
@@ -1162,7 +1162,7 @@ void initMp3Music(void)
   {
     Abend_Panic(((char *) (&lbl_8034E260)) + 0x6E0);
   }
-  KERNEL_AddResetCallback(fn_802EBE00, &lbl_8055D2E8);
+  KERNEL_AddResetCallback(notifyMp3KernelReset, &lbl_8055D2E8);
   OSResumeThread(lbl_805584B8);
   addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
 }
