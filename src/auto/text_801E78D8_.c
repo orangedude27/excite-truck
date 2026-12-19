@@ -1186,7 +1186,7 @@ void setRacePhase(void *phase) {
     outVec[2] = windDirection[2] * magnitude;
 }
 
-void getWindDirection(float *outDir, float *outMagnitude) {
+/* Copies the global wind direction vector into outDir and its magnitude into outMagnitude. */ void getWindDirection(float *outDir, float *outMagnitude) {
     // Copies the global unit direction (windDirection[0..2]) into outDir and its magnitude (windDirection[3]) into outMagnitude.
     outDir[0] = windDirection[0];
     outDir[1] = windDirection[1];
