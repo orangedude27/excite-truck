@@ -891,7 +891,7 @@ extern "C" char *gameStrrchr(char *, int);
 #pragma pop
 
 #pragma scheduling invalid_target
-extern "C" u8 *skipResWildcard(u8 *path, s8 *hasWildcard) {
+/* Detect a leading '*' wildcard in a resource path: report it through hasWildcard and skip the character when present. */ extern "C" u8 *skipResWildcard(u8 *path, s8 *hasWildcard) {
     /* Detect a leading '*' wildcard in a resource path: report it through
        hasWildcard and skip the character when present. */
     s8 ch = (s8)*path;
