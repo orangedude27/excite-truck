@@ -376,33 +376,36 @@ void fn_801B5AE4(void) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void quadTreeAddObjectLinks(void *arg0, void **arg1, s32 arg2) {
+/* Insert every ObjectLink of `links` into the quad tree rooted at `root`: take the world
+ * box of the link's box component (obj+0x3C), expand it by 4.0f into gObjectBox (minX,
+ * minZ, maxX, maxZ), then add the link to the tree, which covers +/-4000000 units. */
+extern "C" void quadTreeAddObjectLinks(void *root, void **links, s32 count) {
     class V {
     public:
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
         virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
         virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11();
-        virtual void m12(float *, float *);
+        virtual void getBounds(float *min, float *max);
     };
-    f32 outA[3];
-    f32 outB[3];
-    f32 base;
-    void **item;
-    s32 i;
-    void *obj;
+    f32 boxMin[3];
+    f32 boxMax[3];
+    f32 margin;
+    void **link;
+    s32 index;
+    void *boxComponent;
 
-    base = sObjectBoxMargin;
-    item = arg1;
-    for (i = 0; i < arg2; i++) {
-        obj = *item;
-        obj = *(void **)((u8 *)obj + 0x3C);
-        ((V *)obj)->m12(outA, outB);
-        gObjectBox[0] = outA[0] - base;
-        gObjectBox[1] = outA[2] - base;
-        gObjectBox[2] = base + outB[0];
-        gObjectBox[3] = base + outB[2];
-        ((void (*)(void *, s32, void *, s32, f32, f32, f32, f32))quadTreeAddObject)(*item, i, arg0, 0, sWorldBoxMin, sWorldBoxMin, sWorldBoxMax, sWorldBoxMax);
-        item++;
+    margin = sObjectBoxMargin;
+    link = links;
+    for (index = 0; index < count; index++) {
+        boxComponent = *link;
+        boxComponent = *(void **)((u8 *)boxComponent + 0x3C);
+        ((V *)boxComponent)->getBounds(boxMin, boxMax);
+        gObjectBox[0] = boxMin[0] - margin;
+        gObjectBox[1] = boxMin[2] - margin;
+        gObjectBox[2] = margin + boxMax[0];
+        gObjectBox[3] = margin + boxMax[2];
+        ((void (*)(void *, s32, void *, s32, f32, f32, f32, f32))quadTreeAddObject)(*link, index, root, 0, sWorldBoxMin, sWorldBoxMin, sWorldBoxMax, sWorldBoxMax);
+        link++;
     }
 }
 #pragma pop
