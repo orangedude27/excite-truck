@@ -7,7 +7,7 @@ extern char sBoatValFile[];
 extern char sBoatsKey;
 extern char sBoatKeyFmt;
 extern char sModelKey;
-extern char lbl_8055CFE8;
+extern char sPtKey;
 extern float lbl_80564E90;
 extern float lbl_80564E94;
 extern void *getQuietValueFile(void *);
@@ -63,7 +63,7 @@ extern "C" void loadBoatModels(void) {
             record->modelId = mrModelCreateFromPath(
                 (int)((Entry *)entry)->create((void *)&sModelKey, temp_r5, *(void **)boatModelList),
                 0, 0);
-            *(Vec3 *)record->position = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);
+            *(Vec3 *)record->position = ((Entry *)entry)->getVector((void *)&sPtKey);
             record->angle = randFloatInRange(0, 0.0f, 10.0f);
             boundedSprintf(query, 0x20, (void *)&sBoatKeyFmt, index++);
             entry = ((Iterator *)iterator)->find(query);
