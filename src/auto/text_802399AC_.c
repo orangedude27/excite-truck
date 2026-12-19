@@ -239,15 +239,15 @@ s32 confirmTrackMusicChange(void) {
 #pragma push
 #pragma scheduling 603
 #pragma dont_inline on
-void applyAudioVideoOptions(void *__restrict arg0, s32 arg1) {
-    s32 *p = (s32 *)arg0;
-    SetEffectsVolume(*(float *)((char *)arg0 + 0x14));
-    setMusicVolumeSetting(*(float *)((char *)arg0 + 0x10));
-    if (arg1 != 0 || ((s32 *)arg0)[0] != p[1]) {
-        Abend_Log((s32)&sDisplayModeLogFormat, p[0]);
-        setDisplayMode(p[0]);
+void applyAudioVideoOptions(void *__restrict statePtr, s32 forceApply) {
+    OptionsState *state = (OptionsState *)statePtr;
+    SetEffectsVolume(state->effectsVolume);
+    setMusicVolumeSetting(state->musicVolume);
+    if (forceApply != 0 || state->displayMode != state->appliedDisplayMode) {
+        Abend_Log((s32)&sDisplayModeLogFormat, state->displayMode);
+        setDisplayMode(state->displayMode);
     }
-    if (arg1 != 0 || p[2] != p[3]) NullMixerSetSoundMode(p[2]);
+    if (forceApply != 0 || state->soundMode != state->appliedSoundMode) NullMixerSetSoundMode(state->soundMode);
 }
 #pragma dont_inline reset
 #pragma pop
