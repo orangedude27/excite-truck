@@ -3031,10 +3031,10 @@ extern "C" void fn_800B7C60(void) {
     return (-status | status) >> 31;
 }
 
-extern "C" s32 vfFindNextFile(void) {
+/* Advance the directory search whose find-data buffer arrives in r3 by running the find-next worker (openFileByInfo on that buffer), and fold its status into vfStatusToMask's 0/-1 mask (0 while entries remain). */ extern "C" s32 vfFindNextFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B7684)();
-    return (-value | value) >> 31;
+    s32 status = ((s32 (*)(void))fn_800B7684)();
+    return (-status | status) >> 31;
 }
 
 extern "C" s32 initVfiP(s32, s32);
