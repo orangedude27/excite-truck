@@ -10,7 +10,7 @@ public:
 };
 #pragma cplusplus off
 
-extern char lbl_8055DF88;
+extern char heapVerboseFlag;
 /* lbl_802F8E40: the four allocation-source names, indexed by the source id stored at
    heap block header +0x30 -- 0 "new[]", 1 "MemAlloc", 2 "MemAllocPhys", 3 "new". */
 __declspec(section ".data") extern u32 lbl_802F8E40;
@@ -154,7 +154,7 @@ void *fn_801288AC(void *, s32, char *, s32);
      * ring when selectHeapRing selected it and from the primary ring otherwise;
      * that selection goes back to the primary ring afterwards. */
     #define heapDisabled    gHeapDisabled
-    #define heapVerbose     lbl_8055DF88
+    #define heapVerbose     heapVerboseFlag
     #define heapPendingSize gHeapPendingSize
     #define heapUseSecondary lbl_8055DF81
     #define memAllocDisabledMsg lbl_8032A034 /* "MemAlloc(%s): Subsystem is disabled." */
@@ -277,7 +277,7 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
      * With the heap subsystem switched off nothing is freed, and the call is only
      * logged when the verbose flag is set. */
     #define heapDisabled       gHeapDisabled
-    #define heapVerbose        lbl_8055DF88
+    #define heapVerbose        heapVerboseFlag
     #define memFreeDisabledMsg lbl_8032A0A0 /* "MemFree: Subsystem is disabled." */
     s32 inPrimaryBuffer;
     u32 bufferStart;
@@ -309,20 +309,20 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
 #pragma dont_inline reset
 
 #pragma scheduling on
-/* Set the save-state flag at lbl_8055DF88 to 1 (counterpart of clearHeapVerboseFlag; read by fn_80128690). */
+/* Set the save-state flag at heapVerboseFlag to 1 (counterpart of clearHeapVerboseFlag; read by fn_80128690). */
 void setHeapVerboseFlag(void) {
-    lbl_8055DF88 = 1;
+    heapVerboseFlag = 1;
 }
 
-extern char lbl_8055DF88;
-/* Clear the save-state flag at lbl_8055DF88 (counterpart of setHeapVerboseFlag, read by fn_80128690). */
+extern char heapVerboseFlag;
+/* Clear the save-state flag at heapVerboseFlag (counterpart of setHeapVerboseFlag, read by fn_80128690). */
 void clearHeapVerboseFlag(void) {
-    lbl_8055DF88 = 0;
+    heapVerboseFlag = 0;
 }
 
-/* Return nonzero while the save-state flag at lbl_8055DF88 is clear. */
+/* Return nonzero while the save-state flag at heapVerboseFlag is clear. */
 s32 fn_80128690(void) {
-    u8 flag = lbl_8055DF88;
+    u8 flag = heapVerboseFlag;
     return flag == 0;
 }
 
