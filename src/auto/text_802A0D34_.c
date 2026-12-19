@@ -5,11 +5,11 @@ extern void *s_staticRecord_8055F828;
 extern int s_floatSentinel_8055F830;
 void fn_8000D838(void *);
 /* Static initializer: register the destructor record at s_staticRecord_8055F828, then seed its associated state word with the 0xFFFF0000 sentinel. */
-void fn_802A0D34(void) {
+void initRecordAndFloatSentinel(void) {
     fn_8000D838(&s_staticRecord_8055F828);
     s_floatSentinel_8055F830 = 0xFFFF0000;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802A0D34_0)(void) = fn_802A0D34;
+__declspec(section ".ctors") void (* const _ctor_fn_802A0D34_0)(void) = initRecordAndFloatSentinel;
 #pragma force_active reset
