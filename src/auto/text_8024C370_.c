@@ -120,7 +120,7 @@ __declspec(section ".sdata") extern char fmt_percent_s[];
  * the per-slot name/state arrays displayed in the menu. */
 int fn_8024C524(void) {
     fn_802E712C();
-    fn_802E6CA8();
+    loadMemCardSaveData();
     refreshIdentSlotDisplay();
     return 0;
 }

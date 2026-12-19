@@ -3,7 +3,7 @@
 
 void fn_802E712C(void);
 void fn_802E6CA4(int);
-int fn_802E6CA8(void);
+int loadMemCardSaveData(void);
 
 void beginSaveGameFlow(void);
 void InitMenuSelectionState(void);
@@ -14,7 +14,7 @@ void PrepareMenuSelectionLookup(void);
 void beginSaveGameFlow(void) {
     fn_802E712C();
     fn_802E6CA4(1);
-    fn_802E6CA8();
+    loadMemCardSaveData();
 }
 #pragma dont_inline reset
 

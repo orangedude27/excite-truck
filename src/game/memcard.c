@@ -94,11 +94,11 @@ loop_check:
 #pragma dont_inline off
 
 /* No-op second memory-card hook: called with flag 1 at the start of the save
- * flow (beginSaveGameFlow), between fn_802E712C and the MCSH load fn_802E6CA8. */
+ * flow (beginSaveGameFlow), between fn_802E712C and the MCSH load loadMemCardSaveData. */
 void fn_802E6CA4(void) {}
 
 #pragma use_lmw_stmw off
-int fn_802E6CA8(void)
+int loadMemCardSaveData(void)
 {
   unsigned char *allocation;
   char *messages = memcardChunkLogFormat;
@@ -324,7 +324,7 @@ loop_check:
 void saveGameNow(void) { writeMemCardSaveImage(); }
 
 /* Hook run before every read of the save image from the memory card (with
- * fn_802E6CA8) and once during bootstrap: there is nothing to flush or cancel
+ * loadMemCardSaveData) and once during bootstrap: there is nothing to flush or cancel
  * before a read in this build, so it does nothing. */
 void fn_802E712C(void) {}
 
