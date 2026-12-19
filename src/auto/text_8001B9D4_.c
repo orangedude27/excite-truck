@@ -189,9 +189,7 @@ void getStatTypeName(void) {
     /* Tail-call the handler that returns the localized display name of the current
      * stat type: it reads the message key from the current stat-type info entry
      * (getStatTypeInfo) and resolves it through the locale message table (getLocalizedText). */
-#define getStatTypeDisplayName fn_8001C714
-    getStatTypeDisplayName();
-#undef getStatTypeDisplayName
+    fn_8001C714();
 }
 
 extern s32 formatOptionValue();
