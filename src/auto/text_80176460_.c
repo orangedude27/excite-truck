@@ -386,7 +386,7 @@ second_test:
 int isPhysicsFadeActive(void);
 void startSceneChangeFadeOut(void);
 void armPhysicsFadeOut(void);
-void startDspIfIdle(void) {
+/* Starts the DSP scene-change fade-out only when no physics fade is already in progress. */ void startDspIfIdle(void) {
     // Start the DSP physics fader (startSceneChangeFadeOut) only when no fader is active.
     if (isPhysicsFadeActive() == 0) {
         startSceneChangeFadeOut();
