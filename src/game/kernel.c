@@ -520,7 +520,7 @@ void advanceVideoRing(void *ring) {
 }
 
 #pragma push
-#pragma scheduling on
+#pragma opt_schedule off
 void fn_802E27F0(void) {
     extern char lbl_8034CD00[];
     int local[2];
@@ -541,7 +541,6 @@ void fn_802E27F0(void) {
         (int *)((char *)(*(int **)((char *)sStackGuardInfo + 4)) +
                 (-(count - 1) * 4));
 }
-#pragma pop
 /* At shutdown, scan stack-guard words from deepest to shallowest and report
  * measured stack usage at the first guard word whose magic value was overwritten. */
 void KERNEL_ReportStackUsage(void) {
@@ -671,7 +670,7 @@ extern void gxShutdown(void);
 extern void shutdownMp3Music(void);
 extern void destroyStrmBankManager(void);
 extern void Spu_Shutdown(void);
-extern void fn_80129864(void);
+extern void shutdownPadInput(void);
 extern void Profiler_PrintCountersReport(void);
 extern void NandSaveShutdown(void);
 extern void reportLeakedBgHooks(void);
@@ -698,7 +697,7 @@ void KERNEL_Shutdown(void) {
     shutdownMp3Music();
     destroyStrmBankManager();
     Spu_Shutdown();
-    fn_80129864();
+    shutdownPadInput();
     Profiler_PrintCountersReport();
     NandSaveShutdown();
     reportLeakedBgHooks();
@@ -934,7 +933,7 @@ extern void gxShutdown(void);
 extern void shutdownMp3Music(void);
 extern void destroyStrmBankManager(void);
 extern void Spu_Shutdown(void);
-extern void fn_80129864(void);
+extern void shutdownPadInput(void);
 extern void Profiler_PrintCountersReport(void);
 extern void NandSaveShutdown(void);
 extern void reportLeakedBgHooks(void);

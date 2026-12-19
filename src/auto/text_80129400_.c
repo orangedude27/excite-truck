@@ -42,8 +42,10 @@ extern void *gActiveController;
 #pragma push
 #pragma scheduling 603
 void fn_80129458(void) {
+    u16 *temp;
     gPadConfig[0] = 1;
-    *(u16 *)(gPadConfig + 6) = 0x58;
+    temp = (u16 *)(gPadConfig + 6);
+    *temp = 0x58;
     *(u16 *)(gPadConfig + 4) = 0x54;
     gPadConfig[2] = 0;
     *(u16 *)(gPadConfig + 12) = 0x1B;
@@ -223,7 +225,7 @@ void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
 }
 
 /* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (pollControllerSnapshots), then reset/close the WPAD controllers (RjoyShutdown). */
-void fn_80129864(void) {
+void shutdownPadInput(void) {
     removeBgCallback(pollControllerSnapshots);
     RjoyShutdown();
 }
