@@ -3392,7 +3392,7 @@ extern "C" s32 fn_80128668(void *);
 extern "C" const char sTocResName[];
 extern "C" const char sSetNeverUnloadedMsg[];
 extern "C" const char sSetsRemainLoadedMsg[];
-extern "C" const char lbl_8032ABEC[];
+extern "C" const char sUnknownResourceName[];
 extern "C" s32 gTocLibObject;
 extern "C" s8 gResourceSystemActive;
 extern "C" void *gResourceSetList;
@@ -3432,7 +3432,7 @@ extern "C" void shutdownResourceSystem(void) {
 extern "C" void *getResourceNodeName(void *arg0) {
     /* Resource name for the diagnostic dump: the name recorded in the node header
      * at -8, or "res:unknown" when the tag at -4 is not the resource tag 0x4D474921. */
-    void *name = (void *)&lbl_8032ABEC;
+    void *name = (void *)&sUnknownResourceName;
 
     if (arg0 != NULL &&
         (u32)(*(u32 *)((u8 *)arg0 - 4) - 0x4D470000) == 0x4921U) {
