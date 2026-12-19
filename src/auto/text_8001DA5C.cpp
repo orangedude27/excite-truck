@@ -284,7 +284,7 @@ extern "C" void showContinueMenu(void) {
 }
 #pragma scheduling on
 /* Update the out-of-time HUD overlay with zeroed arguments (hide/reset it). */
-extern "C" void hideOutOfTimeOverlay(void) {
+/* Hide/reset the out-of-time HUD overlay by applying zeroed arguments to it. */ extern "C" void hideOutOfTimeOverlay(void) {
     ((CollisionEntry*)hudOverlays[OVERLAY_OUT_OF_TIME])->apply(0, 0);
 }
 
