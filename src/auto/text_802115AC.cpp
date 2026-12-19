@@ -2945,13 +2945,13 @@ extern "C" void fn_80215A2C(void *wrapper) {
     ((VfObj *)*(void **)((u8 *)wrapper + 0x244))->vf16();
 }
 
-extern "C" void widgetWrapperPress(void *wrapper) {
+/* Widget-wrapper press hook (vtable slot 0x3C): raise the pressed flag (+0x19), mark the widget dirty (+0x234) when the layout option at +0x1A is set, then run the wrapped widget's update virtual (vf17). */ extern "C" void widgetWrapperPress(void *wrapper) {
     /* Widget wrapper: set the +0x19 flag and, when the +0x1A option is set,
      * flag +0x234, then dispatch vf17 (vtable slot 0x4C) on the widget at +0x244. */
-    register u32 one = 1;
-    *(u8 *)((u8 *)wrapper + 0x19) = one;
+    register u32 pressedFlag = 1;
+    *(u8 *)((u8 *)wrapper + 0x19) = pressedFlag;
     if (*(u8 *)((u8 *)wrapper + 0x1A)) {
-        *(u8 *)((u8 *)wrapper + 0x234) = one;
+        *(u8 *)((u8 *)wrapper + 0x234) = pressedFlag;
     }
     ((VfObj *)*(void **)((u8 *)wrapper + 0x244))->vf17();
 }
