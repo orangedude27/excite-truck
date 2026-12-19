@@ -2872,7 +2872,7 @@ extern "C" s32 vfLockAcquire(void *lock) {
 
 /* Release a recursive volume lock: drop the recursion count and, on the last
  * release, clear the owner thread and signal the lock's semaphore. */
-extern "C" void vfLockRelease(void *lock) {
+/* Release a recursive volume lock: drop the recursion count and on the last release clear the owner thread and signal the lock's semaphore. */ extern "C" void vfLockRelease(void *lock) {
     extern s32 pfkReleaseSemaphore(s32);
     if (--*(s32 *)((u8 *)lock + PF_LOCK_COUNT_OFFSET) == 0) {
         *(s32 *)((u8 *)lock + PF_LOCK_OWNER_OFFSET) = 0;
