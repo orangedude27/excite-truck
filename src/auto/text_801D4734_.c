@@ -2080,11 +2080,13 @@ int fn_801D6C34(int element) {
     return ((AseElementHeader *)element)->state;
 }
 
-/* If the timer object is idle (state 1), stamp its start field with the current global tick (gFrameCount), switch it to the active state (2) and report success. */
-int startSoundEffectAse(int self) {
-    if (((int *)self)[1] == 1) {
-        ((int *)self)[4] = gFrameCount;
-        ((int *)self)[1] = 2;
+/* SoundEffect_ASE element start() (vtable slot +0x1C): if the element is ready
+ * (state 1), stamp the current global tick as its start time, mark it running
+ * (state 2) and report success; otherwise do nothing. */
+int startSoundEffectAse(int element) {
+    if (((AseElementHeader *)element)->state == TIMED_EFFECT_READY) {
+        ((int *)element)[4] = gFrameCount;
+        ((AseElementHeader *)element)->state = TIMED_EFFECT_RUNNING;
         return 1;
     }
     return 0;
