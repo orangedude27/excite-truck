@@ -356,7 +356,7 @@ typedef int (*Fn8027D858)(void *, int);
 #pragma cplusplus on
 /* If obj's id-valid flag (byte at 0x38) is set, call the vtable's slot-0x30 method
  * with the id at 0x34 and return its result; otherwise return -1. */
-extern "C" int findEffectThresholdIndex(void *obj) {
+/* If the effect's valid flag (+0x38) is set, call vtable slot 0x30 with the id at +0x34 and return its result; otherwise return -1. */ extern "C" int findEffectThresholdIndex(void *effect) {
     class EffectObj {
     public:
         virtual void v0();
@@ -371,8 +371,8 @@ extern "C" int findEffectThresholdIndex(void *obj) {
         virtual void v9();
         virtual int v10(int);
     };
-    if (*(unsigned char *)((char *)obj + 0x38) != 0) {
-        return ((EffectObj *)obj)->v10(*(int *)((char *)obj + 0x34));
+    if (*(unsigned char *)((char *)effect + 0x38) != 0) {
+        return ((EffectObj *)effect)->v10(*(int *)((char *)effect + 0x34));
     }
     return -1;
 }
