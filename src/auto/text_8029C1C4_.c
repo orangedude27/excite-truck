@@ -24,7 +24,7 @@ static __inline void vecAddScaled2_8029D148(Vec_8029D148 *dst, const Vec_8029D14
 }
 extern float PSQUATMultiply(float *, float *);
 extern void *RegisterTextureByName(int, int);
-extern float lbl_8056465C;
+extern float waterHalf;
 extern float waterZero;
 extern int shallowWaterAreas[];
 extern void fn_8029E8E0(float *, int);
@@ -501,7 +501,7 @@ extern int createParticleEffect(void *, void *, void *, float, float, float, flo
 extern void clearEffectArgs(int *);
 extern int numWaterPools, numShallowWaterAreas, waterSplashEmitter;
 extern int lbl_8055CAC8, lbl_8055CAD0, lbl_8055CAD8;
-extern float lbl_8056464C, lbl_80564654, waterOne, lbl_8056465C, floatMinusOne;
+extern float lbl_8056464C, lbl_80564654, waterOne, waterHalf, floatMinusOne;
 #pragma push
 #pragma small_data off
 extern unsigned char lbl_8034968C[], lbl_80349698[];
@@ -799,7 +799,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     extern char lbl_80349560[];
     extern void *fn_802CAC28(int, int);
     extern void createPuddleEntry(float *, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
-    extern float waterZero, waterOne, lbl_8056465C, lbl_80564678;
+    extern float waterZero, waterOne, waterHalf, lbl_80564678;
     int dimX, dimY, twice, initId, data, end;
     float sqX0, sqX1, sqY0, sqY1, rootX, rootY, ySquared;
     unsigned char flag0, flag1;
@@ -848,8 +848,8 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     f4 = f5 * stepY;
     f3 = f0 * stepY;
     f1 = f2 + f0;
-    f1 = lbl_8056465C * f1;
-    f0 = f11 + (lbl_8056465C * (rx + f5));
+    f1 = waterHalf * f1;
+    f0 = f11 + (waterHalf * (rx + f5));
     f8 = f9 + f1;
     init0 = *(float *)arg1;
     a08 = *(float *)((char *)arg1 + 8);
@@ -890,7 +890,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     *(void **)((char *)arg0 + 0x74) = fn_802CAC28(arg3, 0);
 
     f12 = *(float *)((char *)arg2 + 0xC);
-    f7 = lbl_8056465C;
+    f7 = waterHalf;
     f11 = waterZero;
     f10 = *(float *)((char *)arg2 + 0x10);
     f2 = f12 * f7;
@@ -1127,7 +1127,7 @@ extern void fn_8029E130(void *, float *, float *, float);
 #pragma processor 750
 #pragma scheduling invalid_target
 void fn_8029DA24(void *arg0, float *arg1, int x, int z) {
-    extern float waterZero, waterOne, lbl_8056465C, lbl_8056468C;
+    extern float waterZero, waterOne, waterHalf, lbl_8056468C;
     extern void PSVECNormalize(float *, float *);
     int width;
 
@@ -1168,8 +1168,8 @@ calculate:
         east = ((short *) heights)[base + 1];
         south = ((short *) heights)[x + (z + 1) * width];
         west = ((short *) heights)[base - 1];
-        dz = lbl_8056465C * (float)(west - east);
-        dx = lbl_8056465C * (float)(north - south);
+        dz = waterHalf * (float)(west - east);
+        dx = waterHalf * (float)(north - south);
         nx = lbl_8056468C * dz;
         nz = lbl_8056468C * dx;
         arg1[0] = nx * *(float *)((char *)arg0 + 0x44) + nz * *(float *)((char *)arg0 + 0x4C);
@@ -1187,7 +1187,7 @@ extern float lbl_80564690;
 #pragma scheduling on
 void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     extern double mslSqrt(float);
-    extern float waterOne, lbl_8056465C, lbl_8056468C;
+    extern float waterOne, waterHalf, lbl_8056468C;
     extern void PSVECNormalize(float *, float *);
     char *p = (char *)arg0;
     float *out = (float *)arg1;
@@ -1213,9 +1213,9 @@ void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     PSVECNormalize(proj, proj);
     ysq = waterOne + proj[1];
     len = (float)mslSqrt(ysq * ysq + (proj[0] * proj[0] + proj[2] * proj[2]));
-    scale = lbl_8056465C / len;
-    out[4] = lbl_8056465C + proj[0] * scale;
-    out[5] = lbl_8056465C + proj[2] * scale;
+    scale = waterHalf / len;
+    out[4] = waterHalf + proj[0] * scale;
+    out[5] = waterHalf + proj[2] * scale;
     lo = *(unsigned char *)(p + 0x30);
     hi = *(unsigned char *)(p + 0x31);
     *(int *)(out + 3) = *(int *)(p + 0x2C) |
@@ -1347,7 +1347,7 @@ void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3)
   data[index] = cvt;
 }
 int WaterPool_ContainsPoint(void *arg0, void *arg1) {
-    extern float lbl_805646A0, lbl_8056465C, floatZeroPointOne;
+    extern float lbl_805646A0, waterHalf, floatZeroPointOne;
     struct Delta { float x, z; };
     volatile struct Delta delta;
     float x, z, u, v, upper;
@@ -1364,13 +1364,13 @@ int WaterPool_ContainsPoint(void *arg0, void *arg1) {
 
     delta.x = x;
     delta.z = z;
-    if (u >= lbl_8056465C - s_floatEpsilon &&
+    if (u >= waterHalf - s_floatEpsilon &&
         u <= upper + s_floatEpsilon)
         test = 1;
     if (test) {
         float upper2 = (float)*(int *)((char *)arg0 + 0x10) - lbl_805646A0;
         test = 0;
-        if (v >= lbl_8056465C - s_floatEpsilon &&
+        if (v >= waterHalf - s_floatEpsilon &&
             v <= upper2 + s_floatEpsilon)
             test = 1;
         if (test) inside = 1;
@@ -1386,7 +1386,7 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  extern float randFloatBetween(float,float);
  extern void fn_8028E584(int,float *,float *);
  float origin[3], outpos[3], outvel[3], delta[2], direction[2], hit[2], perpendicular[2];
- extern float waterZero,floatZeroPointOne,lbl_80564640,lbl_8056464C,waterOne,lbl_8056465C,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
+ extern float waterZero,floatZeroPointOne,lbl_80564640,lbl_8056464C,waterOne,waterHalf,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
  float cap, lift;
  float height, reach, length, inv, scale, x, z, vertical;
  int iz, count, ix, i;
@@ -1447,7 +1447,7 @@ extern int WaterPool_ContainsPoint();
 extern float waterZero;
 extern float floatZeroPointOne;
 extern float waterOne;
-extern float lbl_8056465C;
+extern float waterHalf;
 extern float floatMinusOne;
 extern float lbl_80564664;
 extern float floatFive;
@@ -1518,7 +1518,7 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
   s.sp1C = temp_f1 + f[11];
   if (WaterPool_ContainsPoint((void *) unused, &s.sp14))
   {
-    s.sp18 += lbl_8056465C;
+    s.sp18 += waterHalf;
     if ((*((float *) m)) > waterZero)
     {
       var_f1 = waterOne;
@@ -1568,7 +1568,7 @@ void *fn_8029E754(void *arg0, void *arg1, int arg2) {
     y = in[1];
     z = in[2];
     half = waterZero;
-    scale = lbl_8056465C;
+    scale = waterHalf;
     u[0] = in[3];
     u[1] = waterZero;
     u[2] = in[4];
@@ -1623,7 +1623,7 @@ extern int beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void updateDrawListActiveFlag(int, unsigned int, float, float, float, float, float);
-extern float waterOne, lbl_8056465C;
+extern float waterOne, waterHalf;
 #pragma push
 #pragma scheduling 603
 void fn_8029E8E0(float *arg0, int arg1) {
@@ -1648,7 +1648,7 @@ void fn_8029E8E0(float *arg0, int arg1) {
         cz = center.z;
         cy = center.y;
         cx = center.x;
-        f31 = lbl_8056465C;
+        f31 = waterHalf;
         do {
             diff.y = arg0[1] - cy;
             diff.x = arg0[0] - cz;
@@ -1904,7 +1904,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
   splash.worldZ = worldZCopy + pose[11];
   if (isPointInWaterArea(area, &splash.worldX))
   {
-    splash.worldY += lbl_8056465C;
+    splash.worldY += waterHalf;
     if ((*((float *) contactPoint)) > waterZero)
     {
       sideSign = waterOne;
