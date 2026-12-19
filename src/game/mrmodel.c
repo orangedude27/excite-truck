@@ -135,6 +135,9 @@ int instanceId;
     return *(int *)((char *)instances + (instanceId << 4) + 4);
 }
 #pragma scheduling invalid_target
+/* Link one display entry into displayNode's chain: take the next record from the
+ * gDisplayEntryPool pool, fill it with the group's surface id, status, transform and
+ * (when the group keeps caller ids) the entry id, then push it on the node's list. */
 void MRModel_LinkDisplayEntry(void *a, void *b, int x, int y, signed char z) {
     struct DisplayEntry *entry;
     if (gDisplayEntryPool[0] < gDisplayEntryPool[1]) {
