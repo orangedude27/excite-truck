@@ -28628,7 +28628,7 @@ s32 AXFXReverbHiInit(void* arg0) {
 }
 
 /* Shut down the exponential reverb effect fx and report success. */
-s32 fn_8009BF98(AXFX_REVERBHI_EXP_VIEW* fx) {
+s32 AXFXReverbHiExpShutdownCb(AXFX_REVERBHI_EXP_VIEW* fx) {
     AXFXReverbHiExpShutdown(fx);
     return 1;
 }
