@@ -109,7 +109,7 @@ extern int Abend_Log(const char *, ...);
 extern char *strchr(const char *, int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern int stricmp(const char *, const char *);
-extern char lbl_8055C504, lbl_8055C50C;
+extern char s_valExtension, lbl_8055C50C;
 #pragma push
 #pragma cplusplus on
 extern "C" void loadJumpCamCircles(void) {
@@ -151,7 +151,7 @@ extern "C" void loadJumpCamCircles(void) {
         strncpy(name, dot, 11);
         dot = strchr(name, '.');
         if (dot) *dot = iteratorOrZero;
-        gameStrcat(name, (const char *)&lbl_8055C504);
+        gameStrcat(name, (const char *)&s_valExtension);
         if (!isResourceRegistered(name)) {
             Abend_Log(sErrOpen, name);
             return;
