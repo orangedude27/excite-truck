@@ -124,7 +124,7 @@ extern s32 sPlayerCount;
 #define gNumPlayers sPlayerCount
 extern f32 lbl_805629CC;
 extern u8* getRegisteredObject(s32);
-extern Vec lbl_80438268;
+extern Vec sDebugRefPosition;
 extern Vec sDebugPosSlot;
 extern char consoleLine[256];
 extern f32 sSavedFov;
@@ -1768,11 +1768,11 @@ void fn_801C6CB4(void) {
 }
 
 #pragma inline off
-/* Debug text entry callback: appends the nearest registered-object index for the debug reference position (lbl_80438268) to consoleLine using the "%s %d" format. */ void showNearestObjectIndex(void) {
+/* Debug text entry callback: appends the nearest registered-object index for the debug reference position (sDebugRefPosition) to consoleLine using the "%s %d" format. */ void showNearestObjectIndex(void) {
     /* Appends the nearest-index result for the debug reference position to the debug text buffer. */
 #define debugTextBuffer consoleLine
 #define debugTextFormat lbl_8055AA4C
-#define debugRefPosition lbl_80438268
+#define debugRefPosition sDebugRefPosition
 #define Debug_FindNearestIndex findNearestObjectIndex
 
     sprintf(debugTextBuffer, debugTextFormat, debugTextBuffer, Debug_FindNearestIndex(&debugRefPosition));
@@ -2132,7 +2132,7 @@ void (*fn_801C7944(void))(void) {
 #pragma scheduling on
 void saveDebugReferencePosition(void) {
     /* Copy the debug reference position into the saved debug position slot. */
-    Vec *src = &lbl_80438268;
+    Vec *src = &sDebugRefPosition;
     Vec *dst = &savedDebugPosition;
     dst->x = src->x;
     dst->y = src->y;
@@ -2165,7 +2165,7 @@ funcptr_t fn_801C7990(void) {
 void resetDebugPosition(void) {
     /* Debug-menu item callback: reset the debug position slot to the reference position,
      * clear the position flag, pick the idle menu action and re-enable the debug menu. */
-    Vec *debugRef = &lbl_80438268;
+    Vec *debugRef = &sDebugRefPosition;
     Vec *posSlot = &sDebugPosSlot;
 
     posSlot->x = debugRef->x;
@@ -2185,7 +2185,7 @@ extern Vec lbl_80438498;
 extern char lbl_8055E83D;
 /* Debug-menu item: reset the menu position to the reference position, clear text-entry state, select the idle action, then enable the nearest-index debug menu. */ void resetMenuPositionAndEnableDebugMenu(void) {
     #define sMenuPosition     lbl_80438498
-    #define debugRefPosition  lbl_80438268
+    #define debugRefPosition  sDebugRefPosition
     #define enterDebugMenuMode enableNearestIndexDebugMenu
     /* Reset the debug menu position to the reference position, clear text-entry
      * state, select the idle menu action, then enter debug menu mode. */
@@ -2444,7 +2444,7 @@ extern void resetDebugMenuState(void);
 void fn_801C819C(void) {
     /* Debug-menu callback: copy the debug reference position's x/z into the
      * AI-think interlude position, then enter debug menu mode. */
-#define debugRefPosition lbl_80438268
+#define debugRefPosition sDebugRefPosition
 #define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeX = debugRefPosition.x;
     sInterludeZ = debugRefPosition.z;
