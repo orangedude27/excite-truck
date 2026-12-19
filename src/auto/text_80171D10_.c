@@ -2301,7 +2301,7 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
 }
 
 extern void *getRegisteredObject();
-extern float lbl_80561AF0;
+extern float fltAheadScale;
 extern float lbl_80561AF4;
 extern void *getRegisteredObject(int);
 #pragma scheduling on
@@ -2313,7 +2313,7 @@ int getCarAheadTargetMarker(void *unused, float *arg0, float *arg1, int arg2, vo
   Vec3f v;
   p = (float *) getRegisteredObject(arg2);
   first = p[0x54 / 4];
-  s = lbl_80561AF0;
+  s = fltAheadScale;
   v.a[0] = (first * s) + p[0x60 / 4];
   v.a[1] = (p[0x58 / 4] * s) + p[0x64 / 4];
   v.a[2] = (p[0x5C / 4] * s) + p[0x68 / 4];
@@ -2504,7 +2504,7 @@ void fn_80176040(char *self, int a, int b)
   extern float lbl_80561AC0;
   extern float lbl_80561A44;
   extern float lbl_80561A54;
-  extern float lbl_80561AF0;
+  extern float fltAheadScale;
   extern float fltMinDist;
   extern float fltOne;
   extern float lbl_80561B10;
@@ -2606,9 +2606,9 @@ void fn_80176040(char *self, int a, int b)
       {
         *((float *) (o + 0x190)) = getGameElapsedSeconds(o + 0x18C);
         p = (char *) getRegisteredObject(a);
-        sp8[0] = (*((float *) (p + 0x60))) + ((*((float *) (p + 0x54))) * lbl_80561AF0);
-        sp8[1] = (*((float *) (p + 0x64))) + ((*((float *) (p + 0x58))) * lbl_80561AF0);
-        sp8[2] = (*((float *) (p + 0x68))) + ((*((float *) (p + 0x5C))) * lbl_80561AF0);
+        sp8[0] = (*((float *) (p + 0x60))) + ((*((float *) (p + 0x54))) * fltAheadScale);
+        sp8[1] = (*((float *) (p + 0x64))) + ((*((float *) (p + 0x58))) * fltAheadScale);
+        sp8[2] = (*((float *) (p + 0x68))) + ((*((float *) (p + 0x5C))) * fltAheadScale);
         q = (char *) getRegisteredObject(c);
         sp14[0] = sp8[0] - (*((float *) (q + 0x60)));
         sp14[1] = sp8[1] - (*((float *) (q + 0x64)));
