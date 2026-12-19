@@ -269,7 +269,7 @@ void reportCardCheckFailures(void) {
 extern char gSdCardPresent, lbl_8055D2A4;
 #pragma push
 #pragma scheduling invalid_target
-void fn_802E9E54(unsigned char *dst, const unsigned char *src, int count) {
+void copyAsciiSongName(unsigned char *dst, const unsigned char *src, int count) {
     while (count > 1 && (signed char)*src != 0) {
         if (*src < 0x80) {
             *dst++ = *src++;
@@ -457,7 +457,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
                     if (strlen(findData + 0x22D) < 0x208 && strlen((char *)dirPath) < 0x200) {
                         strncpy(destEntry + 0x200, findData + 0x22D, 0x207);
                         destEntry[0x407] = 0;
-                        fn_802E9E54((unsigned char *)(destEntry + 0x408), (unsigned char *)entryName, 0x208);
+                        copyAsciiSongName((unsigned char *)(destEntry + 0x408), (unsigned char *)entryName, 0x208);
                         strncpy(destEntry, (char *)dirPath, 0x1FF);
                         destEntry[0x1FF] = 0;
                         songCount++;
