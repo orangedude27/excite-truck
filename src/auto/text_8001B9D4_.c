@@ -21,7 +21,7 @@ extern void *gStatConfigManager;
 extern u32 packEntryRef(u32, u32, u32);
 extern void finalizeInContext(s32);
 
-extern void fn_8001C714(void);
+extern void getStatTypeDisplayName(void);
 
 /* A ranking table entry's packed word (packEntryRef) taken apart by decodeEntryRef:
  * which entry of the game's data table (getVehicleByIndex, 0xA8 stride) the record
@@ -189,7 +189,7 @@ void getStatTypeName(void) {
     /* Tail-call the handler that returns the localized display name of the current
      * stat type: it reads the message key from the current stat-type info entry
      * (getStatTypeInfo) and resolves it through the locale message table (getLocalizedText). */
-    fn_8001C714();
+    getStatTypeDisplayName();
 }
 
 extern s32 formatOptionValue();
@@ -788,7 +788,7 @@ found:
 typedef s32 *(*StatTypeGetter)(void);
 /* Pass the message-pointer field (+8) of the stat-type entry returned by
  * getStatTypeInfo to the message mapper getLocalizedText. */
-void fn_8001C714(void) {
+void getStatTypeDisplayName(void) {
     getLocalizedText(*(s32 *)((u8 *)((StatTypeGetter)getStatTypeInfo)() + 8));
 }
 
