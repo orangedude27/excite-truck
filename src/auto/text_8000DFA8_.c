@@ -1795,8 +1795,8 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
  * the text strings queued in the font object and empties its own.  Neither reads a
  * real argument: r3 only travels from the caller through the flush into the drawer,
  * which is why decompilers show one as the other's argument. */
-void flushQueuedDrawing(void *arg0) {
-    flushQueuedQuads(arg0);
+/* Draw everything queued this frame: replay the buffered gradient quads, then the queued text strings. */ void flushQueuedDrawing(void *frameBase) {
+    flushQueuedQuads(frameBase);
     flushTextQueue();
 }
 
