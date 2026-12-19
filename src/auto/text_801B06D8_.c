@@ -219,8 +219,10 @@ u32 fn_801B08E8(u32 basePos, u32 targetPos, s32 wrapSpan) {
 }
 #pragma dont_inline reset
 
+#pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" void fn_801B08FC(void *arg0, void *arg1)
 {
   typedef struct 
@@ -271,14 +273,14 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
       if ((*((s32 *) (n + 0x10))) == 0)
       {
         Ent *tbl = (Ent *) sDeityUpdateQueue;
-        u32 cnt = (u32) sDeityUpdateQueue[0x10];
+        s32 cnt = sDeityUpdateQueue[0x10];
         f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) / 16.0f);
-        if (cnt < 8)
+        if ((u32) cnt < 8)
         {
           Ent tmp;
           tmp.id = cur;
           tmp.key = key;
-          for (i = 0; i < ((s32) cnt); i++)
+          for (i = 0; i < cnt; i++)
           {
             if (tbl[i].key > key)
             {
@@ -289,7 +291,8 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
           {
             Ent *p = (0, &((Ent *) sDeityUpdateQueue)[i]);
             memmove(p + 1, p, (cnt - i) * 8);
-            *p = tmp;
+            p->id = tmp.id;
+            p->key = tmp.key;
           }
           sDeityUpdateQueue[0x10]++;
         }
@@ -306,8 +309,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
   *((s32 *) (((u8 *) self) + 0x64)) = 0;
   *((s32 *) (((u8 *) self) + 4)) &= ~4;
 }
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
+#pragma pop
 
 void fn_801B0B8C(void *obj) {
     /* Reset this object's +0x2C flag to 0 and its +0x30 value to the -1.0 default. */
@@ -786,7 +788,7 @@ void updateWrongWayFlag(void *vehicle) {
     setFlagBits((s32 *)((u8 *)veh + 4), 4, wrongWay);
 }
 #pragma scheduling invalid_target
-void fn_801B157C(void *state, s32 eventId) {
+void resetProgressEntry(void *state, s32 eventId) {
     struct Progress {
         u8 unk0[0x2C];
         u8 active;
@@ -834,7 +836,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
         virtual void complete(s32, s32);
     };
     u8 *state = (u8 *)arg0;
-    register s32 copied;
+    s32 copied;
     s32 one;
     s32 resource;
     s32 count;
@@ -867,7 +869,8 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                 if (count == (s32)sDeitySlotCutoff + 1)
                     lbl_8055E698 = 1;
             }
-            *(s32 *)(state + 0x68) = copied = *(s32 *)(state + 0x14);
+            copied = *(s32 *)(state + 0x14);
+            *(s32 *)(state + 0x68) = copied;
             if (copied == (s32)sDeitySlotCutoff + 1) {
                 Abend_Log(lbl_80335AD8, *(s32 *)(state + 0x60), farg0);
                 one = 1;
@@ -889,7 +892,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                         Abend_Log(lbl_80335B04);
                         for (i = 0, offset = 0; i < (s32)sDeitySlotCount; i++, offset += 0x80) {
                             u8 *base = (u8 *)sDeitySlotTable;
-                            *(base + offset + 0x78) = one;
+                            *((base + 0x78) + (offset)) = one;
                         }
                     }
                 }
@@ -1728,7 +1731,7 @@ extern "C" void fn_801B265C(void) {
         virtual void v6();
     };
     s32 order[8];
-    register s32 j;
+    u32 j;
     s32 i;
     register f32 temp_f31;
 
@@ -1810,9 +1813,9 @@ extern "C" void fn_801B2910(void) {
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         ((Obj *)((u8 *)sDeitySlotTable + j))->v0();
     }
-    for (s32 m = 0; m < (s32)sDeitySlotCount; m++) {
-        u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (m << 7) + 8) - 1;
-        sDeitySlotOrderTable[idx] = m;
+    for (s32 k = 0; k < (s32)sDeitySlotCount; k++) {
+        u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (k << 7) + 8) - 1;
+        sDeitySlotOrderTable[idx] = k;
     }
     if (sSubtaskManager != 0) {
         ((Obj *)sSubtaskManager)->v7();
@@ -2093,8 +2096,8 @@ f32 fn_801B2F90(s32 arg0, s32 arg1) {
     }
     difference = (*(s32 *)((u8 *)first + 0x14) -
                   *(s32 *)((u8 *)second + 0x14)) -
-                 ((u32)*(u32 *)((u8 *)first + 0x74) <
-                  (u32)*(u32 *)((u8 *)second + 0x74));
+                 (s32)((u32)*(u32 *)((u8 *)first + 0x74) <
+                       (u32)*(u32 *)((u8 *)second + 0x74));
     if (difference != 0)
         return lbl_8056261C * (f32)difference;
     {
