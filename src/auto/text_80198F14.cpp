@@ -90,7 +90,7 @@ public:
 #pragma opt_tail_call on
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern f32 lbl_805622DC;
-extern f32 lbl_805622E8;
+extern f32 fltHalf;
 extern f32 s_floatOne;
 extern f32 s_floatZero;
 extern f32 lbl_8056231C, lbl_80562320, lbl_80562324, lbl_80562328, lbl_80562330, lbl_805622D4, lbl_8056232C, lbl_805622D8;
@@ -271,7 +271,7 @@ void fn_8019F1A4(void) __attribute__((noreturn));
 extern "C" s32 fn_80128668(void);
 extern "C" void fn_801A5C4C(void*, u32 = 0);
 extern "C" void velocityAtPoint(s32, Vec*, s32);
-extern f32 s_floatZero, lbl_805622E4, lbl_805622E8;
+extern f32 s_floatZero, lbl_805622E4, fltHalf;
 extern "C" f32 PSVECMag(const Vec*);
 #pragma dont_inline on
 /* Deleting destructor for PSGame::SoundTable::CategoryMgr: clear the first word, and free when shouldDelete > 0. */
@@ -541,7 +541,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
 /* Compute the clamped tangential slip velocity at a contact, used to drive friction between the two touching shapes. */ extern "C" void computeContactSlip(Vec* out, s32 contactPoint, Vec* normal, void* shapeA, void* shapeB, f32 scale) {
     #define kZero      s_floatZero /* 0.0f */
     #define kSlipScale lbl_805622E4 /* -1000.0f */
-    #define kHalf      lbl_805622E8 /* 0.5f */
+    #define kHalf      fltHalf /* 0.5f */
     /* The two shapes of a contact, as fn_80199894 hands them over. */
     struct Collider {
         u8  pad00[0x04];
@@ -590,7 +590,7 @@ extern "C" void fn_80199870(void* car, u32 key = 0) {
 }
 #pragma dont_inline reset
 
-extern f32 s_floatZero, lbl_805622D4, lbl_805622DC, s_floatOne, lbl_805622E8, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
+extern f32 s_floatZero, lbl_805622D4, lbl_805622DC, s_floatOne, fltHalf, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
 extern f32 getLfoWaveVelocityScale(void*);
 extern void **getArenaMaster();
 extern void cutTreeOnHit(void**, s32);
@@ -816,7 +816,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
   {
     var_f1 = lbl_805622FC;
   }
-  temp_f5 = lbl_805622E8 * var_f1;
+  temp_f5 = fltHalf * var_f1;
   temp_f4_2 = (*((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 0))) * temp_f5;
   temp_f3 = (*((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 4))) * temp_f5;
   sp[58] = s_floatZero;
@@ -931,7 +931,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
     temp_f1_4 = temp_f3_3 + (*((f32 *) (((u8 *) arg1) + 0x14)));
     sp[25] = temp_f4_3;
     sp[26] = temp_f2_6;
-    temp_f28 = lbl_805622E8 * temp_f1_4;
+    temp_f28 = fltHalf * temp_f1_4;
     sp[27] = sp[63] + (temp_f7 * temp_f0_5);
     var_f1_2 = PSVECMag((const Vec *) ((f32 *) (&sp[25])));
     temp_cr0_gt = var_f1_2 > lbl_80562308;
@@ -2102,9 +2102,9 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
         mid.x = aPos.x + bPos.x;
         mid.y = aPos.y + bPos.y;
         mid.z = aPos.z + bPos.z;
-        mid.x *= lbl_805622E8;
-        mid.y *= lbl_805622E8;
-        mid.z *= lbl_805622E8;
+        mid.x *= fltHalf;
+        mid.y *= fltHalf;
+        mid.z *= fltHalf;
         d.x = mid.x - aPos.x;
         d.y = mid.y - aPos.y;
         d.z = mid.z - aPos.z;
@@ -2171,9 +2171,9 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
         center.x = p.x + q.x;
         center.y = p.y + q.y;
         center.z = p.z + q.z;
-        center.x *= lbl_805622E8;
-        center.y *= lbl_805622E8;
-        center.z *= lbl_805622E8;
+        center.x *= fltHalf;
+        center.y *= fltHalf;
+        center.z *= fltHalf;
         normal.x = delta.x * scale;
         normal.y = delta.y * scale;
         normal.z = delta.z * scale;
@@ -2282,7 +2282,7 @@ extern "C" f32 fn_8019DDEC(void *obj) {
     return *(f32*)((u8*)obj + 0x24) + *(f32*)((u8*)obj + 0x28);
 }
 
-extern f32 lbl_805622E8;
+extern f32 fltHalf;
 extern f32 fltTwo;
 extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
 extern f32 lbl_80562350;
@@ -2313,7 +2313,7 @@ extern "C" s32 intersectRaySphere(const f32 *arg0, const f32 *arg1, f32 *arg2, f
     t = valueSq - lbl_80562350 * (dot2 - radiusSq);
     if (t > lbl_80562354) {
         mag = (f32)mslSqrt(t);
-        scale = lbl_805622E8 * (-val - mag);
+        scale = fltHalf * (-val - mag);
         if (scale >= s_floatZero && scale < *arg2) {
             *arg2 = scale;
             arg3[0] = delta[0] + arg1[0] * scale;
@@ -3345,7 +3345,7 @@ extern "C" void fn_8019F780(void *arg0) {
         y = (*(f32 *)(self + 0x50) - *(f32 *)(self + 0x38)) + *(f32 *)(self + 0x24);
         velocityAtPoint((s32)body, &a, (s32)(self + 0x34));
         t = lbl_8056238C * sCurrentGameTime;
-        s = (f32)sin((f64)(f32)fn_8002EFB4(*(f32 *)(self + 0x34) + t * lbl_805622E8, lbl_80562390));
+        s = (f32)sin((f64)(f32)fn_8002EFB4(*(f32 *)(self + 0x34) + t * fltHalf, lbl_80562390));
         y += lbl_80562398 * (s_floatOne + s);
         if (y > s_floatZero) {
             f32 r = *(f32 *)(self + 0x24);
@@ -3562,7 +3562,7 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
 /* Store an effect in the manager, dispatch its setup callback, and expand the bounding radius. */
 extern "C" void addCollisionGroupChild(void* group, void* shape) {
     extern f32 PSVECMag(const Vec*);
-    extern f32 lbl_805622E8;
+    extern f32 fltHalf;
     struct EffectArg {
         u8 pad[0x24];
         f32 radius;
@@ -3592,7 +3592,7 @@ extern "C" void addCollisionGroupChild(void* group, void* shape) {
     ((Dispatch*)*(void**)((u8*)group + (*(s32*)((u8*)group + 0x174) << 2) + 0x24))->Call(*(s32*)((u8*)group + 0x20), record);
     f32 length = PSVECMag(&effect->position);
     f32 value = length + effect->radius;
-    value = lbl_805622E8 + value;
+    value = fltHalf + value;
     if (value > *(f32*)((u8*)group + 0x178)) {
         *(f32*)((u8*)group + 0x178) = value;
         *(f32*)((u8*)group + 0x170) = value;
