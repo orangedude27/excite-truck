@@ -619,15 +619,15 @@ void fn_800060B4(void) {
 }
 
 extern f32 lbl_80560138;
-void resetSoundParams(void *state) {
+/* Reset a sound parameter block: clear the byte flag at +0x14 and default the five float fields at +4..+0x18 to -1.0. */ void resetSoundParams(void *params) {
     // Reset a parameter block: clear the byte flag at +0x14 and default the five float fields at +4..+0x18 to -1.0 (lbl_80560138).
     float defaultValue = lbl_80560138;
-    *(u8 *)((u8 *)state + 0x14) = 0;
-    *(float *)((u8 *)state + 4) = defaultValue;
-    *(float *)((u8 *)state + 8) = defaultValue;
-    *(float *)((u8 *)state + 0xC) = defaultValue;
-    *(float *)((u8 *)state + 0x10) = defaultValue;
-    *(float *)((u8 *)state + 0x18) = defaultValue;
+    *(u8 *)((u8 *)params + 0x14) = 0;
+    *(float *)((u8 *)params + 4) = defaultValue;
+    *(float *)((u8 *)params + 8) = defaultValue;
+    *(float *)((u8 *)params + 0xC) = defaultValue;
+    *(float *)((u8 *)params + 0x10) = defaultValue;
+    *(float *)((u8 *)params + 0x18) = defaultValue;
 }
 
 /* No-op companion hook to setDspSoundMode (sound-mode DSP init); reserved callback
