@@ -13,7 +13,7 @@ extern void scaleClipPlanes(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern int beginMeshPassMode3(int, int, float);
 extern void drawSkidMarksForHandler(int);
-extern void fn_801E58FC(void);
+extern void endMeshPassMode3(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_reapplyProjection(void);
 extern float s_floatEpsilon[];
@@ -89,7 +89,7 @@ void fn_8028CF50(void) {
                 DrawList_ResetAndBeginMode2(skidDef[0]);
                 if (beginMeshPassMode3(skidDef[6], 4, widthScale * GetPlayerSpeed(-1)) != 0) {
                     drawSkidMarksForHandler(defIndex);
-                    fn_801E58FC();
+                    endMeshPassMode3();
                 }
                 DrawList_RestoreNormalMode();
             }

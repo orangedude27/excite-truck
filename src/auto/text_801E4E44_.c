@@ -354,7 +354,7 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
 #pragma pop
 /* End the current mesh pass: flush/compact the vertex and index buffers
  * (flushMeshBatch) and reset the mesh mode (batchDrawMode) to 0 (idle). */
-void fn_801E58FC(void) {
+void endMeshPassMode3(void) {
     flushMeshBatch();
     batchDrawMode = 0;
 }
