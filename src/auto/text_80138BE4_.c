@@ -19,7 +19,7 @@ typedef struct MotionPair {
     /* 0x0C */ Motion1D target;
 } MotionPair;
 
-#define motion_is_zero fn_80138BFC /* |x| <= 10 * 2^-24 */
+#define motion_is_zero motionIsZero /* |x| <= 10 * 2^-24 */
 #define opposite_signs fn_80138BE4 /* arg0 * arg1 < 0 */
 #define motion_sqrt    mslSqrt /* MSL sqrt() */
 
@@ -44,7 +44,7 @@ int fn_80138BE4(float a, float b) {
 #pragma dont_inline on
 /* Near-zero test for the motion-crossing solver (motion_is_zero): true when
  * |value| is within the small tolerance 10 * s_floatEpsilon[0]. */
-int fn_80138BFC(float value) {
+int motionIsZero(float value) {
     return (float)__fabs((double)value) <= lbl_805613BC * s_floatEpsilon[0];
 }
 #pragma dont_inline reset
