@@ -4,7 +4,7 @@
 extern char lbl_8055F458[4];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055F460;
-void fn_80265DA0(void)
+void initStaticDtorRecordHighWord(void)
 {
     /* Static initializer: register lbl_8055F458 as a static-destructor record,
        then set the adjacent large-float sentinel (lbl_8055F460) to 0x7f000000. */
@@ -13,5 +13,5 @@ void fn_80265DA0(void)
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80265DA0_0)(void) = fn_80265DA0;
+__declspec(section ".ctors") void (* const _ctor_fn_80265DA0_0)(void) = initStaticDtorRecordHighWord;
 #pragma force_active reset
