@@ -638,11 +638,11 @@ extern void addOffsetVector(void *, void *);
 /* Returns the 4-byte type tag (four-character code) at offset +0x18 of `obj`, which callers compare against tags such as 'SPHR'. */
 long fn_801C00F0(void *obj) { return *(long *)((char *)obj + 0x18); }
 
-long getPanelChildByIndex(void *obj, long index) {
+long getPanelChildByIndex(void *panel, long index) {
     // Bounds-checked lookup of an entry in the pointer array embedded at +0x14 of obj (its length is at +0x24);
     // returns 0 when index is out of range.
-    if (index >= 0 && index < *(long *)((char *)obj + 0x24))
-        return *(long *)((char *)obj + index * 4 + 0x14);
+    if (index >= 0 && index < *(long *)((char *)panel + 0x24))
+        return *(long *)((char *)panel + index * 4 + 0x14);
     return 0;
 }
 
