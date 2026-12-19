@@ -113,7 +113,7 @@ void __AXDSPInitCallback_801AFC38(void);
 void destroyVehiclePools(void);
 extern float sDirtyTruckParams[];
 extern float normalTruckParams[];
-extern float lbl_80434950[];
+extern float alternateTruckParams[];
 extern float gCarTable[];
 extern unsigned char gLfoModeFlag;
 extern const float lbl_80561CC4;
@@ -319,7 +319,7 @@ float fn_80181A48(void *arg0) {
 }
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
 float fn_80181A94(void) {
-#define alternateParams lbl_80434950
+#define alternateParams alternateTruckParams
 #define normalParams    normalTruckParams
     if (gLfoModeFlag) return alternateParams[14];
     return normalParams[2];
@@ -329,7 +329,7 @@ float fn_80181A94(void) {
 
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
 float fn_80181AC0(void) {
-#define alternateParams lbl_80434950
+#define alternateParams alternateTruckParams
 #define normalParams    normalTruckParams
     if (gLfoModeFlag) return alternateParams[15];
     return normalParams[3];
