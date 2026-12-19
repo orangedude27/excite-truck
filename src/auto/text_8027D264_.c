@@ -315,7 +315,7 @@ extern "C" void getContestDisplayName(void *__restrict selection) {
 
 #pragma push
 #pragma processor 750
-extern "C" void fn_8027D7E4(const void *arg0) {
+extern "C" void getRaceEventDisplayNameForSelection(const void *arg0) {
     #define GetStateEntry getContestSlotEntry
     #define LookupEventTypeName getRaceEventDisplayName
     /* Validate the event-type id stored at +8 of the per-slot state entry
