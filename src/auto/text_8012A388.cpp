@@ -3429,7 +3429,7 @@ extern "C" void shutdownResourceSystem(void) {
         Abend_Panic(sSetsRemainLoadedMsg);
     }
 }
-extern "C" void *fn_8012C58C(void *arg0) {
+extern "C" void *getResourceNodeName(void *arg0) {
     /* Resource name for the diagnostic dump: the name recorded in the node header
      * at -8, or "res:unknown" when the tag at -4 is not the resource tag 0x4D474921. */
     void *name = (void *)&lbl_8032ABEC;

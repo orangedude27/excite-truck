@@ -1943,7 +1943,7 @@ extern void mrModelClearNameOverrides(void);
 /* Diagnostic helper: returns the resource name of the model at the given index
    (carried in the pointer-typed argument) for use in debug printf calls. */
 /* Diagnostic helper: return the resource name of the model instance at instanceId (via its group node) for debug printf calls. */ /* Diagnostic helper: return the resource name of the model instance at the given index (via its group node) for debug printf calls. */ void MRModel_GetResourceName(void* instanceId) {
-    fn_8012C58C(MRModel_GetInstanceGroupList(instanceId));
+    getResourceNodeName(MRModel_GetInstanceGroupList(instanceId));
 }
 
 /* Tail-call thunk: branches to StackAlloc_queueVec3, the stack-allocator helper that
