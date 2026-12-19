@@ -159,13 +159,9 @@ void fn_8028EE1C(void *);
 void resetEffectPlayback(int);
 float getGameTimeSeconds(void);
 void initEffectsSystem(void) {
-#define initEffectEmitters initEffectEmitterLists
-#define gEffectsReady      sEffectsReady
     /* Initialise the effect emitter lists, then flag the effect system as ready. */
-    initEffectEmitters();
-    gEffectsReady = 1;
-#undef gEffectsReady
-#undef initEffectEmitters
+    initEffectEmitterLists();
+    sEffectsReady = 1;
 }
 
 /* RealName: commitPrimaryEmitter (commit current item from primary list) */
