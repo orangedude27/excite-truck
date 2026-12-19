@@ -388,7 +388,7 @@ extern int dispatchActiveGameState(void *);
 /* Frame callback installed while a popup is showing: run the active handler
    (dispatchActiveGameState) and then draw the current popup (drawPopup).  Passing the
    handler's result on is a trampoline that keeps it live in r3. */
-void dispatchAndDrawPopup(void* unused) {
+void dispatchAndDrawPopup(void *unused) {
     drawPopup(((int (*)(void *))dispatchActiveGameState)(unused));
 }
 
