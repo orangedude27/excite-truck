@@ -346,6 +346,7 @@ u16 VFiPFPATH_GetNextCharOfPattern(struct PF_STR* p_pattern, u32 is_long_name) {
     return *sName != '\0';
 }
 
+/* Compare a 16-bit (Unicode) directory entry name with a search pattern; 0 when it matches. */
 s32 VFiPFPATH_cmpNameUni(const u16* p_name, struct PF_STR* sPattern) {
     return VFiPFPATH_MatchFileNameWithPattern((const s8*)p_name, sPattern, 1) == 0;
 }
