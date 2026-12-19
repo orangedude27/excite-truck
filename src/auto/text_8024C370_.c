@@ -118,7 +118,7 @@ __declspec(section ".sdata") extern char fmt_percent_s[];
 #pragma dont_inline on
 /* Menu "load" action: reload the save image from the memory card, then rebuild
  * the per-slot name/state arrays displayed in the menu. */
-int fn_8024C524(void) {
+int reloadSaveDataAndRefreshMenu(void) {
     memCardPreReadHook();
     loadMemCardSaveData();
     refreshIdentSlotDisplay();
@@ -231,7 +231,7 @@ extern int setActiveWindowMenuIndex();
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern void loadEnterTransition(int);
 extern void loadTransitionOut(int);
-extern int fn_8024C524(void);
+extern int reloadSaveDataAndRefreshMenu(void);
 extern int selectIdentSlotForUse(int);
 extern int lbl_802FA538[];
 extern int lbl_802FA54C[];
@@ -376,7 +376,7 @@ unsigned int fn_8024C768(void)
         break;
 
       case 4:
-        fn_8024C524();
+        reloadSaveDataAndRefreshMenu();
         break;
 
       case 5:
