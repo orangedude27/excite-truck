@@ -150,7 +150,7 @@ typedef int lbl_804B34B0_t;
     gEmitterCommitPending = 0;
 }
 #pragma pop
-extern unsigned char lbl_8055F73D;
+extern unsigned char sEffectsReady;
 extern float lbl_80564420;
 extern int lbl_8055F748;
 void fn_8028DF58(void);
@@ -160,7 +160,7 @@ void resetEffectPlayback(int);
 float getGameTimeSeconds(void);
 void fn_8028DFFC(void) {
 #define initEffectEmitters fn_8028DF58
-#define gEffectsReady      lbl_8055F73D
+#define gEffectsReady      sEffectsReady
     /* Initialise the effect emitter lists, then flag the effect system as ready. */
     initEffectEmitters();
     gEffectsReady = 1;
