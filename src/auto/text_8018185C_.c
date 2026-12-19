@@ -537,7 +537,7 @@ extern void carStateFadeColors(int, float);
 #pragma pop
 /* Global-teardown step: run the (currently empty) reset hook, clear the
  * DSP-init flag, and free the physics allocation pools. */
-void teardownAudioAndPhysics(void) {
+/* Global-teardown step: run the (currently empty) reset hook, clear the DSP-init flag, and free the physics allocation pools. */ void teardownAudioAndPhysics(void) {
     resetHookNoop();
     __AXDSPInitCallback_801AFC38();
     destroyVehiclePools();
