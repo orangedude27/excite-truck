@@ -13,16 +13,10 @@ void initRaceResultModule(void);
 DECL_SECTION(".ctors$00") funcptr_t D_802ED23C = initRaceResultModule;
 
 void initRaceResultModule(void) {
-#define RegisterStaticDtor fn_8000D838
-#define s_dtorRecord       gRaceResultDtorRecord
-#define s_stateWord        gRaceResultStateWord
     /* C++ static initializer (its .ctors entry is at 0x802ED23C) of the module
      * whose code starts at fn_801AE600: chain this module's static-destructor
      * record onto the global list, then set the module's state word to the
      * 0xFFFF0000 "nothing set yet" sentinel. */
-    RegisterStaticDtor(&s_dtorRecord);
-    s_stateWord = 0xFFFF0000;
-#undef s_stateWord
-#undef s_dtorRecord
-#undef RegisterStaticDtor
+    linkStaticDtorRecord(&gRaceResultDtorRecord);
+    gRaceResultStateWord = 0xFFFF0000;
 }
