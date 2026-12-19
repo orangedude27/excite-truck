@@ -24450,9 +24450,9 @@ void RFCOMM_ParNegReq(void *mcb, s32 dlci, s32 mtu) {
 }
 
 // RFCOMM Port Parameter Negotiation indication: send a PN response when the control block is in state 5.
-void rfcommParNegRsp(void *p_mcb, u16 dlci, u16 mtu, u16 cl, u16 k, u16 a5, u16 a6) {
-    if (*((u8 *)p_mcb + 0x6C) == 5)
-        rfc_send_pn(p_mcb, dlci, 0, mtu, cl, k);
+/* rfcommParNegRsp (SDK RFCOMM_ParNegRsp): send a PN response (rfc_send_pn, is_command=FALSE) for dlci only while the multiplexer is in state 5 (RFC_MX_STATE_CONNECTED, +0x6C); a5/a6 are dump artifacts, callers pass 5 args. */ void rfcommParNegRsp(void *mcb, u16 dlci, u16 mtu, u16 cl, u16 k, u16 a5, u16 a6) {
+    if (*((u8 *)mcb + 0x6C) == 5)
+        rfc_send_pn(mcb, dlci, 0, mtu, cl, k);
 }
 
 void RFCOMM_PortNegReq(void *mcb, u8 dlci, void *pars) {
