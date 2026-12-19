@@ -738,21 +738,21 @@ u32 multiplyDivide(s32, s32, s32);
  * manager base from the node pointer (mgr = node - 0x340), read the last tick stored at
  * mgr+0x33C, and return ~lastTick when it differs from the current tick, else 0. The
  * offset/base temporaries keep the compiler's addi/subf/subf base-recovery idiom. */
-s32 binkTickCheck(s32 node, s32 tickCount) {
+/* Tick-listener check callback for the Bink manager: returns ~lastTick (its reschedule priority) when the tick count differs from the one stored at mgr+0x33C, else 0. */ s32 binkTickCheck(s32 tickNode, s32 currentTick) {
     register s32 offset;
     register s32 mgr;
     s32 lastTick;
-    s32 inverted;
-    s32 diffMask;
-    s32 difference;
-    offset = node + 0x340;
-    offset -= node;
-    mgr = node - offset;
+    s32 notLastTick;
+    s32 changedMask;
+    s32 tickDelta;
+    offset = tickNode + 0x340;
+    offset -= tickNode;
+    mgr = tickNode - offset;
     lastTick = *(s32*)(mgr + 0x33C);
-    difference = (lastTick - tickCount) | (tickCount - lastTick);
-    diffMask = difference >> 31;
-    inverted = -1 - lastTick;
-    return inverted & diffMask;
+    tickDelta = (lastTick - currentTick) | (currentTick - lastTick);
+    changedMask = tickDelta >> 31;
+    notLastTick = -1 - lastTick;
+    return notLastTick & changedMask;
 }
 #pragma opt_propagation reset
 /* Tick-list "finish" callback for the audio stream manager, registered by
