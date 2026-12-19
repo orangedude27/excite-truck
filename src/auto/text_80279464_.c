@@ -7,11 +7,11 @@ void resetRaceEventBootstrap(void* unused) {
     clearCarSetupTweakTable(resetAllCarTableRecords(unused));
 }
 
-extern void* fn_80279D3C(void*);
+extern void* alarmHandlerFirstStage(void*);
 extern void fn_802793AC(void*);
 void runAlarmHandlerStages(void* alarm) {
-    /* Alarm callback: run the fn_80279D3C and fn_802793AC handlers (both currently no-ops). */
-    fn_802793AC(fn_80279D3C(alarm));
+    /* Alarm callback: run the alarmHandlerFirstStage and fn_802793AC handlers (both currently no-ops). */
+    fn_802793AC(alarmHandlerFirstStage(alarm));
 }
 
 extern void *getSceneState(void);

@@ -35,7 +35,7 @@ void resetAllCarTableRecords(void) {
 }
 
 /* No-op second-stage alarm handler: invoked by the alarm callback runAlarmHandlerStages
- * with the result of fn_80279D3C; this build leaves it empty. */
+ * with the result of alarmHandlerFirstStage; this build leaves it empty. */
 void fn_802793AC(void) {}
 #pragma push
 #pragma scheduling invalid_target

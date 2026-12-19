@@ -86,7 +86,7 @@ void clearCarSetupTweakTable(void) {
 
 /* No-op first-stage alarm handler: the alarm callback runAlarmHandlerStages forwards its
  * result to fn_802793AC; both stages are empty in this build. */
-void fn_80279D3C(void) {
+void alarmHandlerFirstStage(void) {
 }
 
 extern float lbl_80564108,lbl_8056410C,lbl_80564110,lbl_80564114,lbl_80564118,lbl_80564124,lbl_80564128,lbl_8056412C,lbl_80564130,lbl_80564134,lbl_80564138,lbl_8056413C,lbl_80564140,lbl_80564144,lbl_80564148,lbl_8056414C,lbl_80564150,lbl_80564154,lbl_80564158,lbl_8056415C,lbl_80564160,lbl_80564164,lbl_80564168,lbl_8056416C,lbl_80564170,lbl_80564174,lbl_80564178,lbl_8056417C,lbl_80564180,lbl_80564184,lbl_80564188,lbl_8056418C,lbl_80564190,lbl_80564194;
