@@ -41,18 +41,18 @@ extern int MRModel_GetBoundingBox(void *, float *, float *, float *, float *, fl
 #pragma scheduling invalid_target
 extern float lbl_80562CF0;
 extern void PSVECCrossProduct(const float *, const float *, float *);
-#pragma scheduling on
-void fn_801E3640(void *arg0, float *arg1)
+#pragma push
+#pragma scheduling 603
+void fn_801E3640(const float *arg0, float *arg1)
 {
   float basis[3];
-  float x = *((float *) arg0);
-  float y = *((float *) (((char *) arg0) + 4));
-  float z = *((float *) (((char *) arg0) + 8));
-  float *temp;
-  arg1[8] = z;
-  arg1[7] = y;
+  float x = arg0[0];
+  float y = arg0[1];
+  float z = arg0[2];
   arg1[6] = x;
-  if ((__fabs(x) < lbl_80562CF0) && (((0, __fabs(z))) < lbl_80562CF0))
+  arg1[7] = y;
+  arg1[8] = z;
+  if (((float) __fabs(x) < lbl_80562CF0) && ((float) __fabs(z) < lbl_80562CF0))
   {
     basis[0] = lbl_80562CF4;
     basis[1] = lbl_80562CF4;
@@ -64,10 +64,10 @@ void fn_801E3640(void *arg0, float *arg1)
     basis[1] = lbl_80562CF8;
     basis[2] = lbl_80562CF4;
   }
-  temp = arg1 + 6;
-  PSVECCrossProduct(basis, temp, arg1);
+  PSVECCrossProduct(basis, arg1 + 6, arg1);
   PSVECCrossProduct(arg1 + 6, arg1, arg1 + 3);
 }
+#pragma pop
 /* Halve the red, green and blue bytes of a packed 0xAARRGGBB colour, passing the alpha byte through. */
 #pragma push
 #pragma dont_inline on
@@ -248,12 +248,8 @@ void initWhiteTextureAndSphereModel(void) {
 
 /* Release the white_zr.tex texture and sphere.mod model handles cached by initWhiteTextureAndSphereModel. */
 void releaseWhiteTextureAndSphereModel(void) {
-#define s_whiteTex    gWhiteTextureId
-#define s_sphereModel gSphereModel
-    releaseTextureRef(s_whiteTex);
-    MRModel_ReleaseModel(s_sphereModel);
-#undef s_sphereModel
-#undef s_whiteTex
+    releaseTextureRef(gWhiteTextureId);
+    MRModel_ReleaseModel(gSphereModel);
 }
 
 #pragma push
@@ -324,12 +320,12 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     result = fn_801E36F0(arg2);
     p = pts;
     for (i = 0; i < 5; i++, p++) {
-        float ax = ((float *)arg0)[0];
-        float ay = ((float *)arg0)[1];
-        float az = ((float *)arg0)[2];
+        register float ax = ((float *)arg0)[0];
+        register float ay = ((float *)arg0)[1];
+        register float az = ((float *)arg0)[2];
         p->id = arg2;
-        p->u = lbl_80562D10 * i;
-        p->v = lbl_80562D10 * i;
+        p->u = 0.1f * i;
+        p->v = 0.1f * i;
         p->x = p->x + ax;
         p->y = p->y + ay;
         p->z = p->z + az;
