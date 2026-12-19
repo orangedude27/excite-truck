@@ -955,7 +955,7 @@ extern "C" s32 detail_OpenGroupWaveDataStream__Q36nw4hbm3snd12SoundArchiveCFUlPv
 
 /* Clear the seven consecutive 32-bit fields at +0x28..+0x40 of a sound
  * object (the embedded reader initialized during archive construction). */
-extern "C" void soundPlayerCtor(void *object) {
+/* Construct the embedded SoundPlayer: zero its seven 32-bit fields at +0x28..+0x40. */ extern "C" void soundPlayerCtor(void *object) {
     *(s32*)((u8*)object + 0x28) = 0;
     *(s32*)((u8*)object + 0x2C) = 0;
     *(s32*)((u8*)object + 0x30) = 0;
