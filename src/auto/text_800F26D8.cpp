@@ -602,12 +602,12 @@ extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
 
 /* Base sub-object constructor for a sound-archive: install the vtable at +0,
  * clear the pointer at +4, and set the two byte fields at +8 (0x2F) and +9 (0). */
-extern "C" void memorySoundArchiveBaseCtor(void *self) {
+/* Base sub-object constructor for a MemorySoundArchive: install its vtable at +0, clear the pointer at +4, and set the byte fields at +8 (0x2F) and +9 (0). */ extern "C" void memorySoundArchiveBaseCtor(void *archive) {
     extern char memorySoundArchiveBaseVt[]; /* vtable for this base sub-object */
-    *(s32 *)self = (s32)memorySoundArchiveBaseVt;
-    *(s32 *)((u8 *)self + 4) = 0;
-    *(u8 *)((u8 *)self + 8) = 0x2F;
-    *(u8 *)((u8 *)self + 9) = 0;
+    *(s32 *)archive = (s32)memorySoundArchiveBaseVt;
+    *(s32 *)((u8 *)archive + 4) = 0;
+    *(u8 *)((u8 *)archive + 8) = 0x2F;
+    *(u8 *)((u8 *)archive + 9) = 0;
 }
 
 /* CodeWarrior deleting-dtor helper for MemorySoundArchive: frees the element through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" s32 deleteMemorySoundArchiveElement(s32 element, s32 flag) {
