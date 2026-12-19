@@ -287,7 +287,7 @@ s32 ARCGetStartOffset(void *info) { return ((s32 *)info)[2]; }
 
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`.
  * Called through casts by field accessors such as getStatBaseValue / getStatBaseValueInt. */
-s32 fn_8001BC18(s32 record) { return record + 0x14; }
+s32 getStatBaseValueFieldAddr(s32 record) { return record + 0x14; }
 
 /* Address helper: returns a pointer to the field at offset +0x1C of `record`.
  * Called through casts by field accessors such as getStatCurrentValue / getStatCurrentValueInt. */
@@ -423,11 +423,11 @@ void *initRecordValueInPlace(void *recordValue, s32 context, s32 flags, s32 reco
     return recordValue;
 }
 
-s32 fn_8001BC18(s32 arg0);
+s32 getStatBaseValueFieldAddr(s32 arg0);
 #pragma dont_inline reset
 /* Read the f32 field at offset +0x14 of record via its accessor. */
 f32 getStatBaseValue(s32 record) {
-    return *(f32 *)((s32 (*)(s32))fn_8001BC18)(record);
+    return *(f32 *)((s32 (*)(s32))getStatBaseValueFieldAddr)(record);
 }
 
 /* Read the float field at offset 0x1C of a resource record, via its
@@ -516,8 +516,8 @@ void *initRecordValueInPlaceCopy(void *recordValue, s32 context, s32 flags) {
 #pragma dont_inline on
 typedef s32 (*ValueGetter)(void);
 s32 getStatBaseValueInt(void) {
-    // Call the pointer-returning helper (fn_8001BC18) and read the s32 it points at.
-    return *(s32 *)((ValueGetter)fn_8001BC18)();
+    // Call the pointer-returning helper (getStatBaseValueFieldAddr) and read the s32 it points at.
+    return *(s32 *)((ValueGetter)getStatBaseValueFieldAddr)();
 }
 
 /* Read the 32-bit field at offset 0x1C of the surrounding object: the getter
