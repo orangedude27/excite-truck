@@ -243,7 +243,7 @@ s32 getCarMgrEntry(s32 index) {
 #pragma push
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void updateCarRecordLiveState(s32 arg0, const void *arg1) {
+/* Refresh CarMgr record recordIndex from one car's live state for this frame (the 0x38 bytes copied into the record at +0x0C) and point the place table at the record: slots[rank - 1] = recordIndex, rank clamped to entryCount - 1. */ extern "C" void updateCarRecordLiveState(s32 recordIndex, const void *frameData) {
     struct CarLive {
         s32 f00;
         s32 f04;
@@ -260,15 +260,15 @@ extern "C" void updateCarRecordLiveState(s32 arg0, const void *arg1) {
         s32 f30;
         s32 f34;
     };
-    const struct CarLive *src = (const struct CarLive *)arg1;
-    struct CarLive *dst = (struct CarLive *)((u8 *)carMgrInfo + arg0 * 0xBC + 0x0C);
-    s32 index = src->f04 - 1;
-    s32 maxIdx;
+    const struct CarLive *src = (const struct CarLive *)frameData;
+    struct CarLive *dst = (struct CarLive *)((u8 *)carMgrInfo + recordIndex * 0xBC + 0x0C);
+    s32 place = src->f04 - 1;
+    s32 lastPlace;
     *dst = *src;
-    if (index < 0) index = *(s32 *)((u8 *)carMgrInfo + 0x5E0) - 1;
-    maxIdx = *(s32 *)((u8 *)carMgrInfo + 0x5E0) - 1;
-    if (maxIdx < index) index = maxIdx;
-    *(s32 *)((u8 *)carMgrInfo + (index << 2) + 0x5E8) = arg0;
+    if (place < 0) place = *(s32 *)((u8 *)carMgrInfo + 0x5E0) - 1;
+    lastPlace = *(s32 *)((u8 *)carMgrInfo + 0x5E0) - 1;
+    if (lastPlace < place) place = lastPlace;
+    *(s32 *)((u8 *)carMgrInfo + (place << 2) + 0x5E8) = recordIndex;
 }
 #pragma pop
 /* CarMgr::info: give record `index` the car type `carType` and say whether that
