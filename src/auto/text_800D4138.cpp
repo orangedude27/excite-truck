@@ -1,5 +1,31 @@
   #include <types.h>
 #include "revolution/OS/OSFastCast.h"
+/* Quarantine dead out-of-range copies (everything below the five linked
+ * functions at .text 0x800D4138-0x800D445C) so they cannot multiply-define
+ * symbols against the linked donor objects; the stub satisfies the dead
+ * onEvent copy's startLeftEvent free-function reference. */
+#define SetResource lytAnimSetResource_quarantine
+#define Bind lytAnimBind_quarantine
+#define Animate lytAnimAnimate_quarantine
+#define Warning dbWarning_quarantine
+#define Console_GetTotalLines dbConsoleGetTotalLines_quarantine
+#define startLeftEvent homeButtonStartLeftEvent_quarantine
+#define getPaneNo homeButtonGetPaneNo_quarantine
+#define calc_battery homeButtonCalcBattery_quarantine
+#define updateTrigPane homeButtonUpdateTrigPane_quarantine
+#define onEvent homeButtonEventHandlerOnEvent_quarantine
+#define do_calc groupAnmDoCalc_quarantine
+#define calc frameCalc_quarantine
+#define init guiManagerInit_quarantine
+#define addComponent guiManagerAddComponent_quarantine
+#define update guiManagerUpdate_quarantine
+#define PaneManager guiPaneManager_quarantine
+#define setAllBoundingBoxComponentTriggerTarget setAllBoundingBoxTriggerTarget_quarantine
+#define wpadConnectCallback controllerWpadConnectCallback_quarantine
+#define clearCallback controllerClearCallback_quarantine
+#define isPlayingSoundId controllerIsPlayingSoundId_quarantine
+static void hbmStartLeftEvent_quarantine(const char *name) { (void)name; }
+#define startLeftEvent__Q210homebutton10HomeButtonFPCc hbmStartLeftEvent_quarantine
 extern "C" {
 __declspec(section ".sdata") extern u8 lbl_805591F8[];
 /* 12.20 fixed-point multiply. */
