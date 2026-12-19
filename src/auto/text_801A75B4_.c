@@ -1201,7 +1201,7 @@ int isControlValuePressed(void) {
 #pragma dont_inline reset
 #pragma pop
 #define SUPPORTED_TYPE_MASK 0x2D /* bit (type-1) set for each supported binding/subobject type: 1, 3, 4, 6 */
-int isSupportedBindingType(unsigned int *type) {
+/* Return 1 if the 1-based input/subobject type at `type` is one of the supported types selected by SUPPORTED_TYPE_MASK; 0 otherwise. */ int isSupportedBindingType(unsigned int *type) {
     /* Return 1 if the 1-based input/subobject type at `type` is one of the
      * supported types selected by SUPPORTED_TYPE_MASK; 0 otherwise. */
     unsigned int typeIndex = *type - 1;
