@@ -4831,7 +4831,7 @@ extern "C" s32 hitTestSliderWidget(void *, s32, s32);
 #pragma scheduling on
 #pragma opt_common_subs on
 #pragma opt_lifetimes off
-extern "C" void handleSliderDrag(void *arg0, s32 arg1, s32 arg2) {
+/* Slider drag handler: while dragging over the track, map the cursor's X to the nearest of stepCount discrete positions between minValue and maxValue (0.005f rounds the step index), clamp to the range, and write the bound value. */ extern "C" void handleSliderDrag(void *slider, s32 cursorX, s32 cursorY) {
     register s32 temp_r3;
     register s32 temp_r4;
     register s32 temp_r5;
@@ -4842,31 +4842,31 @@ extern "C" void handleSliderDrag(void *arg0, s32 arg1, s32 arg2) {
     f32 fraction;
     f32 result;
 
-    if (*(u8 *)((u8 *)arg0 + 0x244) == 0) {
+    if (*(u8 *)((u8 *)slider + 0x244) == 0) {
         return;
     }
-    if (hitTestSliderWidget(arg0, arg1, arg2) == 0) {
+    if (hitTestSliderWidget(slider, cursorX, cursorY) == 0) {
         return;
     }
-    temp_r5 = *(s32 *)((u8 *)arg0 + 0x254);
-    temp_r4 = *(s32 *)((u8 *)arg0 + 0x26C);
-    temp_r3 = *(s32 *)((u8 *)arg0 + 0x264);
+    temp_r5 = *(s32 *)((u8 *)slider + 0x254);
+    temp_r4 = *(s32 *)((u8 *)slider + 0x26C);
+    temp_r3 = *(s32 *)((u8 *)slider + 0x264);
     temp_r6 = temp_r5 - 1;
     span = temp_r4 - temp_r4 / temp_r5;
-    temp_r3 = arg1 - temp_r3;
-    dist = ((f32)temp_r3 * (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248))) / (f32)span;
-    fraction = ((f32)temp_r6 * (*(f32 *)((u8 *)arg0 + 0x248) + dist - *(f32 *)((u8 *)arg0 + 0x248))) /
-               (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248));
+    temp_r3 = cursorX - temp_r3;
+    dist = ((f32)temp_r3 * (*(f32 *)((u8 *)slider + 0x24C) - *(f32 *)((u8 *)slider + 0x248))) / (f32)span;
+    fraction = ((f32)temp_r6 * (*(f32 *)((u8 *)slider + 0x248) + dist - *(f32 *)((u8 *)slider + 0x248))) /
+               (*(f32 *)((u8 *)slider + 0x24C) - *(f32 *)((u8 *)slider + 0x248));
     step = (s32)(lbl_80563518 + fraction);
-    result = *(f32 *)((u8 *)arg0 + 0x248) +
-             (((f32)step * (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248))) / (f32)temp_r6);
-    if (result < *(f32 *)((u8 *)arg0 + 0x248)) {
-        result = *(f32 *)((u8 *)arg0 + 0x248);
+    result = *(f32 *)((u8 *)slider + 0x248) +
+             (((f32)step * (*(f32 *)((u8 *)slider + 0x24C) - *(f32 *)((u8 *)slider + 0x248))) / (f32)temp_r6);
+    if (result < *(f32 *)((u8 *)slider + 0x248)) {
+        result = *(f32 *)((u8 *)slider + 0x248);
     }
-    if (result > *(f32 *)((u8 *)arg0 + 0x24C)) {
-        result = *(f32 *)((u8 *)arg0 + 0x24C);
+    if (result > *(f32 *)((u8 *)slider + 0x24C)) {
+        result = *(f32 *)((u8 *)slider + 0x24C);
     }
-    **(f32 **)((u8 *)arg0 + 0x250) = result;
+    **(f32 **)((u8 *)slider + 0x250) = result;
 }
 #pragma pop
 /* Hit test of the horizontal slider: 1 when the cursor position (x, y) lies
