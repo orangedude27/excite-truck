@@ -804,7 +804,7 @@ extern void fn_800111A4(void *, s32, s32, s32, s32, f32);
 extern void updateSpeedAndBoostGauges(void *);
 extern void drawCarProgressBars(void *);
 extern void fn_8001A1F4(s32, f32, f32, f32, f32);
-extern void fn_8001DF84(s32);
+extern void applyOverheatHudOverlay(s32);
 extern s32 getOrdinalText(s32);
 extern s32 fn_80144F2C(void);
 extern void *getArenaMaster(void);
@@ -898,7 +898,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 }
                 if (*(u32 *)((u8 *)gSession->app + 0x4) & 0x80000) {
                     fn_80015F30(overlay);
-                    fn_8001DF84(gSession->racerIndex);
+                    applyOverheatHudOverlay(gSession->racerIndex);
                 }
             }
             if (gSession->hudMask & HUD_PLACE) {
@@ -1430,6 +1430,8 @@ extern void gameToScreenPosition(f32*,f32*,s32,f32,f32);
 #pragma processor 750
 #pragma scheduling on
 extern "C" void fn_80015F30(void* arg0) {
+char *__repair_addr;
+
  struct Desc { s32 a; f32 x,y; s32 d; f32 w,h; s32 g,k; };
  struct Copy { s32 a,x,y,d; f32 w; s32 h,g,k; };
  class Obj { public:
@@ -1446,7 +1448,9 @@ extern "C" void fn_80015F30(void* arg0) {
  high=0.785398185f;
  void* mgr=*(void**)((u8*)lbl_8055D350+0x2c);
  f32 speed=*(f32*)((u8*)lbl_8055D350+0x10);
- value=*(f32*)((u8*)mgr+0x2a8);
+__repair_addr = (char *)((u8*)mgr+0x2a8);
+
+ value=*(f32*)(__repair_addr);
  s32 positive=(f32)((f64(*)(void*,f32,f64))fn_8002EFB4)(mgr,speed,period)>0.5f;
  s32 flag=0;
  void* obj;
@@ -1484,8 +1488,8 @@ extern "C" void fn_80015F30(void* arg0) {
  }
  obj=*(void**)((u8*)arg0+0x50);
  Copy* src=(Copy*)((Obj*)obj)->get(base+0x258);
- if(src) {
- copy.a=src->a; copy.x=src->x; copy.y=src->y; copy.d=src->d;
+ if(src) { s32 __rise;
+ copy.a=src->a; __rise = src->d; copy.x=src->x; copy.y=src->y; copy.d=__rise;
  copy.w=src->w; copy.h=src->h; copy.g=src->g; copy.k=src->k;
  if(flag) copy.g=0x80FFFF00;
  ((void(*)(void*))drawEntryText)(&copy);

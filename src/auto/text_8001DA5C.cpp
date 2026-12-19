@@ -265,7 +265,7 @@ extern "C" void fn_8001DF04(void) {
 // Invalid-target scheduling reuses r5 for the object base before passing the zero argument.
 #pragma scheduling invalid_target
 /* Refresh the overheat HUD overlay for the given racer (its virtual apply method). */
-extern "C" void fn_8001DF84(s32 playerIndex) {
+extern "C" void applyOverheatHudOverlay(s32 playerIndex) {
     void *overlay = hudOverlays[OVERLAY_OVERHEAT];
     ((CollisionEntry *)overlay)->apply(playerIndex, 0);
 }
