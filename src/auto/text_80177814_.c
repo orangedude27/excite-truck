@@ -1602,17 +1602,11 @@ void endReplayPlayback(void);
 void resumeStatManager(void);
 void disableArenaEvent(void);
 void stopReplayPlayback(void) {
-#define EndReplayPlayback endReplayPlayback
-#define ResumeStatManager resumeStatManager
-#define ClearReplayFlag   disableArenaEvent
     /* End cutscene replay playback: post the end message and clear the
-     * in-playback flag, resume the stat manager, then clear the replay flag. */
-    EndReplayPlayback();
-    ResumeStatManager();
-    ClearReplayFlag();
-#undef EndReplayPlayback
-#undef ResumeStatManager
-#undef ClearReplayFlag
+     * in-playback flag, resume the stat manager, then disable the arena event. */
+    endReplayPlayback();
+    resumeStatManager();
+    disableArenaEvent();
 }
 
 /* Register vehicle in the global object table (registeredObjects) at objIndex. Player/racer
