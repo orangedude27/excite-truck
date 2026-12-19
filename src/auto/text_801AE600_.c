@@ -87,7 +87,7 @@ int isFlagBitSet(int arg0);
 #pragma dont_inline on
 /* True for competitor id 0x50, the one racer the end-of-race tables keep lap
    times for: createRaceResultTables gives that competitor a CarLapTable slot and
-   reportLapCompetitorPlacing looks its placing up.  (Not renameable yet: keep isLapTrackedCompetitor.) */
+       reportLapCompetitorPlacing looks its placing up. */
 int isLapTrackedCompetitor(int competitorId) {
     return competitorId == 0x50;
 }
