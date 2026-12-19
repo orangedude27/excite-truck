@@ -404,32 +404,32 @@ extern void fn_801E53A8(void *, void *, void *, int, float);
 #pragma scheduling invalid_target
 #pragma fp_contract on
 #pragma use_lmw_stmw off
-void drawSkidMarksForHandler(int arg0) {
-    register int outerOffset;
-    register int offset;
-    register int *table;
-    register int outer;
+/* Emit the pending skid-mark segments of every slot for the terrain handler at handlerIndex: each slot's 0xC-byte group gives a run of 0x28-byte items fed to fn_801E53A8 with its live flag and normalized alpha. */ void drawSkidMarksForHandler(int handlerIndex) {
+    register int slotOffset;
+    register int itemOffset;
+    register int *handler;
+    register int slotIndex;
     register int *group;
-    register int inner;
+    register int itemIndex;
     register int *item;
 
-    table = (int *)((char *)&sSkidHandlers + arg0 * 0x1C);
-    outer = 0;
-    outerOffset = 0;
-    while (outer < sSkidSlotCount) {
-        group = (int *)((char *)table[5] + outerOffset);
-        inner = 0;
-        offset = 0;
-        while (inner < group[1]) {
-            item = (int *)((char *)group[0] + offset);
+    handler = (int *)((char *)&sSkidHandlers + handlerIndex * 0x1C);
+    slotIndex = 0;
+    slotOffset = 0;
+    while (slotIndex < sSkidSlotCount) {
+        group = (int *)((char *)handler[5] + slotOffset);
+        itemIndex = 0;
+        itemOffset = 0;
+        while (itemIndex < group[1]) {
+            item = (int *)((char *)group[0] + itemOffset);
             fn_801E53A8(item, (char *)item + 0xC, (char *)item + 0x18,
                         *((unsigned char *)item + 0x26) != 0,
                         (1.0f / 65280.0f) * (float)*(unsigned short *)((char *)item + 0x24));
-            offset += 0x28;
-            inner++;
+            itemOffset += 0x28;
+            itemIndex++;
         }
-        outerOffset += 0xC;
-        outer++;
+        slotOffset += 0xC;
+        slotIndex++;
     }
 }
 
