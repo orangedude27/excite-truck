@@ -297,7 +297,7 @@ void fn_8018C50C(void) {
 }
 
 /* No-op stub (empty function). */
-void fn_8018C510(void) {
+void resetHookNoop(void) {
 }
 
 extern float gBodyPartDefs[16];

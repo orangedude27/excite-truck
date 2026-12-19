@@ -108,7 +108,7 @@ extern int carEntryArray, gCarStateRecords;
 extern float lbl_80561CD0, lbl_80561D54, lbl_80561D58;
 extern char lbl_803325E8[];
 
-void fn_8018C510(void);
+void resetHookNoop(void);
 void __AXDSPInitCallback_801AFC38(void);
 void destroyVehiclePools(void);
 extern float sDirtyTruckParams[];
@@ -538,7 +538,7 @@ extern void carStateFadeColors(int, float);
 /* Global-teardown step: run the (currently empty) reset hook, clear the
  * DSP-init flag, and free the physics allocation pools. */
 void teardownAudioAndPhysics(void) {
-    fn_8018C510();
+    resetHookNoop();
     __AXDSPInitCallback_801AFC38();
     destroyVehiclePools();
 }
