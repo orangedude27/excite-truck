@@ -2063,7 +2063,7 @@ void fn_80069FE8(void)
     extern u8 wudDownloadData[];
     extern u32 wudDownloadHeader;
     extern u32 wudDownloadTotal;
-    extern void fn_8006AED4(s32);
+    extern void WUDiStartDownloadCallback(s32);
     extern tBTM_STATUS fn_8007A2C8(u16 *);
     u8 *base = wudCB;
     u8 *strings = lbl_803130C8;
@@ -2112,7 +2112,7 @@ void fn_80069FE8(void)
                 second = (second << 8) + byte;
                 wudDownloadHeader = first;
                 wudDownloadTotal = second;
-                BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_8055DC38, (tBTM_VSC_CMPL_CB *)fn_8006AED4);
+                BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_8055DC38, (tBTM_VSC_CMPL_CB *)WUDiStartDownloadCallback);
             } else {
                 wudInitSub();
             }
@@ -2665,7 +2665,7 @@ extern u32 wudDownloadTotal;
 extern u8 wudDownloadData[];
 extern void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *);
 #pragma unroll 8
-void fn_8006AED4(s32 arg0) {
+void WUDiStartDownloadCallback(s32 arg0) {
     u8 packet[0x100];
     struct { s32 length; s32 i; } L;
     u32 header;
