@@ -370,15 +370,15 @@ void fn_8022DC20(IndexSelector *selector) {
 
 #pragma dont_inline on
 // Wraps the index at +0xC into [0, count) by subtracting the count at +0x10.
-void setSelectorIndexWrapped(void *obj, int index) {
+/* Set the IndexSelector's index to `index`, wrapping into [0, count) by repeated subtraction. */ void setSelectorIndexWrapped(void *selector, int index) {
     int count;
-    *(int *)((char *)obj + 0xC) = index;
+    *(int *)((char *)selector + 0xC) = index;
     goto check;
 loop:
-    *(int *)((char *)obj + 0xC) -= count;
+    *(int *)((char *)selector + 0xC) -= count;
 check:
-    count = *(int *)((char *)obj + 0x10);
-    if (*(int *)((char *)obj + 0xC) >= count) goto loop;
+    count = *(int *)((char *)selector + 0x10);
+    if (*(int *)((char *)selector + 0xC) >= count) goto loop;
 }
 #pragma dont_inline off
 
