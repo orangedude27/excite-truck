@@ -31,14 +31,10 @@ float getActiveTimeSeconds(void) {
 /* Timer auto-reset: rebase the accumulated time base to the current millisecond
  * count and refresh timing state (called when float precision is running out). */
 void initTimer(void) {
-#define GetCurrentTimeMs KERNEL_GetTimeMs
-#define timeBase gTimerBaseMs
-#define UpdateTimerState updateTimerState
-    timeBase = GetCurrentTimeMs();
-    UpdateTimerState();
-#undef GetCurrentTimeMs
-#undef timeBase
-#undef UpdateTimerState
+    /* Timer auto-reset: rebase the accumulated time base to the current millisecond
+     * count and refresh timing state (called when float precision is running out). */
+    gTimerBaseMs = KERNEL_GetTimeMs();
+    updateTimerState();
 }
 
 /* Pause the timer: set the paused flag so elapsed time stops accumulating. */
