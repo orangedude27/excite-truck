@@ -550,6 +550,7 @@ TexCoordGen* Material::GetTexCoordGenAry() {
     return detail::ConvertOffsToPtr<TexCoordGen>(mpGXMem, CalcOffsetTexCoordGenAry(mGXMemCap));
 }
 
+/* Returns the material's array of channel controls (ChanCtrl), converted from the offset stored in its GX memory block. */
 const ChanCtrl* Material::GetChanCtrlAry() const {
     return detail::ConvertOffsToPtr<ChanCtrl>(mpGXMem, CalcOffsetChanCtrlAry(mGXMemCap));
 }
