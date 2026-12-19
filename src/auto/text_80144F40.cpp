@@ -2387,7 +2387,7 @@ done:
     return;
 }
 #pragma dont_inline reset
-extern "C" void pushScreenOffset(void *out, f32 deltaX, f32 deltaY) {
+/* Save the current screen-space origin (sScreenOriginX/Y) as two floats at out, then shift the origin by (deltaX, deltaY) — paired with popScreenOffset. */ extern "C" void pushScreenOffset(void *out, f32 deltaX, f32 deltaY) {
     // Copies the current screen-space origin (sScreenOriginX/sScreenOriginY, the 2D translation added by the
     // screen-coordinate helpers gameXToScreenX/gameYToScreenY) into out as two consecutive floats, then advances it by the delta.
     *(f32 *)out = sScreenOriginX;
