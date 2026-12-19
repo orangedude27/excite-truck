@@ -2881,7 +2881,7 @@ typedef struct MenuValueItem {
    codes with a 0x100 base (see the TEXT_KEY_* enum further down this file);
    Return and Escape keep their plain codes. */
 /* The screen's "move the selection to the neighbouring item" helpers:
-   fn_80217EC0(screen, axis, direction) for each of the four arrows. */
+   moveMenuSelection(screen, axis, direction) for each of the four arrows. */
 #define MoveSelectionLeft fn_802180B0
 #define MoveSelectionRight fn_802180BC
 #define MoveSelectionUp fn_802180C8

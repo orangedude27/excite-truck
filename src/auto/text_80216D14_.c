@@ -877,7 +877,7 @@ first_test:
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void fn_80217EC0(void *arg0, int arg1, int arg2) {
+void moveMenuSelection(void *arg0, int arg1, int arg2) {
     register int currentX;
     register int currentY;
     register char *entry;
@@ -969,19 +969,19 @@ loop_test:
 
 #pragma pop
 /* Move the menu selection to the neighbouring item on the left (MoveSelectionLeft):
- * ask fn_80217EC0 to pick the next X-axis candidate in that direction. */
-void fn_802180B0(void *screen) { fn_80217EC0(screen, 1, 0); }
+ * ask moveMenuSelection to pick the next X-axis candidate in that direction. */
+void fn_802180B0(void *screen) { moveMenuSelection(screen, 1, 0); }
 
 /* Move the menu selection to the neighbouring item on the right (MoveSelectionRight):
- * ask fn_80217EC0 to pick the next X-axis candidate in that direction. */
-void fn_802180BC(void *screen) { fn_80217EC0(screen, 1, 1); }
+ * ask moveMenuSelection to pick the next X-axis candidate in that direction. */
+void fn_802180BC(void *screen) { moveMenuSelection(screen, 1, 1); }
 
-/* MoveSelectionUp: ask fn_80217EC0 to pick the nearest eligible item above the
+/* MoveSelectionUp: ask moveMenuSelection to pick the nearest eligible item above the
  * current one (Y axis, negative direction). */
-void fn_802180C8(void *screen) { fn_80217EC0(screen, 0, 0); }
+void fn_802180C8(void *screen) { moveMenuSelection(screen, 0, 0); }
 
 /* Move the menu selection to the nearest eligible item above the current one. */
-void fn_802180D4(void *menu) { fn_80217EC0(menu, 0, 1); }
+void fn_802180D4(void *menu) { moveMenuSelection(menu, 0, 1); }
 
 /* Sets the current menu selection to the key of the (key,value) pair at `index` in the sorted table at +0x4A0 (count at +0x494); logs and returns if the index is out of range. */ void setUiMenuIndex(void *menu, int index) {
     /* Sets the current menu selection to the key of the (key,value) pair at
