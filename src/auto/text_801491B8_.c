@@ -1060,7 +1060,7 @@ extern s32 getGameFlowState(void);
 extern f32 getGlobalTimeScale(void);
 extern f32 sOneScale;
 extern f32 sTimerStep;
-extern void fn_8001DFF0(void);
+extern void hideOutOfTimeOverlay(void);
 extern u32 updateTargetScorePanel(s32, void *, void *, s32);
 extern unsigned long lbl_80559E94;
 /* Advance the object's +0x8 float timer by sTimerStep, scaled by getGlobalTimeScale() when the game-flow state is 2, otherwise by sOneScale. */ void advanceScaledTimer(void *owner) {
@@ -1776,7 +1776,7 @@ void fn_8014D6EC(void *racer) {
     if (((u8 *)racer)[0xA0] == 0) {
         return;
     }
-    fn_8001DFF0();
+    hideOutOfTimeOverlay();
 }
 
 #pragma cplusplus on
