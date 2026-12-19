@@ -5,7 +5,7 @@ extern char lbl_8055FC08[4];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055FC10;
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
-void fn_802C5364(void)
+void initStaticRecordSentinel(void)
 {
 #define s_initRecord lbl_8055FC08
 #define s_value      lbl_8055FC10
@@ -16,5 +16,5 @@ void fn_802C5364(void)
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802C5364_0)(void) = fn_802C5364;
+__declspec(section ".ctors") void (* const _ctor_fn_802C5364_0)(void) = initStaticRecordSentinel;
 #pragma force_active reset
