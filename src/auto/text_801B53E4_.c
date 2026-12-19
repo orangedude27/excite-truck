@@ -42,7 +42,7 @@ struct BpxObject {
 
 extern f32 lbl_80562690;
 extern f32 sObjectBoxMargin;
-extern f32 lbl_805626A4;
+extern f32 sWorldBoxMin;
 extern f32 lbl_805626A8;
 extern f32 lbl_80435EB8[4];
 extern void quadTreeAddObject(void *, s32, void *, s32, f32, f32, f32, f32, f32, f32);
@@ -401,7 +401,7 @@ extern "C" void quadTreeAddObjectLinks(void *arg0, void **arg1, s32 arg2) {
         lbl_80435EB8[1] = outA[2] - base;
         lbl_80435EB8[2] = base + outB[0];
         lbl_80435EB8[3] = base + outB[2];
-        ((void (*)(void *, s32, void *, s32, f32, f32, f32, f32))quadTreeAddObject)(*item, i, arg0, 0, lbl_805626A4, lbl_805626A4, lbl_805626A8, lbl_805626A8);
+        ((void (*)(void *, s32, void *, s32, f32, f32, f32, f32))quadTreeAddObject)(*item, i, arg0, 0, sWorldBoxMin, sWorldBoxMin, lbl_805626A8, lbl_805626A8);
         item++;
     }
 }
