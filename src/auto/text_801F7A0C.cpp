@@ -731,7 +731,7 @@ extern "C" const char sAnimationTypeName[];
 #pragma small_data on
 #pragma pop
 extern "C" const f32 gZero;
-extern "C" s32 fn_801F815C(const char *typeName) {
+extern "C" s32 isSoundTypeName(const char *typeName) {
     /* Non-zero when typeName names the "sound" object type, compared case-insensitively. */
     return stricmp(typeName, lbl_8055B2C4) == 0;
 }
@@ -919,7 +919,7 @@ extern u8 sSoundDIVT[];
 #pragma scheduling invalid_target
 extern "C" void *createSoundDI(void) {
     /* Creator for "sound"-type placed objects (a row of placedObjectCreators, matched by
-     * fn_801F815C): allocate the 0x10C-byte SoundDI object, initialize it like initPlacedObject
+     * isSoundTypeName): allocate the 0x10C-byte SoundDI object, initialize it like initPlacedObject
      * (base dispatch table, default fields, 0x61-filled name/model buffers, -1 index),
      * then switch +0x108 to the sound vtable sSoundDIVT. */
     F92Obj *obj = (F92Obj *)operatorNew(0x10C, &sSoundDITag);
