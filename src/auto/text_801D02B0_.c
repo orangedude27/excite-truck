@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
   extern char lbl_8055E8C0;
-      extern char lbl_80338098[];
+      extern char sSurfaceRecTable[];
   extern char lbl_802F9940[];
 #define sSurfaceTypeTable lbl_802F9940 /* 13 {name,value} surface-type pairs */
   extern char lbl_8033819C[];
@@ -43,7 +43,6 @@ extern "C" void fn_801D02B0(void) {
         virtual void f9();
         virtual float getFloat(const char *, float);
     };
-    struct SurfTable { SurfRec recs[8]; };
     char buf[0x40];
     char *base;
     SurfRec *rec;
@@ -51,11 +50,11 @@ extern "C" void fn_801D02B0(void) {
     SurfObjV *b;
     int i;
     SurfObjV *item;
-    base = lbl_80338098;
+    base = sSurfaceRecTable;
     lbl_8055E8C0 = 1;
     a = (SurfObjV *)getValueFile(base + 0xA0);
     b = (SurfObjV *)getQuietValueFile(base + 0xB0);
-    rec = &((struct SurfTable *)base)->recs[0];
+    rec = (SurfRec *)base;
     i = 0;
     do {
         sprintf(buf, base + 0xBC, i);
@@ -92,7 +91,7 @@ void fn_801D049C(void) {
 SurfRec *fn_801D04A8(int index) {
     if (index < 0 || index >= 8)
         index = 0;
-    return &((SurfRec *)lbl_80338098)[index];
+    return &((SurfRec *)sSurfaceRecTable)[index];
 }
   
 #pragma push
