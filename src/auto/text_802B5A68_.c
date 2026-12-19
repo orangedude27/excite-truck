@@ -1760,12 +1760,12 @@ s32 rebuildDebugWaterLayerList(void) {
 
 #pragma cplusplus reset
 
-extern void lbl_8034A898(void);
+extern void sSaveRoadOpacityPanelTitle(void);
 void buildSavePanelTextEntries(void *);
 void setupBrushColumn(void);
 void setupSaveRoadOpacityDebugPanel(void) {
     /* Build the "Save Road-Opacity Map" debug panel: wire the save control, then set up the record list. */
-    buildSavePanelTextEntries(lbl_8034A898);
+    buildSavePanelTextEntries(sSaveRoadOpacityPanelTitle);
     setupBrushColumn();
 }
 
