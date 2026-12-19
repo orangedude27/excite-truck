@@ -144,7 +144,7 @@ extern "C" void notifySceneListeners(void) {
 #define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
 #define gListenerList  lbl_804B4F10 /* array of registered listener pointers */
 /* Register a shadow listener: append its pointer to the bounded listener list (max 0x40 entries). */
-void addShadowListener(int listener) {
+/* Register a shadow listener: append its pointer to the bounded listener list (max 0x40 entries). */ void addShadowListener(int listener) {
     int index = gListenerCount;
     if (index >= 0x40) return;
     gListenerList[index] = listener;
