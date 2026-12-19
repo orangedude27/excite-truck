@@ -5119,7 +5119,7 @@ void bte_hcisu_task(void) {
 extern u32 fn_8009B0E0(void);
 /* Close the registered BTE HCI transport interface (sHcisuIf) by invoking
  * its close callback, if one is registered. */
-void hcisuClose(void) {
+/* Close the registered HCI transport interface (sHcisuIf) if present. */ void hcisuClose(void) {
     if (sHcisuIf != NULL && sHcisuIf->close != NULL) {
         ((void (*)(void))sHcisuIf->close)();
     }
