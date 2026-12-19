@@ -877,6 +877,14 @@ first_test:
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
+/* Move a menu screen's selection to the nearest eligible item in one direction
+ * (the four arrow helpers fn_802180B0..fn_802180D4 call it with the axis and
+ * direction: axis != 0 means horizontal, direction != 0 means backwards).  An
+ * item is eligible when it is shown (byte +0x1A, or still fading in -- its fade
+ * at +0x20 is at least uiMenuZero) and enabled (byte +0x1B); candidates closer
+ * than 10 pixels along the axis are skipped and the rest score their distance
+ * along the axis plus 300 per pixel off it, the lowest score winning.  Its key is
+ * then written to the screen's selected key (+0x498). */
 void moveMenuSelection(void *arg0, int arg1, int arg2) {
     register int currentX;
     register int currentY;
