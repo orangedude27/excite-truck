@@ -380,7 +380,7 @@ float getCreditsClock(void) {
     return lbl_80563BF4;
 }
 
-int creditsGateIsOpen(void) {
+/* True when the credits object's gate timer (+0x18) is within float epsilon of zero. */ int creditsGateIsOpen(void) {
     extern float s_floatEpsilon[];
     /* True when the current credits object's gate field (+0x18) is within float
      * epsilon of zero (s_floatEpsilon[0] = 2^-23), i.e. the gate is open. */
@@ -467,10 +467,6 @@ void *fn_802646D0(void *arg0)
   extern int lbl_80346364[];
   extern int lbl_80346678[];
   extern char lbl_8055C490[4];
-  extern float lbl_80563BFC;
-  extern float lbl_80563C00;
-  extern float lbl_80563C04;
-  extern float lbl_80563BF0;
   extern void *ArtSetGet(const char *);
   extern void *operatorNewArray(int, void *);
   struct Desc
@@ -487,38 +483,41 @@ void *fn_802646D0(void *arg0)
   const struct Desc *src = (const struct Desc *) lbl_802FA700;
   char *p = (char *) arg0;
   int n_1;
-  int n_2;
   float min_val;
   float f_2;
-  float f_3;
   float f_4;
-  float f_5;
   float f_6;
-  float f_8;
-  float f_9;
-  float f_10;
-  float f_11;
-  float f_12;
   int d14;
   int d13;
+  int d12;
   int d11;
   int d10;
   int d9;
   int d8;
-  int d12;
   int d7;
+  int d6;
   int d5;
   int d4;
   int d3;
   int d2;
-  int d6;
-  int d0;
   int d1;
-  d0 = src->a[0]; d1 = src->a[1]; d2 = src->a[2];
-  d3 = src->a[3]; d4 = src->a[4]; d5 = src->a[5];
-  d7 = src->a[7]; d6 = src->a[6]; d8 = src->a[8];
-  d9 = src->a[9]; d10 = src->a[10]; d11 = src->a[11];
-  d13 = src->a[13]; d12 = src->a[12]; d14 = src->a[14];
+  int d0;
+
+  d0 = src->a[0];
+  d1 = src->a[1];
+  d2 = src->a[2];
+  d3 = src->a[3];
+  d4 = src->a[4];
+  d5 = src->a[5];
+  d6 = src->a[6];
+  d7 = src->a[7];
+  d8 = src->a[8];
+  d9 = src->a[9];
+  d10 = src->a[10];
+  d11 = src->a[11];
+  d12 = src->a[12];
+  d13 = src->a[13];
+  d14 = src->a[14];
   *((int *) (p + 0x14)) = 0;
   *((int **) (p + 0)) = lbl_80346678;
   *((int *) (p + 0x18)) = d0;
@@ -527,14 +526,14 @@ void *fn_802646D0(void *arg0)
   *((int *) (p + 0x24)) = d3;
   *((int *) (p + 0x28)) = d4;
   *((int *) (p + 0x2c)) = d5;
-  *((int *) (p + 0x34)) = d7;
   *((int *) (p + 0x30)) = d6;
+  *((int *) (p + 0x34)) = d7;
   *((int *) (p + 0x38)) = d8;
   *((int *) (p + 0x3c)) = d9;
   *((int *) (p + 0x40)) = d10;
   *((int *) (p + 0x44)) = d11;
-  *((int *) (p + 0x4c)) = d13;
   *((int *) (p + 0x48)) = d12;
+  *((int *) (p + 0x4c)) = d13;
   *((int *) (p + 0x50)) = d14;
   *((void **) (p + 0x54)) = ArtSetGet((const char *) d0);
   n_1 = src->a[9];
@@ -547,44 +546,47 @@ void *fn_802646D0(void *arg0)
     arr->items2 = mem;
   }
   f_2 = *((float *) (p + 0x44));
-  min_val = lbl_80563BFC;
+  min_val = 0.001f;
   f_2 = (min_val > f_2) ? min_val : f_2;
-  *((float *) (p + 0x68)) = lbl_80563C00 / f_2;
-  f_3 = *((float *) (p + 0x44));
-  min_val = lbl_80563BFC;
-  f_4 = (min_val > f_3) ? min_val : f_3;
-  *((float *) (p + 0x6c)) = lbl_80563C04 / f_4;
-  f_5 = *((float *) (p + 0x48));
-  min_val = lbl_80563BFC;
-  f_6 = (min_val > f_5) ? min_val : f_5;
+  *((float *) (p + 0x68)) = 1.0f / f_2;
+  f_2 = *((float *) (p + 0x44));
+  min_val = 0.001f;
+  f_4 = (min_val > f_2) ? min_val : f_2;
+  *((float *) (p + 0x6c)) = 255.0f / f_4;
+  f_2 = *((float *) (p + 0x48));
+  min_val = 0.001f;
+  f_6 = (min_val > f_2) ? min_val : f_2;
+  *((float *) (p + 0x70)) = 1.0f / f_6;
   *((int *) (p + 0x5c)) = 0;
-  *((float *) (p + 0x74)) = lbl_80563BF0;
-  *((float *) (p + 0x70)) = lbl_80563C00 / f_6;
-  *((struct Desc *) (p + 0x78)) = *((const struct Desc *) lbl_80346364);
-  *((void **) (p + 0xb4)) = ArtSetGet((const char *) lbl_80346364[0]);
-  n_2 = lbl_80346364[9];
+  *((float *) (p + 0x74)) = 0.0f;
+  {
+    const struct Desc *src2 = (const struct Desc *) lbl_80346364;
+    *((struct Desc *) (p + 0x78)) = *src2;
+    *((void **) (p + 0xb4)) = ArtSetGet(*((const char **) (p + 0x78)));
+    n_1 = src2->a[9];
+  }
   {
     struct SparkArray *arr = (struct SparkArray *) (p + 0xb8);
-    void *mem = operatorNewArray(n_2 * 32, lbl_8055C490);
+    void *mem = operatorNewArray(n_1 * 32, lbl_8055C490);
     arr->items = mem;
-    arr->capacity = n_2;
+    arr->capacity = n_1;
     arr->count = 0;
     arr->items2 = mem;
   }
-  f_8 = *((float *) (p + 0xa4));
-  min_val = lbl_80563BFC;
-  f_8 = (min_val > f_8) ? min_val : f_8;
-  *((float *) (p + 0xc8)) = lbl_80563C00 / f_8;
-  f_9 = *((float *) (p + 0xa4));
-  min_val = lbl_80563BFC;
-  f_10 = (min_val > f_9) ? min_val : f_9;
-  *((float *) (p + 0xcc)) = lbl_80563C04 / f_10;
-  f_11 = *((float *) (p + 0xa8));
-  min_val = lbl_80563BFC;
-  f_12 = (min_val > f_11) ? min_val : f_11;
-  *((float *) (p + 0xd4)) = lbl_80563BF0;
+  f_2 = *((float *) (p + 0xa4));
+  min_val = 0.001f;
+  f_2 = (min_val > f_2) ? min_val : f_2;
+  *((float *) (p + 0xc8)) = 1.0f / f_2;
+  f_2 = *((float *) (p + 0xa4));
+  min_val = 0.001f;
+  f_4 = (min_val > f_2) ? min_val : f_2;
+  *((float *) (p + 0xcc)) = 255.0f / f_4;
+  f_2 = *((float *) (p + 0xa8));
+  min_val = 0.001f;
+  f_6 = (min_val > f_2) ? min_val : f_2;
+  *((float *) (p + 0xd0)) = 1.0f / f_6;
   *((int *) (p + 0xbc)) = 0;
-  *((float *) (p + 0xd0)) = lbl_80563C00 / f_12;
+  *((float *) (p + 0xd4)) = 0.0f;
   gCurrentCreditsPage = arg0;
   return arg0;
 }
@@ -655,14 +657,14 @@ void* getActiveCreditsEffect(void) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-void fn_80264A5C(float farg0, float farg1) {
+extern "C" void fn_80264A5C(float farg0, float farg1) {
     extern float s_floatEpsilon[];
     extern float lbl_80563BF0;
     extern float lbl_80563C08;
     extern float lbl_80563C0C;
     extern float getFrameDeltaTime(void);
     extern void screenToCentered(float *, float *, int, int);
-    extern float fn_80129DC4(int, float, float);
+    extern float randFloatInRange(int, float, float);
     extern int randomInt(int, int);
     extern int countArtSetEntries(int);
     extern double cos(double);
@@ -690,10 +692,10 @@ void fn_80264A5C(float farg0, float farg1) {
     int temp_r5_2;
     int temp_r6;
     int temp_r6_2;
-    void *temp_r31;
-    void *temp_r31_2;
     void *temp_r30;
+    void *temp_r31;
     void *temp_r30_2;
+    void *temp_r31_2;
     if (!((float)__fabs((double)getFrameDeltaTime()) <= s_floatEpsilon[0])) {
         screenToCentered(&spC, &sp8, (int)farg0, (int)farg1);
         temp_f4 = spC + (farg0 - (float)(int)farg0);
@@ -716,12 +718,12 @@ void fn_80264A5C(float farg0, float farg1) {
             temp_r30 = (void *)((char *)temp_r6 + temp_r0);
             *(float *)((char *)temp_r6 + temp_r0) = temp_f4;
             *(float *)((char *)temp_r30 + 4) = temp_f3;
-            temp_f30 = fn_80129DC4(6, *(float *)((char *)temp_r31 + 0x1C), *(float *)((char *)temp_r31 + 0x20));
-            temp_f31 = fn_80129DC4(6, *(float *)((char *)temp_r31 + 0x24), *(float *)((char *)temp_r31 + 0x28));
+            temp_f30 = randFloatInRange(6, *(float *)((char *)temp_r31 + 0x1C), *(float *)((char *)temp_r31 + 0x20));
+            temp_f31 = randFloatInRange(6, *(float *)((char *)temp_r31 + 0x24), *(float *)((char *)temp_r31 + 0x28));
             *(float *)((char *)temp_r30 + 8) = temp_f31 * (float)cos((double)temp_f30);
             *(float *)((char *)temp_r30 + 0xC) = temp_f31 * (float)sin((double)temp_f30);
-            *(float *)((char *)temp_r30 + 0x10) = fn_80129DC4(6, 0.0f, 6.283185f);
-            *(float *)((char *)temp_r30 + 0x14) = fn_80129DC4(6, *(float *)((char *)temp_r31 + 0x34), *(float *)((char *)temp_r31 + 0x38));
+            *(float *)((char *)temp_r30 + 0x10) = randFloatInRange(6, 0.0f, 6.283185f);
+            *(float *)((char *)temp_r30 + 0x14) = randFloatInRange(6, *(float *)((char *)temp_r31 + 0x34), *(float *)((char *)temp_r31 + 0x38));
             *(float *)((char *)temp_r30 + 0x18) = *(float *)((char *)temp_r31 + 0x44);
             *(int *)((char *)temp_r30 + 0x1C) = randomInt(6, countArtSetEntries(*(int *)((char *)temp_r31 + 0x54)));
         }
@@ -742,12 +744,12 @@ void fn_80264A5C(float farg0, float farg1) {
             temp_r30_2 = (void *)((char *)temp_r6_2 + temp_r0_2);
             *(float *)((char *)temp_r6_2 + temp_r0_2) = temp_f4;
             *(float *)((char *)temp_r30_2 + 4) = temp_f2;
-            temp_f30_2 = fn_80129DC4(6, *(float *)((char *)temp_r31_2 + 0x7C), *(float *)((char *)temp_r31_2 + 0x80));
-            temp_f31_2 = fn_80129DC4(6, *(float *)((char *)temp_r31_2 + 0x84), *(float *)((char *)temp_r31_2 + 0x88));
+            temp_f30_2 = randFloatInRange(6, *(float *)((char *)temp_r31_2 + 0x7C), *(float *)((char *)temp_r31_2 + 0x80));
+            temp_f31_2 = randFloatInRange(6, *(float *)((char *)temp_r31_2 + 0x84), *(float *)((char *)temp_r31_2 + 0x88));
             *(float *)((char *)temp_r30_2 + 8) = temp_f31_2 * (float)cos((double)temp_f30_2);
             *(float *)((char *)temp_r30_2 + 0xC) = temp_f31_2 * (float)sin((double)temp_f30_2);
-            *(float *)((char *)temp_r30_2 + 0x10) = fn_80129DC4(6, 0.0f, 6.283185f);
-            *(float *)((char *)temp_r30_2 + 0x14) = fn_80129DC4(6, *(float *)((char *)temp_r31_2 + 0x94), *(float *)((char *)temp_r31_2 + 0x98));
+            *(float *)((char *)temp_r30_2 + 0x10) = randFloatInRange(6, 0.0f, 6.283185f);
+            *(float *)((char *)temp_r30_2 + 0x14) = randFloatInRange(6, *(float *)((char *)temp_r31_2 + 0x94), *(float *)((char *)temp_r31_2 + 0x98));
             *(float *)((char *)temp_r30_2 + 0x18) = *(float *)((char *)temp_r31_2 + 0xA4);
             *(int *)((char *)temp_r30_2 + 0x1C) = randomInt(6, countArtSetEntries(*(int *)((char *)temp_r31_2 + 0xB4)));
         }
