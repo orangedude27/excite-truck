@@ -129,7 +129,7 @@ char fn_80278358(void) {
 }
 
 extern char cscriptOutOfNodesWarned;
-extern const char lbl_803475D8[];
+extern const char cscriptMsgOutOfNodes[];
 extern double lbl_805640B0;
 #pragma push
 #pragma scheduling invalid_target
@@ -175,7 +175,7 @@ void captureCscriptKeyframe(const void *arg0) {
 report_once:
     if (!*(unsigned char *)&cscriptOutOfNodesWarned) {
         *(unsigned char *)&cscriptOutOfNodesWarned = 1;
-        Abend_Log(&lbl_8055C660, lbl_803475D8);
+        Abend_Log(&lbl_8055C660, cscriptMsgOutOfNodes);
     }
 }
 
