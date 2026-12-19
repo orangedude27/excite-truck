@@ -823,8 +823,6 @@ extern "C" f32 sCurrentGameTime;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-#pragma opt_propagation off
 extern "C" void fn_80156F6C(void *arg0) {
     struct Object {
         virtual ~Object();
