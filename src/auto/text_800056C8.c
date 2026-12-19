@@ -795,7 +795,7 @@ extern s32 fn_80011A5C(s32);
 extern s32 fn_801B84A4(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_80006378(s32 unused, s32 playerIndex) {
+extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
     struct Dummy {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
