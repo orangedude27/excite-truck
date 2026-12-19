@@ -273,7 +273,7 @@ extern "C" void fn_8001DF04(void) {
 #pragma scheduling invalid_target
 /* Refresh the lap-title HUD overlay for the given racer via its virtual apply. */
 /* Virtual apply: refresh the lap-title HUD overlay for one racer (no fade-in). */ extern "C" void applyLapTitleHudOverlay(s32 playerIndex) {
-    ((CollisionEntry*)hudOverlays[OVERLAY_LAP_TITLE])->apply(playerIndex, 0);
+    ((HudOverlayPane*)hudOverlays[OVERLAY_LAP_TITLE])->apply(playerIndex, 0);
 }
 #pragma scheduling on
 // Invalid-target scheduling keeps the table load ahead of the literal arguments.
