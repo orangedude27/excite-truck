@@ -537,7 +537,7 @@ extern s32 getGamePadState(void);
 extern void playUiSound(s32);
 extern void resumeTimer(void);
 extern void gxResetFrameCopyState(s32);
-extern void fn_80127A84(void *, void *, void *);
+extern void getPointerPosition(void *, void *, void *);
 extern void fn_801282E8(void);
 extern void appendUiAnimeNode(void);
 extern void updateUiGroupWidgetsAndNotify(void *);
@@ -572,7 +572,7 @@ s32 fn_802168F0(void *arg0) {
     else resumeTimer();
     gxResetFrameCopyState(0);
     *(u8 *)&lbl_8055EF98 = 1;
-    fn_80127A84(&sPointerScreenX, &sPointerScreenY, &sp8);
+    getPointerPosition(&sPointerScreenX, &sPointerScreenY, &sp8);
     prev = sPrimaryUiGroup;
     sp[0] = lbl_80563458;
     sPrimaryUiGroup = arg0;

@@ -33,7 +33,7 @@ extern unsigned char lbl_80435370[]; /* pointer state: f32 x @0, f32 y @4, butto
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
 extern double lbl_80562450;
-extern void fn_80127A84(int *, int *, unsigned int *); /* read pointer x/y and button mask */
+extern void getPointerPosition(int *, int *, unsigned int *); /* read pointer x/y and button mask */
 extern int fn_80129AE8(void *, int); /* copy controller config at index into a 0x64-byte dst */
 extern void *memset(void *, int, unsigned int);
 extern int isControlValuePressed();
@@ -187,7 +187,7 @@ extern char lbl_8055E5D4;
             controllerConfig += 0x64;
         } while (controller < 4);
     }
-    fn_80127A84(&screenX, &screenY, &buttonMask);
+    getPointerPosition(&screenX, &screenY, &buttonMask);
     *(float *)&lbl_80435370[0] = (float)(screenX - (int)sScreenWidth / 2) / (float)((int)sScreenWidth / 2);
     *(float *)&lbl_80435370[4] = (float)(screenY - (int)sScreenHeight / 2) / (float)((int)sScreenHeight / 2);
     lbl_80435370[8] = buttonMask & 1;

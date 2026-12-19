@@ -63,7 +63,7 @@ extern s32 lbl_8055F4FC;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
 extern f32 queryGroundHeight(f32, f32);
-extern void fn_80127A84(s32 *, s32 *, s32 *);
+extern void getPointerPosition(s32 *, s32 *, s32 *);
 
 typedef struct V3 { f32 x, y, z; } V3;
 
@@ -126,7 +126,7 @@ void fn_8026B8A0(void) {
     f32 temp;
     register f32 temp2;
     f32 temp3;
-    fn_80127A84(&a, &b, &c);
+    getPointerPosition(&a, &b, &c);
     ok = 1;
     if (lbl_8055F4E8 != 0 && ((s32 (*)(s32, s32))lbl_8055F4E8)(a, b) == 0) {
         ok = 0;
