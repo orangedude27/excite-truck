@@ -2731,7 +2731,7 @@ extern "C" void vfFileAlarmCloseHandler(OSAlarm *alarm, OSContext *ctx) {
 }
 
 extern "C" void* VFiPFFILE_GetFileInfo(void*, void*);
-extern "C" void vfGetFileInfoAlarm(OSAlarm *alarm, OSContext *ctx) {
+/* Alarm callback: fetch file info for the file object in the alarm into the context's info buffer, and fold the driver status into vfStatusToMask's 0/-1 mask. */ extern "C" void vfGetFileInfoAlarm(OSAlarm *alarm, OSContext *ctx) {
     /* File-thread alarm callback: retrieve info for the file object carried in
        `alarm` into `ctx` (the info buffer), then fold the result into
        vfStatusToMask's 0/-1 status mask. */
