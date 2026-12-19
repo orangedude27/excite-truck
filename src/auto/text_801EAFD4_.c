@@ -391,7 +391,7 @@ void fn_801EB6A4(void) {
 extern "C" s32 mrModelCreateInstance(const char *, s32, s32, s32);
 extern "C" void mrModelRegisterTextures(s32);
 extern "C" char lbl_80339FD4[];
-extern "C" s32 lbl_8055AFC0;
+extern "C" s32 sGrafResName;
 extern "C" void initDisplayList(s32 arg0) {
     struct FirstDispatch {
         virtual void unused0();
@@ -448,7 +448,7 @@ state_special:
 state4:
         child = (s32 *)node[2];
         if (child != 0) {
-            child[1] = mrModelCreateInstance((const char *)&lbl_8055AFC0, child[2], 0, 0);
+            child[1] = mrModelCreateInstance((const char *)&sGrafResName, child[2], 0, 0);
             mrModelRegisterTextures(child[2]);
             if (child[0] == 1) {
                 FirstDispatch *first = (FirstDispatch *)getCachedModelSystem(child);
