@@ -5,7 +5,7 @@ extern void *lbl_8055E8A8;
 extern int lbl_8055E8B0;
 void fn_8000D838(void *);
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
-void fn_801D0284(void) {
+void registerStaticInitRecord(void) {
 #define s_initRecord lbl_8055E8A8
 #define s_value      lbl_8055E8B0
     fn_8000D838(&s_initRecord);
@@ -15,5 +15,5 @@ void fn_801D0284(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801D0284_0)(void) = fn_801D0284;
+__declspec(section ".ctors") void (* const _ctor_fn_801D0284_0)(void) = registerStaticInitRecord;
 #pragma force_active reset
