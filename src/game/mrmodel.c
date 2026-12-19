@@ -138,7 +138,7 @@ int instanceId;
 /* Link one display entry into displayNode's chain: take the next record from the
  * gDisplayEntryPool pool, fill it with the group's surface id, status, transform and
  * (when the group keeps caller ids) the entry id, then push it on the node's list. */
-void MRModel_LinkDisplayEntry(void *a, void *b, int x, int y, signed char z) {
+void MRModel_LinkDisplayEntry(void *group, void *displayNode, int xform, int callerId, signed char statusByte) {
     struct DisplayEntry *entry;
     if (gDisplayEntryPool[0] < gDisplayEntryPool[1]) {
         entry = (struct DisplayEntry *)gDisplayEntryPool[2] + gDisplayEntryPool[0]++;
@@ -147,15 +147,15 @@ void MRModel_LinkDisplayEntry(void *a, void *b, int x, int y, signed char z) {
     }
     if (entry == 0)
         return;
-    entry->surface = *(int *)((char *)a + 12);
-    entry->status = z;
-    entry->transformId = x;
-    if ((*(unsigned int *)((char *)a + 4) & 1) != 0)
-        entry->entryId = y;
+    entry->surface = *(int *)((char *)group + 12);
+    entry->status = statusByte;
+    entry->transformId = xform;
+    if ((*(unsigned int *)((char *)group + 4) & 1) != 0)
+        entry->entryId = callerId;
     else
         entry->entryId = -1;
-    entry->next = *(struct DisplayEntry **)((char *)b + 8);
-    *(struct DisplayEntry **)((char *)b + 8) = entry;
+    entry->next = *(struct DisplayEntry **)((char *)displayNode + 8);
+    *(struct DisplayEntry **)((char *)displayNode + 8) = entry;
 }
 /* Empty the display-entry pool by resetting its used-count (gDisplayEntryPool[0]) to zero. */ void mrModelResetDisplayEntries(void) {
     /* Reset the used-count at +0 of the display entry pool gDisplayEntryPool, emptying it. */
