@@ -280,8 +280,8 @@ extern f32 measureMaxDigitWidth(void);
 extern s32 loadFontTexture(s32);
 extern char gBigTextTextureName[];
 extern s32 gUiScaleFactor;
-/* Caches the ArtSet named by the resource-name string in r3: ArtSetGet opens
- * it by name and takes a reference, released later by releaseHudIconArtSet. */
+/* Caches the ArtSet named by the resource-name string: ArtSetGet opens it by name
+ * and takes a reference, released later by releaseHudIconArtSet. */
 void loadHudIconArtSet(const char *resourceName) {
     gHudIconArtSet = ArtSetGet(resourceName);
 }
