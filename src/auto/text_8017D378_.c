@@ -20,7 +20,7 @@ extern void initPhobBody(void);
 extern void updateNodeTransform(void *);
 extern void addOffsetVector(void *, void *);
 extern void appendMeasuredChild(void *, void *);
-extern void fn_801D0C58(void *, int, int);
+extern void addEntry(void *, int, int);
 extern int createSound3D(void *, int, void *, void *);
 extern float lbl_80561BE0;
 extern float lbl_80561C04;
@@ -269,7 +269,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
     *(char *)(a + 0x1FC) = 1;
     *(char *)(a + 0x1FE) = 0;
     if (body != 0) sub = a + 0x1EC;
-    fn_801D0C58(sub, *(int *)(a + 0x1F8), 0);
+    addEntry(sub, *(int *)(a + 0x1F8), 0);
     {
         *(float *)(a + 0x200) = *(float *)(a + 0x60);
         *(float *)(a + 0x204) = *(float *)(a + 0x64);

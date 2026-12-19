@@ -36,7 +36,7 @@ extern void fn_80128668(void *);
     return self;
 }
 
-/* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
+/* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/addEntry/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
 void fn_801D0BE4(void) {
     sEntryCount = 0;
     lbl_8055E8DC = 0;
@@ -61,7 +61,7 @@ void fn_801D0BF4(void) {
     return 0;
 }
 #pragma scheduling on
-void fn_801D0C58(int arg0, int arg1, int arg2)
+void addEntry(int arg0, int arg1, int arg2)
 {
     sEntryTable[sEntryCount].second = arg2;
     sEntryTable[sEntryCount].first = arg1;
