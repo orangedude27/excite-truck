@@ -923,7 +923,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern unsigned char lbl_8055F6A0;
     extern float lbl_805641F8, lbl_805641FC, lbl_80564200;
     extern int getLocalizedText(int);
-    extern int fn_802808D0(void), goBackToListEntry(void), returnToPageEntry(void), fn_80280F7C(void);
+    extern int fn_802808D0(void), goBackToListEntry(void), returnToPageEntry(void), prevEntryOnPage(void);
     extern FN81138_RET fn_80281138(void);
     extern int nextEntryOnPage(void), isUiObjectSelected(void);
     typedef void *(*GetItem)(void *, int);
@@ -1208,7 +1208,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[24].id = (int)(0);
     stack.menu.entries[25].label = (void *)(&lbl_8055B860);
     stack.menu.entries[25].type = (int)(6);
-    stack.menu.entries[25].value = (void *)(&fn_80280F7C);
+    stack.menu.entries[25].value = (void *)(&prevEntryOnPage);
     stack.menu.entries[25].flags = (int)(0);
     stack.menu.entries[25].id = (int)(0x125);
     stack.menu.entries[26].label = (void *)(&lbl_8055B860);
@@ -1753,7 +1753,7 @@ finish:
 extern "C" int suppressUiKeySound(void);
 #pragma push
 #pragma scheduling invalid_target
-extern "C" int fn_80280F7C(void) {
+extern "C" int prevEntryOnPage(void) {
     class Obj { public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
@@ -1835,7 +1835,7 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
 
 extern "C" FN81138_RET fn_80281138(void) {
     extern int boundedSprintf(char *, int, const char *, const char *, int);
-    extern int fn_802368EC();
+    extern int fn_802368EC(void);
     extern void fn_80236954(char *);
     extern void *lbl_8055F694;
     extern char lbl_8034848C[];
@@ -1847,11 +1847,9 @@ extern "C" FN81138_RET fn_80281138(void) {
                              (void *)lbl_8055F688);
     if (index >= 0 && fn_802368EC() != 0) {
         char buffer1[0x1E];
-        if (*(unsigned char *)((char *)lbl_8055F688 + 0x64) != 0) {
-            index = 5;
-        } else {
-            index = fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
-        }
+        index = (*(unsigned char *)((char *)lbl_8055F688 + 0x64) != 0)
+            ? 5
+            : fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer1, 0x1E, lbl_8034848C, index + 1);
         fn_80236954(buffer1);
@@ -1861,11 +1859,9 @@ extern "C" FN81138_RET fn_80281138(void) {
         char buffer2[0x1E];
         int idx;
         lbl_8055F688 = 0;
-        if (*(unsigned char *)((char *)selected + 0x64) != 0) {
-            idx = 5;
-        } else {
-            idx = fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, selected);
-        }
+        idx = (*(unsigned char *)((char *)selected + 0x64) != 0)
+            ? 5
+            : fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, selected);
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer2, 0x1E, lbl_8034849C, idx + 1);
         fn_80236954(buffer2);
