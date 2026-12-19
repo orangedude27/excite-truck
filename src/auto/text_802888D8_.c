@@ -118,7 +118,7 @@ extern void updateCarSmokeEffects(void **, int);
     sEngineSmokeMgr = 0;
 }
 
-void resetSmokeEffectManagers(void) {
+/* Reset smoke subsystem managers: rebuild the exhaust percussion table and clear each radiator smoke object's state field. */ void resetSmokeEffectManagers(void) {
     // Reset the global smoke/effect subsystem managers: rebuild the percussion
     // table (fn_80289554/sExhaustSmokeMgr) and clear field 0x64 of each effect-table
     // entry (resetSmokeObjects/sRadiatorSmokeMgr).
