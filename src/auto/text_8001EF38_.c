@@ -237,7 +237,7 @@ void ClearAchievementBlocksThunk(void) {
 #undef ClearAchievementBlocks
 }
 
-void shutdownAchievementSystem(void* alarm) {
+/* Alarm callback that shuts the achievement system down: release attachments, then clear both statistics blocks. */ void shutdownAchievementSystem(void* alarm) {
 #define clearAchievementBlocks clearAchievementsBlocks
     /* Alarm callback: release the achievement attachment slots, then zero the active and pending achievement blocks. */
     clearAchievementBlocks(releaseAchievementAttachments(alarm));
