@@ -2250,7 +2250,7 @@ extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F8540(void* self, 
 }
 
 #pragma opt_common_subs off
-extern "C" void *__dt__Q36nw4hbm3snd11SoundPlayerFv(void *arg0, s32 arg1) {
+/* Scalar deleting destructor for nw4hbm::snd::SoundPlayer: stop and unlink every queued sound, destroy the embedded LinkListImpl bases, then free the object when deleteFlag is positive. */ extern "C" void *__dt__Q36nw4hbm3snd11SoundPlayerFv(void *player, s32 deleteFlag) {
     struct StoppableSound {
         virtual ~StoppableSound();
         virtual void unusedVirtual0();
@@ -2258,32 +2258,32 @@ extern "C" void *__dt__Q36nw4hbm3snd11SoundPlayerFv(void *arg0, s32 arg1) {
         virtual void unusedVirtual2();
         virtual void stopAllSound(s32);
     };
-    if (arg0 != 0) {
+    if (player != 0) {
         struct { void *head; } cursor;
-        cursor.head = *(void **)((u8 *)arg0 + 4);
+        cursor.head = *(void **)((u8 *)player + 4);
         void *&head = cursor.head;
         struct { void *end; } sentinel;
-        sentinel.end = (u8 *)arg0 + 4;
+        sentinel.end = (u8 *)player + 4;
         void *&end = sentinel.end;
-        void *soundNode;
+        void *node;
         while (head != end) {
-            soundNode = head;
-            head = *(void **)soundNode;
-            if (soundNode == 0) {
+            node = head;
+            head = *(void **)node;
+            if (node == 0) {
                 Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803262E8, 0x23D, (const char *)lbl_803262C4);
             }
-            ((StoppableSound *)((u8 *)soundNode - 0xC0))->stopAllSound(0);
+            ((StoppableSound *)((u8 *)node - 0xC0))->stopAllSound(0);
         }
-        if ((char *)arg0 + 0x18)
-            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)arg0 + 0x18, 0);
-        if ((char *)arg0 + 0xC)
-            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)arg0 + 0xC, 0);
-        if (arg0)
-            __dt__Q46nw4hbm2ut6detail12LinkListImplFv(arg0, 0);
-        if (arg1 > 0)
-            ((void (*)(void *))fn_80128668)(arg0);
+        if ((char *)player + 0x18)
+            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)player + 0x18, 0);
+        if ((char *)player + 0xC)
+            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)player + 0xC, 0);
+        if (player)
+            __dt__Q46nw4hbm2ut6detail12LinkListImplFv(player, 0);
+        if (deleteFlag > 0)
+            ((void (*)(void *))fn_80128668)(player);
     }
-    return arg0;
+    return player;
 }
 void Update__Q36nw4hbm3snd11SoundPlayerFv(void *player) {
     /* Advance every sound on this SoundPlayer's priority list once, then re-sort
