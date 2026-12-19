@@ -2670,9 +2670,9 @@ struct TorchFireMan {
     TorchFireRecord recs[8];
     int count;
 };
-extern "C" void fn_8029BE54(void*, void*);
+extern "C" void updateTorchFireRecord(void*, void*);
 #pragma scheduling invalid_target
-void fn_8029BE54(void *arg0, void *arg1)
+void updateTorchFireRecord(void *arg0, void *arg1)
 {
   register char *scan = (char *) arg0;
   register int count = *((int *) (((char *) arg0) + 0xA4));
@@ -2837,8 +2837,8 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
 #pragma pop
 int torchFireManEventHandler(void* entry) {
     // Add or update a 0x14-byte record (keyed by entry+0xC) in the UI state table
-    // gTorchFireMan via fn_8029BE54, then report that record size to the caller.
-    fn_8029BE54(gTorchFireMan, entry);
+    // gTorchFireMan via updateTorchFireRecord, then report that record size to the caller.
+    updateTorchFireRecord(gTorchFireMan, entry);
     return 0x14;
 }
 #include "types.h"
