@@ -6,7 +6,7 @@ extern void *lbl_8055E380;
 extern s32 lbl_8055E388;
 void fn_8000D838(void *);
 /* Register the static-destructor record at lbl_8055E380, then mark its next link with the end-of-list sentinel. */
-void fn_80171CE4(void) {
+void initDtorRecordAndMagicSentinel(void) {
 #define STATIC_DTOR_LIST_END 0xFFFF0000
     fn_8000D838(&lbl_8055E380);
     lbl_8055E388 = STATIC_DTOR_LIST_END;
@@ -14,5 +14,5 @@ void fn_80171CE4(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80171CE4_0)(void) = fn_80171CE4;
+__declspec(section ".ctors") void (* const _ctor_fn_80171CE4_0)(void) = initDtorRecordAndMagicSentinel;
 #pragma force_active reset
