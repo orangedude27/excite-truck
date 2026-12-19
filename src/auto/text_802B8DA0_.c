@@ -1341,7 +1341,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern void fn_80160BA0(void *, void *, float);
     extern void fn_80144D64(void *, void *);
     extern void *DrawList_getGlobalDrawDirection(void);
-    extern void fn_801E0F78(void *, void *, void *, float);
+    extern void addScaledVec2(void *, void *, void *, float);
     extern void fn_8001BA68(void *);
     extern float getGroundHeightAndNormal(void *, float, float);
     extern float fn_801E0FA4(void *, void *);
@@ -1372,9 +1372,9 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     fn_80160BA0(b,e,d[1]);
     fn_80160BA0(c,e,d[0]);
     fn_802BAA50(c);
-    fn_801E0F78(a,arg1,c,lbl_80564CDC);
+    addScaledVec2(a,arg1,c,lbl_80564CDC);
     fn_801602B0(f);
-    fn_801E0F78(f,arg1,b,lbl_80564CC4);
+    addScaledVec2(f,arg1,b,lbl_80564CC4);
     fn_8001BA68(j);
     {
         float diff = getGroundHeightAndNormal(j,f[0],f[1]);
@@ -1534,7 +1534,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     extern void normalizeVector2(void *);
     extern void fn_8016029C(void *, void *);
     extern void fn_80160BA0(void *, void *, float);
-    extern void fn_801E0F78(void *, void *, void *, float);
+    extern void addScaledVec2(void *, void *, void *, float);
     extern void fn_80160288(void *, void *);
     extern float lbl_80564CDC, lbl_80564CD8, lbl_80564CEC;
     extern int lbl_8055CF10, lbl_8055CF0C, lbl_8055CEF8, sXlteTypeTag;
@@ -1565,8 +1565,8 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     angle = fn_802BAD90(k * ((Object *)arg0)->v8(&lbl_8055CF0C, lbl_80564CD8));
     rotateVector2D(b, angle);
     rotateVector2D(c, angle);
-    fn_801E0F78(a, a, c, lbl_80564CDC);
-    fn_801E0F78(a, a, b, lbl_80564CDC);
+    addScaledVec2(a, a, c, lbl_80564CDC);
+    addScaledVec2(a, a, b, lbl_80564CDC);
     fn_802BA848((float *)result, c, b, a);
     *(int *)(result+8) = 0;
     name = ((Object *)arg0)->name(&lbl_8055CEF8);

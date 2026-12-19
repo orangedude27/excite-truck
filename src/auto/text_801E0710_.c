@@ -276,7 +276,7 @@ extern void fn_801EA1E0(f32 *, s32, f32, f32);
 extern void *operatorNewArray(s32, void *);
 extern void Abend_Log(const char *, ...);
 extern void *createBoostAreaQuad(int);
-extern void fn_801E0F78(f32 *, f32 *, f32 *, f32);
+extern void addScaledVec2(f32 *, f32 *, f32 *, f32);
 extern f32 fn_801E0FA4(f32 *, f32 *);
 extern float getVec2Distance();
 extern int fn_801E0ED4(int, int);
@@ -399,11 +399,11 @@ void fn_801E0890(void *arg0) {
                 normalizeVector2(&sp18);
                 fn_801602B0(&sp20);
                 fn_80160B7C(&sp20, a, &sp10);
-                fn_801E0F78((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -fn_801E0FA4((f32 *)&sp18, (f32 *)&sp20));
+                addScaledVec2((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -fn_801E0FA4((f32 *)&sp18, (f32 *)&sp20));
                 rec->quad = createBoostAreaQuad(4);
                 fn_80160BBC(&rec->quad->p[0], &sp10, &sp20);
-                fn_801E0F78((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, lbl_80562C78);
-                fn_801E0F78((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, lbl_80562C78);
+                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, lbl_80562C78);
+                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, lbl_80562C78);
                 fn_80160BBC(&rec->quad->p[3], &sp8, &sp20);
                 rec->quad->n = 4;
                 rec->nu = fn_801E0ED4(2, (s32)((k2 + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / k3));
@@ -431,14 +431,14 @@ void fn_801E0890(void *arg0) {
                     }
                 }
                 normalizeVector2(&sp20);
-                fn_801E0F78((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp20, lbl_80562C8C);
-                fn_801E0F78((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp18, lbl_80562C90);
-                fn_801E0F78((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp20, lbl_80562C78);
-                fn_801E0F78((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp18, lbl_80562C90);
-                fn_801E0F78((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp20, lbl_80562C78);
-                fn_801E0F78((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp18, lbl_80562C94);
-                fn_801E0F78((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp20, lbl_80562C8C);
-                fn_801E0F78((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp18, lbl_80562C94);
+                addScaledVec2((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp20, lbl_80562C8C);
+                addScaledVec2((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp18, lbl_80562C90);
+                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp20, lbl_80562C78);
+                addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp18, lbl_80562C90);
+                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp20, lbl_80562C78);
+                addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&rec->quad->p[2], (f32 *)&sp18, lbl_80562C94);
+                addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp20, lbl_80562C8C);
+                addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp18, lbl_80562C94);
                 t4 = fn_80139C5C(rec->quad);
                 fn_80160288(&sp40, &t4);
                 fn_80160230(&rec->cx, &sp40);
@@ -495,7 +495,7 @@ float getVec2Distance(const void *pointA, const void *pointB) {
 }
 
 /* 2D vector scaled-add: dst = base + dir * scale, computed component-wise. */
-void fn_801E0F78(f32 *dst, f32 *base, f32 *dir, f32 scale) {
+void addScaledVec2(f32 *dst, f32 *base, f32 *dir, f32 scale) {
     f32 outX = base[0] + dir[0] * scale;
     f32 outY = base[1] + dir[1] * scale;
     dst[0] = outX;
