@@ -458,7 +458,7 @@ state4:
         }
         goto next;
 error:
-        Abend_Panic(lbl_80339FD4);
+        Abend_Panic(lbl_80339FD4, type);
 next:
         node = (s32 *)node[1];
     }
