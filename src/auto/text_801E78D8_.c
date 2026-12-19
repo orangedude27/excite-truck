@@ -1037,7 +1037,7 @@ float GetPlayerSpeed(long playerIndex) {
     return (*(unsigned long *)(sPlayerDrawListBase + playerIndex * 0x38 + 0x30)) & 1;
 }
 
-long GetPlayerEntryFlag1(long playerIndex) {
+/* Return bit 1 of the player entry's flag word (+0x30 of its 0x38-byte draw-list entry; negative index selects the current player): the shown-only player mode flag read by drawPlayerVehicle. */ long GetPlayerEntryFlag1(long playerIndex) {
     /* Return flag bit 1 of the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return (*(unsigned long *)(sPlayerDrawListBase + playerIndex * 0x38 + 0x30) >> 1) & 1;
