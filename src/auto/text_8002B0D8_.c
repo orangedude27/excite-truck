@@ -1594,7 +1594,7 @@ double fn_8002EFB4(double x, double y) {
 }
 
 /* MSL log() wrapper: tail-call the fdlibm natural-logarithm kernel (x arrives in f1). */
-double fn_8002EFB8(void) {
+double mslLog(void) {
     /* MSL log() wrapper: tail-call __ieee754_log; the argument rides in f1
      * through the tail call because the kernel has no ANSI prototype here. */
     return __ieee754_log();
@@ -1742,7 +1742,7 @@ double __ieee754_sqrt(double x)
 
 /* Base-2 logarithm: scale the caller's natural log (passed in f1 to the no-arg ln wrapper) by log2(e) = 1/ln(2). */
 double mslLog2(void) {
-    return gLog2e * fn_8002EFB8();
+    return gLog2e * mslLog();
 }
 
 /* MSL nan(): a stub that ignores the tag and just returns (the caller leaves a quiet NaN in f1). */
