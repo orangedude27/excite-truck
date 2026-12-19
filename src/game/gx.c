@@ -386,12 +386,12 @@ void gxDrawDoneCallback(void) {
 #pragma scheduling 750
 #pragma push
 #pragma scheduling generic
-void setScreenCaptureRect(int arg0, int arg1, int arg2, int arg3) {
+/* Store the XFB capture region (x, y, width, height) in gScreenCaptureBuf and mark capture/blit dirty for the screen compositor. */ void setScreenCaptureRect(int x, int y, int width, int height) {
     unsigned char *state = gScreenCaptureBuf;
-    *(int *)(state + 4) = arg0;
-    *(int *)(state + 8) = arg1;
-    *(int *)(state + 0xC) = arg2;
-    *(int *)(state + 0x10) = arg3;
+    *(int *)(state + 4) = x;
+    *(int *)(state + 8) = y;
+    *(int *)(state + 0xC) = width;
+    *(int *)(state + 0x10) = height;
     state[0] = 1;
     state[1] = 1;
 }
