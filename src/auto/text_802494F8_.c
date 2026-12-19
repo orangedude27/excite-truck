@@ -1566,12 +1566,12 @@ s32 fn_8024B874(s32 base) { return base + 0x64; }
 
 /* Return the s32 at offset 4 of the indexed entry in the config's entry array,
  * or a pointer to an empty string when the index is out of range. */
-s32 getMatchEntryString(void *config, s32 index) {
+/* Return the string at +4 of the sound-search match entry `index`, or the shared empty string when out of range. */ s32 getMatchEntryString(void *searchResult, s32 index) {
     extern s32 gEmptyString;
-    s32 **entries;
-    if (index < *(s32 *)((char *)config + 0x1C)) {
-        entries = *(s32 ***)((char *)config + 0x18);
-        return *(s32 *)((char *)entries[index] + 4);
+    s32 **matches;
+    if (index < *(s32 *)((char *)searchResult + 0x1C)) {
+        matches = *(s32 ***)((char *)searchResult + 0x18);
+        return *(s32 *)((char *)matches[index] + 4);
     }
     return (s32)&gEmptyString;
 }
