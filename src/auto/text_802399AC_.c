@@ -29,7 +29,7 @@ extern s32 showConfirmDialog(s32, s32, s32);
 #pragma small_data off
 __declspec(section ".data") extern s32 lbl_8034109C;
 #pragma pop
-extern s32 lbl_8055BB00;
+extern s32 sDisplayModeLogFormat;
 extern s32 gOptionsMenuWidget;
 extern void *sEraseDataWidget;
 extern s32 lbl_802FA040[];
@@ -234,7 +234,7 @@ void applyAudioVideoOptions(void *__restrict arg0, s32 arg1) {
     SetEffectsVolume(*(float *)((char *)arg0 + 0x14));
     setMusicVolumeSetting(*(float *)((char *)arg0 + 0x10));
     if (arg1 != 0 || ((s32 *)arg0)[0] != p[1]) {
-        Abend_Log((s32)&lbl_8055BB00, p[0]);
+        Abend_Log((s32)&sDisplayModeLogFormat, p[0]);
         setDisplayMode(p[0]);
     }
     if (arg1 != 0 || p[2] != p[3]) NullMixerSetSoundMode(p[2]);
@@ -593,7 +593,7 @@ extern s32 SetEffectsVolume(float);
 extern s32 NullMixerSetSoundMode(s32);
 extern s32 setMusicVolumeSetting(float);
 extern s32 setDisplayMode(s32);
-extern s32 lbl_8055BB00;
+extern s32 sDisplayModeLogFormat;
 extern void *sEraseDataWidget;
 extern s32 fn_80128668();
 extern s32 gOptionsMenuWidget;
