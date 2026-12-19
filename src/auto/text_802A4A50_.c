@@ -151,7 +151,7 @@ extern s32 sScreenWidth, sScreenHeight;
 void drawAllMistItems(void);
 void drawRainParticles(void *);
 void gxDisableFog(void);
-void fn_802A5FE4(void *);
+void drawWeatherOverlay(void *);
 void *fn_801E7E34(void);
 extern float fn_802C9A4C(float);
 extern void DrawList_beginMode2Draw(int, int);
@@ -283,7 +283,7 @@ void drawWeatherEffects(void) {
     } else {
         activeSystem = gSnowSystem;
         if (activeSystem != 0)
-            ((void (*)(s32))fn_802A5FE4)(activeSystem);
+            ((void (*)(s32))drawWeatherOverlay)(activeSystem);
     }
 
     fade = *(f32 *)((u8 *)fn_801E7E34() + 0xDC);
@@ -815,16 +815,13 @@ extern s32 mistItemCount;
 s32 destroySnowSystem(s32 arg0, s32 arg1)
 {
   s32 temp;
-  s32 v3;
   s32 *p = (s32 *)arg0;
-  s32 temp2;
   if (arg0 != 0)
   {
-    releaseTextureRef(p[4]);
-    temp2 = p[3];
-    v3 = temp2;
+    s32 a = p[4];
+    releaseTextureRef(a);
     p[4] = -1;
-    releaseTextureRef(v3);
+    releaseTextureRef(p[3]);
     temp = p[0];
     p[3] = -1;
     if (temp != 0)
@@ -1005,7 +1002,7 @@ void fn_802A5CA4(void *arg0)
 #pragma processor 750
 #pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_802A5FE4(void *arg0) {
+void drawWeatherOverlay(void *arg0) {
     Obj802A5FE4 *o = (Obj802A5FE4 *)arg0;
     f32 saved;
     s32 scaled, t;
@@ -1268,7 +1265,7 @@ void fn_802A6838(void *arg0) {
     while (*(int *)(p + 4) < *(int *)(p + 8)) {
         curve = randFloatBetween(lbl_80564858, lbl_8056485C);
         product = scale * curve;
-        samples[1] = *(float *)(p + 0x54) * (scale - product);
+        samples[1] = (scale - product) * *(float *)(p + 0x54);
         samples[0] = *(float *)(p + 0x50) * (scale - product);
         absX = __fabs((double)samples[0]);
         absY = __fabs((double)samples[1]);
@@ -1667,10 +1664,14 @@ void fn_802A71C4(void *arg0)
       x = (*((volatile f32 *) (p + 0x38))) * factor;
       ay_1 = *((volatile f32 *) (p + 0x3C));
       y = ay_1 * factor;
-      xStack = x;
-      yStack = y;
-      ax = (f32) __fabs((double) x);
-      ay_2 = (f32) __fabs((double) y);
+      {
+        double dx = __fabs((double) x);
+        double dy = __fabs((double) y);
+        xStack = x;
+        yStack = y;
+        ax = (f32) dx;
+        ay_2 = (f32) dy;
+      }
       ax = one - ax;
       ay_3 = one - ay_2;
       rx = randFloatBetween(-ax, ax);
@@ -1693,15 +1694,15 @@ void fn_802A71C4(void *arg0)
   {
     while ((*((volatile s32 *) (p + 4))) < (*((volatile s32 *) (p + 8))))
     {
-      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
+      f32 curve2 = randFloatBetween(lbl_80564858, lbl_8056485C);
       {
         f32 localThreshold = *((volatile f32 *) (p + 0x34));
-        f32 squared = curve * curve;
-        f32 localEnd = *((volatile f32 *) (p + 0x1C));
-        f32 localStart = *((volatile f32 *) (p + 0x18));
+        f32 squared = curve2 * curve2;
         f32 negativeThreshold = -localThreshold;
-        f32 bend = (squared - curve) * negativeThreshold;
-        f32 distance = (curve + bend) * (localEnd - localStart);
+        f32 localStart = *((f32 *) ((u8 *) arg0 + 0x18));
+        f32 localEnd = *((f32 *) ((u8 *) arg0 + 0x1C));
+        f32 bend = (squared - curve2) * negativeThreshold;
+        f32 distance = (curve2 + bend) * (localEnd - localStart);
         f32 v[3];
         f32 newxLocal = localStart + distance;
         rx = randFloatBetween(-newxLocal, newxLocal);
@@ -1722,9 +1723,12 @@ extern char lbl_8055CBF8, lbl_8055CBFC, lbl_8055CC04, lbl_8055CC0C, lbl_8055CC10
 extern double mslLog2(float);
 extern s32 snapPointToGround(void *);
 #pragma push
-#pragma processor 750
+#pragma processor gekko
+#pragma scheduling on
+#pragma dont_inline reset
 #pragma cplusplus on
 extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
+#pragma scheduling 603
     struct Vec3 {
         float x, y, z;
     };
@@ -1765,13 +1769,8 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
         *(f32 *)(arg0 + 0x24) = v.y;
         *(f32 *)(arg0 + 0x28) = v.z;
     }
-    {
-        s32 h = RegisterTextureByName(obj->v3(&lbl_8055CC18), 0);
-        {
-            f32 inv = (lbl_80564850, *(f32 *)(arg0 + 8), *(s32 *)(arg0 + 0x2C) = h, lbl_80564850 / *(f32 *)(arg0 + 8));
-            *(f32 *)(arg0 + 0x30) = (f32)mslLog2(inv);
-        }
-    }
+    *(s32 *)(arg0 + 0x2C) = RegisterTextureByName(obj->v3(&lbl_8055CC18), 0);
+    *(f32 *)(arg0 + 0x30) = (f32)mslLog2(lbl_80564850 / *(f32 *)(arg0 + 8));
     {
         const Vec3 &c = obj->get(&lbl_8055CC20);
         s32 t0, t1, t2;
@@ -1793,7 +1792,6 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
     }
     return arg0;
 }
-#pragma cplusplus off
 #pragma pop
 
 #pragma scheduling on
@@ -1972,10 +1970,10 @@ void updateMistItemFog(void *arg0)
   {
     f29 = obj->unk38 * (lbl_8056485C - (((f32) mslSqrt(distSq)) / obj->radius));
   }
-  if (((unsigned int) ((*((f32 *) ((void *) (&s_floatEpsilon)))) >= ((f32) __fabs(f29)))) != ((unsigned int) ((*((f32 *) ((void *) (&s_floatEpsilon)))) >= ((f32) __fabs(obj->unk3C)))))
+  if (((u32)(*(f32 *)&s_floatEpsilon >= (f32) __fabs(f29))) != ((u32)(*(f32 *)&s_floatEpsilon >= (f32) __fabs(obj->unk3C))))
   {
     new_var2 = obj;
-    fn_802C990C(new_var2->unk34);
+    setModelColor(new_var2->unk34);
   }
   setViewScaleRange(lbl_80564850, lbl_805648D4, f29);
   obj->unk3C = f29;
@@ -2083,7 +2081,7 @@ extern s32 DrawList_setupMode3(s32);
 extern void DrawList_endOverlayPass(void);
 extern void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
 extern void gxDisableFog(void);
-extern void fn_802A5FE4();
+extern void drawWeatherOverlay();
 extern void *fn_801E7E34(void);
 #pragma cplusplus on
 struct Obj802A5878 {
@@ -2100,19 +2098,19 @@ struct Obj802A5878 {
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void appendSampleVector(void *object, float *input) {
-#pragma scheduling 603
 s32 idx = ((s32 *)object)[1];
 V3A70E4 *data = *(V3A70E4 **)object;
 float z;
 float y;
 float x;
+f32 *p = (f32 *)data;
 x = input[0];
 y = input[1];
 z = input[2];
-data[idx].x = x;
-data += idx;
-data->y = y;
-data->z = z;
+p[idx * 3] = x;
+p += idx * 3;
+p[1] = y;
+p[2] = z;
 ((s32 *)object)[1] = ((s32 *)object)[1] + 1;
 }
 #pragma cplusplus off
