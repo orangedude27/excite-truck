@@ -60,7 +60,7 @@ extern void activateDashSoundSlot(void);
 extern void increaseVolumeSetting(int);
 extern double fabs(double);
 extern char sVolumeDashMixerName[], sVolLyoutSaveName[];
-extern float lbl_80563318;
+extern float sVolumeStep;
 extern void setMusicMixerVolume(float);
 extern void advanceGameState(void);
 extern void setSoundGroupVolume(int, float);
@@ -91,7 +91,7 @@ int fn_8020CF68(void) {
 void increaseVolumeSetting(int arg0) {
     switch (arg0) {
     case 0: {
-        float value = lbl_80563318 + sMusicVolume;
+        float value = sVolumeStep + sMusicVolume;
         if (value < lbl_8056331C)
             sMusicVolume = value;
         else
@@ -100,7 +100,7 @@ void increaseVolumeSetting(int arg0) {
         break;
     }
     case 1: {
-        float value = lbl_80563318 + sEffectsVolume;
+        float value = sVolumeStep + sEffectsVolume;
         sEffectsVolume = (value < lbl_8056331C) ? value : lbl_8056331C;
         break;
     }
@@ -110,7 +110,7 @@ void increaseVolumeSetting(int arg0) {
     }
 }
 #pragma pop
-extern float lbl_80563318;
+extern float sVolumeStep;
 extern void setMusicVolumeSetting(float);
 extern void setMusicMixerVolume(float);
 extern void SetEffectsVolume(float);
@@ -138,7 +138,7 @@ check_four:
     return;
 case_zero:
     value = sMusicVolume;
-    value -= lbl_80563318;
+    value -= sVolumeStep;
     if (value > lbl_80563320)
         sMusicVolume = lbl_80563320;
     else
@@ -146,7 +146,7 @@ case_zero:
     setMusicMixerVolume(sMusicVolume);
     return;
 case_one:
-    value = sEffectsVolume - lbl_80563318;
+    value = sEffectsVolume - sVolumeStep;
     if (value > lbl_80563320)
         sEffectsVolume = lbl_80563320;
     else
