@@ -5186,7 +5186,7 @@ extern "C" void fn_800CA064(void) {
 extern "C" void HomeButton_stopRumble(void*);
 /* OSAlarm callback for the rumble-motor timeout: the alarm's user data is the
  * homebutton::Controller whose motor HomeButton_stopRumble silences. */
-extern "C" void fn_800CA148(OSAlarm *alarm, OSContext *ctx) {
+extern "C" void homeButtonStopRumbleAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
     HomeButton_stopRumble(OSGetAlarmUserData(alarm));
 }
@@ -5339,7 +5339,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 ((void (*)(void *))HomeButton_startRumble)(*(void **)(s + 0x254));
                 OSSetAlarmUserData(alarmA, *(void **)(s + 0x254));
                 OSCancelAlarm(alarmA);
-                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmA, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x12C, (OSAlarmHandler)fn_800CA148);
+                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmA, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x12C, (OSAlarmHandler)homeButtonStopRumbleAlarmCallback);
                 OSSetAlarmUserData(alarmB, (void *)(i << 16 | (i + 2)));
                 OSCancelAlarm(alarmB);
                 ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmB, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x190, (OSAlarmHandler)SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext);
