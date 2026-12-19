@@ -144,7 +144,7 @@ extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" s32* getSceneState();
 extern "C" void* getContestSlotEntry(s32);
 #pragma dont_inline getContestParamTable
-s32 getContestParamTable(void) {
+/* Return the manager object (offset 0x20) of the current contest entry record, indexed by *getSceneState() through getContestSlotEntry. */ s32 getContestParamTable(void) {
     // Returns the current manager object (used as a text manager, config reader, etc.): reads a slot index
     // from the global pointed to by getSceneState, indexes the table of 0x28-byte records at contestEntryTable
     // through getContestSlotEntry, and returns the object pointer stored at offset 0x20 of that record.
@@ -680,6 +680,7 @@ extern "C" f32 lbl_80561740;
 extern "C" f32 lbl_80561744;
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
@@ -717,7 +718,7 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
             element[0x39] = f31 +
                 ((f32 (*)(s32, f32, f32))randFloatInRange)(
                     4, *(f32 *)((u8 *)self + 0xDC), *(f32 *)((u8 *)self + 0xE0));
-            ((s32 *)self)[arg1 * 2 + 0x3A] = i;
+            *(s32 *)((u8 *)self + off + 0xE8) = i;
         } else {
             element[0x39] += lbl_80561740;
         }
@@ -726,7 +727,7 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
     if (fn_801B306C() > lbl_80561744) {
         return *(s32 *)((u8 *)self + 0xE8);
     }
-    return ((s32 *)self)[arg1 * 2 + 0x3A];
+    return *(s32 *)((u8 *)self + off + 0xE8);
 }
 #pragma pop
 extern s32 randomIntInRange(s32, s32, s32);
