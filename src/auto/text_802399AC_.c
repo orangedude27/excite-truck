@@ -859,9 +859,9 @@ s32 fn_8023AD2C(void *selector) {
     return *(s32 *)*(s32 **)((char *)selector + 0x20) > 0;
 }
 
-/* Return 1 when the selector's +0x20 index can advance (is below count - 1). */
-s32 canStepSelectorForward(void *selector) {
-    return *(s32 *)*(s32 **)((char *)selector + 0x20) < (*(s32 *)((char *)selector + 0x1C) - 1);
+/* Return 1 when the selector's active index is below count - 1, so a forward step can advance. */
+s32 canStepSelectorForward(UiSelector *selector) {
+    return *selector->index < selector->count - 1;
 }
 
 /* Return the value in the selector's +0x18 table at its current +0x20 index. */
