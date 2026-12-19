@@ -1452,27 +1452,28 @@ extern float waterMinusOne;
 extern float waterFifth;
 extern float waterFive;
 extern float waterPi;
-void emitWheelSplash(int unused, void *arg1, int arg2)
+/* Transform wheel `wheelIndex`'s local position by the vehicle pose matrix and, when the wheel is inside the pool (WaterPool_ContainsPoint), emit a jittered water splash at that point. */
+void emitWheelSplash(int pool, void *vehicle, int wheelIndex)
 {
-  struct Locals
+  struct Splash
   {
-    float sp8;
-    float spC;
-    float sp10;
-    float sp14;
-    float sp18;
-    float sp1C;
+    float velX;
+    float velY;
+    float velZ;
+    float posX;
+    float posY;
+    float posZ;
   } s;
-  float *f = (float *) arg1;
-  float *m = (float *) (((char *) arg1 + 0x70) + (arg2 * 0x3C));
-  float temp_f1;
-  float temp_f2;
-  float temp_f3;
-  float temp_f0_2;
-  float var_f1;
-  float var_f31;
-  float var_f5;
-  if (((unsigned char *) (&s.sp14)) == ((unsigned char *) m))
+  float *pose = (float *) vehicle;
+  float *wheel = (float *) (((char *) vehicle + 0x70) + (wheelIndex * 0x3C));
+  float savedZ;
+  float savedY;
+  float spreadScale;
+  float speedScale;
+  float sideSign;
+  float jitterSign;
+  float spinScale;
+  if (((unsigned char *) (&s.posX)) == ((unsigned char *) wheel))
   {
     float x;
     float y;
@@ -1486,13 +1487,13 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
     float m02;
     float m12;
     float m22;
-    m10 = f[3]; m11 = f[4]; m12 = f[5];
-    m00 = f[0]; m01 = f[1]; m02 = f[2];
-    m20 = f[6]; m21 = f[7]; m22 = f[8];
-    x = m[0]; y = m[1]; z = m[2];
-    s.sp14 = (z * m20) + ((x * m00) + (y * m10));
-    s.sp18 = (z * m21) + ((x * m01) + (y * m11));
-    s.sp1C = (z * m22) + ((x * m02) + (y * m12));
+    m10 = pose[3]; m11 = pose[4]; m12 = pose[5];
+    m00 = pose[0]; m01 = pose[1]; m02 = pose[2];
+    m20 = pose[6]; m21 = pose[7]; m22 = pose[8];
+    x = wheel[0]; y = wheel[1]; z = wheel[2];
+    s.posX = (z * m20) + ((x * m00) + (y * m10));
+    s.posY = (z * m21) + ((x * m01) + (y * m11));
+    s.posZ = (z * m22) + ((x * m02) + (y * m12));
   }
   else
   {
@@ -1505,47 +1506,47 @@ void emitWheelSplash(int unused, void *arg1, int arg2)
     float m02;
     float m12;
     float m22;
-    m10 = f[3]; m00 = f[0]; m20 = f[6];
-    s.sp14 = (m[2] * m20) + ((m[0] * m00) + (m[1] * m10));
-    m11 = f[4]; m01 = f[1]; m21 = f[7];
-    s.sp18 = (m[2] * m21) + ((m[0] * m01) + (m[1] * m11));
-    m12 = f[5]; m02 = f[2]; m22 = f[8];
-    s.sp1C = (m[2] * m22) + ((m[0] * m02) + (m[1] * m12));
+    m10 = pose[3]; m00 = pose[0]; m20 = pose[6];
+    s.posX = (wheel[2] * m20) + ((wheel[0] * m00) + (wheel[1] * m10));
+    m11 = pose[4]; m01 = pose[1]; m21 = pose[7];
+    s.posY = (wheel[2] * m21) + ((wheel[0] * m01) + (wheel[1] * m11));
+    m12 = pose[5]; m02 = pose[2]; m22 = pose[8];
+    s.posZ = (wheel[2] * m22) + ((wheel[0] * m02) + (wheel[1] * m12));
   }
-  temp_f2 = s.sp18; temp_f1 = s.sp1C;
-  s.sp14 += f[9];
-  s.sp18 = temp_f2 + f[10];
-  s.sp1C = temp_f1 + f[11];
-  if (WaterPool_ContainsPoint((void *) unused, &s.sp14))
+  savedY = s.posY; savedZ = s.posZ;
+  s.posX += pose[9];
+  s.posY = savedY + pose[10];
+  s.posZ = savedZ + pose[11];
+  if (WaterPool_ContainsPoint((void *) pool, &s.posX))
   {
-    s.sp18 += waterHalf;
-    if ((*((float *) m)) > waterZero)
+    s.posY += waterHalf;
+    if ((*((float *) wheel)) > waterZero)
     {
-      var_f1 = waterOne;
+      sideSign = waterOne;
     }
     else
     {
-      var_f1 = waterMinusOne;
+      sideSign = waterMinusOne;
     }
-    var_f5 = waterFive;
-    temp_f3 = waterFifth + (waterTenth * (f[20] * var_f1));
-    s.sp8 = f[13] + (f[0] * temp_f3);
-    s.spC = f[14] + (f[1] * temp_f3);
-    s.sp10 = f[15] + (f[2] * temp_f3);
-    temp_f0_2 = waterFifth + (waterTenth * f[20]);
-    var_f5 = (var_f5 < temp_f0_2) ? (var_f5) : (temp_f0_2);
-    s.sp8 += f[3] * var_f5;
-    s.spC += f[4] * var_f5;
-    s.sp10 += f[5] * var_f5;
-    if ((*((float *) m)) > waterZero)
+    spinScale = waterFive;
+    spreadScale = waterFifth + (waterTenth * (pose[20] * sideSign));
+    s.velX = pose[13] + (pose[0] * spreadScale);
+    s.velY = pose[14] + (pose[1] * spreadScale);
+    s.velZ = pose[15] + (pose[2] * spreadScale);
+    speedScale = waterFifth + (waterTenth * pose[20]);
+    spinScale = (spinScale < speedScale) ? (spinScale) : (speedScale);
+    s.velX += pose[3] * spinScale;
+    s.velY += pose[4] * spinScale;
+    s.velZ += pose[5] * spinScale;
+    if ((*((float *) wheel)) > waterZero)
     {
-      var_f31 = waterOne;
+      jitterSign = waterOne;
     }
     else
     {
-      var_f31 = waterMinusOne;
+      jitterSign = waterMinusOne;
     }
-    emitEffectEntryJittered(waterSplashEmitter, &s.sp14, &s.sp8, (-var_f31) * randFloatBetween(waterZero, waterPi));
+    emitEffectEntryJittered(waterSplashEmitter, &s.posX, &s.velX, (-jitterSign) * randFloatBetween(waterZero, waterPi));
   }
 }
 
