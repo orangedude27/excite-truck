@@ -5,7 +5,7 @@ extern void *boatModelList[];
 extern void MRModel_ReleaseModel(void *);
 extern char sBoatValFile[];
 extern char sBoatsKey;
-extern char lbl_8055CFD8;
+extern char sBoatKeyFmt;
 extern char lbl_8055CFE0;
 extern char lbl_8055CFE8;
 extern float lbl_80564E90;
@@ -54,7 +54,7 @@ extern "C" void loadBoatModels(void) {
     if (manager != 0) {
         iterator = ((Manager *)manager)->get((void *)&sBoatsKey);
         index = 0;
-        boundedSprintf(query, 0x20, (void *)&lbl_8055CFD8, index++);
+        boundedSprintf(query, 0x20, (void *)&sBoatKeyFmt, index++);
         entry = ((Iterator *)iterator)->find(query);
         while (entry != 0) {
             temp_r5 = *(int *)((char *)boatModelList + 4);
@@ -65,7 +65,7 @@ extern "C" void loadBoatModels(void) {
                 0, 0);
             *(Vec3 *)record->position = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);
             record->angle = randFloatInRange(0, 0.0f, 10.0f);
-            boundedSprintf(query, 0x20, (void *)&lbl_8055CFD8, index++);
+            boundedSprintf(query, 0x20, (void *)&sBoatKeyFmt, index++);
             entry = ((Iterator *)iterator)->find(query);
         }
         releaseValueFile(manager);
