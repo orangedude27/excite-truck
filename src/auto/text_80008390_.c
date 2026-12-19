@@ -280,9 +280,7 @@ s32 updateUiModeFromPad(void) {
 /* Return the active scene's mirror/reverse flag: bit 1 of the flags word at
  * +0x10 of the scene context returned by getSceneState. */
 s32 getSceneMirrorFlag(void) {
-#define getSceneContext getSceneState
-    return (*(u32 *)((char *)getSceneContext() + 0x10) >> 1) & 1;
-#undef getSceneContext
+    return (*(u32 *)((char *)getSceneState() + 0x10) >> 1) & 1;
 }
 #pragma dont_inline reset
 
