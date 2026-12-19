@@ -504,7 +504,7 @@ static inline s32 VFiPFVOL_do_unmount(void *arg0, s32 arg1) {
     return 0;
 }
 #pragma pop
-extern "C" s32 fn_800B5988(void *);
+extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *);
 extern "C" s32 vfClearRootDirectory(void *);
@@ -6086,7 +6086,7 @@ extern "C" s32 VFiPFMountVolume(void *);
 extern "C" s32 vfFormatFat(void *);
 extern "C" s32 sendDeviceCommand(void *, s32);
 #pragma opt_strength_reduction off
-extern "C" s32 fn_800B5988(void *arg0);
+extern "C" s32 vfMountVolume(void *arg0);
 
 extern "C" s32 unmountVolume(void *volume, s32 force);
 
@@ -6106,7 +6106,7 @@ extern "C" s32 fn_800A53DC(void *);
 extern "C" void fn_800A53E8(void *);
 extern "C" void fn_800A53CC(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
-extern "C" s32 fn_800B5988(void *);
+extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
 extern "C" s32 fn_800B6004(void *arg0);

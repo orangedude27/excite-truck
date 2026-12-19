@@ -554,7 +554,7 @@ static inline s32 VFiPFVOL_do_unmount(void *arg0, s32 arg1) {
     return 0;
 }
 #pragma pop
-extern "C" s32 fn_800B5988(void *);
+extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *);
 extern "C" s32 vfClearRootDirectory(void *);
@@ -11209,7 +11209,7 @@ extern "C" s32 VFiPFMountVolume(void *);
 extern "C" s32 vfFormatFat(void *);
 extern "C" s32 sendDeviceCommand(void *, s32);
 #pragma opt_strength_reduction off
-extern "C" s32 fn_800B5988(void *arg0) {
+extern "C" s32 vfMountVolume(void *arg0) {
     s32 sp8;
     
     u32 i;
@@ -11380,7 +11380,7 @@ done:
  * device (vfPollVolumeStatus) and - once the device is gone for good - drops the four
  * page-cache slots, clears VF_VOL_MOUNTED and the pending flag, and takes one
  * off the VF instance's mounted-volume count.  A mount waiting on the volume
- * (VF_VOL_MOUNT_PENDING) is then done by fn_800B5988, which on success resets
+ * (VF_VOL_MOUNT_PENDING) is then done by vfMountVolume, which on success resets
  * the volume's VF_VOL_STATE bits, clears the unmount flag and adds one to that
  * count; if the volume turned out to be mounted already the pending flag is
  * merely cleared.  With no media in the drive nothing can be mounted, so a
@@ -11410,7 +11410,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *volume) {
         }
         if (fn_800A53C0(volume) != 0) {
             if (!(VF_VOLUME(volume)->flags & VF_VOL_MOUNTED)) {
-                mountResult = fn_800B5988(volume);
+                mountResult = vfMountVolume(volume);
                 switch (mountResult) {
                 case 0:
                     VF_VOLUME(volume)->state = (u16)(VF_VOLUME(volume)->state & ~7);
@@ -11467,7 +11467,7 @@ extern "C" s32 fn_800A53DC(void *);
 extern "C" void fn_800A53E8(void *);
 extern "C" void fn_800A53CC(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
-extern "C" s32 fn_800B5988(void *);
+extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
 extern "C" s32 fn_800B6004(void *arg0) {
@@ -11491,7 +11491,7 @@ extern "C" s32 fn_800B6004(void *arg0) {
         }
         if (fn_800A53C0(arg0) != 0) {
             if (!(*(u16 *)((u8 *)arg0 + 0x1F8C) & 8)) {
-                result = fn_800B5988(arg0);
+                result = vfMountVolume(arg0);
                 switch (result) {
                 case 0:
                     *(u16 *)((u8 *)arg0 + 0x1FAC) = (u16)(*(u16 *)((u8 *)arg0 + 0x1FAC) & 0xFFF8);
@@ -11711,7 +11711,7 @@ extern "C" s32 openVolumeDevice(void *);
  * lock, an empty FAT bitmap list and the page cache of the driver, and its
  * device is opened for it (openVolumeDevice), which installs the media-change
  * callbacks.  The drive is then marked attached and counted; if the device
- * reported media, the file system is mounted here (fn_800B5988) unless it is
+ * reported media, the file system is mounted here (vfMountVolume) unless it is
  * mounted already, and the pending mount is dropped either way - a mount that
  * goes through also drops the pending unmount and counts the volume as mounted.
  * A mount error is left on the volume and in the instance's last error but
@@ -11787,7 +11787,7 @@ extern "C" s32 openVolumeDevice(void *);
     if (VFiPFVOL_IsMediaPresent(slot) != 0) {
         driver->flags |= 0x10;
         if (!(slot->flags & VF_VOL_MOUNTED)) {
-            mount_result = fn_800B5988(slot);
+            mount_result = vfMountVolume(slot);
             if (mount_result != 0) error = mount_result;
             else {
                 slot->state &= 0xFFF8;
@@ -11896,7 +11896,7 @@ extern "C" s32 unmountVolume(void *, s32);
  * belongs to that letter.  Whatever the media-change callbacks left pending on
  * it is carried out first: a pending unmount (VF_VOL_UNMOUNT_PENDING) closes
  * every file and directory and the device itself, and a pending mount
- * (VF_VOL_MOUNT_PENDING) is then either done (fn_800B5988) or, with no media
+ * (VF_VOL_MOUNT_PENDING) is then either done (vfMountVolume) or, with no media
  * in the drive, dropped.  A mounted file system is finally closed by
  * unmountVolume, which open files or directories hold off unless arg1 bit 0
  * forces them away.  Returns 0, the error, or 1 when an error happened while
@@ -11945,7 +11945,7 @@ extern "C" s32 unmountVolume(void *, s32);
         }
         if (fn_800A53C0(vol) != 0) {
             if (!(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
-                mount_result = fn_800B5988(vol);
+                mount_result = vfMountVolume(vol);
                 switch (mount_result) {
                 case 0:
                     VF_VOLUME(vol)->state &= ~7;
