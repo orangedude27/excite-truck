@@ -31,7 +31,7 @@ typedef struct MotionPair {
 
 extern int motionStateCode;
 extern float s_floatEpsilon[];
-extern float lbl_805613BC;
+extern float kMotionEpsilonScale;
 extern const float lbl_805613B8;
 void classifyMotionCrossingClamped();
 #pragma dont_inline on
@@ -45,7 +45,7 @@ int fn_80138BE4(float a, float b) {
 /* Near-zero test for the motion-crossing solver (motion_is_zero): true when
  * |value| is within the small tolerance 10 * s_floatEpsilon[0]. */
 int motionIsZero(float value) {
-    return (float)__fabs((double)value) <= lbl_805613BC * s_floatEpsilon[0];
+    return (float)__fabs((double)value) <= kMotionEpsilonScale * s_floatEpsilon[0];
 }
 #pragma dont_inline reset
 
