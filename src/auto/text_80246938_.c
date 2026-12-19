@@ -50,7 +50,7 @@ s32 MatchKeySequence(unsigned short *, unsigned short, unsigned short, unsigned 
 void fn_8020C918(s32);
 extern unsigned short lbl_802FA48C[6];
 extern float lbl_805638B0;
-s32 fn_80221EA8(void);
+s32 getUiCustomControlGroup(void);
 extern s32 sLogoMoverBase;
 extern void *sLogoMoverObject;
 extern void setActiveWindowMenuIndex(s32);
@@ -1293,8 +1293,8 @@ void startLogoMover(void)
   register s32 *textPtr = frame.text;
   register s32 zero = 0;
   register s32 one;
+  register s32 two = 2;
   register struct Object *objectPtr;
-  register s32 itemVt;
   textPtr[5] = zero;
   textPtr[0] = (s32) textElementVtable;
   textPtr[8] = 0x1388;
@@ -1304,7 +1304,7 @@ void startLogoMover(void)
   one = 1;
   textPtr[6] = one;
   frame.object.unk14 = zero;
-  frame.object.vtable = (void *) &lbl_803437E0;
+  frame.object.vtable = lbl_803437E0;
   frame.object.unk38 = gFullMusicVolume / lbl_8055BEF4;
   frame.object.unk40 = 2;
   frame.object.unk3C = gFullMusicVolume;
@@ -1319,8 +1319,7 @@ void startLogoMover(void)
   frame.item[2] = (s32) armLogoMoverState;
   frame.item[3] = zero;
   frame.item[4] = zero;
-  itemVt = (s32) lbl_80343590;
-  frame.item[5] = itemVt;
+  frame.item[5] = (s32) lbl_80343590;
   frame.item[6] = 5;
   objectPtr = &frame.object;
   frame.item[7] = (s32) objectPtr;
@@ -1337,8 +1336,8 @@ void startLogoMover(void)
   frame.item[18] = gMenuFooter[3];
   frame.item[19] = gMenuFooter[4];
   animationStartMs = KERNEL_GetTimeMs();
-  { struct W5 { s32 w[5]; }; *(struct W5 *)frame.args = *(struct W5 *)lbl_802FA478; }
   sLogoMoverObject = objectPtr;
+  { struct W5 { s32 w[5]; }; *(struct W5 *)frame.args = *(struct W5 *)lbl_802FA478; }
   frame.args[1] = (s32) frame.item;
   fn_80232B80((s32) warpTextPosition);
   runDescriptorUiFlow((void *) frame.args, -999, -999, 1);
@@ -1458,7 +1457,7 @@ extern "C" char lbl_803432B4[];
 /* Enable a UI window group and allocate its group id from the free-id bitmask. */ void activateUiWindowGroup(void *group) {
     /* Activate a UI window group: mark it enabled and allocate a group id from
      * the free-id bitmask. The id is later passed to UIWindow_Show/HideGroup. */
-    #define AllocGroupId fn_80221EA8  /* returns the index of the first free group id (first set bit) */
+    #define AllocGroupId getUiCustomControlGroup  /* returns the index of the first free group id (first set bit) */
     #define GROUP_ACTIVE 0x18         /* u8 enabled flag */
     #define GROUP_ID     0x1C         /* s32 allocated group id */
     *(unsigned char*)((char*)group + GROUP_ACTIVE) = 1;

@@ -3101,7 +3101,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
         destination->destroy(1);
 }
 
-extern "C" int fn_80221EA8(void);
+extern "C" int getUiCustomControlGroup(void);
 extern "C" int getTrailStatusByName(char *);
 extern "C" char lbl_80348940[];
 extern "C" char lbl_8055C864[1];
@@ -3143,7 +3143,7 @@ extern "C" void addAnimToWaitFor(char *);
     int temp;
     if (p[0x64] == 0) { /* not frozen: ask to be shown and refresh the context */
         p[0x18] = 1;
-        *(int *)(p + 0x1c) = fn_80221EA8();
+        *(int *)(p + 0x1c) = getUiCustomControlGroup();
     }
     if (*(Widget **)(p + 0x60) != 0) {
         int y;
@@ -3531,7 +3531,7 @@ void fn_802857A8(void *arg0) {
     char ch;
     char tmp0[0x64], tmp1[0x64], tmp2[0x64], tmp3[0x64], other[0x14], *stack;
     p[0x18] = 1;
-    *(int *)(p + 0x1c) = fn_80221EA8();
+    *(int *)(p + 0x1c) = getUiCustomControlGroup();
     obj = *(void **)(p + 0x60);
     if (obj) {
         b = *(int *)(p + 8);

@@ -5867,7 +5867,7 @@ extern "C" void registerPanelField(void *panel, s32 fieldId, void *value, s32 si
 extern "C" char lbl_8033DA2C[];
 #pragma push
 #pragma scheduling 603
-extern "C" s32 fn_80221EA8(void *arg0) {
+extern "C" s32 getUiCustomControlGroup(void *arg0) {
     extern char lbl_8033DA2C[];
     void *sub = *(void**)((u8*)arg0 + 0x14);
     u32 group = *(u32*)((u8*)sub + 0x238);
