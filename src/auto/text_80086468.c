@@ -953,7 +953,7 @@ extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
-void *fn_80095C64(void **head, u32 attr);
+void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char lbl_80316870[];
 extern char lbl_80315D00[];
 extern char lbl_8031669C[];
@@ -12373,7 +12373,7 @@ void bta_dm_sdp_result(u8 *p_data) {
             (p_sdp_rec = SDP_FindServiceInDb(DM_SCB_P_SDP_DB, service, 0)) != 0) {
             if (service == UUID_SERVCLASS_PNP_INFORMATION) {
                 /* a Plug and Play record only counts if our stack's version attribute is in it */
-                if (p_sdp_rec != 0 && ((void *(*)(void **, u16))fn_80095C64)((void **)p_sdp_rec, ATTR_ID_EXT_BRCM_VERSION) != 0)
+                if (p_sdp_rec != 0 && ((void *(*)(void **, u16))sdpFindAttributeInRec)((void **)p_sdp_rec, ATTR_ID_EXT_BRCM_VERSION) != 0)
                     service_found = TRUE;
             } else {
                 service_found = TRUE;
@@ -17108,8 +17108,8 @@ s32 HID_HostGetSDPRecord(void *addr, void *p_db, u32 db_len, void *sdp_cback) {
     return 3;
 }
 
-/* fn_80095C64 is the stack's SDP_FindAttributeInRec(). */
-void *fn_80095C64(void **head, u32 attr);
+/* sdpFindAttributeInRec is the stack's SDP_FindAttributeInRec(). */
+void *sdpFindAttributeInRec(void **head, u32 attr);
 
 /* HID host SDP result codes and attribute mask bits, from
    stack/include/hidh_api.h - that header can't be included here, its prototypes
@@ -17245,7 +17245,7 @@ void hidh_search_callback(UINT16 sdp_result) {
     memset(p_nvi, 0, sizeof(tHID_DEV_SDP_INFO));
     /* First, verify the mandatory fields we care about: the first report
        descriptor of the HID descriptor list has to be a text string. */
-    if (((p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_DESCRIPTOR_LIST)) == NULL)
+    if (((p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_DESCRIPTOR_LIST)) == NULL)
         || (SDP_DISC_ATTR_TYPE(p_attr->attr_len_type) != DATA_ELE_SEQ_DESC_TYPE)
         || ((p_subattr1 = p_attr->attr_value.v.p_sub_attr) == NULL)
         || (SDP_DISC_ATTR_TYPE(p_subattr1->attr_len_type) != DATA_ELE_SEQ_DESC_TYPE)
@@ -17261,21 +17261,21 @@ void hidh_search_callback(UINT16 sdp_result) {
         p_nvi->dscp_info.dsc_list = (UINT8 *)&p_repdesc->attr_value;
 
     /* The optional boolean attributes, each with its bit in the mask. */
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_VIRTUAL_CABLE);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_VIRTUAL_CABLE);
     if (p_attr != NULL && p_attr->attr_value.v.u8) attr_mask |= HID_VIRTUAL_CABLE;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_RECONNECT_INITIATE);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_RECONNECT_INITIATE);
     if (p_attr != NULL && p_attr->attr_value.v.u8) attr_mask |= HID_RECONN_INIT;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_NORMALLY_CONNECTABLE);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_NORMALLY_CONNECTABLE);
     if (p_attr != NULL && p_attr->attr_value.v.u8) attr_mask |= HID_NORMALLY_CONNECTABLE;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_SDP_DISABLE);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_SDP_DISABLE);
     if (p_attr != NULL && p_attr->attr_value.v.u8) attr_mask |= HID_SDP_DISABLE;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_BATTERY_POWER);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_BATTERY_POWER);
     if (p_attr != NULL && p_attr->attr_value.v.u8) attr_mask |= HID_BATTERY_POWER;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_REMOTE_WAKE);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_REMOTE_WAKE);
     if (p_attr != NULL && p_attr->attr_value.v.u8) attr_mask |= HID_REMOTE_WAKE;
 
     /* The three display strings, truncated to their buffer with a NUL. */
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_SERVICE_NAME);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_SERVICE_NAME);
     if (p_attr != NULL) {
         len = SDP_DISC_ATTR_LEN(p_attr->attr_len_type);
         if (len < HID_MAX_SVC_NAME_LEN) {
@@ -17288,7 +17288,7 @@ void hidh_search_callback(UINT16 sdp_result) {
     } else
         p_nvi->svc_name[0] = 0;
 
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_SERVICE_DESCRIPTION);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_SERVICE_DESCRIPTION);
     if (p_attr != NULL) {
         len = SDP_DISC_ATTR_LEN(p_attr->attr_len_type);
         if (len < HID_MAX_SVC_DESCR_LEN) {
@@ -17301,7 +17301,7 @@ void hidh_search_callback(UINT16 sdp_result) {
     } else
         p_nvi->svc_descr[0] = 0;
 
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_PROVIDER_NAME);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_PROVIDER_NAME);
     if (p_attr != NULL) {
         len = SDP_DISC_ATTR_LEN(p_attr->attr_len_type);
         if (len < HID_MAX_PROV_NAME_LEN) {
@@ -17314,15 +17314,15 @@ void hidh_search_callback(UINT16 sdp_result) {
     } else
         p_nvi->prov_name[0] = 0;
 
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_DEVICE_RELNUM);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_DEVICE_RELNUM);
     if (p_attr != NULL) p_nvi->rel_num = p_attr->attr_value.v.u16;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_COUNTRY_CODE);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_COUNTRY_CODE);
     if (p_attr != NULL) p_nvi->ctry_code = p_attr->attr_value.v.u8;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_DEVICE_SUBCLASS);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_DEVICE_SUBCLASS);
     if (p_attr != NULL) p_nvi->sub_class = p_attr->attr_value.v.u8;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_PARSER_VERSION);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_PARSER_VERSION);
     if (p_attr != NULL) p_nvi->hpars_ver = p_attr->attr_value.v.u16;
-    p_attr = fn_80095C64((void **)p_rec, ATTR_ID_HID_LINK_SUPERVISION_TO);
+    p_attr = sdpFindAttributeInRec((void **)p_rec, ATTR_ID_HID_LINK_SUPERVISION_TO);
     if (p_attr != NULL) {
         attr_mask |= HID_SUP_TOUT_AVLBL;
         p_nvi->sup_timeout = p_attr->attr_value.v.u16;
@@ -25605,7 +25605,7 @@ BOOLEAN SDP_ServiceSearchAttributeRequest(UINT8 *p_bd_addr, tSDP_DISCOVERY_DB *p
     return TRUE;
 }
 
-void *fn_80095C64(void **p_rec, u32 attr) {
+void *sdpFindAttributeInRec(void **p_rec, u32 attr) {
     /* SDP_FindAttributeInRec: walk a discovered record's attribute list and
      * return the attribute whose ID matches attr, or NULL if none does. */
     tSDP_DISC_ATTR *p_attr = (tSDP_DISC_ATTR *)*p_rec;

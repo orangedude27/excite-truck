@@ -952,7 +952,7 @@ extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
-void *fn_80095C64(void **head, u32 attr);
+void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char lbl_80316870[];
 extern char lbl_80315D00[];
 extern char lbl_8031669C[];
@@ -3414,8 +3414,8 @@ extern void fn_80086468(void *timer);
 extern s32 HID_HostGetSDPRecord(void *addr, void *p_db, u32 db_len, void *sdp_cback);
 
 
-/* fn_80095C64 is the stack's SDP_FindAttributeInRec(). */
-void *fn_80095C64(void **head, u32 attr);
+/* sdpFindAttributeInRec is the stack's SDP_FindAttributeInRec(). */
+void *sdpFindAttributeInRec(void **head, u32 attr);
 
 /* HID host SDP result codes and attribute mask bits, from
    stack/include/hidh_api.h - that header can't be included here, its prototypes
@@ -4413,7 +4413,7 @@ extern BOOLEAN SDP_InitDiscoveryDb(tSDP_DISCOVERY_DB *p_db, UINT32 len, UINT16 n
                              UINT16 *p_attr_list);
 
 
-extern void *fn_80095C64(void **p_rec, u32 attr);
+extern void *sdpFindAttributeInRec(void **p_rec, u32 attr);
 
 
 extern void *sdp_find_attribute(void *, u32, u32);

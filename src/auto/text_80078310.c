@@ -953,7 +953,7 @@ extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
-void *fn_80095C64(void **head, u32 attr);
+void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char lbl_80316870[];
 extern char lbl_80315D00[];
 extern char lbl_8031669C[];
@@ -3292,8 +3292,8 @@ extern char lbl_803176E8[];
 #pragma opt_common_subs reset
 typedef void (*hidd_pm_callback)(u32, u8, void *);
 
-/* fn_80095C64 is the stack's SDP_FindAttributeInRec(). */
-void *fn_80095C64(void **head, u32 attr);
+/* sdpFindAttributeInRec is the stack's SDP_FindAttributeInRec(). */
+void *sdpFindAttributeInRec(void **head, u32 attr);
 
 /* HID host SDP result codes and attribute mask bits, from
    stack/include/hidh_api.h - that header can't be included here, its prototypes
