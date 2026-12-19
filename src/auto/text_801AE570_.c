@@ -13,10 +13,10 @@ void initRaceResultModule(void);
 DECL_SECTION(".ctors$00") funcptr_t D_802ED23C = initRaceResultModule;
 
 void initRaceResultModule(void) {
-    /* C++ static initializer (its .ctors entry is at 0x802ED23C) of the module
-     * whose code starts at isLapTrackedCompetitor: chain this module's static-destructor
-     * record onto the global list, then set the module's state word to the
-     * 0xFFFF0000 "nothing set yet" sentinel. */
+    /* C++ static initializer (its .ctors entry is at 0x802ED23C) of the race-result
+     * module in text_801AE600_.c: push this module's static-destructor record onto
+     * the global list, then set the module's state word to the 0xFFFF0000
+     * "nothing set yet" sentinel. */
     fn_8000D838(&gRaceResultDtorRecord);
     gRaceResultStateWord = 0xFFFF0000;
 }
