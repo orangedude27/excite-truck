@@ -1069,7 +1069,7 @@ extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
 }
 #pragma cplusplus off
 #pragma cplusplus on
-extern "C" void updateWaterQuadChildEffect(void *self) {
+/* If the WaterQuad has a child effect and the global trigger flag is set, call the child's slot-0xC update method. */ extern "C" void updateWaterQuadChildEffect(void *waterQuad) {
     class Child {
     public:
         virtual void v0();
@@ -1077,7 +1077,7 @@ extern "C" void updateWaterQuadChildEffect(void *self) {
     };
     /* If a child is attached and the global trigger flag is set, invoke the
      * child's vtable slot-0xC method. */
-    void *child = *(void **)((char *)self + 0x2c58);
+    void *child = *(void **)((char *)waterQuad + 0x2c58);
     if (child == 0)
         return;
     if (lbl_8055CF71 == 0)
