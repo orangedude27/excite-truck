@@ -789,7 +789,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void cpulightSetupDrawForMode(int);
 extern void CpuLight_ResetVideoState(void);
 extern void CpuLight_DrawFadeFans();
-extern float fn_801DCF48(int, float, float);
+extern float getGroundHeightAndNormal(int, float, float);
 #pragma push
 #pragma processor 750
 void fn_802B1758(void *arg0) {
@@ -871,7 +871,7 @@ void fn_802B1758(void *arg0) {
                 x = (float)sign * radius;
                 sign = (v_i_a2 & 2) ? -1 : 1;
                 z = (float)sign * radius;
-                y = fn_801DCF48(0, x, z);
+                y = getGroundHeightAndNormal(0, x, z);
                 point[0] = x;
                 point[1] = y;
                 point[2] = z;
@@ -885,7 +885,7 @@ void fn_802B1758(void *arg0) {
                 x = radius * (float)sign;
                 sign = (v_i_a2 & 2) ? -1 : 1;
                 z = radius * (float)sign;
-                y = fn_801DCF48(0, x, z);
+                y = getGroundHeightAndNormal(0, x, z);
                 point[0] = x;
                 point[1] = y;
                 point[2] = z;

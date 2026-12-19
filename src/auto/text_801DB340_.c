@@ -177,39 +177,41 @@ extern float lbl_80562B6C;
 #pragma processor 750
 #pragma scheduling 603
 float fn_801DB398(float grid[4][4], float t, float u) {
+    float t3;
+float __repair_t3_1;
     float values[4];
     float *src = (float *)grid;
     int qq;
-    float temp;
     for (qq = 0; qq < 4; qq++) {
         float p2 = src[8];
         float p0 = src[0];
-        float p1 = src[4];
-        float p3 = src[12];
         float m0 = 0.5f * (p2 - p0);
+        float p1 = src[4];
         float dp = p2 - p1;
+        float p3 = src[12];
         float m1 = 0.5f * (p3 - p1);
         float a = (m0 + m1) - 2.0f * dp;
         float b = (3.0f * dp - 2.0f * m0) - m1;
         float t2 = t * t;
-        float t3 = t2 * t;
-        temp = p1 + (m0 * t + (a * t3 + b * t2));
-        values[qq] = temp;
+        float temp;
+        temp = t2 * t;
+        t3 = temp;
+        values[qq] = p1 + (m0 * t + (a * t3 + b * t2));
         src++;
     }
     {
         float p2 = values[2];
         float p0 = values[0];
+        float m0 = 0.5f * (p2 - p0);
         float p1 = values[1];
         float p3 = values[3];
-        float m0 = 0.5f * (p2 - p0);
         float dp = p2 - p1;
         float m1 = 0.5f * (p3 - p1);
         float a = (m0 + m1) - 2.0f * dp;
         float b = (3.0f * dp - 2.0f * m0) - m1;
         float u2 = u * u;
-        float u3 = u2 * u;
-        return p1 + (m0 * u + (a * u3 + b * u2));
+        __repair_t3_1 = u2 * u;
+        return p1 + (m0 * u + (a * __repair_t3_1 + b * u2));
     }
 }
 static inline float eval_spline(const float *p, int stride, float t, float *out_deriv) {
@@ -745,7 +747,7 @@ float groundHeightAt(void) {
 #pragma paired_single off
 #pragma opt_common_subs on
 #pragma scheduling invalid_target
-float fn_801DCF48(void *arg0, float farg0, float farg1)
+float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
 {
   extern float lbl_80562B84;
   extern float lbl_80562BBC;

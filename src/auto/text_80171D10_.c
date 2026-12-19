@@ -1521,7 +1521,7 @@ int fn_80174314(void) {
 void fn_8017431C(int arg0, int arg1)
 {
   extern int fn_802B04D4(float *);
-  extern float fn_801DCF48(void *, float, float);
+  extern float getGroundHeightAndNormal(void *, float, float);
   extern void resetCarToDefaultAppearance();
   extern void invalidateIndex(short *);
   extern void setupGroundCameraFrame(void *, void *, float *);
@@ -1573,7 +1573,7 @@ void fn_8017431C(int arg0, int arg1)
       tgt[1] = lbl_80561A44;
       tgt[0] = pv.a;
       tgt[2] = pv.b;
-      tgt[1] = fn_801DCF48(0, tgt[0], tgt[2]);
+      tgt[1] = getGroundHeightAndNormal(0, tgt[0], tgt[2]);
       inside = 0;
       if ((fn_802B04D4(p) != 0) && (isPointInBoundSet(sp38) == 0))
       {

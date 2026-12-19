@@ -3842,7 +3842,7 @@ extern char s_floatEpsilon[];
 extern float lbl_805622B4, lbl_805622C0, lbl_805622C4, lbl_805622C8;
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(const void *);
-extern void fn_801DCF48(float *, float, float);
+extern void getGroundHeightAndNormal(float *, float, float);
 extern int getAutomationByte5E(int), getAutomationEntryByte5F(int), getAutomationEntryByte60(int), isRacerProgressBelowThreshold(int);
 extern int fn_80167758(void), fn_80167768(float);
 void fn_80198530(AIDriver *o)
@@ -4114,7 +4114,7 @@ void fn_80198530(AIDriver *o)
     {
       float *a5;
       float mag;
-      fn_801DCF48(normalVec, o->vehicle->pos[0], o->vehicle->pos[2]);
+      getGroundHeightAndNormal(normalVec, o->vehicle->pos[0], o->vehicle->pos[2]);
       a5 = o->currPathTangent;
       dirVec[0] = a5[2];
       dirVec[1] = 0.0f;

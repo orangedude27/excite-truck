@@ -1284,7 +1284,9 @@ extern "C" void buildFallbackRoadObjectList(void) {
     }
     entry = operatorNew(0x10, lbl_8034A9E4);
     if (entry != 0) {
-        buffer = ((void *(*)(int, void *))operatorNewArray)(total * 0x54 + 0x10, lbl_8034A9E4);
+        int sz = total * 0x54;
+        char *tag = lbl_8034A9E4;
+        buffer = ((void *(*)(int, char *))operatorNewArray)(sz + 0x10, tag);
         items = constructNewArray(buffer, (void *)fn_802BA560, 0, 0x54, total);
         *(void **)entry = items;
         *(int *)((char *)entry + 8) = total;
@@ -1341,7 +1343,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern void *DrawList_getGlobalDrawDirection(void);
     extern void fn_801E0F78(void *, void *, void *, float);
     extern void fn_8001BA68(void *);
-    extern float fn_801DCF48(void *, float, float);
+    extern float getGroundHeightAndNormal(void *, float, float);
     extern float fn_801E0FA4(void *, void *);
     extern float remapRange(float,float,float,float,float);
     extern void fn_802BAA50(void *);
@@ -1352,9 +1354,9 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     float j[3], h[3];
     union { unsigned long long bits; float v[2]; } value;
     float g[2], f[2], e[2], d[2], c[2], b[2], a[2];
+    int *cand;
     int *entry;
     int index;
-    int *cand;
     char *name;
     char *result;
     int state;
@@ -1375,7 +1377,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     fn_801E0F78(f,arg1,b,lbl_80564CC4);
     fn_8001BA68(j);
     {
-        float diff = fn_801DCF48(j,f[0],f[1]);
+        float diff = getGroundHeightAndNormal(j,f[0],f[1]);
         if (diff != lbl_80564CD8) {
             fn_801602B0(g);
             fn_8016029C(g,j);
@@ -1385,16 +1387,18 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     fn_802BA848(result,c,b,a);
     *(int *)(result+8)=1;
     name=((Object *)arg0)->name(&lbl_8055CEF8);
-    for (index = 0; index < *(volatile int *)((char *)&sRenderEntryList + 4); index++) {
-        int *cand = (*(int ***)&sRenderEntryList)[index];
+    for (index = 0; index < *(volatile int *)(sRenderEntryList + 4); index++) {
+        int *temp;
+        temp = (*(int ***)sRenderEntryList)[index];
+        cand = temp;
         if (stricmp((char *)cand[0], name) == 0) {
             entry = cand;
             goto found;
         }
     }
     {
-        int byteOff = (*(volatile int *)((char *)&sRenderEntryList + 4))++ << 2;
-        char *items = *(char **)&sRenderEntryList;
+        int byteOff = (*(volatile int *)(sRenderEntryList + 4))++ << 2;
+        char *items = *(char **)sRenderEntryList;
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
             entry[0] = (int)name;
@@ -1453,7 +1457,7 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
   out[15] = k1 * u;
   out[12] = -((z0 * q) + (z1 * ((-x0) / d)));
   temp2 = (f32) ((0, -((double) ((z1 * u) + (z0 * w)))));
-  out[16] = (temp2 * k1) + cc;
+  out[16] = (cc) + ((temp2 * k1));
   lo = (lo < hi) ? (lo) : (hi);
   hi = c[0] + a[0];
   lo = (hi < lo) ? (hi) : (lo);
@@ -1922,75 +1926,138 @@ unsigned int fn_802BB0FC(int a, int b)
 }
 #pragma push
 #pragma scheduling on
-void fn_802BB3B8(int a, int b) {
-    /* Traverse pending render batches, draw them, and clear their lists. */
-    register int i;
-    register int off;
-    RenderEntry *entry;
-    RenderNode *node;
-    RenderBatch *batch;
-    int j, v;
-    u16 **items;
-    RenderMatrix matrix; int zero = 0;
-    for (i = 0, off = 0; i < *(s32 *)(sRenderEntryList + 4); i++, off += 4) {
-        entry = *(RenderEntry **)(*(char **)sRenderEntryList + off);
-        if (entry->kind == 999) continue;
-        node = entry->nodes;
-        if (!node) continue;
-        if (entry->state == -2) goto clear_nodes;
-        switch (node->type) { case 0: case 1: {
-            DrawList_ResetAndBeginMode2(); fn_802DC130();
-            node = entry->nodes;
-            while (node) {
-                if (node->batches) {
-                    if (node->enabled) {
-                        ((void (*)(int,void *))gxLoadTexMtx)(0, (char *)node + 0x24);
-                        batch = node->batches;
-                        do {
-                            for (j = 0; j < batch->count; j++) {
-                                items = batch->items;
-                                drawCpuLightIndexedMode0(a,b,items[j],*items[j]+1);
-                                v = *items[j] - 1;
-                                gRenderedTriangleCount += v & ~(v >> 31);
-                            }
-                            batch = batch->next;
-                        } while (batch);
-                    }
-                    node->count = zero; node->batches = (RenderBatch *)zero;
-                }
-                node = node->next;
-            }
-            fn_802DC134(); DrawList_RestoreNormalMode();
-        break; } case 2: {
-            fn_802C28C0(); DrawList_ResetAndBeginMode2(); fn_802DC278();
-            bindTextureSlotToUnit(entry->state,1);
-            bindTextureSlotToUnit(((int (*)(void))fn_802C21B8)(),2);
-            matrix = *(RenderMatrix *)lbl_802FAB40;
-            ((void (*)(int,void *))gxLoadTexMtx)(2,&matrix);
-            node = entry->nodes;
-            while (node) {
-                if (node->batches) {
-                    ((void (*)(int,void *))gxLoadTexMtx)(0,(char *)node + 0x34);
-                    batch = node->batches;
-                    do {
-                        for (j = 0; j < batch->count; j++) {
-                            items = batch->items;
-                            drawCpuLightIndexedMode1(a,b,items[j],*items[j]+1);
-                            v = *items[j] - 1;
-                            gRenderedTriangleCount += v & ~(v >> 31);
-                        }
-                        batch = batch->next;
-                    } while (batch);
-                    node->count = zero; node->batches = (RenderBatch *)zero;
-                }
-                node = node->next;
-            }
-            bindTextureSlotToUnit(-1,1); bindTextureSlotToUnit(-1,2); fn_802DC27C(); DrawList_RestoreNormalMode();
-        break; } }
-        continue;
-clear_nodes:
-        while (node) { node->count = zero; node->batches = (RenderBatch *)zero; node = node->next; }
+volatile unsigned short fn_802BB3B8(unsigned int a, int b)
+{
+  int i;
+  int i_arm;
+  int off;
+  RenderEntry *entry;
+  RenderNode *node;
+  RenderBatch *batch;
+  int j;
+  int v;
+  u16 **items;
+  RenderMatrix matrix;
+  int zero = 0;
+  for (i = 0, off = 0; i < (*((s32 *) (sRenderEntryList + 4))); i++, off += 4)
+  {
+    if (batch)
+    {
+      entry = *((RenderEntry **) ((*((char **) sRenderEntryList)) + off));
     }
+    else
+    {
+      entry = *((RenderEntry **) ((*((char **) sRenderEntryList)) + off));
+    }
+    if (entry->kind == 999)
+    {
+      continue;
+    }
+    node = entry->nodes;
+    if (!node)
+    {
+      continue;
+    }
+    if (entry->state == (-2))
+    {
+      goto clear_nodes;
+    }
+    switch (node->type)
+    {
+      case 0:
+
+      case 1:
+      {
+        DrawList_ResetAndBeginMode2();
+        fn_802DC130();
+        node = entry->nodes;
+        while (node)
+        {
+          if (node->batches)
+          {
+            if (node->enabled)
+            {
+              ((void (*)(int, void *)) gxLoadTexMtx)(0, ((char *) node) + 0x24);
+              batch = node->batches;
+              do
+              {
+                for (j = 0; j < batch->count; j++)
+                {
+                  items = batch->items;
+                  drawCpuLightIndexedMode0(a, b, items[j], (*items[j]) + 1);
+                  i_arm = (v = (*items[j]) - 1) & (~(v >> 31)); gRenderedTriangleCount += i_arm;
+                }
+
+                batch = batch->next;
+              }
+              while (batch);
+            }
+            node->count = zero;
+            node->batches = (RenderBatch *) zero;
+          }
+          node = node->next;
+        }
+
+        fn_802DC134();
+        DrawList_RestoreNormalMode();
+        break;
+      }
+
+      case 2:
+      {
+        fn_802C28C0();
+        DrawList_ResetAndBeginMode2();
+        fn_802DC278();
+        bindTextureSlotToUnit(entry->state, 1);
+        bindTextureSlotToUnit(((int (*)(void)) fn_802C21B8)(), 2);
+        matrix = *((RenderMatrix *) lbl_802FAB40);
+        ((void (*)(int, void *)) gxLoadTexMtx)(2, &matrix);
+        node = entry->nodes;
+        while (node)
+        {
+          if (node->batches)
+          {
+            ((void (*)(int, void *)) gxLoadTexMtx)(0, ((char *) node) + 0x34);
+            batch = node->batches;
+            do
+            {
+              for (j = 0; j < batch->count; j++)
+              {
+                items = batch->items;
+                drawCpuLightIndexedMode1(a, b, items[j], (*items[j]) + 1);
+                gRenderedTriangleCount += (0, (v = (*items[j]) - 1) & (~(v >> 31)));
+              }
+
+              batch = batch->next;
+            }
+            while (batch);
+            node->count = zero;
+            node->batches = (RenderBatch *) zero;
+          }
+          node = node->next;
+        }
+
+        bindTextureSlotToUnit(-1, 1);
+        bindTextureSlotToUnit(-1, 2);
+        fn_802DC27C();
+        DrawList_RestoreNormalMode();
+        break;
+      }
+
+    }
+
+    continue;
+    clear_nodes:
+    while (node)
+    {
+      node->count = zero;
+      node->batches = (RenderBatch *) zero;
+      node = node->next;
+    }
+
+
+  }
+
 }
 #pragma pop
 

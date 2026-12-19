@@ -232,7 +232,6 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
   s32 counts[6];
   s32 *countPtr;
   s32 flags;
-  Cell *entry;
   s16 x;
   s16 y;
   s32 i;
@@ -241,21 +240,16 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
   s32 xOffset;
   s32 yOffset;
   s32 best;
-  flags = 0;
-  memset(counts, 0, 0x18);
+  Cell *entry;
+  
+  memset((flags = 0, counts), 0, 0x18);
   if (arg2 == 4)
   {
-    if (1)
+    for (x = arg0 - arg2; x <= arg0 + arg2; x += 2)
     {
-      x = arg0 - arg2;
-    }
-    while (x <= (arg0 + arg2))
-    {
-      y = arg1 - arg2;
-      while (y <= (arg1 + arg2))
+      for (y = arg1 - arg2; y <= arg1 + arg2; y += 2)
       {
-        half = 0;
-        do
+        for (half = 0; half < 6; half++)
         {
           value = fn_802BBD38(x, y, half);
           counts[half] += value;
@@ -263,15 +257,9 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
           {
             flags |= 1 << half;
           }
-          half++;
         }
-        while (half < 6);
-        y += 2;
       }
-
-      x += 2;
     }
-
   }
   else
   {
@@ -347,7 +335,7 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
     }
 }
 
-extern f32 fn_801DCF48(s32, f32, f32);
+extern f32 getGroundHeightAndNormal(s32, f32, f32);
 extern f64 ceil(f64);
 extern f64 lbl_80564D70;
 extern f32 lbl_80564D50;
@@ -360,31 +348,17 @@ extern f32 lbl_80564D68;
 #pragma processor 750
 void initFanInfoVisibilityMasks(void)
 {
-  s32 step;
+  u32 step;
   s32 start;
   s32 size;
-  int new_var;
   s16 x;
   s16 y;
   s32 raw;
   f32 rounded;
-  f32 subtract_value;
-  f32 correction;
-  f32 threshold;
-  f64 new_var2;
-  f32 offset;
-  f32 scale;
   if (gFanInfoLoaded != 0)
   {
     return;
   }
-  offset = lbl_80564D54;
-  new_var2 = lbl_80564D50;
-  scale = new_var2;
-  threshold = lbl_80564D5C;
-  correction = lbl_80564D58;
- if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
-  subtract_value = lbl_80564D68;
   size = 4;
   goto size_check;
   size_loop:
@@ -401,19 +375,19 @@ void initFanInfoVisibilityMasks(void)
   y_loop:
   {
     void *cell = findGridCell(x, y, size);
-    f32 height = fn_801DCF48(0, ((f32) x) * scale, ((f32) y) * scale) - offset;
-    if (height < threshold)
+    f32 height = getGroundHeightAndNormal(0, ((f32) x) * 2.0f, ((f32) y) * 2.0f) - (-12.0f);
+    f64 ceilArg;
+    if (height < 0.0f)
     {
-      height = height - (correction);
+      height = height - 0.5f;
     }
     else
     {
-      height = (correction) + height;
+      height = 0.5f + height;
     }
-    new_var2 = lbl_80564D60;
-    new_var = 14;
-    *((s32 *) (((char *) cell) + 8)) = ((*((s32 *) (((char *) cell) + 8))) & 0xFF803FFF) | (((s32) height) << new_var);
-    rounded = ((f32) ceil(new_var2)) - subtract_value;
+    ceilArg = lbl_80564D60;
+    *((s32 *) (((char *) cell) + 8)) = ((*((s32 *) (((char *) cell) + 8))) & 0xFF803FFF) | (((s32) height) << 14);
+    rounded = ((f32) ceil(ceilArg)) - 1.0f;
     raw = *((s32 *) (((char *) cell) + 8));
     *((s32 *) (((char *) cell) + 8)) = (raw & 0xFFFFC3FF) | (((s32) rounded) << 10);
   }

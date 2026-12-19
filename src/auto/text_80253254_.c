@@ -943,7 +943,7 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
 void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
     extern double atan(double), ceil(double), cos(double), sin(double);
     extern float dotProduct3(float, float, float, float, float, float);
-    extern float fn_801DCF48(s32);
+    extern float getGroundHeightAndNormal(s32);
     extern void getUiCameraView(s32, void *);
     extern void buildUiViewFromVehicle(void *, int, int);
     extern void DrawList_getViewParams(void *, void *, void *, void *);
@@ -1102,7 +1102,7 @@ loop_27:
         M2C_FIELD(arg0, f32 *, 0xCC) = (f32)(temp_f9 + (M2C_FIELD(arg0, f32 *, 0xA8) * temp_f29_2) + (M2C_FIELD(arg0, f32 *, 0xB4) * temp_f23_3));
         M2C_FIELD(arg0, f32 *, 0xD0) = (f32)(temp_f7 + (M2C_FIELD(arg0, f32 *, 0xAC) * temp_f29_2) + (M2C_FIELD(arg0, f32 *, 0xB8) * temp_f23_3));
         M2C_FIELD(arg0, f32 *, 0xD4) = (f32)(M2C_FIELD(&lbl_80498E18, f32 *, 8) + (M2C_FIELD(arg0, f32 *, 0xC8) * temp_f28_2) + (M2C_FIELD(arg0, f32 *, 0xB0) * temp_f29_2) + (M2C_FIELD(arg0, f32 *, 0xBC) * temp_f23_3));
-        if (((s32)sCurrentUiView != 0) && !((fn_801DCF48(0) + temp_f21) < M2C_FIELD(arg0, f32 *, 0xD0))) {
+        if (((s32)sCurrentUiView != 0) && !((getGroundHeightAndNormal(0) + temp_f21) < M2C_FIELD(arg0, f32 *, 0xD0))) {
             var_r26 += 1;
             var_f31 += temp_f22_2;
             if (var_r26 >= 0x190) {

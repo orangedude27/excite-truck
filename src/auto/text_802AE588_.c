@@ -28,7 +28,7 @@ extern void fn_802B0114(void);
 extern s32 fn_802B0118(void *);
 extern s32 fn_802B0124(void *);
 extern s32 fn_802B0130(void *);
-extern float fn_801DCF48(int, float, float);
+extern float getGroundHeightAndNormal(int, float, float);
 extern void enableCpuLighting(void);
 extern void updateAndDrawTreeVolumes(void);
 extern void disableCpuLighting(void);
@@ -791,7 +791,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
                 temp_f2_3 = (f32) *(s16 *)((u8 *)(temp_r26) + (2)) * temp_f31;
                 spC8 = temp_f1_3;
                 spD0 = temp_f2_3;
-                spCC = fn_801DCF48(0, temp_f1_3, temp_f2_3);
+                spCC = getGroundHeightAndNormal(0, temp_f1_3, temp_f2_3);
                 var_f18 = lbl_80564B88;
             } else {
                 temp_r4_3 = temp_r4_2 >> 1;
@@ -1289,7 +1289,7 @@ int addTerrainGridPoint(int gridX, int gridZ) {
     float z = (float)gridZ * gridCellSize;
     point[0] = x;
     point[2] = z;
-    point[1] = fn_801DCF48(0, x, z);
+    point[1] = getGroundHeightAndNormal(0, x, z);
     return (unsigned short)appendPointToBuffer(lbl_8055F974, (int)point);
 }
 #pragma pop
@@ -1314,7 +1314,7 @@ int addTerrainGridPoint(int gridX, int gridZ) {
 }
 
 extern int appendPointToBuffer(int, int);
-extern float fn_801DCF48(int, float, float);
+extern float getGroundHeightAndNormal(int, float, float);
 extern double lbl_80564B70;
 typedef union { double d; u32 u[2]; } Cvt802B;
 unsigned short fn_802B0070(int point) {
@@ -1332,7 +1332,7 @@ void fn_802B009C(void *arg0, int arg1, int arg2, int arg3) {
     float z = (float)arg3 * gridCellSize;
     out[0] = x;
     out[2] = z;
-    out[1] = fn_801DCF48(arg1, x, z);
+    out[1] = getGroundHeightAndNormal(arg1, x, z);
 }
 #pragma pop
 /* No-op hook: callers pass the address of a Vec-like slot to be initialized

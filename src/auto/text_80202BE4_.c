@@ -364,7 +364,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
 extern s32 beginDrawListPass(s32, ...);
 extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern void DrawList_endMeshPass(void);
-extern double fn_801DCF48(s32, f32, f32);
+extern double getGroundHeightAndNormal(s32, f32, f32);
 extern f32 PSVECMag(const void *);
 extern double cos(double);
 extern double sin(double);
@@ -425,7 +425,7 @@ void fn_80203380(void *argp) {
             z = ((p[0] * s) + (p[1] * c)) + arg0[11];
             p[0] = x;
             p[1] = z;
-            y = (f32)fn_801DCF48(0, p[0], p[1]);
+            y = (f32)getGroundHeightAndNormal(0, p[0], p[1]);
             pos[0] = p[0];
             pos[1] = y;
             pos[2] = p[1];

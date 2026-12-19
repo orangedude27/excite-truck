@@ -61,7 +61,7 @@ extern float lbl_80564C60;
 extern s32 FileOpenSecondary(void *);
 extern void File_writef(s32, const char *, ...);
 extern void closeFileHandle(void *);
-extern float fn_801DCF48(float *, float, float);
+extern float getGroundHeightAndNormal(float *, float, float);
 extern char lbl_8034A8B0[];
 extern float gTerrainRebuildInterval;
 #define FRAME_STEP gTerrainRebuildInterval /* 0.05: step added per frame (max clamp is 10) */
@@ -430,14 +430,14 @@ void fn_802B5F98(void) {
     File_writef(handle, base + 0x3c);
     File_writef(handle, base + 0x50);
 
-    uvScale = lbl_80564C60;
-    gridScale = lbl_80564C58;
+    uvScale = 1.0f / 1024.0f;
+    gridScale = 2.0f;
     index = 0;
     for (i = -0x200; i <= 0x200; i += 8) {
         for (j = -0x200; j <= 0x200; j += 8, index++) {
             x = (float)i * gridScale;
             z = (float)j * gridScale;
-            height = fn_801DCF48(points, x, z);
+            height = getGroundHeightAndNormal(points, x, z);
             u = (float)(i + 0x200) * uvScale;
             v = (float)(j + 0x200) * uvScale;
             File_writef(handle, base + 0x60, x, height, z);
@@ -1272,7 +1272,7 @@ s32 drawTerrainMarker(s16 gridX, s16 gridY, s32 alpha, s32 rgb, f32 heightOffset
     tip.x = lbl_80564C88 + (f32)gridX * lbl_80564C58;
     tip.y = 0.0f;
     tip.z = lbl_80564C88 + (f32)gridY * lbl_80564C58;
-    groundHeight = 0.5f + fn_801DCF48(0, tip.x, tip.z);
+    groundHeight = 0.5f + getGroundHeightAndNormal(0, tip.x, tip.z);
     tip.y = groundHeight;
     foot = tip;
     tip.y = groundHeight + heightOffset;
@@ -2329,8 +2329,8 @@ void registerDebugCounter(const char *arg0, s32 arg1)
     volatile s32 savedArg;
     volatile s32 zero;
   } local;
-  s32 count;
   char *base;
+  s32 count;
   char *dst;
   volatile u8 *src;
   s32 n;

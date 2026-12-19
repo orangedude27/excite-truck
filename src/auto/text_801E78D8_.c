@@ -1451,7 +1451,7 @@ void drawCourseModel(void) {
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern int strcollThunk(const char *, const char *, int);
-extern double fn_801DCF48(long, float, float);
+extern double getGroundHeightAndNormal(long, float, float);
 extern double mslSqrt(float);
 extern void createStaticObjectInstance(void *, void *, long);
 extern long mrModelCreateFromPath(void *, long, long);
@@ -1524,7 +1524,7 @@ void fn_801E96D8(long arg0)
                 prevPos.x = start2d.x;
                 prevPos.y = 0.0f;
                 prevPos.z = start2d.y;
-                prevPos.y = fn_801DCF48(0, start2d.x, start2d.y);
+                prevPos.y = getGroundHeightAndNormal(0, start2d.x, start2d.y);
                 do
                 {
                     boundedSprintf(keyBuf, 16, lbl_8055AF58, pointIdx);
@@ -1551,7 +1551,7 @@ void fn_801E96D8(long arg0)
                         curPos.x = next2d.x;
                         curPos.y = 0.0f;
                         curPos.z = next2d.y;
-                        curY = fn_801DCF48(0, next2d.x, next2d.y);
+                        curY = getGroundHeightAndNormal(0, next2d.x, next2d.y);
                         curPos.y = curY;
 
                         mid.x = curPos.x + 0.5f * (prevPos.x - curPos.x);

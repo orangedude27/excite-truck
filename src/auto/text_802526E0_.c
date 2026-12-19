@@ -10,7 +10,7 @@ extern f32 randFloatInRange(s32, f32, f32);
 extern f64 cos(void);
 extern f64 sin(f32);
 extern void PSVECCrossProduct(void *, void *, void *);
-extern f32 fn_801DCF48(void *, f32, f32);
+extern f32 getGroundHeightAndNormal(void *, f32, f32);
 extern s8 lbl_8055F308;
 extern u8 gUiCameraTable[];
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8, lbl_805639E8;
@@ -36,44 +36,47 @@ void fn_802526E0(void *arg0) {
     volatile f32 spC;
     volatile f32 sp8;
     volatile f32 *out = (volatile f32 *)arg0;
-    f32 a = 0.0f, b = 6.28319f;
-    f32 temp_f31, temp_f30, temp_f29, temp_f4, temp_f4_2, temp_f5;
-    f32 temp_f1, temp_f2, temp_f3, temp_f2_2, temp_f4_3, temp_f5_2, temp_f6;
-    f32 temp_f1_2;
-    temp_f29 = randFloatInRange(0, a, b);
-    temp_f31 = lbl_805639D4;
-    sp8 = temp_f31;
+    f32 a = 0.0f, b = 6.2831854820251465f;
+    f32 x, c, angle, s, c0, y, c325, rx, ry, py, px, pz, h, z0, ox, oy, oz;
+    f64 nx;
+    angle = randFloatInRange(0, a, b);
+    x = lbl_805639D4;
+    sp8 = x;
     spC = lbl_805639CC;
-    temp_f30 = (f32)cos();
-    temp_f4 = (f32)sin(temp_f29);
-    out[10] = (f32)lbl_805639CC;
-    temp_f4_2 = temp_f31 * temp_f4;
-    temp_f5 = ((f32)temp_f31 * temp_f30) - (spC * temp_f4);
-    temp_f1 = temp_f5 * lbl_805639C8;
-    out[9] = temp_f5;
-    temp_f3 = temp_f4_2 + (spC * temp_f30);
-    sp8 = temp_f5;
-    temp_f2 = temp_f3 * lbl_805639C8;
-    out[11] = temp_f3;
-    spC = temp_f3;
-    out[9] = temp_f1;
-    out[10] = (f32)(lbl_805639CC * lbl_805639C8);
-    out[11] = temp_f2;
-    temp_f2_2 = -spC;
-    temp_f4_3 = sp8;
-    temp_f5_2 = lbl_805639D8 + ((f32 (*)(s32, f32, f32, f32, f32, f32))fn_801DCF48)(0, temp_f1, temp_f2, temp_f3, temp_f4_2, temp_f5);
-    temp_f6 = sp8;
-    temp_f1_2 = spC;
-    out[10] = temp_f5_2;
-    out[0] = temp_f4_3;
-    out[1] = (f32)lbl_805639CC;
-    out[2] = temp_f1_2;
-    sp8 = (f32)temp_f2_2;
-    spC = temp_f6;
-    out[6] = (f32)temp_f2_2;
-    out[7] = (f32)lbl_805639CC;
-    out[8] = temp_f6;
-    ((void (*)(void *, void *, void *, f32, f32, f32, f32, f32, f32))PSVECCrossProduct)((void *)(out + 6), (void *)out, (void *)(out + 3), temp_f1_2, temp_f2_2, lbl_805639CC, temp_f4_3, temp_f5_2, temp_f6);
+    c = (f32)cos();
+    s = (f32)sin(angle);
+    c0 = lbl_805639CC;
+    y = spC;
+    c325 = lbl_805639C8;
+    out[10] = c0;
+    rx = ((f32)(f64)x * c) - (y * s);
+    ry = (x * s) + (y * c);
+    py = c0 * c325;
+    px = rx * c325;
+    out[9] = rx;
+    sp8 = rx;
+    pz = ry * c325;
+    out[11] = ry;
+    spC = ry;
+    out[9] = px;
+    out[10] = py;
+    out[11] = pz;
+    h = lbl_805639D8 + getGroundHeightAndNormal(0, px, pz);
+    nx = -spC;
+    z0 = lbl_805639CC;
+    ox = sp8;
+    oy = sp8;
+    oz = spC;
+    out[10] = h;
+    out[0] = ox;
+    out[1] = z0;
+    out[2] = oz;
+    sp8 = nx;
+    spC = oy;
+    out[6] = (f32)nx;
+    out[7] = z0;
+    out[8] = oy;
+    PSVECCrossProduct((void *)(out + 6), (void *)out, (void *)(out + 3));
 }
 
 #pragma push
@@ -124,7 +127,7 @@ void fn_8025280C(void *arg0,f32 amount) {
     velocity.z=self[26]; velocity.x=self[24]; velocity.y=self[25];
     right.x=self[4]; right.y=self[5]; right.z=self[6];
     velocity.y=-2.5f*(forward.x*unit.x+forward.z*unit.y);
-    height=position.y-((f32 (*)(void *, f32, f32))fn_801DCF48)(&normal,position.x,position.z);
+    height=position.y-((f32 (*)(void *, f32, f32))getGroundHeightAndNormal)(&normal,position.x,position.z);
     height=0.0f>height?0.0f:height;
     if(height>1.5f) {
         a=PSVECDotProduct(&normal,&forward);
@@ -202,104 +205,99 @@ extern double lbl_805639F0;
 #pragma use_lmw_stmw off
 void runVehicleSimStep(void)
 {
+  struct F1 { float v; };
   int a;
   int b;
   int c;
   int d;
   int count;
+  struct F1 pw2;
+  struct F1 cw2;
+  struct F1 pw1;
+  struct F1 cw1;
+  float prev[4];
+  float w[3];
+  Vec4_80252 previous;
+  Vec4_80252 current;
+  float tmp[4];
+  float p3[3];
+  float c3[3];
+  u8 *dst;
   int i;
   int j;
-  u8 *dst;
   float phase;
+
   fn_801BEDA8(&a, &b, &c, &d, &count);
   for (i = 0; i < count; i++)
   {
-    fn_8025280C((void *) (a + ((i & 0xFFFFFFFFu) * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));
+    fn_8025280C((void *) (a + (i * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));
   }
 
   carPostUpdate();
   phase = lbl_805639D0;
   dst = gUiCameraTable;
+  for (i = 0; i < count; i++, dst += 0x78)
   {
-      int i_1;
-      for (i_1 = 0; i_1 < count; i_1++, dst += 0x78)
-      {
-        float *angles = (float *) (b + (i_1 * 0x1f0));
-        float *src = (float *) (a + (i_1 * 0xb0));
-        float *wheel = (float *) (c + (i_1 * 0x190));
-        Vec4_80252 previous;
-        Vec4_80252 current;
-        float *out = (float *) dst;
-        {
-          float x = src[0];
-          float y = src[1];
-          float z = src[2];
-          out[9] = x;
-          out[10] = y;
-          out[11] = z;
-        }
-        {
-          float x = src[4];
-          float y = src[5];
-          float z = src[6];
-          out[0] = x;
-          out[1] = y;
-          out[2] = z;
-        }
-        {
-          float x = src[8];
-          float y = src[9];
-          float z = src[10];
-          out[3] = x;
-          out[4] = y;
-          out[5] = z;
-        }
-        {
-          float x = src[12];
-          float y = src[13];
-          float z = src[14];
-          out[6] = x;
-          out[7] = y;
-          out[8] = z;
-        }
-        {
-          float x = src[20];
-          float y = src[21];
-          float z = src[22];
-          out[24] = x;
-          out[25] = y;
-          out[26] = z;
-        }
-        {
-          float x = src[24];
-          float y = src[25];
-          float z = src[26];
-          out[27] = x;
-          out[28] = y;
-          out[29] = z;
-        }
-        current = *((Vec4_80252 *) (angles + 4));
-        previous = *((Vec4_80252 *) angles);
-        out[21] = current.y; out[22] = current.z; out[20] = current.x; out[23] = current.w;
-        for (j = 0; j < 4; j++)
-        {
-          s32 j_x4 = j * 4;
-          out[20 + j] = (float) fn_8002EFB4(phase + out[20 + j], lbl_805639F0);
-          out[16 + j] = wheel[j_x4 + 1] + ((float *) (&previous))[j];
-        }
-    
-        {
-          float w = out[23];
-          float z = out[22];
-          float y = out[21];
-          float x = out[20];
-          angles[7] = w;
-          angles[6] = z;
-          angles[5] = y;
-          angles[4] = x;
-        }
-        dst[0x30] = 1;
-      }
+    float *src = (float *) (a + (i * 0xb0));
+    float *angles = (float *) (b + (i * 0x1f0));
+    float *wheel = (float *) (c + (i * 0x190));
+    float *out = (float *) dst;
+    {
+      float x, y, z;
+      z = src[2]; y = src[1]; x = src[0];
+      out[9] = x; out[10] = y; out[11] = z;
+    }
+    {
+      float x, y, z;
+      z = src[6]; y = src[5]; x = src[4];
+      out[0] = x; out[1] = y; out[2] = z;
+    }
+    {
+      float x, y, z;
+      z = src[10]; y = src[9]; x = src[8];
+      out[3] = x; out[4] = y; out[5] = z;
+    }
+    {
+      float x, y, z;
+      z = src[14]; y = src[13]; x = src[12];
+      out[6] = x; out[7] = y; out[8] = z;
+    }
+    {
+      float x, y, z;
+      z = src[22]; y = src[21]; x = src[20];
+      out[24] = x; out[25] = y; out[26] = z;
+    }
+    {
+      float x, y, z;
+      z = src[26]; y = src[25]; x = src[24];
+      out[27] = x; out[28] = y; out[29] = z;
+    }
+    previous = *((Vec4_80252 *) angles);
+    current = *((Vec4_80252 *) (angles + 4));
+    cw1.v = current.w;
+    cw2 = cw1;
+    pw1.v = previous.w;
+    pw2 = pw1;
+    p3[0] = previous.x; p3[1] = previous.y; p3[2] = previous.z;
+    prev[0] = p3[0]; prev[1] = p3[1]; prev[2] = p3[2]; prev[3] = pw2.v;
+    c3[0] = current.x; c3[1] = current.y; c3[2] = current.z;
+    out[20] = c3[0]; out[21] = c3[1]; out[22] = c3[2]; out[23] = cw2.v;
+    for (j = 0; j < 4; j++, wheel += 4)
+    {
+      float wx, wy, wz;
+      out[20 + j] = (float) fn_8002EFB4(phase + out[20 + j], lbl_805639F0);
+      wz = wheel[2]; wy = wheel[1]; wx = wheel[0];
+      w[0] = wx; w[1] = wy; w[2] = wz;
+      out[16 + j] = w[1] + prev[j];
+    }
+
+    {
+      float tx, ty, tz, tw;
+      tw = out[23]; tz = out[22]; ty = out[21]; tx = out[20];
+      tmp[0] = tx; tmp[1] = ty; tmp[2] = tz; tmp[3] = tw;
+      angles[4] = tmp[0]; angles[5] = tmp[1]; angles[6] = tmp[2]; angles[7] = tmp[3];
+    }
+    dst[0x30] = 1;
   }
 
   fn_801BF1B4();
@@ -429,7 +427,7 @@ void fn_80253104(s32 arg0, void *arg1) {
         initUiCameraSlot(arg0);
     } else {
         basis = cam[arg0].basis;
-        basis.m[10] = lbl_805639FC + fn_801DCF48(0, basis.m[9], basis.m[11]);
+        basis.m[10] = lbl_805639FC + getGroundHeightAndNormal(0, basis.m[9], basis.m[11]);
         fn_801BE400(arg0, &basis, lbl_805639E8);
     }
 }
