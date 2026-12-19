@@ -126,7 +126,7 @@ extern float sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_80563320;
 extern char sMusicVolumeOptionKey[], sEffectsVolumeOptionKey[];
 extern void advanceGameState(void);
-void fn_8020CFEC(int arg0) {
+void decreaseVolumeSetting(int arg0) {
     float value;
     if (arg0 == 1)
         goto case_one;
@@ -630,7 +630,7 @@ int volumeMenuHandleMessage(int msg) {
             consumed = 0;
             break;
         }
-        fn_8020CFEC(menuSelection);
+        decreaseVolumeSetting(menuSelection);
         break;
     case 0x127:
         switch (menuSelection) {
