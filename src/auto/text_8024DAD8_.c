@@ -1344,7 +1344,7 @@ void *constructChassisList(s32 count) {
     return chassisList;
 }
 #pragma pop
-void fn_80250108(void *arg0) {
+void animateMenuHighlightValues(void *arg0) {
     extern f32 getFrameDeltaTime(void);
     f32 dt = getFrameDeltaTime();
     s32 i;
