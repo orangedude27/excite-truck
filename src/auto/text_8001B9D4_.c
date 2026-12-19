@@ -723,7 +723,6 @@ extern s32 Abend_Panic(const char *);
 extern const char lbl_802FD894[];
 extern const char lbl_802FD8C4[];
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 char *__repair_addr;
 
