@@ -1355,28 +1355,31 @@ void fn_8023B574(void *option) {
     }
 }
 #pragma dont_inline on
-/* Menu action 0x1e/0x1d: when either list is active, mute it, then put up the
- * confirm message box for the secondary list and restore the list states. */
-s32 confirmEraseData(s32 arg0) {
-    s32 flag1E;
-    s32 flag1D;
-    s32 result;
+/* Erase-data confirm action: hide the primary (0x1e) and secondary (0x1d)
+ * erase-list widget groups while they are showing, pop up the "confirm erase"
+ * message box naming the current ident slot, then re-show the groups that were
+ * hidden. Returns the confirm dialog handle. */
+s32 confirmEraseData(s32 unused) {
+    s32 primaryVisible;
+    s32 secondaryVisible;
+    s32 dialog;
 
-    flag1E = UIIsGroupVisible(0x1e);
-    flag1D = UIIsGroupVisible(0x1d);
-    if (flag1E) {
+    primaryVisible = UIIsGroupVisible(0x1e);
+    secondaryVisible = UIIsGroupVisible(0x1d);
+    if (primaryVisible) {
         hideActiveWindowGroup(0x1e);
     }
-    if (flag1D) {
+    if (secondaryVisible) {
         hideActiveWindowGroup(0x1d);
     }
-    result = showConfirmDialog(((s32 (*)(s32))getIdentSlotName)(getCurrentIdentSlot()), getLocalizedText(sUIOptionsMessages), 0);
-    if (flag1D) {
+    dialog = showConfirmDialog((s32)getIdentSlotName(getCurrentIdentSlot()),
+                               getLocalizedText(sUIOptionsMessages), 0);
+    if (secondaryVisible) {
         showActiveWindowGroup(0x1d);
     }
-    if (flag1E) {
+    if (primaryVisible) {
         showActiveWindowGroup(0x1e);
     }
-    return result;
+    return dialog;
 }
 #pragma dont_inline reset
