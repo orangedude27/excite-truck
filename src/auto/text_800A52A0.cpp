@@ -8725,12 +8725,14 @@ extern "C" void mediaGoneCallback(u32 device) {
     }
 }
 #pragma pop
-extern "C" void mediaPresentCallback(u32 arg0) {
+/* Media-change callback: mark every volume slot attached to this device as
+ * media-present, with a mount queued. */
+extern "C" void mediaPresentCallback(u32 device) {
     VFiPFVolume *vol = (VFiPFVolume *)((u8 *)vfManagerBlock + 0xA0);
     s32 i;
-    for (i = 0; i < 26; vol++, i++) {
-        if ((u32)vol->device == arg0) {
-            vol->flags |= 0x14;
+    for (i = 0; i < VF_MAX_VOLUMES; vol++, i++) {
+        if ((u32)vol->device == device) {
+            vol->flags |= VF_VOL_MEDIA_PRESENT | VF_VOL_MOUNT_PENDING;
         }
     }
 }
