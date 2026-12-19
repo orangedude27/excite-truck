@@ -173,7 +173,7 @@ extern void *operatorNew(s32, void *);
 extern void fn_801E1038(void **);
 extern void *constructBoostAreaList(void *);
 extern void fn_801E0890(void *);
-extern void fn_801E0864(void *);
+extern void initBoostSlot(void *);
 extern s32 RegisterTextureByName(void *, s32);
 extern void fn_801777CC(void *);
 extern u8 lbl_80339780[];
@@ -307,7 +307,7 @@ void fn_801E0710(void) {
             value = -1;
             for (i = 0; i < 4; i++, base = (u8 *)base + 4, row = (u8 *)row + 0x18) {
                 *(s32 *)((u8 *)base + 0x6C) = value;
-                fn_801E0864(row);
+                initBoostSlot(row);
             }
             fn_801777CC(obj);
         }
@@ -336,7 +336,7 @@ void *releaseBoostAreaRecord(void *self, s32 deleteFlag) {
 }
 #pragma scheduling on
 // Initializes a record with an invalid id, clear flags and default x/y values.
-void fn_801E0864(void *out) {
+void initBoostSlot(void *out) {
     float defaultY;
     float defaultX;
     volatile u8 *dst;
