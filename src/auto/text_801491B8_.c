@@ -1401,7 +1401,7 @@ s32 fn_8014C840(void *it) { return ((s32 *)it)[1]; }
 extern f32 s_floatEpsilon[];
 extern float fabsf(float);
 // Returns true when a and b are equal within the floating-point epsilon tolerance.
-s32 fn_8014C88C(f32 a, f32 b) {
+s32 floatEqualEpsilon(f32 a, f32 b) {
     f32 difference = a - b;
     f64 absDifference = __fabs((f64)difference);
     return (f32)absDifference <= s_floatEpsilon[0];
@@ -1622,7 +1622,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             fn_80147EE0(&r148, remapRange(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
                             ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
-                            if (fn_8014C88C(f27, sOneScale) != 0) {
+                            if (floatEqualEpsilon(f27, sOneScale) != 0) {
                                 u32 c = ((Text *)mgr->text(strings + 0x1ec))->color;
                                 if (result != 0) c = (c & 0xFFFFFF) | 0x70000000;
                                 ((void (*)(void *, u32, s32))drawArtPanel)(&r148, c, bcVal);
