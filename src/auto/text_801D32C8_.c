@@ -891,6 +891,7 @@ extern "C" void fn_801D4294(void * __restrict arg0, void * __restrict arg1) {
         self->boundRadius = radius;
         SphrShape *p = (SphrShape *)self->shape;
         if (p != 0) {
+            float rad = self->boundRadius;
             p->mtxPtr = self->mtx;
             p->owner = self;
             p->unk08 = 0;
@@ -901,7 +902,7 @@ extern "C" void fn_801D4294(void * __restrict arg0, void * __restrict arg1) {
             p->unk1C = 0;
             p->vtable = (void *)&sSphrShapeVtable;
             p->center = zeroVec;
-            p->radius = radius;
+            p->radius = rad;
             p->unk34 = 0.0f;
             p->unk38 = 0.0f;
             p->unk3C = 0.0f;
@@ -992,10 +993,10 @@ void fn_801D4598(void *arg0, float farg0)
   dot = PSVECDotProduct(p + 0x54, p + 0x20C);
   if (((farg0 < ((*((float *) (p + 0x224))) + (*((float *) (p + 0x234))))) || (dot < lbl_80562AC8)) || (((other = *((void **) (p + 0x22C))) != 0) && (PSVECSquareDistance(((char *) other) + 0x60, p + 0x218) < ((lbl_80562AAC + (*((float *) (p + 0x240)))) * (lbl_80562AAC + (*((float *) (p + 0x240))))))))
   {
-    float f5;
-    float f6;
+    register float f5;
+    register float f6;
     float step;
-    float f7;
+    register float f7;
     PSVECCrossProduct(p + 0x54, p + 0x20C, sp8);
     scale = dot - lbl_80562ACC;
     {
