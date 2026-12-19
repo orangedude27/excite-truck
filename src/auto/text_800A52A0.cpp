@@ -1034,6 +1034,8 @@ extern "C" s32 vfComputeFatGeometry(void *volume) {
 #pragma opt_common_subs reset
 extern "C" s32 vfComputeFatGeometry(void *);
 extern "C" s32 isValidBootSector(void *);
+#define VF_BPB_LE16(p) ((((u32)(p)) & 1) ? (u16)((p)[0] | ((p)[1] << 8)) : (u16)(((*(u16 *)(p) & 0xFF) << 8) | ((*(u16 *)(p) >> 8) & 0xFF)))
+#define VF_BPB_LE32(p) ((*(u32 *)(p) >> 24) | ((*(u32 *)(p) >> 8) & 0xFF00) | ((*(u32 *)(p) << 8) & 0xFF0000) | (*(u32 *)(p) << 24))
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800A5AE4(void *arg0, void *arg1)
 {
