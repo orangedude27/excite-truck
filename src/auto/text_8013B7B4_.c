@@ -84,7 +84,7 @@ extern "C" int getVehicleSlotIndex(int);
 extern "C" int getDeitySlotCount(void);
 extern "C" int getDeitySlotForRank(int);
 extern "C" void *getDeitySlotThunk(int);
-extern "C" double fn_801B2F90(int, int);
+extern "C" float fn_801B2F90(int, int);
 extern "C" u8 fn_8013BC70(float *);
 extern "C" void fn_8013B950(void);
 extern float lbl_80561470;
