@@ -21128,7 +21128,7 @@ extern "C" void fn_800D0BA0(void) {
     return;
 }
 
-extern "C" void fn_800D0BA4(void *target, void *handler) {
+extern "C" void setManagerEventHandler(void *target, void *handler) {
     class Dispatch {
     public:
         virtual ~Dispatch();
