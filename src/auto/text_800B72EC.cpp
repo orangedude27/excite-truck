@@ -2816,13 +2816,13 @@ extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
 
 extern "C" s32 unmountDriveByLetter(s8, s32);
 #pragma dont_inline unmountDriveChecked
-extern "C" s32 unmountDriveChecked(s8 drive) {
+/* Unmount the VF volume for drive letter `drive` (unmountDriveByLetter) and return the unmount status mapped to -1/1/0 (vfStatusToTriState). The no-arg cast is a trampoline that leaves the status in r3 for the mapping call. */ extern "C" s32 unmountDriveChecked(s8 driveLetter) {
     typedef s32 (*UnmountFn)(s8);
     typedef s32 (*StatusFn)(void);
     /* Unmount drive letter `drive` (unmountDriveByLetter), then map its FRESULT to -1/0/1 (vfStatusToTriState).
        The no-arg casts are trampolines that leave r3, holding the result, live for the next call. */
     extern void vfStatusToTriState(void*);
-    ((UnmountFn)unmountDriveByLetter)(drive);
+    ((UnmountFn)unmountDriveByLetter)(driveLetter);
     return ((StatusFn)vfStatusToTriState)();
 }
 
