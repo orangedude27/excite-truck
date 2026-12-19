@@ -402,6 +402,6 @@ float getPathEndTime(void *player) {
         float *keys = *(float **)((char *)path + 0x14);
         return keys[(keyCount - 1) * 8];
     }
-    return lbl_80562B38;
+    return 0.0f;
 }
 
