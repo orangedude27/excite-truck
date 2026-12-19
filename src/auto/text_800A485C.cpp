@@ -6188,7 +6188,7 @@ finish:
 }
 #pragma pop
 
-extern "C" Fn800A4B78Ret strCopyWide(u16 *dest, u16 *source) {
+/* wcscpy: copy the NUL-terminated u16 string source into dest, terminator included, and return dest. */ extern "C" Fn800A4B78Ret strCopyWide(u16 *dest, u16 *source) {
     /* Copy the null-terminated u16 string from `source` to `dest`, including the terminator, and return `dest`. */
     u16 *dst = dest;
     u16 *src = source;
