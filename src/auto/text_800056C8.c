@@ -613,13 +613,13 @@ void fn_800060A0(void *object) {
 }
 
 /* No-op default callback in the audio/HUD dispatch-table run around fn_800060A0
- * (DSP init-flag clear) and fn_800060B8 (parameter reset); this build leaves it empty. */
+ * (DSP init-flag clear) and resetSoundParams (parameter reset); this build leaves it empty. */
 void fn_800060B4(void) {
     return;
 }
 
 extern f32 lbl_80560138;
-void fn_800060B8(void *state) {
+void resetSoundParams(void *state) {
     // Reset a parameter block: clear the byte flag at +0x14 and default the five float fields at +4..+0x18 to -1.0 (lbl_80560138).
     float defaultValue = lbl_80560138;
     *(u8 *)((u8 *)state + 0x14) = 0;
