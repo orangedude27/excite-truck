@@ -4335,8 +4335,9 @@ int fn_801D8EFC(void *object) {
     return ((UnkStruct_801D701C *)object)->state;
 }
 
-/* Starts a ready timed cue: switches its state from READY to RUNNING and stamps
- * the current game time (sCurrentGameTime) as its start time. Returns 1 if it started. */
+/* Starts a ready Trigger_ASE cue: switches its state from READY to RUNNING and stamps
+ * the current game time (sCurrentGameTime) at +0x20, the delay reference time that
+ * stepTriggerActionSequence waits out. Returns 1 if it started, 0 otherwise. */
 int startTriggerCue(void *cue) {
     if (*(int *)((char *)cue + 4) == TIMED_EFFECT_READY) {
         *(int *)((char *)cue + 4) = TIMED_EFFECT_RUNNING;
