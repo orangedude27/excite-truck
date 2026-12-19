@@ -4381,21 +4381,22 @@ extern "C" void setTextFieldCaretFromPoint(void *widget, s32 x, s32 y) {
         field->dirty = 1;
 }
 
-/* Mark a text widget dirty when it is active, then forward a dispatch call
- * (code 0) through the widget's virtual table. */
-extern "C" void markTextFieldDirtyAndForwardKey(void *widget) {
-    if (((TextField *)widget)->active != 0)
-        ((TextField *)widget)->dirty = 1;
-    class Dispatch {
+/* Mark the text field dirty when it is active, then forward a neutral (0) key
+ * code to the field's key handler through the widget vtable (slot 0x64, the
+ * text edit widget's handleTextFieldKey). */
+extern "C" void markTextFieldDirtyAndForwardKey(void *textField) {
+    if (((TextField *)textField)->active != 0)
+        ((TextField *)textField)->dirty = 1;
+    class TextFieldVtable {
     public:
         virtual void f00(); virtual void f01(); virtual void f02(); virtual void f03(); virtual void f04();
         virtual void f05(); virtual void f06(); virtual void f07(); virtual void f08(); virtual void f09();
         virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14();
         virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20(); virtual void f21(); virtual void f22();
-        virtual void DispatchCall(s32);
+        virtual void handleKey(s32);
     };
-    ((Dispatch *)widget)->DispatchCall(0);
+    ((TextFieldVtable *)textField)->handleKey(0);
 }
 
 /* Virtual key codes the text field handles.  The ten codes from 0x160 on are
