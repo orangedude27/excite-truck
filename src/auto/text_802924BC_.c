@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sStaticDtorNode;
-extern int lbl_8055F758;
+extern int sStaticDtorNodeState;
 extern void fn_8000D838(void *);
 /* Register the static-destructor record at sStaticDtorNode and set its trailing word to 0xffff0000. */
 void initStaticDtorNode(void)
 {
     fn_8000D838(&sStaticDtorNode);
-    lbl_8055F758 = 0xffff0000;
+    sStaticDtorNodeState = 0xffff0000;
 }
 
 #pragma force_active on
