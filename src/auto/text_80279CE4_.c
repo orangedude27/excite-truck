@@ -71,7 +71,7 @@ extern void Abend_Panic(const char *, const char *);
 extern int sprintf(char *, const char *, ...);
 extern const char carPhysicsPathFormat[];
 extern const char carSetupMissingMsg[];
-extern const float lbl_80564120;
+extern const float oneF32;
 /* Clear all 32 entries of the car-setup tweak table (sCarSetupTweakTable, 0x44 bytes per entry) with zeros. */
 void clearCarSetupTweakTable(void) {
     #pragma scheduling invalid_target
@@ -133,7 +133,7 @@ void fn_80279D40(void *arg0, int arg1)
   float c94;
   float c90;
   memset(arg0, 0, 0x138);
-  c20 = lbl_80564120;
+  c20 = oneF32;
   c10 = lbl_80564110;
   c0C = lbl_8056410C;
   c14 = lbl_80564114;
@@ -179,7 +179,7 @@ void fn_80279D40(void *arg0, int arg1)
   f[61] = c70; c90 = lbl_80564190;
   f[62] = c74; c94 = lbl_80564194;
   f[63] = c78; f[64] = c7C; f[66] = c80; f[67] = c84; f[65] = c88;
-  c20 = *((float *) (&lbl_80564120));
+  c20 = *((float *) (&oneF32));
   f[68] = c20; f[69] = c20; f[70] = c20;
   f[71] = c8C; f[72] = c90; f[73] = c20; f[74] = c94;
 }
@@ -248,16 +248,16 @@ void fn_80279F58(void *arg0, void *arg1)
   f[24] = lbl_8056419C * v;
   f[26] = res3->getFloat(base + 0xA4);
   f[25] = res3->getFloat(lbl_8055C720);
-  f[27] = res3->getFloatDefault(base + 0xB0, lbl_80564120);
-  f[28] = res3->getFloatDefault(base + 0xC0, lbl_80564120);
-  f[29] = res3->getFloatDefault(base + 0xD4, lbl_80564120);
+  f[27] = res3->getFloatDefault(base + 0xB0, oneF32);
+  f[28] = res3->getFloatDefault(base + 0xC0, oneF32);
+  f[29] = res3->getFloatDefault(base + 0xD4, oneF32);
   v2 = res->getFloatDefault(lbl_8055C728, lbl_805641B8);
   v2 = (lbl_805641BC < v2) ? (lbl_805641BC) : (v2);
   v2 = (v2 > lbl_805641C0) ? (v2) : (lbl_805641C0);
   f[68] = lbl_805641C4 * v2;
-  f[69] = lbl_805641C8 * res->getFloatDefault(lbl_8055C730, lbl_80564120);
-  f[70] = res->getFloatDefault(base + 0xE4, lbl_80564120);
-  f[72] = f[72] * res->getFloatDefault(base + 0xF0, lbl_80564120);
+  f[69] = lbl_805641C8 * res->getFloatDefault(lbl_8055C730, oneF32);
+  f[70] = res->getFloatDefault(base + 0xE4, oneF32);
+  f[72] = f[72] * res->getFloatDefault(base + 0xF0, oneF32);
   v = lbl_805641B0 * res->getFloatDefault(lbl_8055C738, lbl_805641CC);
   f[30] = v / lbl_805641A0;
   v = lbl_805641B0 * res->getFloatDefault(lbl_8055C740, lbl_805641D0);
@@ -282,7 +282,7 @@ void fn_80279F58(void *arg0, void *arg1)
   for (i = 0; i < 4; i++)
   {
     useAlt = ((i != 0) && (i != 1)) ? 0 : 1;
-    a = res->getFloatDefault(base + 0x11C, lbl_80564120);
+    a = res->getFloatDefault(base + 0x11C, oneF32);
     b = res->getFloatDefault(base + 0x12C, a);
     c = res->getFloatDefault(base + 0x13C, b);
     t = res->getFloatDefault(base + 0x148, b);
@@ -382,7 +382,7 @@ char *getCarSetupTweakMatrix(char *tweakName) {
 
 /* Initialize a 3x3 matrix (nine floats) to all 1.0. */
 void setMatrix3ToIdentity(float *matrix) {
-    float one = lbl_80564120;
+    float one = oneF32;
     matrix[0] = one;
     matrix[1] = one;
     matrix[2] = one;
