@@ -5864,11 +5864,11 @@ extern "C" void registerPanelField(void *panel, s32 fieldId, void *value, s32 si
     addWidgetNotifyData(*(void **)((u8 *)panel + 0x14), fieldId, value, size);
 }
 #pragma dont_inline reset
-extern "C" char lbl_8033DA2C[];
+extern "C" char sGetGroupNotFoundMsg[];
 #pragma push
 #pragma scheduling 603
 extern "C" s32 getUiCustomControlGroup(void *arg0) {
-    extern char lbl_8033DA2C[];
+    extern char sGetGroupNotFoundMsg[];
     void *sub = *(void**)((u8*)arg0 + 0x14);
     u32 group = *(u32*)((u8*)sub + 0x238);
     for (s32 i = 0; i < 32; i++) {
@@ -5876,7 +5876,7 @@ extern "C" s32 getUiCustomControlGroup(void *arg0) {
             return i;
         }
     }
-    Abend_Panic(lbl_8033DA2C, group);
+    Abend_Panic(sGetGroupNotFoundMsg, group);
     return 0;
 }
 #pragma pop
