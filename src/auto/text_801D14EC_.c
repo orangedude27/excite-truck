@@ -192,18 +192,19 @@ void fn_801D1540(Obj801D *p, int idx)
 }
 
 #pragma dont_inline on
-/* Resets the dynamic state of a car-engine sound object (the Obj801D header
- * at offsets 0x00-0x1C) to zero/zero-float, leaving its curve tables intact. */
-void resetCarEngineSoundState(int obj, int idx) {
+/* Resets the dynamic state fields (offsets 0x00-0x1C) of one car-engine-sound record
+ * in gCarStateRecords to zero/zero-float, leaving its curve tables intact.
+ * carIndex is unused; kept for the caller's signature. */
+void resetCarEngineSoundState(int record, int carIndex) {
     float zero = sEngineZero;
-    *(int *)((char *)obj + 0x10) = 0;
-    *(float *)obj = zero;
-    *(float *)((char *)obj + 4) = zero;
-    *(float *)((char *)obj + 0x1C) = zero;
-    *(float *)((char *)obj + 0x18) = zero;
-    *(int *)((char *)obj + 0xC) = 0;
-    *(int *)((char *)obj + 0x14) = 0;
-    *(int *)((char *)obj + 8) = 0;
+    *(int *)((char *)record + 0x10) = 0;
+    *(float *)record = zero;
+    *(float *)((char *)record + 4) = zero;
+    *(float *)((char *)record + 0x1C) = zero;
+    *(float *)((char *)record + 0x18) = zero;
+    *(int *)((char *)record + 0xC) = 0;
+    *(int *)((char *)record + 0x14) = 0;
+    *(int *)((char *)record + 8) = 0;
 }
 #pragma dont_inline off
 
