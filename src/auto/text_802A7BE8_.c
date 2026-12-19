@@ -140,7 +140,7 @@ void drawFontTextf(s32 a, f32 b, s32 c, f32 d, ...);
 
 /* ---- what CarMarkers_Draw draws its markers from ----
    Its cars are the records of the CarMgrEntry table of
-   src/auto/text_801EA4C4_.c (getCarRecord(index) is one record); fn_801EA9DC
+   src/auto/text_801EA4C4_.c (getCarRecord(index) is one record); updateCarRecordLiveState
    refreshes 0x0C-0x40 of a record from the live car object every frame. */
 struct CarRecord {
     u8 field00[4];              /* 0x00 */

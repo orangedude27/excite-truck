@@ -20,13 +20,13 @@ enum CarType {
 
 /* One car of the table.  fn_801EA59C installs a car from its definition (the
    word at +0x00 of it is the CarType, the 0x74 bytes after it are copied in
-   whole), fn_801EA9DC refreshes 0x0C-0x40 from the live object every frame. */
+   whole), updateCarRecordLiveState refreshes 0x0C-0x40 from the live object every frame. */
 struct CarMgrEntry {
     u8 active;                /* 0x00 whether this car is in play at all */
     u8 pad1[3];
     s32 index;                /* 0x04 this record's number in the table */
     s32 unk08;                /* 0x08 setCarMgrEntryValue writes it */
-    char live[0x44 - 0x0C];   /* 0x0C state refreshed by fn_801EA9DC */
+    char live[0x44 - 0x0C];   /* 0x0C state refreshed by updateCarRecordLiveState */
     s32 carType;              /* 0x44 one of enum CarType */
     char definition[0xBC - 0x48]; /* 0x48 the car definition copied in */
 };                            /* 0xBC */
@@ -223,7 +223,7 @@ s32 getCarMgrEntry(s32 index) {
 #pragma push
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void fn_801EA9DC(s32 arg0, const void *arg1) {
+extern "C" void updateCarRecordLiveState(s32 arg0, const void *arg1) {
     struct CarLive {
         s32 f00;
         s32 f04;
