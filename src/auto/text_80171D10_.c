@@ -2089,7 +2089,7 @@ extern float getGameTimeSeconds(void);
 extern void drawCountdownTimer(void), getStatHandlerRank(void), notifyScoreOverlayUpdate(int, int);
 extern void *getLocalizedText(const char *);
 extern void formatTenthsTime(void *, int, float);
-extern float parseScaledTextNumber(void *, void *);
+extern float measureStyledTextWidth(void *, void *);
 extern void hudDrawWidgetPair(void *, const char *, const char *, int);
 extern void hudPrintFormatted(void *, void *, void *, ...);
 extern float fltOne;
@@ -2140,7 +2140,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
        getStatHandlerRank(); ((void (*)(void *,int,int))formatGroupedInt)(frame.text1,0x14,getStatTableValue());
        frame.rect1.a=*(int *)panel;
        { int cword; int bword; bword=*(volatile int *)((char *)panel+4); cword=*(volatile int *)((char *)panel+8); *(int *)&frame.rect1.b=bword; frame.rect1.c=cword; } frame.rect1.d=*(int *)((char *)panel+12); frame.rect1.e=*(float *)((char *)panel+16); frame.rect1.f=*(int *)((char *)panel+20); frame.rect1.g=*(int *)((char *)panel+24); frame.rect1.h=*(int *)((char *)panel+28);
-       frame.rect1.b-=lbl_80561A54*parseScaledTextNumber(&frame.rect1,frame.text1);
+       frame.rect1.b-=lbl_80561A54*measureStyledTextWidth(&frame.rect1,frame.text1);
        hudPrintFormatted(&frame.rect1,detail,frame.text1,HudEase(ease));
      }
    }
@@ -2162,7 +2162,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
        formatTenthsTime(frame.text2,0x14,seconds);
        frame.rect2.a=*(int *)panel;
        { int cword; int bword; bword=*(volatile int *)((char *)panel+4); cword=*(volatile int *)((char *)panel+8); *(int *)&frame.rect2.b=bword; frame.rect2.c=cword; } frame.rect2.d=*(int *)((char *)panel+12); frame.rect2.e=*(float *)((char *)panel+16); frame.rect2.f=*(int *)((char *)panel+20); frame.rect2.g=*(int *)((char *)panel+24); frame.rect2.h=*(int *)((char *)panel+28);
-       frame.rect2.b+=lbl_80561A54*parseScaledTextNumber(&frame.rect2,frame.text2);
+       frame.rect2.b+=lbl_80561A54*measureStyledTextWidth(&frame.rect2,frame.text2);
        hudPrintFormatted(&frame.rect2,detail,frame.text2,HudEase(ease));
      }
    }

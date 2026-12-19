@@ -372,7 +372,7 @@ extern "C" s32 isChallengeTaskActive(void);
 extern "C" void getStatHandlerRank(void);
 extern "C" s32 getStatTableValue(void);
 extern "C" void formatTenthsTime(void *, s32, f32);
-extern "C" f32 parseScaledTextNumber(void *, const char *);
+extern "C" f32 measureStyledTextWidth(void *, const char *);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" f32 lbl_805614C0, lbl_805614D0, lbl_8056150C, lbl_80561588, lbl_805615AC;
 class TPathDocument {
@@ -4352,7 +4352,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b-=lbl_80561498*parseScaledTextNumber(&local,text);
+                *(f32 *)&local.b-=lbl_80561498*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
@@ -4376,7 +4376,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b+=lbl_80561498*parseScaledTextNumber(&local,text);
+                *(f32 *)&local.b+=lbl_80561498*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
@@ -5073,7 +5073,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b-=lbl_80561498*parseScaledTextNumber(&local,text);
+                *(f32 *)&local.b-=lbl_80561498*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
@@ -5097,7 +5097,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
                 { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
-                *(f32 *)&local.b+=lbl_80561498*parseScaledTextNumber(&local,text);
+                *(f32 *)&local.b+=lbl_80561498*measureStyledTextWidth(&local,text);
                 hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }

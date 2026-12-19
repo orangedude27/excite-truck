@@ -1847,7 +1847,7 @@ extern "C" int getStatTableValue(void);
 extern "C" void drawCountdownTimer(void), getStatHandlerRank(void);
 extern "C" void notifyScoreOverlayUpdate(int,int);
 extern "C" unsigned char *getLocalizedText(const char *);
-extern "C" float parseScaledTextNumber(void *, void *);
+extern "C" float measureStyledTextWidth(void *, void *);
 extern "C" void hudPrintFormatted(void *, void *, void *, ...);
 static inline float HudEase(float t) {
     if (t < lbl_805619A4) return lbl_805619A4;
@@ -1870,7 +1870,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define formatScore formatGroupedInt
 #define formatSeconds formatTenthsTime
 #define lookupMessage getLocalizedText
-#define measureTextWidth parseScaledTextNumber
+#define measureTextWidth measureStyledTextWidth
 #define setupUiElement hudDrawWidgetPair
 #define drawPanelText hudPrintFormatted
 #define getPlayerNumber GetPlayerCarIndex
@@ -2580,7 +2580,7 @@ extern "C" void fn_8016FE2C(void *arg0, s32 arg1) {
     extern float lbl_80561A0C;
     extern float sCurrentGameTime;
     extern void MRModel_SetInstanceTransform(s32, void *);
-    extern void DrawList_setAlpha(void);
+    extern void DrawList_setAlpha(float);
     extern void DrawList_resetAlpha(void);
     f32 v3;
     f32 v2;
@@ -2590,9 +2590,9 @@ extern "C" void fn_8016FE2C(void *arg0, s32 arg1) {
     struct { void *p; } selfH; void *&self = selfH.p;
     struct { s32 v; } iH; s32 &i = iH.v;
     struct { s32 v; } jH; s32 &j = jH.v;
+    struct { s32 v; } suboffH; s32 &suboff = suboffH.v;
     struct { u8 *p; } entryH; u8 *&entry = entryH.p;
     struct { long v; } offsetH; long &offset = offsetH.v;
-    struct { s32 v; } suboffH; s32 &suboff = suboffH.v;
     f32 v;
     f32 t;
     register u8 *item;
@@ -2637,8 +2637,9 @@ first_check:
             v = v1;
         }
         v = v > v0 ? v : v0;
-        if (v1 + v * v2 > v3) {
-            DrawList_setAlpha();
+        t = v1 + v * v2;
+        if (t > v3) {
+            DrawList_setAlpha(t);
             j = 0;
             suboff = 0;
             goto second_check;

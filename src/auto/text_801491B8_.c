@@ -1936,10 +1936,11 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
         time = (f32)fn_8002EFB4(rate, lbl_805616A0);
         if (time < lbl_8056163C) {
             f32 x = (time - lbl_80561648) / lbl_805616C8;
+            f32 c;
             v = *a;
-            x = (sOneScale < x) ? sOneScale : x;
-            x = (x > lbl_80561648) ? x : lbl_80561648;
-            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + x * sOneScale);
+            c = (sOneScale < x) ? sOneScale : x;
+            c = (c > lbl_80561648) ? c : lbl_80561648;
+            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + c * sOneScale);
         } else {
             f32 *pa = (f32 *)a, *pb = (f32 *)b, *pv = (f32 *)&v;
             f32 x = lbl_80561670 * time - sOneScale;
@@ -3899,7 +3900,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
         f32 *matrix;
         context = setDrawListColor(arg1);
         state = setLightAmbientColor(0);
-        y = lbl_8056165C;
+        y = 1.25f;
         y += *(f32 *)((u8 *)base + 4);
         z = *(f32 *)((u8 *)base + 8);
         x = *(f32 *)base;
@@ -4545,7 +4546,7 @@ extern void *getGameStateSub(void);
 extern void drawCountdownTimer(void);
 extern void notifyScoreOverlayUpdate(s32, s32);
 extern s32 fn_80160A90(void);
-extern f32 parseScaledTextNumber(void *, void *);
+extern f32 measureStyledTextWidth(void *, void *);
 extern void hudPrintFormatted(void *, s32, void *, ...);
 extern void interpolateHudEntry(void *, s32, s32, f32);
 extern void *findLapBody0Element(s32, f32);
@@ -4626,7 +4627,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf60 + 0x18) = *(s32 *)(r30 + 0x18);
             *(s32 *)(buf60 + 0x1C) = *(s32 *)(r30 + 0x1C);
             GetRacerCount();
-            *(f32 *)(buf60 + 4) -= lbl_8056163C * parseScaledTextNumber(buf60, buf80);
+            *(f32 *)(buf60 + 4) -= lbl_8056163C * measureStyledTextWidth(buf60, buf80);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted(buf60, r26, buf80, smooth);
@@ -4686,7 +4687,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf8 + 0x18) = *(s32 *)(r30 + 0x18);
             *(s32 *)(buf8 + 0x1C) = *(s32 *)(r30 + 0x1C);
             GetRacerCount();
-            *(f32 *)(buf8 + 4) -= lbl_8056163C * parseScaledTextNumber(buf8, buf28);
+            *(f32 *)(buf8 + 4) -= lbl_8056163C * measureStyledTextWidth(buf8, buf28);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted(buf8, r26, buf28, smooth);
