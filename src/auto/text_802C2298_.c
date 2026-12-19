@@ -17,6 +17,9 @@ extern int mrModelCreateFromPath(int, int, int);
 extern float randFloatInRange(int, float, float);
 #pragma scheduling 603
 #pragma cplusplus on
+/* Load the boats from the "_boat.val" value file: for every "boat%d" entry of the
+ * "boats" category, create its model and record its "pt" position plus a random
+ * heading into the boatModelList table. */
 extern "C" void loadBoatModels(void) {
     struct Vec3 { float x, y, z; };
     struct BoatModel {
@@ -41,8 +44,7 @@ extern "C" void loadBoatModels(void) {
         virtual Vec3 getVector(void *);
     };
     char query[0x20];
-    float value0, arg1, arg2;
-    int temp_r5;
+    int boatIndex;
     struct BoatModel *record;
     void **manager;
     void **iterator;
@@ -57,11 +59,11 @@ extern "C" void loadBoatModels(void) {
         boundedSprintf(query, 0x20, (void *)&sBoatKeyFmt, index++);
         entry = ((Iterator *)iterator)->find(query);
         while (entry != 0) {
-            temp_r5 = *(int *)((char *)boatModelList + 4);
-            *(int *)((char *)boatModelList + 4) = temp_r5 + 1;
-            record = (struct BoatModel *)((char *)*(void **)boatModelList + temp_r5 * 0x14);
+            boatIndex = *(int *)((char *)boatModelList + 4);
+            *(int *)((char *)boatModelList + 4) = boatIndex + 1;
+            record = (struct BoatModel *)((char *)*(void **)boatModelList + boatIndex * 0x14);
             record->modelId = mrModelCreateFromPath(
-                (int)((Entry *)entry)->create((void *)&sModelKey, temp_r5, *(void **)boatModelList),
+                (int)((Entry *)entry)->create((void *)&sModelKey, boatIndex, *(void **)boatModelList),
                 0, 0);
             *(Vec3 *)record->position = ((Entry *)entry)->getVector((void *)&sPtKey);
             record->angle = randFloatInRange(0, 0.0f, 10.0f);
