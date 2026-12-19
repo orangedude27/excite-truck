@@ -1316,7 +1316,7 @@ extern void OSSleepTicks(unsigned long long);
     }
 }
 #pragma pop
-extern long fn_800B7C64(long, long);
+extern long vfSeekFileMasked(long, long);
 extern long fn_800B7C60(long, long, long, long);
 extern long gMp3StreamTable[];
 extern char lbl_8034E990[];
@@ -1394,17 +1394,17 @@ long fn_802EC370(Mp3Stream *stream) { return stream->length; }
 #pragma scheduling on
 #pragma pop
 /* File-backed MP3 stream vtable method (slot +0xC): passes the stream's VFFile
-   handle (offset 4) to fn_800B7C64 and returns whether it succeeded (result == 0). */
+   handle (offset 4) to vfSeekFileMasked and returns whether it succeeded (result == 0). */
 /* File-stream seek virtual (vtable +0xC): forward the stream's VF handle to the seek status helper (which runs vfSeekFile on it) and return nonzero when the seek succeeded. */ long mp3FileStreamSeek(void *stream) {
     long seekOffset;
-    return ((long (*)(long, long, long))fn_800B7C64)(((long *)stream)[1], seekOffset, 0) == 0;
+    return ((long (*)(long, long, long))vfSeekFileMasked)(((long *)stream)[1], seekOffset, 0) == 0;
 }
 
 /* Virtual size() of the file-backed MP3 stream: return its file size (offset +8). */
 long fn_802EC45C(Mp3Stream *stream) { return stream->size; }
 
 typedef signed long s32;
-extern long fn_800B7C64(long, long);
+extern long vfSeekFileMasked(long, long);
 extern long fn_800B7C60(long, long, long, long);
 extern long gMp3StreamTable[];
 extern long getResourceData(long, long, long *, long *, long, long);

@@ -12596,7 +12596,7 @@ extern "C" void fn_800B7C60(void) {
     fn_800B75C4();
 }
 
-extern "C" s32 fn_800B7C64(void) {
+extern "C" s32 vfSeekFileMasked(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
     s32 value = ((s32 (*)(void))fn_800B75EC)();
     return (-value | value) >> 31;
