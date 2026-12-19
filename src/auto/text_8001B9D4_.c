@@ -295,7 +295,7 @@ s32 fn_8001BC18(s32 record) { return record + 0x14; }
  * Called through casts by field accessors such as getStatCurrentValue / getStatCurrentValueInt. */
 s32 fn_8001BC20(s32 record) { return record + 0x1C; }
 
-void fn_8001BC28(void *record, s32 value) {
+void setResourceOverrideField(void *record, s32 value) {
     /* Store an override value in the record's field at +0x1C and flag it present at +0x20. */
     *(s32 *)((char *)record + 0x1C) = value;
     *(s8 *)((char *)record + 0x20) = 1;
@@ -438,13 +438,13 @@ f32 getStatCurrentValue(s32 record) {
     return *(f32 *)((s32 (*)(s32))fn_8001BC20)(record);
 }
 
-extern void fn_8001BC28();
-extern void fn_8001BC28(void *arg0, s32 arg1);
+extern void setResourceOverrideField();
+extern void setResourceOverrideField(void *arg0, s32 arg1);
 typedef void (*ResourceFieldSetter)(s32, s32);
 /* Store the bit pattern of `value` as an override value in the resource record. */
 void fn_8001BF0C(s32 record, f32 value) {
     f32 temp = value;
-    ((ResourceFieldSetter)fn_8001BC28)(record, *(s32 *)&temp);
+    ((ResourceFieldSetter)setResourceOverrideField)(record, *(s32 *)&temp);
 }
 
 #pragma push
@@ -534,7 +534,7 @@ void fn_8001C0E8(void) {
     /* Trampoline that tail-calls the stat-record override setter with its raw
      * record/value arguments (r3/r4 still in place); the cast keeps it a plain
      * branch rather than a typed two-argument call. */
-#define setRecordOverride fn_8001BC28
+#define setRecordOverride setResourceOverrideField
     ((void (*)(void))setRecordOverride)();
 #undef setRecordOverride
 }
