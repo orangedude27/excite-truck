@@ -5,7 +5,7 @@
 extern void fn_8000D838(void *);
 extern void destroyStringObject(void *, s32);
 extern void __register_global_object(void *, void *, void *);
-extern char lbl_8032D2C8[];
+extern char sVtblFieldColorA[];
 extern char sVtblFieldColorB[];
 extern char sVtblFieldScale[];
 extern char sVtblFieldResize[];
@@ -39,7 +39,7 @@ void initParamFieldStaticState(void) {
     sFieldScale = (s32)sVtblFieldScale;
     sFieldColorB[0] = (s32)sVtblFieldColorB;
     sFieldColorB[1] = 0;
-    sFieldColorA[0] = (s32)lbl_8032D2C8;
+    sFieldColorA[0] = (s32)sVtblFieldColorA;
     sFieldColorA[1] = 0;
     sGlobalObj_8042FBC0[0] = (s32)&sGlobalObj_8042FBC0[3];
     sGlobalObj_8042FBC0[2] = 0x28;
