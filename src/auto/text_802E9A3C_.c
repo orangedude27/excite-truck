@@ -1068,18 +1068,14 @@ done:
 
 #pragma push
 #pragma dont_inline on
-int notifyMp3KernelReset(int request) {
-#define KERNEL_RESET_NOTIFY 1
-#define mp3WaitForAck waitForMp3ThreadExit
-    /* Reset callback registered in initMp3Music: when the reset is actually on,
-     * run the MP3 routine that waits for the stream to acknowledge
-     * (gMp3ThreadExited), logging status and timing out after a few seconds. */
-    if (request == KERNEL_RESET_NOTIFY) {
-        mp3WaitForAck();
+/* Reset callback (registered by initMp3Music through KERNEL_AddResetCallback):
+ * when the reset of type 1 (the "notify" step) is under way, have the MP3 worker
+ * thread stop and wait for its acknowledgement before the machine goes down. */
+int notifyMp3KernelReset(int resetType) {
+    if (resetType == 1) {
+        waitForMp3ThreadExit();
     }
     return 0;
-#undef mp3WaitForAck
-#undef KERNEL_RESET_NOTIFY
 }
 
 void initMp3Music(void)
