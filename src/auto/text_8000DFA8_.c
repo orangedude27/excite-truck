@@ -1352,7 +1352,7 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
 void fn_80010EF0(void);
 void fn_80010F08(void);
 void fn_80010F20(void);
-void fn_80010EC8(void) {
+void clearAllHudLists(void) {
 #define ResetHudList_0 fn_80010EF0 /* clears the gHudList0 list */
 #define ResetHudList_1 fn_80010F08 /* clears the gHudList1 list */
 #define ResetHudList_2 fn_80010F20 /* clears the lbl_803514A0 list */
@@ -2754,16 +2754,10 @@ f32 getCenterItemScale(s32 itemKind) {
 #pragma scheduling on
 #pragma use_lmw_stmw off
 void fn_8000EF74(register s32 arg0) {
-    extern f32 getCenterItemScale(s32);
-    extern s32 getCenterItemColor(s32);
-    extern f32 getHudListTop(s32, f32);
-    extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
-    extern f32 fn_80011E70(void);
     u8 *root;
     u8 *entry1;
     u8 *entry2;
     u8 *root2;
-    s32 i2;
     s32 i1;
     f32 temp_f29;
     f32 temp_f30;

@@ -286,7 +286,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
     extern s32 DrawList_saveViewport(void *, s32, s32, s32, s32);  /* save the viewport, set a new one */
     extern s32 DrawList_restoreViewport(void *, s32);                 /* put a saved viewport back */
     extern s32 Sound_isActive(void);          /* audio-active flag; result unused here */
-    extern s32 fn_80010EC8(void);          /* clear the three HUD display lists */
+    extern s32 clearAllHudLists(void);          /* clear the three HUD display lists */
     extern s32 drawAllHudLists(s32);           /* draw them for one player */
     extern s32 sScreenWidth, sScreenHeight; /* screen width (640) and height (480) */
     struct Overlay {
@@ -316,7 +316,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
             overlay->takeScreen();
             *(Overlay **)(overlayEntry + 5) = overlay;
         }
-        fn_80010EC8();
+        clearAllHudLists();
         if (overlay->ownsScreen()) {
             viewportRect[3] = 0; viewportRect[2] = 0; viewportRect[1] = sScreenWidth; viewportRect[0] = sScreenHeight;
         } else {
@@ -339,7 +339,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
 
         selectPlayerSession(playerIndex);
         overlay = *(Overlay **)(overlayEntry + 4);
-        fn_80010EC8();
+        clearAllHudLists();
         DrawList_saveViewport(savedFullScreenRect, 0, 0, sScreenWidth, sScreenHeight);
         overlay->update();
         if (getRacePhase() != 3) {
