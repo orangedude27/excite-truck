@@ -1351,11 +1351,11 @@ typedef struct GxPendingTevState {
     p->color1[3] = 0xFF;
     p->dirty = 1;
 }
-void gxSetPendingTevColor0(unsigned char a, unsigned char b, unsigned char c) {
+/* Counterpart of gxSetPendingTevColor1: stores RGB into the pending TEV state's color0 slot with alpha 0 and marks it dirty (setLightAmbientColor forwards here) */ void gxSetPendingTevColor0(unsigned char r, unsigned char g, unsigned char b) {
     extern char lbl_804C97D0[0x60];
-    lbl_804C97D0[0] = a;
-    lbl_804C97D0[1] = b;
-    lbl_804C97D0[2] = c;
+    lbl_804C97D0[0] = r;
+    lbl_804C97D0[1] = g;
+    lbl_804C97D0[2] = b;
     lbl_804C97D0[3] = 0;
     lbl_804C97D0[0x5C] = 1;
 }
