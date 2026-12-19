@@ -20,7 +20,7 @@ extern long gMp3Stream[];
 extern char mp3MemoryStreamVtable[];
 __declspec(section ".rodata") extern long lbl_8034E9B0;
 __declspec(section ".data") extern char lbl_805584A0;
-extern long fn_800B7BDC(long);
+extern long vfCloseFile(long);
 /* The game's MP3 stream source, the one object at gMp3Stream.  It plays
  * either from a VF file (openMp3StreamFile installs vtable lbl_8034E9B0) or from a
  * block of memory (openMp3StreamMemory installs mp3MemoryStreamVtable); the four virtual slots
@@ -34,7 +34,7 @@ typedef struct {
 #define mp3StreamFile_vtable lbl_8034E9B0 /* the file-backed stream's vtable */
 #define mp3StreamOpen        lbl_80560060 /* 1 while a stream is set up */
 #define gMp3AbortRequested   lbl_805600C8 /* 1 until the current track has aborted */
-#define VFCloseFile          fn_800B7BDC  /* VF close; 0 on success */
+#define VFCloseFile          vfCloseFile  /* VF close; 0 on success */
 extern char lbl_8055D278;
 extern char lbl_8055D280;
 __declspec(section ".rodata") extern long lbl_8034E260;

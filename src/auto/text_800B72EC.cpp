@@ -2987,7 +2987,7 @@ extern "C" s32 detachDriveSlot(s8 slotChar) {
     return 0;
 }
 
-extern "C" s32 fn_800B7BDC(void) {
+extern "C" s32 vfCloseFile(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
     s32 value = ((s32 (*)(void))fn_800B74E0)();
     return (-value | value) >> 31;
