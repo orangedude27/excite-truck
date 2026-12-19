@@ -25,7 +25,7 @@ void fn_8023CA50(void) {}
 
 extern char lbl_803414D0[];
 extern u8 optMusicEnabled;
-extern f32 lbl_8055F164;
+extern f32 optMusicVolume;
 extern f32 gSpotterVolume;
 extern f32 lbl_8055F16C;
 extern f32 gTireVolume;
@@ -48,8 +48,8 @@ void initSoundOptions(void) {
     s32 zero = 0;
     optMusicEnabled = zero;
     LoadBoolOptionValue(4, (s32 *)"music_enabled", &optMusicEnabled);
-    lbl_8055F164 = lbl_80563738;
-    LoadFloatOption(4, "music_volume", &lbl_8055F164);
+    optMusicVolume = lbl_80563738;
+    LoadFloatOption(4, "music_volume", &optMusicVolume);
     gSpotterVolume = lbl_80563738;
     LoadFloatOption(4, "spotter_volume", &gSpotterVolume);
     lbl_8055F16C = lbl_80563738;
@@ -154,7 +154,7 @@ void fn_8023CC84(char *arg0) {
     fr.argStruct[0] = (s32)arg0;
     initSoundOptions();
     if (optMusicEnabled == 0) {
-        lbl_8055F164 = lbl_8056373C;
+        optMusicVolume = lbl_8056373C;
     }
     p7c = base + 0x7C;
     p90 = base + 0x90;
@@ -164,7 +164,7 @@ void fn_8023CC84(char *arg0) {
     fr.obj.a70[1] = (s32)&lbl_8055F16C;
     fr.obj.a70[0] = 0;
     fr.obj.a70[2] = (s32)&lbl_8055F17C;
-    fr.obj.a70[4] = (s32)&lbl_8055F164;
+    fr.obj.a70[4] = (s32)&optMusicVolume;
     fr.obj.a70[5] = (s32)fr.obj.a98;
     fr.obj.a70[6] = (s32)&gSpotterVolume;
     fr.obj.a70[7] = (s32)&gTireVolume;
@@ -237,7 +237,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[29] = *(s32 *)&fr.fl[4];
     fr.big[30] = (s32)p10;
     fr.big[31] = 9;
-    fr.big[32] = (s32)&lbl_8055F164;
+    fr.big[32] = (s32)&optMusicVolume;
     fr.big[33] = *(s32 *)&fr.fl[3];
     fr.big[34] = *(s32 *)&fr.fl[2];
     fr.big[35] = (s32)p40;
@@ -302,8 +302,8 @@ void fn_8023CC84(char *arg0) {
     if (runDescriptorUiFlow(fr.argStruct, -999, -999, 1, 0, lbl_804987A0[4], 8, 0x100) == -2) {
         fn_8023CBA4();
     }
-    optMusicEnabled = (lbl_8055F164 > lbl_80563740) ? 1 : 0;
-    setFloatOption(4, lbl_803414D0 + 0x10, lbl_8055F164);
+    optMusicEnabled = (optMusicVolume > lbl_80563740) ? 1 : 0;
+    setFloatOption(4, lbl_803414D0 + 0x10, optMusicVolume);
     setBoolOption(4, lbl_803414D0, optMusicEnabled);
     setFloatOption(4, lbl_803414D0 + 0x20, gSpotterVolume);
     setFloatOption(4, lbl_803414D0 + 0x40, gTireVolume);
