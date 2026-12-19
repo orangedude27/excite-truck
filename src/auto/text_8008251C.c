@@ -1405,7 +1405,7 @@ extern void btaDmSearchCancel(void);
 extern u32 lbl_8055DC3C;
 extern u32 lbl_8055DC40;
 extern u32 lbl_8055DC44;
-extern u8 lbl_803135C0[];
+extern u8 wudDownloadData[];
 extern void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *);
 #pragma unroll 8
 

@@ -1403,7 +1403,7 @@ s32 WUDSetDisableChannel(s8 afhChannel);
 extern u32 lbl_8055DC3C;
 extern u32 lbl_8055DC40;
 extern u32 lbl_8055DC44;
-extern u8 lbl_803135C0[];
+extern u8 wudDownloadData[];
 extern void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *);
 #pragma unroll 8
 
@@ -3630,14 +3630,18 @@ void *rfc_alloc_multiplexer_channel(u8 *, s8);
 #pragma opt_propagation off
 #pragma pop
 
+#pragma push
+#pragma pack(4)
 void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
+    static char s_msg0[] = "rfc_find_lcid_mcb LCID:0x%x";
+    static char s_msg1[0x70] = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
+    static char s_msg2[] = "RFCOMM_ConfigCnf LCID:0x%x";
     s32 index = (s32)arg0 - 0x40;
-    char *trace_msg = lbl_803196B8;
     void *port;
     u16 port_lcid;
     if (index >= 10) {
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32))fn_80070954)(0x90000, &trace_msg[index - index], arg0);
+            ((void (*)(u32, void *, u32))fn_80070954)(0x90000, s_msg0, arg0);
         port = NULL;
     } else {
         port = *(void **)(lbl_803C4828 + index * 4 + 0x3C);
@@ -3645,19 +3649,18 @@ void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
             port_lcid = *(u16 *)((u8 *)port + 0x68);
             if (port_lcid != arg0) {
                 if (lbl_803C4828[0x414] >= 2)
-                    ((void (*)(u32, void *, u32, u32))fn_8007096C)(0x90001, trace_msg + 0x1C, arg0, port_lcid);
+                    ((void (*)(u32, void *, u32, u32))fn_8007096C)(0x90001, s_msg1, arg0, port_lcid);
                 port = NULL;
             }
         }
     }
     if (port == NULL) {
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32))fn_80070954)(0x90000, trace_msg + 0x8C, arg0);
+            ((void (*)(u32, void *, u32))fn_80070954)(0x90000, s_msg2, arg0);
     } else {
         ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(port, 0xB, arg1);
     }
 }
-
 void fn_800911DC(void) {
     /* No-op L2CAP QoS-violation indication callback. Registered as
      * pL2CA_QoSViolationInd_Cb in rfcomm_l2cap_if_init; RFCOMM ignores

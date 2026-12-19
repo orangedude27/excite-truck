@@ -2060,7 +2060,7 @@ u8 WUDiClearUnregisteredDevice(void) {
 void fn_80069FE8(void)
 {
     extern u8 lbl_8055DC38;
-    extern u8 lbl_803135C0[];
+    extern u8 wudDownloadData[];
     extern u32 lbl_8055DC3C;
     extern u32 lbl_8055DC44;
     extern void fn_8006AED4(s32);
@@ -2093,7 +2093,7 @@ void fn_80069FE8(void)
             DBPrintf_8006CFA8((const char *)(strings + 0x338), *(u16 *)(version + 2) & 0xFFF);
 
             if ((*(u16 *)(version + 2) & 0xFFF) == 0xA7) {
-                volatile u8 *addr = lbl_803135C0;
+                volatile u8 *addr = wudDownloadData;
                 u32 first, second, byte;
                 DBPrintf_8006CFA8((const char *)(strings + 0x360));
                 second = addr[7];
@@ -2106,7 +2106,7 @@ void fn_80069FE8(void)
                 first = (first << 8) + byte;
                 byte = addr[5];
                 second = (second << 8) + byte;
-                byte = *(volatile u8 *)&lbl_803135C0[0];
+                byte = *(volatile u8 *)&wudDownloadData[0];
                 first = (first << 8) + byte;
                 byte = addr[4];
                 second = (second << 8) + byte;
@@ -2662,7 +2662,7 @@ void WUDSetVisibility(u8 discoverable, u8 connectable)
 extern u32 lbl_8055DC3C;
 extern u32 lbl_8055DC40;
 extern u32 lbl_8055DC44;
-extern u8 lbl_803135C0[];
+extern u8 wudDownloadData[];
 extern void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *);
 #pragma unroll 8
 void fn_8006AED4(s32 arg0) {
@@ -2680,7 +2680,7 @@ void fn_8006AED4(s32 arg0) {
     packet[2] = (u8)(header >> 16);
     packet[3] = (u8)(header >> 24);
     for (L.i = 0; L.i < L.length; L.i++)
-        packet[L.i + 4] = *(volatile u8 *)&lbl_803135C0[L.i + 8];
+        packet[L.i + 4] = *(volatile u8 *)&wudDownloadData[L.i + 8];
     lbl_8055DC40 = L.length;
     BTM_VendorSpecificCommand(0xFC4C, (u8)(L.length + 4), packet, WUDiDownloadPatchCallback);
 }
@@ -2695,7 +2695,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     #define DownloadOffset   lbl_8055DC40
     #define DownloadTotal    lbl_8055DC44
     #define DownloadHeader   lbl_8055DC3C
-    #define DownloadData     lbl_803135C0
+    #define DownloadData     wudDownloadData
     extern u8 PatchSentCount;
     extern u8 PatchTotalCount;
     extern u8 PatchData[];
