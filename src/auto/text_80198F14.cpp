@@ -1986,7 +1986,7 @@ extern "C" void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" s32 fn_8019D484(const Vec *p0, const Vec *v0, const Vec *p1, const Vec *v1, f32 *out0, f32 *out1)
+extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1, const Vec *v1, f32 *out0, f32 *out1)
 {
   extern f32 lbl_80562348;
   volatile struct 
@@ -4243,7 +4243,7 @@ extern "C" s32 intersectRayCapsule(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, 
   Vec *mat = *((Vec **) (((u8 *) arg0) + 0xC));
   Vec *axis = (Vec *) (((u8 *) mat) + 0x18);
   Vec *center = (Vec *) (((u8 *) mat) + 0x24);
-  if (fn_8019D484(arg1, arg2, center, axis, &t0, &t1) == 0)
+  if (intersectMovingLines(arg1, arg2, center, axis, &t0, &t1) == 0)
   {
     goto fail;
   }
