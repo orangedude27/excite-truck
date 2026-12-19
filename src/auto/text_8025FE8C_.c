@@ -538,7 +538,7 @@ extern void Selector_buildWidgetLists(s32 *);
 extern void fn_80262120(void *);
 extern void fn_8026213C(void *);
 extern void fn_80261688(void *, s32, s32, s32);
-extern void fn_80260E04(s32 *, s32 *);
+extern void copyFiveWordBlock(s32 *, s32 *);
 extern void selectorHideAllWindowGroups(void);
 extern void selectChallengeOption(s32);
 extern s32 selectorMoveCursorUp(void);
@@ -651,7 +651,7 @@ extern "C" void fn_80260954(s32 arg0) {
           fn_80261688(&frame.objects[15], 0xD, -2, (s32)selectorOpenGroup);
           fn_80261688(&frame.objects[16], 0x121, 0, (s32)selectorOpenItemDetails);
           fn_80261688(&frame.objects[17], 0x1B, -1, (s32)selectorCloseGroup);
-          fn_80260E04((s32 *)&frame.objects[18], (s32 *)&lbl_80498F00);
+          copyFiveWordBlock((s32 *)&frame.objects[18], (s32 *)&lbl_80498F00);
       
           args[0] = table[0];
           args[1] = table[1];
@@ -729,7 +729,7 @@ extern "C" void fn_80260954(s32 arg0) {
     return object;
 }
 
-void fn_80260E04(s32 *dst, s32 *source) {
+void copyFiveWordBlock(s32 *dst, s32 *source) {
     /* Copy a 5-word block from source to dst, reading through a volatile
      * pointer so all five words are loaded before any is written. */
     s32 fifth;
