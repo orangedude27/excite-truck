@@ -812,7 +812,7 @@ test:
     return self;
 }
 
-void resolveSelectedControlBinding(void *config, int *out) {
+/* Resolve the control binding selected at config+0x10 into out (fn_801A9050 looks the entry up by index); clear out when nothing is selected (-1). */ void resolveSelectedControlBinding(void *config, int *out) {
     /* Resolve the selected entry in a config: if its index at +0x10 is -1
        (nothing selected), clear the output; otherwise look the entry up by
        index and write the result through out. */
