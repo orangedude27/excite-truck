@@ -1530,7 +1530,7 @@ extern "C" void destroyResourceContainer(void *);
     }
 }
 #pragma cplusplus off
-void Deity_snapshotScheduleBaseTime(void) {
+/* Copy the session Owner's clock tick into the global AI-spawn scheduling base time. */ void Deity_snapshotScheduleBaseTime(void) {
     /* Snapshot the current scene's clock into the global scheduling base time:
        the root object returned by getSessionOwner holds a container at +0x2C whose
        +0x18 field is the tick used to schedule AI truck spawns. */
