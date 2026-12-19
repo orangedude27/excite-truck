@@ -361,7 +361,7 @@ void fn_80239F74(void) {
     extern void *constructStringMultiCustomSequence(register void *, register s32, register s32, ...);
     extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
     extern s32 lbl_8055BB08, lbl_8055BB10, lbl_8055BB18, lbl_8055BB20, lbl_8055BB28;
-    extern s32 fn_8023A8B0(void);
+    extern s32 isOptionsMenuWidgetReady(void);
     extern void LoadFloatOption(s32, void *, void *);
     extern void LoadIntOptionValue(s32, void *, void *);
     extern void setFloatOption(s32, void *, f32);
@@ -515,7 +515,7 @@ void fn_80239F74(void) {
     s.s260 = (s32 *)&lbl_8055B860;
     s.s278 = 6;
     s.s274 = (s32 *)&lbl_8055B860;
-    s.s27C = (s32 *)fn_8023A8B0;
+    s.s27C = (s32 *)isOptionsMenuWidgetReady;
     s.s288 = g[0];
     s.s28C = g[1];
     s.s290 = g[2];
@@ -707,7 +707,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023A7D8(void *this_, s32 shouldDelete) {
     return obj;
 }
 #pragma pop
-s32 fn_8023A8B0(void) {
+s32 isOptionsMenuWidgetReady(void) {
     /* PSSystem state query: true while the global system object exists and its
        active/ready flag (byte +0x18) is set. Cleared when the system is torn down. */
     register s32 *system = (s32 *)gOptionsMenuWidget;
