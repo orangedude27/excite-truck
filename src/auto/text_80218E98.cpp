@@ -4383,7 +4383,7 @@ extern "C" void setTextFieldCaretFromPoint(void *widget, s32 x, s32 y) {
 
 /* Mark a text widget dirty when it is active, then forward a dispatch call
  * (code 0) through the widget's virtual table. */
-extern "C" void fn_8021F044(void *widget) {
+extern "C" void markTextFieldDirtyAndForwardKey(void *widget) {
     if (((TextField *)widget)->active != 0)
         ((TextField *)widget)->dirty = 1;
     class Dispatch {
