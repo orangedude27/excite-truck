@@ -1,15 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055EFE8[4];
+extern char sInitDtorRecord[4];
 extern int gModuleInitSentinel;
 void fn_8000D838(void *);
 void setupModuleStatics(void) {
     /* Static initializer (the .ctors entry at 0x802ED3CC): hang this module's
-     * static-destructor node (lbl_8055EFE8) on the runtime's global chain via
+     * static-destructor node (sInitDtorRecord) on the runtime's global chain via
      * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the module's
      * other static gModuleInitSentinel to 0x7F000000 (1.7e38 when read as a float). */
-    fn_8000D838(&lbl_8055EFE8);
+    fn_8000D838(&sInitDtorRecord);
     gModuleInitSentinel = 0x7F000000;
 }
 
