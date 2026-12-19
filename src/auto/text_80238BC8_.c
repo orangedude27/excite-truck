@@ -5,7 +5,7 @@ extern char s_staticDtorNode[4];
 extern int fn_8000D838(void*);
 extern unsigned int s_initSentinelWord;
 /* Static initializer: registers a static-destructor record, then sets its associated word. */
-void fn_80238BC8(void)
+void initStaticSentinel(void)
 {
 #define s_initRecord s_staticDtorNode
 #define s_value      s_initSentinelWord
@@ -16,5 +16,5 @@ void fn_80238BC8(void)
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80238BC8_0)(void) = fn_80238BC8;
+__declspec(section ".ctors") void (* const _ctor_fn_80238BC8_0)(void) = initStaticSentinel;
 #pragma force_active reset
