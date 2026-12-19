@@ -2037,7 +2037,7 @@ typedef struct Unk_80437D88 {
 } Unk_80437D88;
 #endif
 extern Unk_80437D88 lbl_80437D88;
-extern void fn_801C7964(void);
+extern void saveDebugReferencePosition(void);
 extern s32 lbl_8055E828;
 extern char lbl_8055AA54[5];
 extern s32 floatsNearlyEqual(f32, f32);
@@ -2131,7 +2131,7 @@ void (*fn_801C7944(void))(void) {
 }
 
 #pragma scheduling on
-void fn_801C7964(void) {
+void saveDebugReferencePosition(void) {
     /* Copy the debug reference position into the saved debug position slot. */
     Vec *src = &lbl_80438268;
     Vec *dst = &lbl_80438250;
@@ -2160,8 +2160,8 @@ funcptr_t fn_801C7990(void) {
     dst2->x = src->x;
     dst2->y = src->y;
     dst2->z = src->z;
-    lbl_8055E868 = fn_801C7964;
-    return fn_801C7964;
+    lbl_8055E868 = saveDebugReferencePosition;
+    return saveDebugReferencePosition;
 }
 void resetDebugPosition(void) {
     /* Debug-menu item callback: reset the debug position slot to the reference position,
