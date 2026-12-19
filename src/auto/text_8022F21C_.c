@@ -4,7 +4,7 @@
 extern char lbl_8055EFE8[4];
 extern int gModuleInitSentinel;
 void fn_8000D838(void *);
-void fn_8022F21C(void) {
+void setupModuleStatics(void) {
     /* Static initializer (the .ctors entry at 0x802ED3CC): hang this module's
      * static-destructor node (lbl_8055EFE8) on the runtime's global chain via
      * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the module's
@@ -14,5 +14,5 @@ void fn_8022F21C(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8022F21C_0)(void) = fn_8022F21C;
+__declspec(section ".ctors") void (* const _ctor_fn_8022F21C_0)(void) = setupModuleStatics;
 #pragma force_active reset
