@@ -194,12 +194,12 @@ void getStatTypeName(void) {
 #undef getStatTypeDisplayName
 }
 
-extern s32 fn_8001C73C();
+extern s32 formatOptionValue();
 void fn_8001BA70(void) {
     /* Tail-call the handler that writes a config/stat option's localized value
-     * into the caller's buffer; fn_8001C73C takes the option id, its selected
+     * into the caller's buffer; formatOptionValue takes the option id, its selected
      * index, the destination and the length through the incoming r3-r6. */
-fn_8001C73C();
+formatOptionValue();
 }
 
 void lookupStatTypeById(void) {
@@ -352,14 +352,14 @@ u8 getStatSetupFlag(void *record) {
     return *(u8 *)((u8 *)record + 0x10);
 }
 
-/* Forward an entry's command (+4) and value (+0x1C) to fn_8001C73C along with the destination pointer and extra parameter. */
+/* Forward an entry's command (+4) and value (+0x1C) to formatOptionValue along with the destination pointer and extra parameter. */
 void fn_8001BD38(void *entry, s32 dest, s32 param) {
     s32 a2 = dest;
     s32 a3 = param;
     s32 entryAddr = (s32)entry;
     s32 command = *(s32 *)(entryAddr + 4);
     s32 value = *(s32 *)(entryAddr + 0x1C);
-    fn_8001C73C(command, value, a2, a3);
+    formatOptionValue(command, value, a2, a3);
 }
 
 #pragma dont_inline on
@@ -796,7 +796,7 @@ void fn_8001C714(void) {
 
 #pragma processor 750
 #pragma scheduling invalid_target
-s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 formatOptionValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern char sRealStatInvalidCompareFmt[];
     extern char lbl_80558CA4;
     extern char lbl_80558CAC;
