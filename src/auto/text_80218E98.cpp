@@ -4893,34 +4893,34 @@ extern "C" s32 hitTestSliderWidget(void *widget, s32 x, s32 y) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void drawSliderWidgetHalves(void *arg0, s32 arg1) {
-    s32 *temp_r5;
-    s32 temp_r31;
-    s32 temp_r30;
-    s32 temp_r29;
-    s32 var_r28;
-    f32 stepf;
+/* Draw the horizontal slider's halves: clip the track image to the widget rect and the fill image (inset 5px) to the pixel width matching the current value's progress. */ extern "C" void drawSliderWidgetHalves(void *slider, s32 canvas) {
+    s32 *cursorPtr;
+    s32 top;
+    s32 left;
+    s32 fillWidth;
+    s32 active;
+    f32 stepValue;
 
-    gxCanvasSwitch(arg1);
-    ((void (*)(void *, s32))fn_802192A0)(arg0, arg1);
+    gxCanvasSwitch(canvas);
+    ((void (*)(void *, s32))fn_802192A0)(slider, canvas);
 
-    stepf = (f32)(((VfObj *)arg0)->vf28() - 11);
-    temp_r29 = (s32)((stepf * (**(f32 **)((u8 *)arg0 + 0x250) - *(f32 *)((u8 *)arg0 + 0x248))) /
-        (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248)));
+    stepValue = (f32)(((VfObj *)slider)->vf28() - 11);
+    fillWidth = (s32)((stepValue * (**(f32 **)((u8 *)slider + 0x250) - *(f32 *)((u8 *)slider + 0x248))) /
+        (*(f32 *)((u8 *)slider + 0x24C) - *(f32 *)((u8 *)slider + 0x248)));
 
-    var_r28 = 0;
-    temp_r5 = *(s32 **)((u8 *)arg0 + 0x274);
-    if (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) {
-        var_r28 = 1;
+    active = 0;
+    cursorPtr = *(s32 **)((u8 *)slider + 0x274);
+    if (cursorPtr != 0 && *cursorPtr == *(s32 *)((u8 *)slider + 0x278)) {
+        active = 1;
     }
-    temp_r31 = *(s32 *)((u8 *)arg0 + 8);
-    temp_r30 = *(s32 *)((u8 *)arg0 + 4);
-    clipImageHalvesHorizontal(arg1, *(s32 *)((u8 *)arg0 + 0x25C),
-        temp_r30, temp_r31, ((VfObj *)arg0)->vf28(), var_r28);
+    top = *(s32 *)((u8 *)slider + 8);
+    left = *(s32 *)((u8 *)slider + 4);
+    clipImageHalvesHorizontal(canvas, *(s32 *)((u8 *)slider + 0x25C),
+        left, top, ((VfObj *)slider)->vf28(), active);
 
-    clipImageHalvesHorizontal(arg1, *(s32 *)((u8 *)arg0 + 0x260),
-        *(s32 *)((u8 *)arg0 + 4) + 5, *(s32 *)((u8 *)arg0 + 8) + 5,
-        temp_r29, var_r28);
+    clipImageHalvesHorizontal(canvas, *(s32 *)((u8 *)slider + 0x260),
+        *(s32 *)((u8 *)slider + 4) + 5, *(s32 *)((u8 *)slider + 8) + 5,
+        fillWidth, active);
 }
 #pragma pop
 extern "C" s32 gxDrawPictureUV(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
