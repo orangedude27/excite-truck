@@ -11632,47 +11632,50 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
 }
 #pragma pop
 extern "C" s32 getDefaultVolume(void) {
-    s32 result, found;
+    /* Returns the default volume handle: under the VF manager lock, looks up the current
+     * task's slot in the per-thread cache; if the task is in the secondary key table but
+     * has no slot, claims a free cache slot; otherwise returns the slot-0 default. */
+    s32 volume, taskKnown;
     u32 i;
-    s32 *p;
-    s32 key;
+    s32 *cacheEntry;
+    s32 threadKey;
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
-    result = 0;
-    ((void (*)(s32 *))fn_800B78F0)(&key);
-    p = vfManagerBlock + 3;
-    for (i = 1; i < 4; p += 3, i++) {
-        if ((p[0] & 1) && key == p[1]) { result = vfManagerBlock[i * 3 + 2]; break; }
+    volume = 0;
+    ((void (*)(s32 *))fn_800B78F0)(&threadKey);
+    cacheEntry = vfManagerBlock + 3;
+    for (i = 1; i < 4; cacheEntry += 3, i++) {
+        if ((cacheEntry[0] & 1) && threadKey == cacheEntry[1]) { volume = vfManagerBlock[i * 3 + 2]; break; }
     }
     if (i == 4) {
         {
             struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
             VfMgr *m = (VfMgr *)vfManagerBlock;
-            s32 k = key;
+            s32 k = threadKey;
             s32 j;
             for (j = 1; j < 4; j++) {
                 m->ent[j].flag &= 1;
                 if (m->ent[j].flag && k == m->ent[j].key) {
-                    found = 1;
+                    taskKnown = 1;
                     goto found_done;
                 }
             }
-            found = 0;
+            taskKnown = 0;
         found_done:;
         }
-        if (found) {
-            p = vfManagerBlock + 3;
-            for (i = 1; i < 4; p += 3, i++) {
-                if (!(p[0] & 1)) {
+        if (taskKnown) {
+            cacheEntry = vfManagerBlock + 3;
+            for (i = 1; i < 4; cacheEntry += 3, i++) {
+                if (!(cacheEntry[0] & 1)) {
                     vfManagerBlock[i * 3] |= 1;
-                    vfManagerBlock[i * 3 + 1] = key;
-                    result = vfManagerBlock[i * 3 + 2];
+                    vfManagerBlock[i * 3 + 1] = threadKey;
+                    volume = vfManagerBlock[i * 3 + 2];
                     break;
                 }
             }
-        } else result = vfManagerBlock[2];
+        } else volume = vfManagerBlock[2];
     }
     vfLockRelease(&vfManagerBlock[25]);
-    return result;
+    return volume;
 }
 #pragma opt_propagation reset
 extern "C" s32 fn_800A485C(s32);
