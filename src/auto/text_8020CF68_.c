@@ -143,17 +143,17 @@ case_zero:
     value = sMusicVolume;
     value -= sVolumeStep;
     if (value > lbl_80563320)
-        sMusicVolume = lbl_80563320;
-    else
         sMusicVolume = value;
+    else
+        sMusicVolume = lbl_80563320;
     setMusicMixerVolume(sMusicVolume);
     return;
 case_one:
     value = sEffectsVolume - sVolumeStep;
     if (value > lbl_80563320)
-        sEffectsVolume = lbl_80563320;
-    else
         sEffectsVolume = value;
+    else
+        sEffectsVolume = lbl_80563320;
     return;
 call_four:
     advanceGameStateReverse();
