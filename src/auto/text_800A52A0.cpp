@@ -1037,7 +1037,7 @@ extern "C" s32 isValidBootSector(void *);
 #define VF_BPB_LE16(b, off, aoff) ((((u32)((b) + (off))) & 1) ? (u16)((b)[off] | ((b)[(off) + 1] << 8)) : (u16)(((*(u16 *)((b) + (aoff)) >> 8) & 0xFF) | ((*(u16 *)((b) + (aoff)) & 0xFF) << 8)))
 #define VF_BPB_LE32(p) ((*(u32 *)(p) >> 24) | ((*(u32 *)(p) >> 8) & 0xFF00) | ((*(u32 *)(p) << 8) & 0xFF0000) | (*(u32 *)(p) << 24))
 #pragma use_lmw_stmw off
-extern "C" s32 vfParseBootSector(void *arg0, void *arg1)
+/* Parse the boot sector's BPB into the volume block (sector/FAT sizes, root entries, media, ext flags), compute FAT geometry, and reject mismatched FAT12/16/32 fields (err 3 = bad boot sector, 4 = bad BPB); returns 0 on success. */ extern "C" s32 vfParseBootSector(void *arg0, void *arg1)
 {
   u32 totSec16;
   s32 err = 0;
