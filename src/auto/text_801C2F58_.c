@@ -27,7 +27,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define STR_TIMELINE_TIME  lbl_8055AB10 /* "t: %.2f" */
 #define text_line_height   getTextLineHeight  /* overlay line advance: (int)(0.4f * font height) */
 #define debug_draw_text    fn_801C94B8  /* x, y, text, color (-1 = default) */
-#define nth_string         fn_801C98F4  /* string blob, index -> index-th string */
+#define nth_string         nthPackedString  /* string blob, index -> index-th string */
 #define draw_entry_details drawEntryDetails  /* entry, x, y, line advance */
 
 
@@ -3445,7 +3445,7 @@ void callShutdownDebugMenuTable(void) {
 #pragma scheduling on
 /* Return a pointer to the index-th NUL-terminated string in a packed string
  * blob (nth_string): skip index strings, each terminated by a NUL byte. */
-char *fn_801C98F4(char *blob, s32 index) {
+char *nthPackedString(char *blob, s32 index) {
     s32 i;
     for (i = 0; i < index; i++) {
         while (*blob != 0) blob++;
@@ -3532,7 +3532,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         break;
     case 3:
         File_writef(handle, base + 0xaa8);
-        File_writef(handle, base + 0xab8, fn_801C98F4((char *)lbl_80562960, *(s32 *)(record + 0x10)));
+        File_writef(handle, base + 0xab8, nthPackedString((char *)lbl_80562960, *(s32 *)(record + 0x10)));
         File_writef(handle, base + 0xacc, *(u8 *)(record + 0x14) ? lbl_8055AAF0 : lbl_8055AAF4);
         File_writef(handle, base + 0xadc, *(u8 *)(record + 0x15) ? lbl_8055AAF0 : lbl_8055AAF4);
         File_writef(handle, base + 0xaf0, *(s32 *)(record + 0xC));
@@ -3542,7 +3542,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         File_writef(handle, base + 0xb14, *(f32 *)(record + 0x214));
         File_writef(handle, base + 0xb24, record + 0x10);
         File_writef(handle, base + 0xb30, record + 0x110);
-        File_writef(handle, base + 0xb40, fn_801C98F4((char *)lbl_80562954, *(s32 *)(record + 0x210)));
+        File_writef(handle, base + 0xb40, nthPackedString((char *)lbl_80562954, *(s32 *)(record + 0x210)));
         mode = *(s32 *)(record + 0x210);
         switch (mode) {
         case 1:
@@ -3568,7 +3568,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         File_writef(handle, base + 0xbe8);
         File_writef(handle, base + 0xb24, record + 0x10);
         File_writef(handle, base + 0xb30, record + 0x110);
-        File_writef(handle, base + 0xbf8, fn_801C98F4((char *)lbl_80562958, *(s32 *)(record + 0x210)));
+        File_writef(handle, base + 0xbf8, nthPackedString((char *)lbl_80562958, *(s32 *)(record + 0x210)));
         File_writef(handle, base + 0xb14, *(f32 *)(record + 0x218));
         File_writef(handle, base + 0xc04, *(f32 *)(record + 0x21C));
         File_writef(handle, base + 0xc14, *(f32 *)(record + 0x220));
@@ -3578,7 +3578,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         break;
     case 6:
         File_writef(handle, base + 0xc34);
-        File_writef(handle, base + 0xc44, fn_801C98F4((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
+        File_writef(handle, base + 0xc44, nthPackedString((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
         File_writef(handle, base + 0xb24, record + 0x14);
         File_writef(handle, base + 0xb30, record + 0x114);
         mode = *(s32 *)(record + 0xC);
@@ -3696,11 +3696,11 @@ extern "C" void drawEntryDetails(void *entry, s32 x, s32 y, s32 lineHeight) {
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         break;
     case 3:
-        sprintf(buf, base + 0xD84, fn_801C98F4((char *)lbl_80562960, *(s32 *)(record + 0x10)));
+        sprintf(buf, base + 0xD84, nthPackedString((char *)lbl_80562960, *(s32 *)(record + 0x10)));
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         break;
     case 4:
-        sprintf(buf, base + 0xD94, fn_801C98F4((char *)lbl_80562954, *(s32 *)(record + 0x210)));
+        sprintf(buf, base + 0xD94, nthPackedString((char *)lbl_80562954, *(s32 *)(record + 0x210)));
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, lbl_8055AB08, record + 0x10);
@@ -3713,7 +3713,7 @@ extern "C" void drawEntryDetails(void *entry, s32 x, s32 y, s32 lineHeight) {
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         break;
     case 5:
-        sprintf(buf, base + 0xDC0, fn_801C98F4((char *)lbl_80562958, *(s32 *)(record + 0x210)));
+        sprintf(buf, base + 0xDC0, nthPackedString((char *)lbl_80562958, *(s32 *)(record + 0x210)));
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, lbl_8055AB08, record + 0x10);
@@ -3726,7 +3726,7 @@ extern "C" void drawEntryDetails(void *entry, s32 x, s32 y, s32 lineHeight) {
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         break;
     case 6:
-        sprintf(buf, base + 0xDD0, fn_801C98F4((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
+        sprintf(buf, base + 0xDD0, nthPackedString((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
         ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, lbl_8055AB08, record + 0x14);
@@ -3970,7 +3970,7 @@ void fn_801CA67C(void)
                 sprintf(buffer, lbl_80336B00 + 0xf88,
                         *(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c),
                         *(s32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c + 4),
-                        fn_801C98F4((char *) lbl_80562950, *(s32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c + 8)));
+                        nthPackedString((char *) lbl_80562950, *(s32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c + 8)));
                 ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y, buffer, i == lbl_8055E828 ? -0x100 : -1);
                 y += lineHeight;
             }
