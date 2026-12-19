@@ -6124,12 +6124,12 @@ extern "C" s32 strLenBytes(s32 str) {
     return p - start;
 }
 #pragma pop
-extern "C" char *strCopyBytes(char *dst, char *src) {
+/* strcpy: copy the NUL-terminated string src into dst, terminator included, and return dst. */ extern "C" char *strCopyBytes(char *dst, char *src) {
     /* strcpy: copy the NUL-terminated string src into dst (including the terminator) and return dst. */
-    char *d = dst;
-    while ((*d = *src) != 0) {
+    char *cur = dst;
+    while ((*cur = *src) != 0) {
         src++;
-        d++;
+        cur++;
     }
     return dst;
 }
