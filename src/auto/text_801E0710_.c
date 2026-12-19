@@ -335,20 +335,22 @@ void *releaseBoostAreaRecord(void *self, s32 deleteFlag) {
     return self;
 }
 #pragma scheduling on
-// Initializes a record with an invalid id, clear flags and default x/y values.
-void initBoostSlot(void *out) {
+/* Initialize one of BoostMan's per-player boost draw slots (BoostSlot_801E0710):
+ * no area (-1), the on-area flag cleared, default speed -1.0 and timer 0.0, and
+ * transparent arrow/line colors. */
+void initBoostSlot(void *slot) {
     float defaultY;
     float defaultX;
     volatile u8 *dst;
-    dst = (volatile u8 *)out;
+    dst = (volatile u8 *)slot;
     defaultX = lbl_80562C78;
     defaultY = lbl_80562C7C;
     *(s32 volatile *)(dst + 0x0) = -1;
     *(u8 volatile *)(dst + 0x4) = 0;
     *(s32 volatile *)(dst + 0x10) = 0;
     *(s32 volatile *)(dst + 0x14) = 0;
-    *(float *)((char *)out + 8) = defaultX;
-    *(float *)((char *)out + 0xC) = defaultY;
+    *(float *)((char *)slot + 8) = defaultX;
+    *(float *)((char *)slot + 0xC) = defaultY;
 }
 #pragma push
 #pragma processor 750
