@@ -513,7 +513,7 @@ s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
 extern void memset(void *, int, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
-u32 fn_80116F8C(void *arg0) {
+u32 drainStreamPlayer(void *arg0) {
     s32 temp_r30;
     u32 temp_r29;
     s32 temp_r28;
@@ -1855,7 +1855,7 @@ s32 binkChangePause(void *bink, s32 paused) {
  * and returns the player's new `playing` state.  The movie keeps a "a stream
  * is playing" flag: when a stream stops while that flag is up its source ring
  * is rewound to its start (cursor +0x34 and read cursor +0x38 back to +0x2C,
- * free-byte counter +0x40 cleared) and drained by fn_80116F8C -- skipped on
+ * free-byte counter +0x40 cleared) and drained by drainStreamPlayer -- skipped on
  * the movie's first frame when the last tick did not end there -- and when one
  * starts while the flag is down the movie's timing is restarted (timeBase,
  * +0x328 and savedElapsed).  The pass runs under the shared Bink tick lock,
@@ -1917,7 +1917,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
                     MOVIE_TICK_FRAME != frame) {
                     /* first frame of a seeked movie: nothing to drain */
                 } else {
-                    fn_80116F8C(PLAYER_AT(playerOffset));
+                    drainStreamPlayer(PLAYER_AT(playerOffset));
                 }
                 MOVIE_STREAMS_ON = zero;
             } else if (playing != 0 &&
@@ -8810,6 +8810,7 @@ void fftRealPairFold(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
   s32 half = arg0 >> 1;
   f32 temp;
   f32 temp2;
+  f32 temp3;
   for (i = 1; i < half; i++)
   {
     f32 b;
@@ -8820,7 +8821,8 @@ void fftRealPairFold(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
     f32 d;
     j += step;
     b = *(tw += step);
-    temp = arg3[arg2 - j];
+    temp3 = arg3[arg2 - j];
+    temp = temp3;
     a = temp;
     e = b - a;
     f = b + a;
