@@ -37,7 +37,7 @@ extern s32 sFieldColorA[2];
  * module's static-destructor record, seeds the field colours and state block, installs
  * the vtables of the five field widgets (Move, Resize, Scale, two colour fields) and
  * registers the global inline-buffer string for deletion at shutdown. */
-void initParamFieldStaticState(void) {
+/* Static constructor: registers the module's destructor record and global string, and installs the vtables of the five layout-field widgets. */ void initParamFieldStaticState(void) {
     /* Link this module's static-destructor record onto the global chain. */
     fn_8000D838(&sUnitDtorRecord);
     /* Seed the field-widget colours and clear the module state block. */
