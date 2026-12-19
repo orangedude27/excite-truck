@@ -1403,7 +1403,7 @@ extern char lbl_80313520[];
 extern void btaDmSearchCancel(void);
 
 extern u32 wudDownloadHeader;
-extern u32 lbl_8055DC40;
+extern u32 wudDownloadOffset;
 extern u32 lbl_8055DC44;
 extern u8 wudDownloadData[];
 extern void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *);

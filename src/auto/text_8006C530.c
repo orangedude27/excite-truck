@@ -2660,7 +2660,7 @@ void WUDSetVisibility(u8 discoverable, u8 connectable)
 }
 
 extern u32 wudDownloadHeader;
-extern u32 lbl_8055DC40;
+extern u32 wudDownloadOffset;
 extern u32 lbl_8055DC44;
 extern u8 wudDownloadData[];
 extern void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *);
@@ -2681,7 +2681,7 @@ void fn_8006AED4(s32 arg0) {
     packet[3] = (u8)(header >> 24);
     for (L.i = 0; L.i < L.length; L.i++)
         packet[L.i + 4] = *(volatile u8 *)&wudDownloadData[L.i + 8];
-    lbl_8055DC40 = L.length;
+    wudDownloadOffset = L.length;
     BTM_VendorSpecificCommand(0xFC4C, (u8)(L.length + 4), packet, WUDiDownloadPatchCallback);
 }
 void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
@@ -2692,7 +2692,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  wudPatchTotalCount
     #define PatchData        wudPatchData
-    #define DownloadOffset   lbl_8055DC40
+    #define DownloadOffset   wudDownloadOffset
     #define DownloadTotal    lbl_8055DC44
     #define DownloadHeader   wudDownloadHeader
     #define DownloadData     wudDownloadData
