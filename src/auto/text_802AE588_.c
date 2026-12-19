@@ -20,7 +20,7 @@ extern int allocWaveTableSlot(int);
 extern int fn_802AFF54(void *);
 extern int fn_802AFF5C(int *, int);
 extern void fn_802AFF6C(void *);
-extern void fn_802AFF80(void *, short);
+extern void appendShortToList(void *, short);
 extern void resetPointListAndAppend(void *, short);
 extern unsigned short appendPointToGlobalState(int);
 extern void getTerrainGridCellPosition(void *, int, int, int);
@@ -1046,7 +1046,7 @@ loop_99:
                                     if (temp_r4_11 == -1U) {
                                         *var_r15 = 0xFFFE;
                                     } else if (temp_r4_11 != -2U) {
-                                        fn_802AFF80(&sp20, (short)temp_r4_11);
+                                        appendShortToList(&sp20, (short)temp_r4_11);
                                     }
                                     var_r15 += 2;
                                     var_r25_2 += 1;
@@ -1061,7 +1061,7 @@ loop_107:
                                     if (temp_r4_12 == -1U) {
                                         *var_r15_2 = 0xFFFE;
                                     } else if (temp_r4_12 != -2U) {
-                                        fn_802AFF80(&sp20, (short)temp_r4_12);
+                                        appendShortToList(&sp20, (short)temp_r4_12);
                                     }
                                     var_r15_2 -= 2;
                                     var_r14 -= 1;
@@ -1080,7 +1080,7 @@ loop_107:
                             var_r17 += 2;
                             var_r16 += 2;
                         } while (var_r28 < 4);
-                        fn_802AFF80(&sp20, 0);
+                        appendShortToList(&sp20, 0);
                         fn_802AFF6C(&sp20);
                         finalizePoolRecord(lbl_8055F974, sp140, &sp20, fn_802B0130(temp_r26), temp_f21);
                         if ((var_r27 != 0) && ((fn_802B0130(temp_r26) < 8) || ((fn_802B0130(temp_r26) == 8) && (*(f32 *)((u8 *)(temp_r26) + (8)) > temp_f28)))) {
@@ -1265,7 +1265,7 @@ void fn_802AFF6C(void *list) {
 
 #pragma opt_propagation off
 /* Append value to a bounded short list: struct { short* items; u16 count; u16 capacity; }, ignoring writes past capacity. */
-void fn_802AFF80(void *list, short value) {
+void appendShortToList(void *list, short value) {
     unsigned int count = *(unsigned short *)((char *)list + 4);
     u32 capacity = *(unsigned short *)((char *)list + 6);
     short *items;
