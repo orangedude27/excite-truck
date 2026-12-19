@@ -225,7 +225,7 @@ void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
 }
 
 /* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (pollControllerSnapshots), then reset/close the WPAD controllers (RjoyShutdown). */
-void shutdownPadInput(void) {
+/* Shut controller input down at kernel teardown: unregister the per-frame controller-snapshot callback, then shut the WPAD controllers down. */ void shutdownPadInput(void) {
     removeBgCallback(pollControllerSnapshots);
     RjoyShutdown();
 }
