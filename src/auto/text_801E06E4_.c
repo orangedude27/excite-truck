@@ -5,12 +5,12 @@ extern char sDtorChainRecord[4];
 extern int fn_8000D838(void*);
 extern unsigned int sDtorChainSentinelWord;
 /* Static initializer: register the destructor record at sDtorChainRecord, then seed its associated state word with the 0x7f000000 sentinel. */
-void fn_801E06E4(void)
+void initDtorChainRecordAndSentinel(void)
 {
     fn_8000D838(&sDtorChainRecord);
     sDtorChainSentinelWord = 0x7f000000;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801E06E4_0)(void) = fn_801E06E4;
+__declspec(section ".ctors") void (* const _ctor_fn_801E06E4_0)(void) = initDtorChainRecordAndSentinel;
 #pragma force_active reset
