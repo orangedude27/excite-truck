@@ -485,7 +485,7 @@ extern char lbl_803192E0[];
 extern void *port_find_dlci_port(unsigned int);
 extern void rfc_port_timer_start(void *, u16);
 extern void port_select_mtu(void *);
-extern void fn_800936BC(void *, u16, u16, u16, u16, u16, u16);
+extern void rfcommParNegRsp(void *, u16, u16, u16, u16, u16, u16);
 extern void rfc_send_dm(void *, u8, u8);
 extern unsigned char lbl_803C0A50[];
 extern u16 UUSB_Write(s32, u8 *, u16, BT_HDR *);

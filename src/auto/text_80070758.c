@@ -486,7 +486,7 @@ extern char lbl_803192E0[];
 extern void *port_find_dlci_port(unsigned int);
 extern void rfc_port_timer_start(void *, u16);
 extern void port_select_mtu(void *);
-extern void fn_800936BC(void *, u16, u16, u16, u16, u16, u16);
+extern void rfcommParNegRsp(void *, u16, u16, u16, u16, u16, u16);
 extern void rfc_send_dm(void *, u8, u8);
 extern unsigned char lbl_803C0A50[];
 extern u16 UUSB_Write(s32, u8 *, u16, BT_HDR *);
@@ -21994,7 +21994,7 @@ state_ready:
         sendParam = 0;
     }
 send_reply:
-    ((void (*)(void *, u16, u16, u16, u16))fn_800936BC)(mcb, dlci, *(u16 *)(port + 0x12), sendMode, sendParam);
+    ((void (*)(void *, u16, u16, u16, u16))rfcommParNegRsp)(mcb, dlci, *(u16 *)(port + 0x12), sendMode, sendParam);
 }
 
 extern void RFCOMM_DlcEstablishReq(void *, u8);
@@ -24488,7 +24488,7 @@ void RFCOMM_ParNegReq(void *mcb, s32 dlci, s32 mtu) {
 }
 
 // RFCOMM Port Parameter Negotiation indication: send a PN response when the control block is in state 5.
-void fn_800936BC(void *p_mcb, u16 dlci, u16 mtu, u16 cl, u16 k, u16 a5, u16 a6) {
+void rfcommParNegRsp(void *p_mcb, u16 dlci, u16 mtu, u16 cl, u16 k, u16 a5, u16 a6) {
     if (*((u8 *)p_mcb + 0x6C) == 5)
         rfc_send_pn(p_mcb, dlci, 0, mtu, cl, k);
 }
