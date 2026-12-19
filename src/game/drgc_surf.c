@@ -856,66 +856,70 @@ extern f32 gViewMtx[9];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void drDrawSurfLightExtrude(void *arg0)
+void drDrawSurfLightExtrude(struct SurfDraw *surface)
 {
-  f32 *dst; f32 *src; f32 *norm; s32 count; f32 new_var; f32 *base; s32 i; f32 *m; f32 v[3]; f32 *L; f32 thresh; s32 cull;
-  count = *((s32 *) (((u8 *) arg0) + 0x1C));
-  src = *((f32 **) (((u8 *) arg0) + 0x20));
-  norm = *((f32 **) (((u8 *) arg0) + 0x24));
-  base = (f32 *) gxAllocDisplayListBuffer(count * 12);
-  if (base)
+  /* Light-extruded surface: transform the default light direction by the view matrix, then rebuild each
+     vertex into a fresh 12-byte position buffer — offset along that direction by gExtrudeScale when its
+     normal faces away from the light (dot product < 0), unchanged otherwise — and run the surface's
+     display list once per cull/blend pass. */
+  f32 *dst; f32 *src; f32 *normals; s32 count; f32 lightY; f32 *buf; s32 i; f32 *light; f32 dir[3]; f32 *view; f32 threshold; s32 cullMode;
+  count = surface->vertexCount;
+  src = (f32 *) surface->positions;
+  normals = (f32 *) surface->normals;
+  buf = (f32 *) gxAllocDisplayListBuffer(count * 12);
+  if (buf)
   {
-    m = gxGetDefaultLightDirection();
-    L = gViewMtx;
-    if (v == m)
+    light = gxGetDefaultLightDirection();
+    view = gViewMtx;
+    if (dir == light) /* never true (stack array vs callee pointer); kept for codegen parity */
     {
-      f32 a0, a1, a2;
-      f32 l0, l1, l2, l3, l4, l5, l6, l7, l8;
-      f32 o0, o1, o2;
-      l1 = L[1]; l4 = L[4]; l7 = L[7];
-      l0 = L[0]; l3 = L[3]; l6 = L[6];
-      l2 = L[2]; l5 = L[5]; l8 = L[8];
-      a0 = m[0]; a1 = m[1]; a2 = m[2];
-      o0 = (a2 * l2) + ((a0 * l0) + (a1 * l1));
-      o1 = (a2 * l5) + ((a0 * l3) + (a1 * l4));
-      o2 = (a2 * l8) + ((a0 * l6) + (a1 * l7));
-      v[0] = o0;
-      v[1] = o1;
-      v[2] = o2;
+      f32 v0, v1, v2;
+      f32 m0, m1, m2, m3, m4, m5, m6, m7, m8;
+      f32 r0, r1, r2;
+      m1 = view[1]; m4 = view[4]; m7 = view[7];
+      m0 = view[0]; m3 = view[3]; m6 = view[6];
+      m2 = view[2]; m5 = view[5]; m8 = view[8];
+      v0 = light[0]; v1 = light[1]; v2 = light[2];
+      r0 = (v2 * m2) + ((v0 * m0) + (v1 * m1));
+      r1 = (v2 * m5) + ((v0 * m3) + (v1 * m4));
+      r2 = (v2 * m8) + ((v0 * m6) + (v1 * m7));
+      dir[0] = r0;
+      dir[1] = r1;
+      dir[2] = r2;
     }
     else
     {
-      f32 l0, l1, l2, l3, l4, l5, l6, l7, l8;
-      l1 = L[1]; l0 = L[0]; l2 = L[2]; l4 = L[4]; l3 = L[3]; l5 = L[5]; l7 = L[7]; l6 = L[6]; l8 = L[8];
-      v[0] = (m[2] * l2) + ((m[0] * l0) + (m[1] * l1));
-      new_var = m[1];
-      v[1] = (m[2] * l5) + ((m[0] * l3) + (new_var * l4));
-      new_var = m[1];
-      v[2] = (m[2] * l8) + ((m[0] * l6) + (new_var * l7));
+      f32 m0, m1, m2, m3, m4, m5, m6, m7, m8;
+      m1 = view[1]; m0 = view[0]; m2 = view[2]; m4 = view[4]; m3 = view[3]; m5 = view[5]; m7 = view[7]; m6 = view[6]; m8 = view[8];
+      dir[0] = (light[2] * m2) + ((light[0] * m0) + (light[1] * m1));
+      lightY = light[1];
+      dir[1] = (light[2] * m5) + ((light[0] * m3) + (lightY * m4));
+      lightY = light[1];
+      dir[2] = (light[2] * m8) + ((light[0] * m6) + (lightY * m7));
     }
-    thresh = lbl_80565008;
-    dst = base;
+    threshold = lbl_80565008; /* 0.0f */
+    dst = buf;
     for (i = 0; i < count; i++)
     {
-      if (PSVECDotProduct(norm, v) < thresh)
+      if (PSVECDotProduct(normals, dir) < threshold)
       {
-        f32 k = gExtrudeScale;
-        dst[0] = src[0] + (v[0] * k);
-        dst[1] = src[1] + (v[1] * k);
-        dst[2] = src[2] + (v[2] * k);
+        f32 scale = gExtrudeScale;
+        dst[0] = src[0] + (dir[0] * scale);
+        dst[1] = src[1] + (dir[1] * scale);
+        dst[2] = src[2] + (dir[2] * scale);
       }
       else { dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2]; }
-      norm += 3; src += 3; dst += 3;
+      normals += 3; src += 3; dst += 3;
     }
-    GXSetArray(9, base, 12);
-    cull = 1; if (s_cullModeSwap) cull = 2;
-    GXSetCullMode(cull);
+    GXSetArray(GX_VA_POS, buf, 12);
+    cullMode = 1; if (s_cullModeSwap) cullMode = 2;
+    GXSetCullMode(cullMode);
     GXSetBlendMode(1, 1, 1, 5);
-    GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
-    cull = 2; if (s_cullModeSwap) cull = 1;
-    GXSetCullMode(cull);
+    GXCallDisplayList(surface->displayList, surface->listSize);
+    cullMode = 2; if (s_cullModeSwap) cullMode = 1;
+    GXSetCullMode(cullMode);
     GXSetBlendMode(3, 1, 1, 5);
-    GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
+    GXCallDisplayList(surface->displayList, surface->listSize);
   }
 }
 #pragma pop
