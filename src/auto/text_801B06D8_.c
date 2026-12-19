@@ -788,7 +788,7 @@ void updateWrongWayFlag(void *vehicle) {
     setFlagBits((s32 *)((u8 *)veh + 4), 4, wrongWay);
 }
 #pragma scheduling invalid_target
-void resetProgressEntry(void *state, s32 eventId) {
+/* Reset a progress entry (mark it active, restart its timer at the current game time) and, when deity mode is on, notify the event/award gate with its id. */ void resetProgressEntry(void *state, s32 eventId) {
     struct Progress {
         u8 unk0[0x2C];
         u8 active;
