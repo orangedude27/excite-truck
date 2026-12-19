@@ -585,7 +585,7 @@ static inline void CheckButtonCombination(s32 chan) {
 }
 #endif
 
-static void WPADiCheckContInputs(s32 chan) {
+static void WPADiCheckContInputs_donor_unused(s32 chan) {
     WPADCB* p = _wpdcb[chan];
     BOOL changed = FALSE;
     BOOL screenSaver = FALSE;
