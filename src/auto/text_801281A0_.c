@@ -381,7 +381,7 @@ void fn_801291C4(void) {
 
 /* 1 when value points into this heap's ring buffer, held as the half-open range
  * [buffer[3], buffer[3] + buffer[2]); 0 otherwise. */
-s32 fn_801291C8(void *buffer, u32 value) {
+s32 isValueInHeapRingBuffer(void *buffer, u32 value) {
     u32 bufferStart = ((u32 *)buffer)[3];
     s32 result = 0;
     if (value >= bufferStart) {
