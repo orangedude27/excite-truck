@@ -4262,13 +4262,17 @@ void fn_8006EBF0(void) {
 }
 
 extern s32 wudAppMemAlloc();
+/* GKI_os_malloc (this unit's copy of gki_ppc.c): ask WUD's App_MEMalloc for the
+   block the Broadcom stack requested and return it, or NULL if the allocation
+   failed.  This port stub has no named parameter: the size arrives in r3 and is
+   forwarded unchanged.  The null case is kept as an explicit assignment because
+   the original compiled it to a branch, not a conditional select. */
 s32 gkiOsMalloc(void) {
-    // Forwards the app allocator's result (GKI uses this to obtain a memory pool); the zero case is kept explicit.
-    s32 result = wudAppMemAlloc();
-    if (result == 0) {
-        result = 0;
+    s32 block = wudAppMemAlloc();
+    if (block == 0) {
+        block = 0;
     }
-    return result;
+    return block;
 }
 
 extern void fn_80068E08(s32);
