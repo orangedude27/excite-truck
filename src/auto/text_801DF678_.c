@@ -23,7 +23,7 @@ extern float f32Twenty;
 extern float f32SeedLimit;
 extern int gCarCount;
 extern float PSVECMag(void*);
-extern char lbl_8055AE2C;
+extern char gEmptyPopupValue;
 /* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
  * its three 32-bit fields to 0 and, if deleteFlags > 0, frees the storage.
  * Returns this. (The redundant inner null check is intentional.) */
@@ -45,7 +45,7 @@ void initPopupElem(void* elem) {
     /* Initialize one pool element: clear its counters, point its two default
      * pointers at the shared empty value, and set the index word to -1. */
     int zero = 0;
-    void* ptr = &lbl_8055AE2C;
+    void* ptr = &gEmptyPopupValue;
     *(int*)((char*)elem + 0x18) = zero;
     *(void**)((char*)elem + 4) = ptr;
     *(void**)((char*)elem + 8) = ptr;

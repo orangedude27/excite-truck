@@ -43,7 +43,7 @@ struct Root {
 };
 
 extern struct Root gPopupTable;
-extern unsigned char lbl_8055AE2C;
+extern unsigned char gEmptyPopupValue;
 extern unsigned char lbl_8055E9D0;
 extern int lbl_8055E9D8;
 
@@ -64,8 +64,8 @@ void fn_801DF3BC(void) {
 
     p = c->buf;
     do {
-        p->f4 = &lbl_8055AE2C;
-        p->f8 = &lbl_8055AE2C;
+        p->f4 = &gEmptyPopupValue;
+        p->f8 = &gEmptyPopupValue;
         p->f18 = 0;
         p->f0 = 0;
         p->fC = 0;
