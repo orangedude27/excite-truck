@@ -128,28 +128,30 @@ extern void mrModelFixupResource(void *, void *, u8, u8, u8, u8, u8, u8);
 extern char lbl_80339F6C[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fixupSimpleModelResource(void *arg0, s32 arg1) {
+void fixupSimpleModelResource(void *modelData, s32 unused) {
 #define SWAP32(p, a, b) { a = (p)[0]; (p)[0] = (p)[3]; (p)[3] = a; b = (p)[1]; (p)[1] = (p)[2]; (p)[2] = b; }
-    u8 *v = (u8 *)arg0;
+    /* Byte-swap a type-1 model resource's header, relocate its child
+       display list against the model base, and fix it up as "simple_model". */
+    u8 *model = (u8 *)modelData;
     u8 a0, a1, a2, a3, b0, b1, b2, b3;
-    u32 offset, address;
+    u32 childOffset, childList;
     int i;
-    (void)arg1;
+    (void)unused;
 
-    SWAP32(v + 8, a0, b1);
-    SWAP32(v + 4, a1, b0);
-    SWAP32(v + 12, a2, b2);
-    offset = *(u32 *)(v + 8);
-    address = (u32)v + offset;
-    *(u32 *)(v + 8) = address;
-    ((void (*)(void *, char *))mrModelFixupResource)((void *)address, lbl_80339F6C);
-    if (*(s32 *)v == 1) {
-        SWAP32(v + 0x10, a0, a2);
-        SWAP32(v + 0x14, b1, b2);
-        SWAP32(v + 0x18, a1, a3);
-        SWAP32(v + 0x1C, b0, b3);
+    SWAP32(model + 8, a0, b1);
+    SWAP32(model + 4, a1, b0);
+    SWAP32(model + 12, a2, b2);
+    childOffset = *(u32 *)(model + 8);
+    childList = (u32)model + childOffset;
+    *(u32 *)(model + 8) = childList;
+    ((void (*)(void *, char *))mrModelFixupResource)((void *)childList, lbl_80339F6C);
+    if (*(s32 *)model == 1) {
+        SWAP32(model + 0x10, a0, a2);
+        SWAP32(model + 0x14, b1, b2);
+        SWAP32(model + 0x18, a1, a3);
+        SWAP32(model + 0x1C, b0, b3);
         for (i = 0; i < 3; i++) {
-            SWAP32(v + 0x20 + i * 4, a0, b0);
+            SWAP32(model + 0x20 + i * 4, a0, b0);
         }
     }
 #undef SWAP32
