@@ -730,7 +730,7 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
 
     return res;
 }
-extern "C" f32 lbl_805614B4;
+extern "C" f32 kTorchCameraRadiusSq;
 extern "C" f32 lbl_805614B8;
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
 extern "C" s32 isTorchInCameraRange(const f32 *arg0, const f32 *arg1, f32 *arg2) {
@@ -760,7 +760,7 @@ extern "C" s32 isTorchInCameraRange(const f32 *arg0, const f32 *arg1, f32 *arg2)
     diff[2] = mid[2] - arg1[11];
     dot = PSVECDotProduct(diff, diff);
     ret = 0;
-    if (dot < lbl_805614B4) {
+    if (dot < kTorchCameraRadiusSq) {
         ret = PSVECDotProduct(diff, arg1 + 6) > lbl_805614B8;
         if (!ret) {
             diff[0] = arg0[3] - arg1[9];
