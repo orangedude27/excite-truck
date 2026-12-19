@@ -6276,7 +6276,7 @@ extern "C" s32 getStrPosCode(void *arg0) {
 
 // Selects one of the three name pointers stored in a VFiPF path-name record:
 // selector 1 gives the first form, 2 the second, anything else the third.
-extern "C" s32 getStrPosForm(void *pathName, u32 selector) {
+/* Returns one of the three name pointers in a VFiPF path-name record: target 1 picks the first, 2 the second, anything else the third. */ extern "C" s32 getStrPosForm(void *pathName, u32 selector) {
     if (selector == 1) {
         return ((s32 *)pathName)[0];
     }
