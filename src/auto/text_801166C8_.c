@@ -5602,7 +5602,7 @@ void fn_80120834(s32, s32 *, f32 *);
 void buildFFTTrigTable(s32, s32 *, f32 *);
 void fftForwardTransform(s32, void *, s32, s32, void *);
 void fftInverseRadix4Core(s32, void *, s32, s32, void *);
-void fn_801250CC(s32, s32, s32, s32);
+void fftRealForwardFold(s32, s32, s32, s32);
 void fftFinalCombine(s32, f32 *, s32, f32 *);
 /* Ooura in-place real FFT: sizes twiddle/work tables as needed, runs the forward or inverse stage passes by length, then applies the final two-point combine. */ void fftReal(s32 length, s32 direction, f32 *data, s32 table, s32 work) {
     /* Dispatch FFT-like forward/inverse passes: ensure twiddle/work sizes, run stage routines by length/direction, and apply final 2-point combine. */
@@ -5624,7 +5624,7 @@ void fftFinalCombine(s32, f32 *, s32, f32 *);
     if (direction >= 0) {
         if (length > 4) {
             fftForwardTransform(length, data, table + 8, size1, (void *)work);
-            fn_801250CC(length, (s32)data, size2, (s32)((u8 *)work + size1 * 4));
+            fftRealForwardFold(length, (s32)data, size2, (s32)((u8 *)work + size1 * 4));
         } else if (length == 4) {
             fftForwardTransform(length, data, table + 8, size1, (void *)work);
         }
@@ -5656,7 +5656,7 @@ void fn_801254E4(s32, f32 *, s32, f32 *);
 /* Ooura in-place real FFT/DCT of count floats in data: sign >= 0 is forward,
  * sign < 0 is inverse.  info holds the twiddle/cosine table sizes and a
  * bit-reversal map; work holds the tables.  fn_80120834/buildFFTTrigTable build them,
- * fftForwardTransform/fftInverseRadix4Core are the complex-FFT stages, and fn_801250CC/
+ * fftForwardTransform/fftInverseRadix4Core are the complex-FFT stages, and fftRealForwardFold/
  * fftFinalCombine/fn_801254E4 are the real-FFT folds; the two-point passes apply
  * the DCT symmetry. */
 /* Ooura in-place real FFT/DCT: size twiddle/cosine tables in info/work, then apply sign-selected DCT symmetry passes over data. */ void fftDct(s32 count, s32 sign, f32 *samples, s32 params, s32 tables) {
@@ -5696,7 +5696,7 @@ void fn_801254E4(s32, f32 *, s32, f32 *);
     if (sign >= 0) {
         if (count > 4) {
             fftForwardTransform(count, samples, params + 8, twiddleLen, (void *)tables);
-            fn_801250CC(count, (s32)samples, cosLen, (s32)((f32 *)tables + twiddleLen));
+            fftRealForwardFold(count, (s32)samples, cosLen, (s32)((f32 *)tables + twiddleLen));
         } else if (count == 4) {
             fftForwardTransform(count, samples, params + 8, twiddleLen, (void *)tables);
         }
@@ -8746,7 +8746,7 @@ void fftFixed8(void *data) {
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
 #pragma use_lmw_stmw off
-void fn_801250CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fftRealForwardFold(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 j, k, kk, ks, m;
     f32 wkr, wki, xr, xi, yr, yi;
     f32 *a = (f32 *)arg1;
