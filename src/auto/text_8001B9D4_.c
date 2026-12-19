@@ -1262,7 +1262,7 @@ u32 packEntryRef(u32 entryIndex, u32 valueIndex, u32 flag) {
 #pragma scheduling invalid_target
 /* Decode a packed ranking word: byte 0 -> entryIndex, byte 1 -> valueIndex,
  * byte 2 non-zero -> flag (stored as a signed byte). */
-void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) {
+/* Decode a packed ranking word: byte 0 -> entryIndex, byte 1 -> valueIndex, byte 2 non-zero -> flag (stored as a signed byte). */ void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) {
     u32 word = packed;
     u32 flagByte = (word >> 16) & 0xFF;
     u32 valueByte = (word >> 8) & 0xFF;
