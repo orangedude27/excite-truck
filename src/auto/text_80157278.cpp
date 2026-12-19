@@ -522,7 +522,7 @@ extern "C" s32 sBonusCategoryNames[];
 // 15 bonus-category name strings ("air", "nice_landing", ...), indexed by
 // BonusTracker::GetType(); getBonusCategoryIndex looks names up in it.
 #pragma scheduling invalid_target
-extern "C" s32 hasAcarTag(s32 carIndex) {
+/* Returns nonzero when the car entry at carIndex carries the 'ACAR' tag at offset 0x10. */ extern "C" s32 hasAcarTag(s32 carIndex) {
     /* Return nonzero if the car entry at carIndex in gCarTable has the 'ACAR' tag at offset 0x10. */
     s32 *carEntry = (s32 *)gCarTable[carIndex];
     s32 tag = carEntry[4];
@@ -2638,6 +2638,9 @@ extern "C" s32 fn_8015ADA4(void) {
 extern f32 lbl_805617A8;
 #pragma scheduling on
 s32 fn_80158D04(void *);
+#pragma push
+#pragma scheduling 603
+#pragma processor 750
 extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     u8 *p = (u8 *)a;
     Fn8015889C *self = (Fn8015889C *)a;
@@ -2648,7 +2651,7 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     s32 cur;
     s32 zero = 0;
     s32 i;
-    register f32 t;
+    f32 t;
     s32 reward = *(const s32 *)((const u8 *)arg1 + 0x2620);
     if (reward > 0) {
         *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + lbl_8056177C;
@@ -2684,7 +2687,7 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
             *(s32 *)(p + 0x278) = zero;
         }
     }
-    t = *(f32 *)(p + 0x254) - lbl_8056177C;
+    t = *(f32 *)(p + 0x254) - *(const f32 *)&lbl_8056177C;
     *(u8 *)(p + 0x26c) = 0;
     *(f32 *)(p + 0x254) = fn_801429D0(F32_ZERO, t);
     if (fn_8015A404((void *)arg1) == 0 && self->v37() == 0) {
@@ -2705,9 +2708,6 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     }
     return result;
 }
-#pragma push
-#pragma processor gekko
-#pragma scheduling on
 extern "C" void fn_8015B0A4(Unk801577F0* arg0) {
     f32 f;
     s32 count = arg0->m260;
@@ -2885,7 +2885,11 @@ extern "C" f32 fn_8015B404(void* arg0) {
             } else {
                 flag = 0;
             }
-            if (flag != 0 || (more = *(f32*)(p + 0x24C) > s_floatEpsilon[0]) == 0) {
+            if (!flag) {
+                more = *(f32*)(p + 0x24C) > s_floatEpsilon[0];
+                if (more) continue;
+            }
+            {
                 *(f32*)(p + 0x24C) = zero;
                 *(u8*)(base + 0x294) = flag;
                 f32 d = *(f32*)(p + 0x250);
