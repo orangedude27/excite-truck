@@ -467,7 +467,7 @@ extern void GKI_enableRVL(void);
 extern void fn_80071508(u8);
 extern void stopProtocolTimer(void *, s32, void *);
 extern u8 fn_80089E20(u8);
-extern u8 fn_80096670(u8);
+extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char lbl_80315700[];
 extern u8 lbl_802EEB60[];
@@ -2334,7 +2334,7 @@ s32 fn_8006A460(s32 arg0) {
     bteInitStack();
     fn_80071508(lbl_8055DC34);
     fn_80089E20(lbl_8055DC34);
-    fn_80096670(lbl_8055DC34);
+    setBteTraceLevel(lbl_8055DC34);
     debugPrint(lbl_8031347C);
     SCInit();
 
@@ -25862,7 +25862,7 @@ UINT16 SDP_GetLocalDiRecord(tSDP_DI_GET_RECORD *p_device_info, UINT32 *p_handle)
 #define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in lbl_803C4C40 of the BTE trace/debug level */
 #define BTE_TRACE_LEVEL_QUERY  0xFF    /* passed to leave the stored level unchanged (query only) */
 
-u8 fn_80096670(u8 level) {
+u8 setBteTraceLevel(u8 level) {
     /* Set the BTE trace level in the control block, or read it unchanged when level is BTE_TRACE_LEVEL_QUERY (0xFF). */
     if (level != BTE_TRACE_LEVEL_QUERY) lbl_803C4C40[BTE_TRACE_LEVEL_OFFSET] = level;
     return lbl_803C4C40[BTE_TRACE_LEVEL_OFFSET];

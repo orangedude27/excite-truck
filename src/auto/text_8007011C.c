@@ -467,7 +467,7 @@ extern void GKI_enableRVL(void);
 extern void fn_80071508(u8);
 extern void stopProtocolTimer(void *, s32, void *);
 extern u8 fn_80089E20(u8);
-extern u8 fn_80096670(u8);
+extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char lbl_80315700[];
 extern u8 lbl_802EEB60[];
@@ -4078,7 +4078,7 @@ extern void *sdp_find_attribute(void *, u32, u32);
 #define BTE_TRACE_LEVEL_OFFSET 0x4630 /* byte offset in lbl_803C4C40 of the BTE trace/debug level */
 #define BTE_TRACE_LEVEL_QUERY  0xFF    /* passed to leave the stored level unchanged (query only) */
 
-extern u8 fn_80096670(u8 level);
+extern u8 setBteTraceLevel(u8 level);
 
 
 extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 uuid_len, int nest_level);
