@@ -6,7 +6,7 @@
 
 extern StaticDtorRecord gRaceResultDtorRecord; /* this module's record, in .sbss */
 extern int gRaceResultStateWord;              /* state word right behind it */
-void linkStaticDtorRecord(void *);
+void fn_8000D838(void *);
 void initRaceResultModule(void);
 
 #pragma section ".ctors$00"
