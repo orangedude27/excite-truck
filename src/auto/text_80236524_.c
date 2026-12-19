@@ -3,12 +3,12 @@
 
 extern char staticDtorRecordStateBuf[4];
 extern int fn_8000D838(void*);
-extern unsigned int lbl_8055F080;
+extern unsigned int staticDtorRecordStateWord;
 /* Static initializer: register the destructor record at staticDtorRecordStateBuf, then seed its associated state word with the 0x7f000000 sentinel. */
 void initStaticDtorRecordState(void)
 {
     fn_8000D838(&staticDtorRecordStateBuf);
-    lbl_8055F080 = 0x7f000000;
+    staticDtorRecordStateWord = 0x7f000000;
 }
 
 #pragma force_active on
