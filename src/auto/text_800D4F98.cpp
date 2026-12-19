@@ -305,7 +305,7 @@ extern "C" s32 readFatClusterSector(void *, void *, u32);
 extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
-extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
+extern "C" s32 readFatClusterEntryPage(void *, s32, u32 *, void *);
 class Fn800C6610Dispatch { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(void *); };
 class PaneDrawDispatch { public:
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
@@ -1545,7 +1545,7 @@ extern "C" s32 readFatClusterSector(void *volume, void *page, u32 cluster);
 #define VFiPFCACHE_WritePage       VFiPFFAT_WriteSectorToCache   /* memory into bytes of a volume's cached sector */
 
 #define VFiPFFAT_GetEntry12        readFat12EntryViaCache   /* FAT12: the 12-bit entry of a cluster */
-#define VFiPFFAT_GetEntry16        fn_800B00E8   /* FAT16: the 16-bit entry of a cluster */
+#define VFiPFFAT_GetEntry16        readFatClusterEntryPage   /* FAT16: the 16-bit entry of a cluster */
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
 #define VFiPFFAT_SetEntry16        setFatEntry16   /* FAT16: write a 16-bit entry through a page */
@@ -1771,7 +1771,7 @@ extern "C" s32 VFiPFFreeClusters(void *walk, s32 firstCluster, s32 chainPos, s32
 
 extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
-extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
+extern "C" s32 readFatClusterEntryPage(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
 extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0);
 
@@ -1853,7 +1853,7 @@ extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 setFatEntry16(void *cache, s32 sampleIndex, u16 value, void *state, s32 arg4);
 
 
-extern "C" s32 fn_800B00E8(void *arg0, s32 arg1, u32 *arg2, void *arg3);
+extern "C" s32 readFatClusterEntryPage(void *arg0, s32 arg1, u32 *arg2, void *arg3);
 
 #pragma pop
 
