@@ -942,8 +942,8 @@ void setSelectorIndex(void *selector, s32 index) {
     return *(s32 *)(*(char **)((char *)selector + 0x1C));
 }
 
-/* Put the selector's +0x18 field back to the -1 "nothing selected" sentinel, the
- * value it is set back to before a fresh selection is made. */
+/* Mark the selector as having no selection: write the invalid -1 sentinel into its
+ * +0x18 selection field. */
 void clearSelectorSelection(void *selector) {
     *(s32 *)((char *)selector + 0x18) = -1;
 }
