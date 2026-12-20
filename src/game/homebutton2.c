@@ -234,7 +234,7 @@ struct HomeBtn2Resources {
 extern char gStatusNormal;
 #pragma small_data off
 extern void WPADControlMotor(s32, s32);
-extern void fn_800C65C4(void);
+extern void setupHomeButtonManager(void);
 extern s32 updateHomeButtonManager(void *);
 extern s32 HomeButton_getResult(void);
 extern s32 homeButtonGetStatusByte(void);
@@ -278,7 +278,7 @@ void HomeMenu_processRequest(void) {
             HomeMenu_active = 1;
             for (channel = 0; channel < 4; channel++) WPADControlMotor(channel, 0);
             HBMBase_setupMemorySoundArchive(gHomeBtn2UiRes, gHomeBtn2UiBuffer, 0x19000);
-            fn_800C65C4();
+            setupHomeButtonManager();
             HomeMenu_isWidescreen();
             homeButtonApplyLayoutScale();
         }

@@ -19729,7 +19729,7 @@ extern "C" void shutdownHomeButtonController(void) {
 }
 
 /* Runs Home Button manager initialization on the singleton home-button instance. */
-extern "C" void fn_800C65C4(void) {
+extern "C" void setupHomeButtonManager(void) {
 #define s_homeButtonInstance gHomeButton
     fn_800C7998(s_homeButtonInstance);
 #undef s_homeButtonInstance
