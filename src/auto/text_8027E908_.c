@@ -3960,7 +3960,7 @@ void refreshObjectValue(void *self) {
 
 #pragma cplusplus on
 /* Forward virtual method v10 to the plane's TPlaneSub sub-object. */
-extern "C" void fn_80286884(void* plane) {
+extern "C" void forwardTPlaneSubV10(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v10();
 }
 #pragma cplusplus on
