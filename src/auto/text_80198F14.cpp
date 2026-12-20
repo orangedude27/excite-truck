@@ -105,15 +105,15 @@ extern "C" f32 fn_8019DF88(void*, f32*, void*, f32*, f32*, f32, f32);
 #pragma always_inline on
 static inline void Fn8019DF88MultVec(const f32 *m, const f32 *src, f32 *dst) {
     if (dst == src) {
-        f32 p0 = m[3] * src[1], p1 = m[4] * src[1], p5 = m[5] * src[1];
-        f32 p2 = m[0] * src[0], p3 = m[1] * src[0], p4 = m[2] * src[0];
-        f32 p6 = m[6] * src[2], p7 = m[7] * src[2], p8 = m[8] * src[2];
+        f32 p0 = src[1] * m[3], p1 = src[1] * m[4], p5 = src[1] * m[5];
+        f32 p2 = src[0] * m[0], p3 = src[0] * m[1], p4 = src[0] * m[2];
+        f32 p6 = src[2] * m[6], p7 = src[2] * m[7], p8 = src[2] * m[8];
         f32 x = p6 + (p2 + p0), y = p7 + (p3 + p1), z = p8 + (p4 + p5);
         dst[0] = x; dst[1] = y; dst[2] = z;
     } else {
-        f32 q0 = m[3] * src[1], q1 = m[4] * src[1], q5 = m[5] * src[1];
-        f32 q2 = m[0] * src[0], q3 = m[1] * src[0], q4 = m[2] * src[0];
-        f32 q6 = m[6] * src[2], q7 = m[7] * src[2], q8 = m[8] * src[2];
+        f32 q0 = src[1] * m[3], q1 = src[1] * m[4], q5 = src[1] * m[5];
+        f32 q2 = src[0] * m[0], q3 = src[0] * m[1], q4 = src[0] * m[2];
+        f32 q6 = src[2] * m[6], q7 = src[2] * m[7], q8 = src[2] * m[8];
         f32 x0 = q6 + (q2 + q0), y0 = q7 + (q3 + q1), z0 = q8 + (q4 + q5);
         dst[0] = x0; dst[1] = y0; dst[2] = z0;
     }
