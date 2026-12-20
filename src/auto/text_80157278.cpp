@@ -1272,7 +1272,7 @@ extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
 
 /* Append *pValue to the integer vector's data array, advance its count, and
  * return the address of the newly filled slot. */
-extern "C" void *TrackerArray_push(void *vec, s32 *__restrict pValue) {
+/* Append *pValue to the integer vector's data array, advance its count, and return the address of the newly filled slot. */ extern "C" void *TrackerArray_push(void *vec, s32 *__restrict pValue) {
     s32 newIndex;
     s32 index = ((s32 *)vec)[1];
     s32 *data = *(s32 **)vec;
