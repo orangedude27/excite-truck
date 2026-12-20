@@ -13,7 +13,7 @@ float fn_801429D0(float, float);
 void fn_80144CD0(float *, float *, int);
 void fn_80144D64(int *, int *);
 void vec3Copy(void *, float *);
-float fn_8017F70C(float);
+float absFloat(float);
 void transformPoint(int *, float *, int);
 void scaleVec3(int, float *, float);
 float fn_801C0E44(float *);
@@ -972,13 +972,13 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             fn_80144D64((int *)matVec, (int *)vecA);
             scaleAddVec3(scaledVec, (float *)(*(int *)((char *)effect + 0x28) + vecOff), matVec, lbl_80562900);
             fn_80144CD0(worldVec, scaledVec, mtx);
-            if (!(fn_8017F70C(viewPos[0]) < f22))
+            if (!(absFloat(viewPos[0]) < f22))
                 continue;
-            if (!(fn_8017F70C(viewPos[1]) < f23))
+            if (!(absFloat(viewPos[1]) < f23))
                 continue;
-            if (!(fn_8017F70C(viewPos[2]) < f24))
+            if (!(absFloat(viewPos[2]) < f24))
                 continue;
-            if (fn_8017F70C(worldVec[0]) > f25 + f22) {
+            if (absFloat(worldVec[0]) > f25 + f22) {
                 if (viewPos[0] >= f26) {
                     f22 = f22;
                 } else {
@@ -986,13 +986,13 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
                 }
                 viewPos[0] = f22;
             }
-            if (fn_8017F70C(worldVec[1]) >= f25 + f23) {
+            if (absFloat(worldVec[1]) >= f25 + f23) {
                 if (viewPos[1] > f27)
                     viewPos[1] = f23;
                 else
                     viewPos[1] = -f23;
             }
-            if (fn_8017F70C(worldVec[2]) >= f25 + f24) {
+            if (absFloat(worldVec[2]) >= f25 + f24) {
                 if (viewPos[2] > f28)
                     viewPos[2] = f24;
                 else

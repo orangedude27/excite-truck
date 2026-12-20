@@ -1234,7 +1234,7 @@ extern float fn_801429D0(float, float);
 extern void approachVector3(void *, float *, float *, float *, float);
 extern float floatSqrt(float);
 extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
-extern float fn_8017F70C(float);
+extern float absFloat(float);
 extern void fn_801F3198(void *);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
 extern void fn_801C0E4C(void *, void *, void *);
@@ -1298,8 +1298,8 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
     }
     GXInitLightAttnA_80144B44(xAxis, sUnitFloat, sNullFloat, sNullFloat);
     GXInitLightAttnA_80144B44(zAxis, sNullFloat, sNullFloat, sUnitFloat);
-    alignment = fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)(xAxis, (char *)arg0 + 0x90));
-    fn_8017F70C(((float (*)(void *, void *))vec3DotProduct)((char *)arg0 + 0x90, zAxis));
+    alignment = absFloat(((float (*)(void *, void *))vec3DotProduct)(xAxis, (char *)arg0 + 0x90));
+    absFloat(((float (*)(void *, void *))vec3DotProduct)((char *)arg0 + 0x90, zAxis));
     if (alignment > lbl_80563B0C) {
         fn_8001BA68(row1CrossX);
         fn_8001BA68(row1CrossZ);

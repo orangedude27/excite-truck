@@ -230,7 +230,7 @@ extern f32 fn_80144C80(f32, f32, f32);
 extern f32 clampFloat(f32, f32, f32);
 extern s32 fn_80179300(void);
 extern void updateRumbleParameters(void *);
-float fn_8017F70C(float);
+float absFloat(float);
 extern void fn_8017F718(void *);
 extern void updatePointerState(s32);
 extern f32 getInputValue(void *);
@@ -399,7 +399,7 @@ void updateDriverControls(f32 dt) {
 #define InputIsDigital    isSupportedBindingType   /* the binding is a key/button, not an axis */
 #define InputIsBound      controlExists   /* the device really has that axis/button */
 #define ShapeResponse     shapeAnalogAxis   /* rescale past the dead spot, keep the sign */
-#define AbsFloat          fn_8017F70C
+#define AbsFloat          absFloat
 #define FloatMax          fn_801429D0
 #define FloatMin          fn_801429E0
 #define LerpTo            fn_80144C80   /* a + t * (b - a) */
@@ -779,7 +779,7 @@ extern float lbl_80561C60;
 }
 #pragma pop
 /* Single-precision absolute value (computed in double, then rounded back to float). */
-float fn_8017F70C(float value) { double temp = __fabs(value); return temp; }
+float absFloat(float value) { double temp = __fabs(value); return temp; }
 
 #pragma scheduling invalid_target
 void fn_8017F718(void *arg0) {
@@ -1148,8 +1148,8 @@ void fn_8017FF4C(f32 dt) {
                     player->pad0C[0] = shapeAnalogAxis(steerInput, player->level2C[0], player->level2C[1]);
                 } else if (!player->flag343) {
                     player->pad0C[0] = shapeAnalogAxis(steerInput, player->level2C[0], player->level2C[1]);
-                    player->pad0C[0] *= (one + player->pad60 * fn_8017F70C(player->pad0C[0])) - player->pad60;
-                    player->pad0C[0] *= (one + player->pad64 * fn_8017F70C(player->pad0C[0])) - player->pad64;
+                    player->pad0C[0] *= (one + player->pad60 * absFloat(player->pad0C[0])) - player->pad60;
+                    player->pad0C[0] *= (one + player->pad64 * absFloat(player->pad0C[0])) - player->pad64;
                 } else {
                     player->pad0C[0] = steerInput;
                     if (player->flag342) {
