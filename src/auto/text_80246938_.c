@@ -94,7 +94,7 @@ extern char lbl_8055F260;
 extern unsigned char lbl_803432EC[];
 extern void showLogoLayout(void *);
 extern char lbl_80343780[];
-extern float lbl_8055F264;
+extern float sSavedMusicVolume;
 extern unsigned char lbl_8055F268;
 extern char attractMovieName[];
 extern char demoIdxParamName[];
@@ -205,8 +205,8 @@ void *__dt__Q28PSSystem7SeqHeapFv_80246C48(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_80246CAC(float volume) {
-    /* Set the music master volume (setMusicVolumeSetting) to volume scaled by the level saved when demo mode began (lbl_8055F264); 0.0 silences playback. */
-#define SAVED_DEMO_VOLUME lbl_8055F264
+    /* Set the music master volume (setMusicVolumeSetting) to volume scaled by the level saved when demo mode began (sSavedMusicVolume); 0.0 silences playback. */
+#define SAVED_DEMO_VOLUME sSavedMusicVolume
     setMusicVolumeSetting(volume * SAVED_DEMO_VOLUME);
 #undef SAVED_DEMO_VOLUME
 }
@@ -477,7 +477,7 @@ extern "C" void runKioskDemoSelection(void) {
     void *demoSubobject;
 
     if (lbl_8055F268 == 0) {
-        lbl_8055F264 = getMusicVolumeSetting();
+        sSavedMusicVolume = getMusicVolumeSetting();
         lbl_8055F268 = 1;
     }
     lbl_8055F260 = 1;
