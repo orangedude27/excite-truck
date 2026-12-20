@@ -162,7 +162,7 @@ void* fn_80137C4C(void) {
     return sSelectedLeague;
 }
 
-void* getLeagueData(int league) {
+/* Return the AI league data block for 'league' (0 Dirt, 1 Modified, 2 Truck, 3 Cup); -1 uses the currently selected league. */ void* getLeagueData(int league) {
     // Return the AI league data for 'league' (0 Dirt, 1 Modified, 2 Truck, 3 Cup)
     // from the table at sLeagueTable; -1 substitutes the current one (sSelectedLeague).
     if (league == -1) {
