@@ -767,7 +767,7 @@ void initCarEffectTable(void) {
 
 s32 getNoteTrack(s32 index) {
     /* Return the address of the 0x28-byte per-car effect table entry at index. */
-    return gCarCallbackCount+index*0x28;
+    return gCarEffectTable+index*0x28;
 }
 
 extern char carInfoAllocTag[];
