@@ -129,7 +129,7 @@ extern void *constructNewArray();
         index++;
     }
 }
-void fn_801D1458(void *arg0, int entryIndex) {
+void fillCarEntryCallback(void *arg0, int entryIndex) {
 #define sEntries carEntryArray
 #define processEntry fillCarEntryThunk
     /* Process the 0x34-byte entry at entryIndex in the entry array through the
