@@ -374,7 +374,7 @@ extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(vo
 extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
-extern "C" void fn_800D11CC(void *);
+extern "C" void clearControllerFlags(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void fn_800D1300(void *);
@@ -21349,7 +21349,7 @@ void homebutton::Controller::clearCallback() {
 }
 
 /* Clears the home-button controller's three flag words at +0x10/+0x14/+0x18. */
-extern "C" void fn_800D11CC(void *controller) {
+extern "C" void clearControllerFlags(void *controller) {
     *(s32 *)((u8 *)controller + 0x10) = 0;
     *(s32 *)((u8 *)controller + 0x14) = 0;
     *(s32 *)((u8 *)controller + 0x18) = 0;
@@ -23479,7 +23479,7 @@ extern "C" void fn_800C7998(void *arg0) {
         if (childCount < 4) {
             *(s32 *)(child + 0x54) = var_r30;
             fn_800D11E0(*(void **)(child + 0x254));
-            fn_800D11CC(*(void **)(child + 0x254));
+            clearControllerFlags(*(void **)(child + 0x254));
             ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
             clearControllerActive((s32 *)*(void **)(child + 0x254));
             homeButtonSetupRemote(*(void **)(child + 0x254));
@@ -23596,7 +23596,7 @@ extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(vo
 extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
-extern "C" void fn_800D11CC(void *);
+extern "C" void clearControllerFlags(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void fn_800D1300(void *);
@@ -24744,7 +24744,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 *(s32 *)(s + 0x54) = 0;
                 self[0x7C + i] = 0;
                 ((void (*)(void *))fn_800D11E0)(*(void **)(s + 0x254));
-                ((void (*)(void *))fn_800D11CC)(*(void **)(s + 0x254));
+                ((void (*)(void *))clearControllerFlags)(*(void **)(s + 0x254));
                 ((void (*)(void *))fn_800D1200)(*(void **)(s + 0x254));
             }
             if (i < 0) {

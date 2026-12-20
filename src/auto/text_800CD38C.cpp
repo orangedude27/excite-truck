@@ -324,7 +324,7 @@ extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(vo
 extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
-extern "C" void fn_800D11CC(void *);
+extern "C" void clearControllerFlags(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void fn_800D1300(void *);
@@ -3843,7 +3843,7 @@ void homebutton::Controller::clearCallback() {
     m_prevExtensionCb = 0;
 }
 
-extern "C" void fn_800D11CC(void *controller);
+extern "C" void clearControllerFlags(void *controller);
 
 
 extern "C" void fn_800D11E0(void* controller);
@@ -5007,7 +5007,7 @@ extern "C" void fn_800C7998(void *arg0) {
         if (childCount < 4) {
             *(s32 *)(child + 0x54) = var_r30;
             fn_800D11E0(*(void **)(child + 0x254));
-            fn_800D11CC(*(void **)(child + 0x254));
+            clearControllerFlags(*(void **)(child + 0x254));
             ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
             clearControllerActive((s32 *)*(void **)(child + 0x254));
             homeButtonSetupRemote(*(void **)(child + 0x254));
@@ -5091,7 +5091,7 @@ extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(vo
 extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
-extern "C" void fn_800D11CC(void *);
+extern "C" void clearControllerFlags(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void fn_800D1300(void *);
