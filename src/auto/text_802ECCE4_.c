@@ -133,7 +133,7 @@ s32 retireSingleMovie(void) {
     playSingleMovie(sUiSingleMovieName);
 }
 
-s32 isSingleMovieMode(void) {
+/* Nonzero when a single-movie list head is set (one record answers every movie request). */ s32 isSingleMovieMode(void) {
     /* Branchless 1 when the single-movie list head is set (one record answers every request), else 0. */
     s32 listHead = sSingleMovieInfoList;
     u32 bits = (u32)(-listHead) | (u32)listHead;
