@@ -381,7 +381,7 @@ extern void initTreeVolumesAndClasses(void);
 extern void getMaterialSetAt(int);
 extern void setActiveMaterialSet();
 extern void fn_802BB674(int, int);
-extern void fn_802C10CC(int);
+extern void updateSunDirectionOrDefault(int);
 extern int lbl_8055F974;
 extern int lbl_8055F978;
 /* Tail-call wrapper for initTreeVolumesAndClasses: runs the EB ("Simple Model") resource
@@ -400,7 +400,7 @@ void applyActiveMaterialSet(void) {
 #define matTexList        lbl_8055F974        /* activeMatSet +0x04: its texture list */
 #define matNameId         lbl_8055F978        /* activeMatSet +0x08: id of its name */
 #define bindRenderTexture fn_802BB674         /* cache a texture path in render slot N */
-#define selectModel       fn_802C10CC         /* -1 resolves to the default model id */
+#define selectModel       updateSunDirectionOrDefault         /* -1 resolves to the default model id */
     int texByteOffset;
     int texSlot;
     if (activeMatSet == 0) {
