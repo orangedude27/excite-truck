@@ -83,13 +83,15 @@ typedef struct {
     float b;
 } Pair8;
 
+#define COMPETITOR_SETS_LAPS 0x50 /* the competitor id the end-of-race lap tables track */
+
 int isFlagBitSet(int arg0);
 #pragma dont_inline on
 /* True for competitor id 0x50, the one racer the end-of-race tables keep lap
    times for: createRaceResultTables gives that competitor a CarLapTable slot and
        reportLapCompetitorPlacing looks its placing up. */
 int isLapTrackedCompetitor(int competitorId) {
-    return competitorId == 0x50;
+    return competitorId == COMPETITOR_SETS_LAPS;
 }
 #pragma dont_inline reset
 
