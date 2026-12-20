@@ -2064,7 +2064,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
 #pragma scheduling reset
 #pragma pop
 
-int getSoundEffectASEClassName(void) {
+/* Returns the "SoundEffect_ASE" string used as the action-sequence element class name. */ int getSoundEffectASEClassName(void) {
     extern char kSoundEffectASEName[];
     /* Return the address of the "SoundEffect_ASE" name string, used to register and identify that action-sequence element class. */
     return (int)kSoundEffectASEName;
