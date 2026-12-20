@@ -288,9 +288,9 @@ s32 ARCGetStartOffset(void *info) { return ((s32 *)info)[2]; }
 /* Returns the address of the stat record's base-value field at offset +0x14; used via casts by getStatBaseValue / getStatBaseValueInt. */
 s32 getStatBaseValueFieldAddr(s32 recordAddr) { return recordAddr + 0x14; }
 
-/* Address helper: returns a pointer to the field at offset +0x1C of `record`.
- * Called through casts by field accessors such as getStatCurrentValue / getStatCurrentValueInt. */
-s32 statCurrentValueFieldAddr(s32 record) { return record + 0x1C; }
+/* Offset helper: address of the stat record's +0x1C value field; field accessors
+   like getStatCurrentValue / getStatCurrentValueInt call it through casts. */
+s32 statCurrentValueFieldAddr(s32 recordAddr) { return recordAddr + 0x1C; }
 
 /* Store an override value in the resource record's field at +0x1C and flag it present at +0x20. */ void setResourceOverrideField(void *record, s32 value) {
     /* Store an override value in the record's field at +0x1C and flag it present at +0x20. */
