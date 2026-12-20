@@ -620,7 +620,7 @@ void fn_802EAB28(void) {
     extern void *mp3ErrorName(long);
     extern void compactPcmWriteBuffer(void);
     extern int validateMp3StreamInfo(int *, int);
-    extern void fn_800C3D9C(long);
+    extern void resetArenaCursor(long);
     extern long Abend_Log(char *, long);
     extern long *fn_802EA834(long, long *);
     extern long initAudioStream(void *, long, long, long);
@@ -669,7 +669,7 @@ void fn_802EAB28(void) {
             taken = 1;
         } else taken = 0;
         if (taken != 0) {
-            if (lbl_80560098 != 0) { fn_800C3D9C(lbl_80560098); lbl_80560098 = zero; }
+            if (lbl_80560098 != 0) { resetArenaCursor(lbl_80560098); lbl_80560098 = zero; }
             if (curNode != 0) { deleteObjectIfPresent(curNode); curNode = 0; }
             rebuildSongList();
             lbl_80560070++;
@@ -827,7 +827,7 @@ void fn_802EAB28(void) {
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x484, info[4]);
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x494, 4);
                                 if (validateMp3StreamInfo(info, retries > 0) == 0) {
-                                    fn_800C3D9C(lbl_80560098);
+                                    resetArenaCursor(lbl_80560098);
                                     retries++;
                                     lbl_80560098 = zero;
                                     if (retries > 0x10) {
@@ -926,7 +926,7 @@ void fn_802EAB28(void) {
             }
             if (r27 != 0) {
                 ((long (*)(char *, ...))Abend_Log)(base + 0x610);
-                if (lbl_80560098 != 0) { fn_800C3D9C(lbl_80560098); lbl_80560098 = zero; }
+                if (lbl_80560098 != 0) { resetArenaCursor(lbl_80560098); lbl_80560098 = zero; }
                 if (curNode != 0) {
                     deleteObjectIfPresent(curNode);
                     ((long (*)(char *, ...))Abend_Log)(base + 0x624);

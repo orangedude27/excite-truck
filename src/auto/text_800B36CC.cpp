@@ -18517,7 +18517,7 @@ extern "C" s32 initAudioStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (s32)p;
 }
 #pragma pop
-extern "C" void fn_800C3D9C(void) {
+extern "C" void resetArenaCursor(void) {
     /* Arena reset: tail-call the cursor setter with the caller's new address in r3. */
     setArenaCursor();
 }
