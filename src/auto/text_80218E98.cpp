@@ -10133,7 +10133,7 @@ extern "C" s32 fn_802298A4(s32 widget) {
     return (*(*(u8 **)((char *)self + 0x254)) != 0) | status;
 }
 
-extern "C" int fn_802298DC(void *widget) {
+extern "C" int getWidgetFieldValue(void *widget) {
     /* Return the value pointed to by the widget's +0x254 field, or 0 if unset. */
     int *valuePtr = *(int **)((char *)widget + 0x254);
     if (valuePtr != 0) {
