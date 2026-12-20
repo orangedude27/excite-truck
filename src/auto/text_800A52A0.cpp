@@ -1856,8 +1856,8 @@ found:
     return ((u32) *record >> 2U) & 1;
 }
 
+/* Store a device request's result/return value in its word at +0x14. */
 extern "C" void recordRequestResult(void *request, s32 result) {
-    /* Store a device request's result/return value in its word at +0x14. */
     (*(s32 *)((u8 *)request + 0x14)) = result;
 }
 
