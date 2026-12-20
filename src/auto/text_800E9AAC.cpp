@@ -4890,7 +4890,7 @@ extern "C" void fn_800E9B20(void *sound, float value) {
 }
 
 /* Return nonzero if a general SoundHandle is attached to this BasicSound (its +0x08 mGeneralHandle). */
-extern "C" int hasGeneralSoundHandle(void *sound) {
+/* Return nonzero if a general SoundHandle is attached to this BasicSound (its +0x08 mGeneralHandle). */ extern "C" int hasGeneralSoundHandle(void *sound) {
     return *(int *)((char *)sound + 8) != 0;
 }
 
