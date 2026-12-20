@@ -196,8 +196,8 @@ u8 getSlotDriverMode(void *unused, int slotIndex) {
 
 /* Reset the +0x304 counter of the racer registered at slotIndex to 20, if any. */
 void resetSlotThrottleHold(void *unused, int slotIndex) {
-    void *entry = gAIDriverTable[slotIndex];
-    if (entry) *((unsigned char *)entry + 0x304) = 0x14;
+    AIDriver *racer = (AIDriver *)gAIDriverTable[slotIndex];
+    if (racer) racer->throttleHoldFrames = 20;
 }
 
 #pragma dont_inline on
