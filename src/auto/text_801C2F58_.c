@@ -1018,7 +1018,7 @@ __repair_literal = 4;
 #pragma pop
 void fn_8018ADCC(void *, float);
 void fn_8018ADC4(void *, float);
-void fn_8018ADEC(void *);
+void resetCarGearDir(void *);
 void setTruckSteerValue(void *, float);
 void fn_8018ADB4(void *, float);
 void fn_8018ADBC(void *, float);
@@ -1077,7 +1077,7 @@ void fn_801C56AC(void)
     var_f23 = *((float *) (cfg + 8));
     fn_8018ADCC(obj, lbl_80562970);
     fn_8018ADC4(obj, sOneFloat);
-    fn_8018ADEC(obj);
+    resetCarGearDir(obj);
     setTruckSteerValue(obj, lbl_80562970);
     vobj = ((void *(*)()) (*((void ***) getDeitySlotThunk(i)))[6])();
     buf[6] = *((float *) (((u8 *) obj) + 0x60));
@@ -1253,7 +1253,7 @@ void fn_801C56AC(void)
         fn_8018ADBC(obj, sOneFloat);
         fn_8018ADCC(obj, lbl_80562970);
         fn_8018ADC4(obj, sOneFloat);
-        fn_8018ADEC(obj);
+        resetCarGearDir(obj);
       }
     }
     LloopEnd:

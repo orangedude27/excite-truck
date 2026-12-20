@@ -1832,11 +1832,11 @@ extern "C" void fn_801916F4(void *arg0) {
         virtual void f7(int);
     };
     Obj *obj = *(Obj **)((u8 *)arg0 + 0x38);
-    s32 temp;
     obj->f7(0);
-    temp = *(s32 *)((u8 *)arg0 + 0x30);
-    if (temp != 0) {
-        *(s32 *)((u8 *)arg0 + 0x30) = 4;
+    if (*(s32 *)((u8 *)arg0 + 0x30) != 0) {
+        s32 *temp;
+        temp = (s32 *)((u8 *)arg0 + 0x30);
+        *temp = 4;
         f32 value = gConstFloatZero;
         s32 invalid = -1;
         *(s32 *)((u8 *)arg0 + 0x0C) = invalid;
@@ -2036,7 +2036,7 @@ extern s32 fn_801796C4(void);
 extern void fn_8018ADC4(void *, f32);
 extern void fn_8018ADCC(void *);
 extern void fn_8018ADD4(void *, s32);
-extern void fn_8018ADEC(void *);
+extern void resetCarGearDir(void *);
 extern void fn_8018AE24(void *, s32);
 extern void fn_8018AE2C(void *);
 extern void fn_8018AE34(void *, f32);
@@ -2382,7 +2382,7 @@ void fn_80191AB4(void *arg0) {
         }
     } else if ((s32) (*(u8 *)((char *)(arg0) + 4)) != 0) {
         if (((*(f32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x25CC)) > gConstFloatZero) || (fn_8018B06C() > 0) || (temp_r3_19 = (*(void ***)((char *)(arg0) + 0x38)), (((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38))) > gConstFloatHalf) != 0))) {
-            fn_8018ADEC((*(void **)((char *)(arg0) + 0x34)));
+            resetCarGearDir((*(void **)((char *)(arg0) + 0x34)));
         }
     } else {
         temp_r3_20 = (*(void ***)((char *)(arg0) + 0x38));
