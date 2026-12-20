@@ -4805,10 +4805,10 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
     }
 }
 
-extern "C" void isRemoteSpkChannelEnabledForController(void *controller) {
+/* Return whether the speaker channel of this controller slot is enabled (RemoteSpk at +0x24, channel index at +0). */ extern "C" void isRemoteSpkChannelEnabledForController(void *descriptor) {
     /* Tail-call the remote-speaker channel-active check for this controller slot
      * (speaker base at +0x24, channel index at +0); the result is returned to the caller. */
-    isRemoteSpkChannelEnabled(*(void **)((char *)controller + 0x24), *(s32 *)controller);
+    isRemoteSpkChannelEnabled(*(void **)((char *)descriptor + 0x24), *(s32 *)descriptor);
 }
 
 extern "C" void fn_800D1558(void) {
