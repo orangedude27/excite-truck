@@ -458,7 +458,7 @@ extern void applyVehicleTuning(s32);
 
 typedef void (*ThunkFn)(s32, s32, s32);
 /* Drop the unused first argument and forward (name, value, unit) to addTunableParamRecord. */
-void fn_801DE788(s32 unused, s32 name, s32 value, s32 unit) {
+void addTunableParamThunk(s32 unused, s32 name, s32 value, s32 unit) {
     (*(void(*)(s32, f32*, s32))addTunableParamRecord)(name, (f32*)value, unit);
 }
 
