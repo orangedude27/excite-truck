@@ -33,7 +33,7 @@ void PumpAndPopPointerEvent(int record) {
     *outButtons = currentPointerButtons;
 }
 
-int pointerEventRingIsEmpty(void) {
+/* True when the 16-entry pointer-event ring has no unread records (read index == write index). */ int pointerEventRingIsEmpty(void) {
     /* Reports whether the 16-entry pointer-event ring is empty (read index pointerEventReadIndex == write index pointerEventWriteIndex). */
     return pointerEventReadIndex == pointerEventWriteIndex;
 }
