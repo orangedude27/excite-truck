@@ -66,7 +66,7 @@ s32 getMessageDataSize(s32);
 __declspec(section ".data") extern u8 lbl_80430418;
 extern u32 jumptable_8033182C[];
 extern const char lbl_80331810[];
-extern char lbl_8055E3D4;
+extern char sSceneChangePending;
 extern void fn_802E4C14(s32);
 extern void swapCarStatePairTmp(u32, u32);
 extern void fn_80178DD4(void);
@@ -195,7 +195,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   sPhysicsState = zero;
   physicsReadyFlag = one;
   gSoundInitState = zero;
-  lbl_8055E3D4 = zero;
+  sSceneChangePending = zero;
   sPostRacePhysicsPending = zero;
   sRequestedPhysicsMode = 0;
   lbl_8055E3D8 = one;
@@ -879,19 +879,19 @@ void applyPendingPhysicsCommand(void) {
 log_state:
     Abend_Panic(lbl_80331810, *(volatile s32 *)&sPhysicsState);
 check_flags:
-    if (*(u8 *)&lbl_8055E3D4 != 0) {
+    if (*(u8 *)&sSceneChangePending != 0) {
         fn_801B235C();
-        lbl_8055E3D4 = 0;
+        sSceneChangePending = 0;
     }
     if (sPostRacePhysicsPending != 0) {
         runPostRaceObjectUpdates();
         sPostRacePhysicsPending = 0;
     }
 }
-extern char lbl_8055E3D4;
+extern char sSceneChangePending;
 void completeSceneChangeFade(void) {
     /* Fade-out completion callback: flag that the pending scene change can run. */
-    lbl_8055E3D4 = 1;
+    sSceneChangePending = 1;
 }
 
 /* Arms a fade-in without applying a pending physics command, starting the ramp from black on the next step. */
