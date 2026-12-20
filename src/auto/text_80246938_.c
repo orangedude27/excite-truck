@@ -270,7 +270,7 @@ void showNintendoLogo(void) {
 
 extern unsigned char lbl_803432FC[];
 /* Create the Monster-logo menu from the "LogoMnst.lyt" layout file. */
-void fn_80246DF4(void) {
+void showMonsterLogo(void) {
     showLogoLayout(lbl_803432FC);
 }
 
@@ -492,7 +492,7 @@ extern "C" void runKioskDemoSelection(void) {
             demoIndex = 0;
         } else {
             showNintendoLogo();
-            fn_80246DF4();
+            showMonsterLogo();
             fn_80246E00();
         }
         selectResult = ((s32 (*)(void))showKioskText)();
@@ -550,7 +550,7 @@ loop_done:
 #pragma pop
 
 #pragma dont_inline showNintendoLogo
-#pragma dont_inline fn_80246DF4
+#pragma dont_inline showMonsterLogo
 #pragma dont_inline fn_80246E00
 #pragma dont_inline fadeOutMusic
 #pragma push
@@ -1951,6 +1951,6 @@ void applyMenuGroupVisibility(void *menu) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline showNintendoLogo
-#pragma dont_inline fn_80246DF4
+#pragma dont_inline showMonsterLogo
 #pragma dont_inline fn_80246E00
 #pragma dont_inline fadeOutMusic
