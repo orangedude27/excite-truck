@@ -187,11 +187,9 @@ void fn_802368E0(void) {
 #undef sUiAnimeForceActive
 }
 
+/* Return whether the current uiAnime node's +0x21 direction flag is clear. */
 int isUiAnimeDirectionClear(void) {
-    /* Return whether the current uiAnime node's +0x21 direction flag is clear. */
-#define sUiAnimeTail uiAnimeQueueTail
-    return (unsigned char)sUiAnimeTail[0x21] == 0;
-#undef sUiAnimeTail
+    return (unsigned char)uiAnimeQueueTail[0x21] == 0;
 }
 
 extern int getLastLayoutName(void);
