@@ -291,14 +291,18 @@ void refreshMemoryUiWindowGroups(void) {
 
 extern unsigned char sEmptyItemLabel;
 extern int lbl_802FA2A8[5];
-#pragma use_lmw_stmw off
-#pragma dont_inline on
+#pragma opt_common_subs off
 void fn_8023ED30(void)
 {
+int temp;
+int temp2;
+int temp3;
+int temp4;
+int temp5;
 #pragma opt_propagation off
   int c0 = lbl_804987E0[0];
-  int c1 = lbl_804987E0[1];
   int c2 = lbl_804987E0[2];
+  int c1 = lbl_804987E0[1];
   int c3 = lbl_804987E0[3];
   int c4 = lbl_804987E0[4];
   int *source = (int *) lbl_802FA2A8;
@@ -318,16 +322,23 @@ void fn_8023ED30(void)
   int pBCF8 = (int) (&lbl_8055BCF8);
   int pBD00 = (int) (&lbl_8055BD00);
   int pBD08 = (int) (&lbl_8055BD08);
+  int base = (int) lbl_80341CC8;
   int a1 = source[1];
   int a2 = source[2];
   int a3 = source[3];
   int a4 = source[4];
+  register int b1 = (int) (&lbl_8055BCB8);
+  register int b2 = (int) (&lbl_8055BCB8);
+  register int b3 = (int) (&lbl_8055BCB8);
+  register int b4 = (int) (&lbl_8055BCB8);
   int values[50];
   int args[5];
-  {
-  int base = (int) lbl_80341CC8;
+  temp5 = base + 0x2F4;
+  temp4 = temp5;
   values[1] = six;
-  values[7] = base + 0x2A8;
+  temp3 = base + 0x2A8;
+  temp = temp3;
+  values[7] = temp;
   values[3] = minus2;
   values[0] = pB860;
   values[5] = pBCA0;
@@ -361,8 +372,8 @@ void fn_8023ED30(void)
   values[32] = (int) (&lbl_8055BCB8);
   values[33] = four;
   values[34] = zero;
-  values[37] = base + 0x2F4;
-  }
+  temp2 = temp4;
+  values[37] = temp2;
   values[35] = pBD08;
   values[36] = three;
   values[38] = four;
@@ -385,10 +396,9 @@ void fn_8023ED30(void)
   args[4] = a4;
   args[0] = (int) fn_8023E5A8();
   args[1] = (int) values;
-  fn_802146BC(args, -999, -999, 1);
+  runDescriptorUiFlow(args, -999, -999, 1);
 }
-#pragma dont_inline off
-#pragma opt_propagation on
+#pragma opt_common_subs on
 extern int lbl_802FA2BC[5];
 #pragma cplusplus on
 extern "C" int fn_8023EEF8(void)
@@ -557,7 +567,6 @@ int fn_8023F0E8(void) {
 
 extern int lbl_802FA2D0[5];
 extern unsigned char lbl_8055BD20;
-#pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma dont_inline fn_8023E5A8
 int fn_8023F2C4(void)
