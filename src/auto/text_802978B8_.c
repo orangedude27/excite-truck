@@ -110,11 +110,10 @@ void setShadowVolumeHandle(void* shadowVolumeHandle) {
 
 
     
+/* Empty the static-shadow listener list by resetting the count of registered
+ * listeners to zero (the list itself is addShadowListener's array). */
 void clearShadowListeners(void) {
-    /* Clear the shadow-listener list by resetting the registered-listener count to zero. */
-#define gListenerCount gShadowListenerCount
-    gListenerCount = 0;
-#undef gListenerCount
+    gShadowListenerCount = 0;
 }
 
 #pragma cplusplus on
