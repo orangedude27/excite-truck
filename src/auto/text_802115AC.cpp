@@ -60,7 +60,7 @@ extern "C" char lbl_8033CC10[];
 extern "C" char lbl_8033CD88[];
 extern "C" s32 lbl_8055EF18;
 extern "C" s32 menuArrowArtSetA;
-extern "C" s32 lbl_8055EF20;
+extern "C" s32 menuArrowArtSetB;
 extern "C" s32 lbl_8055EF24;
 extern "C" s32 lbl_8055EF28;
 extern "C" s32 lbl_8055EF2C;
@@ -281,15 +281,15 @@ extern "C" s32 fn_8021165C(s32 column, s32 row) {
 }
 
 extern s32 menuArrowArtSetA;
-extern s32 lbl_8055EF20;
+extern s32 menuArrowArtSetB;
 #pragma optimization_level 0
 extern "C" s32 fn_80211660(s32 artIndex) {
     /* Select one of the two loaded menu-arrow art sets: index 0 returns the
-     * first handle (menuArrowArtSetA), any other value the second (lbl_8055EF20). */
+     * first handle (menuArrowArtSetA), any other value the second (menuArrowArtSetB). */
     if (artIndex != 0) goto selectSecond;
     return menuArrowArtSetA;
 selectSecond:
-    return lbl_8055EF20;
+    return menuArrowArtSetB;
 }
 #pragma optimization_level reset
 extern "C" s32 fn_80211678(u8 *obj) {
@@ -370,7 +370,7 @@ extern "C" void fn_80211690(s32 arg0)
   if (isZero == 0)
   {
     menuArrowArtSetA = ArtSetGet(base + 0x138);
-    lbl_8055EF20 = ArtSetGet(base + 0x148);
+    menuArrowArtSetB = ArtSetGet(base + 0x148);
   }
   sFrameDeltaTime = lbl_80563434;
   fn_8022A5E4();
@@ -591,8 +591,8 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (!isMinimalShutdown) {
         if (menuArrowArtSetA != 0) releaseArtSet(menuArrowArtSetA); /* the two menu-arrow art sets */
         menuArrowArtSetA = 0;
-        if (lbl_8055EF20 != 0) releaseArtSet(lbl_8055EF20);
-        lbl_8055EF20 = 0;
+        if (menuArrowArtSetB != 0) releaseArtSet(menuArrowArtSetB);
+        menuArrowArtSetB = 0;
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 4; j++) {
                 releaseImageArt(((s32 (*)[4])s_artSets)[i][j]);
