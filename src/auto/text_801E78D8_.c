@@ -91,7 +91,7 @@ extern unsigned char lbl_8055AF24;
 extern void setSoundGroupCount();
 extern void setSoundGroupTableEntry(long, long);
 extern void beginWorldCommon();
-extern char lbl_8055EB11;
+extern char gSceneOwnedElsewhere;
 extern long playerSlotStates[];
 extern unsigned char sEventContext[];
 extern long lbl_8055EB34;
@@ -154,7 +154,7 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
     Event_ClearAllHandlers(); memset(&viewFlags, 0, 4); viewFlags = *(long *)(scene + 0x3e0);
     PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); resetWheelSubsystem(); initCarInfo();
     createRaceResultTables(scene); PumpSystemTasks(); fn_80176460(scene + 0x3e4, scene, &viewFlags);
-    if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(scene);
+    if ((unsigned char)gSceneOwnedElsewhere == 0) fn_8000D7F0(scene);
     fn_801EA1D8(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
     setFadeColorByViewMode(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(scene);
     fn_80136764(); fn_8013477C(scene); initStaticGobSubsystem(scene); fn_80265D8C(scene);
@@ -171,9 +171,9 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
 }
 #pragma pop
 
-/* Begin a race scene: clear the "scene owned elsewhere" flag lbl_8055EB11 (sceneOwnedElsewhere) so beginWorldCommon (WorldBeginCommon) sets up the world normally. */
+/* Begin a race scene: clear the "scene owned elsewhere" flag gSceneOwnedElsewhere (sceneOwnedElsewhere) so beginWorldCommon (WorldBeginCommon) sets up the world normally. */
 void beginRaceScene(long sceneData) {
-    lbl_8055EB11 = 0;
+    gSceneOwnedElsewhere = 0;
     beginWorldCommon(sceneData);
 }
 
@@ -202,7 +202,7 @@ void beginRaceScene(long sceneData) {
     #define wobjectCount        lbl_8055EB38  /*   entries in use */
     #define frameData           playerFrameData  /* current frame's per-player array */
     #define worldReady          lbl_8055EB10  /* the world is usable */
-    #define sceneOwnedElsewhere lbl_8055EB11  /* set by beginRaceScene: scene is not ours to free */
+    #define sceneOwnedElsewhere gSceneOwnedElsewhere  /* set by beginRaceScene: scene is not ours to free */
     #define worldStarted        lbl_8055EB12
     #define frameStepped        lbl_8055EB20  /* at least one frame was stepped */
     #define sceneEntryCount     lbl_8055EB30  /* getRecordEntryCount() as taken at world start */
@@ -257,7 +257,7 @@ void beginRaceScene(long sceneData) {
     extern float lbl_80562DB0;
     extern float *playerFrameData;
     extern char lbl_8055EB10;
-    extern char lbl_8055EB11;
+    extern char gSceneOwnedElsewhere;
     extern char lbl_8055EB12;
     extern char lbl_8055EB20;
     extern void *lbl_8055EB30;
