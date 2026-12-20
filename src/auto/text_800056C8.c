@@ -606,13 +606,13 @@ extern "C" void fn_80005C88(void) {
     return object;
 }
 
-void fn_800060A0(void *object) {
+void resetResultsOverlayState(void *object) {
     /* Clear the DSP-initialized flag (gDspModeConfig[1]) and reset the object's field at +0x8. */
     gDspModeConfig[1] = 0;
     ((s32 *)object)[2] = 0;
 }
 
-/* No-op default callback in the audio/HUD dispatch-table run around fn_800060A0
+/* No-op default callback in the audio/HUD dispatch-table run around resetResultsOverlayState
  * (DSP init-flag clear) and resetSoundParams (parameter reset); this build leaves it empty. */
 void fn_800060B4(void) {
     return;
@@ -1984,7 +1984,7 @@ void *fn_800079E4(void) {
 }
 
 #pragma cplusplus on
-/* ResultsOverlay init (vtable slot 0x1C of resultsOverlayVTable): calls v5 (fn_800060A0) to
+/* ResultsOverlay init (vtable slot 0x1C of resultsOverlayVTable): calls v5 (resetResultsOverlayState) to
  * clear the DSP-init flag and the overlay's state word, picks a display mode from the
  * session's player count (3 with more than one player) or the scene-state word (2 for
  * scenes 0x180201/0x180302/0x180303/0x180304, else 1), clears the field at +0x8, sets
@@ -1998,7 +1998,7 @@ extern "C" void initResultsOverlay(void *self) {
         virtual void v2();              /* +0x10 */
         virtual void v3();              /* +0x14 */
         virtual void v4();              /* +0x18 */
-        virtual void resetDspInit();    /* +0x1C: fn_800060A0 */
+        virtual void resetDspInit();    /* +0x1C: resetResultsOverlayState */
     };
     s32 sceneWord;
     u32 sceneDelta;
