@@ -2499,7 +2499,8 @@ extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, flo
         *(float *)((char *)arg0 + 0x334) / lbl_80561D58,
         *(float *)((char *)arg0 + 0x338) / lbl_80561D58);
     x = *(float *)((char *)arg0 + 0x32C);
-    *(float *)((char *)arg0 + 0xE4) = lbl_80561CD0 / (*(float *)((char *)arg0 + 0xD4) = x);
+    *(float *)((char *)arg0 + 0xD4) = x;
+    *(float *)((char *)arg0 + 0xE4) = 1.0f / x;
     fn_801BDA74(*(int *)((char *)arg0 + 0x1EC), (void *)((unsigned int)arg0 + 0x32C), x);
     fillCarEntry((char *)carEntryArray + *(int *)((char *)arg0 + 0x1EC) * 0x34, *(int *)((char *)arg0 + 0x1EC));
     fn_801D1540((char *)gCarStateRecords + *(int *)((char *)arg0 + 0x1EC) * 0x9C, *(int *)((char *)arg0 + 0x1EC));
