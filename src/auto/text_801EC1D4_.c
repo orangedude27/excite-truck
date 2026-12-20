@@ -1084,7 +1084,7 @@ void drawVehicleInteriorView(void *arg0)
 
 /* Build a vehicle effect's left/right offset transforms from its owner matrix:
    pass its effect-data list, the owner transform, and its four transform slots. */
-void updateVehicleEffectTransforms(void *vehicleRender) {
+/* Build a vehicle effect's left/right offset transforms from its owner matrix and effect-data list. */ void updateVehicleEffectTransforms(void *vehicleRender) {
     fn_801EFC90(*(long *)((char *)vehicleRender + 0x3F0),
                 *(long *)((char *)vehicleRender + 0x3C), (char *)vehicleRender + 0x4D4);
 }
