@@ -3467,7 +3467,7 @@ extern "C" void fn_800CF290(void) {
 
 }
 
-extern "C" void initHomeButtonFrameController(void *self) {
+/* homebutton FrameController constructor: install this object's vtable at +0 and clear the fields at +0x20/+0x24. */ extern "C" void initHomeButtonFrameController(void *self) {
     /* homebutton FrameController constructor: install this object's vtable at +0 and clear the fields at +0x20/+0x24. */
     *(s32 *)((u8 *)self + 0x20) = 0;
     *(const char **)((u8 *)self) = homeButtonFrameControllerVtable;
