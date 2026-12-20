@@ -855,7 +855,7 @@ void stepSelectorForward(UiSelector *selector) {
 }
 
 /* Return 1 when the selector's +0x20 index is above zero (it can step back). */
-s32 fn_8023AD2C(void *selector) {
+s32 canStepSelectorBackward(void *selector) {
     return *(s32 *)*(s32 **)((char *)selector + 0x20) > 0;
 }
 
