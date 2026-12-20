@@ -8,7 +8,7 @@ extern float lbl_80562D30, lbl_80562D34, lbl_80562D38;
 extern int isPhysicsReady(void);
 extern void Abend_Log(const char *, ...);
 extern void fn_801EC1F8(void);
-extern void fn_801EC204(void);
+extern void getSavedAmbientLightSlot(void);
 extern void fn_802E4CDC(void);
 
 extern void beginOverlayTextPass(void);
@@ -119,7 +119,7 @@ int handleDebugPanelKey(int key) {
     case 'w': toggle = DBG_WIRE_FLAG; *(char *)&DBG_WIRE_FLAG = toggle == 0; break;   /* the "WIRE" line */
     case 'E': toggle = (unsigned char)DBG_FLAG_E; DBG_FLAG_E = toggle == 0; break;
     case 0xB: fn_801EC1F8(); fn_802E4CDC(); break; /* first cache table, then the vmem hook */
-    case 0x4: fn_801EC204(); fn_802E4CDC(); break; /* the second one */
+    case 0x4: getSavedAmbientLightSlot(); fn_802E4CDC(); break; /* the second one */
     case 0x9: break;                              /* tab: swallowed, nothing to do */
     default: wasHandled = 0; break;
     }
