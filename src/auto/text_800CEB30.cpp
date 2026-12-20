@@ -4867,7 +4867,7 @@ extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* control
     return gControllerActive[*indexPtr];
 }
 
-extern "C" void clearControllerActive(s32 *indexPtr) {
+/* Clear the active flag of the controller slot pointed to by indexPtr. */ extern "C" void clearControllerActive(s32 *indexPtr) {
     /* Clear the active flag of the controller whose index is pointed to by indexPtr. */
     if (*indexPtr < 4) {
         gControllerActive[*indexPtr] = 0;
