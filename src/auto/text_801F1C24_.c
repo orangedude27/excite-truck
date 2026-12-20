@@ -1370,7 +1370,7 @@ void sunIntensityByteSwap(void *self, int params) {
     tmp = data[13]; data[13] = data[14]; data[14] = tmp;
 }
 
-/* SunIntensityTMH load method: take the intensity byte from the source param block's raw value field, normalize to 0..1 at +8, and mark the value loaded for fn_801F3A94. */ void loadSunFlareIntensity(void *self, int source) {
+/* SunIntensityTMH load method: take the intensity byte from the source param block's raw value field, normalize to 0..1 at +8, and mark the value loaded for applySunFlareIntensity. */ void loadSunFlareIntensity(void *self, int source) {
     extern int *getTMHParamValueField(int);
     unsigned char byte;
     float value;
@@ -1380,7 +1380,7 @@ void sunIntensityByteSwap(void *self, int params) {
     *(float *)((char *)self + 8) = value / 255.0f;
 }
 
-float fn_801F3A94(void *params) {
+float applySunFlareIntensity(void *params) {
     extern float setSunFlareIntensity(float);
     /* Apply the value from params (+8) when its override flag (+4) is set, otherwise the default 1.0. */
     if (*(unsigned char *)((char *)params + 4) != 0) {
