@@ -669,7 +669,7 @@ extern "C" void UiGroup_FocusPreviousWidget(void *menuGroup) {
 #pragma dont_inline reset
 #pragma pop
 /* Ascending qsort comparator over (key, value) int pairs, ordering by key. */
-int compareIntPairByKey(int *a, int *b) {
+/* Ascending qsort comparator over (key, value) int pairs, ordering by key. */ int compareIntPairByKey(int *a, int *b) {
     return *a - *b;
 }
 
