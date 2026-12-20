@@ -130,7 +130,7 @@ extern char lbl_8033AF80[];
 extern char lbl_8033B440[];
 __declspec(section ".sdata") extern char lbl_8055B300[];
 __declspec(section ".sdata") extern char lbl_8055B308[];
-__declspec(section ".sdata") extern char lbl_8055B310[];
+__declspec(section ".sdata") extern char sEmptyDefault[];
 extern s32 sObjectsKey;
 extern void **staticGobIdTable;
 extern s32 staticGobCount;
@@ -951,7 +951,7 @@ extern "C" void *createSoundDI(void) {
 #define OBS_KEY_FACING_X_TEST (base + 0x120)  /* "facing_x_test" */
 #define OBS_KEY_FABRIC        lbl_8055B300    /* "fabric" */
 #define OBS_KEY_EFFECT        lbl_8055B308    /* "effect": the fabric's effect name */
-#define OBS_NO_EFFECT         lbl_8055B310    /* "" - the node asked for no effect */
+#define OBS_NO_EFFECT         sEmptyDefault    /* "" - the node asked for no effect */
 #define OBS_KEY_DRAW_LAST     (base + 0x130)  /* "draw_last" */
 #define OBS_KEY_ONESIDED      (base + 0x13C)  /* "onesided" */
 #define OBS_KEY_SOBJ_EVENT    (base + 0x148)  /* "sobj_event" */
@@ -1170,7 +1170,7 @@ typeChecked:
         break;
     case 10:
     {
-        const char *s = mgr->getD(base + 0x1CC, lbl_8055B310);
+        const char *s = mgr->getD(base + 0x1CC, sEmptyDefault);
         s32 n = 0x10;
         char *d = dest + 0x58;
         u8 c;
@@ -1185,7 +1185,7 @@ typeChecked:
         if (*(s8 *)(dest + 0x58) != 0) {
             goto done;
         }
-        s = mgr->getD(sKeyModel, lbl_8055B310);
+        s = mgr->getD(sKeyModel, sEmptyDefault);
         n = 0x10;
         d = dest + 0x58;
         goto body2;
@@ -1225,7 +1225,7 @@ typeChecked:
     }
     case 20:
     {
-        const char *s = mgr->getD(base + 0x1CC, lbl_8055B310);
+        const char *s = mgr->getD(base + 0x1CC, sEmptyDefault);
         s32 n = 0x10;
         char *d = dest + 0x58;
         u8 c;
@@ -1240,7 +1240,7 @@ typeChecked:
         if (*(s8 *)(dest + 0x58) != 0) {
             goto done;
         }
-        s = mgr->getD(sKeyModel, lbl_8055B310);
+        s = mgr->getD(sKeyModel, sEmptyDefault);
         n = 0x10;
         d = dest + 0x58;
         goto body5;
@@ -2595,7 +2595,7 @@ extern "C" u8 lbl_8033B384[];
         break;
     case 10:
     {
-        const char *src = ((FAAMgr *)mgr)->getD(keyBase + 0x1CC, lbl_8055B310);
+        const char *src = ((FAAMgr *)mgr)->getD(keyBase + 0x1CC, sEmptyDefault);
         s32 room = 0x10;
         char *dst = dest + 0x58;
         u8 ch;
@@ -2610,7 +2610,7 @@ extern "C" u8 lbl_8033B384[];
         if (*(s8 *)(dest + 0x58) != 0) {
             return;
         }
-        src = ((FAAMgr *)mgr)->getD(sKeyModel, lbl_8055B310);
+        src = ((FAAMgr *)mgr)->getD(sKeyModel, sEmptyDefault);
         room = 0x10;
         dst = dest + 0x58;
         goto body2;
@@ -2650,7 +2650,7 @@ extern "C" u8 lbl_8033B384[];
     }
     case 20:
     {
-        const char *src = ((FAAMgr *)mgr)->getD(keyBase + 0x1CC, lbl_8055B310);
+        const char *src = ((FAAMgr *)mgr)->getD(keyBase + 0x1CC, sEmptyDefault);
         s32 room = 0x10;
         char *dst = dest + 0x58;
         u8 ch;
@@ -2665,7 +2665,7 @@ extern "C" u8 lbl_8033B384[];
         if (*(s8 *)(dest + 0x58) != 0) {
             return;
         }
-        src = ((FAAMgr *)mgr)->getD(sKeyModel, lbl_8055B310);
+        src = ((FAAMgr *)mgr)->getD(sKeyModel, sEmptyDefault);
         room = 0x10;
         dst = dest + 0x58;
         goto body5;
