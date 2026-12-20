@@ -211,7 +211,7 @@ extern "C" void Deity_launchRequest(void *requestObj, const void *request) {
 #pragma cplusplus off
 /* Forward distance from a base position to a target on a wrapped coordinate:
  * add the wrap span when the target lies behind the base, then subtract the base. */
-u32 wrappedDistanceTo(u32 basePos, u32 targetPos, s32 wrapSpan) {
+/* Forward distance from basePos to targetPos on a coordinate that wraps at wrapSpan. */ u32 wrappedDistanceTo(u32 basePos, u32 targetPos, s32 wrapSpan) {
     u32 wrapped;
     wrapped = targetPos;
     if (wrapped < basePos) wrapped += wrapSpan;
