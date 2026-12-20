@@ -1380,11 +1380,11 @@ void sunIntensityByteSwap(void *self, int params) {
     *(float *)((char *)self + 8) = value / 255.0f;
 }
 
-float applySunFlareIntensity(void *params) {
+/* SunIntensityTMH apply method: feed setSunFlareIntensity the param's loaded intensity (+8) when its flag (+4) is set, otherwise the default 1.0f. */ float applySunFlareIntensity(void *intensityParam) {
     extern float setSunFlareIntensity(float);
     /* Apply the value from params (+8) when its override flag (+4) is set, otherwise the default 1.0. */
-    if (*(unsigned char *)((char *)params + 4) != 0) {
-        return setSunFlareIntensity(*(float *)((char *)params + 8));
+    if (*(unsigned char *)((char *)intensityParam + 4) != 0) {
+        return setSunFlareIntensity(*(float *)((char *)intensityParam + 8));
     }
     return setSunFlareIntensity(lbl_80562F44);
 }
