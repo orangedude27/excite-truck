@@ -1205,16 +1205,19 @@ void drawClothMesh(void *rawArg) {
                     tu1,
                     tv1
                 );
+                idx2 = j + i * arg0->cols;
                 {
-                    float tv2 = arg0->texcoords[j + i * arg0->cols].v;
-                    float tu2 = arg0->texcoords[j + i * arg0->cols].u;
+                    ClothTex_801F6880 *tc2 = &arg0->texcoords[idx2];
+                    ClothVec_801F6880 *v2 = &arg0->vertices[idx2];
+                    float tv2 = tc2->v;
+                    float tu2 = tc2->u;
                     updateDrawListActiveFlag(
-                        arg0->texcoords[j + i * arg0->cols].color,
+                        tc2->color,
                         j > 0,
-                        &arg0->vertices[j + i * arg0->cols],
-                        arg0->vertices[j + i * arg0->cols].x,
-                        arg0->vertices[j + i * arg0->cols].y,
-                        arg0->vertices[j + i * arg0->cols].z,
+                        v2,
+                        v2->x,
+                        v2->y,
+                        v2->z,
                         tu2,
                         tv2
                     );
@@ -1933,7 +1936,7 @@ void fn_801F78D8(void) {
 
 extern void addFabricEntry();
 #pragma scheduling invalid_target
-void fn_801F78DC(void *unused, void *owner, void *object) {
+void addFabricEntryThunk(void *unused, void *owner, void *object) {
     /* Trampoline: forward (object, object+0x2C, owner) to addFabricEntry; the first argument is unused. */
     addFabricEntry(object, (char *)object + 0x2C, owner);
 }
