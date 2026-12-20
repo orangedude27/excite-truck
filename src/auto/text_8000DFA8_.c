@@ -1973,7 +1973,7 @@ void fn_80011A5C(s32 arg0)
   lbl_8055D4A4 = 1;
 }
 
-f32 getLayoutRegionTop(s32 regionId) {
+/* Returns the stored top Y of the first column of HUD layout region regionId from gLayoutRegionTops. */ f32 getLayoutRegionTop(s32 regionId) {
     /* First stored top of layout region regionId (the [region][0] column of gLayoutRegionTops). */
     return gLayoutRegionTops[regionId][0];
 }
