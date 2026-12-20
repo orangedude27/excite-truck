@@ -721,7 +721,7 @@ s32 fn_801351AC(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801351B4(void* obj) {
+extern "C" void dispatchAIDriverSlot10(void* obj) {
     /* C-linkage adapter: dispatch virtual slot f2 (vtable offset 0x10) on obj. */
     struct VtableInterface {
         virtual void f0();
