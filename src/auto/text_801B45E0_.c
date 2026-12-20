@@ -233,7 +233,7 @@ int getNextRingIndex(int ring, int index) {
 #pragma dont_inline off
 
 /* Return the previous index in a ring buffer of count entries (at +0x1C), wrapping from 0 to count-1. */
-int getPrevRingIndexAt(int ring, int index) {
+/* Return the index before `index` in a ring of count entries (at +0x1C), wrapping 0 to count-1. */ int getPrevRingIndexAt(int ring, int index) {
     if (index != 0) return index - 1;
     return *(int *)(ring + 0x1C) - 1;
 }
