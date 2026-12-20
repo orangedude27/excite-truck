@@ -99,7 +99,7 @@ extern void *operatorNew(int, const char *);
 extern int fn_8001EF9C(int, int, int, const void *, const void *);
 extern int RegisterTextureByName(void *, int, float);
 extern int runDescriptorUiFlow(int *, int, int, int);
-extern void fn_802368E0(void);
+extern void setUiAnimeForceActiveFlag(void);
 extern void requestSpeakerRefreshSkip(void);
 extern int fn_8025921C(void);
 extern void onAchievementScriptValue(int, float);
@@ -309,7 +309,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(void **)(((char *)frame + 0x0C - 8)) = ((char *)frame + 0x16C - 8);
     *(int *)(((char *)frame + 0x18 - 8)) = lbl_802FA63C[4];
     *(int *)(((char *)frame + 0x14 - 8)) = lbl_802FA63C[3];
-    fn_802368E0();
+    setUiAnimeForceActiveFlag();
     requestSpeakerRefreshSkip();
     n = runDescriptorUiFlow((int *)(((char *)frame + 0x08 - 8)), -0x3E7, -0x3E7, 1);
 
@@ -804,7 +804,7 @@ int fn_8025978C(void **arg0)
     sub = ((char *) lbl_80344DE0) + 0x1E0;
   }
   *((void **) ((((char *) frame) + 0x14) - 8)) = sub;
-  fn_802368E0();
+  setUiAnimeForceActiveFlag();
   if ((*((u8 *) (((char *) arg0) + 0xC4))) != 0)
   {
     requestSpeakerRefreshSkip();
