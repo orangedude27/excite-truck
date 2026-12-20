@@ -3440,10 +3440,10 @@ void PhysPathAse_resolveLink(struct PhysPathAse *ase) {
 }
 #pragma cplusplus reset
 
-void resetPhysPathAseState(void *self) {
-    /* If this object's state (+0x40) is nonzero, reset it to state 1. */
-    if (*(int *)((char *)self + 0x40) != 0) {
-        *(int *)((char *)self + 0x40) = 1;
+/* Resets a PhysPathAse element's state to READY(1) when it is set (nonzero), leaving the unset (0) state alone; unlike resetPhysPathAse it does not call the target's reset hook. */
+void resetPhysPathAseState(struct PhysPathAse *ase) {
+    if (ase->state != 0) {
+        ase->state = 1;
     }
 }
 
