@@ -3967,7 +3967,7 @@ __declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
 #pragma push
 #pragma use_lmw_stmw off
 
-extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 
 extern "C" s32 VFiPFENT_ITER_seek(void *, s32);
@@ -4059,9 +4059,9 @@ static inline s32 VFiPFENT_ITER_MaskNonZero(s32 value) {
 extern "C" s32 fn_800AC708(register void *arg0, register u8 *arg1, register u32 arg2, register s32 *arg3);
 
 #pragma pop
-extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern "C" void getCalendarDateTime(void *arg0, void *arg1);
-extern "C" s32 fn_800ABC60(s32, s32, s32, s32, s32, s32);
+extern "C" s32 resolvePathToEntry(s32, s32, s32, s32, s32, s32);
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path);

@@ -1812,14 +1812,14 @@ extern "C" s32 fn_800AB0C0(u8 *p_ent, u32 arg1)
     buf[0] = 5;
   }
   buf[11] = p_ent[0x21C];
-  buf[12] = p_ent[0x21B];
-  buf[13] = p_ent[0x21D];
   tmp = *((u16 *) (p_ent + 542));
+  buf[12] = p_ent[0x21B];
   *((u16 *) (buf + 14)) = (u16) ((tmp << 8) | (((u32) tmp) >> 8));
+  buf[13] = p_ent[0x21D];
   tmp = *((u16 *) (p_ent + 544));
   *((u16 *) (buf + 16)) = (u16) ((tmp << 8) | (((u32) tmp) >> 8));
-  tmp = *((u16 *) (p_ent + 546));
-  *((u16 *) (buf + 18)) = (u16) ((tmp << 8) | (((u32) tmp) >> 8));
+  
+  *((u16 *) (buf + 18)) = (u16) (((*((u16 *) (p_ent + 546))) << 8) | (((u32) (*((u16 *) (p_ent + 546)))) >> 8));
   tmp = *((u16 *) (p_ent + 548));
   *((u16 *) (buf + 22)) = (u16) ((tmp << 8) | (((u32) tmp) >> 8));
   tmp = *((u16 *) (p_ent + 550));
@@ -2249,7 +2249,7 @@ block_107:
     return 0;
 }
 
-extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     struct LocalIter {
         s32 position;
         void *volume;
@@ -2580,9 +2580,9 @@ static inline s32 VFiPFENT_ITER_MaskNonZero(s32 value) {
 extern "C" s32 fn_800AC708(register void *arg0, register u8 *arg1, register u32 arg2, register s32 *arg3);
 
 #pragma pop
-extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern "C" void getCalendarDateTime(void *arg0, void *arg1);
-extern "C" s32 fn_800ABC60(s32, s32, s32, s32, s32, s32);
+extern "C" s32 resolvePathToEntry(s32, s32, s32, s32, s32, s32);
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path);

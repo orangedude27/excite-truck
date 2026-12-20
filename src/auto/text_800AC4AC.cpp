@@ -1452,7 +1452,7 @@ __declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
 #pragma push
 #pragma use_lmw_stmw off
 
-extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 
 extern "C" s32 VFiPFENT_ITER_seek(void *, s32);
@@ -1720,19 +1720,19 @@ check_end:
     return 0;
 }
 #pragma pop
-extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern "C" void getCalendarDateTime(void *arg0, void *arg1);
-extern "C" s32 fn_800ABC60(s32, s32, s32, s32, s32, s32);
-/* Resolve a VFS path into the caller's parser/state blocks via fn_800ABC60,
+extern "C" s32 resolvePathToEntry(s32, s32, s32, s32, s32, s32);
+/* Resolve a VFS path into the caller's parser/state blocks via resolvePathToEntry,
    forcing the short-path flag to 0 and forwarding the caller's last flag. */
 extern "C" void fn_800ACA44(s32 parserOut, s32 stateOut, s32 volume, s32 path, s32 shortPathFlag) {
-    ((s32 (*)(s32, s32, s32, s32, s32, s32))fn_800ABC60)(parserOut, stateOut, volume, path, 0, shortPathFlag);
+    ((s32 (*)(s32, s32, s32, s32, s32, s32))resolvePathToEntry)(parserOut, stateOut, volume, path, 0, shortPathFlag);
 }
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
-/* Resolve a VFS path into the caller's parser/state blocks via fn_800ABC60, using the short-path flags (arg4=arg5=1). */
+/* Resolve a VFS path into the caller's parser/state blocks via resolvePathToEntry, using the short-path flags (arg4=arg5=1). */
 extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path) {
-    ((PathResolveCall)fn_800ABC60)(parserOut, stateOut, volume, path, 1, 1);
+    ((PathResolveCall)resolvePathToEntry)(parserOut, stateOut, volume, path, 1, 1);
 }
 
 /* Read the FAT sector that holds `cluster`'s entry into `page`.  The FAT type
