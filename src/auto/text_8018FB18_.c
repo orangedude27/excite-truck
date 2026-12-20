@@ -1596,7 +1596,7 @@ extern "C" void setReplayCarType(void *self, int carType) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void forwardToDriverF25(void *wrapper) {
+/* Forward virtual f25 (vtable slot 0x6C) to the driver sub-object held at +0x4 of the wrapper. */ extern "C" void forwardToDriverF25(void *wrapper) {
     /* Forward virtual f25 (vtable slot 0x6C) to the sub-object held at +0x4 of the wrapper. */
     class VTable {
     public:
