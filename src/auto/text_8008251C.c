@@ -1129,7 +1129,7 @@ static inline u8 hh_get_trans_status(s32 result) {
 }
 extern void fn_8006E6E4(void *);
 extern void btaPostTaskMsg(void *);
-  extern void fn_80070954(u32 code, void *msg, u16 param);
+  extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
@@ -1701,7 +1701,7 @@ extern void initBteProfiles(void);
 extern void bteLogMsg0(u32 trace_set_mask, void *fmt_str);
 
 
-extern void fn_80070954(u32 trace_set_mask, void *fmt_str, u16 param);
+extern void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param);
 
 
 extern void fn_8007096C(u32 traceMask, void *format, u16 param1, u16 param2);
@@ -3327,7 +3327,7 @@ extern UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf);
 
 extern u8 lbl_80560D48[];
 
-extern void fn_80070954(u32, void *, u16);
+extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char lbl_8031801C[];

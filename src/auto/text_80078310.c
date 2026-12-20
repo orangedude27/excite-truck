@@ -1129,7 +1129,7 @@ static inline u8 hh_get_trans_status(s32 result) {
 }
 extern void fn_8006E6E4(void *);
 extern void btaPostTaskMsg(void *);
-  extern void fn_80070954(u32 code, void *msg, u16 param);
+  extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
@@ -1992,7 +1992,7 @@ void btm_qos_setup_complete(UINT8 status, UINT16 handle, FLOW_SPEC *p_flow) {
             qossu.flow.delay_variation = p_flow->delay_variation;
         }
         if (*(volatile u8 *)(btmControlBlock + 0x27C0) >= BTM_TRACE_LEVEL_DEBUG) {
-            ((void (*)(u32, void *, u32))fn_80070954)(0xD0004, lbl_80315F24, p_flow->delay_variation);
+            ((void (*)(u32, void *, u32))bteLogMsg1)(0xD0004, lbl_80315F24, p_flow->delay_variation);
         }
         (*p_cb)((void *)&qossu);
     }
@@ -2196,7 +2196,7 @@ void btm_chg_all_acl_pkt_types(BOOLEAN start) {
     if (start) {
         for (ctx.i = 0; ctx.i < 4; ++ctx.i, p += 0x11C) {
             if (!p[0x119]) continue;
-            if (btmControlBlock[0x27C0] >= 5) fn_80070954(0xD0004, ctx.log + 0x38C, *(u16 *)p);
+            if (btmControlBlock[0x27C0] >= 5) bteLogMsg1(0xD0004, ctx.log + 0x38C, *(u16 *)p);
             *(u16 *)(p + 4) = *(u16 *)(p + 2);
             pkt = 0x18;
             mode = btmControlBlock[0x636];
@@ -2205,7 +2205,7 @@ void btm_chg_all_acl_pkt_types(BOOLEAN start) {
             temp = pkt & mask & 0xCC18;
             if (mode >= 3) temp |= (pkt | mask) & 0x3306;
             else temp &= ~0x3306;
-            if (btmControlBlock[0x27C0] >= 4) fn_80070954(0xD0003, ctx.log + 0x40, temp);
+            if (btmControlBlock[0x27C0] >= 4) bteLogMsg1(0xD0003, ctx.log + 0x40, temp);
             if (btsnd_hcic_change_conn_type(*(u16 *)p, temp)) *(u16 *)(p + 2) = temp;
         }
     } else {
@@ -2214,7 +2214,7 @@ void btm_chg_all_acl_pkt_types(BOOLEAN start) {
             if (!*(u16 *)(p + 4)) continue;
             if (BTM_ReadPowerMode(p + 8, &sp8)) continue;
             if (sp8 == 2) {
-                if (btmControlBlock[0x27C0] >= 5) fn_80070954(0xD0004, ctx.log + 0x3BC, *(u16 *)p);
+                if (btmControlBlock[0x27C0] >= 5) bteLogMsg1(0xD0004, ctx.log + 0x3BC, *(u16 *)p);
                 spC[8] = 0;
                 BTM_SetPowerMode(0x80, p + 8, (void *)spC);
             } else {
@@ -2225,7 +2225,7 @@ void btm_chg_all_acl_pkt_types(BOOLEAN start) {
                 temp = pkt & mask & 0xCC18;
                 if (mode >= 3) temp |= (pkt | mask) & 0x3306;
                 else temp &= ~0x3306;
-                if (btmControlBlock[0x27C0] >= 4) fn_80070954(0xD0003, ctx.log + 0x40, temp);
+                if (btmControlBlock[0x27C0] >= 4) bteLogMsg1(0xD0003, ctx.log + 0x40, temp);
                 if (btsnd_hcic_change_conn_type(*(u16 *)p, temp)) *(u16 *)(p + 2) = temp;
                 *(u16 *)(p + 4) = 0;
             }
@@ -3455,7 +3455,7 @@ static void hidh_l2cif_connect_cfm(u32 l2cap_cid, s32 result) {
         (l2cap_cid == p_hcon->ctrl_cid && p_hcon->conn_state != HID_CONN_STATE_CONNECTING) ||
         (l2cap_cid == p_hcon->intr_cid && p_hcon->conn_state != HID_CONN_STATE_INTR_CONNECTING)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-            ((void (*)(u32, void *, u32))fn_80070954)(
+            ((void (*)(u32, void *, u32))bteLogMsg1)(
                 TRACE_LAYER_HID | TRACE_TYPE_WARNING, strings + 0x1BC, l2cap_cid); /* "HID - Rcvd unexpected conn cnf, CID 0x%x " */
         return;
     }
@@ -3503,7 +3503,7 @@ static void hidh_l2cif_connect_cfm(u32 l2cap_cid, s32 result) {
     /* Widened cast: the CID is passed as a full word, not truncated to u16. */
     ((void (*)(u32, void *))L2CA_ConfigReq)(l2cap_cid, (void *)hh_cb_l2cap_cfg);
     if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-        ((void (*)(u32, void *, u32))fn_80070954)(
+        ((void (*)(u32, void *, u32))bteLogMsg1)(
             TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x1E8, l2cap_cid); /* "HID - got CTRL conn cnf, sent cfg req, CID: 0x%x" */
 }
 
@@ -3534,10 +3534,10 @@ static void hidh_l2cif_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
 
     if (p_hcon == NULL) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-            fn_80070954(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317A54, l2cap_cid); /* "HID - Rcvd L2CAP cfg ind, unknown CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317A54, l2cap_cid); /* "HID - Rcvd L2CAP cfg ind, unknown CID: 0x%x" */
     } else {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-            fn_80070954(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_80317A80, l2cap_cid); /* "HID - Rcvd cfg ind, sent cfg cfm, CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_80317A80, l2cap_cid); /* "HID - Rcvd cfg ind, sent cfg cfm, CID: 0x%x" */
 
         /* Remember the remote MTU size, never trusting the peer to send more
            than we can take */
@@ -3599,7 +3599,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
 
     if (p_hcon == NULL) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-            ((void (*)(u32, void *, u32))fn_80070954)(TRACE_LAYER_HID | TRACE_TYPE_WARNING, strings + 0x21C, l2cap_cid); /* "HID - Rcvd L2CAP cfg ind, unknown CID: 0x%x" */
+            ((void (*)(u32, void *, u32))bteLogMsg1)(TRACE_LAYER_HID | TRACE_TYPE_WARNING, strings + 0x21C, l2cap_cid); /* "HID - Rcvd L2CAP cfg ind, unknown CID: 0x%x" */
         return;
     }
 
@@ -3671,13 +3671,13 @@ static void hidh_l2cif_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
 
     if (p_hcon == NULL) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-            fn_80070954(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317AD8, l2cap_cid); /* "HID - Rcvd L2CAP disc, unknown CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317AD8, l2cap_cid); /* "HID - Rcvd L2CAP disc, unknown CID: 0x%x" */
     } else {
         if (ack_needed)
             L2CA_DisconnectRsp(l2cap_cid);
 
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-            fn_80070954(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_80317B04, l2cap_cid); /* "HID - Rcvd L2CAP disc, CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_80317B04, l2cap_cid); /* "HID - Rcvd L2CAP disc, CID: 0x%x" */
 
         p_hcon->conn_state = HID_CONN_STATE_DISCONNECTING;
         if (l2cap_cid == p_hcon->ctrl_cid)
@@ -3740,7 +3740,7 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
 
     if (p_hcon == NULL) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING) {
-            fn_80070954(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317BF0, l2cap_cid); /* "HID - Rcvd L2CAP data, unknown CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317BF0, l2cap_cid); /* "HID - Rcvd L2CAP data, unknown CID: 0x%x" */
         }
         GKI_freebuf(p_msg);
         return;
@@ -3826,7 +3826,7 @@ extern u8 lbl_80317C20[];
 
 extern u8 lbl_80560D48[];
 
-extern void fn_80070954(u32, void *, u16);
+extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char lbl_8031801C[];
@@ -4615,7 +4615,7 @@ static void process_service_search_attr_rsp(tCONN_CB *p_ccb, UINT8 *p_reply, UIN
     type = *p++;
     if ((type >> 3) != DATA_ELE_SEQ_DESC_TYPE) {
         if (sdp_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-            fn_80070954(TRACE_LAYER_SDP | TRACE_TYPE_WARNING, lbl_8031A078, type); /* "SDP - Wrong type: 0x%02x in attr_rsp" */
+            bteLogMsg1(TRACE_LAYER_SDP | TRACE_TYPE_WARNING, lbl_8031A078, type); /* "SDP - Wrong type: 0x%02x in attr_rsp" */
         return;
     }
     p = sdpu_get_len_from_type(p, type, &seq_len);

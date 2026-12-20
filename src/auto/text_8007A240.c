@@ -1128,7 +1128,7 @@ static inline u8 hh_get_trans_status(s32 result) {
 }
 extern void fn_8006E6E4(void *);
 extern void btaPostTaskMsg(void *);
-  extern void fn_80070954(u32 code, void *msg, u16 param);
+  extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
@@ -1700,7 +1700,7 @@ extern void initBteProfiles(void);
 extern void bteLogMsg0(u32 trace_set_mask, void *fmt_str);
 
 
-extern void fn_80070954(u32 trace_set_mask, void *fmt_str, u16 param);
+extern void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param);
 
 
 extern void fn_8007096C(u32 traceMask, void *format, u16 param1, u16 param2);
@@ -2410,7 +2410,7 @@ extern void btsndHcicWritePageTimeout(void *, u16);
 tBTM_STATUS BTM_WritePageTimeout(UINT16 timeout) {
     void *cmd_buf;
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT) {
-        fn_80070954(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316220, timeout);
+        bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316220, timeout);
     }
     BTM_CB_PAGE_TIMEOUT = (timeout * 625) / 1000;
     cmd_buf = GKI_getpoolbuf(BTM_CMD_POOL_ID);
@@ -2437,7 +2437,7 @@ tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb) {
         bdAddr = tempBdAddr;
     }
     if (btmControlBlock[0x27C0] >= 4) {
-        fn_80070954(
+        bteLogMsg1(
             0xD0003,
             lbl_80316290,
             readAll ? (u16)&lbl_80559064 : (u16)&lbl_8055906C
@@ -2461,7 +2461,7 @@ tBTM_STATUS BTM_WriteStoredLinkKey(UINT8 num_keys, BD_ADDR *bd_addr, LINK_KEY *l
         return BTM_BUSY;
 
     if (*(u8 *)(btmControlBlock + 0x27C0) >= 4)
-        fn_80070954(0xD0003, lbl_803162BC, num_keys);
+        bteLogMsg1(0xD0003, lbl_803162BC, num_keys);
 
     if (num_keys > 0xB)
         num_keys = 0xB;
@@ -2492,7 +2492,7 @@ tBTM_STATUS BTM_DeleteStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb) 
         bdAddr = tempBdAddr;
     }
     if (btmControlBlock[0x27C0] >= 4) {
-        fn_80070954(
+        bteLogMsg1(
             0xD0003,
             lbl_803162E8,
             deleteAll ? (u16)&lbl_80559064 : (u16)&lbl_8055906C
@@ -3602,7 +3602,7 @@ extern UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf);
 
 extern u8 lbl_80560D48[];
 
-extern void fn_80070954(u32, void *, u16);
+extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char lbl_8031801C[];

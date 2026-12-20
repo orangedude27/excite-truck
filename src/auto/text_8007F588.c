@@ -1128,7 +1128,7 @@ static inline u8 hh_get_trans_status(s32 result) {
 }
 extern void fn_8006E6E4(void *);
 extern void btaPostTaskMsg(void *);
-  extern void fn_80070954(u32 code, void *msg, u16 param);
+  extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
@@ -1700,7 +1700,7 @@ extern void initBteProfiles(void);
 extern void bteLogMsg0(u32 trace_set_mask, void *fmt_str);
 
 
-extern void fn_80070954(u32 trace_set_mask, void *fmt_str, u16 param);
+extern void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param);
 
 
 extern void fn_8007096C(u32 traceMask, void *format, u16 param1, u16 param2);
@@ -2958,7 +2958,7 @@ void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
         btm_cb_mode_changed = 0;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_DEBUG) {
             authen_enable = (btm_cb_security_mode == BTM_SEC_MODE_LINK);
-            ((void (*)(u32, void *, u32))fn_80070954)(TRACE_LAYER_BTM | TRACE_TYPE_DEBUG,
+            ((void (*)(u32, void *, u32))bteLogMsg1)(TRACE_LAYER_BTM | TRACE_TYPE_DEBUG,
                                                       lbl_80316B6C, authen_enable);
         }
         btsnd_hcic_write_pin_type_8008543C(
@@ -3190,7 +3190,7 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
         if (btmControlBlock[0x197B] != 0) { /* security_mode_changed */
             btmControlBlock[0x197B] = 0;
             if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_DEBUG)
-                ((void (*)(UINT32, void *, UINT32))fn_80070954)(
+                ((void (*)(UINT32, void *, UINT32))bteLogMsg1)(
                     TRACE_LAYER_BTM | TRACE_TYPE_DEBUG, lbl_80316B6C,
                     (btmControlBlock[0x1978] - BTM_SEC_MODE_LINK) == 0); /* security_mode */
             btsnd_hcic_write_pin_type_8008543C(/* = btsnd_hcic_write_auth_enable */
@@ -3379,7 +3379,7 @@ void btm_sec_link_key_notification(u8 *bd_addr, u8 *link_key, u8 key_type) {
     if (btmControlBlock[0x27C0] >= 4)
         fn_800709CC(0xD0003, lbl_80316F58, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
     if (btmControlBlock[0x27C0] >= 4)
-        fn_80070954(0xD0003, lbl_80316F9C, key_type);
+        bteLogMsg1(0xD0003, lbl_80316F9C, key_type);
     if (btmControlBlock[0x636] < 1)
         dev[0x83] = 0xFF;
     else
@@ -3534,7 +3534,7 @@ count_done:
             if (btm_cb_mode_changed != 0) {
                 btm_cb_mode_changed = 0;
                 if (btm_cb_trace_level >= BTM_TRACE_LEVEL_DEBUG) {
-                    ((void (*)(u32, void *, u32))fn_80070954)(
+                    ((void (*)(u32, void *, u32))bteLogMsg1)(
                         TRACE_LAYER_BTM | TRACE_TYPE_DEBUG, trace + 0x82C,
                         (u32)((btm_cb_security_mode - 3) == 0));
                 }
@@ -4294,7 +4294,7 @@ extern UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf);
 
 extern u8 lbl_80560D48[];
 
-extern void fn_80070954(u32, void *, u16);
+extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char lbl_8031801C[];
