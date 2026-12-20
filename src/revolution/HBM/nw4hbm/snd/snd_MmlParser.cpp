@@ -9,6 +9,9 @@ namespace detail {
 
 bool MmlParser::mPrintVarEnabledFlag = false;
 
+/* Parse one MML command or note from the track's stream: handles the EXECIF /
+ * RNDPARAM / INDPARAM prefixes, note data (via NoteOnCommandProc) and the
+ * command table (via CommandProc), honoring doNoteOn and the exec flag. */
 ParseResult MmlParser::Parse(MmlSeqTrack* track, bool doNoteOn) const {
     NW4HBMAssertPointerNonnull_Line(track, 49);
 
