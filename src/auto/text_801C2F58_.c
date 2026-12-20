@@ -424,12 +424,12 @@ void *getContestSlotEntry(s32);
 #define current_contest_index (*getRaceStateBlock())
 #define getContestEntry       getContestSlotEntry
 extern f32 lbl_80562990;
-extern f32 lbl_8055E7E4;
-/* Return the current event/contest elapsed time: the stored time base (lbl_8055E7E4)
+extern f32 sEventTimeBase;
+/* Return the current event/contest elapsed time: the stored time base (sEventTimeBase)
  * plus the current game time (sCurrentGameTime). */
 f32 getEventElapsed(void) {
     register f32 gameTime = sCurrentGameTime;
-    return lbl_8055E7E4 + gameTime;
+    return sEventTimeBase + gameTime;
 }
 
 #pragma dont_inline floatsNearlyEqual
@@ -573,7 +573,7 @@ void resetTypeTableSelection(void);
 #define sPendingFlag   lbl_8055E7E9   /* overlay pending flag, cleared here */
 #define sAutoPlay      lbl_8055E7E8   /* autoplay flag */
 #define sTimerExpired  lbl_8055E7E3   /* timer-expiry latch */
-#define sTimeBase      lbl_8055E7E4   /* event time offset added to the game clock */
+#define sTimeBase      sEventTimeBase   /* event time offset added to the game clock */
 #define sTimerInactive lbl_80562994   /* inactive marker stored in the pending timer */
 /* Reset the debug action timeline: clear the pending/autoplay flags, debug mode and the
    timer-expiry latch, reset the timeline/player counts and the Eve-leader bit, zero the
@@ -646,7 +646,7 @@ extern void fn_8020C8F8(void);
 #define sAutoPlay       lbl_8055E7E8
 #define sTimelineCursor lbl_8055E7F4
 #define sTimerExpired   lbl_8055E7E3
-#define sTimeBase       lbl_8055E7E4
+#define sTimeBase       sEventTimeBase
 #define sDebugEnabled   sDebugModeEnabled
 #define sPendingFlag    lbl_8055E7E9
 #define sFloatOne       sOneFloat
@@ -810,7 +810,7 @@ __repair_literal = 4;
         lbl_8055E7FC = 0;
     }
     if ((u8)lbl_8055E7FC != 0) {
-        lbl_8055E7E4 = -sCurrentGameTime;
+        sEventTimeBase = -sCurrentGameTime;
     }
     pl = &place;
     liftBase = lbl_805629B0;
@@ -1009,7 +1009,7 @@ __repair_literal = 4;
             break;
         }
         if (wait != 0) {
-            lbl_8055E7E4 = lbl_8055E7E4 - (t - *(f32 *)rec);
+            sEventTimeBase = sEventTimeBase - (t - *(f32 *)rec);
             lbl_8055E7F4--;
             return;
         }
@@ -2282,22 +2282,23 @@ void fn_801C7C04(void) {
         break;
     case 0:
         c[0] = *(f32 *)(base + 0x6F8); c[1] = sp[2];
-        *(f32 *)(obj + 0x218) = c[0]; *(f32 *)(obj + 0x21C) = c[1];
+        *(f32 *)(obj + 0x21C) = c[1]; *(f32 *)(obj + 0x218) = c[0];
         g[0] = lbl_80562970; g[1] = sOneFloat;
-        d[0] = *(f32 *)(base + 0x710); d[1] = ep[2];
+        d[1] = ep[2]; d[0] = *(f32 *)(base + 0x710);
         *(f32 *)(obj + 0x224) = d[0] - (f32)(f64)*(f32 *)(base + 0x6F8);
         *(f32 *)(obj + 0x228) = d[1] - *(f32 *)(obj + 0x21C);
         f[1] = sp[2]; e[1] = mp[2];
-        f[0] = *(f32 *)(base + 0x6F8); e[0] = *(f32 *)(base + 0x704);
-        a[0] = e[0] - f[0]; a[1] = e[1] - f[1];
+        e[0] = *(f32 *)(base + 0x704); f[0] = *(f32 *)(base + 0x6F8);
+        a[1] = e[1] - f[1]; a[0] = e[0] - f[0];
         q = g; p = a;
-        len = a[0]*a[0] + a[1]*a[1];
+        len = (a[1]*a[1]) + (a[0]*a[0]);
         if (!((f32)__fabs((f64)(len-sOneFloat)) <= s_floatEpsilon[0])) {
             i[0] = a[0]; i[1] = a[1];
             scale = sOneFloat / (f32)mslSqrt(len);
             i[0] *= scale; i[1] *= scale; p = i;
         }
-        len = g[1]*g[1] + g[0]*g[0];
+        len = g[1]*g[1];
+        len += g[0]*g[0];
         if (!((f32)__fabs((f64)(len-sOneFloat)) <= s_floatEpsilon[0])) {
             h[0] = g[0]; h[1] = g[1];
             scale = sOneFloat / (f32)mslSqrt(len);
@@ -2307,7 +2308,7 @@ void fn_801C7C04(void) {
         break;
     default:
         Abend_Panic(lbl_80336F4C);
-        break;
+        return;
     }
     sprintf(base + 0x238, lbl_80336F88, *(f32 *)(base+0x6F8), sp[2], *(f32 *)obj);
     resetDebugMenuState();
@@ -3879,7 +3880,7 @@ void fn_801CA67C(void)
         drawScreenRect(5, 5, 0x109, 0x6e, lbl_8055E7DC);
         fn_80238A74(0xa, 0xa, lbl_80336B00 + 0xe60, -0x100);
         fn_80238A74(0x6e, 0xa, lbl_80336B00 + (isDebugModeEnabled() != 0 ? 0xe6c : 0xe78), -1);
-        sprintf(buffer, lbl_80336B00 + 0xe84, timeNow, lbl_8055E7E4);
+        sprintf(buffer, lbl_80336B00 + 0xe84, timeNow, sEventTimeBase);
         fn_80238A74(0xa, 0x19, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xe98, lbl_8055E7F4, sTimelineEntryCount);
         fn_80238A74(0x6e, 0x19, buffer, -1);
