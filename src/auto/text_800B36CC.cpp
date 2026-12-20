@@ -14256,7 +14256,7 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
 #pragma dont_inline reset
 
 extern "C" s32 readSdCardSync(s32,s32,s32,s32);
-extern "C" s32 fn_800BB4C8(s32,s32,s32,s32);
+extern "C" s32 readSdCardSyncAlt(s32,s32,s32,s32);
 extern "C" u8 lbl_80407360[];
 extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
     const char *str = strFailedToRegistIntrHandlerInter;
@@ -14287,7 +14287,7 @@ extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
                 return 0x15;
             }
         } else {
-            r = fn_800BB4C8(*(s32 *)(VFiPFSD_state + 8), off, addr, total);
+            r = readSdCardSyncAlt(*(s32 *)(VFiPFSD_state + 8), off, addr, total);
             if (r != 0) {
                 OSReport(str + 0x3E0, r);
                 *out = 0;
@@ -14602,7 +14602,7 @@ extern "C" s32 writeSdCardSync(s32 device, s32 offset, s32 buffer, s32 length) {
 
 /* Synchronous SD-card read: read `length` bytes into `buffer` from byte `offset`
  * of the opened `device`, via readSdCardBlocks with no callback (so it blocks). */
-extern "C" s32 fn_800BB4C8(s32 device, s32 offset, s32 buffer, s32 length) {
+extern "C" s32 readSdCardSyncAlt(s32 device, s32 offset, s32 buffer, s32 length) {
     return readSdCardBlocks(device,offset,buffer,length,0,0);
 }
 
