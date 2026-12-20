@@ -24,8 +24,8 @@ typedef struct { s32 w[5]; } Fn8023C55C_Rec;
 }
 
 /* Sequence-event callback: clear the active display flag via clearUiAnimeDirectionFlag, then report the event handled. */
-s32 clearUiAnimeDirectionMenuCallback(void *context) {
-    clearUiAnimeDirectionFlag(context);
+/* Menu callback: clear the uiAnime direction flag, then report the event handled. */ s32 clearUiAnimeDirectionMenuCallback(void *menuContext) {
+    clearUiAnimeDirectionFlag(menuContext);
     return 1;
 }
 
