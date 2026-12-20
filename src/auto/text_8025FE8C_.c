@@ -420,7 +420,7 @@ void fn_80260814(void *row) {
     *(u8 *)((u8 *)row + 0x1D) = 0;
 }
 
-void tryActivateObject(void *self) {
+/* If this object's active flag at +0x1C is clear, set flag +0x1E and mark it active. */ void tryActivateObject(void *self) {
     /* If this object's active flag at +0x1C is clear, set flag +0x1E and mark it active. */
     if (*(u8 *)((u8 *)self + 0x1C) == 0) {
         *(u8 *)((u8 *)self + 0x1E) = 1;
