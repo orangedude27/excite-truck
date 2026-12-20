@@ -1618,7 +1618,7 @@ void fn_8024B970(void *soundList) {
     cacheSelectedMenuEntry(soundList);
 }
 
-s32 fn_8024B974(void *selector) {
+s32 getSelectedEntryThirdValue(void *selector) {
     /* Return the third s32 field (+0x28) of the selector's currently selected 0xC-byte entry. */
     char *entry = (char *)selector + *(s32 *)((char *)selector + 0x10) * 0xC;
     return *(s32 *)(entry + 0x28);
