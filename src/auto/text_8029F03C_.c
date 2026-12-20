@@ -713,7 +713,7 @@ int compareEffectRecordId(int *a, int *b) {
     return *a - *b;
 }
 
-void sortTrackEffectRecords(void) {
+/* Sort the track effect-record table (gTrackEffectTable, 0x78-byte entries, gTrackEffectCount of them) in place by id via qsort. */ void sortTrackEffectRecords(void) {
     /* Sort the effect-record table (0x78-byte entries) in place by id, using compareEffectRecordId as the comparator. */
     int count;
     int (*compare)(const void *, const void *);
