@@ -4846,7 +4846,7 @@ extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* control
     return WPADiRequestStatusAsync(*(s32*)controller, (s32)info, (void*)&markWpadInfoReceived);
 }
 
-extern "C" void markWpadInfoReceived(s32 channel, s32 result) {
+/* WPAD get-info async callback: on success (result 0) flag the controller channel's info as received. */ extern "C" void markWpadInfoReceived(s32 channel, s32 result) {
     /* WPAD get-info async callback: on success (result 0) flag the channel's
      * info as received; wpadChannelInfoReceived holds one flag per controller channel. */
     if (result == 0 && channel < 4) {
