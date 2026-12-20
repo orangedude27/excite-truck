@@ -2044,12 +2044,12 @@ extern "C" void freeNewArrayBlock(s32);
     }
     return ramp;
 }
-extern "C" void resetParticleEmitter(void *emitter) {
-    f32 value = zeroFloatConstant;
+/* Reset a particle emitter: clear the count at +0x4 and zero the activity accumulator at +0x18. */ extern "C" void resetParticleEmitter(void *emitter) {
+    f32 zero = zeroFloatConstant;
     /* Reset the particle emitter: clear the count at +0x4 and zero the
      * accumulator at +0x18 (zeroFloatConstant is 0.0f). */
     *(volatile s32 *)((char *)emitter + 0x4) = 0;
-    *(volatile f32 *)((char *)emitter + 0x18) = value;
+    *(volatile f32 *)((char *)emitter + 0x18) = zero;
 }
 
 extern "C" f32 randFloatBetween(f32, f32);
