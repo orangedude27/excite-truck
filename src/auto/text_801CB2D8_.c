@@ -723,7 +723,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
 
 extern int createSaveObject(void *);
 extern int lookupStatTypeById(int);
-extern void fn_801CC8FC(void *);
+extern void initInlinePtrVec7(void *);
 extern void fn_801CC8EC(void *);
 extern void *initSoundNameBlock(void *);
 extern void **ptrVecPushSlot(void *);
@@ -745,7 +745,7 @@ void fn_801CC470(void) {
 
     object = operatorNew(0x618, lbl_80337AC8 + 0x190);
     if (object != 0) {
-        fn_801CC8FC((char *)object + 0x18);
+        initInlinePtrVec7((char *)object + 0x18);
         fn_801CC8EC((char *)object + 0x29C);
         initSoundNameBlock((char *)object + 0x2C0);
         *(int *)((char *)object + 0x40) = createSaveObject(lbl_80337AC8 + 0x19C);
@@ -945,7 +945,7 @@ void fn_801CC8EC(void *arg0) {
     list->head = 0;
 }
 
-void fn_801CC8FC(void *object) {
+void initInlinePtrVec7(void *object) {
     /* Initialize a collection object: point its items at the inline storage
      * at +0xC, set the element count (+0x4) to 0 and its capacity (+0x8) to 7. */
     *(int *)object = (int)((char *)object + 0xC);
