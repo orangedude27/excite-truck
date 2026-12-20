@@ -3800,7 +3800,7 @@ struct SurfaceChangeAse {
 };
 
 /* State getter of a SurfaceChange_ASE action: 1 = idle, 2 = running
- * (fn_801D873C starts it, clearSurfaceChangeOverrides resets it, updateSurfaceChangeAse steps it while 2). */
+ * (startSurfaceChangeAse starts it, clearSurfaceChangeOverrides resets it, updateSurfaceChangeAse steps it while 2). */
 int fn_801D872C(struct SurfaceChangeAse *action) {
     return action->state;
 }
@@ -3812,7 +3812,7 @@ int fn_801D8734(void) {
     return 0;
 }
 
-int fn_801D873C(int object) {
+int startSurfaceChangeAse(int object) {
     /* Reset the object's mode (+0x18) to 2 and its counter (+0x20) to 0, then stamp +0x10
        with the current game time (sCurrentGameTime); returns 0. */
     ((int *)object)[6] = 2;
@@ -3842,7 +3842,7 @@ extern "C" void updateSurfaceChangeAse(void *actionArg) {
         void apply(int type) { target->setSurfaceType(type); target->setOverride(savedOverride); }
         void revert() { target->setSurfaceType(savedSurfaceType); target->setOverride(-1); }
     };
-    /* Frame update of a SurfaceChange_ASE action (fn_801D873C puts it into state 2):
+    /* Frame update of a SurfaceChange_ASE action (startSurfaceChangeAse puts it into state 2):
      * once "delay" seconds have gone by since it started, hand its surface type to
      * every target of the +0x24 list - each target gets the override its record
      * holds with it - and mark the action applied; once "holdTime" seconds more have
