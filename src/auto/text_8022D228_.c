@@ -560,7 +560,7 @@ extern char *strncpy(char *, const char *, unsigned long);
 extern double fabs(double);
 /* Returns nonzero while an int gauge's value has not reached its max (+0x0C),
  * i.e. stepping the gauge up would still change the value. */
-int intGaugeCanStepUp(void *gauge) {
+/* Returns nonzero while an int gauge's value has not reached its max (+0x0C), i.e. stepping the gauge up would still change the value. */ int intGaugeCanStepUp(void *gauge) {
     int *valuePtr = *(int **)((char *)gauge + 4);
     return *(int *)((char *)gauge + 0xC) != *valuePtr;
 }
