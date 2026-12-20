@@ -522,7 +522,7 @@ void resetChunkCacheCount(void *cache) {
     ((ChunkCache *)cache)->count = 0;
 }
 
-void emptyChunkCache(void *cache) {
+/* Empty a chunk cache by resetting its in-use count to zero (see ChunkCache.count). */ void emptyChunkCache(void *cache) {
     /* Empty the chunk cache by resetting its in-use count to zero (see ChunkCache.count). */
     ((ChunkCache *)cache)->count = 0;
 }
