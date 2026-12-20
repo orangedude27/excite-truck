@@ -2461,7 +2461,7 @@ void registerDebugCounter(const char *arg0, s32 arg1)
 }
 #pragma small_data on
 extern s32 gDebugBlockScale;
-void fn_802B8C88(void) {
+void enableDebugViewer(void) {
     /* Enable this menu renderer: set the active flag and reset the block scale to 1. */
     #define sRenderEnabled gDebugViewerEnabled
     #define sBlockScale    gDebugBlockScale
@@ -2472,7 +2472,7 @@ void fn_802B8C88(void) {
 }
 
 #pragma small_data on
-/* Disable this menu renderer by clearing its active flag (counterpart of fn_802B8C88). */
+/* Disable this menu renderer by clearing its active flag (counterpart of enableDebugViewer). */
 void fn_802B8C98(void) {
     gDebugViewerEnabled = 0;
 }
