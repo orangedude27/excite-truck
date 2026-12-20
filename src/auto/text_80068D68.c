@@ -4315,7 +4315,7 @@ __declspec(section ".sdata") extern u8 lbl_80560D00[];
 #pragma push
 #pragma use_lmw_stmw off
 s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
-    extern s32 fn_8007011C(void);
+    extern s32 usbBtHciRead(void);
     extern void bteLogMsg0(u32, void *);
     extern u16 fn_8006D8D0(u32);
     extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
@@ -4345,7 +4345,7 @@ s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
     var_r23 = ((u32)arg0 << 2) & 0x3FFFC;
     var_r21 = (u16 *)(arg1 + (((u32)arg0 << 1) & 0x1FFFE));
 for (;;) {
-    if ((u16)((u16 (*)(u8, u8 *, u16))fn_8007011C)((u8)var_r16, &sp8, 1) == 0)
+    if ((u16)((u16 (*)(u8, u8 *, u16))usbBtHciRead)((u8)var_r16, &sp8, 1) == 0)
         break;
     var_r17 = 0;
     var_r19 += 1;
@@ -4427,7 +4427,7 @@ for (;;) {
         *(u16 *)(buf + 2) = offset + 1;
         remaining = *(u16 *)(var_r21 + 6) - 1;
         *(u16 *)(var_r21 + 6) = remaining;
-        got = ((s32 (*)(u8, u8 *, u16, u8, BT_HDR *))fn_8007011C)(
+        got = ((s32 (*)(u8, u8 *, u16, u8, BT_HDR *))usbBtHciRead)(
             (u8)temp,
             *(u8 **)(var_r15 + var_r23) + *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) + 8,
             remaining, len2, (BT_HDR *)buf);
@@ -4990,7 +4990,7 @@ done:
 /* USB Bluetooth HCI transport read stub: the hcisu receiver calls it (through
  * several read signatures) to pull bytes from the USB endpoint; nothing is
  * available in this build, so it always reports 0. */
-s32 fn_8007011C(void) { return 0; }
+s32 usbBtHciRead(void) { return 0; }
 
 u16 UUSB_Write(s32 arg0, u8 *arg1, u16 arg2, BT_HDR *arg3) {
     extern u16 GetGkiBufferSize(u32);
