@@ -720,7 +720,7 @@ void fn_801B8A10(void* context, int id, int eventId) {
 }
 /* While an arena event is active (arenaEventActive), ask obj through virtual slot 0x20
  * and return its answer; when no event is running, return 0. */
-extern "C" int callSlot20IfArenaEventActive(void *obj) {
+/* While the arena event is active (arenaEventActive), call obj's virtual slot 0x20 and return its result; otherwise return 0. */ extern "C" int callSlot20IfArenaEventActive(void *obj) {
     struct ForwardTarget {
         virtual void d0();
         virtual void d1();
