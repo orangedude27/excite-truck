@@ -1069,7 +1069,7 @@ void setRandomSeed(void* seed) {
  * congruential state (randomState) by state * RNG_MULTIPLIER + RNG_INCREMENT,
  * keep the low 31 bits as the new state and return it; callers mask the bits
  * they need (e.g. & 0x1FFFF for a random fraction). */
-unsigned int nextRandom(void) {
+/* Advance the module's 31-bit LCG random state (state * RNG_MULTIPLIER + RNG_INCREMENT, low 31 bits) and return it. */ unsigned int nextRandom(void) {
     unsigned int next = (unsigned int)randomState * RNG_MULTIPLIER + RNG_INCREMENT;
     unsigned int value = next & RNG_MASK;
     randomState = (void *)value;
