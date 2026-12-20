@@ -491,7 +491,7 @@ extern int __cntlzw(unsigned int);
 
 /* Seed the smoothed value at +0x10 of `state` from the game manager's target
  * value (gameManager +0x2C -> +0x4C), as used by updateSpeedAndBoostGauges. */
-void fn_8001480C(void *state) {
+void initSpeedGaugeDisplay(void *state) {
  *(f32 *)((u8 *)state+0x10)=*(f32 *)((u8 *)*(void **)((u8 *)sRaceState+0x2C)+0x4C);
 }
 
