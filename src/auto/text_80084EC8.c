@@ -6433,7 +6433,7 @@ void fn_8007403C(void) {
 }
 
 /* Deregister the BTA DM power-manager status callback (mask 4 = BTM_PM_DEREG); the pm-id slot is bta_dm_cb + 0x95. */
-void fn_800740A4(void) {
+void btaDmPmDeregister(void) {
     BTM_PmRegister(4, btaDmControlBlock + 0x95, 0);
 }
 
@@ -11907,7 +11907,7 @@ void bta_dm_disable(void) {
     bta_sys_disable();
     BTM_SetDiscoverability(0, 0, 0);
     BTM_SetConnectability(0, 0, 0);
-    fn_800740A4();
+    btaDmPmDeregister();
 
     if (BTM_GetNumAclLinks() == 0) {
         *(void (**)(void))(btaDmControlBlock + 0x7C) = signalBtaDmDisableEvent;
