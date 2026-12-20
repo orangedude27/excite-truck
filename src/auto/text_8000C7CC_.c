@@ -380,7 +380,7 @@ done:
 
 #pragma cplusplus reset
 u8 Sound_isActive(void) {
-    /* Return the global audio-active flag (1 while audio is running). */
+    /* The global audio-active flag: 1 while the audio system is running. */
 #define sAudioActiveFlag audioActiveFlag
     return sAudioActiveFlag;
 #undef sAudioActiveFlag
