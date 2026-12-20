@@ -79,7 +79,7 @@ extern char sObjectFileName[];
 extern char sObjectFileNumberedName[];
 extern f32 sZeroScale;
 extern f32 lbl_80561998;
-extern f32 lbl_805619A0;
+extern f32 sDefaultRadius;
 extern f32 lbl_805619A4;
 extern void resetAnimPlayer(s32);
 extern char lbl_80330AEC[];
@@ -984,12 +984,12 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
     return ok;
 }
 #pragma cplusplus off
-extern f32 lbl_805619A0;
+extern f32 sDefaultRadius;
 #pragma scheduling invalid_target
 void fn_8016CD10(void *record) {
     /* Array-element constructor: clear the two flag bytes at +0x30/+0x31 and
        set the float at +0x34 to the shared default value (80.0). */
-    f32 defaultValue = lbl_805619A0;
+    f32 defaultValue = sDefaultRadius;
     *(u8 *)((u8 *)record + 0x30) = 0;
     *(u8 *)((u8 *)record + 0x31) = 0;
     *(f32 *)((u8 *)record + 0x34) = defaultValue;
