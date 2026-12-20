@@ -673,7 +673,7 @@ extern "C" void fn_801B89A0(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f27();
 }
 #pragma cplusplus on
-extern "C" void fn_801B89B4(void) {
+extern "C" void invokeArenaMasterVirtualF28(void) {
     /* Forward the f28() virtual call to the arena-event master object gArenaMaster. */
     ((Dummy_801B8318 *)gArenaMaster)->f28();
 }
