@@ -189,7 +189,7 @@ void fn_801D47F4(void) {
 
 void tickGlobalEffectTimer(void);
 /* Periodic tick callback: advance all action sequences, then update the global effect timer. */
-void onActionSequenceAlarm(void *alarm) {
+/* Alarm callback: ticks every action sequence, then the global effect timer. */ void onActionSequenceAlarm(void *unusedAlarm) {
     updateAllActionSequences();
     tickGlobalEffectTimer();
 }
