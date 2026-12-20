@@ -1325,7 +1325,7 @@ int* fn_802E6ABC(void) {
 /* Flag an SPU reset as pending: registered as the reset callback by spuResetCallback,
  * this asks the SPU to re-initialize itself on its next pass. */
 void flagSpuReset(void) {
-    gSpuResetPending = 1;
+    lbl_8055FFB5 = 1;
 }
 
 /* Kernel reset notification meaning "a real reset happened". */
