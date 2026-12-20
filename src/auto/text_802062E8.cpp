@@ -171,7 +171,7 @@ extern "C" void pauseSoundManager(void) {
     ((struct SoundManagerFlags *)gSoundManager)->statusFlag = 1;
 }
 
-extern "C" void resumeSoundManager(void) {
+/* Clear the SoundManager's "paused" flag (byte +5), resuming sound. */ extern "C" void resumeSoundManager(void) {
     extern int gSoundManager;
     /* Clear the SoundManager's "paused" flag (byte +5), resuming sound. */
     struct SoundManagerFlags { char pad[5]; u8 paused; };
