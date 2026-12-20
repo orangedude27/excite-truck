@@ -5729,7 +5729,7 @@ void bta_sys_event(BT_HDR *msg) {
 
 /* Stops a BTA system timer by removing the given timer-list entry from the
  * system control block's ptim queue (stopProtocolTimer stops the timer if it empties). */
-void btaSysStopTimer(s32 p_tle) {
+/* SDK bta_sys_stop_timer: stop one of the BTA's protocol timers by removing its entry from the bta_sys timer queue. */ void btaSysStopTimer(s32 p_tle) {
     stopProtocolTimer((void **)((u8 *)&sBtaSys + 0x68), p_tle, &sBtaSys);
 }
 
