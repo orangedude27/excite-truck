@@ -302,7 +302,7 @@ extern void MRModel_GetBoundingBoxArray();
 extern void *getQuietValueFile(void);
 extern void releaseValueFile(void *);
 extern void updatePickups(void);
-extern void fn_80167EE0(s32 *);
+extern void initPickupRecord(s32 *);
 extern int *destroyPickupRecord(int *, int);
 #pragma push
 #pragma processor 750
@@ -397,7 +397,7 @@ extern "C" void fn_801679F0(void) {
         *(void **)manager = (u8 *)manager + 0xC;
         *(s32 *)((u8 *)manager + 8) = 0x1388;
         *(s32 *)((u8 *)manager + 4) = zero;
-        fn_8002F53C((u8 *)manager + 0xC, fn_80167EE0, destroyPickupRecord, 0x18, 0x1388);
+        fn_8002F53C((u8 *)manager + 0xC, initPickupRecord, destroyPickupRecord, 0x18, 0x1388);
         scale = lbl_80561938;
         *(u8 **)((u8 *)manager + 0x1D4CC) = (u8 *)manager + 0x1D4D8;
         *(s32 *)((u8 *)manager + 0x1D4D4) = 0x64;
@@ -525,7 +525,7 @@ s32 deleteScalarObject(s32 object, s32 deleteFlag) {
 }
 
 /* Array-element constructor (passed to fn_8002F53C): zero a newly constructed record's first field. */
-void fn_80167EE0(s32 *record) {
+void initPickupRecord(s32 *record) {
     *record = 0;
 }
 
