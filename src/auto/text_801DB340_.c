@@ -223,10 +223,10 @@ static inline float eval_spline(const float *p, int stride, float t, float *out_
     float dp21 = p2 - p1;
     float dp31 = p3 - p1;
     float half20 = lbl_80562B64 * dp20;
-    float c3_term = lbl_80562B6C * dp21;
     float half31 = lbl_80562B64 * dp31;
     float twice20 = lbl_80562B68 * half20;
     float twice21 = lbl_80562B68 * dp21;
+    float c3_term = lbl_80562B6C * dp21;
     float sum = half20 + half31;
     float coeff3 = c3_term - twice20;
     float coeff2 = sum - twice21;
@@ -254,13 +254,15 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
   int i;
   float height;
   float temp;
+  float temp2;
   for (i = 0; i < 4; i++)
   {
     b[i] = eval_spline(&grid[0][i], 4, t, &a[i]);
   }
 
   height = eval_spline(b, 1, u, &deriv_u);
-  temp = lbl_80562B70 / (*((float *) (((char *) gGroundDesc) + 8)));
+  temp2 = lbl_80562B70 / (*((float *) (((char *) gGroundDesc) + 8)));
+  temp = temp2;
   normal[1] = temp;
   normal[2] = (0, -deriv_u);
   normal[0] = -eval_spline(a, 1, u, 0);
