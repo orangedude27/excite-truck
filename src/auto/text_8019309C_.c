@@ -4174,7 +4174,7 @@ void fn_80198530(AIDriver *o)
 }
 #pragma opt_common_subs reset
 /* If the racer registered at slotIndex is active, apply a random directional impulse to it. */
-void maybeSpinSlotDriver(int slotIndex) {
+/* If the driver at slotIndex is active (flag at +0x2A4), apply a random spin impulse to them. */ void maybeSpinSlotDriver(int slotIndex) {
     void *racer = gAIDriverTable[slotIndex];
     if (*((u8 *)racer + 0x2A4) != 0)
         applyRandomSpinToVehicle(racer);
