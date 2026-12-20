@@ -3119,7 +3119,7 @@ extern "C" void resetCarToDefaultAppearance(void *car) {
 }
 #pragma cplusplus off
 #pragma pop
-int getCarIndex(void *car) {
+/* Return the car index: field +0x14 of the car's 0x9C-byte state record in gCarStateRecords, indexed by the record index at +0x1EC. */ int getCarIndex(void *car) {
     /* Returns field +0x14 of this car's 0x9C-byte state record in gCarStateRecords,
        indexed by the car's element index at +0x1EC. */
     return *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x14);
