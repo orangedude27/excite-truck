@@ -2353,7 +2353,7 @@ void btm_read_remote_features_complete(UINT8 *p) {
 }
 #pragma pop
 /* Set btm_cb's secondary default link-policy value at +0x4C6, applied to newly established ACL links. */
-void btmSetDefaultLinkSuperTout(s16 linkPolicy) {
+/* Stores the default link super timeout (s16) into btmControlBlock+0x4C6 for newly established ACL links. */ void btmSetDefaultLinkSuperTout(s16 linkPolicy) {
     *(s16 *)(btmControlBlock + 0x4C6) = linkPolicy;
 }
 
