@@ -79,7 +79,7 @@ typedef struct QuadVtx {
 extern char lbl_80340394[];
 extern char lbl_803403CC[];
 extern char lbl_80340408[];
-int fn_80230020(void);
+int countBackgroundQuads(void);
 void releaseBackgroundQuad(void *);
 void Abend_Log(void *);
 extern void *lbl_8055F014;
@@ -114,7 +114,7 @@ extern char emptyNameString;
 /* Shutdown check: if the background-quad list still holds nodes, log the leak and free the first one (a quirk of the original loop). */ void deallocateRemainingBackgrounds(void) {
     QuadNode *remaining;
     QuadNode *node;
-    if (fn_80230020() != 0) {
+    if (countBackgroundQuads() != 0) {
         ((void (*)(const char *, ...))Abend_Log)(gBackLeakMsg);
         remaining = gBackQuadList;
         node = remaining;
@@ -144,7 +144,7 @@ extern char emptyNameString;
 extern char lbl_80340394[];
 extern char lbl_803403CC[];
 extern char lbl_80340408[];
-int fn_80230020(void);
+int countBackgroundQuads(void);
 void releaseBackgroundQuad(void *);
 void Abend_Log(void *);
 
@@ -608,7 +608,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
 }
 
 /* Returns the number of nodes on the background-quad list. */
-int fn_80230020(void) {
+int countBackgroundQuads(void) {
     int count = 0;
     QuadNode *node = gBackQuadList;
     while (node != 0) {
