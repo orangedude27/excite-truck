@@ -14324,7 +14324,7 @@ extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
 }
 
 extern "C" s32 writeSdCardSync(s32, s32, s32, s32);
-extern "C" s32 fn_800BB4D4(s32, s32, s32, s32);
+extern "C" s32 writeSdCardSyncMulti(s32, s32, s32, s32);
 /* SD card read helper: reads count sectors of given size from lba into addr (or via temp buffer if unaligned), returning status and count read in out. */
 extern "C" s32 VFiPFSD_readSectors(void *count, s32 addr, s32 lba, s32 size, s32 *sectorsDone) {
     /* Read `countp` sectors of `size` bytes from `lba` into `addr`, returning status and bytes/blocks read in `out`. */
@@ -14356,7 +14356,7 @@ extern "C" s32 VFiPFSD_readSectors(void *count, s32 addr, s32 lba, s32 size, s32
                 return 0x15;
             }
         } else {
-            result = fn_800BB4D4(*(s32 *)(VFiPFSD_state + 8), byteOffset, addr, totalBytes);
+            result = writeSdCardSyncMulti(*(s32 *)(VFiPFSD_state + 8), byteOffset, addr, totalBytes);
             if (result != 0) {
                 OSReport(str + 0x4B8, result);
                 *sectorsDone = 0;
@@ -14608,7 +14608,7 @@ extern "C" s32 fn_800BB4C8(s32 device, s32 offset, s32 buffer, s32 length) {
 
 /* Synchronous SD-card write: write "length" bytes from "buffer" at byte
  * "offset" to the opened "device", with no callback so the transfer is waited on. */
-extern "C" s32 fn_800BB4D4(s32 device, s32 offset, s32 buffer, s32 length) {
+extern "C" s32 writeSdCardSyncMulti(s32 device, s32 offset, s32 buffer, s32 length) {
     return SDCard_writeBlocks(device, offset, buffer, length, 0, 0);
 }
 
