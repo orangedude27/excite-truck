@@ -972,7 +972,7 @@ u32 DVDLowGetCoverReg(void) {
     return coverRegister[0];
 }
 
-u32 DVDLowGetCoverRegister(void) {
+/* Returns the DVD cover-register value from the cached diRegValCache block. */ u32 DVDLowGetCoverRegister(void) {
     return diRegValCache.CoverRegVal;
 }
 
