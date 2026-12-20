@@ -729,7 +729,7 @@ s32 buildCoursePathGraph(s32 unused) {
 #pragma pop
 /* Pool-element initializer: clear a newly allocated element's first
  * (in-use/state) byte, matching the clear done by the pool's release callback. */
-void initModelBEntryElement(u8* element) { *element = 0; }
+/* Constructs a newly allocated B-manager entry: clears its in-use flag byte, matching releaseModelEntryElement. */ void initModelBEntryElement(u8* element) { *element = 0; }
 
 /* RealName: unknown (pool element dtor/init helper; clears first byte and optionally frees when flag > 0) */
 /* Clear a model-entry element's first byte and, when shouldFree > 0, release its ring-allocated storage. */ u8 *releaseModelEntryElement(u8 *ptr, s32 shouldFree) {
