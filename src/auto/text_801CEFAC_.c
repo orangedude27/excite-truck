@@ -1,7 +1,7 @@
 /* Replay-mode state helpers: enter/leave replay, toggle it via the arena-event
  * subsystem, and start/end cutscene replay playback with a debug log. */
 
-extern char lbl_8055AB50; /* nonzero while replay mode is active */
+extern char sReplayMode; /* nonzero while replay mode is active */
 extern char replayPlaybackActive;
 extern char lbl_8055E8A1;
 #define sReplayPlayback  replayPlaybackActive /* nonzero while cutscene replay is playing */
@@ -11,20 +11,20 @@ extern void setArenaEventReplayFlag(void);
 /* Enter replay mode: raise the replay and auxiliary flags while clearing the
  * in-playback flag. */
 /* Enter replay mode: raise the replay and auxiliary flags while clearing the in-playback flag. */ void enterReplayMode(void) {
-    lbl_8055AB50 = 1;
+    sReplayMode = 1;
     sReplayPlayback = 0;
     sReplayAuxFlag = 1;
 }
 
 /* Leave replay mode: clear the replay-mode and in-playback flags. */
 void fn_801CEFC4(void) {
-    lbl_8055AB50 = 0;
+    sReplayMode = 0;
     sReplayPlayback = 0;
 }
 
 /* Set the replay-mode flag and enable or disable its associated subsystem. */
 void fn_801CEFD4(int enabled) {
-    lbl_8055AB50 = enabled;
+    sReplayMode = enabled;
     if (enabled) {
         disableArenaEvent();
     } else {
@@ -55,7 +55,7 @@ void endReplayPlayback(void) {
 #pragma scheduling on
 /* Return nonzero while replay mode is active (replay-mode flag set). */
 int isReplayModeActive(void) {
-    return *(unsigned char *)&lbl_8055AB50 != 0;
+    return *(unsigned char *)&sReplayMode != 0;
 }
 
 /* Return nonzero while cutscene replay playback is in progress. */
