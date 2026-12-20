@@ -468,7 +468,7 @@ extern "C" void destroyQuadNode(void *node) {
 #pragma pop
 /* Count the links in the object list headed by `link`, following each
  * ObjectLink.next at +0x44 until the NULL terminator. */
-s32 countObjectLinks(struct ObjectLink *link) {
+/* Count the links in the object list headed by `link`, following each ObjectLink.next at +0x44 until the NULL terminator. */ s32 countObjectLinks(struct ObjectLink *link) {
     s32 count = 0;
     goto check;
 loop:
