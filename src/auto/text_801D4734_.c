@@ -4128,7 +4128,7 @@ extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
 
 /* Invalidate the cached index at +0x18 (set it to -1) so the next check in
    updateLightningLevel sees a change and forces a refresh via gForceWeather. */
-void invalidateLightningLevelCache(void *state) {
+/* Reset the Lightning_ASE state's cached level (+0x18) to -1 so the next updateLightningLevel sees a change and forces a weather refresh. */ void invalidateLightningLevelCache(void *state) {
     *(int *)((char *)state + 0x18) = -1;
 }
 
