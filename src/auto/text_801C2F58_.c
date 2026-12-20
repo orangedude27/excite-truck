@@ -1833,10 +1833,8 @@ void showEntryListPanel(void) {
 
 extern char gTimelineEntryListShown;
 void hideTimelineEntryList(void) {
-#define sEntryListShown gTimelineEntryListShown
     /* Hide the debug timeline entry-list panel. */
-    sEntryListShown = 0;
-#undef sEntryListShown
+    gTimelineEntryListShown = 0;
 }
 
 /* RealName: TimelineDeleteSelectedEntry (rename_symbol unavailable)
