@@ -2461,7 +2461,7 @@ void fn_8018A174(void *truck) {
 }
 
 #pragma cplusplus on
-extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11) {
+extern "C" void applyVehicleTuning(void *car, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11) {
     class Driver {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2470,40 +2470,42 @@ extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, flo
         virtual int slot34();
         virtual int slot38();
     };
-    int value;
+    int unimpair;
     float z;
     float y;
     float x;
 #pragma unused(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
-    value = *(int *)((char *)arg0 + 0x328);
-    if (value != 0) {
-        CarStateCopyOut(value, (void *)((unsigned int)arg0 + 0x1E44));
-        fn_8018F2C0(arg0, (char *)arg0 + 0x1E44);
-        if (*(int *)((char *)arg0 + 0x20DC) < 9) {
-            if (((Driver *)*(void **)((char *)arg0 + 0x270))->slot38() != 0) {
-                Abend_Log(lbl_803325E8, *(int *)((char *)arg0 + 0x1EC));
-                ((Driver *)*(void **)((char *)arg0 + 0x270))->slot34();
-                resetCarToDefaultAppearance(arg0);
+    // Apply the car's tuning: reload saved state when unimpairing, copy its pose,
+    // scale the tuning values by their divisors, and refresh the car-entry records.
+    unimpair = *(int *)((char *)car + 0x328);
+    if (unimpair != 0) {
+        CarStateCopyOut(unimpair, (void *)((unsigned int)car + 0x1E44));
+        fn_8018F2C0(car, (char *)car + 0x1E44);
+        if (*(int *)((char *)car + 0x20DC) < 9) {
+            if (((Driver *)*(void **)((char *)car + 0x270))->slot38() != 0) {
+                Abend_Log(lbl_803325E8, *(int *)((char *)car + 0x1EC));
+                ((Driver *)*(void **)((char *)car + 0x270))->slot34();
+                resetCarToDefaultAppearance(car);
             }
         }
     }
-    x = *(float *)((char *)arg0 + 0x458);
-    y = *(float *)((char *)arg0 + 0x45C);
-    z = *(float *)((char *)arg0 + 0x460);
-    *(float *)((char *)arg0 + 0x30) = x;
-    *(float *)((char *)arg0 + 0x34) = y;
-    *(float *)((char *)arg0 + 0x38) = z;
-    fn_8017A57C(arg0);
-    fn_8017B2D0(arg0, *(float *)((char *)arg0 + 0x32C) / lbl_80561D54,
-        *(float *)((char *)arg0 + 0x330) / lbl_80561D58,
-        *(float *)((char *)arg0 + 0x334) / lbl_80561D58,
-        *(float *)((char *)arg0 + 0x338) / lbl_80561D58);
-    x = *(float *)((char *)arg0 + 0x32C);
-    *(float *)((char *)arg0 + 0xD4) = x;
-    *(float *)((char *)arg0 + 0xE4) = 1.0f / x;
-    fn_801BDA74(*(int *)((char *)arg0 + 0x1EC), (void *)((unsigned int)arg0 + 0x32C), x);
-    fillCarEntry((char *)carEntryArray + *(int *)((char *)arg0 + 0x1EC) * 0x34, *(int *)((char *)arg0 + 0x1EC));
-    fn_801D1540((char *)gCarStateRecords + *(int *)((char *)arg0 + 0x1EC) * 0x9C, *(int *)((char *)arg0 + 0x1EC));
+    x = *(float *)((char *)car + 0x458);
+    y = *(float *)((char *)car + 0x45C);
+    z = *(float *)((char *)car + 0x460);
+    *(float *)((char *)car + 0x30) = x;
+    *(float *)((char *)car + 0x34) = y;
+    *(float *)((char *)car + 0x38) = z;
+    fn_8017A57C(car);
+    fn_8017B2D0(car, *(float *)((char *)car + 0x32C) / lbl_80561D54,
+        *(float *)((char *)car + 0x330) / lbl_80561D58,
+        *(float *)((char *)car + 0x334) / lbl_80561D58,
+        *(float *)((char *)car + 0x338) / lbl_80561D58);
+    x = *(float *)((char *)car + 0x32C);
+    *(float *)((char *)car + 0xD4) = x;
+    *(float *)((char *)car + 0xE4) = 1.0f / x;
+    fn_801BDA74(*(int *)((char *)car + 0x1EC), (void *)((unsigned int)car + 0x32C), x);
+    fillCarEntry((char *)carEntryArray + *(int *)((char *)car + 0x1EC) * 0x34, *(int *)((char *)car + 0x1EC));
+    fn_801D1540((char *)gCarStateRecords + *(int *)((char *)car + 0x1EC) * 0x9C, *(int *)((char *)car + 0x1EC));
 }
 #pragma cplusplus reset
 /* Empty stub (no operation). */
