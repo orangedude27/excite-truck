@@ -556,7 +556,7 @@ void loadTrackResources(void* track)
 
 /* If carName is a non-empty car-name string, release the effect loaded under
  * that name with ".car" appended (the unload twin of loadCarEffectSet). */
-void releaseCarEffectSet(void* carName) {
+/* If carName is a non-empty car-name string, release the effect loaded under "<carName>.car" (unload twin of loadCarEffectSet). */ void releaseCarEffectSet(void* carName) {
     s8 firstChar = ((u8*)carName)[0];
     if (firstChar == 0) {
         return;
