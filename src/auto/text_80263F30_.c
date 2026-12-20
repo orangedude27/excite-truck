@@ -109,7 +109,7 @@ extern int fn_802ECF04(void);
 extern void Abend_Panic(const char *, ...);
 extern void startFadeIn(void);
 extern void *fn_802646D0(void *);
-extern void fn_8026451C(void *);
+extern void initCreditsObject(void *);
 extern int stricmp(const char *, const char *);
 extern int showCreditsPage(void *);
 extern int Credits_DestroyTimer(int, int);
@@ -153,7 +153,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
         }
         startFadeIn();
         fn_802646D0(pageObj);
-        fn_8026451C(timerObj);
+        initCreditsObject(timerObj);
         keepGoing = 1;
         fadeOutOrIndex = 0;
         while (keepGoing != 0 && (entry = ((ValList *)valList)->get(fadeOutOrIndex)) != 0) {
@@ -342,7 +342,7 @@ void initCreditsEffectItem(void *arg0) {
 }
 
 #pragma scheduling invalid_target
-void fn_8026451C(void *obj) {
+void initCreditsObject(void *obj) {
     /* Construct the credits/timer object: install its vtable at +0, clear the
      * state word at +0x14, and publish it as the current object sCreditsObject. */
     extern char lbl_803466D8[];
@@ -476,7 +476,7 @@ void *fn_802646D0(void *arg0)
   struct SparkArray
   {
     void *items;
-    int count;
+    unsigned int count;
     int capacity;
     void *items2;
   };
@@ -764,10 +764,6 @@ extern "C" void fn_80264D5C(void *arg0) {
     struct Vec2 {
         float x;
         float y;
-        void addScaled(const Vec2 &v, float s) {
-            x += v.x * s;
-            y += v.y * s;
-        }
     };
     struct Particle {
         Vec2 pos;
@@ -803,8 +799,10 @@ extern "C" void fn_80264D5C(void *arg0) {
                     remove(i);
                 } else {
                     i++;
-                    p->vel.addScaled(gravity, dt);
-                    p->pos.addScaled(p->vel, dt);
+                    p->vel.x += gravity.x * dt;
+                    p->vel.y += gravity.y * dt;
+                    p->pos.x += p->vel.x * dt;
+                    p->pos.y += p->vel.y * dt;
                     p->a10 += p->a14 * dt;
                 }
             }
