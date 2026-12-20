@@ -302,17 +302,17 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     return square;
 }
 
-extern s32 lbl_8055E6E8;
+extern s32 sQuadNodeCount;
 extern s32 lbl_8055E6EC;
 extern u8 gBpxBuildWorkspace[];
 extern void notifySolid(void *);
 extern void freeRingAllocBlock(void *);
 /* Init callback for constructNewArray: zero a quad-tree node's three words (nodes,
-   count, children), bump the live-node counter lbl_8055E6E8, and return the node. */
+   count, children), bump the live-node counter sQuadNodeCount, and return the node. */
 void *fn_801B5984(void *node) {
     register s32 *fields = (s32 *)node;
     fields[1] = 0; fields[2] = 0; fields[0] = 0;
-    lbl_8055E6E8 = lbl_8055E6E8 + 1;
+    sQuadNodeCount = sQuadNodeCount + 1;
     return node;
 }
 
@@ -366,7 +366,7 @@ void serializeQuadSquares(void *squarePtr, s32 depth, s32 recordIndex) {
 void fn_801B5AE4(void) {
     /* Reset the BPX quad-tree linking allocator: zero both node counters and clear its 0x1C-byte state block. */
     u8 *workspace;
-    lbl_8055E6E8 = 0;
+    sQuadNodeCount = 0;
     workspace = gBpxBuildWorkspace;
     lbl_8055E6EC = 0;
     memset(workspace, 0, 0x1C);
@@ -508,7 +508,7 @@ void *fn_801B5D30(s32 *arg0)
   tmp1[1] = 0;
   tmp1[2] = 0;
   tmp1[0] = 0;
-  lbl_8055E6E8++;
+  sQuadNodeCount++;
   lbl_8055E6F0 = 0;
   lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
   quadTreeAddObjectLinks(tmp1, buf, count);
@@ -519,7 +519,7 @@ void *fn_801B5D30(s32 *arg0)
   {
     ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp1[2], destroyQuadSquare);
   }
-  obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((lbl_8055E6EC << 1) + (lbl_8055E6E8 << 3)) + size) + 0x18);
+  obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((lbl_8055E6EC << 1) + (sQuadNodeCount << 3)) + size) + 0x18);
   obj->count = count;
   p = ((u8 *) obj) + 0x18;
   ec = lbl_8055E6EC;
@@ -532,13 +532,13 @@ void *fn_801B5D30(s32 *arg0)
   tmp2[1] = 0;
   tmp2[2] = 0;
   tmp2[0] = 0;
-  lbl_8055E6E8++;
+  sQuadNodeCount++;
   lbl_8055E6F0 = 0;
   lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
   quadTreeAddObjectLinks(tmp2, (void **) obj->p, obj->count);
   memset(gBpxBuildWorkspace, 0, 0x1C);
   *((s32 *) gBpxBuildWorkspace) = 0;
-  *((s32 *) (gBpxBuildWorkspace + 8)) = lbl_8055E6E8;
+  *((s32 *) (gBpxBuildWorkspace + 8)) = sQuadNodeCount;
   *((s32 *) (gBpxBuildWorkspace + 0xC)) = obj->tail;
   *((s32 *) (gBpxBuildWorkspace + 0x14)) = obj->e6ec;
   *((s32 *) (gBpxBuildWorkspace + 0x18)) = obj->q;
