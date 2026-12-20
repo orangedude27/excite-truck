@@ -332,11 +332,11 @@ check:
 
 #pragma scheduling off
 void launchHeadToHeadMode(void) {
-    extern const char lbl_80341340[];
+    extern const char headToHeadModeName[];
     /* Launch head-to-head (two-player versus) mode: run the truck-selection
      * flow with the multiplayer event loop, tagged with the "GameDoHeadToHead"
      * mode name. */
-    runTruckSelectionMode((int)lbl_80341340, 1);
+    runTruckSelectionMode((int)headToHeadModeName, 1);
 }
 #pragma scheduling reset
 extern void *getContestSlotEntry(void);
