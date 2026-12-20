@@ -1488,8 +1488,8 @@ f32 fn_8025B0A8(void *pair) {
 }
 
 /* Return the sine of an angle (in radians) as a float. */
-f32 sinSingle(f32 radians) {
-    return (f32)sin(radians);
+/* Single-precision sine: sin of an angle in radians. */ f32 sinSingle(f32 angleRad) {
+    return (f32)sin(angleRad);
 }
 
 /* Copy 36 bytes (9 words) from src to dst. */
