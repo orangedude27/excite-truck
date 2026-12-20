@@ -2224,7 +2224,7 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
 #pragma cplusplus reset
 #pragma pop
 /* Return nonzero when the crushmaster's round has reached the ended state (results shown, awaiting finish). */
-int isCrushRoundEnded(CrushMaster *master) {
+/* Returns nonzero when the crushmaster's round has reached the ended state (results shown, awaiting finish). */ int isCrushRoundEnded(CrushMaster *master) {
     return master->round.state == CRUSH_ROUND_ENDED;
 }
 
