@@ -2006,7 +2006,7 @@ extern unsigned char gCarRecordTable[];
 #pragma pop
 
 #pragma scheduling on
-int fn_80191A98(void *obj) {
+int isChildFlagsBit1Set(void *obj) {
     /* Return bit 1 of the flags byte at +7 of the child object referenced by obj+8, normalized to 0/1. */
     int bit = (*(unsigned char *)((char *)*(void **)((char *)obj + 8) + 7) >> 1) & 1;
     return (int)((unsigned int)(-bit | bit) >> 31);
