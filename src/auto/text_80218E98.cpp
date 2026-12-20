@@ -10262,7 +10262,7 @@ extern "C" f64 lbl_805634B8;
         *(s32 *)((u8 *)self + 8));
 }
 
-extern "C" void selectWidgetEntryIfBound(void *widget) {
+/* Select this entry if the widget is bound to a cursor (+0x254): write its id (+0x258) into it. */ extern "C" void selectWidgetEntryIfBound(void *widget) {
     /* Select this entry: if the widget is bound to a cursor (+0x254), write its own id (+0x258) into it. */
     int *cursor = *(int **)((char *)widget + 0x254);
     if (cursor != 0) {
