@@ -4608,12 +4608,12 @@ extern "C" s32 setSdCardStatusCallbacks(Unk800B7E18Callback callback0, Unk800B7E
 
 #pragma dont_inline on
 extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
+    u8 *groupBase;
+    u32 i;
     u8 count;
     u8 *out;
     u8 *record;
-    u32 i;
-    u8 *groupBase;
-    
+    u32 j;
 
     if (arg1 == 0 || arg2 == 0)
         return 0;
@@ -4622,24 +4622,14 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
     groupBase = (u8 *)vfManagerBlock;
     out = arg1;
     count = 0;
-    i = 0;
-    if (i < 0x1A)
-    {
-    do
-    {
+    for (i = 0; i < 0x1A; i++, record += 0x28) {
         if (fn_800A71C4((u32 *)record) != 0 &&
             *(u32 *)(record + 4) == (u32)arg0) {
             u8 *group = groupBase + 0xA0;
-            for (i = 0; i < 13; group += 0x3F90, i++) {
+            for (j = 0; j < 0x1A; j++, group += 0x1FC8) {
                 if (*(u32 *)(group + 0x1FBC) == (u32)record) {
                     count++;
                     *out++ = *(u8 *)(group + 0x1F8E);
-                    if ((u32)count == (u32)arg2)
-                        break;
-                }
-                if (*(u32 *)(group + 0x3F84) == (u32)record) {
-                    count++;
-                    *out++ = *(u8 *)(group + 0x3F56);
                     if ((u32)count == (u32)arg2)
                         break;
                 }
@@ -4647,11 +4637,6 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
             if ((u32)count == (u32)arg2)
                 break;
         }
-        record += 0x28;
-    next_i:
-      i++;
-    }
-    while (i < 0x1A);
     }
     return count;
 }
@@ -7656,8 +7641,8 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
     temp_r27 = 0x10 - (temp_r26 & 7);
     *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
     temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-    temp_r26 = ((const u8 *) arg2)[temp_r26_2];
-    temp_r26_2 = (temp_r26_2 + 1) & 0x1FFF;
+    temp_r26 = ((const u8 *) arg2)[temp_r26_2++];
+    temp_r26_2 &= 0x1FFF;
     temp_r27_2 = ((const u8 *) arg2)[temp_r26_2];
     temp_r26 = (temp_r26 << 8) | temp_r27_2;
     temp_r26 = temp_r26 & bitMasks[temp_r27];
@@ -7767,8 +7752,8 @@ extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *ar
   s16 *var_r5_2;
   s16 *var_r31 = arg3 + arg4;
   var_r4 = 0;
-  goto block_25;
-  loop_25:
+  for (; arg4 < arg1; var_r31 += 4, arg4 += 4)
+  {
   temp_r3 = readBitsMSBFirst((const u8 *) arg2, 4, &arg0->bitIndex);
 
   temp_r5 = ~(temp_r3 | temp_r3);
@@ -7830,86 +7815,17 @@ extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *ar
     {
       *arg6 = (s16) arg4;
     }
-    temp_r3 = (s32) (arg1 + 3);
     var_r5_2 = arg3 + arg4;
-    temp_r3 -= arg4;
-    var_r3_2 = ((u32) temp_r3) >> 2;
-    if (arg4 < arg1)
+    for (; arg4 < arg1; arg4 += 4)
     {
-      temp_r0 = var_r3_2 >> 3U;
-      var_ctr = (((((temp_r0 & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF;
-      if (temp_r0 != 0)
-      {
-        do
-        {
-          var_r5_2[0] = var_r4;
-          var_r5_2[1] = var_r4;
-          var_r5_2[2] = var_r4;
-          var_r5_2[3] = var_r4;
-          var_r5_2[4] = var_r4;
-          var_r5_2[5] = var_r4;
-          var_r5_2[6] = var_r4;
-          var_r5_2[7] = var_r4;
-          var_r5_2[8] = var_r4;
-          var_r5_2[9] = var_r4;
-          var_r5_2[10] = var_r4;
-          var_r5_2[11] = var_r4;
-          var_r5_2[12] = var_r4;
-          var_r5_2[13] = var_r4;
-          var_r5_2[14] = var_r4;
-          var_r5_2[15] = var_r4;
-          var_r5_2[16] = var_r4;
-          var_r5_2[17] = var_r4;
-          var_r5_2[18] = var_r4;
-          var_r5_2[19] = var_r4;
-          var_r5_2[20] = var_r4;
-          var_r5_2[21] = var_r4;
-          var_r5_2[22] = var_r4;
-          var_r5_2[23] = var_r4;
-          var_r5_2[24] = var_r4;
-          var_r5_2[25] = var_r4;
-          var_r5_2[26] = var_r4;
-          var_r5_2[27] = var_r4;
-          var_r5_2[28] = var_r4;
-          var_r5_2[29] = var_r4;
-          var_r5_2[30] = var_r4;
-          var_r5_2[31] = var_r4;
-          var_r5_2 += 32;
-          var_ctr -= 1;
-        }
-        while (var_ctr != 0);
-        var_r3_2 &= 7;
-        if (var_r3_2 != 0)
-        {
-          goto block_21;
-        }
-      }
-      else
-      {
-        block_21:
-        var_ctr_2 = var_r3_2;
-
-        do
-        {
-          var_r5_2[0] = var_r4;
-          var_r5_2[1] = var_r4;
-          var_r5_2[2] = var_r4;
-          var_r5_2[3] = var_r4;
-          var_r5_2 += 4;
-          var_ctr_2 -= 1;
-        }
-        while (var_ctr_2 != 0);
-      }
+      var_r5_2[0] = 0;
+      var_r5_2[1] = 0;
+      var_r5_2[2] = 0;
+      var_r5_2[3] = 0;
+      var_r5_2 += 4;
     }
     return;
   }
-  block_25:
-  var_r31 += 4;
-
-  arg4 += 4;
-  if (arg4 < arg1)
-  {
-    goto loop_25;
   }
 }
 #pragma unroll reset
