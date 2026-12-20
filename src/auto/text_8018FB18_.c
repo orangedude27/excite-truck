@@ -938,9 +938,9 @@ extern "C" void fn_80190388(void *arg0)
  #pragma cplusplus off
  #pragma use_lmw_stmw reset
  #pragma pop
-s32 isChildFlagsBit4Set(void *obj) {
+/* Return 1 if bit 4 of the packed flags byte at +7 of the child object (container+8) is set, else 0. */ s32 isChildFlagsBit4Set(void *container) {
     /* Return bit 4 of the packed flags byte at +7 of the child object referenced by obj+8, normalized to 0/1. */
-    s32 bit = (*(u8 *)((char *)*(void **)((char *)obj + 8) + 7) >> 4) & 1;
+    s32 bit = (*(u8 *)((char *)*(void **)((char *)container + 8) + 7) >> 4) & 1;
     return (s32)((u32)(-bit | bit) >> 31);
 }
 
