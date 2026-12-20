@@ -3533,7 +3533,7 @@ extern "C" void resetPhysPathAse(void *element) {
 }
 
 /* One "EmbeddedTrackEffect_ASE" action-sequence cue (its name comes back from
- * fn_801D8504): readEmbeddedTrackEffectAse reads its parameters out of the action-sequence
+ * getEmbeddedTrackEffectAseName): readEmbeddedTrackEffectAse reads its parameters out of the action-sequence
  * value table, startEmbeddedTrackEffectAse starts it and updateEmbeddedTrackEffectAse fires the effect id once
  * its delay has run out, until its length does. */
 struct EmbeddedTrackEffectAse {
@@ -3598,7 +3598,7 @@ struct EmbeddedTrackEffectAse {
 #pragma pop
 
 /* Name accessor: returns the "EmbeddedTrackEffect_ASE" identifier string for this effect system. */
-void *fn_801D8504(void) {
+void *getEmbeddedTrackEffectAseName(void) {
     return lbl_80339038;
 }
 
