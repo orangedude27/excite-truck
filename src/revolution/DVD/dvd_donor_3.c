@@ -1058,6 +1058,8 @@ static void CoverAlarmHandler(OSAlarm* alarm, OSContext* ctx) {
 #pragma unused(alarm)
 #pragma unused(ctx)
 
+    // Cover-open alarm fired: queue one asynchronous cover-register read (once),
+    // whose callback notices whether the cover has actually opened.
     if (!PreparingCover) {
         PreparingCover = TRUE;
         DVDLowPrepareCoverRegister(cbForPrepareCoverRegister);
