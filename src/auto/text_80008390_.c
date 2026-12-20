@@ -145,7 +145,7 @@ extern void setMoviePlayStartTick(float);
 extern void setCscriptMovieEndTick(float);
 extern int getPlaybackRangeSeconds(float *, float *);
 extern float getGameTimeSeconds(void);
-extern void fn_801E85BC(int);
+extern void queueTrackDeltaBackwardForPlayer(int);
 extern void fn_801E85CC(int);
 extern void drawUITextf(int, int, const char *, ...);
 extern int sprintf(char *, const char *, ...);
@@ -730,7 +730,7 @@ void fn_80008F98(void)
           break;
 
         case 0x122:
-          fn_801E85BC(0);
+          queueTrackDeltaBackwardForPlayer(0);
           break;
 
         case 0x170:
