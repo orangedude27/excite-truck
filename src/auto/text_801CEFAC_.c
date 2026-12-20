@@ -60,7 +60,7 @@ int isReplayModeActive(void) {
 }
 
 /* Return nonzero while cutscene replay playback is in progress. */
-int isReplayPlayback(void) {
+/* Return nonzero while cutscene replay playback is in progress. */ int isReplayPlayback(void) {
     return *(unsigned char *)&sReplayPlayback != 0;
 }
 
