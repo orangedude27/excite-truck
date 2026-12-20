@@ -386,7 +386,7 @@ extern unsigned long lbl_80559E94;
 // Getter returning a pointer to the "Move" name string (lbl_80559E94).
 unsigned long *fn_801494D8(void) { return &lbl_80559E94; }
 
-int getBlueColor(void) {
+/* Returns the packed opaque blue color 0xFF0000FF (0xAARRGGBB). */ int getBlueColor(void) {
     /* Return the packed color 0xFF0000FF - opaque blue in 0xAARRGGBB form. */
     return 0xFF0000FF;
 }
