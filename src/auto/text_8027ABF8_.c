@@ -12,7 +12,7 @@ extern void *findRegistryEntryByKey(void *, void *);
 #pragma push
 #pragma small_data off
 /* Look up item in the global registry table via findRegistryEntryByKey. */
-void lookupRegistryEntry(void *item) {
+/* Look up `item` by key in the global team registry (gTeamRegistry) via findRegistryEntryByKey. */ void lookupRegistryEntry(void *item) {
     findRegistryEntryByKey(gTeamRegistry, item);
 }
 #pragma scheduling invalid_target
