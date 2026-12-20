@@ -33,7 +33,7 @@ void __register_global_object(void *, void (*)(void), void *);
 
 #pragma push
 #pragma scheduling 603
-void initFontGlobalStatics(void)
+/* Static initializer for the font/text module: registers the lbl_8055F038 destructor record, seeds two static object lists (48- and 16-entry) with their cleanup registrations, and sets the default font template color words (opaque black, gray 0x7F000000). */ void initFontGlobalStatics(void)
 {
     fn_8000D838(lbl_8055F038);
 
