@@ -583,7 +583,7 @@ int fn_801B8804(void) { return 0; }
     ((Dummy_801B8318 *)gArenaMaster)->f14();
 }
 #pragma cplusplus on
-extern "C" void drawTorchEffects(void) {
+/* Run the arena-event master's torch-fire effect pass (vtable slot 0x44, f15); called per view from drawPlayerEffects. */ extern "C" void drawTorchEffects(void) {
     /* Forward to the arena-event master (gArenaMaster) via its f15 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f15();
 }
