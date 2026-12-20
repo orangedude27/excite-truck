@@ -5215,7 +5215,7 @@ void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 
 
 /* Periodic-alarm callback (armed by bteInitStack): switch execution to the
  * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
-void btuPeriodicAlarmCallback(void) {
+/* Periodic-alarm callback (armed by bteInitStack): switch to the BTU task message-handler fiber using the top of its 0x1000 stack buffer. */ void btuPeriodicAlarmCallback(void) {
 #define btuMsgHandlerStack lbl_803BFA20
     /* Periodic BTU alarm callback: switch execution to the BTA/BTU task's
      * message-handler fiber, using the top of its dedicated stack buffer. */
