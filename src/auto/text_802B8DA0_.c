@@ -1344,7 +1344,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern void addScaledVec2(void *, void *, void *, float);
     extern void fn_8001BA68(void *);
     extern float getGroundHeightAndNormal(void *, float, float);
-    extern float fn_801E0FA4(void *, void *);
+    extern float dotVec2(void *, void *);
     extern float remapRange(float,float,float,float,float);
     extern void fn_802BAA50(void *);
     extern void fn_802BA848(void *,void *,void *,void *);
@@ -1381,7 +1381,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
         if (diff != lbl_80564CD8) {
             fn_801602B0(g);
             fn_8016029C(g,j);
-            fn_80160BA0(b,b,remapRange(lbl_80564CE0,lbl_80564CE4,lbl_80564CE8,lbl_80564CCC,fn_801E0FA4(g,e)));
+            fn_80160BA0(b,b,remapRange(lbl_80564CE0,lbl_80564CE4,lbl_80564CE8,lbl_80564CCC,dotVec2(g,e)));
         }
     }
     fn_802BA848(result,c,b,a);

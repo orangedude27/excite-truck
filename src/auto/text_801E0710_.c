@@ -277,7 +277,7 @@ extern void *operatorNewArray(s32, void *);
 extern void Abend_Log(const char *, ...);
 extern void *createBoostAreaQuad(int);
 extern void addScaledVec2(f32 *, f32 *, f32 *, f32);
-extern f32 fn_801E0FA4(f32 *, f32 *);
+extern f32 dotVec2(f32 *, f32 *);
 extern float getVec2Distance();
 extern int fn_801E0ED4(int, int);
 extern f32 lbl_80562C8C;
@@ -401,7 +401,7 @@ void fn_801E0890(void *arg0) {
                 normalizeVector2(&sp18);
                 fn_801602B0(&sp20);
                 subtractVector2(&sp20, a, &sp10);
-                addScaledVec2((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -fn_801E0FA4((f32 *)&sp18, (f32 *)&sp20));
+                addScaledVec2((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -dotVec2((f32 *)&sp18, (f32 *)&sp20));
                 rec->quad = createBoostAreaQuad(4);
                 addVector2(&rec->quad->p[0], &sp10, &sp20);
                 addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, lbl_80562C78);
@@ -507,7 +507,7 @@ float getVec2Distance(const void *pointA, const void *pointB) {
 #pragma push
 #pragma scheduling off
 /* Return the 2D dot product of lhs and rhs: lhs.x*rhs.x + lhs.y*rhs.y. */
-f32 fn_801E0FA4(f32 *lhs, f32 *rhs) {
+f32 dotVec2(f32 *lhs, f32 *rhs) {
     f32 lhsY, lhsX, rhsX, rhsY;
     f32 yProduct, xProduct;
     rhsY = rhs[1];
