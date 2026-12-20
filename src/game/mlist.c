@@ -721,7 +721,7 @@ void mlistRelocatePointer24(int *, int);
 void mlistRelocatePointerAlt(int *, int);
 void mlistRelocatePointerAlt2(int *, int);
 void mlistRelocatePointerAlt3(int *, int);
-void fn_802CE2F0(int *, int);
+void mlistRelocatePointerAlt4(int *, int);
 #pragma scheduling on
 void fn_802CDDC8(void *arg0, int arg1)
 {
@@ -935,7 +935,7 @@ void fn_802CDDC8(void *arg0, int arg1)
     index++;
   }
 
-  fn_802CE2F0((int *) (base + 0x90), arg1);
+  mlistRelocatePointerAlt4((int *) (base + 0x90), arg1);
   index = 0;
   offset = 0;
   while (index < (*((int *) (base + 0x88))))
@@ -1002,7 +1002,7 @@ void mlistRelocatePointer24(int *value, int delta) {
     }
 }
 
-/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void fn_802CE2F0(int *value, int delta) {
+/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void mlistRelocatePointerAlt4(int *value, int delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     int ptr = *value;
     if (ptr != 0) {
