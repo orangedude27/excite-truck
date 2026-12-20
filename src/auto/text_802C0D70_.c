@@ -98,7 +98,7 @@ void updateSunDirection(int resourceId) {
     extern char gSkyModelResourceId[4];
     extern char lbl_8055CF98[4];
     extern int isResourceRegistered(char (*)[4]);
-    extern int fn_802B2C34(void *, char (*)[4]);
+    extern int callCallback(void *, char (*)[4]);
     extern int mrModelCreateInstance(char (*)[4], int, int);
     extern void updateSunDirection(int);
     extern void MRModel_LoadModel(void);
@@ -108,7 +108,7 @@ void updateSunDirection(int resourceId) {
     *(s32 *)gSkyModelResourceId = -1;
     if (isResourceRegistered(&lbl_8055CF98) != 0) {
         modelPath = &lbl_8055CF98;
-        modelResourceId = fn_802B2C34((void *)MRModel_LoadModel, (char (*)[4])modelPath);
+        modelResourceId = callCallback((void *)MRModel_LoadModel, (char (*)[4])modelPath);
         if (modelResourceId != 0) {
             modelResourceId = ((int (*)(char (*)[4], int, int, int))mrModelCreateInstance)((char (*)[4])modelPath, modelResourceId, 0, 0);
         } else {
@@ -140,7 +140,7 @@ extern void MRModel_SetInstanceTransform(int, float *);
 extern void drawSnowWeather(void);
 extern void updateSunFlarePosition(char *);
 extern int isResourceRegistered(char (*)[4]);
-extern int fn_802B2C34(void *, char (*)[4]);
+extern int callCallback(void *, char (*)[4]);
 extern int mrModelCreateInstance(char (*)[4], int, int);
 extern char gSunResourceId[4];
 extern char lbl_8055CF98[4];

@@ -170,7 +170,7 @@ extern "C" void *findMaterialEntryByName(const char *);
 extern "C" int findMaterialSetByName(char *);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int callWithCallback(int (*)(int), int);
-extern "C" int fn_802B2C34(void *, void *);
+extern "C" int callCallback(void *, void *);
 extern "C" int mrModelCreateInstance(void *, int, int, int);
 extern "C" int loadUMatTexture(int);
 extern "C" void *MRModel_LoadModel(void *);
@@ -222,7 +222,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     } while (texIndex < 4);
     modelItem = (int)manager->getNamed(labelTable + 0x6C, 0);
     if (modelItem != 0) {
-        lookupResult = fn_802B2C34(MRModel_LoadModel, (void *)modelItem);
+        lookupResult = callCallback(MRModel_LoadModel, (void *)modelItem);
     } else {
         lookupResult = 0;
     }

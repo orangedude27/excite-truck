@@ -655,7 +655,7 @@ void fn_802B257C(void *arg0)
 }
  #pragma pop
 
-extern void fn_802B2C34(void (*)(void *), void *);
+extern void callCallback(void (*)(void *), void *);
 extern char lbl_8055CDE0[8], lbl_8055CDE8[4], lbl_8055CDEC[4];
 extern void MRModel_LoadModel(void *);
 extern int callWithCallback(void *, int);
@@ -684,7 +684,7 @@ extern "C" void *fn_802B2958(void *arg0, void *arg1) {
         if (stricmp(name, lbl_8055CDE8) == 0) {
             *(void **)p = 0;
         } else {
-            item = ((void *(*)(void *, void *))fn_802B2C34)((void *)MRModel_LoadModel, (void *)name);
+            item = ((void *(*)(void *, void *))callCallback)((void *)MRModel_LoadModel, (void *)name);
             *(void **)p = item;
             if (item != 0) {
                 child = *(void **)((char *)item + 4);
@@ -744,7 +744,7 @@ extern "C" void *fn_802B2958(void *arg0, void *arg1) {
 /* Generic trampoline: invoke `callback` with `arg`. Callers cast this to other
  * function-pointer types so the same bridge can adapt a callback's signature
  * or return value (e.g. resolving a resource by name through MRModel_LoadModel). */
-void fn_802B2C34(void (*callback)(void *), void *arg) {
+void callCallback(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 #pragma scheduling invalid_target

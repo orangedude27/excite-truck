@@ -422,7 +422,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
 extern void getQuietValueFile(void);
 extern void MRModel_LoadModel(void);
 extern void *callOneArgThunk(void *, const char *);
-extern void *fn_802B2C34(void *, int);
+extern void *callCallback(void *, int);
 extern int registerTreeModelTexture(void *);
 void releaseTreeListWrapper(int *);
 void releaseTextureRef(int);
@@ -492,12 +492,12 @@ extern "C" void fn_802BCBDC(void) {
             *(void **)entry = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, lbl_8055CF40);
             *(void **)(entry + 4) = ((void *(*)(void *, const char *))(*(void ***)item)[23])(item, rdata + 0x38);
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x44);
-            *(void **)(entry + 0x18) = fn_802B2C34(MRModel_LoadModel, (int)value);
+            *(void **)(entry + 0x18) = callCallback(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0x1C) = fn_802BC4D4(*(void **)(entry + 0x18));
             *(int *)(entry + 0x20) = registerTreeModelTexture(*(void **)(entry + 0x18));
             *(int *)(entry + 0x24) = getTreeModelDrawCost(*(void **)(entry + 0x1C));
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x50);
-            *(void **)(entry + 8) = fn_802B2C34(MRModel_LoadModel, (int)value);
+            *(void **)(entry + 8) = callCallback(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0xC) = fn_802BC4D4(*(void **)(entry + 8));
             *(int *)(entry + 0x10) = registerTreeModelTexture(*(void **)(entry + 8));
             *(int *)(entry + 0x14) = getTreeModelDrawCost(*(void **)(entry + 0xC));
