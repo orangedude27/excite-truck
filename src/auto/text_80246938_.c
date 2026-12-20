@@ -840,19 +840,17 @@ void fn_8024778C(void) {
         break;
     case 2:
         if (fn_8027B8C0(1) != 0) {
-            disableActiveWindowGroup(3);
+            do { disableActiveWindowGroup(3); } while (0);
         } else {
             hideActiveWindowGroup(3);
         }
         break;
     }
-    var_r31 = 0;
-    do {
+    for (var_r31 = 0; var_r31 < 3; var_r31++) {
         if (isCurrentPlayerGroupListValid(var_r31) == 0) {
             hideActiveWindowGroup(var_r31 + 0xB);
         }
-        var_r31 += 1;
-    } while (var_r31 < 3);
+    }
 }
 extern void* lbl_8055BEB0;
 extern s32 lbl_8055BEB4;
@@ -1171,7 +1169,7 @@ extern float gFullMusicVolume, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805
 #pragma push
 #pragma processor 750
 /* Position-warp hook of the "logo_mover" animation of the "thankyou.lyt" text
- * (installed by startLogoMover with fn_80232B80): the text drawer (fn_80231AF0)
+ * (installed by startLogoMover with fn_80232B80): the text drawer (drawTextWithTransform)
  * runs every glyph position it places through here.  The time since the
  * animation started, less a 1500 ms delay, is turned into a 0..1 progress over
  * the following second, and `remaining` counts that back down from 1 to 0.  The

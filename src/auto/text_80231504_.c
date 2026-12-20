@@ -9,7 +9,7 @@ extern f32 getTextWidth(s32, char *, f32);
 extern s32 lbl_8055F04C;
 extern s32 gTextCoordTransformHook;
 extern void *gTextRenderFunc;
-extern void fn_80231AF0(char *, void *, f32, f32, f32, f32, f32, f32, f32);
+extern void drawTextWithTransform(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 typedef struct {
     const char *name;
     f32 scale;
@@ -485,7 +485,7 @@ void fn_80231ADC(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_80231AF0(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
+void drawTextWithTransform(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
     register char *curText;
     s32 off;
     f32 spC;
@@ -1046,7 +1046,7 @@ u8 fontDescent(void *font) {
 // Selects the text-layout routine and coordinate-transform hook: with a transform
 // callback set, text is rendered directly; otherwise layout records are built.
 void fn_80232B80(s32 coordTransform) {
-    void *layoutFunc = (void *)fn_80231AF0;
+    void *layoutFunc = (void *)drawTextWithTransform;
     gTextCoordTransformHook = coordTransform;
     if (coordTransform == 0) {
         layoutFunc = (void *)fn_80231D84;
