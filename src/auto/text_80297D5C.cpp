@@ -1712,7 +1712,7 @@ extern float lbl_8056460C; /* 2.0f */
     *(float *)((char *)slots + (int)slotIndex * 0x2C + 0x24) = onePointZero;
 }
 
-extern "C" void markBoostFireSlotActive(void *slots, void *slotIndex) {
+/* Set the +0x28 active flag of one 0x2C-byte slot in the boost-fire animation slot table. */ extern "C" void markBoostFireSlotActive(void *slots, void *slotIndex) {
     /* Set the +0x28 active flag of one 0x2C-byte slot in the global animation table. */
     *(unsigned char *)((char *)slots + (int)slotIndex * 0x2C + 0x28) = 1u;
 }
