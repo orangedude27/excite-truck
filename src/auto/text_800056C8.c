@@ -726,8 +726,8 @@ s32 fn_80006244(void) {
     return 0;
 }
 
+/* No-op handler stub: always reports success (zero), like the adjacent ARCClose stub. */
 s32 noopSuccessStub(void) {
-    /* No-op stub that always reports success (zero), like fn_80006244 above. */
     return 0;
 }
 
