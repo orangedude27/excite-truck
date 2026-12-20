@@ -57,7 +57,7 @@ typedef struct {
 } VtblObject;
 
 extern s32 deletePooledUiObjectWhenDeleting(s32, s32);
-extern char lbl_80490710[];
+extern char sPooledUiObjectArray[];
 extern void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_8055EF94;
 extern s32 lbl_8055EF74;
@@ -85,9 +85,9 @@ extern s32 fn_80128668(void);
 }
 
 #pragma scheduling invalid_target
-/* Delete the array at lbl_80490710: 16 elements of 24 bytes each, using the deleting destructor deletePooledUiObjectWhenDeleting. */
+/* Delete the array at sPooledUiObjectArray: 16 elements of 24 bytes each, using the deleting destructor deletePooledUiObjectWhenDeleting. */
 void fn_80215EA8(void) {
-    __array_delete(lbl_80490710, deletePooledUiObjectWhenDeleting, 0x18, 0x10);
+    __array_delete(sPooledUiObjectArray, deletePooledUiObjectWhenDeleting, 0x18, 0x10);
 }
 #pragma scheduling on
 /* Deleting destructor for a pooled UI object: frees the object via the mode-3 pool allocator (fn_80128668) when it is non-null; returns it unchanged. */ s32 deletePooledUiObjectWhenDeleting(s32 object, s32 count) {
