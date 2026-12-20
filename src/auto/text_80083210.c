@@ -9357,7 +9357,7 @@ void btm_reset_complete(void) {
     ((void (*)(u8, void *, u8))BTM_SetPinType)(btmControlBlock[0x20], btmControlBlock + 0x22, btmControlBlock[0x21]);
 }
 
-void fn_8008C04C(s16);
+void setL2cNumAclBuffers(s16);
 s32 btsnd_hcic_inq_cancel_8008576C(void);
 s32 btsnd_hcic_inq_cancel_80085850(void);
 #pragma scheduling on
@@ -9389,7 +9389,7 @@ void btm_read_hci_buf_size_complete(UINT8 *params, UINT16 evt_len) {
         numLow = params[4];
         aclNumPackets = numLow + (numHigh << 8);
         *(UINT16 *)(base + 0x7E) = packetSize;
-        ((void (*)(UINT16))fn_8008C04C)(aclNumPackets);
+        ((void (*)(UINT16))setL2cNumAclBuffers)(aclNumPackets);
         btsnd_hcic_set_host_buf_size(0x69B, 0x1E, 0x14, 0xA);
     }
     btm_cb_dev_state = 3;
@@ -20090,7 +20090,7 @@ void l2c_link_process_num_completed_pkts(u8 *p, u16 evt_len) {
 }
 
 /* Set l2cb's ACL buffer count (+2) and its matching transmit window (+4) to the controller's buffer count. */
-void fn_8008C04C(s16 numAclBuffers) {
+void setL2cNumAclBuffers(s16 numAclBuffers) {
     *(s16 *)(l2cbControlBlock + 2) = numAclBuffers;
     *(s16 *)(l2cbControlBlock + 4) = numAclBuffers;
 }

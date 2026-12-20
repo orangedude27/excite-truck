@@ -2228,7 +2228,7 @@ extern u8 btmIsDeviceUp(void);
 
 extern void l2cu_device_reset(void);
 
-void fn_8008C04C(s16);
+void setL2cNumAclBuffers(s16);
 s32 btsnd_hcic_inq_cancel_8008576C(void);
 s32 btsnd_hcic_inq_cancel_80085850(void);
 #pragma scheduling on
@@ -3378,7 +3378,7 @@ extern void l2c_link_adjust_allocation(void);
 extern void l2c_link_process_num_completed_pkts(u8 *p, u16 evt_len);
 
 
-extern void fn_8008C04C(s16 numAclBuffers);
+extern void setL2cNumAclBuffers(s16 numAclBuffers);
 
 
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf);

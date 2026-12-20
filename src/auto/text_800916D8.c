@@ -2094,7 +2094,7 @@ void BTM_SendHciReset_dup(void (*p_cb)(void)) {
 
 extern void l2cu_device_reset(void);
 
-void fn_8008C04C(s16);
+void setL2cNumAclBuffers(s16);
 s32 btsnd_hcic_inq_cancel_8008576C(void);
 s32 btsnd_hcic_inq_cancel_80085850(void);
 #pragma scheduling on
