@@ -2100,10 +2100,10 @@ extern "C" int strcmp(const char *, const char *);
 
 #pragma dont_inline reset
 
-/* Return the int bound to this object at +0x264, or 0 when no value is bound. */
+/* Return the int at the state pointer bound at +0x264 (see constructDynamicTextWidget), or 0 when none is bound. */
 extern "C" s32 getBoundStateValue(void *widget) {
-    s32 *valuePtr = *(s32 **)((u8 *)widget + 0x264);
-    if (valuePtr != 0) return *valuePtr;
+    s32 *statePtr = *(s32 **)((u8 *)widget + 0x264);
+    if (statePtr != 0) return *statePtr;
     return 0;
 }
 
