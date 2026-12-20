@@ -17,7 +17,7 @@ typedef s32 (*UnkFunc)(s32);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern s32 gDebugViewMode;
-extern float lbl_8055FA18;
+extern float gDebugTextureRefreshTimer;
 extern s32 gSelectedBrush;
 extern u8 lbl_8055FA58;
 extern s32 fn_80204054(void *, s32, s32, void *, s32, s32);
@@ -372,13 +372,13 @@ extern s32 parseObjectPropertyInt();
 void fn_802B5EE8(void)
 {
   register s32 v = gDebugViewMode + 1;
-  lbl_8055FA18 = kInvalidRefSeconds;
+  gDebugTextureRefreshTimer = kInvalidRefSeconds;
   v %= 4;
   gDebugViewMode = v & 0xFFFF;
   *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0;
 }
 extern s32 gDebugViewMode;
-extern float lbl_8055FA18;
+extern float gDebugTextureRefreshTimer;
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern s32 setHeapVerboseFlag(void);
 extern s32 clearHeapVerboseFlag(void);
@@ -931,7 +931,7 @@ s32 getDebugTextureFolder(s32 viewMode) {
 #undef kEmptyPath
 }
 #pragma pop
-extern float lbl_8055FA18;
+extern float gDebugTextureRefreshTimer;
 extern s32 getDebugTextureFolder(s32);
 extern void *loadSimpleTga(void *);
 extern void freeSimpleTgaBuffer(void);
@@ -977,14 +977,14 @@ void fn_802B6AC0(void) {
     char c2;
     val = KERNEL_GetTimeMs();
     seconds = (float)val / gMsPerSecond;
-    below = seconds - *(float *)((u8 *)&lbl_8055FA18 + 4) < lbl_8055FA18;
+    below = seconds - *(float *)((u8 *)&gDebugTextureRefreshTimer + 4) < gDebugTextureRefreshTimer;
     if (below)
         return;
     val = KERNEL_GetTimeMs();
     zero = 0;
     seconds = (float)val / gMsPerSecond;
     (state = (s32 *)&lbl_804BE7D8)[1] = 0;
-    *(float *)((u8 *)&lbl_8055FA18) = seconds;
+    *(float *)((u8 *)&gDebugTextureRefreshTimer) = seconds;
     mode = getDebugTextureFolder(gDebugViewMode);
     ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, mode);
     result = FileFindFirst(scratch.imageBuffer, scratch.path, 0x20);

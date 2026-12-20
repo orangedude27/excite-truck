@@ -39,7 +39,7 @@ __declspec(section ".sdata") extern int sRenderStateWord1;
 extern unsigned char lbl_804BE7B8[];
 __declspec(section ".sdata") extern float sRefSeconds[];
 __declspec(section ".sdata") extern float gBrushRefreshWindow[];
-__declspec(section ".sdata") extern float lbl_8055FA18[];
+__declspec(section ".sdata") extern float gDebugTextureRefreshTimer[];
 __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 __declspec(section ".sdata") extern float kInvalidRefSeconds;
 __declspec(section ".sdata") extern float lbl_80564C88;
@@ -61,8 +61,8 @@ void initRenderGlobals(void) {
     sRefSeconds[1] = 2.0f;
     gBrushRefreshWindow[0] = -100.0f;
     gBrushRefreshWindow[1] = 2.0f;
-    lbl_8055FA18[0] = -100.0f;
-    lbl_8055FA18[1] = 5.0f;
+    gDebugTextureRefreshTimer[0] = -100.0f;
+    gDebugTextureRefreshTimer[1] = 5.0f;
     gTerrainRebuildTimer[0] = -100.0f;
     gTerrainRebuildTimer[1] = 0.05f;
 
