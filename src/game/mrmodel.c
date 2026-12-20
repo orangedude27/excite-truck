@@ -810,7 +810,7 @@ extern char lbl_8034B2BC[];
 extern void mrRelocateTablePtr(s32 *, s32);
 extern void mrRelocateResourcePtr(s32 *, s32);
 extern void mrModelRelocateEmbeddedPtr(s32 *, s32);
-extern void fn_802C6B14(s32 *, s32);
+extern void mrRelocateSubtablePtr(s32 *, s32);
 extern void mrRelocateResourcePtrAlt(s32 *, s32);
 #pragma opt_lifetimes off
 void mrModelFixupResource(void *arg0, int arg1)
@@ -1110,7 +1110,7 @@ void mrModelFixupResource(void *arg0, int arg1)
     q = *((unsigned char **) r);
     SW4(q, 0);
     SW4(q, 4);
-    fn_802C6B14((s32 *) (q + 4), (s32) arg0);
+    mrRelocateSubtablePtr((s32 *) (q + 4), (s32) arg0);
     for (k = 0; k < (*((int *) q)); k++)
     {
       unsigned char *r2 = (unsigned char *) ((*((u32 *) (q + 4))) + (k * 4));
@@ -1171,7 +1171,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
     }
 }
 
-/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6B14(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocateSubtablePtr(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 ptr = *value;
     if (ptr != 0) {
