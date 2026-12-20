@@ -2464,16 +2464,16 @@ extern "C" void *getLastLayoutName(void) {
 
 #pragma dont_inline on
 /* No-op hook in the sound result-callback path; kept out of line for callers such as fn_802152CC. */
-extern "C" void fn_802152C8(void) {
+extern "C" void noopResultHook(void) {
 }
 #pragma dont_inline reset
 
 extern "C" s32 baseWidgetOnMessage(void *, s32);
 #pragma dont_inline on
-extern "C" void fn_802152C8(void);
+extern "C" void noopResultHook(void);
 #pragma dont_inline reset
 extern "C" s32 fn_802152CC(void) {
-#define NoopHook fn_802152C8
+#define NoopHook noopResultHook
     /* Default result callback: invoke the no-op hook, then report that no result is available (0). */
     NoopHook();
     return 0;
