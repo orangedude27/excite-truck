@@ -2016,7 +2016,7 @@ extern "C" void initResultsOverlay(void *self) {
 /* Constant predicate/callback used by the game-setting code: always returns 1 (true). */
 u32 fn_80007B84(void) { return 1; }
 
-s32 fn_80007B8C(void) {
+s32 queueCameraMode32(void) {
     /* Queue a one-shot override of game-setting value 0x20 for all four players (-1). */
     return queuePlayerGameOverride(0x20, -1);
 }
