@@ -1824,7 +1824,7 @@ void fn_801C7374(void) {
     setDebugTextEntryActive(0);
 }
 
-void fn_801C737C(void) {
+void showEntryListPanel(void) {
 #define sEntryListShown lbl_8055E839
     /* Show the debug timeline entry-list panel. */
     sEntryListShown = 1;
@@ -2668,7 +2668,7 @@ void fn_801C855C(void)
   items[6].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x0)));
   items[7].name = (void *) (base + 0x634);
-  items[7].callback = (void *) fn_801C737C;
+  items[7].callback = (void *) showEntryListPanel;
   items[7].flags = 0x0;
   items[7].id = 0xb;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x0)));
