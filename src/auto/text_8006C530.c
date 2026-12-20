@@ -29377,6 +29377,10 @@ s32 WriteUARTN(char *msg, u32 n) {
 extern u16 lbl_80394680[];
 extern u16 lbl_803946A0[];
 extern u32 lbl_80393628[];
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_8006CAA8(u32 event, u8 *data) {
     u8 *base = wudCB;
     u8 *strings = lbl_80313E90;
