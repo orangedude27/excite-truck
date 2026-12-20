@@ -176,9 +176,7 @@ float Anim_GetRelativeStartTime(void *segment, void *root, float *baseTime) {
 
 void clearAnimViewerTable(void) {
     /* Reset the loaded-animation count to zero, emptying the animation table. */
-#define sAnimCount sAnimViewerCount
-    sAnimCount = 0;
-#undef sAnimCount
+    sAnimViewerCount = 0;
 }
 
 __declspec(section ".sdata") extern char lbl_8055CCC0[], lbl_8055CCC8[], lbl_8055CCD0[], lbl_8055CCD8[], lbl_8055CCE0[], lbl_8055CCE8[], lbl_8055CCF0[];
@@ -661,7 +659,9 @@ void fn_802AD414(void *arg0, float farg0)
         int *p = *((int **) (record + 4));
         if (p)
         {
-          *p = *((int *) (((char *) entry) + 0x34));
+          int temp;
+          temp = *((int *) (((char *) entry) + 0x34));
+          *p = temp;
         }
         break;
       }
