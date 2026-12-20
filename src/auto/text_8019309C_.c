@@ -19,7 +19,7 @@ extern void transformPointToVehicleLocal(void *, void *);
     extern float randFloatInRange(int, float, float);
     extern void destroySubobject(void *, int);
     extern int gInitDriverCount;
-    extern float sCurrentGameTime, gLevelMin, gLevelMax, lbl_80562148, lbl_80562204, lbl_805621E4;
+    extern float sCurrentGameTime, gLevelMin, gLevelMax, lbl_80562148, sSteerRateDecay, lbl_805621E4;
 extern const float lbl_80562208;
 
       extern void computeAIDriverTargetPoint(AIDriver *, float *, float);
@@ -1820,10 +1820,10 @@ extern void transformPointToVehicleLocal(void *, void *);
 extern double mslSqrt(float);
 extern float gLevelMax;
 extern float lbl_80562148;
-extern float lbl_80562204;
+extern float sSteerRateDecay;
 /* Damp the controller's forward velocity (+0x248) by a fixed traction factor
- * (lbl_80562204 ~= 0.9409). */
-void decaySteerRate(void *controller) { *(float *)((unsigned char *)controller+0x248) *= lbl_80562204; }
+ * (sSteerRateDecay ~= 0.9409). */
+void decaySteerRate(void *controller) { *(float *)((unsigned char *)controller+0x248) *= sSteerRateDecay; }
 
 extern char lbl_803332D8[];
 extern float lbl_805621A0;
@@ -4212,7 +4212,7 @@ extern void updateAiTuningBlend(void *);
 extern void fn_80195654(void *, void *);
 extern void transformPointToVehicleLocal(void *, void *);
 extern double mslSqrt(float);
-extern float sCurrentGameTime, gLevelMin, gLevelMax, lbl_80562148, lbl_80562204;
+extern float sCurrentGameTime, gLevelMin, gLevelMax, lbl_80562148, sSteerRateDecay;
 #pragma cplusplus on
 struct Dummy_8019684C {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
