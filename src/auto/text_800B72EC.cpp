@@ -10116,7 +10116,7 @@ extern "C" void drawHomeButtonOverlay(void) {
 }
 
 // Returns the status/setting byte at offset 0x88 of the Home Button (HBM) manager singleton.
-extern "C" u8 homeButtonGetStatusByte(void) {
+/* Returns the status byte at offset 0x88 of the nw4hbm::homebutton::HomeButton manager singleton (gHomeButton); set to 1 by the pane-0xF5 handler, cleared when the menu opens, and logged by HomeMenu_processRequest before the reboot/shutdown decision. */ extern "C" u8 homeButtonGetStatusByte(void) {
     return *(u8 *)((char *)gHomeButton + 0x88);
 }
 
