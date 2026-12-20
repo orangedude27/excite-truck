@@ -2165,7 +2165,7 @@ void fn_8007403C(void) {
 }
 
 /* Deregister the BTA DM power-manager status callback (mask 4 = BTM_PM_DEREG); the pm-id slot is bta_dm_cb + 0x95. */
-void btaDmPmDeregister(void) {
+/* Deregister the BTA DM power-manager status callback (mask 4 = BTM_PM_DEREG); the pm-id slot is btaDmControlBlock + 0x95. */ void btaDmPmDeregister(void) {
     BTM_PmRegister(4, btaDmControlBlock + 0x95, 0);
 }
 
