@@ -1356,7 +1356,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern float getGroundHeightAndNormal(void *, float, float);
     extern float dotVec2(void *, void *);
     extern float remapRange(float,float,float,float,float);
-    extern void fn_802BAA50(void *);
+    extern void rotateVector2D90(void *);
     extern void fn_802BA848(void *,void *,void *,void *);
     extern float lbl_80564CDC, lbl_80564CC4, lbl_80564CD8;
     extern float lbl_80564CE0, lbl_80564CE4, lbl_80564CE8, lbl_80564CCC;
@@ -1381,7 +1381,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     normalizeVector2(e);
     scaleVector2(b,e,d[1]);
     scaleVector2(c,e,d[0]);
-    fn_802BAA50(c);
+    rotateVector2D90(c);
     addScaledVec2(a,arg1,c,lbl_80564CDC);
     fn_801602B0(f);
     addScaledVec2(f,arg1,b,lbl_80564CC4);
@@ -1511,7 +1511,7 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
 #pragma cplusplus reset
 #pragma pop
 
-void fn_802BAA50(void *vec) {
+void rotateVector2D90(void *vec) {
     /* Rotate a 2D float vector 90 degrees in place: (x, y) becomes (y, -x). */
     float x = *(float *)vec;
     float y = *((float *)vec + 1);
