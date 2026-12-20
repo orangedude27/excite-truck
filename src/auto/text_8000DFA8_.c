@@ -1994,7 +1994,7 @@ f32 getLayoutRegionTop(s32 regionId) {
     return gLayoutRegionTops[regionId][4];
 }
 
-f32 getLayoutRegionSplitTop(s32 regionId) {
+/* Second stored top of layout region regionId (the [region][5] column of gLayoutRegionTops), used to blend split-screen layout vertically. */ f32 getLayoutRegionSplitTop(s32 regionId) {
     /* Second stored top of layout region regionId (the [region][5] column of gLayoutRegionTops), used to blend split-screen layout vertically. */
     return gLayoutRegionTops[regionId][5];
 }
