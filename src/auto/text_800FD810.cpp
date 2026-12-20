@@ -2292,7 +2292,7 @@ extern "C" int fn_800FD8B8(void *player) {
 }
 
 /* Return nonzero when the StrmPlayer has an active/prepared stream set up (its flag at +0x48). */
-extern "C" int fn_800FD8F4(void* player) {
+extern "C" int isStrmPlayerActive(void* player) {
     return *((unsigned char*)player + 0x48) != 0;
 }
 
