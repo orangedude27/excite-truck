@@ -99,7 +99,7 @@ extern void loadControlBinding(void *, const char *, int);
 extern void saveControlBindingByName(int, int, int);
 extern void findInputBindingByName(void *, const char *);
 extern int sprintf(char *, const char *, ...);
-/* One of a driver's 42 input bindings (object +0x6C).  fn_8017F718 fills one
+/* One of a driver's 42 input bindings (object +0x6C).  resetDriverBindings fills one
  * from the player's options by control name ("steer_left", "throttle", ...);
  * the input layer (getInputValue and friends) reads it back: `type` says how the
  * value is produced, `value` selects a 0x64-byte control record and `axis` the
@@ -126,7 +126,7 @@ enum DriverControl {
     CTRL_E_BRAKE     /* 7 the hand brake axis */
 };
 
-/* The response levels fn_8017F718 registers with the level system (object
+/* The response levels resetDriverBindings registers with the level system (object
  * +0x02C) under those names, so the options can tune them per driver. */
 enum DriverLevel {
     LEVEL_STEER_DEAD_SPOT,    /* "steer_dead_spot" */
@@ -140,7 +140,7 @@ enum DriverLevel {
     LEVEL_BRAKE_SPEED         /* "brake_speed" */
 };
 
-/* The slot[] bindings, in the order fn_8017F718 resolves them from the
+/* The slot[] bindings, in the order resetDriverBindings resolves them from the
  * options.  The gaps are the bindings this file's update does not read. */
 enum DriverBinding {
     BIND_STEER_LEFT,        /* "steer_left" */
@@ -178,7 +178,7 @@ enum DriverBinding {
 /* The per-player "DriverInterface" object (the name it is heap-allocated
  * under, lbl_80331E68): one per driver index, created on demand by
  * getOrCreateDriverInterface and kept in driverInterfaces[].  Its vtable is lbl_80331E78
- * (fn_80181428 is the base constructor).  fn_8017F718 fills one from the
+ * (fn_80181428 is the base constructor).  resetDriverBindings fills one from the
  * player's options - the bindings, the response levels and the option bytes
  * below - and PhysDriverUpdate (updateDriverControls) turns those bindings into the
  * control values each frame.  Only the fields this file's code touches are
@@ -231,7 +231,7 @@ extern f32 clampFloat(f32, f32, f32);
 extern s32 getSceneFrameCount(void);
 extern void updateRumbleParameters(void *);
 float absFloat(float);
-extern void fn_8017F718(void *);
+extern void resetDriverBindings(void *);
 extern void updatePointerState(s32);
 extern f32 getInputValue(void *);
 extern int isControlValuePressed(void *);
@@ -411,7 +411,7 @@ void updateDriverControls(f32 dt) {
 #define ReadController    copyPadStateRecord   /* snapshot of one controller's status */
 #define SceneFrames       getSceneFrameCount
 #define UpdateDriverSound updateRumbleParameters
-#define ResetDriverLevels fn_8017F718
+#define ResetDriverLevels resetDriverBindings
 #define GetStackHead      __AXGetStackHead_80137CFC
 #define sDrivers          driverInterfaces
 #define sUpdateSuspended  driverUpdateSuspended
@@ -782,7 +782,7 @@ extern float lbl_80561C60;
 float absFloat(float value) { double temp = __fabs(value); return temp; }
 
 #pragma scheduling invalid_target
-void fn_8017F718(void *arg0) {
+void resetDriverBindings(void *arg0) {
     char name[64];
     unsigned char flag;
     int keys1[4];
@@ -1092,7 +1092,7 @@ void physDriverUpdate(f32 dt) {
             }
             if (player->axStackHead != __AXGetStackHead_80137CFC(player->index)) {
                 Abend_Log(lbl_80332280, player->index);
-                fn_8017F718(player);
+                resetDriverBindings(player);
             }
             useAltA = player->pad345[0];
             useAltB = player->pad345[1];
@@ -1673,7 +1673,7 @@ void applyDriverOptions(void) {
 }
 #pragma pop
 /* One of the sound-player slots a DriverInterface owns from 0x6C on;
- * fn_80181418 resets one (its id and its "in use" byte), fn_8017F718 gives
+ * fn_80181418 resets one (its id and its "in use" byte), resetDriverBindings gives
  * each of them a name and the sound it plays. */
 /* The same binding as struct Di718Slot at the top of this file: the layout was
  * written twice in this translation unit, so keep one and alias the tag. */
@@ -1711,7 +1711,7 @@ extern f32 lbl_80561C8C;
 /* Create the DriverInterface of driver index arg0 - once; the four of them
  * live in driverInterfaces[] - and return it, or 0 when the heap has no room.
  * The object itself only gets its identity, its sound id and zeroed player
- * slots here; fn_8017F718 is what names the slots and registers the sounds. */
+ * slots here; resetDriverBindings is what names the slots and registers the sounds. */
 /* Lazily allocate and initialize one driver's DriverInterface (cached in driverInterfaces[]), returning it or 0 if the heap is full. */ s32 getOrCreateDriverInterface(s32 arg0) {
     Unk8017Object **table;
     s32 entry_offset = arg0 * 4;
@@ -1831,7 +1831,7 @@ extern f32 lbl_80561C8C;
                 DRIVER(driver)->flag342 = zero;
                 DRIVER(driver)->flag343 = zero;
                 DRIVER(driver)->flag344 = zero;
-                ((void (*)(void *, f32, f32))fn_8017F718)(driver, one_f, zero_f);
+                ((void (*)(void *, f32, f32))resetDriverBindings)(driver, one_f, zero_f);
             }
         }
         *(Unk8017Object **)((u8 *)table + entry_offset) = driver;
