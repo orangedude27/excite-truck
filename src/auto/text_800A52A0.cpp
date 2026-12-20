@@ -3066,11 +3066,11 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
 #pragma dont_inline reset
 /* Stores the page-cache settings on a VFiPFVolume: cacheObject (+0x162C),
    cacheBuffer (+0x1638), cachePages (+0x1628) and cacheExtra (+0x162A). */
-extern "C" void vfSetVolumeCacheSettings(void *volume, s32 cacheObject, s32 cacheBuffer, s16 cachePages, s16 cacheExtra) {
-    *(s32 *)((u8 *)volume + 0x162C) = cacheObject;
-    *(s32 *)((u8 *)volume + 0x1638) = cacheBuffer;
-    *(s16 *)((u8 *)volume + 0x1628) = cachePages;
-    *(s16 *)((u8 *)volume + 0x162A) = cacheExtra;
+/* Stores cache object/buffer pointers and page counts on a VFiPFVolume. */ extern "C" void vfSetVolumeCacheSettings(void *p_volume, s32 cacheObject, s32 cacheBuffer, s16 cachePages, s16 cacheExtra) {
+    *(s32 *)((u8 *)p_volume + 0x162C) = cacheObject;
+    *(s32 *)((u8 *)p_volume + 0x1638) = cacheBuffer;
+    *(s16 *)((u8 *)p_volume + 0x1628) = cachePages;
+    *(s16 *)((u8 *)p_volume + 0x162A) = cacheExtra;
 }
 
 extern "C" void fn_800A8BA8(void *volume, s32 cacheSectors) {
