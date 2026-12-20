@@ -36,7 +36,7 @@ extern void fn_80128668(void *);
     return self;
 }
 
-/* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/addEntry/fn_801D0C84: zero the entry count and its companion counter sEntryCapacity. Called once while initializing the physics module. */
+/* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/addEntry/removeEntryByValue: zero the entry count and its companion counter sEntryCapacity. Called once while initializing the physics module. */
 /* Resets the global entry registry: clears the live entry count and its capacity counter. */ void resetEntryRegistry(void) {
     sEntryCount = 0;
     sEntryCapacity = 0;
@@ -68,7 +68,7 @@ void fn_801D0BF4(void) {
     sEntryTable[sEntryCount].value = object;
     sEntryCount++;
 }
-void fn_801D0C84(unsigned int arg0)
+void removeEntryByValue(unsigned int arg0)
 {
   int i;
   int count;

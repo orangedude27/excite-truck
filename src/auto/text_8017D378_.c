@@ -294,7 +294,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
        and three owned subobjects (deleting them via vtable slot 2 with flag 1),
        runs the base destructor, and optionally frees this object. */
     extern char sBallBodyVtable[];
-    extern void fn_801D0C84(void *);
+    extern void removeEntryByValue(void *);
     extern void fn_80179EE8(void *, int);
     extern void fn_80128668(void *);
     class Base0 {
@@ -312,7 +312,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
     if (body != 0) {
         *(void **)body = sBallBodyVtable;
         *(void **)((char *)body + 0x1EC) = sBallBodyVtable + 0x54;
-        fn_801D0C84((Base1 *)(Derived *)body);
+        removeEntryByValue((Base1 *)(Derived *)body);
         subobject = *(void **)((char *)body + 0x220);
         if (subobject != 0) {
             if (subobject != 0) ((VObj_8017D93C *)subobject)->d0(1);
