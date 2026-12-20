@@ -2406,8 +2406,8 @@ void fn_8018A088(void) {
 }
 
 /* Reset this object's float field at +0x26D8 to the shared zero value held in sCurrentGameTime. */
-void stampCarGameTime(void *object) {
-    *(float *)((unsigned char *)object + 0x26d8) = sCurrentGameTime;
+/* Stamp a car object's game-time field (+0x26D8) with the current game clock sCurrentGameTime. */ void stampCarGameTime(void *car) {
+    *(float *)((unsigned char *)car + 0x26d8) = sCurrentGameTime;
 }
 
 #pragma push
