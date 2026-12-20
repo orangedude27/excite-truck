@@ -83,10 +83,9 @@ void loadModeResourcesThunk(int modeId) {
 }
 
 extern int currentGameMode;
-void* getGameMode(void) {
-    /* Return the current game mode id held in currentGameMode (used by callers as
-     * prev/current mode and passed to lookupModeInfoEntry to look up mode info). */
-    return (void*)currentGameMode;
+/* Return the current game mode id (callers feed it to lookupModeInfoEntry as prev/current mode). */
+int getGameMode(void) {
+    return currentGameMode;
 }
 
 extern void *eveCount;
