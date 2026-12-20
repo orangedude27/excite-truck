@@ -26,7 +26,7 @@ extern f32 lbl_80562A08;
 
 #define STAT_HANDLER_LAYOUT_MOVED_UP
 /* The award stat handler kept in sStatHandler (its heap name strings at
- * lbl_80337AC8 read "StatHandler::Create: ..." and "award_int"/"award_real").
+ * sStatHandlerStrings read "StatHandler::Create: ..." and "award_int"/"award_real").
  * createStatHandler allocates the 0x618 bytes, resetStatHandler initialises them and
  * resetAwardHandler resets them between races.  Only the fields the functions in this
  * file reach are named; the node pool at 0x44 holds the 0x14-byte stat nodes the
@@ -373,7 +373,7 @@ int awardStatMatches(int *statSlot, int statType) {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern char lbl_80337AC8[];
+extern char sStatHandlerStrings[];
 extern char lbl_80338010[];
 extern void *operatorNew(s32, void *);
 extern s32 getContestSlotCount(void);
@@ -404,7 +404,7 @@ void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
     mode = arg0 & 0x300;
     c.arg1 = arg1;
     c.arg0 = arg0;
-    c.base = lbl_80337AC8;
+    c.base = sStatHandlerStrings;
 
     switch (mode) {
     default:
@@ -563,7 +563,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
     extern char lbl_8055AB34[4];
     extern void *getContestRecordEntry(s32, s32, s32);
     extern f32 s_floatEpsilon[];
-    char *strings = lbl_80337AC8;
+    char *strings = sStatHandlerStrings;
     u8 *obj = (u8 *)arg0;
     s32 *key = (s32 *)arg1;
     s32 sp8[9];
@@ -745,7 +745,7 @@ void createStatHandler(void) {
     void **slot;
     void *field;
 
-    strings = lbl_80337AC8;
+    strings = sStatHandlerStrings;
     object = operatorNew(0x618, strings + 0x190);
     if (object != 0) {
         initInlinePtrVec7((char *)object + 0x18);
@@ -1729,7 +1729,7 @@ void fn_801CD970(int arg0) {
     DataB local1; DataA local0;
     char out2[0x10]; s32 choices[3]; char out1[0x40]; char vec[0x14];
     s32 index, zero, active;
-    strings = lbl_80337AC8;
+    strings = sStatHandlerStrings;
     if (statManagerIsUnavailable() != 0) return;
     manager = (StatHandler *)sStatHandler;
     if (*(s32 *)((char *)manager + 0x40) == 0) return;
@@ -1837,7 +1837,7 @@ void initStatManagerBlock(void) {
 
 #pragma dont_inline on
 void initStatBlockFields(s32 arg0) {
-    extern char lbl_80337AC8[];
+    extern char sStatHandlerStrings[];
     extern char lbl_8055AB30[4];
     extern char lbl_8055AB3C[4];
     extern char lbl_8055AB40[4];
@@ -1857,7 +1857,7 @@ void initStatBlockFields(s32 arg0) {
     f32 *p;
     f32 one;
     f32 zero;
-    base = lbl_80337AC8;
+    base = sStatHandlerStrings;
     tmp = operatorNew(8, (void *)(base + 0x348));
     if (tmp != 0) tmp = (void *)((void *(*)(void *, s32))createAnimList)(tmp, 0x10);
     *(void **)((char *)arg0 + 8) = tmp;
