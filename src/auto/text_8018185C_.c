@@ -38,7 +38,7 @@ static inline void MultVecT_inl(const float *m, const float *src, float *dst) {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern void fn_801BEB30();
 // split_file divides it into the game's real files (file_status shows its range).
-extern signed char lbl_8055E4F8;
+extern signed char sSharedVectorInitFlag;
 extern unsigned char lbl_8055A3B5;
 extern int lbl_8055A3A4, lbl_8055A3A8, lbl_8055E4F0;
 extern float lbl_8055E4D8, lbl_8055E4E8;
@@ -3019,10 +3019,10 @@ f32 fn_8018AE54(void) {
 }
 
 /* Returns the shared vector at sSharedDefaultVector, marking the one-time init flag
- * lbl_8055E4F8 on first use. */
+ * sSharedVectorInitFlag on first use. */
 char *getSharedDefaultVector(void) {
-    if (lbl_8055E4F8 == 0) {
-        lbl_8055E4F8 = 1;
+    if (sSharedVectorInitFlag == 0) {
+        sSharedVectorInitFlag = 1;
     }
     return sSharedDefaultVector;
 }
