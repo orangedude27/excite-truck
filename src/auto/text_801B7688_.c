@@ -424,8 +424,8 @@ void fn_801B8040(int obj, int source, float offset) {
 }
 
 #pragma dont_inline applyPathSample
+/* Position `obj` from `source` through the mode-0 (wrapping) path sampler; final angle 0.0f. */
 void applyPathSampleMode0(int obj, int source, float offset, float interp) {
-    /* Position `obj` from `source` via the first (mode-0) interpolation path; the final angle is 0.0f. */
     applyPathSample(obj, source, 0, offset, interp, lbl_80562708);
 }
 
