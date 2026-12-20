@@ -262,12 +262,10 @@ extern void Abend_Log(const char *, ...);
 extern void releaseArtSet(void *);
 #pragma scheduling invalid_target
 void checkArtListNotStarted(void) {
-    /* Abort with "gArt started twice" if the art-resource tracking list is
-     * already non-empty, i.e. gArt was initialized more than once. */
-    #define ART_TRACKER sArtList
-    if (ART_TRACKER != 0)
+    /* Abort with the "gArt started twice" panic if the art-resource
+     * tracking list is already non-empty, i.e. gArt was initialized twice. */
+    if (sArtList != 0)
         Abend_Panic(gArtStartedTwicePanicMsg);
-    #undef ART_TRACKER
 }
 #pragma scheduling on
 /* Flush the remaining art-resource list, logging each removal and freeing the entries. */ void releaseAllArt(void) {
