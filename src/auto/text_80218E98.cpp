@@ -8352,7 +8352,7 @@ extern "C" s32 selectNextMenuEntry(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
 extern "C" void moveScrollListTargets(void *, s32);
 extern "C" s32 fn_8022DBE8(void *);
-extern "C" s32 fn_8022DBFC(void *);
+extern "C" s32 advanceSelectorIndex(void *);
 extern "C" s32 fn_8022DC20(void *);
 /* Handles the scroll list widget's menu messages: only while its linked state
  * object is this instance (or none is linked).  LEFT/RIGHT step the menu group's
@@ -8380,7 +8380,7 @@ extern "C" s32 handleScrollListMessage(void *self, s32 message) {
         selectPreviousMenuEntry(*(s32 *)((u8 *)self + 0x2C));
         return 1;
     case MENU_KEY_DOWN:
-        fn_8022DBFC(list->rowTable);
+        advanceSelectorIndex(list->rowTable);
         moveScrollListTargets(self, -1);
         list->scrollDir = 2;
         list->scrollStart = activeTime();
