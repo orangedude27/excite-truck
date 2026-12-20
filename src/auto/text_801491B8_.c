@@ -1127,7 +1127,7 @@ s32 fn_8014ADD0(void *arg0) {
 
 extern f32 sCurrentGameTime;
 /* Stamp the node's timestamp field (+0x10) with the current game time. */
-void stampNodeTimestamp(void *node) {
+/* Stamp the node's timestamp field (+0x10) with the current game time. */ void stampNodeTimestamp(void *node) {
     *(f32 *)((u8 *)node + 0x10) = sCurrentGameTime;
 }
 
