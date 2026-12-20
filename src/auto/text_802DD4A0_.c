@@ -677,7 +677,7 @@ extern void GXSetZMode(int, int, int);
 extern void GXSetAlphaCompare(int, int, int, int, int);
 #pragma push
 #pragma use_lmw_stmw off
-void setupBlurCopyRenderState(void) {
+/* Set the 2D full-screen render state (viewport, projection, identity position matrix, color channels, single-texture TEV, Z/alpha compare) used before copying the EFB into the split-screen blur texture; restoreDefaultRenderState undoes it. */ void setupBlurCopyRenderState(void) {
     {
         unsigned int desc[8] = {
             9, 2,
