@@ -1874,9 +1874,9 @@ char fn_802CC744(void) {
     return lbl_8055D07D;
 }
 
-int isTextureCacheIdle(void) {
-    char *p = *(char **)gTextureManager;
-    return p == 0 || *(int *)(p + 4) != 0;
+/* Return 1 when the texture manager is absent or its +4 block-list head is non-zero; drawDebugPanel shows the CACHING label while this is 0. */ int isTextureCacheIdle(void) {
+    char *manager = *(char **)gTextureManager;
+    return manager == 0 || *(int *)(manager + 4) != 0;
 }
 extern float lbl_80564F4C;
 extern float lbl_80564F50;
