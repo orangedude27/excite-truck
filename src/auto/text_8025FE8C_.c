@@ -402,8 +402,8 @@ void setSelectorGroupExpanded(void *row) {
     *(u8 *)((u8 *)row + 0x1C) = 0;
 }
 
+/* Clear the dim flag at +0x1D of a selector widget. */
 void clearSelectorGroupDimFlag(void *widget) {
-    /* Clear this selector widget's dim flag at +0x1D. */
     *(u8 *)((u8 *)widget + 0x1D) = 0;
 }
 
