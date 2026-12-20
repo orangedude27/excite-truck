@@ -1347,7 +1347,7 @@ extern const char lbl_802FDAD8[];
 /* Relocate a saved record pointer: add the statistics string archive's base address
  * (the first field of the descriptor pointed to by gStatArchiveDesc) to an archive-relative
  * offset. Used as the apply callback by applyTransformToStatRecords; inverse of statPointerToArchiveOffset. */
-s32 statOffsetToArchivePointer(s32 offset) {
+/* Relocate a saved record pointer: add the statistics string archive base (first field of *gStatArchiveDesc) to an archive-relative offset. */ s32 statOffsetToArchivePointer(s32 offset) {
     return offset + *gStatArchiveDesc;
 }
 
