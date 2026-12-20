@@ -21476,7 +21476,7 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
     }
 }
 
-extern "C" void fn_800D1548(void *controller) {
+extern "C" void isRemoteSpkChannelEnabledForController(void *controller) {
     /* Tail-call the remote-speaker channel-active check for this controller slot
      * (speaker base at +0x24, channel index at +0); the result is returned to the caller. */
     isRemoteSpkChannelEnabled(*(void **)((char *)controller + 0x24), *(s32 *)controller);
@@ -24511,7 +24511,7 @@ extern "C" void fn_800CA064(void) {
     s32 index = (s32)(userData >> 16);
     u32 low = userData & 0xFFFF;
     if (WPADiIsSpeakerEnabled((void *)index) == 0 ||
-        ((s32 (*)(void *))fn_800D1548)(*(void **)(base + index * 4 + 0x254)) == 0) {
+        ((s32 (*)(void *))isRemoteSpkChannelEnabledForController)(*(void **)(base + index * 4 + 0x254)) == 0) {
         u32 ticks;
         u32 period;
         base += 0x4D0 + index * 0x30;

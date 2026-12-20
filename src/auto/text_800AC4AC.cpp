@@ -7487,7 +7487,7 @@ extern "C" u8 WPADGetDeviceHandle(s32);
 extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0);
 
 
-extern "C" void fn_800D1548(void *controller);
+extern "C" void isRemoteSpkChannelEnabledForController(void *controller);
 
 
 extern "C" s32 WPADControlMotor(s32, s32);
@@ -8761,7 +8761,7 @@ extern "C" void fn_800CA064(void) {
     s32 index = (s32)(userData >> 16);
     u32 low = userData & 0xFFFF;
     if (WPADiIsSpeakerEnabled((void *)index) == 0 ||
-        ((s32 (*)(void *))fn_800D1548)(*(void **)(base + index * 4 + 0x254)) == 0) {
+        ((s32 (*)(void *))isRemoteSpkChannelEnabledForController)(*(void **)(base + index * 4 + 0x254)) == 0) {
         u32 ticks;
         u32 period;
         base += 0x4D0 + index * 0x30;
