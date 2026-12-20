@@ -104,7 +104,7 @@ void updateProgressMessage(const char *text, float delta) {
 
 /* Advance the progress message: set its text to "ProgressUpdate" (sProgressUpdateText)
    and add 100.0f (sProgressHundred) to its accumulated progress. */
-void advanceProgressMessage(void) {
+/* Advance the progress message: set its text to "ProgressUpdate" and add 100.0 to its accumulated progress. */ void advanceProgressMessage(void) {
     ((void(*)(const char *, float))updateProgressMessage)(sProgressUpdateText, sProgressHundred);
 }
 
