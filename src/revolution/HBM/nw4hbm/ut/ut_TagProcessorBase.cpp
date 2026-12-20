@@ -6,7 +6,7 @@
 namespace nw4hbm {
 namespace ut {
 
-// Trivial base constructor: installs the tag processor vtable; the base owns no state.
+/* Default constructor for TagProcessorBase<T>; the compiler emits the vtable store. */
 template <typename T> TagProcessorBase<T>::TagProcessorBase() {}
 
 // Virtual destructor of the text tag processor; the base class owns no resources.
