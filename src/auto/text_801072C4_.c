@@ -12,7 +12,7 @@ DECL_SECTION(".ctors$00") funcptr_t D_802ED110 = ctorLinkObjectChainTail;
 
 /* Static initializer (installed in .ctors$00): link the registered-object chain
  * node (lbl_8055DEA0) to the chain's leaf object (lbl_8055DEA8). */
-void ctorLinkObjectChainTail(void) {
+/* Static ctor (.ctors$00): links the registered-object chain node lbl_8055DEA0 to the chain's leaf lbl_8055DEA8. */ void ctorLinkObjectChainTail(void) {
 #define sLeafObject lbl_8055DEA8
 #define gpObjectChainNode lbl_8055DEA0
     gpObjectChainNode = (u32)&sLeafObject;
