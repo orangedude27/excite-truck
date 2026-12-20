@@ -4,7 +4,7 @@
 extern char lbl_8055D608[4];
 extern void fn_8000D838(void *record);
 /* Registers this translation unit's static-destructor record by pushing it onto the global destructor chain. */
-void registerGlobalDtorRecord(void) {
+/* .ctors thunk: push this TU's static-destructor record onto the global destructor chain. */ void registerGlobalDtorRecord(void) {
 #define sDtorRecord lbl_8055D608
     fn_8000D838(sDtorRecord);
 #undef sDtorRecord
