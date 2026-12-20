@@ -463,7 +463,7 @@ extern "C" void resetRaceSubsystems(void) {
     drawEffectSystems(drawAllChunkSystems(sceneContext));
 }
 
-s32 getTrackCount(void) {
+/* Return the active object count stored at +0x04 of the global car snapshot pool descriptor (sCarSnapshotPool). */ s32 getTrackCount(void) {
     /* Return the active object count from the global object-pool descriptor (the word at +0x04). */
     return ((s32 *)sCarSnapshotPool)[1];
 }
