@@ -2031,7 +2031,7 @@ s32 fn_80007B8C(void) {
 
 extern u8 resultsOverlayNameStr[];
 /* Returns the "ResultsOverlay" scene name string. */
-void *fn_80007BB0(void) {
+void *getResultsOverlaySceneName(void) {
     #define s_resultsOverlayName resultsOverlayNameStr
     return s_resultsOverlayName;
     #undef s_resultsOverlayName
