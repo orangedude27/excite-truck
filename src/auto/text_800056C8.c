@@ -2061,11 +2061,9 @@ void fn_80007BE8(void) {
 }
 
 extern u8 gKioskDeadDriverOverlayName[];
+/* Return the "KioskDeadDriverOverlay" name string stored in .data. */
 void *getKioskDeadDriverOverlayName(void) {
-    /* Return the "KioskDeadDriverOverlay" name string. */
-    #define s_kioskDeadDriverOverlayName gKioskDeadDriverOverlayName
-    return s_kioskDeadDriverOverlayName;
-    #undef s_kioskDeadDriverOverlayName
+    return gKioskDeadDriverOverlayName;
 }
 
 extern u8 lbl_802FB6D0[];
