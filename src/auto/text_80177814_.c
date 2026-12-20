@@ -26,7 +26,7 @@ extern long operatorNew(long, void *);
 extern long constructNetCar(void);
 extern unsigned char netCarClassName;
 void setTerrainWeight(int arg0, float arg1);
-void fn_801DCEDC(int arg0, float arg1);
+void setTerrainWeightAlt(int arg0, float arg1);
 extern float lbl_804305D4[];
 extern float lbl_80430700[];
 extern float lbl_80561B48;
@@ -129,7 +129,7 @@ long fn_80177988(void) {
         *groundWeights = zeroWeight;
         *heightWeights = zeroWeight;
         setTerrainWeight(i, zeroWeight);
-        fn_801DCEDC(i, lbl_80561B48);
+        setTerrainWeightAlt(i, lbl_80561B48);
         groundWeights++;
         heightWeights++;
     }
@@ -405,7 +405,7 @@ void fn_80177F40(void)
     src = (float *) (base + 0x44);
     for (i = 0; i < 0x4B; i++)
     {
-      fn_801DCEDC(i, scale * ((*src) - (*dst)));
+      setTerrainWeightAlt(i, scale * ((*src) - (*dst)));
       *dst = *src;
       dst++;
       src++;

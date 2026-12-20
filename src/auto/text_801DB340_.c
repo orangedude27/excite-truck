@@ -703,7 +703,7 @@ extern float terrainWeights[];
 extern float lbl_804425DC[];
 /* Store the height-layer weight for an index; getGroundHeight uses it to scale
  * each ground overlay layer's contribution to the sampled terrain height. */
-void fn_801DCEDC(int weightIndex, float weight) {
+void setTerrainWeightAlt(int weightIndex, float weight) {
     lbl_804425DC[weightIndex] = weight;
 }
 
