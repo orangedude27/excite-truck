@@ -4400,7 +4400,7 @@ extern "C" void fn_801D8FD0(void *obj) {
 #pragma cplusplus reset
 
 /* Normalizes the object's +0x4 state/active flag: any non-zero value becomes 1. */
-void fn_801D8FE0(int object) {
+void rearmTimedEffectToReady(int object) {
     if (((int *)object)[1] != 0) {
         ((int *)object)[1] = 1;
     }
