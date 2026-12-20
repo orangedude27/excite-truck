@@ -81,7 +81,7 @@ extern s32 phobNodeCount;
 }
 #pragma scheduling on
 /* Pool-element initializer (passed to constructNewArray): zero the 4-byte element. */
-void initPhobGridCell(s32 *element) {
+/* constructNewArray element initializer for the phob grid: zero each 4-byte cell-list head. */ void initPhobGridCell(s32 *element) {
     *element = 0;
 }
 
