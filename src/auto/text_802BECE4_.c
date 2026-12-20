@@ -20,7 +20,7 @@ extern int createWaterEnvMap(void);
 extern int RegisterTextureByName(void *, int);
 extern char gWaterQuadVTable[];
 extern float lbl_8055FB04, lbl_80564DF0;
-extern void fn_802BEDFC(void);
+extern void loadWaterSettings(void);
 extern int getSceneEntryCount(void);
 extern int createWaterQuad(void);
 extern int isResourceRegistered();
@@ -93,7 +93,7 @@ int parseColorOrDefault(const char *str, int defaultValue) {
 
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_802BEDFC(void) {
+extern "C" void loadWaterSettings(void) {
     class Resource {
     public:
         virtual void *getStyle(const char *);
@@ -321,7 +321,7 @@ void fn_802BF160(void)
 /* Fallback water init: loads water env config, allocates one water_quad per scene entry, logs "water: system is active", and caches the gen_surf.mod model handle (-1 if unavailable). */ void initWaterSystem(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
     int i;
-    fn_802BEDFC();
+    loadWaterSettings();
     sWaterQuadCount = getSceneEntryCount();
     for (i = 0; i < sWaterQuadCount; i++) {
         s_waterQuadTable[i] = (void *)createWaterQuad();
