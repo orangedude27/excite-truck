@@ -8435,11 +8435,11 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802266B0(void *self, 
     addWidgetNotifyData(widget, 1, entry, 4);
 }
 
-extern "C" void updateTrackedIdFromCache(void *self) {
+/* Update the id this widget tracks (+0x264) to its cached value (+0x260). */ extern "C" void updateTrackedIdFromCache(void *widget) {
     /* Update the id this object tracks (+0x264) to its cached value (+0x260). */
-    s32 value = *(s32 *)((u8 *)self + 0x260);
-    s32 *tracked = *(s32 **)((u8 *)self + 0x264);
-    *tracked = value;
+    s32 cachedId = *(s32 *)((u8 *)widget + 0x260);
+    s32 *idSlot = *(s32 **)((u8 *)widget + 0x264);
+    *idSlot = cachedId;
 }
 
 /* If this grid-menu widget is active (+0x18) and its optional confirm callback (+0x258) allows the value at +0x25C, request a fade with that value. */ extern "C" void requestGridWidgetFade(void *self) {
