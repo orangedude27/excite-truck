@@ -512,7 +512,7 @@ extern "C" s32 VFiPFCACHE_WriteData(s32, void *, s32, u16, u32, u32 *, u32);
 extern "C" void vfSetVolumeName(void *, const void *);
 extern "C" s32 getEntryInfoFromPath(void *arg0, s32 arg1, s32 arg2, void *arg3);
 extern "C" s32 getEntryInfo(void *arg0);
-extern "C" s32 fn_800AF574(void *arg0);
+extern "C" s32 vfFinalizeFile(void *arg0);
 extern "C" s32 VFiPFENT_findFreeEntries(void *arg0, u32 arg1, void *arg2, void *arg3, s32 arg4, s32 *arg5);
 extern "C" s32 findVFiPDirectoryEntry(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6, s32 *arg7);
 extern "C" s32 acquireDeviceRequestSlot(void *arg0, s32 arg1, s32 *arg2);
@@ -1816,7 +1816,7 @@ extern "C" s32 VFiPFENT_InitIterator(void *iter, void *scratch, s32 volume, s32 
 
 
 #pragma dont_inline on
-extern "C" s32 fn_800AF574(void *object);
+extern "C" s32 vfFinalizeFile(void *object);
 
 #pragma dont_inline reset
 
@@ -2161,7 +2161,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2);
 extern "C" s32 detachDriveByLetter(s8);
 s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
 extern "C" s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
-extern "C" s32 fn_800AF574(void *);
+extern "C" s32 vfFinalizeFile(void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 vfPathCmpNameUni(s32 name, s32 pattern);
 

@@ -562,7 +562,7 @@ extern "C" s32 VFiPFCACHE_WriteData(s32, void *, s32, u16, u32, u32 *, u32);
 extern "C" void vfSetVolumeName(void *, const void *);
 extern "C" s32 getEntryInfoFromPath(void *arg0, s32 arg1, s32 arg2, void *arg3);
 extern "C" s32 getEntryInfo(void *arg0);
-extern "C" s32 fn_800AF574(void *arg0);
+extern "C" s32 vfFinalizeFile(void *arg0);
 extern "C" s32 VFiPFENT_findFreeEntries(void *arg0, u32 arg1, void *arg2, void *arg3, s32 arg4, s32 *arg5);
 extern "C" s32 findVFiPDirectoryEntry(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6, s32 *arg7);
 extern "C" s32 acquireDeviceRequestSlot(void *arg0, s32 arg1, s32 *arg2);
@@ -3767,7 +3767,7 @@ extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *volumeState) {
     for (dirIndex = 0; dirIndex < 3; dirIndex++) {
         u8 *directory = volumeState + dirIndex * 0x280;
         *(s32 *)(directory + 0xE3C) = 0;
-        fn_800AF574(directory + 0xE44);
+        vfFinalizeFile(directory + 0xE44);
     }
     *(u32 *)(volumeState + 0x15BC) &= ~1U;
     *(u32 *)(volumeState + 0x15DC) &= ~1U;
@@ -7449,7 +7449,7 @@ extern "C" s32 VFiPFENT_InitIterator(void *iter, void *scratch, s32 volume, s32 
 #pragma dont_inline on
 /* Clears the 32-bit field at +0x1C of a VFi PF file-stream or directory object
  * (used by VFiPFFILE/VFiPFDIR_FinalizeAll*) and returns success (0). */
-extern "C" s32 fn_800AF574(void *object) {
+extern "C" s32 vfFinalizeFile(void *object) {
     *(s32 *)((u8 *)object + 0x1C) = 0;
     return 0;
 }
@@ -8811,12 +8811,12 @@ extern "C" s32 VFiPFFILE_p_finfo(void *fileObj, void *info) {
 /* Finalize all open file streams/handles on a VFi PF volume: clear per-stream
  * state, reset stream objects, clear handle-in-use bits, and reset open count. */
 extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume) {
-    extern s32 fn_800AF574(void *);
+    extern s32 vfFinalizeFile(void *);
     u16 streamIndex;
     for (streamIndex = 0; streamIndex < 5; streamIndex++) {
         u8 *stream = volume + streamIndex * 0x29C;
         *(s32 *)(stream + 0x40) = 0;
-        fn_800AF574(stream + 0x44);
+        vfFinalizeFile(stream + 0x44);
     }
     *(u32 *)(volume + 0xD4C) &= ~1U;
     *(u32 *)(volume + 0xD7C) &= ~1U;
@@ -9750,7 +9750,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
 extern "C" s32 detachDriveByLetter(s8);
 s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
 extern "C" s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
-extern "C" s32 fn_800AF574(void *);
+extern "C" s32 vfFinalizeFile(void *);
 extern "C" s32 VFiPFFAT_WriteSectorToCache(void *, void *, u32, u16, s32);
 extern "C" s32 vfPathCmpNameUni(s32 name, s32 pattern) {
 extern s32 vfPathMatchFileNameWithPattern(s32, s32 *, s32);
