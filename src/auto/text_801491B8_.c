@@ -1775,7 +1775,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
 #pragma cplusplus reset
 #pragma pop
 // If the racer's out-of-time flag is set, display the "out of time" HUD overlay.
-void fn_8014D6EC(void *racer) {
+void maybeHideOutOfTimeOverlay(void *racer) {
     if (((u8 *)racer)[0xA0] == 0) {
         return;
     }
@@ -4476,7 +4476,7 @@ u32 fn_80153AC8(void) {
             applyRaceResultSlotEffect(target2, base + arg1 * 0x240 + 0x454);
         }
     } else {
-        fn_8014D6EC(target);
+        maybeHideOutOfTimeOverlay(target);
     }
     if (obj->method() != 0 && count > 1) {
         s32 scanCount = *(s32 *)(base + 0xFE4);
