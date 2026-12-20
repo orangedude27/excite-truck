@@ -14,7 +14,7 @@ void *destroyFlipBookHolderEntry(void *, s32);
 extern char lbl_803493C0[];
 /* FlipBookElem -- the 8-byte element createFlipBookElem builds for a "FlipBookElem"
  * scene node (that string is its allocation tag).  Its vtable lbl_803493C0:
- *   0x08 destroyFlipBookElem destructor   0x0C fn_8029788C isValid
+ *   0x08 destroyFlipBookElem destructor   0x0C isFlipBookElem isValid
  *   0x10 fn_802978A8 duration     0x14 fn_802978A0 play(position, time)
  * Its only member is the named "FlipBook" keyframe collection FlipBook_create
  * hands out (refcount at +0x28, next link at +0x20, entries at +0x24). */
@@ -141,10 +141,10 @@ s32 fn_80297354(void *arg0, void *arg1) {
         float initial;
 
         initial = Arg1_get24_97354(arg1, lbl_8055CA48);
-        defaults.x = lbl_80564578;
-        defaults.y = lbl_80564578;
-        defaults.z = lbl_80564578;
+        defaults.x = 0.0f;
+        defaults.y = 0.0f;
         *(float *)arg0 = initial;
+        defaults.z = 0.0f;
         copy = defaults;
         ((void (*)(struct Vec3 *, void *, char *, struct Vec3 *))(*(void **)((char *)*(void **)arg1 + 0x38)))(&value, arg1, lbl_8055CA50, &copy);
         *(float *)((char *)arg0 + 4) = value.x;
@@ -358,7 +358,7 @@ extern "C" s32 updateFXSequence(void *sequence, void *position, float elapsed) {
 }
 
 /* FlipBookElem::isValid -- nonzero when this element holds a FlipBook collection. */
-s32 fn_8029788C(void *arg0) {
+s32 isFlipBookElem(void *arg0) {
     s32 book = *(s32 *)((u8 *)arg0 + 4);
     s32 neg = -book;
     return (neg | book) >> 31 & 1;
