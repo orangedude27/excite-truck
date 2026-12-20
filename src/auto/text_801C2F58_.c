@@ -2061,7 +2061,7 @@ void fn_801C7798(void) {
 }
 
 /* Toggle sSampleRandom: append a random (-1) instead of a numbered sound sample. */
-void fn_801C77AC(void) {
+void toggleSampleRandom(void) {
     *(s8*)&sSampleRandom = !sSampleRandom;
 }
 
@@ -2813,7 +2813,7 @@ void fn_801C855C(void)
   items[0].flags = (s32) (&sSampleMusicFlag);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
   items[1].name = (void *) (&lbl_8055AAA0);
-  items[1].callback = (void *) fn_801C77AC;
+  items[1].callback = (void *) toggleSampleRandom;
   items[1].id = 0x4;
   items[1].flags = (s32) (&sUseRandomSample);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
