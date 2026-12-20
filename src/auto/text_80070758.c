@@ -5704,7 +5704,7 @@ void bta_sys_event(BT_HDR *msg) {
         GKI_freebuf(msg);
 }
 
-void btaSysTimerTask(void) {
+/* BTA system timer task: advances the protocol timer queue (ptim_timer_update) unless system timers are disabled. */ void btaSysTimerTask(void) {
     /* BTA system timer tick: advance the protocol timer queue unless system timers are disabled. */
     #define timersDisabled sBtaSys[0x7C] /* tBTA_SYS_CB.timers_disabled */
     #define sPtimCb sBtaSys + 0x68 /* &tBTA_SYS_CB.ptim_cb */
