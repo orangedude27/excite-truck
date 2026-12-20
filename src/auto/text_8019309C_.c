@@ -641,7 +641,7 @@ extern int getAiSkillSpeedEntry(int);
 extern int isSystemReady(void);
 extern int isArenaSlotAvailable(int);
 extern float getGreenFlagTimeRemaining(void);
-extern void fn_801B30D0(int);
+extern void Deity_setupPcarSlot(int);
 extern void Deity_startPathFollow(int);
 extern void fn_80195D80(void *, float);
 extern float sCurrentGameTime, gLevelMax, gLevelMin, lbl_8056215C, lbl_80562160, lbl_80562180;
@@ -778,7 +778,7 @@ int __repair_literal;
   *((int *) (((char *) (*((void **) (p + 0x164)))) + 0xC)) = 0;
   if ((*((int *) (((char *) (*((void **) (p + 0x294)))) + 0x1F0))) == 0x50)
   {
-    fn_801B30D0(*((int *) (p + 0x290)));
+    Deity_setupPcarSlot(*((int *) (p + 0x290)));
     temp = 0;
     if (isArenaSlotAvailable(*((int *) (p + 0x290))) == 0)
     {

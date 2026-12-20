@@ -368,7 +368,7 @@ extern void Abend_Log(const char *, ...);
     }
 }
 
-extern void fn_801B30D0(s32);
+extern void Deity_setupPcarSlot(s32);
 extern void Deity_startPathFollow(s32);
 extern s32 forwardSlotRequest(s32, void *, s32);
 extern void resolvePcarRequestNode(void *, void *);
@@ -397,7 +397,7 @@ extern void fn_801B08FC(void *, void *);
     metadata = slot->getMetadata();
     isPcarResource = *(u32 *)((u8 *)metadata + 0x10) == 0x50434152;
     if (isPcarResource) {
-        fn_801B30D0(slotIndex);
+        Deity_setupPcarSlot(slotIndex);
         Deity_startPathFollow(slotIndex);
     }
     if (forwardSlotRequest(slotIndex, scratch.request, 0) != 0) goto done;
@@ -545,7 +545,7 @@ extern s32 isDeitySlotPcarRecord(s32);
     state.weight = lbl_805625BC;
     state.limit = 0x2710;
     if (isResource != 0) {
-        fn_801B30D0(itemIndex);
+        Deity_setupPcarSlot(itemIndex);
         Deity_startPathFollow(itemIndex);
         resolvePcarRequestNode(scratch, item->getState());
         state.head = (void *)scratch[0];
@@ -2156,7 +2156,7 @@ extern void fn_801B196C(s32, s32);
 #pragma dont_inline reset
 /* Run one processing pass over the 0x80-byte AI-truck (deity) slot at
    `slotIndex` in the slot table based at sDeitySlotTable. */
-void fn_801B30D0(s32 slotIndex) {
+void Deity_setupPcarSlot(s32 slotIndex) {
     fn_801B196C((s32)((u8 *)sDeitySlotTable + (slotIndex << 7)), (s32)sDeitySlotTable);
 }
 
