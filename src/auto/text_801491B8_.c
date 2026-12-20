@@ -573,13 +573,13 @@ void fn_80149650(void) { getFrameSineWave(0x40); }
 #define sZero lbl_80561648 /* 0.0f, shared sdata2 zero constant */
 #define sHalf lbl_8056163C /* 0.5f, shared sdata2 half constant */
 
-u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
+u32 updateTargetScorePanel(s32 panel, void *paramRec, void *targetList, s32 unused) {
     /* Refresh the shared "hi score target" HUD panel from the given parameter and
        list data: format the name/score strings, drive the staged reveal through its
        state machine, and return nonzero while the panel is still active. */
-    u8 *self = (u8 *)selfAddr;
-    u8 *params = (u8 *)aArg;
-    u8 *list = (u8 *)listArg;
+    u8 *self = (u8 *)panel;
+    u8 *params = (u8 *)paramRec;
+    u8 *list = (u8 *)targetList;
     u8 buf[0x32];
     u8 *msgTable = hiScoreTargetStrings;
     s32 id, startValue, endValue, valueDelta;
@@ -598,23 +598,23 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     if (*(s32 *)(self + 8) == 0) return 0;
     id = *(s32 *)(params + 4);
     boundedSprintf(self + 0x2C, 0x14, sFmtInt, id);
-    StrCopyN80149658(self + 0x40, getOrdinalText(id), 5);
+    strCopyNTerminated(self + 0x40, getOrdinalText(id), 5);
     if (getRecordPlayerCount() == 1) {
         boundedSprintf(buf, 0x32, msgTable + 0x30, *(s32 *)(params + 4));
-        StrCopyN80149658(self + 0x1FD, getLocalizedText(buf), 0x28);
+        strCopyNTerminated(self + 0x1FD, getLocalizedText(buf), 0x28);
     } else {
-        StrCopyN80149658(self + 0x1FD, getLocalizedText(msgTable + 0x50), 0x28);
+        strCopyNTerminated(self + 0x1FD, getLocalizedText(msgTable + 0x50), 0x28);
     }
     startValue = *(s32 *)(params + 0x20);
     i = 0;
-    if (startValue != 0 && *(f32 *)(self + 4) > lbl_80561648) {
+    if (startValue != 0 && *(f32 *)(self + 4) > sZero) {
         f32 now = sCurrentGameTime;
         clampedSpan = sOneScale;
         ratio = now - *(f32 *)(self + 4);
-        ratio = (ratio - lbl_80561648) / clampedSpan;
+        ratio = (ratio - sZero) / clampedSpan;
         clampedSpan = (clampedSpan < ratio) ? clampedSpan : ratio;
-        clampedSpan = (clampedSpan > lbl_80561648) ? clampedSpan : lbl_80561648;
-        i = (s32)(lbl_80561648 + clampedSpan * ((lbl_8056163C + (f32)startValue) - lbl_80561648));
+        clampedSpan = (clampedSpan > sZero) ? clampedSpan : sZero;
+        i = (s32)(sZero + clampedSpan * ((sHalf + (f32)startValue) - sZero));
     }
     formatGroupedInt(self + 0x45, 0x14, i);
     endValue = *(s32 *)(params + 0x24);
@@ -627,13 +627,13 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     }
     {
         s32 value = getGradeRank(valueDelta);
-        if (value != -1) StrCopyN80149658(self + 0x81, __AXGetStackHead(value), 10);
-        else StrCopyN80149658(self + 0x81, sEmptyText, 10);
+        if (value != -1) strCopyNTerminated(self + 0x81, __AXGetStackHead(value), 10);
+        else strCopyNTerminated(self + 0x81, sEmptyText, 10);
     }
     {
         s32 value = *(s32 *)(params + 0x30);
-        if (value != -1) StrCopyN80149658(self + 0x8B, __AXGetStackHead(value), 10);
-        else StrCopyN80149658(self + 0x8B, sEmptyText, 10);
+        if (value != -1) strCopyNTerminated(self + 0x8B, __AXGetStackHead(value), 10);
+        else strCopyNTerminated(self + 0x8B, sEmptyText, 10);
     }
     dstFirst = self + 0x95;
     dstSecond = self + 0x149;
@@ -679,7 +679,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
         *(s32 *)self = 1;
         break;
     case 1:
-        if (*(s32 *)(self + 0x20) != 0 && *(f32 *)(self + 4) < lbl_80561648) {
+        if (*(s32 *)(self + 0x20) != 0 && *(f32 *)(self + 4) < sZero) {
             Abend_Log(msgTable + 0x70, msgTable + 0xC4, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
             *(f32 *)(self + 4) = sCurrentGameTime;
         }
