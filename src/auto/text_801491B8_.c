@@ -2842,14 +2842,14 @@ extern char lbl_8032DB40[];
 #pragma push
 #pragma optimization_level 3
 #pragma opt_pointer_aliasing on
-s32 *appendIntValue(void *vec, s32 *__restrict pValue) {
-    /* Append a value to the growable s32 array at vec (+0 data pointer, +4 count): bump the count, store the value, return the new slot. */
-    s32 newIndex;
-    s32 index = ((s32 *)vec)[1];
-    s32 *data = *(s32 **)vec;
-    newIndex = index + 1;
-    ((s32 *)vec)[1] = newIndex;
-    data[index] = *pValue;
+s32 *appendIntValue(void *array, s32 *__restrict value) {
+    /* Append *value to the growable s32 array at `array` (data pointer at +0, count at +4):
+     * bump the count, store the value, and return the new slot. */
+    s32 index = ((s32 *)array)[1];
+    s32 *data = *(s32 **)array;
+    s32 newIndex = index + 1;
+    ((s32 *)array)[1] = newIndex;
+    data[index] = *value;
     return &data[index];
 }
 #pragma push
