@@ -33,8 +33,8 @@ void fn_802BB734(void) {
     fn_8000D838(&lbl_8055FA60);
 
     sObj1.data = sObj1.storage;
-    sObj1.capacity = 16;
     lbl_8055FA68 = 0xFFFF0000;
+    sObj1.capacity = 16;
     sObj1.count = 0;
     __register_global_object(&sObj1, destroyGlobalRenderEntryList, lbl_804BFFE8);
 
