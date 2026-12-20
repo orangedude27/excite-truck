@@ -1259,8 +1259,8 @@ int fn_802AFF54(void *table) {
 int fn_802AFF5C(int *basePtr, int index) { return *basePtr + index * 0x24; }
 
 /* Finalize the u16 list builder: write the stored entry count into its reserved first slot. */
-void finalizeShortListLastIndex(void *list) {
-    *(unsigned short *)*(void **)list = *(unsigned short *)((char *)list + 4) - 1;
+/* Finalizes the appendShortToList builder: stores the last entry index (count-1) in the list's reserved first slot. */ void finalizeShortListLastIndex(void *shortList) {
+    *(unsigned short *)*(void **)shortList = *(unsigned short *)((char *)shortList + 4) - 1;
 }
 
 #pragma opt_propagation off
