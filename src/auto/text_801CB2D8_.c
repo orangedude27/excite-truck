@@ -938,13 +938,13 @@ extern void *memset(void *, int, unsigned long);
     return names;
 }
 
-void initStatFreeList(void *arg0) {
+/* Initialize the stat-node free-list head: empty head at +0 and tail pointing back at the head at +4. */ void initStatFreeList(void *freeList) {
     /* Initialize the stat-node free-list head: empty head at +0 and tail pointing back at the head at +4. */
     typedef struct {
         void *head;
         void **tail;
     } FreeListHead;
-    FreeListHead *list = (FreeListHead *)arg0;
+    FreeListHead *list = (FreeListHead *)freeList;
     list->tail = &list->head;
     list->head = 0;
 }
