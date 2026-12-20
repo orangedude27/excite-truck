@@ -6137,7 +6137,7 @@ extern "C" void fn_801A4538(void* resource) {
 
 extern "C" s32 getResourceData(s32, s32*, s32, s32, s32, s32);
 extern "C" void byteSwapHierarchyNodes(s32, s32);
-extern "C" void fn_801A4768(s32*, s32);
+extern "C" void relocateListPointer(s32*, s32);
 extern "C" void fn_801A4780(s32*, s32);
 extern "C" void fn_801A4798(s32*, s32);
 extern "C" void fn_801A47B0(s32*, s32);
@@ -6161,7 +6161,7 @@ extern "C" void* loadSolbResource(s32 arg0) {
         Fn801A4548Swap4((u8*)lp);
         Fn801A4548Swap4((u8*)h+12);
         Fn801A4548Swap4((u8*)h+16);
-        fn_801A4768(lp, (s32)h);
+        relocateListPointer(lp, (s32)h);
         fn_801A4780((s32*)&h->unk10, (s32)h);
         fn_801A4798((s32*)&h->shorts, (s32)h);
         for (s32 i=0; i<h->count; i++) {
@@ -6183,7 +6183,7 @@ extern "C" void* loadSolbResource(s32 arg0) {
     return h;
 }
 #pragma pop
-extern "C" void fn_801A4768(s32 *value, s32 delta) {
+extern "C" void relocateListPointer(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 cur = *value;
     if (cur != 0) {
