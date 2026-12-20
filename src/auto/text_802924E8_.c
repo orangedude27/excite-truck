@@ -22,7 +22,7 @@ extern float lbl_8056450C;
 extern void loadTerrainChunkModels(void*, int, int, int);
 extern void releaseTerEffectModels(void*);
 extern unsigned char gChunkCache[];
-extern void fn_80292EA8(void *);
+extern void resetChunkCacheCount(void *);
 extern void emptyChunkCache(void *);
 extern int releaseChunkCacheRef(unsigned char *, void *);
 extern unsigned char rotationAxisTable[];
@@ -48,7 +48,7 @@ public:
 #pragma cplusplus off
 // Clear the global chunk cache (gChunkCache) by resetting its in-use entry count to zero.
 void clearChunkCache(void) {
-    fn_80292EA8(gChunkCache);
+    resetChunkCacheCount(gChunkCache);
 }
 
 extern double mslSqrt(double);
@@ -138,8 +138,8 @@ extern "C" void fn_80292698(void) {
     float angle;
 
     angle = getGameTimeSeconds();
-    p = rotationAxisTable;
     i = 0;
+    p = rotationAxisTable;
     for (; i < 6; ++i, p += 0x34) {
         float axis[3];
         float z, y, x, s, c, t, tx, ty, xx, yy, zz, magnitude;
@@ -246,7 +246,7 @@ typedef struct ChunkCacheEntry {
 } ChunkCacheEntry;
 
 /* The cache: CHUNK_CACHE_SLOTS rows, then the number in use at +0x180
- * (fn_80292EA8/emptyChunkCache clear it, clearChunkCache/emptyGlobalChunkCache build and drop it). */
+ * (resetChunkCacheCount/emptyChunkCache clear it, clearChunkCache/emptyGlobalChunkCache build and drop it). */
 #define CHUNK_CACHE_SLOTS 16
 typedef struct ChunkCache {
     ChunkCacheEntry entry[CHUNK_CACHE_SLOTS];  /* +0x00 */
@@ -517,7 +517,7 @@ extern int strcmp(const char *, const char *);
 extern int Abend_Panic(const char *, ...);
 extern int gChunkTypes[];
 extern char strChunkInvalidType[];
-void fn_80292EA8(void *cache) {
+void resetChunkCacheCount(void *cache) {
     /* Reset the chunk cache's in-use row count to zero. */
     ((ChunkCache *)cache)->count = 0;
 }
