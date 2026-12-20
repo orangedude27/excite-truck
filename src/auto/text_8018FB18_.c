@@ -2881,7 +2881,7 @@ extern f32 gHalfwordMax, gSteeringMin, gSteeringSpan;
 }
 
 #pragma cplusplus on
-extern "C" int fn_80192F58(void *self) {
+extern "C" int invokeChildVirtual8(void *self) {
     /* Forward the first virtual call to the child object held at +4 of the container and return its int result. */
     class VTable {
     public:
