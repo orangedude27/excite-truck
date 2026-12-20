@@ -121,7 +121,7 @@ extern const float lbl_80561CC8;
 extern void fn_8018185C(void *, const float *);
 extern void clearPhobImpulseState(void *);
 extern void fn_8018A750(void *, int);
-extern void fn_801B30C0(int, int, int);
+extern void Deity_launchPathFollowByIndex(int, int, int);
 extern void fn_801BE400(int, float *, float);
 extern void resetCarEngineSoundState(int, int);
 extern void fn_801E9DD0(void *, float, float);
@@ -2368,7 +2368,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
     index = *((int *)((char *)arg0 + 0x1EC));
     resetCarEngineSoundState(gCarStateRecords + (index * 0x9C), index);
     fn_801BE400(*((int *)((char *)arg0 + 0x1EC)), (float *)&matrix, *((float *)((char *)arg0 + 0x25CC)));
-    fn_801B30C0(*((int *)((char *)arg0 + 0x1EC)), 0, *((int *)((char *)arg1 + 0x3C)));
+    Deity_launchPathFollowByIndex(*((int *)((char *)arg0 + 0x1EC)), 0, *((int *)((char *)arg1 + 0x3C)));
 
     for (i = 0; i < *((int *)((char *)arg0 + 0x24)); i++) {
         void *item;

@@ -102,7 +102,7 @@ struct CarPose {
     Vec axes[3];      /* 0x00 the frame to place the trailer in */
     f32 position[3];  /* 0x24 where it goes, in the world */
     f32 velocity[3];  /* 0x30 how it travels along that frame */
-    s32 flag;         /* 0x3C handed on to fn_801B30C0 */
+    s32 flag;         /* 0x3C handed on to Deity_launchPathFollowByIndex */
     s16 heading;      /* 0x40 the way the player points */
 };                    /* 0x44 */
 
