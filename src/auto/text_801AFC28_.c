@@ -77,7 +77,7 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801AFD70(void *this_,
 
 #pragma push
 #pragma processor gekko
-#pragma scheduling off
+#pragma scheduling on
 void fn_801AFDCC(void *body, void *params) {
     char *a = (char *)body;
     char *b = (char *)params;
