@@ -123,7 +123,7 @@ extern float sCurrentGameTime;
 extern char lbl_803388D4[];
 extern char kObstacleASEName[];
 extern char lbl_803389B8[];
-extern char lbl_8033890C[];
+extern char sWorldMorphASEName[];
 extern void deactivateModelEntry(const char *arg0);
 extern int gFrameCount;
 extern double lbl_80562B18;
@@ -2987,7 +2987,7 @@ extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
 
 /* Return the "WorldMorph_ASE" resource name string. */
 void *fn_801D7C6C(void) {
-#define STR_WORLD_MORPH_ASE lbl_8033890C
+#define STR_WORLD_MORPH_ASE sWorldMorphASEName
     return STR_WORLD_MORPH_ASE;
 #undef STR_WORLD_MORPH_ASE
 }
