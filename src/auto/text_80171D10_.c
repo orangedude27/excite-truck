@@ -557,7 +557,7 @@ unsigned int strlen(const char *); /* extern */
 #define COPY_STR20(dst, src) COPY_STRN(dst, src, 0x14)
 extern void *getLocalizedText(const char *);
 extern float getGameElapsedSeconds(void *);
-extern float fn_801B306C(void);
+extern float getGreenFlagTimeRemaining(void);
 extern int isChallengeTaskActive(void);
 extern int getVehicleSlotIndex(int);
 extern int getRecordPlayerCount(void);
@@ -1228,7 +1228,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     float big, zero;
     float x;
     char *p = (char *)arg0;
-    if (*(unsigned char *)(p + 0x2B8) == 0 && fn_801B306C() < lbl_80561AB8) {
+    if (*(unsigned char *)(p + 0x2B8) == 0 && getGreenFlagTimeRemaining() < lbl_80561AB8) {
         *(unsigned char *)(p + 0x2B8) = 1;
         if (*(int *)(p + 0x2B4) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && isSceneActive() == 0) {
             char *q = *(char **)(p + 0x2B4);
@@ -1237,7 +1237,7 @@ extern "C" void fn_80173ACC(void *arg0) {
             *(unsigned char *)(q + 0x4A) = 0;
         }
     }
-    if (fn_801B306C() >= lbl_80561A44) {
+    if (getGreenFlagTimeRemaining() >= lbl_80561A44) {
         *(float *)(p + 0x19C) = one + *(float *)(p + 0x1A4);
     }
     zero = lbl_80561A44;
@@ -1690,12 +1690,12 @@ extern "C" void fillCarEntryList(int *carList, int *entryList, int unused) {
     }
 }
 #pragma cplusplus reset
-/* When the time left until the deadline (fn_801B306C) drops below 0.0 (lbl_80561A44)
+/* When the time left until the deadline (getGreenFlagTimeRemaining) drops below 0.0 (lbl_80561A44)
    and the tips overlay is hidden, draws the target marker (drawTargetMarker) above
    every active opponent car (all slots except the local player's car from
    GetPlayerCarIndex(-1) that pass the car manager's active check f6). */
 void drawOpponentTargetMarkers(void **carManager) {
-    extern float fn_801B306C(void);
+    extern float getGreenFlagTimeRemaining(void);
     extern int isTipsOverlayShown(void);
     extern int getRealCarRecordCount(void);
     extern int GetPlayerCarIndex(int);
@@ -1703,7 +1703,7 @@ void drawOpponentTargetMarkers(void **carManager) {
     extern float lbl_80561A44;
     int carCount;
     int carIdx;
-    if (fn_801B306C() < lbl_80561A44 && isTipsOverlayShown() == 0) {
+    if (getGreenFlagTimeRemaining() < lbl_80561A44 && isTipsOverlayShown() == 0) {
         carCount = getRealCarRecordCount();
         for (carIdx = 0; carIdx < carCount; carIdx++) {
             if (carIdx != GetPlayerCarIndex(-1) &&

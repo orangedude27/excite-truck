@@ -1931,7 +1931,7 @@ s32 buildCompetitorResultTable(void *outTable) {
 typedef struct { u32 a, b; } WordPair_801B2D28;
 #pragma cplusplus on
 extern "C" s32 getDeitySlotForRank(s32);
-extern "C" f32 fn_801B306C(void);
+extern "C" f32 getGreenFlagTimeRemaining(void);
 extern "C" void *fn_801B307C(void);
 /* Fill the global race-state buffer (gameStateBlock) with a snapshot of the race:
  * clear the 0x1C-byte info block at +0x560 and store the progress snapshot,
@@ -1963,7 +1963,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
     *(s32 *)((u8 *)raceState + 0x574) = raceActiveFlag;
     *(s32 *)((u8 *)raceState + 0x578) = raceActiveFlag;
     *(f32 *)((u8 *)raceState + 0x56C) = sDeadline;
-    *(f32 *)((u8 *)raceState + 0x570) = fn_801B306C();
+    *(f32 *)((u8 *)raceState + 0x570) = getGreenFlagTimeRemaining();
 
     standingsRecord = (u8 *)raceState;
     deityIndex = 0;
@@ -2119,7 +2119,7 @@ f32 fn_801B3064(void) {
 
 extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
-f32 fn_801B306C(void) {
+f32 getGreenFlagTimeRemaining(void) {
     register f32 currentTime = sCurrentGameTime;
     /* Time remaining until the active event's deadline (deadline - now). */
     return sGreenFlagDeadline - currentTime;

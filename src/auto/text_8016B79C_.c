@@ -2941,7 +2941,7 @@ extern "C" void resetChallengeSetEntry(void *, s32);
 extern "C" f32 fn_8016FD58(void);
 extern "C" void formatRingSetStatusText(void *, void *, s32);
 extern "C" s32 getRecordPlayerCount(void);
-extern "C" f32 fn_801B306C(void);
+extern "C" f32 getGreenFlagTimeRemaining(void);
 extern "C" void pushAwardIfEnabled(s32, s32, s32);
 extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
 extern "C" u8 fn_80170E90(void *);
@@ -3046,7 +3046,7 @@ extern "C" void fn_80170414(void *arg0) {
     void *temp_r3_2;
     void *temp_r4_7;
 
-    temp_f1 = fn_801B306C();
+    temp_f1 = getGreenFlagTimeRemaining();
     if (((s32) (*(u8 *)((char *)(arg0) + 0xA8)) == 0) && (temp_f1 < lbl_805619A8)) {
         (*(u8 *)((char *)(arg0) + 0xA8)) = 1U;
         if (((void *) (*(void **)((char *)(arg0) + 0xA4)) != 0) && (isChallengeTaskActive() == 0) && (getRecordPlayerCount() == 1) && (isSceneActive() == 0)) {
@@ -3266,7 +3266,7 @@ loop_80:
             }
             if (*(f32 *)((u8 *)arg0 + 0x38) <= sZeroScale) {
                 *(u8 *)((u8 *)arg0 + 0x79) = 1;
-            } else if (!(fn_801B306C() <= sZeroScale)) {
+            } else if (!(getGreenFlagTimeRemaining() <= sZeroScale)) {
                 *(f32 *)((u8 *)arg0 + 0x38) -= lbl_80561A14;
             }
         }

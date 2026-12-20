@@ -3310,7 +3310,7 @@ extern f32 lbl_80561638, lbl_805616E0, lbl_805616E4, lbl_805616E8, lbl_805616B8;
 extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
-extern f32 fn_801B306C(void);
+extern f32 getGreenFlagTimeRemaining(void);
 extern s32 isDeitySlotFinished(s32), getVehicleSlotIndex(s32), activateNearbyRecords(s32);
 extern void updatePickupGroups(void), fn_80167840(void), warnPlayerCannotFinish(f32);
 extern void enablePickupGroup(s32);
@@ -3380,7 +3380,7 @@ void fn_80150BDC(void *arg0) {
     }
 
     played = 0;
-    f29 = fn_801B306C();
+    f29 = getGreenFlagTimeRemaining();
     if (*(u8 *)(b + 0x450) == 0 && f29 < lbl_805616E4) {
         *(u8 *)(b + 0x450) = 1;
         if (*(void **)(b + 0x44C) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && isSceneActive() == 0) {

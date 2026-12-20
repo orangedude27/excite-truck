@@ -7,7 +7,7 @@ struct ZoneV9_80141574 { virtual void d0(); virtual void d1(); virtual void d2()
 struct V10_8013FAC4 { virtual void d0(); virtual void d1(); virtual void *v10(void *); };
 struct VC_8013FAC4 { virtual void d0(); virtual void vC(void *); };
 extern "C" void *memset(void *, s32, u32);
-extern "C" f32 fn_801B306C(void);
+extern "C" f32 getGreenFlagTimeRemaining(void);
 extern "C" s32 isSceneActive(void);
 extern "C" s32 getVehicleSlotIndex(s32);
 extern "C" void pushAwardIfEnabled(s32, s32, s32);
@@ -2999,7 +2999,7 @@ extern "C" void fn_80141574(char *arg0) {
     u8 *e;
     s32 i;
     u8 *self = (u8 *)arg0;
-    f32 t = fn_801B306C();
+    f32 t = getGreenFlagTimeRemaining();
     if (*(u8 *)(self + 0x258) == 0 && t < lbl_80561588) {
         *(u8 *)(self + 0x258) = 1;
         if (*(void **)(self + 0x254) != 0 && isSceneActive() == 0) {
@@ -3019,7 +3019,7 @@ extern "C" void fn_80141574(char *arg0) {
             e = getItemRecord(self, i);
             f30 = getCurrentGameTime();
             if (*(u8 *)(e + 0x118) != 0 && *(s32 *)(e + 0x11C) != 1) {
-                if (fn_801B306C() <= f31) {
+                if (getGreenFlagTimeRemaining() <= f31) {
                     if (((s32 (*)(void *, f32))fn_80142D34)(self, f30) == 0 && *(void **)(e + 0x104) == 0 && getEntryInfoValue(i) > 0) {
                         *(void **)(e + 0x104) = fn_80142C9C((u8 *)self, i);
                         initCarEntryFromModel(e, (u8 *)getRegisteredObject(i));

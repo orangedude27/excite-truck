@@ -640,7 +640,7 @@ extern void setAiSkillSpeedEntry();
 extern int getAiSkillSpeedEntry(int);
 extern int isSystemReady(void);
 extern int isArenaSlotAvailable(int);
-extern float fn_801B306C(void);
+extern float getGreenFlagTimeRemaining(void);
 extern void fn_801B30D0(int);
 extern void Deity_startPathFollow(int);
 extern void fn_80195D80(void *, float);
@@ -783,7 +783,7 @@ int __repair_literal;
     if (isArenaSlotAvailable(*((int *) (p + 0x290))) == 0)
     {
       float threshold = sCurrentGameTime;
-      if (fn_801B306C() < threshold)
+      if (getGreenFlagTimeRemaining() < threshold)
       {
         temp = 1;
       }

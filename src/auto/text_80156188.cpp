@@ -675,7 +675,7 @@ extern "C" void* getRegisteredObject(s32);
 extern "C" s32 pointInPolygon(s32, f32, f32);
 extern "C" s32 randomIntInRange(s32, s32, s32);
 extern "C" f32 randFloatInRange(s32, s32, s32, f32, f32);
-extern "C" f32 fn_801B306C(void);
+extern "C" f32 getGreenFlagTimeRemaining(void);
 extern "C" f32 lbl_80561740;
 extern "C" f32 lbl_80561744;
 #pragma push
@@ -724,7 +724,7 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
         }
     }
 
-    if (fn_801B306C() > lbl_80561744) {
+    if (getGreenFlagTimeRemaining() > lbl_80561744) {
         return *(s32 *)((u8 *)self + 0xE8);
     }
     return *(s32 *)((u8 *)self + off + 0xE8);
