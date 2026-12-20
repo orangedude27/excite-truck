@@ -26,7 +26,7 @@ void freeStoredBufferAndClear(void *);
 s32 fn_802B9ACC(void *);
 void readRoadObjectBounds(void *, float *, float *);
 int gridCellSizeForCoord(int);
-short fn_802B9954(void *);
+short getRoadObjectGridX(void *);
 int fn_802B9914(void *);
 
 typedef struct RenderBatch { u16 **items; int count; int unused; struct RenderBatch *next; } RenderBatch;
@@ -443,9 +443,9 @@ void fn_802B9108(short arg0) {
                 void *node = *(void **)((char *)entry + 0xC);
                 while (node != 0) {
                     void *pp = ((void *(*)(void *))fn_802B9960)(node);
-                    if (frame.sz == (s16)gridCellSizeForCoord(fn_802B9954(pp))) {
+                    if (frame.sz == (s16)gridCellSizeForCoord(getRoadObjectGridX(pp))) {
                         s16 y = (s16)fn_802B9914(pp);
-                        insertRoadObjectIntoGrid(&frame.sz, (s32)node, fn_802B9954(pp), y);
+                        insertRoadObjectIntoGrid(&frame.sz, (s32)node, getRoadObjectGridX(pp), y);
                     }
                     node = *(void **)((char *)node + 0x10);
                 }
@@ -634,7 +634,7 @@ void fn_802B9108(short arg0) {
     }
 }
 
-/* Return the signed short at +0x18 of a racing-line RoadObject (companion to fn_802B9954's +0x14 index). */
+/* Return the signed short at +0x18 of a racing-line RoadObject (companion to getRoadObjectGridX's +0x14 index). */
 int fn_802B9914(void *roadObject) {
     return (short)((int *)roadObject)[6];
 }
@@ -653,7 +653,7 @@ extern short gridCellSizeTable[];
 #pragma scheduling on
 #pragma pop
 /* Return the signed piece index stored at +0x14 of a racing-line RoadObject. */
-short fn_802B9954(void *roadObject) {
+short getRoadObjectGridX(void *roadObject) {
     return (short)((int *)roadObject)[5];
 }
 
