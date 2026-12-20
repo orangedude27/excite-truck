@@ -1200,7 +1200,7 @@ extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *cacheTable, s
 }
 
 extern "C" void clearGartSetEntry(void *);
-extern "C" void clearGartSetEntry(void *entry) {
+/* Zero one 0xC-byte "gart_set" table entry (name, resource_name, resource) before it is filled. */ extern "C" void clearGartSetEntry(void *entry) {
     /* Zero one 0xC-byte "gart_set" table entry (name, resource_name, resource) before it is filled. */
     struct GArtSetEntry {
         void *name;
