@@ -2429,7 +2429,7 @@ extern "C" void SetVeVolume__Q46nw4hbm3snd6detail7AxVoiceFff(void *self, float a
     }
 }
 
-extern "C" void setVoicePlaybackRate(AxVoice *voice, float rate) {
+/* Store a new playback rate on the voice and flag an AX source-rate refresh when it changed. */ extern "C" void setVoicePlaybackRate(AxVoice *voice, float rate) {
     /* When the playback rate changes, store it and flag an AX source-rate refresh. */
     if (rate != voice->playbackRate) {
         voice->playbackRate = rate;
