@@ -3671,7 +3671,7 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
     }
 }
 
-int fn_801D85F0(void *arg0) {
+int isFlag0x14Clear(void *arg0) {
     /* Returns nonzero while this object's flag byte at +0x14 is clear (zero). */
     typedef struct {
         unsigned char _pad[0x14];
