@@ -121,7 +121,7 @@ extern char lbl_8033905C[];
 extern char lbl_8033907C[];
 extern float sCurrentGameTime;
 extern char lbl_803388D4[];
-extern char lbl_803388F0[];
+extern char kObstacleASEName[];
 extern char lbl_803389B8[];
 extern char lbl_8033890C[];
 extern void deactivateModelEntry(const char *arg0);
@@ -2762,7 +2762,7 @@ fail:
 
 /* Name accessor: returns the "Obstacle_ASE" identifier string for this effect system. */
 char *fn_801D77AC(void) {
-    return lbl_803388F0;
+    return kObstacleASEName;
 }
 
 /* Getter for the word at +0x8 of an Obstacle_ASE effect object: the flag/count
