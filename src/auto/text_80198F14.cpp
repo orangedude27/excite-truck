@@ -2735,10 +2735,10 @@ extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     part->slot0x4C();
 }
 
-extern "C" void storeValueAndInvokeSlot34(VTab13* this_, s32 value) {
+/* Store value at +8, then tail-call the object's slot-0x34 virtual with value+4. */ extern "C" void storeValueAndInvokeSlot34(VTab13* this_, s32 stored) {
     /* Store value at +8 and forward value+4 to this object's slot-0x34 virtual method. */
-    *(s32*)((u8*)this_ + 8) = value;
-    this_->slot0x34(value + 4);
+    *(s32*)((u8*)this_ + 8) = stored;
+    this_->slot0x34(stored + 4);
 }
 
 extern "C" void applyExternalImpulse(s32, s32, s32, s32, s32, s32, s32);
