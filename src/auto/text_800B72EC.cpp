@@ -8893,7 +8893,7 @@ extern "C" const s8 lbl_802F44C8[];
 extern "C" const s8 lbl_802F44D8[];
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 *out, s16 *prev, s16 *out2, s16 frameBits, s16 index, s16 *keep, s8 pass, u8 row, s16 *outA, s16 *outB, s16 *outC, s16 *outD, s16 *outE) {
+extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 *out, s16 *prevCoeffs, s16 *out2, s16 frameBits, s16 index, s16 *keepGroups, s8 passIdx, u8 rowIdx, s16 *outA, s16 *outB, s16 *outC, s16 *outD, s16 *outE) {
 /* Decode one row/pass of compressed coefficients from the bitstream 'data' into
    out[21] and the 12x3 matrix out2. 'flags' selects a coefficient layout; 'index'
    splits into four groups with bit widths b0..b3 and sizes n0..n3 that are read
@@ -8930,45 +8930,45 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 *outB = 7;
                 *outC = 0x24;
             }
-            if (keep[0] == 0 || pass == 0) {
+            if (keepGroups[0] == 0 || passIdx == 0) {
                 for (i = 0; i < 6; i++) {
                     out[i] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
                 }
             }
-            if (keep[1] == 0 || pass == 0) {
+            if (keepGroups[1] == 0 || passIdx == 0) {
                 for (i = 6; i < 11; i++) {
                     out[i] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
                 }
             }
-            if (keep[2] == 0 || pass == 0) {
+            if (keepGroups[2] == 0 || passIdx == 0) {
                 for (i = 11; i < 16; i++) {
                     out[i] = readBitsMSBFirst(data, bitsB, &ctx->bitIndex);
                 }
             }
-            if (keep[3] == 0 || pass == 0) {
+            if (keepGroups[3] == 0 || passIdx == 0) {
                 for (i = 16; i < 21; i++) {
                     out[i] = readBitsMSBFirst(data, bitsB, &ctx->bitIndex);
                 }
             }
-            if (pass == 1) {
-                if (keep[0] == 1) {
+            if (passIdx == 1) {
+                if (keepGroups[0] == 1) {
                     for (i = 0; i < 6; i++) {
-                        out[i] = prev[i];
+                        out[i] = prevCoeffs[i];
                     }
                 }
-                if (keep[1] == 1) {
+                if (keepGroups[1] == 1) {
                     for (i = 6; i < 11; i++) {
-                        out[i] = prev[i];
+                        out[i] = prevCoeffs[i];
                     }
                 }
-                if (keep[2] == 1) {
+                if (keepGroups[2] == 1) {
                     for (i = 11; i < 16; i++) {
-                        out[i] = prev[i];
+                        out[i] = prevCoeffs[i];
                     }
                 }
-                if (keep[3] == 1) {
+                if (keepGroups[3] == 1) {
                     for (i = 16; i < 21; i++) {
-                        out[i] = prev[i];
+                        out[i] = prevCoeffs[i];
                     }
                 }
             }
@@ -9004,7 +9004,7 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
         }
     }
     if (*(s32 *)((u8 *)state + 4) == 1) {
-        if ((*(s16 *)((u8 *)state + 0x1E) != 1 && *(s16 *)((u8 *)state + 0x1E) != 3) || (s32)row != 1) {
+        if ((*(s16 *)((u8 *)state + 0x1E) != 1 && *(s16 *)((u8 *)state + 0x1E) != 3) || (s32)rowIdx != 1) {
             if (index < 400) {
                 b0 = (index >> 4) / 5;
                 b1 = (index >> 4) % 5;
@@ -9069,7 +9069,7 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 }
             }
         }
-        if ((*(s16 *)((u8 *)state + 0x1E) == 1 || *(s16 *)((u8 *)state + 0x1E) == 3) && (s32)row == 1) {
+        if ((*(s16 *)((u8 *)state + 0x1E) == 1 || *(s16 *)((u8 *)state + 0x1E) == 3) && (s32)rowIdx == 1) {
             half = index >> 1;
             *outE = index & 1;
             if (half < 180) {
