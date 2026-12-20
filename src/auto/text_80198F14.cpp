@@ -2698,7 +2698,7 @@ extern void fn_8019A820(void*, s32, s32, s32, f32);
     }
 }
 
-extern "C" void invokeSubObjectSlot48(void* owner) {
+/* Call virtual slot 0x48 on the sub-object at owner+4, if present. */ extern "C" void invokeSubObjectSlot48(void* owner) {
     /* Invoke the slot-0x48 (v16) hook on the sub-object held at +4 of the owner, if present. */
     VTab19* part = *(VTab19**)((u8*)owner + 4);
     if (part == NULL) {
