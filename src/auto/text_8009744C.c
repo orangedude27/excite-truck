@@ -414,7 +414,7 @@ extern char lbl_803142C8[];
 extern char lbl_803BE240[];
 __declspec(section ".sdata") extern char lbl_80558FF8[];
 __declspec(section ".sdata") extern char lbl_80559000[];
-extern void fn_80070844(void *);
+extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
 extern BOOL l2cap_link_chk_pkt_end(void);
 extern u8 lbl_8055DC50;
@@ -4564,7 +4564,7 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
             if (control->at_0x28) OSReport(lbl_80558FF8, *p);
         }
         if (lbl_803BD1E0.at_0x28) OSReport(lbl_80559000);
-        OSSwitchFiberEx((u32)copy, 0, 0, 0, fn_80070844, lbl_803BD240 + 0x1000);
+        OSSwitchFiberEx((u32)copy, 0, 0, 0, a2dpSendMediaTaskMsg, lbl_803BD240 + 0x1000);
         GKI_freebuf(buf);
     }
     uusb_issue_intr_read();
@@ -4604,7 +4604,7 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
             if(lbl_803BD1E0.at_0x28) OSReport(lbl_80559000);
             copy=l2cap_link_chk_pkt_start(copy);
             if((u32)copy != 0 && (u8)l2cap_link_chk_pkt_end() != 0) {
-                OSSwitchFiberEx((u32)copy,0,0,0,fn_80070844,lbl_803BE240+0x1000);
+                OSSwitchFiberEx((u32)copy,0,0,0,a2dpSendMediaTaskMsg,lbl_803BE240+0x1000);
             }
             GKI_freebuf(buf);
         }
@@ -5123,7 +5123,7 @@ void hcisuClose(void) {
     }
 }
 
-void fn_80070844(void *p_msg) {
+void a2dpSendMediaTaskMsg(void *p_msg) {
     /* Post a message to the A2DP media task's mailbox 0. */
     GKI_send_msg(A2DP_MEDIA_TASK, TASK_MBOX_0, p_msg);
 }
