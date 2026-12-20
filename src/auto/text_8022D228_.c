@@ -305,7 +305,7 @@ float normalizeFloatGaugeValue(void *gauge) {
 
 #pragma push
 #pragma scheduling invalid_target
-void renderIntGaugeText(void *gauge, char *text) {
+/* Format an int gauge's current value into text using the gauge's printf format. */ void renderIntGaugeText(void *gauge, char *text) {
     /* Format an int gauge's current value into text using the gauge's printf format. */
     int value = **(int **)((char *)gauge + 4);
     sprintf(text, *(char **)((char *)gauge + 0x10), value, gauge);
