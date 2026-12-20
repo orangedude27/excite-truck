@@ -90,7 +90,7 @@ extern "C" void __dt__Q36nw4hbm3lyt4PaneFv(void*, int);
 extern "C" void fn_80128668(void*);
 extern "C" void *__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void *, void *);
 extern "C" void fn_8002F53C(void *, void *, void *, int, int);
-extern "C" void fn_800D5978(void *);
+extern "C" void initTexCoordAry(void *);
 extern "C" void fn_800D7F6C(void);
 extern "C" void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void *, u8);
 extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *, void *, u8);
@@ -119,7 +119,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
   *((const char **) self) = lbl_80320CFC;
   arr = self + 0xE4;
   fn_8002F53C(arr, (void *) fn_800D7F6C, (void *) deleteCppObjectElement, 4, 4);
-  fn_800D5978(arr - (-0x10));
+  initTexCoordAry(arr - (-0x10));
   set8 = *((int *) (set + 8));
   f3 = *((f32 *) (res + 0x4C));
   f2 = *((f32 *) (res + 0x50));

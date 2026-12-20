@@ -336,7 +336,7 @@ extern "C" s32 isValidLayoutResourceHeader(void* resource, u32 signature) {
 }
 
 /* Initialize a layout detail::TexCoordAry: no entries in use and no buffer yet. */
-extern "C" void fn_800D5978(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
+extern "C" void initTexCoordAry(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
     texCoords->mSize = 0;
     texCoords->mTop = 0;
     texCoords->mpTexCoord = 0;

@@ -70,7 +70,7 @@ extern "C" void fn_80128668(void*);
 extern "C" void* __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4hbm3lyt11ResBlockSet(void* this_, const void* res, const void* blockSet) {
     extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*, const void*);
     extern void* fn_8002F53C(void*, void*, void*, s32, s32);
-    extern void fn_800D5978(void*);
+    extern void initTexCoordAry(void*);
     extern void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void*, u8);
     extern void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void*, const void*, u8);
     extern void* MEMAllocFromAllocator(void*, u32);
@@ -92,7 +92,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4
     __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(this_, res);
     *(void**)self = sPictureVTable;
     fn_8002F53C(self + 0xD4, __ct__Q36nw4hbm2ut5ColorFv, sTexCoordDtor, 4, 4);
-    fn_800D5978(self + 0xE4);
+    initTexCoordAry(self + 0xE4);
     count = 8;
     if (picture[0x5E] <= 8) count = picture[0x5E];
     if (count != 0) Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(self + 0xE4, count);
