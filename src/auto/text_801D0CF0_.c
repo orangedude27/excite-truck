@@ -54,8 +54,8 @@ void *__dt__Q34nw4r2ef6EffectFv_801D0D7C(void *arg0, int arg1) {
 }
 
 /* Register a boot-time manager: append it to the global manager list. */
-void registerManager(void *manager) {
-    gManagerList[gManagerCount++] = manager;
+/* Register a boot-time manager singleton: append it to the global manager list. */ void registerManager(void *managerObject) {
+    gManagerList[gManagerCount++] = managerObject;
 }
 
 void unregisterManager(void) {
