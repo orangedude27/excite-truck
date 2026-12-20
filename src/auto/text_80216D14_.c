@@ -947,8 +947,8 @@ loop_test:
 #pragma pop
 
 #pragma pop
-/* Move the menu selection to the neighbouring item on the left (MoveSelectionLeft):
- * ask moveMenuSelection to pick the next X-axis candidate in that direction. */
+/* MoveSelectionLeft: ask moveMenuSelection to pick the nearest eligible item to the left
+ * of the current one (X axis, forward direction). */
 void moveMenuSelectionLeft(void *screen) { moveMenuSelection(screen, 1, 0); }
 
 /* Move the menu selection to the neighbouring item on the right: ask
