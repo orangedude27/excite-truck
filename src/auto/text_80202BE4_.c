@@ -40,7 +40,7 @@ extern s32 sShadowMapTexture;
 extern s32 lbl_8055ED00;
 extern s32 sEnvMapTexture;
 extern s32 lbl_8055ED0C;
-extern u8 lbl_8055ED10;
+extern u8 sShadowMapEnabled;
 extern u8 lbl_8055ED08;
 extern int __cntlzw(unsigned int);
 extern f32 lbl_80563134, lbl_80563138, lbl_8056313C;
@@ -807,7 +807,7 @@ void fn_80203EC0(void) {
 
 void fn_80203EF4(void) {
     /* If the shadow-map enable flag is set, run the shadow/SWL map work for the current map slot. */
-    if (lbl_8055ED10 == 0) {
+    if (sShadowMapEnabled == 0) {
         return;
     }
     drawShadowMapPasses(sShadowMapTexture);
