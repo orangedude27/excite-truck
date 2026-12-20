@@ -1933,8 +1933,8 @@ void *getOverlayClassName(void) {
     return object;
 }
 
-/* ArenaIntroOverlay vtable slot 0x28 (ownsScreen): the arena intro overlay is always
- * full-screen, so it reports the state byte 1 unconditionally. */
+/* ArenaIntroOverlay vtable slot 0x28 (ownsScreen): the arena intro overlay always
+ * covers the full screen, so its state byte is unconditionally 1. */
 u32 arenaIntroOverlayOwnsScreen(void) { return 1; }
 
 extern u8 sArenaIntroOverlayName[];
