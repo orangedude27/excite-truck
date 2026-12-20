@@ -88,7 +88,7 @@ extern f32 lbl_805610E0; // 0.0
 
 extern "C" u32 nextSndRandom(void);
 
-extern "C" void fn_800FDFF8(void *);
+extern "C" void initTaskManagerTaskList(void *);
 extern "C" void *fn_8002F53C(void *, void *, void *, s32, s32);
 extern "C" void OSInitMutex(void *);
 extern "C" void *MEMRecordStateForFrmHeap(void *, s32, s32, s32, s32);

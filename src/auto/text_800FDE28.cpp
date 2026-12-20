@@ -101,7 +101,7 @@ extern "C" u32 nextSndRandom(void);
     }
 }
 
-extern "C" void fn_800FDFF8(void *);
+extern "C" void initTaskManagerTaskList(void *);
 extern "C" void *fn_8002F53C(void *, void *, void *, s32, s32);
 extern "C" void OSInitMutex(void *);
 extern "C" void *MEMRecordStateForFrmHeap(void *, s32, s32, s32, s32);
@@ -127,7 +127,7 @@ extern u8 lbl_8055DE78;
     if ((s8)lbl_8055DE78 == 0) {
         u8 *mgr = (u8 *)&instance;
         *(s32 *)(mgr + 0x1C) = 0;
-        fn_8002F53C(mgr + 0x20, (void *)fn_800FDFF8,
+        fn_8002F53C(mgr + 0x20, (void *)initTaskManagerTaskList,
                     (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0, 0xC, 3);
         OSInitMutex(mgr);
         *(void **)(mgr + 0x18) =
@@ -172,7 +172,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(
     return archive;
 }
 
-extern "C" void fn_800FDFF8(void *list) {
+extern "C" void initTaskManagerTaskList(void *list) {
     /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
      * make the sentinel link at +4 point to itself so the list starts empty. */
     s32 *sentinel = (s32 *)((u8 *)list + 4);
