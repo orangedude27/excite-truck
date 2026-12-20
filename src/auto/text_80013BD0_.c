@@ -16,7 +16,7 @@ extern u8 hybridWarnIssued;
 extern u8 lbl_802FCE04[], lbl_802FCE88[];
 extern u8 lbl_802FCD44[], lbl_802FCD78[];
 extern u8 lbl_80558BA0;
-extern void fn_80013EDC(void *, void *, s32, char *, char *, f32, f32, f32);
+extern void drawLapInfoHudRow(void *, void *, s32, char *, char *, f32, f32, f32);
 extern void drawEntryText(void);
 extern u8 lbl_80558BBC[6];
 extern u8 lbl_802FCDB4[];
@@ -222,7 +222,7 @@ typedef struct { s32 a; Pos2_80013EDC pos; s32 d; f32 e; s32 f; s32 g; s32 h; } 
 #pragma processor 750
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f32 farg0, f32 farg1, f32 farg2)
+void drawLapInfoHudRow(void *arg0, void *name, s32 mode, char *first, char *second, f32 farg0, f32 farg1, f32 farg2)
 {
   Rec7_80013EDC L;
   Rec8_80013EDC R1;
@@ -528,7 +528,7 @@ extern f32 lbl_805603B0;
      * than one lap to run.  The kind-3 block (info->kind) instead reads
      * "LAP  INFO" / "QUALIFY  TIME:" while qualifying, and a finished readout
      * ("LAST  LAP", shown without its values) replaces the title once every
-     * racer is through.  fn_80013EDC() then redraws the line on this overlay. */
+     * racer is through.  drawLapInfoHudRow() then redraws the line on this overlay. */
     struct LapInfo {
         u8 pad0[0x10];
         s32 lap;      /* 0x10: lap the readout was last built for */
@@ -612,7 +612,7 @@ extern f32 lbl_805603B0;
             value1 = ((struct HudState *)lbl_8055D350)->info->current;
         strcpy(first, kTimedLap);
     }
-    ((void (*)(void *, void *, s32, void *, void *, f32, f32, f32))fn_80013EDC)(
+    ((void (*)(void *, void *, s32, void *, void *, f32, f32, f32))drawLapInfoHudRow)(
         hudOverlay, name, displayMode, first, second, *(f32 *)(overlay + 0x2C), value1, value2);
 
 #undef kTitleNormal
@@ -634,7 +634,7 @@ void buildTimedLapHudLine(void *obj) {
         lapValue = *(f32 *)((u8 *)lapInfo + 0x1C);
     else
         lapValue = *(f32 *)((u8 *)lapInfo + 0x14);
-    ((void (*)(void *, void *, s32, void *, void *, f32, f32, f32))fn_80013EDC)(
+    ((void (*)(void *, void *, s32, void *, void *, f32, f32, f32))drawLapInfoHudRow)(
         obj, lbl_802FCD44, 0, lbl_802FCD78, &lbl_80558BA0,
         *(f32 *)((u8 *)obj + 0x2C), lapValue, lbl_80560360);
 }
