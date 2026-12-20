@@ -5217,8 +5217,8 @@ void fn_80154D30(char *p) {
 
 extern void lbl_8032E160(void);
 /* Constructor helper: point the object's vtable slot at the vtable lbl_8032E160. */
-void installTextEntryRecordVtable(void **vtableSlot) {
-    *vtableSlot = (void *)&lbl_8032E160;
+/* Constructor callback: point the new record's vtable slot at the text-entry-record vtable lbl_8032E160. */ void installTextEntryRecordVtable(void **node) {
+    *node = (void *)&lbl_8032E160;
 }
 
 /* CodeWarrior deleting destructor: free the object with operator delete when deleteFlag > 0, then return it. */ s32 destroyObjectOnDelete(s32 object, s32 deleteFlag) {
