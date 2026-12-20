@@ -397,7 +397,7 @@ void fn_802607D0(void *row) {
 }
 
 /* Clear this selector row's expanded (+0x1E) and on-cursor (+0x1C) flags. */
-void clearSelectorRowFlags(void *row) {
+/* Clear this selector row's expanded (+0x1E) and on-cursor (+0x1C) flags (see SelectorGroupRow.expanded / on_cursor). */ void clearSelectorRowFlags(void *row) {
     *(u8 *)((u8 *)row + 0x1E) = 0;
     *(u8 *)((u8 *)row + 0x1C) = 0;
 }
