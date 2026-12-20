@@ -2929,7 +2929,7 @@ public:
     widget->vf4();
 }
 
-extern "C" void forwardWidgetVf12(void *wrapper) {
+/* Forwards the wrapper's vtable slot 0x38 (vf12) to the widget held at +0x244. */ extern "C" void forwardWidgetVf12(void *wrapper) {
     /* Forward vf12 (vtable slot 0x38) to the widget held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf12();
