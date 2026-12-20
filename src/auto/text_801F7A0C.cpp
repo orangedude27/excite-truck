@@ -1445,7 +1445,7 @@ get_node:
 #pragma scheduling on
 #pragma pop
 /* Push `node` onto the front of the F92Node list headed by `*list`. */
-extern "C" void pushNodeOntoList(F92Node **list, F92Node *node) {
+/* Push `node` onto the front of the placed-object list headed by `*list`. */ extern "C" void pushNodeOntoList(F92Node **list, F92Node *node) {
     node->next = *list;
     *list = node;
 }
