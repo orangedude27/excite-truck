@@ -45,7 +45,7 @@ int findStreamEntryBySector(int sector) {
 }
 #pragma pop
 
-/* Begin a streaming session: reset the next-sector cursor and entry count, and mark streaming active. */ void StreamBegin(void) {
+/* Begin a streaming session: reset the next-sector cursor and entry count, and mark streaming active. */ /* Begin a streaming session: reset the next-sector cursor and entry count, and mark streaming active. */ void StreamBegin(void) {
     sStreamNextSector = 0;
     sStreamEntryCount = 0;
     sStreamActive = 1;
