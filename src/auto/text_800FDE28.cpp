@@ -212,9 +212,9 @@ extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
     return var_r29;
 }
 // Read a count field from the task manager's frame heap (manager+0x18, heap+0x40); callers compare it against a minimum before allocating a task.
-extern "C" s32 getTaskHeapSizeWord(void *manager) {
-    void *heap = *(void **)((u8 *)manager + 0x18);
-    return *(s32 *)((u8 *)heap + 0x40);
+/* Reads the size word at +0x40 of the snd TaskManager's task heap (manager+0x18); callers compare it against the byte size of the task they are about to append (0x28/0x30/0x40). */ extern "C" s32 getTaskHeapSizeWord(void *taskManager) {
+    void *heapHead = *(void **)((u8 *)taskManager + 0x18);
+    return *(s32 *)((u8 *)heapHead + 0x40);
 }
 
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *, void *, void *);
