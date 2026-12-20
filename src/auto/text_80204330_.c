@@ -27,12 +27,8 @@ extern char sGuiRowTable[];
 struct Entry80204 { int unk_0x0, unk_0x4, unk_0x8; float unk_0xc, unk_0x10, unk_0x14; };
 #pragma dont_inline on
 void stampGuiTimestamp(void) {
-#define getCurrentTime KERNEL_GetTimeMs
-#define sGuiTimestamp  sGuiOpenTimeMs
     /* Stamp the GUI timestamp with the current time when the screen opens. */
-    sGuiTimestamp = (void*)getCurrentTime();
-#undef sGuiTimestamp
-#undef getCurrentTime
+    sGuiOpenTimeMs = (void *)KERNEL_GetTimeMs();
 }
 #pragma dont_inline off
 
