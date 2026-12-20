@@ -1205,7 +1205,7 @@ extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4,
     return 0;
 }
 #pragma pop
-extern "C" void dispatchContactPoint(void* source, s32 point, s32 type, s32 vehicle) {
+/* Forward a generated contact point into the contact solver fn_8019A820, supplying the source's +0x34 vector and +0x24 range float alongside the forwarded args. */ extern "C" void dispatchContactPoint(void* source, s32 point, s32 type, s32 vehicle) {
     /* Forward a generated SPHR collision point to fn_8019A820, supplying the
      * source's +0x34 vector and +0x24 float alongside the three forwarded args. */
     fn_8019A820(source, (u8*)source + 0x34, point, type, vehicle, *(f32*)((u8*)source + 0x24));
