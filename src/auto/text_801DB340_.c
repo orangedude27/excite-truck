@@ -111,8 +111,8 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remX * 64 + (remZ * 2 + node)) + 8);
     next = *(int *)(node + 0x890);
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remX * 64 + (remZ * 2 + node)) + 8);
     if (next >= 0) {
         layer = *(char **)((char *)gGroundDesc + 0x20) + next * 0x810;
         while (layer != 0) {
