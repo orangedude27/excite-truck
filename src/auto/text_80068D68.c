@@ -2233,7 +2233,7 @@ u8 fn_8006A1DC(void) {
 
 void wudSaveBtInfo(void);
 /* Alarm handler: switch to a fiber that runs the WUD BT-info persistence step on the shared alarm stack. */
-void wudShutdownAlarm(u32 pAlarm, u32 pContext)
+/* WUD shutdown alarm callback: switches onto the fiber (wudSaveBtInfo) that persists BT device info to SC, on the shared alarm stack. */ void wudShutdownAlarm(u32 pAlarm, u32 pContext)
 {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSaveBtInfo, (u8*)&wudFiberStack + 0x1000);
 }
