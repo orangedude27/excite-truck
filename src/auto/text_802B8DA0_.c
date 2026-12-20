@@ -653,7 +653,7 @@ extern short gridCellSizeTable[];
 }
 #pragma scheduling on
 #pragma pop
-/* Return the signed piece index stored at +0x14 of a racing-line RoadObject. */
+/* Return the road object's grid X coordinate (signed short at +0x14); companion to getRoadObjectGridY at +0x18. */
 short getRoadObjectGridX(void *roadObject) {
     return (short)((int *)roadObject)[5];
 }
