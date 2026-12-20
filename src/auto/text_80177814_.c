@@ -1628,7 +1628,7 @@ void registerVehicleInObjectTable(void *vehicle, int objIndex) {
 
 /* Return the object-table index of the vehicle registered for a split-screen
  * player slot (sRacerObjectTable), treating a negative slot as slot 0. */
-int getVehicleSlotIndex(int playerSlot) {
+/* Return the object-table index of the vehicle registered for a split-screen player slot, treating a negative slot as slot 0. */ int getVehicleSlotIndex(int playerSlot) {
     if (playerSlot < 0) playerSlot = 0;
     return sRacerObjectTable[playerSlot];
 }
