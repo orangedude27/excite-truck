@@ -86,7 +86,7 @@ extern s32 fn_80128668(void);
 
 #pragma scheduling invalid_target
 /* Delete the array at sPooledUiObjectArray: 16 elements of 24 bytes each, using the deleting destructor deletePooledUiObjectWhenDeleting. */
-void deletePooledUiObjectArray(void) {
+/* Global destructor: deletes the 16-entry pooled UI object array with deletePooledUiObjectWhenDeleting. */ void deletePooledUiObjectArray(void) {
     __array_delete(sPooledUiObjectArray, deletePooledUiObjectWhenDeleting, 0x18, 0x10);
 }
 #pragma scheduling on
