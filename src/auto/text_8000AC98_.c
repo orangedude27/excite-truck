@@ -950,7 +950,7 @@ void fn_8000BD98(void) {
 }
 
 /* Forward a command to the dispatcher handleSettingCommand with slot 0, writing its result through outPtr. */
-void dispatchSettingCommandSlot0(int command, int outPtr) { handleSettingCommand(0, command, outPtr); }
+/* Forward a setting command to handleSettingCommand with slot 0, writing the result through outPtr. */ void dispatchSettingCommandSlot0(int command, int outPtr) { handleSettingCommand(0, command, outPtr); }
 
 extern char lbl_802FC02C[];
 extern float lbl_8055D0B4;
