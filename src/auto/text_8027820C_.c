@@ -278,7 +278,7 @@ void queueMoviePlayback(char *name) {
 #pragma opt_propagation reset
 extern char moviePlayPending;
 /* Clear scripted-movie playback state: stop any playback and drop the queued movie. */
-void fn_802787E4(void) {
+void resetMoviePlaybackState(void) {
     #define sPlayingBack moviePlayingBack /* 1 while the captured movie plays */
     #define sPlayPending moviePlayPending /* a movie is queued to play back */
     sPlayingBack = 0;

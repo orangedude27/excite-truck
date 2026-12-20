@@ -138,7 +138,7 @@ extern void beginCscriptMovieRecording(void);
 extern void endCscriptMovieRecording(void);
 extern int fn_80278358(void);
 extern void queueMoviePlayback(char *);
-extern void fn_802787E4(void);
+extern void resetMoviePlaybackState(void);
 extern void fn_8027888C(int);
 extern void setCscriptDemoActive(int);
 extern void setMoviePlayStartTick(float);
@@ -661,7 +661,7 @@ void fn_80008F98(void)
 
         case 0x2B:
           Abend_Log((void *) (p27 + 0x200));
-          fn_802787E4();
+          resetMoviePlaybackState();
           break;
 
         case 0x30:
