@@ -3813,7 +3813,7 @@ extern "C" void fn_80142B78(void *object, f32 value) {
 }
 
 /* Clamps value into [low, high], returning min(high, max(value, low)). */
-extern "C" s32 clampS32(s32 value, s32 low, s32 high) {
+/* Clamp value into [low, high]: min(high, max(value, low)). */ extern "C" s32 clampS32(s32 value, s32 low, s32 high) {
     s32 clamped = low;
     if (value > clamped) clamped = value;
     if (clamped < high) high = clamped;
