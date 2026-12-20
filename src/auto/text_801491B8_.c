@@ -61,7 +61,7 @@ extern u8 sEmptyText;
 #define sDashText (&sDashText)
 #define sEmptyText (&sEmptyText)
 /* copy at most n chars, always terminated; macro keeps source-first evaluation order */
-#define StrCopyN80149658(d, s, cnt) do { \
+#define strCopyNTerminated(d, s, cnt) do { \
     const u8 *sp_ = (s); \
     int n_; \
     u8 *dp_ = (d); \
@@ -73,6 +73,7 @@ extern u8 sEmptyText;
         } \
     } \
 } while (0)
+#define StrCopyN80149658 strCopyNTerminated
 #include "revolution/MTX/mtxtypes.h"
 typedef struct { void *pad[3]; void *(*get)(void *, int); } IterFC;
 typedef struct { void *pad[3]; int (*has)(void *, void *); void *(*next)(void *, void *); } IterFD;
