@@ -2076,10 +2076,10 @@ void *getUnknownObjectName(void) {
     #undef s_unknownName
 }
 
-extern u8 lbl_802FB604[];
+extern u8 sInterludeOverlayName[];
 /* Returns the "InterludeOverlay" scene name string. */
 void *fn_80007C04(void) {
-    #define s_interludeOverlayName lbl_802FB604
+    #define s_interludeOverlayName sInterludeOverlayName
     return s_interludeOverlayName;
     #undef s_interludeOverlayName
 }
