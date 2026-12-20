@@ -150,7 +150,7 @@ struct ContestEntry {
 extern void statLockHookBase(void);
 // Reset words 0-3, 5 and 6 of the seven-word array in *values to -2 ("unset");
 // word 4 is deliberately left untouched.
-void initUnsetValues(void *values) {
+/* Constructor: reset words 0-3, 5, 6 of the element's seven-word array to -2 (unset); word 4 is left alone. */ void initUnsetValues(void *values) {
     ((s32 *)values)[0] = -2;
     ((s32 *)values)[1] = -2;
     ((s32 *)values)[2] = -2;
