@@ -277,13 +277,13 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
 #pragma pop
 
 #pragma dont_inline on
-extern "C" f32 aspectCorrectWidth(s32 flags, f32 value) {
+/* Undo the widescreen horizontal squeeze: when artFlags bit 0x20 is set, divide `width` by the display aspect scale (sDisplayAspectScale: 1.0 fullscreen, 0.75 widescreen) so artwork keeps its aspect. */ extern "C" f32 aspectCorrectWidth(s32 artFlags, f32 width) {
     /* Undo the widescreen horizontal squeeze: when flags bit 0x20 is set,
        divide by the display aspect scale (sDisplayAspectScale: 1.0 fullscreen,
        0.75 widescreen) so artwork keeps its aspect. */
-    if (flags & 0x20)
-        value /= sDisplayAspectScale;
-    return value;
+    if (artFlags & 0x20)
+        width /= sDisplayAspectScale;
+    return width;
 }
 #pragma dont_inline reset
 
