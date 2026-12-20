@@ -248,7 +248,7 @@ void* getRecordEntryCount(void) {
     return gBaseEntryCount;
 }
 
-/* Set the registered record-entry count (gBaseEntryCount) that sizes the record tables. */
+/* Set the registered record-entry count (gBaseEntryCount) that sizes the record tables; real body of the setBaseEntryCount thunk. */
 void setRecordEntryCount(void *count) {
     gBaseEntryCount = count;
 }
