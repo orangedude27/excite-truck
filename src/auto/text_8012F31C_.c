@@ -108,8 +108,8 @@ void MemStreamPtr_readWord(MemStreamPtr *cursor, void *destWord) {
 
 /* MemStreamPtr_GetPointer: return in *outPtr the address of the cursor's
    current position, then advance the cursor by advance bytes. */
-void MemStreamPtr_getPointer(MemStreamPtr *cursor, u8 **outPtr, s32 advance) {
+/* MemStreamPtr_GetPointer: hand back (via outPtr) the address of the cursor's current byte, then move the cursor forward by advanceBy bytes. */ void MemStreamPtr_getPointer(MemStreamPtr *cursor, u8 **outPtr, s32 advanceBy) {
     *outPtr = cursor->stream->buffer + cursor->pos;
-    cursor->pos += advance;
+    cursor->pos += advanceBy;
 }
 
