@@ -30,11 +30,10 @@ int gxGetImageArt(char* imageName) {
     return ArtSetGet(imageName);
 }
 #pragma pop
-/* Release the referenced art set through releaseArtSet when `artSet` is non-null;
-   a null handle is ignored. */
-/* Release an image art-set handle when it is non-null; ignore null. */ void releaseImageArt(void* artSet) {
+/* Release an image art-set handle when it is non-null; ignore null. */
+void releaseImageArt(void* artSet) {
     if (artSet == 0) return;
-    releaseArtSet();
+    ((void (*)(void *))releaseArtSet)(artSet);
 }
 
 /* Returns the number of frames in the image resource set behind @p image
