@@ -770,7 +770,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
 #pragma opt_lifetimes off
 /* Cyclically shift this binding entry's selected index (at +0x10) by shift within the binding count, then refresh its display name. */ int cycleControlBindingEntry(int entry, int shift)
 {
-  s32 maxBinding = fn_801A902C();
+  s32 maxBinding = getMaxControlBindingIndex();
   s32 *entryWords = (s32 *) entry;
   s32 oldIndex = entryWords[4];
   s32 wrap = maxBinding + 1;
@@ -785,7 +785,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
    input binding (highest index down to 0) and remember the index whose name/type match
    desc; finally resolve the display name into the +0x14 buffer. */
 void *initControlBindingEntry(void *self, void *desc) {
-    extern int fn_801A902C(void);
+    extern int getMaxControlBindingIndex(void);
     extern int fn_801A9050(void *, int);
     extern void setControlBindingEntryName(void *);
     extern char lbl_80341C50[];
@@ -797,7 +797,7 @@ void *initControlBindingEntry(void *self, void *desc) {
     *((char *)self + 8) = zero;
     *(char **)((char *)self + 0xC) = lbl_80341C50;
     *(s32 *)((char *)self + 0x10) = -1;
-    index = fn_801A902C();
+    index = getMaxControlBindingIndex();
     goto test;
 loop:
     entry.id = zero;
@@ -825,7 +825,7 @@ test:
 }
 
 extern int lbl_80341C40[];
-extern int fn_801A902C(void);
+extern int getMaxControlBindingIndex(void);
 extern void setControlBindingEntryName();
 char *fn_8023E52C(int gripIndex) {
     /* Return the controller grip-name string registered at the given scheme index. */
@@ -833,7 +833,7 @@ char *fn_8023E52C(int gripIndex) {
 }
 
   extern s32 lbl_80341C40[];
-extern s32 fn_801A902C(void);
+extern s32 getMaxControlBindingIndex(void);
         extern void setControlBindingEntryName(void *);
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`. */
 s32 fn_8023E540(s32 record) {

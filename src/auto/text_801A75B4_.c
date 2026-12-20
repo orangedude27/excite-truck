@@ -1310,7 +1310,7 @@ extern int lbl_8055E5D0;
 extern char *strncpy(char *, const char *, unsigned int);
 #define INPUT_BINDING_MAX_INDEX 0x15 /* highest valid index into the 22-entry input binding name table */
 
-int fn_801A902C(void) {
+int getMaxControlBindingIndex(void) {
     /* Lazily build the input-binding name table (initInputBindings) and return the highest valid binding index. */
     initInputBindings();
     return INPUT_BINDING_MAX_INDEX;
