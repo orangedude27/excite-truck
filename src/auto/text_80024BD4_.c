@@ -26,7 +26,7 @@ int mbtowcNoconv(short *pwc, unsigned char *s, int n) {
     return 1;
 }
 
-int fn_80024C38(signed char *s, signed char wchar) {
+int wctombNoconv(signed char *s, signed char wchar) {
     /* wctomb for the no-conversion locale: store the wide char as one byte and return 1, or 0 if s is null. */
     if (s == 0) return 0;
     *s = wchar;
