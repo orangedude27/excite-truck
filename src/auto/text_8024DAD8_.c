@@ -2903,7 +2903,7 @@ copied1:
 #pragma pop
 
 /* Sets the s32 field at +0x44 of the indexed 0x48-byte chassis record in the
-   ChassisList's array (the complement of the fn_802524BC getter). */
+   ChassisList's array (the complement of the getChassisRecordValue getter). */
 void fn_80252454(void *list, s32 chassisIndex, s32 value) {
     s32 offset = chassisIndex * 0x48;
     s32 *records = *(s32 **)((char *)list + 4);
@@ -2943,7 +2943,7 @@ u8 fn_802524A8(void *list, s32 chassisIndex) {
     return *(u8 *)((char *)records + offset + 0x41);
 }
 
-s32 fn_802524BC(void *table, s32 recordIndex) {
+s32 getChassisRecordValue(void *table, s32 recordIndex) {
     // Read the s32 field at +0x44 of the given 0x48-byte record.
     s32 byteOffset = recordIndex * 0x48;
     s32 *records = *(s32 **)((char *)table + 4);
