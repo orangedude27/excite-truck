@@ -1826,7 +1826,7 @@ void fn_801C7374(void) {
 
 void showEntryListPanel(void) {
 #define sEntryListShown lbl_8055E839
-    /* Show the debug timeline entry-list panel. */
+    /* Raise the flag that shows the debug timeline entry-list panel. */
     sEntryListShown = 1;
 #undef sEntryListShown
 }
