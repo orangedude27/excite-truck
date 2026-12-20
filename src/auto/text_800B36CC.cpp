@@ -533,7 +533,7 @@ extern "C" void vfLockRelease(void *arg0);
 extern "C" s32 vfLockAcquire(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
 extern "C" s32 VFiPFVOL_IsMountPending(void *);
-extern "C" s32 fn_800A53DC(void *);
+extern "C" s32 vfIsUnmountPending(void *);
 extern "C" void vfClearUnmountPending(void *);
 extern "C" void vfClearMountPending(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
@@ -11393,7 +11393,7 @@ done:
 extern "C" s32 VFiPFVOL_UpdateMountState(void *volume) {
     s32 mountResult;
     if (VFiPFVOL_IsMediaPresent(volume) != 0) {
-        if (fn_800A53DC(volume) != 0 && (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) == 0) {
+        if (vfIsUnmountPending(volume) != 0 && (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)volume);
             VFiPFDIR_FinalizeAllDirs((u8 *)volume);
             if (vfPollVolumeStatus(volume, 1) == 0) {
@@ -11433,7 +11433,7 @@ block_13:
             goto block_25;
         }
     } else {
-        if (fn_800A53DC(volume) != 0 && (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) == 0) {
+        if (vfIsUnmountPending(volume) != 0 && (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)volume);
             VFiPFDIR_FinalizeAllDirs((u8 *)volume);
             if (vfPollVolumeStatus(volume, 1) == 0) {
@@ -11463,7 +11463,7 @@ block_25:
 #pragma pop
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" s32 VFiPFVOL_IsMountPending(void *);
-extern "C" s32 fn_800A53DC(void *);
+extern "C" s32 vfIsUnmountPending(void *);
 extern "C" void vfClearUnmountPending(void *);
 extern "C" void vfClearMountPending(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
@@ -11474,7 +11474,7 @@ extern "C" s32 vfUpdateMountState(void *arg0) {
     s32 result;
     u16 flags;
     if (VFiPFVOL_IsMediaPresent(arg0) != 0) {
-        if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
+        if (vfIsUnmountPending(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
             VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
             if (vfPollVolumeStatus(arg0, 1) == 0) {
@@ -11514,7 +11514,7 @@ block_13:
             goto block_25;
         }
     } else {
-        if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
+        if (vfIsUnmountPending(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
             VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
             if (vfPollVolumeStatus(arg0, 1) == 0) {
@@ -11928,7 +11928,7 @@ extern "C" s32 unmountVolume(void *, s32);
     }
     vfLockAcquire(vol + 0x1F90);
     if (VFiPFVOL_IsMediaPresent(vol) != 0) {
-        if ((fn_800A53DC(vol) != 0) && !(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
+        if ((vfIsUnmountPending(vol) != 0) && !(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
             VFiPFFILE_FinalizeAllFiles(vol);
             VFiPFDIR_FinalizeAllDirs(vol);
             if (vfPollVolumeStatus(vol, 1) == 0) {
@@ -11969,7 +11969,7 @@ check_error:
             goto done;
         }
     } else {
-        if ((fn_800A53DC(vol) != 0) && !(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
+        if ((vfIsUnmountPending(vol) != 0) && !(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
             VFiPFFILE_FinalizeAllFiles(vol);
             VFiPFDIR_FinalizeAllDirs(vol);
             if (vfPollVolumeStatus(vol, 1) == 0) {
@@ -26684,7 +26684,7 @@ extern "C" void vfClearMountPending(void *volume) {
 
 /* Return 1 when a VFiPFVolume's VF_VOL_UNMOUNT_PENDING flag (bit 5 of its
    flags word at +0x1F8C) is set. */
-extern "C" s32 fn_800A53DC(void *volume) {
+extern "C" s32 vfIsUnmountPending(void *volume) {
     return ((u16)VF_VOLUME(volume)->flags >> 5U) & 1;
 }
 
