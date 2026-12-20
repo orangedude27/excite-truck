@@ -724,7 +724,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
 extern int createSaveObject(void *);
 extern int lookupStatTypeById(int);
 extern void initInlinePtrVec7(void *);
-extern void fn_801CC8EC(void *);
+extern void initStatFreeList(void *);
 extern void *initSoundNameBlock(void *);
 extern void **ptrVecPushSlot(void *);
 extern void *fn_801CB954();
@@ -749,7 +749,7 @@ void createStatHandler(void) {
     object = operatorNew(0x618, strings + 0x190);
     if (object != 0) {
         initInlinePtrVec7((char *)object + 0x18);
-        fn_801CC8EC((char *)object + 0x29C);
+        initStatFreeList((char *)object + 0x29C);
         initSoundNameBlock((char *)object + 0x2C0);
         *(int *)((char *)object + 0x40) = createSaveObject(strings + 0x19C);
         *(int *)((char *)object + 0x2A4) = createSaveObject(strings + 0x1AC);
@@ -938,7 +938,7 @@ extern void *memset(void *, int, unsigned long);
     return names;
 }
 
-void fn_801CC8EC(void *arg0) {
+void initStatFreeList(void *arg0) {
     /* Initialize the stat-node free-list head: empty head at +0 and tail pointing back at the head at +4. */
     typedef struct {
         void *head;
