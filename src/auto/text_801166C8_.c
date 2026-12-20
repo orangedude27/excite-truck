@@ -9893,7 +9893,7 @@ void clearModeExitRequest(void) {
 }
 
 #pragma dont_inline on
-void pumpSystemTasksImpl(void* alarm) {
+/* Periodic alarm callback: drain home-button work (HomeMenu_drainHandover), then dispatch pending background tasks (dispatchBgTasksIfDue). */ void pumpSystemTasksImpl(void* alarm) {
     /* Periodic alarm callback: drain home-button work (HomeMenu_drainHandover), then dispatch pending background tasks (dispatchBgTasksIfDue). */
     dispatchBgTasksIfDue(HomeMenu_drainHandover(alarm));
 }
