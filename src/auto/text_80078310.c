@@ -1134,7 +1134,7 @@ extern void btaPostTaskMsg(void *);
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
-extern void fn_8007096C(u32 code, void *msg, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
@@ -2100,7 +2100,7 @@ void btm_read_rssi_complete(u8 *hciEvent) {
             connHandle = (u16)(hciEvent[1] + (hciEvent[2] << 8));
             results.rssi = (s8)hciEvent[3];
             if (btmControlBlock[0x27C0] >= 4)
-                ((void (*)(u32, void *, s32, u32))fn_8007096C)(
+                ((void (*)(u32, void *, s32, u32))bteLogMsg2)(
                     0xD0003, lbl_80315FBC, results.rssi, results.hci_status);
             for (aclIndex = 0; aclIndex < 4; aclIndex++, aclRec += 0x11C) {
                 if (aclRec[0x119] != 0 && connHandle == *(u16 *)aclRec) {
@@ -2148,7 +2148,7 @@ void btm_read_link_quality_complete(u8 *hciEvent) {
             connHandle = (u16)(hciEvent[1] + (hciEvent[2] << 8));
             results.link_quality = hciEvent[3];
             if (btm_cb_trace_level >= 4) {
-                ((void (*)(u32, void *, u32, u32))fn_8007096C)(
+                ((void (*)(u32, void *, u32, u32))bteLogMsg2)(
                     0xD0003, BTM_LNK_QUALITY_TRACE_FMT, results.link_quality, results.hci_status);
             }
             /* Search through the list of active channels for the correct BD Addr */
@@ -2218,7 +2218,7 @@ void btm_chg_all_acl_pkt_types(BOOLEAN start) {
                 spC[8] = 0;
                 BTM_SetPowerMode(0x80, p + 8, (void *)spC);
             } else {
-                if (btmControlBlock[0x27C0] >= 5) fn_8007096C(0xD0004, ctx.log + 0x3EC, *(u16 *)p, *(u16 *)(p + 2));
+                if (btmControlBlock[0x27C0] >= 5) bteLogMsg2(0xD0004, ctx.log + 0x3EC, *(u16 *)p, *(u16 *)(p + 2));
                 pkt = *(u16 *)(p + 4);
                 mask = *(u16 *)(btmControlBlock + 0x654);
                 mode = btmControlBlock[0x636];
@@ -3583,7 +3583,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
     tHID_CONN_VIEW *p_hcon = NULL;
 
     if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-        ((void (*)(u32, void *, u32, u16))fn_8007096C)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
+        ((void (*)(u32, void *, u32, u16))bteLogMsg2)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
 
     /* Find the device this channel belongs to */
     for (dhandle = 0; dhandle < HIDH_MAX_DEVICES; dhandle++) {

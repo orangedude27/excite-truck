@@ -1133,7 +1133,7 @@ extern void btaPostTaskMsg(void *);
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
-extern void fn_8007096C(u32 code, void *msg, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
@@ -2500,7 +2500,7 @@ void btm_sco_chk_pend_unpark(UINT8 hci_status, UINT16 hci_handle, UINT8 mode) {
         if (hci_handle != acl_handle)
             goto next;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_API)
-            fn_8007096C(TRACE_LAYER_BTM | TRACE_TYPE_API, lbl_8031664C, acl_handle, btm_cb_desired_sco_mode);
+            bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_API, lbl_8031664C, acl_handle, btm_cb_desired_sco_mode);
         btm_chg_all_acl_pkt_types(TRUE);
         if (btm_cb_esco_supported == 0) {
             /* 1.1 controller: the record's eSCO packet types become SCO ones */
@@ -3469,7 +3469,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
     tHID_CONN_VIEW *p_hcon = NULL;
 
     if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-        ((void (*)(u32, void *, u32, u16))fn_8007096C)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
+        ((void (*)(u32, void *, u32, u16))bteLogMsg2)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
 
     /* Find the device this channel belongs to */
     for (dhandle = 0; dhandle < HIDH_MAX_DEVICES; dhandle++) {

@@ -1133,7 +1133,7 @@ extern void btaPostTaskMsg(void *);
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
-extern void fn_8007096C(u32 code, void *msg, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
@@ -1703,7 +1703,7 @@ extern void bteLogMsg0(u32 trace_set_mask, void *fmt_str);
 extern void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param);
 
 
-extern void fn_8007096C(u32 traceMask, void *format, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 traceMask, void *format, u16 param1, u16 param2);
 
 
 extern void fn_80070984(u32 traceMask, void *format);
@@ -2851,7 +2851,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
     }
 
     if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: rmt_name_complete status:%d State:%d" */
-        fn_8007096C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316E44, status,
+        bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316E44, status,
                     p_dev_rec ? p_dev_rec->sec_state : 0);
 
     if (!p_dev_rec)
@@ -2948,7 +2948,7 @@ void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
     UINT32 authen_enable;
 
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT) {
-        fn_8007096C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316E7C, status,
+        bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316E7C, status,
                     dev ? dev->sec_state : 0);
     }
 
@@ -3071,7 +3071,7 @@ void btm_sec_mkey_comp_event(u16 handle, u8 status, u8 event) {
     fallback_bd_addr[5] = lbl_80560D45;
 
     if (btmControlBlock[0x27C0] >= 4) {
-        fn_8007096C(0xD0003, lbl_80316EB0, status,
+        bteLogMsg2(0xD0003, lbl_80316EB0, status,
                     device != 0 ? ((u8 *)device)[0x7F] : 0);
     }
 
@@ -3093,7 +3093,7 @@ void btm_sec_encrypt_change(UINT16 handle, UINT8 status, UINT8 encr_enable) {
 
     p_dev_rec = btm_find_dev_by_handle(handle);
     if (btmControlBlock[0x27C0] >= 4) {
-        fn_8007096C(0xD0003, lbl_80316EE0, status,
+        bteLogMsg2(0xD0003, lbl_80316EE0, status,
                     p_dev_rec != NULL ? ((u8 *)p_dev_rec)[0x7F] : 0);
     }
     if (p_dev_rec == NULL) {
@@ -3712,7 +3712,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
     dev->sec_req &= ~(BTM_SEC_IN_AUTHORIZE | BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_ENCRYPT |
                       BTM_SEC_OUT_AUTHORIZE | BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_ENCRYPT);
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-        ((void (*)(u32, void *, u32, u32))fn_8007096C)(
+        ((void (*)(u32, void *, u32, u32))bteLogMsg2)(
             TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x9A8, /* "Security Manager: trusted:0x%04x%04x" */
             dev->trusted_mask[1], dev->trusted_mask[0]);
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)

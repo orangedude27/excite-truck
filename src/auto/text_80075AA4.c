@@ -1134,7 +1134,7 @@ extern void btaPostTaskMsg(void *);
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
-extern void fn_8007096C(u32 code, void *msg, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
@@ -3227,7 +3227,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
     tHID_CONN_VIEW *p_hcon = NULL;
 
     if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-        ((void (*)(u32, void *, u32, u16))fn_8007096C)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
+        ((void (*)(u32, void *, u32, u16))bteLogMsg2)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
 
     /* Find the device this channel belongs to */
     for (dhandle = 0; dhandle < HIDH_MAX_DEVICES; dhandle++) {

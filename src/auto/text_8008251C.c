@@ -1134,7 +1134,7 @@ extern void btaPostTaskMsg(void *);
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
-extern void fn_8007096C(u32 code, void *msg, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
@@ -1704,7 +1704,7 @@ extern void bteLogMsg0(u32 trace_set_mask, void *fmt_str);
 extern void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param);
 
 
-extern void fn_8007096C(u32 traceMask, void *format, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 traceMask, void *format, u16 param1, u16 param2);
 
 
 extern void fn_80070984(u32 traceMask, void *format);

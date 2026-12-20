@@ -1133,7 +1133,7 @@ extern void btaPostTaskMsg(void *);
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
-extern void fn_8007096C(u32 code, void *msg, u16 param1, u16 param2);
+extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
@@ -3163,7 +3163,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
     tHID_CONN_VIEW *p_hcon = NULL;
 
     if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-        ((void (*)(u32, void *, u32, u16))fn_8007096C)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
+        ((void (*)(u32, void *, u32, u16))bteLogMsg2)(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x274, l2cap_cid, p_cfg->result); /* "HID - Rcvd cfg cfm, CID: 0x%x  Result: %d" */
 
     /* Find the device this channel belongs to */
     for (dhandle = 0; dhandle < HIDH_MAX_DEVICES; dhandle++) {
@@ -3737,7 +3737,7 @@ void rfc_mx_sm_state_idle(void *muxControlBlock, s32 event, void *eventData) {
     extern u8 lbl_803C4828[];
     extern char jumptable_803197F8[];
     extern void bteLogMsg1(u32, void *, u16);
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void PORT_StartCnf(void *, u16);
     extern void rfc_timer_start(void *, u16);
     char *traceStrings = jumptable_803197F8;
@@ -3766,7 +3766,7 @@ void rfc_mx_sm_state_idle(void *muxControlBlock, s32 event, void *eventData) {
     case 11:
     case 12:
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u8, s32))fn_8007096C)(0x90000, traceStrings + 0x3C, mcb[0x6C], event);
+            ((void (*)(u32, void *, u8, s32))bteLogMsg2)(0x90000, traceStrings + 0x3C, mcb[0x6C], event);
         break;
     case 10:
         if (mcb[0x6D] != 0) {
@@ -3796,7 +3796,7 @@ void rfc_mx_sm_state_idle(void *muxControlBlock, s32 event, void *eventData) {
         break;
     default:
         if (lbl_803C4828[0x414] >= 4)
-            ((void (*)(u32, void *, s32, u8))fn_8007096C)(0x90003, traceStrings + 0x70, event, mcb[0x6C]);
+            ((void (*)(u32, void *, s32, u8))bteLogMsg2)(0x90003, traceStrings + 0x70, event, mcb[0x6C]);
         break;
     }
 }
@@ -3805,7 +3805,7 @@ void rfc_mx_sm_state_wait_conn_cnf(void *muxCb, s32 event, void *eventData) {
     extern u8 lbl_803C4828[];
     extern char jumptable_803197F8[];
     extern void bteLogMsg1(u32, void *, u16);
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     char *trace = jumptable_803197F8;
     u8 config[0x3C];
 
@@ -3816,7 +3816,7 @@ void rfc_mx_sm_state_wait_conn_cnf(void *muxCb, s32 event, void *eventData) {
     switch (event) {
     case 6:
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u8, s32))fn_8007096C)(0x90000, trace + 0x3C, *(u8 *)((u8 *)muxCb + 0x6C), event);
+            ((void (*)(u32, void *, u8, s32))bteLogMsg2)(0x90000, trace + 0x3C, *(u8 *)((u8 *)muxCb + 0x6C), event);
         break;
     case 9:
         if (*(u16 *)eventData != 0) {
@@ -3845,7 +3845,7 @@ void rfc_mx_sm_state_wait_conn_cnf(void *muxCb, s32 event, void *eventData) {
         break;
     default:
         if (lbl_803C4828[0x414] >= 4)
-            ((void (*)(u32, void *, s32, u8))fn_8007096C)(0x90003, trace + 0x70, event, *(u8 *)((u8 *)muxCb + 0x6C));
+            ((void (*)(u32, void *, s32, u8))bteLogMsg2)(0x90003, trace + 0x70, event, *(u8 *)((u8 *)muxCb + 0x6C));
         break;
     }
 }
@@ -3855,7 +3855,7 @@ void rfc_mx_sm_state_configure(void *p_mcb, s32 event, void *p_data) {
     extern u8 lbl_803C4828[];
     extern char jumptable_803197F8[];
     extern void bteLogMsg1(u32, void *, u16);
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void rfc_mx_conf_ind(void *, void *);
     extern void rfc_mx_conf_cnf(void *, u16 *);
     extern void PORT_CloseInd(void *);
@@ -3868,7 +3868,7 @@ void rfc_mx_sm_state_configure(void *p_mcb, s32 event, void *p_data) {
     case 6:
     case 9:
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, s32, s32))fn_8007096C)(0x90000, trace + 0x3C, *(u8 *)((u8 *)p_mcb + 0x6C), event);
+            ((void (*)(u32, void *, s32, s32))bteLogMsg2)(0x90000, trace + 0x3C, *(u8 *)((u8 *)p_mcb + 0x6C), event);
         break;
     case 12:
         rfc_mx_conf_ind(p_mcb, p_data);
@@ -3882,7 +3882,7 @@ void rfc_mx_sm_state_configure(void *p_mcb, s32 event, void *p_data) {
         break;
     default:
         if (lbl_803C4828[0x414] >= 4)
-            ((void (*)(u32, void *, s32, s32))fn_8007096C)(0x90003, trace + 0x70, event, *(u8 *)((u8 *)p_mcb + 0x6C));
+            ((void (*)(u32, void *, s32, s32))bteLogMsg2)(0x90003, trace + 0x70, event, *(u8 *)((u8 *)p_mcb + 0x6C));
         break;
     }
 }
@@ -3892,7 +3892,7 @@ void rfc_mx_sm_sabme_wait_ua(void *p_mcb, s32 event, void *p_data) {
     extern u8 lbl_803C4828[];
     extern char jumptable_803197F8[];
     extern void bteLogMsg1(u32, void *, u16);
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void rfc_mx_conf_ind(void *, void *);
     extern void rfc_mx_conf_cnf(void *, u16 *);
     extern void rfc_timer_stop(void *);
@@ -3906,7 +3906,7 @@ void rfc_mx_sm_sabme_wait_ua(void *p_mcb, s32 event, void *p_data) {
     case 6:
     case 9:
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, s32, s32))fn_8007096C)(0x90000, trace + 0x3C, mcb[0x6C], event);
+            ((void (*)(u32, void *, s32, s32))bteLogMsg2)(0x90000, trace + 0x3C, mcb[0x6C], event);
         break;
     case 12:
         rfc_mx_conf_ind(p_mcb, p_data);
@@ -3933,7 +3933,7 @@ void rfc_mx_sm_sabme_wait_ua(void *p_mcb, s32 event, void *p_data) {
         break;
     default:
         if (lbl_803C4828[0x414] >= 4)
-            ((void (*)(u32, void *, s32, s32))fn_8007096C)(0x90003, trace + 0x70, event, mcb[0x6C]);
+            ((void (*)(u32, void *, s32, s32))bteLogMsg2)(0x90003, trace + 0x70, event, mcb[0x6C]);
         break;
     }
 }
@@ -3970,7 +3970,7 @@ void rfc_mx_sm_state_wait_sabme(void *p_mcb, s32 event, void *p_data) {
         return;
     default:
         if (rfc_cb_trace_level >= 4)
-            ((void (*)(u32, void *, s32, u16))fn_8007096C)(0x90003, lbl_80319868, event, mcb->state);
+            ((void (*)(u32, void *, s32, u16))bteLogMsg2)(0x90003, lbl_80319868, event, mcb->state);
         return;
     }
 }
@@ -3980,7 +3980,7 @@ void rfc_mx_sm_state_connected(void *arg0, s32 arg1, void *arg2) {
     extern char lbl_80319868[];
     extern char lbl_803199B8[];
     extern void bteLogMsg1(u32, void *, u16);
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void rfc_timer_start(void *, u16);
     extern void rfc_send_disc(void *, s32, void *);
     extern void rfc_send_ua(void *, s32, void *);
@@ -4007,7 +4007,7 @@ void rfc_mx_sm_state_connected(void *arg0, s32 arg1, void *arg2) {
         return;
     default:
         if (lbl_803C4828[0x414] >= 4)
-            ((void (*)(u32, void *, s32, u16))fn_8007096C)(0x90003, lbl_80319868, arg1, *(u8 *)((u8 *)arg0 + 0x6C));
+            ((void (*)(u32, void *, s32, u16))bteLogMsg2)(0x90003, lbl_80319868, arg1, *(u8 *)((u8 *)arg0 + 0x6C));
         return;
     }
 }
@@ -4018,7 +4018,7 @@ void rfc_mx_sm_state_disc_wait_ua(void *muxCb, s32 event, void *eventData) {
     extern char lbl_80319A0C[];
     extern char lbl_80319868[];
     extern void bteLogMsg1(u32, void *, u16);
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void rfc_send_ua(void *, s32, void *);
     extern void GKI_freebuf(void *);
     extern void PORT_CloseInd(void *);
@@ -4072,7 +4072,7 @@ void rfc_mx_sm_state_disc_wait_ua(void *muxCb, s32 event, void *eventData) {
     }
 
     if (lbl_803C4828[0x414] >= 4)
-        ((void (*)(u32, void *, s32, u32))fn_8007096C)(0x90003, lbl_80319868, event, muxCbBytes[0x6c]);
+        ((void (*)(u32, void *, s32, u32))bteLogMsg2)(0x90003, lbl_80319868, event, muxCbBytes[0x6c]);
 }
 
 /* Handle the L2CA_ConfigCnf event on the RFCOMM multiplexer channel. If L2CAP
@@ -4090,7 +4090,7 @@ void rfc_mx_conf_cnf(void *arg0, u16 *arg1) {
     if (rfc_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
         /* "rfc_mx_conf_cnf p_cfg:%08x res:%d " - the cast keeps the pointer
            whole in the third argument. */
-        ((void (*)(u32, void *, void *, u16))fn_8007096C)(
+        ((void (*)(u32, void *, void *, u16))bteLogMsg2)(
             TRACE_LAYER_RFCOMM | TRACE_TYPE_EVENT, lbl_80319A70, p_cfg,
             p_cfg ? p_cfg->result : 0);
     }
@@ -4237,7 +4237,7 @@ void rfc_port_sm_state_closed(void *p_port, u16 event, void *p_data) {
     case 5:
         Port_TimeOutCloseMux(*(void **)(port + 0x6C));
         if (lbl_803C4828[0x414] >= 1)
-            fn_8007096C(0x90000, lbl_80319AC4, port[0x68], event);
+            bteLogMsg2(0x90000, lbl_80319AC4, port[0x68], event);
         return;
     }
     if (lbl_803C4828[0x414] >= 2)
@@ -4260,7 +4260,7 @@ void rfc_port_sm_sabme_wait_ua(void *p_port, u16 event, void *p_data) {
     case 11:
     log_event:
         if (lbl_803C4828[0x414] >= 1)
-            fn_8007096C(0x90000, lbl_80319AC4, portCb[0x68], event);
+            bteLogMsg2(0x90000, lbl_80319AC4, portCb[0x68], event);
         return;
     case 12:
         rfc_port_timer_start(p_port, 3);
@@ -4319,7 +4319,7 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
     extern char lbl_80319AB0[];
     extern void rfc_port_closed(void *);
     extern void rfc_send_ua();
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void bteLogMsg0(u32, void *);
     extern void bteLogMsg1(u32, void *, u16);
     u8 *port = (u8 *)p_port;
@@ -4340,7 +4340,7 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
     case 9:
     case 12:
         if (lbl_803C4828[0x414] >= 1)
-            fn_8007096C(0x90000, messages + 0x14, port[0x68], event);
+            bteLogMsg2(0x90000, messages + 0x14, port[0x68], event);
         return;
     case 13:
         btm_sec_abort_access_req((u8 *)*(void **)(port + 0x6C) + 0x62);
@@ -4396,7 +4396,7 @@ void rfc_port_sm_orig_wait_sec_check(void *port, u16 event, void *data) {
         return;
     case 9:
     case 0:
-        if (lbl_803C4828[0x414] >= 1) fn_8007096C(0x90000, messages + 0x14, portBytes[0x68], event);
+        if (lbl_803C4828[0x414] >= 1) bteLogMsg2(0x90000, messages + 0x14, portBytes[0x68], event);
         return;
     case 12:
         btm_sec_abort_access_req((u8 *)*(void **)(portBytes + 0x6C) + 0x62);
@@ -4419,7 +4419,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
     extern u8 lbl_803C4828[];
     extern char lbl_80319AC4[];
     extern char lbl_80319CE8[];
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void bteLogMsg1(u32, void *, u16);
     extern void rfc_send_disc();
     extern void rfc_port_closed(void *);
@@ -4432,7 +4432,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
     switch (event) {
     case 9:
         if (lbl_803C4828[0x414] >= 1) {
-            fn_8007096C(0x90000, lbl_80319AC4, port[0x68], event);
+            bteLogMsg2(0x90000, lbl_80319AC4, port[0x68], event);
         }
         return;
 
@@ -4486,7 +4486,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
     case 5:
         Port_TimeOutCloseMux(*(void **)(port + 0x6C));
         if (lbl_803C4828[0x414] >= 1) {
-            fn_8007096C(0x90000, lbl_80319AC4, port[0x68], event);
+            bteLogMsg2(0x90000, lbl_80319AC4, port[0x68], event);
         }
         return;
     }
@@ -4502,7 +4502,7 @@ void rfc_port_sm_disc_wait_ua(void *p_port, s32 event, void *p_data) {
     extern char lbl_80319AC4[];
     extern char lbl_80319D48[];
     extern void bteLogMsg1(u32, void *, u16);
-    extern void fn_8007096C(u32, void *, u16, u16);
+    extern void bteLogMsg2(u32, void *, u16, u16);
     extern void rfc_port_closed(void *);
     extern void GKI_freebuf(void *);
     extern void rfc_send_dm(void *, u8, BOOLEAN);
@@ -4513,7 +4513,7 @@ void rfc_port_sm_disc_wait_ua(void *p_port, s32 event, void *p_data) {
     case 9:
     case 11:
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32, u32))fn_8007096C)(0x90000, lbl_80319AC4, port[0x68], event);
+            ((void (*)(u32, void *, u32, u32))bteLogMsg2)(0x90000, lbl_80319AC4, port[0x68], event);
         return;
     case 13:
         rfc_port_closed(p_port);
