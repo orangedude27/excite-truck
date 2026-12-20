@@ -657,7 +657,7 @@ extern "C" s32 fn_800F27CC(void *archive) {
 #pragma dont_inline off
 
 /* Convert a sound label string to its sound ID through the archive's file-reader label tree. */
-extern "C" s32 fn_800F27D4(void *archive, s32 labelString) {
+extern "C" s32 getSoundIdFromLabelString(void *archive, s32 labelString) {
     SoundArchiveFileReaderLayout *reader = (SoundArchiveFileReaderLayout *)*(void **)((u8 *)archive + 4);
     return ConvertLabelStringToId__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFPCQ56nw4hbm3snd6detail16SoundArchiveFile10StringTreePCc(reader, reader->stringTree, labelString);
 }
@@ -2243,7 +2243,7 @@ u32 nw4hbm::snd::SoundArchivePlayer::detail_ConvertLabelStringToSoundId(const ch
     if (*(u32 *)((u8 *)this + 0x10) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80325BE8, 0x163, (const char *)lbl_80325BB8);
     }
-    return (u32)fn_800F27D4(*(void **)((u8 *)this + 0x10), (s32)label);
+    return (u32)getSoundIdFromLabelString(*(void **)((u8 *)this + 0x10), (s32)label);
 }
 #pragma pop
 #pragma pop

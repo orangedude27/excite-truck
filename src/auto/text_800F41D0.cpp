@@ -464,7 +464,7 @@ M2C_UNK GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(s32);
 
 #pragma dont_inline off
 
-extern "C" s32 fn_800F27D4(void *archive, s32 labelString);
+extern "C" s32 getSoundIdFromLabelString(void *archive, s32 labelString);
 
 
 M2C_UNK GetSoundType__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl(s32);
@@ -1743,7 +1743,7 @@ u32 nw4hbm::snd::SoundArchivePlayer::detail_ConvertLabelStringToSoundId(const ch
     if (*(u32 *)((u8 *)this + 0x10) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80325BE8, 0x163, (const char *)lbl_80325BB8);
     }
-    return (u32)fn_800F27D4(*(void **)((u8 *)this + 0x10), (s32)label);
+    return (u32)getSoundIdFromLabelString(*(void **)((u8 *)this + 0x10), (s32)label);
 }
 #pragma pop
 #pragma pop
