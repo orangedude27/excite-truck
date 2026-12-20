@@ -54,10 +54,10 @@ extern u8 lbl_8032E1CC[];
 extern u8 lbl_80559FB8[];
 extern s32 gFrameCount;
 extern f32 sCurrentGameTime, lbl_8056163C, sOneScale;
-extern u8 lbl_80559F04;
+extern u8 sFmtInt;
 extern u8 lbl_80559F08;
 extern u8 lbl_80559F0C;
-#define lbl_80559F04 (&lbl_80559F04)
+#define sFmtInt (&sFmtInt)
 #define lbl_80559F08 (&lbl_80559F08)
 #define lbl_80559F0C (&lbl_80559F0C)
 /* copy at most n chars, always terminated; macro keeps source-first evaluation order */
@@ -593,7 +593,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     u8 *fillFirst, *fillSecond;
     if (*(s32 *)(self + 8) == 0) return 0;
     id = *(s32 *)(params + 4);
-    boundedSprintf(self + 0x2C, 0x14, lbl_80559F04, id);
+    boundedSprintf(self + 0x2C, 0x14, sFmtInt, id);
     StrCopyN80149658(self + 0x40, getOrdinalText(id), 5);
     if (getRecordPlayerCount() == 1) {
         boundedSprintf(buf, 0x32, msgTable + 0x30, *(s32 *)(params + 4));
@@ -619,7 +619,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     formatScoreText(self + 0x6D, 0x14, endValue);
     {
         s32 value = *(s32 *)(params + 0x1C);
-        boundedSprintf(self + 0x225, 0x14, value != 0 ? lbl_80559F04 : lbl_80559F08, value);
+        boundedSprintf(self + 0x225, 0x14, value != 0 ? sFmtInt : lbl_80559F08, value);
     }
     {
         s32 value = getGradeRank(valueDelta);
