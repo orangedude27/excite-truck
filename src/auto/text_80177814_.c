@@ -310,7 +310,7 @@ void fn_80176A6C(void);
 void setGameFrameCount(int);
 void fn_8026C014(int);
 void expireReplayHistory(int, int);
-void fn_801777B4(void);
+void updateAllPhysicsListeners(void);
 int isTileCaptureActive(void);
 void fn_80265D84(void);
 void fn_80265D88(void);
@@ -474,7 +474,7 @@ void fn_80177F40(void)
   fn_80265D88();
   if (flag == 0)
   {
-    fn_801777B4();
+    updateAllPhysicsListeners();
     setGameFrameCount(gFrameCount + 1);
   }
   tickSoundFrameCounter();

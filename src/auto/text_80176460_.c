@@ -1002,7 +1002,7 @@ extern "C" void callPhysicsListenerSlot2(void* listener) {
     ((Dummy*)listener)->f2();
 }
 #pragma cplusplus on
-/* Call the listener's 4th virtual method (vtable +0x14); fn_801777B4 runs this on every registered physics listener. */ extern "C" void callPhysicsListenerSlot14(int* obj) {
+/* Call the listener's 4th virtual method (vtable +0x14); updateAllPhysicsListeners runs this on every registered physics listener. */ extern "C" void callPhysicsListenerSlot14(int* obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -1010,7 +1010,7 @@ extern "C" void callPhysicsListenerSlot2(void* listener) {
         virtual void f3();
     };
     /* Physics-listener fan-out invoker: call the listener's 4th virtual method
-     * (vtable +0x14). fn_801777B4 passes this to forEachPhysicsListener to run that slot
+     * (vtable +0x14). updateAllPhysicsListeners passes this to forEachPhysicsListener to run that slot
      * on every registered listener. */
     ((Dummy*)obj)->f3();
 }
@@ -1088,7 +1088,7 @@ void invokeAllPhysicsListenersSlot2(void) { forEachPhysicsListener(&callPhysicsL
 
 /* Runs the slot-3 virtual method on every registered listener by handing the
    fan-out callback callPhysicsListenerSlot14 to the per-listener iteration helper. */
-void fn_801777B4(void) { forEachPhysicsListener(&callPhysicsListenerSlot14); }
+void updateAllPhysicsListeners(void) { forEachPhysicsListener(&callPhysicsListenerSlot14); }
 
 extern void shutdownPhysicsListener(int *);
 /* Tear down every registered physics listener: run the per-listener callback shutdownPhysicsListener on each slot via forEachPhysicsListener. */
