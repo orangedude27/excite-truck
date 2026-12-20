@@ -10488,7 +10488,7 @@ extern "C" void fn_8021E1C8(void *, s32, s32);
     }
 }
 
-extern "C" void fn_80229EB4(void *widget) {
+extern "C" void clearListWidgetSelection(void *widget) {
     /* Reset the list widget's selection/step result (+0x260) and its active flag (+0x268). */
     *(u8 *)((char *)widget + 0x268) = 0;
     *(s32 *)((char *)widget + 0x260) = 0;
