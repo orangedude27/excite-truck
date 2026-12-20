@@ -6112,9 +6112,9 @@ check:
 }
 
 #pragma scheduling invalid_target
-extern "C" void releaseSolbResource(void* resource) {
+/* SOLB unload callback: run the resource release path with notifySolidsInList so every solid in the resource's list gets notified. */ extern "C" void releaseSolbResource(void* solbResource) {
     /* Release callback for a loaded SOLB resource: run the release path again with the list-notification callback (notifySolidsInList), which notifies every object in the resource's list. */
-    fn_8012C4E4(resource, &notifySolidsInList, 0);
+    fn_8012C4E4(solbResource, &notifySolidsInList, 0);
 }
 
 extern "C" s32 getResourceData(s32, s32*, s32, s32, s32, s32);
