@@ -11557,7 +11557,6 @@ static inline s32 CacheKeyFind(s32 key) {
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
-#pragma unroll 2
 extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     s32 key;
     u32 i;
@@ -11581,19 +11580,20 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
         }
     }
     if (i == 4) {
-        s32 *e = vfManagerBlock;
-        s32 k = key;
-        e[0x22] &= 1;
-        if (e[0x22] && k == e[0x23]) found = 1;
-        else {
-            e += 4;
-            e[0x20] &= 1;
-            if (e[0x20] && k == e[0x21]) found = 1;
-            else {
-                e[0x22] &= 1;
-                if (e[0x22] && k == e[0x23]) found = 1;
-                else found = 0;
+        {
+            struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
+            VfMgr *m = (VfMgr *)vfManagerBlock;
+            s32 k = key;
+            s32 j;
+            for (j = 1; j < 4; j++) {
+                m->ent[j].flag &= 1;
+                if (m->ent[j].flag && k == m->ent[j].key) {
+                    found = 1;
+                    goto found_done;
+                }
             }
+            found = 0;
+        found_done:;
         }
         if (found) {
             for (i = 1; i < 4; i++) {
@@ -11618,7 +11618,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
         } else {
             u32 *d = (u32 *)arg1 - 1;
             u32 *s = (u32 *)&vol->cache[0].data - 1;
-            u32 j = 0x48;
+            s32 j = 0x48;
             do {
                 u32 a = s[1];
                 u32 b = *(s += 2);
@@ -11627,7 +11627,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
             } while (--j);
         }
     }
-    vfLockRelease((u8 *)vfManagerBlock + 0x64);
+    vfLockRelease(&vfManagerBlock[25]);
     return 0;
 }
 #pragma pop
