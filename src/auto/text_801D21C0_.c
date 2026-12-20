@@ -18,7 +18,7 @@ extern void addSoeventFromSceneObj(void *);
 extern s32 strncmp(char *, char *, s32);
 extern s32 sSoeventPrefix;
 extern u8 lbl_80338300[];
-extern u32 lbl_8055ABE0;
+extern u32 sConfigKeyID;
 extern u32 lbl_8055AC18;
 extern u32 lbl_8055AC20;
 extern f32 lbl_80562A90;
@@ -611,7 +611,7 @@ void readSpawnEffects(void *arg0, void *arg1) {
             if (item == 0) {
                 break;
             }
-            index = item->fn1C((u32)&lbl_8055ABE0);
+            index = item->fn1C((u32)&sConfigKeyID);
             value = lbl_80562A90;
             list->effects[list->count].id = index;
             value = item->fn28((void *)&lbl_8055ABE4, value);
@@ -777,7 +777,7 @@ extern "C" void addSoeventFromSceneObj(void *sceneObjArg) {
     };
     s32 *eventEntry = (s32 *)(soeventClassTable + soeventClassCount * 0x4C4);
     SoeventSceneObject *sceneObj = (SoeventSceneObject *)sceneObjArg;
-    eventEntry[0] = sceneObj->getConfigInt((u32)&lbl_8055ABE0); /* "id" */
+    eventEntry[0] = sceneObj->getConfigInt((u32)&sConfigKeyID); /* "id" */
     readSpawnEffects(&eventEntry[1], sceneObj->findChild((u32)&lbl_8055AC18)); /* "effect" */
     readSpawnObject(&eventEntry[12], sceneObj->findChild((u32)&lbl_8055AC20)); /* "spawn" */
     soeventClassCount += 1;
