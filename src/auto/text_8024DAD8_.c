@@ -2904,7 +2904,7 @@ copied1:
 
 /* Sets the s32 field at +0x44 of the indexed 0x48-byte chassis record in the
    ChassisList's array (the complement of the getChassisRecordValue getter). */
-void fn_80252454(void *list, s32 chassisIndex, s32 value) {
+void setChassisRecordValue(void *list, s32 chassisIndex, s32 value) {
     s32 offset = chassisIndex * 0x48;
     s32 *records = *(s32 **)((char *)list + 4);
     *(s32 *)((char *)records + offset + 0x44) = value;
