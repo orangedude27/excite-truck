@@ -269,7 +269,7 @@ void showNintendoLogo(void) {
 }
 
 extern unsigned char lbl_803432FC[];
-/* Create the Monster-logo menu from the "LogoMnst.lyt" layout file. */
+/* Show the Monster logo splash ("LogoMnst.lyt") via the shared logo-layout flow. */
 void showMonsterLogo(void) {
     showLogoLayout(lbl_803432FC);
 }
