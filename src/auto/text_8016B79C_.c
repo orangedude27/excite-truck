@@ -1082,7 +1082,7 @@ extern char sObjectFileNumberedName[];
 }
 
 /* Clear a PtrVec: reset its element count to 0, keeping the backing storage. */
-void resetPtrVecCount(void *vec) {
+/* Clears a PtrVec's element count to 0, keeping its backing storage. */ void resetPtrVecCount(void *vec) {
     ((PtrVec *)vec)->count = 0;
 }
 
