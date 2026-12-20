@@ -1106,7 +1106,7 @@ void fn_80265610(void *timer, f32 startValue) { *(f32 *)((char *)timer + 0x1C) =
 
 /* Reset a countdown timer: clear the completion flag at +0x20 and copy the
  * starting value at +0x1C into the countdown at +0x18. */
-void fn_80265618(void *timer) {
+void resetCreditsCountdownItem(void *timer) {
     *(unsigned char *)((char *)timer + 0x20) = 0;
     *(float *)((char *)timer + 0x18) = *(float *)((char *)timer + 0x1C);
 }
