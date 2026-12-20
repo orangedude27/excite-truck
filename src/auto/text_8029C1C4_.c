@@ -1980,9 +1980,9 @@ void setEffectFlag68(void *effect) {
     *((unsigned char *)effect + 0x68) = 1;
 }
 
-void clearEffectFlag68(void *object) {
-    /* Clears the boolean flag at offset 0x68 (paired with setEffectFlag68/getEffectFlag68). */
-    *((unsigned char *)object + 0x68) = 0;
+/* Clear the nw4r::ef effect's boolean flag at +0x68 (paired with setEffectFlag68 and getEffectFlag68). */
+void clearEffectFlag68(void *effect) {
+    *((unsigned char *)effect + 0x68) = 0;
 }
 
 /* nw4r::ef::Effect virtual getter: returns this effect's boolean flag at +0x68
