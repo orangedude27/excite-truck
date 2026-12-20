@@ -62,7 +62,7 @@ void *MemStream_create(s32 bufferSize) {
 /* MemStreamPtr_Destroy: release a cursor block -- clear its stream pointer,
    stamp the position word with the 0x2bad2bad freed-memory poison, then free
    the block. */
-void MemStreamPtr_destroy(MemStreamPtr *cursor) {
+/* MemStreamPtr_Destroy: release a cursor block -- clear its stream pointer, stamp the position word with the 0x2bad2bad freed-memory poison, then free the block. */ void MemStreamPtr_destroy(MemStreamPtr *cursor) {
     if (cursor == 0) return;
     cursor->stream = 0;
     cursor->pos = 0x2bad2bad;
