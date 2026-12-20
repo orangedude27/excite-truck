@@ -143,7 +143,7 @@ extern "C" long *openMp3StreamFile(long path) {
 #pragma push
 #pragma cplusplus on
 // Calls the deleting destructor (vtable slot 0x8, delete flag 1) on a polymorphic object, if non-null.
-extern "C" void deleteObjectIfPresent(void *obj) {
+/* Call the object's deleting destructor (vtable slot 0x8, delete flag 1) if it is non-null. */ extern "C" void deleteObjectIfPresent(void *obj) {
     class Destroyable {
     public:
         virtual void destroy(int);
