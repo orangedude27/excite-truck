@@ -17,7 +17,7 @@ extern void initDriverSystem(void);
 extern void fn_801AE5A8(void);
 extern void registerWorldEventDebugDrawHandler(void);
 extern void resetEntryRegistry(void);
-extern void fn_80177790(void);
+extern void notifyAllPhysicsListeners(void);
 extern void *sRequestedPhysicsMode;
 extern void __AXDSPInitCallback_801769E0(void);
 extern u8 lbl_8055E3E4;
@@ -229,7 +229,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   fn_801AE5A8();
   registerWorldEventDebugDrawHandler();
   resetEntryRegistry();
-  fn_80177790();
+  notifyAllPhysicsListeners();
 }
 /* Shuts down the physics module: unregisters its update callback, clears state, runs subsystem shutdown steps, frees the physics heap/work buffers, resets scene timing, and marks the module inactive. */
 /* Physics module teardown: runs listener shutdown, clears state, shuts subsystems down, frees the debug/work streams, marks weather stale and clears the active flag. */ void shutdownPhysicsModule(void) {
@@ -972,9 +972,9 @@ void fn_80176F24(void) {
 
 #pragma cplusplus on
 /* Physics-listener fan-out invoker: call `listener`'s first virtual method
- * (vtable slot 0). fn_80177790 passes this to forEachPhysicsListener to run that slot on
+ * (vtable slot 0). notifyAllPhysicsListeners passes this to forEachPhysicsListener to run that slot on
  * every registered listener. */
-/* Call one physics listener's slot-0 virtual method; fn_80177790 runs it on every registered listener via forEachPhysicsListener. */ extern "C" void notifyPhysicsListener(void* listener) {
+/* Call one physics listener's slot-0 virtual method; notifyAllPhysicsListeners runs it on every registered listener via forEachPhysicsListener. */ extern "C" void notifyPhysicsListener(void* listener) {
     struct Dummy {
         virtual void f0();
     };
@@ -1079,7 +1079,7 @@ extern void notifyPhysicsListener(void *);
 extern void callPhysicsListenerUpdate(int *);
 extern void callPhysicsListenerSlot14(int *);
 /* Notify every registered physics listener through its slot-0 virtual method. */
-void fn_80177790(void) { forEachPhysicsListener((void *)notifyPhysicsListener); }
+void notifyAllPhysicsListeners(void) { forEachPhysicsListener((void *)notifyPhysicsListener); }
 
 #pragma push
 #pragma small_data off
