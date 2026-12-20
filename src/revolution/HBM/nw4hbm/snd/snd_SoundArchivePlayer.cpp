@@ -374,8 +374,10 @@ bool SoundArchivePlayer::SetupStrmBuffer(const SoundArchive* arc, void* buffer, 
     return true;
 }
 
+// Under the sound mutex, update every sound player then re-sort each instance
+// manager's priority list.
 void SoundArchivePlayer::Update() {
-    ut::AutoMutexLock autoMutex(detail::SoundThread::GetInstance().GetSoundMutex());
+    ut::AutoMutexLock lock(detail::SoundThread::GetInstance().GetSoundMutex());
 
     for (u32 i = 0; i < mSoundPlayerCount; i++) {
         GetSoundPlayer(i).Update();
