@@ -4,14 +4,9 @@
 extern char lbl_8055D568[4];
 extern void fn_8000D838(void *record);
 
-/* Static constructor (.ctors entry D_802ED0AC): register this module's static-destructor
- * record by pushing it onto the global destructor chain so it runs at exit. */
+/* .ctors entry D_802ED0AC: push this module's static-destructor record onto the global dtor chain. */
 void linkModuleDtorRecord(void) {
-#define RegisterStaticDtor fn_8000D838
-#define StaticDtorRecord   lbl_8055D568
-    RegisterStaticDtor(StaticDtorRecord);
-#undef StaticDtorRecord
-#undef RegisterStaticDtor
+    fn_8000D838(lbl_8055D568);
 }
 
 #pragma force_active on
