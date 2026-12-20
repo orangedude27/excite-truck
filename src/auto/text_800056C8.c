@@ -16,7 +16,7 @@ extern void playNextDashSound(void);
 extern void activateDashSoundSlot(void);
 extern void fn_8027AA48(void);
 extern void updateUiAnimationClock(s32);
-extern void fn_801B84C0(void *);
+extern void sendPlayerToArenaMaster(void *);
 extern s32 fn_801769B8(void);
 extern s32 queuePlayerGameOverride(s32, s32);
 
@@ -2042,12 +2042,12 @@ void *fn_80007BB0(void) {
 }
 
 /* If the scene-state object's flag 0x200 is set, hand the session's current
- * player index to the arena event master (via fn_801B84C0's f18 vtable slot). */
+ * player index to the arena event master (via sendPlayerToArenaMaster's f18 vtable slot). */
 void sendArenaEventForCurrentPlayer(void) {
     SessionState *session = SESSION;
 
     if ((*(u32 *)((u8 *)session->field08 + 4) & 0x200) == 0) return;
-    fn_801B84C0((void *)(u32)session->currentPlayer);
+    sendPlayerToArenaMaster((void *)(u32)session->currentPlayer);
 }
 
 extern u8 lbl_802FB630[];

@@ -346,7 +346,7 @@ void fn_801B84BC(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B84C0(void *obj) {
+extern "C" void sendPlayerToArenaMaster(void *obj) {
     /* Forward obj to the arena-event master (gArenaMaster) via its f18 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f18(obj);
 }
