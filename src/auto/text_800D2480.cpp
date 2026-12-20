@@ -2883,7 +2883,7 @@ extern "C" s32 readSdCardSync(s32,s32,s32,s32);
 extern "C" s32 fn_800BB4C8(s32,s32,s32,s32);
 extern "C" u8 lbl_80407360[];
 
-extern "C" s32 fn_800BB4BC(s32, s32, s32, s32);
+extern "C" s32 writeSdCardSync(s32, s32, s32, s32);
 extern "C" s32 fn_800BB4D4(s32, s32, s32, s32);
 extern "C" s32 VFiPFSD_readSectors(void *count, s32 addr, s32 lba, s32 size, s32 *sectorsDone);
 
@@ -2947,7 +2947,7 @@ extern "C" s32 SDCard_SetBusWidth(void *, s32, s32);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 extern "C" void DCFlushRange(void *, u32);
 extern "C" s32 SDCard_writeBlocks(s32,s32,s32,s32,s32,s32);
-extern "C" s32 fn_800BB4BC(s32 device, s32 offset, s32 buffer, s32 length);
+extern "C" s32 writeSdCardSync(s32 device, s32 offset, s32 buffer, s32 length);
 
 
 extern "C" s32 fn_800BB4C8(s32 device, s32 offset, s32 buffer, s32 length);

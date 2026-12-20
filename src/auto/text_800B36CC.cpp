@@ -14323,7 +14323,7 @@ extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
     return 0;
 }
 
-extern "C" s32 fn_800BB4BC(s32, s32, s32, s32);
+extern "C" s32 writeSdCardSync(s32, s32, s32, s32);
 extern "C" s32 fn_800BB4D4(s32, s32, s32, s32);
 /* SD card read helper: reads count sectors of given size from lba into addr (or via temp buffer if unaligned), returning status and count read in out. */
 extern "C" s32 VFiPFSD_readSectors(void *count, s32 addr, s32 lba, s32 size, s32 *sectorsDone) {
@@ -14349,7 +14349,7 @@ extern "C" s32 VFiPFSD_readSectors(void *count, s32 addr, s32 lba, s32 size, s32
             return 6;
         }
         if (sectorCount == 1) {
-            result = fn_800BB4BC(*(s32 *)(VFiPFSD_state + 8), byteOffset, addr, totalBytes);
+            result = writeSdCardSync(*(s32 *)(VFiPFSD_state + 8), byteOffset, addr, totalBytes);
             if (result != 0) {
                 OSReport(str + 0x470, result);
                 *sectorsDone = 0;
@@ -14374,7 +14374,7 @@ extern "C" s32 VFiPFSD_readSectors(void *count, s32 addr, s32 lba, s32 size, s32
                 return 6;
             }
             VFipf_memcpy(lbl_80407360, (void *)addr, size);
-            result = fn_800BB4BC(*(s32 *)(VFiPFSD_state + 8), byteOffset, (s32)lbl_80407360, size);
+            result = writeSdCardSync(*(s32 *)(VFiPFSD_state + 8), byteOffset, (s32)lbl_80407360, size);
             if (result != 0) {
                 OSReport(str + 0x500, result);
                 if (i != 0) {
@@ -14596,7 +14596,7 @@ extern "C" void DCFlushRange(void *, u32);
 extern "C" s32 SDCard_writeBlocks(s32,s32,s32,s32,s32,s32);
 /* Synchronous SD-card write: issue the write transfer with no completion
  * callback, so SDCard_writeBlocks waits for the card to finish before returning. */
-extern "C" s32 fn_800BB4BC(s32 device, s32 offset, s32 buffer, s32 length) {
+extern "C" s32 writeSdCardSync(s32 device, s32 offset, s32 buffer, s32 length) {
     return SDCard_writeBlocks(device, offset, buffer, length, 0, 0);
 }
 
