@@ -292,9 +292,9 @@ selectSecond:
     return menuArrowArtSetB;
 }
 #pragma optimization_level reset
-extern "C" s32 isDollarTagged(u8 *obj) {
-    /* True when the object's leading byte is the 0x24 ('$') tag; callers use it to pick a handler. */
-    return ((s8) *obj - 0x24) == 0;
+/* True when the layout data's leading byte is the 0x24 ('$') tag; callers use it to pick the teardown/load handler. */
+extern "C" s32 isDollarTagged(u8 *data) {
+    return ((s8) *data - 0x24) == 0;
 }
 
 extern "C" void fn_80211690(s32 arg0)
