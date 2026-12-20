@@ -54,7 +54,7 @@ extern char lbl_80335E88[], lbl_80335EB4[];
 extern void *operatorNewArray(s32, void *);
 extern void *constructNewArray(void *, void *, void *, s32, s32);
 extern void Abend_Panic(const char *, ...);
-extern void *fn_801B5984(void *);
+extern void *initQuadSquare(void *);
 extern void *destroyQuadSquare(void *, s32);
 extern void freeArrayWithCallback(void *(*)(void *, s32));
 extern void fn_80128668(void *);
@@ -202,7 +202,7 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     #define LeafTotal      lbl_8055E6EC /* how many objects the tree holds */
     #define NewArray       constructNewArray  /* an array of items with init/destroy callbacks */
     #define AllocBlock     operatorNewArray  /* the block an array is carved from */
-    #define Square_Init    fn_801B5984  /* a fresh square: no objects, no children */
+    #define Square_Init    initQuadSquare  /* a fresh square: no objects, no children */
     #define Square_Destroy destroyQuadSquare  /* a square, its children and its objects */
 
     typedef void (*AddObject)(void *, s32, void *, s32, f32, f32, f32, f32);
@@ -309,7 +309,7 @@ extern void notifySolid(void *);
 extern void freeRingAllocBlock(void *);
 /* Init callback for constructNewArray: zero a quad-tree node's three words (nodes,
    count, children), bump the live-node counter sQuadNodeCount, and return the node. */
-void *fn_801B5984(void *node) {
+void *initQuadSquare(void *node) {
     register s32 *fields = (s32 *)node;
     fields[1] = 0; fields[2] = 0; fields[0] = 0;
     sQuadNodeCount = sQuadNodeCount + 1;
