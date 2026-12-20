@@ -515,19 +515,19 @@ extern void fn_80086468(void *);
 u8 btm_sec_start_authorization(u8 *p);
 extern void *l2cu_allocate_lcb(u8 *);
 extern BOOLEAN l2cu_create_conn(void *);
-extern u8 lbl_803C4040[];
+extern u8 l2cbControlBlock[];
 
-/* The L2CAP control block l2cb (l2c_int.h's tL2C_CB): lbl_803C4040 is its
+/* The L2CAP control block l2cb (l2c_int.h's tL2C_CB): l2cbControlBlock is its
    address and byte 0 is its first field, l2cb.l2cap_trace_level. The stack's
    L2CAP_TRACE_* macros compare it with bt_types.h's BT_TRACE_LEVEL_* values
    (1 error, 2 warning, 3 API, 4 event) and hand the message to the LogMsg_N()
    trace functions (fn_8007093C/_954/_96C/_984/_9CC take the number of
    parameters to print, plus the trace code TRACE_CTRL_GENERAL |
    TRACE_LAYER_L2CAP | TRACE_ORG_STACK | TRACE_TYPE_*). */
-#define l2cb_trace_level lbl_803C4040[0]
-#define l2cb_link_role    lbl_803C4040[1] /* default ACL link role (master/slave) copied into new LCBs */
-#define l2cb_num_links_active (*(u16 *)(lbl_803C4040 + 0x7B8)) /* LCBs handed out and not released */
-#define l2cb_idle_timeout     (*(u16 *)(lbl_803C4040 + 0x7BA)) /* seconds a link may stay idle */
+#define l2cb_trace_level l2cbControlBlock[0]
+#define l2cb_link_role    l2cbControlBlock[1] /* default ACL link role (master/slave) copied into new LCBs */
+#define l2cb_num_links_active (*(u16 *)(l2cbControlBlock + 0x7B8)) /* LCBs handed out and not released */
+#define l2cb_idle_timeout     (*(u16 *)(l2cbControlBlock + 0x7BA)) /* seconds a link may stay idle */
 
 /* The L2CAP link control block, as far as this unit reaches into it (the game
    runs an older stack than l2c_int.h, so only the fields it uses are named). */
@@ -3534,7 +3534,7 @@ extern void btm_remove_sco_links(u8 *);
 extern void btm_acl_removed(u8 *);
 extern void l2c_link_adjust_allocation(void);
 
-extern u8 lbl_803C4040[];
+extern u8 l2cbControlBlock[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 

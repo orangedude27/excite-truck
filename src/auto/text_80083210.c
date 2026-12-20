@@ -516,19 +516,19 @@ extern void fn_80086468(void *);
 u8 btm_sec_start_authorization(u8 *p);
 extern void *l2cu_allocate_lcb(u8 *);
 extern BOOLEAN l2cu_create_conn(void *);
-extern u8 lbl_803C4040[];
+extern u8 l2cbControlBlock[];
 
-/* The L2CAP control block l2cb (l2c_int.h's tL2C_CB): lbl_803C4040 is its
+/* The L2CAP control block l2cb (l2c_int.h's tL2C_CB): l2cbControlBlock is its
    address and byte 0 is its first field, l2cb.l2cap_trace_level. The stack's
    L2CAP_TRACE_* macros compare it with bt_types.h's BT_TRACE_LEVEL_* values
    (1 error, 2 warning, 3 API, 4 event) and hand the message to the LogMsg_N()
    trace functions (fn_8007093C/_954/_96C/_984/_9CC take the number of
    parameters to print, plus the trace code TRACE_CTRL_GENERAL |
    TRACE_LAYER_L2CAP | TRACE_ORG_STACK | TRACE_TYPE_*). */
-#define l2cb_trace_level lbl_803C4040[0]
-#define l2cb_link_role    lbl_803C4040[1] /* default ACL link role (master/slave) copied into new LCBs */
-#define l2cb_num_links_active (*(u16 *)(lbl_803C4040 + 0x7B8)) /* LCBs handed out and not released */
-#define l2cb_idle_timeout     (*(u16 *)(lbl_803C4040 + 0x7BA)) /* seconds a link may stay idle */
+#define l2cb_trace_level l2cbControlBlock[0]
+#define l2cb_link_role    l2cbControlBlock[1] /* default ACL link role (master/slave) copied into new LCBs */
+#define l2cb_num_links_active (*(u16 *)(l2cbControlBlock + 0x7B8)) /* LCBs handed out and not released */
+#define l2cb_idle_timeout     (*(u16 *)(l2cbControlBlock + 0x7BA)) /* seconds a link may stay idle */
 
 /* The L2CAP link control block, as far as this unit reaches into it (the game
    runs an older stack than l2c_int.h, so only the fields it uses are named). */
@@ -7328,11 +7328,11 @@ void bta_hh_get_acl_q_info(void) {
             }
         }
     }
-    *(u16 *)(info + 0) = *(u16 *)(lbl_803C4040 + 4);
-    *(u16 *)(info + 2) = *(u16 *)(lbl_803C4040 + 2);
+    *(u16 *)(info + 0) = *(u16 *)(l2cbControlBlock + 4);
+    *(u16 *)(info + 2) = *(u16 *)(l2cbControlBlock + 2);
     *(u16 *)(info + 4) = count;
     ((void (*)(u32, void *, u16, u16))*(void **)(lbl_803C0D48 + 0x224))(
-        0xF, info, *(u16 *)(lbl_803C4040 + 2), *(u16 *)(lbl_803C4040 + 4));
+        0xF, info, *(u16 *)(l2cbControlBlock + 2), *(u16 *)(l2cbControlBlock + 4));
 }
 #pragma pop
 void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
@@ -18501,23 +18501,23 @@ UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info) {
     u8 *messages = lbl_80317C20;
     void *entry;
 
-    if (lbl_803C4040[0] >= 3) fn_80070954(0x80002, messages, psm);
+    if (l2cbControlBlock[0] >= 3) fn_80070954(0x80002, messages, psm);
     if (*(u32 *)((u8 *)info + 0x10) == 0 ||
         *(u32 *)((u8 *)info + 0xC) == 0 ||
         *(u32 *)((u8 *)info + 0x20) == 0 ||
         *(u32 *)((u8 *)info + 0x14) == 0) {
-        if (lbl_803C4040[0] >= 1) fn_80070954(0x80000, messages + 0x30, psm);
+        if (l2cbControlBlock[0] >= 1) fn_80070954(0x80000, messages + 0x30, psm);
         return 0;
     }
     if ((psm & 0x101) != 1) {
-        if (lbl_803C4040[0] >= 1) fn_80070954(0x80000, messages + 0x58, psm);
+        if (l2cbControlBlock[0] >= 1) fn_80070954(0x80000, messages + 0x58, psm);
         return 0;
     }
     entry = l2cu_find_rcb_by_psm(psm);
     if (entry == 0) {
         entry = ((void *(*)(UINT16))allocateL2capRcb)(psm);
         if (entry == 0) {
-            if (lbl_803C4040[0] >= 2) fn_80070954(0x80001, messages + 0x80, psm);
+            if (l2cbControlBlock[0] >= 2) fn_80070954(0x80001, messages + 0x80, psm);
             return 0;
         }
     }
@@ -18531,7 +18531,7 @@ void L2CA_Deregister(UINT16 psm) {
     extern void fn_8008EC30(void *);
     void *p_rcb;
 
-    if (lbl_803C4040[0] >= 3) {
+    if (l2cbControlBlock[0] >= 3) {
         fn_80070954(0x80002, lbl_80317CC8, psm);
     }
 
@@ -18541,7 +18541,7 @@ void L2CA_Deregister(UINT16 psm) {
         return;
     }
 
-    if (lbl_803C4040[0] >= 2) {
+    if (l2cbControlBlock[0] >= 2) {
         fn_80070954(0x80001, lbl_80317CFC, psm);
     }
 }
@@ -18635,30 +18635,30 @@ BOOLEAN L2CA_ConnectRsp(BD_ADDR addr, UINT8 id, UINT16 lcid, UINT16 result, UINT
     } resultData;
     u8 channelId;
 
-    if (lbl_803C4040[0] >= 3)
+    if (l2cbControlBlock[0] >= 3)
         fn_80070984(0x80002, logBase + 0x26C);
 
-    if (lbl_803C4040[0] >= 3)
+    if (l2cbControlBlock[0] >= 3)
         fn_800709CC(0x80002, logBase + 0x2A4,
                     addr[0], addr[1], addr[2], addr[3], addr[4], addr[5]);
 
     linkControlBlock = l2cu_find_lcb_by_bd_addr(addr);
     if (linkControlBlock == 0) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, logBase + 0x2DC);
         return 0;
     }
 
     channelControlBlock = l2cu_find_ccb_by_cid(linkControlBlock, lcid);
     if (channelControlBlock == 0) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, logBase + 0x300);
         return 0;
     }
 
     channelId = *(u8 *)((u8 *)channelControlBlock + 0x36);
     if (channelId != id) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007096C(0x80001, logBase + 0x324, channelId, id);
         return 0;
     }
@@ -18684,12 +18684,12 @@ extern u8 lbl_80317F98[];
  * the channel does not exist. */
 BOOLEAN L2CA_ConfigReq(UINT16 cid, tL2CAP_CFG_INFO *p_cfg) {
     void *channelControlBlock;
-    if (lbl_803C4040[0] >= 3) {
+    if (l2cbControlBlock[0] >= 3) {
         fn_80070954(0x80002, lbl_80317F78, cid);
     }
     channelControlBlock = l2cu_find_ccb_by_cid(NULL, cid);
     if (channelControlBlock == NULL) {
-        if (lbl_803C4040[0] >= 2) {
+        if (l2cbControlBlock[0] >= 2) {
             fn_80070954(0x80001, lbl_80317F98, cid);
         }
         return FALSE;
@@ -18705,12 +18705,12 @@ BOOLEAN L2CA_ConfigRsp(UINT16 cid, tL2CAP_CFG_INFO *p_cfg) {
     extern char lbl_80317FF0[];
     void *p_ccb;
 
-    if (lbl_803C4040[0] >= 3)
+    if (l2cbControlBlock[0] >= 3)
         fn_8007096C(0x80002, lbl_80317FC4, cid, p_cfg->result);
 
     p_ccb = l2cu_find_ccb_by_cid(NULL, cid);
     if (p_ccb == NULL) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_80070954(0x80001, lbl_80317FF0, cid);
         return FALSE;
     }
@@ -18725,12 +18725,12 @@ BOOLEAN L2CA_ConfigRsp(UINT16 cid, tL2CAP_CFG_INFO *p_cfg) {
 /* Higher layers ask to tear down an open L2CAP channel by CID. */
 BOOLEAN L2CA_DisconnectReq(UINT16 cid) {
     void *p_ccb;
-    if (lbl_803C4040[0] >= 3) {
+    if (l2cbControlBlock[0] >= 3) {
         fn_80070954(0x80002, lbl_8031801C, cid);
     }
     p_ccb = l2cu_find_ccb_by_cid(0, cid);
     if (p_ccb == 0) {
-        if (lbl_803C4040[0] >= 2) {
+        if (l2cbControlBlock[0] >= 2) {
             fn_80070954(0x80001, lbl_80318040, cid);
         }
         return 0;
@@ -18807,13 +18807,13 @@ BOOLEAN L2CA_SetIdleTimeout(UINT16 cid, UINT16 timeout, BOOLEAN is_global)
     u8 *p_lcb;
 
     if (is_global) {
-        *(UINT16 *)(lbl_803C4040 + 0x7BA) = timeout;
+        *(UINT16 *)(l2cbControlBlock + 0x7BA) = timeout;
         goto success;
     }
 
     p_ccb = (u8 *)l2cu_find_ccb_by_cid(0, cid);
     if (p_ccb == 0) {
-        if (lbl_803C4040[0] >= 2) {
+        if (l2cbControlBlock[0] >= 2) {
             fn_80070954(0x80001, lbl_803181F0, cid);
         }
         return FALSE;
@@ -18855,7 +18855,7 @@ BOOLEAN L2CA_SetIdleTimeoutByBdAddr(BD_ADDR addr, UINT16 timeout) {
         return FALSE;
     }
 
-    for (i = 0, lcb = (Lcb *)(lbl_803C4040 + 8); i < 4; i++, lcb++)
+    for (i = 0, lcb = (Lcb *)(l2cbControlBlock + 8); i < 4; i++, lcb++)
         if (lcb->in_use != 0 && lcb->link_state == 4) lcb->idle_timeout = timeout;
 
 done:
@@ -18954,10 +18954,10 @@ void l2c_csm_closed(void *p_ccb, u16 event, void *p_msg) {
     void (*disconnect_ind)(u16, u8) = *(void (**)(u16, u8))((u8 *)p_rcb + 0x18);
     void (*connect_cfm)(u16, u16) = *(void (**)(u16, u16))((u8 *)p_rcb + 8);
     u16 local_cid = *(u16 *)((u8 *)p_ccb + 0x14);
-    if (lbl_803C4040[0] >= 4) fn_80070954(0x80003, p_str + 0x24, event);
+    if (l2cbControlBlock[0] >= 4) fn_80070954(0x80003, p_str + 0x24, event);
     switch (event) {
     case 3:
-        if (lbl_803C4040[0] >= 3) fn_80070954(0x80002, p_str + 0x40, *(u16 *)((u8 *)p_ccb + 0x14));
+        if (l2cbControlBlock[0] >= 3) fn_80070954(0x80002, p_str + 0x40, *(u16 *)((u8 *)p_ccb + 0x14));
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, 0);
         break;
@@ -18968,7 +18968,7 @@ void l2c_csm_closed(void *p_ccb, u16 event, void *p_msg) {
         break;
     }
     case 1: {
-        if (lbl_803C4040[0] >= 3) fn_8007096C(0x80002, p_str + 0x84, *(u16 *)((u8 *)p_ccb + 0x14), *((u8 *)p_msg + 6));
+        if (l2cbControlBlock[0] >= 3) fn_8007096C(0x80002, p_str + 0x84, *(u16 *)((u8 *)p_ccb + 0x14), *((u8 *)p_msg + 6));
         l2cu_release_ccb(p_ccb);
         connect_cfm(local_cid, *((u8 *)p_msg + 6));
         break;
@@ -18989,7 +18989,7 @@ void l2c_csm_closed(void *p_ccb, u16 event, void *p_msg) {
         break;
     }
     case 8: {
-        if (lbl_803C4040[0] >= 3) ((void (*)(u32, void *, u32, u32))fn_8007096C)(0x80002, p_str + 0x84, *(u16 *)((u8 *)p_ccb + 0x14), 0xEEEE);
+        if (l2cbControlBlock[0] >= 3) ((void (*)(u32, void *, u32, u32))fn_8007096C)(0x80002, p_str + 0x84, *(u16 *)((u8 *)p_ccb + 0x14), 0xEEEE);
         l2cu_release_ccb(p_ccb);
         connect_cfm(local_cid, 3);
         break;
@@ -19001,7 +19001,7 @@ void l2c_csm_closed(void *p_ccb, u16 event, void *p_msg) {
         break;
     }
     case 30: {
-        if (lbl_803C4040[0] >= 3) ((void (*)(u32, void *, u32, u32))fn_8007096C)(0x80002, p_str + 0x84, *(u16 *)((u8 *)p_ccb + 0x14), 0xEEEE);
+        if (l2cbControlBlock[0] >= 3) ((void (*)(u32, void *, u32, u32))fn_8007096C)(0x80002, p_str + 0x84, *(u16 *)((u8 *)p_ccb + 0x14), 0xEEEE);
         l2cu_release_ccb(p_ccb);
         connect_cfm(local_cid, 0xEEEE);
         break;
@@ -19027,12 +19027,12 @@ void l2c_csm_orig_w4_sec_comp(void *p_ccb, u16 event, void *p_data)
     void (*connect_cfm)(u16, u16) = *(void (**)(u16, u16))((u8 *)p_rcb + 8);
     u16 local_cid = *(u16 *)((u8 *)p_ccb + 0x14);
 
-    if (lbl_803C4040[0] >= 4)
+    if (l2cbControlBlock[0] >= 4)
         fn_80070954(0x80003, p_str + 0x13C, event);
 
     switch (event) {
     case 3:
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x40, *(u16 *)((u8 *)p_ccb + 0x14));
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, 0);
@@ -19044,7 +19044,7 @@ void l2c_csm_orig_w4_sec_comp(void *p_ccb, u16 event, void *p_data)
         *((u8 *)p_ccb + 0x37) = 0;
         break;
     case 8:
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_8007096C(0x80002, p_str + 0x84, *(u16 *)((u8 *)p_ccb + 0x14), 5);
         l2cu_release_ccb(p_ccb);
         connect_cfm(local_cid, 5);
@@ -19070,7 +19070,7 @@ extern void l2c_csm_config(void *, L2C_CSM_EVT, void *);
 void l2c_csm_term_w4_sec_comp(void *p_ccb, s32 event, void *p_data)
 {
     /* L2CAP CSM handler for terminator waiting-for-security-complete: logs the event and handles abort, security complete, reject, data free, timeout, and peer disconnect. */
-    if (lbl_803C4040[0] >= 4) {
+    if (l2cbControlBlock[0] >= 4) {
         ((void (*)(u32, void *, u32))fn_80070954)(0x80003, lbl_80318580, event);
     }
     switch (event) {
@@ -19081,7 +19081,7 @@ void l2c_csm_term_w4_sec_comp(void *p_ccb, s32 event, void *p_data)
     case 7:
         *(u32 *)((u8 *)p_ccb + 4) = 4;
         btu_start_timer((TIMER_LIST_ENT *)((u8 *)p_ccb + 0x18), 3, 0x3C);
-        if (lbl_803C4040[0] >= 3) {
+        if (l2cbControlBlock[0] >= 3) {
             fn_80070954(0x80002, lbl_803185A8, *(u16 *)((u8 *)p_ccb + 0x14));
         }
         {
@@ -19128,14 +19128,14 @@ void l2c_csm_w4_l2cap_connect_rsp(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_msg)
     void (*connect_cfm)(u16, u16) = p_rcb->pL2CA_ConnectCfm_Cb;
     u16 local_cid = p_ccb->local_cid;
 
-    if (lbl_803C4040[0] >= 4)
+    if (l2cbControlBlock[0] >= 4)
         fn_80070954(0x80003, p_str + 0x294, event); /* "L2CAP - st: W4_L2CAP_CON_RSP evt: %d" */
 
     switch (event)
     {
     case L2CEVT_LP_DISCONNECT_IND:                      /* Link was disconnected */
         p_ccb->chnl_state = CST_CLOSED;
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x40, p_ccb->local_cid); /* "L2CAP - Calling Disconnect_Ind_Cb(), CID: 0x%04x  No Conf Needed" */
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, FALSE);
@@ -19145,7 +19145,7 @@ void l2c_csm_w4_l2cap_connect_rsp(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_msg)
         p_ccb->remote_cid = ((tL2C_CONN_INFO *)p_msg)->remote_cid;
         p_ccb->chnl_state = CST_CONFIG;
         btu_start_timer(&p_ccb->timer_entry, BTU_TTYPE_L2CAP_CHNL, L2CAP_CHNL_TIMEOUT);
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x2bc, p_ccb->local_cid); /* trace: Calling Connect_Cfm_Cb(), Success */
         p_ccb->p_rcb->pL2CA_ConnectCfm_Cb(p_ccb->local_cid, L2CAP_CONN_OK);
         break;
@@ -19154,14 +19154,14 @@ void l2c_csm_w4_l2cap_connect_rsp(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_msg)
         btu_start_timer(&p_ccb->timer_entry, BTU_TTYPE_L2CAP_CHNL, L2CAP_CHNL_CONNECT_TOUT_EXT);
         if (p_ccb->p_rcb->pL2CA_ConnectPnd_Cb)
         {
-            if (lbl_803C4040[0] >= 3)
+            if (l2cbControlBlock[0] >= 3)
                 fn_8007093C(0x80002, p_str + 0x2f4);    /* trace: Calling Connect_Pnd_Cb() */
             p_ccb->p_rcb->pL2CA_ConnectPnd_Cb(0);       /* @bug the channel's CID is not passed */
         }
         break;
 
     case L2CEVT_L2CAP_CONNECT_RSP_NEG:                  /* Peer rejected the connection */
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_8007096C(0x80002, p_str + 0x318, p_ccb->local_cid,
                         ((tL2C_CONN_INFO *)p_msg)->l2cap_result); /* trace: Connect_Cfm_Cb, Failure Code */
         l2cu_release_ccb(p_ccb);
@@ -19169,7 +19169,7 @@ void l2c_csm_w4_l2cap_connect_rsp(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_msg)
         break;
 
     case L2CEVT_TIMEOUT:                                /* Connect request timed out */
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x358, p_ccb->local_cid); /* trace: Connect_Cfm_Cb, Timeout */
         l2cu_release_ccb(p_ccb);
         connect_cfm(local_cid, L2CAP_CONN_TIMEOUT);
@@ -19266,13 +19266,13 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
     u16 local_cid = ((tL2C_CCB_VIEW *)p_ccb)->local_cid;
     u16 *p_cfg = (u16 *)p_data;
 
-    if (lbl_803C4040[0] >= 4)
+    if (l2cbControlBlock[0] >= 4)
         fn_80070954(0x80003, p_str + 0x494, event);
 
     switch (event)
     {
     case L2CEVT_LP_DISCONNECT_IND:                  /* Link was disconnected */
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x40, ((tL2C_CCB_VIEW *)p_ccb)->local_cid);
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, 0);
@@ -19281,7 +19281,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
     case L2CEVT_L2CAP_CONFIG_REQ:                   /* Peer config request */
         if (((u8 (*)(void *, void *))l2cu_process_peer_cfg_req)(p_ccb, p_cfg))
         {
-            if (lbl_803C4040[0] >= 3)
+            if (l2cbControlBlock[0] >= 3)
                 fn_80070954(0x80002, p_str + 0x4B0, ((tL2C_CCB_VIEW *)p_ccb)->local_cid);
             ((tL2C_CCB_VIEW *)p_ccb)->p_rcb->pL2CA_ConfigInd_Cb(((tL2C_CCB_VIEW *)p_ccb)->local_cid, p_cfg);
         }
@@ -19300,14 +19300,14 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
             fn_80070F90(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
             forward_peer_data(p_ccb, 0);
         }
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x4E0, ((tL2C_CCB_VIEW *)p_ccb)->local_cid);
         ((tL2C_CCB_VIEW *)p_ccb)->p_rcb->pL2CA_ConfigCfm_Cb(((tL2C_CCB_VIEW *)p_ccb)->local_cid, p_cfg);
         break;
 
     case L2CEVT_L2CAP_CONFIG_RSP_NEG:               /* Peer config error response */
         fn_80070F90(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_8007096C(0x80002, p_str + 0x510, ((tL2C_CCB_VIEW *)p_ccb)->local_cid, *p_cfg);
         ((tL2C_CCB_VIEW *)p_ccb)->p_rcb->pL2CA_ConfigCfm_Cb(((tL2C_CCB_VIEW *)p_ccb)->local_cid, p_cfg);
         break;
@@ -19315,7 +19315,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
     case L2CEVT_L2CAP_DISCONNECT_REQ:               /* Peer disconnect request */
         btu_start_timer(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry, BTU_TTYPE_L2CAP_CHNL, L2CAP_CHNL_TIMEOUT);
         ((tL2C_CCB_VIEW *)p_ccb)->chnl_state = CST_W4_L2CA_DISCONNECT_RSP;
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x54C, ((tL2C_CCB_VIEW *)p_ccb)->local_cid);
         ((tL2C_CCB_VIEW *)p_ccb)->p_rcb->pL2CA_DisconnectInd_Cb(((tL2C_CCB_VIEW *)p_ccb)->local_cid, 1);
         break;
@@ -19350,7 +19350,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
         break;
 
     case L2CEVT_L2CAP_DATA:                         /* Peer data packet received */
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x58C, ((tL2C_CCB_VIEW *)p_ccb)->local_cid);
         ((tL2C_CCB_VIEW *)p_ccb)->p_rcb->pL2CA_DataInd_Cb(((tL2C_CCB_VIEW *)p_ccb)->local_cid, p_data);
         break;
@@ -19364,7 +19364,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
 
     case L2CEVT_TIMEOUT:                            /* Channel timeout */
         l2cu_send_peer_disc_req(p_ccb);
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x40, ((tL2C_CCB_VIEW *)p_ccb)->local_cid);
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, 0);
@@ -19387,13 +19387,13 @@ void l2c_csm_open(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_data)
     void (*disconnect_ind)(u16, u16) = p_ccb->p_rcb->pL2CA_DisconnectInd_Cb;
     u16 local_cid = p_ccb->local_cid;
 
-    if (lbl_803C4040[0] >= 4)
+    if (l2cbControlBlock[0] >= 4)
         fn_80070954(0x80003, p_str + 0x628, event);   /* "L2CAP - st: OPEN evt: %d" */
 
     switch (event)
     {
     case L2CEVT_LP_DISCONNECT_IND:                    /* Link was disconnected */
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x40, p_ccb->local_cid); /* Disconnect_Ind, no conf needed */
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, FALSE);
@@ -19436,7 +19436,7 @@ void l2c_csm_open(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_data)
         tL2C_RCB_VIEW *p_rcb;
         p_ccb->chnl_state = CST_W4_L2CA_DISCONNECT_RSP;
         btu_start_timer(&p_ccb->timer_entry, BTU_TTYPE_L2CAP_CHNL, L2CAP_CHNL_TIMEOUT);
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, p_str + 0x54C, p_ccb->local_cid); /* Disconnect_Ind, conf needed */
         p_rcb = p_ccb->p_rcb;
         p_rcb->pL2CA_DisconnectInd_Cb(p_ccb->local_cid, TRUE);
@@ -19549,12 +19549,12 @@ void l2c_csm_w4_l2ca_disconnect_rsp(void *p_ccb, u16 event, void *p_data)
     u16 local_cid;
     disconnect_ind = *(void **)((u8 *)(*(void **)((u8 *)p_ccb + 0x30)) + 0x18);
     local_cid = *(u16 *)((u8 *)p_ccb + 0x14);
-    if (lbl_803C4040[0] >= 4)
+    if (l2cbControlBlock[0] >= 4)
         fn_80070954(0x80003, lbl_80318B28, event);
     switch (event)
     {
     case 3:
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, lbl_803183F0, *(u16 *)((u8 *)p_ccb + 0x14));
         l2cu_release_ccb(p_ccb);
         ((void (*)(u16, u8))disconnect_ind)(local_cid, 0);
@@ -19562,7 +19562,7 @@ void l2c_csm_w4_l2ca_disconnect_rsp(void *p_ccb, u16 event, void *p_data)
     case 7:
         l2cu_send_peer_disc_rsp(*(void **)((u8 *)p_ccb + 0x10),
             *((u8 *)p_ccb + 0x36), *(u16 *)((u8 *)p_ccb + 0x14), *(u16 *)((u8 *)p_ccb + 0x16));
-        if (lbl_803C4040[0] >= 3)
+        if (l2cbControlBlock[0] >= 3)
             fn_80070954(0x80002, lbl_803183F0, *(u16 *)((u8 *)p_ccb + 0x14));
         l2cu_release_ccb(p_ccb);
         ((void (*)(u16, u8))disconnect_ind)(local_cid, 0);
@@ -19607,7 +19607,7 @@ dequeue_initial:
 initial_done:
     while (data != 0) {
         if (data->offset < 9) {
-            if (lbl_803C4040[0] >= 1)
+            if (l2cbControlBlock[0] >= 1)
                 fn_80070954(0x80000, lbl_80318BC0, data->offset);
             GKI_freebuf(data);
             data = (BT_HDR *)GKI_dequeue((BUFFER_Q *)(ctx + 0x70));
@@ -19657,7 +19657,7 @@ void l2c_link_hci_conn_req(u8 *bd_addr)
         p_lcb = (tL2C_LCB_VIEW *)l2cu_allocate_lcb(bd_addr);
         if (p_lcb == 0) {
             btsnd_hcic_reject_conn(p_buf, bd_addr, 0x14);
-            if (lbl_803C4040[0] >= 1)
+            if (l2cbControlBlock[0] >= 1)
                 fn_8007093C(0x80000, lbl_80318BE8);
         } else {
             p_lcb->link_role = fn_8008D7C4();
@@ -19672,7 +19672,7 @@ void l2c_link_hci_conn_req(u8 *bd_addr)
         } else if (p_lcb->link_state == 5) {
             btsnd_hcic_reject_conn(p_buf, bd_addr, 0x15);
         } else {
-            if (lbl_803C4040[0] >= 1)
+            if (l2cbControlBlock[0] >= 1)
                 fn_8007093C(0x80000, lbl_80318C08);
             GKI_freebuf(p_buf);
         }
@@ -19709,7 +19709,7 @@ BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda) {
     p_lcb = l2cu_find_lcb_by_bd_addr(ci);
     if (p_lcb == 0) {
         /* btm_sec_role_switch_in_progress() looks the handle up; warn only when it is unknown. */
-        if (!(u8)btm_sec_role_switch_in_progress(handle) && lbl_803C4040[0] >= 2) {
+        if (!(u8)btm_sec_role_switch_in_progress(handle) && l2cbControlBlock[0] >= 2) {
             fn_8007093C(0x80001, lbl_80318C30);   /* L2CAP_TRACE_WARNING0 */
         }
         return FALSE;
@@ -19717,7 +19717,7 @@ BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda) {
 
     /* Only meaningful while the link is still connecting. */
     if (p_lcb->link_state != LST_CONNECTING) {
-        if (lbl_803C4040[0] >= 1) {
+        if (l2cbControlBlock[0] >= 1) {
             ((void (*)(u32, void *, s32, s32))fn_8007096C)(0x80000, lbl_80318C58, p_lcb->link_state, status);   /* L2CAP_TRACE_ERROR2 */
         }
         if (status != HCI_SUCCESS) {
@@ -19778,7 +19778,7 @@ void l2c_link_sec_comp(BD_ADDR bd_addr, void *ref_data, UINT8 status)
     memcpy(ci, bd_addr, 6);
     lcb = l2cu_find_lcb_by_bd_addr(bd_addr);
     if (lcb == 0) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, lbl_80318C8C);
     } else {
         event = -(status == 0);
@@ -19865,7 +19865,7 @@ void l2c_link_timeout(void *arg0) {
         if (cb != 0) {
             *(void (**)(int))(lcb + 0x54) = 0;
             cb(2);
-            if (lbl_803C4040[0] >= 2) fn_8007093C(0x80001, &lbl_80318CB4);
+            if (l2cbControlBlock[0] >= 2) fn_8007093C(0x80001, &lbl_80318CB4);
             p = *(void **)(lcb + 8);
             while (p != 0) {
                 void *next = *(void **)((u8 *)p + 8);
@@ -19899,7 +19899,7 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
     if (bufLen <= maxLen) {
         --*(u16 *)((u8 *)p_lcb + 0x36);
         ++*(u16 *)((u8 *)p_lcb + 0x38);
-        --*(u16 *)(lbl_803C4040 + 4);
+        --*(u16 *)(l2cbControlBlock + 4);
         hcisuSendEvent(p_buf, 0x2100);
     } else {
         u16 controllerCredits;
@@ -19908,7 +19908,7 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
         u16 linkCredits;
         mtu = *(u16 *)(lbl_803C0A50 + 0x7C);
         numPackets = (bufLen + mtu - 5) / mtu;
-        controllerCredits = *(u16 *)(lbl_803C4040 + 4);
+        controllerCredits = *(u16 *)(l2cbControlBlock + 4);
         if (numPackets > controllerCredits) {
             *(u16 *)((u8 *)p_buf + 6) = controllerCredits;
             numPackets = controllerCredits;
@@ -19920,7 +19920,7 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
             numPackets = linkCredits;
             *((u8 *)p_lcb + 0x40) = 1;
         }
-        *(u16 *)(lbl_803C4040 + 4) -= numPackets;
+        *(u16 *)(l2cbControlBlock + 4) -= numPackets;
         *(u16 *)((u8 *)p_lcb + 0x36) -= numPackets;
         *(u16 *)((u8 *)p_lcb + 0x38) += numPackets;
         hcisuSendEvent(p_buf, 0x2100);
@@ -19945,10 +19945,10 @@ __repair_addr = (char *)(p_lcb + 0x3A);
         if (*(u16 *)(p_lcb + 0x4C) >= *(u16 *)(__repair_addr) && p_lcb[0x41] == 0) {
             p_ccb = *(u8 **)(p_lcb + 8);
             while (p_ccb != 0) {
-                if (lbl_803C4040[0] >= 2)
+                if (l2cbControlBlock[0] >= 2)
                     fn_80070954(0x80001, lbl_80318BE8 + 0xE4, *(u16 *)(p_ccb + 0x14));
                 if (*(void **)(*(u8 **)(p_ccb + 0x30) + 0x28) != 0) {
-                    if (lbl_803C4040[0] >= 3)
+                    if (l2cbControlBlock[0] >= 3)
                         fn_80070954(0x80002, p_trace + 0x110, *(u16 *)(p_ccb + 0x14));
                     ((void (*)(u16, u16, void *))(*(void **)(*(u8 **)(p_ccb + 0x30) + 0x28)))(*(u16 *)(p_ccb + 0x14), 1, *(void **)(p_ccb + 0x30));
                 }
@@ -19961,7 +19961,7 @@ __repair_addr = (char *)(p_lcb + 0x3A);
             GKI_enqueue((BUFFER_Q *)(p_lcb + 0x44), arg2);
         } else {
             GKI_freebuf(arg2);
-            if (lbl_803C4040[0] >= 2)
+            if (l2cbControlBlock[0] >= 2)
                 fn_8007093C(0x80001, p_trace + 0x150);
         }
     }
@@ -19975,7 +19975,7 @@ __repair_addr = (char *)(p_lcb + 0x3A);
         return;
     }
 
-    while (*(u16 *)(lbl_803C4040 + 4) != 0 && *(u16 *)(p_lcb + 0x36) != 0) {
+    while (*(u16 *)(l2cbControlBlock + 4) != 0 && *(u16 *)(p_lcb + 0x36) != 0) {
         u8 *head = *(u8 **)(p_lcb + 0x44);
         if (head == 0 || *(u16 *)(head + 6) != 0)
             break;
@@ -19994,7 +19994,7 @@ __repair_addr = (char *)(p_lcb + 0x3A);
         p_lcb[0x41] = 0;
         while (p_ccb != 0) {
             if (*(void **)(*(u8 **)(p_ccb + 0x30) + 0x28) != 0) {
-                if (lbl_803C4040[0] >= 3)
+                if (l2cbControlBlock[0] >= 3)
                     fn_80070954(0x80002, p_trace + 0x170, *(u16 *)(p_ccb + 0x14));
                 ((void (*)(u16, u16, void *))(*(void **)(*(u8 **)(p_ccb + 0x30) + 0x28)))(*(u16 *)(p_ccb + 0x14), 0, *(void **)(p_ccb + 0x30));
                 if (p_lcb[0x41] != 0)
@@ -20009,7 +20009,7 @@ extern char lbl_80318D98[];
 /* Recompute L2CAP link transmit allocations and flow-control thresholds for all
  * active link control blocks based on the current scheduler divisor/state. */
 void l2c_link_adjust_allocation(void) {
-    u8 *base = lbl_803C4040;
+    u8 *base = l2cbControlBlock;
     u16 num_active_links = *(u16 *)(base + 0x7B8);
     u8 *loopBase;
     u32 lcb_index;
@@ -20030,7 +20030,7 @@ void l2c_link_adjust_allocation(void) {
     if (base[0x11C] != 0 && base[0x176] == 1)
         active_link_count++;
 
-    loopBase = lbl_803C4040;
+    loopBase = l2cbControlBlock;
     fair_allocation = *(u16 *)(loopBase + 2) / num_active_links + 1;
     lcb = loopBase + 8;
     for (lcb_index = 0; lcb_index < 4; lcb_index++, lcb += 0x5C) {
@@ -20047,7 +20047,7 @@ void l2c_link_adjust_allocation(void) {
             *(u16 *)(lcb + 0x3A) = high_watermark;
             *(u16 *)(lcb + 0x3C) = high_watermark > 3 ? high_watermark - 3 : 0;
             *(u16 *)(lcb + 0x3E) = high_watermark + 2;
-            if (*(u8 *)lbl_803C4040 >= 5)
+            if (*(u8 *)l2cbControlBlock >= 5)
                 ((void (*)(u32, void *, u16, u8, u16, u16, u16, u16))fn_800709CC)(
                     0x80004, lbl_80318D98, (u16)lcb_index, lcb[0x5A],
                     *(u16 *)(lcb + 0x36), *(u16 *)(lcb + 0x3A),
@@ -20082,7 +20082,7 @@ void l2c_link_process_num_completed_pkts(u8 *p, u16 evt_len) {
                 *(u16 *)((u8 *)lcb + 0x38) -= numCompleted;
             else
                 *(u16 *)((u8 *)lcb + 0x38) = zero;
-            *(u16 *)(lbl_803C4040 + 4) += numCompleted;
+            *(u16 *)(l2cbControlBlock + 4) += numCompleted;
             ((void (*)(void *, u8, void *))l2c_link_check_send_pkts)(lcb, 0, 0);
         }
         i++;
@@ -20091,8 +20091,8 @@ void l2c_link_process_num_completed_pkts(u8 *p, u16 evt_len) {
 
 /* Set l2cb's ACL buffer count (+2) and its matching transmit window (+4) to the controller's buffer count. */
 void fn_8008C04C(s16 numAclBuffers) {
-    *(s16 *)(lbl_803C4040 + 2) = numAclBuffers;
-    *(s16 *)(lbl_803C4040 + 4) = numAclBuffers;
+    *(s16 *)(l2cbControlBlock + 2) = numAclBuffers;
+    *(s16 *)(l2cbControlBlock + 4) = numAclBuffers;
 }
 
 // Called from the HCI transport when the first 4 bytes of an HCI ACL packet
@@ -20122,20 +20122,20 @@ BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf) {
     hci_len = p[10] + (p[11] << 8);
     pkt_type = (handle >> 12) & 3;
     handle &= 0x0FFF;
-    *(void **)(lbl_803C4040 + 0x7BC) = 0;
+    *(void **)(l2cbControlBlock + 0x7BC) = 0;
     p_lcb = (u8 *)l2cu_find_lcb_by_handle(handle);
     if (p_lcb == 0)
         return (BT_HDR *)pcur;
 
     if (pkt_type == 2) {
         if (*(void **)(p_lcb + 0x50) != 0) {
-            if (lbl_803C4040[0] >= 2)
+            if (l2cbControlBlock[0] >= 2)
                 fn_8007093C(0x80001, lbl_80318DE0);
             GKI_freebuf(*(void **)(p_lcb + 0x50));
         }
         p_return_buf = (BT_HDR *)pcur;
         *(BT_HDR **)(p_lcb + 0x50) = p_return_buf;
-        *(void **)(lbl_803C4040 + 0x7BC) = p_lcb;
+        *(void **)(l2cbControlBlock + 0x7BC) = p_lcb;
     } else if (*(void **)(p_lcb + 0x50) != 0) {
         BT_HDR *p_base_buf = *(BT_HDR **)(p_lcb + 0x50);
         u8 *p_f = (u8 *)p_base_buf + p_base_buf->offset;
@@ -20143,7 +20143,7 @@ BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf) {
         total_len = p_f[10] + (p_f[11] << 8);
         if (total_len + hci_len <= 0x69F) {
             p_return_buf = *(BT_HDR **)(p_lcb + 0x50);
-            *(void **)(lbl_803C4040 + 0x7BC) = p_lcb;
+            *(void **)(l2cbControlBlock + 0x7BC) = p_lcb;
             if (((BT_HDR *)pcur)->len > 4) {
                 u16 cur_len = ((BT_HDR *)pcur)->len;
                 u16 base_offset = p_return_buf->offset;
@@ -20162,7 +20162,7 @@ BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf) {
             p_f[10] = (u8)total_len;
             p_f[11] = (u8)(total_len >> 8);
         } else {
-            if (lbl_803C4040[0] >= 2)
+            if (l2cbControlBlock[0] >= 2)
                 fn_8007093C(0x80001, lbl_80318E00);
             GKI_freebuf(*(void **)(p_lcb + 0x50));
             *(void **)(p_lcb + 0x50) = 0;
@@ -20179,7 +20179,7 @@ BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf) {
 
 /* Returns TRUE when there is no partial L2CAP RX packet, or the buffered packet is complete; clears the pending RX buffer when complete. */
 BOOL l2cap_link_chk_pkt_end(void) {
-    u8 *lcb = *(u8 **)(lbl_803C4040 + 0x7BC);
+    u8 *lcb = *(u8 **)(l2cbControlBlock + 0x7BC);
     u8 *buf;
     u8 *payload;
     u16 dataOffset;
@@ -20215,7 +20215,7 @@ void l2c_link_role_changed(u8 *bdAddr, u8 newRole) {
     s32 i;
     linkCtrlBlock = l2cu_find_lcb_by_bd_addr(bdAddr);
     if (linkCtrlBlock != 0) linkCtrlBlock[0x30] = newRole;
-    for (i = 0, controlBlock = lbl_803C4040 + 8; i < 4; i++, controlBlock += 0x5C)
+    for (i = 0, controlBlock = l2cbControlBlock + 8; i < 4; i++, controlBlock += 0x5C)
         if (controlBlock[0] != 0 && *(s32 *)(controlBlock + 4) == 2) l2cu_create_conn_after_switch(controlBlock);
 }
 
@@ -20223,7 +20223,7 @@ void l2c_link_role_changed(u8 *bdAddr, u8 newRole) {
 void l2c_link_role_change_failed(void) {
     u8 *lcb;
     s32 i;
-    for (i = 0, lcb = lbl_803C4040 + 8; i < 4; i++, lcb += 0x5C)
+    for (i = 0, lcb = l2cbControlBlock + 8; i < 4; i++, lcb += 0x5C)
         if (lcb[0] != 0 && *(s32 *)(lcb + 4) == 2) l2cu_create_conn_after_switch(lcb);
 }
 
@@ -20238,7 +20238,7 @@ void l2c_link_segments_xmitted(BT_HDR *p_msg) {
     handle = (u16)((p[8] + (p[9] << 8)) & 0x0fff);
     p_lcb = l2cu_find_lcb_by_handle(handle);
     if (p_lcb == NULL) {
-        if (lbl_803C4040[0] >= 2) {
+        if (l2cbControlBlock[0] >= 2) {
             fn_80070954(0x80001, lbl_80318E20, handle);
         }
         GKI_freebuf(p_msg);
@@ -20266,9 +20266,9 @@ void l2c_init(void) {
     typedef struct { u8 _a[8]; void *p_next; u8 _b[0x70]; } CcbEnt;
     typedef struct { u8 _h[0x178]; CcbEnt pool[10]; u8 _rcb[0x160]; void *p_first; void *p_last; u16 num_links; u16 idle; } L2cbView;
     /* Initialize the global L2CAP control block and free CCB pool. */
-    memset(lbl_803C4040, 0, 0x7E8);
+    memset(l2cbControlBlock, 0, 0x7E8);
     {
-        L2cbView *cb = (L2cbView *)lbl_803C4040;
+        L2cbView *cb = (L2cbView *)l2cbControlBlock;
         INT16 index;
         for (index = 0; index < 9; index++) {
             cb->pool[index].p_next = &cb->pool[index + 1];
@@ -20277,7 +20277,7 @@ void l2c_init(void) {
         cb->p_last = &cb->pool[9];
         ((u8 *)cb)[1] = 0;
         cb->idle = 2;
-        lbl_803C4040[0] = 0;
+        l2cbControlBlock[0] = 0;
     }
 }
 
@@ -20297,7 +20297,7 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
     handle = handle & 0xFFF;
 
     if (pkt_type != 2) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_80070954(0x80001, &trace[0], pkt_type);
         GKI_freebuf(p_msg);
         return;
@@ -20310,14 +20310,14 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
         STREAM_TO_UINT8(cmd_code, p);
         if (p_msg->layer_specific == 0 && rcv_cid == 1 &&
             (cmd_code == 10 || cmd_code == 2) && !(UINT8)btm_sec_role_switch_in_progress(handle)) {
-            if (lbl_803C4040[0] >= 2)
+            if (l2cbControlBlock[0] >= 2)
                 ((void (*)(u32, void *, u16, u16, u16, u8, u16))fn_800709B4)(
                     0x80001, trace + 0x24, handle, p_msg->layer_specific,
-                    rcv_cid, cmd_code, *(u16 *)(lbl_803C4040 + 0x7C8));
+                    rcv_cid, cmd_code, *(u16 *)(l2cbControlBlock + 0x7C8));
             p_msg->layer_specific = 2;
-            GKI_enqueue((BUFFER_Q *)(lbl_803C4040 + 0x7C0), p_msg);
-            if (*(u16 *)(lbl_803C4040 + 0x7C8) == 1)
-                btu_start_timer((TIMER_LIST_ENT *)(lbl_803C4040 + 0x7CC), 4, 1);
+            GKI_enqueue((BUFFER_Q *)(l2cbControlBlock + 0x7C0), p_msg);
+            if (*(u16 *)(l2cbControlBlock + 0x7C8) == 1)
+                btu_start_timer((TIMER_LIST_ENT *)(l2cbControlBlock + 0x7CC), 4, 1);
         } else {
             GKI_freebuf(p_msg);
         }
@@ -20330,7 +20330,7 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
 
     if (rcv_cid > 2) {
         if ((p_ccb = (void *)l2cu_find_ccb_by_cid(p_lcb, rcv_cid)) == NULL) {
-            if (lbl_803C4040[0] >= 2)
+            if (l2cbControlBlock[0] >= 2)
                 fn_80070954(0x80001, trace + 0x78, rcv_cid);
             GKI_freebuf(p_msg);
             return;
@@ -20340,13 +20340,13 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
         p_msg->len = hci_len - 4;
         p_msg->offset += 4;
     } else {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, trace + 0x90);
         GKI_freebuf(p_msg);
         return;
     }
     if (l2cap_len != p_msg->len) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007096C(0x80001, trace + 0xB4, l2cap_len, p_msg->len);
         GKI_freebuf(p_msg);
         return;
@@ -20360,7 +20360,7 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
         STREAM_TO_UINT16(psm, p);
         p_msg->offset += 2;
         p_msg->len -= 2;
-        if (lbl_803C4040[0] >= 5)
+        if (l2cbControlBlock[0] >= 5)
             fn_80070954(0x80004, trace + 0xE0, psm);
         GKI_freebuf(p_msg);
         return;
@@ -20435,7 +20435,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
 
         if ((p_next_cmd = p + cmd_len) > p_pkt_end)
         {
-            if (lbl_803C4040[0] >= 2)
+            if (l2cbControlBlock[0] >= 2)
                 ((void (*)(u32, void *, int, int, int))fn_80070984)(0x80001, trace + 0x100, pkt_len, cmd_len, cmd_code);
             break;
         }
@@ -20447,7 +20447,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
             if (rej_reason == 1)
             {
                 STREAM_TO_UINT16 (rej_mtu, p);
-                if (lbl_803C4040[0] >= 2)
+                if (l2cbControlBlock[0] >= 2)
                     fn_8007096C(0x80001, trace + 0x134, *(u16 *)((u8 *)p_lcb + 0x28), rej_mtu);
             }
             if (rej_reason == 2)
@@ -20455,7 +20455,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
                 STREAM_TO_UINT16 (rcid, p);
                 STREAM_TO_UINT16 (lcid, p);
 
-                if (lbl_803C4040[0] >= 2)
+                if (l2cbControlBlock[0] >= 2)
                     fn_8007096C(0x80001, trace + 0x158, lcid, rcid);
 
                 if (((p_ccb = (u8 *)l2cu_find_ccb_by_cid (p_lcb, lcid)) != NULL)
@@ -20471,14 +20471,14 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
             STREAM_TO_UINT16 (rcid, p);
             if ((p_rcb = l2cu_find_rcb_by_psm (con_info.psm)) == NULL)
             {
-                if (lbl_803C4040[0] >= 2)
+                if (l2cbControlBlock[0] >= 2)
                     fn_80070954(0x80001, trace + 0x188, con_info.psm);
                 l2cu_reject_connection (p_lcb, rcid, id, 2);
                 break;
             }
             if ((p_ccb = (u8 *)((void *(*)(void *))l2cu_allocate_ccb)(p_lcb)) == NULL)
             {
-                if (lbl_803C4040[0] >= 1)
+                if (l2cbControlBlock[0] >= 1)
                     fn_8007093C(0x80000, trace + 0x1B4);
                 l2cu_reject_connection (p_lcb, rcid, id, 4);
                 break;
@@ -20498,13 +20498,13 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
 
             if ((p_ccb = (u8 *)l2cu_find_ccb_by_cid (p_lcb, lcid)) == NULL)
             {
-                if (lbl_803C4040[0] >= 2)
+                if (l2cbControlBlock[0] >= 2)
                     fn_8007096C(0x80001, trace + 0x1D4, lcid, con_info.remote_cid);
                 break;
             }
             if (p_ccb[0x35] != id)
             {
-                if (lbl_803C4040[0] >= 2)
+                if (l2cbControlBlock[0] >= 2)
                     fn_8007096C(0x80001, trace + 0x204, p_ccb[0x35], id);
                 break;
             }
@@ -20660,7 +20660,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
             {
                 if (p_ccb[0x35] != id)
                 {
-                    if (lbl_803C4040[0] >= 2)
+                    if (l2cbControlBlock[0] >= 2)
                         fn_8007096C (0x80001, trace + 0x230, p_ccb[0x35], id);
                     break;
                 }
@@ -20671,7 +20671,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
             }
             else
             {
-                if (lbl_803C4040[0] >= 2)
+                if (l2cbControlBlock[0] >= 2)
                     fn_80070954 (0x80001, trace + 0x25C, lcid);
             }
             break;
@@ -20735,7 +20735,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
             break;
 
         default:
-            if (lbl_803C4040[0] >= 2)
+            if (l2cbControlBlock[0] >= 2)
                 fn_80070954 (0x80001, trace + 0x288, cmd_code);
             l2cu_send_peer_cmd_reject (p_lcb, 0, id, 0, 0);
             return;
@@ -20768,15 +20768,15 @@ void l2c_process_timeout(void *p_tle) {
 void l2c_process_held_packets(u8 timed_out) {
     BT_HDR *buf;
     BT_HDR *next;
-    BUFFER_Q *queue = (BUFFER_Q *)(lbl_803C4040 + 0x7C0);
+    BUFFER_Q *queue = (BUFFER_Q *)(l2cbControlBlock + 0x7C0);
 
-    if (*(u16 *)(lbl_803C4040 + 0x7C8) == 0)
+    if (*(u16 *)(l2cbControlBlock + 0x7C8) == 0)
         return;
     if (timed_out == 0) {
-        fn_80070F90(lbl_803C4040 + 0x7CC);
-        if (lbl_803C4040[0] >= 2)
+        fn_80070F90(l2cbControlBlock + 0x7CC);
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, lbl_8031912C);
-    } else if (lbl_803C4040[0] >= 2) {
+    } else if (l2cbControlBlock[0] >= 2) {
         fn_8007093C(0x80001, lbl_80319140);
     }
 
@@ -20791,7 +20791,7 @@ void l2c_process_held_packets(u8 timed_out) {
         buf = next;
     }
     if (*(u16 *)((u8 *)queue + 8) != 0)
-        btu_start_timer((TIMER_LIST_ENT *)(lbl_803C4040 + 0x7CC), 4, 1);
+        btu_start_timer((TIMER_LIST_ENT *)(l2cbControlBlock + 0x7CC), 4, 1);
 }
 
 /* One entry of l2cb's LCB pool (l2c_int.h's tL2C_LCB, as this older stack lays it
@@ -20834,7 +20834,7 @@ void *l2cu_allocate_lcb(BD_ADDR p_bd_addr) {
     tL2C_LCB_ENTRY *p_lcb;
     u16 numLinksActive;
     s32 xx;
-    for (xx = 0, p_lcb = (tL2C_LCB_ENTRY *)(lbl_803C4040 + 8); xx < L2C_LCB_POOL_SIZE; xx++, p_lcb++) {
+    for (xx = 0, p_lcb = (tL2C_LCB_ENTRY *)(l2cbControlBlock + 8); xx < L2C_LCB_POOL_SIZE; xx++, p_lcb++) {
         if (p_lcb->in_use == 0) {
             memset(p_lcb, 0, sizeof(tL2C_LCB_ENTRY));
             p_lcb->in_use = TRUE;
@@ -20894,13 +20894,13 @@ void l2cu_release_lcb(void *arg0) {
         GKI_freebuf(p_buf);
     }
 
-    if (*(u16 *)(lbl_803C4040 + 0x7B8) >= 1) {
-        *(u16 *)(lbl_803C4040 + 0x7B8) -= 1;
+    if (*(u16 *)(l2cbControlBlock + 0x7B8) >= 1) {
+        *(u16 *)(l2cbControlBlock + 0x7B8) -= 1;
     }
 
-    old_num_lm_acl_bufs = *(u16 *)(lbl_803C4040 + 4);
-    *(u16 *)(lbl_803C4040 + 4) = old_num_lm_acl_bufs + *(u16 *)(p_lcb + 0x38);
-    ((void (*)(u16, void *))l2c_link_adjust_allocation)(old_num_lm_acl_bufs, lbl_803C4040);
+    old_num_lm_acl_bufs = *(u16 *)(l2cbControlBlock + 4);
+    *(u16 *)(l2cbControlBlock + 4) = old_num_lm_acl_bufs + *(u16 *)(p_lcb + 0x38);
+    ((void (*)(u16, void *))l2c_link_adjust_allocation)(old_num_lm_acl_bufs, l2cbControlBlock);
 
     p_echo_rsp_cb = *(void (**)(u8))(p_lcb + 0x54);
     if (p_echo_rsp_cb != 0) {
@@ -20909,13 +20909,13 @@ void l2cu_release_lcb(void *arg0) {
     }
 }
 
-extern u8 lbl_803C4040[];
+extern u8 l2cbControlBlock[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 void *l2cu_find_lcb_by_bd_addr(u8 *bdAddr) {
     /* Find an active L2CAP link control block by peer BD address. */
     int i = 0;
-    u8 *lcb = lbl_803C4040 + 8;
+    u8 *lcb = l2cbControlBlock + 8;
     while (i < 4) {
         if (lcb[0] && memcmp(lcb + 0x2A, bdAddr, 6) == 0) return lcb;
         lcb += 0x5C;
@@ -20926,7 +20926,7 @@ void *l2cu_find_lcb_by_bd_addr(u8 *bdAddr) {
 
 /* Find an active L2CAP link control block by its HCI connection handle. */
 void *l2cu_find_lcb_by_handle(u16 handle) {
-    u8 *lcb = lbl_803C4040;
+    u8 *lcb = l2cbControlBlock;
     if (*(lcb += 8) != 0 && *(u16 *)(lcb + 0x28) == handle) return lcb;
     if (*(lcb += 0x5C) != 0 && *(u16 *)(lcb + 0x28) == handle) return lcb;
     if (*(lcb += 0x5C) != 0 && *(u16 *)(lcb + 0x28) == handle) return lcb;
@@ -20987,7 +20987,7 @@ void l2cu_send_peer_cmd_reject(void *p_lcb, u16 reason, u8 ident, u16 data1, u16
     p_buf = ((void *(*)(u16, u16, u8, s32))l2cu_build_header)(
         *(u16 *)((u8 *)p_lcb + 0x28), dataLen + 2, 1, ident);
     if (p_buf == 0) {
-        if (lbl_803C4040[0] >= 2) {
+        if (l2cbControlBlock[0] >= 2) {
             fn_8007093C(0x80001, lbl_80319158);
         }
     } else {
@@ -21018,7 +21018,7 @@ void l2cu_send_peer_connect_req(void *p_ccb) {
     *(volatile u8 *)((u8 *)p_ccb + 0x35) = id;
     p_buf = l2cu_build_header(*(u16 *)(*(u8 * volatile *)((u8 *)p_ccb + 0x10) + 0x28), 4, 2, id);
     if (p_buf == NULL) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, lbl_80319174);
     } else {
         *(u8 *)((u8 *)p_buf + 0x14) = *(u16 *)((u8 *)*(void **)((u8 *)p_ccb + 0x30) + 2);
@@ -21039,7 +21039,7 @@ void l2cu_send_peer_connect_rsp(void *p_ccb, u16 result, u16 status) {
         8, 3, *(u8 *)((u8 *)p_ccb + 0x36)
     );
     if (p_buf == NULL) {
-        if (lbl_803C4040[0] >= 2) {
+        if (l2cbControlBlock[0] >= 2) {
             fn_8007093C(0x80001, lbl_80319174);
         }
         return;
@@ -21116,7 +21116,7 @@ void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
         p_ccb->local_id);
     if (p_buf == NULL) {
         /* L2CAP_TRACE_WARNING0 ("L2CAP - no buffer for conn_req") */
-        if (lbl_803C4040[0] >= BT_TRACE_LEVEL_WARNING)
+        if (l2cbControlBlock[0] >= BT_TRACE_LEVEL_WARNING)
             fn_8007093C(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
     } else {
         /* the command's parameters, past the HCI, L2CAP and command headers */
@@ -21190,7 +21190,7 @@ void l2cu_send_peer_config_rsp(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
         p_ccb->remote_id);
     if (p_buf == NULL) {
         /* L2CAP_TRACE_WARNING0 ("L2CAP - no buffer for conn_req") */
-        if (lbl_803C4040[0] >= BT_TRACE_LEVEL_WARNING)
+        if (l2cbControlBlock[0] >= BT_TRACE_LEVEL_WARNING)
             fn_8007093C(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
     } else {
         /* the command's parameters, past the HCI, L2CAP and command headers */
@@ -21257,7 +21257,7 @@ void l2cu_send_peer_config_rej(void *p_ccb, u8 *p_cfg_start, u16 cfg_len, u16 cf
     u16 out_len;
     p_msg = (u8 *)GKI_getpoolbuf(2);
     if (p_msg == 0) {
-        if (lbl_803C4040[0] >= 2) fn_8007093C(0x80001, lbl_80319194);
+        if (l2cbControlBlock[0] >= 2) fn_8007093C(0x80001, lbl_80319194);
         return;
     }
     out = p_msg + 0xA;
@@ -21333,7 +21333,7 @@ void l2cu_send_peer_disc_req(void *pCcb) {
         4, 6, cmdId, pLcb
     );
     if (pBuf == NULL) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, lbl_80319174);
         return;
     }
@@ -21380,7 +21380,7 @@ void l2cu_send_peer_echo_req(void *p_lcb, u8 *p_data, s32 data_len)
     if ((p_buf = (BT_HDR *)((BT_HDR *(*)(u16, s32, u8, u8))l2cu_build_header)(
              *(u16 *)((u8 *)p_lcb + 0x28), data_len, 8,
              ++*(((u8 *)p_lcb) + 0x31))) == 0) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, lbl_803191B4);
         return;
     }
@@ -21412,7 +21412,7 @@ void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 data_le
 
     if ((p_buf = (BT_HDR *)((BT_HDR *(*)(u16, s32, u8, s32))l2cu_build_header)(
              *(u16 *)((u8 *)p_lcb + 0x28), data_len, 9, local_cid)) == 0) {
-        if (lbl_803C4040[0] >= 2)
+        if (l2cbControlBlock[0] >= 2)
             fn_8007093C(0x80001, lbl_80319174);
         return;
     }
@@ -21437,7 +21437,7 @@ void l2cu_send_peer_info_rsp(void *p_lcb, s32 id, u16 info_type) {
     extern char lbl_80319174[];
     p_buf = l2cu_build_header(*(u16 *)((u8 *)p_lcb + 0x28), 4, 0xb, id);
     if (p_buf == 0) {
-        if (lbl_803C4040[0] >= 2) fn_8007093C(0x80001, lbl_80319174);
+        if (l2cbControlBlock[0] >= 2) fn_8007093C(0x80001, lbl_80319174);
     } else {
         *(u8 *)((u8 *)p_buf + 0x14) = info_type;
         *((u8 *)p_buf + 0x15) = info_type >> 8;
@@ -21450,7 +21450,7 @@ void l2cu_send_peer_info_rsp(void *p_lcb, s32 id, u16 info_type) {
 /* Allocates a free L2CAP channel control block from l2cb, attaches it to the given
  * L2CAP link's CCB list, and initializes its default state/timer fields. */
 void *l2cu_allocate_ccb(void *p_lcb, u16 psm) {
-    u8 *p_ccb = *(u8 **)(lbl_803C4040 + 0x7B0);
+    u8 *p_ccb = *(u8 **)(l2cbControlBlock + 0x7B0);
     s32 offset;
     u16 index;
     u8 *next;
@@ -21458,9 +21458,9 @@ void *l2cu_allocate_ccb(void *p_lcb, u16 psm) {
     if (p_ccb == NULL) return NULL;
 
     next = *(u8 **)(p_ccb + 8);
-    *(u8 **)(lbl_803C4040 + 0x7B0) = next;
+    *(u8 **)(l2cbControlBlock + 0x7B0) = next;
     p_ccb[0] = 1;
-    offset = (s32)(p_ccb - (lbl_803C4040 + 0x178));
+    offset = (s32)(p_ccb - (l2cbControlBlock + 0x178));
     index = (u16)(offset / 0x7C);
     *(u16 *)(p_ccb + 0x14) = index + 0x40;
     *(void **)(p_ccb + 0x10) = p_lcb;
@@ -21506,12 +21506,12 @@ void l2cu_release_ccb(void *arg0) {
         *(void**)(*(u8**)(ccb+0xC)+8)=*(void**)(ccb+8);
         *(void**)(*(u8**)(ccb+8)+0xC)=*(void**)(ccb+0xC);
     }
-    if(*(void**)(lbl_803C4040+0x7B0)==0) {
-        *(void**)(lbl_803C4040+0x7B0)=ccb; *(void**)(lbl_803C4040+0x7B4)=ccb;
+    if(*(void**)(l2cbControlBlock+0x7B0)==0) {
+        *(void**)(l2cbControlBlock+0x7B0)=ccb; *(void**)(l2cbControlBlock+0x7B4)=ccb;
         *(u32*)(ccb+8)=zero; *(u32*)(ccb+0xC)=zero;
     } else {
-        *(u32*)(ccb+8)=zero; *(void**)(ccb+0xC)=*(void**)(lbl_803C4040+0x7B4);
-        *(void**)(*(u8**)(lbl_803C4040+0x7B4)+8)=ccb; *(void**)(lbl_803C4040+0x7B4)=ccb;
+        *(u32*)(ccb+8)=zero; *(void**)(ccb+0xC)=*(void**)(l2cbControlBlock+0x7B4);
+        *(void**)(*(u8**)(l2cbControlBlock+0x7B4)+8)=ccb; *(void**)(l2cbControlBlock+0x7B4)=ccb;
     }
     if(conn[0]&&(s32)*(u32*)(conn+4)==4&&*(u32*)(conn+8)==0) {
         u16 timer=*(u16*)(conn+0x58);
@@ -21529,7 +21529,7 @@ void l2cu_release_ccb(void *arg0) {
 void *l2cu_find_ccb_by_cid(void *p_lcb, u16 cid) {
     u8 *p_ccb = 0;
     if (cid >= 0x40) {
-        p_ccb = lbl_803C4040 + 0x178 + (((u16)(cid - 0x40)) * 0x7c);
+        p_ccb = l2cbControlBlock + 0x178 + (((u16)(cid - 0x40)) * 0x7c);
         if (p_ccb[0] == 0)
             p_ccb = 0;
         else if (p_lcb != 0 && p_lcb != *(void **)(p_ccb + 0x10))
@@ -21540,10 +21540,10 @@ void *l2cu_find_ccb_by_cid(void *p_lcb, u16 cid) {
 
 void *allocateL2capRcb(s16 psm) {
     /* l2cu_allocate_rcb: find a free L2CAP RCB slot in l2cb's RCB pool at
-       lbl_803C4040+0x650 (8 entries, 0x2C bytes each), mark it in use, store the
+       l2cbControlBlock+0x650 (8 entries, 0x2C bytes each), mark it in use, store the
        PSM, and return the slot; returns NULL if all slots are in use. */
     UINT16 i;
-    u8 *p_rcb = lbl_803C4040 + 0x650;
+    u8 *p_rcb = l2cbControlBlock + 0x650;
     for (i = 0; i < 8; i++, p_rcb += 0x2C) {
         if (p_rcb[0] == 0) {
             p_rcb[0] = 1;
@@ -21564,7 +21564,7 @@ void fn_8008EC30(void *arg0) {
 /* Find the registration control block for a PSM in l2cb's RCB pool, or NULL if none. */
 void *l2cu_find_rcb_by_psm(UINT16 psm) {
     UINT16 xx;
-    tL2C_RCB_VIEW *p_rcb = (tL2C_RCB_VIEW *)(lbl_803C4040 + 0x650);
+    tL2C_RCB_VIEW *p_rcb = (tL2C_RCB_VIEW *)(l2cbControlBlock + 0x650);
 
     for (xx = 0; xx < 8; xx++, p_rcb++) {
         if ((p_rcb->in_use) && (p_rcb->psm == psm))
@@ -21696,7 +21696,7 @@ void l2cu_save_our_cfg_qos(void *p_ccb, void *p_cfg) {
 void l2cu_device_reset(void) {
     s32 i;
     u8 *lcb;
-    for (i = 0, lcb = lbl_803C4040 + 8; i < 4; i++, lcb += 0x5C) {
+    for (i = 0, lcb = l2cbControlBlock + 8; i < 4; i++, lcb += 0x5C) {
         if (lcb[0] && *(u16 *)(lcb + 0x28) != 0xFFFF)
             l2c_link_hci_disc_comp(*(u16 *)(lcb + 0x28), 0xFF);
     }
@@ -21713,13 +21713,13 @@ BOOLEAN l2cu_create_conn(void *arg0) {
     u16 log_param;
 
     *(u32 *)(p_lcb + 4) = 3;
-    for (i = 0, p_lcb_iter = lbl_803C4040 + 8;
+    for (i = 0, p_lcb_iter = l2cbControlBlock + 8;
          i < 4;
          i++, p_lcb_iter += 0x5C) {
         if (p_lcb_iter != p_lcb && p_lcb_iter[0] != 0 &&
             p_lcb_iter[0x30] == 1) {
             sco_active = btm_is_sco_active_by_bdaddr(p_lcb_iter + 0x2A);
-            if (lbl_803C4040[0] >= 3) {
+            if (l2cbControlBlock[0] >= 3) {
                 if (sco_active == 1)
                     log_param = (u16)&lbl_80559080;
                 else
@@ -21766,7 +21766,7 @@ l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb) {
         clockOffset = 0;
     }
     if (!btsnd_hcic_create_conn((UINT8 *)p_lcb + 0x2A, 0x18, pageScanRepMode, pageScanMode, clockOffset, allow_switch)) {
-        if (lbl_803C4040[0] >= 1) {
+        if (l2cbControlBlock[0] >= 1) {
             fn_8007093C(0x80000, lbl_80319218);
         }
         l2cu_release_lcb(p_lcb);
@@ -21778,7 +21778,7 @@ l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb) {
 
 /* Find an active link control block whose link state matches the given state. */
 void *l2cu_find_lcb_by_state(s32 state) {
-    u8 *entry = lbl_803C4040;
+    u8 *entry = l2cbControlBlock;
     entry += 7;
     if (*++entry && *(s32 *)(entry + 4) == state) return entry;
     entry += 0x5B;
@@ -21792,7 +21792,7 @@ void *l2cu_find_lcb_by_state(s32 state) {
 
 u8 l2cu_lcb_disconnecting(void) {
     /* Return nonzero if any active LCB is disconnecting, or has a single CCB in a disconnecting state. */
-    u8 *p_lcb = lbl_803C4040 + 8;
+    u8 *p_lcb = l2cbControlBlock + 8;
     u16 i;
     u8 status = 0;
 

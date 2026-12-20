@@ -910,7 +910,7 @@ BOOL l2c_link_hci_qos_violation(u16 handle) {
 
 /* ---- l2cap_link_chk_pkt_end@0x8008C230 ---- */
 /* l2cb: p_cur_hcit_lcb @0x7BC; tL2C_LCB: p_hcit_rcv_acl @0x50. */
-extern u8 lbl_803C4040[]; // l2cb
+extern u8 l2cbControlBlock[]; // l2cb
 
 BOOL l2cap_link_chk_pkt_end(void) {
     u8* p_lcb;
@@ -919,7 +919,7 @@ BOOL l2cap_link_chk_pkt_end(void) {
     u16 len;
     u16 l2cap_len;
 
-    p_lcb = *(u8**)&lbl_803C4040[0x7BC];
+    p_lcb = *(u8**)&l2cbControlBlock[0x7BC];
     if (p_lcb == NULL) {
         return TRUE;
     }
@@ -951,7 +951,7 @@ void l2c_link_role_change_failed(void) {
     u8* p_lcb;
     s32 xx;
 
-    p_lcb = &lbl_803C4040[0x8];
+    p_lcb = &l2cbControlBlock[0x8];
 
     for (xx = 0; xx < 4; xx++, p_lcb += 0x5C) {
         if (p_lcb[0x0] != 0 && *(s32*)&p_lcb[0x04] == 2) {
@@ -967,7 +967,7 @@ void* l2cu_find_ccb_by_cid(void* p_lcb, u16 cid) {
     u8* p_ccb = NULL;
 
     if (cid >= 0x40) {
-        p_ccb = &lbl_803C4040[0x178 + ((cid - 0x40) & 0xFFFF) * 0x7C];
+        p_ccb = &l2cbControlBlock[0x178 + ((cid - 0x40) & 0xFFFF) * 0x7C];
 
         if (*(u8*)p_ccb == 0) {
             p_ccb = NULL;
