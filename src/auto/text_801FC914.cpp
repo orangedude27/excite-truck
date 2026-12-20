@@ -140,7 +140,7 @@ void updatePathPools(void*, float);
     void installDronePoolTable(void*);
     void MlistAddDrawEntry(int, void*);
     void addLargeDronePathSegment(void*, int, int);
-    void fn_801FF0D4(void*);
+    void zeroSmallDronePathSegment(void*);
     void ctorDronePathElement(void*);
           void* freeDroneSegment(void*, int);
           extern char lbl_8033B608[];
@@ -2031,7 +2031,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
         manager = operatorNew(0x10CC, lbl_8033B86C);
         if (manager != 0) {
             *(void **)manager = (void *)lbl_8033B898;
-            fn_8002F53C((char *)manager + 4, (void *)fn_801FF0D4, (void *)freeSmallDroneSegment, 0x70, 0x20);
+            fn_8002F53C((char *)manager + 4, (void *)zeroSmallDronePathSegment, (void *)freeSmallDroneSegment, 0x70, 0x20);
             *(int *)((char *)manager + 0xE04) = 0;
             installDronePathPoolTable((char *)manager + 0xE08);
         }
@@ -2044,7 +2044,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
 /* Array-element constructor passed to fn_8002F53C alongside the deleting
  * destructor freeSmallDroneSegment when the small DroneManager builds its path array
  * (32 elements of 0x70 bytes). Zero the first two words of each new segment. */
-extern "C" void fn_801FF0D4(void* segment) {
+extern "C" void zeroSmallDronePathSegment(void* segment) {
     *(int*)segment = 0;
     *((int*)segment + 1) = 0;
 }
