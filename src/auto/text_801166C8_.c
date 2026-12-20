@@ -329,7 +329,7 @@ u32 fn_80116BCC(void) {
 
 u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
-    s32 temp_r4;
+    
     s32 temp_r4_2;
     s32 temp_r8;
     u32 temp_r10;
@@ -347,11 +347,11 @@ u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     u32 var_r7;
     u32 sep_var_r7;
 
-    temp_r9 = (u32)arg0 * (u32)arg1;
     temp_r8 = (s32)(((u64)(u32)arg0 * (u32)arg1) >> 32);
+    temp_r9 = (u32)arg0 * (u32)arg1;
     if ((((u32)arg2 & ((u32)arg2 - 1)) == 0)) {
-        temp_r4 = __cntlzw((u32)arg2);
-        return ((u32)temp_r8 << (temp_r4 + 1)) | (temp_r9 >> (0x1F - temp_r4));
+        temp_r3 = __cntlzw((u32)arg2);
+        return ((u32)temp_r8 << (temp_r3 + 1)) | (temp_r9 >> (0x1F - temp_r3));
     }
     if (temp_r8 == 0) {
         return temp_r9 / (u32)arg2;
@@ -2778,6 +2778,8 @@ typedef struct DvdStream {
 }
 #pragma dont_inline reset
 
+#pragma push
+#pragma opt_dead_code off
 u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     extern u32 dvdReadSync(void *, u32, s32, u32);
     extern void dvdStreamCancel(void *);
@@ -2792,30 +2794,28 @@ u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     u32 remaining;
     if (arg1 != -1) {
         if (*offset != (u32)arg1) {
-        *offset = (u32)arg1;
-        current = *offset;
-        result = dvdReadSync((u8 *)arg0 + 0x54, current + *base, arg2, arg3);
-        if (result != arg3) {
-            *(s32 *)((u8 *)arg0 + 0x20) = 1;
-            dvdStreamCancel(arg0);
-        }
-        current = *offset;
-        newPosition = current + result;
-        *offset = newPosition;
-        end = *(u32 *)((u8 *)arg0 + 0xB8);
-        current = *offset;
-        
-        remaining = end - current;
-        *(u32 *)((u8 *)arg0 + 0x98) = current;
-        remaining = remaining < *capacityPtr ? remaining : *capacityPtr;
-        *(u32 *)((u8 *)arg0 + 0x48) = remaining;
-        fn_8011A1A0((u32 *)arg2, result);
+            *offset = (u32)arg1;
+            current = *offset;
+            result = dvdReadSync((u8 *)arg0 + 0x54, current + *base, arg2, arg3);
+            if (result != arg3) {
+                *(s32 *)((u8 *)arg0 + 0x20) = 1;
+                dvdStreamCancel(arg0);
+            }
+            current = *offset;
+            newPosition = current + result;
+            *offset = newPosition;
+            end = *(u32 *)((u8 *)arg0 + 0xB8);
+            current = *offset;
+            
+            remaining = end - current;
+            *(u32 *)((u8 *)arg0 + 0x98) = current;
+            remaining = remaining < *capacityPtr ? remaining : *capacityPtr;
+            *(u32 *)((u8 *)arg0 + 0x48) = remaining;
+            fn_8011A1A0((u32 *)arg2, result);
         }
     }
     return result;
 }
-
-#pragma unroll reset
 /* Paces a stream read: converts byteCount at the stream's rate into milliseconds, adds the debt left over since startTick, then busy-waits until that pacing debt is slept off. */ void dvdStreamPaceRead(void *stream, s32 byteCount, s32 startTick) {
     /* Accumulate pacing debt from the requested work and sleep until the elapsed time catches up. */
     s32 debt;
@@ -4164,11 +4164,11 @@ merge:
    table values lbl_80329DA8[code] / lbl_802F6990[code] to *arg1 / *arg2, then decodes a
    16-byte permutation into arg3 (using mergePermutationRuns to merge run pairs). arg0 is the reader,
    whose next/value/count are updated on exit. */
-void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
+void decodePermutation16(s32 readerRaw, s32 outA, s32 outB, s32 permRaw) {
     u8 buffers[0x20];
-    const u8 *var_r31;
-    u32 var_r30;
-    u32 var_r29;
+    const u8 *streamPtr;
+    u32 bitBuf;
+    u32 bitCount;
     u32 var_r28;
     s32 temp_r0;
     s32 temp_r5_14;
@@ -4176,7 +4176,7 @@ void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw)
     s32 var_ctr;
     s32 var_ctr_2;
     u32 var_ctr_3;
-    u32 var_r8;
+    u32 selector;
     u8 *var_r3;
     s32 temp_r4_2;
     s32 temp_r4_3;
@@ -4195,70 +4195,70 @@ void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw)
     u32 var_r8_inner;
     u32 temp_r9;
 
-    void *arg0 = (void *)arg0_raw;
-    s32 *arg1 = (s32 *)arg1_raw;
-    s32 *arg2 = (s32 *)arg2_raw;
-    u8 *arg3 = (u8 *)arg3_raw;
+    void *arg0 = (void *)readerRaw;
+    s32 *arg1 = (s32 *)outA;
+    s32 *arg2 = (s32 *)outB;
+    u8 *arg3 = (u8 *)permRaw;
 
-    var_r29 = ((BitReader8011 *)arg0)->count;
-    var_r31 = (const u8 *)((BitReader8011 *)arg0)->next;
-    var_r30 = ((BitReader8011 *)arg0)->value;
-    if (var_r29 < 4U) {
-        var_r0 = (*(u32 *)var_r31);
-        temp_r7 = 4 - var_r29;
-        var_r31 += 4;
-        temp_r3 = var_r0 << var_r29;
-        var_r29 += 0x1C;
-        temp_r3_2 = var_r30 | temp_r3;
-        var_r30 = var_r0 >> temp_r7;
-        var_r8 = temp_r3_2 & 0xF;
+    bitCount = ((BitReader8011 *)arg0)->count;
+    streamPtr = (const u8 *)((BitReader8011 *)arg0)->next;
+    bitBuf = ((BitReader8011 *)arg0)->value;
+    if (bitCount < 4U) {
+        var_r0 = (*(u32 *)streamPtr);
+        temp_r7 = 4 - bitCount;
+        streamPtr += 4;
+        temp_r3 = var_r0 << bitCount;
+        bitCount += 0x1C;
+        temp_r3_2 = bitBuf | temp_r3;
+        bitBuf = var_r0 >> temp_r7;
+        selector = temp_r3_2 & 0xF;
     } else {
-        var_r8 = var_r30 & 0xF;
-        var_r30 = var_r30 >> 4U;
-        var_r29 -= 4;
+        selector = bitBuf & 0xF;
+        bitBuf = bitBuf >> 4U;
+        bitCount -= 4;
     }
-    var_r7 = ((volatile u32 *)lbl_80329DA8)[var_r8];
-    temp_r0 = ((volatile u8 *)lbl_802F6990)[var_r8];
+    var_r7 = ((volatile u32 *)lbl_80329DA8)[selector];
+    temp_r0 = ((volatile u8 *)lbl_802F6990)[selector];
     *(volatile s32 *)arg1 = var_r7;
     *(volatile s32 *)arg2 = temp_r0;
-    if (var_r8 == 0) {
+    if (selector == 0) {
         for (var_ctr = 0; var_ctr < 16; var_ctr++)
             arg3[var_ctr] = (s8)var_ctr;
     } else {
-        if (var_r29 == 0) {
-            var_r0 = (*(u32 *)var_r31);
-            var_r29 = 0x1F;
-            var_r31 += 4;
-            var_r30 = var_r0 >> 1U;
+        if (bitCount == 0) {
+            var_r0 = (*(u32 *)streamPtr);
+            bitCount = 0x1F;
+            streamPtr += 4;
+            bitBuf = var_r0 >> 1U;
         } else {
-            var_r0 = var_r30;
-            var_r30 = var_r30 >> 1U;
-            var_r29 = var_r29 - 1;
+            var_r0 = bitBuf;
+            bitBuf = bitBuf >> 1U;
+            bitCount = bitCount - 1;
         }
         if (!(var_r0 & 1)) {
-            if (var_r29 < 2U) {
-                temp_r4 = (*(u32 *)var_r31);
-                var_r31 += 4;
-                var_r28 = (var_r30 | (temp_r4 << var_r29)) & 3;
-                var_r30 = temp_r4 >> (2 - var_r29);
-                var_r29 = var_r29 + 0x1E;
+            if (bitCount < 2U) {
+                temp_r4 = (*(u32 *)streamPtr);
+                streamPtr += 4;
+                var_r28 = (bitBuf | (temp_r4 << bitCount)) & 3;
+                bitBuf = temp_r4 >> (2 - bitCount);
+                bitCount = bitCount + 0x1E;
             } else {
-                var_r28 = var_r30 & 3;
-                var_r30 = var_r30 >> 2U;
-                var_r29 = var_r29 - 2;
+                var_r28 = bitBuf & 3;
+                bitBuf = bitBuf >> 2U;
+                bitCount = bitCount - 2;
             }
             if (var_r28 == 0) {
                 var_r4 = 0;
                 for (var_ctr = 0; var_ctr < 4; var_ctr++) {
-                    if (var_r29 == 0) {
-                        var_r0 = (*(u32 *)var_r31);
-                        var_r29 = 0x1F;
-                        var_r31 += 4;
-                        var_r30 = var_r0 >> 1U;
+                    if (bitCount == 0) {
+                        var_r0 = (*(u32 *)streamPtr);
+                        bitCount = 0x1F;
+                        streamPtr += 4;
+                        bitBuf = var_r0 >> 1U;
                     } else {
-                        var_r0 = var_r30;
-                        var_r30 = var_r30 >> 1U;
-                        var_r29 = var_r29 - 1;
+                        var_r0 = bitBuf;
+                        bitBuf = bitBuf >> 1U;
+                        bitCount = bitCount - 1;
                     }
                     if (var_r0 & 1) {
                         *(arg3 + var_r4) = var_r4 + 1;
@@ -4268,15 +4268,15 @@ void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw)
                         (*(s8 *)((s8 *)((arg3 + var_r4)) + (1))) = (s8) (var_r4 + 1);
                     }
                     temp_r4_2 = var_r4 + 2;
-                    if (var_r29 == 0) {
-                        var_r0 = (*(u32 *)var_r31);
-                        var_r29 = 0x1F;
-                        var_r31 += 4;
-                        var_r30 = var_r0 >> 1U;
+                    if (bitCount == 0) {
+                        var_r0 = (*(u32 *)streamPtr);
+                        bitCount = 0x1F;
+                        streamPtr += 4;
+                        bitBuf = var_r0 >> 1U;
                     } else {
-                        var_r0 = var_r30;
-                        var_r30 = var_r30 >> 1U;
-                        var_r29 = var_r29 - 1;
+                        var_r0 = bitBuf;
+                        bitBuf = bitBuf >> 1U;
+                        bitCount = bitCount - 1;
                     }
                     if (var_r0 & 1) {
                         *(arg3 + temp_r4_2) = temp_r4_2 + 1;
@@ -4291,15 +4291,15 @@ void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw)
                 var_r3 = (u8 *)buffers;
                 var_r4_2 = 0;
                 for (var_ctr_2 = 0; var_ctr_2 < 4; var_ctr_2++) {
-                    if (var_r29 == 0) {
-                        var_r0 = (*(u32 *)var_r31);
-                        var_r29 = 0x1F;
-                        var_r31 += 4;
-                        var_r30 = var_r0 >> 1U;
+                    if (bitCount == 0) {
+                        var_r0 = (*(u32 *)streamPtr);
+                        bitCount = 0x1F;
+                        streamPtr += 4;
+                        bitBuf = var_r0 >> 1U;
                     } else {
-                        var_r0 = var_r30;
-                        var_r30 = var_r30 >> 1U;
-                        var_r29 = var_r29 - 1;
+                        var_r0 = bitBuf;
+                        bitBuf = bitBuf >> 1U;
+                        bitCount = bitCount - 1;
                     }
                     if (var_r0 & 1) {
                         (*(s8 *)((s8 *)(var_r3) + (0))) = var_r4_2 + 1;
@@ -4309,15 +4309,15 @@ void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw)
                         (*(s8 *)((s8 *)(var_r3) + (1))) = (s8) (var_r4_2 + 1);
                     }
                     temp_r4_3 = var_r4_2 + 2;
-                    if (var_r29 == 0) {
-                        var_r0 = (*(u32 *)var_r31);
-                        var_r29 = 0x1F;
-                        var_r31 += 4;
-                        var_r30 = var_r0 >> 1U;
+                    if (bitCount == 0) {
+                        var_r0 = (*(u32 *)streamPtr);
+                        bitCount = 0x1F;
+                        streamPtr += 4;
+                        bitBuf = var_r0 >> 1U;
                     } else {
-                        var_r0 = var_r30;
-                        var_r30 = var_r30 >> 1U;
-                        var_r29 = var_r29 - 1;
+                        var_r0 = bitBuf;
+                        bitBuf = bitBuf >> 1U;
+                        bitCount = bitCount - 1;
                     }
                     if (var_r0 & 1) {
                         (*(s8 *)((s8 *)(var_r3) + (2))) = (s8) (temp_r4_3 + 1);
@@ -4330,234 +4330,234 @@ void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw)
                     var_r4_2 = temp_r4_3 + 2;
                 }
                 if (var_r28 == 1U) {
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 0), (u8 *)(buffers + 2), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 4), (u8 *)(buffers + 4), (u8 *)(buffers + 6), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 8), (u8 *)(buffers + 8), (u8 *)(buffers + 10), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 0xC), (u8 *)(buffers + 12), (u8 *)(buffers + 14), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
                 } else {
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 16), (u8 *)(buffers + 0), (u8 *)(buffers + 2), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 20), (u8 *)(buffers + 4), (u8 *)(buffers + 6), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 24), (u8 *)(buffers + 8), (u8 *)(buffers + 10), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
-                    if (var_r29 < 3U) {
-                        temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 7;
+                    if (bitCount < 3U) {
+                        temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 7;
                     } else {
-                        temp_r3 = var_r30 & 7;
+                        temp_r3 = bitBuf & 7;
                     }
                     temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 28), (u8 *)(buffers + 12), (u8 *)(buffers + 14), 2);
-                    if (var_r29 < temp_r3) {
-                        temp_r5 = (*(u32 *)var_r31);
-                        var_r31 += 4;
-                        var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                        var_r29 = (var_r29 + 0x20) - temp_r3;
+                    if (bitCount < temp_r3) {
+                        temp_r5 = (*(u32 *)streamPtr);
+                        streamPtr += 4;
+                        bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                        bitCount = (bitCount + 0x20) - temp_r3;
                     } else {
-                        var_r30 = var_r30 >> temp_r3;
-                        var_r29 = var_r29 - temp_r3;
+                        bitBuf = bitBuf >> temp_r3;
+                        bitCount = bitCount - temp_r3;
                     }
                     if (var_r28 == 2U) {
-                        if (var_r29 < 7U) {
-                            temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 0x7F;
+                        if (bitCount < 7U) {
+                            temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 0x7F;
                         } else {
-                            temp_r3 = var_r30 & 0x7F;
+                            temp_r3 = bitBuf & 0x7F;
                         }
                         temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 16), (u8 *)(buffers + 20), 4);
-                        if (var_r29 < temp_r3) {
-                            temp_r5 = (*(u32 *)var_r31);
-                            var_r31 += 4;
-                            var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                            var_r29 = (var_r29 + 0x20) - temp_r3;
+                        if (bitCount < temp_r3) {
+                            temp_r5 = (*(u32 *)streamPtr);
+                            streamPtr += 4;
+                            bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                            bitCount = (bitCount + 0x20) - temp_r3;
                         } else {
-                            var_r30 = var_r30 >> temp_r3;
-                            var_r29 = var_r29 - temp_r3;
+                            bitBuf = bitBuf >> temp_r3;
+                            bitCount = bitCount - temp_r3;
                         }
-                        if (var_r29 < 7U) {
-                            temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 0x7F;
+                        if (bitCount < 7U) {
+                            temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 0x7F;
                         } else {
-                            temp_r3 = var_r30 & 0x7F;
+                            temp_r3 = bitBuf & 0x7F;
                         }
                         temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 8), (u8 *)(buffers + 24), (u8 *)(buffers + 28), 4);
-                        if (var_r29 < temp_r3) {
-                            temp_r5 = (*(u32 *)var_r31);
-                            var_r31 += 4;
-                            var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                            var_r29 = (var_r29 + 0x20) - temp_r3;
+                        if (bitCount < temp_r3) {
+                            temp_r5 = (*(u32 *)streamPtr);
+                            streamPtr += 4;
+                            bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                            bitCount = (bitCount + 0x20) - temp_r3;
                         } else {
-                            var_r30 = var_r30 >> temp_r3;
-                            var_r29 = var_r29 - temp_r3;
+                            bitBuf = bitBuf >> temp_r3;
+                            bitCount = bitCount - temp_r3;
                         }
                     } else {
-                        if (var_r29 < 7U) {
-                            temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 0x7F;
+                        if (bitCount < 7U) {
+                            temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 0x7F;
                         } else {
-                            temp_r3 = var_r30 & 0x7F;
+                            temp_r3 = bitBuf & 0x7F;
                         }
                         temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 0), (u8 *)(buffers + 16), (u8 *)(buffers + 20), 4);
-                        if (var_r29 < temp_r3) {
-                            temp_r5 = (*(u32 *)var_r31);
-                            var_r31 += 4;
-                            var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                            var_r29 = (var_r29 + 0x20) - temp_r3;
+                        if (bitCount < temp_r3) {
+                            temp_r5 = (*(u32 *)streamPtr);
+                            streamPtr += 4;
+                            bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                            bitCount = (bitCount + 0x20) - temp_r3;
                         } else {
-                            var_r30 = var_r30 >> temp_r3;
-                            var_r29 = var_r29 - temp_r3;
+                            bitBuf = bitBuf >> temp_r3;
+                            bitCount = bitCount - temp_r3;
                         }
-                        if (var_r29 < 7U) {
-                            temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 0x7F;
+                        if (bitCount < 7U) {
+                            temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 0x7F;
                         } else {
-                            temp_r3 = var_r30 & 0x7F;
+                            temp_r3 = bitBuf & 0x7F;
                         }
                         temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 8), (u8 *)(buffers + 24), (u8 *)(buffers + 28), 4);
-                        if (var_r29 < temp_r3) {
-                            temp_r5 = (*(u32 *)var_r31);
-                            var_r31 += 4;
-                            var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                            var_r29 = (var_r29 + 0x20) - temp_r3;
+                        if (bitCount < temp_r3) {
+                            temp_r5 = (*(u32 *)streamPtr);
+                            streamPtr += 4;
+                            bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                            bitCount = (bitCount + 0x20) - temp_r3;
                         } else {
-                            var_r30 = var_r30 >> temp_r3;
-                            var_r29 = var_r29 - temp_r3;
+                            bitBuf = bitBuf >> temp_r3;
+                            bitCount = bitCount - temp_r3;
                         }
-                        if (var_r29 < 0xFU) {
-                            temp_r3 = (var_r30 | ((*(u32 *)var_r31) << var_r29)) & 0x7FFF;
+                        if (bitCount < 0xFU) {
+                            temp_r3 = (bitBuf | ((*(u32 *)streamPtr) << bitCount)) & 0x7FFF;
                         } else {
-                            temp_r3 = var_r30 & 0x7FFF;
+                            temp_r3 = bitBuf & 0x7FFF;
                         }
                         temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 0), (u8 *)(buffers + 8), 8);
-                        if (var_r29 < temp_r3) {
-                            temp_r5 = (*(u32 *)var_r31);
-                            var_r31 += 4;
-                            var_r30 = temp_r5 >> (temp_r3 - var_r29);
-                            var_r29 = (var_r29 + 0x20) - temp_r3;
+                        if (bitCount < temp_r3) {
+                            temp_r5 = (*(u32 *)streamPtr);
+                            streamPtr += 4;
+                            bitBuf = temp_r5 >> (temp_r3 - bitCount);
+                            bitCount = (bitCount + 0x20) - temp_r3;
                         } else {
-                            var_r30 = var_r30 >> temp_r3;
-                            var_r29 = var_r29 - temp_r3;
+                            bitBuf = bitBuf >> temp_r3;
+                            bitCount = bitCount - temp_r3;
                         }
                     }
                 }
             }
         } else {
-            if (var_r29 < 3U) {
-                temp_r4 = (*(u32 *)var_r31);
-                var_r31 += 4;
-                var_r8_inner = (var_r30 | (temp_r4 << var_r29)) & 7;
-                var_r30 = temp_r4 >> (3 - var_r29);
-                var_r29 = var_r29 + 0x1D;
+            if (bitCount < 3U) {
+                temp_r4 = (*(u32 *)streamPtr);
+                streamPtr += 4;
+                var_r8_inner = (bitBuf | (temp_r4 << bitCount)) & 7;
+                bitBuf = temp_r4 >> (3 - bitCount);
+                bitCount = bitCount + 0x1D;
             } else {
-                var_r8_inner = var_r30 & 7;
-                var_r30 = var_r30 >> 3U;
-                var_r29 = var_r29 - 3;
+                var_r8_inner = bitBuf & 7;
+                bitBuf = bitBuf >> 3U;
+                bitCount = bitCount - 3;
             }
             mask = 0xFFFF;
             for (var_ctr_3 = 0; var_ctr_3 <= var_r8_inner; var_ctr_3++) {
-                if (var_r29 < 4U) {
-                    temp_r9 = (*(u32 *)var_r31);
-                    temp_r0 = 4 - var_r29;
-                    var_r31 += 4;
-                    temp_r5_14 = temp_r9 << var_r29;
-                    var_r29 += 0x1C;
-                    temp_r5_15 = var_r30 | temp_r5_14;
-                    var_r30 = temp_r9 >> temp_r0;
+                if (bitCount < 4U) {
+                    temp_r9 = (*(u32 *)streamPtr);
+                    temp_r0 = 4 - bitCount;
+                    streamPtr += 4;
+                    temp_r5_14 = temp_r9 << bitCount;
+                    bitCount += 0x1C;
+                    temp_r5_15 = bitBuf | temp_r5_14;
+                    bitBuf = temp_r9 >> temp_r0;
                     var_r0_6 = temp_r5_15 & 0xF;
                 } else {
-                    var_r0_6 = var_r30 & 0xF;
-                    var_r30 = var_r30 >> 4U;
-                    var_r29 -= 4;
+                    var_r0_6 = bitBuf & 0xF;
+                    bitBuf = bitBuf >> 4U;
+                    bitCount -= 4;
                 }
                 arg3[var_ctr_3] = var_r0_6;
                 mask &= ~(1 << var_r0_6);
@@ -4573,9 +4573,9 @@ void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw)
             } while (mask != 0);
         }
     }
-    ((BitReader8011 *)arg0)->next = (u32 *)var_r31;
-    ((BitReader8011 *)arg0)->value = var_r30;
-    ((BitReader8011 *)arg0)->count = (u32)var_r29;
+    ((BitReader8011 *)arg0)->next = (u32 *)streamPtr;
+    ((BitReader8011 *)arg0)->value = bitBuf;
+    ((BitReader8011 *)arg0)->count = (u32)bitCount;
 }
 void fn_8011CD78(void* table, void* bits) {
     /* Decode one pattern from the shared bitstream into this table: pattern pointer
