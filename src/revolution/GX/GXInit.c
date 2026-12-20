@@ -398,6 +398,7 @@ static inline void push_fmt(u32 vtxfmt)
     return &FifoObj;
 }
 
+// Initialize the GE/CP to known default state: reset vertex/texture/TEV/blender config, load identity matrices and a default texture, and set up display copy for the current TV format.
 void __GXInitGX(void)
 {
     GXRenderModeObj* renderObj;
