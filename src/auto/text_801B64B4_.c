@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
     // split_file divides it into the game's real files (file_status shows its range).
-extern int fn_801B64B4();
+extern int handleWorldEventDraw();
 
 #pragma scheduling off
 extern int fn_801E3CB4(void *, void *, int, float);
@@ -18,7 +18,7 @@ extern char lbl_80335F40[];
 extern int strlen(const char *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-int fn_801B64B4(const void *p) {
+int handleWorldEventDraw(const void *p) {
     float converted[4];
     switch (*(const unsigned char *)p) {
     case 0: {
@@ -59,11 +59,11 @@ int fn_801B64B4(const void *p) {
 }
 #pragma opt_propagation reset
 #pragma scheduling on
-/* Register the fn_801B64B4 debug-draw world-event handler for event type 3. */ void registerWorldEventDebugDrawHandler(void) {
-    /* Register fn_801B64B4 as a handler for world event type 3. */
-    Event_RegisterHandler(fn_801B64B4, 3);
+/* Register the handleWorldEventDraw debug-draw world-event handler for event type 3. */ void registerWorldEventDebugDrawHandler(void) {
+    /* Register handleWorldEventDraw as a handler for world event type 3. */
+    Event_RegisterHandler(handleWorldEventDraw, 3);
 }
 #pragma scheduling reset
-/* Unregisters the fn_801B64B4 world-event handler (registered for type 3 by
+/* Unregisters the handleWorldEventDraw world-event handler (registered for type 3 by
    registerWorldEventDebugDrawHandler) by clearing its slot in the event handler table. */
-void unregisterWorldEventHandler(void) { EventUnInstallHandler(fn_801B64B4); }
+void unregisterWorldEventHandler(void) { EventUnInstallHandler(handleWorldEventDraw); }
