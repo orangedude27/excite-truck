@@ -2049,7 +2049,7 @@ void sendArenaEventForCurrentPlayer(void) {
 }
 
 extern u8 lbl_802FB630[];
-/* Returns the "ArenaOverlay" scene name string. */
+/* Overlay-class name getter: returns the "ArenaOverlay" class-name string (vtable slot, like getOverlayClassName). */
 void *getArenaOverlayName(void) {
     #define s_arenaOverlayName lbl_802FB630
     return s_arenaOverlayName;
