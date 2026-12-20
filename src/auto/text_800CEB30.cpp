@@ -4031,7 +4031,7 @@ extern "C" s32 freeIfRequested(s32 object, s32 shouldDelete) {
 
 extern "C" u32 sHomeButtonGuiObjectIndex;
 #pragma scheduling on
-extern "C" void resetObjectIndexAndReleaseChild(void *manager, void *__restrict list) {
+/* Reset the rolling GUI object-index counter, then dispatch the manager's virtual release on the child node at listEntry+0x10. */ extern "C" void resetObjectIndexAndReleaseChild(void *manager, void *__restrict list) {
     /* Reset the rolling object-index counter, then dispatch the manager's virtual
        release operation with the child node held at list+0x10 (node header skipped). */
     class Dispatch {
