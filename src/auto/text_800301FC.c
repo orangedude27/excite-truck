@@ -1212,8 +1212,8 @@ u16 TRKGetCCMask1(void) {
     return lbl_8055D734;
 }
 
+/* Getter for MetroTRK's second debug CC channel mask (gCCMask2). */
 u16 TRKGetCCMask2(void) {
-    /* Return the second debug CC channel mask (ccMask2, gCCMask2). */
     return gCCMask2;
 }
 
