@@ -2929,7 +2929,7 @@ extern "C" void fn_802159E8(void *wrapper) {
     widget->vf4();
 }
 
-extern "C" void fn_802159FC(void *wrapper) {
+extern "C" void forwardWidgetVf12(void *wrapper) {
     /* Forward vf12 (vtable slot 0x38) to the widget held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf12();
