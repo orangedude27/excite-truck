@@ -9170,8 +9170,8 @@ s32 __repair_phase_temp_r24;
 extern void fn_80125664(void *p0, void *p1, void *p2, void *p3);
 /* Run the inverse DCT (fn_80125664) on the coefficients into dst, selecting a
  * 256-byte quantization table from lbl_802F6A40 by index. */
-void runIdct8x8WithQuantTable(void *dst, void *stride, void *coeffs, s32 quantTable) {
-    fn_80125664(dst, stride, coeffs, (u8 *)&lbl_802F6A40 + (quantTable << 8));
+/* Dequantized 8x8 inverse-DCT of `coefficients` into `pixels` (rows `rowStride` bytes apart), using quant table `tableIndex` (0x100-byte slice of the table bank at lbl_802F6A40). */ void runIdct8x8WithQuantTable(void *pixels, void *rowStride, void *coefficients, s32 tableIndex) {
+    fn_80125664(pixels, rowStride, coefficients, (u8 *)&lbl_802F6A40 + (tableIndex << 8));
 }
 
 extern void fn_80125960(void *p0, s32 p1, void *p2, void *p3);
