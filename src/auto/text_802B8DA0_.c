@@ -803,7 +803,7 @@ void fn_802B9B40(void *cell) {
 
 /* qsort comparator: order records by the key at index 2 (byte offset 8);
  * returns the difference of the two keys, as qsort expects. */
-int fn_802B9B50(int **lhs, int **rhs) {
+int compareRenderEntryKey(int **lhs, int **rhs) {
     return (*lhs)[2] - (*rhs)[2];
 }
 
@@ -1724,7 +1724,7 @@ void initObjectGridPool(void) {
         ((int *)table)[2] = ((int *)table)[1];
     }
     qsortWrapper(*(void **)sRenderEntryList, *((void **)sRenderEntryList + 1), 4,
-                (int (**)(int **, int **))fn_802B9B50);
+                (int (**)(int **, int **))compareRenderEntryKey);
     elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - start;
     if (elapsed > 0x1F4)
         Abend_Log(&s_tookMsFormat, name, elapsed);
