@@ -1328,7 +1328,7 @@ void shadowColorByteSwap(void *self, int source) {
     tmp = words[3].b[1]; words[3].b[1] = words[3].b[2]; words[3].b[2] = tmp;
 }
 
-void fn_801F3920(void *params) {
+void applyShadowVolumeHandle(void *params) {
     extern int fn_80297990(int);
     /* Install the shadow-volume handle from the parameter block (+8) when its
      * flag byte (+4) is set, otherwise reset it to the invalid-handle sentinel. */
