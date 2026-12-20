@@ -472,8 +472,8 @@ void fillTubeParamEntry(void *, void *);
 
 #pragma pop
 /* Sort comparator: order records by their leading unsigned-short key (used by qsortWrapper). */
-int compareTubeParamEntries(unsigned short *lhsKey, unsigned short *rhsKey) {
-    return *lhsKey - *rhsKey;
+/* qsort comparator for the 0x10-byte TUBE registry entries built by fillTubeParamEntry: orders them by the leading u16 key at +0x0. */ int compareTubeParamEntries(unsigned short *lhsEntry, unsigned short *rhsEntry) {
+    return *lhsEntry - *rhsEntry;
 }
 
 extern void *operatorNew(int, const char *);
