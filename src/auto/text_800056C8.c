@@ -2029,10 +2029,10 @@ s32 fn_80007B8C(void) {
     return ((s32 (*)(void *, u32, u32, u32))handleAwardsScreenMessage)((void *)obj, unused, msg, param);
 }
 
-extern u8 lbl_802FB668[];
+extern u8 resultsOverlayNameStr[];
 /* Returns the "ResultsOverlay" scene name string. */
 void *fn_80007BB0(void) {
-    #define s_resultsOverlayName lbl_802FB668
+    #define s_resultsOverlayName resultsOverlayNameStr
     return s_resultsOverlayName;
     #undef s_resultsOverlayName
 }
