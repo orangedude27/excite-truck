@@ -451,7 +451,7 @@ void drawModelInstanceTree(void *arg0, void *root) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void drawModelInstanceTreeUnrolled(int node) {
+/* In-order draw of the model-instance tree rooted at node, unrolled five levels deep (beyond that it recurses via itself). */ void drawModelInstanceTreeUnrolled(int node) {
     void *nL;
     void *nR;
     void *nLL;
