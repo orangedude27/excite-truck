@@ -26,7 +26,7 @@ extern unsigned short appendPointToGlobalState(int);
 extern void getTerrainGridCellPosition(void *, int, int, int);
 extern void fn_802B0114(void);
 extern s32 mapPieceLayerIndex(void *);
-extern s32 fn_802B0124(void *);
+extern s32 mapPieceItemFlag(void *);
 extern s32 getTerrainGridCellCount(void *);
 extern float getGroundHeightAndNormal(int, float, float);
 extern void enableCpuLighting(void);
@@ -902,7 +902,7 @@ block_22:
                         }
                         sp10 = 0;
                         var_r27 = 0;
-                        if (fn_802B0124(sp140) == 0) {
+                        if (mapPieceItemFlag(sp140) == 0) {
                             temp_r4_6 = *(s16 *)((u8 *)(temp_r3_5) + (4)) - temp_r30;
                             temp_r14_3 = *(s16 *)((u8 *)(temp_r26) + (2)) - temp_r30;
                             var_r27 = getSkagbagCellItem(&sp10, temp_r4_6, temp_r14_3, (s16) (temp_r30 * 2), mapPieceLayerIndex(sp140));
@@ -1351,7 +1351,7 @@ s32 mapPieceLayerIndex(void *piece) {
 }
 
 /* Read flag bit 23 of the packed config word at +0x08 of an entry. */
-s32 fn_802B0124(void *entry) {
+s32 mapPieceItemFlag(void *entry) {
     return (*(u32 *)((u8 *)entry + 8) >> 23) & 1;
 }
 
