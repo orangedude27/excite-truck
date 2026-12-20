@@ -2061,7 +2061,7 @@ void toggleSampleMusic(void) {
 }
 
 /* Toggle sSampleRandom: append a random (-1) instead of a numbered sound sample. */
-void toggleSampleRandom(void) {
+/* Toggle sSampleRandom: append a random (-1) instead of a numbered sound sample. */ void toggleSampleRandom(void) {
     *(s8*)&sSampleRandom = !sSampleRandom;
 }
 
