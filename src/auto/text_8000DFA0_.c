@@ -3,9 +3,9 @@
 
 extern char lbl_8055D458[4];
 extern void fn_8000D838(void *queue);
+/* .ctors startup thunk: chain this unit's static-destructor record onto the global destructor list. */
 void ctorChainUnitDtorRecord(void) {
 #define sThisUnitDtorRecord lbl_8055D458
-    /* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */
     fn_8000D838(sThisUnitDtorRecord);
 #undef sThisUnitDtorRecord
 }
