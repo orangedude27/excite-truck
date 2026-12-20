@@ -1091,8 +1091,7 @@ void invokeAllPhysicsListenersSlot2(void) { forEachPhysicsListener(&callPhysicsL
 void fn_801777B4(void) { forEachPhysicsListener(&callPhysicsListenerSlot14); }
 
 extern void shutdownPhysicsListener(int *);
-/* Runs the 5th (vtable +0x18) virtual method on every registered listener by
-   handing the fan-out callback shutdownPhysicsListener to the per-listener iteration helper. */
+/* Tear down every registered physics listener: run the per-listener callback shutdownPhysicsListener on each slot via forEachPhysicsListener. */
 void shutdownPhysicsListeners(void) {
     forEachPhysicsListener(shutdownPhysicsListener);
 }
