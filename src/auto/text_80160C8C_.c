@@ -2098,7 +2098,7 @@ done:
 #pragma cplusplus off
 #pragma pop
 /* Return true when the object's state word at +8 equals 1. */
-s32 fn_80163058(void *object) {
+s32 isChallengeEventStateOne(void *object) {
     struct ObjState { char pad0[8]; s32 state; } *d = (struct ObjState *)object;
     return d->state == 1;
 }
