@@ -10635,7 +10635,7 @@ extern "C" void vfWidgetEnableAlt(void *widget) {
     (*(u8 *)((u8 *)widget + 0x18)) = 1;
 }
 
-extern "C" void fn_8022A034(void *widget) {
+extern "C" void deactivateWidgetAlt2(void *widget) {
     // Deactivate the widget (flag +0x18 = 0) and, if it tracks a live value (+0x1A), request a redraw (+0x234).
     if ((*(u8 *)((u8 *)widget + 0x1A)) != 0) {
         (*(u8 *)((u8 *)widget + 0x234)) = 1;
