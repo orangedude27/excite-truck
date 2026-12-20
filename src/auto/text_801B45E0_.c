@@ -218,7 +218,7 @@ int fn_801B47AC(int ring) {
 #pragma dont_inline on
 // Return the index preceding this replay ring's current index (+0x24), wrapping to count-1 at 0.
 int getPrevRingIndex(void *ring) {
-    return fn_801B47D4(ring, *(int *)((char *)ring + 0x24));
+    return getPrevRingIndexAt(ring, *(int *)((char *)ring + 0x24));
 }
 
 /* Advance an index by one within the ring of count entries at +0x1C, wrapping to 0. */
@@ -233,7 +233,7 @@ int getNextRingIndex(int ring, int index) {
 #pragma dont_inline off
 
 /* Return the previous index in a ring buffer of count entries (at +0x1C), wrapping from 0 to count-1. */
-int fn_801B47D4(int ring, int index) {
+int getPrevRingIndexAt(int ring, int index) {
     if (index != 0) return index - 1;
     return *(int *)(ring + 0x1C) - 1;
 }
@@ -466,10 +466,12 @@ int fn_801B4D80(void *arg0, int p1, int p2, float arg3)
     const struct In *arg2 = (const struct In *)p2;
     float a, b, c, t;
     unsigned short x;
+    int temp;
 
-    x = arg2->f6;
-    out->f0 = arg1->f0;
+    temp = arg1->f0;
+    out->f0 = temp;
     out->f4 = arg1->f4;
+    x = arg2->f6;
 
     a = (lbl_80562668 < (((float)x - lbl_80562674) / lbl_80562678)) ? lbl_80562668 : (((float)x - lbl_80562674) / lbl_80562678);
     a = (a > lbl_80562674) ? a : lbl_80562674;
