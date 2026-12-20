@@ -4003,7 +4003,7 @@ void refreshObjectValue(void *self) {
     return value13 <= o->v8();
 }
 #pragma cplusplus reset
-extern "C" void forwardTPlaneSubV15(void* plane) {
+/* Forward virtual v15() to this title plane's sub-object (m_sub at +0x1C). */ extern "C" void forwardTPlaneSubV15(void* plane) {
     /* Forward the v15() virtual call to the TPlaneSub (m_sub) of the TPlaneObj. */
     ((ebi::title::TPlaneObj*)plane)->m_sub->v15();
 }
