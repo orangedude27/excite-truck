@@ -121,7 +121,7 @@ extern "C" void fn_8001DAD8(void) {
 }
 
 extern "C" void setFloatField(f32* dest, f32 value) {
-    /* Store a float into a field: a tiny setter used to initialize f32 members. */
+    /* Tiny setter that stores a float value into an f32 member field. */
     *dest = value;
 }
 
