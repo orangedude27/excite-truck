@@ -3453,7 +3453,7 @@ extern "C" void* destroyCollisionGroup(void* group, s32 deleteSelf) {
     return obj;
 }
 
-extern "C" void fn_801A014C(void* parent) {
+extern "C" void forwardTickToPrimaryChild(void* parent) {
     /* Invoke Call() on the primary child stored at +0x17C of the parent. */
     Fn801A014CDispatch* child = (Fn801A014CDispatch*)*(void**)((u8*)parent + 0x17C);
     child->Call();
