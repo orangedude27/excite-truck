@@ -220,9 +220,9 @@ void popUIContext(void) {
 }
 
 s32 getCurrentUIContext(void) {
-    /* Return the value held by the tail node of the UI-context stack (the current UIContext), or 0 when the stack is empty. */
-    s32 *tailNode = (s32 *)((s32 *)sUIContextList)[1];
-    if (tailNode) return *tailNode;
+    /* Return the value stored in the tail node of the UI-context stack (the current UIContext), or 0 when the stack is empty. */
+    s32 *currentNode = (s32 *)((s32 *)uiContextList)[1];
+    if (currentNode) return *currentNode;
     return 0;
 }
 
