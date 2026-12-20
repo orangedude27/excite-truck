@@ -1205,7 +1205,7 @@ extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4,
     return 0;
 }
 #pragma pop
-extern "C" void fn_8019AA18(void* source, s32 point, s32 type, s32 vehicle) {
+extern "C" void dispatchContactPoint(void* source, s32 point, s32 type, s32 vehicle) {
     /* Forward a generated SPHR collision point to fn_8019A820, supplying the
      * source's +0x34 vector and +0x24 float alongside the three forwarded args. */
     fn_8019A820(source, (u8*)source + 0x34, point, type, vehicle, *(f32*)((u8*)source + 0x24));
@@ -3117,11 +3117,12 @@ extern "C" void fn_8019F560(void) {
 extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)
 {
   extern char lbl_80333A58[];
-  f32 m = (e > f) ? e : f;
-  if (d > m)
-  {
-    m = d;
-  }
+  f32 m;
+  if (e > f)
+    m = e;
+  else
+    m = f;
+  m = (d > m) ? d : m;
   *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
   *((s32 *) (((u8 *) arg0) + 4)) = arg3;
   *((s32 *) (((u8 *) arg0) + 0x18)) = 0x53504852;
@@ -4351,9 +4352,9 @@ extern "C" void fn_801A18D4(const void *arg0, f32 *arg1, f32 *arg2)
   Vec p1;
   temp2 = -r;
   p1.z = b.z + (a.z * temp2);
-  temp = b.x;
+  temp2 = b.x;
   temp3 = a.x * r;
-  p2.x = temp + temp3;
+  p2.x = temp2 + temp3;
   p2.y = b.y + (a.y * r);
   p1.x = b.x + (a.x * (-r));
   p1.y = b.y + (a.y * (-r));
@@ -5932,7 +5933,7 @@ extern "C" void dispatchTaggedShape(void *context, void *shape) {
        Call(context); "SPHR" (0x53504852) queries up to 0x40 mesh contact points of
        0xC bytes each around shape->data with fn_801CF080 (radius fltTwo * shape->scale,
        mesh from context+0x24, matrix from context+0x0C) and forwards every point to
-       fn_8019AA18 as contact type 0x6E. */
+       dispatchContactPoint as contact type 0x6E. */
     extern f32 fltTwo;
     struct SPHRArg {
         u8 pad0[0x18];
@@ -5960,7 +5961,7 @@ extern "C" void dispatchTaggedShape(void *context, void *shape) {
         currentPoint = pointBuffer;
         register s32 pointIndex = 0;
         while (pointIndex < pointCount) {
-            fn_8019AA18(source, (s32)currentPoint, 0x6E, (s32)context);
+            dispatchContactPoint(source, (s32)currentPoint, 0x6E, (s32)context);
             currentPoint += 0xC;
             pointIndex++;
         }
