@@ -1854,9 +1854,9 @@ int deleteObjectWithFlag(int object, int deleteFlag) {
 
 extern void lbl_80331EFC(void);
 #define s_baseDriverVTable lbl_80331EFC
-/* Base DriverInterface constructor: store the address of the all-null base
- * vtable in *vtableSlot; getOrCreateDriverInterface then overrides it with the real vtable,
- * lbl_80331E78. */
+/* Base DriverInterface constructor: store the address of the all-null base vtable
+   in *vtableSlot; getOrCreateDriverInterface then overrides it with the live vtable
+   lbl_80331E78. */
 void setDriverInterfaceBaseVtable(void **vtableSlot) {
     *vtableSlot = (void *)&s_baseDriverVTable;
 }
