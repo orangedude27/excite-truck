@@ -119,26 +119,28 @@ extern "C" void *fn_800FDE60(void) {
     extern u8 lbl_80326E20[];
     struct Manager {
         u8 pad[0x1C];
-        volatile s32 unk_0x1C;
+        s32 unk_0x1C;
     };
-    u8 *base = lbl_804190A0;
+    static u8 buf[0x2044];
+    static u8 dtorLink[0xC];
+    static Manager instance;
     if ((s8)lbl_8055DE78 == 0) {
-        volatile Manager *manager = (volatile Manager *)(lbl_804190A0 + 0x2050);
-        manager->unk_0x1C = 0;
-        fn_8002F53C((u8 *)manager + 0x20, (void *)fn_800FDFF8,
+        u8 *mgr = (u8 *)&instance;
+        *(s32 *)(mgr + 0x1C) = 0;
+        fn_8002F53C(mgr + 0x20, (void *)fn_800FDFF8,
                     (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0, 0xC, 3);
-        OSInitMutex((void *)manager);
-        *(void **)((u8 *)manager + 0x18) =
-            MEMRecordStateForFrmHeap((void *)(&lbl_804190A0[0] + 0), 0x2044, 0x40, 4, 0);
+        OSInitMutex(mgr);
+        *(void **)(mgr + 0x18) =
+            MEMRecordStateForFrmHeap(buf, 0x2044, 0x40, 4, 0);
         if (MEMResizeForMBlockFrmHeap() < 0x80)
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x37,
                                         (const char *)lbl_80326E20);
-        __register_global_object(base + 0x2050,
+        __register_global_object(&instance,
                                  (void *)__dt__Q46nw4hbm3snd6detail11TaskManagerFv,
-                                 base + 0x2044);
+                                 dtorLink);
         lbl_8055DE78 = 1;
     }
-    return base + 0x2050;
+    return &instance;
 }
 #pragma dont_inline reset
 
