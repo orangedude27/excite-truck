@@ -410,9 +410,7 @@ extern void *getRaceResultByIndex(int);
 /* Set the global arena-event flag (gArenaEventActive) to 1/true, then notify the
  * arena-event master via notifyArenaMasterEventEnabled (its f46 virtual call). */
 void setArenaEventReplayFlag(void) {
-#define sArenaEventFlag gArenaEventActive
-    sArenaEventFlag = 1;
-#undef sArenaEventFlag
+    gArenaEventActive = 1;
     notifyArenaMasterEventEnabled();
 }
 
