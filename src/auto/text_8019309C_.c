@@ -611,7 +611,7 @@ public:
 }
 #pragma scheduling reset
 #pragma cplusplus reset
-void setDriverPendingAction(void *driver) {
+/* Raise the driver's pending-action flag at +0x2A5; runDriverPendingAction later consumes and clears it. */ void setDriverPendingAction(void *driver) {
     /* Raise the driver's pending-action flag at +0x2A5 (cleared by runDriverPendingAction). */
     *(signed char *)((char *)driver + 0x2A5) = 1;
 }
