@@ -3867,7 +3867,7 @@ extern "C" void updateSurfaceChangeAse(void *actionArg) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void invokeVirtual0x34(void *obj) {
+/* Virtual-dispatch thunk: invoke the 12th virtual method (vtable +0x34) on obj. */ extern "C" void invokeVirtual0x34(void *obj) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
