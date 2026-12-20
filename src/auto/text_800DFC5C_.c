@@ -5,10 +5,10 @@ extern unsigned int lbl_8055DDF8;
 extern unsigned int lbl_8055DE08;
 /* Static initializer: point the global sentinel pointer at the shared storage
  * word that several globals alias. */
-void fn_800DFC5C(void) {
+void initSharedPointer(void) {
     lbl_8055DE08 = (unsigned int)&lbl_8055DDF8;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800DFC5C_0)(void) = fn_800DFC5C;
+__declspec(section ".ctors") void (* const _ctor_fn_800DFC5C_0)(void) = initSharedPointer;
 #pragma force_active reset
