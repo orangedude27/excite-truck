@@ -2540,7 +2540,7 @@ extern "C" void fn_80215418(void) {
 /* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x14, the
  * third virtual (VfObj::vf3) after the destructor and the empty slots at
  * 0x0C/0x10; the layout wrapper forwards its own slot 0x14 to the object held
- * at +0x244 (fn_802158F0).  A widget that reads a live value overrides it to
+ * at +0x244 (forwardWidgetValueSubscribe).  A widget that reads a live value overrides it to
  * subscribe to that value -- registerChoiceListEntry, registerSliderBarEntry, registerValueSliderEntry and
  * initWidgetNotifyWatch all register (group +0x2C, id) with insertSortedPair, cache the entry
  * and watch it through addWidgetNotifyData.  The base widget watches nothing, so the
@@ -2878,7 +2878,7 @@ extern "C" void fn_802158DC(void *wrapper) {
     widget->vf2();
 }
 
-extern "C" void fn_802158F0(void *wrapper) {
+extern "C" void forwardWidgetValueSubscribe(void *wrapper) {
     /* Forward vf3() to the widget (VfObj) held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf3();
