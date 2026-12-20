@@ -24311,7 +24311,7 @@ void fn_800932D8(void) {
 }
 
 void rfc_free_buf(void *p_mcb, s32 p_buf) {
-    /* RFCOMM dealloc callback: discard the given received BT_HDR buffer via the GKI heap (p_mcb unused). */
+    /* RFCOMM dealloc callback: discard the received BT_HDR buffer via the GKI heap (p_mcb unused). */
     GKI_freebuf((void *)p_buf);
 }
 
