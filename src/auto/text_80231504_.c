@@ -2047,7 +2047,7 @@ void flushTextQueue(void)
 #pragma pop
 
 /* Reset the on-screen text draw queue to empty by zeroing its entry count (gActiveFont + 4). */
-void fn_80234AEC(void) {
+void resetTextDrawQueue(void) {
     *(s32 *)((u8 *)&gActiveFont + 4) = 0;
 }
 

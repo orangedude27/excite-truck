@@ -73,7 +73,7 @@ extern void beginQuadDrawBatch(void);
 extern void restoreNormalRenderMode(void);
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_80234AEC(void);
+extern void resetTextDrawQueue(void);
 extern void *flushQueuedQuads(void *);
 
 extern void flushTextQueue(void);
@@ -1216,7 +1216,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
         temp_f6 = (f32)(double)farg2;
         temp_f5 = temp_f0 + farg0;
         temp_f4 = farg1 - temp_f0;
-        current = &base[index];
+        current = (Unk0x18 *)((u8 *)base + offset);
         word = configA[3];
         current->unk_0x00 = temp_f8;
         configB = (u32 *)&lbl_802ED770;
@@ -1272,15 +1272,15 @@ extern s32 sHudColorWhite64;
 extern s32 sHudColorBlack64;
 #pragma scheduling invalid_target
 void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
+    register u32 *configA;
+    register Unk0x18 *current;
     volatile s32 sp34, sp30;
     volatile f32 sp2C, sp28, sp24, sp20;
     volatile s32 sp1C, sp18;
     volatile f32 sp14, sp10, spC, sp8;
     register s32 index, next, offset;
-    register u32 *configA;
     register u32 *configB;
     register Unk0x18 *base;
-    register Unk0x18 *current;
     register Unk0x18 *following;
     register s32 value484;
     register s32 value488;
@@ -1310,8 +1310,8 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
         current->unk_0x04 = temp_f5;
         current->unk_0x08 = sp28;
         current->unk_0x0C = temp_f6;
-        current->unk_0x10 = value484;
         current->unk_0x14 = value484;
+        current->unk_0x10 = value484;
         temp_f4_1 = *(volatile f32 *)&gFloatOne;
         temp = temp_f4_1 + (f32)farg0;
         temp_f5 = temp;
@@ -1331,14 +1331,14 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
         *(volatile u32 *)&spC = configB[1];
         *(volatile u32 *)&sp14 = configB[3];
         following->unk_0x10 = value488;
-        sp20 = farg0;
-        sp24 = farg1;
-        sp2C = farg2;
+        sp20 = (f32)farg0;
+        sp24 = (f32)farg1;
+        sp2C = (f32)farg2;
         sp30 = value484;
         sp34 = value484;
         sp8 = temp_f5;
         spC = temp_f4_2;
-        sp14 = farg2;
+        sp14 = (f32)farg2;
         sp18 = value488;
         sp1C = value488;
         gQueuedQuadCount = next + 1;
@@ -1808,7 +1808,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
 void resetMessageState(void) {
     /* 0 = no quads buffered. */
     s_quadCount = 0;
-    fn_80234AEC();
+    resetTextDrawQueue();
 }
 #undef s_quadCount
 

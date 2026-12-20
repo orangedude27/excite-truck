@@ -1674,7 +1674,7 @@ extern "C" void updateSessionCarInfo(void) {
 
 void fn_80007498(void) {
     /* Dispatch hook: forward to resetMessageState, which zero s_quadCount (no quads
-     * buffered) and flushes the buffered quads through fn_80234AEC. */
+     * buffered) and flushes the buffered quads through resetTextDrawQueue. */
     resetMessageState();
 }
 
