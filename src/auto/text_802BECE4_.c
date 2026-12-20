@@ -1073,7 +1073,7 @@ extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
 #pragma peephole off
 /* Repack a packed 32-bit color word's component bytes (byte rotate used by the
    pixel-format conversion routines in this file). */
-int repackColorBytes(unsigned int color) {
+/* Repacks a 32-bit color word's component bytes (byte shuffle used by the pixel-format conversion routines in this file). */ int repackColorBytes(unsigned int color) {
     unsigned int middle = __rlwinm(color, 8, 8, 23);
     unsigned int outer = (color << 8) & 0xFF0000FF;
     return middle | outer;
