@@ -4,7 +4,7 @@
 typedef signed long s32;
 typedef unsigned char u8;
 
-void fn_8013605C(void *);
+void clearPathUpdateFlag(void *);
 void updatePathFollower(int, s32, s32, s32, s32);
 extern float sCurrentGameTime;
 extern float lbl_8056133C;
@@ -319,30 +319,28 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     if (((s32 (*)(void *, void *, void *, void *))fn_801355B8)(arg0, (void *)arg1, arg3, &st->frac) != 0) return;
     if (st->node == 0) {
         st->node = findPathStretch((float *)arg1, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
-        st->frac = lbl_80561320;
+        st->frac = 0.0f;
     }
     if (st->node == 0) return;
-    one = lbl_80561324;
-    epsilon = lbl_80561330;
-    zero = lbl_80561320;
+
     for (i = 0; i < 10; i++) {
         node = st->node;
         fraction = st->frac;
         next = *(void **)((char *)node + 0x14);
-        scratch[2] = *(float *)((char *)node + 8) + fraction * (*(float *)((char *)next + 8) - *(float *)((char *)node + 8));
-        scratch[3] = *(float *)((char *)node + 0xC) + fraction * (*(float *)((char *)next + 0xC) - *(float *)((char *)node + 0xC));
-        scratch[4] = *(float *)node + fraction * (*(float *)next - *(float *)node);
-        scratch[5] = *(float *)((char *)node + 4) + fraction * (*(float *)((char *)next + 4) - *(float *)((char *)node + 4));
+        scratch[2] = *(float *)((char *)node + 8) + (*(float *)((char *)next + 8) - *(float *)((char *)node + 8)) * fraction;
+        scratch[3] = *(float *)((char *)node + 0xC) + (*(float *)((char *)next + 0xC) - *(float *)((char *)node + 0xC)) * fraction;
+        scratch[4] = *(float *)node + (*(float *)next - *(float *)node) * fraction;
+        scratch[5] = *(float *)((char *)node + 4) + (*(float *)((char *)next + 4) - *(float *)((char *)node + 4)) * fraction;
         length = (float)mslSqrt(scratch[2] * scratch[2] + scratch[3] * scratch[3]);
-        length = one / length;
+        length = 1.0f / length;
         scratch[2] *= length;
         scratch[3] *= length;
         scratch[0] = ((float *)arg1)[0] - scratch[4];
         scratch[1] = ((float *)arg1)[1] - scratch[5];
         dot = scratch[2] * scratch[0] + scratch[3] * scratch[1];
-        if ((float)__fabs((double)dot) < epsilon) break;
-        if (dot < zero) {
-            st->frac = zero;
+        if ((float)__fabs((double)dot) < 0.0005f) break;
+        if (dot < 0.0f) {
+            st->frac = 0.0f;
             break;
         }
         while (dot > *(float *)((char *)st->node + 0x18)) {
@@ -691,11 +689,11 @@ void updatePathFollower(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
       *((float *) ((*((char **) (((char *) arg0) + 0x50))) + offset)) = f;
     }
 
-    fn_8013605C((void *) arg0);
+    clearPathUpdateFlag((void *) arg0);
   }
   else
   {
-    fn_8013605C((void *) arg0);
+    clearPathUpdateFlag((void *) arg0);
   }
   {
     Unk_80135278 *obj = (Unk_80135278 *) arg0;
@@ -727,7 +725,7 @@ void updatePathFollower(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     obj->unk_40 = a;
   }
 }
-void fn_8013605C(void *follower) {
+void clearPathUpdateFlag(void *follower) {
     /* Clear the path-update flag byte at +0x64 of a path follower (Unk_80135278). */
     *(signed char *)((char *)follower + 0x64) = 0;
 }

@@ -1085,7 +1085,7 @@ void resetCarToSavedPose(void *object) {
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
 extern void updateVehicleScale(void *, float), clearTrailerCarPendingFlag(void *), fn_8018B0D0(void *, int);
 extern int fn_801BF1B8(int, int), isReplayPlayback(void);
-extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), fn_8013605C(void *);
+extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), clearPathUpdateFlag(void *);
 extern void *getDeitySlotThunk(int);
 extern void *memset(void *, int, unsigned long);
 #pragma push
@@ -1304,7 +1304,7 @@ extern "C" void resetVehicleState(void *veh) {
     *(int *)((char *)v + 0xc) = 0;
     dispatchStartPlacement(p + 0x274, *(int *)(p + 0x1ec), *(int *)(p + 0x1f0));
     ((SelfV54 *)p)->v54(p + 0x274);
-    fn_8013605C(v);
+    clearPathUpdateFlag(v);
     void *path;
     if (isReplayPlayback() == 0) {
         path = p + 0x1e44;
