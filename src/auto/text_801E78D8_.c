@@ -371,7 +371,7 @@ void endRaceEntry(void *sceneData) {
     playerSlotStates[slot] = value;
 }
 
-float getGameTimeSeconds(void) {
+/* Returns the current game time in seconds (first float of the frame data). */ float getGameTimeSeconds(void) {
     extern float *playerFrameData;
     /* Return the current game time in seconds, stored as the first float of the frame data. */
     return *playerFrameData;
