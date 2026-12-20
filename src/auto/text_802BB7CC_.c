@@ -52,11 +52,11 @@ int RegisterTextureByName(int, int);
 
 int fn_802BB928(int worldX) {
     /* Map a signed world X coordinate to a rounded 9-bit grid index (0..0x1FF):
-     * round (worldX + 0x200)/2.  The Y counterpart is fn_802BB93C. */
+     * round (worldX + 0x200)/2.  The Y counterpart is worldYToTexelY. */
     return (worldX + 0x200) / 2;
 }
 
-short fn_802BB93C(int worldY) {
+short worldYToTexelY(int worldY) {
     /* Map a signed world Y coordinate to a flipped 9-bit (0..0x1FF) grid index:
      * round (worldY + 0x200)/2, then invert about 0x1FF (Y grows downward). */
     unsigned int biased = (unsigned int)worldY + 0x200;
@@ -81,7 +81,7 @@ extern int writeTexelNibble(short, short, unsigned int);
     int texY;
     int i;
     texX = fn_802BB928(worldX);
-    texY = fn_802BB93C(worldY);
+    texY = worldYToTexelY(worldY);
     layer = sMatMapLayerTextures;
     i = 0;
     do {
@@ -280,13 +280,13 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
     if (value != 0) {
         unsigned char invalid;
         x = fn_802BB928(arg0);
-        y = fn_802BB93C(arg1);
+        y = worldYToTexelY(arg1);
         invalid = 0;
         if ((short)x < 0 || (short)x >= 0x200 || y < 0 || y >= 0x200)
             invalid = 1;
 
         if (invalid == 0) {
-            y2 = (short)fn_802BB93C(arg1);
+            y2 = (short)worldYToTexelY(arg1);
             x2 = (short)fn_802BB928(arg0);
             value = *slot;
             return (unsigned char)(((unsigned int)((int (*)(void *, int, int))drSampleTexture)(
@@ -487,7 +487,7 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
     cur = getWaterLayerMode();
     if (arg2 != cur) {
         x = fn_802BB928(arg0);
-        y = fn_802BB93C(arg1);
+        y = worldYToTexelY(arg1);
         bad = 0;
         if ((short)x < 0 || (short)x >= 0x200 || y < 0 || y >= 0x200) bad = 1;
         if (bad == 0) {
