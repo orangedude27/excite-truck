@@ -8751,7 +8751,7 @@ extern "C" s32 fn_800A53C0(void *volume) {
 }
 
 /* Clear bit 4 (0x10) of this volume's flags word at +0x1F8C. */
-extern "C" void vfClearMountPending(void *volume) {
+/* Clears VF_VOL_MOUNT_PENDING (bit 4, 0x10) in this volume's flags word at +0x1F8C. */ extern "C" void vfClearMountPending(void *volume) {
 #define VF_VOL_FLAGS(v) (*(u16 *)((u8 *)(v) + 0x1F8C))
     VF_VOL_FLAGS(volume) = (u16)(VF_VOL_FLAGS(volume) & 0xFFFFFFEF);
 #undef VF_VOL_FLAGS
