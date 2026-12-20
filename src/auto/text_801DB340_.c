@@ -722,7 +722,7 @@ void fn_801DCEF4(void) {
 
 extern void *pendingEntryCount;
 /* Reset the active-entry count, emptying the pending value-accumulation queue. */
-void fn_801DCF00(void) {
+void clearPendingGroundEntries(void) {
     #define sActiveEntryCount pendingEntryCount
     sActiveEntryCount = 0;
     #undef sActiveEntryCount

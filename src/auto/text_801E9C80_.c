@@ -229,7 +229,7 @@ void fn_801EA1D8(void) {
 
 /* Thunk: reset the ground-query active-entry count, emptying the pending value-accumulation queue. */
 void fn_801EA1DC(void) {
-    fn_801DCF00();
+    clearPendingGroundEntries();
 }
 
 s32 queueGroundLayerInfluence(s32);
