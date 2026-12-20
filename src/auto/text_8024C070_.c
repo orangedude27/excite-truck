@@ -137,8 +137,8 @@ int fn_8024C2F8(void *entry) {
     return (*(int **)((char *)entry + 0x18))[*(int *)((char *)entry + 0x10)];
 }
 
-/* Looks up a queue's current element: +0x10 holds the index and +0x14 the int buffer pointer. */
-int getCurrentQueueElement(void *queue) {
-    return (*(int **)((char *)queue + 0x14))[*(int *)((char *)queue + 0x10)];
+/* Returns the circular queue's current element: buf[idx]. */
+int getCurrentQueueElement(CircularQueue *queue) {
+    return queue->buf[queue->idx];
 }
 
