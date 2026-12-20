@@ -858,11 +858,11 @@ extern "C" s32 countAvailableRingSets(void) {
 int fn_8016C760(void *list) { return ((int *)list)[1]; }
 
 void fn_8016CD10(void *);
-void fn_8016CD28(void *);
+void constructObjectEntryDefaults(void *);
 #pragma cplusplus off
 #pragma cplusplus on
 extern "C" void fn_8016CD10(void *);
-extern "C" void fn_8016CD28(void *);
+extern "C" void constructObjectEntryDefaults(void *);
 extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
 #pragma push
 #pragma scheduling 603
@@ -906,7 +906,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             s32 size = count * 0x44;
             char *where = str + 0x12C;
             s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(size + 0x10, where);
-            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)fn_8016CD28, (void *)destroyObjectWithHandle, 0x44, count);
+            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)constructObjectEntryDefaults, (void *)destroyObjectWithHandle, 0x44, count);
             list->data = r;
             list->count = count;
             list->index = 0;
@@ -999,7 +999,7 @@ void fn_8016CD10(void *record) {
     *(f32 *)((u8 *)record + 0x34) = defaultValue;
 }
 #pragma scheduling on
-void fn_8016CD28(void *record) {
+void constructObjectEntryDefaults(void *record) {
     // Array-element constructor: init a 0x44-byte record header -- id -1, two zero counters, a field of 3, and a cleared flag at +0x10.
     int zero = 0;
     int minusOne = -1;
