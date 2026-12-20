@@ -10,7 +10,7 @@ extern s32 handleMenuInputAlternate(s32);
 extern void fn_8000C964(void);
 extern void fn_8000CD24(void);
 extern u32 isMenuSlotSelectable(s32);
-extern s32 fn_8000C840(void);
+extern s32 isMenuSlotEnabled(void);
 extern char lbl_80558A7C[];
 extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
@@ -288,10 +288,10 @@ extern "C" void fn_8000D1DC(void) {
                 alpha = 0xFF;
                 selectedVal = factor;
                 if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
-                if (((s32 (*)(s32))fn_8000C840)(i) == 0) item.g = (item.g & 0xFFFFFF) | 0x80000000;
+                if (((s32 (*)(s32))isMenuSlotEnabled)(i) == 0) item.g = (item.g & 0xFFFFFF) | 0x80000000;
                 obj = ((Dummy *)menuSaveObject)->get5(name0);
                 if (obj != 0) {
-                    if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
+                    if (((s32 (*)(s32))isMenuSlotEnabled)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
                     ((void (*)(void *, void *, const char *, s32))hudDrawWidgetArt)(menuSaveObject, obj, (const char *)base + 0xA4, ((-selected | selected) >> 31) + 2);
                     if (selected != 0) {
                         out.value = obj[0]; out.x = obj[1]; out.y = obj[2]; out.flags = obj[3]; out.z = ((f32 *)obj)[4]; out.w = ((f32 *)obj)[5];
@@ -345,14 +345,14 @@ done:
         break;
     case 0x126:
         menuSelectedIndex = (menuSelectedIndex + 3) % 4;
-        while (isMenuSlotSelectable(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
+        while (isMenuSlotSelectable(menuSelectedIndex) == 0 || ((s32 (*)(s32))isMenuSlotEnabled)(menuSelectedIndex) == 0) {
             menuSelectedIndex = (menuSelectedIndex + 3) % 4;
         }
         updateUiAnimationClock(1);
         break;
     case 0x128:
         menuSelectedIndex = (menuSelectedIndex + 1) % 4;
-        while (isMenuSlotSelectable(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
+        while (isMenuSlotSelectable(menuSelectedIndex) == 0 || ((s32 (*)(s32))isMenuSlotEnabled)(menuSelectedIndex) == 0) {
             menuSelectedIndex = (menuSelectedIndex + 1) % 4;
         }
         updateUiAnimationClock(1);
@@ -364,7 +364,7 @@ done:
         if (menuSelectedIndex == 3 && isChallengeTaskActive() == 0) {
             audioFlagB = 1;
             lbl_8055D406 = 0;
-        } else if (((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) != 0) {
+        } else if (((s32 (*)(s32))isMenuSlotEnabled)(menuSelectedIndex) != 0) {
             audioActiveFlag = 0;
             if (((s32 (*)(s32))menuConfirmCallback)(menuSelectedIndex) == 0) {
                 audioActiveFlag = 1;
@@ -419,7 +419,7 @@ u32 isMenuSlotSelectable(s32 slot) {
 #pragma scheduling on
 #pragma dont_inline off
 /* Slot-availability predicate for the menu: always reports the queried slot as enabled (nonzero). */
-s32 fn_8000C840(void) {
+s32 isMenuSlotEnabled(void) {
     return 1;
 }
 
@@ -436,7 +436,7 @@ s32 handleMenuInputAlternate(s32 messageId) {
 #define sAudioFlagC lbl_8055D406
 #define sAudioParamA menuConfirmCallback
 #define sAudioParamC menuSelectedIndex
-#define SlotIsEnabled fn_8000C840
+#define SlotIsEnabled isMenuSlotEnabled
     switch (messageId) {
     case 0x126:
         if (sAudioFlagC == 0) { sAudioFlagC = 1; updateUiAnimationClock(1); }
@@ -532,7 +532,7 @@ if ((i == 0 && lbl_8055D406 != 0) || (i == 1 && lbl_8055D406 == 0)) selected = 1
 if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
 obj = ((Dummy *)menuSaveObject)->get5(name0);
 if (obj != 0) {
-if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
+if (((s32 (*)(s32))isMenuSlotEnabled)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
 drawMode = ((-selected | selected) >> 31) + 2;
 ((void (*)(void *, void *, const char *, s32))hudDrawWidgetArt)(menuSaveObject, obj, (char *)(base + 0xA4), drawMode);
 if (selected != 0) {
