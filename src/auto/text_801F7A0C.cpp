@@ -3375,7 +3375,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
 
 /* Push node onto the front of the intrusive singly-linked list whose head pointer is list;
  * each node's next link is stored at offset 0x68. */
-extern "C" void pushNodeOntoListHead(void **list, void *node) {
+/* Push node onto the front of an intrusive singly-linked list; the node's next link is at offset 0x68. */ extern "C" void pushNodeOntoListHead(void **list, void *node) {
     *(void **)((u8 *)node + 0x68) = *list;
     *list = node;
 }
