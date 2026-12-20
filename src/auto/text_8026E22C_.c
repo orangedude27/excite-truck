@@ -5,7 +5,7 @@
 
 extern f32 lbl_80563E20;
 extern f32 lbl_80563E24;
-extern f32 lbl_80563E2C;
+extern f32 floatEpsilonConst;
 extern f32 lbl_80563E28;
 extern double mslSqrt(double);
 extern void fn_8012F57C(float *, float *, float *, float);
@@ -110,8 +110,8 @@ void buildLookAtMatrixCore(f32* arg0, f32* __restrict arg1, f32* __restrict arg2
     if (PSVECDotProduct((Vec*)delta, (Vec*)delta) < lbl_80563E24) {
         return;
     }
-    if ((f32)__fabs((double)delta[0]) < lbl_80563E2C) {
-        if ((f32)__fabs((double)delta[2]) < lbl_80563E2C) {
+    if ((f32)__fabs((double)delta[0]) < floatEpsilonConst) {
+        if ((f32)__fabs((double)delta[2]) < floatEpsilonConst) {
             return;
         }
     }
