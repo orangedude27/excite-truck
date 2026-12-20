@@ -2503,7 +2503,7 @@ void mrModelFlushDisplayEntries(void);
 }
 
 extern "C" void *loadSolbResource(void *);
-extern "C" void fn_801EA1E0(void *, s32, f32, f32);
+extern "C" void queueGroundInfluenceBool(void *, s32, f32, f32);
 extern "C" void fn_80204050(void);
 extern "C" u8 lbl_8033B384[];
 /* Apply the stage's track.sol resource: link each solid entry to the static object with
@@ -2529,11 +2529,11 @@ extern "C" u8 lbl_8033B384[];
     fn_80204050();
     for (void *node = staticGobList; node != 0; node = *(void **)((u8 *)node + 0x44)) {
         if (*(s32 *)((u8 *)node + 0x34) == 0)
-            fn_801EA1E0((u8 *)node + 0x2C, 0, *(f32 *)((u8 *)node + 0x28), *(f32 *)((u8 *)node + 0x30));
+            queueGroundInfluenceBool((u8 *)node + 0x2C, 0, *(f32 *)((u8 *)node + 0x28), *(f32 *)((u8 *)node + 0x30));
     }
     for (void *node = staticGobListDrawLast; node != 0; node = *(void **)((u8 *)node + 0x44)) {
         if (*(s32 *)((u8 *)node + 0x34) == 0)
-            fn_801EA1E0((u8 *)node + 0x2C, 0, *(f32 *)((u8 *)node + 0x28), *(f32 *)((u8 *)node + 0x30));
+            queueGroundInfluenceBool((u8 *)node + 0x2C, 0, *(f32 *)((u8 *)node + 0x28), *(f32 *)((u8 *)node + 0x30));
     }
 }
 
@@ -3175,8 +3175,8 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
     void *obj = operatorNew(0x54, heap);
     if (obj != 0) {
         f32 value, zero, x;
-        zero = gZero;
-        value = lbl_80563014;
+        value = 0.2f;
+        zero = 0.0f;
         *(volatile void **)obj = sBaseShapeVtable;
         *(s32 *)((u8 *)obj + 0xC) = 0;
         *(s32 *)((u8 *)obj + 4) = 0;
@@ -3203,9 +3203,9 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
         spC = zero;
         sp10 = zero;
         *(f32 *)((u8 *)obj + 0x30) = zero;
-    } else {
-        addOffsetVector();
+        return;
     }
+    addOffsetVector();
 }
 #pragma optimization_level reset
 extern f32 lbl_80563014, lbl_80563018;

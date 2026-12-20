@@ -2902,7 +2902,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern void MRModel_ReleaseResource(void *);
     extern s32 mrModelCreateFromPath(void *, s32, s32);
     extern void snapPointToGround(void *);
-    extern void fn_801EA1E0(void *, s32, f32, f32);
+    extern void queueGroundInfluenceBool(void *, s32, f32, f32);
     extern void invalidateIndex(void *);
     extern void probeGroundSurface(void *, void *);
     extern void *getSessionOwner(void);
@@ -3110,7 +3110,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         *(f32 *)(self + 0x4) = 0.0f;
         *(f32 *)(self + 0x8) = sum.y;
         snapPointToGround(self);
-        fn_801EA1E0(self + 4, 1, *(f32 *)(self + 0x0), *(f32 *)(self + 0x8));
+        queueGroundInfluenceBool(self + 4, 1, *(f32 *)(self + 0x0), *(f32 *)(self + 0x8));
         *(f32 *)(self + 0x24) = sum.x;
         *(f32 *)(self + 0x28) = 0.0f;
         *(f32 *)(self + 0x2C) = sum.y;
@@ -5103,7 +5103,7 @@ extern s32 deleteTextEntryRecord(s32,s32);
 extern void *createSoundDash(void *,s32,s32,s32);
 extern s32 RegisterTextureByName(void *,s32);
 extern s32 BonusGroup_create(void *,s32,void *);
-extern void fn_801EA1E0(void *,s32,f32,f32);
+extern void queueGroundInfluenceBool(void *,s32,f32,f32);
 extern void *getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(void *,void *,s32 *);
 extern char *strncpy(char *,const char *,unsigned long);
@@ -5190,11 +5190,11 @@ void fn_80154D30(char *p) {
     }
     for(i=0,off=0;i<*(s32 *)(p+0x330);off+=4,i++) {
         other=*(char **)(*(char **)(p+0x32c)+off);
-        fn_801EA1E0(other+12,1,*(f32 *)(other+8),*(f32 *)(other+0x10));
+        queueGroundInfluenceBool(other+12,1,*(f32 *)(other+8),*(f32 *)(other+0x10));
     }
     for(i=0,off=0;i<*(s32 *)(p+0x3bc);off+=4,i++) {
         other=*(char **)(*(char **)(p+0x3b8)+off);
-        fn_801EA1E0(other+12,1,*(f32 *)(other+8),*(f32 *)(other+0x10));
+        queueGroundInfluenceBool(other+12,1,*(f32 *)(other+8),*(f32 *)(other+0x10));
     }
     table=getRaceStateBlock();
     value=getDifficultyValue((s32)*getRaceStateBlock(),*(s32 *)((char *)table+8));

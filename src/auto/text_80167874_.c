@@ -206,7 +206,7 @@ extern double mslSqrt(f32);
 
 int sscanf(const char *, const char *, ...);
 void probeGroundSurface(void *, f32 *);
-void fn_801EA1E0(f32 *, s32, f32, f32);
+void queueGroundInfluenceBool(f32 *, s32, f32, f32);
 }
 
 #pragma cplusplus reset
@@ -653,53 +653,71 @@ group_check:
 #pragma push
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-void fn_80168104(void) {
-    extern void *fn_802C86DC(void);
-    extern double mslSqrt(float);
-    extern unsigned int fn_802C9994(unsigned int);
-    extern unsigned int fn_802C9950(unsigned int);
-    extern void DrawList_setAlpha(float);
-    extern void DrawList_resetAlpha(void);
-    extern void fn_802C744C(void *, void *);
-    extern unsigned char gSpinMatrixTable[];
-    extern float lbl_8056193C;
-    extern float lbl_80561940;
-    extern double lbl_80561948;
-    struct { float x, y; } pos, d;
-    unsigned char *data = (unsigned char *)fn_802C86DC();
-    int i, offset;
-    float scale = lbl_80561940;
-    float limit = lbl_8056193C;
-    pos.x = *(float *)(data + 0x24);
-    pos.y = *(float *)(data + 0x2C);
-    offset = 0;
-    for (i = 0; i < *(int *)((unsigned char *)gPickupManager + 0x1D4D0); i++, offset += 0x20) {
-        unsigned char *entry = *(unsigned char **)((unsigned char *)gPickupManager + 0x1D4CC) + offset;
-        int j;
-        if (entry[4] == 0) continue;
-        if (entry[0x1C] == 0 || (d.y = pos.y - *(float *)(entry + 0xC), d.x = pos.x - *(float *)(entry + 8), (float)mslSqrt(d.x * d.x + d.y * d.y) - *(float *)(entry + 0x10) < limit)) {
-            for (j = 0; j < *(int *)(*(unsigned char **)((unsigned char *)gPickupManager + 0x1D4CC) + offset + 0x18); j++) {
-                unsigned char *record = *(unsigned char **)gPickupManager + (*(int *)(*(unsigned char **)((unsigned char *)gPickupManager + 0x1D4CC) + offset + 0x14) + j) * 0x18;
-                unsigned char *obj = *(unsigned char **)record;
-                if (obj != 0 && *(int *)(obj + 0x10) != 0 && record[0x14] == 0) {
-                    unsigned int token = obj ? *(unsigned int *)(obj + 8) : (unsigned int)-1;
-                    unsigned int a = fn_802C9994(token);
-                    unsigned int b = fn_802C9950((((token >> 25) & 0x7F) << 24) | (((token >> 17) & 0x7F) << 16) | (((token >> 9) & 0x7F) << 8) | ((token >> 1) & 0x7F));
-                    DrawList_setAlpha((float)(token >> 24) / scale);
-                    {
-                        unsigned char *out = gSpinMatrixTable + ((*(int *)record / 12) & 0xF) * 0x30;
-                        *(float *)(out + 0x24) = *(float *)(record + 4);
-                        *(float *)(out + 0x28) = *(float *)(record + 8);
-                        *(float *)(out + 0x2C) = *(float *)(record + 0xC);
-                        fn_802C744C(*(void **)(*(unsigned int *)record + 0x10), out);
-                    }
-                    fn_802C9994(a);
-                    fn_802C9950(b);
-                    DrawList_resetAlpha();
-                }
-            }
-        }
+void fn_80168104(void)
+{
+  extern void *DrawList_getCurrentMatrix();
+  extern double mslSqrt(float);
+  extern unsigned int setLightAmbientColor(unsigned int);
+  extern unsigned int setDrawListColor(unsigned int);
+  extern void DrawList_setAlpha(float);
+  extern void DrawList_resetAlpha();
+  extern void MRModel_SetInstanceTransform(void *, void *);
+  extern unsigned char gSpinMatrixTable[];
+  extern float lbl_8056193C;
+  extern float lbl_80561940;
+  extern double lbl_80561948;
+  struct _PermuterAnon1
+  {
+    float x;
+    float y;
+  } pos;
+  struct _PermuterAnon1 d;
+  unsigned char *data = (unsigned char *) DrawList_getCurrentMatrix();
+  int i = 0;
+  unsigned int offset;
+  pos.x = *((float *) (data + 0x24));
+  pos.y = *((float *) (data + 0x2C));
+  offset = 0;
+  for (; i < (*((int *) (((unsigned char *) gPickupManager) + 0x1D4D0))); offset += 0x20, i++)
+  {
+    unsigned char *entry = (*((unsigned char **) (((unsigned char *) gPickupManager) + 0x1D4CC))) + offset;
+    int j;
+    unsigned char temp2;
+    temp2 = entry[4];
+    if (temp2 == 0)
+    {
+      continue;
     }
+    if ((entry[0x1C] == 0) || ((d.y = pos.y - (*((float *) (entry + 0xC))), d.x = pos.x - (*((float *) (entry + 8))), (((float) mslSqrt((d.x * d.x) + (d.y * d.y))) - (*((float *) (entry + 0x10)))) < 600.0f)))
+    {
+      for (j = 0; j < (*((int *) ((*((unsigned char **) (((unsigned char *) gPickupManager) + 0x1D4CC))) + (offset + 0x18)))); j++)
+      {
+        unsigned char *record = (*((unsigned char **) gPickupManager)) + (((*((int *) ((*((unsigned char **) (((unsigned char *) gPickupManager) + 0x1D4CC))) + (offset + 0x14)))) + j) * 0x18);
+        unsigned char *obj = *((unsigned char **) record);
+        if (((obj != 0) && ((*((int *) (obj + 0x10))) != 0)) && (record[0x14] == 0))
+        {
+          unsigned int token = (obj) ? (*((unsigned int *) (obj + 8))) : ((unsigned int) (-1));
+          unsigned int a = (0, setLightAmbientColor(token));
+          unsigned int b = setDrawListColor((((((token >> 25) & 0x7F) << 24) | (((token >> 17) & 0x7F) << 16)) | (((token >> 9) & 0x7F) << 8)) | ((token >> 1) & 0x7F));
+          DrawList_setAlpha(((float) (token >> 24)) / 255.0f);
+          {
+            unsigned char *out = gSpinMatrixTable + ((((*((int *) record)) / 12) & 0xF) * 0x30);
+            float temp;
+            temp = *((float *) (record + 4));
+            *((float *) (out + 0x24)) = temp;
+            *((float *) (out + 0x28)) = *((float *) (record + 8));
+            *((float *) (out + 0x2C)) = *((float *) (record + 0xC));
+            MRModel_SetInstanceTransform(*((void **) ((*((unsigned int *) record)) + 0x10)), out);
+          }
+          setLightAmbientColor(a);
+          setDrawListColor(b);
+          DrawList_resetAlpha();
+        }
+      }
+
+    }
+  }
+
 }
 #pragma pop
 void updatePickupGroups(void)
@@ -1128,7 +1146,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                 rec->y = tmp + rec->hit;
             }
             rec->flag = 0;
-            fn_801EA1E0(&rec->y, 1, rec->x, rec->z);
+            queueGroundInfluenceBool(&rec->y, 1, rec->x, rec->z);
             (*(s32 *)((u8 *)getPickupTypeInfo(sel) + 0x1C))++;
             if (arg2->flag1E158 != 0) {
                 entry = &arg2->entries[arg2->entryCount - 1];
@@ -1286,7 +1304,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                     rec->y = liftedY + rec->hit;
                 }
                 rec->flag = 0;
-                fn_801EA1E0(&rec->y, 1, rec->x, rec->z);
+                queueGroundInfluenceBool(&rec->y, 1, rec->x, rec->z);
                 (*(s32 *)((u8 *)getPickupTypeInfo(selVal) + 0x1C))++;
                 if (arg2->flag1E158 != 0) {
                     s32 lastIdx = arg2->entryCount - 1;
@@ -1460,7 +1478,7 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
             pickup->y = liftedY + pickup->hit;
         }
         pickup->flag = 0;
-        fn_801EA1E0(&pickup->y, 1, pickup->x, pickup->z);
+        queueGroundInfluenceBool(&pickup->y, 1, pickup->x, pickup->z);
         (*(s32 *)((u8 *)getPickupTypeInfo(pickupType) + 0x1C))++;
 
         if (manager->flag1E158 != 0) {
@@ -1559,7 +1577,7 @@ extern "C" s32 placePoopGroup(void *unused, DummyArg1 *table, DummyManager *mana
         sum = pickup->y + pickup->obj->f18; /* the type's standing height */
         pickup->y = sum + pickup->hit;      /* plus this item's own lift */
         pickup->flag = 0;
-        fn_801EA1E0(&pickup->y, 1, pickup->x, pickup->z);
+        queueGroundInfluenceBool(&pickup->y, 1, pickup->x, pickup->z);
         /* count the placed pickup on the type info */
         *(s32 *)((u8 *)getPickupTypeInfo(1) + 0x1C) += 1;
 

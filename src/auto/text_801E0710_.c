@@ -272,7 +272,7 @@ extern void normalizeVector2(Vec2_801E0890 *);
 extern void fn_80160B14(void *);
 extern void expandVec2ToVec3(void *, Vec2_801E0890 *);
 extern f32 sampleBaseGroundHeight(f32, f32);
-extern void fn_801EA1E0(f32 *, s32, f32, f32);
+extern void queueGroundInfluenceBool(f32 *, s32, f32, f32);
 extern void *operatorNewArray(s32, void *);
 extern void Abend_Log(const char *, ...);
 extern void *createBoostAreaQuad(int);
@@ -426,7 +426,7 @@ void fn_801E0890(void *arg0) {
                         cell = &rec->cells[i * rec->nu + j];
                         expandVec2ToVec3(cell, &sp38);
                         cell->y = sampleBaseGroundHeight(cell->x, cell->z);
-                        fn_801EA1E0(&cell->y, 0, cell->x, cell->z);
+                        queueGroundInfluenceBool(&cell->y, 0, cell->x, cell->z);
                         cell->id = -1;
                         cell->u = w;
                         cell->v = w1;

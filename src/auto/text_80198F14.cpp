@@ -148,7 +148,7 @@ extern "C" void testShapeNodeContact(void*, s32);
 extern "C" void Abend_Panic(const char*, ...);
 __declspec(section ".sdata") extern char lbl_8055A4C4[];
 extern "C" const char lbl_803335EC[];
-extern void fn_801EA1E0(s32, s32, f32, f32);
+extern void queueGroundInfluenceBool(s32, s32, f32, f32);
 extern "C" void invokeSubObjectSlot48(void*);
 extern "C" void fn_8019F3D0(void);
 extern "C" void dispatchNotifyInterface(void*);
@@ -6264,7 +6264,7 @@ check:
     iface->notify(&lbl_8055A508, &lbl_8055A510);
 }
 
-extern "C" void fn_801EA1E0(void*, s32, f32, f32);
+extern "C" void queueGroundInfluenceBool(void*, s32, f32, f32);
 void updateShapeTransform(void* instance) {
     struct Matrix { virtual void v0(); virtual void update(); };
     u8* obj = (u8*)instance;
@@ -6285,8 +6285,8 @@ void updateShapeTransform(void* instance) {
     shapeType = *(s32*)((u8*)*(void**)(obj + 0x3C) + 0x18);
     if (shapeType == 0x53504852) {
         shape = *(void**)(obj + 0x3C);
-        fn_801EA1E0((u8*)shape + 0x38, 0, *(f32*)((u8*)shape + 0x34), *(f32*)((u8*)shape + 0x3C));
-        fn_801EA1E0(obj + 0x2C, 0, *(f32*)(obj + 0x28), *(f32*)(obj + 0x30));
+        queueGroundInfluenceBool((u8*)shape + 0x38, 0, *(f32*)((u8*)shape + 0x34), *(f32*)((u8*)shape + 0x3C));
+        queueGroundInfluenceBool(obj + 0x2C, 0, *(f32*)(obj + 0x28), *(f32*)(obj + 0x30));
     }
     if (shapeType == 0x54554245) {
         scale = *(f32*)(obj + 0x20) > s_floatZero ? lbl_805622DC : s_floatOne;
@@ -6298,7 +6298,7 @@ void updateShapeTransform(void* instance) {
         out[0] = posX;
         out[1] = posY;
         out[2] = posZ;
-        fn_801EA1E0(obj + 0x2C, 0, posX, posZ);
+        queueGroundInfluenceBool(obj + 0x2C, 0, posX, posZ);
     }
 }
 
