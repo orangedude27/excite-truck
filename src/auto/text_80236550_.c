@@ -37,11 +37,10 @@ void initTimer(void) {
     updateTimerState();
 }
 
-/* Pause the timer: set the paused flag so elapsed time stops accumulating. */
+/* Stop the game timer from accumulating: raise the paused flag that the per-frame
+ * update (see resumeTimer, updateTimerState) tests. */
 void pauseTimer(void) {
-#define timerPausedFlag gTimerPaused
-    timerPausedFlag = 1;
-#undef timerPausedFlag
+    gTimerPaused = 1;
 }
 
 /* Resume the game timer after pauseTimer: clear the active flag and, if the timer
