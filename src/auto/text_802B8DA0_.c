@@ -24,7 +24,7 @@ void fn_802B9AC8(void);
 int fn_802B9100(void);
 void freeStoredBufferAndClear(void *);
 s32 fn_802B9ACC(void *);
-void fn_802B9AA4(void *, float *, float *);
+void readRoadObjectBounds(void *, float *, float *);
 int gridCellSizeForCoord(int);
 short fn_802B9954(void *);
 int fn_802B9914(void *);
@@ -414,7 +414,7 @@ void fn_802B9108(short arg0) {
                     s32 x, y;
                     fn_801602B0(frame.vec1);
                     fn_801602B0(frame.vec2);
-                    fn_802B9AA4(((void *(*)(void *))fn_802B9AC8)(node), frame.vec1, frame.vec2);
+                    readRoadObjectBounds(((void *(*)(void *))fn_802B9AC8)(node), frame.vec1, frame.vec2);
                     minX = (s16)((halfCell + cellSize * floorFloat(frame.vec1[0] / cellSize)) / k1);
                     minY = (s16)((halfCell + cellSize * floorFloat(frame.vec1[1] / cellSize)) / k1);
                     maxX = (s16)((cellSize * ceilFloat(frame.vec2[0] / cellSize) - halfCell) / k1);
@@ -746,7 +746,7 @@ extern double ceil(double);
 }
 
 // Reads a node's 2D float bounds into min (+0x14/+0x18) and max (+0x1C/+0x20).
-void fn_802B9AA4(void *node, float *min, float *max) {
+void readRoadObjectBounds(void *node, float *min, float *max) {
     min[0] = *(float *)((char *)node + 0x14);
     min[1] = *(float *)((char *)node + 0x18);
     max[0] = *(float *)((char *)node + 0x1C);
