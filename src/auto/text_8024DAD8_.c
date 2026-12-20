@@ -2921,10 +2921,10 @@ s32 fn_80252470(void *list, s32 chassisIndex) {
     return (s32)records + offset;
 }
 
-u8 getChassisRecordFlag(void *list, s32 chassisIndex) {
+/* Return the +0x20 flag byte of the indexed 0x48-byte chassis record. */ u8 getChassisRecordFlag(void *chassisList, s32 chassisIndex) {
     // Read the u8 field at +0x20 of the indexed 0x48-byte chassis record.
     s32 offset = chassisIndex * 0x48;
-    s32 *records = *(s32 **)((char *)list + 4);
+    s32 *records = *(s32 **)((char *)chassisList + 4);
     return *(u8 *)((char *)records + offset + 0x20);
 }
 
