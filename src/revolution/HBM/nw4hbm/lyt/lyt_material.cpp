@@ -241,6 +241,14 @@ Material::Material() {
     memset(mName, 0, sizeof(mName));
 }
 
+// _GXColorS10::operator=(const _GXColorS10&): copy all four 16-bit channels.
+extern "C" void __as__11_GXColorS10FRC11_GXColorS10(GXColorS10 *dst, const GXColorS10 *src) {
+    dst->r = src->r;
+    dst->g = src->g;
+    dst->b = src->b;
+    dst->a = src->a;
+}
+
 /* Compiler-generated TexSRT::operator= (copy translate, rotate and scale). */
 extern "C" nw4hbm::lyt::TexSRT& __as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT(
         nw4hbm::lyt::TexSRT* pDst, const nw4hbm::lyt::TexSRT& src) {
