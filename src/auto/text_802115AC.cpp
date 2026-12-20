@@ -2902,7 +2902,7 @@ extern "C" void fn_80215984(void *wrapper) {
 }
 
 /* Forwards vf11 to the widget (VfObj) stored at +0x244 of the wrapper. */
-extern "C" void fn_80215998(void *wrapper) {
+extern "C" void forwardWidgetShow(void *wrapper) {
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf11();
 }
