@@ -243,11 +243,11 @@ extern int freeMorphGroupList(int *);
 extern int freeOmlModelSetList(int *);
 extern void fn_801D9120(float *, float *, int, float);
 #pragma dont_inline on
-void *getMorphGroupByIndex(int steps) {
-    /* Walk `steps` links down the morph-group list; stop early at the end. */
-    void *group = morphGroupList;
+/* Walk `steps` links down the morph-group list; stop early at the end. */
+struct MorphGroup *getMorphGroupByIndex(int steps) {
+    struct MorphGroup *group = (struct MorphGroup *)morphGroupList;
     while (group != 0 && --steps >= 0)
-        group = *(void **)((char *)group + 0x54);
+        group = group->next;
     return group;
 }
 
