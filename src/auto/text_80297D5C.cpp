@@ -2636,7 +2636,7 @@ extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
 extern "C" int clearExhaustTorchMan(void*);
 extern "C" int drawExhaustTorchMan(int);
-extern "C" void clearTorchFireCount(void *torchFireMan) {
+/* Clear the TorchFireMan's active fire-effect count (+0xA4) at the start of a frame. */ extern "C" void clearTorchFireCount(void *torchFireMan) {
     /* Clear the TorchFireMan's active fire-effect count (+0xA4) at the start of a frame. */
     *(int *)((char *)torchFireMan + 0xA4) = 0;
 }
