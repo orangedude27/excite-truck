@@ -17,7 +17,7 @@ void *getValueFile(void *);
 extern const char lbl_80558C50[] __attribute__((section(".sdata2")));
 extern const char lbl_802FD2F4[];
 extern const char lbl_802FD308[];
-void fn_80018B74(void);
+void readScoreAchievementCounter(void);
 void getCurrentPlayerCareerScore(void);
 void achievementCounterAlarmCallback(s32);
 s32 stricmp(const char *, const char *);
@@ -191,7 +191,7 @@ get_next:
 #pragma push
 #pragma dont_inline on
 s32 fn_80018E3C(void) {
-#define GetCurrentPlayerScore fn_80018B74
+#define GetCurrentPlayerScore readScoreAchievementCounter
     /* GetCurrentPlayerCarUnlockMode: tail-call thunk forwarding to the current
        player's lifetime "score" achievement read, whose result gates car unlockables. */
     GetCurrentPlayerScore();
@@ -596,7 +596,7 @@ __declspec(section ".data") extern void *lbl_802FD2DC;
     fn_80018CCC();
     sResetRequested = 0;
 }
-void fn_80018B74(void) {
+void readScoreAchievementCounter(void) {
 #define ReadCurrentPlayerAchCounter achievementCounterAlarmCallback
 #define ACH_COUNTER_SCORE 0
     /* Alarm callback wrapper: read the current player's stored lifetime "score" (counter 0) achievement value. */
