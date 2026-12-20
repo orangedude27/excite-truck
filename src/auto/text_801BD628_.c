@@ -361,10 +361,16 @@ void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
     int j, k, i;
     float *o, *dst;
     float m00 = m[0][0], m11 = m[1][1], m22 = m[2][2];
-    dst = (float *)(massRecords + index * 0xB0);
-    pos.x = *(volatile float *)&m[3][0]; pos.y = *(volatile float *)&m[3][1]; pos.z = *(volatile float *)&m[3][2];
-    t = m11 + m00 + m22;
-    dst[0] = pos.x; dst[1] = pos.y; dst[2] = pos.z; dst[3] = pos.w;
+    float temp2;
+    float *temp;
+    temp2 = *(float *)&m[3][0];
+    temp = (float *)(massRecords + index * 0xB0);
+    dst = temp;
+    pos.x = temp2; pos.y = *(float *)&m[3][1]; pos.z = *(float *)&m[3][2];
+    t = m11;
+    t += m00;
+    t = t + (m22);
+    dst[1] = pos.y; dst[2] = pos.z; dst[0] = pos.x; dst[3] = pos.w;
     if (t > 0.0f) {
         q = mslSqrt(1.0f + t);
         inv = 0.5f / q;
@@ -710,7 +716,7 @@ void copyFloatVector4(float *arg0, float *arg1);
 void fn_801BF150(void *arg0, float farg0, float farg1, float farg2, float farg3);
 void copyVector4(float *arg0, float *arg1);
 void GXInitLightAttnA_801BF188(void *arg0, float farg0, float farg1, float farg2);
-void fn_801BF198(void *arg0, void *arg1);
+void copyFloatVector3(void *arg0, void *arg1);
 void queryWheelGroundContact(void *arg0, void *arg1, int arg2);
 /* CarPostUpdate: for each active car slot, copy its simulation records into a
  * scratch area and run the physics post-step, write the mass/orientation data
@@ -743,17 +749,17 @@ void carPostUpdate(void) {
         cs = (char *)csRecords + carSlot * 0x1F0; /* csList */
         mass = (char *)massRecords + carSlot * 0xB0; /* massList */
         fn_8001BA68(massPos);
-        fn_801BF198(massPos, mass);
+        copyFloatVector3(massPos, mass);
         if (((int (*)(float *))isMassPositionValid)(massPos) == 0) {
             Abend_Log(illegalPosFmt, massPos[0], massPos[1], massPos[2]);
             ((void *(*)(void *, void *))copyVector4)(mass, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn1, zeroF, lbl_805628B4, zeroF));
             ((void *(*)(void *, void *))copyFloatVector4)(mass + 0x40, ((void *(*)(void *, float, float, float, float))fn_801BF150)(pos4, zeroF, zeroF, zeroF, oneF));
             ((void *(*)(void *, void *))copyVector4)(mass + 0x50, ((void *(*)(void *, void *))copyVector4)(mass + 0x60, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn2, zeroF, zeroF, zeroF)));
             ((void *(*)(void *, void *))copyFloatVector4)(cs, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x10, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x20, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x30, ((void *(*)(void *, float, float, float, float))fn_801BF150)(cs4, zeroF, zeroF, zeroF, zeroF)))));
-            fn_801BF198(massPos, mass);
+            copyFloatVector3(massPos, mass);
         }
         fn_8001BA68(localAxis);
-        fn_801BF198(localAxis, mass + 0x30);
+        copyFloatVector3(localAxis, mass + 0x30);
         {
             char *wheelSrc = cs + 0x40;
             char *infoDst = cx;
@@ -762,7 +768,7 @@ void carPostUpdate(void) {
             char *posDst = cs + 0x150;
             do {
                 fn_8001BA68(wheelPos);
-                fn_801BF198(wheelPos, wheelSrc);
+                copyFloatVector3(wheelPos, wheelSrc);
                 groundInfo = 0xFF;
                 GXInitLightAttnA_80144B44(normal, zeroF, oneF, zeroF);
                 ((void (*)(void *, void *, void *, void *))queryWheelGroundContact)(wheelPos, normal, cx, &groundInfo);
@@ -849,7 +855,7 @@ void GXInitLightAttnA_801BF188(void *light, float a, float b, float c) {
 }
 
 /* Copy a 3-component (12-byte) float vector from src into dst. */
-void fn_801BF198(void *dst, void *src) {
+void copyFloatVector3(void *dst, void *src) {
     float x, y, z;
     z = ((float *)src)[2];
     y = ((float *)src)[1];
