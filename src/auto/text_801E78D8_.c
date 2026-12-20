@@ -410,7 +410,7 @@ extern void refreshModPoolAroundRequestedPos(void);
 extern void fn_80134994(void);
 extern void fn_8000D7FC(void);
 extern void setRequestedPos(long);
-extern void fn_801EAB90(long, void *);
+extern void updateWorldObject(long, void *);
 extern long getRealCarRecordCount(void);
 extern void updateCarRecordLiveState(long, void *);
 extern void *getSceneState(void);
@@ -473,7 +473,7 @@ void updateFrameData(void) {
         resetFrameSubsystems();
     }
     for (i = 0; i < lbl_8055EB38; i++)
-        fn_801EAB90(((long *)lbl_8055EB40)[i], (char *)obj + 0x2ee8);
+        updateWorldObject(((long *)lbl_8055EB40)[i], (char *)obj + 0x2ee8);
     for (i = 0, j = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
         updateCarRecordLiveState(i, (char *)playerFrameData + j + 0x3a0);
     fn_80176BA8();

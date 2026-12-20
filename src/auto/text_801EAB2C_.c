@@ -69,7 +69,7 @@ void appendInitRecord(void *object, long id) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801EAB90(void *obj, int value) {
+extern "C" void updateWorldObject(void *obj, int value) {
     /* Forward value plus this object's +0x34 offset to its virtual slot 8. */
     int offset = *(int *)((char *)obj + 0x34);
     ((Dummy_801EAB90 *)obj)->m6(value + offset);
