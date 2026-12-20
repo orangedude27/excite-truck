@@ -88,7 +88,7 @@ s32 getActiveWindowMenuIndex(void);
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
    into the saved selection savedWindowMenuIndex, so the companion action fn_80239AB8
    can later restore it via setActiveWindowMenuIndex. */
-void captureWindowMenuIndex(void) {
+/* Capture the active window's current menu index into the saved selection for later restore. */ void captureWindowMenuIndex(void) {
     savedWindowMenuIndex = (void*)getActiveWindowMenuIndex();
 }
 
