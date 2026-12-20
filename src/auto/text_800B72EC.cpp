@@ -4005,8 +4005,8 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
     if (lbl_8055DD28 == 0) {
         vfMemset((const char *)(base + 0x40), 0, 0x1590);
         u32 *control = (u32 *)(base + 0x15D0);
-        *(u32 *)(base + 0x15D0) = 1;
         lbl_8055DD28++;
+        *(u32 *)(base + 0x15D0) = 1;
         control[1] = 1;
         control[2] = (u32)(base + 0x15DC);
         sNandSlotLock = pfkCreateSemaphore(control);
@@ -9281,86 +9281,24 @@ extern "C" void fn_800C4BD0(void *newCursor) {
     gArenaCursor = newCursor;
 }
 
-#pragma optimize_for_size on
-#pragma unroll off
+#pragma push
+#pragma optimize_for_size off
+#pragma opt_unroll_loops on
 extern "C" void fillMemory(s32 *p, s32 value, u32 size) {
-    u8 *b = (u8 *)p;
-    u32 blocks;
-    u32 blocks2;
     u32 count = size >> 4;
     u32 tail = (size >> 2) & 3;
-    if (count != 0) {
-        blocks = count >> 3;
-        for (; blocks != 0; --blocks) {
-            ((s32 *)b)[0] = value;
-            ((s32 *)b)[1] = value;
-            ((s32 *)b)[2] = value;
-            ((s32 *)b)[3] = value;
-            ((s32 *)b)[4] = value;
-            ((s32 *)b)[5] = value;
-            ((s32 *)b)[6] = value;
-            ((s32 *)b)[7] = value;
-            ((s32 *)b)[8] = value;
-            ((s32 *)b)[9] = value;
-            ((s32 *)b)[10] = value;
-            ((s32 *)b)[11] = value;
-            ((s32 *)b)[12] = value;
-            ((s32 *)b)[13] = value;
-            ((s32 *)b)[14] = value;
-            ((s32 *)b)[15] = value;
-            ((s32 *)b)[16] = value;
-            ((s32 *)b)[17] = value;
-            ((s32 *)b)[18] = value;
-            ((s32 *)b)[19] = value;
-            ((s32 *)b)[20] = value;
-            ((s32 *)b)[21] = value;
-            ((s32 *)b)[22] = value;
-            ((s32 *)b)[23] = value;
-            ((s32 *)b)[24] = value;
-            ((s32 *)b)[25] = value;
-            ((s32 *)b)[26] = value;
-            ((s32 *)b)[27] = value;
-            ((s32 *)b)[28] = value;
-            ((s32 *)b)[29] = value;
-            ((s32 *)b)[30] = value;
-            ((s32 *)b)[31] = value;
-            b += 0x80;
-        }
-        count &= 7U;
-        if (count != 0) {
-            for (; count != 0; --count) {
-                ((s32 *)b)[0] = value;
-                ((s32 *)b)[1] = value;
-                ((s32 *)b)[2] = value;
-                ((s32 *)b)[3] = value;
-                b += 0x10;
-            }
-        }
+    for (; count != 0; count--) {
+        p[0] = value;
+        p[1] = value;
+        p[2] = value;
+        p[3] = value;
+        p += 4;
     }
-    if (tail != 0) {
-        blocks2 = tail >> 3;
-        for (; blocks2 != 0; --blocks2) {
-            ((s32 *)b)[0] = value;
-            ((s32 *)b)[1] = value;
-            ((s32 *)b)[2] = value;
-            ((s32 *)b)[3] = value;
-            ((s32 *)b)[4] = value;
-            ((s32 *)b)[5] = value;
-            ((s32 *)b)[6] = value;
-            ((s32 *)b)[7] = value;
-            b += 0x20;
-        }
-        tail &= 7U;
-        if (tail != 0) {
-            for (; tail != 0; --tail) {
-                *(s32 *)b = value;
-                b += 4;
-            }
-        }
+    for (; tail != 0; tail--) {
+        *p++ = value;
     }
 }
-#pragma unroll reset
-#pragma optimize_for_size reset
+#pragma pop
 extern "C" void applySynthStages(s32, s32, s32, s32);
 extern "C" s32 fn_800C4E5C(s32, void *);
 #pragma push
