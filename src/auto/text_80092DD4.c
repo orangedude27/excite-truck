@@ -3680,7 +3680,7 @@ void *GKI_remove_from_queue(BUFFER_Q *p_q, void *p_buf)
 }
 
 /* Return the first buffer in a BTE GKI buffer queue (queue->p_first), or 0 when empty. */
-s32 fn_8006DF60(s32 *queue) {
+s32 GetFirstGkiBuffer(s32 *queue) {
     return *queue;
 }
 
@@ -20789,7 +20789,7 @@ void l2c_process_held_packets(u8 timed_out) {
         bteLogMsg0(0x80001, lbl_80319140);
     }
 
-    buf = (BT_HDR *)fn_8006DF60((s32 *)queue);
+    buf = (BT_HDR *)GetFirstGkiBuffer((s32 *)queue);
     while (buf != 0) {
         next = (BT_HDR *)GetNextGkiBuffer((s32 *)buf);
         if (timed_out == 0 || buf->layer_specific == 0 || --buf->layer_specific == 0) {
