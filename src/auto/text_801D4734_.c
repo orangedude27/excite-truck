@@ -3440,7 +3440,7 @@ void PhysPathAse_resolveLink(struct PhysPathAse *ase) {
 }
 #pragma cplusplus reset
 
-void fn_801D832C(void *self) {
+void resetPhysPathAseState(void *self) {
     /* If this object's state (+0x40) is nonzero, reset it to state 1. */
     if (*(int *)((char *)self + 0x40) != 0) {
         *(int *)((char *)self + 0x40) = 1;
