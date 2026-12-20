@@ -63,7 +63,7 @@ __declspec(section ".sdata") extern const char lbl_8055B328[], lbl_8055B32C[], l
 extern const f32 lbl_8056300C;
 extern "C" char *gameStrrchr(char *, s32);
 extern const f32 lbl_80563004, lbl_80563008;
-__declspec(section ".sdata") extern const char lbl_8055B314[], lbl_8055B31C[], lbl_8055B320[], lbl_8055B324[];
+__declspec(section ".sdata") extern const char sKeyMass[], lbl_8055B31C[], lbl_8055B320[], lbl_8055B324[];
 extern "C" int surfaceTypeFromName(const char *);
 class F8988Mgr {
 public:
@@ -1109,7 +1109,7 @@ typeChecked:
         }
     }
     *(s32 *)(dest + 0x80) = 0;
-    *(f32 *)(dest + 8) = mgr->getFD(lbl_8055B314, lbl_80563004);
+    *(f32 *)(dest + 8) = mgr->getFD(sKeyMass, lbl_80563004);
     *(f32 *)(dest + 0xC) = mgr->getFD(lbl_8055B31C, lbl_80563008);
     *(f32 *)(dest + 0x10) = mgr->getFD(lbl_8055B320, lbl_80563008);
     *(f32 *)(dest + 0x14) = mgr->getFD(lbl_8055B324, lbl_80563008);
