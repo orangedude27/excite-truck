@@ -330,9 +330,9 @@ void fn_801B8488(void) {
 }
 
 #pragma cplusplus on
-extern "C" void sendRaceStateToArenaMaster(void *obj) {
+/* Hand the race state to the arena-event master (gArenaMaster) via its vtable slot 0x14. */ extern "C" void sendRaceStateToArenaMaster(void *raceState) {
     /* Forward obj to the arena-event master (gArenaMaster) via its f3 vtable slot. */
-    ((Dummy_801B8318 *)gArenaMaster)->f3(obj);
+    ((Dummy_801B8318 *)gArenaMaster)->f3(raceState);
 }
 #pragma cplusplus on
 /* Forwards the current player index to the arena-event master (gArenaMaster) via its f17 vtable slot; called from updateHudForCurrentPlayer. */ extern "C" void notifyArenaMasterOfPlayer(void *playerIndex) {
