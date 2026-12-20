@@ -1949,8 +1949,8 @@ extern void bta_dm_pm_timer_cback(void *expiredTimer);
 
 /* Power-management timer callback: switch the peer device (whose BD_ADDR sits
  * at +8 of the message block) to its low-power mode, flagging it as timed out. */
-void btaDmPmApplyLowPowerMode(s32 arg0) {
-    bta_dm_pm_set_mode((u8 *)arg0 + 8, 1);
+/* Apply the peer's low-power power-management mode (BD_ADDR at +8 of the event block), flagged timed out. */ void btaDmPmApplyLowPowerMode(s32 eventMsg) {
+    bta_dm_pm_set_mode((u8 *)eventMsg + 8, 1);
 }
 
 extern u8 HID_HostRegister(void *);
