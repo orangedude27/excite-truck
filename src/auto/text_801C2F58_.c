@@ -3227,9 +3227,9 @@ void fn_801C855C(void)
 }
 
 #pragma scheduling invalid_target
-/* Tail-call wrapper that forwards to fn_80238A74. */
+/* Tail-call wrapper that forwards to drawOverlayTextUp3. */
 void fn_801C94B8(void) {
-    fn_80238A74();
+    drawOverlayTextUp3();
 }
 
 /* Tail-call thunk that forwards to drawScreenRect. */
@@ -3868,26 +3868,26 @@ void fn_801CA67C(void)
     beginOverlayTextPass();
     if ((u8) lbl_8055E7E0 != 0) {
         drawScreenRect(5, 5, 0x87, lineHeight + 0xf, lbl_8055E7DC);
-        fn_80238A74(0xa, 0xa, lbl_80336B00 + 0xe50, -1);
+        drawOverlayTextUp3(0xa, 0xa, lbl_80336B00 + 0xe50, -1);
         endOverlayTextPass();
     } else {
         timeNow = getEventElapsed();
         drawScreenRect(5, 5, 0x109, 0x6e, lbl_8055E7DC);
-        fn_80238A74(0xa, 0xa, lbl_80336B00 + 0xe60, -0x100);
-        fn_80238A74(0x6e, 0xa, lbl_80336B00 + (isDebugModeEnabled() != 0 ? 0xe6c : 0xe78), -1);
+        drawOverlayTextUp3(0xa, 0xa, lbl_80336B00 + 0xe60, -0x100);
+        drawOverlayTextUp3(0x6e, 0xa, lbl_80336B00 + (isDebugModeEnabled() != 0 ? 0xe6c : 0xe78), -1);
         sprintf(buffer, lbl_80336B00 + 0xe84, timeNow, sEventTimeBase);
-        fn_80238A74(0xa, 0x19, buffer, -1);
+        drawOverlayTextUp3(0xa, 0x19, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xe98, lbl_8055E7F4, sTimelineEntryCount);
-        fn_80238A74(0x6e, 0x19, buffer, -1);
+        drawOverlayTextUp3(0x6e, 0x19, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xea4,
                 *(f32 *) ((char *) sCurrentDebugMatrix + 0x24),
                 *(f32 *) ((char *) sCurrentDebugMatrix + 0x28),
                 *(f32 *) ((char *) sCurrentDebugMatrix + 0x2c));
-        fn_80238A74(0xa, 0x32, buffer, -1);
+        drawOverlayTextUp3(0xa, 0x32, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xebc, color[0], color[1], color[2]);
-        fn_80238A74(0xa, 0x41, buffer, -0x100);
+        drawOverlayTextUp3(0xa, 0x41, buffer, -0x100);
         sprintf(buffer, lbl_80336B00 + 0xed4, sCurrentFov / lbl_8056299C);
-        fn_80238A74(0xc8, 0x41, buffer, -0x100);
+        drawOverlayTextUp3(0xc8, 0x41, buffer, -0x100);
         if (sTimelineEntryCount != 0) {
             drawScreenRect(0xa, 0x5a, 0x104, 0x69, 0x40000000);
             spanEnd = lbl_8055A958 > lbl_805629D0 ? lbl_8055A958 : lbl_805629D0;

@@ -13,7 +13,7 @@ extern void fn_802E4CDC(void);
 
 extern void beginOverlayTextPass(void);
 extern void endOverlayTextPass(void);
-extern void fn_80238A74(int, int, const char *, int);
+extern void drawOverlayTextUp3(int, int, const char *, int);
 extern void drawScreenRect(int, int, int, int, int);
 extern int fn_802CC744(void);
 extern int isTextureCacheIdle(void);
@@ -61,28 +61,28 @@ extern int sprintf(char *, const char *, ...);
     beginOverlayTextPass();
     drawScreenRect(10, 10, 230, 84, 0x80000000);
     sprintf(textBuf, textBase + 0x4C, DBG_LOD_FACTOR);
-    fn_80238A74(15, 15, textBuf, -1);
-    fn_80238A74(15, 27, textBase + 0x60, -1);
+    drawOverlayTextUp3(15, 15, textBuf, -1);
+    drawOverlayTextUp3(15, 27, textBase + 0x60, -1);
     sprintf(textBuf, textBase + 0x74, DBG_CAR_INDEX, DBG_CAR_NAME);
-    fn_80238A74(10, 39, textBuf, -1);
+    drawOverlayTextUp3(10, 39, textBuf, -1);
     sprintf(textBuf, textBase + 0x80, DBG_WHEEL_INDEX, DBG_WHEEL_NAME);
-    fn_80238A74(10, 51, textBuf, -1);
+    drawOverlayTextUp3(10, 51, textBuf, -1);
     statusColor = DBG_WIRE_FLAG ? 0xFF2DC82D : 0xFF202020;
-    fn_80238A74(10, 63, DBG_WIRE_TEXT, statusColor);
+    drawOverlayTextUp3(10, 63, DBG_WIRE_TEXT, statusColor);
     if (fn_802CC744() == 0) {
-        fn_80238A74(50, 63, textBase + 0x90, 0xFF2D2DC8);
+        drawOverlayTextUp3(50, 63, textBase + 0x90, 0xFF2D2DC8);
     } else if (isTextureCacheIdle() == 0) {
-        fn_80238A74(50, 63, DBG_CACHE_TEXT, 0xFF2DC82D);
+        drawOverlayTextUp3(50, 63, DBG_CACHE_TEXT, 0xFF2DC82D);
     }
     if (DBG_LOG_TEXT) {
-        fn_80238A74(150, 63, (const char *)DBG_LOG_TEXT, 0xFF2DC82D);
+        drawOverlayTextUp3(150, 63, (const char *)DBG_LOG_TEXT, 0xFF2DC82D);
     }
     if (DBG_LOG_WINDOW) {
         y = 100;
         drawScreenRect(20, 100, 320, 112, 0x60000000);
         i = 0;
         while (i < *(int *)((char *)DBG_LOG_LINES + 0x80)) {
-            fn_80238A74(20, y, (const char *)DBG_LOG_LINES, -1);
+            drawOverlayTextUp3(20, y, (const char *)DBG_LOG_LINES, -1);
             y -= 12;
             i++;
         }

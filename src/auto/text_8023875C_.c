@@ -140,18 +140,18 @@ void endOverlayTextPass(void) {
 }
 
 typedef int (*DrawCenteredTextFn)(int, int, int, int, int);
-void fn_80238A74(int x, int y, int text, int color) {
+void drawOverlayTextUp3(int x, int y, int text, int color) {
     /* Draw text centered at (x, y) shifted up 3 pixels; drawTextCentered does the rendering. */
     ((DrawCenteredTextFn)drawTextCentered)(x, y - 3, text, color, 9);
 }
 
-/* Format a printf-style string into a 256-byte buffer and draw it centered at (x, y) in the given color via fn_80238A74. */ void drawOverlayText(int x, int y, int color, const char *fmt, ...) {
-    /* Format a printf-style string into a local buffer and pass it to fn_80238A74. */
+/* Format a printf-style string into a 256-byte buffer and draw it centered at (x, y) in the given color via drawOverlayTextUp3. */ void drawOverlayText(int x, int y, int color, const char *fmt, ...) {
+    /* Format a printf-style string into a local buffer and pass it to drawOverlayTextUp3. */
     char buffer[256];
     va_list args;
     va_start(args, fmt);
     vsprintf(buffer, fmt, args);
-    ((void (*)(int, int, int, int))fn_80238A74)(x, y, (int)buffer, color);
+    ((void (*)(int, int, int, int))drawOverlayTextUp3)(x, y, (int)buffer, color);
 }
 
 #pragma use_lmw_stmw off

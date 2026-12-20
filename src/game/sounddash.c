@@ -14,7 +14,7 @@ extern char lbl_8033C5B4[];
 extern char lbl_8033C5CC[];
 extern void beginOverlayTextPass(void);
 extern void endOverlayTextPass(void);
-extern void fn_80238A74(int, int, const char *, int);
+extern void drawOverlayTextUp3(int, int, const char *, int);
 extern void drawScreenRect(int, int, int, int, int);
 extern void fn_802E6B38(int, char *);
 /* "%1.2f" format string. */
@@ -132,7 +132,7 @@ void drawSoundDash(void) {
     /* Draw the SOUND DASH debug overlay: a grid of sound names in mode 1, or a
      * sound-name/volume list with the selected entry highlighted in mode 0. */
     beginOverlayTextPass();
-    fn_80238A74(0xC, 0xC, lbl_8033C5CC, 0xFF2D2DC8);
+    drawOverlayTextUp3(0xC, 0xC, lbl_8033C5CC, 0xFF2D2DC8);
 
     if (soundDashMode == 1) {
         drawScreenRect(7, 7, 0x15E, 0x1C0, 0x8C000000);
@@ -147,7 +147,7 @@ void drawSoundDash(void) {
             nameX = 0x14;
             if (soundIdx / 16 != 0)
                 nameX = 0x122;
-            fn_80238A74(nameX, (gridRow * 0xE) + 0x1A, scratch.sp48, -0x100);
+            drawOverlayTextUp3(nameX, (gridRow * 0xE) + 0x1A, scratch.sp48, -0x100);
             soundIdx += 1;
         } while (soundIdx < 0x20);
     } else if (soundDashMode == 0) {
@@ -187,7 +187,7 @@ void drawSoundDash(void) {
             valueX = 0x14;
             if (isValueColumn != 0)
                 valueX = 0xF0;
-            fn_80238A74(valueX, (entryIdx * 0xE) + 0x1A, scratch.sp8, textColor);
+            drawOverlayTextUp3(valueX, (entryIdx * 0xE) + 0x1A, scratch.sp8, textColor);
         }
     }
 
