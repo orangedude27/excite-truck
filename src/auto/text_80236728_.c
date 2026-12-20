@@ -305,7 +305,7 @@ void loadUiAnimLayoutFile(void *arg0, int arg1) {
     extern void *operatorNew(int, char *);
     extern void *operatorNewArray(int, char *);
     extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
-    extern void fn_80237A84(void *);
+    extern void initUiAnimeEntry(void *);
     extern void fn_80237A04(void);
     extern void fn_802379EC(void *);
     extern void *destroyTrailEntry(void *, int);
@@ -395,7 +395,7 @@ mode_done:
         if (count > 0) {
             manager->entries = (AnimEntry *)constructNewArray(
                 operatorNewArray(count * 0xC + 0x10, lbl_8055BA78),
-                fn_80237A84, destroyUiAnimeEntry, 0xC, count);
+                initUiAnimeEntry, destroyUiAnimeEntry, 0xC, count);
             manager->count = 0;
             index = 0;
             while ((node = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, index)) != 0) {
@@ -490,7 +490,7 @@ mode_done:
         if (count > 0) {
             manager->entries = (AnimEntry *)constructNewArray(
                 operatorNewArray(count * 0xC + 0x10, lbl_8055BA78),
-                fn_80237A84, destroyUiAnimeEntry, 0xC, count);
+                initUiAnimeEntry, destroyUiAnimeEntry, 0xC, count);
             manager->count = 0;
             index = 0;
             while ((node = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, index)) != 0) {
@@ -750,7 +750,7 @@ void fn_80237A04(void) {
 }
 
 /* Initializes a 12-byte allocator record: handle word to -1, the two bookkeeping words at +4 and +8 to 0. */
-void fn_80237A84(void *allocator) {
+void initUiAnimeEntry(void *allocator) {
     *(int *)allocator = -1;
     *(int *)((char *)allocator + 8) = 0;
     *(int *)((char *)allocator + 4) = 0;
