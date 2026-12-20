@@ -167,7 +167,7 @@ extern void Sound_start(void);
 extern void fn_8022FF10(void *, void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern int lbl_80499E50[];
+extern int pendingTrackDeltas[];
 extern double lbl_80563C38;
 extern int lbl_8055C4B4;
 extern int lbl_8055C4B8;
@@ -2496,21 +2496,21 @@ extern char sMode20Transform[];
 #pragma scheduling invalid_target
 /* Fetch and clear the pending track-selection delta for the given player slot. */
 /* Fetch and clear the pending track-selection delta for the given player slot. */ int takePendingTrackDelta(int slotIndex) {
-    int pendingDelta = lbl_80499E50[slotIndex];
-    lbl_80499E50[slotIndex] = 0;
+    int pendingDelta = pendingTrackDeltas[slotIndex];
+    pendingTrackDeltas[slotIndex] = 0;
     return pendingDelta;
 }
 #pragma pop
 void fn_8026A298(int slotIndex) {
     /* Queue a backward (-1) track-selection delta for the given player slot. */
-    lbl_80499E50[slotIndex] = -1;
+    pendingTrackDeltas[slotIndex] = -1;
 }
 
 extern void getRealCarRecordCount(void);
-extern int lbl_80499E50[];
+extern int pendingTrackDeltas[];
 /* Queue a forward (+1) track-selection delta for the given player slot. */
 void queueTrackDelta(int slotIndex) {
-    lbl_80499E50[slotIndex] = 1;
+    pendingTrackDeltas[slotIndex] = 1;
 }
 
 /* Tail-call alias: forwards to getRealCarRecordCount, passing through the car-info count in r3. */
@@ -2711,5 +2711,5 @@ int Camera_SetTimerToHalf(int *indexPtr) {
     return 4;
 }
 extern float lbl_80563C20;
-extern int lbl_80499E50[];
+extern int pendingTrackDeltas[];
 
