@@ -2156,7 +2156,7 @@ s32 fn_80007CE4(void) {
     return 0;
 }
 
-void *fn_80007D48(void) {
+void *getArenaPostRaceOverlayClassName(void) {
     /* Return the "ArenaPostRaceOverlay" name string. */
     #define s_arenaPostRaceOverlayName sArenaPostRaceOverlayName
     return s_arenaPostRaceOverlayName;
