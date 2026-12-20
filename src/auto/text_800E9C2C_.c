@@ -2,12 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_8055DE20;
+/* Static constructor (.ctors): zeroes the nw4r sound library's shared dummy value
+ * lbl_8055DE20 (s_sndDummy), the default target of several sound pointers. */
 void initSndDummy(void) {
-    /* Reset to zero the nw4r sound library's shared dummy value, whose address
-       fn_800E9C24 returns and several sound pointers use as a default target. */
-    #define s_sndDummy lbl_8055DE20  // nw4r sound library's shared dummy value
-    s_sndDummy = 0;
-    #undef s_sndDummy
+    lbl_8055DE20 = 0;
 }
 
 #pragma force_active on
