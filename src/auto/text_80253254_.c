@@ -1458,7 +1458,7 @@ void fn_80255904(void *holder) {
     destroyUiCarObject(*(void **)((u8 *)holder + 8));
 }
 
-u8 fn_8025590C(void *holder) {
+u8 isUiCarObjectActive(void *holder) {
     /* Read the active flag (byte 0) of the object referenced by holder+8, the same byte fn_80255904 clears. */
     return **(u8 **)((u8 *)holder + 8);
 }

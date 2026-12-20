@@ -2530,7 +2530,7 @@ extern "C" void fn_80251D7C(void *arg0) {
     extern void fn_80255920(void *, s32);
     extern f32 getFrameDeltaTime(void);
     extern void showActiveWindowGroup(s32);
-    extern s32 fn_8025590C(void *);
+    extern s32 isUiCarObjectActive(void *);
     extern void fn_80236954(void *);
     extern double __fabs(double);
     extern f32 lbl_80563960;
@@ -2682,7 +2682,7 @@ copy6_body:
 copy6_end: ;
                 fn_80255920(M2C_FIELD(arg0, void *, 0x20), (M2C_FIELD(save31, u32, 0xA0) >> 2) & 1);
             }
-            if (fn_8025590C(M2C_FIELD(arg0, void *, 0x20)) != 0) {
+            if (isUiCarObjectActive(M2C_FIELD(arg0, void *, 0x20)) != 0) {
                 if (M2C_FIELD(arg0, u8, 0x19C) == 0) {
                     fn_80236954(&lbl_803446D4[0]);
                 }
