@@ -5716,9 +5716,9 @@ void bta_sys_event(BT_HDR *msg) {
     #undef timersDisabled
 }
 
-void btaRegisterSubsystemCallback(u32 subsystemId, u32 callback) {
+/* Registers a BTA subsystem's event callback in the system callback table, indexed by subsystem id. */ void btaRegisterSubsystemCallback(u32 subSysId, u32 cback) {
     // Register a subsystem's event callback in the BTA system control block's callback table.
-    ((u32 *)sBtaSys)[subsystemId & 0xFF] = callback;
+    ((u32 *)sBtaSys)[subSysId & 0xFF] = cback;
 }
 
 /* Post msg to the BTA task's GKI mailbox (task id at sBtaSys+0x7D, mailbox id at lbl_80559038+2). */ void btaPostTaskMsg(void *msg) {
