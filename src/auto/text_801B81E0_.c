@@ -28,7 +28,7 @@ struct Dummy_801B8318 {
     virtual void f4();
     virtual void f5();
     virtual void f6();
-    virtual void f7();
+    virtual int f7();
     virtual void f8();
     virtual void f9();
     virtual void f10();
