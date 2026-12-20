@@ -462,11 +462,11 @@ extern "C" f32 CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(f32);
     #undef sAttackStepTable
 }
 
-extern "C" void resetEnvGenerator(void* env) {
+/* Resets an EnvGenerator to the attack state with the default retrigger volume. */ extern "C" void resetEnvGenerator(void* envGen) {
     /* Reset a sequence note's EnvGenerator (+8) to the attack state with the default retrigger volume. */
-    f32 initialVolume = lbl_80560FEC;
-    *(s32*)env = 0;
-    *(f32*)((u8*)env + 4) = initialVolume;
+    f32 retriggerVol = lbl_80560FEC;
+    *(s32*)envGen = 0;
+    *(f32*)((u8*)envGen + 4) = retriggerVol;
 }
 
 /* Return an EnvGenerator's linear volume ratio: a silent attack (status 0, zero attack factor) is volume 0, otherwise current volume / 10 converted to a ratio. */ extern "C" f32 envGeneratorGetVolume(void* pEnv) {
