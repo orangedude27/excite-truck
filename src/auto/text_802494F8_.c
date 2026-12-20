@@ -1736,7 +1736,7 @@ void decrementSoundCount(void *sound) {
     *(s32 *)((char *)sound + 0x10) = decremented & ((-decremented & ~decremented) >> 31);
 }
 
-void fn_8024BB5C(void *sound) {
+void incrementDifficultyIndex(void *sound) {
     /* Increment the counter at +0x10 in place, saturating at 2 (min(value + 1, 2)). */
     register s32 capped = 2;
     register s32 incremented = *(s32 *)((char *)sound + 0x10) + 1;
