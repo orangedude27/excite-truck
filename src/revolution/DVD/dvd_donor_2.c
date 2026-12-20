@@ -359,6 +359,7 @@ static void FatalAlarmHandler(OSAlarm* alarm, OSContext* ctx) {
     __DVDPrintFatalMessage();
 }
 
+// After the error code is stored, request the motor stop with cbForStateError as the next state.
 static void cbForStoreErrorCode1(s32 result, s32 arg1) {
 #pragma unused(result)
 #pragma unused(arg1)
