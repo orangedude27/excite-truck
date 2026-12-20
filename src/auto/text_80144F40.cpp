@@ -774,16 +774,15 @@ extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 aspectCorrectWidth(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 sPercentSStr;
-extern "C" void fn_80145B50(const void *arg0, s32 arg1)
+extern "C" void fn_80145B50(void *arg0, s32 arg1)
 {
-  f32 value;
-  f32 multiplier = lbl_80561608;
-  f32 temp;
-  temp = multiplier * ((f32) (arg1 & 0xFF));
-  *((f32 *) (((u8 *) arg0) + 4)) = sZeroDepth;
-  *((f32 *) (((u8 *) arg0) + 0xC)) = multiplier;
-  *((f32 *) (((u8 *) arg0) + 8)) = multiplier;
-  *((f32 *) arg0) = temp;
+  f32 *p = (f32 *)arg0;
+  f32 f = (f32)arg1;
+  f32 c = 10.0f;
+  p[1] = 0.0f;
+  p[3] = c;
+  p[2] = c;
+  p[0] = c * f;
 }
 
 #pragma dont_inline on
