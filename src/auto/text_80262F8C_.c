@@ -53,7 +53,7 @@ extern f32 oneFloat;
 }
 
 /* Return nonzero while this timed object's flag at +0x1C is clear (it has not expired); tickTimedUiGroup sets that flag when the timer at +0x18 runs out. */
-s32 fn_80263070(void *obj) {
+s32 isTimedUiGroupRunning(void *obj) {
     return *((u8 *)obj + 0x1C) == 0;
 }
 
