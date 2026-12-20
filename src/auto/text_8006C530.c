@@ -87,7 +87,7 @@ typedef struct {
 } tL2C_CONN_INFO;
 typedef struct { UINT8 tod; UINT8 app_id; } BtaHhSptTodLocal;
 typedef struct { UINT8 max_devt_spt; UINT8 _pad[3]; BtaHhSptTodLocal *p_devt_list; } BtaHhCfgLocal;
-extern u8 fn_8006EB80(void);
+extern u8 gkiTaskIdStub(void);
   extern char lbl_80314128[];
   extern char lbl_803187B0[];
   void rfc_send_buf_uih();
@@ -3309,7 +3309,7 @@ void *GKI_getbuf(UINT16 size) {
             if (++freeQueue->cur_cnt > freeQueue->max_cnt)
                 freeQueue->max_cnt = freeQueue->cur_cnt;
             GKI_enableRVL();
-            bufferHdr->task_id = fn_8006EB80();
+            bufferHdr->task_id = gkiTaskIdStub();
             bufferHdr->status = BUF_STATUS_UNLINKED;
             bufferHdr->p_next = NULL;
             bufferHdr->Type = 0;
@@ -3325,7 +3325,7 @@ void *GKI_getpoolbuf(UINT8 pool_id) {
     extern u32 lbl_803946C0[];
     extern void GKIDisable(void);
     extern void GKI_enableRVL(void);
-    extern u8 fn_8006EB80(void);
+    extern u8 gkiTaskIdStub(void);
     FREE_QUEUE_T *queue;
     BUFFER_HDR_T *hdr;
     tGKI_COM_CB *com = (tGKI_COM_CB *)((UINT8 *)lbl_803946C0 + 0x54);
@@ -3348,7 +3348,7 @@ void *GKI_getpoolbuf(UINT8 pool_id) {
 
         GKI_enableRVL();
 
-        hdr->task_id = fn_8006EB80();
+        hdr->task_id = gkiTaskIdStub();
         hdr->status = BUF_STATUS_UNLINKED;
         hdr->p_next = NULL;
         hdr->Type = 0;
@@ -3732,7 +3732,7 @@ s32 fn_8006DF60(s32 *queue) {
 
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
-extern u8 fn_8006EB80(void);
+extern u8 gkiTaskIdStub(void);
 extern u32 lbl_803946C0[];
 extern u8 wudCB[0x1000];
 extern u16 lbl_80394680[];
@@ -3963,7 +3963,7 @@ void gki_timers_init(void) {
 #pragma push
 #pragma scheduling on
 void GKI_start_timer(UINT8 tnum, INT32 ticks, BOOLEAN is_continuous) {
-    // Start (or reset) general-purpose timer tnum for the current GKI task. fn_8006EB80 is
+    // Start (or reset) general-purpose timer tnum for the current GKI task. gkiTaskIdStub is
     // GKI_get_taskid and GKIDisable/GKI_enableRVL are GKI_disable/GKI_enable (scheduler lock).
     // The reload value is ticks for a continuous timer, 0 for one-shot; the expiry is the new
     // tick count adjusted for time elapsed since the previous task-timer update.
@@ -3972,7 +3972,7 @@ void GKI_start_timer(UINT8 tnum, INT32 ticks, BOOLEAN is_continuous) {
     UINT8 task_id;
     BOOLEAN bad_timer;
 
-    task_id = fn_8006EB80();
+    task_id = gkiTaskIdStub();
     bad_timer = FALSE;
     if (ticks <= 0)
         ticks = 1;
@@ -4238,7 +4238,7 @@ UINT8 GKI_send_event(UINT8 task_id, UINT16 event) {
     return GKI_SUCCESS;
 }
 
-u8 fn_8006EB80(void) {
+u8 gkiTaskIdStub(void) {
     /* GKI_get_taskid: return the current GKI task ID (fixed at 2 in this build), used to tag timers and buffer headers. */
     return 2;
 }
@@ -5687,7 +5687,7 @@ void btaSysBusy(void *arg0, void *arg1, void *arg2) {
 void bta_sys_init(void) {
     memset(sBtaSys, 0, 0x8C);
     fn_80071510(sBtaSys + 0x68, 0x3E8, lbl_80559038[3]);
-    sBtaSys[0x7D] = fn_8006EB80();
+    sBtaSys[0x7D] = gkiTaskIdStub();
     lbl_8055DC80 = lbl_80559038[4];
 }
 

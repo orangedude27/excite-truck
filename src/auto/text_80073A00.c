@@ -87,7 +87,7 @@ typedef struct {
 } tL2C_CONN_INFO;
 typedef struct { UINT8 tod; UINT8 app_id; } BtaHhSptTodLocal;
 typedef struct { UINT8 max_devt_spt; UINT8 _pad[3]; BtaHhSptTodLocal *p_devt_list; } BtaHhCfgLocal;
-extern u8 fn_8006EB80(void);
+extern u8 gkiTaskIdStub(void);
   extern char lbl_80314128[];
   extern char lbl_803187B0[];
   void rfc_send_buf_uih();
@@ -1483,7 +1483,7 @@ extern void *GKI_dequeue(BUFFER_Q *p_q);
 
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
-extern u8 fn_8006EB80(void);
+extern u8 gkiTaskIdStub(void);
 extern u32 lbl_803946C0[];
 extern u8 wudCB[0x1000];
 extern u16 lbl_80394680[];
@@ -1581,7 +1581,7 @@ extern void gkiSchedLock(void);
 extern void gkiSchedUnlock(void);
 
 
-extern u8 fn_8006EB80(void);
+extern u8 gkiTaskIdStub(void);
 
 
 #pragma dont_inline on
