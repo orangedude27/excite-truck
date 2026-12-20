@@ -5,7 +5,7 @@ extern unsigned int lbl_8055DDF8;
 extern unsigned int lbl_8055DE10;
 /* Static constructor: point the global sentinel pointer at the shared storage
  * word that several globals alias. */
-void fn_800E2520(void) {
+void initLytSharedObjectSentinel(void) {
 #define gSharedStorageWord lbl_8055DDF8
 #define gpSharedPointer lbl_8055DE10
     gpSharedPointer = (unsigned int)&gSharedStorageWord;
@@ -14,5 +14,5 @@ void fn_800E2520(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800E2520_0)(void) = fn_800E2520;
+__declspec(section ".ctors") void (* const _ctor_fn_800E2520_0)(void) = initLytSharedObjectSentinel;
 #pragma force_active reset
