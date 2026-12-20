@@ -14,7 +14,7 @@ extern void Abend_Log(char *, ...);
 
 extern void MRModel_ReleaseModel(int);
 
-extern char lbl_8055FB18[4];
+extern char gSkyModelResourceId[4];
 extern void releaseModelHandleSlot(int *queue);
 #pragma push
 #pragma dont_inline on
@@ -95,7 +95,7 @@ void updateSunDirection(int resourceId) {
 #pragma scheduling on
 /* Load the "sky.mod" model resource (if registered), register it and cache its id in the sun resource handle, then apply its sun direction (or the defaults on failure). */ void loadSkyModelSunDirection(void) {
     /* Load the "sky.mod" resource and apply its sun direction (or defaults on failure). */
-    extern char lbl_8055FB18[4];
+    extern char gSkyModelResourceId[4];
     extern char lbl_8055CF98[4];
     extern int isResourceRegistered(char (*)[4]);
     extern int fn_802B2C34(void *, char (*)[4]);
@@ -105,7 +105,7 @@ void updateSunDirection(int resourceId) {
     void *modelPath;
     s32 modelResourceId = -1;
 
-    *(s32 *)lbl_8055FB18 = -1;
+    *(s32 *)gSkyModelResourceId = -1;
     if (isResourceRegistered(&lbl_8055CF98) != 0) {
         modelPath = &lbl_8055CF98;
         modelResourceId = fn_802B2C34((void *)MRModel_LoadModel, (char (*)[4])modelPath);
@@ -114,9 +114,9 @@ void updateSunDirection(int resourceId) {
         } else {
             modelResourceId = -1;
         }
-        *(s32 *)lbl_8055FB18 = modelResourceId;
+        *(s32 *)gSkyModelResourceId = modelResourceId;
     }
-    updateSunDirection(*(s32 *)lbl_8055FB18);
+    updateSunDirection(*(s32 *)gSkyModelResourceId);
 }
 #pragma scheduling on
 /* Release a handle slot if it holds a valid handle, then mark the slot empty. */
@@ -129,9 +129,9 @@ void releaseModelHandleSlot(int *slot) {
     }
 }
 
-/* Release the loaded "sky.mod" resource handle held in lbl_8055FB18, if any. */
+/* Release the loaded "sky.mod" resource handle held in gSkyModelResourceId, if any. */
 void fn_802C1018(void) {
-    releaseModelHandleSlot((int *)&lbl_8055FB18);
+    releaseModelHandleSlot((int *)&gSkyModelResourceId);
 }
 #pragma pop
 
@@ -202,10 +202,10 @@ void fn_802C10C8(void) {
     updateSunLightEffects();
 }
 
-/* Selects the sun/light resource, resolving -1 to the default id held in lbl_8055FB18. */
+/* Selects the sun/light resource, resolving -1 to the default id held in gSkyModelResourceId. */
 void fn_802C10CC(int resourceId) {
     if (resourceId == -1) {
-        updateSunDirection(*(s32 *)lbl_8055FB18);
+        updateSunDirection(*(s32 *)gSkyModelResourceId);
     } else {
         updateSunDirection(resourceId);
     }
