@@ -6,7 +6,7 @@ extern void fn_8000D838(void *record);
 
 /* Static constructor (.ctors entry D_802ED0AC): register this module's static-destructor
  * record by pushing it onto the global destructor chain so it runs at exit. */
-void fn_80018B68(void) {
+void linkModuleDtorRecord(void) {
 #define RegisterStaticDtor fn_8000D838
 #define StaticDtorRecord   lbl_8055D568
     RegisterStaticDtor(StaticDtorRecord);
@@ -15,5 +15,5 @@ void fn_80018B68(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80018B68_0)(void) = fn_80018B68;
+__declspec(section ".ctors") void (* const _ctor_fn_80018B68_0)(void) = linkModuleDtorRecord;
 #pragma force_active reset
