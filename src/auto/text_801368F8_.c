@@ -362,7 +362,7 @@ extern "C" void refreshProxerTable(Proxer *proxer) {
 #pragma cplusplus reset
 #pragma pop
 /* Returns whether valueA and valueB share a sign (their product is non-negative). */
-s32 valuesShareSign(f32 valueA, f32 valueB) {
+/* Return whether valueA and valueB share a sign (their product is non-negative). */ s32 valuesShareSign(f32 valueA, f32 valueB) {
     return valueA * valueB >= f_zero;
 }
 
