@@ -891,13 +891,13 @@ extern "C" int updateTimedAction(void) {
 }
 
 extern unsigned char sDontEverSaveLabel[];
-extern unsigned char lbl_80342248[];
+extern unsigned char sAreYouSureText[];
 extern void showConfirmBox(void *, void *, int);
 #pragma scheduling invalid_target
 /* Opens the "Are you sure?" confirmation dialog for the "Don't Ever Save" option. */
 void fn_8023F9E8(void) {
     void *choiceLabel = sDontEverSaveLabel;
-    void *prompt = lbl_80342248;
+    void *prompt = sAreYouSureText;
     showConfirmBox(choiceLabel, prompt, 0);
 }
 #pragma scheduling on
