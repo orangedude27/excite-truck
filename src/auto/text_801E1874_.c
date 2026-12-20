@@ -24,7 +24,7 @@ extern const char gThunderSfxName[];
 int *getWeatherState(void);
 void *createSoundObject(const char *, int);
 #pragma scheduling invalid_target
-void fn_801E1874(void) {
+void clearWeatherState(void) {
     /* Clear the level's weather state and lightning flag: no precipitation,
      * not night, no fog (gWeatherState fields 0x00, 0x04, 0x18). */
     *(volatile int *)lbl_804874D4 = 0;
@@ -59,7 +59,7 @@ extern float lbl_80562CA8;
 #define PRECIP_RAIN 1
 #define PRECIP_SNOW 2
 
-/* Weather state block: cleared by fn_801E1874, filled by loadWeatherState and handed
+/* Weather state block: cleared by clearWeatherState, filled by loadWeatherState and handed
  * out by getWeatherState. */
 typedef struct WeatherState {
     int precipType;               /* 0x00: PRECIP_* */
@@ -134,7 +134,7 @@ extern "C" int loadWeatherState(void) {
  virtual ParamGroup *child(const char *name);
  };
  ParamObject *weather; ParamGroup *fog; char *precip; int r,g,b, clamped, scaled;
- fn_801E1874();
+ clearWeatherState();
  if (findParamObject((const char *)&KEY_WEATHER) != 0) {
   weather=(ParamObject *)findParamObject((const char *)&KEY_WEATHER);
   fog=weather->child((const char *)&KEY_FOG);
