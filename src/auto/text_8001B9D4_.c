@@ -210,7 +210,7 @@ void lookupStatTypeById(void) {
 
 /* Enable the statistics memory-card subsystem: mark it active, then set it up. */
 #define s_statsEnabled lbl_8055D5C8
-void enableStatSystem(void) {
+/* Enable the stats subsystem and initialize its memory-card save system. */ void enableStatSystem(void) {
     /* 1 = the stats subsystem is active. */
     s_statsEnabled = 1;
     initStatSaveSystem();
