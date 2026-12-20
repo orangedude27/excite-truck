@@ -3134,7 +3134,7 @@ u16 _WUDGetQueuedSize_8006CA10(s8 arg0) {
     return r31;
 }
 
-s32 getLinkCompressionState(void) {
+/* L2CAP compression query stub: reports "not compressed" (0) for the queried link. */ s32 getLinkCompressionState(void) {
     /* L2CAP server compress callback: reports "not compressed" (0) for the queried link. */
     return 0;
 }
