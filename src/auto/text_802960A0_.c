@@ -24,36 +24,38 @@ extern "C" void DrawList_SubmitTriangles(void *, int, void *, int);
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, double u0, double u1, double v0, double v1) {
+    struct Vtx { float x, y, z; unsigned int color; float u, v; };
+    struct UV { float u, v; };
     float *m = (float *)DrawList_getCurrentMatrix();
-    struct { float x, y, z; unsigned int color; float u, v; } vtx[4];
-    struct { float u, v; } uv[4];
-    struct { float x, y, z; } v;
-    unsigned short idx[6];
+    Vtx vtx[4];
+    UV uv[4];
+    float v[3];
     float ns = -s;
     float t9 = m[0] * ns, t12 = m[1] * ns, t25 = m[2] * ns;
     float f5, f4, f6, px, py, pz, k, f13, f12, f11;
-    v.x = t9; v.y = t12; v.z = t25;
+    v[0] = t9; v[1] = t12; v[2] = t25;
     f5 = t12 + m[4] * s;
     f4 = t25 + m[5] * s;
     f6 = t9 + m[3] * s;
     px = pos[0]; py = pos[1]; pz = pos[2];
-    vtx[0].x = (f6) + (px); vtx[0].y = py + f5; vtx[0].z = pz + f4;
-    k = lbl_8056454C * s;
+    vtx[0].x = px + f6; vtx[0].y = py + f5; vtx[0].z = pz + f4;
     vtx[2].x = px + f6 * lbl_80564548; vtx[2].y = py + f5 * lbl_80564548; vtx[2].z = pz + f4 * lbl_80564548;
-    uv[0].u = u0; uv[0].v = v0; uv[1].u = u1; uv[1].v = v0;
-    uv[2].u = u1; uv[2].v = v1; uv[3].u = u0; uv[3].v = v1;
+    uv[0].u = u0; uv[0].v = v0;
+    uv[1].u = u1; uv[1].v = v0;
+    uv[2].u = u1; uv[2].v = v1;
+    uv[3].u = u0; uv[3].v = v1;
+    k = lbl_8056454C * s;
     f13 = f6 + m[0] * k; f12 = f5 + m[1] * k; f11 = f4 + m[2] * k;
     vtx[1].x = px + f13; vtx[1].y = py + f12; vtx[1].z = pz + f11;
     vtx[3].x = px + f13 * lbl_80564548; vtx[3].y = py + f12 * lbl_80564548; vtx[3].z = pz + f11 * lbl_80564548;
-    v.x = f13; v.y = f12; v.z = f11;
-    vtx[0].u = u0; vtx[0].v = v0;
-    vtx[1].u = u1; vtx[1].v = v0;
-    vtx[2].u = u1; vtx[2].v = v1;
-    vtx[3].u = u0; vtx[3].v = v1;
+    v[0] = f13; v[1] = f12; v[2] = f11;
+    vtx[0].u = uv[0].u; vtx[0].v = uv[0].v;
+    vtx[1].u = uv[1].u; vtx[1].v = uv[1].v;
+    vtx[2].u = uv[2].u; vtx[2].v = uv[2].v;
+    vtx[3].u = uv[3].u; vtx[3].v = uv[3].v;
     vtx[0].color = color; vtx[1].color = color; vtx[2].color = color; vtx[3].color = color;
     DrawList_ResetAndBeginMode2(tex);
-    idx[0] = lbl_802FA9C0[0]; idx[1] = lbl_802FA9C0[1]; idx[2] = lbl_802FA9C0[2];
-    idx[3] = lbl_802FA9C0[3]; idx[4] = lbl_802FA9C0[4]; idx[5] = lbl_802FA9C0[5];
+    unsigned short idx[6] = { 0, 1, 2, 2, 0, 3 };
     DrawList_SubmitTriangles(vtx, 4, idx, 6);
     DrawList_RestoreNormalMode();
 }
@@ -328,12 +330,12 @@ extern void fn_80296D24(void);
 #pragma use_lmw_stmw on
 /* Increment the object's reference count; on the first reference, link it
  * into the global object list via its +0x20 next pointer. */
-void FlipBook_ref(void *object) {
-    int count = *(int *)((char *)object + 0x28);
-    *(int *)((char *)object + 0x28) = count + 1;
+/* Increment a FlipBook's refcount; on the first reference, link it into the global FlipBook list. */ void FlipBook_ref(void *flipBook) {
+    int count = *(int *)((char *)flipBook + 0x28);
+    *(int *)((char *)flipBook + 0x28) = count + 1;
     if (count == 0) {
-        *(void **)((char *)object + 0x20) = gFlipBookList;
-        gFlipBookList = object;
+        *(void **)((char *)flipBook + 0x20) = gFlipBookList;
+        gFlipBookList = flipBook;
     }
 }
 
