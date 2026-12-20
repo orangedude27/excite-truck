@@ -246,9 +246,9 @@ void fn_8026B8A0(void) {
 #pragma pop
 #pragma push
 #pragma dont_inline on
-BOOL isSubjectCameraMode(s32 mode) {
+/* Return TRUE for the subject-following camera view modes (3 and 4), FALSE for any other mode id. */ BOOL isSubjectCameraMode(s32 cameraMode) {
     /* Return TRUE for view modes 3 and 4, FALSE for any other mode id. */
-    switch (mode) { case 3: case 4: return TRUE; default: return FALSE; }
+    switch (cameraMode) { case 3: case 4: return TRUE; default: return FALSE; }
 }
 #pragma pop
 
