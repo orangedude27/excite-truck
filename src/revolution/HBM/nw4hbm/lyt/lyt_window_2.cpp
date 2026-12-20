@@ -457,6 +457,7 @@ void Window::DrawFrame4(const math::VEC2& basePt, const Frame* frames, const Win
 }
 
 void Window::DrawFrame8(const math::VEC2& basePt, const Frame* frames, const WindowFrameSize& frameSize, u8 alpha) {
+    // Draw a window frame as 8 quads (4 corners + 4 edges) from the frame strip.
     ut::Color vtxColors[4];
     detail::TexCoords texCds[1];
     Size polSize;
