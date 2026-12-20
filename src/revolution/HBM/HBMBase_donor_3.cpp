@@ -1762,16 +1762,18 @@ namespace homebutton {
         }
     }
 
-    void HomeButton::startPointEvent(const char* pName, void* pData) {
-        int idx;
+void HomeButton::startPointEvent(const char* pName, void* pData) {
+        // When the named pane is selectable, play its focus-in animation (bar/optn
+        // buttons depend on the current sequence) and start the controller rumble.
+        int anmIdx;
         int btnNo = getPaneNo(pName);
         HBController* pController = static_cast<HBController*>(pData);
         bool onFlag = false;
 
         if (isActive() && btnNo != -1 && mPaneCounter[btnNo] == 0) {
             if (mSequence != SEQ_COMMON && btnNo < mButtonNum) {
-                idx = findAnimator(btnNo, res::eAnim_cntBtn_in);
-                mpAnmController[idx]->play();
+                anmIdx = findAnimator(btnNo, res::eAnim_cntBtn_in);
+                mpAnmController[anmIdx]->play();
 
                 if (mSequence == SEQ_NORMAL) {
                     setForcusSE();
@@ -1800,30 +1802,30 @@ namespace homebutton {
                     case res::eFuncTouchPane_B_bar_10:
                     case res::eFuncTouchPane_cntrl_00: {
                         if (mSequence == SEQ_NORMAL) {
-                            idx = findGroupAnimator(res::eGrPane_optn_bar_in, res::eGrAnim_optn_bar_in);
+                            anmIdx = findGroupAnimator(res::eGrPane_optn_bar_in, res::eGrAnim_optn_bar_in);
 
                             if (isDownBarActive()) {
-                                mpGroupAnmController[idx]->play();
-                                mBar1AnmRevHold = idx;
+                                mpGroupAnmController[anmIdx]->play();
+                                mBar1AnmRevHold = anmIdx;
                                 mBar1AnmRev = 0;
 
                                 setForcusSE();
                                 onFlag = true;
                             } else {
-                                mBar1AnmRev = idx;
+                                mBar1AnmRev = anmIdx;
                             }
                         } else if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optn_bar_in, res::eGrAnim_close_bar_in);
+                            anmIdx = findGroupAnimator(res::eGrPane_optn_bar_in, res::eGrAnim_close_bar_in);
 
                             if (isDownBarActive()) {
-                                mpGroupAnmController[idx]->play();
-                                mBar1AnmRevHold = idx;
+                                mpGroupAnmController[anmIdx]->play();
+                                mBar1AnmRevHold = anmIdx;
                                 mBar1AnmRev = 0;
 
                                 setForcusSE();
                                 onFlag = true;
                             } else {
-                                mBar1AnmRev = idx;
+                                mBar1AnmRev = anmIdx;
                             }
                         }
 
@@ -1831,9 +1833,9 @@ namespace homebutton {
                     }
                     case res::eFuncTouchPane_B_optnBtn_00: {
                         if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_00_inOut, res::eGrAnim_optn_btn_in);
+                            anmIdx = findGroupAnimator(res::eGrPane_optnBtn_00_inOut, res::eGrAnim_optn_btn_in);
 
-                            mpGroupAnmController[idx]->play();
+                            mpGroupAnmController[anmIdx]->play();
 
                             setForcusSE();
                             onFlag = true;
@@ -1843,8 +1845,8 @@ namespace homebutton {
                     }
                     case res::eFuncTouchPane_B_optnBtn_01: {
                         if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_01_inOut, res::eGrAnim_optn_btn_in);
-                            mpGroupAnmController[idx]->play();
+                            anmIdx = findGroupAnimator(res::eGrPane_optnBtn_01_inOut, res::eGrAnim_optn_btn_in);
+                            mpGroupAnmController[anmIdx]->play();
 
                             setForcusSE();
                             onFlag = true;
@@ -1854,8 +1856,8 @@ namespace homebutton {
                     }
                     case res::eFuncTouchPane_B_optnBtn_10: {
                         if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_10_inOut, res::eGrAnim_optn_btn_in);
-                            mpGroupAnmController[idx]->play();
+                            anmIdx = findGroupAnimator(res::eGrPane_optnBtn_10_inOut, res::eGrAnim_optn_btn_in);
+                            mpGroupAnmController[anmIdx]->play();
 
                             setForcusSE();
                             onFlag = true;
@@ -1865,8 +1867,8 @@ namespace homebutton {
                     }
                     case res::eFuncTouchPane_B_optnBtn_11: {
                         if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_11_inOut, res::eGrAnim_optn_btn_in);
-                            mpGroupAnmController[idx]->play();
+                            anmIdx = findGroupAnimator(res::eGrPane_optnBtn_11_inOut, res::eGrAnim_optn_btn_in);
+                            mpGroupAnmController[anmIdx]->play();
 
                             setForcusSE();
                             onFlag = true;
@@ -1876,8 +1878,8 @@ namespace homebutton {
                     }
                     case res::eFuncTouchPane_B_optnBtn_20: {
                         if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_20_inOut, res::eGrAnim_optn_btn_in);
-                            mpGroupAnmController[idx]->play();
+                            anmIdx = findGroupAnimator(res::eGrPane_optnBtn_20_inOut, res::eGrAnim_optn_btn_in);
+                            mpGroupAnmController[anmIdx]->play();
 
                             setForcusSE();
                             onFlag = true;
@@ -1887,8 +1889,8 @@ namespace homebutton {
                     }
                     case res::eFuncTouchPane_B_BtnA: {
                         if (mSequence == SEQ_COMMON) {
-                            idx = findGroupAnimator(res::eGrPane_msgBtn_00_inOut, res::eGrAnim_cmn_msg_btn_in);
-                            mpGroupAnmController[idx]->play();
+                            anmIdx = findGroupAnimator(res::eGrPane_msgBtn_00_inOut, res::eGrAnim_cmn_msg_btn_in);
+                            mpGroupAnmController[anmIdx]->play();
 
                             setForcusSE();
                             onFlag = true;
@@ -1898,8 +1900,8 @@ namespace homebutton {
                     }
                     case res::eFuncTouchPane_B_BtnB: {
                         if (mSequence == SEQ_COMMON) {
-                            idx = findGroupAnimator(res::eGrPane_msgBtn_01_inOut, res::eGrAnim_cmn_msg_btn_in);
-                            mpGroupAnmController[idx]->play();
+                            anmIdx = findGroupAnimator(res::eGrPane_msgBtn_01_inOut, res::eGrAnim_cmn_msg_btn_in);
+                            mpGroupAnmController[anmIdx]->play();
 
                             setForcusSE();
                             onFlag = true;
