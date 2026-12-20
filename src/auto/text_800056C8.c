@@ -1933,10 +1933,10 @@ void *getOverlayClassName(void) {
 /* Virtual method of the intro/arena-intro overlay UI class family (grouped with fn_800079D8/fn_800079E4/destroyResultsOverlay): reports a constant enabled value (1). */
 u32 fn_800079D0(void) { return 1; }
 
-extern u8 lbl_802FB688[];
+extern u8 sArenaIntroOverlayName[];
 void *fn_800079D8(void) {
     /* Return the overlay's name string, "ArenaIntroOverlay". */
-    #define s_arenaIntroOverlayName lbl_802FB688
+    #define s_arenaIntroOverlayName sArenaIntroOverlayName
     return s_arenaIntroOverlayName;
     #undef s_arenaIntroOverlayName
 }
