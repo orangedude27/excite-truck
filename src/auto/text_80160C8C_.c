@@ -1164,9 +1164,10 @@ extern "C" s32 queryContestEntryHandle(s32 placement, s32 slot, s32 startType) {
 }
 #pragma cplusplus off
 void updateContestSubTaskTipsCamera(void) {
-    /* Invoke virtual slot 0x58 on the active challenge sub-task (sCurrentContestEntry), if
-       any; for the level-select menu this is startTipsOverlayCamera, which sets up a view
-       and starts message 0x15. */
+    /* Call virtual slot 0x58 -- the per-frame tips-camera update -- on the active
+       challenge sub-task (sCurrentContestEntry), if any: updateTipsCamera on the
+       tutorial screen, startTipsOverlayCamera on the level-select menu; a no-op
+       when no sub-task is active. */
     void *subTask = (void *)sCurrentContestEntry;
     if (subTask != 0) {
 #pragma cplusplus on
@@ -1176,9 +1177,9 @@ void updateContestSubTaskTipsCamera(void) {
             virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
             virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
             virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-            virtual void call();
+            virtual void tipsCamera();  /* slot 0x58: updateTipsCamera / startTipsOverlayCamera */
         };
-        ((struct ChallengeSubTask *)subTask)->call();
+        ((struct ChallengeSubTask *)subTask)->tipsCamera();
 #pragma cplusplus reset
     }
 }
