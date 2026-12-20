@@ -2430,7 +2430,7 @@ copy_done:
 #pragma cplusplus reset
 
 /* Return the "RingMaster_ASE" resource name string. */
-void *getRingMasterAseName(void) {
+/* Returns the "RingMaster_ASE" resource name string. */ void *getRingMasterAseName(void) {
 #define STR_RING_MASTER_ASE lbl_803388D4
     return STR_RING_MASTER_ASE;
 #undef STR_RING_MASTER_ASE
