@@ -2011,7 +2011,7 @@ int fn_80191A98(void *obj) {
 }
 
 extern void updateTrackingController(void *);
-extern char *fn_8018AE5C(void);
+extern char *getSharedDefaultVector(void);
 extern f32 PSVECMag(const void *);
 extern f32 PSVECDotProduct(const void *, const void *);
 extern void *getRaceStateBlock(void);
@@ -2220,7 +2220,7 @@ void fn_80191AB4(void *arg0) {
     void *temp_r4_6;
 
     updateTrackingController(arg0);
-    lbl_8055E51C = PSVECMag(((char *(*)(void *))fn_8018AE5C)((*(void **)((char *)(arg0) + 0x34))));
+    lbl_8055E51C = PSVECMag(((char *(*)(void *))getSharedDefaultVector)((*(void **)((char *)(arg0) + 0x34))));
     temp_r4 = (*(void **)((char *)(arg0) + 0x34));
     temp_r3 = (*(void ***)((char *)(arg0) + 0x38));
     temp_f31 = PSVECDotProduct(((u8 *)temp_r4 + 0x118), ((u8 *)temp_r4 + 0x54));
