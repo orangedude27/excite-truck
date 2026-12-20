@@ -1480,7 +1480,7 @@ void fn_802D03F4(register float *arg0, float arg1) {
 
 #pragma pop
 extern void *lbl_8055FD54;
-extern void* fn_802D30F0(void);
+extern void* gxStateTexObj(void);
 extern void gxLoadDefaultIndTexMtx(void);
 /* Set the global GX state block pointer (holds a GXTexObj at +0x24, read by gxGetIndirectTexObj); 0 clears it. */
 void gxSetDrawState(void* stateBlock) {
@@ -1584,11 +1584,11 @@ void gxApplyTransformRecord(int arg0)
       *(d++) = t0; *(d++) = t1;
       t1 = rec32[4]; t0 = rec32[5];
       *(d++) = t1; *(d++) = t0;
-      t0 = rec32[6]; t1 = rec32[7];
-      *(d++) = t0; *(d++) = t1;
+      t1 = rec32[6]; t0 = rec32[7];
+      *(d++) = t1; *(d++) = t0;
       *(d++) = rec32[8];
-      t0 = rec32[9]; t1 = rec32[10];
-      *(d++) = t0; *(d++) = t1;
+      t1 = rec32[9]; t0 = rec32[10];
+      *(d++) = t1; *(d++) = t0;
       *d = rec32[11];
     }
     gXformDirty = 1;
@@ -3162,7 +3162,7 @@ void *gxGetIndirectTexObj(void) {
 #pragma dont_inline on
 /* Return the GXTexObj at +0x24 of the global GX state block held in gEnvMapTexRecord;
  * the caller loads it as the indirect texture (GXLoadTexObj, map 6). */
-void* fn_802D30F0(void) {
+void* gxStateTexObj(void) {
     struct { char pad[0x24]; char texObj; } *state;
     state = gEnvMapTexRecord;
     return &state->texObj;
@@ -3170,7 +3170,7 @@ void* fn_802D30F0(void) {
 #pragma dont_inline off
 
 void *fn_802D30FC(void) {
-    #define GetDistortTexture fn_802D30F0
+    #define GetDistortTexture gxStateTexObj
     /* GetDistortTexture: return the indirect texture object the renderer loads
      * into GX_TEXMAP6 for the bump/distort pass. */
     return GetDistortTexture();
@@ -3178,7 +3178,7 @@ void *fn_802D30FC(void) {
 }
 
 void *gxGetDistortTexObj(void) {
-    #define GetDistortTexture fn_802D30F0
+    #define GetDistortTexture gxStateTexObj
     /* GetDistortTexture: return the indirect texture object loaded into GX_TEXMAP6
      * by fn_802DF4A8's bump/distort pass. */
     return GetDistortTexture();
