@@ -1256,7 +1256,7 @@ int fn_802AFF54(void *table) {
 }
 
 /* Address of 0x24-byte element index in the table whose base pointer is stored at *basePtr. */
-int getSkagbagRecordAddress(int *basePtr, int index) { return *basePtr + index * 0x24; }
+/* Address of the index-th 0x24-byte record in a skagbag item table (base pointer at +0, count getter fn_802AFF54 reads +4). */ int getSkagbagRecordAddress(int *table, int index) { return *table + index * 0x24; }
 
 /* Finalize the u16 list builder: write the stored entry count into its reserved first slot. */
 /* Finalizes the appendShortToList builder: stores the last entry index (count-1) in the list's reserved first slot. */ void finalizeShortListLastIndex(void *shortList) {
