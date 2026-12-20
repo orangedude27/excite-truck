@@ -663,8 +663,9 @@ void *__dt__Q34nw4r2ef6EffectFv_802930BC(void *this, int shouldDelete) {
     return this;
 }
 
+/* Empty a car chunk effect's record list by zeroing the record count at +0x2FAC
+ * (the records themselves live at +0x2C, stride 0x4C, at most 0xA0 of them). */
 void clearCarChunkRecords(void *effect) {
-    /* Empty a car chunk effect's records by zeroing its count at +0x2FAC (see ChunkSys). */
     *(s32 *)((u8 *)effect + 0x2fac) = 0;
 }
 
