@@ -1414,11 +1414,10 @@ void* getSceneFrameCount(void) {
     #undef sSceneFrameCount
 }
 
+/* Advance the global race step counter by one; it is read back by fn_80179318
+   and copied into the race record (step398) when a race is set up. */
 void bumpRaceStepCount(void) {
-    #define gStepCount raceStepCount
-    /* Advance the audio subsystem's global step counter by one. */
-    gStepCount += 1;
-    #undef gStepCount
+    raceStepCount += 1;
 }
 
 void* fn_80179318(void) {
