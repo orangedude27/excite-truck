@@ -3093,7 +3093,7 @@ extern "C" s32 vfFlushCachePageList(void *arg0, void *arg1) {
 #pragma dont_inline reset
 /* Stores the page-cache settings on a VFiPFVolume: cacheObject (+0x162C),
    cacheBuffer (+0x1638), cachePages (+0x1628) and cacheExtra (+0x162A). */
-extern "C" void fn_800A8B94(void *volume, s32 cacheObject, s32 cacheBuffer, s16 cachePages, s16 cacheExtra) {
+extern "C" void vfSetVolumeCacheSettings(void *volume, s32 cacheObject, s32 cacheBuffer, s16 cachePages, s16 cacheExtra) {
     *(s32 *)((u8 *)volume + 0x162C) = cacheObject;
     *(s32 *)((u8 *)volume + 0x1638) = cacheBuffer;
     *(s16 *)((u8 *)volume + 0x1628) = cachePages;
@@ -11765,7 +11765,7 @@ extern "C" s32 openVolumeDevice(void *);
     if (open_result != 0) result = open_result;
     else {
         cache = driver->params;
-        ((void (*)(void *, s32, s32, u16, u16))fn_800A8B94)(
+        ((void (*)(void *, s32, s32, u16, u16))vfSetVolumeCacheSettings)(
             slot, (s32)cache->cacheObject, (s32)cache->cacheBuffer,
             cache->cachePages, cache->cacheExtra);
         fn_800A8BA8(slot, driver->params->cacheSectors);
