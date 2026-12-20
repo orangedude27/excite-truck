@@ -97,7 +97,7 @@ extern u8 lbl_80323268[];
 struct MmlParserStrPool { u8 file[0x18]; u8 trackNull[0x28]; u8 playerNull[0x2c]; u8 more[0x80]; };
 extern u8 lbl_80323B28[];
 extern u8 lbl_80323B94[];
-extern "C" u32 fn_800FEB9C(void);
+extern "C" u32 nextSndRandom(void);
 extern u8 lbl_80323BEC[];
 extern u8 lbl_80323C14[];
 extern u8 lbl_80323C3C[];
@@ -1301,7 +1301,7 @@ void MmlParser::CommandProc(MmlSeqTrack *track, u32 command, s32 arg1, s32 arg2)
           neg = true;
           arg2 = (s16) (-arg2);
         }
-        r = (((u16) fn_800FEB9C()) * (arg2 + 1)) >> 16;
+        r = (((u16) nextSndRandom()) * (arg2 + 1)) >> 16;
         if (neg)
         {
           r = -r;
@@ -1463,7 +1463,7 @@ s32 nw4hbm::snd::detail::MmlParser::ReadArg(const u8 **pp, SeqPlayer *player, Se
         *rpp = p3 + 1;
         u8 b3 = *p3;
         u32 secondRaw = (b2 << 8) | b3;
-        u32 rnd = fn_800FEB9C();
+        u32 rnd = nextSndRandom();
         s16 second = (s16)secondRaw;
         u32 low = rnd & 0xFFFF;
         s32 diff = (s32)second - (s32)first;

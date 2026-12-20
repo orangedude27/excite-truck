@@ -86,7 +86,7 @@ extern f32 lbl_805610D8; // 0.0
 extern f32 lbl_805610DC; // 128.0
 extern f32 lbl_805610E0; // 0.0
 
-extern "C" u32 fn_800FEB9C(void);
+extern "C" u32 nextSndRandom(void);
 
 extern "C" void fn_800FDFF8(void *);
 extern "C" void *fn_8002F53C(void *, void *, void *, s32, s32);

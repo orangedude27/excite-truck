@@ -86,7 +86,7 @@ extern f32 lbl_805610D8; // 0.0
 extern f32 lbl_805610DC; // 128.0
 extern f32 lbl_805610E0; // 0.0
 
-extern "C" u32 fn_800FEB9C(void);
+extern "C" u32 nextSndRandom(void);
 
 /* Detaches a sound handle from its owner: if the sound held at *handle still
  * references this handle through its back-reference at +0x5F4, clear that
@@ -191,23 +191,18 @@ extern "C" s32 MEMFreeByStateToFrmHeap(s32);
 #pragma pop
 extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
 {
-    struct PanicStrings {
-        char file[0x68];
-        char msg1[0x40];
-        char msg2[1];
-    };
     u32 temp_r31;
-    const struct PanicStrings *base = (const struct PanicStrings *)lbl_80326E08;
+    const char *base = (const char *)lbl_80326E08;
     s32 var_r29;
 
     if (*(s32 *)((u8 *)arg0 + 0x18) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(base->file, 0x45, base->msg1);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)((u8 *)base + 0), 0x45, base + 0x68);
     }
     temp_r31 = OSDisableInterrupts();
     var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
     while (var_r29 == 0) {
         if (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(arg0) == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(base->file, 0x4C, base->msg2);
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)((u8 *)base + 0), 0x4C, base + 0xA8);
         }
         var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
     }
@@ -672,7 +667,7 @@ extern "C" s32 CalcLpfFreq__Q46nw4hbm3snd6detail4UtilFf(f32 value) {
     return (s32)(lbl_805610F0 * fn_8002EFBC(lbl_805610F8, lbl_80561100 * ((double)clamped - lbl_80561108)));
 }
 
-u32 fn_800FEB9C(void) {
+u32 nextSndRandom(void) {
     /* Advance the global LCG seed lbl_80559900 (starts 0x12345678) with the
        Numerical-Recipes constants, then return the high 16 bits as a random value. */
     u32 product = lbl_80559900 * 0x19660D;

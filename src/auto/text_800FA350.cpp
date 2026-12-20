@@ -2773,7 +2773,7 @@ extern "C" void fn_80101130(void);
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC490(void);
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void);
 extern "C" void UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv(void);
-extern "C" u32 fn_800FEB9C(void);
+extern "C" u32 nextSndRandom(void);
 extern "C" void UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void);
 extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_80101300(void);
@@ -2810,7 +2810,7 @@ extern "C" void fn_800FA7E0(void *self) {
                 }
             }
             UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv();
-            fn_800FEB9C();
+            nextSndRandom();
             state = OSDisableInterrupts();
             Instance__15EmissionManagerFv();
             UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv();

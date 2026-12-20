@@ -86,7 +86,7 @@ extern f32 lbl_805610D8; // 0.0
 extern f32 lbl_805610DC; // 128.0
 extern f32 lbl_805610E0; // 0.0
 
-extern "C" u32 fn_800FEB9C(void);
+extern "C" u32 nextSndRandom(void);
 
 /* Detaches a sound handle from its owner: if the sound held at *handle still
  * references this handle through its back-reference at +0x5F4, clear that
@@ -672,7 +672,7 @@ extern "C" s32 CalcLpfFreq__Q46nw4hbm3snd6detail4UtilFf(f32 value) {
     return (s32)(lbl_805610F0 * fn_8002EFBC(lbl_805610F8, lbl_80561100 * ((double)clamped - lbl_80561108)));
 }
 
-u32 fn_800FEB9C(void) {
+u32 nextSndRandom(void) {
     /* Advance the global LCG seed lbl_80559900 (starts 0x12345678) with the
        Numerical-Recipes constants, then return the high 16 bits as a random value. */
     u32 product = lbl_80559900 * 0x19660D;
