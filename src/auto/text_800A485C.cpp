@@ -6258,8 +6258,8 @@ extern "C" void NANDSetUserData(void* block, s32 data) {
 }
 
 /* Returns the character-code mode of a VFiPF path context (VFiPFStrPos.code): 1 = one byte per character, 2 = Unicode. */
-extern "C" s32 getStrPosCode(void *arg0) {
-    VFiPFStrPos *ctx = (VFiPFStrPos *)arg0;
+extern "C" s32 getStrPosCode(void *strPos) {
+    VFiPFStrPos *ctx = (VFiPFStrPos *)strPos;
     return ctx->code;
 }
 
