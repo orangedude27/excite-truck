@@ -660,26 +660,29 @@ subtractCheck:
     }
 }
 #pragma scheduling on
-struct EntryData {
-    int first;
-    int second;
-    float x;
-    float y;
-    unsigned char occupied;
+/* One ring-challenge map-marker record (0x14 bytes; 16 entries in gMapMarkerRecords). */
+struct MapMarkerRecord {
+    int artId;             /* +0x00: map-art id (0 when free) */
+    int type;              /* +0x04: marker type (-1 when free) */
+    float mapX;            /* +0x08 */
+    float mapY;            /* +0x0C */
+    unsigned char active;  /* +0x10: slot in use */
 };
 #pragma processor gekko
-int reserveMapMarkerSlot(const float *pos, int arg1, int arg2) {
-    struct EntryData *entry = (struct EntryData *)lbl_803583C8;
+int reserveMapMarkerSlot(const float *pos, int artId, int type) {
+    /* Reserve a free slot in the 16-entry map-marker record table (gMapMarkerRecords),
+     * store the marker's art id, type and map position, and return its index; -1 when full. */
+    struct MapMarkerRecord *record = (struct MapMarkerRecord *)lbl_803583C8;
     int i;
 
     for (i = 0; i < 16; i++) {
         int found;
-        if (!entry->occupied) {
-            entry->first = arg1;
-            entry->second = arg2;
-            entry->x = pos[0];
-            entry->y = pos[1];
-            entry->occupied = 1;
+        if (!record->active) {
+            record->artId = artId;
+            record->type = type;
+            record->mapX = pos[0];
+            record->mapY = pos[1];
+            record->active = 1;
             found = 1;
         } else {
             found = 0;
@@ -687,7 +690,7 @@ int reserveMapMarkerSlot(const float *pos, int arg1, int arg2) {
         if (found) {
             return i;
         }
-        entry++;
+        record++;
     }
     return -1;
 }
