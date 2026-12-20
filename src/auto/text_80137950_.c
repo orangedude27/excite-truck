@@ -194,9 +194,9 @@ void resetDriverSlot(int index) {
     resetPlayerDriver();
 }
 
-void initLeagueEntry(int unused, int context) {
+/* Initialize one entry of the per-context league map to the identity: context 'leagueId' maps to league 'leagueId'. */ void initLeagueEntry(int unusedCtx, int leagueId) {
     /* Initialize one entry of the per-context league map to the identity: context 'context' maps to league 'context'. */
-    sContextLeagueMap[context] = context;
+    sContextLeagueMap[leagueId] = leagueId;
 }
 
 /* Searches the first getRecordEntryCount() entries of sContextLeagueMap for value and returns its index, or -1 if not found. */
