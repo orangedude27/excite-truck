@@ -1108,7 +1108,7 @@ void *__dt__Q34nw4r2ef6EffectFv_80293A88(void *this, int shouldDelete) {
     return this;
 }
 
-void fn_80293AE8(void *effect) {
+void clearTerChunkRecords(void *effect) {
     /* Empty a "ter" chunk effect's records by zeroing its count at +0x4C2C (see ChunkSys). */
     *(s32 *)((u8 *)effect + 0x4c2c) = 0;
 }
