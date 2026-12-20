@@ -1517,65 +1517,54 @@ check:
 }
 #pragma scheduling on
 extern int randomIntBelow(int, void *, float, float, float);
-void fn_80294408(void *arg0, const float *arg1, const float *arg2)
-{
-  int count;
-  int offset;
-  register int index;
-  register u8 *object;
-  register float *first;
-  register const float *second;
-  register u8 *record;
-  register u8 *template;
-  float x;
-  float z;
-  float a;
-  float b;
-  float c;
-  object = (u8 *) arg0;
-  first = (float *) arg1;
-  second = arg2;
-  count = *((s32 *) (object + 0x222C));
-  if (count >= 0x80)
-  {
-    return;
-  }
-  if ((*((s32 *) (object + 0x28))) != 0)
-  {
-    float y;
-    record = object + (count * 0x44);
-    index = randomInt(0, 6);
-    offset = index * 0x34;
-    x = first[0];
-    y = first[1];
-    *((float *) (record + 0x50)) = x;
-    z = first[2];
-    *((float *) (record + 0x54)) = y;
-    template = rotationAxisTable + offset;
-    a = second[0];
-    *((float *) (record + 0x58)) = z;
-    first = (float *) index;
-    b = second[1];
-          *((WordPair *) (record + 0x2C)) = *((WordPair *) (template + 0x10));
-    *((unsigned int *) (record + 0x34)) = *((unsigned int *) (template + 0x18));
-          *((WordPair *) (record + 0x38)) = *((WordPair *) (template + 0x1C));
-    *((unsigned int *) (record + 0x40)) = *((unsigned int *) (template + 0x24));
-          *((WordPair *) (record + 0x44)) = *((WordPair *) (template + 0x28));
-    *((unsigned int *) (record + 0x4C)) = *((unsigned int *) (template + 0x30));
-    *((float *) (record + 0x5C)) = a;
-    *((float *) (record + 0x60)) = b;
-    c = second[2];
-    *((float *) (record + 0x64)) = c;
-    *((float *) (record + 0x68)) = lbl_805644D8;
-    *((unsigned char *) (record + 0x6C)) = randomIntBelow(*((int *) (object + 0x28)), template, c, b, a);
-    *((unsigned char *) (record + 0x6D)) = (unsigned char) first;
-    count = *((int *) (object + 0x222C));
-    *((int *) (object + 0x222C)) = count + 1;
-  }
-  else
-  {
-    return;
-  }
+void fn_80294408(void *arg0, const float *arg1, const float *arg2) {
+    int count;
+    int offset;
+    int index;
+    u8 *object;
+    const float *first;
+    const float *second;
+    u8 *record;
+    u8 *template;
+    float x, y, z;
+    float c, b, a;
+
+    object = (u8 *)arg0;
+    first = arg1;
+    second = arg2;
+    count = *(s32 *)(object + 0x222C);
+    if (count >= 0x80 || *(s32 *)(object + 0x28) == 0) {
+        return;
+    }
+    {
+        record = object + count * 0x44;
+        index = randomInt(0, 6);
+        offset = index * 0x34;
+        x = first[0];
+        y = first[1];
+        z = first[2];
+        *(float *)(record + 0x50) = x;
+        *(float *)(record + 0x54) = y;
+        template = rotationAxisTable + offset;
+        a = second[0];
+        b = second[1];
+        c = second[2];
+        *(float *)(record + 0x58) = z;
+        *(WordPair *)(record + 0x2C) = *(WordPair *)(template + 0x10);
+        *(unsigned int *)(record + 0x34) = *(unsigned int *)(template + 0x18);
+        *(WordPair *)(record + 0x38) = *(WordPair *)(template + 0x1C);
+        *(unsigned int *)(record + 0x40) = *(unsigned int *)(template + 0x24);
+        *(WordPair *)(record + 0x44) = *(WordPair *)(template + 0x28);
+        *(unsigned int *)(record + 0x4C) = *(unsigned int *)(template + 0x30);
+        *(float *)(record + 0x5C) = a;
+        *(float *)(record + 0x60) = b;
+        *(float *)(record + 0x64) = c;
+        *(float *)(record + 0x68) = 0.0f;
+        *(unsigned char *)(record + 0x6C) = ((int (*)(int))randomIntBelow)(*(int *)(object + 0x28));
+        *(unsigned char *)(record + 0x6D) = (unsigned char)index;
+        count = *(s32 *)(object + 0x222C);
+        *(s32 *)(object + 0x222C) = count + 1;
+    }
 }
 #pragma scheduling on
 
