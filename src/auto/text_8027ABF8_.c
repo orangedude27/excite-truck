@@ -30,8 +30,8 @@ void lookupRegistryEntry(void *item) {
     return 0;
 }
 /* Nonzero when the team entry's mode flag (TeamEntry +0xF0) is set. */
-int isTeamModeEnabled(void *team) {
-    return *(int *)((char *)team + 0xF0) != 0;
+/* Return whether the team entry's mode flag (TeamEntry +0xF0) is set. */ int isTeamModeEnabled(void *entry) {
+    return *(int *)((char *)entry + 0xF0) != 0;
 }
 
 /* Linked other-team id: TeamEntry.otherTeam (+0xF8) when TeamEntry.mode (+0xF0) is set, else -1. */ int getLinkedOtherTeamId(void *team) {
