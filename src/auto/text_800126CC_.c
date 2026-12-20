@@ -103,7 +103,7 @@ void* getContestSlotCount(void) {
     return (void*)contestEntryCount;
 }
 
-void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
+/* Returns a pointer to the 0x28-byte contest slot entry at index in the per-slot state table contestEntryTable. */ void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
     /* Return a pointer to the 0x28-byte entry at the given index in the per-slot state table contestEntryTable. */
     return &contestEntryTable[index * 0x28];
 }
