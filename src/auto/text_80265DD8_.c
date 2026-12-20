@@ -2539,7 +2539,7 @@ void fn_8026A2C8(void) {
 }
 #pragma cplusplus reset
 /* Return the index of the object the given camera is following (Camera.subject). */
-int getCameraSubject(int cameraIndex) {
+/* Return the index of the object the given camera is following (Camera.subject at +0x20). */ int getCameraSubject(int cameraIndex) {
     return ((Camera *)getCameraRecord(cameraIndex))->subject;
 }
 void *getCameraRecord();
