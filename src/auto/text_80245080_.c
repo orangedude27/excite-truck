@@ -18,9 +18,9 @@ typedef struct SaveInterface {
 } SaveInterface;
 
 extern volatile SaveInterface* gSaveInterface;
-extern s32 lbl_804988B0[];
+extern s32 sNandSaveInterfaceObj[];
 #define gActiveSaveInterface gSaveInterface
-#define gNandSaveInterfaceObj lbl_804988B0
+#define gNandSaveInterfaceObj sNandSaveInterfaceObj
 #ifndef NULL
 #define NULL ((void*)0)
 #endif
