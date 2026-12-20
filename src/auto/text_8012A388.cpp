@@ -801,8 +801,8 @@ extern "C" char sConcatFormat[];
 extern "C" s32 sprintfPrefixedPath(s32, s32, s32);
 /* Argument-swapping shim: calls sprintfPrefixedPath(buffer, value, flag) -- which formats value into
  * buffer when flag is zero -- and returns the resulting buffer pointer. */
-extern "C" void *buildPrefixedPath(s32 value, s32 buffer, s32 flag) {
-    return (void *)sprintfPrefixedPath(buffer, value, flag);
+/* Argument-swapping shim around sprintfPrefixedPath: returns buffer when flag is zero, else 0. */ extern "C" void *buildPrefixedPath(s32 path, s32 buffer, s32 flag) {
+    return (void *)sprintfPrefixedPath(buffer, path, flag);
 }
 
 /* No-op resource-load failure hook: invoked with the rejected node when loadResourceNode
