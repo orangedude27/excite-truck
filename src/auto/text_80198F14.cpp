@@ -2726,7 +2726,7 @@ extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     if (obj != 0) hitSoeventTrigger(obj, v4, v7, v3);
 }
 #pragma scheduling reset
-extern "C" void invokeSubObjectSlot4C(void* owner) {
+/* Invoke the slot-0x4C hook on the sub-object held at +4 of owner, if present (pairs with invokeSubObjectSlot48). */ extern "C" void invokeSubObjectSlot4C(void* owner) {
     /* Invoke the slot-0x4C hook on the sub-object held at +4 of the owner, if present. */
     VTab19* part = *(VTab19**)((u8*)owner + 4);
     if (part == NULL) {
