@@ -1213,8 +1213,8 @@ void* getTrackMusicSongCount(void) {
 
 /* Returns the music-file path stored at +0x408 of scanned music entry
  * `index` (each entry of gScannedSongTable is 0x610 bytes). */
-char *getScannedSongPath(int index) {
-    return gScannedSongTable + index * 0x610 + 0x408;
+char *getScannedSongPath(int songIndex) {
+    return gScannedSongTable + songIndex * 0x610 + 0x408;
 }
 
 /* Request a track-music song: publish its index to the global the audio thread
