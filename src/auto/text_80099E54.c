@@ -720,7 +720,7 @@ extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u
 extern u8 lbl_8031787C[];
 extern char lbl_80317838[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
-extern u8 lbl_803C0B98[];
+extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
 extern void fn_80070F90(void *ptr);
@@ -5978,12 +5978,12 @@ s2cond:
         goto s2body;
 s2done:
     btaDmControlBlock[0x4D]--;
-    if (lbl_803C0B98[0x78] != 0 && bdcmp(lbl_803C0B98 + 0x1A, bdAddr) == 0) {
-        lbl_803C0B98[0x78] = 0;
-        if (lbl_803C0B98[0x79] != 0) {
+    if (sBtaDmSearch[0x78] != 0 && bdcmp(sBtaDmSearch + 0x1A, bdAddr) == 0) {
+        sBtaDmSearch[0x78] = 0;
+        if (sBtaDmSearch[0x79] != 0) {
             if (lbl_8055DC80 >= 4)
                 bteLogMsg0(0x503, lbl_803150C8);
-            fn_8007148C((s32)(lbl_803C0B98 + 0x40));
+            fn_8007148C((s32)(sBtaDmSearch + 0x40));
             bta_dm_discover_next_device();
         }
     }
@@ -6389,7 +6389,7 @@ loop:
 #define BTA_DM_SEARCH_IGNORE                    18  /* BTA_DM_SEARCH_NUM_ACTIONS: no action */
 
 /* bta_dm_search_cb.state */
-#define DM_SCB_STATE                            (*(u16 *)(lbl_803C0B98 + 0x18))
+#define DM_SCB_STATE                            (*(u16 *)(sBtaDmSearch + 0x18))
 
 /* type for action functions, and for one state table */
 typedef void (*tBTA_DM_ACTION)(BT_HDR *p_data);
@@ -11873,7 +11873,7 @@ extern void fn_80089E3C(void);
 void bta_dm_enable(void *arg0) {
     u8 dev_class[3];
 
-    memset(lbl_803C0B98, 0, 0x7C);
+    memset(sBtaDmSearch, 0, 0x7C);
     memset(lbl_803C0D18, 0, 0x2E);
     memcpy(dev_class, lbl_802EE8F0, 3);
     BTM_SetDeviceClass(dev_class);
@@ -12038,8 +12038,8 @@ extern void fn_80072A98(void *);
 /* Start a BTA device-manager inquiry: clear the inquiry DB, save search callbacks/state, and begin BTM inquiry. */
 void bta_dm_search_start(void *p_msg) {
     BTM_ClearInqDb(0);
-    *(u32 *)lbl_803C0B98 = *(u32 *)((u8 *)p_msg + 0x18);
-    *(u32 *)(lbl_803C0B98 + 8) = *(u32 *)((u8 *)p_msg + 0x14);
+    *(u32 *)sBtaDmSearch = *(u32 *)((u8 *)p_msg + 0x18);
+    *(u32 *)(sBtaDmSearch + 8) = *(u32 *)((u8 *)p_msg + 0x14);
     BTM_StartInquiry((tBTM_INQ_PARMS *)((u8 *)p_msg + 8),
                      (tBTM_INQ_RESULTS_CB *)bta_dm_inq_results_cb,
                      (tBTM_CMPL_CB *)fn_80072A98);
@@ -12050,7 +12050,7 @@ void bta_dm_search_cancel(void) {
     BTM_ClearInqDb(0);
     if (((u16 (*)(void))fn_8007B340)() != 0) {
         BTM_CancelInquiry();
-        ((void (*)(s32, s32))*(u32 *)lbl_803C0B98)(4, 0);
+        ((void (*)(s32, s32))*(u32 *)sBtaDmSearch)(4, 0);
         {
             void *msg = GKI_getbuf(0x110);
             if (msg != 0) {
@@ -12058,14 +12058,14 @@ void bta_dm_search_cancel(void) {
                 btaPostTaskMsg(msg);
             }
         }
-    } else if (*(s32 *)(lbl_803C0B98 + 8) == 0) {
+    } else if (*(s32 *)(sBtaDmSearch + 8) == 0) {
         BTM_CancelRemoteDeviceName();
     }
 }
 
 /* Starts BTA device discovery: initializes the search state from the request, registers the remote-name notify callback, copies the peer address, then either starts service discovery or requests the remote name and posts a failure message if needed. */
 void bta_dm_discover(void *data) {
-    u8 *search = lbl_803C0B98;
+    u8 *search = sBtaDmSearch;
     u8 *input = (u8 *)data;
     u16 timeout;
     u32 value;
@@ -12073,7 +12073,7 @@ void bta_dm_discover(void *data) {
     tBTM_RMT_NAME_CALLBACK *remote_name_cb;
 
     value = *(u32 *)(input + 0x14);
-    *(u32 *)lbl_803C0B98 = value;
+    *(u32 *)sBtaDmSearch = value;
     remote_name_cb = btaDmRmtNameNotifyCback;
     value = *(u32 *)(input + 0x10);
     *(u32 *)(search + 8) = value;
@@ -12093,11 +12093,11 @@ void bta_dm_discover(void *data) {
     if (timeout < 0x7530)
         btaStartTimer((s32)(search + 0x58), 0x205, timeout + 0x64);
 
-    if (BTM_ReadRemoteDeviceName(lbl_803C0B98 + 0x1A, (tBTM_CMPL_CB *)bta_dm_disc_remname_cback) != 1) {
-        fn_8007148C((s32)(lbl_803C0B98 + 0x58));
+    if (BTM_ReadRemoteDeviceName(sBtaDmSearch + 0x1A, (tBTM_CMPL_CB *)bta_dm_disc_remname_cback) != 1) {
+        fn_8007148C((s32)(sBtaDmSearch + 0x58));
         msg_buf = GKI_getbuf(0x110);
         if (msg_buf != 0) {
-            bdAddrCopy((u8 *)msg_buf + 8, lbl_803C0B98 + 0x1A);
+            bdAddrCopy((u8 *)msg_buf + 8, sBtaDmSearch + 0x1A);
             *((u8 *)msg_buf + 0xE) = 0;
             *(u16 *)msg_buf = 0x204;
             btaPostTaskMsg(msg_buf);
@@ -12113,7 +12113,7 @@ void bta_dm_discover(void *data) {
  * bta_dm_search_cb is the SDK's tBTA_DM_SEARCH_CB; the field offsets below are
  * the ones this revision uses.
  */
-#define bta_dm_search_cb                        lbl_803C0B98
+#define bta_dm_search_cb                        sBtaDmSearch
 #define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     btaStartTimer
@@ -12350,7 +12350,7 @@ void bta_dm_disc_rmt_name(void *arg0) {
         btaPostTaskMsg(p_msg);
     }
     *(s32 *)((u8 *)arg0 + 0x108) = 0;
-    ((void (*)(s32, void *))*(u32 *)lbl_803C0B98)(2, (u8 *)arg0 + 8);
+    ((void (*)(s32, void *))*(u32 *)sBtaDmSearch)(2, (u8 *)arg0 + 8);
 }
 
 /* Process the SDP discovery result for the service the search is on.  With the
@@ -12441,12 +12441,12 @@ void bta_dm_sdp_result(u8 *p_data) {
 typedef void (*DmSearchCallback)(u32 event, u32 data);
 void fn_80072434(void) {
     /* BTA DM search: notify the registered search callback that discovery is complete. */
-    ((DmSearchCallback)*(u32 *)lbl_803C0B98)(3, 0);
+    ((DmSearchCallback)*(u32 *)sBtaDmSearch)(3, 0);
 }
 
 /* Report a service discovery result to the search callback, then post a search-complete event. */
 void bta_dm_disc_result(void *p_data) {
-    ((void (*)(u32, void *))*(u32 *)lbl_803C0B98)(2, (u8 *)p_data + 8);
+    ((void (*)(u32, void *))*(u32 *)sBtaDmSearch)(2, (u8 *)p_data + 8);
     {
         void *msg = GKI_getbuf(0x110);
         if (msg != 0) {
@@ -12463,14 +12463,14 @@ void bta_dm_discover_next_device(void);
  * wait-for-disconnect timer. */
 void bta_dm_search_result(void *p_data) {
     if (*(u32 *)((u8 *)p_data + 0x108) != 0)
-        ((void (*)(u32, void *))*(u32 *)lbl_803C0B98)(2, (u8 *)p_data + 8);
-    if (lbl_803C0B98[0x78] == 0) {
-        lbl_803C0B98[0x78] = 0;
+        ((void (*)(u32, void *))*(u32 *)sBtaDmSearch)(2, (u8 *)p_data + 8);
+    if (sBtaDmSearch[0x78] == 0) {
+        sBtaDmSearch[0x78] = 0;
         bta_dm_discover_next_device();
     } else {
-        lbl_803C0B98[0x79] = 1;
-        *(void (**)(void))(lbl_803C0B98 + 0x48) = fn_80072524;
-        btaStartTimer((s32)(lbl_803C0B98 + 0x40), 0, 0xBB8);
+        sBtaDmSearch[0x79] = 1;
+        *(void (**)(void))(sBtaDmSearch + 0x48) = fn_80072524;
+        btaStartTimer((s32)(sBtaDmSearch + 0x40), 0, 0xBB8);
     }
 }
 
@@ -12479,45 +12479,45 @@ void bta_dm_search_result(void *p_data) {
 void fn_80072524(void) {
     if (lbl_8055DC80 >= 4)
         bteLogMsg0(0x503, lbl_80315048);
-    lbl_803C0B98[0x78] = 0;
+    sBtaDmSearch[0x78] = 0;
     bta_dm_discover_next_device();
 }
 
 /* Frees the BTA device-search control block's pending buffer (+0x14) if present and clears the pointer. */
 void btaDmFreeSdpDb(void) {
-    if (*(void **)(lbl_803C0B98 + 0x14) != 0) {
-        GKI_freebuf(*(void **)(lbl_803C0B98 + 0x14));
-        *(void **)(lbl_803C0B98 + 0x14) = 0;
+    if (*(void **)(sBtaDmSearch + 0x14) != 0) {
+        GKI_freebuf(*(void **)(sBtaDmSearch + 0x14));
+        *(void **)(sBtaDmSearch + 0x14) = 0;
     }
 }
 
 void storeSearchRecord(void *record) {
     /* Allocate a 0x1C-byte BTE buffer and copy the record into bta_dm_search_cb. */
-    *(void **)(lbl_803C0B98 + 0x74) = GKI_getbuf(0x1C);
-    memcpy(*(void **)(lbl_803C0B98 + 0x74), record, 0x1C);
+    *(void **)(sBtaDmSearch + 0x74) = GKI_getbuf(0x1C);
+    memcpy(*(void **)(sBtaDmSearch + 0x74), record, 0x1C);
 }
 
 /* Allocate a 0x18-byte BTE buffer and copy the 0x18-byte device record into it. */
 void storeDeviceRecord(void *deviceRecord) {
-    *(void **)(lbl_803C0B98 + 0x74) = GKI_getbuf(0x18);
-    memcpy(*(void **)(lbl_803C0B98 + 0x74), deviceRecord, 0x18);
+    *(void **)(sBtaDmSearch + 0x74) = GKI_getbuf(0x18);
+    memcpy(*(void **)(sBtaDmSearch + 0x74), deviceRecord, 0x18);
 }
 
-extern u8 lbl_803C0B98[];
+extern u8 sBtaDmSearch[];
 extern void *GKI_getbuf(u16);
-/* Frees the pending BTA DM search buffer at lbl_803C0B98+0x74 if present and clears it. */
+/* Frees the pending BTA DM search buffer at sBtaDmSearch+0x74 if present and clears it. */
 void btaDmFreeSearchBuf(void) {
-    if (*(void **)(lbl_803C0B98 + 0x74) != 0) {
-        GKI_freebuf(*(void **)(lbl_803C0B98 + 0x74));
-        *(void **)(lbl_803C0B98 + 0x74) = 0;
+    if (*(void **)(sBtaDmSearch + 0x74) != 0) {
+        GKI_freebuf(*(void **)(sBtaDmSearch + 0x74));
+        *(void **)(sBtaDmSearch + 0x74) = 0;
     }
 }
 
 /* Free the pending BTA DM message buffer, if any, and clear the slot. */
 void sendPendingDmRecord(void) {
-    if (*(void **)(lbl_803C0B98 + 0x74) != 0) {
-        btaPostTaskMsg(*(void **)(lbl_803C0B98 + 0x74));
-        *(void **)(lbl_803C0B98 + 0x74) = 0;
+    if (*(void **)(sBtaDmSearch + 0x74) != 0) {
+        btaPostTaskMsg(*(void **)(sBtaDmSearch + 0x74));
+        *(void **)(sBtaDmSearch + 0x74) = 0;
     }
 }
 
@@ -12525,17 +12525,17 @@ void sendPendingDmRecord(void) {
  * (bta_dm_search_cb.p_sdp_db at +0x14), then notify search-cancel completion
  * via bta_dm_search_cb.p_search_cback (+0x00) with result 4, NULL. */
 void bta_dm_search_cancel_transac_cmpl(void) {
-    if (*(void **)(lbl_803C0B98 + 0x14) != 0) {
-        GKI_freebuf(*(void **)(lbl_803C0B98 + 0x14));
-        *(void **)(lbl_803C0B98 + 0x14) = 0;
+    if (*(void **)(sBtaDmSearch + 0x14) != 0) {
+        GKI_freebuf(*(void **)(sBtaDmSearch + 0x14));
+        *(void **)(sBtaDmSearch + 0x14) = 0;
     }
-    ((void (*)(u32, u32))*(u32 *)lbl_803C0B98)(4, 0);
+    ((void (*)(u32, u32))*(u32 *)sBtaDmSearch)(4, 0);
 }
 
 void fn_80072728(void) {
     /* BTA DM search: dispatch event 4 (discovery cancelled) with no data to the
      * search callback held at bta_dm_search_cb.p_search_cback (+0x00). */
-    ((DmSearchCallback)*(u32 *)lbl_803C0B98)(4, 0);
+    ((DmSearchCallback)*(u32 *)sBtaDmSearch)(4, 0);
 }
 
 extern u16 lbl_80560D10;
@@ -12619,14 +12619,14 @@ void bta_dm_find_services(u8 *bd_addr) {
 
 void bta_dm_discover_next_device(void) {
     /* Advances to the next inquiry result and starts service/name discovery, or posts search-complete when none remain. */
-    u8 *search = lbl_803C0B98;
+    u8 *search = sBtaDmSearch;
     extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
     *(void **)(search + 4) = BTM_InqDbNext(*(void **)(search + 4));
     if (*(void **)(search + 4) != 0) {
         if (BTM_IsAclConnectionUp((u8 *)*(void **)(search + 4) + 2)) search[0x78] = 0;
         else search[0x78] = 1;
         {
-            u8 *current = lbl_803C0B98;
+            u8 *current = sBtaDmSearch;
             u32 zero = 0;
             current[0x79] = zero;
             BTM_SecAddRmtNameNotifyCallback(btaDmRmtNameNotifyCback);
@@ -12675,7 +12675,7 @@ void bta_dm_inq_results_cb(u8 *p_inq) {
     if (p_inq_info != 0) {
         result[10] = 0;
     }
-    ((void (*)(u32, void *))*(u32 *)lbl_803C0B98)(0, (void *)result);
+    ((void (*)(u32, void *))*(u32 *)sBtaDmSearch)(0, (void *)result);
     if (p_inq_info != 0) {
         *((u8 *)p_inq_info + 0x10) = result[10];
     }
@@ -12693,9 +12693,9 @@ void fn_80072A98(void *arg0) {
 
 void btaDmRmtNameNotifyCback(u8 *bdAddr, u8 *devClass, u8 *bdName) {
     /* BTA DM remote-name notification callback: cache the resolved name in the
-     * search control block (bta_dm_search_cb / lbl_803C0B98 + 0x20), then
+     * search control block (bta_dm_search_cb / sBtaDmSearch + 0x20), then
      * unregister this one-shot callback from the BTM stack. */
-    strncpy((char *)lbl_803C0B98 + 0x20, (char *)bdName, 0x1F);
+    strncpy((char *)sBtaDmSearch + 0x20, (char *)bdName, 0x1F);
     BTM_SecDeleteRmtNameNotifyCallback(btaDmRmtNameNotifyCback);
 }
 
@@ -12703,10 +12703,10 @@ void btaDmRmtNameNotifyCback(u8 *bdAddr, u8 *devClass, u8 *bdName) {
 void bta_dm_remname_cback(u8 *p_remote_name) {
     void *msg;
     u8 *bd_addr;
-    fn_8007148C((s32)(lbl_803C0B98 + 0x58));
+    fn_8007148C((s32)(sBtaDmSearch + 0x58));
     msg = GKI_getbuf(0x110);
     if (msg != 0) {
-        bd_addr = *(u8 **)(lbl_803C0B98 + 4) + 2;
+        bd_addr = *(u8 **)(sBtaDmSearch + 4) + 2;
         bdAddrCopy((u8 *)msg + 8, bd_addr);
         strncpy((char *)msg + 0xE, (char *)p_remote_name + 4, 0x20);
         *(u16 *)msg = 0x204;

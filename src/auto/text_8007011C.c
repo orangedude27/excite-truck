@@ -719,7 +719,7 @@ extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u
 extern u8 lbl_8031787C[];
 extern char lbl_80317838[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
-extern u8 lbl_803C0B98[];
+extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
 extern void fn_80070F90(void *ptr);
@@ -1920,7 +1920,7 @@ extern u8 wudDeleteSecDevice(u8 *bd_addr);
 #define BTA_DM_SEARCH_IGNORE                    18  /* BTA_DM_SEARCH_NUM_ACTIONS: no action */
 
 /* bta_dm_search_cb.state */
-#define DM_SCB_STATE                            (*(u16 *)(lbl_803C0B98 + 0x18))
+#define DM_SCB_STATE                            (*(u16 *)(sBtaDmSearch + 0x18))
 
 /* type for action functions, and for one state table */
 typedef void (*tBTA_DM_ACTION)(BT_HDR *p_data);
@@ -2584,7 +2584,7 @@ extern void fn_80072A98(void *);
  * bta_dm_search_cb is the SDK's tBTA_DM_SEARCH_CB; the field offsets below are
  * the ones this revision uses.
  */
-#define bta_dm_search_cb                        lbl_803C0B98
+#define bta_dm_search_cb                        sBtaDmSearch
 #define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     btaStartTimer
@@ -2699,7 +2699,7 @@ void bta_dm_discover_next_device(void);
 extern void fn_80072524(void);
 
 
-extern u8 lbl_803C0B98[];
+extern u8 sBtaDmSearch[];
 extern void *GKI_getbuf(u16);
 
 extern u16 lbl_80560D10;
