@@ -211,7 +211,7 @@ extern char lbl_80340440[];
 extern void releaseTextureRef(void *);
 extern void releaseResource(void *);
 extern void freeNewArrayBlock(void *);
-extern void *lbl_8055F060;
+extern void *fontTemplateWord;
 extern s32 lbl_8055F058;
 extern s32 lbl_8055F06C;
 extern char lbl_80340614[];
@@ -371,8 +371,8 @@ void debugHookTextColor(s32 *pValue) {
 
 s32 fn_80231718(s32 primary) {
     /* Derives the secondary (outline-pass) text color/font-set value by merging bits of
-       `primary` with the persistent template word held in lbl_8055F060. */
-    u32 baseWord = (u32)lbl_8055F060;
+       `primary` with the persistent template word held in fontTemplateWord. */
+    u32 baseWord = (u32)fontTemplateWord;
     u32 merged = __rlwinm(baseWord, 0, 8, 15);
     merged = __rlwimi(merged, primary, 0, 0, 7);
     return merged | (baseWord & 0xFFFF);
@@ -940,12 +940,12 @@ void releaseFontBlock(s32 blockAddress) {
 #pragma pop
 /* Set the persistent font/outline template word that fn_80231718 merges the primary text style into. */
 void fn_80232928(void* templateWord) {
-    lbl_8055F060 = templateWord;
+    fontTemplateWord = templateWord;
 }
 
-/* Reset the persistent font/outline template word lbl_8055F060 to its default held in lbl_8055F04C (zero at boot) -- the base word fn_80231718 merges primary styling into. */
+/* Reset the persistent font/outline template word fontTemplateWord to its default held in lbl_8055F04C (zero at boot) -- the base word fn_80231718 merges primary styling into. */
 void fn_80232930(void) {
-    lbl_8055F060 = (void *)lbl_8055F04C;
+    fontTemplateWord = (void *)lbl_8055F04C;
 }
 
 f32 getTextWidth(s32 font, char *text, f32 extra) {

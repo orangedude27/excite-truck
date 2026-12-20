@@ -13,7 +13,7 @@ extern __declspec(section ".sdata") unsigned short lbl_8055F042;
 extern __declspec(section ".sdata") unsigned short lbl_8055F044;
 extern __declspec(section ".sdata") unsigned int lbl_8055F048;
 extern __declspec(section ".sdata") unsigned int lbl_8055F04C;
-extern __declspec(section ".sdata") unsigned int lbl_8055F060;
+extern __declspec(section ".sdata") unsigned int fontTemplateWord;
 void fn_8000D838(char *);
 void clearAndFreeStaticObject(void);
 void destroyStaticObject(void);
@@ -39,6 +39,6 @@ void fn_80234BD0(void)
   obj->next = ((char *) ((StaticObj *) (base + 0x159))) + 0xC;
   ((StaticObj *) (base + 0x159))->unk8 = 0x10;
   __register_global_object((StaticObj *) (base + 0x159), destroyStaticObject, base + 0x156);
-  lbl_8055F060 = 0xFF000000;
+  fontTemplateWord = 0xFF000000;
 }
 #pragma scheduling on
