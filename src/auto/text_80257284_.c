@@ -12,7 +12,7 @@ int fn_80128668(int);
 extern int valueColumnWidths;
 int getIdentSlotName(void);
 int loadMainMenuResources(void);
-int fn_80012780(void);
+int loadCareerResources(void);
 int unloadModeResources(void);
 int runDescriptorUiFlow(int *, int, int, int);
 int isDemoRunning(void);
@@ -92,7 +92,7 @@ extern "C" void fn_80257284(void) {
 
     if (isDemoRunning()) {
         unloadModeResources();
-        fn_80012780();
+        loadCareerResources();
     }
 
     ProfileSelector selector;

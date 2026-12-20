@@ -72,7 +72,7 @@ typedef struct Obj_8001335C { VT_8001335C *vt; } Obj_8001335C;
 void loadMainMenuResources(void) { loadModeResources(0x12F); }
 
 /* Initialize/load the resource set for game mode id 0x130 (a thin wrapper over loadModeResources). */
-void fn_80012780(void) { loadModeResources(0x130); }
+void loadCareerResources(void) { loadModeResources(0x130); }
 
 /* Load the resource set for game mode 0x132 (kiosk demo): thin wrapper over loadModeResources. */
 void loadKioskDemoResources(void) { loadModeResources(0x132); }
