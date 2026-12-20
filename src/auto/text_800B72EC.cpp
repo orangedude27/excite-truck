@@ -11917,7 +11917,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
 
 extern u32 lbl_8055DDE0;
 
-extern "C" void fn_800C7764(void *obj, s8 value) {
+extern "C" void setByteField24(void *obj, s8 value) {
     /* Set the byte field at offset 0x24 (the slot fn_800C776C writes as a word). */
     ((u8 *)obj)[0x24] = (u8)value;
 }
