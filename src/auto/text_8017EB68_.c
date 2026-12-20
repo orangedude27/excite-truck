@@ -256,7 +256,7 @@ extern int isSupportedBindingType(void *);
 extern int fn_80128668(void);
 extern double fabs(double);
 extern float gConstOne;
-extern float lbl_80561C58;
+extern float gConstMinusOne;
 extern float gConstZero;
 extern float lbl_80561C98;
 extern float lbl_80561C9C;
@@ -422,7 +422,7 @@ void updateDriverControls(f32 dt) {
 #define K_ZERO            gConstZero  /* 0.0f */
 #define K_RAMP_GAIN       gSteerRampGain  /* 1.9f: extra steering ramp on top of the base */
 #define K_RAMP_BASE       gSteerRampBase  /* 2.5f: steering ramp, times steer_speed */
-#define K_MINUS_ONE       lbl_80561C58  /* -1.0f */
+#define K_MINUS_ONE       gConstMinusOne  /* -1.0f */
 #define K_RELEASE_RATE    lbl_80561C5C  /* 1.5f: pedal release, and raw digital steering */
 #define K_STEER_SMOOTH    lbl_80561C60  /* 0.4f: steering smoothing weight / look dead spot */
 #define K_THROTTLE_RATE   lbl_80561C64  /* 6.0f: throttle ramp, times throttle_speed */
@@ -1077,7 +1077,7 @@ void physDriverUpdate(f32 dt) {
         k54 = gSteerRampBase;
         k50 = gSteerRampGain;
         one = gConstOne;
-        minusOne = lbl_80561C58;
+        minusOne = gConstMinusOne;
         k78 = lbl_80561C78;
         playerPtr = (struct Di718 **)driverInterfaces;
         for (playerIdx = 0; playerIdx < 4; playerIdx++, playerPtr++) {
