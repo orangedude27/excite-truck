@@ -640,7 +640,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
    TrackerArray_push appends to it): the items pointer at +0x00 starts out aimed at
    the inline storage at +0x0C, the element count is at +0x04 and the capacity
    (0x10 items at first) at +0x08. */
-struct PtrArray801584A8 {
+struct TrackerArray {
     void **items;
     s32 count;
     s32 capacity;
@@ -649,7 +649,7 @@ struct PtrArray801584A8 {
 
 /* Get the element count stored at +4 in an array holder. */
 extern "C" s32 fn_80157558(void* arrayHolder) {
-    return ((PtrArray801584A8*)arrayHolder)->count;
+    return ((TrackerArray*)arrayHolder)->count;
 }
 
 extern "C" void* getQuietValueFile(void*);
