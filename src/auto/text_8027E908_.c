@@ -1846,7 +1846,7 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
 
 extern "C" FN81138_RET fn_80281138(void) {
     extern int boundedSprintf(char *, int, const char *, const char *, int);
-    extern int fn_802368EC(void);
+    extern int isUiAnimeDirectionClear(void);
     extern void fn_80236954(char *);
     extern void *lbl_8055F694;
     extern char lbl_8034848C[];
@@ -1856,7 +1856,7 @@ extern "C" FN81138_RET fn_80281138(void) {
 
     index = fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count,
                              (void *)lbl_8055F688);
-    if (index >= 0 && fn_802368EC() != 0) {
+    if (index >= 0 && isUiAnimeDirectionClear() != 0) {
         char buffer1[0x1E];
         index = (*(unsigned char *)((char *)lbl_8055F688 + 0x64) != 0)
             ? 5
@@ -2778,10 +2778,10 @@ extern "C" int fn_80283E28(void) {
     unsigned int value;
     int i;
     Obj *obj;
-    count = list.count;
-    items = list.items;
+    count = ((struct List *)(base + 0xE0))->count;
+    items = ((struct List *)(base + 0xE0))->items;
     value = (unsigned int)selectedEbiEntry;
-    idx = fn_80283B58_find((struct Fn80283E28List *)&list, value);
+    idx = fn_80283B58_find((struct Fn80283E28List *)(base + 0xE0), value);
     if (idx >= 0) {
         i = idx;
         do {

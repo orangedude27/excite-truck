@@ -187,7 +187,7 @@ void fn_802368E0(void) {
 #undef sUiAnimeForceActive
 }
 
-int fn_802368EC(void) {
+int isUiAnimeDirectionClear(void) {
     /* Return whether the current uiAnime node's +0x21 direction flag is clear. */
 #define sUiAnimeTail uiAnimeQueueTail
     return (unsigned char)sUiAnimeTail[0x21] == 0;
