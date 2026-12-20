@@ -7,7 +7,7 @@ extern s32 isPlayerOutOfRace(s32);
 extern s32 isClosureOverlayDone(void);
 extern s32 isRaceNotGreen(void);
 
-extern u8 lbl_802FB5F0[];
+extern u8 gArenaPreRaceOverlayName[];
 extern u8 lbl_802FB5D8[];
 extern s32 queryArenaMasterVirtual84(void);
 extern s32 handleAwardsScreenMessage();
@@ -2125,7 +2125,7 @@ u8 fn_80007C64(void *obj) {
 
 /* Returns the "ArenaPreRaceOverlay" scene name string. */
 void *fn_80007CC4(void) {
-    #define s_arenaPreRaceOverlayName lbl_802FB5F0
+    #define s_arenaPreRaceOverlayName gArenaPreRaceOverlayName
     return s_arenaPreRaceOverlayName;
     #undef s_arenaPreRaceOverlayName
 }
