@@ -118,11 +118,11 @@ extern "C" void *readNumberedIntPairs(void *namedObject) {
 #pragma scheduling on
 /* Test whether the point whose x/y coordinates live at +0x60/+0x68 of point
  * lies inside the polygon (the crossing test itself is pointInPolygon). */
-void isPointInsideBound(void *point, int polygon) {
-    volatile float *coords = (volatile float *)((char *)point + 0x60);
-    float x = coords[0];
-    float y = coords[2];
-    pointInPolygon(polygon, x, y);
+/* Test whether the entity's point at +0x60/+0x68 lies inside the polygon (crossing test itself is pointInPolygon). */ void isPointInsideBound(void *entity, int bound) {
+    volatile float *xy = (volatile float *)((char *)entity + 0x60);
+    float x = xy[0];
+    float y = xy[2];
+    pointInPolygon(bound, x, y);
 }
 
 extern const float lbl_80561410;
