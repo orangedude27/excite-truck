@@ -991,7 +991,7 @@ extern "C" void focusNextWidget(void* widget) {
 }
 #pragma dont_inline reset
 
-// Clear the current selection on the menu screen (held at +0x2C) of this widget.
+// Clear this widget's menu-screen current selection (screen held at +0x2C).
 extern "C" void clearMenuScreenSelection(void* widget) {
     UiGroup_SetCurrentWidget(*(s32*)((u8*)widget + 0x2C), 0);
 }
