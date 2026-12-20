@@ -73,8 +73,8 @@ void initSavedRenderStateLights(void) {
     ((unsigned int *)sSavedRenderState)[1] = UI_LIGHT_AMBIENT;
 }
 
+/* Return the base of the saved UI render-state block: [0]/[1] hold the packed diffuse/ambient light colours and [2] the draw scale. */
 void *fn_801EC1F8(void) {
-    /* Return the base of the saved UI render-state block: [0]/[1] hold the packed diffuse/ambient light colours and [2] the draw scale. */
     return sSavedRenderState;
 }
 
