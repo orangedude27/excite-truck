@@ -293,7 +293,7 @@ s32 getStatBaseValueFieldAddr(s32 record) { return record + 0x14; }
  * Called through casts by field accessors such as getStatCurrentValue / getStatCurrentValueInt. */
 s32 statCurrentValueFieldAddr(s32 record) { return record + 0x1C; }
 
-void setResourceOverrideField(void *record, s32 value) {
+/* Store an override value in the resource record's field at +0x1C and flag it present at +0x20. */ void setResourceOverrideField(void *record, s32 value) {
     /* Store an override value in the record's field at +0x1C and flag it present at +0x20. */
     *(s32 *)((char *)record + 0x1C) = value;
     *(s8 *)((char *)record + 0x20) = 1;
