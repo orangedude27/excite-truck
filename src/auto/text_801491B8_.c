@@ -1775,7 +1775,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
 #pragma cplusplus reset
 #pragma pop
 // If the racer's out-of-time flag is set, display the "out of time" HUD overlay.
-void maybeHideOutOfTimeOverlay(void *racer) {
+/* Hide the out-of-time HUD overlay when the racer's +0xA0 flag is set. */ void maybeHideOutOfTimeOverlay(void *racer) {
     if (((u8 *)racer)[0xA0] == 0) {
         return;
     }
