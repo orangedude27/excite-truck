@@ -128,6 +128,9 @@ void TextWriterBase<charT>::CalcFormatStringRect(Rect* pRect, const charT* forma
 
 template <typename charT>
 f32 TextWriterBase<charT>::AdjustCursor(float* xOrigin, float* yOrigin, const charT* str, int length) {
+    // Shift the cursor origin by the string's alignment (center/right on each
+    // axis), place the cursor on the aligned line/string start, and return the
+    // string's width.
     f32 textWidth = 0.0f;
     f32 textHeight = 0.0f;
 
