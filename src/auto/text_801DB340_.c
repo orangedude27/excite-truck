@@ -111,7 +111,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remX * 64 + (remZ * 2 + node)) + 8);
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)(((remZ * 2 + node) + remX * 64) + 8);
     next = *(int *)(node + 0x890);
     if (next >= 0) {
         layer = *(char **)((char *)gGroundDesc + 0x20) + next * 0x810;
@@ -254,15 +254,13 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
   int i;
   float height;
   float temp;
-  float temp2;
   for (i = 0; i < 4; i++)
   {
     b[i] = eval_spline(&grid[0][i], 4, t, &a[i]);
   }
 
   height = eval_spline(b, 1, u, &deriv_u);
-  temp2 = lbl_80562B70 / (*((float *) (((char *) gGroundDesc) + 8)));
-  temp = temp2;
+  temp = lbl_80562B70 / (*((float *) (((char *) gGroundDesc) + 8)));
   normal[1] = temp;
   normal[2] = (0, -deriv_u);
   normal[0] = -eval_spline(a, 1, u, 0);
