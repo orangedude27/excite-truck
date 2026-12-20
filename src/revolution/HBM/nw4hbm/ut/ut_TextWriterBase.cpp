@@ -305,6 +305,7 @@ template <typename charT> void TextWriterBase<charT>::CalcStringRectImpl(Rect* p
     } while (remain > 0);
 }
 
+// Computes the bounding rectangle of the rendered string, updating the cursor; returns the number of characters consumed.
 template <typename charT> int TextWriterBase<charT>::CalcLineRectImpl(Rect* pRect, const charT* str, int length) {
     NW4HBMAssertPointerValid_Line(this, 893);
     NW4HBMAssertPointerValid_Line(pRect, 894);
