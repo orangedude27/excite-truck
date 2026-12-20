@@ -746,11 +746,11 @@ extern double ceil(double);
 }
 
 // Reads a node's 2D float bounds into min (+0x14/+0x18) and max (+0x1C/+0x20).
-void readRoadObjectBounds(void *node, float *min, float *max) {
-    min[0] = *(float *)((char *)node + 0x14);
-    min[1] = *(float *)((char *)node + 0x18);
-    max[0] = *(float *)((char *)node + 0x1C);
-    max[1] = *(float *)((char *)node + 0x20);
+/* Read a road-grid object's 2D float bounds into min (+0x14/+0x18) and max (+0x1C/+0x20). */ void readRoadObjectBounds(void *roadObject, float *min, float *max) {
+    min[0] = *(float *)((char *)roadObject + 0x14);
+    min[1] = *(float *)((char *)roadObject + 0x18);
+    max[0] = *(float *)((char *)roadObject + 0x1C);
+    max[1] = *(float *)((char *)roadObject + 0x20);
 }
 
 // No-op identity callback: invoked through its `void *(*)(void *)` cast at the
