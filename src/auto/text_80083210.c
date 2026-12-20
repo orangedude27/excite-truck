@@ -2091,7 +2091,7 @@ void wudInitFiber(void)
 extern u8 wudCB[];
 extern u8 lbl_80393058[];
 extern void wudInitFiber(void);
-extern void fn_8006A300(void);
+extern void wudBootFiber(void);
 extern u8 fn_8006A1DC(void);
 extern void fn_8006BAD8(u32, u8 *);
 extern s32 SCCheckStatus(void);
@@ -2146,7 +2146,7 @@ u8 fn_8006A1DC(void) {
 /* Advance the WUD/Bluetooth initialization state machine stored in wudCB.
  * State 1 waits for SC to be ready, state 2 runs the next init step, and
  * state 3 cancels the pending alarm, marks init active, and enables Bluetooth. */
-void fn_8006A300(void)
+void wudBootFiber(void)
 {
     u8 state = wudCB[0x10];
 
@@ -2166,10 +2166,10 @@ void fn_8006A300(void)
     }
 }
 
-// Alarm callback: switches to the WUD init fiber running fn_8006A300 on a dedicated stack.
+// Alarm callback: switches to the WUD init fiber running wudBootFiber on a dedicated stack.
 void wudBootAlarm(u32 pAlarm, u32 pContext)
 {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_8006A300, (u8*)&wudFiberStack + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudBootFiber, (u8*)&wudFiberStack + 0x1000);
 }
 
 /* WUD substate 0x11: persist BT device info to SC when ready, advancing state 1 -> 2. */
