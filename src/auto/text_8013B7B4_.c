@@ -192,7 +192,7 @@ void fn_8013BAE4(int arg0) {
 #pragma scheduling on
 /* Reset the shared status record: set the value at +0x08 to its default of 1.0,
  * clear the periodic-update counter, and clear the flag byte at +0x04. */
-void resetCatchupStatus(void) {
+/* Reset the shared catchup status record: default the catchup value (+0x8), clear the periodic-update counter, and clear the below-threshold flag (+0x4). */ void resetCatchupStatus(void) {
     *(float *)((char *)sCatchupStatus + 8) = sDefaultCatchupValue;
     lbl_8055E174 = 0;
     *((u8 *)sCatchupStatus + 4) = 0;
