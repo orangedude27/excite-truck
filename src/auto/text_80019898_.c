@@ -234,7 +234,7 @@ int isNoSoundOptionSet(void) { return (gBootOptionMask >> 3) & 1; }
 int fn_80019B78(void) { return (gBootOptionMask >> 7) & 1; }
 
 /* Return bit 8 of the locale/language flag word assembled by parseBootOptions. */
-int isCarImageOptionSet(void) { return (gBootOptionMask >> 8) & 1; }
+/* True when the "-car_image" boot option (gBootOptionMask bit 8) is set by parseBootOptions. */ int isCarImageOptionSet(void) { return (gBootOptionMask >> 8) & 1; }
 
 /* Return bit 12 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B90(void) { return (gBootOptionMask >> 12) & 1; }
