@@ -4890,7 +4890,7 @@ extern "C" void setSoundAllocArgs(void *sound, int argInfo, int argValue, int ar
 }
 
 /* Return nonzero if a general SoundHandle is attached to this BasicSound (its +0x08 mGeneralHandle). */
-extern "C" int fn_800E9B88(void *sound) {
+extern "C" int hasGeneralSoundHandle(void *sound) {
     return *(int *)((char *)sound + 8) != 0;
 }
 
