@@ -237,7 +237,7 @@ int isNoSoundOptionSet(void) { return (gBootOptionMask >> 3) & 1; }
 /* True when the "-car_image" boot option (gBootOptionMask bit 8) is set by parseBootOptions. */ int isCarImageOptionSet(void) { return (gBootOptionMask >> 8) & 1; }
 
 /* Return bit 12 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B90(void) { return (gBootOptionMask >> 12) & 1; }
+int isCarIconOptionSet(void) { return (gBootOptionMask >> 12) & 1; }
 
 /* Return bit 9 of the locale/language flag word assembled by parseBootOptions. */
 int isWidescreenOptionSet(void) { return (gBootOptionMask >> 9) & 1; }

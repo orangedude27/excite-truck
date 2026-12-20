@@ -134,7 +134,7 @@ extern int getCameraEntryTransform(void *, void *, void *);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern int isCarImageOptionSet(void);
-extern int fn_80019B90(void);
+extern int isCarIconOptionSet(void);
 extern int isDirectToTrackOptionSet(void);
 extern int strcmp(const char *, const char *);
 extern char lbl_80558D90;
@@ -432,7 +432,7 @@ struct TipsCamera_8035B758 {
     }
     tipsEnabled = 0;
     gTipsZoomActive = 0;
-    if (isCarImageOptionSet() != 0 || fn_80019B90() != 0 || isDirectToTrackOptionSet() != 0) {
+    if (isCarImageOptionSet() != 0 || isCarIconOptionSet() != 0 || isDirectToTrackOptionSet() != 0) {
         tipsEnabled = 1;
     }
     /* __cntlzw(x) >> 5 is just "x != 0", written as a 0/1 byte */
