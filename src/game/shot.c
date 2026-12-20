@@ -45,8 +45,8 @@ void InitKeyHistorySubsystem(void) {
 #undef lastInputTime
 #undef gSavedStatePtr
 }
+/* Invalidate the saved-state pointer: a negative value means "no state captured". */
 void resetSavedStatePointer(void) {
-    /* Invalidate the saved-state pointer (a negative value means "no state captured"). */
 #define gSavedStatePtr savedStatePtr
     gSavedStatePtr = (void*)-1;
 #undef gSavedStatePtr
