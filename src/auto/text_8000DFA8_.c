@@ -2043,7 +2043,7 @@ f32 fn_80011E60(void) {
     return regionAnchorRecords[regionId * 5 + 2];
 }
 
-f32 fn_80011EC8(s32 regionId) {
+f32 getRegionAnchorTop(s32 regionId) {
     /* Vertical anchor for layout region regionId: the [0] column of its 5-float record in regionAnchorRecords, the companion to the horizontal anchor at [2]. */
     return regionAnchorRecords[regionId * 5];
 }
@@ -2475,7 +2475,7 @@ int __repair_literal;
     extern s32 getGlyphRecordWord2(s32);
     extern f32 getPictureHeight(s32, s32);
     extern f32 getPictureWidth(s32, s32);
-    extern f32 fn_80011EC8(s32);
+    extern f32 getRegionAnchorTop(s32);
     extern s32 hudTextColorForIndex(s32);
     extern s32 hudBarColorForPercent(s32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
@@ -2493,7 +2493,7 @@ __repair_literal = 1;
     else y = getLayoutRegionTop(arg0);
     a = getGlyphRecordWord1(0);
     h = getPictureHeight(gHudList0, a);
-    limit = fn_80011EC8(arg0) - h;
+    limit = getRegionAnchorTop(arg0) - h;
     v = gFloatZero;
     v = v < limit ? v : limit;
     y = v + y - lbl_80560284;
@@ -2572,7 +2572,7 @@ extern s32 hudTextColorForIndex(s32);
 extern s32 hudBarColorForPercent(s32);
 extern f32 getLayoutRegionWidth(s32);
 extern f32 fn_80011E34(void);
-extern f32 fn_80011EC8(s32);
+extern f32 getRegionAnchorTop(s32);
 extern s32 sScreenWidth, sHudColorGray;
 extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, lbl_805602B0, lbl_805602B4;
 extern f64 lbl_80560298;
@@ -2591,7 +2591,7 @@ void fn_8000E874(s32 arg0) {
     else y = getLayoutRegionTop(arg0);
     a = getGlyphRecordWord1(0);
     h = getPictureHeight(gHudList1, a);
-    limit = fn_80011EC8(arg0) - h;
+    limit = getRegionAnchorTop(arg0) - h;
     v = 0.0f;
     v = v < limit ? v : limit;
     y = v + y;
