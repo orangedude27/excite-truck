@@ -1354,7 +1354,7 @@ s32 fn_802B0124(void *entry) {
     return (*(u32 *)((u8 *)entry + 8) >> 23) & 1;
 }
 
-s32 getTerrainGridCellCount(void *entry) {
+/* Returns the terrain-grid entry's cell count: the s16 field at +4 (stored doubled) shifted right by one. */ s32 getTerrainGridCellCount(void *entry) {
     /* Return the signed 16-bit field at +4 of the entry, halved (rounded toward zero). */
     s16 field = *(s16 *)((u8 *)entry + 4);
     return (s32)(((u32)field >> 31) + field) >> 1;
