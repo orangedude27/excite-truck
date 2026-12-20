@@ -10613,14 +10613,14 @@ extern "C" s32 fn_80229F60(void *widget) {
 extern "C" void *lbl_8033E878[];
 extern "C" void *modelViewVtable[];
 extern "C" void MRModel_ReleaseModel(s32);
-extern "C" void fn_80229FF0(void *widget) {
+extern "C" void enableWidgetAndRunUpdate(void *widget) {
     /* Enable a UI widget (flag +0x244) and run its virtual vf17() update. */
     *(u8 *)((u8 *)widget + 0x244) = 1;
     ((VfObj *)widget)->vf17();
 }
 
 /* Disable a UI widget by clearing its enabled flag byte at +0x244
-   (the mirror of fn_80229FF0). */
+   (the mirror of enableWidgetAndRunUpdate). */
 extern "C" void fn_8022A008(void *widget) {
     *(u8 *)((u8 *)widget + 0x244) = 0;
 }
@@ -10656,7 +10656,7 @@ extern "C" void *lbl_8033E770[];
     struct ScrollBarWidget {
         void *vtable;     /* +0x00 */
         u8 widget[0x240]; /* +0x04 base Widget state */
-        u8 enabled;       /* +0x244 set by fn_80229FF0, cleared by fn_8022A008 */
+        u8 enabled;       /* +0x244 set by enableWidgetAndRunUpdate, cleared by fn_8022A008 */
         u8 pad_0x245[3];  /* +0x245 */
         void *barImage;   /* +0x248 vscroll.img (mode 0) or hscroll.img (mode 1) */
         void *thumbImage; /* +0x24C vthumb.img (mode 0) or hthumb.img (mode 1) */

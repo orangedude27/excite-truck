@@ -2637,7 +2637,7 @@ extern "C" void fn_80215470(void *widget) {
 
 /* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x4C (vf17):
  * the widget's update handler, run right after its switch-on flag at +0x244 is
- * set (fn_80229FF0 raises the flag and dispatches it; the layout wrapper's
+ * set (enableWidgetAndRunUpdate raises the flag and dispatches it; the layout wrapper's
  * slot 0x34 handler widgetWrapperPress sets its own flags and forwards the call to
  * the widget at +0x244).  The slider overrides it as VfWidget_runPendingUpdate, which re-runs
  * its press handler vf13 while that flag is set, and its release handler
