@@ -16,7 +16,7 @@ extern void beginOverlayTextPass(void);
 extern void endOverlayTextPass(void);
 extern void drawOverlayTextUp3(int, int, const char *, int);
 extern void drawScreenRect(int, int, int, int, int);
-extern void fn_802E6B38(int, char *);
+extern void clearSoundNameText(int, char *);
 /* "%1.2f" format string. */
 extern char lbl_8055B5C8;
 extern int sprintf(char *, const char *, ...);
@@ -138,7 +138,7 @@ void drawSoundDash(void) {
         drawScreenRect(7, 7, 0x15E, 0x1C0, 0x8C000000);
         soundIdx = 0;
         do {
-            fn_802E6B38(soundIdx, scratch.sp48);
+            clearSoundNameText(soundIdx, scratch.sp48);
             gridRow = (unsigned int)soundIdx << 28;
             rowSign = (unsigned int)soundIdx >> 31;
             gridRow -= rowSign;

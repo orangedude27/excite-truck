@@ -1354,7 +1354,7 @@ void voiceSndTeardownHook(void) {
 
 /* Clear a scratch text buffer to an empty string before a sound name is formatted
  * into it (the sound-index argument is unused). */
-void fn_802E6B38(void* index, signed char* text) {
+void clearSoundNameText(void* index, signed char* text) {
     *text = 0;
 }
 
