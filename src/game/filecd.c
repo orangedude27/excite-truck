@@ -351,7 +351,7 @@ extern "C" int FileCd_close(int self, void *file) {
 }
 #pragma cplusplus reset
 #pragma pop
-/* FileCd::report (vtable slot 0x20): OSReport the "%s" format with no argument. */
+/* FileCd::report (vtable slot 0x20): OSReport the "%s" format string with no argument. */
 void FileCd_reportEmptyFormat(void) {
     OSReport((const char *)&lbl_8055D1BC);
 }
