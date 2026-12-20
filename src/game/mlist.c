@@ -986,11 +986,11 @@ void mlistRelocatePointer1C(int *value, int delta) {
     }
 }
 
-/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void mlistRelocatePointerAlt2(int *value, int delta) {
+/* Add delta to *value, leaving a zero (null) mlist pointer untouched. */ /* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void mlistRelocatePointerAlt2(int *slot, int delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
-    int ptr = *value;
+    int ptr = *slot;
     if (ptr != 0) {
-        *value = ptr + delta;
+        *slot = ptr + delta;
     }
 }
 
