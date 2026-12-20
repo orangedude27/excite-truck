@@ -24370,7 +24370,7 @@ void fn_800932D8(void) {
      * unsupported commands are simply ignored. */
 }
 
-void fn_800932DC(void *p_mcb, s32 p_buf) {
+void rfc_free_buf(void *p_mcb, s32 p_buf) {
     /* RFCOMM dealloc callback: discard the given received BT_HDR buffer via the GKI heap (p_mcb unused). */
     GKI_freebuf((void *)p_buf);
 }
@@ -25190,7 +25190,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
             if (is_command) {
                 rfc_send_test((s32)p_rfc_mcb, 0, p_buf);
             } else {
-                ((void (*)(void *, BT_HDR *))fn_800932DC)(p_rfc_mcb, p_buf);
+                ((void (*)(void *, BT_HDR *))rfc_free_buf)(p_rfc_mcb, p_buf);
             }
             return;
         }
