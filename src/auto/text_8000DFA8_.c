@@ -1557,7 +1557,7 @@ void drawAllHudLists(s32 playerIndex) {
     fn_8000EF74(playerIndex);
 }
 
-void drawUiFrameAlt(s32 color) {
+/* Alternate entry to the 9-slice frame drawer: tail-call fn_80011280 with the cached frame art-set handle, forwarding color and the four float coords/scales still live in the float registers. */ void drawUiFrameAlt(s32 color) {
     /* Alternate entry to the 9-slice frame drawer: tail-call fn_80011280 with the
        cached frame art-set handle (frameArtSet) in its second slot, forwarding
        color and the four float coords/scales still live in the float registers. */
