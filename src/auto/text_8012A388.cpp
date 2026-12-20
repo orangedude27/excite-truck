@@ -1308,7 +1308,7 @@ extern "C" const char lbl_8032AB2C[];
 extern "C" const char lbl_8032AB58[];
 #pragma push
 #pragma scheduling 603
-extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
+extern "C" void *getOrLoadResourceSet(const char *arg0, void **arg1, s32 arg2) {
     void *p;
     s32 tries;
     p = findResourceSetByName(*arg1, arg0);
@@ -2537,7 +2537,7 @@ extern "C" void queueResourceSetTocLoad(s32 setName) {
 check:
     if (alreadyMounted == 0) {
 not_found:
-        ((void *(*)(const char *, void **))fn_8012BD98)((const char *)setName, &gResourceSetList);
+        ((void *(*)(const char *, void **))getOrLoadResourceSet)((const char *)setName, &gResourceSetList);
     }
 }
 
