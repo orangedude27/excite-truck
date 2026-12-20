@@ -364,9 +364,8 @@ int fn_801B84F0(void) {
 
 #pragma cplusplus on
 extern "C" void activateArenaEventMaster(void) {
-    /* Mark the arena-event master active (arenaEventActive = 1) and invoke the f4()
-     * virtual entry on the global master object (gArenaMaster). */
-    extern char arenaEventActive;
+    /* Mark the arena-event master active (arenaEventActive = 1) and invoke its activate
+     * method (vtable slot 0x28, f4) on the global master object (gArenaMaster). */
     arenaEventActive = 1;
     ((Dummy_801B8318 *)gArenaMaster)->f4();
 }
