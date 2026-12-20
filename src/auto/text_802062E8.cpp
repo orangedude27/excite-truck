@@ -160,8 +160,7 @@ extern "C" int initSoundSystem(void) {
 }
 
 extern "C" int hasSoundManager(void) {
-    /* Returns 1 if the global status flag gSoundManager is set, 0 otherwise. */
-    extern int gSoundManager;
+    /* Returns 1 if the global sound-manager status flag is set, 0 otherwise. */
     return gSoundManager != 0;
 }
 
@@ -756,12 +755,12 @@ extern float lbl_805631F8, lbl_805631FC, lbl_80563208;
 #pragma dont_inline on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_80206D3C(void *self, void *list, int count)
+extern "C" void fn_80206D3C(const void *self, const void *list, int count)
 {
   register unsigned char *p = (unsigned char *) self;
   float vec[3];
-  register int i;
   register unsigned char *it;
+  register int i;
   ((unsigned char *) self)[0x64] = 0;
   *((float *) (((unsigned char *) self) + 0x68)) = 0.0f;
   if (p[0x18] != 0)
@@ -769,7 +768,7 @@ extern "C" void fn_80206D3C(void *self, void *list, int count)
     register float threshold = 1.0f;
     register float margin = 200.0f;
     it = (unsigned char *) list;
-    for (i = 0; i < count; ++i, it += 0xC)
+    for (i = 0; i < count; it += 0xC, ++i)
     {
       register float *pos = *((float **) (p + 0x74));
       register unsigned char *item = *((unsigned char **) (it + 4));
