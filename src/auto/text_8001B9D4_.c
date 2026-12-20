@@ -285,9 +285,8 @@ extern void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 
 /* Return the start offset (the s32 at +0x8) of the ARC info record. */
 s32 ARCGetStartOffset(void *info) { return ((s32 *)info)[2]; }
 
-/* Address helper: returns a pointer to the field at offset +0x14 of `record`.
- * Called through casts by field accessors such as getStatBaseValue / getStatBaseValueInt. */
-s32 getStatBaseValueFieldAddr(s32 record) { return record + 0x14; }
+/* Returns the address of the stat record's base-value field at offset +0x14; used via casts by getStatBaseValue / getStatBaseValueInt. */
+s32 getStatBaseValueFieldAddr(s32 recordAddr) { return recordAddr + 0x14; }
 
 /* Address helper: returns a pointer to the field at offset +0x1C of `record`.
  * Called through casts by field accessors such as getStatCurrentValue / getStatCurrentValueInt. */
