@@ -111,7 +111,7 @@ void *VirtualMemory_Destroy(void *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" void VirtualMemory_forward(void *vmem) {
     /* VirtualMemory vtable slot +0xC (forward): re-dispatch to the
-       getBufferOffset vmethod at +0x10 (fn_802E4D60) on the same object. */
+       getBufferOffset vmethod at +0x10 (VirtualMemory_getBase) on the same object. */
     struct VirtualMemoryVtbl {
         virtual void destroy();
         virtual void forward();
@@ -122,7 +122,7 @@ extern "C" void VirtualMemory_forward(void *vmem) {
 #pragma cplusplus reset
 #pragma pop
 /* VirtualMemory vmethod (vtable slot 1): return the backing-buffer base at +4 advanced by offset. */
-int fn_802E4D60(void *vmem, int offset) {
+int VirtualMemory_getBase(void *vmem, int offset) {
     return *(int *)((char *)vmem + 4) + offset;
 }
 
