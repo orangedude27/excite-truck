@@ -73,7 +73,6 @@ extern u8 sEmptyText;
         } \
     } \
 } while (0)
-#define StrCopyN80149658 strCopyNTerminated
 #include "revolution/MTX/mtxtypes.h"
 typedef struct { void *pad[3]; void *(*get)(void *, int); } IterFC;
 typedef struct { void *pad[3]; int (*has)(void *, void *); void *(*next)(void *, void *); } IterFD;
