@@ -3920,7 +3920,7 @@ struct Fn87238B {
     virtual void v12(char *);
 };
 #pragma cplusplus on
-extern "C" void forwardTPlaneSubV7(void *plane) {
+/* Vtable thunk: forward the title plane's virtual v7() to its sub-object (m_sub at +0x1C). */ extern "C" void forwardTPlaneSubV7(void *plane) {
     /* Forward v7 (vtable slot 0x24) to the title plane's sub-object (m_sub at +0x1C). */
     ((ebi::title::TPlaneObj*)plane)->m_sub->v7();
 }
