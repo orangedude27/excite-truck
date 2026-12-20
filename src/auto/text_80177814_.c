@@ -1342,7 +1342,7 @@ extern "C" void shutdownCollisionSound(void);
 extern "C" void freePhobPools(void);
 extern "C" void shutdownReplayStateMachine(void);
 extern "C" void leaveReplayMode(void);
-extern "C" void fn_80206550(int);
+extern "C" void setSoundManagerFlag8C(int);
 extern "C" void exitAllManagers(void);
 extern "C" void destroyAllManagers(void);
 #pragma cplusplus on
@@ -1382,7 +1382,7 @@ extern "C" void destroyAllManagers(void);
     releaseTrackMesh(); shutdownCollisionSound(); freePhobPools(); shutdownReplayStateMachine();
     if (lbl_8055E414 != 0) ((Owner *)lbl_8055E414)->destroy(1);
     lbl_8055E414 = 0;
-    leaveReplayMode(); fn_80206550(1); exitAllManagers();
+    leaveReplayMode(); setSoundManagerFlag8C(1); exitAllManagers();
     activeCarCount = 0;
     destroyAllManagers();
 }
@@ -1818,7 +1818,7 @@ extern "C" void *updateRaceStateBuffer(void) {
         car->f70 = s_carEventInit[idx][0];
         car->f6c = s_carEventInit[idx][1];
     }
-    fn_80206550((int)activeRacerCount);
+    setSoundManagerFlag8C((int)activeRacerCount);
     {
         float fracScale;
         float fracBase;
