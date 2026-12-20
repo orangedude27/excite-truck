@@ -255,8 +255,7 @@ void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
 #undef ReleaseResource
 }
 
-/* Start the Direct To Track menu by resolving its name in the event/menu table. */ void startDirectToTrackMenu(void) DECOMP_DONT_INLINE {
-    /* Start the "Direct To Track" menu flow by looking up its name (kDirectToTrackMenuName) in the menu table. */
+/* Start the "Direct To Track" menu flow by resolving its name (kDirectToTrackMenuName) in the event/menu table. */ void startDirectToTrackMenu(void) DECOMP_DONT_INLINE {
     ResolveMenuSelectionByName(kDirectToTrackMenuName);
 }
 
