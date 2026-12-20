@@ -2091,7 +2091,7 @@ extern int __cntlzw(unsigned int);
 
 extern s32 queryArenaMasterVirtual34(void);
 extern s32 sendUiEventToArenaMaster(s32, s32);
-/* Set the queued one-shot override to 0xb for all four players (via queuePlayerGameOverride). */
+/* Queue the one-shot JumpCam override (camera mode 0xb) for all four players via queuePlayerGameOverride. */
 s32 queueJumpCamOverrideForAllPlayers(void) {
     return queuePlayerGameOverride(0xb, -1);
 }
