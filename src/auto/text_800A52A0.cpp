@@ -3081,7 +3081,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
 }
 
 /* Sets a volume's sectors-per-cluster (+0x1640); a zero value leaves it unchanged. */
-extern "C" void vfSetSectorsPerCluster(void *volume, s32 sectorsPerCluster) {
+/* Sets a volume's sectors-per-cluster (+0x1640); a zero value leaves it unchanged. */ extern "C" void vfSetSectorsPerCluster(void *volume, s32 sectorsPerCluster) {
     if (sectorsPerCluster != 0) {
         *(s32 *)((u8 *)volume + 0x1640) = sectorsPerCluster;
     }
