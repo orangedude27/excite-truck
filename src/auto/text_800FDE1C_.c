@@ -21,8 +21,8 @@ void initSndObjectPointer(void);
 /* This module's static constructor runs at startup through this .ctors entry. */
 DECL_SECTION(".ctors") funcptr_t D_802ED0FC = initSndObjectPointer;
 
-/* Static constructor InitSndObjectPointer: point the sound-library object
- * pointer at the nw4r sound library's shared dummy value. */
+/* Static constructor: point the sound-library object pointer gpSndObject
+   (lbl_8055DE70) at the nw4r sound library's shared dummy value s_sndDummy (lbl_8055DE20). */
 void initSndObjectPointer(void) {
     gpSndObject = (u32)&s_sndDummy;
 }
