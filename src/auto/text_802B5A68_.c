@@ -210,7 +210,7 @@ void fn_802B5CAC(void) {
 #pragma push
 #pragma dont_inline on
 /* Advance the "tedash.val" debug viewer's current material set by `delta`. */
-void fn_802B5CB4(s32 delta) {
+void advanceMaterialSetSelection(s32 delta) {
 #define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     matSetIndex += delta;
 #undef matSetIndex
@@ -219,7 +219,7 @@ void fn_802B5CB4(s32 delta) {
 
 /* Advance the "tedash.val" debug viewer's current material set to the next one (delta +1). */
 void fn_802B5CC4(void) {
-    fn_802B5CB4(1);
+    advanceMaterialSetSelection(1);
 }
 
 extern int __cntlzw(unsigned int);
