@@ -2318,7 +2318,7 @@ extern s32 lbl_8055E850;
 extern void enableNearestIndexDebugMenu(void);
 /* Menu action: clear the selected name-list index, then reinitialize the
  * name-list state flags and default handler. */
-void fn_801C7EF4(void) {
+void openNearestIndexMenu(void) {
 #define gNameListIndex lbl_8055E850
     gNameListIndex = 0;
 #undef gNameListIndex
@@ -3083,7 +3083,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x70)) = items;
   items[0].name = (void *) (base + 0x8c0);
-  items[0].callback = (void *) fn_801C7EF4;
+  items[0].callback = (void *) openNearestIndexMenu;
   items[0].id = 0x14;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x70)));
