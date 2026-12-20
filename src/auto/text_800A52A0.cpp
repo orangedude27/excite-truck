@@ -1852,7 +1852,7 @@ found:
 #pragma dont_inline reset
 
 /* Return bit 2 of a cache record's flag word at +0x0 (its status flag). */
-extern "C" s32 fn_800A71C4(u32 *record) {
+extern "C" s32 isRecordFlag2Set(u32 *record) {
     return ((u32) *record >> 2U) & 1;
 }
 

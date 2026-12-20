@@ -1051,7 +1051,7 @@ extern "C" s32 freeResourceSlot(s32 *handle);
 
 #pragma dont_inline reset
 
-extern "C" s32 fn_800A71C4(u32 *record);
+extern "C" s32 isRecordFlag2Set(u32 *record);
 
 
 extern "C" void recordRequestResult(void *request, s32 result);
@@ -4622,7 +4622,7 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
     out = arg1;
     count = 0;
     for (i = 0; i < 0x1A; i++, record += 0x28) {
-        if (fn_800A71C4((u32 *)record) != 0 &&
+        if (isRecordFlag2Set((u32 *)record) != 0 &&
             *(u32 *)(record + 4) == (u32)arg0) {
             u8 *group = groupBase + 0xA0;
             for (j = 0; j < 0x1A; j++, group += 0x1FC8) {
