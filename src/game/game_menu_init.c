@@ -145,7 +145,7 @@ extern void initDriverVehicleData(void);
 extern void shutdownDriverVehicleTables(void);
 extern void initUnlocks(void);
 extern void shutdownUnlockManager(void);
-extern void fn_80019864(void);
+extern void registerReputationRecord(void);
 extern void shutdownGameReputation(void);
 extern void fn_8001BA78(void);
 extern void shutdownStatSystem(void);
@@ -335,7 +335,7 @@ extern int fn_80028F94(char*, const char*, int);
     registerCareerResultsChunk();
     TrackMusic_initBuffer();
     fn_801AED54();
-    fn_80019864();
+    registerReputationRecord();
     initUnlocks();
     fn_802789A8();
     fn_8020CA30();
@@ -411,7 +411,7 @@ void ShutdownGameMenuSubsystems(void) {
     roadSoundTeardownStub();
     fn_802789B0(); /* Empty teardown hook paired with init fn_802789A8 */
     shutdownUnlockManager();
-    shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see fn_80019864) */
+    shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see registerReputationRecord) */
     raceResultsTeardownStub();
     zoneMasterTeardownStub();
     fn_8000D7E4(); /* Empty callback in the scene/menu shutdown chain */
