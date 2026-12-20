@@ -149,8 +149,8 @@ void buildBaseEntryList(EntryPairList *list) {
     return 0;
 }
 
+/* True when objectId appears in the exclusion list {count at +0x24, values from +0x28}. */
 s32 isObjectIdExcluded(s32 objectId, s32 exclusions) {
-    /* True when objectId appears in the exclusion list (count at +0x24, values from +0x28). */
     return containsValue((void *)objectId, exclusions + 0x28, *(s32 *)(exclusions + 0x24));
 }
 
