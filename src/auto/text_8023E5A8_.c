@@ -477,7 +477,7 @@ extern unsigned char lbl_8055BCF0;
 extern unsigned char lbl_8055BCF8;
 extern unsigned char lbl_8055BD08;
 extern unsigned char lbl_8055BD00;
-extern void fn_8023F9E8(void);
+extern void showDontEverSaveConfirm(void);
 int fn_8023F0E8(void) {
     register int r31_val = (int)lbl_80341CC8 + 0x3A8;
     register int r30_val = (int)&lbl_8055BCB8;
@@ -489,7 +489,7 @@ int fn_8023F0E8(void) {
     int args[5];
     int values[55];
 
-    values[7] = (int)fn_8023F9E8;
+    values[7] = (int)showDontEverSaveConfirm;
     values[1] = 6;
     values[5] = (int)&sEmptyItemLabel;
     values[0] = (int)&sEmptyItemLabel;
@@ -579,7 +579,7 @@ int fn_8023F2C4(void)
   int arg4;
   values[0] = (int) (&sEmptyItemLabel);
   values[3] = -2;
-  values[7] = (int) fn_8023F9E8;
+  values[7] = (int) showDontEverSaveConfirm;
   values[6] = 6;
   values[4] = 0xD;
   values[1] = 6;
@@ -686,7 +686,7 @@ int fn_8023F4B8(void) {
 
     menu.entries[1].label = &sEmptyItemLabel;
     menu.entries[1].type = 6;
-    menu.entries[1].value = (void *)fn_8023F9E8;
+    menu.entries[1].value = (void *)showDontEverSaveConfirm;
     menu.entries[1].flags = -1;
     menu.entries[1].id = 0x1B;
 
@@ -764,7 +764,7 @@ int fn_8023F694(void) {
 
     data[0] = (int)&sEmptyItemLabel;
     data[5] = (int)&sEmptyItemLabel;
-    data[7] = (int)&fn_8023F9E8;
+    data[7] = (int)&showDontEverSaveConfirm;
     data[8] = -1;
     data[9] = 0x1B;
     data[6] = 6;
@@ -895,7 +895,7 @@ extern unsigned char sAreYouSureText[];
 extern void showConfirmBox(void *, void *, int);
 #pragma scheduling invalid_target
 /* Opens the "Are you sure?" confirmation dialog for the "Don't Ever Save" option. */
-void fn_8023F9E8(void) {
+void showDontEverSaveConfirm(void) {
     void *choiceLabel = sDontEverSaveLabel;
     void *prompt = sAreYouSureText;
     showConfirmBox(choiceLabel, prompt, 0);
