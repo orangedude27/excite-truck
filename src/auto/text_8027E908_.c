@@ -4462,7 +4462,7 @@ extern "C" void fn_802874A0(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v9();
 }
 #pragma cplusplus on
-extern "C" void fn_802874B4(void* plane) {
+extern "C" void forwardTBlackPlaneSubV10(void* plane) {
     /* Forward v10() to the sub-object m_a of this black plane. */
     ((ebi::title::TBlackPlane*)plane)->m_a->v10();
 }
