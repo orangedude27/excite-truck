@@ -2582,8 +2582,8 @@ extern "C" void fn_80215428(void *widget) {
 }
 
 extern "C" void VfWidget_clearFlagAndMarkDirty(void *widget) {
-    /* Clear this VfWidget's flag byte at +0x19 and, when its layout option
-     * (+0x1A) is set, mark it dirty (+0x234) so it gets redrawn. */
+    // Clear this VfWidget's flag byte at +0x19 and, when its layout option
+    // (+0x1A) is set, mark it dirty (+0x234) so it gets redrawn.
     *(u8 *)((char *)widget + 0x19) = 0;
     if (*(u8 *)((char *)widget + 0x1A) != 0) {
         *(u8 *)((char *)widget + 0x234) = 1;
