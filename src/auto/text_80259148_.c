@@ -1389,7 +1389,7 @@ extern float lbl_80563B18, lbl_80563B1C, lbl_80563B20, lbl_80563B24, lbl_80563B2
 extern void *getCurrentUIContext(void);
 extern void fn_8025B134(void);
 extern void copyNineWords(void *, const void *);
-extern float fn_8025B0A8(void *);
+extern float midpointOfTwoFloats(void *);
 extern float sinSingle(float);
 extern void buildScaleMatrix3x3(void *, float, float, float);
 extern void MRModel_GetBoundingBoxArray(int, void *);
@@ -1446,9 +1446,9 @@ void fn_8025AE18(void *arg0) {
         floatMax(ratio, size);
         scaleAddVec3(obj + 0x78, camera + 0x24, camera + 0x18);
         fn_8001BA68(vec);
-        z = fn_8025B0A8(&ranges[4]);
-        y = fn_8025B0A8(&ranges[2]);
-        x = fn_8025B0A8(&ranges[0]);
+        z = midpointOfTwoFloats(&ranges[4]);
+        y = midpointOfTwoFloats(&ranges[2]);
+        x = midpointOfTwoFloats(&ranges[0]);
         GXInitLightAttnA_801BFEBC(vec, x, y, z);
         Mtx33MultVec(vec, vec, obj + 0x54);
         vec3_sub(obj + 0x78, obj + 0x78, vec);
@@ -1479,7 +1479,7 @@ typedef unsigned int u32;
 typedef float f32;
 extern f32 lbl_80563B1C;
 /* Return the midpoint of two adjacent floats: values[0] + (values[1] - values[0]) * 0.5, where lbl_80563B1C is the constant 0.5. */
-f32 fn_8025B0A8(void *pair) {
+f32 midpointOfTwoFloats(void *pair) {
     f32 *values = (f32 *)pair;
     f32 delta = values[1] - values[0];
     f32 midpoint = values[0];
