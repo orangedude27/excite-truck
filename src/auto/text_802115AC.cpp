@@ -2908,7 +2908,7 @@ extern "C" void fn_80215998(void *wrapper) {
 }
 
 /* Forward vf13 (vtable slot 0x3C) to the widget held at +0x244 of the wrapper. */
-extern "C" void fn_802159AC(void *wrapper) {
+extern "C" void forwardWidgetHook0x3C(void *wrapper) {
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf13();
 }
 
