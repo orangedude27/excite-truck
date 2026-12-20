@@ -656,7 +656,7 @@ void clearEventPathGroups(void) {
 #pragma scheduling on
 /* Hand the current player's group-list slot at groupIndex to areAllGroupEntriesValid,
  * which validates every entry in it (its result is left in r3). */
-void fn_8027B8C0(void* groupIndex) {
+void validatePlayerGroupSlot(void* groupIndex) {
     areAllGroupEntriesValid(getPlayerGroupSlot(groupIndex));
 }
 
@@ -875,6 +875,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
     };
     char *a0 = (char *)arg0;
     register long k;
+    long temp;
     k = 0;
     do {
         Group *group = (Group *)getPlayerGroupSlot((void *)k);
@@ -886,21 +887,25 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
                 Obj *obj = entry->m5(i);
                 long key = obj->m6();
                 long idx;
+                long foundIdx;
                 long off;
                 char *rec;
                 long flag;
                 for (idx = 0, off = 0; idx < *(long *)((int)a0 + 4); off += 0x18, idx++) {
                     long elem = *(long *)(*(char **)a0 + off);
-                    if (elem != key)
-                        continue;
-                    goto found;
+                    if (elem == key) {
+                        foundIdx = idx;
+                        goto found;
+                    }
                 }
-                idx = -1;
+                foundIdx = -1;
             found:
-                if (idx == -1) {
+                if (foundIdx == -1) {
                     long cnt = *(long *)(a0 + 4);
                     long baseAddr = *(long *)a0;
-                    rec = (char *)(baseAddr + cnt * 0x18);
+                    temp = baseAddr;
+                    temp += cnt * 0x18;
+                    rec = (char *)temp;
                     *(long *)(a0 + 4) = cnt + 1;
                     *(long *)(rec + 0) = obj->m6();
                     *(long *)(rec + 4) = entry->m1();
@@ -915,7 +920,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
                     *(unsigned char *)(rec + 0x14) = flag;
                     *(unsigned char *)(rec + 0x15) = entry->m9();
                 } else {
-                    rec = *(char **)a0 + idx * 0x18;
+                    rec = *(char **)a0 + foundIdx * 0x18;
                     flag = 0;
                     if (entry->m7() != 0) {
                         if (obj->m15() != 0)
@@ -1210,57 +1215,36 @@ extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
     extern char lbl_80347A50[];
     extern void *getValueFile(void *);
     struct EventPathRegistry *ctx = (struct EventPathRegistry *)arg0;
-    int tableCount;
     void *outerList;
     char *record;
     void *outerItem;
     void *innerItem;
-    char *name;
-    void **outerArray;
-    int outerCount;
-    int outerIndex;
+    unsigned int outerIndex;
     int innerIndex;
-    int itemCount;
-    void **tableArray;
+
     outerList = getValueFile(arg2);
     if (outerList == 0)
         return;
-    outerCount = ctx->outerCount;
-    outerIndex = 0;
-    outerArray = ctx->outerArray;
-    ctx->outerCount = outerCount + 1;
-    outerArray[outerCount] = outerList;
-    goto fetch_outer;
-outer_loop:
-    name = ((char *(*)(void *))(*(void ***)outerItem)[2])(outerItem);
-    if (stricmp(name, (const char *)&lbl_8055C760) == 0) {
-        tableCount = ctx->tableCount;
-        tableArray = ctx->innerArray;
-        ctx->tableCount = tableCount + 1;
-        record = (char *)tableArray + tableCount * 0xC;
-        initEventPathRecord(record, arg1, outerItem);
-        innerIndex = 0;
-        goto fetch_inner;
-inner_loop:
-        name = ((char *(*)(void *))(*(void ***)innerItem)[2])(innerItem);
-        if (stricmp(name, lbl_80347A50) == 0) {
-            void **tableArray_a1;
-            itemCount = ctx->itemCount;
-            tableArray_a1 = ctx->tableArray;
-            ctx->itemCount = itemCount + 1;
-            fillContestEvent((char *)tableArray_a1 + itemCount * 0x14, arg1, *(long *)(record + 4), innerItem);
-        }
-        innerIndex++;
-fetch_inner:
-        innerItem = ((void *(*)(void *, long))(*(void ***)outerItem)[24])(outerItem, innerIndex);
-        if (innerItem != 0)
-            goto inner_loop;
+
+    {
+        int outerCount = ctx->outerCount++;
+        ctx->outerArray[outerCount] = outerList;
     }
-    outerIndex++;
-fetch_outer:
-    outerItem = ((void *(*)(void *, long))(*(void ***)outerList)[3])(outerList, outerIndex);
-    if (outerItem != 0)
-        goto outer_loop;
+    outerIndex = 0;
+    while ((outerItem = ((ListIface8027C2B8 *)outerList)->fetch(outerIndex)) != 0) {
+        if (stricmp(((ItemIface8027C2B8 *)outerItem)->getName(), (const char *)&lbl_8055C760) == 0) {
+            record = (char *)ctx->innerArray + ctx->tableCount++ * 0xC;
+            initEventPathRecord(record, arg1, outerItem);
+            innerIndex = 0;
+            while ((innerItem = ((SubIface8027C2B8 *)outerItem)->fetchSub(innerIndex)) != 0) {
+                if (stricmp(((ItemIface8027C2B8 *)innerItem)->getName(), lbl_80347A50) == 0) {
+                    fillContestEvent((char *)ctx->tableArray + ctx->itemCount++ * 0x14, arg1, *(long *)(record + 4), innerItem);
+                }
+                innerIndex++;
+            }
+        }
+        outerIndex++;
+    }
 }
 #pragma cplusplus reset
 extern void registerEventPathFile();
@@ -1294,11 +1278,11 @@ void *initEventPathRegistry(void *registry, long context) {
 long destroyEventPathOracle(long arg0, long arg1) {
     long offset;
     long i;
-    long zero;
     if (arg0 != 0) {
+        char *end = (char *)arg0 + 0x10000;
         *(long *)(arg0 + 4) = 0;
+        *(long *)(end - 0x50F0) = 0;
         i = 0;
-        *(long *)(arg0 + 0xAF10) = 0;
         offset = 0;
         while (i < *(long *)(arg0 + 0xB00C)) {
             releaseValueFile(*(long *)(*(long *)(arg0 + 0xB008) + offset));

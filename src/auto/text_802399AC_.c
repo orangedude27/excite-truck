@@ -366,7 +366,7 @@ void fn_80239F74(void) {
     extern void LoadIntOptionValue(s32, void *, void *);
     extern void setFloatOption(s32, void *, f32);
     extern void setIntOption(s32, void *, s32);
-    extern s32 fn_8027B8C0(s32), hasTrackMusicSongs(void), trackMusicSetSlotStates(s32);
+    extern s32 validatePlayerGroupSlot(s32), hasTrackMusicSongs(void), trackMusicSetSlotStates(s32);
     extern s32 fn_802E8D84(void), writeMemCardSaveImage(void);
     extern s32 clearEventPathGroups(void), clearIdentSlots(void), initPlayerGroupEventEntries(void);
     extern s32 fn_8026311C(void), startCredits(s32, s32, s32);
@@ -439,7 +439,7 @@ void fn_80239F74(void) {
     s.sp40 = 0;
     s.s2C = (s32 *)&lbl_80340DF8;
     gOptionsMenuWidget = (s32)&s.s2C;
-    rv = fn_8027B8C0(1);
+    rv = validatePlayerGroupSlot(1);
     *(f32 *)&s.s10 = lbl_80563730;
     *(f32 *)&s.s14 = lbl_80563734;
     *(f32 *)&s.sp8 = lbl_80563730;

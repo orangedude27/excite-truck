@@ -839,7 +839,7 @@ void fn_8024778C(void) {
         hideActiveWindowGroup(3);
         break;
     case 2:
-        if (fn_8027B8C0(1) != 0) {
+        if (validatePlayerGroupSlot(1) != 0) {
             do { disableActiveWindowGroup(3); } while (0);
         } else {
             hideActiveWindowGroup(3);
