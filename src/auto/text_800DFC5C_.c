@@ -5,7 +5,7 @@ extern unsigned int gSharedStorageWord;
 extern unsigned int gSentinelStateNode;
 /* Static initializer: point the global sentinel pointer at the shared storage
  * word that several globals alias. */
-void initSharedPointer(void) {
+/* Static initializer (.ctors): points the sentinel state node gSentinelStateNode at the shared storage word. */ void initSharedPointer(void) {
     gSentinelStateNode = (unsigned int)&gSharedStorageWord;
 }
 
