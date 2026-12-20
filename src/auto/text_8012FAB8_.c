@@ -922,9 +922,7 @@ void fn_80131268(void *key) {
 extern int cacheGeneration;
 void bumpCacheGeneration(void) {
     /* Advance the message-table generation stamp used to invalidate lazy cache entries. */
-    #define s_msgTableStamp cacheGeneration
-    s_msgTableStamp += 1;
-    #undef s_msgTableStamp
+    cacheGeneration += 1;
 }
 
 /* Start a lazy message-cache entry: remember the table key, clear the resolved text, and mark it unresolved with ~cacheGeneration. */ void initLocalizedMessage(int *msg, int key) {
