@@ -9,7 +9,7 @@ extern int createTreeShadowListPool(int);
 /* Insert a new node at the head of the treeShadowNodeList list: install the
    lbl_8034B008 vtable at +4, point next at the old head, then publish it
    as the new head. */
-void pushTreeShadowNode(void *node) {
+/* Prepend a shadow node to treeShadowNodeList with its vtable at +4. */ void pushTreeShadowNode(void *node) {
     *(void **)((char *)node + 4) = &lbl_8034B008;
     *(void **)node = treeShadowNodeList;
     treeShadowNodeList = node;
