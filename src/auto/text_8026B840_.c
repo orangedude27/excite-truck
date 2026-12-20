@@ -1490,7 +1490,7 @@ void* getCameraFlags(void) {
     return cameraFlags;
 }
 
-void* setCameraValidityCallback(void* callback) {
+/* Install a new camera-validity callback (s32 (*)(s32, s32)) in sCameraValidityCallback and return the one it replaced. */ void* setCameraValidityCallback(void* callback) {
     /* Install a new camera-validity callback (an s32 (*)(s32, s32)) in sCameraValidityCallback and return the one it replaced. */
     void* oldCallback = sCameraValidityCallback;
     sCameraValidityCallback = callback;
