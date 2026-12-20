@@ -79,7 +79,7 @@ void *fn_801EC1F8(void) {
 }
 
 /* Pointer to the saved ambient-light colour slot (sSavedRenderState[1]) of the UI render state. */
-void *getSavedAmbientLightSlot(void) {
+/* Return a pointer to the saved ambient-light colour slot (sSavedRenderState[1]) of the UI render state. */ void *getSavedAmbientLightSlot(void) {
     return &sSavedRenderState[1];
 }
 
