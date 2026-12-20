@@ -2020,7 +2020,7 @@ u8 WUDiClearUnregisteredDevice(void) {
 }
 #pragma opt_propagation reset
 #pragma opt_strength_reduction reset
-void fn_80069FE8(void)
+void wudInitFiber(void)
 {
     extern u8 lbl_8055DC38;
     extern u8 wudDownloadData[];
@@ -2090,7 +2090,7 @@ void fn_80069FE8(void)
 
 extern u8 wudCB[];
 extern u8 lbl_80393058[];
-extern void fn_80069FE8(void);
+extern void wudInitFiber(void);
 extern void fn_8006A300(void);
 extern u8 fn_8006A1DC(void);
 extern void fn_8006BAD8(u32, u8 *);
@@ -2100,9 +2100,9 @@ extern s32 SCSetBtDeviceInfoArray(void *);
 extern void SCFlushAsync(void *);
 void wudInitAlarm(u32 pAlarm, u32 pContext)
 {
-    /* Alarm callback: switch to the fn_80069FE8 fiber, passing through the alarm
+    /* Alarm callback: switch to the wudInitFiber fiber, passing through the alarm
      * and context arguments, using the 0x1000-byte stack at lbl_80393680+0x1000. */
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_80069FE8, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudInitFiber, (u8*)&lbl_80393680 + 0x1000);
 }
 
 #pragma use_lmw_stmw off

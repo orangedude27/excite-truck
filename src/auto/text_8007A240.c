@@ -1336,7 +1336,7 @@ extern void *WUDiGetDevInfo(u8 *);
 
 #pragma opt_propagation reset
 #pragma opt_strength_reduction reset
-extern void fn_80069FE8(void);
+extern void wudInitFiber(void);
 
 
 extern u8 wudCB[];

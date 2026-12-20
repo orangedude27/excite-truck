@@ -1336,12 +1336,12 @@ extern void *WUDiGetDevInfo(u8 *);
 
 #pragma opt_propagation reset
 #pragma opt_strength_reduction reset
-extern void fn_80069FE8(void);
+extern void wudInitFiber(void);
 
 
 extern u8 wudCB[];
 extern u8 lbl_80393058[];
-extern void fn_80069FE8(void);
+extern void wudInitFiber(void);
 extern u8 fn_8006A1DC(void);
 extern void fn_8006BAD8(u32, u8 *);
 extern s32 SCCheckStatus(void);
