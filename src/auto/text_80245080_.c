@@ -26,7 +26,6 @@ extern s32 sNandSaveInterfaceObj[];
 
 s32 setActiveSaveInterface(s32);
 void clearUiAnimeDirectionFlag(void);
-#define setNandSaveInterface setActiveSaveInterface
 #define refreshSaveInterface clearUiAnimeDirectionFlag
 
 #pragma optimization_level 1
