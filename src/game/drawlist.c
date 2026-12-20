@@ -83,7 +83,7 @@ extern double lbl_80564F10;
 extern void gxSetViewportRect(int, int, int);
 extern float lbl_8055FC4C;
 extern float lbl_8055FC40;
-extern float lbl_8055D020;
+extern float sDisplayAspectScale;
 extern int cachedCullMode;
 extern int lbl_8055FC84;
 extern void gxApplyCullMode(void);
@@ -158,7 +158,7 @@ extern "C" int optionsTableAllocated(void);
 #define sDisplayType    lbl_8055FC90
 #define sWidescreenMode lbl_8055FC8C
 #define sLetterboxMode  lbl_8055FC8D
-#define sScaleX         lbl_8055D020
+#define sScaleX         sDisplayAspectScale
 #define sScaleY         lbl_8055D024
 #define SCALE_NORMAL    lbl_80564EF8
 #define SCALE_WIDE      lbl_80564EFC
@@ -456,7 +456,7 @@ extern float lbl_80564F18, lbl_80564F1C;
 #define gViewportWidth  lbl_8055FC64
 #define gViewportHeight lbl_8055FC68
 #define gRightSlope     lbl_8055FC44
-#define gFarValue       lbl_8055D020
+#define gFarValue       sDisplayAspectScale
     float halfExtent;
     float ty;
     float tx;
@@ -495,7 +495,7 @@ void buildOrthoProjection(float *orthoMtx) {
 #define gViewportHeight lbl_8055FC68
 #define gViewMode       lbl_8055FC74
 #define gRightSlope     lbl_8055FC44
-#define gFarValue       lbl_8055D020
+#define gFarValue       sDisplayAspectScale
     float halfExtent;
     float orthoScale;
     float ty;
@@ -1030,7 +1030,7 @@ extern int setTexelScale();
 #define gRadPerDeg   lbl_80564F18
 #define gRadInv      lbl_80564F24
 #define gEpsilon     s_floatEpsilon
-#define gFarValue    lbl_8055D020
+#define gFarValue    sDisplayAspectScale
 #define gNearValue   lbl_8055D024
 #define gTanDivisor  lbl_8055FC6C
 #define gDisplayObj  lbl_8055FC64
@@ -1206,7 +1206,7 @@ void fn_802C9A4C(void) {
 }
 
 /* Get the horizontal display/UI scale factor (1.0 normal, 0.75 widescreen/letterbox). */
-float fn_802C9A50(void) { return lbl_8055D020; }
+float fn_802C9A50(void) { return sDisplayAspectScale; }
 
 #pragma dont_inline off
 char isWidescreenMode(void) {
@@ -1246,7 +1246,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
     #define screenWidth sScreenWidth
     #define screenHeight sScreenHeight
     #define gRoundBias lbl_80564F18
-    #define sScaleX lbl_8055D020
+    #define sScaleX sDisplayAspectScale
     #define sScaleY lbl_8055D024
     #define gNearClip gCameraNearClip
     #define gFarClip gCameraFarClip

@@ -752,7 +752,7 @@ void Camera_updatePitchScales(void *camera) {
     *(float *)((char *)camera + 0x4C) = cameraScaleMultiplier * factor;
 }
 #pragma opt_propagation reset
-extern float lbl_8055D020;
+extern float sDisplayAspectScale;
 extern double lbl_80563C38;
 extern float queryGroundHeight(float, float);
 #pragma push
@@ -779,7 +779,7 @@ void fn_802671CC(PhysCamFrame *frame, int arg1)
   matrix = frame->rot;
   z = frame->nearZ;
   delta = z * frame->fovTan;
-  xstep = delta / lbl_8055D020;
+  xstep = delta / sDisplayAspectScale;
   widthValue = (float) frame->width;
   ystep = (widthValue * delta) / (heightValue = (float) frame->height);
   out = scratch.output;

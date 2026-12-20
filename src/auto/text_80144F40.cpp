@@ -114,7 +114,7 @@ struct NamedItemTable80145FEC {
 };
 
 extern "C" f32 lbl_805615F0;
-extern "C" f32 lbl_8055D020;
+extern "C" f32 sDisplayAspectScale;
 extern "C" s32 matchStringFlags(const char *text, void *table) {
     /* Return the bitwise OR of the flags of every entry in `table` (a
        StringFlagEntry array terminated by a null pattern) whose pattern string
@@ -279,10 +279,10 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
 #pragma dont_inline on
 extern "C" f32 aspectCorrectWidth(s32 flags, f32 value) {
     /* Undo the widescreen horizontal squeeze: when flags bit 0x20 is set,
-       divide by the display aspect scale (lbl_8055D020: 1.0 fullscreen,
+       divide by the display aspect scale (sDisplayAspectScale: 1.0 fullscreen,
        0.75 widescreen) so artwork keeps its aspect. */
     if (flags & 0x20)
-        value /= lbl_8055D020;
+        value /= sDisplayAspectScale;
     return value;
 }
 #pragma dont_inline reset

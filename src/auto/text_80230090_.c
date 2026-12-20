@@ -598,7 +598,7 @@ void fn_8023108C(u8 enabled) {
 extern s32 isWidescreenMode(void);
 extern s32 isLetterboxMode(void);
 extern s32 fn_802C9A68(void);
-extern f32 lbl_8055D020, lbl_80563610, lbl_80563614, sAnimHalf;
+extern f32 sDisplayAspectScale, lbl_80563610, lbl_80563614, sAnimHalf;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
 void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     s32 temp;
@@ -630,7 +630,7 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     *arg1 = 4;
     if (!isLetterboxMode() && isWidescreenMode()) {
         f4 = 1.0f;
-        f0 = lbl_8055D020;
+        f0 = sDisplayAspectScale;
         f2 = 640.0f;
         f3 = f4 / f0;
         f1 = 0.5f;
@@ -645,7 +645,7 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
         f2 = 640.0f;
         f1 = 0.5f;
         f0 = 0.0f;
-        f3 = f4 / lbl_8055D020;
+        f3 = f4 / sDisplayAspectScale;
         f3 = f3 - f4;
         f2 = f2 * f3;
         f2 = f1 * f2;
