@@ -177,7 +177,7 @@ s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
 #undef expired
 }
 
-s32 fn_8028774C(void *arg0) {
+s32 isTimedUiGroupRunningCopy(void *arg0) {
 #define expired field_1C
     /* Returns nonzero while this timer's expired flag at +0x1C is clear (timer still running). */
     typedef struct {
