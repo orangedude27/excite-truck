@@ -369,13 +369,14 @@ static inline void Swap4(u8 *q) {
 
 extern "C" void byteSwapRst0Header(s32 arg0)
 {
-  u8 *p = (u8 *)arg0;
+  volatile u8 *p = (volatile u8 *)arg0;
   volatile s32 s48, s44, s40, s3C, s38, s34, s30, s2C, s28, s24, s20, s1C, s18, s14, s10, sC, s8;
   u8 k9, kC, kD, k10, k11, k14, k15, k18, k19, k1C, k1D, k20, k21, k24, k25, k28, k29;
   u8 b0, b1, b2, b3, b4, b5, b6, b7, b8, bB;
+  u8 temp;
   u8 t;
 
-  t = p[0xA];  k9  = p[0x9];  s48 = t;
+  t = p[0xA];  temp = p[0x9]; k9  = temp;  s48 = t;
   t = p[0xF];  kC  = p[0xC];  s8  = t;
   t = p[0xE];  kD  = p[0xD];  sC  = t;
   t = p[0x13]; k10 = p[0x10]; s10 = t;
@@ -567,16 +568,17 @@ extern "C" s32 fn_8012ACA0(void *arg0, void *arg1, s32 arg2) {
     char *var_r4_2;
     s32 var_r5_2;
     char *var_r6_2;
-    u8 *var_r31;
+    register u8 *var_r31;
     register u8 *temp_r26;
-    s32 var_r25;
-    u32 var_r24, var_r26;
+    u32 var_r26;
+    u8 *var_r25;
+    s32 found;
+    u32 var_r24;
     u8 temp_r3, temp_r3_2;
     u8 temp_r4, temp_r4_2, temp_r4_3, temp_r4_4, temp_r4_5;
     u8 temp_r4_6, temp_r4_7, temp_r4_8, temp_r4_9, temp_r4_10;
     u32 temp_r4_11;
     u8 *temp_r3_3;
-    u8 *var_r25_2;
     char *dot;
     if (gTocLibObject == 0) Abend_Panic((const char *)(messages + 0x1D0), arg0);
     var_r4 = (char *)arg0; var_r6 = sp10; var_r5 = 0x80;
@@ -632,11 +634,12 @@ loop_10_done:
         temp_r4_11 = *(u32 *)temp_r3_3;
         if (temp_r4_11 != 0 || *(u32 *)(temp_r3_3 + 4) != 0x14)
             Abend_Panic(lbl_8032AE60, temp_r4_11, 0, *(u32 *)(temp_r3_3 + 4), 0x14);
-        var_r25_2 = temp_r3_3 + 0x14; var_r26 = 0;
+        var_r25 = temp_r3_3;
+        var_r25 += 0x14; var_r26 = 0;
         goto loop_23_test;
 loop_23:
-        byteSwapResEntry(var_r25_2);
-        var_r25_2 += 0x44; var_r26 += 1;
+        byteSwapResEntry(var_r25);
+        var_r25 += 0x44; var_r26 += 1;
 loop_23_test:
         if (var_r26 < *(u32 *)(temp_r3_3 + 0xC)) goto loop_23;
     }
@@ -647,11 +650,11 @@ loop_23_test:
         Abend_Panic((const char *)(messages + 0x258), arg0, *(u32 *)((u8 *)arg0 + 0x88), *(u32 *)(temp_r3_3 + 0xC));
     if (*(u32 *)((u8 *)arg0 + 0x8C) != *(u32 *)(temp_r3_3 + 0x10))
         Abend_Panic((const char *)(messages + 0x288), arg0, *(u32 *)((u8 *)arg0 + 0x8C), *(u32 *)(temp_r3_3 + 0x10));
-    temp_r26 = temp_r3_3 + 0x14; var_r31 = temp_r26; var_r25 = 1; var_r24 = 0;
+    temp_r26 = temp_r3_3 + 0x14; var_r31 = temp_r26; found = 1; var_r24 = 0;
     goto loop_37_test;
 loop_37:
     if (*(s32 *)(var_r31 + 0x2C) + *(s32 *)(var_r31 + 0x28) <= arg2) {
-        if (verifyResEntryCrc(arg0, var_r24, var_r31, arg1) == 0) { var_r25 = 0; goto loop_37_done; }
+        if (verifyResEntryCrc(arg0, var_r24, var_r31, arg1) == 0) { found = 0; goto loop_37_done; }
     }
     var_r31 += 0x44; var_r24 += 1;
 loop_37_test:
@@ -659,7 +662,7 @@ loop_37_test:
 loop_37_done:
     *(void **)((u8 *)arg0 + 0x60) = temp_r26;
     *(void **)((u8 *)arg0 + 0x64) = temp_r3_3;
-    return var_r25;
+    return found;
 }
 
 #pragma push
