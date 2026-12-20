@@ -425,7 +425,7 @@ void shutdownLocaleData(void) {
 #undef sLocaleData
 }
 
-extern void *lbl_80559AA0;
+extern void *sNumberFormat;
 extern void *lbl_80559AA8;
 extern void boundedSprintf(void *, ...);
 static inline void format_append(char *dstp, int sizep, char *str) {
@@ -472,7 +472,7 @@ void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0)
 {
   if (farg0 == 0)
   {
-    boundedSprintf(arg0, arg1, &lbl_80559AA0, 1, (int) (farg0 * arg2->f2));
+    boundedSprintf(arg0, arg1, &sNumberFormat, 1, (int) (farg0 * arg2->f2));
   }
   else
   {
@@ -798,13 +798,13 @@ void formatTenthsTime(char *out, int size, float seconds) { formatTime(out, size
     }
 }
 
-extern void *lbl_80559AA0;
+extern void *sNumberFormat;
 #pragma scheduling invalid_target
 /* Write the `\x01` control code followed by the decimal `value` into the
  * game-text buffer `dst` (`size` bytes); `\x01` makes the game's text renderer
  * display the number that follows. */
 void writeTextNumber(char *dst, int size, int value) {
-    boundedSprintf(dst, size, &lbl_80559AA0, 1, value);
+    boundedSprintf(dst, size, &sNumberFormat, 1, value);
 }
 #pragma scheduling on
 extern int sOrdinalMessageKeys[];
