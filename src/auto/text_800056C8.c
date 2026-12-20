@@ -1873,7 +1873,7 @@ s32 onArenaUiMessage(void *obj, void *context, s32 message, void *param) {
 }
 
 extern f32 getScreenLayoutBoxRight(void);
-extern f32 fn_80011E60(void);
+extern f32 getScreenLayoutBottom(void);
 extern void drawContinuePromptBacking(f32, f32, f32);
 
 extern f32 lbl_805601A0, lbl_805601A4, lbl_805601A8, lbl_805601AC;
@@ -1903,7 +1903,7 @@ extern "C" void drawContinuePrompt(void *object) {
     if (((ArenaEventMasterUi *)getArenaMaster())->slot68() == 0) return;
     if (((ArenaEventMasterUi *)object)->f12() != 0) return;
     xPos = getScreenLayoutBoxRight() - lbl_805601A0;
-    yPos = lbl_805601A4 + fn_80011E60();
+    yPos = lbl_805601A4 + getScreenLayoutBottom();
     drawContinuePromptBacking(xPos - lbl_805601A8, yPos, lbl_80560130);
     drawScaledText(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
 }

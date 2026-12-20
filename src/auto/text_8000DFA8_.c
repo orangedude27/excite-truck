@@ -726,7 +726,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
  * black shadow. Called from runPendingBannerMessages while an interlude message is pending.
  * The original took a second, unused argument. */
 /* Draws a bottom-screen interlude text banner: a translucent panel with end caps and centred, shadowed text. */ void drawInterludeBanner(const char *text) {
-    extern f32 fn_80011E60(void);
+    extern f32 getScreenLayoutBottom(void);
     extern f32 getHudScreenCenterX(void);
     extern f32 getTextWidth(s32, f32);
     extern f32 getPictureHeight(s32, s32);
@@ -736,7 +736,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
      * the text out centred on the screen's horizontal middle. */
     f32 textScale = INTERLUDE_TEXT_HEIGHT / (f32)fontGlyphHeight(INTERLUDE_FONT);
     f32 centerX = getHudScreenCenterX();
-    f32 baseY = INTERLUDE_BOTTOM_GAP + fn_80011E60();
+    f32 baseY = INTERLUDE_BOTTOM_GAP + getScreenLayoutBottom();
     f32 textWidth = textScale * ((f32 (*)(s32, const char *, f32))getTextWidth)(
         INTERLUDE_FONT, text, ONE_PIXEL);
     f32 left = centerX - (HALF_PIXEL * textWidth);
@@ -2016,7 +2016,7 @@ f32 getScreenLayoutTop(void) {
 
 extern f32 gScreenLayoutBox[];
 /* Bottom edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
-f32 fn_80011E60(void) {
+f32 getScreenLayoutBottom(void) {
     return gScreenLayoutBox[3];
 }
 

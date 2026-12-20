@@ -1072,7 +1072,7 @@ extern void drawPictureAt(void *, s32, f32, f32, f32, f32);
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 extern void queueColoredQuad(s32, f32, f32, f32, f32);
-extern f32 fn_80011E60(void);
+extern f32 getScreenLayoutBottom(void);
 extern f32 getPathProgress(void);
 extern void *getGameStateSub(void);
 extern s32 getRealCarRecordCount();
@@ -1097,7 +1097,7 @@ extern f64 lbl_80560390;
     if (*(s32 *)((u8 *)sRaceState + 0x18) == 1) {
         selected = lbl_805603C0;
     } else {
-        selected = fn_80011E60();
+        selected = getScreenLayoutBottom();
     }
     activeCount = 0;
     queueColoredQuad(0xC80000C8, lbl_805603C4, selected, lbl_805603C8, lbl_805603B4);
