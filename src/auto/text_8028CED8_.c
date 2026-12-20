@@ -51,7 +51,7 @@ void initSkidSystem(void) {
 }
 
 /* Reset the skid system's per-entry items and global records, but only while it is active. */
-void resetSkidSystemIfActive(void) {
+/* Reset the skid system only while it is active. */ void resetSkidSystemIfActive(void) {
 #define SkidSystem_Reset  resetSkidSystem
     if (sSkidSystemActive != 0) {
         SkidSystem_Reset();
