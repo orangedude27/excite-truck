@@ -52,7 +52,7 @@ __declspec(section ".sdata") extern char sGartSectionName[];
 }
 extern "C" f32 sScreenOriginX;
 extern "C" f32 sScreenOriginY;
-extern "C" f32 lbl_805615E0;
+extern "C" f32 sLegacyTextScreenXOffset;
 extern "C" f32 sTextJustifyRightLimit;
 extern "C" f32 sTextJustifyLeftLimit;
 extern "C" f32 sTextJustifySlide;
@@ -297,9 +297,9 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
 #pragma dont_inline reset
 
 extern "C" f32 legacyTextScreenX(f32 x) {
-    /* Converts a layout X coordinate to screen space for legacy-version text entries by adding the 320-unit screen width (lbl_805615E0); paired with legacyTextScreenY for Y. */
-    extern f32 lbl_805615E0;
-#define SCREEN_WIDTH lbl_805615E0
+    /* Converts a layout X coordinate to screen space for legacy-version text entries by adding the 320-unit screen width (sLegacyTextScreenXOffset); paired with legacyTextScreenY for Y. */
+    extern f32 sLegacyTextScreenXOffset;
+#define SCREEN_WIDTH sLegacyTextScreenXOffset
     return SCREEN_WIDTH + x;
 #undef SCREEN_WIDTH
 }
@@ -361,7 +361,7 @@ extern "C" f32 legacyTextScreenY(f32 y) {
 #pragma dont_inline reset
 #pragma pop
 
-extern "C" f32 lbl_805615E0;
+extern "C" f32 sLegacyTextScreenXOffset;
 extern "C" s32 keyWid;
 extern "C" s32 keyHit;
 extern "C" s32 keyU0;
