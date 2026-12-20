@@ -3334,7 +3334,7 @@ void menuActivate(f32 arg0)
     }
 }
 
-void fn_801C96E4(void) {
+void updateTimelinePage(void) {
     /* Set the entry-list page to the selected timeline entry divided by ten. */
     sTimelinePage = sTimelineSelection / 10;
 }
@@ -4045,7 +4045,7 @@ void fastForwardTime(void);
 #define save_interlude    saveInterludeTableFile  /* writes the timeline table to a file */
 #define fast_forward_time fastForwardTime  /* ticks the game on by 0.1 s */
 #define menu_move         menuMove  /* steps the menu item selection, wrapping */
-#define timeline_page     fn_801C96E4  /* entry list page = selection / 10 */
+#define timeline_page     updateTimelinePage  /* entry list page = selection / 10 */
 #define menu_activate     menuActivate  /* runs the selected menu entry */
 /* Key handler of the debug interlude overlay.  `key` is a debug keyboard code: a
  * typed character, or one of the cursor/Enter messages above 0x100.  While a
