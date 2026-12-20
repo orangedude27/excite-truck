@@ -4378,7 +4378,7 @@ void stepTriggerActionSequence(void *eventPtr) {
 }
 
 #pragma cplusplus on
-extern "C" void dispatchVirtual0x34OnTriggerASE(void *obj) {
+/* Virtual-dispatch thunk in vtable_Trigger_ASE slot +0x30: jumps to slot 13 at vtable +0x34 (rearmTimedEffectToReady next door). */ extern "C" void dispatchVirtual0x34OnTriggerASE(void *trigger) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -4394,7 +4394,7 @@ extern "C" void dispatchVirtual0x34OnTriggerASE(void *obj) {
         virtual void f11();
     };
     /* Virtual-dispatch thunk: invoke the 12th virtual method (vtable +0x34). */
-    ((Dummy *)obj)->f11();
+    ((Dummy *)trigger)->f11();
 }
 #pragma cplusplus reset
 
