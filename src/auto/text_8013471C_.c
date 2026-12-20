@@ -704,7 +704,7 @@ void fn_80135198(void) {
 }
 
 #pragma scheduling invalid_target
-int fn_8013519C(void) {
+int panicIdriverSetCarNotOverridden(void) {
 #define kSetCarNotOverriddenMsg strIdriverSetCarNotOverridden
     /* Panic with the message that the idriver SetCar callback is not overridden. */
     return Abend_Panic(kSetCarNotOverriddenMsg);
