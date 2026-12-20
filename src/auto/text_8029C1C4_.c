@@ -967,13 +967,13 @@ extern unsigned char lbl_80349780[];
 }
 
 extern int randomIntBetween(int, int);
-extern void fn_8029DF64(void *, int, int, float);
+extern void addWaterRippleAt(void *, int, int, float);
 extern void fn_8029DDB8(void *);
 #pragma push
 #pragma processor 750
 /* Step one water pool: advance its disturbance timer, spawn a random ripple when it crosses 1.0, then run the wave simulation. */ void WaterPool_Step(int waterPool) {
     extern float randFloatBetween(float, float);
-    extern void fn_8029DF64(void *, int, int, float);
+    extern void addWaterRippleAt(void *, int, int, float);
     float rippleStrength;
     int rippleRow;
     char *pool = (char *)waterPool;
@@ -983,7 +983,7 @@ extern void fn_8029DDB8(void *);
         float range = *(float *)(pool + 0x28);
         rippleStrength = randFloatBetween(-range, range);
         rippleRow = randomIntBetween(1, *(int *)(pool + 0x10) - 2);
-        fn_8029DF64(pool, randomIntBetween(1, *(int *)(pool + 0xC) - 2), rippleRow, rippleStrength);
+        addWaterRippleAt(pool, randomIntBetween(1, *(int *)(pool + 0xC) - 2), rippleRow, rippleStrength);
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24) - 1.0f;
     } else {
         *(float *)(pool + 0x34) += *(float *)(pool + 0x24);
@@ -1318,7 +1318,7 @@ extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
 #pragma push
 #pragma scheduling 603
-void fn_8029DF64(void *arg0, int x, int y, float delta)
+void addWaterRippleAt(void *arg0, int x, int y, float delta)
 {
     int stride = *(int *)((char *)arg0 + 0xC);
     short *data = *(short **)((char *)arg0 + 0x4);
