@@ -580,7 +580,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
     #undef kHalf
 }
 #pragma pop
-extern "C" void fn_80199870(void* car, u32 key = 0) {
+extern "C" void updateTruckWallContact(void* car, u32 key = 0) {
     /* Forward a car to fn_801A5C4C only when its +0x10 tag is 'PCAR' (0x50434152) or 'ACAR' (0x41434152). */
     u32 tag = *(u32*)((u8*)car + 0x10);
     if ((u32)(tag - 0x50430000) == 0x4152 ||
@@ -686,7 +686,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
   temp_r28 = *((void **) (((u8 *) arg1) + 4));
   if (temp_r26 == 0x3EA)
   {
-    fn_80199870(temp_r29);
+    updateTruckWallContact(temp_r29);
     return;
   }
   if (temp_r26 >= 0x3E8)
