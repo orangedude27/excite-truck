@@ -802,13 +802,12 @@ extern "C" s32 fn_80212338(void) { return 0; }
 
 #define releaseHandle  fn_8022E4BC
 #define destroyLayout  unloadLayout
-#define isDollarTagged fn_80211678
 
 #pragma dont_inline on
 /* Tear down a layout builder: release its secondary handle (+0x10), then release or destroy its loaded layout depending on the '$' tag, and clear the field. */ extern "C" void destroyLayoutBuilder(void *__restrict builder) {
     /* Tear down a layout builder: release its secondary handle (+0x10), then,
-     * if it holds source data, either release the node handle (+0x0C) or destroy
-     * the loaded layout when that data is '$'-tagged, and clear the field. */
+       * if it holds source data, either release the node handle (+0x0C) or destroy
+       * the loaded layout when that data is '$'-tagged, and clear the field. */
     s32 secondaryHandle = *(s32 *)((char *)builder + 0x10);
     s32 *fields = (s32 *)builder;
     if (secondaryHandle != 0) {
@@ -816,7 +815,7 @@ extern "C" s32 fn_80212338(void) { return 0; }
         fields[4] = 0;
     }
     if ((u8 *)fields[0] != 0) {
-        if (isDollarTagged((u8 *)fields[0]) == 0) {
+        if (fn_80211678((u8 *)fields[0]) == 0) {
             releaseHandle(fields[3]);
         } else {
             destroyLayout(fields[3]);
