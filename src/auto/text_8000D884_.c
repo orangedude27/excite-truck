@@ -165,7 +165,7 @@ check:
 }
 
 /* Mark the currently selected IdentInfo slot as active (state 2). */
-void activateSelectedIdentSlot(void) {
+/* Mark the currently selected IdentInfo slot as active (state 2 at offset 4 of its 0x18-byte entry). */ void activateSelectedIdentSlot(void) {
     int *currentSlot;
     currentSlot = (int *)((char *)identSlots + *identSlots * 0x18);
     currentSlot[1] = 2;
