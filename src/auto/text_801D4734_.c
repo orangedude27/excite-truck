@@ -4137,9 +4137,9 @@ void fn_801D8C18(void) {
 }
 
 extern float sHalfFloat;
-extern void fn_801E1F78(void);
+extern void forceWeatherRefresh(void);
 extern float sHalfFloat; /* 0.5f: the round-to-nearest offset */
-extern void fn_801E1F78(void); /* sets gForceWeather */
+extern void forceWeatherRefresh(void); /* sets gForceWeather */
 #pragma scheduling invalid_target
 /* Lightning_ASE level watcher: divide value by the step size kept at +0x14,
  * round the quotient to the nearest integer (add 0.5f, or subtract it when
@@ -4157,7 +4157,7 @@ extern void fn_801E1F78(void); /* sets gForceWeather */
     }
     level = (int)rounded;
     if (level != *(int *)((char *)lightning + 0x18)) { /* cached level */
-        fn_801E1F78(); /* gForceWeather = 1 */
+        forceWeatherRefresh(); /* gForceWeather = 1 */
         *(int *)((char *)lightning + 0x18) = level;
     }
 }

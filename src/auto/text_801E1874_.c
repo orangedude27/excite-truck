@@ -344,7 +344,7 @@ extern int randomInt(int, int);
 extern float randFloatInRange(int, float, float);
 /* Request an immediate weather change: stepWeatherSounds clears this flag on its next
  * update and picks a new weather mode without waiting for the usual conditions. */
-void fn_801E1F78(void) {
+void forceWeatherRefresh(void) {
     gForceWeather = 1;
 }
 typedef struct { int pad0; float x; float y; float z; char pad10[4]; void *p14; void *p18; } Obj;
