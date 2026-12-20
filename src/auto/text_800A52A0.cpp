@@ -1862,8 +1862,8 @@ extern "C" void recordRequestResult(void *request, s32 result) {
 }
 
 extern "C" s32 copyDriverInfoRecord(s32, void *);
+/* Return the device's result/parsed-value word at +0x14 (the field recordRequestResult writes). */
 extern "C" s32 getDeviceValue(void *device) {
-    /* Return the device's result/parsed-value word at +0x14 (the field recordRequestResult writes). */
     return (*(s32 *)((u8 *)device + 0x14));
 }
 
