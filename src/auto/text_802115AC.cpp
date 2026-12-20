@@ -3070,7 +3070,7 @@ extern "C" void updateUiAnimationClock(s32);
 }
 
 /* Set the active window's menu index from this widget's flag at +0x18: 1 when the flag is clear, 0 when set. */
-extern "C" void setMenuIndexFromWidgetFlag(void *widget) {
+/* Set the active window's menu index from this widget's flag at +0x18: 1 when the flag is clear, 0 when set. */ extern "C" void setMenuIndexFromWidgetFlag(void *widget) {
     setActiveWindowMenuIndex(*(u8 *)((char *)widget + 0x18) == 0);
 }
 
