@@ -58,7 +58,7 @@ extern void boundedSprintf(void*, s32, void*, ...);
 extern s32 mrModelCreateFromPath(void*, s32, s32);
 extern void Abend_Log(void*, ...);
 extern s32 buildModelEntryPool(void*);
-extern void fn_8016AC18(u8*);
+extern void initModelEntryElement(u8*);
 s32 buildCoursePathGraph(s32);
 extern char lbl_80330510[];
 extern char lbl_803304F8[];
@@ -303,11 +303,11 @@ void fn_8016A438(void)
   register char *rec;
   register s32 offset;
   register s32 index;
-  register f32 c78;
+  f32 c78;
   f32 c70 = lbl_80561970;
   f32 c60 = lbl_80561960;
-  register f32 c74 = lbl_80561974;
-  register f32 now;
+  f32 c74 = lbl_80561974;
+  f32 now;
   f32 t;
   f32 scale;
   f32 c7c = lbl_8056197C;
@@ -337,7 +337,8 @@ void fn_8016A438(void)
       if (scale > c78)
       {
         DrawList_setAlpha((float) scale);
-        blk = *((Blk8016A438 *) (rec + 0xC));
+        *((Mat9_8016A438 *) blk.f) = *((Mat9_8016A438 *) (rec + 0xC));
+        *((Vec3_8016A438 *) blk.w) = *((Vec3_8016A438 *) (rec + 0x30));
         blk.f[0] *= scale;
         blk.f[1] *= scale;
         blk.f[2] *= scale;
@@ -492,7 +493,7 @@ extern "C" s32 buildModelEntryPool(void* alarm) {
         gModelEntryPool.limit = 0;
     }
     gModelEntryPool.cap = 5;
-    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &lbl_80330528), fn_8016AC18, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
+    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &lbl_80330528), initModelEntryElement, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
     gModelEntryPool.data = gModelEntryPool.ptr10;
     gModelEntryPool.limit = gModelEntryPool.cap;
     gModelEntryPool.count = 0;
@@ -536,7 +537,7 @@ extern "C" s32 buildModelEntryPool(void* alarm) {
 }
 #pragma cplusplus off
 /* Pool element init callback: clear the byte flag at +0 of a 0x28-byte entry. */
-void fn_8016AC18(u8* entry) { *entry = 0; }
+void initModelEntryElement(u8* entry) { *entry = 0; }
 
 /* Destroy/cleanup helper: if the object is live, release its owned resource at +0x20 and mark it dead, then optionally free the object. */
 /* Destroy a model-instance pool element: release its owned MRModel at +0x20 if live, clear the live flag, and free the element when deleteFlag > 0. */ /* Destroy a model instance element: release its owned MRModel (+0x20) and clear its live flag if live; if shouldDelete > 0, free the element to memory ring 3 (fn_80128668). Returns self. */ void* destroyModelInstanceElement(void* element, s32 deleteFlag) {
