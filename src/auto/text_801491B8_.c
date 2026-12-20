@@ -1299,7 +1299,7 @@ extern "C" void showPaneText(void *textPane, const char *textKey) {
     drawEntryText();
 }
 #pragma cplusplus reset
-f32 copyPoint2D(f32 *dst, const f32 *src) {
+/* Copy a 2D point (x, y) from src to dst and return its x component. */ f32 copyPoint2D(f32 *dst, const f32 *src) {
     /* Copy a 2D point (x, y) from src to dst and return its x component. */
     f32 x = src[0];
     f32 y = src[1];
