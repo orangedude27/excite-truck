@@ -701,7 +701,7 @@ void formatTime(char *out, int size, int level, float t);
  * convenience wrapper that calls the general time formatter at level 3. */
 void formatTenthsTime(char *out, int size, float seconds) { formatTime(out, size, 3, seconds); }
 
-void formatTime(char *out, int size, int level, float seconds) {
+/* Format `seconds` into `out` at precision `level` (0=hours..4=hundredths), localizing separators via sTimeSepTable; the invalid-time sentinel prints the localized empty string. */ void formatTime(char *out, int size, int level, float seconds) {
     char buf[100];
     char hoursStr[12];
     char minsStr[12];
