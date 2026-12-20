@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern f32 lbl_80563E20;
+extern f32 sdata2Zero;
 extern f32 lbl_80563E24;
 extern f32 floatEpsilonConst;
 extern f32 lbl_80563E28;
@@ -14,7 +14,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
     float sum = m[0][0] + m[1][1] + m[2][2];
     float sn, inv;
     int i, j, k;
-    if (sum > lbl_80563E20) {
+    if (sum > sdata2Zero) {
         sn = (float)mslSqrt(lbl_80563E24 + sum);
         inv = lbl_80563E28 / sn;
         q[3] = lbl_80563E28 * sn;
@@ -97,7 +97,7 @@ void buildLookAtMatrixCore(f32* arg0, f32* __restrict arg1, f32* __restrict arg2
 
     arg0[9] = px;
     matrix[0] = one;
-    zero = lbl_80563E20;
+    zero = sdata2Zero;
     matrix[1] = zero;
     matrix[2] = zero;
     matrix[3] = zero;
