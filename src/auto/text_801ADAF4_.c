@@ -150,10 +150,10 @@ void fn_801ADB2C(void *subObject) {
     fn_801ADA94((void **)((u8 *)subObject - 0x23C));
 }
 
-extern void fn_801ADA9C(void **);
-/* Forwards to fn_801ADA9C, which notifies the interface object held at +0x240; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
+extern void setDynoAttrUnknown(void **);
+/* Forwards to setDynoAttrUnknown, which notifies the interface object held at +0x240; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
 void fn_801ADB34(void *subObject) {
-    fn_801ADA9C((void **)((u8 *)subObject - 0x23C));
+    setDynoAttrUnknown((void **)((u8 *)subObject - 0x23C));
 }
 
 extern void fn_801ADAB8(void **);

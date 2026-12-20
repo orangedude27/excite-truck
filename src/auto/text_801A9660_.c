@@ -2303,7 +2303,7 @@ typedef void (*Fn801ADA9C)(void *, void *, void *);
 extern unsigned char sDynoAttrKey;
 extern unsigned char sDynoAttrUnknown;
 #pragma cplusplus on
-extern "C" void fn_801ADA9C(void *owner) {
+extern "C" void setDynoAttrUnknown(void *owner) {
     /* Invoke the two-string virtual method v4 (vtable slot 0x18) on the interface object held at +0x240, passing "dyno" and "unknown". */
     Dummy_801ADA9C *iface = *(Dummy_801ADA9C **)((char *)owner + 0x240);
     iface->v4(&sDynoAttrKey, &sDynoAttrUnknown);
