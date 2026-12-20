@@ -2442,7 +2442,7 @@ extern "C" s32 fn_80148248(void) {
     return 0;
 }
 
-extern "C" void adapterForwardsToOwner(void *params) {
+/* Adapter virtual that tail-forwards to slot 8 (offset 0x28) of the owner interface vtable stored at +4 of the adapter object. */ extern "C" void adapterForwardsToOwner(void *params) {
     /* Calls virtual slot 8 (offset 0x28) of the interface vtable stored at +4 of this params object. */
     struct VTable {
         virtual void f0();
