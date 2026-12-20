@@ -810,7 +810,7 @@ extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
 }
 #pragma scheduling on
 #pragma cplusplus off
-s32 isInterludeOverlayMessageConsumer(void) {
+/* No-op handler stub: always reports success (zero), like the adjacent ARCClose stub. */ s32 isInterludeOverlayMessageConsumer(void) {
     /* InterludeOverlay's message-consumer hook (vtable slot 0x30): it never consumes a HUD message. */
     return 0;
 }
