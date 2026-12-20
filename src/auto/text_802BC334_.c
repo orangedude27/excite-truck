@@ -373,9 +373,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   value = addTreeToClass(((char *) arg0) + 0xC, arg2->val28);
   if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
   {
-    float temp;
-    temp = *((volatile float *) (((char *) arg1) + 0x10));
-    scale = temp;
+    scale = *((volatile float *) (((char *) arg1) + 0x10));
     result = createStaticObjectInstance(createTreeVolumeTube(&arg2->curve, arg2->type2c, scale), sp28, value);
     *((void **) (((char *) arg0) + 0x3C)) = result;
     flag = *((volatile unsigned char *) (&arg2->flag30));
@@ -397,9 +395,9 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
       w1 = arg2->curve.w1;
       w2 = arg2->curve.w2;
       w3 = arg2->curve.w3;
-      w0 = arg2->curve.w0;
-      scale = *((volatile float *) (((char *) arg1) + 0x10));
       w5 = arg2->curve.w5;
+      scale = *((volatile float *) (((char *) arg1) + 0x10));
+      w0 = arg2->curve.w0;
       curveData.w0 = w0;
       curveData.w1 = w1;
       curveData.w2 = w2;
@@ -1389,10 +1387,10 @@ extern float lbl_80564D18;
 void setPooledObjectFlag(void *, int);
 /* If the owner back-pointer stored 8 bytes before `node` is non-null, set the
  * owner's +0xC byte field to `value` via setPooledObjectFlag. */
-void setOwnerFlag(void *node, int value) {
-    node = *(void **)((char *)node - 8);
-    if (node != 0) {
-        setPooledObjectFlag(node, value);
+/* Sets the flag byte on the owning object (back-pointer 8 bytes before the node) if it exists, via setPooledObjectFlag. */ void setOwnerFlag(void *owner, int value) {
+    owner = *(void **)((char *)owner - 8);
+    if (owner != 0) {
+        setPooledObjectFlag(owner, value);
     }
 }
 
