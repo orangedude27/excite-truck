@@ -1463,7 +1463,7 @@ extern float fabsf(float);
 }
 
 /* Returns nonzero when the id stored at entryId matches id. */
-int fn_8014C964(int *entryId, int id) {
+int idMatchesEntry(int *entryId, int id) {
     return *entryId == id;
 }
 
@@ -1610,7 +1610,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 if (src != 0) {
                     copyDrawRectDescriptor(&r120, src);
                     r120.x = r120.x - r120.w * f26 - f25 * r120.w * f26;
-                    if (fn_8014C964(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0((void *)fn_8014C9CC(it))) != 0 && shown[k] == 0) {
+                    if (idMatchesEntry(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0((void *)fn_8014C9CC(it))) != 0 && shown[k] == 0) {
                         Text *t;
                         boundedSprintf(name60, 0x20, strings + 0x1e0, slot->num);
                         t = (Text *)mgr->text(name60);
@@ -1702,7 +1702,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     f24 = remapRange(lbl_80561648, lbl_80561658, lbl_80561648, sOneScale, f25);
                     found = 0;
                     for (k = 0; k < 6; k++) {
-                        if (fn_8014C964(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0(p8)) != 0) {
+                        if (idMatchesEntry(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0(p8)) != 0) {
                             ((int (*)(char *, const char *, ...))sprintf)(name100, lbl_80559F10, ((Slot *)lbl_802F9410)[k].num);
                             found = (Rect *)mgr->rect(name100);
                             break;
