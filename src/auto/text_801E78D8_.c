@@ -234,7 +234,7 @@ void fn_801E7C1C(long sceneData) {
     extern void destroyCarInfo(void);
     extern void deactivateView(void);
     extern void fn_801FFB70(void);
-    extern void fn_801EFF70(void);
+    extern void shutdownWheelMods(void);
     extern void releaseCachedResources(void);
     extern void mrModelClearNameOverrides(void);
     extern void releaseTrackGrf(void);
@@ -305,7 +305,7 @@ void fn_801E7C1C(long sceneData) {
     destroyCarInfo();
     deactivateView();
     fn_801FFB70();
-    fn_801EFF70();
+    shutdownWheelMods();
     releaseCachedResources();
     mrModelClearNameOverrides();
     releaseTrackGrf();

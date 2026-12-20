@@ -1236,8 +1236,6 @@ extern "C" int isResourceRegistered(void *);
 extern "C" void Abend_Log(void *, ...);
 extern "C" void fn_8025539C(void *, s32);
 void fn_8025539C(void *arg0, s32 arg1) {
-char *__repair_addr;
-
     extern float lbl_80563A04;
     extern float lbl_80563A5C;
     struct Factory {
@@ -1293,9 +1291,7 @@ char *__repair_addr;
             initial.y = lbl_80563A04;
             initial.z = lbl_80563A04;
             inputPtr = &input.x;
-__repair_addr = (char *)((char *)arg0 + 0xEC);
-
-            *(float *)(__repair_addr) = lbl_80563A5C;
+            *(float *)((char *)arg0 + 0xEC) = lbl_80563A5C;
             ((int *)&input)[0] = ((int *)&initial)[0];
             ((int *)&input)[1] = ((int *)&initial)[1];
             ((int *)&input)[2] = ((int *)&initial)[2];
@@ -1307,8 +1303,9 @@ __repair_addr = (char *)((char *)arg0 + 0xEC);
             *(float *)((char *)arg0 + 0xF8) = output[2];
             arg1 = (s32)((Query *)result)->find(lbl_8055C198);
             if (arg1 != 0) {
+                value = ((Query *)(void *)arg1)->value(lbl_8055C1A0, lbl_80563A04);
                 stats = (float *)(strings + 0xD0);
-                stats[1] = ((Query *)(void *)arg1)->value(lbl_8055C1A0, lbl_80563A04);
+                stats[1] = value;
                 stats[2] = ((Query *)(void *)arg1)->value(strings + 0x150, lbl_80563A04);
                 stats[4] = ((Query *)(void *)arg1)->value(lbl_8055C1A8, lbl_80563A04);
                 stats[5] = ((Query *)(void *)arg1)->value(strings + 0x15C, lbl_80563A04);
@@ -1355,7 +1352,7 @@ void shutdownUiResources(void) {
     extern void runUIFallbackCleanup(void);
     extern void shutdownUiCameras(void);
     extern void shutdownUiStunPartEffect(void);
-    extern void fn_801EFF70(void);
+    extern void shutdownWheelMods(void);
     extern void releaseCachedResources(void);
     extern void mrModelClearNameOverrides(void);
     if (sCurrentUiView != 0) {
@@ -1363,7 +1360,7 @@ void shutdownUiResources(void) {
         shutdownUiCameras();
     }
     shutdownUiStunPartEffect();
-    fn_801EFF70();
+    shutdownWheelMods();
     releaseCachedResources();
     mrModelClearNameOverrides();
 }

@@ -52,7 +52,7 @@ void fn_801EFF4C(void *alarm) {
 
 /* Shutdown alarm: reports any leftover entries (assertWheelModsReleased), then frees
  * resources and clears the global pools (freeWheelMods). */
-void fn_801EFF70(void* alarm) {
+void shutdownWheelMods(void* alarm) {
     freeWheelMods(assertWheelModsReleased(alarm));
 }
 
