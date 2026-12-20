@@ -7031,6 +7031,7 @@ extern "C" s32 Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundAr
 extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *);
 extern "C" void fn_800F83C8(void *, void *, u32);
 extern "C" s32 fn_800F6C7C(void *, s32, void *, s32);
+extern "C" s32 LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(void *, s32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void fn_800CEF60(void *object, void *archive, s32 enable) {
