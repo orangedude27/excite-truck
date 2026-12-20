@@ -10871,7 +10871,7 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
 }
 #pragma pop
 extern "C" void MRModel_SetInstanceTransform(s32, void *);
-extern "C" void drawModelIfPresent(void *object) {
+/* Submit this object's model (handle at +4) for drawing with its embedded transform at +8; -1 means no model */ extern "C" void drawModelIfPresent(void *object) {
     /* Submit this object's model (handle at +4) for drawing with its embedded transform at +8; -1 means no model. */
     s32 modelHandle = *(s32 *)((u8 *)object + 4);
     if (modelHandle == -1) {
