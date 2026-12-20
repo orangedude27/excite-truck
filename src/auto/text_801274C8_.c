@@ -53,7 +53,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern u64 lbl_8055DF28;
 extern s32 lbl_8055DF28_unused;
 extern s32 lbl_8055DF2C;
-extern s32 lbl_8055DF30;
+extern s32 soundFrameCounter;
 extern s32 Profiler_MarkActiveChannels(void);
 extern void fn_8012766C(void);
 extern u32 gProfilerFrameCount;
@@ -88,7 +88,7 @@ extern u64 KERNEL_GetTimeUs(void);
     addBgCallback(Profiler_Update, gProfilerTaskName);
     lbl_8055DF1C = 0;
     *(u32 *)&gProfilerTotalUs = 0;
-    lbl_8055DF30 = 0;
+    soundFrameCounter = 0;
     gProfilerFrameCount = 0;
     return 1;
 }
@@ -181,7 +181,7 @@ void fn_8012766C(void) {
 
     gProfilerTotalUs = 0;
     r5 = base + 0x490;
-    lbl_8055DF30 = 0;
+    soundFrameCounter = 0;
     gProfilerFrameCount = 0;
     lbl_8055DF28 = 0;
     lbl_8055DF38 = 0;
@@ -258,9 +258,9 @@ void heapNoopHook(void) {
     refreshProfilerTime();
 }
 
-/* Increment the global sound-system counter lbl_8055DF30. */
+/* Increment the global sound-system counter soundFrameCounter. */
 void fn_801279D0(void) {
-    lbl_8055DF30 += 1;
+    soundFrameCounter += 1;
 }
 extern u32 lbl_8055DF1C;
 extern s32 gProfilerTraceCount;
