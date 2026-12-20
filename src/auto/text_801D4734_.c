@@ -2779,12 +2779,12 @@ int fn_801D77B8(int object) {
 }
 
 /* Clamps the object's word at +0x8 to 1 if it is nonzero (leaves 0 alone), then returns the object. */
-int clampObstacleAseFlagToReady(int object) {
-    if (((int *)object)[2] == 0) {
-        return object;
+/* Clamps the Obstacle_ASE object's +0x8 flag to 1 when nonzero (leaves 0 alone), then returns the object. */ int clampObstacleAseFlagToReady(int obstacle) {
+    if (((int *)obstacle)[2] == 0) {
+        return obstacle;
     }
-    ((int *)object)[2] = 1;
-    return object;
+    ((int *)obstacle)[2] = 1;
+    return obstacle;
 }
 
 #pragma cplusplus on
