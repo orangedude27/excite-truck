@@ -7625,7 +7625,7 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
  * __WPADiManageHandlerStack (top-down, so the fiber starts at its top).  The
  * alarm and its argument are handed to the fiber, which ignores them.
  */
-void fn_8005E8C0(OSAlarm* pAlarm, OSContext* pContext)
+void wpadManageAlarm(OSAlarm* pAlarm, OSContext* pContext)
 {
 	OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, fn_8005E298,
 	                __WPADiManageHandlerStack + sizeof(__WPADiManageHandlerStack));
