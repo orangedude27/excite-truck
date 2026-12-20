@@ -1355,7 +1355,7 @@ extern const char lbl_802FDAD8[];
  * base address (the first field of the descriptor pointed to by gStatArchiveDesc),
  * turning an in-memory archive pointer back into a relative offset before it is
  * written to the memory card. Inverse of statOffsetToArchivePointer. */
-s32 statPointerToArchiveOffset(s32 pointer) {
+/* Un-relocate a saved record pointer: subtract the statistics archive's base address, giving a memory-card relative offset. */ s32 statPointerToArchiveOffset(s32 pointer) {
     return pointer - *gStatArchiveDesc;
 }
 
