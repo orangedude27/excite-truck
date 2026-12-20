@@ -8,7 +8,7 @@ extern int fn_802B1B08(void *);
 extern int fn_802B1B10(int *);
 extern int isTextureSlotEmpty(int *);
 extern int getPointRecordEntry(int *, int);
-extern int fn_802B1B38(void *);
+extern int getObjectRecordCount(void *);
 extern int getObjectRecordEntry(int *, int);
 extern int fn_802B1B50(int *, int);
 extern void queueBillboardPoints(void *);
@@ -736,7 +736,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                 bindTextureSlotToUnit(*(int *)(fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 0x7C), 1);
                 bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 2);
             } else {
-                for (objEntryIndex = 0; objEntryIndex < fn_802B1B38((void *)objEntry); objEntryIndex++) {
+                for (objEntryIndex = 0; objEntryIndex < getObjectRecordCount((void *)objEntry); objEntryIndex++) {
                     bindTextureSlotToUnit(*(int *)getObjectRecordEntry((int *)objEntry, objEntryIndex), objEntryIndex + 1);
                 }
                 bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 3);
@@ -761,7 +761,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                 bindTextureSlotToUnit(-1, 1);
                 bindTextureSlotToUnit(-1, 2);
             } else {
-                for (cacheBase = 0; cacheBase < fn_802B1B38((void *)objEntry); cacheBase++) {
+                for (cacheBase = 0; cacheBase < getObjectRecordCount((void *)objEntry); cacheBase++) {
                     bindTextureSlotToUnit(-1, cacheBase + 1);
                 }
                 bindTextureSlotToUnit(-1, 3);
@@ -941,7 +941,7 @@ int getPointRecordEntry(int *basePtr, int index) {
 }
 
 /* Return the element count held in the second word (+4) of this object-record table header. */
-int fn_802B1B38(void *header) {
+int getObjectRecordCount(void *header) {
     return ((int *)header)[1];
 }
 
