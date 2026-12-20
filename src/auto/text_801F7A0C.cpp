@@ -3018,10 +3018,10 @@ branchB:
     }
 }
 
-extern "C" void prependNodeToList(void **list, void *node) {
+/* Prepend node to the linked list: store the old head at offset 0x44 of node, then make node the head. */ extern "C" void prependNodeToList(void **headPtr, void *node) {
     /* Prepend node to the linked list: store the old head at offset 0x44 of node, then make node the head. */
-    *(void **)((u8 *)node + 0x44) = *list;
-    *list = node;
+    *(void **)((u8 *)node + 0x44) = *headPtr;
+    *headPtr = node;
 }
 
 /* Default node callback installed at +0x38: returns the constant mask -0xF when no dynamic visibility callback is selected. */
