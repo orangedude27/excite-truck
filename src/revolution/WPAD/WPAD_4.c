@@ -6432,7 +6432,7 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
         u8 _head[0xA0];
         u8 rxBufs[2][RX_BUFFER_SIZE]; /* 0xA0 */
         u8 _gap160[0x780 - 0x160];
-        u32 UNK_0x780;                /* 0x780 */
+        u32 extReportEnabled;         /* 0x780 */
         u8 _gap784[0x788 - 0x784];
         u32 extDisconnected;          /* 0x788 */
         u8 _gap78C[0x7C2 - 0x78C];
@@ -6442,11 +6442,11 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
         s32 status;                   /* 0x7FC */
         u8 _gap800;
         u8 extType;                   /* 0x801 */
-        u8 UNK_0x802;                 /* 0x802 */
+        u8 clReportFormat;            /* 0x802 Classic report variant 1/2/3 */
         u8 _gap803[0x806 - 0x803];
         u8 rxBufIndex;                /* 0x806 */
         u8 _gap807[0x851 - 0x807];
-        u8 UNK_0x851;                 /* 0x851 */
+        u8 calibCaptured;             /* 0x851 set once the first report's calibration centers are stored */
     } CBView;
 
     CBView* cb;
@@ -6475,7 +6475,7 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
     cb->extDisconnected = (data[1] >> 7) & 1;
     memcpy(gWPADRawExtScratch, data + 3, 8);
     WPADiDecode(chan, data + 3, 8, 0);
-    if (cb->UNK_0x780 != 0) {
+    if (cb->extReportEnabled != 0) {
         if (cb->extType == 1) {
             fs = (WPADFSStatus*)cb->rxBufs[cb->rxBufIndex];
             fs->fsStickX = data[3];
@@ -6484,8 +6484,8 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
             fs->fsAccY = (s16)((s16)((s16)((s16)(data[6] << 2) & ~3) | ((s16)(data[8] >> 4) & 3)) - *(s16*)((u8*)cb + 0x7d0));
             fs->fsAccZ = (s16)((s16)((s16)((s16)(data[7] << 2) & ~3) | (data[8] >> 6)) - *(s16*)((u8*)cb + 0x7d2));
             fs->button |= ((~data[8]) & 3) << 13;
-            if (cb->UNK_0x851 == 0) {
-                cb->UNK_0x851 = 1;
+            if (cb->calibCaptured == 0) {
+                cb->calibCaptured = 1;
                 cb->extCalib.fs.stickXCenter = fs->fsStickX;
                 cb->extCalib.fs.stickYCenter = fs->fsStickY;
             }
@@ -6498,7 +6498,7 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
             else if (y > 127) fs->fsStickY = 127;
             else fs->fsStickY = y;
         } else if (cb->extType == 2) {
-            switch (cb->UNK_0x802) {
+            switch (cb->clReportFormat) {
             case 1:
                 cl = (WPADCLStatus*)cb->rxBufs[cb->rxBufIndex];
                 cl->clLStickX = (data[3] & 63) << 4;
@@ -6542,8 +6542,8 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
                 cl->clButton = ((data[9] << 8) | data[10]) ^ 0xFFFF;
                 break;
             }
-            if (cb->UNK_0x851 == 0) {
-                cb->UNK_0x851 = 1;
+            if (cb->calibCaptured == 0) {
+                cb->calibCaptured = 1;
                 cb->extCalib.cl.lStickXCenter = cl->clLStickX;
                 cb->extCalib.cl.lStickYCenter = cl->clLStickY;
                 cb->extCalib.cl.rStickXCenter = cl->clRStickX;
