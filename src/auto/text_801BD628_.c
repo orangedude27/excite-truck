@@ -826,7 +826,7 @@ void fn_801BF150(void *dst, float x, float y, float z, float w) {
 }
 
 /* Copy a 4-component float vector from src to dst. */
-void copyVector4(float *dst, float *src) {
+/* Copy the four float components of src into dst (Vec4 / 16-byte block copy). */ void copyVector4(float *dst, float *src) {
     float w;
     float z;
     float y;
