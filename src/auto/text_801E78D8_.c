@@ -1056,7 +1056,7 @@ long fn_801E89A4(long playerIndex) {
 
 /* Return flag bit 3 (interior-view enabled) of the player's 0xE0-byte config
    entry at +0x6C (a negative index selects the current player). */
-long isInteriorViewEnabled(long playerIndex) {
+/* Return flag bit 3 (interior-view enabled) of the player's 0xE0-byte config entry at +0x6C; a negative index selects the current player. */ long isInteriorViewEnabled(long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex
 #define sPlayerConfigs     playerFrameData
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
