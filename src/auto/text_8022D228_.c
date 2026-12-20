@@ -567,7 +567,7 @@ extern double fabs(double);
 
 /* Returns nonzero while an int gauge's value has not reached its min (+0x08),
  * i.e. stepping the gauge down would still change the value. */
-int intGaugeCanStepDown(void *gauge) {
+/* Nonzero while the int gauge's value has not reached its min (+0x08), i.e. stepping the gauge down would still change the value. */ int intGaugeCanStepDown(void *gauge) {
     int *valuePtr = *(int **)((char *)gauge + 4);
     return *(int *)((char *)gauge + 8) != *valuePtr;
 }
