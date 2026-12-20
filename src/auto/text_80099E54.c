@@ -28251,7 +28251,7 @@ done:
 /* No-op status hook in the BTE HCI-USB transport shutdown path: always reports
  * success (0). Called from uusb_CloseDeviceCB and the HCISU_H2 close cleanup;
  * its return value is ignored by every caller. */
-u32 uusbCloseNoop(void) {
+/* No-op status hook in the UUSB close paths: always reports success (0), ignored by callers. */ u32 uusbCloseNoop(void) {
     return 0;
 }
 
