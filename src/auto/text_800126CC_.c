@@ -280,7 +280,7 @@ extern "C" char *strstr(const char *, const char *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void fn_8022D0D8(void *arg0, int arg1);
+extern void clearStringList(void *arg0, int arg1);
 extern void appendSuffixToStringList(void *arg0, int arg1, int arg2);
 extern int getLeagueData(int arg0);
 extern int findRaceEventIndex(void *arg0);
@@ -338,7 +338,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
   char *d;
   memset((char *) arg0, 0, 0x84);
   *((int *) ((char *) arg0)) = a1;
-  fn_8022D0D8(spD0, 0x100);
+  clearStringList(spD0, 0x100);
   i = 0;
   do
   {
