@@ -25,8 +25,8 @@ void fn_802114F4(void) {
     struct Object_802114F4 *obj;
     fn_8000D838(lbl_8055EEB0);
     root->a = 0;
-    root->c = 0;
     root->b = 123;
+    root->c = 0;
     root->d = 0;
     root->e = 0;
     lbl_8055EEB8 = 0x7f000000;
