@@ -416,7 +416,6 @@ extern "C" void *fn_8027ED70(void);
 
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 extern "C" void fn_8027EEE4(int arg0) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
