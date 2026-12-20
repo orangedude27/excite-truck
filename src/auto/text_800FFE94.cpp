@@ -788,9 +788,9 @@ extern "C" float fn_801013E4(void* player) {
     return *(float*)((char*)player + 0x24);
 }
 
-extern "C" int isWsdPlayerPaused(void* player) {
+/* Return the WsdPlayer's pause flag (u8 mPauseFlag at +0x20) as bool. */ extern "C" int isWsdPlayerPaused(void* p_player) {
     /* Return the boolean flag stored at offset 0x20 of the sound player. */
-    return *((unsigned char*)player + 0x20) != 0;
+    return *((unsigned char*)p_player + 0x20) != 0;
 }
 
 /* Return whether the WSD player is prepared (byte flag at +0x1E). */
