@@ -9,8 +9,9 @@ extern char lbl_8055D590[4];
 extern void fn_8000D838(void *record);
 #define registerStaticDtor fn_8000D838
 
+/* Startup (.ctors) thunk: chain this translation unit's static-destructor record for exit-time cleanup. */
 void linkTranslationUnitDtorRecord(void) {
-    registerStaticDtor(sStaticDtorRecord);
+    fn_8000D838(lbl_8055D590);
 }
 
 #pragma force_active on
