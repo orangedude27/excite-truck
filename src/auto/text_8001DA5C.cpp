@@ -114,10 +114,10 @@ extern "C" f32 getSinePulse(s32 period) {
     return sFloatHalf + (sFloatHalf * ((f32)sin((f64)((6.2831855f * ((f32)(gFrameCount % period))) / ((f32)period)))));
 }
 #pragma pop
-extern "C" void overlaySinePulse(void) {
+extern "C" f32 overlaySinePulse(void) {
     /* Return the overlay's 0..1 sine pulse (period 64 frames) from the global clock. */
-    extern int getSinePulse(int period);
-    getSinePulse(0x40);
+    extern f32 getSinePulse(int period);
+    return getSinePulse(0x40);
 }
 
 extern "C" void setFloatField(f32* dest, f32 value) {
