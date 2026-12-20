@@ -198,7 +198,7 @@ extern int getLastLayoutName(void);
 extern void loadUiAnimLayoutFile(void*, int);
 extern void setUiAnimeValFileName();
 extern char *uiAnimeQueueTail;
-void fn_80236900(void) {
+void clearUiAnimeDirectionFlag(void) {
     /* Clear the +0x21 direction flag on the current uiAnime tail node. */
 #define sUiAnimeTail uiAnimeQueueTail
     sUiAnimeTail[0x21] = 0;

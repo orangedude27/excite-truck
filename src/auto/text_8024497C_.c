@@ -32,9 +32,9 @@ typedef struct {
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Menu callback: resume the UI animation tail by clearing its suspend flag via
- * fn_80236900 (the argument is ignored); returns 1 to report it was handled. */
+ * clearUiAnimeDirectionFlag (the argument is ignored); returns 1 to report it was handled. */
 s32 fn_8024497C(void *unused) {
-    fn_80236900(unused);
+    clearUiAnimeDirectionFlag(unused);
     return 1;
 }
 

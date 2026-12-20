@@ -545,7 +545,7 @@ extern void fn_8021747C(void *, s32, f32 *, f32);
 extern void updateTimerState(void);
 extern void updateUiAnimationClock(s32);
 extern f32 getFrameDeltaTime(void);
-extern void fn_80236900(void);
+extern void clearUiAnimeDirectionFlag(void);
 extern void fn_802368D0(void);
 extern void exitUiGroup(void *);
 extern void fn_80217478(void *);
@@ -621,7 +621,7 @@ s32 fn_802168F0(void *arg0) {
         }
     }
     getGamePadState();
-    if (lbl_8055EF74 == -1) fn_80236900();
+    if (lbl_8055EF74 == -1) clearUiAnimeDirectionFlag();
     else fn_802368D0();
     fn_8021747C(arg0, 0, sp, lbl_80563458);
     f2 = sp[1] > lbl_80563484 ? sp[1] : lbl_80563484;

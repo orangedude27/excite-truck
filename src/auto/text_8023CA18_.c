@@ -82,8 +82,8 @@ void initSoundOptions(void) {
 }
 
 s32 clearUiAnimFlagCallback(void *unused) {
-    /* Debug-option callback: reset the UI-animation state flag (fn_80236900) and report success. */
-    fn_80236900(unused);
+    /* Debug-option callback: reset the UI-animation state flag (clearUiAnimeDirectionFlag) and report success. */
+    clearUiAnimeDirectionFlag(unused);
     return 1;
 }
 

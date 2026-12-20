@@ -26,9 +26,9 @@ extern s32 lbl_804988B0[];
 #endif
 
 s32 fn_802E8D7C(s32);
-void fn_80236900(void);
+void clearUiAnimeDirectionFlag(void);
 #define setNandSaveInterface fn_802E8D7C
-#define refreshSaveInterface fn_80236900
+#define refreshSaveInterface clearUiAnimeDirectionFlag
 
 #pragma optimization_level 1
 s32 saveInterfaceAcceptsObject(s32 objectIndex) {
