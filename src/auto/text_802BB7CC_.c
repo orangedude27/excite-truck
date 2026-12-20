@@ -336,7 +336,7 @@ extern char kFmtAtCoordSum[];
     #undef sBadWeightFmt
 }
 #pragma pop
-extern int fn_80128690(void);
+extern int isSaveStateClear(void);
 extern void clearHeapVerboseFlag(void);
 extern void setHeapVerboseFlag(void);
 extern int dumpMatMapLayers(void *, int);
@@ -353,7 +353,7 @@ void setupMaterialMapImages(void) {
     register unsigned char checksOff;
 
     verifyMatMapLayerWeights();
-    checksOffBefore = fn_80128690(); /* nonzero when the heap checks are already off */
+    checksOffBefore = isSaveStateClear(); /* nonzero when the heap checks are already off */
     checksOff = (unsigned char)checksOffBefore;
     if (checksOff == 0)
         clearHeapVerboseFlag(); /* turn the heap checks off while dumping */

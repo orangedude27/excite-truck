@@ -1015,7 +1015,7 @@ void fn_802B6AC0(void) {
                 *strchr(entry->name, '.') = 0;
             entry->height = 0;
             entry->width = 0;
-            exists = fn_80128690();
+            exists = isSaveStateClear();
             if ((u8)exists == 0) clearHeapVerboseFlag();
             ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.formatBuffer, 0x40, lbl_8055CE90, mode, scratch.path);
             texture = (struct Texture *)loadSimpleTga(scratch.formatBuffer);

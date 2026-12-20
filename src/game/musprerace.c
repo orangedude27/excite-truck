@@ -15,7 +15,7 @@ extern s8 gPostRaceSngReady;
 extern f32 lbl_805632DC;
 extern void WaitForNamedResource(s32 *);
 extern s32 isResourceSetRegistered(s32 *);
-extern s32 fn_80128690(void);
+extern s32 isSaveStateClear(void);
 extern void clearHeapVerboseFlag(void);
 extern void setHeapVerboseFlag(void);
 extern void notifyMixerOfResource(s32 *);
@@ -148,7 +148,7 @@ void fn_8020C2AC(void) {
         }
         if (*flag == 0 && isResourceSetRegistered(sel) != 0) {
             WaitForNamedResource(sel);
-            tmp = fn_80128690();
+            tmp = isSaveStateClear();
             if ((u8)tmp == 0) {
                 clearHeapVerboseFlag();
             }
@@ -211,7 +211,7 @@ extern s8 gPostRaceSngReady;
 extern f32 lbl_805632DC;
 extern void WaitForNamedResource(s32 *);
 extern s32 isResourceSetRegistered(s32 *);
-extern s32 fn_80128690(void);
+extern s32 isSaveStateClear(void);
 extern void clearHeapVerboseFlag(void);
 extern void setHeapVerboseFlag(void);
 extern void notifyMixerOfResource(s32 *);
