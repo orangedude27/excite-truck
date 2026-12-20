@@ -1227,10 +1227,10 @@ void activateObstacle(void *obj) {
 }
 #pragma dont_inline off
 
-void clearObstacleActiveFlag(void *obj) {
+/* Clears an obstacle's active flag at +0x220 if it is set. */ void clearObstacleActiveFlag(void *obstacle) {
     /* Clear this object's active flag at +0x220, if it is set. */
-    if (*(unsigned char *)((char *)obj + 0x220) != 0) {
-        *(unsigned char *)((char *)obj + 0x220) = 0;
+    if (*(unsigned char *)((char *)obstacle + 0x220) != 0) {
+        *(unsigned char *)((char *)obstacle + 0x220) = 0;
     }
 }
 
