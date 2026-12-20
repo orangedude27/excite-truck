@@ -275,7 +275,7 @@ void showMonsterLogo(void) {
 }
 
 extern unsigned char lbl_8034330C[];
-/* Create the Dolby-logo menu from the "LogoDlby.lyt" layout file. */
+/* Show the Dolby logo splash via the "LogoDlby.lyt" layout file. */
 void showDolbyLogo(void) {
     showLogoLayout(lbl_8034330C);
 }
