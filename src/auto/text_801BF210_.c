@@ -662,14 +662,14 @@ long getPanelChildByIndex(void *panel, long index) {
 
 extern void updateNodeTransform(int, int, int, int, int, int);
 extern void noopStub(float, float);
-void setPanelPosition(void *object, float *position) {
+/* Copy the 3-component position into the panel's +0x30/+0x34/+0x38 position fields, then call the empty placeholder hook noopStub. */ void setPanelPosition(void *panel, float *position) {
     /* Copy a 3-component position into the object at +0x30/+0x34/+0x38 and notify noopStub. */
     float x = position[0];
     float y = position[1];
     float z = position[2];
-    *(float *)((char *)object + 0x30) = x;
-    *(float *)((char *)object + 0x34) = y;
-    *(float *)((char *)object + 0x38) = z;
+    *(float *)((char *)panel + 0x30) = x;
+    *(float *)((char *)panel + 0x34) = y;
+    *(float *)((char *)panel + 0x38) = z;
     noopStub(y, x);
 }
 
