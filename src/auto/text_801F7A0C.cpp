@@ -1544,8 +1544,8 @@ done:
 }
 
 /* Look up a named "dyno" node: search the owner list via findNodeByName, using the dyno-type predicate isDynoNode, for a node whose name matches `name`. */
-extern "C" void findDynoResourceOwner(void *name) {
-    findNodeByName((void *)isDynoNode, name);
+/* Search the resource-owner list for a node named `name` that passes the isDynoNode predicate. */ extern "C" void findDynoResourceOwner(void *nodeName) {
+    findNodeByName((void *)isDynoNode, nodeName);
 }
 
 /* Look up a named "object_properties" node: search the owner list via findNodeByName, using the object-properties predicate isNodeNamedObjectProperties, for a node whose name matches `name`. */
