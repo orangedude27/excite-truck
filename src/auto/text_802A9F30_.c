@@ -143,17 +143,17 @@ s32 fn_802A9F90(s32 *args) {
 /* Reset the trail-state block (0xDC..0xE8) of a per-object effect entry: clear
  * the active byte at 0xDC, zero the amount at 0xE0, seed the phase at 0xE4 with
  * 0.5, and set the color word at 0xE8 to -1. */
-void resetEffectTrailState(void *entry) {
+/* Reset a car-effect entry's trail state (0xDC..0xE8): clear the active byte, zero the amount, seed the phase at 0.5 and set the color word to -1. */ void resetEffectTrailState(void *effectEntry) {
     extern float sFloatZero;
     extern float sEffectHalf;
     float initialPhase;
     float initialAmount;
     initialAmount = sFloatZero;
     initialPhase = sEffectHalf;
-    *(unsigned char *)((char *)entry + 0xDC) = 0;
-    *(float *)((char *)entry + 0xE0) = initialAmount;
-    *(float *)((char *)entry + 0xE4) = initialPhase;
-    *(int *)((char *)entry + 0xE8) = -1;
+    *(unsigned char *)((char *)effectEntry + 0xDC) = 0;
+    *(float *)((char *)effectEntry + 0xE0) = initialAmount;
+    *(float *)((char *)effectEntry + 0xE4) = initialPhase;
+    *(int *)((char *)effectEntry + 0xE8) = -1;
 }
 #pragma scheduling on
 void resetStunEntryState(void *entry) {
