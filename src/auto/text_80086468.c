@@ -2098,7 +2098,7 @@ extern s32 SCCheckStatus(void);
 extern s32 BTA_EnableBluetooth(void *);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern void SCFlushAsync(void *);
-void fn_8006A1BC(u32 pAlarm, u32 pContext)
+void wudInitAlarm(u32 pAlarm, u32 pContext)
 {
     /* Alarm callback: switch to the fn_80069FE8 fiber, passing through the alarm
      * and context arguments, using the 0x1000-byte stack at lbl_80393680+0x1000. */
@@ -29653,7 +29653,7 @@ void fn_8006BAD8(u32 event, u8 *data)
         OSCreateAlarm((OSAlarm *)(wcb + 0x690));
         now = __OSGetSystemTime();
         scale = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
-        ((void (*)(void *, u64, u32, u32, void (*)(u32, u32)))OSSetPeriodicAlarm)(wcb + 0x690, now, 0, scale, (void (*)(u32, u32))fn_8006A1BC);
+        ((void (*)(void *, u64, u32, u32, void (*)(u32, u32)))OSSetPeriodicAlarm)(wcb + 0x690, now, 0, scale, (void (*)(u32, u32))wudInitAlarm);
         wcb[0x688] = 2;
         break;
     }
