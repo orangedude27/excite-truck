@@ -530,24 +530,25 @@ extern "C" void fn_8027F09C(int arg0) {
     } local;
     register const char *base = lbl_80347E50;
     register int result1;
-    int result2;
     int *atable;
+    int result2;
     int b0, b1, b2, b3, b4;
     int a0, a2, a3, a4;
     register int c7d8, six, b860, minusTwo, thirteen;
+    register int z0 = 0, z1 = 0, z2 = 0;
 
     boundedSprintf(local.buffer, 0x64, base + 0x3D8, arg0);
-    local.args[5] = 0;
+    local.args[5] = z0;
     local.args[6] = 5;
     local.args[7] = (int)lbl_804B3018;
-    local.args[8] = 0;
-    local.args[9] = 0;
+    local.args[8] = z0;
+    local.args[9] = z0;
     result1 = getLocalizedText((int)(base + 0x40C));
     local.args[12] = result1;
     local.args[10] = (int)&lbl_8055C7D0;
     local.args[11] = 3;
-    local.args[13] = 0;
-    local.args[14] = 0;
+    local.args[13] = z1;
+    local.args[14] = z0;
     result2 = getLocalizedText((int)local.buffer);
     local.args[16] = 3;
 
@@ -568,11 +569,11 @@ extern "C" void fn_8027F09C(int arg0) {
     thirteen = 13;
     local.args[15] = c7d8;
     local.args[17] = result2;
-    local.args[18] = 0;
-    local.args[19] = 0;
+    local.args[18] = z2;
+    local.args[19] = z0;
     local.args[21] = six;
     local.args[20] = b860;
-    local.args[22] = 0;
+    local.args[22] = z0;
     local.args[23] = minusTwo;
     local.args[24] = thirteen;
     local.args[25] = b0;
@@ -3872,7 +3873,7 @@ void fn_80285CB8(void *arg0) {
 extern "C" int showActiveWindowGroup(int);
 extern "C" int hideActiveWindowGroup(int);
 /* Forward virtual v1() to this title plane's sub-object (m_sub at +0x1C). */
-extern "C" void fn_80286724(void* plane) {
+extern "C" void forwardTPlaneSubV1(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v1();
 }
 #pragma cplusplus on
