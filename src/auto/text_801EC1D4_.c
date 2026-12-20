@@ -1236,7 +1236,7 @@ long getRenderObjectModel(void *object) {
 
 /* Passes the object pointer held in the +0x4D4 pointer array of `table` at
    `index` to GetWheelTireRadius (effectively reading that object's +0x18 float). */
-void fn_801EE0D0(long table, long index) {
+void getRenderObjectWheelTireRadius(long table, long index) {
     GetWheelTireRadius(*(long *)(table + index * 4 + 0x4D4));
 }
 

@@ -810,7 +810,7 @@ void destroyCarSnapshotPool(void) {
     extern u8 *getCarMgrEntry(s32);
     extern f32 PSVECDotProduct(void *, void *);
     extern double mslSqrt(double); /* sqrt */
-    extern f32 fn_801EE0D0(void *, s32);
+    extern f32 getRenderObjectWheelTireRadius(void *, s32);
     extern f32 lbl_80564264, lbl_80564260;
     extern f32 s_floatEpsilon[];
     /* Rebuilds the global pool of per-car snapshot records (gCarSnapshotPool:
@@ -902,7 +902,7 @@ void destroyCarSnapshotPool(void) {
             *(s32 *)(wheelDst + 0x9C) = *(s32 *)(wheelSrc + 0xDC);
             *(u8 *)(wheelDst + 0xA0) = *(u8 *)(wheelSrc + 0xE0);
             *(s32 *)(wheelDst + 0xA8) = *(s32 *)(wheelSrc + 0xE4);
-            *(f32 *)(wheelDst + 0xA4) = fn_801EE0D0(renderObject, wheel);
+            *(f32 *)(wheelDst + 0xA4) = getRenderObjectWheelTireRadius(renderObject, wheel);
             allWheelsGrounded = allWheelsGrounded && wheelSrc[0xE0];
             wheel++; wheelSrc += 0x6c; wheelDst += 0x3c;
         } while (wheel < 4);
