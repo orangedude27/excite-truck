@@ -7,7 +7,7 @@ extern s32 gReputationSaveBuf[];
 void MemcardRegisterChunk(s32, s32, void*, s32, void*);
 void *fn_80128668(void *);
 /* Resets three 32-bit fields of an object to zero and, when shouldFree is positive, frees it via fn_80128668. */
-/* Static destructor of the second global object built by fn_8001971C: clears its three header words and, when shouldFree > 0, returns the block to the ring heap. */ void *destroyStaticGlobalObject2(void *object, s32 shouldFree) {
+/* Static destructor of the second global object built by initStaticGlobalLists: clears its three header words and, when shouldFree > 0, returns the block to the ring heap. */ void *destroyStaticGlobalObject2(void *object, s32 shouldFree) {
     void *result = object;
     if (object != (void*)0) {
         if ((object != (void*)0) && (object != (void*)0)) {
@@ -24,7 +24,7 @@ void *fn_80128668(void *);
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-/* Destructor of the first global object registered by fn_8001971C: zeroes its three header words and, when shouldFree > 0, frees the block. */ void *destroyStaticGlobalObject1(void *globalObject, s32 shouldFree) {
+/* Destructor of the first global object registered by initStaticGlobalLists: zeroes its three header words and, when shouldFree > 0, frees the block. */ void *destroyStaticGlobalObject1(void *globalObject, s32 shouldFree) {
     if (globalObject != 0) {
         if (globalObject != 0) {
             *(s32 *)globalObject = 0;

@@ -20,7 +20,7 @@ static GlobalList sObj2 = {0};
 
 #pragma push
 #pragma scheduling 603
-void fn_8001971C(void) {
+void initStaticGlobalLists(void) {
     fn_8000D838(&lbl_8055D580);
 
     sObj1.data = sObj1.storage;
