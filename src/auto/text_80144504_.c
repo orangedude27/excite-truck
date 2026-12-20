@@ -269,7 +269,7 @@ void fn_80144D64(s32 *dst, s32 *src) {
     out[8] = sz;
 }
 
-void vec3Copy(f32 *dst, f32 *src) {
+/* Copy a 3-component (12-byte) float vector from src into dst. */ void vec3Copy(f32 *dst, f32 *src) {
     /* Copy a 3-component (12-byte) float vector from src into dst. */
     f32 z, y, x;
     x = src[0];
