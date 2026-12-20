@@ -1422,8 +1422,7 @@ extern void relocateStatRecordPointers(void *);
 }
 
 extern s32 statPointerToArchiveOffset(s32);
-/* Before writing the Stat section to the memory card, subtract the string
-   archive base from every stored record pointer, turning pointers into offsets. */
+/* Turn every stat record pointer into a memory-card archive offset before the Stat section is written. */
 void unrelocateStatRecordsForSave(void) {
     relocateStatRecordPointers(statPointerToArchiveOffset);
 }
