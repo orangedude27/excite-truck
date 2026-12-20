@@ -16,7 +16,7 @@ extern void rngFrameEndHook(void);
 }
 
 /* Shutdown step of AppMain: release the TOC/resource subsystem, then run its completion hook. */
-void shutdownRandomAndResources(void* alarm) {
+/* Shutdown step of AppMain: release the TOC/resource subsystem (shutdownResourceSystem), then run the empty RNG end-of-frame hook. */ void shutdownRandomAndResources(void* alarm) {
     shutdownResourceSystem(alarm);
     rngFrameEndHook();
 }
