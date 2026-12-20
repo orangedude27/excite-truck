@@ -3670,7 +3670,7 @@ extern "C" void fn_801D85C8(void *effect) {
 }
 #pragma cplusplus reset
 
-void fn_801D85D8(int object) {
+void resetTimedEffectToReady(int object) {
     /* Normalizes the object's +0x4 state/active flag: any non-zero value becomes 1. */
     if (((int *)object)[1] != 0) {
         ((int *)object)[1] = 1;
