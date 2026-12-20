@@ -3643,7 +3643,7 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
 }
 #pragma pop
 #pragma cplusplus reset
-extern "C" void callTimedEffectVirtual34(void *effect) {
+/* Virtual dispatch on an action-sequence TimedEffect cue: jump to vtable entry 0x34 (slot 13) on effect. */ extern "C" void callTimedEffectVirtual34(void *effect) {
     /* Virtual dispatch on an action-sequence TimedEffect cue: jump to the
        vtable entry at offset 0x34 (vtable slot 13) on effect. */
     struct TimedEffectVtbl {
