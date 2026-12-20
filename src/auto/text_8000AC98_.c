@@ -78,8 +78,10 @@ void fn_8000AD20(void) {
        does nothing in this build. */
 }
 
-/* No-argument stub predicate that always reports false (0) in this build. */
-int alwaysFalseStubCallback(void) { return 0; }
+/* Constant-false callback stub in this module's run of default mode callbacks: always reports 0 in this build. */
+int alwaysFalseStubCallback(void) {
+    return 0;
+}
 
 /* Returns 0 for game modes that should not save/restore state on dispatch
  * (entries 0, 1, and 0x12 in the 0x14-byte mode table at gGameModeTable), 1 otherwise. */
