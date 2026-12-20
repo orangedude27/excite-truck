@@ -10452,7 +10452,7 @@ extern "C" s32 fn_80229DC0(s32 base) {
 }
 
 #pragma peephole off
-extern "C" void resetStateAndDispatchCall(void *self, s32 unused, s32 value) {
+/* Reset the flags at +0x260/+0x268, then dispatch the virtual Call with both arguments unchanged */ extern "C" void resetStateAndDispatchCall(void *self, s32 unused, s32 value) {
     /* Reset the sound object's bookkeeping flags at +0x260/+0x268, then dispatch
      * its virtual Call with both arguments passed through unchanged. */
     *(u32 *)((u8 *)self + 0x260) = 0;
