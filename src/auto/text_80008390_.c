@@ -62,7 +62,7 @@ extern void setActiveController(void);
 extern void *getPlayerConfigLong(s32);
 extern void *createSaveObject(void *);
 extern s32 KERNEL_GetTimeMs(void);
-extern void fn_80176A00(s32);
+extern void setGameFlowState(s32);
 extern void startCutsceneReplayPlayback(void);
 extern void restartPhysicsFade(void);
 extern s32 fn_8026DDD0(void);
@@ -557,7 +557,7 @@ void fn_80008F98(void)
   extern double lbl_805601C8;
   p27 = lbl_802FB8F0;
   Abend_Log((void *) (0x1B0 + p27));
-  fn_80176A00(1);
+  setGameFlowState(1);
   setCscriptDemoActive(1);
   var_r26 = 0;
   __AXDSPInitCallback_801769E0();
@@ -817,7 +817,7 @@ void fn_80009534(void) {
     *(s32 *)(lbl_8034F44C + 8) = var16;
     lbl_8034F44C[0] = var15;
     lbl_8055D370 = var16;
-    fn_80176A00(1);
+    setGameFlowState(1);
     startCutsceneReplayPlayback();
     restartPhysicsFade();
     var23 = 1;

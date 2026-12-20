@@ -20,7 +20,7 @@ extern void fn_8020C900(int);
 extern void pauseSoundManager(void);
 extern void resumeSoundManager(void);
 extern void splitScreenNoop(int, int);
-extern void fn_80176A00(int);
+extern void setGameFlowState(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
 extern int sKeyCirclePoint, sKeyCircleRadius;
 extern unsigned char jumpCamCircles[];
@@ -216,7 +216,7 @@ extern "C" void loadJumpCamCircles(void) {
                     o[0x49] = 1;
                 }
                 splitScreenNoop(0, 1);
-                fn_80176A00(2);
+                setGameFlowState(2);
                 ((struct Ent *)((char *)jumpCamSlotStates + off))->v = lbl_80563D70;
             }
         } else {
@@ -260,7 +260,7 @@ extern "C" void loadJumpCamCircles(void) {
             } else {
                 splitScreenNoop(-1, 0);
                 resumeSoundManager();
-                fn_80176A00(1);
+                setGameFlowState(1);
                 fn_8020C900(0);
                 ((struct Ent *)((char *)jumpCamSlotStates + off))->v = lbl_80563D74;
             }

@@ -44,7 +44,7 @@ extern float lbl_80563D28;
 extern float lbl_80563D2C;
 extern float lbl_80563D1C;
 extern int isReplayPlayback(void);
-extern void fn_80176A00(int);
+extern void setGameFlowState(int);
 extern int getActiveRacerCount(void);
 extern int isArenaSlotAvailable(int);
 extern int fn_8026A38C(void);
@@ -107,7 +107,7 @@ int fn_8026A698(void *arg0, int arg1) {
     mode = *(int *)(p + 0x10);
     if (isReplayPlayback() != 0 || mode == 0x11 || mode == 0x15 ||
         (*(int *)((char *)getRaceStateBlock() + 4) & 0x4000) || flag != 0) {
-        if (*(unsigned char *)e) fn_80176A00(1);
+        if (*(unsigned char *)e) setGameFlowState(1);
         *(float *)(e + 0x60) = lbl_80563D18;
         *(unsigned char *)e = 0;
         return 0;
@@ -126,7 +126,7 @@ int fn_8026A698(void *arg0, int arg1) {
         if (*(unsigned char *)e) {
             *(unsigned char *)e = 0;
             if (s == 0) *(char *)(p + 0x138) = 1;
-            fn_80176A00(1);
+            setGameFlowState(1);
         }
         return 0;
     }
@@ -136,7 +136,7 @@ int fn_8026A698(void *arg0, int arg1) {
     }
     if (fn_8026A38C() != 0) {
         *(unsigned char *)e = 0;
-        fn_80176A00(1);
+        setGameFlowState(1);
         return 0;
     }
     if (*(unsigned char *)e != 0) {
@@ -265,7 +265,7 @@ int fn_8026A698(void *arg0, int arg1) {
         mat33Mul(mtx138, mtxCC, mtx138);
     }
     fn_80176A24(lbl_80563D08);
-    fn_80176A00(2);
+    setGameFlowState(2);
     fv = lbl_80563D20;
     fv2 = lbl_80563D50 * (lbl_80563D54 * *(float *)(e + 0x60));
     if (fv2 > fv) fv = fv2;

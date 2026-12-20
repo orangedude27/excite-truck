@@ -725,7 +725,7 @@ extern void fn_8020C8F8(void);
 }
 #pragma pop
 extern float lbl_8055A958;
-extern void fn_80176A00(s32);
+extern void setGameFlowState(s32);
 extern s32 getOverlayFadeValue(void);
 extern s32 countLoadingModPoolEntries(void);
 extern s32 requestPhysicsMode(s32, s32);
@@ -798,7 +798,7 @@ int __repair_literal;
         return;
     }
     lbl_8055E7E3 = 0;
-    fn_80176A00(1);
+    setGameFlowState(1);
     if ((u8)lbl_8055E7E8 != 0) {
         lbl_8055E7E8 = (getOverlayFadeValue() != 0);
     }
