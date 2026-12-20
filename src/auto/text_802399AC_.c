@@ -59,7 +59,7 @@ extern s32 sanitizeIdentName(void);
 extern s32 openSoundOptionsMenu(void);
 extern s32 openDisplaySettingsMenu(void);
 extern s32 clearIdentSlots(void);
-extern s32 fn_8023C94C(void);
+extern s32 openAudioOptionsMenu(void);
 extern s32 getInputNibble(void);
 extern s32 fn_8023D4B8(void);
 extern s32 runSettingsAdjustMenu(void);
@@ -173,7 +173,7 @@ void fn_80239AC0(void)
             done = 1;
             break;
         case 7:
-            fn_8023C94C();
+            openAudioOptionsMenu();
             break;
         case 5:
             getInputNibble();

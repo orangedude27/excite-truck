@@ -301,7 +301,7 @@ extern void *operatorNewArray(s32, s32 *);
 #pragma pop
 
 /* Initialise the sound-sequence heap from the "audio.lyt" layout resource. */
-void fn_8023C94C(void) {
+void openAudioOptionsMenu(void) {
     fn_8023C55C(lbl_80341430);
 }
 
