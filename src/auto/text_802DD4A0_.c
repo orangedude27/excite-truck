@@ -721,7 +721,7 @@ void gxInitRenderState(void); /* gx.c: rebuild default texcoord-gen / TEV / matr
  * clears the TEV swap mode and applies any pending blend-mode change, then
  * rebuilds the default texture-coordinate generators, TEV order/op and
  * current matrix. */
-void restoreDefaultRenderState(void) {
+/* Restore default renderer state after the glow/blur pass: clear TEV swap mode, apply pending blend, rebuild default texgen/TEV/matrix state. */ void restoreDefaultRenderState(void) {
     GXResetTevSwapModeAndBlend();
     gxInitRenderState();
 }
