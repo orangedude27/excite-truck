@@ -183,7 +183,7 @@ extern void shutdownDrawAndTextureState(void);
 }
 
 /* Return TRUE when the DVD-drive state variable (gDvdDriveState) is 1 (ready). */
-BOOL isDvdDriveReady(void) {
+/* Return TRUE when the DVD-drive state is 1 (ready, not idle or in error). */ BOOL isDvdDriveReady(void) {
     return (gDvdDriveState - 1) == 0;
 }
 
