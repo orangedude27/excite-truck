@@ -902,7 +902,7 @@ extern unsigned char sPlayerDrawListBase[];
     return result;
 }
 #pragma scheduling on
-// Returns a pointer to the global 0x3F8-byte state block cleared at startup by resetEventContext
+// Returns the global 0x3F8-byte ghost/event state block cleared at startup by resetEventContext
 // (holds the ghost name and related ranking data; see getSceneState for the +0x3E4 sub-object).
 void *getGhostState(void) {
     return sEventContext;
