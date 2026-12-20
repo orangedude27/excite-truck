@@ -20,7 +20,6 @@ typedef struct SaveInterface {
 extern volatile SaveInterface* gSaveInterface;
 extern s32 sNandSaveInterfaceObj[];
 #define gActiveSaveInterface gSaveInterface
-#define gNandSaveInterfaceObj sNandSaveInterfaceObj
 #ifndef NULL
 #define NULL ((void*)0)
 #endif
