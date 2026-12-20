@@ -33,7 +33,7 @@ extern int sunAllocTag, skyAllocTag;
 extern float lbl_80562F40, lbl_80562F44;
 extern const char lbl_8033ABA0[];
 extern const char lbl_8033AB3C[];
-extern const char lbl_8033AAE0[];
+extern const char sLocalFlareSourceUnsupportedMsg[];
 extern const char sShadowColorPanic[];
 extern int Abend_Panic(const void *, ...);
 extern int *getTMHParamValueField(int);
@@ -1757,7 +1757,7 @@ void flareSourceByteSwap(void *self, volatile unsigned char *params) {
 #pragma scheduling invalid_target
 void panicLocalFlareSourceUnsupported(void) {
     /* Abort with a panic: local flare sources are not supported by trackmod. */
-    #define sLocalFlareUnsupported lbl_8033AAE0
+    #define sLocalFlareUnsupported sLocalFlareSourceUnsupportedMsg
     Abend_Panic(sLocalFlareUnsupported);
     #undef sLocalFlareUnsupported
 }
