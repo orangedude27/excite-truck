@@ -955,8 +955,7 @@ void moveMenuSelectionLeft(void *screen) { moveMenuSelection(screen, 1, 0); }
  * moveMenuSelection to pick the next X-axis candidate in that direction. */
 void moveMenuSelectionRight(void *screen) { moveMenuSelection(screen, 1, 1); }
 
-/* MoveSelectionUp: ask moveMenuSelection to pick the nearest eligible item above the
- * current one (Y axis, negative direction). */
+/* Up-arrow menu helper: move the selection to the nearest eligible item above the current one. */
 void moveSelectionUp(void *screen) { moveMenuSelection(screen, 0, 0); }
 
 /* Move the menu selection to the nearest eligible item directly above. */
