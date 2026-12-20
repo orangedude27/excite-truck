@@ -3985,9 +3985,9 @@ extern "C" s32 NANDGetCurrentDir(char *);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" s32 unmountDriveChecked(s8);
-extern "C" s32 initNandDevice(void *object, s32 value) {
+/* Construct a NAND device object: install the NAND ops table lbl_802F31F8 at +0 and store deviceParam at +4. */ extern "C" s32 initNandDevice(void *object, s32 deviceParam) {
     /* Construct an object: install vtable lbl_802F31F8 at +0 and store value at +4. */
-    *(s32 *)((u8 *)object + 4) = value;
+    *(s32 *)((u8 *)object + 4) = deviceParam;
     *(u8 **)object = lbl_802F31F8;
     return 0;
 }
