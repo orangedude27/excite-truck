@@ -109,7 +109,7 @@ extern void updateFrameDeltaTime(void);
 extern void initPadStates(void);
 extern void endFrameFlush(void);
 extern void stopReplayPlayback(void);
-extern void fn_801E86E8(void *, s32);
+extern void setCameraWantedSubjectForPlayer(void *, s32);
 extern char gRestartRequestFlags;
 extern char gSceneActive;
 extern char lbl_8055D36C;
@@ -1083,7 +1083,7 @@ skip16:
     }
     pauseSoundManager();
     stopReplayPlayback();
-    fn_801E86E8(p14, 0);
+    setCameraWantedSubjectForPlayer(p14, 0);
     fn_8026DDD8(var18);
     if (gReplayOverlay != 0) {
         void (**vt)(void *, int) = (void (**)(void *, int))*(void ***)gReplayOverlay;

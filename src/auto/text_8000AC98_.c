@@ -569,7 +569,7 @@ extern int handlePopupEvent(int);
 extern int isGameplayOverlayActive(int);
 extern int fn_80265D64(void);
 extern int isPhysicsReady(void);
-extern int fn_801E86E8(int, int);
+extern int setCameraWantedSubjectForPlayer(int, int);
 extern void applyGameLoopMenuState(void *, void *, int);
 extern void Sound_start(void);
 extern void resumeSoundManager(void);
@@ -643,7 +643,7 @@ event_124:
     selection = getPlayerConfigLong(playerIndex);
     if (selection != -1) {
         selection = getPlayerConfigLong(playerIndex);
-        fn_801E86E8(selection, playerIndex);
+        setCameraWantedSubjectForPlayer(selection, playerIndex);
     }
     goto done;
 

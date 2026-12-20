@@ -850,7 +850,7 @@ loop:
     return 0;
 }
 /* Set the camera's wanted subject for a player, using the current player when the index is negative. */
-void fn_801E86E8(long subjectIndex, long playerIndex) {
+void setCameraWantedSubjectForPlayer(long subjectIndex, long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     cameraSetWantedSubject(subjectIndex, playerIndex);
