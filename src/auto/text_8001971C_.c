@@ -20,7 +20,7 @@ static GlobalList sGlobalList2 = {0};
 
 #pragma push
 #pragma scheduling 603
-void initStaticGlobalLists(void) {
+/* Static initializer: push the static dtor record, then construct the two capacity-32 global lists and register them for shutdown destruction. */ void initStaticGlobalLists(void) {
     fn_8000D838(&lbl_8055D580);
 
     sGlobalList1.data = sGlobalList1.storage;
