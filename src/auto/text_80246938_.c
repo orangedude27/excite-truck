@@ -739,11 +739,11 @@ s32 fn_80246AE8(void) {
             default: Abend_Panic(messages + 0x168); break;
             }
         } while (again);
-        /* The attract screen runs until the profile dialog fn_8024CF54 reports
+        /* The attract screen runs until the profile dialog runProfileSelectDialog reports
          * that the menu should come back; fn_80246AE8 always says it is still
          * running, so this only leaves through that goto. */
         do {
-            if (fn_8024CF54()) goto loop_top;
+            if (runProfileSelectDialog()) goto loop_top;
     check_a:
             ;
         } while (fn_80246AE8());
