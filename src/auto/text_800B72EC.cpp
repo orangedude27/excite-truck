@@ -9989,7 +9989,7 @@ extern "C" void HomeButton_shutdownSound(void*);
 extern "C" void* gHbmAllocator[];
 extern "C" u32 lbl_8055DD90;
 
-extern "C" void freeHomeButtonFxMemory(u32 ptr) {
+/* AXFX free hook: release block back to the home-button manager's allocator (gHomeButtonAllocatorPtr). */ extern "C" void freeHomeButtonFxMemory(u32 ptr) {
 #define s_hbmAllocator gHomeButtonAllocatorPtr
     /* AXFX free hook: release `ptr` back to the home-button manager's allocator. */
     MEMFreeToAllocator(s_hbmAllocator, (void*)ptr);
