@@ -2771,7 +2771,7 @@ extern u8 lbl_80316A70[];
  extern u8 lbl_80316DC8[];
 
 /* Set the BTM security mode and clear the pairing device address to "none" (all 0xFF). */
-void btmInitSecurityMode(s8 securityMode) {
+/* Set the BTM security mode and clear the pairing device address to none (all 0xFF). */ void btmInitSecurityMode(s8 securityMode) {
     btm_cb_security_mode = securityMode;
     memset(btm_cb_pairing_bda, 0xFF, 6);
 }
