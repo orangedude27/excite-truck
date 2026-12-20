@@ -3740,7 +3740,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
     return a;
 }
 
-extern "C" f32 floatMin(f32 a, f32 b) {
+/* Return the smaller of two floats: a if a < b, else b (NaN picks b). */ extern "C" f32 floatMin(f32 a, f32 b) {
     /* Return the smaller of two floats (a < b ? a : b). */
     if (!(a < b)) return b;
     return a;
