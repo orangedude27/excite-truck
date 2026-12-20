@@ -946,8 +946,8 @@ int getObjectRecordCount(void *header) {
 }
 
 /* Address of the 16-byte object record at `index` in the table whose base pointer is stored at `basePtr`. */
-int getObjectRecordEntry(int *basePtr, int index) {
-    return *basePtr + (index * 0x10);
+/* Address of the 16-byte object record at `index` in the table whose base pointer is stored at `basePtr`. */ int getObjectRecordEntry(int *recordTable, int recordIndex) {
+    return *recordTable + (recordIndex * 0x10);
 }
 
 /* Return the address of one 128-byte slot-group record within the slot-group table at *tableBase. */
