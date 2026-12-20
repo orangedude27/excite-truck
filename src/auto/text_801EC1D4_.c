@@ -540,8 +540,8 @@ void updateVehicleLodIndex(void *vehicleRender) {
 }
 /* Apply the vehicle owner's draw scale, scaled by the saved global draw scale,
  * through setGlobalDrawScalar; vehicleRender+0x3C points to that owner. */
-void applyOwnerDrawScaleToRender(void *vehicleRender) {
-    void *owner = *(void **)((char *)vehicleRender + 0x3C);
+/* Apply the vehicle owner's draw scale, scaled by the saved global draw scale, through setGlobalDrawScalar; render+0x3C points to that owner. */ void applyOwnerDrawScaleToRender(void *render) {
+    void *owner = *(void **)((char *)render + 0x3C);
     setGlobalDrawScalar(owner, sSavedRenderState[2] * *(float *)((char *)owner + 0x2CC));
 }
 #pragma dont_inline reset
