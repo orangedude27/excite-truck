@@ -21,7 +21,7 @@ public:
 extern void *operatorNew(int, const char *);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern void fn_802B2C7C(void *);
-extern void **fn_802B2384(void *, void **__restrict);
+extern void **appendMaterialListEntry(void *, void **__restrict);
 extern void *fn_802B23A8(void *, void *, void *);
 extern int hasMaterial(void *);
 extern char lbl_8034A2C4[];
@@ -408,7 +408,7 @@ int randomIntInRange(int, int, int);
                 material = fn_802B23A8(material, (void *)modelObj->findMaterial(matName), (void *)(matIndex - 1));
             }
             materialSlot = material;
-            fn_802B2384(materials, &materialSlot);
+            appendMaterialListEntry(materials, &materialSlot);
             matIndex++;
         } while (1);
         *(void **)((char *)materials + 0x24) = modelObj->getName((const char *)&nameKeyStr);
@@ -426,7 +426,7 @@ int randomIntInRange(int, int, int);
 #pragma opt_pointer_aliasing on
 /* Append *pValue to the pointer vector's data array, advance its count, and
  * return the address of the newly filled slot. */
-void **fn_802B2384(void *vec, void **__restrict pValue) {
+void **appendMaterialListEntry(void *vec, void **__restrict pValue) {
     int index;
     void **data;
     int newIndex;
@@ -531,7 +531,7 @@ int randomIntInRange(int, int, int);
 void shuffleSpawnList(int *, int);
 void *memset(void *, int, unsigned int);
 #pragma push
-#pragma use_lmw_stmw off
+#pragma scheduling 603
 void fn_802B257C(void *arg0)
 {
   struct ArgLayout
@@ -543,7 +543,8 @@ void fn_802B257C(void *arg0)
   int j;
   int total = 0;
   int i;
-  unsigned int idx;
+  int i_2;
+  int idx;
   for (i = 0; i < (*((int *) (((char *) arg0) + 0x40C))); i++)
   {
     total += *(*((int ***) (((char *) arg0) + 0x408)))[i];
@@ -552,34 +553,36 @@ void fn_802B257C(void *arg0)
   if (total > 0x80)
   {
     idx = randomIntInRange(0, 0, *((int *) (((char *) arg0) + 0x40C)));
-    while (total > 0x80)
+    do
     {
       int *p = (*((int ***) (((char *) arg0) + 0x408)))[idx];
-      if (((*p) - 1) >= 0)
+      if ((*p) > 0)
       {
         *p = (*p) - 1;
         total--;
       }
       idx = (idx + 1) % (*((int *) (((char *) arg0) + 0x40C)));
     }
+    while (total > 0x80);
 
   }
   memset(((struct ArgLayout *) arg0)->output, 0, 0x200);
   {
-    int bytePos = ((((0 & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu;
+    int bytePos = 0;
     int dbl;
-    int lim0 = dbl / (*((int *) (((char *) arg0) + 0x40C)));
+    int lim0;
     int pos = 0;
     int k;
-    i = 0x80 - total;
-    dbl = i * 2;
+    i_2 = 0x80 - total;
+    dbl = i_2 * 2;
     for (k = 0; k < (*((int *) (((char *) arg0) + 0x40C))); k++)
     {
       int *obj = (*((int ***) (((char *) arg0) + 0x408)))[k];
-      char lim = i;
-      if (lim0 <= (lim - 1))
+      int lim = i_2;
+      dbl = dbl / (*((int *) (((char *) arg0) + 0x40C)));
+      if (dbl < lim)
       {
-        lim = lim0;
+        lim = dbl;
       }
       if (lim > 0)
       {
@@ -591,7 +594,7 @@ void fn_802B257C(void *arg0)
           pos++;
         }
 
-        i -= n;
+        i_2 -= n;
       }
       {
         int j;
@@ -1151,14 +1154,14 @@ int buildLayerSpawnList(int arg)
         int n = (*((int *) ((((char *) p) + 8) + ((k & 0x7F) << 2)))) % lim;
         for (j = 0; j < n; j++)
         {
-          *((void **) ((((char *) p) + 0x208) + ((pos++) << 2))) = 0;
+          ((int *) (((char *) p) + 0x208))[pos++] = 0;
         }
 
         remain -= n;
       }
       for (j = 0; j < (c = *obj); j++)
       {
-        *((void **) ((((char *) p) + 0x208) + (((pos++) << 1) << 1))) = obj;
+        ((int *) (((char *) p) + 0x208))[pos++] = (int) obj;
       }
 
     }
