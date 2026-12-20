@@ -195,7 +195,7 @@ extern "C" void drawAllChunkSystems(void) {
     /* Each cached ChunkCacheEntry holds a chunk effect (nw4r::ef::Effect) whose vtable
      * slot 0x14 draws its chunk records (drawCarChunks for the car system, with the
      * matching draw method in the ter/wood vtables); call it for every system in
-     * gChunkCache. Paired with drawEffectSystems in the frame's draw pass (fn_80287AF0). */
+     * gChunkCache. Paired with drawEffectSystems in the frame's draw pass (drawChunkAndEffectSystems). */
     class ChunkEffect {
     public:
         virtual void dtor();         /* vtable +0x08 */
@@ -364,25 +364,29 @@ extern float PSVECDotProduct(void *, void *);
 extern float lbl_805644D8, lbl_805644E8;
 extern double fabs(double);
 extern double __fabs(double);
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
+#pragma processor 750
+#pragma opt_lifetimes off
 int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     float delta[3];
     float y = arg2[1];
     float x = arg2[0];
     float a0 = arg0[0];
+    float t0 = a0 - x;
     float z = arg2[2];
     float t1;
     float t2;
     double absd;
     register float firstDot, secondDot;
     register float ay, az, nx, s1, k, abs2, s2;
-    delta[0] = a0 - x;
+    delta[0] = t0;
     t1 = arg0[1] - y;
     delta[1] = t1;
     t2 = arg0[2] - z;
     delta[2] = t2;
     firstDot = PSVECDotProduct(delta, arg3);
-    if (firstDot < lbl_805644D8) {
+    if (firstDot < 0.0f) {
         secondDot = PSVECDotProduct(arg1, arg3);
         absd = __fabs((double)secondDot);
         nx = arg3[0];
@@ -390,7 +394,7 @@ int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
         ay = arg3[1];
         az = arg3[2];
         abs2 = (float)absd;
-        k = lbl_805644E8;
+        k = 0.4f;
         arg0[0] += nx * s1;
         arg0[1] += ay * s1;
         arg0[2] += az * s1;
@@ -402,6 +406,7 @@ int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     }
     return 0;
 }
+#pragma pop
 extern void *MRModel_LoadModel(void);
 extern void MRModel_ReleaseResource(void *);
 extern int mrModelRegisterNameOverrides(void *, int);

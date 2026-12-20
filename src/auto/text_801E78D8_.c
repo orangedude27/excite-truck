@@ -504,7 +504,7 @@ void fn_801E8144(void) {
 
 }
 
-extern void fn_80287AF0(void *);
+extern void drawChunkAndEffectSystems(void *);
 extern void drawModelNodes(void);
 #pragma cplusplus on
 extern "C" void drawSceneObjects(void) {
@@ -529,7 +529,7 @@ extern "C" void drawSceneObjects(void) {
         byteOffset += 4;
         objectIndex++;
     }
-    fn_80287AF0(0);
+    drawChunkAndEffectSystems(0);
     drawModelNodes();
 }
 
