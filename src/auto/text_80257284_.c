@@ -5,7 +5,7 @@ void buildRecordValueTable();
 void *constructProfileSelector(void *);
 void *UITable_ReadCellText(void *, int, int, int);
 void UITable_WriteCell(void *, int, int, void *, int);
-void fn_80257A6C(int *, int, int);
+void stepProfileSelectorIndex(int *, int, int);
 void uiCreateTable(int, int, int *);
 void uiTableDestroy(int, int);
 int fn_80128668(int);
@@ -318,7 +318,7 @@ extern "C" void fn_802576EC(void *arg0) {
             UITable_WriteCell(self + 0x1C, *(int *)(self + 0x4C), 0,
                         UITable_ReadCellText(self + 0x1C, *(int *)(self + 0x4C), 0, 0), 0);
             itemCount = *(int *)(self + 0x24);
-            fn_80257A6C((int *)(self + 0x4C), increment ? 1 : -1, itemCount);
+            stepProfileSelectorIndex((int *)(self + 0x4C), increment ? 1 : -1, itemCount);
             *(char *)(self + 0x50) = 1;
             goto return_one;
         }
@@ -328,7 +328,7 @@ extern "C" void fn_802576EC(void *arg0) {
             UITable_WriteCell(self + 0x54, *(int *)(self + 0x84), 0,
                         UITable_ReadCellText(self + 0x54, *(int *)(self + 0x84), 0, 0), 0);
             itemCount = *(int *)(self + 0x5C);
-            fn_80257A6C((int *)(self + 0x84), increment ? 1 : -1, itemCount);
+            stepProfileSelectorIndex((int *)(self + 0x84), increment ? 1 : -1, itemCount);
             *(char *)(self + 0x88) = 1;
             goto return_one;
         }
@@ -342,7 +342,7 @@ return_one:
 
 /* Advance a selector index by a delta (+1/-1), wrapping it into [0, count).
  * Adding count before the modulo keeps negative steps positive. */
-void fn_80257A6C(int *index, int delta, int count) { *index = (*index + (count + delta)) % count; }
+void stepProfileSelectorIndex(int *index, int delta, int count) { *index = (*index + (count + delta)) % count; }
 
 int getCurrentIdentSlot(void);
 int lookupStatTypeById(int);
