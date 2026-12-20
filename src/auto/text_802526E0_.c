@@ -11,7 +11,7 @@ extern f64 cos(void);
 extern f64 sin(f32);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern f32 getGroundHeightAndNormal(void *, f32, f32);
-extern s8 lbl_8055F308;
+extern s8 gUiCamerasDirty;
 extern u8 gUiCameraTable[];
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8, lbl_805639E8;
 extern u8 lbl_8055F310;
@@ -183,7 +183,7 @@ void createUiCameraView(void) {
 void fn_80252C78(void) {
     /* Release the most recently allocated camera slot: flag the camera state
      * dirty and rewind the next-slot index by one. */
-    #define camerasDirty lbl_8055F308
+    #define camerasDirty gUiCamerasDirty
     #define nextCameraSlot gNextUiCameraSlot
     camerasDirty = 1;
     nextCameraSlot -= 1;
@@ -302,7 +302,7 @@ void runVehicleSimStep(void)
 }
 #pragma pop
 
-extern s8 lbl_8055F308;
+extern s8 gUiCamerasDirty;
 extern void fn_801BD808(void);
 extern void fn_801BDA70(void *);
 extern void fn_801BDA74(s32, void *);
@@ -429,7 +429,7 @@ void fn_80253104(s32 arg0, void *arg1) {
         fn_801BE400(arg0, &basis, lbl_805639E8);
     }
 }
-extern s8 lbl_8055F308;
+extern s8 gUiCamerasDirty;
 extern u8 gUiCameraTable[];
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8, lbl_805639E8;
 extern u8 lbl_8055F310;
