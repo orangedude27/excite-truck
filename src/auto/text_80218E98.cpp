@@ -856,6 +856,7 @@ struct MovieWidgetLayout {
 #pragma scheduling invalid_target
 // Invokes the widget's virtual Call with its stored left/top plus the given x/y offsets.
 extern "C" void callWidgetWithOffset(void *widget, s32 dx, s32 dy) {
+    // Invoke the widget's virtual Call with its stored left/top plus the x/y offsets.
     ((Fn80219264VTable *)widget)->Call(
         *(s32 *)((u8 *)widget + 4) + dx,
         *(s32 *)((u8 *)widget + 8) + dy);
