@@ -50,10 +50,9 @@ void resetWheelSubsystem(void *alarm) {
     clearWheelEntryTable(initWheelModPool(alarm));
 }
 
-/* Shutdown alarm: reports any leftover entries (assertWheelModsReleased), then frees
- * resources and clears the global pools (freeWheelMods). */
-void shutdownWheelMods(void* alarm) {
-    freeWheelMods(assertWheelModsReleased(alarm));
+/* Shutdown: panic if any wheel-entry slot is still allocated, then free the wheel-mod records. */
+void shutdownWheelMods(void *caller) {
+    freeWheelMods(assertWheelModsReleased(caller));
 }
 
 #pragma scheduling invalid_target
