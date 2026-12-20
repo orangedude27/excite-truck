@@ -220,7 +220,7 @@ extern u32 lbl_8055DEA0;
 extern s32 fn_80128668(void);
 #define fn_80128668_noarg() ((s32 (*)(void))fn_80128668)()
 
-extern "C" void destroySndChannelPool(void) {
+/* Register the global sound Channel's destructor with the dispose callback manager for shutdown teardown. */ extern "C" void destroySndChannelPool(void) {
     /* Register the global sound Channel's destructor with the dispose callback
      * manager so it is torn down at shutdown (0xE8-byte object, priority 0x41). */
     __array_delete(&lbl_8040EC90, &__dt__Q46nw4hbm3snd6detail7ChannelFv, 0xE8, 0x41);
