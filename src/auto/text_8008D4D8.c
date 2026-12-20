@@ -21561,8 +21561,8 @@ void *l2cu_find_ccb_by_cid(void *p_lcb, u16 cid) {
 }
 
 /* Release an L2CAP registration control block: clear its in-use flag and PSM. */
-void freeL2capRcb(void *arg0) {
-    tL2C_RCB_VIEW *p_rcb = (tL2C_RCB_VIEW *)arg0;
+/* Release an L2CAP registration control block: clear its in-use flag and PSM. */ void freeL2capRcb(void *pRcb) {
+    tL2C_RCB_VIEW *p_rcb = (tL2C_RCB_VIEW *)pRcb;
     p_rcb->in_use = 0;
     p_rcb->psm = 0;
 }
