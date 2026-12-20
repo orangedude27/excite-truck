@@ -232,6 +232,7 @@ int isPositionClear(void *__restrict point) {
 }
 
 extern float lbl_80561A3C, fltOne;
+#pragma processor 750
 #pragma use_lmw_stmw off
 int fn_80171EF8(const void *arg0, const void *arg1) {
     struct Frame {
