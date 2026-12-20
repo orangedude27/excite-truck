@@ -5,7 +5,7 @@ typedef unsigned char u8;
 extern float sCatchupStatus[];
 extern int lbl_8055E174;
 extern double lbl_80561468;
-extern float lbl_80561474;
+extern float sDefaultCatchupValue;
 void fn_8013B950(void);
 extern int lbl_8055E170;
 extern float lbl_80561478, lbl_8056147C;
@@ -140,15 +140,15 @@ void fn_8013B950(void) {
         float value;
         base = lbl_8042F8B8[0];
         numerator = sp8 - base;
-        value = lbl_80561474;
+        value = sDefaultCatchupValue;
         denominator = (base + lbl_8042F8B8[1]) - base;
         endpoint = lbl_8042F8B8[2];
         ratio = numerator / denominator;
         value = (value < ratio) ? value : ratio;
         value = (value > lbl_80561478) ? value : lbl_80561478;
-        sCatchupStatus[2] = lbl_80561474 + value * (endpoint - lbl_80561474);
+        sCatchupStatus[2] = sDefaultCatchupValue + value * (endpoint - sDefaultCatchupValue);
     } else {
-        sCatchupStatus[2] = lbl_80561474;
+        sCatchupStatus[2] = sDefaultCatchupValue;
     }
 }
 #pragma cplusplus reset
@@ -187,13 +187,13 @@ void fn_8013BAE4(int arg0) {
     i = arg0 - 1;
     if (n < i) i = n;
     lbl_8055E170 = i;
-    lbl_8042F8B8[2] = (lbl_8042F8B8[2] < lbl_80561474) ? lbl_8042F8B8[2] : lbl_80561474;
+    lbl_8042F8B8[2] = (lbl_8042F8B8[2] < sDefaultCatchupValue) ? lbl_8042F8B8[2] : sDefaultCatchupValue;
 }
 #pragma scheduling on
 /* Reset the shared status record: set the value at +0x08 to its default of 1.0,
  * clear the periodic-update counter, and clear the flag byte at +0x04. */
 void fn_8013BC34(void) {
-    *(float *)((char *)sCatchupStatus + 8) = lbl_80561474;
+    *(float *)((char *)sCatchupStatus + 8) = sDefaultCatchupValue;
     lbl_8055E174 = 0;
     *((u8 *)sCatchupStatus + 4) = 0;
 }
