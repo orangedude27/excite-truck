@@ -2056,12 +2056,12 @@ void *getArenaOverlayName(void) {
 
 void fn_80007BE8(void) {
     /* No-op hook among the arena/HUD overlay name getters (getArenaOverlayName,
-     * fn_80007BEC, ...); a reserved callback slot with no work in this build. */
+     * getKioskDeadDriverOverlayName, ...); a reserved callback slot with no work in this build. */
     return;
 }
 
 extern u8 gKioskDeadDriverOverlayName[];
-void *fn_80007BEC(void) {
+void *getKioskDeadDriverOverlayName(void) {
     /* Return the "KioskDeadDriverOverlay" name string. */
     #define s_kioskDeadDriverOverlayName gKioskDeadDriverOverlayName
     return s_kioskDeadDriverOverlayName;
