@@ -9284,18 +9284,18 @@ extern "C" void fn_800C4BD0(void *newCursor) {
 #pragma push
 #pragma optimize_for_size off
 #pragma opt_unroll_loops on
-extern "C" void fillMemory(s32 *p, s32 value, u32 size) {
-    u32 count = size >> 4;
-    u32 tail = (size >> 2) & 3;
+/* Fill sizeInBytes bytes of dest with the 32-bit value, 16 bytes per loop iteration plus a word tail. */ extern "C" void fillMemory(s32 *dest, s32 value, u32 sizeInBytes) {
+    u32 count = sizeInBytes >> 4;
+    u32 tail = (sizeInBytes >> 2) & 3;
     for (; count != 0; count--) {
-        p[0] = value;
-        p[1] = value;
-        p[2] = value;
-        p[3] = value;
-        p += 4;
+        dest[0] = value;
+        dest[1] = value;
+        dest[2] = value;
+        dest[3] = value;
+        dest += 4;
     }
     for (; tail != 0; tail--) {
-        *p++ = value;
+        *dest++ = value;
     }
 }
 #pragma pop
