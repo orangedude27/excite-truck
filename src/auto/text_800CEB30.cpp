@@ -5158,10 +5158,10 @@ extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *remoteSpk, s32 chan) {
     }
 }
 
-extern "C" s32 isChannelSoundActive(void *soundPlayer, s32 channel) {
+/* Return nonzero while the active-sound handle at +0x50 of the 0x68-byte speaker slot for `channel` is set; (x | -x) >> 31 is a branchless nonzero test. */ extern "C" s32 isChannelSoundActive(void *controller, s32 channel) {
     /* Return nonzero while the active-sound handle at +0x50 of this 0x68-byte
      * remote-speaker slot is set; (x | -x) >> 31 is a branchless nonzero test. */
-    s32 *slot = (s32 *)((u8 *)soundPlayer + channel * 0x68);
+    s32 *slot = (s32 *)((u8 *)controller + channel * 0x68);
     s32 handle = slot[0x50 / 4];
     s32 neg = -handle;
     return (s32)((u32)(neg | handle) >> 31);
