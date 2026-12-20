@@ -4677,7 +4677,7 @@ extern "C" int IsPrepared__Q44nw4r3snd6detail10BasicSoundFv(BasicSoundVt *sound)
     return player->IsPrepared();
 }
 
-extern "C" int fn_800E90AC(PauseFields *sound) {
+extern "C" int IsPaused__Q46nw4hbm3snd6detail10BasicSoundFv(PauseFields *sound) {
     return sound->paused != 0;
 }
 
