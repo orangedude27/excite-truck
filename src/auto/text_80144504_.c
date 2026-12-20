@@ -48,11 +48,10 @@ static inline void M33Cat(f32 *a, f32 *b, f32 *ab) {
 }
 
 extern void gRingChallengeBaseVtbl(void);
+/* Install the shared base-class vtable at the head of a freshly allocated
+ * RingChallenge object; the derived class then overwrites it with its own. */
 void installBaseVtable(void **object) {
-    /* Install the base-class vtable at the head of an object during construction. */
-    #define sBaseVtable gRingChallengeBaseVtbl
-    *object = (void *)&sBaseVtable;
-    #undef sBaseVtable
+    *object = (void *)gRingChallengeBaseVtbl;
 }
 
 /* Dot product of two 3D vectors: (ax,ay,az) . (bx,by,bz). */
