@@ -21,7 +21,7 @@ extern u8 lbl_80338300[];
 extern u32 sConfigKeyID;
 extern u32 lbl_8055AC18;
 extern u32 lbl_8055AC20;
-extern f32 lbl_80562A90;
+extern f32 kZeroF32;
 extern f32 lbl_80562A94;
 extern u8 lbl_803382A8[];
 __declspec(section ".sdata") extern u8 lbl_8055ABE8[];
@@ -293,13 +293,13 @@ extern "C" void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
             sp14[1] = *(f32 *)(e + 0x48) * d;
             sp14[2] = *(f32 *)(e + 0x4C) * d;
             (*(Vt801E **)obj)->fn48(obj, sp14, sp5C, r24, 0);
-            g3 = randFloatInRange(4, lbl_80562A90, lbl_80562A94);
-            g2 = randFloatInRange(4, lbl_80562A90, lbl_80562A94);
-            g1 = randFloatInRange(4, lbl_80562A90, lbl_80562A94);
+            g3 = randFloatInRange(4, kZeroF32, lbl_80562A94);
+            g2 = randFloatInRange(4, kZeroF32, lbl_80562A94);
+            g1 = randFloatInRange(4, kZeroF32, lbl_80562A94);
             sp14[0] = g1; sp14[1] = g2; sp14[2] = g3;
             if (!((f32)__fabs(PSVECDotProduct(sp14, sp14)) <= s_floatEpsilon[0])) {
                 PSVECNormalize(sp14, sp14);
-                d = randFloatInRange(4, lbl_80562A90, *(f32 *)(e + 0x54));
+                d = randFloatInRange(4, kZeroF32, *(f32 *)(e + 0x54));
                 sp14[0] *= d; sp14[1] *= d; sp14[2] *= d;
                 (*(Vt801E **)obj)->fn48(obj, sp14, sp5C, r24, 0);
             }
@@ -612,7 +612,7 @@ void readSpawnEffects(void *arg0, void *arg1) {
                 break;
             }
             index = item->fn1C((u32)&sConfigKeyID);
-            value = lbl_80562A90;
+            value = kZeroF32;
             list->effects[list->count].id = index;
             value = item->fn28((void *)&sConfigKeyDur, value);
             list->effects[list->count].delay = value;
@@ -732,7 +732,7 @@ extern "C" void readSpawnObject(void *spawnCfgArg, void *sceneObjArg) {
         }
         /* A scene object without chunk children still gets one default chunk. */
         if (*(int *)(self + sChunkCount) < 1) {
-            float z = lbl_80562A90;
+            float z = kZeroF32;
             *(int *)(self + sMask) = -1;
             *(float *)(self + sOffsetVec) = z;
             *(float *)(self + sOffsetVec + 4) = z;
