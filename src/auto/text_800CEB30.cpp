@@ -3657,11 +3657,13 @@ extern "C" void fn_800CF930(void) {
 
 }
 
-extern "C" void Manager_onEvent(void *holder) {
-    /* Invoke the first virtual method of the callback object stored at +4, if present. */
-    struct Callback { virtual void invoke(); };
-    void *callback = *(void **)((u8 *)holder + 4);
-    if (callback) ((Callback *)callback)->invoke();
+extern "C" void Manager_onEvent(void *manager) {
+    /* homebutton::gui::Manager::onEvent: forward the event to the EventHandler
+     * stored at +4 (mpEventHandler), via its first virtual slot (vtable+0x8);
+     * any event arguments pass through in r4-r6 untouched. */
+    struct EventHandler { virtual void onEvent(); };
+    void *handler = *(void **)((u8 *)manager + 4);
+    if (handler) ((EventHandler *)handler)->onEvent();
 }
 
 // Return the 32-bit field stored at offset 0x20 of the given object.
