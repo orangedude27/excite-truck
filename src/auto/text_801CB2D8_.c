@@ -1084,7 +1084,7 @@ extern void *memset(void *, int, unsigned long);
     ((StatHandler *)sStatHandler)->paused = 1;
 }
 
-void clearStatHandlerPaused(void) {
+/* Clears the paused flag of the award stat handler in sStatHandler. */ void clearStatHandlerPaused(void) {
     /* Clear the paused flag of the award stat handler in sStatHandler. */
     ((StatHandler *)sStatHandler)->paused = 0;
 }
