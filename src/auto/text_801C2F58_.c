@@ -733,7 +733,7 @@ extern float lbl_8055A958, lbl_805629B0, lbl_805629AC;
 extern s32 fn_80179318(void);
 extern void fn_80176858(void);
 extern s32 lbl_8055E7EC;
-extern void fn_80129360(s32, s32);
+extern void unloadCurrentStreamBank(s32, s32);
 extern void fn_8020C8F4(void);
 extern double atan2Thunk(f32, f32);
 extern f32 getAIGapDistance(void);
@@ -882,7 +882,7 @@ __repair_literal = 4;
         case 3:
             switch (*(s32 *)(rec + 0x10)) {
             case 0:
-                fn_80129360(*(s32 *)(rec + 0xc), 0);
+                unloadCurrentStreamBank(*(s32 *)(rec + 0xc), 0);
                 break;
             case 1:
                 Abend_Log(str + 0x320, *(s32 *)(rec + 0xc), *(u8 *)(rec + 0x15), *(u8 *)(rec + 0x14));
