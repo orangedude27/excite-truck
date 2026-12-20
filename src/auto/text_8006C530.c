@@ -5248,7 +5248,7 @@ void bteLogMsg4(u32 trace_set_mask, void *fmt_str) {
 }
 
 /* BTE trace wrapper: forward the message to LogMsg unless logging is muted. */
-void fn_800709B4(u32 traceMask, void *format) {
+void bteLogMsg5(u32 traceMask, void *format) {
     if (sBteTargetMode == 0) {
         LogMsg(traceMask, format);
     }
@@ -13455,7 +13455,7 @@ scan_early:
     dev[0x81] = sec_flags;
     dev[0x80] = conn_type;
     if (btmControlBlock[0x27C0] >= 4) {
-        ((void (*)(UINT32, void *, UINT32, UINT16, UINT8, UINT8, UINT8))fn_800709B4)(
+        ((void (*)(UINT32, void *, UINT32, UINT16, UINT8, UINT8, UINT8))bteLogMsg5)(
             0xD0003, messages + 0x4D0, psm, handle, dev[0x7F], dev[0x76], sec_flags);
     }
     if (conn_type == 0 && (sec_flags & 1)) {
@@ -20367,7 +20367,7 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
         if (p_msg->layer_specific == 0 && rcv_cid == 1 &&
             (cmd_code == 10 || cmd_code == 2) && !(UINT8)btm_sec_role_switch_in_progress(handle)) {
             if (l2cbControlBlock[0] >= 2)
-                ((void (*)(u32, void *, u16, u16, u16, u8, u16))fn_800709B4)(
+                ((void (*)(u32, void *, u16, u16, u16, u8, u16))bteLogMsg5)(
                     0x80001, trace + 0x24, handle, p_msg->layer_specific,
                     rcv_cid, cmd_code, *(u16 *)(l2cbControlBlock + 0x7C8));
             p_msg->layer_specific = 2;
