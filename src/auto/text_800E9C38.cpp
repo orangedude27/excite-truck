@@ -780,7 +780,7 @@ extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6
   return channel;
 }
 
-extern "C" void fn_800EAD00(void *channel) {
+extern "C" void clearChannelCallback(void *channel) {
     if (channel != 0) {
         *(int *)((char *)channel + 0xD8) = 0;
         *(int *)((char *)channel + 0xDC) = 0;

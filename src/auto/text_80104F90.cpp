@@ -38,7 +38,7 @@ extern int fn_80128668(void);
 extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(int, unsigned char);
 extern int ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(int);
 extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *, int);
-extern "C" int fn_800EAD00(void *);
+extern "C" int clearChannelCallback(void *);
 extern "C" const char lbl_80328178[];
 extern "C" const char lbl_8032818C[];
 extern "C" unsigned char lbl_8041D4E0[];
@@ -137,13 +137,13 @@ extern void initSoundParamBlock(void *);
 
 void nw4hbm::snd::detail::WsdTrack::Close() {
     /* nw4hbm::snd::detail::WsdTrack::Close: release all channels (-1), then walk the
-     * linked list at +0x30 (next at +0xE4) clearing each node via fn_800EAD00 and clear the head. */
+     * linked list at +0x30 (next at +0xE4) clearing each node via clearChannelCallback and clear the head. */
     void *var_r31;
     ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(this, -1);
     var_r31 = *(void **)((char *)this + 0x30);
     goto check;
 loop:
-    fn_800EAD00(var_r31);
+    clearChannelCallback(var_r31);
     var_r31 = *(void **)((char *)var_r31 + 0xE4);
 check:
     if (var_r31 != 0) goto loop;
@@ -251,7 +251,7 @@ void nw4hbm::snd::detail::WsdTrack::ChannelCallbackFunc(nw4hbm::snd::detail::Cha
     void *next;
     if (arg0 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base, 0x1cf, base + 0x88);
     if (track == 0) Panic__Q26nw4hbm2dbFPCciPCce(base, 0x1d0, base + 0xb8);
-    if ((int)arg1 == 2) fn_800EAD00(arg0);
+    if ((int)arg1 == 2) clearChannelCallback(arg0);
     channel = *(void **)((char *)track + 0x30);
     if (channel == arg0) {
         *(void **)((char *)track + 0x30) = *(void **)((char *)arg0 + 0xe4);
