@@ -8893,7 +8893,7 @@ extern "C" const s8 lbl_802F44C8[];
 extern "C" const s8 lbl_802F44D8[];
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 *out, s16 *prevCoeffs, s16 *out2, s16 frameBits, s16 index, s16 *keepGroups, s8 passIdx, u8 rowIdx, s16 *outA, s16 *outB, s16 *outC, s16 *outD, s16 *outE) {
+extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 *out, s16 *prevCoeffs, s16 *out2, s16 frameBits, s16 index, s16 *keepGroups, s8 passIdx, u8 rowIdx, s16 *outBitState, s16 *outMode, s16 *outFlags, s16 *outGroup, s16 *outSubrow) {
 /* Decode one row/pass of compressed coefficients from the bitstream 'data' into
    out[21] and the 12x3 matrix out2. 'flags' selects a coefficient layout; 'index'
    splits into four groups with bit widths b0..b3 and sizes n0..n3 that are read
@@ -8924,11 +8924,11 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
         bitsB = lbl_802F44D8[index];
         ctx->bitIndex = ctx->limit;
         ctx->limit += frameBits;
-        *outA = 0;
+        *outBitState = 0;
         if (flags & 7) {
             if (flags & 6) {
-                *outB = 7;
-                *outC = 0x24;
+                *outMode = 7;
+                *outFlags = 0x24;
             }
             if (keepGroups[0] == 0 || passIdx == 0) {
                 for (i = 0; i < 6; i++) {
@@ -8973,8 +8973,8 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 }
             }
         } else if (flags & 8) {
-            *outB = 7;
-            *outC = 0x24;
+            *outMode = 7;
+            *outFlags = 0x24;
             for (i = 0; i < 8; i++) {
                 out[i] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
             }
@@ -8989,8 +8989,8 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 }
             }
         } else if (flags & 0x10) {
-            *outB = 8;
-            *outC = 0x24;
+            *outMode = 8;
+            *outFlags = 0x24;
             for (k = 0; k < 6; k++) {
                 for (j = 0; j < 3; j++) {
                     ROWS[k][j] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
@@ -9010,7 +9010,7 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 b1 = (index >> 4) % 5;
                 b2 = (index & 0xF) >> 2;
                 b3 = index & 3;
-                *outD = 0;
+                *outGroup = 0;
                 if (flags & 0x18) {
                     n0 = 6;
                     n1 = 9;
@@ -9031,7 +9031,7 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 b1 = ((index - 400) >> 2) % 5;
                 b2 = (index - 400) & 3;
                 b3 = 0;
-                *outD = 0;
+                *outGroup = 0;
                 if (flags & 0x18) {
                     n0 = 6;
                     n1 = 9;
@@ -9052,7 +9052,7 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 b1 = (index - 500) % 3;
                 b2 = 0;
                 b3 = 0;
-                *outD = 1;
+                *outGroup = 1;
                 if (flags & 0x18) {
                     n0 = 15;
                     n1 = 18;
@@ -9071,14 +9071,14 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
         }
         if ((*(s16 *)((u8 *)state + 0x1E) == 1 || *(s16 *)((u8 *)state + 0x1E) == 3) && (s32)rowIdx == 1) {
             half = index >> 1;
-            *outE = index & 1;
+            *outSubrow = index & 1;
             if (half < 180) {
                 b0 = half / 36;
                 rem = half % 36;
                 b1 = rem / 6;
                 b2 = rem % 6;
                 b3 = 0;
-                *outD = 0;
+                *outGroup = 0;
                 if (flags & 0x18) {
                     if (flags & 8) {
                         n0 = 6;
@@ -9103,7 +9103,7 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 b1 = ((half - 180) & 0xF) >> 2;
                 b2 = (half - 180) & 3;
                 b3 = 0;
-                *outD = 0;
+                *outGroup = 0;
                 if (flags & 0x18) {
                     if (flags & 8) {
                         n0 = 6;
@@ -9128,7 +9128,7 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                 b1 = (half - 244) % 3;
                 b2 = 0;
                 b3 = 0;
-                *outD = 0;
+                *outGroup = 0;
                 if (flags & 0x18) {
                     if (flags & 8) {
                         n0 = 6;
@@ -9159,11 +9159,11 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
         }
         ctx->bitIndex = ctx->limit;
         ctx->limit += frameBits;
-        *outA = 0;
+        *outBitState = 0;
         if (flags & 0x18) {
             if (flags & 8) {
-                *outB = 7;
-                *outC = 0x24;
+                *outMode = 7;
+                *outFlags = 0x24;
                 for (i = 0; i < 6; i++) {
                     out[i] = readBitsMSBFirst(data, b0, &ctx->bitIndex);
                 }
@@ -9192,8 +9192,8 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
                     }
                 }
             } else {
-                *outB = 8;
-                *outC = 0x24;
+                *outMode = 8;
+                *outFlags = 0x24;
                 end = n0 / 3;
                 for (m = 0; m < end; m++) {
                     for (k = 0; k < 3; k++) {
@@ -9221,8 +9221,8 @@ extern "C" void decodeCompressedRow(void *state, const u8 *data, s32 flags, s16 
             }
         } else {
             if (flags & 6) {
-                *outB = 7;
-                *outC = 0x24;
+                *outMode = 7;
+                *outFlags = 0x24;
             }
             for (m = 0; m < n0; m++) {
                 out[m] = readBitsMSBFirst(data, b0, &ctx->bitIndex);
