@@ -8764,7 +8764,7 @@ extern "C" s32 fn_800A53DC(void *volume) {
 }
 
 /* Clears VF_VOL_UNMOUNT_PENDING (bit 5) in the volume's flag word at +0x1F8C. */
-extern "C" void vfClearUnmountPending(void *volume) { *(u16 *)((u8 *)volume + 0x1F8C) = (u16)(*(u16 *)((u8 *)volume + 0x1F8C) & ~VF_VOL_UNMOUNT_PENDING); }
+/* Clears VF_VOL_UNMOUNT_PENDING in the volume's flag word at +0x1F8C. */ extern "C" void vfClearUnmountPending(void *volume) { *(u16 *)((u8 *)volume + 0x1F8C) = (u16)(*(u16 *)((u8 *)volume + 0x1F8C) & ~VF_VOL_UNMOUNT_PENDING); }
 
 #pragma push
 #pragma dont_inline on
