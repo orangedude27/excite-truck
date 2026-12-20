@@ -30,7 +30,7 @@ extern char gHeapRingSecondary[];
 extern s32 gHeapPendingSize;
 extern s32 gHeapReadyFlag;
 extern s32 gHeapBufferHandle;
-extern char lbl_8055DF81;
+extern char gUseSecondaryHeapRing;
 extern char sLightStackMaxAllocMsg[];
 void MemDumpRing(void *);
 
@@ -120,10 +120,10 @@ void setHeapPendingSize(s32 size) {
 }
 
 void selectHeapRing(void) {
-    /* Select the secondary heap ring (lbl_8055DF81 = 1) when its size word is positive.
+    /* Select the secondary heap ring (gUseSecondaryHeapRing = 1) when its size word is positive.
        The bit trick (-v & ~v) >> 31 is 1 exactly when v > 0. */
     s32 secondarySize = ((s32 *)gHeapRingSecondary)[2];
-    lbl_8055DF81 = (u32)((-secondarySize) & ~secondarySize) >> 31;
+    gUseSecondaryHeapRing = (u32)((-secondarySize) & ~secondarySize) >> 31;
 }
 
 #define heapRingPrimary   gHeapRingPrimary
@@ -156,7 +156,7 @@ void *fn_801288AC(void *, s32, char *, s32);
     #define heapDisabled    gHeapDisabled
     #define heapVerbose     heapVerboseFlag
     #define heapPendingSize gHeapPendingSize
-    #define heapUseSecondary lbl_8055DF81
+    #define heapUseSecondary gUseSecondaryHeapRing
     #define memAllocDisabledMsg lbl_8032A034 /* "MemAlloc(%s): Subsystem is disabled." */
 
     /* The heap rings are C++ objects; their vtable's third slot allocates from
