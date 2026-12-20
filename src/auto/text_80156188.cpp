@@ -940,7 +940,7 @@ void ebi::title::TBlackPlane::updateAfterCamera() {
 }
 
 // Forwards the virtual v4() call to the TPlaneSub member (m_a) of the given TBlackPlane.
-extern "C" void fn_80157210(void* plane) {
+extern "C" void callFrontPlaneV4(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v4();
 }
 
