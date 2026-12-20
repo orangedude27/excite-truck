@@ -3,7 +3,7 @@
 extern void StackAlloc_applyCurrent(void);
 extern unsigned char gDebugAltDrawPath;
 extern int fn_802B1AF0(void *);
-extern int fn_802B1AF8(int *, int);
+extern int getBillboardNodeData(int *, int);
 extern int fn_802B1B08(void *);
 extern int fn_802B1B10(int *);
 extern int isTextureSlotEmpty(int *);
@@ -752,7 +752,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                     for (node = (int *)fn_802B1B10(slot); node != 0; node = (int *)node[3]) {
                         recordCount = fn_802B1B08(node);
                         if (recordCount > 0) {
-                            drawLitBillboardBatch(cacheBase, cacheCount, fn_802B1AF8(node, 0), recordCount, isFirstInGroup, slotGroupIndex);
+                            drawLitBillboardBatch(cacheBase, cacheCount, getBillboardNodeData(node, 0), recordCount, isFirstInGroup, slotGroupIndex);
                         }
                     }
                 }
@@ -923,7 +923,7 @@ int fn_802B1AF0(void *container) {
 }
 
 /* Indexed accessor: returns the stored base value advanced by two per step (stride of a two-word record). */
-int fn_802B1AF8(int *base, int step) { return *base + step * 2; }
+int getBillboardNodeData(int *base, int step) { return *base + step * 2; }
 
 /* Return the record count held in the word at +4 of a record-list node. */
 int fn_802B1B08(void *node) { return ((int *)node)[1]; }
