@@ -58,7 +58,7 @@ extern f32 lbl_805634C8;
 extern "C" s32 UIStyle_getPadding(s32, s32, s32);
 extern "C" f32 UIStyle_getTextWidth(void *, char *);
 extern "C" s32 getUIStyleAlign(s32);
-extern "C" s32 fn_80211660(s32);
+extern "C" s32 getMenuArrowArtSet(s32);
 extern "C" f32 lbl_80563508;
 extern "C" f32 lbl_8056350C;
 extern "C" void *gLocaleInfo;
@@ -3721,8 +3721,8 @@ extern "C" void paintValueRows(u8 *self) {
     } else {
         row1Style = 0;
     }
-    s32 row0Art = fn_80211660(0);
-    s32 row1Art = fn_80211660(1);
+    s32 row0Art = getMenuArrowArtSet(0);
+    s32 row1Art = getMenuArrowArtSet(1);
     f32 nowSlide0 = getActiveTimeSeconds();
     f32 slideFade0 = oneScalar;
     f32 slideT0 = ((highlightFadeSeconds + *(f32 *)(self + 0x260)) - nowSlide0 - zeroScalar) / highlightFadeSeconds;
@@ -5022,7 +5022,7 @@ extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv_8022003C(void* self, s32 s
     return self;
 }
 
-extern "C" s32 fn_80211660(s32);
+extern "C" s32 getMenuArrowArtSet(s32);
 extern "C" f32 lbl_80563508;
 extern "C" f32 lbl_8056350C;
 #pragma push
@@ -5058,8 +5058,8 @@ extern "C" void fn_802200AC(void *arg0) {
     s32 colorB;
     ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))gxDrawPictureUV)(
         *(s32 *)((u8 *)arg0 + 0x254), enabled, sp14 + t, sp10 + (height - range) * floatHalf, zeroScalar, progress, height, zeroScalar, zeroScalar, scale, sp14, t);
-    a = fn_80211660(0);
-    b = fn_80211660(1);
+    a = getMenuArrowArtSet(0);
+    b = getMenuArrowArtSet(1);
     s32 check = 0;
     s32 *mode2 = *(s32 **)((u8 *)arg0 + 0x258);
     if (mode2 != 0 && *mode2 == *(s32 *)((u8 *)arg0 + 0x25C))

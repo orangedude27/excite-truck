@@ -1275,7 +1275,7 @@ extern float lbl_80563780, lbl_80563784, lbl_80563788, lbl_8056378C, lbl_8056379
 extern float getActiveTimeSeconds();
 extern void drawPictureScaled(int, int, unsigned, float, float, float, float, float);
 extern void gxDrawPictureQuad(int, int, unsigned, float, float, float, float, float, float, float, float);
-extern s32 fn_80211660(s32);
+extern s32 getMenuArrowArtSet(s32);
 extern float getPictureHeight(s32, s32);
 extern float getPictureWidth(s32, s32);
 extern void drawPicture(s32, s32, float, float, float);
@@ -1337,14 +1337,14 @@ void fn_80241820(void *arg0) {
         }
         if (((Fn241820Obj *)self)->vt->isActive(self) != 0) {
             if (*(int *)(self + 0x2c) > 0) {
-                s32 o = fn_80211660(0);
+                s32 o = getMenuArrowArtSet(0);
                 float k = (h - getPictureHeight(o, 1)) * lbl_80563784;
                 float m = lbl_80563794 + *(float *)(self + 0x54);
                 drawPicture(o, 1, (sx - getPictureWidth(o, 1)) - m, sy - k, gZeroF32);
             }
             if (*(int *)(self + 0x2c) < *(int *)(*(char **)self + 0x28) + 0x98 == 0) {}
             if (*(int *)(self + 0x2c) < *(int *)(*(char **)(self + 0x28) + 0x98) - 1) {
-                s32 o = fn_80211660(1);
+                s32 o = getMenuArrowArtSet(1);
                 float k = (h - getPictureHeight(o, 1)) * lbl_80563784;
                 drawPicture(o, 1, (lbl_80563794 + *(float *)(self + 0x58)) + (sx + w), sy - k, gZeroF32);
             }
