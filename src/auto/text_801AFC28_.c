@@ -37,7 +37,7 @@ extern void *sEffectObjects[];
  * EffectCount how many are registered, EffectCursor the current round-robin
  * slot that updateCurrentEffectSlot advances through. */
 
-void fn_801AFC28(void) {
+void resetEffectRegistry(void) {
     // Clear the sound/effect object registry: reset both the entry count and the round-robin cursor.
     sEffectCount = 0;
     sEffectCursor = 0;
@@ -79,6 +79,8 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801AFD70(void *this_,
 #pragma processor 750
 #pragma scheduling 603
 void fn_801AFDCC(void *body, void *params) {
+char *__repair_addr;
+
     char *a = (char *)body;
     char *b = (char *)params;
     float v[3];
@@ -87,7 +89,9 @@ void fn_801AFDCC(void *body, void *params) {
     char *obj;
     float temp;
     initPhobBody();
-    sq = *(float *)(b + 0x20) * *(float *)(b + 0x20);
+__repair_addr = (char *)(b + 0x20);
+
+    sq = *(float *)(__repair_addr) * *(float *)(b + 0x20);
     f31 = 0.0254f * *(float *)(b + 0x18);
     f29 = *(float *)(b + 0x24);
     temp = 4.45f * *(float *)(b + 0x1C) / 0.0254f;

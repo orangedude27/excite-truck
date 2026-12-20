@@ -80,7 +80,7 @@ extern int destroyTexPatternAnimation(int);
 extern void releaseCarMeshResource();
 extern void *getRaceStateBlock(void);
 extern void initializeVehiclePools(int, signed char);
-extern void fn_801AFC28(void);
+extern void resetEffectRegistry(void);
 extern void fn_80181AFC(void);
 extern void fn_8018C50C(void);
 extern void addToggleRow(void *, void *);
@@ -520,7 +520,7 @@ extern void carStateFadeColors(int, float);
     gCarCount = 0;
     gLfoModeFlag = (unsigned char)lfoMode;
     ((void (*)(int, unsigned int))initializeVehiclePools)(8, lfoMode);
-    fn_801AFC28();
+    resetEffectRegistry();
     lbl_8055E4D4 = 1;
     fn_80181AFC();
 
