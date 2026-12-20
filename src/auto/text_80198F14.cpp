@@ -6611,7 +6611,7 @@ extern "C" void fn_801A518C(void) {
     ((void (*)(void))setSoeventInstanceActive)();
 }
 
-extern "C" void invokeSubObjectSlot40(void* owner) {
+/* Call virtual slot 0x40 on the sub-object at owner+0x3C, if present. */ extern "C" void invokeSubObjectSlot40(void* owner) {
     /* Invoke the slot-0x40 hook on the sub-object held at +0x3C of the owner. */
     VTab19* part = *(VTab19**)((u8*)owner + 0x3C);
     if (part == NULL) {
