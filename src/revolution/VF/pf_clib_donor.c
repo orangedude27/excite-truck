@@ -3,6 +3,7 @@
 /* Excite Truck symbol-name aliases */
 #define VFipf_toupper vfiToupper
 
+/* Uppercase one character: subtract 'a'-'A' when it is a lowercase letter, else pass through. */
 s32 VFipf_toupper(s32 c) {
     if (c >= 'a' && c <= 'z') {
         return c - ('a' - 'A');
