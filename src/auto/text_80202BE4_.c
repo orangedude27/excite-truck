@@ -51,7 +51,7 @@ extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void setCameraProjection(f32, f32, f32);
 extern void setSavedFadeColor(s32);
 extern void HomeMenu_applySavedFade(s32);
-extern s32 lbl_8055ED14;
+extern s32 sShadowMapModeState;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 extern s8 sTexturesLoaded;
@@ -91,10 +91,10 @@ extern f32 lbl_805630D8, lbl_805630F0, lbl_805630F4, lbl_805630F8, lbl_805630FC;
 extern f32 lbl_80563100, lbl_80563104, lbl_80563110;
 extern f64 lbl_80563108, lbl_80563118;
 
-/* Branchless test: 1 when the scene state (lbl_8055ED14) is not 2, 0 when it is 2.
+/* Branchless test: 1 when the scene state (sShadowMapModeState) is not 2, 0 when it is 2.
    For x != 2, (2 - x) | (x - 2) has its sign bit set, so >>31 yields the boolean. */
 u32 isNotShadowMapMode(void) {
-    return (u32)((2 - lbl_8055ED14) | (lbl_8055ED14 - 2)) >> 0x1FU;
+    return (u32)((2 - sShadowMapModeState) | (sShadowMapModeState - 2)) >> 0x1FU;
 }
 
 extern s32 kNoTexSlot, kBlackColor, kWhiteColor;
@@ -690,7 +690,7 @@ void fn_80203C50(unsigned int arg0)
   s32 count;
   lbl_8048897C_entry *entries;
   s32 resource;
-  lbl_8055ED14 = arg0;
+  sShadowMapModeState = arg0;
   sTexturesLoaded = 1;
   if (arg0 == 1)
   {
@@ -796,7 +796,7 @@ void fn_80203EC0(void) {
 
 }
 
-/* When scene state (lbl_8055ED14) equals 2 -- isNotShadowMapMode is false for that value
+/* When scene state (sShadowMapModeState) equals 2 -- isNotShadowMapMode is false for that value
  * -- resolve the shadow/SWL map's texture-slot record via Texture_BindShadowMap.
  * sShadowMapTexture is that map's texture-slot index. */
 /* In the shadow-map scene state, bind the shadow/SWL map's render-target texture slot. */ void bindShadowMapTexture(void) {
