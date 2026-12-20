@@ -2898,7 +2898,7 @@ unsigned char fn_80192F6C(void *object) {
     return *((unsigned char *)object + 0x12);
 }
 
-void fn_80192F74(void *object) {
+void setObjectFrameStamp(void *object) {
     /* Stamp the current frame counter into the object's timestamp field at +0xC. */
     #define sFrameCount gFrameCount
     *(int *)((char *)object + 0xC) = sFrameCount;
