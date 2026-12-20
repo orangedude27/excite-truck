@@ -362,7 +362,7 @@ void NandSaveShutdown(void) {
 
 extern void *lbl_80560024;
 /* Set the active NAND-save interface object pointer (gNandSaveInterface); 0 clears it. */
-void fn_802E8D7C(void* saveInterface) {
+void setActiveSaveInterface(void* saveInterface) {
     lbl_80560024 = saveInterface;
 }
 

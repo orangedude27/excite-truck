@@ -25,9 +25,9 @@ extern s32 sNandSaveInterfaceObj[];
 #define NULL ((void*)0)
 #endif
 
-s32 fn_802E8D7C(s32);
+s32 setActiveSaveInterface(s32);
 void clearUiAnimeDirectionFlag(void);
-#define setNandSaveInterface fn_802E8D7C
+#define setNandSaveInterface setActiveSaveInterface
 #define refreshSaveInterface clearUiAnimeDirectionFlag
 
 #pragma optimization_level 1
