@@ -2011,7 +2011,7 @@ extern void queueInputEvent(int, int, int);
 
 /* Store the control flag at +0x350; when it is cleared, recenter the steering
  * of the (non-negative) axis index kept at +0x8. */
-void fn_80181700(void *self, int flag) {
+void setControlFlagAndCenterSteering(void *self, int flag) {
     int stackHead;
     *(unsigned char *)((char *)self + 0x350) = flag;
     if (flag != 0) return;
