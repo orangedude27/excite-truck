@@ -560,7 +560,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
 }
 
 extern "C" void *seqPlayerNoteOn(void *, s32, void *);
-extern "C" void fn_800EA8A0(void *, s32, s32, f32);
+extern "C" void setChannelNote(void *, s32, s32, f32);
 extern "C" void SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void SetDecay__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
@@ -598,8 +598,8 @@ extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
  if(p[0x8d]!=255) SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi((u8*)c+8,p[0x8d]);
  if(p[0x8e]!=255) SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi((u8*)c+8,p[0x8e]);
  f32 pitch=*(f32*)(p+0x7c); if(p[0x5f]) pitch+=(f32)((s32)p[0x89]-key);
- if(!p[0x8a]) { if(!arg3) Warning__Q26nw4hbm2dbFPCciPCce(file+0,0x358,file+0x2e4); fn_800EA8A0(c,arg3,0,pitch); }
- else { s32 n=p[0x8a]*p[0x8a]; f32 scale=pitch>=lbl_8056107C?pitch:-pitch; fn_800EA8A0(c,((s32)((f32)n*scale) >> 5)*5,1,pitch); }
+ if(!p[0x8a]) { if(!arg3) Warning__Q26nw4hbm2dbFPCciPCce(file+0,0x358,file+0x2e4); setChannelNote(c,arg3,0,pitch); }
+ else { s32 n=p[0x8a]*p[0x8a]; f32 scale=pitch>=lbl_8056107C?pitch:-pitch; setChannelNote(c,((s32)((f32)n*scale) >> 5)*5,1,pitch); }
  p[0x89]=(u8)key;
  u16 cur, total; total=*(u16*)((u8*)c+0xc6); cur=*(u16*)((u8*)c+0xc8); u32 enabled=p[0x5d]!=0; u8 val;
  if(cur>=total) val=*((u8*)c+0xc5); else {u8 st=*((u8*)c+0xc4); val=st+(cur*(*((u8*)c+0xc5)-st))/total;}

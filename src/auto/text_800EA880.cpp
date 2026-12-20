@@ -154,7 +154,7 @@ extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
     }
 }
 
-extern "C" void fn_800EA8A0(void *channel, int frameLimit, signed char slideFlag, float pitch) {
+extern "C" void setChannelNote(void *channel, int frameLimit, signed char slideFlag, float pitch) {
     /* Set up a channel's note: store its pitch (+0xA8) and frame limit (+0xB0),
      * write the slide-enable byte (+0x3C), and reset the frame counter at +0xAC. */
     *(float *)((char *)channel + 0xA8) = pitch;
