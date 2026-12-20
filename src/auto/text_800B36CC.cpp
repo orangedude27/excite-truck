@@ -3100,7 +3100,7 @@ extern "C" void vfSetVolumeCacheSettings(void *volume, s32 cacheObject, s32 cach
     *(s16 *)((u8 *)volume + 0x162A) = cacheExtra;
 }
 
-extern "C" void fn_800A8BA8(void *volume, s32 cacheSectors) {
+extern "C" void vfSetCacheSectors(void *volume, s32 cacheSectors) {
     /* Set how many sectors a volume reads at a time; a zero setting is ignored. */
     if (cacheSectors != 0) {
         *(s32 *)((u8 *)volume + 0x163C) = cacheSectors;
@@ -11768,7 +11768,7 @@ extern "C" s32 openVolumeDevice(void *);
         ((void (*)(void *, s32, s32, u16, u16))vfSetVolumeCacheSettings)(
             slot, (s32)cache->cacheObject, (s32)cache->cacheBuffer,
             cache->cachePages, cache->cacheExtra);
-        fn_800A8BA8(slot, driver->params->cacheSectors);
+        vfSetCacheSectors(slot, driver->params->cacheSectors);
         fn_800A8BB8(slot, driver->params->sectorsPerCluster);
         result = 0;
     }

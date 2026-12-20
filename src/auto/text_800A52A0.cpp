@@ -3073,7 +3073,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
     *(s16 *)((u8 *)p_volume + 0x162A) = cacheExtra;
 }
 
-extern "C" void fn_800A8BA8(void *volume, s32 cacheSectors) {
+extern "C" void vfSetCacheSectors(void *volume, s32 cacheSectors) {
     /* Set how many sectors a volume reads at a time; a zero setting is ignored. */
     if (cacheSectors != 0) {
         *(s32 *)((u8 *)volume + 0x163C) = cacheSectors;
