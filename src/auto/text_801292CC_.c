@@ -37,7 +37,7 @@ void unloadStreamBank(void) {
 
 /* Unload the currently loaded stream bank: hand its handle to the stream-bank
    manager's unload routine, forwarding the bank id and flags. */
-void unloadCurrentStreamBank(int bankId, int flags) { unloadStrmBankEx(gLoadedBankId, bankId, flags); }
+/* Unload the currently loaded stream bank, forwarding the requested bank id and flags to unloadStrmBankEx. */ void unloadCurrentStreamBank(int newBankId, int unloadFlags) { unloadStrmBankEx(gLoadedBankId, newBankId, unloadFlags); }
 
 /* These level constants are fed to the stream manager's per-channel level setter (f24). */
 #define FULL_LEVEL lbl_80561238 /* 1.0f */
