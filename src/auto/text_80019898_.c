@@ -243,5 +243,5 @@ int isNoSoundOptionSet(void) { return (gBootOptionMask >> 3) & 1; }
 /* True when the "-widescreen" boot option (gBootOptionMask bit 9) is set by parseBootOptions. */ int isWidescreenOptionSet(void) { return (gBootOptionMask >> 9) & 1; }
 
 /* Return bit 10 of the locale/language flag word assembled by parseBootOptions. */
-int isBootOption400Set(void) { return (gBootOptionMask >> 10) & 1; }
+int isE3DemoOptionSet(void) { return (gBootOptionMask >> 10) & 1; }
 

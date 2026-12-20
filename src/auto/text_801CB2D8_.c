@@ -62,7 +62,7 @@ typedef struct {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int isBootOption400Set(void);
+extern int isE3DemoOptionSet(void);
 extern int getCurrentIdentSlot(void);
 extern s32 *getRaceStateBlock(void);
 extern int getRecordEntryCount(void);
@@ -110,7 +110,7 @@ extern void createStatHandler(void);
 extern void resetAwardHandler(void);
 /* Unless a boot option or challenge task blocks it, set the stat manager active flag, create the stat handler and refresh participant flags. */ void activateStatManager(void) {
     /* When not blocked and in the default state, mark active and run setup handlers. */
-    if (isBootOption400Set() == 0) {
+    if (isE3DemoOptionSet() == 0) {
         switch (isChallengeTaskActive()) {
         case 0:
             sStatManagerActive = 1;
@@ -126,14 +126,14 @@ extern void resetAwardHandler(void);
 /* Unless a boot option or challenge task blocks it, reset the award handler and refresh every participant's racer flag. */ void resetAwardsAndRefreshFlags(void) {
     /* Unless a global pause/block guard is set, reset the stats handler state
        and refresh the flags of every active participant. */
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     resetAwardHandler();
     refreshAllParticipantFlags();
 }
 
 /* Set the per-participant racer flag for one participant, unless a boot option (bit 10) or an active challenge task blocks it; see refreshAllParticipantFlags. */ void refreshParticipantFlag(int participantIndex) {
     /* Update one participant if awards/overlays are active and in the default mode. */
-    if (isBootOption400Set() != 0) goto done;
+    if (isE3DemoOptionSet() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
         goto action;
@@ -148,7 +148,7 @@ done:
 
 /* If not blocked and in the active mode, triggers the per-player handler clearRacerFlag for this index. */
 /* Clear the racer flag for playerIndex's car unless the boot option bit is set or a challenge task is active. */ void clearRacerFlagIfAllowed(int playerIndex) {
-    if (isBootOption400Set() != 0) goto done;
+    if (isE3DemoOptionSet() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
         goto action;
@@ -164,13 +164,13 @@ done:
 void refreshAllParticipantFlags(void) {
     /* Unless a boot option or challenge task blocks it, refresh the racer flag (setRacerFlag) for every real car record. */
     int carCount, carIndex;
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     carCount = getRealCarRecordCount();
     for (carIndex = 0; carIndex < carCount; carIndex++) setRacerFlag(carIndex);
 }
 
 /* Pause the stat manager unless a boot option or an active challenge sub-task blocks it. */ void pauseStatManagerIfAllowed(void) {
-#define BootOptionBit_400 isBootOption400Set
+#define BootOptionBit_400 isE3DemoOptionSet
 #define ChallengeSubTask_Active isChallengeTaskActive
 #define StatManager_Pause setStatHandlerPaused
     /* Pause the stat manager unless a boot option or an active challenge sub-task blocks it. */
@@ -185,27 +185,27 @@ extern void clearStatHandlerPaused(void);
 /* If not blocked and in the default mode, clear the byte flag at offset 0x10
  * of the game-state object (clearStatHandlerPaused). */
 /* Resume the stat manager after replay playback: unless the 0x400 boot option or an active challenge sub-task blocks it, clear the stat handler's paused flag (counterpart of pauseStatManager). */ void resumeStatManager(void) {
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     clearStatHandlerPaused();
 }
 
 extern void finalizePendingAwards(void);
 /* Finalize pending awards when no boot option or challenge sub-task is blocking. */ void finalizePendingAwardsIfIdle(void) {
     /* Finalize pending awards when no boot option or challenge sub-task is blocking. */
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     finalizePendingAwards();
 }
 
 /* If not blocked and in the default mode, clears the active flag and runs cleanup. */
 /* Unless a boot option or challenge task blocks it, clear the stat manager active flag and destroy the stat handler. */ void deactivateStatManager(void) {
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     sStatManagerActive = 0;
     destroyStatHandler();
 }
 
 /* Queue an award event for a player if awards are active and the player entry is valid. */
 /* Queue an award event for a player if awards are active and the player entry is valid. */ void queuePlayerAward(int playerIndex, int awardValue) {
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     if (isCarSlotInUse(playerIndex)) {
         pushAwardsStatInt(0x22205, playerIndex, awardValue);
         queueAwardPlace(playerIndex, awardValue);
@@ -219,7 +219,7 @@ extern void pushAward(int, int, int);
 // pushAwardIfEnabled matches with invalid_target scheduling to preserve argument-copy order.
 /* Push an award (playerIndex, count, rank) for a player, unless a boot option or an active challenge sub-task blocks awards. */ void pushAwardIfEnabled(int playerIndex, int count, int rank) {
     /* If not blocked and in state 0, forward (arg0, arg1, arg2) to pushAward. */
-    if (isBootOption400Set() != 0) goto done;
+    if (isE3DemoOptionSet() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
         goto action;
@@ -233,9 +233,9 @@ done:
 }
 #pragma scheduling on
 /* Forward a player's race time to pushAwardsRaceTime when the boot option allows and the challenge task is inactive. */ void pushAwardsRaceTimeIfEnabled(int playerIndex, int pushEnabled, f32 raceTime) {
-    /* Conditionally forwards to pushAwardsRaceTime when not blocked by isBootOption400Set and
+    /* Conditionally forwards to pushAwardsRaceTime when not blocked by isE3DemoOptionSet and
      * isChallengeTaskActive indicates case 0. */
-    if (isBootOption400Set() != 0) goto done;
+    if (isE3DemoOptionSet() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
         goto action;
@@ -252,14 +252,14 @@ done:
  * it evaluates the gate (boot option bit 0x400, then an active challenge sub-task) and
  * dispatches nothing in this build. */
 void checkAwardGate(int progressId, int eventId, int category) {
-    if (isBootOption400Set() == 0) {
+    if (isE3DemoOptionSet() == 0) {
         if (isChallengeTaskActive() != 0) return;
     }
 }
 
 /* Dispatches an event through pushAwardsStatInt when not in a blocked state. */
 /* When not blocked by a boot option or challenge task, forwards the award stat value (statType, carIndex, count) to pushAwardsStatInt. */ void pushAwardStatEvent(int statType, int carIndex, int count) {
-    if (isBootOption400Set() != 0) goto done;
+    if (isE3DemoOptionSet() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
         goto action;
@@ -272,9 +272,9 @@ done:
     return;
 }
 
-/* If not blocked by isBootOption400Set, forwards the call to pushAwardsStatValue when isChallengeTaskActive() returns 0. */
+/* If not blocked by isE3DemoOptionSet, forwards the call to pushAwardsStatValue when isChallengeTaskActive() returns 0. */
 /* Gate-kept push of a float stat value: forward (statType, carIndex, value) to pushAwardsStatValue unless a boot option or an active challenge sub-task blocks awards. */ void pushAwardsStat(int statType, int carIndex, f32 value) {
-    if (isBootOption400Set() != 0) goto done;
+    if (isE3DemoOptionSet() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
         goto action;
@@ -288,9 +288,9 @@ done:
 }
 
 extern void fn_801CD970(int);
-/* If not blocked by isBootOption400Set and mode isChallengeTaskActive is 0, perform action fn_801CD970. */
+/* If not blocked by isE3DemoOptionSet and mode isChallengeTaskActive is 0, perform action fn_801CD970. */
 /* Run the award-entry overlay update (fn_801CD970) for one player, unless boot option bit 10 is set or a challenge task is active. */ void updateAwardEntryDisplay(int arg0) {
-    if (isBootOption400Set() != 0) goto done;
+    if (isE3DemoOptionSet() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
         goto action;
@@ -307,7 +307,7 @@ extern void initStatManagerBlock(void);
 /* Set up the stats/awards manager's stat block at startup, unless a boot option
    (bit 0x400) or an active challenge sub-task is holding the game in another mode. */
 void initStatManagerAtStartup(void) {
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     initStatManagerBlock();
 }
 
@@ -319,7 +319,7 @@ extern void updateAwardsResultPanel(void);
    Nothing runs while a boot option (bit 0x400) or a live challenge sub-task
    keeps the stat manager off altogether. */
 void tickAwardsScreenWaiting(void) {
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     updateAwardsResultPanel();
 }
 
@@ -330,7 +330,7 @@ s32 areAwardStatsReady(void) {
      * 1 when there is nothing left to wait for.  The award stat manager is not
      * running while boot option bit 0x400 is set or a challenge sub-task is up,
      * and otherwise the wait is over once the stat manager is complete. */
-    if (isBootOption400Set() != 0 || isChallengeTaskActive() != 0) {
+    if (isE3DemoOptionSet() != 0 || isChallengeTaskActive() != 0) {
         return 1;
     }
     return statManagerIsComplete();
@@ -340,7 +340,7 @@ extern void releaseStatManagerStats(void);
 /* Run the award stat manager's teardown, unless the boot option bit or an active
  * challenge sub-task means the stats should be left in place. */
 void releaseStatsIfIdle(void) {
-    if (isBootOption400Set() || isChallengeTaskActive()) return;
+    if (isE3DemoOptionSet() || isChallengeTaskActive()) return;
     releaseStatManagerStats();
 }
 

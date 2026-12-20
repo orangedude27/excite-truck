@@ -805,7 +805,7 @@ call_key:
 #undef gLastHomeState
 }
 #pragma pop
-extern int isBootOption400Set(void);
+extern int isE3DemoOptionSet(void);
 extern int copyPadStateRecord(void *, int);
 extern int KERNEL_GetTimeMs(void);
 extern int gLastInputTick;
@@ -816,7 +816,7 @@ int checkPlayerSnooze(void) {
        current time and return 0. */
     unsigned char padState[0x68];
     int nowMs, inputSeen, padIndex, lastTick;
-    if (isBootOption400Set() != 0) {
+    if (isE3DemoOptionSet() != 0) {
         nowMs = KERNEL_GetTimeMs();
         inputSeen = 0;
         padIndex = 0;

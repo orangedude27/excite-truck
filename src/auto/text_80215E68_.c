@@ -35,7 +35,7 @@ extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void HomeMenu_applySavedFade(s32);
 extern void setCameraProjection(f32, f32, f32);
 extern s32 isUiModeInactive(void);
-extern s32 isBootOption400Set(void);
+extern s32 isE3DemoOptionSet(void);
 extern s32 uiFrameNoopHook(void);
 extern s32 DrawList_shutdown(void);
 extern s32 endFrameFlush(void);
@@ -401,7 +401,7 @@ extern void UiGroup_ProcessKey(void *,u16);
     drawUiWindowGroups();
     drawUiPointerPicture();
     if (isUiModeInactive() == 0) {
-        isBootOption400Set();
+        isE3DemoOptionSet();
     }
     if (sUiFrameHookFlag != 0) {
         uiFrameNoopHook();

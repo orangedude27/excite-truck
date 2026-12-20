@@ -38,7 +38,7 @@ extern void pumpAndResetPointerEvents(void);
 extern void initPlayerGroupEventEntries(void);
 extern int getGamePadState(void);
 extern void clearModeExitRequest(void);
-extern int isBootOption400Set(void);
+extern int isE3DemoOptionSet(void);
 extern void clearEventPathGroups(void);
 extern void retireSingleMovie(void);
 extern char sDemoModeLogMessage[];
@@ -76,7 +76,7 @@ void enterE3DemoMode(void) {
     if (getGamePadState() != 0) {
         clearModeExitRequest();
     }
-    if (isBootOption400Set() != 0) {
+    if (isE3DemoOptionSet() != 0) {
         enterE3DemoMode();
     } else {
         enterDemoMode();
