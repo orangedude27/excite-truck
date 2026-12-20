@@ -515,8 +515,8 @@ void drawModelInstanceTree(void *arg0, void *root) {
     void *nRRRRL;
     void *nRRRRR;
     /* In-order walk of the model-instance tree rooted at `node`, unrolled five
-     * levels deep: for each node recurse into its left child (+4), hide the
-     * node's model instance (DrawModelInstance), then recurse into its right child
+ * levels deep: for each node recurse into its left child (+4), draw the
+ * node's model instance (DrawModelInstance), then recurse into its right child
      * (+8); beyond five levels the walk restarts via drawModelInstanceTreeUnrolled. Local names
      * nL/nR/nLL/... encode the left/right path from this root. */
     if ((void *)node != 0) {
