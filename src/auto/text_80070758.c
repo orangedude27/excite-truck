@@ -5125,9 +5125,9 @@ extern u32 fn_8009B0E0(void);
     }
 }
 
-void a2dpSendMediaTaskMsg(void *p_msg) {
+/* Post a message to the A2DP media task's mailbox 0 (GKI_send_msg). */ void a2dpSendMediaTaskMsg(void *msg) {
     /* Post a message to the A2DP media task's mailbox 0. */
-    GKI_send_msg(A2DP_MEDIA_TASK, TASK_MBOX_0, p_msg);
+    GKI_send_msg(A2DP_MEDIA_TASK, TASK_MBOX_0, msg);
 }
 
 /* Bring up the enabled Bluetooth profiles on top of BTE/BTA: RFCOMM, GAP, the HID device and the HID host. */ void initBteProfiles(void) {
