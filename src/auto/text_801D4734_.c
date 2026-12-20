@@ -4015,7 +4015,7 @@ test:
 }
 #pragma cplusplus reset
 #pragma pop
-int isRingMasterLengthNegative(void *ringMaster) {
+/* ringMasterASEVtable +0x1C: 1 when the RingMaster_ASE's length (+0x30) is negative */ int isRingMasterLengthNegative(void *ringMaster) {
     /* Return 1 if this RingMaster_ASE's "length" field (+0x30) is negative;
        f32Zero is the shared 0.0f constant. */
     extern float f32Zero;
