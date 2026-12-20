@@ -616,7 +616,7 @@ extern "C" void *lbl_80407780[];
 extern "C" f32 lbl_80560E20;
 extern "C" f32 lbl_80560E38;
 extern "C" u8 lbl_80407600[];
-extern "C" u8 lbl_8055DDA8[];
+extern "C" u8 wpadChannelInfoReceived[];
 extern "C" f32 lbl_80560E40;
 extern "C" f32 lbl_80560E3C;
 extern "C" s32 WPADiIsSpeakerEnabled(void*);
@@ -893,7 +893,7 @@ extern "C" void fn_800D16C4();
 
 extern u32 lbl_8055DDB0;
 extern "C" const char lbl_8031E9C0[];
-DECL_SECTION(".sdata") extern u8 lbl_8055DDA8[];
+DECL_SECTION(".sdata") extern u8 wpadChannelInfoReceived[];
 extern "C" s32 fn_800D1E5C(void *arg0, s32 arg1);
 extern "C" void fn_800D1668(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
@@ -21213,7 +21213,7 @@ extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
   if ((arg1 + 1) < (4 + 1))
   {
     temp_r30 = arg1 * 0x30;
-    lbl_8055DDA8[arg1] = zero;
+    wpadChannelInfoReceived[arg1] = zero;
     OSCreateAlarm((OSAlarm *) (base + temp_r30));
     OSCreateAlarm((OSAlarm *) ((base + 0xC0) + temp_r30));
     *((void **) ((base + 0x180) + (arg1 * 4))) = arg0;
@@ -21493,14 +21493,14 @@ extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* control
 
 extern "C" void fn_800D1668(s32 channel, s32 result) {
     /* WPAD get-info async callback: on success (result 0) flag the channel's
-     * info as received; lbl_8055DDA8 holds one flag per controller channel. */
+     * info as received; wpadChannelInfoReceived holds one flag per controller channel. */
     if (result == 0 && channel < 4) {
-        lbl_8055DDA8[channel] = 1;
+        wpadChannelInfoReceived[channel] = 1;
     }
 }
 
 /* Per-controller active flags, one byte for each of the four controller slots. */
-#define gControllerActive lbl_8055DDA8
+#define gControllerActive wpadChannelInfoReceived
 /* Return the active flag for the controller index pointed to by indexPtr,
  * or 0 when the index is outside the four controller slots. */
 extern "C" u8 fn_800D1688(s32 *indexPtr) {

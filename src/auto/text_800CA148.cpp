@@ -566,7 +566,7 @@ extern "C" void *lbl_80407780[];
 extern "C" f32 lbl_80560E20;
 extern "C" f32 lbl_80560E38;
 extern "C" u8 lbl_80407600[];
-extern "C" u8 lbl_8055DDA8[];
+extern "C" u8 wpadChannelInfoReceived[];
 extern "C" f32 lbl_80560E40;
 extern "C" f32 lbl_80560E3C;
 extern "C" s32 WPADiIsSpeakerEnabled(void*);
@@ -843,7 +843,7 @@ extern "C" void fn_800D16C4();
 
 extern u32 lbl_8055DDB0;
 extern "C" const char lbl_8031E9C0[];
-DECL_SECTION(".sdata") extern u8 lbl_8055DDA8[];
+DECL_SECTION(".sdata") extern u8 wpadChannelInfoReceived[];
 extern "C" s32 fn_800D1E5C(void *arg0, s32 arg1);
 extern "C" void fn_800D1668(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
@@ -3908,7 +3908,7 @@ extern "C" void fn_800D1668(s32 channel, s32 result);
 
 
 /* Per-controller active flags, one byte for each of the four controller slots. */
-#define gControllerActive lbl_8055DDA8
+#define gControllerActive wpadChannelInfoReceived
 extern "C" u8 fn_800D1688(s32 *indexPtr);
 
 
