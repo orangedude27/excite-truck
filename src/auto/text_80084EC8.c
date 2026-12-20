@@ -5695,7 +5695,7 @@ void btaPostTaskMsg(void *msg) {
 
 /* Stops a BTA system timer by removing the given timer-list entry from the
  * system control block's ptim queue (stopProtocolTimer stops the timer if it empties). */
-void fn_8007148C(s32 p_tle) {
+void btaSysStopTimer(s32 p_tle) {
     stopProtocolTimer((void **)((u8 *)&sBtaSys + 0x68), p_tle, &sBtaSys);
 }
 
@@ -5889,7 +5889,7 @@ void btaDmSignalStrength(u8 *pData) {
         *(u16 *)(btaDmControlBlock + 0x70) = *(u16 *)(pData + 0xA);
         bta_dm_signal_strength_timer_cback(0);
     } else {
-        fn_8007148C((s32)(btaDmControlBlock + 0x54));
+        btaSysStopTimer((s32)(btaDmControlBlock + 0x54));
     }
 }
 
@@ -5984,13 +5984,13 @@ s2done:
         if (sBtaDmSearch[0x79] != 0) {
             if (lbl_8055DC80 >= 4)
                 bteLogMsg0(0x503, lbl_803150C8);
-            fn_8007148C((s32)(sBtaDmSearch + 0x40));
+            btaSysStopTimer((s32)(sBtaDmSearch + 0x40));
             bta_dm_discover_next_device();
         }
     }
     if (btaDmControlBlock[0x72] != 0 && BTM_GetNumAclLinks() == 0) {
         btaDmControlBlock[0x72] = 0;
-        fn_8007148C((s32)(btaDmControlBlock + 0x74));
+        btaSysStopTimer((s32)(btaDmControlBlock + 0x74));
         *(void **)(btaDmControlBlock + 0x7C) = signalBtaDmDisableEvent;
         btaStartTimer((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
     }
@@ -6477,7 +6477,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     for (k = 0; k < 3; k++) {
         connEntry = btaDmControlBlock + (k << 5);
         if (connEntry[182] != 0 && bdcmp(connEntry + 176, peer_addr) == 0) {
-            fn_8007148C((s32)(connEntry + 152));
+            btaSysStopTimer((s32)(connEntry + 152));
             connEntry[182] = 0;
             break;
         }
@@ -6712,7 +6712,7 @@ loop_first:
     if (*(u8 *)((u8 *)entry + 0xB6) != 0 &&
         bdcmp((u8 *)entry + 0xB0, p + 8) == 0) {
         timer = entry + 0x98;
-        fn_8007148C((s32)timer);
+        btaSysStopTimer((s32)timer);
         *(u8 *)((u8 *)entry + 0xB6) = 0;
     } else {
         i++;
@@ -12090,7 +12090,7 @@ void bta_dm_discover(void *data) {
         btaStartTimer((s32)(search + 0x58), 0x205, timeout + 0x64);
 
     if (BTM_ReadRemoteDeviceName(sBtaDmSearch + 0x1A, (tBTM_CMPL_CB *)bta_dm_disc_remname_cback) != 1) {
-        fn_8007148C((s32)(sBtaDmSearch + 0x58));
+        btaSysStopTimer((s32)(sBtaDmSearch + 0x58));
         msg_buf = GKI_getbuf(0x110);
         if (msg_buf != 0) {
             bdAddrCopy((u8 *)msg_buf + 8, sBtaDmSearch + 0x1A);
@@ -12113,7 +12113,7 @@ void bta_dm_discover(void *data) {
 #define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     btaStartTimer
-#define bta_sys_stop_timer                      fn_8007148C
+#define bta_sys_stop_timer                      btaSysStopTimer
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback
 
 /* bta_dm_search_cb fields */
@@ -12699,7 +12699,7 @@ void btaDmRmtNameNotifyCback(u8 *bdAddr, u8 *devClass, u8 *bdName) {
 void bta_dm_remname_cback(u8 *p_remote_name) {
     void *msg;
     u8 *bd_addr;
-    fn_8007148C((s32)(sBtaDmSearch + 0x58));
+    btaSysStopTimer((s32)(sBtaDmSearch + 0x58));
     msg = GKI_getbuf(0x110);
     if (msg != 0) {
         bd_addr = *(u8 **)(sBtaDmSearch + 4) + 2;

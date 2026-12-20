@@ -1855,7 +1855,7 @@ extern void bta_sys_init(void);
 extern void btaPostTaskMsg(void *msg);
 
 
-extern void fn_8007148C(s32 p_tle);
+extern void btaSysStopTimer(s32 p_tle);
 
 
 extern void btaStartTimer(s32 p_tle, u16 type, s32 timeout);
@@ -2640,7 +2640,7 @@ extern void fn_80072A98(void *);
 #define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
 #define bta_sys_start_timer                     btaStartTimer
-#define bta_sys_stop_timer                      fn_8007148C
+#define bta_sys_stop_timer                      btaSysStopTimer
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback
 
 /* bta_dm_search_cb fields */
