@@ -1085,13 +1085,13 @@ void fn_8028F854(void) {}
     return object;
 }
 
-void resetEffectPlayback(int playbackState) {
-    /* Reset an effect's timed playback cursor: index (-1) and count (0) at +0x90/+0x94, phase (0.0) at +0x9C. */
-    volatile int *fields = (volatile int *)playbackState;
+/* Reset an effect's timed playback cursor: index (-1) and count (0) at +0x90/+0x94, phase (0.0) at +0x9C. */
+void resetEffectPlayback(int effect) {
+    volatile int *fields = (volatile int *)effect;
     float initialPhase = lbl_80564420;
     fields[36] = -1;
     fields[37] = 0;
-    *(volatile float *)((char *)playbackState + 0x9C) = initialPhase;
+    *(volatile float *)((char *)effect + 0x9C) = initialPhase;
 }
 
 extern float s_floatEpsilon;
