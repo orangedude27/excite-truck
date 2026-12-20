@@ -2134,7 +2134,7 @@ u8 fn_80007CDC(void *obj) {
     return ((u8 *)obj)[4];
 }
 
-s32 fn_80007CE4(void) {
+s32 queueCameraModeOverride0B(void) {
     /* Queue one-shot override code 0x0b for all four players (queuePlayerGameOverride index -1). */
     return queuePlayerGameOverride(0xb, -1);
 }
