@@ -3472,7 +3472,7 @@ extern "C" void resetPhysPathAse(void *element) {
 }
 
 #pragma cplusplus on
-extern "C" void dispatchVirtual0x34OnCue(void *effect) {
+/* Virtual-dispatch thunk: invoke the cue object's virtual method at vtable +0x34 (slot 13), same shape as dispatchVirtual0x34. */ extern "C" void dispatchVirtual0x34OnCue(void *effect) {
     /* Virtual dispatch on an action-sequence TimedEffect cue: jump to the
        vtable entry at offset 0x34 (vtable slot 13) on effect. */
     struct TimedEffectVtbl {
