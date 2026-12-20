@@ -152,7 +152,7 @@ enum {
 #pragma push
 #pragma dont_inline on
 /* Set the active HUD overlay pointer for one player slot in the session table. */
-void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
+/* Set the active HUD overlay pointer for one player slot in the per-player HUD table. */ void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
     gOverlayManager[playerIndex * 4 + 4] = overlay;
 }
 #pragma pop
