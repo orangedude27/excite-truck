@@ -1773,7 +1773,7 @@ extern void bta_dm_link_quality_cback(unsigned char *);
 extern u8 lbl_803150C8[];
 extern u8 fn_80077DD8(void);
 extern void bta_dm_discover_next_device(void);
-extern void fn_80073464(void);
+extern void signalBtaDmDisableEvent(void);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 extern void bdAddrCopy(void *, const void *);

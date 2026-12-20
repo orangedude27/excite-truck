@@ -5932,7 +5932,7 @@ void bta_dm_acl_change_cback(u8 *bd_addr, s32 unused1, s32 unused2, s32 unused3,
 extern u8 lbl_803150C8[];
 extern u8 fn_80077DD8(void);
 extern void bta_dm_discover_next_device(void);
-extern void fn_80073464(void);
+extern void signalBtaDmDisableEvent(void);
 #pragma opt_propagation off
 /* Handles a BTA_DM_ACL_CHANGE_EVT message: on link-up adds the peer to bta_dm_cb's
  * connected-device list and reports BTA_DM_LINK_UP_EVT; on link-down removes it,
@@ -5991,7 +5991,7 @@ s2done:
     if (btaDmControlBlock[0x72] != 0 && BTM_GetNumAclLinks() == 0) {
         btaDmControlBlock[0x72] = 0;
         fn_8007148C((s32)(btaDmControlBlock + 0x74));
-        *(void **)(btaDmControlBlock + 0x7C) = fn_80073464;
+        *(void **)(btaDmControlBlock + 0x7C) = signalBtaDmDisableEvent;
         btaStartTimer((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
     }
     bdcpy(secEvent, bdAddr);
@@ -6001,7 +6001,7 @@ s2done:
 #pragma opt_propagation reset
 extern void bdAddrCopy(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
-void fn_80073464(void) {
+void signalBtaDmDisableEvent(void) {
     /* Disable-timer callback: report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held at +0x50. */
     ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
 }
@@ -11897,7 +11897,7 @@ extern const BD_ADDR BT_BD_ANY;
 void bta_dm_disable(void) {
     /* BTA device-manager disable: set L2CAP idle timeout for any BD addr, disable
      * BTA/sys and inquiry/connectability, tear down PM state. If no ACL links
-     * remain, arm the disable timer (+0x74) for 1000 ms with callback fn_80073464
+     * remain, arm the disable timer (+0x74) for 1000 ms with callback signalBtaDmDisableEvent
      * (+0x7C); otherwise mark disabling (+0x72) and arm a 5000 ms timer with
      * bta_dm_disable_timer_cback. */
     extern void bta_dm_disable_timer_cback(void);
@@ -11910,7 +11910,7 @@ void bta_dm_disable(void) {
     fn_800740A4();
 
     if (BTM_GetNumAclLinks() == 0) {
-        *(void (**)(void))(btaDmControlBlock + 0x7C) = fn_80073464;
+        *(void (**)(void))(btaDmControlBlock + 0x7C) = signalBtaDmDisableEvent;
         btaStartTimer((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
         return;
     }

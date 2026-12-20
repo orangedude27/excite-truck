@@ -1848,13 +1848,13 @@ extern void bta_dm_signal_strength_timer_cback(void *timerEnt);
 extern u8 lbl_803150C8[];
 extern u8 fn_80077DD8(void);
 extern void bta_dm_discover_next_device(void);
-extern void fn_80073464(void);
+extern void signalBtaDmDisableEvent(void);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 extern void bdAddrCopy(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
-extern void fn_80073464(void);
+extern void signalBtaDmDisableEvent(void);
 
 
 extern void bta_dm_rssi_cback(unsigned char *p_data);
