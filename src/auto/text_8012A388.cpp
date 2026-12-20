@@ -356,7 +356,7 @@ extern "C" s32 boundedStringCopy(void *, s32, s32);
 extern "C" s32 findOrAddStreamEntry(void *);
 extern "C" s32 getStreamEntryInfo(s32, s32 *, s32 *);
 #pragma scheduling off
-extern "C" void markLoadRetryAndWait(void) {
+/* Raise the load-retry flag and busy-wait 50 ms on the millisecond timer. */ extern "C" void markLoadRetryAndWait(void) {
     /* Raise the load-retry flag and busy-wait 50 ms (0x32) on the millisecond timer. */
     gLoadRetryFlag = 1;
     KERNEL_WaitMilliseconds(0x32);
