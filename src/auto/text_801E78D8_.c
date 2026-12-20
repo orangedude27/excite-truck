@@ -632,7 +632,7 @@ extern "C" void drawPlayerScene(void) {
 #define ModeTimerPastIntro modeTimerPastIntro       /* nonzero once the intro timer has expired */
 #define CurrentPlayerIndex sCurrentPlayerIndex      /* player this pass draws, set by updateGameFrame */
 #define ReadPlayerViewportRect getPlayerViewportRect  /* per-player viewport rect out of the camera configs */
-#define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
+#define GetPlayerCameraFloat54 getPlayerCameraFloat54 /* float field 0x54 of a player's camera config */
 #define ApplySurfaceAngleTable applySurfaceAngleTable /* per-entry surface-angle table setup */
 #define DrawSceneObjects drawSceneObjects       /* virtual method 2 on every scene object */
 #define sDrawListBase sPlayerDrawListBase         /* 0x38-byte draw-list block, one per player slot */
@@ -962,7 +962,7 @@ int getOverlayFadeValue(void) {
 
 #undef sPlayerConfigs
 
-float fn_801E8854(long playerIndex) {
+float getPlayerCameraFloat54(long playerIndex) {
     /* Return the float field at offset 0x54 of the indexed player's camera/viewport config; a negative index selects the current player. */
     #define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
     #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
