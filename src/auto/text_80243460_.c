@@ -664,7 +664,7 @@ void backspaceMenuTextEntry(void *menu) {
     appendTextPlaceholder(*(char **)((char *)menu + 0x18), *(char **)((char *)menu + 0x1C));
 }
 
-void toggleMenuListTwoLabelFlag(void *menu) {
+/* Toggles the two-label flag (byte at +0x29) of this menu list. */ void toggleMenuListTwoLabelFlag(void *menu) {
     /* Toggle the two-label flag (MenuListObject.toggle at +0x29) of this menu list. */
     *(s8 *)((u8 *)menu + 0x29) = !*(u8 *)((u8 *)menu + 0x29);
 }
