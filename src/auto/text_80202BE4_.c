@@ -805,7 +805,7 @@ void fn_80203EC0(void) {
     }
 }
 
-void drawShadowMapIfEnabled(void) {
+/* Draw the shadow/SWL map passes when sShadowMapEnabled is set; nothing happens otherwise. */ void drawShadowMapIfEnabled(void) {
     /* If the shadow-map enable flag is set, run the shadow/SWL map work for the current map slot. */
     if (sShadowMapEnabled == 0) {
         return;
