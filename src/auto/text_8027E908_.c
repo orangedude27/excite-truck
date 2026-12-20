@@ -2882,7 +2882,7 @@ extern "C" int fn_802812B4(int *, void *, int *, void *);
 extern "C" void fn_8027EEE4(int);
 extern "C" void *constructChassisList(int);
 extern "C" int getCareerCompletedChassisCount(void);
-extern "C" int fn_800196F0(void);
+extern "C" int showCareerCompletedCarUnlock(void);
 extern "C" void buildAndPlaySequenceBuffer(int, int, void *, int);
 extern "C" int startCredits(int, int, int);
 extern "C" void fn_8027F09C(int);
@@ -3014,7 +3014,7 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
         if (stateBytes[2] != 0) {
             sequence = (Sequence *)constructChassisList(1);
             sequence->setup(getCareerCompletedChassisCount(), 1, 0);
-            sequence->finish(0, fn_800196F0());
+            sequence->finish(0, showCareerCompletedCarUnlock());
             buildAndPlaySequenceBuffer(0, 0, sequence, 0);
             if (sequence) {
                 sequence->hide(1);

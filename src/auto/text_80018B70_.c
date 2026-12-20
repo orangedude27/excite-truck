@@ -297,7 +297,7 @@ void fn_800196FC(void) {
 }
 
 /* Fire the "career completed" car-unlock event path. */
-void fn_800196F0(void) {
+void showCareerCompletedCarUnlock(void) {
 #define EVENT_CAR_UNLOCK_CAREER_COMPLETED lbl_802FD404
     getLocalizedText(EVENT_CAR_UNLOCK_CAREER_COMPLETED);
 #undef EVENT_CAR_UNLOCK_CAREER_COMPLETED
