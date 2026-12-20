@@ -292,7 +292,7 @@ s32 getCarMgrEntry(s32 index) {
 }
 
 /* Store value in the +0x08 field of CarMgr car record index. */
-void setCarMgrEntryValue(s32 index, s32 value) {
+/* Writes value to the +0x08 field of CarMgr record `index` (used by setupVehicleDashboard to update a car's value). */ void setCarMgrEntryValue(s32 index, s32 value) {
     struct CarMgrEntry *entry = (struct CarMgrEntry *)(*(s32 *)&carMgrInfo + index * 0xBC);
     entry->unk08 = value;
 }
