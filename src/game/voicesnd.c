@@ -4,7 +4,7 @@
 // auto/text_8020BCB8_.c pending a promotion pass.
 extern void *spuChannelAllocate(int);
 extern void fn_802E6ABC(int);
-extern void fn_80207938(void);
+extern void logSoundGrabFailure(void);
 extern void spuChannelStartLoop(void *);
 extern void spuChannelStart(void *);
 extern const char lbl_8033C3D8[], lbl_8033C3E4[], lbl_8033C4A0[], lbl_8033C4C8[];
@@ -757,7 +757,7 @@ void fn_8020B344(void) {
 #define SND_Start(v) spuChannelStart(v)      // play once, from the start
 #define SND_StartLoop(v) spuChannelStartLoop(v)  // start looping unless already playing
 #define SND_Name(res) fn_802E6ABC((int)(res))
-#define SND_ReportGrabFailed() fn_80207938()  // "sound: %08d: grab failed (%s)"
+#define SND_ReportGrabFailed() logSoundGrabFailure()  // "sound: %08d: grab failed (%s)"
 
 // The volume knobs (MASTER_VOLUME, VOLUME_SCALE, FLOAT_ZERO, FLOAT_ONE,
 // FLOAT_NEG_ONE) are defined above, next to VoiceMixerDevice_Update.
@@ -969,7 +969,7 @@ void VoiceSnd_mute(void *self) {
 
 extern void *spuChannelAllocate(int);
 extern void fn_802E6ABC(int);
-extern void fn_80207938(void);
+extern void logSoundGrabFailure(void);
 extern void spuChannelStartLoop(void *);
 extern void spuChannelStart(void *);
 #pragma push
