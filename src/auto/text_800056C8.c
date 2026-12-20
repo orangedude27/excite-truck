@@ -2069,7 +2069,7 @@ void *getKioskDeadDriverOverlayName(void) {
 }
 
 extern u8 lbl_802FB6D0[];
-/* Returns the "<unknown>" fallback name string. */
+/* Overlay-class name getter: returns the "<unknown>" fallback name string (vtable slot, like getArenaOverlayName). */
 void *getUnknownObjectName(void) {
     #define s_unknownName lbl_802FB6D0
     return s_unknownName;
