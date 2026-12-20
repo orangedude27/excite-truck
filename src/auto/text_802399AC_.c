@@ -913,7 +913,7 @@ s32 fn_8023AE10(void *selector) {
 }
 
 /* Return 1 when the selector's +0x1C index is above zero (it can step back). */
-s32 canStepSelectorAltBackward(void *selector) {
+/* Return 1 when the selector's alternate index (+0x1C) is above zero, so a backward step is possible. */ s32 canStepSelectorAltBackward(void *selector) {
     return *(s32 *)*(s32 **)((char *)selector + 0x1C) > 0;
 }
 
