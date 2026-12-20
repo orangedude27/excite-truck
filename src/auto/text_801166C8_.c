@@ -4577,7 +4577,7 @@ void decodePermutation16(s32 readerRaw, s32 outA, s32 outB, s32 permRaw) {
     ((BitReader8011 *)arg0)->value = bitBuf;
     ((BitReader8011 *)arg0)->count = (u32)bitCount;
 }
-void fn_8011CD78(void* table, void* bits) {
+void binkDecodeBandPattern(void* table, void* bits) {
     /* Decode one pattern from the shared bitstream into this table: pattern pointer
      * at +0x24, extra bit count at +0x20, 16-byte permutation at +0x10. */
     decodePermutation16((s32)bits, (s32)((u8*)table + 0x24), (s32)((u8*)table + 0x20), (s32)((u8*)table + 0x10));
@@ -5369,7 +5369,7 @@ void binkInitPlaneSizes(void *planeSizes, u32 width) {
     sizes[8] = binkPlaneByteSize(0x200, width, 4, 0x30);
 }
 
-extern void fn_8011CD78(void *, void *);
+extern void binkDecodeBandPattern(void *, void *);
 extern void fn_8011D0E8(void *, void *, void *);
 extern void fn_8011D378(void *, void *, void *);
 s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buffers, s32 offset, s32 flags) {
@@ -5395,13 +5395,13 @@ s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buf
     initBandState(buffers[6], base + 0xB0, 0x200, width, 0xB, 1, 0);
     initBandState(buffers[7], base + 0x80, 0x200, width, 0xB, 1, 1);
     initBandState(buffers[8], base + 0x50, 0x200, width, 4, 0x30, 0);
-    fn_8011CD78(base + 0x1D0, base);
-    fn_8011CD78(base + 0x1A0, base);
+    binkDecodeBandPattern(base + 0x1D0, base);
+    binkDecodeBandPattern(base + 0x1A0, base);
     binkDecodePermTables((s32)(base + 0x170), (s32)base, (s32)(base + 0x280));
-    fn_8011CD78(base + 0x140, base);
-    fn_8011CD78(base + 0x110, base);
-    fn_8011CD78(base + 0xE0, base);
-    fn_8011CD78(base + 0x50, base);
+    binkDecodeBandPattern(base + 0x140, base);
+    binkDecodeBandPattern(base + 0x110, base);
+    binkDecodeBandPattern(base + 0xE0, base);
+    binkDecodeBandPattern(base + 0x50, base);
     decode(base + 0x180, base + 0x10, base + 0x290);
     return buffers;
 }
@@ -9707,7 +9707,7 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
                             buf[var_r31] = temp_r26 + 1;
                             var_r31 += 1;
                             RB8011(var_r24);
-                            (arg0 + temp_r26)[1] = (var_r24 & 1) ? temp_r7_2 : var_r12;
+                            arg0[temp_r26 + 1] = (var_r24 & 1) ? temp_r7_2 : var_r12;
                             if (var_r30++ == arg2) goto done;
                         }
                         RB8011(var_r24);
