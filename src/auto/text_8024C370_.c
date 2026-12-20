@@ -635,7 +635,7 @@ int fn_8024CEF0(void) {
 }
 #pragma pop
 /* Show the save-slot select dialog with no confirmation callback and store the chosen slot in *selectedSlot (0 = cancelled); the "Use existing profile" action (useExistingProfile). */
-int fn_8024CF48(int *selectedSlot) {
+int selectSaveSlotForExistingProfile(int *selectedSlot) {
     fn_8024CC54(selectedSlot, 0, 0);
 }
 
@@ -666,7 +666,7 @@ void createNewProfile(void) {
 /* "Use existing profile" action: show the save-slot select dialog and, if the player chose a slot, make that ident slot the current identity. */ void useExistingProfile(void) {
     /* "Use existing profile": ask which slot to use, then make that slot the current identity. */
     int selectedSlot;
-    if (((int (*)(int *))fn_8024CF48)(&selectedSlot) != 0) selectIdentSlot(selectedSlot);
+    if (((int (*)(int *))selectSaveSlotForExistingProfile)(&selectedSlot) != 0) selectIdentSlot(selectedSlot);
 }
 
 extern double lbl_80563938;
