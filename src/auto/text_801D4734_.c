@@ -2065,9 +2065,9 @@ extern "C" int fn_801D6948(void *out, void *object) {
 #pragma pop
 
 int fn_801D6C28(void) {
-    extern char lbl_80338868[];
+    extern char kSoundEffectASEName[];
     /* Return the address of the "SoundEffect_ASE" name string, used to register and identify that action-sequence element class. */
-    return (int)lbl_80338868;
+    return (int)kSoundEffectASEName;
 }
 
 /* state() of a SoundEffect_ASE action-sequence element (vtable slot +0x18): report the
@@ -2225,7 +2225,7 @@ done_text:
 #pragma scheduling reset
 #pragma cplusplus reset
 
-extern char lbl_80338868[];
+extern char kSoundEffectASEName[];
 extern char textASEVtable[];
 extern char lbl_80338878[];
 /* Return the address of the "Text_ASE" name string, used to register and
