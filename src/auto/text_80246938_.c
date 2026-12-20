@@ -263,7 +263,7 @@ void showLogoLayout(void *layoutName) {
     return object;
 }
 
-void fn_80246DE8(void) {
+void showNintendoLogo(void) {
     /* Show the Nintendo logo splash layout ("LogoNint.lyt"). */
     showLogoLayout(lbl_803432EC);
 }
@@ -491,7 +491,7 @@ extern "C" void runKioskDemoSelection(void) {
         if (demoIndex != 0) {
             demoIndex = 0;
         } else {
-            fn_80246DE8();
+            showNintendoLogo();
             fn_80246DF4();
             fn_80246E00();
         }
@@ -549,7 +549,7 @@ loop_done:
 #pragma cplusplus reset
 #pragma pop
 
-#pragma dont_inline fn_80246DE8
+#pragma dont_inline showNintendoLogo
 #pragma dont_inline fn_80246DF4
 #pragma dont_inline fn_80246E00
 #pragma dont_inline fadeOutMusic
@@ -1950,7 +1950,7 @@ void applyMenuGroupVisibility(void *menu) {
 #pragma pop
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-#pragma dont_inline fn_80246DE8
+#pragma dont_inline showNintendoLogo
 #pragma dont_inline fn_80246DF4
 #pragma dont_inline fn_80246E00
 #pragma dont_inline fadeOutMusic
