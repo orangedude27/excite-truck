@@ -793,7 +793,7 @@ void queueTrackDeltaBackwardForPlayer(long playerIndex) {
 
 extern long queueTrackDelta(long);
 /* Queue a forward (+1) track-selection delta for a player, using the current player when the index is negative. */
-void queueTrackDeltaForwardForPlayer(long playerIndex) {
+/* Queue a forward (+1) track-selection delta for a player, using the current player when the index is negative. */ void queueTrackDeltaForwardForPlayer(long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     queueTrackDelta(playerIndex);
