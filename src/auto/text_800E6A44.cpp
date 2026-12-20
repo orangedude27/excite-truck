@@ -574,7 +574,7 @@ extern "C" float Atan2FIdx__Q24nw4r4mathFff(float y, float x) {
 extern "C" void __ct__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void fn_8002F53C(void *, void *, void *, s32, s32); /* extern */
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *, int);
-extern "C" void fn_800E2C98(void *);
+extern "C" void initLinkList(void *);
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
@@ -628,7 +628,7 @@ void *fn_800E279C(void *arg0)
   *((int *) (p + 0x6CA4)) = 0;
   *((int *) (p + 0x6CA8)) = 0;
   FillTmp((ElemTmp *) (p + 0x6CCC), (ElemTmp *) (p + 0x6CAC), 0.0f);
-  fn_8002F53C(p + 0x6CCC, &fn_800E2C98, &__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xC, 3);
+  fn_8002F53C(p + 0x6CCC, &initLinkList, &__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xC, 3);
   {
     *((int *) (p + 0x6C3C)) = 0;
     *((float *) (p + 0x6C34)) = 1.0f;
@@ -676,7 +676,7 @@ void *fn_800E279C(void *arg0)
   return arg0;
 }
 #pragma pop
-extern "C" void fn_800E2C98(void *list) {
+extern "C" void initLinkList(void *list) {
     /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
      * make the sentinel link at +4 point to itself so the list starts empty. */
     int *sentinel = (int *)((char *)list + 4);

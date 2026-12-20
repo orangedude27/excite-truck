@@ -572,7 +572,7 @@ extern "C" float Atan2FIdx__Q24nw4r4mathFff(float y, float x) {
 extern "C" void __ct__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void fn_8002F53C(void *, void *, void *, s32, s32); /* extern */
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *, int);
-extern "C" void fn_800E2C98(void *);
+extern "C" void initLinkList(void *);
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
@@ -626,7 +626,7 @@ void *fn_800E279C(void *arg0)
   *((int *) (p + 0x6CA4)) = 0;
   *((int *) (p + 0x6CA8)) = 0;
   FillTmp((ElemTmp *) (p + 0x6CCC), (ElemTmp *) (p + 0x6CAC), 0.0f);
-  fn_8002F53C(p + 0x6CCC, &fn_800E2C98, &__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xC, 3);
+  fn_8002F53C(p + 0x6CCC, &initLinkList, &__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xC, 3);
   {
     *((int *) (p + 0x6C3C)) = 0;
     *((float *) (p + 0x6C34)) = 1.0f;
@@ -674,7 +674,7 @@ void *fn_800E279C(void *arg0)
   return arg0;
 }
 #pragma pop
-extern "C" void fn_800E2C98(void *list) {
+extern "C" void initLinkList(void *list) {
     /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
      * make the sentinel link at +4 point to itself so the list starts empty. */
     int *sentinel = (int *)((char *)list + 4);
@@ -737,6 +737,7 @@ static inline nw4hbm::ut::detail::LinkListNode *AxVoiceListNode(void *p)
 #pragma always_inline reset
 extern "C" void fn_800E2E24(void *self)
 {
+  unsigned int temp;
   if ((*((unsigned char *) (((char *) self) + 0x6C30))) == 0)
   {
     if (AIGetDMAStatus() == 0)
@@ -749,7 +750,8 @@ extern "C" void fn_800E2E24(void *self)
     int i = 0;
     do
     {
-      if (((base + (offset & 0xFFu)) + 0x2C) == 0)
+      temp = base + 0x2C;
+      if ((temp + (offset & 0xFFu)) == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
       }
@@ -1365,33 +1367,22 @@ extern const char lbl_80321FE8[];
 #pragma opt_common_subs off
 extern "C" void fn_800E3DDC(void *arg0, void *arg1)
 {
-  struct Mgr
-  {
-    char pad0[0x14];
-    char activeList[0xC];
-    char freeList[0x4];
-    char pad1[8];
-    void *head;
-    char pad2[0x6c31 - 0x1c];
-    unsigned char flag;
-  };
-  Mgr *m = (Mgr *) arg0;
-  register void *it1;
-  register void *it2;
-  register unsigned int level;
-  register unsigned int outerLevel = OSDisableInterrupts();
-  level = (0, OSDisableInterrupts());
+  void *it1;
+  void *it2;
+  unsigned int outerLevel = OSDisableInterrupts();
+  unsigned int level = OSDisableInterrupts();
   if (arg1 == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
   }
   void *link = ((char *) arg1) + 0x1A8;
-  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(m->activeList, link);
-  it1 = ((char *) arg0) + 0x24;
+  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x14, link);
+  void *end = ((char *) arg0) + 0x24;
   if (arg1 == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, (short) 0x233, lbl_80322130);
   }
+  it1 = end;
   Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x20, &it1, link);
   OSRestoreInterrupts(level);
   level = OSDisableInterrupts();
@@ -1434,6 +1425,7 @@ extern "C" void fn_800E3DDC(void *arg0, void *arg1)
       if ((*((int *) (((char *) n) - 0x84))) != 0xFF)
       {
         int a;
+        int b;
         if (n == 0)
         {
           Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
@@ -1443,7 +1435,7 @@ extern "C" void fn_800E3DDC(void *arg0, void *arg1)
         for (a = 0; a < (*((int *) (base + 0x104))); a++)
         {
           char *entry = row;
-          for (a = 0; a < (*((int *) (base + 0x108))); a++)
+          for (b = 0; b < (*((int *) (base + 0x108))); b++)
           {
             void *input = *((void **) (entry + 0xC));
             if (input != 0)
@@ -1554,29 +1546,27 @@ extern "C" void UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
 #pragma use_lmw_stmw reset
 extern "C" void fn_800E41EC(void)
 {
-  { s32 one = 1;
   if (((signed char) lbl_8055DE18) == 0)
   {
     fn_800E279C(&lbl_80407F6C);
     __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
-    lbl_8055DE18 = one;
+    lbl_8055DE18 = 1;
   }
   void *node = *((void **) (lbl_80407F6C + 0xC));
   char *base = lbl_80407F6C;
+  goto loop_cond;
   do
   {
     void *current = node;
     node = *((void **) current);
-    if (current == 0)
-    {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010);
-    }
+    (void) ((current != 0) || (Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010), 0));
     (*((void (**)()) (((char *) current) + 8)))();
+loop_cond:
     if (((signed char) lbl_8055DE18) == 0)
     {
       fn_800E279C(&lbl_80407F6C);
       __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
-      lbl_8055DE18 = one;
+      lbl_8055DE18 = 1;
     }
   }
   while (((void *) (base + 0xC)) != node);
@@ -1584,7 +1574,7 @@ extern "C" void fn_800E41EC(void)
   {
     fn_800E279C(base);
     __register_global_object(base, (void *) fn_800E2D74, &lbl_80407F60);
-    lbl_8055DE18 = one;
+    lbl_8055DE18 = 1;
   }
   if ((*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C))) != 0)
   {
@@ -1592,11 +1582,10 @@ extern "C" void fn_800E41EC(void)
     {
       fn_800E279C(&lbl_80407F6C);
       __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
-      lbl_8055DE18 = one;
+      lbl_8055DE18 = 1;
     }
     void (*cb)(void *) = (void (*)(void *)) (*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C)));
     cb(&lbl_80407F6C);
-  }
   }
 }
 #pragma pop
