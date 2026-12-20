@@ -565,17 +565,22 @@ extern const char sEffectNameFormat[];
 extern u32 sConfigKeyDur;
 #pragma dont_inline on
 #pragma cplusplus on
-void readSpawnEffects(void *arg0, void *arg1) {
-    struct Dummy {
+void readSpawnEffects(void *listArg, void *sceneObjArg) {
+    /* Read up to four "effect%d" children of the scene object into the event
+       entry's effect list, recording each child's "id" and "dur" (default
+       0.0f).  readSpawnMinSpeed -- called here with the same two arguments
+       already in r3/r4 -- fills the entry's enabled/minSpeed words and gates
+       the whole list; the first entry is always id -1. */
+    struct SoeventChild {
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void f3();
         virtual void f4();
-        virtual s32 fn1C(u32);
+        virtual s32 getConfigInt(u32);   /* slot 0x1C: the "id" key */
         virtual void f6();
         virtual void f7();
-        virtual f32 fn28(void *, f32);
+        virtual f32 getFloat(void *, f32);  /* slot 0x28: the "dur" key */
         virtual void f9();
         virtual void f10();
         virtual void f11();
@@ -588,7 +593,7 @@ void readSpawnEffects(void *arg0, void *arg1) {
         virtual void f18();
         virtual void f19();
         virtual void f20();
-        virtual void *fn5C(u32);
+        virtual void *findChild(u32);   /* slot 0x5C */
     };
     struct EffectList {
         u8 enabled;
@@ -596,26 +601,26 @@ void readSpawnEffects(void *arg0, void *arg1) {
         struct { s32 id; f32 delay; } effects[4];
         s32 count;
     };
-    char name[0x20];
-    Dummy *item;
-    s32 index;
-    f32 value;
-    EffectList *list = (EffectList *)arg0;
+    char childName[0x20];
+    struct SoeventChild *child;
+    s32 effectId;
+    f32 delay;
+    struct EffectList *list = (struct EffectList *)listArg;
     if (((s32 (*)(void))readSpawnMinSpeed)() != 0) {
         list->count = 0;
         list->effects[list->count].id = -1;
         list->count++;
         while (list->count < 4) {
-            boundedSprintf(name, 0x20, sEffectNameFormat, list->count);
-            item = (Dummy *)((Dummy *)arg1)->fn5C((u32)name);
-            if (item == 0) {
+            boundedSprintf(childName, 0x20, sEffectNameFormat, list->count);
+            child = (struct SoeventChild *)((struct SoeventChild *)sceneObjArg)->findChild((u32)childName);
+            if (child == 0) {
                 break;
             }
-            index = item->fn1C((u32)&sConfigKeyID);
-            value = kZeroF32;
-            list->effects[list->count].id = index;
-            value = item->fn28((void *)&sConfigKeyDur, value);
-            list->effects[list->count].delay = value;
+            effectId = child->getConfigInt((u32)&sConfigKeyID);
+            delay = kZeroF32;
+            list->effects[list->count].id = effectId;
+            delay = child->getFloat((void *)&sConfigKeyDur, delay);
+            list->effects[list->count].delay = delay;
             list->count++;
         }
     }
