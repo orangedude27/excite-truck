@@ -342,7 +342,7 @@ void initCreditsEffectItem(void *arg0) {
 }
 
 #pragma scheduling invalid_target
-void initCreditsObject(void *obj) {
+/* Construct the credits object: install its vtable, clear the state word, publish it as sCreditsObject. */ void initCreditsObject(void *obj) {
     /* Construct the credits/timer object: install its vtable at +0, clear the
      * state word at +0x14, and publish it as the current object sCreditsObject. */
     extern char lbl_803466D8[];
