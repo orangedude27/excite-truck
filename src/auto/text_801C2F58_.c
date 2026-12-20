@@ -739,7 +739,7 @@ extern double atan2Thunk(f32, f32);
 extern f32 getAIGapDistance(void);
 extern u8 *getLeagueData(s32);
 extern void dispatchStartPlacement(void *, s32, s32);
-extern void fn_801B8048(void *, s32, f32, f32);
+extern void applyPathSampleMode0(void *, s32, f32, f32);
 extern s32 carTypeIsReal(s32, s32);
 extern void updateTrailerCar(s32);
 extern void *getDeitySlotThunk(s32);
@@ -946,7 +946,7 @@ __repair_literal = 4;
                         u8 *obj;
                         lift = liftBase + (*(f32 *)(getLeagueData(-1) + 4) + getAIGapDistance());
                         obj = (u8 *)getDeitySlotThunk(j);
-                        fn_801B8048(pl, (*(s32 (**)(void *))(*(u8 **)obj + 0x18))(obj), lbl_80562970,
+                        applyPathSampleMode0(pl, (*(s32 (**)(void *))(*(u8 **)obj + 0x18))(obj), lbl_80562970,
                                     xz[1] + -lift * (f32)n);
                     } else {
                         mtx.rot = ((struct Mtx34 *)(p + 0x274))->rot;

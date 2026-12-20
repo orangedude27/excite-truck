@@ -4223,7 +4223,7 @@ extern "C" void fn_80143214(void) {
 extern "C" void constructPathFollower(void *);
 extern "C" void setPathFollowerResource(void *, s32);
 extern "C" s32 getSceneCallbackSingleton(void);
-extern "C" void fn_801B8048(void *, void *, void *, f32, f32);
+extern "C" void applyPathSampleMode0(void *, void *, void *, f32, f32);
 extern "C" void destroySubobject(void *, s32, f32, f32, f32);
 extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805615A0;
@@ -4231,7 +4231,7 @@ extern "C" f32 lbl_805615A4;
 extern "C" f32 lbl_805615A8;
 #pragma scheduling invalid_target
 /* Computes and stores a transformed/scaled position from the given object state, updating its active flag and cleaning up the temporary transform context. */
-/* Positions obj via a temporary path-follower query (scene resource id from the PSSystem singleton, fn_801B8048 with the (linked+8 - 25) - 35 interpolation), then scales obj+0x18 by lbl_805615A8 (4.44444f) into obj+0x30, sets obj+0x44 and returns 1. */ extern "C" s32 positionAndScaleObjectFromPath(s32 unused, u8 *obj) {
+/* Positions obj via a temporary path-follower query (scene resource id from the PSSystem singleton, applyPathSampleMode0 with the (linked+8 - 25) - 35 interpolation), then scales obj+0x18 by lbl_805615A8 (4.44444f) into obj+0x30, sets obj+0x44 and returns 1. */ extern "C" s32 positionAndScaleObjectFromPath(s32 unused, u8 *obj) {
     u8 transformCtx[0x38];
     volatile f32 *inputPos = (volatile f32 *)(obj + 0x18);
     f32 *outputPos = (f32 *)(obj + 0x30);
@@ -4240,7 +4240,7 @@ extern "C" f32 lbl_805615A8;
     constructPathFollower(transformCtx);
     setPathFollowerResource(transformCtx, ((TObjC *)getSceneCallbackSingleton())->vC(0));
     u8 *linked = *(u8 **)(transformCtx + 0x2C);
-    fn_801B8048(obj, transformCtx, linked, kZeroScalar,
+    applyPathSampleMode0(obj, transformCtx, linked, kZeroScalar,
                 (*(f32 *)(linked + 8) - lbl_805615A0) - lbl_805615A4);
 
     scaledX = inputPos[0];
