@@ -1127,7 +1127,7 @@ extern f64 lbl_80560390;
     }
 }
 extern s32 getRealCarRecordCount(void);
-extern s32 fn_801EA9B0(s32);
+extern s32 getCarMgrEntryForSlot(s32);
 extern void drawScaledText(s32, s32, void *, s32, s32, f32, f32, f32, ...);
 extern f32 lbl_80560368, lbl_80560384, lbl_805603CC, lbl_805603D0;
 extern char lbl_80558BC4;
@@ -1174,7 +1174,7 @@ extern char lbl_80558BC4;
   rowStep = lbl_80560384;
   for (; place < (splitPlace = *((s32 *) ((*((u8 **) (((u8 *) sRaceState) + 0x30))) + 4))); ++place)
   {
-    drawScaledText(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
+    drawScaledText(-1, 9, &lbl_80558BC4, place, getCarMgrEntryForSlot(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
     screenY -= rowStep;
   }
 
@@ -1183,7 +1183,7 @@ extern char lbl_80558BC4;
   screenY -= rowStep;
   for (place = (*((s32 *) ((*((u8 **) (((u8 *) sRaceState) + 0x30))) + 4))) + 1; (place <= ((*((s32 *) ((*((u8 **) (((u8 *) sRaceState) + 0x30))) + 4))) + rowsAfter)) && (place <= getRealCarRecordCount()); ++place)
   {
-    drawScaledText(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
+    drawScaledText(-1, 9, &lbl_80558BC4, place, getCarMgrEntryForSlot(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
     screenY -= rowStep;
   }
 
