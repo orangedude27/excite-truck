@@ -24,7 +24,7 @@ extern void renderSwlMapFallback(void);
 extern long GetPlayerCarIndex(long);
 extern void setupCarPreviewScreen(void *, long, long);
 extern void fn_8001A1F0(void);
-extern void fn_801EA394(void);
+extern void setFadeColorByViewMode(void);
 extern void DrawList_setViewport(long, long, long, long);
 extern void fn_802CC73C(int);
 extern void updateWaterReflectionDuringIntroOrPlayer0(void);
@@ -156,7 +156,7 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
     createRaceResultTables(scene); PumpSystemTasks(); fn_80176460(scene + 0x3e4, scene, &viewFlags);
     if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(scene);
     fn_801EA1D8(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
-    fn_801EA394(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(scene);
+    setFadeColorByViewMode(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(scene);
     fn_80136764(); fn_8013477C(scene); initStaticGobSubsystem(scene); fn_80265D8C(scene);
     updateProgressMessage("load track", lbl_80562DA0); fn_801DCE0C(0);
     initializeTrackGrf(scene); getContestSlotEntry(*(long *)(scene + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
@@ -559,7 +559,7 @@ extern "C" void drawSceneObjects(void) {
     setupCarPreviewScreen(sPlayerDrawListBase, (long)((unsigned char *)carEntry + 0x28),
                 ((long)lbl_8055EB2C - 1) == 0);
     fn_8001A1F0();
-    fn_801EA394();
+    setFadeColorByViewMode();
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     fn_802CC73C((int)((long)lbl_8055EB2C <= 2));
     playerIndex = 0;
