@@ -373,8 +373,8 @@ void destroyModelEntryPool(s32 arg0);
 
 /* Shut down the model subsystem: clear the two manager pools (destroyModelManagers),
    then release the model-entry pool (destroyModelEntryPool). */
-void shutdownModelSubsystem(void* arg0) {
-    destroyModelEntryPool(destroyModelManagers(arg0));
+void shutdownModelSubsystem(void* unused) {
+    destroyModelEntryPool(destroyModelManagers(unused));
 }
 
 extern f32 lbl_80561970;
