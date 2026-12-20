@@ -16,7 +16,7 @@ typedef struct {
 } ProgressMessage;
 extern char sProgressMessage[];   // the ProgressMessage record
 extern char sProgressUpdateText[];
-extern float lbl_80560350;
+extern float sProgressHundred;
 extern float sProgressZero;
 extern char sProgressMessageDirty;
 extern char *strncpy(char *, const char *, size_t);
@@ -103,9 +103,9 @@ void updateProgressMessage(const char *text, float delta) {
 #pragma pop
 
 /* Advance the progress message: set its text to "ProgressUpdate" (sProgressUpdateText)
-   and add 100.0f (lbl_80560350) to its accumulated progress. */
+   and add 100.0f (sProgressHundred) to its accumulated progress. */
 void advanceProgressMessage(void) {
-    ((void(*)(const char *, float))updateProgressMessage)(sProgressUpdateText, lbl_80560350);
+    ((void(*)(const char *, float))updateProgressMessage)(sProgressUpdateText, sProgressHundred);
 }
 
 /* Clear the active progress message and replace its text. */
