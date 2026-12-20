@@ -5609,7 +5609,7 @@ extern void (*lbl_803C0AD8_callback)(void);
 
 /* Register a BTA system connection callback in the system control block's
  * prm_cb slot (offset 0x80), e.g. bta_dm_rm_cback for role management. */
-void setBtaSystemCallback(s32 callback) { *(s32 *)(sBtaSys + 0x80) = callback; }
+/* Register a callback in the BTA system control block's prm_cb slot (+0x80); called by bta_dm_enable. */ void setBtaSystemCallback(s32 callback) { *(s32 *)(sBtaSys + 0x80) = callback; }
 
 /* Register the BTA DM compression callback in slot +0x88 of the system control block. */
 void fn_80071088(s32 callback) { *(s32 *)(sBtaSys + 0x88) = callback; }
