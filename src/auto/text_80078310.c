@@ -723,7 +723,7 @@ extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
-extern void fn_80070F90(void *ptr);
+extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
@@ -2028,7 +2028,7 @@ tBTM_STATUS BTM_ReadRSSI(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0) = p_cb;
     if (btsnd_hcic_read_rssi(*(u16 *)aclRecord) == 0) {
         *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0) = NULL;
-        fn_80070F90(btmControlBlock + 0x5C8);
+        removeTimerFromBtuQueue(btmControlBlock + 0x5C8);
         return 3;
     }
     return 1;
@@ -2072,7 +2072,7 @@ tBTM_STATUS BTM_ReadLinkQuality(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     btu_start_timer((TIMER_LIST_ENT *)(btmControlBlock + 0x5E4), 9, 3);
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5FC) = p_cb;
     if (((u8 (*)(u16))btsnd_hcic_auth_request_800858B0)(*(u16 *)p_dev_rec) == 0) {
-        fn_80070F90(btmControlBlock + 0x5E4);
+        removeTimerFromBtuQueue(btmControlBlock + 0x5E4);
         *(u32 *)(btmControlBlock + 0x5FC) = 0;
         return (tBTM_STATUS)3;
     }
@@ -2090,7 +2090,7 @@ void btm_read_rssi_complete(u8 *hciEvent) {
 
     completionCb = *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0);
     aclRec = btmControlBlock + 0x34;
-    fn_80070F90(btmControlBlock + 0x5C8);
+    removeTimerFromBtuQueue(btmControlBlock + 0x5C8);
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0) = 0;
 
     if (completionCb != 0) {
@@ -2138,7 +2138,7 @@ void btm_read_link_quality_complete(u8 *hciEvent) {
 
     completionCb = btm_cb_lnk_qual_cmpl_cb;
     aclRec = btm_cb_acl_db;
-    fn_80070F90(btm_cb_rssi_timer); /* btu_stop_timer: the link-quality path reuses the RSSI timer */
+    removeTimerFromBtuQueue(btm_cb_rssi_timer); /* btu_stop_timer: the link-quality path reuses the RSSI timer */
     btm_cb_lnk_qual_cmpl_cb = 0;
 
     if (completionCb != 0) {

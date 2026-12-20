@@ -723,7 +723,7 @@ extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
-extern void fn_80070F90(void *ptr);
+extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
@@ -5546,7 +5546,7 @@ void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout) {
 
 extern unsigned char lbl_803C0A50[];
 extern unsigned char sBtaSys[];
-void fn_80070F90(void *p_tle) {
+void removeTimerFromBtuQueue(void *p_tle) {
     /* Remove a timer entry from the main BTU timer queue (btu_cb.timer_queue at lbl_803C0A50+0x40). */
     GKI_remove_from_timer_list((void *)(lbl_803C0A50 + 0x40), p_tle);
 }
@@ -8237,7 +8237,7 @@ void btm_read_link_policy_complete(u8 *event) {
 
     completionCb = *(tBTM_CMPL_CB **)(btmControlBlock + 0x5C4);
     aclConn = btmControlBlock + 0x34;
-    fn_80070F90(btmControlBlock + 0x5AC);
+    removeTimerFromBtuQueue(btmControlBlock + 0x5AC);
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5C4) = 0;
     if (completionCb) {
         results.hci_status = event[0];
@@ -8625,7 +8625,7 @@ extern char lbl_80315F24[];
 void btm_qos_setup_complete(UINT8 status, UINT16 handle, FLOW_SPEC *p_flow) {
     tBTM_CMPL_CB *p_cb = *(tBTM_CMPL_CB **)(btmControlBlock + 0x618);
     volatile tBTM_QOS_SETUP_CMPL qossu;
-    fn_80070F90(btmControlBlock + 0x600);
+    removeTimerFromBtuQueue(btmControlBlock + 0x600);
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x618) = NULL;
     if (p_cb) {
         qossu.status = status;
@@ -8675,7 +8675,7 @@ tBTM_STATUS BTM_ReadRSSI(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0) = p_cb;
     if (btsnd_hcic_read_rssi(*(u16 *)aclRecord) == 0) {
         *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0) = NULL;
-        fn_80070F90(btmControlBlock + 0x5C8);
+        removeTimerFromBtuQueue(btmControlBlock + 0x5C8);
         return 3;
     }
     return 1;
@@ -8719,7 +8719,7 @@ tBTM_STATUS BTM_ReadLinkQuality(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     btu_start_timer((TIMER_LIST_ENT *)(btmControlBlock + 0x5E4), 9, 3);
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5FC) = p_cb;
     if (((u8 (*)(u16))btsnd_hcic_auth_request_800858B0)(*(u16 *)p_dev_rec) == 0) {
-        fn_80070F90(btmControlBlock + 0x5E4);
+        removeTimerFromBtuQueue(btmControlBlock + 0x5E4);
         *(u32 *)(btmControlBlock + 0x5FC) = 0;
         return (tBTM_STATUS)3;
     }
@@ -8737,7 +8737,7 @@ void btm_read_rssi_complete(u8 *hciEvent) {
 
     completionCb = *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0);
     aclRec = btmControlBlock + 0x34;
-    fn_80070F90(btmControlBlock + 0x5C8);
+    removeTimerFromBtuQueue(btmControlBlock + 0x5C8);
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5E0) = 0;
 
     if (completionCb != 0) {
@@ -8785,7 +8785,7 @@ void btm_read_link_quality_complete(u8 *hciEvent) {
 
     completionCb = btm_cb_lnk_qual_cmpl_cb;
     aclRec = btm_cb_acl_db;
-    fn_80070F90(btm_cb_rssi_timer); /* btu_stop_timer: the link-quality path reuses the RSSI timer */
+    removeTimerFromBtuQueue(btm_cb_rssi_timer); /* btu_stop_timer: the link-quality path reuses the RSSI timer */
     btm_cb_lnk_qual_cmpl_cb = 0;
 
     if (completionCb != 0) {
@@ -9557,7 +9557,7 @@ tBTM_STATUS BTM_SetLocalDeviceName(char *p_name) {
 /* HCI Read Local Name complete: stops the reply timer and invokes the saved callback with the name or NULL. */
 void btm_read_local_name_complete(UINT8 *p, UINT16 evt_len) {
     tBTM_CMPL_CB *callback = *(tBTM_CMPL_CB **)(btmControlBlock + 0x5A8);
-    fn_80070F90(btmControlBlock + 0x590);
+    removeTimerFromBtuQueue(btmControlBlock + 0x590);
     *(tBTM_CMPL_CB **)(btmControlBlock + 0x5A8) = NULL;
     if (callback != NULL) {
         if (p[0] == 0) callback(p + 1);
@@ -9937,7 +9937,7 @@ void btm_discovery_db_reset(void)
     /* Reset discovery state/timer and reinitialize the SDP discovery database. */
     void (*discoveryCmplCallback)(s32);
 
-    fn_80070F90(btmControlBlock + 0x658);
+    removeTimerFromBtuQueue(btmControlBlock + 0x658);
     if (btmControlBlock[0x1674] != 0) {
         discoveryCmplCallback = *(void (**)(s32))(btmControlBlock + 0x6D0);
         btmControlBlock[0x1674] = 0;
@@ -10411,7 +10411,7 @@ void btm_inq_db_reset(void) {
     u8 num_responses;
     u8 value;
     u8 temp_inq_active;
-    fn_80070F90(base + 0x16C4);
+    removeTimerFromBtuQueue(base + 0x16C4);
     if (base[0x1848] != 0) {
         temp_inq_active = base[0x1848];
         base[0x1848] = 0;
@@ -10424,7 +10424,7 @@ void btm_inq_db_reset(void) {
         }
     }
     if (base[0x16AE] & 1) {
-        fn_80070F90(base + 0x1680);
+        removeTimerFromBtuQueue(base + 0x1680);
         base[0x16AE] = 0;
         memset(base + 0x16A8, 0, 6);
         if (*(void (**)(void *))(base + 0x167C) != 0) {
@@ -10882,7 +10882,7 @@ void btm_process_remote_name(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
 
     callback = *(tBTM_CMPL_CB **)(base + 0x167C);
     saved = base[0x16AE];
-    fn_80070F90(base + 0x1680);
+    removeTimerFromBtuQueue(base + 0x1680);
     base[0x16AE] = 0;
 
     if (arg3 == 0) {
@@ -13056,7 +13056,7 @@ void BTM_PINCodeReply(BD_ADDR bd_addr, UINT8 res, UINT8 pin_len, UINT8 *p_pin, U
     void *p_dev;
 
     if (*(u32 *)(btmControlBlock + 0x194C)) {
-        fn_80070F90(btmControlBlock + 0x193C);
+        removeTimerFromBtuQueue(btmControlBlock + 0x193C);
         *(u32 *)(btmControlBlock + 0x194C) = 0;
         memset(btmControlBlock + 0x1954, 0xFF, 6);
         if (res != 0) {
@@ -13967,7 +13967,7 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
             *(volatile UINT8 *)&p_dev_rec->sec_req &= ~(BTM_SEC_BOND | BTM_SEC_OUT_AUTHENTICATE);
             p_dev_rec->sec_flags &= ~BTM_SEC_FLAG_LKEY_KNOWN;
             if (*(UINT32 *)(btmControlBlock + 0x194C) != 0) { /* pin_code_tle_cback: a PIN wanted */
-                fn_80070F90(btmControlBlock + 0x193C); /* cancel the pin_code_tle timer */
+                removeTimerFromBtuQueue(btmControlBlock + 0x193C); /* cancel the pin_code_tle timer */
                 status = HCI_ERR_HOST_REJECT_SECURITY;
                 *(UINT32 *)(btmControlBlock + 0x194C) = 0;
             }
@@ -14097,7 +14097,7 @@ void btm_sec_disconnected(UINT16 handle, UINT8 reason) {
     }
     if (*(u32 *)(btmControlBlock + 0x194C) != 0 &&
         memcmp(btmControlBlock + 0x1954, deviceRec->bd_addr, 6) == 0) {
-        fn_80070F90(btmControlBlock + 0x193C);
+        removeTimerFromBtuQueue(btmControlBlock + 0x193C);
         *(u32 *)(btmControlBlock + 0x194C) = 0;
         memset(btmControlBlock + 0x1954, 0xFF, 6);
         if (*(void **)(btmControlBlock + 0x191C) != NULL)
@@ -14999,7 +14999,7 @@ void btu_hcif_command_complete_evt(UINT8 *eventData, UINT16 dataLength) {
         if (fn_8006DF84(lbl_803C0A50 + 0x70) == 0)
             btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
         else
-            fn_80070F90(lbl_803C0A50 + 0x4C);
+            removeTimerFromBtuQueue(lbl_803C0A50 + 0x4C);
     }
     btu_hcif_hdl_command_complete(opcode, eventData + 3, dataLength - 3);
     btu_hcif_send_cmd(0);
@@ -15121,7 +15121,7 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
         if (fn_8006DF84(lbl_803C0A50 + 0x70) == 0)
             btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
         else
-            fn_80070F90(lbl_803C0A50 + 0x4C);
+            removeTimerFromBtuQueue(lbl_803C0A50 + 0x4C);
     }
     btu_hcif_hdl_command_status(opcode, status, cmd);
     if (buf != 0)
@@ -17368,7 +17368,7 @@ tHID_STATUS HID_HostRegister(void *dev_cback) {
 u8 HID_HostDeregister(void) {
     extern u8 hidHostCb[];
     extern u8 hidh_conn_disconnect(u32);
-    extern void fn_80070F90(void *);
+    extern void removeTimerFromBtuQueue(void *);
     extern void hidh_conn_deregister(void);
     u8 *deviceEntry;
     u32 deviceIndex;
@@ -17395,7 +17395,7 @@ u8 HID_HostDeregister(void) {
         if (isRegistered == 0 || (u8)deviceIndex > 0x10 || isInUse == 0)
             goto clear_entry;
         deviceEntry[0xC] = disconnecting;
-        fn_80070F90(deviceEntry + 0x1C);
+        removeTimerFromBtuQueue(deviceEntry + 0x1C);
         if (deviceEntry[0xA] != 1)
             goto clear_entry;
         deviceEntry[0xC] = disconnecting;
@@ -17509,7 +17509,7 @@ u8 HID_HostRemoveDev(u32 dev_handle) {
     if (isRegistered == 0 || dev_handle > 0x10 || isInUse == 0)
         goto clear_entry;
     deviceEntry[0xC] = disconnecting;
-    fn_80070F90(deviceEntry + 0x1C);
+    removeTimerFromBtuQueue(deviceEntry + 0x1C);
     if (deviceEntry[0xA] != 1)
         goto clear_entry;
     deviceEntry[0xC] = disconnecting;
@@ -17580,7 +17580,7 @@ u8 HID_HostCloseDev(u8 dev_handle) {
     if (dev_handle > 0x10 || (device = &(*pdevices)[dev_handle])->in_use == 0)
         return 5;
     device->conn_tries = 1;
-    fn_80070F90(device->timer_entry);
+    removeTimerFromBtuQueue(device->timer_entry);
     if ((*pdevices)[dev_handle].state != 1)
         return 4;
     device->conn_tries = 1;
@@ -19306,7 +19306,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
         if (((tL2C_CCB_VIEW *)p_ccb)->config_done & IB_CFG_DONE)
         {
             ((tL2C_CCB_VIEW *)p_ccb)->chnl_state = CST_OPEN;
-            fn_80070F90(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
+            removeTimerFromBtuQueue(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
             forward_peer_data(p_ccb, 0);
         }
         if (l2cbControlBlock[0] >= 3)
@@ -19315,7 +19315,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
         break;
 
     case L2CEVT_L2CAP_CONFIG_RSP_NEG:               /* Peer config error response */
-        fn_80070F90(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
+        removeTimerFromBtuQueue(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
         if (l2cbControlBlock[0] >= 3)
             bteLogMsg2(0x80002, p_str + 0x510, ((tL2C_CCB_VIEW *)p_ccb)->local_cid, *p_cfg);
         ((tL2C_CCB_VIEW *)p_ccb)->p_rcb->pL2CA_ConfigCfm_Cb(((tL2C_CCB_VIEW *)p_ccb)->local_cid, p_cfg);
@@ -19341,7 +19341,7 @@ void l2c_csm_config(void *p_ccb, L2C_CSM_EVT event, void *p_data)
         if (((tL2C_CCB_VIEW *)p_ccb)->config_done & OB_CFG_DONE)
         {
             ((tL2C_CCB_VIEW *)p_ccb)->chnl_state = CST_OPEN;
-            fn_80070F90(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
+            removeTimerFromBtuQueue(&((tL2C_CCB_VIEW *)p_ccb)->timer_entry);
             forward_peer_data(p_ccb, 0);
         }
         l2cu_send_peer_config_rsp(p_ccb, (void *)p_cfg);
@@ -19432,7 +19432,7 @@ void l2c_csm_open(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_data)
         }
         else  /* error in the peer's parameters: put the state back and answer it */
         {
-            fn_80070F90(&p_ccb->timer_entry);         /* btu_stop_timer */
+            removeTimerFromBtuQueue(&p_ccb->timer_entry);         /* btu_stop_timer */
             p_ccb->chnl_state = tempstate;
             p_ccb->config_done = tempcfgdone;
             l2cu_send_peer_config_rsp(p_ccb, p_data);
@@ -19749,7 +19749,7 @@ BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda) {
         }
         /* Update the timeouts in the hold queue and stop the connect timer. */
         l2c_process_held_packets(0);
-        fn_80070F90(&p_lcb->timer_entry);   /* btu_stop_timer */
+        removeTimerFromBtuQueue(&p_lcb->timer_entry);   /* btu_stop_timer */
         /* For all channels, send the connect-confirm event through their FSMs. */
         for (p_buf = (u8 *)p_lcb->p_first_ccb; p_buf; p_buf = *(u8 **)(p_buf + 8)) {
             fn_80089E40(p_buf, L2CEVT_LP_CONNECT_CFM, ci);   /* l2c_csm_execute */
@@ -20782,7 +20782,7 @@ void l2c_process_held_packets(u8 timed_out) {
     if (*(u16 *)(l2cbControlBlock + 0x7C8) == 0)
         return;
     if (timed_out == 0) {
-        fn_80070F90(l2cbControlBlock + 0x7CC);
+        removeTimerFromBtuQueue(l2cbControlBlock + 0x7CC);
         if (l2cbControlBlock[0] >= 2)
             bteLogMsg0(0x80001, lbl_8031912C);
     } else if (l2cbControlBlock[0] >= 2) {
@@ -20878,7 +20878,7 @@ void l2cu_release_lcb(void *arg0) {
     void (*p_echo_rsp_cb)(u8);
 
     p_lcb[0] = 0;
-    fn_80070F90(p_lcb + 0x10);
+    removeTimerFromBtuQueue(p_lcb + 0x10);
 
     p_buf = *(void **)(p_lcb + 0x50);
     if (p_buf != 0) {
@@ -21502,7 +21502,7 @@ void *l2cu_allocate_ccb(void *p_lcb, u16 psm) {
 void l2cu_release_ccb(void *arg0) {
     u8 *ccb=arg0; u8 *conn=*(u8**)(ccb+0x10); u32 zero=0;
     if(ccb[0]==0)return;
-    ccb[0]=0; fn_80070F90(ccb+0x18);
+    ccb[0]=0; removeTimerFromBtuQueue(ccb+0x18);
     while(*(void**)(ccb+0x70)!=0) GKI_freebuf(GKI_dequeue((BUFFER_Q*)(ccb+0x70)));
     *(u32*)(ccb+0x10)=0;
     if(*(u8**)(conn+8)==ccb) {
@@ -25303,7 +25303,7 @@ void *rfc_alloc_multiplexer_channel(u8 *addr, s8 is_initiator) {
             memcmp(peer_addr, addr, 6) == 0) {
             if (lbl_803C4828[0x414] >= 4) bteLogMsg0(0x90003, lbl_80319EB0);
             existing = (lbl_803C4828 + 0x39C) + i * 0x78;
-            fn_80070F90(existing);
+            removeTimerFromBtuQueue(existing);
             return existing;
         }
     }
@@ -25335,7 +25335,7 @@ void rfc_release_multiplexer_channel(void *p_mcb) {
     if (lbl_803C4828[0x414] >= 4)
         bteLogMsg0(0x90003, lbl_80319EB0);
 
-    fn_80070F90(mcb);
+    removeTimerFromBtuQueue(mcb);
 
     while ((p_buf = GKI_dequeue((BUFFER_Q *)(mcb + 0x18))) != 0)
         GKI_freebuf(p_buf);
@@ -25358,7 +25358,7 @@ void rfc_timer_stop(void *p_mcb) {
     if (lbl_803C4828[0x414] >= 4) {
         bteLogMsg0(0x90003, lbl_80319EB0);
     }
-    fn_80070F90(p_mcb);
+    removeTimerFromBtuQueue(p_mcb);
 }
 
 extern char lbl_80319EE0[];
@@ -25378,7 +25378,7 @@ void rfc_port_timer_stop(void *port) {
     if (lbl_803C4828[0x414] >= 4) {
         bteLogMsg0(0x90003, lbl_80319F04);
     }
-    fn_80070F90((u8 *)port + 0x70);
+    removeTimerFromBtuQueue((u8 *)port + 0x70);
 }
 
 /* Check if any DLCI is active on this RFCOMM MCB; clear idle state or start close timer as needed. */
@@ -25449,7 +25449,7 @@ void rfc_port_closed(void *arg0) {
     mcb = *(unsigned char **)(port + 0x6C);
     if (lbl_803C4828[0x414] >= 5) bteLogMsg0(0x90004, messages + 0x68);
     if (lbl_803C4828[0x414] >= 4) bteLogMsg0(0x90003, messages + 0x54);
-    fn_80070F90(port + 0x70);
+    removeTimerFromBtuQueue(port + 0x70);
     port[0x68] = 0;
     if (mcb != 0) {
         ((unsigned char *)mcb + port[0xD])[0x24] = 0;
@@ -26326,7 +26326,7 @@ void sdp_disc_server_rsp(tCONN_CB *p_ccb, BT_HDR *p_msg) {
     UINT32 len;
     BOOLEAN invalid_pdu = TRUE;
 
-    fn_80070F90((UINT8 *)p_ccb + 8);
+    removeTimerFromBtuQueue((UINT8 *)p_ccb + 8);
     p = (UINT8 *)p_msg + p_msg->offset;
     rsp_pdu = p[8];
     len = p_msg->len - 1;
@@ -27662,7 +27662,7 @@ tCONN_CB *sdpu_allocate_ccb(void) {
 void sdp_deactivate_ccb(void *arg0) {
 #define ccb ((tCONN_CB_BUILD_VIEW *)arg0)
     /* Deactivate an SDP connection control block: stop its GKI timer and reset its state to idle. */
-    fn_80070F90(&ccb->timer_entry);
+    removeTimerFromBtuQueue(&ccb->timer_entry);
     ccb->con_state = 0;
 #undef ccb
 }

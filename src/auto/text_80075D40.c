@@ -723,7 +723,7 @@ extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
-extern void fn_80070F90(void *ptr);
+extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];

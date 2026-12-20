@@ -722,7 +722,7 @@ extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];
 extern u32 euartEnabled;
-extern void fn_80070F90(void *ptr);
+extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char lbl_8031A50C[];
 extern u8 lbl_80317298[];
@@ -1783,7 +1783,7 @@ extern void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout);
 
 extern unsigned char lbl_803C0A50[];
 extern unsigned char sBtaSys[];
-extern void fn_80070F90(void *p_tle);
+extern void removeTimerFromBtuQueue(void *p_tle);
 
 
 extern void (*lbl_803C0AD8_callback)(void);
@@ -2608,7 +2608,7 @@ void btm_discovery_db_reset(void)
     /* Reset discovery state/timer and reinitialize the SDP discovery database. */
     void (*discoveryCmplCallback)(s32);
 
-    fn_80070F90(btmControlBlock + 0x658);
+    removeTimerFromBtuQueue(btmControlBlock + 0x658);
     if (btmControlBlock[0x1674] != 0) {
         discoveryCmplCallback = *(void (**)(s32))(btmControlBlock + 0x6D0);
         btmControlBlock[0x1674] = 0;
