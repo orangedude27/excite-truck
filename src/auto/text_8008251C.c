@@ -1110,7 +1110,7 @@ extern u8 lbl_80315CA0[];
 extern u8 lbl_80559060[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
-extern u8 lbl_8055DC80;
+extern u8 sBtaTraceLevel;
 extern u8 *lbl_80559038;
 extern void bta_hh_trace_dev_db(void);
 
@@ -2041,7 +2041,7 @@ extern void bta_hh_clean_up_kdev(void *dev_cb);
 extern u8 btmControlBlock[];
 extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
-extern u8 lbl_8055DC80;
+extern u8 sBtaTraceLevel;
 extern u8 lbl_803C0D48[];
 extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);

@@ -1110,7 +1110,7 @@ extern u8 lbl_80315CA0[];
 extern u8 lbl_80559060[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
-extern u8 lbl_8055DC80;
+extern u8 sBtaTraceLevel;
 extern u8 *lbl_80559038;
 extern void bta_hh_trace_dev_db(void);
 
@@ -1896,7 +1896,7 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
     cbdata.handle = p_cb[0x16];
     result = HID_HostWriteDev(p_cb[0x16], p_cmd[8], p_cmd[9], *(u16 *)(p_cmd + 0xC), p_cmd[0xA], *(BT_HDR **)(p_cmd + 0x10));
     if (result != HID_SUCCESS) {
-        if (lbl_8055DC80 >= 1) /* APPL_TRACE_ERROR1 */
+        if (sBtaTraceLevel >= 1) /* APPL_TRACE_ERROR1 */
             bteLogMsg1(0x500, lbl_80315540, result);
         cbdata.status = BTA_HH_ERR;
         if (p_cmd[8] != HID_TRANS_CONTROL && p_cmd[8] != HID_TRANS_DATA) {
@@ -1925,7 +1925,7 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
         break;
     case HID_TRANS_DATAC:
     default: /* not expected */
-        if (lbl_8055DC80 >= 5) /* APPL_TRACE_DEBUG1 */
+        if (sBtaTraceLevel >= 5) /* APPL_TRACE_DEBUG1 */
             bteLogMsg1(0x504, lbl_8031555C, p_cmd[8]);
         break;
     }
@@ -1952,7 +1952,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
     u8 *base504 = lbl_803151D8;
     BT_HDR *pdata = arg3;
     u8 xx;
-    if (lbl_8055DC80 >= 5) {
+    if (sBtaTraceLevel >= 5) {
         switch (arg1) {
         case 0: p504 = base504 + 0x3AC; break;
         case 1: p504 = base504 + 0x3C0; break;
@@ -2049,7 +2049,7 @@ void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask) {
         p_buf[0xF] = proto_mode;
         bdAddrCopy(p_buf + 8, dev_bda);
         btaPostTaskMsg(p_buf);
-    } else if (lbl_8055DC80 >= 1) {
+    } else if (sBtaTraceLevel >= 1) {
         bteLogMsg0(0x500, lbl_803156D0);
     }
 }
@@ -2158,7 +2158,7 @@ extern void *jumptable_803159A0[];
 extern u8 btmControlBlock[];
 extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
-extern u8 lbl_8055DC80;
+extern u8 sBtaTraceLevel;
 extern u8 lbl_803C0D48[];
 extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);
