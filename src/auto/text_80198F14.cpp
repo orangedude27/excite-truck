@@ -2988,7 +2988,7 @@ extern "C" void fn_8019F1D4(void* arg0, void* arg1, void* arg2) {
     out2[1] = y1;
     out2[2] = y2;
 }
-extern "C" void drawShapeBeamSphere(void *shape) {
+/* Draw the shape's beam sphere: clamp its +0x24 radius to a 0.2 minimum (lbl_80562300) and draw a red (gShapeBeamColor) sphere at its +0x34 position. */ extern "C" void drawShapeBeamSphere(void *shape) {
     extern f32 lbl_80562300;
     extern s32 gShapeBeamColor;
     extern void drawSphereAt(void*, s32, f32);
