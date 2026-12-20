@@ -5,7 +5,7 @@
 #include <revolution/GX/GXTypes.h>  // GXCullMode, for the draw passes below
 struct VT_C { void *v0; void *v4; void *v8; int (*fC)(void *, void *); };
 struct VT_20 { void *v0; void *v4; void *v8; void *vc; void *v10; void *v14; void *v18; void *v1c; int (*f20)(void *, void *, int); };
-__declspec(section ".sdata") extern const char lbl_8055B2A8[], lbl_8055B2B0[], lbl_8055B2B8[], lbl_8055B2C0[];
+__declspec(section ".sdata") extern const char sKeyModel[], lbl_8055B2B0[], lbl_8055B2B8[], lbl_8055B2C0[];
 extern s32 gBatchedGobList;
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
@@ -681,7 +681,7 @@ done:
     register Parent *parent = (Parent *)input;
     register u8 *dst = (u8 *)output;
 
-    *(void **)dst = parent->first(lbl_8055B2A8);
+    *(void **)dst = parent->first(sKeyModel);
     *(f32 *)(dst + 4) = parent->getFloat(lbl_8033AFF4);
     *(f32 *)(dst + 8) = parent->getFloat(lbl_8033B000);
 
@@ -738,7 +738,7 @@ extern "C" const f32 gZero;
 
 /* Keys createPlacedObject reads out of the parameter node (the game's object/parameter files). */
 #define OBJ_KEY_TYPE        ((const char *)sKeyType)  /* "type": composite / animation / sound */
-#define OBJ_KEY_MODEL       lbl_8055B2A8                  /* "model" */
+#define OBJ_KEY_MODEL       sKeyModel                  /* "model" */
 #define OBJ_KEY_NAME        ((const char *)lbl_8055B2DC)  /* "name" */
 #define OBJ_KEY_SHADOW      ((const char *)lbl_8055B2D4)  /* "shadow" */
 #define OBJ_KEY_DROP_HEIGHT sKeyDropHeight                  /* "drop_height" */
@@ -852,7 +852,7 @@ copyNameLoop:
     return obj;
 }
 
-__declspec(section ".sdata") extern const char lbl_8055B2A8[], lbl_8055B2B0[], lbl_8055B2B8[], lbl_8055B2C0[], lbl_8055B2E4[], lbl_8055B2EC[];
+__declspec(section ".sdata") extern const char sKeyModel[], lbl_8055B2B0[], lbl_8055B2B8[], lbl_8055B2C0[], lbl_8055B2E4[], lbl_8055B2EC[];
 extern "C" int sprintf(char *, const char *, ...);
 // Allocates and initializes a 0x168-byte object: sets vtables/default fields, resolves
 // named resources and flags from the manager, and returns the initialized object.
@@ -888,7 +888,7 @@ extern "C" int sprintf(char *, const char *, ...);
         memset(object + 0x61, 0x61, 0x10);
         *(s32 *)(object + 0x74) = -1;
         *(void **)(object + 0x108) = lbl_8033B418;
-        *(void **)(object + 0x13C) = ((Manager *)manager)->combine(base + 0xC0, ((Manager *)manager)->get(lbl_8055B2A8));
+        *(void **)(object + 0x13C) = ((Manager *)manager)->combine(base + 0xC0, ((Manager *)manager)->get(sKeyModel));
         *(void **)(object + 0x140) = ((Manager *)manager)->get(base + 0xCC);
         *(s32 *)(object + 0x160) = 1;
         while (*(s32 *)(object + 0x160) < 8) {
@@ -1185,7 +1185,7 @@ typeChecked:
         if (*(s8 *)(dest + 0x58) != 0) {
             goto done;
         }
-        s = mgr->getD(lbl_8055B2A8, lbl_8055B310);
+        s = mgr->getD(sKeyModel, lbl_8055B310);
         n = 0x10;
         d = dest + 0x58;
         goto body2;
@@ -1240,7 +1240,7 @@ typeChecked:
         if (*(s8 *)(dest + 0x58) != 0) {
             goto done;
         }
-        s = mgr->getD(lbl_8055B2A8, lbl_8055B310);
+        s = mgr->getD(sKeyModel, lbl_8055B310);
         n = 0x10;
         d = dest + 0x58;
         goto body5;
@@ -1280,7 +1280,7 @@ typeChecked:
     }
     case 11:
     {
-        void *model = (void *)mgr->get(lbl_8055B2A8);
+        void *model = (void *)mgr->get(sKeyModel);
         res = (void *)MRModel_LoadModel(model);
         memcpy(dest + 0x58, (u8 *)res + 0x2C, 0x1C);
         *(f32 *)(dest + 0x70) = mgr->getFD(base + 0x1D8, gZero);
@@ -1311,7 +1311,7 @@ typeChecked:
     }
     case 21:
     {
-        const char *s = (const char *)mgr->get(lbl_8055B2A8);
+        const char *s = (const char *)mgr->get(sKeyModel);
         s32 n = 0x10;
         char *d = dest + 0x6C;
         u8 c;
@@ -2610,7 +2610,7 @@ extern "C" u8 lbl_8033B384[];
         if (*(s8 *)(dest + 0x58) != 0) {
             return;
         }
-        src = ((FAAMgr *)mgr)->getD(lbl_8055B2A8, lbl_8055B310);
+        src = ((FAAMgr *)mgr)->getD(sKeyModel, lbl_8055B310);
         room = 0x10;
         dst = dest + 0x58;
         goto body2;
@@ -2665,7 +2665,7 @@ extern "C" u8 lbl_8033B384[];
         if (*(s8 *)(dest + 0x58) != 0) {
             return;
         }
-        src = ((FAAMgr *)mgr)->getD(lbl_8055B2A8, lbl_8055B310);
+        src = ((FAAMgr *)mgr)->getD(sKeyModel, lbl_8055B310);
         room = 0x10;
         dst = dest + 0x58;
         goto body5;
@@ -2705,7 +2705,7 @@ extern "C" u8 lbl_8033B384[];
     }
     case 11:
     {
-        void *modeName = ((FAAMgr *)mgr)->get(lbl_8055B2A8);
+        void *modeName = ((FAAMgr *)mgr)->get(sKeyModel);
         void *model = (void *)MRModel_LoadModel(modeName);
         memcpy(dest + 0x58, (u8 *)model + 0x2C, 0x1C);
         *(f32 *)(dest + 0x70) = ((FAAMgr *)mgr)->getFD(keyBase + 0x1D8, gZero);
@@ -2736,7 +2736,7 @@ extern "C" u8 lbl_8033B384[];
     }
     case 21:
     {
-        const char *src = (const char *)((FAAMgr *)mgr)->get(lbl_8055B2A8);
+        const char *src = (const char *)((FAAMgr *)mgr)->get(sKeyModel);
         s32 room = 0x10;
         char *dst = dest + 0x6C;
         u8 ch;
