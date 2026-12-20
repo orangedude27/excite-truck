@@ -2595,7 +2595,7 @@ extern "C" void VfWidget_clearFlagAndMarkDirty(void *widget) {
  * Widgets that react to it override it: the slider's updateSliderFromPoint drags the
  * value driven through +0x248 to wherever x falls along the track (restoring
  * the saved value when the point is outside the box grown by 32 pixels), and
- * fn_80229628 raises its busy flag at +0x254 before running the widget's
+ * widgetPressMarkBusyAndUpdate raises its busy flag at +0x254 before running the widget's
  * update virtual at slot 0x84. */
 extern "C" void fn_80215464(void *widget, s32 x, s32 y) {
 

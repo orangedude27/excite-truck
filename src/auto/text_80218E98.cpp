@@ -9989,7 +9989,7 @@ extern "C" void fn_8022961C(void) {
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
 extern "C" u32 fn_80229620(void) { return 1; }
 
-extern "C" void fn_80229628(void *widget) {
+extern "C" void widgetPressMarkBusyAndUpdate(void *widget) {
     /* Mark the widget busy (+0x254) and run its virtual update (vtable slot +0x84). */
     *(u8 *)((u8 *)widget + 0x254) = 1;
     ((VfObj *)widget)->vf31();
