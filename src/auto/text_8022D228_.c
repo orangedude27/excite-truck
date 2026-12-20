@@ -344,7 +344,7 @@ typedef struct IndexSelector {
 
 #pragma dont_inline on
 /* Return the element of the selector's values array at its current index. */
-int fn_8022DBD4(IndexSelector *selector) {
+int selectorPeekElement(IndexSelector *selector) {
     int *values = selector->values;
     return values[selector->index];
 }
@@ -386,11 +386,11 @@ check:
 
 /* Read the IndexSelector's element at `index` without keeping the change: wrap the index in, fetch values[index], restore the saved index. */ int peekSelectorElementAt(void *selector, int index) {
     /* Temporarily set the index at +0xC to arg1 via setSelectorIndexWrapped, fetch the element
-     * at that index with fn_8022DBD4, then restore the saved index and return it. */
+     * at that index with selectorPeekElement, then restore the saved index and return it. */
     int saved = *(int *)((char *)selector + 0xC);
     int value;
     setSelectorIndexWrapped(selector, index);
-    value = fn_8022DBD4(selector);
+    value = selectorPeekElement(selector);
     setSelectorIndexWrapped(selector, saved);
     return value;
 }
