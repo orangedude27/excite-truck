@@ -3178,7 +3178,7 @@ extern "C" char challengeComplete1Key[];
 extern "C" char challengeComplete2Key[];
 extern "C" char challengeTimedOutKey[];
 // Returns floor(value): the greatest integer less than or equal to value.
-extern "C" f32 floorFloat(f32 value) {
+/* Return floor(value) as a float: widen to double, call floor(), narrow back with frsp. */ extern "C" f32 floorFloat(f32 value) {
     return floor(value);
 }
 
