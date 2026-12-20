@@ -2150,8 +2150,8 @@ extern char lbl_80335BD8[];
 extern void fn_801B196C(s32, s32);
 #pragma dont_inline on
 /* Update the deity (AI truck) in the 0x80-byte slot at slotIndex, forwarding arg1/arg2 to its position renderer. */
-void Deity_launchPathFollowByIndex(s32 slotIndex, s32 arg1, s32 arg2) {
-    Deity_launchPathFollow((void *)((u8 *)sDeitySlotTable + (slotIndex << 7)), arg1, arg2);
+/* Launch path following on the deity (AI truck) slot slotIndex, forwarding stampNodes/startNode to Deity_launchPathFollow. */ void Deity_launchPathFollowByIndex(s32 slotIndex, s32 stampNodes, s32 startNode) {
+    Deity_launchPathFollow((void *)((u8 *)sDeitySlotTable + (slotIndex << 7)), stampNodes, startNode);
 }
 #pragma dont_inline reset
 /* Run one processing pass over the 0x80-byte AI-truck (deity) slot at
