@@ -2406,7 +2406,7 @@ void fn_8018A088(void) {
 }
 
 /* Reset this object's float field at +0x26D8 to the shared zero value held in sCurrentGameTime. */
-void fn_8018A08C(void *object) {
+void stampCarGameTime(void *object) {
     *(float *)((unsigned char *)object + 0x26d8) = sCurrentGameTime;
 }
 

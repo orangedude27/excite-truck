@@ -53,7 +53,7 @@ extern void setRacePhase(s32);
 extern s32 getRacePhase(void);
 extern f32 lbl_805625B8;
 extern f32 lbl_80562618;
-extern void fn_8018A08C(void);
+extern void stampCarGameTime(void);
 extern f32 sFrameSeconds;
 extern f32 lbl_805625E0;
 extern double lbl_805625E8;
@@ -243,7 +243,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
   a = *((u8 **) (((u8 *) self->get18()) + 4));
   self->get20()->d19((s32) arg1);
   self->get20();
-  fn_8018A08C();
+  stampCarGameTime();
   b = *((u8 **) (((u8 *) self->get18()) + 4));
   cur = *((s32 *) (((u8 *) self) + 0x60));
   t0 = *((s32 *) ((*((u8 **) (((u8 *) self->get18()) + 0x2c))) + 0x18));

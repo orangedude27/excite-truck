@@ -27,7 +27,7 @@ extern long appendEventRecord(long, long, long);
 extern float PSVECDotProduct(const float *, const float *);
 extern void resetCarToSavedPose(void *);
 extern void clearTrailerCarPendingFlag(void *, void **);
-extern void fn_8018A08C(void *);
+extern void stampCarGameTime(void *);
 extern void fn_801AD148(void *, float *, void *, float, float, float);
 extern void fn_801AD28C(void *, float *, void *, void *, float, float, float);
 // split_file divides it into the game's real files (file_status shows its range).
@@ -422,7 +422,7 @@ extern "C" void *createTrailerCar(void) {
         fn_801AD28C(&car->spring, towedAnchor, car->player, &car->carPos, lbl_80562758,
                     lbl_80562760, anchorZ);
     }
-    fn_8018A08C(car); /* stamp it with the shared value of sCurrentGameTime */
+    stampCarGameTime(car); /* stamp it with the shared value of sCurrentGameTime */
 }
 #pragma push
 #pragma scheduling on
