@@ -3805,10 +3805,10 @@ extern "C" void fn_80142B60(void *arg0) {
 }
 
 /* If `value` differs from the object's float field at +4, store it and flag the object changed at +0x4E. */
-extern "C" void setSoundObjectVolume2(void *object, f32 value) {
-    if (value != *(f32 *)((u8 *)object + 4)) {
-        *(f32 *)((u8 *)object + 4) = value;
-        *(u8 *)((u8 *)object + 0x4E) = 1;
+/* Set a SoundObject's second volume (+0x04), queuing it via the 0x4E flag only when it changes. */ extern "C" void setSoundObjectVolume2(void *sndObj, f32 volume2) {
+    if (volume2 != *(f32 *)((u8 *)sndObj + 4)) {
+        *(f32 *)((u8 *)sndObj + 4) = volume2;
+        *(u8 *)((u8 *)sndObj + 0x4E) = 1;
     }
 }
 
