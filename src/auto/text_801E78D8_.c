@@ -962,12 +962,12 @@ int getOverlayFadeValue(void) {
 
 #undef sPlayerConfigs
 
-float getPlayerCameraFloat54(long playerIndex) {
+/* Return the float at +0x54 of a player's camera/viewport config; negative index selects the current player. */ float getPlayerCameraFloat54(long player) {
     /* Return the float field at offset 0x54 of the indexed player's camera/viewport config; a negative index selects the current player. */
     #define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
     #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
-    if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
-    return *(float *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x54);
+    if (player < 0) player = (long)CurrentPlayerIndex;
+    return *(float *)((char *)sPlayerConfigs + player * 0xE0 + 0x54);
     #undef sPlayerConfigs
     #undef CurrentPlayerIndex
 }
