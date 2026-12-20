@@ -580,7 +580,7 @@ extern char lbl_80343970[];
 extern char lbl_80498908[];
 extern char lbl_8055BE90;
 extern s32 lbl_8055F25C;
-extern s32 lbl_8055B860;
+extern s32 sEmptyItemLabel;
 extern s32 ArtSetGet(void *);
 extern s32 fn_80246938(void);
 
@@ -634,7 +634,7 @@ s32 fn_80246AE8(void) {
     frame.menu.entries[1].value = lbl_80498908;
     frame.menu.entries[1].id = 0;
     frame.menu.entries[2].type = 6;
-    frame.menu.entries[2].label = &lbl_8055B860;
+    frame.menu.entries[2].label = &sEmptyItemLabel;
     frame.menu.entries[2].value = (void *)fn_80246938;
     frame.menu.entries[2].flags = -2;
     frame.menu.entries[2].id = 0xD;
@@ -879,7 +879,7 @@ void fn_802478A4(void)
   s32 a2;
   s32 a4;
   s32 stringBase;
-  extern s32 lbl_8055B860;
+  extern s32 sEmptyItemLabel;
   data[7] = (s32) fn_8024778C;
   data[8] = 0;
   b2 = q[2];
@@ -914,7 +914,7 @@ void fn_802478A4(void)
   data[28] = 5;
   data[29] = 0;
   data[31] = 6;
-  data[30] = (s32) (&lbl_8055B860);
+  data[30] = (s32) (&sEmptyItemLabel);
   data[32] = 0;
   data[33] = -1;
   data[34] = 0x1B;
@@ -949,10 +949,8 @@ static void fn_80247A0C_init(s32 a, s32 b) {
 #pragma opt_lifetimes off
 void fn_80247A0C(void) {
     s32 var_r31;
-    s32 a;
-    s32 b;
-    a = lbl_8055BEBC;
-    b = lbl_8055BEA8;
+    s32 a = lbl_8055BEBC;
+    s32 b = lbl_8055BEA8;
     if (a != b) {
         lbl_8055BEBC = b;
         switch (b) {
@@ -987,7 +985,7 @@ void fn_80247A0C(void) {
 }
 
 extern s32 lbl_802FA404[5];
-extern s32 sEmptyLabel, lbl_8055BABC, lbl_8055B860;
+extern s32 sEmptyLabel, lbl_8055BABC, sEmptyItemLabel;
 extern char lbl_80343544[], lbl_80343550[];
 extern void fn_80247A0C(void);
 extern void cacheWindowMenuIndex(void);
@@ -1041,7 +1039,7 @@ void fn_80247AD0(void) {
 
     menu.entries[4].type = 6;
     menu.entries[4].value = 0;
-    menu.entries[4].label = &lbl_8055B860;
+    menu.entries[4].label = &sEmptyItemLabel;
     menu.entries[4].flags = -1;
     menu.entries[4].id = 0x1b;
 
@@ -1099,7 +1097,7 @@ int fn_80247C18() {
  frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[4] = 0; frame.items[3] = 0;
  frame.items[5] = (s32)&sEmptyLabel; frame.items[6] = 8; frame.items[7] = (s32)applyMenuDefaults; frame.items[9] = 0; frame.items[8] = 0;
  frame.items[10] = (s32)&lbl_8055BABC; frame.items[11] = 8; frame.items[12] = (s32)cacheMenuSelectIndex; frame.items[13] = 1; frame.items[14] = 0;
- frame.items[16] = 6; frame.items[15] = (s32)&lbl_8055B860; frame.items[17] = 0; frame.items[18] = -1; frame.items[19] = 0x1b;
+ frame.items[16] = 6; frame.items[15] = (s32)&sEmptyItemLabel; frame.items[17] = 0; frame.items[18] = -1; frame.items[19] = 0x1b;
  frame.items[21] = 0; frame.items[20] = (s32)(base + 0x2ec); frame.items[22] = 0; frame.items[23] = 1; frame.items[24] = 0;
  frame.items[26] = 0; frame.items[25] = (s32)&lbl_8055BEC4; frame.items[27] = 0; frame.items[28] = 2; frame.items[29] = 0;
  frame.items[31] = 0; frame.items[30] = (s32)(base + 0x2a0); frame.items[32] = 0; frame.items[33] = 3; frame.items[34] = 0;

@@ -47,7 +47,7 @@ extern s32 gStateWords4[];
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 __declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char lbl_8055BABC[];
-__declspec(section ".sdata") extern char lbl_8055B860[];
+__declspec(section ".sdata") extern char sEmptyItemLabel[];
 __declspec(section ".sdata") extern char lbl_8055BACC[];
 __declspec(section ".sdata") extern char lbl_8055BAD4[];
 __declspec(section ".sdata") extern char lbl_8055BADC[];
@@ -139,7 +139,7 @@ void fn_80239AC0(void)
 
         vals[0] = (s32)&sEmptyLabel; vals[1] = 8; vals[2] = (s32)fn_80239AB8; vals[3] = 0; vals[4] = 0;
         vals[5] = (s32)&lbl_8055BABC; vals[6] = 8; vals[7] = (s32)captureWindowMenuIndex; vals[8] = 1; vals[9] = 0;
-        vals[10] = (s32)&lbl_8055B860; vals[11] = 6; vals[12] = 0; vals[13] = -1; vals[14] = 0x1b;
+        vals[10] = (s32)&sEmptyItemLabel; vals[11] = 6; vals[12] = 0; vals[13] = -1; vals[14] = 0x1b;
         vals[15] = (s32)&lbl_8055BACC; vals[16] = 0; vals[17] = 0; vals[18] = 0; vals[19] = 0;
         vals[20] = (s32)&lbl_8055BAD4; vals[21] = 0; vals[22] = 0; vals[23] = 8; vals[24] = 0;
         vals[25] = (s32)(sUIOptionsMessages + 0x2c); vals[26] = 0; vals[27] = 0; vals[28] = 3; vals[29] = 0;
@@ -512,9 +512,9 @@ void fn_80239F74(void) {
     s.s254 = 0;
     s.s25C = 0;
     s.s264 = 6;
-    s.s260 = (s32 *)&lbl_8055B860;
+    s.s260 = (s32 *)&sEmptyItemLabel;
     s.s278 = 6;
-    s.s274 = (s32 *)&lbl_8055B860;
+    s.s274 = (s32 *)&sEmptyItemLabel;
     s.s27C = (s32 *)isOptionsMenuWidgetReady;
     s.s288 = g[0];
     s.s28C = g[1];

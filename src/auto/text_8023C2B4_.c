@@ -101,7 +101,7 @@ extern s32 getSoundMode(void);
 extern s32 getLocalizedText(char *);
 extern void *constructStringMultiSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern s32 gSettingsSavedValues[];
-extern s32 lbl_8055B860;
+extern s32 sEmptyItemLabel;
 extern s32 dbgEmptyLabel;
 extern s32 sEmptyLabel;
 extern s32 clearUiAnimeDirectionMenuCallback(void *);
@@ -135,31 +135,31 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     register s32 f4 = gSettingsSavedValues[4];
 
     menu.entries[0].type = 6;
-    menu.entries[0].label = &lbl_8055B860;
+    menu.entries[0].label = &sEmptyItemLabel;
     menu.entries[0].value = (void *)clearUiAnimeDirectionMenuCallback;
     menu.entries[0].flags = -1;
     menu.entries[0].id = 0x1B;
 
     menu.entries[1].type = 6;
-    menu.entries[1].label = &lbl_8055B860;
+    menu.entries[1].label = &sEmptyItemLabel;
     menu.entries[1].value = (void *)fn_8023C3CC;
     menu.entries[1].flags = -10;
     menu.entries[1].id = 0x126;
 
     menu.entries[2].type = 6;
-    menu.entries[2].label = &lbl_8055B860;
+    menu.entries[2].label = &sEmptyItemLabel;
     menu.entries[2].value = (void *)fn_8023C3CC;
     menu.entries[2].flags = 10;
     menu.entries[2].id = 0x128;
 
     menu.entries[3].type = 6;
-    menu.entries[3].label = &lbl_8055B860;
+    menu.entries[3].label = &sEmptyItemLabel;
     menu.entries[3].value = (void *)fn_8023C3CC;
     menu.entries[3].flags = -1;
     menu.entries[3].id = 0x125;
 
     menu.entries[4].type = 6;
-    menu.entries[4].label = &lbl_8055B860;
+    menu.entries[4].label = &sEmptyItemLabel;
     menu.entries[4].value = (void *)fn_8023C3CC;
     menu.entries[4].flags = 1;
     menu.entries[4].id = 0x127;
@@ -213,7 +213,7 @@ void fn_8023C55C(void *arg0) {
     data[8] = (s32)obj2;
     data[9] = 0;
     data[11] = 6;
-    data[10] = (s32)&lbl_8055B860;
+    data[10] = (s32)&sEmptyItemLabel;
     data[12] = (s32)clearUiAnimeDirectionMenuCallback;
     data[13] = -1;
     data[14] = 0x1B;

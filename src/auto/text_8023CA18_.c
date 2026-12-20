@@ -110,7 +110,7 @@ extern void initSoundOptions(void);
 extern void fn_8023CBA4(void);
 struct A48Obj { s32 a48[5]; s32 a5c; s32 pad[4]; s32 a70[10]; s32 a98[64]; };
 struct Frame8023 { f32 fl[10]; s32 result; s32 argStruct[5]; struct A48Obj obj; s32 big[90]; };
-extern s32 lbl_8055B860;
+extern s32 sEmptyItemLabel;
 extern char lbl_80341540[];
 extern s32 runDescriptorUiFlow();
 #pragma push
@@ -119,7 +119,7 @@ void fn_8023CBA4(void)
 {
   s32 data[20];
   s32 c6 = 6;
-  s32 csda = (s32) (&lbl_8055B860);
+  s32 csda = (s32) (&sEmptyItemLabel);
   s32 c0 = 0;
   s32 cm1 = -1;
   s32 c1b = 0x1B;
@@ -280,7 +280,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[67] = (s32)fr.obj.a48;
     fr.big[68] = 0;
     fr.big[69] = 0;
-    fr.big[70] = (s32)&lbl_8055B860;
+    fr.big[70] = (s32)&sEmptyItemLabel;
     fr.big[71] = 6;
     fr.big[72] = (s32)clearUiAnimFlagCallback;
     fr.big[73] = -1;

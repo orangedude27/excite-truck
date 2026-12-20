@@ -106,7 +106,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern unsigned char lbl_8055FC8C;
     extern char lbl_8055C0B0;
     extern char lbl_8055C0B8;
-    extern char lbl_8055B860;
+    extern char sEmptyItemLabel;
     extern void loadCarClassObjects(void);
     extern void fn_8001880C(void);
     extern void CarUIModel_construct(void *, s32);
@@ -218,10 +218,10 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             m.items1[16].label = &lbl_80344170[0x104]; m.items1[16].type = 3; m.items1[16].value = tblVal1; m.items1[16].lo = 0; m.items1[16].hi = 0;
             m.items1[17].label = &lbl_80344170[0x114]; m.items1[17].type = 3; m.items1[17].value = m.screen + 0x3c; m.items1[17].lo = 0; m.items1[17].hi = 0;
             m.items1[18].label = &lbl_8055C0B8; m.items1[18].type = 3; m.items1[18].value = m.screen + 0x50; m.items1[18].lo = 0; m.items1[18].hi = 0;
-            m.items1[20].label = &lbl_8055B860; m.items1[20].type = 6; m.items1[20].value = (void *)updateEntryInfo; m.items1[20].lo = 0; m.items1[20].hi = 0x72;
+            m.items1[20].label = &sEmptyItemLabel; m.items1[20].type = 6; m.items1[20].value = (void *)updateEntryInfo; m.items1[20].lo = 0; m.items1[20].hi = 0x72;
             m.items1[19].label = 0; m.items1[19].type = 5; m.items1[19].value = m.screen; m.items1[19].lo = 0; m.items1[19].hi = 0;
-            m.items1[21].label = &lbl_8055B860; m.items1[21].type = 6; m.items1[21].value = 0; m.items1[21].lo = -1; m.items1[21].hi = 0x1b;
-            m.items1[22].label = &lbl_8055B860; m.items1[22].type = 6; m.items1[22].value = (void *)checkMenuActionAllowed; m.items1[22].lo = -2; m.items1[22].hi = 0xd;
+            m.items1[21].label = &sEmptyItemLabel; m.items1[21].type = 6; m.items1[21].value = 0; m.items1[21].lo = -1; m.items1[21].hi = 0x1b;
+            m.items1[22].label = &sEmptyItemLabel; m.items1[22].type = 6; m.items1[22].value = (void *)checkMenuActionAllowed; m.items1[22].lo = -2; m.items1[22].hi = 0xd;
             m.items1[23] = *(Item *)g;
             label = &lbl_80344170[0x138];
             if (lbl_8055FC8C) {
@@ -277,8 +277,8 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             m.items2[7].label = &lbl_80344170[0x104]; m.items2[7].type = 3; m.items2[7].value = tblVal2; m.items2[7].lo = 0; m.items2[7].hi = 0;
             m.items2[8].label = &lbl_80344170[0x114]; m.items2[8].type = 3; m.items2[8].value = m.screen + 0x3c; m.items2[8].lo = 0; m.items2[8].hi = 0;
             m.items2[9].label = &lbl_8055C0B8; m.items2[9].type = 3; m.items2[9].value = m.screen + 0x50; m.items2[9].lo = 0; m.items2[9].hi = 0;
-            m.items2[10].label = &lbl_8055B860; m.items2[10].type = 6; m.items2[10].value = 0; m.items2[10].lo = -1; m.items2[10].hi = 0x1b;
-            m.items2[11].label = &lbl_8055B860; m.items2[11].type = 6; m.items2[11].value = 0; m.items2[11].lo = -2; m.items2[11].hi = 0xd;
+            m.items2[10].label = &sEmptyItemLabel; m.items2[10].type = 6; m.items2[10].value = 0; m.items2[10].lo = -1; m.items2[10].hi = 0x1b;
+            m.items2[11].label = &sEmptyItemLabel; m.items2[11].type = 6; m.items2[11].value = 0; m.items2[11].lo = -2; m.items2[11].hi = 0xd;
             m.items2[12] = *(Item *)g;
             m.dlg2.items = m.items2;
             r = runDescriptorUiFlow((s32 *)&m.dlg2, -999, -999, 1);

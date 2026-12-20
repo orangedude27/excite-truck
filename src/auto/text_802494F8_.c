@@ -203,7 +203,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 lbl_80343D48[];
     extern s32 lbl_80343D78[];
     extern s32 sModuleParameterBlock[];
-    extern int lbl_8055B860;
+    extern int sEmptyItemLabel;
     extern s32 dbgEmptyLabel;
     extern s32 lbl_8055BABC;
     extern s32 sEmptyLabel;
@@ -451,8 +451,8 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     entries[10] = (s32)&lbl_8055BF48; entries[11] = 0x10; entries[12] = 0; entries[13] = (s32)&movieSel; entries[14] = 0;
     entries[15] = (s32)(strBase + 0x9C); entries[16] = 0x10; entries[17] = 0; entries[18] = (s32)&contestSel; entries[19] = 0;
     entries[20] = (s32)(strBase + 0xAC); entries[21] = 0x10; entries[22] = 0; entries[23] = (s32)&diffSel; entries[24] = 0;
-    entries[25] = (s32)&lbl_8055B860; entries[26] = 6; entries[27] = 0; entries[28] = -1; entries[29] = 0x1B;
-    entries[30] = (s32)&lbl_8055B860; entries[31] = 6; entries[32] = 0; entries[33] = -2; entries[34] = 0xD;
+    entries[25] = (s32)&sEmptyItemLabel; entries[26] = 6; entries[27] = 0; entries[28] = -1; entries[29] = 0x1B;
+    entries[30] = (s32)&sEmptyItemLabel; entries[31] = 6; entries[32] = 0; entries[33] = -2; entries[34] = 0xD;
     entries[35] = (s32)&lbl_8055BF50; entries[36] = 3; entries[37] = (s32)textBuf; entries[38] = 0x100; entries[39] = 0;
     entries[40] = (s32)(strBase + 0xBC); entries[41] = 3; entries[42] = (s32)(archiveBuf + 0x38); entries[43] = 0; entries[44] = 0;
     entries[45] = (s32)(strBase + 0xCC); entries[46] = 0x12; entries[47] = (s32)archiveBuf; entries[48] = 0; entries[49] = 0;
@@ -872,7 +872,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern int lbl_8055BF68, lbl_8055BF70, lbl_8055BF78, lbl_8055BF80;
     extern int lbl_8055BF88, lbl_8055BF90, lbl_8055BF98, lbl_8055BFA0;
     extern int lbl_8055BFA8, lbl_8055BFB0, lbl_8055BFB8;
-    extern int lbl_8055B860;
+    extern int sEmptyItemLabel;
     char work[0x2B0];
     s32 cfg[0xB0];
     char* base = lbl_80343998;
@@ -914,7 +914,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     cfg[143] = fn_8024B608(temp, 4); cfg[142] = three; cfg[141] = (s32)&lbl_8055BFB0; cfg[144] = 0; cfg[145] = 0;
     cfg[148] = fn_8024B5F8(temp, 4); cfg[147] = three; cfg[146] = (s32)(base + 0x19C); cfg[149] = 0; cfg[150] = 0;
     cfg[153] = fn_8024B618(temp, 4);
-    cfg[151] = (s32)&lbl_8055BFB8; cfg[152] = 2; cfg[154] = 0; cfg[155] = 0; cfg[156] = (s32)&lbl_8055B860;
+    cfg[151] = (s32)&lbl_8055BFB8; cfg[152] = 2; cfg[154] = 0; cfg[155] = 0; cfg[156] = (s32)&sEmptyItemLabel;
     cfg[161] = sModuleParameterBlock[0]; cfg[162] = sModuleParameterBlock[1]; cfg[163] = sModuleParameterBlock[2];
     cfg[157] = 0; cfg[158] = 0; cfg[159] = -1; cfg[160] = 0x1b;
     cfg[164] = sModuleParameterBlock[3]; cfg[165] = sModuleParameterBlock[4];
@@ -965,7 +965,7 @@ extern void destroyDynoTexPool(void *, unsigned int);
 extern s32 lbl_802FA4FC[];
 extern char lbl_80343998[];
 extern s32 sModuleParameterBlock[];
-extern int lbl_8055B860;
+extern int sEmptyItemLabel;
 extern int lbl_8055BF68;
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
@@ -1075,7 +1075,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[115] = zero;
     config.words[114] = zero;
     config.words[117] = 6;
-    config.words[116] = (s32)&lbl_8055B860;
+    config.words[116] = (s32)&sEmptyItemLabel;
     config.words[118] = zero;
     config.words[119] = minusOne;
     config.words[121] = sModuleParameterBlock[0];

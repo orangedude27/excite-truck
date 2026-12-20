@@ -147,7 +147,7 @@ void fn_8026311C(void) {
     extern const u8 lbl_803462B8[];
     extern const u8 lbl_803462C8[];
     extern const u8 lbl_80498F40[];
-    extern const u8 lbl_8055B860[];
+    extern const u8 sEmptyItemLabel[];
     extern const u8 lbl_8055C444[];
     extern f32 lbl_80563BD0;
     Fn8026311CFrame s;
@@ -264,22 +264,22 @@ void fn_8026311C(void) {
     s.sp15C = 0;
     s.sp160 = 0;
     s.sp168 = 6;
-    s.sp164 = (s32)lbl_8055B860;
+    s.sp164 = (s32)sEmptyItemLabel;
     s.sp16C = (s32 *)&previousMenuPage;
     s.sp170 = 0;
     s.sp174 = 0x126;
     s.sp17C = 6;
-    s.sp178 = (s32 *)lbl_8055B860;
+    s.sp178 = (s32 *)sEmptyItemLabel;
     s.sp180 = (s32 *)&advanceMenuPage;
     s.sp184 = 0;
     s.sp188 = 0x128;
     s.sp190 = 6;
-    s.sp18C = (s32 *)lbl_8055B860;
+    s.sp18C = (s32 *)sEmptyItemLabel;
     s.sp194 = (s32 *)&fn_80263104;
     s.sp198 = -2;
     s.sp19C = 0xD;
     s.sp1A4 = 6;
-    s.sp1A0 = (s32 *)lbl_8055B860;
+    s.sp1A0 = (s32 *)sEmptyItemLabel;
     s.sp1A8 = 0;
     s.sp1AC = -1;
 

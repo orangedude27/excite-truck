@@ -28,7 +28,7 @@ extern u8 *selectorWindowState;
 extern u8 sEmptyLabel;
 extern u8 dbgEmptyLabel;
 extern s32 sBottomBarArtNames[];
-extern u8 lbl_8055B860;
+extern u8 sEmptyItemLabel;
 #pragma push
 #pragma small_data off
 extern u8 lbl_80345EA0[];
@@ -1101,7 +1101,7 @@ struct SelectorDataGroup {
 }
 #pragma cplusplus off
 extern s32 sBottomBarArtNames[];
-extern u8 lbl_8055B860;
+extern u8 sEmptyItemLabel;
 #pragma push
 #pragma scheduling invalid_target
 void initSelectorKeyBindingRow(void *item, s32 keyCode, s32 delta, s32 handler) {
@@ -1117,7 +1117,7 @@ void initSelectorKeyBindingRow(void *item, s32 keyCode, s32 delta, s32 handler) 
     struct MenuRow *row = (struct MenuRow *)item;
     row->data = (void *)handler;
     row->type = 6;
-    row->name = &lbl_8055B860;
+    row->name = &sEmptyItemLabel;
     row->a = delta;
     row->b = keyCode;
 }
@@ -1348,7 +1348,7 @@ extern "C" void fn_80261AF0(s32 *arg0, s32 arg1)
         }
         MenuEntry(s32 keyCode, s32 delta, s32 handler = 0) {
             type = 6;
-            label = &lbl_8055B860;
+            label = &sEmptyItemLabel;
             value = handler;
             flags = delta;
             id = keyCode;

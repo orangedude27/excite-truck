@@ -236,13 +236,13 @@ extern int selectIdentSlotForUse(int);
 extern int lbl_802FA538[];
 extern int lbl_802FA54C[];
 extern char lbl_804989E8[];
-extern char lbl_8055B860[];
+extern char sEmptyItemLabel[];
 extern char sEmptyLabel[], lbl_8055C01C[], lbl_8055C024[], lbl_8055C02C[];
 extern char lbl_8055C034[], lbl_8055C03C[], lbl_8055C044[], lbl_8055C04C[];
 extern char lbl_8055C054[], lbl_8055C05C[], lbl_8055C064[];
 extern char lbl_8055C06C[], lbl_8055C074[], lbl_8055C07C[], lbl_8055C084[];
 extern unsigned char lbl_8055F2C9, lbl_8055F2CA, lbl_8055F2CC;
-__declspec(section ".sdata") extern char lbl_8055B860[];
+__declspec(section ".sdata") extern char sEmptyItemLabel[];
 __declspec(section ".sdata") extern char sEmptyLabel[], lbl_8055C01C[], lbl_8055C024[], lbl_8055C02C[];
 __declspec(section ".sdata") extern char lbl_8055C034[], lbl_8055C03C[], lbl_8055C044[], lbl_8055C04C[];
 __declspec(section ".sdata") extern char lbl_8055C054[], lbl_8055C05C[], lbl_8055C064[];
@@ -331,7 +331,7 @@ unsigned int fn_8024C768(void)
   args[78] = 5;
   args[79] = 0;
   args[81] = 6;
-  args[80] = (int) lbl_8055B860;
+  args[80] = (int) sEmptyItemLabel;
   args[82] = 0;
   args[83] = -1;
   args[84] = 0x1B;
@@ -345,7 +345,7 @@ unsigned int fn_8024C768(void)
   args[3] = *((volatile int *) (((char *) lbl_802FA538) + 0xC));
   args[4] = *((volatile int *) (((char *) lbl_802FA538) + 0x10));
   args[1] = (int) (&args[5]);
-  ((void (*)(char *, int, int, int, char *, char *, int, int)) refreshIdentSlotDisplay)(lbl_8055B860, 6, 5, 4, (base + 0x60) + 0xC, (base + 0x18) + 0x36, 0x1B, 2);
+  ((void (*)(char *, int, int, int, char *, char *, int, int)) refreshIdentSlotDisplay)(sEmptyItemLabel, 6, 5, 4, (base + 0x60) + 0xC, (base + 0x18) + 0x36, 0x1B, 2);
   if (((signed char) lbl_8055F2CA) == 0)
   {
     lbl_8055F2CC = 1;
@@ -586,7 +586,7 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
   args[76] = 0;
   args[78] = 5;
   args[79] = 0;
-  args[80] = (int) lbl_8055B860;
+  args[80] = (int) sEmptyItemLabel;
   args[82] = 0;
   args[81] = 6;
   args[83] = -1;

@@ -7,11 +7,11 @@ extern int lbl_802FA5F8[5];
 extern int lbl_80498E50[5];
 extern char lbl_80344D5C[];
 extern char lbl_80344D68[];
-extern char lbl_8055B860[];
+extern char sEmptyItemLabel[];
 extern int lbl_8055C200, lbl_8055C208, lbl_8055C210, lbl_8055C218, lbl_8055C220, lbl_8055C228, lbl_8055C230;
 extern float lbl_80563AC0;
 extern float lbl_80563AC4;
-__declspec(section ".sdata") extern char lbl_8055B860[];
+__declspec(section ".sdata") extern char sEmptyItemLabel[];
 void fn_80257C10(int arg0) {
     int work[0x85];
     int base = getCarSetupTweakMatrix();
@@ -143,12 +143,12 @@ void fn_80257C10(int arg0) {
     work[111] = (int)limit;
     work[112] = zero;
     work[113] = zero;
-    work[114] = (int)lbl_8055B860;
+    work[114] = (int)sEmptyItemLabel;
     work[115] = 6;
     work[116] = zero;
     work[117] = -1;
     work[118] = 0x1B;
-    work[119] = (int)lbl_8055B860;
+    work[119] = (int)sEmptyItemLabel;
     work[120] = 6;
     work[121] = zero;
     work[122] = -2;

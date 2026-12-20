@@ -40,7 +40,7 @@ extern void releaseTextureRef(void *);
 extern int freeNewArrayBlock(void *);
 extern char lbl_80498ED0[];
 extern char lbl_802FA678[];
-extern char lbl_8055B860[];
+extern char sEmptyItemLabel[];
 extern char lbl_803456B8[];
 extern void selectBestRecordDisplay(void *, void *);
 #define sp8 low.f8
@@ -424,7 +424,7 @@ void fn_8025CE78(void)
   DS(0x2F4) = 0;
   DS(0x2F8) = 0;
   DS(0x300) = 6;
-  DS(0x2FC) = (int) (&lbl_8055B860);
+  DS(0x2FC) = (int) (&sEmptyItemLabel);
   DS(0x304) = 0;
   DS(0x308) = -1;
   DS(0x30C) = 0x1B;

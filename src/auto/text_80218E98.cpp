@@ -43,7 +43,7 @@ extern "C" char lbl_8033D9A4[];
 extern "C" char lbl_8055B890;
 extern "C" char lbl_8055B898;
 extern "C" char lbl_8055B8A0;
-extern "C" char lbl_8055B860;
+extern "C" char sEmptyItemLabel;
 #pragma pop
 extern "C" double fabs(double);
 extern "C" f32 fabsf(f32);
@@ -4614,7 +4614,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   args[18] = -1;
   args[19] = 0;
   args[21] = 6;
-  args[20] = (s32) (&lbl_8055B860);
+  args[20] = (s32) (&sEmptyItemLabel);
   args[22] = 0;
   args[23] = -1;
   args[24] = 0x1b;

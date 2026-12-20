@@ -9,7 +9,7 @@ __declspec(section ".sdata") extern char sUnderscore[];
 __declspec(section ".sdata") extern char lbl_8055BD40[];
 __declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
-__declspec(section ".sdata") extern char lbl_8055B860[];
+__declspec(section ".sdata") extern char sEmptyItemLabel[];
 __declspec(section ".sdata") extern char sBlankName[];
 extern void gameStrcat(void *);
 extern void *operatorNew(int, void *);
@@ -117,7 +117,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
     menu.entries[4].flags = 2;
     menu.entries[4].id = 0;
     menu.entries[5].type = 6;
-    menu.entries[5].label = &lbl_8055B860;
+    menu.entries[5].label = &sEmptyItemLabel;
     menu.entries[5].value = 0;
     menu.entries[5].flags = -1;
     menu.entries[5].id = 0x1b;

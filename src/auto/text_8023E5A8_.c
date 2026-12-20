@@ -289,7 +289,7 @@ void refreshMemoryUiWindowGroups(void) {
     return gMemoryUiTimeoutMs < KERNEL_GetTimeMs();
 }
 
-extern unsigned char lbl_8055B860;
+extern unsigned char sEmptyItemLabel;
 extern int lbl_802FA2A8[5];
 #pragma use_lmw_stmw off
 #pragma dont_inline on
@@ -309,7 +309,7 @@ void fn_8023ED30(void)
   int thirteen = 13;
   int minus2 = -2;
   int zero = 0;
-  int pB860 = (int) (&lbl_8055B860);
+  int pB860 = (int) (&sEmptyItemLabel);
   int pBCA0 = (int) (&lbl_8055BCA0);
   int pBCD8 = (int) (&lbl_8055BCD8);
   int pBCE0 = (int) (&lbl_8055BCE0);
@@ -399,8 +399,8 @@ extern "C" int fn_8023EEF8(void)
   int a0, a1, a2, a3, a4;
 
   values[1] = 6;
-  values[0] = (int) (&lbl_8055B860);
-  values[5] = (int) (&lbl_8055B860);
+  values[0] = (int) (&sEmptyItemLabel);
+  values[5] = (int) (&sEmptyItemLabel);
   values[6] = 6;
   values[3] = -2;
   values[4] = 0xD;
@@ -491,8 +491,8 @@ int fn_8023F0E8(void) {
 
     values[7] = (int)fn_8023F9E8;
     values[1] = 6;
-    values[5] = (int)&lbl_8055B860;
-    values[0] = (int)&lbl_8055B860;
+    values[5] = (int)&sEmptyItemLabel;
+    values[0] = (int)&sEmptyItemLabel;
     values[8] = -1;
     values[25] = (int)&lbl_8055BCE8;
     values[3] = -2;
@@ -577,13 +577,13 @@ int fn_8023F2C4(void)
   int arg2;
   int arg3;
   int arg4;
-  values[0] = (int) (&lbl_8055B860);
+  values[0] = (int) (&sEmptyItemLabel);
   values[3] = -2;
   values[7] = (int) fn_8023F9E8;
   values[6] = 6;
   values[4] = 0xD;
   values[1] = 6;
-  values[5] = (int) (&lbl_8055B860);
+  values[5] = (int) (&sEmptyItemLabel);
   values[2] = 0;
   values[11] = 3;
   values[8] = -1;
@@ -678,13 +678,13 @@ int fn_8023F4B8(void) {
     register s32 f3 = lbl_804987E0[3];
     register s32 f4 = lbl_804987E0[4];
 
-    menu.entries[0].label = &lbl_8055B860;
+    menu.entries[0].label = &sEmptyItemLabel;
     menu.entries[0].type = 6;
     menu.entries[0].value = 0;
     menu.entries[0].flags = -2;
     menu.entries[0].id = 0xD;
 
-    menu.entries[1].label = &lbl_8055B860;
+    menu.entries[1].label = &sEmptyItemLabel;
     menu.entries[1].type = 6;
     menu.entries[1].value = (void *)fn_8023F9E8;
     menu.entries[1].flags = -1;
@@ -762,8 +762,8 @@ int fn_8023F694(void) {
     int data[55];
     int args[5];
 
-    data[0] = (int)&lbl_8055B860;
-    data[5] = (int)&lbl_8055B860;
+    data[0] = (int)&sEmptyItemLabel;
+    data[5] = (int)&sEmptyItemLabel;
     data[7] = (int)&fn_8023F9E8;
     data[8] = -1;
     data[9] = 0x1B;

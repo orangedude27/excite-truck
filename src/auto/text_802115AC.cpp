@@ -224,7 +224,7 @@ extern "C" s32 lbl_802F9EB8[];
 extern "C" s32 lbl_80490510[];
 extern "C" char lbl_8033D3F8[], lbl_8033D404[];
 extern "C" char lbl_8055B820, lbl_8055B824, lbl_8055B830;
-extern "C" u8 lbl_8055B860;
+extern "C" u8 sEmptyItemLabel;
 #pragma small_data off
 #pragma small_data on
 extern "C" s32 lbl_802F9EB8[];
@@ -1897,7 +1897,7 @@ extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" u8 kNoLastLayoutSentinel[];
 extern "C" s32 lbl_80490510[];
 extern "C" s32 lbl_802F9EA4[];
-extern "C" u8 lbl_8055B860;
+extern "C" u8 sEmptyItemLabel;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" s32 loadTransitionFile(void *arg0) {
@@ -1922,7 +1922,7 @@ extern "C" s32 loadTransitionFile(void *arg0) {
         args[8] = 0;
         args[9] = 0;
         args[11] = 6;
-        args[10] = (s32)&lbl_8055B860;
+        args[10] = (s32)&sEmptyItemLabel;
         args[12] = 0;
         args[13] = -2;
         args[14] = 0xD;
@@ -2208,7 +2208,7 @@ extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
     labelB820 = (s32)&lbl_8055B820;
     labelB824 = (s32)&lbl_8055B824;
     labelB830 = (s32)&lbl_8055B830;
-    labelB860 = (s32)&lbl_8055B860;
+    labelB860 = (s32)&sEmptyItemLabel;
 
     stack[28] = labelD3F8;
     stack[6] = labelB820;
@@ -2332,7 +2332,7 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         register s32 cNeg2 = -2;
         register s32 cNeg3 = -3;
         register s32 cSix = 6;
-        register void *sEmpty = &lbl_8055B860;
+        register void *sEmpty = &sEmptyItemLabel;
         register s32 cKey = 0x1B;
 
         menu.entries[0].label = &lbl_8055B6A8;

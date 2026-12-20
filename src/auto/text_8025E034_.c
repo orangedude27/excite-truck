@@ -79,11 +79,11 @@ extern int fn_8025ECBC(void);
 extern void refreshTimesScreenPanes(void);
 extern char lbl_80345828[];
 extern char sEmptyLabel[];
-extern char lbl_8055B860[];
+extern char sEmptyItemLabel[];
 extern int lbl_802FA690[5];
 extern int sDbgTimesEndMenuItem[5];
 __declspec(section ".sdata") extern char sEmptyLabel[];
-__declspec(section ".sdata") extern char lbl_8055B860[];
+__declspec(section ".sdata") extern char sEmptyItemLabel[];
 #pragma push
 #pragma scheduling 603
 void fn_8025E034(void)
@@ -164,9 +164,9 @@ void fn_8025E034(void)
     DbgMenuItemSet(&items[28], lbl_80345828 + 0x1D0, 5, ctx.objs[2], 0, 0);
     DbgMenuItemSet(&items[29], lbl_80345828 + 0x1DC, 5, ctx.objs[3], 0, 0);
     DbgMenuItemSet(&items[30], lbl_80345828 + 0x1E8, 5, ctx.objs[4], 0, 0);
-    DbgMenuItemSet(&items[31], lbl_8055B860, 6, (void *)fn_8025ECBC, 0, 0x125);
-    DbgMenuItemSet(&items[32], lbl_8055B860, 6, (void *)fn_8025E678, 0, 0x127);
-    DbgMenuItemSet(&items[33], lbl_8055B860, 6, 0, -1, 0x1B);
+    DbgMenuItemSet(&items[31], sEmptyItemLabel, 6, (void *)fn_8025ECBC, 0, 0x125);
+    DbgMenuItemSet(&items[32], sEmptyItemLabel, 6, (void *)fn_8025E678, 0, 0x127);
+    DbgMenuItemSet(&items[33], sEmptyItemLabel, 6, 0, -1, 0x1B);
     items[34] = *(DbgMenuItem *)sDbgTimesEndMenuItem;
     menu = *(struct DbgMenu *)lbl_802FA690;
     menu.items = items;

@@ -107,7 +107,7 @@ extern char lbl_803450F8[];
 extern int lbl_80498E98[5];
 extern int lbl_802FA63C[5];
 extern char dbgEmptyLabel[];
-extern char lbl_8055B860[];
+extern char sEmptyItemLabel[];
 extern char lbl_8055C260[];
 extern char lbl_8055C264[];
 extern char lbl_8055C26C[];
@@ -118,7 +118,7 @@ extern char lbl_8055C28C[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
-__declspec(section ".sdata") extern char lbl_8055B860[];
+__declspec(section ".sdata") extern char sEmptyItemLabel[];
 __declspec(section ".sdata") extern char lbl_8055C260[];
 __declspec(section ".sdata") extern char lbl_8055C264[];
 __declspec(section ".sdata") extern char lbl_8055C26C[];
@@ -293,7 +293,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(void **)(((char *)frame + 0x23C - 8)) = ((char *)frame + 0x34 - 8);
     *(int *)(((char *)frame + 0x240 - 8)) = 0;
     *(int *)(((char *)frame + 0x244 - 8)) = 0;
-    *(void **)(((char *)frame + 0x248 - 8)) = lbl_8055B860;
+    *(void **)(((char *)frame + 0x248 - 8)) = sEmptyItemLabel;
     *(int *)(((char *)frame + 0x24C - 8)) = 6;
     *(int *)(((char *)frame + 0x250 - 8)) = 0;
     *(int *)(((char *)frame + 0x254 - 8)) = -1;
