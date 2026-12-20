@@ -267,7 +267,7 @@ extern "C" void hitSoeventTrigger(s32, s32, s32, s32 = 0);
 extern void* lbl_8055A508;
 extern void* lbl_8055A510;
 
-void fn_8019F1A4(void) __attribute__((noreturn));
+void applyShapeCollisionResponse(void) __attribute__((noreturn));
 
 extern "C" s32 fn_80128668(void);
 extern "C" void fn_801A5C4C(void*, u32 = 0);
@@ -2939,7 +2939,7 @@ extern "C" void transformInputToWorld(void* effect) {
 
 /* Forward to the collision-response helper fn_8019AC44, supplying obj's embedded
  * position vector (obj+0x34), its result vector (obj+0x40) and the scale at obj+0x24. */
-extern "C" void fn_8019F1A4(void* obj) {
+extern "C" void applyShapeCollisionResponse(void* obj) {
     fn_8019AC44(obj, (u8*)obj + 0x34, (u8*)obj + 0x40, *(f32*)((u8*)obj + 0x24));
 }
 
@@ -3109,9 +3109,9 @@ extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
     fn8019F4D4Store(scratch, vec[0] + normal[0] * scale, vec[1] + normal[1] * scale, vec[2] + normal[2] * scale);
 }
 #pragma pop
-/* Tail-call thunk: forwards unchanged to fn_8019F1A4, which dispatches to the fn_8019AC44 physics routine. */
+/* Tail-call thunk: forwards unchanged to applyShapeCollisionResponse, which dispatches to the fn_8019AC44 physics routine. */
 extern "C" void fn_8019F560(void) {
-    fn_8019F1A4();
+    applyShapeCollisionResponse();
 }
 
 #pragma processor 750
