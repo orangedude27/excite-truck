@@ -2726,7 +2726,7 @@ void fn_80192BE4(void) {
 /* Thunk: dispatch virtual method f18 on the child object whose pointer is
  * stored at +4 of holder. CodeWarrior vtables carry two leading slots, so the
  * 19th virtual (f18) is reached at byte offset 0x50. */
-extern "C" void fn_80192C38(void *holder) {
+extern "C" void forwardToChildF18(void *holder) {
     class VTable {
     public:
         virtual void f0();
