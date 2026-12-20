@@ -113,10 +113,6 @@ struct TruckDraw {
     }
 };
 
-#pragma push
-#pragma pool_data on
-#pragma pool_strings off
-#pragma readonly_strings off
 extern "C" void* fn_80019C68(int arg0) {
  struct Res {
   virtual void *get(void*);
