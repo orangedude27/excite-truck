@@ -64,7 +64,7 @@ extern struct {
 }
 
 /* Zero a FanInfo cell (the three-word FanEntry at cell). */
-void clearFanCell(void *cell) {
+/* Zero a FanInfo cell (the three-word FanEntry at cell). */ void clearFanCell(void *cell) {
     FanEntry *entry = (FanEntry *)cell;
     entry->unk4 = 0;
     entry->unk0 = 0;
