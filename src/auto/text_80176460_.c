@@ -992,7 +992,7 @@ void fn_80176F24(void) {
     ((Dummy*)listener)->f1();
 }
 
-extern "C" void fn_80177628(void* obj) {
+extern "C" void callPhysicsListenerSlot2(void* obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -1087,8 +1087,8 @@ void fn_80177790(void) { forEachPhysicsListener((void *)notifyPhysicsListener); 
    fan-out callback callPhysicsListenerUpdate to the per-listener iteration helper. */
 void notifyPhysicsListeners(void) { forEachPhysicsListener((void *)callPhysicsListenerUpdate); }
 /* Runs the slot-2 virtual method on every registered listener by handing the
-   fan-out callback fn_80177628 to the per-listener iteration helper. */
-void fn_801777A8(void) { forEachPhysicsListener(&fn_80177628); }
+   fan-out callback callPhysicsListenerSlot2 to the per-listener iteration helper. */
+void fn_801777A8(void) { forEachPhysicsListener(&callPhysicsListenerSlot2); }
 
 /* Runs the slot-3 virtual method on every registered listener by handing the
    fan-out callback fn_80177638 to the per-listener iteration helper. */
