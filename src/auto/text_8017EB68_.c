@@ -1946,7 +1946,7 @@ float fn_80181548(void *driver) {
 }
 
 /* Return the sum of the two driver stats at +0x14 and +0x18, capped at 1.0. */
-float fn_80181568(void *driver) {
+float getDriverStatSum(void *driver) {
 #define MAX_STAT gConstOne
     float sum = *(float *)((char *)driver + 0x14) + *(float *)((char *)driver + 0x18);
     if (sum < MAX_STAT) return sum;
