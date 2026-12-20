@@ -98,7 +98,7 @@ extern int lbl_8055CEF0;
 extern char lbl_8034A990[];
 extern char lbl_8034AA1C[];
 extern void registerDebugCounter(void *, void *);
-extern void fn_802B9CF4(void *);
+extern void constructRecordManagerRecord(void *);
 extern void *destroyRecordManagerRecord(void *, s32);
 extern void *gTreeShadowListPool;
 extern char sRenderEntryList[];
@@ -840,7 +840,7 @@ extern "C" void fn_802B9B68(void)
   if (manager != 0)
   {
     void *memory = ((void *(*)(int, void *)) operatorNewArray)(0x5010, &lbl_8055CEF0);
-    Record *records = (Record *) ((AllocArray) constructNewArray)(memory, fn_802B9CF4, destroyRecordManagerRecord, 0x10, 0x500);
+    Record *records = (Record *) ((AllocArray) constructNewArray)(memory, constructRecordManagerRecord, destroyRecordManagerRecord, 0x10, 0x500);
     manager->records = records;
     manager->count = 0x500;
     manager->index = 0;
@@ -879,7 +879,7 @@ extern "C" void fn_802B9B68(void)
 }
 
 /* Pool element constructor: zero the three 32-bit fields of a 0x10-byte container. */
-void fn_802B9CF4(void *container) {
+void constructRecordManagerRecord(void *container) {
     ((int *)container)[0] = 0;
     ((int *)container)[2] = 0;
     ((int *)container)[1] = 0;
@@ -1550,8 +1550,8 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     extern int lbl_8055CF10, lbl_8055CF0C, lbl_8055CEF8, sXlteTypeTag;
     union { unsigned long long bits; float v[2]; } value;
     float e[2], c[2], b[2], a[2];
-    int *entry;
     int index;
+    int *entry;
     int *cand;
     char *name;
     char *result;
@@ -1581,20 +1581,16 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     *(int *)(result+8) = 0;
     name = ((Object *)arg0)->name(&lbl_8055CEF8);
     extra = ((Object *)arg0)->v6(&lbl_8055CEE4, 0x378);
-    struct VolatileRenderList { RenderEntry **items; volatile int count; };
-    VolatileRenderList *list = (VolatileRenderList *)&sRenderEntryList;
-    for (index = 0; index < list->count; index++) {
-        int *temp;
-        temp = (int *)list->items[index];
-        cand = temp;
+    for (index = 0; index < *(volatile int *)(sRenderEntryList + 4); index++) {
+        cand = (*(int ***)sRenderEntryList)[index];
         if (stricmp((char *)cand[0], name) == 0) {
             entry = cand;
             goto found;
         }
     }
     {
-        int byteOff = list->count++ << 2;
-        char *items = (char *)list->items;
+        int byteOff = (*(volatile int *)(sRenderEntryList + 4))++ << 2;
+        char *items = *(char **)sRenderEntryList;
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
             entry[0] = (int)name;
