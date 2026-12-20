@@ -359,7 +359,7 @@ void transformPointToVehicleLocal(void *owner, void *point) {
 }
 #pragma processor gekko
 /* Reset a sound object's timing: zero its accumulators and stamp its start time. */
-void fn_801935EC(void *sound) {
+void resetDriverSoundTiming(void *sound) {
     float zero = gLevelMin;
     *(float *)((unsigned char *)sound + 0x224) = zero;
     *(float *)((unsigned char *)sound + 0x228) = zero;
