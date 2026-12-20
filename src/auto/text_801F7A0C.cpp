@@ -2845,7 +2845,7 @@ extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
     MRModel_SubmitInstanceAt(*(s32 *)((u8 *)model + 0x74), matrix, -1, drawFlags);
 }
 #pragma use_lmw_stmw reset
-extern "C" void forwardStageObjectNotification(void *sender, s32 code, void *target) {
+/* Forwards a stage-object notification to the no-op sink fn_80204014. */ extern "C" void forwardStageObjectNotification(void *sender, s32 code, void *target) {
     // Forward a notification to the no-op handler: pull a field from each object and append the sender.
     fn_80204014(code, *(s32 *)((u8 *)target + 0x34), *(s32 *)((u8 *)sender + 0x19C), sender);
 }
