@@ -291,7 +291,7 @@ char fn_80019714(void) {
     return sResetRequested;
 }
 
-void requestReset(void) {
+/* Request a quit/reset by setting the pending-reset flag. */ void requestReset(void) {
     /* Request a quit/reset by setting the pending-reset flag. */
     sResetRequested = 1;
 }
