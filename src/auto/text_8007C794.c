@@ -1684,7 +1684,7 @@ extern void uusbClose(void);
 
 
 extern void hcisuClose(void);
-extern void fn_8007079C(u16 *p_buf, u16 event);
+extern void hcisuSendEvent(u16 *p_buf, u16 event);
 
 
 extern u32 fn_8009B0E0(void);

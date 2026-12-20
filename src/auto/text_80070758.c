@@ -5091,7 +5091,7 @@ extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 i
 }
 
 extern void hcisuClose(void);
-void fn_8007079C(u16 *p_buf, u16 event) {
+void hcisuSendEvent(u16 *p_buf, u16 event) {
     /* Stamp an HCI message with its event code, then hand the buffer to the
      * registered HCI-SU transport's send callback (interface +0xC); if no
      * transport is registered, just release the buffer. */
@@ -14855,7 +14855,7 @@ void *arg0;
         }
         count = *(u16 *)(queueBase + 0x80);
         *(u16 *)(queueBase + 0x80) = count - 1;
-        ((void (*)(void *, u16, u16))fn_8007079C)(msg, 0x2000, count);
+        ((void (*)(void *, u16, u16))hcisuSendEvent)(msg, 0x2000, count);
         msg = 0;
     }
 
@@ -19947,7 +19947,7 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
         --*(u16 *)((u8 *)p_lcb + 0x36);
         ++*(u16 *)((u8 *)p_lcb + 0x38);
         --*(u16 *)(lbl_803C4040 + 4);
-        fn_8007079C(p_buf, 0x2100);
+        hcisuSendEvent(p_buf, 0x2100);
     } else {
         u16 controllerCredits;
         u16 numPackets;
@@ -19970,7 +19970,7 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
         *(u16 *)(lbl_803C4040 + 4) -= numPackets;
         *(u16 *)((u8 *)p_lcb + 0x36) -= numPackets;
         *(u16 *)((u8 *)p_lcb + 0x38) += numPackets;
-        fn_8007079C(p_buf, 0x2100);
+        hcisuSendEvent(p_buf, 0x2100);
     }
     return 1;
 }

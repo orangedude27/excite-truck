@@ -1608,7 +1608,7 @@ extern void DCInvalidateRange(const void* buf, u32 len);
 extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 ioctl, void (*callback)(void), void* callbackArg, s32 async);
 
 extern void hcisuClose(void);
-void fn_8007079C(u16 *p_buf, u16 event);
+void hcisuSendEvent(u16 *p_buf, u16 event);
 
 
 extern u32 fn_8009B0E0(void);
@@ -2860,7 +2860,7 @@ void *arg0;
         }
         count = *(u16 *)(queueBase + 0x80);
         *(u16 *)(queueBase + 0x80) = count - 1;
-        ((void (*)(void *, u16, u16))fn_8007079C)(msg, 0x2000, count);
+        ((void (*)(void *, u16, u16))hcisuSendEvent)(msg, 0x2000, count);
         msg = 0;
     }
 
