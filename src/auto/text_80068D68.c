@@ -23201,7 +23201,7 @@ void RFCOMM_CongestionStatusInd(UINT16 lcid, BOOLEAN is_congested) {
     }
 }
 #pragma pop
-void fn_800916D8(void *p_mcb, u32 lcid) {
+void rfcRegisterLcidMcb(void *p_mcb, u32 lcid) {
     /* Register an RFCOMM multiplexer control block in rfc_cb's lcid -> MCB
        lookup table, one pointer slot per application L2CAP channel. */
 #define RFCOMM_LCID_MCB_TABLE 0x3C
@@ -23307,7 +23307,7 @@ void rfc_mx_sm_state_idle(void *muxControlBlock, s32 event, void *eventData) {
             PORT_StartCnf(muxControlBlock, 1);
             return;
         }
-        fn_800916D8(muxControlBlock, lcid);
+        rfcRegisterLcidMcb(muxControlBlock, lcid);
         mcb[0x6C] = 1;
         break;
     }
@@ -23590,7 +23590,7 @@ void rfc_mx_sm_state_disc_wait_ua(void *muxCb, s32 event, void *eventData) {
                 PORT_StartCnf(muxCb, 1);
                 return;
             }
-            fn_800916D8(muxCb, lcid);
+            rfcRegisterLcidMcb(muxCb, lcid);
             muxCbBytes[0x70] = 0;
             muxCbBytes[0x6e] = 0;
             muxCbBytes[0x6f] = 0;
