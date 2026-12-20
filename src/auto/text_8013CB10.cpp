@@ -3163,7 +3163,7 @@ extern "C" void fn_80141574(char *arg0) {
         }
     }
 }
-extern "C" void updateRecordTotalScore(void *owner, s32 index) {
+/* Commit the indexed item record's running total (+0x10C) into its recorded total score field (+0x88); records live at owner+0xB8 with stride ITEM_RECORD_STRIDE. */ extern "C" void updateRecordTotalScore(void *owner, s32 index) {
     /* Refresh the indexed item record's s32 field at +0x88 from the value stored at +0x10C (records live at owner+0xB8, stride 0x12C). */
     u8 *record = *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE;
     *(s32 *)(record + 0x88) = *(s32 *)(record + 0x10C);
