@@ -17,7 +17,7 @@ extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern s32 fn_8014ADD0(void *);
 extern s32 advanceListIterator(void *);
 extern void appendNodeToList(void *, void *);
-extern void fn_8014AE54(void *);
+extern void stampNodeTimestamp(void *);
 extern void removeNodeFromList(void *);
 extern s32 fn_8014AEB8(void *);
 extern s32 fn_8014AEC0(void *);
@@ -916,7 +916,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
                     invalidateWidget((void *) 1);
                   }
                   removeNodeFromList(it);
-                  fn_8014AE54(*((void **) (r24 + 0x1254)));
+                  stampNodeTimestamp(*((void **) (r24 + 0x1254)));
                 }
               }
             }
@@ -1127,7 +1127,7 @@ s32 fn_8014ADD0(void *arg0) {
 
 extern f32 sCurrentGameTime;
 /* Stamp the node's timestamp field (+0x10) with the current game time. */
-void fn_8014AE54(void *node) {
+void stampNodeTimestamp(void *node) {
     *(f32 *)((u8 *)node + 0x10) = sCurrentGameTime;
 }
 
@@ -1381,7 +1381,7 @@ s32 fn_8014C828(s32 obj) { return obj + 0x64; }
  * (e.g. the label string used by the HUD), sibling of fn_8014C828 (+0x64). */
 s32 fn_8014C830(s32 obj) { return obj + 0x14; }
 
-/* Return the timestamp (f32 at offset 0x10) stamped on this node by fn_8014AE54. */
+/* Return the timestamp (f32 at offset 0x10) stamped on this node by stampNodeTimestamp. */
 f32 fn_8014C838(void *node) { return *(f32 *)((u8 *)node + 0x10); }
 
 /* Return the current node (the s32 word at +4) of this linked-list iterator; zero when exhausted. */
