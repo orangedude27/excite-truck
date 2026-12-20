@@ -3707,7 +3707,7 @@ s32 GetNextGkiBuffer(s32 *buf) {
 }
 
 /* Return 1 if the HCI command queue has no buffers pending (its count field is zero), else 0. */
-u8 fn_8006DF84(void *arg0) {
+u8 btuHcifBufferQueueEmpty(void *arg0) {
     BUFFER_Q *p_q = (BUFFER_Q *)arg0;
     u16 count = p_q->count;
     u32 leadingZeros = __cntlzw(count);
@@ -15035,7 +15035,7 @@ void btu_hcif_command_complete_evt(UINT8 *eventData, UINT16 dataLength) {
             }
             GKI_freebuf(commandBuffer);
         }
-        if (fn_8006DF84(lbl_803C0A50 + 0x70) == 0)
+        if (btuHcifBufferQueueEmpty(lbl_803C0A50 + 0x70) == 0)
             btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
         else
             removeTimerFromBtuQueue(lbl_803C0A50 + 0x4C);
@@ -15157,7 +15157,7 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
                 ((void (*)(u32, void *, u16))bteLogMsg2)(0x70001, &lbl_80317298, opcode);
             }
         }
-        if (fn_8006DF84(lbl_803C0A50 + 0x70) == 0)
+        if (btuHcifBufferQueueEmpty(lbl_803C0A50 + 0x70) == 0)
             btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
         else
             removeTimerFromBtuQueue(lbl_803C0A50 + 0x4C);
@@ -15184,7 +15184,7 @@ void btu_hcif_cmd_timeout(void) {
         bteLogMsg0(0x70001, lbl_803172C0);
         return;
     }
-    if (fn_8006DF84(lbl_803C0A50 + 0x70) == 0)
+    if (btuHcifBufferQueueEmpty(lbl_803C0A50 + 0x70) == 0)
         btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
     cmdData = (unsigned char *)cmdBuf + *(UINT16 *)((unsigned char *)cmdBuf + 4);
     opcode = (UINT16)(cmdData[8] + (cmdData[9] << 8));
