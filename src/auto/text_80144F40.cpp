@@ -745,7 +745,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
 
 // One line of the game's on-screen text, as read from the level's text data
 // (see initBasicTextEntry / fillExtendedTextEntry, which fill it from the "name", "x", "y",
-// "elem_just", ... keys) and drawn by the fn_80145B50..drawArtEntry printers.
+// "elem_just", ... keys) and drawn by the initFieldRecord..drawArtEntry printers.
 struct TextEntry80145C08 {
     s32 id;            /* +0x00 "name" */
     f32 x;             /* +0x04 "x" */
@@ -774,7 +774,7 @@ extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 aspectCorrectWidth(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 sPercentSStr;
-extern "C" void fn_80145B50(void *arg0, s32 arg1)
+extern "C" void initFieldRecord(void *arg0, s32 arg1)
 {
   f32 *p = (f32 *)arg0;
   f32 f = (f32)arg1;
@@ -1449,46 +1449,46 @@ extern "C" void fn_80146824(void *arg0) {
     for (s32 i = 0; i < owner->block2C->count; i++) {
         r1 = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r1, 0);
+        initFieldRecord(r1, 0);
         r1->value = owner->block2C->base + i * 0x28;
         r1->label = sFieldMove;
         r1 = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r1, 1);
+        initFieldRecord(r1, 1);
         r1->value = owner->block2C->base + i * 0x28;
         r1->label = sFieldResize;
     }
     for (s32 i = 0; i < owner->block30->count; i++) {
         Record *r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r, 0);
+        initFieldRecord(r, 0);
         r->value = owner->block30->base + i * 0x20;
         r->label = sFieldMove;
         r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r, 1);
+        initFieldRecord(r, 1);
         r->value = owner->block30->base + i * 0x20;
         r->label = sFieldScale;
         r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r, 2);
+        initFieldRecord(r, 2);
         r->value = owner->block30->base + i * 0x20;
         r->label = sFieldColorB;
     }
     for (s32 i = 0; i < owner->block34->count; i++) {
         Record *r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r, 0);
+        initFieldRecord(r, 0);
         r->value = owner->block34->base + i * 0x1C;
         r->label = sFieldMove;
         r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r, 1);
+        initFieldRecord(r, 1);
         r->value = owner->block34->base + i * 0x1C;
         r->label = sFieldResize;
         r = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
-        fn_80145B50(r, 2);
+        initFieldRecord(r, 2);
         r->value = owner->block34->base + i * 0x1C;
         r->label = sFieldColorA;
     }
