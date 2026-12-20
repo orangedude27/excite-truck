@@ -315,7 +315,7 @@ void setHeapVerboseFlag(void) {
 }
 
 extern char heapVerboseFlag;
-/* Clear the save-state flag at heapVerboseFlag (counterpart of setHeapVerboseFlag, read by isSaveStateClear). */
+/* Lower the heap verbose flag (counterpart of setHeapVerboseFlag; isSaveStateClear reads it). */
 void clearHeapVerboseFlag(void) {
     heapVerboseFlag = 0;
 }
