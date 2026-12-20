@@ -258,7 +258,7 @@ extern "C" void advanceActiveDrone(void* drone, float dt) {
 }
 #pragma dont_inline reset
 
-extern "C" void drawActiveDrone(void* object) {
+/* For a drone with a state pointer at +4, submit its model handle (+8) with the transform matrix embedded at +0xC. */ extern "C" void drawActiveDrone(void* object) {
     /* For an active path drone (state pointer at +4), submit the model handle at
      * +8 for drawing with the embedded transform matrix at +0xC. */
     if (*(void**)((char*)object + 4) != 0) {
@@ -714,7 +714,9 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
   int temp;
   if (step < 1.0f)
   {
-    *((float *) (obj + 0x40)) = pos;
+    float *temp2;
+    temp2 = (float *) (obj + 0x40);
+    *temp2 = pos;
   }
   else
   {
