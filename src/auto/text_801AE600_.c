@@ -401,16 +401,16 @@ void raceResultsTeardownStub(void) {
 
 }
 
-extern signed char lbl_8055E634;
+extern signed char gArenaEventActive;
 extern void notifyArenaMasterEventEnabled(void);
 extern void stopArenaEventMaster(void);
 extern float getCompetitorScore(int, float *);
 extern int compareFloatsWithEpsilon(float, float);
 extern void *getRaceResultByIndex(int);
-/* Set the global arena-event flag (lbl_8055E634) to 1/true, then notify the
+/* Set the global arena-event flag (gArenaEventActive) to 1/true, then notify the
  * arena-event master via notifyArenaMasterEventEnabled (its f46 virtual call). */
 void setArenaEventReplayFlag(void) {
-#define sArenaEventFlag lbl_8055E634
+#define sArenaEventFlag gArenaEventActive
     sArenaEventFlag = 1;
 #undef sArenaEventFlag
     notifyArenaMasterEventEnabled();
@@ -418,7 +418,7 @@ void setArenaEventReplayFlag(void) {
 
 /* Disable the arena event: clear its active flag and invoke the master object's stop handler (stopArenaEventMaster). */
 void disableArenaEvent(void) {
-#define s_arenaEventActive lbl_8055E634 /* nonzero while the arena event is enabled */
+#define s_arenaEventActive gArenaEventActive /* nonzero while the arena event is enabled */
     s_arenaEventActive = 0;
 #undef s_arenaEventActive
     stopArenaEventMaster();
@@ -444,7 +444,7 @@ void fn_801AED74(void)
   register int *entry;
   register float value;
   register int zero;
-  if ((*((unsigned char *) (&lbl_8055E634))) == 0)
+  if ((*((unsigned char *) (&gArenaEventActive))) == 0)
   {
     base = gRaceResultTable;
     i = 0;
@@ -630,7 +630,7 @@ void createRaceResultTables(Src *arg0)
     }
 
   }
-  lbl_8055E634 = 0;
+  gArenaEventActive = 0;
   raceSpeedScale = lbl_80562574;
   lbl_8055E62C = -1;
   {
