@@ -1416,7 +1416,7 @@ void selectEntryByName(void *owner, char *entryName) {
 /* gEmptyString: shared zero buffer in .sdata, used as an empty C string fallback. */
 #define gEmptyString lbl_8055BFD8
 
-s32 configGetEntryName(void *config, s32 index) {
+/* Return the name pointer of the indexed entry in the config's entry array, or the shared empty string when out of range */ s32 configGetEntryName(void *config, s32 index) {
     /* Return the first word (name pointer) of the indexed 8-byte entry in the
      * config's inline entry array, or the shared empty-string pointer if out of range. */
     extern s32 gEmptyString;
