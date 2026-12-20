@@ -36,7 +36,7 @@ static inline void MultVecT_inl(const float *m, const float *src, float *dst) {
     }
 }
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern void fn_801BEB30();
+extern void getCCRecordBase();
 // split_file divides it into the game's real files (file_status shows its range).
 extern signed char sSharedVectorInitFlag;
 extern unsigned char lbl_8055A3B5;
@@ -764,7 +764,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x590) = *(int *)(a + 0x458); *(int *)(a + 0x594) = *(int *)(a + 0x45C); *(int *)(a + 0x598) = *(int *)(a + 0x460);
     ((void (*)(int, void *, int, int, float, float, float, float, float, float))fn_801BDA74)(*(int *)(a + 0x1EC), a + 0x32C, *(int *)(a + 0x45C), *(int *)(a + 0x458), *(float *)(a + 0x450), *(float *)(a + 0x44C), *(float *)(a + 0x448), *(float *)(a + 0x444), *(float *)(a + 0x440), *(float *)(a + 0x43C));
     node = 0;
-    fn_801BEB30(*(int *)(a + 0x1EC), &node);
+    getCCRecordBase(*(int *)(a + 0x1EC), &node);
     *(float *)(a + 0x2450) = ((float *)node)[4]; *(float *)(a + 0x2454) = ((float *)node)[5]; *(float *)(a + 0x2458) = ((float *)node)[6];
     *(float *)(a + 0x23DC) = ((float *)node)[0]; *(float *)(a + 0x23E0) = ((float *)node)[1]; *(float *)(a + 0x23E4) = ((float *)node)[2];
     *(float *)(a + 0x24C4) = ((float *)node)[8]; *(float *)(a + 0x24C8) = ((float *)node)[9]; *(float *)(a + 0x24CC) = ((float *)node)[10];
@@ -2910,7 +2910,7 @@ void fn_8018A9F0(void *arg0, void *arg1)
   sp10 = 0;
   if (1)
   {
-    { void *__fence_sp10; do { __fence_sp10 = sp10; } while (0); fn_801BEB30(*((int *) (((char *) arg0) + 0x1EC)), (int *) (&__fence_sp10)); }
+    { void *__fence_sp10; do { __fence_sp10 = sp10; } while (0); getCCRecordBase(*((int *) (((char *) arg0) + 0x1EC)), (int *) (&__fence_sp10)); }
     {
       float zero = lbl_80561CAC;
       *((int *) (&f[6])) = *((int *) (((char *) sp10) + 0x7C));
@@ -3053,10 +3053,10 @@ void fn_8018AF00(void) {
 }
 
 extern int isReplayPlayback(void);
-extern void fn_801BEB30();
+extern void getCCRecordBase();
 extern int *getWeatherState(void);
 extern void resetSceneLights(void *);
-extern void fn_801BEB30(int, int *);
+extern void getCCRecordBase(int, int *);
 #pragma push
 #pragma opt_common_subs on
 #pragma scheduling 603
@@ -3103,7 +3103,7 @@ extern "C" void resetCarToDefaultAppearance(void *car) {
     radius3 = wheels[3].radius;
     radii[3] = radius3;
     CarRecord *record;
-    fn_801BEB30(*(int *)(bytes + 0x1EC), (int *)&record);
+    getCCRecordBase(*(int *)(bytes + 0x1EC), (int *)&record);
     record->wheelRadii = Vec4(radii[0], radii[1], radii[2], radii[3]);
     record->f130 = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
     record->f140 = Vec4(0.0f, 0.0f, 0.0f, 0.0f);

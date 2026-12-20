@@ -1984,7 +1984,7 @@ void resetSceneLights(void *sceneState) {
 #pragma push
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_801BEB30(int, int *);
+extern "C" void getCCRecordBase(int, int *);
 extern "C" void updateCurrentEffectSlot(int, int, int, int, int);
 extern "C" float lbl_80562054;
 extern "C" float lbl_80561F98;
@@ -2027,7 +2027,7 @@ extern "C" void fn_8018F76C(void *arg0, int arg1) {
     CarRecord *p;
     int raw0c;
     float raw08;
-    fn_801BEB30(*(int *)(base + 0x1EC), (int *)&p);
+    getCCRecordBase(*(int *)(base + 0x1EC), (int *)&p);
     CarRecord *rec = p;
     int *qi = (int *)&rec->wheelRadii;
     itmp[3] = qi[3];
