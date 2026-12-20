@@ -1440,7 +1440,7 @@ void fogColorByteSwap(void *self, int source) {
 /* FogColorTmh's apply method: hand the stored colour word (+8) to the fog
  * colour setter when one was loaded (flag at +4), otherwise use the default
  * fog colour 0x00C9C9EB. */
-void applyFogColor(void *fog) {
+/* FogColorTmh's apply method: set the fog colour to the stored word (+8) when its flag (+4) is set, else to the default 0x00C9C9EB. */ void applyFogColor(void *fog) {
     extern void setModelColor(int);
     if (*(unsigned char *)((char *)fog + 4) != 0) {
         setModelColor(*(int *)((char *)fog + 8));
@@ -1731,8 +1731,8 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     baseY = temp;
     start = start - baseY;
     start = start * factor;
-    start = config->z + start;
     start = baseY + start;
+    start = config->z + start;
     entry->z = start;
     entry->kind = kind;
     entry->rate = hi;
