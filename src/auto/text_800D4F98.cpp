@@ -856,7 +856,7 @@ extern "C" void RemoteSpk_handleAction(s32, s32);
 #include <revolution/MEM/mem_expHeap.h>
 #include <revolution/MEM/mem_frameHeap.h>
 #include "revolution/OS/OSError.h"
-extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
+extern "C" s32 isRemoteSpkChannelEnabled(void *arg0, s32 arg1);
 
   extern "C" void findFirstFileByPath(void *arg0, s32 arg1, s32 arg2);
   typedef __va_list_struct VaList1;
@@ -3962,7 +3962,7 @@ extern "C" s32 isChannelSoundActive(void *soundPlayer, s32 channel);
 extern "C" s32 remoteSpkIsSoundPlaying(void *soundPlayer, s32 channel, s32 soundId);
 
 
-extern "C" s32 fn_800D1EA8(void *remoteSpk, s32 channel);
+extern "C" s32 isRemoteSpkChannelEnabled(void *remoteSpk, s32 channel);
 
 
 extern void *debugConsoleHead;

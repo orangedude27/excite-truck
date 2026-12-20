@@ -904,7 +904,7 @@ extern "C" void RemoteSpk_handleAction(s32, s32);
 #include <revolution/MEM/mem_expHeap.h>
 #include <revolution/MEM/mem_frameHeap.h>
 #include "revolution/OS/OSError.h"
-extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
+extern "C" s32 isRemoteSpkChannelEnabled(void *arg0, s32 arg1);
 
   extern "C" void findFirstFileByPath(void *arg0, s32 arg1, s32 arg2);
   typedef __va_list_struct VaList1;
@@ -21451,7 +21451,7 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
 extern "C" void fn_800D1548(void *controller) {
     /* Tail-call the remote-speaker channel-active check for this controller slot
      * (speaker base at +0x24, channel index at +0); the result is returned to the caller. */
-    fn_800D1EA8(*(void **)((char *)controller + 0x24), *(s32 *)controller);
+    isRemoteSpkChannelEnabled(*(void **)((char *)controller + 0x24), *(s32 *)controller);
 }
 
 extern "C" void fn_800D1558(void) {
@@ -21821,7 +21821,7 @@ extern "C" s32 remoteSpkIsSoundPlaying(void *soundPlayer, s32 channel, s32 sound
     return 0;
 }
 
-extern "C" s32 fn_800D1EA8(void *remoteSpk, s32 channel) {
+extern "C" s32 isRemoteSpkChannelEnabled(void *remoteSpk, s32 channel) {
     /* Remote speaker: return nonzero when this channel's enable/playing flag at +0x62 is set. */
     u8 flag = ((u8 *)((u8 *)remoteSpk + channel * 0x68))[0x62];
     s32 value = (s32)flag;
