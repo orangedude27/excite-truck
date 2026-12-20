@@ -1090,7 +1090,7 @@ extern float lbl_805628BC;
 float fn_801C0E44(FV3 *v) { return PSVECDotProduct(v, v); }
 
 /* Compute the cross product of vectors `a` and `b` into `out`. */
-void crossProduct(void *out, void *a, void *b) {
+/* Compute the cross product of vectors `a` and `b` into `out`. */ void crossProduct(void *out, void *a, void *b) {
     PSVECCrossProduct(a, b, out);
 }
 
