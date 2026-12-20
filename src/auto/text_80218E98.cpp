@@ -6811,7 +6811,7 @@ extern "C" s32 rowListOnCursorKey(void *list, s32 key) {
 }
 
 /* Set the sound-list's input-disabled flag (MenuSoundList.disabled at 0x41C). */
-extern "C" void fn_802237D0(void *list) {
+extern "C" void disableMenuSoundListInputFlag(void *list) {
     *(u8 *)((u8 *)list + 0x41C) = 1;
 }
 
@@ -6876,7 +6876,7 @@ struct MenuSoundList {
     u8 pad_0x2CC[0x378 - 0x2CC];
     s32 soundIds[1];             // 0x378 sound id of each row (getSoundListRowSoundId)
     u8 pad_0x37C[0x41C - 0x37C];
-    u8 disabled;                 // 0x41C cursor keys ignored while set (fn_802237D0/clearMenuSoundListInputFlag)
+    u8 disabled;                 // 0x41C cursor keys ignored while set (disableMenuSoundListInputFlag/clearMenuSoundListInputFlag)
     u8 pad_0x41D[0x420 - 0x41D];
     s32 *selected;               // 0x420 -> row the cursor is on
 };
@@ -6941,7 +6941,7 @@ fallback:
 extern "C" void drawSoundListRows(MenuSoundList *list) {
 #define uiModeFlag  getUiModeFlag
 #define enableList  clearMenuSoundListInputFlag
-#define disableList fn_802237D0
+#define disableList disableMenuSoundListInputFlag
 #define drawRows    fn_80223280
 
     if (*(u8 *)uiModeFlag() != 0) {
