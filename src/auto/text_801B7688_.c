@@ -90,13 +90,13 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
     temp = *((double *) (&value[0]));
     z = value[0];
     {
-      float normZ = ((float *) (&temp))[0];
       float normW = ((float *) (&temp))[1];
-      float negZ = (float) (-((double) normZ));
+      float normZ = ((float *) (&temp))[0];
+      double negZ = -((double) normZ);
       value[2] += normW * offset;
-      value[3] += ((float) (-((double) normZ))) * offset;
+      value[3] += (float)negZ * offset;
       ((float *) (&temp))[0] = normW;
-      ((float *) (&temp))[1] = (float) (-((double) normZ));
+      ((float *) (&temp))[1] = (float) negZ;
     }
     offset = (float) cos(angle);
     {
@@ -168,7 +168,7 @@ void applyPathSample(int placement, int pathFollower, int startType, float heigh
 extern "C" float lbl_80562700, lbl_80562708, lbl_8056270C, lbl_80562710, lbl_80562714;
 extern "C" double lbl_80562718;
 extern "C" void *getDeitySlotThunk(unsigned int);
-extern "C" unsigned int fn_801B3050(unsigned int);
+extern "C" unsigned int getDeitySlotPlacement(unsigned int);
 extern "C" float getAIGapDistance(void);
 extern "C" void *getSceneCallbackSingleton(float);
 extern "C" float getCurrentLeagueCarLength(void);
@@ -199,7 +199,7 @@ extern "C" void *getRaceStateBlock(void);
     float interp = getAIGapDistance();
     float carLength = getCurrentLeagueCarLength();
     interp = lbl_8056270C + (carLength + interp);
-    if (startType != 0x53 && startType != 0x54) slotIndex = fn_801B3050((unsigned)slotIndex);
+    if (startType != 0x53 && startType != 0x54) slotIndex = getDeitySlotPlacement((unsigned)slotIndex);
     float side = (slotIndex & 1) ? lbl_80562700 : -lbl_80562700;
     float negLength = -getCurrentLeagueCarLength();
     float phase = negLength * lbl_80562710;

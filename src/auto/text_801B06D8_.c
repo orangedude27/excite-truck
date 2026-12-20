@@ -2107,7 +2107,7 @@ f32 fn_801B2F90(s32 arg0, s32 arg1) {
     }
 }
 /* Return the qualifying rank/placement (slot +0x6C) of deity/AI-truck slot slotIndex. */
-s32 fn_801B3050(s32 slotIndex) {
+s32 getDeitySlotPlacement(s32 slotIndex) {
     return *(s32 *)((u8 *)sDeitySlotBase + (slotIndex << 7) + DEITY_SLOT_RANK);
 }
 

@@ -72,7 +72,7 @@ typedef struct {              /* one RaceResultTable record, 0x1C bytes */
     s16 score;                /* 0x14 shared out by fn_801AEBD0 */
     s16 f16;                  /* 0x16 first sort key of compareRaceResultsByPlacing */
     s16 f18;
-    s16 carId;                /* 0x1A racer the record belongs to (fn_801B3050) */
+    s16 carId;                /* 0x1A racer the record belongs to (getDeitySlotPlacement) */
 } RaceResult;
 typedef struct {
     char pad[0x20];
@@ -424,7 +424,7 @@ void disableArenaEvent(void) {
 
 extern void *gCarLapTable;
 extern int getDeitySlotCount(void);
-extern int fn_801B3050(int);
+extern int getDeitySlotPlacement(int);
 extern int fn_801B2ED4(void);
 extern void *memset(void *, int, unsigned int);
 #pragma push
@@ -458,7 +458,7 @@ void fn_801AED74(void)
       *((short *) (((char *) data) + 0xC)) = count;
       if (i < getDeitySlotCount())
       {
-        selected = fn_801B3050(i);
+        selected = getDeitySlotPlacement(i);
       }
       else
         if (1)
@@ -569,7 +569,7 @@ void createRaceResultTables(Src *arg0)
       memset(d, 0, 0x1C);
       *((float *) (d + 8)) = v;
       *((short *) (d + 0xC)) = -100;
-      sel = (i < getDeitySlotCount()) ? (fn_801B3050(i)) : (-1);
+      sel = (i < getDeitySlotCount()) ? (getDeitySlotPlacement(i)) : (-1);
       *((short *) (d + 0x1A)) = sel;
     }
 
@@ -725,7 +725,7 @@ extern void logDeityStuffQualifyInfo(int, int, float);
 #pragma dont_inline on
 void fn_801AF6FC(void)
 {
-  register CompetitorTable *tbl = (CompetitorTable *) (((char *) staticRaceBlock) + 0x40);
+  CompetitorTable *tbl = (CompetitorTable *) lbl_80435780;
   register int mode;
   register unsigned int notTwo;
   register float *value;

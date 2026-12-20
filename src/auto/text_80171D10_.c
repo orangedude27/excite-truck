@@ -2323,7 +2323,7 @@ extern void *getRegisteredObject(int);
   *outFade = 88.0f / 9.0f;
   return 1;
 }
-extern int fn_801B3050(int);
+extern int getDeitySlotPlacement(int);
 extern float remapCrushEffectTime(float);
 #pragma paired_single off
 void fn_80175B0C(char *arg0) {
@@ -2343,7 +2343,7 @@ void fn_80175B0C(char *arg0) {
     char *out = arg0;
     int i = 0;
     for (; i < *(int *)(arg0 + 0x124); i++, out += 0x24) {
-        if (fn_801B3050(i) & 1) {
+        if (getDeitySlotPlacement(i) & 1) {
             a = lbl_80561AF8;
             b = lbl_80561A44;
         } else {
