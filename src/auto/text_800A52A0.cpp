@@ -3484,7 +3484,7 @@ extern "C" void VFiPFCLUSTER_UpdateLastAccessCluster(void *handle, s32 diskSecto
 }
 
 extern "C" s32 VFiPFFAT_TraceClustersChain(void *, s32, s32 *);
-extern "C" s32 fn_800AF584(void *);
+extern "C" s32 vfFatGetEndOfChainMarker(void *);
 extern "C" s32 VFiPFFAT_SeekCluster(void *, u32, s32, s32 *, u32 *, s32);
 #pragma push
 #pragma use_lmw_stmw off
@@ -3539,7 +3539,7 @@ extern "C" s32 VFiPFFAT_SeekCluster(void *, u32, s32, s32 *, u32 *, s32);
         } else {
             scratch.walkCluster = firstCluster;
         }
-        chainEndCluster = (u32)fn_800AF584(volume);
+        chainEndCluster = (u32)vfFatGetEndOfChainMarker(volume);
         currentCluster = scratch.walkCluster;
         clustersWalked = 0;
         while (currentCluster != chainEndCluster) {
@@ -4363,7 +4363,7 @@ extern "C" s32 fn_800AF574(void *object);
 
 #pragma dont_inline reset
 
-extern "C" s32 fn_800AF584(void *volume);
+extern "C" s32 vfFatGetEndOfChainMarker(void *volume);
 
 
 extern "C" s32 readFat12ClusterEntry(void *stream, s32 sampleIndex, s32 *outSample);

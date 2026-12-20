@@ -1269,7 +1269,7 @@ extern "C" void VFiPFCLUSTER_UpdateLastAccessCluster(void *handle, s32 diskSecto
 
 
 extern "C" s32 VFiPFFAT_TraceClustersChain(void *, s32, s32 *);
-extern "C" s32 fn_800AF584(void *);
+extern "C" s32 vfFatGetEndOfChainMarker(void *);
 extern "C" s32 VFiPFFAT_SeekCluster(void *, u32, s32, s32 *, u32 *, s32);
 #pragma push
 #pragma use_lmw_stmw off
@@ -3682,7 +3682,7 @@ extern "C" s32 fn_800AF574(void *object) {
 }
 #pragma dont_inline reset
 
-extern "C" s32 fn_800AF584(void *volume) {
+extern "C" s32 vfFatGetEndOfChainMarker(void *volume) {
     /* Return the FAT end-of-chain marker for this volume's FAT type: the s32 at +0x1C
      * selects FAT12/16/32, and lbl_802EEF40[type*0x14 + 8] is VF_FAT_END_OF_CHAIN(type). */
     s32 fatType = *(s32 *)((char *)volume + 0x1C);

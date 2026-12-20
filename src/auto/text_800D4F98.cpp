@@ -1259,7 +1259,7 @@ extern "C" void VFiPFCACHE_FreeAllCaches(void *volumeArg);
 #define VF_STREAM_LAST_CLUSTER(f)       (*(s32 *)((u8 *)VF_HANDLE_STREAM_OF(f) + 0x1C)) /* its number on the volume */
 
 extern "C" s32 VFiPFFAT_TraceClustersChain(void *, s32, s32 *);
-extern "C" s32 fn_800AF584(void *);
+extern "C" s32 vfFatGetEndOfChainMarker(void *);
 extern "C" s32 VFiPFFAT_SeekCluster(void *, u32, s32, s32 *, u32 *, s32);
 #pragma push
 #pragma use_lmw_stmw off
@@ -1822,7 +1822,7 @@ extern "C" s32 fn_800AF574(void *object);
 
 #pragma dont_inline reset
 
-extern "C" s32 fn_800AF584(void *volume);
+extern "C" s32 vfFatGetEndOfChainMarker(void *volume);
 
 
 extern "C" s32 readFat12ClusterEntry(void *stream, s32 sampleIndex, s32 *outSample);
