@@ -5597,7 +5597,7 @@ void formatTextBuffer64(void *obj, const char *fmt, ...) {
 }
 
 /* Set the object's value field (+0x108) and mark it active by setting +0x114 to 1. */
-void fn_80155E40(void *arg0, s32 arg1) {
+void markNodeUsedWithValue(void *arg0, s32 arg1) {
     typedef struct {
         u8 pad[0x108];
         s32 value;
