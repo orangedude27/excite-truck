@@ -118,7 +118,7 @@ extern void DrawList_endOrtho(void);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern float getTextWidth(int, char *, float);
 extern void gameStrcat(char *, char *);
-extern void fn_802335F0(char *, int, float, float);
+extern void drawTextDefault(char *, int, float, float);
 extern void DrawList_drawLetterboxBars(int);
 extern void DrawList_shutdown(void);
 extern void endFrameFlush(void);
@@ -481,7 +481,7 @@ void fn_8024590C(int *a, int *b)
       gameStrcat(tail, &lbl_8055BE64);
     }
 
-    fn_802335F0(tail, a[4], lbl_8056388C, lbl_80563890);
+    drawTextDefault(tail, a[4], lbl_8056388C, lbl_80563890);
   }
   DrawList_drawLetterboxBars(1);
   DrawList_shutdown();
@@ -773,8 +773,8 @@ extern "C" void fn_802462A0(void *arg0, void *arg1) {
     Frame frame(*(float *)((char *)arg1 + 8));
 
     unsigned int len1 = strlen(*(char **)arg1);
-    frame.config[1] = 3;
     frame.config[0] = (unsigned int)&lbl_8055BE70;
+    frame.config[1] = 3;
     frame.config[2] = *(int *)arg1;
     frame.config[3] = len1;
     frame.config[4] = 0;
