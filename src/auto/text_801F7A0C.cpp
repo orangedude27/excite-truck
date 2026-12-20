@@ -1810,8 +1810,8 @@ struct StaticGob {
 };
 
 /* qsort comparator: order StaticGob nodes by their GOB id (+0x3C). */
-extern "C" s32 compareStaticGobId(StaticGob **arg0, StaticGob **arg1) {
-    return (*arg0)->gobId - (*arg1)->gobId;
+extern "C" s32 compareStaticGobId(StaticGob **lhs, StaticGob **rhs) {
+    return (*lhs)->gobId - (*rhs)->gobId;
 }
 
 /* buildStaticGobTable - once the stage's objects exist, count the nodes with a valid GOB id in
@@ -3102,12 +3102,15 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
     *listHead = object;
     return (u8 *)object + 4;
 }
-#pragma scheduling reset
+#pragma push
+#pragma processor 750
 extern "C" void fn_801FBEA8(void *arg0) {
     void *obj = operatorNew(0x2C, lbl_8033B51C);
+    f32 temp;
     if (obj != 0) {
         f32 x, y;
-        x = *(f32 *)((char *)arg0 + 0x58);
+        temp = *(f32 *)((char *)arg0 + 0x58);
+        x = temp;
         *(void **)obj = sBaseShapeVtable;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
@@ -3123,6 +3126,7 @@ extern "C" void fn_801FBEA8(void *arg0) {
         *(void **)obj = sTubeShapeVtable;
     }
 }
+#pragma pop
 extern "C" void fn_801FBF48(void *arg0) {
     void *obj = operatorNew(0x2C, lbl_8033B52C);
     if (obj != 0) {
