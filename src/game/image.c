@@ -33,7 +33,7 @@ int gxGetImageArt(char* imageName) {
 /* Release an image art-set handle when it is non-null; ignore null. */
 void releaseImageArt(void* artSet) {
     if (artSet == 0) return;
-    ((void (*)(void *))releaseArtSet)(artSet);
+    releaseArtSet(artSet);
 }
 
 /* Returns the number of frames in the image resource set behind @p image
