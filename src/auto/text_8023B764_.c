@@ -331,7 +331,7 @@ check:
 #pragma dont_inline reset
 
 #pragma scheduling off
-void launchHeadToHeadMode(void) {
+/* Launch head-to-head (two-player versus) mode: run the truck-selection flow with the multiplayer event loop, tagged "GameDoHeadToHead". */ void launchHeadToHeadMode(void) {
     extern const char headToHeadModeName[];
     /* Launch head-to-head (two-player versus) mode: run the truck-selection
      * flow with the multiplayer event loop, tagged with the "GameDoHeadToHead"
