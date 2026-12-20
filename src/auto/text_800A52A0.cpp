@@ -1345,7 +1345,7 @@ extern "C" s32 bindRequestToDevice(void *device, s32 request) {
 #pragma dont_inline reset
 
 /* Read the 16-bit field at offset 0x20 of the object into *outValue and return success (0). */
-extern "C" s32 getDeviceGeometry(void *object, u16 *outValue) {
+/* Return the 16-bit geometry field (low half of info word 2) at offset 0x20 of the device record through *outValue; success is 0. */ extern "C" s32 getDeviceGeometry(void *object, u16 *outValue) {
     *outValue = *(u16 *)((char *)object + 0x20);
     return 0;
 }
