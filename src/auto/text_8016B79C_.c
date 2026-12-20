@@ -1172,12 +1172,12 @@ extern s32 fn_80204CF0(void);
     return controller;
 }
 #pragma pop
-void initInlineItemList(void *list) {
+/* Initialize an inline item list: items point at the +0xC storage, count (+0x4) = 0, capacity (+0x8) = 8. */ void initInlineItemList(void *inlineList) {
     /* Initialize a collection: point its items at the inline storage at +0xC,
      * set the element count (+0x4) to 0 and its capacity (+0x8) to 8. */
-    *(u32 *)list = (u32)list + 0xC;
-    *(u32 *)((u8 *)list + 8) = 8;
-    *(u32 *)((u8 *)list + 4) = 0;
+    *(u32 *)inlineList = (u32)inlineList + 0xC;
+    *(u32 *)((u8 *)inlineList + 8) = 8;
+    *(u32 *)((u8 *)inlineList + 4) = 0;
 }
 
 /* --- RingChallengeMaster (gRingChallengeMaster) -------------------------------------
