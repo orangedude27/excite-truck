@@ -4012,7 +4012,7 @@ extern "C" void UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransfor
     }
 }
 
-extern "C" void unbindAnimationThunk(void* pane, void* flag) {
+/* Virtual dispatch thunk: forward to vtable slot 16 (Pane::UnbindAnimation) with a null transform and the caller's recursive flag. */ extern "C" void unbindAnimationThunk(void* pane, void* recursiveFlag) {
     /* Virtual dispatch thunk: forward to vtable slot 16 (Pane::UnbindAnimation) with a null transform and the caller's flag. */
     struct UnbindPane {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -4021,7 +4021,7 @@ extern "C" void unbindAnimationThunk(void* pane, void* flag) {
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual void UnbindAnimation(int transform, void* recursive);
     };
-    ((UnbindPane*)pane)->UnbindAnimation(0, flag);
+    ((UnbindPane*)pane)->UnbindAnimation(0, recursiveFlag);
 }
 
 #pragma push
