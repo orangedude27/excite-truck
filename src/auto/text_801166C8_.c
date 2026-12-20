@@ -66,7 +66,7 @@ extern void dispatchBgTasksOnAlarm(void*);
 extern void dispatchBgTasksIfDue(void*);
 extern s32 dvdStreamPoll(DVDFileInfo *);
 extern s32 OSDisableInterrupts(void);
-void fn_80127440(void*);
+void pumpSystemTasksImpl(void*);
 extern void runExitCallbackGroup(s32);
 extern void KERNEL_PlatExitProcess(s32);
 extern void* exitCallbackGroups[];
@@ -9893,7 +9893,7 @@ void clearModeExitRequest(void) {
 }
 
 #pragma dont_inline on
-void fn_80127440(void* alarm) {
+void pumpSystemTasksImpl(void* alarm) {
     /* Periodic alarm callback: drain home-button work (HomeMenu_drainHandover), then dispatch pending background tasks (dispatchBgTasksIfDue). */
     dispatchBgTasksIfDue(HomeMenu_drainHandover(alarm));
 }
@@ -9901,7 +9901,7 @@ void fn_80127440(void* alarm) {
 
 void PumpSystemTasks(void *alarm) {
     /* Tail-call thunk: forward the alarm to the periodic callback that drains home-button work and dispatches background tasks. */
-    fn_80127440(alarm);
+    pumpSystemTasksImpl(alarm);
 }
 
 void serviceBackgroundTasks(OSAlarm *alarm, OSContext *ctx) {
