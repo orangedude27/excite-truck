@@ -1485,7 +1485,7 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
 
 extern s32 ringChallengePointValue(void *);
 extern s32 fn_8016DE08(void *);
-extern s32 fn_8016DE10(s32 *, s32);
+extern s32 ringChallengeRecordAddr(s32 *, s32);
 extern void activateSelectedRingSet(void *);
 extern void resetRingSetModels(void *);
 extern void refreshRingSetMapMarker(void *);
@@ -1549,13 +1549,13 @@ extern void deactivateRingSet();
         refreshRingSetMapMarker((u8 *) obj + 0x30);
     }
     for (j = 0; j < fn_8016DE08(M2C_FIELD(obj, void **, 0x4C)); j++) {
-        *(s8 *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), j) = 0;
-        M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), j), s32 *, 4) = -1;
-        M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), j), f32 *, 8) = -100.0f;
-        M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), j), f32 *, 0xC) = -100.0f;
+        *(s8 *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), j) = 0;
+        M2C_FIELD((void *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), j), s32 *, 4) = -1;
+        M2C_FIELD((void *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), j), f32 *, 8) = -100.0f;
+        M2C_FIELD((void *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), j), f32 *, 0xC) = -100.0f;
     }
     n = ringChallengePointValue((u8 *) obj + 0x30);
-    M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), M2C_FIELD(obj, s32 *, 0x5C)), s32 *, 4) = n;
+    M2C_FIELD((void *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), M2C_FIELD(obj, s32 *, 0x5C)), s32 *, 4) = n;
     if (M2C_FIELD(obj, s32 *, 0x7C)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x7C));
     if (M2C_FIELD(obj, s32 *, 0x84)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x84));
     if (M2C_FIELD(obj, s32 *, 0x88)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x88));
@@ -1611,11 +1611,11 @@ extern void deactivateRingSet();
     }
 }
 
-/* Return a PtrVec's record count: `count`, the s32 at +0x4. Pairs with fn_8016DE10, which indexes the vec's data. */
+/* Return a PtrVec's record count: `count`, the s32 at +0x4. Pairs with ringChallengeRecordAddr, which indexes the vec's data. */
 s32 fn_8016DE08(void *vec) { return ((s32 *)vec)[1]; }
 
 /* Compute the address of the index-th 16-byte record in the array whose base pointer is stored at *arg0 (record layout: +0 flag byte, +4 int, +8/+0xC floats). */
-s32 fn_8016DE10(s32 *header, s32 index) {
+s32 ringChallengeRecordAddr(s32 *header, s32 index) {
     return *header + (index * 0x10);
 }
 
@@ -2301,7 +2301,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
     for (; var_r25 < M2C_FIELD(arg0, s32 *, 0x68); var_r25++) {
         copyUiDrawRecord(&s8, temp_r22);
         CopyTextEntry(&s28, temp_r21);
-        temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), f32 *, 8);
+        temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), f32 *, 8);
         temp_f23 = fn_8016FD58() - temp_f14;
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x5C);
         s8.y += (f32) var_r20;
@@ -2312,24 +2312,24 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
         hudDrawWidgetArt(temp_r28, &s8, base + 0x684, 0);
         if (var_r25 < M2C_FIELD(arg0, s32 *, 0x5C) || M2C_FIELD(arg0, u8 *, 0x78) != 0) {
             var_r26 = 0;
-            if ((s32) *(u8 *)fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25) != 0) {
+            if ((s32) *(u8 *)ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25) != 0) {
                 var_r26 = (s32) (temp_f23 / temp_f16);
-                if (var_r26 > (s32) M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4)) {
-                    var_r26 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4);
+                if (var_r26 > (s32) M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4)) {
+                    var_r26 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4);
                 }
-                temp_f24 = temp_f17 + (temp_f16 * (f32) M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4));
-                temp_f25 = (f32) sp130 + (temp_f16 * (f32) M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4));
+                temp_f24 = temp_f17 + (temp_f16 * (f32) M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4));
+                temp_f25 = (f32) sp130 + (temp_f16 * (f32) M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4));
                 if (temp_f23 < (temp_f25 + (temp_f18 + temp_f24))) {
                     startX = s8.x;
                     startY = s8.y;
-                    temp_f3 = (f32) M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4);
+                    temp_f3 = (f32) M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4);
                     temp_f1 = M2C_FIELD(temp_r24, f32 *, 4);
                     temp_f29 = M2C_FIELD(temp_r24, f32 *, 8);
                     temp_f28 = temp_f1 - (s8.width * (temp_f3 * (f32) sp138));
                     temp_f30 = M2C_FIELD(((UiLayout8016 *)temp_r28)->lookup(base + 0x690), f32 *, 4);
                     temp_f31 = M2C_FIELD(((UiLayout8016 *)temp_r28)->lookup(base + 0x690), f32 *, 8);
                     var_r27 = 0;
-                    for (; var_r27 < M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4); var_r27++) {
+                    for (; var_r27 < M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), s32 *, 4); var_r27++) {
                         copyUiDrawRecord(&s48, temp_r24);
                         if (temp_f23 < temp_f24) {
                             temp_f14 = remapRange(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), sZeroScale, lbl_80561984, temp_f23);
@@ -2380,7 +2380,7 @@ s64.color |= (temp_r7 << 0x18);
         }
         if (temp_f23 < (f32) sp140) {
             temp_r27 = ((UiLayout8016 *)temp_r28)->lookup(base + 0x6A0);
-            if ((s32) *(u8 *)fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25) != 0) {
+            if ((s32) *(u8 *)ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25) != 0) {
                 var_r3 = ((UiLayout8016 *)temp_r28)->lookup(base + 0x6AC);
             } else {
                 var_r3 = ((UiLayout8016 *)temp_r28)->lookup(base + 0x6B8);
@@ -2428,7 +2428,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         copyUiDrawRecord(&sC0, temp_r23);
         temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x5C);
         if (temp_r4_2 > 0) {
-            temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r4_2 - 1), f32 *, 8);
+            temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), temp_r4_2 - 1), f32 *, 8);
             temp_f1 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, fn_8016FD58() - temp_f14);
             temp_r20 = M2C_FIELD(arg0, s32 *, 0x5C);
             temp_f2 = M2C_FIELD(temp_r23, f32 *, 8);
@@ -2446,9 +2446,9 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
     temp_r3 = M2C_FIELD(arg0, s32 *, 0x5C);
     if ((temp_r3 > 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
         temp_f15 = lbl_805619FC;
-        temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
+        temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
         temp_f15_2 = (fn_8016FD58() - temp_f14) - temp_f15;
-        temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
+        temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
         if ((fn_8016FD58() - temp_f14) > sZeroScale) {
                 if (temp_f15_2 <= lbl_80561A00) {
                 var_r20 -= 1;
@@ -2457,7 +2457,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         if (temp_f15_2 >= sZeroScale) {
             copyUiDrawRecord(&sF8, temp_r22_2);
                 if (temp_f15_2 <= lbl_805619B4) {
-                if ((s32) *(u8 *)fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C) - 1) != 0) {
+                if ((s32) *(u8 *)ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C) - 1) != 0) {
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x90)) == 0) {
                         invalidateWidget(M2C_FIELD(arg0, s32 *, 0x90));
                     }
@@ -2485,7 +2485,7 @@ sF8.color |= (temp_r3 << 0x18);
                 sDC.color &= 0xFFFFFF;
                 sDC.color |= (s32)(lbl_805619D4 * (lbl_80561984 - temp_f1)) << 24;
             }
-            temp_r0 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C)), s32 *, 4);
+            temp_r0 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C)), s32 *, 4);
             switch (temp_r0) {                      /* switch 1; irregular */
             case 15:                                /* switch 1 */
                 hudDrawWidgetArt(temp_r28, &sF8, base + 0x6F4, 0);
@@ -2500,7 +2500,7 @@ sF8.color |= (temp_r3 << 0x18);
         }
     }
     if ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0) {
-        temp_r0_2 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r20), s32 *, 4);
+        temp_r0_2 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r20), s32 *, 4);
         switch (temp_r0_2) {                        /* switch 2; irregular */
         case 15:                                    /* switch 2 */
             hudDrawWidgetArt(temp_r28, &sDC, base + 0x6F4, 0);
@@ -3074,7 +3074,7 @@ extern "C" void fn_80170414(void *arg0) {
                 if ((fn_80170E90((void *)temp_r23) == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0)) {
                     temp_r22 = fn_80170E88((void *)temp_r23);
                     temp_f30 = fn_80170E80((f32 *)((u8 *)arg0 + 0x38));
-                    *(f32 *)(fn_8016DE10(__repair_hoisted, (*(s32 *)((char *)(arg0) + 0x5C))) + 3) = temp_f30;
+                    *(f32 *)(ringChallengeRecordAddr(__repair_hoisted, (*(s32 *)((char *)(arg0) + 0x5C))) + 3) = temp_f30;
                     fn_80170E78((void *)temp_r22);
                     temp_r23_2 = activateNearbyRecords();
                     temp_r3_3 = countGroupEntriesPassed(&sp8, fn_80170E78((void *)temp_r22));
@@ -3087,12 +3087,12 @@ extern "C" void fn_80170414(void *arg0) {
                     }
                     if (((0 < temp_r23_2) || (temp_r3_3 == countMatchingModelEntries(&sp8)) || ((temp_r3_3 > 0) && (fn_8015A404(temp_r22) > 1))) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0)) {
                         temp_f30_2 = fn_8016FD58();
-                        *(f32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 2) = temp_f30_2;
+                        *(f32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 2) = temp_f30_2;
                         resetChallengeSetEntry((u8 *)arg0 + 0x30, (*(s32 *)((char *)(arg0) + 0x5C)));
                         if (temp_r23_2 > 0) {
-                            *(s8 *)fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) = 1;
+                            *(s8 *)ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) = 1;
                             (*(s32 *)((char *)(arg0) + 0x64)) = (s32) (*(s32 *)((char *)(arg0) + 0x60));
-                            temp_r5 = *(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1);
+                            temp_r5 = *(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1);
                             temp_r0 = (*(s32 *)((char *)(arg0) + 0x74)) + 1;
                             (*(s32 *)((char *)(arg0) + 0x74)) = temp_r0;
                             (*(s32 *)((char *)(arg0) + 0x60)) = (s32) ((*(s32 *)((char *)(arg0) + 0x60)) + temp_r5);
@@ -3111,7 +3111,7 @@ extern "C" void fn_80170414(void *arg0) {
                                 }
                                 invalidateWidget((*(s32 *)((char *)(arg0) + 0x80)));
                             }
-                            if (((*(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xA) || (*(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xF)) && ((void *) (*(void **)((char *)(arg0) + 0x84)) != 0)) {
+                            if (((*(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xA) || (*(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xF)) && ((void *) (*(void **)((char *)(arg0) + 0x84)) != 0)) {
                                 invalidateWidget((*(s32 *)((char *)(arg0) + 0x84)));
                             }
                         } else {
@@ -3126,7 +3126,7 @@ extern "C" void fn_80170414(void *arg0) {
                             (*(u8 *)((char *)(arg0) + 0x7A)) = 0U;
                             (*(s32 *)((char *)(arg0) + 0x5C)) = (s32) (temp_r4 + 1);
                             temp_r24 = ringChallengePointValue((u8 *)arg0 + 0x30);
-                            *(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) = temp_r24;
+                            *(s32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) = temp_r24;
                             activateSelectedRingSet((u8 *)arg0 + 0x30);
                         } else {
                             (*(u8 *)((char *)(arg0) + 0x78)) = 1U;
