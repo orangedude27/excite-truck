@@ -231,8 +231,8 @@ void classifyMotionCrossingClamped(const void *motionArg)
           ((int *) (&clampedPair))[4] = ((const int *) motionArg)[4];
           ((int *) (&clampedPair))[5] = ((const int *) motionArg)[5];
           clampedPair.s.targetPosition = stopPosition;
-          clampedPair.s.targetAcceleration = 0.0f;
-          clampedPair.s.targetVelocity = 0.0f;
+                      clampedPair.s.targetAcceleration = ZERO;
+            clampedPair.s.targetVelocity = ZERO;
           classifyMotionCrossing(&clampedPair);
           motionStateCode += 6;
           return;
