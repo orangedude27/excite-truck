@@ -1344,7 +1344,7 @@ extern long Abend_Log(char *, long);
     }
 }
 #pragma pop
-void fn_802EC32C(long stream, long deleteFlag) {
+void destroyMp3StreamMemory(long stream, long deleteFlag) {
     /* A stream's deleting-destructor tail: clear the "stream open" flag when a stream is present and the delete flag is set. */
     if (stream != 0 && deleteFlag > 0) {
         mp3StreamOpen = 0;
