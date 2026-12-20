@@ -15628,7 +15628,7 @@ void btm_cback(u32 index, void *param) {
 }
 /* Default GAP connection callback: forward the event to the BTM dispatcher
    on channel 0 (connection events). */
-void gap_conn_cb(void *param) { btm_cback(0, param); }
+/* Default GAP connection callback: forward the connection event to the BTM dispatcher on channel 0. */ void gap_conn_cb(void *event) { btm_cback(0, event); }
 
 /* GAP inquiry callback: forward the event to the BTM dispatcher on channel 1
    (inquiry events), the counterpart of gap_conn_cb's connection channel 0. */
