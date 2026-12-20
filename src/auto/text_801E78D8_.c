@@ -784,7 +784,7 @@ extern long cameraSetWantedSubject(long, long);
 extern long fn_8026A2C8(void);
 extern unsigned long sSlotConfigIdCache[];
 /* Queue a backward (-1) track-selection delta for a player, using the current player when the index is negative. */
-/* Queue a backward (-1) track-selection delta for a player, using the current player when the index is negative. */ void queueTrackDeltaBackwardForPlayer(long playerIndex) {
+void queueTrackDeltaBackwardForPlayer(long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     queueTrackDeltaBackward(playerIndex);
