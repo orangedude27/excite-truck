@@ -788,9 +788,8 @@ f32 temp;
 }
 #pragma cplusplus reset
 #pragma pop
+/* Quadratic blend between value and its square: (1-weight)*value + weight*value^2. */
 f32 quadraticLerp(f32 value, f32 weight) {
-    /* Quadratic blend of value toward its square by weight: (1-weight)*value + weight*value^2
-     * (floatOneConst is 1.0). */
     f32 linearPart = floatOneConst - weight;
     f32 squared = value * value;
     return (linearPart * value) + (weight * squared);
