@@ -3592,7 +3592,7 @@ restore:
 }
 
 // Returns the SeqTrack pointer at trackNo from the player's 16-entry track array at +0x9C, or 0 if out of range.
-extern "C" s32 getSeqPlayerTrack(s32 player, s32 trackNo) {
+/* Return the SeqTrack at trackNo from the player's 16-slot track array at +0x9C, or 0 if out of range. */ extern "C" s32 getSeqPlayerTrack(s32 player, s32 trackNo) {
     if (trackNo > 0xF) {
         return 0;
     }
