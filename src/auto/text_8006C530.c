@@ -29505,7 +29505,6 @@ void fn_8006CAA8(u32 event, u8 *data) {
     }
     }
 }
-#pragma pop
 
 #pragma push
 #pragma opt_propagation off
