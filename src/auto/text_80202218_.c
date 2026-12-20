@@ -133,7 +133,7 @@ int computeWrappedModPoolSlotIndex(int centerIndex, int radius, int stride, int 
 
 #pragma pop
 /* Return a pointer to the stored requested position vector. */
-void *fn_802023C8(void) {
+void *getRequestedPosition(void) {
 #define sRequestedPos sRequestedPosition
     return sRequestedPos;
 #undef sRequestedPos
@@ -142,6 +142,9 @@ void *fn_802023C8(void) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_802023D4(void) {
     struct Manager { virtual void *get(void *); };
     struct Position { f32 x, y, z; };
@@ -152,7 +155,6 @@ void fn_802023D4(void) {
         virtual void f9(); virtual void f10();
         virtual Position getPosition(const char *);
     };
-    register char *config;
     register char *state;
     register s32 offset;
     register void *manager;
@@ -168,28 +170,27 @@ void fn_802023D4(void) {
     char name2[32];
     void *buffer;
 
-    config = lbl_8033B9F8;
     gModPoolRadiusSingleRacer = 7;
     state = lbl_804888B8;
-    manager = getValueFile(config);
-    interface = ((Manager *)manager)->get(config + 0x10);
-    count = ((Interface *)interface)->getCount(&lbl_8055B418);
+    manager = getValueFile((void *)"terchunk.val");
+    interface = ((Manager *)manager)->get((void *)"chunklist");
+    count = ((Interface *)interface)->getCount((void *)"count");
     gModpoolEntryCount = count;
     if (count > 0) {
         size = count << 4;
-        buffer = operatorNewArray(size + 0x10, config + 0x1C);
+        buffer = operatorNewArray(size + 0x10, "terchunk");
         gModpoolEntryTable = (s32)constructNewArray(buffer, fn_802025D4, NULL, 0x10, gModpoolEntryCount);
         gModelPool = (s32)modPoolCreate(gModpoolEntryCount, 0x20, 0x20000);
         i = 0;
         offset = 0;
         while (i < gModpoolEntryCount) {
             entry = (s32 *)((char *)gModpoolEntryTable + offset);
-            sprintf(name1, (const char *)&lbl_8055B420, i);
+            sprintf(name1, "chunk%d", i);
             const Position &position = ((Interface *)interface)->getPosition(name1);
             ((f32 *)entry)[0] = position.x;
             ((f32 *)entry)[1] = position.y;
             ((f32 *)entry)[2] = position.z;
-            sprintf(name2, config + 0x28, i);
+            sprintf(name2, "trk%d.mo0", i);
             entry[3] = modPoolReserveSlot((void *)gModelPool, name2, 0);
             offset += 0x10;
             i++;
@@ -199,17 +200,17 @@ void fn_802023D4(void) {
         gModelPool = 0;
     }
     releaseValueFile(manager);
-    lbl_8055ECCC = loadModelIfRegistered((int)(config + 0x34));
-    if (lbl_8055ECCC != -1) Abend_Log(config + 0x44);
-    lbl_8055ECD0 = loadModelIfRegistered((int)(config + 0x5C));
-    if (lbl_8055ECD0 != -1) Abend_Log(config + 0x6C);
+    lbl_8055ECCC = loadModelIfRegistered((int)"farmodel.mod");
+    if (lbl_8055ECCC != -1) Abend_Log("terchunk: has farmodel");
+    lbl_8055ECD0 = loadModelIfRegistered((int)"farmodel_2.mod");
+    if (lbl_8055ECD0 != -1) Abend_Log("terchunk: has two-sided farmodel");
     position_defaults = (f32 *)(state + 0xAC);
     flags = (s32 *)(state + 0x18);
     last_flag = (s32 *)(state + 0x28);
     lbl_8055B414 = -1;
-    position_defaults[0] = lbl_805630A4;
-    position_defaults[1] = lbl_805630A4;
-    position_defaults[2] = lbl_805630A4;
+    position_defaults[0] = 0.0f;
+    position_defaults[1] = 0.0f;
+    position_defaults[2] = 0.0f;
     sRequestedPosPending = 0;
     gModpoolNearestIndex = -1;
     flags[0] = -1;
@@ -218,7 +219,6 @@ void fn_802023D4(void) {
     flags[3] = -1;
     last_flag[0x20] = 0;
 }
-#pragma cplusplus reset
 #pragma pop
 
 /* Element constructor that the array allocator constructNewArray runs over each
@@ -351,7 +351,7 @@ void fn_80202718(int arg0) {
 extern int gModpoolNearestIndex;
 extern int fn_802023E4(void);
 extern int getModPoolSearchRadius(void);
-extern void *fn_802023C8(void);
+extern void *getRequestedPosition(void);
 extern int findNearestModPoolIndex(const Vec *);
 extern int computeWrappedModPoolSlotIndex(int, int, int, int);
 extern int modPoolRequestModelLoad(int, int);
@@ -369,7 +369,7 @@ void refreshModPoolAroundRequestedPos(void) {
         return;
     gModpoolNearestIndex = -1;
     if (sRequestedPosPending != 0) {
-        requestedPos = *(Vec *)fn_802023C8();
+        requestedPos = *(Vec *)getRequestedPosition();
         nearestIndex = findNearestModPoolIndex(&requestedPos);
         gModpoolNearestIndex = nearestIndex;
         searchRadius = getModPoolSearchRadius();
