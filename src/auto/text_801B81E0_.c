@@ -720,7 +720,7 @@ void fn_801B8A10(void* context, int id, int eventId) {
 }
 /* While an arena event is active (arenaEventActive), ask obj through virtual slot 0x20
  * and return its answer; when no event is running, return 0. */
-extern "C" int fn_801B8A44(void *obj) {
+extern "C" int callSlot20IfArenaEventActive(void *obj) {
     struct ForwardTarget {
         virtual void d0();
         virtual void d1();
@@ -843,7 +843,7 @@ int getDriverCountStatusWord(void) {
  * without reading the object.  The "null_amaster" (vtable nullAmasterVtable) uses
  * the same one-instruction shape for its slots +0x28 / +0x2C (fn_801B8B40 and
  * fn_801B8B48), where the real event masters answer with callSlot1CIfArenaEventActive and
- * fn_801B8A44. */
+ * callSlot20IfArenaEventActive. */
 int fn_801B8B38(void) { return 1; }
 
 /* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
