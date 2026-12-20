@@ -9989,7 +9989,7 @@ extern "C" void HomeButton_shutdownSound(void*);
 extern "C" void* gHbmAllocator[];
 extern "C" u32 lbl_8055DD90;
 
-extern "C" void fn_800C64E8(u32 ptr) {
+extern "C" void freeHomeButtonFxMemory(u32 ptr) {
 #define s_hbmAllocator gHomeButtonAllocatorPtr
     /* AXFX free hook: release `ptr` back to the home-button manager's allocator. */
     MEMFreeToAllocator(s_hbmAllocator, (void*)ptr);
@@ -12174,7 +12174,7 @@ extern "C" void AXFXSetHooks_8009CDB0(void *, void *);
 #include <revolution/AXFX/AXFXReverbHi.h>
 extern "C" void AXRegisterAuxACallback(void *, void *);
 extern "C" void *allocHomeButtonFxMemory(u32);
-extern "C" void fn_800C64E8(u32);
+extern "C" void freeHomeButtonFxMemory(u32);
 extern "C" void fn_8009BFBC(void);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DF0, lbl_80560DF4;
 extern "C" void GXSetCullMode(s32);

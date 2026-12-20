@@ -4437,7 +4437,7 @@ extern "C" void HomeButton_shutdownSound(void*);
 extern "C" void* gHbmAllocator[];
 extern "C" u32 lbl_8055DD90;
 
-extern "C" void fn_800C64E8(u32 ptr);
+extern "C" void freeHomeButtonFxMemory(u32 ptr);
 
 
 extern "C" void fn_800C81F0(void*, s32);
@@ -6148,7 +6148,7 @@ extern "C" void AXFXSetHooks_8009CDB0(void *, void *);
 #include <revolution/AXFX/AXFXReverbHi.h>
 extern "C" void AXRegisterAuxACallback(void *, void *);
 extern "C" void *allocHomeButtonFxMemory(u32);
-extern "C" void fn_800C64E8(u32);
+extern "C" void freeHomeButtonFxMemory(u32);
 extern "C" void fn_8009BFBC(void);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DF0, lbl_80560DF4;
 extern "C" void GXSetCullMode(s32);
@@ -6199,7 +6199,7 @@ extern "C" void setupAuxAReverb(void *arg0) {
     AXFXGetHooks((void *)(self + 0x5E0), (void *)(self + 0x5E4));
     AXGetAuxACallback(self + 0x748, self + 0x74C);
     /* the reverb's delay lines come from the game's sound allocator */
-    AXFXSetHooks((void *)allocHomeButtonFxMemory, (void *)fn_800C64E8);
+    AXFXSetHooks((void *)allocHomeButtonFxMemory, (void *)freeHomeButtonFxMemory);
     zero = lbl_80560DC8;       /* 0.0f */
     reverbTime = lbl_80560DF0; /* 2.5s */
     coloration = lbl_80560DF4; /* 0.5f */
