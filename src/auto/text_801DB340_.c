@@ -713,11 +713,9 @@ void fn_801DCEF0(void) {
 }
 
 extern void *pendingEntryCount;
+/* Reset the pending entry count (pendingEntryCount, .sdata2) to 0, emptying the pending queue. */
 void resetPendingEntryCount(void) {
-    /* Reset the active-entry count, emptying the pending value-accumulation queue. */
-#define sActiveEntryCount pendingEntryCount
-    sActiveEntryCount = 0;
-#undef sActiveEntryCount
+    pendingEntryCount = 0;
 }
 
 extern void *pendingEntryCount;
