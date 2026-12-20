@@ -1585,14 +1585,14 @@ firstCheck:
 #pragma scheduling on
 #pragma cplusplus reset
 
-void initInlineBufferList3(void *vec) {
-    /* Init an inline-buffer vector: data points at the inline storage (+0xC),
-     * length starts at 0, capacity is 3; the zero temp is kept for store order. */
-    s32 zero;
-    *(s32 *)vec = (s32)((u8 *)vec + 0xC);
-    *(s32 *)((u8 *)vec + 8) = 3;
-    zero = 0;
-    *(s32 *)((u8 *)vec + 4) = zero;
+/* Initialize an inline-buffer list with capacity 3: its items pointer targets the
+ * inline storage at +0xC, its element count (+0x4) starts at 0. */
+void initInlineBufferList3(void *list) {
+    s32 count;
+    *(s32 *)list = (s32)((u8 *)list + 0xC);
+    *(s32 *)((u8 *)list + 8) = 3;
+    count = 0;
+    *(s32 *)((u8 *)list + 4) = count;
 }
 
 #pragma scheduling invalid_target
