@@ -904,7 +904,7 @@ void arenaTrimToLastAllocatedBlock(void *arena) {
 }
 #pragma dont_inline reset
 
-void fn_801290CC(void *arena, void *block) {
+void arenaFreeBlock(void *arena, void *block) {
     /* Mark the block's header tag as free, then rewind the arena to the last allocated block. */
 #define ALLOC_BLOCK_FREE_TAG 0x06630216
     *(s32 *)((u8 *)block - 0x10) = ALLOC_BLOCK_FREE_TAG;
