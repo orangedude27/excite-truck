@@ -2836,9 +2836,9 @@ extern f32 gConstFloatZero, gConstFloatOne, lbl_80562094, gByteMax, lbl_80562138
 }
 #pragma scheduling on
 
-s32 isChildFlagsBit0Set(void *obj) {
+/* Return 1 if bit 0 of the packed flags byte at +7 of the child object (container+8) is set, else 0. */ s32 isChildFlagsBit0Set(void *container) {
     /* Return bit 0 of the packed flags byte at +7 of the child object referenced by obj+8, normalized to 0/1. */
-    s32 bit = *(u8 *)((char *)*(void **)((char *)obj + 8) + 7) & 1;
+    s32 bit = *(u8 *)((char *)*(void **)((char *)container + 8) + 7) & 1;
     return (s32)((u32)(-bit | bit) >> 31);
 }
 
