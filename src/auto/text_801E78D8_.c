@@ -1043,15 +1043,10 @@ float GetPlayerSpeed(long playerIndex) {
     return (*(unsigned long *)(sPlayerDrawListBase + playerIndex * 0x38 + 0x30) >> 1) & 1;
 }
 
-/* Return flag bit 2 of the player's 0xE0-byte config entry at +0x6C (a
-   negative index selects the current player). */
+/* Return flag bit 2 of the player's 0xE0-byte config entry at +0x6C (a negative index selects the current player). */
 long GetPlayerConfigFlag2(long playerIndex) {
-#define CurrentPlayerIndex sCurrentPlayerIndex
-#define sPlayerConfigs playerFrameData
-    if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
-    return (*(unsigned long *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x6C) >> 2) & 1;
-#undef CurrentPlayerIndex
-#undef sPlayerConfigs
+    if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
+    return (*(unsigned long *)((char *)playerFrameData + playerIndex * 0xE0 + 0x6C) >> 2) & 1;
 }
 
 /* Return flag bit 3 (interior-view enabled) of the player's 0xE0-byte config
