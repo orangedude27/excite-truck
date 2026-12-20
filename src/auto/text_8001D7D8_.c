@@ -22,7 +22,7 @@ int getGradeIndex(char *gradeName) {
     } while (gradeIndex < 5);
     return -1;
 }
-void initEffectDataBlock(int *effectData) {
+/* Initialize an effect's 5-entry data block to -1 (no-entry sentinel). */ void initEffectDataBlock(int *effectData) {
     /* Initialize the effect's 5-entry data block to -1 (no-entry sentinel). */
     effectData[0] = -1;
     effectData[1] = -1;
