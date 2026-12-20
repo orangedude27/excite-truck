@@ -397,7 +397,7 @@ void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *out
     setCameraProjection(lbl_80563610, sMillisPerSecond, lbl_80563644);
 }
 
-void fn_80230B38(void* alarm) {
+void finalizeRenderShutdown(void* alarm) {
 #define ShutdownRenderMode DrawList_shutdown
 #define FlushFrame         endFrameFlush
     /* Finalize callback: shut down the current render mode, then flush the

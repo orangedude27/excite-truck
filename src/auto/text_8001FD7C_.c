@@ -85,7 +85,7 @@ extern void boundedSprintf(void*, ...);
   extern void setAudioHooksEnabled(s32);
   extern unsigned char gTipsZoomActive;
   extern void beginUIFrame(void*);
-  extern void fn_80230B38(void*);
+  extern void finalizeRenderShutdown(void*);
   extern void initDefaultViewMatrix(void*);
   extern void fn_800209A0(int, float);
 void loadTipsOverlayResources(void);
@@ -1211,7 +1211,7 @@ int soundRunPendingRequest(void) {
             break;
         }
         {
-            void (*finalize)(void) = (void (*)(void))fn_80230B38;
+            void (*finalize)(void) = (void (*)(void))finalizeRenderShutdown;
             finalize();
         }
         return 1;

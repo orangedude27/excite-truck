@@ -89,7 +89,7 @@ extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
     beginUIFrame(displayListBuffer);
     drawFullscreenQuad(0xFF000000);
     fn_800216C8();
-    fn_80230B38();
+    finalizeRenderShutdown();
     fn_800216C4();
 }
 
