@@ -3,10 +3,9 @@
 
 #include "types.h"
 
-/* f32 absolute value of a double; callers use it for component magnitudes in
- * the quaternion maths of fn_801BA088. */
+/* Return the absolute value of value as a single-precision float. */
 f32 floatAbs(f64 value) {
-    f64 absValue = (f32)value;
-    absValue = __fabs(absValue);
-    return absValue;
+    f64 magnitude = (f32)value;
+    magnitude = __fabs(magnitude);
+    return magnitude;
 }
