@@ -2858,7 +2858,7 @@ extern "C" void fn_80215824(void) {
     return inside;
 }
 
-extern "C" void fn_802158C8(void *wrapper) {
+extern "C" void widgetWrapperForwardSlot0x0C(void *wrapper) {
     /* Forward vf1() (vtable slot 0x0C) to the widget held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf1();
