@@ -121,7 +121,7 @@ extern "C" long *openMp3StreamFile(long path) {
 #pragma cplusplus reset
 #pragma pop
 /* Deleting destructor of the file-backed MP3 stream -- slot 0x8 of vtable
- * lbl_8034E9B0, which fn_802E9BCC calls as destroy(1) when the stream is torn
+ * lbl_8034E9B0, which deleteObjectIfPresent calls as destroy(1) when the stream is torn
  * down.  It installs the destructor's vtable, closes the VF file the stream
  * plays from, and clears the "stream open" flag when the delete flag is set;
  * the stream is the static object at gMp3Stream, so there is nothing to
@@ -143,7 +143,7 @@ extern "C" long *openMp3StreamFile(long path) {
 #pragma push
 #pragma cplusplus on
 // Calls the deleting destructor (vtable slot 0x8, delete flag 1) on a polymorphic object, if non-null.
-extern "C" void fn_802E9BCC(void *obj) {
+extern "C" void deleteObjectIfPresent(void *obj) {
     class Destroyable {
     public:
         virtual void destroy(int);
@@ -616,7 +616,7 @@ void fn_802EAB28(void) {
     extern void OSUnlockMutex(void *);
     extern void rebuildSongList(void);
     extern int KERNEL_GetTimeMs(void);
-    extern void fn_802E9BCC(void *);
+    extern void deleteObjectIfPresent(void *);
     extern void *mp3ErrorName(long);
     extern void compactPcmWriteBuffer(void);
     extern int validateMp3StreamInfo(int *, int);
@@ -670,7 +670,7 @@ void fn_802EAB28(void) {
         } else taken = 0;
         if (taken != 0) {
             if (lbl_80560098 != 0) { fn_800C3D9C(lbl_80560098); lbl_80560098 = zero; }
-            if (curNode != 0) { fn_802E9BCC(curNode); curNode = 0; }
+            if (curNode != 0) { deleteObjectIfPresent(curNode); curNode = 0; }
             rebuildSongList();
             lbl_80560070++;
             lbl_805600C9 = zero;
@@ -928,7 +928,7 @@ void fn_802EAB28(void) {
                 ((long (*)(char *, ...))Abend_Log)(base + 0x610);
                 if (lbl_80560098 != 0) { fn_800C3D9C(lbl_80560098); lbl_80560098 = zero; }
                 if (curNode != 0) {
-                    fn_802E9BCC(curNode);
+                    deleteObjectIfPresent(curNode);
                     ((long (*)(char *, ...))Abend_Log)(base + 0x624);
                     curNode = 0;
                 }
@@ -942,7 +942,7 @@ void fn_802EAB28(void) {
         OSUnlockMutex(&lbl_805584A0);
         if ((unsigned char)gMp3ThreadRunning == 0) break;
     }
-    if (curNode != 0) fn_802E9BCC(curNode);
+    if (curNode != 0) deleteObjectIfPresent(curNode);
     gMp3ThreadExited = 1;
 }
 #pragma pop
