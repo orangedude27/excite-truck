@@ -130,7 +130,7 @@ extern char lbl_8033D774[];
 #define OptionOneLabel lbl_8033D768 /* "OPTION 1" */
 #define OptionTwoLabel lbl_8033D774 /* "OPTION 2" */
 char *getOptionLabel(void *option) {
-    /* Return "OPTION 2" when the selector flag at +0x10 is set, otherwise "OPTION 1". */
+    // Return "OPTION 2" when the selector flag at +0x10 is set, otherwise "OPTION 1".
     if (*(s32 *)((u8 *)option + 0x10) != 0) return (char *)OptionTwoLabel;
     return (char *)OptionOneLabel;
 }
