@@ -181,7 +181,7 @@ extern volatile float kEventValueClassifyThreshold;
 #pragma dont_inline on
 /* Classifies value against the 16.0 threshold: 2 when above it, 1 otherwise. */
 int classifyAboveThreshold(float value) {
-    if (value > kClassifyThreshold) {
+    if (value > kEventValueClassifyThreshold) {
         return 2;
     }
     return 1;
