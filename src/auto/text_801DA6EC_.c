@@ -51,7 +51,7 @@ extern void *gPathManInstance;
     }
 }
 #pragma pop
-extern void *fn_801D9F28(void);
+extern void *initPathCursor(void);
 extern int fn_801D9CC4(int);
 extern void initTableCatalog(int, int);
 extern char *catalogEntryName(int, int);
@@ -102,7 +102,7 @@ copied:
 
     *(int *)(record + 0x20) = value;
     if (operatorNew(0x10, &lbl_8055ADA0) != 0)
-        *(int *)(record + 0x28) = (int)fn_801D9F28();
+        *(int *)(record + 0x28) = (int)initPathCursor();
     *(int *)(record + 0x24) = fn_801D9CC4(category);
     initTableCatalog(*(int *)(record + 0x28), *(int *)(record + 0x24));
 

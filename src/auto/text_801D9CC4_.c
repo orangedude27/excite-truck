@@ -41,24 +41,24 @@ void *fn_801D9CC4(void *arg0)
   }
   if (flag != 0)
   {
-    SWAP4T(base, 0, t);
+    SWAP4(base, 0);
     e = base + 4;
     for (i = 0; i < *((s32 *) base); e += 0x18, i++)
     {
-      SWAP4T(e, 0x10, t);
-      SWAP4T(e, 0x14, t);
+      SWAP4(e, 0x10);
+      SWAP4(e, 0x14);
       *((u32 *) (e + 0x14)) = (u32) (base + (*((u32 *) (e + 0x14))));
       for (j = 0, off = 0; j < (*((s32 *) (e + 0x10))); j++, off += 0x20)
       {
         r = ((volatile u8 *) (*((u32 *) (e + 0x14)))) + off;
-        SWAP4T(r, 0, t);
-        SWAP4T(r, 4, t);
-        SWAP4T(r, 8, t);
-        SWAP4T(r, 0xC, t);
-        SWAP4T(r, 0x10, t);
-        SWAP4T(r, 0x14, t);
-        SWAP4T(r, 0x18, t);
-        SWAP4T(r, 0x1C, t);
+        SWAP4(r, 0);
+        SWAP4(r, 4);
+        SWAP4(r, 8);
+        SWAP4(r, 0xC);
+        SWAP4(r, 0x10);
+        SWAP4(r, 0x14);
+        SWAP4(r, 0x18);
+        SWAP4(r, 0x1C);
       }
     }
   }
@@ -70,7 +70,7 @@ void releaseResourceThunk(void) {
     releaseResource();
 }
 
-void fn_801D9F28(void *player) {
+void initPathCursor(void *player) {
     /* Initialize a path-follower object: clear its three header words and set its current time (+0xC) to the default 0.0. */
     volatile int *header = (volatile int *)player;
     float initialTime = lbl_80562B38;
