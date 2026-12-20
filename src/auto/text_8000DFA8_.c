@@ -1805,9 +1805,9 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
 /* Discard everything queued for drawing this frame: empty the quad queue and
  * then reset the on-screen text draw queue. */
 #define s_quadCount gQueuedQuadCount
+/* Reset the message draw state: zero the buffered quad count and reset the text draw queue. */
 void resetMessageState(void) {
-    /* 0 = no quads buffered. */
-    s_quadCount = 0;
+    gQueuedQuadCount = 0;
     resetTextDrawQueue();
 }
 #undef s_quadCount
