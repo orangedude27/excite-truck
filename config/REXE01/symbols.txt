@@ -3921,7 +3921,7 @@ GetReferenceToSubRegion__Q46nw4hbm3snd6detail14BankFileReaderCFPCQ56nw4hbm3snd6d
 ReadWaveParam__Q46nw4hbm3snd6detail14BankFileReaderCFPQ46nw4hbm3snd6detail8WaveDataiPCv = .text:0x800E8814; // type:function size:0x11C
 __ct__Q44nw4r3snd6detail10BasicSoundFv = .text:0x800E8930; // type:function size:0x94
 InitParam__Q44nw4r3snd6detail10BasicSoundFv = .text:0x800E89C4; // type:function size:0x118
-fn_800E8ADC = .text:0x800E8ADC; // type:function size:0x18
+Start__Q44nw4r3snd6detail10BasicSoundFv = .text:0x800E8ADC; // type:function size:0x18
 Stop__Q44nw4r3snd6detail10BasicSoundFi = .text:0x800E8AF4; // type:function size:0x1D0
 Pause__Q46nw4hbm3snd6detail10BasicSoundFbi = .text:0x800E8CC4; // type:function size:0x290
 fn_800E8F54 = .text:0x800E8F54; // type:function size:0x18
