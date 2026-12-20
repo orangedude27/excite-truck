@@ -5849,7 +5849,7 @@ extern "C" void fn_80221970(void *arg0)
  * Marks the child widget held at parent+0x14 as needing a redraw, but only
  * if it is currently active (flag at +0x1A); the dirty flag is at +0x234.
  */
-extern "C" void fn_80221E7C(void *parent) {
+extern "C" void markChildWidgetDirty(void *parent) {
     void *widget = *(void **)((u8 *)parent + 0x14);
     if (widget != 0 && *(u8 *)((u8 *)widget + 0x1A) != 0)
         *(u8 *)((u8 *)widget + 0x234) = 1;

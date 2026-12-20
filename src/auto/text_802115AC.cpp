@@ -205,7 +205,7 @@ struct WidgetRect {
 
 extern "C" void destroyWidgetBase(void *, unsigned int);
 
-extern "C" void fn_80221E7C(void);
+extern "C" void markChildWidgetDirty(void);
 extern "C" s32 getWidgetControlValue(s32, s32);
 extern "C" void fn_8022E4BC(s32);
 extern "C" void unloadLayout(s32);
@@ -3101,7 +3101,7 @@ extern "C" void fn_80215CA4(void) {
 
 extern "C" void fn_80215CA8(void) {
 	/* Widget-wrapper vtable method: forward to the helper that marks the wrapped VfWidget dirty. */
-	fn_80221E7C();
+	markChildWidgetDirty();
 }
 
 extern "C" void fn_80215CAC(void) {

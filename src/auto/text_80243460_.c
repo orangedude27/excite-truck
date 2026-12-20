@@ -342,7 +342,7 @@ void menuListReleaseResources(void *arg0) {
 }
 
 extern s32 fn_80128668(void);
-extern void fn_80221E7C(void);
+extern void markChildWidgetDirty(void);
 extern s32 releaseFontBlock(char*);
 extern s32 releaseImageArt(char*);
 extern char sMenuListVTable[];
@@ -356,7 +356,7 @@ extern char sMenuListVTable[];
 
 void fn_80243C18(void) {
     /* Widget-wrapper vtable method: forward to the helper that marks the wrapped VfWidget dirty. */
-    fn_80221E7C();
+    markChildWidgetDirty();
 }
 
 #pragma push
