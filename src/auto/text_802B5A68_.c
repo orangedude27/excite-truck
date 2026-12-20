@@ -1289,7 +1289,7 @@ extern s32 paintWaterLayer();
 extern void drawDebugWorldPoint();
 extern s32 plotRoadOpacityPixel();
 extern s32 drawTerrainMarker(s16, s16, s32, s32, float);
-void fn_802B7420(s16 x, s16 y, s32 value) {
+void drawTerrainMarkerCallback(s16 x, s16 y, s32 value) {
     /* Render callback: draw a terrain-debug marker at grid cell (x, y) with the default 0.2 scale. */
     drawTerrainMarker(x, y, value, -1, lbl_80564C8C);
 }
@@ -1468,7 +1468,7 @@ void fn_802B773C(void) {
     } else if ((state->f3 & 2) == 0) {
         fn_802B6F34(sp8,
                     (u8 *)(lbl_804BE7D8 + ((gSelectedBrush * 37) << 3)),
-                    (void (*)(s16, s16, u8))fn_802B7420);
+                    (void (*)(s16, s16, u8))drawTerrainMarkerCallback);
     }
 }
 #pragma pop
