@@ -5850,9 +5850,9 @@ extern "C" void fn_80221970(void *arg0)
  * if it is currently active (flag at +0x1A); the dirty flag is at +0x234.
  */
 extern "C" void markChildWidgetDirty(void *parent) {
-    void *widget = *(void **)((u8 *)parent + 0x14);
-    if (widget != 0 && *(u8 *)((u8 *)widget + 0x1A) != 0)
-        *(u8 *)((u8 *)widget + 0x234) = 1;
+    void *child = *(void **)((u8 *)parent + 0x14);
+    if (child != 0 && *(u8 *)((u8 *)child + 0x1A) != 0)
+        *(u8 *)((u8 *)child + 0x234) = 1;
 }
 
 #pragma dont_inline on
