@@ -884,7 +884,7 @@ s32 canStepSelectorForward(UiSelector *selector) {
 }
 
 /* Return 1 when the selector's +0x18 index is above zero (it can step back). */
-s32 fn_8023ADD0(void *selector) {
+s32 canStepSequenceBackward(void *selector) {
     return *(s32 *)*(s32 **)((char *)selector + 0x18) > 0;
 }
 
