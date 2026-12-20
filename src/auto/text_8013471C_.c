@@ -43,13 +43,15 @@ extern f32 lbl_80561318;
   extern void *getContestSlotEntry(s32);
   extern s32 *getSceneState(void);
   extern u32 lbl_80559BD8;
+/* Build one "AI::AICarInfo" slot (8 bytes, allocated by the AI car init pass):
+ * it records which car the slot belongs to and starts flagged for a reset. */
 void constructAiCarInfo(void *carInfo, s32 carIndex) {
-    /* Initialize an AI::AICarInfo slot: set its car index and flag it for reset. */
     typedef struct {
         s32 carIndex;
         u8 needsReset;
     } AICarInfo;
     AICarInfo *info = (AICarInfo *)carInfo;
+
     info->carIndex = carIndex;
     info->needsReset = 1;
 }
