@@ -2842,7 +2842,7 @@ extern char lbl_8032DB40[];
 #pragma push
 #pragma optimization_level 3
 #pragma opt_pointer_aliasing on
-s32 *fn_801500F8(void *vec, s32 *__restrict pValue) {
+s32 *appendIntValue(void *vec, s32 *__restrict pValue) {
     /* Append a value to the growable s32 array at vec (+0 data pointer, +4 count): bump the count, store the value, return the new slot. */
     s32 newIndex;
     s32 index = ((s32 *)vec)[1];
@@ -6577,7 +6577,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
                 void *alloc = (void *)operatorNew(0xD4, &sTriggerTag);
                 if (alloc != 0) alloc = fn_8015011C(alloc, triggerEntry);
                 triggerVal = (s32)alloc;
-                fn_801500F8((void *)(course + 0x14), &triggerVal);
+                appendIntValue((void *)(course + 0x14), &triggerVal);
             }
             triggerIdx++;
         }
@@ -6595,7 +6595,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
                 void *alloc = (void *)operatorNew(0xD4, &sTriggerTag);
                 if (alloc != 0) alloc = fn_8015011C(alloc, fallbackEntry);
                 fallbackVal = (s32)alloc;
-                fn_801500F8((void *)(course + 0x14), &fallbackVal);
+                appendIntValue((void *)(course + 0x14), &fallbackVal);
             }
             fallbackIdx++;
         }
