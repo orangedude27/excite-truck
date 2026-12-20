@@ -148,7 +148,7 @@ extern "C" void Abend_Panic(const char*, ...);
 __declspec(section ".sdata") extern char lbl_8055A4C4[];
 extern "C" const char lbl_803335EC[];
 extern void fn_801EA1E0(s32, s32, f32, f32);
-extern "C" void fn_8019EBC0(void*);
+extern "C" void invokeSubObjectSlot48(void*);
 extern "C" void fn_8019F3D0(void);
 extern "C" void fn_801A49E8(void*);
 extern "C" void notifySolid(s32);
@@ -1167,13 +1167,14 @@ extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4,
         virtual void slot8(s32, Vec *, s32, s32, s32, s32, f32) {}
     };
     Vec d, dir, v20, delta, v8;
-    f32 mag, rem, var4, ret, k, dx, dy, dz;
+    f32 mag, rem, var4, ret, k, dy, dz;
     s32 obj;
+    f32 temp;
     Vec* a = (Vec*)arg1;
     Vec* b = (Vec*)arg2;
-    dy = a->y - b->y;
-    dx = a->x - b->x;
-    d.x = dx;
+    temp = -(b->y) + a->y;
+    dy = temp;
+    d.x = (a->x - b->x);
     dz = a->z - b->z;
     d.y = dy;
     d.z = dz;
@@ -2697,7 +2698,7 @@ extern void fn_8019A820(void*, s32, s32, s32, f32);
     }
 }
 
-extern "C" void fn_8019EBC0(void* owner) {
+extern "C" void invokeSubObjectSlot48(void* owner) {
     /* Invoke the slot-0x48 (v16) hook on the sub-object held at +4 of the owner, if present. */
     VTab19* part = *(VTab19**)((u8*)owner + 4);
     if (part == NULL) {
@@ -3374,9 +3375,9 @@ extern "C" void fn_8019F780(void *arg0) {
 #pragma pop
 
 extern "C" void fn_8019FF88(void* owner) {
-    /* Tail-call thunk that forwards the owner to fn_8019EBC0, which invokes the
+    /* Tail-call thunk that forwards the owner to invokeSubObjectSlot48, which invokes the
        v16 hook on the sub-object held at +4. */
-    ((void (*)(void))fn_8019EBC0)();
+    ((void (*)(void))invokeSubObjectSlot48)();
 }
 
 extern "C" void resetShapeToBaseOffset(void* shape) {
