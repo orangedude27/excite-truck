@@ -1402,7 +1402,7 @@ int setupCameraForMode(int, int);
 int getCurrentCameraTransform(int, int);
 int fn_80274730(void *, float, float, float, float);
 void setCameraMode22Preset(int camera) {
-    /* Camera mode 22: set up the camera through preset/mode 4 (setupCameraForMode), the same transform path used by modes 4-8/23. */
+    /* Handle camera mode 22 by routing through preset/mode 4 (setupCameraForMode), the same transform path as modes 4-8/23. */
     setupCameraForMode(4, camera);
 }
 #pragma push
