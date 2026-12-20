@@ -2996,7 +2996,7 @@ extern "C" void fn_80215B1C(void *wrapper) {
     widget->vf7();
 }
 
-extern "C" void forwardWidgetVf8(void *wrapper) {
+/* Forwards the wrapper's vf8() virtual call to the widget wrapped at +0x244. */ extern "C" void forwardWidgetVf8(void *wrapper) {
     /* Forward the vf8() virtual call to the widget wrapped at +0x244. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf8();
