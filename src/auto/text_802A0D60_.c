@@ -91,14 +91,25 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
 }
 #pragma pop
 
-float fn_802A0F7C(void *arg0, void *arg1, void *arg2) {
-    float sp8;
-    float spC;
-    float temp_f3 = ((float *)arg1)[0] - ((float *)arg2)[0];
-    float temp_f2 = ((float *)arg1)[1] - ((float *)arg2)[1];
-    sp8 = temp_f3;
-    spC = temp_f2;
-    return ((float *)arg0)[0] * temp_f3 + ((float *)arg0)[1] * temp_f2;
+float fn_802A0F7C(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
+    float * __restrict p0 = arg0;
+    float * __restrict p1 = arg1;
+    volatile float d[2];
+    float r2;
+    float r1;
+    float dy;
+    float dx;
+    float y;
+    float x;
+    dx = p1[0] - ((float *)arg2)[0];
+    dy = p1[1] - ((float *)arg2)[1];
+    x = p0[0];
+    y = p0[1];
+    r1 = x * dx;
+    d[0] = dx;
+    r2 = y * dy;
+    d[1] = dy;
+    return r1 + r2;
 }
 
 #pragma cplusplus on
@@ -134,17 +145,16 @@ extern float fn_802A0F7C(void *, void *, void *);
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 void *fn_802A1040(void *arg0, void *arg1, void *arg2) {
-    float zero = 0.0f;
     s32 count = 0;
     do {
         float d0 = fn_802A0F7C((char *)arg0 + 8, arg1, arg0);
         float d1 = fn_802A0F7C((char *)arg0 + 8, *(void **)((char *)arg1 + 0x14), arg0);
-        if (d0 < zero && d1 > zero) {
+        if (d0 < 0.0f && d1 > 0.0f) {
             break;
         }
-        if (d0 < zero) {
+        if (d0 < 0.0f) {
             arg1 = *(void **)((char *)arg1 + 0x14);
-        } else if (d0 > zero) {
+        } else if (d0 > 0.0f) {
             void *base = *(void **)((char *)arg2 + 0x1c);
             if (arg1 == base) {
                 arg1 = (char *)base + ((*(u32 *)((char *)arg2 + 0x18) >> 16) * 0x3c) - 0x3c;
@@ -301,9 +311,7 @@ void fn_802A1290(void) {
         b = lbl_805646EC * (lbl_80564718 * sz);
         d = a - b;
         k = lbl_80564708;
-        lo = lbl_805646F0;
-        hi = lbl_805646F4;
-        scale = lbl_8056471C;
+        scale = lbl_8056471C; hi = lbl_805646F4; lo = lbl_805646F0;
         for (i = 0; i < n; i++) {
             for (j = 0; j < 3; j++) {
                 sp18[0] = lbl_8055F850[0] + lbl_8055F858[0] * (k * (float)j);
@@ -315,9 +323,9 @@ void fn_802A1290(void) {
                 sp10[1] = sp18[1] - lbl_8055F850[1];
                 sp10[0] = sp18[0] - lbl_8055F850[0];
                 t = ((float)mslSqrt(sp10[0] * sp10[0] + sp10[1] * sp10[1]) - b) / d;
-                t = hi < t ? hi : t;
-                t = t > lo ? t : lo;
-                fn_802A0D60((s32)sp8, sp18, lbl_8055F858, lbl_8055F860, (i + j) & 1, lbl_80564708, hi + t * scale);
+                t = 1.0f < t ? 1.0f : t;
+                t = t > 0.0f ? t : 0.0f;
+                fn_802A0D60((s32)sp8, sp18, lbl_8055F858, lbl_8055F860, (i + j) & 1, 1.5f, 1.0f + t * -1.0f);
             }
         }
     } else {
