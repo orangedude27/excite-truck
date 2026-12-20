@@ -1825,10 +1825,10 @@ extern int KERNEL_GetTimeMs(void);
 void fn_802CC60C(void) {
     float f = 1000000000000.0f;
     int offset = 0;
-    int counter;
     int i;
+    unsigned int counter;
     int zero = 0;
-    int next;
+    unsigned int next;
     void *root;
 
     for (i = 0; i < 0x40; i++) {
@@ -1852,11 +1852,11 @@ void fn_802CC60C(void) {
     }
 
     root = *(void **)gTextureManager;
-    *(int *)((char *)root + 0x2844) = 0;
+    *(int *)((char *)root + 0x2844) = zero;
     counter = lbl_8055FCC0;
-    *(int *)((char *)root + 0x283C) = 0;
+    *(int *)((char *)root + 0x283C) = zero;
     next = counter + 1;
-    *(int *)((char *)root + 0x2840) = 0;
+    *(int *)((char *)root + 0x2840) = zero;
     lbl_8055FCC0 = next;
     if ((unsigned char)counter == 0)
         *(int *)((char *)root + 0x1C) = KERNEL_GetTimeMs();
@@ -1874,7 +1874,7 @@ char fn_802CC744(void) {
     return lbl_8055D07D;
 }
 
-int fn_802CC74C(void) {
+int isTextureCacheIdle(void) {
     char *p = *(char **)gTextureManager;
     return p == 0 || *(int *)(p + 4) != 0;
 }

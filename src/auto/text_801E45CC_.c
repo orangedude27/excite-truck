@@ -16,7 +16,7 @@ extern void endOverlayTextPass(void);
 extern void fn_80238A74(int, int, const char *, int);
 extern void drawScreenRect(int, int, int, int, int);
 extern int fn_802CC744(void);
-extern int fn_802CC74C(void);
+extern int isTextureCacheIdle(void);
 extern char lbl_80339930[];
 extern int lbl_804874F0[];
 extern int lbl_8055AEC8, lbl_8055AED4, lbl_8055AECC, lbl_8055AED8;
@@ -71,7 +71,7 @@ extern int sprintf(char *, const char *, ...);
     fn_80238A74(10, 63, DBG_WIRE_TEXT, statusColor);
     if (fn_802CC744() == 0) {
         fn_80238A74(50, 63, textBase + 0x90, 0xFF2D2DC8);
-    } else if (fn_802CC74C() == 0) {
+    } else if (isTextureCacheIdle() == 0) {
         fn_80238A74(50, 63, DBG_CACHE_TEXT, 0xFF2DC82D);
     }
     if (DBG_LOG_TEXT) {
