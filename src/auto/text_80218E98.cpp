@@ -3988,57 +3988,48 @@ check_visible_rows:
 #pragma pop
 extern "C" s32 stringListGetEntry(s32, s32, s32 *, s32, s32);
 #pragma scheduling invalid_target
-extern "C" void fn_8021E51C(void *self, s32 arg1) {
-    struct Local {
-        s32 sp8;
-        s32 pad;
-        s32 sp10;
-    } local;
-    s32 base = 0;
-    s32 i;
-    s32 item;
-    s32 selected;
-    s32 difference;
-    s32 flagMask;
-    s32 equal;
-    s32 combined;
-    s32 result;
+extern "C" void fn_8021E51C(void *widget, s32 arg1) {
+    s32 scratch;
+    s32 itemIndex;
+    s32 entryBaseIndex;
+    s32 visibleRow;
+    s32 isSelectedRow;
     s32 yBase;
     s32 xBase;
-    void *entries = *(void **)((u8 *)self + 0x248);
+    s32 itemTextPtr;
+    s32 drawFlags;
 
-    if (entries != 0) {
-        base = *(s32 *)((u8 *)entries + 8);
+    void *entries = *(void **)((u8 *)widget + 0x248);
+    entryBaseIndex = 0;
+    if (entries != 0)
+        entryBaseIndex = *(s32 *)((u8 *)entries + 8);
+    scratch = 0;
+    visibleRow = 0;
+    goto check_visible_rows;
+
+draw_row:
+    isSelectedRow = **(s32 **)((u8 *)widget + 0x25C) == itemIndex;
+    {
+        s32 tmpSel = -isSelectedRow | isSelectedRow;
+        yBase = *(s32 *)((u8 *)widget + 8);
+        s32 tmpScr = -scratch | scratch;
+        xBase = *(s32 *)((u8 *)widget + 4);
+        drawFlags = (tmpScr >> 31) & 2;
+        isSelectedRow = (u32)tmpSel >> 31;
     }
-    local.sp10 = 0;
-    i = 0;
-    goto probe;
-
-body:
-    selected = **(s32 **)((u8 *)self + 0x25C);
-    yBase = *(s32 *)((u8 *)self + 8);
-    xBase = *(s32 *)((u8 *)self + 4);
-    difference = item - selected;
-    equal = (difference == 0);
-    flagMask = (-local.sp10 | local.sp10) >> 31;
-    result = stringListGetEntry(*(s32 *)((u8 *)self + 0x244),
-                         item, 0, flagMask, equal);
-    local.sp8 = 0;
-    combined = equal | ((flagMask & 2) >> 1);
+    itemTextPtr = ((s32 (*)(s32, s32, s32 *))stringListGetEntry)(
+        *(s32 *)((u8 *)widget + 0x244), itemIndex, 0);
     drawTextIntArgs(7, xBase + 2,
-                yBase + i * *(s32 *)((u8 *)self + 0x258) + 2,
-                0, 0, 0, result, combined, oneScalar);
+                yBase + visibleRow * *(s32 *)((u8 *)widget + 0x258) + 2,
+                0, 0, 0, itemTextPtr, isSelectedRow | drawFlags, oneScalar);
+    ++visibleRow;
 
-    ++i;
-    if (i >= *(s32 *)((u8 *)self + 0x254)) {
-        return;
-    }
-
-probe:
-    item = i + base;
-    if (((s32 (*)(s32, s32, s32 *))stringListGetEntry)(
-            *(s32 *)((u8 *)self + 0x244), item, &local.sp10) != 0) {
-        goto body;
+check_visible_rows:
+    if (visibleRow < *(s32 *)((u8 *)widget + 0x254)) {
+        itemIndex = visibleRow + entryBaseIndex;
+        if (((s32 (*)(s32, s32, s32 *))stringListGetEntry)(
+                *(s32 *)((u8 *)widget + 0x244), itemIndex, &scratch) != 0)
+            goto draw_row;
     }
 }
 #pragma scheduling on
@@ -4561,7 +4552,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
 {
   struct MapS
   {
-    u32 a;
+    s32 a;
     s32 pad;
     s32 b;
     s32 c;
@@ -4598,8 +4589,8 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   v3 = values[3];
   v4 = values[4];
   map = (struct MapS *) lbl_802F9EE0;
-  ((s32 *) args)[1] = map->pad;
   m0 = map->a;
+  args[1] = map->pad;
   m2 = map->b;
   m3 = map->c;
   m4 = map->d;
@@ -5735,113 +5726,92 @@ struct Fn80221970Object {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-extern "C" void fn_80221970(void *arg0)
-{
-  struct Child
-  {
-    s32 base;
-    s32 length;
-    s32 offset;
-  };
-  struct Object
-  {
-    u8 pad0[4];
-    s32 x;
-    s32 y;
-    u8 padC[4];
-    s32 end;
-    u8 pad14[0x230];
+extern "C" void fn_80221970(void *arg0) {
+    struct Child { s32 base; s32 length; s32 offset; };
+    struct Object {
+        u8 pad0[4]; s32 x; s32 y; u8 padC[4]; s32 end;
+        u8 pad14[0x230]; Child *child; s32 texture; s32 overlay; s32 state; s32 flag;
+    };
+    Object *self = (Object *)arg0;
     Child *child;
-    s32 texture;
-    s32 overlay;
-    s32 state;
-    s32 flag;
-  };
-  Object *self = (Object *) arg0;
-  Child *child;
-  s32 base;
-  unsigned int x;
-  s32 left;
-  s32 right;
-  s32 y0;
-  s32 diff;
-  s32 y1;
-  s32 color;
-  s32 scroll;
-  s32 bottom;
-  s32 top;
-  f32 scale;
-  f32 spC;
-  f32 sp8;
-  spC = (f32) (self->x - (screenWidthPx / 2));
-  sp8 = (f32) ((screenHeightPx / 2) - self->y);
-  gxDrawPicture(((Object *) arg0)->texture, 0, spC, sp8, zeroScalar, (f32) ((Vf78 *) arg0)->get(), (f32) (((Object *) arg0)->end - ((Object *) arg0)->y));
-  child = self->child;
-  base = child->base;
-  if (child->length < base)
-  {
-    if (self->flag == 0)
-    {
-      x = self->x;
-      left = x + 1;
-      scale = ((f32) (self->end - self->y)) / ((f32) base);
-      scroll = ((Vf78 *) arg0)->get();
-      right = (x + scroll) - 1;
-      child = self->child;
-      y0 = (self->y + ((s32) (scale * ((f32) child->offset)))) + 5;
-      y1 = (self->y + ((s32) (scale * ((f32) (child->offset + child->length))))) - 5;
-      if (((y1 - 1) > (y0 + 1)) && ((right - 1) > (left + 1)))
-      {
-        if (self->overlay != 0)
-        {
-          diff = gxGetImageWidth(self->texture) - gxGetImageWidth(self->overlay);
-          screenToCentered(&spC, &sp8, left + (diff / 2), y0);
-          gxDrawPicture(self->overlay, 0, spC, sp8, zeroScalar, (f32) gxGetImageWidth(self->overlay), (f32) (y1 - y0));
+    s32 base;
+    s32 pad;
+    unsigned int x;
+    s32 left;
+    s32 color;
+    s32 right;
+    s32 y0;
+    s32 diff;
+    s32 y1;
+    s32 scroll;
+    s32 bottom;
+    
+    f32 scale;
+    f32 spC;
+    f32 sp8;
+    s32 temp;
+
+    spC = (f32)(self->x - screenWidthPx / 2);
+    sp8 = (f32)(screenHeightPx / 2 - self->y);
+    gxDrawPicture(self->texture, 0, spC, sp8, zeroScalar,
+                (f32)((Vf78 *)arg0)->get(), (f32)(self->end - self->y));
+    child = self->child;
+    base = child->base;
+    if (child->length < base) {
+        if (self->flag == 0) {
+            x = self->x;
+            left = (self->x) + 1;
+            scale = (f32)(self->end - self->y) / (f32)base;
+            scroll = ((Vf78 *)arg0)->get();
+            right = x + scroll - 1;
+            child = self->child;
+            y0 = self->y + (s32)(scale * (f32)child->offset) + 5;
+            temp = child->length;
+            y1 = self->y + (s32)(scale * (f32)((temp + child->offset))) - 5;
+            if (y1 - 1 > y0 + 1 && right - 1 > left + 1) {
+                if (self->overlay != 0) {
+                    diff = gxGetImageWidth(self->texture) - gxGetImageWidth(self->overlay);
+                    screenToCentered(&spC, &sp8, left + diff / 2, y0);
+                    gxDrawPicture(self->overlay, 0, spC, sp8, zeroScalar,
+                                (f32)gxGetImageWidth(self->overlay), (f32)(y1 - y0));
+                } else {
+                    Abend_Log(lbl_8033D9F8);
+                    gxCanvasFillRect(left, y0, right, y1, gxDefaultFillColor);
+                    color = lbl_8055FBE0;
+                    gxCanvasFillRect(left, y1 - 1, right, y1, color);
+                    gxCanvasFillRect(right - 1, y0, right, y1, color);
+                    color = lbl_8055FBFC;
+                    gxCanvasFillRect(left, y0, right, y0 + 1, color);
+                    gxCanvasFillRect(left, y0, left + 1, y1, color);
+                }
+            }
+        } else {
+            scroll = ((Vf78 *)arg0)->get();
+            child = self->child;
+            scale = (f32)scroll / (f32)base;
+            scroll = self->y + 1;
+            bottom = self->end - 1;
+            left = self->x + (s32)(scale * (f32)child->offset) + 5;
+            right = self->x + (s32)(scale * (f32)(child->offset + child->length)) - 5;
+            if (right - 1 > left + 1 && bottom - 1 > scroll + 1) {
+                if (self->overlay != 0) {
+                    diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
+                    screenToCentered(&spC, &sp8, left, scroll + diff / 2);
+                    gxDrawPicture(self->overlay, 0, spC, sp8, zeroScalar,
+                                (f32)(right - left), (f32)gxGetImageHeight(self->overlay));
+                } else {
+                    Abend_Log(lbl_8033D9F8);
+                    gxCanvasFillRect(left, scroll, right, bottom, gxDefaultFillColor);
+                    color = lbl_8055FBE0;
+                    gxCanvasFillRect(left, bottom - 1, right, bottom, color);
+                    gxCanvasFillRect(right - 1, scroll, right, bottom, color);
+                    color = lbl_8055FBFC;
+                    gxCanvasFillRect(left, scroll, right, scroll + 1, color);
+                    gxCanvasFillRect(left, scroll, left + 1, bottom, color);
+                }
+            }
         }
-        else
-        {
-          Abend_Log(lbl_8033D9F8);
-          gxCanvasFillRect(left, y0, right, y1, gxDefaultFillColor);
-          color = lbl_8055FBE0;
-          gxCanvasFillRect(left, y1 - 1, right, y1, color);
-          gxCanvasFillRect(right - 1, y0, right, y1, color);
-          color = lbl_8055FBFC;
-          gxCanvasFillRect(left, y0, right, y0 + 1, color);
-          gxCanvasFillRect(left, y0, left + 1, y1, color);
-        }
-      }
     }
-    else
-    {
-      scroll = ((Vf78 *) arg0)->get();
-      child = self->child;
-      scale = ((f32) scroll) / ((f32) base);
-      top = self->y + 1;
-      bottom = self->end - 1;
-      left = (self->x + ((s32) (scale * ((f32) child->offset)))) + 5;
-      right = (self->x + ((s32) (scale * ((f32) (child->offset + child->length))))) - 5;
-      if (((right - 1) > (left + 1)) && ((bottom - 1) > (top + 1)))
-      {
-        if (self->overlay != 0)
-        {
-          diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
-          screenToCentered(&spC, &sp8, left, top + (diff / 2));
-          gxDrawPicture(self->overlay, 0, spC, sp8, zeroScalar, (f32) (right - left), (f32) gxGetImageHeight(self->overlay));
-        }
-        else
-        {
-          Abend_Log(lbl_8033D9F8);
-          gxCanvasFillRect(left, top, right, bottom, gxDefaultFillColor);
-          color = lbl_8055FBE0;
-          gxCanvasFillRect(left, bottom - 1, right, bottom, color);
-          gxCanvasFillRect(right - 1, top, right, bottom, color);
-          color = lbl_8055FBFC;
-          gxCanvasFillRect(left, top, right, top + 1, color);
-          gxCanvasFillRect(left, top, left + 1, bottom, color);
-        }
-      }
-    }
-  }
 }
 #pragma pop
 
@@ -6585,20 +6555,20 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     *(s32 *)(obj + 0x2CC) = data;
     texture = ((s32 (*)(const char *, const char *))loadFontTexture)(
         (const char *)lbl_8033DA84, sTextWidgetVtable);
-    scale = lbl_8056352C;
-    offset = 0;
+    scale = 18.0f;
+    i = 0;
     *(s32 *)(obj + 0x3FC) = texture;
-    defaultValue = zeroScalar;
+    defaultValue = 0.0f;
     zero = 0;
     *(f32 *)(obj + 0x400) = scale;
     one = 1;
     minusOne = -1;
-    baseValue = oneScalar;
+    baseValue = 1.0f;
     *(f32 *)(obj + 0x404) = baseValue;
-    i = 0;
+    offset = 0;
 
 loop:
-    *(u8 *)((obj + 0x2D0) + (i)) = zero;
+    *(u8 *)(obj + i + 0x2D0) = zero;
     if (i >= *(s32 *)(obj + 0x2C8)) goto empty;
     scratch = 0;
     data = ((s32 (*)(void *, s32, s32 *))stringListGetEntry)(input, i, &scratch);
@@ -6607,7 +6577,7 @@ loop:
     row = obj + offset;
     *(s32 *)(row + 0x378) = (scratch >> 2) & 0x3F;
     {
-        f32 width = getTextWidth(*(s32 *)(obj + 0x3FC), data, oneScalar);
+        f32 width = getTextWidth(*(s32 *)(obj + 0x3FC), data, 1.0f);
         *(f32 *)(row + 0x2F4) = *(f32 *)(obj + 0x404) * width;
     }
     *(s32 *)(row + 0x244) = data;
@@ -6622,8 +6592,8 @@ next:
     offset += 4;
     if (i < 0x21) goto loop;
 
-    resetValue = zeroScalar;
-    lastValue = lbl_80563530;
+    resetValue = 0.0f;
+    lastValue = -240.0f;
     *(f32 *)(obj + 0x414) = resetValue;
     *(f32 *)(obj + 0x410) = resetValue;
     *(f32 *)(obj + 0x40C) = resetValue;
@@ -8465,7 +8435,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802266B0(void *self, 
     addWidgetNotifyData(widget, 1, entry, 4);
 }
 
-extern "C" void fn_80226758(void *self) {
+extern "C" void updateTrackedIdFromCache(void *self) {
     /* Update the id this object tracks (+0x264) to its cached value (+0x260). */
     s32 value = *(s32 *)((u8 *)self + 0x260);
     s32 *tracked = *(s32 **)((u8 *)self + 0x264);
