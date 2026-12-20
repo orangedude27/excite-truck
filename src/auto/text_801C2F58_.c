@@ -2122,7 +2122,7 @@ void enableNearestIndexDebugMenu(void) {
     sDebugCurveMode = 2;
 }
 
-void (*clearDebugCurveMode(void))(void) {
+MenuActionFn clearDebugCurveMode(void) {
     /* Debug-menu callback: restore the idle menu action and clear the curve mode, returning the idle handler. */
     sTextFieldFlag = 1;
     sDebugCurveMode = 0;
