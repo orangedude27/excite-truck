@@ -1345,7 +1345,7 @@ extern "C" s32 bindRequestToDevice(void *device, s32 request) {
 #pragma dont_inline reset
 
 /* Read the 16-bit field at offset 0x20 of the object into *outValue and return success (0). */
-extern "C" s32 fn_800A6298(void *object, u16 *outValue) {
+extern "C" s32 getDeviceGeometry(void *object, u16 *outValue) {
     *outValue = *(u16 *)((char *)object + 0x20);
     return 0;
 }
@@ -1769,7 +1769,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
 
 extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
     u16 value;
-    fn_800A6298(*(void **)((u8 *)arg0 + 4), &value);
+    getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
     if (arg2 == value)
         return arg1 + M2C_FIELD(arg0, u32 *, 0xC);
     u32 shift = (value >> 9) & 0x7F;
