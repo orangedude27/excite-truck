@@ -11938,7 +11938,7 @@ void bta_dm_disable_timer_cback(void) {
 
 /* BTA DM set-name action (SDK bta_dm_set_dev_name): apply the new local Bluetooth
  * device name carried in the message (BT_HDR header, name field at offset 8). */
-void fn_800719B0(void *p_data) { BTM_SetLocalDeviceName((char *)p_data + 8); }
+void btaDmSetDevName(void *p_data) { BTM_SetLocalDeviceName((char *)p_data + 8); }
 
 void applyBTMLinkModes(void *state) {
     /* Apply the discoverability and connectability modes stored in the state object. */
