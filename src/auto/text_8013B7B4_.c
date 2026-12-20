@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef unsigned char u8;
-extern float lbl_8042F8A8[];
+extern float sCatchupStatus[];
 extern int lbl_8055E174;
 extern double lbl_80561468;
 extern float lbl_80561474;
@@ -104,7 +104,7 @@ void fn_8013B950(void) {
     double score;
     float rounded;
 
-    *((volatile u8 *)lbl_8042F8A8 + 4) = 0;
+    *((volatile u8 *)sCatchupStatus + 4) = 0;
     selected = getVehicleSlotIndex(0);
     if (selected >= 0) {
         remaining = lbl_8055E170;
@@ -123,11 +123,11 @@ void fn_8013B950(void) {
                 *(int *)((char *)bestItem + 4)) {
                 score = fn_801B2F90(selected, bestIndex);
                 rounded = score;
-                *(float *)lbl_8042F8A8 = score;
-                *(int *)((char *)lbl_8042F8A8 + 0xc) = bestIndex;
-                *((u8 *)lbl_8042F8A8 + 4) = (rounded < lbl_80561470);
-                *(int *)((char *)lbl_8042F8A8 + 0xc) = bestIndex;
-                *((u8 *)lbl_8042F8A8 + 4) = (rounded < lbl_80561470);
+                *(float *)sCatchupStatus = score;
+                *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
+                *((u8 *)sCatchupStatus + 4) = (rounded < lbl_80561470);
+                *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
+                *((u8 *)sCatchupStatus + 4) = (rounded < lbl_80561470);
             }
         }
     }
@@ -146,9 +146,9 @@ void fn_8013B950(void) {
         ratio = numerator / denominator;
         value = (value < ratio) ? value : ratio;
         value = (value > lbl_80561478) ? value : lbl_80561478;
-        lbl_8042F8A8[2] = lbl_80561474 + value * (endpoint - lbl_80561474);
+        sCatchupStatus[2] = lbl_80561474 + value * (endpoint - lbl_80561474);
     } else {
-        lbl_8042F8A8[2] = lbl_80561474;
+        sCatchupStatus[2] = lbl_80561474;
     }
 }
 #pragma cplusplus reset
@@ -164,7 +164,7 @@ void fn_8013BAE4(int arg0) {
     int index;
     int i;
     int n;
-    *((unsigned char*)lbl_8042F8A8 + 4) = 0;
+    *((unsigned char*)sCatchupStatus + 4) = 0;
     fn_8013B7B4(sp10, arg0);
     index = *(int*)((char*)getSceneState() + 0xC);
     getStageTableRow(&spC, &sp8, index);
@@ -193,9 +193,9 @@ void fn_8013BAE4(int arg0) {
 /* Reset the shared status record: set the value at +0x08 to its default of 1.0,
  * clear the periodic-update counter, and clear the flag byte at +0x04. */
 void fn_8013BC34(void) {
-    *(float *)((char *)lbl_8042F8A8 + 8) = lbl_80561474;
+    *(float *)((char *)sCatchupStatus + 8) = lbl_80561474;
     lbl_8055E174 = 0;
-    *((u8 *)lbl_8042F8A8 + 4) = 0;
+    *((u8 *)sCatchupStatus + 4) = 0;
 }
 
 #define sPeriodicUpdateCounter lbl_8055E174
@@ -212,6 +212,6 @@ void updatePeriodicTick(void) {
 /* Copies the stored score (record +0x0) into *outScore and returns the flag
  * byte at +0x4, which records whether that score fell below the threshold. */
 u8 fn_8013BC70(float *outScore) {
-    *outScore = lbl_8042F8A8[0];
-    return *((u8 *)lbl_8042F8A8 + 4);
+    *outScore = sCatchupStatus[0];
+    return *((u8 *)sCatchupStatus + 4);
 }
