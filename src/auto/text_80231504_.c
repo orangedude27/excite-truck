@@ -369,7 +369,7 @@ void debugHookTextColor(s32 *pValue) {
 }
 #pragma dont_inline off
 
-s32 deriveOutlineTextColor(s32 primary) {
+/* Derive the outline-pass text color: merge primary's low byte into fontTemplateWord, keep its other bytes */ s32 deriveOutlineTextColor(s32 primary) {
     /* Derives the secondary (outline-pass) text color/font-set value by merging bits of
        `primary` with the persistent template word held in fontTemplateWord. */
     u32 baseWord = (u32)fontTemplateWord;
