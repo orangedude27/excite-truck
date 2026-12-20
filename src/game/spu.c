@@ -1352,10 +1352,10 @@ void flagSpuReset(void) {
 void voiceSndTeardownHook(void) {
 }
 
-/* Clear a scratch text buffer to an empty string before a sound name is formatted
- * into it (the sound-index argument is unused). */
-void clearSoundNameText(void* index, signed char* text) {
-    *text = 0;
+/* Clear a scratch text buffer to an empty string before a sound name is formatted into it
+ * (the sound-index argument is unused). */
+void clearSoundNameText(void* soundIndex, signed char* textBuffer) {
+    *textBuffer = 0;
 }
 
 #pragma dont_inline on
