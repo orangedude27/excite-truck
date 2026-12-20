@@ -72,6 +72,11 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void Call(void *, s32, s32);
 };
+class PrimaryChildDispatch {
+public:
+    virtual void Dummy0();
+    virtual void Call();
+};
 class Fn801A014CDispatch {
 public:
     virtual void Dummy0();
