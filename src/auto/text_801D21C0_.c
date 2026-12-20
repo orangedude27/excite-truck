@@ -68,7 +68,7 @@ typedef struct { void *pad[0x12]; void (*fn48)(void *, f32 *, void *, s32, s32);
 #pragma dont_inline off
 
 /* qsort/bsearch comparator: order soevent class entries by their id field. */
-s32 compareSoeventClassIds(s32 *lhsId, s32 *rhsId) {
+/* Comparator for sortSoeventClassTable/searchSoeventClassById: orders soevent class entries by id. */ s32 compareSoeventClassIds(s32 *lhsId, s32 *rhsId) {
     return *lhsId - *rhsId;
 }
 
