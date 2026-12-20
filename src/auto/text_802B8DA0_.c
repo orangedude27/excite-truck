@@ -1236,7 +1236,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     }
 }
 #pragma pop
-extern "C" void fn_802BA560(void *);
+extern "C" void initRoadObjectRecord(void *);
 extern "C" char lbl_8034A9D0[];
 extern "C" char lbl_8034A9E4[];
 #pragma processor 750
@@ -1287,7 +1287,7 @@ extern "C" void buildFallbackRoadObjectList(void) {
         int sz = total * 0x54;
         char *tag = lbl_8034A9E4;
         buffer = ((void *(*)(int, char *))operatorNewArray)(sz + 0x10, tag);
-        items = constructNewArray(buffer, (void *)fn_802BA560, 0, 0x54, total);
+        items = constructNewArray(buffer, (void *)initRoadObjectRecord, 0, 0x54, total);
         *(void **)entry = items;
         *(int *)((char *)entry + 8) = total;
         *(int *)((char *)entry + 4) = 0;
@@ -1307,7 +1307,7 @@ extern "C" void buildFallbackRoadObjectList(void) {
 
 #pragma cplusplus reset
 
-void fn_802BA560(void *entry) {
+void initRoadObjectRecord(void *entry) {
     /* __construct_array initializer for one "roadobject[]" record: clears the two
        leading words, marks the record free (state 3) and enabled (byte at +0xC). */
     RoadObject *record = (RoadObject *)entry;
