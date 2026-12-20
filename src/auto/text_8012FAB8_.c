@@ -605,7 +605,7 @@ __declspec(section ".sdata") extern char sFmtPlainDec[];
 __declspec(section ".sdata") extern char sFmtSepPad[];
 __declspec(section ".sdata") extern char sTimeColonSep[];
 __declspec(section ".sdata") extern char sFmtChar[];
-__declspec(section ".sdata") extern char lbl_80559AF4[];
+__declspec(section ".sdata") extern char sEmptySep[];
 extern char lbl_8032B240[];
 typedef struct {
     char c;
@@ -775,7 +775,7 @@ void formatTime(char *out, int size, int level, float seconds) {
     }
     if (level >= 4) {
         if (hasPrev)
-            boundedSprintf(hundredthsStr, 10, sFmtSepPad, lbl_80559AF4, 1, hundredths);
+            boundedSprintf(hundredthsStr, 10, sFmtSepPad, sEmptySep, 1, hundredths);
         else
             boundedSprintf(hundredthsStr, 10, sFmtPlainDec, hundredths);
         time_append(buf, 100, hundredthsStr);
