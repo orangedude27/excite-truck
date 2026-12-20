@@ -47,7 +47,7 @@ public:
 };
 #pragma cplusplus off
 // Clear the global chunk cache (gChunkCache) by resetting its in-use entry count to zero.
-void clearChunkCache(void) {
+/* Clear the global chunk cache (gChunkCache) by resetting its in-use entry count to zero. */ void clearChunkCache(void) {
     resetChunkCacheCount(gChunkCache);
 }
 
