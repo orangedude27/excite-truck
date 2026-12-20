@@ -702,7 +702,7 @@ extern float modeTimer;
 extern float sIntroEndThreshold;
 extern void checkAwardGate(int, int, int);
 /* Callback adapter: ignores its user-data pointer and forwards the id and event id to the event gate with event category 2. */
-void fn_801B8A10(void* context, int id, int eventId) {
+void forwardEventToAwardGate(void* context, int id, int eventId) {
     checkAwardGate(id, eventId, 2);
 }
 
