@@ -393,7 +393,6 @@ extern void SpuSpeaker_SetVolume(int, float);
 #define gSoundSlotTable gSpuSoundSlotTable   /* "Spucache" */
 #define gSoundSlotCount gSpuSoundSlotCount   /* entries of it in use */
 #define gSpuRunning     lbl_8055FFA5   /* the voice refill (SpuVoiceRefillCallback) may run */
-extern char gSpuResetPending;   /* set by the reset callback, forces a re-init */
 extern char lbl_8055FFB5;
 
 enum {
