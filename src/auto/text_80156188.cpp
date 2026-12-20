@@ -919,7 +919,7 @@ extern "C" void blackPlaneV1(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v1();
 }
 
-extern "C" void fn_80157198(void* plane) {
+extern "C" void forwardV2ToBackPlane(void* plane) {
     /* Forward the virtual v2() call to the m_b (back-plane) child of the TBlackPlane. */
     ((ebi::title::TBlackPlane*)plane)->m_b->v2();
 }
