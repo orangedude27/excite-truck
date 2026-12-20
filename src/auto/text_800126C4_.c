@@ -5,6 +5,6 @@
 extern char gThisUnitDtorRecord[4];
 extern void fn_8000D838(void *record);
 /* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */
-void registerThisUnitDtorRecord(void) {
+/* .ctors startup thunk: chain this unit's static-destructor record onto the global list. */ void registerThisUnitDtorRecord(void) {
     fn_8000D838(gThisUnitDtorRecord);
 }
