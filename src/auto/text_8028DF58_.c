@@ -615,7 +615,7 @@ void clearEmitterList(void *list) {
 }
 
 void resetEmitterListCount(void *list) {
-    /* Empty an effect-emitter list by resetting its item count at +0x100 to zero (see EfList.count). */
+    /* Zero the effect-emitter list's item count at +0x100 to empty it (see EfList.count). */
     ((EfList *)list)->count = 0;
 }
 
