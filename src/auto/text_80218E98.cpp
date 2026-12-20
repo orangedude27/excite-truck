@@ -992,7 +992,7 @@ extern "C" void focusNextWidget(void* widget) {
 #pragma dont_inline reset
 
 // Clear the current selection on the menu screen (held at +0x2C) of this widget.
-extern "C" void fn_802194FC(void* widget) {
+extern "C" void clearMenuScreenSelection(void* widget) {
     UiGroup_SetCurrentWidget(*(s32*)((u8*)widget + 0x2C), 0);
 }
 
@@ -4546,7 +4546,7 @@ typedef struct KeyPrompt {
 #pragma pop
 extern "C" void fn_801A7A5C(void);
 extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, void *, s32, s32, s32);
-extern "C" void fn_802194FC(void *);
+extern "C" void clearMenuScreenSelection(void *);
 #pragma use_lmw_stmw off
 extern "C" void fn_8021F4F0(void *arg0, void *)
 {
@@ -4624,7 +4624,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
     strcpy(((char *) arg0) + 0x254, (char *) lbl_80490934);
     updateWidgetBounds(arg0);
   }
-  fn_802194FC(arg0);
+  clearMenuScreenSelection(arg0);
   if ((*(((u8 *) arg0) + 0x1a)) != 0)
   {
     *(((u8 *) arg0) + 0x234) = 1;
