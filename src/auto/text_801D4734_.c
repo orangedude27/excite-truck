@@ -1940,9 +1940,8 @@ void updateTrackEffectASE(void *effect) {
 }
 
 #pragma scheduling invalid_target
-/* SoundEffect ASE ctor: install its vtable at +0 and clear state. */ void initSoundEffectASE(UnkStruct_801D701C *soundEffect) {
-    /* SoundEffect_ASE ctor: install its type/vtable table at +0 and clear state. */
-    soundEffect->name = soundEffectASEVtable;
+/* SoundEffect ASE ctor: install its vtable at +0 and clear state. */ void initSoundEffectASE(AseElementHeader *soundEffect) {
+    soundEffect->typeInfo = soundEffectASEVtable;
     soundEffect->state = 0;
 }
 #pragma scheduling reset
