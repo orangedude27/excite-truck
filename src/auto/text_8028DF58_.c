@@ -181,7 +181,7 @@ void initEffectsSystem(void) {
 }
 
 /* Set the particle system's frame time to `time` and allow particle adds. */
-void fn_8028E070(float time) {
+void setParticleFrameTimeAndAllowAdds(float time) {
     #define gParticleTime     gParticleFrameTime
     #define gAllowParticleAdd gAllowParticleAdds
     gParticleTime = time;

@@ -1101,9 +1101,9 @@ void fn_802AB770(int arg0) {
     setViewRangeEnabled(gSavedScaleOnFlag);
 }
 
-/* Alias of fn_8028E070: record the given particle time in gParticleFrameTime and set
+/* Alias of setParticleFrameTimeAndAllowAdds: record the given particle time in gParticleFrameTime and set
    the particle-add flag gAllowParticleAdds (called by fn_80255D3C). */
-void fn_802AB9E0(float time) { fn_8028E070(time); }
+void fn_802AB9E0(float time) { setParticleFrameTimeAndAllowAdds(time); }
 
 /* End a particle/effect update pass: advance every effect in the primary list
  * by the frame time and disallow further adds (delegates to endParticleUpdatePass). */
