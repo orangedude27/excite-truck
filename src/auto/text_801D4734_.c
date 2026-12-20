@@ -1868,7 +1868,7 @@ extern "C" int initEffectRecordFromConfig(void *effectRecord, void *config) {
 }
 #pragma pop
 
-/* Name accessor: returns the "TrackEffect_ASE" identifier string for this effect system. */
+/* Name accessor: returns this effect system's identifier string, "TrackEffect_ASE". */
 void *getTrackEffectAseName(void) {
 #define STR_TRACK_EFFECT_ASE lbl_803387C8
     return STR_TRACK_EFFECT_ASE;
