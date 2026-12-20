@@ -4577,10 +4577,10 @@ void decodePermutation16(s32 readerRaw, s32 outA, s32 outB, s32 permRaw) {
     ((BitReader8011 *)arg0)->value = bitBuf;
     ((BitReader8011 *)arg0)->count = (u32)bitCount;
 }
-void binkDecodeBandPattern(void* table, void* bits) {
+/* Decode one Bink band pattern from the shared bitstream into `band`: pattern pointer at +0x24, extra bit count at +0x20, 16-byte permutation at +0x10. */ void binkDecodeBandPattern(void* band, void* reader) {
     /* Decode one pattern from the shared bitstream into this table: pattern pointer
      * at +0x24, extra bit count at +0x20, 16-byte permutation at +0x10. */
-    decodePermutation16((s32)bits, (s32)((u8*)table + 0x24), (s32)((u8*)table + 0x20), (s32)((u8*)table + 0x10));
+    decodePermutation16((s32)reader, (s32)((u8*)band + 0x24), (s32)((u8*)band + 0x20), (s32)((u8*)band + 0x10));
 }
 
 #pragma pop
