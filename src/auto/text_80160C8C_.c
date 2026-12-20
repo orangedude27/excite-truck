@@ -3039,7 +3039,7 @@ BOOL fn_80164868(void) {
 
 /* Start this object's timer if it is not running yet: record the id and the
    current play time (sCurrentGameTime, seconds played), then mark it active. */
-void startTimerIfIdle(void *timer, s32 id) {
+/* Start this object's timer if it is not running yet: record the id and the current play time (sCurrentGameTime), then mark it active. */ void startTimerIfIdle(void *timer, s32 id) {
     if (*(u8 *)((char *)timer + 0x10) == 0) {
         *(s32 *)((char *)timer + 8) = id;
         *(u8 *)((char *)timer + 0x10) = 1;
