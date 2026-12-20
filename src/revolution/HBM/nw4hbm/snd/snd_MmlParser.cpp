@@ -233,6 +233,9 @@ ParseResult MmlParser::Parse(MmlSeqTrack* track, bool doNoteOn) const {
     return PARSE_RESULT_CONTINUE;
 }
 
+/* Execute one parsed MML command: track/player parameter sets (tempo, volume, pan, LFO, ADSR,
+ * FX sends, ...) plus opentrack/jump/call/ret/loop flow control, or an extended arithmetic/
+ * logic command (MML_EX_*) applied to a sequence variable. */
 void MmlParser::CommandProc(MmlSeqTrack* track, u32 command, s32 varNo, s32 arg2) const {
     NW4HBMAssertPointerNonnull_Line(track, 354);
 
