@@ -397,7 +397,7 @@ typedef struct {
 #define UUSB_CB_DEFINED_EARLY 1
 extern u8 btmControlBlock[];
 extern char lbl_80316464[];
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern s32 btsnd_hcic_link_key_neg_reply_800843D8(u8 *);
 extern BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda);
 static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
@@ -521,7 +521,7 @@ extern u8 l2cbControlBlock[];
    address and byte 0 is its first field, l2cb.l2cap_trace_level. The stack's
    L2CAP_TRACE_* macros compare it with bt_types.h's BT_TRACE_LEVEL_* values
    (1 error, 2 warning, 3 API, 4 event) and hand the message to the LogMsg_N()
-   trace functions (fn_8007093C/_954/_96C/_984/_9CC take the number of
+   trace functions (bteLogMsg0/_954/_96C/_984/_9CC take the number of
    parameters to print, plus the trace code TRACE_CTRL_GENERAL |
    TRACE_LAYER_L2CAP | TRACE_ORG_STACK | TRACE_TYPE_*). */
 #define l2cb_trace_level l2cbControlBlock[0]
@@ -2409,7 +2409,7 @@ static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBT
     p_buf = GKI_getpoolbuf(2); /* the HCI command to answer with */
     if (p_buf == 0) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_ERROR) {
-            fn_8007093C(0xD0000, (void *)lbl_80316570); /* "btm_esco_conn_rsp -> No Resources" */
+            bteLogMsg0(0xD0000, (void *)lbl_80316570); /* "btm_esco_conn_rsp -> No Resources" */
         }
         return;
     }
@@ -3048,7 +3048,7 @@ static void hidh_l2cif_connect_cfm(u32 l2cap_cid, s32 result) {
             p_hcon->intr_cid = 0;
         p_dev = hh_cb_dev(dhandle);
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
         if (p_dev->conn.ctrl_cid != 0 || p_dev->conn.intr_cid != 0) {
             /* The other channel is still up, so take the device down with it. */
             p_dev->conn.conn_state = HID_CONN_STATE_DISCONNECTING;
@@ -3187,7 +3187,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
     if (p_cfg->result != L2CAP_CFG_OK) {
         p_dev = hh_cb_dev(dhandle);
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
         if (p_dev->conn.ctrl_cid != 0 || p_dev->conn.intr_cid != 0) {
             /* The other channel is still up, so take the device down with it. */
             p_dev->conn.conn_state = HID_CONN_STATE_DISCONNECTING;
@@ -3348,7 +3348,7 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
             /* hidh_conn_disconnect(dhandle): the device is unplugging from us. */
             p_dev = hh_cb_dev(dhandle);
             if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-                fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_8031787C); /* "HID - disconnect" */
+                bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_8031787C); /* "HID - disconnect" */
             }
             if (p_dev->conn.ctrl_cid != 0 ||
                 p_dev->conn.intr_cid != 0) {
@@ -3546,7 +3546,7 @@ extern char lbl_80319194[];
 
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern char lbl_80319174[];
 
 /* l2cu_save_peer_cfg_rsp_qos: simplified l2cu_process_peer_cfg_rsp; saves the
@@ -3776,7 +3776,7 @@ void rfc_mx_sm_state_idle(void *muxControlBlock, s32 event, void *eventData) {
         rfc_timer_start(muxControlBlock, 0x78);
         L2CA_ConnectRsp(mcb + 0x62, *(u8 *)eventData, *(u16 *)(mcb + 0x68), 0, 0);
         if (lbl_803C4828[0x414] >= 4)
-            fn_8007093C(0x90003, traceStrings + 0x58);
+            bteLogMsg0(0x90003, traceStrings + 0x58);
         memset(config, 0, sizeof(config));
         config[2] = 1;
         *(u16 *)(config + 4) = 0x69B;
@@ -3825,7 +3825,7 @@ void rfc_mx_sm_state_wait_conn_cnf(void *muxCb, s32 event, void *eventData) {
         } else {
             *(u8 *)((u8 *)muxCb + 0x6C) = 2;
             if (lbl_803C4828[0x414] >= 4)
-                fn_8007093C(0x90003, trace + 0x58);
+                bteLogMsg0(0x90003, trace + 0x58);
             memset(config, 0, sizeof(config));
             config[2] = 1;
             *(u16 *)(config + 4) = 0x69B;
@@ -4320,7 +4320,7 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
     extern void rfc_port_closed(void *);
     extern void rfc_send_ua();
     extern void fn_8007096C(u32, void *, u16, u16);
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern void fn_80070954(u32, void *, u16);
     u8 *port = (u8 *)p_port;
     u8 *data = (u8 *)p_data;
@@ -4348,7 +4348,7 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
         return;
     case 14:
         if (lbl_803C4828[0x414] >= 1)
-            fn_8007093C(0x90000, messages + 0xFC);
+            bteLogMsg0(0x90000, messages + 0xFC);
         GKI_freebuf(p_data);
         return;
     case 0:
@@ -4403,7 +4403,7 @@ void rfc_port_sm_orig_wait_sec_check(void *port, u16 event, void *data) {
         rfc_port_closed(port);
         return;
     case 14:
-        if (lbl_803C4828[0x414] >= 1) fn_8007093C(0x90000, messages + 0x198);
+        if (lbl_803C4828[0x414] >= 1) bteLogMsg0(0x90000, messages + 0x198);
         GKI_freebuf(data);
         return;
     case 4:
@@ -5191,7 +5191,7 @@ build_response:
     buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (buf == NULL) {
         if (btcb[0x4630] >= 1) {
-            fn_8007093C(0xA0000, lbl_8031A50C);
+            bteLogMsg0(0xA0000, lbl_8031A50C);
         }
         return;
     }
@@ -5333,7 +5333,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
     p_buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {
         if (btcb[0x4630] >= 1)
-            fn_8007093C(0xA0000, lbl_8031A50C);
+            bteLogMsg0(0xA0000, lbl_8031A50C);
         return;
     }
 

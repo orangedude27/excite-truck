@@ -225,14 +225,14 @@ void btm_discovery_db_init(void) {
 extern u8 lbl_80316464[];
 extern u8 lbl_80316870[];
 extern u8 lbl_80317008[];
-extern void fn_8007093C(u32 code, void* msg); // BTM_TRACE
+extern void bteLogMsg0(u32 code, void* msg); // BTM_TRACE
 extern BOOL btsnd_hcic_link_key_neg_reply_800843D8(void* bda);
 
 tBTM_STATUS_BRIDGE BTM_CancelRemoteDeviceName(void) {
     u8* btm_cb = btmControlBlock;
 
     if (btm_cb[0x27C0] >= 3) {
-        fn_8007093C(0xD0002, (void*)&lbl_80316464);
+        bteLogMsg0(0xD0002, (void*)&lbl_80316464);
     }
 
     if (btm_cb[0x16AE] & 1) {
@@ -311,7 +311,7 @@ tBTM_STATUS_BRIDGE BTM_SecRegister(tBTM_APPL_INFO* p_cb_info) {
     *(u32*)&btm_cb[0x1920] = p_cb_info->at_0x00[5];
 
     if (btm_cb[0x27C0] >= 4) {
-        fn_8007093C(0xD0003, (void*)&lbl_80316870);
+        bteLogMsg0(0xD0003, (void*)&lbl_80316870);
     }
 
     return TRUE;
@@ -354,7 +354,7 @@ void btm_sec_pin_code_request_timeout(void) {
     u8* btm_cb = btmControlBlock;
 
     if (btm_cb[0x27C0] >= 4) {
-        fn_8007093C(0xD0003, (void*)&lbl_80317008);
+        bteLogMsg0(0xD0003, (void*)&lbl_80317008);
     }
 
     *(u32*)&btm_cb[0x194C] = 0;

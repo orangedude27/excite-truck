@@ -397,7 +397,7 @@ typedef struct {
 #define UUSB_CB_DEFINED_EARLY 1
 extern u8 btmControlBlock[];
 extern char lbl_80316464[];
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern s32 btsnd_hcic_link_key_neg_reply_800843D8(u8 *);
 extern BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda);
 static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
@@ -522,7 +522,7 @@ extern u8 l2cbControlBlock[];
    address and byte 0 is its first field, l2cb.l2cap_trace_level. The stack's
    L2CAP_TRACE_* macros compare it with bt_types.h's BT_TRACE_LEVEL_* values
    (1 error, 2 warning, 3 API, 4 event) and hand the message to the LogMsg_N()
-   trace functions (fn_8007093C/_954/_96C/_984/_9CC take the number of
+   trace functions (bteLogMsg0/_954/_96C/_984/_9CC take the number of
    parameters to print, plus the trace code TRACE_CTRL_GENERAL |
    TRACE_LAYER_L2CAP | TRACE_ORG_STACK | TRACE_TYPE_*). */
 #define l2cb_trace_level l2cbControlBlock[0]
@@ -4316,7 +4316,7 @@ __declspec(section ".sdata") extern u8 lbl_80560D00[];
 #pragma use_lmw_stmw off
 s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
     extern s32 fn_8007011C(void);
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern u16 fn_8006D8D0(u32);
     extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
     extern BOOL l2cap_link_chk_pkt_end(void);
@@ -4368,7 +4368,7 @@ for (;;) {
             *(u16 *)(*(u8 **)(var_r15 + var_r23) + 4) = 0;
             var_r22[0x1A] = 1;
         } else {
-            fn_8007093C(0x70000, lbl_80314258);
+            bteLogMsg0(0x70000, lbl_80314258);
             var_r22[0x1A] = 2;
         }
         *(u16 *)(var_r21 + 6) = lbl_80560CF8[var_r22[0x14] - 1];
@@ -4397,7 +4397,7 @@ for (;;) {
                 GKI_freebuf(*(void **)(var_r15 + var_r23));
                 *(void **)(var_r15 + var_r23) = 0;
                 var_r22[0x1A] = 4;
-                fn_8007093C(0x70000, lbl_80314294);
+                bteLogMsg0(0x70000, lbl_80314294);
             } else if (var_r18 != 0) {
                 var_r22[0x1A] = 3;
             } else {
@@ -5212,7 +5212,7 @@ void LogMsg(UINT32 trace_set_mask, const char *fmt_str, ...) {
 }
 
 /* BTE LogMsg_0: forward a trace message to LogMsg only when the BTE target is serial app. */
-void fn_8007093C(u32 trace_set_mask, void *fmt_str) {
+void bteLogMsg0(u32 trace_set_mask, void *fmt_str) {
     /* BTE LogMsg_0: forward a trace to LogMsg only when the BTE target is serial app. */
 #define bte_target_mode lbl_8055DC70
     if (bte_target_mode == 0 /* BTE_MODE_SERIAL_APP */) {
@@ -5883,7 +5883,7 @@ u8 bta_dm_pin_cback(u8 *bd_addr, u8 *pin_info, u8 *pin_name) {
             return 1;
 
         if (lbl_8055DC80 >= 2)
-            fn_8007093C(0x501, lbl_80315088);
+            bteLogMsg0(0x501, lbl_80315088);
     }
 
     bdAddrCopy(sec_event, bd_addr);
@@ -6045,7 +6045,7 @@ s2done:
         lbl_803C0B98[0x78] = 0;
         if (lbl_803C0B98[0x79] != 0) {
             if (lbl_8055DC80 >= 4)
-                fn_8007093C(0x503, lbl_803150C8);
+                bteLogMsg0(0x503, lbl_803150C8);
             fn_8007148C((s32)(lbl_803C0B98 + 0x40));
             bta_dm_discover_next_device();
         }
@@ -6563,7 +6563,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     } else if (j == lbl_803C0D18[0]) {
         if (lbl_803C0D18[0] == 5) {
             if (lbl_8055DC80 >= 2)
-                fn_8007093C(1281, lbl_80315188);
+                bteLogMsg0(1281, lbl_80315188);
             return;
         }
         entry = lbl_803C0D18 + j * 9;
@@ -6674,7 +6674,7 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
         }
         if (i == 3) {
             if (lbl_8055DC80 >= 2)
-                fn_8007093C(0x501, lbl_803151B4);
+                bteLogMsg0(0x501, lbl_803151B4);
             return;
         }
     }
@@ -6941,7 +6941,7 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
     if (devCb[0x15] != 0) {
         status = 0;
         if (lbl_8055DC80 >= 5)
-            fn_8007093C(0x504, lbl_80315230);
+            bteLogMsg0(0x504, lbl_80315230);
 
         if (devCb[0x16] == 0xFF) {
             status = HID_HostAddDev(devCb + 8, *(u16 *)(devCb + 0xE), &hidHandle);
@@ -7158,7 +7158,7 @@ void bta_hh_handsk_act(u8 *p_cb, s32 *p_data) {
         if (conn[6] == 0) p_cb[0x1a] = 1;
         break;
     default:
-        if (lbl_8055DC80 >= 5) fn_8007093C(0x504, (char *)s + 0x23c);
+        if (lbl_8055DC80 >= 5) bteLogMsg0(0x504, (char *)s + 0x23c);
         break;
     }
     btaSysIdle((void *)0x17, (void *)(u32)p_cb[0x15], p_cb + 8);
@@ -7355,7 +7355,7 @@ remove:
     }
     goto finish;
 default_case:
-    if (lbl_8055DC80 >= 5) fn_8007093C(0x504, lbl_80315530);
+    if (lbl_8055DC80 >= 5) bteLogMsg0(0x504, lbl_80315530);
 finish:
     (*(void (**)(u16, void *, void *))(lbl_803C0D48 + 0x224))(*(u16 *)((u8 *)eventArg + 0x10), &resultCb, lbl_803C0D48);
 }
@@ -7571,7 +7571,7 @@ void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask) {
         bdAddrCopy(p_buf + 8, dev_bda);
         btaPostTaskMsg(p_buf);
     } else if (lbl_8055DC80 >= 1) {
-        fn_8007093C(0x500, lbl_803156D0);
+        bteLogMsg0(0x500, lbl_803156D0);
     }
 }
 
@@ -7942,7 +7942,7 @@ BOOLEAN bta_hh_tod_spt(void *p_dev_cb, UINT8 sub_class) {
 void bta_hh_trace_dev_db(void) {
     /* Traces the HID host device database when debug tracing is enabled. */
     extern u8 lbl_803159E0[];
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern void fn_80070984(u32, void *);
     extern void fn_8007099C(u32, void *);
     u8 *traceStrings = lbl_803159E0;
@@ -7950,7 +7950,7 @@ void bta_hh_trace_dev_db(void) {
     u8 *deviceEntry;
 
     if (lbl_8055DC80 >= 5)
-        fn_8007093C(0x504, traceStrings + 0x1E4);
+        bteLogMsg0(0x504, traceStrings + 0x1E4);
     index = 0;
     do {
         if (lbl_8055DC80 >= 5) {
@@ -7964,7 +7964,7 @@ void bta_hh_trace_dev_db(void) {
         index++;
     } while (index < 0x10);
     if (lbl_8055DC80 >= 5)
-        fn_8007093C(0x504, traceStrings + 0x280);
+        bteLogMsg0(0x504, traceStrings + 0x280);
 }
 
 extern u8 *pBtaHhCfg;
@@ -8155,7 +8155,7 @@ tBTM_STATUS BTM_SwitchRole(BD_ADDR remote_bd_addr, UINT8 new_role, tBTM_CMPL_CB 
     status = btm_is_sco_active_by_bdaddr(remote_bd_addr);
     if (status == 1) return 3;
     if (entry[0x11B] != 0) {
-        if (btmControlBlock[0x27C0] >= 5) fn_8007093C(0xD0004, lbl_80315D00);
+        if (btmControlBlock[0x27C0] >= 5) bteLogMsg0(0xD0004, lbl_80315D00);
         return 2;
     }
     memset(btmControlBlock + 0x624, 0, 8);
@@ -9356,14 +9356,14 @@ extern void l2cu_device_reset(void);
 void btm_reset_complete(void) {
     extern u8 btmControlBlock[];
     extern char lbl_803160F0[];
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern void btsndHcicReadBufferSize();
     void (*callback)(void *);
     void *buf;
     u8 *p;
 
     if (btm_cb_trace_level >= 4)
-        fn_8007093C(0xD0003, lbl_803160F0);
+        bteLogMsg0(0xD0003, lbl_803160F0);
 
     callback = *(void (**)(void *))(btmControlBlock + 0x620);
     if (callback != 0) {
@@ -9709,7 +9709,7 @@ tBTM_STATUS BTM_VendorSpecificCommand(UINT16 opcode, UINT8 param_len, UINT8 *p_p
     btmCb = btmControlBlock;
     if (btmCb[0x650] != 0) {
         if (btmCb[0x27C0] >= 4) {
-            fn_8007093C(0xD0003, lbl_8031619C);
+            bteLogMsg0(0xD0003, lbl_8031619C);
         }
         return 2;
     }
@@ -9775,7 +9775,7 @@ void btm_vendor_specific_evt(UINT8 *p, UINT8 evt_len) {
     u8 *btm = btmControlBlock;
     void (*p_vend_spec_cb)(UINT8, UINT8 *);
     if (vsb_lmp_subversion(btm) != 0x12 && btm[0x27C0] >= BTM_TRACE_LEVEL_EVENT) {
-        fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_803161E0);
+        bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_803161E0);
     }
     p_vend_spec_cb = vsb_p_vend_spec_cb(btm);
     vsb_p_vsc_cback(btm) = 0;
@@ -10277,7 +10277,7 @@ tBTM_STATUS BTM_CancelInquiry(void) {
     /* Cancel an active inquiry: log if busy, refuse when not ready, clear inquiry
        state (or complete pending cancel via HCI), bump the cancel count, and free
        any queued inquiry result buffer. */
-    if (btmCb[0x27C0] >= 3) fn_8007093C(0xD0002, lbl_803163D0);
+    if (btmCb[0x27C0] >= 3) bteLogMsg0(0xD0002, lbl_803163D0);
     if (btmIsDeviceUp() == 0) return 6;
     if (btmCb[0x1848] != 0 && !(btmCb[0x1848] & 4)) {
         btmCb[0x1848] = 0;
@@ -10373,7 +10373,7 @@ tBTM_STATUS BTM_CancelRemoteDeviceName(void) {
     u8 *btm_cb = btmControlBlock;
 
     if (btm_cb[0x27C0] >= 3)
-        fn_8007093C(0xD0002, lbl_80316464);
+        bteLogMsg0(0xD0002, lbl_80316464);
     if (btm_cb[0x16AE] & 1) {
         if ((u8)btsnd_hcic_link_key_neg_reply_800843D8(btm_cb + 0x16A8) != 0)
             return BTM_CMD_STARTED;
@@ -11511,7 +11511,7 @@ static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBT
     p_buf = GKI_getpoolbuf(2); /* the HCI command to answer with */
     if (p_buf == 0) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_ERROR) {
-            fn_8007093C(0xD0000, (void *)lbl_80316570); /* "btm_esco_conn_rsp -> No Resources" */
+            bteLogMsg0(0xD0000, (void *)lbl_80316570); /* "btm_esco_conn_rsp -> No Resources" */
         }
         return;
     }
@@ -11680,7 +11680,7 @@ void btm_sco_conn_req(BD_ADDR bda, DEV_CLASS dev_class, tBTM_SCO_TYPE link_type)
         }
     }
     if (btmControlBlock[0x27C0] >= 2)
-        fn_8007093C(0xD0001, lbl_8031669C);
+        bteLogMsg0(0xD0001, lbl_8031669C);
     btm_esco_conn_rsp(3, 0x0D, p_bda, NULL);
 }
 
@@ -11987,7 +11987,7 @@ void bta_dm_disable(void) {
 void bta_dm_disable_timer_cback(void) {
     u8 device_index;
     if (lbl_8055DC80 >= 4) {
-        fn_8007093C(0x503, lbl_80315048);
+        bteLogMsg0(0x503, lbl_80315048);
     }
     if (BTM_GetNumAclLinks() && btaDmControlBlock[0x101] == 0) {
         for (device_index = 0; device_index < btaDmControlBlock[0x4D]; device_index++) {
@@ -12537,7 +12537,7 @@ void bta_dm_search_result(void *p_data) {
  * continue discovering the next device. */
 void fn_80072524(void) {
     if (lbl_8055DC80 >= 4)
-        fn_8007093C(0x503, lbl_80315048);
+        bteLogMsg0(0x503, lbl_80315048);
     lbl_803C0B98[0x78] = 0;
     bta_dm_discover_next_device();
 }
@@ -12962,7 +12962,7 @@ BOOLEAN BTM_SecRegister(tBTM_APPL_INFO *p_cb_info) {
 
     *(struct Copy24 *)(btm_cb_bytes + 0x190C) = *(struct Copy24 *)p_cb_info;
     if (btm_cb_bytes[0x27C0] >= 4)
-        fn_8007093C(0xD0003, lbl_80316870);
+        bteLogMsg0(0xD0003, lbl_80316870);
     return TRUE;
 }
 
@@ -13215,7 +13215,7 @@ tBTM_STATUS BTM_SecBond(BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 tru
         dev = (tBTM_SEC_DEV_REC_FULL_VIEW *)p_dev_rec;
         if (dev == NULL) {
             if (btm_cb_trace_level >= BTM_TRACE_LEVEL_ERROR) {
-                fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_ERROR, messages + 0x280); /* "BTM_SecBond: no device block" */
+                bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_ERROR, messages + 0x280); /* "BTM_SecBond: no device block" */
             }
             return BTM_NO_RESOURCES;
         }
@@ -13224,7 +13224,7 @@ tBTM_STATUS BTM_SecBond(BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 tru
     /* The link is up and the device is authenticated: it is paired already. */
     if (dev->hci_handle != BTM_SEC_INVALID_HANDLE && (dev->sec_flags & BTM_SEC_AUTHENTICATED)) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_WARNING) {
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_WARNING, messages + 0x2A0); /* "BTM_SecBond -> Already Paired" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_WARNING, messages + 0x2A0); /* "BTM_SecBond -> Already Paired" */
         }
         return BTM_SUCCESS;
     }
@@ -13267,11 +13267,11 @@ tBTM_STATUS BTM_SecBond(BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 tru
 
     if (btm_cb_security_mode != 3) { /* less than secure simple pairing */
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_DEBUG) {
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_DEBUG, messages + 0x2C0); /* "BTM_SecBond: Authen Enable -> TRUE" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_DEBUG, messages + 0x2C0); /* "BTM_SecBond: Authen Enable -> TRUE" */
         }
         if ((UINT8)btsnd_hcic_write_auth_enable(1) == 0) {
             if (btm_cb_trace_level >= BTM_TRACE_LEVEL_ERROR) {
-                fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_ERROR, messages + 0x2E4); /* "BTM_SecBond: no buffer" */
+                bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_ERROR, messages + 0x2E4); /* "BTM_SecBond: no buffer" */
             }
             return BTM_NO_RESOURCES;
         }
@@ -13300,7 +13300,7 @@ tBTM_STATUS BTM_SecBond(BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 tru
     }
 
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_ERROR) {
-        fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_ERROR, messages + 0x2E4); /* "BTM_SecBond: no buffer" */
+        bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_ERROR, messages + 0x2E4); /* "BTM_SecBond: no buffer" */
     }
     if (btm_cb_mode_changed != 0) {
         /* btm_restore_mode(): put the authentication enable back as the
@@ -13561,7 +13561,7 @@ void btm_sec_conn_req(u8 *bd_addr, u8 *dev_class) {
     if (btmControlBlock[0x197A] != 0 &&
         ((dev = (u8 *)btm_find_dev(bd_addr)) == 0 || (dev[0x76] & 0x10) == 0)) {
         if (btmControlBlock[0x27C0] >= 4)
-            fn_8007093C(0xD0003, lbl_80316E08);
+            bteLogMsg0(0xD0003, lbl_80316E08);
         buf = GKI_getpoolbuf(2);
         if (buf != 0) ((void (*)(void *, u8 *, u8))btsnd_hcic_reject_conn)(buf, bd_addr, 0xF);
         return;
@@ -14262,7 +14262,7 @@ void btm_sec_pin_code_request_timeout(void) {
     u8 *btmCb = btmControlBlock;
 
     if (btmCb[0x27C0] >= 4) {
-        fn_8007093C(0xD0003, lbl_80317008);
+        bteLogMsg0(0xD0003, lbl_80317008);
     }
     *(u32 *)(btmCb + 0x194C) = 0;
     memset(btmControlBlock + 0x1954, 0xFF, 6);
@@ -14338,7 +14338,7 @@ count_done:
         if (dev->sec_req & BTM_SEC_BOND) {
             /* a PIN was already supplied by the user: send it to the controller */
             if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT) {
-                fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7FC);
+                bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7FC);
             }
             btsnd_hcic_pin_code_req_reply(p_bda, cb[0x197F], cb + 0x1980); /* pin_code_len, pin_code */
             if (btm_cb_mode_changed != 0) {
@@ -14425,7 +14425,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
         p_lcb = l2cu_allocate_lcb(dev->bd_addr);
         if (p_lcb == NULL) {
             if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-                fn_8007093C(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, messages + 0x8EC); /* "L2CAP - no LCB for L2CA_conn_req" */
+                bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, messages + 0x8EC); /* "L2CAP - no LCB for L2CA_conn_req" */
             return BTM_NO_RESOURCES;
         }
         if (!l2cu_create_conn(p_lcb))
@@ -14438,7 +14438,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
     if (!(dev->sec_flags & BTM_SEC_NAME_KNOWN) && dev->hci_handle != BTM_SEC_INVALID_HANDLE) {
         u8 started;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x910); /* "Security Manager: Start get name" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x910); /* "Security Manager: Start get name" */
         saved_state = dev->sec_state;
         dev->sec_state = BTM_SEC_STATE_GETTING_NAME;
         if (btm_initiate_rem_name(dev->bd_addr, 0, 2, 0x1E, 0) != BTM_CMD_STARTED) {
@@ -14462,7 +14462,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
             || (!dev->is_originator && (dev->sec_req & BTM_SEC_IN_AUTHENTICATE)))
         && dev->hci_handle != BTM_SEC_INVALID_HANDLE) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x934); /* "Security Manager: Start authentication" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x934); /* "Security Manager: Start authentication" */
         dev->sec_state = BTM_SEC_STATE_AUTHENTICATING;
         if (!btsnd_hcic_auth_request(dev->hci_handle))
             return BTM_NO_RESOURCES;
@@ -14477,7 +14477,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
         && dev->hci_handle != BTM_SEC_INVALID_HANDLE) {
         u8 started;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x95C); /* "Security Manager: Start encryption" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x95C); /* "Security Manager: Start encryption" */
         if (!btsnd_hcic_set_conn_encrypt(dev->hci_handle, TRUE)) {
             started = FALSE;
         } else {
@@ -14511,7 +14511,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
                this build's BTM_SEC_MAX_SERVICES is 46, two mask words. */
             if (service_id < 0x2E && !((1 << (service_id & 0x1F)) & dev->trusted_mask[service_id >> 5])) {
                 if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-                    fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x980); /* "Security Manager: Start authorization" */
+                    bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x980); /* "Security Manager: Start authorization" */
                 return btm_sec_start_authorization((u8 *)dev);
             }
         }
@@ -14526,7 +14526,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
             TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x9A8, /* "Security Manager: trusted:0x%04x%04x" */
             dev->trusted_mask[1], dev->trusted_mask[0]);
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-        fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x9D0); /* "Security Manager: access granted" */
+        bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x9D0); /* "Security Manager: access granted" */
     return BTM_SUCCESS;
 }
 
@@ -14569,12 +14569,12 @@ u8 btm_sec_start_authorization(u8 *devRec) {
 /* Retry the security procedure for the collided device after a collision timeout. */
 void btm_sec_collision_timeout(void) {
     extern u8 btm_sec_execute_procedure(void *);
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern char lbl_80317264[];
     u8 status;
 
     if (btmControlBlock[0x27C0] >= 4) {
-        fn_8007093C(0xD0003, lbl_80317264);
+        bteLogMsg0(0xD0003, lbl_80317264);
     }
 
     *(u32 *)(btmControlBlock + 0x196C) = 0;
@@ -14726,7 +14726,7 @@ extern "C" void btu_hcif_process_event(BT_HDR *p_msg) {
         ((void (*)(UINT8 *))btu_hcif_command_status_evt)(p + 2);
         break;
     case 0x10:
-        fn_8007093C(0x70000, lbl_80317280);
+        bteLogMsg0(0x70000, lbl_80317280);
         if (btmIsDeviceUp())
             BTM_DeviceReset(0);
         break;
@@ -15202,7 +15202,7 @@ void btu_hcif_cmd_timeout(void) {
     *(UINT16 *)(lbl_803C0A50 + 0x80) = 1;
     cmdBuf = GKI_dequeue((BUFFER_Q *)(lbl_803C0A50 + 0x70));
     if (cmdBuf == 0) {
-        fn_8007093C(0x70001, lbl_803172C0);
+        bteLogMsg0(0x70001, lbl_803172C0);
         return;
     }
     if (fn_8006DF84(lbl_803C0A50 + 0x70) == 0)
@@ -15379,7 +15379,7 @@ extern u8 lbl_80559078[],lbl_80317310[],lbl_80317354[];
  * channel to the connection block that was waiting for it -- same PSM, and
  * either any address or exactly this one -- answer L2CAP in its name and start
  * negotiating configuration; a connection nobody waited for is dropped again.
- * The traces go through fn_8007093C/fn_80070954, the LogMsg_0/LogMsg_1 wrappers
+ * The traces go through bteLogMsg0/fn_80070954, the LogMsg_0/LogMsg_1 wrappers
  * around LogMsg, with the GAP trace code. */
 void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status) {
     extern u8 lbl_80559078[8]; /* "*******", the line the warning is printed between */
@@ -15396,11 +15396,11 @@ void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status) {
     }
     if (i == GAP_NUM_CONNECTIONS) {
         if (gap_cb[0x28] >= BT_TRACE_LEVEL_WARNING) /* "*******" */
-            fn_8007093C(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80559078);
+            bteLogMsg0(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80559078);
         if (gap_cb[0x28] >= BT_TRACE_LEVEL_WARNING) /* "WARNING: GAP Conn Indication for Unexpected Bd Addr...Disconnecting" */
-            fn_8007093C(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80317310);
+            bteLogMsg0(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80317310);
         if (gap_cb[0x28] >= BT_TRACE_LEVEL_WARNING) /* "*******" */
-            fn_8007093C(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80559078);
+            bteLogMsg0(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80559078);
         L2CA_DisconnectReq(cid);
         return;
     }
@@ -15655,7 +15655,7 @@ void btm_cback(u32 index, void *param) {
             }
         } else {
             if (lbl_803C3740[0x28] >= 4) {
-                fn_8007093C(0xE0003, p_trace + 0x70);
+                bteLogMsg0(0xE0003, p_trace + 0x70);
             }
         }
         break;
@@ -17001,7 +17001,7 @@ s32 hidd_conn_initiate(void) {
     u8 *devCb = lbl_803C3AF0;
 
     if (devCb[0x141] >= 4) {
-        fn_8007093C(0x1E0003, lbl_803176D0);
+        bteLogMsg0(0x1E0003, lbl_803176D0);
     }
     *(u16 *)(devCb + 0x14) = 0;
     *(s16 *)(devCb + 0x16) = 0;
@@ -17010,7 +17010,7 @@ s32 hidd_conn_initiate(void) {
     *(u16 *)(devCb + 0x14) = l2capCid;
     if (l2capCid == 0) {
         if (lbl_803C3AF0[0x141] >= 2) {
-            fn_8007093C(0x1E0001, lbl_803176E8);
+            bteLogMsg0(0x1E0001, lbl_803176E8);
         }
         return 0xE;
     }
@@ -17027,7 +17027,7 @@ void hidd_proc_repage_timeout(void)
     void (*callback)(u8, u8, void *);
 
     if (lbl_803C3AF0[0x141] >= 5) {
-        fn_8007093C(0x1E0004, lbl_80317700);
+        bteLogMsg0(0x1E0004, lbl_80317700);
     }
 
     cb = lbl_803C3AF0;
@@ -17606,13 +17606,13 @@ u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param,
 
     if (hidHostCb[0x400] == 0) {
         if (hidHostCb[0x401] >= 1)
-            fn_8007093C(0x1E0000, &messages[0]);
+            bteLogMsg0(0x1E0000, &messages[0]);
         status = 1;
     }
     if ((dev_handle > 0x10) ||
         (*((u8 *)hidHostCb + dev_handle * 0x34) == 0)) {
         if (hidHostCb[0x401] >= 1)
-            fn_8007093C(0x1E0000, messages + 0x18);
+            bteLogMsg0(0x1E0000, messages + 0x18);
         status = 5;
     }
     if (*((u8 *)hidHostCb + dev_handle * 0x34 + 0xA) != 1) {
@@ -17661,32 +17661,32 @@ s32 HID_HostSetSecurityLevel(void *serv_name, u8 sec_lvl) {
 
     if (!BTM_SetSecurityLevel(FALSE, serv_name, HID_SERVICE_ATTR_MASK, sec_lvl, HID_PSM_CONTROL, 6, 1)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0x54); /* "Security Registration 1 failed" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0x54); /* "Security Registration 1 failed" */
         return HID_ERR_NO_RESOURCES;
     }
     if (!BTM_SetSecurityLevel(TRUE, serv_name, HID_SERVICE_ATTR_MASK, sec_lvl, HID_PSM_CONTROL, 6, 1)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0x74); /* "Security Registration 2 failed" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0x74); /* "Security Registration 2 failed" */
         return HID_ERR_NO_RESOURCES;
     }
     if (!BTM_SetSecurityLevel(FALSE, serv_name, HID_HID_DEV_ATTR_MASK, 0, HID_PSM_CONTROL, 6, 2)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0x94); /* "Security Registration 3 failed" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0x94); /* "Security Registration 3 failed" */
         return HID_ERR_NO_RESOURCES;
     }
     if (!BTM_SetSecurityLevel(TRUE, serv_name, HID_HID_DEV_ATTR_MASK, 0, HID_PSM_CONTROL, 6, 2)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0xB4); /* "Security Registration 4 failed" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0xB4); /* "Security Registration 4 failed" */
         return HID_ERR_NO_RESOURCES;
     }
     if (!BTM_SetSecurityLevel(TRUE, serv_name, HID_BOOT_IFACE_ATTR_MASK, 0, HID_PSM_INTERRUPT, 6, 0)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0xD4); /* "Security Registration 5 failed" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0xD4); /* "Security Registration 5 failed" */
         return HID_ERR_NO_RESOURCES;
     }
     if (!BTM_SetSecurityLevel(FALSE, serv_name, HID_BOOT_IFACE_ATTR_MASK, 0, HID_PSM_INTERRUPT, 6, 0)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0xF4); /* "Security Registration 6 failed" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_ERROR, messages + 0xF4); /* "Security Registration 6 failed" */
         return HID_ERR_NO_RESOURCES;
     }
     return HID_SUCCESS;
@@ -17705,12 +17705,12 @@ u8 hidh_conn_reg(void) {
     hidhCb[0x364] = 1;
     *(UINT16 *)(hidhCb + 0x366) = 0xFFFF;
     if ((u8)L2CA_Register(0x11, (tL2CAP_APPL_INFO *)lbl_802EEC18) == 0) {
-        if (hidhCb[0x401] >= 1) fn_8007093C(0x1E0000, lbl_80317838);
+        if (hidhCb[0x401] >= 1) bteLogMsg0(0x1E0000, lbl_80317838);
         return 0xE;
     }
     if ((u8)L2CA_Register(0x13, (tL2CAP_APPL_INFO *)lbl_802EEC18) == 0) {
         L2CA_Deregister(0x11);
-        if (hidhCb[0x401] >= 1) fn_8007093C(0x1E0000, lbl_80317858);
+        if (hidhCb[0x401] >= 1) bteLogMsg0(0x1E0000, lbl_80317858);
         return 0xE;
     }
     hidhCb[0] = 0; hidhCb[0x10] = 0; hidhCb[0x34] = 0; hidhCb[0x44] = 0;
@@ -17730,7 +17730,7 @@ u8 hidh_conn_disconnect(u32 deviceIndex) {
 
     connBase = hidHostCb + deviceIndex * 0x34;
     if (hidHostCb[0x401] >= 4) {
-        fn_8007093C(0x1E0003, lbl_8031787C);
+        bteLogMsg0(0x1E0003, lbl_8031787C);
     }
     if (*(u16 *)(connBase + 0x14) == 0) {
         if (*(u16 *)(connBase + 0x16) == 0) {
@@ -17769,7 +17769,7 @@ void hidh_sec_check_complete_term(u8 *bd_addr, void *p_ref_data, u8 res) {
         *(u16 *)(conn + 0x1A) = 0xF;
         connRec = hidHostCb + connIndex * 0x34;
         if (hidHostCb[0x401] >= 4) {
-            fn_8007093C(0x1E0003, lbl_8031787C);
+            bteLogMsg0(0x1E0003, lbl_8031787C);
         }
         if (*(u16 *)(connRec + 0x14) != 0 || *(u16 *)(connRec + 0x16) != 0) {
             connRec[0x10] = 5;
@@ -17815,7 +17815,7 @@ void hidh_l2cif_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8
     if (psm == HID_PSM_INTERRUPT) {
         if (entry->conn.ctrl_cid == 0) {
             if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-                fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_WARNING, strings + 0x8c); /* "HID - Rcvd INTR L2CAP conn ind, but no CTL channel" */
+                bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_WARNING, strings + 0x8c); /* "HID - Rcvd INTR L2CAP conn ind, but no CTL channel" */
             bAccept = FALSE;
         }
         if (entry->conn.conn_state != HID_CONN_STATE_INTR_CONNECTING) {
@@ -17877,7 +17877,7 @@ void hidh_proc_repage_timeout(TIMER_LIST_ENT *p_tle) {
         *(UINT16 *)(device + 0x14) = cid;
         if (cid == 0) {
             if (hidHostCb[0x401] >= 2)
-                fn_8007093C(0x1E0001, lbl_8031799C);
+                bteLogMsg0(0x1E0001, lbl_8031799C);
             callbackBase = hidHostCb;
             deviceHandle = (device - callbackBase) / 0x34;
             deviceHandle = deviceHandle / 0x34;
@@ -17908,16 +17908,16 @@ void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void *p_ref_data, UINT8 res) 
 
     if (res == 0 && p_dev[0x10] == 6) {
         if (hidHostCb[0x401] >= 4)
-            fn_8007093C(0x1E0003, strings + 0x180);
+            bteLogMsg0(0x1E0003, strings + 0x180);
         *(u16 *)(p_dev + 0x1A) = 0;
         record_success = hidHostCb + dhandle * 0x34;
         cid = L2CA_ConnectReq(0x13, record_success + 1);
         *(u16 *)(p_dev + 0x16) = cid;
         if (cid == 0) {
             if (hidHostCb[0x401] >= 2)
-                fn_8007093C(0x1E0001, strings + 0x1A0);
+                bteLogMsg0(0x1E0001, strings + 0x1A0);
             if (hidHostCb[0x401] >= 4)
-                fn_8007093C(0x1E0003, strings + 0x44);
+                bteLogMsg0(0x1E0003, strings + 0x44);
             if (*(u16 *)(record_success + 0x14) != 0 || *(u16 *)(record_success + 0x16) != 0) {
                 record_success[0x10] = 5;
                 if (*(u16 *)(record_success + 0x16) != 0)
@@ -17936,7 +17936,7 @@ void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void *p_ref_data, UINT8 res) 
         *(u16 *)(p_dev + 0x1A) = 0xF;
         record_failure = hidHostCb + dhandle * 0x34;
         if (hidHostCb[0x401] >= 4)
-            fn_8007093C(0x1E0003, strings + 0x44);
+            bteLogMsg0(0x1E0003, strings + 0x44);
         if (*(u16 *)(record_failure + 0x14) != 0 || *(u16 *)(record_failure + 0x16) != 0) {
             record_failure[0x10] = 5;
             if (*(u16 *)(record_failure + 0x16) != 0)
@@ -17992,7 +17992,7 @@ static void hidh_l2cif_connect_cfm(u32 l2cap_cid, s32 result) {
             p_hcon->intr_cid = 0;
         p_dev = hh_cb_dev(dhandle);
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
         if (p_dev->conn.ctrl_cid != 0 || p_dev->conn.intr_cid != 0) {
             /* The other channel is still up, so take the device down with it. */
             p_dev->conn.conn_state = HID_CONN_STATE_DISCONNECTING;
@@ -18131,7 +18131,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
     if (p_cfg->result != L2CAP_CFG_OK) {
         p_dev = hh_cb_dev(dhandle);
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
+            bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, strings + 0x44); /* "HID - disconnect" */
         if (p_dev->conn.ctrl_cid != 0 || p_dev->conn.intr_cid != 0) {
             /* The other channel is still up, so take the device down with it. */
             p_dev->conn.conn_state = HID_CONN_STATE_DISCONNECTING;
@@ -18364,7 +18364,7 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
             /* hidh_conn_disconnect(dhandle): the device is unplugging from us. */
             p_dev = hh_cb_dev(dhandle);
             if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-                fn_8007093C(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_8031787C); /* "HID - disconnect" */
+                bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_8031787C); /* "HID - disconnect" */
             }
             if (p_dev->conn.ctrl_cid != 0 ||
                 p_dev->conn.intr_cid != 0) {
@@ -18544,7 +18544,7 @@ u8 hidh_conn_initiate(u32 dev_handle) {
 
     if (cid == 0) {
         if (hidHostCb[0x401] >= 2)
-            fn_8007093C(0x1e0001, lbl_8031799C);
+            bteLogMsg0(0x1e0001, lbl_8031799C);
         cbIndex = (u32)((device - hidHostCb) / 0x34) / 0x34U;
         ((void (*)(u8, u32, u8, void *))(*(void **)(hidHostCb + 0x340)))((u8)cbIndex, 1, 0xe, 0);
     } else {
@@ -18639,7 +18639,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
     /* Fail if we have not established communications with the controller */
     if (!btmIsDeviceUp()) { /* BTM_IsDeviceUp() */
         if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING) /* BTU not ready */
-            fn_8007093C(0x80001, trace + 0x168);
+            bteLogMsg0(0x80001, trace + 0x168);
         return 0;
     }
 
@@ -18658,7 +18658,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
         p_lcb = l2cu_allocate_lcb(p_bd_addr);
         if (p_lcb == 0) {
             if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING) /* no LCB for L2CA_conn_req */
-                fn_8007093C(0x80001, trace + 0x1bc);
+                bteLogMsg0(0x80001, trace + 0x1bc);
             return 0;
         }
         if (!l2cu_create_conn(p_lcb))
@@ -18668,7 +18668,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
     /* A link that is on its way down cannot take another channel */
     if (p_lcb->link_state == LST_DISCONNECTING) {
         if (l2cb_trace_level >= BT_TRACE_LEVEL_API)
-            fn_8007093C(0x80002, trace + 0x1e0);
+            bteLogMsg0(0x80002, trace + 0x1e0);
         return 0;
     }
 
@@ -18677,7 +18677,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
     p_ccb = ((tL2C_CCB_VIEW *(*)(tL2C_LCB_VIEW *))l2cu_allocate_ccb)(p_lcb);
     if (p_ccb == 0) {
         if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING) /* no CCB for L2CA_conn_req */
-            fn_8007093C(0x80001, trace + 0x218);
+            bteLogMsg0(0x80001, trace + 0x218);
         return 0;
     }
 
@@ -18714,14 +18714,14 @@ BOOLEAN L2CA_ConnectRsp(BD_ADDR addr, UINT8 id, UINT16 lcid, UINT16 result, UINT
     linkControlBlock = l2cu_find_lcb_by_bd_addr(addr);
     if (linkControlBlock == 0) {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, logBase + 0x2DC);
+            bteLogMsg0(0x80001, logBase + 0x2DC);
         return 0;
     }
 
     channelControlBlock = l2cu_find_ccb_by_cid(linkControlBlock, lcid);
     if (channelControlBlock == 0) {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, logBase + 0x300);
+            bteLogMsg0(0x80001, logBase + 0x300);
         return 0;
     }
 
@@ -18864,7 +18864,7 @@ UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf) {
     }
 
     if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING) /* bigger than the peer's MTU */
-        fn_8007093C(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, trace + 0x4F0);
+        bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, trace + 0x4F0);
     GKI_freebuf(p_buf);
     return L2CAP_DW_FAILED;
 }
@@ -19224,7 +19224,7 @@ void l2c_csm_w4_l2cap_connect_rsp(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_msg)
         if (p_ccb->p_rcb->pL2CA_ConnectPnd_Cb)
         {
             if (l2cbControlBlock[0] >= 3)
-                fn_8007093C(0x80002, p_str + 0x2f4);    /* trace: Calling Connect_Pnd_Cb() */
+                bteLogMsg0(0x80002, p_str + 0x2f4);    /* trace: Calling Connect_Pnd_Cb() */
             p_ccb->p_rcb->pL2CA_ConnectPnd_Cb(0);       /* @bug the channel's CID is not passed */
         }
         break;
@@ -19727,7 +19727,7 @@ void l2c_link_hci_conn_req(u8 *bd_addr)
         if (p_lcb == 0) {
             btsnd_hcic_reject_conn(p_buf, bd_addr, 0x14);
             if (l2cbControlBlock[0] >= 1)
-                fn_8007093C(0x80000, lbl_80318BE8);
+                bteLogMsg0(0x80000, lbl_80318BE8);
         } else {
             p_lcb->link_role = fn_8008D7C4();
             btsnd_hcic_accept_conn(p_buf, bd_addr, p_lcb->link_role);
@@ -19742,7 +19742,7 @@ void l2c_link_hci_conn_req(u8 *bd_addr)
             btsnd_hcic_reject_conn(p_buf, bd_addr, 0x15);
         } else {
             if (l2cbControlBlock[0] >= 1)
-                fn_8007093C(0x80000, lbl_80318C08);
+                bteLogMsg0(0x80000, lbl_80318C08);
             GKI_freebuf(p_buf);
         }
     }
@@ -19779,7 +19779,7 @@ BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda) {
     if (p_lcb == 0) {
         /* btm_sec_role_switch_in_progress() looks the handle up; warn only when it is unknown. */
         if (!(u8)btm_sec_role_switch_in_progress(handle) && l2cbControlBlock[0] >= 2) {
-            fn_8007093C(0x80001, lbl_80318C30);   /* L2CAP_TRACE_WARNING0 */
+            bteLogMsg0(0x80001, lbl_80318C30);   /* L2CAP_TRACE_WARNING0 */
         }
         return FALSE;
     }
@@ -19848,7 +19848,7 @@ void l2c_link_sec_comp(BD_ADDR bd_addr, void *ref_data, UINT8 status)
     lcb = l2cu_find_lcb_by_bd_addr(bd_addr);
     if (lcb == 0) {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, lbl_80318C8C);
+            bteLogMsg0(0x80001, lbl_80318C8C);
     } else {
         event = -(status == 0);
         ccb = *(void **)((u8 *)lcb + 8);
@@ -19934,7 +19934,7 @@ void l2c_link_timeout(void *arg0) {
         if (cb != 0) {
             *(void (**)(int))(lcb + 0x54) = 0;
             cb(2);
-            if (l2cbControlBlock[0] >= 2) fn_8007093C(0x80001, &lbl_80318CB4);
+            if (l2cbControlBlock[0] >= 2) bteLogMsg0(0x80001, &lbl_80318CB4);
             p = *(void **)(lcb + 8);
             while (p != 0) {
                 void *next = *(void **)((u8 *)p + 8);
@@ -20031,7 +20031,7 @@ __repair_addr = (char *)(p_lcb + 0x3A);
         } else {
             GKI_freebuf(arg2);
             if (l2cbControlBlock[0] >= 2)
-                fn_8007093C(0x80001, p_trace + 0x150);
+                bteLogMsg0(0x80001, p_trace + 0x150);
         }
     }
 
@@ -20174,7 +20174,7 @@ void fn_8008C04C(s16 numAclBuffers) {
 BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf) {
     extern char lbl_80318DE0[];
     extern char lbl_80318E00[];
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     u8 *p;
     u16 handle;
     u16 hci_len;
@@ -20199,7 +20199,7 @@ BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf) {
     if (pkt_type == 2) {
         if (*(void **)(p_lcb + 0x50) != 0) {
             if (l2cbControlBlock[0] >= 2)
-                fn_8007093C(0x80001, lbl_80318DE0);
+                bteLogMsg0(0x80001, lbl_80318DE0);
             GKI_freebuf(*(void **)(p_lcb + 0x50));
         }
         p_return_buf = (BT_HDR *)pcur;
@@ -20232,7 +20232,7 @@ BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *p_cur_buf) {
             p_f[11] = (u8)(total_len >> 8);
         } else {
             if (l2cbControlBlock[0] >= 2)
-                fn_8007093C(0x80001, lbl_80318E00);
+                bteLogMsg0(0x80001, lbl_80318E00);
             GKI_freebuf(*(void **)(p_lcb + 0x50));
             *(void **)(p_lcb + 0x50) = 0;
             p_return_buf = 0;
@@ -20410,7 +20410,7 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
         p_msg->offset += 4;
     } else {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, trace + 0x90);
+            bteLogMsg0(0x80001, trace + 0x90);
         GKI_freebuf(p_msg);
         return;
     }
@@ -20548,7 +20548,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
             if ((p_ccb = (u8 *)((void *(*)(void *))l2cu_allocate_ccb)(p_lcb)) == NULL)
             {
                 if (l2cbControlBlock[0] >= 1)
-                    fn_8007093C(0x80000, trace + 0x1B4);
+                    bteLogMsg0(0x80000, trace + 0x1B4);
                 l2cu_reject_connection (p_lcb, rcid, id, 4);
                 break;
             }
@@ -20844,9 +20844,9 @@ void l2c_process_held_packets(u8 timed_out) {
     if (timed_out == 0) {
         fn_80070F90(l2cbControlBlock + 0x7CC);
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, lbl_8031912C);
+            bteLogMsg0(0x80001, lbl_8031912C);
     } else if (l2cbControlBlock[0] >= 2) {
-        fn_8007093C(0x80001, lbl_80319140);
+        bteLogMsg0(0x80001, lbl_80319140);
     }
 
     buf = (BT_HDR *)fn_8006DF60((s32 *)queue);
@@ -21057,7 +21057,7 @@ void l2cu_send_peer_cmd_reject(void *p_lcb, u16 reason, u8 ident, u16 data1, u16
         *(u16 *)((u8 *)p_lcb + 0x28), dataLen + 2, 1, ident);
     if (p_buf == 0) {
         if (l2cbControlBlock[0] >= 2) {
-            fn_8007093C(0x80001, lbl_80319158);
+            bteLogMsg0(0x80001, lbl_80319158);
         }
     } else {
         ((u8 *)p_buf)[0x14] = reason;
@@ -21088,7 +21088,7 @@ void l2cu_send_peer_connect_req(void *p_ccb) {
     p_buf = l2cu_build_header(*(u16 *)(*(u8 * volatile *)((u8 *)p_ccb + 0x10) + 0x28), 4, 2, id);
     if (p_buf == NULL) {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, lbl_80319174);
     } else {
         *(u8 *)((u8 *)p_buf + 0x14) = *(u16 *)((u8 *)*(void **)((u8 *)p_ccb + 0x30) + 2);
         *(u8 *)((u8 *)p_buf + 0x15) = *(u16 *)((u8 *)*(void **)((u8 *)p_ccb + 0x30) + 2) >> 8;
@@ -21109,7 +21109,7 @@ void l2cu_send_peer_connect_rsp(void *p_ccb, u16 result, u16 status) {
     );
     if (p_buf == NULL) {
         if (l2cbControlBlock[0] >= 2) {
-            fn_8007093C(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, lbl_80319174);
         }
         return;
     }
@@ -21134,7 +21134,7 @@ void l2cu_reject_connection(void *p_lcb, u16 remote_cid, u8 rem_id, u16 result) 
     p_buf = l2cu_build_header(*(u16 *)((u8 *)p_lcb + 0x28), 8, 3, rem_id);
     if (p_buf == NULL) {
         if (l2cb_trace_level >= 2) {
-            fn_8007093C(0x80001, sNoBufferForConnReq);
+            bteLogMsg0(0x80001, sNoBufferForConnReq);
         }
         return;
     }
@@ -21156,7 +21156,7 @@ void l2cu_reject_connection(void *p_lcb, u16 remote_cid, u8 rem_id, u16 result) 
 void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
 {
     extern char lbl_80319174[];           /* "L2CAP - no buffer for conn_req" */
-    extern void fn_8007093C(u32, void *); /* the stack's LogMsg_0() */
+    extern void bteLogMsg0(u32, void *); /* the stack's LogMsg_0() */
     tL2C_LCB_VIEW *p_lcb;
     void *p_buf;
     u8 *p;
@@ -21186,7 +21186,7 @@ void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
     if (p_buf == NULL) {
         /* L2CAP_TRACE_WARNING0 ("L2CAP - no buffer for conn_req") */
         if (l2cbControlBlock[0] >= BT_TRACE_LEVEL_WARNING)
-            fn_8007093C(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
+            bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
     } else {
         /* the command's parameters, past the HCI, L2CAP and command headers */
         p = (u8 *)p_buf + 0x14;
@@ -21237,7 +21237,7 @@ void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
 void l2cu_send_peer_config_rsp(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
 {
     extern char lbl_80319174[];           /* "L2CAP - no buffer for conn_req" */
-    extern void fn_8007093C(u32, void *); /* the stack's LogMsg_0() */
+    extern void bteLogMsg0(u32, void *); /* the stack's LogMsg_0() */
     void *p_buf;
     u8 *p;
     u16 cfg_len;
@@ -21260,7 +21260,7 @@ void l2cu_send_peer_config_rsp(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
     if (p_buf == NULL) {
         /* L2CAP_TRACE_WARNING0 ("L2CAP - no buffer for conn_req") */
         if (l2cbControlBlock[0] >= BT_TRACE_LEVEL_WARNING)
-            fn_8007093C(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
+            bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
     } else {
         /* the command's parameters, past the HCI, L2CAP and command headers */
         p = (u8 *)p_buf + 0x14;
@@ -21326,7 +21326,7 @@ void l2cu_send_peer_config_rej(void *p_ccb, u8 *p_cfg_start, u16 cfg_len, u16 cf
     u16 out_len;
     p_msg = (u8 *)GKI_getpoolbuf(2);
     if (p_msg == 0) {
-        if (l2cbControlBlock[0] >= 2) fn_8007093C(0x80001, lbl_80319194);
+        if (l2cbControlBlock[0] >= 2) bteLogMsg0(0x80001, lbl_80319194);
         return;
     }
     out = p_msg + 0xA;
@@ -21403,7 +21403,7 @@ void l2cu_send_peer_disc_req(void *pCcb) {
     );
     if (pBuf == NULL) {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, lbl_80319174);
         return;
     }
     *(u8 *)((u8 *)pBuf + 0x14) = *(u16 *)((u8 *)pCcb + 0x16);
@@ -21425,7 +21425,7 @@ void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remo
 
     if (p_buf == NULL) {
         if (l2cb_trace_level >= 2) {
-            fn_8007093C(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, lbl_80319174);
         }
         return;
     }
@@ -21450,7 +21450,7 @@ void l2cu_send_peer_echo_req(void *p_lcb, u8 *p_data, s32 data_len)
              *(u16 *)((u8 *)p_lcb + 0x28), data_len, 8,
              ++*(((u8 *)p_lcb) + 0x31))) == 0) {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, lbl_803191B4);
+            bteLogMsg0(0x80001, lbl_803191B4);
         return;
     }
 
@@ -21482,7 +21482,7 @@ void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 data_le
     if ((p_buf = (BT_HDR *)((BT_HDR *(*)(u16, s32, u8, s32))l2cu_build_header)(
              *(u16 *)((u8 *)p_lcb + 0x28), data_len, 9, local_cid)) == 0) {
         if (l2cbControlBlock[0] >= 2)
-            fn_8007093C(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, lbl_80319174);
         return;
     }
 
@@ -21495,18 +21495,18 @@ void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 data_le
 
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern char lbl_80319174[];
 /* Send an L2CAP Information Response (cmd 0x0B) for the requested info type. */
 void l2cu_send_peer_info_rsp(void *p_lcb, s32 id, u16 info_type) {
     void *p_buf;
     extern void *l2cu_build_header(u16, u8, u8, s32);
     extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern char lbl_80319174[];
     p_buf = l2cu_build_header(*(u16 *)((u8 *)p_lcb + 0x28), 4, 0xb, id);
     if (p_buf == 0) {
-        if (l2cbControlBlock[0] >= 2) fn_8007093C(0x80001, lbl_80319174);
+        if (l2cbControlBlock[0] >= 2) bteLogMsg0(0x80001, lbl_80319174);
     } else {
         *(u8 *)((u8 *)p_buf + 0x14) = info_type;
         *((u8 *)p_buf + 0x15) = info_type >> 8;
@@ -21836,7 +21836,7 @@ l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb) {
     }
     if (!btsnd_hcic_create_conn((UINT8 *)p_lcb + 0x2A, 0x18, pageScanRepMode, pageScanMode, clockOffset, allow_switch)) {
         if (l2cbControlBlock[0] >= 1) {
-            fn_8007093C(0x80000, lbl_80319218);
+            bteLogMsg0(0x80000, lbl_80319218);
         }
         l2cu_release_lcb(p_lcb);
         return FALSE;
@@ -21939,12 +21939,12 @@ void PORT_StartCnf(void *mux_id, u16 status) {
 void PORT_StartInd(void *arg0) {
     /* RFCOMM port indication: trace and answer start request based on port/MCB slot availability. */
     extern char lbl_803192B0[];
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern void rfcommStartRsp(void *, s16);
     u8 *entry;
     s32 i;
     if (lbl_803C4828[0x414] >= 4) {
-        fn_8007093C(0x90003, lbl_803192B0);
+        bteLogMsg0(0x90003, lbl_803192B0);
     }
     for (i = 0, entry = lbl_803C4828 + 0x68; i < 5; i++, entry += 0xA4) {
         void *current = *(void **)(entry + 0x6C);
@@ -21973,7 +21973,7 @@ void PORT_ParNegInd(void *mcb, u8 dlci, u16 mtu, u8 mode, u8 param) {
             rfc_send_dm(mcb, dlci, 0);
             rfc_check_mcb_active(mcb);
             if (lbl_803C4828[0x414] >= 4)
-                fn_8007093C(0x90003, lbl_803192E0);
+                bteLogMsg0(0x90003, lbl_803192E0);
             return;
         }
         *((u8 *)mcb + dlci + 0x24) = port[0];
@@ -22132,7 +22132,7 @@ void PORT_PortNegInd(void *p_mcb, u8 dlci, u8 *p_pars, u16 param_mask) {
 
     port = (u8 *)port_find_mcb_dlci_port(p_mcb, dlci);
     if (lbl_803C4828[0x414] >= 4) /* RFCOMM_TRACE_EVENT0 ("PORT_PortNegInd") */
-        fn_8007093C(0x90003, lbl_80319380);
+        bteLogMsg0(0x90003, lbl_80319380);
     if (port == NULL) {
         /* this can be the first request for this port */
         port = (u8 *)port_find_dlci_port(dlci);
@@ -22185,10 +22185,10 @@ void PORT_PortNegCnf(void *p_mcb, u8 dlci, void *p_pars, u16 result) {
 
     p_port = (struct t_port_info *)port_find_mcb_dlci_port(p_mcb, dlci);
     if (lbl_803C4828[0x414] >= 4)
-        fn_8007093C(0x90003, p_messages + 0x150);
+        bteLogMsg0(0x90003, p_messages + 0x150);
     if (p_port == 0) {
         if (lbl_803C4828[0x414] >= 2)
-            fn_8007093C(0x90001, p_messages + 0x160);
+            bteLogMsg0(0x90001, p_messages + 0x160);
         return;
     }
     if (result != 0) {
@@ -22203,7 +22203,7 @@ void PORT_PortNegCnf(void *p_mcb, u8 dlci, void *p_pars, u16 result) {
         return;
     }
     if (lbl_803C4828[0x414] >= 2)
-        fn_8007093C(0x90001, p_messages + 0x178);
+        bteLogMsg0(0x90001, p_messages + 0x178);
 }
 
 extern int port_get_signal_changes();
@@ -22218,7 +22218,7 @@ void PORT_ControlInd(void *rfcommMcb, u8 dlci, u8 *params) {
 
     portCb = port_find_mcb_dlci_port(rfcommMcb, dlci);
     if (lbl_803C4828[0x414] >= 4)
-        fn_8007093C(0x90003, lbl_803193E0);
+        bteLogMsg0(0x90003, lbl_803193E0);
     if (portCb != 0) {
         eventMask = port_get_signal_changes(portCb, *((u8 *)portCb + 0x5F), params[0]);
         *((u8 *)portCb + 0x5F) = params[0];
@@ -22263,7 +22263,7 @@ void PORT_ControlCnf(void *mcb, u8 dlci, void *pars) {
     u8 *port = port_find_mcb_dlci_port(mcb, dlci);
     s32 event = 0;
     if (lbl_803C4828[0x414] >= 4)
-        fn_8007093C(0x90003, lbl_80319430);
+        bteLogMsg0(0x90003, lbl_80319430);
     if (port == 0)
         return;
     if (!(port[0x64] & 2)) {
@@ -22288,7 +22288,7 @@ void PORT_LineStatusInd(void *mcb, u8 dlci, u8 line_status) {
     port = (u8 *)port_find_mcb_dlci_port(mcb, dlci);
     event = 0;
     if (lbl_803C4828[0x414] >= 4)
-        fn_8007093C(0x90003, lbl_80319440);
+        bteLogMsg0(0x90003, lbl_80319440);
     if (port != 0) {
         value = port[0xF];
         port[0xF] = value | line_status;
@@ -22314,7 +22314,7 @@ void PORT_DlcReleaseInd(void *p_data, u8 id) {
 
     port = find_mcb();
     if (lbl_803C4828[0x414] >= 4)
-        fn_8007093C(0x90003, lbl_80319454);
+        bteLogMsg0(0x90003, lbl_80319454);
     if (port != 0)
         port_rfc_closed((struct t_port_info *)port, 0x13);
 }
@@ -22342,13 +22342,13 @@ void PORT_DlcReleaseInd(void *p_data, u8 id) {
 void PORT_CloseInd(void *p_mcb) {
     extern u8 lbl_803C4828[];
     extern char lbl_80319468[];               /* "PORT_CloseInd" */
-    extern void fn_8007093C(u32, void *);     /* RFCOMM trace event -> LogMsg */
+    extern void bteLogMsg0(u32, void *);     /* RFCOMM trace event -> LogMsg */
     extern void rfc_release_multiplexer_channel(void *);
     u8 *p_port;
     s32 i;
 
     /* RFCOMM_TRACE_EVENT0(): group 9, event level */
-    if (rfc_cb[0x414] >= BT_TRACE_LEVEL_EVENT) fn_8007093C(0x90003, lbl_80319468);
+    if (rfc_cb[0x414] >= BT_TRACE_LEVEL_EVENT) bteLogMsg0(0x90003, lbl_80319468);
     for (i = 0, p_port = rfc_cb_ports; i < RFC_PORT_COUNT; i++, p_port += PORT_INFO_SIZE)
         if (*(void **)(p_port + PORT_MCB) == p_mcb) port_rfc_closed((struct t_port_info *)p_port, PORT_PEER_CONNECTION_FAILED);
     rfc_release_multiplexer_channel(p_mcb);
@@ -22357,12 +22357,12 @@ void PORT_CloseInd(void *p_mcb) {
 void Port_TimeOutCloseMux(void *p_mcb) {
     extern u8 lbl_803C4828[];
     extern char lbl_80319478[];
-      extern void fn_8007093C(u32, void *);
+      extern void bteLogMsg0(u32, void *);
       u8 *p_port;
     s32 i;
 
     /* RFCOMM mux close timeout: close ports on this MCB with peer-timeout reason (0x12). */
-    if (rfc_cb[0x414] >= BT_TRACE_LEVEL_EVENT) fn_8007093C(0x90003, lbl_80319478);
+    if (rfc_cb[0x414] >= BT_TRACE_LEVEL_EVENT) bteLogMsg0(0x90003, lbl_80319478);
     for (i = 0, p_port = rfc_cb_ports; i < RFC_PORT_COUNT; i++, p_port += PORT_INFO_SIZE)
         if (*(void **)(p_port + PORT_MCB) == p_mcb) port_rfc_closed((struct t_port_info *)p_port, 0x12);
 }
@@ -22393,7 +22393,7 @@ void PORT_DataInd(void *p_mcb, u8 dlci, BT_HDR *p_buf) {
     }
     if (*(u32 *)(p_port + 0x40) + p_buf->len > 0x2EE0
         || *(u16 *)(p_port + 0x38) + 1 > (s32)*(u16 *)(p_port + 0xA0)) {
-        if (lbl_803C4828[0x414] >= 4) fn_8007093C(0x90003, lbl_803194B4);
+        if (lbl_803C4828[0x414] >= 4) bteLogMsg0(0x90003, lbl_803194B4);
         GKI_freebuf(p_buf);
         RFCOMM_LineStatusReq(p_mcb, dlci, 2);
         return;
@@ -22473,7 +22473,7 @@ u32 port_rfc_send_tx_data(void *port) {
             packet = GKI_dequeue((BUFFER_Q *)(p + 0x18));
             if (packet != 0) {
                 if (lbl_803C4828[0x414] >= 4)
-                    fn_8007093C(0x90003, lbl_803194FC);
+                    bteLogMsg0(0x90003, lbl_803194FC);
 
                 *(s32 *)(p + 0x28) -= *(u16 *)((u8 *)packet + 2);
                 rfcomm_data_req(*(void **)(p + 0x6c), p[0xd], packet);
@@ -22530,7 +22530,7 @@ void port_rfc_closed(struct t_port_info *p_port, u8 reason) {
 
     if (*((u8 *)p_port + PRC_STATE) == PRC_OPENING && *((u8 *)p_port + PRC_IS_SERVER)) {
         if (rfc_cb[PRC_TRACE] >= 4)
-            fn_8007093C(0x90003, lbl_80319514);
+            bteLogMsg0(0x90003, lbl_80319514);
         rfc_port_timer_stop(p_port);
         *((u8 *)p_port + PRC_RFC_STATE) = 0;
         if (p_mcb) {
@@ -22595,7 +22595,7 @@ void port_select_mtu(void *arg0) {
         packet_size = raw_size;
         if (packet_size == 0) {
             if (lbl_803C4828[0x414] >= 2)
-                fn_8007093C(0x90001, messages);
+                bteLogMsg0(0x90001, messages);
             *(u16 *)(port + 0x12) = 0x7F;
         } else if (packet_size <= 0x69F) {
             mtu = ((0x69F / packet_size) * raw_size) - 0xA;
@@ -22631,13 +22631,13 @@ void port_release_port(void *arg0) {
     *(u32 *)(port + 0x28) = 0;
     port[2] = 0;
     if (port[0x68] == 0) {
-        extern void fn_8007093C(u32, void *);
+        extern void bteLogMsg0(u32, void *);
         extern char lbl_80319670[];
         u8 *mcb;
         u8 dlci;
         u8 zero;
         u8 *mcbDlci;
-        if (lbl_803C4828[0x414] >= 5) fn_8007093C(0x90004, lbl_80319670);
+        if (lbl_803C4828[0x414] >= 5) bteLogMsg0(0x90004, lbl_80319670);
         mcb = *(u8 **)(port + 0x6C);
         if (mcb != 0) {
             dlci = port[0xD];
@@ -22815,7 +22815,7 @@ void port_flow_control_peer(void *p_port, s32 enable, u16 num_credits) {
         }
         if (*(u32 *)(port + PFC_RX_QBYTES_OFS) > 0x1F40U || *(u16 *)(port + PFC_RX_QCOUNT_OFS) > 0x10U) {
             if (port[PFC_RX_FLOW_OFS] != 0) return;
-            if (rfc_cb[PFC_TRACE_OFS] >= 4) fn_8007093C(0x90003, lbl_80319688);
+            if (rfc_cb[PFC_TRACE_OFS] >= 4) bteLogMsg0(0x90003, lbl_80319688);
             port[PFC_RX_FLOW_OFS] = 1;
             RFCOMM_FlowReq(*(void **)(port + PORT_MCB), port[PFC_DLCI_OFS], 0);
         }
@@ -23326,7 +23326,7 @@ void rfc_mx_sm_state_idle(void *muxControlBlock, s32 event, void *eventData) {
         rfc_timer_start(muxControlBlock, 0x78);
         L2CA_ConnectRsp(mcb + 0x62, *(u8 *)eventData, *(u16 *)(mcb + 0x68), 0, 0);
         if (lbl_803C4828[0x414] >= 4)
-            fn_8007093C(0x90003, traceStrings + 0x58);
+            bteLogMsg0(0x90003, traceStrings + 0x58);
         memset(config, 0, sizeof(config));
         config[2] = 1;
         *(u16 *)(config + 4) = 0x69B;
@@ -23375,7 +23375,7 @@ void rfc_mx_sm_state_wait_conn_cnf(void *muxCb, s32 event, void *eventData) {
         } else {
             *(u8 *)((u8 *)muxCb + 0x6C) = 2;
             if (lbl_803C4828[0x414] >= 4)
-                fn_8007093C(0x90003, trace + 0x58);
+                bteLogMsg0(0x90003, trace + 0x58);
             memset(config, 0, sizeof(config));
             config[2] = 1;
             *(u16 *)(config + 4) = 0x69B;
@@ -23870,7 +23870,7 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
     extern void rfc_port_closed(void *);
     extern void rfc_send_ua();
     extern void fn_8007096C(u32, void *, u16, u16);
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern void fn_80070954(u32, void *, u16);
     u8 *port = (u8 *)p_port;
     u8 *data = (u8 *)p_data;
@@ -23898,7 +23898,7 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
         return;
     case 14:
         if (lbl_803C4828[0x414] >= 1)
-            fn_8007093C(0x90000, messages + 0xFC);
+            bteLogMsg0(0x90000, messages + 0xFC);
         GKI_freebuf(p_data);
         return;
     case 0:
@@ -23953,7 +23953,7 @@ void rfc_port_sm_orig_wait_sec_check(void *port, u16 event, void *data) {
         rfc_port_closed(port);
         return;
     case 14:
-        if (lbl_803C4828[0x414] >= 1) fn_8007093C(0x90000, messages + 0x198);
+        if (lbl_803C4828[0x414] >= 1) bteLogMsg0(0x90000, messages + 0x198);
         GKI_freebuf(data);
         return;
     case 4:
@@ -24116,7 +24116,7 @@ void rfc_process_pn(void *arg0, s32 arg1, void *arg2) {
             PORT_ParNegInd(arg0, dlci, *(u16 *)((u8 *)arg2 + 0xE), *(u8 *)((u8 *)arg2 + 0xA), *(u8 *)((u8 *)arg2 + 0x11));
         } else {
             rfc_send_dm(arg0, dlci, 0);
-            if (lbl_803C4828[0x414] >= 2) fn_8007093C(0x90001, lbl_80319DB0);
+            if (lbl_803C4828[0x414] >= 2) bteLogMsg0(0x90001, lbl_80319DB0);
         }
     } else {
         mcb = port_find_mcb_dlci_port(arg0, dlci);
@@ -25007,7 +25007,7 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
         temp_r6_3 = (*(u8 *)((u8 *)(arg0) + 0x6D));
         if ((((s32) temp_r6_3 != 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) != 0)) || (((s32) temp_r6_3 == 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) == 0)) || ((s32) (*(u8 *)((u8 *)(arg1) + 4)) == 0) || ((u16) var_r8 != 0) || ((temp_r3 = (*(u8 *)((u8 *)(arg1) + 0)), (((s32) temp_r3 == 0) == 0)) && ((temp_r3 < 2U) || (temp_r3 > 0x3DU))) || (rfc_validate_fcs(3, of.frame, fcs) == 0)) {
             if ((u8) (*(u8 *)((u8 *)(&lbl_803C4828) + 0x414)) >= 1U) {
-                fn_8007093C(0x90000, messages + 0x24);
+                bteLogMsg0(0x90000, messages + 0x24);
             }
             return 0x32;
         }
@@ -25016,7 +25016,7 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
         temp_r6_4 = (*(u8 *)((u8 *)(arg0) + 0x6D));
         if ((((s32) temp_r6_4 != 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) == 0)) || (((s32) temp_r6_4 == 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) != 0)) || ((s32) (*(u8 *)((u8 *)(arg1) + 4)) == 0) || ((u16) var_r8 != 0) || ((temp_r3_2 = (*(u8 *)((u8 *)(arg1) + 0)), (((s32) temp_r3_2 == 0) == 0)) && ((temp_r3_2 < 2U) || (temp_r3_2 > 0x3DU))) || (rfc_validate_fcs(3, of.frame, fcs) == 0)) {
             if ((u8) (*(u8 *)((u8 *)(&lbl_803C4828) + 0x414)) >= 1U) {
-                fn_8007093C(0x90000, lbl_80559090);
+                bteLogMsg0(0x90000, lbl_80559090);
             }
             return 0x32;
         }
@@ -25025,7 +25025,7 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
         temp_r6_5 = (*(u8 *)((u8 *)(arg0) + 0x6D));
         if ((((s32) temp_r6_5 != 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) == 0)) || (((s32) temp_r6_5 == 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) != 0)) || ((u16) var_r8 != 0) || ((temp_r3_3 = (*(u8 *)((u8 *)(arg1) + 0)), (((s32) temp_r3_3 == 0) == 0)) && ((temp_r3_3 < 2U) || (temp_r3_3 > 0x3DU))) || (rfc_validate_fcs(3, of.frame, fcs) == 0)) {
             if ((u8) (*(u8 *)((u8 *)(&lbl_803C4828) + 0x414)) >= 1U) {
-                fn_8007093C(0x90000, lbl_80559098);
+                bteLogMsg0(0x90000, lbl_80559098);
             }
             return 0x32;
         }
@@ -25034,7 +25034,7 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
         temp_r6_6 = (*(u8 *)((u8 *)(arg0) + 0x6D));
         if ((((s32) temp_r6_6 != 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) != 0)) || (((s32) temp_r6_6 == 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) == 0)) || ((s32) (*(u8 *)((u8 *)(arg1) + 4)) == 0) || ((u16) var_r8 != 0) || ((temp_r3_4 = (*(u8 *)((u8 *)(arg1) + 0)), (((s32) temp_r3_4 == 0) == 0)) && ((temp_r3_4 < 2U) || (temp_r3_4 > 0x3DU))) || (rfc_validate_fcs(3, of.frame, fcs) == 0)) {
             if ((u8) (*(u8 *)((u8 *)(&lbl_803C4828) + 0x414)) >= 1U) {
-                fn_8007093C(0x90000, messages + 0x30);
+                bteLogMsg0(0x90000, messages + 0x30);
             }
             return 0x32;
         }
@@ -25043,20 +25043,20 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
         temp_r3_5 = (*(u8 *)((u8 *)(arg1) + 0));
         if (((s32) temp_r3_5 != 0) && ((temp_r3_5 < 2U) || (temp_r3_5 > 0x3DU))) {
             if ((u8) (*(u8 *)((u8 *)(&lbl_803C4828) + 0x414)) >= 1U) {
-                fn_8007093C(0x90000, messages + 0x3C);
+                bteLogMsg0(0x90000, messages + 0x3C);
             }
             return 0x32;
         }
         if (rfc_validate_fcs(2, of.frame, fcs) == 0) {
             if ((u8) (*(u8 *)((u8 *)(&lbl_803C4828) + 0x414)) >= 1U) {
-                fn_8007093C(0x90000, messages + 0x54);
+                bteLogMsg0(0x90000, messages + 0x54);
             }
             return 0x32;
         }
         temp_r3_6 = (*(u8 *)((u8 *)(arg0) + 0x6D));
         if ((((s32) temp_r3_6 != 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) != 0)) || (((s32) temp_r3_6 == 0) && ((s32) (*(u8 *)((u8 *)(arg1) + 2)) == 0))) {
             if ((u8) (*(u8 *)((u8 *)(&lbl_803C4828) + 0x414)) >= 1U) {
-                fn_8007093C(0x90000, messages + 0x64);
+                bteLogMsg0(0x90000, messages + 0x64);
             }
             return 4;
         }
@@ -25154,7 +25154,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
     }
     if (length != len) {
         if (rfc_cb_trace_level >= 1)
-            fn_8007093C(0x90000, messages + 0x98);
+            bteLogMsg0(0x90000, messages + 0x98);
         GKI_freebuf(p_buf);
         return;
     }
@@ -25173,7 +25173,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
                 (p_rx_frame->dlci && (p_rx_frame->dlci < 2 || p_rx_frame->dlci > RFCOMM_MAX_DLCI)) ||
                 p_rx_frame->u.pn.mtu < RFCOMM_MIN_MTU || p_rx_frame->u.pn.mtu > RFCOMM_MAX_MTU) {
                 if (rfc_cb_trace_level >= 1)
-                    fn_8007093C(0x90000, messages + 0xA8);
+                    bteLogMsg0(0x90000, messages + 0xA8);
                 break;
             }
             GKI_freebuf(p_buf);
@@ -25218,7 +25218,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
             p_rx_frame->dlci = dlci;
             if (!ea || !cr || !dlci || (dlci && (dlci < 2 || dlci > RFCOMM_MAX_DLCI))) {
                 if (rfc_cb_trace_level >= 1)
-                    fn_8007093C(0x90000, messages + 0xB8);
+                    bteLogMsg0(0x90000, messages + 0xB8);
                 break;
             }
         }
@@ -25253,7 +25253,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
                 p_rx_frame->dlci = dlci;
                 if (!ea || !cr || !dlci || (dlci && (dlci < 2 || dlci > RFCOMM_MAX_DLCI))) {
                     if (rfc_cb_trace_level >= 1)
-                        fn_8007093C(0x90000, messages + 0xC8);
+                        bteLogMsg0(0x90000, messages + 0xC8);
                     break;
                 }
             }
@@ -25285,7 +25285,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
                 p_rx_frame->u.rls.line_status = p_data[1] & ~RFCOMM_RLS_ERROR;
                 if (!ea || !cr || !dlci || (dlci && (dlci < 2 || dlci > RFCOMM_MAX_DLCI))) {
                     if (rfc_cb_trace_level >= 1)
-                        fn_8007093C(0x90000, messages + 0xC8);
+                        bteLogMsg0(0x90000, messages + 0xC8);
                     break;
                 }
             }
@@ -25357,7 +25357,7 @@ void *rfc_alloc_multiplexer_channel(u8 *addr, s8 is_initiator) {
         peer_addr = lbl_803C4828 + i * 0x78 + 0x3FE;
         if (lbl_803C4828[i * 0x78 + 0x408] != 0 &&
             memcmp(peer_addr, addr, 6) == 0) {
-            if (lbl_803C4828[0x414] >= 4) fn_8007093C(0x90003, lbl_80319EB0);
+            if (lbl_803C4828[0x414] >= 4) bteLogMsg0(0x90003, lbl_80319EB0);
             existing = (lbl_803C4828 + 0x39C) + i * 0x78;
             fn_80070F90(existing);
             return existing;
@@ -25389,7 +25389,7 @@ void rfc_release_multiplexer_channel(void *p_mcb) {
     void *p_buf;
 
     if (lbl_803C4828[0x414] >= 4)
-        fn_8007093C(0x90003, lbl_80319EB0);
+        bteLogMsg0(0x90003, lbl_80319EB0);
 
     fn_80070F90(mcb);
 
@@ -25412,7 +25412,7 @@ void rfc_timer_start(void *p_mcb, u16 timeout) {
 void rfc_timer_stop(void *p_mcb) {
     /* Stop the RFCOMM multiplexer control block timer, logging when trace level >= 4. */
     if (lbl_803C4828[0x414] >= 4) {
-        fn_8007093C(0x90003, lbl_80319EB0);
+        bteLogMsg0(0x90003, lbl_80319EB0);
     }
     fn_80070F90(p_mcb);
 }
@@ -25432,7 +25432,7 @@ extern char lbl_80319F04[];
 void rfc_port_timer_stop(void *port) {
     /* Stop the RFCOMM port's timer, logging the trace event when enabled. */
     if (lbl_803C4828[0x414] >= 4) {
-        fn_8007093C(0x90003, lbl_80319F04);
+        bteLogMsg0(0x90003, lbl_80319F04);
     }
     fn_80070F90((u8 *)port + 0x70);
 }
@@ -25503,8 +25503,8 @@ void rfc_port_closed(void *arg0) {
     register unsigned char *port = arg0;
 
     mcb = *(unsigned char **)(port + 0x6C);
-    if (lbl_803C4828[0x414] >= 5) fn_8007093C(0x90004, messages + 0x68);
-    if (lbl_803C4828[0x414] >= 4) fn_8007093C(0x90003, messages + 0x54);
+    if (lbl_803C4828[0x414] >= 5) bteLogMsg0(0x90004, messages + 0x68);
+    if (lbl_803C4828[0x414] >= 4) bteLogMsg0(0x90003, messages + 0x54);
     fn_80070F90(port + 0x70);
     port[0x68] = 0;
     if (mcb != 0) {
@@ -26433,7 +26433,7 @@ void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len) {
     ccb->num_handles += cur_handles;
     if (ccb->num_handles == 0) {
         if (btcb[0x4630] >= 2)
-            fn_8007093C(0xA0001, lbl_8031A050);
+            bteLogMsg0(0xA0001, lbl_8031A050);
         sdp_disconnect((tCONN_CB *)p_ccb, 0xFFF0);
         return;
     }
@@ -26724,7 +26724,7 @@ UINT8 *save_attr_seq(tCONN_CB *p_ccb, UINT8 *p, UINT8 *p_msg_end) {
     pRec = add_record(*(void **)((u8 *)p_ccb + 0x410), (u8 *)p_ccb + 2);
     if (pRec == NULL) {
         if (btcb[0x4630] >= 2)
-            fn_8007093C(0xA0001, logBase + 0x98);
+            bteLogMsg0(0xA0001, logBase + 0x98);
         return NULL;
     }
 
@@ -26744,7 +26744,7 @@ UINT8 *save_attr_seq(tCONN_CB *p_ccb, UINT8 *p, UINT8 *p_msg_end) {
         p = add_attr(p, *(tSDP_DISCOVERY_DB **)((u8 *)p_ccb + 0x410), pRec, attrId, NULL, 0);
         if (p == NULL) {
             if (btcb[0x4630] >= 2)
-                fn_8007093C(0xA0001, logBase + 0x98);
+                bteLogMsg0(0xA0001, logBase + 0x98);
             return NULL;
         }
     }
@@ -26844,7 +26844,7 @@ UINT8 *add_attr(UINT8 *p, tSDP_DISCOVERY_DB *p_db, tSDP_DISC_REC *p_rec, UINT16 
                 p_end = p + attr_len;
                 if (nest_level >= MAX_NEST_LEVELS) {
                     if (sdp_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-                        fn_8007093C(0xA0000, p_trace_str + 0xD8);
+                        bteLogMsg0(0xA0000, p_trace_str + 0xD8);
                     return p_end;
                 }
                 p = add_attr(p, p_db, p_rec, ATTR_ID_PROTOCOL_DESC_LIST, p_attr, nest_level + 1);
@@ -26911,7 +26911,7 @@ UINT8 *add_attr(UINT8 *p, tSDP_DISCOVERY_DB *p_db, tSDP_DISC_REC *p_rec, UINT16 
         p_end = p + attr_len;
         if (nest_level >= MAX_NEST_LEVELS) {
             if (sdp_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
-                fn_8007093C(0xA0000, p_trace_str + 0xD8);
+                bteLogMsg0(0xA0000, p_trace_str + 0xD8);
             return p_end;
         }
         if (is_additional_list != 0 || attr_id == ATTR_ID_ADDITION_PROTO_DESC_LISTS)
@@ -26980,12 +26980,12 @@ void sdp_init(void) {
     *(u16 *)(cb + 0x462E) = 0x15;
     if (!BTM_SetSecurityLevel(0, log + 0, 0, 0, 1, 0, 0)) {
         if (cb[0x4630] >= 1)
-            fn_8007093C(0xA0000, log + 0x14);
+            bteLogMsg0(0xA0000, log + 0x14);
         return;
     }
     if (!BTM_SetSecurityLevel(1, log + 0, 0, 0, 1, 0, 0)) {
         if (cb[0x4630] >= 1)
-            fn_8007093C(0xA0000, log + 0x38);
+            bteLogMsg0(0xA0000, log + 0x38);
         return;
     }
     cb[0x4630] = zero;
@@ -27000,7 +27000,7 @@ void sdp_init(void) {
     *(u32 *)(cb + 0x4624) = (u32)sdp_data_ind;
     *(u32 *)(cb + 0x4628) = zero;
     if (!(u8)L2CA_Register(1, (tL2CAP_APPL_INFO *)reg_info) && cb[0x4630] >= 1)
-        fn_8007093C(0xA0000, log + 0x60);
+        bteLogMsg0(0xA0000, log + 0x60);
 }
 
 /* Handle an inbound SDP L2CAP connection indication: allocate/configure a CCB and accept the channel. */
@@ -27213,12 +27213,12 @@ tCONN_CB *sdp_conn_originate(UINT8 *p_bd_addr) {
     p_ccb = sdpu_allocate_ccb();
     if (p_ccb == NULL) {
         if (btcb[0x4630] >= 2)
-            fn_8007093C(0xA0001, log + 0x28C);
+            bteLogMsg0(0xA0001, log + 0x28C);
         return NULL;
     }
 
     if (btcb[0x4630] >= 4)
-        fn_8007093C(0xA0003, log + 0x2A8);
+        bteLogMsg0(0xA0003, log + 0x2A8);
 
     ((UINT8 *)p_ccb)[1] |= 1;
     memcpy((UINT8 *)p_ccb + 2, p_bd_addr, 6);
@@ -27230,7 +27230,7 @@ tCONN_CB *sdp_conn_originate(UINT8 *p_bd_addr) {
     }
 
     if (btcb[0x4630] >= 2)
-        fn_8007093C(0xA0001, log + 0x2C0);
+        bteLogMsg0(0xA0001, log + 0x2C0);
     sdp_deactivate_ccb(p_ccb);
     return NULL;
 }
@@ -27391,7 +27391,7 @@ void sdp_server_handle_client_req(tCONN_CB *p_ccb, BT_HDR *p_msg) {
 
     if ((p_buf = (BT_HDR *)GKI_getpoolbuf(2)) == NULL) {
         if (btcb[0x4630] >= 1)
-            fn_8007093C(0xA0000, lbl_8031A50C);
+            bteLogMsg0(0xA0000, lbl_8031A50C);
         return;
     }
     p_buf->offset = 9;
@@ -27504,7 +27504,7 @@ build_response:
     buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (buf == NULL) {
         if (btcb[0x4630] >= 1) {
-            fn_8007093C(0xA0000, lbl_8031A50C);
+            bteLogMsg0(0xA0000, lbl_8031A50C);
         }
         return;
     }
@@ -27646,7 +27646,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
     p_buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {
         if (btcb[0x4630] >= 1)
-            fn_8007093C(0xA0000, lbl_8031A50C);
+            bteLogMsg0(0xA0000, lbl_8031A50C);
         return;
     }
 
@@ -27809,7 +27809,7 @@ void sdpu_build_n_send_error(tCONN_CB *p_ccb, UINT16 trans_num, UINT16 error_cod
     p_buf = (UINT8 *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {
         if (btcb[0x4630] >= 1)
-            fn_8007093C(0xA0000, lbl_8031A5A4);
+            bteLogMsg0(0xA0000, lbl_8031A5A4);
         return;
     }
 

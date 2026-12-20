@@ -397,7 +397,7 @@ typedef struct {
 #define UUSB_CB_DEFINED_EARLY 1
 extern u8 btmControlBlock[];
 extern char lbl_80316464[];
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern s32 btsnd_hcic_link_key_neg_reply_800843D8(u8 *);
 extern BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda);
 static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
@@ -521,7 +521,7 @@ extern u8 l2cbControlBlock[];
    address and byte 0 is its first field, l2cb.l2cap_trace_level. The stack's
    L2CAP_TRACE_* macros compare it with bt_types.h's BT_TRACE_LEVEL_* values
    (1 error, 2 warning, 3 API, 4 event) and hand the message to the LogMsg_N()
-   trace functions (fn_8007093C/_954/_96C/_984/_9CC take the number of
+   trace functions (bteLogMsg0/_954/_96C/_984/_9CC take the number of
    parameters to print, plus the trace code TRACE_CTRL_GENERAL |
    TRACE_LAYER_L2CAP | TRACE_ORG_STACK | TRACE_TYPE_*). */
 #define l2cb_trace_level l2cbControlBlock[0]
@@ -1697,7 +1697,7 @@ extern void fn_80070844(void *p_msg);
 extern void initBteProfiles(void);
 
 
-extern void fn_8007093C(u32 trace_set_mask, void *fmt_str);
+extern void bteLogMsg0(u32 trace_set_mask, void *fmt_str);
 
 
 extern void fn_80070954(u32 trace_set_mask, void *fmt_str, u16 param);
@@ -3452,7 +3452,7 @@ void btm_sec_pin_code_request_timeout(void) {
     u8 *btmCb = btmControlBlock;
 
     if (btmCb[0x27C0] >= 4) {
-        fn_8007093C(0xD0003, lbl_80317008);
+        bteLogMsg0(0xD0003, lbl_80317008);
     }
     *(u32 *)(btmCb + 0x194C) = 0;
     memset(btmControlBlock + 0x1954, 0xFF, 6);
@@ -3528,7 +3528,7 @@ count_done:
         if (dev->sec_req & BTM_SEC_BOND) {
             /* a PIN was already supplied by the user: send it to the controller */
             if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT) {
-                fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7FC);
+                bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7FC);
             }
             btsnd_hcic_pin_code_req_reply(p_bda, cb[0x197F], cb + 0x1980); /* pin_code_len, pin_code */
             if (btm_cb_mode_changed != 0) {
@@ -3615,7 +3615,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
         p_lcb = l2cu_allocate_lcb(dev->bd_addr);
         if (p_lcb == NULL) {
             if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-                fn_8007093C(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, messages + 0x8EC); /* "L2CAP - no LCB for L2CA_conn_req" */
+                bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, messages + 0x8EC); /* "L2CAP - no LCB for L2CA_conn_req" */
             return BTM_NO_RESOURCES;
         }
         if (!l2cu_create_conn(p_lcb))
@@ -3628,7 +3628,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
     if (!(dev->sec_flags & BTM_SEC_NAME_KNOWN) && dev->hci_handle != BTM_SEC_INVALID_HANDLE) {
         u8 started;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x910); /* "Security Manager: Start get name" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x910); /* "Security Manager: Start get name" */
         saved_state = dev->sec_state;
         dev->sec_state = BTM_SEC_STATE_GETTING_NAME;
         if (btm_initiate_rem_name(dev->bd_addr, 0, 2, 0x1E, 0) != BTM_CMD_STARTED) {
@@ -3652,7 +3652,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
             || (!dev->is_originator && (dev->sec_req & BTM_SEC_IN_AUTHENTICATE)))
         && dev->hci_handle != BTM_SEC_INVALID_HANDLE) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x934); /* "Security Manager: Start authentication" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x934); /* "Security Manager: Start authentication" */
         dev->sec_state = BTM_SEC_STATE_AUTHENTICATING;
         if (!btsnd_hcic_auth_request(dev->hci_handle))
             return BTM_NO_RESOURCES;
@@ -3667,7 +3667,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
         && dev->hci_handle != BTM_SEC_INVALID_HANDLE) {
         u8 started;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-            fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x95C); /* "Security Manager: Start encryption" */
+            bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x95C); /* "Security Manager: Start encryption" */
         if (!btsnd_hcic_set_conn_encrypt(dev->hci_handle, TRUE)) {
             started = FALSE;
         } else {
@@ -3701,7 +3701,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
                this build's BTM_SEC_MAX_SERVICES is 46, two mask words. */
             if (service_id < 0x2E && !((1 << (service_id & 0x1F)) & dev->trusted_mask[service_id >> 5])) {
                 if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-                    fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x980); /* "Security Manager: Start authorization" */
+                    bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x980); /* "Security Manager: Start authorization" */
                 return btm_sec_start_authorization((u8 *)dev);
             }
         }
@@ -3716,7 +3716,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
             TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x9A8, /* "Security Manager: trusted:0x%04x%04x" */
             dev->trusted_mask[1], dev->trusted_mask[0]);
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-        fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x9D0); /* "Security Manager: access granted" */
+        bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x9D0); /* "Security Manager: access granted" */
     return BTM_SUCCESS;
 }
 
@@ -3759,12 +3759,12 @@ u8 btm_sec_start_authorization(u8 *devRec) {
 /* Retry the security procedure for the collided device after a collision timeout. */
 void btm_sec_collision_timeout(void) {
     extern u8 btm_sec_execute_procedure(void *);
-    extern void fn_8007093C(u32, void *);
+    extern void bteLogMsg0(u32, void *);
     extern char lbl_80317264[];
     u8 status;
 
     if (btmControlBlock[0x27C0] >= 4) {
-        fn_8007093C(0xD0003, lbl_80317264);
+        bteLogMsg0(0xD0003, lbl_80317264);
     }
 
     *(u32 *)(btmControlBlock + 0x196C) = 0;
@@ -4543,7 +4543,7 @@ extern void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 
 
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern char lbl_80319174[];
 extern void l2cu_send_peer_info_rsp(void *p_lcb, s32 id, u16 info_type);
 

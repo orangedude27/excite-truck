@@ -397,7 +397,7 @@ typedef struct {
 #define UUSB_CB_DEFINED_EARLY 1
 extern u8 btmControlBlock[];
 extern char lbl_80316464[];
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern s32 btsnd_hcic_link_key_neg_reply_800843D8(u8 *);
 extern BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda);
 static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
@@ -521,7 +521,7 @@ extern u8 l2cbControlBlock[];
    address and byte 0 is its first field, l2cb.l2cap_trace_level. The stack's
    L2CAP_TRACE_* macros compare it with bt_types.h's BT_TRACE_LEVEL_* values
    (1 error, 2 warning, 3 API, 4 event) and hand the message to the LogMsg_N()
-   trace functions (fn_8007093C/_954/_96C/_984/_9CC take the number of
+   trace functions (bteLogMsg0/_954/_96C/_984/_9CC take the number of
    parameters to print, plus the trace code TRACE_CTRL_GENERAL |
    TRACE_LAYER_L2CAP | TRACE_ORG_STACK | TRACE_TYPE_*). */
 #define l2cb_trace_level l2cbControlBlock[0]
@@ -1697,7 +1697,7 @@ extern void fn_80070844(void *p_msg);
 extern void initBteProfiles(void);
 
 
-extern void fn_8007093C(u32 trace_set_mask, void *fmt_str);
+extern void bteLogMsg0(u32 trace_set_mask, void *fmt_str);
 
 
 extern void fn_80070954(u32 trace_set_mask, void *fmt_str, u16 param);
@@ -2317,7 +2317,7 @@ tBTM_STATUS BTM_VendorSpecificCommand(UINT16 opcode, UINT8 param_len, UINT8 *p_p
     btmCb = btmControlBlock;
     if (btmCb[0x650] != 0) {
         if (btmCb[0x27C0] >= 4) {
-            fn_8007093C(0xD0003, lbl_8031619C);
+            bteLogMsg0(0xD0003, lbl_8031619C);
         }
         return 2;
     }
@@ -2383,7 +2383,7 @@ void btm_vendor_specific_evt(UINT8 *p, UINT8 evt_len) {
     u8 *btm = btmControlBlock;
     void (*p_vend_spec_cb)(UINT8, UINT8 *);
     if (vsb_lmp_subversion(btm) != 0x12 && btm[0x27C0] >= BTM_TRACE_LEVEL_EVENT) {
-        fn_8007093C(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_803161E0);
+        bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_803161E0);
     }
     p_vend_spec_cb = vsb_p_vend_spec_cb(btm);
     vsb_p_vsc_cback(btm) = 0;
@@ -3851,7 +3851,7 @@ extern void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 
 
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
-extern void fn_8007093C(u32, void *);
+extern void bteLogMsg0(u32, void *);
 extern char lbl_80319174[];
 extern void l2cu_send_peer_info_rsp(void *p_lcb, s32 id, u16 info_type);
 
