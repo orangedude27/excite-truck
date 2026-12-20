@@ -3,7 +3,7 @@
 
 extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
-extern void *lbl_8055F3D4;
+extern void *timesScreenCtx;
 extern float lbl_80558DC0[];
 extern void *memset(void *, int, int);
 extern char *getCurrentIdentSlot(void *);
@@ -44,11 +44,11 @@ struct SeqObj {
 };
 static inline int SeqNextHasItem(void) {
     int i, off, n;
-    n = *(int *)((char *)lbl_8055F3D4 + 0x10) + 1;
+    n = *(int *)((char *)timesScreenCtx + 0x10) + 1;
     for (i = 0, off = 0; i < 3; i++, off += 4) {
-        SeqObj *o = *(SeqObj **)((char *)lbl_8055F3D4 + off + 4);
+        SeqObj *o = *(SeqObj **)((char *)timesScreenCtx + off + 4);
         if (n < o->vC()) {
-            o = *(SeqObj **)((char *)lbl_8055F3D4 + off + 4);
+            o = *(SeqObj **)((char *)timesScreenCtx + off + 4);
             if (o->get(n)->test() != 0) return 1;
         }
     }
@@ -112,7 +112,7 @@ void fn_8025E034(void)
         unloadModeResources();
         loadModeResourcesThunk(0x130);
     }
-    lbl_8055F3D4 = &ctx;
+    timesScreenCtx = &ctx;
     {
         int i;
         for (i = 0; i < 3; i++)
@@ -176,7 +176,7 @@ void fn_8025E034(void)
         unloadModeResources();
         loadModeResourcesThunk(old);
     }
-    lbl_8055F3D4 = 0;
+    timesScreenCtx = 0;
     {
         int i;
         for (i = 0; i < 6; i++) {
@@ -381,11 +381,11 @@ extern "C" int nextTimesScreenEvent(void) {
         }
         static int seqNextHasItem(void) {
             int off, i, n;
-            n = *(int *)((char *)lbl_8055F3D4 + 0x10) + 1;
+            n = *(int *)((char *)timesScreenCtx + 0x10) + 1;
             for (i = 0, off = 0; i < 3; i++, off += 4) {
-                SeqObj *o = *(SeqObj **)((char *)lbl_8055F3D4 + off + 4);
+                SeqObj *o = *(SeqObj **)((char *)timesScreenCtx + off + 4);
                 if (n < o->vC()) {
-                    o = *(SeqObj **)((char *)lbl_8055F3D4 + off + 4);
+                    o = *(SeqObj **)((char *)timesScreenCtx + off + 4);
                     if (o->get(n)->test() != 0) return 1;
                 }
             }
@@ -394,11 +394,11 @@ extern "C" int nextTimesScreenEvent(void) {
     };
 
     if (DbgCtx::seqNextHasItem()) {
-        *(int *)((char *)lbl_8055F3D4 + 0x10) = *(int *)((char *)lbl_8055F3D4 + 0x10) + 1;
-        DbgCtx::populate(lbl_8055F3D4);
+        *(int *)((char *)timesScreenCtx + 0x10) = *(int *)((char *)timesScreenCtx + 0x10) + 1;
+        DbgCtx::populate(timesScreenCtx);
         {
             int e, g;
-            char *r17 = (char *)lbl_8055F3D4;
+            char *r17 = (char *)timesScreenCtx;
             int a;
             for (g = 0; g < 5; g++) {
                 a = g + 1;
@@ -448,12 +448,12 @@ extern "C" int fn_8025ECBC(void)
   char c;
   int temp;
   int temp2;
-  temp = *((int *) (((char *) lbl_8055F3D4) + 0x10));
+  temp = *((int *) (((char *) timesScreenCtx) + 0x10));
   if (temp > 0)
   {
     char *dest1;
-    *((int *) (((char *) lbl_8055F3D4) + 0x10)) -= 1;
-    base = (char *) lbl_8055F3D4;
+    *((int *) (((char *) timesScreenCtx) + 0x10)) -= 1;
+    base = (char *) timesScreenCtx;
     memset(base + 0x18, 0, 0xD8);
     memset(base + 0xF0, 0, 0x210);
     p = base;
@@ -663,7 +663,7 @@ extern "C" int fn_8025ECBC(void)
 
     }
     {
-      char *r17 = (char *) lbl_8055F3D4;
+      char *r17 = (char *) timesScreenCtx;
       int g;
       
       int a;
@@ -694,7 +694,7 @@ extern "C" int fn_8025ECBC(void)
 #pragma cplusplus reset
 extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
-extern void *lbl_8055F3D4;
+extern void *timesScreenCtx;
 typedef int (*CountFn)(void *);
 typedef void *(*GetFn)(void *, int);
 typedef int (*TestFn)(void *);
@@ -709,7 +709,7 @@ typedef int (*TestFn)(void *);
 /* Refreshes the times screen, hiding row groups without usable sequence entries and showing only the selected time pane per event row. */ extern "C" void refreshTimesScreenPanes(void) {
 #define UIHideGroup hideActiveWindowGroup
 #define UIShowGroup showActiveWindowGroup
-#define dbgCtx lbl_8055F3D4
+#define dbgCtx timesScreenCtx
 #define SEQ_LIST_COUNT 3
 #define UI_GROUP_ROW_NAME 0x10
 #define UI_GROUP_ROW_SELECT 0x1A
