@@ -2550,7 +2550,7 @@ extern "C" s32 lbl_8055E258;
 extern "C" s32 lbl_80559ED0;
 extern "C" s32 lbl_80559ED4;
 extern "C" s32 lbl_80559ED8;
-extern "C" s32 lbl_80559EDC;
+extern "C" s32 targetModelTexture;
 extern "C" s32 lbl_80559ECC;
 extern "C" s32 targetModelHandle;
 extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
@@ -2614,8 +2614,8 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
             struct ItemDeleter {
                 static inline void destroy(char *item) {
                     if (--lbl_8055E258 == 0) {
-                        releaseTextureRef(lbl_80559EDC);
-                        lbl_80559EDC = -1;
+                        releaseTextureRef(targetModelTexture);
+                        targetModelTexture = -1;
                         MRModel_ReleaseModel(lbl_80559ED4);
                         MRModel_ReleaseModel(lbl_80559ED8);
                         MRModel_ReleaseModel(lbl_80559ECC);
@@ -2698,7 +2698,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
 }
 #pragma pop
 
-extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, lbl_80559EDC, lbl_80559ECC, targetModelHandle;
+extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, targetModelTexture, lbl_80559ECC, targetModelHandle;
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
@@ -2708,8 +2708,8 @@ extern "C" void MRModel_ReleaseModel(s32);
 /* destructor body of an item in the 0x14 array; last one releases shared resources */
 static inline void DestroyItem8014E9C4(char *item) {
     if (--lbl_8055E258 == 0) {
-        releaseTextureRef(lbl_80559EDC);
-        lbl_80559EDC = -1;
+        releaseTextureRef(targetModelTexture);
+        targetModelTexture = -1;
         MRModel_ReleaseModel(lbl_80559ED4);
         MRModel_ReleaseModel(lbl_80559ED8);
         MRModel_ReleaseModel(lbl_80559ECC);
@@ -2925,7 +2925,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern s32 lbl_80559ED0;
     extern s32 lbl_80559ED4;
     extern s32 lbl_80559ED8;
-    extern s32 lbl_80559EDC;
+    extern s32 targetModelTexture;
     struct Helper {
         static inline void overrideTex(u8 *model, const u8 *tex) {
             void *res = MRModel_LoadModel(model);
@@ -3086,7 +3086,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         lbl_80559ECC = mrModelCreateFromPath(m3, 0, 0);
         lbl_80559ED4 = mrModelCreateFromPath(strings + 0xC00, 0, 0);
         lbl_80559ED8 = mrModelCreateFromPath(strings + 0xC18, 0, 0);
-        lbl_80559EDC = RegisterTextureByName(strings + 0xC28, 0);
+        targetModelTexture = RegisterTextureByName(strings + 0xC28, 0);
     }
     {
         Vec2 sum;
@@ -3948,7 +3948,7 @@ extern double cos(double), sin(double), fn_8002EFB4(double,double);
 extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
-extern s32 lbl_80559EDC, targetModelHandle;
+extern s32 targetModelTexture, targetModelHandle;
 extern f32 lbl_80561638,lbl_8056163C,sOneScale,lbl_805616FC,lbl_80561700;
 extern f64 lbl_805616A0,lbl_80561708;
 #pragma push
@@ -4033,7 +4033,7 @@ void drawTargetModelInstances(void *arg0, s32 arg1, s32 arg2) {
     b[8] = c;
 
     if (arg1 != 0) {
-        MRModel_SubmitInstanceWithTexture(*r29, r30, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*r29, r30, targetModelTexture);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, r30);
     }
@@ -4045,7 +4045,7 @@ void drawTargetModelInstances(void *arg0, s32 arg1, s32 arg2) {
     }
 
     if (arg1 != 0) {
-        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, targetModelTexture);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, a);
     }
@@ -4114,13 +4114,13 @@ void drawTargetModelInstances(void *arg0, s32 arg1, s32 arg2) {
     }
 
     if (arg1 != 0) {
-        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, b, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, b, targetModelTexture);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, b);
     }
 
     if (arg1 != 0) {
-        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, targetModelTexture);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, a);
     }
@@ -4183,13 +4183,13 @@ void drawTargetModelInstances(void *arg0, s32 arg1, s32 arg2) {
     }
 
     if (arg1 != 0) {
-        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, b, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, b, targetModelTexture);
     } else {
         MRModel_SetInstanceTransform(*(s32 *)r29, b);
     }
 
     if (arg1 != 0) {
-        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, lbl_80559EDC);
+        MRModel_SubmitInstanceWithTexture(*(s32 *)r29, a, targetModelTexture);
         return;
     }
     MRModel_SetInstanceTransform(*(s32 *)r29, a);
