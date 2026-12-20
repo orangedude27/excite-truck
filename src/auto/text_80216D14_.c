@@ -849,7 +849,7 @@ first_test:
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Move a menu screen's selection to the nearest eligible item in one direction
- * (the four arrow helpers fn_802180B0..moveMenuSelectionUp call it with the axis and
+ * (the four arrow helpers moveMenuSelectionLeft..moveMenuSelectionUp call it with the axis and
  * direction: axis != 0 means horizontal, direction != 0 means backwards).  An
  * item is eligible when it is shown (byte +0x1A, or still fading in -- its fade
  * at +0x20 is at least uiMenuZero) and enabled (byte +0x1B); candidates closer
@@ -949,7 +949,7 @@ loop_test:
 #pragma pop
 /* Move the menu selection to the neighbouring item on the left (MoveSelectionLeft):
  * ask moveMenuSelection to pick the next X-axis candidate in that direction. */
-void fn_802180B0(void *screen) { moveMenuSelection(screen, 1, 0); }
+void moveMenuSelectionLeft(void *screen) { moveMenuSelection(screen, 1, 0); }
 
 /* Move the menu selection to the neighbouring item on the right: ask
  * moveMenuSelection to pick the next X-axis candidate in that direction. */
