@@ -48,7 +48,7 @@ extern float lbl_80563C00;
 extern float lbl_80563BF0;
 extern float lbl_80563BF8, lbl_80563C18, lbl_80563C1C;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
-extern int fn_8022AA84(int);
+extern int getUIStyleAlign(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
 extern int creditsAdvanceRequested(void);
 extern void suppressUiKeySound(void);
@@ -1014,7 +1014,7 @@ typedef struct FireText {
     hidden = (box[6] - box[4]) - (box[2] - box[0]); /* the width of the characters still hidden */
     x = (float)item->x;
     {
-        int align = fn_8022AA84(item->fontId); /* the text object's alignment flags */
+        int align = getUIStyleAlign(item->fontId); /* the text object's alignment flags */
         if (align & 2) {                       /* right aligned */
             x = x - hidden;
         } else if (align & 4) {                /* centred */

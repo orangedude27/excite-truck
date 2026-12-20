@@ -315,7 +315,7 @@ void UIStyle_release(int arg0) {
 extern void *UIStyle_get();   /* the 0x74-byte style record for the given index (gUIStyleRecords + index * 0x74) */
 #define UI_STYLE_ALIGN 0x38 /* byte offset of the align field in a UIStyle record */
 
-int fn_8022AA84(int styleIndex) {
+int getUIStyleAlign(int styleIndex) {
     /* Return the alignment flags (UI_HALIGN_* | UI_VALIGN_*) of the UI text style at styleIndex. */
     return *(int *)((char *)UIStyle_get(styleIndex) + UI_STYLE_ALIGN);
 }

@@ -57,7 +57,7 @@ extern f32 lbl_805634C8;
 
 extern "C" s32 UIStyle_getPadding(s32, s32, s32);
 extern "C" f32 UIStyle_getTextWidth(void *, char *);
-extern "C" s32 fn_8022AA84(s32);
+extern "C" s32 getUIStyleAlign(s32);
 extern "C" s32 fn_80211660(s32);
 extern "C" f32 lbl_80563508;
 extern "C" f32 lbl_8056350C;
@@ -3742,7 +3742,7 @@ extern "C" void paintValueRows(u8 *self) {
     originY = originY - (f32)textPad;
     arrow0X = (arrow1X - getPictureWidth(row0Art, row0Style)) - slide0;
     arrow1X += slide1;
-    s32 alignFlags = fn_8022AA84(*(s32 *)(self + 0x268));
+    s32 alignFlags = getUIStyleAlign(*(s32 *)(self + 0x268));
     if (alignFlags & 4) {
         f32 halfHeight = rowHeight * floatHalf;
         arrow0X -= halfHeight;
