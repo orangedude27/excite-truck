@@ -140,7 +140,7 @@ extern int fn_80278358(void);
 extern void queueMoviePlayback(char *);
 extern void fn_802787E4(void);
 extern void fn_8027888C(int);
-extern void fn_80278894(int);
+extern void setCscriptDemoActive(int);
 extern void setMoviePlayStartTick(float);
 extern void setCscriptMovieEndTick(float);
 extern int getPlaybackRangeSeconds(float *, float *);
@@ -558,7 +558,7 @@ void fn_80008F98(void)
   p27 = lbl_802FB8F0;
   Abend_Log((void *) (0x1B0 + p27));
   fn_80176A00(1);
-  fn_80278894(1);
+  setCscriptDemoActive(1);
   var_r26 = 0;
   __AXDSPInitCallback_801769E0();
   restartPhysicsFade();
@@ -718,11 +718,11 @@ void fn_80008F98(void)
           break;
 
         case 0x74:
-          fn_80278894(0);
+          setCscriptDemoActive(0);
           break;
 
         case 0x54:
-          fn_80278894(1);
+          setCscriptDemoActive(1);
           break;
 
         case 0x121:
@@ -770,7 +770,7 @@ void fn_80008F98(void)
     }
   }
 
-  fn_80278894(0);
+  setCscriptDemoActive(0);
 }
 #pragma pop
 

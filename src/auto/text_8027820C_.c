@@ -376,7 +376,7 @@ void fn_8027888C(char playFlag) {
 #undef sPlayFlag
 }
 
-void fn_80278894(char demoActive) {
+void setCscriptDemoActive(char demoActive) {
     /* Set the global scripted-replay/demo active flag. */
 #define sDemoActive cscriptDemoActive
     sDemoActive = demoActive;
