@@ -655,7 +655,7 @@ extern float sArenaSharedFloats[];
 
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" void fn_801B8978(void) {
+extern "C" void invokeArenaMasterVirtualF25(void) {
     /* Forward the f25() virtual call to the arena-event master object (gArenaMaster). */
     ((Dummy_801B8318 *)gArenaMaster)->f25();
 }
