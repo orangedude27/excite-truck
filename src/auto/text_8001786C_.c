@@ -48,7 +48,7 @@ typedef struct VehicleInfo {
 #define GetBaseEntryCount         getRecordEntryCount /* records in the fixed base tables */
 #define GetBaseDriver             getBaseDriver /* DriverInfo *by index in sBaseDrivers */
 #define GetVehicleByIndex         getVehicleByIndex /* VehicleInfo *by index */
-#define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
+#define GetDynamicVehicleCount    getVehicleInfoCount /* number of dynamic vehicle records */
 #define GetVehicleByNumber        getVehicleByNumber /* VehicleInfo *by number */
 #define SetDriverVehicleOverride  setDriverVehicleOverride /* driver number, vehicle number */
 #define GetCarClass               findChassisClassType /* car class of a vehicle name */
@@ -211,7 +211,7 @@ check:
     if (index < value) goto loop;
 }
 
-extern s32 fn_800165D4(void);
+extern s32 getVehicleInfoCount(void);
 extern s32 isObjectIdExcluded(s32, s32);
 extern void shuffleList(void*);
 #pragma use_lmw_stmw off
