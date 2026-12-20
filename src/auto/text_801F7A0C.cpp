@@ -1071,33 +1071,33 @@ extern "C" int isAllowedObstacleType(void *node) {
 /* Initialize an obstacle shape record ("OBST", 0x84 bytes) from config properties.
  * Rejects disallowed types, fills header/mass/inertia/surface/shape data, and
  * returns 1 on success or 0 on failure. */
-extern "C" s32 initObstacleShapeRecord(void *arg0, void *arg1) {
-    char *dest = (char *)arg0;
+extern "C" s32 initObstacleShapeRecord(void *shapeRecord, void *configMgr) {
+    char *dest = (char *)shapeRecord;
     const char *base = lbl_8033AF80;
-    F8988Mgr *mgr = (F8988Mgr *)arg1;
+    F8988Mgr *mgr = (F8988Mgr *)configMgr;
     const char *typeName;
-    void *res;
-    u32 idx;
-    char *name;
-    char **p;
+    void *modelRes;
+    u32 shapeIndex;
+    char *shapeName;
+    char **entry;
     u32 allowedTypes[3];
     u32 *source = allowedObstacleTypes;
     allowedTypes[0] = *source++;
     allowedTypes[1] = *source++;
     allowedTypes[2] = *source;
     typeName = mgr->get((const char *)sKeyType);
-    int found;
+    int typeFound;
     u32 *candidate = allowedTypes;
     while (*candidate != 0) {
         if (stricmp((const char *)*candidate, typeName) == 0) {
-            found = 1;
+            typeFound = 1;
             goto typeChecked;
         }
         candidate++;
     }
-    found = 0;
+    typeFound = 0;
 typeChecked:
-    if (found) goto failed;
+    if (typeFound) goto failed;
     *(u32 *)dest = 0x4F425354;
     *(s32 *)(dest + 4) = 0x84;
     *(s32 *)(dest + 0x54) = 0;
@@ -1122,18 +1122,18 @@ typeChecked:
     *(s32 *)(dest + 0x48) = initial;
     *(f32 *)(dest + 0x4C) = mgr->getFD(base + 0x184, 1.0f);
     FAANames2 names = *(FAANames2 *)sShapeTypeNames;
-    name = (char *)mgr->get((const char *)sKeyType);
-    p = (char **)names.w;
-    idx = 0;
-    while (stricmp(*p, name) != 0) {
-        idx++;
-        p++;
-        if (idx == 0x18) {
-            Abend_Panic(base + 0x190, name);
+    shapeName = (char *)mgr->get((const char *)sKeyType);
+    entry = (char **)names.w;
+    shapeIndex = 0;
+    while (stricmp(*entry, shapeName) != 0) {
+        shapeIndex++;
+        entry++;
+        if (shapeIndex == 0x18) {
+            Abend_Panic(base + 0x190, shapeName);
         }
     }
-    *(s32 *)(dest + 0x50) = idx;
-    switch (idx) {
+    *(s32 *)(dest + 0x50) = shapeIndex;
+    switch (shapeIndex) {
     case 0:
     case 14:
     case 17:
@@ -1170,121 +1170,121 @@ typeChecked:
         break;
     case 10:
     {
-        const char *s = mgr->getD(base + 0x1CC, sEmptyDefault);
-        s32 n = 0x10;
-        char *d = dest + 0x58;
-        u8 c;
+        const char *src = mgr->getD(base + 0x1CC, sEmptyDefault);
+        s32 bytesLeft = 0x10;
+        char *out = dest + 0x58;
+        u8 ch;
         goto body1;
         for (;;) {
-            if (--n <= 0) { d[-1] = 0; break; }
+            if (--bytesLeft <= 0) { out[-1] = 0; break; }
         body1:
-            c = *s++;
-            *d++ = c;
-            if ((s8)c == 0) break;
+            ch = *src++;
+            *out++ = ch;
+            if ((s8)ch == 0) break;
         }
         if (*(s8 *)(dest + 0x58) != 0) {
             goto done;
         }
-        s = mgr->getD(sKeyModel, sEmptyDefault);
-        n = 0x10;
-        d = dest + 0x58;
+        src = mgr->getD(sKeyModel, sEmptyDefault);
+        bytesLeft = 0x10;
+        out = dest + 0x58;
         goto body2;
         for (;;) {
-            if (--n <= 0) { d[-1] = 0; break; }
+            if (--bytesLeft <= 0) { out[-1] = 0; break; }
         body2:
-            c = *s++;
-            *d++ = c;
-            if ((s8)c == 0) break;
+            ch = *src++;
+            *out++ = ch;
+            if ((s8)ch == 0) break;
         }
         {
-            char *dot = gameStrrchr(dest + 0x58, 0x2E);
-            if (dot == 0) {
+            char *dotPos = gameStrrchr(dest + 0x58, 0x2E);
+            if (dotPos == 0) {
                 goto done;
             }
-            *dot = 0;
+            *dotPos = 0;
         }
-        d = dest + 0x58;
-        n = 0x10;
-        s = sPlnExt;
-        while (d[0] != 0) {
-            n--;
-            d++;
+        out = dest + 0x58;
+        bytesLeft = 0x10;
+        src = sPlnExt;
+        while (out[0] != 0) {
+            bytesLeft--;
+            out++;
         }
-        if (n <= 0) {
+        if (bytesLeft <= 0) {
             break;
         }
         goto body3;
         for (;;) {
-            if (--n <= 0) { d[-1] = 0; break; }
+            if (--bytesLeft <= 0) { out[-1] = 0; break; }
         body3:
-            c = *s++;
-            *d++ = c;
-            if ((s8)c == 0) break;
+            ch = *src++;
+            *out++ = ch;
+            if ((s8)ch == 0) break;
         }
         break;
     }
     case 20:
     {
-        const char *s = mgr->getD(base + 0x1CC, sEmptyDefault);
-        s32 n = 0x10;
-        char *d = dest + 0x58;
-        u8 c;
+        const char *src = mgr->getD(base + 0x1CC, sEmptyDefault);
+        s32 bytesLeft = 0x10;
+        char *out = dest + 0x58;
+        u8 ch;
         goto body4;
         for (;;) {
-            if (--n <= 0) { d[-1] = 0; break; }
+            if (--bytesLeft <= 0) { out[-1] = 0; break; }
         body4:
-            c = *s++;
-            *d++ = c;
-            if ((s8)c == 0) break;
+            ch = *src++;
+            *out++ = ch;
+            if ((s8)ch == 0) break;
         }
         if (*(s8 *)(dest + 0x58) != 0) {
             goto done;
         }
-        s = mgr->getD(sKeyModel, sEmptyDefault);
-        n = 0x10;
-        d = dest + 0x58;
+        src = mgr->getD(sKeyModel, sEmptyDefault);
+        bytesLeft = 0x10;
+        out = dest + 0x58;
         goto body5;
         for (;;) {
-            if (--n <= 0) { d[-1] = 0; break; }
+            if (--bytesLeft <= 0) { out[-1] = 0; break; }
         body5:
-            c = *s++;
-            *d++ = c;
-            if ((s8)c == 0) break;
+            ch = *src++;
+            *out++ = ch;
+            if ((s8)ch == 0) break;
         }
         {
-            char *dot = gameStrrchr(dest + 0x58, 0x2E);
-            if (dot == 0) {
+            char *dotPos = gameStrrchr(dest + 0x58, 0x2E);
+            if (dotPos == 0) {
                 goto done;
             }
-            *dot = 0;
+            *dotPos = 0;
         }
-        d = dest + 0x58;
-        n = 0x10;
-        s = sMshExt;
-        while (d[0] != 0) {
-            n--;
-            d++;
+        out = dest + 0x58;
+        bytesLeft = 0x10;
+        src = sMshExt;
+        while (out[0] != 0) {
+            bytesLeft--;
+            out++;
         }
-        if (n <= 0) {
+        if (bytesLeft <= 0) {
             break;
         }
         goto body6;
         for (;;) {
-            if (--n <= 0) { d[-1] = 0; break; }
+            if (--bytesLeft <= 0) { out[-1] = 0; break; }
         body6:
-            c = *s++;
-            *d++ = c;
-            if ((s8)c == 0) break;
+            ch = *src++;
+            *out++ = ch;
+            if ((s8)ch == 0) break;
         }
         break;
     }
     case 11:
     {
         void *model = (void *)mgr->get(sKeyModel);
-        res = (void *)MRModel_LoadModel(model);
-        memcpy(dest + 0x58, (u8 *)res + 0x2C, 0x1C);
+        modelRes = (void *)MRModel_LoadModel(model);
+        memcpy(dest + 0x58, (u8 *)modelRes + 0x2C, 0x1C);
         *(f32 *)(dest + 0x70) = mgr->getFD(base + 0x1D8, gZero);
-        ((void (*)(void *))MRModel_ReleaseResource)(res);
+        ((void (*)(void *))MRModel_ReleaseResource)(modelRes);
         break;
     }
     case 12:
@@ -1303,32 +1303,32 @@ typeChecked:
         *(f32 *)(dest + 0x58) = mgr->getF(sKeyDx);
         *(f32 *)(dest + 0x5C) = mgr->getF(sKeyDy);
         *(f32 *)(dest + 0x60) = mgr->getF(sKeyDz);
-        const FAAVec *v = &mgr->getV(base + 0x204);
-        *(f32 *)(dest + 0x64) = v->x;
-        *(f32 *)(dest + 0x68) = v->y;
-        *(f32 *)(dest + 0x6C) = v->z;
+        const FAAVec *vec = &mgr->getV(base + 0x204);
+        *(f32 *)(dest + 0x64) = vec->x;
+        *(f32 *)(dest + 0x68) = vec->y;
+        *(f32 *)(dest + 0x6C) = vec->z;
         break;
     }
     case 21:
     {
-        const char *s = (const char *)mgr->get(sKeyModel);
-        s32 n = 0x10;
-        char *d = dest + 0x6C;
-        u8 c;
+        const char *src = (const char *)mgr->get(sKeyModel);
+        s32 bytesLeft = 0x10;
+        char *out = dest + 0x6C;
+        u8 ch;
         goto body7;
         for (;;) {
-            if (--n <= 0) { d[-1] = 0; break; }
+            if (--bytesLeft <= 0) { out[-1] = 0; break; }
         body7:
-            c = *s++;
-            *d++ = c;
-            if ((s8)c == 0) break;
+            ch = *src++;
+            *out++ = ch;
+            if ((s8)ch == 0) break;
         }
         *(f32 *)(dest + 0x58) = mgr->getF(sKeyRad);
         *(f32 *)(dest + 0x5C) = mgr->getFD(sKeyYRad, *(f32 *)(dest + 0x58));
-        const FAAVec &v = mgr->getV(sKeyOffset);
-        *(f32 *)(dest + 0x60) = v.x;
-        *(f32 *)(dest + 0x64) = v.y;
-        *(f32 *)(dest + 0x68) = v.z;
+        const FAAVec &vec = mgr->getV(sKeyOffset);
+        *(f32 *)(dest + 0x60) = vec.x;
+        *(f32 *)(dest + 0x64) = vec.y;
+        *(f32 *)(dest + 0x68) = vec.z;
         break;
     }
     default:
