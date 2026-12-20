@@ -18,7 +18,7 @@ extern f32 lbl_80560118;
 extern u32 lbl_8034EEB8[];
 extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
-extern u8 *lbl_8055D350;
+extern u8 *sRaceState;
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
 extern void *getCarMgrEntry(void); /* called with the car index already in r3 (returned there by getPlayerConfigLong) */
@@ -125,11 +125,11 @@ extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isPlayerOutOfRace(s32);
-extern u8 *lbl_8055D350;
+extern u8 *sRaceState;
 /* Returns 1 when every player passes the per-player gate, 0 if any fails. */
 s32 allPlayersPassGate(void) {
     s32 i = 0;
-    while (i < *(s32 *)(lbl_8055D350 + 0x14)) {
+    while (i < *(s32 *)(sRaceState + 0x14)) {
         if (isPlayerOutOfRace(i) == 0) {
             return 0;
         }

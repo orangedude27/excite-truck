@@ -5,7 +5,7 @@ extern s32 isLapDisplayReversed(void);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float fabsf(float);
-extern void *lbl_8055D350;
+extern void *sRaceState;
 extern f32 lbl_80560368, lbl_805603B4, lbl_80560360, lbl_8056039C, lbl_805603A0, lbl_805603A4, lbl_805603A8, lbl_805603AC, lbl_80562068;
 extern f32 fn_8002EFB4(void *, f32, f64);
 extern void fn_80011E04(s32);
@@ -260,9 +260,9 @@ void drawLapInfoHudRow(void *arg0, void *name, s32 mode, char *first, char *seco
     L.g = -1;
   }
   t = smoothStep(farg0);
-  L.pos.x += t * (((lbl_80560388 + (L.pos.x + L.e)) + getRegionAnchorX(*((s32 *) (((u8 *) lbl_8055D350) + 0x1C)))) - L.pos.x);
+  L.pos.x += t * (((lbl_80560388 + (L.pos.x + L.e)) + getRegionAnchorX(*((s32 *) (((u8 *) sRaceState) + 0x1C)))) - L.pos.x);
   n = 0;
-  if ((*((u8 *) (((u8 *) lbl_8055D350) + 1))) != 0)
+  if ((*((u8 *) (((u8 *) sRaceState) + 1))) != 0)
   {
     if (mode != 0)
     {
@@ -283,7 +283,7 @@ void drawLapInfoHudRow(void *arg0, void *name, s32 mode, char *first, char *seco
         CP8_80013EDC(R2, q);
         R2.pos.x = L.pos.x + L.e;
         R2.pos.y = L.pos.y + (L.f * ((f32) n));
-        writeTextNumber(b1, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10)))) + 1);
+        writeTextNumber(b1, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0x30)))) + 0x10)))) + 1);
         hudSetEntryText(&R2, b1);
       }
     }
@@ -460,13 +460,13 @@ extern int __cntlzw(unsigned int);
 
     /* Triggers transition 0x17 when flag set and timeout elapsed, or when state value is in range and button 0x20 pressed. */
     if (*(u8 *)((u8 *)context + 8)) {
-        session = lbl_8055D350;
+        session = sRaceState;
         gameState = *(void **)((u8 *)session + 0xC);
         if (*(f32 *)((u8 *)session + 0x10) - *(f32 *)((u8 *)gameState + 0xC) <
             lbl_80562068 - lbl_8056039C)
             queuePlayerGameOverride(0x17, -1);
     } else {
-        session = lbl_8055D350;
+        session = sRaceState;
         gameState = *(void **)((u8 *)session + 0xC);
         stateValue = *(f32 *)((u8 *)gameState + 0x10);
         inRange = 0;
@@ -489,7 +489,7 @@ extern int __cntlzw(unsigned int);
 /* Seed the smoothed value at +0x10 of `state` from the game manager's target
  * value (gameManager +0x2C -> +0x4C), as used by updateSpeedAndBoostGauges. */
 void fn_8001480C(void *state) {
- *(f32 *)((u8 *)state+0x10)=*(f32 *)((u8 *)*(void **)((u8 *)lbl_8055D350+0x2C)+0x4C);
+ *(f32 *)((u8 *)state+0x10)=*(f32 *)((u8 *)*(void **)((u8 *)sRaceState+0x2C)+0x4C);
 }
 
 #pragma dont_inline on
@@ -501,8 +501,8 @@ extern double __fabs(double);
     f32 factor;
     f32 amount;
 
-    *(f32 *)((u8 *)overlay + 0xC) = *(f32 *)((u8 *)(*(void **)((u8 *)lbl_8055D350 + 0x2C)) + 0x34);
-    truck = *(void **)((u8 *)lbl_8055D350 + 0x2C);
+    *(f32 *)((u8 *)overlay + 0xC) = *(f32 *)((u8 *)(*(void **)((u8 *)sRaceState + 0x2C)) + 0x34);
+    truck = *(void **)((u8 *)sRaceState + 0x2C);
     amount = (4.0f / 9.0f) * ((f32)__fabs((f64)(*(f32 *)((u8 *)overlay + 0x10) - *(f32 *)((u8 *)truck + 0x4C))) / 10.0f);
     factor = 1.0f;
     factor = (factor < amount) ? factor : amount;
@@ -575,41 +575,41 @@ extern f32 lbl_805603B0;
     displayMode = 1;
     first[0] = 0;
     second[0] = 0;
-    if (((struct HudState *)lbl_8055D350)->mode != 1) {
+    if (((struct HudState *)sRaceState)->mode != 1) {
         strcpy(name, kTitleNormal);
-        if (((struct HudState *)lbl_8055D350)->info->best > 0.1f) {
+        if (((struct HudState *)sRaceState)->info->best > 0.1f) {
             strcpy(first, kBestLabel);
-            value1 = ((struct HudState *)lbl_8055D350)->info->best;
+            value1 = ((struct HudState *)sRaceState)->info->best;
         }
     }
-    if (((struct HudState *)lbl_8055D350)->info->last > 0.1f &&
-        (((struct HudState *)lbl_8055D350)->mode != 1 ||
-         ((struct HudState *)lbl_8055D350)->rules->lapCount > 1)) {
+    if (((struct HudState *)sRaceState)->info->last > 0.1f &&
+        (((struct HudState *)sRaceState)->mode != 1 ||
+         ((struct HudState *)sRaceState)->rules->lapCount > 1)) {
         strcpy(second, kLastLabel);
-        value2 = ((struct HudState *)lbl_8055D350)->info->last;
+        value2 = ((struct HudState *)sRaceState)->info->last;
     }
-    if (((struct HudState *)lbl_8055D350)->info->kind == 3) {
-        if (((struct HudState *)lbl_8055D350)->mode != 1) {
+    if (((struct HudState *)sRaceState)->info->kind == 3) {
+        if (((struct HudState *)sRaceState)->mode != 1) {
             strcpy(name, kTitleKind3);
         } else {
             strcpy(name, kTitleLapInfo);
             strcpy(first, kQualifyTime);
-            value1 = ((struct HudState *)lbl_8055D350)->info->best;
+            value1 = ((struct HudState *)sRaceState)->info->best;
         }
-    } else if (((struct HudState *)lbl_8055D350)->mode == 1) {
+    } else if (((struct HudState *)sRaceState)->mode == 1) {
         strcpy(name, kQualifyLabel);
     } else {
-        if (((struct HudState *)lbl_8055D350)->info->lap == ((struct HudState *)lbl_8055D350)->rules->lapCount ||
-            ((struct HudState *)lbl_8055D350)->rules->lapsDone >= ((struct HudState *)lbl_8055D350)->rules->lapCount) {
+        if (((struct HudState *)sRaceState)->info->lap == ((struct HudState *)sRaceState)->rules->lapCount ||
+            ((struct HudState *)sRaceState)->rules->lapsDone >= ((struct HudState *)sRaceState)->rules->lapCount) {
             strcpy(name, kLastLap);
             displayMode = 0;
         }
     }
     if (((s32 (*)(void *))isLapDisplayReversed)(hudOverlay) != 0) {
-        if (((struct HudState *)lbl_8055D350)->info->kind == 3)
-            value1 = ((struct HudState *)lbl_8055D350)->info->last;
+        if (((struct HudState *)sRaceState)->info->kind == 3)
+            value1 = ((struct HudState *)sRaceState)->info->last;
         else
-            value1 = ((struct HudState *)lbl_8055D350)->info->current;
+            value1 = ((struct HudState *)sRaceState)->info->current;
         strcpy(first, kTimedLap);
     }
     ((void (*)(void *, void *, s32, void *, void *, f32, f32, f32))drawLapInfoHudRow)(
@@ -629,7 +629,7 @@ void buildTimedLapHudLine(void *obj) {
     /* Build a "TIMED LAP" display entry using the current lap/sector value. */
     void *lapInfo;
     f32 lapValue;
-    lapInfo = *(void **)((u8 *)lbl_8055D350 + 0x30);
+    lapInfo = *(void **)((u8 *)sRaceState + 0x30);
     if (*(s32 *)((u8 *)lapInfo + 0x24) == 3)
         lapValue = *(f32 *)((u8 *)lapInfo + 0x1C);
     else
@@ -652,15 +652,15 @@ s32 fn_80014AE4(void)
   s32 *new_var;
   void *temp_r11;
   var_r6 = 0;
-  if (((*((s32 *) (((u8 *) lbl_8055D350) + 4))) == 1) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10))) > 0))
+  if (((*((s32 *) (((u8 *) sRaceState) + 4))) == 1) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0x30)))) + 0x10))) > 0))
   {
     var_r6 = 1;
   }
-  temp_r11 = *((void **) (((u8 *) lbl_8055D350) + 0x30));
+  temp_r11 = *((void **) (((u8 *) sRaceState) + 0x30));
   result = 1;
   var_r7 = 0;
   var_r9 = (var_r8 = 1);
-  if ((!((*((f32 *) (((u8 *) temp_r11) + 0x1C))) > lbl_80560368)) && ((*((s32 *) (((u8 *) temp_r11) + 0x10))) != (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8)))))
+  if ((!((*((f32 *) (((u8 *) temp_r11) + 0x1C))) > lbl_80560368)) && ((*((s32 *) (((u8 *) temp_r11) + 0x10))) != (*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0xC)))) + 8)))))
   {
     var_r9 = 0;
   }
@@ -673,7 +673,7 @@ s32 fn_80014AE4(void)
     var_r7 = 1;
   }
   new_var = (s32 *) (((u8 *) temp_r11) + 0x10);
-  if ((var_r7 == 0) && (!((*new_var) > (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8))))))
+  if ((var_r7 == 0) && (!((*new_var) > (*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0xC)))) + 8))))))
   {
     result = 0;
   }
@@ -741,7 +741,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
 }
 #pragma pop
 
-/* The per-session state block (lbl_8034EE84) that lbl_8055D350 points at;
+/* The per-session state block (lbl_8034EE84) that sRaceState points at;
  * what the race HUD reads every frame. */
 typedef struct RaceSession {
     u8 pad0[0x08];
@@ -757,7 +757,7 @@ typedef struct RaceSession {
     void *truck;     /* 0x2C: the player's truck; +0x28C.. position, +0x2C0 buttons */
     void *standing;  /* 0x30: the player's standing; +0x04 place, +0x10 lap */
 } RaceSession;
-#define gSession ((RaceSession *)lbl_8055D350)
+#define gSession ((RaceSession *)sRaceState)
 
 /* Bits of the HUD mask at state+0x20; each block of the HUD update draws one. */
 #define HUD_LAP       0x0001 /* "lap <n> / <total>" */
@@ -882,7 +882,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
             if (gSession->playerIndex == 0) {
                 drawCountdownTimer();
             }
-            session = (RaceSession *)lbl_8055D350;
+            session = (RaceSession *)sRaceState;
             /* A player whose frame entry says he is out of the running keeps the
              * speed gauge hidden, whatever the mask asks for. */
             skipGauge = 0;
@@ -1090,7 +1090,7 @@ extern f64 lbl_80560390;
     void *entry;
     void *record;
     f32 progress;
-    if (*(s32 *)((u8 *)lbl_8055D350 + 0x18) == 1) {
+    if (*(s32 *)((u8 *)sRaceState + 0x18) == 1) {
         selected = lbl_805603C0;
     } else {
         selected = fn_80011E60();
@@ -1143,7 +1143,7 @@ extern char lbl_80558BC4;
   register f32 screenY;
   register f32 rowStep;
   racerCount = getRealCarRecordCount();
-  standings = *((s32 **) (((char *) lbl_8055D350) + 0x30));
+  standings = *((s32 **) (((char *) sRaceState) + 0x30));
   rowsBefore = 2;
   rowsAfter = 2;
   playerPlace = standings[1];
@@ -1169,16 +1169,16 @@ extern char lbl_80558BC4;
     place = firstPlace;
   }
   rowStep = lbl_80560384;
-  for (; place < (splitPlace = *((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))); ++place)
+  for (; place < (splitPlace = *((s32 *) ((*((u8 **) (((u8 *) sRaceState) + 0x30))) + 4))); ++place)
   {
     drawScaledText(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
     screenY -= rowStep;
   }
 
-  drawScaledText(-0x100, 9, &lbl_80558BC4, splitPlace, (*((s32 *) (((u8 *) lbl_8055D350) + 0x28))) + 0x48, lbl_80560368, lbl_805603D0, screenY);
+  drawScaledText(-0x100, 9, &lbl_80558BC4, splitPlace, (*((s32 *) (((u8 *) sRaceState) + 0x28))) + 0x48, lbl_80560368, lbl_805603D0, screenY);
   rowStep = lbl_80560384;
   screenY -= rowStep;
-  for (place = (*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + 1; (place <= ((*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + rowsAfter)) && (place <= getRealCarRecordCount()); ++place)
+  for (place = (*((s32 *) ((*((u8 **) (((u8 *) sRaceState) + 0x30))) + 4))) + 1; (place <= ((*((s32 *) ((*((u8 **) (((u8 *) sRaceState) + 0x30))) + 4))) + rowsAfter)) && (place <= getRealCarRecordCount()); ++place)
   {
     drawScaledText(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
     screenY -= rowStep;
@@ -1194,7 +1194,7 @@ extern f32 lbl_80560360, lbl_805603A0;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
-/* HUD piece drawn while the race state (lbl_8055D350) has flag 0x4000 set: a 60x45
+/* HUD piece drawn while the race state (sRaceState) has flag 0x4000 set: a 60x45
  * sprite (entry 3 of the sprite group at arg0+0x3C, drawn by drawPictureScaled) placed at
  * the current entry's position -- fn_80011DEC/getLayoutRegionTop of the float table indexed
  * by the entry number at state+0x1C, moved back by 60 (lbl_805603D4) and 314
@@ -1209,10 +1209,10 @@ void drawCountsHud(void *overlay) {
     f32 y;
     s32 count0;
     s32 count1;
-    count0 = fn_80144F34(*(void **)((u8 *)lbl_8055D350 + 0x24), 0, &row0Ok);
-    count1 = fn_80144F34(*(void **)((u8 *)lbl_8055D350 + 0x24), 1, &row1Ok);
-    x = fn_80011DEC(*(void **)((u8 *)lbl_8055D350 + 0x1C)) - lbl_805603D4;
-    y = getLayoutRegionTop(*(void **)((u8 *)lbl_8055D350 + 0x1C)) - lbl_805603D8;
+    count0 = fn_80144F34(*(void **)((u8 *)sRaceState + 0x24), 0, &row0Ok);
+    count1 = fn_80144F34(*(void **)((u8 *)sRaceState + 0x24), 1, &row1Ok);
+    x = fn_80011DEC(*(void **)((u8 *)sRaceState + 0x1C)) - lbl_805603D4;
+    y = getLayoutRegionTop(*(void **)((u8 *)sRaceState + 0x1C)) - lbl_805603D8;
     drawPictureScaled(*(void **)((u8 *)overlay + 0x3C), 3, -1, x, y, lbl_80560360, lbl_805603D4, lbl_805603DC);
     ((void (*)(s32, s32, void *, s32, ...))drawScaledText)(-0x100, 0xA, &lbl_80558BA4, count0, lbl_805603E0, x - lbl_805603A0, y);
     ((void (*)(s32, s32, void *, s32, ...))drawScaledText)(-0x100, 0xA, &lbl_80558BA4, count1, lbl_805603E0, x - lbl_805603A0, y - lbl_805603E4);
@@ -1446,8 +1446,8 @@ char *__repair_addr;
  u8* base=lbl_802FCB98;
  low=3.92699075f;
  high=0.785398185f;
- void* mgr=*(void**)((u8*)lbl_8055D350+0x2c);
- f32 speed=*(f32*)((u8*)lbl_8055D350+0x10);
+ void* mgr=*(void**)((u8*)sRaceState+0x2c);
+ f32 speed=*(f32*)((u8*)sRaceState+0x10);
 __repair_addr = (char *)((u8*)mgr+0x2a8);
 
  value=*(f32*)(__repair_addr);
@@ -1460,7 +1460,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
  obj=*(void**)((u8*)arg0+0x50);
  desc=((Obj*)obj)->find(base+0x234);
  if(desc) {
-  if(flag || *(f32*)((u8*)*(void**)((u8*)lbl_8055D350+0x2c)+0x2c4)>lbl_80560360) {
+  if(flag || *(f32*)((u8*)*(void**)((u8*)sRaceState+0x2c)+0x2c4)>lbl_80560360) {
    f32 a=lbl_8056040C*value;
    f32 b;
    s32 rounded;
@@ -1501,7 +1501,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
 #pragma push
 #pragma scheduling on
 /* If the fractional part of the session speed is above 0.5 and a hybrid warning has been issued, queue the 'Please try again' text item at region 0's base X and return 1; otherwise return 0. */ s32 showHybridRetryHint(void) {
-    f32 speedFraction = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)lbl_8055D350 + 0x10), 1.0);
+    f32 speedFraction = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)sRaceState + 0x10), 1.0);
     s32 pastHalf = speedFraction > 0.5f;
     if (pastHalf != 0 && hybridWarnIssued != 0) {
         fn_80011E04(0);

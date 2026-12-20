@@ -5,11 +5,11 @@ extern void fn_8000D838(void *);
 extern int lbl_8055D330;
 extern int lbl_8055D338;
 extern int lbl_8055D33C;
-extern void *lbl_8055D350;
+extern void *sRaceState;
 extern char lbl_8034EE84[];
 void fn_80007D54(void) {
     fn_8000D838(&lbl_8055D330);
-    lbl_8055D350 = lbl_8034EE84;
+    sRaceState = lbl_8034EE84;
     lbl_8055D33C = 0x7F000000;
     lbl_8055D338 = 0xFFFF0000;
 }

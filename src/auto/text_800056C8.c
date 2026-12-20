@@ -26,7 +26,7 @@ extern s32 queuePlayerGameOverride(s32, s32);
 extern s32 fn_80128668(void);
 extern s32 hasArenaOverlay(void); /* nonzero while the arena overlay is active */
 extern void *getArenaMaster(void); /* the global arena-event master object */
-extern void *lbl_8055D350; /* session state: [7] player index, +0x10 time window, +0x30 HUD object */
+extern void *sRaceState; /* session state: [7] player index, +0x10 time window, +0x30 HUD object */
 extern f32 constFloatZero; /* zero, pooled as a read-only float constant */
 extern s32 GetPlayerCarIndex(void);
 extern void *getCarRecord(void);
@@ -82,7 +82,7 @@ extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
  * and drawAllPlayerHuds updates the ones it picked.  Every overlay answers slot
  * 0x38 of its vtable with a "this overlay is finished" byte, which is what
  * selectPlayerHudOverlays asks the scene overlays before letting go of them.
- * lbl_8055D350 points at the per-session state block at lbl_8034EE84.
+ * sRaceState points at the per-session state block at lbl_8034EE84.
  * The overlays' own vtables (lbl_802FB2DC .. lbl_802FB520, one per class) answer
  * slot 0x14 with "take the screen", 0x18 with "give it back", 0x1C with the init
  * fn_80005C88 runs right after storing the vtable (and resetHudOverlays runs again to
@@ -115,7 +115,7 @@ typedef struct OverlayManager {
     s32 field60;     /* 0x60 */
 } OverlayManager;
 
-typedef struct SessionState { /* lbl_8034EE84, what lbl_8055D350 points at */
+typedef struct SessionState { /* lbl_8034EE84, what sRaceState points at */
     u8 pad0[0x08];
     void *field08;   /* 0x08: the object getSceneState hands out at startup; the
                       * word at its +4 holds flags the HUD code tests (0x80000) */
@@ -127,7 +127,7 @@ typedef struct SessionState { /* lbl_8034EE84, what lbl_8055D350 points at */
 } SessionState;
 
 #define OVERLAY_MGR ((OverlayManager *)lbl_8034EEB8)
-#define SESSION     ((SessionState *)lbl_8055D350)
+#define SESSION     ((SessionState *)sRaceState)
 #define gSessionState lbl_8034EE84
 #define Player_getCarSlot GetPlayerCarIndex
 #define Car_getEntry getCarRecord
@@ -415,7 +415,7 @@ extern "C" void drawPaTimingHint(void) {
     if (isPaHintOptionSet() != 0) {
         sampleObject = *(void **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
         deadlineTime = ((PaSampleValue *)sampleObject)->getValue((char *)strings + 0x24);
-        sessionTime = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
+        sessionTime = *(f32 *)((u8 *)sRaceState + 0x10);
         if (sessionTime > deadlineTime) {
             if (sessionTime - deadlineTime < kPaHintWindowSeconds)
                 drawUiLabel((char *)strings + 0x38, 0);
@@ -472,7 +472,7 @@ extern "C" void fn_80005C88(void) {
         virtual void v4() = 0; virtual void v5() = 0;
         virtual void v6() = 0; virtual void v7() = 0;
     };
-    u32 *manager = (u32 *)lbl_8055D350;
+    u32 *manager = (u32 *)sRaceState;
     u8 *strings = lbl_802FB0C8;
     u32 *config = (u32 *)manager[2];
     s32 flag = (config[1] >> 9) & 1;
@@ -527,7 +527,7 @@ extern "C" void fn_80005C88(void) {
     if (object_4 != 0) *(void **)object_4 = lbl_802FB440;
     state = (u8 *)lbl_8034EEB8;
     *(void **)(state + 0x54) = object_4;
-    manager = (u32 *)lbl_8055D350;
+    manager = (u32 *)sRaceState;
     count = manager[5];
     entry = state;
     for (i = zero; (u32)i < 4U; i++, entry += 0x10) {
@@ -680,14 +680,14 @@ extern "C" void updateCarImpairedStatus(void *playerState) {
     s32 playerIndex;
     f32 playerValue;
     zero = 0.0f;
-    session = (s32 *)lbl_8055D350;
+    session = (s32 *)sRaceState;
     playerIndex = session[7];
     playerValue = *(f32 *)((s8 *)playerState + playerIndex * 4 + 4);
     inWindow = playerValue >= zero && (*(f32 *)(session + 4) - playerValue) > zero;
     if (!inWindow) {
         if (hasArenaOverlay() == 0) {
             void **overlayManager = (void **)lbl_8034EEB8;
-            s32 index = ((s32 *)lbl_8055D350)[7];
+            s32 index = ((s32 *)sRaceState)[7];
             void *overlay = overlayManager[index * 4 + 7];
             ((VTable *)overlay)->v7();
         }
@@ -697,14 +697,14 @@ extern "C" void updateCarImpairedStatus(void *playerState) {
             s32 answer = master->v23();
             if (answer != 0) {
                 VTable *master2 = (VTable *)getArenaMaster();
-                answer = master2->v21(((s32 *)lbl_8055D350)[7]);
+                answer = master2->v21(((s32 *)sRaceState)[7]);
                 s32 impaired = (answer == 0);
                 *(s8 *)((s8 *)playerState + 0x14) = impaired;
                 return;
             }
         }
         *(u8 *)((u8 *)playerState + 0x14) = 1;
-        s32 *session2 = (s32 *)lbl_8055D350;
+        s32 *session2 = (s32 *)sRaceState;
         void *carData = *(void **)((u8 *)session2 + 0x30);
         s32 index2 = session2[7];
         u8 *message = 0;
@@ -736,8 +736,8 @@ s32 fn_8000624C(void) {
 /* If the current player's value is inside the session time window and the arena overlay is active, forwards the event id to the arena master. */ extern "C" void notifyArenaMasterOfEvent(s32 playerValues, s32 eventId) {
     bool inWindow;
     f32 zero = 0.0f;
-    f32 playerValue = *(f32 *)((s8 *)playerValues + ((s32 *)lbl_8055D350)[7] * 4 + 4);
-    inWindow = playerValue >= zero && ((f32 *)lbl_8055D350)[4] - playerValue > zero;
+    f32 playerValue = *(f32 *)((s8 *)playerValues + ((s32 *)sRaceState)[7] * 4 + 4);
+    inWindow = playerValue >= zero && ((f32 *)sRaceState)[4] - playerValue > zero;
     if (inWindow && hasArenaOverlay()) {
         struct MasterVTable {
             virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
@@ -762,7 +762,7 @@ void fn_800062E4(void) {
  * for state[+0x1C]) and the counters at +0x18 and +0x14 are equal, trigger the
  * transition handled by drawCountdownTimer. */
 /* If the arena master's timer state is idle (fn_801B885C returns 0 for state[7]) and the counters at state[6]/state[5] match, invoke the countdown-timer renderer (drawCountdownTimer). */ void checkCountdownTimerTrigger(void) {
-#define s_gameState lbl_8055D350
+#define s_gameState sRaceState
     if (fn_801B885C(((s32 *)s_gameState)[7]) == 0 &&
         ((s32 *)s_gameState)[6] == ((s32 *)s_gameState)[5]) {
         drawCountdownTimer();
@@ -787,7 +787,7 @@ void fn_800062E4(void) {
     s32 *session;
     sessionState[8] &= 0xFFFFFF78;
     sessionState[8] &= 0xFFFFF9FF;
-    session = (s32 *)lbl_8055D350;
+    session = (s32 *)sRaceState;
     ((Dummy *)((lbl_8034EEB8 + (session[7] << 2))[7]))->v7();
 }
 #pragma cplusplus off
@@ -837,7 +837,7 @@ extern "C" void updateHudForCurrentPlayer(void) {
         virtual void v6();
         virtual void update(); /* vtable slot 0x24: this overlay's per-frame update */
     };
-    s32 *session = (s32 *)lbl_8055D350;
+    s32 *session = (s32 *)sRaceState;
     s32 playerIndex = session[7]; /* SessionState.currentPlayer */
     s32 *overlayEntry;
     void *overlayObject;
@@ -869,7 +869,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
         virtual s32 isMessageConsumer();
     };
     void *overlayObject;
-    if ((((s32 *)lbl_8055D350)[8] & 4) != 0) {
+    if ((((s32 *)sRaceState)[8] & 4) != 0) {
         u8 *overlayEntryBase = (u8 *)lbl_8034EEB8;
         overlayEntryBase += (playerIndex << 4);
         overlayObject = *(void **)(overlayEntryBase + 0x18);
@@ -1188,7 +1188,7 @@ void drawAwardsList(void *screen) {
 /* If the "reset" input flag is set, draw "Press <button> to RESET" on screen. */
 /* If the session's reset-request flag (input object word +0x2C0, bit 0x10) is set, format "Press <button> to RESET" with the button-name string and draw it shadowed at (0, 125), size 1.2. */ void drawResetPrompt(void) {
     char message[0x48];
-    if (((s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0x2C) + 0x2C0))[0] & 0x10) {
+    if (((s32 *)((u8 *)*(void **)((u8 *)sRaceState + 0x2C) + 0x2C0))[0] & 0x10) {
         sprintf(message, (const char *)pressToResetText, resetButtonName);
         ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&percentSStr, message, resetTextSize, constFloatZero, resetTextY);
     }
@@ -1291,7 +1291,7 @@ extern void *memset(void *, int, unsigned int);
  *
  * The managers sit in the table at lbl_8034EEB8 that fn_80005C88 builds and
  * resetHudOverlays walks every frame: one object per entry at +0x18, +0x28 ...
- * (((s32 *)lbl_8055D350)[5] of them - the count fn_80011A5C was handed at
+ * (((s32 *)sRaceState)[5] of them - the count fn_80011A5C was handed at
  * startup) plus the singletons at +0x0, +0x4, +0x8, +0xC and +0x50 .. +0x60.
  * Each is dropped through the shared base class's release(1), and the table is
  * zeroed afterwards.  A manager installed over the +0x5C entry (lbl_8055D344,
@@ -1397,7 +1397,7 @@ loop_body:
         entry += 0x10;
         i += 1;
 loop_test:
-        if (i < ((s32 *)lbl_8055D350)[5]) {
+        if (i < ((s32 *)sRaceState)[5]) {
             goto loop_body;
         }
     }
@@ -1612,7 +1612,7 @@ done:
 }
 #pragma cplusplus on
 /* Per-frame session refresh: caches player 0's car slot, CarMgr entry, car id and
- * car-data pointers plus the game clock into the session block (what lbl_8055D350
+ * car-data pointers plus the game clock into the session block (what sRaceState
  * points at), runs the ReplayOverlay's slot-0x1C call (OVERLAY_MGR+0x54), then
  * flushes the queued drawing and resets the draw-list alpha. */
 extern "C" void updateSessionCarInfo(void) {
@@ -1637,8 +1637,8 @@ extern "C" void updateSessionCarInfo(void) {
     session = (u32 *)gSessionState;
     session[SESSION_CUR_PLAYER_WORD] = 0;
     session[SESSION_CAR_SLOT_WORD] = ((s32 (*)(s32))GetPlayerCarIndex)(0);
-    ((u32 *)gSessionState)[SESSION_CAR_ENTRY_WORD] = (u32)((void *(*)(void *))getCarRecord)(*(void **)((u8 *)lbl_8055D350 + 0x24));
-    sessionPtr = (u32 **)lbl_8055D350;
+    ((u32 *)gSessionState)[SESSION_CAR_ENTRY_WORD] = (u32)((void *(*)(void *))getCarRecord)(*(void **)((u8 *)sRaceState + 0x24));
+    sessionPtr = (u32 **)sRaceState;
     session[SESSION_CAR_ID_WORD] = *(u32 *)((u8 *)sessionPtr[SESSION_CAR_ENTRY_WORD] + 8);
     session[SESSION_CAR_DATA_WORD] = (u32)((u8 *)sessionPtr[SESSION_CAR_ENTRY_WORD] + CAR_ENTRY_DATA_OFFSET);
     *(f32 *)&session[SESSION_GAME_TIME_WORD] = ((f32 (*)(void))getGameTimeSeconds)();
@@ -1842,18 +1842,18 @@ extern void *getSceneState(void);
 extern s32 fn_801CB8FC(void);
 #pragma scheduling on
 void fn_800077E4(void *arg0) {
-    void *base = lbl_8055D350;
+    void *base = sRaceState;
     void *p = (u8 *)arg0 + ((s32 *)base)[7] * 4;
     *(f32 *)((u8 *)p + 4) = ((f32 *)base)[4];
     if (allPlayersPassGate(p, base)) {
-        *(f32 *)((u8 *)arg0 + 0x18) = ((f32 *)lbl_8055D350)[4];
-        fn_80276DC8(((s32 *)lbl_8055D350)[7]);
+        *(f32 *)((u8 *)arg0 + 0x18) = ((f32 *)sRaceState)[4];
+        fn_80276DC8(((s32 *)sRaceState)[7]);
     }
 }
 /* If the input object's 0x20 flag is clear, queue a value-0x20 one-shot override
  * for the current player (session + 0x1C). */
 /* Queue the keep-hidden tips override (0x20) for the current player unless input flag 0x20 is already set. */ void queueKeepHiddenOverrideForPlayer(void) {
-    void *session = lbl_8055D350;
+    void *session = sRaceState;
     void *input = *(void **)((u8 *)session + 0x2C);
     if ((*(u32 *)((u8 *)input + 0x2C0) & 0x20) != 0) {
         return;
@@ -2005,7 +2005,7 @@ extern "C" void initResultsOverlay(void *self) {
 
     ((OverlayVTable *)self)->resetDspInit();
     sceneWord = ((s32 *)getSceneState())[1];
-    if (((s32 *)lbl_8055D350)[5] > 1) ((s32 *)self)[1] = 3;
+    if (((s32 *)sRaceState)[5] > 1) ((s32 *)self)[1] = 3;
     else {
         sceneDelta = sceneWord + 0xFFE80000;
         if (sceneDelta == 0x302 || sceneDelta == 0x303 || sceneDelta == 0x304 || sceneDelta == 0x201) ((s32 *)self)[1] = 2;
