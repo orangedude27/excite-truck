@@ -152,7 +152,7 @@ extern f32 lbl_80564ED0; /* pi/2 */
     }
 }
 
-s32 fn_802C28C0(void) {
+s32 getSwlMapTextureSlot(void) {
     /* Return the active swlmap texture slot: the loaded file's slot when
      * present, otherwise the fallback render target. */
     if (sSwlMapFileSlot != NO_TEXTURE_SLOT)

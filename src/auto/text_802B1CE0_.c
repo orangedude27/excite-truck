@@ -778,7 +778,7 @@ extern double fn_8002EFB4(float, double);
 extern float randFloatInRange(float, float);
 extern float getGameTimeSeconds(void);
 extern void buildCameraBasis(float *);
-extern void fn_802C28C0(void);
+extern void getSwlMapTextureSlot(void);
 extern void DrawList_ResetAndBeginMode2(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802DC71C(int, int);
@@ -947,7 +947,7 @@ int drawMaterialGroup(int arg0)
       }
       while (((unsigned int) j) < 16U);
     }
-    fn_802C28C0();
+    getSwlMapTextureSlot();
     DrawList_ResetAndBeginMode2();
     fn_802DC71C(*((int *) ((*((char **) (obj + 0xC))) + 4)), *((int *) ((*((char **) (obj + 0xC))) + 8)));
     do

@@ -1146,7 +1146,7 @@ extern int lbl_8055FAAC;
 extern float lbl_80564D4C;
 void enableCpuLighting(void);
 int fn_8020403C(void);
-void fn_802C28C0(void);
+void getSwlMapTextureSlot(void);
 void DrawList_ResetAndBeginMode2(void);
 void fn_802DC71C(int, int);
 void buildCameraBasis(float *);
@@ -1228,7 +1228,7 @@ struct TreeGroup {
 #define BeginCpuLighting   enableCpuLighting
 #define EndCpuLighting     disableCpuLighting
 #define isDebugDrawEnabled fn_8020403C
-#define GetSwlMapSlot      fn_802C28C0
+#define GetSwlMapSlot      getSwlMapTextureSlot
 #define BeginDrawList      DrawList_ResetAndBeginMode2
 #define EndDrawList        DrawList_RestoreNormalMode
 #define BeginLightBatch    fn_802DC71C
@@ -1604,7 +1604,7 @@ extern "C" void drawTreeVolumes(void)
     }
     groups = data->firstPass;
     instances = data->instances;
-    fn_802C28C0();
+    getSwlMapTextureSlot();
     DrawList_ResetAndBeginMode2();
     fn_802DC71C(entry->firstHandle, entry->firstState);
     for (groupIndex = 1 * 0; groupIndex < groups->count; ++groupIndex)
@@ -1651,7 +1651,7 @@ extern "C" void drawTreeVolumes(void)
     instances = entry->data->instances;
     if (entry->secondCost <= 10)
     {
-      fn_802C28C0();
+      getSwlMapTextureSlot();
       DrawList_ResetAndBeginMode2();
       fn_802DC71C(entry->secondHandle, entry->secondState);
       buildCameraBasis(matrix);

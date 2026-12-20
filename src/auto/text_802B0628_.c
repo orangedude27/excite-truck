@@ -18,7 +18,7 @@ extern void fn_802B1758(void *);
 extern int setViewRangeEnabled(int);
 extern void bindTextureSlotToUnit(int, int);
 extern int __AXGetStackHead_802BC30C(int);
-extern void fn_802C28C0(void);
+extern void getSwlMapTextureSlot(void);
 extern void DrawList_ResetAndBeginMode2();
 extern void DrawList_RestoreNormalMode(void);
 extern void setCpuLightMode(void);
@@ -726,7 +726,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
             DrawList_ResetAndBeginMode2(*(int *)((char *)materialSet + 4));
         } else {
             DrawList_ResetAndBeginMode2();
-            fn_802C28C0();
+            getSwlMapTextureSlot();
         }
         fn_802B05EC();
         setCpuLightMode();
@@ -783,7 +783,7 @@ extern float lbl_80564BDC, lbl_80564BE0, lbl_80564BE4, lbl_80564BE8;
 extern double lbl_80564BF0;
 extern float lbl_804BE190[];
 extern unsigned short lbl_802FAAB0[];
-extern void fn_802C28C0(void);
+extern void getSwlMapTextureSlot(void);
 extern void DrawList_ResetAndBeginMode2();
 extern void DrawList_RestoreNormalMode(void);
 extern void cpulightSetupDrawForMode(int);
@@ -817,7 +817,7 @@ void fn_802B1758(void *arg0) {
         setupA[1] = lbl_80564BD8;
         StackAlloc_queueVec3(1, setupA, 1);
         StackAlloc_applyCurrent();
-        fn_802C28C0();
+        getSwlMapTextureSlot();
         DrawList_ResetAndBeginMode2();
         cpulightSetupDrawForMode(v_state_a1);
 
@@ -856,7 +856,7 @@ void fn_802B1758(void *arg0) {
             setupB[2] = lbl_80564BD0;
             StackAlloc_queueVec3(1, setupB, 1);
             StackAlloc_applyCurrent();
-            fn_802C28C0();
+            getSwlMapTextureSlot();
             DrawList_ResetAndBeginMode2();
             cpulightSetupDrawForMode(v_state_a2);
 
