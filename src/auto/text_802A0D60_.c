@@ -144,7 +144,7 @@ extern float fn_802A0F7C(void *, void *, void *);
 #pragma use_lmw_stmw off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-void *fn_802A1040(void *arg0, void *arg1, void *arg2) {
+void *findPlaneCrossingNode(void *arg0, void *arg1, void *arg2) {
     s32 count = 0;
     do {
         float d0 = fn_802A0F7C((char *)arg0 + 8, arg1, arg0);
@@ -185,7 +185,7 @@ extern void *getSceneCallbackSingleton(void);
 extern void constructPathFollower(void *);
 extern s32 setPathFollowerResource(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
-extern void *fn_802A1040(void *, void *, void *);
+extern void *findPlaneCrossingNode(void *, void *, void *);
 extern void destroySubobject(void *, s32);
 extern float lbl_805646F0;
 extern float lbl_805646F4;
@@ -246,7 +246,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
     projection.max = 0x2710;
     projection.fraction = kSegStart;
     fn_801355C0(tracker, *(void **)((char *)path + 0x1C), 0, &projection, 0);
-    node = fn_802A1040(*(void **)((char *)path + 0x1C), projection.node, node);
+    node = findPlaneCrossingNode(*(void **)((char *)path + 0x1C), projection.node, node);
     step = kSegStart;
     baseline = kSegStart;
     increment = kSegStep;
