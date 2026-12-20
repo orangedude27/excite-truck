@@ -320,10 +320,10 @@ void fn_8023C958(void) {
 
 // Steps a sound-sequence's first cursor forward by one entry, wrapping around:
 // +0x14 is the entry count and +0x18 points at the cursor variable.
-void advanceSoundSequenceCursor(void *sequence) {
-    s32 *index = *(s32 **)((char *)sequence + 0x18);
-    s32 count = *(s32 *)((char *)sequence + 0x14);
-    *index = (*index + 1) % count;
+/* Advances the sound sequence's cursor by one entry, wrapping with the entry count. */ void advanceSoundSequenceCursor(void *sequence) {
+    s32 *cursor = *(s32 **)((char *)sequence + 0x18);
+    s32 entryCount = *(s32 *)((char *)sequence + 0x14);
+    *cursor = (*cursor + 1) % entryCount;
 }
 
 // Return the item in the sequence's +0x10 table at its current cursor index (+0x18).
