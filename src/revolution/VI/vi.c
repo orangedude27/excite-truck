@@ -1460,8 +1460,9 @@ void VISetNextFrameBuffer(void *fb)
     OSRestoreInterrupts(enabled);
 }
 
-VITVFormat getCurrentFrameBuffer(void) {
-    return curFrameBuffer;
+/* Return the framebuffer base address VI is scanning out now (0 until one has been flushed). */
+void *getCurrentFrameBuffer(void) {
+    return (void *)curFrameBuffer;
 }
 
 /* Shows black on the screen (black TRUE) or the picture again (FALSE): records
