@@ -190,9 +190,7 @@ void activateSelectedIdentSlot(void) {
 
 /* Return nonzero when IdentInfo slot 'slot' is unloaded / not ready (state 0). */
 int isIdentSlotEmpty(int slot) {
-#define gIdentInfoSlots identSlots
-    return *(int *)((char *)gIdentInfoSlots + slot * 0x18 + 4) == 0;
-#undef gIdentInfoSlots
+    return *(int *)((char *)identSlots + slot * 0x18 + 4) == 0;
 }
 
 extern int identCallbackCount;
