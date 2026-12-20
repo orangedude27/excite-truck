@@ -3670,10 +3670,10 @@ extern "C" void fn_801D85C8(void *effect) {
 }
 #pragma cplusplus reset
 
-void resetTimedEffectToReady(int object) {
+/* Clamp a TimedEffect's state (+0x4) to TIMED_EFFECT_READY: any nonzero state becomes 1, 0 is left alone. */ void resetTimedEffectToReady(int effect) {
     /* Normalizes the object's +0x4 state/active flag: any non-zero value becomes 1. */
-    if (((int *)object)[1] != 0) {
-        ((int *)object)[1] = 1;
+    if (((int *)effect)[1] != 0) {
+        ((int *)effect)[1] = 1;
     }
 }
 
