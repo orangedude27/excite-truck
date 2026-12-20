@@ -1633,7 +1633,7 @@ int freeNewArrayBlock(int);
 double cos(double);
 double sin(double);
 extern float lbl_80564CF0;
-/* Convert an angle in degrees into radians (pi/180); callers feed the result to
+/* Convert an angle in degrees to radians (pi/180); callers feed the result to
  * the sin/cos rotation in rotateVector2D. */
 float degAngleToRadians(float degrees) {
     #define DEG_TO_RAD lbl_80564CF0
