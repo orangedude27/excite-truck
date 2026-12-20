@@ -53,8 +53,8 @@ extern f32 oneFloat;
 }
 
 /* Return nonzero while this timed object's flag at +0x1C is clear (it has not expired); tickTimedUiGroup sets that flag when the timer at +0x18 runs out. */
-s32 isTimedUiGroupRunning(void *obj) {
-    return *((u8 *)obj + 0x1C) == 0;
+/* Return nonzero while this timed UI group's expired flag (+0x1C) is clear (it has not expired); tickTimedUiGroup sets that flag when the start time at +0x18 runs out. */ s32 isTimedUiGroupRunning(void *group) {
+    return *((u8 *)group + 0x1C) == 0;
 }
 
 s32 previousMenuPage(void) {
