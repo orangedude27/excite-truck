@@ -1008,7 +1008,7 @@ extern "C" void focusPreviousWidget(void* widget) {
 /* Enable text scrolling on this menu widget: store the negated x/y offsets as the
  * scroll origin (+0x244/+0x248) and set the scroll-enabled flag byte (+0x24C),
  * which applyTextScrollOffset later applies to the widget's target position (+0x454/+0x458). */
-extern "C" void setTextScrollOrigin(void *widget, s32 offsetX, s32 offsetY) {
+/* Enable text scrolling on a menu widget by storing the negated x/y scroll origin and setting the scroll-enabled flag. */ extern "C" void setTextScrollOrigin(void *widget, s32 offsetX, s32 offsetY) {
     s32 scrollX = -offsetX;
     s32 scrollY = -offsetY;
     *(s32 *)((u8 *)widget + 0x244) = scrollX;
