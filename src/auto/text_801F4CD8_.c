@@ -181,11 +181,10 @@ static inline unsigned int lerp_color(unsigned int a, unsigned int b, float t) {
     unsigned char *pa = (unsigned char *)&a;
     unsigned char *pb = (unsigned char *)&b;
     unsigned char *po = (unsigned char *)&out;
-    double dt = t;
-    po[0] = (unsigned char)(pa[0] + dt * (double)(pb[0] - pa[0]));
-    po[1] = (unsigned char)(pa[1] + dt * (double)(pb[1] - pa[1]));
-    po[2] = (unsigned char)(pa[2] + dt * (double)(pb[2] - pa[2]));
-    po[3] = (unsigned char)(pa[3] + dt * (double)(pb[3] - pa[3]));
+    po[0] = (unsigned char)lerp_f32(pa[0], pb[0], t);
+    po[1] = (unsigned char)lerp_f32(pa[1], pb[1], t);
+    po[2] = (unsigned char)lerp_f32(pa[2], pb[2], t);
+    po[3] = (unsigned char)lerp_f32(pa[3], pb[3], t);
     return out;
 }
 
