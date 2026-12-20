@@ -1273,10 +1273,10 @@ static inline u8 *WUDGetDevRecord(s32 index) {
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw off
 
-void fn_80069408(void);
+void wudSyncDeviceFiber(void);
 
 extern u8 lbl_80393680[];
-extern void fn_80069408(void);
+extern void wudSyncDeviceFiber(void);
 extern void deleteAllDevicesFiber(void);
 
 /* --- WUD paired-device database -------------------------------------------------

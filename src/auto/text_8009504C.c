@@ -1517,7 +1517,7 @@ s32 fn_800692D0(void) {
     return 0;
 }
 
-void fn_80069408(void) {
+void wudSyncDeviceFiber(void) {
     typedef struct { u8 b[0x1000]; } WUDBlock;
     const u8 *strings = lbl_803130C8;
     u8 *base = wudCB;
@@ -1817,12 +1817,12 @@ void fn_80069408(void) {
 }
 
 extern u8 lbl_80393680[];
-extern void fn_80069408(void);
+extern void wudSyncDeviceFiber(void);
 extern void deleteAllDevicesFiber(void);
-/* Periodic-alarm handler: switch to the WUD sync-device fiber (fn_80069408)
+/* Periodic-alarm handler: switch to the WUD sync-device fiber (wudSyncDeviceFiber)
  * on the shared WUD alarm stack. */
 void wudSyncDeviceAlarm(u32 pAlarm, u32 pContext) {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_80069408, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSyncDeviceFiber, (u8*)&lbl_80393680 + 0x1000);
 }
 
 /* --- WUD paired-device database -------------------------------------------------
