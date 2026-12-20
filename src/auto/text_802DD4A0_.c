@@ -99,7 +99,7 @@ void createBlurTexture(void) {
 #undef sCachedTexObj
 }
 
-extern float lbl_80565088, lbl_8056508C, sBlurCopyZeroF, lbl_80565094;
+extern float lbl_80565088, sBlurCopyOneF, sBlurCopyZeroF, lbl_80565094;
 /* Initialize per-region split-screen UV/bounds entries for the given region count and clear the cached texture dirty flag. */
 void initSplitScreenRegions(int numRegions) {
     float two;
@@ -111,7 +111,7 @@ void initSplitScreenRegions(int numRegions) {
     int regionCount;
 
     zero = sBlurCopyZeroF;
-    one = lbl_8056508C;
+    one = sBlurCopyOneF;
     two = lbl_80565094;
     negOne = lbl_80565088;
     *(int *)((char *)splitRegionTable + 0x90) = numRegions;
@@ -207,13 +207,13 @@ void fn_802DD754(void)
 
 }
 #pragma pop
-extern float lbl_8056508C, sBlurCopyZeroF, lbl_80565094, lbl_80565098;
+extern float sBlurCopyOneF, sBlurCopyZeroF, lbl_80565094, lbl_80565098;
 extern float lbl_805650A8, lbl_805650AC, lbl_805650B0, lbl_805650B4;
 extern float lbl_805650B8, lbl_805650BC, lbl_805650C0, lbl_805650C4;
 extern int gxAllocDisplayListBuffer(int);
 extern void GXSetArray(unsigned int, void *, unsigned int);
 extern void GXBegin(unsigned char, unsigned char, unsigned short);
-extern float lbl_8056508C,sBlurCopyZeroF,lbl_80565094,lbl_80565098;
+extern float sBlurCopyOneF,sBlurCopyZeroF,lbl_80565094,lbl_80565098;
 extern float lbl_805650A8,lbl_805650AC,lbl_805650B0,lbl_805650B4;
 extern float lbl_805650B8,lbl_805650BC,lbl_805650C0,lbl_805650C4;
 extern void GXSetArray(unsigned int,void *,unsigned int);
@@ -292,7 +292,7 @@ void fn_802DD898(void *arg0, float farg0, float farg1)
   v[(i * 6) + 4] = vl + ((((0, vh)) - vl) * t09);
   ((unsigned int *) v)[(i * 6) + 5] = __repair_alpha_1;
   i += 1;
-  t1 = lbl_8056508C;
+  t1 = sBlurCopyOneF;
   xl = *((float *) (((char *) box) + 0x0));
   xh = *((float *) (((char *) box) + 0x4));
   v[(i * 6) + 0] = xl + ((xh - xl) * t0_1);
@@ -660,7 +660,7 @@ void resetSplitRegionTable(void) {
 
 extern unsigned int lbl_802FAD58[];
 extern int gEfbWidth, gEfbHeight;
-extern float lbl_8056508C, sBlurCopyZeroF;
+extern float sBlurCopyOneF, sBlurCopyZeroF;
 extern double lbl_805650A0;
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDescv(void *);
@@ -698,7 +698,7 @@ void fn_802DE788(void) {
         GXSetVtxAttrFmtv(0, fmt);
     }
     GXSetViewport(sBlurCopyZeroF, sBlurCopyZeroF,
-        (float)gEfbWidth, (float)gEfbHeight, sBlurCopyZeroF, lbl_8056508C);
+        (float)gEfbWidth, (float)gEfbHeight, sBlurCopyZeroF, sBlurCopyOneF);
     {
         float proj[4][4] = {
             { 1.0f, 0.0f, 0.0f, 0.0f },
