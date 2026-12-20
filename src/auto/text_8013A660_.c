@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055E160;
+extern char gAiSkillSpeedTableBuilt;
 extern int difficultyPrefixes[3];
 extern char gAiSkillSpeedTable[];
 extern int stageRowFractions[];
@@ -441,14 +441,14 @@ extern float defaultSkillRange;
     aiSpeedFactor = aiDefaultSpeedBase;
     addFloatSliderRow((int)(void *)lbl_8032C358, (int)(void *)&aiSpeedFactor,
                 lbl_80561450, lbl_80561454, defaultSkillRange);
-    lbl_8055E160 = 1;
+    gAiSkillSpeedTableBuilt = 1;
     aiSpeedUseFallback = 0;
 }
 
 void fn_8013B56C(void) {
     /* Clear the flag raised by buildAiSkillSpeedTable when it builds the AI skill/speed table;
        called during subsystem teardown (shutdownAiCarInfo). */
-    lbl_8055E160 = 0;
+    gAiSkillSpeedTableBuilt = 0;
 }
 
 #pragma scheduling invalid_target
