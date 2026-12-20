@@ -433,9 +433,9 @@ void fn_8026083C(void *row) {
     *(u8 *)((u8 *)row + 0x1C) = 0;
 }
 
-void setSelectorItemDimFlag(void *item) {
+/* Set this selector widget's group-dim flag at +0x1D. */ void setSelectorItemDimFlag(void *widget) {
     /* Set this selector item widget's dim flag at +0x1D. */
-    *(u8 *)((u8 *)item + 0x1D) = 1;
+    *(u8 *)((u8 *)widget + 0x1D) = 1;
 }
 
 /* --- one group row of the challenge-difficulty selector ------------------ */
