@@ -57,9 +57,6 @@ void emptyPoolEntryCtor(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #pragma scheduling 603
-#pragma pool_data on
-#pragma pool_strings off
-#pragma readonly_strings off
 extern "C" void fn_802A81F0(void) {
     struct Mgr {
         virtual void m0(); virtual void *child(int);
@@ -71,10 +68,10 @@ extern "C" void fn_802A81F0(void) {
         virtual void m12(); virtual long long get2(const char *);
     };
     struct Cfg { char unk0[0x68]; char unk68[4]; };
-    unsigned int off;
+    int off;
     int *tbl;
     Cfg *cfg = (Cfg *)lbl_80349D08;
-    char *entry;
+    char *entry; /* cfg pooled */
     int i;
     Mgr *mgr;
     int index;
