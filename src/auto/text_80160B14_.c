@@ -32,7 +32,7 @@ void fn_80160B14(void) {
     out[1] = y;
 }
 
-void scaleVector2(float *out, float *a, float scale) {
+/* Store the 2D vector scale * a into out (out = a * scale). */ void scaleVector2(float *out, float *a, float scale) {
     /* Store the 2D vector scale out = a * scale. */
     float x = a[0] * scale;
     float y = a[1] * scale;
