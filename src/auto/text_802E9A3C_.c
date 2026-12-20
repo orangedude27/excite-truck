@@ -1272,10 +1272,10 @@ void clearTrackMusicRequest(void) {
 
 #pragma push
 #pragma dont_inline on
-void setMasterSoundVolume(float volume) {
+void setMasterSoundVolume(float newVolume) {
     /* Store the master sound volume in masterSoundVolume. If sound/music is already
        enabled (gSoundEnabled), re-run the enable helper so the new volume takes effect. */
-    masterSoundVolume = volume;
+    masterSoundVolume = newVolume;
     if ((unsigned char)gSoundEnabled != 0) {
         enableSound();
     }
