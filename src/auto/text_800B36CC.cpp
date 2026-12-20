@@ -22760,7 +22760,7 @@ extern "C" s32 deleteObjectIfDeleting4(s32 object, s32 deleteFlag) {
 }
 
 /* Return the u16 field at offset 8 of the object referenced by holder+0xC. */
-extern "C" u16 fn_800D441C(void *holder) {
+extern "C" u16 animTransformGetFrameSize(void *holder) {
     return *(u16 *)(*(u8 **)((u8 *)holder + 0xC) + 8);
 }
 
