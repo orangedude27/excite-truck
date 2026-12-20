@@ -1838,7 +1838,7 @@ extern void wudSyncDeviceFiber(void);
 extern void deleteAllDevicesFiber(void);
 /* Periodic-alarm handler: switch to the WUD sync-device fiber (wudSyncDeviceFiber)
  * on the shared WUD alarm stack. */
-void wudSyncDeviceAlarm(u32 pAlarm, u32 pContext) {
+/* WUD periodic alarm callback: switches onto the sync-device fiber (wudSyncDeviceFiber) on the shared WUD alarm stack. */ void wudSyncDeviceAlarm(u32 pAlarm, u32 pContext) {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSyncDeviceFiber, (u8*)&lbl_80393680 + 0x1000);
 }
 
