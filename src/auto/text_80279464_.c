@@ -9,9 +9,9 @@ void resetRaceEventBootstrap(void* unused) {
 
 extern void* alarmHandlerFirstStage(void*);
 extern void alarmHandlerSecondStage(void*);
-void runAlarmHandlerStages(void* alarm) {
+/* Alarm callback: runs the empty first- and second-stage alarm handlers in sequence and forwards the result. */ void runAlarmHandlerStages(void* context) {
     /* Alarm callback: run the alarmHandlerFirstStage and alarmHandlerSecondStage handlers (both currently no-ops). */
-    alarmHandlerSecondStage(alarmHandlerFirstStage(alarm));
+    alarmHandlerSecondStage(alarmHandlerFirstStage(context));
 }
 
 extern void *getSceneState(void);
