@@ -5190,7 +5190,7 @@ void fn_80070984(u32 traceMask, void *format) {
  * only while the BTE board runs in serial-app mode, bte_target_mode ==
  * BTE_MODE_SERIAL_APP (0, the first target mode of bte.h).  The prototype above
  * keeps the two-argument form this TU's cast call sites use. */
-void bteLogMsg4(u32 trace_set_mask, void *fmt_str) {
+/* BTE trace wrapper LogMsg_4: forward a four-parameter trace message (params pass through in r5..r8) to LogMsg only while sBteTargetMode == 0 (serial-app). */ void bteLogMsg4(u32 trace_set_mask, void *fmt_str) {
 #define bte_target_mode sBteTargetMode
     if (bte_target_mode == 0 /* BTE_MODE_SERIAL_APP */) {
         LogMsg(trace_set_mask, fmt_str);
