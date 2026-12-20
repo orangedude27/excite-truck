@@ -9875,19 +9875,19 @@ void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 m
 }
 
 char getGamePadState(void) {
-    extern char lbl_8055DF08;
-    return lbl_8055DF08;
+    extern char gModeExitRequest;
+    return gModeExitRequest;
 }
 
 #pragma opt_propagation on
 #pragma scheduling on
-extern char lbl_8055DF08;
+extern char gModeExitRequest;
 char getModeExitRequest(void);
 
 void clearModeExitRequest(void) {
     /* Clear the global mode-exit request flag read by getModeExitRequest; mode loops poll
        it to break out and tear down, so this resets it before starting a new mode. */
-    lbl_8055DF08 = 0;
+    gModeExitRequest = 0;
 }
 
 #pragma dont_inline on
