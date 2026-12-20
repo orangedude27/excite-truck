@@ -58,7 +58,7 @@ s32 allocateSaveSlot(s32 status) {
     ((SaveInterface *)iface)->slotCount = slotCount + 1;
     return 0;
 }
-void fn_80245118(void) {
+void installNandSaveInterface(void) {
     /* Install the NAND-save interface object as the active save interface. */
     setNandSaveInterface((s32)&gNandSaveInterfaceObj);
 }
