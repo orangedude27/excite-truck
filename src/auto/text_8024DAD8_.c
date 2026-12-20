@@ -2912,9 +2912,9 @@ s32 fn_80252468(void *list) { return *(s32 *)((char *)list + 8); }
 
 /* Returns the base address of the indexed 0x48-byte chassis record in the
    ChassisList's array (the array pointer lives at +4 of the list). */
-s32 getChassisRecord(void *list, s32 chassisIndex) {
+/* Returns the base address of the indexed 0x48-byte chassis record in the ChassisList's array (the array pointer lives at +4 of the list). */ s32 getChassisRecord(void *chassisList, s32 chassisIndex) {
     s32 offset = chassisIndex * 0x48;
-    s32 *records = *(s32 **)((char *)list + 4);
+    s32 *records = *(s32 **)((char *)chassisList + 4);
     return (s32)records + offset;
 }
 
