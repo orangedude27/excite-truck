@@ -53,7 +53,7 @@ extern char *getLocalizedText(char *);
 long isEventPathCleared(void *);
 extern long gEventPathOracle;
 long findEventPathRecordByName(void *, const char *);
-void *fn_8027C258(void *, long);
+void *getEventPathRecordByIndex(void *, long);
 long *getEventPathRecord(void *, const char *);
 long isCareerPathCleared(void *);
 long *findContestEvent(long, long);
@@ -377,7 +377,7 @@ extern "C" void loadValueFileIntoTable(long arg0, long *arg1, signed char arg2)
   };
   ((char *) arg0)[0xBCC] = arg2;
   register char *self = (char *) arg0;
-  long i;
+  unsigned long i;
   Item *item;
   *((ValueFile **) (self + 4)) = (ValueFile *) getQuietValueFile(arg1);
   if ((*((ValueFile **) (self + 4))) == 0)
@@ -1147,7 +1147,7 @@ found:
     return recordIndex;
 }
 #pragma pop
-void *fn_8027C258(void *container, long index) {
+void *getEventPathRecordByIndex(void *container, long index) {
     // Return the 0xC-byte record at index in the container's table (base pointer at +0xAF0C).
     return (char *)*(void **)((char *)container + 0xAF0C) + index * 0xC;
 }
@@ -1445,7 +1445,7 @@ long careerBracketReachedHandler(void *arg0) {
     if (index == 0)
         return 1;
     return isCareerPathCleared(getEventPathRecord((void *)gEventPathOracle,
-        *(char **)((char *)fn_8027C258((void *)gEventPathOracle, index - 1) + 4)));
+        *(char **)((char *)getEventPathRecordByIndex((void *)gEventPathOracle, index - 1) + 4)));
 }
 #pragma pop
 /* Career-path branch handler for dispatchContestEventByName: a constant "return true" predicate
