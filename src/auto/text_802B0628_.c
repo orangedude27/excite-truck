@@ -204,7 +204,7 @@ void fn_802B0874(void) {
 }
 #pragma pop
 /* Reset the global block pool's used-count to 0, freeing all currently allocated blocks at once. */
-void fn_802B0904(void) {
+void resetBlockPoolUsedCount(void) {
     typedef struct {
         void *bufferBase;
         void *entries;
@@ -461,7 +461,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
 extern char lbl_8055F980;
 char isSoftWaterMapPresent(void);
 char fn_802B05EC(void);
-void fn_802B0904(void);
+void resetBlockPoolUsedCount(void);
 void resetRenderStatistics(void);
 int fn_802CFFA0(void);
 int stricmp(const char *, const char *);
@@ -518,7 +518,7 @@ void callWithCallback(void (*callback)(void *), void *arg) {
     ((int *)materialState)[0x320 / 4] = 0x3000;
     ((int *)materialState)[0x31c / 4] = 0;
     resetRenderStatistics();
-    fn_802B0904();
+    resetBlockPoolUsedCount();
 
     batchTable = (int *)materialState;
     for (batchIndex = 0; batchIndex < 13; batchIndex++) {
