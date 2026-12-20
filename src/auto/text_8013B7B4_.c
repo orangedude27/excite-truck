@@ -211,7 +211,7 @@ void fn_8013BAE4(int arg0) {
 
 /* Copies the stored score (record +0x0) into *outScore and returns the flag
  * byte at +0x4, which records whether that score fell below the threshold. */
-u8 readCatchupScore(float *outScore) {
+/* Copy the stored catchup score into *outScore and return the flag byte at +4 (whether that score fell below the threshold). */ u8 readCatchupScore(float *outScore) {
     *outScore = sCatchupStatus[0];
     return *((u8 *)sCatchupStatus + 4);
 }
