@@ -1038,14 +1038,15 @@ typedef struct ExtraDelayItem {
 } ExtraDelayItem;
 
 void initCreditsExtraDelayItem(void *obj) {
-    /* Construct a credits extra_delay item: install its method table lbl_803465B8, zero the int at +0x14, and init the delay/timer floats at +0x18/+0x1C to 0.0f. */
+    /* Construct a credits extra_delay item: install its method table lbl_803465B8, clear field14, and zero-init the delay/timer floats. */
     extern char lbl_803465B8[];
     extern float lbl_80563BF0;
+    ExtraDelayItem *item = (ExtraDelayItem *)obj;
     float value = lbl_80563BF0;
     *(void **)obj = lbl_803465B8;
-    *(int *)((char *)obj + 0x14) = 0;
-    *(float *)((char *)obj + 0x18) = value;
-    *(float *)((char *)obj + 0x1C) = value;
+    item->field14 = 0;
+    item->delay = value;
+    item->field1C = value;
 }
 
 void fn_8026557C(void *arg0, float extraDelay) {
