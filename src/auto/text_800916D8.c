@@ -3651,7 +3651,7 @@ extern s32 rfc_parse_data(void *, void *, u8 *);
 #pragma push
 #pragma opt_common_subs off
 #pragma pop
-void rfcRegisterLcidMcb(void *p_mcb, u32 lcid) {
+/* Register an RFCOMM MCB in rfc_cb's lcid->MCB table (one slot per application L2CAP CID). */ void rfcRegisterLcidMcb(void *p_mcb, u32 lcid) {
     /* Register an RFCOMM multiplexer control block in rfc_cb's lcid -> MCB
        lookup table, one pointer slot per application L2CAP channel. */
 #define RFCOMM_LCID_MCB_TABLE 0x3C
