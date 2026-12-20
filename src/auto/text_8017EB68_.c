@@ -248,7 +248,7 @@ extern f32 gPedalReleaseRate;
 extern f32 gSteerSmoothing;
 extern f32 gThrottleRampRate;
 extern f32 gBrakeRampRate;
-extern f32 lbl_80561C6C;
+extern f32 gClutchRampRate;
 extern f32 lbl_80561C70;
 extern f32 lbl_80561C74;
 extern f32 lbl_80561C78;
@@ -427,7 +427,7 @@ void updateDriverControls(f32 dt) {
 #define K_STEER_SMOOTH    gSteerSmoothing  /* 0.4f: steering smoothing weight / look dead spot */
 #define K_THROTTLE_RATE   gThrottleRampRate  /* 6.0f: throttle ramp, times throttle_speed */
 #define K_BRAKE_RATE      gBrakeRampRate  /* 12.0f: brake ramp, times brake_speed */
-#define K_CLUTCH_RATE     lbl_80561C6C  /* 10.0f: clutch ramp per second */
+#define K_CLUTCH_RATE     gClutchRampRate  /* 10.0f: clutch ramp per second */
 #define K_CLUTCH_RELEASE  lbl_80561C70  /* 5.0f: clutch release per second */
 #define K_LOOK_DEAD_SPOT  lbl_80561C74  /* 0.07f: camera look dead spot */
 #define K_LOOK_RATE       lbl_80561C78  /* 4.0f: camera look per second */
@@ -1070,7 +1070,7 @@ void physDriverUpdate(f32 dt) {
         updatePointerState(1);
         zero = gConstZero;
         k70 = lbl_80561C70;
-        k6C = lbl_80561C6C;
+        k6C = gClutchRampRate;
         k68 = gBrakeRampRate;
         k64 = gThrottleRampRate;
         k5C = gPedalReleaseRate;
