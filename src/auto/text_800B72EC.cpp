@@ -4570,9 +4570,9 @@ extern "C" s32 getSdCardInfo(s32 driveIndex, u32 *info) {
 }
 
 extern "C" u8 lbl_802F3218[];
-extern "C" s32 initSdDevice(void *obj, s32 param) {
+/* Construct an SD device object: install the SD ops table lbl_802F3218 at +0 and store deviceParam at +4. */ extern "C" s32 initSdDevice(void *obj, s32 deviceParam) {
     /* Initialise this object: store the given parameter at +0x4 and install its vtable (lbl_802F3218) at +0x0. */
-    *(s32 *)((u8 *)obj + 4) = param;
+    *(s32 *)((u8 *)obj + 4) = deviceParam;
     *(u8 **)obj = lbl_802F3218;
     return 0;
 }
