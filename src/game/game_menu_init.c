@@ -154,7 +154,7 @@ extern void shutdownAchievementSystem(void);
 extern void fn_800218F4(void);
 extern void shutdownTipsOverlay(void);
 
-extern u32 lbl_8055890C;
+extern u32 localeEntryId;
 extern u32 lbl_802FAFA0[];
 extern char lbl_8034EC58[];
 extern const char interludeOptionName[];
@@ -216,7 +216,7 @@ void fn_800049C0(void) DECOMP_DONT_INLINE {
 #pragma scheduling on
 /* Handle one init-table entry: when it matches the special winky id, run the per-language init. */
 void fn_80004AB8(u32 initId) DECOMP_DONT_INLINE {
-    if (initId == lbl_8055890C) {
+    if (initId == localeEntryId) {
         getLocaleNameForCurrentLanguage();
     }
 }
@@ -493,7 +493,7 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
 void fn_80005364(void) {
     u32 var1, var2, var3, var4, var5;
     fn_8000D838(&lbl_8055D320);
-    var1 = lbl_8055890C;
+    var1 = localeEntryId;
     var2 = 0xFFFF0000;
     var3 = 0;
     var4 = 0x7B;
