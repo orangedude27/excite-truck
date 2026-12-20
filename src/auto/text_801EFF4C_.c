@@ -916,7 +916,7 @@ void fn_801F1378(WheelInstance *wheel) {
     mrModelDrawIfVisible(*(int *)(table + index * 8), (char *)wheel + 0x18, -1, *(float *)(table + 0x44) + extraScale);
 }
 #pragma pop
-void drawPartModelIfVisible(int *objectHandle, void *param) {
+/* If the dereferenced object handle has active entries (count at +0x12C > 0), draw its model (+0xEC) via mrModelDrawIfVisible with the given param and a -1 mask. */ void drawPartModelIfVisible(int *objectHandle, void *param) {
     /* If the object has active entries (count at +0x12C > 0), apply its model transform:
        call mrModelDrawIfVisible with the model handle at +0xEC, the given param and a -1 mask. */
     int object = *objectHandle;
