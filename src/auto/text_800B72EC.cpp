@@ -7418,7 +7418,7 @@ extern "C" s32 lbl_80559270[];
 extern "C" s32 decodeHuffmanSymbol(s32, s32, s32*);
 extern "C" s32 readBitsMSBFirst(const u8*, s32, u32*);
 extern "C" void fn_800C08A8(void*, s32, s32, s16*, s32, s32, s16*);
-extern "C" void fn_800C0B68(struct Fn800C0B68Context*, s32, s32, s16*, s32, s32, s16*);
+extern "C" void decodeTernaryQuad(struct Fn800C0B68Context*, s32, s32, s16*, s32, s32, s16*);
 extern "C" u16 readBitStreamBits(u8*, s32, u32*);
 #pragma push
 #pragma use_lmw_stmw on
@@ -7580,7 +7580,7 @@ count1Limit = *(s16*)((u8*)arg0 + 0x288);
 if (spC == 0) {
 fn_800C08A8(arg0, count1Limit, (s32)arg1, (s16*)arg2, outputIndex, arg8, arg10);
 } else {
-fn_800C0B68((struct Fn800C0B68Context*)arg0, count1Limit, (s32)arg1, (s16*)arg2, outputIndex, arg8, arg10);
+decodeTernaryQuad((struct Fn800C0B68Context*)arg0, count1Limit, (s32)arg1, (s16*)arg2, outputIndex, arg8, arg10);
 }
 return 0;
 }
@@ -7732,7 +7732,7 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
 struct Fn800C0B68Context { u8 pad[0xC]; u32 bitIndex; s32 limit; };
 extern "C" s32 readBitsMSBFirst(const u8 *, s32, u32 *);
 #pragma unroll 1
-extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6)
+extern "C" void decodeTernaryQuad(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6)
 {
   s16 var_r0;
   s16 var_r3;
