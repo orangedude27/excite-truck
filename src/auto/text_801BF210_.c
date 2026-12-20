@@ -850,7 +850,7 @@ void fn_801C02F4(void *arg0) {
     }
 }
 #pragma pop
-int fn_801C0440(void *sceneLight) {
+int isSceneLightInUse(void *sceneLight) {
     // Nonzero if this scene light is in use: +0x1EC holds its owner id (0 when free).
     return *(int *)((char *)sceneLight + 0x1EC) != 0;
 }
