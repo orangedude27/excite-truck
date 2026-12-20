@@ -637,7 +637,7 @@ extern "C" void fn_80211F44(void) { fn_80211690(1); }
  * fonts (a zero argument there only drops two entries of that table). */
 extern "C" void shutdownUiCompletely(void) { shutdownUISubsystem(1); }
 
-extern "C" int isUiModeInactive(void) {
+/* True while the UI subsystem (set up by fn_80211690) has no mode active: sUiMode == 0. */ extern "C" int isUiModeInactive(void) {
     /* True while the UI subsystem set up by fn_80211690 has no mode active (its mode flag is still 0). */
     #define s_uiMode sUiMode
     return s_uiMode == 0;
