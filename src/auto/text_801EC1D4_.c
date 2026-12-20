@@ -501,7 +501,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
 /* 1 when the vehicle render object's owner data (+0x3C) still has its +0x2D4
  * float above the global threshold s_floatEpsilon (0x34 in .sdata, so any
  * positive value passes). */
-long isVehicleOwnerEffectPending(void *vehicleRender) {
+/* Return 1 when the vehicle render object's owner data (+0x3C) has its +0x2D4 float above the tiny epsilon s_floatEpsilon. */ long isVehicleOwnerEffectPending(void *vehicleRender) {
     return *(float *)(*(char **)((char *)vehicleRender + 0x3C) + 0x2D4) > *(float *)&s_floatEpsilon;
 }
 
