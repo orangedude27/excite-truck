@@ -1215,10 +1215,10 @@ extern "C" int showCreditsPage(void *valueList) {
 #pragma cplusplus off
 #pragma pop
 extern char sFadeInTrailName[4];
-extern void fn_80236954(void *queue);
+extern void activateTrailByName(void *queue);
 /* Start the "fade_in" trail: activate its named table entry and clear its group. */
 void startFadeInTrail(void) {
-    fn_80236954(sFadeInTrailName);
+    activateTrailByName(sFadeInTrailName);
 }
 
 /* Fade-in trail callback: run the uiAnime script value pass, then when the "fade_in" trail has finished (status 2) request the fade result 0 and skip the next speaker-volume refresh. */ void updateFadeInTrail(void) {
@@ -1289,7 +1289,7 @@ void startFadeIn(void)
     runDescriptorUiFlow(descriptor.v, -999, -999, 1);
 }
 #pragma pop
-extern void fn_80236954(void *);
+extern void activateTrailByName(void *);
 extern int getTrailStatusByName(void *);
 extern void requestSpeakerRefreshSkip(void);
 extern void requestFade(int);
@@ -1302,7 +1302,7 @@ int fn_80128668(void); /* C++ "new" deallocator: MemFreeRing(object, 3); cast th
 #pragma small_data off
 /* Registers the "fade_out" trail with the trail manager (marks it as reached). */
 void registerFadeOutTrail(void) {
-    fn_80236954(sFadeOutTrailName);
+    activateTrailByName(sFadeOutTrailName);
 }
 #pragma pop
 void checkFadeOutTrailDone(void) {

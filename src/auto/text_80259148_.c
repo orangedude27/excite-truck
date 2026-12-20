@@ -1893,7 +1893,7 @@ void fn_8025B784(void) {
 extern int stricmp(const char *, const char *);
 extern float getFrameDeltaTime(void);           // seconds since the last frame
 extern int fn_8001EFA8(int achievement);  // how many thresholds an achievement has
-extern void fn_80236954(void *);          // marks the achievement of this name as reached
+extern void activateTrailByName(void *);          // marks the achievement of this name as reached
 extern void fn_80236958(void *);          // clears the "reached" flag of this achievement name
 extern void requestFade(int);             // asks for a result sound to be played
 extern float lbl_80563B34;                // 0.8f: seconds the value waits before it starts climbing
@@ -1927,7 +1927,7 @@ extern float lbl_80563B34;                // 0.8f: seconds the value waits befor
     // A new threshold name that has not been handed to the achievement list yet:
     // report the achievement as reached and remember the name.
     if (stricmp(row->shownRankName, row->rankName) != 0 && row->rankName[0] != 0) {
-        fn_80236954(ctx + 0x464);
+        activateTrailByName(ctx + 0x464);
         shownSrc = (unsigned char *)(row->rankName);
         shownDst = (unsigned char *)(row->shownRankName);
         shownLeft = 0x32;

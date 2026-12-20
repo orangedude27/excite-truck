@@ -2531,7 +2531,7 @@ extern "C" void fn_80251D7C(void *arg0) {
     extern f32 getFrameDeltaTime(void);
     extern void showActiveWindowGroup(s32);
     extern s32 isUiCarObjectActive(void *);
-    extern void fn_80236954(void *);
+    extern void activateTrailByName(void *);
     extern double __fabs(double);
     extern f32 lbl_80563960;
     extern const f32 lbl_80563970;
@@ -2684,7 +2684,7 @@ copy6_end: ;
             }
             if (isUiCarObjectActive(M2C_FIELD(arg0, void *, 0x20)) != 0) {
                 if (M2C_FIELD(arg0, u8, 0x19C) == 0) {
-                    fn_80236954(&lbl_803446D4[0]);
+                    activateTrailByName(&lbl_803446D4[0]);
                 }
                 M2C_FIELD(arg0, u8, 0x19C) = 1;
             } else {

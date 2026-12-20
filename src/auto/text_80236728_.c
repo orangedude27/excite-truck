@@ -223,7 +223,7 @@ void fn_80236950(void) { fn_80237A9C(); }
 
 /* Thunk for the trail/anim "activate by name" hook: forwards the name to
  * selectTrail, which selects the named entry and clears the others in its group. */
-void fn_80236954(char *name, void *unused) { selectTrail(name, unused); }
+void activateTrailByName(char *name, void *unused) { selectTrail(name, unused); }
 
 extern void deselectTrail(char *, int);
 /* Thunk for the trail/anim "deactivate by name" hook: forwards the name to

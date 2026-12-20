@@ -432,7 +432,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     int desc[5];
     int arr[3];
     int index;
-    int hash1;
+    
     int hash2;
     int *atable;
     int a0, a1, a2;
@@ -442,6 +442,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     register int three;
     register int six, b860, minusTwo, thirteen, eight, bab8, two;
     register void *func;
+    int *temp;
 
     boundedSprintf(buffer, 0x64, lbl_803481D0, arg0);
     objects[0][0] = zero;
@@ -450,33 +451,31 @@ extern "C" void fn_8027EEE4(int arg0) {
     index = arg0 - 1;
     objects[0][3] = zero;
     objects[0][4] = zero;
-    hash1 = ((int (*)(int, int))getLocalizedText)((int)lbl_803481F8, (int)lbl_804B3018);
+    arg0 = ((int (*)(int, int))getLocalizedText)((int)lbl_803481F8, (int)lbl_804B3018);
     three = 3;
+    objects[1][3] = 0;
     objects[1][0] = (int)&lbl_8055C7D0;
     objects[1][1] = three;
-    objects[1][2] = hash1;
-    objects[1][3] = 0;
+    objects[1][2] = arg0;
     objects[1][4] = zero;
     hash2 = getLocalizedText((int)buffer);
     atable = (int *)lbl_802FA85C;
-    a0 = *atable++;
-    a1 = atable[0];
-    a2 = atable[1];
-    arr[0] = a0;
-    arr[1] = a1;
-    arr[2] = a2;
+    arr[0] = *atable++;
+    arr[2] = atable[1];
+    arr[1] = atable[0];
     d1 = lbl_802FA898[1];
     d2 = lbl_802FA898[2];
     d3 = lbl_802FA898[3];
     d4 = lbl_802FA898[4];
     b0 = ((int *)&gUiMenuState)[0];
-    b1 = ((int *)&gUiMenuState)[1];
-    b2 = ((int *)&gUiMenuState)[2];
-    b3 = ((int *)&gUiMenuState)[3];
-    b4 = ((int *)&gUiMenuState)[4];
+    temp = (int *)&gUiMenuState;
+    b1 = temp[1];
+    b4 = temp[4];
+    b3 = temp[3];
+    b2 = temp[2];
     func = (void *)setSelectionMode2Flag;
     six = 6;
-    b860 = (int)&sEmptyItemLabel;
+    b860 = sEmptyItemLabel;
     minusTwo = -2;
     thirteen = 13;
     eight = 8;
@@ -485,10 +484,10 @@ extern "C" void fn_8027EEE4(int arg0) {
     objects[2][0] = (int)&lbl_8055C7D8;
     objects[2][1] = three;
     objects[2][2] = hash2;
+    objects[3][1] = six;
+    objects[3][0] = b860;
     objects[2][3] = 0;
     objects[2][4] = zero;
-    objects[3][0] = b860;
-    objects[3][1] = six;
     objects[3][2] = zero;
     objects[3][3] = minusTwo;
     objects[3][4] = thirteen;
@@ -498,14 +497,14 @@ extern "C" void fn_8027EEE4(int arg0) {
     objects[4][3] = two;
     objects[4][4] = zero;
     objects[5][0] = b0;
+    objects[5][4] = b4;
     objects[5][1] = b1;
     objects[5][2] = b2;
     objects[5][3] = b3;
-    objects[5][4] = b4;
-    desc[1] = d1;
-    desc[2] = d2;
-    desc[3] = d3;
     desc[4] = d4;
+    desc[3] = d3;
+    desc[2] = d2;
+    desc[1] = d1;
     desc[0] = arr[index];
     desc[1] = (int)objects;
     selectionMode2Flag = 0;
@@ -1471,7 +1470,7 @@ extern "C" int fn_802808D0(void) {
     extern int fn_80019714(void);
     extern int playUiSound(int);
     extern void boundedSprintf();
-    extern void fn_80236954(char *);
+    extern void activateTrailByName(char *);
     extern char lbl_80348480[];
     char buffer[0x1E];
     int index;
@@ -1482,7 +1481,7 @@ extern "C" int fn_802808D0(void) {
             ((void (*)(char *, int, const char *, ...))boundedSprintf)(
                 buffer, 0x1E, lbl_80348480,
                 Finder::getSlot((void *)lbl_8055F688) + 1);
-            fn_80236954(buffer);
+            activateTrailByName(buffer);
             return 1;
         }
         suppressUiKeySound();
@@ -1846,7 +1845,7 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
 extern "C" FN81138_RET fn_80281138(void) {
     extern int boundedSprintf(char *, int, const char *, const char *, int);
     extern int isUiAnimeDirectionClear(void);
-    extern void fn_80236954(char *);
+    extern void activateTrailByName(char *);
     extern void *lbl_8055F694;
     extern char lbl_8034848C[];
     extern char lbl_8034849C[];
@@ -1862,7 +1861,7 @@ extern "C" FN81138_RET fn_80281138(void) {
             : fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer1, 0x1E, lbl_8034848C, index + 1);
-        fn_80236954(buffer1);
+        activateTrailByName(buffer1);
     }
     selected = lbl_8055F694;
     if (selected != 0) {
@@ -1874,7 +1873,7 @@ extern "C" FN81138_RET fn_80281138(void) {
             : fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, selected);
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer2, 0x1E, lbl_8034849C, idx + 1);
-        fn_80236954(buffer2);
+        activateTrailByName(buffer2);
     }
 }
 #pragma scheduling on
@@ -3107,7 +3106,7 @@ extern "C" char lbl_8055C864[1];
 extern "C" unsigned int lbl_8055F688;
 extern "C" float lbl_80564200;
 extern "C" void boundedSprintf(char *, int, const char *, ...);
-extern "C" void fn_80236954(char *);
+extern "C" void activateTrailByName(char *);
 extern "C" void addAnimToWaitFor(char *);
 /* Per-frame update of the ring menu widget: refresh its centre, show flag and context, then fill the earned/total counter, highlighted item name and value readouts from the item list and message manager. */ extern "C" void updateRingMenuInfo(void *widget) {
     /* Per-frame update of the ring menu's information fields.  The widget owns
@@ -3162,7 +3161,7 @@ extern "C" void addAnimToWaitFor(char *);
             /* While the list is playing a trail, (re)select the "cup_perfected"
              * one and queue its name (lbl_80348940 is that name table). */
             if ((*(Widget **)(p + 0x60))->isActive() != 0 && p[0xcc] == 0) {
-                fn_80236954(lbl_80348940);
+                activateTrailByName(lbl_80348940);
                 addAnimToWaitFor(lbl_80348940);
             }
             temp = 0;
@@ -3327,7 +3326,7 @@ extern "C" void fn_802849E8(void *arg0) {
     w = *(Widget **)(p + 0x60);
     if (w != 0) {
         if (w->isActive() != 0 && p[0xcc] == 0) {
-            fn_80236954(lbl_80348940);
+            activateTrailByName(lbl_80348940);
             addAnimToWaitFor(lbl_80348940);
         }
         sel = -((unsigned int)arg0 == (unsigned)lbl_8055F688);
@@ -3506,7 +3505,7 @@ static inline void fn_802857A8_post(void *entry, const char *name) {
     char text[0x64];
     boundedSprintf(text, 0x64, &lbl_8055C86C, name,
                 fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
-    fn_80236954(text);
+    activateTrailByName(text);
     addAnimToWaitFor(text);
 }
 
@@ -3594,7 +3593,7 @@ void fn_802857A8(void *arg0) {
                         s = base + 0xb00;
                         boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
                             fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
-                        fn_80236954(tmp0);
+                        activateTrailByName(tmp0);
                         addAnimToWaitFor(tmp0);
                     }
                 }
@@ -3605,7 +3604,7 @@ void fn_802857A8(void *arg0) {
                         s = base + 0xb10;
                         boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
                             fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
-                        fn_80236954(tmp1);
+                        activateTrailByName(tmp1);
                         addAnimToWaitFor(tmp1);
                     }
                 }
@@ -3623,14 +3622,14 @@ void fn_802857A8(void *arg0) {
                                 s = base + 0xb24;
                                 boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
                                     fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
-                                fn_80236954(tmp2);
+                                activateTrailByName(tmp2);
                                 addAnimToWaitFor(tmp2);
                             } else {
                                 ((Drawer *)fn_8027ED70())->v12(base + 0x180);
                                 s = base + 0xb30;
                                 boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
                                     fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
-                                fn_80236954(tmp3);
+                                activateTrailByName(tmp3);
                                 addAnimToWaitFor(tmp3);
                             }
                         }
@@ -3665,7 +3664,7 @@ static inline void fn_80285CB8_post(void *entry, const char *name) {
     char text[0x64];
     boundedSprintf(text, 0x64, &lbl_8055C86C, name,
                 fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
-    fn_80236954(text);
+    activateTrailByName(text);
     addAnimToWaitFor(text);
 }
 
