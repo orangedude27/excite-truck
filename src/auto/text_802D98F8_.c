@@ -5,7 +5,7 @@
 void AIRegisterDMACallback_800591F0(s32);
 void fn_802D992C(void);
 void onPowerButtonPressed(void);
-extern s32 lbl_8055FE3C;
+extern s32 gDvdDriveState;
 extern u8 lbl_8055FE40;
 extern s32 lbl_8055FE44;
 extern char lbl_8034C838[];
@@ -31,12 +31,12 @@ extern char powerButtonPressedFlag;
 #pragma scheduling invalid_target
 void fn_802D992C(void)
 {
-  s32 count = ((u32) __cntlzw((u32) (lbl_8055FE3C - 1))) >> 5;
+  s32 count = ((u32) __cntlzw((u32) (gDvdDriveState - 1))) >> 5;
   s32 driveStatus = DVDGetDriveStatus();
   switch (driveStatus)
   {
     case -1:
- do { lbl_8055FE3C = 0; break; do { case 0: lbl_8055FE3C = 2; break; case 1: lbl_8055FE3C = 4; break; case 2: lbl_8055FE3C = 5; break; case 3: lbl_8055FE3C = 3; break; case 4: lbl_8055FE3C = 6; } while (0); } while (0);
+ do { gDvdDriveState = 0; break; do { case 0: gDvdDriveState = 2; break; case 1: gDvdDriveState = 4; break; case 2: gDvdDriveState = 5; break; case 3: gDvdDriveState = 3; break; case 4: gDvdDriveState = 6; } while (0); } while (0);
 
     case 5:
 
@@ -59,7 +59,7 @@ void fn_802D992C(void)
       if (lbl_8055FE40)
     {
       lbl_8055FE40 = 0;
-      lbl_8055FE3C = 1;
+      gDvdDriveState = 1;
     }
       break;
 
@@ -68,14 +68,15 @@ void fn_802D992C(void)
 
   }
 
-  if ((count != 0) && (lbl_8055FE3C != 2))
-  {
-    lbl_8055FE3C = 1;
+  if ((count != 0)) {
+      if ((gDvdDriveState != 2)) {
+        gDvdDriveState = 1;
+      }
   }
-  if (lbl_8055FE3C != lbl_8055FE44)
+  if (gDvdDriveState != lbl_8055FE44)
   {
-    lbl_8055FE44 = lbl_8055FE3C;
-    OSReport(lbl_8034C838);
+    lbl_8055FE44 = gDvdDriveState;
+    OSReport(lbl_8034C838, lbl_8055FE44);
   }
   if (GXGetCurrentGXThread())
   {
@@ -124,13 +125,13 @@ extern void shutdownDrawAndTextureState(void);
     }
     if ((u8)powerButtonPressedFlag != 0)
         KERNEL_Reset(2);
-    if (*(volatile s32 *)&lbl_8055FE3C != 1)
+    if (*(volatile s32 *)&gDvdDriveState != 1)
         lbl_8055FE4C = 0;
 
     stateMessages = (void **)(msgBase + 0x18C);
     flagOn = 1;
     for (;;) {
-        driveState = *(volatile s32 *)&lbl_8055FE3C;
+        driveState = *(volatile s32 *)&gDvdDriveState;
         if (driveState == 0)
             break;
         if ((u8)powerButtonPressedFlag != 0)
@@ -165,7 +166,7 @@ extern void shutdownDrawAndTextureState(void);
     }
 
     OSDisableInterrupts();
-    if (lbl_8055FE48 != 0 && lbl_8055FE3C == 0) {
+    if (lbl_8055FE48 != 0 && gDvdDriveState == 0) {
         Abend_Log(msgBase + 0x240);
         lbl_8055FE48 = 0;
         shutdownDrawAndTextureState();
@@ -178,12 +179,12 @@ extern void shutdownDrawAndTextureState(void);
 #pragma pop
 BOOL fn_802D9BF0(void) {
     /* Return TRUE when the DVD drive state is non-zero (a disc is present / the drive is not idle). */
-    return lbl_8055FE3C != 0;
+    return gDvdDriveState != 0;
 }
 
-/* Return TRUE when the DVD-drive state variable (lbl_8055FE3C) is 1 (ready). */
+/* Return TRUE when the DVD-drive state variable (gDvdDriveState) is 1 (ready). */
 BOOL fn_802D9C04(void) {
-    return (lbl_8055FE3C - 1) == 0;
+    return (gDvdDriveState - 1) == 0;
 }
 
 /* Registers the AI DMA callback (the DVD state poller) and the power/reset callback. */
