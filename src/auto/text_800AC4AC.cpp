@@ -3682,7 +3682,7 @@ extern "C" s32 fn_800AF574(void *object) {
 }
 #pragma dont_inline reset
 
-extern "C" s32 vfFatGetEndOfChainMarker(void *volume) {
+/* Return the end-of-chain marker for a volume's FAT type: fatType selects a 0x14-byte table entry whose +8 word is VF_FAT_END_OF_CHAIN(type). */ extern "C" s32 vfFatGetEndOfChainMarker(void *volume) {
     /* Return the FAT end-of-chain marker for this volume's FAT type: the s32 at +0x1C
      * selects FAT12/16/32, and lbl_802EEF40[type*0x14 + 8] is VF_FAT_END_OF_CHAIN(type). */
     s32 fatType = *(s32 *)((char *)volume + 0x1C);
