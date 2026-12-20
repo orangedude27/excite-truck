@@ -117,7 +117,7 @@ struct TextAseElement {
     char text[0x40];   /* 0x4C the value file's "text" */
 };
 extern char lbl_80339038[];
-extern char lbl_8033905C[];
+extern char kSurfaceChangeASEName[];
 extern char lbl_8033907C[];
 extern float sCurrentGameTime;
 extern char lbl_803388D4[];
@@ -3769,7 +3769,7 @@ extern void removeFromDispatchList(int);
 
 void *fn_801D8720(void) {
     /* Return the "SurfaceChange_ASE" name string. */
-    #define sSurfaceChangeAseName lbl_8033905C
+    #define sSurfaceChangeAseName kSurfaceChangeASEName
     return sSurfaceChangeAseName;
     #undef sSurfaceChangeAseName
 }
