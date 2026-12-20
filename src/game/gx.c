@@ -317,12 +317,11 @@ extern void unregisterAIDmaCallback(void);
     return 0;
 }
 
-/* Signal completion of the GX operation: set the flag that HomeMenu_drawUIAndFlush
-   busy-waits on (cleared to 0 by gxHandleDrawSyncToken case 1). */
+/* GX draw-complete callback: publish that the frame's drawing finished by setting
+   gGxSyncDone, the flag HomeMenu_drawUIAndFlush busy-waits on (cleared again by
+   gxHandleDrawSyncToken when the next draw-sync token arrives). */
 void gxDrawDoneCallback(void) {
-#define sGxSyncDone gGxSyncDone
-    sGxSyncDone = 1;
-#undef sGxSyncDone
+    gGxSyncDone = 1;
 }
 
 #pragma scheduling invalid_target
