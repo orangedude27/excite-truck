@@ -3793,7 +3793,7 @@ extern s32 getRecordPlayerCount(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-void **appendToPtrVec(void *vec, void **__restrict pValue) {
+/* Append *pValue to the PtrVec's data array, advance its count, and return the filled slot. */ void **appendToPtrVec(void *vec, void **__restrict pValue) {
     int index;
     void **data;
     int newIndex;
