@@ -47,7 +47,7 @@ extern f32 sWorldBoxMax;
 extern f32 gObjectBox[4];
 extern void quadTreeAddObject(void *, s32, void *, s32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80562698, lbl_8056269C;
-extern s32 lbl_8055E6EC;
+extern s32 gQuadTreeLeafTotal;
 extern s32 lbl_8055E6F0;
 extern void *lbl_8055E6F4;
 extern char lbl_80335E88[], lbl_80335EB4[];
@@ -199,7 +199,7 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     #define CHILDREN_TAG   lbl_80335EB4 /* "QuadTree::children": what a child array is called */
     #define LeafPool       lbl_8055E6F4 /* the records hung on squares come from here */
     #define LeafUsed       lbl_8055E6F0 /* how many of them have been handed out */
-    #define LeafTotal      lbl_8055E6EC /* how many objects the tree holds */
+    #define LeafTotal      gQuadTreeLeafTotal /* how many objects the tree holds */
     #define NewArray       constructNewArray  /* an array of items with init/destroy callbacks */
     #define AllocBlock     operatorNewArray  /* the block an array is carved from */
     #define Square_Init    initQuadSquare  /* a fresh square: no objects, no children */
@@ -303,7 +303,7 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
 }
 
 extern s32 sQuadNodeCount;
-extern s32 lbl_8055E6EC;
+extern s32 gQuadTreeLeafTotal;
 extern u8 gBpxBuildWorkspace[];
 extern void notifySolid(void *);
 extern void freeRingAllocBlock(void *);
@@ -368,7 +368,7 @@ void fn_801B5AE4(void) {
     u8 *workspace;
     sQuadNodeCount = 0;
     workspace = gBpxBuildWorkspace;
-    lbl_8055E6EC = 0;
+    gQuadTreeLeafTotal = 0;
     memset(workspace, 0, 0x1C);
 }
 #pragma dont_inline reset
@@ -519,10 +519,10 @@ void *fn_801B5D30(s32 *arg0)
   {
     ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp1[2], destroyQuadSquare);
   }
-  obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((lbl_8055E6EC << 1) + (sQuadNodeCount << 3)) + size) + 0x18);
+  obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((gQuadTreeLeafTotal << 1) + (sQuadNodeCount << 3)) + size) + 0x18);
   obj->count = count;
   p = ((u8 *) obj) + 0x18;
-  ec = lbl_8055E6EC;
+  ec = gQuadTreeLeafTotal;
   obj->e6ec = ec;
   obj->p = (s32) (((u8 *) obj) + 0x18);
   obj->q = (s32) (((u8 *) (((u8 *) obj) + 0x18)) + (count * 4U));
