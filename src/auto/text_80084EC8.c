@@ -18520,7 +18520,7 @@ UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info) {
 void L2CA_Deregister(UINT16 psm) {
     /* Deregister an L2CAP PSM: log API trace, release its RCB if found, else warn. */
     extern void *l2cu_find_rcb_by_psm(UINT16);
-    extern void fn_8008EC30(void *);
+    extern void freeL2capRcb(void *);
     void *p_rcb;
 
     if (l2cbControlBlock[0] >= 3) {
@@ -18529,7 +18529,7 @@ void L2CA_Deregister(UINT16 psm) {
 
     p_rcb = l2cu_find_rcb_by_psm(psm);
     if (p_rcb != 0) {
-        fn_8008EC30(p_rcb);
+        freeL2capRcb(p_rcb);
         return;
     }
 
@@ -21547,7 +21547,7 @@ void *allocateL2capRcb(s16 psm) {
 }
 
 /* Release an L2CAP registration control block: clear its in-use flag and PSM. */
-void fn_8008EC30(void *arg0) {
+void freeL2capRcb(void *arg0) {
     tL2C_RCB_VIEW *p_rcb = (tL2C_RCB_VIEW *)arg0;
     p_rcb->in_use = 0;
     p_rcb->psm = 0;
