@@ -708,7 +708,7 @@ extern void Abend_Log(const char *, ...);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
 void fn_801BF12C(float *arg0, float *arg1);
 void fn_801BF150(void *arg0, float farg0, float farg1, float farg2, float farg3);
-void fn_801BF164(float *arg0, float *arg1);
+void copyVector4(float *arg0, float *arg1);
 void GXInitLightAttnA_801BF188(void *arg0, float farg0, float farg1, float farg2);
 void fn_801BF198(void *arg0, void *arg1);
 void queryWheelGroundContact(void *arg0, void *arg1, int arg2);
@@ -746,9 +746,9 @@ void carPostUpdate(void) {
         fn_801BF198(massPos, mass);
         if (((int (*)(float *))isMassPositionValid)(massPos) == 0) {
             Abend_Log(illegalPosFmt, massPos[0], massPos[1], massPos[2]);
-            ((void *(*)(void *, void *))fn_801BF164)(mass, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn1, zeroF, lbl_805628B4, zeroF));
+            ((void *(*)(void *, void *))copyVector4)(mass, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn1, zeroF, lbl_805628B4, zeroF));
             ((void *(*)(void *, void *))fn_801BF12C)(mass + 0x40, ((void *(*)(void *, float, float, float, float))fn_801BF150)(pos4, zeroF, zeroF, zeroF, oneF));
-            ((void *(*)(void *, void *))fn_801BF164)(mass + 0x50, ((void *(*)(void *, void *))fn_801BF164)(mass + 0x60, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn2, zeroF, zeroF, zeroF)));
+            ((void *(*)(void *, void *))copyVector4)(mass + 0x50, ((void *(*)(void *, void *))copyVector4)(mass + 0x60, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn2, zeroF, zeroF, zeroF)));
             ((void *(*)(void *, void *))fn_801BF12C)(cs, ((void *(*)(void *, void *))fn_801BF12C)(cs + 0x10, ((void *(*)(void *, void *))fn_801BF12C)(cs + 0x20, ((void *(*)(void *, void *))fn_801BF12C)(cs + 0x30, ((void *(*)(void *, float, float, float, float))fn_801BF150)(cs4, zeroF, zeroF, zeroF, zeroF)))));
             fn_801BF198(massPos, mass);
         }
@@ -768,7 +768,7 @@ void carPostUpdate(void) {
                 ((void (*)(void *, void *, void *, void *))queryWheelGroundContact)(wheelPos, normal, cx, &groundInfo);
                 ((int *)infoDst)[1] = groundInfo;
                 ((void *(*)(void *, void *))fn_801BF12C)(normalDst, ((void *(*)(void *, float, float, float, float))fn_801BF150)(normal4, normal[0], normal[1], normal[2], wheelPos[1]));
-                ((void *(*)(void *, void *))fn_801BF164)(posDst, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(wheelPos4, wheelPos[0], wheelPos[1], wheelPos[2]));
+                ((void *(*)(void *, void *))copyVector4)(posDst, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(wheelPos4, wheelPos[0], wheelPos[1], wheelPos[2]));
                 wheel++; wheelSrc += 0x10; infoDst += 4; normalDst += 0x10; posDst += 0x10;
             } while (wheel < 4);
         }
@@ -826,7 +826,7 @@ void fn_801BF150(void *dst, float x, float y, float z, float w) {
 }
 
 /* Copy a 4-component float vector from src to dst. */
-void fn_801BF164(float *dst, float *src) {
+void copyVector4(float *dst, float *src) {
     float w;
     float z;
     float y;
