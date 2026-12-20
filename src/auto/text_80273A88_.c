@@ -1401,7 +1401,7 @@ void fn_80275D0C(void *arg0, void *arg1)
 int setupCameraForMode(int, int);
 int getCurrentCameraTransform(int, int);
 int fn_80274730(void *, float, float, float, float);
-void fn_80276054(int camera) {
+void setCameraMode22Preset(int camera) {
     /* Camera mode 22: set up the camera through preset/mode 4 (setupCameraForMode), the same transform path used by modes 4-8/23. */
     setupCameraForMode(4, camera);
 }
