@@ -34,7 +34,7 @@ extern "C" int CheckPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFiPQ46nw4hbm3s
 extern "C" void* AllocImpl__Q44nw4r3snd6detail8PoolImplFv(void*);
 extern "C" void* constructWaveSound(void*, void*);
 extern "C" void fn_800EC1A4(void*);
-extern "C" void fn_800E9B74(void*, void*, s32, void*, s32);
+extern "C" void setSoundAllocArgs(void*, void*, s32, void*, s32);
 // nw4hbm::snd ids.  A label string the archive does not know, or a sound the archive
 // does not hold, is reported as InvalidSoundId; a string-tree leaf that ends a string
 // which is not itself a label carries InvalidLabelId.
@@ -1064,7 +1064,7 @@ extern "C" u8 lbl_80326288[];
 extern "C" u8 lbl_80326294[];
 extern "C" u8 lbl_803262B8[];
 extern "C" void *AllocImpl__Q44nw4r3snd6detail8PoolImplFv(void *);
-extern "C" void fn_800E9B74(void *, void *, s32, void *, s32);
+extern "C" void setSoundAllocArgs(void *, void *, s32, void *, s32);
 extern "C" void fn_800EC1A4(void *);
 extern "C" void *constructStrmSound(void *, void *);
 extern "C" void InsertSoundList__Q46nw4hbm3snd6detail19ExternalSoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
