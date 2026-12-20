@@ -1341,7 +1341,7 @@ extern "C" void resetVehicleState(void *veh) {
 }
 
 extern int isTipsOverlayShown(void);
-extern void fn_801BEB1C(int, int *);
+extern void getCSRecordBase(int, int *);
 extern float PSVECDotProduct(const void *, const void *);
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C;
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C, gInvulnSoundTimers;
@@ -1367,7 +1367,7 @@ void fn_80183E7C(void *arg0) {
         self[0x260d] = 0;
         if (self[0x25c0] != 0) {
             *(float *)(self + 0x25bc) = gInvulnSoundTimers;
-            fn_801BEB1C(*(int *)(self + 0x1ec), (int *)&stack_space[4]);
+            getCSRecordBase(*(int *)(self + 0x1ec), (int *)&stack_space[4]);
             for (i = 0; i < 2; i++) {
                 unsigned char *src = (unsigned char *)*(int *)&stack_space[4] + i * 0x20;
                 unsigned char *next = src + 0x10;

@@ -610,7 +610,7 @@ void getCornerPosition(int slot, int corner, float *out) {
 #pragma opt_propagation on
 #pragma scheduling on
 #pragma pop
-void fn_801BEB1C(int slot, int *outRecord) {
+void getCSRecordBase(int slot, int *outRecord) {
     /* Write the base address of the given slot's 0x1F0-byte orientation (cs) record. */
     *outRecord = csRecords + slot * 0x1F0; /* csList */
 }
