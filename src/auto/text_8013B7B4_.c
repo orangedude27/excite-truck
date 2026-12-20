@@ -202,7 +202,7 @@ void fn_8013BAE4(int arg0) {
 
 /* Increments the periodic-update tick counter and refreshes the shared status
    record every 8 ticks. */
-void updatePeriodicTick(void) {
+/* Increments the periodic-update tick counter and refreshes the shared catch-up status record every 8 ticks. */ void updatePeriodicTick(void) {
     sPeriodicUpdateCounter++;
     if ((sPeriodicUpdateCounter & 7) == 0) {
         fn_8013B950();
