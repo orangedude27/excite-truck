@@ -1398,7 +1398,7 @@ extern "C" s32 fn_800ECE60(void) {
 
 /* Reset a nw4r::snd MemoryFileStream by clearing its data pointer (+0x14),
  * buffer size (+0x18) and current offset (+0x1C). */
-extern "C" void fn_800ECEE8(void *stream) {
+extern "C" void resetMemoryFileStream(void *stream) {
     *(s32 *)((u8 *)stream + 0x14) = 0;
     *(s32 *)((u8 *)stream + 0x18) = 0;
     *(s32 *)((u8 *)stream + 0x1C) = 0;
