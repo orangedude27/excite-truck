@@ -25,12 +25,12 @@ void __AXDSPInitCallback_801293D0(void) {
 }
 
 void fn_801293DC(void *dst) {
-    /* Copy 0x4000 bytes from the AX DSP DMA buffer into dst (inverse of fn_801293E8). */
+    /* Copy 0x4000 bytes from the AX DSP DMA buffer into dst (inverse of writeAXDmaBuffer). */
     memcpy(dst, gAXDmaBuffer, 0x4000);
 }
 
 /* Copy 0x4000 bytes from src into the AX DSP DMA buffer pointed to by gAXDmaBuffer (inverse of fn_801293DC). */
-void fn_801293E8(void *src) {
+void writeAXDmaBuffer(void *src) {
     memcpy(gAXDmaBuffer, src, 0x4000);
 }
 

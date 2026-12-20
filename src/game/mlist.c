@@ -546,7 +546,7 @@ extern int fn_802D0514(int);
 extern char lbl_8034BBEC[];
 extern char lbl_804C1480[];
 extern void fn_801293C8(void *);
-extern void fn_801293E8(void *);
+extern void writeAXDmaBuffer(void *);
 extern void gxApplyTransformRecord(int);
 extern void DrawList_setupMode2(int);
 extern void DrawList_RestoreNormalMode(void);
@@ -618,7 +618,7 @@ void fn_802CDB5C(int arg0) {
     int a, b, c, d, e, f, g, h;
 
     fn_801293C8(&lbl_8034BBEC);
-    fn_801293E8(&lbl_804C1480);
+    writeAXDmaBuffer(&lbl_804C1480);
     context = (char *)gCurrentMlistContext;
     config = context + arg0 * 0x10;
     a = *(int *)(context + 0x28);
