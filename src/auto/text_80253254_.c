@@ -2259,11 +2259,11 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
 /* Stub getter: reports zero in this build, paired with the flag setters at 0x802571F8/0x80257204. */
 s32 fn_802571F0(void) { return 0; }
 
-/* Set the boolean flag at offset 0x18 of the object to true (pairs with fn_80257204). */
+/* Set the boolean flag at offset 0x18 of the object to true (pairs with clearFlagEnabled). */
 void setFlagEnabled(void *obj) { *(u8 *)((u8 *)obj + 0x18) = 1; }
 
 /* Clear the boolean flag at offset 0x18 of the object to false (pairs with setFlagEnabled). */
-void fn_80257204(void *obj) { *(u8 *)((u8 *)obj + 0x18) = 0; }
+void clearFlagEnabled(void *obj) { *(u8 *)((u8 *)obj + 0x18) = 0; }
 
 /* No-op default callback, paired with the boolean-flag getter/setters at
  * 0x802571F0 (reports false), 0x802571F8 (set true) and 0x80257204 (set false);
