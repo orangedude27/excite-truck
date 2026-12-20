@@ -981,7 +981,7 @@ extern "C" void fn_80177608(void* listener) {
     ((Dummy*)listener)->f0();
 }
 
-extern "C" void fn_80177618(int* listener) {
+extern "C" void callPhysicsListenerUpdate(int* listener) {
     /* Physics-listener fan-out invoker: call the listener's 2nd virtual method
        (vtable +0xC). notifyPhysicsListeners passes this to forEachPhysicsListener to run that slot
        on every registered listener. */
@@ -1076,7 +1076,7 @@ extern char sDuplicatePhysicsListenerMsg[];
 
 extern void forEachPhysicsListener(void *);
 extern void fn_80177608(void *);
-extern void fn_80177618(int *);
+extern void callPhysicsListenerUpdate(int *);
 extern void fn_80177638(int *);
 /* Notify every registered physics listener through its slot-0 virtual method. */
 void fn_80177790(void) { forEachPhysicsListener((void *)fn_80177608); }
@@ -1084,8 +1084,8 @@ void fn_80177790(void) { forEachPhysicsListener((void *)fn_80177608); }
 #pragma push
 #pragma small_data off
 /* Runs the slot-1 virtual method on every registered listener by handing the
-   fan-out callback fn_80177618 to the per-listener iteration helper. */
-void notifyPhysicsListeners(void) { forEachPhysicsListener((void *)fn_80177618); }
+   fan-out callback callPhysicsListenerUpdate to the per-listener iteration helper. */
+void notifyPhysicsListeners(void) { forEachPhysicsListener((void *)callPhysicsListenerUpdate); }
 /* Runs the slot-2 virtual method on every registered listener by handing the
    fan-out callback fn_80177628 to the per-listener iteration helper. */
 void fn_801777A8(void) { forEachPhysicsListener(&fn_80177628); }
