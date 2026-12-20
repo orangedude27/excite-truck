@@ -853,7 +853,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     {
         extern int lbl_8055E5E8;
         extern char lbl_8055A890[], lbl_8055A898[], lbl_8055A8A8[];
-        extern unsigned char lbl_8055A8A0;
+        extern unsigned char sDynoAttrKey;
         extern void fn_801DA758(int, unsigned char *, int);
         struct ObjectVTable { unsigned int pad[16]; void (*method)(void *, int); };
         unsigned int flags = *(unsigned int *)(c + 0x54);
@@ -912,7 +912,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             struct IfaceVTable *vt = (struct IfaceVTable *)*(void **)iface;
             if (vt->has(iface, lbl_8055A890)) {
                 void *a = vt->get(iface, lbl_8055A890);
-                void *b = vt->get2(iface, (const char *)&lbl_8055A8A0, lbl_8055A8A8);
+                void *b = vt->get2(iface, (const char *)&sDynoAttrKey, lbl_8055A8A8);
                 void *d = vt->get2(iface, lbl_8055A898, (const char *)b);
                 fn_801DA758((int)self, (unsigned char *)d, (int)a);
                 *(unsigned char *)(p + 0x222) = 1;
@@ -2300,13 +2300,13 @@ long fn_801ADA94(long base) { return base + 0x60; }
 
 extern float sCurrentGameTime;
 typedef void (*Fn801ADA9C)(void *, void *, void *);
-extern unsigned char lbl_8055A8A0;
+extern unsigned char sDynoAttrKey;
 extern unsigned char lbl_8055A8B0;
 #pragma cplusplus on
 extern "C" void fn_801ADA9C(void *owner) {
     /* Invoke the two-string virtual method v4 (vtable slot 0x18) on the interface object held at +0x240, passing "dyno" and "unknown". */
     Dummy_801ADA9C *iface = *(Dummy_801ADA9C **)((char *)owner + 0x240);
-    iface->v4(&lbl_8055A8A0, &lbl_8055A8B0);
+    iface->v4(&sDynoAttrKey, &lbl_8055A8B0);
 }
 #pragma cplusplus off
 /* Return this object's interface pointer (Dummy_801ADA9C *) at offset 0x240, as an integer. */
