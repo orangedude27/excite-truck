@@ -91,7 +91,7 @@ extern f32 lbl_805630D8, lbl_805630F0, lbl_805630F4, lbl_805630F8, lbl_805630FC;
 extern f32 lbl_80563100, lbl_80563104, lbl_80563110;
 extern f64 lbl_80563108, lbl_80563118;
 
-/* Branchless test: 1 when the scene state (sShadowMapModeState) is not 2, 0 when it is 2.
+/* Branchless test: returns 1 when the shadow-map scene state (sShadowMapModeState) is not 2, 0 when it is 2.
    For x != 2, (2 - x) | (x - 2) has its sign bit set, so >>31 yields the boolean. */
 u32 isNotShadowMapMode(void) {
     return (u32)((2 - sShadowMapModeState) | (sShadowMapModeState - 2)) >> 0x1FU;
