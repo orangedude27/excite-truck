@@ -12529,7 +12529,7 @@ void bta_dm_search_cancel_transac_cmpl(void) {
     ((void (*)(u32, u32))*(u32 *)sBtaDmSearch)(4, 0);
 }
 
-void fn_80072728(void) {
+void btaDmDiscCancelCback(void) {
     /* BTA DM search: dispatch event 4 (discovery cancelled) with no data to the
      * search callback held at bta_dm_search_cb.p_search_cback (+0x00). */
     ((DmSearchCallback)*(u32 *)sBtaDmSearch)(4, 0);
