@@ -471,7 +471,7 @@ typedef struct { float x, y, z; } Vec3_802B;
 #pragma push
 #pragma scheduling invalid_target
 /* Generic indirect-call trampoline: invoke the callback with one opaque argument. */
-void callWithCallback(void (*callback)(void *), void *arg) {
+/* Trampoline: invoke `callback` with the one opaque argument `arg`. */ void callWithCallback(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 #pragma scheduling invalid_target
