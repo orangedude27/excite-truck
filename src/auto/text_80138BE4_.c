@@ -242,7 +242,7 @@ void classifyMotionCrossingClamped(const void *motionArg)
   }
   classifyMotionCrossing((void *) motionArg);
 }
-void fn_80139030(MotionPair *motion) {
+void classifyMotionPair(MotionPair *motion) {
     /* Seeds the motion status code to -6 so classifyMotionCrossingClamped's success path (+6) yields 0; failures set a negative code. */
 #define s_motionState motionStateCode
     s_motionState = -6;

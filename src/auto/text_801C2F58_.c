@@ -1025,7 +1025,7 @@ void fn_8018ADBC(void *, float);
 void *getDeitySlotThunk(s32);
 void fn_801353C4(void *, float *);
 void advancePathFollower(void *, float *, float *, void *, void *, float);
-float fn_80139030(float *, float, float);
+float classifyMotionPair(float *, float, float);
 extern float lbl_805629AC;
 extern float lbl_805629B8;
 extern float lbl_805629BC;
@@ -1179,7 +1179,7 @@ void fn_801C56AC(void)
           float v0;
           float v1;
           float base;
-          t = fn_80139030(&buf[14], buf[16], o2_25d4);
+          t = classifyMotionPair(&buf[14], buf[16], o2_25d4);
           f21 = t;
           v0 = c78 * t;
           v0 = (c6C < v0) ? (c6C) : (v0);
