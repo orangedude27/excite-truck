@@ -748,7 +748,7 @@ s32 VFiPFPATH_transformInUnicode(u16* sDestStr, const s8* sSrcStr) {
     return szStr;
 }
 
-u32 VFiPFPATH_parseShortName(s8* pDest, struct PF_STR* p_pattern) {
+/* Converts a pattern's short name (8.3-style, OEM codeset) into pDest, filling '~1'/'__' tail padding when truncated; returns nonzero if a long name must be created. */ u32 VFiPFPATH_parseShortName(s8* pDest, struct PF_STR* p_pattern) {
     s32 width;
     const s8* p_cur_src;
     u32 is_create_long;
