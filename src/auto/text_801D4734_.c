@@ -3503,7 +3503,7 @@ extern "C" void fn_801D83AC(void *effect) {
 }
 
 #pragma cplusplus on
-extern "C" void dispatchVirtual0x34(void *obj) {
+/* Virtual-dispatch thunk: invoke the 12th virtual method (vtable +0x34) on obj. */ extern "C" void dispatchVirtual0x34(void *obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
