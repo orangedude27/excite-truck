@@ -7,7 +7,7 @@ extern void fn_80128668(void *);
 extern void freeNewArrayBlock(int);
 extern void destroySkagBlock(void *);
 extern int getSkagbagTable(int, int);
-extern unsigned short lbl_8055F9CC;
+extern unsigned short sSkagRecordIdCounter;
 extern int isSkagbagItem(void *);
 extern int sRadName;
 __declspec(section ".sdata") extern int sRadName;
@@ -106,9 +106,9 @@ __declspec(section ".sdata") extern char sSkagbagName[];
 }
 #pragma cplusplus reset
 #pragma pop
-/* Increment the 16-bit counter held in lbl_8055F9CC. */
+/* Increment the 16-bit counter held in sSkagRecordIdCounter. */
 void fn_802B4004(void) {
-    lbl_8055F9CC += 1;
+    sSkagRecordIdCounter += 1;
 }
 
 #pragma push
@@ -424,7 +424,9 @@ int randomIntInRange(int, int, int);
 extern "C" int randomIntInRange(int, int, int);
 extern "C" int fn_802B475C(void* arg0) {
     int index = randomIntInRange(0, 0, *(int*)((char*)arg0 + 4));
-    return ((int*)*(void**)arg0)[index];
+    int temp;
+    temp = ((int*)*(void**)arg0)[index];
+    return temp;
 }
 #pragma cplusplus reset
 #pragma pop
