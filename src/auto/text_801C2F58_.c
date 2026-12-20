@@ -283,7 +283,7 @@ f32 fn_801C34F4(f32 radians) {
 }
 
 /* Return nonzero when `player` is set in the player bitmask `mask`. */
-s32 isPlayerInMask(s32 mask, s32 player) {
+/* Return nonzero when the player's bit (1 << player) is set in the who-list bitmask mask. */ s32 isPlayerInMask(s32 mask, s32 player) {
     return (mask & (1 << player)) != 0;
 }
 
