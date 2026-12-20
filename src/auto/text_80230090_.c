@@ -379,7 +379,7 @@ void packVertexXYZColorST(void *dst, s32 color, f32 x, f32 y, f32 z, f32 s, f32 
 }
 
 #pragma dont_inline on
-void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *outAlpha) {
+/* Unpack a 32-bit RGBA color into its four component bytes (R in the high byte). */ void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *outAlpha) {
     /* Unpack a 32-bit RGBA color into its four component bytes (R in the high byte). */
     *outRed = (u8)(packedColor >> 24);
     *outGreen = (u8)(packedColor >> 16);
