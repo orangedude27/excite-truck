@@ -2654,7 +2654,7 @@ extern "C" void fn_80215474(void *widget) {
 }
 
 /* Disable the widget: clear its enable flag at +0x18 (the clear twin of setWidgetEnabledFlag). */
-extern "C" void clearWidgetEnabledFlag(void* widget) {
+/* Disable the widget by clearing its enable flag at +0x18 (clear twin of setWidgetEnabledFlag). */ extern "C" void clearWidgetEnabledFlag(void* widget) {
     *(u8*)((char*)widget + 0x18) = 0;
 }
 
