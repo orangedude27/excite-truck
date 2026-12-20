@@ -7,7 +7,7 @@ extern u32 lbl_8055DDF8; /* shared storage word that several pointer globals ali
 extern u32 lbl_8055DE00; /* sentinel that ends a layout's pane list */
 
 /* Static initializer: point the layout list-end sentinel at the shared storage word. */
-void fn_800DCE04(void) {
+void initLayoutListEndSentinel(void) {
 #define gSharedStorageWord lbl_8055DDF8
 #define gLayoutListEnd lbl_8055DE00
     gLayoutListEnd = (unsigned int)&gSharedStorageWord;
@@ -16,5 +16,5 @@ void fn_800DCE04(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800DCE04_0)(void) = fn_800DCE04;
+__declspec(section ".ctors") void (* const _ctor_fn_800DCE04_0)(void) = initLayoutListEndSentinel;
 #pragma force_active reset
