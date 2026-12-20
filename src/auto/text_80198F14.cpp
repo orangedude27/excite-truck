@@ -6538,7 +6538,7 @@ extern "C" f32 fn_801A5100(void *object) {
     return ((f32 *)object)[0x24 / 4];
 }
 
-extern "C" void clearGroupActiveIndex(void* container) {
+/* Set the group container's active index (+0x180) to -1, meaning no selection. */ extern "C" void clearGroupActiveIndex(void* container) {
     /* Clear this container's active index at +0x180 to -1 (no selection). */
     *(s32*)((u8*)container + 0x180) = -1;
 }
