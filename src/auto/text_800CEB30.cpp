@@ -3547,14 +3547,14 @@ void homebutton::GroupAnmController::do_calc() {
 }
 
 #pragma dont_inline refreshPaneCurrentValue
-extern "C" void refreshPaneCurrentValue(void *spec) {
+/* Refresh a pane's current value (+0xC) from its first/second value per its mode (+0x18). */ extern "C" void refreshPaneCurrentValue(void *pane) {
     f32 current;
     /* Refresh the spec's current value (+0xC) from its first/second values according to its mode (+0x18). */
-    if (*(s32 *)((u8 *)spec + 0x18) == 1)
-        current = *(f32 *)((u8 *)spec + 4);
+    if (*(s32 *)((u8 *)pane + 0x18) == 1)
+        current = *(f32 *)((u8 *)pane + 4);
     else
-        current = *(f32 *)((u8 *)spec + 8);
-    *(f32 *)((u8 *)spec + 0xC) = current;
+        current = *(f32 *)((u8 *)pane + 8);
+    *(f32 *)((u8 *)pane + 0xC) = current;
 }
 
 void homebutton::FrameController::calc() {
