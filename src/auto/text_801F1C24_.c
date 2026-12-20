@@ -901,7 +901,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
 void fn_801F2E88(void *arg0, void *arg1) {
     extern float floatAtan2(void);
     extern void fn_801F3198(void *);
-    extern void fn_801F3158(float *,float *);
+    extern void vec3Assign(float *,float *);
     extern void copyBillboardVertex(unsigned int *,unsigned int *);
     extern float lbl_80562F48, lbl_80562F50, lbl_80562F54, lbl_80562F58, lbl_80562F5C, lbl_80562F60, lbl_80562F64;
     extern unsigned short lbl_802F9B20[6];
@@ -940,7 +940,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         v = scale3 * fv;
         u1 = scale2 + u;
         v1 = scale3 + v;
-        fn_801F3158((float *)base,GXInitLightAttnA_80144B44(t0,lbl_80562F40,lbl_80562F40,lbl_80562F40));
+        vec3Assign((float *)base,GXInitLightAttnA_80144B44(t0,lbl_80562F40,lbl_80562F40,lbl_80562F40));
         ((float *)base)[4]=u;
         ((float *)base)[5]=v;
         base[3]=fn_80144C68(255,255,255,255);
@@ -989,7 +989,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     ((float *)dst)[5] = float1;
 }
 
-void fn_801F3158(float *dst, float *src) {
+void vec3Assign(float *dst, float *src) {
     /* Copy a 3-component (12-byte) float vector from src into dst. */
     float z, y, x;
     x = src[0];
