@@ -1982,6 +1982,8 @@ static void __BS2DVDLowCallback(u32 intType) {
     OSRestoreInterrupts(enabled);
 }
 
+/* Completion callback for __DVDPrepareResetAsync: marks the reset preparation done
+ * (Prepared = TRUE) so __DVDPrepareReset can stop spinning on that flag. */
 static void Callback(s32 result, DVDCommandBlock* block) {
 #pragma unused(result)
 #pragma unused(block)
