@@ -938,7 +938,7 @@ void fn_8023AED4(void *selector, s32 index) {
 }
 
 /* Return the selector's current index (held through its +0x1C pointer). */
-s32 fn_8023AEE0(void *selector) {
+s32 getSelectorIndex(void *selector) {
     return *(s32 *)(*(char **)((char *)selector + 0x1C));
 }
 
