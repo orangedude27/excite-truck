@@ -75,7 +75,7 @@ extern void *getArenaMaster(void);
 extern s32 isBooleanFlagValue(s32);
 extern s32 isTileClearAtPosition(void *);
 extern s32 fn_801796C4(void);
-extern void fn_801B86A4(s32);
+extern void notifyArenaMasterOfTruck(s32);
 extern u8 lbl_8055E522;
 extern f32 s_floatEpsilon;
 extern char lbl_80332EC4[];
@@ -905,7 +905,7 @@ extern "C" void fn_80190388(void *arg0)
     if (self[0x34] == 0 && saved != 0) {
         self[0x34] = 1;
         *(f32 *)(self + 0x2C) = (*(f32 *)(self + 0x2C) > limit) ? limit : *(f32 *)(self + 0x2C);
-        fn_801B86A4(*(int *)(self + 0x1C));
+        notifyArenaMasterOfTruck(*(int *)(self + 0x1C));
     }
     if (self[0x26] == 0) {
         sub18 = *(void **)(self + 0x18);
@@ -2043,7 +2043,7 @@ extern void fn_8018AE34(void *, f32);
 extern f32 fn_8018AE4C(void *, f32);
 extern void fn_8018AE54(void *, f32);
 extern s32 getCarIndex();
-extern void fn_801B86A4(s32);
+extern void notifyArenaMasterOfTruck(s32);
 extern s32 isReplayModeActive(void);
 extern void **findEntryValue(s32, M2C_UNK);
 extern s32 s_optionFlags;
@@ -2397,7 +2397,7 @@ void fn_80191AB4(void *arg0) {
     if (((s32) lbl_8055E52B != 0) && (temp_r3_23 = (*(void ***)((char *)(arg0) + 0x38)), (((*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x3C))((*(void ***)((char *)(arg0) + 0x38))) == 0) == 0))) {
         0;
         if (((s32) lbl_8055E52C == 0) && (((s32) lbl_8055E52B != 0) || ((s32) (((u32) 0 >> 0x1DU) & 1) != 0))) {
-            fn_801B86A4((*(s32 *)((char *)(arg0) + 0x3C)));
+            notifyArenaMasterOfTruck((*(s32 *)((char *)(arg0) + 0x3C)));
         }
         lbl_8055E52C = 1;
     } else {

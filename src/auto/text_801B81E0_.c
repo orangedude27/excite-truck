@@ -433,7 +433,7 @@ extern "C" int amasterQueryPlacement(void *placement, int slot, int startType) {
     return ((ArenaMasterPlacement *)gArenaMaster)->call((int)placement, slot, startType);
 }
 /* Forwards an object to virtual slot f41 of the current arena-event master object. */
-extern "C" void fn_801B86A4(void *object) {
+extern "C" void notifyArenaMasterOfTruck(void *object) {
     ((Dummy_801B8318 *)gArenaMaster)->f41(object);
 }
 #pragma cplusplus on
