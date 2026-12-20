@@ -135,10 +135,12 @@ void fn_80238BF4(const void *arg0, const u8 *arg1) {
 }
 #pragma scheduling invalid_target
 void fn_80238FCC(u32 arg0, u32 arg1) {
-    u8 *data = *(u8 **)((u8 *)arg0 + 0x14);
-    s32 stride = *(s32 *)(data + 4);
+    typedef struct { u16 count; u16 pad; u32 unk4; u8 *items; } Entry;
+    typedef struct { u32 unk0; u32 count; u8 pad[0x1C]; Entry *entries; } Data;
+    typedef struct { u8 pad[0x14]; Data *data; } Obj;
+    Data *data = ((Obj *)arg0)->data;
     s32 offset = 0;
-    u8 *entry = (u8 *)(*(s32 *)(data + 0x24) + (s32)((arg1 % (u32)stride) * 0xC));
+    u8 *entry = (u8 *)&data->entries[arg1 % data->count];
     s32 i = 0;
     while (i < *(u16 *)entry) {
         fn_80238BF4((void *)arg0, *(u8 **)(entry + 8) + offset);
@@ -321,7 +323,7 @@ void loadSwfData(void *arg0, s32 arg1)
     }
 }
 
-void fn_8023976C(u32 state) {
+void drawSw2Animation(u32 state) {
     /* If an SWF animation is loaded (+0x14), draw its current frame (index at +0x8). */
     if (*(u32 *)(state + 0x14) != 0) {
         ((void (*)(u32, u32))fn_80238FCC)(state, *(u32 *)(state + 8));

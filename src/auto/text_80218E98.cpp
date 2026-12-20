@@ -530,7 +530,7 @@ public:
     virtual void apply(s32, s32, s32, f32);
 };
 
-extern "C" void fn_8023976C(s32);
+extern "C" void drawSw2Animation(s32);
 extern "C" void requestFade(void *);
 extern "C" void *gridMenuEntryAt(s32);
 extern "C" void *lbl_8033F90C[];
@@ -9347,7 +9347,7 @@ extern "C" void *destroyMovieWidget(void *widget, s32 deletingFlag) {
 }
 
 // Draw the current frame of the SWF animation this UI element owns (state handle at +0x244).
-extern "C" void fn_8022854C(void *obj){fn_8023976C(*(s32*)((u8*)obj+0x244));}
+extern "C" void fn_8022854C(void *obj){drawSw2Animation(*(s32*)((u8*)obj+0x244));}
 
 extern "C" void advanceAnimationFrame(s32);
 // Advance the SWF animation this UI element owns (state handle at +0x244) to its next frame.
