@@ -335,7 +335,7 @@ extern "C" void fn_801B848C(void *obj) {
     ((Dummy_801B8318 *)gArenaMaster)->f3(obj);
 }
 #pragma cplusplus on
-extern "C" void fn_801B84A4(void *playerIndex) {
+extern "C" void notifyArenaMasterOfPlayer(void *playerIndex) {
     /* Forward the player index to the arena-event master (gArenaMaster) via its f17 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f17(playerIndex);
 }

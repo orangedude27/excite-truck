@@ -35,7 +35,7 @@ extern s32 isArenaSlotAvailable(s32);
 extern u8 lbl_8034EEB8_arr[]; /* arena overlay object table, indexed by player */
 extern u8 lbl_802FB69C[]; /* "Your car is impaired." */
 extern s32 fn_80011A5C(s32);
-extern s32 fn_801B84A4(s32);
+extern s32 notifyArenaMasterOfPlayer(s32);
 extern s32 uiFrameNoopHook(void);
 extern void releaseArtSet(s32);
 extern u8 resultsOverlayVTable[];
@@ -792,7 +792,7 @@ void fn_800062E4(void) {
 }
 #pragma cplusplus off
 extern s32 fn_80011A5C(s32);
-extern s32 fn_801B84A4(s32);
+extern s32 notifyArenaMasterOfPlayer(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
@@ -847,7 +847,7 @@ extern "C" void updateHudForCurrentPlayer(void) {
     overlayEntry += playerIndex * 4; /* this player's entry in the overlay manager */
     overlayObject = (void *)overlayEntry[6]; /* the entry's racing overlay */
     ((HudOverlay *)overlayObject)->update();
-    fn_801B84A4(playerIndex);
+    notifyArenaMasterOfPlayer(playerIndex);
 }
 
 extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 message, u32 param) {
