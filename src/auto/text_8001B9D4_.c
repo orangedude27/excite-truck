@@ -210,7 +210,7 @@ void lookupStatTypeById(void) {
 
 /* Enable the statistics memory-card subsystem: mark it active, then set it up. */
 #define s_statsEnabled lbl_8055D5C8
-void fn_8001BA78(void) {
+void enableStatSystem(void) {
     /* 1 = the stats subsystem is active. */
     s_statsEnabled = 1;
     initStatSaveSystem();
@@ -218,7 +218,7 @@ void fn_8001BA78(void) {
 #undef s_statsEnabled
 
 /* Tear down the statistics section: clear the initialized flag, then free its
- * buffer and four slots (shutdownStatSaveSystem) — the inverse of fn_8001BA78. */
+ * buffer and four slots (shutdownStatSaveSystem) — the inverse of enableStatSystem. */
 void shutdownStatSystem(void) {
 #define s_statSectionActive lbl_8055D5C8
     s_statSectionActive = 0;
