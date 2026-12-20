@@ -559,7 +559,7 @@ extern f32 lbl_80562A00;
 #pragma processor 750
 void fillResultPanelText(void *arg0, void *arg1) {
     extern char lbl_8055AB30[4];
-    extern f32 lbl_80558DC0[];
+    extern f32 sTimeInvalidSentinel[];
     extern char lbl_8055AB34[4];
     extern void *getContestRecordEntry(s32, s32, s32);
     extern f32 s_floatEpsilon[];
@@ -598,7 +598,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
         if (statValueIsSet(sp8)) {
             formatTenthsTime(obj + 0x188, 0x14, getStatCurrentValue(sp8));
         } else {
-            formatTenthsTime(obj + 0x188, 0x14, -lbl_80558DC0[0]);
+            formatTenthsTime(obj + 0x188, 0x14, -sTimeInvalidSentinel[0]);
         }
     }
     formatGroupedInt(obj + 0x14C, 0x14, *(s32 *)((u8 *)sStatHandler + 0x2AC));
@@ -609,7 +609,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
     if (*((u8 *)sStatHandler + 0x2BC) != 0) {
         formatTenthsTime(obj + 0x174, 0x14, *(f32 *)((u8 *)sStatHandler + 0x2B8));
     } else {
-        formatTenthsTime(obj + 0x174, 0x14, -lbl_80558DC0[0]);
+        formatTenthsTime(obj + 0x174, 0x14, -sTimeInvalidSentinel[0]);
     }
     getContestEntryCountByIndex(getCurrentIdentSlot(), key[0], key[1]);
     slot = obj + 0x20;
@@ -622,7 +622,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
         } else {
             STRNCPY_801CBD48(slot, lbl_8055AB34, 0x14);
             STRNCPY_801CBD48(slot + 0x14, lbl_8055AB34, 0x14);
-            formatTenthsTime(slot + 0x28, 0x14, -lbl_80558DC0[0]);
+            formatTenthsTime(slot + 0x28, 0x14, -sTimeInvalidSentinel[0]);
         }
     }
     STRNCPY_801CBD48(obj + 0x264, getIdentSlotName(getCurrentIdentSlot()), 0x12);

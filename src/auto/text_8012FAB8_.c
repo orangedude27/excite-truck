@@ -323,14 +323,14 @@ void releaseCurrentLocale(void) {
 }
 
 int findLocaleMessageText(void *arg0) {
-    char *base = (char *)&sLocaleDataBlock;
+    LocaleData *base = (LocaleData *)&sLocaleDataBlock;
     int offset, index;
-    if (*(void **)(base + 4) != 0) {
+    if (base->msgTable != 0) {
         index = 0;
         offset = 0;
-        while (index < *(int *)(*(char **)(base + 4) + 0x40)) {
-            if (stricmp((const char *)arg0, *(const char **)(*(char **)(base + 4) + offset + 0x44)) == 0)
-                return *(int *)(*(char **)((char *)&sLocaleDataBlock + 4) + index * 8 + 0x48);
+        while (index < *(int *)(base->msgTable + 0x40)) {
+            if (stricmp((const char *)arg0, *(const char **)(base->msgTable + offset + 0x44)) == 0)
+                return *(int *)(((LocaleData *)&sLocaleDataBlock)->msgTable + index * 8 + 0x48);
             offset += 8;
             index++;
         }
@@ -352,42 +352,65 @@ extern char sLocaleInitialized;
 extern void loadLanguageResource();
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void fn_801303A8(void) {
-    register int v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11;
-    register int v12, v13, v14, v15, v16, v17, v18, v19, v20, v21;
-    register int v22, v23, v24, v25, v26, v27;
-    unsigned char c;
-    register int *s;
-    register int *d;
-
-    sLocaleInitialized = 1;
-    sLocaleDataBlock = -1;
-    loadLanguageResource(currentLanguageIndex);
-    s = (int *)lbl_8042F4B8;
-    d = (int *)lbl_80423054;
-
-    v24 = s[24]; d[26] = v24;
-    v22 = s[22]; d[24] = v22;
-    v25 = s[25]; d[27] = v25;
-    v26 = s[26]; d[28] = v26;
-    v27 = s[27]; d[29] = v27;
-    c = *((unsigned char *)s + 0x70);
-
-    v0 = s[0]; v1 = s[1]; v2 = s[2]; v3 = s[3];
-    v4 = s[4]; v5 = s[5]; v6 = s[6]; v7 = s[7];
-    v8 = s[8]; v9 = s[9]; v10 = s[10]; v11 = s[11];
-    v12 = s[12]; v13 = s[13]; v14 = s[14]; v15 = s[15];
-    v16 = s[16]; v17 = s[17]; v18 = s[18]; v19 = s[19];
-    v20 = s[20]; v21 = s[21]; v23 = s[23];
-    d[2] = v0; d[3] = v1; d[4] = v2; d[5] = v3;
-    d[6] = v4; d[7] = v5; d[8] = v6; d[9] = v7;
-    d[10] = v8; d[11] = v9; d[12] = v10; d[13] = v11;
-    d[14] = v12; d[15] = v13; d[16] = v14; d[17] = v15;
-    d[18] = v16; d[19] = v17; d[20] = v18; d[21] = v19;
-    d[22] = v20; d[23] = v21; d[25] = v23;
-
-    *((char *)d + 0x78) = c;
-    lbl_80423054[0] = c ? 0x2C : 0x2E;
+unsigned short fn_801303A8(void)
+{
+  register int v0;
+  register int v1;
+  register int v2;
+  register int v19;
+  register int v3;
+  register int v4;
+  register int v5;
+  register int v6;
+  register int v7;
+  register int v8;
+  register int v9;
+  register int v11;
+  register int v12;
+  register int v13;
+  register int v14;
+  register int v15;
+  register int v16;
+  register int v17;
+  register int v18;
+  register unsigned long long v20;
+  register unsigned char c;
+  register int v21;
+  register int v10;
+  register int v22;
+  register int v23;
+  register int v24;
+  register int v25;
+  register int v26;
+  register int v27;
+  register int *s;
+  register int *d;
+  int *temp;
+  sLocaleInitialized = 1;
+  sLocaleDataBlock = -1;
+  loadLanguageResource(currentLanguageIndex);
+  temp = (int *) lbl_80423054;
+  d = temp;
+  v24 = (s = (int *) lbl_8042F4B8)[24]; d[26] = v24;
+  v22 = s[22]; d[24] = v22;
+  v25 = s[25]; do { d[27] = v25;
+  v26 = s[26]; d[28] = v26;
+  v27 = s[27]; } while (0); d[29] = v27;
+  c = *(((unsigned char *) s) + 0x70);
+  v0 = s[0]; v1 = s[1]; v2 = s[2]; v3 = s[3];
+  v4 = s[4]; v5 = s[5]; v6 = s[6]; v7 = s[7];
+  v8 = s[8]; v9 = s[9]; v10 = s[10]; v11 = s[11];
+  v12 = s[12]; v13 = s[13]; v14 = s[14]; v15 = s[15];
+  v16 = s[16]; v17 = s[17]; v18 = s[18]; v21 = s[21];
+  v20 = s[20]; v19 = s[19]; v23 = s[23];
+  d[2] = v0; d[5] = v3; d[3] = v1; d[4] = v2;
+  d[6] = v4; d[7] = v5; d[8] = v6; d[9] = v7;
+  d[10] = v8; d[11] = v9; d[12] = v10; d[13] = v11;
+  d[14] = v12; d[15] = v13; d[16] = v14; d[17] = v15;
+  d[18] = v16; d[19] = v17; d[20] = v18; d[21] = v19;
+  d[22] = v20; d[23] = v21; d[25] = v23;
+  *(((char *) d) + 0x78) = c;
+  lbl_80423054[6 * 0] = (c) ? (0x2C) : (0x2E);
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
@@ -473,7 +496,8 @@ void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0)
 }
 #pragma scheduling on
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_lifetimes on
 void fn_8013072C(char *arg0, int arg1, int arg2) {
     int sign = arg2 >> 31;
     int magnitude = (sign ^ arg2) - sign;
@@ -508,15 +532,11 @@ void fn_8013072C(char *arg0, int arg1, int arg2) {
         current = arg2 < 0 ? -arg2 : arg2;
         while (current > 0) {
             if (current >= 1000) {
-                int d1, d2, d3;
-                d1 = current % 10;
+                p[0] = (char)(current % 10 + '0');
                 current /= 10;
-                d2 = current % 10;
+                p[-1] = (char)(current % 10 + '0');
                 current /= 10;
-                d3 = current % 10;
-                p[0] = (char)(d1 + '0');
-                p[-1] = (char)(d2 + '0');
-                p[-2] = (char)(d3 + '0');
+                p[-2] = (char)(current % 10 + '0');
                 p[-3] = ',';
                 current /= 10;
                 p -= 4;
@@ -535,7 +555,6 @@ void fn_8013072C(char *arg0, int arg1, int arg2) {
     }
     *p = 1;
 }
-#pragma opt_lifetimes reset
 void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0);
 #pragma dont_inline on
 /* Format with the global locale record at gLocaleInfo+8 into dst (size bytes);
@@ -596,7 +615,7 @@ typedef struct {
     TimeSepEnt e[13];
 } TimeSepTab;
 extern TimeSepTab lbl_802F8E78;
-__declspec(section ".data") extern float lbl_80558DC0;
+__declspec(section ".data") extern float sTimeInvalidSentinel;
 extern float lbl_805612C8;
 extern float lbl_805612CC;
 
@@ -702,7 +721,7 @@ void formatTime(char *out, int size, int level, float seconds) {
     /* Format a time in seconds into `out` at precision `level` (0=hours ..
      * 4=hundredths), localizing digits/separators via the separator table;
      * the negative-time sentinel instead prints the localized empty string. */
-    if (seconds == -lbl_80558DC0) {
+    if (seconds == -sTimeInvalidSentinel) {
         src = getLocalizedText(lbl_8032B240);
         goto copy;
     count_check:

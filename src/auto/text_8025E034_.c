@@ -4,7 +4,7 @@
 extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
 extern void *timesScreenCtx;
-extern float lbl_80558DC0[];
+extern float sTimeInvalidSentinel[];
 extern void *memset(void *, int, int);
 extern char *getCurrentIdentSlot(void *);
 extern void initRecordValue(void *, void *, void *, void *, int);
@@ -356,7 +356,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_8025E614(void* arg0, int arg1) {
                     formatRecordEntry(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                     ((DbgCtx *)arg0)->sub[i].sel = 2;
                 } else {
-                    formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -lbl_80558DC0[0]);
+                    formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -sTimeInvalidSentinel[0]);
                     ((DbgCtx *)arg0)->sub[i].sel = 0;
                     ((DbgCtx *)arg0)->objs[i]->flag25 = 0;
                 }
@@ -604,7 +604,7 @@ extern "C" int fn_8025ECBC(void)
         }
         else
         {
-          formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
+          formatTenthsTime(dest3, 0x14, -sTimeInvalidSentinel[0]);
           *((int *) (recPtr_a1 + 0x144)) = 0;
           *((unsigned char *) ((*((char **) (base + 0x300))) + 0x25)) = 0;
         }
@@ -825,7 +825,7 @@ check_row:
 #undef UIShowGroup
 #undef UIHideGroup
 }
-extern float lbl_80558DC0[];
+extern float sTimeInvalidSentinel[];
 extern void *memset(void *, int, int);
 extern char *getCurrentIdentSlot(void *);
 extern void initRecordValue(void *, void *, void *, void *, int);
@@ -988,7 +988,7 @@ extern "C" void populateTimesScreen(void *arg0)
             formatRecordEntry(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
             ((DbgCtx *)arg0)->sub[i].sel = 2;
         } else {
-            formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -lbl_80558DC0[0]);
+            formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -sTimeInvalidSentinel[0]);
             ((DbgCtx *)arg0)->sub[i].sel = 0;
             ((DbgCtx *)arg0)->objs[i]->flag25 = 0;
         }

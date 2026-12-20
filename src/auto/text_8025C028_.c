@@ -220,7 +220,7 @@ typedef struct {
 extern MenuHeader lbl_802FA664;
 extern char lbl_80344720[], lbl_80344730[], lbl_80344740[], lbl_80344750[], lbl_80344760[];
 extern char lbl_80345258[];
-__declspec(section ".data") extern float lbl_80558DC0;
+__declspec(section ".data") extern float sTimeInvalidSentinel;
 __declspec(section ".sdata") extern char lbl_8055C0EC[], lbl_8055C0F0[], lbl_8055C0F4[], lbl_8055C0F8[];
 __declspec(section ".sdata") extern char lbl_8055C0FC[], lbl_8055C100[], lbl_8055C108[], lbl_8055C10C[], lbl_8055C114[];
 __declspec(section ".sdata") extern char lbl_8055C3A4[], lbl_8055C3A8[], lbl_8055C3B0[];
@@ -400,7 +400,7 @@ void fn_8025C204(int arg0, int arg1) {
     for (i = 0; i < 5; i++) {
         copyStr_8025C204(recs[i].name, lbl_8055C3A4, 0x14);
         recs[i].icon = lbl_8055C3A4;
-        bestTime = -lbl_80558DC0;
+        bestTime = -sTimeInvalidSentinel;
         recEntry = getContestRecordEntry(getCurrentIdentSlot(), arg0, arg1, i);
         if (recEntry != 0) {
             formatGroupedInt(recs[i].name, 0x14, *(int *)((char *)recEntry + 4));
