@@ -779,7 +779,7 @@ extern "C" void SoundMgr_playSoundStub(void) {
 #pragma pop
 #pragma push
 #pragma cplusplus on
-/* Null-safe deleting destructor: if a sound object exists, call its virtual destroy with flag 1 to tear it down and free its storage. */ /* Null-safe deleting destructor: if a sound object exists, call its virtual destroy with flag 1 to tear it down and free its storage. */ extern "C" void SoundMgr_deleteObject(void* self) {
+extern "C" void SoundMgr_deleteObject(void* self) {
     class SoundObj {
     public:
         virtual void destroy(int);
