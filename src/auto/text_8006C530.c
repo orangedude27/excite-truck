@@ -1832,13 +1832,13 @@ void wudSyncDeviceFiber(void) {
     }
 }
 
-extern u8 lbl_80393680[];
+extern u8 wudFiberStack[];
 extern void wudSyncDeviceFiber(void);
 extern void deleteAllDevicesFiber(void);
 /* Periodic-alarm handler: switch to the WUD sync-device fiber (wudSyncDeviceFiber)
  * on the shared WUD alarm stack. */
 void wudSyncDeviceAlarm(u32 pAlarm, u32 pContext) {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSyncDeviceFiber, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSyncDeviceFiber, (u8*)&wudFiberStack + 0x1000);
 }
 
 /* --- WUD paired-device database -------------------------------------------------
@@ -2004,7 +2004,7 @@ void deleteAllDevicesFiber(void) {
 /* Periodic-alarm handler: switch to the WUD device-delete fiber (deleteAllDevicesFiber)
  * on the shared WUD alarm stack, passing through the alarm and context args. */
 void wudDeleteAllDevicesAlarm(u32 pAlarm, u32 pContext) {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, deleteAllDevicesFiber, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, deleteAllDevicesFiber, (u8*)&wudFiberStack + 0x1000);
 }
 
 extern void WUDStoredLinkKeyCallback(void *);
@@ -2138,8 +2138,8 @@ extern void SCFlushAsync(void *);
 void wudInitAlarm(u32 pAlarm, u32 pContext)
 {
     /* Alarm callback: switch to the wudInitFiber fiber, passing through the alarm
-     * and context arguments, using the 0x1000-byte stack at lbl_80393680+0x1000. */
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudInitFiber, (u8*)&lbl_80393680 + 0x1000);
+     * and context arguments, using the 0x1000-byte stack at wudFiberStack+0x1000. */
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudInitFiber, (u8*)&wudFiberStack + 0x1000);
 }
 
 #pragma use_lmw_stmw off
@@ -2207,7 +2207,7 @@ void fn_8006A300(void)
 // Alarm callback: switches to the WUD init fiber running fn_8006A300 on a dedicated stack.
 void fn_8006A39C(u32 pAlarm, u32 pContext)
 {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_8006A300, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_8006A300, (u8*)&wudFiberStack + 0x1000);
 }
 
 /* WUD substate 0x11: persist BT device info to SC when ready, advancing state 1 -> 2. */
@@ -2234,7 +2234,7 @@ void wudSaveBtInfo(void);
 /* Alarm handler: switch to a fiber that runs the WUD BT-info persistence step on the shared alarm stack. */
 void wudAlarmFiber(u32 pAlarm, u32 pContext)
 {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSaveBtInfo, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSaveBtInfo, (u8*)&wudFiberStack + 0x1000);
 }
 
 typedef struct {

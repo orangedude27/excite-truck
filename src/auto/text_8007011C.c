@@ -1282,7 +1282,7 @@ extern s32 fn_800692D0(void);
 extern void wudSyncDeviceFiber(void);
 
 
-extern u8 lbl_80393680[];
+extern u8 wudFiberStack[];
 extern void wudSyncDeviceFiber(void);
 extern void deleteAllDevicesFiber(void);
 

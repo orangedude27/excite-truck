@@ -1275,7 +1275,7 @@ static inline u8 *WUDGetDevRecord(s32 index) {
 
 void wudSyncDeviceFiber(void);
 
-extern u8 lbl_80393680[];
+extern u8 wudFiberStack[];
 extern void wudSyncDeviceFiber(void);
 extern void deleteAllDevicesFiber(void);
 
