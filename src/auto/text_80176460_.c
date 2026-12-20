@@ -46,7 +46,7 @@ extern f32 sCurrentGameTime;
 extern f32 lbl_80561B20;
 extern f32 animLerpFraction;
 extern f32 lbl_80561B1C;
-extern s32 lbl_8055E3C0;
+extern s32 gSoundInitState;
 void fn_8013A208(void);
 extern s32 physicsDebugStreamOffset;
 extern u32 lbl_8055E3F8;
@@ -194,7 +194,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   strcpy(((char *) base) + 0x30, arg1);
   sPhysicsState = zero;
   physicsReadyFlag = one;
-  lbl_8055E3C0 = zero;
+  gSoundInitState = zero;
   lbl_8055E3D4 = zero;
   sPostRacePhysicsPending = zero;
   sRequestedPhysicsMode = 0;
@@ -672,14 +672,14 @@ s32 stepFaderAndApplyVolume(void) {
 
 void __AXDSPInitCallback_801769E0(void) {
     /* DSP init callback: advance the sound-init state to 1. */
-#define sSoundInitState lbl_8055E3C0
+#define sSoundInitState gSoundInitState
     sSoundInitState = 1;
 #undef sSoundInitState
 }
 
 void Sound_start(void) {
     /* Request sound-init state 2 (reset the one-shot flag), then run the DSP init hook. */
-#define sSoundInitState lbl_8055E3C0
+#define sSoundInitState gSoundInitState
     sSoundInitState = 2;
 #undef sSoundInitState
     fn_8013A208();

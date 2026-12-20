@@ -31,7 +31,7 @@ extern float lbl_804305D4[];
 extern float lbl_80430700[];
 extern float lbl_80561B48;
 void centerControllerSteering(int arg0);
-extern int lbl_8055E3C0;
+extern int gSoundInitState;
 extern unsigned char physicsReadyFlag;
 int isReplayPlayback(void);
 extern int cameraSetWantedSubject(int, int);
@@ -150,10 +150,10 @@ void centerAllControllerSteering(void) {
 
 /* Consume one pending sound-init request: drop state 2 while replay playback is active, on state 1 center the controller steering once and mark the module ready, on state 2 clear the ready flag, then return to idle. */
 void updateSoundInitState(void) {
-    if (lbl_8055E3C0 == 2 && isReplayPlayback() != 0 && isFrameLimitReached() != 0) {
-        lbl_8055E3C0 = 0;
+    if (gSoundInitState == 2 && isReplayPlayback() != 0 && isFrameLimitReached() != 0) {
+        gSoundInitState = 0;
     }
-    switch (lbl_8055E3C0) {
+    switch (gSoundInitState) {
     case 1:
         if (physicsReadyFlag == 0) {
             centerAllControllerSteering();
@@ -166,7 +166,7 @@ void updateSoundInitState(void) {
     default:
         break;
     }
-    lbl_8055E3C0 = 0;
+    gSoundInitState = 0;
 }
 
 void expireReplayHistory(int forceShift, int mode) {

@@ -66,7 +66,7 @@ void __AXDSPInitCallback_800B7860(void) {
  *   __AXFXGetLfoSinTable_801297F4 -> &gPadFieldOffsets_
  *   __AXDSPInitCallback_801293D0 -> s_flag = 0 (lbl_8055DFC0)
  *   __AXGetStudio_80165834     -> &sAXDmaBufferData
- *   __AXDSPInitCallback_801769E0 -> s_flag = 1 (lbl_8055E3C0)
+ *   __AXDSPInitCallback_801769E0 -> s_flag = 1 (gSoundInitState)
  *   __AXGetStudio_80178C90     -> &lbl_80421F80
  *   __AXDSPInitCallback_80134770 -> s_flag = 0 (lbl_8055E0AC)
  *   __AXGetStackHead_80137CFC   -> sContextLeagueMap[arg*4]
@@ -84,7 +84,7 @@ extern u8 stkaUnknownName[0xA];     /* .data */
 extern u8 gPadFieldOffsets[];    /* 14 s32 field offsets, .bss */
 extern u32 lbl_8055DFC0;         /* .sbss */
 extern u8 sAXDmaBufferData[];        /* .data */
-extern u32 lbl_8055E3C0;         /* .sbss */
+extern u32 gSoundInitState;         /* .sbss */
 extern u8 lbl_80421F80[];        /* .data */
 extern u32 lbl_8055E0AC;         /* .sbss */
 extern u8 sContextLeagueMap[0x10];    /* .bss */
@@ -113,7 +113,7 @@ void* __AXGetStudio_80165834(void) {
 }
 
 void __AXDSPInitCallback_801769E0(void) {
-    lbl_8055E3C0 = 1;
+    gSoundInitState = 1;
 }
 
 void* __AXGetStudio_80178C90(void) {
