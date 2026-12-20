@@ -409,7 +409,7 @@ extern u8 sActivePhysicsCommand[12];
     return ((PhysicsCommand*)sActivePhysicsCommand)->flags;
 }
 
-void *getActivePhysicsMode(void) {
+/* Returns the mode word of the active physics command; callers read it as the current s32 physics mode. */ void *getActivePhysicsMode(void) {
     /* Return the mode word of the active physics command (callers read it as an s32 mode). */
     return (void *)((PhysicsCommand *)sActivePhysicsCommand)->mode;
 }
