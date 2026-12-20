@@ -216,22 +216,23 @@ test:
 #undef gAllowParticleAdd
 #undef gParticleTime
 }
-#pragma scheduling on
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void initEffectEmitterLists(void) {
     char *base = (char *)&gPrimaryEmitterList;
-    char *p = base;
-    fn_8028ED74(*(char (*)[0x104])&gPrimaryEmitterList);
-    p += 0x104;
-    fn_8028ED74(p);
-    p += 0x104;
-    fn_8028EE1C(p);
+    fn_8028ED74(base);
+    fn_8028ED74(base + 0x104);
+    fn_8028EE1C(base + 0x208);
     gCurrentEmitter = 0;
     gEmitterCommitPending = 1;
     lbl_8055F748 = 0;
 }
+#pragma pop
 void fn_8028E0F0(void) {
     char* base = (char*)&gPrimaryEmitterList;
-    do { fn_8028F5A4(); } while (0);
+    fn_8028F5A4();
     fn_8028EE28(base + 0x208);
     fn_8028ED80(base + 0x104);
     fn_8028ED80(base);
@@ -622,7 +623,7 @@ void fn_8028ED80(void *list) {
     ((EfList *)list)->count = 0;
 }
 
-void appendToList(void *list, int emitter) {
+/* Append an emitter to an effect-emitter list: store it at item[count], then advance the count at +0x100. */ void appendToList(void *list, int emitter) {
     /* Append an emitter to this effect-emitter list: store it at item[count], then advance the count at +0x100. */
     *(int *)((char *)list + (*(int *)((char *)list + 0x100) << 2)) = emitter;
     *(int *)((char *)list + 0x100) = *(int *)((char *)list + 0x100) + 1;
@@ -995,8 +996,8 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
   extern float lbl_80564430;
   extern float lbl_80564434;
   extern float lbl_80564438;
-  float d;
   float x;
+  float d;
   float d2;
   float a;
   float b;
@@ -1051,20 +1052,20 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
 }
 #pragma pop
 int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
-    EfEffect *e0 = (EfEffect *)arg0;
-    EfEffect *e1 = (EfEffect *)arg1;
     int count;
+    int poolCount;
     void *buffer;
     void *result;
 
     ((int (*)(void *))clearEffectArgs)(arg0);
     ((void (*)(void *, void *))initEffectFromArgs)(arg0, arg1);
-    count = e1->emitterCount;
+    count = *(int *)((char *)arg1 + 4);
+    poolCount = count;
     buffer = operatorNewArray(count * 0x28 + 0x10, lbl_80348FC4);
-    result = constructNewArray(buffer, (void *)fn_8028F854, 0, 0x28, e1->emitterCount);
-    e0->particles = result;
-    e0->poolCount = count;
-    e0->texHandle = (int)RegisterTextureByName(arg2, 0);
+    result = constructNewArray(buffer, (void *)fn_8028F854, 0, 0x28, count);
+    *(int *)((char *)arg0 + 0x98) = *(int *)((char *)arg1 + 4);
+    *(void **)((char *)arg0 + 0x8c) = result;
+    *(void **)((char *)arg0 + 0xa4) = (void *)RegisterTextureByName(arg2, 0);
     return (int)arg0;
 }
 #pragma pop
