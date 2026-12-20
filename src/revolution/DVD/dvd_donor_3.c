@@ -1376,7 +1376,7 @@ static BOOL IsDmaCommand(u32 command) {
     return FALSE;
 }
 
-static void cbForStateBusy(u32 intType) {
+/* Interrupt callback for the busy state: routes DVD low-level interrupt types to error/timeout states, finishes DMA/imm/cover commands, and handles breaking/cancel. */ static void cbForStateBusy(u32 intType) {
     DVDCommandBlock* block;
 
     StampIntType(intType);
