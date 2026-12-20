@@ -2119,7 +2119,7 @@ f32 fn_801B3064(void) {
 
 extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
-f32 getGreenFlagTimeRemaining(void) {
+/* Time left until the green-flag deadline: sGreenFlagDeadline - sCurrentGameTime (negative once the race has started). */ f32 getGreenFlagTimeRemaining(void) {
     register f32 currentTime = sCurrentGameTime;
     /* Time remaining until the active event's deadline (deadline - now). */
     return sGreenFlagDeadline - currentTime;
