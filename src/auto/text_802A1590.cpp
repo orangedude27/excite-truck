@@ -2209,8 +2209,8 @@ extern "C" u8 fn_802A4998(void) {
 }
 
 // Forwards the virtual v2() call to the TPlaneSub member (m_a) of the given TBlackPlane.
-extern "C" void forwardV2ToFrontPlane(void* plane) {
-    ((ebi::title::TBlackPlane*)plane)->m_a->v2();
+/* Forward virtual v2() to the front-plane child (m_a at +4) of the given TBlackPlane. */ extern "C" void forwardV2ToFrontPlane(void* blackPlane) {
+    ((ebi::title::TBlackPlane*)blackPlane)->m_a->v2();
 }
 
 // Forwards the virtual v3() call to the TPlaneSub member (m_a) of the given TBlackPlane.
