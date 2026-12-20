@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80141558(void *, int, const char *);
+extern void drawPointBillboards(void *, int, const char *);
 extern char drawInterludeBanner[];
 extern void freeRingAllocBlock(void *);
 extern void fn_80128668(void *);
@@ -148,7 +148,7 @@ void *fn_80171698(void) {
     while (i < *(int *)(manager + 0xC)) {
         unsigned char *entry = *(unsigned char **)(manager + 8) + offset;
         if (entry[0x25] && !entry[0x24] && *(int *)*(void **)(entry + 0x18) > 1)
-            ((void (*)(void *, void *, int, unsigned int))fn_80141558)(manager + 0xA14, entry, 2, (unsigned int)drawInterludeBanner);
+            ((void (*)(void *, void *, int, unsigned int))drawPointBillboards)(manager + 0xA14, entry, 2, (unsigned int)drawInterludeBanner);
         offset += 0x28;
         i++;
     }

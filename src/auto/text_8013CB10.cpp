@@ -2613,7 +2613,7 @@ extern "C" void fn_80140B98(void *arg0, const void *arg1, s32 arg2) {
 #pragma pop
 extern "C" void fn_8013EB30(void *);
 
-extern "C" void fn_80141558(void *, s32, s32, s32);
+extern "C" void drawPointBillboards(void *, s32, s32, s32);
 struct StageVec {
     f32 *buf;
     s32 idx;
@@ -2630,7 +2630,7 @@ struct StageVec {
         cap = 0;
     }
 };
-// fn_80140D1C: processes array items, flushing buffer to fn_80141558 when item[0x1E] set, or stores to dst
+// fn_80140D1C: processes array items, flushing buffer to drawPointBillboards when item[0x1E] set, or stores to dst
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -2657,7 +2657,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     {
       if (st.idx > 0)
       {
-        fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
+        drawPointBillboards(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
         st.idx = 0;
       }
       fn_80140B98(arg0, *((u8 **) (arr + off)), 2);
@@ -2678,7 +2678,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 
   if (st.idx > 0)
   {
-    fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
+    drawPointBillboards(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
     st.idx = 0;
   }
   RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
@@ -2942,7 +2942,7 @@ extern "C" void *__dt__Q210JASDrumSet5TPercFv(void *arg0, s32 arg1) {
 }
 
 extern "C" void fn_802A96E8(s32, s32, s32, s32, s32, void *);
-extern "C" void fn_80141558(void *params, s32 points, s32 count, s32 color) {
+extern "C" void drawPointBillboards(void *params, s32 points, s32 count, s32 color) {
     /* Flush a buffer of point positions to fn_802A96E8, passing the two camera
      * handles stored at +0/+4 of the params block and the block itself. */
     fn_802A96E8(points, count, color, *(s32 *)((char *)params + 0), *(s32 *)((char *)params + 4), params);
