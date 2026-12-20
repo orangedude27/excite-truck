@@ -241,7 +241,7 @@ extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern s32 RjoyGetControllerType(s32);
 extern const char lbl_80331E28[];
-extern const char lbl_80332280[];
+extern const char sControllerChangedMsg[];
 extern f32 gSteerRampGain;
 extern f32 gSteerRampBase;
 extern f32 gPedalReleaseRate;
@@ -417,7 +417,7 @@ void updateDriverControls(f32 dt) {
 #define sUpdateSuspended  driverUpdateSuspended
 #define sSmoothing        driverSmoothing  /* option "smoothing" */
 #define sUnexpectedUseMsg lbl_80331E28  /* "I don't expect PhysDriverUpdate (fg) to be used" */
-#define sControllerMsg    lbl_80332280  /* "driver: controller changed for player %d" */
+#define sControllerMsg    sControllerChangedMsg  /* "driver: controller changed for player %d" */
 #define K_ONE             gConstOne  /* 1.0f */
 #define K_ZERO            gConstZero  /* 0.0f */
 #define K_RAMP_GAIN       gSteerRampGain  /* 1.9f: extra steering ramp on top of the base */
@@ -1091,7 +1091,7 @@ void physDriverUpdate(f32 dt) {
                 continue;
             }
             if (player->axStackHead != __AXGetStackHead_80137CFC(player->index)) {
-                Abend_Log(lbl_80332280, player->index);
+                Abend_Log(sControllerChangedMsg, player->index);
                 resetDriverBindings(player);
             }
             useAltA = player->pad345[0];
