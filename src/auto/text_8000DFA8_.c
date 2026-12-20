@@ -1402,15 +1402,15 @@ extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     *(s8 *)(hudList + 0x4) = 0;
 }
 
-void resetHudList1(void) {
+/* Clear the second HUD display list (gHudList1): zero its entry count at +0x288 and its active flag at +0x4. */ void resetHudList1(void) {
     /* Clear the second HUD display list (gHudList1): zero its entry count
        at +0x288 and its active flag at +0x4. */
-    s8 *list;
-    s32 *count;
-    list = (s8 *)&gHudList1;
-    count = (s32 *)(list + 0x288);
-    *count = 0;
-    *(s8 *)(list + 0x4) = 0;
+    s8 *hudList;
+    s32 *entryCount;
+    hudList = (s8 *)&gHudList1;
+    entryCount = (s32 *)(hudList + 0x288);
+    *entryCount = 0;
+    *(s8 *)(hudList + 0x4) = 0;
 }
 
 void resetHudList2(void) {
