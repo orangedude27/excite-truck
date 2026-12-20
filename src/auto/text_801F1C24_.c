@@ -989,7 +989,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     ((float *)dst)[5] = float1;
 }
 
-void vec3Assign(float *dst, float *src) {
+/* Copy a 3-component (12-byte) float vector from src into dst. */ void vec3Assign(float *dst, float *src) {
     /* Copy a 3-component (12-byte) float vector from src into dst. */
     float z, y, x;
     x = src[0];
