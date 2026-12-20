@@ -3970,7 +3970,7 @@ extern "C" void forwardTPlaneSubV11(void* plane) {
 }
 #pragma cplusplus on
 /* Forward virtual method v12 to the plane's TPlaneSub sub-object. */
-extern "C" void forwardTPlaneSubV12(void* plane) {
+/* Vtable thunk: forward the title plane's virtual v12() to its sub-object (m_sub at +0x1C). */ extern "C" void forwardTPlaneSubV12(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v12();
 }
 #pragma cplusplus on
