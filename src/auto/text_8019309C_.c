@@ -2366,7 +2366,7 @@ void fn_80196414(void *arg0) {
 
 #pragma dont_inline on
 /* Normalize the controller's XY vector (updateDriverSteeringDirection), but only while its state is 0. */
-void fn_80196418(void *controller) {
+void maybeUpdateDriverSteeringDirection(void *controller) {
     int state = *(int *)((char *)controller + 0x210);
     if (state == 1) {
         goto done;
@@ -2642,7 +2642,7 @@ extern "C" void fn_8019684C(void) {
     for (i = 0; i < inactive.count; i++) deactivateAIDriver(inactive.entry[i]);
     for (i = 0; i < active.count; i++) updateActiveAIDriver(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
-    for (i = 0; i < active.count; i++) fn_80196418(active.entry[i]);
+    for (i = 0; i < active.count; i++) maybeUpdateDriverSteeringDirection(active.entry[i]);
     for (i = 0; i < active.count; i++) dispatchAIDriverState(active.entry[i]);
     for (i = 0; i < active.count; i++) easeAIDriverBlendValue(active.entry[i]);
     iter = (Controller **)lbl_804349E0;
