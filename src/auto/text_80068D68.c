@@ -444,7 +444,7 @@ extern void bta_hh_clean_up_kdev(void *);
 extern void wudAppCallback(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
 extern void btmSetInitDefaults(void);
-extern void fn_8007F588(s8);
+extern void btmInitSecurityMode(s8);
 extern void btm_sco_init_defaults(void);
 
 extern void BTM_SendHciReset(void (*)(void));
@@ -10988,7 +10988,7 @@ void btm_init(void) {
     base[0x27C0] = 0;
     fn_8007BC88();
     btmSetInitDefaults();
-    fn_8007F588(2);
+    btmInitSecurityMode(2);
     btm_sco_init_defaults();
     btm_dev_init();
 }
@@ -13581,7 +13581,7 @@ void btm_sec_conn_req(u8 *bd_addr, u8 *dev_class) {
 }
 
 /* Set the BTM security mode and clear the pairing device address to "none" (all 0xFF). */
-void fn_8007F588(s8 securityMode) {
+void btmInitSecurityMode(s8 securityMode) {
     btm_cb_security_mode = securityMode;
     memset(btm_cb_pairing_bda, 0xFF, 6);
 }
