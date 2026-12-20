@@ -73,7 +73,7 @@ s32 getActiveWindowMenuIndex(void);
 
 /* Request the controller grip-name string for the index held by this object. */
 void fn_80249578(void *gripSetting) {
-    fn_8023E52C(*(s32 *)*(void **)((char *)gripSetting + 0x10));
+    getGripName(*(s32 *)*(void **)((char *)gripSetting + 0x10));
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook. */

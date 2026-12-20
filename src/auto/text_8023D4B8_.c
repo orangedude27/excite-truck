@@ -826,7 +826,7 @@ test:
 extern int lbl_80341C40[];
 extern int getMaxControlBindingIndex(void);
 extern void setControlBindingEntryName();
-char *fn_8023E52C(int gripIndex) {
+char *getGripName(int gripIndex) {
     /* Return the controller grip-name string registered at the given scheme index. */
     return (char *)lbl_80341C40[gripIndex];
 }
