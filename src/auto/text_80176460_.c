@@ -1004,7 +1004,7 @@ extern "C" void callPhysicsListenerSlot2(void* listener) {
     ((Dummy*)listener)->f2();
 }
 #pragma cplusplus on
-extern "C" void callPhysicsListenerSlot14(int* obj) {
+/* Call the listener's 4th virtual method (vtable +0x14); fn_801777B4 runs this on every registered physics listener. */ extern "C" void callPhysicsListenerSlot14(int* obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
