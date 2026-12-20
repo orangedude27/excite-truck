@@ -6327,7 +6327,7 @@ void fn_80064F64(s32 chan, void *data)
 // narrowed to the core set and written, with the last read's result and the
 // attached extension's kind, into the control block's inactive receive buffer;
 // flipping rxBufSel with interrupts off publishes it. WPADiDecodeAccStatus does
-// the same with the accelerometer and fn_80065934 with an extension's data.
+// the same with the accelerometer and WPADiDecodeExtStatus with an extension's data.
 #define WPADiDecodeStatus WPADiDecodeCoreButtonsStatus
 void WPADiDecodeStatus(s32 chan, WPADStatus* pReport)
 {
@@ -6365,7 +6365,7 @@ void WPADiDecodeStatus(s32 chan, WPADStatus* pReport)
  * down to the remote's zero-g calibration; the decoded status is written to the
  * control block's inactive receive buffer and published by flipping rxBufIndex
  * with interrupts off. WPADiDecodeStatus does the same without the accelerometer
- * and fn_80065934 with an extension's data. */
+ * and WPADiDecodeExtStatus with an extension's data. */
 void WPADiDecodeAccStatus(s32 chan, WPADStatusEx* pReport)
 {
     /* View of the control-block fields this decoder touches. */
@@ -6436,7 +6436,7 @@ void WPADiDecodeAccStatus(s32 chan, WPADStatusEx* pReport)
  * payload, and (when extension reporting is on) unpack/calibrate Classic or Freestyle
  * stick, trigger and button data for the connected controller. Interrupts are disabled
  * for the whole update. */
-void fn_80065934(s32 chan, u8* data)
+void WPADiDecodeExtStatus(s32 chan, u8* data)
 {
     typedef struct {
         u8 _head[0xA0];
