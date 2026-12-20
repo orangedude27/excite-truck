@@ -243,8 +243,7 @@ extern void *gBaseEntryCount;
 extern unsigned char sBaseDrivers[];
 extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
-/* Return the number of registered 0x5C-byte record entries held in gBaseEntryCount
- * (the count used for the record table sBaseDrivers and its companion tables). */
+/* Number of registered 0x5C-byte record entries (gBaseEntryCount, the count for the sBaseDrivers record table and its companions). */
 void* getRecordEntryCount(void) {
     return gBaseEntryCount;
 }
