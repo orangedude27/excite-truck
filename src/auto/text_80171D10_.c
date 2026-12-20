@@ -321,7 +321,7 @@ unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
    Elem_801720FC's colour field).  Shifting the whole word right would drop each
    channel's low bit into the channel below it, so the 0x7F7F7F mask removes the
    bits that crossed; the alpha byte at the top is passed through untouched. */
-RgbaColor fn_801720E0(RgbaColor color) {
+RgbaColor halveRgbColor(RgbaColor color) {
     return ((color >> 1) & 0x7F7F7F) | (color & 0xFF000000);
 }
 #pragma pop
@@ -398,7 +398,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     L.e[4].pos[0] = L.v1[0] + L.v3[0] * fltOne;
     L.e[4].pos[1] = L.v1[1] + L.v3[1] * fltOne;
     L.e[4].pos[2] = L.v1[2] + L.v3[2] * fltOne;
-    r = fn_801720E0(arg1);
+    r = halveRgbColor(arg1);
     p = L.e;
     for (i = 0; i < 5; i++) {
         p[i].w = arg1;
