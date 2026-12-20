@@ -1004,7 +1004,7 @@ extern "C" void callPhysicsListenerSlot2(void* obj) {
     ((Dummy*)obj)->f2();
 }
 #pragma cplusplus on
-extern "C" void fn_80177638(int* obj) {
+extern "C" void callPhysicsListenerSlot14(int* obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -1077,7 +1077,7 @@ extern char sDuplicatePhysicsListenerMsg[];
 extern void forEachPhysicsListener(void *);
 extern void notifyPhysicsListener(void *);
 extern void callPhysicsListenerUpdate(int *);
-extern void fn_80177638(int *);
+extern void callPhysicsListenerSlot14(int *);
 /* Notify every registered physics listener through its slot-0 virtual method. */
 void fn_80177790(void) { forEachPhysicsListener((void *)notifyPhysicsListener); }
 
@@ -1091,8 +1091,8 @@ void notifyPhysicsListeners(void) { forEachPhysicsListener((void *)callPhysicsLi
 void fn_801777A8(void) { forEachPhysicsListener(&callPhysicsListenerSlot2); }
 
 /* Runs the slot-3 virtual method on every registered listener by handing the
-   fan-out callback fn_80177638 to the per-listener iteration helper. */
-void fn_801777B4(void) { forEachPhysicsListener(&fn_80177638); }
+   fan-out callback callPhysicsListenerSlot14 to the per-listener iteration helper. */
+void fn_801777B4(void) { forEachPhysicsListener(&callPhysicsListenerSlot14); }
 
 extern void fn_80177648(int *);
 /* Runs the 5th (vtable +0x18) virtual method on every registered listener by
