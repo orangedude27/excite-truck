@@ -626,7 +626,7 @@ void setDriverPendingAction(void *driver) {
 #pragma cplusplus reset
 
 /* Returns a random float in the configured [min, max) range using RNG slot 3. */
-float getAiBoostCooldownTime(void) {
+/* Return a random AI boost-cooldown duration in [sBoostWaitMin, sBoostWaitMax) (config defaults 60..240) from RNG slot 3. */ float getAiBoostCooldownTime(void) {
 #define s_randMin sBoostWaitMin
 #define s_randMax sBoostWaitMax
     return randFloatInRange(3, s_randMin, s_randMax);
