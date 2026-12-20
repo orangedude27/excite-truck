@@ -3346,8 +3346,7 @@ void fn_8005EE78(void) { fn_8006A7D0(); }
    the library reports ready (status 3). */
 void wudGetStatusStub(void) { wudGetStatus(); }
 
-/* Return the cached DPD (pointer) sensitivity (1-5), loaded from System Config.
-   Callers add this to 1.0 to scale the maximum cursor error distance. */
+/* Cached DPD (pointer) sensitivity 1-5 from System Config; callers add 1.0 to scale max cursor error. */
 u8 getDPDSensitivity(void) {
     return lbl_8055DC19;
 }
