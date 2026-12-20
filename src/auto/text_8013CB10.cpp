@@ -4644,6 +4644,8 @@ extern "C" void fn_801442D8(void) {
        Does nothing; compiles to a bare 'blr'. */
 }
 
+/* ZoneMaster callback slot: forward the call to vtable slot +0x20 of the object
+ * handed in, so a virtual can be invoked from a plain C callback slot. */
 extern "C" void dispatchObjectSlot20(void *obj) {
     class TObj20 {
     public:
@@ -4655,7 +4657,6 @@ extern "C" void dispatchObjectSlot20(void *obj) {
         virtual void f5();
         virtual void v20();
     };
-    /* Thunk: invoke the object's v20 callback (vtable slot +0x20). */
     ((TObj20 *)obj)->v20();
 }
 
