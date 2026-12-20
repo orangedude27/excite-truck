@@ -1805,18 +1805,18 @@ if ((u32)v < 2) goto __repair_rows;
     list.cap = 0;
 }
 #pragma pop
-extern "C" f32 lbl_80561510;
+extern "C" f32 kScreenCenterX;
 extern "C" f32 lbl_80561514;
 extern "C" void applyEffectTimeline(int);
 extern "C" int showContinueMenu(void);
 extern "C" f32 fn_8013EFB0(f32 value) {
     /* Shift a screen X coordinate relative to the 320.0f centre line (half of the
      * 640-wide frame); counterpart of fn_8013EFBC's reflected 240.0f offset. */
-    return value - lbl_80561510;
+    return value - kScreenCenterX;
 }
 
 extern f32 lbl_80561514;
-extern f32 lbl_80561510;
+extern f32 kScreenCenterX;
 extern void applyEffectTimeline(int);
 extern int showContinueMenu(void);
 extern f32 kZeroScalar;
