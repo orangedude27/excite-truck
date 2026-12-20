@@ -289,8 +289,10 @@ void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float display
 /* Normalize a float gauge's current value into [0, 1] as (value - min)/(max - min):
  * min/max live at +0x0C/+0x10 and +0x18 points to the gauge's current value. */
 float normalizeFloatGaugeValue(void *gauge) {
-    float min = *(float *)((char *)gauge + 0xC);
-    return (**(float **)((char *)gauge + 0x18) - min) / (*(float *)((char *)gauge + 0x10) - min);
+    /* Normalize a FloatGauge's current value into [0, 1] as (value - min)/(max - min):
+       min/max live at +0x0C/+0x10 and +0x18 points to the gauge's current value. */
+    float low = *(float *)((char *)gauge + 0xC);
+    return (**(float **)((char *)gauge + 0x18) - low) / (*(float *)((char *)gauge + 0x10) - low);
 }
 
 /* FloatGauge value setter: interpolate minValue + t*(maxValue-minValue), snap to the gauge's step (0x14) with round-to-nearest, and store through the +0x18 value pointer. */ void setFloatGaugeValueQuantized(void *gauge, float t) {
