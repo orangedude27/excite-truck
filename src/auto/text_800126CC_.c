@@ -169,14 +169,14 @@ extern void *getContestSlotEntry();
 extern char *getEveRecord(int);
 extern const char *getRaceEventDisplayName(int);
 extern int classifyAboveThreshold(float);
-extern volatile float lbl_80560358;
+extern volatile float kEventValueClassifyThreshold;
 /* Look up the display name for the current contest record's event type
  * (field +0x8); the lookup logs a message for unknown IDs. */
 /* Look up the display name for the current contest slot entry's event type (field +0x8). */ void getCurrentEventName(void) {
     getRaceEventDisplayName(*(int *)((char *)getContestSlotEntry() + 8));
 }
 
-#define kClassifyThreshold lbl_80560358
+#define kClassifyThreshold kEventValueClassifyThreshold
 
 #pragma dont_inline on
 /* Classifies value against the 16.0 threshold: 2 when above it, 1 otherwise. */
@@ -660,6 +660,7 @@ extern void fn_8001335C(int, int);
 void fn_80013724(void)
 {
   char *base = lbl_80351828;
+    long i;
   if (currentGameMode == 0x133)
   {
     qsort(base + 0x98, (int) eveCount, 0x84, (void *) compareDisplayOrder);
@@ -714,7 +715,6 @@ void fn_80013724(void)
   }
   {
     int n = (int) eveCount;
-    long i;
     for (i = 0; i < n; i++)
     {
       *((int *) ((base + 0x98) + (i * 0x84))) = i;
@@ -723,7 +723,6 @@ void fn_80013724(void)
   }
   {
     int n = myoEveCount;
-    long i;
     for (i = 0; i < n; i++)
     {
       *((int *) ((base + 0x39b8) + (i * 0x88))) = (-1) - i;
