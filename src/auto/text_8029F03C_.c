@@ -70,7 +70,7 @@ extern int kUpwards;
 extern int gScreenRectTab;
 extern int freeNewArrayBlock(void);
 extern int EventUnInstallHandler(void *);
-extern void fn_8029FDDC(void);
+extern void resetEmitterRecordCount(void);
 extern void destroyTrackEffectObjects(void);
 extern int triggerEmittersById(int *, int);
 extern int handleEffectEvent(EffectEventParams *);
@@ -125,7 +125,7 @@ void shutdownEffectSystem(void) {
 #define unregisterEventHandler EventUnInstallHandler
 #define triggerEmitters triggerEmittersById    /* event type 11: fire emitters by id */
 #define emitEffectBurst handleEffectEvent    /* event type 10: emit an effect record */
-#define resetEmitterTable fn_8029FDDC
+#define resetEmitterTable resetEmitterRecordCount
 
     if (screenRectTab) {
         ((int (*)(int))freeHeapBlock)(screenRectTab);
@@ -700,7 +700,7 @@ done:
 }
 #pragma cplusplus off
 #pragma scheduling invalid_target
-void fn_8029FDDC(void) {
+void resetEmitterRecordCount(void) {
     /* Reset the effect-record allocator's live count (base ptr at [0], count at [1]) to zero. */
     gEffectAllocator[1] = 0;
 }
