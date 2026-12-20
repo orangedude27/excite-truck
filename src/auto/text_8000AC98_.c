@@ -185,7 +185,7 @@ void fn_8000AEC4(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Initialize the setting's allowed-value ring: a single legal value, 4. */
-void initAllowedSettingValues(void) {
+/* Set the allowed-value ring to one legal value (4), count 1. */ void initAllowedSettingValues(void) {
     ALLOWED_VALUES[0] = 4;
     ALLOWED_COUNT = 1;
 }
