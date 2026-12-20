@@ -18,7 +18,7 @@ extern void appendWaveCornerRecord(int *, short, short, short, short, int, int, 
 extern void reserveWaveCornerSlot(int *, short);
 extern int allocWaveTableSlot(int);
 extern int fn_802AFF54(void *);
-extern int fn_802AFF5C(int *, int);
+extern int getSkagbagRecordAddress(int *, int);
 extern void finalizeShortListLastIndex(void *);
 extern void appendShortToList(void *, short);
 extern void resetPointListAndAppend(void *, short);
@@ -1088,7 +1088,7 @@ loop_107:
                             var_r15_3 = 0;
 loop_119:
                             if (var_r15_3 < fn_802AFF54((void *)var_r27)) {
-                                temp_r3_11 = (u8 *)fn_802AFF5C((int *)var_r27, var_r15_3);
+                                temp_r3_11 = (u8 *)getSkagbagRecordAddress((int *)var_r27, var_r15_3);
                                 temp_r17 = temp_r16 + temp_r3_11;
                                 if ((s32) *(s32 *)((u8 *)(temp_r17) + (0xC)) != 0) {
                                     fn_8001BA68(&spB0);
@@ -1256,7 +1256,7 @@ int fn_802AFF54(void *table) {
 }
 
 /* Address of 0x24-byte element index in the table whose base pointer is stored at *basePtr. */
-int fn_802AFF5C(int *basePtr, int index) { return *basePtr + index * 0x24; }
+int getSkagbagRecordAddress(int *basePtr, int index) { return *basePtr + index * 0x24; }
 
 /* Finalize the u16 list builder: write the stored entry count into its reserved first slot. */
 /* Finalizes the appendShortToList builder: stores the last entry index (count-1) in the list's reserved first slot. */ void finalizeShortListLastIndex(void *shortList) {
