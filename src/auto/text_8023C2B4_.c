@@ -327,7 +327,7 @@ void fn_8023C958(void) {
 }
 
 // Return the item in the sequence's +0x10 table at its current cursor index (+0x18).
-s32 getCurrentSequenceItem(void *sequence) {
+/* Return the item at the sequence's current cursor (+0x18) in its entry table (+0x10). */ s32 getCurrentSequenceItem(void *sequence) {
     return ((s32 *)*(char **)((char *)sequence + 0x10))[*(s32 *)(*(char **)((char *)sequence + 0x18))];
 }
 
