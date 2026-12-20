@@ -86,7 +86,7 @@ typedef struct EfEmitter {
 
 /* Cache of loaded effect tables: up to 40 0x18-byte entries keyed by resource
  * name, with the number of live entries held at +0x600.  findCacheEntryByName looks an
- * entry up, addCacheEntry adds one and releaseTableCacheRef releases one; fn_8028EE1C and
+ * entry up, addCacheEntry adds one and releaseTableCacheRef releases one; clearEffectTableCache and
  * fn_8028EE28 reset the count to empty the whole cache. */
 typedef struct EfTableCache {
     char entries[0x600];
@@ -155,7 +155,7 @@ extern float lbl_80564420;
 extern int lbl_8055F748;
 void initEffectEmitterLists(void);
 void clearEmitterList(void *);
-void fn_8028EE1C(void *);
+void clearEffectTableCache(void *);
 void resetEffectPlayback(int);
 float getGameTimeSeconds(void);
 void initEffectsSystem(void) {
@@ -220,7 +220,7 @@ void initEffectEmitterLists(void) {
     char *base = (char *)&gPrimaryEmitterList;
     clearEmitterList(base);
     clearEmitterList(base + 0x104);
-    fn_8028EE1C(base + 0x208);
+    clearEffectTableCache(base + 0x208);
     gCurrentEmitter = 0;
     gEmitterCommitPending = 1;
     lbl_8055F748 = 0;
@@ -235,7 +235,7 @@ void fn_8028E0F0(void) {
 }
 #pragma pop
 extern void clearEmitterList(void *);
-extern void fn_8028EE1C(void *);
+extern void clearEffectTableCache(void *);
 extern void resetEffectPlayback(int);
 #pragma push
 #pragma scheduling invalid_target
@@ -649,7 +649,7 @@ int removeParticleSystemFromBucket(unsigned int *list, unsigned int emitter) {
     return 0;
 }
 #pragma pop
-void fn_8028EE1C(void *table) {
+void clearEffectTableCache(void *table) {
     /* Empty the effect-table cache by resetting its live entry count to zero. */
     ((EfTableCache *)table)->count = 0;
 }
