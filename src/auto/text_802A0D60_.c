@@ -144,26 +144,29 @@ extern float signedPlaneSideDistance(void *, void *, void *);
 #pragma use_lmw_stmw off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-void *findPlaneCrossingNode(void *arg0, void *arg1, void *arg2) {
+/* Walk the path node ring from the projected node to the node just past the decal
+   plane: plane is arg0 (origin +0x00, normal +0x08), node's successor is +0x14, and
+   startNode gives the ring base (+0x1C) and node count (+0x18 >> 16) for wrapping. */
+void *findPlaneCrossingNode(void *plane, void *node, void *startNode) {
     s32 count = 0;
     do {
-        float d0 = signedPlaneSideDistance((char *)arg0 + 8, arg1, arg0);
-        float d1 = signedPlaneSideDistance((char *)arg0 + 8, *(void **)((char *)arg1 + 0x14), arg0);
-        if (d0 < 0.0f && d1 > 0.0f) {
+        float side = signedPlaneSideDistance((char *)plane + 8, node, plane);
+        float nextSide = signedPlaneSideDistance((char *)plane + 8, *(void **)((char *)node + 0x14), plane);
+        if (side < 0.0f && nextSide > 0.0f) {
             break;
         }
-        if (d0 < 0.0f) {
-            arg1 = *(void **)((char *)arg1 + 0x14);
-        } else if (d0 > 0.0f) {
-            void *base = *(void **)((char *)arg2 + 0x1c);
-            if (arg1 == base) {
-                arg1 = (char *)base + ((*(u32 *)((char *)arg2 + 0x18) >> 16) * 0x3c) - 0x3c;
+        if (side < 0.0f) {
+            node = *(void **)((char *)node + 0x14);
+        } else if (side > 0.0f) {
+            void *base = *(void **)((char *)startNode + 0x1c);
+            if (node == base) {
+                node = (char *)base + ((*(u32 *)((char *)startNode + 0x18) >> 16) * 0x3c) - 0x3c;
             } else {
-                arg1 = (char *)arg1 - 0x3c;
+                node = (char *)node - 0x3c;
             }
         }
     } while (count++ < 10);
-    return arg1;
+    return node;
 }
 #pragma pop
 
