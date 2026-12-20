@@ -248,11 +248,11 @@ static inline bool HasState_800D6CA0(StateNode_800D6CA0 *t, StateNode_800D6CA0 *
 }
 extern "C" const char lbl_8031E908[];
 extern "C" const char lbl_8031E92C[];
-extern "C" s32 lbl_8055DE08;
+extern "C" s32 gSentinelStateNode;
 /* ut::RuntimeTypeInfo accessor: the DynamicCast target type info (inlined at every call site). */
-static inline StateNode_800D6CA0 *TypeInfo_800D77DC() { return (StateNode_800D6CA0 *)&lbl_8055DE08; }
+static inline StateNode_800D6CA0 *TypeInfo_800D77DC() { return (StateNode_800D6CA0 *)&gSentinelStateNode; }
 static inline bool HasStateY_800D77DC(u8 *obj) {
-    StateNode_800D6CA0 *s = (StateNode_800D6CA0 *)&lbl_8055DE08;
+    StateNode_800D6CA0 *s = (StateNode_800D6CA0 *)&gSentinelStateNode;
     StateNode_800D6CA0 *t = (StateNode_800D6CA0 *)((StateObject_800D6CA0 *)obj)->v1();
     while (t) {
         if (t == s) return true;
@@ -261,7 +261,7 @@ static inline bool HasStateY_800D77DC(u8 *obj) {
     return false;
 }
 static inline bool HasStateX_800D77DC(u8 *obj) {
-    StateNode_800D6CA0 *typeInfo = (StateNode_800D6CA0 *)&lbl_8055DE08;
+    StateNode_800D6CA0 *typeInfo = (StateNode_800D6CA0 *)&gSentinelStateNode;
     StateNode_800D6CA0 *t = (StateNode_800D6CA0 *)((StateObject_800D6CA0 *)obj)->v1();
     bool derived;
     while (t) {
@@ -946,7 +946,7 @@ extern "C" void* FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(void* contai
 extern "C" void fn_800D6CA0(s32, s32);
 /* ut::DynamicCast: the target type info is taken before the virtual GetRuntimeTypeInfo call. */
 static inline u8 *DynCast_800D77DC(u8 *obj) {
-    StateNode_800D6CA0 *typeInfo = (StateNode_800D6CA0 *)&lbl_8055DE08;
+    StateNode_800D6CA0 *typeInfo = (StateNode_800D6CA0 *)&gSentinelStateNode;
     bool derived;
     StateNode_800D6CA0 *t = (StateNode_800D6CA0 *)((StateObject_800D6CA0 *)obj)->v1();
     while (t) {
@@ -1396,7 +1396,7 @@ extern "C" void fn_800D6CA0(s32, s32);
 #pragma push
 #pragma inline_depth(6)
 static inline u8 *DynCastV2_800D77DC(u8 *obj) {
-    StateNode_800D6CA0 *typeInfo = (StateNode_800D6CA0 *)&lbl_8055DE08;
+    StateNode_800D6CA0 *typeInfo = (StateNode_800D6CA0 *)&gSentinelStateNode;
     bool derived;
     StateNode_800D6CA0 *t = (StateNode_800D6CA0 *)((StateObject_800D6CA0 *)obj)->v1();
     while (t) {

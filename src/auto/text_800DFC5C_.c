@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned int gSharedStorageWord;
-extern unsigned int lbl_8055DE08;
+extern unsigned int gSentinelStateNode;
 /* Static initializer: point the global sentinel pointer at the shared storage
  * word that several globals alias. */
 void initSharedPointer(void) {
-    lbl_8055DE08 = (unsigned int)&gSharedStorageWord;
+    gSentinelStateNode = (unsigned int)&gSharedStorageWord;
 }
 
 #pragma force_active on
