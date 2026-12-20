@@ -67,7 +67,7 @@ typedef struct CachedMessage {
    at +0x1AC and built by fn_8017353C.  The ten text cells are the results
    overlay's fields; updateCrushRoundResults refills them every frame and fn_80173ACC
    writes the last three. */
- #define CRUSH_ROUND_ENDED 2 /* round.state: results shown, awaiting finish (fn_801758B8) */
+ #define CRUSH_ROUND_ENDED 2 /* round.state: results shown, awaiting finish (isCrushRoundEnded) */
  typedef struct CrushRoundState {
 
     int state;                  /* +0x00: 0 idle, 1 running, 2 ended, 4 scored */
@@ -2224,7 +2224,7 @@ extern "C" int updateRangeCallbackState(void *self, int index) {
 #pragma cplusplus reset
 #pragma pop
 /* Return nonzero when the crushmaster's round has reached the ended state (results shown, awaiting finish). */
-int fn_801758B8(CrushMaster *master) {
+int isCrushRoundEnded(CrushMaster *master) {
     return master->round.state == CRUSH_ROUND_ENDED;
 }
 
