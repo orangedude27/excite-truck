@@ -2154,7 +2154,7 @@ long fn_801AD868(void) {
 }
 
 /* No-op/default handler: simply clears the two output values. */
-void defaultObstacleQueryStub(void *unused0, void *unused1, void *unused2, long *out0, long *out1) {
+/* Default obstacle query stub: clears both output values and reports nothing. */ void defaultObstacleQueryStub(void *unused0, void *unused1, void *unused2, long *out0, long *out1) {
     *out1 = 0;
     *out0 = 0;
 }
