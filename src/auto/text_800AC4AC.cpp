@@ -1723,10 +1723,9 @@ check_end:
 extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern "C" void getCalendarDateTime(void *arg0, void *arg1);
 extern "C" s32 resolvePathToEntry(s32, s32, s32, s32, s32, s32);
-/* Resolve a VFS path into the caller's parser/state blocks via resolvePathToEntry,
-   forcing the short-path flag to 0 and forwarding the caller's last flag. */
-/* Resolve a path without wildcard tokens: tail-call resolvePathToEntry with allowWildcards=0 and forward the caller's wildcard-filter flag. */ extern "C" void resolvePathToEntryNoWildcards(s32 parserOut, s32 stateOut, s32 volume, s32 path, s32 shortPathFlag) {
-    ((s32 (*)(s32, s32, s32, s32, s32, s32))resolvePathToEntry)(parserOut, stateOut, volume, path, 0, shortPathFlag);
+/* Resolve a path without wildcard tokens: tail-call resolvePathToEntry with allowWildcards=0 and forward the caller's wildcard-filter flag. */
+extern "C" void resolvePathToEntryNoWildcards(s32 dirIter, s32 entry, s32 volume, s32 pathStr, s32 filterWildcards) {
+    ((s32 (*)(s32, s32, s32, s32, s32, s32))resolvePathToEntry)(dirIter, entry, volume, pathStr, 0, filterWildcards);
 }
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
