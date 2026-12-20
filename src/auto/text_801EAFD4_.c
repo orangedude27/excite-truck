@@ -36,7 +36,7 @@ extern void fn_802AEAA8(void);
 extern s32 mrModelCreateFromPath(void *, s32, s32);
 extern s32 gEBGetterTable[];
 extern s32 gEBCachedValues[];
-extern f32 lbl_80562E68;
+extern f32 scaleOne;
 extern f32 gRenderScaleFactors[2];
 extern void destroyCachedSubsystem(s32 *);
 extern void resolveStoredPointer(void *, s32);
@@ -118,8 +118,8 @@ s32 fn_801EB0E8(void) { return 0; }
 #pragma dont_inline on
 /* Reset the pair of global float scale factors (passed to the scene render call) to 1.0. */
 void resetRenderScaleFactors(void) {
-    gRenderScaleFactors[0] = lbl_80562E68;
-    gRenderScaleFactors[1] = lbl_80562E68;
+    gRenderScaleFactors[0] = scaleOne;
+    gRenderScaleFactors[1] = scaleOne;
 }
 #pragma dont_inline off
 
@@ -888,19 +888,19 @@ extern double __fabs(double);
         ((EBF00Widget *)gEBCachedValues[3])->setVisible(0);
         if (gParamModelHandle != -1) {
             DrawList_copyCurrentMatrix(l.modelMtx);
-            scale = lbl_80562E68 - lbl_8055EBA4;
+            scale = scaleOne - lbl_8055EBA4;
             l.modelMtx[9] = l.modelMtx[9] * scale;
             l.modelMtx[10] = l.modelMtx[10] * scale;
             l.modelMtx[11] = l.modelMtx[11] * scale;
-            l.modelMtx[0] = lbl_80562E68;
+            l.modelMtx[0] = scaleOne;
             l.modelMtx[1] = lbl_80562E74;
             l.modelMtx[2] = lbl_80562E74;
             l.modelMtx[3] = lbl_80562E74;
-            l.modelMtx[4] = lbl_80562E68;
+            l.modelMtx[4] = scaleOne;
             l.modelMtx[5] = lbl_80562E74;
             l.modelMtx[6] = lbl_80562E74;
             l.modelMtx[7] = lbl_80562E74;
-            l.modelMtx[8] = lbl_80562E68;
+            l.modelMtx[8] = scaleOne;
             MRModel_SetInstanceTransform(gParamModelHandle, l.modelMtx);
         }
         ((EBF00Widget *)gEBCachedValues[6])->setVisible(0);
@@ -924,13 +924,13 @@ extern double __fabs(double);
             l.rotMtx[1] = lbl_80562E74;
             l.rotMtx[2] = -sine;
             l.rotMtx[3] = lbl_80562E74;
-            l.rotMtx[4] = lbl_80562E68;
+            l.rotMtx[4] = scaleOne;
             l.rotMtx[5] = lbl_80562E74;
             l.rotMtx[6] = sine;
             l.rotMtx[7] = lbl_80562E74;
             l.rotMtx[8] = cosine;
             tmp = lbl_80562E7C * *(f32 *)(entry + 0xD8);
-            DrawList_setAlpha(lbl_80562E68 < tmp ? lbl_80562E68 : tmp);
+            DrawList_setAlpha(scaleOne < tmp ? scaleOne : tmp);
             MRModel_SetInstanceTransform(gSoundModelHandle, l.rotMtx);
             DrawList_resetAlpha();
         }
