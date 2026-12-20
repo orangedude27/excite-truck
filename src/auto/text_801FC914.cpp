@@ -1212,10 +1212,10 @@ extern char pathSpawnerVtable[];
 }
 
 #pragma scheduling invalid_target
-extern "C" void initHermitePathTMH(void *path) {
+/* HermitePathTMH constructor: install pathSpawnerVtable and clear field +0x94 */ extern "C" void initHermitePathTMH(void *tmh) {
     /* Constructor for a 0x98-byte HermitePathTMH object: install its vtable and clear field +0x94. */
-    *(char **)path = pathSpawnerVtable;
-    *(int *)((char *)path + 0x94) = 0;
+    *(char **)tmh = pathSpawnerVtable;
+    *(int *)((char *)tmh + 0x94) = 0;
 }
 // Byte-swaps each 4-byte word of `count` 0x18-byte records (archive endian fixups).
 static inline void SwapEndianRecords(unsigned char *b, int count) {
