@@ -48,7 +48,7 @@ typedef struct UnkObj { UnkFunc2 *vtable; } UnkObj;
  * vehicle value from getActiveVehicle plus the 0x32C block offset. The caller
  * passes it to syncSuspensionTuning to reset the vehicle's tuning floats.
  */
-s32 fn_801DDEAC(void) {
+s32 getActiveTuneBlock(void) {
     return getActiveVehicle() + TUNE_BLOCK_OFFSET;
 }
 #pragma push
@@ -425,7 +425,7 @@ extern void applyVehicleTuning(s32);
                 limit = entry->min;
                 *value = (limit > x) ? limit : x;
             }
-            syncSuspensionTuning((void *)fn_801DDEAC());
+            syncSuspensionTuning((void *)getActiveTuneBlock());
             applyVehicleTuning(vehicle);
         }
         break;
