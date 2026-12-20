@@ -129,7 +129,7 @@ extern void *constructNewArray();
         index++;
     }
 }
-void fillCarEntryCallback(void *arg0, int entryIndex) {
+/* Iterator callback: fill the carEntryArray entry for carIndex via the fillCarEntryThunk trampoline. */ void fillCarEntryCallback(void *unused, int entryIndex) {
 #define sEntries carEntryArray
 #define processEntry fillCarEntryThunk
     /* Process the 0x34-byte entry at entryIndex in the entry array through the
