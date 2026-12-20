@@ -2936,9 +2936,7 @@ extern "C" void fn_802159FC(void *wrapper) {
     ((VfObj *)*(void **)((u8 *)wrapper + 0x244))->vf15();
 }
 
-extern "C" void widgetWrapperDisable(void *wrapper) {
-    /* Widget wrapper: clear the +0x18 flag (disable the widget) and dispatch
-     * vf16 (vtable slot 0x48) on the widget held at +0x244. */
+/* Clears the layout wrapper's enable flag (+0x18) and dispatches the wrapped widget's vf16 disable hook. */ extern "C" void widgetWrapperDisable(void *wrapper) {
     *(u8 *)((u8 *)wrapper + 0x18) = 0;
     ((VfObj *)*(void **)((u8 *)wrapper + 0x244))->vf16();
 }
