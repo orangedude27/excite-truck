@@ -258,6 +258,11 @@ extern "C" nw4hbm::lyt::TexSRT& __as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSR
     return *pDst;
 }
 
+// The smaller of two byte counts, used to clamp texture/coord counts to the GX limits.
+template <> unsigned char nw4hbm::ut::Min<unsigned char>(unsigned char a, unsigned char b) {
+    return (a > b) ? b : a;
+}
+
 Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
     mAnimList() {
     Init();
