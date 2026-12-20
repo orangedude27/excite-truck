@@ -306,11 +306,11 @@ void fn_80217478(void) {
 
 extern int markUiAnimeFlag(int);
 extern void suppressUiKeySound(void);
-void UiGroup_Notify(void *menuGroup, void *callbackArg0, void *callbackArg1) {
+/* Invoke the menu group's notification callback (menuGroup+0x440) with two arguments, if set */ void UiGroup_Notify(void *menuGroup, void *arg0, void *arg1) {
     /* Invoke the menu group's notification callback (menuGroup+0x440) with two arguments, if set. */
     void (*notifyCb)(void *, void *) = ((struct UiMenuGroup *)menuGroup)->notifyCb;
     if (notifyCb != 0) {
-        notifyCb(callbackArg0, callbackArg1);
+        notifyCb(arg0, arg1);
     }
 }
 
