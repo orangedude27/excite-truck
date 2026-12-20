@@ -33,7 +33,7 @@ extern DispatchList sDispatchList2[];
 __declspec(section ".data") extern DispatchList sDispatchList[];
 #pragma scheduling invalid_target
 /* Append a listener (called back later by this file's dispatch walkers) to the first listener list, growing its count. */
-void addToDispatchList(void* listener) {
+/* Append a listener to the first dispatch list (sDispatchList), growing its count; pairs with removeFromDispatchList. */ void addToDispatchList(void* listener) {
     DispatchList* list = sDispatchList;
     void** items = list->items;
     int count = list->count++;
