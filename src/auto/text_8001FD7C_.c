@@ -1162,7 +1162,7 @@ void fn_800216C4(void) {
 #pragma push
 #pragma inline_depth 0
 void redrawLoadingTextOverlay(void) {
-    /* Audio-DSP request case 2: redraw only the "Tips:LOADING" text overlay. */
+    /* Audio-DSP request case 2: redraw the "Tips:LOADING" overlay with default color (-1). */
     drawTipsLoadingText(-1);
 }
 extern int s_stageIndex, s_difficultyType;
