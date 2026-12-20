@@ -89,12 +89,9 @@ s32 previousMenuPage(void) {
 }
 
 extern int isMenuOnLastPage(void);
+/* Return 1 when the menu is on its last page (page index equals gMenuPageMax). */
 int isMenuOnLastPage(void) {
-#define menuPageIndex activeMenuPage
-#define menuPageMax gMenuPageMax
-    return menuPageIndex == menuPageMax;
-#undef menuPageIndex
-#undef menuPageMax
+    return activeMenuPage == gMenuPageMax;
 }
 
 typedef struct {
