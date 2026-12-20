@@ -2286,9 +2286,9 @@ extern "C" int fn_800FD8B8(void *player) {
     return *(u8 *)((u8 *)strmPlayer + 0x49) != 0;
 }
 
-extern "C" int isStrmPlayerPrepared(void *player) {
+/* Return 1 if this stream player's prepared flag (byte +0x4A, StrmPlayer::mPreparedFlag) is set, else 0. */ extern "C" int isStrmPlayerPrepared(void *strmPlayer) {
     // Return nonzero when the sound stream player is prepared/ready (its flag at +0x4A).
-    return *((unsigned char *)player + 0x4A) != 0;
+    return *((unsigned char *)strmPlayer + 0x4A) != 0;
 }
 
 /* Return nonzero when the StrmPlayer has an active/prepared stream set up (its flag at +0x48). */
