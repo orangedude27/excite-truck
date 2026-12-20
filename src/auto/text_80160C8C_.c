@@ -2838,8 +2838,8 @@ int releaseBeamObjectResources(void *beamObject) {
     MRModel_ReleaseModel(*((int *)((char *)beamObject + 0xA0)));
 }
 /* True while the fade/elapsed value at +0x8C is below the halfway point (sFadeHalf = 0.5). */
-int isFadeBelowHalf(void *object) {
-    return *((float *)((char *)object + 0x8C)) < sFadeHalf;
+/* True while the object's fade value at +0x8C is below the halfway point (sFadeHalf = 0.5). */ int isFadeBelowHalf(void *hudObject) {
+    return *((float *)((char *)hudObject + 0x8C)) < sFadeHalf;
 }
 
 #pragma cplusplus on
