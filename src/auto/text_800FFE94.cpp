@@ -798,7 +798,7 @@ extern "C" int isWsdPlayerPrepared(void* player) {
     return *((unsigned char*)player + 0x1E) != 0;
 }
 
-extern "C" int fn_80101414(void* player) {
+extern "C" int isWsdPlayerStarted(void* player) {
     /* Return the boolean flag stored at offset 0x1F of the sound player. */
     return *((unsigned char*)player + 0x1F) != 0;
 }
