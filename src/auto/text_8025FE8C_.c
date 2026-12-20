@@ -415,9 +415,9 @@ void clearSelectorGroupDimFlag(void *widget) {
     }
 }
 
-void clearSelectorItemDimFlag(void *row) {
+/* Clear the dim flag at +0x1D of a selector widget. */ void clearSelectorItemDimFlag(void *widget) {
     /* Draw this selector row normally: clear the dim flag at +0x1D (see SelectorGroupRow.dim). */
-    *(u8 *)((u8 *)row + 0x1D) = 0;
+    *(u8 *)((u8 *)widget + 0x1D) = 0;
 }
 
 /* If this object's active flag at +0x1C is clear, set flag +0x1E and mark it active. */ void tryActivateObject(void *self) {
