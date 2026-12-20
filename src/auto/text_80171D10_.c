@@ -1507,10 +1507,10 @@ int isCrushRecordFinished(void *state, int index) {
     return active;
 }
 
-int isCrushRoundTimeSet(void *state) {
+/* True when the crushmaster's +0x1A0 timestamp is positive (game time stamped at round end, -1.0 when reset). */ int isCrushRoundTimeSet(void *crushmaster) {
     extern float lbl_80561A44; /* 0.0f */
     /* Reports whether the object's float field at +0x1A0 is positive. */
-    return *(float *)((char *)state + 0x1A0) > lbl_80561A44;
+    return *(float *)((char *)crushmaster + 0x1A0) > lbl_80561A44;
 }
 
 int fn_80174314(void) {
