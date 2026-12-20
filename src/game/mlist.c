@@ -345,8 +345,9 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
 
     p = arg2;
     {
+        int i_arm;
         DrawCtx *q = drawCtx;
-        for (i = 0; i < arg3; i++) {
+        for (i_arm = 0; i_arm < arg3; i_arm++) {
             q->handles[1] = ((int (*)(void *))fn_802D0514)(p);
             p += 12;
             q = (DrawCtx *)((char *)q + 4);
@@ -393,14 +394,15 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
     v2.x = lbl_80564F5C; v2.y = lbl_80564F5C; v2.z = lbl_80564F58 / spC;
     v1.x = lbl_80564F5C; v1.y = lbl_80564F5C; v1.z = t52;
     v0.x = t42; v0.y = t42; v0.z = t8;
-    ((void (*)(void *, Vec4, Vec4, Vec4))fn_802CCBC0)(&inv.r, v0, v1, v2);
+    ((void (*)(void *, Vec4 *, Vec4 *, Vec4 *))fn_802CCBC0)(&inv.r, &v0, &v1, &v2);
 
     drawCtx->flags[0] = 0x81;
     out = drawCtx->flags + 1;
     idx = 1;
     {
+        int n_arm;
         Vec4 *e = (Vec4 *)entries;
-        for (n = 0; n < cnt1; n++) {
+        for (n_arm = 0; n_arm < cnt1; n_arm++) {
             Vec4 cur = *e;
             Vec3 pos;
             unsigned char res;
@@ -420,7 +422,7 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
         }
     }
 
-    out = (idx + drawCtx->flags);
+    out = drawCtx->flags + idx;
     {
         void *e2 = *(void **)((char *)arg0 + 0x1C);
         int cnt2 = *(int *)((char *)arg0 + 0x18);
@@ -449,7 +451,9 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
         float *distOut = (float *)(base + 0x4000);
         out = drawCtx->flags + idx;
         for (i = 0; i < cnt3; i++) {
-            if (*(unsigned short *)((char *)e3 + 0x12) == (drawCtx->flags[*(unsigned short *)((char *)e3 + 0x10)] & 0x7F)) {
+            if (!(*(unsigned short *)((char *)e3 + 0x12) == (drawCtx->flags[*(unsigned short *)((char *)e3 + 0x10)] & 0x7F))) {
+                *out = 0;
+            } else {
                 Vec4 cur = *(Vec4 *)e3;
                 Vec3 pos;
                 unsigned char res;
@@ -465,8 +469,6 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
                 }
                 *(float *)((char *)distOut + off) = lbl_8055FCE0;
                 *out = res;
-            } else {
-                *out = 0;
             }
             off += 4;
             out++;
@@ -716,7 +718,7 @@ void fn_802CDB5C(int arg0) {
 void mlistRelocatePointer(int *, int);
 void mlistRelocatePointer1C(int *, int);
 void fn_802CE290(int *, int);
-void fn_802CE2A8(int *, int);
+void mlistRelocatePointerAlt(int *, int);
 void fn_802CE2C0(int *, int);
 void fn_802CE2D8(int *, int);
 void fn_802CE2F0(int *, int);
@@ -881,7 +883,7 @@ void fn_802CDDC8(void *arg0, int arg1)
   mlistRelocatePointer((int *) (base + 0x14), arg1);
   mlistRelocatePointer1C((int *) (base + 0x1C), arg1);
   fn_802CE290((int *) (base + 0x24), arg1);
-  fn_802CE2A8((int *) (base + 0x2C), arg1);
+  mlistRelocatePointerAlt((int *) (base + 0x2C), arg1);
   offset = 0;
   index = 0;
   while (index < (*((int *) (base + 0x28))))
@@ -976,7 +978,7 @@ void mlistRelocatePointer1C(int *value, int delta) {
     }
 }
 
-/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void fn_802CE2A8(int *value, int delta) {
+/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void mlistRelocatePointerAlt(int *value, int delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     int ptr = *value;
     if (ptr != 0) {
