@@ -2277,7 +2277,7 @@ extern "C" void fn_800FD8B0(void *player, float value) {
 }
 
 /* Return nonzero when the sound stream player is paused (its flag at +0x4B). */
-extern "C" int fn_800FD8B8(void *player) {
+extern "C" int isStrmPlayerPaused(void *player) {
     return *(unsigned char *)((char *)player + 0x4B) != 0;
 }
 
