@@ -386,7 +386,7 @@ void *__AXGetStudio_8000AC2C(void) {
 #undef sAxStudio
 }
 
-/* Return the global root object pointer; callers read the manager pointer at +0x20 of it. */
+/* Hand out the global root-object pointer; callers read the manager at +0x20 of it. */
 u32 getTrackRootObject(void) {
 #define sGlobalRoot sTrackRoot
     return sGlobalRoot;
