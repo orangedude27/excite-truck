@@ -2600,7 +2600,7 @@ extern "C" s32 advanceResourceSetLoad(void *, void *);
 }
 #pragma pop
 
-extern "C" void appendAsyncListTail(Unk8012DFCCList *list, Unk8012DFCCNode *node) {
+/* Append a node to the tail of the async resource TOC node list. */ extern "C" void appendAsyncListTail(Unk8012DFCCList *list, Unk8012DFCCNode *node) {
     /* Append a node to the tail of an AsyncSetQ external-TOC node list. */
     *list->tail = node;
     list->tail = &node->next;
