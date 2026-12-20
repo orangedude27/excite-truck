@@ -117,7 +117,7 @@ s32 fn_801EB0E8(void) { return 0; }
 
 #pragma dont_inline on
 /* Reset the pair of global float scale factors (passed to the scene render call) to 1.0. */
-void resetRenderScaleFactors(void) {
+/* Reset the pair of global float scale factors passed to the scene render call to 1.0. */ void resetRenderScaleFactors(void) {
     gRenderScaleFactors[0] = scaleOne;
     gRenderScaleFactors[1] = scaleOne;
 }
