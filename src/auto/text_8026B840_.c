@@ -1270,7 +1270,7 @@ extern s32 getCameraSubject(s32);
 extern void *getRegisteredObject(s32);
 extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
-extern void fn_8026E688(f32 *, f32 *, f32 *, f32 *);
+extern void buildLookAtMatrixCore(f32 *, f32 *, f32 *, f32 *);
 #pragma opt_common_subs off
 void fn_8026DAA8(void *arg0) {
     typedef struct { u32 v[8]; } Block8;
@@ -1310,7 +1310,7 @@ void fn_8026DAA8(void *arg0) {
             up[0] = lbl_80563D78;
             up[1] = lbl_80563D94;
             up[2] = lbl_80563D78;
-            fn_8026E688((f32 *)((u8 *)self + 0x58), (f32 *)&local[9], (f32 *)(other + 0x60), up);
+            buildLookAtMatrixCore((f32 *)((u8 *)self + 0x58), (f32 *)&local[9], (f32 *)(other + 0x60), up);
         } else {
             f32 *matrix = (f32 *)((u8 *)self + 0x58);
             f32 a = lbl_80563D78;

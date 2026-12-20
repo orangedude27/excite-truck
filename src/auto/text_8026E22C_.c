@@ -64,7 +64,7 @@ void fn_8026E22C(float *out, const float *a, const float *b, float t) {
 }
 #pragma pop
 
-void fn_8026E688(f32* arg0, f32* __restrict arg1, f32* __restrict arg2, f32* arg3) {
+void buildLookAtMatrixCore(f32* arg0, f32* __restrict arg1, f32* __restrict arg2, f32* arg3) {
     volatile f32 delta[3];
     f32 z[3];
     f32 y[3];
@@ -135,7 +135,7 @@ void fn_8026E688(f32* arg0, f32* __restrict arg1, f32* __restrict arg2, f32* arg
 
 void buildLookAtMatrix(f32* from, f32* to, f32* obj, f32* up) {
     /* Build the look-at orientation matrix at obj+0x58 (22 floats in), pointing from `from` to `to` with `up`. */
-    fn_8026E688(obj + 22, from, to, up);
+    buildLookAtMatrixCore(obj + 22, from, to, up);
 }
 
 #pragma scheduling on

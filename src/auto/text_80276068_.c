@@ -606,9 +606,13 @@ void fn_80276DC8(int arg0)
   void *target;
   float mag;
   volatile int *first;
+  int temp;
+  char *temp2;
   src = (struct TruckState *) fn_802678E4(arg0);
   base = (char *) (&cameraBlendRecords);
-  dst = (struct TruckState *) ((base + 0xF08) + (arg0 * 0x228));
+  temp = arg0 * 0x228;
+  temp2 = base + temp;
+  dst = (struct TruckState *) (temp2 + 0xF08);
   first = (volatile int *) (base + 0xF08);
   first[arg0 * ((long) 0x8A)] = src->unk_00;
   dst->unk_04 = src->unk_04;
@@ -622,22 +626,22 @@ void fn_80276DC8(int arg0)
   dst->unk_24 = src->unk_24;
   dst->unk_28[0] = src->unk_28[0];
   dst->unk_28[1] = src->unk_28[1];
-  dst->unk_28[2] = src->unk_28[2];
   dst->unk_28[3] = src->unk_28[3];
-  dst->unk_28[4] = src->unk_28[4];
+  dst->unk_28[2] = src->unk_28[2];
   dst->unk_28[5] = src->unk_28[5];
+  dst->unk_28[4] = src->unk_28[4];
   dst->unk_28[6] = src->unk_28[6];
-  dst->unk_28[7] = src->unk_28[7];
   dst->unk_28[8] = src->unk_28[8];
-  dst->unk_28[9] = src->unk_28[9];
+  dst->unk_28[7] = src->unk_28[7];
   dst->unk_28[10] = src->unk_28[10];
   dst->unk_28[11] = src->unk_28[11];
-  dst->unk_58[0] = src->unk_58[0];
+  dst->unk_28[9] = src->unk_28[9];
   dst->unk_58[1] = src->unk_58[1];
-  dst->unk_58[2] = src->unk_58[2];
+  dst->unk_58[0] = src->unk_58[0];
   dst->unk_58[3] = src->unk_58[3];
   dst->unk_58[4] = src->unk_58[4];
   dst->unk_58[5] = src->unk_58[5];
+  dst->unk_58[2] = src->unk_58[2];
   dst->unk_58[6] = src->unk_58[6];
   dst->unk_58[7] = src->unk_58[7];
   dst->unk_58[8] = src->unk_58[8];
@@ -767,8 +771,8 @@ void fn_80276DC8(int arg0)
     v[3].y = pos[1] + (dir[1] * t);
     v[3].z = pos[2] + (dir[2] * t);
     v[2] = *((Vec *) dir);
-    v[1].x = lbl_80564048;
     v[1].y = lbl_8056404C;
+    v[1].x = lbl_80564048;
     v[1].z = lbl_80564048;
     PSVECCrossProduct(&v[1], &v[2], &v[0]);
     PSVECNormalize(&v[0], &v[0]);
@@ -802,8 +806,8 @@ void fn_80276DC8(int arg0)
   if (mag > lbl_8056406C)
   {
     float inv = lbl_8056404C / mag;
-    float x = inv * input.x;
     float y = inv * input.y;
+    float x = inv * input.x;
     float z = inv * input.z;
     float s = (float) sin(mag);
     float c = (float) cos(mag);
@@ -952,7 +956,7 @@ void fn_80277828(void)
     houseCameraEntry = (int) entry;
     cameraEntryCount = i + 1;
     *(volatile unsigned char *)&entry->inUse = 1;
-    *(volatile float *)&entry->fov = *(volatile float *)&lbl_80564074;
+    *(volatile float *)&entry->fov = 1.4835298f;
     strcpy(((struct CameraEntry *) houseCameraEntry)->name, &houseCameraName);
   }
 }
@@ -1010,7 +1014,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern float queryGroundHeight(float, float);
     extern void fn_8026A51C(void *, signed char *, int);
     extern void fn_8026E22C(void *, void *, void *, float);
-    extern void fn_8026E688(void *, void *, void *, void *, float);
+    extern void buildLookAtMatrixCore(void *, void *, void *, void *, float);
     extern float getCameraBlendFactor(int);
 
     signed char sp8;
@@ -1158,7 +1162,7 @@ void fn_80277A14(void *arg0, int arg1) {
     sp18[0] = 0.0f;
     sp18[1] = 1.0f;
     sp18[2] = 0.0f;
-    fn_8026E688(sp90, spB4, (char *)arg0 + 0xE4, sp18, 0.0f);
+    buildLookAtMatrixCore(sp90, spB4, (char *)arg0 + 0xE4, sp18, 0.0f);
 
     fov = 1.0471976f;
     fn_8026E22C(&spC0, lbl_804A0C60[arg1].f58, sp90, f31);
