@@ -1823,7 +1823,7 @@ extern float lbl_80562148;
 extern float sSteerRateDecay;
 /* Damp the controller's forward velocity (+0x248) by a fixed traction factor
  * (sSteerRateDecay ~= 0.9409). */
-void decaySteerRate(void *controller) { *(float *)((unsigned char *)controller+0x248) *= sSteerRateDecay; }
+/* Damp the driver's steerRate field (+0x248) by the fixed traction factor sSteerRateDecay (0.9409). */ void decaySteerRate(void *driver) { *(float *)((unsigned char *)driver+0x248) *= sSteerRateDecay; }
 
 extern char lbl_803332D8[];
 extern float lbl_805621A0;
