@@ -56,7 +56,7 @@ typedef struct {
 } PoolRecord;
 
 #pragma scheduling invalid_target
-void destroyCameraSlotTable(void) {
+/* Tear down the 32-entry camera slot table (0x1C-byte records) with the MSL array_delete runtime destructor safeDeleteObject16. */ void destroyCameraSlotTable(void) {
     /* Tear down the array at cameraSlotTable: 32 records of 0x1C bytes each, run through the per-element deleting destructor safeDeleteObject16 (MSL runtime array_delete). */
     __array_delete(cameraSlotTable, safeDeleteObject16, 0x1C, 0x20);
 }
