@@ -51,7 +51,7 @@ extern void getPlayerGroupSlot(void);
 typedef struct Ent_8027DB40 { const char *name; int id; int val; } Ent_8027DB40;
 typedef struct VTbl_8027DB40 { void *s[3]; void (*add)(void *, int, int, int); } VTbl_8027DB40;
 typedef struct Obj_8027DB40 { VTbl_8027DB40 *vt; } Obj_8027DB40;
-extern int fn_80019714(void);
+extern int getResetRequestedFlag(void);
 extern int getMaxExcitePoints(void);
 extern Ent_8027DB40 *getUnlockableEntry(int);
 extern int getUnlockableCount(void);
@@ -596,7 +596,7 @@ extern "C" void *createRecordCollection(int arg0)
   flagA = arg0 & 1;
   bit1 = (arg0 >> 1) & 1;
   bit2 = (arg0 >> 2) & 1;
-  if (fn_80019714() != 0)
+  if (getResetRequestedFlag() != 0)
   {
     flagA = 1;
   }

@@ -1064,7 +1064,7 @@ void fn_80247AD0(void) {
     header.v[1] = (s32)&menu;
     do { runDescriptorUiFlow(header.v, -999, -999, 1); } while (0);
 }
-extern s32 countMandatoryChallengeGoals(void), getTutorialLevel(void), fn_80019714(void);
+extern s32 countMandatoryChallengeGoals(void), getTutorialLevel(void), getResetRequestedFlag(void);
 extern s32 checkPlayerGroupListValid(s32);
 extern s32 lbl_8055BEC0;
 extern unsigned char lbl_8055F270, lbl_8055F271;
@@ -1089,7 +1089,7 @@ int fn_80247C18() {
  }
  lbl_8055BEA8 = 4;
  if (isCurrentPlayerSecondaryListValid(0)) lbl_8055BEA8 = 5;
- if (fn_80019714()) { currentMenuIndex = 3; lbl_8055BEA8 = 5; }
+ if (getResetRequestedFlag()) { currentMenuIndex = 3; lbl_8055BEA8 = 5; }
  table = lbl_802FA3B4 + currentMenuIndex * 3;
  frame.zero = 0; frame.count = 0; frame.title = (s32)lbl_803435A0;
  frame.entries = frame.data; frame.capacity = 10;

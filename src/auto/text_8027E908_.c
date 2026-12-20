@@ -1454,7 +1454,7 @@ extern "C" int fn_802808D0(void) {
         static int isActive(void *entry) {
             int active = 0;
             if (*(void **)((char *)entry + 0x60) != 0) {
-                if (fn_80019714() != 0 ||
+                if (getResetRequestedFlag() != 0 ||
                     ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
                     active = 1;
                 }
@@ -1467,7 +1467,7 @@ extern "C" int fn_802808D0(void) {
             return find(lbl_804B3048.items, lbl_804B3048.count, key);
         }
     };
-    extern int fn_80019714(void);
+    extern int getResetRequestedFlag(void);
     extern int playUiSound(int);
     extern void boundedSprintf();
     extern void activateTrailByName(char *);
@@ -3217,7 +3217,7 @@ extern "C" void addAnimToWaitFor(char *);
     }
 }
 
-extern "C" int fn_80019714(void);
+extern "C" int getResetRequestedFlag(void);
 extern "C" int showActiveWindowGroup(int);
 extern "C" int hideActiveWindowGroup(int);
 extern "C" void UIMoveGroup(int, int, int);
@@ -3428,7 +3428,7 @@ extern "C" void fn_802849E8(void *arg0) {
         if (lbl_8055F688 != 0) {
             sel = 0;
             if (*(void **)((char *)(void *)lbl_8055F688 + 0x60) != 0 &&
-                (fn_80019714() != 0 || ((Widget **)((char *)(void *)lbl_8055F688 + 0x60))[0]->ready(0) != 0))
+                (getResetRequestedFlag() != 0 || ((Widget **)((char *)(void *)lbl_8055F688 + 0x60))[0]->ready(0) != 0))
                 sel = 1;
             if (sel) { showActiveWindowGroup(0x1f); return; }
         }
