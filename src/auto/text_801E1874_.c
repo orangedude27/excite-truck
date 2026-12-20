@@ -59,6 +59,11 @@ extern float lbl_80562CA8;
 #define PRECIP_RAIN 1
 #define PRECIP_SNOW 2
 
+/* WeatherState::precipType, from the "precip" text. */
+#define PRECIP_NONE 0
+#define PRECIP_RAIN 1
+#define PRECIP_SNOW 2
+
 /* Weather state block: cleared by clearWeatherState, filled by loadWeatherState and handed
  * out by getWeatherState. */
 typedef struct WeatherState {
