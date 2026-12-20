@@ -652,6 +652,15 @@ static inline s32 find_archive_index(void *record, s32 count) {
     }
     return -1;
 }
+static inline s32 find_table_index(void *table, s32 key) {
+    s32 i;
+    s32 count = *(s32 *)((char *)table + 4);
+    for (i = 0; i < count; i++) {
+        if (*(s32 *)(*(char **)table + i * 0x18) == key)
+            return i;
+    }
+    return -1;
+}
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
