@@ -502,7 +502,7 @@ void fn_8022DF00(void *gauge, int *valuePtrOut, int *typeOut) {
 
 /* An int gauge: +0x04 int *value it owns, +0x08 min, +0x0C max, +0x10 a printf
  * format for the value (fn_8022DB34).  intGaugeStepUp / stepGaugeValueDown step it up and
- * down inside [min, max], fn_8022DF7C / fn_8022DF9C test value != max / min,
+ * down inside [min, max], intGaugeCanStepUp / fn_8022DF9C test value != max / min,
  * normalizeRangeValue normalizes it and interpolateGaugeValue interpolates into it.
  * (The float gauges next door keep their value pointer at +0x18 instead.) */
 /* Step an int gauge's value up by one, clamped to its [min, max] range; stepGaugeValueDown is the opposite half. */ void intGaugeStepUp(void *gauge) {
@@ -530,7 +530,7 @@ void fn_8022DF00(void *gauge, int *valuePtrOut, int *typeOut) {
 /* Step an int gauge's value down by one, held inside its [min, max] range:
  * value = max(min, min(max, *valuePtr - 1)).  The gauge points at the value it
  * owns at +0x04 and keeps its low and high limits at +0x08 and +0x0C;
- * intGaugeStepUp is the step-up half of the pair, and fn_8022DF9C / fn_8022DF7C
+ * intGaugeStepUp is the step-up half of the pair, and fn_8022DF9C / intGaugeCanStepUp
  * say whether stepping down / up would change the value at all. */
 /* Step an int gauge's value down by one, clamped to its [min, max] range; stepGaugeValueUp is the opposite half. */ void stepGaugeValueDown(void *gauge) {
     int value;
@@ -558,7 +558,7 @@ extern char *strncpy(char *, const char *, unsigned long);
 extern double fabs(double);
 /* Returns nonzero while an int gauge's value has not reached its max (+0x0C),
  * i.e. stepping the gauge up would still change the value. */
-int fn_8022DF7C(void *gauge) {
+int intGaugeCanStepUp(void *gauge) {
     int *valuePtr = *(int **)((char *)gauge + 4);
     return *(int *)((char *)gauge + 0xC) != *valuePtr;
 }
