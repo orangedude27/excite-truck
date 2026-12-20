@@ -327,7 +327,7 @@ extern "C" void fn_800D11CC(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void fn_800D1300(void *);
-extern "C" void fn_800D16A8(s32 *);
+extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DD8;
 extern "C" u8 lbl_8031D840[];
 extern "C" void drawColoredLine(s32, u8 *, f32, f32, f32, f32, f32);
@@ -4970,7 +4970,7 @@ extern "C" void markWpadInfoReceived(s32 channel, s32 result);
 /* Per-controller active flags, one byte for each of the four controller slots. */
 #define gControllerActive wpadChannelInfoReceived
 
-extern "C" void fn_800D16A8(s32 *indexPtr);
+extern "C" void clearControllerActive(s32 *indexPtr);
 
 
 #pragma unroll off
@@ -6077,7 +6077,7 @@ extern "C" void fn_800C7998(void *arg0) {
             fn_800D11E0(*(void **)(child + 0x254));
             fn_800D11CC(*(void **)(child + 0x254));
             ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
-            fn_800D16A8((s32 *)*(void **)(child + 0x254));
+            clearControllerActive((s32 *)*(void **)(child + 0x254));
             homeButtonSetupRemote(*(void **)(child + 0x254));
             fn_800D1300(*(void **)(child + 0x254));
             *(f32 *)(child + 0x1BC) = temp_f31;
@@ -6162,7 +6162,7 @@ extern "C" void fn_800D11CC(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void fn_800D1300(void *);
-extern "C" void fn_800D16A8(s32 *);
+extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DD8;
 extern "C" u8 lbl_8031D840[];
 
@@ -6265,7 +6265,7 @@ void homebutton::HomeButton::calc_battery(int n) {
         *(s32 *)((u8 *)obj + 0x14) = 1;
     }
     if (*(s32 *)(self + 0x78) < 0x64) *(s32 *)(self + 0x78) = 0;
-    ((void (*)(s32 *))fn_800D16A8)(*(s32 **)((u8 *)((void **)self + n) + 0x254));
+    ((void (*)(s32 *))clearControllerActive)(*(s32 **)((u8 *)((void **)self + n) + 0x254));
 }
 extern "C" void fn_800CA064(void) {
     u32 userData = (u32)((void *(*)(void))((void *(*)(const OSAlarm *))OSGetAlarmUserData))();
