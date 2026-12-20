@@ -1328,51 +1328,56 @@ extern "C" void VFiPFENT_LoadEntryShortName(u8 *p_entry, const u8 *p_buffer);
 extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf);
 
 #pragma pop
-extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, const void *arg1) {
+/* Load one 32-byte FAT long-name (LFN) directory entry into the entry's compact
+ * UTF-16 name chunks: the 0x40 bit marks the last chunk of a name. Validates the
+ * ordinal/checksum chain (resetting the cached name state on mismatch), copies and
+ * byte-swaps the three name pieces, and on the last chunk verifies the 0x0000/0xFFFF
+ * padding. Returns 0 on success or 0x21 for a bad entry. */
+extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *p_entry, const void *p_buf) {
     extern s32 byteSwapPairs(u16 *, s32);
-    u8 *dst = (u8 *)arg0;
-    const u8 *src = (const u8 *)arg1;
-    u32 raw = src[0];
-    u32 count = raw & 0xFFFFFFBF;
-    u32 tag = src[0xD];
-    u32 index;
-    u8 *entry;
-    s32 first;
-    if (count > 0x14) {
+    u8 *dst = (u8 *)p_entry;
+    const u8 *src = (const u8 *)p_buf;
+    u32 ordinalByte = src[0];
+    u32 ordinal = ordinalByte & 0xFFFFFFBF;
+    u32 checkSum = src[0xD];
+    u32 nameOrdinal;
+    u8 *nameChunk;
+    s32 isLast;
+    if (ordinal > 0x14) {
         dst[0x20B] = 0;
         dst[0x20C] = 0;
         dst[0x20A] = 0;
         return 0x21;
     }
-    if (raw & 0x40) {
+    if (ordinalByte & 0x40) {
         dst[0x20A] = 0;
-        first = 1;
-        index = (u8)count;
+        isLast = 1;
+        nameOrdinal = (u8)ordinal;
     } else {
-        first = 0;
+        isLast = 0;
         if (dst[0x20A] == 0) return 0x21;
-        if ((s32)raw != (s32)dst[0x20B] - 1 || tag != dst[0x20C]) {
+        if ((s32)ordinalByte != (s32)dst[0x20B] - 1 || checkSum != dst[0x20C]) {
             dst[0x20B] = 0;
             dst[0x20C] = 0;
             dst[0x20A] = 0;
             return 0x21;
         }
-        index = raw;
+        nameOrdinal = ordinalByte;
     }
-    dst[0x20B] = index;
-    dst[0x20C] = tag;
-    entry = dst + ((u8)index - 1) * 0x1A;
-    VFipf_memcpy(entry, src + 1, 0xA);
-    VFipf_memcpy(entry + 0xA, src + 0xE, 0xC);
-    VFipf_memcpy(entry + 0x16, src + 0x1C, 4);
-    byteSwapPairs((u16 *)entry, 0xA);
-    byteSwapPairs((u16 *)(entry + 0xA), 0xC);
-    byteSwapPairs((u16 *)(entry + 0x16), 4);
-    if (first) {
-        u16 *end = (u16 *)(entry + 0x1A);
+    dst[0x20B] = nameOrdinal;
+    dst[0x20C] = checkSum;
+    nameChunk = dst + ((u8)nameOrdinal - 1) * 0x1A;
+    VFipf_memcpy(nameChunk, src + 1, 0xA);
+    VFipf_memcpy(nameChunk + 0xA, src + 0xE, 0xC);
+    VFipf_memcpy(nameChunk + 0x16, src + 0x1C, 4);
+    byteSwapPairs((u16 *)nameChunk, 0xA);
+    byteSwapPairs((u16 *)(nameChunk + 0xA), 0xC);
+    byteSwapPairs((u16 *)(nameChunk + 0x16), 4);
+    if (isLast) {
+        u16 *end = (u16 *)(nameChunk + 0x1A);
         u16 *p;
-        *(u16 *)(entry + 0x1A) = 0;
-        p = (u16 *)entry;
+        *(u16 *)(nameChunk + 0x1A) = 0;
+        p = (u16 *)nameChunk;
         for (; p < end; p++) {
             if (*p == 0) {
                 p++;
