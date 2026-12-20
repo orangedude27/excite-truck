@@ -19,7 +19,7 @@ extern void reserveWaveCornerSlot(int *, short);
 extern int allocWaveTableSlot(int);
 extern int fn_802AFF54(void *);
 extern int fn_802AFF5C(int *, int);
-extern void fn_802AFF6C(void *);
+extern void finalizeShortListLastIndex(void *);
 extern void appendShortToList(void *, short);
 extern void resetPointListAndAppend(void *, short);
 extern unsigned short appendPointToGlobalState(int);
@@ -1081,7 +1081,7 @@ loop_107:
                             var_r16 += 2;
                         } while (var_r28 < 4);
                         appendShortToList(&sp20, 0);
-                        fn_802AFF6C(&sp20);
+                        finalizeShortListLastIndex(&sp20);
                         finalizePoolRecord(lbl_8055F974, sp140, &sp20, fn_802B0130(temp_r26), temp_f21);
                         if ((var_r27 != 0) && ((fn_802B0130(temp_r26) < 8) || ((fn_802B0130(temp_r26) == 8) && (*(f32 *)((u8 *)(temp_r26) + (8)) > temp_f28)))) {
                             temp_r16 = fn_802B0118(sp140) * 4;
@@ -1259,7 +1259,7 @@ int fn_802AFF54(void *table) {
 int fn_802AFF5C(int *basePtr, int index) { return *basePtr + index * 0x24; }
 
 /* Finalize the u16 list builder: write the stored entry count into its reserved first slot. */
-void fn_802AFF6C(void *list) {
+void finalizeShortListLastIndex(void *list) {
     *(unsigned short *)*(void **)list = *(unsigned short *)((char *)list + 4) - 1;
 }
 
