@@ -217,7 +217,7 @@ void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
     if (carTypeIsReal(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(carMgrInfo + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
 }
 #pragma pop
-/* Return CarMgrTail.realCount: one past the highest car record whose type is real. */
+/* Number of real car records: CarMgrTail.realCount at block offset +0x5E4, one past the highest car record whose type is real. */
 s32 getRealCarRecordCount(void) {
 #define gCarInfoBlock carMgrInfo
     return *(s32 *)((u8 *)(*(s32 *)&gCarInfoBlock) + 0x5E4);
