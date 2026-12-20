@@ -3467,10 +3467,10 @@ extern "C" void fn_80142104(void *zone) {
 #pragma dont_inline off
 /* Return a pointer to the current 0x14-byte entry in the active group's table,
  * selected by the manager's current index (see advanceToNextZone for advancing it). */
-extern "C" u8 *getCurrentZoneEntry(u8 *state) {
-    s32 index = *(s32 *)(state + 0x68);
-    u8 *group = *(u8 **)(state + 0x64);
-    return *(u8 **)(group + 4) + index * 0x14;
+/* Return the manager's current 0x14-byte zone row from the zone group's table (advanceToNextZone advances the index). */ extern "C" u8 *getCurrentZoneEntry(u8 *manager) {
+    s32 zoneIndex = *(s32 *)(manager + 0x68);
+    u8 *zoneGroup = *(u8 **)(manager + 0x64);
+    return *(u8 **)(zoneGroup + 4) + zoneIndex * 0x14;
 }
 
 extern "C" f32 getCurrentGameTime(void);
