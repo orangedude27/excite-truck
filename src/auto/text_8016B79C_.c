@@ -986,13 +986,13 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
 #pragma cplusplus off
 extern f32 sDefaultRadius;
 #pragma scheduling invalid_target
-void constructMarkerEntryDefaults(void *record) {
+/* Construct a 0x38-byte marker entry: clear the flags at +0x30/+0x31 and set the radius at +0x34 to the shared default (80.0). */ void constructMarkerEntryDefaults(void *entry) {
     /* Array-element constructor: clear the two flag bytes at +0x30/+0x31 and
        set the float at +0x34 to the shared default value (80.0). */
-    f32 defaultValue = sDefaultRadius;
-    *(u8 *)((u8 *)record + 0x30) = 0;
-    *(u8 *)((u8 *)record + 0x31) = 0;
-    *(f32 *)((u8 *)record + 0x34) = defaultValue;
+    f32 radius = sDefaultRadius;
+    *(u8 *)((u8 *)entry + 0x30) = 0;
+    *(u8 *)((u8 *)entry + 0x31) = 0;
+    *(f32 *)((u8 *)entry + 0x34) = radius;
 }
 #pragma scheduling on
 /* Construct defaults for a 0x44-byte ring-challenge object entry: id -1, zero counters, type field 3, loaded flag at +0x10 cleared (the loader in fn_8016C768 sets it to 1). */ void constructObjectEntryDefaults(void *entry) {
