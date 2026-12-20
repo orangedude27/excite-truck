@@ -307,7 +307,7 @@ void loadUiAnimLayoutFile(void *arg0, int arg1) {
     extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
     extern void initUiAnimeEntry(void *);
     extern void fn_80237A04(void);
-    extern void fn_802379EC(void *);
+    extern void constructTrailEntry(void *);
     extern void *destroyTrailEntry(void *, int);
     extern void releaseValueFile(void *);
     extern void Abend_Log(const char *, ...);
@@ -590,7 +590,7 @@ mode_done:
         if (trailCount > 0) {
             trailMgr->entries = (TrailEntry *)constructNewArray(
                 operatorNewArray(trailCount * 0x34 + 0x10, lbl_8055BA58),
-                fn_802379EC, (void (*)(void))destroyTrailEntry, 0x34, trailCount);
+                constructTrailEntry, (void (*)(void))destroyTrailEntry, 0x34, trailCount);
             trailMgr->count = 0;
             groupIndex = 0;
             while ((group = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, groupIndex)) != 0) {
@@ -714,7 +714,7 @@ void *destroyTrailEntry(void *self, int freeFlag) {
 }
 
 #pragma scheduling on
-void fn_802379EC(void *arg0) {
+void constructTrailEntry(void *arg0) {
     /* Array-element constructor: set a TrailEntry's group value to -1 and clear its key array and count. */
     TrailEntry *entry = (TrailEntry *)arg0;
     entry->field20 = -1;
