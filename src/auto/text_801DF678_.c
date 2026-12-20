@@ -365,9 +365,9 @@ extern "C" void drawArtPanelDefaultColor(void *object, int unused, int value) {
 }
 #pragma cplusplus reset
 
-float fmodSingle(double x, double y) {
+/* Single-precision fmod: double remainder fn_8002EFB4(a, b) rounded to float. */ float fmodSingle(double a, double b) {
     /* Single-precision fmod: compute the double-precision remainder fn_8002EFB4(x, y) and round it to float. */
-    return (float)((double (*)(double, double))fn_8002EFB4)(x, y);
+    return (float)((double (*)(double, double))fn_8002EFB4)(a, b);
 }
 
 typedef void (*Fn)(void *);
