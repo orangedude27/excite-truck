@@ -40,10 +40,10 @@ extern void *operatorNew(int, const char *);
 extern void constructAudioListener(void);
 extern void *gCarTable[];
 extern void fn_801819A0(void *, void *, void *, float, float, float);
-extern float lbl_80562A4C;
-/* Sets the first float field of an entry to lbl_80562A4C (0.0f). */
+extern float sZeroFloatValue;
+/* Sets the first float field of an entry to sZeroFloatValue (0.0f). */
 void zeroCarEntryValue(float *entry) {
-    *entry = lbl_80562A4C;
+    *entry = sZeroFloatValue;
 }
 
 #pragma scheduling invalid_target
@@ -53,7 +53,7 @@ void updateCarEngineSoundEntry(float *arg0, int arg1) {
     float f5 = *(float *)(p + 0x25f4);
     float f6;
     if (f4 > arg0[11]) {
-        f6 = lbl_80562A4C > (f4 - arg0[8]) ? lbl_80562A4C : (f4 - arg0[8]);
+        f6 = sZeroFloatValue > (f4 - arg0[8]) ? sZeroFloatValue : (f4 - arg0[8]);
         {
             float first = arg0[2] * f4;
             float square = f4 * f4;
@@ -149,7 +149,7 @@ extern void *constructNewArray();
 
 // Zeroes the eight float fields of one 0x34-byte entry (element-init callback).
 /* Zero the eight float fields (0x8..0x20) of one 0x34-byte car entry; element-init callback for allocateCarEntryArray. */ void initCarEntry(void* entry) {
-    float zero = lbl_80562A4C;
+    float zero = sZeroFloatValue;
     *(float*)((char*)entry+0x18)=zero; *(float*)((char*)entry+0x14)=zero;
     *(float*)((char*)entry+0x10)=zero; *(float*)((char*)entry+0xc)=zero;
     *(float*)((char*)entry+8)=zero; *(float*)((char*)entry+4)=zero;
@@ -157,5 +157,5 @@ extern void *constructNewArray();
 }
 
 extern void *gCarTable[];
-extern float lbl_80562A4C;
+extern float sZeroFloatValue;
 extern void fn_801819A0(void *, void *, void *, float, float, float);
