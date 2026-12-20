@@ -2627,7 +2627,7 @@ extern "C" void fn_8021546C(void) {
 /* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x48 (vf16):
  * the "you have just been turned off" notice, paired with slot 0x44 (vf15) on
  * the way in.  The layout wrapper dispatches it when disabling the widget held
- * at +0x244: its slot 0x5C handler fn_80215A2C clears that widget's enable
+ * at +0x244: its slot 0x5C handler widgetWrapperDisable clears that widget's enable
  * flag at +0x18 and then calls its slot 0x48.  No widget class gives this hook
  * a body -- sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44, lbl_8033EF68 and lbl_8033ECB8 all still point
@@ -2936,7 +2936,7 @@ extern "C" void fn_802159FC(void *wrapper) {
     ((VfObj *)*(void **)((u8 *)wrapper + 0x244))->vf15();
 }
 
-extern "C" void fn_80215A2C(void *wrapper) {
+extern "C" void widgetWrapperDisable(void *wrapper) {
     /* Widget wrapper: clear the +0x18 flag (disable the widget) and dispatch
      * vf16 (vtable slot 0x48) on the widget held at +0x244. */
     *(u8 *)((u8 *)wrapper + 0x18) = 0;
