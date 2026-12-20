@@ -5098,7 +5098,7 @@ extern "C" f32 fn_801A2CA4(void* object) {
     return *(f32*)((u8*)object + 0x178);
 }
 
-extern "C" void drawChildBeamSphereUncamped(void *shape) {
+extern "C" void drawChildBeamSphereSingleRadius(void *shape) {
     extern s32 gShapeBeamColor;
     extern void drawSphereAt(s32, s32, s32, f32);
     /* Matrix/translation setup via handle gShapeBeamColor: pass the child
