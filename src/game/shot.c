@@ -1,6 +1,6 @@
 // shot — screenshot capture ("shot%02d.tga").
 // Symbols renamed so far: initShotHooks (keyHistoryInitHook), initShot (InitKeyHistorySubsystem),
-// invalidateSavedState (fn_802E46E4), readLatestKey, isInputPending,
+// invalidateSavedState (resetSavedStatePointer), readLatestKey, isInputPending,
 // ClearKeyHistory, recordInput (recordInputHistory), matchKeySequence
 // (MatchKeySequence), inputNibble (getInputNibble), keyPressed (isKeyPressed),
 // pollInput (fn_802E4A2C), restoreSavedState (restoreSavedInputState),
@@ -45,7 +45,7 @@ void InitKeyHistorySubsystem(void) {
 #undef lastInputTime
 #undef gSavedStatePtr
 }
-void fn_802E46E4(void) {
+void resetSavedStatePointer(void) {
     /* Invalidate the saved-state pointer (a negative value means "no state captured"). */
 #define gSavedStatePtr savedStatePtr
     gSavedStatePtr = (void*)-1;
