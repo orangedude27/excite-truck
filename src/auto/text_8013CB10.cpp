@@ -4155,7 +4155,7 @@ extern "C" void fn_80142D4C(void *arg0)
 extern "C" u8 *getDeitySlot(s32);
 
 /* C-linkage adapter: call virtual slot v4C() on the TObj4C object. */
-extern "C" void dispatchObjectSlot4C(u8 *obj) {
+/* C-linkage thunk: forward the call to vtable slot 0x4C (TObj4C::v4C) of `obj`, so the virtual can be used as a plain C callback. */ extern "C" void dispatchObjectSlot4C(u8 *obj) {
     ((TObj4C *)obj)->v4C();
 }
 
