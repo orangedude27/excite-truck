@@ -73,7 +73,7 @@ void clearFanCell(void *cell) {
 
 /* Number of cells in one square FanInfo grid: each axis spans -0x200..0x200 (0x400)
  * divided into (cellSize*2)-wide cells, so the count is cellsPerRow squared. */
-s32 fanGridCellCount(s32 cellSize) {
+/* Number of cells in one square FanInfo grid: (0x400 / (cellSize*2)) squared. */ s32 fanGridCellCount(s32 cellSize) {
     s32 cellsPerRow = 0x400 / (cellSize * 2);
     return cellsPerRow * cellsPerRow;
 }
