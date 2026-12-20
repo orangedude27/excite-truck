@@ -621,7 +621,7 @@ int fn_8017B094(void) {
 }
 
 /* Virtual SoundArchive query: reports false by writing 0 to the caller's output flag. */
-void soundArchiveReportsFalse(void* self, signed char* outFlag) {
+/* Virtual query on the static sound archive vtable: always reports false by writing 0 to the caller's output flag. */ void soundArchiveReportsFalse(void* self, signed char* outFlag) {
     *outFlag = 0;
 }
 extern int lbl_80331C28[64];
