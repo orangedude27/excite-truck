@@ -93,7 +93,7 @@ void fn_80292618(void) {
 }
 
 /* Empty the global chunk cache. */
-void emptyGlobalChunkCache(void) {
+/* Empty the global chunk cache by resetting its in-use count to zero. */ void emptyGlobalChunkCache(void) {
     emptyChunkCache(gChunkCache);
 }
 
