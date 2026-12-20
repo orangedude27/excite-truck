@@ -3373,10 +3373,8 @@ extern "C" s32 fn_80141E90(f32 *baseline, f32 value) {
 }
 #pragma small_data off
 extern "C" s32 isNearlyZero(f32 value) {
-#define FLOAT_EPS s_floatEpsilon[0]
-    /* True when value is effectively zero (its magnitude is within 2^-23). */
-    return (f32)__fabs((f64)value) <= FLOAT_EPS;
-#undef FLOAT_EPS
+    /* True when value is effectively zero: |value| <= 2^-23 (FLT_EPSILON). */
+    return (f32)__fabs((f64)value) <= s_floatEpsilon[0];
 }
 #pragma small_data on
 extern "C" u8 lbl_8055E1BC;
