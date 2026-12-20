@@ -2761,7 +2761,7 @@ extern "C" u8 lbl_8033B384[];
     }
 }
 
-extern "C" s32 scratchArenaAlloc(s32 size) {
+/* Reserve `size` bytes in the scratch arena: bump the remaining-space counter down and return its new offset. */ extern "C" s32 scratchArenaAlloc(s32 size) {
 #define sArenaRemaining gScratchArenaRemaining
     /* Allocate size bytes from the scratch arena: decrement the remaining-space
        counter and return its new value. */
