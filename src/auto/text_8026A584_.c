@@ -11,7 +11,6 @@ extern float sCurrentFov;
 extern float lbl_8055F49C;
 extern float lbl_80563CF4, lbl_80563CF8, lbl_80563CFC, lbl_80563D00, lbl_80563D04;
 extern void *initCameraObject(void *);
-#pragma scheduling invalid_target
 void fn_8026A584(void) {
     fn_8000D838(&lbl_8055F470);
     lbl_8055F478 = 0xFFFF0000;
