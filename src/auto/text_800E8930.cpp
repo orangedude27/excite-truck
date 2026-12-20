@@ -4487,7 +4487,7 @@ extern "C" void InitParam__Q44nw4r3snd6detail10BasicSoundFv(void *sound) {
     *(int *)((char *)sound + 0x40) = zero;
 }
 
-extern "C" void Start__Q44nw4r3snd6detail10BasicSoundFv(void *sound) {
+/* BasicSound::Start: request a start (startRequested, +0x64) if not running yet (started, +0x65). */ extern "C" void Start__Q44nw4r3snd6detail10BasicSoundFv(void *sound) {
     /* Request a start (startRequested, +0x64) for this BasicSound if it is not
        running yet (started, +0x65). */
     if (*(unsigned char *)((char *)sound + 0x65) == 0)
