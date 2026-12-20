@@ -695,11 +695,11 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
 #pragma pop
 
 /* Fill one textured quad vertex: x, y, z, packed colour, then texture s and t. */
-void fillVertex(void *arg0, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
-    Pack6 *v = (Pack6 *)arg0;
+/* Fills one textured-quad vertex: x, y, z, packed colour, then texture s and t. */ void fillVertex(void *vertex, s32 color, f32 x, f32 y, f32 z, f32 texS, f32 texT) {
+    Pack6 *v = (Pack6 *)vertex;
     v->a = x; v->b = y; v->c = z;
     v->d = color;
-    v->e = s; v->f = t;
+    v->e = texS; v->f = texT;
 }
 
 #pragma push
