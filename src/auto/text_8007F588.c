@@ -1971,7 +1971,7 @@ extern void btaHhCoOpen();
 extern char lbl_8031531C[];
 extern void bta_hh_start_sdp(void *, void *);
 
-extern void fn_8006CF90();
+extern void btaHhCoClose();
 
 #pragma push
 #pragma processor 750
@@ -5428,7 +5428,7 @@ extern void btaHhCoOpen(void);
 extern char lbl_803140FC[];
 extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
-extern void fn_8006CF90(void);
+extern void btaHhCoClose(void);
 
 
 void WUDStoredLinkKeyCallback(void *msg);

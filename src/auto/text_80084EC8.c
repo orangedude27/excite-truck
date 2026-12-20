@@ -7185,7 +7185,7 @@ data_done:
     bta_hh_free_buf(&buf);
 }
 
-extern void fn_8006CF90();
+extern void btaHhCoClose();
 void bta_hh_close_act(u8 *p_cb, u8 *p_data) {
     /* Handle HID host close: report close/error events and clean up or disable as needed. */
     u8 conn[8];
@@ -7211,7 +7211,7 @@ void bta_hh_close_act(u8 *p_cb, u8 *p_data) {
         bta_hh_trace_dev_db();
         return;
     }
-    fn_8006CF90(p_cb[0x16], p_cb[0x15]);
+    btaHhCoClose(p_cb[0x16], p_cb[0x15]);
     bta_sys_conn_open_8007116C(0x17, p_cb[0x15], (s32)(p_cb + 8));
     lbl_803C0D48[0x22D]--;
     p_cb[0x1A] = 0;
@@ -29469,7 +29469,7 @@ extern char lbl_803140FC[];
 extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
 /* BTA HID-host call-out for a closed connection: emit the "bta_hh_co_close()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_close_act. */
-void fn_8006CF90(void) {
+void btaHhCoClose(void) {
     debugPrint(lbl_803140FC);
 }
 

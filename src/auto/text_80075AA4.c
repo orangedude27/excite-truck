@@ -1854,7 +1854,7 @@ extern void btaHhCoOpen();
 extern char lbl_8031531C[];
 extern void bta_hh_start_sdp(void *, void *);
 
-extern void fn_8006CF90();
+extern void btaHhCoClose();
 
 /* Notify the BTA HID-host callback (lbl_803C0D48+0x224) of BTA_HH_GET_DSCP_EVT (event 10) with the report-descriptor result. */ void bta_hh_get_dscp_done(void *reportDesc) {
     /* Notify the BTA HID-host callback (at lbl_803C0D48+0x224) of event 10,
