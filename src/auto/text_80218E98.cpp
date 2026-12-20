@@ -3525,7 +3525,7 @@ extern "C" void *constructValueRowsWidget(void *widget, s32 x, s32 y, s32 width,
     return widget;
 }
 #pragma optimization_level 4
-extern "C" void fn_8021D864(void *widget) {
+extern "C" void forwardValueSourceV5(void *widget) {
     /* Forward the sixth virtual method (vtable slot at +0x1C) to the polymorphic
        helper object bound at +0x254 of this UI widget. */
     struct BaseA {
