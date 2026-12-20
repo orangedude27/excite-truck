@@ -363,7 +363,7 @@ extern s32 parseObjectPropertyInt();
 /* Store the index parsed from the "object" property (parseObjectPropertyInt) into the
    current object index gDebugEntryIndex, later used to pick an entry from the
    parsed object list. */
-void fn_802B5EC4(void) {
+void selectDebugEntryFromText(void) {
     gDebugEntryIndex = (void*)parseObjectPropertyInt();
 }
 
@@ -1996,34 +1996,42 @@ s32 adjustSelectedDebugLowerValue(s32 deltaIndex) {
 }
 #pragma processor 750
 #pragma scheduling reset
-void fn_802B83CC(void) {
-    Struct804BFF80 *state = (Struct804BFF80 *)&gDebugInputState;
-    Struct804BFF80 *callbackState = state;
-    Fn802B83CCEntry *entry;
-    Fn802B83CCEntry *actionEntry;
-    s32 difference;
-    u32 i;
-
-    if (state->str1[0] == 0)
-        return;
-    difference = state->unk0[1] - state->unk54[1];
-    if (difference == 0)
-        return;
-
-    for (i = 0; i < 3; i++) {
-        entry = &lbl_8034A95C[i];
-        if (entry->name == 0 || strcmp(entry->name, state->str1) != 0) {
-            if (entry->predicate == 0 || entry->predicate(state->str1) == 0)
-                continue;
-        }
-
-        actionEntry = (Fn802B83CCEntry *)(volatile void *)&lbl_8034A95C[i];
-        callbackState = (Struct804BFF80 *)&gDebugInputState;
-        if (actionEntry->action(difference, callbackState->str1) != 0) {
-            *(Struct804BFF80_Entry *)&callbackState->unk54 = *(Struct804BFF80_Entry *)&callbackState->unk0;
-        }
-        return;
+void fn_802B83CC(void)
+{
+  Struct804BFF80 *callbackState;
+  Fn802B83CCEntry *entry;
+  Struct804BFF80 *state = (Struct804BFF80 *) (&gDebugInputState);
+  Fn802B83CCEntry *actionEntry;
+  u32 difference;
+  u32 i;
+  if (state->str1[0] == 0)
+  {
+    return;
+  }
+  difference = state->unk0[1] - state->unk54[1];
+  if (difference == 0)
+  {
+    return;
+  }
+  entry = lbl_8034A95C;
+  for (i = 0; i < 3; i++, entry++)
+  {
+    if ((entry->name == 0) || (strcmp(entry->name, state->str1) != 0))
+    {
+      if ((entry->predicate == 0) || (entry->predicate(state->str1) == 0))
+      {
+        continue;
+      }
     }
+    actionEntry = (Fn802B83CCEntry *) ((volatile void *) (&lbl_8034A95C[i]));
+    callbackState = (Struct804BFF80 *) (&gDebugInputState);
+    if (actionEntry->action(difference, callbackState->str1) != 0)
+    {
+      *((Struct804BFF80_Entry *) (&callbackState->unk54)) = *((Struct804BFF80_Entry *) (&gDebugInputState));
+    }
+    return;
+  }
+
 }
 /* Rescale the UI state's X and Y fields from the live framebuffer resolution to the fixed 640x480 reference grid. */
 /* Rescale the input state's X/Y fields from the live framebuffer resolution to the fixed 640x480 reference grid. */ void scaleDebugInputToReferenceResolution(void *inputState) {
