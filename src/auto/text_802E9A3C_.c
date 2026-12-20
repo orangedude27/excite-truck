@@ -6,7 +6,7 @@ extern int spuChannelSlots;
 extern char gSoundEnabled;
 extern char gSoundStartPending;
 extern float lbl_805651C4;
-extern float lbl_8055D270;
+extern float masterSoundVolume;
 extern int spuSetVoiceRate(int, float);
 extern int spuSetVoiceVolume(int, float);
 
@@ -390,7 +390,7 @@ void fn_802E9EB8(void) {
                 float vol;
                 int en = 0;
                 if ((unsigned char)gSoundEnabled != 0 && (unsigned char)gSoundStartPending == 0) en = 1;
-                vol = en ? lbl_8055D270 * f : lbl_805651C4;
+                vol = en ? masterSoundVolume * f : lbl_805651C4;
                 spuSetVoiceVolume((&spuChannelSlots)[i], vol);
                 spuSetVoiceSurroundPan((&spuChannelSlots)[i], lbl_805651D0);
             }
@@ -1273,9 +1273,9 @@ void clearTrackMusicRequest(void) {
 #pragma push
 #pragma dont_inline on
 void setMasterSoundVolume(float volume) {
-    /* Store the master sound volume in lbl_8055D270. If sound/music is already
+    /* Store the master sound volume in masterSoundVolume. If sound/music is already
        enabled (gSoundEnabled), re-run the enable helper so the new volume takes effect. */
-    lbl_8055D270 = volume;
+    masterSoundVolume = volume;
     if ((unsigned char)gSoundEnabled != 0) {
         enableSound();
     }
