@@ -106,9 +106,11 @@ __declspec(section ".sdata") extern char sSkagbagName[];
 }
 #pragma cplusplus reset
 #pragma pop
-/* Increment the 16-bit counter held in sSkagRecordIdCounter. */
-void takeNextSkagRecordId(void) {
-    sSkagRecordIdCounter += 1;
+/* Take the next skag record ID: return the current 16-bit counter value and increment it. */
+unsigned short takeNextSkagRecordId(void) {
+    unsigned short id = sSkagRecordIdCounter;
+    sSkagRecordIdCounter = id + 1;
+    return id;
 }
 
 #pragma push
