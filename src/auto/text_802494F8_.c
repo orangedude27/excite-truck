@@ -652,11 +652,11 @@ static inline s32 find_archive_index(void *record, s32 count) {
     }
     return -1;
 }
-static inline s32 find_table_index(void *table, s32 key) {
+static inline s32 find_table_index(void *table, void *record) {
     s32 i;
     s32 count = *(s32 *)((char *)table + 4);
     for (i = 0; i < count; i++) {
-        if (*(s32 *)(*(char **)table + i * 0x18) == key)
+        if (*(s32 *)(*(char **)table + i * 0x18) == *(s32 *)record)
             return i;
     }
     return -1;
