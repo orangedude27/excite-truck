@@ -9,10 +9,10 @@ extern char lbl_8055D590[4];
 extern void fn_8000D838(void *record);
 #define registerStaticDtor fn_8000D838
 
-void fn_80019890(void) {
+void linkTranslationUnitDtorRecord(void) {
     registerStaticDtor(sStaticDtorRecord);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80019890_0)(void) = fn_80019890;
+__declspec(section ".ctors") void (* const _ctor_fn_80019890_0)(void) = linkTranslationUnitDtorRecord;
 #pragma force_active reset
