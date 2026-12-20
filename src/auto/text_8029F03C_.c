@@ -709,8 +709,8 @@ done:
 #pragma pop
 
 /* Ascending numeric comparator for qsort/bsearch over int-keyed tables. */
-int compareEffectRecordId(int *a, int *b) {
-    return *a - *b;
+/* Ascending comparator on the int record id used by sortTrackEffectRecords/findTrackEffectRecord. */ int compareEffectRecordId(int *aId, int *bId) {
+    return *aId - *bId;
 }
 
 /* Sort the track effect-record table (gTrackEffectTable, 0x78-byte entries, gTrackEffectCount of them) in place by id via qsort. */ void sortTrackEffectRecords(void) {
