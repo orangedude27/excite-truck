@@ -157,7 +157,7 @@ s32 activateTrailEventHandler(s32 *args) {
     *(int *)((char *)effectEntry + 0xE8) = -1;
 }
 #pragma scheduling on
-void resetStunEntryState(void *entry) {
+/* Clear the stun-part entry's active flag (+0xEC) and zero its accumulated value (+0xF0). */ void resetStunEntryState(void *entry) {
     extern float sFloatZero;
     float value = sFloatZero;
     /* Reset the stun-part entry: clear the flag at +0xEC and zero its
