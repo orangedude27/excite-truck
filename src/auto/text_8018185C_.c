@@ -102,7 +102,7 @@ extern void noopStub(void *);
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801BDA74(int, void *, float);
 extern void fillCarEntry();
-extern void fn_801D1540();
+extern void initCarEngineSound();
 extern void Abend_Log(const char *, ...);
 extern int carEntryArray, gCarStateRecords;
 extern float lbl_80561CD0, lbl_80561D54, lbl_80561D58;
@@ -2505,7 +2505,7 @@ extern "C" void applyVehicleTuning(void *car, float a1, float a2, float a3, floa
     *(float *)((char *)car + 0xE4) = 1.0f / x;
     fn_801BDA74(*(int *)((char *)car + 0x1EC), (void *)((unsigned int)car + 0x32C), x);
     fillCarEntry((char *)carEntryArray + *(int *)((char *)car + 0x1EC) * 0x34, *(int *)((char *)car + 0x1EC));
-    fn_801D1540((char *)gCarStateRecords + *(int *)((char *)car + 0x1EC) * 0x9C, *(int *)((char *)car + 0x1EC));
+    initCarEngineSound((char *)gCarStateRecords + *(int *)((char *)car + 0x1EC) * 0x9C, *(int *)((char *)car + 0x1EC));
 }
 #pragma cplusplus reset
 /* Empty stub (no operation). */

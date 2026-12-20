@@ -36,10 +36,10 @@ void createCarelemgrSecond(void) {
 #pragma scheduling on
 
 extern float sEngineZero;
-void fn_801D1540();
-/* Tail-call trampoline into fn_801D1540. */
+void initCarEngineSound();
+/* Tail-call trampoline into initCarEngineSound. */
 void initCarEngineSoundThunk(void) {
-    fn_801D1540();
+    initCarEngineSound();
 }
 
 extern void *memset(void *, int, unsigned long);
@@ -48,7 +48,7 @@ extern float lbl_80562A50, lbl_80562A54, lbl_80562A5C, lbl_80562A60, lbl_80562A6
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801D1540(Obj801D *p, int idx)
+void initCarEngineSound(Obj801D *p, int idx)
 {
   float new_var2;
   unsigned char *cfg = gCarTable[idx];
