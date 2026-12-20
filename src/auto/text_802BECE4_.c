@@ -424,66 +424,48 @@ extern "C" void renderWaterReflection(int param, float value) {
 extern float lbl_80564DA8;
 extern float lbl_80564DB0;
 #pragma scheduling invalid_target
-extern "C" void fn_802BF600(void *arg0, void *dst, void *src)
+extern "C" void fn_802BF600(void *arg0, char *dst, const char *src)
 {
-  extern float lbl_80564DA8;
-  extern float lbl_80564DB0;
-  extern float sWaterSurfaceHeight;
-  int t4 = *((int *) (((char *) src) + 4));
-  int t1c = *((int *) (((char *) src) + 0x1C));
-  int t10 = (0, *((int *) (((char *) src) + 0x10)));
-  short t28 = *((int *) (((char *) src) + 0x28));
-  float s1c;
-  float f10;
-  float f4;
-  float scale;
-  float f1c;
-  float f28;
-  float s4;
-  float s10;
-  float s28;
-  int i2c;
-  int i24;
-  int i20;
-  int i18;
-  int i14;
-  int ic;
-  int i8;
-  int i0;
-  scale = lbl_80564DA8;
-  *((int *) (4 + ((char *) dst))) = t4;
-  *((int *) (((char *) dst) + 0x10)) = t10;
-  *((int *) (((char *) dst) + 0x1C)) = t1c;
-  *((volatile int *) (((char *) dst) + 0x28)) = t28;
-  f4 = *((volatile float *) (((char *) dst) + 4));
-  f10 = *((float *) (((char *) dst) + 0x10));
-  f1c = *((float *) (((char *) dst) + 0x1C));
-  f28 = *((float *) (((char *) dst) + 0x28));
-  ;
-  ;
-  s1c = f1c * scale;
-  ;
-  i0 = *((volatile int *) (((char *) src) + 0));
-  i8 = *((volatile int *) (((char *) src) + 8));
-  ic = *((int *) (((char *) src) + 0xC));
-  i14 = *((int *) (((char *) src) + 0x14));
-  i18 = *((int *) (((char *) src) + 0x18));
-  i20 = *((int *) (((char *) src) + 0x20));
-  i24 = *((int *) (((char *) src) + 0x24));
-  i2c = *((int *) (((char *) src) + 0x2C));
-  *((int *) (((char *) dst) + 0)) = i0;
-  *((int *) (((char *) dst) + 8)) = i8;
-  *((int *) (((char *) dst) + 0xC)) = ic;
-  *((int *) (((char *) dst) + 0x14)) = i14;
-  *((int *) (((char *) dst) + 0x18)) = i18;
-  *((int *) (((char *) dst) + 0x20)) = i20;
-  *((int *) (((char *) dst) + 0x24)) = i24;
-  *((int *) (((char *) dst) + 0x2C)) = i2c;
-  *((float *) (((char *) dst) + 4)) = f4 * scale;
-  *((float *) (((char *) dst) + 0x10)) = f10 * scale;
-  *((float *) (0x1C + ((char *) dst))) = s1c;
-  *((float *) (((char *) dst) + 0x28)) = scale * f28;
-  *((float *) (((char *) dst) + 0x28)) += lbl_80564DB0 * sWaterSurfaceHeight;
+    extern float sWaterSurfaceHeight;
+    do {
+    int t4 = *(const int *)(src + 0x04);
+    int t10 = *(const int *)(src + 0x10);
+    int t1c = *(const int *)(src + 0x1C);
+    int t28 = *(const int *)(src + 0x28);
+    *(int *)(dst + 0x04) = t4;
+    *(int *)(dst + 0x10) = t10;
+    *(int *)(dst + 0x1C) = t1c;
+    *(int *)(dst + 0x28) = t28;
+    float f4 = *(float *)(dst + 0x04);
+    float f10 = *(float *)(dst + 0x10);
+    float f1c = *(float *)(dst + 0x1C);
+    float f28 = *(float *)(dst + 0x28);
+    float s4 = f4 * -1.0f;
+    float s10 = f10 * -1.0f;
+    float s1c = f1c * -1.0f;
+    float s28 = f28 * -1.0f;
+    int i2c = *(const int *)(src + 0x2C);
+    int i24 = *(const int *)(src + 0x24);
+    int i20 = *(const int *)(src + 0x20);
+    int i18 = *(const int *)(src + 0x18);
+    int i14 = *(const int *)(src + 0x14);
+    int ic = *(const int *)(src + 0x0C);
+    int i8 = *(const int *)(src + 0x08);
+    int i0 = *(const int *)(src + 0x00);
+    *(int *)(dst + 0x00) = i0;
+    *(int *)(dst + 0x08) = i8;
+    *(int *)(dst + 0x0C) = ic;
+    *(int *)(dst + 0x14) = i14;
+    *(int *)(dst + 0x18) = i18;
+    *(int *)(dst + 0x20) = i20;
+    *(int *)(dst + 0x24) = i24;
+    *(int *)(dst + 0x2C) = i2c;
+    *(float *)(dst + 0x04) = s4;
+    *(float *)(dst + 0x10) = s10;
+    *(float *)(dst + 0x1C) = s1c;
+    *(float *)(dst + 0x28) = s28;
+    } while (0);
+    *(float *)(dst + 0x28) += 2.0f * sWaterSurfaceHeight;
 }
 #pragma scheduling reset
 extern "C" void *initWaterEnvMap(void *);
@@ -1091,7 +1073,7 @@ extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
 #pragma peephole off
 /* Repack a packed 32-bit color word's component bytes (byte rotate used by the
    pixel-format conversion routines in this file). */
-int fn_802C03E0(unsigned int color) {
+int repackColorBytes(unsigned int color) {
     unsigned int middle = __rlwinm(color, 8, 8, 23);
     unsigned int outer = (color << 8) & 0xFF0000FF;
     return middle | outer;
@@ -1267,7 +1249,7 @@ extern void fn_802C03F0(void *arg0)
     {
       v1 = (float) dZero;
     }
-    r29 = fn_802C03E0(lerpPackedColor(sWaterColorShallow, sWaterColorDeep, v1 * v1)) & 0xFF;
+    r29 = repackColorBytes(lerpPackedColor(sWaterColorShallow, sWaterColorDeep, v1 * v1)) & 0xFF;
     r26 = 0;
     do
     {
