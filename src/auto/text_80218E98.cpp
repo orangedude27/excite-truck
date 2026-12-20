@@ -9938,7 +9938,8 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802295AC(void *this_,
     return this_;
 }
 
-/* Clear the byte flag at offset 0x24C of the given widget. */
+/* Turn this widget's text scroll back off by clearing the scroll-enabled byte at
+ * +0x24C that setTextScrollOrigin sets and applyTextScrollOffset tests. */
 extern "C" void clearTextScrollFlag(void *widget) {
     *(u8 *)((u8 *)widget + 0x24C) = 0;
 }
