@@ -638,7 +638,7 @@ void *initAutomationEntry(void *entry)
 #pragma processor gekko
 /* IsSystemReady gate: returns 1 when the config-driven enable flag is set and
  * the one-shot status latch is still clear, 0 otherwise. */
-int isSystemReady(void) {
+/* Automation-system gate: 1 when gAutomationEnabled is set and the one-shot gFinishWarningShown latch is still clear, else 0. */ int isSystemReady(void) {
     int ready = 0;
     if (gAutomationEnabled) {
         if (!gFinishWarningShown) ready = 1;
