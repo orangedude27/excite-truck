@@ -326,7 +326,7 @@ check:
     }
     resetAllDriverSlots();
     unloadModeResources();
-    loadMainMenuResources();
+    loadArcadeResources();
 }
 #pragma dont_inline reset
 

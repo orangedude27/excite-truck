@@ -69,7 +69,7 @@ typedef struct Obj_8001335C { VT_8001335C *vt; } Obj_8001335C;
 }
 #pragma scheduling on
 /* Load the resource set used by game mode id 0x12F (main menu), via loadModeResources. */
-void loadMainMenuResources(void) { loadModeResources(0x12F); }
+void loadArcadeResources(void) { loadModeResources(0x12F); }
 
 /* Initialize/load the resource set for game mode id 0x130 (a thin wrapper over loadModeResources). */
 void loadCareerResources(void) { loadModeResources(0x130); }

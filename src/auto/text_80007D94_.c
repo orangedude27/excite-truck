@@ -31,7 +31,7 @@ extern const char lbl_80558998[1];
 extern const char s_unknownString[1];
 extern const char kInvalidEventName[1];
 void resetRaceEventBootstrap(void);
-void loadMainMenuResources(void);
+void loadArcadeResources(void);
 void releaseValueFile(void*);
 void Abend_Panic(const char*, ...);
 
@@ -138,7 +138,7 @@ void releaseRaceEventConfig(void) {
 void initRaceEventSubsystem(void) {
     loadRaceEventTable();
     resetRaceEventBootstrap();
-    loadMainMenuResources();
+    loadArcadeResources();
 }
 
 #pragma dont_inline releaseRaceEventConfig

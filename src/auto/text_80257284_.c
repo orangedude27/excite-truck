@@ -11,7 +11,7 @@ void uiTableDestroy(int, int);
 int fn_80128668(int);
 extern int valueColumnWidths;
 int getIdentSlotName(void);
-int loadMainMenuResources(void);
+int loadArcadeResources(void);
 int loadCareerResources(void);
 int unloadModeResources(void);
 int runDescriptorUiFlow(int *, int, int, int);
@@ -116,7 +116,7 @@ extern "C" void fn_80257284(void) {
     if (runDescriptorUiFlow(header.v, -999, -999, 1) == -1) {
         if (isDemoRunning()) {
             unloadModeResources();
-            loadMainMenuResources();
+            loadArcadeResources();
         }
     }
 

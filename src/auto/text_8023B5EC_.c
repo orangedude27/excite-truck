@@ -31,7 +31,7 @@ extern void runAttractMenu(void);
 extern void unloadModeResources(void);
 extern void loadKioskDemoResources(void);
 extern void runKioskDemoSelection(void);
-extern void loadMainMenuResources(void);
+extern void loadArcadeResources(void);
 extern void setActiveController(int);
 extern void ClearKeyHistory(void);
 extern void pumpAndResetPointerEvents(void);
@@ -54,14 +54,14 @@ void enterDemoMode(void) { Abend_Log(sDemoModeLogMessage); runAttractMenu(); }
 /* E3 demo main mode: log entry, clear the model list, load setup 0x132,
    run the attract/demo selection flow, clear again, then load setup 0x12F.
    (Abend_Log prints "mmain: e3 demo mode!"; unloadModeResources flushes models;
-   loadKioskDemoResources / loadMainMenuResources load modes 0x132 / 0x12F.) */
+   loadKioskDemoResources / loadArcadeResources load modes 0x132 / 0x12F.) */
 void enterE3DemoMode(void) {
     Abend_Log(e3DemoModeMsg);
     unloadModeResources();
     loadKioskDemoResources();
     runKioskDemoSelection();
     unloadModeResources();
-    loadMainMenuResources();
+    loadArcadeResources();
 }
 #pragma pop
 /* Main-mode dispatcher: reset the controller/key state, pump pending tasks and
