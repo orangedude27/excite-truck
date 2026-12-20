@@ -2640,7 +2640,7 @@ extern "C" void fn_80215470(void *widget) {
  * the widget's update handler, run right after its switch-on flag at +0x244 is
  * set (fn_80229FF0 raises the flag and dispatches it; the layout wrapper's
  * slot 0x34 handler widgetWrapperPress sets its own flags and forwards the call to
- * the widget at +0x244).  The slider overrides it as fn_8021CE8C, which re-runs
+ * the widget at +0x244).  The slider overrides it as VfWidget_runPendingUpdate, which re-runs
  * its press handler vf13 while that flag is set, and its release handler
  * handleSliderRelease runs this update before clearing the flag.  The base widget has
  * nothing to refresh, so the default does nothing. */

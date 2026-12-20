@@ -3162,7 +3162,7 @@ extern "C" void updateSliderFromPoint(void *widget, s32 x, s32 y) {
     #undef FLOAT_ZERO
 }
 #pragma pop
-extern "C" void fn_8021CE8C(void *widget) {
+extern "C" void VfWidget_runPendingUpdate(void *widget) {
     /* If this widget has a pending update (+0x244), run its vf13() handler. */
     if (*(u8 *)((u8 *)widget + 0x244) != 0)
         ((VfObj *)widget)->vf13();
