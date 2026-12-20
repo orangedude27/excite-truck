@@ -2917,7 +2917,7 @@ extern "C" void fn_80215998(void *wrapper) {
     ((VfObj *)*(void **)((char *)widget + 0x244))->vf14();
 }
 
-extern "C" void fn_802159D4(void *wrapper) {
+extern "C" void forwardWidgetHook0x54(void *wrapper) {
     /* Forward vf19 (vtable slot 0x54) to the widget held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf19();
