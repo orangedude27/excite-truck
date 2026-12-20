@@ -1307,7 +1307,7 @@ extern "C" void buildFallbackRoadObjectList(void) {
 
 #pragma cplusplus reset
 
-void initRoadObjectRecord(void *entry) {
+/* __construct_array initializer: clear a roadobject[] record's two leading words, mark it free (state 3) and enabled. */ void initRoadObjectRecord(void *entry) {
     /* __construct_array initializer for one "roadobject[]" record: clears the two
        leading words, marks the record free (state 3) and enabled (byte at +0xC). */
     RoadObject *record = (RoadObject *)entry;
