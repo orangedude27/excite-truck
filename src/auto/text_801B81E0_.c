@@ -433,8 +433,8 @@ extern "C" int amasterQueryPlacement(void *placement, int slot, int startType) {
     return ((ArenaMasterPlacement *)gArenaMaster)->call((int)placement, slot, startType);
 }
 /* Forwards an object to virtual slot f41 of the current arena-event master object. */
-extern "C" void notifyArenaMasterOfTruck(void *object) {
-    ((Dummy_801B8318 *)gArenaMaster)->f41(object);
+/* Notifies the arena-event master (gArenaMaster) about a truck/driver via its f41 vtable slot (per-truck reset hook). */ extern "C" void notifyArenaMasterOfTruck(void *truck) {
+    ((Dummy_801B8318 *)gArenaMaster)->f41(truck);
 }
 #pragma cplusplus on
 /* Forward to a virtual handler, scale the float at +0x50 by damageFactor, then call fn_8027DED8 with the original value. */
