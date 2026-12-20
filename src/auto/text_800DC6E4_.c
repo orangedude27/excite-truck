@@ -5,13 +5,13 @@
 
 extern s32 lbl_8055DDF8;
 
-void fn_800DC6E4(void);
+void resetSharedStorageWord(void);
 
 /* This module's static constructor: the .ctors entry D_802ED0D8 runs it at startup. */
-DECL_SECTION(".ctors") funcptr_t D_802ED0D8 = fn_800DC6E4;
+DECL_SECTION(".ctors") funcptr_t D_802ED0D8 = resetSharedStorageWord;
 
 /* Clear the shared storage word (lbl_8055DDF8) that several pointer globals
  * alias: other modules' static constructors point their sentinel pointers at it. */
-void fn_800DC6E4(void) {
+void resetSharedStorageWord(void) {
     lbl_8055DDF8 = 0;
 }
