@@ -945,12 +945,12 @@ void fn_801CC8EC(void *arg0) {
     list->head = 0;
 }
 
-void initInlinePtrVec7(void *object) {
+/* Initializes a 7-slot pointer vector backed by inline storage at +0xC (count 0, capacity 7). */ void initInlinePtrVec7(void *vec) {
     /* Initialize a collection object: point its items at the inline storage
      * at +0xC, set the element count (+0x4) to 0 and its capacity (+0x8) to 7. */
-    *(int *)object = (int)((char *)object + 0xC);
-    *(int *)((char *)object + 8) = 7;
-    *(int *)((char *)object + 4) = 0;
+    *(int *)vec = (int)((char *)vec + 0xC);
+    *(int *)((char *)vec + 8) = 7;
+    *(int *)((char *)vec + 4) = 0;
 }
 
 /* The StatHandler layout is at the top of this file, above resetStatHandler. */
