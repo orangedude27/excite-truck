@@ -15,7 +15,7 @@ extern double sin(double);
 extern double fabs(double);
 extern void *findGridCell();
 extern void appendWaveCornerRecord(int *, short, short, short, short, int, int, int, float, int);
-extern void fn_802AFEA4(int *, short);
+extern void reserveWaveCornerSlot(int *, short);
 extern int allocWaveTableSlot(int);
 extern int fn_802AFF54(void *);
 extern int fn_802AFF5C(int *, int);
@@ -1135,7 +1135,7 @@ loop_119:
                     temp_r16_2 = temp_r3_12;
                     temp_r17_2 = temp_r3_12 + temp_r6_6;
                     temp_r18 = temp_r3_12 + temp_r5_8;
-                    fn_802AFEA4((int *)&sp10, (s16) -temp_r15);
+                    reserveWaveCornerSlot((int *)&sp10, (s16) -temp_r15);
                     switch ((s32) gWaveCellCornerOrder) {   /* switch 2; irregular */
                     case 3:                         /* switch 2 */
                         temp_r25 = spD4 - temp_r14_6;
@@ -1223,7 +1223,7 @@ void appendWaveCornerRecord(int *list, short x, short y, short size, short corne
 
 /* Appends a new corner descriptor to the count-prefixed array in *list, setting only
    its size field (+8) and advancing the append index. */
-void fn_802AFEA4(int *list, short size) {
+void reserveWaveCornerSlot(int *list, short size) {
     int index = *list;
     *list = index + 1;
     *(short *)((char *)list + index * 0x1C + 8) = size;
