@@ -4202,10 +4202,9 @@ extern "C" void fillZoneEntrySummary(u8 *self, u8 *out) {
     self->f26C = 1;
 }
 
-extern "C" void clearZoneMasterFlag26C(u8 *obj) {
-    /* Clear this object's flag byte at +0x26C (paired with setZoneMasterFlag26C,
-     * which sets the same flag). */
-    *(u8 *)(obj + 0x26C) = 0;
+extern "C" void clearZoneMasterFlag26C(ZoneMaster *self) {
+    /* Clear the ZoneMaster's +0x26C boolean flag (paired with setZoneMasterFlag26C). */
+    self->f26C = 0;
 }
 
 extern "C" s32 fn_8014320C(void) {
