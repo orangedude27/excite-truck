@@ -1391,15 +1391,15 @@ extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
     }
 }
 #pragma scheduling off
-void resetHudList0(void) {
+/* Clear the HUD display list at gHudList0: zero its entry count at +0x288 and its active flag at +0x4. */ void resetHudList0(void) {
     /* Clear the HUD display list at gHudList0: zero its entry count at
      * +0x288 and its active flag at +0x4. */
-    s8 *list;
-    s32 *count;
-    list = (s8 *)&gHudList0;
-    count = (s32 *)(list + 0x288);
-    *count = 0;
-    *(s8 *)(list + 0x4) = 0;
+    s8 *hudList;
+    s32 *entryCount;
+    hudList = (s8 *)&gHudList0;
+    entryCount = (s32 *)(hudList + 0x288);
+    *entryCount = 0;
+    *(s8 *)(hudList + 0x4) = 0;
 }
 
 void resetHudList1(void) {
