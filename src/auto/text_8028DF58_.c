@@ -66,7 +66,7 @@ typedef struct EfEffect {
 
 /* One of the nine emitter lists the effect sorter keeps at gPrimaryEmitterList
  * (0x104 bytes each): up to 64 emitter pointers with the number held at
- * +0x100.  appendToList appends an emitter, fn_8028ED74 empties the list and
+ * +0x100.  appendToList appends an emitter, clearEmitterList empties the list and
  * removeParticleSystemFromBucket drops one by identity. */
 typedef struct EfList {
     void *item[64]; /* at 0x00 */
@@ -154,7 +154,7 @@ extern unsigned char sEffectsReady;
 extern float lbl_80564420;
 extern int lbl_8055F748;
 void initEffectEmitterLists(void);
-void fn_8028ED74(void *);
+void clearEmitterList(void *);
 void fn_8028EE1C(void *);
 void resetEffectPlayback(int);
 float getGameTimeSeconds(void);
@@ -218,8 +218,8 @@ test:
 #pragma readonly_strings off
 void initEffectEmitterLists(void) {
     char *base = (char *)&gPrimaryEmitterList;
-    fn_8028ED74(base);
-    fn_8028ED74(base + 0x104);
+    clearEmitterList(base);
+    clearEmitterList(base + 0x104);
     fn_8028EE1C(base + 0x208);
     gCurrentEmitter = 0;
     gEmitterCommitPending = 1;
@@ -234,7 +234,7 @@ void fn_8028E0F0(void) {
     fn_8028ED80(base);
 }
 #pragma pop
-extern void fn_8028ED74(void *);
+extern void clearEmitterList(void *);
 extern void fn_8028EE1C(void *);
 extern void resetEffectPlayback(int);
 #pragma push
@@ -609,7 +609,7 @@ extern char lbl_80348CF8[];
 extern char lbl_80348D28[];
 extern int stricmp(const char *, const char *);
 
-void fn_8028ED74(void *list) {
+void clearEmitterList(void *list) {
     /* Empty this emitter list by resetting its item count to zero. */
     ((EfList *)list)->count = 0;
 }
