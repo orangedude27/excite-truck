@@ -59,7 +59,7 @@ public:
 };
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern u32 lbl_802F9B40[];
-__declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], sKeyWid[], sKeyLen[], sPlnExt[], sMshExt[], lbl_8055B35C[], lbl_8055B364[];
+__declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], sKeyWid[], sKeyLen[], sPlnExt[], sMshExt[], sKeyYRad[], lbl_8055B364[];
 extern const f32 lbl_8056300C;
 extern "C" char *gameStrrchr(char *, s32);
 extern const f32 lbl_80563004, lbl_80563008;
@@ -1324,7 +1324,7 @@ typeChecked:
             if ((s8)c == 0) break;
         }
         *(f32 *)(dest + 0x58) = mgr->getF(sKeyRad);
-        *(f32 *)(dest + 0x5C) = mgr->getFD(lbl_8055B35C, *(f32 *)(dest + 0x58));
+        *(f32 *)(dest + 0x5C) = mgr->getFD(sKeyYRad, *(f32 *)(dest + 0x58));
         const FAAVec &v = mgr->getV(lbl_8055B364);
         *(f32 *)(dest + 0x60) = v.x;
         *(f32 *)(dest + 0x64) = v.y;
@@ -2749,7 +2749,7 @@ extern "C" u8 lbl_8033B384[];
             if ((s8)ch == 0) break;
         }
         *(f32 *)(dest + 0x58) = ((FAAMgr *)mgr)->getF(sKeyRad);
-        *(f32 *)(dest + 0x5C) = ((FAAMgr *)mgr)->getFD(lbl_8055B35C, *(f32 *)(dest + 0x58));
+        *(f32 *)(dest + 0x5C) = ((FAAMgr *)mgr)->getFD(sKeyYRad, *(f32 *)(dest + 0x58));
         const FAAVec &vec = ((FAAMgr *)mgr)->getV(lbl_8055B364);
         *(f32 *)(dest + 0x60) = vec.x;
         *(f32 *)(dest + 0x64) = vec.y;
