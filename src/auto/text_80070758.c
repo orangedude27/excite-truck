@@ -3907,7 +3907,7 @@ void gki_timers_init(void) {
     *(u32 *)(base - 0x7724) = 0;
 }
 
-s32 fn_8006E4F8(void) {
+s32 GetGkiTickCount(void) {
     /* Return the current GKI tick count from gki_cb.com (used as a timestamp for BTM inquiry results). */
     u8 *gkiBase = (u8 *)&lbl_803946C0 + 0x30000;
     return *(s32 *)(gkiBase - 0x77D8);
@@ -10808,7 +10808,7 @@ found:
             info[0x10 - 8] = dc[0]; info[0x11 - 8] = dc[1]; info[0x12 - 8] = dc[2];
             *(UINT16 *)info = clock | 0x8000;
             if (mode) info[0xe] = rssi; else info[0xe] = 0x7f;
-            *(UINT32 *)entry = fn_8006E4F8();
+            *(UINT32 *)entry = GetGkiTickCount();
             *(UINT32 *)(entry + 4) = *(UINT32 *)(base + 0x16c0);
             base[0x183f]++;
             if (!(base[0x1848] & 4) && base[0x1836] &&
