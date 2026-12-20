@@ -696,7 +696,7 @@ float fn_801DCEC0(void) {
 
 extern float terrainWeights[];
 /* Sets the ground-layer blend weight at the given table index. */
-void setTerrainWeight(int index, float weight) {
+/* Sets the ground-layer blend weight at the given table index. */ void setTerrainWeight(int index, float weight) {
     terrainWeights[index] = weight;
 }
 
