@@ -10382,7 +10382,7 @@ extern "C" s32 fn_80229CAC(s32 base) {
     }
 }
 
-extern "C" void fn_80229CD8(void *widget) {
+extern "C" void stopWidgetAnimation(void *widget) {
     /* Clear this VfWidget's flag byte at +0x244 and, when its layout option
      * (+0x1A) is set, mark it dirty (+0x234) so it gets redrawn. */
     (*(u8 *)((u8 *)widget + 0x244)) = 0;
@@ -10879,7 +10879,7 @@ extern "C" void fn_8022A574(void *object) {
 extern "C" s32 fn_80229CA4(s32);
 extern "C" s32 fn_80229C9C(s32);
 extern "C" void startWidgetAnimation(void *);
-extern "C" void fn_80229CD8(void *);
+extern "C" void stopWidgetAnimation(void *);
 
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void drawFormattedText(s32, s32, s32, s32, s32, s32);
