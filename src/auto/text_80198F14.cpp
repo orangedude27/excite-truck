@@ -3458,9 +3458,9 @@ extern "C" void* destroyCollisionGroup(void* group, s32 deleteSelf) {
     return obj;
 }
 
-extern "C" void forwardTickToPrimaryChild(void* parent) {
-    /* Invoke Call() on the primary child stored at +0x17C of the parent. */
-    Fn801A014CDispatch* child = (Fn801A014CDispatch*)*(void**)((u8*)parent + 0x17C);
+extern "C" void forwardTickToPrimaryChild(void* group) {
+    /* Forward the group's per-frame tick (child vtable slot 0xC) to the primary child shape at group+0x17C. */
+    PrimaryChildDispatch* child = (PrimaryChildDispatch*)*(void**)((u8*)group + 0x17C);
     child->Call();
 }
 
