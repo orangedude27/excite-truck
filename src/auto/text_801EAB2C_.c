@@ -69,10 +69,10 @@ void appendInitRecord(void *object, long id) {
 }
 
 #pragma cplusplus on
-extern "C" void updateWorldObject(void *obj, int value) {
+/* Step one world object (world:wobjects[]): virtual slot 0x20 gets value plus the object's +0x34 offset field. */ extern "C" void updateWorldObject(void *wobject, int value) {
     /* Forward value plus this object's +0x34 offset to its virtual slot 8. */
-    int offset = *(int *)((char *)obj + 0x34);
-    ((Dummy_801EAB90 *)obj)->m6(value + offset);
+    int offset = *(int *)((char *)wobject + 0x34);
+    ((Dummy_801EAB90 *)wobject)->m6(value + offset);
 }
 #pragma cplusplus off
 void copyTransformFields(void *dest, const void *src) {
