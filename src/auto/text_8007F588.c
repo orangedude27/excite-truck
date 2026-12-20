@@ -1706,7 +1706,7 @@ extern void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param);
 extern void bteLogMsg2(u32 traceMask, void *format, u16 param1, u16 param2);
 
 
-extern void fn_80070984(u32 traceMask, void *format);
+extern void bteLogMsg3(u32 traceMask, void *format);
 
 
 extern void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6);
@@ -3164,7 +3164,7 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
 
     p_dev_rec = (tBTM_SEC_DEV_REC_FULL_VIEW *)btm_find_dev(bda);
     if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: btm_sec_connected handle:%d status:%d enc_mode:%d" */
-        ((void (*)(UINT32, void *, UINT16, UINT8, UINT8))fn_80070984)(
+        ((void (*)(UINT32, void *, UINT16, UINT8, UINT8))bteLogMsg3)(
             TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316F14, handle, status, enc_mode);
     if (p_dev_rec == NULL) {
         /* Unknown device: take a record for it, but a failure of a device we
@@ -3561,7 +3561,7 @@ count_done:
 
     if (do_reject) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_WARNING) {
-            ((void (*)(u32, void *, u8, void *, void *))fn_80070984)(
+            ((void (*)(u32, void *, u8, void *, void *))bteLogMsg3)(
                 TRACE_LAYER_BTM | TRACE_TYPE_WARNING, trace + 0x85C, cb[0x1979],
                 *(void **)(cb + 0x1910), p_dev_rec);
         }
@@ -3601,7 +3601,7 @@ u8 btm_sec_execute_procedure(void *p_dev_rec) {
     u8 service_id;
 
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT)
-        ((void (*)(u32, void *, u8, u8, u8))fn_80070984)(
+        ((void (*)(u32, void *, u8, u8, u8))bteLogMsg3)(
             TRACE_LAYER_BTM | TRACE_TYPE_EVENT, messages + 0x8AC, /* "btm_sec_execute_procedure: Required:0x%x Flags:0x%x State:%d" */
             dev->sec_req, dev->sec_flags, dev->sec_state);
 
@@ -4431,7 +4431,7 @@ extern void l2c_init(void);
 
 
 extern char check_offset[offsetof(tL2CAP_CFG_INFO, flags)];
-void fn_80070984(u32, void *);
+void bteLogMsg3(u32, void *);
 extern char lbl_80318E58[];
 void *l2cu_find_rcb_by_psm(u16 psm);
 void l2cu_send_peer_echo_rsp(void *arg0, s32 arg1, u8 *arg2, u32 arg3);

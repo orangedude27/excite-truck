@@ -1613,7 +1613,7 @@ void hcisuSendEvent(u16 *p_buf, u16 event);
 
 extern u32 fn_8009B0E0(void);
 
-void fn_80070984(u32 traceMask, void *format);
+void bteLogMsg3(u32 traceMask, void *format);
 
 extern s32 lbl_80558FF0;
 extern char lbl_802EE8D8[];
@@ -3475,7 +3475,7 @@ void l2c_link_adjust_allocation(void);
 extern char lbl_80318E20[];
 
 char check_offset[offsetof(tL2CAP_CFG_INFO, flags)];
-void fn_80070984(u32, void *);
+void bteLogMsg3(u32, void *);
 extern char lbl_80318E58[];
 void *l2cu_find_rcb_by_psm(u16 psm);
 void l2cu_send_peer_echo_rsp(void *arg0, s32 arg1, u8 *arg2, u32 arg3);

@@ -1763,7 +1763,7 @@ extern void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param);
 extern void bteLogMsg2(u32 traceMask, void *format, u16 param1, u16 param2);
 
 
-extern void fn_80070984(u32 traceMask, void *format);
+extern void bteLogMsg3(u32 traceMask, void *format);
 
 
 extern void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6);
@@ -3452,7 +3452,7 @@ extern void l2c_init(void);
 
 
 extern char check_offset[offsetof(tL2CAP_CFG_INFO, flags)];
-void fn_80070984(u32, void *);
+void bteLogMsg3(u32, void *);
 extern char lbl_80318E58[];
 void *l2cu_find_rcb_by_psm(u16 psm);
 void l2cu_send_peer_echo_rsp(void *arg0, s32 arg1, u8 *arg2, u32 arg3);
