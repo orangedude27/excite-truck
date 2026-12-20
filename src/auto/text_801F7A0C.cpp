@@ -59,7 +59,7 @@ public:
 };
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern u32 lbl_802F9B40[];
-__declspec(section ".sdata") extern const char sKeyRad[], lbl_8055B32C[], lbl_8055B330[], lbl_8055B334[], lbl_8055B338[], lbl_8055B340[], lbl_8055B344[], lbl_8055B348[], lbl_8055B34C[], lbl_8055B354[], lbl_8055B35C[], lbl_8055B364[];
+__declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], lbl_8055B330[], lbl_8055B334[], lbl_8055B338[], lbl_8055B340[], lbl_8055B344[], lbl_8055B348[], lbl_8055B34C[], lbl_8055B354[], lbl_8055B35C[], lbl_8055B364[];
 extern const f32 lbl_8056300C;
 extern "C" char *gameStrrchr(char *, s32);
 extern const f32 lbl_80563004, lbl_80563008;
@@ -1145,7 +1145,7 @@ typeChecked:
     case 3:
     case 6:
     case 15:
-        *(f32 *)(dest + 0x58) = mgr->getF(lbl_8055B32C);
+        *(f32 *)(dest + 0x58) = mgr->getF(sKeyDx);
         *(f32 *)(dest + 0x5C) = mgr->getF(lbl_8055B330);
         *(f32 *)(dest + 0x60) = mgr->getF(lbl_8055B334);
         break;
@@ -1300,7 +1300,7 @@ typeChecked:
         break;
     case 16:
     {
-        *(f32 *)(dest + 0x58) = mgr->getF(lbl_8055B32C);
+        *(f32 *)(dest + 0x58) = mgr->getF(sKeyDx);
         *(f32 *)(dest + 0x5C) = mgr->getF(lbl_8055B330);
         *(f32 *)(dest + 0x60) = mgr->getF(lbl_8055B334);
         const FAAVec *v = &mgr->getV(base + 0x204);
@@ -2570,7 +2570,7 @@ extern "C" u8 lbl_8033B384[];
     case 3:
     case 6:
     case 15:
-        *(f32 *)((u8 *)dest + 0x58) = ((FAAMgr *)mgr)->getF(lbl_8055B32C);
+        *(f32 *)((u8 *)dest + 0x58) = ((FAAMgr *)mgr)->getF(sKeyDx);
         *(f32 *)((u8 *)dest + 0x5C) = ((FAAMgr *)mgr)->getF(lbl_8055B330);
         *(f32 *)((u8 *)dest + 0x60) = ((FAAMgr *)mgr)->getF(lbl_8055B334);
         break;
@@ -2725,7 +2725,7 @@ extern "C" u8 lbl_8033B384[];
         break;
     case 16:
     {
-        *(f32 *)(dest + 0x58) = ((FAAMgr *)mgr)->getF(lbl_8055B32C);
+        *(f32 *)(dest + 0x58) = ((FAAMgr *)mgr)->getF(sKeyDx);
         *(f32 *)(dest + 0x5C) = ((FAAMgr *)mgr)->getF(lbl_8055B330);
         *(f32 *)(dest + 0x60) = ((FAAMgr *)mgr)->getF(lbl_8055B334);
         const FAAVec &vec = ((FAAMgr *)mgr)->getV(keyBase + 0x204);
