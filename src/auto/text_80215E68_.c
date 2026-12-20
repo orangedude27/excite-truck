@@ -542,7 +542,7 @@ extern void updateTimerState(void);
 extern void updateUiAnimationClock(s32);
 extern f32 getFrameDeltaTime(void);
 extern void clearUiAnimeDirectionFlag(void);
-extern void fn_802368D0(void);
+extern void setUiAnimeDirectionFlag(void);
 extern void exitUiGroup(void *);
 extern void fn_80217478(void *);
 extern void removeUiAnimeTailNode(void);
@@ -618,7 +618,7 @@ s32 fn_802168F0(void *arg0) {
     }
     getGamePadState();
     if (sUiFadeResult == -1) clearUiAnimeDirectionFlag();
-    else fn_802368D0();
+    else setUiAnimeDirectionFlag();
     UiGroup_Notify(arg0, 0, sp, lbl_80563458);
     f2 = sp[1] > lbl_80563484 ? sp[1] : lbl_80563484;
     f30 = lbl_80563468;
