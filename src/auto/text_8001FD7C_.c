@@ -342,7 +342,7 @@ void orthonormalizeBasis(float *basis) {
     basis[8] = forward[2];
 }
 /* Disable the AXFX audio hooks by requesting the disabled state (enabled = 0). */
-void fn_8002017C(void) {
+void disableAudioHooks(void) {
     setAudioHooksEnabled(0);
 }
 
@@ -1050,7 +1050,7 @@ int updateResultsOverlay(void) {
                     restartRaceFromTipsOverlay();
                     break;
                 case 0x1B:
-                    fn_8002017C();
+                    disableAudioHooks();
                     break;
             }
         }
