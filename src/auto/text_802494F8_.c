@@ -144,7 +144,7 @@ done:
     }
     return 0;
 }
-void fn_80249720(void) {
+void saveWindowMenuIndex(void) {
 #define sSavedMenuIndex gSavedWindowMenuIndex
 #define GetMenuIndex    getActiveWindowMenuIndex
     /* Save the active UI window's current menu index so it can be restored later (fn_80249744). */
@@ -156,7 +156,7 @@ void fn_80249720(void) {
 void fn_80249744(void) {
 #define sSavedMenuIndex gSavedWindowMenuIndex
 #define SetMenuIndex    setActiveWindowMenuIndex
-    /* Restore the active UI window's menu index from the value saved by fn_80249720. */
+    /* Restore the active UI window's menu index from the value saved by saveWindowMenuIndex. */
     SetMenuIndex(sSavedMenuIndex);
 #undef sSavedMenuIndex
 #undef SetMenuIndex
@@ -179,7 +179,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void uiAnimeScriptGetSetValue(void);
     extern int filterExciteContestSoundEntry(int *);
     extern int fn_80249660(void);
-    extern void fn_80249720(void);
+    extern void saveWindowMenuIndex(void);
     extern void fn_80249744(void);
     extern void fn_8024A4B8(const char **, const char **);
     extern void initValueTable(void *);
@@ -447,7 +447,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     gWindowTextBuffer = (unsigned char *)textBuf;
 
     entries[0] = (s32)&lbl_8055BAC0; entries[1] = 8; entries[2] = (s32)fn_80249744; entries[3] = 0; entries[4] = 0;
-    entries[5] = (s32)&lbl_8055BABC; entries[6] = 8; entries[7] = (s32)fn_80249720; entries[8] = 1; entries[9] = 0;
+    entries[5] = (s32)&lbl_8055BABC; entries[6] = 8; entries[7] = (s32)saveWindowMenuIndex; entries[8] = 1; entries[9] = 0;
     entries[10] = (s32)&lbl_8055BF48; entries[11] = 0x10; entries[12] = 0; entries[13] = (s32)&movieSel; entries[14] = 0;
     entries[15] = (s32)(strBase + 0x9C); entries[16] = 0x10; entries[17] = 0; entries[18] = (s32)&contestSel; entries[19] = 0;
     entries[20] = (s32)(strBase + 0xAC); entries[21] = 0x10; entries[22] = 0; entries[23] = (s32)&diffSel; entries[24] = 0;
