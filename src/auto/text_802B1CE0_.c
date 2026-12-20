@@ -1493,12 +1493,12 @@ extern void *gMaterialNodePool;
 #pragma cplusplus reset
 #pragma pop
 #pragma scheduling invalid_target
-void initMaterialList(void *object) {
+/* Initialize a material list: point its items at the inline 6-slot storage at +0xC, count 0, capacity 6. */ void initMaterialList(void *list) {
     /* Initialize a collection object: point its items at the inline storage
      * at +0xC, set the element count (+0x4) to 0 and its capacity (+0x8) to 6. */
-    *(int *)object = (int)((char *)object + 0xC);
-    *(int *)((char *)object + 8) = 6;
-    *(int *)((char *)object + 4) = 0;
+    *(int *)list = (int)((char *)list + 0xC);
+    *(int *)((char *)list + 8) = 6;
+    *(int *)((char *)list + 4) = 0;
 }
 #pragma scheduling on
 
