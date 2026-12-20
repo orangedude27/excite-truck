@@ -2329,14 +2329,14 @@ enum {
     BAR_COLOR_AMBER    = (s32)0xFFE5A703,
     BAR_COLOR_GREEN    = (s32)0xFF278F27
 };
-/* Return word 1 of the 3-word record `index` in the glyph-index table lbl_802FC2A8 (fn_8000DFC0 returns word 2); used by the text layout code. */
+/* Return word 1 of the 3-word record `index` in the glyph-index table lbl_802FC2A8 (getGlyphRecordWord2 returns word 2); used by the text layout code. */
 s32 fn_8000DFA8(s32 index) {
     return lbl_802FC2A8[index * 3 + 1];
 }
 
 /* Return the third word (offset +8) of the 12-byte attribute record for
  * `index` in the lbl_802FC2A8 lookup table. */
-s32 fn_8000DFC0(s32 index) {
+s32 getGlyphRecordWord2(s32 index) {
     return lbl_802FC2A8[index * 3 + 2];
 }
 
@@ -2472,7 +2472,7 @@ int __repair_literal;
     extern f32 getScreenLayoutTop(void);
     extern f32 getLayoutRegionTop(s32);
     extern s32 fn_8000DFA8(s32);
-    extern s32 fn_8000DFC0(s32);
+    extern s32 getGlyphRecordWord2(s32);
     extern f32 getPictureHeight(s32, s32);
     extern f32 getPictureWidth(s32, s32);
     extern f32 fn_80011EC8(s32);
@@ -2505,7 +2505,7 @@ __repair_literal = 1;
     entry = base + 8;
     for (i = 0; i < *(s32 *)(base + 0x288); entry += 0x40, i++) {
         a = fn_8000DFA8(*(s32 *)(entry + 0x38));
-        b = fn_8000DFC0(*(s32 *)(entry + 0x38));
+        b = getGlyphRecordWord2(*(s32 *)(entry + 0x38));
         aWidth = getPictureWidth(gHudList0, a) + inset;
         h = getPictureHeight(gHudList0, a);
         x = (width + aWidth - lbl_8056028C) * *(f32 *)(entry + 0x3c) + lbl_8056028C - aWidth;
@@ -2567,7 +2567,7 @@ __repair_literal = 1;
 }
 
 extern s32 fn_8000DFA8(s32);
-extern s32 fn_8000DFC0(s32);
+extern s32 getGlyphRecordWord2(s32);
 extern s32 hudTextColorForIndex(s32);
 extern s32 hudBarColorForPercent(s32);
 extern f32 fn_80011DEC(s32);
@@ -2606,7 +2606,7 @@ void fn_8000E874(s32 arg0) {
     for (i = 0; i < *(s32 *)(end + 0x288); entry += 0x40, i++) {
         f32 x1, x2;
         a = fn_8000DFA8(*(s32 *)(entry + 0x38));
-        b = fn_8000DFC0(*(s32 *)(entry + 0x38));
+        b = getGlyphRecordWord2(*(s32 *)(entry + 0x38));
         aWidth = getPictureWidth(gHudList1, a) + inset;
         h = getPictureHeight(gHudList1, a);
         x = 5.0f + (f32)sScreenWidth;
@@ -2672,7 +2672,7 @@ void fn_8000E874(s32 arg0) {
         y -= h - 1.0f;
     }
     a = fn_8000DFA8(0);
-    b = fn_8000DFC0(0);
+    b = getGlyphRecordWord2(0);
     getPictureWidth(gHudList1, a);
     getPictureWidth(gHudList1, b);
     getPictureHeight(gHudList1, a);
