@@ -3254,9 +3254,9 @@ f32 fn_80164CD4(void) {
 }
 
 #pragma cplusplus on
-extern "C" void setEmptyTitleAttr(void *arg0) {
+/* Set the "title" attribute to the empty default string on the interface object held at +4. */ extern "C" void setEmptyTitleAttr(void *owner) {
     /* Invoke virtual method f4 (vtable slot 0x18) on the interface object held at +4, passing "title" and the empty string. */
-    Obj_80164CDC *obj = *(Obj_80164CDC **)((char *)arg0 + 4);
+    Obj_80164CDC *obj = *(Obj_80164CDC **)((char *)owner + 4);
     obj->f4(&sTitleAttrKey, &sNoAttrDefault);
 }
 #pragma cplusplus off
