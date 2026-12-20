@@ -1,4 +1,4 @@
-extern int lbl_8055F7A4;
+extern int gShadowListenerCount;
 extern void *lbl_8055F7A8;
 extern int lbl_8055F7AC;
 extern const char lbl_803493F8[];
@@ -57,7 +57,7 @@ void initStaticShadows(void) {
     s_shadowVolumeTint = (void *)0x50000000;
 }
 
-#define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
+#define gListenerCount gShadowListenerCount /* number of registered shadow listeners */
 /* Shut down the static-shadow module: release its shadows and clear the listener count. */ void teardownStaticShadows(void) {
     /* Shut down the static-shadow module: release its shadows and clear the listener count. */
     destroyStaticShadows();
@@ -112,7 +112,7 @@ void setShadowVolumeHandle(void* shadowVolumeHandle) {
     
 void clearShadowListeners(void) {
     /* Clear the shadow-listener list by resetting the registered-listener count to zero. */
-#define gListenerCount lbl_8055F7A4
+#define gListenerCount gShadowListenerCount
     gListenerCount = 0;
 #undef gListenerCount
 }
@@ -131,7 +131,7 @@ extern "C" void notifySceneListeners(void) {
     };
     int index;
 
-#define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
+#define gListenerCount gShadowListenerCount /* number of registered shadow listeners */
 #define gListenerList  lbl_804B4F10 /* array of registered listener pointers */
     for (index = 0; index < gListenerCount; index++) {
         ShadowListener *listener = ((ShadowListener **)(void *)gListenerList)[index];
@@ -141,7 +141,7 @@ extern "C" void notifySceneListeners(void) {
 #undef gListenerList
 }
 #pragma cplusplus off
-#define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
+#define gListenerCount gShadowListenerCount /* number of registered shadow listeners */
 #define gListenerList  lbl_804B4F10 /* array of registered listener pointers */
 /* Register a shadow listener: append its pointer to the bounded listener list (max 0x40 entries). */
 /* Register a shadow listener: append its pointer to the bounded listener list (max 0x40 entries). */ void addShadowListener(int listener) {
