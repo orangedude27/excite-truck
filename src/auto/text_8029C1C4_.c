@@ -1318,33 +1318,14 @@ extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
 #pragma push
 #pragma scheduling 603
-void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3)
+void fn_8029DF64(void *arg0, int x, int y, float delta)
 {
-  int low = -32768;
-  volatile unsigned int stride;
-  short *data;
-  int index;
-  float val;
-  int cvt;
-  
-  stride = *((int *) (((char *) arg0) + 0xC));
-  data = *((short **) (((char *) arg0) + 4));
-  index = arg1 + (arg2 * stride);
-  val = (lbl_8056469C * arg3) + ((float) data[index]);
-  cvt = (int) val;
-  if (cvt > (-32768))
-  {
-    if (1)
-    {
-    }
-    low = cvt;
-  }
-  cvt = 32767;
-  if (low < 32767)
-  {
-    cvt = low;
-  }
-  data[index] = cvt;
+    int stride = *(int *)((char *)arg0 + 0xC);
+    short *data = *(short **)((char *)arg0 + 0x4);
+    int index = x + y * stride;
+    int value = (int)(data[index] + delta * 32767.0f);
+    int low = (value > -32768) ? value : -32768;
+    data[index] = (short)((low < 32767) ? low : 32767);
 }
 int WaterPool_ContainsPoint(void *arg0, void *arg1)
 {
