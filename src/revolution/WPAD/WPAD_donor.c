@@ -264,6 +264,7 @@ static u8 IsAnalogChanged(s32 lhs, s32 rhs, s32 threshold) {
     return diff > threshold ? TRUE : FALSE;
 }
 
+// Returns TRUE if two WPAD reports differ, applying noise-hysteresis filtering to accel/DPD/extended-analog changes.
 static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
     WPADCB_8011_View* q = (WPADCB_8011_View*)p;
     WPADStatus* pLhsCR = (WPADStatus*)pLhs;
@@ -410,7 +411,7 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
 
                 for (i = 0; i < WPAD_MAX_DPD_OBJECTS; i++) {
                     CALC_ANALOG_NOISE_DPD(IsAnalogChanged(pLhsCR->obj[i].x, pRhsCR->obj[i].x, 2) |
-                                          IsAnalogChanged(pLhsCR->obj[i].y, pRhsCR->obj[i].y, 2));
+                                      IsAnalogChanged(pLhsCR->obj[i].y, pRhsCR->obj[i].y, 2));
                 }
             }
         }
