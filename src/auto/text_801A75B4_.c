@@ -647,7 +647,7 @@ void reenableKeyboardInput(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-float getInputValue(input)
+/* Return the normalized (0..1) value of an input binding: input[0] is the binding type, input[1] selects a 0x64-byte control record in gControllerConfig, input[2] the axis/key/bit within it. */ float getInputValue(input)
 int *input;
 {
     /* Return the normalized (0..1) value of an input binding. input[0] is the
@@ -655,59 +655,59 @@ int *input;
      * and input[2] is the axis/key/bit within it. Analog types read the record's
      * eight floats (clamped to zero or remapped as 0.5*(1 +/- value)); digital
      * types return the 1.0/0.0 constants lbl_8056246C / lbl_80562458. */
-    unsigned char *entry;
-    float *axes;
+    unsigned char *configEntry;
+    float *axisValues;
     float value;
     if (controlExists(input) == 0)
         return lbl_80562458;
-    entry = (unsigned char *)gControllerConfig + input[1] * 0x64;
-    axes = (float *)entry;
+    configEntry = (unsigned char *)gControllerConfig + input[1] * 0x64;
+    axisValues = (float *)configEntry;
     switch (input[0]) {
     case 2: /* analog axis: the record's eight floats, selected by input[2] */
         switch (input[2]) {
-        case 0: value = -axes[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 1: value = axes[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 2: value = -axes[1]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 3: value = axes[1]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 4: value = -axes[3]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 5: value = axes[3]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 6: value = -axes[2]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 7: value = axes[2]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 8: value = -axes[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 9: value = axes[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 10: value = -axes[5]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 11: value = axes[5]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 12: value = -axes[6]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 13: value = axes[6]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 14: value = -axes[7]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 15: value = axes[7]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 16: return lbl_80562468 * (lbl_8056246C - axes[0]);
-        case 17: return lbl_80562468 * (lbl_8056246C - axes[1]);
-        case 18: return lbl_80562468 * (lbl_8056246C - axes[3]);
-        case 19: return lbl_80562468 * (lbl_8056246C - axes[2]);
-        case 20: return lbl_80562468 * (lbl_8056246C - axes[4]);
-        case 21: return lbl_80562468 * (lbl_8056246C - axes[5]);
-        case 22: return lbl_80562468 * (lbl_8056246C - axes[6]);
-        case 23: return lbl_80562468 * (lbl_8056246C - axes[7]);
-        case 24: return lbl_80562468 * (lbl_8056246C + axes[0]);
-        case 25: return lbl_80562468 * (lbl_8056246C + axes[1]);
-        case 26: return lbl_80562468 * (lbl_8056246C + axes[3]);
-        case 27: return lbl_80562468 * (lbl_8056246C + axes[2]);
-        case 28: return lbl_80562468 * (lbl_8056246C + axes[4]);
-        case 29: return lbl_80562468 * (lbl_8056246C + axes[5]);
-        case 30: return lbl_80562468 * (lbl_8056246C + axes[6]);
-        case 31: return lbl_80562468 * (lbl_8056246C + axes[7]);
+        case 0: value = -axisValues[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 1: value = axisValues[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 2: value = -axisValues[1]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 3: value = axisValues[1]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 4: value = -axisValues[3]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 5: value = axisValues[3]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 6: value = -axisValues[2]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 7: value = axisValues[2]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 8: value = -axisValues[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 9: value = axisValues[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 10: value = -axisValues[5]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 11: value = axisValues[5]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 12: value = -axisValues[6]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 13: value = axisValues[6]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 14: value = -axisValues[7]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 15: value = axisValues[7]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 16: return lbl_80562468 * (lbl_8056246C - axisValues[0]);
+        case 17: return lbl_80562468 * (lbl_8056246C - axisValues[1]);
+        case 18: return lbl_80562468 * (lbl_8056246C - axisValues[3]);
+        case 19: return lbl_80562468 * (lbl_8056246C - axisValues[2]);
+        case 20: return lbl_80562468 * (lbl_8056246C - axisValues[4]);
+        case 21: return lbl_80562468 * (lbl_8056246C - axisValues[5]);
+        case 22: return lbl_80562468 * (lbl_8056246C - axisValues[6]);
+        case 23: return lbl_80562468 * (lbl_8056246C - axisValues[7]);
+        case 24: return lbl_80562468 * (lbl_8056246C + axisValues[0]);
+        case 25: return lbl_80562468 * (lbl_8056246C + axisValues[1]);
+        case 26: return lbl_80562468 * (lbl_8056246C + axisValues[3]);
+        case 27: return lbl_80562468 * (lbl_8056246C + axisValues[2]);
+        case 28: return lbl_80562468 * (lbl_8056246C + axisValues[4]);
+        case 29: return lbl_80562468 * (lbl_8056246C + axisValues[5]);
+        case 30: return lbl_80562468 * (lbl_8056246C + axisValues[6]);
+        case 31: return lbl_80562468 * (lbl_8056246C + axisValues[7]);
         }
         break;
     case 3: /* per-axis button flag bytes at +0x20 */
         if (input[2] >= 0 && (unsigned int)input[2] < 0x20) {
-            if ((entry + input[2])[0x20] != 0)
+            if ((configEntry + input[2])[0x20] != 0)
                 return lbl_8056246C;
             return lbl_80562458;
         }
         break;
     case 4: /* button bitmask word at +0x40 */
-        if (*(int *)(entry + 0x40) & input[2])
+        if (*(int *)(configEntry + 0x40) & input[2])
             return lbl_8056246C;
         return lbl_80562458;
     case 5: /* two special analog values held in sPointerState */
