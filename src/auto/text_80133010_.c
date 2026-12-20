@@ -116,7 +116,7 @@ extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
 extern int setFloatOption(int, int, float);
 extern const char strTooManyCallbacks[];
-int fn_80133010(void) {
+int optionsTableAllocated(void) {
     /* Return nonzero once the options table (optionsTable) has been allocated. */
     int tablePtr = optionsTable;
     unsigned int nonzeroBits = (unsigned int)(-tablePtr) | (unsigned int)tablePtr;

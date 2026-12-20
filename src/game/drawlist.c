@@ -149,7 +149,7 @@ void fn_802C82C0(void) {
 }
 
 #pragma cplusplus on
-extern "C" int fn_80133010(void);
+extern "C" int optionsTableAllocated(void);
 /* Set the mr renderer display mode (normal/widescreen/letterbox), forcing widescreen when the locale or console aspect ratio requires it; update mode flags, screen scale and log. */ extern "C" void setDisplayMode(int requestedMode) {
 #define DISPLAY_TYPE_KEY lbl_8034B498
 #define LOG_NORMAL_MODE  lbl_8034B4A8
@@ -172,7 +172,7 @@ extern "C" int fn_80133010(void);
     int mode = requestedMode;
     if (fn_80019B9C() != 0 || ConfigGetAspectRatio() == DISPLAY_MODE_WIDESCREEN) mode = DISPLAY_MODE_WIDESCREEN;
     sDisplayType = (void *)mode;
-    if (fn_80133010() != 0) setIntOption(1, DISPLAY_TYPE_KEY, (int)sDisplayType);
+    if (optionsTableAllocated() != 0) setIntOption(1, DISPLAY_TYPE_KEY, (int)sDisplayType);
     sWidescreenMode = 0;
     sScaleX = SCALE_NORMAL;
     sScaleY = SCALE_NORMAL;
@@ -248,13 +248,13 @@ void DrawList_init(void) {
     ((void (*)(void))applyNullTransformRecord)();
     setDisplayMode(0);
     setCachedCullMode(0);
-    if (fn_80133010() != 0) {
+    if (optionsTableAllocated() != 0) {
         LoadIntOptionValue(1, lbl_8034B498, (int *)&lbl_8055FC90);
         sDrawlistCallbackId = registerReloadCallback((int)&lbl_8055D02C, (int)fn_802C82C0);
     }
 }
 #pragma pop
-extern int fn_80133010(void);
+extern int optionsTableAllocated(void);
 extern void releaseCallbackSlot(int, void (*)(void));
 extern void mrModelEnd(void);
 extern int sDrawlistCallbackId;
@@ -262,7 +262,7 @@ extern int blendVertexOrientation(void *, int, int, float, float, float, float, 
 extern int fn_801E7894(int);
 void DrawList_UnregisterCallbackAndShutdown(void) {
     /* Unregister the "mr" drawlist callback (fn_802C82C0) while the options table is active, invalidate its id, then shut down drawlists via mrModelEnd. */
-    if (fn_80133010() != 0) {
+    if (optionsTableAllocated() != 0) {
         releaseCallbackSlot(sDrawlistCallbackId, fn_802C82C0);
         sDrawlistCallbackId = -1;
     }
