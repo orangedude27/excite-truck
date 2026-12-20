@@ -10590,7 +10590,7 @@ extern "C" void MRModel_ReleaseModel(s32);
 }
 
 /* Disable a UI widget by clearing its enabled flag byte at +0x244
-   (the mirror of enableWidgetAndRunUpdate). */
+   (the mirror of enableWidgetAndRunUpdate, without running its update). */
 extern "C" void clearWidgetEnabledFlag0x244(void *widget) {
     *(u8 *)((u8 *)widget + 0x244) = 0;
 }
