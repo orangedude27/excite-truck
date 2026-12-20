@@ -856,7 +856,7 @@ extern void* lbl_8055BEB0;
 extern s32 cachedWindowMenuIndex;
 #define gSelectedMenuIndex lbl_8055BEB0 /* active UI window's menu index; mirrors cacheMenuSelectIndex */
 /* Store the active UI window's menu index as the global menu selection (mirrors cacheMenuSelectIndex's gSelectedMenuItem). */
-void cacheMenuSelectIndexAlt(void) {
+/* Cache the active UI window's menu index into the alternate selection global (mirrors cacheMenuSelectIndex). */ void cacheMenuSelectIndexAlt(void) {
     gSelectedMenuIndex = (void*)getActiveWindowMenuIndex();
 }
 
