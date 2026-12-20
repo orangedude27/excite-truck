@@ -3919,7 +3919,7 @@ extern "C" s32 fn_80142D34(void) {
 }
 
 /* Returns a pointer to the indexed item record in the table at owner+0xB8. */
-extern "C" u8 *getItemRecord(void *owner, s32 index) { return *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE; }
+/* Return a pointer to the indexed item record in the table at owner+0xB8. */ extern "C" u8 *getItemRecord(void *owner, s32 index) { return *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE; }
 
 #pragma use_lmw_stmw off
 extern "C" void fn_80142D4C(void *arg0)
