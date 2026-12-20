@@ -343,8 +343,8 @@ extern float s_floatEpsilon;
 extern float lbl_80562CB0, lbl_80562CB4, lbl_80562CB8, lbl_80562CBC, lbl_80562CC0, lbl_80562CC4;
 extern int randomInt(int, int);
 extern float randFloatInRange(int, float, float);
-/* Request an immediate weather change: stepWeatherSounds clears this flag on its next
- * update and picks a new weather mode without waiting for the usual conditions. */
+/* Ask for an immediate weather change: the weather step clears gForceWeather on its
+   next update and picks a new weather mode without waiting for the usual conditions. */
 void forceWeatherRefresh(void) {
     gForceWeather = 1;
 }
