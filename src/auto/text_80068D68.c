@@ -466,7 +466,7 @@ extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
 extern void fn_80071508(u8);
 extern void stopProtocolTimer(void *, s32, void *);
-extern u8 fn_80089E20(u8);
+extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char lbl_80315700[];
@@ -2374,7 +2374,7 @@ s32 fn_8006A460(s32 arg0) {
     debugPrint(lbl_80313464);
     bteInitStack();
     fn_80071508(lbl_8055DC34);
-    fn_80089E20(lbl_8055DC34);
+    setL2capTraceLevel(lbl_8055DC34);
     setBteTraceLevel(lbl_8055DC34);
     debugPrint(lbl_8031347C);
     SCInit();
@@ -18938,7 +18938,7 @@ extern char lbl_8031801C[];
 extern char lbl_80318040[];
 extern char lbl_8031806C[];
 extern char lbl_80318090[];
-u8 fn_80089E20(u8 level) {
+u8 setL2capTraceLevel(u8 level) {
 #define L2CAP_TRACE_LEVEL_QUERY 0xFF /* 0xFF means "read without changing" */
     /* Set the L2CAP trace level in l2cb, or read it unchanged for the query value. */
     if (level != L2CAP_TRACE_LEVEL_QUERY) l2cb_trace_level = level;

@@ -466,7 +466,7 @@ extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
 extern void fn_80071508(u8);
 extern void stopProtocolTimer(void *, s32, void *);
-extern u8 fn_80089E20(u8);
+extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char lbl_80315700[];
