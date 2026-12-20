@@ -950,9 +950,9 @@ int getObjectRecordEntry(int *basePtr, int index) {
     return *basePtr + (index * 0x10);
 }
 
-/* Indexed accessor: returns the stored base advanced by 128 per step (slot-group stride). */
-/* Return the stored base address advanced by one 128-byte slot-group step. */ int getSlotGroupBase(int *baseAddr, int groupIndex) {
-    return *baseAddr + (groupIndex << 7);
+/* Return the address of one 128-byte slot-group record within the slot-group table at *tableBase. */
+int getSlotGroupBase(int *tableBase, int groupIndex) {
+    return *tableBase + (groupIndex << 7);
 }
 
 
