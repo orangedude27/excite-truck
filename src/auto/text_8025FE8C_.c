@@ -531,7 +531,7 @@ extern s32 fn_80261A08(s32 *, s32);
 extern void fn_802619E8(void *, s32, s32);
 extern void fn_80261980(void *, s32, s32, s32);
 extern void setDbgMenuCallbackItem(void *, s32);
-extern void fn_80261A7C(void *, s32);
+extern void addDebugMenuItemCallback(void *, s32);
 extern void fn_80261AE8(s32 *, s32);
 extern void fn_80261AF0(s32 *, s32);
 extern void Selector_buildWidgetLists(s32 *);
@@ -621,7 +621,7 @@ extern "C" void fn_80260954(s32 arg0) {
           }
       
           fn_80261AE8(&sp8, frame.header[4]);
-          fn_80261A7C(&frame.objects[0], (s32)selectorHideAllWindowGroups);
+          addDebugMenuItemCallback(&frame.objects[0], (s32)selectorHideAllWindowGroups);
           setDbgMenuCallbackItem(&frame.objects[1], (s32)selectChallengeOption);
       
           value = *(s32 *)(u32)fn_80261A08(frame.bufB, 0);
@@ -1272,7 +1272,7 @@ typedef struct DbgMenuItem {
     *(signed char*)&sChallengeSelectActive = (selectedIndex - 2) == 0;
 }
 
-void fn_80261A7C(void *arg0, s32 arg1) {
+void addDebugMenuItemCallback(void *arg0, s32 arg1) {
     /* Set up a debug-menu item that invokes `arg1` when selected (kind 8). */
     DbgMenuItem *item = (DbgMenuItem *)arg0;
     item->data = (void *)arg1;
