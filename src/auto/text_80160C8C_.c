@@ -1184,7 +1184,7 @@ void updateContestSubTaskTipsCamera(void) {
     }
 }
 
-s32 isChallengeTaskActive(void) {
+/* Returns nonzero while a challenge sub-task is active (sCurrentContestEntry non-null). */ s32 isChallengeTaskActive(void) {
     // Nonzero while a challenge sub-task is active; sCurrentContestEntry holds its pointer.
     return sCurrentContestEntry != 0;
 }
