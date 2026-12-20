@@ -7732,97 +7732,93 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
 struct Fn800C0B68Context { u8 pad[0xC]; u32 bitIndex; s32 limit; };
 extern "C" s32 readBitsMSBFirst(const u8 *, s32, u32 *);
 #pragma unroll 1
-extern "C" void decodeTernaryQuad(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6)
+extern "C" void decodeTernaryQuad(Fn800C0B68Context *ctx, s32 countLimit, s32 bitData, s16 *out, s32 outIndex, s32 reportOverrun, s16 *overrunIndex)
 {
-  s16 var_r0;
-  s16 var_r3;
-  s16 var_r4;
-  s16 var_r5;
-  s32 temp_r3;
-  u32 temp_r5;
-  u32 temp_r8;
-  u32 temp_r8_2;
-  u32 temp_r8_3;
-  u32 temp_r8_4;
-  u32 temp_r0;
-  u32 var_ctr;
-  u32 var_ctr_2;
-  u32 var_r3_2;
+  s16 value0;
+  s16 value1;
+  s16 value2;
+  s16 value3;
+  s32 presence;
+  u32 inverted;
+  u32 bitPos;
+  u32 bitPos2;
+  u32 bitPos3;
+  u32 bitPos4;
   s32 shift;
-  s16 *var_r5_2;
-  s16 *var_r31 = arg3 + arg4;
-  var_r4 = 0;
-  for (; arg4 < arg1; var_r31 += 4, arg4 += 4)
+  s16 *writePtr;
+  s16 *outPtr = out + outIndex;
+  value2 = 0;
+  for (; outIndex < countLimit; outPtr += 4, outIndex += 4)
   {
-  temp_r3 = readBitsMSBFirst((const u8 *) arg2, 4, &arg0->bitIndex);
+  presence = readBitsMSBFirst((const u8 *) bitData, 4, &ctx->bitIndex);
 
-  temp_r5 = ~(temp_r3 | temp_r3);
-  var_r0 = (s16) ((temp_r5 >> 3U) & 1);
-  var_r3 = (s16) ((temp_r5 >> 2U) & 1);
-  var_r4 = (s16) ((temp_r5 >> 1U) & 1);
-  var_r5 = (s16) (temp_r5 & 1);
-  if (var_r0 != 0)
+  inverted = ~(presence | presence);
+  value0 = (s16) ((inverted >> 3U) & 1);
+  value1 = (s16) ((inverted >> 2U) & 1);
+  value2 = (s16) ((inverted >> 1U) & 1);
+  value3 = (s16) (inverted & 1);
+  if (value0 != 0)
   {
-    temp_r8 = arg0->bitIndex;
-    arg0->bitIndex = temp_r8 + 1;
-    shift = 8 - (temp_r8 & 7);
+    bitPos = ctx->bitIndex;
+    ctx->bitIndex = bitPos + 1;
+    shift = 8 - (bitPos & 7);
     shift -= 1;
-    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    if ((((s32) (*(((const u8 *) bitData) + ((bitPos >> 3U) & 0x1FFF)))) >> shift) & 1)
     {
-      var_r0 = -var_r0;
+      value0 = -value0;
     }
   }
-  if (var_r3 != 0)
+  if (value1 != 0)
   {
-    temp_r8_2 = arg0->bitIndex;
-    arg0->bitIndex = temp_r8_2 + 1;
-    shift = 8 - (temp_r8_2 & 7);
+    bitPos2 = ctx->bitIndex;
+    ctx->bitIndex = bitPos2 + 1;
+    shift = 8 - (bitPos2 & 7);
     shift -= 1;
-    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8_2 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    if ((((s32) (*(((const u8 *) bitData) + ((bitPos2 >> 3U) & 0x1FFF)))) >> shift) & 1)
     {
-      var_r3 = -var_r3;
+      value1 = -value1;
     }
   }
-  if (var_r4 != 0)
+  if (value2 != 0)
   {
-    temp_r8_3 = arg0->bitIndex;
-    arg0->bitIndex = temp_r8_3 + 1;
-    shift = 8 - (temp_r8_3 & 7);
+    bitPos3 = ctx->bitIndex;
+    ctx->bitIndex = bitPos3 + 1;
+    shift = 8 - (bitPos3 & 7);
     shift -= 1;
-    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8_3 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    if ((((s32) (*(((const u8 *) bitData) + ((bitPos3 >> 3U) & 0x1FFF)))) >> shift) & 1)
     {
-      var_r4 = -var_r4;
+      value2 = -value2;
     }
   }
-  if (var_r5 != 0)
+  if (value3 != 0)
   {
-    temp_r8_4 = arg0->bitIndex;
-    arg0->bitIndex = temp_r8_4 + 1;
-    shift = 8 - (temp_r8_4 & 7);
+    bitPos4 = ctx->bitIndex;
+    ctx->bitIndex = bitPos4 + 1;
+    shift = 8 - (bitPos4 & 7);
     shift -= 1;
-    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8_4 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    if ((((s32) (*(((const u8 *) bitData) + ((bitPos4 >> 3U) & 0x1FFF)))) >> shift) & 1)
     {
-      var_r5 = -var_r5;
+      value3 = -value3;
     }
   }
-  var_r31[0] = var_r0;
-  var_r31[1] = var_r3;
-  var_r31[2] = var_r4;
-  var_r31[3] = var_r5;
-  if (((s32) arg0->bitIndex) > arg0->limit)
+  outPtr[0] = value0;
+  outPtr[1] = value1;
+  outPtr[2] = value2;
+  outPtr[3] = value3;
+  if (((s32) ctx->bitIndex) > ctx->limit)
   {
-    if ((arg5 == 1) && ((*arg6) == 0))
+    if ((reportOverrun == 1) && ((*overrunIndex) == 0))
     {
-      *arg6 = (s16) arg4;
+      *overrunIndex = (s16) outIndex;
     }
-    var_r5_2 = arg3 + arg4;
-    for (; arg4 < arg1; arg4 += 4)
+    writePtr = out + outIndex;
+    for (; outIndex < countLimit; outIndex += 4)
     {
-      var_r5_2[0] = 0;
-      var_r5_2[1] = 0;
-      var_r5_2[2] = 0;
-      var_r5_2[3] = 0;
-      var_r5_2 += 4;
+      writePtr[0] = 0;
+      writePtr[1] = 0;
+      writePtr[2] = 0;
+      writePtr[3] = 0;
+      writePtr += 4;
     }
     return;
   }
