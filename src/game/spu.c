@@ -422,7 +422,7 @@ void Spu_Init(void) {
     extern void DCInvalidateRange(void *, unsigned int);
     extern void TRKPostEvent(int);
     extern void TRKMessageSend(void);
-    extern void fn_80031C6C(int);
+    extern void TRKSetCCMode(int);
     extern int TRKInitializeMessageBuffers(int, int, int);
     extern void AXSetVoiceState(int, int);
     extern void spuSetVoiceType(int, int);
@@ -453,7 +453,7 @@ void Spu_Init(void) {
     ((void (*)(char *, ...))Abend_Log)(sAramBaseFmt, gAramPos, gAramSize, (unsigned int)gAramSize >> 10);
     TRKPostEvent(0);
     TRKMessageSend();
-    fn_80031C6C(0);
+    TRKSetCCMode(0);
     gSpuSamples = operatorNewArray((void *)SPU_SAMPLE_POOL, sSpuSampleName);
     gSpuChannels = (unsigned char *)operatorNewArray((void *)SPU_CHANNEL_POOL, sSpuChannelName);
     gSoundSlotTable = (int *)operatorNewArray((void *)SPU_CACHE_POOL, sSpuCacheName);
@@ -1072,7 +1072,7 @@ void voiceMixerUpdate(void) {
     extern int lbl_804FC658[];
     extern void AXSetVoiceState(int, int);
     extern int OSRestoreInterrupts(int);
-    extern void fn_80031C6C(int);
+    extern void TRKSetCCMode(int);
     extern void SetVoiceMixMode(void *, int);
     extern void spuSetVoiceType(int, int);
     extern void axUpdateVoiceParams(void *, void *);
@@ -1118,10 +1118,10 @@ void voiceMixerUpdate(void) {
             switch ((int)lbl_8055FF8C) {
             case 0:
             case 1:
-                fn_80031C6C(0);
+                TRKSetCCMode(0);
                 break;
             case 2:
-                fn_80031C6C(2);
+                TRKSetCCMode(2);
                 break;
             default:
                 ((void (*)(char *, ...))Abend_Panic)(msg + 0x3E0);

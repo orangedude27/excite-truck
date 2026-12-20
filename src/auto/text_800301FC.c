@@ -561,10 +561,8 @@ void TRKGetInput(void) {
     extern s32 lbl_8055D6F8;
     extern s32 lbl_8055D6F4;
     extern s32 lbl_8055D6F0;
-    u32 *a = (u32 *)lbl_8035BFA0;
-    u32 *b = a + 0x360;
-    u32 *c = a + 0x6C0;
     int i;
+    u32 (*buf)[0x360] = (u32 (*)[0x360])lbl_8035BFA0;
 
     lbl_8055D728 = 0;
     lbl_8055D724 = 0;
@@ -577,9 +575,9 @@ void TRKGetInput(void) {
     lbl_8055D6F0 = 2;
 
     for (i = 0; i < 0x120; i++) {
-        *a++ = 0;
-        *b++ = 0;
-        *c++ = 0;
+        ((u32 *)lbl_8035BFA0)[i] = 0;
+        ((u32 *)(lbl_8035BFA0 + 0x1B00))[i] = 0;
+        ((u32 *)(lbl_8035BFA0 + 0xD80))[i] = 0;
     }
 }
 #pragma pop
@@ -719,8 +717,8 @@ void InitMetroTRKCommTable(void)
   void *e[3];
   struct TRKBases
   {
-    u8 *b1;
     u8 *b0;
+    u8 *b1;
     u8 *b2;
   };
   struct TRKBases bs;
@@ -770,7 +768,7 @@ void InitMetroTRKCommTable(void)
     u8 *b1 = base + 0xD80;
     if (((u32) lbl_8055D740) == 2)
     {
-      s32 o = lbl_8055D6F0 * 0x480;
+      s32 o = ((lbl_8055D6F0 * 9) << 7);
       u8 *p = b1 + o;
       u8 *q = b2 + o;
       b[0] = p;
@@ -1203,7 +1201,7 @@ void CircleBufferWriteBytes(void) {
 }
 
 extern void *lbl_8055D740;
-void fn_80031C6C(void* mode) {
+void TRKSetCCMode(void* mode) {
     /* Set the MetroTRK communication-channel mode global (ccMode). */
     lbl_8055D740 = mode;
 }
@@ -1627,8 +1625,8 @@ extern u8 lbl_8035EE60[];
 extern void DCInvalidateRange(void *, u32);
 #pragma opt_common_subs off
 s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
-    s32 index;
     s32 count;
+    s32 index;
     s32 i;
     count = AXRmtDspPtr - 0x24;
     if (count < 0) count += AXRmtBuffLen;
@@ -1637,9 +1635,9 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
     if (arg2 > count) {
         count = arg2;
     }
-    index = AXRmtCpuPtr;
+    index = *(volatile s32 *)&AXRmtCpuPtr;
     for (i = count; i > 0; i--) {
-        *arg1++ = *(s16 *)(lbl_8035EE60 + arg0 * 0x168 + index * 2);
+        *arg1++ = ((s16 *)(lbl_8035EE60 + arg0 * 0x168))[index];
         index++;
         if (index >= AXRmtBuffLen) index = 0;
     }

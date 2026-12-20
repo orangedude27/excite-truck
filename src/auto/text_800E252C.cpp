@@ -1189,7 +1189,7 @@ extern "C" void UnregisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3sn
     OSRestoreInterrupts(interruptLevel);
 }
 
-extern "C" void fn_80031C6C(int);
+extern "C" void TRKSetCCMode(int);
 #pragma use_lmw_stmw off
 extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10OutputMode(void *self, int mode)
 {
@@ -1201,19 +1201,19 @@ extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10Out
   switch (mode)
   {
     case 0:
-      fn_80031C6C(0);
+      TRKSetCCMode(0);
       break;
 
     case 1:
-      fn_80031C6C(1);
+      TRKSetCCMode(1);
       break;
 
     case 2:
-      fn_80031C6C(2);
+      TRKSetCCMode(2);
       break;
 
     case 3:
-      fn_80031C6C(0);
+      TRKSetCCMode(0);
       break;
 
   }
