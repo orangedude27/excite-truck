@@ -1546,7 +1546,7 @@ read_rest:
     }
 }
 #pragma pop
-// Drop one reference to a loaded resource object; no callback when it is freed.
+// Drop one reference to a loaded resource object, with no release callback.
 extern "C" void releaseResource(void *resource) {
     releaseResourceRef(resource, 0, 0);
 }
