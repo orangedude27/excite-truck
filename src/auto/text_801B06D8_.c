@@ -2156,7 +2156,7 @@ extern void fn_801B196C(s32, s32);
 #pragma dont_inline reset
 /* Run one processing pass over the 0x80-byte AI-truck (deity) slot at
    `slotIndex` in the slot table based at sDeitySlotTable. */
-void Deity_setupPcarSlot(s32 slotIndex) {
+/* Run the PCAR slot-setup pass (fn_801B196C) on the 0x80-byte deity (AI truck) slot slotIndex of sDeitySlotTable. */ void Deity_setupPcarSlot(s32 slotIndex) {
     fn_801B196C((s32)((u8 *)sDeitySlotTable + (slotIndex << 7)), (s32)sDeitySlotTable);
 }
 
