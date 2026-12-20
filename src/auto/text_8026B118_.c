@@ -337,7 +337,7 @@ int requestJumpCamCameraMode(int slotIndex, int objectIndex) {
     return 0;
 }
 
-unsigned char fn_8026B7B4(int slotIndex) {
+unsigned char isJumpCamSlotActive(int slotIndex) {
     // Nonzero if this slot's per-frame state record has its 'on' (active) flag set.
     return jumpCamSlotStates[slotIndex * 0x10];
 }
