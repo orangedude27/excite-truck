@@ -796,7 +796,7 @@ struct MasterList {
 #pragma pop
 extern void mrRelocatePointer(s32 *value, s32 delta);
 extern void mrRelocateEntryPtr(s32 *value, s32 delta);
-extern void fn_802C6AFC(s32 *value, s32 delta);
+extern void mrRelocateEntryPtrNullSafe(s32 *value, s32 delta);
 extern void drLoadSurface(unsigned char *arg0, s32 arg1, s32 arg2);
 static inline void mr_swap4(unsigned char *q) {
     unsigned char t = q[0]; q[0] = q[3]; q[3] = t;
@@ -1003,7 +1003,7 @@ void mrModelFixupResource(void *arg0, int arg1)
     SW4(e, 0xC);
     mrRelocateEntryPtr((s32 *) (e + 0xC), (s32) arg0);
     drLoadSurface(*((unsigned char **) (e + 0xC)), (s32) arg0, arg1);
-    fn_802C6AFC((s32 *) (e + 8), (s32) arg0);
+    mrRelocateEntryPtrNullSafe((s32 *) (e + 8), (s32) arg0);
     i++;
   }
 
@@ -1106,7 +1106,7 @@ void mrModelFixupResource(void *arg0, int arg1)
     unsigned char *r = (unsigned char *) ((*((u32 *) (p + 0xC))) + (j * 4));
     unsigned char *q;
     SW4(r, 0);
-    fn_802C6AFC((s32 *) r, (s32) arg0);
+    mrRelocateEntryPtrNullSafe((s32 *) r, (s32) arg0);
     q = *((unsigned char **) r);
     SW4(q, 0);
     SW4(q, 4);
@@ -1163,7 +1163,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
     }
 }
 
-/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void fn_802C6AFC(s32 *value, s32 delta) {
+/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocateEntryPtrNullSafe(s32 *value, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
     s32 ptr = *value;
     if (ptr != 0) {
