@@ -702,7 +702,7 @@ void fn_801B8A10(void* context, int id, int eventId) {
 }
 
 #pragma cplusplus on
-extern "C" int callSlot1CIfArenaEventActive(void *obj) {
+/* While the arena event is active (arenaEventActive), call obj's virtual slot 0x1C and return its result; otherwise return 0. */ extern "C" int callSlot1CIfArenaEventActive(void *obj) {
     /* While the arena-event master is active (arenaEventActive), forward to obj's
        virtual slot 0x1C and return its answer; otherwise return 0. */
     struct ZoneTarget {
