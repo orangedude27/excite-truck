@@ -222,14 +222,14 @@ static inline float eval_spline(const float *p, int stride, float t, float *out_
     float p3 = p[stride * 3];
     float dp21 = p2 - p1;
     float dp31 = p3 - p1;
-    float m0 = 0.5f * dp20;
-    float m1 = 0.5f * dp31;
-    float a = (m0 + m1) - 2.0f * dp21;
-    float b = (3.0f * dp21 - 2.0f * m0) - m1;
+    float m0 = lbl_80562B64 * dp20;
+    float m1 = lbl_80562B64 * dp31;
+    float a = (m0 + m1) - lbl_80562B68 * dp21;
+    float b = (lbl_80562B6C * dp21 - lbl_80562B68 * m0) - m1;
     float t2 = t * t;
     float t3 = t2 * t;
     if (out_deriv != 0) {
-        *out_deriv = (3.0f * a * t2 + 2.0f * b * t) + m0;
+        *out_deriv = (lbl_80562B6C * a * t2 + lbl_80562B68 * b * t) + m0;
     }
     return (a * t3 + b * t2) + m0 * t + p1;
 }
