@@ -2390,7 +2390,7 @@ void fn_801C80BC(void) {
 }
 
 // Debug-menu item (id 0x17) of the AI-think interlude submenu: select mode 2, mark the text field in use, and reset the menu action to idle.
-void fn_801C80C8(void) {
+void selectInterludeMode2(void) {
     sTextFieldFlag = 1;
     sMenuAction = menu_action_idle;
     sInterludeMode = 2;
@@ -2977,7 +2977,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x60, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x60)) = items;
   items[0].name = (void *) (base + 0x86c);
-  items[0].callback = (void *) fn_801C80C8;
+  items[0].callback = (void *) selectInterludeMode2;
   items[0].id = 0x17;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
