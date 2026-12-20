@@ -873,11 +873,11 @@ void resetStatHandler(void *object) {
 }
 #pragma scheduling on
 
-void setSoundObjectVolume(void *object, f32 value) {
+/* Set a SoundObject's primary volume (float at +0x08), queuing it via the changed flag at +0x4D only when it differs. */ void setSoundObjectVolume(void *sndObj, f32 volume) {
     /* Set this object's float field at +8 to value, flagging +0x4D when it changes. */
-    if (value != *(f32 *)((u8 *)object + 8)) {
-        *(f32 *)((u8 *)object + 8) = value;
-        *(u8 *)((u8 *)object + 0x4D) = 1;
+    if (volume != *(f32 *)((u8 *)sndObj + 8)) {
+        *(f32 *)((u8 *)sndObj + 8) = volume;
+        *(u8 *)((u8 *)sndObj + 0x4D) = 1;
     }
 }
 
