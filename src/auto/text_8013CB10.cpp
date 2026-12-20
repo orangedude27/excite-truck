@@ -1806,7 +1806,7 @@ if ((u32)v < 2) goto __repair_rows;
 }
 #pragma pop
 extern "C" f32 kScreenCenterX;
-extern "C" f32 lbl_80561514;
+extern "C" f32 kScreenCenterY;
 extern "C" void applyEffectTimeline(int);
 extern "C" int showContinueMenu(void);
 extern "C" f32 fn_8013EFB0(f32 value) {
@@ -1815,7 +1815,7 @@ extern "C" f32 fn_8013EFB0(f32 value) {
     return value - kScreenCenterX;
 }
 
-extern f32 lbl_80561514;
+extern f32 kScreenCenterY;
 extern f32 kScreenCenterX;
 extern void applyEffectTimeline(int);
 extern int showContinueMenu(void);
@@ -1829,10 +1829,10 @@ extern f32 lbl_80561498;
 extern f32 lbl_805614FC;
 extern f32 lbl_80561500;
 extern "C" void setFloatField(void *, f32);
-/* Returns lbl_80561514 (240.0f) minus value: the reflected distance fed to the
+/* Returns kScreenCenterY (240.0f) minus value: the reflected distance fed to the
    HUD gauge/text drawing path (the counterpart of fn_8013EFB0's 320.0f offset). */
 #pragma dont_inline on
-extern "C" f32 fn_8013EFBC(f32 value) { return lbl_80561514 - value; }
+extern "C" f32 fn_8013EFBC(f32 value) { return kScreenCenterY - value; }
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
