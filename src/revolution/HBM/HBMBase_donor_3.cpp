@@ -1926,127 +1926,127 @@ namespace homebutton {
         }
     }
 
-    /* Release a left-button press: drop the pane counters it held and start the
-       matching release/out animation when the press had actually been counted. */
-    void HomeButton::startLeftEvent(const char* pName) {
-        int idx;
-        int btnNo = getPaneNo(pName);
+/* Release a left-button press: drop the pane counters it held and start the
+ * matching release/out animation when the press had actually been counted. */
+void HomeButton::startLeftEvent(const char* pName) {
+    int idx;
+    int btnNo = getPaneNo(pName);
 
-        if (0 < mPaneCounter[btnNo]) {
-            if (btnNo == mButtonNum + res::eFuncTouchPane_B_bar_10 || btnNo == mButtonNum + res::eFuncTouchPane_cntrl_00) {
-                mPaneCounter[mButtonNum + res::eFuncTouchPane_B_bar_10]--;
-                mPaneCounter[mButtonNum + res::eFuncTouchPane_cntrl_00]--;
-            } else {
-                mPaneCounter[btnNo]--;
-            }
+    if (0 < mPaneCounter[btnNo]) {
+        if (btnNo == mButtonNum + res::eFuncTouchPane_B_bar_10 || btnNo == mButtonNum + res::eFuncTouchPane_cntrl_00) {
+            mPaneCounter[mButtonNum + res::eFuncTouchPane_B_bar_10]--;
+            mPaneCounter[mButtonNum + res::eFuncTouchPane_cntrl_00]--;
+        } else {
+            mPaneCounter[btnNo]--;
         }
+    }
 
-        if (isActive() && btnNo != -1 && !mPaneCounter[btnNo]) {
-            if (mSequence != SEQ_COMMON && btnNo < mButtonNum) {
-                idx = findAnimator(btnNo, res::eAnim_cntBtn_out);
-                mpAnmController[idx]->play();
-            } else {
-                switch (btnNo - mButtonNum) {
-                    case res::eFuncTouchPane_B_btn_00: {
-                        if (mSequence == SEQ_NORMAL) {
-                            if (isUpBarActive()) {
-                                mpPairGroupAnmController[res::ePairAnm_hmMenu_bar_out]->play();
+    if (isActive() && btnNo != -1 && !mPaneCounter[btnNo]) {
+        if (mSequence != SEQ_COMMON && btnNo < mButtonNum) {
+            idx = findAnimator(btnNo, res::eAnim_cntBtn_out);
+            mpAnmController[idx]->play();
+        } else {
+            switch (btnNo - mButtonNum) {
+                case res::eFuncTouchPane_B_btn_00: {
+                    if (mSequence == SEQ_NORMAL) {
+                        if (isUpBarActive()) {
+                            mpPairGroupAnmController[res::ePairAnm_hmMenu_bar_out]->play();
 
-                                mBar0AnmRevHold = res::ePairAnm_hmMenu_bar_out;
-                                mBar0AnmRev = 0;
-                            } else {
-                                mBar0AnmRev = res::ePairAnm_hmMenu_bar_out;
-                            }
+                            mBar0AnmRevHold = res::ePairAnm_hmMenu_bar_out;
+                            mBar0AnmRev = 0;
+                        } else {
+                            mBar0AnmRev = res::ePairAnm_hmMenu_bar_out;
                         }
-
-                        break;
                     }
-                    case res::eFuncTouchPane_B_bar_10:
-                    case res::eFuncTouchPane_cntrl_00: {
-                        if (mSequence == SEQ_NORMAL) {
-                            idx = findGroupAnimator(res::eGrPane_optn_bar_out, res::eGrAnim_optn_bar_out);
 
-                            if (isDownBarActive()) {
-                                mpGroupAnmController[idx]->play();
-                                mBar1AnmRevHold = idx;
-                                mBar1AnmRev = 0;
-                            } else {
-                                mBar1AnmRev = idx;
-                            }
-                        } else if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optn_bar_out, res::eGrAnim_close_bar_out);
+                    break;
+                }
+                case res::eFuncTouchPane_B_bar_10:
+                case res::eFuncTouchPane_cntrl_00: {
+                    if (mSequence == SEQ_NORMAL) {
+                        idx = findGroupAnimator(res::eGrPane_optn_bar_out, res::eGrAnim_optn_bar_out);
 
-                            if (isDownBarActive()) {
-                                mpGroupAnmController[idx]->play();
-                                mBar1AnmRevHold = idx;
-                                mBar1AnmRev = 0;
-                            } else {
-                                mBar1AnmRev = idx;
-                            }
-                        }
-
-                        break;
-                    }
-                    case res::eFuncTouchPane_B_optnBtn_00: {
-                        if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_00_inOut, res::eGrAnim_optn_btn_out);
+                        if (isDownBarActive()) {
                             mpGroupAnmController[idx]->play();
+                            mBar1AnmRevHold = idx;
+                            mBar1AnmRev = 0;
+                        } else {
+                            mBar1AnmRev = idx;
                         }
+                    } else if (mSequence == SEQ_CONTROL) {
+                        idx = findGroupAnimator(res::eGrPane_optn_bar_out, res::eGrAnim_close_bar_out);
 
-                        break;
-                    }
-                    case res::eFuncTouchPane_B_optnBtn_01: {
-                        if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_01_inOut, res::eGrAnim_optn_btn_out);
+                        if (isDownBarActive()) {
                             mpGroupAnmController[idx]->play();
+                            mBar1AnmRevHold = idx;
+                            mBar1AnmRev = 0;
+                        } else {
+                            mBar1AnmRev = idx;
                         }
-
-                        break;
                     }
-                    case res::eFuncTouchPane_B_optnBtn_10: {
-                        if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_10_inOut, res::eGrAnim_optn_btn_out);
-                            mpGroupAnmController[idx]->play();
-                        }
 
-                        break;
+                    break;
+                }
+                case res::eFuncTouchPane_B_optnBtn_00: {
+                    if (mSequence == SEQ_CONTROL) {
+                        idx = findGroupAnimator(res::eGrPane_optnBtn_00_inOut, res::eGrAnim_optn_btn_out);
+                        mpGroupAnmController[idx]->play();
                     }
-                    case res::eFuncTouchPane_B_optnBtn_11: {
-                        if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_11_inOut, res::eGrAnim_optn_btn_out);
-                            mpGroupAnmController[idx]->play();
-                        }
 
-                        break;
+                    break;
+                }
+                case res::eFuncTouchPane_B_optnBtn_01: {
+                    if (mSequence == SEQ_CONTROL) {
+                        idx = findGroupAnimator(res::eGrPane_optnBtn_01_inOut, res::eGrAnim_optn_btn_out);
+                        mpGroupAnmController[idx]->play();
                     }
-                    case res::eFuncTouchPane_B_optnBtn_20: {
-                        if (mSequence == SEQ_CONTROL) {
-                            idx = findGroupAnimator(res::eGrPane_optnBtn_20_inOut, res::eGrAnim_optn_btn_out);
-                            mpGroupAnmController[idx]->play();
-                        }
 
-                        break;
+                    break;
+                }
+                case res::eFuncTouchPane_B_optnBtn_10: {
+                    if (mSequence == SEQ_CONTROL) {
+                        idx = findGroupAnimator(res::eGrPane_optnBtn_10_inOut, res::eGrAnim_optn_btn_out);
+                        mpGroupAnmController[idx]->play();
                     }
-                    case res::eFuncTouchPane_B_BtnA: {
-                        if (mSequence == SEQ_COMMON) {
-                            idx = findGroupAnimator(res::eGrPane_msgBtn_00_inOut, res::eGrAnim_cmn_msg_btn_out);
-                            mpGroupAnmController[idx]->play();
-                        }
 
-                        break;
+                    break;
+                }
+                case res::eFuncTouchPane_B_optnBtn_11: {
+                    if (mSequence == SEQ_CONTROL) {
+                        idx = findGroupAnimator(res::eGrPane_optnBtn_11_inOut, res::eGrAnim_optn_btn_out);
+                        mpGroupAnmController[idx]->play();
                     }
-                    case res::eFuncTouchPane_B_BtnB: {
-                        if (mSequence == SEQ_COMMON) {
-                            idx = findGroupAnimator(res::eGrPane_msgBtn_01_inOut, res::eGrAnim_cmn_msg_btn_out);
-                            mpGroupAnmController[idx]->play();
-                        }
 
-                        break;
+                    break;
+                }
+                case res::eFuncTouchPane_B_optnBtn_20: {
+                    if (mSequence == SEQ_CONTROL) {
+                        idx = findGroupAnimator(res::eGrPane_optnBtn_20_inOut, res::eGrAnim_optn_btn_out);
+                        mpGroupAnmController[idx]->play();
                     }
+
+                    break;
+                }
+                case res::eFuncTouchPane_B_BtnA: {
+                    if (mSequence == SEQ_COMMON) {
+                        idx = findGroupAnimator(res::eGrPane_msgBtn_00_inOut, res::eGrAnim_cmn_msg_btn_out);
+                        mpGroupAnmController[idx]->play();
+                    }
+
+                    break;
+                }
+                case res::eFuncTouchPane_B_BtnB: {
+                    if (mSequence == SEQ_COMMON) {
+                        idx = findGroupAnimator(res::eGrPane_msgBtn_01_inOut, res::eGrAnim_cmn_msg_btn_out);
+                        mpGroupAnmController[idx]->play();
+                    }
+
+                    break;
                 }
             }
         }
     }
+}
 
     void HomeButton::startTrigEvent(const char* pName) {
         int idx;
