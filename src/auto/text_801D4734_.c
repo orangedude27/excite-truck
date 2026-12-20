@@ -3867,7 +3867,7 @@ extern "C" void updateSurfaceChangeAse(void *actionArg) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_801D88AC(void *obj) {
+extern "C" void invokeVirtual0x34(void *obj) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
