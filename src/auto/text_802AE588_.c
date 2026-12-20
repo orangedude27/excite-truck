@@ -27,7 +27,7 @@ extern void getTerrainGridCellPosition(void *, int, int, int);
 extern void fn_802B0114(void);
 extern s32 fn_802B0118(void *);
 extern s32 fn_802B0124(void *);
-extern s32 fn_802B0130(void *);
+extern s32 getTerrainGridCellCount(void *);
 extern float getGroundHeightAndNormal(int, float, float);
 extern void enableCpuLighting(void);
 extern void updateAndDrawTreeVolumes(void);
@@ -871,7 +871,7 @@ block_22:
                     }
                 }
                 if (var_r0_2 != 0) {
-                    if (reservePoolRecord(lbl_8055F974, &sp20, sp140, fn_802B0130(temp_r26)) != 0) {
+                    if (reservePoolRecord(lbl_8055F974, &sp20, sp140, getTerrainGridCellCount(temp_r26)) != 0) {
                         sp28 = lbl_80564AF8;
                         sp2A = lbl_80564AFA;
                         sp2C = lbl_80564AFC;
@@ -896,9 +896,9 @@ block_22:
                         sp52 = lbl_80564B22;
                         sp54 = lbl_80564B24;
                         sp56 = lbl_80564B26;
-                        temp_r30 = fn_802B0130(temp_r26);
-                        if (fn_802B0130(temp_r26) >= 4) {
-                            stampGridCellNodeWeights(sp140, fn_802B0130(temp_r26), *(f32 *)((u8 *)(temp_r26) + (8)));
+                        temp_r30 = getTerrainGridCellCount(temp_r26);
+                        if (getTerrainGridCellCount(temp_r26) >= 4) {
+                            stampGridCellNodeWeights(sp140, getTerrainGridCellCount(temp_r26), *(f32 *)((u8 *)(temp_r26) + (8)));
                         }
                         sp10 = 0;
                         var_r27 = 0;
@@ -938,9 +938,9 @@ block_22:
                                 sp66 = lbl_80564B36;
                                 temp_r4_8 = *(s16 *)((u8 *)(temp_r26) + (6));
                                 temp_r4_9 = (s16) (&sp58)[temp_r4_8];
-                                temp_r14_5 = *(s16 *)((u8 *)(temp_r3_5) + (4)) + (temp_r4_9 * fn_802B0130(temp_r26));
+                                temp_r14_5 = *(s16 *)((u8 *)(temp_r3_5) + (4)) + (temp_r4_9 * getTerrainGridCellCount(temp_r26));
                                 temp_r6_4 = *(s16 *)((u8 *)(temp_r26) + (6));
-                                getTerrainGridCellPosition(&sp74, 0, temp_r14_5, (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + ((s16) (&sp60)[temp_r6_4] * fn_802B0130(temp_r26))));
+                                getTerrainGridCellPosition(&sp74, 0, temp_r14_5, (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + ((s16) (&sp60)[temp_r6_4] * getTerrainGridCellCount(temp_r26))));
                             } else {
                                 copyPointFromBuffer(lbl_8055F974, &sp74);
                             }
@@ -1082,8 +1082,8 @@ loop_107:
                         } while (var_r28 < 4);
                         appendShortToList(&sp20, 0);
                         finalizeShortListLastIndex(&sp20);
-                        finalizePoolRecord(lbl_8055F974, sp140, &sp20, fn_802B0130(temp_r26), temp_f21);
-                        if ((var_r27 != 0) && ((fn_802B0130(temp_r26) < 8) || ((fn_802B0130(temp_r26) == 8) && (*(f32 *)((u8 *)(temp_r26) + (8)) > temp_f28)))) {
+                        finalizePoolRecord(lbl_8055F974, sp140, &sp20, getTerrainGridCellCount(temp_r26), temp_f21);
+                        if ((var_r27 != 0) && ((getTerrainGridCellCount(temp_r26) < 8) || ((getTerrainGridCellCount(temp_r26) == 8) && (*(f32 *)((u8 *)(temp_r26) + (8)) > temp_f28)))) {
                             temp_r16 = fn_802B0118(sp140) * 4;
                             var_r15_3 = 0;
 loop_119:
@@ -1354,7 +1354,7 @@ s32 fn_802B0124(void *entry) {
     return (*(u32 *)((u8 *)entry + 8) >> 23) & 1;
 }
 
-s32 fn_802B0130(void *entry) {
+s32 getTerrainGridCellCount(void *entry) {
     /* Return the signed 16-bit field at +4 of the entry, halved (rounded toward zero). */
     s16 field = *(s16 *)((u8 *)entry + 4);
     return (s32)(((u32)field >> 31) + field) >> 1;
