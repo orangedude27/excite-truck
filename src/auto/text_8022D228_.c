@@ -363,7 +363,7 @@ void advanceSelectorIndex(IndexSelector *selector) {
     if (nextIndex >= selector->count) selector->index = 0;
 }
 
-void decrementSelectorIndex(IndexSelector *selector) {
+/* Step the IndexSelector index back one, wrapping to count-1 when below zero (inverse of advanceSelectorIndex). */ void decrementSelectorIndex(IndexSelector *selector) {
     /* Step the selector's index back by one, wrapping to count-1 when it falls below zero (the inverse of advanceSelectorIndex). */
     int index = selector->index - 1;
     selector->index = index;
