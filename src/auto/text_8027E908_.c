@@ -3873,7 +3873,7 @@ void fn_80285CB8(void *arg0) {
 extern "C" int showActiveWindowGroup(int);
 extern "C" int hideActiveWindowGroup(int);
 /* Forward virtual v1() to this title plane's sub-object (m_sub at +0x1C). */
-extern "C" void forwardTPlaneSubV1(void* plane) {
+/* Vtable thunk: forward the title plane's virtual v1() to its sub-object (m_sub at +0x1C). */ extern "C" void forwardTPlaneSubV1(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v1();
 }
 #pragma cplusplus on
