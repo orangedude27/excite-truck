@@ -1340,7 +1340,7 @@ void shadowColorByteSwap(void *self, int source) {
 }
 
 #pragma scheduling invalid_target
-void shadowColorTMHPanic(void) {
+/* Panics ("ShadowColorTMH: shouldn't draw!") if the shadow-color TMH is drawn when it shouldn't be. */ void shadowColorTMHPanic(void) {
     /* Panics ("ShadowColorTMH: shouldn't draw!") if the shadow-color TMH is drawn when it shouldn't be. */
     Abend_Panic(sShadowColorPanic);
 }
