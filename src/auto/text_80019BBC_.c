@@ -669,7 +669,7 @@ struct MapMarkerRecord {
     unsigned char active;  /* +0x10: slot in use */
 };
 #pragma processor gekko
-int reserveMapMarkerSlot(const float *pos, int artId, int type) {
+/* Reserve a free slot in the 16-entry ring-challenge map-marker table, storing artId, type and map position; returns the index or -1 when full. */ int reserveMapMarkerSlot(const float *pos, int artId, int type) {
     /* Reserve a free slot in the 16-entry map-marker record table (gMapMarkerRecords),
      * store the marker's art id, type and map position, and return its index; -1 when full. */
     struct MapMarkerRecord *record = (struct MapMarkerRecord *)lbl_803583C8;
