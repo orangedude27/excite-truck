@@ -185,7 +185,7 @@ void fn_8000AEC4(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Initialize the setting's allowed-value ring: a single legal value, 4. */
-void fn_8000AF04(void) {
+void initAllowedSettingValues(void) {
     ALLOWED_VALUES[0] = 4;
     ALLOWED_COUNT = 1;
 }
@@ -241,7 +241,7 @@ void fn_8000AF1C(void *arg0)
   initTrackMusicResources();
   initDebugResources();
   Sound_start();
-  ((void (*)(int)) fn_8000AF04)(*((int *) (((char *) arg0) + 0x3E8)));
+  ((void (*)(int)) initAllowedSettingValues)(*((int *) (((char *) arg0) + 0x3E8)));
   entry = sPlayerRecords;
   i = 0;
   do
