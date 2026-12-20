@@ -1658,7 +1658,7 @@ void __VIDisplayPositionToXY(s32 hpos, s32 vpos, s16 *px, s16 *py)
 /* Clear one of the VI retrace-state valid flags. External state changes (e.g.
  * an SI/WUD device event) reset it so the next retrace re-arms the cached
  * display/dimming counters; return 1 to signal success. */
-s32 clearRetraceValidFlag(void) {
+/* Clear the VI retrace-state valid flag so the next retrace re-arms the dimming counters; returns 1. */ s32 clearRetraceValidFlag(void) {
     sRetraceValidFlag = 0;
     return 1;
 }
