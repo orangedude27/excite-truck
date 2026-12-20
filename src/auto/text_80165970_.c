@@ -105,7 +105,7 @@ extern unsigned char roleEntryTable;
 #pragma pop
 extern float lbl_8056189C;
 extern double lbl_80561890;
-extern float lbl_8055E320;
+extern float sPlayerProgressTimer;
 extern float getPathProgress(int);
 extern int getVehicleSlotIndex(int);
 extern int getDeitySlot();
@@ -116,7 +116,7 @@ extern float lbl_8056189C;
 extern double lbl_80561890;
 extern unsigned char gTuningParams;
 __declspec(section ".data") extern unsigned char roleEntryTable;
-extern float lbl_8055E320;
+extern float sPlayerProgressTimer;
 #pragma push
 #pragma small_data off
 /* fn_80128668 = C++ "new" deallocator: MemFreeRing(object, 3); project-wide name freeCppObject
@@ -401,7 +401,7 @@ float GetPlayerProgressTimer(void) {
     };
     /* Player progress timer: (lap count - 1) laps scaled by the course length
      * (getPathProgress), plus progress along the current lap, clamped to a
-     * minimum of zero (lbl_8056189C). Callers store this in lbl_8055E320 and
+     * minimum of zero (lbl_8056189C). Callers store this in sPlayerProgressTimer and
      * compare it against the session timing thresholds at gTuningParams. */
     RacerObject *racer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
     int completedLaps = *(int *)((char *)racer->getProgressInfo() + 0x10) - 1;
@@ -416,9 +416,9 @@ float GetPlayerProgressTimer(void) {
 #pragma pop
 
 int hasExceededTimeLimit(void) {
-    /* Return whether the current progress timer (lbl_8055E320) has exceeded
+    /* Return whether the current progress timer (sPlayerProgressTimer) has exceeded
      * this session's timing threshold at gTuningParams+0x48. */
-    return lbl_8055E320 > *(float *)((char *)&gTuningParams + 0x48);
+    return sPlayerProgressTimer > *(float *)((char *)&gTuningParams + 0x48);
 }
 
 #pragma push
@@ -528,11 +528,11 @@ void fn_801662FC(void)
   {
     if (!(((float) __fabs(lbl_8055E31C - lbl_805618D0)) <= s_floatEpsilon))
     {
-      Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), getSpeedRatio());
+      Abend_Log(lbl_8032FEC0, lbl_8055E31C, sPlayerProgressTimer, *((float *) (((char *) (&gTuningParams)) + 0x48)), getSpeedRatio());
     }
     else
     {
-      Abend_Log(lbl_8032FF08, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), getSpeedRatio());
+      Abend_Log(lbl_8032FF08, sPlayerProgressTimer, *((float *) (((char *) (&gTuningParams)) + 0x48)), getSpeedRatio());
     }
   }
 }
@@ -700,7 +700,7 @@ void fn_80166898(void) {
     height = lbl_805618D0;
     offset = 0;
     scale = lbl_805618A0;
-    lbl_8055E320 = zero;
+    sPlayerProgressTimer = zero;
     gameClock = zero;
     lbl_8055E31C = zero;
     while (i < *(int *)((char *)*(unsigned char * volatile *)&gAutomationList + 4)) {
@@ -793,7 +793,7 @@ extern "C" void fn_80166A24(void)
   {
     lbl_8055E31C *= getSpeedRatio();
   }
-  lbl_8055E320 = GetPlayerProgressTimer();
+  sPlayerProgressTimer = GetPlayerProgressTimer();
   if (((int (*)(void)) hasExceededTimeLimit)() && (!wasActive))
   {
     if (lbl_8055E328 != 0)
