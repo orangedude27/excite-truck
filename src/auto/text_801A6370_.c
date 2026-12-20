@@ -34,7 +34,7 @@ extern void fn_8012F57C(int, void *, void *, float);
 #pragma dont_inline on
 /* Integrate one axis of constant-acceleration motion over dt:
    pos + vel*dt + 0.5*accel*dt^2 (lbl_80562418 is 0.5f). */
-float fn_801A6370(float pos, float vel, float accel, float dt) {
+float integrateAccelerationAxis(float pos, float vel, float accel, float dt) {
     float half = lbl_80562418 * accel;
     vel *= dt;
     pos += vel;
@@ -390,12 +390,10 @@ extern "C" void fn_801A69F4(void *arg0, float *arg1)
   double ynum;
   double znum;
   double yden;
-  char *temp;
-  temp = p + 0x2700;
-  a0 = tickGapToTime(k, *((int *) ((*((char **) temp)) + 4)));
-  t[0] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x1e)), *((float *) (p + 0x2708)), *((float *) (p + 0x272c)), a0);
-  t[1] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x22)), *((float *) (p + 0x270c)), *((float *) (p + 0x2730)), a0);
-  t[2] = fn_801A6370(*((float *) ((*((char **) (p + 0x2700))) + 0x26)), *((float *) (p + 0x2710)), *((float *) (p + 0x2734)), a0);
+  a0 = tickGapToTime(k, *((int *) ((*((char **) (p + 0x2700))) + 4)));
+  t[0] = integrateAccelerationAxis(*((float *) ((*((char **) (p + 0x2700))) + 0x1e)), *((float *) (p + 0x2708)), *((float *) (p + 0x272c)), a0);
+  t[1] = integrateAccelerationAxis(*((float *) ((*((char **) (p + 0x2700))) + 0x22)), *((float *) (p + 0x270c)), *((float *) (p + 0x2730)), a0);
+  t[2] = integrateAccelerationAxis(*((float *) ((*((char **) (p + 0x2700))) + 0x26)), *((float *) (p + 0x2710)), *((float *) (p + 0x2734)), a0);
   a = tickGapToTime(*((int *) ((*((char **) (p + 0x2700))) + 0x51)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
   b = tickGapToTime(*((int *) ((*((char **) (p + 0x2700))) + 4)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
   c = tickGapToTime(k, *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
@@ -836,8 +834,7 @@ void fn_801A7178(void *arg0, float *arg1)
     }
     j = (i + 1) % 3;
     k = (1 + j) % 3;
-    mk = (0, m[k]); mj = m[j]; mi = m[i];
-    t = (float) mslSqrt(sOneConst + (mi[i] - (mj[j] + mk[k])));
+    mk = (0, m[k]); mj = m[j]; t = (float) mslSqrt(sOneConst + ((mi = m[i])[i] - (mj[j] + mk[k])));
     scale = lbl_80562418 / t;
     rotp[i] = lbl_80562418 * t;
     rotp[3] = scale * (mj[k] - mk[j]);
