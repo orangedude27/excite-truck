@@ -2596,14 +2596,14 @@ void fn_80191AB4(void *arg0) {
 }
 #pragma scheduling on
 /* No-op stub: an empty hook in this audio/sound module, sitting between a
- * large audio-object setup routine and the f17() forwarding method fn_80192BE8;
+ * large audio-object setup routine and the f17() forwarding method invokeChildVirtual4C;
  * does nothing in this build. */
 void fn_80192BE4(void) {
 }
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80192BE8(void *self) {
+extern "C" void invokeChildVirtual4C(void *self) {
     /* Forward the f17() virtual call to the child object held at +4 of the container. */
     class VTable {
     public:
