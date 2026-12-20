@@ -2118,7 +2118,7 @@ u8 fn_80007C64(void *obj) {
     }
 }
 
-s32 fn_80007CA8(void *ctx, void *value, s32 command, void *packedParam) {
+s32 sendArenaPreRaceUiCommand(void *ctx, void *value, s32 command, void *packedParam) {
     /* For command 1000, forward `value` and the low 16 bits of the packed
      * parameter to the UI object's method; otherwise do nothing. */
     if ((u32)command == 0x3e8) {
