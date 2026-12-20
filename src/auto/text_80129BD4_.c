@@ -10,7 +10,7 @@ extern void shutdownResourceSystem();
 extern void fn_80129C60(void);
 
 /* Startup step of AppMain: seed the seven RNG state blocks, then initialize the TOC/resource subsystem. */
-void initRandomAndResources(void) {
+/* Startup step of AppMain: seed the seven RNG state blocks (initAllRngSlots), then initialize the TOC/resource subsystem (initTocLibSubsystem). */ void initRandomAndResources(void) {
     initAllRngSlots();
     initTocLibSubsystem();
 }
