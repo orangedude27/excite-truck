@@ -150,7 +150,7 @@ void splitRegionNoop(void) {
 
 extern double lbl_805650A0;
 extern float lbl_80565094, lbl_80565098;
-void fn_802DE788(void);
+void setupBlurCopyRenderState(void);
 void fn_802DD898(void *, float, float);
 void restoreDefaultRenderState();
 #pragma push
@@ -182,7 +182,7 @@ void fn_802DD754(void)
   done:
   if (found != 0)
   {
-    fn_802DE788();
+    setupBlurCopyRenderState();
     base = splitRegionTable;
     for (i = 0; i < 5; i++)
     {
@@ -677,7 +677,7 @@ extern void GXSetZMode(int, int, int);
 extern void GXSetAlphaCompare(int, int, int, int, int);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802DE788(void) {
+void setupBlurCopyRenderState(void) {
     {
         unsigned int desc[8] = {
             9, 2,
