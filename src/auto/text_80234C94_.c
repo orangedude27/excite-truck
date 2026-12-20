@@ -254,7 +254,7 @@ extern void startFadeIn(void);
 }
 #pragma dont_inline reset
 
-extern const char lbl_803406FC[];
+extern const char gArtStartedTwicePanicMsg[];
 extern const char artCleanupLogMsg[];
 extern const char artRemovingLogMsg[];
 extern int stricmp(const char *, const char *);
@@ -266,7 +266,7 @@ void checkArtListNotStarted(void) {
      * already non-empty, i.e. gArt was initialized more than once. */
     #define ART_TRACKER sArtList
     if (ART_TRACKER != 0)
-        Abend_Panic(lbl_803406FC);
+        Abend_Panic(gArtStartedTwicePanicMsg);
     #undef ART_TRACKER
 }
 #pragma scheduling on
