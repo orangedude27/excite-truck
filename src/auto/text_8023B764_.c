@@ -377,12 +377,12 @@ check:
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
-void MSingle_DoEventFromArgs(void *args) {
+/* Forwards a packed contest event Args block to MSingle_DoEvent with resetFlag 0. */ void MSingle_DoEventFromArgs(void *eventArgs) {
     /* Unpack a debug-command Args block (list, found at +4, arg2 at +8, arg0 at +0xC) and forward it to the command runner. */
-    MSingle_DoEvent(*(s32 *)((u8 *)args + 0),
-                *(s32 *)((u8 *)args + 4),
-                *(s32 *)((u8 *)args + 0xC),
-                *(s32 *)((u8 *)args + 8), 0);
+    MSingle_DoEvent(*(s32 *)((u8 *)eventArgs + 0),
+                *(s32 *)((u8 *)eventArgs + 4),
+                *(s32 *)((u8 *)eventArgs + 0xC),
+                *(s32 *)((u8 *)eventArgs + 8), 0);
 }
 
 /* lbl_8055BB30: how many players the debug console asked the next race to run
