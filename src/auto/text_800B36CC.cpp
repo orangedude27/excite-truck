@@ -894,7 +894,7 @@ extern "C" void fn_800D16C4();
 extern u32 lbl_8055DDB0;
 extern "C" const char lbl_8031E9C0[];
 DECL_SECTION(".sdata") extern u8 wpadChannelInfoReceived[];
-extern "C" s32 fn_800D1E5C(void *arg0, s32 arg1);
+extern "C" s32 isChannelSoundActive(void *arg0, s32 arg1);
 extern "C" void markWpadInfoReceived(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
 extern u32 lbl_8055DDF8;
@@ -21380,7 +21380,7 @@ extern "C" s32 remoteSpkIsSoundPlaying(void *, s32, s32);
 int homebutton::Controller::isPlayingSoundId(int soundId) const {
     /* Return nonzero if the controller's sound player is playing soundId on
      * this remote's sound slot (m_channel at 0x00, player at 0x24). */
-    if (fn_800D1E5C(m_soundPlayer, m_channel) == 0) {
+    if (isChannelSoundActive(m_soundPlayer, m_channel) == 0) {
         return 0;
     }
     return remoteSpkIsSoundPlaying(m_soundPlayer, m_channel, soundId);
@@ -21399,7 +21399,7 @@ extern "C" u8 WPADGetDeviceHandle(s32);
 extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
     homebutton::Controller *self = (homebutton::Controller *)arg0;
     s32 sound = self->m_channel;
-    if (fn_800D1E5C(self->m_soundPlayer, sound) == 0) {
+    if (isChannelSoundActive(self->m_soundPlayer, sound) == 0) {
         if (self->m_soundActive != 0) {
             if (self->m_stopTiming == 0) {
                 OSTime time = OSGetTime();
@@ -21464,7 +21464,7 @@ extern "C" void HomeButton_startRumble(void *controller) {
     /* If this controller slot is valid and its sound/rumble player is idle,
      * mark motor rumble active and start the WPAD motor. */
     if (*(s32 *)controller >= 4) return;
-    if (fn_800D1E5C(*(void **)((u8 *)controller + 0x24), *(s32 *)controller) != 0) return;
+    if (isChannelSoundActive(*(void **)((u8 *)controller + 0x24), *(s32 *)controller) != 0) return;
     *(u8 *)((u8 *)controller + 0x1C) = 1;
     WPADControlMotor(*(s32 *)controller, 1);
 }
@@ -21484,7 +21484,7 @@ extern "C" void HomeButton_stopRumble(void *controller) {
 /* Request async WPAD info for a valid, ready controller channel; returns -2 on invalid/busy or WPAD result. */
 extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* controller, void* info) {
     if (*(s32*)controller >= 4) return -2;
-    if (fn_800D1E5C(*(s32**)((u8*)controller + 0x24), *(s32*)controller) != 0 ||
+    if (isChannelSoundActive(*(s32**)((u8*)controller + 0x24), *(s32*)controller) != 0 ||
         *(u8*)((u8*)controller + 0x1c) != 0) {
         return -2;
     }
@@ -21801,7 +21801,7 @@ extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *remoteSpk, s32 chan) {
     }
 }
 
-extern "C" s32 fn_800D1E5C(void *soundPlayer, s32 channel) {
+extern "C" s32 isChannelSoundActive(void *soundPlayer, s32 channel) {
     /* Return nonzero while the active-sound handle at +0x50 of this 0x68-byte
      * remote-speaker slot is set; (x | -x) >> 31 is a branchless nonzero test. */
     s32 *slot = (s32 *)((u8 *)soundPlayer + channel * 0x68);

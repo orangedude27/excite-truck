@@ -894,7 +894,7 @@ extern "C" void fn_800D16C4();
 extern u32 lbl_8055DDB0;
 extern "C" const char lbl_8031E9C0[];
 DECL_SECTION(".sdata") extern u8 wpadChannelInfoReceived[];
-extern "C" s32 fn_800D1E5C(void *arg0, s32 arg1);
+extern "C" s32 isChannelSoundActive(void *arg0, s32 arg1);
 extern "C" void markWpadInfoReceived(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
 extern u32 lbl_8055DDF8;
@@ -6419,7 +6419,7 @@ extern "C" s32 remoteSpkIsSoundPlaying(void *, s32, s32);
 int homebutton::Controller::isPlayingSoundId(int soundId) const {
     /* Return nonzero if the controller's sound player is playing soundId on
      * this remote's sound slot (m_channel at 0x00, player at 0x24). */
-    if (fn_800D1E5C(m_soundPlayer, m_channel) == 0) {
+    if (isChannelSoundActive(m_soundPlayer, m_channel) == 0) {
         return 0;
     }
     return remoteSpkIsSoundPlaying(m_soundPlayer, m_channel, soundId);
@@ -6497,7 +6497,7 @@ extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action);
 extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *remoteSpk, s32 chan);
 
 
-extern "C" s32 fn_800D1E5C(void *soundPlayer, s32 channel);
+extern "C" s32 isChannelSoundActive(void *soundPlayer, s32 channel);
 
 
 extern "C" s32 remoteSpkIsSoundPlaying(void *soundPlayer, s32 channel, s32 soundId);
