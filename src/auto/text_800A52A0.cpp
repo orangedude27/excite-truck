@@ -1570,7 +1570,7 @@ extern "C" void sdNotifyRegisteredDevice(void *, s32);
 }
 
 #pragma dont_inline on
-extern "C" void markEntryBusyAndNotify(s32 object) {
+/* Sets the busy flag (bit 2) on an SD card entry, then notifies its registered listeners via sdNotifyRegisteredDevice(entry, 1). */ extern "C" void markEntryBusyAndNotify(s32 object) {
     /* Set flag bit 2 on object and notify its registered listeners (sdNotifyRegisteredDevice, callback 1). */
     *(u32 *)object |= 4;
     sdNotifyRegisteredDevice((void *)object, 1);
