@@ -1976,17 +1976,17 @@ void fn_8029EF44(void) {
 #pragma dont_inline reset
 /* nw4r::ef::Effect virtual setter: set this effect's flag at +0x68 to true
    (paired with clearEffectFlag68, which clears it, and fn_8029EF60, which reads it). */
-void fn_8029EF48(void *effect) {
+void setEffectFlag68(void *effect) {
     *((unsigned char *)effect + 0x68) = 1;
 }
 
 void clearEffectFlag68(void *object) {
-    /* Clears the boolean flag at offset 0x68 (paired with fn_8029EF48/fn_8029EF60). */
+    /* Clears the boolean flag at offset 0x68 (paired with setEffectFlag68/fn_8029EF60). */
     *((unsigned char *)object + 0x68) = 0;
 }
 
 /* nw4r::ef::Effect virtual getter: returns this effect's boolean flag at +0x68
-   (paired with fn_8029EF48/clearEffectFlag68, which set and clear it). */
+   (paired with setEffectFlag68/clearEffectFlag68, which set and clear it). */
 int fn_8029EF60(void *effect) {
     return *(unsigned char *)((char *)effect + 0x68);
 }
