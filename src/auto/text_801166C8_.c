@@ -3147,7 +3147,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
 #pragma dont_inline reset
 /* DVD stream callback: round the requested read size up to a 32 KiB block
  * boundary (the stream argument is unused). */
-s32 dvdStreamRoundSize(s32 stream, s32 size) {
+/* DvdStream roundSize callback: round a requested read size up to a 32 KiB block boundary (stream unused). */ s32 dvdStreamRoundSize(s32 stream, s32 size) {
 #define DVD_BLOCK_ROUND 0x7FFF     /* added before masking to round up */
 #define DVD_BLOCK_MASK 0xFFFF8000  /* keeps only 32 KiB-aligned bits */
     return (size + DVD_BLOCK_ROUND) & DVD_BLOCK_MASK;
