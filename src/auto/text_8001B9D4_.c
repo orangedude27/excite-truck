@@ -1424,12 +1424,12 @@ extern void relocateStatRecordPointers(void *);
 extern s32 statPointerToArchiveOffset(s32);
 /* Before writing the Stat section to the memory card, subtract the string
    archive base from every stored record pointer, turning pointers into offsets. */
-void fn_8001D5E4(void) {
+void unrelocateStatRecordsForSave(void) {
     relocateStatRecordPointers(statPointerToArchiveOffset);
 }
 
 extern void relocateLoadedStatPointers(void);
-extern void fn_8001D5E4(void);
+extern void unrelocateStatRecordsForSave(void);
 extern void fn_8001D7A4(void);
 extern void memset(void *, s32, u32);
 extern u8 lbl_8055D5D8;
@@ -1437,7 +1437,7 @@ extern u8 lbl_8055D5D8;
 /* The 'Stat' section's memory-card callback.  It keeps the four slots' record
  * counts in RAM in step with the buffer, and moves the record pointers onto
  * and back off the string archive around a transfer: relocateLoadedStatPointers adds the
- * archive's address (records hold offsets on the card), fn_8001D5E4 takes it
+ * archive's address (records hold offsets on the card), unrelocateStatRecordsForSave takes it
  * back off. */
 /* Memory-card callback for the 'Stat' section: on load/write events it syncs the four slots' record counts and relocates record pointers between archive pointers and card offsets. */ void statSectionCallback(s32 command) {
     switch (command) {
@@ -1461,7 +1461,7 @@ extern u8 lbl_8055D5D8;
         STAT_SLOTS[3]->recordCount = STAT_SAVED_COUNT(3);
         return;
     case 3: /* the section is about to be written: store archive offsets */
-        fn_8001D5E4();
+        unrelocateStatRecordsForSave();
         return;
     case 4:
     case 5: /* the section is on the card: the pointers are ours again */
