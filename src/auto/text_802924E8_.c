@@ -518,7 +518,7 @@ extern int Abend_Panic(const char *, ...);
 extern int gChunkTypes[];
 extern char strChunkInvalidType[];
 void resetChunkCacheCount(void *cache) {
-    /* Reset the chunk cache's in-use row count to zero. */
+    /* Empty the chunk cache by zeroing its in-use entry count at +0x180 (ChunkCache.count). */
     ((ChunkCache *)cache)->count = 0;
 }
 
