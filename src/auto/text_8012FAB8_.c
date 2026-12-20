@@ -614,7 +614,7 @@ typedef struct {
 typedef struct {
     TimeSepEnt e[13];
 } TimeSepTab;
-extern TimeSepTab lbl_802F8E78;
+extern TimeSepTab sTimeSepTable;
 __declspec(section ".data") extern float sTimeInvalidSentinel;
 extern float sTimeScale100;
 extern float sTimeScale10;
@@ -781,7 +781,7 @@ void formatTime(char *out, int size, int level, float seconds) {
         time_append(buf, 100, hundredthsStr);
     }
     boundedSprintf(out, size, sFmtChar, 1);
-    sepTable = lbl_802F8E78;
+    sepTable = sTimeSepTable;
     for (p = buf; *p != 0; p++) {
         found = 0;
         for (i = 0; found == 0 && i < 13; i++) {
