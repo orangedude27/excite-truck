@@ -464,7 +464,7 @@ void fn_801E0890(void *arg0) {
     }
 }
 /* Return the larger of two ints; callers use it to clamp a value to a minimum. */
-int maxInt(int minValue, int value) {
+/* Return the larger of two ints; callers use it to clamp a value to a minimum. */ int maxInt(int minValue, int value) {
     return value > minValue ? value : minValue;
 }
 
