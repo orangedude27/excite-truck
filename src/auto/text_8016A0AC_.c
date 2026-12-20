@@ -743,7 +743,7 @@ void initModelBEntryElement(u8* element) { *element = 0; }
 
 /* Pool-element initializer for the A manager: clear a newly allocated element's
  * first (in-use/state) byte, matching the clear in the release callback releaseModelRecordElement. */
-void initModelRecordElement(u8* element) { *element = 0; }
+/* Pool-element init callback: clear a new model record's first (in-use/state) byte, pairing with releaseModelRecordElement. */ void initModelRecordElement(u8* element) { *element = 0; }
 
 /* Reset the object's byte flag and optionally free it. */
 /* Scalar deleting destructor for a model-record element: clears the element's first byte flag and, when the delete flag is set, frees the element's memory (via the C++ operator delete helper). */ void *releaseModelRecordElement(void *object, s32 deleteFlag) {
