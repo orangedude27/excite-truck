@@ -33,7 +33,7 @@ void __register_global_object(void *, void (*)(void), void *);
 
 #pragma push
 #pragma scheduling 603
-void fn_80234BD0(void)
+void initFontGlobalStatics(void)
 {
     fn_8000D838(lbl_8055F038);
 
