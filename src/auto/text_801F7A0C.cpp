@@ -1549,7 +1549,7 @@ done:
 }
 
 /* Look up a named "object_properties" node: search the owner list via findNodeByName, using the object-properties predicate isNodeNamedObjectProperties, for a node whose name matches `name`. */
-extern "C" void findObjectPropertiesNode(void *name) {
+/* Find the named "object_properties" node in the resource-owner list via findNodeByName; aborts if absent. */ extern "C" void findObjectPropertiesNode(void *name) {
     findNodeByName((void *)isNodeNamedObjectProperties, name);
 }
 
