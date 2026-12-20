@@ -1045,6 +1045,7 @@ void AxVoice::TransformDpl2Pan(f32* pPan, f32* pSurroundPan, f32 pan, f32 surrou
     *pSurroundPan += 1.0f;
 }
 
+// Compute this voice's per-channel AXPBMIX mix levels (main, aux A/B/C, deltas) from volume, pan, surround and FX send for the current output mode.
 void AxVoice::CalcAXPBMIX(int channelIndex, int voiceIndex, AXPBMIX* mix) {
     f32 vL = 1.0f;
     f32 vR = 1.0f;
