@@ -954,7 +954,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
 #pragma scheduling on
 #pragma use_lmw_stmw reset
 #pragma pop
-extern void fn_80010FDC(char *, s32);
+extern void addTextToHudList2(char *, s32);
 extern f32 gFloatZero;
 extern f32 getTextWidth(s32, f32);
 extern f32 getPictureHeight(s32, s32);
@@ -972,7 +972,7 @@ extern s32 dashFont;
 typedef void (*RegisterTextEntry)(s32 name, s32 id);
 /* Register an impaired-driver text line under HUD list id 0xD. */ void registerImpairedText(s32 text) {
     /* Register a text entry under the fixed id 0xD (13). */
-    ((RegisterTextEntry)fn_80010FDC)(text, 0xD);
+    ((RegisterTextEntry)addTextToHudList2)(text, 0xD);
 }
 
 #pragma push
@@ -1450,7 +1450,7 @@ void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     entry->unk_0x3C = f1;
 }
 #pragma pop
-void fn_80010FDC(char *name, s32 id) {
+void addTextToHudList2(char *name, s32 id) {
     extern f32 lbl_8055D4D8;
     extern f32 getCenterItemScale(s32);
     extern f32 scaledTextWidth(f32, s32);

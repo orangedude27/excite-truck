@@ -9,7 +9,7 @@ extern void *sRaceState;
 extern f32 lbl_80560368, lbl_805603B4, lbl_80560360, lbl_8056039C, lbl_805603A0, lbl_805603A4, lbl_805603A8, lbl_805603AC, lbl_80562068;
 extern f32 fn_8002EFB4(void *, f32, f64);
 extern void getLayoutRegionBaseX(s32);
-extern void fn_80010FDC(void *, s32);
+extern void addTextToHudList2(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
 extern u8 hybridWarnIssued;
@@ -1254,16 +1254,16 @@ void fn_80015770(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
         p[0] = (i < 2) ? (a - k2) : lbl_805603EC;
         p[2] = z;
         if (p == q) {
-            f32 vx = p[0];
-            f32 vy = p[1];
-            f32 vz = p[2];
-            p[0] = (mtx[6] * vz) + ((mtx[0] * vx) + (mtx[3] * vy));
-            p[1] = (mtx[7] * vz) + ((mtx[1] * vx) + (mtx[4] * vy));
-            p[2] = (mtx[8] * vz) + ((mtx[2] * vx) + (mtx[5] * vy));
+            f32 tx = mtx[3] * p[1] + mtx[0] * p[0] + mtx[6] * p[2];
+            f32 ty = mtx[4] * p[1] + mtx[1] * p[0] + mtx[7] * p[2];
+            f32 tz = mtx[5] * p[1] + mtx[2] * p[0] + mtx[8] * p[2];
+            p[0] = tx;
+            p[1] = ty;
+            p[2] = tz;
         } else {
-            p[0] = (mtx[6] * p[2]) + ((mtx[0] * p[0]) + (mtx[3] * p[1]));
-            p[1] = (mtx[7] * p[2]) + ((mtx[1] * p[0]) + (mtx[4] * p[1]));
-            p[2] = (mtx[8] * p[2]) + ((mtx[2] * p[0]) + (mtx[5] * p[1]));
+            p[0] = mtx[3] * p[1] + mtx[0] * p[0] + mtx[6] * p[2];
+            p[1] = mtx[4] * p[1] + mtx[1] * p[0] + mtx[7] * p[2];
+            p[2] = mtx[5] * p[1] + mtx[2] * p[0] + mtx[8] * p[2];
         }
         p[0] += mtx[9];
         p[1] += mtx[10];
@@ -1342,13 +1342,15 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
     f32 temp;
+    f32 temp2;
 
     if ((arg0 == arg1) || (arg0 == arg2)) {
         f32 temp_f10, temp_f1, temp_f19, temp_f12, temp_f3, temp_f9, temp_f0, temp_f20;
         f32 temp_f11, temp_f18, temp_f7, temp_f6, temp_f1_2, temp_f0_2, temp_f2;
         f32 temp_f4, temp_f5, temp_f8;
 
-        temp_f10 = a[1]; temp_f1 = b[3]; temp_f12 = b[4]; temp_f3 = a[7];
+        temp2 = a[1];
+        temp_f10 = temp2; temp_f1 = b[3]; temp_f12 = b[4]; temp_f3 = a[7];
         temp_f19 = a[4]; temp_f0 = b[0]; temp = a[0]; temp_f9 = temp; temp_f20 = a[3];
         temp_f11 = b[1]; temp_f18 = a[6]; temp_f7 = b[5]; temp_f6 = b[2];
         temp_f0_2 = b[6]; temp_f1_2 = a[2]; temp_f4 = a[8]; temp_f2 = a[5];
@@ -1509,7 +1511,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
     s32 pastHalf = speedFraction > 0.5f;
     if (pastHalf != 0 && hybridWarnIssued != 0) {
         getLayoutRegionBaseX(0);
-        fn_80010FDC(lbl_802FCE04, 0xC);
+        addTextToHudList2(lbl_802FCE04, 0xC);
         return 1;
     }
     return 0;
@@ -1520,7 +1522,7 @@ s32 fn_80016288(void) { return 0; }
 
 extern f32 fn_8002EFB4(void *, f32, f64);
 extern void getLayoutRegionBaseX(s32);
-extern void fn_80010FDC(void *, s32);
+extern void addTextToHudList2(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
 extern u8 hybridWarnIssued;
@@ -1532,7 +1534,7 @@ void *__AXFXGetLfoSinTable(void) {
 }
 extern f32 fn_8002EFB4(void *, f32, f64);
 extern void getLayoutRegionBaseX(s32);
-extern void fn_80010FDC(void *, s32);
+extern void addTextToHudList2(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
 extern u8 hybridWarnIssued;
