@@ -299,6 +299,7 @@ void Layout::Draw(const DrawInfo& drawInfo) {
 }
 
 void Layout::Animate(u32 option) {
+    // Advance the animation of the layout's root pane subtree.
     if (mpRootPane) {
         mpRootPane->Animate(option);
     }
