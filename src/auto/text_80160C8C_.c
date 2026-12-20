@@ -1027,7 +1027,7 @@ extern s32 sTutorialLevelValue;
 #undef current_subtask
     return 0;
 }
-extern "C" void drawChallengeSubtasks(void) {
+/* During the world-geometry draw pass, call virtual slot 0x4C (no args) on the active challenge sub-task, if any. */ extern "C" void drawChallengeSubtasks(void) {
     /* Call virtual slot 0x4C on the active challenge sub-task (sCurrentContestEntry), if any,
        as part of the challenge subsystem's shutdown; the slot takes no arguments. */
     struct ChallengeSubTask {
