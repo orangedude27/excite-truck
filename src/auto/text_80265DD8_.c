@@ -1017,7 +1017,7 @@ void Camera_ResetSlots(void) {
     extern int getCurrentCameraTransform(int, int);
     extern void invalidateIndex(int *);
     extern void setSoundGroupVolume(int, float);
-    extern void fn_80268B94(int);
+    extern void Camera_ResetKeyframeIndices(int);
     extern void zeroCameraPitchCurveTable(void);
     PhysCam *cam;
     volatile float matrix[12];
@@ -1089,7 +1089,7 @@ void Camera_ResetSlots(void) {
     lbl_8055F48C = lbl_80563C64;
     setSoundGroupVolume(lbl_8055F494, lbl_80563C2C);
     NoisePoints_Randomize();
-    fn_80268B94(0);
+    Camera_ResetKeyframeIndices(0);
     zeroCameraPitchCurveTable();
     zero = lbl_80563C20;
     {
@@ -1723,7 +1723,7 @@ void fn_80268358(void *arg0) {
 }
 #pragma pop
 
-void fn_80268B94(int frameIndex) {
+void Camera_ResetKeyframeIndices(int frameIndex) {
     /* Snap both camera-path keyframe indices to frameIndex and clear the search hint. */
 #define sFromKey lbl_8055F4A0
 #define sToKey lbl_8055F4A4
