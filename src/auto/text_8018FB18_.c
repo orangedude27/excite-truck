@@ -1463,11 +1463,11 @@ extern "C" void fn_801B6660(void);
 extern u8 PlayerDriverVtbl[];
 /* Construct a PlayerDriver object: install its vtable, clear the two state
    words at +0x34/+0x38 and set the input-source id at +8 to -1. */
-void constructPlayerDriver(void *driver) {
-    *(void **)driver = PlayerDriverVtbl;
-    *(s32 *)((u8 *)driver + 0x34) = 0;
-    *(s32 *)((u8 *)driver + 0x38) = 0;
-    *(s32 *)((u8 *)driver + 8) = -1;
+/* PlayerDriver constructor: install the vtable, zero the two state words at +0x34/+0x38, and set the input-source id at +8 to -1. */ void constructPlayerDriver(void *self) {
+    *(void **)self = PlayerDriverVtbl;
+    *(s32 *)((u8 *)self + 0x34) = 0;
+    *(s32 *)((u8 *)self + 0x38) = 0;
+    *(s32 *)((u8 *)self + 8) = -1;
 }
 
 #pragma cplusplus on
