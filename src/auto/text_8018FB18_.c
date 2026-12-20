@@ -1232,7 +1232,7 @@ void fn_80190F90(void *car) {
 #pragma cplusplus on
 /* Thunk: dispatch virtual method f12 on the child object referenced at +0x10
  * of holder. The two leading CodeWarrior vtable slots put f12 at offset 0x38. */
-extern "C" void fn_80190F94(void *holder) {
+extern "C" void invokeChildVirtual38(void *holder) {
     class VTable {
     public:
         virtual void f0();
