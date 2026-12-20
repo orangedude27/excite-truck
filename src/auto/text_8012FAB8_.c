@@ -922,7 +922,7 @@ void fn_80131268(void *key) {
 }
 
 extern int cacheGeneration;
-void bumpCacheGeneration(void) {
+/* Invalidate every lazily cached message string by advancing the generation stamp that cache entries are validated against. */ void bumpCacheGeneration(void) {
     /* Advance the message-table generation stamp used to invalidate lazy cache entries. */
     cacheGeneration += 1;
 }
