@@ -38,7 +38,7 @@ typedef unsigned int u32;
 extern int sscanf(const char *, const char *, ...);
 extern float s_waterSurfaceY;
 extern float sWaterSurfaceHeight;
-extern int sWaterColorShallow, sWaterColorDeep, lbl_8055FAEC, lbl_8055FAF0;
+extern int sWaterColorShallow, sWaterColorDeep, sWaterColorFog, lbl_8055FAF0;
 extern float sWaveRateBase;
 extern char lbl_8034ACA0[];
 #pragma small_data on
@@ -112,7 +112,7 @@ extern "C" void loadWaterSettings(void) {
     sWaterSurfaceHeight = 0.7f;
     sWaterColorShallow = 0xE0005030;
     sWaterColorDeep = 0xE0FFFFFF;
-    lbl_8055FAEC = 0x202040;
+    sWaterColorFog = 0x202040;
     lbl_8055FAF0 = 0xE0001040;
     resource = (Resource *)((void *(*)(char *))getValueFile)(strings + 0x2C);
     if (resource != 0) {
@@ -124,9 +124,9 @@ extern "C" void loadWaterSettings(void) {
             sWaterSurfaceHeight = style->setScale(strings + 0x44, sWaterSurfaceHeight);
             sWaterColorShallow = parseColorOrDefault(style->setProperty(strings + 0x54, (const char *)&lbl_8055CF80), sWaterColorShallow);
             sWaterColorDeep = parseColorOrDefault(style->setProperty(strings + 0x68, (const char *)&lbl_8055CF80), sWaterColorDeep);
-            lbl_8055FAEC = parseColorOrDefault(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), lbl_8055FAEC);
+            sWaterColorFog = parseColorOrDefault(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), sWaterColorFog);
             lbl_8055FAF0 = parseColorOrDefault(style->setProperty(strings + 0x90, (const char *)&lbl_8055CF80), lbl_8055FAF0);
-            Abend_Log(strings + 0xA4, sWaterColorShallow, sWaterColorDeep, lbl_8055FAEC, lbl_8055FAF0);
+            Abend_Log(strings + 0xA4, sWaterColorShallow, sWaterColorDeep, sWaterColorFog, lbl_8055FAF0);
         }
         releaseValueFile(resource);
     }
@@ -1308,7 +1308,7 @@ extern void fn_802C03F0(void *arg0)
   {
     f1 = sOnePointZero;
   }
-  r25 = (unsigned char *) ((int) lerpPackedColor(0, lbl_8055FAEC, sOnePointZero / f1));
+  r25 = (unsigned char *) ((int) lerpPackedColor(0, sWaterColorFog, sOnePointZero / f1));
   vo = *((void ***) (((char *) arg0) + 0x2C58));
   ((void (*)(void **)) ((void **) vo[0])[4])(vo);
   DrawList_ResetAndBeginMode2(-1);
