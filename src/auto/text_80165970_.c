@@ -1363,7 +1363,7 @@ extern char lbl_8032FFC4[];
 #pragma pop
 /* Return the orbit-config flag byte at gTuningParams+0x4E, just before the turbo-enabled throttle threshold. */
 unsigned char fn_80167758(void) { return *((unsigned char *)&gTuningParams + 0x4E); }
-int fn_80167768(float throttle) {
+int throttleExceedsTurboThreshold(float throttle) {
     /* Return whether the given throttle exceeds the orbit config's
      * "turbo_enabled_throttle" threshold at gTuningParams+0x50 (turbo engages). */
     return throttle > *(float *)((char *)&gTuningParams + 0x50);
