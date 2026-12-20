@@ -3740,10 +3740,10 @@ void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma scheduling 750
-void decodeBinkStreamFrame(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5, u32 *arg6, u32 arg7, f32 arg8, s32 arg9) {
-    u8 *p = (u8 *)arg0;
+/* Decode one Bink stream frame: run fn_8011B2AC on the descriptor, crossfade the two s16 sample buffers when no fade is pending, copy the fresh samples to the scratch buffer, and report the buffer, valid size and advanced write position. */ void decodeBinkStreamFrame(void *stream, s32 *outBuf, s32 *outSize, s32 dstPos, s32 *outDst, s32 arg5, u32 *arg6, u32 arg7, f32 arg8, s32 arg9) {
+    u8 *p = (u8 *)stream;
     u32 i, count;
-    s32 result = ((s32 (*)(s32, f32, u32, s32, s32, s32, s32, u32 *, u32, u32))fn_8011B2AC)(*(s32 *)p, *(f32 *)(p + 4), *(u32 *)(p + 0x10), *(s32 *)(p + 0x30), *(s32 *)(p + 0x24), *(s32 *)(p + 0x28), *(s32 *)(p + 0x14), (u32 *)arg3, *(u32 *)(p + 0x1C), *(u32 *)(p + 0x20));
+    s32 result = ((s32 (*)(s32, f32, u32, s32, s32, s32, s32, u32 *, u32, u32))fn_8011B2AC)(*(s32 *)p, *(f32 *)(p + 4), *(u32 *)(p + 0x10), *(s32 *)(p + 0x30), *(s32 *)(p + 0x24), *(s32 *)(p + 0x28), *(s32 *)(p + 0x14), (u32 *)dstPos, *(u32 *)(p + 0x1C), *(u32 *)(p + 0x20));
     if (*(s32 *)(p + 0x18)) *(s32 *)(p + 0x18) = 0;
     else {
         i = 0;
@@ -3753,9 +3753,9 @@ void decodeBinkStreamFrame(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 *arg4
         }
     }
     memcpy(*(void **)(p + 0x2C), (u8 *)*(void **)(p + 0x14) + (*(u32 *)(p + 8) - *(u32 *)(p + 0xC)), *(u32 *)(p + 0xC));
-    if (arg2) *arg2 = *(u32 *)(p + 8) - *(u32 *)(p + 0xC);
-    if (arg1) *arg1 = (s32)*(void **)(p + 0x14);
-    if (arg4) *arg4 = arg3 + result;
+    if (outSize) *outSize = *(u32 *)(p + 8) - *(u32 *)(p + 0xC);
+    if (outBuf) *outBuf = (s32)*(void **)(p + 0x14);
+    if (outDst) *outDst = dstPos + result;
 }
 #pragma pop
 /* Free one memory block: forwards to the shared deallocator axfxFreeBlock, which
