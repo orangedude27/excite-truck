@@ -351,13 +351,13 @@ u8 getStatSetupFlag(void *record) {
 }
 
 /* Forward an entry's command (+4) and value (+0x1C) to formatOptionValue along with the destination pointer and extra parameter. */
-void formatRecordEntry(void *entry, s32 dest, s32 param) {
-    s32 a2 = dest;
-    s32 a3 = param;
+/* Format a map marker record entry: forward its command (+4) and value (+0x1C) with the destination buffer/size to formatOptionValue. */ void formatRecordEntry(void *entry, s32 dest, s32 param) {
+    s32 buffer = dest;
+    s32 bufSize = param;
     s32 entryAddr = (s32)entry;
     s32 command = *(s32 *)(entryAddr + 4);
     s32 value = *(s32 *)(entryAddr + 0x1C);
-    formatOptionValue(command, value, a2, a3);
+    formatOptionValue(command, value, buffer, bufSize);
 }
 
 #pragma dont_inline on
