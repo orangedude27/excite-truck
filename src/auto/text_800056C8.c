@@ -2100,8 +2100,8 @@ s32 queueJumpCamOverrideForAllPlayers(void) {
     return queuePlayerGameOverride(0xb, -1);
 }
 
-/* PreRaceOverlay vtable slot 0x38: the overlay's "finished" byte, i.e. the flag at
- * +4 cached by refreshPhysicsModeFlag and cleared by clearOverlayFlag4. */
+/* PreRaceOverlay vtable slot 0x38: the overlay's "finished" byte — the flag at +4
+ * cached by refreshPhysicsModeFlag and cleared by clearOverlayFlag4. */
 u8 isPreRaceOverlayDone(void *obj) {
     return ((u8 *)obj)[4];
 }
