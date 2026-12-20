@@ -1838,7 +1838,7 @@ extern void fn_80069408(void);
 extern void deleteAllDevicesFiber(void);
 /* Periodic-alarm handler: switch to the WUD sync-device fiber (fn_80069408)
  * on the shared WUD alarm stack. */
-void fn_80069C14(u32 pAlarm, u32 pContext) {
+void wudSyncDeviceAlarm(u32 pAlarm, u32 pContext) {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_80069408, (u8*)&lbl_80393680 + 0x1000);
 }
 
@@ -2528,7 +2528,7 @@ s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks) {
         now = __OSGetSystemTime();
         period = (((*(volatile u32 *)0x800000F8) >> 2) / 1000) * 0x14;
         OSSetPeriodicAlarm(&control->sync_alarm, now, (s64)period,
-                           (OSAlarmHandler)fn_80069C14);
+                           (OSAlarmHandler)wudSyncDeviceAlarm);
         OSRestoreInterrupts(enabled);
         success = 1;
     }
