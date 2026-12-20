@@ -122,8 +122,8 @@ void suppressUiKeySound(void) {
 }
 
 #pragma noinline
+/* Clear the UI key-sound suppression flag (gUiKeySoundSuppressed) so key sounds play again. */
 void clearUiKeySoundSuppression(void) {
-    /* Clear the UI key-sound suppression flag (gUiKeySoundSuppressed) so key sounds play again. */
     gUiKeySoundSuppressed = 0;
 }
 
