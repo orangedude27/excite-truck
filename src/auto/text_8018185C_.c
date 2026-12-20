@@ -2984,7 +2984,7 @@ extern int gCarStateRecords;
 }
 
 /* Set this object's car-element +8 field to -10, indexing the 0x9C-byte entry set by the object's element index at +0x1EC. */
-void resetCarStateRecordField8(void *object) {
+/* Reset field +8 of this object's 0x9C-byte car-engine-sound state record in gCarStateRecords (indexed by element index at +0x1EC) to the -10 sentinel. */ void resetCarStateRecordField8(void *object) {
     *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)object + 0x1EC) * 0x9C) + 8) = -10;
 }
 
