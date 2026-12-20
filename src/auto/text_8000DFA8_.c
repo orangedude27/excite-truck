@@ -649,7 +649,7 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
 void drawValueBanner(s32 value, s32 arg1) {
     extern s32 fontGlyphHeight(s32);
     extern f32 getScreenLayoutTop(void);
-    extern f32 fn_80011E70(void);
+    extern f32 getHudScreenCenterX(void);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
     extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
@@ -670,7 +670,7 @@ void drawValueBanner(s32 value, s32 arg1) {
      * by two frames from the interlude-art sheet when that sheet is present. */
     temp_f1 = (f32)fontGlyphHeight(gValueBannerFont);
     textScale = lbl_80560300 / temp_f1;
-    baseX = fn_80011E70();
+    baseX = getHudScreenCenterX();
     baseY = getScreenLayoutTop();
     if (gInterludeArtFile != 0) {
         iconWidth = getPictureWidth(gInterludeArtFile, 0);
@@ -727,7 +727,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
  * The original took a second, unused argument. */
 /* Draws a bottom-screen interlude text banner: a translucent panel with end caps and centred, shadowed text. */ void drawInterludeBanner(const char *text) {
     extern f32 fn_80011E60(void);
-    extern f32 fn_80011E70(void);
+    extern f32 getHudScreenCenterX(void);
     extern f32 getTextWidth(s32, f32);
     extern f32 getPictureHeight(s32, s32);
     extern f32 getPictureWidth(s32, s32);
@@ -735,7 +735,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
     /* Scale the UI font so a line is INTERLUDE_TEXT_HEIGHT pixels tall, and lay
      * the text out centred on the screen's horizontal middle. */
     f32 textScale = INTERLUDE_TEXT_HEIGHT / (f32)fontGlyphHeight(INTERLUDE_FONT);
-    f32 centerX = fn_80011E70();
+    f32 centerX = getHudScreenCenterX();
     f32 baseY = INTERLUDE_BOTTOM_GAP + fn_80011E60();
     f32 textWidth = textScale * ((f32 (*)(s32, const char *, f32))getTextWidth)(
         INTERLUDE_FONT, text, ONE_PIXEL);
@@ -2018,7 +2018,7 @@ f32 fn_80011E60(void) {
     return gScreenLayoutBox[3];
 }
 
-f32 fn_80011E70(void) {
+f32 getHudScreenCenterX(void) {
     f32 horizontalCenter;
     /* Horizontal centre of the whole-screen layout box gScreenLayoutBox, stored as
      * {top, left, right, bottom}: (left + right) * 0.5 (gFloatHalf). */
@@ -2757,7 +2757,7 @@ void fn_8000EF74(register s32 arg0) {
     f32 temp_f26;
     f32 temp_f25;
     if (*(s32 *)((u8 *)&lbl_803514A0 + 0x288) != 0) {
-        if (arg0 < 0) temp_f29 = fn_80011E70();
+        if (arg0 < 0) temp_f29 = getHudScreenCenterX();
         else temp_f29 = fn_80011E04(arg0);
         root = (u8 *)&lbl_803514A0;
         entry1 = root;

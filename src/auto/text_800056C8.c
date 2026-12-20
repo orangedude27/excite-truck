@@ -955,7 +955,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
 #pragma pop
 
 extern void fn_8027AA48(void);
-extern void fn_80011E70(void);
+extern void getHudScreenCenterX(void);
 extern void getScreenLayoutVerticalCentre(void);
 extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void hudDrawWidgetPair(void *, void *, s32);
@@ -1001,7 +1001,7 @@ extern "C" void fn_800066B4(void *arg0) {
     f32 temp3;
     fn_8027AA48();
     void *(*get2)(void *, s32, s32);
-    fn_80011E70();
+    getHudScreenCenterX();
     two = 2;
     getScreenLayoutVerticalCentre();
     ((void (*)(u32, f32, f32, f32, f32, f64))drawSolidQuad)(0x7F000000, lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C, (f64)two);
