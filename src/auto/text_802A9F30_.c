@@ -530,12 +530,15 @@ extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
 extern "C" float lbl_8055CC6C;
 extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
+    f32 __repair_pin_1 = 255.0f; f32 __repair_pin_0 = 0.125f;
     struct LocalHelper {
         static inline int roundInt(float x) {
             return (int)(x < 0.0f ? x - 0.5f : 0.5f + x);
         }
         static inline unsigned int packColor(int a, int r, int g, int b) {
-            return (((unsigned int)(a & 0xFF)) << 24) | (((unsigned int)(r & 0xFF)) << 16) | (((unsigned int)(g & 0xFF)) << 8) | ((unsigned int)(b & 0xFF));
+  unsigned int temp;
+            temp = (((unsigned int)(a & 0xFF)) << 24) | (((unsigned int)(r & 0xFF)) << 16) | (((unsigned int)(g & 0xFF)) << 8) | ((unsigned int)(b & 0xFF));
+            return temp;
         }
     };
     float *arg;
@@ -566,8 +569,8 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
             r = lbl_8055CC70;
             g = lbl_8055CC78;
             b = lbl_8055CC74;
-            t = (float)n * 0.125f;
-            falpha = lbl_8055CC6C * (t * (255.0f * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
+            t = (float)n * (__repair_pin_0 = 0.125f);
+            falpha = lbl_8055CC6C * (t * ((__repair_pin_1 = 255.0f) * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
             alpha = LocalHelper::roundInt(falpha);
             color = LocalHelper::packColor(alpha, r, g, b);
             updateDrawListActiveFlag(color, 1, sp8, spC, sp10, (i % 2) ? 0.0f : 1.0f, baseV - t);
@@ -1098,7 +1101,7 @@ void fn_802AB770(int arg0) {
     setViewRangeEnabled(gSavedScaleOnFlag);
 }
 
-/* Alias of fn_8028E070: record the given particle time in lbl_8055F738 and set
+/* Alias of fn_8028E070: record the given particle time in gParticleFrameTime and set
    the particle-add flag lbl_8055F73C (called by fn_80255D3C). */
 void fn_802AB9E0(float time) { fn_8028E070(time); }
 

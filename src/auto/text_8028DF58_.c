@@ -114,7 +114,7 @@ extern void appendToList(void *, int);
 extern void noopPostCreateHook(int, int);
 extern float sEmitFullSpread;
 extern void emitEffectEntryOnPhaseWrap(void *, int, float *, float);
-extern float lbl_8055F738;
+extern float gParticleFrameTime;
 extern unsigned char lbl_8055F73C;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
@@ -182,7 +182,7 @@ void initEffectsSystem(void) {
 
 /* Set the particle system's frame time to `time` and allow particle adds. */
 void fn_8028E070(float time) {
-    #define gParticleTime     lbl_8055F738
+    #define gParticleTime     gParticleFrameTime
     #define gAllowParticleAdd lbl_8055F73C
     gParticleTime = time;
     gAllowParticleAdd = 1;
@@ -197,7 +197,7 @@ __declspec(section ".data") extern int gPrimaryEmitterList;
 /* End a particle update pass: advance every effect in the primary emitter list by
  * the frame time, then disallow further particle adds. */
 /* End the particle update pass: advance every effect in the primary emitter list by the frame time, then disallow further particle adds. */ void endParticleUpdatePass(void) {
-#define gParticleTime lbl_8055F738
+#define gParticleTime gParticleFrameTime
 #define gAllowParticleAdd lbl_8055F73C
     EfList *list;
     int *emitter;
@@ -252,7 +252,7 @@ void resetPrimaryEmitterPlayback(void) {
     int i;
     emitter = (int *)&gPrimaryEmitterList;
     list = (EfList *)emitter;
-    lbl_8055F738 = 0.0f;
+    gParticleFrameTime = 0.0f;
     i = 0;
     goto test;
 body:
@@ -270,7 +270,7 @@ test:
  * particle update pass, so adds made outside it can be reported
  * ("particle: added particle outside of ParticlePreUpdate() and
  * ParticlePostUpdate()"). */
-#define gParticleTime     lbl_8055F738
+#define gParticleTime     gParticleFrameTime
 #define gAllowParticleAdd lbl_8055F73C
 
 /* Start a particle update pass: stamp this frame's game time and allow particle adds. */ void beginParticleUpdatePass(void) {
@@ -1448,7 +1448,7 @@ void appendParticleEntry(void *emitterPtr, int basePosAddr, float *generatedPos,
     entry.p.b.x = generatedPos[0];
     entry.p.b.y = generatedPos[1];
     entry.p.b.z = generatedPos[2];
-    entry.v6 = lbl_8055F738;
+    entry.v6 = gParticleFrameTime;
     entry.f1 = scale;
     switch (emitter->mode) {
     case 0:
@@ -1628,7 +1628,7 @@ void fn_80290224(void *arg0, void *arg1, int arg2) {
         dsub.x = bb[3] - bb[0];
         dsub.y = bb[4] - bb[1];
         dsub.z = bb[5] - bb[2];
-        one = lbl_8055F738;
+        one = gParticleFrameTime;
         dadd.x = bb[3] + bb[0];
         dadd.y = bb[4] + bb[1];
         dadd.z = bb[5] + bb[2];
@@ -1787,7 +1787,7 @@ int __repair_phase_g;
     dsub.x = bb[3] - bb[0];
     dsub.y = bb[4] - bb[1];
     dsub.z = bb[5] - bb[2];
-    one = lbl_8055F738;
+    one = gParticleFrameTime;
     dadd.x = bb[3] + bb[0];
     dadd.y = bb[4] + bb[1];
     dadd.z = bb[5] + bb[2];
@@ -1956,7 +1956,7 @@ void fn_80290FC4(void *arg0, void *arg1, int arg2)
 
   cam = (float *) DrawList_getCurrentMatrix();
   k0 = 0.5f * (*((float *) (((char *) arg0) + 0x48)));
-  one = lbl_8055F738;
+  one = gParticleFrameTime;
   for (i = 0; i < 8; i++)
   {
     buf.idx[(i * 6) + 0] = i * 4;
@@ -2128,7 +2128,7 @@ unsigned char fn_80291720(void *object) {
 
 #pragma dont_inline reset
 extern int lbl_8055F748;
-extern float lbl_8055F738;
+extern float gParticleFrameTime;
 extern unsigned char lbl_8055F73C;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
