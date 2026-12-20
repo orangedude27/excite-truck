@@ -1968,7 +1968,7 @@ u16 BTM_GetNumAclLinks(void)
 }
 
 /* Returns btm_cb.acl_disc_reason: the reason the last ACL link was dropped. */
-u8 getBtmAclDiscReason(void) {
+/* Returns btm_cb.acl_disc_reason: the reason the last ACL link was dropped. */ u8 getBtmAclDiscReason(void) {
     #define btm_cb_acl_disc_reason (btmControlBlock[0x27BF])
     return btm_cb_acl_disc_reason;
     #undef btm_cb_acl_disc_reason
