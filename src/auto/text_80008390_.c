@@ -146,7 +146,7 @@ extern void setCscriptMovieEndTick(float);
 extern int getPlaybackRangeSeconds(float *, float *);
 extern float getGameTimeSeconds(void);
 extern void queueTrackDeltaBackwardForPlayer(int);
-extern void fn_801E85CC(int);
+extern void queueTrackDeltaForwardForPlayer(int);
 extern void drawUITextf(int, int, const char *, ...);
 extern int sprintf(char *, const char *, ...);
 #define ID_LIST (&gSoundTestCommandIds)
@@ -726,7 +726,7 @@ void fn_80008F98(void)
           break;
 
         case 0x121:
-          fn_801E85CC(0);
+          queueTrackDeltaForwardForPlayer(0);
           break;
 
         case 0x122:

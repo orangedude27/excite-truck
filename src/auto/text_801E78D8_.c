@@ -793,7 +793,7 @@ extern unsigned long sSlotConfigIdCache[];
 
 extern long queueTrackDelta(long);
 /* Queue a forward (+1) track-selection delta for a player, using the current player when the index is negative. */
-void fn_801E85CC(long playerIndex) {
+void queueTrackDeltaForwardForPlayer(long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     queueTrackDelta(playerIndex);
