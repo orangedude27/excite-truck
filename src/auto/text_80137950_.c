@@ -100,8 +100,8 @@ void setSelectedLeague(void* league) {
 
 /* Clear the selected AI league: set the current-league index to -1 (none). */
 #define s_currentLeague sSelectedLeague
+/* Mark no AI league as selected (-1), so callers fall back to the default. */
 void clearSelectedLeague(void) {
-    /* -1 marks that no AI league is currently selected. */
     s_currentLeague = (void*)-1;
 }
 #undef s_currentLeague
