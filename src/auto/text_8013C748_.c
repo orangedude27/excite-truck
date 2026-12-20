@@ -212,9 +212,9 @@ extern "C" int findChassisClassType(const char *chassisName) {
 #pragma cplusplus off
 #pragma scheduling on
 #pragma pop
-int getCarClassTypeByName(void) {
+int getCarClassTypeByName(const char *name) {
     /* Return the class-type field (+4) of the car-class registry entry found by findCarClassEntryByName. */
-    void *entry = findCarClassEntryByName();
+    void *entry = findCarClassEntryByName(name);
     return *(int *)((char *)entry + 4);
 }
 
