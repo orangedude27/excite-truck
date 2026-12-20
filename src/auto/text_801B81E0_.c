@@ -518,7 +518,7 @@ extern "C" void fn_801B8778(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f46();
 }
 #pragma cplusplus on
-extern "C" void stopArenaEventMaster(void) {
+/* Forward the arena-event master's stop handler (its f47 vtable slot); disableArenaEvent calls this to end the event. */ extern "C" void stopArenaEventMaster(void) {
     /* Forward the f47() virtual call to the arena-event master object (gArenaMaster). */
     ((Dummy_801B8318 *)gArenaMaster)->f47();
 }
