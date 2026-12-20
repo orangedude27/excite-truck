@@ -27,7 +27,7 @@ s32 fn_802B9ACC(void *);
 void readRoadObjectBounds(void *, float *, float *);
 int gridCellSizeForCoord(int);
 short getRoadObjectGridX(void *);
-int fn_802B9914(void *);
+int getRoadObjectGridY(void *);
 
 typedef struct RenderBatch { u16 **items; int count; int unused; struct RenderBatch *next; } RenderBatch;
 typedef struct RenderNode { RenderBatch *batches; int count; int type; u8 enabled; char pad[3]; struct RenderNode *next; char data[0x40]; } RenderNode;
@@ -444,7 +444,7 @@ void fn_802B9108(short arg0) {
                 while (node != 0) {
                     void *pp = ((void *(*)(void *))fn_802B9960)(node);
                     if (frame.sz == (s16)gridCellSizeForCoord(getRoadObjectGridX(pp))) {
-                        s16 y = (s16)fn_802B9914(pp);
+                        s16 y = (s16)getRoadObjectGridY(pp);
                         insertRoadObjectIntoGrid(&frame.sz, (s32)node, getRoadObjectGridX(pp), y);
                     }
                     node = *(void **)((char *)node + 0x10);
@@ -635,7 +635,7 @@ void fn_802B9108(short arg0) {
 }
 
 /* Return the signed short at +0x18 of a racing-line RoadObject (companion to getRoadObjectGridX's +0x14 index). */
-int fn_802B9914(void *roadObject) {
+int getRoadObjectGridY(void *roadObject) {
     return (short)((int *)roadObject)[6];
 }
 
