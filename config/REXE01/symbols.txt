@@ -4040,7 +4040,7 @@ CommandProc__Q46nw4hbm3snd6detail9MmlParserCFPQ46nw4hbm3snd6detail11MmlSeqTrackU
 noteOnThunk = .text:0x800EE060; // type:function size:0x18
 ReadArg__Q46nw4hbm3snd6detail9MmlParserCFPPCUcPQ46nw4hbm3snd6detail9SeqPlayerPQ46nw4hbm3snd6detail8SeqTrackQ56nw4hbm3snd6detail9MmlParser10SeqArgType = .text:0x800EE078; // type:function size:0x1F0
 __ct__Q46nw4hbm3snd6detail11MmlSeqTrackFv = .text:0x800EE268; // type:function size:0x78
-fn_800EE2E0 = .text:0x800EE2E0; // type:function size:0x14
+parseMmlSeqTrack = .text:0x800EE2E0; // type:function size:0x14
 deleteMmlSeqTrackIfDeleting = .text:0x800EE2F4; // type:function size:0x40
 AllocTrack__Q46nw4hbm3snd6detail20MmlSeqTrackAllocatorFPQ46nw4hbm3snd6detail9SeqPlayer = .text:0x800EE334; // type:function size:0x68
 FreeTrack__Q46nw4hbm3snd6detail20MmlSeqTrackAllocatorFPQ46nw4hbm3snd6detail8SeqTrack = .text:0x800EE39C; // type:function size:0x8C

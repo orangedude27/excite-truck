@@ -2426,7 +2426,7 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail11MmlSeqTrackFv(void *this_) {
 }
 #pragma pop
 
-extern "C" void fn_800EE2E0(void *track, s32 doNoteOn) {
+extern "C" void parseMmlSeqTrack(void *track, s32 doNoteOn) {
     extern s32 Parse__Q46nw4hbm3snd6detail9MmlParserCFPQ46nw4hbm3snd6detail11MmlSeqTrackb(void *, void *, s32);
     /* Ask the MmlParser held at +0xBC of this MmlSeqTrack to parse it. */
     Parse__Q46nw4hbm3snd6detail9MmlParserCFPQ46nw4hbm3snd6detail11MmlSeqTrackb(*(void **)((u8 *)track + 0xBC), track, doNoteOn);
