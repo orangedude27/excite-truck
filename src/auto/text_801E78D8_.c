@@ -820,10 +820,10 @@ loop:
 
 #define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
-long GetPlayerCarIndex(long playerIndex) {
+/* Return the car-manager entry index at +0x64 of a player config; negative index selects the current player. */ long GetPlayerCarIndex(long player) {
     /* Return the car-manager entry index at +0x64 of the given player's config (negative index means current player). */
-    if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
-    return *(long *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x64);
+    if (player < 0) player = (long)CurrentPlayerIndex;
+    return *(long *)((char *)sPlayerConfigs + player * 0xE0 + 0x64);
 }
 #undef CurrentPlayerIndex
 #undef sPlayerConfigs
@@ -1314,7 +1314,7 @@ void fn_801E8F10(long arg0) {
     struct Rec78 *p;
     long i;
     volatile long cnt;
-    long res;
+    unsigned long res;
     unsigned temp;
 #define X(n) loc.r.b##n = p->b##n;
 #define Y10 X(10) X(11) X(12) X(13) X(14) X(15) X(16) X(17) X(18) X(19)
