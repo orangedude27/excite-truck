@@ -34,7 +34,7 @@ extern void fn_8012F57C(int, void *, void *, float);
 #pragma dont_inline on
 /* Integrate one axis of constant-acceleration motion over dt:
    pos + vel*dt + 0.5*accel*dt^2 (lbl_80562418 is 0.5f). */
-float integrateAccelerationAxis(float pos, float vel, float accel, float dt) {
+/* Integrate one axis of constant-acceleration motion over dt: pos + vel*dt + 0.5*accel*dt^2 (lbl_80562418 is 0.5f). */ float integrateAccelerationAxis(float pos, float vel, float accel, float dt) {
     float half = lbl_80562418 * accel;
     vel *= dt;
     pos += vel;
