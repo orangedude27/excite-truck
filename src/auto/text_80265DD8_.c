@@ -1371,7 +1371,7 @@ void fn_80267EE0(void) {
 }
 
 /* Return the camera record at cameraIndex in the 4-entry gCamera array. */
-void *getCameraRecord(int cameraIndex) {
+/* Returns a pointer to the Camera record (CAMERA_SIZE bytes) at cameraIndex in the 4-entry sCameras array. */ void *getCameraRecord(int cameraIndex) {
     return sCameras + cameraIndex * CAMERA_SIZE;
 }
 
