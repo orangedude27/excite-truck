@@ -26,7 +26,7 @@ void PumpAndPopPointerEvent(int record) {
     popPointerEvent((void *)record);
 }
 
-void getPointerPosition(int *outX, int *outY, int *outButtons) {
+/* Copy the current pointer X/Y position and button bitmask into the caller's outputs. */ void getPointerPosition(int *outX, int *outY, int *outButtons) {
     /* Copy the current pointer X/Y position and button bitmask into the caller's outputs. */
     *outX = currentPointerX;
     *outY = currentPointerY;
