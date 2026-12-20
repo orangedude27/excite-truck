@@ -144,7 +144,7 @@ done:
     }
     return 0;
 }
-void saveWindowMenuIndex(void) {
+/* Save the active UI window's menu index so fn_80249744 can restore it later */ void saveWindowMenuIndex(void) {
 #define sSavedMenuIndex gSavedWindowMenuIndex
 #define GetMenuIndex    getActiveWindowMenuIndex
     /* Save the active UI window's current menu index so it can be restored later (fn_80249744). */
