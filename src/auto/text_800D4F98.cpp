@@ -5039,7 +5039,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2) {
     return 1;
 }
 #pragma pop
-extern "C" void fn_800D54E0(s32 archive, s32 subDirFourCC, s32 fileName, s32 outSize) {
+extern "C" void getArcFileAddressViaArchive(s32 archive, s32 subDirFourCC, s32 fileName, s32 outSize) {
     /* Load a file from this archive: pass its stored ARC handle (+4) and root directory (+0x30) to the resolver. */
     getArcFileAddress(archive + 4, archive + 0x30, subDirFourCC, fileName, outSize, subDirFourCC);
 }
