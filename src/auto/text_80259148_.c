@@ -1390,7 +1390,7 @@ extern void *getCurrentUIContext(void);
 extern void fn_8025B134(void);
 extern void copyNineWords(void *, const void *);
 extern float fn_8025B0A8(void *);
-extern float fn_8025B0C4(float);
+extern float sinSingle(float);
 extern void buildScaleMatrix3x3(void *, float, float, float);
 extern void MRModel_GetBoundingBoxArray(int, void *);
 extern void Abend_Log(const char *, ...);
@@ -1439,7 +1439,7 @@ void fn_8025AE18(void *arg0) {
         float *vp = values;
         t = lbl_80563B18 * vp[index - 1];
         size = t * lbl_80563B1C;
-        ratio = size / fn_8025B0C4(lbl_80563B1C * lbl_8055F39C);
+        ratio = size / sinSingle(lbl_80563B1C * lbl_8055F39C);
         temp = lbl_80563B20 + size;
         size = temp;
         camera = (char *)DrawList_getCurrentMatrix();
@@ -1488,7 +1488,7 @@ f32 fn_8025B0A8(void *pair) {
 }
 
 /* Return the sine of an angle (in radians) as a float. */
-f32 fn_8025B0C4(f32 radians) {
+f32 sinSingle(f32 radians) {
     return (f32)sin(radians);
 }
 
