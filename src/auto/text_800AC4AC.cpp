@@ -270,7 +270,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
-extern "C" u32 fn_800A4C04(u8 *);
+extern "C" u32 readLe16(u8 *);
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
 extern "C" s32 getStrPosForm(void *, u32);
@@ -9300,7 +9300,7 @@ extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord);
 extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength);
 
 
-extern "C" u32 fn_800A4C04(u8 *bytes);
+extern "C" u32 readLe16(u8 *bytes);
 
 
 extern "C" void byteSwapPairs(void *arg0, s32 arg1);

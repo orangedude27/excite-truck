@@ -320,7 +320,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
-extern "C" u32 fn_800A4C04(u8 *);
+extern "C" u32 readLe16(u8 *);
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
 extern "C" s32 getStrPosForm(void *, u32);
@@ -9693,8 +9693,8 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
     while ((s8)*arg1 != 0) {
         temp_r23 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg1);
         var_r31 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
-        var_r30 = (u16)((temp_r23 == 1) ? vfiToupper((s8)*arg1) : (u16)fn_800A4C04(arg1));
-        var_r29 = (u16)((var_r31 == 1) ? vfiToupper((s8)*arg0) : (u16)fn_800A4C04(arg0));
+        var_r30 = (u16)((temp_r23 == 1) ? vfiToupper((s8)*arg1) : (u16)readLe16(arg1));
+        var_r29 = (u16)((var_r31 == 1) ? vfiToupper((s8)*arg0) : (u16)readLe16(arg0));
         if (temp_r23 == 2) {
             M2C_FIELD(table, s32 (**)(u8 *, u16 *), 0x48)(arg1, &spA);
             if (spA >= 0xFF41U && spA <= 0xFF5AU) { var_r3_3 = 1U; spA -= 0x20; } else var_r3_3 = 0U;
@@ -9715,14 +9715,14 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
         case 0x2A:
             do {
                 temp_r3_2 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg1);
-                var_r30 = (u16)((temp_r3_2 == 1) ? vfiToupper((s8)*arg1) : (u16)fn_800A4C04(arg1));
+                var_r30 = (u16)((temp_r3_2 == 1) ? vfiToupper((s8)*arg1) : (u16)readLe16(arg1));
                 arg1 = &arg1[temp_r3_2];
                 if ((u16)var_r30 == 0x3FU) {
                     if (var_r29 == 0) return 1;
                     arg0 = &arg0[var_r31];
                     temp_r3_3 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
                     var_r31 = temp_r3_3;
-                    var_r29 = (u16)((temp_r3_3 == 1) ? vfiToupper((s8)*arg0) : (u16)fn_800A4C04(arg0));
+                    var_r29 = (u16)((temp_r3_3 == 1) ? vfiToupper((s8)*arg0) : (u16)readLe16(arg0));
                 }
             } while ((u16)var_r30 == 0x3FU || (u16)var_r30 == 0x2AU);
             if (var_r30 == 0) return 0;
@@ -9735,7 +9735,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
                 }
                 temp_r3_4 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
                 var_r31 = temp_r3_4;
-                var_r29 = (u16)((temp_r3_4 == 1) ? vfiToupper((s8)*arg0) : (u16)fn_800A4C04(arg0));
+                var_r29 = (u16)((temp_r3_4 == 1) ? vfiToupper((s8)*arg0) : (u16)readLe16(arg0));
             }
             if ((s8)*arg0 == 0 || (s8)*arg1 == 0) *arg2 = one;
         default:
@@ -26431,7 +26431,7 @@ extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength) {
 
 /* Read the little-endian 16-bit unsigned value (a two-byte character code in
  * the VFiPFPATH name matcher) stored in the two bytes at `bytes`. */
-extern "C" u32 fn_800A4C04(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
+extern "C" u32 readLe16(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
 
 extern "C" void byteSwapPairs(void *arg0, s32 arg1) {
     u8 *b = (u8 *)arg0;

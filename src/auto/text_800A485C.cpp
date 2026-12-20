@@ -270,7 +270,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
-extern "C" u32 fn_800A4C04(u8 *);
+extern "C" u32 readLe16(u8 *);
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
 extern "C" s32 getStrPosForm(void *, u32);
@@ -6239,7 +6239,7 @@ extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord) { return (highWord << 16) 
 
 /* Read the little-endian 16-bit unsigned value (a two-byte character code in
  * the VFiPFPATH name matcher) stored in the two bytes at `bytes`. */
-extern "C" u32 fn_800A4C04(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
+extern "C" u32 readLe16(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
 
 /* Swap adjacent byte pairs over numBytes bytes (a 16-bit endian conversion for VFiPFENT LFN entry fields). */ extern "C" void byteSwapPairs(void *buffer, s32 numBytes) {
     u8 *b = (u8 *)buffer;
