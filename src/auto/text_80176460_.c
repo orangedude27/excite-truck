@@ -1076,7 +1076,7 @@ extern void forEachPhysicsListener(void *);
 extern void notifyPhysicsListener(void *);
 extern void callPhysicsListenerUpdate(int *);
 extern void callPhysicsListenerSlot14(int *);
-/* Notify every registered physics listener through its slot-0 virtual method. */
+/* Run every registered physics listener's slot-0 virtual method via forEachPhysicsListener. */
 void notifyAllPhysicsListeners(void) { forEachPhysicsListener((void *)notifyPhysicsListener); }
 
 #pragma push
