@@ -722,7 +722,7 @@ s32 ARCClose(void) {
 }
 
 /* No-op stub that always reports success (zero). */
-s32 fn_80006244(void) {
+s32 nullMasterReportsFalse(void) {
     return 0;
 }
 
