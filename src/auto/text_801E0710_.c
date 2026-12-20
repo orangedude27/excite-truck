@@ -717,7 +717,7 @@ void drawBoostArea(s32 arg0, s32 arg1)
   }
 }
 /* Return the address of boost-area record `index` from a list whose data pointer is at *listData (records are 0x1C bytes). */
-s32 boostAreaRecordAt(s32 *listData, s32 index) { return *listData + index * 0x1C; }
+/* Return the address of boost-area record `index` (0x1C bytes each) from the list whose data pointer is at *listData. */ s32 boostAreaRecordAt(s32 *listData, s32 index) { return *listData + index * 0x1C; }
 
 void shutdownBoostMan(void);
 #pragma cplusplus on
