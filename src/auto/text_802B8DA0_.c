@@ -5,7 +5,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_801602B0(void *);
-extern float fn_80141C9C(float);
+extern float floorFloat(float);
 extern float lbl_80564CB0;
 extern float lbl_80564CC8;
 extern double lbl_80564CB8;
@@ -415,8 +415,8 @@ void fn_802B9108(short arg0) {
                     fn_801602B0(frame.vec1);
                     fn_801602B0(frame.vec2);
                     fn_802B9AA4(((void *(*)(void *))fn_802B9AC8)(node), frame.vec1, frame.vec2);
-                    minX = (s16)((halfCell + cellSize * fn_80141C9C(frame.vec1[0] / cellSize)) / k1);
-                    minY = (s16)((halfCell + cellSize * fn_80141C9C(frame.vec1[1] / cellSize)) / k1);
+                    minX = (s16)((halfCell + cellSize * floorFloat(frame.vec1[0] / cellSize)) / k1);
+                    minY = (s16)((halfCell + cellSize * floorFloat(frame.vec1[1] / cellSize)) / k1);
                     maxX = (s16)((cellSize * fn_802B9A80(frame.vec2[0] / cellSize) - halfCell) / k1);
                     maxY = (s16)((cellSize * fn_802B9A80(frame.vec2[1] / cellSize) - halfCell) / k1);
                     for (x = minX; x <= maxX; x = (s16)(x + frame.sz * 2)) {

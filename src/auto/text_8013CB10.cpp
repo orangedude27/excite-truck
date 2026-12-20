@@ -2965,7 +2965,7 @@ extern "C" s32 getEntryInfoValue(s32);
 extern "C" void fn_8013EB0C(void *, s32);
 extern "C" u32 updateResultsOverlayRow(void *, void *);
 extern "C" void fn_80141C84(void *, s32);
-extern "C" f32 fn_80141C9C(f32);
+extern "C" f32 floorFloat(f32);
 extern "C" void setChallengeCompleteTexts(char *);
 extern "C" void setChallengeTimedOutText(char *);
 extern "C" s32 fn_80141E90(f32 *, f32);
@@ -3141,7 +3141,7 @@ extern "C" void fn_80141574(char *arg0) {
                             setChallengeCompleteTexts((char *)(self + 0x134));
                         *(s32 *)(e + 0x11C) = 1;
                         *(f32 *)(e + 0x120) = f30;
-                        s32 v = (s32)fn_80141C9C(*(f32 *)(e + 0x108));
+                        s32 v = (s32)floorFloat(*(f32 *)(e + 0x108));
                         *(s32 *)(e + 0x114) = v;
                         s32 tot = *(s32 *)(e + 0x10C) + v;
                         *(s32 *)(e + 0x10C) = tot;
@@ -3178,7 +3178,7 @@ extern "C" char challengeComplete1Key[];
 extern "C" char challengeComplete2Key[];
 extern "C" char challengeTimedOutKey[];
 // Returns floor(value): the greatest integer less than or equal to value.
-extern "C" f32 fn_80141C9C(f32 value) {
+extern "C" f32 floorFloat(f32 value) {
     return floor(value);
 }
 

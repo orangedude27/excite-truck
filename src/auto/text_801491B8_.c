@@ -10,7 +10,7 @@ extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678,
 extern f32 lbl_80561648, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
-extern f32 fn_80141C9C(f32);
+extern f32 floorFloat(f32);
 extern s32 roundHalfAwayFromZero(f32);
 extern void fn_80142B60(void *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
@@ -893,7 +893,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
           fn_8014AF58(it);
           fn_8014AED8(it);
           {
-            f32 v = fn_80141C9C(fn_8014AED8(it));
+            f32 v = floorFloat(fn_8014AED8(it));
             fn_8014AF58(it);
             (void) v;
             if ((*((s32 *) (r24 + 0x1254))) == 0)
@@ -6678,7 +6678,7 @@ extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
-extern f32 fn_80141C9C(f32);
+extern f32 floorFloat(f32);
 extern s32 roundHalfAwayFromZero(f32);
 extern void fn_80142B60(void *);
 extern u8 lbl_8032D358[];
