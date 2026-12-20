@@ -10,5 +10,5 @@ void initSharedPointer(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800DFC5C_0)(void) = initSharedPointer;
+__declspec(section ".ctors") void (* const _ctor_initSharedPointer_0)(void) = initSharedPointer;
 #pragma force_active reset
