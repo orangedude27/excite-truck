@@ -107,7 +107,7 @@ check:
 
 /* Fetch the model pointer held at +0xC of the resource referenced by node+4;
    callers pass it to getTreeModelDrawCost to count that model's entries. */
-void *getTreeModelForDrawCost(void *node) {
+/* Fetch the model pointer held at +0xC of the resource referenced by node+4; callers pass it to getTreeModelDrawCost to count that model's entries. */ void *getTreeModelForDrawCost(void *node) {
     return *(void **)(*(char **)((char *)node + 4) + 0xC);
 }
 
