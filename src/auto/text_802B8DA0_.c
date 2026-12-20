@@ -741,7 +741,7 @@ void insertRoadObjectIntoGrid(void *frame, s32 object, s32 gridX, s32 gridY)
 }
 extern double ceil(double);
 // Returns ceil(value): the smallest integer greater than or equal to value.
-float ceilFloat(float value) {
+/* Return ceil(value): the smallest integer greater than or equal to value. */ float ceilFloat(float value) {
     return ceil(value);
 }
 
