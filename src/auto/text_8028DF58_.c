@@ -656,7 +656,8 @@ void clearEffectTableCache(void *table) {
 
 // Reset the entry count (at +0x600) of this 0x18-byte-entry cache table to zero.
 void resetEffectTableCacheCount(void *table) {
-    *(int *)((char *)table + 0x600) = 0;
+    /* Empty the effect-table cache by resetting its live entry count at +0x600 (see EfTableCache.count); twin of clearEffectTableCache. */
+    ((EfTableCache *)table)->count = 0;
 }
 
 #pragma push
