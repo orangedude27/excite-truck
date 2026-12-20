@@ -1147,17 +1147,17 @@ extern "C" void stopMusicSound(void *sound) {
     ((SoundObj *)sound)->v0(-1);
 }
 
-extern int lbl_8055ED94;
+extern int sSoundGrabFailCount;
 extern char lbl_8033BD58[];
 extern "C" void Sound3D_flushQueuedMix(void *, int, int);
 extern "C" void Sound3D_zoneUpdate(void *, void *, int);
 extern "C" void *initSoundObject(void *, int, int);
 extern "C" void Abend_Log(const char *, ...);
-extern int lbl_8055ED94;
+extern int sSoundGrabFailCount;
 extern "C" void Abend_Log(const char *, ...);
 // Reports a sound "grab failed" error, logging the sound name with an incrementing counter.
 // Keep the format label array-typed so MWCC emits the original lis/addi address load.
 extern "C" void fn_80207938(int soundName) {
-    Abend_Log(lbl_8033BD58, ++lbl_8055ED94, soundName);
+    Abend_Log(lbl_8033BD58, ++sSoundGrabFailCount, soundName);
 }
 
