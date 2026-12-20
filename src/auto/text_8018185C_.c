@@ -2456,7 +2456,7 @@ void updateTruckDirtySpeed(void *truck, float blend) {
 }
 #pragma cplusplus off
 /* Reset the truck's countdown/timer field at offset 0x2650 to 4.0. */
-void fn_8018A174(void *truck) {
+void resetTruckCountdown(void *truck) {
     *(float *)((unsigned char *)truck + 0x2650) = lbl_80561D2C;
 }
 

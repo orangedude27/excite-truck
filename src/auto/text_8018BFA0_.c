@@ -1156,7 +1156,7 @@ void *getRaceStateBlock();              /* extern */
 void *getRegisteredObject(int);                             /* extern */
 int appendEventRecord(int, float *, int);       /* extern */
 int getArenaCarState(float, float, float, float, float, float);      /* extern */
-int fn_8018A174(void *);                        /* extern */
+int resetTruckCountdown(void *);                        /* extern */
 void fn_8018F76C(void *, int);                   /* extern */
 int forwardTwoArgsToArenaMaster(int, int);                      /* extern */
 void fn_801BF2A4(void *, int, float *, void *, void *, int, void *, float, float, float); /* extern */
@@ -1440,7 +1440,7 @@ block_11:
                     if (arg4 >= 0) {
                         var_f22 = temp_f1_2 * lbl_80561F98;
                         if (((int) M2C_FIELD(arg0, int *, 0x1F0) != 0x50) && (M2C_FIELD(arg0, float *, 0x25BC) <= s_floatEpsilon) && ((M2C_FIELD(getRegisteredObject(arg4), float *, 0x25BC) > s_floatEpsilon) || (var_f22 > lbl_80562004)) && (M2C_FIELD(getRegisteredObject(arg4), float *, 0x25D4) > M2C_FIELD(arg0, float *, 0x25D4))) {
-                            fn_8018A174(arg0);
+                            resetTruckCountdown(arg0);
                         }
                     } else if (arg5 == 0x73) {
                         var_f22 = temp_f1_2 * lbl_8055A460;
@@ -2018,8 +2018,8 @@ extern "C" void fn_8018F76C(void *arg0, int arg1) {
     char *state = base + arg1 * 0x74;
     if (*(int *)(state + 0x241C) & 8)
         ((void (*)(const char *, ...))Abend_Log)(lbl_80332E40, arg1, *(int *)(base + 0x1EC));
-    float pos[3];
     float mtx[9];
+    float pos[3];
     float radii[4];
     float vel[3];
     float out[3];
@@ -2036,20 +2036,25 @@ extern "C" void fn_8018F76C(void *arg0, int arg1) {
     raw0c = *(int *)&raw08;
     Vec3(((float *)itmp)[0], ((float *)itmp)[1], ((float *)itmp)[2]).storeTo(radii);
     radii[3] = *(float *)&raw0c;
-    radii[arg1] *= lbl_80562054;
+    radii[arg1] *= 0.15f;
     Vec4 v4(radii[0], radii[1], radii[2], radii[3]);
     rec->wheelRadii = v4;
     *(LocalMtx33 *)mtx = *(LocalMtx33 *)(base + 0x3C);
     pos[0] = *(float *)(state + 0x23D0);
     pos[1] = *(float *)(state + 0x23D4);
     pos[2] = *(float *)(state + 0x23D8);
-    pos[0] += mtx[3] * lbl_80561F98;
-    pos[1] += mtx[4] * lbl_80561F98;
-    pos[2] += mtx[5] * lbl_80561F98;
+    pos[0] += mtx[3] * 0.3f;
+    pos[1] += mtx[4] * 0.3f;
+    pos[2] += mtx[5] * 0.3f;
     ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, vel, pos);
     float val = *(float *)(state + 0x23AC);
-    if ((float)__fabs((double)val) < lbl_80561F9C) {
-        float k = *(float *)(state + 0x23AC);
+    if ((float)__fabs((double)val) < 5.0f) {
+        float k;
+        if (val > 0.0f) {
+            k = *(float *)(state + 0x23AC);
+        } else {
+            k = *(float *)(state + 0x23AC);
+        }
         out[0] = mtx[0] * k;
         out[1] = mtx[1] * k;
         out[2] = mtx[2] * k;

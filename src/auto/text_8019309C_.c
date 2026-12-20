@@ -4,7 +4,7 @@
 #include "game/ai_driver.h"
 
                       extern void fn_801958D8();
-extern void fn_8018A174(void *);
+extern void resetTruckCountdown(void *);
 extern void fn_801961F8(void);
 extern void fn_80195B28(void *, float);
 extern void fn_8019416C(void);
@@ -1877,7 +1877,7 @@ void fn_801958D8(void *arg0) {
         vehicle = *(void **)(driver + 0x294);
         if (*(int *)((char *)vehicle + 0x2620) > 0) {
             driver[0x2A7] = 0;
-            fn_8018A174(vehicle);
+            resetTruckCountdown(vehicle);
         }
     }
 
@@ -2406,7 +2406,7 @@ tail:
   }
 
 extern int randomInt(int, int);
-extern void fn_8018A174(void *);
+extern void resetTruckCountdown(void *);
 extern void applySpinImpulse(void *, float *, float, float);
 extern float lbl_80562240;
 #pragma cplusplus on
@@ -2425,7 +2425,7 @@ extern "C" void applyRandomSpinToVehicle(void *driver) {
     if (anyPlayerCarFromRank(*(int *)((char *)controller->v2() + 4)) != 0) {
         *((unsigned char *)driver + 0x2A7) = 1;
         if (randomInt(3, 10) < 5) {
-            fn_8018A174(*(void **)((char *)driver + 0x294));
+            resetTruckCountdown(*(void **)((char *)driver + 0x294));
             if (randomInt(3, 2) != 0)
                 sign = lbl_805621A4;
             else
