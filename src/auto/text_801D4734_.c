@@ -4245,10 +4245,10 @@ extern "C" void fn_801D8DA0(void *effect) {
 }
 #pragma cplusplus reset
 
-/* Normalizes the object's +0x4 state/active flag: any non-zero value becomes 1. */
-void resetTriggerAseState(int object) {
-    if (((int *)object)[1] != 0) {
-        ((int *)object)[1] = 1;
+/* Resets a Trigger_ASE element to READY(1): clamps its +0x4 state from any nonzero value to 1 and leaves the unset (0) state alone. */
+void resetTriggerAseState(AseElementHeader *trigger) {
+    if (trigger->state != 0) {
+        trigger->state = 1;
     }
 }
 
