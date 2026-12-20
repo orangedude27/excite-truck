@@ -2282,9 +2282,9 @@ extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
 
 #pragma processor reset
 
-extern "C" f32 getCapsuleBoundingRadius(void *obj) {
+/* Bounding-sphere radius of a capsule collision shape: half-extent (+0x24) plus radius (+0x28). */ extern "C" f32 getCapsuleBoundingRadius(void *shape) {
     /* Return the sum of the two float fields at +0x24 and +0x28 of obj. */
-    return *(f32*)((u8*)obj + 0x24) + *(f32*)((u8*)obj + 0x28);
+    return *(f32*)((u8*)shape + 0x24) + *(f32*)((u8*)shape + 0x28);
 }
 
 extern f32 fltHalf;
