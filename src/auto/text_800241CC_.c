@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Returns the absolute value of value (branchless abs via the sign bit). */
-int getAbs(int value) {
+/* Return the absolute value of value via a branchless sign-bit trick. */ int getAbs(int value) {
     int sign;
     sign = value >> 31;
     return (sign ^ value) - sign;
