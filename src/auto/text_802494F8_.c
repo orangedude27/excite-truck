@@ -1427,7 +1427,7 @@ s32 fn_8024B5F8(s32 base, s32 recordIndex) {
     return base + recordIndex * 0x68 + 0xAA;
 }
 
-s32 getRecordFieldAddress(s32 base, s32 recordIndex) {
+/* Address of the field at +0x78 in record recordIndex of a 0x68-byte-stride array based at base. */ s32 getRecordFieldAddress(s32 base, s32 recordIndex) {
     /* Address of the field at +0x78 in record recordIndex of a 0x68-byte-stride array based at base. */
     return base + recordIndex * 0x68 + 0x78;
 }
