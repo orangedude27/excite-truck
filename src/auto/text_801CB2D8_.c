@@ -728,7 +728,7 @@ extern void fn_801CC8EC(void *);
 extern void *initSoundNameBlock(void *);
 extern void **ptrVecPushSlot(void *);
 extern void *fn_801CB954();
-extern void fn_801CC768(void *, float);
+extern void setSoundObjectVolume(void *, float);
 extern void resetStatHandler(void *);
 extern void *createSoundObject(void *, int);
 extern void *ArtSetGet(void *);
@@ -769,7 +769,7 @@ void fn_801CC470(void) {
         field = createSoundObject(lbl_80337AC8 + 0x1BC, 1);
         *(void **)((char *)object + 8) = field;
         if (field != 0)
-            fn_801CC768(field, 0.5f);
+            setSoundObjectVolume(field, 0.5f);
         *(void **)((char *)object + 0xC) = ArtSetGet(lbl_80337AC8 + 0x1C8);
         resetStatHandler(object);
     }
@@ -873,7 +873,7 @@ void resetStatHandler(void *object) {
 }
 #pragma scheduling on
 
-void fn_801CC768(void *object, f32 value) {
+void setSoundObjectVolume(void *object, f32 value) {
     /* Set this object's float field at +8 to value, flagging +0x4D when it changes. */
     if (value != *(f32 *)((u8 *)object + 8)) {
         *(f32 *)((u8 *)object + 8) = value;
