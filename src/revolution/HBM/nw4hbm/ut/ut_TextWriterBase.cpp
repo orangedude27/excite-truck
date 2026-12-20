@@ -176,6 +176,7 @@ f32 TextWriterBase<charT>::AdjustCursor(float* xOrigin, float* yOrigin, const ch
     return textWidth;
 }
 
+// Print the string at the cursor, applying tag operations and alignment; returns the text width.
 template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str, int length) {
     NW4HBMAssertPointerValid_Line(this, 1055);
     NW4HBMAssertPointerValid_Line(str, 1056);
@@ -188,7 +189,7 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
     f32 xCursorAdj = 0.0f;
     f32 yCursorAdj = 0.0f;
     f32 textWidth = 0.0f;
-    bool bCharSpace = false;
+    bool charSpace = false;
 
     textWidth = AdjustCursor(&xOrigin, &yOrigin, str, length);
     xCursorAdj = orgCursorX - GetCursorX();
@@ -198,15 +199,15 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
     CharStrmReader reader = GetFont()->GetCharStrmReader();
     reader.Set(str);
 
-    u16 code = reader.Next();
+    u16 ch = reader.Next();
 
     while (static_cast<const charT*>(reader.GetCurrentPos()) - str <= length) {
-        if (code < ' ') { // C0 control characters under space
+        if (ch < ' ') { // C0 control characters under space
             context.str = static_cast<const charT*>(reader.GetCurrentPos());
             context.flags = 0;
-            context.flags |= (bCharSpace ? 0 : 1);
+            context.flags |= (charSpace ? 0 : 1);
 
-            Operation operation = mTagProcessor->Process(code, &context);
+            Operation operation = mTagProcessor->Process(ch, &context);
 
             if (operation == OPERATION_NEXT_LINE) {
                 NW4HBMAssertPointerValid_Line(context.str, 1097);
@@ -229,11 +230,11 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
                     textWidth = Max(textWidth, width);
                     SetCursorX(context.xOrigin);
                 }
-                bCharSpace = false;
+                charSpace = false;
             } else if (operation == OPERATION_NO_CHAR_SPACE) {
-                bCharSpace = false;
+                charSpace = false;
             } else if (operation == OPERATION_CHAR_SPACE) {
-                bCharSpace = true;
+                charSpace = true;
             } else if (operation == OPERATION_END_DRAW) {
                 break;
             }
@@ -243,24 +244,24 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
         } else {
             f32 baseY = GetCursorY();
 
-            if (bCharSpace) {
+            if (charSpace) {
                 MoveCursorX(GetCharSpace());
             }
 
-            bCharSpace = true;
+            charSpace = true;
 
             {
-                const Font* pFont = GetFont();
-                f32 adj = -pFont->GetBaselinePos() * GetScaleV();
+                const Font* font = GetFont();
+                f32 baselineAdj = -font->GetBaselinePos() * GetScaleV();
 
-                MoveCursorY(adj);
+                MoveCursorY(baselineAdj);
             }
 
-            CharWriter::Print(code);
+            CharWriter::Print(ch);
             SetCursorY(baseY);
         }
 
-        code = reader.Next();
+        ch = reader.Next();
     }
 
     if (IsDrawFlagSet(0x300, 0x100) || IsDrawFlagSet(0x300, 0x200)) {
