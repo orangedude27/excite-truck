@@ -476,7 +476,7 @@ loop_test:
 #pragma pop
 
 #pragma scheduling invalid_target
-void fn_80231ADC(void) {
+void clearPictureDrawQueue(void) {
     /* Clear the pending-record queue by resetting its entry count to zero. */
     gPictureDrawQueue[1] = 0;
 }
@@ -689,7 +689,7 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
         endTextDrawPass();
         if (isOutlinePass != 0)
         {
-            fn_80231ADC();
+            clearPictureDrawQueue();
         }
         else
         {
@@ -2033,7 +2033,7 @@ void flushTextQueue(void)
     DrawList_RestoreNormalMode();
     if (mode == 2)
     {
-      fn_80231ADC();
+      clearPictureDrawQueue();
     }
     else
     {
