@@ -10093,7 +10093,7 @@ extern "C" void updateWidgetBindings(void *);
     }
     updateWidgetBindings(widget);
 }
-extern "C" void fn_8022984C(void *widget) {
+extern "C" void toggleWidgetBoolFlag(void *widget) {
     /* Toggle the boolean flag this widget points to through its +0x254 field:
      * set it to 1 when clear, back to 0 when set. */
     u8 *flag = *(u8 **)((u8 *)widget + 0x254);
