@@ -1378,9 +1378,9 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   out[1] = ry; out[2] = az + pz;
 }
 #pragma scheduling on
-float floatSqrt(float value) {
+/* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */ float floatSqrt(float x) {
     // Single-precision square root: call the double sqrt wrapper and round the result back to float.
-    return (float)mslSqrt(value);
+    return (float)mslSqrt(x);
 }
 
 extern float lbl_802FA628[5];
