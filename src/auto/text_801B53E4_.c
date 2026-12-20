@@ -309,11 +309,11 @@ extern void notifySolid(void *);
 extern void freeRingAllocBlock(void *);
 /* Init callback for constructNewArray: zero a quad-tree node's three words (nodes,
    count, children), bump the live-node counter sQuadNodeCount, and return the node. */
-void *initQuadSquare(void *node) {
-    register s32 *fields = (s32 *)node;
+/* Init callback for constructNewArray: zero a fresh quad square's objects/count/children, bump the node counter sQuadNodeCount, and return the square. */ void *initQuadSquare(void *square) {
+    register s32 *fields = (s32 *)square;
     fields[1] = 0; fields[2] = 0; fields[0] = 0;
     sQuadNodeCount = sQuadNodeCount + 1;
-    return node;
+    return square;
 }
 
 /* Records one square of the BPX quad tree into the build workspace
