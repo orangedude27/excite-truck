@@ -214,7 +214,7 @@ void fn_801DDF0C(void)
 #define lastEditMs lbl_8055E9CC /* ms of the last edit, see KERNEL_GetTimeMs */
 #define GetTimeMs KERNEL_GetTimeMs /* ms since the timer's first call */
 /* Stamp the current time (ms since the timer's first call) as the garage editor's last-edit time. */
-void fn_801DE12C(void) {
+void stampGarageLastEditTime(void) {
     lastEditMs = (void*)GetTimeMs();
 }
 
