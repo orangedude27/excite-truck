@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern f32 sdata2Zero;
-extern f32 lbl_80563E24;
+extern f32 sdata2One;
 extern f32 floatEpsilonConst;
 extern f32 lbl_80563E28;
 extern double mslSqrt(double);
@@ -15,7 +15,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
     float sn, inv;
     int i, j, k;
     if (sum > sdata2Zero) {
-        sn = (float)mslSqrt(lbl_80563E24 + sum);
+        sn = (float)mslSqrt(sdata2One + sum);
         inv = lbl_80563E28 / sn;
         q[3] = lbl_80563E28 * sn;
         q[0] = inv * (m[1][2] - m[2][1]);
@@ -27,7 +27,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
         if (m[2][2] > m[i][i]) i = 2;
         j = (i + 1) % 3;
         k = (j + 1) % 3;
-        sn = (float)mslSqrt(lbl_80563E24 + (m[i][i] - (m[j][j] + m[k][k])));
+        sn = (float)mslSqrt(sdata2One + (m[i][i] - (m[j][j] + m[k][k])));
         inv = lbl_80563E28 / sn;
         q[i] = lbl_80563E28 * sn;
         q[3] = inv * (m[j][k] - m[k][j]);
@@ -93,7 +93,7 @@ void buildLookAtMatrixCore(f32* arg0, f32* __restrict arg1, f32* __restrict arg2
     delta[1] = dy;
     delta[0] = dx;
     delta[2] = dz;
-    one = lbl_80563E24;
+    one = sdata2One;
 
     arg0[9] = px;
     matrix[0] = one;
@@ -107,7 +107,7 @@ void buildLookAtMatrixCore(f32* arg0, f32* __restrict arg1, f32* __restrict arg2
     matrix[7] = zero;
     matrix[8] = one;
 
-    if (PSVECDotProduct((Vec*)delta, (Vec*)delta) < lbl_80563E24) {
+    if (PSVECDotProduct((Vec*)delta, (Vec*)delta) < sdata2One) {
         return;
     }
     if ((f32)__fabs((double)delta[0]) < floatEpsilonConst) {
