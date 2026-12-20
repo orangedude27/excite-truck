@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void clearStringList(void* list) {
+/* Reset a double-NUL-terminated string list to empty by writing its two NUL terminators. */ void clearStringList(void* list) {
     /* Reset a double-NUL-terminated string list to empty by writing its two NUL terminators. */
     ((signed char*)list)[1] = 0;
     ((signed char*)list)[0] = 0;
