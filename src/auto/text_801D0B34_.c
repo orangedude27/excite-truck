@@ -37,7 +37,7 @@ extern void fn_80128668(void *);
 }
 
 /* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/addEntry/fn_801D0C84: zero the entry count and its companion counter sEntryCapacity. Called once while initializing the physics module. */
-void resetEntryRegistry(void) {
+/* Resets the global entry registry: clears the live entry count and its capacity counter. */ void resetEntryRegistry(void) {
     sEntryCount = 0;
     sEntryCapacity = 0;
 }
