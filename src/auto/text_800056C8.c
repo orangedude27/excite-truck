@@ -2017,8 +2017,10 @@ extern "C" void initResultsOverlay(void *self) {
     gDspModeConfig[1] = 1;
 }
 #pragma cplusplus off
-/* Constant predicate/callback used by the game-setting code: always returns 1 (true). */
-u32 alwaysTrueCallback(void) { return 1; }
+/* Constant predicate callback used by the game-setting code: always true (1). */
+u32 alwaysTrueCallback(void) {
+    return 1;
+}
 
 /* Queue the one-shot camera-mode 0x20 override for all four players. */
 s32 queueCameraMode32(void) {
