@@ -180,14 +180,10 @@ void initEffectsSystem(void) {
 #undef hasPendingItem
 }
 
-/* Set the particle system's frame time to `time` and allow particle adds. */
+/* Store the given frame time in gParticleFrameTime and allow particle adds until the pass ends. */
 void setParticleFrameTimeAndAllowAdds(float time) {
-    #define gParticleTime     gParticleFrameTime
-    #define gAllowParticleAdd gAllowParticleAdds
-    gParticleTime = time;
-    gAllowParticleAdd = 1;
-    #undef gParticleTime
-    #undef gAllowParticleAdd
+    gParticleFrameTime = time;
+    gAllowParticleAdds = 1;
 }
 
 #pragma push
