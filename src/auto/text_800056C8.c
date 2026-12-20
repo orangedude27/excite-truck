@@ -191,7 +191,7 @@ enum {
 #pragma push
 #pragma dont_inline on
 /* Calls uiFrameNoopHook() only while the flag byte sUiFrameHookFlag is nonzero. */
-void fn_800057BC(void) {
+void callUiFrameHookIfEnabled(void) {
     if (sUiFrameHookFlag == 0) {
         return;
     }
@@ -1566,7 +1566,7 @@ extern s32 reservedNoOp1(void);
 extern s32 getControlScheme(void);
 extern s32 drawPadDebugMarker(void);
 extern s32 updateTipsOverlayFade(void);
-#pragma dont_inline fn_800057BC
+#pragma dont_inline callUiFrameHookIfEnabled
 /* Scene update for frames with no active UI screen: caches the game state,
  * elapsed time and racer count in the session block, reloads the draw matrix,
  * picks the camera FOV by racer count (0.826 with 3 or more racers, else
@@ -1607,7 +1607,7 @@ done:
     }
     drawPaTimingHint();
     flushQueuedDrawing();
-    fn_800057BC();
+    callUiFrameHookIfEnabled();
     updateTipsOverlayFade();
 }
 #pragma cplusplus on
@@ -1643,7 +1643,7 @@ extern "C" void updateSessionCarInfo(void) {
     session[SESSION_CAR_DATA_WORD] = (u32)((u8 *)sessionPtr[SESSION_CAR_ENTRY_WORD] + CAR_ENTRY_DATA_OFFSET);
     *(f32 *)&session[SESSION_GAME_TIME_WORD] = ((f32 (*)(void))getGameTimeSeconds)();
     ((Dummy *)*(void **)((u8 *)OVERLAY_MGR + 0x54))->v7();
-    fn_800057BC();
+    callUiFrameHookIfEnabled();
     flushQueuedDrawing();
     DrawList_resetAlpha();
 }
