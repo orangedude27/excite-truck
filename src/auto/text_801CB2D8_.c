@@ -384,7 +384,7 @@ extern s32 statValueIsSet(void *);
 extern s32 recordSortsBefore(void *, void *);
 extern void Abend_Panic(char *, s32);
 #pragma opt_propagation off
-void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
+void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
     struct Ctx {
         void *arg1;
         s32 arg0;
@@ -727,7 +727,7 @@ extern void initInlinePtrVec7(void *);
 extern void initStatFreeList(void *);
 extern void *initSoundNameBlock(void *);
 extern void **ptrVecPushSlot(void *);
-extern void *fn_801CB954();
+extern void *createStatEntry();
 extern void setSoundObjectVolume(void *, float);
 extern void resetStatHandler(void *);
 extern void *createSoundObject(void *, int);
@@ -764,7 +764,7 @@ void createStatHandler(void) {
         i = 1;
         do {
             int mode = lookupStatTypeById(i);
-            item = ((void *(*)(int, void *))fn_801CB954)(mode, object);
+            item = ((void *(*)(int, void *))createStatEntry)(mode, object);
             slot = ptrVecPushSlot((char *)object + 0x18);
             i++;
             *slot = item;
