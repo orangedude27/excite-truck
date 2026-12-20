@@ -84,8 +84,10 @@ void __OSGetExecParams(OSExecParams *out) {
     out->WORD_0x0 = 0;
 }
 
-/* Async I/O completion callback: publish the operation's result code into the volatile word lbl_8055DA2C polled by fn_8004DDFC. */
+/* Async I/O completion callback: publish the operation's result code into the volatile word
+ * lbl_8055DA2C polled by fn_8004DDFC. */
 void asyncLaunchResultCallback(void* result) {
+    /* Store the result code where the polling loop picks it up. */
     lbl_8055DA2C = result;
 }
 
