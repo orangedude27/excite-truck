@@ -1272,10 +1272,10 @@ typedef struct DbgMenuItem {
     *(signed char*)&sChallengeSelectActive = (selectedIndex - 2) == 0;
 }
 
-void addDebugMenuItemCallback(void *arg0, s32 arg1) {
+/* Set up a debug-menu item that invokes the callback (kind 8) when selected, with an empty label */ void addDebugMenuItemCallback(void *menuItem, s32 callback) {
     /* Set up a debug-menu item that invokes `arg1` when selected (kind 8). */
-    DbgMenuItem *item = (DbgMenuItem *)arg0;
-    item->data = (void *)arg1;
+    DbgMenuItem *item = (DbgMenuItem *)menuItem;
+    item->data = (void *)callback;
     item->type = 8;
     item->name = &sEmptyLabel;
     item->a = 0;
