@@ -2137,8 +2137,8 @@ void clearOverlayFlag4(void *overlay) {
 }
 
 /* Return the boolean flag at byte 4 of an arena overlay object. */
-u8 isArenaPostRaceOverlayDone(void *obj) {
-    return ((u8 *)obj)[4];
+/* Return the arena post-race overlay's done flag (byte +4), the getter matching clearOverlayFlag4/setOverlayFlag4IfArenaQueryZero. */ u8 isArenaPostRaceOverlayDone(void *overlay) {
+    return ((u8 *)overlay)[4];
 }
 
 /* Queue one-shot override value 0x0b for all four players (playerIndex -1). */
