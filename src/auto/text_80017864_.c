@@ -5,6 +5,6 @@
 extern char gThisUnitDtorRecord[4];
 extern void fn_8000D838(void *record);
 /* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */
-void fn_80017864(void) {
+void linkUnitDtorRecord(void) {
     fn_8000D838(gThisUnitDtorRecord);
 }
