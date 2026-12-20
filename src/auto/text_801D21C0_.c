@@ -73,7 +73,7 @@ s32 compareSoeventClassIds(s32 *lhsId, s32 *rhsId) {
 }
 
 #pragma scheduling invalid_target
-void sortSoeventClassTable(void) {
+/* Sort the soevent class table by id so id lookups can binary-search it. */ void sortSoeventClassTable(void) {
     /* Sort the soevent class table by id so id lookups can binary-search it. */
 #define sSoeventClassTable soeventClassTable
 #define sSoeventClassCount soeventClassCount
@@ -100,9 +100,12 @@ extern f32 sCurrentGameTime;
 extern void appendEventRecord(s32, f32 *, s32);
 #pragma push
 #pragma processor 750
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
 {
+int __repair_literal;
+
   struct Temp
   {
     f32 position[3];
@@ -138,7 +141,9 @@ void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
   for (; i < (*((s32 *) (((u8 *) arg0) + 0x28))); entry += 8, i++)
   {
     s32 itemId = *((s32 *) (entry + 8));
-    if (itemId < 0)
+__repair_literal = 0;
+
+    if (itemId < __repair_literal)
     {
       itemId = id;
     }
