@@ -788,7 +788,7 @@ extern "C" float fn_801013E4(void* player) {
     return *(float*)((char*)player + 0x24);
 }
 
-extern "C" int fn_801013EC(void* player) {
+extern "C" int isWsdPlayerPaused(void* player) {
     /* Return the boolean flag stored at offset 0x20 of the sound player. */
     return *((unsigned char*)player + 0x20) != 0;
 }
