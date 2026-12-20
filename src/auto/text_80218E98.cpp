@@ -6811,7 +6811,7 @@ extern "C" s32 rowListOnCursorKey(void *list, s32 key) {
 }
 
 /* Set the sound-list's input-disabled flag (MenuSoundList.disabled at 0x41C). */
-extern "C" void disableMenuSoundListInputFlag(void *list) {
+/* Disable menu sound-list input: raise MenuSoundList.disabled at +0x41C. */ extern "C" void disableMenuSoundListInputFlag(void *list) {
     *(u8 *)((u8 *)list + 0x41C) = 1;
 }
 
