@@ -1378,7 +1378,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F4F24(void *self, 
     return self;
 }
 
-extern "C" void fn_800F4F7C(void *list) {
+extern "C" void constructLinkList(void *list) {
     /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
      * make the sentinel link at +4 point to itself so the list starts empty. */
     s32 *sentinel = (s32 *)((u8 *)list + 4);
