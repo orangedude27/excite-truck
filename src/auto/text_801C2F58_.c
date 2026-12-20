@@ -2390,7 +2390,7 @@ void fn_801C80BC(void) {
 }
 
 // Debug-menu item (id 0x17) of the AI-think interlude submenu: select mode 2, mark the text field in use, and reset the menu action to idle.
-void selectInterludeMode2(void) {
+/* Debug-menu item (id 0x17) of the AI-think interlude submenu: select interlude mode 2, mark the text field in use, and reset the menu action to idle. */ void selectInterludeMode2(void) {
     sTextFieldFlag = 1;
     sMenuAction = menu_action_idle;
     sInterludeMode = 2;
