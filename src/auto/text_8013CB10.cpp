@@ -4644,7 +4644,7 @@ extern "C" void fn_801442D8(void) {
        Does nothing; compiles to a bare 'blr'. */
 }
 
-extern "C" void fn_801442DC(void *obj) {
+extern "C" void dispatchObjectSlot20(void *obj) {
     class TObj20 {
     public:
         virtual void f0();
