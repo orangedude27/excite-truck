@@ -2036,7 +2036,7 @@ f32 fn_80011E60(void) {
     return verticalCenter * gFloatHalf;
 }
 
-f32 getRegionAnchorX(s32 regionId) {
+/* Horizontal anchor for layout region regionId: the [2] float of its 5-float record in regionAnchorRecords. */ f32 getRegionAnchorX(s32 regionId) {
     /* Horizontal anchor for layout region regionId: the [2] column of its
      * 5-float record in regionAnchorRecords, used as a target when easing a box's
      * centre toward the region. */
