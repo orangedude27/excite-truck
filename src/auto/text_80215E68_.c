@@ -142,7 +142,7 @@ char *getOptionLabel(void *option) {
 }
 
 /* Toggle the option selector at +0x10: flip its low bit so getOptionLabel reports the other label (OPTION 1 <-> OPTION 2). */
-void fn_80215FCC(void *option) {
+void toggleOptionSelector2(void *option) {
     *(u32 *)((u8 *)option + 0x10) ^= 1;
 }
 
