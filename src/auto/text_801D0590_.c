@@ -181,7 +181,7 @@ static inline void DispatchList_RemoveAt2(int index) {
 #pragma scheduling invalid_target
 /* Register a dispatch sub-object by appending it to the second listener list
  * (sDispatchList2); removeFromSecondDispatchList removes it again. */
-void addToSecondDispatchList(s32 listener) {
+/* Append a listener to the second dispatch list (sDispatchList2), growing its count; pairs with removeFromSecondDispatchList. */ void addToSecondDispatchList(s32 listener) {
     DispatchList* list = sDispatchList2;
     s32* items = (s32*)list->items;
     int count = list->count++;
