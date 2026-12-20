@@ -736,47 +736,47 @@ extern float lbl_80562A04;
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-void createStatHandler(void) {
-    char *strings;
-    void *object;
-    int i;
-    s32 *table;
-    void *item;
-    void **slot;
-    void *field;
+/* Allocate the StatHandler, set up its entry vector, stat-node free list, save/sound/art objects and one entry per stat type, then publish it in sStatHandler. */ void createStatHandler(void) {
+    char *statStrings;
+    void *handler;
+    int statType;
+    s32 *raceState;
+    void *entry;
+    void **entrySlot;
+    void *soundObj;
 
-    strings = sStatHandlerStrings;
-    object = operatorNew(0x618, strings + 0x190);
-    if (object != 0) {
-        initInlinePtrVec7((char *)object + 0x18);
-        initStatFreeList((char *)object + 0x29C);
-        initSoundNameBlock((char *)object + 0x2C0);
-        *(int *)((char *)object + 0x40) = createSaveObject(strings + 0x19C);
-        *(int *)((char *)object + 0x2A4) = createSaveObject(strings + 0x1AC);
-        *((unsigned char *)object + 0x10) = 0;
-        table = getRaceStateBlock();
-        *(s32 *)object = table[0];
-        *((s32 *)object + 1) = table[2];
-        *((unsigned char *)object + 0x11) = 1;
-        *((unsigned char *)object + 0x12) = 1;
-        *((unsigned char *)object + 0x13) = 1;
-        *((unsigned char *)object + 0x14) = 1;
-        i = 1;
+    statStrings = sStatHandlerStrings;
+    handler = operatorNew(0x618, statStrings + 0x190);
+    if (handler != 0) {
+        initInlinePtrVec7((char *)handler + 0x18);
+        initStatFreeList((char *)handler + 0x29C);
+        initSoundNameBlock((char *)handler + 0x2C0);
+        *(int *)((char *)handler + 0x40) = createSaveObject(statStrings + 0x19C);
+        *(int *)((char *)handler + 0x2A4) = createSaveObject(statStrings + 0x1AC);
+        *((unsigned char *)handler + 0x10) = 0;
+        raceState = getRaceStateBlock();
+        *(s32 *)handler = raceState[0];
+        *((s32 *)handler + 1) = raceState[2];
+        *((unsigned char *)handler + 0x11) = 1;
+        *((unsigned char *)handler + 0x12) = 1;
+        *((unsigned char *)handler + 0x13) = 1;
+        *((unsigned char *)handler + 0x14) = 1;
+        statType = 1;
         do {
-            int mode = lookupStatTypeById(i);
-            item = ((void *(*)(int, void *))createStatEntry)(mode, object);
-            slot = ptrVecPushSlot((char *)object + 0x18);
-            i++;
-            *slot = item;
-        } while (i <= 7);
-        field = createSoundObject(strings + 0x1BC, 1);
-        *(void **)((char *)object + 8) = field;
-        if (field != 0)
-            setSoundObjectVolume(field, 0.5f);
-        *(void **)((char *)object + 0xC) = ArtSetGet(strings + 0x1C8);
-        resetStatHandler(object);
+            int mode = lookupStatTypeById(statType);
+            entry = ((void *(*)(int, void *))createStatEntry)(mode, handler);
+            entrySlot = ptrVecPushSlot((char *)handler + 0x18);
+            statType++;
+            *entrySlot = entry;
+        } while (statType <= 7);
+        soundObj = createSoundObject(statStrings + 0x1BC, 1);
+        *(void **)((char *)handler + 8) = soundObj;
+        if (soundObj != 0)
+            setSoundObjectVolume(soundObj, 0.5f);
+        *(void **)((char *)handler + 0xC) = ArtSetGet(statStrings + 0x1C8);
+        resetStatHandler(handler);
     }
-    sStatHandler = (s32 *)object;
+    sStatHandler = (s32 *)handler;
 }
 #pragma pop
 /* Prepares a freshly created award stat handler for its first race: hands every
