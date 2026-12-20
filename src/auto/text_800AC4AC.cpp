@@ -1731,8 +1731,8 @@ extern "C" void resolvePathToEntryNoWildcards(s32 parserOut, s32 stateOut, s32 v
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
 /* Resolve a VFS path into the caller's parser/state blocks via resolvePathToEntry, using the short-path flags (arg4=arg5=1). */
-extern "C" void resolvePathToFatEntry(s32 parserOut, s32 stateOut, s32 volume, s32 path) {
-    ((PathResolveCall)resolvePathToEntry)(parserOut, stateOut, volume, path, 1, 1);
+/* Resolve a path string against a FAT directory iterator, filling the iterator block and entry block; calls resolvePathToEntry with both trailing flags set to 1. */ extern "C" void resolvePathToFatEntry(s32 dirIter, s32 entry, s32 volume, s32 pathStr) {
+    ((PathResolveCall)resolvePathToEntry)(dirIter, entry, volume, pathStr, 1, 1);
 }
 
 /* Read the FAT sector that holds `cluster`'s entry into `page`.  The FAT type
