@@ -4168,7 +4168,7 @@ void fn_801D8C94(void) {
 }
 
 /* Name accessor: returns the "LightningASE" identifier string for this effect system. */
-void *getLightningAseName(void) {
+/* Returns the "LightningASE" resource name string. */ void *getLightningAseName(void) {
     return lbl_8033907C;
 }
 
