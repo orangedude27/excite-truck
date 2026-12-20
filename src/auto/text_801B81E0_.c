@@ -592,7 +592,7 @@ extern "C" void fn_801B8848(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f11();
 }
 #pragma cplusplus on
-extern "C" void fn_801B885C(void *obj) {
+extern "C" void forwardTimerStateToArenaMaster(void *obj) {
     /* Forward obj to the arena-event master (gArenaMaster) via its f13 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f13(obj);
 }
