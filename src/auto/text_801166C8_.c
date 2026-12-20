@@ -9906,7 +9906,7 @@ void PumpSystemTasks(void *alarm) {
 
 void serviceBackgroundTasks(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    /* Alarm callback: drain pending home-button work via HomeMenu_drainHandover, then hand off to dispatchBgTasksOnAlarm. */
+    /* Home-button alarm: drain pending handover work, then dispatch any due background tasks. */
     dispatchBgTasksOnAlarm(HomeMenu_drainHandover(alarm));
 }
 
