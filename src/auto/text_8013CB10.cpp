@@ -2983,7 +2983,7 @@ extern "C" s32 getTimeBonusScore(void *, void *);
 extern "C" void fn_80142B60(void *);
 extern "C" void fn_80142B78(void *, f32);
 extern "C" s32 fn_80142B94(s32, s32, s32);
-extern "C" s32 fn_80142BB4(RingBuf8013D2C4 *);
+extern "C" s32 ringBufCount(RingBuf8013D2C4 *);
 extern "C" void *ringBufPushSlot(void *);
 extern "C" void *nextArrayItemWrapped(void *, void *);
 extern "C" void initCarEntryFromModel(void *, u8 *);
@@ -3042,7 +3042,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 *(s32 *)(e + 0x110) = *(s32 *)(e + 0x110) + 1;
                                 *(s32 *)(e + 0x10C) = *(s32 *)(e + 0x10C) + 1;
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
-                                s32 idx = fn_80142B94(fn_80142BB4((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
+                                s32 idx = fn_80142B94(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
                                 fn_80142B78((void *)*(s32 *)(self + 0x274), *(f32 *)(tab + idx * 4));
                                 fn_80142B60((void *)*(s32 *)(self + 0x274));
                                 break;
@@ -3825,7 +3825,7 @@ extern "C" s32 fn_80142B94(s32 value, s32 low, s32 high) {
 
 /* Return the number of records currently held in the circular ring buffer: the
  * wrapped distance from the read index (tail) to the write index (head) modulo cap. */
-extern "C" s32 fn_80142BB4(RingBuf8013D2C4 *rb) {
+extern "C" s32 ringBufCount(RingBuf8013D2C4 *rb) {
     s32 capacity = rb->cap;
     return (capacity + (rb->head - rb->tail)) % capacity;
 }
