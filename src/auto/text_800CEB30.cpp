@@ -4858,7 +4858,7 @@ extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* control
 #define gControllerActive wpadChannelInfoReceived
 /* Return the active flag for the controller index pointed to by indexPtr,
  * or 0 when the index is outside the four controller slots. */
-extern "C" u8 fn_800D1688(s32 *indexPtr) {
+extern "C" u8 getControllerActiveFlag(s32 *indexPtr) {
     if (*indexPtr >= 4) {
         return 0;
     }

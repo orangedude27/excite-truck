@@ -3909,7 +3909,7 @@ extern "C" void markWpadInfoReceived(s32 channel, s32 result);
 
 /* Per-controller active flags, one byte for each of the four controller slots. */
 #define gControllerActive wpadChannelInfoReceived
-extern "C" u8 fn_800D1688(s32 *indexPtr);
+extern "C" u8 getControllerActiveFlag(s32 *indexPtr);
 
 
 extern "C" void fn_800D16A8(s32 *indexPtr);
@@ -5383,7 +5383,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     *(f32 *)((u8 *)pane + 0x34) = z;
                 }
             }
-            if (((u8 (*)(s32 *))fn_800D1688)((s32 *)(s + 0x254)) != 0) calc_battery__Q210homebutton10HomeButtonFi(self, i);
+            if (((u8 (*)(s32 *))getControllerActiveFlag)((s32 *)(s + 0x254)) != 0) calc_battery__Q210homebutton10HomeButtonFi(self, i);
         } else {
             if (self[0x7C + i] != 0) {
                 idx = findEventSlot(i + 0x1F, 0x11);
