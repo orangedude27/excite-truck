@@ -803,9 +803,9 @@ extern "C" float fn_801013E4(void* player) {
     return *((unsigned char*)wsdPlayer + 0x1F) != 0;
 }
 
-extern "C" int isWsdPlayerActive(void* player) {
+/* Return the WsdPlayer's active flag (u8 mActiveFlag at +0x1D) as bool. */ extern "C" int isWsdPlayerActive(void* p_player) {
     /* Return the boolean flag stored at offset 0x1D of the sound player. */
-    return *((unsigned char*)player + 0x1D) != 0;
+    return *((unsigned char*)p_player + 0x1D) != 0;
 }
 extern "C" int fn_800FEC1C(void*, const void*);
 extern "C" int ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(void*, void*, const void*);
