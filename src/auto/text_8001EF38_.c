@@ -524,7 +524,7 @@ void commitPendingAchievementStats(void) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-void clearPendingAchievementsBlock(void) {
+/* Zeroes this session's pending achievements/statistics block (ACH_BLOCK_SIZE bytes). */ void clearPendingAchievementsBlock(void) {
     /* Clear this session's pending achievements/statistics block. */
     memset(sPendingAchievementsBlock, 0, ACH_BLOCK_SIZE);
 }
