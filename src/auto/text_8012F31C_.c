@@ -69,7 +69,7 @@ void *MemStream_create(s32 bufferSize) {
     fn_80128668();
 }
 
-/* MemStreamPtr_Rewind: reset a cursor's byte position to the start. */
+/* MemStreamPtr_Rewind: move a cursor back to byte 0 of its stream. */
 void MemStreamPtr_rewind(MemStreamPtr *cursor) {
     cursor->pos = 0;
 }
