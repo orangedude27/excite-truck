@@ -81,7 +81,7 @@ extern void *memset(void *, int, unsigned int);
 extern void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, void *arg5);
 extern void updateMenuEntrySelection(s32 arg0);
 extern s32 fn_8024EB94(void *object);
-extern s32 fn_8024EB9C(void *obj, s32 index);
+extern s32 getMenuEntryAddress(void *obj, s32 index);
 extern void applyTruckSelection(void *arg0, s32 arg1, s32 arg2);
 extern s32 getSelectedTruckIndex(s32 self);
 extern s32 checkMenuActionAllowed(void);
@@ -258,9 +258,9 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             *(void ***)(sub + 0xd4) = list;
             *(s32 *)(sub + 0xdc) = arg1;
             applyTruckSelection(sub, getSelectedTruckIndex((s32)sub), 1);
-            fn_8024EB9C(sub, 0);
+            getMenuEntryAddress(sub, 0);
             for (i = 0, off = 0; i < fn_8024EB94(sub); i++, off += 4) {
-                e = (u8 *)fn_8024EB9C(sub, i);
+                e = (u8 *)getMenuEntryAddress(sub, i);
                 *(s32 *)(e + 0x10) = *(s32 *)(*(u8 **)(e + 8) + off + 0x64);
             }
             updateMenuEntrySelection((s32)sub);
@@ -514,7 +514,7 @@ s32 fn_8024EB94(void *object) { return *(s32 *)((char *)object + 0x1C); }
 
 /* Address of the 20-byte (0x14) record at `index` in the table whose base
    pointer is stored at `obj` + 0xCC. */
-s32 fn_8024EB9C(void *obj, s32 index) { return *(s32 *)((char *)obj + 0xCC) + index * 0x14; }
+s32 getMenuEntryAddress(void *obj, s32 index) { return *(s32 *)((char *)obj + 0xCC) + index * 0x14; }
 
 #pragma push
 #pragma scheduling 603
