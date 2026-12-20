@@ -1386,7 +1386,7 @@ extern "C" void initTrackerArray(void* array) {
 
 extern void lbl_8032F350(void);
 /* Store a pointer to the default function-pointer table lbl_8032F350 through outTable. */
-extern "C" void setBonusGroupVTable(void **outTable) {
+/* Stores a pointer to the default function-pointer table lbl_8032F350 through outTable. */ extern "C" void setBonusGroupVTable(void **outTable) {
     *outTable = (void *)&lbl_8032F350;
 }
 
