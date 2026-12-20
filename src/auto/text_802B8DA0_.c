@@ -803,8 +803,8 @@ void fn_802B9B40(void *cell) {
 
 /* qsort comparator: order records by the key at index 2 (byte offset 8);
  * returns the difference of the two keys, as qsort expects. */
-int compareRenderEntryKey(int **lhs, int **rhs) {
-    return (*lhs)[2] - (*rhs)[2];
+/* qsort comparator: order records by the key at index 2 (byte offset 8); returns the difference of the two keys, as qsort expects. */ int compareRenderEntryKey(int **recordA, int **recordB) {
+    return (*recordA)[2] - (*recordB)[2];
 }
 
 #pragma push
