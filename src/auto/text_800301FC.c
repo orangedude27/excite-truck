@@ -851,7 +851,7 @@ void AXGetAuxCCallback(void **outCallback, void **outArg) {
     *outArg = lbl_8055D714;
 }
 
-void* fn_80031248(void) {
+void* getCCMessageItemCount(void) {
     /* Return the running total of items written into the current gdev CC
      * audio-state message (global lbl_8055D73C / ccMessageId). */
     return lbl_8055D73C;
@@ -901,7 +901,7 @@ enum {
  * buffer actually in use (the set depends on the audio mode, 2 = Dolby Pro Logic
  * II), the four sound ring lists and the AI DMA buffer that is about to be
  * filled.  lbl_8055D73C keeps a running total of the items written, which
- * fn_80031248 hands back, and the buffer is flushed to memory at the end.
+ * getCCMessageItemCount hands back, and the buffer is flushed to memory at the end.
  * Called by AXOutNewFrame and by the audio start-up AXOutInit. */
 /* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ /* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
 #define ccWritePtr  lbl_8055D744 /* write position in the current CC buffer */

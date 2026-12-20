@@ -13,7 +13,7 @@ extern int lbl_8055D7E4;
 extern unsigned int lbl_8055D7E8;
 extern void DCInvalidateRange(void *, unsigned int);
 extern void DCFlushRange(void *, unsigned int);
-extern int fn_80031248(void);
+extern int getCCMessageItemCount(void);
 extern void *TRKReadBuffer_ui8(int);
 extern void __AXDepopVoice(void *);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -39,7 +39,7 @@ extern void TRKAppendBuffer(void *);
 #define __AXGetStackHead      TRKReadBuffer_ui8 /* head of a priority's voice stack */
 #define __AXPushCallbackStack TRKAppendBuffer  /* queue a voice for its callback */
 #define __AXUpdatePB          fn_800328F0      /* vpb->pb -> DSP PB, per vpb->sync */
-#define __AXGetMixCycles      fn_80031248      /* mixer command list's cycles */
+#define __AXGetMixCycles      getCCMessageItemCount      /* mixer command list's cycles */
 
 /* Return __AXNumVoices: the number of AX voice parameter blocks copied this frame. */
 void* AXGetNumVoices(void) {
@@ -362,14 +362,14 @@ extern void DCFlushRange(void *, unsigned int);
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
+extern unsigned int __mulhwu(unsigned int, unsigned int);
 void fn_800331A0(void)
 {
   unsigned int i;
-  int j;
   s32 *p;
   s32 ctr;
   unsigned int hw = *((unsigned int *) 0x800000F8);
-  unsigned int hi = (unsigned int)(((unsigned long long)hw * 0x8904FD51u) >> 32);
+  unsigned int hi = __mulhwu(0x8904FD51u, hw);
   lbl_8055D7E8 = (s32)(((((hw - hi) >> 1u) + hi) >> 9u));
   lbl_8055D7E4 = 0;
   p = (s32 *) lbl_80363C60;
