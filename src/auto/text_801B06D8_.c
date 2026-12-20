@@ -957,11 +957,11 @@ extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern void fn_80135F64(s32, f32 *, f32 *, s32, s32, void *, f32, f32, f32, f32, f32);
+extern void updatePathFollower(s32, f32 *, f32 *, s32, s32, void *, f32, f32, f32, f32, f32);
 extern void initPathFollower(s32, f32 *, f32 *, s32);
 /* Build position/offset arrays from the source transform at slot+0x5C (scaled
  * local axis offsets plus the base world position) and start path following on
- * the slot's handlers at +0x58 (fn_80135F64) and +0x3C (initPathFollower). */
+ * the slot's handlers at +0x58 (updatePathFollower) and +0x3C (initPathFollower). */
 void Deity_launchPathFollow(void *slot, s32 stampNodes, s32 startNode) {
     f32 positionData[5];
     f32 offsetData[2];
@@ -999,7 +999,7 @@ void Deity_launchPathFollow(void *slot, s32 stampNodes, s32 startNode) {
     axisZ = *(f32 *)((u8 *)source + 0x5C);
     positionData[4] = z;
     offsetData[1] = axisZ;
-    fn_80135F64(*(s32 *)((u8 *)slot + 0x58), positionData, offsetData, stampNodes, startNode, source, z, y, axisY, x, scale);
+    updatePathFollower(*(s32 *)((u8 *)slot + 0x58), positionData, offsetData, stampNodes, startNode, source, z, y, axisY, x, scale);
     initPathFollower(*(s32 *)((u8 *)slot + 0x3C), positionData, offsetData, 0);
 }
 

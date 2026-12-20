@@ -5,7 +5,7 @@ typedef signed long s32;
 typedef unsigned char u8;
 
 void fn_8013605C(void *);
-void fn_80135F64(int, s32, s32, s32, s32);
+void updatePathFollower(int, s32, s32, s32, s32);
 extern float sCurrentGameTime;
 extern float lbl_8056133C;
 void setPathRightPerpendicular(void *);
@@ -672,11 +672,11 @@ extern s32 sDlatLongTimesTag[];
 void updatePathFollowerRange(void *follower) {
     /* Read the path offset from the follower's resource and run the update over the 8-unit range starting there. */
     int start = *(int *)(*(char **)((char *)follower + 0x2C) + 0x1C);
-    fn_80135F64((int)follower, start, start + 8, 1, 0);
+    updatePathFollower((int)follower, start, start + 8, 1, 0);
 }
 
 #pragma scheduling on
-void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void updatePathFollower(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   s32 offset;
   s32 i;
@@ -1145,6 +1145,6 @@ extern "C" void restartPathFollower(void *object, s32 unused, s32 point, s32 hin
     };
     s32 objectType = ((Dummy *)object)->f1();
     if (objectType == 1) {
-        fn_80135F64((int)object, point, hint, 1, 0);
+        updatePathFollower((int)object, point, hint, 1, 0);
     }
 }

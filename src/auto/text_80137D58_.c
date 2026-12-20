@@ -295,9 +295,8 @@ void fn_801381B4(void *arg0)
   unsigned char t10;
   unsigned char t11;
   int found;
-  int i0 = 0;
-  int i1;
   t0 = v[0];
+  mode = 0;
   t1 = v[1];
   t4 = v[4];
   t2 = v[2];
@@ -361,7 +360,7 @@ void fn_801381B4(void *arg0)
   v[0x2f] = t8;
   v[0x2d] = t11;
   v[0x2e] = t10;
-  for (; i0 < (*((int *) (base + 0x2c))); i0++)
+  for (; mode < (*((int *) (base + 0x2c))); mode++)
   {
     t0 = p[0];
     t1 = (0, p[3]);
@@ -375,7 +374,7 @@ void fn_801381B4(void *arg0)
   }
 
   r = base;
-  for (i1 = 0; i1 < (*((int *) (base + 0x2c))); i1++)
+  for (mode = 0; mode < (*((int *) (base + 0x2c))); mode++)
   {
     unsigned char *t = base + (*((int *) (r + 0x30)));
     r += 4;
@@ -503,7 +502,7 @@ struct IndexedLineNode {
 void freeNewArrayBlock(void *);
 void destroySubobject(void *, int);
 void initLineSampler(void *, int, int);
-void fn_80135F64(void *, void *, void *, int, int);
+void updatePathFollower(void *, void *, void *, int, int);
 void fn_80136068(void *, void *, int);
 void *findHighestIndexNode(void *);
 void *findLowestIndexNode(void *);
@@ -522,7 +521,7 @@ void recomputeLineNodeLayout(void *lineObject, int resource) {
 
     initLineSampler(work, 1, resource);
     head = *(struct LineNode **)((char *)lineObject + 0x1C);
-    fn_80135F64(work, head, (char *)head + 8, 0, 0);
+    updatePathFollower(work, head, (char *)head + 8, 0, 0);
     node = *(struct LineNode **)((char *)lineObject + 0x1C);
     do {
         fn_80136068(work, node, 0);
