@@ -2224,7 +2224,7 @@ extern "C" void fn_802A49C8(void* plane) {
 }
 
 // Forwards the virtual v5() call to the TPlaneSub member (m_a) of the given TBlackPlane.
-extern "C" void fn_802A49DC(void* plane) {
+extern "C" void forwardV5ToFrontPlane(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v5();
 }
 
