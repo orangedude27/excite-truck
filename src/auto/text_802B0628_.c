@@ -61,7 +61,7 @@ extern float lbl_80564BC0;
 extern float lbl_80564BC4;
 extern float lbl_80564BC8;
 extern float lbl_80564BCC;
-void fn_802B111C(void *);
+void initMaterialRow(void *);
 void callWithCallback(void (*)(void *), void *);
 extern char isSoftWaterMapPresent(void);
 void registerDebugCounter(void *, void *);
@@ -355,7 +355,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
             *(char **)(obj + 0xC) = obj + 0x18;
             *(int *)(obj + 0x14) = 6;
             *(int *)(obj + 0x10) = 0;
-            fn_8002F53C(obj + 0x18, (void *)fn_802B111C, (void *)destroyMaterialRow, 0x80, 6);
+            fn_8002F53C(obj + 0x18, (void *)initMaterialRow, (void *)destroyMaterialRow, 0x80, 6);
             *(int *)(obj + 0x318) = 0;
             *(int *)(obj + 0x320) = 0;
             *(int *)(obj + 0x31C) = 0;
@@ -475,7 +475,7 @@ void callWithCallback(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 #pragma scheduling invalid_target
-void fn_802B111C(void *object) {
+void initMaterialRow(void *object) {
     /* Initialize a collection object: point its items field (+0x4) at the inline
      * storage at +0x10, set the element count (+0x8) to 0 and capacity (+0xC) to 6. */
     ((int *)object)[1] = (int)((char *)object + 0x10);
