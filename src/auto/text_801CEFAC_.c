@@ -17,7 +17,7 @@ extern void setArenaEventReplayFlag(void);
 }
 
 /* Leave replay mode: clear the replay-mode and in-playback flags. */
-void leaveReplayMode(void) {
+/* Leaves replay mode by clearing the replay-mode and playback flags. */ void leaveReplayMode(void) {
     sReplayMode = 0;
     sReplayPlayback = 0;
 }
