@@ -394,7 +394,7 @@ void logInvalidChannelChecksum(unsigned char *bytes, int channelIndex) {
     }
 }
 #pragma pop
-int expandPackedNibble(unsigned char packedNibble) {
+/* Expands the high 4-bit nibble of a packed material-map byte into the two equal nibbles of a texel weight (used by normalizeLayerWeights). */ int expandPackedNibble(unsigned char packedNibble) {
     int highNibble = (packedNibble >> 4) & 0xF;
     /* Expand the high 4-bit nibble into a byte whose two nibbles are equal. */
     return __rlwimi(highNibble, packedNibble, 0, 24, 27);
