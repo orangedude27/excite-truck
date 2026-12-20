@@ -2760,7 +2760,7 @@ void fn_80192BE4(void) {
     return (s32)((u32)(-bit | bit) >> 31);
 }
 
-int fn_80192C68(void *obj) {
+int getChildStateMinusOne(void *obj) {
     /* Return the 3-bit field at bits 5-7 of the packed flags byte at +7 of the child object referenced by obj+8, minus one. */
     return (((unsigned char)*(unsigned char *)((char *)*(void **)((char *)obj + 8) + 7) >> 5) & 7) - 1;
 }
