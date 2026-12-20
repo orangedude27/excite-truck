@@ -10539,8 +10539,9 @@ extern "C" void fn_80229ED4(void *widget) {
 }
 
 extern "C" void deactivateWidgetAlt(void *widget) {
-    /* Turn this VfWidget off: clear its active flag (+0x18) and, when its layout
-     * option (+0x1A) is set, mark it dirty (+0x234) so it gets redrawn. */
+    /* Deactivate a UI widget (duplicate of deactivateWidget): clear its active
+       flag (+0x18) and, if it is still live (+0x1A), mark it dirty (+0x234) so
+       the screen redraws it. */
     if ((*(u8 *)((u8 *)widget + 0x1A)) != 0) {
         (*(u8 *)((u8 *)widget + 0x234)) = 1;
     }
