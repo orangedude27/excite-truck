@@ -1056,7 +1056,7 @@ extern f32 lbl_805617D4;
 
 #pragma dont_inline on
 /* Return the smaller of the two values a and b. */
-s32 s32Min(s32 a, s32 b) {
+/* Return the smaller of the two integer values a and b. */ s32 s32Min(s32 a, s32 b) {
     if (b < a) {
         return b;
     }
