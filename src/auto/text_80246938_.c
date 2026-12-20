@@ -982,7 +982,7 @@ void fn_80247A0C(void) {
 }
 #pragma pop
 // Caches the active UI window's current-menu index into the global menu-index state.
-void cacheWindowMenuIndex(void) {
+/* Cache the active UI window's current menu index into the global cached index. */ void cacheWindowMenuIndex(void) {
     cachedWindowMenuIndex = (s32) (void*)getActiveWindowMenuIndex();
 }
 
