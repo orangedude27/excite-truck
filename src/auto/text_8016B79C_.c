@@ -864,8 +864,6 @@ void constructObjectEntryDefaults(void *);
 extern "C" void fn_8016CD10(void *);
 extern "C" void constructObjectEntryDefaults(void *);
 extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
-#pragma push
-#pragma scheduling 603
     struct Blk { struct { s32 m[9]; } a; struct { s32 v[3]; } b; };
     struct Item {
         virtual const char *name();
@@ -903,9 +901,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             i++;
         }
         {
-            s32 size = count * 0x44;
-            char *where = str + 0x12C;
-            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(size + 0x10, where);
+            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count * 0x44 + 0x10, str + 0x12C);
             s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)constructObjectEntryDefaults, (void *)destroyObjectWithHandle, 0x44, count);
             list->data = r;
             list->count = count;
@@ -1010,12 +1006,12 @@ void fn_8016CD10(void *record) {
     ((int *)entry)[3] = 3;
 }
 
-s32 nextObjectFileEntry(void *arg0) {
+s32 nextObjectFileEntry(void *list) {
     /* Return the address of the next 0x14-byte "rc_object_files" array entry,
        advancing this fixed-array allocator's hand-out index. */
-    s32 *base = (s32 *)((List8016C768 *)arg0)->data;
-    s32 index = ((List8016C768 *)arg0)->index;
-    ((List8016C768 *)arg0)->index = index + 1;
+    s32 *base = (s32 *)((List8016C768 *)list)->data;
+    s32 index = ((List8016C768 *)list)->index;
+    ((List8016C768 *)list)->index = index + 1;
     return (s32)base + index * 0x14;
 }
 
