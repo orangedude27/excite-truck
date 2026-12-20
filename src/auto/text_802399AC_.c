@@ -78,7 +78,7 @@ extern s32 lbl_8034127C[];
 extern float lbl_80563730;
 extern s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
 
-extern void* lbl_8055BAC8;
+extern void* savedWindowMenuIndex;
 s32 getActiveWindowMenuIndex(void);
 /* Return nonzero when the current player's secondary list (index 1) is valid. */
 /* Nonzero when the current player's secondary event list (slot 1) validates, i.e. every entry in it is valid. */ s32 isSecondaryEventListValid(void) {
@@ -86,10 +86,10 @@ s32 getActiveWindowMenuIndex(void);
 }
 
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
-   into the saved selection lbl_8055BAC8, so the companion action fn_80239AB8
+   into the saved selection savedWindowMenuIndex, so the companion action fn_80239AB8
    can later restore it via setActiveWindowMenuIndex. */
 void fn_80239A94(void) {
-    lbl_8055BAC8 = (void*)getActiveWindowMenuIndex();
+    savedWindowMenuIndex = (void*)getActiveWindowMenuIndex();
 }
 
 extern s32 setActiveWindowMenuIndex(void *);
@@ -103,7 +103,7 @@ extern s32 isCurrentPlayerSecondaryListValid(s32);
 extern s32 hasTrackMusicSongs(void);
 extern s32 disableActiveWindowGroup(s32);
 extern s32 enableActiveWindowGroup(s32);
-extern void *lbl_8055BAC8;
+extern void *savedWindowMenuIndex;
 #pragma push
 #pragma small_data off
 #pragma pop
@@ -111,7 +111,7 @@ extern char lbl_80340C44[];
 extern char lbl_80340C24[];
 extern s32 sOptionsState[];
 void fn_80239AB8(void) {
-#define sSavedMenuIndex lbl_8055BAC8
+#define sSavedMenuIndex savedWindowMenuIndex
 #define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by fn_80239A94. */
     SetMenuIndex(sSavedMenuIndex);
