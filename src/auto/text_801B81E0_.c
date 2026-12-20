@@ -346,9 +346,10 @@ void fn_801B84BC(void) {
 }
 
 #pragma cplusplus on
-extern "C" void sendPlayerToArenaMaster(void *obj) {
-    /* Forward obj to the arena-event master (gArenaMaster) via its f18 vtable slot. */
-    ((Dummy_801B8318 *)gArenaMaster)->f18(obj);
+/* Hand the current player to the arena-event master (gArenaMaster) via its vtable
+ * slot 0x50 (f18): sendArenaEventForCurrentPlayer passes session->currentPlayer. */
+extern "C" void sendPlayerToArenaMaster(void *playerIndex) {
+    ((Dummy_801B8318 *)gArenaMaster)->f18(playerIndex);
 }
 #pragma cplusplus on
 /* Forwards the player index to the arena-event master (gArenaMaster) via its f19 vtable slot; selectPlayerSession stores the result as the session player-flags word. */ extern "C" void queryArenaPlayerFlags(void *playerIndex) {
