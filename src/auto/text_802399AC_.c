@@ -865,7 +865,7 @@ s32 canStepSelectorForward(UiSelector *selector) {
 }
 
 /* Return the value in the selector's +0x18 table at its current +0x20 index. */
-s32 getCurrentSelectorEntry(void *selector) {
+/* Return the entry at the selector's current index (+0x20) from its table (+0x18). */ s32 getCurrentSelectorEntry(void *selector) {
     return ((s32 *)*(char **)((char *)selector + 0x18))[*(s32 *)*(s32 **)((char *)selector + 0x20)];
 }
 
