@@ -142,14 +142,13 @@ extern "C" void drawPopupExtras(int arg0) {
                 float t6;
                 drawArtPanel((int)result, -1, *(int *)(entry + 0x14));
                 r10 = *(float *)((char *)result + 0x10);
-                be4 = lbl_80562BE4;
                 r14 = *(float *)((char *)result + 0x14);
-                t6 = r10 * be4;
-                t5 = r14 * be4;
+                t6 = (lbl_80562BE4) * r10;
+                t5 = (lbl_80562BE4) * r14;
                 r4v = *(float *)((char *)result + 4);
                 r8v = *(float *)((char *)result + 8);
-                be0 = lbl_80562BE0;
                 bf4 = gDefaultEffectsVolume;
+                be0 = lbl_80562BE0;
                 drawScreenSpaceLines(0xFFC8C800, 0x3E8, -1, r4v + t6, r8v + t5, be0 * t6,
                     0.0f, 1.57079637f, -0.00628318544f, 0.0f, 0.0f,
                     bf4, bf4);
@@ -331,8 +330,8 @@ extern "C" void fn_801DEC18(void) {
         }
         name += 4;
     }
-    gPopupSoundIndex = 0;
     gPopupId = 0;
+    gPopupSoundIndex = 0;
     gSoundStartTimeLo = -1;
     gSoundStartTimeHi = -1;
     for (unsigned int k = 0; k < 9; k++)
@@ -481,7 +480,7 @@ extern void Sound_start(void);
 extern int getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(int, int*, int*);
 /* Return nonzero while a popup is being shown (gPopupId holds the active popup id, 0 when none). */
-int fn_801DF060(void) {
+int isPopupActive(void) {
     int popupId = gPopupId;
     unsigned int bits = (unsigned int)(-popupId) | (unsigned int)popupId;
     return (int)(bits >> 31);

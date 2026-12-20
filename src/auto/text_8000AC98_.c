@@ -393,7 +393,7 @@ void dispatchAndDrawPopup(void *unused) {
 }
 
 extern void DrawList_beginFrame(void);
-extern int fn_801DF060(void);
+extern int isPopupActive(void);
 extern void updateGameFrame(int, void (*)(void *));
 extern void drawWhiteoutFlash(void);
 extern void DrawList_drawLetterboxBars(int);
@@ -406,7 +406,7 @@ extern void endFrameFlush(void);
 /* Render and advance one game frame: begin the draw list, update the game with the popup callback (dispatchAndDrawPopup) when a popup is open or the normal state callback (dispatchActiveGameState), draw the whiteout flash, letterbox bars and fade overlay, end the draw list, then run the post-frame hooks. */ void renderGameFrame(void) {
     /* Main per-frame render/update step: prepares draw state, runs player updates with mode-specific callback, then finalizes rendering. */
     DrawList_beginFrame();
-    updateGameFrame(1, fn_801DF060() != 0
+    updateGameFrame(1, isPopupActive() != 0
         ? (void (*)(void *))dispatchAndDrawPopup
         : (void (*)(void *))dispatchActiveGameState);
     drawWhiteoutFlash();
@@ -747,7 +747,7 @@ void GameLoop_handleHomeAndKeys(void) {
     if ((unsigned int)homeState != (unsigned int)gLastHomeState) {
         gLastHomeState = homeState;
         if (Sound_isActive() == 0 &&
-            fn_801DF060() == 0 &&
+            isPopupActive() == 0 &&
             gCurrentState == (void *)gGameStateTable) {
             if (homeState == 0) {
                 Sound_start();
@@ -760,7 +760,7 @@ void GameLoop_handleHomeAndKeys(void) {
     }
 
     if (HomeMenu_isActive() == 0 &&
-        fn_801DF060() == 0 &&
+        isPopupActive() == 0 &&
         isTipsOverlayShown() == 0 &&
         isChallengeMenuAllowed() != 0 &&
         getOverlayFadeValue() == 0 &&
