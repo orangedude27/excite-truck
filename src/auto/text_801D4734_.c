@@ -2335,7 +2335,7 @@ fail:
 #pragma scheduling invalid_target
 /* Constructor for a RingMaster_ASE action-sequence element: install its
  * vtable (ringMasterASEVtable) at +0 and clear its state word at +4. */
-void initRingMasterASE(AseElementHeader *element) {
+/* Constructor for a RingMaster_ASE action-sequence element: install its vtable at +0 and clear its state word at +4. */ void initRingMasterASE(AseElementHeader *element) {
     extern char ringMasterASEVtable[];
     element->typeInfo = ringMasterASEVtable;
     element->state = 0;
