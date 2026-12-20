@@ -8,7 +8,7 @@ extern float fabsf(float);
 extern void *sRaceState;
 extern f32 lbl_80560368, lbl_805603B4, lbl_80560360, lbl_8056039C, lbl_805603A0, lbl_805603A4, lbl_805603A8, lbl_805603AC, lbl_80562068;
 extern f32 fn_8002EFB4(void *, f32, f64);
-extern void fn_80011E04(s32);
+extern void getLayoutRegionBaseX(s32);
 extern void fn_80010FDC(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
@@ -1507,7 +1507,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
     f32 speedFraction = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)sRaceState + 0x10), 1.0);
     s32 pastHalf = speedFraction > 0.5f;
     if (pastHalf != 0 && hybridWarnIssued != 0) {
-        fn_80011E04(0);
+        getLayoutRegionBaseX(0);
         fn_80010FDC(lbl_802FCE04, 0xC);
         return 1;
     }
@@ -1518,7 +1518,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
 s32 fn_80016288(void) { return 0; }
 
 extern f32 fn_8002EFB4(void *, f32, f64);
-extern void fn_80011E04(s32);
+extern void getLayoutRegionBaseX(s32);
 extern void fn_80010FDC(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;
@@ -1530,7 +1530,7 @@ void *__AXFXGetLfoSinTable(void) {
     return lbl_802FCE88;
 }
 extern f32 fn_8002EFB4(void *, f32, f64);
-extern void fn_80011E04(s32);
+extern void getLayoutRegionBaseX(s32);
 extern void fn_80010FDC(void *, s32);
 extern f64 lbl_80560400;
 extern f32 lbl_805603BC;

@@ -901,7 +901,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
 void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern s32 getPlayerEntryCount(void);
     extern f32 scaledTextWidth(f32, s32);
-    extern f32 fn_80011E04(s32);
+    extern f32 getLayoutRegionBaseX(s32);
     extern f32 getLayoutRegionSplitTop(s32);
     extern void queueColoredQuad(s32, f32, f32, f32, f32);
     extern void fn_80010C74(f32, f32, f32);
@@ -940,8 +940,8 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
         boxHeight = lbl_805602EC;
     else
         boxHeight = lbl_80560314;
-    boxX = (-boxWidth * gFloatHalf) + fn_80011E04(regionId);
-    baseX = fn_80011E04(regionId);
+    boxX = (-boxWidth * gFloatHalf) + getLayoutRegionBaseX(regionId);
+    baseX = getLayoutRegionBaseX(regionId);
     textOffset = (isHighlighted != 0) ? 0 : -0x28;
     textY = (f32)textOffset + getLayoutRegionSplitTop(regionId);
     queueColoredQuad(0x90000000, boxX, textY, boxWidth, boxHeight);
@@ -1988,7 +1988,7 @@ f32 getLayoutRegionWidth(s32 regionId) {
     return gLayoutRegionTops[regionId][2];
 }
 
-f32 fn_80011E04(s32 regionId) {
+f32 getLayoutRegionBaseX(s32 regionId) {
     /* Base X position of layout region regionId (the [region][4] column of
      * gLayoutRegionTops), used as the anchor for region-local text. */
     return gLayoutRegionTops[regionId][4];
@@ -2760,7 +2760,7 @@ void fn_8000EF74(register s32 arg0) {
     f32 temp_f25;
     if (*(s32 *)((u8 *)&gHudList2 + 0x288) != 0) {
         if (arg0 < 0) temp_f29 = getHudScreenCenterX();
-        else temp_f29 = fn_80011E04(arg0);
+        else temp_f29 = getLayoutRegionBaseX(arg0);
         root = (u8 *)&gHudList2;
         entry1 = root;
         temp_f30 = gFloatZero;
