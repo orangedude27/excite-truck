@@ -180,15 +180,10 @@ void createUiCameraView(void) {
 #pragma scheduling on
 #pragma dont_inline reset
 
+/* Release the most recently allocated UI camera slot: flag the camera state dirty and rewind the next-slot index by one. */
 void releaseLastUiCameraSlot(void) {
-    /* Release the most recently allocated camera slot: flag the camera state
-     * dirty and rewind the next-slot index by one. */
-    #define camerasDirty gUiCamerasDirty
-    #define nextCameraSlot gNextUiCameraSlot
-    camerasDirty = 1;
-    nextCameraSlot -= 1;
-    #undef camerasDirty
-    #undef nextCameraSlot
+    gUiCamerasDirty = 1;
+    gNextUiCameraSlot -= 1;
 }
 
 extern void getVehicleRecordArrays(int *, int *, int *, int *, int *);
