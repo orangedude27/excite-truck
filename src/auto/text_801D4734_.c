@@ -3671,7 +3671,7 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
     }
 }
 
-int isFlag0x14Clear(void *arg0) {
+/* Returns nonzero while this object's flag byte at +0x14 is clear (zero), matching the isFlag0x18Clear/isFlag0x30Clear predicates. */ int isFlag0x14Clear(void *arg0) {
     /* Returns nonzero while this object's flag byte at +0x14 is clear (zero). */
     typedef struct {
         unsigned char _pad[0x14];
