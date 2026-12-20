@@ -561,7 +561,7 @@ typedef struct SoeventClass {
 #pragma scheduling on
 #pragma cplusplus reset
 extern void boundedSprintf(char*, int, const char*, ...);
-extern const char lbl_8033830C[];
+extern const char sEffectNameFormat[];
 extern u32 lbl_8055ABE4;
 #pragma dont_inline on
 #pragma cplusplus on
@@ -606,7 +606,7 @@ void readSpawnEffects(void *arg0, void *arg1) {
         list->effects[list->count].id = -1;
         list->count++;
         while (list->count < 4) {
-            boundedSprintf(name, 0x20, lbl_8033830C, list->count);
+            boundedSprintf(name, 0x20, sEffectNameFormat, list->count);
             item = (Dummy *)((Dummy *)arg1)->fn5C((u32)name);
             if (item == 0) {
                 break;
