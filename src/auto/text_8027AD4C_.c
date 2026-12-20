@@ -1878,7 +1878,7 @@ extern "C" long isEventPathBracketReached(long bracketName) {
         break;
     }
 }
-long getContestContextValue(void) {
+/* Returns the current contest/event context value at +0xB01C of the shared EventPathOracle state. */ long getContestContextValue(void) {
 #define oracle gEventPathOracle
     /* Returns the current contest/event context value stored at +0xB01C of the shared EventPathOracle. */
     return *(long *)((char *)oracle + 0xB01C);
