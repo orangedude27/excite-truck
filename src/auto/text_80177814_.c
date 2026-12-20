@@ -1082,7 +1082,7 @@ extern void resetReplayState(void);
 extern void initReplayRecording(void);
 extern void registerReplayEventHandler(int, void *);
 extern void initPhobPools(void);
-extern void fn_801B8318(void);
+extern void invokeArenaMasterVirtualF4(void);
 extern void InitAlarmEventQueue(void);
 extern void fn_801C1B9C(void);
 extern void resetDebugActionTimeline(void);
@@ -1188,7 +1188,7 @@ void fn_80178DD4(int arg0)
   fn_801DEC18();
   PumpSystemTasks();
   fn_801E0710();
-  fn_801B8318();
+  invokeArenaMasterVirtualF4();
   finalizeStaticObjectSystem();
   registeredElements = (void **) operatorNewArray(0x800, table + 0x230);
   initTrackCollisionGroup();

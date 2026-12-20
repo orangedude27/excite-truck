@@ -232,7 +232,7 @@ extern "C" void initArenaEvent(const ArenaEventScene *sceneData)
 
 #pragma cplusplus on
 /* Forward to the arena-event master (gArenaMaster) via its f59 vtable slot. */
-extern "C" void fn_801B8318(void) {
+extern "C" void invokeArenaMasterVirtualF4(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f59();
 }
 #pragma cplusplus on
