@@ -955,7 +955,7 @@ void fn_8000BD98(void) {
 extern char lbl_802FC02C[];
 extern float lbl_8055D0B4;
 extern int isDirectToTrackOptionSet(void);
-extern int fn_80019B78(void);
+extern int isProfileOptionSet(void);
 extern int isDspMode1Selected(void);
 extern int isDspMode2Selected(void);
 extern int fn_80009C80(void);
@@ -997,7 +997,7 @@ restart:
     }
     requestPhysicsMode(0x10002, 0);
 
-    sampleValue = fn_80019B78();
+    sampleValue = isProfileOptionSet();
     frameLimit = ((-sampleValue | sampleValue) >> 31) & 0x1F4;
     frameCount = 0;
     resetGameLoopVectors();

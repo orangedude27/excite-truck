@@ -93,7 +93,7 @@ extern u8 lbl_8055E528;
 extern void *operatorNew(s32, const void *);
 extern void *getOrCreateDriverInterface(s32);
 extern void *getDeitySlot(s32);
-extern s32 fn_80019B78(void);
+extern s32 isProfileOptionSet(void);
 #pragma scheduling invalid_target
 extern s32 operatorNewArray(s32, void *);
 extern s32 getPlayerEntryCount(void);
@@ -447,7 +447,7 @@ extern "C" void createReplayDriver(void *self, void *car, void *options) {
     callback8->call(car, options);
     callbackC = *(CallbackC **)((u8 *)self + 0xC);
     callbackC->call(car, options);
-    if (fn_80019B78() != 0) {
+    if (isProfileOptionSet() != 0) {
         lbl_8055E528 = 1;
     }
 }

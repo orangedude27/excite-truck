@@ -788,7 +788,7 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
 #pragma processor 750
 int fn_801787B4(void *arg0)
 {
-    extern int fn_80019B78(void);
+    extern int isProfileOptionSet(void);
     extern int checkScriptedMovieGate(void);
     extern int isCscriptMovieActive(void);
     extern int getGameFlowState(void);
@@ -821,7 +821,7 @@ int fn_801787B4(void *arg0)
     s32 state;
     s32 c;
     s64 t;
-    if (fn_80019B78() != 0) {
+    if (isProfileOptionSet() != 0) {
         return 1;
     }
     if (checkScriptedMovieGate() != 0) {
