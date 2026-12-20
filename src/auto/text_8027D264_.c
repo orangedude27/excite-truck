@@ -57,7 +57,7 @@ extern Ent_8027DB40 *getUnlockableEntry(int);
 extern int getUnlockableCount(void);
 extern int countVehiclesByName(int);
 extern int *findRecordByName(int, int);
-extern int fn_80018FA8(int);
+extern int isCarUnlockableAllowed(int);
 extern int isUnlockableWithinLimits(int);
 extern int isUnlockSubsystemBusy(void);
 extern int getAllExtremesChassisUnlocked(void);
@@ -629,7 +629,7 @@ extern "C" void *createRecordCollection(int arg0)
     {
       info = findRecordByName(e->id, 0);
       bit1 = 1;
-      if ((flagA == 0) && (fn_80018FA8(e->id) == 0))
+      if ((flagA == 0) && (isCarUnlockableAllowed(e->id) == 0))
       {
         bit1 = 0;
       }

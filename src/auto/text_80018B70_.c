@@ -251,7 +251,7 @@ check:
     return 1;
 }
 #pragma pop
-void fn_80018FA8(s32 itemName) {
+void isCarUnlockableAllowed(s32 itemName) {
     /* Checks whether the named car unlockable is allowed; the result is returned through isUnlockableAllowed. */
     isUnlockableAllowed(sCarCategoryName, itemName);
 }
