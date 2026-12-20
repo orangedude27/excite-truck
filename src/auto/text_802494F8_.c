@@ -737,7 +737,7 @@ outer_check:
 #pragma use_lmw_stmw on
 int stricmp(const char*, const char*);
 // qsort comparison callback: case-insensitively compare the strings held in the two elements.
-void compareElementStringsIgnoreCase(const char** lhs, const char** rhs) {
+/* Case-insensitive comparator for qsort over 8-byte entries holding char* pointers. */ void compareElementStringsIgnoreCase(const char** lhs, const char** rhs) {
     stricmp(*lhs, *rhs);
 }
 
