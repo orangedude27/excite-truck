@@ -4424,7 +4424,7 @@ extern "C" int allListItemsReady(void *itemList) {
     }
     return 1;
 }
-extern "C" void fn_802873F8(void* plane) {
+extern "C" void forwardTBlackPlaneSubV7(void* plane) {
     /* Forward virtual v7() to the title plane's sub-object (m_a at +4). */
     ((ebi::title::TBlackPlane*)plane)->m_a->v7();
 }
