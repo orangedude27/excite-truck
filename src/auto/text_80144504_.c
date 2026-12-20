@@ -248,7 +248,7 @@ void fn_80144CD0(float *out, float *vec, float (*m)[4])
 }
 /* Copy three consecutive s32 words from src to dst.  The source is read through
  * a volatile pointer into staged locals so all three loads precede any store. */
-void fn_80144D64(s32 *dst, s32 *src) {
+void intVec3Copy(s32 *dst, s32 *src) {
  s32 w2, w1, w0;
  volatile s32 *volatileSrc = src;
  w0 = volatileSrc[0]; w1 = volatileSrc[1]; w2 = volatileSrc[2];

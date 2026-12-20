@@ -11,7 +11,7 @@ void GXInitLightAttnA_80144B44(void *, float, float, float);
 void fn_8001BA68(float *);
 float floatMax(float, float);
 void fn_80144CD0(float *, float *, int);
-void fn_80144D64(int *, int *);
+void intVec3Copy(int *, int *);
 void vec3Copy(void *, float *);
 float absFloat(float);
 void transformPoint(int *, float *, int);
@@ -43,6 +43,7 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     int *base = (int *)arg0;
     register float a, b, c, d;
     int size1 = arg2 * 0x14;
+    float *temp;
     base[2] = arg2;
     base[1] = arg1;
     int size2 = arg3 * 0x18;
@@ -54,9 +55,9 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     int size = size2 + size1;
     int memory = operatorNewArray(size + total, lbl_80336AF0);
     int step12 = arg1 * 0xC;
-    int p = memory + step12;
     base[0] = memory;
     base[9] = memory;
+    int p = memory + step12;
     base[10] = p;
     p += step12;
     base[11] = p;
@@ -82,7 +83,8 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     base[6] = 0;
     base[7] = 0;
     base[8] = 0;
-    *(float *)(arg0 + 0x54) = d;
+    temp = (float *)(arg0 + 0x54);
+    *temp = d;
     *(float *)(arg0 + 0x3C) = c;
     *(float *)(arg0 + 0x40) = b;
     *(float *)(arg0 + 0x44) = c;
@@ -92,7 +94,7 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     *(float *)(arg0 + 0x58) = c;
     *(float *)(arg0 + 0x5C) = c;
     *(float *)(arg0 + 0x60) = c;
-    return arg0;
+    return;
 }
 #pragma pop
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer()
@@ -113,59 +115,36 @@ extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int sel
 extern float lbl_80562910, lbl_80562914;
 #pragma opt_common_subs off
 void integrateParticlePositions(void *arg0) {
-    char *base = (char *)arg0;
-    int offset;
-    int count;
-    count = 0;
-    register float factor0 = lbl_80562910;
-    offset = 0;
-    register float factor1 = lbl_80562914;
-    char *p0;
-    char *p1;
-    char *p2;
-    float z;
-    float y;
-    float x;
-    float scale;
-    unsigned int savedZ;
-    unsigned int savedY;
-    unsigned int savedX;
-    goto check;
-loop:
-    count += 1;
-    p0 = *(char **)(base + 0x24) + offset;
-    p1 = *(char **)(base + 0x28) + offset;
-    p2 = *(char **)(base + 0x2C) + offset;
-    x = *(float *)(p0 + 0);
-    savedX = *(unsigned int *)(p0 + 0);
-    x = x * factor0;
-    y = *(float *)(p0 + 4);
-    savedY = *(unsigned int *)(p0 + 4);
-    offset += 0xC;
-    z = *(float *)(p0 + 8);
-    savedZ = *(unsigned int *)(p0 + 8);
-    *(float *)(p0 + 0) = x;
-    y = *(float *)(p0 + 4) * factor0;
-    *(float *)(p0 + 4) = y;
-    z = *(float *)(p0 + 8) * factor0;
-    *(float *)(p0 + 8) = z;
-    x += *(float *)(p1 + 0) * factor1;
-    *(float *)(p0 + 0) = x;
-    y += *(float *)(p1 + 4) * factor1;
-    *(float *)(p0 + 4) = y;
-    z += *(float *)(p1 + 8) * factor1;
-    *(float *)(p0 + 8) = z;
-    scale = *(float *)(base + 0x54);
-    scale = scale * scale;
-    *(float *)(p0 + 8) = z + *(float *)(p2 + 8) * scale;
-    *(float *)(p0 + 4) = y + *(float *)(p2 + 4) * scale;
-    *(float *)(p0 + 0) = x + *(float *)(p2 + 0) * scale;
-    *(float *)(p1 + 0) = *(float *)&savedX;
-    *(float *)(p1 + 4) = *(float *)&savedY;
-    *(float *)(p1 + 8) = *(float *)&savedZ;
-check:
-    if (count < *(int *)(base + 0x14))
-        goto loop;
+    struct ParticleSim {
+        char pad00[0x14];
+        int count;     // 0x14
+        char pad18[0x0C];
+        Vec3 *pos;     // 0x24
+        Vec3 *prev;    // 0x28
+        Vec3 *acc;     // 0x2C
+        char pad30[0x24];
+        float dt;      // 0x54
+    };
+    ParticleSim *sim = (ParticleSim *)arg0;
+    for (int i = 0; i < sim->count; i++) {
+        Vec3 *p0 = &sim->pos[i];
+        Vec3 *p1 = &sim->prev[i];
+        Vec3 *p2 = &sim->acc[i];
+        Vec3 tmp = *p0;
+        register float a = 1.995f;
+        register float b = -0.995f;
+        p0->x *= a;
+        p0->y *= a;
+        p0->z *= a;
+        p0->x += p1->x * b;
+        p0->y += p1->y * b;
+        p0->z += p1->z * b;
+        float dt2 = sim->dt * sim->dt;
+        p0->x += p2->x * dt2;
+        p0->y += p2->y * dt2;
+        p0->z += p2->z * dt2;
+        *p1 = tmp;
+    }
 }
 #pragma opt_common_subs reset
 /* Fill all particle-sim output vectors (+0x2C array, count +0x14, stride 12) with the sim's fill vec3 (+0x3C). */
@@ -964,12 +943,12 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             f22 = f31 + x;
             f23 = f31 + y;
             f24 = f31 + z;
-            fn_80144D64((int *)localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
+            intVec3Copy((int *)localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
             fn_8001BA68(viewPos);
             fn_80144CD0(viewPos, localPos, mtx);
             fn_8001BA68(worldVec);
             fn_8001BA68(scaledVec);
-            fn_80144D64((int *)matVec, (int *)vecA);
+            intVec3Copy((int *)matVec, (int *)vecA);
             scaleAddVec3(scaledVec, (float *)(*(int *)((char *)effect + 0x28) + vecOff), matVec, lbl_80562900);
             fn_80144CD0(worldVec, scaledVec, mtx);
             if (!(absFloat(viewPos[0]) < f22))
