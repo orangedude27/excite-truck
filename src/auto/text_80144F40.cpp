@@ -36,7 +36,7 @@ extern "C" void interpolateDrawStyle(void *, s32, s32, f32);
 extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" s32 lerpPackedColor(u32, u32, f32);
 
-extern "C" void lbl_8032D214(void);
+extern "C" void sAdapterVtable(void);
 extern "C" {
 __declspec(section ".data") extern void *sOverlayLayoutVtable;
 }
@@ -1537,9 +1537,9 @@ extern "C" void drawTextEntry(void *, u32);
 }
 
 extern "C" void fn_80146C08(void *obj, s32 parent) {
-    /* Initialise this sub-object: store the owner pointer at +0x4 and install its vtable (lbl_8032D214) at +0x0. */
+    /* Initialise this sub-object: store the owner pointer at +0x4 and install its vtable (sAdapterVtable) at +0x0. */
     *(s32 *)((u8 *)obj + 4) = parent;
-    *(void **)obj = (void *)&lbl_8032D214;
+    *(void **)obj = (void *)&sAdapterVtable;
 }
 
 extern void lbl_8032D260(void);
@@ -2402,7 +2402,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
  * file's UI class group -- the run of stubs fn_80148218 / fn_8014821C /
  * fn_80148224 / fn_80148228 / fn_8014822C that sits between the 2D-drawing
  * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
- * (fn_80148230 .. fn_80148280, vtable lbl_8032D214).  Nothing in the game's
+ * (fn_80148230 .. fn_80148280, vtable sAdapterVtable).  Nothing in the game's
  * code names them, so they run only through the pointer table they sit in. */
 extern "C" void fn_80148218(void) {
 }
@@ -2415,7 +2415,7 @@ extern "C" s32 fn_8014821C(void) {
 /* No-op default implementation: the third of the five unimplemented virtuals
  * fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 / fn_8014822C, a run
  * of empty callbacks between this file's 2D-drawing helpers and the adapter
- * sub-object's virtuals (vtable lbl_8032D214). Nothing calls it by name, so it
+ * sub-object's virtuals (vtable sAdapterVtable). Nothing calls it by name, so it
  * runs only through the pointer table its slot occupies. */
 extern "C" void fn_80148224(void) {
 }
@@ -2423,7 +2423,7 @@ extern "C" void fn_80148224(void) {
 /* No-op default implementation: the last of the four unimplemented virtual
  * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 that sit between
  * this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset) and the adapter
- * sub-object's virtuals (fn_80148230 .. fn_80148280, vtable lbl_8032D214).
+ * sub-object's virtuals (fn_80148230 .. fn_80148280, vtable sAdapterVtable).
  * Nothing in the game's code calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
 extern "C" void fn_80148228(void) {
@@ -2434,7 +2434,7 @@ extern "C" void fn_80148244(void) {
 }
 
 /* Default answer of the adapter sub-object's virtual at slot 0x34 of vtable
-   lbl_8032D214 (installed by fn_80146C08 at +0x40 of the object createSaveObject
+   sAdapterVtable (installed by fn_80146C08 at +0x40 of the object createSaveObject
    builds).  That sub-object forwards most of its calls to its owner (kept at
    +4, see fn_80148250) and answers the rest with defaults (-1 index,
    DISABLED_ITEM_COLOR); this query has nothing to report, so it says no. */
@@ -2477,7 +2477,7 @@ extern "C" s32 fn_80148274(void) {
 }
 
 /* Empty destructor of the adapter sub-object (the one fn_80146C08 installs at
- * +0x40 of its owner).  Its vtable lbl_8032D214 replaces the base class's
+ * +0x40 of its owner).  Its vtable sAdapterVtable replaces the base class's
  * deleting destructor (slot 0x8 of the base vtable lbl_8032D260 ->
  * freeObjectIfDestroyRequested, which frees the object when the delete flag is positive) with a
  * no-op, because this sub-object is embedded in its owner and is never freed
@@ -2997,7 +2997,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
  * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 / fn_8014822C
  * that sit between this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset)
  * and the adapter sub-object's virtuals (fn_80148230 .. fn_80148280, vtable
- * lbl_8032D214).  Nothing calls it by name, so it runs only when reached
+ * sAdapterVtable).  Nothing calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
 extern "C" void fn_8014822C(void) {
 
