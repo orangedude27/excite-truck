@@ -3089,7 +3089,7 @@ extern "C" void dispatchSecondStatusCallback(u32);
 
 /* Dispatch a status byte to the first installed status callback (slot 0 of
  * the sStatusCallbacks table) when one has been registered. */
-extern "C" void dispatchFirstStatusCallback(u32 status) {
+/* Dispatch a subsystem status byte to the first registered status callback (slot 0), if any. */ extern "C" void dispatchFirstStatusCallback(u32 status) {
     if (sStatusCallbacks[0]) sStatusCallbacks[0]((u8)status);
 }
 
