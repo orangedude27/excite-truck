@@ -36,7 +36,7 @@ BOOL siTransferBusy(void);
 
 extern void SIRefreshSamplingRate(void);
 extern void SIWriteOutBuffer(s32 chan, u32 command);
-extern void fn_8005B01C(void);
+extern void clearRetraceValidFlag(void);
 extern int __cntlzw(unsigned int);
 extern BOOL lbl_8055DB2C;
 
@@ -451,7 +451,7 @@ static inline s32 sqabs(s32 d) {
 /* Default sMakeStatusFn (used for PAD specs 2..5): decode the two raw SI poll words
  * into `status` following the analog mode selected in sPadConfig bits 8..10, subtract
  * the 0x80 stick center, apply the channel's origin calibration, and when the reading
- * differs enough from the previous one, poke the video layer (fn_8005B01C) and cache
+ * differs enough from the previous one, poke the video layer (clearRetraceValidFlag) and cache
  * it in Prev. */
 void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
     status->button = (data[0] >> 16) & 0x3fff;
@@ -554,7 +554,7 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
             sqabs(status->triggerLeft * status->triggerLeft - Prev[chan].triggerLeft * Prev[chan].triggerLeft) >= 9 ||
             sqabs(status->triggerRight * status->triggerRight - Prev[chan].triggerRight * Prev[chan].triggerRight) >= 9 ||
             status->button != Prev[chan].button) {
-            fn_8005B01C();
+            clearRetraceValidFlag();
         }
         memcpy(&Prev[chan], status, sizeof(PADStatus));
     }
