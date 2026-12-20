@@ -30,7 +30,7 @@ void fn_801293DC(void *dst) {
 }
 
 /* Copy 0x4000 bytes from src into the AX DSP DMA buffer pointed to by gAXDmaBuffer (inverse of fn_801293DC). */
-void writeAXDmaBuffer(void *src) {
+/* Copy 0x4000 bytes from src into the AX DSP DMA buffer (inverse of fn_801293DC). */ void writeAXDmaBuffer(void *src) {
     memcpy(gAXDmaBuffer, src, 0x4000);
 }
 
