@@ -1241,6 +1241,7 @@ public:
 };
 #pragma push
 #pragma processor 750
+#pragma dont_inline off
 extern "C" void fn_8013E054(void *outPtr, void *objPtr, f32 angle) {
     u8 *out = (u8 *)outPtr;
     TVec2 center = ((TVec2 (*)(void *, const char *))(*(void ***)objPtr)[0x3C / 4])(objPtr, lbl_80559D58);
@@ -3904,11 +3905,12 @@ extern "C" u8 *fn_80142C9C(u8 *arg0, s32 arg1) {
     u8 *array = *(u8 **)(base + 4);
     u8 *end = array + offset * 0x24;
     u8 *out = array;
-    do {
-        if (result == end - 0x24)
-            break;
+    if (result != end - 0x24) {
         out = result + 0x24;
-    } while (0);
+    } else {
+        goto done;
+    }
+done:
     return out;
 }
 
