@@ -833,7 +833,7 @@ extern "C" void fn_802462A0(void *arg0, void *arg1) {
 }
 #pragma small_data on
 
-void syncMenuIndexFromWidgetFlag(void *widget) {
+/* Set the active window's menu index from the widget's flag at +0x18: index 1 when clear, else 0. */ void syncMenuIndexFromWidgetFlag(void *widget) {
     /* Set the active window's menu index from the widget's flag at +0x18: index 1 when clear, else 0. */
     setActiveWindowMenuIndex(*(unsigned char *)((char *)widget + 0x18) == 0);
 }
