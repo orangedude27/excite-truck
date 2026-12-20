@@ -1417,7 +1417,7 @@ loop_outer_528:
 extern s32 statOffsetToArchivePointer(s32);
 extern void relocateStatRecordPointers(void *);
 /* Relocate the statistics record pointers after the "Stat" section is read from the memory card: add the string archive's base address to every saved offset (relocateStatRecordPointers applies statOffsetToArchivePointer). */
-void relocateLoadedStatPointers(void) {
+/* Relocate stat record pointers into the loaded string archive after the Stat section is read. */ void relocateLoadedStatPointers(void) {
     relocateStatRecordPointers(statOffsetToArchivePointer);
 }
 
