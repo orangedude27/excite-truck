@@ -992,16 +992,16 @@ void fn_80176F24(void) {
     ((Dummy*)listener)->f1();
 }
 
-extern "C" void callPhysicsListenerSlot2(void* obj) {
+/* Physics-listener fan-out invoker: call a listener's 3rd virtual method
+   (vtable +0x10). fn_801777A8 hands this to forEachPhysicsListener to run that
+   slot on every registered listener. */
+extern "C" void callPhysicsListenerSlot2(void* listener) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
         virtual void f2();
     };
-    /* Physics-listener fan-out invoker: call the listener's 3rd virtual method
-       (vtable +0x10). fn_801777A8 passes this to forEachPhysicsListener to run that slot
-       on every registered listener. */
-    ((Dummy*)obj)->f2();
+    ((Dummy*)listener)->f2();
 }
 #pragma cplusplus on
 extern "C" void callPhysicsListenerSlot14(int* obj) {
