@@ -1147,9 +1147,9 @@ found:
     return recordIndex;
 }
 #pragma pop
-void *getEventPathRecordByIndex(void *container, long index) {
+/* Return a pointer to the index'th 0xC-byte EventPathRecord in the registry's goal table (base at +0xAF0C). */ void *getEventPathRecordByIndex(void *registry, long index) {
     // Return the 0xC-byte record at index in the container's table (base pointer at +0xAF0C).
-    return (char *)*(void **)((char *)container + 0xAF0C) + index * 0xC;
+    return (char *)*(void **)((char *)registry + 0xAF0C) + index * 0xC;
 }
 
 /* Look up a named entry in the object's table and return a pointer to that 0xC-byte record, or 0 if not found. */
