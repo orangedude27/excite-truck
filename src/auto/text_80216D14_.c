@@ -111,7 +111,7 @@ struct VObj2 {
 extern char gUiKeySoundSuppressed;
 /* Convert a sound-group id (bit index) into a single-bit mask: 1 << soundId,
  * or 0 for a negative id. Used as SoundIdToMask by the sound-manager helpers. */
-int UIGroupIdToMask(int soundId) {
+/* Converts a sound-group id (bit index) to its single-bit mask; negative ids give 0. */ int UIGroupIdToMask(int soundId) {
     return soundId < 0 ? 0 : 1 << soundId;
 }
 
