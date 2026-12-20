@@ -1450,7 +1450,7 @@ void fogColorByteSwap(void *self, int source) {
 }
 
 #pragma scheduling invalid_target
-void fn_801F3C04(void) {
+void panicFogColorTMHDraw(void) {
     #define sFogColorNoDrawMsg lbl_8033AB3C /* "FogColorTMH: shouldn't draw!" */
     /* Report a fatal panic: a FogColorTMH parameter must never be drawn. */
     Abend_Panic(sFogColorNoDrawMsg);
