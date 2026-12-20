@@ -61,7 +61,7 @@ typedef struct {
     __array_delete(cameraSlotTable, safeDeleteObject16, 0x1C, 0x20);
 }
 #pragma scheduling on
-void initCameraSlotRecord(PoolRecord *record) {
+/* Constructor for one camera-slot pool record: installs the callback table and clears the state word. */ void initCameraSlotRecord(PoolRecord *record) {
     /* Per-element constructor: install the callback table and clear the state word. */
     record->callbacks = cameraSlotRecordCallbacks;
     record->state = 0;
