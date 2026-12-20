@@ -284,7 +284,7 @@ extern char lbl_803493B4[];
     return entry;
 }
 #pragma pop
-/* Initialize one entry of the array: clear its held object pointer at +0x10 to null. */
+/* Construct one flip-book holder entry: clear its owned flip-book pointer at +0x10 (paired with destroyFlipBookHolderEntry). */
 void initFlipBookHolderEntry(void *entry) {
     *(s32 *)((u8 *)entry + 0x10) = 0;
 }
