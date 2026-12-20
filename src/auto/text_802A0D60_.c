@@ -91,9 +91,6 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
 }
 #pragma pop
 
-#pragma push
-#pragma processor 750
-#pragma scheduling on
 float signedPlaneSideDistance(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
     float * __restrict p0 = arg0;
     float * __restrict p1 = arg1;
@@ -115,7 +112,6 @@ float signedPlaneSideDistance(void * __restrict arg0, void * __restrict arg1, vo
     d[1] = dy;
     return r1 + r2;
 }
-#pragma pop
 
 #pragma cplusplus on
 #pragma dont_inline on
