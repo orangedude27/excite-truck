@@ -1791,11 +1791,11 @@ void clampAseStateToReady(AseElementHeader *element) {
 }
 
 #pragma scheduling invalid_target
-/* Constructor for a TrackEffect action-sequence element: installs its vtable (lbl_80338C40) and resets its state to 0. */ void initTrackEffectASE(UnkStruct_801D701C *effect) {
-    /* Constructor: install the type/vtable table lbl_80338C40 in the object's
+/* Constructor for a TrackEffect action-sequence element: installs its vtable (trackEffectASEVtable) and resets its state to 0. */ void initTrackEffectASE(UnkStruct_801D701C *effect) {
+    /* Constructor: install the type/vtable table trackEffectASEVtable in the object's
        first field and reset its state. */
-    extern char lbl_80338C40[];
-    effect->name = lbl_80338C40;
+    extern char trackEffectASEVtable[];
+    effect->name = trackEffectASEVtable;
     effect->state = 0;
 }
 #pragma scheduling reset
