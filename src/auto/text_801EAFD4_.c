@@ -952,7 +952,7 @@ f32 fn_801EC114(void) {
 }
 #undef gEBDefaultValue
 
-void fn_801EC11C(void) {
+void ensureEBSceneContextLoaded(void) {
     // If the EB resource context was never loaded, run its fallback path.
     if (*(s32 *)&gEBSceneContext == 0) {
         fn_802AEAA8();
