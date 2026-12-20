@@ -25,7 +25,7 @@ extern void resetPointListAndAppend(void *, short);
 extern unsigned short appendPointToGlobalState(int);
 extern void getTerrainGridCellPosition(void *, int, int, int);
 extern void fn_802B0114(void);
-extern s32 fn_802B0118(void *);
+extern s32 mapPieceLayerIndex(void *);
 extern s32 fn_802B0124(void *);
 extern s32 getTerrainGridCellCount(void *);
 extern float getGroundHeightAndNormal(int, float, float);
@@ -905,7 +905,7 @@ block_22:
                         if (fn_802B0124(sp140) == 0) {
                             temp_r4_6 = *(s16 *)((u8 *)(temp_r3_5) + (4)) - temp_r30;
                             temp_r14_3 = *(s16 *)((u8 *)(temp_r26) + (2)) - temp_r30;
-                            var_r27 = getSkagbagCellItem(&sp10, temp_r4_6, temp_r14_3, (s16) (temp_r30 * 2), fn_802B0118(sp140));
+                            var_r27 = getSkagbagCellItem(&sp10, temp_r4_6, temp_r14_3, (s16) (temp_r30 * 2), mapPieceLayerIndex(sp140));
                         }
                         temp_f21 = remapRange(lbl_80564B38, lbl_80564BA0, lbl_80564B38, lbl_80564B80, *(f32 *)((u8 *)(temp_r26) + (8)));
                         fn_802B0114();
@@ -1084,7 +1084,7 @@ loop_107:
                         finalizeShortListLastIndex(&sp20);
                         finalizePoolRecord(lbl_8055F974, sp140, &sp20, getTerrainGridCellCount(temp_r26), temp_f21);
                         if ((var_r27 != 0) && ((getTerrainGridCellCount(temp_r26) < 8) || ((getTerrainGridCellCount(temp_r26) == 8) && (*(f32 *)((u8 *)(temp_r26) + (8)) > temp_f28)))) {
-                            temp_r16 = fn_802B0118(sp140) * 4;
+                            temp_r16 = mapPieceLayerIndex(sp140) * 4;
                             var_r15_3 = 0;
 loop_119:
                             if (var_r15_3 < fn_802AFF54((void *)var_r27)) {
@@ -1345,7 +1345,7 @@ void fn_802B0114(void) {
 
 /* Return the 3-bit field at bits 6-8 of the packed flags word at +8 of a map
    piece; callers use it as a row/layer index into a spatial region grid. */
-s32 fn_802B0118(void *piece) {
+s32 mapPieceLayerIndex(void *piece) {
     return (*(u32 *)((u8 *)piece + 8) >> 6) & 7;
 }
 
