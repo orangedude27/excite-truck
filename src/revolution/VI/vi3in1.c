@@ -279,7 +279,7 @@ static inline void __VISetMacrovisionImm(VIMacroVisionObj* mparam) {
     WaitMicroTime(2);
 }
 
-void __VISetMacrovision(void) {
+/* Programs the macrovision (ACP) copy-protection signal for the current ACP type and TV standard via I2C. */ void __VISetMacrovision(void) {
     switch (__type) {
         case VI_ACP_TYPE1:
             switch (__tvType) {
