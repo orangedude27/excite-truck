@@ -2872,7 +2872,7 @@ public:
     virtual void vf3();
 };
 
-extern "C" void forwardWidgetHook0x10(void *wrapper) {
+/* Widget-wrapper forwarder: calls the wrapped widget's vtable slot 0x10 hook (an empty hook slot in the base widget class). */ extern "C" void forwardWidgetHook0x10(void *wrapper) {
     /* Forward vf2() (vtable slot 0x10) to the widget held at +0x244 of the wrapper. */
     Vf4Obj *widget = *(Vf4Obj **)((char *)wrapper + 0x244);
     widget->vf2();
