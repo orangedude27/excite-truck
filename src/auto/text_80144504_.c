@@ -189,7 +189,7 @@ void fn_80144C54(void *voice) {
     ((u8 *)voice)[0x4C] = 0;
 }
 
-unsigned int fn_80144C68(unsigned int red, unsigned int green, unsigned int blue, unsigned int alpha) {
+unsigned int packRGBAColor(unsigned int red, unsigned int green, unsigned int blue, unsigned int alpha) {
     /* Pack four byte components into a 32-bit RGBA color word (red in the high byte, alpha in the low byte). */
     unsigned int low = (alpha & 0xFF) | ((blue << 8) & 0xFF00);
     unsigned int high = (red << 24) | ((green << 16) & 0xFF0000);

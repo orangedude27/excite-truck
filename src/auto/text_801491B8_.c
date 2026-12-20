@@ -127,7 +127,7 @@ typedef struct {
     s32 justification; /* +0x0C "elem_just" */
     f32 scale;         /* +0x10 scale (the drawer of drawTextEntry reads it as alpha) */
     s32 fontId;        /* +0x14 font the drawer picks */
-    u32 color;         /* +0x18 colour, packed by fn_80144C68 */
+    u32 color;         /* +0x18 colour, packed by packRGBAColor */
     const char *text;  /* +0x1C string to draw */
 } TextEntry8014C920;
 typedef struct { f32 m[12]; } Matrix801533E8;
@@ -1540,7 +1540,7 @@ extern char lbl_80559F10[8];
 extern f32 lerpFloat(f32, f32, f32);
 extern void drawArtPanel(void *, ...);
 extern void fn_80147EE0(void *, f32);
-extern s32 fn_80144C68(u8, u8, u8, u8);
+extern s32 packRGBAColor(u8, u8, u8, u8);
 extern void hudSetEntryText(void *, void *, ...);
 extern void fn_80232928(s32);
 extern void fn_80232930(void);
@@ -1663,8 +1663,8 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
             } else {
                 s32 col;
                 f24 = remapRange(lbl_80561648, lbl_80561684, lbl_80561648, sOneScale, f25);
-                col = fn_80144C68(0xFF, 0xC1, 0, 0);
-                fn_80232928(fn_80144C68(0xFF, 0xFF, 0xFF, 0xFF));
+                col = packRGBAColor(0xFF, 0xC1, 0, 0);
+                fn_80232928(packRGBAColor(0xFF, 0xFF, 0xFF, 0xFF));
                 if (f24 < lbl_8056168C) {
                     Text *tx;
                     f24 = remapRange(lbl_80561648, lbl_8056168C, lbl_80561648, sOneScale, f24);
@@ -1673,7 +1673,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         CopyTextEntry(&tA0, tx);
                         tA0.scale = remapRange(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
                         f24 = lerpFloat(lbl_80561648, sOneScale, f24);
-                        tA0.color = fn_80144C68((u8)(lbl_80561690 * f24),
+                        tA0.color = packRGBAColor((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         hudSetEntryText(&tA0, &sTextFormatArg, fn_8014C830((s32)p8));
                     }
@@ -1685,9 +1685,9 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     if (ta != 0 && tb != 0) {
                         CopyTextEntry(&tC0, ta);
                         CopyTextEntry(&tE0, tb);
-                        tC0.color = fn_80144C68(fn_8014C808(tC0.color),
+                        tC0.color = packRGBAColor(fn_8014C808(tC0.color),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
-                        tE0.color = fn_80144C68(fn_8014C808(tE0.color),
+                        tE0.color = packRGBAColor(fn_8014C808(tE0.color),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         hudPrintFormatted(&tC0, (s32)&tE0, &sTextFormatArg, names.c, f24);
                     }
@@ -1754,7 +1754,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             copyDrawRectDescriptor(&r210, &r1E8);
                             fn_80147EE0(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)fn_8014C808(c);
-                            col2 = fn_80144C68((u8)alpha,
+                            col2 = packRGBAColor((u8)alpha,
                                 ((u8 (*)(u32))fn_8014C820)(c), ((u8 (*)(u32))fn_8014C818)(c), ((u8 (*)(u32))fn_8014C810)(c));
                             r210.x = r210.x + f25 * ((f32)(i - 2) * (r210.w - r1E8.w));
                             ((void (*)(void *, u32, s32))drawArtPanel)(&r210, col2, bcVal);

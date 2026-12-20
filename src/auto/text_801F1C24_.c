@@ -906,7 +906,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern float lbl_80562F48, lbl_80562F50, lbl_80562F54, lbl_80562F58, lbl_80562F5C, lbl_80562F60, lbl_80562F64;
     extern unsigned short lbl_802F9B20[6];
     extern float *GXInitLightAttnA_80144B44(void *, float, float, float);
-    extern unsigned int fn_80144C68(int,int,int,int);
+    extern unsigned int packRGBAColor(int,int,int,int);
     extern void fn_8001BA68(void *);
     extern void vec3_sub(void *,void *,void *);
     extern void mat3x4Copy(void *,void *);
@@ -943,7 +943,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         vec3Assign((float *)base,GXInitLightAttnA_80144B44(t0,lbl_80562F40,lbl_80562F40,lbl_80562F40));
         ((float *)base)[4]=u;
         ((float *)base)[5]=v;
-        base[3]=fn_80144C68(255,255,255,255);
+        base[3]=packRGBAColor(255,255,255,255);
         copyBillboardVertex(vertices[0],base);
         copyBillboardVertex(vertices[1],base);
         copyBillboardVertex(vertices[2],base);

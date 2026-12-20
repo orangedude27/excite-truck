@@ -178,7 +178,7 @@ extern "C" float clampFloat(float, float, float);
 extern "C" float getGlobalTimeScale(void);
 extern "C" float getGameTimeSeconds(void);
 extern "C" float floatMax(float, float);
-extern "C" int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
+extern "C" int packRGBAColor(unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" void lerpPackedColor(int, int, float);
 extern "C" void drawArtPanelThroughObject(void *, int, int, int);
 extern "C" void drawArtPanelDefaultColor(void *, int, int);
@@ -264,8 +264,8 @@ extern "C" int fn_801DF93C(int arg0)
   f31 = floatMax(sSlipZero, f27 - (now - (*((float *) (entry + 8)))));
   if ((f31 > (f27 - f30)) || ((*((unsigned char *) (entry + 0xC))) == 0))
   {
-    c1 = fn_80144C68(0xFF, 0x1E, 0x64, 0xF0);
-    c2 = fn_80144C68(0xFF, 0xF0, 0x32, 0);
+    c1 = packRGBAColor(0xFF, 0x1E, 0x64, 0xF0);
+    c2 = packRGBAColor(0xFF, 0xF0, 0x32, 0);
     lerpPackedColor(c1, c2, opacity);
     drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xAC), -1, *((int *) (mgr + 0xF0)));
     drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xB8), -1, *((int *) (mgr + 0xF0)));
@@ -286,7 +286,7 @@ extern "C" int fn_801DF93C(int arg0)
       m.h *= r2;
       ((void (*)(void *, int, int, float)) drawArtPanel)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
     }
-    fn_80144C68((unsigned char) ((int) (lbl_80562C28 * opacity)), 0xFF, 0xFF, 0xFF);
+    packRGBAColor((unsigned char) ((int) (lbl_80562C28 * opacity)), 0xFF, 0xFF, 0xFF);
     if ((*((unsigned char *) (entry + 0xC))) == 0)
     {
       showPaneText(*((void **) (mgr + 0xE4)), base + 0xE4);
@@ -302,7 +302,7 @@ extern "C" int fn_801DF93C(int arg0)
       {
         v = remapRange(lbl_80562C30, lbl_80562C20, lbl_80562C20, sSlipZero, rem);
       }
-      c3 = fn_80144C68((unsigned char) ((int) (lbl_80562C28 * v)), 0xFF, 0xFF, 0xFF);
+      c3 = packRGBAColor((unsigned char) ((int) (lbl_80562C28 * v)), 0xFF, 0xFF, 0xFF);
       drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xF0), c3, *((int *) (mgr + 0xEC)));
       drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xFC), c3, *((int *) (mgr + 0xEC)));
       if ((rem > lbl_80562C34) && (rem < lbl_80562C38))
