@@ -3796,7 +3796,7 @@ done:
     ;
 }
 #pragma pop
-extern "C" void invalidateWidget(void *arg0) {
+/* Mark a UI widget for refresh: raise its update flag at +0x49 and clear the two state bytes at +0x4A/+0x4B. */ extern "C" void invalidateWidget(void *arg0) {
     /* Mark a UI widget for refresh: raise the update flag at +0x49 and clear the two state bytes at +0x4A/+0x4B. */
     u8 *widget = (u8 *)arg0;
     widget[0x49] = 1;
