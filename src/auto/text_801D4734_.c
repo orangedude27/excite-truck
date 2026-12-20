@@ -1791,12 +1791,12 @@ void fn_801D6600(UnkStruct_801D701C *object) {
 }
 
 #pragma scheduling invalid_target
-void initTrackEffectASE(UnkStruct_801D701C *object) {
+/* Constructor for a TrackEffect action-sequence element: installs its vtable (lbl_80338C40) and resets its state to 0. */ void initTrackEffectASE(UnkStruct_801D701C *effect) {
     /* Constructor: install the type/vtable table lbl_80338C40 in the object's
        first field and reset its state. */
     extern char lbl_80338C40[];
-    object->name = lbl_80338C40;
-    object->state = 0;
+    effect->name = lbl_80338C40;
+    effect->state = 0;
 }
 #pragma scheduling reset
 
