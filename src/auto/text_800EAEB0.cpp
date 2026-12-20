@@ -2267,7 +2267,7 @@ extern f64 lbl_80561028;
 extern "C" void fn_800F2330(s32, s32, s32, s32, s32);
 #pragma push
 #pragma small_data off
-extern "C" void fn_800EE060(void* this_, s32 player, s32 key, s32 velocity, s32 duration, s32 reuse) {
+extern "C" void noteOnThunk(void* this_, s32 player, s32 key, s32 velocity, s32 duration, s32 reuse) {
     /* Note-on callback thunk: forward to the note-on helper, discarding the
      * unused this pointer. */
     fn_800F2330(player, key, velocity, duration, reuse);
