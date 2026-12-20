@@ -4684,7 +4684,7 @@ void homebutton::Controller::clearCallback() {
     *(s32 *)((u8 *)controller + 0x18) = 0;
 }
 
-extern "C" void clearRemoteSpeakerFloatFields(void* controller) {
+/* Reset the remote-speaker controller's two float fields at +8 and +0xC to the invalid sentinel (-10000.0f). */ extern "C" void clearRemoteSpeakerFloatFields(void* controller) {
     #define INVALID_VALUE lbl_80560E3C /* -10000.0f */
     /* Reset the remote-speaker controller's two float fields at +8 and +0xC to the invalid sentinel. */
     f32 value = INVALID_VALUE;
