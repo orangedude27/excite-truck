@@ -741,9 +741,7 @@ extern "C" void *fn_802B2958(void *arg0, void *arg1) {
 #pragma pop
 
 #pragma scheduling invalid_target
-/* Generic trampoline: invoke `callback` with `arg`. Callers cast this to other
- * function-pointer types so the same bridge can adapt a callback's signature
- * or return value (e.g. resolving a resource by name through MRModel_LoadModel). */
+/* Trampoline: invoke `callback` with `arg`; callers cast it to the callback's real prototype. */
 void callCallback(void (*callback)(void *), void *arg) {
     callback(arg);
 }
