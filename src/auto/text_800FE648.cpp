@@ -672,15 +672,15 @@ extern "C" s32 CalcLpfFreq__Q46nw4hbm3snd6detail4UtilFf(f32 value) {
     return (s32)(lbl_805610F0 * fn_8002EFBC(lbl_805610F8, lbl_80561100 * ((double)clamped - lbl_80561108)));
 }
 
-u32 nextSndRandom(void) {
+/* Steps the snd module's LCG (seed = seed * 0x19660D + 0x3C6EF35F) and returns bits 16-31 as a 16-bit random value. */ u32 nextSndRandom(void) {
     /* Advance the global LCG seed sndRandomSeed (starts 0x12345678) with the
        Numerical-Recipes constants, then return the high 16 bits as a random value. */
-    u32 product = sndRandomSeed * 0x19660D;
-    product += 0x3C6F0000;
-    u32 nextState = product;
-    nextState -= 0x0CA1;
-    sndRandomSeed = nextState;
-    return nextState >> 16;
+    u32 scaled = sndRandomSeed * 0x19660D;
+    scaled += 0x3C6F0000;
+    u32 nextSeed = scaled;
+    nextSeed -= 0x0CA1;
+    sndRandomSeed = nextSeed;
+    return nextSeed >> 16;
 }
 
 /* Resolve a data reference to an address: ADDRESS returns value, OFFSET adds base, others panic. */
