@@ -85,7 +85,8 @@ s32 VFiPFSTR_InitStr(struct PF_STR* p_str, const s8* s, u32 code_mode) {
     return 0;
 }
 
-u16 VFiPFSTR_StrLen(struct PF_STR* p_str) {
+/* Return the byte length of a path token / PF_STR string (tail - head) as u16. */
+u16 pathTokenStrLen(struct PF_STR* p_str) {
     return (u16)((u8*)p_str->p_tail - (u8*)p_str->p_head);
 }
 
