@@ -3,7 +3,7 @@
 extern u32 trkEventCallback;
 
 // MetroTRK query stub: always reports true (1).
-u32 fn_800300F4(void) {
+u32 isMetroTRKConnected(void) {
     return 1;
 }
 
