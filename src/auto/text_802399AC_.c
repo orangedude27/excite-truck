@@ -943,7 +943,7 @@ void setSelectorIndex(void *selector, s32 index) {
 }
 
 /* Clear the selector's +0x18 table/index pointer to the invalid -1 sentinel (no selection). */
-void fn_8023AEEC(void *selector) {
+void clearSelectorSelection(void *selector) {
     *(s32 *)((char *)selector + 0x18) = -1;
 }
 
