@@ -922,7 +922,7 @@ s32 fn_8023AE10(void *selector) {
     return *(s32 *)*(s32 **)((char *)selector + 0x1C) < (*(s32 *)((char *)selector + 0x14) - 1);
 }
 
-/* Return the value in the selector's +0x10 table at its current +0x1C index. */
+/* Return the entry in the selector's +0x10 table at the alternate index its +0x1C pointer targets. */
 s32 getSelectorAltIndexEntry(void *selector) {
     return ((s32 *)*(char **)((char *)selector + 0x10))[*(s32 *)(*(char **)((char *)selector + 0x1C))];
 }
