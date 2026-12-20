@@ -1346,6 +1346,7 @@ void fn_802B0114(void) {
 /* Return the 3-bit field at bits 6-8 of the packed flags word at +8 of a map
    piece; callers use it as a row/layer index into a spatial region grid. */
 s32 mapPieceLayerIndex(void *piece) {
+    /* Row/layer index (bits 6-8) of a map piece's packed flags word at +8, used to index the region grid. */
     return (*(u32 *)((u8 *)piece + 8) >> 6) & 7;
 }
 
