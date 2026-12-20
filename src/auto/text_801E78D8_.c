@@ -868,7 +868,7 @@ void fn_801E86E8(long subjectIndex, long playerIndex) {
 }
 
 extern unsigned char sPlayerDrawListBase[];
-void *getPlayerDrawListSlot(long playerIndex) {
+/* Return the player's 0x38-byte draw-list slot; a negative index selects the current player. */ void *getPlayerDrawListSlot(long playerIndex) {
     /* Return a pointer to the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)sCurrentPlayerIndex;
     return sPlayerDrawListBase + playerIndex * 0x38;
