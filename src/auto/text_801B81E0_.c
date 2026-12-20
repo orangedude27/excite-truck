@@ -513,7 +513,7 @@ extern "C" int queryArenaMasterState(int request) {
     ((Dummy_801B8728 *)gArenaMaster)->call1(request);
     return ((Dummy_801B8728 *)gArenaMaster)->call2() == 0;
 }
-extern "C" void fn_801B8778(void) {
+extern "C" void notifyArenaMasterEventEnabled(void) {
     /* Forward the f46() virtual call to the arena-event master object (gArenaMaster). */
     ((Dummy_801B8318 *)gArenaMaster)->f46();
 }

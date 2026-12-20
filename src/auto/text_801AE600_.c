@@ -400,18 +400,18 @@ void raceResultsTeardownStub(void) {
 }
 
 extern signed char lbl_8055E634;
-extern void fn_801B8778(void);
+extern void notifyArenaMasterEventEnabled(void);
 extern void stopArenaEventMaster(void);
 extern float getCompetitorScore(int, float *);
 extern int compareFloatsWithEpsilon(float, float);
 extern void *getRaceResultByIndex(int);
 /* Set the global arena-event flag (lbl_8055E634) to 1/true, then notify the
- * arena-event master via fn_801B8778 (its f46 virtual call). */
+ * arena-event master via notifyArenaMasterEventEnabled (its f46 virtual call). */
 void setArenaEventReplayFlag(void) {
 #define sArenaEventFlag lbl_8055E634
     sArenaEventFlag = 1;
 #undef sArenaEventFlag
-    fn_801B8778();
+    notifyArenaMasterEventEnabled();
 }
 
 /* Disable the arena event: clear its active flag and invoke the master object's stop handler (stopArenaEventMaster). */
