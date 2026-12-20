@@ -288,7 +288,7 @@ void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float display
 #pragma pop
 /* Normalize a float gauge's current value into [0, 1] as (value - min)/(max - min):
  * min/max live at +0x0C/+0x10 and +0x18 points to the gauge's current value. */
-float fn_8022DAB0(void *gauge) {
+float normalizeFloatGaugeValue(void *gauge) {
     float min = *(float *)((char *)gauge + 0xC);
     return (**(float **)((char *)gauge + 0x18) - min) / (*(float *)((char *)gauge + 0x10) - min);
 }
