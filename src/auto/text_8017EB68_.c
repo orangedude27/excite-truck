@@ -239,7 +239,7 @@ extern int inputPressedOnce(void *);
 extern s32 controlExists(void *);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
-extern s32 fn_802E85B0(s32);
+extern s32 RjoyGetControllerType(s32);
 extern const char lbl_80331E28[];
 extern const char lbl_80332280[];
 extern f32 lbl_80561C50;
@@ -407,7 +407,7 @@ void updateDriverControls(f32 dt) {
 #define LogPrint          Abend_Log
 #define PanicPrint        Abend_Panic
 #define PollInput         updatePointerState
-#define ControllerType    fn_802E85B0   /* rjoy stub: always reports 3 */
+#define ControllerType    RjoyGetControllerType   /* rjoy stub: always reports 3 */
 #define ReadController    copyPadStateRecord   /* snapshot of one controller's status */
 #define SceneFrames       fn_80179300
 #define UpdateDriverSound updateRumbleParameters
@@ -1099,7 +1099,7 @@ void fn_8017FF4C(f32 dt) {
             player->flag342 = 0;
             player->flag343 = 0;
             slotValue = player->slot[2].value;
-            if (fn_802E85B0(slotValue) == 4) {
+            if (RjoyGetControllerType(slotValue) == 4) {
                 player->flag343 = 1;
                 useAltA = 0;
                 useAltB = 0;

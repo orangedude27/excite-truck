@@ -777,7 +777,7 @@ void fn_802E85AC(int controllerId, float levelA, float levelB, float baseLevel) 
 
 /* rjoy stub: reports a fixed controller-type id of 3 regardless of input.
  * Callers compare it against 4 to detect a type-4 controller, which never matches here. */
-int fn_802E85B0(void) { return 3; }
+int RjoyGetControllerType(void) { return 3; }
 
 extern int lbl_802FAE80[4];
 /* Return the "Controller Socket N" display string (N = socketIndex 1-4) from the four-entry name table. */ /* Map a controller socket index (0-3) to its display string ("Controller Socket 1" through "Controller Socket 4") from a four-entry pointer table. */ int getControllerSocketName(int socketIndex) {
