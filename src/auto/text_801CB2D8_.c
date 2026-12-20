@@ -1079,7 +1079,7 @@ extern void *memset(void *, int, unsigned long);
     }
 }
 
-void setStatHandlerPaused(void) {
+/* Sets the paused flag of the award stat handler in sStatHandler. */ void setStatHandlerPaused(void) {
     /* Set the paused flag of the award stat handler in sStatHandler. */
     ((StatHandler *)sStatHandler)->paused = 1;
 }
