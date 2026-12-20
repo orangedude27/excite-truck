@@ -362,7 +362,7 @@ extern "C" void refreshProxerTable(Proxer *proxer) {
 #pragma cplusplus reset
 #pragma pop
 /* Returns whether valueA and valueB share a sign (their product is non-negative). */
-s32 fn_8013705C(f32 valueA, f32 valueB) {
+s32 valuesShareSign(f32 valueA, f32 valueB) {
     return valueA * valueB >= f_zero;
 }
 
@@ -458,7 +458,7 @@ void *__repair_phase_pair;
             __repair_phase_pair = (char *)I(arg0, 8) + offset;
             if (!B(__repair_phase_pair, 0)) {
                 limit = c88 * radius;
-                if (fn_8013705C(F(a, 0xc), F(b, 0xc))) {
+                if (valuesShareSign(F(a, 0xc), F(b, 0xc))) {
                     sign = F(a, 0xc) > c68 ? lbl_8056137C : sNegativeOne;
                     if (sign * F(__repair_phase_pair, 0x20) > c68) {
                         B(__repair_phase_pair, 0x10) = 0;
@@ -487,7 +487,7 @@ void *__repair_phase_pair;
                             B(__repair_phase_pair, 0x10) = 1;
                         } else B(__repair_phase_pair, 0x10) = 0;
                     }
-                } else if (!fn_8013705C(F(__repair_phase_pair, 0x28), F(__repair_phase_pair, 0x20))) {
+                } else if (!valuesShareSign(F(__repair_phase_pair, 0x28), F(__repair_phase_pair, 0x20))) {
                     distance = F(__repair_phase_pair, 0x20);
                     velocity = F(__repair_phase_pair, 0x28);
                     distance = (float)__fabs(distance);
