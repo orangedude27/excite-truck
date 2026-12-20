@@ -802,7 +802,7 @@ void carPostUpdate(void) {
 #pragma scheduling on
 #pragma pop
 /* Copy a 4-component float vector from src to dst. */
-void copyFloatVector4(float *dst, float *src) {
+/* Copy the four float components of src into dst (Vec4 / 16-byte block copy). */ void copyFloatVector4(float *dst, float *src) {
     float w;
     float z;
     float y;
