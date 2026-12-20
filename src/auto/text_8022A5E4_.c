@@ -23,7 +23,7 @@ extern void* getQuietValueFile(const char*, int, int);
 extern void* releaseValueFile(void*);
 extern void fn_80131820(void*);
 extern void Abend_Log(void*, ...);
-extern void fn_8022A858(int);
+extern void UIStyle_initRecord(int);
 typedef struct CfgObj CfgObj;
 typedef struct CfgVTab {
     void* v0;
@@ -207,7 +207,7 @@ extern int __rlwimi(int, int, int, int, int);
 
 /* Initialize the UI text style at styleIndex in the style table; the caller's
  * descriptor block (arriving in r4) is forwarded to initTextRecordFromDescriptor unchanged. */
-void fn_8022A858(int styleIndex) {
+void UIStyle_initRecord(int styleIndex) {
 #define StyleTable gUIStyleRecords
     initTextRecordFromDescriptor(StyleTable + styleIndex * 0x74);
 #undef StyleTable
@@ -220,7 +220,7 @@ void fn_8022A858(int styleIndex) {
  * Walks the 0x100 style records of the style table (0x74 bytes each, see
  * struct UIStyle below; UIStyle_get(n) is the address of the n-th) and takes
  * the first free one -- a record whose inUse byte at +0x00 is 0 -- fills it
- * from the caller's 0x58-byte parameter block through fn_8022A858 ->
+ * from the caller's 0x58-byte parameter block through UIStyle_initRecord ->
  * initTextRecordFromDescriptor (the block travels in r4) and returns its index.  With every
  * slot taken it reports "UIStyle: too many styles" and returns -1. */
 /* Allocate a UI text style: take the first free 0x74-byte record of the 0x100-entry style table, initialize it from the caller's descriptor block and return its index, or panic with "UIStyle: too many styles" and return -1. */ int UIStyle_allocate(void *params) {
@@ -235,7 +235,7 @@ void fn_8022A858(int styleIndex) {
 
     for (count = UI_STYLE_COUNT; count != 0; count--) {
         if (*entry == 0) { /* this style is free */
-            ((void (*)(int, void *))fn_8022A858)(index, params);
+            ((void (*)(int, void *))UIStyle_initRecord)(index, params);
             return index;
         }
         entry += 0x74;
@@ -1208,7 +1208,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
 /* Load UI text style overrides from the style config: for each "style" node, build a 0x58-byte descriptor from the lbl_802F9F58 defaults plus the node's properties and install it in the 0x100-entry style table. */ void loadTextStyleOverrides(void) {
     /* Load UI text style overrides from the style config: for each "style" node,
      * fill a 0x58-byte descriptor from the lbl_802F9F58 defaults plus the node's
-     * properties and install it in the 0x100-entry style table via fn_8022A858. */
+     * properties and install it in the 0x100-entry style table via UIStyle_initRecord. */
     struct ConfigNode {
         virtual char *getName();
         virtual int has(const char *);
@@ -1322,7 +1322,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             styleDesc.w[18] = node->get8(ButtonProp, styleDesc.w[18]);
             *(float*)&styleDesc.w[19] = node->getFloat(strBase + 0x1a8, *(float*)&styleDesc.w[19]);
             *(float*)&styleDesc.w[20] = node->getFloat(strBase + 0x1b4, *(float*)&styleDesc.w[20]);
-            ((void (*)(int, void*))fn_8022A858)(styleIndex, &styleDesc);
+            ((void (*)(int, void*))UIStyle_initRecord)(styleIndex, &styleDesc);
         }
         releaseValueFile(nodeList);
     }
