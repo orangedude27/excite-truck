@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern u8 lbl_80559200[];
 __declspec(section ".sdata") extern u8 lbl_80559204[];
 }
 extern "C" s32 fn_800B6200(void *, void *);
-extern "C" void fn_800B3330(void *, s32, s32);
+extern "C" void VFiPFPATH_InitStrPos(void *, s32, s32);
 extern "C" s32 fn_800AC708(void *, u8 *, u32, s32 *);
 extern "C" s32 VFiPFENT_ITER_Reset(void *, s32);
 extern "C" s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
@@ -2220,7 +2220,7 @@ extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch);
 extern "C" s32 vfPathCmpTailSFN(void *left, void *right);
 
 
-extern "C" void fn_800B3330(void *cursor, s32 firstChar, s32 code);
+extern "C" void VFiPFPATH_InitStrPos(void *cursor, s32 firstChar, s32 code);
 
 
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void *, s32, s32, s32);

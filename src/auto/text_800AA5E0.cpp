@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern u8 lbl_80559200[];
 __declspec(section ".sdata") extern u8 lbl_80559204[];
 }
 extern "C" s32 fn_800B6200(void *, void *);
-extern "C" void fn_800B3330(void *, s32, s32);
+extern "C" void VFiPFPATH_InitStrPos(void *, s32, s32);
 extern "C" s32 fn_800AC708(void *, u8 *, u32, s32 *);
 extern "C" s32 VFiPFENT_ITER_Reset(void *, s32);
 extern "C" s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
@@ -2332,7 +2332,7 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     temp_r21 = getStrPosForm(p3, 1);
     VFiPFENT_InitIterator(p0->dir, &sp14, arg2, (s32)&p0->dirCluster);
     p0->dirCluster = p1->cluster;
-    fn_800B3330(&sp20, temp_r21, getStrPosCode(p3));
+    VFiPFPATH_InitStrPos(&sp20, temp_r21, getStrPosCode(p3));
     var_r3 = VFiPFPATH_GetNextTokenOfPath(&sp20, (s32)p4);
     while (sp20[0] != 0) {
         if (var_r3 != 0) {
@@ -3238,7 +3238,7 @@ extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch);
 extern "C" s32 vfPathCmpTailSFN(void *left, void *right);
 
 
-extern "C" void fn_800B3330(void *cursor, s32 firstChar, s32 code);
+extern "C" void VFiPFPATH_InitStrPos(void *cursor, s32 firstChar, s32 code);
 
 
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void *, s32, s32, s32);

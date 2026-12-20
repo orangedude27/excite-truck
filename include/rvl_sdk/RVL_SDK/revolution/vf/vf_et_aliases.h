@@ -20,7 +20,7 @@
 #define VFiPFPATH_GetNextCharOfPattern VFiPFPATH_readNextChar
 #define VFiPFPATH_cmpNameUni vfPathCmpNameUni
 #define VFiPFPATH_cmpTailSFN vfPathCmpTailSFN
-#define VFiPFPATH_InitTokenOfPath fn_800B3330
+#define VFiPFPATH_InitTokenOfPath VFiPFPATH_InitStrPos
 #define VFiPFPATH_SplitPath fn_800B36C4
 
 #define VFiPFCODE_CP932_OEMCharWidth cp932OemCharWidth
