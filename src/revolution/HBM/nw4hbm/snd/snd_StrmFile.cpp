@@ -37,6 +37,7 @@ bool StrmFileReader::IsValidFileHeader(const void* strmData)
     return true;
 }
 
+// Default constructor: parsed-header and head-block pointers start NULL until Setup().
 StrmFileReader::StrmFileReader()
     : mHeader(NULL)
     , mHeadBlock(NULL)
