@@ -1196,7 +1196,7 @@ void *nw4r::snd::detail::PoolImpl::AllocImpl() {
 #pragma pop
 #pragma dont_inline reset
 
-extern "C" void resetSoundLfo(void* lfo) {
+/* Reset a sound LFO's delay counter (+0x10) and phase (+0x14, 0.0f) to zero; called from Channel::Start. */ extern "C" void resetSoundLfo(void* lfo) {
     /* Reset a sound LFO's delay counter and phase to zero (called from Channel::Start). */
     f32 initialPhase = lbl_80561018;
     *(s32*)((u8*)lfo + 0x10) = 0;
