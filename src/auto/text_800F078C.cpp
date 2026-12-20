@@ -361,7 +361,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
 }
 #pragma pop
 // Returns nonzero when the SeqSound has a player/handle assigned (field +0x1E0).
-extern "C" s32 fn_800F0E24(void* sound) {
+extern "C" s32 isSeqSoundTempSpecialHandleAttached(void* sound) {
     return *(s32*)((u8*)sound + 0x1E0) != 0;
 }
 
