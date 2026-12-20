@@ -10392,7 +10392,7 @@ extern "C" void fn_80229CD8(void *widget) {
 
 extern "C" void gxIsPointInsideImage(void *, s32, s32, s32, s32, void *);
 extern "C" f32 zeroScalar;
-extern "C" void fn_80229CF8(void *widget) {
+extern "C" void showUiWidget(void *widget) {
     /* Show a UI widget: set its visible flag (+0x18), restart its animation
      * timer at zero (+0x248), and mark it dirty (+0x234) so it gets redrawn
      * when it is enabled (+0x1A). */
