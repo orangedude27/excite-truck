@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-extern s32 lbl_803582B0[];
+extern s32 gReputationSaveBuf[];
 void MemcardRegisterChunk(s32, s32, void*, s32, void*);
 void *fn_80128668(void *);
 /* Resets three 32-bit fields of an object to zero and, when shouldFree is positive, frees it via fn_80128668. */
@@ -43,8 +43,8 @@ typedef s32 (*InitFn)(s32, s32, void *, s32, s32);
 #pragma scheduling on
 void registerReputationRecord(void) {
     /* Register a 12-byte memcard record (cookie "Rep0" = 0x52657030, type 0)
-     * backed by the zero-initialized buffer lbl_803582B0, with no callback. */
-    MemcardRegisterChunk(0x52657030, 0, (void *)lbl_803582B0, 0xC, 0);
+     * backed by the zero-initialized buffer gReputationSaveBuf, with no callback. */
+    MemcardRegisterChunk(0x52657030, 0, (void *)gReputationSaveBuf, 0xC, 0);
 }
 #pragma scheduling reset
 void shutdownGameReputation(void) {
