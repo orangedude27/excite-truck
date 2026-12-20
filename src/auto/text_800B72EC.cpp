@@ -5059,10 +5059,10 @@ extern "C" s32 SDCard_writeBlocks(s32,s32,s32,s32,s32,s32);
     return SDCard_writeBlocks(device, offset, buffer, length, 0, 0);
 }
 
-/* Synchronous SD-card read: read `length` bytes into `buffer` from byte `offset`
- * of the opened `device`, via readSdCardBlocks with no callback (so it blocks). */
+/* Synchronous SD-card read (second copy of readSdCardSync): read `length` bytes at
+ * byte `offset` from the opened `device` into `buffer`, no callback so it blocks. */
 extern "C" s32 readSdCardSyncAlt(s32 device, s32 offset, s32 buffer, s32 length) {
-    return readSdCardBlocks(device,offset,buffer,length,0,0);
+    return readSdCardBlocks(device, offset, buffer, length, 0, 0);
 }
 
 /* Synchronous SD-card write: write "length" bytes from "buffer" at byte
