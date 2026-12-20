@@ -3546,10 +3546,10 @@ extern "C" s32 vfClearRootDirectory(void *volume) {
 
 extern "C" void clearFileHandlePosition(void *);
 /* Clear the three-word field at the start of a file-handle slot (the slot's +0xC). */
-extern "C" void clearFileHandlePosition(void *field) {
-    ((s32 *)field)[0] = 0;
-    ((s32 *)field)[1] = 0;
-    ((s32 *)field)[2] = 0;
+/* Zeroes the three-word position/cache state (handle slot +0xC) of a file handle being opened. */ extern "C" void clearFileHandlePosition(void *positionState) {
+    ((s32 *)positionState)[0] = 0;
+    ((s32 *)positionState)[1] = 0;
+    ((s32 *)positionState)[2] = 0;
 }
 
 /* Walk the FAT chain forward by a byte length, returning the cluster reached and its successor while caching the last page for reuse. */ extern "C" s32 VFiPFFAT_SeekCluster(void *fatFile, u32 startCluster, s32 length, s32 *clusterOut, u32 *nextClusterOut, s32 flags) {
