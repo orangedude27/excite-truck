@@ -1742,7 +1742,7 @@ struct CollisionObject {
 #pragma scheduling on
 extern void fn_8019CCCC(void*, f32, s32);
 extern void fn_8019CCCC(void*, void*, s32, f32);
-void testShapeNodeContact(void *shapeNode, s32 object) {
+/* Narrow-phase contact test: run the shape/object contact helper with this shape node's cached world position (+0x34) and current collision radius (+0x24). */ void testShapeNodeContact(void *shapeNode, s32 object) {
     /* Narrow-phase collision test: run the contact helper fn_8019CCCC with the shape
        node's cached world position (+0x34) and collision radius (+0x24) against an object. */
     CollisionObject *shape = (CollisionObject *)shapeNode;
