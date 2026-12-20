@@ -1974,8 +1974,7 @@ void fn_8029EF44(void) {
     fn_8029EF2C();
 }
 #pragma dont_inline reset
-/* nw4r::ef::Effect virtual setter: set this effect's flag at +0x68 to true
-   (paired with clearEffectFlag68, which clears it, and getEffectFlag68, which reads it). */
+/* Set the nw4r::ef::Effect boolean flag at +0x68 (paired with clearEffectFlag68/getEffectFlag68, which clear and read it). */
 void setEffectFlag68(void *effect) {
     *((unsigned char *)effect + 0x68) = 1;
 }
