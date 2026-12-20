@@ -957,7 +957,7 @@ void moveMenuSelectionRight(void *screen) { moveMenuSelection(screen, 1, 1); }
 
 /* MoveSelectionUp: ask moveMenuSelection to pick the nearest eligible item above the
  * current one (Y axis, negative direction). */
-void fn_802180C8(void *screen) { moveMenuSelection(screen, 0, 0); }
+void moveSelectionUp(void *screen) { moveMenuSelection(screen, 0, 0); }
 
 /* Move the menu selection to the nearest eligible item directly above. */
 void moveMenuSelectionUp(void *menu) { moveMenuSelection(menu, 0, 1); }

@@ -2885,12 +2885,12 @@ typedef struct MenuValueItem {
    moveMenuSelection(screen, axis, direction) for each of the four arrows. */
 #define MoveSelectionLeft fn_802180B0
 #define MoveSelectionRight moveMenuSelectionRight
-#define MoveSelectionUp fn_802180C8
+#define MoveSelectionUp moveSelectionUp
 #define MoveSelectionDown moveMenuSelectionUp
 
 extern "C" void fn_802180B0();
 extern "C" void moveMenuSelectionRight();
-extern "C" void fn_802180C8();
+extern "C" void moveSelectionUp();
 extern "C" void moveMenuSelectionUp();
 extern "C" f32 fabsf(f32);
 #pragma push
