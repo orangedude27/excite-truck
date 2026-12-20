@@ -2461,14 +2461,10 @@ void registerDebugCounter(const char *arg0, s32 arg1)
 }
 #pragma small_data on
 extern s32 gDebugBlockScale;
+/* Enable the debug viewer: set its active flag and reset the block scale to 1. */
 void enableDebugViewer(void) {
-    /* Enable this menu renderer: set the active flag and reset the block scale to 1. */
-    #define sRenderEnabled gDebugViewerEnabled
-    #define sBlockScale    gDebugBlockScale
-    sRenderEnabled = 1;
-    sBlockScale = 1;
-    #undef sRenderEnabled
-    #undef sBlockScale
+    gDebugViewerEnabled = 1;
+    gDebugBlockScale = 1;
 }
 
 #pragma small_data on
