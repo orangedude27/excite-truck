@@ -2557,7 +2557,7 @@ f32 fn_8016FD58(void) {
     setUiTextRaw(uiElement, (const char *)&timerElementName, (const char *)&sPercentSFormat, timeText);
 }
 #pragma cplusplus on
-extern "C" void callObjectSlot4C(void *obj) {
+/* C-linkage thunk: forward the call to virtual slot 0x4C (TObj4C::v4C) of obj, so the virtual can be used as a plain C callback. */ extern "C" void callObjectSlot4C(void *obj) {
     /* C-linkage adapter: dispatch virtual slot v4C() at vtable offset 0x4C on a TObj4C object. */
     ((TObj4C *)obj)->v4C();
 }
