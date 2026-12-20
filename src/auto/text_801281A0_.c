@@ -234,7 +234,7 @@ void fn_801284F0(void *label, void *size) {
 
 /* Named heap allocation through C++ operator new (source id 3): allocates
    `size` bytes and records `label` as the allocation's source name. */
-void operatorNew(void *size, void *label) {
+/* C++ operator new (source id 3): allocate `size` bytes from the debug heap ring, tagged with `label`. */ void operatorNew(void *size, void *label) {
     MemAllocRing(label, size, 3);
 }
 
