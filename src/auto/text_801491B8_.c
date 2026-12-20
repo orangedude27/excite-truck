@@ -4776,12 +4776,12 @@ void fn_8015471C(s32 context, s32 itemIndex, s32 value) {
 
 /* Runs the coin-record update pass when the bet/race manager (allocated as
  * "betamaster") carries coin_file data, flagged by its +0x8F4 byte. */
-void updateCoinPickups(void *object) {
+/* Run the pickup/coin draw pass when the betamaster's +0x8F4 coin_file flag byte is set. */ void updateCoinPickups(void *betamaster) {
     struct BetaMaster {
         char pad_0[0x8F4];
         u8 coinEnabled; /* +0x8F4: set when coin_file exists */
     };
-    struct BetaMaster *master = (struct BetaMaster *)object;
+    struct BetaMaster *master = (struct BetaMaster *)betamaster;
 
     if (master->coinEnabled != 0) {
         fn_80168104();
