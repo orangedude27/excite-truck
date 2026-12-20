@@ -11,7 +11,7 @@ extern void disableArenaEvent(void);
 extern void setArenaEventReplayFlag(void);
 /* Enter replay mode: raise the replay and auxiliary flags while clearing the
  * in-playback flag. */
-void enterReplayMode(void) {
+/* Enter replay mode: raise the replay and auxiliary flags while clearing the in-playback flag. */ void enterReplayMode(void) {
     sReplayMode = 1;
     sReplayPlayback = 0;
     sReplayAuxFlag = 1;
