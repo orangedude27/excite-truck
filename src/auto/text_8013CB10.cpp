@@ -1811,7 +1811,7 @@ extern "C" void applyEffectTimeline(int);
 extern "C" int showContinueMenu(void);
 /* Converts a HUD layout X coordinate into screen-centred X: subtracts kScreenCenterX (320.0f, half the 640-wide frame). */ extern "C" f32 toCenteredScreenX(f32 x) {
     /* Shift a screen X coordinate relative to the 320.0f centre line (half of the
-     * 640-wide frame); counterpart of fn_8013EFBC's reflected 240.0f offset. */
+     * 640-wide frame); counterpart of layoutYToScreenY's reflected 240.0f offset. */
     return x - kScreenCenterX;
 }
 
@@ -1832,7 +1832,7 @@ extern "C" void setFloatField(void *, f32);
 /* Returns kScreenCenterY (240.0f) minus value: the reflected distance fed to the
    HUD gauge/text drawing path (the counterpart of toCenteredScreenX's 320.0f offset). */
 #pragma dont_inline on
-extern "C" f32 fn_8013EFBC(f32 value) { return kScreenCenterY - value; }
+extern "C" f32 layoutYToScreenY(f32 value) { return kScreenCenterY - value; }
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
@@ -2120,7 +2120,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
 }
 extern "C" s32 timerFractionToAlpha(f32);
 extern "C" void computeHudTimerPoints(void *, void *, f32);
-extern "C" f32 fn_8013EFBC(f32);
+extern "C" f32 layoutYToScreenY(f32);
 extern "C" void drawScaledText(s32, s32, void *, f32, f32, f32);
 #pragma push
 #pragma scheduling 603
@@ -2147,7 +2147,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     f = (f < t) ? (f) : (t);
     f = (f > kZeroScalar) ? (f) : (kZeroScalar);
     f32 res = lbl_80561558 + (f * lbl_8056155C);
-    ((void (*)(s32, s32, void *, f32, f32, f32, ...)) drawScaledText)(col, 0xC, &lbl_8032C96C, res, kZeroScalar, fn_8013EFBC(outA[1]));
+    ((void (*)(s32, s32, void *, f32, f32, f32, ...)) drawScaledText)(col, 0xC, &lbl_8032C96C, res, kZeroScalar, layoutYToScreenY(outA[1]));
   }
   f32 x = *((f32 *) (b + 0x94));
   if (x < (*((f32 *) (lbl_8042FB3C + 8))))
@@ -2215,7 +2215,7 @@ extern "C" void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" f32 toCenteredScreenX(f32);
-extern "C" f32 fn_8013EFBC(f32);
+extern "C" f32 layoutYToScreenY(f32);
 extern "C" u8 lbl_8055E1BC;
 extern "C" s32 lbl_8055E1C4;
 extern "C" f32 lbl_8056156C, lbl_80561570, lbl_80561574, lbl_80561578, lbl_8056157C, lbl_80561580;
@@ -2240,7 +2240,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         if (beginDrawListPass(0x10) == 0) return;
         node = ((VStr *)*(void **)(a + 0x54))->get(base + 0x464);
         x = toCenteredScreenX(*(f32 *)((char *)node + 4));
-        y = fn_8013EFBC(*(f32 *)((char *)node + 8));
+        y = layoutYToScreenY(*(f32 *)((char *)node + 8));
         h = *(f32 *)((char *)node + 0x14);
         w = *(f32 *)((char *)node + 0x10);
         DRAW(-1, 0, x, y, lbl_8056156C, lbl_80561570);
