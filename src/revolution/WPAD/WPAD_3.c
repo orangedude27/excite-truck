@@ -67,8 +67,8 @@ extern const char lbl_80312158[];
 // BTA_HhClose from BTE
 extern void BTA_HhClose(u8 devHandle);
 
-// fn_8005B00C
-extern s32 fn_8005B00C(void);
+// clearWpadIdleFlag
+extern s32 clearWpadIdleFlag(void);
 extern s32 wudGetStatus(void);
 extern void WPADiCreateEncryptKey(s32 chan);
 
@@ -664,7 +664,7 @@ void fn_8005E09C(s32 port)
   }
   if (flag != 0)
   {
-    fn_8005B00C();
+    clearWpadIdleFlag();
   }
   _end:
   ;
@@ -4235,7 +4235,7 @@ s32 WPADiAssignChannel(u8 devHandle) {
     extern const char lbl_803120E0[];
     extern s8 lbl_80390500[];
     extern void fn_8005F3E8(s32, s32);
-    extern s32 fn_8005B00C(void);
+    extern s32 clearWpadIdleFlag(void);
     /* WPAD debug string block; the branch messages are at fixed offsets. */
     const char* msgBase = lbl_803120E0;
     BOOL hasCommand;
@@ -4303,7 +4303,7 @@ s32 WPADiAssignChannel(u8 devHandle) {
             }
             }
         }
-        fn_8005B00C();
+        clearWpadIdleFlag();
     } else {
         WPADDbgPrint(msgBase + 0xE4);
         chan = lbl_80390500[devHandle];
@@ -6148,7 +6148,7 @@ void fn_80064B1C(s32 chan, void* data) {
     buf = p + 0xA0 + p[0x806] * 0x60;
     for (i = 0; i < 96; i++) buf[i] = 0;
     oldReport = *(s32*)(p + 0x780);
-    *(u16*)buf = (u16)((((u8*)report)[1] | (((u8*)report)[2] << 8)) & 0x9f1f);
+    *(u16*)buf = (u16)((((u8*)report)[2] << 8 | ((u8*)report)[1]) & 0x9f1f);
     signBit = ((u32)((u8*)report)[1] & 0x80) << 17;
     *(s32*)(p + 0x788) = signBit >> 7;
     *(s32*)(p + 0x778) = (((u8*)report)[3] >> 3) & 1;

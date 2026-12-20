@@ -17,7 +17,7 @@
 
 extern WPADCB* gWPADCBs[WPAD_MAX_CONTROLLERS];
 extern u8 lbl_8055DC1A;
-extern s32 fn_8005B00C(void);
+extern s32 clearWpadIdleFlag(void);
 extern void BTA_HhClose(u8 devHandle);
 
 #define MIN(x, y) ((x) < (y) ? (x) : (y))
