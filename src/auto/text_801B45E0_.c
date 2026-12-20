@@ -674,7 +674,7 @@ void fn_801B5360(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void registerReplayEventHandler(int eventCode, int handler) {
+/* Registers a replay-event handler pointer in slot eventCode (0-15) of the dispatch table at replayCommandBlock+0x208. */ void registerReplayEventHandler(int eventCode, int handler) {
     /* Register a replay-event handler pointer in slot eventCode (0-15) of the dispatch table. */
     *(int *)((char *)replayCommandBlock + 0x208 + eventCode * 4) = handler;
 }
