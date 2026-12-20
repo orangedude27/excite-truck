@@ -2079,7 +2079,7 @@ extern u8 sSampleMusicFlag;
 extern char sRandomSampleText;
 extern char sSampleNumberFormat;
 extern char sSoundSampleAddedFormat[];
-/* Debug-menu "add sample" action: append a sound-sample entry to the debug timeline —
+/* Debug-menu "add sample" action: append a sound-sample entry to the debug timeline --
    tag it with type 3 and the overlap/music/timeline debug flags, and give it the sample
    number (-1 for a random sample) — then build the entry's display name ("RANDOM" or the
    typed number), report it on the console line and re-sort the timeline. */
