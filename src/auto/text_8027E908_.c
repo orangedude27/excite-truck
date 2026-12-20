@@ -4365,7 +4365,7 @@ extern "C" void fn_802872F0(void* plane) {
 }
 #pragma cplusplus off
 #pragma cplusplus on
-extern "C" void fn_80287318(void* plane) {
+extern "C" void forwardTBlackPlaneSubV4(void* plane) {
     /* Forward to virtual method v4 of the title black plane's sub-object. */
     ((ebi::title::TBlackPlane*)plane)->m_a->v4();
 }
