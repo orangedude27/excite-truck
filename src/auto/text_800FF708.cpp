@@ -20,7 +20,7 @@ extern u8 lbl_8055DE80;
 extern u8 lbl_8041B138[];
 #pragma pop
 
-extern u32 lbl_80559900;
+extern u32 sndRandomSeed;
 #pragma push
 #pragma small_data off
 extern u8 lbl_803271B8[];

@@ -20,7 +20,7 @@ extern u8 lbl_8055DE80;
 extern u8 lbl_8041B138[];
 #pragma pop
 
-extern u32 lbl_80559900;
+extern u32 sndRandomSeed;
 #pragma push
 #pragma small_data off
 extern u8 lbl_803271B8[];
@@ -668,13 +668,13 @@ extern "C" s32 CalcLpfFreq__Q46nw4hbm3snd6detail4UtilFf(f32 value) {
 }
 
 u32 nextSndRandom(void) {
-    /* Advance the global LCG seed lbl_80559900 (starts 0x12345678) with the
+    /* Advance the global LCG seed sndRandomSeed (starts 0x12345678) with the
        Numerical-Recipes constants, then return the high 16 bits as a random value. */
-    u32 product = lbl_80559900 * 0x19660D;
+    u32 product = sndRandomSeed * 0x19660D;
     product += 0x3C6F0000;
     u32 nextState = product;
     nextState -= 0x0CA1;
-    lbl_80559900 = nextState;
+    sndRandomSeed = nextState;
     return nextState >> 16;
 }
 
