@@ -195,7 +195,7 @@ void fn_8022A7D0(void) {
 #pragma push
 #pragma dont_inline on
 extern int __rlwimi(int, int, int, int, int);
-unsigned int fn_8022A834(unsigned int color) {
+unsigned int normalizeTextColorAlpha(unsigned int color) {
     /* Normalize a packed 32-bit color: a nonzero top byte below 0x20 is a palette index and becomes 0xFF (opaque); low 24 bits are kept. */
     unsigned int highByte = color >> 24;
     if (highByte < 0x20 && (int)highByte != 0) {
@@ -1359,7 +1359,7 @@ void *UIStyle_get(int styleIndex) {
 
 /* Initializes a UI/text record from a source descriptor: resolves the font texture and resource type, then copies and normalizes its fields. */ void initTextRecordFromDescriptor(void *record, void *descriptor) {
     extern int loadFontTexture(const char *);
-    extern unsigned int fn_8022A834(unsigned int);
+    extern unsigned int normalizeTextColorAlpha(unsigned int);
     extern int gxGetImageArt(const char *);
     extern int ArtSetGet(const char *);
     extern int loadStamp(const char *);
@@ -1390,16 +1390,16 @@ void *UIStyle_get(int styleIndex) {
     src4 = *(float *)(src + 4);
     color = *(int *)(src + 0x0C);
     *(float *)(dest + 0x34) = src4;
-    *(int *)(dest + 0x0C) = fn_8022A834(color);
-    *(int *)(dest + 0x10) = fn_8022A834(*(int *)(src + 0x28));
-    *(int *)(dest + 0x14) = fn_8022A834(*(int *)(src + 0x10));
-    *(int *)(dest + 0x18) = fn_8022A834(*(int *)(src + 0x2C));
-    *(int *)(dest + 0x1C) = fn_8022A834(*(int *)(src + 0x1C));
-    *(int *)(dest + 0x20) = fn_8022A834(*(int *)(src + 0x14));
-    *(int *)(dest + 0x24) = fn_8022A834(*(int *)(src + 0x30));
-    *(int *)(dest + 0x28) = fn_8022A834(*(int *)(src + 0x18));
-    *(int *)(dest + 0x2C) = fn_8022A834(*(int *)(src + 0x34));
-    color = fn_8022A834(*(int *)(src + 0x14));
+    *(int *)(dest + 0x0C) = normalizeTextColorAlpha(color);
+    *(int *)(dest + 0x10) = normalizeTextColorAlpha(*(int *)(src + 0x28));
+    *(int *)(dest + 0x14) = normalizeTextColorAlpha(*(int *)(src + 0x10));
+    *(int *)(dest + 0x18) = normalizeTextColorAlpha(*(int *)(src + 0x2C));
+    *(int *)(dest + 0x1C) = normalizeTextColorAlpha(*(int *)(src + 0x1C));
+    *(int *)(dest + 0x20) = normalizeTextColorAlpha(*(int *)(src + 0x14));
+    *(int *)(dest + 0x24) = normalizeTextColorAlpha(*(int *)(src + 0x30));
+    *(int *)(dest + 0x28) = normalizeTextColorAlpha(*(int *)(src + 0x18));
+    *(int *)(dest + 0x2C) = normalizeTextColorAlpha(*(int *)(src + 0x34));
+    color = normalizeTextColorAlpha(*(int *)(src + 0x14));
 
     resourceName = *(char **)(src + 0x44);
     src8 = *(int *)(src + 8);
