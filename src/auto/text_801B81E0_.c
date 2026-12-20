@@ -379,7 +379,7 @@ char isArenaEventActive(void) {
 
 #pragma cplusplus on
 /* Hand obj on to the arena-event master (gArenaMaster) through its vtable slot
- * 0x28: ZoneMaster's fn_801B8A20 runs obj's own slot 0x1C while the master is
+ * 0x28: ZoneMaster's callSlot1CIfArenaEventActive runs obj's own slot 0x1C while the master is
  * active (arenaEventActive), and the "null_amaster" answer is a plain 1.  Nothing is
  * handed on, and 0 comes back, while the screen's challenge sub-task reports
  * itself finished (isSubTaskChallengeOver, that object's vtable slot 0x24). */
@@ -702,7 +702,7 @@ void fn_801B8A10(void* context, int id, int eventId) {
 }
 
 #pragma cplusplus on
-extern "C" int fn_801B8A20(void *obj) {
+extern "C" int callSlot1CIfArenaEventActive(void *obj) {
     /* While the arena-event master is active (arenaEventActive), forward to obj's
        virtual slot 0x1C and return its answer; otherwise return 0. */
     struct ZoneTarget {
@@ -842,7 +842,7 @@ int getDriverCountStatusWord(void) {
 /* Default "yes" method of the arena-event master ("amaster") classes: reports 1
  * without reading the object.  The "null_amaster" (vtable nullAmasterVtable) uses
  * the same one-instruction shape for its slots +0x28 / +0x2C (fn_801B8B40 and
- * fn_801B8B48), where the real event masters answer with fn_801B8A20 and
+ * fn_801B8B48), where the real event masters answer with callSlot1CIfArenaEventActive and
  * fn_801B8A44. */
 int fn_801B8B38(void) { return 1; }
 
