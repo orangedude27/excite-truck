@@ -397,17 +397,14 @@ extern void *ArtSetGet(void *);
 
 #pragma push
 #pragma dont_inline on
-/* The number of challenge levels unlocked so far: the goal count that ends the
- * current challenge step (challenge_step_max) minus the number of challenge
- * levels in the contests before this one (challenge_step_base).  With no
- * challenge active the base is -1, so every level is unlocked.  The challenge
- * level-select menu uses this as its highest selectable entry. */
+/* Number of challenge levels unlocked so far: the goal count at which the
+ * current challenge step ends (sTutorialLevelValue) minus the number of
+ * challenge levels in the contests before this one
+ * (gTutorialChallengeCount).  With no challenge active the base is -1, so
+ * every level is unlocked.  The challenge level-select menu uses this as its
+ * highest selectable entry. */
 s32 getUnlockedChallengeLevelCount(void) {
-#define challenge_step_max sTutorialLevelValue
-#define challenge_step_base gTutorialChallengeCount
-    return challenge_step_max - challenge_step_base;
-#undef challenge_step_max
-#undef challenge_step_base
+    return sTutorialLevelValue - gTutorialChallengeCount;
 }
 
 #pragma cplusplus on
