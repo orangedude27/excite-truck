@@ -2973,8 +2973,8 @@ void fn_8018ADCC(void *car, float value) {
 
 /* Set field +8 of this car's 0x9C-byte record in gCarStateRecords to value,
  * indexing by the car's element index at +0x1EC. */
-void setCarGearDir(void *car, int value) {
-    *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 8) = value;
+/* Set the gear-direction field (+8) of this car's 0x9C-byte state record in gCarStateRecords, indexed by the car's element index at +0x1EC. */ void setCarGearDir(void *car, int gearDir) {
+    *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 8) = gearDir;
 }
 
 extern int gCarStateRecords;
