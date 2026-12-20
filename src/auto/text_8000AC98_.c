@@ -191,7 +191,7 @@ void fn_8000AEC4(void) {
 }
 #pragma pop
 extern int fn_80204024(void);
-extern int fn_801E7C1C(void *);
+extern int beginRaceScene(void *);
 extern void fn_801E8818(void (*)(void), void *);
 extern void WaitForNamedResource(void *);
 extern void fn_8000AB44(void), loadUiFont(void), initStatManagerAtStartup(void);
@@ -225,7 +225,7 @@ void fn_8000AF1C(void *arg0)
   lbl_8055D3E8 = zero;
   active = fn_80204024();
   gGameStateIndex = zero;
-  fn_801E7C1C(arg0);
+  beginRaceScene(arg0);
   callback = fn_8000AEC4;
   startupMessage = config + 0x21C;
   fn_801E8818(callback, startupMessage);

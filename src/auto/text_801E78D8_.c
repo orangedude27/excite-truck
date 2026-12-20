@@ -172,7 +172,7 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
 #pragma pop
 
 /* Begin a race scene: clear the "scene owned elsewhere" flag lbl_8055EB11 (sceneOwnedElsewhere) so beginWorldCommon (WorldBeginCommon) sets up the world normally. */
-void fn_801E7C1C(long sceneData) {
+void beginRaceScene(long sceneData) {
     lbl_8055EB11 = 0;
     beginWorldCommon(sceneData);
 }
@@ -202,7 +202,7 @@ void fn_801E7C1C(long sceneData) {
     #define wobjectCount        lbl_8055EB38  /*   entries in use */
     #define frameData           playerFrameData  /* current frame's per-player array */
     #define worldReady          lbl_8055EB10  /* the world is usable */
-    #define sceneOwnedElsewhere lbl_8055EB11  /* set by fn_801E7C1C: scene is not ours to free */
+    #define sceneOwnedElsewhere lbl_8055EB11  /* set by beginRaceScene: scene is not ours to free */
     #define worldStarted        lbl_8055EB12
     #define frameStepped        lbl_8055EB20  /* at least one frame was stepped */
     #define sceneEntryCount     lbl_8055EB30  /* getRecordEntryCount() as taken at world start */
@@ -355,7 +355,7 @@ void fn_801E7C1C(long sceneData) {
 extern void endWorldCommon(void *);
 /* Entry point that ends the race: tail-calls the game's own "WorldEndCommon"
  * shutdown (its progress name, lbl_80339BA0 + 0x7C) for the scene described by
- * sceneData.  Counterpart of fn_801E7C1C, which clears the "scene is owned
+ * sceneData.  Counterpart of beginRaceScene, which clears the "scene is owned
  * elsewhere" flag and calls WorldBeginCommon (beginWorldCommon). */
 void endRaceEntry(void *sceneData) {
     endWorldCommon(sceneData);
