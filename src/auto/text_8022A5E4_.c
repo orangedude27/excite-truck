@@ -207,7 +207,7 @@ extern int __rlwimi(int, int, int, int, int);
 
 /* Initialize the UI text style at styleIndex in the style table; the caller's
  * descriptor block (arriving in r4) is forwarded to initTextRecordFromDescriptor unchanged. */
-void UIStyle_initRecord(int styleIndex) {
+/* Initializes the UI text style at styleIndex in gUIStyleRecords (0x74-byte entries); the caller's descriptor block in r4 is forwarded to initTextRecordFromDescriptor unchanged. */ void UIStyle_initRecord(int styleIndex) {
 #define StyleTable gUIStyleRecords
     initTextRecordFromDescriptor(StyleTable + styleIndex * 0x74);
 #undef StyleTable
