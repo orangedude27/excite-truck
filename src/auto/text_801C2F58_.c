@@ -2442,7 +2442,7 @@ extern char sInterludeWhoList[];
 extern char sInterludeWhoNotList[];
 extern char lbl_80336FDC[];
 extern void resetDebugMenuState(void);
-void openNearestIndexDebugMenu(void) {
+/* Debug-menu callback: copy the debug reference position's x/z into the interlude position, then enable the nearest-index debug menu. */ void openNearestIndexDebugMenu(void) {
     /* Debug-menu callback: copy the debug reference position's x/z into the
      * AI-think interlude position, then enter debug menu mode. */
 #define debugRefPosition sDebugRefPosition
