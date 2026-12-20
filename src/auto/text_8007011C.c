@@ -1648,7 +1648,7 @@ extern void UUSB_Open(tUUSB *uusb, void *callback);
 
 /* USB Bluetooth HCI transport read stub: the hcisu receiver calls it (through
  * several read signatures) to pull bytes from the USB endpoint; nothing is
- * available in this build, so it always reports 0. */
+ * available in this build, so it always reports 0 bytes. */
 s32 usbBtHciRead(void) { return 0; }
 
 extern u16 UUSB_Write(s32 arg0, u8 *arg1, u16 arg2, BT_HDR *arg3);
