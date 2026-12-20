@@ -2384,7 +2384,7 @@ extern s32 lbl_8055E854;
 extern void enableNearestIndexDebugMenu(void);
 /* "Park" debug-menu callback (id 0x18): select interlude mode 0 (Park) and reopen
  * the AI-think interlude's text field/menu. */
-void fn_801C80BC(void) {
+void selectParkInterludeMode(void) {
     #define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeMode = 0;
     enterDebugMenuMode();
@@ -2984,7 +2984,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
   items[1].name = (void *) (&lbl_8055AAB8);
-  items[1].callback = (void *) fn_801C80BC;
+  items[1].callback = (void *) selectParkInterludeMode;
   items[1].id = 0x18;
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
