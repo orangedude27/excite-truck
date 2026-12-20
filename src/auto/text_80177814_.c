@@ -55,7 +55,7 @@ void fn_80177814(int * __restrict arg0)
 {
   arg0[0] = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
   lbl_8055E464 += 0x9947;
-  arg0[1] = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
+  *(arg0 + 1) = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
   lbl_8055E464 += 0x2F1CD;
 }
 #pragma pop
@@ -337,7 +337,7 @@ void fn_801E22D0(void *, int);
 void updateSoundAndEffects(void);
 void advanceWeatherSounds(void);
 void applyPendingDeityUpdates(void);
-void fn_801279D0(void);
+void tickSoundFrameCounter(void);
 void setMorphAudioWeight(int, float);
 double sin(double);
 #pragma push
@@ -477,7 +477,7 @@ void fn_80177F40(void)
     fn_801777B4();
     setGameFrameCount(gFrameCount + 1);
   }
-  fn_801279D0();
+  tickSoundFrameCounter();
   if (active != 0)
   {
     physicsReadyFlag = saved;
@@ -1867,9 +1867,10 @@ void fn_80179AF4(void *arg0, int arg1)
   {
     float v[12];
   };
-  extern char s_floatEpsilon[];
-  extern float animLerpFraction;
-  extern float animLerpBase;
+  struct F32x3
+  {
+    float x, y, z;
+  };
   unsigned char *src = (unsigned char *) arg0;
   unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
   float base = animLerpBase;
@@ -1878,8 +1879,7 @@ void fn_80179AF4(void *arg0, int arg1)
   float temp2;
   if (((float) __fabs((double) delta)) <= (*((float *) s_floatEpsilon)))
   {
-    do
-    {
+    __repair_rows: {
       struct WordPair *s = (struct WordPair *) (src + 0x70);
       struct WordPair *d = (struct WordPair *) dst;
       d[0] = s[0];
@@ -1890,7 +1890,7 @@ void fn_80179AF4(void *arg0, int arg1)
       ((struct WordPair *) (dst + 0x24))[0] = ((struct WordPair *) (src + 0x94))[0];
       ((unsigned int *) dst)[11] = ((unsigned int *) (src + 0x70))[11];
     }
-    while (0);
+if (0) goto __repair_rows;
   }
   else
   {
@@ -1931,9 +1931,7 @@ void fn_80179AF4(void *arg0, int arg1)
     {
       unsigned int *s = (unsigned int *) temp.v;
       unsigned int *d = (unsigned int *) dst;
-      d[0] = s[0];
-      d[1] = s[1];
-      d[2] = s[2];
+      *(struct F32x3 *)&d[0] = *(struct F32x3 *)&s[0];
       d[3] = s[3];
       d[4] = s[4];
       d[5] = s[5];
