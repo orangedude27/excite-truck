@@ -3268,7 +3268,7 @@ extern int fn_80128668(void);
     return object;
 }
 
-void fn_80164D38(void *menu) {
+void resetLevelSelectMenu(void *menu) {
     /* Reset the challenge level-select menu: nothing confirmed/done, no popup
      * shown, and selection defaulted to the first entry. */
     *(int *)((char *)menu + 8) = 1;
@@ -3321,7 +3321,7 @@ extern s32 gCarCount;
 #define selected_subtask_index lbl_8055E304
 
 /* The challenge level-select menu sub-task (vtable lbl_8032F790): the fields
- * fn_80164D38 resets, initChallengeLevelSelectMenu seeds and handleMenuNavigationInput edits from menu input. */
+ * resetLevelSelectMenu resets, initChallengeLevelSelectMenu seeds and handleMenuNavigationInput edits from menu input. */
 struct LevelSelectMenu {
     /* 0x00 */ void *vtable;
     /* 0x04 */ u8 confirmed;   /* the player confirmed the selection */
