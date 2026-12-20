@@ -2424,7 +2424,7 @@ void updateTruckDirtySpeed(void *truck, float blend) {
 }
 #pragma dont_inline reset
 #pragma pop
-int isTruckTuningTimerExpired(void *truck) {
+/* Return whether this truck's +0x2618 tuning timer has exceeded the threshold at sDirtyTruckParams[1]. */ int isTruckTuningTimerExpired(void *truck) {
     /* Return whether this truck's +0x2618 timer has exceeded the tuning threshold at sDirtyTruckParams[1]. */
     return *(float *)((unsigned char *)truck + 0x2618) > sDirtyTruckParams[1];
 }
