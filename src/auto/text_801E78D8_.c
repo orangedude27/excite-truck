@@ -914,9 +914,9 @@ void *getSceneState(void) {
 }
 
 #pragma dont_inline on
-void appendSceneObject(long object) {
+/* Appends a scene-object handle to the global scene-object list, advancing its count. */ void appendSceneObject(long handle) {
     /* Append a world object handle to the global object table (lbl_8055EB3C), advancing its count (lbl_8055EB34). */
-    lbl_8055EB3C[lbl_8055EB34++] = object;
+    lbl_8055EB3C[lbl_8055EB34++] = handle;
 }
 void registerWorldObject(long element) {
     /* Add an element to both global registries: the scene-object list (appendSceneObject)
