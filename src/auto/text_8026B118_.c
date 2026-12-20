@@ -299,7 +299,7 @@ extern int getDeitySlotCount(void);
 extern void updateJumpCamSlot(int);
 extern void deleteThreads__6SystemFv_8026B178(void *);
 #pragma scheduling invalid_target
-void fn_8026B6D0(void) {
+void resetAllJumpCamSlots(void) {
     /* Clear the per-player state table (jumpCamSlotStates): eight 16-byte entries. */
     void *stateTable = jumpCamSlotStates;
     memset(stateTable, 0, 0x80);

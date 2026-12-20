@@ -1436,7 +1436,7 @@ extern "C" void __AXDSPInitCallback_801B8BE8(void);
 extern "C" void initPopupState(void);
 extern "C" void resetArenaEventState(void);
 extern "C" void resetAllCollisionSounds(void);
-extern "C" void fn_8026B6D0(void);
+extern "C" void resetAllJumpCamSlots(void);
 extern "C" void updateTreeHits(void);
 extern "C" void resetAiSubsystem(void);
 extern "C" void fn_801B265C(void);
@@ -1502,7 +1502,7 @@ extern "C" void fn_80179320(void)
   initPopupState();
   resetArenaEventState();
   resetAllCollisionSounds();
-  fn_8026B6D0();
+  resetAllJumpCamSlots();
   updateTreeHits();
   resetAiSubsystem();
   fn_801B265C();
