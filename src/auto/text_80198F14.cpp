@@ -6192,7 +6192,7 @@ extern "C" void* loadSolbResource(s32 arg0) {
 }
 
 /* Relocate a stored offset: add base to *field when it is nonzero (0 is left as null). */
-extern "C" void relocateHierarchyPointer(s32* field, s32 base) {
+/* SOLB relocation: add the resource base to the stored hierarchy-node pointer, leaving a zero (null) field unchanged. */ extern "C" void relocateHierarchyPointer(s32* field, s32 base) {
     s32 offset = *field;
     if (offset != 0) {
         *field = offset + base;
