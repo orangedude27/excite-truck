@@ -1518,7 +1518,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
 }
 #pragma pop
 /* No-argument predicate (companion to the speed-based trigger check showHybridRetryHint) that always reports false in this build. */
-s32 isRaceOverlayMessageConsumer(void) { return 0; }
+/* RaceOverlay's message-consumer hook (vtable slot 0x30): it never consumes a HUD message. */ s32 isRaceOverlayMessageConsumer(void) { return 0; }
 
 extern f32 fn_8002EFB4(void *, f32, f64);
 extern void getLayoutRegionBaseX(s32);
