@@ -523,7 +523,7 @@ extern char lbl_80333198[];
 
 /* Disconnect this AI driver: clear its connected flag at +0x2A4 and restore the
  * vehicle's value at +0x24 from its saved value at +0x28 (inverse of connectAiDriver). */
-void fn_80193A38(void *driver) {
+void disconnectAiDriver(void *driver) {
     void *vehicle = *(void **)((unsigned char *)driver + 0x294);
     *(unsigned char *)((unsigned char *)driver + 0x2A4) = 0;
     *(int *)((unsigned char *)vehicle + 0x24) = *(int *)((unsigned char *)vehicle + 0x28);
