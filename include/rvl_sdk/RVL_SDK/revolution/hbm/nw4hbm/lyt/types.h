@@ -160,6 +160,14 @@ public:
         texMtx = aTexMtx;
     }
 
+    TexCoordGen& operator=(const TexCoordGen& rhs) {
+        texGenType = rhs.texGenType;
+        texGenSrc = rhs.texGenSrc;
+        texMtx = rhs.texMtx;
+        reserve = rhs.reserve;
+        return *this;
+    }
+
 private:
     /* 0x00 */ u8 texGenType;
     /* 0x01 */ u8 texGenSrc;
