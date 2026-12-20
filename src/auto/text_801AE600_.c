@@ -401,7 +401,7 @@ void raceResultsTeardownStub(void) {
 
 extern signed char lbl_8055E634;
 extern void fn_801B8778(void);
-extern void fn_801B878C(void);
+extern void stopArenaEventMaster(void);
 extern float getCompetitorScore(int, float *);
 extern int compareFloatsWithEpsilon(float, float);
 extern void *getRaceResultByIndex(int);
@@ -414,12 +414,12 @@ void setArenaEventReplayFlag(void) {
     fn_801B8778();
 }
 
-/* Disable the arena event: clear its active flag and invoke the master object's stop handler (fn_801B878C). */
+/* Disable the arena event: clear its active flag and invoke the master object's stop handler (stopArenaEventMaster). */
 void disableArenaEvent(void) {
 #define s_arenaEventActive lbl_8055E634 /* nonzero while the arena event is enabled */
     s_arenaEventActive = 0;
 #undef s_arenaEventActive
-    fn_801B878C();
+    stopArenaEventMaster();
 }
 
 extern void *gCarLapTable;
