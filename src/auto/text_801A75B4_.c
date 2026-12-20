@@ -29,7 +29,7 @@ typedef struct Rec2_801A7A5C {
     unsigned char pad[3];
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
-extern unsigned char lbl_80435370[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
+extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
 extern double lbl_80562450;
@@ -188,11 +188,11 @@ extern char lbl_8055E5D4;
         } while (controller < 4);
     }
     getPointerPosition(&screenX, &screenY, &buttonMask);
-    *(float *)&lbl_80435370[0] = (float)(screenX - (int)sScreenWidth / 2) / (float)((int)sScreenWidth / 2);
-    *(float *)&lbl_80435370[4] = (float)(screenY - (int)sScreenHeight / 2) / (float)((int)sScreenHeight / 2);
-    lbl_80435370[8] = buttonMask & 1;
-    lbl_80435370[9] = (buttonMask >> 1) & 1;
-    lbl_80435370[10] = (buttonMask >> 2) & 1;
+    *(float *)&sPointerState[0] = (float)(screenX - (int)sScreenWidth / 2) / (float)((int)sScreenWidth / 2);
+    *(float *)&sPointerState[4] = (float)(screenY - (int)sScreenHeight / 2) / (float)((int)sScreenHeight / 2);
+    sPointerState[8] = buttonMask & 1;
+    sPointerState[9] = (buttonMask >> 1) & 1;
+    sPointerState[10] = (buttonMask >> 2) & 1;
 }
 #pragma pop
 extern void LoadStringOption(int, int, int *, int);
@@ -710,28 +710,28 @@ int *input;
         if (*(int *)(entry + 0x40) & input[2])
             return lbl_8056246C;
         return lbl_80562458;
-    case 5: /* two special analog values held in lbl_80435370 */
+    case 5: /* two special analog values held in sPointerState */
         switch (input[2]) {
-        case 0: value = -*(float *)&lbl_80435370[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 1: value = *(float *)&lbl_80435370[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 2: value = -*(float *)&lbl_80435370[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 3: value = *(float *)&lbl_80435370[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
-        case 4: return lbl_80562468 * (lbl_8056246C - *(float *)&lbl_80435370[0]);
-        case 5: return lbl_80562468 * (lbl_8056246C - *(float *)&lbl_80435370[4]);
-        case 6: return lbl_80562468 * (lbl_8056246C + *(float *)&lbl_80435370[0]);
-        case 7: return lbl_80562468 * (lbl_8056246C + *(float *)&lbl_80435370[4]);
+        case 0: value = -*(float *)&sPointerState[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 1: value = *(float *)&sPointerState[0]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 2: value = -*(float *)&sPointerState[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 3: value = *(float *)&sPointerState[4]; if (lbl_80562458 > value) return lbl_80562458; return value;
+        case 4: return lbl_80562468 * (lbl_8056246C - *(float *)&sPointerState[0]);
+        case 5: return lbl_80562468 * (lbl_8056246C - *(float *)&sPointerState[4]);
+        case 6: return lbl_80562468 * (lbl_8056246C + *(float *)&sPointerState[0]);
+        case 7: return lbl_80562468 * (lbl_8056246C + *(float *)&sPointerState[4]);
         }
         break;
-    case 6: /* three special digital flags held in lbl_80435370 */
+    case 6: /* three special digital flags held in sPointerState */
         switch (input[2]) {
         case 0:
-            if (lbl_80435370[8] != 0) return lbl_8056246C;
+            if (sPointerState[8] != 0) return lbl_8056246C;
             return lbl_80562458;
         case 2:
-            if (lbl_80435370[9] != 0) return lbl_8056246C;
+            if (sPointerState[9] != 0) return lbl_8056246C;
             return lbl_80562458;
         case 1:
-            if (lbl_80435370[10] != 0) return lbl_8056246C;
+            if (sPointerState[10] != 0) return lbl_8056246C;
             return lbl_80562458;
         }
         break;
