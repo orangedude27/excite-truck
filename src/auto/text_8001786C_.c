@@ -638,7 +638,7 @@ void setForceChassisName(const char* chassisName) {
 }
 
 /* Enable the DAV force option by setting its flag byte (lbl_8055D564) to 1. */
-void fn_800187F8(void) {
+void setForceEnabled(void) {
 #define gForceEnabled lbl_8055D564
     gForceEnabled = 1;
 #undef gForceEnabled
