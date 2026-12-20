@@ -649,7 +649,7 @@ float fn_801B8950(int index) {
 
 extern float sArenaSharedFloats[];
 /* Sets element @p index of the shared float array at sArenaSharedFloats to @p value. */
-void fn_801B8964(int index, float value) {
+void setArenaSharedFloat(int index, float value) {
     sArenaSharedFloats[index] = value;
 }
 
