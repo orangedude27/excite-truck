@@ -527,7 +527,7 @@ extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
 extern s32 getBottomBarArtName(s32 *);
 extern s32 getTopBarArtName(s32 *);
 extern s32 getWordArrayAddress(s32 *, s32);
-extern s32 fn_80261A08(s32 *, s32);
+extern s32 getBufferWordAddress(s32 *, s32);
 extern void setDbgMenuObjectItem(void *, s32, s32);
 extern void initDbgValueMenuItem(void *, s32, s32, s32);
 extern void setDbgMenuCallbackItem(void *, s32);
@@ -624,11 +624,11 @@ extern "C" void fn_80260954(s32 arg0) {
           addDebugMenuItemCallback(&frame.objects[0], (s32)selectorHideAllWindowGroups);
           setDbgMenuCallbackItem(&frame.objects[1], (s32)selectChallengeOption);
       
-          value = *(s32 *)(u32)fn_80261A08(frame.bufB, 0);
+          value = *(s32 *)(u32)getBufferWordAddress(frame.bufB, 0);
            setDbgMenuObjectItem(&frame.objects[2], (s32)(stringBase + 0x1B8), value);
-          value = *(s32 *)(u32)fn_80261A08(frame.bufB, 1);
+          value = *(s32 *)(u32)getBufferWordAddress(frame.bufB, 1);
            setDbgMenuObjectItem(&frame.objects[3], (s32)(stringBase + 0x1C8), value);
-          value = *(s32 *)(u32)fn_80261A08(frame.bufB, 2);
+          value = *(s32 *)(u32)getBufferWordAddress(frame.bufB, 2);
            setDbgMenuObjectItem(&frame.objects[4], (s32)(stringBase + 0x1D8), value);
           value = *(s32 *)(u32)getWordArrayAddress(frame.bufA, 0);
            setDbgMenuObjectItem(&frame.objects[5], (s32)(stringBase + 0x1E8), value);
@@ -1254,7 +1254,7 @@ typedef struct DbgMenuItem {
 }
 
 /* Return the byte address of word `index` in the array whose base address is stored at *basePtr. */
-s32 fn_80261A08(s32 *basePtr, s32 index) {
+s32 getBufferWordAddress(s32 *basePtr, s32 index) {
     return *basePtr + index * 4;
 }
 
