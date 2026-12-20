@@ -145,9 +145,8 @@ extern "C" f32 getGameElapsedSeconds(void) {
 
 #pragma scheduling invalid_target
 extern "C" void fn_8001DB54(void) {
-    char* base;
+    char* base = lbl_802FDB68;
     register void* object;
-    base = lbl_802FDB68;
 
     betalytLayout = (void**)createSaveObject(base + 0);
     betalyt2Layout = (void**)createSaveObject(base + 0xC);
@@ -679,7 +678,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
 done:
     *(s32 *)((u8 *)slot + playerIndex * 4 + 4) = value;
 }
-extern "C" void fn_8001E964(void* object) {
+extern "C" void resetHudSlotTimes(void* object) {
     #define INVALID_VALUE gOverheatNotStartedTime /* -999.0f */
     /* Reset the two float fields at +0x2C and +0x34 to the invalid sentinel. */
     f32 value = INVALID_VALUE;
