@@ -3273,7 +3273,8 @@ copy_object_done:
 #pragma cplusplus reset
 #pragma pop
 extern char kPhysPathASENameTable[];
-/* Return the effect-name table ("PhysPath_ASE", "camera_shake", "track_effect", ...). */
+/* Return the PhysPath_ASE name table: the class name "PhysPath_ASE" followed by
+   its effect/parameter names (camera_shake, track_effect, sound_effect, ...). */
 void *getPhysPathASENameTable(void) {
     return kPhysPathASENameTable;
 }
