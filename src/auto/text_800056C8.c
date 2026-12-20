@@ -1910,7 +1910,7 @@ extern "C" void drawContinuePrompt(void *object) {
 }
 #pragma cplusplus reset
 /* Virtual method of the ClosureOverlay UI class (alongside getClosureOverlayFlag/getOverlayClassName/deletePointerIfFlagged): reports a constant enabled value (1). */
-u32 fn_80007974(void) { return 1; }
+u32 getOverlayEnabledFlag(void) { return 1; }
 
 /* ClosureOverlay UI object: return its flag byte stored at offset 0x14. */
 u8 getClosureOverlayFlag(void *object) {
