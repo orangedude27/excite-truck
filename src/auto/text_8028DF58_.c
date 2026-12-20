@@ -610,7 +610,7 @@ extern char lbl_80348D28[];
 extern int stricmp(const char *, const char *);
 
 void clearEmitterList(void *list) {
-    /* Empty this emitter list by resetting its item count to zero. */
+    /* Reset the emitter list's item count to zero, emptying it. */
     ((EfList *)list)->count = 0;
 }
 
