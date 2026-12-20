@@ -903,7 +903,7 @@ extern s32 fn_801602CC(void *);
 extern void fn_801602D4(void *, int *, void *, unsigned char, float);
 extern void expandVec2ToVec3(void *, void *);
 extern int fn_8019321C(void *, void *, void *);
-extern int fn_8014C75C(int, void *);
+extern int copyPoint2D(int, void *);
 extern void fn_8001BA68(void *);
 extern int getRecordPlayerCount(void);
 extern void getVehicleSlotIndex(int);
@@ -1033,7 +1033,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             if (ret != 0) {
                 ((void (*)(void *))fn_801602B0)(sp28);
                 fn_8019321C(sp28, sp18, sp68);
-                if (arg1 != 0) fn_8014C75C(arg1, sp28);
+                if (arg1 != 0) copyPoint2D(arg1, sp28);
                 fn_8001BA68(sp40);
                 expandVec2ToVec3(sp40, sp28);
             }
