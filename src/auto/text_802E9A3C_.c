@@ -1078,6 +1078,8 @@ int notifyMp3KernelReset(int resetType) {
     return 0;
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 void initMp3Music(void)
 {
   extern int lbl_8055D25C;
@@ -1111,27 +1113,26 @@ void initMp3Music(void)
   extern void fn_802EAB28(void);
   extern void fn_802E9EB8(void);
   int i;
+  int j;
   float f;
-  int *pcmRead = &pcmReadPos;
-  int *streamSlots = &spuStreamSlots;
-  int *chanSlots = &spuChannelSlots;
+  char *strBase = (char *)&lbl_8034E260;
 
   lbl_8055D260 = -1;
   lbl_8055D264 = 0xAC44;
-  lbl_80560078 = (void *) (-1);
   lbl_8055D25C = *(volatile int *)&lbl_8055D264;
-  mp3DecodeBuffer = (int) operatorNewArray(0xED80, ((char *) (&lbl_8034E260)) + 0x6BC);
+  lbl_80560078 = (void *) (-1);
+  mp3DecodeBuffer = (int) operatorNewArray(0xED80, strBase + 0x6BC);
   pcmBufferSize = 0x47FC0;
-  ((long (*)(char *, ...)) Abend_Log)(((char *) (&lbl_8034E260)) + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
+  ((long (*)(char *, ...)) Abend_Log)(strBase + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
   pcmSampleBuffer = (int) operatorNewArray(((pcmBufferSize + 0x1200) * 2) - (pcmBufferSize + 0x1200), &lbl_8055D2D8);
   lbl_805600AC = 0x1E000;
   mp3ChunkBuffer = (int) operatorNewArray(((*(volatile int *)&lbl_805600AC) * 2) - (*(volatile int *)&lbl_805600AC), &lbl_8055D2E0);
   pcmWritePos = 0x2400;
   for (i = 0; i < 2; i++)
   {
-    pcmRead[i] = 0;
-    streamSlots[i] = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, readPcmStreamSamples, i);
-    ((volatile int *)chanSlots)[i] = spuChannelAllocate();
+    (&pcmReadPos)[i] = 0;
+    (&spuStreamSlots)[i] = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, readPcmStreamSamples, i);
+    ((volatile int *)&spuChannelSlots)[i] = spuChannelAllocate();
     if (i == 0)
     {
       f = lbl_805651CC;
@@ -1140,13 +1141,13 @@ void initMp3Music(void)
     {
       f = lbl_805651C0;
     }
-    spuSetVoicePan(((volatile int *)chanSlots)[i], f);
+    spuSetVoicePan(((volatile int *)&spuChannelSlots)[i], f);
   }
   for (i = 0; i < 2; i++)
   {
-    spuSetVoiceVolume(chanSlots[i], lbl_805651C4);
-    spuSetVoiceRate(chanSlots[i], lbl_805651C4);
-    spuChannelStartLoop(chanSlots[i]);
+    spuSetVoiceVolume((&spuChannelSlots)[i], lbl_805651C4);
+    spuSetVoiceRate((&spuChannelSlots)[i], lbl_805651C4);
+    spuChannelStartLoop((&spuChannelSlots)[i]);
   }
   gSoundEnabled = 0;
   OSInitMutex(&lbl_805584A0);
@@ -1156,13 +1157,13 @@ void initMp3Music(void)
   gMp3ThreadExited = 0;
   if (OSCreateThread(lbl_805584B8, fn_802EAB28, 0, lbl_805544A0 + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
-    Abend_Panic(((char *) (&lbl_8034E260)) + 0x6E0);
+    Abend_Panic(strBase + 0x6E0);
   }
   KERNEL_AddResetCallback(notifyMp3KernelReset, &lbl_8055D2E8);
   OSResumeThread(lbl_805584B8);
   addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
 }
-
+#pragma pop
 extern int spuStreamSlots, mp3DecodeBuffer, mp3ChunkBuffer;
 extern void spuChannelStop(int);
 extern void spuChannelRelease(int);
