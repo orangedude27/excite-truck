@@ -82,7 +82,7 @@ struct TimedEffect {
 
 /* The element initRingMasterASE constructs and fn_801D707C reads parameters for is
  * the "RingMaster_ASE" (its name comes back from fn_801D7200) and its vtable
- * is lbl_80338B08: +0x8 deleteRingMasterASE (delete), +0xC fn_801D707C (read
+ * is ringMasterASEVtable: +0x8 deleteRingMasterASE (delete), +0xC fn_801D707C (read
  * parameters), +0x10 releaseRingSound (free the sound), +0x14 fn_801D7200 (class
  * name), +0x18 fn_801D720C, +0x1C fn_801D8AA4.  What is known of its fields:
  * +0x04 state (1 once read), +0x08 the "name" string (0x1E bytes), +0x28
@@ -2339,10 +2339,10 @@ fail:
 
 #pragma scheduling invalid_target
 /* Constructor for a RingMaster_ASE action-sequence element: install its
- * vtable (lbl_80338B08) at +0 and clear its state word at +4. */
+ * vtable (ringMasterASEVtable) at +0 and clear its state word at +4. */
 void initRingMasterASE(UnkStruct_801D701C *element) {
-    extern char lbl_80338B08[];
-    element->name = lbl_80338B08;
+    extern char ringMasterASEVtable[];
+    element->name = ringMasterASEVtable;
     element->state = 0;
 }
 #pragma scheduling reset
@@ -2414,7 +2414,7 @@ copy_done:
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* RingMaster_ASE (vtable lbl_80338B08, class name returned by fn_801D7200):
+/* RingMaster_ASE (vtable ringMasterASEVtable, class name returned by fn_801D7200):
  * frees the "ringon.sfx" Sound that fn_801D707C created with createSoundObject and
  * kept at +0x38, then clears the field.  destroy(1) is the deleting destructor
  * call -- vtable +0x8 with the delete flag, as in createSoundObject's cleanup.
