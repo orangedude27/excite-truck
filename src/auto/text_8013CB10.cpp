@@ -2980,7 +2980,7 @@ extern "C" void fn_80142650(void *);
 extern "C" s32 fn_801427DC(void *, s32);
 extern "C" s32 getTimeBonusScore(void *, void *);
 extern "C" void fn_80142B60(void *);
-extern "C" void fn_80142B78(void *, f32);
+extern "C" void setSoundObjectVolume2(void *, f32);
 extern "C" s32 clampS32(s32, s32, s32);
 extern "C" s32 ringBufCount(RingBuf8013D2C4 *);
 extern "C" void *ringBufPushSlot(void *);
@@ -3042,7 +3042,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 *(s32 *)(e + 0x10C) = *(s32 *)(e + 0x10C) + 1;
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 s32 idx = clampS32(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
-                                fn_80142B78((void *)*(s32 *)(self + 0x274), *(f32 *)(tab + idx * 4));
+                                setSoundObjectVolume2((void *)*(s32 *)(self + 0x274), *(f32 *)(tab + idx * 4));
                                 fn_80142B60((void *)*(s32 *)(self + 0x274));
                                 break;
                             }
@@ -3805,7 +3805,7 @@ extern "C" void fn_80142B60(void *arg0) {
 }
 
 /* If `value` differs from the object's float field at +4, store it and flag the object changed at +0x4E. */
-extern "C" void fn_80142B78(void *object, f32 value) {
+extern "C" void setSoundObjectVolume2(void *object, f32 value) {
     if (value != *(f32 *)((u8 *)object + 4)) {
         *(f32 *)((u8 *)object + 4) = value;
         *(u8 *)((u8 *)object + 0x4E) = 1;
