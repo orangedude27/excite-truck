@@ -265,33 +265,34 @@ extern void *initWoodChunkSys(void *, void *, int, int, int);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-    void *ptr;
+/* Allocate and initialize a chunk system by chunk type: 1 = car, 2 = ter (terrain), 3 = wood. */
+int buildChunkSys(int effectArg, int chunkType, int modelBase, int instance, int remapTexture, int spare) {
+    void *object;
 
-    switch (arg1) {
+    switch (chunkType) {
     case 1:
-        ptr = operatorNew(0x2FF0, "car chunk sys");
-        if (ptr != 0) {
-            return (int)createCarChunkSys(ptr, (void *)arg0, arg2);
+        object = operatorNew(0x2FF0, "car chunk sys");
+        if (object != 0) {
+            return (int)createCarChunkSys(object, (void *)effectArg, modelBase);
         }
         break;
     case 2:
-        ptr = operatorNew(0x4C30, "ter chunk sys");
-        if (ptr != 0) {
-            return (int)initTerChunkSys(ptr, (void *)arg0, arg2, arg3, arg4);
+        object = operatorNew(0x4C30, "ter chunk sys");
+        if (object != 0) {
+            return (int)initTerChunkSys(object, (void *)effectArg, modelBase, instance, remapTexture);
         }
         break;
     case 3:
-        ptr = operatorNew(0x2230, "wood chunk sys");
-        if (ptr != 0) {
-            return (int)initWoodChunkSys(ptr, (void *)arg0, arg2, arg3, arg4);
+        object = operatorNew(0x2230, "wood chunk sys");
+        if (object != 0) {
+            return (int)initWoodChunkSys(object, (void *)effectArg, modelBase, instance, remapTexture);
         }
         break;
     default:
-        Abend_Panic("chunk: invalid chunk type %d", arg1);
+        Abend_Panic("chunk: invalid chunk type %d", chunkType);
         return 0;
     }
-    return (int)ptr;
+    return (int)object;
 }
 #pragma pop
 extern int buildChunkSys(int, int, int, int, int, int);
