@@ -117,40 +117,44 @@ void DirectPrint_Init() {
 
 bool DirectPrint_IsActive() { return sInitialized && sFrameBufferInfo.frameMemory; }
 
-extern "C" void fillDebugRect(s32 x, s32 y, s32 width, s32 height) {
-    s32 right, bottom, startX, startY, cols, rows, row, col;
-    u16 *dest;
-    u32 w, h;
-    s32 endX, endY;
-    if (sFrameBufferInfo.frameMemory == 0)
+extern "C" void fillDebugRect(int posh, int posv, int sizeh, int sizev) {
+    int posEndH, posEndV;
+
+    if (sFrameBufferInfo.frameMemory == NULL) {
         return;
-    w = sFrameBufferInfo.frameWidth;
-    endX = w;
-    if (((w < 0x190) ? 1 : 2) == 2) {
-        x *= 2;
-        width *= 2;
     }
-    right = x + width;
-    startX = x & (((u32)x >> 31) - 1);
-    if (right <= endX)
-        endX = right;
-    h = sFrameBufferInfo.frameHeight;
-    endY = h;
-    cols = endX - startX;
-    if (((h < 0x12C) ? 1 : 2) == 2) {
-        y *= 2;
-        height *= 2;
+
+    if (GetDotWidth_() == 2) {
+        posh *= 2;
+        sizeh *= 2;
     }
-    bottom = y + height;
-    startY = y & (((u32)y >> 31) - 1);
-    if (bottom <= endY)
-        endY = bottom;
-    rows = endY - startY;
-    dest = (u16 *)(sFrameBufferInfo.frameMemory + sFrameBufferInfo.frameRow * startY * 2 + startX * 2);
-    for (row = 0; row < rows; row++) {
-        for (col = 0; col < cols; col++)
-            *dest++ = 0x1080;
-        dest += sFrameBufferInfo.frameRow - cols;
+
+    posEndH = posh + sizeh;
+    posh = posh >= 0 ? posh : 0;
+
+    posEndH = posEndH <= sFrameBufferInfo.frameWidth ? posEndH : sFrameBufferInfo.frameWidth;
+
+    if (GetDotHeight_() == 2) {
+        posv *= 2;
+        sizev *= 2;
+    }
+
+    sizeh = posEndH - posh;
+
+    posEndV = posv + sizev;
+    posv = posv >= 0 ? posv : 0;
+
+    posEndV = posEndV <= sFrameBufferInfo.frameHeight ? posEndV : sFrameBufferInfo.frameHeight;
+    sizev = posEndV - posv;
+
+    u16* pixel = reinterpret_cast<u16*>(sFrameBufferInfo.frameMemory) + sFrameBufferInfo.frameRow * posv + posh;
+
+    for (int cntv = 0; cntv < sizev; cntv++) {
+        for (int cnth = 0; cnth < sizeh; cnth++) {
+            *pixel++ = 0x1080;
+        }
+
+        pixel += sFrameBufferInfo.frameRow - sizeh;
     }
 }
 
@@ -205,6 +209,7 @@ void DirectPrint_ChangeXfb(void* framebuf, u16 width, u16 height) {
 
 void DirectPrint_ChangeXfb(void* framebuf) { sFrameBufferInfo.frameMemory = static_cast<byte_t*>(framebuf); }
 
+// Flush the debug frame buffer's memory range out of the data cache.
 void DirectPrint_StoreCache(void) { DCStoreRange(sFrameBufferInfo.frameMemory, sFrameBufferInfo.frameSize); }
 
 // Draws a variadic formatted string at (posh, posv) with the built-in debug
