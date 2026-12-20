@@ -2967,7 +2967,7 @@ extern "C" void fn_80141C84(void *, s32);
 extern "C" f32 floorFloat(f32);
 extern "C" void setChallengeCompleteTexts(char *);
 extern "C" void setChallengeTimedOutText(char *);
-extern "C" s32 fn_80141E90(f32 *, f32);
+extern "C" s32 hasElapsedAtLeastOneSecond(f32 *, f32);
 extern "C" void *ringBufPop(RingBuf8013D2C4 *);
 extern "C" s32 isNearlyZero(f32);
 extern "C" u8 fn_80141FA0(void *);
@@ -3117,7 +3117,7 @@ extern "C" void fn_80141574(char *arg0) {
                         u32 rr = (u32)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0);
                         if (rr != 0) {
                             while (rr != 0) {
-                                if (fn_80141E90((f32 *)rr, f30) != 0) {
+                                if (hasElapsedAtLeastOneSecond((f32 *)rr, f30) != 0) {
                                     f32 add = *(f32 *)((u8 *)rr + 4);
                                     *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + add;
                                     ringBufPop((RingBuf8013D2C4 *)(self + 0xC0));
@@ -3330,7 +3330,7 @@ extern "C" void setChallengeTimedOutText(char *row) {
     }
 }
 #pragma pop
-extern "C" s32 fn_80141E90(f32 *baseline, f32 value) {
+extern "C" s32 hasElapsedAtLeastOneSecond(f32 *baseline, f32 value) {
     /* Return whether value exceeds the stored baseline at baseline by at least 1.0 (lbl_805614AC). */
     return value - *baseline >= lbl_805614AC;
 }
