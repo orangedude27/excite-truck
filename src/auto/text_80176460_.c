@@ -974,7 +974,7 @@ void fn_80176F24(void) {
 /* Physics-listener fan-out invoker: call `listener`'s first virtual method
  * (vtable slot 0). fn_80177790 passes this to forEachPhysicsListener to run that slot on
  * every registered listener. */
-extern "C" void fn_80177608(void* listener) {
+extern "C" void notifyPhysicsListener(void* listener) {
     struct Dummy {
         virtual void f0();
     };
@@ -1075,11 +1075,11 @@ extern char sDuplicatePhysicsListenerMsg[];
 }
 
 extern void forEachPhysicsListener(void *);
-extern void fn_80177608(void *);
+extern void notifyPhysicsListener(void *);
 extern void callPhysicsListenerUpdate(int *);
 extern void fn_80177638(int *);
 /* Notify every registered physics listener through its slot-0 virtual method. */
-void fn_80177790(void) { forEachPhysicsListener((void *)fn_80177608); }
+void fn_80177790(void) { forEachPhysicsListener((void *)notifyPhysicsListener); }
 
 #pragma push
 #pragma small_data off
