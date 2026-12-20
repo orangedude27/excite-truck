@@ -2268,7 +2268,7 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
 }
 
 #pragma dont_inline off
-extern "C" void fn_80147EE0(void *arg0, f32 scale)
+extern "C" void scaleRectAboutCenter(void *arg0, f32 scale)
 {
   f32 *p = (f32 *)arg0;
   f32 half = 0.5f;

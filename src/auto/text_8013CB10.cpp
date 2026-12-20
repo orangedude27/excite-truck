@@ -1896,7 +1896,7 @@ extern "C" f32 lbl_80561568;
 extern "C" void drawScreenSpaceLines(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void *lerpPackedColor(u32, s32, f32);
 extern "C" void drawArtPanel(void *, void *, s32);
-extern "C" void fn_80147EE0(void *, f32);
+extern "C" void scaleRectAboutCenter(void *, f32);
 extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
 extern "C" void hudPrintFormatted(void *, void *, const char *, f64, ...);
 extern "C" f32 lbl_8056154C;
@@ -1904,7 +1904,7 @@ extern "C" void drawEntryText(void *arg0);
 extern "C" void renderRectToTopLeft(void *arg0);
 /* The 0x28-byte sprite record the HUD art carries: a screen position and a
  * size, plus the four parameters drawArtPanel draws the corners with.
- * renderRectToTopLeft rewinds its position by half its size and fn_80147EE0 scales the
+ * renderRectToTopLeft rewinds its position by half its size and scaleRectAboutCenter scales the
  * size (and the position with it). */
 struct RenderData {
     /* 0x00 */ u32 kind;
@@ -1983,7 +1983,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         *(f32 *)&data.pos[0] = *(f32 *)((u8 *)firstResult + 4);
         *(f32 *)&data.pos[1] = *(f32 *)((u8 *)firstResult + 8);
         renderRectToTopLeft(&data);
-        fn_80147EE0(&data, scale);
+        scaleRectAboutCenter(&data, scale);
         delta = (progress - 0.2f) / -0.2f;
         factor = (1.0f < delta) ? 1.0f : delta;
         factor = (factor > 0.0f) ? factor : 0.0f;
@@ -3925,30 +3925,39 @@ extern "C" u8 *fn_80142D3C(void *owner, s32 index) { return *(u8 **)((u8 *)owner
 extern "C" void fn_80142D4C(void *arg0)
 {
   u8 *self = (u8 *) arg0;
+  u8 *temp;
+  u8 *point;
+  s32 groupOffset;
+  u8 *root;
+  s32 itemIndex;
+  s32 itemOffset;
+  u8 *group;
+  u32 vertex;
+  f32 x0;
+  f32 x1;
+  f32 y0;
+  f32 y1;
+  f32 z0;
+  f32 z1;
+  volatile f32 padding;
   {
-    u8 *point;
-    register f32 spread = 0.5f;
-    s32 groupOffset;
     s32 groupIndex;
-    u8 *root;
+    register f32 spread = 0.5f;
     lbl_8055E1BC = 0;
-    *((u8 *) (self + 0x294)) = 0;
+    temp = (u8 *) (self + 0x294);
+    *temp = 0;
     *((s32 *) (self + 0x28C)) = 0;
     groupOffset = 0;
     groupIndex = 0;
     for (; groupIndex < (*((s32 *) (root = *((u8 **) (self + 0x64))))); groupIndex++, groupOffset += 0x14)
     {
-      s32 itemIndex;
-      s32 itemOffset;
-      u8 *group;
       u8 *groupBase = *((u8 **) (root + 4));
-      itemIndex = 0;
       itemOffset = 0;
-      for (; itemIndex < (*((s32 *) (group = groupBase + groupOffset))); itemOffset += 0x24, itemIndex++)
+      itemIndex = 0;
+      for (; itemIndex < (*((s32 *) (group = groupBase + groupOffset))); itemIndex++, itemOffset += 0x24)
       {
         u8 *item = (*((u8 **) (group + 4))) + itemOffset;
         {
-          u32 vertex;
           vertex = 0;
           point = item;
           do
@@ -3961,12 +3970,6 @@ extern "C" void fn_80142D4C(void *arg0)
           while (vertex < 2);
         }
         {
-          f32 x0;
-          f32 x1;
-          f32 y0;
-          f32 y1;
-          f32 z0;
-          f32 z1;
           z1 = *((f32 *) (item + 0x14));
           z0 = *((f32 *) (item + 8));
           y1 = *((f32 *) (item + 0x10));
@@ -3977,7 +3980,6 @@ extern "C" void fn_80142D4C(void *arg0)
           f32 y = y0 + (spread * (y1 - y0));
           f32 x = x0 + (spread * (x1 - x0));
           f32 coords[4];
-          volatile f32 padding;
           struct Out
           {
             void *ptr;
@@ -4883,7 +4885,7 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
     if (result != 0) {
         sprite = *(Sprite *)result;
         renderRectToTopLeft(&sprite);
-        fn_80147EE0(&sprite, scale);
+        scaleRectAboutCenter(&sprite, scale);
         drawArtPanel(&sprite, (void *)-1, *(s32 *)((u8 *)hud + 0xAC));
     }
     {

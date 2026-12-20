@@ -1539,7 +1539,7 @@ typedef struct { s32 a, b, c; } LabelNames_8014CA48;
 extern char lbl_80559F10[8];
 extern f32 lerpFloat(f32, f32, f32);
 extern void drawArtPanel(void *, ...);
-extern void fn_80147EE0(void *, f32);
+extern void scaleRectAboutCenter(void *, f32);
 extern s32 packRGBAColor(u8, u8, u8, u8);
 extern void hudSetEntryText(void *, void *, ...);
 extern void fn_80232928(s32);
@@ -1622,7 +1622,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         for (f28 = lbl_80561648; f28 <= fn_8014AED8((void *)fn_8014C9CC(it)); f28 += f24) {
                             f27 = clampFloat(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
                             copyDrawRectDescriptor(&r148, &r120);
-                            fn_80147EE0(&r148, remapRange(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
+                            scaleRectAboutCenter(&r148, remapRange(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
                             ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
                             if (floatEqualEpsilon(f27, sOneScale) != 0) {
@@ -1752,7 +1752,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             s32 col2;
                             f24 = remapRange(lbl_80561648, lbl_80561698, lbl_80561648, sOneScale, f27);
                             copyDrawRectDescriptor(&r210, &r1E8);
-                            fn_80147EE0(&r210, f29 + f28 * f24);
+                            scaleRectAboutCenter(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)fn_8014C808(c);
                             col2 = packRGBAColor((u8)alpha,
                                 ((u8 (*)(u32))fn_8014C820)(c), ((u8 (*)(u32))fn_8014C818)(c), ((u8 (*)(u32))fn_8014C810)(c));
