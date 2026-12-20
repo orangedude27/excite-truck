@@ -5760,7 +5760,7 @@ void fn_80156108(void) {
 
 }
 
-s32 fn_8015610C(void *cursor) {
+s32 nextTextEntryRecord(void *cursor) {
     /* Return the address of the next 0xF8-byte record in this pool, using the
      * base pointer at +4 and advancing the cursor index at +8. */
     s32 *base = *(s32 **)((u8 *)cursor + 4);
