@@ -1032,7 +1032,7 @@ void* getActiveRacerCount(void) {
 }
 /* Stores weight at index in both parallel tables: lbl_804305D4 here and
    terrainWeights through setTerrainWeight. */
-void setMorphAudioWeight(int index, float weight) {
+/* Stores weight at index in both parallel morph weight tables: lbl_804305D4 here and terrainWeights through setTerrainWeight. */ void setMorphAudioWeight(int index, float weight) {
     lbl_804305D4[index] = weight;
     setTerrainWeight(index, weight);
 }
