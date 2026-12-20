@@ -636,13 +636,11 @@ extern "C" void writeControlBindingText(char *dst, int len, const char *keySpec)
 #pragma cplusplus off
 #pragma dont_inline reset
 
+/* Re-enable keyboard input: clears gKeyboardInputDisabledFlag, the flag that makes
+ * getInputValue ignore keyboard scan codes. Called when a session starts and ends. */
 void reenableKeyboardInput(void) {
-    /* Re-enable keyboard input by clearing the flag that makes getInputValue
-     * ignore keyboard scan codes; called when a session starts and ends. */
     extern char gKeyboardInputDisabledFlag;
-#define gKeyboardInputDisabled gKeyboardInputDisabledFlag
-    gKeyboardInputDisabled = 0;
-#undef gKeyboardInputDisabled
+    gKeyboardInputDisabledFlag = 0;
 }
 
 #pragma push
