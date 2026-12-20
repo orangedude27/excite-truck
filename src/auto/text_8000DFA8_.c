@@ -1988,7 +1988,7 @@ f32 getLayoutRegionTop(s32 regionId) {
     return gLayoutRegionTops[regionId][2];
 }
 
-f32 getLayoutRegionBaseX(s32 regionId) {
+/* Base X anchor of layout region regionId: gLayoutRegionTops[regionId][4]. */ f32 getLayoutRegionBaseX(s32 regionId) {
     /* Base X position of layout region regionId (the [region][4] column of
      * gLayoutRegionTops), used as the anchor for region-local text. */
     return gLayoutRegionTops[regionId][4];
