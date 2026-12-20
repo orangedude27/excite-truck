@@ -6097,7 +6097,7 @@ extern "C" s32 fn_801A40F8(void *arg0, f32 * __restrict arg1, f32 *arg2, s32 arg
     fn_801CFF18(*(s32*)((u8*)object + 0x24), *(s32*)((u8*)object + 0xC));
 }
 
-/* List-notify callback: run notifySolid for every solid in the [count, arrayPtr] list (SOLB release path, fn_801A4538). */ extern "C" void notifySolidsInList(void* resourceList) {
+/* List-notify callback: run notifySolid for every solid in the [count, arrayPtr] list (SOLB release path, releaseSolbResource). */ extern "C" void notifySolidsInList(void* resourceList) {
     /* Call notifySolid for each object pointer in the list at [count, arrayPtr]. */
     register s32* list = (s32*)resourceList;
     register s32 byteOffset = 0;
@@ -6112,7 +6112,7 @@ check:
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_801A4538(void* resource) {
+extern "C" void releaseSolbResource(void* resource) {
     /* Release callback for a loaded SOLB resource: run the release path again with the list-notification callback (notifySolidsInList), which notifies every object in the resource's list. */
     fn_8012C4E4(resource, &notifySolidsInList, 0);
 }
@@ -6129,7 +6129,7 @@ static inline void Swap4(u8* q) {
     t = q[0]; q[0] = q[3]; q[3] = t;
     t = q[1]; q[1] = q[2]; q[2] = t;
 }
-extern "C" void fn_801A4538(void*);
+extern "C" void releaseSolbResource(void*);
 #pragma push
 #pragma dont_inline off
 extern "C" void* loadSolbResource(s32 arg0) {
