@@ -1727,10 +1727,10 @@ extern "C" int fn_801FF2B0(void) { return 3; }
 }
 
 /* Install a path-pool table as the global one and reset its pool count to zero. */
-extern "C" void installDronePathPoolTable(void *poolTable) {
+/* Install the drone-path pool table as the global one and reset its pool count (offset 0x2C0) to zero. */ extern "C" void installDronePathPoolTable(void *pathPoolTable) {
 #define s_pathPoolTable gPathPoolTable
-    s_pathPoolTable = poolTable;
-    *(int *)((char *)poolTable + 0x2C0) = 0;
+    s_pathPoolTable = pathPoolTable;
+    *(int *)((char *)pathPoolTable + 0x2C0) = 0;
 #undef s_pathPoolTable
 }
 
