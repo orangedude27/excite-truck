@@ -1809,7 +1809,7 @@ extern "C" f32 kScreenCenterX;
 extern "C" f32 kScreenCenterY;
 extern "C" void applyEffectTimeline(int);
 extern "C" int showContinueMenu(void);
-extern "C" f32 fn_8013EFB0(f32 value) {
+extern "C" f32 toCenteredScreenX(f32 value) {
     /* Shift a screen X coordinate relative to the 320.0f centre line (half of the
      * 640-wide frame); counterpart of fn_8013EFBC's reflected 240.0f offset. */
     return value - kScreenCenterX;
@@ -1830,7 +1830,7 @@ extern f32 lbl_805614FC;
 extern f32 lbl_80561500;
 extern "C" void setFloatField(void *, f32);
 /* Returns kScreenCenterY (240.0f) minus value: the reflected distance fed to the
-   HUD gauge/text drawing path (the counterpart of fn_8013EFB0's 320.0f offset). */
+   HUD gauge/text drawing path (the counterpart of toCenteredScreenX's 320.0f offset). */
 #pragma dont_inline on
 extern "C" f32 fn_8013EFBC(f32 value) { return kScreenCenterY - value; }
 #pragma dont_inline reset
@@ -2214,7 +2214,7 @@ extern "C" s32 beginDrawListPass(s32);
 extern "C" void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
-extern "C" f32 fn_8013EFB0(f32);
+extern "C" f32 toCenteredScreenX(f32);
 extern "C" f32 fn_8013EFBC(f32);
 extern "C" u8 lbl_8055E1BC;
 extern "C" s32 lbl_8055E1C4;
@@ -2239,7 +2239,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         DrawList_ResetAndBeginMode2(*(s32 *)(a + 0xA0));
         if (beginDrawListPass(0x10) == 0) return;
         node = ((VStr *)*(void **)(a + 0x54))->get(base + 0x464);
-        x = fn_8013EFB0(*(f32 *)((char *)node + 4));
+        x = toCenteredScreenX(*(f32 *)((char *)node + 4));
         y = fn_8013EFBC(*(f32 *)((char *)node + 8));
         h = *(f32 *)((char *)node + 0x14);
         w = *(f32 *)((char *)node + 0x10);
