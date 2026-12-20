@@ -816,7 +816,7 @@ extern "C" void fn_80264D5C(void *arg0) {
 }
 #pragma cplusplus off
 #pragma pop
-extern "C" void fn_80264FD4(void *obj) {
+extern "C" void callObjectVirtualSlot1C(void *obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
