@@ -530,7 +530,7 @@ extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
 extern const u8 lbl_803462B8[];
 extern const u8 forceFeedbackOptionKey[];
 extern const u8 controllerSpeakerOptionName[];
-void fn_80263980(void *setting) {
+void saveForceFeedbackOption(void *setting) {
     /* Write this setting's "force_feedback" option: section index + 8, its
      * current byte value at +0x28, and the index itself. */
     s32 index = *(s32 *)((u8 *)setting + 0x24);
