@@ -2112,7 +2112,7 @@ void setEffectFlag(void *object) {
     *((unsigned char *)object + 0x11C) = 1;
 }
 
-/* Clear the object's boolean flag at offset 0x11C (paired with the set setEffectFlag and getter getEffectStateFlag). */
+/* Clear the effect object's boolean state flag at +0x11C (paired with setEffectFlag and getEffectStateFlag). */
 void clearEffectStateFlag(void *object) {
     *((unsigned char *)object + 0x11C) = 0;
 }
