@@ -3876,7 +3876,7 @@ extern f32 *GXInitLightAttnA_80144B44(void *, f32, f32, f32);
 extern s32 setDrawListColor(s32);
 extern s32 setLightAmbientColor(s32);
 extern void fn_801533E8(void *, f32 *);
-extern void fn_80151E60(void *, s32, s32);
+extern void drawTargetModelInstances(void *, s32, s32);
 extern double cos(double);
 extern double sin(double);
 extern s32 lbl_80559ECC;
@@ -3937,7 +3937,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
         s32 state, context;
         context = setDrawListColor(arg1);
         state = setLightAmbientColor(0);
-        fn_80151E60(GXInitLightAttnA_80144B44(scratch + 4, *(f32 *)base,
+        drawTargetModelInstances(GXInitLightAttnA_80144B44(scratch + 4, *(f32 *)base,
             lbl_8056165C + *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)), 0, 0);
         setLightAmbientColor(state);
         setDrawListColor(context);
@@ -3953,7 +3953,7 @@ extern f32 lbl_80561638,lbl_8056163C,sOneScale,lbl_805616FC,lbl_80561700;
 extern f64 lbl_805616A0,lbl_80561708;
 #pragma push
 #pragma dont_inline off
-void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
+void drawTargetModelInstances(void *arg0, s32 arg1, s32 arg2) {
     f32 scale[9];
     f32 a[12];
     f32 b[12];
