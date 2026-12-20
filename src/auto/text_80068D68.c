@@ -1304,7 +1304,7 @@ void fn_80068F28(s32 status) {
     postBtaDisableEvent();
 }
 
-void wudSyncAlarmHandler(void) {
+/* WUD sync alarm handler: set the control block's syncState byte (+0xC) to syncing (1). */ void wudSyncAlarmHandler(void) {
     /* WUD sync alarm handler: set the control block's syncState byte (+0xC) to the syncing state (1). */
     wudCB[0xC] = 1;
 }
