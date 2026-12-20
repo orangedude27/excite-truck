@@ -1141,7 +1141,7 @@ void Camera_ResetSlots(void) {
 extern void *lbl_8055F490;
 extern int lbl_8055F494;
 extern void *getCameraRecord(int);
-extern void fn_802735F4(int, int);
+extern void setRegionGateIfPrimary(int, int);
 extern void EventUnInstallHandler(void *);
 extern void freeCapturedKeyframes(void);
 extern void fn_802733F0(void);
@@ -2472,7 +2472,7 @@ void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
  * then apply the state through the region-gate helper. */
 void requestCameraMode(int value, int objectIndex, int state) {
     ((Camera *)getCameraRecord(objectIndex))->wantedMode = value;
-    fn_802735F4(objectIndex, state);
+    setRegionGateIfPrimary(objectIndex, state);
 }
 
 #pragma pop
@@ -2482,7 +2482,7 @@ void requestCameraMode(int value, int objectIndex, int state) {
 /* Ask the camera with index cameraIndex to follow the object with index subjectIndex. */ void cameraSetWantedSubject(int subjectIndex, int cameraIndex) {
     ((Camera *)getCameraRecord(cameraIndex))->wantedSubject = subjectIndex;
 }
-extern void fn_802735F4(int, int);
+extern void setRegionGateIfPrimary(int, int);
 extern void initLineSampler(void *, int, int);
 extern float aiCountToDistance(float);
 extern void samplePathAtDistance(int *, void *, float);

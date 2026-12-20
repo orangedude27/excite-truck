@@ -1135,14 +1135,14 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
   char *path;
   int hash;
   char buffer[0x10];
-  register char *name;
   register Parser72028 *parser;
   register void *output;
+  register char *name;
   char *p;
   int index;
   int j;
   unsigned char bit;
-  name = lbl_80346B00;
+  name = lbl_80346B00; /* name = section string table */
   parser = arg1;
   output = arg0;
   initCameraTypeRecord(arg0);
@@ -1151,26 +1151,26 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     DBPrintf_80270B00(name + 0x430, name + 0x424);
     return 0;
   }
-  ((float *) output)[0] = parser->getFloat(name + 0x424);
+  *((float *) output) = parser->getFloat(name + 0x424);
   if (parser->has(name + 0x464) == 0)
   {
     DBPrintf_80270B00(name + 0x430, name + 0x464);
     return 0;
   }
-  ((float *) output)[1] = parser->getFloat(name + 0x464);
+  *((float *) (((char *) output) + 4)) = parser->getFloat(name + 0x464);
   if (parser->has(name + 0x470) == 0)
   {
     DBPrintf_80270B00(name + 0x430, name + 0x470);
     return 0;
   }
-  ((float *) output)[2] = parser->getFloat(name + 0x470);
+  *((float *) (((char *) output) + 8)) = parser->getFloat(name + 0x470);
   if (parser->has(&lbl_8055C5A4) == 0)
   {
     DBPrintf_80270B00(name + 0x430, &lbl_8055C5A4);
     return 0;
   }
-  ((float *) output)[3] = parser->getFloat(&lbl_8055C5A4);
-  ((int *) output)[0x17] = parser->getOption(&lbl_8055C5AC, 2);
+  *((float *) (((char *) output) + 0xC)) = parser->getFloat(&lbl_8055C5A4);
+  *((int *) (((char *) output) + 0x5C)) = parser->getOption(&lbl_8055C5AC, 2);
   index = 0;
   while (parser->enumerate(index, &path, &hash) != 0)
   {
@@ -1180,11 +1180,11 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
       bit = findEventIdByName(hash);
       if (((int) bit) < 0x20)
       {
-        ((int *) output)[4] |= 1 << bit;
+        *((int *) (((char *) output) + 0x10)) |= 1 << bit;
       }
       else
       {
-        ((int *) output)[5] |= 1 << (bit - 0x20);
+        *((int *) (((char *) output) + 0x14)) |= 1 << (bit - 0x20);
       }
     }
     index++;
@@ -1195,9 +1195,9 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     DBPrintf_80270B00(name + 0x430, name + 0x47C);
     return 0;
   }
-  ((int *) output)[0x16] = parser->getCount(name + 0x47C);
+  *((int *) (((char *) output) + 0x58)) = parser->getCount(name + 0x47C);
   p = (char *) arg0;
-  for (j = 0; j < (((int *) arg0)[0x16]); j++)
+  for (j = 0; j < (*((int *) (((char *) arg0) + 0x58))); j++)
   {
     sprintf(buffer, name + 0x48C, j);
     if (parser->has(buffer) == 0)
@@ -1985,7 +1985,7 @@ done:
 #pragma dont_inline reset
 #pragma pop
 /* When objectIndex is 0 (the primary object), store `state` into the global gate byte. */
-void fn_802735F4(int objectIndex, signed char state) {
+void setRegionGateIfPrimary(int objectIndex, signed char state) {
     if (objectIndex == 0) {
         gRegionGate = state;
     }
