@@ -5632,7 +5632,7 @@ extern "C" void scrollBarOnPress(void *scrollBar, s32 mouseX, s32 mouseY) {
 }
 
 extern "C" void endScrollBarDrag(void *scrollBar) {
-    /* End a scroll-bar drag: clear the "dragging" flag checked by updateScrollBarDrag. */
+    /* End a scroll-bar drag: clear the "dragging" flag that updateScrollBarDrag checks. */
     *(u8 *)((u8 *)scrollBar + 0x250) = 0;
 }
 
