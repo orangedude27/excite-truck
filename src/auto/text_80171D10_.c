@@ -2074,7 +2074,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
 #pragma use_lmw_stmw reset
 #pragma processor reset
 #pragma cplusplus reset
-typedef void (*Fn_80175228)(void *);
+typedef void (*ObjSlot4CCallback)(void *);
 #pragma cplusplus on
 extern "C" void callObjectVirtualSlot4C(void *obj) {
     /* C-linkage adapter: dispatch virtual slot v4C() at vtable offset 0x4C on a TObj4C object. */
