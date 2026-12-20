@@ -267,7 +267,7 @@ void fn_8017A004(void) {
 }
 
 /* Byte-by-byte copy of count bytes from src to dst; the goto form keeps the original codegen. */
-void fn_8017A008(unsigned char *dst, unsigned char *src, int count) {
+void copyBytes(unsigned char *dst, unsigned char *src, int count) {
     goto check;
 loop:
     *dst++ = *src++;
@@ -302,8 +302,8 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
     f32 x;
     f32 sn;
 
-    fn_8017A008((u8 *)mtxA.pos, (u8 *)p + 8, 12);
-    fn_8017A008((u8 *)mtxB.pos, (u8 *)q + 8, 12);
+    copyBytes((u8 *)mtxA.pos, (u8 *)p + 8, 12);
+    copyBytes((u8 *)mtxB.pos, (u8 *)q + 8, 12);
 
     {
         f32 vz, vy, vx, t;
