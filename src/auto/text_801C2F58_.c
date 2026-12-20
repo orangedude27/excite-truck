@@ -84,7 +84,7 @@ extern void moveTimelineSelectionUp(void);
 extern void moveTimelineSelectionDown(void);
 extern void confirmTimelineTimeEdit(void);
 extern void applyTimelineTimeOffset(void);
-extern void fn_801C84E0(void);
+extern void disableGlobalEventTime(void);
 extern void setGlobalEventTime(void);
 #include <internal/printf.h>
 #include <revolution/MTX/vec.h>
@@ -2567,7 +2567,7 @@ extern void setHeapVerboseFlag(void);
 #define sConsoleLine sDebugConsoleLine /* 304-byte sprintf'd console/status line */
 #define kMsgGlobalEventTimeDisabled lbl_80337060 /* "Global event time disabled" */
 extern char lbl_80337060[];
-void fn_801C84E0(void) {
+void disableGlobalEventTime(void) {
     /* Disable global event time and report it on the console status line. */
     sGlobalEventTimeFlag = 0;
     sprintf(sConsoleLine, kMsgGlobalEventTimeDisabled);
@@ -2695,7 +2695,7 @@ void fn_801C855C(void)
   items[0].id = 0xa;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x90)));
   items[1].name = (void *) (base + 0x694);
-  items[1].callback = (void *) fn_801C84E0;
+  items[1].callback = (void *) disableGlobalEventTime;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x90)));
