@@ -416,7 +416,7 @@ s32 fn_80160CE4(void) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" char lbl_8032F790[];
-extern "C" void fn_80158558(void *);
+extern "C" void addBonusListener(void *);
 extern "C" s32 getBonusCategoryIndex(s32);
 static inline void fn_80160CF4_clear(void *p) {
     (void)p;
@@ -541,7 +541,7 @@ extern "C" void buildContestEntries(void) {
                     c = n->child(i);
                 }
                 *(f32 *)(o + 0x5B8) = n->attrF(text + 0x88, lbl_80561840);
-                fn_80158558((Base2 *)(Derived *)o);
+                addBonusListener((Base2 *)(Derived *)o);
             }
             lst = *(s32 *)(sItemRegistry + 4);
             *(s32 *)(sItemRegistry + 4) = lst + 1;
