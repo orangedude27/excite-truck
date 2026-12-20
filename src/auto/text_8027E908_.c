@@ -4354,9 +4354,9 @@ extern int hideActiveWindowGroup(int);
     ((ebi::title::TBlackPlane*)plane)->m_a->v1();
 }
 #pragma cplusplus on
-extern "C" void forwardTBlackPlaneSubV2(void* plane) {
+/* Forwards the virtual v2() call to the m_a (front-plane) child of the TBlackPlane. */ extern "C" void forwardTBlackPlaneSubV2(void* blackPlane) {
     /* Forward to virtual method v2 of the title black plane's sub-object. */
-    ((ebi::title::TBlackPlane*)plane)->m_a->v2();
+    ((ebi::title::TBlackPlane*)blackPlane)->m_a->v2();
 }
 #pragma cplusplus on
 /* Forward virtual v3() to this black plane's sub-object (m_a). */ extern "C" void forwardTBlackPlaneSubV3(void* plane) {
