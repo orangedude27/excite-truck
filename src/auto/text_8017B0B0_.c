@@ -1201,7 +1201,7 @@ void noopPoolEntryCallback(void) {
  * count and capacity, then free the backing storage (pointing one 0x10-byte
  * heap header before the entry array).
  */
-void destroyExtImpTabPool(void) {
+/* Destroy the ext_imp_tab pool created by initExtImpTabPool: reset count/capacity and free the backing storage (0x10 bytes of heap header before the entry array). */ void destroyExtImpTabPool(void) {
     int storage = gExtImpTabPool;
     gExtImpTabCount = 0;
     gExtImpTabCapacity = 0;
