@@ -5207,9 +5207,9 @@ void bteLogMsg3(u32 traceMask, void *format) {
 
 /* BTE LogMsg_6: forward a trace message to LogMsg only when the BTE target
  * mode (sBteTargetMode) is serial-app (0); the six trace parameters go unused. */
-void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6) {
+/* BTE LogMsg_6: forward a trace message to LogMsg only when the BTE target mode (sBteTargetMode) is serial-app (0); the six trace parameters go unused. */ void bteLogMsg6(u32 traceMask, void *fmt_str, s32 arg3, s32 arg4, u16 arg5, u16 arg6, u8 arg7, u16 arg8) {
     if (sBteTargetMode == 0) {
-        LogMsg(traceMask, format);
+        LogMsg(traceMask, fmt_str);
     }
 }
 
