@@ -4577,7 +4577,7 @@ extern "C" u8 lbl_802F3218[];
     return 0;
 }
 
-extern "C" s32 setSdCardStatusCallbacks(Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
+/* Installs the two subsystem status callbacks (sdCardStatusCallback1/2) and reports success. */ extern "C" s32 setSdCardStatusCallbacks(Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
     #define sStatusCallback0 sdCardStatusCallback1
     #define sStatusCallback1 sdCardStatusCallback2
     /* Install the two subsystem status callbacks and report success. */
