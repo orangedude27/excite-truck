@@ -20,7 +20,7 @@ extern const char lbl_80488898[];
 extern u8 sStageSoundList;
 extern u8 lbl_8055EC40;
 extern s32 soundPropertyManager;
-void fn_801FC644(void **, void *);
+void linkNodeAtListHead(void **, void *);
 void *createSound3D(s32, s32, void *, void *);
 }
 extern "C" void EventUnInstallHandler(void *);
@@ -3420,14 +3420,14 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
         }
         data->d = lbl_8055EC40;
     }
-    fn_801FC644((void **)&sStageSoundList, data);
+    linkNodeAtListHead((void **)&sStageSoundList, data);
 }
 #pragma scheduling on
 #pragma pop
 #pragma dont_inline reset
 /* Push node onto the front of the intrusive singly-linked list whose head pointer is list;
  * each node's next link is stored at offset 0x14. */
-extern "C" void fn_801FC644(void **list, void *node) {
+extern "C" void linkNodeAtListHead(void **list, void *node) {
     *(void **)((u8 *)node + 0x14) = *list;
     *list = node;
 }
