@@ -606,10 +606,10 @@ extern "C" void fn_80005C88(void) {
     return object;
 }
 
-void resetResultsOverlayState(void *object) {
+/* ResultsOverlay reset callback (vtable slot 0x1C): clear the init flag and the overlay's state word at +0x8. */ void resetResultsOverlayState(void *overlay) {
     /* Clear the DSP-initialized flag (gDspModeConfig[1]) and reset the object's field at +0x8. */
     gDspModeConfig[1] = 0;
-    ((s32 *)object)[2] = 0;
+    ((s32 *)overlay)[2] = 0;
 }
 
 /* No-op default callback in the audio/HUD dispatch-table run around resetResultsOverlayState
