@@ -1324,7 +1324,6 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         virtual void v11();
         virtual Vec3 vector2(char *, Vec3);
     };
-    Dummy *obj = (Dummy *)object;
     char *base = &lbl_80338460;
     int result = 0;
     int i;
@@ -1364,13 +1363,13 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         {
             const Vec3 &r = ((Dummy *)object)->vector2(&lbl_8055ACA8, *(Vec3 *)((char *)out + 0x3C));
             *(float *)((char *)out + 0x48) = r.x;
-            *(float *)((char *)out + 0x4C) = r.y;
             *(float *)((char *)out + 0x50) = r.z;
+            *(float *)((char *)out + 0x4C) = r.y;
         }
         {
             Vec3 v;
-            v.x = f32Zero;
             v.y = f32Zero;
+            v.x = f32Zero;
             v.z = f32Zero;
             const Vec3 &r = ((Dummy *)object)->vector2(base + 0x1A0, v);
             *(float *)((char *)out + 0x54) = r.x;
@@ -3463,7 +3462,7 @@ extern "C" void resetPhysPathAse(void *element) {
 }
 #pragma cplusplus reset
 
-int fn_801D839C(void *arg0) {
+int isFlag0x18Clear(void *arg0) {
     /* Returns nonzero while this object's flag byte at +0x18 is clear (zero). */
     typedef struct {
         unsigned char _pad[0x18];
