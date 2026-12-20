@@ -15,7 +15,7 @@ extern f32 lbl_80560118;
 #define kMarkSize lbl_80560110
 #define kMarkScaleX lbl_80560114
 #define kMarkScaleY lbl_80560118
-extern u32 lbl_8034EEB8[];
+extern u32 gOverlayManager[];
 extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
 extern u8 *sRaceState;
@@ -94,7 +94,7 @@ void resetFrameTimeStats(void) {
 }
 /* Nonzero while the arena overlay is active (state flag at offset 0x50). */
 s32 hasArenaOverlay(void) {
-    return lbl_8034EEB8[0x50 / 4] != 0;
+    return gOverlayManager[0x50 / 4] != 0;
 }
 
 #pragma dont_inline on
@@ -116,7 +116,7 @@ s32 hasArenaOverlay(void) {
     return 0;
 }
 
-extern u32 lbl_8034EEB8[];
+extern u32 gOverlayManager[];
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
 extern void *getCarMgrEntry(void);
@@ -140,7 +140,7 @@ s32 allPlayersPassGate(void) {
 
 #pragma cplusplus on
 extern "C" void isClosureOverlayDone(void) {
-    /* Tail-call slot 0x38 of the vtable of the interface object held at +0x58 of the global lbl_8034EEB8. */
+    /* Tail-call slot 0x38 of the vtable of the interface object held at +0x58 of the global gOverlayManager. */
     struct TargetIface {
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
         virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
@@ -151,6 +151,6 @@ extern "C" void isClosureOverlayDone(void) {
         char pad[0x58];
         TargetIface *obj;
     };
-    ((Container *)lbl_8034EEB8)->obj->call();
+    ((Container *)gOverlayManager)->obj->call();
 }
 #pragma cplusplus reset

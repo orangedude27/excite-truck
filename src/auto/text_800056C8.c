@@ -42,7 +42,7 @@ extern u8 resultsOverlayVTable[];
 extern u8 lbl_8034EE84[0x100];
 extern u8 sUiFrameHookFlag;
 
-extern s32 lbl_8034EEB8[0x100];
+extern s32 gOverlayManager[0x100];
 extern void resetHudOverlays(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 hudFrameTickMs;
@@ -75,7 +75,7 @@ extern s32 dashboardVolumeHandle;
 extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
 
 /* --- HUD overlay manager -------------------------------------------------
- * lbl_8034EEB8 is the game's one static HUD overlay manager.  fn_80005C88
+ * gOverlayManager is the game's one static HUD overlay manager.  fn_80005C88
  * fills it with the overlay objects it builds by name (the names are the
  * strings in the table at lbl_802FB0C8: "IntroOverlay", "RacingOverlay",
  * ...), selectPlayerHudOverlays picks each frame which overlay every player's HUD shows
@@ -126,7 +126,7 @@ typedef struct SessionState { /* lbl_8034EE84, what sRaceState points at */
                         * display lists are drawn for this one */
 } SessionState;
 
-#define OVERLAY_MGR ((OverlayManager *)lbl_8034EEB8)
+#define OVERLAY_MGR ((OverlayManager *)gOverlayManager)
 #define SESSION     ((SessionState *)sRaceState)
 #define gSessionState lbl_8034EE84
 #define Player_getCarSlot GetPlayerCarIndex
@@ -153,7 +153,7 @@ enum {
 #pragma dont_inline on
 /* Set the active HUD overlay pointer for one player slot in the session table. */
 void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
-    lbl_8034EEB8[playerIndex * 4 + 4] = overlay;
+    gOverlayManager[playerIndex * 4 + 4] = overlay;
 }
 #pragma pop
 #pragma scheduling on
@@ -304,7 +304,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
     s32 savedViewportRect[4], savedFullScreenRect[4], viewportRect[4], playerCount = GetRacerCount();
     /* The overlay manager; its per-player entry starts at overlayEntry[4], so overlayEntry[4]
        is the overlay that player's HUD shows and overlayEntry[5] the one it showed last frame. */
-    s32 *overlayEntry = lbl_8034EEB8;
+    s32 *overlayEntry = gOverlayManager;
     for (s32 playerIndex = 0; playerIndex < playerCount; overlayEntry += 4, playerIndex++) {
         Overlay *overlay, *lastOverlay;
 
@@ -333,7 +333,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
         flushQueuedDrawing();
         DrawList_restoreViewport(savedViewportRect, -1);
     }
-    overlayEntry = lbl_8034EEB8;
+    overlayEntry = gOverlayManager;
     for (s32 playerIndex = 0; playerIndex < playerCount; overlayEntry += 4, playerIndex++) {
         Overlay *overlay;
 
@@ -495,15 +495,15 @@ extern "C" void fn_80005C88(void) {
             *(void **)object_1 = lbl_802FB4E8;
             ((Dummy *)object_1)->v5();
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object_1;
+        *(void **)((u8 *)gOverlayManager + 0xC) = object_1;
     } else {
         object_2 = operatorNew(4, (const char *)(strings + 0xC4));
         if (object_2 != 0) *(void **)object_2 = lbl_802FB4B0;
-        *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object_2;
+        *(void **)((u8 *)gOverlayManager + 0xC) = object_2;
     }
     object_3 = operatorNew(4, (const char *)(strings + 0xD4));
     if (object_3 != 0) *(void **)object_3 = lbl_802FB358;
-    *(void **)lbl_8034EEB8 = object_3;
+    *(void **)gOverlayManager = object_3;
     if (fn_801B8914() != 0) {
         object_3 = operatorNew(8, (const char *)(strings + 0xE8));
         if (object_3 != 0) {
@@ -512,9 +512,9 @@ extern "C" void fn_80005C88(void) {
             ((u8 *)object_3)[5] = 0;
             requestPhysicsMode(0x1000, 0);
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 4) = object_3;
+        *(void **)((u8 *)gOverlayManager + 4) = object_3;
     } else {
-        *(void **)((u8 *)lbl_8034EEB8 + 4) = 0;
+        *(void **)((u8 *)gOverlayManager + 4) = 0;
     }
     if (flag != 0) {
         object_3 = operatorNew(4, (const char *)(strings + 0xF8));
@@ -522,10 +522,10 @@ extern "C" void fn_80005C88(void) {
     } else {
         object_3 = 0;
     }
-    *(void **)((u8 *)lbl_8034EEB8 + 0x50) = object_3;
+    *(void **)((u8 *)gOverlayManager + 0x50) = object_3;
     object_4 = operatorNew(4, (const char *)(strings + 0x108));
     if (object_4 != 0) *(void **)object_4 = lbl_802FB440;
-    state = (u8 *)lbl_8034EEB8;
+    state = (u8 *)gOverlayManager;
     *(void **)(state + 0x54) = object_4;
     manager = (u32 *)sRaceState;
     count = manager[5];
@@ -549,21 +549,21 @@ extern "C" void fn_80005C88(void) {
         *(void **)object_5 = lbl_802FB520;
         ((Dummy *)object_5)->v5();
     }
-    *(void **)((u8 *)lbl_8034EEB8 + 0x58) = object_5;
+    *(void **)((u8 *)gOverlayManager + 0x58) = object_5;
     if (fn_801B8900() != 0) {
         object_6 = operatorNew(8, (const char *)(strings + 0x138));
         if (object_6 != 0) {
             *(void **)object_6 = lbl_802FB2DC;
             ((u8 *)object_6)[4] = 0;
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 8) = object_6;
+        *(void **)((u8 *)gOverlayManager + 8) = object_6;
     } else {
-        *(void **)((u8 *)lbl_8034EEB8 + 8) = 0;
+        *(void **)((u8 *)gOverlayManager + 8) = 0;
     }
     object_7 = lbl_8055D344;
     if (object_7 != 0) {
         ((Dummy *)object_7)->v1();
-        *(void **)((u8 *)lbl_8034EEB8 + 0x5C) = lbl_8055D344;
+        *(void **)((u8 *)gOverlayManager + 0x5C) = lbl_8055D344;
     } else {
         object_8 = operatorNew(0x20, (const char *)(strings + 0x148));
         if (object_8 != 0) {
@@ -573,9 +573,9 @@ extern "C" void fn_80005C88(void) {
             *(void **)((u8 *)object_8 + 0x1C) = createSaveObject(lbl_802FB640);
             ((Dummy *)object_8)->v5();
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 0x5C) = object_8;
+        *(void **)((u8 *)gOverlayManager + 0x5C) = object_8;
     }
-    *(s32 *)((u8 *)lbl_8034EEB8 + 0x60) = zero;
+    *(s32 *)((u8 *)gOverlayManager + 0x60) = zero;
 }
 #pragma pop
 #pragma scheduling on
@@ -686,7 +686,7 @@ extern "C" void updateCarImpairedStatus(void *playerState) {
     inWindow = playerValue >= zero && (*(f32 *)(session + 4) - playerValue) > zero;
     if (!inWindow) {
         if (hasArenaOverlay() == 0) {
-            void **overlayManager = (void **)lbl_8034EEB8;
+            void **overlayManager = (void **)gOverlayManager;
             s32 index = ((s32 *)sRaceState)[7];
             void *overlay = overlayManager[index * 4 + 7];
             ((VTable *)overlay)->v7();
@@ -771,7 +771,7 @@ void fn_800062E4(void) {
 }
 
 #pragma cplusplus on
-/* Clear HUD session flag bits 0x80|0x07 and 0x600 in the flag word at lbl_8034EE84+0x20, then invoke vfunc 7 on the current player's HUD overlay (entry in lbl_8034EEB8, indexed by sessionState[7]). */ extern "C" void clearHudFlagsAndRefreshOverlay(void) {
+/* Clear HUD session flag bits 0x80|0x07 and 0x600 in the flag word at lbl_8034EE84+0x20, then invoke vfunc 7 on the current player's HUD overlay (entry in gOverlayManager, indexed by sessionState[7]). */ extern "C" void clearHudFlagsAndRefreshOverlay(void) {
     /* Clear session flag bits 0x80|0x07 and 0x600, then dispatch vfunc 7 on the current player's overlay. */
     struct Dummy {
         virtual void v0();
@@ -788,7 +788,7 @@ void fn_800062E4(void) {
     sessionState[8] &= 0xFFFFFF78;
     sessionState[8] &= 0xFFFFF9FF;
     session = (s32 *)sRaceState;
-    ((Dummy *)((lbl_8034EEB8 + (session[7] << 2))[7]))->v7();
+    ((Dummy *)((gOverlayManager + (session[7] << 2))[7]))->v7();
 }
 #pragma cplusplus off
 extern s32 fn_80011A5C(s32);
@@ -803,7 +803,7 @@ extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
     };
     /* Call the slot-0x30 hook on this player's HUD overlay: the fallback pointer
      * at +0x1C of its entry in the overlay manager's per-player table. */
-    s32 *entry = (s32 *)&lbl_8034EEB8;
+    s32 *entry = (s32 *)&gOverlayManager;
     entry += playerIndex * 4;
     ((Dummy *)entry[7])->dispatch();
 }
@@ -843,7 +843,7 @@ extern "C" void updateHudForCurrentPlayer(void) {
     void *overlayObject;
 
     fn_80011A5C(session[5]); /* SessionState.playerCount: queue the HUD quads */
-    overlayEntry = (s32 *)&lbl_8034EEB8;
+    overlayEntry = (s32 *)&gOverlayManager;
     overlayEntry += playerIndex * 4; /* this player's entry in the overlay manager */
     overlayObject = (void *)overlayEntry[6]; /* the entry's racing overlay */
     ((HudOverlay *)overlayObject)->update();
@@ -870,7 +870,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
     };
     void *overlayObject;
     if ((((s32 *)sRaceState)[8] & 4) != 0) {
-        u8 *overlayEntryBase = (u8 *)lbl_8034EEB8;
+        u8 *overlayEntryBase = (u8 *)gOverlayManager;
         overlayEntryBase += (playerIndex << 4);
         overlayObject = *(void **)(overlayEntryBase + 0x18);
         if (((PlayerHudOverlay *)overlayObject)->isMessageConsumer() != 0) {
@@ -1289,7 +1289,7 @@ extern void *memset(void *, int, unsigned int);
 #pragma cplusplus on
 /* shutdownGameManagers - tear the game's managers down (the reverse of startupGameManagers).
  *
- * The managers sit in the table at lbl_8034EEB8 that fn_80005C88 builds and
+ * The managers sit in the table at gOverlayManager that fn_80005C88 builds and
  * resetHudOverlays walks every frame: one object per entry at +0x18, +0x28 ...
  * (((s32 *)sRaceState)[5] of them - the count fn_80011A5C was handed at
  * startup) plus the singletons at +0x0, +0x4, +0x8, +0xC and +0x50 .. +0x60.
@@ -1386,7 +1386,7 @@ extern void *memset(void *, int, unsigned int);
     cleanupRaceOverlays();
 
     {
-        u8 *entry = (u8 *)lbl_8034EEB8;   /* the per-entry objects, +0x18 apart */
+        u8 *entry = (u8 *)gOverlayManager;   /* the per-entry objects, +0x18 apart */
         s32 i = 0;
         goto loop_test;
 loop_body:
@@ -1402,64 +1402,64 @@ loop_test:
         }
     }
 
-    manager = *(void **)((u8 *)lbl_8034EEB8 + 0xC);
+    manager = *(void **)((u8 *)gOverlayManager + 0xC);
     if (manager != 0) {
         ((Releasable *)manager)->release(1);
     }
 
-    manager = *(void **)lbl_8034EEB8;     /* table+0x00 */
+    manager = *(void **)gOverlayManager;     /* table+0x00 */
     if (manager != 0) {
         if (manager != 0) {
             ((Releasable *)manager)->release(1);
         }
-        *(void **)lbl_8034EEB8 = 0;
+        *(void **)gOverlayManager = 0;
     }
 
-    if (lbl_8034EEB8[1] != 0) {           /* table+0x04 */
-        if (lbl_8034EEB8[1] != 0) {
-            ((Releasable *)lbl_8034EEB8[1])->release(1);
+    if (gOverlayManager[1] != 0) {           /* table+0x04 */
+        if (gOverlayManager[1] != 0) {
+            ((Releasable *)gOverlayManager[1])->release(1);
         }
-        lbl_8034EEB8[1] = 0;
+        gOverlayManager[1] = 0;
     }
 
     manager = lbl_8055D344;               /* manager installed over table+0x5C */
     if (manager != 0) {
         ((InstalledManager *)manager)->v2();
     } else {
-        manager = *(void **)((u8 *)lbl_8034EEB8 + 0x5C);
+        manager = *(void **)((u8 *)gOverlayManager + 0x5C);
         if (manager != 0) {
             ((Releasable *)manager)->release(1);
         }
     }
 
-    manager = *(void **)((u8 *)lbl_8034EEB8 + 0x54);
+    manager = *(void **)((u8 *)gOverlayManager + 0x54);
     if (manager != 0) {
         ((Releasable *)manager)->release(1);
     }
 
-    manager = *(void **)((u8 *)lbl_8034EEB8 + 0x50);
+    manager = *(void **)((u8 *)gOverlayManager + 0x50);
     if (manager != 0 && manager != 0) {
         ((Releasable *)manager)->release(1);
     }
 
-    manager = *(void **)((u8 *)lbl_8034EEB8 + 0x58);
+    manager = *(void **)((u8 *)gOverlayManager + 0x58);
     if (manager != 0) {
         ((Releasable *)manager)->release(1);
     }
 
-    if (lbl_8034EEB8[2] != 0) {           /* table+0x08 */
-        if (lbl_8034EEB8[2] != 0) {
-            ((Releasable *)lbl_8034EEB8[2])->release(1);
+    if (gOverlayManager[2] != 0) {           /* table+0x08 */
+        if (gOverlayManager[2] != 0) {
+            ((Releasable *)gOverlayManager[2])->release(1);
         }
-        lbl_8034EEB8[2] = 0;
+        gOverlayManager[2] = 0;
     }
 
-    manager = *(void **)((u8 *)lbl_8034EEB8 + 0x60);
+    manager = *(void **)((u8 *)gOverlayManager + 0x60);
     if (manager != 0 && manager != 0) {
         ((Releasable *)manager)->release(1);
     }
 
-    memset(lbl_8034EEB8, 0, 0x64);        /* the whole table is empty now */
+    memset(gOverlayManager, 0, 0x64);        /* the whole table is empty now */
     releaseMixerVolumeHandle(&dashboardVolumeHandle);           /* the subsystems startupGameManagers started */
     shutdownUiModule();
     shutdownDashSoundPlayer();
@@ -1529,7 +1529,7 @@ extern "C" void resetHudOverlays(void) {
     if (OVERLAY_MGR->preRace != 0) {
         ((Overlay *)OVERLAY_MGR->preRace)->init();
     }
-    entryCursor = (u8 *)lbl_8034EEB8;
+    entryCursor = (u8 *)gOverlayManager;
     playerIndex = 0;
     noActiveOverlay = 0;
     while (playerIndex < SESSION->playerCount) {
@@ -1648,12 +1648,12 @@ extern "C" void updateSessionCarInfo(void) {
     DrawList_resetAlpha();
 }
 #pragma cplusplus reset
-/* Ensures the object at lbl_8034EEB8+0x5C is in state 3 with an associated value, sets its mode (p[4]) from arg0 (0..2), then dispatches and updates. */
-/* Per-frame selection-menu overlay: activates the HUD overlay object at lbl_8034EEB8+0x5C (state 3, recording its start tick), stores the selected mode (0..2), then draws and flushes it. */ void updateSelectionOverlay(s32 mode) {
+/* Ensures the object at gOverlayManager+0x5C is in state 3 with an associated value, sets its mode (p[4]) from arg0 (0..2), then dispatches and updates. */
+/* Per-frame selection-menu overlay: activates the HUD overlay object at gOverlayManager+0x5C (state 3, recording its start tick), stores the selected mode (0..2), then draws and flushes it. */ void updateSelectionOverlay(s32 mode) {
     s32 *overlay;
     s32 startTick;
     updateHudFrameDelta();
-    overlay = (s32 *)*(u32 *)((u8 *)lbl_8034EEB8 + 0x5C);
+    overlay = (s32 *)*(u32 *)((u8 *)gOverlayManager + 0x5C);
     if (overlay[2] != 3) {
         overlay[2] = 3;
         if (isSceneActive() != 0) {
@@ -1744,7 +1744,7 @@ extern s32 handleGlobalKeyInput(void);
         virtual void v9();
         virtual s32 Handle(s32 playerIndex, s32 param, s32 context);
     };
-    s32 *entry = (s32 *)&lbl_8034EEB8;
+    s32 *entry = (s32 *)&gOverlayManager;
     entry += playerIndex * 4;
     OverlayHandler *handler = (OverlayHandler *)entry[4];
 
@@ -1757,11 +1757,11 @@ extern s32 handleGlobalKeyInput(void);
 #pragma cplusplus off
 /* Returns 1 if the active overlay for the given player is not the closure, post-race, or results overlay. */
 /* Returns 1 if the player's active HUD overlay is neither the closure, post-race, nor results overlay. */ s32 isGameplayOverlayActive(s32 playerIndex) {
-    u32 activeOverlay = *(u32 *)((u8 *)&lbl_8034EEB8 + playerIndex * 0x10 + 0x10);
+    u32 activeOverlay = *(u32 *)((u8 *)&gOverlayManager + playerIndex * 0x10 + 0x10);
     s32 result = 0;
-    if (activeOverlay != *(u32 *)((u8 *)&lbl_8034EEB8 + 0x58)) {
-        if (activeOverlay != *(u32 *)((u8 *)&lbl_8034EEB8 + 8)) {
-            if (activeOverlay != *(u32 *)((u8 *)&lbl_8034EEB8 + 0x5c)) {
+    if (activeOverlay != *(u32 *)((u8 *)&gOverlayManager + 0x58)) {
+        if (activeOverlay != *(u32 *)((u8 *)&gOverlayManager + 8)) {
+            if (activeOverlay != *(u32 *)((u8 *)&gOverlayManager + 0x5c)) {
                 result = 1;
             }
         }
