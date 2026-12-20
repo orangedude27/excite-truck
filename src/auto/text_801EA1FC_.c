@@ -102,7 +102,7 @@ void fn_801EA390(void) {
     clearSceneMaterialLists();
 }
 
-void setFadeColorByViewMode(void) {
+/* Set the saved fade color: opaque black when the view-mode flag at gViewSettings+4 is set, otherwise opaque light lavender (0xFFC9C9EA). */ void setFadeColorByViewMode(void) {
     /* Set the UI fill color: opaque black when the flag at gViewSettings+4 is set, otherwise opaque light lavender (0xFFC9C9EA). */
     if (gViewSettings[4] != 0)
         setSavedFadeColor(0xFF000000);
