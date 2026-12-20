@@ -1272,7 +1272,7 @@ void clearTrackMusicRequest(void) {
 
 #pragma push
 #pragma dont_inline on
-void fn_802EC1C0(float volume) {
+void setMasterSoundVolume(float volume) {
     /* Store the master sound volume in lbl_8055D270. If sound/music is already
        enabled (gSoundEnabled), re-run the enable helper so the new volume takes effect. */
     lbl_8055D270 = volume;

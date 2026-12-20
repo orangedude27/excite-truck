@@ -69,7 +69,7 @@ extern void *getContestSlotEntry(long);
 extern void Abend_Log(const char *, ...);
 extern void requestMp3Abort(void);
 extern float lbl_80563400;
-extern void fn_802EC1C0();
+extern void setMasterSoundVolume();
 extern void waitForMp3Abort();
 extern long clearTrackMusicRequest();
 extern long getTrackMusicSongCount(void);
@@ -761,7 +761,7 @@ void fn_802103B8(void) {
  * and mark all three song slots unloaded. */
 extern "C" void trackMusicShutdown(void) {
     class ReleaseableObject { public: virtual void release(long); };
-    ((void (*)(float))fn_802EC1C0)(0.0f);
+    ((void (*)(float))setMasterSoundVolume)(0.0f);
     clearTrackMusicRequest();
     waitForMp3Abort();
     if (gTrackMusicResource != 0) {
@@ -815,11 +815,11 @@ long hasNoSelectedTrackMusicSong(void) {
 }
 
  
-/* Tail-call thunk: set the master sound volume (branches to fn_802EC1C0), which
+/* Tail-call thunk: set the master sound volume (branches to setMasterSoundVolume), which
  * stores it and re-applies it if sound is already enabled. Used by pre-race music
  * (fn_8020C140) to set/fade the volume. */
 void fn_80210510(float volume) {
-    ((void (*)(float))fn_802EC1C0)(volume);
+    ((void (*)(float))setMasterSoundVolume)(volume);
 }
 
 /* Clear the current player's track-music buffer and stamp its 64 slot states to
