@@ -3049,7 +3049,7 @@ BOOL fn_80164868(void) {
 }
 
 /* Reads float element 'index' from the array at offset 0x14 of 'base' into *out; returns 1 on success. */
-s32 fn_80164894(s32 base, void *out, s32 index) {
+s32 getFloatParam(s32 base, void *out, s32 index) {
     *(float *)out = *(float *)(0x14 + base + (index << 2));
     return 1;
 }
