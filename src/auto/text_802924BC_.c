@@ -5,7 +5,7 @@ extern void *sStaticDtorNode;
 extern int sStaticDtorNodeState;
 extern void fn_8000D838(void *);
 /* Register the static-destructor record at sStaticDtorNode and set its trailing word to 0xffff0000. */
-void initStaticDtorNode(void)
+/* .ctors entry: register the static-destructor record at sStaticDtorNode and set its trailing state word to 0xffff0000. */ void initStaticDtorNode(void)
 {
     fn_8000D838(&sStaticDtorNode);
     sStaticDtorNodeState = 0xffff0000;
