@@ -2658,7 +2658,7 @@ extern "C" s32 VFiPFAPI_ParseOpenModeString(char *modeString) {
 #pragma dont_inline on
 /* Branchless status mask: 0 when status is zero, -1 (all bits set) for any
  * nonzero value.  Callers fold VF driver/status results into this 0/-1 mask. */
-extern "C" s32 vfStatusToMask(s32 status) {
+/* Branchless status mask: -1 (all bits) for a nonzero status, 0 when status is zero. */ extern "C" s32 vfStatusToMask(s32 status) {
     return (-status | status) >> 31;
 }
 #pragma dont_inline reset
