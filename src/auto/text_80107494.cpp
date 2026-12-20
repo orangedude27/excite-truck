@@ -211,7 +211,7 @@ extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl_80107668(nw4hbm::ut::IOStream* s
 
 /* Address of the leaf (end) of the registered-object pointer chain
  * (lbl_8055DE98 -> lbl_8055DEA0 -> this global): the unit's static initializer
- * fn_801072C4 points the chain node lbl_8055DEA0 at it and fn_801076C4 clears
+ * fn_801072C4 points the chain node lbl_8055DEA0 at it and clearObjectChainLeaf clears
  * it back to null, so callers take its address to link or unlink the last
  * entry. */
 extern "C" u32 *fn_801076BC(void) {
