@@ -1602,7 +1602,7 @@ found:
 }
 #pragma pop
 /* Construction callback for fn_8002F53C's pool: zero each element's first two words (its list links). */
-extern "C" void ctorDronePathElement(void* element) {
+/* Construction callback for the drone-path pool: zero each element's first two words (its list links). */ extern "C" void ctorDronePathElement(void* element) {
     *(int*)element = 0;
     *((int*)element + 1) = 0;
 }
