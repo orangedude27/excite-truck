@@ -38,7 +38,7 @@ typedef unsigned int u32;
 extern int sscanf(const char *, const char *, ...);
 extern float s_waterSurfaceY;
 extern float sWaterSurfaceHeight;
-extern int sWaterColorShallow, sWaterColorDeep, sWaterColorFog, lbl_8055FAF0;
+extern int sWaterColorShallow, sWaterColorDeep, sWaterColorFog, sWaterColorSurface;
 extern float sWaveRateBase;
 extern char lbl_8034ACA0[];
 #pragma small_data on
@@ -113,7 +113,7 @@ extern "C" void loadWaterSettings(void) {
     sWaterColorShallow = 0xE0005030;
     sWaterColorDeep = 0xE0FFFFFF;
     sWaterColorFog = 0x202040;
-    lbl_8055FAF0 = 0xE0001040;
+    sWaterColorSurface = 0xE0001040;
     resource = (Resource *)((void *(*)(char *))getValueFile)(strings + 0x2C);
     if (resource != 0) {
         if (resource->hasStyle(strings + 0x38) != 0)
@@ -125,8 +125,8 @@ extern "C" void loadWaterSettings(void) {
             sWaterColorShallow = parseColorOrDefault(style->setProperty(strings + 0x54, (const char *)&lbl_8055CF80), sWaterColorShallow);
             sWaterColorDeep = parseColorOrDefault(style->setProperty(strings + 0x68, (const char *)&lbl_8055CF80), sWaterColorDeep);
             sWaterColorFog = parseColorOrDefault(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), sWaterColorFog);
-            lbl_8055FAF0 = parseColorOrDefault(style->setProperty(strings + 0x90, (const char *)&lbl_8055CF80), lbl_8055FAF0);
-            Abend_Log(strings + 0xA4, sWaterColorShallow, sWaterColorDeep, sWaterColorFog, lbl_8055FAF0);
+            sWaterColorSurface = parseColorOrDefault(style->setProperty(strings + 0x90, (const char *)&lbl_8055CF80), sWaterColorSurface);
+            Abend_Log(strings + 0xA4, sWaterColorShallow, sWaterColorDeep, sWaterColorFog, sWaterColorSurface);
         }
         releaseValueFile(resource);
     }
@@ -1370,7 +1370,7 @@ extern void fn_802C03F0(void *arg0)
     q[2] += s[77] * ((i & 2) ? lbl_80564E24 : lbl_80564D90);
     q[5] = lbl_80564D90;
     q[4] = lbl_80564D90;
-    *((int *) (&q[3])) = lbl_8055FAF0;
+    *((int *) (&q[3])) = sWaterColorSurface;
     i++;
     q += 6;
   }
