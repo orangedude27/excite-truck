@@ -5391,7 +5391,7 @@ void btu_task_msg_handler(void) {
     extern void btm_rmt_name_request_timeout(void);         /* remote name request timed out */
     extern void fn_8007AD38(void);         /* timer type 8: nothing to do */
     extern void rfcProcessTimeout(void *);       /* RFCOMM MFC / port timeout */
-    extern void fn_8007141C(void);         /* bta_sys_timer_update() */
+    extern void btaSysTimerTask(void);         /* bta_sys_timer_update() */
     extern void sdp_conn_timeout(tCONN_CB *);
 
     OSGetTime();
@@ -5524,7 +5524,7 @@ void btu_task_msg_handler(void) {
 
         if (events & TIMER_1_EVT_MASK) {
             events &= ~TIMER_1_EVT_MASK;
-            fn_8007141C();                 /* bta_sys_timer_update() */
+            btaSysTimerTask();                 /* bta_sys_timer_update() */
         }
 
         if (events & EVENT_MASK(APPL_EVT_7)) {
@@ -5671,7 +5671,7 @@ void bta_sys_event(BT_HDR *msg) {
         GKI_freebuf(msg);
 }
 
-void fn_8007141C(void) {
+void btaSysTimerTask(void) {
     /* BTA system timer tick: advance the protocol timer queue unless system timers are disabled. */
     #define timersDisabled sBtaSys[0x7C] /* tBTA_SYS_CB.timers_disabled */
     #define sPtimCb sBtaSys + 0x68 /* &tBTA_SYS_CB.ptim_cb */
