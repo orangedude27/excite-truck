@@ -1405,7 +1405,7 @@ void* getCurrentModeObject(void) {
 }
 
 extern void *lbl_8055E458;
-void* fn_80179300(void) {
+void* getSceneFrameCount(void) {
     /* lbl_8055E458 counts frames since the scene was reset (cleared by
      * fn_80179320, advanced each tick by fn_80177F40); callers gate a
      * 40-frame startup grace period on it. */

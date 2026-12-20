@@ -228,7 +228,7 @@ extern f32 floatMax(f32, f32);
 extern f32 floatMin(f32, f32);
 extern f32 lerpFloat(f32, f32, f32);
 extern f32 clampFloat(f32, f32, f32);
-extern s32 fn_80179300(void);
+extern s32 getSceneFrameCount(void);
 extern void updateRumbleParameters(void *);
 float absFloat(float);
 extern void fn_8017F718(void *);
@@ -409,7 +409,7 @@ void updateDriverControls(f32 dt) {
 #define PollInput         updatePointerState
 #define ControllerType    RjoyGetControllerType   /* rjoy stub: always reports 3 */
 #define ReadController    copyPadStateRecord   /* snapshot of one controller's status */
-#define SceneFrames       fn_80179300
+#define SceneFrames       getSceneFrameCount
 #define UpdateDriverSound updateRumbleParameters
 #define ResetDriverLevels fn_8017F718
 #define GetStackHead      __AXGetStackHead_80137CFC
@@ -1279,7 +1279,7 @@ void physDriverUpdate(f32 dt) {
             player->flag5B = isControlValuePressed(&player->slot[16]);
             player->flag58 = isControlValuePressed(&player->slot[11]) || isControlValuePressed(&player->slot[12]);
             player->flag5D = inputPressedOnce(&player->slot[2]);
-            if (fn_80179300() < 40) {
+            if (getSceneFrameCount() < 40) {
                 player->flag58 = 0;
             }
             player->flag68 = isControlValuePressed(&player->slot[17]);
