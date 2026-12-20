@@ -1983,7 +1983,6 @@ __declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s32 *arg5) {
     extern s32 VFiPFSTR_StrCmp(void *, s32);
-    extern s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *, void *);
     extern s32 VFiPFENT_loadEntryNumericFieldsFromBuf(void *, void *);
     extern u8 VFiPFENT_CalcCheckSum(u8 *);
     extern s32 VFiPFENT_ITER_IsAtLogicalEnd(void *);
