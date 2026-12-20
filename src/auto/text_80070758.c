@@ -5615,7 +5615,7 @@ extern void (*lbl_803C0AD8_callback)(void);
 /* Register the BTA DM compression callback in slot +0x88 of the system control block. */ void btaDmRegisterCompressCallback(s32 callback) { *(s32 *)(sBtaSys + 0x88) = callback; }
 
 /* Register the BTA system callback stored at offset 0x84 of the system control block. */
-void setBtaPmCallback(s32 callback) {
+/* Register the power-management callback in the BTA system block's slot at +0x84 (bta_dm_pm_cback). */ void setBtaPmCallback(s32 callback) {
     #define sBtaSysCb sBtaSys
     *(s32 *)(sBtaSysCb + 0x84) = callback;
     #undef sBtaSysCb
