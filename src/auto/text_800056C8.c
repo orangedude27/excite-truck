@@ -2041,11 +2041,13 @@ void *fn_80007BB0(void) {
     #undef s_resultsOverlayName
 }
 
-/* When the session's startup object has flag 0x200 set, dispatch the HUD event with the session word at +0x1C. */
+/* If the scene-state object's flag 0x200 is set, hand the session's current
+ * player index to the arena event master (via fn_801B84C0's f18 vtable slot). */
 void sendArenaEventForCurrentPlayer(void) {
-    void **session = (void **)lbl_8055D350;
-    if ((*(u32 *)((u8 *)session[2] + 4) & 0x200) == 0) return;
-    fn_801B84C0(*(void **)((u8 *)session + 0x1C));
+    SessionState *session = SESSION;
+
+    if ((*(u32 *)((u8 *)session->field08 + 4) & 0x200) == 0) return;
+    fn_801B84C0((void *)(u32)session->currentPlayer);
 }
 
 extern u8 lbl_802FB630[];
