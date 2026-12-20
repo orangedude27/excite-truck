@@ -310,7 +310,7 @@ void beginRaceScene(long sceneData) {
     mrModelClearNameOverrides();
     releaseTrackGrf();
     teardownTransientWorldSystems();
-    if ((unsigned char)sceneOwnedElsewhere == 0) {
+    if ((unsigned char)gSceneOwnedElsewhere == 0) {
         fn_8000D7F4(sceneData);
     }
     fn_80136768();
