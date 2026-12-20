@@ -1511,7 +1511,7 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
 #pragma cplusplus reset
 #pragma pop
 
-void rotateVector2D90(void *vec) {
+/* Rotate a 2D float vector 90 degrees in place: (x, y) becomes (y, -x). */ void rotateVector2D90(void *vec) {
     /* Rotate a 2D float vector 90 degrees in place: (x, y) becomes (y, -x). */
     float x = *(float *)vec;
     float y = *((float *)vec + 1);
