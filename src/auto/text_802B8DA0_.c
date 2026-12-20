@@ -789,10 +789,10 @@ s32 fn_802B9ACC(void *node) { return ((s32 *)node)[2]; }
 
 /* Zeroes the three 32-bit fields of a record; used as the clear callback when
  * allocating the game manager's 0x10-byte records. */
-void clearRenderEntryRecord(void *record) {
-    ((int *)record)[0] = 0;
-    ((int *)record)[2] = 0;
-    ((int *)record)[1] = 0;
+/* Element constructor for the record manager's 0x10-byte Record entries: zeroes the record's three 32-bit header words. */ void clearRenderEntryRecord(void *container) {
+    ((int *)container)[0] = 0;
+    ((int *)container)[2] = 0;
+    ((int *)container)[1] = 0;
 }
 
 /* Zeroes the two 32-bit fields of an 8-byte grid cell; used as the clear callback for the spatial grid. */
