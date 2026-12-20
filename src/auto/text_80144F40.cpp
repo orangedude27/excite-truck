@@ -3,7 +3,7 @@
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *getQuietValueFile(s32);
 extern "C" void copyStringBounded(u8 *, const s8 *, s32);
-extern "C" void fn_80146C08(void *, s32);
+extern "C" void initAdapterSubobject(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
@@ -15,7 +15,7 @@ extern "C" u8 legacyTextCoords;
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *getQuietValueFile(s32);
 extern "C" void copyStringBounded(u8 *, const s8 *, s32);
-extern "C" void fn_80146C08(void *, s32);
+extern "C" void initAdapterSubobject(void *, s32);
 extern "C" void fn_80146C1C(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
@@ -944,7 +944,7 @@ extern "C" void OVEditRemoveLayout(void *layoutPtr) {
     if (object != 0) {
         fn_80146C1C((void **)object);
         *(void **)object = &sOverlayLayoutVtable;
-        fn_80146C08(object + 0x40, (s32)object);
+        initAdapterSubobject(object + 0x40, (s32)object);
         *(s32 *)(object + 0x2C) = 0;
         {
             u8 *dst = object + 5;
@@ -1536,7 +1536,7 @@ extern "C" void drawTextEntry(void *, u32);
     }
 }
 
-extern "C" void fn_80146C08(void *obj, s32 parent) {
+extern "C" void initAdapterSubobject(void *obj, s32 parent) {
     /* Initialise this sub-object: store the owner pointer at +0x4 and install its vtable (sAdapterVtable) at +0x0. */
     *(s32 *)((u8 *)obj + 4) = parent;
     *(void **)obj = (void *)&sAdapterVtable;
@@ -2434,7 +2434,7 @@ extern "C" void fn_80148244(void) {
 }
 
 /* Default answer of the adapter sub-object's virtual at slot 0x34 of vtable
-   sAdapterVtable (installed by fn_80146C08 at +0x40 of the object createSaveObject
+   sAdapterVtable (installed by initAdapterSubobject at +0x40 of the object createSaveObject
    builds).  That sub-object forwards most of its calls to its owner (kept at
    +4, see fn_80148250) and answers the rest with defaults (-1 index,
    DISABLED_ITEM_COLOR); this query has nothing to report, so it says no. */
@@ -2476,7 +2476,7 @@ extern "C" s32 fn_80148274(void) {
     return 0xC0C0C0C0;
 }
 
-/* Empty destructor of the adapter sub-object (the one fn_80146C08 installs at
+/* Empty destructor of the adapter sub-object (the one initAdapterSubobject installs at
  * +0x40 of its owner).  Its vtable sAdapterVtable replaces the base class's
  * deleting destructor (slot 0x8 of the base vtable lbl_8032D260 ->
  * freeObjectIfDestroyRequested, which frees the object when the delete flag is positive) with a
