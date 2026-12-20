@@ -152,7 +152,7 @@ extern double lbl_805650A0;
 extern float lbl_80565094, lbl_80565098;
 void fn_802DE788(void);
 void fn_802DD898(void *, float, float);
-void fn_802DEA6C();
+void restoreDefaultRenderState();
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -194,7 +194,7 @@ void fn_802DD754(void)
       *((unsigned char *) (((char *) texObj) + 0x4D)) = one;
       GXLoadTexObj(cachedBlurTexture, 0);
       entry = splitRegionTable;
-      for (j = 0; j < (*((int *) (((char *) base) + 0x90))); j++)
+      for (j = 0; j < (*((int *) (((char *) splitRegionTable) + 0x90))); j++)
       {
         ((void (*)(void *, int, float, float)) fn_802DD898)(entry, new_var, (float) (one << i), lbl_80565094);
         entry += 9;
@@ -202,7 +202,7 @@ void fn_802DD754(void)
 
     }
 
-    ((void (*)(void)) fn_802DEA6C)();
+    ((void (*)(void)) restoreDefaultRenderState)();
   }
 
 }
@@ -721,7 +721,7 @@ void gxInitRenderState(void); /* gx.c: rebuild default texcoord-gen / TEV / matr
  * clears the TEV swap mode and applies any pending blend-mode change, then
  * rebuilds the default texture-coordinate generators, TEV order/op and
  * current matrix. */
-void fn_802DEA6C(void) {
+void restoreDefaultRenderState(void) {
     GXResetTevSwapModeAndBlend();
     gxInitRenderState();
 }
