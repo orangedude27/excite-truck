@@ -397,14 +397,9 @@ void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *out
     setCameraProjection(lbl_80563610, sMillisPerSecond, lbl_80563644);
 }
 
-void finalizeRenderShutdown(void* alarm) {
-#define ShutdownRenderMode DrawList_shutdown
-#define FlushFrame         endFrameFlush
-    /* Finalize callback: shut down the current render mode, then flush the
-       pending frame. The alarm argument is unused. */
-    FlushFrame(ShutdownRenderMode(alarm));
-#undef ShutdownRenderMode
-#undef FlushFrame
+void finalizeRenderShutdown(void *alarm) {
+    /* Finalize callback: shut down the current render mode, then flush the pending frame. */
+    endFrameFlush(DrawList_shutdown(alarm));
 }
 
 /* RealName: InitDefaultViewMatrix
