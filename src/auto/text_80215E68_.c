@@ -129,19 +129,19 @@ extern char lbl_8033D768[];
 extern char lbl_8033D774[];
 #define OptionOneLabel lbl_8033D768 /* "OPTION 1" */
 #define OptionTwoLabel lbl_8033D774 /* "OPTION 2" */
-char *fn_80215F9C(void *option) {
+char *getOptionLabel(void *option) {
     /* Return "OPTION 2" when the selector flag at +0x10 is set, otherwise "OPTION 1". */
     if (*(s32 *)((u8 *)option + 0x10) != 0) return (char *)OptionTwoLabel;
     return (char *)OptionOneLabel;
 }
 
 void fn_80215FBC(void *option) {
-    /* Toggle the selector flag at +0x10 that fn_80215F9C reads to choose
+    /* Toggle the selector flag at +0x10 that getOptionLabel reads to choose
      * between "OPTION 1" and "OPTION 2". */
     *(u32 *)((u8 *)option + 0x10) ^= 1;
 }
 
-/* Toggle the option selector at +0x10: flip its low bit so fn_80215F9C reports the other label (OPTION 1 <-> OPTION 2). */
+/* Toggle the option selector at +0x10: flip its low bit so getOptionLabel reports the other label (OPTION 1 <-> OPTION 2). */
 void fn_80215FCC(void *option) {
     *(u32 *)((u8 *)option + 0x10) ^= 1;
 }
