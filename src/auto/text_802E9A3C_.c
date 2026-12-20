@@ -1344,9 +1344,9 @@ extern long Abend_Log(char *, long);
     }
 }
 #pragma pop
-void destroyMp3StreamMemory(long stream, long deleteFlag) {
+/* Deleting-destructor tail of the memory-backed MP3 stream: clear the stream-open flag when the stream is present and deleting. */ void destroyMp3StreamMemory(long streamObj, long deleteFlag) {
     /* A stream's deleting-destructor tail: clear the "stream open" flag when a stream is present and the delete flag is set. */
-    if (stream != 0 && deleteFlag > 0) {
+    if (streamObj != 0 && deleteFlag > 0) {
         mp3StreamOpen = 0;
     }
 }
