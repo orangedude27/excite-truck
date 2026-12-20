@@ -323,10 +323,10 @@ void loadSwfData(void *arg0, s32 arg1)
     }
 }
 
-void drawSw2Animation(u32 state) {
+/* Draws the SW2 animation's current frame when its SWF data is loaded (+0x14). */ void drawSw2Animation(u32 anim) {
     /* If an SWF animation is loaded (+0x14), draw its current frame (index at +0x8). */
-    if (*(u32 *)(state + 0x14) != 0) {
-        ((void (*)(u32, u32))fn_80238FCC)(state, *(u32 *)(state + 8));
+    if (*(u32 *)(anim + 0x14) != 0) {
+        ((void (*)(u32, u32))fn_80238FCC)(anim, *(u32 *)(anim + 8));
     }
 }
 
