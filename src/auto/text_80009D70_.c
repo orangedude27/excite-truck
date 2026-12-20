@@ -99,7 +99,7 @@ u32 fn_8000AC38(void);
 #pragma use_lmw_stmw off
 #pragma opt_lifetimes on
 #pragma scheduling 603
-extern "C" void buildRaceEntryList(void *arg0) {
+/* Build the race entry list at raceState+0x20: fill each entry's name/driver/vehicle fields from the car and vehicle tables, mark second-half entries as spectators when flag 0x1000 is set, and append per-vehicle "Trailer" entries when flag 0x400 is set. */ extern "C" void buildRaceEntryList(void *arg0) {
     struct Bits {
         u8 raw;
         Bits &operator=(const Bits &o) {
