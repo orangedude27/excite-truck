@@ -813,7 +813,7 @@ extern void fn_801DF93C(s32);
 extern s32 fn_801E7E34(void);
 extern s32 GetPlayerCarIndex(s32);
 extern void getSceneState(void);
-extern s32 fn_801E89C8(s32);
+extern s32 isInteriorViewEnabled(s32);
 extern s32 getRacePhase(void);
 extern s32 fn_8026B0C0(s32);
 extern s32 fn_8027AA48(void *, f32, f32);
@@ -887,7 +887,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
              * speed gauge hidden, whatever the mask asks for. */
             skipGauge = 0;
             if (session->racerIndex == GetPlayerCarIndex(session->playerIndex)) {
-                if (fn_801E89C8(session->playerIndex) != 0) {
+                if (isInteriorViewEnabled(session->playerIndex) != 0) {
                     skipGauge = 1;
                 }
             }

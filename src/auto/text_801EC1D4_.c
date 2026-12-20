@@ -47,7 +47,7 @@ void fn_80128668(void*);
 void destroyModelHandle(void);
 void drawVehiclesForPass(long, long);
 long GetPlayerCarIndex(long);
-long fn_801E89C8(long);
+long isInteriorViewEnabled(long);
 float setGlobalDrawScalar(void *, float);
 void drawVehicleInteriorView(void *);
 void fn_801ECC70(void *);
@@ -932,7 +932,7 @@ void fn_801ED694(long renderObj) {
 /* Third draw pass: when this is the active camera target and the interior view is on, draws it with the vehicle's own draw scale (saved render scale at sSavedRenderState[2] is swapped in and restored). */ void drawPlayerInteriorView(void *vehicleRender) {
     void *vehicleModel;
     if (*(long *)((char *)vehicleRender + 0x40) == GetPlayerCarIndex(-1) &&
-        fn_801E89C8(-1) != 0) {
+        isInteriorViewEnabled(-1) != 0) {
         vehicleModel = *(void **)((char *)vehicleRender + 0x3C);
         sSavedRenderState[2] = setGlobalDrawScalar(vehicleModel, *(float *)((char *)vehicleModel + 0x2CC));
         setGlobalDrawScalar(((void *(*)(void *))drawVehicleInteriorView)(vehicleRender), sSavedRenderState[2]);
