@@ -440,7 +440,7 @@ f32 getAiBaseDistance(void) {
 }
   
 /* Report extra layout units: this build always answers 0; the config word read via getActivePhysicsCommandFlags is ignored. */
-s32 getExtraAiLayoutUnits(void) {
+/* Report extra layout units: this build always answers 0; the config word read via getActivePhysicsCommandFlags is ignored. */ s32 getExtraAiLayoutUnits(void) {
     getActivePhysicsCommandFlags();
     return 0;
 }
