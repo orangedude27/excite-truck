@@ -2937,7 +2937,7 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     return arg0;
 }
 #pragma pop
-extern "C" void constructStrmLoadCommand(void *arg0) {
+/* Constructor for a StrmPlayer::LoadCommand list node: install its vtable and clear the list link (+0x14) and status (+0x18). */ extern "C" void constructStrmLoadCommand(void *node) {
     /* Constructor for a StrmPlayer::LoadCommand list node: install its vtable
        and clear the list link (+0x14) and status (+0x18). */
     struct LoadCommand {
@@ -2947,7 +2947,7 @@ extern "C" void constructStrmLoadCommand(void *arg0) {
         u32 status;       /* +0x18 */
     };
     extern char lbl_80326AC0[]; /* StrmPlayer::LoadCommand vtable */
-    LoadCommand *cmd = (LoadCommand *)arg0;
+    LoadCommand *cmd = (LoadCommand *)node;
     cmd->link = 0;
     cmd->vtable = lbl_80326AC0;
     cmd->status = 0;
