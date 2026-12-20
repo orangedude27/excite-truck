@@ -162,7 +162,7 @@ extern void destroyUiAnimeNode(void *);
     node->next = 0;
 }
 
-void markUiAnimeFlag(int flagIndex) {
+/* Set the indexed flag byte on the uiAnimeQueueTail node if it is clear. */ void markUiAnimeFlag(int flagIndex) {
     /* Set the indexed flag byte on the current uiAnime tail node if it is clear. */
 #define sUiAnimeTail uiAnimeQueueTail
     if (((unsigned char *)sUiAnimeTail)[flagIndex] == 0) {
