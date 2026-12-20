@@ -350,10 +350,9 @@ typedef struct IndexSelector {
 }
 #pragma dont_inline off
 
-/* Return the tag at an IndexSelector's current index (element of its +0x4 array at +0xC). */
-int selectorPeekTag(void *selector) {
-    int *tags = *(int **)((char *)selector + 4);
-    return tags[*(int *)((char *)selector + 0xC)];
+/* Return the IndexSelector's tags[] element at its current index. */
+int selectorPeekTag(IndexSelector *selector) {
+    return selector->tags[selector->index];
 }
 
 /* Advance the IndexSelector's index by one, wrapping back to 0 when it reaches the count. */
