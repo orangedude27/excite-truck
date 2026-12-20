@@ -136,7 +136,7 @@ void initSplitScreenRegions(int numRegions) {
     *(unsigned char *)((char *)cachedBlurTexture + 0x4D) = 0;
 }
 
-void setSplitRegionCopyValue(int index, float value) {
+/* Store value into the +0x20 field of the index-th 0x24-byte split-region texture-copy cache entry. */ void setSplitRegionCopyValue(int index, float value) {
     /* Set the +0x20 field of the index-th 0x24-byte entry in the texture-copy cache table. */
     *(float *)((char *)splitRegionTable + (index * 0x24) + 0x20) = value;
 }
