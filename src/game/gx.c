@@ -195,7 +195,7 @@ static inline void gxXformInverse(GXXform *dst, const GXXform *src) {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055FD3C;
+extern char gGxSyncDone;
 #pragma dont_inline on
 /* Pack four byte color components (r, g, b, a) into one 32-bit RGBA word, r in the high byte (GXColor memory order). */ unsigned long gxPackRGBA(int r, int g, int b, int a) {
     /* Pack four byte color components into a 32-bit GXColor word (r in the high byte). */
@@ -320,7 +320,7 @@ extern void unregisterAIDmaCallback(void);
 /* Signal completion of the GX operation: set the flag that HomeMenu_drawUIAndFlush
    busy-waits on (cleared to 0 by gxHandleDrawSyncToken case 1). */
 void gxDrawDoneCallback(void) {
-#define sGxSyncDone lbl_8055FD3C
+#define sGxSyncDone gGxSyncDone
     sGxSyncDone = 1;
 #undef sGxSyncDone
 }
@@ -337,7 +337,7 @@ void gxDrawDoneCallback(void) {
     extern char lbl_8034BE20[];
     extern float lbl_8055D0B0, lbl_8055D0B4;
     extern unsigned int lbl_8055FD10, lbl_8055FD14;
-    extern char lbl_8055FD3C;
+    extern char gGxSyncDone;
     extern float lbl_80564F80, lbl_80564F84;
     unsigned long long currentTick;
     unsigned long long elapsedTicks;
@@ -347,7 +347,7 @@ void gxDrawDoneCallback(void) {
         currentTick = KERNEL_GetTimeUs();
         lbl_8055FD14 = (unsigned int)currentTick;
         lbl_8055FD10 = (unsigned int)(currentTick >> 32);
-        lbl_8055FD3C = 0;
+        gGxSyncDone = 0;
         break;
     case 2:
         currentTick = KERNEL_GetTimeUs();
@@ -1147,7 +1147,7 @@ int HomeMenu_drawUIAndFlush(void) {
     extern char lbl_8034C058[];
     extern void HomeMenu_setupGXForOverlay(void);
     extern int KERNEL_GetTimeMs(void);
-    #define sGxSyncDone lbl_8055FD3C
+    #define sGxSyncDone gGxSyncDone
     #define sGxTimeout lbl_8055FD38
     #define sGxBusy lbl_8055FD34
     #define sGxPendingBytes lbl_8055FD9C
