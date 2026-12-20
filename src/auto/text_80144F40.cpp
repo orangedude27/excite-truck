@@ -2410,7 +2410,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
  * file's UI class group -- the run of stubs fn_80148218 / fn_8014821C /
  * fn_80148224 / fn_80148228 / fn_8014822C that sits between the 2D-drawing
  * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
- * (fn_80148230 .. fn_80148280, vtable sAdapterVtable).  Nothing in the game's
+ * (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).  Nothing in the game's
  * code names them, so they run only through the pointer table they sit in. */
 extern "C" void fn_80148218(void) {
 }
@@ -2431,7 +2431,7 @@ extern "C" void fn_80148224(void) {
 /* No-op default implementation: the last of the four unimplemented virtual
  * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 that sit between
  * this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset) and the adapter
- * sub-object's virtuals (fn_80148230 .. fn_80148280, vtable sAdapterVtable).
+ * sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).
  * Nothing in the game's code calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
 extern "C" void fn_80148228(void) {
@@ -3004,14 +3004,14 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
 /* No-op default implementation: the last of the five unimplemented virtual
  * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 / fn_8014822C
  * that sit between this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset)
- * and the adapter sub-object's virtuals (fn_80148230 .. fn_80148280, vtable
+ * and the adapter sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable
  * sAdapterVtable).  Nothing calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
 extern "C" void fn_8014822C(void) {
 
 }
 
-extern "C" s32 fn_80148230(void) {
+extern "C" s32 getInvalidMenuItemValue(void) {
     /* Returns -1 as the invalid/no-value sentinel used by the menu-item code
        (pairing with the default-item colour helper getDisabledMenuItemColor). */
     return -1;
