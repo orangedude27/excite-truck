@@ -85,7 +85,7 @@ extern "C" int getDeitySlotCount(void);
 extern "C" int getDeitySlotForRank(int);
 extern "C" void *getDeitySlotThunk(int);
 extern "C" float fn_801B2F90(int, int);
-extern "C" u8 fn_8013BC70(float *);
+extern "C" u8 readCatchupScore(float *);
 extern "C" void fn_8013B950(void);
 extern float lbl_80561470;
 #pragma scheduling 603
@@ -131,7 +131,7 @@ void fn_8013B950(void) {
             }
         }
     }
-    if (((int (*)(float *))fn_8013BC70)(&sp8) != 0) {
+    if (((int (*)(float *))readCatchupScore)(&sp8) != 0) {
         float numerator;
         float base;
         float endpoint;
@@ -211,7 +211,7 @@ void fn_8013BAE4(int arg0) {
 
 /* Copies the stored score (record +0x0) into *outScore and returns the flag
  * byte at +0x4, which records whether that score fell below the threshold. */
-u8 fn_8013BC70(float *outScore) {
+u8 readCatchupScore(float *outScore) {
     *outScore = sCatchupStatus[0];
     return *((u8 *)sCatchupStatus + 4);
 }
