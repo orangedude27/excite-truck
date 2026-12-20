@@ -1549,7 +1549,7 @@ extern "C" s32 fn_800ED094(void *object) {
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" s32 fn_800ED0A8(s32 player) {
+extern "C" s32 isSoundSeqPlayerStarted(s32 player) {
     /* Return 1 if this sound seq player's started flag (byte +0x17) is set, else 0. */
     u8 started = ((u8 *)player)[0x17];
     s32 neg = -(s32)started;
