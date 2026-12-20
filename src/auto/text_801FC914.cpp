@@ -1727,7 +1727,7 @@ extern "C" int fn_801FF2B0(void) { return 3; }
 }
 
 /* Install a path-pool table as the global one and reset its pool count to zero. */
-extern "C" void fn_801FF354(void *poolTable) {
+extern "C" void installDronePathPoolTable(void *poolTable) {
 #define s_pathPoolTable gPathPoolTable
     s_pathPoolTable = poolTable;
     *(int *)((char *)poolTable + 0x2C0) = 0;
@@ -2033,7 +2033,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
             *(void **)manager = (void *)lbl_8033B898;
             fn_8002F53C((char *)manager + 4, (void *)fn_801FF0D4, (void *)freeSmallDroneSegment, 0x70, 0x20);
             *(int *)((char *)manager + 0xE04) = 0;
-            fn_801FF354((char *)manager + 0xE08);
+            installDronePathPoolTable((char *)manager + 0xE08);
         }
         *(void **)((char *)holder + 4) = manager;
         MlistAddDrawEntry(drawList, manager);
