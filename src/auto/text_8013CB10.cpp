@@ -4197,13 +4197,13 @@ extern "C" void fillZoneEntrySummary(u8 *self, u8 *out) {
         entryOut += 0x14;
     }
 }
-extern "C" void fn_801431F4(ZoneMaster *self) {
+extern "C" void setZoneMasterFlag26C(ZoneMaster *self) {
     /* Set the ZoneMaster's +0x26C boolean flag to true (its paired clear is fn_80143200). */
     self->f26C = 1;
 }
 
 extern "C" void fn_80143200(u8 *obj) {
-    /* Clear this object's flag byte at +0x26C (paired with fn_801431F4,
+    /* Clear this object's flag byte at +0x26C (paired with setZoneMasterFlag26C,
      * which sets the same flag). */
     *(u8 *)(obj + 0x26C) = 0;
 }
