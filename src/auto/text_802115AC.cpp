@@ -3070,7 +3070,7 @@ extern "C" s32 fn_80215C08(void *arg0) {
 }
 
 /* Set the active window's menu index from this widget's flag at +0x18: 1 when the flag is clear, 0 when set. */
-extern "C" void fn_80215C18(void *widget) {
+extern "C" void setMenuIndexFromWidgetFlag(void *widget) {
     setActiveWindowMenuIndex(*(u8 *)((char *)widget + 0x18) == 0);
 }
 
