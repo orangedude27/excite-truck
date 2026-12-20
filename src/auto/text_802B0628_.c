@@ -9,7 +9,7 @@ extern int fn_802B1B10(int *);
 extern int isTextureSlotEmpty(int *);
 extern int fn_802B1B28(int *, int);
 extern int fn_802B1B38(void *);
-extern int fn_802B1B40(int *, int);
+extern int getObjectRecordEntry(int *, int);
 extern int fn_802B1B50(int *, int);
 extern void queueBillboardPoints(void *);
 extern int fn_802B1BE4(void *);
@@ -737,7 +737,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                 bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 2);
             } else {
                 for (objEntryIndex = 0; objEntryIndex < fn_802B1B38((void *)objEntry); objEntryIndex++) {
-                    bindTextureSlotToUnit(*(int *)fn_802B1B40((int *)objEntry, objEntryIndex), objEntryIndex + 1);
+                    bindTextureSlotToUnit(*(int *)getObjectRecordEntry((int *)objEntry, objEntryIndex), objEntryIndex + 1);
                 }
                 bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 3);
             }
@@ -946,7 +946,7 @@ int fn_802B1B38(void *header) {
 }
 
 /* Address of the 16-byte object record at `index` in the table whose base pointer is stored at `basePtr`. */
-int fn_802B1B40(int *basePtr, int index) {
+int getObjectRecordEntry(int *basePtr, int index) {
     return *basePtr + (index * 0x10);
 }
 
