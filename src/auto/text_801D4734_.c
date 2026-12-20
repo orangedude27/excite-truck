@@ -1935,7 +1935,7 @@ void updateTrackEffectASE(void *effect) {
 #pragma pop
 
 /* Normalizes the object's +0x4 state/active flag: any non-zero value becomes 1. */
-void fn_801D68D0(int object) {
+void rearmActionSequenceElement(int object) {
     if (((int *)object)[1] != 0) {
         ((int *)object)[1] = 1;
     }
