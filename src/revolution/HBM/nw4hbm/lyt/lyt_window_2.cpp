@@ -428,6 +428,7 @@ void Window::DrawFrame(const math::VEC2& basePt, const Frame& frame, const Windo
 }
 
 void Window::DrawFrame4(const math::VEC2& basePt, const Frame* frames, const WindowFrameSize& frameSize, u8 alpha) {
+    // Draws a window's 4-corner frame (LT, RT, RB, LB) as four quads with per-corner materials.
     ut::Color vtxColors[4];
     detail::TexCoords texCds[1];
     math::VEC2 polPt;
