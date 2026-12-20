@@ -2469,7 +2469,7 @@ void enableDebugViewer(void) {
 
 #pragma small_data on
 /* Disable this menu renderer by clearing its active flag (counterpart of enableDebugViewer). */
-void fn_802B8C98(void) {
+void disableDebugViewer(void) {
     gDebugViewerEnabled = 0;
 }
 struct Texture802B { s32 width; s32 height; u32 *pixels; };
