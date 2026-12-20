@@ -298,8 +298,8 @@ int buildChunkSys(int effectArg, int chunkType, int modelBase, int instance, int
 extern int buildChunkSys(int, int, int, int, int, int);
 /* Creates a fresh chunk (no parent) of the requested type via the subsystem
  * dispatcher buildChunkSys, forwarding the data pointer and init parameters. */
-void createChunk(int chunkType, int chunkData, int initArg0, int initArg1) {
-    buildChunkSys(0, chunkType, chunkData, initArg0, initArg1, chunkData);
+/* Create a parentless chunk of the given type via buildChunkSys with the model base, instance and remap-texture init args. */ void createChunk(int chunkType, int modelBase, int instance, int remapTexture) {
+    buildChunkSys(0, chunkType, modelBase, instance, remapTexture, modelBase);
 }
 
 #pragma cplusplus on
