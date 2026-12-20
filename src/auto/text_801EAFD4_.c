@@ -952,7 +952,7 @@ f32 fn_801EC114(void) {
 }
 #undef gEBDefaultValue
 
-void ensureEBSceneContextLoaded(void) {
+/* Run the EB ("Simple Model") resource fallback if the scene context was never loaded. */ void ensureEBSceneContextLoaded(void) {
     // If the EB resource context was never loaded, run its fallback path.
     if (*(s32 *)&gEBSceneContext == 0) {
         loadEBResourceFallback();
