@@ -1801,10 +1801,7 @@ extern "C" void fn_802B7D4C(void) {
         return;
     }
     object = ((void *(*)(void))getCurrentMaterialSet)();
-    workspace[1] = 0;
-    state = 0;
-    workspace[2] = 16;
-    workspace[0] = (s32)&workspace[3];
+    workspace[0] = (s32)&workspace[3]; workspace[2] = 16; state = 0; workspace[1] = 0;
     getTweakers((s32)workspace, (void **)&state, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
     status = base + 0x338;
     if (*state != 0) status = lbl_8055CEB8;
@@ -2164,7 +2161,7 @@ public:
         return;
     ((Struct804BFF80 *)&gDebugInputState)->str1[0] = emptyStringByte;
 }
-s32 fn_802B8728(void) {
+s32 debugCameraValidityCheck(void) {
     /* Registered update-check callback: true while the state byte at gDebugInputState+0x34 is zero. */
     return (s8)*((u8 *)&gDebugInputState + 0x34) == 0;
 }
@@ -2175,7 +2172,7 @@ void initDebugResources(void)
 {
   gDebugHandler = (void **) (createSaveObject(lbl_8034A980) & 0xFFu);
   debugSelectedObjectIndex = 6;
- do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; gPrevCameraValidityCallback = setCameraValidityCallback((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
+ do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; gPrevCameraValidityCallback = setCameraValidityCallback((void *) debugCameraValidityCheck, &lbl_804BE7D8); } while (0);
   gDebugModelHandle = -1;
 }
 #pragma pop
