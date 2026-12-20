@@ -430,7 +430,7 @@ int constructNewArray(int, int, int, int);
 /* Iterator callback: call initCarEngineSoundThunk (the per-car carelem initializer) on the
  * 0x9C-byte "carelem" record for car index carIndex in the table at gCarStateRecords.
  * unused is the callback's context argument. */
-void initCarEngineSoundCallback(void *unused, int carIndex) {
+/* Iterator callback: initialize one car's engine sound (initCarEngineSoundThunk) on its 0x9C-byte state record in gCarStateRecords. */ void initCarEngineSoundCallback(void *context, int carIndex) {
     ((void (*)(int))initCarEngineSoundThunk)(gCarStateRecords + carIndex * 0x9C);
 }
 
