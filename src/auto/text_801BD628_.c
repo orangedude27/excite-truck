@@ -615,7 +615,7 @@ void getCornerPosition(int slot, int corner, float *out) {
     *outRecord = csRecords + slot * 0x1F0; /* csList */
 }
 
-void getCCRecordBase(int slot, int *outRecord) {
+/* Write the base address of the given slot's 0x190-byte wheel (cc) record. */ void getCCRecordBase(int slot, int *outRecord) {
     /* Write the base address of the given slot's 0x190-byte wheel (cc) record. */
     *outRecord = ccRecords + (slot * 0x190); /* ccList */
 }
