@@ -116,11 +116,11 @@ extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
 extern int setFloatOption(int, int, float);
 extern const char strTooManyCallbacks[];
-int optionsTableAllocated(void) {
+/* Return nonzero once the options table (optionsTable) has been allocated. */ int optionsTableAllocated(void) {
     /* Return nonzero once the options table (optionsTable) has been allocated. */
-    int tablePtr = optionsTable;
-    unsigned int nonzeroBits = (unsigned int)(-tablePtr) | (unsigned int)tablePtr;
-    return nonzeroBits >> 31;
+    int table = optionsTable;
+    unsigned int bits = (unsigned int)(-table) | (unsigned int)table;
+    return bits >> 31;
 }
 extern const char sUnknownOptionSectionMsg[];
 
