@@ -235,7 +235,7 @@ divide:
     goto store;
 }
 /* Indexed accessor: returns the address of the index-th entry in a 40-byte-record array. */
-int gridMenuEntryAt(int *basePtr, int index) {
+/* Indexed accessor: returns the address of the index-th entry in a 40-byte-record array. */ int gridMenuEntryAt(int *basePtr, int index) {
     return *basePtr + index * 0x28;
 }
 
