@@ -72,7 +72,7 @@ s32 getActiveWindowMenuIndex(void);
 }
 
 /* Request the controller grip-name string for the index held by this object. */
-void fn_80249578(void *gripSetting) {
+void getGripNameForSetting(void *gripSetting) {
     getGripName(*(s32 *)*(void **)((char *)gripSetting + 0x10));
 }
 
