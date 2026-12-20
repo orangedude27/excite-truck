@@ -297,7 +297,7 @@ char fn_802787F4(void) {
 #define sDemoActive  cscriptDemoActive /* 1 while the scripted replay/demo runs */
 /* Return 1 if any scripted-movie playback is active: either the captured
  * movie is playing back, or the scripted replay/demo mode is running. */
-int isCscriptMovieActive(void) {
+/* Return 1 if any scripted-movie playback is active: either the captured movie is playing back, or the scripted replay/demo mode is running. */ int isCscriptMovieActive(void) {
     return ((unsigned char)sPlayingBack != 0) || ((unsigned char)sDemoActive != 0);
 }
 
