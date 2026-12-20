@@ -25,7 +25,7 @@ extern u8 kNoLastLayoutSentinel[];
 extern "C" unsigned char gUiSoundGroups[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *lbl_8055B6B0;
-extern "C" int lbl_8055EF40;
+extern "C" int sUiMode;
 extern "C" float sFrameDeltaTime;
 extern "C" float lbl_80563434;
 extern "C" void *lbl_8055EF38;
@@ -316,7 +316,7 @@ extern "C" void fn_80211690(s32 arg0)
   const char *r25;
   initSimpleHeap();
   j = arg0;
-  lbl_8055EF40 = j;
+  sUiMode = j;
   isZero = arg0 == 0;
   notZero = isZero == 0;
   lbl_8055EF18 = getHeapRingAllocBytes(0);
@@ -623,7 +623,7 @@ extern "C" int KERNEL_GetTimeMs(void);
 extern "C" int HomeMenu_isActive(void);
 extern "C" int sLastFrameTickMs;
 extern "C" float sFrameDeltaTime;
-extern "C" int lbl_8055EF40;
+extern "C" int sUiMode;
 extern "C" float lbl_80563434;
 extern "C" float lbl_80563440;
 extern "C" float lbl_80563444;
@@ -639,7 +639,7 @@ extern "C" void shutdownUiCompletely(void) { shutdownUISubsystem(1); }
 
 extern "C" int isUiModeInactive(void) {
     /* True while the UI subsystem set up by fn_80211690 has no mode active (its mode flag is still 0). */
-    #define s_uiMode lbl_8055EF40
+    #define s_uiMode sUiMode
     return s_uiMode == 0;
     #undef s_uiMode
 }
@@ -1629,7 +1629,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     node = *(void **)((u8 *)arg1 + 0xC);
     *(void **)((u8 *)arg1 + 0x10) = NULL;
     if ((s8)((u8 *)node)[0x25] != 0) {
-        if (lbl_8055EF40 == 0) {
+        if (sUiMode == 0) {
             setCurrentCameraFromEntry((u8 *)node + 0x28, 1);
         } else {
             Abend_Log((const char *)(base + 0x694), (const char *)((u8 *)node + 0x28));
@@ -1848,7 +1848,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
         alarmReloadLastLayout(flowData, obj, requestFadeFromResultCallback);
     }
     flowResult = fn_802168F0(window);
-    if (lbl_8055EF40 != 0) fn_802E3D00();
+    if (sUiMode != 0) fn_802E3D00();
     fn_80236950();
     destroyWidgetWindow(window);
     sUiFlowResultCallback = savedResultCallback;
