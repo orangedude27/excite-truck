@@ -9884,9 +9884,10 @@ char getGamePadState(void) {
 extern char gModeExitRequest;
 char getModeExitRequest(void);
 
+/* Clear the global mode-exit request flag gModeExitRequest that getModeExitRequest
+   reads; mode loops poll it to break out and tear down, so this resets it before
+   starting a new mode. */
 void clearModeExitRequest(void) {
-    /* Clear the global mode-exit request flag read by getModeExitRequest; mode loops poll
-       it to break out and tear down, so this resets it before starting a new mode. */
     gModeExitRequest = 0;
 }
 
