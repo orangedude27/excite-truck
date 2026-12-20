@@ -29,7 +29,7 @@ static GlobalList4 sObj2 = {0};
 
 #pragma push
 #pragma scheduling 603
-void fn_802BB734(void) {
+void initGlobalRenderEntryLists(void) {
     fn_8000D838(&lbl_8055FA60);
 
     sObj1.data = sObj1.storage;
