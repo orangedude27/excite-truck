@@ -93,7 +93,7 @@ int solveMotionCrossingTime(MotionPair *motion, float *out_time, float *out_dist
         if (discriminant >= ZERO) {
             roots[0] = ((-lin) + ((float)motion_sqrt(discriminant))) / (TWO * quad);
             roots[1] = ((-lin) - ((float)motion_sqrt(discriminant))) / (TWO * quad);
-            if (opposite_signs(roots[0], roots[1]) != 0) {
+            if (oppositeSigns(roots[0], roots[1]) != 0) {
                 float hi = roots[1];
                 float lo = roots[0];
                 *out_time = (lo > hi) ? (lo) : (hi);
