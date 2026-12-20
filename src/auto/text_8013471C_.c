@@ -721,14 +721,14 @@ s32 fn_801351AC(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void dispatchAIDriverSlot10(void* obj) {
+/* C-linkage thunk: dispatch the AIDriver virtual at vtable offset 0x10 on the driver object. */ extern "C" void dispatchAIDriverSlot10(void* driver) {
     /* C-linkage adapter: dispatch virtual slot f2 (vtable offset 0x10) on obj. */
     struct VtableInterface {
         virtual void f0();
         virtual void f1();
         virtual void f2();
     };
-    ((VtableInterface*)obj)->f2();
+    ((VtableInterface*)driver)->f2();
 }
 #pragma cplusplus reset
 #pragma pop
