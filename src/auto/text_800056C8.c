@@ -811,7 +811,7 @@ extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
 #pragma scheduling on
 #pragma cplusplus off
 s32 isInterludeOverlayMessageConsumer(void) {
-    /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
+    /* InterludeOverlay's message-consumer hook (vtable slot 0x30): it never consumes a HUD message. */
     return 0;
 }
 
