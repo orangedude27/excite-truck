@@ -475,12 +475,8 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 #pragma small_data on
 /* Request a fade/transition: store the requested result and signal the fade loop to proceed. */
 void requestFade(s32 result) {
-    #define s_fadeActive sUiFadeActive
-    #define s_fadeResult lbl_8055EF74
-    s_fadeResult = result;
-    s_fadeActive = 1;
-    #undef s_fadeActive
-    #undef s_fadeResult
+    lbl_8055EF74 = result;
+    sUiFadeActive = 1;
 }
 
 /* Thunk for UIWindow_HideGroup: tail-forwards (window, groupId, fadeTime) unchanged to the hide-group implementation UIWindow_HideGroupImpl. */
