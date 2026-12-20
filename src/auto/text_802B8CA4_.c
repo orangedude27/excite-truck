@@ -48,7 +48,7 @@ __declspec(section ".sdata") extern float gTerrainRebuildInterval;
 
 #pragma push
 #pragma scheduling 603
-void fn_802B8CA4(void) {
+void initRenderGlobals(void) {
     fn_8000D838(lbl_8055F9F0);
     lbl_8055F9F8 = -65536;
     sRenderState.unk0 = 0;
