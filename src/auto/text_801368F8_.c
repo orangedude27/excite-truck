@@ -290,12 +290,12 @@ void fn_80136EA4(void *arg0, s32 arg1) {
 }
 #pragma pop
 extern void *getDeitySlotThunk(int);
-extern void fn_8013776C(void*);
+extern void recomputeProxPairDistSq(void*);
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void *getDeitySlotThunk(int);
-extern "C" void fn_8013776C(void*);
+extern "C" void recomputeProxPairDistSq(void*);
 extern "C" void refreshProxerTable(Proxer *proxer) {
     /* A car's deity slot (getDeitySlotThunk -> getDeitySlot) exposes its car object
      * through vtable slot 6; that object carries x/z at +0x60/+0x68 and vx/vz at
@@ -353,7 +353,7 @@ extern "C" void refreshProxerTable(Proxer *proxer) {
         pairCheck = (ProxPair *)((char *)proxer->pairs + pairOffset);
         pairCheck->dx = rowB->x - rowA->x;
         pairCheck->dz = rowB->z - rowA->z;
-        fn_8013776C((char *)proxer->pairs + pairOffset);
+        recomputeProxPairDistSq((char *)proxer->pairs + pairOffset);
         pairOffset += 0x2C;
         pairIndex++;
     }
@@ -409,12 +409,19 @@ extern float lbl_80561378, lbl_8056137C, lbl_80561380, lbl_80561384, lbl_8056138
 void fn_801371E0(void *arg0) {
     register float c90, c8c, c68, c88, c84, threshold, c78, radius, limit;
     register float distance, velocity, sign;
-    float dy, t, ya, yb;
+    float dy;
+    float t;
+float __repair_phase_t;
+    float ya;
+    float yb;
     register void *a, *b;
     register int offset, i, count;
     int flag;
     int stride;
-    void *pair, *base;
+    void *pair_1;
+    void *pair_2;
+void *__repair_phase_pair;
+    void *base;
     radius = F(getLeagueData(-1), 4);
     getLeagueData(-1);
     count = I(arg0, 0) * (I(arg0, 0) - 1) / 2;
@@ -425,15 +432,15 @@ void fn_801371E0(void *arg0) {
     offset = 0;
     for (; i < count; offset += 0x2c, i++) {
         stride = I(arg0, 0xc);
-        pair = (char *)I(arg0, 8) + offset;
+        pair_1 = (char *)I(arg0, 8) + offset;
         base = (void *)I(arg0, 0x10);
-        a = (char *)base + I(pair, 0xc) * stride;
-        b = (char *)base + I(pair, 0x14) * stride;
-        F(pair, 0x24) = F(b, 8) - F(a, 8);
-        F(pair, 0x28) = F(b, 0xc) - F(a, 0xc);
-        pair = (char *)I(arg0, 8) + offset;
-        F(pair, 0x1c) = F(b, 0) - F(a, 0);
-        F(pair, 0x20) = F(b, 4) - F(a, 4);
+        a = (char *)base + I(pair_1, 0xc) * stride;
+        b = (char *)base + I(pair_1, 0x14) * stride;
+        F(pair_1, 0x24) = F(b, 8) - F(a, 8);
+        F(pair_1, 0x28) = F(b, 0xc) - F(a, 0xc);
+        pair_2 = (char *)I(arg0, 8) + offset;
+        F(pair_2, 0x1c) = F(b, 0) - F(a, 0);
+        F(pair_2, 0x20) = F(b, 4) - F(a, 4);
         ya = F(a, 4);
         yb = F(b, 4);
         dy = yb - ya;
@@ -448,59 +455,59 @@ void fn_801371E0(void *arg0) {
         B((char *)I(arg0, 8) + offset, 0) = flag;
         F((char *)I(arg0, 8) + offset, 4) = c84;
         if (B(a, 0x16) & B(b, 0x16)) {
-            pair = (char *)I(arg0, 8) + offset;
-            if (!B(pair, 0)) {
+            __repair_phase_pair = (char *)I(arg0, 8) + offset;
+            if (!B(__repair_phase_pair, 0)) {
                 limit = c88 * radius;
                 if (fn_8013705C(F(a, 0xc), F(b, 0xc))) {
                     sign = F(a, 0xc) > c68 ? lbl_8056137C : sNegativeOne;
-                    if (sign * F(pair, 0x20) > c68) {
-                        B(pair, 0x10) = 0;
-                        if (sign * F(pair, 0x28) < c8c) {
-                            t = -((sign * F(pair, 0x20) - radius) / (sign * F(pair, 0x28)));
-                            if (t < c90 || sign * F(pair, 0x20) <= limit) {
-                                B(pair, 8) = 1;
-                                F(pair, 4) = t;
-                            } else B(pair, 8) = 0;
-                        } else if (sign * F(pair, 0x20) <= limit) {
-                            F(pair, 4) = c90;
-                            B(pair, 8) = 1;
-                        } else B(pair, 8) = 0;
+                    if (sign * F(__repair_phase_pair, 0x20) > c68) {
+                        B(__repair_phase_pair, 0x10) = 0;
+                        if (sign * F(__repair_phase_pair, 0x28) < c8c) {
+                            t = -((sign * F(__repair_phase_pair, 0x20) - radius) / (sign * F(__repair_phase_pair, 0x28)));
+                            if (t < c90 || sign * F(__repair_phase_pair, 0x20) <= limit) {
+                                B(__repair_phase_pair, 8) = 1;
+                                F(__repair_phase_pair, 4) = t;
+                            } else B(__repair_phase_pair, 8) = 0;
+                        } else if (sign * F(__repair_phase_pair, 0x20) <= limit) {
+                            F(__repair_phase_pair, 4) = c90;
+                            B(__repair_phase_pair, 8) = 1;
+                        } else B(__repair_phase_pair, 8) = 0;
                     } else {
-                        B(pair, 8) = 0;
-                        velocity = F(pair, 0x28);
+                        B(__repair_phase_pair, 8) = 0;
+                        velocity = F(__repair_phase_pair, 0x28);
                         if (sign * -velocity < c8c) {
-                            distance = F(pair, 0x20);
-                            t = -((radius + sign * distance) / (sign * velocity));
-                            if (t < c90 || sign * -distance <= limit) {
-                                B(pair, 0x10) = 1;
-                                F(pair, 4) = t;
-                            } else B(pair, 0x10) = 0;
-                        } else if (sign * -F(pair, 0x20) <= limit) {
-                            F(pair, 4) = c90;
-                            B(pair, 0x10) = 1;
-                        } else B(pair, 0x10) = 0;
+                            distance = F(__repair_phase_pair, 0x20);
+                            __repair_phase_t = -((radius + sign * distance) / (sign * velocity));
+                            if (__repair_phase_t < c90 || sign * -distance <= limit) {
+                                B(__repair_phase_pair, 0x10) = 1;
+                                F(__repair_phase_pair, 4) = __repair_phase_t;
+                            } else B(__repair_phase_pair, 0x10) = 0;
+                        } else if (sign * -F(__repair_phase_pair, 0x20) <= limit) {
+                            F(__repair_phase_pair, 4) = c90;
+                            B(__repair_phase_pair, 0x10) = 1;
+                        } else B(__repair_phase_pair, 0x10) = 0;
                     }
-                } else if (!fn_8013705C(F(pair, 0x28), F(pair, 0x20))) {
-                    distance = F(pair, 0x20);
-                    velocity = F(pair, 0x28);
+                } else if (!fn_8013705C(F(__repair_phase_pair, 0x28), F(__repair_phase_pair, 0x20))) {
+                    distance = F(__repair_phase_pair, 0x20);
+                    velocity = F(__repair_phase_pair, 0x28);
                     distance = (float)__fabs(distance);
                     velocity = (float)__fabs(velocity);
-                    F(pair, 4) = (distance - radius) / velocity;
-                    B(pair, 0x10) = 1;
-                    B(pair, 8) = 1;
+                    F(__repair_phase_pair, 4) = (distance - radius) / velocity;
+                    B(__repair_phase_pair, 0x10) = 1;
+                    B(__repair_phase_pair, 8) = 1;
                 } else {
-                    B(pair, 0x10) = 0;
-                    B(pair, 8) = 0;
+                    B(__repair_phase_pair, 0x10) = 0;
+                    B(__repair_phase_pair, 8) = 0;
                 }
             } else {
-                B(pair, 0x10) = 1;
-                B(pair, 8) = 1;
+                B(__repair_phase_pair, 0x10) = 1;
+                B(__repair_phase_pair, 8) = 1;
             }
         } else {
             B((char *)I(arg0, 8) + offset, 0x10) = 0;
             B((char *)I(arg0, 8) + offset, 8) = 0;
         }
-        fn_8013776C((char *)I(arg0, 8) + offset);
+        recomputeProxPairDistSq((char *)I(arg0, 8) + offset);
     }
 }
 #pragma pop
@@ -575,14 +582,12 @@ extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) 
     s32 index;
     s32 temp;
     CompareMethod *method;
-    s32 *temp2;
-    temp2 = (s32 *)(arg0 + 4);
-    *temp2 = arg3;
+    *(s32 *)(arg0 + 4) = arg3;
     length = *(s32 *)arg0;
     method = (CompareMethod *)arg2;
     start = 0;
     do {
-        index = start + 1;
+        index = start; index += 1;
         item = arg1 + index;
         end = length;
         flag = 1;
@@ -608,7 +613,7 @@ extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) 
 #pragma cplusplus reset
 #pragma pop
 /* Recompute a proximity pair's squared horizontal distance: distSq = dx*dx + dz*dz. */
-void fn_8013776C(void *arg0) {
+void recomputeProxPairDistSq(void *arg0) {
     ProxPair *pair = (ProxPair *)arg0;
     f32 dz;
     f32 dx;
