@@ -1158,7 +1158,7 @@ int appendEventRecord(int, float *, int);       /* extern */
 int getArenaCarState(float, float, float, float, float, float);      /* extern */
 int fn_8018A174(void *);                        /* extern */
 void fn_8018F76C(void *, int);                   /* extern */
-int fn_801B8610(int, int);                      /* extern */
+int forwardTwoArgsToArenaMaster(int, int);                      /* extern */
 void fn_801BF2A4(void *, int, float *, void *, void *, int, void *, float, float, float); /* extern */
 void Abend_Log(void *, int);                   /* extern */
 extern float s_floatEpsilon;
@@ -1829,7 +1829,7 @@ loop_80:
                                 }
                                 Abend_Log((char *)&lbl_80332758 + 0x6B8, M2C_FIELD(arg0, int *, 0x1EC));
                                 var_r17_2 = 1;
-                                fn_801B8610(M2C_FIELD(arg0, int *, 0x1EC), arg4);
+                                forwardTwoArgsToArenaMaster(M2C_FIELD(arg0, int *, 0x1EC), arg4);
                             }
                         }
                     } else if (temp_r0_2 >= 9) {

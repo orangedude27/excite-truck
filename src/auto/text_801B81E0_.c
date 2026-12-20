@@ -408,7 +408,7 @@ extern "C" void forwardContactToArenaMaster(void *arg0, void *arg1, void *arg2, 
     ((Dummy_801B8874 *)gArenaMaster)->d34(arg0, arg1, arg2, arg3);
 }
 #pragma scheduling on
-extern "C" void fn_801B8610(void *arg0, void *arg1) {
+extern "C" void forwardTwoArgsToArenaMaster(void *arg0, void *arg1) {
     /* Forward two arguments to the current arena master's vtable slot f36. */
     ((Dummy_801B8318 *)gArenaMaster)->f36(arg0, arg1);
 }
