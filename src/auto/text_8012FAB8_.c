@@ -603,7 +603,7 @@ done:
 extern void boundedSprintf(void *, ...);
 __declspec(section ".sdata") extern char sFmtPlainDec[];
 __declspec(section ".sdata") extern char sFmtSepPad[];
-__declspec(section ".sdata") extern char lbl_80559AEC[];
+__declspec(section ".sdata") extern char sTimeColonSep[];
 __declspec(section ".sdata") extern char lbl_80559AF0[];
 __declspec(section ".sdata") extern char lbl_80559AF4[];
 extern char lbl_8032B240[];
@@ -750,7 +750,7 @@ void formatTime(char *out, int size, int level, float seconds) {
     }
     if (level >= 1 && (mins > 0 || hasPrev)) {
         if (hasPrev)
-            boundedSprintf(minsStr, 10, sFmtSepPad, lbl_80559AEC, 2, mins);
+            boundedSprintf(minsStr, 10, sFmtSepPad, sTimeColonSep, 2, mins);
         else
             boundedSprintf(minsStr, 10, sFmtPlainDec, mins);
         time_append(buf, 100, minsStr);
@@ -758,7 +758,7 @@ void formatTime(char *out, int size, int level, float seconds) {
     }
     if (level >= 2) {
         if (hasPrev)
-            boundedSprintf(secsStr, 10, sFmtSepPad, lbl_80559AEC, 2, secs);
+            boundedSprintf(secsStr, 10, sFmtSepPad, sTimeColonSep, 2, secs);
         else
             boundedSprintf(secsStr, 10, sFmtPlainDec, secs);
         time_append(buf, 100, secsStr);
