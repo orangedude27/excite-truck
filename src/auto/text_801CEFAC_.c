@@ -54,7 +54,7 @@ void endReplayPlayback(void) {
 
 #pragma scheduling on
 /* Return nonzero while replay mode is active (replay-mode flag set). */
-int isReplayModeActive(void) {
+/* Return nonzero while replay mode is active (replay-mode flag set). */ int isReplayModeActive(void) {
     return *(unsigned char *)&sReplayMode != 0;
 }
 
