@@ -579,7 +579,7 @@ int fn_801B8804(void) { return 0; }
 }
 #pragma cplusplus on
 /* Forward to the arena-event master (gArenaMaster) via its f14 vtable slot. */
-extern "C" void drawArenaMaster(void) {
+/* Draw pass for the arena-event master (gArenaMaster): forwards to its vtable slot 0x40 (f14); called from drawWorldGeometryPass. */ extern "C" void drawArenaMaster(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f14();
 }
 #pragma cplusplus on
