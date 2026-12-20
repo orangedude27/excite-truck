@@ -870,7 +870,7 @@ void fn_801BF1B4(void) {
 
 }
 
-void fn_801BF1B8(int slot, char flag) {
+void setVehicleSlotPendingFlag(int slot, char flag) {
     /* Set the per-slot flag byte in the vehicle pool's aList (one flag per slot). */
     extern int aFlags;
     ((char *)aFlags)[slot] = flag; /* aList */

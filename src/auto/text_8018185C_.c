@@ -1084,7 +1084,7 @@ void resetCarToSavedPose(void *object) {
 
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
 extern void updateVehicleScale(void *, float), clearTrailerCarPendingFlag(void *), fn_8018B0D0(void *, int);
-extern int fn_801BF1B8(int, int), isReplayPlayback(void);
+extern int setVehicleSlotPendingFlag(int, int), isReplayPlayback(void);
 extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), clearPathUpdateFlag(void *);
 extern void *getDeitySlotThunk(int);
 extern void *memset(void *, int, unsigned long);
@@ -1233,7 +1233,7 @@ extern "C" void resetVehicleState(void *veh) {
     *(float *)(p + 0x264c) = 0.0f;
     *(float *)(p + 0x2650) = 0.0f;
     *(char *)(p + 0x26ac) = 0;
-    fn_801BF1B8(*(int *)(p + 0x1ec), 0);
+    setVehicleSlotPendingFlag(*(int *)(p + 0x1ec), 0);
     *(int *)(p + 0x26b0) = -1;
     *(float *)(p + 0x26b4) = 0.0f;
     *(float *)(p + 0x26b8) = 0.0f;
@@ -2270,7 +2270,7 @@ extern int gCarStateRecords;
 extern f32 lbl_80561CD0;
 int drawMeshWireframe(int, f32 *);
 void **getArenaMaster(void);
-int fn_801BF1B8(int, int);
+int setVehicleSlotPendingFlag(int, int);
 extern f32 lbl_80561CAC;
 #pragma dont_inline clearTrailerCarPendingFlag
 /* Clears the pending flag and notifies its handler, then resets the object's timer. */
@@ -2278,7 +2278,7 @@ void clearTrailerCarPendingFlag(void *car) {
 #define sZero lbl_80561CAC
     if (*(unsigned char *)((char *)car + 0x26AC) != 0) {
         *(unsigned char *)((char *)car + 0x26AC) = 0;
-        fn_801BF1B8(*(int *)((char *)car + 0x1EC), *(unsigned char *)((char *)car + 0x26AC));
+        setVehicleSlotPendingFlag(*(int *)((char *)car + 0x1EC), *(unsigned char *)((char *)car + 0x26AC));
     }
     *(float *)((char *)car + 0x26A8) = sZero;
 #undef sZero
