@@ -490,7 +490,7 @@ BOOL DVDLowWaitForCoverClose(DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowSetSpinupFlag(BOOL spinUp) {
+/* Record the spin-up flag for later DVD commands and report success. */ BOOL DVDLowSetSpinupFlag(BOOL spinUp) {
     spinUpValue = spinUp;
     return true;
 }
