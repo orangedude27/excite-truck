@@ -1907,7 +1907,7 @@ void fn_80181474(void *obj, float x, float y) {
 }
 
 /* Update the running minimum at +0x50 with value, always recording the latest value at +0x54. */
-void fn_80181480(void *tracker, int value) {
+void updateRunningMinimum(void *tracker, int value) {
  int minSoFar=*(int *)((char *)tracker+0x50);
  *(int *)((char *)tracker+0x54)=value;
  if(minSoFar>value) *(int *)((char *)tracker+0x50)=value;
@@ -1979,7 +1979,7 @@ int fn_801815CC(void *object) {
     return *(int *)((char *)object + 0x50);
 }
 
-/* Set the running-minimum field at +0x50 (paired with the fn_801815CC getter and fn_80181480 updater). */
+/* Set the running-minimum field at +0x50 (paired with the fn_801815CC getter and updateRunningMinimum updater). */
 void fn_801815D4(void *arg0, int minValue) {
     typedef struct { char pad[0x50]; int minValue; } MinTracker;
     ((MinTracker *)arg0)->minValue = minValue;
