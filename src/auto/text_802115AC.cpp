@@ -209,7 +209,7 @@ extern "C" void markChildWidgetDirty(void);
 extern "C" s32 getWidgetControlValue(s32, s32);
 extern "C" void fn_8022E4BC(s32);
 extern "C" void unloadLayout(s32);
-extern "C" s32 fn_80211678(u8 *);
+extern "C" s32 isDollarTagged(u8 *);
 #pragma small_data on
 extern "C" char hashNameFormat[];
 #pragma small_data off
@@ -292,7 +292,7 @@ selectSecond:
     return menuArrowArtSetB;
 }
 #pragma optimization_level reset
-extern "C" s32 fn_80211678(u8 *obj) {
+extern "C" s32 isDollarTagged(u8 *obj) {
     /* True when the object's leading byte is the 0x24 ('$') tag; callers use it to pick a handler. */
     return ((s8) *obj - 0x24) == 0;
 }
@@ -770,7 +770,7 @@ extern s32 (*sUiFlowResultCallback)(s32 *);
 
 extern "C" void fn_8022E4BC(s32);
 extern "C" void unloadLayout(s32);
-extern "C" s32 fn_80211678(u8 *);
+extern "C" s32 isDollarTagged(u8 *);
 extern "C" char hashNameFormat[4];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
@@ -815,7 +815,7 @@ extern "C" s32 fn_80212338(void) { return 0; }
         fields[4] = 0;
     }
     if ((u8 *)fields[0] != 0) {
-        if (fn_80211678((u8 *)fields[0]) == 0) {
+        if (isDollarTagged((u8 *)fields[0]) == 0) {
             releaseHandle(fields[3]);
         } else {
             destroyLayout(fields[3]);
@@ -1619,7 +1619,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     s32 flag28;
     void *out;
     if (*(void **)arg1 != NULL) {
-        if (fn_80211678((u8 *)*(void **)arg1) != 0) {
+        if (isDollarTagged((u8 *)*(void **)arg1) != 0) {
             fn_8022E4C0(arg1);
         }
         node = loadLayout(*(void **)arg1);
