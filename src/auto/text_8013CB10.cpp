@@ -843,7 +843,7 @@ extern "C" u32 findLastPathNodeAtOrBefore(u8 *group, f32 key) {
 }
 
 /* qsort-style comparator: order two entries by the float score at offset 0x18 of each. */
-extern "C" void compareRecordsByWeight(void *lhs, void *rhs) {
+/* qsort comparator: three-way compare of the float weight at offset 0x18 of each record. */ extern "C" void compareRecordsByWeight(void *lhs, void *rhs) {
     compareFloatsWithEpsilon_2(*(f32 *)((u8 *)lhs + 0x18), *(f32 *)((u8 *)rhs + 0x18));
 }
 
