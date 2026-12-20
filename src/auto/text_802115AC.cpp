@@ -2990,7 +2990,7 @@ extern "C" s32 widgetWrapperRelease(void *arg0, s32 arg1) {
     widget->vf21();
 }
 
-extern "C" void forwardWidgetPreDraw(void *wrapper) {
+/* Forward vf7 (slot 0x24, the wrapped widget's pre-draw hook) to the widget held at +0x244 of the wrapper. */ extern "C" void forwardWidgetPreDraw(void *wrapper) {
     /* Forward vf7() to the widget (VfObj) held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf7();
