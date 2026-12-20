@@ -721,7 +721,8 @@ s32 ARCClose(void) {
     return 0;
 }
 
-/* No-op stub that always reports success (zero). */
+/* "null_amaster" vtable slot +0x5C (virtual v23): status query for events without a
+ * real master; the null master has no event data, so it reports false (zero). */
 s32 nullMasterReportsFalse(void) {
     return 0;
 }
