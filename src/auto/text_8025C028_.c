@@ -38,12 +38,12 @@ extern void fn_80128668(void*);
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
    into the saved selection uiMenuIndexSave, so the companion action fn_8025C04C
    can later restore it via setActiveWindowMenuIndex. */
-void fn_8025C028(void) {
+void storeUiMenuIndex(void) {
     uiMenuIndexSave = getActiveWindowMenuIndex();
 }
 
 /* Menu action: restore the previously saved menu selection from uiMenuIndexSave
-   back into the active window via setActiveWindowMenuIndex (the inverse of fn_8025C028). */
+   back into the active window via setActiveWindowMenuIndex (the inverse of storeUiMenuIndex). */
 void fn_8025C04C(void) {
     setActiveWindowMenuIndex(uiMenuIndexSave);
 }
@@ -124,7 +124,7 @@ void fn_8025C054(void)
   menu.entries[0].id = 0;
   menu.entries[1].type = 8;
   menu.entries[1].label = &lbl_8055BABC;
-  menu.entries[1].value = (void *) fn_8025C028;
+  menu.entries[1].value = (void *) storeUiMenuIndex;
   menu.entries[1].id = 0;
   menu.entries[1].flags = 1;
   menu.entries[2].type = 0;
