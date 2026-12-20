@@ -700,7 +700,7 @@ done:
 }
 #pragma cplusplus off
 #pragma scheduling invalid_target
-void resetEmitterRecordCount(void) {
+/* Resets the emitter record allocator's live count to zero (base pointer at [0], count at [1]). */ void resetEmitterRecordCount(void) {
     /* Reset the effect-record allocator's live count (base ptr at [0], count at [1]) to zero. */
     gEffectAllocator[1] = 0;
 }
