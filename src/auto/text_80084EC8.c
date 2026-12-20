@@ -9897,7 +9897,7 @@ void btm_return_link_keys_evt(tBTM_RETURN_LINK_KEYS_EVT *result) {
     }
 }
 
-void fn_8007ABE8(void *status) {
+void dispatchDeviceStatusNotif(void *status) {
     /* Invoke btm_cb's registered notification callback with the given status. */
     void (*callback)(void *) = *(void (**)(void *))(btmControlBlock + 0x568);
     if (callback != 0)
@@ -15174,7 +15174,7 @@ complete:
     btu_hcif_hdl_command_complete(opcode, &status, 1);
 done:
     GKI_freebuf(cmdBuf);
-    fn_8007ABE8((void *)2);
+    dispatchDeviceStatusNotif((void *)2);
     btu_hcif_send_cmd(0);
 }
 
