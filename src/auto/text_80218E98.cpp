@@ -10576,7 +10576,7 @@ extern "C" s32 fn_80229F58(s32 widget) {
     return widget + 0x254;
 }
 
-extern "C" s32 queryWidgetActiveState(void *widget) {
+/* Return state 2 when this widget's active flag (+0x18) is set, otherwise 0. */ extern "C" s32 queryWidgetActiveState(void *widget) {
     /* Return state 2 when this widget is active (flag +0x18), otherwise 0. */
     volatile u8 *active = (volatile u8 *)((char *)widget + 0x18);
     s32 state = 0;
