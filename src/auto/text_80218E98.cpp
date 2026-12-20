@@ -10613,7 +10613,7 @@ extern "C" s32 fn_80229F60(void *widget) {
 extern "C" void *lbl_8033E878[];
 extern "C" void *modelViewVtable[];
 extern "C" void MRModel_ReleaseModel(s32);
-extern "C" void enableWidgetAndRunUpdate(void *widget) {
+/* Enable this UI widget (flag +0x244) and run its virtual vf17() update */ extern "C" void enableWidgetAndRunUpdate(void *widget) {
     /* Enable a UI widget (flag +0x244) and run its virtual vf17() update. */
     *(u8 *)((u8 *)widget + 0x244) = 1;
     ((VfObj *)widget)->vf17();
