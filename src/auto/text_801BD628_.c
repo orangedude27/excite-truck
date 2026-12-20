@@ -824,7 +824,7 @@ void carPostUpdate(void) {
 }
 
 /* Set the four components of a 4-component float vector. */
-void setFloatVector4(void *dst, float x, float y, float z, float w) {
+/* Store the four components x, y, z, w into a 4-component float vector at dst. */ void setFloatVector4(void *dst, float x, float y, float z, float w) {
     ((float *)dst)[0] = x;
     ((float *)dst)[1] = y;
     ((float *)dst)[2] = z;
