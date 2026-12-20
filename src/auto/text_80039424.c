@@ -3378,10 +3378,9 @@ s32 DVDCancel(void *block) {
 }
 
 /* RVL SDK DVD cbForCancelSync (dvdcancel.c): the cancel-completion callback
- * DVDCancel hands to DVDCancelAsync(DVDCancelAsyncCore).  The driver calls it once the
- * cancel has landed, waking the thread that is sleeping on __DVDThreadQueue
- * waiting for the command block to reach a terminal state. */
+ * DVDCancel hands to DVDCancelAsync(DVDCancelAsyncCore). */
 void cancelSyncDoneCallback(void) {
+    /* Cancel has landed: wake the thread sleeping on __DVDThreadQueue. */
     OSWakeupThread(__DVDThreadQueue);
 }
 
