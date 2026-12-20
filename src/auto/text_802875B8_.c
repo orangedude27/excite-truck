@@ -392,7 +392,7 @@ void startupGameSubsystems(void) {
     CarSnapshotPool_rebuild();
     updateModelGroupMovement();
     updateRaceEffectSubsystems();
-    fn_80288A20();
+    initFrameTime();
     updateTerrainTrailHandlers();
     updateEffectSystems();
     updateSkidSystem();
