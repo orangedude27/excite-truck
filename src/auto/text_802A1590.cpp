@@ -2229,7 +2229,7 @@ extern "C" void fn_802A49C8(void* plane) {
 }
 
 // Forwards the virtual v6() call to the TPlaneSub member (m_a) of the given TBlackPlane.
-extern "C" void fn_802A49F0(void* plane) {
+extern "C" void forwardTBlackPlaneSubV6(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v6();
 }
 
