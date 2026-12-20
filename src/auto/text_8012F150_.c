@@ -92,7 +92,7 @@ s32 fn_8012F2E8(s32 *value) {
     return *value;
 }
 
-void *fn_8012F2F0(s32 *table, s32 row, s32 column) {
+void *stabGetCellString(s32 *table, s32 row, s32 column) {
     /* Return the string at (row, column) in a STAB text table: text begins at +0x4C,
        the row stride is the word at +0x48, and column-relative offsets start at +0x8. */
     s32 *offsetEntry = table + column;
