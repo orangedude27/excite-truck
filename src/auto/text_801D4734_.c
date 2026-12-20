@@ -84,7 +84,7 @@ struct TimedEffect {
  * the "RingMaster_ASE" (its name comes back from fn_801D7200) and its vtable
  * is ringMasterASEVtable: +0x8 deleteRingMasterASE (delete), +0xC fn_801D707C (read
  * parameters), +0x10 releaseRingSound (free the sound), +0x14 fn_801D7200 (class
- * name), +0x18 fn_801D720C, +0x1C fn_801D8AA4.  What is known of its fields:
+ * name), +0x18 fn_801D720C, +0x1C isRingMasterLengthNegative.  What is known of its fields:
  * +0x04 state (1 once read), +0x08 the "name" string (0x1E bytes), +0x28
  * "delay", +0x2C a float kept at 0, +0x30 "length", +0x34 a flag byte and
  * +0x38 the "ringon.sfx" Sound createSoundObject made. */
@@ -4017,7 +4017,7 @@ test:
 }
 #pragma cplusplus reset
 #pragma pop
-int fn_801D8AA4(void *ringMaster) {
+int isRingMasterLengthNegative(void *ringMaster) {
     /* Return 1 if this RingMaster_ASE's "length" field (+0x30) is negative;
        f32Zero is the shared 0.0f constant. */
     extern float f32Zero;
