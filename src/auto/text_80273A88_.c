@@ -24,7 +24,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern float lbl_802FA788[];
 /* Callback table for the 32-record pool: safeDeleteObject16 (delete), scoreCameraRegion, computeCameraSlotAim. */
-extern char lbl_80347364[];
+extern char cameraSlotRecordCallbacks[];
 extern char sCameraDefs[];
 extern char cameraSlotTable[];
 extern int safeDeleteObject17(int, int);
@@ -48,7 +48,7 @@ typedef struct CamState {
 
 /* One 0x1C-byte record in the 32-element pool that fn_802739B8 allocates at
  * base+0x5780: +0x00 is a cleared state word, +0x18 points at the callback
- * table lbl_80347364. */
+ * table cameraSlotRecordCallbacks. */
 typedef struct {
     /* 0x00 */ int state;
     /* 0x04 */ char pad04[0x14];
@@ -63,7 +63,7 @@ typedef struct {
 #pragma scheduling on
 void initCameraSlotRecord(PoolRecord *record) {
     /* Per-element constructor: install the callback table and clear the state word. */
-    record->callbacks = lbl_80347364;
+    record->callbacks = cameraSlotRecordCallbacks;
     record->state = 0;
 }
 #pragma scheduling on
