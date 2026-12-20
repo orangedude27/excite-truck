@@ -890,8 +890,8 @@ extern void initRecordMgr(int *);
 extern const char lbl_803359A0[];
 extern float staticRaceBlock[];
 
+/* RecordMgr constructor: clear the object's first field (used by createRecordMgr). */
 void initRecordMgr(int *recordMgr) {
-    /* RecordMgr constructor: clear the object's first field. */
     *recordMgr = 0;
 }
 
