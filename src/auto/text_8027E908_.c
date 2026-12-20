@@ -4349,7 +4349,7 @@ extern float lbl_805641FC;
 extern void* fn_8027ED70(void);
 extern int hideActiveWindowGroup(int);
 #pragma cplusplus on
-extern "C" void forwardTBlackPlaneSubV1(void* plane) {
+/* Vtable thunk: forwards the black plane's virtual v1() to its sub-object (m_a at +4). */ extern "C" void forwardTBlackPlaneSubV1(void* plane) {
     /* Forward to virtual method v1 of the title black plane's sub-object. */
     ((ebi::title::TBlackPlane*)plane)->m_a->v1();
 }
