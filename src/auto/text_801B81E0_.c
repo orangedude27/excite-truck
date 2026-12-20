@@ -51,7 +51,7 @@ struct Dummy_801B8318 {
     virtual void f27();
     virtual void f28();
           virtual void f29(void *);
-    virtual void f30();
+    virtual int f30();
     virtual void f31();
     virtual void f32();
     virtual void f33();
