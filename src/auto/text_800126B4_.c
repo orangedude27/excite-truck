@@ -16,6 +16,7 @@ extern void createCarStateTableThunk(int *, int);
 /* CarStateInit: build the carstate table from the counted vehicle array in
  * `config`.  The first argument (the game context) is unused. */
 void setupVehicleIds(void *context, CarStateConfig *config) {
+    /* CarStateInit: build the carstate table from the counted vehicle array in `config`; the game context is unused. */
     createCarStateTableThunk(config->vehicleIds, config->vehicleCount);
 }
 
