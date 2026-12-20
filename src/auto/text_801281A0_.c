@@ -809,7 +809,7 @@ check:
 #undef STKA_SIGNATURE
 
 /* Initialize a stack allocator's bookkeeping words: base pointer, zeroed cursor, size counter, and zeroed peak counter. */
-void fn_80128ED8(void *allocator, s32 base, s32 size) {
+void initStackArena(void *allocator, s32 base, s32 size) {
     s32 *p = (s32 *)allocator;
     p[1] = base;
     p[2] = 0;
