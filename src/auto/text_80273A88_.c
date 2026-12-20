@@ -25,7 +25,7 @@ extern void PSVECNormalize(void *, void *);
 extern float lbl_802FA788[];
 /* Callback table for the 32-record pool: safeDeleteObject16 (delete), scoreCameraRegion, computeCameraSlotAim. */
 extern char lbl_80347364[];
-extern char lbl_8049A2C8[];
+extern char sCameraDefs[];
 extern char cameraSlotTable[];
 extern int safeDeleteObject17(int, int);
 extern void safeDeleteObject16(void);
@@ -74,8 +74,8 @@ void fn_80273AA4(PoolRecord *record) {
 }
 
 void fn_80273AEC(void) {
-    /* Tear down the array at lbl_8049A2C8: 200 records of 0x60 bytes each, run through the per-element deleting destructor safeDeleteObject17 (MSL runtime array_delete). */
-    __array_delete(lbl_8049A2C8, safeDeleteObject17, 0x60, 0xC8);
+    /* Tear down the array at sCameraDefs: 200 records of 0x60 bytes each, run through the per-element deleting destructor safeDeleteObject17 (MSL runtime array_delete). */
+    __array_delete(sCameraDefs, safeDeleteObject17, 0x60, 0xC8);
 }
 
 /* Deleting-destructor helper: free the object with the mode-3 ring allocator when deleteFlag is set, then return it. */ int safeDeleteObject17(int object, int deleteFlag) {

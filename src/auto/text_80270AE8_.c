@@ -538,7 +538,7 @@ extern const char lbl_8055C5A0[];
     class Item { public: virtual const char *getName(); };
     class Iterator { public: virtual void unused(); virtual Item *next(int); };
     extern char lbl_80346B00[];
-    extern char lbl_8049A2C8[];
+    extern char sCameraDefs[];
     extern char cameraRegionDefs[];
     extern const char lbl_8055C59C[4];
     extern const char lbl_8055C5A0[1];
@@ -566,7 +566,7 @@ extern const char lbl_8055C5A0[];
     fn_80277740();
     if (isResourceRegistered(rootNode) != 0) {
         iterator = (Iterator *)getValueFile(rootNode);
-        cameraTable = lbl_8049A2C8;
+        cameraTable = sCameraDefs;
         regionTable = cameraRegionDefs;
         index = 0;
         while ((node = iterator->next(index)) != 0) {
@@ -588,7 +588,7 @@ extern const char lbl_8055C5A0[];
         register int index;
         register char *cameraTable;
         iterator = (Iterator *)getValueFile(stringBase + 0x334);
-        cameraTable = lbl_8049A2C8;
+        cameraTable = sCameraDefs;
         index = 0;
         while ((node = iterator->next(index)) != 0) {
             if (stricmp(node->getName(), lbl_8055C5A0) == 0) {
