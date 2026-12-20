@@ -2501,7 +2501,7 @@ extern char sMode20Transform[];
     return pendingDelta;
 }
 #pragma pop
-void fn_8026A298(int slotIndex) {
+void queueTrackDeltaBackward(int slotIndex) {
     /* Queue a backward (-1) track-selection delta for the given player slot. */
     pendingTrackDeltas[slotIndex] = -1;
 }

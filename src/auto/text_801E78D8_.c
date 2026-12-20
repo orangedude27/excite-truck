@@ -777,7 +777,7 @@ void* getCurrentPlayerIndex(void) {
     return sCurrentPlayerIndex;
 }
 
-extern long fn_8026A298(long);
+extern long queueTrackDeltaBackward(long);
 extern long GetPlayerCarIndex(long);
 extern unsigned char *getCarRecord(long);
 extern long cameraSetWantedSubject(long, long);
@@ -787,7 +787,7 @@ extern unsigned long sSlotConfigIdCache[];
 void fn_801E85BC(long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
-    fn_8026A298(playerIndex);
+    queueTrackDeltaBackward(playerIndex);
 #undef CurrentPlayerIndex
 }
 
