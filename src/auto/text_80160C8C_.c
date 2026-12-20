@@ -1163,7 +1163,7 @@ extern "C" s32 queryContestEntryHandle(s32 placement, s32 slot, s32 startType) {
     return 0;
 }
 #pragma cplusplus off
-void fn_80161C18(void) {
+void updateContestSubTaskTipsCamera(void) {
     /* Invoke virtual slot 0x58 on the active challenge sub-task (sCurrentContestEntry), if
        any; for the level-select menu this is startTipsOverlayCamera, which sets up a view
        and starts message 0x15. */

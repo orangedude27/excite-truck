@@ -1556,7 +1556,7 @@ extern s32 getGameStateSub(void);
 extern s32 GetRacerCount(void);
 extern f32 lbl_80560194;
 extern f32 lbl_80560198;
-extern s32 fn_80161C18(void);
+extern s32 updateContestSubTaskTipsCamera(void);
 extern s32 updateResultsOverlay(void);
 extern s32 drawPopup(void);
 extern s32 drawCurrentContestSubTask(void);
@@ -1591,7 +1591,7 @@ void runSceneUpdate(void) {
     setCameraProjection(lbl_80560130, constFloat1000, fov);
 
     selectPlayerHudOverlays();
-    fn_80161C18();
+    updateContestSubTaskTipsCamera();
     if (updateResultsOverlay() != 0) goto done;
     if (drawPopup() != 0) goto done;
     if (drawCurrentContestSubTask() != 0) goto done;
