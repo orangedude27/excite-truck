@@ -1062,7 +1062,7 @@ void fn_80265584(void *obj) {
     lbl_8055C454 = *(float *)((char *)obj + 0x18);
 }
 
-extern char lbl_80346558[];
+extern char creditsObjectVtable[];
 extern float lbl_80563BF0;
 extern float lbl_8055C454;
 void fn_80265598(void *obj) {
@@ -1073,14 +1073,14 @@ void fn_80265598(void *obj) {
 #undef s_sharedTimer
 }
 
-/* Construct the current credits object: install its vtable (lbl_80346558),
+/* Construct the current credits object: install its vtable (creditsObjectVtable),
  * clear the field at 0x14, publish it as the global current object, and zero
  * the float at 0x1C. */
 void constructCreditsObject(void *obj) {
     extern void *gCreditsObject;
-    extern char lbl_80346558[];
+    extern char creditsObjectVtable[];
     extern float lbl_80563BF0;
-    void *vtable = lbl_80346558;
+    void *vtable = creditsObjectVtable;
     float initialValue = lbl_80563BF0;
     *(void **)obj = vtable;
     *(int *)((char *)obj + 0x14) = 0;
