@@ -5,7 +5,7 @@ extern unsigned char gDebugAltDrawPath;
 extern int fn_802B1AF0(void *);
 extern int getBillboardNodeData(int *, int);
 extern int getBillboardNodeCount(void *);
-extern int fn_802B1B10(int *);
+extern int getTextureSlotListHead(int *);
 extern int isTextureSlotEmpty(int *);
 extern int getPointRecordEntry(int *, int);
 extern int getObjectRecordCount(void *);
@@ -749,7 +749,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
             for (; slotIndex < 0x41; slot++, slotIndex++) {
                 if ((slotIndex & groupMask) && isTextureSlotEmpty(slot) == 0) {
                     isFirstInGroup = (((groupMask - 1) & slotIndex) == 0);
-                    for (node = (int *)fn_802B1B10(slot); node != 0; node = (int *)node[3]) {
+                    for (node = (int *)getTextureSlotListHead(slot); node != 0; node = (int *)node[3]) {
                         recordCount = getBillboardNodeCount(node);
                         if (recordCount > 0) {
                             drawLitBillboardBatch(cacheBase, cacheCount, getBillboardNodeData(node, 0), recordCount, isFirstInGroup, slotGroupIndex);
@@ -929,7 +929,7 @@ int fn_802B1AF0(void *container) {
 int getBillboardNodeCount(void *node) { return ((int *)node)[1]; }
 
 /* Return the first node of a slot's linked list (slot[0]); 0 means the slot is empty. */
-int fn_802B1B10(int *slot) { return *slot; }
+int getTextureSlotListHead(int *slot) { return *slot; }
 
 /* Return non-zero when the slot's stored handle is zero (the slot is empty). */
 /* Return non-zero when the texture slot's stored handle is zero (the slot is empty). */ int isTextureSlotEmpty(int *slot) { return *slot == 0; }
