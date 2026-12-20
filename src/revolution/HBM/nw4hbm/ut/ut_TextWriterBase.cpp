@@ -315,8 +315,8 @@ template <typename charT> int TextWriterBase<charT>::CalcLineRectImpl(Rect* pRec
     PrintContext<charT> context = {this, str, 0.0f, 0.0f, 0};
 
     const Font* font = GetFont();
-    f32 x = 0.0f;
-    bool bCharSpace = false;
+    f32 penX = 0.0f;
+    bool charSpace = false;
 
     NW4HBMAssertPointerValid_Line(font, 902);
     CharStrmReader reader = font->GetCharStrmReader();
@@ -328,19 +328,19 @@ template <typename charT> int TextWriterBase<charT>::CalcLineRectImpl(Rect* pRec
 
     reader.Set(str);
 
-    for (u16 code = reader.Next(); static_cast<const charT*>(reader.GetCurrentPos()) - str <= length;
-         code = reader.Next()) {
-        if (code < ' ') {
+    for (u16 ch = reader.Next(); static_cast<const charT*>(reader.GetCurrentPos()) - str <= length;
+         ch = reader.Next()) {
+        if (ch < ' ') {
             Operation operation;
-            Rect rect(x, 0.0f, 0.0f, 0.0f);
+            Rect rect(penX, 0.0f, 0.0f, 0.0f);
 
             context.str = static_cast<const charT*>(reader.GetCurrentPos());
             context.flags = 0;
-            context.flags |= (bCharSpace ? 0 : 1);
+            context.flags |= (charSpace ? 0 : 1);
 
-            SetCursorX(x);
+            SetCursorX(penX);
 
-            operation = mTagProcessor->CalcRect(&rect, code, &context);
+            operation = mTagProcessor->CalcRect(&rect, ch, &context);
 
             NW4HBMAssertPointerValid_Line(context.str, 936);
             reader.Set(context.str);
@@ -350,32 +350,32 @@ template <typename charT> int TextWriterBase<charT>::CalcLineRectImpl(Rect* pRec
             pRect->right = Max(pRect->right, rect.right);
             pRect->bottom = Max(pRect->bottom, rect.bottom);
 
-            x = GetCursorX();
+            penX = GetCursorX();
 
             if (operation == OPERATION_END_DRAW) {
                 return length;
             } else if (operation == OPERATION_NO_CHAR_SPACE) {
-                bCharSpace = false;
+                charSpace = false;
             } else if (operation == OPERATION_CHAR_SPACE) {
-                bCharSpace = true;
+                charSpace = true;
             } else if (operation == OPERATION_NEXT_LINE) {
                 break;
             }
         } else {
-            if (bCharSpace) {
-                x += GetCharSpace();
+            if (charSpace) {
+                penX += GetCharSpace();
             }
 
-            bCharSpace = true;
+            charSpace = true;
 
             if (IsWidthFixed()) {
-                x += GetFixedWidth();
+                penX += GetFixedWidth();
             } else {
-                x += GetFont()->GetCharWidth(code) * GetScaleH();
+                penX += GetFont()->GetCharWidth(ch) * GetScaleH();
             }
 
-            pRect->left = Min(pRect->left, x);
-            pRect->right = Max(pRect->right, x);
+            pRect->left = Min(pRect->left, penX);
+            pRect->right = Max(pRect->right, penX);
         }
     }
 
