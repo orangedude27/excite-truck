@@ -19818,7 +19818,7 @@ extern "C" void homeButtonApplyLayoutScale(u32 on) {
 }
 
 // Returns the status/setting byte at offset 0x88 of the Home Button (HBM) manager singleton.
-extern "C" u8 fn_800C6768(void) {
+extern "C" u8 homeButtonGetStatusByte(void) {
     return *(u8 *)((char *)gHomeButton + 0x88);
 }
 
