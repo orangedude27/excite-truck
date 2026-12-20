@@ -643,7 +643,7 @@ void buildTimedLapHudLine(void *obj) {
         *(f32 *)((u8 *)obj + 0x2C), lapValue, lbl_80560360);
 }
 
-/* Reverse-direction condition check for the timer/progress display: this build never runs in reverse, so it always reports false (0). */
+/* Timer/progress-display reverse-direction query: this build never runs in reverse, so it always answers false. */
 s32 isLapDisplayReversed(void) { return 0; }
 
 s32 fn_80014AE4(void)
