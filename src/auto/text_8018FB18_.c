@@ -1801,7 +1801,7 @@ extern "C" void *memset(void *, int, u32);
 }
 #pragma cplusplus off
 
-void bindSourceObject(void *self, void *source) {
+/* Bind a source object: store its pointer at +0x34 and copy its element index (+0x1EC) into +0x3C. */ void bindSourceObject(void *self, void *source) {
     /* Bind a source object: store its pointer at +0x34 and copy its element index (+0x1EC) into +0x3C. */
     *(void **)((char *)self + 0x34) = source;
     *(int *)((char *)self + 0x3C) = *(int *)((char *)source + 0x1EC);
