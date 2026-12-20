@@ -1080,7 +1080,7 @@ void fn_80160278(void) {
 }
 
 // Set both components of a 2D vector (two adjacent f32s).
-void setVector2D(void *vec, f32 x, f32 y) {
+/* Writes x and y into the two adjacent f32 components of a 2D vector. */ void setVector2D(void *vec, f32 x, f32 y) {
     *(f32 *)((u8 *)vec + 0) = x;
     *(f32 *)((u8 *)vec + 4) = y;
 }
