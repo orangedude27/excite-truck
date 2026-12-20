@@ -55,10 +55,10 @@ extern u8 lbl_80559FB8[];
 extern s32 gFrameCount;
 extern f32 sCurrentGameTime, lbl_8056163C, sOneScale;
 extern u8 sFmtInt;
-extern u8 lbl_80559F08;
+extern u8 sDashText;
 extern u8 lbl_80559F0C;
 #define sFmtInt (&sFmtInt)
-#define lbl_80559F08 (&lbl_80559F08)
+#define sDashText (&sDashText)
 #define lbl_80559F0C (&lbl_80559F0C)
 /* copy at most n chars, always terminated; macro keeps source-first evaluation order */
 #define StrCopyN80149658(d, s, cnt) do { \
@@ -619,7 +619,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     formatScoreText(self + 0x6D, 0x14, endValue);
     {
         s32 value = *(s32 *)(params + 0x1C);
-        boundedSprintf(self + 0x225, 0x14, value != 0 ? sFmtInt : lbl_80559F08, value);
+        boundedSprintf(self + 0x225, 0x14, value != 0 ? sFmtInt : sDashText, value);
     }
     {
         s32 value = getGradeRank(valueDelta);
