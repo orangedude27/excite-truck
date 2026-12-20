@@ -311,7 +311,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
 }
 #pragma pop
 
-void resetDeityRequestState(void *obj) {
+/* Reset a deity request object: clear its flag at +0x2C and restore its +0x30 field to the -1.0 default. */ void resetDeityRequestState(void *obj) {
     /* Reset this object's +0x2C flag to 0 and its +0x30 value to the -1.0 default. */
     register f32 defaultValue = sFloatNegativeOne;
     *(u8 *)((u8 *)obj + 0x2C) = 0;
