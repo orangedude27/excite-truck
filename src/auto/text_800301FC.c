@@ -1202,7 +1202,7 @@ void CircleBufferWriteBytes(void) {
 
 extern void *lbl_8055D740;
 void TRKSetCCMode(void* mode) {
-    /* Set the MetroTRK communication-channel mode global (ccMode). */
+    /* Set the MetroTRK communication-channel mode global (ccMode); 2 selects the DPL2 items. */
     lbl_8055D740 = mode;
 }
 
