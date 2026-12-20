@@ -1688,7 +1688,7 @@ typedef void (*tConnOpenCb)(u8, u8, u16);
 
 void fn_8007148C(s32 p_tle);
 
-void fn_8007146C(s32 p_tle, u16 type, s32 timeout);
+void btaStartTimer(s32 p_tle, u16 type, s32 timeout);
 
 
 extern char lbl_80315088[];
@@ -2819,7 +2819,7 @@ void bta_dm_search_start(void *p_msg);
 #define bta_dm_search_cb                        lbl_803C0B98
 #define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
-#define bta_sys_start_timer                     fn_8007146C
+#define bta_sys_start_timer                     btaStartTimer
 #define bta_sys_stop_timer                      fn_8007148C
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback
 

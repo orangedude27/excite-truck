@@ -5699,7 +5699,7 @@ void fn_8007148C(s32 p_tle) {
 }
 
 /* BTA system start timer: schedule p_tle with event 'type' after 'timeout' ms on the BTA system protocol timer. */
-void fn_8007146C(s32 p_tle, u16 type, s32 timeout) {
+void btaStartTimer(s32 p_tle, u16 type, s32 timeout) {
     ptim_start_timer((tPTIM_CB *)((u8 *)&sBtaSys + 0x68), (TIMER_LIST_ENT *)p_tle, type, timeout);
 }
 
@@ -5912,7 +5912,7 @@ void bta_dm_signal_strength_timer_cback(void *timerEnt) {
     timeout = *(u16 *)(btaDmControlBlock + 0x70);
     if (timeout != 0) {
         *(void (**)(void *))(btaDmControlBlock + 0x5C) = bta_dm_signal_strength_timer_cback;
-        fn_8007146C((s32)(btaDmControlBlock + 0x54), 0, timeout * 1000);
+        btaStartTimer((s32)(btaDmControlBlock + 0x54), 0, timeout * 1000);
     }
 }
 
@@ -5991,7 +5991,7 @@ s2done:
         btaDmControlBlock[0x72] = 0;
         fn_8007148C((s32)(btaDmControlBlock + 0x74));
         *(void **)(btaDmControlBlock + 0x7C) = fn_80073464;
-        fn_8007146C((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
+        btaStartTimer((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
     }
     bdcpy(secEvent, bdAddr);
     secEvent[6] = fn_80077DD8();
@@ -6605,7 +6605,7 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
                 btaDmControlBlock[i * 0x20 + 0xB6] = 1;
                 bdAddrCopy(btaDmControlBlock + i * 0x20 + 0xB0, peer_addr);
                 *(void (**)(void *))(btaDmControlBlock + i * 0x20 + 0xA0) = bta_dm_pm_timer_cback;
-                fn_8007146C((s32)(btaDmControlBlock + i * 0x20 + 0x98), 0, timeout);
+                btaStartTimer((s32)(btaDmControlBlock + i * 0x20 + 0x98), 0, timeout);
                 return;
             }
         }
@@ -11911,13 +11911,13 @@ void bta_dm_disable(void) {
 
     if (BTM_GetNumAclLinks() == 0) {
         *(void (**)(void))(btaDmControlBlock + 0x7C) = fn_80073464;
-        fn_8007146C((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
+        btaStartTimer((s32)(btaDmControlBlock + 0x74), 0, 0x3E8);
         return;
     }
 
     btaDmControlBlock[0x72] = 1;
     *(void (**)(void))(btaDmControlBlock + 0x7C) = bta_dm_disable_timer_cback;
-    fn_8007146C((s32)(btaDmControlBlock + 0x74), 0, 0x1388);
+    btaStartTimer((s32)(btaDmControlBlock + 0x74), 0, 0x1388);
 }
 
 /* Called when BTA DM disable timer expires; tears down ACL links or reports disable complete. */
@@ -12091,7 +12091,7 @@ void bta_dm_discover(void *data) {
 
     timeout = *(u16 *)(btmControlBlock + 0x64C);
     if (timeout < 0x7530)
-        fn_8007146C((s32)(search + 0x58), 0x205, timeout + 0x64);
+        btaStartTimer((s32)(search + 0x58), 0x205, timeout + 0x64);
 
     if (BTM_ReadRemoteDeviceName(lbl_803C0B98 + 0x1A, (tBTM_CMPL_CB *)bta_dm_disc_remname_cback) != 1) {
         fn_8007148C((s32)(lbl_803C0B98 + 0x58));
@@ -12116,7 +12116,7 @@ void bta_dm_discover(void *data) {
 #define bta_dm_search_cb                        lbl_803C0B98
 #define bdcpy                                   bdAddrCopy  /* copy a BD_ADDR */
 #define bta_sys_sendmsg                         btaPostTaskMsg  /* -> BTA task */
-#define bta_sys_start_timer                     fn_8007146C
+#define bta_sys_start_timer                     btaStartTimer
 #define bta_sys_stop_timer                      fn_8007148C
 #define bta_dm_service_search_remname_cback     btaDmRmtNameNotifyCback
 
@@ -12470,7 +12470,7 @@ void bta_dm_search_result(void *p_data) {
     } else {
         lbl_803C0B98[0x79] = 1;
         *(void (**)(void))(lbl_803C0B98 + 0x48) = fn_80072524;
-        fn_8007146C((s32)(lbl_803C0B98 + 0x40), 0, 0xBB8);
+        btaStartTimer((s32)(lbl_803C0B98 + 0x40), 0, 0xBB8);
     }
 }
 
