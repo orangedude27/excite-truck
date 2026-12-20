@@ -15632,7 +15632,7 @@ void gap_conn_cb(void *param) { btm_cback(0, param); }
 
 /* GAP inquiry callback: forward the event to the BTM dispatcher on channel 1
    (inquiry events), the counterpart of gap_conn_cb's connection channel 0. */
-void gap_inq_cb(void *param) { btm_cback(1, param); }
+/* BTM channel-1 (inquiry / remote-name) event callback: pass the event straight to the BTM dispatcher; sibling gap_conn_cb handles channel 0. */ void gap_inq_cb(void *p_event) { btm_cback(1, p_event); }
 
 extern char lbl_80317558[];
 extern char lbl_8031759C[];
