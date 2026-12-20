@@ -538,10 +538,10 @@ void NWC24Data_Init_801E1028(void *data) {
 }
 
 extern void lbl_8032CE98(void);
-void initZeroVtable(void **object) {
+/* Initialize a freshly allocated object's leading vtable pointer to the zeroed initial table at lbl_8032CE98. */ void initZeroVtable(void **obj) {
     #define sInitialTable lbl_8032CE98 /* zeroed initial vtable/table installed by this ctor */
     /* Initialize the object's leading pointer to its initial (zeroed) table. */
-    *object = (void *)&sInitialTable;
+    *obj = (void *)&sInitialTable;
     #undef sInitialTable
 }
 
