@@ -342,7 +342,7 @@ struct GroupPaneDispatch_800D58C4 {
 }
 
 /* Initialize a layout detail::TexCoordAry: no entries in use and no buffer yet. */
-extern "C" void initTexCoordAry(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
+/* Initializes a detail::TexCoordAry: no entries in use, no texture-coordinate buffer. */ extern "C" void initTexCoordAry(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
     texCoords->mSize = 0;
     texCoords->mTop = 0;
     texCoords->mpTexCoord = 0;
