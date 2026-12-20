@@ -1237,7 +1237,7 @@ extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
 extern float absFloat(float);
 extern void fn_801F3198(void *);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
-extern void fn_801C0E4C(void *, void *, void *);
+extern void crossProduct(void *, void *, void *);
 extern float remapRange(float, float, float, float, float);
 extern void lerpVector3(float *, float *, float *, float);
 extern void mat33SetRotationY(void *, float);
@@ -1304,18 +1304,18 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
         fn_8001BA68(row1CrossX);
         fn_8001BA68(row1CrossZ);
         fn_8001BA68(xCrossRow1);
-        fn_801C0E4C(xCrossRow1, xAxis, (char *)arg0 + 0x90);
-        fn_801C0E4C(row1CrossX, (char *)arg0 + 0x90, xCrossRow1);
-        fn_801C0E4C(row1CrossZ, (char *)arg0 + 0x90, zAxis);
+        crossProduct(xCrossRow1, xAxis, (char *)arg0 + 0x90);
+        crossProduct(row1CrossX, (char *)arg0 + 0x90, xCrossRow1);
+        crossProduct(row1CrossZ, (char *)arg0 + 0x90, zAxis);
         alignment = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, alignment);
         lerpVector3(blended, row1CrossX, row1CrossZ, alignment);
-        fn_801C0E4C((char *)arg0 + 0x9C, blended, (char *)arg0 + 0x90);
+        crossProduct((char *)arg0 + 0x9C, blended, (char *)arg0 + 0x90);
         fn_801F3198((char *)arg0 + 0x9C);
-        fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
+        crossProduct((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
     } else {
-        fn_801C0E4C((char *)arg0 + 0x9C, xAxis, (char *)arg0 + 0x90);
+        crossProduct((char *)arg0 + 0x9C, xAxis, (char *)arg0 + 0x90);
         fn_801F3198((char *)arg0 + 0x9C);
-        fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
+        crossProduct((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
     }
     mat33SetRotationY(spin, lbl_8055F398);
     mat33Mul((char *)arg0 + 0x84, spin, (char *)arg0 + 0x84);

@@ -869,7 +869,7 @@ int fn_801C0454(void *arg0) {
     extern void setIdentityMat3(void *);
     extern void orthonormalizeBasisInPlace(void *);
     extern float fn_801C0E44(FV3 *v);
-    extern void fn_801C0E4C(void *, void *, void *);
+    extern void crossProduct(void *, void *, void *);
     extern void vec3_sub(float *, float *, float *);
     extern float lbl_805628C8;
     extern float lbl_805628F0;
@@ -926,7 +926,7 @@ int fn_801C0454(void *arg0) {
                 vec3Copy(&frame.sp100[9], &frame.pts[*(int *)((char *)arg0 + 0x21C)].x);
                 vec3_sub(&frame.sp100[0], &frame.pts[*(int *)((char *)arg0 + 0x224)].x, &frame.pts[*(int *)((char *)arg0 + 0x220)].x);
                 vec3_sub(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);
-                fn_801C0E4C(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
+                crossProduct(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
                 f31 = fn_80144CC8(lbl_805628FC);
                 if (((float (*)(void *))fn_801C0E44)(&frame.sp100[6]) > f31) {
                     orthonormalizeBasisInPlace(&frame.sp100[0]);
@@ -1090,7 +1090,7 @@ extern float lbl_805628BC;
 float fn_801C0E44(FV3 *v) { return PSVECDotProduct(v, v); }
 
 /* Compute the cross product of vectors `a` and `b` into `out`. */
-void fn_801C0E4C(void *out, void *a, void *b) {
+void crossProduct(void *out, void *a, void *b) {
     PSVECCrossProduct(a, b, out);
 }
 
