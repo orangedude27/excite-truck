@@ -43,7 +43,7 @@ extern f32 lbl_80561318;
   extern void *getContestSlotEntry(s32);
   extern s32 *getSceneState(void);
   extern u32 lbl_80559BD8;
-void fn_8013471C(void *carInfo, s32 carIndex) {
+void constructAiCarInfo(void *carInfo, s32 carIndex) {
     /* Initialize an AI::AICarInfo slot: set its car index and flag it for reset. */
     typedef struct {
         s32 carIndex;
@@ -169,7 +169,7 @@ void fn_8013477C(void *arg0) {
         if (*(s32 *)entry != 0x53) {
             slot = operatorNew(8, strings + 0x58);
             if (slot != 0) {
-                slot = ((void *(*)(void *, s32))fn_8013471C)(slot, i);
+                slot = ((void *(*)(void *, s32))constructAiCarInfo)(slot, i);
             }
             *out = slot;
         }
