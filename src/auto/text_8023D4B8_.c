@@ -823,15 +823,15 @@ test:
     fn_801A9050(out, bindingIndex);
 }
 
-extern int lbl_80341C40[];
+extern int GRIP_NAMES[];
 extern int getMaxControlBindingIndex(void);
 extern void setControlBindingEntryName();
 char *getGripName(int gripIndex) {
     /* Return the controller grip-name string registered at the given scheme index. */
-    return (char *)lbl_80341C40[gripIndex];
+    return (char *)GRIP_NAMES[gripIndex];
 }
 
-  extern s32 lbl_80341C40[];
+  extern s32 GRIP_NAMES[];
 extern s32 getMaxControlBindingIndex(void);
         extern void setControlBindingEntryName(void *);
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`. */
