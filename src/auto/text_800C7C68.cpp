@@ -3852,7 +3852,7 @@ extern "C" void fn_800D11E0(void* controller);
 extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *, s32);
 extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
 #pragma opt_tail_call on
-extern "C" void fn_800D11F0(void *spkChannel);
+extern "C" void connectRemoteSpkChannel(void *spkChannel);
 
 extern "C" void fn_800D1200(void);
 
@@ -5088,7 +5088,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
     setWpadSpeakerVolume(0x7f);
     for (cursor = (u8 *)home, i = 0; i < 4; i++) {
         ((void (*)(void *, f32))fn_800D1204)(*(void **)(cursor + 0x254), (f32)*(s32 *)((u8 *)home + 0x80) / 10.0f);
-        ((void (*)(void *))fn_800D11F0)(*(void **)(cursor + 0x254));
+        ((void (*)(void *))connectRemoteSpkChannel)(*(void **)(cursor + 0x254));
         cursor += 4;
     }
     for (i = 0; i < 10; i++) {

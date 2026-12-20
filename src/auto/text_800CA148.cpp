@@ -3855,7 +3855,7 @@ extern "C" void fn_800D11E0(void* controller);
 extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *, s32);
 extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
 #pragma opt_tail_call on
-extern "C" void fn_800D11F0(void *spkChannel);
+extern "C" void connectRemoteSpkChannel(void *spkChannel);
 
 extern "C" void fn_800D1200(void);
 
@@ -5337,7 +5337,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     DetachSound__Q34nw4r3snd11SoundHandleFv();
                     detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((void *)(*(s32 *)(self + 0x5C0) + 0xC), (void *)*(s32 *)(self + 0x5D4), (unsigned long)(i + 0x11), 0, 0, 0);
                 }
-                ((void (*)(void *))fn_800D11F0)(*(void **)(s + 0x254));
+                ((void (*)(void *))connectRemoteSpkChannel)(*(void **)(s + 0x254));
                 ((void (*)(void *))HomeButton_startRumble)(*(void **)(s + 0x254));
                 OSSetAlarmUserData(alarmA, *(void **)(s + 0x254));
                 OSCancelAlarm(alarmA);
