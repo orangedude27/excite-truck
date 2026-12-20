@@ -43,6 +43,14 @@ typedef struct TreeShadowListPool {
     int itemArray; /* 0x0C: __construct_new_array pointer (cookie at itemArray - 0x10) */
 } TreeShadowListPool;
 
+typedef struct TreeShadowListEntry {
+    volatile int unused00;
+    volatile int unused04;
+    volatile int state;
+    volatile unsigned char enabled;
+    char shadow[0x34];
+} TreeShadowListEntry;
+
 /* Pool of 0x54-byte "roadobject[]" records (global lbl_8055FA78), built by
  * buildFallbackRoadObjectList, filled by fn_802BA010 and destroyed by destroyRoadObjectPool. */
 typedef struct RoadObjectPool {
