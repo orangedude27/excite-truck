@@ -180,7 +180,7 @@ unsigned char fn_8027AF84(void *entry) {
  * contest name via isContestGradeRequirementMet: whether the contest's save record has reached
  * its passing grade. */
 unsigned char fn_8027AF8C(void *eventGoal) { return *((unsigned char *)eventGoal + 0x10); }
-/* Reset an effect entry by clearing its active/valid flag at offset 4 (Entry_reset). */
+/* Deactivate an effect entry by clearing the active/valid flag byte at offset 4. */
 void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 
 #pragma push
