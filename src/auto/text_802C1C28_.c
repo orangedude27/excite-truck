@@ -264,7 +264,7 @@ void* fn_802C21B8(void) {
     return gRoadOpacityTexHandle;
 }
 
-void reloadRoadOpacityTexture(void) {
+/* Re-save the road-opacity texture: if its descriptor is allocated, write "roadopac.tga" back out via saveSimpleTga. */ void reloadRoadOpacityTexture(void) {
     /* Reload the road-opacity texture from "roadopac.tga" if its descriptor is still allocated. */
     if (gRoadOpacityTexture != 0)
         ((int (*)(int, void *))saveSimpleTga)((int)sRoadOpacityTgaName, (void *)gRoadOpacityTexture);
