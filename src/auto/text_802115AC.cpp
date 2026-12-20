@@ -177,9 +177,9 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();     // vtable 0x24
-    virtual void vf10();    // vtable 0x28
-    virtual void vf11();    // vtable 0x2C
+    virtual void vf9();     // vtable 0x2C
+    virtual void vf10();    // vtable 0x30
+    virtual void vf11();    // vtable 0x34; the widget's show hook (sets its flag at +0x19)
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
