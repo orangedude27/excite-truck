@@ -1755,10 +1755,10 @@ int startReadyTimedEffect(int effect) {
 #pragma push
 #pragma scheduling invalid_target
 /* While active (state 2), after start delay iterate objects from getRegisteredObject
- * and apply updateCameraSoundLevel to those passing optional filter fn_80139B5C; advance
+ * and apply updateCameraSoundLevel to those passing optional filter isPointInsideBound; advance
  * to state 3 once start+duration has elapsed. */
 /* Step a timed effect cue: while RUNNING and past the frame delay, report each registered object's value (through the optional polygon filter) to the value tracker, then finish once delay+length frames elapsed. */ void updateTimedEffectCue(void *self) {
-    extern int fn_80139B5C(int, int);
+    extern int isPointInsideBound(int, int);
     extern int getRegisteredObject(int);
     extern void updateCameraSoundLevel(int, float);
     int obj;
@@ -1771,7 +1771,7 @@ int startReadyTimedEffect(int effect) {
     goto fetch;
 process:
     filterId = *(int *)((char *)self + 0x14);
-    if (filterId == 0 || fn_80139B5C(obj, filterId) != 0)
+    if (filterId == 0 || isPointInsideBound(obj, filterId) != 0)
         updateCameraSoundLevel(obj, *(float *)((char *)self + 0x10));
     index++;
 fetch:
@@ -3298,7 +3298,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
     extern int getVehicleSlotIndex(int);
     extern int getRegisteredObject(int);
     extern int getRecordPlayerCount(void);
-    extern int fn_80139B5C(int, int);
+    extern int isPointInsideBound(int, int);
     extern void *getDeitySlot(int);
     extern void *getArenaMaster(void);
     extern char lbl_80339018[];
@@ -3369,7 +3369,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
             playerSlot = 0;
             while (playerSlot < getRecordPlayerCount()) {
                 objectIndex = getVehicleSlotIndex(playerSlot);
-                insideKillBound = fn_80139B5C(getRegisteredObject(objectIndex), (int)ase->killBound);
+                insideKillBound = isPointInsideBound(getRegisteredObject(objectIndex), (int)ase->killBound);
                 if (insideKillBound != 0) {
                     deitySlot = (DeitySlot *)getDeitySlot(objectIndex);
                     racerProperty = *(int *)((char *)deitySlot->get() + 4);

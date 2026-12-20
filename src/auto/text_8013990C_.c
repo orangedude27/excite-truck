@@ -118,7 +118,7 @@ extern "C" void *readNumberedIntPairs(void *namedObject) {
 #pragma scheduling on
 /* Test whether the point whose x/y coordinates live at +0x60/+0x68 of point
  * lies inside the polygon (the crossing test itself is pointInPolygon). */
-void fn_80139B5C(void *point, int polygon) {
+void isPointInsideBound(void *point, int polygon) {
     volatile float *coords = (volatile float *)((char *)point + 0x60);
     float x = coords[0];
     float y = coords[2];
@@ -203,9 +203,9 @@ unsigned long long fn_80139C5C(const void *arg0) {
     }
     {
         union { float f; unsigned int u; } y, x;
-        float scale = lbl_80561414;
         float yd = b[1] - b[3];
         float xd = b[0] - b[2];
+        float scale = lbl_80561414;
         y.f = b[3] + scale * yd;
         x.f = b[2] + scale * xd;
         return ((unsigned long long)x.u << 32) | y.u;

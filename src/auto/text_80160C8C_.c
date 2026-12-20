@@ -1539,7 +1539,7 @@ int fn_80162260(void) {
 
 extern f64 mslSqrt(f32);
 extern f32 PSVECSquareDistance(void *, void *);
-extern s32 fn_80139B5C(void *, s32);
+extern s32 isPointInsideBound(void *, s32);
 extern void *getArenaMaster(void);
 extern f32 lbl_80561840, lbl_80561850, lbl_80561854, lbl_80561858;
 extern f32 s_floatEpsilon[];
@@ -1573,7 +1573,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
                 gate=(u8 *)*(s32 *)(mgr+0xE0)+gateOffset;
                 if (!gate[0x3C]) continue;
                 if (*(s32 *)(gate+0x34)) {
-                    if (fn_80139B5C(car,*(s32 *)(gate+0x34))) {
+                    if (isPointInsideBound(car,*(s32 *)(gate+0x34))) {
                         carGateFlags=gate+carIndex;
                         if (!carGateFlags[0x3D]) {
                             velocity[0]=*(f32 *)(car+0x118);
@@ -2004,7 +2004,7 @@ done:
                 gate = *(u8 **)(mgr + 0xE0) + gateOffset;
                 if (!gate[0x3C]) continue;
                 if (*(s32 *)(gate + 0x34)) {
-                    if (fn_80139B5C(car, *(s32 *)(gate + 0x34))) {
+                    if (isPointInsideBound(car, *(s32 *)(gate + 0x34))) {
                         gateFlags = gate + carIndex;
                         if (!gateFlags[0x3D]) {
                             velocity[0] = *(f32 *)(car + 0x118);
@@ -2462,7 +2462,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
                 gate=(u8 *)*(s32 *)(mgr+0xE0)+gateOffset;
                 if (!gate[0x3C]) continue;
                 if (*(s32 *)(gate+0x34)) {
-                    if (fn_80139B5C(car,*(s32 *)(gate+0x34))) {
+                    if (isPointInsideBound(car,*(s32 *)(gate+0x34))) {
                         carGateFlags=gate+carIndex;
                         if (!carGateFlags[0x3D]) {
                             velocity[0]=*(f32 *)(car+0x118);
