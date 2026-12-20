@@ -100,7 +100,7 @@ extern "C" void setVoicePanY(s32, f32);
 extern "C" void setVoiceSurroundPan(s32, f32);
 extern "C" void setVoiceSurroundPan2(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
-extern "C" void fn_800E5594(s32, s32);
+extern "C" void setVoiceMixParam(s32, s32);
 extern "C" void setVoiceExpress(s32);
 extern "C" void setVoiceMainSend(s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(s32, s32, f32);

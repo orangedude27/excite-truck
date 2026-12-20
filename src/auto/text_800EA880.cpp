@@ -116,7 +116,7 @@ extern "C" void setVoicePanY(s32, f32);
 extern "C" void setVoiceSurroundPan(s32, f32);
 extern "C" void setVoiceSurroundPan2(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
-extern "C" void fn_800E5594(s32, s32);
+extern "C" void setVoiceMixParam(s32, s32);
 extern "C" void setVoiceExpress(s32, f32);
 extern "C" void setVoiceMainSend(s32, f32);
 extern "C" f32 envGeneratorGetVolume(void *);

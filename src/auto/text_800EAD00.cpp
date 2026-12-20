@@ -267,7 +267,7 @@ extern "C" void setVoicePanY(s32, f32);
 extern "C" void setVoiceSurroundPan(s32, f32);
 extern "C" void setVoiceSurroundPan2(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
-extern "C" void fn_800E5594(s32, s32);
+extern "C" void setVoiceMixParam(s32, s32);
 extern "C" void setVoiceExpress(s32, f32);
 extern "C" void setVoiceMainSend(s32, f32);
 extern "C" f32 envGeneratorGetVolume(void *);
@@ -398,7 +398,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
             setVoiceSurroundPan(*(s32 *)((char *)arg0 + 0xE0), temp_f26);
             setVoiceSurroundPan2(*(s32 *)((char *)arg0 + 0xE0), temp_f25);
             setVoiceVolume(*(s32 *)((char *)arg0 + 0xE0), temp_f24);
-            fn_800E5594(*(s32 *)((char *)arg0 + 0xE0), *(s32 *)((char *)arg0 + 0x5C));
+            setVoiceMixParam(*(s32 *)((char *)arg0 + 0xE0), *(s32 *)((char *)arg0 + 0x5C));
             setVoiceExpress(*(s32 *)((char *)arg0 + 0xE0), temp_f23);
             setVoiceMainSend(*(s32 *)((char *)arg0 + 0xE0), temp_f22);
             var_r28 = &remoteOut[0];

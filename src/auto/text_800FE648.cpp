@@ -1163,7 +1163,7 @@ extern "C" void setVoicePlaybackRate(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void setVoicePanY(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
-extern "C" void fn_800E5594(s32, s32);
+extern "C" void setVoiceMixParam(s32, s32);
 extern "C" void setVoiceExpress(s32, f32);
 extern "C" void setVoiceMainSend(s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(s32, s32, f32);
@@ -1182,7 +1182,7 @@ extern "C" void applyVoiceParams(void *voiceParams) {
     setVoicePan(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x34));
     setVoicePanY(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x38));
     setVoiceVolume(*(s32 *)((u8 *)voiceParams + 0x18), lbl_80561110 + *(f32 *)((u8 *)voiceParams + 0x40));
-    fn_800E5594(*(s32 *)((u8 *)voiceParams + 0x18), *(s32 *)((u8 *)voiceParams + 0x44));
+    setVoiceMixParam(*(s32 *)((u8 *)voiceParams + 0x18), *(s32 *)((u8 *)voiceParams + 0x44));
     setVoiceExpress(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x48));
     setVoiceMainSend(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x5C));
     ptr = (u8 *)voiceParams;
