@@ -1202,15 +1202,16 @@ extern u8 sEmptyItemLabel;
 }
 
 #pragma scheduling invalid_target
-/* Initialize a debug-menu item of kind 3: store the label pointer, the data
- * value and one kind-specific word, and clear the last word (DbgMenuItem). */
-void initDbgValueMenuItem(void *item, s32 name, s32 data, s32 a) {
+/* Initialize a debug-menu item of kind 3 (editable value): store the label
+   pointer, the data value and one kind-specific word, and clear the last word
+   (see DbgMenuItem below). */
+void initDbgValueMenuItem(void *item, s32 label, s32 value, s32 extra) {
     s32 zero;
-    *(s32 *)item = name;
+    *(s32 *)item = label;
     zero = 0;
     *(s32 *)((u8 *)item + 4) = 3;
-    *(s32 *)((u8 *)item + 8) = data;
-    *(s32 *)((u8 *)item + 0xC) = a;
+    *(s32 *)((u8 *)item + 8) = value;
+    *(s32 *)((u8 *)item + 0xC) = extra;
     *(s32 *)((u8 *)item + 0x10) = zero;
 }
 #pragma scheduling on
