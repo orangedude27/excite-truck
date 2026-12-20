@@ -71,7 +71,7 @@ s32 getActiveWindowMenuIndex(void);
     return object;
 }
 
-/* Request the controller grip-name string for the index held by this object. */
+/* Request the grip-name string for the controller scheme index stored in a grip setting. */
 void getGripNameForSetting(void *gripSetting) {
     getGripName(*(s32 *)*(void **)((char *)gripSetting + 0x10));
 }
