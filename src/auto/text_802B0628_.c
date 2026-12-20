@@ -932,7 +932,7 @@ int fn_802B1B08(void *node) { return ((int *)node)[1]; }
 int fn_802B1B10(int *slot) { return *slot; }
 
 /* Return non-zero when the slot's stored handle is zero (the slot is empty). */
-int isTextureSlotEmpty(int *slot) { return *slot == 0; }
+/* Return non-zero when the texture slot's stored handle is zero (the slot is empty). */ int isTextureSlotEmpty(int *slot) { return *slot == 0; }
 
 /* Address of the 3-component (12-byte) point at `index` in the table whose base
    pointer is stored at `basePtr`. */
