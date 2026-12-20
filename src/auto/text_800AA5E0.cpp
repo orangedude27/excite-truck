@@ -157,7 +157,7 @@ extern "C" s32 VIGetTvFormat(void);
 extern "C" void VISetBlack(s32);
 extern "C" void VISetNextFrameBuffer(void *);
 extern "C" void *fn_8005AB88(void);
-extern "C" u32 fn_8005AC08(void);
+extern "C" u32 getVIRetraceCount(void);
 extern "C" u8 lbl_803038D8[];
 extern "C" u8 lbl_80303950[];
 extern "C" u8 lbl_8030398C[];
@@ -2306,11 +2306,11 @@ extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     u8 temp_r6_2;
     void *temp_r5;
     void *temp_r5_3;
-    s32 p5 = arg5;
-    void *p4 = (void *)arg4;
-    LocalEntry *p1 = (LocalEntry *)arg1;
-    LocalIter *p0 = (LocalIter *)arg0;
     void *p3 = (void *)arg3;
+    LocalIter *p0 = (LocalIter *)arg0;
+    LocalEntry *p1 = (LocalEntry *)arg1;
+    void *p4 = (void *)arg4;
+    void *p5 = (void *)arg5;
     s32 temp_r21;
     if (VFiPFSTR_StrNCmp(arg3, &lbl_805591F8, 1, 1, 1) == 0) {
         ((void (*)(void *, s32))VFiPFSTR_MoveStrPos)(p3, 2);
@@ -5396,8 +5396,8 @@ extern "C" s32 fn_800D3634(s32 arg0) {
     VISetBlack(0);
     VIFlush();
     irq = (u32)OSEnableInterrupts();
-    frame = fn_8005AC08();
-    while (frame == fn_8005AC08()) {
+    frame = getVIRetraceCount();
+    while (frame == getVIRetraceCount()) {
     }
     OSRestoreInterrupts(irq);
     if (mode != 0) {

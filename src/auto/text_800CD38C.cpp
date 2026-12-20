@@ -158,7 +158,7 @@ extern "C" s32 VIGetTvFormat(void);
 extern "C" void VISetBlack(s32);
 extern "C" void VISetNextFrameBuffer(void *);
 extern "C" void *fn_8005AB88(void);
-extern "C" u32 fn_8005AC08(void);
+extern "C" u32 getVIRetraceCount(void);
 extern "C" u8 sRenderModeNtscInterlaced[];
 extern "C" u8 lbl_80303950[];
 extern "C" u8 lbl_8030398C[];
@@ -4328,8 +4328,8 @@ extern "C" s32 fn_800D3634(s32 arg0) {
     VISetBlack(0);
     VIFlush();
     irq = (u32)OSEnableInterrupts();
-    frame = fn_8005AC08();
-    while (frame == fn_8005AC08()) {
+    frame = getVIRetraceCount();
+    while (frame == getVIRetraceCount()) {
     }
     OSRestoreInterrupts(irq);
     if (mode != 0) {

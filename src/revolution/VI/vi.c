@@ -1482,7 +1482,7 @@ void VISetBlack(BOOL black)
 }
 
 /* Return the current VI retrace count (the SDK's VIGetRetraceCount). */
-s32 fn_8005AC08(void) {
+s32 getVIRetraceCount(void) {
     return retraceCount;
 }
 

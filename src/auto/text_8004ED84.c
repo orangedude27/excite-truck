@@ -14,7 +14,7 @@ extern void VIFlush(void);
 extern void viSetPreRetraceCallback(int);
 extern void AIRegisterDMACallback_800591F0(void *);
 extern void OSEnableInterrupts(void);
-extern int fn_8005AC08(void);
+extern int getVIRetraceCount(void);
 extern unsigned long long OSGetTime(void);
 extern int __OSCallShutdownFunctions(int,int);
 extern void EXISetExiCallback(int,void *);
@@ -264,8 +264,8 @@ void OSFatal(GXColor textColor, GXColor bgColor, const char *msg) {
     viSetPreRetraceCallback(0);
     AIRegisterDMACallback_800591F0(0);
     OSEnableInterrupts();
-    retraceCount = fn_8005AC08();
-    while (fn_8005AC08() - retraceCount < 1) {
+    retraceCount = getVIRetraceCount();
+    while (getVIRetraceCount() - retraceCount < 1) {
     }
     startTime = OSGetTime();
     do {
@@ -349,16 +349,16 @@ void Halt(void) {
     VISetNextFrameBuffer(fb);
     ConfigureVideo(FATAL_FB_W, FATAL_FB_H);
     VIFlush();
-    retraceCount = fn_8005AC08(); // VIGetRetraceCount()
-    while (fn_8005AC08() - retraceCount < 2) {
+    retraceCount = getVIRetraceCount(); // VIGetRetraceCount()
+    while (getVIRetraceCount() - retraceCount < 2) {
     }
     // ScreenReport(): 0xE is OSFontHeader::leading, the line spacing in pixels.
     ScreenReport(fb, FATAL_FB_W, FATAL_FB_H, RGBToYUV_8004(params->textColor), 48, 100, *(unsigned short *)((char *)font + 0xE), params->msg);
     DCFlushRange(fb, FATAL_FB_SIZE);
     VISetBlack(0);
     VIFlush();
-    retraceCount = fn_8005AC08(); // VIGetRetraceCount()
-    while (fn_8005AC08() - retraceCount < 1) {
+    retraceCount = getVIRetraceCount(); // VIGetRetraceCount()
+    while (getVIRetraceCount() - retraceCount < 1) {
     }
     OSDisableInterrupts();
     OSReport(&lbl_80558F50, params->msg); // "%s\n"
@@ -826,12 +826,16 @@ void OSGetFontTexel(char *arg0, unsigned char *arg1, int arg2, int arg3, int *ar
   int sp8;
   unsigned short mode;
   int perSheet;
+  int key;
+int __repair_phase_perSheet;
   int tileRowBytes;
   int sheetNo;
   int cell;
-  int row_1;
-  int row_2;
+  
+  
   int i;
+int j;
+int __repair_phase_i;
   int col;
   int xOff;
   int yOff;
@@ -839,21 +843,20 @@ void OSGetFontTexel(char *arg0, unsigned char *arg1, int arg2, int arg3, int *ar
   unsigned char *table;
   mode = OSGetFontEncode();
   ((char *(*)(int, char *, int **, int *)) lbl_8055DA48)(mode, arg0, (int **) (&spC), &sp8);
-  perSheet = (0, (*((unsigned short *) (spC + 0x1A))) * (*((unsigned short *) (spC + 0x1C))));
   data = (void *) ((*((int *) (spC + 0x24))) + ((s32) spC));
+  perSheet = (0, (*((unsigned short *) (spC + 0x1A))) * (*((unsigned short *) (spC + 0x1C))));
   tileRowBytes = 32 * ((arg3 * 4) / 8);
   table = (void *) (0x2C + ((s32) spC));
-  i = sp8 / perSheet;
-  cell = sp8 - (i * perSheet);
-  row_1 = cell / (*((unsigned short *) (spC + 0x1A)));
-  row_2 = row_1 * (*((unsigned short *) (spC + 0x12)));
-  data += ((unsigned int) (i * (*((int *) (spC + 0x14))))) >> 1;
-  col = cell - (row_1 * (*((unsigned short *) (spC + 0x1A))));
-  col = col * (*((unsigned short *) (spC + 0x10)));
-  for (i = 0; i < (*((unsigned short *) (spC + 0x12))); i++)
+  __repair_phase_i = sp8 / perSheet;
+  cell = sp8 - (__repair_phase_i * perSheet);
+  __repair_phase_perSheet = cell / (*((unsigned short *) (spC + 0x1A)));
+  perSheet = __repair_phase_perSheet * (*((unsigned short *) (spC + 0x12)));
+  data += (s32) ((unsigned int) (__repair_phase_i * (*((int *) (spC + 0x14))))) >> 1;
+  key = perSheet;
+  col = (cell - (__repair_phase_perSheet * (*((unsigned short *) (spC + 0x1A))))) * (*((unsigned short *) (spC + 0x10)));
+  for (perSheet = 0; perSheet < (*((unsigned short *) (spC + 0x12))); perSheet++)
   {
-    int j;
-    int srcY = row_2 + i;
+    int srcY = key + perSheet;
     for (j = 0; j < (*((unsigned short *) (spC + 0x10))); j++)
     {
       int srcX = col + j;
@@ -869,7 +872,7 @@ void OSGetFontTexel(char *arg0, unsigned char *arg1, int arg2, int arg3, int *ar
       src += (srcY % 8) * 2;
       byte = src[(srcX % 8) / 4];
       val = table[(byte >> (6 - ((srcX % 4) * 2))) & 3];
-      p = ((arg1 + ((i / 8) * tileRowBytes)) - (-((dx / 8) * 32))) + ((i % 8) * 4);
+      p = ((arg1 + ((perSheet / 8) * tileRowBytes)) - (-((dx / 8) * 32))) + ((perSheet % 8) * 4);
       old = p[(dx % 8) / 2];
       if ((dx % 2) != 0)
       {
