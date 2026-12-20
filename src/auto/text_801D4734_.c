@@ -122,7 +122,7 @@ extern char lbl_8033907C[];
 extern float sCurrentGameTime;
 extern char lbl_803388D4[];
 extern char kObstacleASEName[];
-extern char lbl_803389B8[];
+extern char kTriggerASENameTable[];
 extern char sWorldMorphASEName[];
 extern void deactivateModelEntry(const char *arg0);
 extern int gFrameCount;
@@ -4324,7 +4324,7 @@ copied:
 
 /* Returns the "Trigger_ASE" name string that identifies trigger action-sequence events. */
 char *getTriggerASENameTable(void) {
-    return lbl_803389B8;
+    return kTriggerASENameTable;
 }
 
 /* Return the current state field (+0x4) of the effect object. */
