@@ -570,6 +570,9 @@ extern f64 sin(f64);
  * a tail call into getFrameSineWave (callers read its f32 result from f1). */
 void fn_80149650(void) { getFrameSineWave(0x40); }
 
+#define sZero lbl_80561648 /* 0.0f, shared sdata2 zero constant */
+#define sHalf lbl_8056163C /* 0.5f, shared sdata2 half constant */
+
 u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     /* Refresh the shared "hi score target" HUD panel from the given parameter and
        list data: format the name/score strings, drive the staged reveal through its
