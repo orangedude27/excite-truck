@@ -9483,8 +9483,8 @@ extern "C" void *__dt__10J2DTextBoxFv(void *self, s32 shouldDelete) {
 }
 
 /* Forward vf2 (vtable slot 0x10) to the child object held at +0x268. */
-extern "C" void forwardChildWidgetHook0x10(void *object) {
-    ((VfObj *)*(void **)((u8 *)object + 0x268))->vf2();
+/* Forwards J2DTextBox virtual vf1 (vtable slot 0xC) to the child display subobject at +0x268 via its vf2 (vtable slot 0x10). */ extern "C" void forwardChildWidgetHook0x10(void *widget) {
+    ((VfObj *)*(void **)((u8 *)widget + 0x268))->vf2();
 }
 
 extern "C" void fn_80228990(void) {
