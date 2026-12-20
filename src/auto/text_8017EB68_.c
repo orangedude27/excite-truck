@@ -1673,7 +1673,7 @@ void applyDriverOptions(void) {
 }
 #pragma pop
 /* One of the sound-player slots a DriverInterface owns from 0x6C on;
- * fn_80181418 resets one (its id and its "in use" byte), resetDriverBindings gives
+ * clearDriverBinding resets one (its id and its "in use" byte), resetDriverBindings gives
  * each of them a name and the sound it plays. */
 /* The same binding as struct Di718Slot at the top of this file: the layout was
  * written twice in this translation unit, so keep one and alias the tag. */
@@ -1696,16 +1696,16 @@ struct DriverInterface30C { u8 pad[0x30c]; f32 field; };
 #define F_ONE gConstOne   /* 1.0f */
 #define F_TENTH lbl_80561C8C /* 0.1f */
 
-#pragma dont_inline fn_80181418
+#pragma dont_inline clearDriverBinding
 #pragma dont_inline fn_80181428
-extern void fn_80181418(void *, int);
+extern void clearDriverBinding(void *, int);
 extern void fn_80181428(void **);
 extern void *operatorNew(s32, const char *);
 extern s32 fn_8027AA48(void);
 extern u8 lbl_80331E68[];
 extern u8 lbl_80331E78[];
 extern f32 lbl_80561C8C;
-#pragma dont_inline fn_80181418
+#pragma dont_inline clearDriverBinding
 #pragma dont_inline fn_80181428
 #pragma scheduling invalid_target
 /* Create the DriverInterface of driver index arg0 - once; the four of them
@@ -1728,48 +1728,48 @@ extern f32 lbl_80561C8C;
         if (driver != 0) {
             fn_80181428(&DRIVER(driver)->vtable);
             DRIVER(driver)->vtable = lbl_80331E78;
-            fn_80181418(&DRIVER(driver)->slot[0], 0);
-            fn_80181418(&DRIVER(driver)->slot[1], 0);
-            fn_80181418(&DRIVER(driver)->slot[2], 0);
-            fn_80181418(&DRIVER(driver)->slot[3], 0);
-            fn_80181418(&DRIVER(driver)->slot[4], 0);
-            fn_80181418(&DRIVER(driver)->slot[5], 0);
-            fn_80181418(&DRIVER(driver)->slot[6], 0);
-            fn_80181418(&DRIVER(driver)->slot[7], 0);
-            fn_80181418(&DRIVER(driver)->slot[8], 0);
-            fn_80181418(&DRIVER(driver)->slot[9], 0);
-            fn_80181418(&DRIVER(driver)->slot[10], 0);
-            fn_80181418(&DRIVER(driver)->slot[11], 0);
-            fn_80181418(&DRIVER(driver)->slot[12], 0);
-            fn_80181418(&DRIVER(driver)->slot[13], 0);
-            fn_80181418(&DRIVER(driver)->slot[14], 0);
-            fn_80181418(&DRIVER(driver)->slot[15], 0);
-            fn_80181418(&DRIVER(driver)->slot[16], 0);
-            fn_80181418(&DRIVER(driver)->slot[17], 0);
-            fn_80181418(&DRIVER(driver)->slot[18], 0);
-            fn_80181418(&DRIVER(driver)->slot[19], 0);
-            fn_80181418(&DRIVER(driver)->slot[20], 0);
-            fn_80181418(&DRIVER(driver)->slot[21], 0);
-            fn_80181418(&DRIVER(driver)->slot[22], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[0], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[1], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[2], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[3], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[4], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[5], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[6], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[7], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[8], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[9], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[10], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[11], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[12], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[13], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[14], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[15], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[16], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[17], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[18], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[19], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[20], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[21], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[22], 0);
             slot = (u8 *)driver + 0x1DC; /* slot[23] .. slot[28] */
             slot_end = (u8 *)driver + 0x23C;
             do {
-                fn_80181418(slot, 0);
+                clearDriverBinding(slot, 0);
                 slot = (u8 *)slot + 0x10;
             } while (slot < slot_end);
-            fn_80181418(slot_end, 0);
-            fn_80181418(&DRIVER(driver)->slot[30], 0);
-            fn_80181418(&DRIVER(driver)->slot[31], 0);
-            fn_80181418(&DRIVER(driver)->slot[32], 0);
-            fn_80181418(&DRIVER(driver)->slot[33], 0);
-            fn_80181418(&DRIVER(driver)->slot[34], 0);
-            fn_80181418(&DRIVER(driver)->slot[35], 0);
-            fn_80181418(&DRIVER(driver)->slot[36], 0);
-            fn_80181418(&DRIVER(driver)->slot[37], 0);
+            clearDriverBinding(slot_end, 0);
+            clearDriverBinding(&DRIVER(driver)->slot[30], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[31], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[32], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[33], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[34], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[35], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[36], 0);
+            clearDriverBinding(&DRIVER(driver)->slot[37], 0);
             slot2 = (u8 *)driver + 0x2CC; /* slot[38] .. slot[41] */
             slot_end = (u8 *)driver + 0x30C;
             do {
-                fn_80181418(slot2, 0);
+                clearDriverBinding(slot2, 0);
                 slot2 = (u8 *)slot2 + 0x10;
             } while (slot2 < slot_end);
 
@@ -1846,7 +1846,7 @@ int deleteObjectWithFlag(int object, int deleteFlag) {
     return object;
 }
 
-void fn_80181418(void *arg0, int arg1) {
+void clearDriverBinding(void *arg0, int arg1) {
     /* Reset a driver-interface sound slot: assign its value/id and clear its in-use flag. */
     ((struct DriverInterfaceSlot *)arg0)->value = arg1;
     ((struct DriverInterfaceSlot *)arg0)->inUse = 0;
