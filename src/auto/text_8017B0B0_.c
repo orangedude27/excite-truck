@@ -1081,7 +1081,7 @@ extern void pushOntoPhobList(unsigned int, void *);
 }
 
 #pragma dont_inline on
-void copyPhysicsBytes(unsigned char *dst, unsigned char *src, int count) {
+/* Byte-by-byte copy of count bytes from src to dst; the goto form keeps the original do/while codegen. */ void copyPhysicsBytes(unsigned char *dst, unsigned char *src, int count) {
     // Byte-by-byte copy of 'count' bytes from src to dst; the goto form keeps the original do/while codegen.
     goto check;
 loop:
