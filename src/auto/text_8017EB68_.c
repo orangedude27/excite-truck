@@ -1056,29 +1056,29 @@ void physDriverUpdate(f32 dt) {
         return;
     }
     if (isPhysicsReady() == 0 && isReplayMode() == 0) {
-        f32 k78;
-        f32 k70;
-        f32 k6C;
-        f32 k64;
-        f32 k68;
-        f32 k5C;
+        f32 lookRate;
+        f32 clutchRelease;
+        f32 clutchRate;
+        f32 throttleRate;
+        f32 brakeRate;
+        f32 releaseRate;
         f32 minusOne;
         f32 one;
         f32 zero;
-        f32 k50;
-        f32 k54;
+        f32 rampGain;
+        f32 rampBase;
         updatePointerState(1);
         zero = gConstZero;
-        k70 = gClutchReleaseRate;
-        k6C = gClutchRampRate;
-        k68 = gBrakeRampRate;
-        k64 = gThrottleRampRate;
-        k5C = gPedalReleaseRate;
-        k54 = gSteerRampBase;
-        k50 = gSteerRampGain;
+        clutchRelease = gClutchReleaseRate;
+        clutchRate = gClutchRampRate;
+        brakeRate = gBrakeRampRate;
+        throttleRate = gThrottleRampRate;
+        releaseRate = gPedalReleaseRate;
+        rampBase = gSteerRampBase;
+        rampGain = gSteerRampGain;
         one = gConstOne;
         minusOne = gConstMinusOne;
-        k78 = gLookRate;
+        lookRate = gLookRate;
         playerPtr = (struct Di718 **)driverInterfaces;
         for (playerIdx = 0; playerIdx < 4; playerIdx++, playerPtr++) {
             s32 slotValue;
@@ -1118,8 +1118,8 @@ void physDriverUpdate(f32 dt) {
 
             /* Steering: digital left/right or the analog axis difference. */
             if (player->flag340 || isSupportedBindingType(&player->slot[0]) || isSupportedBindingType(&player->slot[1])) {
-                f32 base = k54 * player->level2C[2];
-                f32 rate = k50 * base;
+                f32 base = rampBase * player->level2C[2];
+                f32 rate = rampGain * base;
                 f32 fast = rate + base;
                 if (player->pad0C[0] > zero) {
                     player->pad0C[0] = floatMax(player->pad0C[0] - rate * dt, zero);
@@ -1153,7 +1153,7 @@ void physDriverUpdate(f32 dt) {
                 } else {
                     player->pad0C[0] = steerInput;
                     if (player->flag342) {
-                        player->pad0C[0] *= k5C;
+                        player->pad0C[0] *= releaseRate;
                     }
                 }
                 if ((u8)driverSmoothing != 0) {
@@ -1163,8 +1163,8 @@ void physDriverUpdate(f32 dt) {
 
             /* Acceleration/brake axis. */
             {
-                f32 base = k54 * player->level2C[2];
-                f32 rate = k50 * base;
+                f32 base = rampBase * player->level2C[2];
+                f32 rate = rampGain * base;
                 f32 fast = rate + base;
                 if (player->pad0C[1] > zero) {
                     player->pad0C[1] = floatMax(player->pad0C[1] - rate * dt, zero);
@@ -1195,8 +1195,8 @@ void physDriverUpdate(f32 dt) {
             if (player->flag340 || useAltA || isSupportedBindingType(activeSlot)) {
                 f32 down;
                 f32 up;
-                up = k64 * player->level2C[5];
-                down = k5C * up;
+                up = throttleRate * player->level2C[5];
+                down = releaseRate * up;
                 if (isControlValuePressed(activeSlot)) {
                     player->pad0C[5] = floatMin(player->pad0C[5] + up * dt, gConstOne);
                 } else {
@@ -1209,8 +1209,8 @@ void physDriverUpdate(f32 dt) {
             if (player->flag340 || isSupportedBindingType(&player->slot[7])) {
                 f32 down;
                 f32 up;
-                up = k64 * player->level2C[5];
-                down = k5C * up;
+                up = throttleRate * player->level2C[5];
+                down = releaseRate * up;
                 if (isControlValuePressed(&player->slot[7])) {
                     player->pad0C[6] = floatMin(player->pad0C[6] + up * dt, gConstOne);
                 } else {
@@ -1227,8 +1227,8 @@ void physDriverUpdate(f32 dt) {
                 activeSlot = &player->slot[6];
             }
             if (player->flag340 || useAltB || isSupportedBindingType(activeSlot)) {
-                f32 up = k68 * player->level2C[8];
-                f32 down = k64 * player->level2C[8];
+                f32 up = brakeRate * player->level2C[8];
+                f32 down = throttleRate * player->level2C[8];
                 if (player->pad0C[2] > zero) {
                     player->pad0C[2] = floatMax(player->pad0C[2] - down * dt, zero);
                 }
@@ -1243,8 +1243,8 @@ void physDriverUpdate(f32 dt) {
             }
 
             if (player->flag340 || isSupportedBindingType(&player->slot[8])) {
-                f32 up = k68 * player->level2C[8];
-                f32 down = k64 * player->level2C[8];
+                f32 up = brakeRate * player->level2C[8];
+                f32 down = throttleRate * player->level2C[8];
                 if (player->pad0C[3] > zero) {
                     player->pad0C[3] = floatMax(player->pad0C[3] - down * dt, zero);
                 }
@@ -1265,9 +1265,9 @@ void physDriverUpdate(f32 dt) {
 
             if (isSupportedBindingType(&player->slot[15])) {
                 if (isControlValuePressed(&player->slot[15])) {
-                    player->pad0C[4] += k6C * dt;
+                    player->pad0C[4] += clutchRate * dt;
                 } else if (player->pad0C[4] > zero) {
-                    player->pad0C[4] = floatMax(player->pad0C[4] - k70 * dt, zero);
+                    player->pad0C[4] = floatMax(player->pad0C[4] - clutchRelease * dt, zero);
                 }
                 if (player->pad0C[4] > one) {
                     player->pad0C[4] = one;
@@ -1288,7 +1288,7 @@ void physDriverUpdate(f32 dt) {
             {
                 f32 leftAxis = getInputValue(&player->slot[20]);
                 f32 steerInput = shapeAnalogAxis(-leftAxis + getInputValue(&player->slot[21]), gSteerSmoothing, gLookDeadSpot);
-                f32 maxStep = k78 * dt;
+                f32 maxStep = lookRate * dt;
                 player->pad30C[8] += clampFloat(steerInput - player->pad30C[8], -maxStep, maxStep);
             }
 
