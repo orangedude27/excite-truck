@@ -12436,7 +12436,7 @@ void bta_dm_sdp_result(u8 *p_data) {
 }
 
 typedef void (*DmSearchCallback)(u32 event, u32 data);
-void fn_80072434(void) {
+void btaDmSearchDone(void) {
     /* BTA DM search: notify the registered search callback that discovery is complete. */
     ((DmSearchCallback)*(u32 *)sBtaDmSearch)(3, 0);
 }
