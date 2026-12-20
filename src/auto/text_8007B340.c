@@ -475,7 +475,7 @@ extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void gap_conn_cb(void *);
-extern void gapInquiryCallback(void *);
+extern void gap_inq_cb(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
 extern char lbl_8031A188[];
@@ -2936,7 +2936,7 @@ extern u8 lbl_803173E0[];
 extern void gap_conn_cb(void *param);
 
 
-extern void gapInquiryCallback(void *param);
+extern void gap_inq_cb(void *param);
 
 
 extern char lbl_80317558[];

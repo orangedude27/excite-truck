@@ -347,7 +347,7 @@ BOOL BTM_SecDeleteRmtNameNotifyCallback(tBTM_RMT_NAME_CALLBACK p_callback) {
 
 /* ---- btm_sec_pin_code_request_timeout@0x80080890 ---- */
 extern void gap_conn_cb(void);
-extern void gapInquiryCallback(void);
+extern void gap_inq_cb(void);
 extern BOOL btsnd_hcic_link_key_neg_reply_800840C8(void* bda);
 
 void btm_sec_pin_code_request_timeout(void) {
@@ -372,7 +372,7 @@ void GAP_Init(void) {
     memset(&lbl_803C3740[0], 0, 0x3AC);
 
     *(void**)&lbl_803C3740[0x20] = gap_conn_cb;
-    *(void**)&lbl_803C3740[0x24] = gapInquiryCallback;
+    *(void**)&lbl_803C3740[0x24] = gap_inq_cb;
     lbl_803C3740[0x28] = 5;
 
     fn_800826D4();
