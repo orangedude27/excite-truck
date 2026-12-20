@@ -2487,7 +2487,7 @@ extern "C" void FreeTrack__Q46nw4hbm3snd6detail20MmlSeqTrackAllocatorFPQ46nw4hbm
     }
 }
 #pragma pop
-extern "C" void initMmlSeqTrackAllocator(void* allocator, void* buffer, u32 bufferSize) {
+/* nw4hbm::snd::detail::MmlSeqTrackAllocator constructor: turns the caller's buffer into a free list of 0xD4-byte MmlSeqTrack slots by initialising the embedded PoolImpl at +0x08. */ extern "C" void initMmlSeqTrackAllocator(void* allocator, void* buffer, u32 bufferSize) {
     /* Initialise an MmlSeqTrackAllocator: set up the PoolImpl embedded at +8 as a
      * free list of 0xD4-byte MmlSeqTrack slots carved out of the given buffer. */
     CreateImpl__Q46nw4hbm3snd6detail8PoolImplFPvUlUl((u8*)allocator + 8, buffer, bufferSize, 0xD4);
