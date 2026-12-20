@@ -4,7 +4,7 @@
 #pragma ppc_psq_save off
 
 /* One 0x20-byte group entry of the pickup manager behind gPickupManager
- * (0x1E15C bytes, allocated by fn_801679F0, freed by teardownPickupManager).  The manager keeps a pool of
+ * (0x1E15C bytes, allocated by initPickupManager, freed by teardownPickupManager).  The manager keeps a pool of
  * 0x18-byte object records (pool pointer at +0x00, count at +0x04, capacity
  * 0x1388 records at +0x08) and an array of these group entries (array pointer
  * at +0x1D4CC, count at +0x1D4D0, capacity 0x64 entries at +0x1D4D4); each
@@ -26,7 +26,7 @@ struct GroupEntry {
 
 /* One entry of the static pickup-type table at sPickupTypeInfoTable: the five types
  * 0..4 followed by a terminator whose type is 6.  getPickupTypeInfo looks a type up
- * in it, fn_801679F0 loads every type's model and measures it, and the
+ * in it, initPickupManager loads every type's model and measures it, and the
  * placement code counts the pickups it spawns of each type in placedCount. */
 struct PickupTypeInfo {
     s32 type;          /* +0x00: pickup type id; 6 ends the table */
@@ -309,7 +309,7 @@ extern int *destroyPickupRecord(int *, int);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801679F0(void) {
+extern "C" void initPickupManager(void) {
     class DummyShortItem {
     public:
         virtual s32 v1(const char *name);
@@ -535,7 +535,7 @@ extern void MRModel_ReleaseModel(s32);
 void __array_delete(void *, void *, s32, s32);
 void MRModel_ReleaseModel(s32);
 extern "C" void teardownPickupManager(void) {
-    /* Tear down the pickup manager (gPickupManager, the block fn_801679F0 made):
+    /* Tear down the pickup manager (gPickupManager, the block initPickupManager made):
      * forget every placed pickup, reset the placed count of the five pickup
      * types (sPickupTypeInfoTable), release their models, destroy the record array the
      * manager holds inline at +0xC and free the manager itself. */

@@ -2069,7 +2069,7 @@ extern void fn_8002F53C(void *, ...);
 extern f32 getDifficultySettingFloat(void *);
 extern void *createSoundObject(void *, s32);
 extern void *fn_8000AC38(void);
-extern void fn_801679F0(void);
+extern void initPickupManager(void);
 extern void fn_801777CC(void *);
 extern void addToDispatchList(void *);
 extern void addToSecondDispatchList(void *);
@@ -2137,7 +2137,7 @@ extern "C" void *createBetamaster(void) {
         obj[0x8F4] = 0;
         Manager *manager = (Manager *)(*(u8 **)((u8 *)fn_8000AC38() + 0x20));
         if (manager->query((char *)strings + 0x40C) != 0) {
-            fn_801679F0();
+            initPickupManager();
             *(s32 *)(obj + 0x9D8) = 0;
             *(s32 *)(obj + 0x9DC) = manager->get((char *)strings + 0x418, 3);
             obj[0x8F4] = 1;
