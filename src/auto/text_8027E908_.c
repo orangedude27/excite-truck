@@ -4458,7 +4458,7 @@ extern "C" int allListItemsValid(void *list) {
 }
 #pragma cplusplus reset
 /* Forward v9() to the sub-object m_a of this black plane. */
-extern "C" void fn_802874A0(void* plane) {
+extern "C" void forwardTBlackPlaneSubV9(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v9();
 }
 #pragma cplusplus on
