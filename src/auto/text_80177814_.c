@@ -1621,7 +1621,7 @@ void registerVehicleInObjectTable(void *vehicle, int objIndex) {
 
 /* Look up a registered vehicle/object by index in the 8-entry global object table
  * (registeredObjects); returns NULL for an out-of-range index. */
-int getRegisteredObject(int objIndex) {
+/* Look up a registered vehicle/object by index in the 8-entry global object table (registeredObjects); returns 0 for an out-of-range index. */ int getRegisteredObject(int objIndex) {
     if (objIndex < 8) return registeredObjects[objIndex];
     return 0;
 }
