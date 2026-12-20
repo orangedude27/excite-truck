@@ -245,7 +245,7 @@ extern const char lbl_80332280[];
 extern f32 gSteerRampGain;
 extern f32 gSteerRampBase;
 extern f32 gPedalReleaseRate;
-extern f32 lbl_80561C60;
+extern f32 gSteerSmoothing;
 extern f32 lbl_80561C64;
 extern f32 lbl_80561C68;
 extern f32 lbl_80561C6C;
@@ -424,7 +424,7 @@ void updateDriverControls(f32 dt) {
 #define K_RAMP_BASE       gSteerRampBase  /* 2.5f: steering ramp, times steer_speed */
 #define K_MINUS_ONE       gConstMinusOne  /* -1.0f */
 #define K_RELEASE_RATE    gPedalReleaseRate  /* 1.5f: pedal release, and raw digital steering */
-#define K_STEER_SMOOTH    lbl_80561C60  /* 0.4f: steering smoothing weight / look dead spot */
+#define K_STEER_SMOOTH    gSteerSmoothing  /* 0.4f: steering smoothing weight / look dead spot */
 #define K_THROTTLE_RATE   lbl_80561C64  /* 6.0f: throttle ramp, times throttle_speed */
 #define K_BRAKE_RATE      lbl_80561C68  /* 12.0f: brake ramp, times brake_speed */
 #define K_CLUTCH_RATE     lbl_80561C6C  /* 10.0f: clutch ramp per second */
@@ -751,7 +751,7 @@ extern void RjoySetRumbleLevel(int, float, float);
 extern void fn_802E85A8(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);
 extern float lbl_8055A334;
-extern float lbl_80561C60;
+extern float gSteerSmoothing;
 #pragma push
 #pragma processor 750
 /* When the object is active (physics not ready, not in blocked modes), scales its stored rumble parameters and sends them to the rjoy layer; otherwise centers/resets that controller's rumble state. */ void updateRumbleParameters(void *obj) {
@@ -773,7 +773,7 @@ extern float lbl_80561C60;
             float rawY = *(float *)((char *)obj + 0x328);
             float absY = __fabs(rawY);
             float absScaledX = __fabs(scaledX);
-            RjoySetRumbleLevel(*(int *)((char *)obj + 8), lbl_80561C60 * absScaledX, absY);
+            RjoySetRumbleLevel(*(int *)((char *)obj + 8), gSteerSmoothing * absScaledX, absY);
         }
     } else ((void (*)(int))centerControllerSteering)(*(int *)((char *)obj + 8));
 }
@@ -1157,7 +1157,7 @@ void physDriverUpdate(f32 dt) {
                     }
                 }
                 if ((u8)driverSmoothing != 0) {
-                    player->pad0C[0] = lerpFloat(player->pad0C[0], prevSteer, lbl_80561C60);
+                    player->pad0C[0] = lerpFloat(player->pad0C[0], prevSteer, gSteerSmoothing);
                 }
             }
 
@@ -1287,7 +1287,7 @@ void physDriverUpdate(f32 dt) {
             /* Camera/look axis is rate-limited towards the raw stick value. */
             {
                 f32 leftAxis = getInputValue(&player->slot[20]);
-                f32 steerInput = shapeAnalogAxis(-leftAxis + getInputValue(&player->slot[21]), lbl_80561C60, lbl_80561C74);
+                f32 steerInput = shapeAnalogAxis(-leftAxis + getInputValue(&player->slot[21]), gSteerSmoothing, lbl_80561C74);
                 f32 maxStep = k78 * dt;
                 player->pad30C[8] += clampFloat(steerInput - player->pad30C[8], -maxStep, maxStep);
             }
@@ -2101,4 +2101,4 @@ extern void RjoySetRumbleLevel(int, float, float);
 extern void fn_802E85A8(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);
 extern float lbl_8055A334;
-extern float lbl_80561C60;
+extern float gSteerSmoothing;
