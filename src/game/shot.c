@@ -112,7 +112,7 @@ s32 isInputPending(void) {
 }
 
 /* Clear the four-entry (8-byte) recent-key history used for screenshot combos. */
-/* Clears the four-entry recent-key history ring used for screenshot combos. */ void ClearKeyHistory(void) {
+void ClearKeyHistory(void) {
     memset(&gKeyHistory, 0, 8);
 }
 
