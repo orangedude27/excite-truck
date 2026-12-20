@@ -6183,11 +6183,11 @@ extern "C" void* loadSolbResource(s32 arg0) {
     return h;
 }
 #pragma pop
-extern "C" void relocateListPointer(s32 *value, s32 delta) {
+/* SOLB relocation: add base to the stored list pointer field, leaving a zero (null) sentinel unchanged. */ extern "C" void relocateListPointer(s32 *field, s32 base) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
-    s32 cur = *value;
+    s32 cur = *field;
     if (cur != 0) {
-        *value = cur + delta;
+        *field = cur + base;
     }
 }
 
