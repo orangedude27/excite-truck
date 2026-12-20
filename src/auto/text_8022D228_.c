@@ -351,7 +351,7 @@ typedef struct IndexSelector {
 #pragma dont_inline off
 
 /* Return the tag at an IndexSelector's current index (element of its +0x4 array at +0xC). */
-int fn_8022DBE8(void *selector) {
+int selectorPeekTag(void *selector) {
     int *tags = *(int **)((char *)selector + 4);
     return tags[*(int *)((char *)selector + 0xC)];
 }

@@ -8352,7 +8352,7 @@ extern "C" void fn_80225B6C(void *arg0)
 extern "C" s32 selectNextMenuEntry(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
 extern "C" void moveScrollListTargets(void *, s32);
-extern "C" s32 fn_8022DBE8(void *);
+extern "C" s32 selectorPeekTag(void *);
 extern "C" s32 advanceSelectorIndex(void *);
 extern "C" s32 decrementSelectorIndex(void *);
 /* Handles the scroll list widget's menu messages: only while its linked state
@@ -8395,7 +8395,7 @@ extern "C" s32 handleScrollListMessage(void *self, s32 message) {
     case MENU_KEY_RETURN: {
         ScrollRowTable *table = list->rowTable;
         s32 (*callback)(void) = table->callback;
-        result = fn_8022DBE8(table);
+        result = selectorPeekTag(table);
         if (callback == 0 || callback() != 0)
             requestFade((void *)(u32)result);
         return 1;
