@@ -1564,9 +1564,9 @@ extern "C" s32 stepDeviceRequest(void *request, s32 finalize) {
 
 extern "C" void sdNotifyRegisteredDevice(void *, s32);
 /* Clear flag bit 2 on object and notify its registered listeners (sdNotifyRegisteredDevice, callback 0). */
-extern "C" void clearEntryBusyAndNotify(void *object) {
-    *(u32 *)object &= 0xFFFFFFFB;
-    sdNotifyRegisteredDevice(object, 0);
+/* Clears the busy flag (bit 2) on an SD card entry, then notifies its registered listeners via sdNotifyRegisteredDevice(entry, 0). */ extern "C" void clearEntryBusyAndNotify(void *entry) {
+    *(u32 *)entry &= 0xFFFFFFFB;
+    sdNotifyRegisteredDevice(entry, 0);
 }
 
 #pragma dont_inline on
