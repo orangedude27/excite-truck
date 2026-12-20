@@ -1043,7 +1043,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
 }
 #pragma scheduling on
 extern f32 lbl_805617D4;
-void expandVec2ToVec3(void *dst, void *src) {
+/* Expand a 2-component (x, y) float vector into a 3-component (x, 0, y) vector, with a zero middle component. */ void expandVec2ToVec3(void *dst, void *src) {
     /* Expand a 2-component (x, y) float vector into a 3-component (x, 0, y) vector, with a zero middle component. */
     register f32 y, mid, x;
     x = *(f32 *)((u8 *)src + 0);
