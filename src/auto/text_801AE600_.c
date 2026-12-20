@@ -417,7 +417,7 @@ void setArenaEventReplayFlag(void) {
 }
 
 /* Disable the arena event: clear its active flag and invoke the master object's stop handler (stopArenaEventMaster). */
-void disableArenaEvent(void) {
+/* Turn off the arena event: clear its active flag, then call the master's stop handler. */ void disableArenaEvent(void) {
 #define s_arenaEventActive gArenaEventActive /* nonzero while the arena event is enabled */
     s_arenaEventActive = 0;
 #undef s_arenaEventActive
