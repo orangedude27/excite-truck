@@ -341,7 +341,7 @@ void orthonormalizeBasis(float *basis) {
     basis[7] = forward[1];
     basis[8] = forward[2];
 }
-/* Disable the AXFX audio hooks by requesting the disabled state (enabled = 0). */
+/* Key-input handler: turn the AXFX audio hooks off (enabled = 0). */
 void disableAudioHooks(void) {
     setAudioHooksEnabled(0);
 }
