@@ -60,7 +60,7 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
  * in the low two bits of +0x260.  Anything that is not a racer vehicle reports
  * slot 0; the caller turns the slot into that player's 0x38-byte record
  * (getPlayerDrawListSlot). */
-int getRacerVehiclePlayerSlot(void *vehicle) {
+/* Return the split-screen player slot (0-3) for a racer vehicle (type 0x50); non-racer vehicles report slot 0. */ int getRacerVehiclePlayerSlot(void *vehicle) {
     if (*(int *)((unsigned char *)vehicle + 0x1F0) == 0x50) {
         return *(unsigned char *)((unsigned char *)vehicle + 0x260) & 3;
     }
