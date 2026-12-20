@@ -938,7 +938,7 @@ void setSelectorIndex(void *selector, s32 index) {
 }
 
 /* Return the selector's current index (held through its +0x1C pointer). */
-s32 getSelectorIndex(void *selector) {
+/* Current index of a menu selector, read through its +0x1C pointer. */ s32 getSelectorIndex(void *selector) {
     return *(s32 *)(*(char **)((char *)selector + 0x1C));
 }
 
