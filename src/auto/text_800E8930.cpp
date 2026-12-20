@@ -4589,11 +4589,11 @@ extern "C" void Pause__Q46nw4hbm3snd6detail10BasicSoundFbi(void *self, bool paus
 }
 #pragma dont_inline on
 
-extern "C" void setAutoStopCounter(void *self, int value) {
+/* BasicSound vtable slot 0x20 (SetAutoStopCounter): store mAutoStopCounter at 0x6C and set mAutoStopFlag at 0x66 when count > 0. */ extern "C" void setAutoStopCounter(void *sound, int count) {
     /* Store value at +0x6C and set the flag byte at +0x66 to 1 exactly when value > 0
        (the (-v & ~v) >> 31 sign trick). */
-    *(int *)((char *)self + 0x6C) = value;
-    *(unsigned char *)((char *)self + 0x66) = (unsigned int)((-value) & ~value) >> 31;
+    *(int *)((char *)sound + 0x6C) = count;
+    *(unsigned char *)((char *)sound + 0x66) = (unsigned int)((-count) & ~count) >> 31;
 }
 
 extern "C" float lbl_80560FB4;
