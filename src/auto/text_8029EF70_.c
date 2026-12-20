@@ -25,7 +25,7 @@ void releaseLineTexture(void) {
     }
 }
 
-int isResourceHandleValid(int handle) {
+/* True unless the resource handle is one of the invalid sentinels -1 (load failed) or -2 (not found). */ int isResourceHandleValid(int handle) {
     /* Return 0 for the invalid resource-handle sentinels -1/-2, 1 otherwise. */
     if (handle == -1)
         goto invalid;
