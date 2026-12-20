@@ -798,9 +798,9 @@ extern "C" float fn_801013E4(void* player) {
     return *((unsigned char*)wsdPlayer + 0x1E) != 0;
 }
 
-extern "C" int isWsdPlayerStarted(void* player) {
+/* Return nonzero when this WsdPlayer's started flag (WsdPlayer::mStartedFlag, byte +0x1F) is set. */ extern "C" int isWsdPlayerStarted(void* wsdPlayer) {
     /* Return the boolean flag stored at offset 0x1F of the sound player. */
-    return *((unsigned char*)player + 0x1F) != 0;
+    return *((unsigned char*)wsdPlayer + 0x1F) != 0;
 }
 
 extern "C" int isWsdPlayerActive(void* player) {
