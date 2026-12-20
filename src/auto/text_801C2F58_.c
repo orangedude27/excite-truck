@@ -276,7 +276,7 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
 
 /* Convert an angle from radians to degrees: x * 180 / pi
  * (lbl_80562988 = 180, lbl_8056298C = pi). */
-f32 fn_801C34F4(f32 radians) {
+f32 radiansToDegrees(f32 radians) {
     extern f32 lbl_80562988;
     extern f32 lbl_8056298C;
     return (lbl_80562988 * radians) / lbl_8056298C;
@@ -3484,7 +3484,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         break;
     case 1:
         File_writef(handle, base + 0x9e8);
-        File_writef(handle, base + 0x9f8, ((f32 (*)(f32))fn_801C34F4)(*(f32 *)(record + 0x54)));
+        File_writef(handle, base + 0x9f8, ((f32 (*)(f32))radiansToDegrees)(*(f32 *)(record + 0x54)));
         File_writef(handle, base + 0xa08, *(f32 *)(record + 0xC), *(f32 *)(record + 0x10), *(f32 *)(record + 0x14));
         rot = (f32 *)(record + 0x18);
         trace = *(f32 *)(record + 0x18) + *(f32 *)(record + 0x28);
