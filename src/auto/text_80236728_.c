@@ -198,9 +198,7 @@ extern void setUiAnimeValFileName();
 extern char *uiAnimeQueueTail;
 void clearUiAnimeDirectionFlag(void) {
     /* Clear the +0x21 direction flag on the current uiAnime tail node. */
-#define sUiAnimeTail uiAnimeQueueTail
-    sUiAnimeTail[0x21] = 0;
-#undef sUiAnimeTail
+    uiAnimeQueueTail[0x21] = 0;
 }
 
 void fn_80236910(char *fileName) {
