@@ -393,17 +393,17 @@ void fn_801291C4(void) {
 
 s32 fn_801291F4(void *region) {
 #define HEAP_BASE_INDEX 1
-    /* Return this heap region's base field (offset 0x4), the lower bound used by fn_801291FC. */
+    /* Return this heap region's base field (offset 0x4), the lower bound used by arenaUsedBytes. */
     s32 baseAddr = ((s32 *)region)[HEAP_BASE_INDEX];
     return baseAddr;
 }
 
-s32 fn_801291FC(void *region) {
+s32 arenaUsedBytes(void *region) {
     /* Bytes currently used in this heap region: high-water mark (+0x08) minus base (+0x04). */
     return ((s32 *)region)[2] - ((s32 *)region)[1];
 }
 
-/* Return this heap region's high-water-mark field (offset 0x8), the upper bound used by fn_801291FC. */
+/* Return this heap region's high-water-mark field (offset 0x8), the upper bound used by arenaUsedBytes. */
 s32 fn_8012920C(void *region) { return ((s32 *)region)[2]; }
 
 /* No-op placeholder hook; one of a run of adjacent empty stubs
