@@ -292,6 +292,7 @@ void Layout::CalculateMtx(const DrawInfo& drawInfo) {
 }
 
 void Layout::Draw(const DrawInfo& drawInfo) {
+    // Draw the layout's root pane subtree with the given draw state.
     if (mpRootPane) {
         mpRootPane->Draw(drawInfo);
     }
