@@ -60,7 +60,7 @@ public:
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern u32 lbl_802F9B40[];
 __declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], sKeyWid[], sKeyLen[], sPlnExt[], sMshExt[], sKeyYRad[], sKeyOffset[];
-extern const f32 lbl_8056300C;
+extern const f32 gGravity;
 extern "C" char *gameStrrchr(char *, s32);
 extern const f32 gDefaultMass, gDefaultInertia;
 __declspec(section ".sdata") extern const char sKeyMass[], sKeyMx[], sKeyMy[], sKeyMz[];
@@ -1296,7 +1296,7 @@ typeChecked:
     case 22:
         *(f32 *)(dest + 0x58) = mgr->getF(sKeyRad);
         *(f32 *)(dest + 0x5C) = mgr->getF(sKeyLen);
-        *(f32 *)(dest + 0x60) = lbl_8056300C * mgr->getFD(base + 0x1EC, gZero);
+        *(f32 *)(dest + 0x60) = gGravity * mgr->getFD(base + 0x1EC, gZero);
         break;
     case 16:
     {
@@ -2721,7 +2721,7 @@ extern "C" u8 lbl_8033B384[];
     case 22:
         *(f32 *)(dest + 0x58) = ((FAAMgr *)mgr)->getF(sKeyRad);
         *(f32 *)(dest + 0x5C) = ((FAAMgr *)mgr)->getF(sKeyLen);
-        *(f32 *)(dest + 0x60) = lbl_8056300C * ((FAAMgr *)mgr)->getFD(keyBase + 0x1EC, gZero);
+        *(f32 *)(dest + 0x60) = gGravity * ((FAAMgr *)mgr)->getFD(keyBase + 0x1EC, gZero);
         break;
     case 16:
     {
