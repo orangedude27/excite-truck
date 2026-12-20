@@ -392,9 +392,9 @@ extern "C" void fn_80243C1C(void *arg0)
     float inputX;
     float inputY;
     s32 limit;
+    s32 blinkOn;
     s32 len;
-    register s32 maxIdx;
-    register s32 blinkOn;
+    s32 maxIdx;
     s32 idx;
     s32 drawCursor;
 
@@ -664,7 +664,7 @@ void backspaceMenuTextEntry(void *menu) {
     appendTextPlaceholder(*(char **)((char *)menu + 0x18), *(char **)((char *)menu + 0x1C));
 }
 
-void fn_8024442C(void *menu) {
+void toggleMenuListTwoLabelFlag(void *menu) {
     /* Toggle the two-label flag (MenuListObject.toggle at +0x29) of this menu list. */
     *(s8 *)((u8 *)menu + 0x29) = !*(u8 *)((u8 *)menu + 0x29);
 }
