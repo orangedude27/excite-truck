@@ -626,7 +626,7 @@ void setDriverPendingAction(void *driver) {
 #pragma cplusplus reset
 
 /* Returns a random float in the configured [min, max) range using RNG slot 3. */
-float fn_80193D20(void) {
+float getAiBoostCooldownTime(void) {
 #define s_randMin sBoostWaitMin
 #define s_randMax sBoostWaitMax
     return randFloatInRange(3, s_randMin, s_randMax);
@@ -699,7 +699,7 @@ int __repair_literal;
   *((float *) (p + 0x1F8)) = -1000.0f;
   *((float *) (p + 0x1FC)) = -1000.0f;
   *((float *) (p + 0x204)) = -1000.0f;
-  *((float *) (p + 0x200)) = fn_80193D20();
+  *((float *) (p + 0x200)) = getAiBoostCooldownTime();
   *((float *) (p + 0x20C)) = 0.0f;
   if (getActivePhysicsCommandFlags() & 0x800)
   {
@@ -4076,7 +4076,7 @@ void fn_80198530(AIDriver *o)
         int hasTurbo = o->vehicle->turboTimer2588 > 0.0f;
         if (hasTurbo)
         {
-          float cooldown = fn_80193D20();
+          float cooldown = getAiBoostCooldownTime();
           float t = o->currentTime;
           o->boostWaitTime = t;
           o->boostCooldownTime = t + cooldown;
