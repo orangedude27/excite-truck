@@ -2050,7 +2050,7 @@ void toggleSampleOverlapDebugFlag(void) {
     *(s8*)&sSampleOverlapFlag = !sSampleOverlapFlag;
 }
 
-void toggleDebugTimeline(void) {
+/* Toggle the debug-timeline boolean flag sDebugTimelineFlag via its menu callback. */ void toggleDebugTimeline(void) {
     /* Toggle the debug-timeline boolean flag sDebugTimelineFlag via its menu callback. */
     *(s8*)&sDebugTimelineFlag = !sDebugTimelineFlag;
 }
