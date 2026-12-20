@@ -60,7 +60,7 @@ extern void *memset(void *, int, unsigned long);
     return (u32)&lbl_80559968; /* "unknown" */
 }
 #pragma scheduling off
-s32 alignUp(s32 value, s32 alignment) {
+/* Round value up to the next multiple of alignment (alignment is a power of two). */ s32 alignUp(s32 value, s32 alignment) {
     /* Round value up to the next multiple of alignment (alignment is a power of two). */
     return ((value + alignment) - 1) & ~(alignment - 1);
 }
