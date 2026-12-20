@@ -326,7 +326,7 @@ extern void boundedSprintf(char *, s32, const char *, ...);
 extern void hudDrawFormatted(void *, void *, const char *, ...);
 extern void *getGameStateSub(void);
 extern void fn_80232928(s32);
-extern void fn_80232930(void);
+extern void resetFontTemplateWord(void);
 extern void DrawList_saveViewport(void *, s32, s32, s32, s32);
 extern void DrawList_restoreViewport(void *, s32);
 extern s32 lbl_80558A98;
@@ -467,7 +467,7 @@ extern "C" void fn_8000F4F0(void)
       b.unk_0x18 = a.unk_0x18;
       fn_80232928(-1);
       hudDrawFormatted(&a, &b, (const char *) (&lbl_80558AA4), text, scale);
-      fn_80232930();
+      resetFontTemplateWord();
     }
   }
   DrawList_restoreViewport(scope, -1);

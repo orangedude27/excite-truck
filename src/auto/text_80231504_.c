@@ -944,7 +944,7 @@ void fn_80232928(void* templateWord) {
 }
 
 /* Reset the persistent font/outline template word fontTemplateWord to its default held in savedFontTemplateWord (zero at boot) -- the base word deriveOutlineTextColor merges primary styling into. */
-void fn_80232930(void) {
+void resetFontTemplateWord(void) {
     fontTemplateWord = (void *)savedFontTemplateWord;
 }
 

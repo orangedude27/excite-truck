@@ -70,7 +70,7 @@ extern "C" void interpolateHudEntry(void*, void*, void*, f32);
 extern "C" void* getRegisteredObject(s32);
 extern "C" s32 GetRacerCount(void);
 extern "C" void fn_80232928(s32);
-extern "C" void fn_80232930(void);
+extern "C" void resetFontTemplateWord(void);
 
 extern char lbl_802FDB68[], overheatOverlayVTable[];
 extern f32 lbl_80560478;
@@ -474,7 +474,7 @@ extern "C" u32 lbl_80558D00;
             u32 endColorRgb = __rlwinm(endColor, 0, 8, 31);
             fn_80232928((int)(endColorRgb | (u32)playerIndex));
             hudSetEntryText(&textData, STR_PERCENT_S, getLocalizedText(strings + 0x220));   /* "RaceOverlay:OVERHEAT" */
-            fn_80232930();
+            resetFontTemplateWord();
         }
     } else if (slot[3] > OVERLAY_WARN_MIN) {
         void* warnPane = layout->getPane(strings + 0x238);    /* "overheat_warn" */
@@ -857,7 +857,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             fn_80232928(-1);
             hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], lbl_80558D08, value, work.nameA);
             hudDrawFormatted(work.idsA[index], work.idsA[nextIndex], lbl_80558D08, value, work.nameB);
-            fn_80232930();
+            resetFontTemplateWord();
         }
     }
 }
