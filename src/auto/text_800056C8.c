@@ -1908,7 +1908,7 @@ extern "C" void drawContinuePrompt(void *object) {
     drawScaledText(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
 }
 #pragma cplusplus reset
-/* Virtual method of the ClosureOverlay UI class (alongside fn_8000797C/fn_80007984/deletePointerIfFlagged): reports a constant enabled value (1). */
+/* Virtual method of the ClosureOverlay UI class (alongside fn_8000797C/getOverlayClassName/deletePointerIfFlagged): reports a constant enabled value (1). */
 u32 fn_80007974(void) { return 1; }
 
 /* Return this UI overlay's flag byte at offset 0x14. */
@@ -1916,7 +1916,7 @@ u8 fn_8000797C(void *object) { return *((u8 *)object + 0x14); }
 
 extern u8 lbl_802FB6C0[];
 /* Return the "ClosureOverlay" name string that identifies this overlay type. */
-void *fn_80007984(void) {
+void *getOverlayClassName(void) {
     #define s_overlayName lbl_802FB6C0
     return s_overlayName;
     #undef s_overlayName
