@@ -221,7 +221,7 @@ scan_stop:
     return (gBootOptionMask >> 1) & 1;
 }
 
-/* Return bit 2 of the locale/language flag word assembled by parseBootOptions. */
+/* True when the "-pa_test" boot option (gBootOptionMask bit 2) is set by parseBootOptions. */
 int isPaHintOptionSet(void) { return (gBootOptionMask >> 2) & 1; }
 
 /* Return bit 3 of the startup-option flag word built by parseBootOptions: nonzero when the "-no_sound" switch is active. */
