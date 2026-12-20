@@ -3812,12 +3812,12 @@ int fn_801D8734(void) {
     return 0;
 }
 
-int startSurfaceChangeAse(int object) {
-    /* Reset the object's mode (+0x18) to 2 and its counter (+0x20) to 0, then stamp +0x10
-       with the current game time (sCurrentGameTime); returns 0. */
-    ((int *)object)[6] = 2;
-    ((int *)object)[8] = 0;
-    *(float *)((char *)object + 0x10) = sCurrentGameTime;
+int startSurfaceChangeAse(struct SurfaceChangeAse *action) {
+    /* Start the SurfaceChange_ASE action: state -> running (2), applied -> 0,
+       startTime = current game time; updateSurfaceChangeAse steps it from here. */
+    action->state = TIMED_EFFECT_RUNNING;
+    action->applied = 0;
+    action->startTime = sCurrentGameTime;
     return 0;
 }
 
