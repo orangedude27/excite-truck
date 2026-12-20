@@ -1907,7 +1907,7 @@ void fn_80181474(void *obj, float x, float y) {
 }
 
 /* Update the running minimum at +0x50 with value, always recording the latest value at +0x54. */
-void updateRunningMinimum(void *tracker, int value) {
+/* Records value at +0x54 and keeps the running minimum at +0x50 (read back by fn_801815CC). */ void updateRunningMinimum(void *tracker, int value) {
  int minSoFar=*(int *)((char *)tracker+0x50);
  *(int *)((char *)tracker+0x54)=value;
  if(minSoFar>value) *(int *)((char *)tracker+0x50)=value;
