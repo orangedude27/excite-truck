@@ -1104,7 +1104,7 @@ extern s32 sBottomBarArtNames[];
 extern u8 sEmptyItemLabel;
 #pragma push
 #pragma scheduling invalid_target
-void initSelectorKeyBindingRow(void *item, s32 keyCode, s32 delta, s32 handler) {
+/* Initialize a kind-6 selector-menu row: a key-binding holding the handler, key code and delta, with the default empty label. */ void initSelectorKeyBindingRow(void *item, s32 keyCode, s32 delta, s32 handler) {
     /* Initialize a kind-6 debug-menu item: a key-binding row holding the handler,
      * key code and delta, with the default empty label. */
     struct MenuRow {
