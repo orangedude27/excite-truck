@@ -5647,7 +5647,7 @@ void bta_sys_event(BT_HDR *msg) {
     extern char lbl_80315024[];
     extern u8 sBtaSys[];
     extern void fn_80070954(u32, void *, u16);
-    extern void fn_80073A00(void);
+    extern void postBtaDmDisableEvent(void);
     u8 subsystemId;
     u8 shouldFree = 1;
 
@@ -5657,7 +5657,7 @@ void bta_sys_event(BT_HDR *msg) {
     /* sBtaSys+0x7E: system disabled flag */
     if (sBtaSys[0x7E] != 0) {
         if (msg->event == 0x101)
-            fn_80073A00();
+            postBtaDmDisableEvent();
         GKI_freebuf(msg);
         return;
     }
@@ -6151,7 +6151,7 @@ void bta_dm_keep_acl(void *p_msg) {
     }
 }
 
-void fn_80073A00(void) {
+void postBtaDmDisableEvent(void) {
     /* Report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held
      * at +0x50; used when a disable event arrives while BTA is already disabled. */
     ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
