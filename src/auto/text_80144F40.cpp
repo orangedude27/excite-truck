@@ -2479,7 +2479,7 @@ extern "C" s32 DVDGetCurrentDiskID(void) {
 }
 
 /* Fixed-value stub: always returns the sentinel constant 0xC0C0C0C0. */
-extern "C" s32 fn_80148274(void) {
+extern "C" s32 getAdapterDefaultColor(void) {
     return 0xC0C0C0C0;
 }
 
