@@ -10636,7 +10636,9 @@ extern "C" void vfWidgetEnableAlt(void *widget) {
 }
 
 extern "C" void deactivateWidgetAlt2(void *widget) {
-    // Deactivate the widget (flag +0x18 = 0) and, if it tracks a live value (+0x1A), request a redraw (+0x234).
+    /* Deactivate a UI widget (duplicate of deactivateWidget): clear its active
+       flag (+0x18) and, if it is still live (+0x1A), mark it dirty (+0x234) so
+       the screen redraws it. */
     if ((*(u8 *)((u8 *)widget + 0x1A)) != 0) {
         (*(u8 *)((u8 *)widget + 0x234)) = 1;
     }
