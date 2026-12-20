@@ -1392,7 +1392,7 @@ void fn_80275D0C(void *arg0, void *arg1)
     *(float *)((char *)camera + 0xBC) = *(float *)((char *)camera + 0x1D4);
 }
 
-void applyCameraBlendTransform(CamState *camera) {
+/* Camera mode 25: refresh the camera from the running blend record and copy its view matrix into +0x58 and FOV into +0xBC. */ void applyCameraBlendTransform(CamState *camera) {
     /* Camera mode 25: copy the shared default-camera record's view matrix, translation
      * vector and trailing FOV float into this camera at +0x58 and +0xBC. */
     getCurrentCameraTransform((int)&camera->viewMatrix, (int)camera + 0xBC);
