@@ -2016,7 +2016,7 @@ f32 getScreenLayoutTop(void) {
 
 extern f32 gScreenLayoutBox[];
 /* Bottom edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
-f32 getScreenLayoutBottom(void) {
+/* Bottom edge of the whole-screen layout box gScreenLayoutBox ({top, left, right, bottom}). */ f32 getScreenLayoutBottom(void) {
     return gScreenLayoutBox[3];
 }
 
