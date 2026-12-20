@@ -529,7 +529,7 @@ extern s32 getTopBarArtName(s32 *);
 extern s32 fn_802619D8(s32 *, s32);
 extern s32 fn_80261A08(s32 *, s32);
 extern void fn_802619E8(void *, s32, s32);
-extern void fn_80261980(void *, s32, s32, s32);
+extern void initDbgValueMenuItem(void *, s32, s32, s32);
 extern void setDbgMenuCallbackItem(void *, s32);
 extern void addDebugMenuItemCallback(void *, s32);
 extern void fn_80261AE8(s32 *, s32);
@@ -642,9 +642,9 @@ extern "C" void fn_80260954(s32 arg0) {
            fn_802619E8(&frame.objects[9], (s32)(stringBase + 0x228), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 5);
            fn_802619E8(&frame.objects[10], (s32)(stringBase + 0x238), value);
-          fn_80261980(&frame.objects[11], (s32)(stringBase + 0x248),
+          initDbgValueMenuItem(&frame.objects[11], (s32)(stringBase + 0x248),
                       getTopBarArtName(&sp8), 0);
-          fn_80261980(&frame.objects[12], (s32)(stringBase + 0x258),
+          initDbgValueMenuItem(&frame.objects[12], (s32)(stringBase + 0x258),
                       getBottomBarArtName(&sp8), 0);
           initSelectorKeyBindingRow(&frame.objects[13], 0x126, 0, (s32)selectorMoveCursorUp);
           initSelectorKeyBindingRow(&frame.objects[14], 0x128, 0, (s32)selectorMoveCursorDown);
@@ -1204,7 +1204,7 @@ extern u8 sEmptyItemLabel;
 #pragma scheduling invalid_target
 /* Initialize a debug-menu item of kind 3: store the label pointer, the data
  * value and one kind-specific word, and clear the last word (DbgMenuItem). */
-void fn_80261980(void *item, s32 name, s32 data, s32 a) {
+void initDbgValueMenuItem(void *item, s32 name, s32 data, s32 a) {
     s32 zero;
     *(s32 *)item = name;
     zero = 0;
