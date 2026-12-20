@@ -4458,7 +4458,7 @@ extern "C" int allListItemsValid(void *list) {
 }
 #pragma cplusplus reset
 /* Forward v9() to the sub-object m_a of this black plane. */
-extern "C" void forwardTBlackPlaneSubV9(void* plane) {
+/* Vtable thunk: forwards the black plane's virtual v9() to its sub-object (m_a at +4). */ extern "C" void forwardTBlackPlaneSubV9(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v9();
 }
 #pragma cplusplus on
