@@ -3657,7 +3657,7 @@ extern "C" void fn_800CF930(void) {
 
 }
 
-extern "C" void fn_800CF934(void *holder) {
+extern "C" void Manager_onEvent(void *holder) {
     /* Invoke the first virtual method of the callback object stored at +4, if present. */
     struct Callback { virtual void invoke(); };
     void *callback = *(void **)((u8 *)holder + 4);
