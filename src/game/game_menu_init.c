@@ -267,7 +267,7 @@ extern int fn_80028F94(char*, const char*, int);
  *   resPathPrefix  .sdata "res:"      - resource-path prefix, compared for but never used
  *   interludeModeFlag  .sbss              - boot flag, set to 1 once the interlude option was given
  * parseBootOptions walks the option-name table at lbl_802FD528 (name, flag, handler) over the argument
- * string and ORs the flags of the options it finds into lbl_8055D5A0. */
+ * string and ORs the flags of the options it finds into gBootOptionMask. */
 #define INTERLUDE_OPT_LEN 9 /* strlen("interlude") */
 #define RES_PATH_PREFIX_LEN 4 /* strlen("res:") */
 

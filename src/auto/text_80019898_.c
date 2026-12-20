@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_8055D5A0;
+extern unsigned int gBootOptionMask;
 extern int strlen(const char *);
 extern int strncmp(const char *, const char *, unsigned int);
 extern unsigned char __current_locale[];
@@ -141,7 +141,7 @@ void parseBootOptions(const char *arg0) {
     void *tableRoot;
     const unsigned short *table;
     unsigned int *temp;
-    lbl_8055D5A0 = 0;
+    gBootOptionMask = 0;
     temp = (unsigned int *)lbl_802FD528;
     entry = temp;
     input = (unsigned char *)arg0;
@@ -149,7 +149,7 @@ void parseBootOptions(const char *arg0) {
     while (entry[0] != 0) {
         result = ((char *(*)(const char *))fn_80019898)((const char *)input);
         if (result != 0) {
-            lbl_8055D5A0 |= entry[1];
+            gBootOptionMask |= entry[1];
             if (entry[2] != 0) {
                 clear = (unsigned int *)((char *)buffer - 4);
                 for (i = 0; i < clearCount; i++) {
@@ -210,39 +210,39 @@ scan_stop:
         }
         entry += 3;
     }
-    if (lbl_8055D5A0 & 0x24)
-        lbl_8055D5A0 |= 1;
+    if (gBootOptionMask & 0x24)
+        gBootOptionMask |= 1;
 }
 /* Return bit 0 of the locale/language flag word assembled by parseBootOptions. */
-int isDirectToTrackOptionSet(void) { return lbl_8055D5A0 & 1; }
+int isDirectToTrackOptionSet(void) { return gBootOptionMask & 1; }
 
 int isModelTestOptionSet(void) {
     /* Return bit 1 of the parsed command-line option mask: the "-model_test" flag set by parseBootOptions. */
-    return (lbl_8055D5A0 >> 1) & 1;
+    return (gBootOptionMask >> 1) & 1;
 }
 
 /* Return bit 2 of the locale/language flag word assembled by parseBootOptions. */
-int isPaHintOptionSet(void) { return (lbl_8055D5A0 >> 2) & 1; }
+int isPaHintOptionSet(void) { return (gBootOptionMask >> 2) & 1; }
 
 /* Return bit 3 of the startup-option flag word built by parseBootOptions:
    nonzero when the "-no_sound" switch is active. */
-int fn_80019B60(void) { return (lbl_8055D5A0 >> 3) & 1; }
+int fn_80019B60(void) { return (gBootOptionMask >> 3) & 1; }
 
 /* Return bit 6 of the locale/language flag word assembled by parseBootOptions. */
-int isGxTestOptionSet(void) { return (lbl_8055D5A0 >> 6) & 1; }
+int isGxTestOptionSet(void) { return (gBootOptionMask >> 6) & 1; }
 
 /* Return bit 7 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B78(void) { return (lbl_8055D5A0 >> 7) & 1; }
+int fn_80019B78(void) { return (gBootOptionMask >> 7) & 1; }
 
 /* Return bit 8 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B84(void) { return (lbl_8055D5A0 >> 8) & 1; }
+int fn_80019B84(void) { return (gBootOptionMask >> 8) & 1; }
 
 /* Return bit 12 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B90(void) { return (lbl_8055D5A0 >> 12) & 1; }
+int fn_80019B90(void) { return (gBootOptionMask >> 12) & 1; }
 
 /* Return bit 9 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B9C(void) { return (lbl_8055D5A0 >> 9) & 1; }
+int fn_80019B9C(void) { return (gBootOptionMask >> 9) & 1; }
 
 /* Return bit 10 of the locale/language flag word assembled by parseBootOptions. */
-int isBootOption400Set(void) { return (lbl_8055D5A0 >> 10) & 1; }
+int isBootOption400Set(void) { return (gBootOptionMask >> 10) & 1; }
 

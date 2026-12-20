@@ -5,7 +5,7 @@ extern void initRngSlot(int);
 
 #define RNG_STATE_SIZE 0x19C
 #define InitRngState fn_80129E34       /* initialize RNG state block with two seeds */
-#define IsDebugSeedOverrideEnabled isDirectToTrackOptionSet /* lbl_8055D5A0 bit 0 */
+#define IsDebugSeedOverrideEnabled isDirectToTrackOptionSet /* gBootOptionMask bit 0 */
 #define DebugPrintf Abend_Log
 #define sSeedLogFormat lbl_8032A5C0    /* "seed[%d]: %d, %d" */
 #define gRngStateBuffer lbl_804223F8   /* array of 0x19C-byte RNG state entries */
