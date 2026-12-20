@@ -429,7 +429,7 @@ void clearSelectorGroupDimFlag(void *widget) {
 }
 
 void clearSelectorRowCursorFlag(void *row) {
-    /* Clear this selector row's on-cursor flag at +0x1C (SelectorGroupRow.on_cursor). */
+    /* Clear the selector row's on-cursor flag at +0x1C (SelectorGroupRow.on_cursor). */
     *(u8 *)((u8 *)row + 0x1C) = 0;
 }
 
