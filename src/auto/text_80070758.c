@@ -465,7 +465,7 @@ extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
-extern void fn_80071508(u8);
+extern void setBtaTraceLevel(u8);
 extern void stopProtocolTimer(void *, s32, void *);
 extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
@@ -2333,7 +2333,7 @@ s32 fn_8006A460(s32 arg0) {
 
     debugPrint(lbl_80313464);
     bteInitStack();
-    fn_80071508(lbl_8055DC34);
+    setBtaTraceLevel(lbl_8055DC34);
     setL2capTraceLevel(lbl_8055DC34);
     setBteTraceLevel(lbl_8055DC34);
     debugPrint(lbl_8031347C);
@@ -11825,7 +11825,7 @@ void fn_8007DEF4(void *p_msg) {
 }
 
 /* Set the BTA subsystem trace level, which controls debug logging verbosity across the Bluetooth modules. */
-void fn_80071508(u8 level) {
+void setBtaTraceLevel(u8 level) {
     sBtaTraceLevel = level;
 }
 

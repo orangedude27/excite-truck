@@ -464,7 +464,7 @@ extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
-extern void fn_80071508(u8);
+extern void setBtaTraceLevel(u8);
 extern void stopProtocolTimer(void *, s32, void *);
 extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
@@ -2519,7 +2519,7 @@ extern u8 lbl_8031A3B0[];
 extern void btm_sco_acl_removed(BD_ADDR addr);
 
 
-extern void fn_80071508(u8 level);
+extern void setBtaTraceLevel(u8 level);
 
 
 extern void fn_80071510(void *p_cb, s32 period, u8 timer_id);

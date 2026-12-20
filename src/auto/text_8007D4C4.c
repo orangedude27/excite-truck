@@ -464,7 +464,7 @@ extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
-extern void fn_80071508(u8);
+extern void setBtaTraceLevel(u8);
 extern void stopProtocolTimer(void *, s32, void *);
 extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
