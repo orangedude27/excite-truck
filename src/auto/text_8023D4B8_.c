@@ -533,7 +533,7 @@ __repair_literal = 2;
     return obj;
 }
 
-s32 handleControlDefaultsCommand(void) {
+/* Control-config command handler: reset every configurable control to defaults, report success */ s32 handleControlDefaultsCommand(void) {
 #define ResetControlsToDefaults resetControlDefaults
     /* Control-config screen command handler: reset every configurable control to its defaults, then report success. */
     ResetControlsToDefaults();
