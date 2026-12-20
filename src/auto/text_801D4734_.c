@@ -4223,7 +4223,7 @@ extern "C" void stepTimedEffect(void *effectPtr) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void dispatchVirtual0x34OnEffect(void *effect) {
+/* Virtual-dispatch thunk: invoke the effect object's virtual method at vtable +0x34 (slot 13), same shape as dispatchVirtual0x34OnCue. */ extern "C" void dispatchVirtual0x34OnEffect(void *effect) {
     /* Virtual dispatch on an action-sequence TimedEffect cue: jump to the
        vtable entry at offset 0x34 (vtable slot 13) on effect. */
     struct TimedEffectVtbl {
