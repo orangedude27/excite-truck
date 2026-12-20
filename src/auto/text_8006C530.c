@@ -475,7 +475,7 @@ extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void fn_800826D4(void);
-extern void fn_800833E8(void *);
+extern void gap_conn_cb(void *);
 extern void fn_800833F4(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
@@ -15331,7 +15331,7 @@ typedef struct {
 void GAP_Init(void) {
     /* Initialize the GAP control block (zeroed) and install default L2CAP callbacks. */
     memset(lbl_803C3740, 0, 0x3AC);
-    *(void **)(lbl_803C3740 + 0x20) = fn_800833E8;
+    *(void **)(lbl_803C3740 + 0x20) = gap_conn_cb;
     *(void **)(lbl_803C3740 + 0x24) = fn_800833F4;
     *(u8 *)(lbl_803C3740 + 0x28) = 5;
     fn_800826D4();
@@ -15678,10 +15678,10 @@ void btm_cback(u32 index, void *param) {
 }
 /* Default GAP connection callback: forward the event to the BTM dispatcher
    on channel 0 (connection events). */
-void fn_800833E8(void *param) { btm_cback(0, param); }
+void gap_conn_cb(void *param) { btm_cback(0, param); }
 
 /* GAP inquiry callback: forward the event to the BTM dispatcher on channel 1
-   (inquiry events), the counterpart of fn_800833E8's connection channel 0. */
+   (inquiry events), the counterpart of gap_conn_cb's connection channel 0. */
 void fn_800833F4(void *param) { btm_cback(1, param); }
 
 extern char lbl_80317558[];

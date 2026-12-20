@@ -474,7 +474,7 @@ extern u8 lbl_802EEB60[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
-extern void fn_800833E8(void *);
+extern void gap_conn_cb(void *);
 extern void fn_800833F4(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);

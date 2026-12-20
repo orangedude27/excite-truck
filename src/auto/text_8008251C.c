@@ -475,7 +475,7 @@ extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void fn_800826D4(void);
-extern void fn_800833E8(void *);
+extern void gap_conn_cb(void *);
 extern void fn_800833F4(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
@@ -2933,7 +2933,7 @@ typedef struct {
 void GAP_Init(void) {
     /* Initialize the GAP control block (zeroed) and install default L2CAP callbacks. */
     memset(lbl_803C3740, 0, 0x3AC);
-    *(void **)(lbl_803C3740 + 0x20) = fn_800833E8;
+    *(void **)(lbl_803C3740 + 0x20) = gap_conn_cb;
     *(void **)(lbl_803C3740 + 0x24) = fn_800833F4;
     *(u8 *)(lbl_803C3740 + 0x28) = 5;
     fn_800826D4();
@@ -2995,7 +2995,7 @@ extern void gap_congestion_ind(u16 cid, u16 congest);
 extern u8 lbl_803173E0[];
 #pragma scheduling on
 
-extern void fn_800833E8(void *param);
+extern void gap_conn_cb(void *param);
 
 
 extern void fn_800833F4(void *param);
