@@ -991,7 +991,7 @@ void fn_80176F24(void) {
 }
 
 /* Physics-listener fan-out invoker: call a listener's 3rd virtual method
-   (vtable +0x10). fn_801777A8 hands this to forEachPhysicsListener to run that
+   (vtable +0x10). invokeAllPhysicsListenersSlot2 hands this to forEachPhysicsListener to run that
    slot on every registered listener. */
 extern "C" void callPhysicsListenerSlot2(void* listener) {
     struct Dummy {
@@ -1086,7 +1086,7 @@ void notifyAllPhysicsListeners(void) { forEachPhysicsListener((void *)notifyPhys
 void notifyPhysicsListeners(void) { forEachPhysicsListener((void *)callPhysicsListenerUpdate); }
 /* Runs the slot-2 virtual method on every registered listener by handing the
    fan-out callback callPhysicsListenerSlot2 to the per-listener iteration helper. */
-void fn_801777A8(void) { forEachPhysicsListener(&callPhysicsListenerSlot2); }
+void invokeAllPhysicsListenersSlot2(void) { forEachPhysicsListener(&callPhysicsListenerSlot2); }
 
 /* Runs the slot-3 virtual method on every registered listener by handing the
    fan-out callback callPhysicsListenerSlot14 to the per-listener iteration helper. */

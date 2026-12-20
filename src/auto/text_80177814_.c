@@ -1453,7 +1453,7 @@ extern "C" void initDebugActionTimeline(void);
 extern "C" void musicPreRaceInit(void);
 extern "C" void startWeatherSounds(void);
 extern "C" void updateAllManagers(void);
-extern "C" void fn_801777A8(void);
+extern "C" void invokeAllPhysicsListenersSlot2(void);
 extern "C" void resetTerrainWeights(void);
 extern "C" void fn_80177814(int *);
 extern "C" void seedRngSlot(int, int, int);
@@ -1569,7 +1569,7 @@ extern "C" void fn_80179320(void)
   musicPreRaceInit();
   startWeatherSounds();
   updateAllManagers();
-  fn_801777A8();
+  invokeAllPhysicsListenersSlot2();
 }
 #pragma cplusplus off
 /* Enable a flag via setVmemTrackingEnabled, query iteration count for sFrameStepTimer via fn_801787B4, then run fn_80177F40 that many times. */
