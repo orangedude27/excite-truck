@@ -415,7 +415,7 @@ float GetPlayerProgressTimer(void) {
 #pragma cplusplus reset
 #pragma pop
 
-int fn_8016616C(void) {
+int hasExceededTimeLimit(void) {
     /* Return whether the current progress timer (lbl_8055E320) has exceeded
      * this session's timing threshold at gTuningParams+0x48. */
     return lbl_8055E320 > *(float *)((char *)&gTuningParams + 0x48);
@@ -786,7 +786,7 @@ extern "C" void fn_80166A24(void)
   {
     return;
   }
-  wasActive = ((int (*)(void)) fn_8016616C)();
+  wasActive = ((int (*)(void)) hasExceededTimeLimit)();
   gameClock = sCurrentGameTime;
   lbl_8055E31C = lbl_805618D0;
   if ((*(((unsigned char *) (&gTuningParams)) + 0x4D)) != 0)
@@ -794,7 +794,7 @@ extern "C" void fn_80166A24(void)
     lbl_8055E31C *= getSpeedRatio();
   }
   lbl_8055E320 = GetPlayerProgressTimer();
-  if (((int (*)(void)) fn_8016616C)() && (!wasActive))
+  if (((int (*)(void)) hasExceededTimeLimit)() && (!wasActive))
   {
     if (lbl_8055E328 != 0)
     {
