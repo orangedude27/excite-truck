@@ -9675,7 +9675,7 @@ extern "C" void clipCanvasToRect(void *, s32, s32, s32, s32);
     restoreCanvasClipRect((void *)canvas, &savedRect);
 }
 
-/* Pack a screen-grid position into a unique element id (1000 columns per row). */
+/* Pack a screen-grid (column, row) position into a unique element id, 1000 columns per row. */
 extern "C" s32 packCellId(s32 column, s32 row) {
     return column + row * 1000;
 }
