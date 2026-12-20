@@ -4623,7 +4623,7 @@ extern "C" void Pause__Q46nw4hbm3snd6detail10BasicSoundFbi(void *self, bool paus
 }
 #pragma dont_inline on
 
-extern "C" void fn_800E8F54(void *self, int value) {
+extern "C" void setAutoStopCounter(void *self, int value) {
     /* Store value at +0x6C and set the flag byte at +0x66 to 1 exactly when value > 0
        (the (-v & ~v) >> 31 sign trick). */
     *(int *)((char *)self + 0x6C) = value;
