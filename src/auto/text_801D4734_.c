@@ -2228,8 +2228,8 @@ done_text:
 extern char kSoundEffectASEName[];
 extern char textASEVtable[];
 extern char kTextASEName[];
-/* Return the address of the "Text_ASE" name string, used to register and
-   identify that action-sequence element class. */
+/* Return the address of the kTextASEName "Text_ASE" string, the class name used
+   to register and identify the Text_ASE action-sequence element. */
 int getTextASEClassName(void) {
     return (int)kTextASEName;
 }
