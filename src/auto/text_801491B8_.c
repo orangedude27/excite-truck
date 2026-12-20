@@ -290,7 +290,7 @@ extern void fn_80128668(void *);
     return str;
 }
 
-void advancePaletteColorIndex(int *object) {
+/* Advance the object's 4-entry palette color index (0..3) to the next entry, wrapping at 4. */ void advancePaletteColorIndex(int *object) {
     /* Advance the object's 4-entry palette color index (0..3) to the next entry, wrapping at 4. */
     object[1] = (object[1] + 1) % 4;
 }
