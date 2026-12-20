@@ -2828,14 +2828,14 @@ extern "C" void fn_80215824(void) {
     /* Empty no-op: a default callback/virtual slot with no behaviour. */
 }
 
-extern "C" void forwardArgsToVirtualSlot2(void *self, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6) {
+/* Thunk that forwards args 1-3 and 6 to virtual slot 2 of self, dropping args 4 and 5. */ extern "C" void forwardArgsToVirtualSlot2(void *self, void *a1, void *a2, void *a3, void *unused1, void *unused2, void *a6) {
     /* Forward to virtual slot 2 of self, passing args 1-3 and 6 (args 4 and 5 are ignored). */
     struct Obj {
         virtual void v0();
         virtual void v1();
         virtual void v2(void *, void *, void *, void *);
     };
-    ((Obj *)self)->v2(arg1, arg2, arg3, arg6);
+    ((Obj *)self)->v2(a1, a2, a3, a6);
 }
 
 /* Return 1 if the point (x,y) lies inside the widget's bounds [left,right) x [top,bottom), queried through its virtual bounds method. */ extern "C" s32 isPointInBounds(void *self, s32 boundsArg0, s32 boundsArg1, s32 x, s32 y) {
