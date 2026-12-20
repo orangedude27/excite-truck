@@ -2139,7 +2139,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   {
     f32 v = getTimerFraction((f32 *) (b + 0xA8));
     s32 c = timerFractionToAlpha(v);
-    s32 col = (c << 24) | 0xFF7F00;
+    s32 col = 0xFF7F00 | (c << 24);
     computeHudTimerPoints(outA, outB, v);
     f32 t = (v - lbl_805614E4) / lbl_80561554;
     f32 f = lbl_805614AC;
@@ -2152,9 +2152,9 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   if (x < (*((f32 *) (lbl_8042FB3C + 8))))
   {
     f32 q = x / (*((f32 *) (lbl_8042FB3C + 8)));
-    f32 one = lbl_805614AC;
+    f32 one = 1.0f;
     f32 diff = one - q;
-    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) (lbl_8056151C * diff)) << 24) | 0xFFFFFF, (s32) (lbl_80561568 * (one - diff)), *((s32 *) (a0 + 0xA8)), lbl_80561510, lbl_80561560, lbl_80561548, kZeroScalar, lbl_80561524, lbl_80561564, kZeroScalar, kZeroScalar, one, one);
+    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) (255.0f * diff)) << 24) | 0xFFFFFF, (s32) (100.0f * (one - diff)), *((s32 *) (a0 + 0xA8)), 320.0f, 160.0f, 50.0f, 0.0f, 1.57079637f, 0.062831856f, 0.0f, 0.0f, one, one);
   }
 }
 #pragma pop
@@ -2955,7 +2955,7 @@ extern "C" void startTimer(void *);
 extern "C" s32 isTimerRunning(void *);
 extern "C" u8 *fn_801421C0(u8 *);
 extern "C" void fn_801421C84(void *, s32);
-extern "C" f32 fn_801429D0(f32, f32);
+extern "C" f32 floatMax(f32, f32);
 extern "C" f32 fn_801429E0(f32, f32);
 extern "C" void updateCarEntryState(void *);
 extern "C" void fn_801421D8(void *, void *);
@@ -3051,7 +3051,7 @@ extern "C" void fn_80141574(char *arg0) {
                             switch (fn_8013CBC0(e, i)) {
                             case 1: {
                                 updateCarEntryState(e);
-                                *(f32 *)(e + 0x108) = fn_801429D0(fn_801429E0(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
+                                *(f32 *)(e + 0x108) = floatMax(fn_801429E0(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 s32 c = *(s32 *)(e + 0xC);
                                 *(s32 *)(e + 0xC) = c + 1;
@@ -3109,7 +3109,7 @@ extern "C" void fn_80141574(char *arg0) {
                         }
                         getRegisteredObject(i);
                         f32 vf = isSpinning(e) != 0 ? lbl_80561498 : kZeroScalar;
-                        *(f32 *)(e + 0x108) = fn_801429D0(vf, *(f32 *)(e + 0x108) - f29);
+                        *(f32 *)(e + 0x108) = floatMax(vf, *(f32 *)(e + 0x108) - f29);
                         if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
                             fn_80142B60((void *)*(s32 *)(self + 0x27C));
                         if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(e + 0x108)) != 0)
@@ -3734,7 +3734,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
     return elapsed >= kZeroScalar && elapsed < *(f32 *)timer;
 }
 
-extern "C" f32 fn_801429D0(f32 a, f32 b) {
+extern "C" f32 floatMax(f32 a, f32 b) {
     /* Return the larger of two floats (a > b ? a : b). */
     if (!(a > b)) return b;
     return a;

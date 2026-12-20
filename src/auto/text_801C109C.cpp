@@ -9,7 +9,7 @@ extern float lbl_80562928;
 extern "C" {
 void GXInitLightAttnA_80144B44(void *, float, float, float);
 void fn_8001BA68(float *);
-float fn_801429D0(float, float);
+float floatMax(float, float);
 void fn_80144CD0(float *, float *, int);
 void fn_80144D64(int *, int *);
 void vec3Copy(void *, float *);
@@ -1001,14 +1001,14 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             transformPoint((int *)(*(int *)((char *)effect + 0x24) + vecOff), viewPos, mtx);
             fn_8001BA68(dirVec);
             vec3_sub(dirVec, localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
-            f24 = fn_801429D0(fn_801C0E44(dirVec), lbl_8056293C);
+            f24 = floatMax(fn_801C0E44(dirVec), lbl_8056293C);
             scaleAddVec3(normalSum, normalSum, dirVec, f29 * *(float *)(*(int *)((char *)effect + 0x34) + vecIdx));
             scaleAddVec3(hitSum, hitSum, (float *)(*(int *)((char *)effect + 0x24) + vecOff), f24);
             f30 += f24;
         }
     }
     if (hitPos != 0)
-        scaleVec3(hitPos, hitSum, lbl_8056290C / fn_801429D0(f30, lbl_80562944));
+        scaleVec3(hitPos, hitSum, lbl_8056290C / floatMax(f30, lbl_80562944));
     if (outNormal != 0)
         vec3Copy((void *)outNormal, normalSum);
 }

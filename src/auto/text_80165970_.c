@@ -745,7 +745,7 @@ void fn_80166898(void) {
 #pragma pop
 extern char lbl_8032FF6C[];
 extern float sCurrentGameTime;
-extern float fn_801429D0(float, float);
+extern float floatMax(float, float);
 extern float remapRange(float, float, float, float, float);
 extern float clampFloat(float, float);
 extern void *getSceneCallbackSingleton(void);
@@ -831,7 +831,7 @@ extern "C" void fn_80166A24(void)
       delta = time - stateValue;
       if (hasTimeElapsed((float *) (temp_r31 + 0x1C)))
       {
-        firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
+        firstValue = floatMax(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
         ((void (*)(float *, float, float)) setRandomGateTime)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
         amount = remapRange(*((float *) (&gTuningParams)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
         active = (time > (*((float *) (params + 0x18)))) && (time < (*((float *) (params + 0x1C))));

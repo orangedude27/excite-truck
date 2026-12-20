@@ -1230,7 +1230,7 @@ extern void fn_8001BA68();
 extern void vec3DotProduct(void);
 extern void vec3Copy(void *, void *);
 extern float fn_80144CC8(float);
-extern float fn_801429D0(float, float);
+extern float floatMax(float, float);
 extern void approachVector3(void *, float *, float *, float *, float);
 extern float floatSqrt(float);
 extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
@@ -1288,7 +1288,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
         } else {
             GXInitLightAttnA_801BFEBC(stickDir,
                 *(float *)(pad + 0),
-                -floatSqrt(fn_801429D0(sNullFloat,
+                -floatSqrt(floatMax(sNullFloat,
                     (sUnitFloat - fn_80144CC8(*(float *)(pad + 0))) + fn_80144CC8(*(float *)(pad + 4)))),
                 *(float *)(pad + 4));
         }
@@ -1443,7 +1443,7 @@ void fn_8025AE18(void *arg0) {
         temp = lbl_80563B20 + size;
         size = temp;
         camera = (char *)DrawList_getCurrentMatrix();
-        fn_801429D0(ratio, size);
+        floatMax(ratio, size);
         scaleAddVec3(obj + 0x78, camera + 0x24, camera + 0x18);
         fn_8001BA68(vec);
         z = fn_8025B0A8(&ranges[4]);

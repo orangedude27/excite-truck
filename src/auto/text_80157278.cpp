@@ -10,7 +10,7 @@ extern "C" f32 emitBonusTrackerValue(void*, void*);
 extern "C" void clearBonusListenerPending(void*);
 extern "C" f32 getFramePlayerSpeed(void*);
 extern f32 lbl_802F9478[];
-extern "C" f32 fn_801429D0(f32, f32);
+extern "C" f32 floatMax(f32, f32);
 extern "C" f64 lbl_80561780;
 extern "C" char lbl_8032F39C[];
 extern "C" f32 lbl_8042FD08[];
@@ -2241,9 +2241,9 @@ skip_reset:
     }
     if (*(s32*)(p+0x264) > 0 && ((Fn8015889C*)a)->v23() > 0)
         *(s32*)(p+0x2cc) |= 1;
-    *(f32*)(p+0x254) = fn_801429D0(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
+    *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
     if (!fn_8015A404(arg1) && !((Fn8015889C*)a)->v37())
-        *(f32*)(p+0x254) = fn_801429D0(*(f32*)(p+0x254), lbl_8056179C);
+        *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
     f32 result = F32_ZERO;
     end = 0;
     if (((Fn8015889C*)a)->v39()) {
@@ -2547,9 +2547,9 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
         }
         if (!p[0x2f0]) *(s32*)(p+0x26c) = 0;
     }
-    *(f32*)(p+0x254) = fn_801429D0(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
+    *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
     if (!fn_8015A404(playerCar) && !((Fn8015889C*)tracker)->v37())
-        *(f32*)(p+0x254) = fn_801429D0(*(f32*)(p+0x254), lbl_8056179C);
+        *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
     f32 result = F32_ZERO;
     end = 0;
     if (((Fn8015889C*)tracker)->v39()) {
@@ -2687,9 +2687,9 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     }
     t = *(f32 *)(p + 0x254) - *(const f32 *)&lbl_8056177C;
     *(u8 *)(p + 0x26c) = 0;
-    *(f32 *)(p + 0x254) = fn_801429D0(F32_ZERO, t);
+    *(f32 *)(p + 0x254) = floatMax(F32_ZERO, t);
     if (fn_8015A404((void *)arg1) == 0 && self->v37() == 0) {
-        *(f32 *)(p + 0x254) = fn_801429D0(*(f32 *)(p + 0x254), lbl_8056179C);
+        *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), lbl_8056179C);
     }
     result = F32_ZERO;
     end = 0;
@@ -2717,10 +2717,11 @@ extern "C" void fn_8015B0A4(Unk801577F0* arg0) {
         }
         arg0->m260 = 0;
         f32 a = F32_ZERO;
+        Unk801577F0* self = arg0;
         f = F32_ONE;
-        arg0->m254 = a;
-        arg0->m25c = f;
-        arg0->v31();
+        self->m254 = a;
+        self->m25c = f;
+        self->v31();
     }
     s32 zero = 0;
     count = *(s32*)((u8*)arg0 + 0x278);
@@ -3303,6 +3304,7 @@ extern "C" void resetTimedBonusTracker(Unk801577F0* tracker) {
 extern "C" void fn_8015C1B0(Unk801577F0* arg0) {
     f32 f;
     s32 count = arg0->m260;
+    s32 *temp;
     arg0->m264 = 0;
     if (count > 0) {
         void* r3 = *(void**)((u8*)arg0 + 0x258);
@@ -3319,7 +3321,8 @@ extern "C" void fn_8015C1B0(Unk801577F0* arg0) {
     s32 count2 = *(s32*)((u8*)arg0 + 0x26C);
     if (count2 > 0) {
         ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x48203, arg0->m4, count2);
-        *(s32*)((u8*)arg0 + 0x26C) = 0;
+        temp = (s32*)((u8*)arg0 + 0x26C);
+        *temp = 0;
     }
     f = F32_ZERO;
     *(s32*)((u8*)arg0 + 0x274) = 0;
@@ -3381,10 +3384,10 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
     }
 
     // hold timer: one frame less, but never below zero (lbl_8056177C is one 60 Hz frame)
-    tracker->m254 = fn_801429D0(F32_ZERO, tracker->m254 - lbl_8056177C);
+    tracker->m254 = floatMax(F32_ZERO, tracker->m254 - lbl_8056177C);
     if ((fn_8015A404(player) == 0) && (((Fn8015889C*)tracker)->v37() == 0)) {
         // the car stands and this tracker may not time out: hold two frames of time left
-        tracker->m254 = fn_801429D0(tracker->m254, lbl_8056179C);
+        tracker->m254 = floatMax(tracker->m254, lbl_8056179C);
     }
 
     score = F32_ZERO;
@@ -3802,9 +3805,9 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
         u8 *dash = (u8 *)*(void **)(p + 0x278);
         dash[0x49] = 1; dash[0x4b] = 0; dash[0x4a] = 0;
     }
-    *(f32 *)(p + 0x254) = fn_801429D0(BONUS_NONE, *(f32 *)(p + 0x254) - BONUS_FRAME);
+    *(f32 *)(p + 0x254) = floatMax(BONUS_NONE, *(f32 *)(p + 0x254) - BONUS_FRAME);
     if (fn_8015A404(truck) == 0 && ((BonusTracker *)tracker)->mayTimeOut() == 0)
-        *(f32 *)(p + 0x254) = fn_801429D0(*(f32 *)(p + 0x254), BONUS_MIN_TIME);
+        *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), BONUS_MIN_TIME);
     score = BONUS_NONE;
     atLastRecord = 0;
     if (((BonusTracker *)tracker)->hasRecords()) {
@@ -3862,13 +3865,17 @@ extern "C" s32 fn_8015D374(void* object) {
 extern "C" u32 fn_8015D37C(void) { return 1; }
 
 extern "C" void fn_8015D384(Unk801577F0* arg0) {
+int __repair_literal;
+
     s32 count = arg0->m260;
     s32 zero = 0;
     arg0->m264 = zero;
-    if (count > 0) {
+__repair_literal = 0;
+
+    if (count > __repair_literal) {
         void* resource = *(void**)((u8*)arg0 + 0x258);
         if (resource != 0) {
-            pushAwardStatEvent(resource, *(s32*)((u8*)arg0 + 4));
+            ((void (*)(void*, s32, s32))pushAwardStatEvent)(resource, *(s32*)((u8*)arg0 + 4), count);
         }
         arg0->m260 = 0;
         f32 z5c, z54;

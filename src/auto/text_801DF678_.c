@@ -177,7 +177,7 @@ extern "C" void showPaneText(void *, void *);
 extern "C" float clampFloat(float, float, float);
 extern "C" float getGlobalTimeScale(void);
 extern "C" float getGameTimeSeconds(void);
-extern "C" float fn_801429D0(float, float);
+extern "C" float floatMax(float, float);
 extern "C" int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" void lerpPackedColor(int, int, float);
 extern "C" void drawArtPanelThroughObject(void *, int, int, int);
@@ -261,7 +261,7 @@ extern "C" int fn_801DF93C(int arg0)
   f27 = lbl_8055AE40 / getGlobalTimeScale();
   f30 = f27 / lbl_80562C24;
   now = getGameTimeSeconds();
-  f31 = fn_801429D0(sSlipZero, f27 - (now - (*((float *) (entry + 8)))));
+  f31 = floatMax(sSlipZero, f27 - (now - (*((float *) (entry + 8)))));
   if ((f31 > (f27 - f30)) || ((*((unsigned char *) (entry + 0xC))) == 0))
   {
     c1 = fn_80144C68(0xFF, 0x1E, 0x64, 0xF0);

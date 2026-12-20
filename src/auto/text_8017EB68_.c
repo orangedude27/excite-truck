@@ -224,7 +224,7 @@ struct Di718 {
 extern void getBallHorizontalMotion(void *);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern s32 copyPadStateRecord(void *, s32);
-extern f32 fn_801429D0(f32, f32);
+extern f32 floatMax(f32, f32);
 extern f32 fn_801429E0(f32, f32);
 extern f32 fn_80144C80(f32, f32, f32);
 extern f32 clampFloat(f32, f32, f32);
@@ -400,7 +400,7 @@ void updateDriverControls(f32 dt) {
 #define InputIsBound      controlExists   /* the device really has that axis/button */
 #define ShapeResponse     shapeAnalogAxis   /* rescale past the dead spot, keep the sign */
 #define AbsFloat          absFloat
-#define FloatMax          fn_801429D0
+#define FloatMax          floatMax
 #define FloatMin          fn_801429E0
 #define LerpTo            fn_80144C80   /* a + t * (b - a) */
 #define ClampTo           clampFloat   /* value, low, high */
@@ -1122,7 +1122,7 @@ void fn_8017FF4C(f32 dt) {
                 f32 rate = k50 * base;
                 f32 fast = rate + base;
                 if (player->pad0C[0] > zero) {
-                    player->pad0C[0] = fn_801429D0(player->pad0C[0] - rate * dt, zero);
+                    player->pad0C[0] = floatMax(player->pad0C[0] - rate * dt, zero);
                 }
                 if (player->pad0C[0] < zero) {
                     player->pad0C[0] = fn_801429E0(player->pad0C[0] + rate * dt, zero);
@@ -1167,7 +1167,7 @@ void fn_8017FF4C(f32 dt) {
                 f32 rate = k50 * base;
                 f32 fast = rate + base;
                 if (player->pad0C[1] > zero) {
-                    player->pad0C[1] = fn_801429D0(player->pad0C[1] - rate * dt, zero);
+                    player->pad0C[1] = floatMax(player->pad0C[1] - rate * dt, zero);
                 }
                 if (player->pad0C[1] < zero) {
                     player->pad0C[1] = fn_801429E0(player->pad0C[1] + rate * dt, zero);
@@ -1200,7 +1200,7 @@ void fn_8017FF4C(f32 dt) {
                 if (isControlValuePressed(activeSlot)) {
                     player->pad0C[5] = fn_801429E0(player->pad0C[5] + up * dt, gConstOne);
                 } else {
-                    player->pad0C[5] = fn_801429D0(player->pad0C[5] - down * dt, gConstZero);
+                    player->pad0C[5] = floatMax(player->pad0C[5] - down * dt, gConstZero);
                 }
             } else {
                 player->pad0C[5] = shapeAnalogAxis(getInputValue(activeSlot), player->level2C[3], player->level2C[4]);
@@ -1214,7 +1214,7 @@ void fn_8017FF4C(f32 dt) {
                 if (isControlValuePressed(&player->slot[7])) {
                     player->pad0C[6] = fn_801429E0(player->pad0C[6] + up * dt, gConstOne);
                 } else {
-                    player->pad0C[6] = fn_801429D0(player->pad0C[6] - down * dt, gConstZero);
+                    player->pad0C[6] = floatMax(player->pad0C[6] - down * dt, gConstZero);
                 }
             } else {
                 player->pad0C[6] = shapeAnalogAxis(getInputValue(&player->slot[7]), player->level2C[3], player->level2C[4]);
@@ -1230,7 +1230,7 @@ void fn_8017FF4C(f32 dt) {
                 f32 up = k68 * player->level2C[8];
                 f32 down = k64 * player->level2C[8];
                 if (player->pad0C[2] > zero) {
-                    player->pad0C[2] = fn_801429D0(player->pad0C[2] - down * dt, zero);
+                    player->pad0C[2] = floatMax(player->pad0C[2] - down * dt, zero);
                 }
                 if (isControlValuePressed(activeSlot)) {
                     player->pad0C[2] += up * dt;
@@ -1246,7 +1246,7 @@ void fn_8017FF4C(f32 dt) {
                 f32 up = k68 * player->level2C[8];
                 f32 down = k64 * player->level2C[8];
                 if (player->pad0C[3] > zero) {
-                    player->pad0C[3] = fn_801429D0(player->pad0C[3] - down * dt, zero);
+                    player->pad0C[3] = floatMax(player->pad0C[3] - down * dt, zero);
                 }
                 if (isControlValuePressed(&player->slot[8])) {
                     player->pad0C[3] += up * dt;
@@ -1267,7 +1267,7 @@ void fn_8017FF4C(f32 dt) {
                 if (isControlValuePressed(&player->slot[15])) {
                     player->pad0C[4] += k6C * dt;
                 } else if (player->pad0C[4] > zero) {
-                    player->pad0C[4] = fn_801429D0(player->pad0C[4] - k70 * dt, zero);
+                    player->pad0C[4] = floatMax(player->pad0C[4] - k70 * dt, zero);
                 }
                 if (player->pad0C[4] > one) {
                     player->pad0C[4] = one;
@@ -1523,11 +1523,11 @@ void applyDriverOptions(void) {
             limit = gConstZero;
             v->pad60 = clampFloat(v->pad60, limit, gConstOne);
             limit = lbl_80561C94;
-            v->level2C[2] = fn_801429D0(v->level2C[2], limit);
+            v->level2C[2] = floatMax(v->level2C[2], limit);
             limit = lbl_80561C94;
-            v->level2C[5] = fn_801429D0(v->level2C[5], limit);
+            v->level2C[5] = floatMax(v->level2C[5], limit);
             limit = lbl_80561C94;
-            v->level2C[8] = fn_801429D0(v->level2C[8], limit);
+            v->level2C[8] = floatMax(v->level2C[8], limit);
         }
 #pragma push
 #pragma cplusplus on
