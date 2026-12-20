@@ -2137,7 +2137,7 @@ void clearOverlayFlag4(void *overlay) {
 }
 
 /* Return the boolean flag at byte 4 of an arena overlay object. */
-u8 fn_80007CDC(void *obj) {
+u8 isArenaPostRaceOverlayDone(void *obj) {
     return ((u8 *)obj)[4];
 }
 
