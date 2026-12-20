@@ -5612,7 +5612,7 @@ extern void (*lbl_803C0AD8_callback)(void);
 /* Register a callback in the BTA system control block's prm_cb slot (+0x80); called by bta_dm_enable. */ void setBtaSystemCallback(s32 callback) { *(s32 *)(sBtaSys + 0x80) = callback; }
 
 /* Register the BTA DM compression callback in slot +0x88 of the system control block. */
-void fn_80071088(s32 callback) { *(s32 *)(sBtaSys + 0x88) = callback; }
+void btaDmRegisterCompressCallback(s32 callback) { *(s32 *)(sBtaSys + 0x88) = callback; }
 
 /* Register the BTA system callback stored at offset 0x84 of the system control block. */
 void fn_80071098(s32 callback) {
@@ -11921,10 +11921,10 @@ void bta_dm_enable(void *arg0) {
     setAclChangeCallback((s32)bta_dm_acl_change_cback);
     btmReadLocalDeviceAddr((void (*)(void *, void *))btaDmLocalAddrCallback);
     setBtaSystemCallback((s32)bta_dm_rm_cback);
-    fn_80071088((s32)bta_dm_compress_cback);
+    btaDmRegisterCompressCallback((s32)bta_dm_compress_cback);
     fn_8007403C();
     memset(lbl_803C0B68, 0, 0x2D);
-    fn_80071088((s32)bta_dm_compress_cback);
+    btaDmRegisterCompressCallback((s32)bta_dm_compress_cback);
     ((void (*)(void *, u32))fn_80089E3C)(bta_dm_l2cap_server_compress_cback, 0);
     WBT_ExtCreateRecord();
 }
