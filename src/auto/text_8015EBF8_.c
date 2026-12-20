@@ -1110,7 +1110,7 @@ s32 fn_801602B4(s32 object) {
 }
 
 /* Compute the address of the index-th 16-byte record in the array whose base pointer is stored at *arg0 (a ring-buffer header: +0 base pointer, +4 record count). */
-s32 arrayElementAddr(s32 *header, s32 index) {
+/* Address of the index-th 16-byte record in the array whose header (base pointer at +0, count at +4) is passed in. */ s32 arrayElementAddr(s32 *header, s32 index) {
     return *header + (index * 0x10);
 }
 
