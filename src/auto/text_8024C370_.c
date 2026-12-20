@@ -640,7 +640,7 @@ int selectSaveSlotForExistingProfile(int *selectedSlot) {
 }
 
 // Set the gProfileDialogOpen flag, then invoke the runProfileSelectMenu menu dialog (its result becomes the tail-call return).
-void runProfileSelectDialog(void) {
+/* Open the profile-select dialog: raise gProfileDialogOpen, then run the profile-select menu and return its result as a tail call. */ void runProfileSelectDialog(void) {
     gProfileDialogOpen = 1;
     runProfileSelectMenu();
 }
