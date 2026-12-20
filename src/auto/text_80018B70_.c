@@ -584,7 +584,7 @@ done:
 }
 
 /* Return the number of entries in the unlockable table. */
-s32 getUnlockableCount(void) {
+/* Number of entries in the unlockable table gUnlockableTable. */ s32 getUnlockableCount(void) {
     return ((UnlockableTable *)gUnlockableTable)->count;
 }
 
