@@ -562,7 +562,7 @@ typedef struct SoeventClass {
 #pragma cplusplus reset
 extern void boundedSprintf(char*, int, const char*, ...);
 extern const char sEffectNameFormat[];
-extern u32 lbl_8055ABE4;
+extern u32 sConfigKeyDur;
 #pragma dont_inline on
 #pragma cplusplus on
 void readSpawnEffects(void *arg0, void *arg1) {
@@ -614,7 +614,7 @@ void readSpawnEffects(void *arg0, void *arg1) {
             index = item->fn1C((u32)&sConfigKeyID);
             value = lbl_80562A90;
             list->effects[list->count].id = index;
-            value = item->fn28((void *)&lbl_8055ABE4, value);
+            value = item->fn28((void *)&sConfigKeyDur, value);
             list->effects[list->count].delay = value;
             list->count++;
         }
