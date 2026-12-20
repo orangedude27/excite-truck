@@ -830,7 +830,7 @@ public:
 extern "C" int resourceManagerInit();
 extern "C" s32 releaseResourceSlot(void *);
 s32 vfFread(void);
-void fn_800C4BD0(void) __attribute__((noreturn));
+void setArenaCursor(void) __attribute__((noreturn));
 extern "C" void fn_80128668(void);
 inline void homebutton::gui::PaneManager::operator delete(void *p) {
     ((void (*)(void *))fn_80128668)(p);
@@ -3318,7 +3318,7 @@ extern "C" void* allocFromArena(s32 size);
 
 
 extern void *lbl_8055DD94;
-extern "C" void fn_800C4BD0(void *newCursor);
+extern "C" void setArenaCursor(void *newCursor);
 
 
 #pragma optimize_for_size on

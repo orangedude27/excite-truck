@@ -830,7 +830,7 @@ public:
 extern "C" int resourceManagerInit();
 extern "C" s32 releaseResourceSlot(void *);
 s32 vfFread(void);
-void fn_800C4BD0(void) __attribute__((noreturn));
+void setArenaCursor(void) __attribute__((noreturn));
 extern "C" void fn_80128668(void);
 inline void homebutton::gui::PaneManager::operator delete(void *p) {
     ((void (*)(void *))fn_80128668)(p);
@@ -8914,7 +8914,7 @@ extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask
 #pragma pop
 extern "C" void fn_800C3D9C(void) {
     /* Arena reset: tail-call the cursor setter with the caller's new address in r3. */
-    fn_800C4BD0();
+    setArenaCursor();
 }
 
 extern "C" const s8 lbl_802F44C8[];
@@ -9305,7 +9305,7 @@ extern "C" void* allocFromArena(s32 size) {
 }
 
 extern void *lbl_8055DD94;
-extern "C" void fn_800C4BD0(void *newCursor) {
+extern "C" void setArenaCursor(void *newCursor) {
     /* Arena allocator: set the bump-allocation cursor to a new address (rewind/reset point). */
     gArenaCursor = newCursor;
 }
