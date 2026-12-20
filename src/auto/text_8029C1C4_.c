@@ -1318,12 +1318,12 @@ extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
 #pragma push
 #pragma scheduling 603
-void addWaterRippleAt(void *arg0, int x, int y, float delta)
+/* Add a ripple disturbance to the water surface heightmap at (col, row): shift sample +0x4's 16-bit value by strength*32767 and clamp to short range. */ void addWaterRippleAt(void *pool, int col, int row, float strength)
 {
-    int stride = *(int *)((char *)arg0 + 0xC);
-    short *data = *(short **)((char *)arg0 + 0x4);
-    int index = x + y * stride;
-    int value = (int)(data[index] + delta * 32767.0f);
+    int stride = *(int *)((char *)pool + 0xC);
+    short *data = *(short **)((char *)pool + 0x4);
+    int index = col + row * stride;
+    int value = (int)(data[index] + strength * 32767.0f);
     int low = (value > -32768) ? value : -32768;
     data[index] = (short)((low < 32767) ? low : 32767);
 }
