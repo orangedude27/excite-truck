@@ -1543,8 +1543,8 @@ extern "C" void drawTextEntry(void *, u32);
 
 extern void lbl_8032D260(void);
 /* Install the base-class vtable lbl_8032D260 at the start of the object (base-class constructor step). */
-extern "C" void constructOverlayLayoutBase(void **vtableSlot) {
-    *vtableSlot = (void *)&lbl_8032D260;
+/* Install the base-class vtable at the start of an OverlayLayout object (base constructor step). */ extern "C" void constructOverlayLayoutBase(void **object) {
+    *object = (void *)&lbl_8032D260;
 }
 
 extern "C" char lbl_8032CEC8[];
