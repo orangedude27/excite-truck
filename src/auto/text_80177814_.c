@@ -13,7 +13,7 @@ extern int gRotationSweepIndex;
 // split_file divides it into the game's real files (file_status shows its range).
 extern unsigned char lbl_8055E45E;
 extern int lbl_80430870[];
-extern int lbl_80430590[];
+extern int sRacerObjectTable[];
 extern int lbl_804305A0[];
 extern int registeredObjects[];
 
@@ -357,7 +357,7 @@ void fn_80177F40(void)
   extern float lbl_80561B5C;
   int other;
   int saved;
-  char *base = (char *) lbl_80430590;
+  char *base = (char *) sRacerObjectTable;
   float *dst;
   unsigned active;
   unsigned char flag;
@@ -994,7 +994,7 @@ void* getActiveRacerCount(void) {
   void *carBObj;
   int carAType;
   int carBType;
-  cameraSubject = lbl_80430590;
+  cameraSubject = sRacerObjectTable;
   for (cameraIndex = 0; cameraIndex < 4; cameraIndex++, cameraSubject++)
   {
     if (((int) carA) == (*cameraSubject))
@@ -1112,7 +1112,7 @@ extern void loadFeedbackSfx(void);
 void fn_80178DD4(int arg0)
 {
   register char *table = sMessagePool;
-  register char *base = (0, (char *) lbl_80430590);
+  register char *base = (0, (char *) sRacerObjectTable);
   register int var_r28;
   register int var_r27_1;
   register int var_r27_2;
@@ -1148,7 +1148,7 @@ void fn_80178DD4(int arg0)
   seedRngSlot(3, lbl_8055E420, field[1]);
   field = (int *) (&lbl_8055E428);
   seedRngSlot(5, lbl_8055E428, field[1]);
-  var_r28 = (int) (((char *) lbl_80430590) + 0);
+  var_r28 = (int) (((char *) sRacerObjectTable) + 0);
   var_r26_1 = 0;
   var_r31 = -1;
   do
@@ -1474,7 +1474,7 @@ extern "C" void fn_80179320(void)
   extern float animLerpFraction;
   float initial = 1.0f;
   int offset;
-  register char *base = (char *) lbl_80430590;
+  register char *base = (char *) sRacerObjectTable;
   register int i_1;
   register int i_2;
   register int i_3;
@@ -1611,11 +1611,11 @@ void stopReplayPlayback(void) {
 
 /* Register vehicle in the global object table (registeredObjects) at objIndex. Player/racer
  * vehicles (type 0x50 at +0x1F0) are also indexed by their player slot (+0x260 & 3) in
- * lbl_80430590 so they can be looked up by split-screen player. */
+ * sRacerObjectTable so they can be looked up by split-screen player. */
 void registerVehicleInObjectTable(void *vehicle, int objIndex) {
     ((void **)registeredObjects)[objIndex] = vehicle;
     if (*(int *)((char *)vehicle + 0x1F0) == 0x50) {
-        lbl_80430590[(*(unsigned char *)((char *)vehicle + 0x260) & 3)] = objIndex;
+        sRacerObjectTable[(*(unsigned char *)((char *)vehicle + 0x260) & 3)] = objIndex;
     }
 }
 
@@ -1627,10 +1627,10 @@ void registerVehicleInObjectTable(void *vehicle, int objIndex) {
 }
 
 /* Return the object-table index of the vehicle registered for a split-screen
- * player slot (lbl_80430590), treating a negative slot as slot 0. */
+ * player slot (sRacerObjectTable), treating a negative slot as slot 0. */
 int getVehicleSlotIndex(int playerSlot) {
     if (playerSlot < 0) playerSlot = 0;
-    return lbl_80430590[playerSlot];
+    return sRacerObjectTable[playerSlot];
 }
 
 extern void *lbl_8055E430;
