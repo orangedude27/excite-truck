@@ -38,7 +38,7 @@ void createCarelemgrSecond(void) {
 extern float sEngineZero;
 void fn_801D1540();
 /* Tail-call trampoline into fn_801D1540. */
-void fn_801D153C(void) {
+void initCarEngineSoundThunk(void) {
     fn_801D1540();
 }
 
@@ -401,7 +401,7 @@ extern int activeCarCount;
 extern int lbl_8055ABD8;
 extern float sEngineZero;
 void fn_801D183C(int, int);
-void fn_801D153C(void);
+void initCarEngineSoundThunk(void);
 int operatorNewArray(int, int *);
 int constructNewArray(int, int, int, int);
 /* Update every active car's 0x9C-byte state record in gCarStateRecords via fn_801D183C. */ void updateActiveCarStates(void) {
@@ -427,11 +427,11 @@ int constructNewArray(int, int, int, int);
     }
 }
 
-/* Iterator callback: call fn_801D153C (the per-car carelem initializer) on the
+/* Iterator callback: call initCarEngineSoundThunk (the per-car carelem initializer) on the
  * 0x9C-byte "carelem" record for car index carIndex in the table at gCarStateRecords.
  * unused is the callback's context argument. */
 void initCarEngineSoundCallback(void *unused, int carIndex) {
-    ((void (*)(int))fn_801D153C)(gCarStateRecords + carIndex * 0x9C);
+    ((void (*)(int))initCarEngineSoundThunk)(gCarStateRecords + carIndex * 0x9C);
 }
 
 /* Allocates activeCarCount 0x9C-byte "carelem" records (tag lbl_8055ABD8),
