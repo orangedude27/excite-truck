@@ -1196,7 +1196,7 @@ extern "C" void initSoundParamBlock(void *param) {
 #pragma pop
 #pragma dont_inline reset
 
-extern "C" void fn_800EC8B4(void* lfo) {
+extern "C" void resetSoundLfo(void* lfo) {
     /* Reset a sound LFO's delay counter and phase to zero (called from Channel::Start). */
     f32 initialPhase = lbl_80561018;
     *(s32*)((u8*)lfo + 0x10) = 0;

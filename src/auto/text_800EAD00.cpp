@@ -51,7 +51,7 @@ extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...) __attribute__((noreturn));
 extern "C" int __dt__Q46nw4hbm3snd6detail14ChannelManagerFv(int, int);
 extern "C" int SetPriority__Q46nw4hbm3snd6detail7AxVoiceFi(void *, int);
-extern "C" int fn_800EC8B4(void *);
+extern "C" int resetSoundLfo(void *);
 extern "C" int resetEnvGenerator(void *);
 extern "C" int Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(void *, const void *);
 extern "C" int Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
@@ -424,7 +424,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
 extern "C" void Start__Q46nw4hbm3snd6detail7ChannelFRCQ46nw4hbm3snd6detail8WaveDatal(void *channel, const void *waveData, long length) {
     /* Start playback of the given wave data on this channel. */
     *(long *)((char *)channel + 0xD4) = length;
-    fn_800EC8B4((char *)channel + 0x20);
+    resetSoundLfo((char *)channel + 0x20);
     resetEnvGenerator((char *)channel + 8);
     *(int *)((char *)channel + 0xAC) = 0;
     Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(*(void **)((char *)channel + 0xE0), waveData);
