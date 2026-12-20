@@ -191,7 +191,7 @@ enum {
 #pragma push
 #pragma dont_inline on
 /* Calls uiFrameNoopHook() only while the flag byte sUiFrameHookFlag is nonzero. */
-void callUiFrameHookIfEnabled(void) {
+/* Call uiFrameNoopHook() only while the per-frame UI hook gate flag sUiFrameHookFlag is set. */ void callUiFrameHookIfEnabled(void) {
     if (sUiFrameHookFlag == 0) {
         return;
     }
