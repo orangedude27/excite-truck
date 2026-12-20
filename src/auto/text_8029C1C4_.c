@@ -291,11 +291,11 @@ extern "C" void loadWaterConfig(void) {
 }
 #pragma pop
 
-void releaseWaterModelHandle(void) {
+/* Releases the currently loaded water model, if any (-1 means none). */ void releaseWaterModelHandle(void) {
     /* Release the current model's handle; -1 means no model is loaded. */
-    int modelHandle = waterModelHandle;
-    if (modelHandle == -1) return;
-    ((void (*)(int))MRModel_ReleaseModel)(modelHandle);
+    int handle = waterModelHandle;
+    if (handle == -1) return;
+    ((void (*)(int))MRModel_ReleaseModel)(handle);
 }
 
 #pragma push
@@ -1346,40 +1346,50 @@ void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3)
   }
   data[index] = cvt;
 }
-int WaterPool_ContainsPoint(void *arg0, void *arg1) {
-    extern float lbl_805646A0, waterHalf, waterTenth;
-    struct Delta { float x, z; };
-    volatile struct Delta delta;
-    float x, z, u, v, upper;
-    int result, inside, test;
-
-    result = 0;
-    x = *(float *)arg1 - *(float *)((char *)arg0 + 0x38);
-    z = *(float *)((char *)arg1 + 8) - *(float *)((char *)arg0 + 0x40);
-    u = z * *(float *)((char *)arg0 + 0x48) + x * *(float *)((char *)arg0 + 0x44);
-    inside = 0;
-    v = z * *(float *)((char *)arg0 + 0x50) + x * *(float *)((char *)arg0 + 0x4C);
+int WaterPool_ContainsPoint(void *arg0, void *arg1)
+{
+  extern float lbl_805646A0;
+  extern float waterHalf;
+  extern float waterTenth;
+  struct Delta
+  {
+    float z;
+    float x;
+  };
+  volatile struct Delta delta;
+  float x = (*((float *) arg1)) - (*((float *) (((char *) arg0) + 0x38)));
+  float z = (*((float *) (((char *) arg1) + 8))) - (*((float *) (((char *) arg0) + 0x40)));
+  float v = (x * (*((float *) (((char *) arg0) + 0x4C)))) + (z * (*((float *) (((char *) arg0) + 0x50))));
+  float upper = ((float) (*((int *) (((char *) arg0) + 0xC)))) - lbl_805646A0;
+  int result;
+  int inside = 0;
+  float u = (x * (*((float *) (((char *) arg0) + 0x44)))) + (z * (*((float *) (((char *) arg0) + 0x48))));
+  int test = 0;
+  result = 0;
+  delta.x = x;
+  delta.z = z;
+  if ((u >= (waterHalf - s_floatEpsilon)) && (u <= (upper + s_floatEpsilon)))
+  {
+    test = 1;
+  }
+  if (test)
+  {
+    float upper2 = ((float) (*((int *) (((char *) arg0) + 0x10)))) - lbl_805646A0;
     test = 0;
-    upper = (float)*(int *)((char *)arg0 + 0xC) - lbl_805646A0;
-
-    delta.x = x;
-    delta.z = z;
-    if (u >= waterHalf - s_floatEpsilon &&
-        u <= upper + s_floatEpsilon)
-        test = 1;
-    if (test) {
-        float upper2 = (float)*(int *)((char *)arg0 + 0x10) - lbl_805646A0;
-        test = 0;
-        if (v >= waterHalf - s_floatEpsilon &&
-            v <= upper2 + s_floatEpsilon)
-            test = 1;
-        if (test) inside = 1;
+    if ((v >= (waterHalf - s_floatEpsilon)) && (v <= (upper2 + s_floatEpsilon)))
+    {
+      test = 1;
     }
-    if (inside &&
-        *(float *)((char *)arg1 + 4) <
-            *(float *)((char *)arg0 + 0x3C) - waterTenth)
-        result = 1;
-    return result;
+    if (test)
+    {
+      inside = 1;
+    }
+  }
+  if (inside && ((*((float *) (((char *) arg1) + 4))) < ((*((float *) (((char *) arg0) + 0x3C))) - waterTenth)))
+  {
+    result = 1;
+  }
+  return result;
 }
 void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  extern double mslSqrt(float);
