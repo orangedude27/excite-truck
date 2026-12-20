@@ -2122,7 +2122,7 @@ void enableNearestIndexDebugMenu(void) {
 }
 
 /* Debug-menu callback: restore the idle menu action and clear the curve mode, returning the idle handler. */
-void (*fn_801C7944(void))(void) {
+void (*clearDebugCurveMode(void))(void) {
     sTextFieldFlag = 1;
     sDebugCurveMode = 0;
     sMenuAction = menu_action_idle;
@@ -2865,7 +2865,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x50)));
   items[1].name = (void *) (base + 0x7ec);
-  items[1].callback = (void *) fn_801C7944;
+  items[1].callback = (void *) clearDebugCurveMode;
   items[1].id = 0x10;
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x50)));
