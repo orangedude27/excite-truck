@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
 extern char s_floatEpsilon[];
-extern float lbl_805649F4, lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
@@ -53,7 +53,7 @@ extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
 extern int lbl_8055CC60, lbl_8055CC64;
-extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
@@ -145,11 +145,11 @@ s32 fn_802A9F90(s32 *args) {
  * 0.5, and set the color word at 0xE8 to -1. */
 void resetEffectTrailState(void *entry) {
     extern float sFloatZero;
-    extern float lbl_805649F4;
+    extern float sEffectHalf;
     float initialPhase;
     float initialAmount;
     initialAmount = sFloatZero;
-    initialPhase = lbl_805649F4;
+    initialPhase = sEffectHalf;
     *(unsigned char *)((char *)entry + 0xDC) = 0;
     *(float *)((char *)entry + 0xE0) = initialAmount;
     *(float *)((char *)entry + 0xE4) = initialPhase;
@@ -411,7 +411,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
 #pragma push
 #pragma processor 750
 /* Per-frame update for the stun spark emitter: ramp the emission amount toward 0 or 1, then place the emitter in the object's local space and dispatch a particle emission when the amount clears a random threshold. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
-    extern float lbl_805649F4, lbl_80564A08, lbl_80564A04, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
+    extern float sEffectHalf, lbl_80564A08, lbl_80564A04, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     /* Per-frame emitter update: ramp the emission amount toward 0 or 1 at
@@ -419,9 +419,9 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
      * place the emitter in the object's local space (forward*halfWidth,
      * side*halfDepth, up*randomHeight) and dispatch an emission at that point. */
     Vec pos, dir, callpos, calldir, side, forward;
-    float width = lbl_805649F4 * arg0->width;
-    float depth = lbl_805649F4 * arg0->depth;
-    float height = lbl_805649F4 * arg0->height;
+    float width = sEffectHalf * arg0->width;
+    float depth = sEffectHalf * arg0->depth;
+    float height = sEffectHalf * arg0->height;
     float v, angle, scale;
 
     if (arg0->active) {
@@ -581,7 +581,7 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
 void fn_802AAF00(int drawList, int entry, int object) {}
 
 extern int lbl_8055CC64;
-extern float sFloatZero, lbl_805649F4, lbl_805649F8, lbl_805649FC;
+extern float sFloatZero, sEffectHalf, lbl_805649F8, lbl_805649FC;
 extern float lbl_80564A20, lbl_80564A34, lbl_80564A4C, lbl_80564A54;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
@@ -599,7 +599,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
   extern void DrawList_RestoreNormalMode(void);
   extern int lbl_8055CC64;
   extern float sFloatZero;
-  extern float lbl_805649F4;
+  extern float sEffectHalf;
   extern float lbl_805649F8;
   extern float lbl_805649FC;
   extern float lbl_80564A20;
@@ -677,7 +677,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
     var_r28 = 0;
     sp58 = (double) (*((float *) (&frame.words[9])));
     temp_f20 = *((float *) (&frame.words[0]));
-    temp_f24 = lbl_805649F4;
+    temp_f24 = sEffectHalf;
     sp60 = (double) (*((float *) (&frame.words[1])));
     temp_f25 = lbl_80564A64;
     temp_f26 = *((float *) (&frame.words[3]));
@@ -814,7 +814,7 @@ void fn_802AB21C(void) {
         frame.s1.field_08 = lbl_80564A68;
         frame.s1.field_0C = lbl_805649FC;
         frame.s1.field_00 = two;
-        frame.s1.field_48 = lbl_805649F4;
+        frame.s1.field_48 = sEffectHalf;
         frame.s1.field_44 = five;
         frame.v[2].x = sFloatZero;
         frame.v[2].y = lbl_805649FC;
@@ -851,10 +851,10 @@ void fn_802AB21C(void) {
         r29[0] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s1, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&frame.s2);
         frame.s2.field_04 = 0x60;
-        frame.s2.field_08 = lbl_805649F4;
+        frame.s2.field_08 = sEffectHalf;
         frame.s2.field_0C = lbl_805649FC;
         frame.s2.field_00 = two;
-        frame.s2.field_48 = lbl_805649F4;
+        frame.s2.field_48 = sEffectHalf;
         frame.s2.field_44 = five;
         frame.v[0].x = sFloatZero;
         frame.v[0].y = sFloatZero;
@@ -1028,7 +1028,7 @@ void stuntCarEffectResetStub(void) {
 void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
-    extern float sFloatZero, lbl_805649F4, lbl_805649FC;
+    extern float sFloatZero, sEffectHalf, lbl_805649FC;
     extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
@@ -1065,7 +1065,7 @@ void fn_802AB770(int arg0) {
     }
     angle = *(float *)((char *)obj + 0x4C);
     if (lbl_8055F92C != 0) angle = lbl_80564A98;
-    if (*(float *)(state + 0xE4) > lbl_805649F4)
+    if (*(float *)(state + 0xE4) > sEffectHalf)
         *(float *)(state + 0xE4) = randFloatBetween(lbl_80564A8C, lbl_80564A68);
     else
         *(float *)(state + 0xE4) += lbl_80564A34 * delta;
@@ -1111,7 +1111,7 @@ extern void clearEffectArgs(void *);
 extern void commitPrimaryEmitter(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
-extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
@@ -1137,7 +1137,7 @@ extern float lbl_8055CC80;
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
-    extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
+    extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
     extern void *gUiStunParts;
     initEffectsSystem();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
@@ -1149,7 +1149,7 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_08 = lbl_80564A68;
         defs.sparkDef.field_0C = lbl_805649FC;
         defs.sparkDef.field_00 = two;
-        defs.sparkDef.field_48 = lbl_805649F4;
+        defs.sparkDef.field_48 = sEffectHalf;
         defs.sparkDef.field_44 = five;
         defs.v[2].x = sFloatZero;
         defs.v[2].y = lbl_805649FC;
@@ -1177,7 +1177,7 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_5C = lbl_80564A7C;
         t31 = lbl_80564A68 * lbl_80564A68;
         t13 = lbl_80564A80 * (lbl_80564A70 / t31);
-        t3 = lbl_805649F4 * t13 * (lbl_80564A68 * lbl_80564A68);
+        t3 = sEffectHalf * t13 * (lbl_80564A68 * lbl_80564A68);
         t2 = lbl_80564A84 - t3;
         t2 = t2 / lbl_80564A68;
         defs.sparkDef.field_4C = t13;
@@ -1188,10 +1188,10 @@ extern float lbl_8055CC80;
         parts->spark = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.sparkDef, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&defs.puffDef);
         defs.puffDef.field_04 = 0x60;
-        defs.puffDef.field_08 = lbl_805649F4;
+        defs.puffDef.field_08 = sEffectHalf;
         defs.puffDef.field_0C = lbl_805649FC;
         defs.puffDef.field_00 = two;
-        defs.puffDef.field_48 = lbl_805649F4;
+        defs.puffDef.field_48 = sEffectHalf;
         defs.puffDef.field_44 = five;
         defs.v[0].x = sFloatZero;
         defs.v[0].y = sFloatZero;
@@ -1311,7 +1311,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
             dummy = angle;
     }
     current = *arg0;
-    if (current > lbl_805649F4)
+    if (current > sEffectHalf)
         *arg0 = randFloatBetween(lbl_80564A8C, lbl_80564A68);
     else
         *arg0 = current + lbl_80564A34 * delta;
@@ -1377,7 +1377,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
-extern float lbl_805649F4, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
