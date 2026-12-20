@@ -418,7 +418,8 @@ u32 isMenuSlotSelectable(s32 slot) {
 }
 #pragma scheduling on
 #pragma dont_inline off
-/* Slot-availability predicate for the menu: always reports the queried slot as enabled (nonzero). */
+/* Per-slot enablement predicate for the game-loop menu (used beside
+ * isMenuSlotSelectable); every slot is enabled in this build, so it returns 1. */
 s32 isMenuSlotEnabled(void) {
     return 1;
 }
