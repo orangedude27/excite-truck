@@ -753,7 +753,7 @@ extern "C" const char *lbl_8031D990[];
  * panes of lbl_8031D990 for one of these names. */
 extern "C" const char *lbl_8031E218[];
 #define HB_PANE_NAMES lbl_8031E218
-extern "C" const char lbl_8031E770[];
+extern "C" const char homeButtonFrameControllerVtable[];
 extern "C" const char lbl_8031E83C[];
 extern "C" void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, u16);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
