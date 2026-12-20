@@ -16,7 +16,7 @@ extern int lbl_8055E998;
 extern char sLoadGroundLogMsg[];
 extern unsigned char pendingEntries[];
 extern int freeNewArrayBlock(void);
-extern int fn_801D049C(void);
+extern int clearSurfaceRecInitFlag(void);
 extern int gGroundMinX;
 extern int gGroundMinZ;
 extern unsigned short gGroundTileIndex[];
@@ -636,7 +636,7 @@ void fn_801DCDA0(void) {
     cleanupCallback = 0;
     groundDesc = 0;
     groundActive = 0;
-    fn_801D049C();
+    clearSurfaceRecInitFlag();
 
     #undef groundActive
     #undef groundDesc
@@ -1312,7 +1312,7 @@ float getGroundHeight(float worldX, float worldZ)
 extern float lbl_80562B70;
 extern float lbl_80562BB8;
 extern int freeNewArrayBlock(void);
-extern int fn_801D049C(void);
+extern int clearSurfaceRecInitFlag(void);
 extern int gFlatHeightmap[];
 extern int gGroundDesc;
 extern void (*gGroundCleanupCallback)(int);

@@ -83,7 +83,7 @@ extern "C" void fn_801D02B0(void) {
 #pragma opt_propagation reset
 #pragma cplusplus off
 
-void fn_801D049C(void) {
+void clearSurfaceRecInitFlag(void) {
     sSurfaceRecInitFlag = 0;
 }
   
