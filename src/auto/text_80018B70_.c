@@ -257,9 +257,8 @@ s32 isCarUnlockableAllowed(s32 itemName) {
 }
 
 #pragma dont_inline on
+/* Stubbed reset check: always answers "no pending reset", so isQuitOrResetRequested and isUnlockSubsystemBusy never see one here. */
 s32 isResetPending(void) {
-    /* Stubbed reset check: always reports "no pending reset", so the exit/busy
-     * tests that call it (isQuitOrResetRequested, isUnlockSubsystemBusy) never trigger on it here. */
     return 0;
 }
 
