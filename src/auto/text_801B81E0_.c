@@ -668,7 +668,7 @@ extern float sArenaSharedFloats[];
 extern int fn_80128668(void);
 extern void* gArenaMaster;
 #pragma cplusplus on
-extern "C" void invokeArenaMasterVirtualF27(void) {
+/* Forward the f27() virtual call (vtable slot 0x74) to the arena-event master object gArenaMaster; no direct source callers found. */ extern "C" void invokeArenaMasterVirtualF27(void) {
     /* Forward the f27() virtual call to the arena-event master object gArenaMaster. */
     ((Dummy_801B8318 *)gArenaMaster)->f27();
 }
