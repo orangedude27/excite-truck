@@ -263,8 +263,8 @@ void showLogoLayout(void *layoutName) {
     return object;
 }
 
+/* Show the Nintendo logo splash ("LogoNint.lyt") via the shared logo-layout flow. */
 void showNintendoLogo(void) {
-    /* Show the Nintendo logo splash layout ("LogoNint.lyt"). */
     showLogoLayout(lbl_803432EC);
 }
 
