@@ -55,7 +55,7 @@ extern s32 sLogoMoverBase;
 extern void *sLogoMoverObject;
 extern void setActiveWindowMenuIndex(s32);
 extern s32 lbl_802FA3B4[];
-extern void* lbl_8055BEAC;
+extern void* gMenuSelectIndex;
 
 typedef struct lbl_8055F278_struct {
     char pad00[0x04];
@@ -771,7 +771,7 @@ char isDemoRunning(void) {
  * item indices (count from the menu config table at gMenuConfigTable[menuIndex].count)
  * toggling each group's state, and finally hides group 0x14. */
 void applyMenuDefaults(void) {
-#define gSelectedMenuItem lbl_8055BEAC
+#define gSelectedMenuItem gMenuSelectIndex
 #define gMenuConfigTable lbl_802FA3B4
 #define gCurrentMenuIndex currentMenuIndex
     s32 itemIndex;
@@ -806,7 +806,7 @@ extern s32 lbl_8055BEBC;
 s32 getActiveWindowMenuIndex(void);
 /* Store the active UI window's menu index as the global selected menu item. */
 void fn_80247768(void) {
-#define gSelectedMenuItem lbl_8055BEAC
+#define gSelectedMenuItem gMenuSelectIndex
     gSelectedMenuItem = (void*)getActiveWindowMenuIndex();
 #undef gSelectedMenuItem
 }
@@ -1094,7 +1094,7 @@ int fn_80247C18() {
  entry = &frame.entries[frame.count++]; entry->id = 15; entry->enabled = b;
  entry = &frame.entries[frame.count++]; entry->id = 16; entry->enabled = 0;
  v = getCurrentIdentSlot();
- if (lbl_8055BEC0 < 0 || lbl_8055BEC0 != v) lbl_8055BEAC = (void *)table[0];
+ if (lbl_8055BEC0 < 0 || lbl_8055BEC0 != v) gMenuSelectIndex = (void *)table[0];
  lbl_8055BEC0 = v;
  frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[4] = 0; frame.items[3] = 0;
  frame.items[5] = (s32)&lbl_8055BAC0; frame.items[6] = 8; frame.items[7] = (s32)applyMenuDefaults; frame.items[9] = 0; frame.items[8] = 0;
