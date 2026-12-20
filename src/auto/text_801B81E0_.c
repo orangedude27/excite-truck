@@ -574,7 +574,7 @@ int fn_801B8804(void) { return 0; }
 
 #pragma cplusplus on
 /* Forward the f31() virtual call to the arena-event master object (gArenaMaster). */
-extern "C" void fn_801B880C(void) {
+extern "C" void queryArenaMasterVirtual84(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f31();
 }
 #pragma cplusplus on

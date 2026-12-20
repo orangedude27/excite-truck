@@ -9,7 +9,7 @@ extern s32 isRaceNotGreen(void);
 
 extern u8 lbl_802FB5F0[];
 extern u8 lbl_802FB5D8[];
-extern s32 fn_801B880C(void);
+extern s32 queryArenaMasterVirtual84(void);
 extern s32 handleAwardsScreenMessage();
 extern s32 areAwardStatsReady(void);
 extern void playNextDashSound(void);
@@ -2151,8 +2151,8 @@ s32 fn_80007CE4(void) {
     return queuePlayerGameOverride(0xb, -1);
 }
 
-/* Raise the arena overlay's flag byte at +4 when the arena master's query (fn_801B880C) reports zero. */ void setOverlayFlag4IfArenaQueryZero(void *overlay) {
-    if (fn_801B880C() == 0) {
+/* Raise the arena overlay's flag byte at +4 when the arena master's query (queryArenaMasterVirtual84) reports zero. */ void setOverlayFlag4IfArenaQueryZero(void *overlay) {
+    if (queryArenaMasterVirtual84() == 0) {
         ((u8 *)overlay)[4] = 1;
     }
 }
