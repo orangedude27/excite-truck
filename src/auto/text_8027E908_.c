@@ -3892,7 +3892,7 @@ extern "C" int hideActiveWindowGroup(int);
     ((ebi::title::TPlaneObj*)plane)->m_sub->v4();
 }
 #pragma cplusplus on
-extern "C" void fn_80286774(void* plane) {
+extern "C" void forwardTPlaneSubV5(void* plane) {
     /* Forward v5() to the sub-object of this title plane. */
     ((ebi::title::TPlaneObj*)plane)->m_sub->v5();
 }
