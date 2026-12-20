@@ -1398,7 +1398,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F4F9C(void *self, 
     return self;
 }
 
-extern "C" void fn_800F4FF4(void *list) {
+extern "C" void linkImplInitialize(void *list) {
     /* Construct the embedded LinkListImpl: zero the node, then point the +4
      * sentinel link at itself so the list starts empty. */
     s32 *sentinel = (s32 *)((u8 *)list + 4);
