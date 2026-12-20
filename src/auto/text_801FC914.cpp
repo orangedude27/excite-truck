@@ -2046,7 +2046,7 @@ extern "C" void fn_801FF0D4(void* segment) {
     *((int*)segment + 1) = 0;
 }
 
-extern "C" void resetSmallDronePools(void* holder) {
+/* Virtual slot-0x20 handler of the small drone holder: forward a pool-reset request (flag 0) to the DroneManager held at holder+4, if one exists. */ extern "C" void resetSmallDronePools(void* holder) {
     // Forward a pool-reset request (flag 0) to the drone manager held at holder+4, if one exists.
     struct DroneManagerIf {
         virtual void v0(); virtual void v1(); virtual void v2();
