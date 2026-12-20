@@ -15,7 +15,7 @@ extern void updateAiTuningBlend(void *);
 extern void fn_80195654(void *, void *);
 extern void transformPointToVehicleLocal(void *, void *);
     extern double mslSqrt(float);
-    extern float lbl_8055E584, lbl_8055E588;
+    extern float sBoostWaitMin, lbl_8055E588;
     extern float randFloatInRange(int, float, float);
     extern void destroySubobject(void *, int);
     extern int gInitDriverCount;
@@ -603,7 +603,7 @@ public:
         lbl_8055E55C = getAiConfigFloat(table + 0xE4, lbl_8056218C);
         lbl_8055E560 = getAiConfigFloat(table + 0xF0, lbl_80562190);
         lbl_8055E570 = getAiConfigFloat(table + 0xFC, lbl_80562194);
-        lbl_8055E584 = getAiConfigFloat(table + 0x10C, lbl_80562198);
+        sBoostWaitMin = getAiConfigFloat(table + 0x10C, lbl_80562198);
         lbl_8055E588 = getAiConfigFloat(table + 0x11C, lbl_8056219C);
         lbl_8055E578 = zero;
     }
@@ -627,7 +627,7 @@ void setDriverPendingAction(void *driver) {
 
 /* Returns a random float in the configured [min, max) range using RNG slot 3. */
 float fn_80193D20(void) {
-#define s_randMin lbl_8055E584
+#define s_randMin sBoostWaitMin
 #define s_randMax lbl_8055E588
     return randFloatInRange(3, s_randMin, s_randMax);
 #undef s_randMin
