@@ -1288,40 +1288,39 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
   int s[9];
   float *p = (float *) arg0;
   float unit = kZeroScalar;
-  void *other;
   p[4] = unit;
   p[1] = unit;
   float t = arg1 / PSQUATMultiply(arg0, ((char *) arg0) + 0xC);
-  float c = p[4];
-  float g = p[0];
-  float d = p[1];
-  float b = p[2];
-  float e = p[3];
-  float a = p[5];
-  float y = ((lbl_80561498 * (c - d))) + (d);
-  float z = g + (lbl_80561498 * (e - g));
-  float x = b + (lbl_80561498 * (a - b));
-  *((float *) (&s[8])) = x;
-  *((float *) (&s[6])) = z;
-  *((float *) (&s[7])) = y;
-  float qx;
-  float qy = y + (t * (d - y));
-  float qz = z + (t * (g - z));
-  float rx = x + (t * (a - x));
-  float ry = y + (t * (c - y));
-  float rz = z + (t * (e - z));
-  *((float *) (&s[5])) = x + (t * (b - x));
-  *((float *) (&s[3])) = qz;
-  *((float *) (&s[4])) = qy;
-  *((float *) (&s[0])) = rz;
-  *((float *) (&s[2])) = rx;
-  *((float *) (&s[1])) = ry;
-  p[5] = rx;
-  p[2] = x + (t * (b - x));
-  p[0] = qz;
-  p[1] = qy;
-  p[3] = rz;
-  p[4] = ry;
+  float p0y = p[1];
+  float p0z = p[2];
+  float p0x = p[0];
+  float p1x = p[3];
+  float p1y = p[4];
+  float p1z = p[5];
+  float midz = p0z + (lbl_80561498 * (p1z - p0z));
+  float midy = p0y + (lbl_80561498 * (p1y - p0y));
+  float midx = p0x + (lbl_80561498 * (p1x - p0x));
+  *((float *) (&s[8])) = midz;
+  *((float *) (&s[7])) = midy;
+  *((float *) (&s[6])) = midx;
+  float az = midz + (t * (p0z - midz));
+  float ay = midy + (t * (p0y - midy));
+  float ax = midx + (t * (p0x - midx));
+  float bz = midz + (t * (p1z - midz));
+  float by = midy + (t * (p1y - midy));
+  float bx = midx + (t * (p1x - midx));
+  *((float *) (&s[5])) = az;
+  *((float *) (&s[3])) = ax;
+  *((float *) (&s[4])) = ay;
+  *((float *) (&s[0])) = bx;
+  *((float *) (&s[1])) = by;
+  *((float *) (&s[2])) = bz;
+  p[2] = az;
+  p[0] = ax;
+  p[1] = ay;
+  p[3] = bx;
+  p[4] = by;
+  p[5] = bz;
 }
 #pragma pop
 
@@ -2982,7 +2981,7 @@ extern "C" s32 fn_801427DC(void *, s32);
 extern "C" s32 getTimeBonusScore(void *, void *);
 extern "C" void fn_80142B60(void *);
 extern "C" void fn_80142B78(void *, f32);
-extern "C" s32 fn_80142B94(s32, s32, s32);
+extern "C" s32 clampS32(s32, s32, s32);
 extern "C" s32 ringBufCount(RingBuf8013D2C4 *);
 extern "C" void *ringBufPushSlot(void *);
 extern "C" void *nextArrayItemWrapped(void *, void *);
@@ -3042,7 +3041,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 *(s32 *)(e + 0x110) = *(s32 *)(e + 0x110) + 1;
                                 *(s32 *)(e + 0x10C) = *(s32 *)(e + 0x10C) + 1;
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
-                                s32 idx = fn_80142B94(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
+                                s32 idx = clampS32(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
                                 fn_80142B78((void *)*(s32 *)(self + 0x274), *(f32 *)(tab + idx * 4));
                                 fn_80142B60((void *)*(s32 *)(self + 0x274));
                                 break;
@@ -3814,7 +3813,7 @@ extern "C" void fn_80142B78(void *object, f32 value) {
 }
 
 /* Clamps value into [low, high], returning min(high, max(value, low)). */
-extern "C" s32 fn_80142B94(s32 value, s32 low, s32 high) {
+extern "C" s32 clampS32(s32 value, s32 low, s32 high) {
     s32 clamped = low;
     if (value > clamped) clamped = value;
     if (clamped < high) high = clamped;
