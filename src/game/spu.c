@@ -2,7 +2,7 @@
 // Recovered TU window 0x802E4D84..0x802E6B48 (see docs/attribution_analysis.md).
 // Static-init thunk fn_802E6B48 (+ .ctors slot 0x802ED604) remains in
 // auto/text_802E6B48_.c pending a promotion pass.
-extern char lbl_8055FFB5;
+extern char gSpuResetPending;
 extern void *lbl_8055FF8C;
 extern float lbl_80565128;
 extern float lbl_8056512C;
@@ -393,7 +393,7 @@ extern void SpuSpeaker_SetVolume(int, float);
 #define gSoundSlotTable gSpuSoundSlotTable   /* "Spucache" */
 #define gSoundSlotCount gSpuSoundSlotCount   /* entries of it in use */
 #define gSpuRunning     lbl_8055FFA5   /* the voice refill (SpuVoiceRefillCallback) may run */
-extern char lbl_8055FFB5;
+extern char gSpuResetPending;
 
 enum {
     SPU_ARAM_SIZE     = 0x20000,  /* all of ARAM, held as "aram_buf" */
@@ -1324,7 +1324,7 @@ int* fn_802E6ABC(void) {
 /* Flag an SPU reset as pending: registered as the reset callback by spuResetCallback,
  * this asks the SPU to re-initialize itself on its next pass. */
 void flagSpuReset(void) {
-    lbl_8055FFB5 = 1;
+    gSpuResetPending = 1;
 }
 
 /* Kernel reset notification meaning "a real reset happened". */
