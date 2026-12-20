@@ -1755,13 +1755,10 @@ void flareSourceByteSwap(void *self, volatile unsigned char *params) {
 }
 
 #pragma scheduling invalid_target
+/* FlareSource vtable slot +0x10: trackmod does not support local flare sources, so abort. */
 void panicLocalFlareSourceUnsupported(void) {
-    /* Abort with a panic: local flare sources are not supported by trackmod. */
-    #define sLocalFlareUnsupported sLocalFlareSourceUnsupportedMsg
-    Abend_Panic(sLocalFlareUnsupported);
-    #undef sLocalFlareUnsupported
+    Abend_Panic(sLocalFlareSourceUnsupportedMsg);
 }
-
 /* FlareSource::Draw -- slot +0x20 of the FlareSource vtable (flareSourceVtable), the
  * per-frame draw method the other scene objects implement (Sky's is
  * updateSkyPlaneMask, PointFacing's drawPointFacing).  Flares draw nothing at all:
