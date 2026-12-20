@@ -447,7 +447,7 @@ int fn_8027D904(void *effect) {
 /* Return the int field at offset 0x1C of the nw4r::ef effect object. */
 int fn_8027D90C(void *effect) { return *(int *)((char *)effect + 0x1C); }
 
-int fn_8027D914(void *container, int index) {
+int getEffectArrayElement(void *container, int index) {
     // Return the address of the index-th 0x3C-byte effect element in the container's embedded array (base at +0x18).
     return ((int *)container)[6] + index * 0x3C;
 }
