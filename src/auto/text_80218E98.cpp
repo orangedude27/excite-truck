@@ -855,7 +855,7 @@ struct MovieWidgetLayout {
 
 #pragma scheduling invalid_target
 // Invokes the widget's virtual Call with its stored left/top plus the given x/y offsets.
-extern "C" void fn_80219264(void *widget, s32 dx, s32 dy) {
+extern "C" void callWidgetWithOffset(void *widget, s32 dx, s32 dy) {
     ((Fn80219264VTable *)widget)->Call(
         *(s32 *)((u8 *)widget + 4) + dx,
         *(s32 *)((u8 *)widget + 8) + dy);
@@ -10282,9 +10282,9 @@ extern "C" u32 fn_80229ADC(void) { return 1; }
         value2);
 }
 
-/* Move this widget relatively by (dx,dy): notify through fn_80219264's virtual Call at the offset position, then shift the stored position pair (+0x248/+0x24C) by the same delta. */ extern "C" void moveWidgetBy(void *widget, s32 dx, s32 dy) {
-    /* Forward (arg1,arg2) via fn_80219264, then add them to the object's fields at +0x248 and +0x24C. */
-    ((void (*)(void *, s32, s32))fn_80219264)(widget, dx, dy);
+/* Move this widget relatively by (dx,dy): notify through callWidgetWithOffset's virtual Call at the offset position, then shift the stored position pair (+0x248/+0x24C) by the same delta. */ extern "C" void moveWidgetBy(void *widget, s32 dx, s32 dy) {
+    /* Forward (arg1,arg2) via callWidgetWithOffset, then add them to the object's fields at +0x248 and +0x24C. */
+    ((void (*)(void *, s32, s32))callWidgetWithOffset)(widget, dx, dy);
     s32 newLeft = *(s32 *)((u8 *)widget + 0x248) + dx;
     s32 newTop = *(s32 *)((u8 *)widget + 0x24C) + dy;
     *(s32 *)((u8 *)widget + 0x24C) = newTop;
