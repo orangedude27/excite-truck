@@ -3694,7 +3694,7 @@ extern u32 lbl_80393628[];
 /* GKI queue walk (GKI_getnext): given the current BT_HDR user buffer, return
  * the next queued user buffer, or 0 at the end.  The BUFFER_HDR_T link at buf-8
  * holds the next header's base, so skip its 8-byte size to reach the BT_HDR. */
-s32 fn_8006DF68(s32 *buf) {
+s32 GetNextGkiBuffer(s32 *buf) {
     s32 nextHdr = buf[-2];
 
     switch (nextHdr) {
@@ -20788,7 +20788,7 @@ void l2c_process_held_packets(u8 timed_out) {
 
     buf = (BT_HDR *)fn_8006DF60((s32 *)queue);
     while (buf != 0) {
-        next = (BT_HDR *)fn_8006DF68((s32 *)buf);
+        next = (BT_HDR *)GetNextGkiBuffer((s32 *)buf);
         if (timed_out == 0 || buf->layer_specific == 0 || --buf->layer_specific == 0) {
             GKI_remove_from_queue(queue, buf);
             buf->layer_specific = 0xFFFF;
