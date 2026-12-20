@@ -119,7 +119,7 @@ void setHeapPendingSize(s32 size) {
     #undef heapPendingSize
 }
 
-void selectHeapRing(void) {
+/* Set gUseSecondaryHeapRing to 1 when the secondary ring's size word is positive. */ void selectHeapRing(void) {
     /* Select the secondary heap ring (gUseSecondaryHeapRing = 1) when its size word is positive.
        The bit trick (-v & ~v) >> 31 is 1 exactly when v > 0. */
     s32 secondarySize = ((s32 *)gHeapRingSecondary)[2];
