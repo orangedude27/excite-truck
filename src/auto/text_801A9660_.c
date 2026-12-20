@@ -189,7 +189,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern void *fn_801A3DAC(void *, void *, void *, void *);
     extern void *initCollisionGroup(void *, void *, void *);
     extern void fn_801A0258(void *, void *, void *);
-    extern void fn_801A0444(void *, void *);
+    extern void setGroupPrimaryShape(void *, void *);
     extern void *getValueFile(void *);
     extern void *releaseValueFile(void *);
     extern int strcmp(const char *, const char *);
@@ -616,7 +616,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             fn_801A0258(object, p + 0x3C, p);
             fn_801A0258(object, p + 0x3C, p);
             object = initBoxShapeFromBounds(object, p + 0x3C, (void *)stack.v14c, self, x, y, z, f30, f28);
-            fn_801A0444(self, object);
+            setGroupPrimaryShape(self, object);
         }
         break;
     case 7:
@@ -1880,8 +1880,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     delta.x = sp14.x - sp20.x;
     delta.y = sp14.y - sp20.y;
     delta.z = sp14.z - sp20.z;
-    distance = PSVECMag(&delta);
-    *(f32 *)((char *)arg0 + 0x28) = distance;
+    *(f32 *)((char *)arg0 + 0x28) = distance = PSVECMag(&delta);
     initSpring(arg0, arg3, arg2, arg1, farg1, farg0);
     *(f32 *)((char *)arg0 + 0x28) = distance;
 }

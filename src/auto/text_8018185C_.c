@@ -796,7 +796,7 @@ extern void *fn_801AE180(void);
 extern void *initCollisionGroup(void *, void *, void *);
 extern void fn_801A0258(void *, V3 *, V3 *, float, float, float, float, float);
 extern void *initBoxShapeFromBounds(void *, void *, V3 *, void *, float, float, float, float, float);
-extern void fn_801A0444(void *, void *);
+extern void setGroupPrimaryShape(void *, void *);
 extern void appendMeasuredChild(void *, void *);
 extern char lbl_803325A0[], lbl_8055A3E8[], lbl_8055A3F0[];
 extern float lbl_80561D40, lbl_80561D68, lbl_80561D6C, lbl_80561D70, lbl_80561D74, lbl_80561D78;
@@ -966,7 +966,7 @@ extern "C" void fn_80182DF4(void *arg0) {
                            lbl_80561CDC * (maxX - minX), lbl_80561CDC * (maxY - minY),
                            lbl_80561CDC * (maxZ - minZ));
     }
-    fn_801A0444(self->group, obj2);
+    setGroupPrimaryShape(self->group, obj2);
     appendMeasuredChild(self, self->group);
     self->unk1E8 = 1;
     self->group->method14(0x6D);
