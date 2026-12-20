@@ -188,7 +188,7 @@ extern "C" float remapRange(float, float, float, float, float);
 extern "C" void copyDrawRectDescriptor(void *, void *);
 extern "C" void copyDrawDesc(void *, void *);
 extern "C" float smoothStepSigned(float);
-extern "C" float fn_801DFE94(double, double);
+extern "C" float fmodSingle(double, double);
 extern "C" long long lerpVec2(const float *, const float *, float);
 extern "C" void fn_8014C75C(float *, const float *);
 extern "C" void hudPrintFormatted(void *, void *, void *, float, ...);
@@ -293,7 +293,7 @@ extern "C" int fn_801DF93C(int arg0)
     }
     if (isNearlyZero(f31) != 0)
     {
-      rem = fn_801DFE94((lbl_80562C2C * getGameTimeSeconds()) * getGlobalTimeScale(), lbl_80562C20);
+      rem = fmodSingle((lbl_80562C2C * getGameTimeSeconds()) * getGlobalTimeScale(), lbl_80562C20);
       if (rem < lbl_80562C30)
       {
         v = remapRange(sSlipZero, lbl_80562C30, sSlipZero, lbl_80562C20, rem);
@@ -365,7 +365,7 @@ extern "C" void drawArtPanelDefaultColor(void *object, int unused, int value) {
 }
 #pragma cplusplus reset
 
-float fn_801DFE94(double x, double y) {
+float fmodSingle(double x, double y) {
     /* Single-precision fmod: compute the double-precision remainder fn_8002EFB4(x, y) and round it to float. */
     return (float)((double (*)(double, double))fn_8002EFB4)(x, y);
 }
