@@ -1030,8 +1030,15 @@ typedef struct FireText {
     }
 }
 #pragma pop
+typedef struct ExtraDelayItem {
+    char pad0[0x14];
+    int field14;
+    float delay;
+    float field1C;
+} ExtraDelayItem;
+
 void initCreditsExtraDelayItem(void *obj) {
-    /* Construct a text-style object: point field 0 at its method table lbl_803465B8, zero the int at +0x14, and init the two floats at +0x18/+0x1C to 0.0f. */
+    /* Construct a credits extra_delay item: install its method table lbl_803465B8, zero the int at +0x14, and init the delay/timer floats at +0x18/+0x1C to 0.0f. */
     extern char lbl_803465B8[];
     extern float lbl_80563BF0;
     float value = lbl_80563BF0;
@@ -1040,13 +1047,6 @@ void initCreditsExtraDelayItem(void *obj) {
     *(float *)((char *)obj + 0x18) = value;
     *(float *)((char *)obj + 0x1C) = value;
 }
-
-typedef struct ExtraDelayItem {
-    char pad0[0x14];
-    int field14;
-    float delay;
-    float field1C;
-} ExtraDelayItem;
 
 void fn_8026557C(void *arg0, float extraDelay) {
     /* ExtraDelay credits item: store the delay time into the float field at +0x18. */
