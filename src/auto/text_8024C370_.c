@@ -3,7 +3,7 @@
 
 extern int fn_8024CC54(void *, void *, int);
 extern unsigned int fn_8024C768(void);
-extern signed char lbl_8055F2C8;
+extern signed char gProfileDialogOpen;
 int fn_8024CEF0(void);
 extern int selectIdentSlot(int);
 extern void clearIdentSlots(void);
@@ -639,9 +639,9 @@ int selectSaveSlotForExistingProfile(int *selectedSlot) {
     fn_8024CC54(selectedSlot, 0, 0);
 }
 
-// Set the lbl_8055F2C8 flag, then invoke the fn_8024C768 menu dialog (its result becomes the tail-call return).
+// Set the gProfileDialogOpen flag, then invoke the fn_8024C768 menu dialog (its result becomes the tail-call return).
 void fn_8024CF54(void) {
-    lbl_8055F2C8 = 1;
+    gProfileDialogOpen = 1;
     fn_8024C768();
 }
 
