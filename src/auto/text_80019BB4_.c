@@ -4,12 +4,12 @@
 extern char lbl_8055D598[4];
 extern void fn_8000D838(void *record);
 /* Register this module's static-destructor record so its destructor runs at program exit. */
-void fn_80019BB4(void) {
+void registerModuleStaticDtor(void) {
 #define sDtorRecord lbl_8055D598
     fn_8000D838(sDtorRecord);
 #undef sDtorRecord
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80019BB4_0)(void) = fn_80019BB4;
+__declspec(section ".ctors") void (* const _ctor_fn_80019BB4_0)(void) = registerModuleStaticDtor;
 #pragma force_active reset
