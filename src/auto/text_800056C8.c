@@ -2096,7 +2096,7 @@ s32 fn_80007C58(void) {
     return queuePlayerGameOverride(0xb, -1);
 }
 
-/* Returns the boolean flag at byte 4 of the overlay object (as set/cleared by refreshPhysicsModeFlag/fn_80007CD0). */
+/* Returns the boolean flag at byte 4 of the overlay object (as set/cleared by refreshPhysicsModeFlag/clearOverlayFlag4). */
 u8 fn_80007C64(void *obj) {
     return ((u8 *)obj)[4];
 }
@@ -2125,7 +2125,7 @@ void *getArenaPreRaceOverlayName(void) {
 }
 
 /* Clear the boolean flag at byte 4 of an arena overlay object (inverse of setOverlayFlag4IfArenaQueryZero). */
-void fn_80007CD0(void *obj) {
+void clearOverlayFlag4(void *obj) {
     ((u8 *)obj)[4] = 0;
 }
 
