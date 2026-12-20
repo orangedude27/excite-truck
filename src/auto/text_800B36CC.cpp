@@ -14255,7 +14255,7 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
 
 #pragma dont_inline reset
 
-extern "C" s32 fn_800BB4B0(s32,s32,s32,s32);
+extern "C" s32 readSdCardSync(s32,s32,s32,s32);
 extern "C" s32 fn_800BB4C8(s32,s32,s32,s32);
 extern "C" u8 lbl_80407360[];
 extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
@@ -14280,7 +14280,7 @@ extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
             return 6;
         }
         if (count == 1) {
-            r = fn_800BB4B0(*(s32 *)(VFiPFSD_state + 8), off, addr, total);
+            r = readSdCardSync(*(s32 *)(VFiPFSD_state + 8), off, addr, total);
             if (r != 0) {
                 OSReport(str + 0x398, r);
                 *out = 0;
@@ -14304,7 +14304,7 @@ extern "C" s32 fn_800BA49C(s32 countv, s32 addr, s32 lba, s32 size, s32 *out) {
                 *out = 0;
                 return 6;
             }
-            r = fn_800BB4B0(*(s32 *)(VFiPFSD_state + 8), off, (s32)lbl_80407360, size);
+            r = readSdCardSync(*(s32 *)(VFiPFSD_state + 8), off, (s32)lbl_80407360, size);
             if (r != 0) {
                 OSReport(str + 0x428, r);
                 if (i != 0) {
@@ -14579,7 +14579,7 @@ extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
 /* Synchronous SD-card read: read "length" bytes at byte "offset" from the
  * opened "device" into "buffer", with no callback so the transfer is waited on. */
-extern "C" s32 fn_800BB4B0(s32 device, s32 offset, s32 buffer, s32 length) {
+extern "C" s32 readSdCardSync(s32 device, s32 offset, s32 buffer, s32 length) {
     return readSdCardBlocks(device, offset, buffer, length, 0, 0);
 }
 

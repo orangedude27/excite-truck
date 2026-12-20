@@ -2879,7 +2879,7 @@ extern "C" s32 sdCommandAsyncComplete(s32 result, void *request);
 
 #pragma dont_inline reset
 
-extern "C" s32 fn_800BB4B0(s32,s32,s32,s32);
+extern "C" s32 readSdCardSync(s32,s32,s32,s32);
 extern "C" s32 fn_800BB4C8(s32,s32,s32,s32);
 extern "C" u8 lbl_80407360[];
 
@@ -2933,7 +2933,7 @@ extern "C" void markEntryBusyAndNotify(s32);
 extern "C" s32 sdLibHeap;
 extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
-extern "C" s32 fn_800BB4B0(s32 device, s32 offset, s32 buffer, s32 length);
+extern "C" s32 readSdCardSync(s32 device, s32 offset, s32 buffer, s32 length);
 
 
 extern "C" s32 sdCardBusy;
