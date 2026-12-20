@@ -613,8 +613,8 @@ extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) 
 #pragma cplusplus reset
 #pragma pop
 /* Recompute a proximity pair's squared horizontal distance: distSq = dx*dx + dz*dz. */
-void recomputeProxPairDistSq(void *arg0) {
-    ProxPair *pair = (ProxPair *)arg0;
+void recomputeProxPairDistSq(void *pairArg) {
+    ProxPair *pair = (ProxPair *)pairArg;
     f32 dz;
     f32 dx;
     dz = pair->dz;
