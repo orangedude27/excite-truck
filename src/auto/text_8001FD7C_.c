@@ -249,7 +249,7 @@ void startTipsOverlay(void) {
 #pragma dont_inline off
 
 #pragma dont_inline on
-void resetTipsOverlayState(void) {
+/* Reset the tips/results overlay: turn it off and clear any pending pause. */ void resetTipsOverlayState(void) {
     /* Reset the tips/results overlay: turn it off and clear any pending pause. */
     OVERLAY_ON = 0;
     OVERLAY_PAUSED = 0;
