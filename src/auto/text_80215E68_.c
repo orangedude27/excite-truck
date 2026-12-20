@@ -661,8 +661,8 @@ s32 fn_802168F0(void *arg0) {
 #pragma pop
 
 extern char lbl_8055EF99;
-/* Set the one-shot flag that suppresses the next playUiSound(4) speaker-volume
-   refresh in the screen update; that update clears the flag once it is used. */
+/* Raise the one-shot flag that suppresses the next playUiSound(4) speaker-volume
+   refresh during the screen update; the update clears the flag once consumed. */
 void requestSpeakerRefreshSkip(void) {
 #define sSkipSpeakerRefresh lbl_8055EF99
     sSkipSpeakerRefresh = 1;
