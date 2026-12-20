@@ -58,7 +58,7 @@ void *__dt__Q34nw4r2ef6EffectFv_801D0D7C(void *arg0, int arg1) {
     gManagerList[gManagerCount++] = managerObject;
 }
 
-void unregisterManager(void) {
+/* Drop one manager from the boot-time manager list by decrementing the global registered-manager count (paired with registerManager). */ void unregisterManager(void) {
     /* Unregister one boot-time manager: decrement the global manager count. */
     gManagerCount--;
 }
