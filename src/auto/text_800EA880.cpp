@@ -144,13 +144,13 @@ extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *, void **, void *);
 
-extern "C" void clampChannelFrameCounter(void *channel, int delta) {
+/* Advance a snd channel's frame counter (+0xAC) by delta, clamping it to its limit (+0xB0). */ extern "C" void clampChannelFrameCounter(void *channel, int delta) {
     /* Advance a channel's frame counter (+0xAC) by delta, clamping it to its limit (+0xB0). */
-    int counter = *(int *)((char *)channel + 0xAC) + delta;
-    int limit = *(int *)((char *)channel + 0xB0);
-    *(int *)((char *)channel + 0xAC) = counter;
-    if (counter > limit) {
-        *(int *)((char *)channel + 0xAC) = limit;
+    int frameCounter = *(int *)((char *)channel + 0xAC) + delta;
+    int maxFrame = *(int *)((char *)channel + 0xB0);
+    *(int *)((char *)channel + 0xAC) = frameCounter;
+    if (frameCounter > maxFrame) {
+        *(int *)((char *)channel + 0xAC) = maxFrame;
     }
 }
 
