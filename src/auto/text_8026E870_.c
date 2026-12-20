@@ -806,7 +806,7 @@ void *arg2;
     extern void *getRaceStateBlock(void);
     extern f32 scaleScalarByCameraPitch(void *, f32 *);
     extern void Abend_Log(char *, ...);
-    extern s32 fn_8018B06C(void *);
+    extern s32 getCarIndex(void *);
     extern char lbl_80346AE0[];
     Vec sp6C;
     Vec sp60;
@@ -877,7 +877,7 @@ void *arg2;
 
     {
         f32 f2;
-        if (fn_8018B06C(car->sub) < 0) {
+        if (getCarIndex(car->sub) < 0) {
             f2 = -1.0f;
         } else {
             f2 = 1.0f;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK;
 #endif
 
 extern void LoadBoolOptionValue(void *, void *, void *);
-extern s32 fn_8018B06C(void *);
+extern s32 getCarIndex(void *);
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 extern char lbl_80332E70[];
@@ -1545,7 +1545,7 @@ extern u8 PlayerDriverVtbl[];
     }
     /* Hand the driver its car: the car's index in the race, then the car itself
      * and the float the car carries at +0x25F4. */
-    (*(Driver **)(self + 0x38))->setCarIndex(fn_8018B06C(*(void **)(self + 0x34)));
+    (*(Driver **)(self + 0x38))->setCarIndex(getCarIndex(*(void **)(self + 0x34)));
     (*(Driver **)(self + 0x38))->setCar(*(void **)(self + 0x34), *(float *)(*(unsigned char **)(self + 0x34) + 0x25F4));
     {
         float zero = gConstFloatZero;
@@ -1898,7 +1898,7 @@ extern unsigned char gCarRecordTable[];
 }
 
 #pragma cplusplus on
-/* Publish the auto-shifting and auto-clutch flags (+4/+5) as a checkbox-style 3-entry list ("auto_shifting", "auto_clutch", terminator) for the menu object at menu, and send the current car record value (fn_8018B06C of +0x34) to the setup's value interface at +0x38. */ extern "C" void setDriveAssistMenuEntries(void *self, void *menu) {
+/* Publish the auto-shifting and auto-clutch flags (+4/+5) as a checkbox-style 3-entry list ("auto_shifting", "auto_clutch", terminator) for the menu object at menu, and send the current car record value (getCarIndex of +0x34) to the setup's value interface at +0x38. */ extern "C" void setDriveAssistMenuEntries(void *self, void *menu) {
     struct Entry {
         void *ptr;
         int flag;
@@ -1926,7 +1926,7 @@ extern unsigned char gCarRecordTable[];
         { (char *)self + 5, 1, lbl_80332EFC },
         { 0, 0, 0 },
     };
-    ((ObjA *)*(void **)((char *)self + 0x38))->f7(((int (*)(int))fn_8018B06C)(*(int *)((char *)self + 0x34)));
+    ((ObjA *)*(void **)((char *)self + 0x38))->f7(((int (*)(int))getCarIndex)(*(int *)((char *)self + 0x34)));
     ((ObjB *)menu)->f0(buf);
 }
 #pragma cplusplus off
@@ -2042,7 +2042,7 @@ extern void fn_8018AE2C(void *);
 extern void fn_8018AE34(void *, f32);
 extern f32 fn_8018AE4C(void *, f32);
 extern void fn_8018AE54(void *, f32);
-extern s32 fn_8018B06C();
+extern s32 getCarIndex();
 extern void fn_801B86A4(s32);
 extern s32 isReplayModeActive(void);
 extern void **findEntryValue(s32, M2C_UNK);
@@ -2297,7 +2297,7 @@ void fn_80191AB4(void *arg0) {
             vectors.vecB[1] = (*(f32 *)((char *)(temp_r4_4) + 0x64)) + ((*(f32 *)((char *)(temp_r4_4) + 0x58)) * lbl_805620F0);
             temp_f1_4 = (*(f32 *)((char *)(temp_r4_4) + 0x5C)) * lbl_805620F0;
             vectors.vecB[2] = (*(f32 *)((char *)(temp_r4_4) + 0x68)) + temp_f1_4;
-            if (fn_8018B06C((*(void **)((char *)(arg0) + 0x34)), temp_f1_4, lbl_805620F0, temp_f3, temp_f4, temp_f5_2, temp_f6, temp_f7) < 0) {
+            if (getCarIndex((*(void **)((char *)(arg0) + 0x34)), temp_f1_4, lbl_805620F0, temp_f3, temp_f4, temp_f5_2, temp_f6, temp_f7) < 0) {
                 if ((f32) __fabsf(temp_f31) < lbl_805620D8) {
                     vectors.vecA[0] *= lbl_80562094;
                     vectors.vecA[1] *= lbl_80562094;
@@ -2381,14 +2381,14 @@ void fn_80191AB4(void *arg0) {
             }
         }
     } else if ((s32) (*(u8 *)((char *)(arg0) + 4)) != 0) {
-        if (((*(f32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x25CC)) > gConstFloatZero) || (fn_8018B06C() > 0) || (temp_r3_19 = (*(void ***)((char *)(arg0) + 0x38)), (((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38))) > gConstFloatHalf) != 0))) {
+        if (((*(f32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x25CC)) > gConstFloatZero) || (getCarIndex() > 0) || (temp_r3_19 = (*(void ***)((char *)(arg0) + 0x38)), (((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38))) > gConstFloatHalf) != 0))) {
             resetCarGearDir((*(void **)((char *)(arg0) + 0x34)));
         }
     } else {
         temp_r3_20 = (*(void ***)((char *)(arg0) + 0x38));
         setCarGearDir((*(void **)((char *)(arg0) + 0x34)), (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x20))((*(void ***)((char *)(arg0) + 0x38))));
         temp_r3_21 = (*(void ***)((char *)(arg0) + 0x38));
-        (*(s32 (**)(void **, s32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x24))((*(void ***)((char *)(arg0) + 0x38)), fn_8018B06C((*(void **)((char *)(arg0) + 0x34))));
+        (*(s32 (**)(void **, s32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x24))((*(void ***)((char *)(arg0) + 0x38)), getCarIndex((*(void **)((char *)(arg0) + 0x34))));
     }
     temp_r3_22 = (*(void ***)((char *)(arg0) + 0x38));
     temp_f0_5 = gConstFloatOne - (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x1C))((*(void ***)((char *)(arg0) + 0x38)));

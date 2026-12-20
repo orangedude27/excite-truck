@@ -1573,7 +1573,7 @@ extern void carPostUpdate(void);
 extern int surfaceRecAt(int);
 extern float getDirtyScaledTruckValue(void *);
 extern float fn_80181A48(void *);
-extern int fn_8018B06C(void *);
+extern int getCarIndex(void *);
 extern float lbl_80561CAC;
 extern float lbl_80561CD0;
 extern float lbl_80561CE4;
@@ -1953,7 +1953,7 @@ extern "C" void fn_80188E2C(void *arg0, void *arg1)
   *((float *) (dst + 0x38)) = *((float *) (a0 + 0x25F4));
   *((float *) (dst + 0x40)) = *((float *) (a0 + 0x25E4));
   *((float *) (dst + 0x44)) = *((float *) (a0 + 0x25F8));
-  *((int *) (dst + 0x48)) = fn_8018B06C(arg0);
+  *((int *) (dst + 0x48)) = getCarIndex(arg0);
   *((float *) (dst + 0x50)) = 100.0f;
   if ((lbl_8055E4F5 != 0) && ((*((int *) (a0 + 0x24))) == 0))
   {
@@ -3119,7 +3119,7 @@ extern "C" void resetCarToDefaultAppearance(void *car) {
 }
 #pragma cplusplus off
 #pragma pop
-int fn_8018B06C(void *car) {
+int getCarIndex(void *car) {
     /* Returns field +0x14 of this car's 0x9C-byte state record in gCarStateRecords,
        indexed by the car's element index at +0x1EC. */
     return *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x14);
