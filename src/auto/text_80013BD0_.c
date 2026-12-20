@@ -222,131 +222,134 @@ typedef struct { s32 a; Pos2_80013EDC pos; s32 d; f32 e; s32 f; s32 g; s32 h; } 
 #pragma processor 750
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-void drawLapInfoHudRow(void *arg0, void *name, s32 mode, char *first, char *second, f32 farg0, f32 farg1, f32 farg2)
+/* Draw the lap-info HUD row on a race overlay: ease the block's centre toward
+ * the session's region anchor, then fill the optional lap-count row and the
+ * first/second label+time rows. */
+void drawLapInfoHudRow(void *hud, void *title, s32 displayMode, char *firstLabel, char *secondLabel, f32 fade, f32 value1, f32 value2)
 {
-  Rec7_80013EDC L;
-  Rec8_80013EDC R1;
-  Rec8_80013EDC R2;
-  Rec8_80013EDC R3;
-  Rec8_80013EDC R4;
-  Rec8_80013EDC R5;
-  Rec8_80013EDC R6;
-  Rec8_80013EDC R7;
-  char b1[20];
-  char b2[20];
-  char b3[20];
-  f32 t;
+  Rec7_80013EDC row;
+  Rec8_80013EDC entry1;
+  Rec8_80013EDC entry2;
+  Rec8_80013EDC entry3;
+  Rec8_80013EDC entry4;
+  Rec8_80013EDC entry5;
+  Rec8_80013EDC entry6;
+  Rec8_80013EDC entry7;
+  char numText[20];
+  char firstTimeText[20];
+  char secondTimeText[20];
+  f32 fadeT;
   u8 *base = lbl_802FCB98;
-  s32 n = 0;
-  struct Layout_80013EDC *obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-  Rec7_80013EDC *p = (Rec7_80013EDC *) obj->m14(base + 0x70);
-  if (p)
+  s32 rowIndex = 0;
+  struct Layout_80013EDC *layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+  Rec7_80013EDC *rowRec = (Rec7_80013EDC *) layout->m14(base + 0x70);
+  if (rowRec)
   {
-    L.a = p->a;
-    L.pos = p->pos;
-    L.d = p->d;
-    L.e = p->e;
-    L.f = p->f;
-    L.g = p->g;
+    row.a = rowRec->a;
+    row.pos = rowRec->pos;
+    row.d = rowRec->d;
+    row.e = rowRec->e;
+    row.f = rowRec->f;
+    row.g = rowRec->g;
   }
   else
   {
     Abend_Panic(base + 0x80);
-    L.pos.x = lbl_80560378;
-    L.pos.y = lbl_8056037C;
-    L.e = lbl_80560380;
-    L.f = lbl_80560384;
-    L.d = 1;
-    L.g = -1;
+    row.pos.x = lbl_80560378;
+    row.pos.y = lbl_8056037C;
+    row.e = lbl_80560380;
+    row.f = lbl_80560384;
+    row.d = 1;
+    row.g = -1;
   }
-  t = smoothStep(farg0);
-  L.pos.x += t * (((lbl_80560388 + (L.pos.x + L.e)) + getRegionAnchorX(*((s32 *) (((u8 *) sRaceState) + 0x1C)))) - L.pos.x);
-  n = 0;
+  fadeT = smoothStep(fade);
+  row.pos.x += fadeT * (((lbl_80560388 + (row.pos.x + row.e)) + getRegionAnchorX(*((s32 *) (((u8 *) sRaceState) + 0x1C)))) - row.pos.x);
+  rowIndex = 0;
   if ((*((u8 *) (((u8 *) sRaceState) + 1))) != 0)
   {
-    if (mode != 0)
+    if (displayMode != 0)
     {
-      Rec8_80013EDC *q;
-      obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-      q = (Rec8_80013EDC *) obj->m0C(base + 0xC0);
-      if (q)
+      Rec8_80013EDC *entry;
+      layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+      entry = (Rec8_80013EDC *) layout->m0C(base + 0xC0);
+      if (entry)
       {
-        CP8_80013EDC(R1, q);
-        R1.pos.x = L.pos.x;
-        R1.pos.y = L.pos.y + (L.f * ((f32) n));
-        ((void (*)(void *)) drawEntryText)(&R1);
+        CP8_80013EDC(entry1, entry);
+        entry1.pos.x = row.pos.x;
+        entry1.pos.y = row.pos.y + (row.f * ((f32) rowIndex));
+        ((void (*)(void *)) drawEntryText)(&entry1);
       }
-      obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-      q = (Rec8_80013EDC *) obj->m0C(base + 0xD4);
-      if (q)
+      layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+      entry = (Rec8_80013EDC *) layout->m0C(base + 0xD4);
+      if (entry)
       {
-        CP8_80013EDC(R2, q);
-        R2.pos.x = L.pos.x + L.e;
-        R2.pos.y = L.pos.y + (L.f * ((f32) n));
-        writeTextNumber(b1, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0x30)))) + 0x10)))) + 1);
-        hudSetEntryText(&R2, b1);
+        CP8_80013EDC(entry2, entry);
+        entry2.pos.x = row.pos.x + row.e;
+        entry2.pos.y = row.pos.y + (row.f * ((f32) rowIndex));
+        writeTextNumber(numText, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0x30)))) + 0x10)))) + 1);
+        hudSetEntryText(&entry2, numText);
       }
     }
     else
     {
-      Rec8_80013EDC *q;
-      obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-      q = (Rec8_80013EDC *) obj->m0C(base + 0xE0);
-      if (q)
+      Rec8_80013EDC *entry;
+      layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+      entry = (Rec8_80013EDC *) layout->m0C(base + 0xE0);
+      if (entry)
       {
-        CP8_80013EDC(R3, q);
-        R3.pos.x = L.pos.x;
-        R3.pos.y = L.pos.y + (L.f * ((f32) n));
-        ((void (*)(void *)) drawEntryText)(&R3);
+        CP8_80013EDC(entry3, entry);
+        entry3.pos.x = row.pos.x;
+        entry3.pos.y = row.pos.y + (row.f * ((f32) rowIndex));
+        ((void (*)(void *)) drawEntryText)(&entry3);
       }
     }
-    n = 1;
+    rowIndex = 1;
   }
-  if ((first != 0) && ((*first) != 0))
+  if ((firstLabel != 0) && ((*firstLabel) != 0))
   {
-    Rec8_80013EDC *q;
-    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-    q = (Rec8_80013EDC *) obj->m0C(base + 0xF4);
-    if (q)
+    Rec8_80013EDC *entry;
+    layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+    entry = (Rec8_80013EDC *) layout->m0C(base + 0xF4);
+    if (entry)
     {
-      CP8_80013EDC(R4, q);
-      R4.pos.x = L.pos.x;
-      R4.pos.y = L.pos.y + (L.f * ((f32) n));
-      ((void (*)(void *)) drawEntryText)(&R4);
+      CP8_80013EDC(entry4, entry);
+      entry4.pos.x = row.pos.x;
+      entry4.pos.y = row.pos.y + (row.f * ((f32) rowIndex));
+      ((void (*)(void *)) drawEntryText)(&entry4);
     }
-    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-    q = (Rec8_80013EDC *) obj->m0C(base + 0x104);
-    if (q)
+    layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+    entry = (Rec8_80013EDC *) layout->m0C(base + 0x104);
+    if (entry)
     {
-      CP8_80013EDC(R5, q);
-      R5.pos.x = L.pos.x + L.e;
-      R5.pos.y = L.pos.y + (L.f * ((f32) n));
-      formatTenthsTime(b2, 20, farg1);
-      hudSetEntryText(&R5, b2);
+      CP8_80013EDC(entry5, entry);
+      entry5.pos.x = row.pos.x + row.e;
+      entry5.pos.y = row.pos.y + (row.f * ((f32) rowIndex));
+      formatTenthsTime(firstTimeText, 20, value1);
+      hudSetEntryText(&entry5, firstTimeText);
     }
-    n++;
+    rowIndex++;
   }
-  if ((second != 0) && ((*second) != 0))
+  if ((secondLabel != 0) && ((*secondLabel) != 0))
   {
-    Rec8_80013EDC *q;
-    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-    q = (Rec8_80013EDC *) obj->m0C(base + 0x110);
-    if (q)
+    Rec8_80013EDC *entry;
+    layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+    entry = (Rec8_80013EDC *) layout->m0C(base + 0x110);
+    if (entry)
     {
-      CP8_80013EDC(R6, q);
-      R6.pos.x = L.pos.x;
-      R6.pos.y = L.pos.y + (L.f * ((f32) n));
-      ((void (*)(void *)) drawEntryText)(&R6);
+      CP8_80013EDC(entry6, entry);
+      entry6.pos.x = row.pos.x;
+      entry6.pos.y = row.pos.y + (row.f * ((f32) rowIndex));
+      ((void (*)(void *)) drawEntryText)(&entry6);
     }
-    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
-    q = (Rec8_80013EDC *) obj->m0C(base + 0x124);
-    if (q)
+    layout = *((struct Layout_80013EDC **) (((u8 *) hud) + 0x50));
+    entry = (Rec8_80013EDC *) layout->m0C(base + 0x124);
+    if (entry)
     {
-      CP8_80013EDC(R7, q);
-      R7.pos.x = L.pos.x + L.e;
-      R7.pos.y = L.pos.y + (L.f * ((f32) n));
-      formatTenthsTime(b3, 20, farg2);
-      hudSetEntryText(&R7, b3);
+      CP8_80013EDC(entry7, entry);
+      entry7.pos.x = row.pos.x + row.e;
+      entry7.pos.y = row.pos.y + (row.f * ((f32) rowIndex));
+      formatTenthsTime(secondTimeText, 20, value2);
+      hudSetEntryText(&entry7, secondTimeText);
     }
   }
 }
