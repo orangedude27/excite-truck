@@ -27,7 +27,7 @@ extern void WPADDbgPrint(const char* pFmt, ...);
 extern const char lbl_80312164[], lbl_8031219C[], lbl_80558FE4[];
 extern volatile u16 lbl_80560CC8, lbl_80560CCA, lbl_80560CCC, lbl_80560CCE;
 extern volatile u16 lbl_80560CD0, lbl_80560CD2, lbl_80560CD4, lbl_80560CD6;
-extern u8 lbl_803928E8[];
+extern u8 gWPADRawExtScratch[];
 extern const u8 lbl_803123B8[];
 extern const char lbl_803122A0[];
 extern const char lbl_803122BC[];
@@ -6473,7 +6473,7 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
     }
     buf[0x28] = cb->extType;
     cb->extDisconnected = (data[1] >> 7) & 1;
-    memcpy(lbl_803928E8, data + 3, 8);
+    memcpy(gWPADRawExtScratch, data + 3, 8);
     WPADiDecode(chan, data + 3, 8, 0);
     if (cb->UNK_0x780 != 0) {
         if (cb->extType == 1) {
@@ -6574,7 +6574,7 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
             if (y < 0) cl->clTriggerR = 0;
             else cl->clTriggerR = y;
         }
-        if (memcmp(lbl_803928E8, lbl_803123B8, 7) == 0 && (s8)buf[0x29] == 0) {
+        if (memcmp(gWPADRawExtScratch, lbl_803123B8, 7) == 0 && (s8)buf[0x29] == 0) {
             buf[0x29] = -7;
         }
     }
@@ -6777,7 +6777,7 @@ void fn_80066634(s32 chan, u8 *data)
     c &= ~3;
     *((s16 *) (buf + 6)) = ((s16) (c | ((s16) ((data[2] >> 5) & 2)))) - cb->accZ0g;
   }
-  memcpy(lbl_803928E8, data + 6, 0x10);
+  memcpy(gWPADRawExtScratch, data + 6, 0x10);
   WPADiDecode(chan, data + 6, 0x10, 0);
   if (cb->UNK_0x780 != 0)
   {
@@ -6970,7 +6970,7 @@ void fn_80066634(s32 chan, u8 *data)
         cl->clTriggerR = y;
       }
     }
-    if ((memcmp(lbl_803928E8, lbl_803123B8, 0x10) == 0) && (((s8) buf[0x29]) == 0))
+    if ((memcmp(gWPADRawExtScratch, lbl_803123B8, 0x10) == 0) && (((s8) buf[0x29]) == 0))
     {
       buf[0x29] = -7;
     }
@@ -7081,7 +7081,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
     }
     (*(s8 *)((s8*)(temp_r30) + (0x26))) = 3;
 
-    memcpy(&lbl_803928E8, arg1 + 0x10, 6);
+    memcpy(&gWPADRawExtScratch, arg1 + 0x10, 6);
     WPADiDecode(channel, arg1 + 0x10, 6, 0);
     if ((s32) (*(s32 *)((s8*)(temp_r31) + (0x780))) != 0) {
         temp_r0_5 = (*(u8 *)((s8*)(temp_r31) + (0x801)));
@@ -7206,7 +7206,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
                 (*(u8 *)((s8*)(var_r29) + (0x35))) = (u8) temp_r0_11;
             }
         }
-        if ((memcmp(&lbl_803928E8, &lbl_803123B8, 6) == 0) && ((s8) (*(u8 *)((s8*)(temp_r30) + (0x29))) == 0)) {
+        if ((memcmp(&gWPADRawExtScratch, &lbl_803123B8, 6) == 0) && ((s8) (*(u8 *)((s8*)(temp_r30) + (0x29))) == 0)) {
             (*(s8 *)((s8*)(temp_r30) + (0x29))) = -7;
         }
     }
