@@ -2772,9 +2772,9 @@ extern "C" void RingTracker_reset(Unk801577F0* tracker) {
     *(s32*)((u8*)tracker + 0x274) = 0;
     *(s32*)((u8*)tracker + 0x278) = 0;
 }
-extern "C" void setStopFlagOnEvent6(void *self, s32 arg1, s32 event) {
+/* Bonus-tracker event hook: on event parameter 6, raise the stop flag byte at +0x26C (same flag RingTracker_reset sets). */ extern "C" void setStopFlagOnEvent6(void *tracker, s32 unusedParam, s32 eventParam) {
     /* On event 6, set the flag byte at +0x26C. */
-    if (event == 6) *(u8 *)((char *)self + 0x26C) = 1;
+    if (eventParam == 6) *(u8 *)((char *)tracker + 0x26C) = 1;
 }
 
 extern "C" void finalizeBonusIfPending(Unk8015A368C* bonus) {
