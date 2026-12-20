@@ -532,7 +532,7 @@ extern "C" s32 sBonusCategoryNames[];
 struct VObj;
 extern "C" void loadBonusStuntTable(VObj*);
 extern "C" s32 fn_80157558(void*);
-extern "C" s32 fn_8015782C(s32*, s32);
+extern "C" s32 trackerArrayElementAddr(s32*, s32);
 extern "C" void* RingTracker_create(void*, s32, s32);
 extern "C" void* CrashTracker_create(void*, s32, s32);
 extern "C" void* fn_80157B00(void*, s32, s32);
@@ -627,7 +627,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&ringTracker);
         s32 index = 0;
         while (index < fn_80157558(group + 4)) {
-            loadBonusStuntTable(*(VObj**)(u32)fn_8015782C((s32*)(group + 4), index));  /* its stunt table */
+            loadBonusStuntTable(*(VObj**)(u32)trackerArrayElementAddr((s32*)(group + 4), index));  /* its stunt table */
             index++;
         }
         *(u8*)(group + 0x54) = 1;
@@ -778,7 +778,7 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
     return sBonusCategoryNames[tracker->GetType()];
 }
 
-extern "C" s32 fn_8015782C(s32* arrayBase, s32 index) {
+extern "C" s32 trackerArrayElementAddr(s32* arrayBase, s32 index) {
     /* Byte address of element `index` (4-byte stride) in the array whose base
      * pointer is stored at `arrayBase`. */
     return *arrayBase + index * 4;
