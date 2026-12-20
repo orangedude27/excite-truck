@@ -751,7 +751,7 @@ extern float clampFloat(float, float);
 extern void *getSceneCallbackSingleton(void);
 extern void fn_801662FC(void);
 extern float evalFloatRamp(void *);
-extern void fn_80166E54(void *);
+extern void advanceStateElapsed(void *);
 extern void retargetFloatRamp(float *, float);
 extern void setRandomGateTime(float *);
 extern int hasTimeElapsed(float *);
@@ -849,7 +849,7 @@ extern "C" void fn_80166A24(void)
       }
       if (active)
       {
-        fn_80166E54(*((void **) (temp_r31 + 0x58)));
+        advanceStateElapsed(*((void **) (temp_r31 + 0x58)));
       }
       active = delta > (*((float *) (params + 0x2C)));
       if ((delta > (*((float *) (params + 0x28)))) && hasTimeElapsed((float *) (temp_r31 + 0x20)))
@@ -914,7 +914,7 @@ extern "C" void fn_80166A24(void)
 }
 
 /* Advance this state object's elapsed time (+0xC) by one frame step. */
-void fn_80166E54(void *state) {
+void advanceStateElapsed(void *state) {
     *(float *)((char *)state + 0xC) += FRAME_TIME_STEP;
 }
 
