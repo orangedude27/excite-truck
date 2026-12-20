@@ -749,11 +749,11 @@ void fn_80135218(void) {
 }
 
 
-s32 isParkCarBound(void *object) {
-    u8 flag;
+/* ParkDriver virtual: returns 0x100 if the driver's bound-car flag at +4 is nonzero, else 0 (branchless test). */ s32 isParkCarBound(void *driver) {
+    u8 boundFlag;
     /* Branchless test: returns 0x100 when the byte flag at +0x4 of object is nonzero, else 0. */
-    flag = *(u8 *)((u8 *)object + 4);
-    return ((s32)(-(s32)flag | flag) >> 0x1F) & 0x100;
+    boundFlag = *(u8 *)((u8 *)driver + 4);
+    return ((s32)(-(s32)boundFlag | boundFlag) >> 0x1F) & 0x100;
 }
 
 /* Default/stub implementation: reports no result (zero). */
