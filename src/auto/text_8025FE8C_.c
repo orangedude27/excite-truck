@@ -537,7 +537,7 @@ extern void fn_80261AF0(s32 *, s32);
 extern void Selector_buildWidgetLists(s32 *);
 extern void fn_80262120(void *);
 extern void fn_8026213C(void *);
-extern void fn_80261688(void *, s32, s32, s32);
+extern void initSelectorKeyBindingRow(void *, s32, s32, s32);
 extern void copyFiveWordBlock(s32 *, s32 *);
 extern void selectorHideAllWindowGroups(void);
 extern void selectChallengeOption(s32);
@@ -646,11 +646,11 @@ extern "C" void fn_80260954(s32 arg0) {
                       getTopBarArtName(&sp8), 0);
           fn_80261980(&frame.objects[12], (s32)(stringBase + 0x258),
                       getBottomBarArtName(&sp8), 0);
-          fn_80261688(&frame.objects[13], 0x126, 0, (s32)selectorMoveCursorUp);
-          fn_80261688(&frame.objects[14], 0x128, 0, (s32)selectorMoveCursorDown);
-          fn_80261688(&frame.objects[15], 0xD, -2, (s32)selectorOpenGroup);
-          fn_80261688(&frame.objects[16], 0x121, 0, (s32)selectorOpenItemDetails);
-          fn_80261688(&frame.objects[17], 0x1B, -1, (s32)selectorCloseGroup);
+          initSelectorKeyBindingRow(&frame.objects[13], 0x126, 0, (s32)selectorMoveCursorUp);
+          initSelectorKeyBindingRow(&frame.objects[14], 0x128, 0, (s32)selectorMoveCursorDown);
+          initSelectorKeyBindingRow(&frame.objects[15], 0xD, -2, (s32)selectorOpenGroup);
+          initSelectorKeyBindingRow(&frame.objects[16], 0x121, 0, (s32)selectorOpenItemDetails);
+          initSelectorKeyBindingRow(&frame.objects[17], 0x1B, -1, (s32)selectorCloseGroup);
           copyFiveWordBlock((s32 *)&frame.objects[18], (s32 *)&lbl_80498F00);
       
           args[0] = table[0];
@@ -1104,7 +1104,7 @@ extern s32 sBottomBarArtNames[];
 extern u8 lbl_8055B860;
 #pragma push
 #pragma scheduling invalid_target
-void fn_80261688(void *item, s32 keyCode, s32 delta, s32 handler) {
+void initSelectorKeyBindingRow(void *item, s32 keyCode, s32 delta, s32 handler) {
     /* Initialize a kind-6 debug-menu item: a key-binding row holding the handler,
      * key code and delta, with the default empty label. */
     struct MenuRow {
