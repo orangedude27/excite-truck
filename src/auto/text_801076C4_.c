@@ -2,11 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_8055DEA8;
-/* Clear the leaf global of the registered-object pointer chain (returned by fn_801076BC) back to null. */
+/* Clear the leaf global lbl_8055DEA8 of the registered-object pointer chain
+   (whose address fn_801076BC returns) back to null. */
 void clearObjectChainLeaf(void) {
-#define sLeafObject lbl_8055DEA8
-    sLeafObject = 0;
-#undef sLeafObject
+    lbl_8055DEA8 = 0;
 }
 
 #pragma force_active on
