@@ -1350,9 +1350,11 @@ s32 mapPieceLayerIndex(void *piece) {
     return (*(u32 *)((u8 *)piece + 8) >> 6) & 7;
 }
 
-/* Read flag bit 23 of the packed config word at +0x08 of an entry. */
-s32 mapPieceItemFlag(void *entry) {
-    return (*(u32 *)((u8 *)entry + 8) >> 23) & 1;
+/* Read bit 23 (0x00800000) of a map piece's packed flags word at +8 -- the item
+ * flag of the word whose bits 6-8 mapPieceLayerIndex returns. fn_802AEB3C only
+ * places the cell's skagbag item when this bit is clear. */
+s32 mapPieceItemFlag(void *piece) {
+    return (*(u32 *)((u8 *)piece + 8) >> 23) & 1;
 }
 
 /* Returns the terrain-grid entry's cell count: the s16 field at +4 (stored doubled) shifted right by one. */ s32 getTerrainGridCellCount(void *entry) {
