@@ -372,7 +372,7 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
 }
 /* Set the one-shot career level-up flag when `selection` is 2, then refresh
  * the menu; the flag drives playCareerLevelUpSound's unlock sound. */
-/* Set the selection-mode-2 flag when selection is 2, then request the uiAnime value refresh. */ void setCareerLevelUpFlag(int selection) {
+/* Set the selection-mode-2 flag when selection is 2, then request the uiAnime value refresh. */ void setSelectionMode2Flag(int selection) {
     extern unsigned char selectionMode2Flag;
     extern int uiAnimeScriptGetSetValue(void);
     *(signed char*)&selectionMode2Flag = (selection == 2);
@@ -475,7 +475,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     b2 = ((int *)&gUiMenuState)[2];
     b3 = ((int *)&gUiMenuState)[3];
     b4 = ((int *)&gUiMenuState)[4];
-    func = (void *)setCareerLevelUpFlag;
+    func = (void *)setSelectionMode2Flag;
     six = 6;
     b860 = (int)&sEmptyItemLabel;
     minusTwo = -2;
@@ -1238,7 +1238,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[30].id = (int)(0x1B);
     stack.menu.entries[31].label = (void *)(&dbgEmptyLabel);
     stack.menu.entries[31].type = (int)(8);
-    stack.menu.entries[31].value = (void *)(&setCareerLevelUpFlag);
+    stack.menu.entries[31].value = (void *)(&setSelectionMode2Flag);
     stack.menu.entries[31].flags = (int)(2);
     stack.menu.entries[31].id = (int)(0);
     stack.menu.header[0] = *(int *)(constants + 0x108);
