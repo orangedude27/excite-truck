@@ -375,6 +375,8 @@ const ut::Rect TextBox::GetTextDrawRect(const DrawInfo& drawInfo) const {
 
 #pragma push
 #pragma scheduling 750
+// Draw the text box: configure the wide-text writer from the font/material/color
+// state, then lay out and print each measured line.
 void TextBox::DrawSelf(const DrawInfo& drawInfo) {
     if (mTextBuf == NULL || mpFont == NULL || mpMaterial == NULL) {
         return;
