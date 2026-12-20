@@ -9672,7 +9672,7 @@ tBTM_STATUS BTM_SetDeviceClass(DEV_CLASS dev_class) {
 }
 
 /* Return a pointer to btm_cb's local class-of-device (DEV_CLASS, 3 bytes). */
-void *fn_8007A394(void) { return btm_cb_dev_class; }
+void *btmGetLocalDeviceClass(void) { return btm_cb_dev_class; }
 
 /* Return a pointer to the BTM control block's local_features array (btm_cb.devcb.local_features). */
 void *fn_8007A3A4(void) { return btmControlBlock + 0x640; }
@@ -10012,7 +10012,7 @@ void fn_8007AD38(void) {
 }
 
 extern void btsndHcicWriteInquiryScanActivity(u8 *, u16, u16);
-extern void *fn_8007A394(void);
+extern void *btmGetLocalDeviceClass(void);
 extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 tBTM_STATUS BTM_SetDiscoverability(UINT16 inq_mode, UINT16 window, UINT16 interval) {
     register s32 discoverMode = inq_mode;
@@ -10085,7 +10085,7 @@ no_buf_scan:
     return 3;
 after_scan:
 
-    classInfo = fn_8007A394();
+    classInfo = btmGetLocalDeviceClass();
     b0 = *(volatile u8 *)(classInfo + 0);
     modeBit = discoverMode & 1;
     b1 = *(volatile u8 *)(classInfo + 1);

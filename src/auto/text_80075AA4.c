@@ -2175,7 +2175,7 @@ tBTM_STATUS btmReadLocalDeviceAddr_dup(void (*cb)(void *, void *)) {
     return 0;
 }
 
-void *fn_8007A394(void);
+void *btmGetLocalDeviceClass(void);
 
 
 /* btm_cb.dev_status_cb: the WUD device-status callback slot (+0x568). */
@@ -2223,7 +2223,7 @@ extern char lbl_803162BC[];
 #define btm_cb_p_disc_db   (*(tSDP_DISCOVERY_DB **)(btmControlBlock + 0x1678))
 
 extern void btsndHcicWriteInquiryScanActivity(u8 *, u16, u16);
-extern void *fn_8007A394(void);
+extern void *btmGetLocalDeviceClass(void);
 extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 
 

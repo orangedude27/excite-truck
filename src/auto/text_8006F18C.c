@@ -2296,7 +2296,7 @@ extern void btmSecDevReset(void);
 extern tBTM_STATUS fn_8007A2C8(u16 *outVersion);
 
 
-extern void *fn_8007A394(void);
+extern void *btmGetLocalDeviceClass(void);
 
 
 extern void *fn_8007A3A4(void);
@@ -2354,7 +2354,7 @@ extern void btm_discovery_db_reset(void);
 
 
 extern void btsndHcicWriteInquiryScanActivity(u8 *, u16, u16);
-extern void *fn_8007A394(void);
+extern void *btmGetLocalDeviceClass(void);
 extern void btsnd_hcic_write_cur_iac_lap(u8 *, u8, u8 *);
 
 extern void btsndHcicWritePageScanType(void *, u8);
