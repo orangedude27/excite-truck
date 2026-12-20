@@ -53,7 +53,7 @@ extern int Abend_Log(const char *, int, int, int);
 extern char lbl_8032A5C0[];
 extern float nextRngFloat(void *);
 #pragma scheduling invalid_target
-void initRngSlot(int slotIndex) {
+/* Initialize one RNG state slot (slotIndex) with the default seed pair 0x5AC2/0x43DB. */ void initRngSlot(int slotIndex) {
     /* Initialize one RNG state slot with the default seed pair. */
     char *state = gRngStateBuffer + slotIndex * RNG_STATE_SIZE;
     InitRngState(state, 0x5AC2, 0x43DB);
