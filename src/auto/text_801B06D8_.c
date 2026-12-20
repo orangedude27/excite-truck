@@ -1537,7 +1537,7 @@ extern "C" void destroyResourceContainer(void *);
     sDeityScheduleBaseTime = *(s32 *)((u8 *)*(void **)((u8 *)getSessionOwner() + 0x2C) + 0x18);
 }
 
-void fn_801B234C(f32 deadline) {
+void armRaceStartDeadline(f32 deadline) {
     /* Arm the scheduled race-start deadline: record the time at which the
      * scheduled event fires and mark the deadline as active. */
     sDeadline = deadline;
@@ -1820,7 +1820,7 @@ extern "C" void fn_801B2910(void) {
     if (sSubtaskManager != 0) {
         ((Obj *)sSubtaskManager)->v7();
     }
-    fn_801B234C(sCurrentGameTime + lbl_80562618);
+    armRaceStartDeadline(sCurrentGameTime + lbl_80562618);
     one = (s32)sDeitySlotCount == 1;
     if (one) {
         f31 = lbl_805625BC;
