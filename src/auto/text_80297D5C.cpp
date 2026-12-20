@@ -311,8 +311,9 @@ extern "C" void destroyRaceEffects(void) {
 
 /* Add a ring-fire effect to the global set: transform is a pointer to the source
  * orientation matrix, scale controls how many rings the effect emits. */
-extern "C" void* addGlobalRingFire(unsigned int transform, float scale) {
-    return (void*)addRingFire(gRingFireEffects, transform, scale);
+extern "C" void* addGlobalRingFire(unsigned int matrix, float scale) {
+    /* Registers a ring-fire effect in the global set; matrix points to the source orientation matrix. */
+    return (void*)addRingFire(gRingFireEffects, matrix, scale);
 }
 
 extern "C" void spawnTorchFireEffect(void* emitter) {
