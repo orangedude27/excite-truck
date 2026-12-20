@@ -452,7 +452,7 @@ extern "C" extern u32 OSDisableInterrupts(void);
 struct Fn800F2330Args { s32 values[9]; };
 extern "C" s32 lbl_802F4DB8[];
 
-extern "C" s32 fn_800F273C(void *obj) __attribute__((noinline)) {
+extern "C" s32 isFieldNonzero(void *obj) __attribute__((noinline)) {
     /* Return nonzero when the object's 32-bit field at offset 4 is set. */
     s32 field = *(s32 *)((u8 *)obj + 4);
     s32 negField = -field;
@@ -1610,7 +1610,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
     if (fileReader == 0) {
         hasReader = 0;
     } else {
-        hasReader = fn_800F273C(fileReader);
+        hasReader = isFieldNonzero(fileReader);
     }
     if (hasReader == 0) {
         return 0;
@@ -1678,7 +1678,7 @@ s32 nw4hbm::snd::SoundArchivePlayer::WsdCallback::GetWaveSoundData(nw4hbm::snd::
     u32 waveAddress;
     void * volatile *soundArchiveSlot = (void * volatile *)((u8 *)this + 4);
     void *fileReader = *(void **)((u8 *)*soundArchiveSlot + 0x10);
-    if ((fileReader == 0 ? 0 : fn_800F273C(fileReader)) == 0)
+    if ((fileReader == 0 ? 0 : isFieldNonzero(fileReader)) == 0)
         return 0;
     if (*(u32 *)((u8 *)*soundArchiveSlot + 0x10) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324E88, 0x2AC, lbl_80325110);

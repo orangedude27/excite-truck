@@ -608,7 +608,7 @@ extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
  return c;
 }
 
-extern "C" s32 fn_800F273C(void *obj) __attribute__((noinline)) {
+extern "C" s32 isFieldNonzero(void *obj) __attribute__((noinline)) {
     /* Return nonzero when the object's 32-bit field at offset 4 is set. */
     s32 field = *(s32 *)((u8 *)obj + 4);
     s32 negField = -field;
@@ -1390,7 +1390,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
     if (*(void **)((u8 *)arg0 + 0x10) == 0) {
         result = 0;
     } else {
-        result = fn_800F273C(*(void **)((u8 *)arg0 + 0x10));
+        result = isFieldNonzero(*(void **)((u8 *)arg0 + 0x10));
     }
     if (!result) {
         return 7;
@@ -1542,7 +1542,7 @@ extern "C" BOOL fn_800F6C7C(void *arg0, u32 arg1, void *arg2, u32 arg3)
   }
   {
     void *archive = *((void * volatile *) (((u8 *) arg0) + 0x10));
-    if ((archive == 0 ? 0 : fn_800F273C(archive)) == 0)
+    if ((archive == 0 ? 0 : isFieldNonzero(archive)) == 0)
     {
       return 0;
     }
@@ -1709,7 +1709,7 @@ extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     if (*(void **)((u8 *)soundArchive + 0x10) == 0) {
         has = 0;
     } else {
-        has = fn_800F273C(*(void **)((u8 *)soundArchive + 0x10));
+        has = isFieldNonzero(*(void **)((u8 *)soundArchive + 0x10));
     }
     if (has == 0) return 1;
     archive2 = *(void * volatile *)((u8 *)arg0 + 4);
@@ -1804,7 +1804,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
     if (fileReader == 0) {
         hasReader = 0;
     } else {
-        hasReader = fn_800F273C(fileReader);
+        hasReader = isFieldNonzero(fileReader);
     }
     if (hasReader == 0) {
         return 0;
@@ -1872,7 +1872,7 @@ s32 nw4hbm::snd::SoundArchivePlayer::WsdCallback::GetWaveSoundData(nw4hbm::snd::
     u32 waveAddress;
     void * volatile *soundArchiveSlot = (void * volatile *)((u8 *)this + 4);
     void *fileReader = *(void **)((u8 *)*soundArchiveSlot + 0x10);
-    if ((fileReader == 0 ? 0 : fn_800F273C(fileReader)) == 0)
+    if ((fileReader == 0 ? 0 : isFieldNonzero(fileReader)) == 0)
         return 0;
     if (*(u32 *)((u8 *)*soundArchiveSlot + 0x10) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324E88, 0x2AC, lbl_80325110);
@@ -1898,7 +1898,7 @@ extern "C" s32 fn_800F73E4(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   {
     return 0;
   }
-  if (fn_800F273C(fileInfo) == 0)
+  if (isFieldNonzero(fileInfo) == 0)
   {
     return 1;
   }
@@ -1947,7 +1947,7 @@ extern "C" s32 fn_800F7528(void *self, void *arg1, unsigned long arg2, long arg3
     if (fileInfo == 0)
         result = 0;
     else
-        result = fn_800F273C(fileInfo);
+        result = isFieldNonzero(fileInfo);
     if (result == 0)
         return 1;
     reader = *(void **)((u8 *)self + 4);
