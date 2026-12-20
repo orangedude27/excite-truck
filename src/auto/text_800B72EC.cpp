@@ -5067,7 +5067,7 @@ extern "C" s32 readSdCardSyncAlt(s32 device, s32 offset, s32 buffer, s32 length)
 
 /* Synchronous SD-card write: write "length" bytes from "buffer" at byte
  * "offset" to the opened "device", with no callback so the transfer is waited on. */
-extern "C" s32 writeSdCardSyncMulti(s32 device, s32 offset, s32 buffer, s32 length) {
+/* Synchronous SD-card write of "length" bytes from "buffer" at byte "offset" of the opened "device": the same blocking transfer as writeSdCardSync, kept as a separate entry the multi-sector path calls. */ extern "C" s32 writeSdCardSyncMulti(s32 device, s32 offset, s32 buffer, s32 length) {
     return SDCard_writeBlocks(device, offset, buffer, length, 0, 0);
 }
 
