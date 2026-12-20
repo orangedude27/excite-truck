@@ -196,7 +196,7 @@ void fn_801E7C1C(long sceneData) {
     #define MSG_PHYSICS_END_AGAIN 0xB0        /*   "+physics end" */
     #define MSG_PHYSICS_END     0xC0          /*   "PhysicsEnd" */
     #define MSG_EFX_END         lbl_8055AF1C  /*   "EfxEnd" */
-    #define objectTable         lbl_8055EB3C  /* world:objects[], appended by fn_801E87B8 */
+    #define objectTable         lbl_8055EB3C  /* world:objects[], appended by appendSceneObject */
     #define objectCount         lbl_8055EB34  /*   entries in use */
     #define wobjectTable        lbl_8055EB40  /* world:wobjects[], appended by registerWorldObject */
     #define wobjectCount        lbl_8055EB38  /*   entries in use */
@@ -914,16 +914,16 @@ void *getSceneState(void) {
 }
 
 #pragma dont_inline on
-void fn_801E87B8(long object) {
+void appendSceneObject(long object) {
     /* Append a world object handle to the global object table (lbl_8055EB3C), advancing its count (lbl_8055EB34). */
     lbl_8055EB3C[lbl_8055EB34++] = object;
 }
 void registerWorldObject(long element) {
-    /* Add an element to both global registries: the scene-object list (fn_801E87B8)
+    /* Add an element to both global registries: the scene-object list (appendSceneObject)
      * and the world-object table, advancing its count. */
 #define wobjectTable lbl_8055EB40 /* world:wobjects[], appended here */
 #define wobjectCount lbl_8055EB38 /*   entries in use */
-    fn_801E87B8(element);
+    appendSceneObject(element);
     wobjectTable[wobjectCount++] = element;
 #undef wobjectTable
 #undef wobjectCount
