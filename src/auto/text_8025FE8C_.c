@@ -415,7 +415,7 @@ void clearSelectorGroupDimFlag(void *widget) {
     }
 }
 
-void fn_80260814(void *row) {
+void clearSelectorItemDimFlag(void *row) {
     /* Draw this selector row normally: clear the dim flag at +0x1D (see SelectorGroupRow.dim). */
     *(u8 *)((u8 *)row + 0x1D) = 0;
 }
@@ -932,7 +932,7 @@ typedef struct {
    uses the five state setters below, which set the flags Draw reads: 0x1C
    = the cursor is on this widget, 0x1D = dim it.  0x60 and 0x64 are the
    slots the two vtables (lbl_80345E28 groups, lbl_80345EA0 items) point at
-   setSelectorGroupDimFlag/clearSelectorGroupDimFlag and setSelectorItemDimFlag/fn_80260814, which set and clear
+   setSelectorGroupDimFlag/clearSelectorGroupDimFlag and setSelectorItemDimFlag/clearSelectorItemDimFlag, which set and clear
    byte 0x1D; the last three are named from how the selector calls them. */
 struct SelectorWidget {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
