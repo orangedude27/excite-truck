@@ -4378,7 +4378,7 @@ void stepTriggerActionSequence(void *eventPtr) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801D8FD0(void *obj) {
+extern "C" void dispatchVirtual0x34OnTriggerASE(void *obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
