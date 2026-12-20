@@ -219,7 +219,7 @@ void lookupStatTypeById(void) {
 
 /* Tear down the statistics section: clear the initialized flag, then free its
  * buffer and four slots (shutdownStatSaveSystem) — the inverse of enableStatSystem. */
-void shutdownStatSystem(void) {
+/* Clear the stats-enabled flag and tear down the stat save system (inverse of enableStatSystem). */ void shutdownStatSystem(void) {
 #define s_statSectionActive lbl_8055D5C8
     s_statSectionActive = 0;
 #undef s_statSectionActive
