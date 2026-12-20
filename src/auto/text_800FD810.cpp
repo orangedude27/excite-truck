@@ -2281,9 +2281,9 @@ extern "C" int fn_800FD8B8(void *player) {
     return *(unsigned char *)((char *)player + 0x4B) != 0;
 }
 
-extern "C" int isStrmPlayerStarted(void *player) {
+/* Return 1 if this stream player's started flag (byte +0x49, StrmPlayer::mStartedFlag) is set, else 0. */ extern "C" int isStrmPlayerStarted(void *strmPlayer) {
     /* Return nonzero if this StrmPlayer's active flag (offset 0x49) is set. */
-    return *(u8 *)((u8 *)player + 0x49) != 0;
+    return *(u8 *)((u8 *)strmPlayer + 0x49) != 0;
 }
 
 extern "C" int fn_800FD8E0(void *player) {
