@@ -180,7 +180,7 @@ void createUiCameraView(void) {
 #pragma scheduling on
 #pragma dont_inline reset
 
-void fn_80252C78(void) {
+void releaseLastUiCameraSlot(void) {
     /* Release the most recently allocated camera slot: flag the camera state
      * dirty and rewind the next-slot index by one. */
     #define camerasDirty gUiCamerasDirty

@@ -726,66 +726,59 @@ extern void mrModelDrawIfVisible(s32, void *, s32, float);
 #pragma scheduling on
 void fn_802543FC(void *arg0)
 {
-  extern void *DrawList_getCurrentMatrix(void);
+  extern void *DrawList_getCurrentMatrix();
   extern s32 fn_802C7A34(s32, void *, s32);
   extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
-  extern float lbl_80563A04;
-  extern float lbl_80563A10;
-  struct Vec3 { float x, y, z; };
+  struct Vec3 {
+    float x;
+    float y;
+    float z;
+  };
   u8 *base = (u8 *) arg0;
   u8 *vertices = base + 0x598;
-  void *v;
+  struct Vec3 v;
   void *p;
-  struct Vec3 vec;
   s32 index;
-  u8 *point;
+  struct Vec3 *point;
   float difference;
-  float zero;
-  float scale;
   if ((*((s32 *) (base + 0x28))) != (-1))
   {
-    vec = *(struct Vec3 *)DrawList_getCurrentMatrix();
-    point = base + ((*((s32 *) (base + 0x2C))) * 12);
-    *((float *) (point + 0x3C)) = vec.x;
-    *((float *) (point + 0x40)) = vec.y;
-    *((float *) (point + 0x44)) = vec.z;
-    scale = lbl_80563A10;
-    point = base + ((*((s32 *) (base + 0x30))) * 12);
-    *((float *) (point + 0x3C)) = vec.x * scale;
-    *((float *) (point + 0x40)) = vec.y * scale;
-    *((float *) (point + 0x44)) = scale * vec.z;
+    v = *(struct Vec3 *) DrawList_getCurrentMatrix();
+    point = (struct Vec3 *) (base + ((*((s32 *) (base + 0x2C))) * 12) + 0x3C);
+    point->x = v.x;
+    point->y = v.y;
+    point->z = v.z;
+    point = (struct Vec3 *) (base + ((*((s32 *) (base + 0x30))) * 12) + 0x3C);
+    point->x = -1.0f * v.x;
+    point->y = -1.0f * v.y;
+    point->z = -1.0f * v.z;
     p = *((void **) (base + 0x3FC));
     if (p != 0)
     {
-      zero = lbl_80563A04;
       index = *((s32 *) (((u8 *) p) + 0xCC));
-      difference = *((float *) (base + 0x5C8));
-      difference -= *((float *) (base + 0x424));
-      point = base + (index * 12);
-      *((float *) (point + 0x3C)) = zero;
-      *((float *) (point + 0x40)) = difference;
-      *((float *) (point + 0x44)) = zero;
+      difference = *((float *) (base + 0x5C8)) - *((float *) (base + 0x424));
+      point = (struct Vec3 *) (base + (index * 12) + 0x3C);
+      point->x = 0.0f;
+      point->y = difference;
+      point->z = 0.0f;
       index = *((s32 *) (((u8 *) p) + 0xD0));
-      difference = *((float *) (base + 0x5CC));
-      difference -= *((float *) (base + 0x424));
-      point = base + (index * 12);
-      *((float *) (point + 0x3C)) = zero;
-      *((float *) (point + 0x40)) = difference;
-      *((float *) (point + 0x44)) = zero;
+      difference = *((float *) (base + 0x5CC)) - *((float *) (base + 0x424));
+      point = (struct Vec3 *) (base + (index * 12) + 0x3C);
+      point->x = 0.0f;
+      point->y = difference;
+      point->z = 0.0f;
       index = *((s32 *) (((u8 *) p) + 0xD4));
-      difference = *((float *) (base + 0x5D0));
-      difference -= *((float *) (base + 0x424));
-      point = base + (index * 12);
-      *((float *) (point + 0x3C)) = zero;
-      *((float *) (point + 0x40)) = difference;
-      *((float *) (point + 0x44)) = zero;
+      difference = *((float *) (base + 0x5D0)) - *((float *) (base + 0x424));
+      point = (struct Vec3 *) (base + (index * 12) + 0x3C);
+      point->x = 0.0f;
+      point->y = difference;
+      point->z = 0.0f;
       index = *((s32 *) (((u8 *) p) + 0xD8));
-      difference = *((float *) (base + 0x5D4));
-      difference -= *((float *) (base + 0x424));
-      point = base + (index * 12);
-      *((float *) (point + 0x3C)) = zero;
-      *((float *) (point + 0x40)) = difference;
-      *((float *) (point + 0x44)) = zero;
+      difference = *((float *) (base + 0x5D4)) - *((float *) (base + 0x424));
+      point = (struct Vec3 *) (base + (index * 12) + 0x3C);
+      point->x = 0.0f;
+      point->y = difference;
+      point->z = 0.0f;
     }
     index = fn_802C7A34(1, base + 0x48, *((s32 *) (base + 0x34)));
     MRModel_SubmitInstanceAt(*((s32 *) (base + 0x28)), vertices, index, *((s32 *) (base + 0x38)));
@@ -1644,7 +1637,7 @@ void fn_80255B5C(void *arg0) {
     extern void *gCarStreamRecords[];
     extern void releaseStreamObject(s32);
     Obj78 *obj78 = (Obj78 *)arg0;
-    extern void fn_80252C78(void);
+    extern void releaseLastUiCameraSlot(void);
     extern int stricmp(const char *, const char *);
     Obj58 *obj58 = (Obj58 *)arg0;
     register StringEntry **entries;
@@ -1724,7 +1717,7 @@ scan58_test:
         }
     }
     if (sCurrentUiView)
-        fn_80252C78();
+        releaseLastUiCameraSlot();
     if (*(s32 *)((char *)arg0 + 0xE4) != -1) {
         MRModel_ReleaseModel(*(s32 *)((char *)arg0 + 0xE4));
         *(s32 *)((char *)arg0 + 0xE4) = -1;
