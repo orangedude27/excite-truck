@@ -1305,7 +1305,7 @@ void fn_80191060(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80191064(void *hybrid) {
+extern "C" void resetHybridSoundTiming(void *hybrid) {
     /* Invoke virtual slot 0x44 on the Hybrid driver's active sub-driver (hybrid+0x10), if one is set. */
     class Object {
     public:
