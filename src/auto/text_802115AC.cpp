@@ -283,7 +283,7 @@ extern "C" s32 fn_8021165C(s32 column, s32 row) {
 extern s32 menuArrowArtSetA;
 extern s32 menuArrowArtSetB;
 #pragma optimization_level 0
-extern "C" s32 getMenuArrowArtSet(s32 artIndex) {
+/* Return menuArrowArtSetA (index 0) or menuArrowArtSetB (any other index) */ extern "C" s32 getMenuArrowArtSet(s32 artIndex) {
     /* Select one of the two loaded menu-arrow art sets: index 0 returns the
      * first handle (menuArrowArtSetA), any other value the second (menuArrowArtSetB). */
     if (artIndex != 0) goto selectSecond;
