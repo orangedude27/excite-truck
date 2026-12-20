@@ -107,7 +107,7 @@ __declspec(section ".sdata") extern char sSkagbagName[];
 #pragma cplusplus reset
 #pragma pop
 /* Increment the 16-bit counter held in sSkagRecordIdCounter. */
-void fn_802B4004(void) {
+void takeNextSkagRecordId(void) {
     sSkagRecordIdCounter += 1;
 }
 
@@ -309,7 +309,7 @@ extern "C" void fn_802B40F8(void)
               if (!hit)
                 break;
             }
-            *((short *)(rec + 8)) = ((short (*)(void))fn_802B4004)();
+            *((short *)(rec + 8)) = ((short (*)(void))takeNextSkagRecordId)();
             memset(rec + 0xC, 0, 0x18);
           }
         }
