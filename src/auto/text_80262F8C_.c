@@ -7,7 +7,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
-extern const u8 lbl_803462A8[];
+extern const u8 forceFeedbackOptionKey[];
 extern const u8 lbl_80346048[];
 extern s32 activeMenuPage;
 extern s32 gMenuPageMax;
@@ -222,7 +222,7 @@ void fn_8026311C(void) {
     do {
         *(s32 *)(v22 + 0x24) = i;
         *(s32 *)(v22 + 0x20) = r;
-        ((void (*)(s32, s32, u8 *))LoadBoolOptionValue)(i + 8, (s32)&lbl_803462A8, (u8 *)(v22 + 0x28));
+        ((void (*)(s32, s32, u8 *))LoadBoolOptionValue)(i + 8, (s32)&forceFeedbackOptionKey, (u8 *)(v22 + 0x28));
         *(s32 *)(v24 + 0x24) = i;
         *(s32 *)(v24 + 0x20) = r + 1;
         ((void (*)(s32, s32, u8 *))LoadBoolOptionValue)(i + 8, (s32)&controllerSpeakerOptionName, (u8 *)(v24 + 0x28));
@@ -525,13 +525,13 @@ s32 fn_8026395C(void *item, s32 index) {
        value into +0x28. */
     *(s32 *)((u8 *)item + 0x24) = index;
     *(s32 *)((u8 *)item + 0x20) = index * 2;
-    return LoadBoolOptionValue(index + 8, lbl_803462A8, (u8 *)item + 0x28, (u8 *)item);
+    return LoadBoolOptionValue(index + 8, forceFeedbackOptionKey, (u8 *)item + 0x28, (u8 *)item);
 }
 #pragma pop
 extern s32 setBoolOption(s32, const u8 *, u8, s32);
 extern s32 LoadBoolOptionValue(s32, const u8 *, u8 *, u8 *);
 extern const u8 lbl_803462B8[];
-extern const u8 lbl_803462A8[];
+extern const u8 forceFeedbackOptionKey[];
 extern const u8 controllerSpeakerOptionName[];
 void fn_80263980(void *setting) {
     /* Write this setting's "force_feedback" option: section index + 8, its
