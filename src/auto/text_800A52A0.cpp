@@ -3298,8 +3298,9 @@ extern "C" s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded_800A9098(void *volum
     return result & ((-result | result) >> 31);
 }
 
-/* Look up a sector in a volume's file-data page cache (list head at +0x1634) without
-   reading it in; see VFiPFCACHE_SearchForPage. */
+/* Look for the file-data cache page (list head at volume+0x1634) that covers `sector`
+ * without reading anything in; the page node, or NULL, comes back in r3 and callers
+ * pick it up with a function-pointer cast. */
 extern "C" void VFiPFCACHE_SearchForCachedPage(void *volume, s32 sector) {
     VFiPFCACHE_SearchForPage((s32)volume, *(s32 *)((u8 *)volume + 0x1634), sector);
 }
