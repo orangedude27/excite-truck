@@ -339,7 +339,7 @@ done:
     return flagged;
 }
 
-/* Return a stat object's type word at +0x04 (e.g. 0x22205 or 0x20507); bits 0x60000 of it select the comparison mode. */
+/* Read a stat object's type word at +0x04 (e.g. 0x22205, 0x20507); bits 0x60000 pick the comparison mode. */
 s32 getStatTypeWord(void *stat) {
     return ((s32 *)stat)[1];
 }
