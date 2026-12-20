@@ -1517,7 +1517,8 @@ check:
 }
 #pragma scheduling on
 extern int randomIntBelow(int, void *, float, float, float);
-void spawnWoodChunk(void *arg0, const float *arg1, const float *arg2) {
+/* Spawn one wood chunk: position, a random rotationAxisTable template's rotation, velocity and a random model index into the next free record slot. */
+void spawnWoodChunk(void *chunkSys, const float *position, const float *velocity) {
     int count;
     int offset;
     int index;
@@ -1529,9 +1530,9 @@ void spawnWoodChunk(void *arg0, const float *arg1, const float *arg2) {
     float x, y, z;
     float c, b, a;
 
-    object = (u8 *)arg0;
-    first = arg1;
-    second = arg2;
+    object = (u8 *)chunkSys;
+    first = position;
+    second = velocity;
     count = *(s32 *)(object + 0x222C);
     if (count >= 0x80 || *(s32 *)(object + 0x28) == 0) {
         return;
