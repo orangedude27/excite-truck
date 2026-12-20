@@ -2056,7 +2056,7 @@ extern unsigned char sSampleOverlapFlag;
 }
 
 /* Toggle the debug sound-sample "Music" flag sSampleMusicFlag via its menu callback. */
-void fn_801C7798(void) {
+void toggleSampleMusic(void) {
     *(s8*)&sSampleMusicFlag = !sSampleMusicFlag;
 }
 
@@ -2808,7 +2808,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x70, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x40)) = items;
   items[0].name = (void *) (&lbl_8055AA98);
-  items[0].callback = (void *) fn_801C7798;
+  items[0].callback = (void *) toggleSampleMusic;
   items[0].id = 0x4;
   items[0].flags = (s32) (&sSampleMusicFlag);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
