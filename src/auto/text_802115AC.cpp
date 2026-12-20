@@ -2617,7 +2617,7 @@ extern "C" void fn_80215468(void *widget) {
 
 /* Empty default of the base widget class (vtable sUiWidgetVtable) at vtable slot
  * 0x44 (VfObj::vf15): the base widget's no-op enable hook, dispatched by the
- * layout wrapper's enable forwarder (fn_80215A10, which sets the +0x18 flag) on
+ * layout wrapper's enable forwarder (widgetWrapperEnable, which sets the +0x18 flag) on
  * the wrapped widget.  A subclass that wants behaviour on enable overrides it;
  * the base widget has nothing to do, so the default does nothing. */
 extern "C" void fn_8021546C(void) {
@@ -2929,7 +2929,7 @@ extern "C" void fn_802159FC(void *wrapper) {
     widget->vf12();
 }
 
-extern "C" void fn_80215A10(void *wrapper) {
+extern "C" void widgetWrapperEnable(void *wrapper) {
     /* Widget wrapper: set the +0x18 flag (enable the widget) and dispatch
      * vf15 (vtable slot 0x44) on the widget held at +0x244. */
     *(u8 *)((u8 *)wrapper + 0x18) = 1;
