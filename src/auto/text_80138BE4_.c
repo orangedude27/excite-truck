@@ -158,7 +158,7 @@ float classifyMotionCrossing(const void *arg0) {
             relVel = m->target.velocity - m->self.velocity;
             relVelSq = relVel * relVel;
             var_f31 = relVelSq / (TWO * relPos);
-            if (opposite_signs(relVel, relPos) != 0) {
+            if (oppositeSigns(relVel, relPos) != 0) {
                 var_f31 = -var_f31;
             }
             targetPos = m->target.position;
