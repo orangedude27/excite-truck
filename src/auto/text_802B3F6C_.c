@@ -311,7 +311,7 @@ extern "C" void fn_802B40F8(void)
               if (!hit)
                 break;
             }
-            *((short *)(rec + 8)) = ((short (*)(void))takeNextSkagRecordId)();
+            *((short *)(rec + 8)) = takeNextSkagRecordId();
             memset(rec + 0xC, 0, 0x18);
           }
         }
