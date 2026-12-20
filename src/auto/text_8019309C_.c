@@ -4174,17 +4174,17 @@ void fn_80198530(AIDriver *o)
 }
 #pragma opt_common_subs reset
 /* If the racer registered at slotIndex is active, apply a random directional impulse to it. */
-void fn_80198E7C(int slotIndex) {
+void maybeSpinSlotDriver(int slotIndex) {
     void *racer = gAIDriverTable[slotIndex];
     if (*((u8 *)racer + 0x2A4) != 0)
         applyRandomSpinToVehicle(racer);
 }
 #pragma dont_inline reset
 
-  void fn_80198E7C(int index);
-/* Tail-call wrapper that invokes fn_80198E7C for the given racer slot. */
+  void maybeSpinSlotDriver(int index);
+/* Tail-call wrapper that invokes maybeSpinSlotDriver for the given racer slot. */
 void fn_80198EA0(int slotIndex) {
-    fn_80198E7C(slotIndex);
+    maybeSpinSlotDriver(slotIndex);
 }
 
   
