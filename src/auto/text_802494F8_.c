@@ -181,7 +181,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern int fn_80249660(void);
     extern void saveWindowMenuIndex(void);
     extern void fn_80249744(void);
-    extern void fn_8024A4B8(const char **, const char **);
+    extern void compareElementStringsIgnoreCase(const char **, const char **);
     extern void initValueTable(void *);
     extern void qsortWrapper(void *, int, int, void *);
     extern void fn_8027BCD0(void *);
@@ -376,7 +376,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
             dst[1] = (s32)envName;
         }
     }
-    qsortWrapper(movieSel.items, movieSel.count, 8, (void *)fn_8024A4B8);
+    qsortWrapper(movieSel.items, movieSel.count, 8, (void *)compareElementStringsIgnoreCase);
 
     if (initialArg0 >= 0 && initialArg0 < getEveRecordCount()) {
         const char *envName = getEventEnvironName(getEveRecord(initialArg0) + 8);
@@ -737,7 +737,7 @@ outer_check:
 #pragma use_lmw_stmw on
 int stricmp(const char*, const char*);
 // qsort comparison callback: case-insensitively compare the strings held in the two elements.
-void fn_8024A4B8(const char** lhs, const char** rhs) {
+void compareElementStringsIgnoreCase(const char** lhs, const char** rhs) {
     stricmp(*lhs, *rhs);
 }
 
