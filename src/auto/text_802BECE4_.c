@@ -253,7 +253,7 @@ void fn_802BF160(void)
   scratch[11] = *(src++); scratch[12] = *(src++); scratch[13] = *(src++);
   scratch[14] = *(src++); scratch[15] = *(src++); scratch[16] = *src;
   scaleClipPlanes(lbl_80564D98);
-  fn_802D3D6C();
+  gxSetTexCoordMtxFlag();
   f31 = sOnePointZero;
   f30 = lbl_80564DA8;
   point = (volatile float *) (scratch + 8);
@@ -272,20 +272,23 @@ void fn_802BF160(void)
     f1 = f31 - f0;
     f0 = f2 - f30;
     f2 = f0 * f29;
-    f2 = (f31 < f2) ? f31 : f2;
-    f2 = (f2 > f28) ? f2 : f28;
+    if (f31 < f2)
+    {
+      f2 = f31;
+    }
+    f2 = (f2 > f28) ? (f2) : (f28);
     f3 = point[0];
     f0 = f1 - f28;
+    f5 = f31 / f3;
+    f2 = f2 * f0;
+    f0 = -f5;
     m3 = table[3];
     f1 = f27;
-    f5 = f31 / f3;
     m5 = table[5];
     m7 = table[7];
     m0 = table[0];
     m1 = table[1];
-    f2 = f2 * f0;
     m2 = table[2];
-    f0 = -f5;
     m4 = table[4];
     m6 = table[6];
     f4 = f28 + f2;
@@ -309,14 +312,14 @@ void fn_802BF160(void)
     ((volatile float *) scratch)[7] = f4;
     DrawList_setAlpha(sampleAlphaCurve(f27, (int) m6));
     gxLoadTexMtx(0, (int) scratch);
-    fn_802C7040(sGenSurfModel);
+    DrawModelInstance(sGenSurfModel);
     ++i;
     point += 3;
   }
   while (i < 3);
   DrawList_resetAlpha();
-  fn_802D3D80();
-  fn_802C967C();
+  gxClearTexCoordMtxFlag();
+  DrawList_reapplyProjection();
 }
 /* Fallback water init: loads water env config, allocates one water_quad per scene entry, logs "water: system is active", and caches the gen_surf.mod model handle (-1 if unavailable). */ void initWaterSystem(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
@@ -372,7 +375,7 @@ extern "C" void shutdownWaterSystem(void) {
     return object;
 }
 
-int isSplashSystemActive(void) {
+/* Return nonzero when the water/splash quad instance table pointer is set, i.e. the splash system is active. */ int isSplashSystemActive(void) {
     /* Return nonzero when the water/splash effect instance table is present (the splash system is active). */
     return (int)(unsigned int)s_waterQuadTable != 0;
 }
