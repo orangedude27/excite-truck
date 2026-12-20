@@ -1207,8 +1207,8 @@ void TRKSetCCMode(void* mode) {
     lbl_8055D740 = mode;
 }
 
+/* Getter for MetroTRK's first debug CC AUX channel mask (gCCMask1, 0x8000 by default). */
 u16 TRKGetCCMask1(void) {
-    /* Return ccMask1 (gCCMask1), the first MetroTRK CC AUX channel mask (0x8000 by default). */
     return gCCMask1;
 }
 
