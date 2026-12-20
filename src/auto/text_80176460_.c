@@ -26,7 +26,7 @@ extern char msgUnregisterNotRegistered[];
 int isPhysicsFadeActive(void);
 void fn_80176F24(void);
 void startPhysicsFadeOut(void);
-void fn_801775EC(void);
+void completePhysicsFade(void);
 void armPhysicsFadeOut(void);
 
 extern void bumpRaceStepCount(void);
@@ -327,7 +327,7 @@ void fn_8017677C(void) {
     if (extraByte) ((PhysicsCommand *)sPendingCommand)->extra = *extraByte;
     if (flags & PHYS_FLAG_APPLY_NOW) fn_80176F24();
     else if (flags & PHYS_FLAG_FADE) startPhysicsFadeOut();
-    else if (flags & PHYS_FLAG_REFADE) { fn_801775EC(); armPhysicsFadeOut(); }
+    else if (flags & PHYS_FLAG_REFADE) { completePhysicsFade(); armPhysicsFadeOut(); }
     else armPhysicsFadeOut();
 }
 #pragma scheduling on
@@ -958,7 +958,7 @@ void fn_80176F24(void) {
     *(u8 *)(sFadeState + 0x14) = 0;
 }
 
-void fn_801775EC(void) {
+void completePhysicsFade(void) {
     /* Mark the physics fader done (alpha 0xFF, mode 3 = FADE_MODE_DONE) so the
      * pending mode-change command is applied before the next fade starts. */
     u8 *fade = lbl_80430558;
