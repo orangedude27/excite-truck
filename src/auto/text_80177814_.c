@@ -1945,7 +1945,7 @@ if (0) goto __repair_rows;
   *((short *) (dst + 0x30)) = *((short *) (src + 0x6C));
 }
 #pragma pop
-/* Return a pointer to the per-racer state block at offset 0x2EE8 of the global race-state buffer
+/* Returns a pointer to the per-racer state block at offset 0x2EE8 of the global race-state buffer
    (the same sub-block updateRaceStateBuffer passes to each racer's virtual method). */
 int getRacerStateBlock(void) {
 #define gRaceBuffer gameStateBlock
