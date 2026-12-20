@@ -2978,7 +2978,7 @@ void fn_8018ADD4(void *car, int value) {
 }
 
 extern int gCarStateRecords;
-void resetCarGearDir(void *car) {
+/* Reset the gear-direction field (+8) of this car's 0x9C-byte state record to the -10 default. */ void resetCarGearDir(void *car) {
     /* Reset field +8 of this car's 0x9C-byte state record in gCarStateRecords to -10. */
     *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 8) = -10;
 }
