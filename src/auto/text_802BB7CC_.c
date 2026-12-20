@@ -50,7 +50,7 @@ int RegisterTextureByName(int, int);
     }
 }
 
-int worldXToTexelX(int worldX) {
+/* Maps a signed world X coordinate to a rounded 9-bit grid texel index: (worldX + 0x200) / 2. */ int worldXToTexelX(int worldX) {
     /* Map a signed world X coordinate to a rounded 9-bit grid index (0..0x1FF):
      * round (worldX + 0x200)/2.  The Y counterpart is worldYToTexelY. */
     return (worldX + 0x200) / 2;
