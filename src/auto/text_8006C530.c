@@ -29529,7 +29529,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
 }
 #pragma pop
 /* BTA HID-host call-out for an opened connection: emit the "bta_hh_co_open()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_open_cmpl_act. */
-void btaHhCoOpen(void) {
+/* BTA HID-host call-out for an opened connection: emit the "bta_hh_co_open()" debug trace (DBPrintf is a no-op stub in this build). */ void btaHhCoOpen(void) {
     debugPrint(sBtaHhCoOpenText);
 }
 
