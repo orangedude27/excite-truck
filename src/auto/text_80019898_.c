@@ -240,7 +240,7 @@ int isNoSoundOptionSet(void) { return (gBootOptionMask >> 3) & 1; }
 int fn_80019B90(void) { return (gBootOptionMask >> 12) & 1; }
 
 /* Return bit 9 of the locale/language flag word assembled by parseBootOptions. */
-int fn_80019B9C(void) { return (gBootOptionMask >> 9) & 1; }
+int isWidescreenOptionSet(void) { return (gBootOptionMask >> 9) & 1; }
 
 /* Return bit 10 of the locale/language flag word assembled by parseBootOptions. */
 int isBootOption400Set(void) { return (gBootOptionMask >> 10) & 1; }

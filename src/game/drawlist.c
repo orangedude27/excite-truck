@@ -139,7 +139,7 @@ char lbl_8034B498[] = "display_type";
 static char lbl_8034B4A8[] = "mr: normal mode";
 static char lbl_8034B4B8[] = "mr: widescreen mode";
 static char lbl_8034B4CC[] = "mr: letterbox mode";
-extern int fn_80019B9C(void);
+extern int isWidescreenOptionSet(void);
 extern int ConfigGetAspectRatio(void);
 extern void setIntOption(int, const char *, int);
 extern void *lbl_8055FC90;
@@ -170,7 +170,7 @@ extern "C" int optionsTableAllocated(void);
      * 16:9, store it in the "display_type" option, and update the mode flags,
      * the screen scale factors and the log message. */
     int mode = requestedMode;
-    if (fn_80019B9C() != 0 || ConfigGetAspectRatio() == DISPLAY_MODE_WIDESCREEN) mode = DISPLAY_MODE_WIDESCREEN;
+    if (isWidescreenOptionSet() != 0 || ConfigGetAspectRatio() == DISPLAY_MODE_WIDESCREEN) mode = DISPLAY_MODE_WIDESCREEN;
     sDisplayType = (void *)mode;
     if (optionsTableAllocated() != 0) setIntOption(1, DISPLAY_TYPE_KEY, (int)sDisplayType);
     sWidescreenMode = 0;
@@ -661,35 +661,38 @@ extern void endMeshPass(void);
 #pragma scheduling on
 void fn_802C8E70(const float *arg0, float *arg1)
 {
-  float *m = (float *) lbl_804C1410;
-  float rx;
-  float sy;
-  float sx;
-  float v1;
-  float v2;
-  float limit;
-  float scale;
-  float ry;
-  float rz;
-  float dz;
-  float dy;
-  float dx;
-  float z;
-  float y;
-  float x;
-  x = arg0[0]; y = arg0[1]; z = arg0[2];
-  dx = x - m[9]; arg1[0] = dx;
-  dy = y - (((-arg1[1]) * 0, m))[10]; arg1[1] = dy;
-  dz = (0, z - m[11]); arg1[2] = dz;
-  rx = (m[2] * dz) + (rx = ((((float) (((int) lbl_8055FC5C) & 0xFF)) * 0, dy * m[1])) + (dx * m[0]));
-  ry = (dz * m[5]) + (ry = (dx * ((0, m[3]))) + ((0, dy * m[4])));
-  rz = (dz * m[8]) + (rz = (dy * m[7]) + (dx * m[6]));
-  arg1[0] = rx; arg1[1] = ry; arg1[2] = rz;
-  limit = (gCameraNearClip > rz) ? (gCameraNearClip) : (rz);
-  sy = (scale = lbl_80564EF8 / (lbl_8055FC44 * limit)) * (-arg1[1]); 
-  v1 = lbl_80564EF8 + (scale * arg1[0]); v2 = lbl_80564EF8 + (lbl_8055FC6C * sy);
-  arg1[0] = ((float) (((int) lbl_8055FC5C) & 0xFF)) + ((lbl_80564F18 * ((float) ((int) lbl_8055FC64))) * v1);
-  arg1[1] = ((lbl_80564F18 * ((float) ((int) lbl_8055FC68))) * v2) + ((float) ((int) lbl_8055FC60));
+    float *m = (float *)lbl_804C1410;
+    float dx = arg0[0] - m[9];
+    float dz;
+    float dy;
+    float rx;
+    float ry;
+    float rz;
+    float limit;
+    float scale;
+    float sx;
+    float sy;
+
+    arg1[0] = dx;
+    dy = arg0[1] - m[10];
+    arg1[1] = dy;
+    dz = arg0[2] - m[11];
+    arg1[2] = dz;
+
+    rx = dx * m[0] + dy * m[1] + m[2] * dz;
+    ry = dx * m[3] + dy * m[4] + m[5] * dz;
+    rz = dx * m[6] + dy * m[7] + m[8] * dz;
+
+    arg1[0] = rx;
+    arg1[1] = ry;
+    arg1[2] = rz;
+
+    limit = (gCameraNearClip > rz) ? gCameraNearClip : rz;
+    scale = 1.0f / (lbl_8055FC44 * limit);
+    sx = 1.0f + scale * arg1[0];
+    sy = 1.0f + lbl_8055FC6C * (scale * -arg1[1]);
+    arg1[0] = (float)(int)lbl_8055FC5C + (0.5f * (float)(int)lbl_8055FC64) * sx;
+    arg1[1] = (float)(int)lbl_8055FC60 + (0.5f * (float)(int)lbl_8055FC68) * sy;
 }
 /* Returns the current viewport aspect ratio (width / height), cached in lbl_8055FC6C
    by viewport setup and used to scale projected vertical coordinates. */
