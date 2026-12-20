@@ -1484,9 +1484,9 @@ void *__dt__Q34nw4r2ef6EffectFv_802942DC(void *arg0, int arg1) {
     return arg0;
 }
 
-/* Clear the nw4r effect's active-record count (field at offset 0x222C) to zero. */
-void clearWoodChunkRecordCount(void *effect) {
-    *(s32 *)((u8 *)effect + 0x222C) = 0;
+/* Clear the wood chunk system's active-record count (field at +0x222C); spawnWoodChunk fills records from index 0. */
+void clearWoodChunkRecordCount(void *chunkSys) {
+    *(s32 *)((u8 *)chunkSys + 0x222C) = 0;
 }
 
 extern void stepEmitterParticles(void*);
