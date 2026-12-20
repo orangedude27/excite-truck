@@ -174,7 +174,7 @@ extern void statLockHookBase(void);
     return ptr;
 }
 
-void initMapMarkerRecord(void *record) {
+/* Initialize a ring-challenge map-marker record to the free state: id 0, key -1 sentinel, active flag (+0x10) cleared. */ void initMapMarkerRecord(void *record) {
     /* Initialize a 0x14-byte map-marker record: clear +0x0, set the key at +0x4 to the -1 sentinel, clear the byte at +0x10. */
     ((s8 *)record)[0x10] = 0;
     ((s32 *)record)[0] = 0;
