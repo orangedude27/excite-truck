@@ -200,7 +200,7 @@ int getStatTableValue(int index) {
 }
 
 /* Return the rank held by the active stat handler (offset 0x14), or 2 when none is bound. */
-int getStatHandlerRank(void) {
+/* Return the rank field (+0x14) of the active grade/stat handler, or 2 when no handler is bound. */ int getStatHandlerRank(void) {
     if (activeGradeHandler != 0) {
         return *(int *)((char *)activeGradeHandler + 0x14);
     }
