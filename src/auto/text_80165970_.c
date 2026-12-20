@@ -415,7 +415,7 @@ float GetPlayerProgressTimer(void) {
 #pragma cplusplus reset
 #pragma pop
 
-int hasExceededTimeLimit(void) {
+/* Return whether the player progress timer has passed the session time-limit threshold at gTuningParams+0x48. */ int hasExceededTimeLimit(void) {
     /* Return whether the current progress timer (sPlayerProgressTimer) has exceeded
      * this session's timing threshold at gTuningParams+0x48. */
     return sPlayerProgressTimer > *(float *)((char *)&gTuningParams + 0x48);
