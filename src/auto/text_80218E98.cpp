@@ -632,19 +632,19 @@ extern f32 lbl_80563500;
     saveWords[3] = bottom;
 }
 
-extern "C" void restoreCanvasClipRect(void *drawObj, void *savedRect) {
+/* Restore a widget's clip rectangle (left/top/right/bottom words at +0x14) from a saved buffer. */ extern "C" void restoreCanvasClipRect(void *drawObj, void *savedRect) {
     /* Restore a drawing object's clip rectangle (the four s32 words at +0x14) from a saved buffer; inverse of saveCanvasClipRect. */
     s32 bottom, right, top, left;
-    volatile s32 *src = (volatile s32 *)savedRect;
-    s32 *dst = (s32 *)((u8 *)drawObj + 0x14);
-    left = src[0];
-    top = src[1];
-    right = src[2];
-    bottom = src[3];
-    dst[0] = left;
-    dst[1] = top;
-    dst[2] = right;
-    dst[3] = bottom;
+    volatile s32 *savedWords = (volatile s32 *)savedRect;
+    s32 *clipWords = (s32 *)((u8 *)drawObj + 0x14);
+    left = savedWords[0];
+    top = savedWords[1];
+    right = savedWords[2];
+    bottom = savedWords[3];
+    clipWords[0] = left;
+    clipWords[1] = top;
+    clipWords[2] = right;
+    clipWords[3] = bottom;
 }
 
 /* Clip the drawing object's rectangle to the one given: the object keeps only the part
