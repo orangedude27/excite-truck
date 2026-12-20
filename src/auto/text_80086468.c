@@ -1166,7 +1166,7 @@ extern char lbl_803BF240[2000];
 extern char lbl_803BFA20[0x5000];
 extern char lbl_80559040[4]; /* "%s\n" */
 extern u8 sBteTargetMode;
-extern u32 fn_8009B0E0(void);
+extern u32 uusbCloseNoop(void);
 extern void btu_task_msg_handler(void);
 extern int vsprintf(char *s, const char *format, va_list arg);
 extern int sprintf(char *s, const char *format, ...);
@@ -4514,7 +4514,7 @@ void uusb_CloseDeviceCB(s8 status) {
     ((u8 *)&gUusbControl)[0x12] = zero;
     ((u8 *)&gUusbControl)[0x13] = zero;
     gUusbDeviceOpen = zero;
-    fn_8009B0E0();
+    uusbCloseNoop();
     GKIDisable();
     ((u8 *)&gUusbControl)[0x28] = zero;
     ((u8 *)&gUusbControl)[0x29] = 5;
@@ -5081,7 +5081,7 @@ extern void DCInvalidateRange(const void* buf, u32 len);
 extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 ioctl, void (*callback)(void), void* callbackArg, s32 async);
 /* Shut down the USB Bluetooth transport state: reset queues/state, mark inactive, and run the final cleanup callback. */
 void uusbClose(void) {
-    fn_8009B0E0();
+    uusbCloseNoop();
     GKIDisable();
     lbl_803BD1E0.state = 5;
     lbl_803BD1E0.at_0x28 = 0;
@@ -5115,7 +5115,7 @@ void bte_hcisu_task(void) {
     }
 }
 
-extern u32 fn_8009B0E0(void);
+extern u32 uusbCloseNoop(void);
 /* Close the registered BTE HCI transport interface (sHcisuIf) by invoking
  * its close callback, if one is registered. */
 void hcisuClose(void) {
@@ -28248,7 +28248,7 @@ done:
 /* No-op status hook in the BTE HCI-USB transport shutdown path: always reports
  * success (0). Called from uusb_CloseDeviceCB and the HCISU_H2 close cleanup;
  * its return value is ignored by every caller. */
-u32 fn_8009B0E0(void) {
+u32 uusbCloseNoop(void) {
     return 0;
 }
 

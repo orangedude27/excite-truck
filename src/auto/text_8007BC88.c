@@ -1165,7 +1165,7 @@ extern char lbl_803BF240[2000];
 extern char lbl_803BFA20[0x5000];
 extern char lbl_80559040[4]; /* "%s\n" */
 extern u8 sBteTargetMode;
-extern u32 fn_8009B0E0(void);
+extern u32 uusbCloseNoop(void);
 extern void btu_task_msg_handler(void);
 extern int vsprintf(char *s, const char *format, va_list arg);
 extern int sprintf(char *s, const char *format, ...);
@@ -1687,7 +1687,7 @@ extern void hcisuClose(void);
 extern void hcisuSendEvent(u16 *p_buf, u16 event);
 
 
-extern u32 fn_8009B0E0(void);
+extern u32 uusbCloseNoop(void);
 extern void hcisuClose(void);
 
 
@@ -4277,7 +4277,7 @@ extern void USB_ERR(const char *fmt, ...);
 extern s32 IUSB_OpenLib(void);
 
 
-extern u32 fn_8009B0E0(void);
+extern u32 uusbCloseNoop(void);
 
 
 extern s32 _intBlkCtrlCb(s32 arg0, void *arg1);
