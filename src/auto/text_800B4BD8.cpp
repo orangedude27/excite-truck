@@ -20103,7 +20103,7 @@ extern "C" s32 deleteObjectIfDeleting2(s32 object, s32 deleteFlag) {
 }
 
 /* Store value into the 32-bit word at offset +0x04 of obj. */
-extern "C" void fn_800C775C(void *obj, s32 value) {
+extern "C" void setWordField4(void *obj, s32 value) {
     (*(u32 *)((u8 *)obj + 4)) = value;
 }
 
