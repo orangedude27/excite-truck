@@ -1127,7 +1127,7 @@ static inline u8 hh_get_trans_status(s32 result) {
         return 5;
     }
 }
-extern void fn_8006E6E4(void *);
+extern void initTimerListQueue(void *);
 extern void btaPostTaskMsg(void *);
   extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
@@ -3987,7 +3987,7 @@ void GKI_stop_timer(UINT8 tnum) {
 }
 
 /* Clear a GKI timer list queue: p_first, p_last and last_ticks. */
-void fn_8006E6E4(void *p_queue) {
+void initTimerListQueue(void *p_queue) {
     TIMER_LIST_Q *q = (TIMER_LIST_Q *)p_queue;
     q->p_first = NULL;
     q->p_last = NULL;
@@ -11795,7 +11795,7 @@ void fn_80071508(u8 level) {
 
 /* Initializes a BTA protocol timer control block with its period (ms) and timer id. */
 void fn_80071510(void *p_cb, s32 period, u8 timer_id) {
-    fn_8006E6E4(p_cb);
+    initTimerListQueue(p_cb);
     ((s32 *)p_cb)[3] = period;
     ((u8 *)p_cb)[0x10] = timer_id;
 }

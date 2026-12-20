@@ -1127,7 +1127,7 @@ static inline u8 hh_get_trans_status(s32 result) {
         return 5;
     }
 }
-extern void fn_8006E6E4(void *);
+extern void initTimerListQueue(void *);
 extern void btaPostTaskMsg(void *);
   extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
@@ -1570,7 +1570,7 @@ static void gki_remove_pool_from_list_del(UINT8 pool_id) {
 #pragma pop
 #pragma pop
 
-extern void fn_8006E6E4(void *p_queue);
+extern void initTimerListQueue(void *p_queue);
 
 
 extern void GKI_shutdown(void);

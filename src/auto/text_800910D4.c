@@ -1126,7 +1126,7 @@ static inline u8 hh_get_trans_status(s32 result) {
         return 5;
     }
 }
-extern void fn_8006E6E4(void *);
+extern void initTimerListQueue(void *);
 extern void btaPostTaskMsg(void *);
   extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char lbl_803196B8[];
