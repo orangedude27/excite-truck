@@ -1596,12 +1596,12 @@ void initInlineBufferList3(void *list) {
 }
 
 #pragma scheduling invalid_target
-void initInlineItemList6(void *object) {
+/* Initialize an inline item list: items point at the +0xC storage, count (+0x4) = 0, capacity (+0x8) = 6. */ void initInlineItemList6(void *inlineList) {
     /* Initialize a collection object: point its items at the inline storage
      * at +0xC, set the element count (+0x4) to 0 and its capacity (+0x8) to 6. */
-    *(s32 *)object = (s32)((u8 *)object + 0xC);
-    *(s32 *)((u8 *)object + 8) = 6;
-    *(s32 *)((u8 *)object + 4) = 0;
+    *(s32 *)inlineList = (s32)((u8 *)inlineList + 0xC);
+    *(s32 *)((u8 *)inlineList + 8) = 6;
+    *(s32 *)((u8 *)inlineList + 4) = 0;
 }
 #pragma scheduling on
 /* No-op virtual stub in this build, next to fn_8026215C and the default
