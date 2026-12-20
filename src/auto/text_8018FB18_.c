@@ -1556,7 +1556,7 @@ extern u8 PlayerDriverVtbl[];
     }
     memset(self + 0x20, 0, 0x10);
 }
-extern "C" void fn_801914F8(void *wrapper) {
+extern "C" void invokeSubVirtual28(void *wrapper) {
     /* Forward virtual f8 (vtable slot 0x28) to the sub-object held at +0x4 of the wrapper. */
     class VTable {
     public:
