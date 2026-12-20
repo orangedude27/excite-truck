@@ -908,15 +908,15 @@ s32 fn_8028B93C(const f32 *arg0)
   f32 x = fn_8028B93C_half((0, arg0[0]));
   f32 y = fn_8028B93C_half(arg0[1]);
   f32 z = fn_8028B93C_half((0, arg0[2]));
-  dir[0] = x;
   dir[1] = y;
   dir[2] = z;
+  dir[0] = x;
   radius = lbl_805643A0 * PSVECMag((f32 *) arg0);
   for (i = 0; i < 2; i++)
   {
-    temp_z = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[5];
-    temp_y = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[4];
-    temp_x = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[3];
+    temp_z = randFloatBetween(-0.15f, 0.15f) + arg0[5];
+    temp_y = randFloatBetween(-0.15f, 0.15f) + arg0[4];
+    temp_x = randFloatBetween(-0.15f, 0.15f) + arg0[3];
     pos[1] = temp_y;
     pos[2] = temp_z;
     pos[0] = temp_x;
@@ -1232,44 +1232,38 @@ extern f32 kScalarHalf, kScalarOne, lbl_80564338, gravityAccel;
 void fn_8028BFEC(s32 arg0) {
     struct Entry { f32 x, y, z, vx, vy, vz, age; };
     struct List { struct Entry *data; s32 count; s32 pad; f32 time; };
+    struct Vel { f32 x, y, z; };
     struct List *list = (struct List *)arg0;
-    register struct Entry *out;
-    register u8 *offset;
-    register s32 count;
-    register struct Entry *in;
-    f32 vz;
-    f32 vy;
-    f32 vx;
+    struct Entry *out;
+    struct Entry *in;
+    s32 count;
+    struct Vel v;
     f32 elapsed;
     f32 time;
-    f32 f7;
-    f32 f8;
-    volatile f32 temp[3];
+    f32 drop;
+    f32 damp;
     elapsed = getGameTimeSeconds() - list->time;
     time = readFrameTime();
-    f7 = lbl_80564338 * (gravityAccel * time);
-    f8 = kScalarOne - (kScalarHalf * time);
+    drop = lbl_80564338 * (gravityAccel * time);
+    damp = kScalarOne - (kScalarHalf * time);
     out = list->data;
-    for (count = 0, offset = 0; count < list->count; offset += 0x1C, count++) {
-        in = (struct Entry *)((u32)list->data + (u32)offset);
+    for (count = 0; count < list->count; count++) {
+        in = list->data + count;
         if (in->age > elapsed) {
-            vx = in->vx * f8;
-            temp[0] = vx;
-            vy = (in->vy * f8) - f7;
-            temp[1] = vy;
-            vz = in->vz * f8;
-            temp[2] = vz;
-            out->x = in->x + vx * time;
-            out->y = in->y + vy * time;
-            out->z = in->z + vz * time;
-            out->vx = vx;
-            out->vy = vy;
-            out->vz = vz;
+            v.x = in->vx * damp;
+            v.y = (in->vy * damp) - drop;
+            v.z = in->vz * damp;
+            out->x = in->x + v.x * time;
+            out->y = in->y + v.y * time;
+            out->z = in->z + v.z * time;
+            out->vx = v.x;
+            out->vy = v.y;
+            out->vz = v.z;
             out->age = in->age;
-            out = (struct Entry *)((u8 *)out + 0x1C);
+            out++;
         }
     }
-    list->count = ((s32)out - (s32)list->data) / 28;
+    list->count = out - list->data;
 }
 void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
 {
@@ -1291,7 +1285,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
   } s;
   f32 *a1 = (f32 *) arg1;
   f32 t;
-  s32 now;
+  f32 now;
   f32 ageFactor;
   f32 dot;
   f32 factor;
@@ -1456,8 +1450,8 @@ extern void shardNoOpConstructor(void);
     return self;
 }
 
-/* Drop every live glass shard: zero the shard list's entry count (+0x04) so the next
- * updateGlassShards pass starts from an empty list. */
+/* Discard all live glass shards by zeroing the shard list's entry count (+0x04),
+   so the next updateGlassShards pass begins with an empty list. */
 void clearGlassShards(void *shardSystem) {
     struct ShardList { void *data; s32 count; } *list = shardSystem;
     list->count = 0;
@@ -1534,11 +1528,11 @@ void fn_8028CA70(s32 arg0) {
     extern f64 cos(f32);
     extern f32 getGameTimeSeconds(void);
     extern void DrawList_ResetAndBeginMode2(s32);
-    extern void fn_802C8D74(void);
-    extern s32 fn_802C8DBC(s32);
+    extern void DrawList_RestoreNormalMode(void);
+    extern s32 beginDrawListPass(s32);
     extern void updateDrawListActiveFlag();
-    extern void fn_802C8E48(void);
-    extern void *fn_802C9A40(void);
+    extern void DrawList_endMeshPass(void);
+    extern void *DrawList_getGlobalDrawDirection(void);
     extern f32 fn_802C9A4C(f32);
     extern f64 sin(f32);
     extern f32 kScalarOne, kScalarZero, lbl_80564358, lbl_805643D8, lbl_805643DC;
@@ -1556,8 +1550,8 @@ void fn_8028CA70(s32 arg0) {
         saved = fn_802C9A4C(*(f32 *)(arg0 + 0x10));
         DrawList_ResetAndBeginMode2(*(s32 *)(arg0 + 0xC));
         temp_r3 = *(s32 *)(arg0 + 4);
-        if (fn_802C8DBC((temp_r3 * 4) - temp_r3) != 0) {
-            *(struct Axis *)&stack.axisX = *(struct Axis *)fn_802C9A40();
+        if (beginDrawListPass((temp_r3 * 4) - temp_r3) != 0) {
+            *(struct Axis *)&stack.axisX = *(struct Axis *)DrawList_getGlobalDrawDirection();
             time = getGameTimeSeconds();
             one = kScalarOne;
             threshold = lbl_805643D8;
@@ -1643,9 +1637,9 @@ void fn_8028CA70(s32 arg0) {
             ++var_r29;
         check:
             if (var_r29 < *(s32 *)(arg0 + 4)) goto body;
-            fn_802C8E48();
+            DrawList_endMeshPass();
         }
-        fn_802C8D74();
+        DrawList_RestoreNormalMode();
         fn_802C9A4C(saved);
     }
 }
