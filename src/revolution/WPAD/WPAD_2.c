@@ -28,7 +28,7 @@ extern const char lbl_80312164[], lbl_8031219C[], lbl_80558FE4[];
 extern volatile u16 lbl_80560CC8, lbl_80560CCA, lbl_80560CCC, lbl_80560CCE;
 extern volatile u16 lbl_80560CD0, lbl_80560CD2, lbl_80560CD4, lbl_80560CD6;
 extern u8 gWPADRawExtScratch[];
-extern const u8 lbl_803123B8[];
+extern const u8 sExtDisconnectedPattern[];
 extern const char lbl_803122A0[];
 extern const char lbl_803122BC[];
 extern const char lbl_803122D8[];
@@ -6584,7 +6584,7 @@ void WPADiDecodeExtStatus(s32 chan, u8* data)
             if (y < 0) cl->clTriggerR = 0;
             else cl->clTriggerR = y;
         }
-        if (memcmp(gWPADRawExtScratch, lbl_803123B8, 7) == 0 && (s8)buf[0x29] == 0) {
+        if (memcmp(gWPADRawExtScratch, sExtDisconnectedPattern, 7) == 0 && (s8)buf[0x29] == 0) {
             buf[0x29] = -7;
         }
     }
@@ -6980,7 +6980,7 @@ void fn_80066634(s32 chan, u8 *data)
         cl->clTriggerR = y;
       }
     }
-    if ((memcmp(gWPADRawExtScratch, lbl_803123B8, 0x10) == 0) && (((s8) buf[0x29]) == 0))
+    if ((memcmp(gWPADRawExtScratch, sExtDisconnectedPattern, 0x10) == 0) && (((s8) buf[0x29]) == 0))
     {
       buf[0x29] = -7;
     }
@@ -7216,7 +7216,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
                 (*(u8 *)((s8*)(var_r29) + (0x35))) = (u8) temp_r0_11;
             }
         }
-        if ((memcmp(&gWPADRawExtScratch, &lbl_803123B8, 6) == 0) && ((s8) (*(u8 *)((s8*)(temp_r30) + (0x29))) == 0)) {
+        if ((memcmp(&gWPADRawExtScratch, &sExtDisconnectedPattern, 6) == 0) && ((s8) (*(u8 *)((s8*)(temp_r30) + (0x29))) == 0)) {
             (*(s8 *)((s8*)(temp_r30) + (0x29))) = -7;
         }
     }
