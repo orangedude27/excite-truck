@@ -124,14 +124,14 @@ class WsdTrack { public: struct WsdCallback { virtual int f0() const; virtual in
 extern int fn_801013B0(int);
 extern int InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(int);
 extern int deleteObjectIfDeleting25(int);
-extern int fn_800EC890(void *, int, int, int);
+extern int initSoundParamBlock(void *, int, int, int);
 extern float lbl_80561128;
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int);
 extern "C" void *fn_80128668(void *);
 
-extern int fn_800EC890(void *, void *, int, int, int);
+extern int initSoundParamBlock(void *, void *, int, int, int);
 #pragma scheduling on
-extern void fn_800EC890(void *);
+extern void initSoundParamBlock(void *);
 
 #pragma scheduling on
 

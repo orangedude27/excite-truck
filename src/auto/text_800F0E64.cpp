@@ -364,7 +364,7 @@ extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi_800F0E9C(void *
 }
 
 extern "C" f32 lbl_80561078;
-extern "C" void fn_800EC890(void *, int, int, int, int, f32);
+extern "C" void initSoundParamBlock(void *, int, int, int, int, f32);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset

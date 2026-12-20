@@ -1182,7 +1182,7 @@ extern "C" void pushNodeOntoListAtomic(void **head, void *node) {
 #pragma dont_inline on
 #pragma push
 #pragma small_data on
-extern "C" void fn_800EC890(void *param) {
+extern "C" void initSoundParamBlock(void *param) {
     /* Init a SeqTrack parameter block: two floats at +0/+4, a cleared counter at +8 and the ready flag at +0xC. */
     f32 second;
     f32 first;
@@ -2405,11 +2405,11 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail11MmlSeqTrackFv(void *this_) {
     };
     extern u8 lbl_80323258[]; /* nw4hbm::snd::detail::SeqTrack vtable */
     extern u8 lbl_80323760[]; /* nw4hbm::snd::detail::MmlSeqTrack vtable */
-    extern void fn_800EC890(void *);
+    extern void initSoundParamBlock(void *);
     extern void InitParam__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
     #define seqTrackVTable lbl_80323258
     #define mmlSeqTrackVTable lbl_80323760
-    #define InitParamBlock fn_800EC890
+    #define InitParamBlock initSoundParamBlock
     MmlSeqTrack *track = (MmlSeqTrack *)this_;
 
     track->vTable = seqTrackVTable;

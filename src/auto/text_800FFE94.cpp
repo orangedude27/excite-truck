@@ -18,7 +18,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ..
 extern "C" int fn_800FEC1C(void*, const void*);
 extern "C" int ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(void*, void*, const void*);
 extern "C" char lbl_80327AF4[];
-extern "C" void fn_800EC890(void*);
+extern "C" void initSoundParamBlock(void*);
 extern "C" float lbl_80561120;
 namespace nw4hbm { namespace snd { namespace detail {
 struct WaveData;
@@ -231,7 +231,7 @@ extern "C" void* __ct__Q46nw4hbm3snd6detail9WsdPlayerFv(void* this_) {
     *(int*)((char*)this_ + 0x14) = 0;
     *(int*)((char*)this_ + 0x18) = 0;
     *((char*)this_ + 0x1D) = 0;
-    fn_800EC890((char*)this_ + 0xA8);
+    initSoundParamBlock((char*)this_ + 0xA8);
     *(int*)((char*)this_ + 0xC8) = 0;
     return this_;
 }
@@ -810,7 +810,7 @@ extern "C" int fn_80101428(void* player) {
 extern "C" int fn_800FEC1C(void*, const void*);
 extern "C" int ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(void*, void*, const void*);
 extern "C" char lbl_80327AF4[];
-extern "C" void fn_800EC890(void*);
+extern "C" void initSoundParamBlock(void*);
 extern "C" float lbl_80561120;
 #pragma push
 #pragma use_lmw_stmw off

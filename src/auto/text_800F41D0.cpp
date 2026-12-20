@@ -344,7 +344,7 @@ extern "C" void fn_800FB358(void *);
 extern "C" s32 deleteStrmElementIfDeleting(s32, s32);
 
 extern "C" f32 lbl_80561078;
-extern "C" void fn_800EC890(void *, int, int, int, int, f32);
+extern "C" void initSoundParamBlock(void *, int, int, int, int, f32);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset

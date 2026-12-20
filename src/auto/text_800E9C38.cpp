@@ -48,7 +48,7 @@ public:
 }
 
 extern "C" void resetChannelEnv(void *);
-extern "C" void fn_800EC890(void *);
+extern "C" void initSoundParamBlock(void *);
 extern float lbl_80560FC0;
 extern "C" unsigned char lbl_8055DE28;
 extern "C" char lbl_80412778[];
@@ -89,7 +89,7 @@ extern "C" void *__ct__Q46nw4hbm3snd6detail7ChannelFv(void *arg0) {
     ((int*)channel)[0] = zero;
     ((int*)channel)[1] = zero;
     resetChannelEnv((char *)channel + 0x8);
-    fn_800EC890((char *)channel + 0x20);
+    initSoundParamBlock((char *)channel + 0x20);
     float initialVolume = sDefaultChannelVolume;
     ((int*)channel)[12] = zero;
     ((float*)channel)[13] = initialVolume;
@@ -201,7 +201,7 @@ extern "C" int __dt__Q46nw4hbm3snd6detail7ChannelFv(void *channel, int deleteFla
 extern float lbl_80560FC0;
 extern float lbl_80560FC4;
 extern "C" void initChannelEnv(void *);
-extern void fn_800EC890(void *);
+extern void initSoundParamBlock(void *);
 /* Initialize a nw4hbm sound Channel's parameters: install the completion callback and its user argument, clear counters/flags, and set the pitch, volume and mix floats to their neutral defaults. */
 extern "C" void InitParam__Q46nw4hbm3snd6detail7ChannelFPFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl_vUl(void *channel, void (*callback)(void *, int, unsigned long), unsigned long callbackArg) {
     int zero = 0, one = 1, sixty = 0x3C;
@@ -253,7 +253,7 @@ extern "C" void InitParam__Q46nw4hbm3snd6detail7ChannelFPFPQ46nw4hbm3snd6detail7
     *(int *)((char *)channel + 0xB0) = zero;
     *(int *)((char *)channel + 0xAC) = zero;
     initChannelEnv((char *)channel + 8);
-    fn_800EC890((char *)channel + 0x20);
+    initSoundParamBlock((char *)channel + 0x20);
     *((unsigned char *)channel + 0x38) = 0;
 }
 
