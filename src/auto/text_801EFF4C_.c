@@ -44,10 +44,10 @@ typedef struct {
     unsigned char padding_41[3];
 } Fn801F1B1CSource;
 
-extern void fn_801F17C8(int);
+extern void clearWheelEntryTable(int);
 /* Reset callback: reinitialize the record pool, then clear the fixed state buffer. */
 void fn_801EFF4C(void *alarm) {
-    fn_801F17C8(initWheelModPool(alarm));
+    clearWheelEntryTable(initWheelModPool(alarm));
 }
 
 /* Shutdown alarm: reports any leftover entries (assertWheelModsReleased), then frees
@@ -1061,7 +1061,7 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
 #pragma pop
 /* Reset callback: clear all 64 wheel-module slots in the (car, wheel) entry
  * table. The alarm-derived argument passed by the caller is not used. */
-void fn_801F17C8(int unused) {
+void clearWheelEntryTable(int unused) {
     memset(gWheelEntryTable, 0, sizeof(gWheelEntryTable));
 }
 
