@@ -480,7 +480,7 @@ extern void Sound_start(void);
 extern int getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(int, int*, int*);
 /* Return nonzero while a popup is being shown (gPopupId holds the active popup id, 0 when none). */
-int isPopupActive(void) {
+/* Return nonzero while a popup is being shown (gPopupId holds the active popup id, 0 when none). */ int isPopupActive(void) {
     int popupId = gPopupId;
     unsigned int bits = (unsigned int)(-popupId) | (unsigned int)popupId;
     return (int)(bits >> 31);
