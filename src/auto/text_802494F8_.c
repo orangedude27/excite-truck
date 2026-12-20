@@ -1730,7 +1730,7 @@ typedef struct RaceMovieSelector {
     sSnprintf(selector->path, 0x20, (const char *)&sRacePathFormat, selector->items[selector->index * 2 + 1], (const char *)&sM2vExtension);
 }
 #pragma cplusplus off
-void fn_8024BB3C(void *sound) {
+void decrementSoundCount(void *sound) {
     /* Decrement the counter at +0x10 in place, saturating at zero (max(value - 1, 0)). */
     s32 decremented = *(s32 *)((char *)sound + 0x10) - 1;
     *(s32 *)((char *)sound + 0x10) = decremented & ((-decremented & ~decremented) >> 31);
