@@ -231,7 +231,7 @@ void fn_801D183C(int arg0, int idx)
   {
     if (p->target < 1)
     {
-      p->target = 1;
+      { int repair_store_value = 1; p->target = repair_store_value; }
       p->cur = 1;
     }
     if (p)
@@ -314,39 +314,42 @@ void fn_801D183C(int arg0, int idx)
     }
   }
   tgt = p->target;
-  p->timer2 = p->timer2 + lbl_80562A7C;
-  if (tgt != cur)
   {
-    t1 = p->timer1 + lbl_80562A7C;
-    p->timer1 = t1;
-    if (((cur >= 1) && (tgt >= 1)) && (t1 > lbl_80562A80))
+    float dt = lbl_80562A7C;
+    p->timer2 = p->timer2 + dt;
+    if (tgt != cur)
     {
-      p->prev = p->target;
-      p->target = cur;
-      p->timer1 = 0.0f;
-      p->timer2 = 0.f;
-    }
-    else
-    {
-      new_var2 = cur;
-      if ((cur > 1) && (tgt > new_var2))
+      t1 = p->timer1 + dt;
+      p->timer1 = t1;
+      if (((cur >= 1) && (tgt >= 1)) && (t1 > lbl_80562A80))
       {
-        p->f4 = lbl_80562A84;
+        p->prev = p->target;
+        p->target = cur;
+        p->timer1 = 0.0f;
+        p->timer2 = 0.f;
       }
       else
-        if ((tgt < cur) && (tgt != 0))
       {
-        new_var = lbl_80562A88;
-        p->f4 = new_var;
-        if (p)
+        new_var2 = cur;
+        if ((cur > 1) && (tgt > new_var2))
         {
+          p->f4 = lbl_80562A84;
+        }
+        else
+          if ((tgt < cur) && (tgt != 0))
+        {
+          new_var = lbl_80562A88;
+          p->f4 = new_var;
+          if (p)
+          {
+          }
         }
       }
     }
-  }
-  else
-  {
-    p->timer1 = 0.0f;
+    else
+    {
+      p->timer1 = 0.0f;
+    }
   }
   if (cur != 0)
   {
@@ -427,7 +430,7 @@ int constructNewArray(int, int, int, int);
 /* Iterator callback: call fn_801D153C (the per-car carelem initializer) on the
  * 0x9C-byte "carelem" record for car index carIndex in the table at gCarStateRecords.
  * unused is the callback's context argument. */
-void fn_801D1C00(void *unused, int carIndex) {
+void initCarEngineSoundCallback(void *unused, int carIndex) {
     ((void (*)(int))fn_801D153C)(gCarStateRecords + carIndex * 0x9C);
 }
 
