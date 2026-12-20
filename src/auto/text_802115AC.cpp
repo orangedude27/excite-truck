@@ -2828,7 +2828,7 @@ extern "C" void fn_80215824(void) {
     /* Empty no-op: a default callback/virtual slot with no behaviour. */
 }
 
-extern "C" void fn_80215828(void *self, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6) {
+extern "C" void forwardArgsToVirtualSlot2(void *self, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6) {
     /* Forward to virtual slot 2 of self, passing args 1-3 and 6 (args 4 and 5 are ignored). */
     struct Obj {
         virtual void v0();
