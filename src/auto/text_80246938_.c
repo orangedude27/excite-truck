@@ -17,7 +17,7 @@ typedef s32 (*UnkFunc)(s32);
 extern float gFullMusicVolume;
 extern float lbl_805638A8;
 extern double lbl_805638A0;
-void fn_80246CAC(float);
+void setMusicVolumeScaledBySaved(float);
 void PumpSystemTasks(void);
 void KERNEL_WaitMilliseconds(s32);
 void setMusicVolumeSetting(float);
@@ -204,7 +204,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_80246C48(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-void fn_80246CAC(float volume) {
+void setMusicVolumeScaledBySaved(float volume) {
     /* Set the music master volume (setMusicVolumeSetting) to volume scaled by the level saved when demo mode began (sSavedMusicVolume); 0.0 silences playback. */
 #define SAVED_DEMO_VOLUME sSavedMusicVolume
     setMusicVolumeSetting(volume * SAVED_DEMO_VOLUME);
@@ -435,7 +435,7 @@ s32 runCupTileSelectScreen(void) {
   {
     register float divisor;
     register float base;
-    fn_80246CAC(1.0f - (((float) step) / 49.0f));
+    setMusicVolumeScaledBySaved(1.0f - (((float) step) / 49.0f));
     PumpSystemTasks();
     if (0 != 1)
     {
@@ -445,7 +445,7 @@ s32 runCupTileSelectScreen(void) {
   }
   while (step < 0x32);
   stopMusic();
-  fn_80246CAC(gFullMusicVolume);
+  setMusicVolumeScaledBySaved(gFullMusicVolume);
 }
 #pragma pop
 
@@ -1378,7 +1378,7 @@ void* destroyUiGroupObject(void *object, s32 shouldDelete) {
  * key codes 0x126, 0x128, 0x125, 0x127, then the 0 terminator) and asks the
  * debug input history (MatchKeySequence, filled by recordInputHistory) whether those keys
  * were the last ones entered.  If they were, the music is silenced -
- * fn_80246CAC scales its argument by the volume saved when the demo mode
+ * setMusicVolumeScaledBySaved scales its argument by the volume saved when the demo mode
  * started, so 0.0 is silence - and the pre-race music hook is called.
  * Always returns 0. */
 /* If the stored secret key sequence was entered last (MatchKeySequence), silence the music and notify the pre-race music hook; returns 0. */ s32 checkSecretKeyCodes(void) {
@@ -1393,7 +1393,7 @@ void* destroyUiGroupObject(void *object, s32 shouldDelete) {
     sequence[3] = *src++;
     sequence[4] = *src++;
     if (MatchKeySequence(sequence, sequence[3], sequence[2], sequence[1], sequence[0]) != 0) {
-        fn_80246CAC(silenceVolume);
+        setMusicVolumeScaledBySaved(silenceVolume);
         fn_8020C918(1);
     }
 #undef keySequence
@@ -1747,7 +1747,7 @@ extern void stopMusic(void);
             float remaining = (float)(duration - elapsed) / MUSIC_FADE_F;
             volume = volume < remaining ? volume : remaining;
             volume = volume > FADE_ZERO ? volume : FADE_ZERO;
-            fn_80246CAC(volume);
+            setMusicVolumeScaledBySaved(volume);
         }
     }
 
@@ -1760,7 +1760,7 @@ extern void stopMusic(void);
         }
         if ((demo->musicEndings & demo->endingType) != 0 && fn_8020A640() != 0) {
             stopMusic();
-            fn_80246CAC(FADE_ONE);
+            setMusicVolumeScaledBySaved(FADE_ONE);
         }
     }
 }
