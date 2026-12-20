@@ -3459,9 +3459,9 @@ extern "C" void forwardMatchedVehicleMessage(void* controller, void* vehicle, s3
 }
 
 /* Finalize the bonus accumulator (finalizeBonusAccumulator) when queued bonus events (+0x26C) remain. */
-extern "C" void finalizeBonusIfQueued(void* bonus) {
-    if (*(s32*)((u8*)bonus + 0x26c) > 0)
-        finalizeBonusAccumulator(bonus);
+extern "C" void finalizeBonusIfQueued(void* bonusTracker) {
+    if (*(s32*)((u8*)bonusTracker + 0x26c) > 0)
+        finalizeBonusAccumulator(bonusTracker);
 }
 
 #pragma scheduling on
