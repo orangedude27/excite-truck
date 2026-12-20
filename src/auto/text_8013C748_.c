@@ -221,7 +221,7 @@ int getCarClassTypeByName(void) {
 /* getCarClassEntry forwards to the car-class registry lookup that returns a 12-byte entry. */
 typedef int *(*CarClassEntryLookup)(void);
 
-int getCarClassNameByType(void) {
+/* Return the class type (first field) of the registry entry that getCarClassEntry looks up for the type in r3. */ int getCarClassNameByType(void) {
     /* Return the first field of the car-class registry entry returned by getCarClassEntry. */
     CarClassEntryLookup getEntry = (CarClassEntryLookup)getCarClassEntry;
     return *getEntry();
