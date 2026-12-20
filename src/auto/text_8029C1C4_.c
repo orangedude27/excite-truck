@@ -1187,7 +1187,7 @@ extern float lbl_80564690;
 #pragma scheduling on
 void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     extern double mslSqrt(float);
-    extern float waterOne, waterHalf, lbl_8056468C;
+    extern float lbl_8056468C;
     extern void PSVECNormalize(float *, float *);
     char *p = (char *)arg0;
     float *out = (float *)arg1;
@@ -1198,28 +1198,32 @@ void fn_8029DB78(void *arg0, void *arg1, int x, int z) {
     float h = lbl_8056468C * (*(float *)(p + 0x14) * (float)heights[x + z * *(int *)(p + 0xC)]);
     float len, scale, ysq;
     int lo, hi;
+    float temp;
+    float temp2;
 
-    out[2] = *(float *)(p + 0x40) + (float)x * *(float *)(p + 0x48) + (float)z * *(float *)(p + 0x50);
+    temp = *(float *)(p + 0x40);
+    temp2 = temp + (float)x * *(float *)(p + 0x48);
+    out[2] = temp2 + (float)z * *(float *)(p + 0x50);
     out[1] = *(float *)(p + 0x3C) + h;
     out[0] = *(float *)(p + 0x38) + (float)x * *(float *)(p + 0x44) + (float)z * *(float *)(p + 0x4C);
     fn_8029DA24(arg0, normal, x, z);
     diff[0] = out[0] - *(float *)(p + 0x64);
     diff[1] = out[1] - *(float *)(p + 0x68);
     diff[2] = out[2] - *(float *)(p + 0x6C);
-    scale = lbl_80564690 * PSVECDotProduct(normal, diff);
+    scale = -2.0f * PSVECDotProduct(normal, diff);
     proj[0] = diff[0] + normal[0] * scale;
     proj[1] = diff[1] + normal[1] * scale;
     proj[2] = diff[2] + normal[2] * scale;
     PSVECNormalize(proj, proj);
-    ysq = waterOne + proj[1];
-    len = (float)mslSqrt(ysq * ysq + (proj[0] * proj[0] + proj[2] * proj[2]));
-    scale = waterHalf / len;
-    out[4] = waterHalf + proj[0] * scale;
-    out[5] = waterHalf + proj[2] * scale;
+    ysq = 1.0f + proj[1];
+    len = (float)mslSqrt(ysq * ysq + (proj[2] * proj[2] + proj[0] * proj[0]));
+    scale = 0.5f / len;
+    out[4] = 0.5f + proj[0] * scale;
+    out[5] = 0.5f + proj[2] * scale;
     lo = *(unsigned char *)(p + 0x30);
     hi = *(unsigned char *)(p + 0x31);
     *(int *)(out + 3) = *(int *)(p + 0x2C) |
-        ((lo + (int)((float)(hi - lo) * (waterOne - proj[1] * proj[1]))) << 24);
+        ((lo + (int)((float)(hi - lo) * (1.0f - proj[1] * proj[1]))) << 24);
 }
 #pragma pop
 extern float lbl_8056462C, waterTenth, lbl_80564640, waterOne, lbl_80564694, lbl_80564698;
@@ -1971,18 +1975,18 @@ void fn_8029EF44(void) {
 }
 #pragma dont_inline reset
 /* nw4r::ef::Effect virtual setter: set this effect's flag at +0x68 to true
-   (paired with fn_8029EF54, which clears it, and fn_8029EF60, which reads it). */
+   (paired with clearEffectFlag68, which clears it, and fn_8029EF60, which reads it). */
 void fn_8029EF48(void *effect) {
     *((unsigned char *)effect + 0x68) = 1;
 }
 
-void fn_8029EF54(void *object) {
+void clearEffectFlag68(void *object) {
     /* Clears the boolean flag at offset 0x68 (paired with fn_8029EF48/fn_8029EF60). */
     *((unsigned char *)object + 0x68) = 0;
 }
 
 /* nw4r::ef::Effect virtual getter: returns this effect's boolean flag at +0x68
-   (paired with fn_8029EF48/fn_8029EF54, which set and clear it). */
+   (paired with fn_8029EF48/clearEffectFlag68, which set and clear it). */
 int fn_8029EF60(void *effect) {
     return *(unsigned char *)((char *)effect + 0x68);
 }
