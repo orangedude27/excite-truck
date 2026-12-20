@@ -519,13 +519,13 @@ done:
 
 #pragma push
 #pragma scheduling invalid_target
-s32 initForceFeedbackOptionItem(void *item, s32 index) {
+/* Initialize the "force_feedback" options-menu item: store its option handle and page id, then load the option's boolean value. */ s32 initForceFeedbackOptionItem(void *settingItem, s32 optionIndex) {
     /* Initialize this options-menu item for the "force_feedback" setting: store the
        handle at +0x24 and page id (index*2) at +0x20, then load the option's boolean
        value into +0x28. */
-    *(s32 *)((u8 *)item + 0x24) = index;
-    *(s32 *)((u8 *)item + 0x20) = index * 2;
-    return LoadBoolOptionValue(index + 8, forceFeedbackOptionKey, (u8 *)item + 0x28, (u8 *)item);
+    *(s32 *)((u8 *)settingItem + 0x24) = optionIndex;
+    *(s32 *)((u8 *)settingItem + 0x20) = optionIndex * 2;
+    return LoadBoolOptionValue(optionIndex + 8, forceFeedbackOptionKey, (u8 *)settingItem + 0x28, (u8 *)settingItem);
 }
 #pragma pop
 extern s32 setBoolOption(s32, const u8 *, u8, s32);
