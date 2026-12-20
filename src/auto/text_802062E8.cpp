@@ -254,7 +254,7 @@ extern "C" void fn_80206514(void) {
 extern "C" void fn_8020654C(void) {
 }
 
-extern "C" void setSoundManagerFlag8C(unsigned int value) {
+/* Stores value into the +0x8C field of the global sound manager (via fn_80207C74). */ extern "C" void setSoundManagerFlag8C(unsigned int value) {
     /* Set the sound manager's field at +0x8C to value. */
     extern int gSoundManager; extern void* fn_80207C74(int, unsigned int);
     fn_80207C74(gSoundManager, value);
