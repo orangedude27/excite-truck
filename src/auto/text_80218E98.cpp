@@ -9989,8 +9989,8 @@ extern "C" void fn_8022961C(void) {
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
 extern "C" u32 fn_80229620(void) { return 1; }
 
+/* Base widget press hook (vtable slot 0x3C, counterpart of releaseWidgetPress): raise the widget's busy flag at +0x254, then run its update virtual (slot 0x84). */
 extern "C" void widgetPressMarkBusyAndUpdate(void *widget) {
-    /* Mark the widget busy (+0x254) and run its virtual update (vtable slot +0x84). */
     *(u8 *)((u8 *)widget + 0x254) = 1;
     ((VfObj *)widget)->vf31();
 }
