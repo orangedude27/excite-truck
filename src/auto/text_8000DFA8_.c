@@ -2004,7 +2004,7 @@ void fn_80011A5C(s32 arg0)
     return gScreenLayoutBox[1];
 }
 
-f32 getScreenLayoutBoxRight(void) {
+/* Return the right edge of the whole-screen layout box gScreenLayoutBox (top, left, right, bottom). */ f32 getScreenLayoutBoxRight(void) {
     /* Right edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
     return gScreenLayoutBox[2];
 }
