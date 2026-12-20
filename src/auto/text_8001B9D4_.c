@@ -1251,7 +1251,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
     }
     return 0;
 }
-u32 packEntryRef(u32 entryIndex, u32 valueIndex, u32 flag) {
+/* Packs an EntryRef (entry index in bits 0-7, value index in bits 8-15, flag in bits 16-23) into one word; splitEntryRefWord decodes it. */ u32 packEntryRef(u32 entryIndex, u32 valueIndex, u32 flag) {
     /* Pack an EntryRef (entry index, value index, flag) into the low three bytes
        of one word; splitEntryRefWord decodes it. */
     u32 packed = entryIndex | (flag << 16);
