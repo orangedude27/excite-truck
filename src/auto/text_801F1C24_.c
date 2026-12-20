@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_801F2570(int);
+extern void drawModelInstanceTreeUnrolled(int);
 
 struct BillboardIndices { unsigned short a[6]; };
 extern void *DrawList_getCurrentMatrix(void);
@@ -443,15 +443,15 @@ void drawModelInstanceTree(void *arg0, void *root) {
     buildCameraBasis(&basis[0]);
     applyViewBasisToRenderState(&basis[0]);
     if (root != 0) {
-        fn_801F2570(*(int *)((char *)root + 4));
+        drawModelInstanceTreeUnrolled(*(int *)((char *)root + 4));
         DrawModelInstance(*(int *)((char *)*(void **)root + 4));
-        fn_801F2570(*(int *)((char *)root + 8));
+        drawModelInstanceTreeUnrolled(*(int *)((char *)root + 8));
     }
 }
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_801F2570(int node) {
+void drawModelInstanceTreeUnrolled(int node) {
     void *nL;
     void *nR;
     void *nLL;
@@ -517,7 +517,7 @@ void fn_801F2570(int node) {
     /* In-order walk of the model-instance tree rooted at `node`, unrolled five
      * levels deep: for each node recurse into its left child (+4), hide the
      * node's model instance (DrawModelInstance), then recurse into its right child
-     * (+8); beyond five levels the walk restarts via fn_801F2570. Local names
+     * (+8); beyond five levels the walk restarts via drawModelInstanceTreeUnrolled. Local names
      * nL/nR/nLL/... encode the left/right path from this root. */
     if ((void *)node != 0) {
         nL = *(void **)((char *)(void *)node + 4);
@@ -530,16 +530,16 @@ void fn_801F2570(int node) {
                     if (nLLLL != 0) {
                         nLLLLL = *(void **)((char *)nLLLL + 4);
                         if (nLLLLL != 0) {
-                            fn_801F2570(*(int *)((char *)nLLLLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLLLL) + 4));
-                            fn_801F2570(*(int *)((char *)nLLLLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLLLL) + 4));
                         nLLLLR = *(void **)((char *)nLLLL + 8);
                         if (nLLLLR != 0) {
-                            fn_801F2570(*(int *)((char *)nLLLLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLLLR) + 4));
-                            fn_801F2570(*(int *)((char *)nLLLLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nLLL) + 4));
@@ -547,16 +547,16 @@ void fn_801F2570(int node) {
                     if (nLLLR != 0) {
                         nLLLRL = *(void **)((char *)nLLLR + 4);
                         if (nLLLRL != 0) {
-                            fn_801F2570(*(int *)((char *)nLLLRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLLRL) + 4));
-                            fn_801F2570(*(int *)((char *)nLLLRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLLLR) + 4));
                         nLLLRR = *(void **)((char *)nLLLR + 8);
                         if (nLLLRR != 0) {
-                            fn_801F2570(*(int *)((char *)nLLLRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLLRR) + 4));
-                            fn_801F2570(*(int *)((char *)nLLLRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLLRR + 8));
                         }
                     }
                 }
@@ -567,16 +567,16 @@ void fn_801F2570(int node) {
                     if (nLLRL != 0) {
                         nLLRLL = *(void **)((char *)nLLRL + 4);
                         if (nLLRLL != 0) {
-                            fn_801F2570(*(int *)((char *)nLLRLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLRLL) + 4));
-                            fn_801F2570(*(int *)((char *)nLLRLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLLRL) + 4));
                         nLLRLR = *(void **)((char *)nLLRL + 8);
                         if (nLLRLR != 0) {
-                            fn_801F2570(*(int *)((char *)nLLRLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLRLR) + 4));
-                            fn_801F2570(*(int *)((char *)nLLRLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nLLR) + 4));
@@ -584,16 +584,16 @@ void fn_801F2570(int node) {
                     if (nLLRR != 0) {
                         nLLRRL = *(void **)((char *)nLLRR + 4);
                         if (nLLRRL != 0) {
-                            fn_801F2570(*(int *)((char *)nLLRRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLRRL) + 4));
-                            fn_801F2570(*(int *)((char *)nLLRRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLLRR) + 4));
                         nLLRRR = *(void **)((char *)nLLRR + 8);
                         if (nLLRRR != 0) {
-                            fn_801F2570(*(int *)((char *)nLLRRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLLRRR) + 4));
-                            fn_801F2570(*(int *)((char *)nLLRRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLLRRR + 8));
                         }
                     }
                 }
@@ -607,16 +607,16 @@ void fn_801F2570(int node) {
                     if (nLRLL != 0) {
                         nLRLLL = *(void **)((char *)nLRLL + 4);
                         if (nLRLLL != 0) {
-                            fn_801F2570(*(int *)((char *)nLRLLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRLLL) + 4));
-                            fn_801F2570(*(int *)((char *)nLRLLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLRLL) + 4));
                         nLRLLR = *(void **)((char *)nLRLL + 8);
                         if (nLRLLR != 0) {
-                            fn_801F2570(*(int *)((char *)nLRLLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRLLR) + 4));
-                            fn_801F2570(*(int *)((char *)nLRLLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nLRL) + 4));
@@ -624,16 +624,16 @@ void fn_801F2570(int node) {
                     if (nLRLR != 0) {
                         nLRLRL = *(void **)((char *)nLRLR + 4);
                         if (nLRLRL != 0) {
-                            fn_801F2570(*(int *)((char *)nLRLRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRLRL) + 4));
-                            fn_801F2570(*(int *)((char *)nLRLRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLRLR) + 4));
                         nLRLRR = *(void **)((char *)nLRLR + 8);
                         if (nLRLRR != 0) {
-                            fn_801F2570(*(int *)((char *)nLRLRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRLRR) + 4));
-                            fn_801F2570(*(int *)((char *)nLRLRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRLRR + 8));
                         }
                     }
                 }
@@ -644,16 +644,16 @@ void fn_801F2570(int node) {
                     if (nLRRL != 0) {
                         nLRRLL = *(void **)((char *)nLRRL + 4);
                         if (nLRRLL != 0) {
-                            fn_801F2570(*(int *)((char *)nLRRLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRRLL) + 4));
-                            fn_801F2570(*(int *)((char *)nLRRLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLRRL) + 4));
                         nLRRLR = *(void **)((char *)nLRRL + 8);
                         if (nLRRLR != 0) {
-                            fn_801F2570(*(int *)((char *)nLRRLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRRLR) + 4));
-                            fn_801F2570(*(int *)((char *)nLRRLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nLRR) + 4));
@@ -661,16 +661,16 @@ void fn_801F2570(int node) {
                     if (nLRRR != 0) {
                         nLRRRL = *(void **)((char *)nLRRR + 4);
                         if (nLRRRL != 0) {
-                            fn_801F2570(*(int *)((char *)nLRRRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRRRL) + 4));
-                            fn_801F2570(*(int *)((char *)nLRRRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nLRRR) + 4));
                         nLRRRR = *(void **)((char *)nLRRR + 8);
                         if (nLRRRR != 0) {
-                            fn_801F2570(*(int *)((char *)nLRRRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nLRRRR) + 4));
-                            fn_801F2570(*(int *)((char *)nLRRRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nLRRRR + 8));
                         }
                     }
                 }
@@ -687,16 +687,16 @@ void fn_801F2570(int node) {
                     if (nRLLL != 0) {
                         nRLLLL = *(void **)((char *)nRLLL + 4);
                         if (nRLLLL != 0) {
-                            fn_801F2570(*(int *)((char *)nRLLLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLLLL) + 4));
-                            fn_801F2570(*(int *)((char *)nRLLLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRLLL) + 4));
                         nRLLLR = *(void **)((char *)nRLLL + 8);
                         if (nRLLLR != 0) {
-                            fn_801F2570(*(int *)((char *)nRLLLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLLLR) + 4));
-                            fn_801F2570(*(int *)((char *)nRLLLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nRLL) + 4));
@@ -704,16 +704,16 @@ void fn_801F2570(int node) {
                     if (nRLLR != 0) {
                         nRLLRL = *(void **)((char *)nRLLR + 4);
                         if (nRLLRL != 0) {
-                            fn_801F2570(*(int *)((char *)nRLLRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLLRL) + 4));
-                            fn_801F2570(*(int *)((char *)nRLLRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRLLR) + 4));
                         nRLLRR = *(void **)((char *)nRLLR + 8);
                         if (nRLLRR != 0) {
-                            fn_801F2570(*(int *)((char *)nRLLRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLLRR) + 4));
-                            fn_801F2570(*(int *)((char *)nRLLRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLLRR + 8));
                         }
                     }
                 }
@@ -724,16 +724,16 @@ void fn_801F2570(int node) {
                     if (nRLRL != 0) {
                         nRLRLL = *(void **)((char *)nRLRL + 4);
                         if (nRLRLL != 0) {
-                            fn_801F2570(*(int *)((char *)nRLRLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLRLL) + 4));
-                            fn_801F2570(*(int *)((char *)nRLRLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRLRL) + 4));
                         nRLRLR = *(void **)((char *)nRLRL + 8);
                         if (nRLRLR != 0) {
-                            fn_801F2570(*(int *)((char *)nRLRLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLRLR) + 4));
-                            fn_801F2570(*(int *)((char *)nRLRLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nRLR) + 4));
@@ -741,16 +741,16 @@ void fn_801F2570(int node) {
                     if (nRLRR != 0) {
                         nRLRRL = *(void **)((char *)nRLRR + 4);
                         if (nRLRRL != 0) {
-                            fn_801F2570(*(int *)((char *)nRLRRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLRRL) + 4));
-                            fn_801F2570(*(int *)((char *)nRLRRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRLRR) + 4));
                         nRLRRR = *(void **)((char *)nRLRR + 8);
                         if (nRLRRR != 0) {
-                            fn_801F2570(*(int *)((char *)nRLRRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRLRRR) + 4));
-                            fn_801F2570(*(int *)((char *)nRLRRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRLRRR + 8));
                         }
                     }
                 }
@@ -764,16 +764,16 @@ void fn_801F2570(int node) {
                     if (nRRLL != 0) {
                         nRRLLL = *(void **)((char *)nRRLL + 4);
                         if (nRRLLL != 0) {
-                            fn_801F2570(*(int *)((char *)nRRLLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRLLL) + 4));
-                            fn_801F2570(*(int *)((char *)nRRLLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRRLL) + 4));
                         nRRLLR = *(void **)((char *)nRRLL + 8);
                         if (nRRLLR != 0) {
-                            fn_801F2570(*(int *)((char *)nRRLLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRLLR) + 4));
-                            fn_801F2570(*(int *)((char *)nRRLLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nRRL) + 4));
@@ -781,16 +781,16 @@ void fn_801F2570(int node) {
                     if (nRRLR != 0) {
                         nRRLRL = *(void **)((char *)nRRLR + 4);
                         if (nRRLRL != 0) {
-                            fn_801F2570(*(int *)((char *)nRRLRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRLRL) + 4));
-                            fn_801F2570(*(int *)((char *)nRRLRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRRLR) + 4));
                         nRRLRR = *(void **)((char *)nRRLR + 8);
                         if (nRRLRR != 0) {
-                            fn_801F2570(*(int *)((char *)nRRLRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRLRR) + 4));
-                            fn_801F2570(*(int *)((char *)nRRLRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRLRR + 8));
                         }
                     }
                 }
@@ -801,16 +801,16 @@ void fn_801F2570(int node) {
                     if (nRRRL != 0) {
                         nRRRLL = *(void **)((char *)nRRRL + 4);
                         if (nRRRLL != 0) {
-                            fn_801F2570(*(int *)((char *)nRRRLL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRLL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRRLL) + 4));
-                            fn_801F2570(*(int *)((char *)nRRRLL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRLL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRRRL) + 4));
                         nRRRLR = *(void **)((char *)nRRRL + 8);
                         if (nRRRLR != 0) {
-                            fn_801F2570(*(int *)((char *)nRRRLR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRLR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRRLR) + 4));
-                            fn_801F2570(*(int *)((char *)nRRRLR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRLR + 8));
                         }
                     }
                     DrawModelInstance(*(int *)((char *)(*(void **)nRRR) + 4));
@@ -818,16 +818,16 @@ void fn_801F2570(int node) {
                     if (nRRRR != 0) {
                         nRRRRL = *(void **)((char *)nRRRR + 4);
                         if (nRRRRL != 0) {
-                            fn_801F2570(*(int *)((char *)nRRRRL + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRRL + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRRRL) + 4));
-                            fn_801F2570(*(int *)((char *)nRRRRL + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRRL + 8));
                         }
                         DrawModelInstance(*(int *)((char *)(*(void **)nRRRR) + 4));
                         nRRRRR = *(void **)((char *)nRRRR + 8);
                         if (nRRRRR != 0) {
-                            fn_801F2570(*(int *)((char *)nRRRRR + 4));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRRR + 4));
                             DrawModelInstance(*(int *)((char *)(*(void **)nRRRRR) + 4));
-                            fn_801F2570(*(int *)((char *)nRRRRR + 8));
+                            drawModelInstanceTreeUnrolled(*(int *)((char *)nRRRRR + 8));
                         }
                     }
                 }
