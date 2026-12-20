@@ -504,8 +504,8 @@ void fn_801B02E0(void *arg0)
 /* Returns the serialized byte count: 0x21 when the caller's flag says the
  * extra payload follows the flag byte, otherwise just the single flag byte (1).
  * The object pointer is unused. */
-s32 getTransformKeyFieldSize(void *self, u8 *flag) {
-    if (*flag != 0) return 0x21;
+/* Virtual size getter for the transform key field: 0x21 bytes when the payload flag byte is set, else 1. */ s32 getTransformKeyFieldSize(void *self, u8 *flagByte) {
+    if (*flagByte != 0) return 0x21;
     return 1;
 }
 
