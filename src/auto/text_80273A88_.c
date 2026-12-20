@@ -739,9 +739,9 @@ void fn_802749FC(void *arg0, void *arg1)
 }
 #pragma pop
 extern float lbl_80563FA8;
-void updateCameraIdle(void *object) {
+/* Run the shared camera/orientation update with inactive (-1.0f) inputs and 0.0f scale. */ void updateCameraIdle(void *camera) {
     /* Update the object's camera/orientation state with inactive (-1.0f) inputs and 0.0f scale. */
-    fn_80274730(object, lbl_80563FA8, lbl_80563FA8, lbl_80563FA8, lbl_80563FB0);
+    fn_80274730(camera, lbl_80563FA8, lbl_80563FA8, lbl_80563FA8, lbl_80563FB0);
 }
 
 /* Clamp the object's position to a max radius from a reference point, then update its camera/orientation state. */
