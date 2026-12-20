@@ -794,7 +794,7 @@ extern "C" float fn_801013E4(void* player) {
 }
 
 /* Return whether the WSD player is prepared (byte flag at +0x1E). */
-extern "C" int fn_80101400(void* player) {
+extern "C" int isWsdPlayerPrepared(void* player) {
     return *((unsigned char*)player + 0x1E) != 0;
 }
 
