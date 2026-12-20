@@ -465,9 +465,7 @@ extern "C" void resetRaceSubsystems(void) {
 
 s32 getTrackCount(void) {
     /* Return the active object count from the global object-pool descriptor (the word at +0x04). */
-    #define sObjectPool sCarSnapshotPool
-    return ((s32 *)sObjectPool)[1];
-    #undef sObjectPool
+    return ((s32 *)sCarSnapshotPool)[1];
 }
 
 #pragma dont_inline on
