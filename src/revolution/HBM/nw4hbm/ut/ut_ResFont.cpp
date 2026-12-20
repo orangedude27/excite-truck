@@ -100,6 +100,9 @@ void* ResFont::RemoveResource() {
     return resource;
 }
 
+/* Walk the packed font's block table: validate each block header, resolve its
+ * offsets against the file header, and return the FontInformation block
+ * (NULL on an unknown block kind); retags the file MAGIC_FONT_UNPACKED. */
 FontInformation* ResFont::Rebuild(BinaryFileHeader* fileHeader) {
     BinaryBlockHeader* blockHeader;
     FontInformation* info;
