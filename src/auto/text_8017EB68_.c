@@ -243,7 +243,7 @@ extern s32 RjoyGetControllerType(s32);
 extern const char lbl_80331E28[];
 extern const char lbl_80332280[];
 extern f32 gSteerRampGain;
-extern f32 lbl_80561C54;
+extern f32 gSteerRampBase;
 extern f32 lbl_80561C5C;
 extern f32 lbl_80561C60;
 extern f32 lbl_80561C64;
@@ -421,7 +421,7 @@ void updateDriverControls(f32 dt) {
 #define K_ONE             gConstOne  /* 1.0f */
 #define K_ZERO            gConstZero  /* 0.0f */
 #define K_RAMP_GAIN       gSteerRampGain  /* 1.9f: extra steering ramp on top of the base */
-#define K_RAMP_BASE       lbl_80561C54  /* 2.5f: steering ramp, times steer_speed */
+#define K_RAMP_BASE       gSteerRampBase  /* 2.5f: steering ramp, times steer_speed */
 #define K_MINUS_ONE       lbl_80561C58  /* -1.0f */
 #define K_RELEASE_RATE    lbl_80561C5C  /* 1.5f: pedal release, and raw digital steering */
 #define K_STEER_SMOOTH    lbl_80561C60  /* 0.4f: steering smoothing weight / look dead spot */
@@ -1074,7 +1074,7 @@ void physDriverUpdate(f32 dt) {
         k68 = lbl_80561C68;
         k64 = lbl_80561C64;
         k5C = lbl_80561C5C;
-        k54 = lbl_80561C54;
+        k54 = gSteerRampBase;
         k50 = gSteerRampGain;
         one = gConstOne;
         minusOne = lbl_80561C58;
