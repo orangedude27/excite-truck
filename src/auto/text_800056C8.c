@@ -1931,7 +1931,8 @@ void *getOverlayClassName(void) {
     return object;
 }
 
-/* Virtual method of the intro/arena-intro overlay UI class family (grouped with getArenaIntroOverlayClassName/getIntroOverlayName/destroyResultsOverlay): reports a constant enabled value (1). */
+/* ArenaIntroOverlay vtable slot 0x28 (ownsScreen): the arena intro overlay is always
+ * full-screen, so it reports the state byte 1 unconditionally. */
 u32 arenaIntroOverlayOwnsScreen(void) { return 1; }
 
 extern u8 sArenaIntroOverlayName[];
