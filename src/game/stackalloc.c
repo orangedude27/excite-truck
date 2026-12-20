@@ -861,37 +861,27 @@ void StackAlloc_applyCurrent(void *record) {
     }
     alloc->status = entry->status;
 }
-void fn_802DABA4(const float *arg0)
-{
-  float sp[12];
-  float a0 = arg0[0];
-  float s1 = 10.0f;
-  float a1 = arg0[1];
-  float s2 = -10.0f;
-  float a3 = arg0[3];
-  float a4 = arg0[4];
-  float a2 = arg0[2];
-  float a5 = arg0[5];
-  float p1 = a1 * 10.0f;
-  float p0 = a0 * 10.0f;
-  float p2 = a2 * s1;
-  float p3;
-  float p4 = a1 * (-10.0f);
-  float p5 = a2 * (-10.0f);
-  float p6 = a3 * 10.0f;
-  float p7 = a4 * 10.0f;
-  float p8 = a5 * 10.0f;
-  float p9;
-  float p10;
-  float p11 = (-10.0f) * a5;
-  sp[0] = p0; sp[1] = p1; sp[2] = p2;
-  sp[3] = s2 * a0; sp[4] = p4; sp[5] = p5;
-  sp[6] = p6; sp[7] = p7; sp[8] = p8;
-  sp[11] = p11; sp[9] = a3 * (-10.0f); sp[10] = a4 * (-10.0f);
-  StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4 & 0xFFFFFFFFFFFFFFFF));
+void fn_802DABA4(const float *arg0_in) {
+  const float * arg0;
+    float sp[12];
+  arg0 = arg0_in;
+  arg0_in = 0;
+    sp[0] = arg0[0] * 10.0f;
+    sp[1] = arg0[1] * 10.0f;
+    sp[2] = arg0[2] * 10.0f;
+    sp[3] = arg0[0] * -10.0f;
+    sp[4] = arg0[1] * -10.0f;
+    sp[5] = arg0[2] * -10.0f;
+    sp[6] = arg0[3] * 10.0f;
+    sp[7] = arg0[4] * 10.0f;
+    sp[8] = arg0[5] * 10.0f;
+    sp[9] = arg0[3] * -10.0f;
+    sp[10] = arg0[4] * -10.0f;
+    sp[11] = arg0[5] * -10.0f;
+    StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4));
 }
 
-/* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized by setting its initialized flag to 1. */ void fn_802DAC54(void) {
+/* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized by setting its initialized flag to 1. */ void BoneHandleAlloc_markInitialized(void) {
     /* Mark the BoneHandleAlloc stack allocator as initialized. */
     ((struct StackAlloc *)boneHandleAlloc)->initialized = 1;
 }

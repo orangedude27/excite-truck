@@ -3,7 +3,7 @@
 
 #include <types.h>
 extern char lbl_80488228[];
-extern void fn_802DAC54(void);
+extern void BoneHandleAlloc_markInitialized(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern u8 gModelInstanceVTable[];
@@ -149,7 +149,7 @@ void submitObjectModelInstance(void *object) {
     if (*(s32 *)((char *)object + 0x78) == 0) {
         partKey = 0;
     } else {
-        fn_802DAC54();
+        BoneHandleAlloc_markInitialized();
         keyParams[0] = *(s32 *)((char *)object + 0x78);
         keyParams[1] = -0x100;
         partKey = fn_802C7A40(1, lbl_80488228, 0x50, 1, keyParams, 2);
@@ -228,7 +228,7 @@ float PSVECDotProduct(float *, float *, float);
 extern void *DrawList_getCurrentMatrix(void);
 extern float PSVECDotProduct(float *, float *, float);
 extern void copyTransformFields();
-extern void fn_802DAC54(void);
+extern void BoneHandleAlloc_markInitialized(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern void MRModel_ReleaseModel(s32);
