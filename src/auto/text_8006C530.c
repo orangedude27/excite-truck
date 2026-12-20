@@ -3266,7 +3266,7 @@ void gki_buffer_init(void)
 }
 
 /* Initialize a GKI buffer queue (GKI_init_q): clear the first/last buffer pointers at +0/+4 and the buffer count at +8. */
-void fn_8006D4C4(void *queue) {
+void GKI_init_qAlt(void *queue) {
     ((s32 *)queue)[1] = 0;
     ((s32 *)queue)[0] = 0;
     ((u16 *)queue)[4] = 0;
@@ -4920,9 +4920,9 @@ void UUSB_Register(tUUSB *uusb) {
     c[0x11] = 0x82;
     c[0x12] = 0x81;
     c[0x13] = 0;
-    fn_8006D4C4(c + 0x2C);
+    GKI_init_qAlt(c + 0x2C);
     c[0x38] = 0;
-    fn_8006D4C4(c + 0x3C);
+    GKI_init_qAlt(c + 0x3C);
     c[0x48] = 0;
     pool0 = GKI_create_pool(0x294, 0x2D, 1, 0);
     c[0x1C] = pool0;
@@ -25361,7 +25361,7 @@ void *rfc_alloc_multiplexer_channel(u8 *addr, s8 is_initiator) {
         if (mcb_base[0x408] == 0) {
             memset(channel, 0, 0x78);
             memcpy(channel + 0x62, addr, 6);
-            fn_8006D4C4(channel + 0x18);
+            GKI_init_qAlt(channel + 0x18);
             channel[0x6D] = is_initiator;
             if (lbl_803C4828[0x414] >= 4) bteLogMsg1(0x90003, lbl_80319EC0, 0x3C);
             *(void **)(channel + 0x10) = channel;
