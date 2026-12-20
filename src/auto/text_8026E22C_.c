@@ -133,9 +133,9 @@ void buildLookAtMatrixCore(f32* arg0, f32* __restrict arg1, f32* __restrict arg2
     matrix[6] = z[0]; matrix[7] = z[1]; matrix[8] = z[2];
 }
 
-void buildLookAtMatrix(f32* from, f32* to, f32* obj, f32* up) {
+/* Build a look-at orientation matrix inside the object at offset +0x58 (22 floats in), pointing from eye to target with the given up vector. */ void buildLookAtMatrix(f32* eye, f32* target, f32* matrixBase, f32* up) {
     /* Build the look-at orientation matrix at obj+0x58 (22 floats in), pointing from `from` to `to` with `up`. */
-    buildLookAtMatrixCore(obj + 22, from, to, up);
+    buildLookAtMatrixCore(matrixBase + 22, eye, target, up);
 }
 
 #pragma scheduling on
