@@ -10563,7 +10563,7 @@ extern "C" void fn_80229F1C(void *widget) {
 
 // Deactivate a UI widget: clear its active flag (+0x18), and if it is still live
 // (+0x1A) mark it dirty (+0x234) so the screen redraws it.
-extern "C" void deactivateUiWidget2(void *widget) {
+/* Deactivate a UI widget: clear its active flag (+0x18); if it was live (+0x1A), mark it dirty (+0x234) for redraw. */ extern "C" void deactivateUiWidget2(void *widget) {
     *(u8 *)((u8 *)widget + 0x18) = 0;
     if ((s32)*(u8 *)((u8 *)widget + 0x1A) != 0) {
         *(u8 *)((u8 *)widget + 0x234) = 1;
