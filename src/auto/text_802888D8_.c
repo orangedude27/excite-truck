@@ -145,10 +145,10 @@ void fn_80288A40(int source, int target) {
     fn_8028E584(*(int *)((char *)sMiscSmokeMgr + 4), source, target);
 }
 
-void spawnMiscEffect(int effectArg, int paramArg) {
+/* Spawns an effect through the global misc/smoke effect manager's primary handle, forwarding the caller's two values to the common effect creator. */ void spawnMiscEffect(int emitter, int param) {
     /* Spawn an effect through the global effect manager's primary handle,
      * forwarding the two caller values to the common effect creator. */
-    fn_8028E584(*(int *)sMiscSmokeMgr, effectArg, paramArg);
+    fn_8028E584(*(int *)sMiscSmokeMgr, emitter, param);
 }
 
 /* No-op physics helper: called with an object and an output vector pointer, would
