@@ -88,10 +88,10 @@ void fn_801D049C(void) {
 }
   
 /* Return surface record `index` from the 8-entry table, clamping out-of-range indices to 0. */
-SurfRec *surfaceRecAt(int index) {
-    if (index < 0 || index >= 8)
-        index = 0;
-    return &((SurfRec *)sSurfaceRecTable)[index];
+/* Return surface record `recIndex` from the 8-entry table, clamping out-of-range indices to 0. */ SurfRec *surfaceRecAt(int recIndex) {
+    if (recIndex < 0 || recIndex >= 8)
+        recIndex = 0;
+    return &((SurfRec *)sSurfaceRecTable)[recIndex];
 }
   
 #pragma push
