@@ -140,7 +140,7 @@ s32 allPlayersPassGate(void) {
 
 #pragma cplusplus on
 extern "C" void isClosureOverlayDone(void) {
-    /* Tail-call slot 0x38 of the vtable of the interface object held at +0x58 of the global gOverlayManager. */
+    /* Tail-call slot 0x38 (isDone) of the vtable of the closure overlay interface held at +0x58 of the overlay manager global. */
     struct TargetIface {
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
         virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
