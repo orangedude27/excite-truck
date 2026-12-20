@@ -171,7 +171,7 @@ extern void destroyUiAnimeNode(void *);
 #undef sUiAnimeTail
 }
 
-void setUiAnimeDirectionFlag(void) {
+/* Set the +0x21 direction flag on the current uiAnime tail node. */ void setUiAnimeDirectionFlag(void) {
     /* Set the +0x21 direction flag on the current uiAnime tail node. */
 #define sUiAnimeTail uiAnimeQueueTail
     sUiAnimeTail[0x21] = 1;
