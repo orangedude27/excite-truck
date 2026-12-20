@@ -3268,7 +3268,7 @@ extern int fn_80128668(void);
     return object;
 }
 
-void resetLevelSelectMenu(void *menu) {
+/* Reset the challenge level-select menu (struct LevelSelectMenu): nothing confirmed/done, no popup shown, selection defaulted to the first entry. */ void resetLevelSelectMenu(void *menu) {
     /* Reset the challenge level-select menu: nothing confirmed/done, no popup
      * shown, and selection defaulted to the first entry. */
     *(int *)((char *)menu + 8) = 1;
