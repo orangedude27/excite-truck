@@ -71,7 +71,7 @@ void fn_801E3640(const float *arg0, float *arg1)
 /* Halve the red, green and blue bytes of a packed 0xAARRGGBB colour, passing the alpha byte through. */
 #pragma push
 #pragma dont_inline on
-int fn_801E36F0(int color) {
+int dimColorRGB(int color) {
     return (((unsigned int)color >> 1) & 0x7F7F7F) | ((unsigned int)color & 0xFF000000);
 }
 #pragma pop
@@ -263,7 +263,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     extern float lbl_80562D0C;
     extern float lbl_80562D10;
     extern float PSVECMag(float *);
-    extern int fn_801E36F0(int);
+    extern int dimColorRGB(int);
     extern unsigned short lbl_802F99E8[];
     extern void DrawList_ResetAndBeginMode2(int);
     extern void DrawList_SubmitTriangles(void *, int, void *, int);
@@ -317,7 +317,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     pts[4].x = vec[6] + vec[3] * lbl_80562CF8;
     pts[4].y = vec[7] + vec[4] * lbl_80562CF8;
     pts[4].z = vec[8] + vec[5] * lbl_80562CF8;
-    result = fn_801E36F0(arg2);
+    result = dimColorRGB(arg2);
     p = pts;
     for (i = 0; i < 5; i++, p++) {
         register float ax = ((float *)arg0)[0];
