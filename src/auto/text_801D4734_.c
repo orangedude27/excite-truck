@@ -3152,7 +3152,7 @@ extern "C" void freeRingAllocBlock(int);
     return obj;
 }
 
-/* One "PhysPath_ASE" action-sequence element (its name table is lbl_80338928 and
+/* One "PhysPath_ASE" action-sequence element (its name table is kPhysPathASENameTable and
  * its vtable lbl_80338CB0): PhysPathAse_initFromTable reads its parameters out of the
  * action-sequence value table, PhysPathAse_resolveLink resolves its two names to the object
  * it drives, startPhysPathCue starts it and updatePhysPathAse fires the target once its
@@ -3272,10 +3272,10 @@ copy_object_done:
 }
 #pragma cplusplus reset
 #pragma pop
-extern char lbl_80338928[];
+extern char kPhysPathASENameTable[];
 /* Return the effect-name table ("PhysPath_ASE", "camera_shake", "track_effect", ...). */
 void *getPhysPathASENameTable(void) {
-    return lbl_80338928;
+    return kPhysPathASENameTable;
 }
 
 int fn_801D8154(void *effect) {
