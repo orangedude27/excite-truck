@@ -113,6 +113,10 @@ struct TruckDraw {
     }
 };
 
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void* fn_80019C68(int arg0) {
  struct Res {
   virtual void *get(void*);
@@ -135,9 +139,19 @@ extern "C" void* fn_80019C68(int arg0) {
  char *p;
  void *resource,*node;
  union { unsigned long long bits; float f[2]; } xy;
+ float v[2];
  initDirectionRing();
  if(lbl_8055D5B8==0) {
- lbl_8055D5B4=new(*(HeapName*)&base[arg0-arg0]) TrackMarker;
+ alloc=(char*)operatorNew(0x18,base);
+ if(alloc) {
+ *(int*)alloc=(int)ArtSetGet(lbl_802FD6CC);
+ findDecalTrackCrossing(alloc+8,v);
+ { float x=v[0]; v[0]=v[1]; v[1]=-x; }
+ *(int*)(alloc+4)=0;
+ *(float*)(alloc+16)=0.0f;
+ { float a=v[0]; *(float*)(alloc+20)=(float)atan2Thunk(v[1],a); }
+ }
+ lbl_8055D5B4=alloc;
  ++lbl_8055D5B8;
  } else ++lbl_8055D5B8;
  alloc=base+12;
@@ -167,7 +181,13 @@ extern "C" void* fn_80019C68(int arg0) {
  *(int*)(p+12)=(int)RegisterTextureByName(base+100,0);
  *(int*)(p+8)=(int)RegisterTextureByName(base+112,0);
  DrawList_beginFrame(); bakeTrackMarkerTexture(p); DrawList_shutdown();
- *(TruckDraw**)(p+16)=new(base+128) TruckDraw;
+ alloc=(char*)operatorNew(0x4c,base+128);
+ if(alloc) {
+ *(int*)alloc=(int)ArtSetGet(lbl_802FD6C0);
+ memset(alloc+4,0,0x40);
+ *(int*)(alloc+68)=0; *(int*)(alloc+72)=-1;
+ }
+ *(char**)(p+16)=alloc;
  *(int*)(p+20)=(int)RegisterTextureByName(base+140,0);
  *(int*)(p+24)=(int)RegisterTextureByName(base+152,0);
  *(int*)(p+68)=arg0;
