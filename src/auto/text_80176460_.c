@@ -16,7 +16,7 @@ extern void fn_80178DD0(void);
 extern void initDriverSystem(void);
 extern void fn_801AE5A8(void);
 extern void registerWorldEventDebugDrawHandler(void);
-extern void fn_801D0BE4(void);
+extern void resetEntryRegistry(void);
 extern void fn_80177790(void);
 extern void *sRequestedPhysicsMode;
 extern void __AXDSPInitCallback_801769E0(void);
@@ -228,7 +228,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   initDriverSystem();
   fn_801AE5A8();
   registerWorldEventDebugDrawHandler();
-  fn_801D0BE4();
+  resetEntryRegistry();
   fn_80177790();
 }
 /* Shuts down the physics module: unregisters its update callback, clears state, runs subsystem shutdown steps, frees the physics heap/work buffers, resets scene timing, and marks the module inactive. */
