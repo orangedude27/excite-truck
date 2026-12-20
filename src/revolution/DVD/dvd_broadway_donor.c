@@ -997,7 +997,7 @@ u32 DVDLowGetCoverReg(void) {
     return true;
 }
 
-u32 DVDLowGetImmBufferReg(void) {
+/* Return the immediate register value from the cached drive interface register set. */ u32 DVDLowGetImmBufferReg(void) {
     return diRegValCache.ImmRegVal;
 }
 
