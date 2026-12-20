@@ -1169,7 +1169,7 @@ extern float gFullMusicVolume, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805
 #pragma push
 #pragma processor 750
 /* Position-warp hook of the "logo_mover" animation of the "thankyou.lyt" text
- * (installed by startLogoMover with fn_80232B80): the text drawer (drawTextWithTransform)
+ * (installed by startLogoMover with setTextRenderHook): the text drawer (drawTextWithTransform)
  * runs every glyph position it places through here.  The time since the
  * animation started, less a 1500 ms delay, is turned into a 0..1 progress over
  * the following second, and `remaining` counts that back down from 1 to 0.  The
@@ -1257,7 +1257,7 @@ extern char lbl_803437E0[];
 extern char lbl_80343590[];
 extern s32 lbl_802FA478[5];
 extern float lbl_8055BEF4;
-extern void fn_80232B80(s32);
+extern void setTextRenderHook(s32);
 #pragma push
 #pragma optimization_level 3
 void startLogoMover(void)
@@ -1337,9 +1337,9 @@ void startLogoMover(void)
   sLogoMoverObject = objectPtr;
   { struct W5 { s32 w[5]; }; *(struct W5 *)frame.args = *(struct W5 *)lbl_802FA478; }
   frame.args[1] = (s32) frame.item;
-  fn_80232B80((s32) warpTextPosition);
+  setTextRenderHook((s32) warpTextPosition);
   runDescriptorUiFlow((void *) frame.args, -999, -999, 1);
-  fn_80232B80(0);
+  setTextRenderHook(0);
   sLogoMoverObject = 0;
   frame.object.unk18 = 0;
   frame.object.unk50 = 0;

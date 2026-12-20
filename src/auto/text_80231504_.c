@@ -1045,7 +1045,7 @@ u8 fontDescent(void *font) {
 
 // Selects the text-layout routine and coordinate-transform hook: with a transform
 // callback set, text is rendered directly; otherwise layout records are built.
-void fn_80232B80(s32 coordTransform) {
+void setTextRenderHook(s32 coordTransform) {
     void *layoutFunc = (void *)drawTextWithTransform;
     gTextCoordTransformHook = coordTransform;
     if (coordTransform == 0) {
