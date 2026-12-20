@@ -165,7 +165,7 @@ void assignRaceResultPoints(int context) {
     }
 }
 /* Return the placement state (low 2 bits of byte 0x70) of a race competitor; 0 means still unplaced. */
-int getCompetitorPlacingState(void *entry) {
+/* Return a race competitor's placing state: low 2 bits of its +0x70 byte; 0 means still unplaced. */ int getCompetitorPlacingState(void *entry) {
     return ((Ent78 *)entry)->f70 & 3;
 }
 #pragma dont_inline reset
