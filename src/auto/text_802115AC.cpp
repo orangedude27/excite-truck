@@ -2414,7 +2414,7 @@ extern "C" void showConfirmBox(s32 headingMsg, s32 bodyMsg, s32 param, s32 unuse
     fn_80214FE0(headingMsg, bodyMsg, param, 1);
 }
 
-extern "C" void showConfirmDialog(s32 headingMsg, s32 bodyMsg, s32 flag) {
+/* Confirmation message box: shows heading/body message ids and returns the user's choice flag. */ extern "C" void showConfirmDialog(s32 headingMsg, s32 bodyMsg, s32 flag) {
     /* Show a confirmation message box with the given heading/body message ids. */
     fn_80214FE0(headingMsg, bodyMsg, 0, flag);
 }
