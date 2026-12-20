@@ -1313,8 +1313,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
     s32 tries;
     p = findResourceSetByName(*arg1, arg0);
     if (p == 0) {
-        tries = 0;
-        do {
+        for (tries = 0; tries < 10; ++tries) {
             gLoadRetryFlag = 0;
             p = loadResourceSetByName(arg0);
             if (p != 0) {
@@ -1324,9 +1323,8 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
                 Abend_Log(lbl_8032AB2C, arg0);
                 PumpSystemTasks();
             }
-            if (gLoadRetryFlag != 0 && p == 0) ++tries;
-            else break;
-        } while (tries < 10);
+            if (gLoadRetryFlag == 0 || p != 0) break;
+        }
         if (p == 0) {
             Abend_Log(lbl_8032AB58, arg0);
             platExitProcess(2);
