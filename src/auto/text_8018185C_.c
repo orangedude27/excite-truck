@@ -3125,7 +3125,7 @@ extern "C" void resetCarToDefaultAppearance(void *car) {
     return *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x14);
 }
 
-int fn_8018B084(void *car) {
+int getCarEngineSoundMax(void *car) {
     /* Returns field +0x20 of this car's 0x9C-byte state record in gCarStateRecords,
        indexed by the car's element index at +0x1EC. */
     return *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x20);

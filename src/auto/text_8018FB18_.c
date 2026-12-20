@@ -2017,7 +2017,7 @@ extern char *getSharedDefaultVector(void);
 extern f32 PSVECMag(const void *);
 extern f32 PSVECDotProduct(const void *, const void *);
 extern void *getRaceStateBlock(void);
-extern int fn_8018B084(void *);
+extern int getCarEngineSoundMax(void *);
 extern void fn_80136EA4(int, int);
 extern void fn_8018ADA4(void *, f32);
 extern void fn_8018ADB4(void *, f32);
@@ -2233,7 +2233,7 @@ void fn_80191AB4(void *arg0) {
         var_f29 = gConstFloatOne;
     }
     temp_r3_2 = (*(void ***)((char *)(arg0) + 0x38));
-    (*(s32 (**)(void **, s32))((char *)(*temp_r3_2) + 8))(temp_r3_2, fn_8018B084((*(void **)((char *)(arg0) + 0x34))));
+    (*(s32 (**)(void **, s32))((char *)(*temp_r3_2) + 8))(temp_r3_2, getCarEngineSoundMax((*(void **)((char *)(arg0) + 0x34))));
     fn_80136EA4(defaultProxer, (*(s32 *)((char *)(arg0) + 0x3C)));
     temp_r4_2 = (*(void **)((char *)(arg0) + 0x34));
     temp_r3_3 = (*(void ***)((char *)(arg0) + 0x38));
