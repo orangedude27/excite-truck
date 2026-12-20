@@ -78,7 +78,7 @@ extern char lbl_8055A1E8[];
 extern char lbl_8055A1F0[];
 extern char lbl_8055A1F8[];
 extern char lbl_8055A200[];
-extern void fn_8016B4F0(u8*);
+extern void initModelBEntryElement(u8*);
 extern u8 *releaseModelEntryElement(u8*, s32);
 extern void initModelRecordElement(u8*);
 extern void *releaseModelRecordElement(void*, s32);
@@ -598,7 +598,7 @@ s32 buildCoursePathGraph(s32 unused) {
         bMgr->limit = 0;
     }
     bMgr->cap = 0x24;
-    bMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8), fn_8016B4F0, (void*)releaseModelEntryElement, 0x2c, bMgr->cap);
+    bMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8), initModelBEntryElement, (void*)releaseModelEntryElement, 0x2c, bMgr->cap);
     bMgr->data = bMgr->ptr10;
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;
@@ -729,7 +729,7 @@ s32 buildCoursePathGraph(s32 unused) {
 #pragma pop
 /* Pool-element initializer: clear a newly allocated element's first
  * (in-use/state) byte, matching the clear done by the pool's release callback. */
-void fn_8016B4F0(u8* element) { *element = 0; }
+void initModelBEntryElement(u8* element) { *element = 0; }
 
 /* RealName: unknown (pool element dtor/init helper; clears first byte and optionally frees when flag > 0) */
 /* Clear a model-entry element's first byte and, when shouldFree > 0, release its ring-allocated storage. */ u8 *releaseModelEntryElement(u8 *ptr, s32 shouldFree) {
