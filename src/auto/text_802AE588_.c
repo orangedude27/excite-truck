@@ -256,7 +256,7 @@ void initObjectGridPool(void);
 #pragma scheduling on
 /* Nonzero when the wave-table workspace buffer has been allocated
    (gWaveTableWorkspace holds its base pointer). */
-int isWaveTableWorkspaceReady(void) {
+/* Nonzero when the wave-table workspace base pointer (gWaveTableWorkspace) is allocated. */ int isWaveTableWorkspaceReady(void) {
     return *(int *)gWaveTableWorkspace != 0;
 }
   #pragma dont_inline reset
