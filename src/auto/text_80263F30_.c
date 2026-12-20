@@ -1052,7 +1052,7 @@ void fn_8026557C(void *arg0, float extraDelay) {
     ((ExtraDelayItem *)arg0)->delay = extraDelay;
 }
 
-void fn_80265584(void *obj) {
+void armExtraDelayTimer(void *obj) {
     extern float sCreditsTimer;
     /* Store the shared timer (sCreditsTimer) into this object's timer field at
      * +0x1C, then reload the global from the object's gate field at +0x18. */
