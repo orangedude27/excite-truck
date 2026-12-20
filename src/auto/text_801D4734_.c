@@ -3770,9 +3770,7 @@ extern void removeFromDispatchList(int);
 
 void *getSurfaceChangeASEClassName(void) {
     /* Return the "SurfaceChange_ASE" name string. */
-    #define sSurfaceChangeAseName kSurfaceChangeASEName
-    return sSurfaceChangeAseName;
-    #undef sSurfaceChangeAseName
+    return kSurfaceChangeASEName;
 }
 
 /* One "SurfaceChange_ASE" action: fn_801D8634 builds it from the *_ASE element's
