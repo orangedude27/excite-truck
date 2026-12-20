@@ -4743,9 +4743,9 @@ int homebutton::Controller::isPlayingSoundId(int soundId) const {
     return remoteSpkIsSoundPlaying(m_soundPlayer, m_channel, soundId);
 }
 /* Clear a controller's remote-speaker tone tracking flags (m_soundActive and m_stopTiming). */
-extern "C" void clearRemoteSpkToneFlags(void *arg0) {
-    ((homebutton::Controller *)arg0)->m_soundActive = 0;
-    ((homebutton::Controller *)arg0)->m_stopTiming = 0;
+/* Clear a controller's remote-speaker tone tracking flags (m_soundActive and m_stopTiming). */ extern "C" void clearRemoteSpkToneFlags(void *controller) {
+    ((homebutton::Controller *)controller)->m_soundActive = 0;
+    ((homebutton::Controller *)controller)->m_stopTiming = 0;
 }
 
 extern "C" u8 WPADGetDeviceHandle(s32);
