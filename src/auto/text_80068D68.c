@@ -1158,7 +1158,7 @@ extern char lbl_80315048[];
 extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 btmSecReadTrustedMask(void *);
-extern char lbl_803140E8[];
+extern char sBtaHhCoOpenText[];
 extern char lbl_8031A2C0[];
 extern char lbl_8031A2EC[];
 extern char lbl_803157DC[];
@@ -29539,7 +29539,7 @@ void wudAppCallback(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, 
 #pragma pop
 /* BTA HID-host call-out for an opened connection: emit the "bta_hh_co_open()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_open_cmpl_act. */
 void btaHhCoOpen(void) {
-    debugPrint(lbl_803140E8);
+    debugPrint(sBtaHhCoOpenText);
 }
 
 extern char lbl_803140FC[];

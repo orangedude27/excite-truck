@@ -1158,7 +1158,7 @@ extern char lbl_80315048[];
 extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 btmSecReadTrustedMask(void *);
-extern char lbl_803140E8[];
+extern char sBtaHhCoOpenText[];
 extern char lbl_8031A2C0[];
 extern char lbl_8031A2EC[];
 extern char lbl_803157DC[];
