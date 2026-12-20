@@ -183,7 +183,7 @@ f32 smoothStepSigned(f32 x) {
     return x - sq;
 }
 
-void resetVoiceState(void *voice) {
+/* Reset a voice object's state: set the +0x4A flag and clear the +0x4C flag. */ void resetVoiceState(void *voice) {
     // Set the sound voice's flag at +0x4A and clear the one at +0x4C.
     ((u8 *)voice)[0x4A] = 1;
     ((u8 *)voice)[0x4C] = 0;
