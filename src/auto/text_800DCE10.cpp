@@ -101,7 +101,7 @@ struct SoundEntry60 {
     return self;
 }
 
-extern "C" void installResourceAccessorVtable(void **this_) {
+/* Install the ResourceAccessor vtable pointer (ResourceAccessorVtable) at the start of the object, as nw4hbm::lyt::ArcResourceAccessor's base-class construction helper. */ extern "C" void installResourceAccessorVtable(void **this_) {
     /* Base-class construction helper for nw4hbm::lyt::ArcResourceAccessor: install the ResourceAccessor vtable pointer (ResourceAccessorVtable) at the start of the object. */
     *this_ = (void *)&ResourceAccessorVtable;
 }
