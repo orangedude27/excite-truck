@@ -1481,9 +1481,10 @@ void VISetBlack(BOOL black)
     OSRestoreInterrupts(enabled);
 }
 
-/* Return the current VI retrace count (the SDK's VIGetRetraceCount). */
+extern volatile u32 lbl_8055DBD0;
+/* Returns the current VI retrace count (the SDK's VIGetRetraceCount). */
 s32 getVIRetraceCount(void) {
-    return retraceCount;
+    return lbl_8055DBD0;
 }
 
 static u32 getCurrentHalfLine(void)
