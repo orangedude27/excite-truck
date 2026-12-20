@@ -6964,7 +6964,7 @@ extern void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 extern "C" s32 WENCGetEncodeData(void *infoArg, u32 flag, const s16 *pcmData, s32 samples, void *adpcmArg);
 
 
-extern "C" void* fn_800C64DC(u32 size);
+extern "C" void* allocHomeButtonFxMemory(u32 size);
 
 
 extern "C" void HomeButton_shutdownSound(void*);
@@ -8683,7 +8683,7 @@ extern "C" void AXGetAuxACallback(void *, void *);
 extern "C" void AXFXSetHooks_8009CDB0(void *, void *);
 #include <revolution/AXFX/AXFXReverbHi.h>
 extern "C" void AXRegisterAuxACallback(void *, void *);
-extern "C" void *fn_800C64DC(u32);
+extern "C" void *allocHomeButtonFxMemory(u32);
 extern "C" void fn_800C64E8(u32);
 extern "C" void fn_8009BFBC(void);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DF0, lbl_80560DF4;
