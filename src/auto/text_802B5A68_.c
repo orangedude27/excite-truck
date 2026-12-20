@@ -525,9 +525,10 @@ s32 fn_802B6270(void) {
 #undef objectIndex
 }
 
-/* Snap the debug viewer's selected-object index (debugSelectedObjectIndex) to the sentinel 7,
- * or to 6 ("All Objects") when it is already 7.  (x-7)|(7-x) is zero only when
- * x==7; complementing and >>31 folds that into -1 vs 0, added to 7 below. */
+/* Toggle the debug viewer's selected-object index between the sentinel 7 and
+   6 ("All Objects"): 6 becomes 7, 7 becomes 6, any other value becomes 7.
+   (x-7)|(7-x) is zero only when x==7; complementing and >>31 folds that into
+   -1 vs 0, added to 7 below. */
 void toggleDebugAllObjectsIndex(void) {
     debugSelectedObjectIndex = ((s32) ~((debugSelectedObjectIndex - 7) | (7 - debugSelectedObjectIndex)) >> 31) + 7;
 }
