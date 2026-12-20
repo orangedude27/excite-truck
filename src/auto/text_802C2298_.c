@@ -111,9 +111,7 @@ extern float lbl_80564EA0;
 extern float lbl_80564EA8;
 extern float lbl_80564EA4;
 extern float lbl_80564EAC;
-#pragma scheduling invalid_target
-#pragma use_lmw_stmw off
-#pragma processor 750
+#pragma scheduling 603
 void fn_802C2488(void)
 {
   struct Scratch
