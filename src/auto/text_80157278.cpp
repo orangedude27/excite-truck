@@ -1375,11 +1375,13 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
 extern "C" void fn_801584A4(void* initValue) {
 }
 
-extern "C" void initTrackerArray(void *object) {
-    /* Initialize a collection object: point its items at the inline storage at +0xC, set the count (+0x4) to 0 and its capacity (+0x8) to 0x10. */
-    *(u32 *)((u8 *)object + 0) = (u32)object + 0xC;
-    *(u32 *)((u8 *)object + 8) = 0x10;
-    *(u32 *)((u8 *)object + 4) = 0;
+extern "C" void initTrackerArray(void* array) {
+    /* Initialize a bonus-tracker array: aim its items pointer at the inline
+       storage at +0xC, then set the count to 0 and the capacity to 0x10. */
+    TrackerArray* trackerArray = (TrackerArray*)array;
+    trackerArray->items = trackerArray->inlineItems;
+    trackerArray->capacity = 0x10;
+    trackerArray->count = 0;
 }
 
 extern void lbl_8032F350(void);
