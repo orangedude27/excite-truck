@@ -5616,7 +5616,7 @@ void fn_80155E50(void *event, int value) {
 }
 
 /* Clear the byte flag at offset +4 of the object. */
-void clearByteFlag4(void *object) {
+/* Clears the byte flag at offset +4 of the UI object. */ void clearByteFlag4(void *object) {
     ((u8 *)object)[4] = 0;
 }
 
