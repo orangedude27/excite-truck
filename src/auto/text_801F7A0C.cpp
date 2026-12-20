@@ -3427,9 +3427,9 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
 #pragma dont_inline reset
 /* Push node onto the front of the intrusive singly-linked list whose head pointer is list;
  * each node's next link is stored at offset 0x14. */
-extern "C" void linkNodeAtListHead(void **list, void *node) {
-    *(void **)((u8 *)node + 0x14) = *list;
-    *list = node;
+/* Push node onto the front of the intrusive singly-linked list whose head pointer is list; each node's next link is stored at offset 0x14. */ extern "C" void linkNodeAtListHead(void **headPtr, void *node) {
+    *(void **)((u8 *)node + 0x14) = *headPtr;
+    *headPtr = node;
 }
 
 extern "C" s32 soundPropertyManager;
