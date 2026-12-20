@@ -251,9 +251,9 @@ void fn_8019321C(void *arg0, void *arg1, const void *arg2)
   float stack[8];
   float x = *((const float *) (((const char *) arg2) + 0x18));
   float y = *((const float *) (((const char *) arg2) + 0x20));
-  float magnitude = (((double) x) * x) + (y * y);
-  float length;
+  float magnitude = ((float) (((double) x) * x)) + (y * y);
   float scale;
+  float length;
   float dx;
   float ox;
   double neg;
@@ -635,7 +635,7 @@ void setDriverPendingAction(void *driver) {
 }
 
 extern void *memset(void *, int, unsigned int);
-extern int fn_801769B8(void);
+extern int getActivePhysicsMode(void);
 extern void setAiSkillSpeedEntry();
 extern int getAiSkillSpeedEntry(int);
 extern int isSystemReady(void);
@@ -666,7 +666,7 @@ int __repair_literal;
   sAccumulatedDriverSpeed = 0.0f;
   limit = sCurrentGameTime;
   {
-    int eq = (fn_801769B8() == 2);
+    int eq = (getActivePhysicsMode() == 2);
     lbl_8055E574 = eq;
   }
   memset(p + 8, 0, 0x10);

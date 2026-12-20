@@ -11,7 +11,7 @@ double mslSqrt(float);
 void setupGroundCameraFrame(int, float *, float *);
 extern void *getRaceStateBlock(void);
 extern int getActivePhysicsCommandFlags(void);
-extern int fn_801769B8(void);
+extern int getActivePhysicsMode(void);
 extern int fn_801796B4(void);
 /* Determine a control/result state for a physics command request.
  * Returns 1 by default, 2 when the command flags bit 0x100 is clear, and can
@@ -27,7 +27,7 @@ extern int fn_801796B4(void);
     physicsCommandFlags = *((int *)getRaceStateBlock() + 1);
     mode = 1;
     if (physicsCommandFlags & 0x100) {
-        activeMode = fn_801769B8();
+        activeMode = getActivePhysicsMode();
         isIdleMode = (activeMode == 0);
         switch (startType) {
         case 0x51:
@@ -238,11 +238,13 @@ void PSVECCrossProduct(float *, float *, float *);
 void PSVECNormalize(float *, float *);
 #pragma push
 #pragma scheduling 603
-void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
+void fn_801B7BA8(float *arg0_in, float *arg1, float *arg2) {
+  float * arg0;
     float a[3];
     float b[3];
     float c[3];
     float v, w, u, z, y, x;
+  arg0 = arg0_in;
 
     y = arg1[1];
     u = arg2[0];
@@ -272,6 +274,7 @@ void fn_801B7BA8(float *, float *, float *);
 extern float lbl_80562710, lbl_80562724, lbl_80562728, lbl_8056272C;
 #pragma push
 #pragma processor 750
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 #pragma ppc_psq_save off
 void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
@@ -326,23 +329,23 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   p0x = a + (arg2[0] * -0.5f);
   p0z = b + (arg2[1] * -0.5f);
   xf.p.x = a;
-  xf.p.y = lbl_80562708;
+  xf.p.y = 0.0f;
   xf.p.z = b;
-  normal[0] = lbl_80562708;
+  normal[0] = 0.0f;
   normal[1] = 1.0f;
-  normal[2] = lbl_80562708;
+  normal[2] = 0.0f;
   d.x = d.y;
   d.y = z;
   pts[0] = p0x;
-  pts[1] = lbl_80562708;
+  pts[1] = 0.0f;
   pts[2] = p0z;
   pts[3] = p1x;
-  pts[4] = lbl_80562708;
+  pts[4] = 0.0f;
   pts[5] = p1z;
   v.x = p1x + (d.x * -1.0f);
   v.y = p1z + (d.y * -1.0f);
   pts[6] = v.x;
-  pts[7] = lbl_80562708;
+  pts[7] = 0.0f;
   pts[8] = v.y;
   ((void (*)(void *)) invalidateIndex)(((char *) arg0) + 0x40);
   failed = 0;

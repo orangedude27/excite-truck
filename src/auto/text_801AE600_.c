@@ -712,7 +712,7 @@ extern void freeNewArrayBlock(void *);
         index++;
     }
 }
-extern int fn_801769B8(void);
+extern int getActivePhysicsMode(void);
 extern void initMissingRaceResults(void);
 extern void markRaceResultsWithActiveCar(void);
 extern void fn_801AFAB0(void);
@@ -738,7 +738,7 @@ void fn_801AF6FC(void)
   register int *sorted;
   register int finalIndex;
   register int *finalSorted;
-  mode = fn_801769B8();
+  mode = getActivePhysicsMode();
   notTwo = ((unsigned int) ((2 - mode) | (mode - 2))) >> 31;
   if (notTwo == 0)
   {

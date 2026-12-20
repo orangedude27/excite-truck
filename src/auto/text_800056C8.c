@@ -17,7 +17,7 @@ extern void activateDashSoundSlot(void);
 extern void fn_8027AA48(void);
 extern void updateUiAnimationClock(s32);
 extern void sendPlayerToArenaMaster(void *);
-extern s32 fn_801769B8(void);
+extern s32 getActivePhysicsMode(void);
 extern s32 queuePlayerGameOverride(s32, s32);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -2079,10 +2079,10 @@ extern u8 sInterludeOverlayName[];
 }
 
 extern int __cntlzw(unsigned int);
-/* Normalize the active physics command's mode word (fn_801769B8) to a 0/1 boolean via two count-leading-zeros, cache it in this overlay's flag byte at +4 (read by fn_80007C64), and clear byte +5. */ void refreshPhysicsModeFlag(void *overlay) {
-    /* Normalize the mode query fn_801769B8 to a 0/1 boolean (two count-leading-
+/* Normalize the active physics command's mode word (getActivePhysicsMode) to a 0/1 boolean via two count-leading-zeros, cache it in this overlay's flag byte at +4 (read by fn_80007C64), and clear byte +5. */ void refreshPhysicsModeFlag(void *overlay) {
+    /* Normalize the mode query getActivePhysicsMode to a 0/1 boolean (two count-leading-
      * zeros) into this overlay object's flag byte at +4, and clear byte +5. */
-    s32 modeWord = fn_801769B8();
+    s32 modeWord = getActivePhysicsMode();
     s32 isNonZero = (u32)__cntlzw(modeWord) >> 5;
     isNonZero = (u32)__cntlzw(isNonZero) >> 5;
     ((s8 *)overlay)[4] = (s8)isNonZero;

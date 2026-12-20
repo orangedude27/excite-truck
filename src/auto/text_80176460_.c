@@ -174,12 +174,12 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
 {
   s32 v0 = arg2[0];
   s32 p2 = ((s32 *) arg0)[2];
-  unsigned short p0 = ((s32 *) arg0)[0 & 0xFFFFFFFF];
-  int p1 = ((s32 *) arg0)[1];
+  unsigned char p1 = ((s32 *) arg0)[1];
   s32 p3 = ((s32 *) arg0)[3];
   volatile short p4 = ((s32 *) arg0)[4] & 0xFFu;
   u8 *base = (u8 *) (&sActivePhysicsCommand);
   u32 *f = (u32 *) (base + 0x18);
+  unsigned short p0 = ((s32 *) arg0)[0 & 0xFFFFFFFF];
   u32 one = 1;
   long long zero = 0;
   u32 *blk;
@@ -215,7 +215,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   memset(((u8 *) ((u32 *) (base + 0xC))) + 8, 0, 1);
   blk[0] = 0;
   blk[1] = 0x2800;
-  if ((p4 & 1) == 0)
+  if (!(p4 & 1))
   {
     blk[1] |= 0x400;
   }
@@ -409,7 +409,7 @@ extern u8 sActivePhysicsCommand[12];
     return ((PhysicsCommand*)sActivePhysicsCommand)->flags;
 }
 
-void *fn_801769B8(void) {
+void *getActivePhysicsMode(void) {
     /* Return the mode word of the active physics command (callers read it as an s32 mode). */
     return (void *)((PhysicsCommand *)sActivePhysicsCommand)->mode;
 }
