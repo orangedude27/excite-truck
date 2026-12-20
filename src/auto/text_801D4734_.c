@@ -95,7 +95,7 @@ extern int getRegisteredObject(int);
 extern void *getDeitySlot(int);
 extern int getDeitySlotCount(void);
   extern char gCameraShakeASEVtable[];
-extern char lbl_80338BD0[];
+extern char soundEffectASEVtable[];
 /* The delete entry point: MemFreeRing(object, 3), i.e. MemFree on the object's
  * heap.  The destructor helpers below call it with no argument because the
  * object is already in the argument register where they branch out to it. */
@@ -1944,7 +1944,7 @@ void updateTrackEffectASE(void *effect) {
 #pragma scheduling invalid_target
 void initSoundEffectASE(UnkStruct_801D701C *soundEffect) {
     /* SoundEffect_ASE ctor: install its type/vtable table at +0 and clear state. */
-    soundEffect->name = lbl_80338BD0;
+    soundEffect->name = soundEffectASEVtable;
     soundEffect->state = 0;
 }
 #pragma scheduling reset
