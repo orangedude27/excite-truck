@@ -2550,7 +2550,7 @@ int getCameraMode(int cameraIndex) {
 /* Return a pointer to the primary camera's transform matrix (camera 0); callers
    use its +0x24 position as the world-space reference for distance sorting and
    marker fading. */
-int fn_802678C0(void) {
+int getPrimaryCameraTransform(void) {
     return (int)&((Camera *)getCameraRecord())->transform;
 }
 /* Returns lbl_8055F488 (sSpinActive): nonzero while a camera spin

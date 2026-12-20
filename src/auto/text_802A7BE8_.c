@@ -119,7 +119,7 @@ extern float lbl_8056490C;
   }
 }
 extern void getCurrentPlayerIndex(void);
-extern void *fn_802678C0(void);
+extern void *getPrimaryCameraTransform(void);
 extern f32 lbl_80564910;
 extern f32 lbl_80564914;
 extern f32 lbl_80564918;
@@ -202,7 +202,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
     struct CarObject *carObject;
     f32 lift;
     getCurrentPlayerIndex();
-    cameraTransform = (s32)fn_802678C0();
+    cameraTransform = (s32)getPrimaryCameraTransform();
     carObject = ((struct CarRecord *)((void *(*)(int))getCarRecord)(*indexA))->object;
     xBits = carObject->xBits;
     pos[1] = carObject->yBits;
@@ -308,7 +308,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
         fn_802C8E70((float *)worldPos, screen);
 
         getCurrentPlayerIndex();
-        sqDist = PSVECSquareDistance((Vec *)worldPos, (Vec *)((u8 *)fn_802678C0() + 0x24));
+        sqDist = PSVECSquareDistance((Vec *)worldPos, (Vec *)((u8 *)getPrimaryCameraTransform() + 0x24));
 
         if (fn_802C8FF4(screen, MARKER_MARGIN) != 0) {
             norm = (sqDist - nearSq) / (farSq - nearSq);
