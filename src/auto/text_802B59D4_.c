@@ -15,41 +15,30 @@ typedef struct B59D4Group {
     DtorNodeB59D4 node2;
     InitArrayB59D4 array2;
 } B59D4Group;
-extern unsigned char lbl_804BE448[];
+int lbl_804BE448[3] = {0};
+static InitArrayB59D4 sObj1 = {0};
+static int sDtorLink2[3] = {0};
+static InitArrayB59D4 sObj2 = {0};
 __declspec(section ".sdata") extern unsigned char lbl_8055F9E0[];
 extern void fn_8000D838(void *);
 extern void destroyFirstDebugArray(void *, int);
 extern void destroySecondDebugArray(void *, int);
 extern void __register_global_object(void *, void (*)(void *, int), void *);
-static inline InitArrayB59D4 *initArrayB59D4(InitArrayB59D4 *a) {
-    a->data = a->storage;
-    a->capacity = 16;
-    a->count = 0;
-    return a;
-}
-/* Construct and register the two embedded arrays without defining their data. */
 #pragma push
 #pragma scheduling 603
-#pragma opt_propagation off
-#pragma cplusplus on
-extern "C" void fn_802B59D4(void)
+#pragma pool_data on
+void fn_802B59D4(void)
 {
-  unsigned char *base = lbl_804BE448;
-  InitArrayB59D4 *first;
-  InitArrayB59D4 *second;
-  unsigned char *temp;
-  fn_8000D838(lbl_8055F9E0);
-  first = (InitArrayB59D4 *) (base + 0xC);
-  first->data = first->storage;
-  first->capacity = 16;
-  first->count = 0;
-  __register_global_object(first, destroyFirstDebugArray, (&((B59D4Group *) base)[0].array1) - 0xC);
-  (second = (InitArrayB59D4 *) (base + 0x64))->data = ((InitArrayB59D4 *) (base + 0x64))->storage;
-  temp = base + 0x58;
-  ((InitArrayB59D4 *) (base + 0x64))->capacity = 16;
-  second->count = 0;
-  __register_global_object((InitArrayB59D4 *) (base + 0x64), destroySecondDebugArray, temp);
+    fn_8000D838(lbl_8055F9E0);
+
+    sObj1.data = sObj1.storage;
+    sObj1.capacity = 16;
+    sObj1.count = 0;
+    __register_global_object(&sObj1, destroyFirstDebugArray, lbl_804BE448);
+
+    sObj2.data = sObj2.storage;
+    sObj2.capacity = 16;
+    sObj2.count = 0;
+    __register_global_object(&sObj2, destroySecondDebugArray, sDtorLink2);
 }
 #pragma pop
-
-#pragma cplusplus reset
