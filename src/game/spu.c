@@ -2,7 +2,7 @@
 // Recovered TU window 0x802E4D84..0x802E6B48 (see docs/attribution_analysis.md).
 // Static-init thunk fn_802E6B48 (+ .ctors slot 0x802ED604) remains in
 // auto/text_802E6B48_.c pending a promotion pass.
-extern char gSpuResetPending;
+extern char gSpuResetPending;   /* set by the reset callback, forces a re-init */
 extern void *lbl_8055FF8C;
 extern float lbl_80565128;
 extern float lbl_8056512C;
