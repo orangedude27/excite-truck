@@ -6621,7 +6621,7 @@ extern "C" void fn_801A518C(void) {
     part->v14();
 }
 
-extern "C" s32 getAttachedShapeId(void* owner) {
+/* Return the id field at +0x20 of the shape attached to a collision instance at +0x3C, or -1 if no shape is attached. */ extern "C" s32 getAttachedShapeId(void* owner) {
     /* Return the +0x20 field of the sub-object held at +0x3C of 'owner', or -1 if absent. */
     void* part = *(void**)((u8*)owner + 0x3C);
     if (part != NULL) {
