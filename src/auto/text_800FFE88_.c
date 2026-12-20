@@ -16,8 +16,8 @@ extern u32 gpSndPointer;
 
 void initSndPointerDefault(void);
 
-/* Static constructor: point the sound-library pointer global at the shared
- * nw4r sound dummy value. */
+/* Static ctor (.ctors entry): default the sound-library pointer global to the
+ * nw4r sound library's shared dummy value so its getter never returns NULL. */
 void initSndPointerDefault(void) {
     gpSndPointer = (unsigned int)&s_sndDummy;
 }
