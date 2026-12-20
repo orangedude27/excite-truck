@@ -102,7 +102,7 @@ void fn_80292618(void) {
 /* Calls virtual method 1 on the object stored in each 0x18-byte entry of the global object list. */
 extern "C" void resetAllChunkSystems(void) {
     /* Each cached ChunkCacheEntry holds a chunk system whose vtable slot 0xC clears
-     * its chunk records (fn_8029311C zeroes the record count); call it for every
+     * its chunk records (clearCarChunkRecords zeroes the record count); call it for every
      * system in gChunkCache. Part of the game reset sequence (resetAllEffectSystems). */
     class ChunkSystem {
     public:
@@ -663,7 +663,7 @@ void *__dt__Q34nw4r2ef6EffectFv_802930BC(void *this, int shouldDelete) {
     return this;
 }
 
-void fn_8029311C(void *effect) {
+void clearCarChunkRecords(void *effect) {
     /* Empty a car chunk effect's records by zeroing its count at +0x2FAC (see ChunkSys). */
     *(s32 *)((u8 *)effect + 0x2fac) = 0;
 }
