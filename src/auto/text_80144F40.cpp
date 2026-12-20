@@ -695,7 +695,7 @@ extern "C" void dumpGartSetTable(void *table, const char *outputHandle) {
     File_writef((s32)outputHandle, lbl_80559E14); /* "end\r\n" */
 }
 #pragma dont_inline on
-extern "C" f32 lerpOnLineAtX(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
+/* Interpolate: value at x on the line through (x0,y0) and (x1,y1). */ extern "C" f32 lerpOnLineAtX(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
     /* Linearly interpolate: value at x on the line through (x0,y0) and (x1,y1). */
     f32 num = x - x0;
     return y0 + ((num / (x1 - x0)) * (y1 - y0));
