@@ -57,7 +57,7 @@ public:
     virtual int openWritable(void *owner, char *path);  // 0x14 FileCd_openWritable: "open writable not supported"
     virtual int openAtEnd(void *owner, char *path);     // 0x18 FileDisk_open: opens, then seeks to the end
     virtual void close(void *file);                     // 0x1C FileCd_close: releases the node
-    virtual void report(void);                          // 0x20 fn_802E442C: OSReport("%s") with no argument
+    virtual void report(void);                          // 0x20 FileCd_reportEmptyFormat: OSReport("%s") with no argument
     virtual int flush(void);                            // 0x24 FileCd_flush: nothing to flush on a disc
     unsigned char started; // 0x04 set once DVDInit() has started the DVD services
 };
@@ -352,7 +352,7 @@ extern "C" int FileCd_close(int self, void *file) {
 #pragma cplusplus reset
 #pragma pop
 /* FileCd::report (vtable slot 0x20): OSReport the "%s" format with no argument. */
-void fn_802E442C(void) {
+void FileCd_reportEmptyFormat(void) {
     OSReport((const char *)&lbl_8055D1BC);
 }
 /* FileDisk::getOwner (vtable slot 0x2C): return the owner pointer (FileDisk.owner at +0x8C) stored on the node when it was opened. */
