@@ -3841,7 +3841,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(const void *);
 extern void getGroundHeightAndNormal(float *, float, float);
 extern int getAutomationByte5E(int), getAutomationEntryByte5F(int), getAutomationEntryByte60(int), isRacerProgressBelowThreshold(int);
-extern int fn_80167758(void), throttleExceedsTurboThreshold(float);
+extern int getOrbitTuningFlag(void), throttleExceedsTurboThreshold(float);
 void fn_80198530(AIDriver *o)
 {
   float pushImpulse[3];
@@ -4051,7 +4051,7 @@ void fn_80198530(AIDriver *o)
     }
     if (r4 && ((o->currentTime - o->boostWaitTime) > f29))
     {
-      int r29 = fn_80167758();
+      int r29 = getOrbitTuningFlag();
       int r30 = 0;
       if ((throttleExceedsTurboThreshold(o->boostThreshold) != 0) && ((r29 == 0) || ((o->currentTime - o->boostCheckTime) > lbl_805622BC)))
       {
