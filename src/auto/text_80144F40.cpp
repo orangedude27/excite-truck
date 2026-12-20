@@ -774,15 +774,15 @@ extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 aspectCorrectWidth(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 sPercentSStr;
-extern "C" void initFieldRecord(void *arg0, s32 arg1)
+/* Fill a HUD field record: +0x00 = 10.0f * slot (channel index), +0x04 = 0.0f, +0x08 and +0x0C = 10.0f. */ extern "C" void initFieldRecord(void *record, s32 slot)
 {
-  f32 *p = (f32 *)arg0;
-  f32 f = (f32)arg1;
-  f32 c = 10.0f;
-  p[1] = 0.0f;
-  p[3] = c;
-  p[2] = c;
-  p[0] = c * f;
+  f32 *fields = (f32 *)record;
+  f32 slotIndex = (f32)slot;
+  f32 defaultValue = 10.0f;
+  fields[1] = 0.0f;
+  fields[3] = defaultValue;
+  fields[2] = defaultValue;
+  fields[0] = defaultValue * slotIndex;
 }
 
 #pragma dont_inline on
