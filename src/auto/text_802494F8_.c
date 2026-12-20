@@ -865,7 +865,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern int MRollBothControllersReady(void);
     extern void* buildArchiveEntryList(void*, void*, int);
     extern void selectEntryByName(void*, char*);
-    extern s32 fn_8024B5D4(void*, s32);
+    extern s32 configGetEntryName(void*, s32);
     extern s32 fn_8024B5F8(s32, s32);
     extern s32 fn_8024B608(s32, s32);
     extern s32 fn_8024B618(s32, s32);
@@ -889,19 +889,19 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     selectEntryByName(work + 0x18, (char*)*arg0);
     temp = (s32)(work + 0x18);
     cfg[8] = temp; cfg[6] = (s32)&lbl_8055BF68; cfg[7] = 5; cfg[9] = 0; cfg[10] = 0;
-    cfg[13] = fn_8024B5D4(work + 0x18, 0); cfg[12] = three; cfg[11] = (s32)(base + 0x118);
+    cfg[13] = configGetEntryName(work + 0x18, 0); cfg[12] = three; cfg[11] = (s32)(base + 0x118);
     cfg[14] = zero; cfg[15] = 0; cfg[17] = 0; cfg[16] = (s32)(base + 0x118); cfg[18] = 0; cfg[19] = 1; cfg[20] = 0;
-    cfg[23] = fn_8024B5D4(work + 0x18, 1); cfg[22] = three; cfg[21] = (s32)(base + 0x124);
+    cfg[23] = configGetEntryName(work + 0x18, 1); cfg[22] = three; cfg[21] = (s32)(base + 0x124);
     cfg[24] = 0; cfg[25] = 0; cfg[27] = 0; cfg[26] = (s32)(base + 0x124); cfg[28] = 0; cfg[29] = 2; cfg[30] = 0;
-    cfg[33] = fn_8024B5D4(work + 0x18, 2); cfg[32] = three; cfg[31] = (s32)(base + 0x130);
+    cfg[33] = configGetEntryName(work + 0x18, 2); cfg[32] = three; cfg[31] = (s32)(base + 0x130);
     cfg[34] = 0; cfg[35] = 0; cfg[37] = 0; cfg[36] = (s32)(base + 0x130); cfg[38] = 0; cfg[39] = three; cfg[40] = 0;
-    cfg[43] = fn_8024B5D4(work + 0x18, 3); cfg[42] = three; cfg[41] = (s32)(base + 0x13C);
+    cfg[43] = configGetEntryName(work + 0x18, 3); cfg[42] = three; cfg[41] = (s32)(base + 0x13C);
     cfg[44] = 0; cfg[45] = 0; cfg[47] = 0; cfg[46] = (s32)(base + 0x13C); cfg[48] = 0; cfg[49] = 4; cfg[50] = 0;
-    cfg[53] = fn_8024B5D4(work + 0x18, 4); cfg[52] = three; cfg[51] = (s32)(base + 0x148);
+    cfg[53] = configGetEntryName(work + 0x18, 4); cfg[52] = three; cfg[51] = (s32)(base + 0x148);
     cfg[54] = 0; cfg[55] = 0; cfg[57] = 0; cfg[56] = (s32)(base + 0x148); cfg[58] = 0; cfg[59] = 5; cfg[60] = 0;
-    cfg[63] = fn_8024B5D4(work + 0x18, 5); cfg[62] = three; cfg[61] = (s32)(base + 0x154);
+    cfg[63] = configGetEntryName(work + 0x18, 5); cfg[62] = three; cfg[61] = (s32)(base + 0x154);
     cfg[64] = 0; cfg[65] = 0; cfg[67] = 0; cfg[66] = (s32)(base + 0x154); cfg[68] = 0; cfg[69] = 6; cfg[70] = 0;
-    cfg[73] = fn_8024B5D4(work + 0x18, 6); cfg[72] = three; cfg[71] = (s32)(base + 0x160);
+    cfg[73] = configGetEntryName(work + 0x18, 6); cfg[72] = three; cfg[71] = (s32)(base + 0x160);
     cfg[74] = 0; cfg[75] = 0; cfg[77] = 0; cfg[76] = (s32)(base + 0x160); cfg[78] = 0; cfg[79] = 7; cfg[80] = 0;
     cfg[83] = fn_8024B608(temp, 0); cfg[82] = three; cfg[81] = (s32)&lbl_8055BF70; cfg[84] = 0; cfg[85] = 0;
     cfg[88] = fn_8024B5F8(temp, 0); cfg[87] = three; cfg[86] = (s32)(base + 0x16C); cfg[89] = 0; cfg[90] = 0;
@@ -925,7 +925,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     cfg[0] = lbl_802FA4E8[0]; cfg[1] = (s32)&cfg[6]; cfg[2] = lbl_802FA4E8[2]; cfg[3] = lbl_802FA4E8[3]; cfg[4] = lbl_802FA4E8[4];
     r = runDescriptorUiFlow(cfg, -0x3E7, -0x3E7, 1, lbl_802FA4E8[4], lbl_802FA4E8[3], lbl_802FA4E8[2], lbl_802FA4E8[0]);
     if (r != -1) {
-        *arg0 = fn_8024B5D4(work + 0x18, r - 1);
+        *arg0 = configGetEntryName(work + 0x18, r - 1);
         return 1;
     }
     return 0;
@@ -1416,7 +1416,7 @@ void selectEntryByName(void *owner, char *entryName) {
 /* gEmptyString: shared zero buffer in .sdata, used as an empty C string fallback. */
 #define gEmptyString lbl_8055BFD8
 
-s32 fn_8024B5D4(void *config, s32 index) {
+s32 configGetEntryName(void *config, s32 index) {
     /* Return the first word (name pointer) of the indexed 8-byte entry in the
      * config's inline entry array, or the shared empty-string pointer if out of range. */
     extern s32 gEmptyString;
