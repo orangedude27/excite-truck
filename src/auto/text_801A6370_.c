@@ -268,7 +268,7 @@ extern void fn_8018ADB4(void *, float);
 extern void fn_8018ADBC(void *, float);
 extern void fn_8018ADC4(void *, float);
 extern void fn_8018ADCC(void *, float);
-extern void fn_8018ADD4(void *, int);
+extern void setCarGearDir(void *, int);
 extern void fn_80136EA4(int, int);
 extern int defaultProxer;
 #pragma cplusplus on
@@ -344,7 +344,7 @@ extern int defaultProxer;
         fn_8018ADA4(self, *(float *)(*(char **)(camera + 0x2700) + 0xD));
         fn_8018ADCC(self, sZeroConst);
         if (*(int *)(*(char **)(camera + 0x2700) + 0x15) != -1)
-            fn_8018ADD4(self, *(int *)(*(char **)(camera + 0x2700) + 0x15));
+            setCarGearDir(self, *(int *)(*(char **)(camera + 0x2700) + 0x15));
         fn_8018ADC4(self, sZeroConst);
         fn_8018ADBC(self, *(float *)(*(char **)(camera + 0x2700) + 0x9));
         fn_8018ADB4(self, *(float *)(*(char **)(camera + 0x2700) + 0x11));

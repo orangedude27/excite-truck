@@ -2035,7 +2035,7 @@ extern s32 fn_801796B4(void);
 extern s32 fn_801796C4(void);
 extern void fn_8018ADC4(void *, f32);
 extern void fn_8018ADCC(void *);
-extern void fn_8018ADD4(void *, s32);
+extern void setCarGearDir(void *, s32);
 extern void resetCarGearDir(void *);
 extern void fn_8018AE24(void *, s32);
 extern void fn_8018AE2C(void *);
@@ -2361,7 +2361,7 @@ void fn_80191AB4(void *arg0) {
     temp_r3_15 = (*(void ***)((char *)(arg0) + 0x38));
     var_f24 = (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x18))((*(void ***)((char *)(arg0) + 0x38)));
     if (((*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x34))((*(void ***)((char *)(arg0) + 0x38))) != 0) || ((s32) (*(s32 *)((char *)(arg0) + 0x30)) == 3)) {
-        fn_8018ADD4((*(void **)((char *)(arg0) + 0x34)), -1);
+        setCarGearDir((*(void **)((char *)(arg0) + 0x34)), -1);
         temp_r4_5 = (*(void **)((char *)(arg0) + 0x34));
         if ((PSVECDotProduct(((u8 *)temp_r4_5 + 0x118), ((u8 *)temp_r4_5 + 0x54)) < lbl_805620FC) || (temp_r3_16 = (*(void ***)((char *)(arg0) + 0x38)), (((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38))) > lbl_80562100) != 0))) {
             temp_r3_17 = (*(void ***)((char *)(arg0) + 0x38));
@@ -2386,7 +2386,7 @@ void fn_80191AB4(void *arg0) {
         }
     } else {
         temp_r3_20 = (*(void ***)((char *)(arg0) + 0x38));
-        fn_8018ADD4((*(void **)((char *)(arg0) + 0x34)), (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x20))((*(void ***)((char *)(arg0) + 0x38))));
+        setCarGearDir((*(void **)((char *)(arg0) + 0x34)), (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x20))((*(void ***)((char *)(arg0) + 0x38))));
         temp_r3_21 = (*(void ***)((char *)(arg0) + 0x38));
         (*(s32 (**)(void **, s32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x24))((*(void ***)((char *)(arg0) + 0x38)), fn_8018B06C((*(void **)((char *)(arg0) + 0x34))));
     }
@@ -2410,7 +2410,7 @@ void fn_80191AB4(void *arg0) {
         fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         fn_8018ADA4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         if ((s32) (*(u8 *)((char *)(arg0) + 4)) == 0) {
-            fn_8018ADD4((*(void **)((char *)(arg0) + 0x34)), 0);
+            setCarGearDir((*(void **)((char *)(arg0) + 0x34)), 0);
             temp_r3_25 = (*(void ***)((char *)(arg0) + 0x38));
             (*(s32 (**)(void **, s32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x24))((*(void ***)((char *)(arg0) + 0x38)), 0);
         }
