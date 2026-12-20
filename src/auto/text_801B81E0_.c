@@ -702,8 +702,8 @@ extern float modeTimer;
 extern float sIntroEndThreshold;
 extern void checkAwardGate(int, int, int);
 /* Callback adapter: ignores its user-data pointer and forwards the id and event id to the event gate with event category 2. */
-void forwardEventToAwardGate(void* context, int id, int eventId) {
-    checkAwardGate(id, eventId, 2);
+/* Event-dispatcher adapter: ignore user data and pass (progressId, eventId) to the award gate as category 2. */ void forwardEventToAwardGate(void* context, int progressId, int eventId) {
+    checkAwardGate(progressId, eventId, 2);
 }
 
 #pragma cplusplus on
