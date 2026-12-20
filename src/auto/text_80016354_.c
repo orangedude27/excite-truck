@@ -151,8 +151,7 @@ void *getVehicleByNumber(int vehicleNumber) {
 #pragma dont_inline reset
 
 extern void *gVehicleInfoCount;
-/* Return the number of dynamically registered 0xA8-byte entries held in
- * gVehicleInfoCount (the count of records in the dynamic table gVehicleInfoList). */
+/* Number of dynamically registered vehicle-info records (gVehicleInfoList count). */
 void* getVehicleInfoCount(void) {
     return gVehicleInfoCount;
 }
