@@ -582,7 +582,7 @@ extern void LCEnable(void);
 extern void initializeVI(void);
 extern void fn_802E77A8(void);
 extern void InitFileSubsystem(void);
-extern void fn_801293B4(void);
+extern void initAXDmaBuffer(void);
 extern void Abend_InitLog(void);
 extern void fn_802E2A54(void);
 extern void initHeapManager(int);
@@ -639,7 +639,7 @@ int KERNEL_Init(void) {
     LCEnable();
     fn_802E77A8();
     InitFileSubsystem();
-    fn_801293B4();
+    initAXDmaBuffer();
     Abend_InitLog();
     fn_802E2A54();
     initHeapManager(0x02000000);

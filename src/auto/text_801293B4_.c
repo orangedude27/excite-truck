@@ -5,7 +5,7 @@ extern void *lbl_8055DFC4;
 extern void lbl_8041E180(void);
 extern void *memcpy(void *, const void *, unsigned long);
 /* Install the AX DSP DMA work buffer: point the global 0x4000-byte buffer pointer at its static backing store. */
-void fn_801293B4(void) {
+void initAXDmaBuffer(void) {
 #define gAXDmaBuffer lbl_8055DFC4
 #define sAXDmaBufferData lbl_8041E180
     gAXDmaBuffer = sAXDmaBufferData;
