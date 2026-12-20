@@ -404,7 +404,7 @@ void armPhysicsFadeOut(void);
 
 s32 getActivePhysicsCommandFlags(void);
 extern u8 sActivePhysicsCommand[12];
-s32 getActivePhysicsCommandFlags(void) {
+/* Return the PHYS_FLAG_* bits of the physics command currently in effect. */ s32 getActivePhysicsCommandFlags(void) {
     // Return the flags of the currently active physics command.
     return ((PhysicsCommand*)sActivePhysicsCommand)->flags;
 }
