@@ -908,10 +908,10 @@ extern "C" void fn_80156F6C(void *arg0) {
     return self;
 }
 
-extern "C" void callBackPlaneV1(void* plane) {
+/* Forwards the v1() virtual call to the m_b (back-plane) child of the TBlackPlane, viewed as a TPlaneSubShort. */ extern "C" void callBackPlaneV1(void* blackPlane) {
     /* Forward the v1() virtual call to the m_b (back-plane) child of the
      * TBlackPlane, viewed as a TPlaneSubShort. */
-    ((ebi::title::TPlaneSubShort*)((ebi::title::TBlackPlane*)plane)->m_b)->v1();
+    ((ebi::title::TPlaneSubShort*)((ebi::title::TBlackPlane*)blackPlane)->m_b)->v1();
 }
 
 extern "C" void blackPlaneV1(void* plane) {
