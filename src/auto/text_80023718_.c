@@ -2,13 +2,13 @@
 #include "math.h"
 #include <ansi_fp.h>
 #include <math.h>
-extern int fn_800251B0(void);
+extern int signbitd(void);
 extern double lbl_80560570;
 extern int __cntlzw(unsigned int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_800251B0(void);
+extern int signbitd(void);
 extern double lbl_80560570;
 extern int __cntlzw(unsigned int);
 extern unsigned long long doubleToUint64(double);
@@ -20,10 +20,10 @@ void __num2dec_internal(decimal *out, double value) {
     decimal integer;
     decimal power;
     unsigned int *words;
-    struct { int value; } shift;
     struct { signed char value; } sign;
+    struct { int value; } shift;
 
-    sign.value = (signed char)(fn_800251B0() != 0);
+    sign.value = (signed char)(signbitd() ? 1 : 0);
     if (lbl_80560570 == value) {
         out->sign = sign.value;
         out->exp = 0;
@@ -44,8 +44,8 @@ void __num2dec_internal(decimal *out, double value) {
     fraction = frexp(value, &exponent);
     words = (unsigned int *)&fraction;
     {
-        unsigned int low = words[1];
         unsigned int high = words[0] | 0x100000;
+        unsigned int low = words[1];
         bitCount = 32 - __cntlzw((low - 1) & ~low);
         shift.value = bitCount;
         if (low == 0) {

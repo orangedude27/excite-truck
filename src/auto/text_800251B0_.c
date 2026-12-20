@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* MSL sign-of-double helper: return the sign bit (0x80000000 when negative, else 0). */
-int fn_800251B0(double value) {
+int signbitd(double value) {
     union {
         double d;
         unsigned int words[2];
