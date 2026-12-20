@@ -6035,7 +6035,7 @@ s2done:
 #pragma opt_propagation reset
 extern void bdAddrCopy(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
-void signalBtaDmDisableEvent(void) {
+/* Timer callback: post BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback at +0x50. */ void signalBtaDmDisableEvent(void) {
     /* Disable-timer callback: report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held at +0x50. */
     ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
 }
