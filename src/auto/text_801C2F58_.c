@@ -2423,12 +2423,11 @@ void selectInterludeFollow(void) {
     strcpy(sInputLine, STR_EMPTY);
 }
 
-/* Debug-menu callback: select interlude mode 1 and reopen the AI-think interlude's menu. */
+/* Debug-menu item of the AI-think interlude submenu: select interlude mode 1 and
+   reopen the interlude's console text field/menu. */
 void selectInterludeMode1(void) {
-    #define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeMode = 1;
-    enterDebugMenuMode();
-    #undef enterDebugMenuMode
+    enableNearestIndexDebugMenu();
 }
 
 extern f32 sTimelineEventBoundMin;
