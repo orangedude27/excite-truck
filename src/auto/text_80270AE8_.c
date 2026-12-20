@@ -133,7 +133,7 @@ void DBPrintf_80270B00(const char *format, ...) {
 #pragma dont_inline on
 int getCurrentCameraType(void) {
     /* Return the mode/type (a CamType) at +4 of the current camera object from getSceneState. */
-    return *(int *)((char *)getSceneState() + 4);
+    return *(enum CamType *)((char *)getSceneState() + 4);
 }
 #pragma dont_inline reset
 
@@ -1282,8 +1282,8 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   float fraction;
   float x;
   float y;
-  float dx;
   float dy;
+  float dx;
   float squareX;
   float squareY;
   double tmpD;
@@ -1345,9 +1345,14 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   samplePathAtDistance((void **) (&resultB), arg0, argB);
   new_var[1] = resultB.node;
   fraction = resultB.fraction;
-  new_var[0] = *((void **) (((u8 *) new_var[1]) + 0x14));
-  x = (*((float *) new_var[1])) + (fraction * ((*((float *) new_var[0])) - (*((float *) new_var[1]))));
-  y = (*((float *) (((u8 *) new_var[1]) + 4))) + (fraction * ((*((float *) (((u8 *) new_var[0]) + 4))) - (*((float *) (((u8 *) new_var[1]) + 4)))));
+  new_var[0] = (0, *((void **) (((u8 *) new_var[1]) + 0x14)));
+  temp6 = *((float *) (((u8 *) new_var[0]) + 4));
+  temp2 = *((float *) new_var[1]);
+  temp4 = *((float *) (((u8 *) new_var[1]) + 4));
+  y = temp4;
+  x = temp2 + (fraction * ((*((float *) new_var[0])) - temp2));
+  temp5 = fraction * (temp6 - y);
+  y = (*((float *) (((u8 *) new_var[1]) + 4))) + temp5;
   dx = x - (*((float *) arg1));
   (&pointB)->x = x;
   dy = y - ((0, *((float *) (((u8 *) arg1) + 4))));
@@ -1364,15 +1369,15 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   }
   if (argA > argB)
   {
-    mid = (argB + (argA - period)) * lbl_80563F40;
-    if (mid < lbl_80563F48)
+    mid = (argB + (argA - period)) * 0.5f;
+    if (mid < 0.0f)
     {
       mid = mid + period;
     }
   }
   else
   {
-    mid = (argA + argB) * lbl_80563F40;
+    mid = (argA + argB) * 0.5f;
   }
   if (distA < distB)
   {
