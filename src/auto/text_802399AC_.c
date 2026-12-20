@@ -877,7 +877,7 @@ s32 fn_8023AD6C(void *selector) {
 }
 
 /* Step the selector's +0x18 cyclic index one place forward, wrapping around. */
-void fn_8023ADAC(void *selector) {
+void stepSelectorIndexForward(void *selector) {
     s32 *index = *(s32 **)((char *)selector + 0x18);
     s32 count = *(s32 *)((char *)selector + 0x14);
     *index = (*index + 1) % count;
