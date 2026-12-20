@@ -471,7 +471,7 @@ s32 getTrackCount(void) {
 }
 
 #pragma dont_inline on
-s32 GetCarSnapshot(s32 objectIndex) {
+/* Address of the car record at objectIndex in the 0x160-byte-per-car snapshot pool (sCarSnapshotPool). */ s32 GetCarSnapshot(s32 objectIndex) {
     // Address of the object at objectIndex in the global pool of 0x160-byte records (base at sCarSnapshotPool).
     return ((s32*)sCarSnapshotPool)[0] + objectIndex * 0x160;
 }
