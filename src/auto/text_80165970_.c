@@ -96,7 +96,7 @@ extern float lbl_805618F0;
 extern float gameClock;
 extern float randFloatInRange(int, float, float, float);
 
-extern unsigned char lbl_8055E32A;
+extern unsigned char gAutomationEnabled;
 extern unsigned char lbl_8055E32B;
 #pragma push
 #pragma small_data off
@@ -598,7 +598,7 @@ void fn_801663C8(int count, const void *records, const void *config)
     p->flag = (signed char) notDefault;
   }
 
-  lbl_8055E32A = (notDefault = (*((int *) (((char *) config) + 4))) != 0x180304);
+  gAutomationEnabled = (notDefault = (*((int *) (((char *) config) + 4))) != 0x180304);
   lbl_8055E32B = 0;
   *((int *) (&gRegionContainer)) = 0;
 }
@@ -640,7 +640,7 @@ void *initAutomationEntry(void *entry)
  * the one-shot status latch is still clear, 0 otherwise. */
 int isSystemReady(void) {
     int ready = 0;
-    if (lbl_8055E32A) {
+    if (gAutomationEnabled) {
         if (!lbl_8055E32B) ready = 1;
     }
     return ready;
