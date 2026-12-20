@@ -335,7 +335,7 @@ lookup:
 #pragma scheduling on
 /* Set the byte at `flag` to 1 when `value` is nonzero (0 otherwise) and
  * return the stored value — a validity gate used by config initializers. */
-unsigned char setPresenceFlag(unsigned char *flag, int value) {
+/* Store 1 in *flag when value is nonzero, else 0, and return the stored byte. */ unsigned char setPresenceFlag(unsigned char *flag, int value) {
     if (value != 0) {
         *flag = 1;
     } else {
