@@ -445,7 +445,7 @@ extern float defaultSkillRange;
     aiSpeedUseFallback = 0;
 }
 
-void clearAiSkillSpeedTableBuilt(void) {
+/* Clear the AI skill/speed table-rebuilt flag (gAiSkillSpeedTableBuilt) during AI teardown (shutdownAiCarInfo). */ void clearAiSkillSpeedTableBuilt(void) {
     /* Clear the flag raised by buildAiSkillSpeedTable when it builds the AI skill/speed table;
        called during subsystem teardown (shutdownAiCarInfo). */
     gAiSkillSpeedTableBuilt = 0;
