@@ -1303,7 +1303,7 @@ void fn_80068F28(s32 result) {
     postBtaDisableEvent();
 }
 
-void fn_80068F80(void) {
+void wudSyncAlarmHandler(void) {
     /* WUD sync alarm handler: set the control block's syncState byte (+0xC) to the syncing state (1). */
     wudCB[0xC] = 1;
 }
@@ -1410,7 +1410,7 @@ u8 fn_80068F94(void) {
         OSCreateAlarm((OSAlarm *)lbl_80393028);
         OSSetAlarm((OSAlarm *)lbl_80393028,
                    (s64)(interval * ((*(u32 *)0x800000F8) >> 2)),
-                   (OSAlarmHandler)fn_80068F80);
+                   (OSAlarmHandler)wudSyncAlarmHandler);
         return 0x18;
     }
     return 2;
@@ -1587,7 +1587,7 @@ void wudSyncDeviceFiber(void) {
                 if (timer_state == 4) state->b[0xC] = 0xE;
             }
             OSCreateAlarm((OSAlarm *)(base + 0x6C8));
-            OSSetAlarm((OSAlarm *)(base + 0x6C8), (s64)(interval * ((*(u32 *)0x800000F8) >> 2)), (OSAlarmHandler)fn_80068F80);
+            OSSetAlarm((OSAlarm *)(base + 0x6C8), (s64)(interval * ((*(u32 *)0x800000F8) >> 2)), (OSAlarmHandler)wudSyncAlarmHandler);
             result = 0x18;
         }
         state->b[0xC] = result;
