@@ -8,9 +8,9 @@ extern char lbl_8034BBE0[];
 extern float lbl_80564F58;
 extern float lbl_80564F5C;
 extern int fn_802D0514(int);
-extern unsigned char *lbl_8055DFC4;
+extern unsigned char *gAXDmaBuffer;
 // Shared draw context: per-object type/visibility flags at +0x00, draw-entry handles at +0x64.
-#define gDrawContext lbl_8055DFC4
+#define gDrawContext gAXDmaBuffer
 extern char lbl_804C1480[];
 extern void fn_801293C8(void *);
 extern void fn_801293DC(void *);
@@ -504,7 +504,7 @@ void MlistSetObjectDraw(void *objectList, int objectIndex, float *transform) {
     context->drawHandles[objectIndex] = ((int (*)(float *))fn_802D0514)(transform);
 }
 
-extern unsigned char *lbl_8055DFC4;
+extern unsigned char *gAXDmaBuffer;
 extern int fn_802D0514(int);
 #pragma push
 #pragma processor 750
@@ -629,7 +629,7 @@ void fn_802CDB5C(int arg0) {
     f = *(int *)(config + 0x44);
     g = *(int *)(context + 0x30);
     h = *(int *)(context + 0x34);
-    table = lbl_8055DFC4;
+    table = gAXDmaBuffer;
     work.context28 = a;
     work.context2C = b;
     work.config38 = c;

@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055DFC4;
+extern void *gAXDmaBuffer;
 extern void lbl_8041E180(void);
 extern void *memcpy(void *, const void *, unsigned long);
 /* Point the AX DSP DMA work-buffer global at its static 0x4000-byte backing store. */
 void initAXDmaBuffer(void) {
-    lbl_8055DFC4 = lbl_8041E180;
+    gAXDmaBuffer = lbl_8041E180;
 }
 
 void fn_801293C4(void) {
@@ -26,11 +26,11 @@ void __AXDSPInitCallback_801293D0(void) {
 
 void fn_801293DC(void *dst) {
     /* Copy 0x4000 bytes from the AX DSP DMA buffer into dst (inverse of fn_801293E8). */
-    memcpy(dst, lbl_8055DFC4, 0x4000);
+    memcpy(dst, gAXDmaBuffer, 0x4000);
 }
 
-/* Copy 0x4000 bytes from src into the AX DSP DMA buffer pointed to by lbl_8055DFC4 (inverse of fn_801293DC). */
+/* Copy 0x4000 bytes from src into the AX DSP DMA buffer pointed to by gAXDmaBuffer (inverse of fn_801293DC). */
 void fn_801293E8(void *src) {
-    memcpy(lbl_8055DFC4, src, 0x4000);
+    memcpy(gAXDmaBuffer, src, 0x4000);
 }
 
