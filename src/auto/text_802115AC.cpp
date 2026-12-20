@@ -3064,7 +3064,7 @@ extern "C" void updateUiAnimationClock(s32);
 }
 
 /* Returns the width (right minus left) of a widget's rectangle. */
-extern "C" s32 fn_80215C08(void *arg0) {
+extern "C" s32 getWidgetRectWidth(void *arg0) {
     WidgetRect *rect = (WidgetRect *)arg0;
     return rect->right - rect->left;
 }
