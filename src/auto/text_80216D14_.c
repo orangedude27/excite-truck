@@ -117,7 +117,7 @@ extern char gUiKeySoundSuppressed;
 
 #pragma dont_inline suppressUiKeySound
 void suppressUiKeySound(void) {
-    /* Suppress UI key sounds while a screen handles the key itself (see playUiKeySound). */
+    /* Flags that the current screen consumed this key, so playUiKeySound stays silent. */
     gUiKeySoundSuppressed = 1;
 }
 
