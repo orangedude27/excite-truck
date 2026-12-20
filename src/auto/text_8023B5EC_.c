@@ -20,7 +20,7 @@ void beginSaveGameFlow(void) {
 
 /* Run the memory-card save flow, then set up the per-slot control schemes
    and menu option defaults. */
-void prepareMenuSelection(void) {
+/* Run the memory-card save flow, then set up the per-slot control schemes and menu option defaults. */ void prepareMenuSelection(void) {
     beginSaveGameFlow();
     InitMenuSelectionState();
     PrepareMenuSelectionLookup();
