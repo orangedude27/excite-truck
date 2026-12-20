@@ -3686,7 +3686,7 @@ process:
 }
 
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
-extern "C" void fn_800ACA50(s32, s32, s32, s32);
+extern "C" void resolvePathToFatEntry(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 /* Resolve `path` on `volume` to its entry and fill the caller's info record:
  * split the path, look the entry up, require a directory entry (attribute
@@ -3700,7 +3700,7 @@ extern "C" s32 getEntryInfoFromPath(void *volume, s32 path, s32 indexByte, void 
     if (result != 0)
         return result;
 
-    result = ((s32 (*)(void *, void *, s32, void *))fn_800ACA50)(
+    result = ((s32 (*)(void *, void *, s32, void *))resolvePathToFatEntry)(
         (u8 *)scratch + 0x20, (u8 *)scratch + 0x90, (s32)volume,
         (u8 *)scratch + 0x10);
     if (result != 0)
@@ -4064,7 +4064,7 @@ extern "C" void getCalendarDateTime(void *arg0, void *arg1);
 extern "C" s32 resolvePathToEntry(s32, s32, s32, s32, s32, s32);
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
-extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path);
+extern "C" void resolvePathToFatEntry(s32 parserOut, s32 stateOut, s32 volume, s32 path);
 
 
 extern "C" s32 readFatClusterSector(void *volume, void *page, u32 cluster);

@@ -1278,7 +1278,7 @@ extern "C" s32 getEntryInfo(void *arg0);
 
 
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
-extern "C" void fn_800ACA50(s32, s32, s32, s32);
+extern "C" void resolvePathToFatEntry(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo);
 
@@ -1528,7 +1528,7 @@ extern "C" void getCalendarDateTime(void *arg0, void *arg1);
 extern "C" s32 resolvePathToEntry(s32, s32, s32, s32, s32, s32);
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
-extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path);
+extern "C" void resolvePathToFatEntry(s32 parserOut, s32 stateOut, s32 volume, s32 path);
 
 
 extern "C" s32 readFatClusterSector(void *volume, void *page, u32 cluster);

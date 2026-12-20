@@ -3719,7 +3719,7 @@ process:
 }
 
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
-extern "C" void fn_800ACA50(s32, s32, s32, s32);
+extern "C" void resolvePathToFatEntry(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
     /* Initializes and populates a file/info record from volume/path data, returning a status code. */
@@ -3730,7 +3730,7 @@ extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputI
     if (result != 0)
         return result;
 
-    result = ((s32 (*)(void *, void *, s32, void *))fn_800ACA50)(
+    result = ((s32 (*)(void *, void *, s32, void *))resolvePathToFatEntry)(
         (u8 *)scratch + 0x20, (u8 *)scratch + 0x90, (s32)volumeContext,
         (u8 *)scratch + 0x10);
     if (result != 0)
@@ -5504,7 +5504,7 @@ extern "C" void fn_800ACA44(s32 parserOut, s32 stateOut, s32 volume, s32 path, s
 
 typedef s32 (*PathResolveCall)(s32, s32, s32, s32, s32, s32);
 /* Resolve a VFS path into the caller's parser/state blocks via resolvePathToEntry, using the short-path flags (arg4=arg5=1). */
-extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path) {
+extern "C" void resolvePathToFatEntry(s32 parserOut, s32 stateOut, s32 volume, s32 path) {
     ((PathResolveCall)resolvePathToEntry)(parserOut, stateOut, volume, path, 1, 1);
 }
 
