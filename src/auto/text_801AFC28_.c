@@ -37,7 +37,7 @@ extern void *sEffectObjects[];
  * EffectCount how many are registered, EffectCursor the current round-robin
  * slot that updateCurrentEffectSlot advances through. */
 
-void resetEffectRegistry(void) {
+/* Clear the sound/effect object registry: reset both the entry count and the round-robin cursor. */ void resetEffectRegistry(void) {
     // Clear the sound/effect object registry: reset both the entry count and the round-robin cursor.
     sEffectCount = 0;
     sEffectCursor = 0;
