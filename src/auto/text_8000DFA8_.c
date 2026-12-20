@@ -24,7 +24,7 @@ __declspec(section ".data") extern s32 gHudList2;
 
 
 extern f32 gScreenLayoutBox[];
-extern f32 lbl_80350ED8[];
+extern f32 regionAnchorRecords[];
 
 extern s32 gDefaultUiFont;
 extern s32 gUiTextScaleDivisor;
@@ -2038,14 +2038,14 @@ f32 fn_80011E60(void) {
 
 f32 getRegionAnchorX(s32 regionId) {
     /* Horizontal anchor for layout region regionId: the [2] column of its
-     * 5-float record in lbl_80350ED8, used as a target when easing a box's
+     * 5-float record in regionAnchorRecords, used as a target when easing a box's
      * centre toward the region. */
-    return lbl_80350ED8[regionId * 5 + 2];
+    return regionAnchorRecords[regionId * 5 + 2];
 }
 
 f32 fn_80011EC8(s32 regionId) {
-    /* Vertical anchor for layout region regionId: the [0] column of its 5-float record in lbl_80350ED8, the companion to the horizontal anchor at [2]. */
-    return lbl_80350ED8[regionId * 5];
+    /* Vertical anchor for layout region regionId: the [0] column of its 5-float record in regionAnchorRecords, the companion to the horizontal anchor at [2]. */
+    return regionAnchorRecords[regionId * 5];
 }
 
 __declspec(section ".sdata") extern char sDigitCharFormat[];
