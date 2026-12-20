@@ -4770,7 +4770,7 @@ s32 fn_80154714(void) {
 extern void Deity_submitItemRequest(s32, s32);
 extern void fn_80168104(void);
 /* Callback adapter: drop the leading context argument and forward the item index and value to Deity_submitItemRequest. */
-void deityItemRequestCallback(s32 context, s32 itemIndex, s32 value) {
+/* Callback adapter: drop the context argument, forward itemIndex/value to Deity_submitItemRequest. */ void deityItemRequestCallback(s32 context, s32 itemIndex, s32 value) {
     Deity_submitItemRequest(itemIndex, value);
 }
 
