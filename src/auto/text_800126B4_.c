@@ -9,14 +9,14 @@ typedef struct {
     int vehicleIds[1];  /* 0x28 */
 } CarStateConfig;
 
-/* fn_801EA4B4 is a tail-call thunk for createCarStateTable, which allocates and clears
+/* createCarStateTableThunk is a tail-call thunk for createCarStateTable, which allocates and clears
  * the carstate ("cs_block") table in gCarStateTable. */
-extern void fn_801EA4B4(int *, int);
+extern void createCarStateTableThunk(int *, int);
 
 /* CarStateInit: build the carstate table from the counted vehicle array in
  * `config`.  The first argument (the game context) is unused. */
 void setupVehicleIds(void *context, CarStateConfig *config) {
-    fn_801EA4B4(config->vehicleIds, config->vehicleCount);
+    createCarStateTableThunk(config->vehicleIds, config->vehicleCount);
 }
 
 /* fn_801EA4B8 is a tail-call thunk for freeCarStateTable, which frees the "cs_block"
