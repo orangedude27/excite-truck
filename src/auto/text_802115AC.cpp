@@ -2878,7 +2878,7 @@ extern "C" void forwardWidgetHook0x10(void *wrapper) {
     widget->vf2();
 }
 
-extern "C" void forwardWidgetValueSubscribe(void *wrapper) {
+/* Forward the value-subscribe hook (vf3, slot 0x14) to the widget held at +0x244 of the wrapper. */ extern "C" void forwardWidgetValueSubscribe(void *wrapper) {
     /* Forward vf3() to the widget (VfObj) held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf3();
