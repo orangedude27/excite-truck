@@ -113,7 +113,7 @@ extern "C" void setVoiceMainVolume(s32, f32);
 extern "C" void setVoicePlaybackRate(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void setVoicePanY(s32, f32);
-extern "C" void fn_800E54EC(s32, f32);
+extern "C" void setVoiceSurroundPan(s32, f32);
 extern "C" void setVoiceSurroundPan2(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
 extern "C" void fn_800E5594(s32, s32);

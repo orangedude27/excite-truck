@@ -2488,7 +2488,7 @@ extern "C" void setVoicePan(void *voice, float pan) {
     }
 }
 
-extern "C" void fn_800E54EC(void *voice, float value) {
+extern "C" void setVoiceSurroundPan(void *voice, float value) {
     /* Set this voice's +0x130 float parameter when it changes, marking the voice dirty via flag 0x20 at +0x123. */
     if (value != *(float *)((char *)voice + 0x130)) {
         *(float *)((char *)voice + 0x130) = value;
