@@ -19,7 +19,7 @@ struct DD70CVTab {
     virtual void call() {}
 };
 
-extern "C" void lbl_80320548(void);
+extern "C" void ResourceAccessorVtable(void);
 extern const char lbl_80320570[];
 extern const char lbl_80320688[];
 extern const char lbl_803206B8[];
@@ -102,8 +102,8 @@ struct SoundEntry60 {
 }
 
 extern "C" void installResourceAccessorVtable(void **this_) {
-    /* Base-class construction helper for nw4hbm::lyt::ArcResourceAccessor: install the ResourceAccessor vtable pointer (lbl_80320548) at the start of the object. */
-    *this_ = (void *)&lbl_80320548;
+    /* Base-class construction helper for nw4hbm::lyt::ArcResourceAccessor: install the ResourceAccessor vtable pointer (ResourceAccessorVtable) at the start of the object. */
+    *this_ = (void *)&ResourceAccessorVtable;
 }
 
 /* Default status callback: always reports zero (false / no error). */
