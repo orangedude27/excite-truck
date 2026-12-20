@@ -386,8 +386,8 @@ checkRefresh:
     if (fn_802E8D84() != 0) saveGameNow();
     if (wasReady == 0 && ok != 0) lbl_8055F3E8 = 1;
 }
-/* Set this selector widget's group-dim flag at +0x1D. */ void setSelectorGroupDimFlag(void *widget) {
-    /* Set this selector widget's dim flag at +0x1D. */
+void setSelectorGroupDimFlag(void *widget) {
+    /* Set this selector widget's group-dim flag at +0x1D. */
     *(u8 *)((u8 *)widget + 0x1D) = 1;
 }
 
