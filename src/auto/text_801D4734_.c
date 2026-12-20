@@ -2761,7 +2761,7 @@ fail:
 }
 
 /* Name accessor: returns the "Obstacle_ASE" identifier string for this effect system. */
-char *fn_801D77AC(void) {
+char *getObstacleASEClassName(void) {
     return kObstacleASEName;
 }
 
