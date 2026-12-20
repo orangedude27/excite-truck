@@ -616,8 +616,8 @@ extern const char lbl_8055C5A0[];
 #pragma scheduling on
 extern char lbl_80346E90[];
 void loadCameraRegionDefs(void *);
-/* Populate the camera and region tables by traversing the "camera3.val"
-   resource (loadCameraRegionDefs resets the tables, then collects its entries). */
+/* Populate the camera and region tables by walking the "camera3.val" resource:
+   loadCameraRegionDefs resets the tables and collects their entries. */
 void loadCameraValTables(void) {
     loadCameraRegionDefs(lbl_80346E90);
 }
