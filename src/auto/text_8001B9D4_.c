@@ -1417,7 +1417,7 @@ loop_outer_528:
 extern s32 statOffsetToArchivePointer(s32);
 extern void relocateStatRecordPointers(void *);
 /* Relocate the statistics record pointers after the "Stat" section is read from the memory card: add the string archive's base address to every saved offset (relocateStatRecordPointers applies statOffsetToArchivePointer). */
-void fn_8001D5D8(void) {
+void relocateLoadedStatPointers(void) {
     relocateStatRecordPointers(statOffsetToArchivePointer);
 }
 
@@ -1428,7 +1428,7 @@ void fn_8001D5E4(void) {
     relocateStatRecordPointers(statPointerToArchiveOffset);
 }
 
-extern void fn_8001D5D8(void);
+extern void relocateLoadedStatPointers(void);
 extern void fn_8001D5E4(void);
 extern void fn_8001D7A4(void);
 extern void memset(void *, s32, u32);
@@ -1436,13 +1436,13 @@ extern u8 lbl_8055D5D8;
 #pragma dont_inline on
 /* The 'Stat' section's memory-card callback.  It keeps the four slots' record
  * counts in RAM in step with the buffer, and moves the record pointers onto
- * and back off the string archive around a transfer: fn_8001D5D8 adds the
+ * and back off the string archive around a transfer: relocateLoadedStatPointers adds the
  * archive's address (records hold offsets on the card), fn_8001D5E4 takes it
  * back off. */
 /* Memory-card callback for the 'Stat' section: on load/write events it syncs the four slots' record counts and relocates record pointers between archive pointers and card offsets. */ void statSectionCallback(s32 command) {
     switch (command) {
     case 1: /* the section has just been read off the card */
-        fn_8001D5D8();
+        relocateLoadedStatPointers();
         STAT_SLOTS[0]->recordCount = STAT_SAVED_COUNT(0);
         STAT_SLOTS[1]->recordCount = STAT_SAVED_COUNT(1);
         STAT_SLOTS[2]->recordCount = STAT_SAVED_COUNT(2);
@@ -1465,7 +1465,7 @@ extern u8 lbl_8055D5D8;
         return;
     case 4:
     case 5: /* the section is on the card: the pointers are ours again */
-        fn_8001D5D8();
+        relocateLoadedStatPointers();
         break;
     default:
         return;
