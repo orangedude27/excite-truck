@@ -47,7 +47,7 @@ extern s32 boundedSprintf(void *, s32, ...);
 extern void Abend_Log(void *, ...);
 extern void resetAnimPlayer(void *);
 extern s32 getRecordPlayerCount(void);
-extern u8 lbl_8032D358[];
+extern u8 hiScoreTargetStrings[];
 extern u8 lbl_8032E1E4[];
 extern u8 lbl_8032E1D8[];
 extern u8 lbl_8032E1CC[];
@@ -246,7 +246,7 @@ public:
     virtual void load(void *);
 };
 #pragma cplusplus off
-extern u8 lbl_8032D358[];
+extern u8 hiScoreTargetStrings[];
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, void *);
@@ -577,7 +577,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     u8 *params = (u8 *)aArg;
     u8 *list = (u8 *)listArg;
     u8 buf[0x32];
-    u8 *msgTable = lbl_8032D358;
+    u8 *msgTable = hiScoreTargetStrings;
     s32 id, startValue, endValue, valueDelta;
     f32 ratio, clampedSpan;
     int i;
@@ -1231,7 +1231,7 @@ extern s32 getStatHandlerRank(void);
 s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     volatile u8 scratch[0x370];
     register u8 *text = lbl_8042FC70;
-    register u8 *strings = lbl_8032D358;
+    register u8 *strings = hiScoreTargetStrings;
     void *manager;
     void *object;
     void *first;
@@ -1558,7 +1558,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     typedef struct { char s0[4]; } Strings;
     u8 *o = (u8 *)a0;
     Layout_8014CA48 *mgr = (Layout_8014CA48 *)a1;
-    u8 *strings = lbl_8032D358;
+    u8 *strings = hiScoreTargetStrings;
     f32 f = *(f32 *)(o + 0x18);
     s32 bcVal;
     u8 *p8;
@@ -1919,7 +1919,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     char storage[0x64];
     f32 t, time, rate;
     Rec v;
-    char *strs = (char *)lbl_8032D358;
+    char *strs = (char *)hiScoreTargetStrings;
     obj = *(void **)((u8 *)arg0 + 0x68);
     t = lbl_80561648;
     {
@@ -2089,7 +2089,7 @@ extern "C" void *createBetamaster(void) {
         virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
         virtual s32 get(char *, s32);
     };
-    u8 *strings = lbl_8032D358;
+    u8 *strings = hiScoreTargetStrings;
     s32 raw = operatorNew(0xFE8, strings + 0x3D4);
     u8 *obj = (u8 *)raw;
     if (obj != 0) {
@@ -2206,7 +2206,7 @@ extern "C" void *destroyRaceEntry(void *object, s32 shouldFree) {
         s32 configValueA;
         s32 configValueB;
     };
-    register u8 *strings = lbl_8032D358;
+    register u8 *strings = hiScoreTargetStrings;
     register PlaceBonusEntry *entry = (PlaceBonusEntry *)entryPtr;
     s32 i;
     s32 lastIndex;
@@ -2488,11 +2488,11 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
     f32 scaled;
     f32 rate;
 
-    WaitForNamedResource(lbl_8032D358 + 0x5A4);
+    WaitForNamedResource(hiScoreTargetStrings + 0x5A4);
     file = getContestSlotEntry((void *)stageIndex);
     fileText = getEveRecord(*(s32 *)((u8 *)file + 4));
-    entryName = getDifficultyProperty(lbl_8032D358 + 0x5B8, difficultyType, stageIndex);
-    register u8 *strings = lbl_8032D358;
+    entryName = getDifficultyProperty(hiScoreTargetStrings + 0x5B8, difficultyType, stageIndex);
+    register u8 *strings = hiScoreTargetStrings;
 
     if (((MainInterface *)*(void **)((u8 *)file + 0x20))->check(entryName) == 0) {
         value = ((MainInterface *)*(void **)((u8 *)file + 0x20))->evaluate(
@@ -2955,7 +2955,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
             MRModel_ReleaseResource(res);
         }
     };
-    u8 *strings = lbl_8032D358;
+    u8 *strings = hiScoreTargetStrings;
     u8 *m3;
     u8 *m2;
     u8 *m1;
@@ -4560,7 +4560,7 @@ extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma use_lmw_stmw off
 extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     struct Dummy { virtual void d0(); virtual s32 method(void *); };
-    u8 *strings = lbl_8032D358;
+    u8 *strings = hiScoreTargetStrings;
     u8 buf80[0x20];
     u8 buf60[0x20];
     u8 buf40[0x20];
@@ -5114,7 +5114,7 @@ void fn_80154D30(char *p) {
     void **table;
     f64 value;
     f32 zero;
-    u8 *strings = lbl_8032D358;
+    u8 *strings = hiScoreTargetStrings;
     u8 *fallback, *sound1, *sound2;
     *(s32 *)(p+0xfe4)=gCarCount;
     i=0;
@@ -5519,7 +5519,7 @@ extern "C" void registerTargetEntry(void *manager, void *object) {
         virtual void v3();
         virtual f32 *getPosition(void *);
     };
-    u8 *stringTable = lbl_8032D358;
+    u8 *stringTable = hiScoreTargetStrings;
     VSub *subObject;
     f32 *position;
     void *entry;
@@ -6000,12 +6000,12 @@ void fn_8014F194(void *arg0) {
         var_r4 += 2;
         var_ctr -= 1;
     } while (var_ctr != 0);
-    temp_r8 = lbl_8032D358 + 0x4D8;
+    temp_r8 = hiScoreTargetStrings + 0x4D8;
     sp1D0 = 3;
     temp_r6 = p + 0x20;
     temp_r4_2 = (s32)(p + 0x24);
     sp1D4 = temp_r8;
-    temp_r10 = lbl_8032D358 + 0x7F4;
+    temp_r10 = hiScoreTargetStrings + 0x7F4;
     sp1D8 = temp_r6;
     temp_r5 = temp_r30 == 0;
     temp_r0_2 = (s32)(p + 0x28);
@@ -6048,7 +6048,7 @@ void fn_8014F194(void *arg0) {
     } else {
         var_r7_2 = lbl_80559F0C;
     }
-    temp_r6_2 = lbl_8032D358 + 0x800;
+    temp_r6_2 = hiScoreTargetStrings + 0x800;
     sp1A8 = var_r7_2;
     sp1A0 = 1;
     var_r0_2 = 0;
@@ -6064,7 +6064,7 @@ void fn_8014F194(void *arg0) {
     } else {
         var_r7_3 = lbl_80559F0C;
     }
-    temp_r6_3 = lbl_8032D358 + 0x810;
+    temp_r6_3 = hiScoreTargetStrings + 0x810;
     sp19C = var_r7_3;
     sp194 = 1;
     var_r0_3 = 0;
@@ -6080,7 +6080,7 @@ void fn_8014F194(void *arg0) {
     } else {
         var_r6 = lbl_80559F0C;
     }
-    temp_r5_2 = lbl_8032D358 + 0x820;
+    temp_r5_2 = hiScoreTargetStrings + 0x820;
     sp190 = var_r6;
     sp188 = 1;
     var_r0_4 = 0;
@@ -6096,7 +6096,7 @@ void fn_8014F194(void *arg0) {
     } else {
         var_r6_2 = lbl_80559F0C;
     }
-    temp_r5_3 = lbl_8032D358 + 0x830;
+    temp_r5_3 = hiScoreTargetStrings + 0x830;
     sp184 = var_r6_2;
     sp17C = 1;
     var_r0_5 = 0;
@@ -6112,7 +6112,7 @@ void fn_8014F194(void *arg0) {
     } else {
         var_r6_3 = lbl_80559F0C;
     }
-    temp_r5_4 = lbl_8032D358 + 0x840;
+    temp_r5_4 = hiScoreTargetStrings + 0x840;
     sp178 = var_r6_3;
     sp170 = 1;
     var_r0_6 = 0;
@@ -6128,7 +6128,7 @@ void fn_8014F194(void *arg0) {
     } else {
         var_r6_4 = lbl_80559F0C;
     }
-    temp_r5_5 = lbl_8032D358 + 0x850;
+    temp_r5_5 = hiScoreTargetStrings + 0x850;
     sp16C = var_r6_4;
     sp164 = 1;
     var_r0_7 = 0;
@@ -6144,18 +6144,18 @@ void fn_8014F194(void *arg0) {
     } else {
         var_r11_2 = lbl_80559F0C;
     }
-    temp_r0_3 = lbl_8032D358 + 0x85C;
+    temp_r0_3 = hiScoreTargetStrings + 0x85C;
     sp160 = var_r11_2;
-    temp_r7 = lbl_8032D358 + 0x4D8;
+    temp_r7 = hiScoreTargetStrings + 0x4D8;
     sp15C = temp_r0_3;
     temp_r5_6 = (s32)(p + 0x45);
-    temp_r8_2 = lbl_8032D358 + 0x870;
+    temp_r8_2 = hiScoreTargetStrings + 0x870;
     sp25C = temp_r0_3;
     temp_r4_3 = (s32)(p + 0x59);
-    temp_r9 = lbl_8032D358 + 0x7F4;
+    temp_r9 = hiScoreTargetStrings + 0x7F4;
     sp158 = 1;
     temp_r3_3 = p + 0x6D;
-    temp_r10_2 = lbl_8032D358 + 0x888;
+    temp_r10_2 = hiScoreTargetStrings + 0x888;
     sp258 = 1;
     temp_r0_4 = (s32)(p + 0x81);
     sp260 = var_r11_2;
@@ -6197,32 +6197,32 @@ void fn_8014F194(void *arg0) {
     if ((s32)temp_r30 != 0) {
         var_r3 = lbl_80559F0C;
     } else {
-        var_r3 = getLocalizedText(lbl_8032D358 + 0x898);
+        var_r3 = getLocalizedText(hiScoreTargetStrings + 0x898);
     }
-    temp_r0_5 = lbl_8032D358 + 0x8B0;
+    temp_r0_5 = hiScoreTargetStrings + 0x8B0;
     sp118 = var_r3;
-    temp_r10_3 = lbl_8032D358 + 0x8BC;
+    temp_r10_3 = hiScoreTargetStrings + 0x8BC;
     sp2A8 = var_r3;
     temp_r9_2 = (s32)(p + 0x95);
-    temp_r12 = lbl_8032D358 + 0x8CC;
+    temp_r12 = hiScoreTargetStrings + 0x8CC;
     sp114 = temp_r0_5;
     temp_r8_3 = (s32)(p + 0x149);
-    temp_r28 = lbl_8032D358 + 0x8DC;
+    temp_r28 = hiScoreTargetStrings + 0x8DC;
     sp2A4 = temp_r0_5;
     temp_r7_2 = (s32)(p + 0xA9);
-    temp_r27 = lbl_8032D358 + 0x8EC;
+    temp_r27 = hiScoreTargetStrings + 0x8EC;
     sp110 = 1;
     temp_r6_4 = (s32)(p + 0x15D);
-    temp_r26 = lbl_8032D358 + 0x8FC;
+    temp_r26 = hiScoreTargetStrings + 0x8FC;
     sp2A0 = 1;
     temp_r5_7 = (s32)(p + 0xBD);
-    temp_r25 = lbl_8032D358 + 0x90C;
+    temp_r25 = hiScoreTargetStrings + 0x90C;
     sp104 = 1;
     temp_r4_4 = (s32)(p + 0x171);
-    temp_r24 = lbl_8032D358 + 0x91C;
+    temp_r24 = hiScoreTargetStrings + 0x91C;
     sp108 = temp_r10_3;
     temp_r3_4 = (s32)(p + 0xD1);
-    temp_r23 = lbl_8032D358 + 0x92C;
+    temp_r23 = hiScoreTargetStrings + 0x92C;
     sp10C = temp_r9_2;
     temp_r0_6 = (s32)(p + 0x185);
     sp2AC = 1;
@@ -6267,29 +6267,29 @@ void fn_8014F194(void *arg0) {
     spB0 = 1;
     spB4 = temp_r23;
     spB8 = temp_r0_6;
-    temp_r12_2 = lbl_8032D358 + 0x93C;
+    temp_r12_2 = hiScoreTargetStrings + 0x93C;
     sp304 = temp_r23;
     temp_r9_3 = (s32)(p + 0xE5);
     sp308 = temp_r0_6;
-    temp_r23_2 = lbl_8032D358 + 0x94C;
+    temp_r23_2 = hiScoreTargetStrings + 0x94C;
     temp_r8_4 = (s32)(p + 0x199);
     spA8 = temp_r12_2;
-    temp_r24_2 = lbl_8032D358 + 0x95C;
+    temp_r24_2 = hiScoreTargetStrings + 0x95C;
     temp_r7_3 = (s32)(p + 0xF9);
     sp310 = temp_r12_2;
-    temp_r25_2 = lbl_8032D358 + 0x96C;
+    temp_r25_2 = hiScoreTargetStrings + 0x96C;
     temp_r6_5 = (s32)(p + 0x1AD);
     sp300 = 1;
-    temp_r26_2 = lbl_8032D358 + 0x97C;
+    temp_r26_2 = hiScoreTargetStrings + 0x97C;
     temp_r5_8 = (s32)(p + 0x10D);
     spA4 = 1;
-    temp_r27_2 = lbl_8032D358 + 0x98C;
+    temp_r27_2 = hiScoreTargetStrings + 0x98C;
     temp_r4_5 = (s32)(p + 0x1C1);
     spAC = temp_r9_3;
-    temp_r28_2 = lbl_8032D358 + 0x99C;
+    temp_r28_2 = hiScoreTargetStrings + 0x99C;
     temp_r3_5 = (s32)(p + 0x121);
     sp30C = 1;
-    temp_r12_3 = lbl_8032D358 + 0x9AC;
+    temp_r12_3 = hiScoreTargetStrings + 0x9AC;
     temp_r0_7 = (s32)(p + 0x1D5);
     sp314 = temp_r9_3;
     sp98 = 1;
@@ -6334,21 +6334,21 @@ void fn_8014F194(void *arg0) {
     sp360 = 1;
     sp364 = temp_r12_3;
     sp368 = temp_r0_7;
-    temp_r0_8 = lbl_8032D358 + 0x9BC;
+    temp_r0_8 = hiScoreTargetStrings + 0x9BC;
     sp44 = 1;
     temp_r6_6 = p + 0x135;
-    temp_r7_4 = lbl_8032D358 + 0x9CC;
+    temp_r7_4 = hiScoreTargetStrings + 0x9CC;
     sp48 = temp_r0_8;
     temp_r5_9 = p + 0x1E9;
-    temp_r8_5 = lbl_8032D358 + 0x9DC;
+    temp_r8_5 = hiScoreTargetStrings + 0x9DC;
     sp370 = temp_r0_8;
     temp_r4_6 = (s32)(p + 0x225);
-    temp_r9_4 = lbl_8032D358 + 0x9F0;
+    temp_r9_4 = hiScoreTargetStrings + 0x9F0;
     sp4C = (s32)temp_r6_6;
     temp_r3_6 = p + 0x1FD;
     sp36C = 1;
     sp374 = (s32)temp_r6_6;
-    var_r10 = lbl_8032D358 + 0xA24;
+    var_r10 = hiScoreTargetStrings + 0xA24;
     sp38 = 1;
     sp3C = temp_r7_4;
     sp40 = (s32)temp_r5_9;
@@ -6368,11 +6368,11 @@ void fn_8014F194(void *arg0) {
     sp394 = temp_r9_4;
     sp398 = (s32)temp_r3_6;
     sp14 = 4;
-    sp18 = lbl_8032D358 + 0xA04;
+    sp18 = hiScoreTargetStrings + 0xA04;
     if ((s32)temp_r30 != 0) {
-        var_r10 = lbl_8032D358 + 0xA14;
+        var_r10 = hiScoreTargetStrings + 0xA14;
     }
-    temp_r11 = lbl_8032D358 + 0xA30;
+    temp_r11 = hiScoreTargetStrings + 0xA30;
     temp_r6_7 = p + 0x23C;
     sp1C = var_r10;
     var_r23 = p + 0x2C;
@@ -6429,7 +6429,7 @@ void fn_8014F194(void *arg0) {
     while ((s8)(*var_r6_10++ = *var_r3_3++) != 0) {
         if (--var_r5_7 <= 0) { var_r6_10[-1] = 0; break; }
     }
-    var_r4_7 = lbl_8032D358 + 0xA44;
+    var_r4_7 = hiScoreTargetStrings + 0xA44;
     var_r6_11 = p + 0x1FD;
     var_r5_8 = 0x28;
     while ((s8)(*var_r6_11++ = *var_r4_7++) != 0) {
@@ -6440,7 +6440,7 @@ void fn_8014F194(void *arg0) {
     var_r9 = p + 0x149;
     do {
         var_r7_4 = var_r8;
-        var_r5_9 = lbl_8032D358 + 0xA50;
+        var_r5_9 = hiScoreTargetStrings + 0xA50;
         var_r6_12 = 0x14;
         while ((s8)(*var_r7_4++ = *var_r5_9++) != 0) {
             if (--var_r6_12 <= 0) { var_r7_4[-1] = 0; break; }
@@ -6456,10 +6456,10 @@ void fn_8014F194(void *arg0) {
         var_ctr_2 -= 1;
     } while (var_ctr_2 != 0);
     *(s32 *)(p + 0x23C) = (s32)fn_80204CF0() + 1;
-    *(s32 *)(p + 0x1C) = addAnimByName(*(s32 *)(p + 8), lbl_8032D358 + 0xA60, &sp1E0);
-    *(s32 *)(p + 0x10) = (s32)createSoundObject(lbl_8032D358 + 0xA74, 1);
-    *(s32 *)(p + 0x14) = (s32)createSoundObject(lbl_8032D358 + 0xA84, 1);
-    *(s32 *)(p + 0x18) = (s32)createSoundObject(lbl_8032D358 + 0xA9C, 1);
+    *(s32 *)(p + 0x1C) = addAnimByName(*(s32 *)(p + 8), hiScoreTargetStrings + 0xA60, &sp1E0);
+    *(s32 *)(p + 0x10) = (s32)createSoundObject(hiScoreTargetStrings + 0xA74, 1);
+    *(s32 *)(p + 0x14) = (s32)createSoundObject(hiScoreTargetStrings + 0xA84, 1);
+    *(s32 *)(p + 0x18) = (s32)createSoundObject(hiScoreTargetStrings + 0xA9C, 1);
 }
 
 #pragma scheduling 603
@@ -6546,7 +6546,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
     s32 countCopy;
     f32 maxDistSq;
     sBonusScoreValue = kBonusScoreDefault;
-    strings = lbl_8032D358;
+    strings = hiScoreTargetStrings;
     getResourceValue(&infoValue, strings + 0xAB0, &sInfoKey);
     {
         ExprEval *eval = (ExprEval *)infoValue;
@@ -6679,7 +6679,7 @@ extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
 extern s32 roundHalfAwayFromZero(f32);
 extern void fn_80142B60(void *);
-extern u8 lbl_8032D358[];
+extern u8 hiScoreTargetStrings[];
 extern u8 lbl_8032E1E4[];
 extern u8 lbl_8032E1D8[];
 extern u8 lbl_8032E1CC[];
