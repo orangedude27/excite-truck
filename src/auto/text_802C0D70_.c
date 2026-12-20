@@ -186,7 +186,7 @@ extern float lbl_80564E48;
     updateSunFlarePosition((char *)gSunDirection);
 }
 #pragma pop
-/* Invalidate the cached sun/light resource id, then reload the sky resource and reapply its sun direction. */
+/* Invalidate the cached sun resource id, then reload the sky resource and reapply its sun direction. */
 void reloadSunDirection(void) {
     *(s32 *)gSunResourceId = -1;
     loadSkyModelSunDirection();
