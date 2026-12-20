@@ -1076,16 +1076,16 @@ void fn_80265598(void *obj) {
 /* Construct the current credits object: install its vtable (creditsObjectVtable),
  * clear the field at 0x14, publish it as the global current object, and zero
  * the float at 0x1C. */
-void constructCreditsObject(void *obj) {
+/* Construct the current credits object: install its vtable, clear the field at 0x14, publish it as the global current object, and zero the float at 0x1C. */ void constructCreditsObject(void *creditsObject) {
     extern void *gCreditsObject;
     extern char creditsObjectVtable[];
     extern float lbl_80563BF0;
     void *vtable = creditsObjectVtable;
     float initialValue = lbl_80563BF0;
-    *(void **)obj = vtable;
-    *(int *)((char *)obj + 0x14) = 0;
-    gCreditsObject = obj;
-    *(float *)((char *)obj + 0x1C) = initialValue;
+    *(void **)creditsObject = vtable;
+    *(int *)((char *)creditsObject + 0x14) = 0;
+    gCreditsObject = creditsObject;
+    *(float *)((char *)creditsObject + 0x1C) = initialValue;
 }
 
 /* Clear the global credits-object pointer and free the object when requested; return it. */ int destroyCreditsObject(int arg0, int arg1) {
