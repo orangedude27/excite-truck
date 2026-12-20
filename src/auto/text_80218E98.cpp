@@ -2101,7 +2101,7 @@ extern "C" int strcmp(const char *, const char *);
 #pragma dont_inline reset
 
 /* Return the int bound to this object at +0x264, or 0 when no value is bound. */
-extern "C" s32 fn_8021B3A0(void *widget) {
+extern "C" s32 getBoundStateValue(void *widget) {
     s32 *valuePtr = *(s32 **)((u8 *)widget + 0x264);
     if (valuePtr != 0) return *valuePtr;
     return 0;
