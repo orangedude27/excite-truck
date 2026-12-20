@@ -27,7 +27,7 @@ extern char gFixedViewMode;
 
 #pragma dont_inline on
 /* Convert the stored field-of-view angle (defaultFovDegrees, 61.5 degrees) to radians and cache it in gCachedFovRadians for the camera projection setup. */
-void cacheDefaultFovRadians(void) {
+/* Convert defaultFovDegrees (61.5) to radians and cache the result in gCachedFovRadians for camera projection. */ void cacheDefaultFovRadians(void) {
     f32 angleRadians = defaultFovDegrees;
     angleRadians = degToRadFactor * angleRadians;
     gCachedFovRadians = angleRadians;
