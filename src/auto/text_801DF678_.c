@@ -343,7 +343,7 @@ extern "C" int fn_801DF93C(int arg0)
 }
 #pragma cplusplus off
 void drawArtPanel(int, int);
-void drawArtPanelWithDefaultColor(int object, int value) { ((void (*)(int, int, int))drawArtPanel)(object, -1, value); }
+/* Draws the art panel with the default colour index (-1), like drawArtPanelDefaultColor but without the vtable lookup. */ void drawArtPanelWithDefaultColor(int object, int value) { ((void (*)(int, int, int))drawArtPanel)(object, -1, value); }
 
 #pragma cplusplus on
 struct Dummy_801DFE50 {
