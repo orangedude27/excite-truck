@@ -1171,11 +1171,11 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
     }
 }
 
-/* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocateSubtablePtr(s32 *value, s32 delta) {
+/* Relocate an embedded sub-table pointer during model resource fixup: add delta, leaving a zero (null) sentinel unchanged. */ /* Relocate an embedded pointer while mrModelFixupResource converts a model: add delta, but leave a zero (null) field untouched. */ void mrRelocateSubtablePtr(s32 *slot, s32 delta) {
     /* Add delta to *value, leaving a zero (null) sentinel unchanged. */
-    s32 ptr = *value;
+    s32 ptr = *slot;
     if (ptr != 0) {
-        *value = ptr + delta;
+        *slot = ptr + delta;
     }
 }
 
