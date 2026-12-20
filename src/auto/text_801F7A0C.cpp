@@ -144,7 +144,7 @@ s32 initObstacleShapeRecord(void *, void *);
 }
 
 extern "C" {
-extern s32 lbl_8055B1C8;
+extern s32 gScratchArenaRemaining;
 s32 fn_80204014(s32, s32, s32, void *);
 void *DrawList_getCurrentMatrix(void);
 void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
@@ -1944,7 +1944,7 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
     staticGobIdTable = (void **)zero;
     staticGobCount = zero;
     lbl_8055EC42 = (u8)checkStageItemsEnabled(stageContext);
-    lbl_8055B1C8 = -0x4E20;
+    gScratchArenaRemaining = -0x4E20;
 
     listHeadSlot = operatorNew(4, (void *)(stringPool + 0x3F8));
     if (listHeadSlot != 0)
@@ -2762,7 +2762,7 @@ extern "C" u8 lbl_8033B384[];
 }
 
 extern "C" s32 scratchArenaAlloc(s32 size) {
-#define sArenaRemaining lbl_8055B1C8
+#define sArenaRemaining gScratchArenaRemaining
     /* Allocate size bytes from the scratch arena: decrement the remaining-space
        counter and return its new value. */
     return sArenaRemaining -= size;
