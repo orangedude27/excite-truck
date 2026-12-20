@@ -2118,13 +2118,13 @@ u8 fn_80007C64(void *obj) {
     }
 }
 
-s32 sendArenaPreRaceUiCommand(void *ctx, void *value, s32 command, void *packedParam) {
+/* Handles arena pre-race overlay UI command 1000 by forwarding eventValue and the low 16 bits of packedParam to sendUiEventToArenaMaster. */ s32 sendArenaPreRaceUiCommand(void *overlay, void *eventValue, s32 command, void *packedParam) {
     /* For command 1000, forward `value` and the low 16 bits of the packed
      * parameter to the UI object's method; otherwise do nothing. */
     if ((u32)command == 0x3e8) {
         u32 bits = (u32)packedParam;
         s32 lowParam = bits & 0xFFFF;
-        return sendUiEventToArenaMaster((s32)value, lowParam);
+        return sendUiEventToArenaMaster((s32)eventValue, lowParam);
     }
     return 0;
 }
