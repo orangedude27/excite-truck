@@ -66,4 +66,4 @@ int handleWorldEventDraw(const void *p) {
 #pragma scheduling reset
 /* Unregisters the handleWorldEventDraw world-event handler (registered for type 3 by
    registerWorldEventDebugDrawHandler) by clearing its slot in the event handler table. */
-void unregisterWorldEventHandler(void) { EventUnInstallHandler(handleWorldEventDraw); }
+/* Unregister the handleWorldEventDraw handler from the world-event registry (its slot is cleared). */ void unregisterWorldEventHandler(void) { EventUnInstallHandler(handleWorldEventDraw); }
