@@ -2720,7 +2720,7 @@ poll_drive:
 typedef struct DvdStream {
     void *readAt;          /* 0x00 fn_8011A388: read at an absolute file offset */
     void *read;            /* 0x04 fn_8011A8FC: read the next bytes of the stream */
-    void *roundSize;       /* 0x08 fn_8011AC04: round a read size up to a 32 KiB block */
+    void *roundSize;       /* 0x08 dvdStreamRoundSize: round a read size up to a 32 KiB block */
     void *setBuffer;       /* 0x0C dvdStreamSetBuffer: give the stream its ring buffer */
     void *poll;            /* 0x10 dvdStreamPoll: pump the drive and report the stream state */
     void *close;           /* 0x14 dvdStreamClose */
@@ -3147,7 +3147,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
 #pragma dont_inline reset
 /* DVD stream callback: round the requested read size up to a 32 KiB block
  * boundary (the stream argument is unused). */
-s32 fn_8011AC04(s32 stream, s32 size) {
+s32 dvdStreamRoundSize(s32 stream, s32 size) {
 #define DVD_BLOCK_ROUND 0x7FFF     /* added before masking to round up */
 #define DVD_BLOCK_MASK 0xFFFF8000  /* keeps only 32 KiB-aligned bits */
     return (size + DVD_BLOCK_ROUND) & DVD_BLOCK_MASK;
@@ -3188,7 +3188,7 @@ extern void dvdStreamCancel(void *);
 
 extern u32 fn_8011A388(void*, s32, s32, u32);
 extern u32 fn_8011A8FC(void *, s32, s32, void *, u32);
-extern s32 fn_8011AC04(s32, s32);
+extern s32 dvdStreamRoundSize(s32, s32);
 extern void dvdStreamSetBuffer(void*, s32, s32, s32, s32);
 extern s32 dvdStreamPoll(DVDFileInfo*);
 extern void dvdStreamClose(void*);
@@ -3238,7 +3238,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     }
     ((void**)arg0)[0] = fn_8011A388;
     ((void**)arg0)[1] = fn_8011A8FC;
-    ((void**)arg0)[2] = fn_8011AC04;
+    ((void**)arg0)[2] = dvdStreamRoundSize;
     ((void**)arg0)[3] = dvdStreamSetBuffer;
     ((void**)arg0)[4] = dvdStreamPoll;
     ((void**)arg0)[5] = dvdStreamClose;
@@ -8434,7 +8434,6 @@ void fn_80124AD8(void *arg0, void *arg1)
   f32 temp2;
   f32 *temp3;
   f32 temp4;
-  do {
   temp3 = (f32 *) arg0;
   temp_f1 = temp3[2];
   temp_f0 = ((f32 *) arg0)[10];
@@ -8470,7 +8469,6 @@ void fn_80124AD8(void *arg0, void *arg1)
   temp_f5_2 = temp_f10 - temp_f5;
   temp_f22_2 = temp_f12 + temp_f11;
   temp_f7 = temp_f25 + temp_f26;
-  } while (0);
   ;
   temp_f4_2 = temp_f23 + temp_f6;
   temp_f11_2 = temp_f3_2 + temp_f7;
@@ -8842,25 +8840,26 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
     s16 *in = inp;
     s32 *quant = quantp;
     s32 tmp[64];
-    s32 *t;
-    s32 *t2;
+    s32 *t_1;
+    s32 *t_2;
     s32 i;
+    s32 t0;
 
-    t = tmp;
+    t_1 = tmp;
     for (i = 0; i < 8; i++) {
         if (((in[8] | in[24] | in[16] | in[32]) | (in[48] | in[40] | in[56])) == 0) {
             s32 dc = (in[0] * quant[0]) >> 11;
             in++;
             quant++;
-            t[0] = dc;
-            t[8] = dc;
-            t[16] = dc;
-            t[24] = dc;
-            t[32] = dc;
-            t[40] = dc;
-            t[48] = dc;
-            t[56] = dc;
-            t++;
+            t_1[0] = dc;
+            t_1[8] = dc;
+            t_1[16] = dc;
+            t_1[24] = dc;
+            t_1[32] = dc;
+            t_1[40] = dc;
+            t_1[48] = dc;
+            t_1[56] = dc;
+            t_1++;
         } else {
             s32 v0 = (in[0] * quant[0]) >> 11;
             s32 v2 = (in[16] * quant[16]) >> 11;
@@ -8890,27 +8889,27 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
             s32 h3 = (((o2 * 0x8A9) >> 11) - h0) + h2;
             in++;
             quant++;
-            t[0] = f0 + g0;
-            t[56] = f0 - g0;
-            t[8] = f2 + h1;
-            t[48] = f2 - h1;
-            t[16] = f3 + h2;
-            t[40] = f3 - h2;
-            t[32] = f1 + h3;
-            t[24] = f1 - h3;
-            t++;
+            t_1[0] = f0 + g0;
+            t_1[56] = f0 - g0;
+            t_1[8] = f2 + h1;
+            t_1[48] = f2 - h1;
+            t_1[16] = f3 + h2;
+            t_1[40] = f3 - h2;
+            t_1[32] = f1 + h3;
+            t_1[24] = f1 - h3;
+            t_1++;
         }
     }
-    t = tmp;
+    t_2 = tmp;
     for (i = 0; i < 8; i++) {
-        s32 r27 = t[2] + t[6];
-        s32 r28 = (((t[2] - t[6]) * 0xB50) >> 11) - r27;
-        s32 r30 = t[5] - t[3];
-        s32 r25 = t[5] + t[3];
-        s32 r6 = t[1] - t[7];
-        s32 r24 = t[1] + t[7];
-        s32 r26 = t[0] + t[4];
-        s32 r25b = t[0] - t[4];
+        s32 r27 = t_2[2] + t_2[6];
+        s32 r28 = (((t_2[2] - t_2[6]) * 0xB50) >> 11) - r27;
+        s32 r30 = t_2[5] - t_2[3];
+        s32 r25 = t_2[5] + t_2[3];
+        s32 r6 = t_2[1] - t_2[7];
+        s32 r24 = t_2[1] + t_2[7];
+        s32 r26 = t_2[0] + t_2[4];
+        s32 r25b = t_2[0] - t_2[4];
         s32 r29 = r24 + r25;
         s32 r11 = r26 + r27;
         s32 r7 = ((r30 + r6) * 0xEC8) >> 11;
@@ -8928,7 +8927,7 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
         out[5] = ((r25c - r26b) + 0x7F) >> 8;
         out[4] = (r0 + r24c + 0x7F) >> 8;
         out[3] = ((r0 - r24c) + 0x7F) >> 8;
-        t += 8;
+        t_2 += 8;
         out += stride;
     }
 }
