@@ -2663,9 +2663,9 @@ extern "C" s32 vfStatusToMask(s32 status) {
 }
 #pragma dont_inline reset
 
-extern "C" s32 selectOnSuccess(s32 cond, s32 value) {
+/* Return value when status == 0 (success); any other status yields 0. */ extern "C" s32 selectOnSuccess(s32 status, s32 value) {
     /* Return value only when cond is zero; any other condition yields 0. */
-    switch (cond) {
+    switch (status) {
     default:
         return 0;
     case 0:
