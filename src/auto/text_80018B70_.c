@@ -270,7 +270,7 @@ s32 isCarUnlockPending(void) {
 #pragma dont_inline off
 
 extern char lbl_8055D588;
-extern s32 lbl_8055DDF8;
+extern s32 gSharedStorageWord;
 extern void *gUnlockableProperties;
 extern char gCarUnlockCareerCompletedKey[];
 extern char lbl_802FD3CC[];

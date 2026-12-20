@@ -847,7 +847,7 @@ DECL_SECTION(".sdata") extern u8 wpadChannelInfoReceived[];
 extern "C" s32 isChannelSoundActive(void *arg0, s32 arg1);
 extern "C" void markWpadInfoReceived(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
-extern u32 lbl_8055DDF8;
+extern u32 gSharedStorageWord;
 extern "C" void RemoteSpk_handleAction(s32, s32);
 
 #include <revolution/MEM/mem_allocator.h>

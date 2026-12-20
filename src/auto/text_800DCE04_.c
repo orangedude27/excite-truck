@@ -3,13 +3,13 @@
 
 #include <types.h>
 
-extern u32 lbl_8055DDF8; /* shared storage word that several pointer globals alias */
+extern u32 gSharedStorageWord; /* shared storage word that several pointer globals alias */
 extern u32 lbl_8055DE00; /* sentinel that ends a layout's pane list */
 
 /* Static constructor (.ctors): points the layout pane-list end sentinel lbl_8055DE00
- * at the shared storage word lbl_8055DDF8 so the list terminates on that word. */
+ * at the shared storage word gSharedStorageWord so the list terminates on that word. */
 void initLayoutListEndSentinel(void) {
-    lbl_8055DE00 = (unsigned int)&lbl_8055DDF8;
+    lbl_8055DE00 = (unsigned int)&gSharedStorageWord;
 }
 
 #pragma force_active on

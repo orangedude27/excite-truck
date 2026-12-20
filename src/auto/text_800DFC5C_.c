@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_8055DDF8;
+extern unsigned int gSharedStorageWord;
 extern unsigned int lbl_8055DE08;
 /* Static initializer: point the global sentinel pointer at the shared storage
  * word that several globals alias. */
 void initSharedPointer(void) {
-    lbl_8055DE08 = (unsigned int)&lbl_8055DDF8;
+    lbl_8055DE08 = (unsigned int)&gSharedStorageWord;
 }
 
 #pragma force_active on

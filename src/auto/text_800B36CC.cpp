@@ -897,7 +897,7 @@ DECL_SECTION(".sdata") extern u8 wpadChannelInfoReceived[];
 extern "C" s32 isChannelSoundActive(void *arg0, s32 arg1);
 extern "C" void markWpadInfoReceived(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
-extern u32 lbl_8055DDF8;
+extern u32 gSharedStorageWord;
 extern "C" void RemoteSpk_handleAction(s32, s32);
 
 #include <revolution/MEM/mem_allocator.h>
@@ -23508,7 +23508,7 @@ extern "C" void fn_800C7998(void *arg0) {
 
 /* Getter for the address of the shared storage word that several pointer globals alias. */
 extern "C" u32* fn_800C7C68(void) {
-return &lbl_8055DDF8;
+return &gSharedStorageWord;
 }
 
 extern "C" u8 readWpadSpeakerVolume(void);

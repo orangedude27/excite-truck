@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_8055DDF8;
+extern unsigned int gSharedStorageWord;
 extern unsigned int lbl_8055DE10;
 /* Static constructor (.ctors): points the layout shared-object sentinel lbl_8055DE10
- * at the shared storage word lbl_8055DDF8 so callers can detect the empty list. */
+ * at the shared storage word gSharedStorageWord so callers can detect the empty list. */
 void initLytSharedObjectSentinel(void) {
-    lbl_8055DE10 = (unsigned int)&lbl_8055DDF8;
+    lbl_8055DE10 = (unsigned int)&gSharedStorageWord;
 }
 
 #pragma force_active on
