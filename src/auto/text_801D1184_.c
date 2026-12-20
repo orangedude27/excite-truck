@@ -21,7 +21,7 @@ void createCarelmgr(void) {
     }
 }
 /* Tail-call trampoline into fillCarEntry. */
-void fn_801D11D4(void) {
+void fillCarEntryThunk(void) {
     fillCarEntry();
 }
 
@@ -131,7 +131,7 @@ extern void *constructNewArray();
 }
 void fn_801D1458(void *arg0, int entryIndex) {
 #define sEntries carEntryArray
-#define processEntry fn_801D11D4
+#define processEntry fillCarEntryThunk
     /* Process the 0x34-byte entry at entryIndex in the entry array through the
        per-entry trampoline (which tail-calls into fillCarEntry). */
     ((void (*)(int))processEntry)(sEntries + entryIndex * 0x34);
