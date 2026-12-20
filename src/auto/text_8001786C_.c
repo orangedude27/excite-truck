@@ -95,7 +95,7 @@ s32 atoi(void);
     *(s32*)((char*)list + 0x24) = vehicleIndex + 1;
 }
 #pragma scheduling on
-/* isVehicleOverrideEnabled: whether a driver takes his vehicle from the vehicle record's alternate list instead of the one picked for him; always off in this build. */
+/* Whether a driver takes his vehicle from the vehicle record's alternate list instead of the one picked for him; always off in this build. */
 s32 isVehicleOverrideEnabled(void) { return 0; }
 
 /* Apply the currently selected alternate vehicle for a vehicle number to the given driver. */
