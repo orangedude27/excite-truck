@@ -1910,7 +1910,7 @@ extern void bta_hh_free_buf(void *);
 extern u8 *pBtaHhCfg;
 extern u8 lbl_80315A64[];
 extern void bta_hh_free_buf(void *);
-void btmSetInitDefaults(void) {
+/* Set btm_cb's init defaults: link_policy_settings 0x7D00 and acl_disc_reason 0xFF (HCI error code). */ void btmSetInitDefaults(void) {
     /* BTM init defaults: set control-block field +0x4C6 to 0x7D00 and byte +0x27BF to 0xFF. */
     *(u16 *)(btmControlBlock + 0x4C6) = 0x7D00;
     btmControlBlock[0x27BF] = 0xFF;
