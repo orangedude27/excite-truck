@@ -253,12 +253,12 @@ int fn_801A6724(void *arg0) {
     return ret;
 }
 extern float sCameraSeedMinusOne;
-void setCameraMoveRunning(void *camera) {
+/* Mark the attached move running (flag at +0x2704 = 1) and seed the camera up/side vector at +0x11C with -1.0f. */ void setCameraMoveRunning(void *camera) {
     /* When a move starts attached, mark the followed move as running (0x2704 = 1)
        and seed the camera's up/side vector block (0x11C) with -1.0f. */
-    float negativeOne = sCameraSeedMinusOne;
+    float seed = sCameraSeedMinusOne;
     *(int *)((char *)camera + 0x2704) = 1;
-    *(float *)((char *)camera + 0x11C) = negativeOne;
+    *(float *)((char *)camera + 0x11C) = seed;
 }
 
 extern void updateNodeTransform(void *);
