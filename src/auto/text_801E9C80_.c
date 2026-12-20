@@ -56,7 +56,7 @@ s32 probeContact(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
 s32 resolveGroundSurface(void *, void *, s32, s32, s32, s32);
 extern f32 lbl_80562E2C;
 /* Reset a 16-bit index/value to -1 (the invalid-index sentinel). */
-void invalidateIndex(s16 *index) { *index = -1; }
+/* Resets a 16-bit index/value to -1, the invalid-index sentinel. */ void invalidateIndex(s16 *index) { *index = -1; }
 
 /* Alternate tail-call entry point for the ground-height query: branches straight
  * to getGroundHeightAt with the caller's registers untouched, so callers pass the same
