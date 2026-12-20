@@ -38,7 +38,7 @@ typedef unsigned int u32;
 extern int sscanf(const char *, const char *, ...);
 extern float s_waterSurfaceY;
 extern float sWaterSurfaceHeight;
-extern int lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0;
+extern int sWaterColorShallow, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0;
 extern float sWaveRateBase;
 extern char lbl_8034ACA0[];
 #pragma small_data on
@@ -110,7 +110,7 @@ extern "C" void loadWaterSettings(void) {
     Resource *style;
     Resource *resource;
     sWaterSurfaceHeight = 0.7f;
-    lbl_8055FAE4 = 0xE0005030;
+    sWaterColorShallow = 0xE0005030;
     lbl_8055FAE8 = 0xE0FFFFFF;
     lbl_8055FAEC = 0x202040;
     lbl_8055FAF0 = 0xE0001040;
@@ -122,11 +122,11 @@ extern "C" void loadWaterSettings(void) {
             style = 0;
         if (style != 0) {
             sWaterSurfaceHeight = style->setScale(strings + 0x44, sWaterSurfaceHeight);
-            lbl_8055FAE4 = parseColorOrDefault(style->setProperty(strings + 0x54, (const char *)&lbl_8055CF80), lbl_8055FAE4);
+            sWaterColorShallow = parseColorOrDefault(style->setProperty(strings + 0x54, (const char *)&lbl_8055CF80), sWaterColorShallow);
             lbl_8055FAE8 = parseColorOrDefault(style->setProperty(strings + 0x68, (const char *)&lbl_8055CF80), lbl_8055FAE8);
             lbl_8055FAEC = parseColorOrDefault(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), lbl_8055FAEC);
             lbl_8055FAF0 = parseColorOrDefault(style->setProperty(strings + 0x90, (const char *)&lbl_8055CF80), lbl_8055FAF0);
-            Abend_Log(strings + 0xA4, lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0);
+            Abend_Log(strings + 0xA4, sWaterColorShallow, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0);
         }
         releaseValueFile(resource);
     }
@@ -1264,7 +1264,7 @@ extern void fn_802C03F0(void *arg0)
     {
       v1 = (float) dZero;
     }
-    r29 = fn_802C03E0(lerpPackedColor(lbl_8055FAE4, lbl_8055FAE8, v1 * v1)) & 0xFF;
+    r29 = fn_802C03E0(lerpPackedColor(sWaterColorShallow, lbl_8055FAE8, v1 * v1)) & 0xFF;
     r26 = 0;
     do
     {
