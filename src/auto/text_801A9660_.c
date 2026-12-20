@@ -2111,7 +2111,7 @@ void constructDynamicObstacle(void *obstacle, void *cfg) {
 }
 #pragma pop
 extern void notifyEventListenersList2(void *arg0, void *arg1);
-void fn_801AD7A4(void *object, void *unused, void *eventData, int slotIndex) {
+void notifyObstacleSlotEvent(void *object, void *unused, void *eventData, int slotIndex) {
     /* Forward an event notification to listeners for slot indices below 8, using the object's subobject at +0x23C when present. */
     if (slotIndex >= 8) return;
     if (object != 0) object = (char *)object + 0x23C;
