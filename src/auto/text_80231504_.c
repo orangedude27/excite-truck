@@ -476,7 +476,7 @@ loop_test:
 #pragma pop
 
 #pragma scheduling invalid_target
-void clearPictureDrawQueue(void) {
+/* Clears the pending picture draw queue: resets its record count to zero. */ void clearPictureDrawQueue(void) {
     /* Clear the pending-record queue by resetting its entry count to zero. */
     gPictureDrawQueue[1] = 0;
 }
