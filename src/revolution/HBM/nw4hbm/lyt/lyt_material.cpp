@@ -380,6 +380,11 @@ Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
         if (indStageNum) {
             SetIndStageNum(indStageNum);
 
+            /* The 4-byte memberwise copy below is the compiler-generated
+             * IndirectStage::operator= (__as__Q36nw4hbm3lyt13IndirectStage..., 0x800D886C).
+             * It has no explicit C here: MWCC refuses an out-of-class definition
+             * of the implicit operator= ("object redefined"), and the in-class
+             * form would require editing the shared header types.h. */
             IndirectStage* indirectStages = GetIndirectStageAry();
             const IndirectStage* pResIndStg = detail::ConvertOffsToPtr<IndirectStage>(pRes, resOffs);
             for (int i = 0; i < indStageNum; i++) {
