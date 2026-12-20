@@ -4027,7 +4027,7 @@ extern "C" void UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransfor
     }
 }
 
-extern "C" void fn_800DC204(void* pane, void* flag) {
+extern "C" void unbindAnimationThunk(void* pane, void* flag) {
     /* Virtual dispatch thunk: forward to vtable slot 16 (Pane::UnbindAnimation) with a null transform and the caller's flag. */
     struct UnbindPane {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

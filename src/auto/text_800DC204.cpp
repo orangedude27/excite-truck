@@ -4012,7 +4012,7 @@ extern "C" void UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransfor
     }
 }
 
-extern "C" void fn_800DC204(void* pane, void* flag) {
+extern "C" void unbindAnimationThunk(void* pane, void* flag) {
     /* Virtual dispatch thunk: forward to vtable slot 16 (Pane::UnbindAnimation) with a null transform and the caller's flag. */
     struct UnbindPane {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -4216,36 +4216,37 @@ void nw4r::lyt::Pane::LoadMtx(const nw4r::lyt::DrawInfo& info) {
 extern "C" f32 lbl_80560EC0;
 #pragma peephole off
 extern "C" GetVtxPosResult GetVtxPos__Q34nw4r3lyt4PaneCFv(void* self) {
-    u8 n = *(u8*)((u8*)self + 0xCC);
-    s32 r = n % 3;
     GetVtxPosResult result;
-    result.x = lbl_80560EA8;
-    result.y = lbl_80560EA8;
-    switch (r) {
-    case 0:
+    result.x = 0.0f;
+    result.y = 0.0f;
+
+    u8 basePosition = *(u8*)((u8*)self + 0xCC);
+    switch (basePosition % 3) {
     default:
-        result.x = lbl_80560EA8;
+    case 0:
+        result.x = 0.0f;
         break;
     case 1:
-        result.x = -*(f32*)((u8*)self + 0x4C) * lbl_80560EC0;
+        result.x = -*(f32*)((u8*)self + 0x4C) / 2.0f;
         break;
     case 2:
         result.x = -*(f32*)((u8*)self + 0x4C);
         break;
     }
-    s32 q = n / 3;
-    switch (q) {
-    case 0:
+
+    switch (*(u8*)((u8*)self + 0xCC) / 3) {
     default:
-        result.y = lbl_80560EA8;
+    case 0:
+        result.y = 0.0f;
         break;
     case 1:
-        result.y = -*(f32*)((u8*)self + 0x50) * lbl_80560EC0;
+        result.y = -*(f32*)((u8*)self + 0x50) / 2.0f;
         break;
     case 2:
         result.y = -*(f32*)((u8*)self + 0x50);
         break;
     }
+
     return result;
 }
 /* Returns the 32-bit word held at offset 0x28 of a layout object. */
