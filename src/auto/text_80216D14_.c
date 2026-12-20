@@ -991,7 +991,7 @@ void moveMenuSelectionUp(void *menu) { moveMenuSelection(menu, 0, 1); }
     return 0;
 }
 
-/* Clear the menu group's current selection index (field at 0x498) to -1 (none). */
+/* Set the menu group's current selection index (field at 0x498) back to -1 (none). */
 void clearMenuGroupSelection(void *group) {
     *(int *)((char *)group + 0x498) = -1;
 }
