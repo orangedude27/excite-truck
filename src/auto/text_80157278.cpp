@@ -1624,7 +1624,7 @@ extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
 }
 #pragma pop
 /* Return nonzero when the car's +0x2620 state flag is 0 (car idle/stopped). */
-extern "C" s32 isCarIdle(void *unused, s32 *car) { return *(s32 *)((u8 *)car + 0x2620) == 0; }
+/* Callback predicate: nonzero when the car's +0x2620 state flag is clear (car idle/stopped). */ extern "C" s32 isCarIdle(void *self, s32 *car) { return *(s32 *)((u8 *)car + 0x2620) == 0; }
 
 /* Always-false predicate stub of the frame-driven player module, reached only
    through a callback table; the neighbouring isCarIdle is the one real test
