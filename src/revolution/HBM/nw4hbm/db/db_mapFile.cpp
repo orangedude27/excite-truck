@@ -94,6 +94,7 @@ MapFileHandle MapFile_RegistOnDvd(void* buffer, char const* filePath, OSModuleIn
     return pMapFile;
 }
 
+// True once at least one map file has been opened for this debug session.
 bool MapFile_Exists(void) { return sMapFileList ? true : false; }
 
 static u8 GetCharOnMem_(u8 const* buf) { return *buf; }
