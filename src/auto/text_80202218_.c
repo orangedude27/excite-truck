@@ -134,9 +134,7 @@ int computeWrappedModPoolSlotIndex(int centerIndex, int radius, int stride, int 
 #pragma pop
 /* Return a pointer to the stored requested position vector. */
 void *getRequestedPosition(void) {
-#define sRequestedPos sRequestedPosition
-    return sRequestedPos;
-#undef sRequestedPos
+    return sRequestedPosition;
 }
 
 #pragma push
