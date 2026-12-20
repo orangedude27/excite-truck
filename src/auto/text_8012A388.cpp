@@ -557,7 +557,7 @@ extern "C" void fn_8012AC98(s32 parser) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-extern "C" s32 fn_8012ACA0(void *arg0, void *arg1, s32 arg2) {
+extern "C" s32 checkResTocEntries(void *arg0, void *arg1, s32 arg2) {
     char sp10[128];
     s32 spC;
     u8 sp8;
@@ -750,7 +750,7 @@ done2:
         *(s32 *)(node + 0xA0) = data;
         if (header[3] & 1) {
             *(s32 *)(node + 0x60) = 0;
-            parseResult = fn_8012ACA0(node, (void *)data, size);
+            parseResult = checkResTocEntries(node, (void *)data, size);
         } else {
             *(s32 *)(node + 0x60) = *(s32 *)(node + 0xA0);
             parseResult = ((s32 (*)(void *, s32))validateResToc)(node, size);
@@ -1578,7 +1578,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
             Abend_Panic(lbl_8032ADF4);
         if (*(s32 *)(self + 0x78) & 1) {
             *(s32 *)(self + 0x64) = 0;
-            result = ((s32 (*)(void *, void *, s32, s32))fn_8012ACA0)(
+            result = ((s32 (*)(void *, void *, s32, s32))checkResTocEntries)(
                 self + 4, (u8 *)*(void **)(self + 0xC8) + *(s32 *)(self + 0x84),
                 *(s32 *)(self + 0xC0) - *(s32 *)(self + 0x84), *(s32 *)(self + 0x84));
         } else {
@@ -2064,7 +2064,7 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
             s32 avail = object[0xC0 / 4] - off;
             u8 *ptr = base + off;
             object[0x64 / 4] = 0;
-            result = fn_8012ACA0(self + 4, ptr, avail);
+            result = checkResTocEntries(self + 4, ptr, avail);
         } else {
             s32 off = object[0x84 / 4];
             u8 *base = *(u8 **)(self + 0xC8);
