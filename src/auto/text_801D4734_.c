@@ -3760,7 +3760,7 @@ extern void removeFromDispatchList(int);
 /* Unregister a created listener object from the dispatch list: the list stores
  * object+4 (past the vtable), so advance a non-null object by 4 before asking
  * removeFromDispatchList to find and remove it; a null object is passed through unchanged. */
-void removeListenerFromDispatchList(int object) {
+/* Unregister a listener object: the dispatch list stores object+4, so advance a non-null object by 4, then remove it via removeFromDispatchList; null passes through. */ void removeListenerFromDispatchList(int object) {
     if (object != 0) {
         object += 4;
     }
