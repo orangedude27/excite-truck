@@ -649,16 +649,16 @@ void fn_802B257C(void *arg0)
    #pragma optimization_level 3
    #pragma opt_pointer_aliasing on
 /* Append *pValue to the { void **data; int count; } pointer vector and return the new slot. */
-void **appendMaterialItemEntry(void *vec, void **__restrict pValue) {
+/* Append *pValue to the { void **data; int count; } pointer vector and return the new slot. */ void **appendMaterialItemEntry(void *list, void **__restrict pValue) {
     int index;
-    void **data;
+    void **entries;
     int newIndex;
-    index = ((int *)vec)[1];
-    data = *(void ***)vec;
+    index = ((int *)list)[1];
+    entries = *(void ***)list;
     newIndex = index + 1;
-    ((int *)vec)[1] = newIndex;
-    data[index] = *pValue;
-    return &data[index];
+    ((int *)list)[1] = newIndex;
+    entries[index] = *pValue;
+    return &entries[index];
 }
  #pragma pop
 
