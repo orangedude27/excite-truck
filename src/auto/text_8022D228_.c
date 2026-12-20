@@ -354,11 +354,11 @@ int fn_8022DBE8(void *selector) {
     return tags[*(int *)((char *)selector + 0xC)];
 }
 
-void advanceSelectorIndex(void *selector) {
-    /* Advance the selector's index (+0xC) by one, wrapping back to 0 when it reaches the count (+0x10). */
-    int nextIndex = *(int *)((char *)selector + 0xC) + 1;
-    *(int *)((char *)selector + 0xC) = nextIndex;
-    if (nextIndex >= *(int *)((char *)selector + 0x10)) *(int *)((char *)selector + 0xC) = 0;
+/* Advance the IndexSelector's index by one, wrapping back to 0 when it reaches the count. */
+void advanceSelectorIndex(IndexSelector *selector) {
+    int nextIndex = selector->index + 1;
+    selector->index = nextIndex;
+    if (nextIndex >= selector->count) selector->index = 0;
 }
 
 void fn_8022DC20(IndexSelector *selector) {
