@@ -1064,7 +1064,7 @@ extern f32 lbl_805617D4;
 }
 
 /* Write the two-float pair (x, y) into the output at +0/+4; the remaining arguments are unused. */
-void storeVec2Pair(void *out, void *context, float x, float y, float unusedA, float unusedB) {
+/* Write the (x, y) float pair into the output's two components; the context and extra args are unused. */ void storeVec2Pair(void *out, void *context, float x, float y, float unusedA, float unusedB) {
     *(f32 *)((u8 *)out + 0) = x;
     *(f32 *)((u8 *)out + 4) = y;
 }
