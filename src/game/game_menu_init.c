@@ -215,7 +215,7 @@ void fn_800049C0(void) DECOMP_DONT_INLINE {
 }
 #pragma scheduling on
 /* Handle one init-table entry: when it matches the special winky id, run the per-language init. */
-void fn_80004AB8(u32 initId) DECOMP_DONT_INLINE {
+void handleInitTableLocaleEntry(u32 initId) DECOMP_DONT_INLINE {
     if (initId == localeEntryId) {
         getLocaleNameForCurrentLanguage();
     }
@@ -227,7 +227,7 @@ void fn_80004AB8(u32 initId) DECOMP_DONT_INLINE {
  * per-entry hook first. */
 void LoadInitTableResources(void) DECOMP_DONT_INLINE {
 #define sInitTable lbl_802FAFA0
-#define handleStartupEntry fn_80004AB8
+#define handleStartupEntry handleInitTableLocaleEntry
     u32 *resourceName;
 
     for (resourceName = sInitTable; *resourceName != 0; resourceName++) {
@@ -243,7 +243,7 @@ void LoadInitTableResources(void) DECOMP_DONT_INLINE {
 void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
     /* During bootstrap teardown, walk the null-terminated init table, handling each entry and releasing its resource. */
 #define sInitTable lbl_802FAFA0
-#define HandleEntry fn_80004AB8
+#define HandleEntry handleInitTableLocaleEntry
 #define ReleaseResource releaseResourceSet
     u32 *entry;
     for (entry = sInitTable; *entry != 0; entry++) {
