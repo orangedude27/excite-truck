@@ -1,7 +1,7 @@
 #include "math.h"
 
 extern void Abend_Log(const char *, ...);
-extern void fn_801D02B0(void);
+extern void initSurfaceRecTable(void);
 extern void initGroundData(int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -613,7 +613,7 @@ void freeGroundDescThunk(void) {
         gGroundCleanupCallback = (void (*)(int))freeGroundDescThunk;
     }
     gGroundActive = 1;
-    fn_801D02B0();
+    initSurfaceRecTable();
 }
 #pragma scheduling on
 /* Empty stub / no-op placeholder. */

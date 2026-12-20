@@ -28,11 +28,11 @@ extern void releaseValueFile(SurfObj *);
 extern int sprintf(char *, const char *, ...);
 extern char lbl_8055AB58, lbl_8055AB60, lbl_8055AB68, lbl_8055AB70, lbl_8055AB78;
 typedef struct { float f[3]; signed char b0; unsigned char b1; short pad; int i; } SurfRec;
-/* Clear the surface-record initialization flag at sSurfaceRecInitFlag (set by fn_801D02B0). */
+/* Clear the surface-record initialization flag at sSurfaceRecInitFlag (set by initSurfaceRecTable). */
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma scheduling invalid_target
-extern "C" void fn_801D02B0(void) {
+extern "C" void initSurfaceRecTable(void) {
     class SurfObjV {
     public:
         virtual SurfObjV *get(char *);
