@@ -1900,7 +1900,7 @@ void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
     *(float *)((char *)light + 0x320) = c;
 }
 
-void fn_80181474(void *obj, float x, float y) {
+void setRumbleAxisValues(void *obj, float x, float y) {
     /* Set the two rumble-parameter floats at +0x324/+0x328 (read by updateRumbleParameters). */
     *(float *)((char *)obj + 0x324) = x;
     *(float *)((char *)obj + 0x328) = y;
