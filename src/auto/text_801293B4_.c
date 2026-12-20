@@ -24,7 +24,7 @@ void __AXDSPInitCallback_801293D0(void) {
     lbl_8055DFC0 = 0;
 }
 
-void readAXDmaBuffer(void *dst) {
+/* Copy the AX DSP DMA work buffer (0x4000 bytes) out to dst; inverse of writeAXDmaBuffer. */ void readAXDmaBuffer(void *dst) {
     /* Copy 0x4000 bytes from the AX DSP DMA buffer into dst (inverse of writeAXDmaBuffer). */
     memcpy(dst, gAXDmaBuffer, 0x4000);
 }
