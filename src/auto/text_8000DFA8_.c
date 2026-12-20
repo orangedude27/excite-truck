@@ -2028,7 +2028,7 @@ f32 fn_80011E60(void) {
 
 /* Vertical centre of the whole-screen layout box gScreenLayoutBox, stored as
  * {top, left, right, bottom}: (top + bottom) * 0.5 (gFloatHalf). */
-f32 getScreenLayoutVerticalCentre(void) {
+/* Vertical centre of the whole-screen layout box gScreenLayoutBox ({top,left,right,bottom}): (top + bottom) * 0.5. */ f32 getScreenLayoutVerticalCentre(void) {
     f32 verticalCenter;
     verticalCenter = gScreenLayoutBox[0] + gScreenLayoutBox[3];
     return verticalCenter * gFloatHalf;
