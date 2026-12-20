@@ -942,7 +942,8 @@ void setSelectorIndex(void *selector, s32 index) {
     return *(s32 *)(*(char **)((char *)selector + 0x1C));
 }
 
-/* Clear the selector's +0x18 table/index pointer to the invalid -1 sentinel (no selection). */
+/* Put the selector's +0x18 field back to the -1 "nothing selected" sentinel, the
+ * value it is set back to before a fresh selection is made. */
 void clearSelectorSelection(void *selector) {
     *(s32 *)((char *)selector + 0x18) = -1;
 }
