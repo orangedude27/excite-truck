@@ -693,7 +693,7 @@ void checkPlayerGroupListValid(void) {
 }
 
 #pragma dont_inline on
-int getCareerResultScore(int playerIndex) {
+/* Return the career result score (first s32 of the 8-byte slot) of the given player. */ int getCareerResultScore(int playerIndex) {
     return *(int *)((char *)&gCareerResults + playerIndex * 8);
 }
 #pragma dont_inline reset
