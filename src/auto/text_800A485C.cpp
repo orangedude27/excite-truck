@@ -1014,7 +1014,7 @@ extern "C" s32 VFipdm_disk_transferSectors(void *device, s32 arg1, s32 sector, s
 extern "C" s32 stepDeviceRequest(void *arg0, s32 arg1);
 
 
-extern "C" void fn_800A76B4(void *, s32);
+extern "C" void sdNotifyRegisteredDevice(void *, s32);
 
 #pragma dont_inline on
 extern "C" void markEntryBusyAndNotify(s32 object);
@@ -1091,7 +1091,7 @@ extern "C" s32 clearDeviceCallbacks(void *object);
 
 #pragma push
 #pragma opt_propagation off
-extern "C" void fn_800A76B4(void *arg0, s32 arg1);
+extern "C" void sdNotifyRegisteredDevice(void *arg0, s32 arg1);
 
 #pragma pop
 extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count, void *sizearg, s32 flag);

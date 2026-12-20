@@ -1562,18 +1562,18 @@ extern "C" s32 stepDeviceRequest(void *request, s32 finalize) {
     return 0;
 }
 
-extern "C" void fn_800A76B4(void *, s32);
-/* Clear flag bit 2 on object and notify its registered listeners (fn_800A76B4, callback 0). */
+extern "C" void sdNotifyRegisteredDevice(void *, s32);
+/* Clear flag bit 2 on object and notify its registered listeners (sdNotifyRegisteredDevice, callback 0). */
 extern "C" void clearEntryBusyAndNotify(void *object) {
     *(u32 *)object &= 0xFFFFFFFB;
-    fn_800A76B4(object, 0);
+    sdNotifyRegisteredDevice(object, 0);
 }
 
 #pragma dont_inline on
 extern "C" void markEntryBusyAndNotify(s32 object) {
-    /* Set flag bit 2 on object and notify its registered listeners (fn_800A76B4, callback 1). */
+    /* Set flag bit 2 on object and notify its registered listeners (sdNotifyRegisteredDevice, callback 1). */
     *(u32 *)object |= 4;
-    fn_800A76B4((void *)object, 1);
+    sdNotifyRegisteredDevice((void *)object, 1);
 }
 
 extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
@@ -2082,7 +2082,7 @@ extern "C" s32 clearDeviceCallbacks(void *object) {
 
 #pragma push
 #pragma opt_propagation off
-extern "C" void fn_800A76B4(void *arg0, s32 arg1) {
+extern "C" void sdNotifyRegisteredDevice(void *arg0, s32 arg1) {
     u16 index;
 
     for (index = 0; index < 0x1A; index++) {
