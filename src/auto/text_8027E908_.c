@@ -4016,7 +4016,7 @@ void refreshObjectValue(void *self) {
     int value17 = plane->v17();
     return value17 <= plane->v8();
 }
-extern "C" void forwardTPlaneSubV17(void* plane) {
+/* Vtable thunk: forward the title plane's virtual v17() to its sub-object (m_sub at +0x1C). */ extern "C" void forwardTPlaneSubV17(void* plane) {
     /* Forward virtual v17() to this title plane's sub-object (m_sub at +0x1C). */
     ((ebi::title::TPlaneObj*)plane)->m_sub->v17();
 }
