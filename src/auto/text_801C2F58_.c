@@ -1832,7 +1832,7 @@ void showEntryListPanel(void) {
 }
 
 extern char gTimelineEntryListShown;
-void fn_801C7388(void) {
+void hideTimelineEntryList(void) {
 #define sEntryListShown gTimelineEntryListShown
     /* Hide the debug timeline entry-list panel. */
     sEntryListShown = 0;
@@ -3164,7 +3164,7 @@ void fn_801C855C(void)
   items[4].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xb0)));
   items[5].name = (void *) (&lbl_8055AA80);
-  items[5].callback = (void *) fn_801C7388;
+  items[5].callback = (void *) hideTimelineEntryList;
   items[5].id = 0x0;
   items[5].flags = 0x0;
   root = sDebugMenuTable;
