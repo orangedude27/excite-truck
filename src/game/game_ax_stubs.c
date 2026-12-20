@@ -62,7 +62,7 @@ void __AXDSPInitCallback_800B7860(void) {
 /* REXE01 game-region AX/DSP accessor stubs (auto_03_801281A0_text,
  * auto_03_801293B4_text, auto_03_80129400_text):
  *
- *   __AXGetStudio_80129164     -> &lbl_8032A068
+ *   __AXGetStudio_80129164     -> &stkaUnknownName
  *   __AXFXGetLfoSinTable_801297F4 -> &gPadFieldOffsets_
  *   __AXDSPInitCallback_801293D0 -> s_flag = 0 (lbl_8055DFC0)
  *   __AXGetStudio_80165834     -> &lbl_8041E180
@@ -80,7 +80,7 @@ void __AXDSPInitCallback_800B7860(void) {
  *
  * All 0xC-B 3-instruction stubs; far references for .data/.bss,
  * sda21 for .sbss flags. */
-extern u8 lbl_8032A068[0xA];     /* .data */
+extern u8 stkaUnknownName[0xA];     /* .data */
 extern u8 gPadFieldOffsets[];    /* 14 s32 field offsets, .bss */
 extern u32 lbl_8055DFC0;         /* .sbss */
 extern u8 lbl_8041E180[];        /* .data */
@@ -97,7 +97,7 @@ extern u8 lbl_803387A8[];        /* .data */
 extern u8 sMatMapLayerHandles[0x18];    /* .bss */
 
 void* __AXGetStudio_80129164(void) {
-    return &lbl_8032A068;
+    return &stkaUnknownName;
 }
 
 s32* __AXFXGetLfoSinTable_801297F4(void) {

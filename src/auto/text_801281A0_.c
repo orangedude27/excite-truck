@@ -24,7 +24,7 @@ extern s32 kNewAllocFallback;
 extern char gHeapRingPrimary[];
 extern s32 lbl_8041E140_s32[];
 extern char gMemDebugStrings[];
-extern char lbl_8032A068[];
+extern char stkaUnknownName[];
 extern char kNewNoNameMsg[];
 extern char gHeapRingSecondary[];
 extern s32 gHeapPendingSize;
@@ -254,7 +254,7 @@ s32 fn_80128520(s32 size) {
         void *tag;
         switch ((s32)gNewAllocLabel) {
         case 0:
-            tag = lbl_8032A068; /* "<unknown>" */
+            tag = stkaUnknownName; /* "<unknown>" */
             break;
         default:
             tag = (void *)gNewAllocLabel;
@@ -334,9 +334,9 @@ void noopHeapBufferRelease(void) {
 
 /* AX "get studio name" accessor stub, dispatched indirectly through a
  * function-pointer table. Returns the studio-name string; this build keeps
- * the placeholder "<unknown>" in lbl_8032A068. */
+ * the placeholder "<unknown>" in stkaUnknownName. */
 const char* __AXGetStudio_80129164(void) {
-    #define s_studioName lbl_8032A068
+    #define s_studioName stkaUnknownName
     return s_studioName;
     #undef s_studioName
 }
@@ -802,7 +802,7 @@ check:
  * header+4), or the "<unknown>" string when the header signature is invalid. */
 void *getSTKABlockName(void *unused, void *pBlock) {
     if ((u32)*(s32 *)((u8 *)pBlock - 0x40) != STKA_SIGNATURE) {
-        return &lbl_8032A068;
+        return &stkaUnknownName;
     }
     return (u8 *)pBlock - 0x3C;
 }
