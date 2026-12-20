@@ -20,7 +20,7 @@ public:
 #pragma pop
 extern void *operatorNew(int, const char *);
 extern void boundedSprintf(char *, int, const char *, ...);
-extern void fn_802B2C7C(void *);
+extern void initMaterialList(void *);
 extern void **appendMaterialListEntry(void *, void **__restrict);
 extern void *fn_802B23A8(void *, void *, void *);
 extern int hasMaterial(void *);
@@ -397,7 +397,7 @@ int randomIntInRange(int, int, int);
 
     materials = operatorNew(0x28, lbl_8034A2C4);
     if (materials != 0) {
-        fn_802B2C7C(materials);
+        initMaterialList(materials);
         matIndex = 1;
         do {
             boundedSprintf(matName, 0x10, (const char *)&matNameFmtStr, matIndex);
@@ -474,17 +474,10 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
     *(char *)((char *)arg0 + 4) = 0;
     *(char *)((char *)arg0 + 5) = 0;
     int val = 0;
-    do {
-        *(int *)(p + 8) = val++;
-        *(int *)(p + 0xC) = val++;
-        *(int *)(p + 0x10) = val++;
-        *(int *)(p + 0x14) = val++;
-        *(int *)(p + 0x18) = val++;
-        *(int *)(p + 0x1C) = val++;
-        *(int *)(p + 0x20) = val++;
-        *(int *)(p + 0x24) = val++;
-        p += 0x20;
-    } while (--i);
+    int *q = (int *)((char *)arg0 + 8);
+    while (val < 0x80) {
+        *q++ = val++;
+    }
     shuffleIntArray((int *)((char *)arg0 + 8), 0x80);
     *(char *)((char *)arg0 + 5) = ((Obj *)arg1)->v10(&lbl_8055CDD8, 1);
     *(char *)((char *)arg0 + 4) = *(char *)((char *)arg0 + 5);
@@ -1500,7 +1493,7 @@ extern void *gMaterialNodePool;
 #pragma cplusplus reset
 #pragma pop
 #pragma scheduling invalid_target
-void fn_802B2C7C(void *object) {
+void initMaterialList(void *object) {
     /* Initialize a collection object: point its items at the inline storage
      * at +0xC, set the element count (+0x4) to 0 and its capacity (+0x8) to 6. */
     *(int *)object = (int)((char *)object + 0xC);
