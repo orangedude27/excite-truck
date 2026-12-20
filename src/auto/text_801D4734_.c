@@ -4164,12 +4164,12 @@ extern void fn_801E1F78(void); /* sets gForceWeather */
 }
 #pragma scheduling on
 /* No-op method of the LightningASE effect system (whose name accessor is
- * fn_801D8C98); its body is empty. */
+ * getLightningAseName); its body is empty. */
 void fn_801D8C94(void) {
 }
 
 /* Name accessor: returns the "LightningASE" identifier string for this effect system. */
-void *fn_801D8C98(void) {
+void *getLightningAseName(void) {
     return lbl_8033907C;
 }
 
