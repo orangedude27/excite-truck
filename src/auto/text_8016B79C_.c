@@ -91,7 +91,7 @@ extern void Abend_Panic(const char *, ...);
 extern void releaseMapMarkerSlot(s32);
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
 extern FloatPair8016A6B0 findMapMarkerPosition(const char *, s32);
-extern s32 fn_8001B308(void *, s32, s32);
+extern s32 reserveMapMarkerSlot(void *, s32, s32);
 extern void activateModelEntry(char *);
 extern void setPooledObjectFlag(void *, s8);
 void *fn_80128668(void *);
@@ -1188,7 +1188,7 @@ extern s32 fn_80204CF0(void);
  * activateSelectedRingSet / resetChallengeSetEntry are handed directly.
  *   +0x48  ring-set list: pointer to the array of 0x14-byte ring-set entries
  *   +0x50  map "mapgems.art" object the marker is drawn on
- *   +0x54  queue slot of the pending map marker, -1 when none (fn_8001B308 /
+ *   +0x54  queue slot of the pending map marker, -1 when none (reserveMapMarkerSlot /
  *          releaseMapMarkerSlot reserve and release it)
  *   +0x5C  index of the selected ring set
  *   +0x6C  number of ring sets
@@ -1227,7 +1227,7 @@ extern s32 fn_80204CF0(void);
  * Select ring set `setIndex` for the Ring Challenge master (gRingChallengeMaster).
  * Marks the set active, zeroes its timer and releases every gem object it still
  * holds, resets the gems of its "set_<index>_<5|10|15>" set (activateModelEntry), then
- * drops the pending map marker and queues a new one for the set: fn_8001B308
+ * drops the pending map marker and queues a new one for the set: reserveMapMarkerSlot
  * reserves a slot in the shared 16-entry marker queue and that slot is kept at
  * +0x54 so it can be released again.  Kind 0 is the only request the master
  * handles; any other kind does nothing.
@@ -1305,15 +1305,15 @@ extern s32 fn_80204CF0(void);
         switch (difficulty) {
         case 0:
             pos5 = findMapMarkerPosition(markerName, 0xC); /* marker position, 5-ring set */
-            RCM_MAP_MARKER(master) = fn_8001B308(&pos5, RCM_MAP_ART(master), 2);
+            RCM_MAP_MARKER(master) = reserveMapMarkerSlot(&pos5, RCM_MAP_ART(master), 2);
             break;
         case 1:
             pos10 = findMapMarkerPosition(markerName, 9);  /* 10-ring set */
-            RCM_MAP_MARKER(master) = fn_8001B308(&pos10, RCM_MAP_ART(master), 2);
+            RCM_MAP_MARKER(master) = reserveMapMarkerSlot(&pos10, RCM_MAP_ART(master), 2);
             break;
         case 2:
             pos15 = findMapMarkerPosition(markerName, 6);  /* 15-ring set */
-            RCM_MAP_MARKER(master) = fn_8001B308(&pos15, RCM_MAP_ART(master), 2);
+            RCM_MAP_MARKER(master) = reserveMapMarkerSlot(&pos15, RCM_MAP_ART(master), 2);
             break;
         default:
             Abend_Panic(SET_BAD_DIFFICULTY);
@@ -1662,19 +1662,19 @@ void refreshRingSetMapMarker(void *controller)
     case 0: {
         FloatPair8016A6B0 labelMetrics = findMapMarkerPosition(labelText, 0xC);
         *(s32 *)((u8 *)ctrl + 0x24) =
-            fn_8001B308(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
+            reserveMapMarkerSlot(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
         break;
     }
     case 1: {
         FloatPair8016A6B0 labelMetrics = findMapMarkerPosition(labelText, 9);
         *(s32 *)((u8 *)ctrl + 0x24) =
-            fn_8001B308(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
+            reserveMapMarkerSlot(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
         break;
     }
     case 2: {
         FloatPair8016A6B0 labelMetrics = findMapMarkerPosition(labelText, 6);
         *(s32 *)((u8 *)ctrl + 0x24) =
-            fn_8001B308(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
+            reserveMapMarkerSlot(&labelMetrics, *(s32 *)((u8 *)ctrl + 0x20), 2);
         break;
     }
     default:

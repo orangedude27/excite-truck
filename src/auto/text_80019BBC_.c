@@ -668,7 +668,7 @@ struct EntryData {
     unsigned char occupied;
 };
 #pragma processor gekko
-int fn_8001B308(const float *pos, int arg1, int arg2) {
+int reserveMapMarkerSlot(const float *pos, int arg1, int arg2) {
     struct EntryData *entry = (struct EntryData *)lbl_803583C8;
     int i;
 
