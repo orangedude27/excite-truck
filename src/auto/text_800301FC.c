@@ -854,6 +854,7 @@ void AXGetAuxCCallback(void **outCallback, void **outArg) {
 /* Running total of the items written into the current gdev CC audio-state
  * message (lbl_8055D73C, ccMessageId in CircleBufferReadBytes). */
 void* getCCMessageItemCount(void) {
+    /* Getter for the item count of the current CC audio-state message. */
     return lbl_8055D73C;
 }
 
