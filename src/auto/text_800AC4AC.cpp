@@ -3676,7 +3676,7 @@ extern "C" s32 VFiPFENT_InitIterator(void *dirIter, void *scratchBuf, s32 volume
 #pragma dont_inline on
 /* Clears the 32-bit field at +0x1C of a VFi PF file-stream or directory object
  * (used by VFiPFFILE/VFiPFDIR_FinalizeAll*) and returns success (0). */
-extern "C" s32 vfFinalizeFile(void *object) {
+/* Clears the 32-bit field at +0x1C of a VFi PF file/directory object and returns success (0). */ extern "C" s32 vfFinalizeFile(void *object) {
     *(s32 *)((u8 *)object + 0x1C) = 0;
     return 0;
 }
