@@ -1783,10 +1783,10 @@ finish:
 }
 #pragma scheduling reset
 #pragma pop
-/* If the object's state is set (nonzero), clamp it to 1; leave state 0 alone. */
-void clampAseStateToReady(UnkStruct_801D701C *object) {
-    if (object->state != 0) {
-        object->state = 1;
+/* Clamps an action-sequence element's state to READY(1): any nonzero state becomes 1, state 0 (unset) is left alone. */
+void clampAseStateToReady(AseElementHeader *element) {
+    if (element->state != 0) {
+        element->state = 1;
     }
 }
 
