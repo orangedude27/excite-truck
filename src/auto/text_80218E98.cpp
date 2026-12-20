@@ -869,7 +869,7 @@ extern "C" void callWidgetWithOffset(void *widget, s32 dx, s32 dy) {
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default hook used by the widget/layout code. */
-extern "C" void fn_802192A0(void) {
+extern "C" void widgetPreDrawHook(void) {
 
 }
 
@@ -3939,7 +3939,7 @@ extern "C" void drawListWidgetItems(void *widget, s32 canvasHandle) {
     entryBaseIndex = 0;
     if (entries != 0)
         entryBaseIndex = *(s32 *)((u8 *)entries + 8);
-    ((void (*)(void *, s32))fn_802192A0)(widget, canvasHandle);
+    ((void (*)(void *, s32))widgetPreDrawHook)(widget, canvasHandle);
     gxCanvasSwitch(canvasHandle);
 
     /* Draw visible list items: highlight the selected row and draw each item's label/text with selection/scratch flags. */
@@ -4197,7 +4197,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
     }
 
     gxCanvasSwitch(drawContext);
-    ((void (*)(void *, s32))fn_802192A0)(widget, drawContext);
+    ((void (*)(void *, s32))widgetPreDrawHook)(widget, drawContext);
     x = *(s32 *)((u8 *)widget + 4);
     y = *(s32 *)((u8 *)widget + 8);
     rightBound = ((Fn8021E8DCVTable *)widget)->Get();
@@ -4273,7 +4273,7 @@ extern "C" s32 lbl_8055FBF8;
     posX = *(s32*)((u8*)box+4);
     posY = *(s32*)((u8*)box+8);
     gxCanvasSetClipRect(canvas, posX, posY, posX + ((Vf78*)box)->get(), *(s32*)((u8*)box+0x10));
-    ((void(*)(void*,s32))fn_802192A0)(box,canvas);
+    ((void(*)(void*,s32))widgetPreDrawHook)(box,canvas);
     if (*(s32*)((u8*)box+0xA60)) {
         posY_2 = *(s32*)((u8*)box+8);
         posX_2 = *(s32*)((u8*)box+4);
@@ -4904,7 +4904,7 @@ extern "C" s32 hitTestSliderWidget(void *widget, s32 x, s32 y) {
     f32 stepValue;
 
     gxCanvasSwitch(canvas);
-    ((void (*)(void *, s32))fn_802192A0)(slider, canvas);
+    ((void (*)(void *, s32))widgetPreDrawHook)(slider, canvas);
 
     stepValue = (f32)(((VfObj *)slider)->vf28() - 11);
     fillWidth = (s32)((stepValue * (**(f32 **)((u8 *)slider + 0x250) - *(f32 *)((u8 *)slider + 0x248))) /
