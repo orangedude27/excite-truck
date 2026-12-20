@@ -1556,8 +1556,8 @@ extern "C" f32 fn_800ED08C(void *seqPlayer) {
     return (s32)((u32)(neg | (s32)started) >> 31);
 }
 /* Returns 1 when the boolean byte flag at offset 0x16 of the object is set, 0 otherwise. */
-extern "C" s32 isSoundSeqPlayerPrepared(void *object) {
-    return ((u8 *)object)[0x16] != 0;
+/* Return 1 if this sound seq player's prepared flag (byte +0x16, SeqPlayer::mPreparedFlag) is set, else 0. */ extern "C" s32 isSoundSeqPlayerPrepared(void *seqPlayer) {
+    return ((u8 *)seqPlayer)[0x16] != 0;
 }
 /* Return 1 if this SeqPlayer's registration flag (byte +0x15, cleared by its constructor) is set, else 0. */ extern "C" s32 isSeqPlayerRegistered(void *object) {
     /* Returns 1 when the boolean byte flag at offset 0x15 of the object is set, 0 otherwise. */
