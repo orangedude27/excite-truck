@@ -30,7 +30,7 @@ void completePhysicsFade(void);
 void armPhysicsFadeOut(void);
 
 extern void bumpRaceStepCount(void);
-extern u8 lbl_80430558[];
+extern u8 sPhysicsFadeState[];
 extern s32 lbl_804303D4[];
 extern void disableArenaEvent(void);
 extern void setArenaEventReplayFlag(void);
@@ -127,7 +127,7 @@ typedef struct FadeState {
 #define FADE_MODE_IN    1 /* fading back in */
 #define FADE_MODE_OUT   2 /* fading out; the request is not applied yet */
 #define FADE_MODE_DONE  3 /* faded out, request applied */
-#define sFadeState      lbl_80430558 /* the module's one FadeState */
+#define sFadeState      sPhysicsFadeState /* the module's one FadeState */
 #define fader           (*(FadeState *)sFadeState) /* ... reached by field name */
 #define sPhysicsFlag    physicsReadyFlag /* physics module is up (isPhysicsReady); picks the fader's time base */
 #define sFrameCount     gFrameCount /* global frame/tick counter */
@@ -505,12 +505,12 @@ void startSceneChangeFadeOut(void) {
 
 /* Fade out before a race (re)start: arm the fader with completeRaceRestartFadeOut as its done handler, ramp alpha from 0 holding 7 ticks, then kick the DSP/sound init. */ void startRaceRestartFadeOut(void) {
     /* Configure fade state for callback completeRaceRestartFadeOut (mode 2, type 7, timing from gFrameCount). */
-    *(void **)(lbl_80430558 + 0x10) = completeRaceRestartFadeOut;
-    *(s32 *)(lbl_80430558 + 0xC) = 2;
-    *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)completeRaceRestartFadeOut);
-    *(s32 *)lbl_80430558 = gFrameCount;
-    *(s32 *)(lbl_80430558 + 8) = 7;
-    *(u8 *)(lbl_80430558 + 0x14) = 0;
+    *(void **)(sPhysicsFadeState + 0x10) = completeRaceRestartFadeOut;
+    *(s32 *)(sPhysicsFadeState + 0xC) = 2;
+    *(s32 *)(sPhysicsFadeState + 4) = KERNEL_GetTimeMs((void *)completeRaceRestartFadeOut);
+    *(s32 *)sPhysicsFadeState = gFrameCount;
+    *(s32 *)(sPhysicsFadeState + 8) = 7;
+    *(u8 *)(sPhysicsFadeState + 0x14) = 0;
     __AXDSPInitCallback_801769E0();
     Sound_start();
 }
@@ -961,7 +961,7 @@ void fn_80176F24(void) {
 void completePhysicsFade(void) {
     /* Mark the physics fader done (alpha 0xFF, mode 3 = FADE_MODE_DONE) so the
      * pending mode-change command is applied before the next fade starts. */
-    u8 *fade = lbl_80430558;
+    u8 *fade = sPhysicsFadeState;
     fade[0x14] = 0xFF;
     *(s32 *)(fade + 0xC) = 3;
 }
