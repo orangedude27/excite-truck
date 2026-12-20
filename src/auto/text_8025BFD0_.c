@@ -7,6 +7,8 @@ extern float lbl_8055F39C;
 extern float lbl_80563B38;
 extern int lbl_80498E98[];
 extern void fn_8000D838(void *);
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
 #pragma scheduling 603
 void fn_8025BFD0(void) {
     int v;
