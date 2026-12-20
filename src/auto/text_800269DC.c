@@ -50,7 +50,7 @@ char *longlong2str_80025A7C(signed long long num, char *buff, print_format forma
 char *long2str_80025854(signed long num, char *buff, print_format format);
 char *float2str_8002620C(long double num, char *buff, print_format format);
 char *double2hex_80025D1C(long double num, char *buff, print_format format);
-int __pformatter_800269DC(outfunc WriteProc, void *WriteProcArg, const char *format_str, va_list arg) {
+/* MSL printf formatter: scan format_str, dispatch each conversion to the int/float converters, and emit fields via the WriteProc callback; returns total chars written or -1. */ int __pformatter_800269DC(outfunc WriteProc, void *WriteProcArg, const char *format_str, va_list arg) {
     int num_chars, chars_written, field_width;
     const char *format_ptr;
     const char *curr_format;
