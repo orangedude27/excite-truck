@@ -3964,7 +3964,7 @@ void refreshObjectValue(void *self) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v10();
 }
 #pragma cplusplus on
-extern "C" void forwardTPlaneSubV11(void* plane) {
+/* Vtable thunk: forward the title plane's virtual v11() to its sub-object (m_sub at +0x1C). */ extern "C" void forwardTPlaneSubV11(void* plane) {
     /* Forward virtual method v11 to the plane's TPlaneSub sub-object. */
     ((ebi::title::TPlaneObj*)plane)->m_sub->v11();
 }
