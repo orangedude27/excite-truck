@@ -2521,7 +2521,7 @@ extern "C" void *findElementByName(const char *name, void *table) {
 #pragma pop
 extern "C" void *findArtEntry(s32, s32, void *);
 /* Look up a 0x28-byte table entry by name: obj holds the table pointer at +0x2C and name is the case-insensitive lookup key. */
-extern "C" void fn_80148324(void *obj, s32 name) {
+extern "C" void findTabArtEntry(void *obj, s32 name) {
     findArtEntry(name, *(s32 *)((u8 *)obj + 0x2C), obj);
 }
 
