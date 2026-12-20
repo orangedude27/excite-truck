@@ -2124,9 +2124,9 @@ void *getArenaPreRaceOverlayName(void) {
     return gArenaPreRaceOverlayName;
 }
 
-/* Clear the boolean flag at byte 4 of an arena overlay object (inverse of setOverlayFlag4IfArenaQueryZero). */
-void clearOverlayFlag4(void *obj) {
-    ((u8 *)obj)[4] = 0;
+/* Clear the arena overlay's flag byte at +4 (inverse of setOverlayFlag4IfArenaQueryZero). */
+void clearOverlayFlag4(void *overlay) {
+    ((u8 *)overlay)[4] = 0;
 }
 
 /* Return the boolean flag at byte 4 of an arena overlay object. */
