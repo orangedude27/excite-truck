@@ -2,11 +2,23 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    void *next;
-    unsigned int unk4;
-    unsigned int unk8;
-} StaticObj;
-extern char lbl_80497F08[];
+    void *data;
+    int count;
+    int capacity;
+    int storage[0x150];
+} StaticList48;
+
+typedef struct {
+    void *data;
+    int count;
+    int capacity;
+    int storage[16];
+} StaticList16;
+
+int lbl_80497F08[3] = {0};
+static StaticList48 sObj1 = {0};
+static int sDtorLink2[3] = {0};
+static StaticList16 sObj2 = {0};
 extern __declspec(section ".sdata") char lbl_8055F038[];
 extern __declspec(section ".sdata") unsigned short lbl_8055F040;
 extern __declspec(section ".sdata") unsigned short lbl_8055F042;
@@ -18,27 +30,27 @@ void fn_8000D838(char *);
 void clearAndFreeStaticObject(void);
 void destroyStaticObject(void);
 void __register_global_object(void *, void (*)(void), void *);
-#pragma scheduling invalid_target
+
+#pragma push
+#pragma scheduling 603
 void fn_80234BD0(void)
 {
-  register unsigned int *base asm("r29") = (unsigned int *) lbl_80497F08;
-  StaticObj *obj;
-  fn_8000D838(lbl_8055F038);
-  obj = (StaticObj *) (base + 3);
-  obj->next = ((char *) obj) + 0xC;
-  lbl_8055F040 = 0x100;
-  lbl_8055F042 = 0x405;
-  lbl_8055F044 = 0x401;
-  lbl_8055F048 = 0x7F000000;
-  savedFontTemplateWord = 0xFF000000;
-  obj->unk8 = 0x30;
-  obj->unk4 = 0;
-  __register_global_object(obj, clearAndFreeStaticObject, base);
-  obj = (StaticObj *) (base + 0x159);
-  obj->unk4 = 0;
-  obj->next = ((char *) ((StaticObj *) (base + 0x159))) + 0xC;
-  ((StaticObj *) (base + 0x159))->unk8 = 0x10;
-  __register_global_object((StaticObj *) (base + 0x159), destroyStaticObject, base + 0x156);
-  fontTemplateWord = 0xFF000000;
+    fn_8000D838(lbl_8055F038);
+
+    sObj1.data = sObj1.storage;
+    lbl_8055F040 = 0x100;
+    lbl_8055F042 = 0x405;
+    lbl_8055F044 = 0x401;
+    lbl_8055F048 = 0x7F000000;
+    savedFontTemplateWord = 0xFF000000;
+    sObj1.capacity = 0x30;
+    sObj1.count = 0;
+    __register_global_object(&sObj1, clearAndFreeStaticObject, lbl_80497F08);
+
+    sObj2.data = sObj2.storage;
+    sObj2.count = 0;
+    sObj2.capacity = 0x10;
+    __register_global_object(&sObj2, destroyStaticObject, sDtorLink2);
+    fontTemplateWord = 0xFF000000;
 }
-#pragma scheduling on
+#pragma pop
