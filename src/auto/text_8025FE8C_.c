@@ -1231,24 +1231,8 @@ s32 fn_802619D8(s32 *basePtr, s32 index) {
     return *basePtr + index * 4;
 }
 
-/* Initialize a debug-menu item of kind 5: store the label pointer and the data
- * value, and clear the two kind-specific words (see DbgMenuItem in this file). */
-void setDbgMenuObjectItem(void *item, s32 name, s32 data) {
-    s32 zero = 0;
-    *(s32 *)item = name;
-    *(s32 *)((u8 *)item + 4) = 5;
-    *(s32 *)((u8 *)item + 8) = data;
-    *(s32 *)((u8 *)item + 0xC) = zero;
-    *(s32 *)((u8 *)item + 0x10) = zero;
-}
-
-/* Return the byte address of word `index` in the array whose base address is stored at *basePtr. */
-s32 fn_80261A08(s32 *basePtr, s32 index) {
-    return *basePtr + index * 4;
-}
-
-/* One line of a debug menu: label, kind (8 = callback), the value/callback it
-   edits and two kind-specific words. */
+/* One line of a debug menu: label, kind (5 = object, 8 = callback), the value
+   it edits and two kind-specific words. */
 typedef struct DbgMenuItem {
     void *name;
     int type;
@@ -1256,6 +1240,23 @@ typedef struct DbgMenuItem {
     int a;
     int b;
 } DbgMenuItem;
+
+/* Set up a debug-menu item that edits the object pointer at `data` (kind 5):
+   store the label and the data pointer, and clear the two kind-specific words. */
+void setDbgMenuObjectItem(void *item, s32 name, s32 data) {
+    s32 zero = 0;
+    DbgMenuItem *m = (DbgMenuItem *)item;
+    m->name = (void *)name;
+    m->type = 5;
+    m->data = (void *)data;
+    m->a = zero;
+    m->b = zero;
+}
+
+/* Return the byte address of word `index` in the array whose base address is stored at *basePtr. */
+s32 fn_80261A08(s32 *basePtr, s32 index) {
+    return *basePtr + index * 4;
+}
 
 /* Fills a debug-menu item as a kind-8 callback entry invoking arg1, with the shared empty label as its name. */ void setDbgMenuCallbackItem(void *arg0, s32 arg1) {
     /* Set up a debug-menu item that invokes `arg1` when selected (kind 8). */
