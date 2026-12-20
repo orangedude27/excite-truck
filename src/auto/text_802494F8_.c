@@ -1434,8 +1434,8 @@ s32 fn_8024B5F8(s32 base, s32 recordIndex) {
 
 /* Return a pointer (as s32) to the text field at offset 0xDC within the
  * index-th 0x68-byte record of the table based at base (work + 0x18). */
-s32 getRecordExtraFieldAddress(s32 base, s32 index) {
-    return base + index * 0x68 + 0xDC;
+/* Address of the field at +0xDC in record recordIndex of a 0x68-byte-stride array based at base. */ s32 getRecordExtraFieldAddress(s32 base, s32 recordIndex) {
+    return base + recordIndex * 0x68 + 0xDC;
 }
 
 /* updateWindowMenuSelection - set the active window-menu index from the menu object, hide window groups from its start index (+0x1C) up to its count (+0x20), show/hide group 10 per its flag byte (+0x284), then refresh the display (fn_8024B260). */
