@@ -5,14 +5,11 @@
 
 extern u32 lbl_8055DEA0;
 extern u32 lbl_8055DE98;
-/* Static constructor (installed in .ctors$00): point the global sentinel
- * pointer lbl_8055DE98 at lbl_8055DEA0, the next node in the chain. */
+/* Static constructor (installed in .ctors$00): point the head sentinel
+   lbl_8055DE98 of the registered-object pointer chain at its first node
+   lbl_8055DEA0, which fn_801072C4 links on to the chain leaf lbl_8055DEA8. */
 void initObjectChainHead(void) {
-#define gpSentinelPointer lbl_8055DE98
-#define gpNextChainNode lbl_8055DEA0
-    gpSentinelPointer = (u32)&gpNextChainNode;
-#undef gpNextChainNode
-#undef gpSentinelPointer
+    lbl_8055DE98 = (u32)&lbl_8055DEA0;
 }
 
 #pragma force_active on
