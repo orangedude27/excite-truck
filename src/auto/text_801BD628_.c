@@ -706,7 +706,7 @@ extern void fn_8001BA68(void *);
 extern void fn_801BA088(void *, int, int, int);
 extern void Abend_Log(const char *, ...);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
-void fn_801BF12C(float *arg0, float *arg1);
+void copyFloatVector4(float *arg0, float *arg1);
 void fn_801BF150(void *arg0, float farg0, float farg1, float farg2, float farg3);
 void copyVector4(float *arg0, float *arg1);
 void GXInitLightAttnA_801BF188(void *arg0, float farg0, float farg1, float farg2);
@@ -747,9 +747,9 @@ void carPostUpdate(void) {
         if (((int (*)(float *))isMassPositionValid)(massPos) == 0) {
             Abend_Log(illegalPosFmt, massPos[0], massPos[1], massPos[2]);
             ((void *(*)(void *, void *))copyVector4)(mass, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn1, zeroF, lbl_805628B4, zeroF));
-            ((void *(*)(void *, void *))fn_801BF12C)(mass + 0x40, ((void *(*)(void *, float, float, float, float))fn_801BF150)(pos4, zeroF, zeroF, zeroF, oneF));
+            ((void *(*)(void *, void *))copyFloatVector4)(mass + 0x40, ((void *(*)(void *, float, float, float, float))fn_801BF150)(pos4, zeroF, zeroF, zeroF, oneF));
             ((void *(*)(void *, void *))copyVector4)(mass + 0x50, ((void *(*)(void *, void *))copyVector4)(mass + 0x60, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn2, zeroF, zeroF, zeroF)));
-            ((void *(*)(void *, void *))fn_801BF12C)(cs, ((void *(*)(void *, void *))fn_801BF12C)(cs + 0x10, ((void *(*)(void *, void *))fn_801BF12C)(cs + 0x20, ((void *(*)(void *, void *))fn_801BF12C)(cs + 0x30, ((void *(*)(void *, float, float, float, float))fn_801BF150)(cs4, zeroF, zeroF, zeroF, zeroF)))));
+            ((void *(*)(void *, void *))copyFloatVector4)(cs, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x10, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x20, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x30, ((void *(*)(void *, float, float, float, float))fn_801BF150)(cs4, zeroF, zeroF, zeroF, zeroF)))));
             fn_801BF198(massPos, mass);
         }
         fn_8001BA68(localAxis);
@@ -767,7 +767,7 @@ void carPostUpdate(void) {
                 GXInitLightAttnA_80144B44(normal, zeroF, oneF, zeroF);
                 ((void (*)(void *, void *, void *, void *))queryWheelGroundContact)(wheelPos, normal, cx, &groundInfo);
                 ((int *)infoDst)[1] = groundInfo;
-                ((void *(*)(void *, void *))fn_801BF12C)(normalDst, ((void *(*)(void *, float, float, float, float))fn_801BF150)(normal4, normal[0], normal[1], normal[2], wheelPos[1]));
+                ((void *(*)(void *, void *))copyFloatVector4)(normalDst, ((void *(*)(void *, float, float, float, float))fn_801BF150)(normal4, normal[0], normal[1], normal[2], wheelPos[1]));
                 ((void *(*)(void *, void *))copyVector4)(posDst, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(wheelPos4, wheelPos[0], wheelPos[1], wheelPos[2]));
                 wheel++; wheelSrc += 0x10; infoDst += 4; normalDst += 0x10; posDst += 0x10;
             } while (wheel < 4);
@@ -802,7 +802,7 @@ void carPostUpdate(void) {
 #pragma scheduling on
 #pragma pop
 /* Copy a 4-component float vector from src to dst. */
-void fn_801BF12C(float *dst, float *src) {
+void copyFloatVector4(float *dst, float *src) {
     float w;
     float z;
     float y;
