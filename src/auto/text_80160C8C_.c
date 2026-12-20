@@ -402,7 +402,7 @@ extern void *ArtSetGet(void *);
  * levels in the contests before this one (challenge_step_base).  With no
  * challenge active the base is -1, so every level is unlocked.  The challenge
  * level-select menu uses this as its highest selectable entry. */
-s32 fn_80160CE4(void) {
+s32 getUnlockedChallengeLevelCount(void) {
 #define challenge_step_max sTutorialLevelValue
 #define challenge_step_base gTutorialChallengeCount
     return challenge_step_max - challenge_step_base;
@@ -1622,7 +1622,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
         }
         *(f32 *)(mgr+0x8C)+=lbl_80561858;
         if (mgr[0x90]) {
-            if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==fn_80160CE4()) {
+            if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==getUnlockedChallengeLevelCount()) {
                 s32 old=sTutorialLevelValue;
                 lbl_8055E2DC=1;
                 lbl_8055A0B4=old;
@@ -2054,7 +2054,7 @@ done:
         }
         *(f32 *)(mgr + 0x8C) += lbl_80561858;
         if (mgr[0x90]) {
-            if (((State_80162BA8 *)mgr)->f10() && lbl_8055E304 == fn_80160CE4()) {
+            if (((State_80162BA8 *)mgr)->f10() && lbl_8055E304 == getUnlockedChallengeLevelCount()) {
                 s32 stepCount = sTutorialLevelValue;
                 lbl_8055E2DC = 1;
                 lbl_8055A0B4 = stepCount;
@@ -2511,7 +2511,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         }
         *(f32 *)(mgr+0x8C)+=lbl_80561858;
         if (mgr[0x90]) {
-            if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==fn_80160CE4()) {
+            if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==getUnlockedChallengeLevelCount()) {
                 s32 prevStep=sTutorialLevelValue;
                 lbl_8055E2DC=1;
                 lbl_8055A0B4=prevStep;
@@ -3432,7 +3432,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     f32 *inPtr;
 
     fn_801796BC(1);
-    unlocked = fn_80160CE4();
+    unlocked = getUnlockedChallengeLevelCount();
     if (lbl_8055E2DC != 0 && unlocked <= *(s32 *)(subtask_list + 4)) {
         menu->selection = unlocked;
     }
@@ -3494,8 +3494,8 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
                     register u8 *menuLimits = (u8 *)&sItemRegistry;
                     if (previousIndex > *(s32 *)(menuLimits + 4))
                         *(s32 *)((u8 *)menu + 8) = 1;
-                    else if ((previousIndex > fn_80160CE4()) && (previousIndex < *(s32 *)(menuLimits + 4)))
-                        *(s32 *)((u8 *)menu + 8) = fn_80160CE4();
+                    else if ((previousIndex > getUnlockedChallengeLevelCount()) && (previousIndex < *(s32 *)(menuLimits + 4)))
+                        *(s32 *)((u8 *)menu + 8) = getUnlockedChallengeLevelCount();
                 }
                 updateUiAnimationClock(1);
                 return 1;
@@ -3504,7 +3504,7 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
                 *(s32 *)((u8 *)menu + 8) = nextIndex;
                 if (nextIndex < 1) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&sItemRegistry + 4);
                 else if (nextIndex > *(s32 *)((u8 *)&sItemRegistry + 4)) *(s32 *)((u8 *)menu + 8) = 1;
-                else if ((nextIndex > fn_80160CE4()) && (nextIndex < *(s32 *)((u8 *)&sItemRegistry + 4))) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&sItemRegistry + 4);
+                else if ((nextIndex > getUnlockedChallengeLevelCount()) && (nextIndex < *(s32 *)((u8 *)&sItemRegistry + 4))) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&sItemRegistry + 4);
                 updateUiAnimationClock(1);
                 return 1;
             case 0x58: *(u8 *)((u8 *)menu + 4) = 1; return 1;
@@ -3580,9 +3580,9 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
      f32 dy,dx; entry=*srcIcon;
      dx=FX(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.x; dy=FY(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.y;
      sel=*(SelIcon*)selectionSprite; dimmed=(level!=*(s32*)((u8*)menu+8));
-     if(level>fn_80160CE4()&&level!=*(s32*)(subtask_list+4))sel.color=0x55FFFFFF;
+     if(level>getUnlockedChallengeLevelCount()&&level!=*(s32*)(subtask_list+4))sel.color=0x55FFFFFF;
      FY(sel)+=dy; FX(sel)+=dx; hudDrawWidgetArt(sUiManager,&sel,uiNames+0x6C8,dimmed);
-     if(level>fn_80160CE4()&&level<*(s32*)(subtask_list+4))entry.color=((EntryIcon*)altIcon)->color; else entry.color=((EntryIcon*)baseIcon)->color;
+     if(level>getUnlockedChallengeLevelCount()&&level<*(s32*)(subtask_list+4))entry.color=((EntryIcon*)altIcon)->color; else entry.color=((EntryIcon*)baseIcon)->color;
      pulseAlpha=0xFF; pulse=0.0f;
      if(level==*(s32*)((u8*)menu+8)){
       computeHighlightPulse(&pulseAlpha,&pulse,&entry.color,1);
@@ -3592,11 +3592,11 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
       hudDrawWidgetArt(sUiManager,&sel,uiNames+0x6C8,dimmed);
      }
       if(level!=*(s32*)(subtask_list+4)){
-       if(level<fn_80160CE4()){
+       if(level<getUnlockedChallengeLevelCount()){
         markerUnlocked=*(SelIcon*)markerSprite; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
         hudDrawWidgetArt(sUiManager,&markerUnlocked,uiNames+0x6D8,2);
        }else{
-        bool unlocked=(level<=fn_80160CE4()); markerLocked=*(SelIcon*)markerSprite; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
+        bool unlocked=(level<=getUnlockedChallengeLevelCount()); markerLocked=*(SelIcon*)markerSprite; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
         if(!unlocked)markerLocked.color=0x55FFFFFF;
         hudDrawWidgetArt(sUiManager,&markerLocked,uiNames+0x6D8,3);
        }
