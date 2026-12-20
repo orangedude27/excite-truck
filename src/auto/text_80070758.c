@@ -5581,9 +5581,9 @@ void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout) {
 
 extern unsigned char lbl_803C0A50[];
 extern unsigned char sBtaSys[];
+/* Remove a timer entry from the main BTU timer queue (btu_cb.timer_queue). */
 void removeTimerFromBtuQueue(void *p_tle) {
-    /* Remove a timer entry from the main BTU timer queue (btu_cb.timer_queue at lbl_803C0A50+0x40). */
-    GKI_remove_from_timer_list((void *)(lbl_803C0A50 + 0x40), p_tle);
+    GKI_remove_from_timer_list(btu_cb_timer_queue, p_tle);
 }
 
 extern void (*lbl_803C0AD8_callback)(void);
