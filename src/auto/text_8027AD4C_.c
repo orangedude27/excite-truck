@@ -656,8 +656,8 @@ void clearEventPathGroups(void) {
 #pragma scheduling on
 /* Hand the current player's group-list slot at groupIndex to areAllGroupEntriesValid,
  * which validates every entry in it (its result is left in r3). */
-void validatePlayerGroupSlot(void* groupIndex) {
-    areAllGroupEntriesValid(getPlayerGroupSlot(groupIndex));
+/* Validate all entries of the current player's event-path group block at index via areAllGroupEntriesValid. */ void validatePlayerGroupSlot(void* index) {
+    areAllGroupEntriesValid(getPlayerGroupSlot(index));
 }
 
 #pragma dont_inline on
