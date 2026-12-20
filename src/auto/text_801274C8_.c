@@ -220,7 +220,7 @@ void fn_8012766C(void) {
 }
 
 // Profiler's periodic elapsed-time refresh callback: samples the millisecond clock, discarding the result.
-void fn_80127954(void) {
+void refreshProfilerTime(void) {
 #define sampleElapsedMs KERNEL_GetTimeMs
     sampleElapsedMs();
 #undef sampleElapsedMs
@@ -250,12 +250,12 @@ void heapNoopHook(void) {
     gProfilerLastSampleUs = currentTime;
 }
 
-/* Increment the persistent call counter; on wraparound to zero, invoke fn_80127954 (the elapsed-time refresh callback). */
+/* Increment the persistent call counter; on wraparound to zero, invoke refreshProfilerTime (the elapsed-time refresh callback). */
 void tickFrameCounter(void) {
     if (++gProfilerFrameCount != 0) {
         return;
     }
-    fn_80127954();
+    refreshProfilerTime();
 }
 
 /* Increment the global sound-system counter lbl_8055DF30. */

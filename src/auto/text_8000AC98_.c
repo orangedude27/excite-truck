@@ -292,7 +292,7 @@ void fn_8000AF1C(void *arg0)
 #pragma dont_inline reset
   #pragma pop
   
-  extern void fn_80127954(void);
+  extern void refreshProfilerTime(void);
 extern void clearHeapVerboseFlag(void);
 extern void fn_80265D78(void);
 extern int setIntOption(int, int, int);
@@ -314,7 +314,7 @@ extern char lbl_802FBEC8[];
     int *record;
     int slot;
 
-    fn_80127954();
+    refreshProfilerTime();
     clearHeapVerboseFlag();
     fn_80265D78();
     record = sPlayerRecords;
