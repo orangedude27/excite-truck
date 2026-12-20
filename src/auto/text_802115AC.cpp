@@ -2985,7 +2985,7 @@ extern "C" s32 widgetWrapperRelease(void *arg0, s32 arg1) {
 }
 
 /* Forward to the wrapped widget at +0x244 and invoke its vtable slot 0x5C (vf21). */
-extern "C" void disableWrappedWidget(void *wrapper) {
+/* Call the wrapped widget at +0x244's disable hook (vf21), which clears its enable flag. */ extern "C" void disableWrappedWidget(void *wrapper) {
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf21();
 }
