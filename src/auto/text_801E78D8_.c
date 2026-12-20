@@ -339,8 +339,7 @@ void beginRaceScene(long sceneData) {
     #undef wobjectCount
     #undef frameData
     #undef worldReady
-    #undef sceneOwnedElsewhere
-    #undef worldStarted
+        #undef worldStarted
     #undef frameStepped
     #undef sceneEntryCount
     #undef PROGRESS_STEP
