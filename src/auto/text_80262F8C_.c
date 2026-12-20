@@ -627,9 +627,8 @@ extern const u8 controllerSpeakerOptionName[];
 }
 #pragma pop
 extern const u8 controllerSpeakerSaveOptionName[];
+/* Write this setting's "controller_speaker" bool option: section index + 8, the byte value at +0x28, and the index itself. */
 void writeControllerSpeakerOption(void *setting) {
-    /* Write this setting's "controller_speaker" option: section index + 8, its
-     * current byte value at +0x28, and the index itself. */
     s32 index = *(s32 *)((u8 *)setting + 0x24);
     setBoolOption(index + 8, controllerSpeakerSaveOptionName, *((u8 *)setting + 0x28), index);
 }
