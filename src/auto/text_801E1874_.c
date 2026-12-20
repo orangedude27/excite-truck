@@ -48,7 +48,7 @@ typedef struct WeatherState {
 
 #pragma scheduling invalid_target
 /* Clear the level's weather state and the lightning flag: no precipitation, not night, no fog. */
-void clearWeatherState(void) {
+/* Clear the level's weather state and the lightning flag: no precipitation, not night, no fog. */ void clearWeatherState(void) {
     *(volatile int *)gWeatherState = PRECIP_NONE;
     *((volatile char *)gWeatherState + 0x18) = 0;
     *((volatile char *)gWeatherState + 4) = 0;
