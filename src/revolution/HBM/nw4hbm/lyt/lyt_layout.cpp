@@ -285,6 +285,7 @@ void Layout::SetAnimationEnable(AnimTransform* pAnimTransform, bool enable) {
 }
 
 void Layout::CalculateMtx(const DrawInfo& drawInfo) {
+    // Recalculate the layout's model-view matrix for the root pane's subtree.
     if (mpRootPane) {
         mpRootPane->CalculateMtx(drawInfo);
     }
