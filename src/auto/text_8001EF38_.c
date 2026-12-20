@@ -200,10 +200,10 @@ void fn_8001EFB4(void) {
 #undef MergePendingAchievements
 }
 
-void fn_8001F76C(void);
+void clearPendingAchievementsBlock(void);
 
 void fn_8001EFB8(void) {
-#define ClearPendingAchievements fn_8001F76C
+#define ClearPendingAchievements clearPendingAchievementsBlock
     /* Thunk: clear this session's pending achievement statistics block. */
     ClearPendingAchievements();
 #undef ClearPendingAchievements
@@ -524,7 +524,7 @@ void commitPendingAchievementStats(void) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-void fn_8001F76C(void) {
+void clearPendingAchievementsBlock(void) {
     /* Clear this session's pending achievements/statistics block. */
     memset(sPendingAchievementsBlock, 0, ACH_BLOCK_SIZE);
 }
@@ -665,48 +665,43 @@ extern void *resolveRecordName(const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-int fn_8001FAC8(int arg0_in, const char *arg1) {
-  int arg0;
-int __repair_phase_arg0;
-    register char *table = gAchievementProfileCounters;
-    register char *name;
+int fn_8001FAC8(int arg0, const char *arg1) {
+    char *name;
     register int total;
-    register int offset;
-    register char *region;
-    register char *nameTable;
-    register char *valueTable;
-  arg0 = arg0_in;
+    int offset;
+    char *region;
+    char *nameTable;
+    char *valueTable;
+    int i;
+    int i_b;
 
     name = (char *)resolveRecordName(arg1);
     total = 0;
-    region = table + getCurrentIdentSlot() * 0x820;
+    region = gAchievementProfileCounters + getCurrentIdentSlot() * 0x820;
     offset = arg0 * 4;
     nameTable = region + 0x50;
     valueTable = region + offset;
-    arg0 = 0;
-    for (; (unsigned int)arg0 < 0x32; arg0++) {
+    for (i_b = 0; (unsigned int)i_b < 0x32; i_b++) {
         if (stricmp(nameTable, name) == 0)
             total += *(int *)(valueTable + 0x70);
         nameTable += 0x28;
         valueTable += 0x28;
     }
 
-    region = table + 0x2080;
+    region = gAchievementGlobalCounters;
     nameTable = region + 0x50;
     valueTable = region + offset;
-    arg0 = 0;
-    for (; (unsigned int)arg0 < 0x32; arg0++) {
+    for (i = 0; (unsigned int)i < 0x32; i++) {
         if (stricmp(nameTable, name) == 0)
             total += *(int *)(valueTable + 0x70);
         nameTable += 0x28;
         valueTable += 0x28;
     }
 
-    region = table + 0x28A0;
+    region = sPendingAchievementsBlock;
     nameTable = region + 0x50;
     valueTable = region + offset;
-    __repair_phase_arg0 = 0;
-    for (; (unsigned int)__repair_phase_arg0 < 0x32; __repair_phase_arg0++) {
+    for (i = 0; (unsigned int)i < 0x32; i++) {
         if (stricmp(nameTable, name) == 0)
             total += *(int *)(valueTable + 0x70);
         nameTable += 0x28;
