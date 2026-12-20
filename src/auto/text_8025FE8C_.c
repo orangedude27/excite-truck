@@ -1243,12 +1243,12 @@ typedef struct DbgMenuItem {
 
 /* Set up a debug-menu item that edits the object pointer at `data` (kind 5):
    store the label and the data pointer, and clear the two kind-specific words. */
-void setDbgMenuObjectItem(void *item, s32 name, s32 data) {
+/* Sets up a kind-5 (object) debug-menu item: label, data pointer, cleared kind words. */ void setDbgMenuObjectItem(void *item, s32 label, s32 objectPtr) {
     s32 zero = 0;
     DbgMenuItem *m = (DbgMenuItem *)item;
-    m->name = (void *)name;
+    m->name = (void *)label;
     m->type = 5;
-    m->data = (void *)data;
+    m->data = (void *)objectPtr;
     m->a = zero;
     m->b = zero;
 }
