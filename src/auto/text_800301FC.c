@@ -50,7 +50,7 @@ extern void AIInitDMA(void *, u32);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned short lbl_8055D734;
+extern unsigned short gCCMask1;
 extern void *lbl_8055D728;
 extern void *lbl_8055D71C;
 extern void *lbl_8055D724;
@@ -909,7 +909,7 @@ enum {
 #define ccMessageId lbl_8055D73C /* running total of the items written */
 #define ccMode      lbl_8055D740 /* audio mode; 2 selects the DPL2 items */
 #define ccReady     lbl_8055D738 /* send the wave table item when set */
-#define ccMask1     lbl_8055D734 /* AUX-A/B/C channel masks, 0x8000 by default */
+#define ccMask1     gCCMask1 /* AUX-A/B/C channel masks, 0x8000 by default */
 #define ccMask2     gCCMask2
 #define ccMask3     lbl_8055D730
 #define ccWaveTable lbl_802FEDA0 /* 4032-byte sine table the host reads */
@@ -1178,7 +1178,7 @@ void CircleBufferWriteBytes(void) {
 #define ccBufferIndex lbl_8055D748
 #define ccWritePtr    lbl_8055D744
 #define ccReady       lbl_8055D738
-#define ccMask1       lbl_8055D734
+#define ccMask1       gCCMask1
 #define ccMask2       gCCMask2
 #define ccMask3       lbl_8055D730
     ccMode = 0;
@@ -1208,8 +1208,8 @@ void TRKSetCCMode(void* mode) {
 }
 
 u16 TRKGetCCMask1(void) {
-    /* Return ccMask1 (lbl_8055D734), the first MetroTRK CC AUX channel mask (0x8000 by default). */
-    return lbl_8055D734;
+    /* Return ccMask1 (gCCMask1), the first MetroTRK CC AUX channel mask (0x8000 by default). */
+    return gCCMask1;
 }
 
 /* Getter for MetroTRK's second debug CC channel mask (gCCMask2). */
@@ -1223,8 +1223,8 @@ u16 TRKGetCCMask3(void) {
 }
 
 void TRKSetCCMask1(unsigned short mask) {
-    /* Setter for the first MetroTRK debug CC AUX channel mask (ccMask1 at lbl_8055D734). */
-    lbl_8055D734 = mask;
+    /* Setter for the first MetroTRK debug CC AUX channel mask (ccMask1 at gCCMask1). */
+    gCCMask1 = mask;
 }
 
 void TRKSetCCMask2(unsigned short mask) {
