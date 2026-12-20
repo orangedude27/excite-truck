@@ -534,7 +534,7 @@ extern "C" s32 vfLockAcquire(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
-extern "C" void fn_800A53E8(void *);
+extern "C" void vfClearUnmountPending(void *);
 extern "C" void fn_800A53CC(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 #pragma push
@@ -11312,7 +11312,7 @@ done:
     }
     if (error == 0 || (force & 1)) {
         fn_800A53CC(volume);
-        fn_800A53E8(volume);
+        vfClearUnmountPending(volume);
         VF_MOUNT_COUNT--;
     }
     return error;
@@ -11398,7 +11398,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *volume) {
                 }
                 VF_VOLUME(volume)->flags = (u16)(VF_VOLUME(volume)->flags & ~VF_VOL_MOUNTED);
             }
-            fn_800A53E8(volume);
+            vfClearUnmountPending(volume);
             VF_MOUNT_COUNT = VF_MOUNT_COUNT - 1;
         }
         if (fn_800A53C0(volume) != 0) {
@@ -11407,7 +11407,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *volume) {
                 switch (mountResult) {
                 case 0:
                     VF_VOLUME(volume)->state = (u16)(VF_VOLUME(volume)->state & ~7);
-                    fn_800A53E8(volume);
+                    vfClearUnmountPending(volume);
                     VF_MOUNT_COUNT = VF_MOUNT_COUNT + 1;
                     goto block_13;
                 default:
@@ -11438,7 +11438,7 @@ block_13:
                 }
                 VF_VOLUME(volume)->flags = (u16)(VF_VOLUME(volume)->flags & ~VF_VOL_MOUNTED);
             }
-            fn_800A53E8(volume);
+            vfClearUnmountPending(volume);
             VF_MOUNT_COUNT = VF_MOUNT_COUNT - 1;
         }
         if (fn_800A53C0(volume) != 0) {
@@ -11457,7 +11457,7 @@ block_25:
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
-extern "C" void fn_800A53E8(void *);
+extern "C" void vfClearUnmountPending(void *);
 extern "C" void fn_800A53CC(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 vfMountVolume(void *);
@@ -11479,7 +11479,7 @@ extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
                 }
                 *(u16 *)((u8 *)vol + 0x1F8C) = (u16)(*(u16 *)((u8 *)vol + 0x1F8C) & 0xFFFFFFF7);
             }
-            fn_800A53E8(vol);
+            vfClearUnmountPending(vol);
             vfManagerBlock[13] = vfManagerBlock[13] - 1;
         }
         if (fn_800A53C0(vol) != 0) {
@@ -11488,7 +11488,7 @@ extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
                 switch (result) {
                 case 0:
                     *(u16 *)((u8 *)vol + 0x1FAC) = (u16)(*(u16 *)((u8 *)vol + 0x1FAC) & 0xFFF8);
-                    fn_800A53E8(vol);
+                    vfClearUnmountPending(vol);
                     vfManagerBlock[13] = vfManagerBlock[13] + 1;
                     goto block_13;
                 default:
@@ -11519,7 +11519,7 @@ block_13:
                 }
                 *(u16 *)((u8 *)vol + 0x1F8C) = (u16)(*(u16 *)((u8 *)vol + 0x1F8C) & 0xFFFFFFF7);
             }
-            fn_800A53E8(vol);
+            vfClearUnmountPending(vol);
             vfManagerBlock[13] = vfManagerBlock[13] - 1;
         }
         if (fn_800A53C0(vol) != 0) {
@@ -11819,7 +11819,7 @@ extern "C" s32 openVolumeDevice(void *);
             if (mount_result != 0) error = mount_result;
             else {
                 slot->state &= 0xFFF8;
-                fn_800A53E8(slot);
+                vfClearUnmountPending(slot);
                 VF_MOUNTED_VOLUMES++;
                 goto clear_mount_pending;
             }
@@ -11968,7 +11968,7 @@ extern "C" s32 unmountVolume(void *, s32);
                 }
                 VF_VOLUME(vol)->flags &= ~VF_VOL_MOUNTED;
             }
-            fn_800A53E8(vol);
+            vfClearUnmountPending(vol);
             VF_MOUNTED_VOLUMES--;
         }
         if (fn_800A53C0(vol) != 0) {
@@ -11977,7 +11977,7 @@ extern "C" s32 unmountVolume(void *, s32);
                 switch (mount_result) {
                 case 0:
                     VF_VOLUME(vol)->state &= ~7;
-                    fn_800A53E8(vol);
+                    vfClearUnmountPending(vol);
                     VF_MOUNTED_VOLUMES++;
                     goto mounted;
                 default:
@@ -12009,7 +12009,7 @@ check_error:
                 }
                 VF_VOLUME(vol)->flags &= ~VF_VOL_MOUNTED;
             }
-            fn_800A53E8(vol);
+            vfClearUnmountPending(vol);
             VF_MOUNTED_VOLUMES--;
         }
         if (fn_800A53C0(vol) != 0)
@@ -26717,7 +26717,7 @@ extern "C" s32 fn_800A53DC(void *volume) {
 }
 
 /* Clears VF_VOL_UNMOUNT_PENDING (bit 5) in the volume's flag word at +0x1F8C. */
-extern "C" void fn_800A53E8(void *volume) { *(u16 *)((u8 *)volume + 0x1F8C) = (u16)(*(u16 *)((u8 *)volume + 0x1F8C) & ~VF_VOL_UNMOUNT_PENDING); }
+extern "C" void vfClearUnmountPending(void *volume) { *(u16 *)((u8 *)volume + 0x1F8C) = (u16)(*(u16 *)((u8 *)volume + 0x1F8C) & ~VF_VOL_UNMOUNT_PENDING); }
 
 #pragma push
 #pragma dont_inline on

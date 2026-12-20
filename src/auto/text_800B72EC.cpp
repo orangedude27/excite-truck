@@ -484,7 +484,7 @@ extern "C" s32 vfLockAcquire(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
-extern "C" void fn_800A53E8(void *);
+extern "C" void vfClearUnmountPending(void *);
 extern "C" void fn_800A53CC(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 #pragma push
@@ -2513,7 +2513,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *volume);
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
-extern "C" void fn_800A53E8(void *);
+extern "C" void vfClearUnmountPending(void *);
 extern "C" void fn_800A53CC(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 vfMountVolume(void *);
@@ -12829,7 +12829,7 @@ extern "C" void fn_800A53CC(void *volume);
 extern "C" s32 fn_800A53DC(void *volume);
 
 
-extern "C" void fn_800A53E8(void *volume);
+extern "C" void vfClearUnmountPending(void *volume);
 
 
 #pragma push
