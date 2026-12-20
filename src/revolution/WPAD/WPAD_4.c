@@ -3348,7 +3348,7 @@ void wudGetStatusStub(void) { wudGetStatus(); }
 
 /* Return the cached DPD (pointer) sensitivity (1-5), loaded from System Config.
    Callers add this to 1.0 to scale the maximum cursor error distance. */
-u8 fn_80062458(void) {
+u8 getDPDSensitivity(void) {
     return lbl_8055DC19;
 }
 
@@ -6704,14 +6704,14 @@ void fn_80066630(void) {
     //
 }
 
-void fn_80066634(s32 chan, u8 *data)
+void fn_80066634(s32 chan, u8 *data) // WPAD report decode
 {
   typedef struct 
   {
     u8 _head[0xA0];
     u8 rxBufs[2][RX_BUFFER_SIZE];
     u8 _gap160[0x780 - 0x160];
-    u32 UNK_0x780;
+    s32 UNK_0x780;
     u8 _gap784[0x788 - 0x784];
     u32 extDisconnected;
     u8 _gap78C[0x7B4 - 0x78C];

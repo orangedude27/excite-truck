@@ -110,6 +110,7 @@ void select_1obj_continue_head(void *arg0, void *arg1)
 {
   u8 *input = ((u8 *) arg1) + 0x20;
   u8 *output = ((u8 *) arg0) + 0xEC;
+  u8 *end = ((u8 *) arg0) + 0xC8;
   do
   {
     if ((*((u16 *) (input + 4))) != 0)
@@ -756,7 +757,7 @@ s32 read_kpad_stick(s32 chan, KPADInsideStatus *kp) {
 s32 KPADRead(s32 chan, KPADStatus *pSamples, s32 numSamples) {
     extern f32 lbl_80558EB8;                  /* kp_err_dist_max */
     extern f32 lbl_80560BE4;                  /* 1.0f */
-    extern u8 fn_80062458(void);              /* WPADGetDpdSensitivity */
+    extern u8 getDPDSensitivity(void);              /* WPADGetDpdSensitivity */
     extern void read_kpad_acc(void *, void *, s32, s32);
     extern void read_kpad_dpd(void *, void *, s32);
     extern void calc_acc_horizon(void *, void *, s32);
@@ -776,7 +777,7 @@ s32 KPADRead(s32 chan, KPADStatus *pSamples, s32 numSamples) {
     u8 *ringEntry;
     f32 sensitivity;
 
-    sensitivity=(f32)fn_80062458();
+    sensitivity=(f32)getDPDSensitivity();
     lbl_80558EB8=lbl_80560BE4+sensitivity;
     out=sampleBuf+(count-1);
 init_samples:
@@ -857,7 +858,7 @@ init_samples:
 extern void WPADiInit(void);
 extern s32 wudGetStatusStub(void);
 extern void KPADSetSensorHeight(void *, s32);
-extern u8 fn_80062458(void);
+extern u8 getDPDSensitivity(void);
 extern void OSRegisterVersion(const char *);
 extern f32 lbl_80558E8C;
 extern u32 lbl_80558E90, lbl_80558E94, lbl_80558E98, lbl_80558E9C;
@@ -904,7 +905,7 @@ void KPADInit(void) {
         *(f32 *)(p + 0x9C) = f30;
         *(f32 *)(p + 0x94) = f30;
         *(f32 *)(p + 0x8C) = f30;
-        rawValue = fn_80062458();
+        rawValue = getDPDSensitivity();
         *(u16 *)(p + 0x3E0) = 0x9C40;
         *(u16 *)(p + 0x3E2) = 0;
         *(u16 *)(p + 0x3E8) = 0x9C40;

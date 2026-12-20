@@ -3348,7 +3348,7 @@ void wudGetStatusStub(void) { wudGetStatus(); }
 
 /* Return the cached DPD (pointer) sensitivity (1-5), loaded from System Config.
    Callers add this to 1.0 to scale the maximum cursor error distance. */
-u8 fn_80062458(void) {
+u8 getDPDSensitivity(void) {
     return lbl_8055DC19;
 }
 
