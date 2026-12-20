@@ -3,7 +3,7 @@
 
 extern char lbl_8055D458[4];
 extern void fn_8000D838(void *queue);
-void fn_8000DFA0(void) {
+void ctorChainUnitDtorRecord(void) {
 #define sThisUnitDtorRecord lbl_8055D458
     /* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */
     fn_8000D838(sThisUnitDtorRecord);
@@ -11,5 +11,5 @@ void fn_8000DFA0(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8000DFA0_0)(void) = fn_8000DFA0;
+__declspec(section ".ctors") void (* const _ctor_fn_8000DFA0_0)(void) = ctorChainUnitDtorRecord;
 #pragma force_active reset
