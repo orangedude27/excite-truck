@@ -167,10 +167,10 @@ void initBlockPoolManager(void)
 
 /* Zero the three 32-bit fields of a record; used as the element initializer
  * callback passed to constructNewArray (paired with the resetAndFreeBlockObject destructor). */
-void initBlockRecord(void *record) {
-    ((int *)record)[0] = 0;
-    ((int *)record)[2] = 0;
-    ((int *)record)[1] = 0;
+/* Zeroes the three 32-bit fields of a block record; element initializer callback for constructNewArray. */ void initBlockRecord(void *element) {
+    ((int *)element)[0] = 0;
+    ((int *)element)[2] = 0;
+    ((int *)element)[1] = 0;
 }
 
 /* Destroy the global block-pool manager singleton, freeing all of its storage. */
