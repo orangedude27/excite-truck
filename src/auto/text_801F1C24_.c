@@ -1391,7 +1391,7 @@ void sunIntensityByteSwap(void *self, int params) {
 
 #pragma scheduling invalid_target
 extern const char lbl_8033AB5C[];
-int panicSunIntensityTMHDrawn(void) {
+/* Panic with "SunIntensityTMH: shouldn't draw!" when this TMH entry is drawn. */ int panicSunIntensityTMHDrawn(void) {
     /* Log the "SunIntensityTMH: shouldn't draw!" warning. */
     return Abend_Panic(lbl_8033AB5C);
 }
