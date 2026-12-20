@@ -610,7 +610,7 @@ void drawTextPlain(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f3
 #pragma pop
 
 #pragma pop
-void fn_80232024(u8 **textPtr) {
+void skipLeadingTextMarker(u8 **textPtr) {
     /* Skip a leading marker byte (value 1) in the text stream, if present. */
     u8 *text = *textPtr;
     if (*text == 1) *textPtr = text + 1;
@@ -652,7 +652,7 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
     textColor = color;
     /* Opaque-black lines expand glyph quads by half during the coordinate transform. */
     *(s8 *)&lbl_8055F074 = color == 0xFF000000;
-    ((void (*)(u8 **, u8 **)) fn_80232024)((u8 **) (&textPtr), (u8 **) (&textColor));
+    ((void (*)(u8 **, u8 **)) skipLeadingTextMarker)((u8 **) (&textPtr), (u8 **) (&textColor));
     passCount = 1;
     if ((*((u32 *) (((u8 *) fontId) + 8))) != 0)
     {
@@ -1791,7 +1791,7 @@ void setTextQueueEnabled(u8 value) {
 }
 
 extern s32 fn_80231718(s32);
-extern void fn_80232024(u8 **);
+extern void skipLeadingTextMarker(u8 **);
 extern void adjustTextEntryPosition(s32, s32);
 extern void flushTextQueue(void);
 extern f32 lbl_805636A8;
@@ -1808,7 +1808,7 @@ void queueTextDraw(s32 text, s32 fontSet, s32 color, s32 fontId, f32 x, f32 y, f
 
     textStr = text;
     fontSetId = fontSet;
-    ((void (*)(u8 **, u8 **))fn_80232024)((u8 **)&textStr, (u8 **)&fontSetId);
+    ((void (*)(u8 **, u8 **))skipLeadingTextMarker)((u8 **)&textStr, (u8 **)&fontSetId);
     if (*(s32 *)((u8 *)&lbl_8055F058 + 4) >= 0x60)
         flushTextQueue();
 
