@@ -43,7 +43,7 @@ void runAlarmHandlerStages(void);
 void Abend_Log(const char*, ...);
 extern const char sNoSuchEventIdentifierFmt[];
 /* qsort comparator for race-event names: compares the two name pointers case-insensitively. */
-void compareRaceEventNames(const char** lhs, const char** rhs) {
+/* qsort comparator for race-event names: compares the two name pointers case-insensitively via stricmp. */ void compareRaceEventNames(const char** lhs, const char** rhs) {
     stricmp(*lhs, *rhs);
 }
 
