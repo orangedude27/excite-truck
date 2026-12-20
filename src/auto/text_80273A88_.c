@@ -893,17 +893,19 @@ void fn_802751AC(void *arg0) {
     float y;
 
     float rx, ry, rz;
+    float temp;
 
     preset.rot = src->rot;
-    rx = lbl_80564024 * preset.rot.x;
+    temp = preset.rot.x;
+    rx = lbl_80564024 * temp;
     ry = lbl_80564024 * preset.rot.y;
     rz = lbl_80564024 * preset.rot.z;
     preset.pos = src->pos;
     preset.fovBits = src->fovBits;
     self->cur = self->base;
-    localMtx.pos[0] = preset.pos.x;
-    localMtx.pos[1] = preset.pos.y;
     localMtx.pos[2] = preset.pos.z;
+    localMtx.pos[1] = preset.pos.y;
+    localMtx.pos[0] = preset.pos.x;
     rotRad[0] = rx;
     rotRad[1] = ry;
     rotRad[2] = rz;
@@ -918,14 +920,14 @@ void fn_802751AC(void *arg0) {
         c = (float)cos(mag);
         t = lbl_80563FAC - c;
         localMtx.m[0] = c + (t * (x * x));
-        localMtx.m[4] = c + (t * (y * y));
-        localMtx.m[8] = c + (t * (z * z));
         localMtx.m[1] = (y * (t * x)) + (s * z);
-        localMtx.m[3] = (y * (t * x)) - (s * z);
         localMtx.m[2] = (z * (t * x)) - (s * y);
-        localMtx.m[6] = (z * (t * x)) + (s * y);
+        localMtx.m[3] = (y * (t * x)) - (s * z);
+        localMtx.m[4] = c + (t * (y * y));
         localMtx.m[5] = (z * (t * y)) + (s * x);
+        localMtx.m[6] = (z * (t * x)) + (s * y);
         localMtx.m[7] = (z * (t * y)) - (s * x);
+        localMtx.m[8] = c + (t * (z * z));
     } else {
         float f0 = lbl_80563FB0;
         float f1 = lbl_80563FAC;
@@ -942,7 +944,7 @@ void fn_802751AC(void *arg0) {
 
     transformPoint(self->cur.pos, localMtx.pos, &self->base);
     mat33Mul(self->cur.m, localMtx.m, &self->base);
-    self->fov = lbl_80564024 * *(float *)&preset.fovBits;
+    self->fov = *(float *)&preset.fovBits * lbl_80564024;
 }
 
 #pragma push
@@ -985,15 +987,16 @@ void fn_80275410(const void *arg0)
   struct Params *temp;
   w.dir = *((Vec *) (state + 0x2450));
   temp = (struct Params *) lbl_802FA7A4;
-  w.params = *temp;
   *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (self + 0xC0));
+  w.params = *temp;
+  { __typeof__(w.input[0]) __reread38 = w.params.a[3] * lbl_80564024;
   w.ofs[0] = lbl_80563FE8;
   w.ofs[1] = lbl_80564028;
   w.ofs[2] = lbl_8056402C;
   w.axis[0] = w.dir.x + w.ofs[0];
   w.axis[1] = w.dir.y + w.ofs[1];
   w.axis[2] = w.dir.z + w.ofs[2];
-  w.input[0] = w.params.a[3] * lbl_80564024;
+  w.input[0] = __reread38; }
   w.input[1] = lbl_80564024 * w.params.a[4];
   w.input[2] = (&w.params)->a[5 & 0xFF] * lbl_80564024;
   mag = PSVECMag(w.input);
@@ -1065,8 +1068,10 @@ void fn_802756A4(const void *arg0)
   float c;
   float t;
   struct Params *temp;
+  struct Params *temp2;
   w.dir = *((Vec *) (state + 0x2538));
-  temp = (struct Params *) lbl_802FA7C0;
+  temp2 = (struct Params *) lbl_802FA7C0;
+  temp = temp2;
   *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (self + 0xC0));
   w.params = *temp;
   { __typeof__(w.input[0]) __reread38 = w.params.a[3] * lbl_80564024;
@@ -1120,71 +1125,93 @@ extern float lbl_802FA7DC[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80275938(void *arg0)
-{
-  struct Matrix
-  {
-    int v[12];
-  };
-  char *self = (char *) arg0;
-  float axis[3];
-  float input[3];
-  float matrix[9];
-  volatile int params[7];
-  float mag;
-  float scale;
-  float x;
-  float y;
-  float z;
-  float s;
-  float c;
-  float t;
-  volatile int *p = (volatile int *) lbl_802FA7DC;
-  params[3] = p[3]; params[4] = p[4]; params[5] = p[5];
-  params[0] = p[0]; params[1] = p[1]; params[2] = p[2];
-  params[6] = p[6];
-  input[0] = (*((float *) (&params[3]))) * lbl_80564024;
-  *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (((char *) arg0) + 0xC0));
-  input[1] = lbl_80564024 * (*((float *) (&params[4])));
-  input[2] = lbl_80564024 * (*((float *) (&params[5])));
-  axis[0] = *((float *) (&params[0])); axis[1] = *((float *) (&params[1])); axis[2] = *((float *) (&params[2]));
-  mag = PSVECMag(input);
-  if (mag > lbl_80564020)
-  {
-    scale = lbl_80563FAC / mag;
-    x = scale * input[0];
-    if (1)
-    {
-      if (1)
-      {
-        y = scale * input[1]; z = scale * input[2];
-        s = (float) sin(mag); c = (float) cos(mag); t = lbl_80563FAC - c;
-        matrix[1] = (y * (t * x)) + (s * z);
-        matrix[0] = c + (t * (x * x));
-        matrix[2] = (z * (t * x)) - (y * s);
-        matrix[3] = (0, (y * (t * x)) - (s * z));
-      }
+void fn_80275938(void *arg0) {
+    struct Vec3 {
+        float x, y, z;
+    };
+    struct Mtx34 {
+        float m[9];
+        float pos[3];
+    };
+    struct Preset {
+        struct Vec3 pos;
+        struct Vec3 rot;
+        int fovBits;
+    };
+    struct CamObj {
+        char pad00[0x58];
+        struct Mtx34 cur;
+        char pad88[0x34];
+        float fov;
+        struct Mtx34 base;
+    };
+    struct CamObj *self = (struct CamObj *)arg0;
+    struct Mtx34 localMtx;
+    struct Preset preset;
+    float rotRad[3];
+    float mag;
+    float scale;
+    float x;
+    float s;
+    float c;
+    float t;
+    struct Preset *src = (struct Preset *)lbl_802FA7DC;
+    float z;
+    float y;
+
+    float rx, ry, rz;
+    float temp;
+
+    preset.rot = src->rot;
+    temp = preset.rot.x;
+    rx = lbl_80564024 * temp;
+    ry = lbl_80564024 * preset.rot.y;
+    rz = lbl_80564024 * preset.rot.z;
+    preset.pos = src->pos;
+    preset.fovBits = src->fovBits;
+    self->cur = self->base;
+    localMtx.pos[2] = preset.pos.z;
+    localMtx.pos[1] = preset.pos.y;
+    localMtx.pos[0] = preset.pos.x;
+    rotRad[0] = rx;
+    rotRad[1] = ry;
+    rotRad[2] = rz;
+
+    mag = PSVECMag(rotRad);
+    if (mag > lbl_80564020) {
+        scale = lbl_80563FAC / mag;
+        x = scale * rotRad[0];
+        y = scale * rotRad[1];
+        z = scale * rotRad[2];
+        s = (float)sin(mag);
+        c = (float)cos(mag);
+        t = lbl_80563FAC - c;
+        localMtx.m[0] = c + (t * (x * x));
+        localMtx.m[1] = (y * (t * x)) + (s * z);
+        localMtx.m[2] = (z * (t * x)) - (s * y);
+        localMtx.m[3] = (y * (t * x)) - (s * z);
+        localMtx.m[4] = c + (t * (y * y));
+        localMtx.m[5] = (z * (t * y)) + (s * x);
+        localMtx.m[6] = (z * (t * x)) + (s * y);
+        localMtx.m[7] = (z * (t * y)) - (s * x);
+        localMtx.m[8] = c + (t * (z * z));
+    } else {
+        float f0 = lbl_80563FB0;
+        float f1 = lbl_80563FAC;
+        localMtx.m[1] = f0;
+        localMtx.m[0] = f1;
+        localMtx.m[2] = f0;
+        localMtx.m[3] = f0;
+        localMtx.m[4] = f1;
+        localMtx.m[5] = f0;
+        localMtx.m[6] = f0;
+        localMtx.m[7] = f0;
+        localMtx.m[8] = f1;
     }
-    matrix[4] = c + (t * (y * y));
-    matrix[5] = (0, (s * x) + (z * (t * y)));
-    matrix[6] = (z * (t * x)) + (s * y);
-    matrix[7] = (z * (t * y)) - (s * x);
-    matrix[8] = (0, c + (t * ((0, z * z))));
-  }
-  else
-  {
-    matrix[0] = lbl_80563FAC; matrix[1] = lbl_80563FB0;
-    do
-    {
-      matrix[2] = lbl_80563FB0; matrix[3] = lbl_80563FB0; matrix[4] = lbl_80563FAC;
-    }
-    while (0);
-    matrix[5] = lbl_80563FB0;
-    matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
-  }
-  transformPoint(self + 0x7C, axis, self + 0xC0);
-  mat33Mul(((char *) arg0) + 0x58, matrix, ((char *) arg0) + 0xC0);
-  *((float *) (((char *) arg0) + 0xBC)) = (*((float *) (&params[6]))) * lbl_80564024;
+
+    transformPoint(self->cur.pos, localMtx.pos, &self->base);
+    mat33Mul(self->cur.m, localMtx.m, &self->base);
+    self->fov = *(float *)&preset.fovBits * lbl_80564024;
 }
 #pragma pop
 
@@ -1346,9 +1373,9 @@ void fn_80275D0C(void *arg0, void *arg1)
 }
 #pragma pop
 #pragma pop
-/* Camera mode 21: make the view transform (0x1A4) and angle (0x1D4) an outside system stored for this camera the ones in use (0x058/0x0BC), for fn_80276044 to hand to the renderer. */ void applyCameraViewMatrix(void *camera) {
+/* Camera mode 21: make the view transform (0x1A4) and angle (0x1D4) an outside system stored for this camera the ones in use (0x058/0x0BC), for applyCameraBlendTransform to hand to the renderer. */ void applyCameraViewMatrix(void *camera) {
     /* Camera mode 21: make the view transform and angle an outside system stored
-     * for this camera (0x1A4/0x1D4) the ones in use (0x058/0x0BC), for fn_80276044
+     * for this camera (0x1A4/0x1D4) the ones in use (0x058/0x0BC), for applyCameraBlendTransform
      * to hand to the renderer.  See the Camera struct in src/auto/text_80265DD8_.c. */
     *(int *)((char *)camera + 0x58) = *(int *)((char *)camera + 0x1A4);
     *(int *)((char *)camera + 0x5C) = *(int *)((char *)camera + 0x1A8);
@@ -1365,7 +1392,7 @@ void fn_80275D0C(void *arg0, void *arg1)
     *(float *)((char *)camera + 0xBC) = *(float *)((char *)camera + 0x1D4);
 }
 
-void fn_80276044(CamState *camera) {
+void applyCameraBlendTransform(CamState *camera) {
     /* Camera mode 25: copy the shared default-camera record's view matrix, translation
      * vector and trailing FOV float into this camera at +0x58 and +0xBC. */
     getCurrentCameraTransform((int)&camera->viewMatrix, (int)camera + 0xBC);

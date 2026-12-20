@@ -2067,7 +2067,7 @@ extern void fn_8027847C(void *);
 extern void fn_8026DAA8(void *);
 extern void placeCameraMode18(void *);
 extern void applyCameraViewMatrix(void *);
-extern void fn_80276044(void *);
+extern void applyCameraBlendTransform(void *);
 extern void fn_80276054(void *);
 extern int getActivePhysicsCommandFlags(void);
 extern void fn_80268358(void *);
@@ -2233,7 +2233,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
         break;
 
       case 25:
-        fn_80276044(p);
+        applyCameraBlendTransform(p);
         *flag = 1;
         break;
 
