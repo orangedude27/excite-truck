@@ -2,7 +2,7 @@
 
 extern u32 trkEventCallback;
 
-// MetroTRK query stub: always reports true (1).
+/* MetroTRK query stub: always reports the debugger connected (1) in retail builds. */
 u32 isMetroTRKConnected(void) {
     return 1;
 }
