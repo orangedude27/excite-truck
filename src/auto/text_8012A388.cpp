@@ -2498,7 +2498,7 @@ extern "C" void *__dt__Q34nw4r2ef6EffectFv(nw4r::ef::Effect *effect, s32 deleteF
 
 extern "C" void initResTocMount(void *, const char *, s32);
 extern "C" void processResLoadQueue(void *);
-extern "C" void fn_8012DFCC(Unk8012DFCCList *, Unk8012DFCCNode *);
+extern "C" void appendAsyncListTail(Unk8012DFCCList *, Unk8012DFCCNode *);
 extern "C" void *loadTocFile(void *, const char *);
 extern "C" s32 getLoadState(s32);
 extern "C" void *popQueueFront(void *);
@@ -2538,7 +2538,7 @@ extern "C" void queueResourceSetTocLoad(s32 setName) {
     }
     if (mountNode == 0) goto check;
     initResTocMount(mountNode, (const char *)setName, (s32)loadTocFile(&tocManager->unk_0x4, (const char *)setName));
-    fn_8012DFCC((Unk8012DFCCList *)&tocManager->mounts, (Unk8012DFCCNode *)mountNode);
+    appendAsyncListTail((Unk8012DFCCList *)&tocManager->mounts, (Unk8012DFCCNode *)mountNode);
     processResLoadQueue(tocManager);
     alreadyMounted = 1;
 check:
@@ -2600,7 +2600,7 @@ extern "C" s32 advanceResourceSetLoad(void *, void *);
 }
 #pragma pop
 
-extern "C" void fn_8012DFCC(Unk8012DFCCList *list, Unk8012DFCCNode *node) {
+extern "C" void appendAsyncListTail(Unk8012DFCCList *list, Unk8012DFCCNode *node) {
     /* Append a node to the tail of an AsyncSetQ external-TOC node list. */
     *list->tail = node;
     list->tail = &node->next;
