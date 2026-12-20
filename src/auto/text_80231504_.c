@@ -7,7 +7,7 @@
 extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern f32 getTextWidth(s32, char *, f32);
 extern s32 lbl_8055F04C;
-extern s32 lbl_8055F070;
+extern s32 gTextCoordTransformHook;
 extern void *lbl_8055B9A8;
 extern void fn_80231AF0(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 typedef struct {
@@ -550,11 +550,11 @@ have:
         curText += next - curText;
         x += sy * (sx * *(f32 *)((u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off));
         if (lbl_8055F074) {
-            ((void (*)(f32 *, f32 *, f32, f32))lbl_8055F070)(&spC, &sp8, x - half, half + y);
+            ((void (*)(f32 *, f32 *, f32, f32))gTextCoordTransformHook)(&spC, &sp8, x - half, half + y);
             spC += half;
             sp8 -= half;
         } else {
-            ((void (*)(f32 *, f32 *, f32, f32))lbl_8055F070)(&spC, &sp8, x, y);
+            ((void (*)(f32 *, f32 *, f32, f32))gTextCoordTransformHook)(&spC, &sp8, x, y);
         }
         renderGlyphQuad(ctx, code, spC, sp8 + w, spC + sx * *(f32 *)((u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off + 4), sp8, z);
         x += sx * *(f32 *)((u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off + 4);
@@ -734,7 +734,7 @@ void fn_80232230(void) {
                     entry->vtable->hasKey(entry, lbl_8055B9C0) != 0) {
                     record->resource = ArtSetGet(entry->vtable->getString(entry, lbl_8055B9BC));
                     record->artIdx = entry->vtable->getInt(entry, lbl_8055B9C0);
-                    record->field18 = entry->vtable->getFloat(entry, lbl_80340440 + 0xA0, lbl_8056368C);
+                    record->field18 = entry->vtable->getFloat(entry, lbl_80340440 + 0xA0, 0.0f);
                     record->handle = -1;
                 } else {
                     record->resource = 0;
@@ -1047,7 +1047,7 @@ u8 fontDescent(void *font) {
 // callback set, text is rendered directly; otherwise layout records are built.
 void fn_80232B80(s32 coordTransform) {
     void *layoutFunc = (void *)fn_80231AF0;
-    lbl_8055F070 = coordTransform;
+    gTextCoordTransformHook = coordTransform;
     if (coordTransform == 0) {
         layoutFunc = (void *)fn_80231D84;
     }
