@@ -56,7 +56,7 @@ typedef struct {
 } PoolRecord;
 
 #pragma scheduling invalid_target
-void fn_80273A88(void) {
+void destroyCameraSlotTable(void) {
     /* Tear down the array at cameraSlotTable: 32 records of 0x1C bytes each, run through the per-element deleting destructor safeDeleteObject16 (MSL runtime array_delete). */
     __array_delete(cameraSlotTable, safeDeleteObject16, 0x1C, 0x20);
 }
@@ -506,7 +506,7 @@ int fn_80274730(void *arg0, float arg1, float arg2, float arg3, float arg4) {
     x=(*(float *)(p+0x4c))-(*(float *)(p+0x7c)); y=(*(float *)(p+0x50))-(*(float *)(p+0x80)); z=(*(float *)(p+0x54))-(*(float *)(p+0x84));
     (*(float *)(p+0x70))=x; (*(float *)(p+0x74))=y; (*(float *)(p+0x78))=z;
     th=s_floatEpsilon[0];
-    if ((float)__fabs(x)<=th && (float)__fabs(z)<=th) {
+    if ((y=(float)__fabs(x))<=th && (float)__fabs(z)<=th) {
         (*(float *)(p+0x70))=(*(float *)(p+0xd8)); (*(float *)(p+0x78))=(*(float *)(p+0xe0));
     }
     up[0]=lbl_80563FB0; up[1]=lbl_80563FAC; up[2]=lbl_80563FB0;
@@ -613,9 +613,9 @@ void fn_802749FC(void *arg0, void *arg1)
       m20 = *(float *)((char *)arg0 + 0x70);
       m21 = *(float *)((char *)arg0 + 0x74);
       m22 = *(float *)((char *)arg0 + 0x78);
-      o0 = z * m20 + (x * m00 + y * m10);
-      o1 = z * m21 + (x * m01 + y * m11);
-      o2 = z * m22 + (x * m02 + y * m12);
+      o0 = (x * m00 + y * m10) + z * m20;
+      o1 = (x * m01 + y * m11) + z * m21;
+      o2 = (x * m02 + y * m12) + z * m22;
       result[0] = o0;
       result[1] = o1;
       result[2] = o2;
@@ -692,11 +692,13 @@ void fn_802749FC(void *arg0, void *arg1)
   *(float *)((char *)arg0 + 0x28) = temp_f3_2;
   temp_f3_3 = temp_f8 + (local.sp48[1] * var_f3);
   *(float *)((char *)arg0 + 0x2C) = temp_f3_3;
-  temp_f2_2 = temp_f7_2 + (local.sp48[2] * var_f3);
-  *(float *)((char *)arg0 + 0x30) = temp_f2_2;
+  temp_f3_4 = local.sp48[2] * var_f3;
   *(float *)((char *)arg0 + 0x64) = (temp_f3_2 / 2.0f) + (*(float *)((char *)arg0 + 0xCC) / 2.0f);
   *(float *)((char *)arg0 + 0x68) = (temp_f3_3 / 2.0f) + (*(float *)((char *)arg0 + 0xD0) / 2.0f);
-  *(float *)((char *)arg0 + 0x6C) = (temp_f2_2 / 2.0f) + (*(float *)((char *)arg0 + 0xD4) / 2.0f);
+  temp_f2_2 = temp_f7_2 + temp_f3_4;
+  temp_f1_2 = temp_f2_2 / 2.0f;
+  *(float *)((char *)arg0 + 0x30) = temp_f2_2;
+  *(float *)((char *)arg0 + 0x6C) = temp_f1_2 + (*(float *)((char *)arg0 + 0xD4) / 2.0f);
 
   PSVECCrossProduct((char *)arg0 + 0x64, (char *)arg0 + 0x70, (char *)arg0 + 0x58);
   PSVECCrossProduct((char *)arg0 + 0x58, (char *)arg0 + 0x64, (char *)arg0 + 0x70);
@@ -1223,7 +1225,7 @@ void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
   if (probeGroundSurface(p + 0x1EC, (float *) (&pos)) == 0)
   {
     float temp2;
-    factor = lbl_80563FC4;
+    factor = 0.5f;
     py = lbl_80563FD8 + lbl_8055F588;
     pos.y = py;
     temp2 = pos.z;

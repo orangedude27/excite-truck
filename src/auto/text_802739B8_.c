@@ -16,7 +16,7 @@ extern void fn_80273AEC(void);
 extern void newCameraTypeRecord(void);
 extern void fn_80273AA4(void);
 extern void safeDeleteObject16(void);
-extern void fn_80273A88(void);
+extern void destroyCameraSlotTable(void);
 #pragma push
 #pragma scheduling generic
 #pragma opt_propagation off
@@ -29,6 +29,6 @@ void fn_802739B8(void) {
     __register_global_object(0, fn_80273AEC, base + 0x64);
     fn_8002F53C(base + 0x4B70, newCameraTypeRecord, 0, 0x60, 0x20);
     fn_8002F53C(base + 0x5780, fn_80273AA4, safeDeleteObject16, 0x1C, 0x20);
-    __register_global_object(0, fn_80273A88, base + 0x5770);
+    __register_global_object(0, destroyCameraSlotTable, base + 0x5770);
     lbl_8055F560 = lbl_80563F9C;
 }
