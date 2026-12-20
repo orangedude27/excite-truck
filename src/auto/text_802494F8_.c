@@ -864,7 +864,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern s32 configGetEntryName(void*, s32);
     extern s32 fn_8024B5F8(s32, s32);
     extern s32 getRecordFieldAddress(s32, s32);
-    extern s32 fn_8024B618(s32, s32);
+    extern s32 getRecordExtraFieldAddress(s32, s32);
     extern s32 runDescriptorUiFlow(s32*, s32, s32, s32, s32, s32, s32, s32);
     extern char lbl_80343998[];
     extern s32 lbl_802FA4E8[];
@@ -901,19 +901,19 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     cfg[74] = 0; cfg[75] = 0; cfg[77] = 0; cfg[76] = (s32)(base + 0x160); cfg[78] = 0; cfg[79] = 7; cfg[80] = 0;
     cfg[83] = getRecordFieldAddress(temp, 0); cfg[82] = three; cfg[81] = (s32)&lbl_8055BF70; cfg[84] = 0; cfg[85] = 0;
     cfg[88] = fn_8024B5F8(temp, 0); cfg[87] = three; cfg[86] = (s32)(base + 0x16C); cfg[89] = 0; cfg[90] = 0;
-    cfg[93] = fn_8024B618(temp, 0); cfg[92] = 2; cfg[91] = (s32)&lbl_8055BF78; cfg[94] = 0; cfg[95] = 0;
+    cfg[93] = getRecordExtraFieldAddress(temp, 0); cfg[92] = 2; cfg[91] = (s32)&lbl_8055BF78; cfg[94] = 0; cfg[95] = 0;
     cfg[98] = getRecordFieldAddress(temp, 1); cfg[97] = three; cfg[96] = (s32)&lbl_8055BF80; cfg[99] = 0; cfg[100] = 0;
     cfg[103] = fn_8024B5F8(temp, 1); cfg[102] = three; cfg[101] = (s32)(base + 0x178); cfg[104] = 0; cfg[105] = 0;
-    cfg[108] = fn_8024B618(temp, 1); cfg[107] = 2; cfg[106] = (s32)&lbl_8055BF88; cfg[109] = 0; cfg[110] = 0;
+    cfg[108] = getRecordExtraFieldAddress(temp, 1); cfg[107] = 2; cfg[106] = (s32)&lbl_8055BF88; cfg[109] = 0; cfg[110] = 0;
     cfg[113] = getRecordFieldAddress(temp, 2); cfg[112] = three; cfg[111] = (s32)&lbl_8055BF90; cfg[114] = 0; cfg[115] = 0;
     cfg[118] = fn_8024B5F8(temp, 2); cfg[117] = three; cfg[116] = (s32)(base + 0x184); cfg[119] = 0; cfg[120] = 0;
-    cfg[123] = fn_8024B618(temp, 2); cfg[122] = 2; cfg[121] = (s32)&lbl_8055BF98; cfg[124] = 0; cfg[125] = 0;
+    cfg[123] = getRecordExtraFieldAddress(temp, 2); cfg[122] = 2; cfg[121] = (s32)&lbl_8055BF98; cfg[124] = 0; cfg[125] = 0;
     cfg[128] = getRecordFieldAddress(temp, 3); cfg[127] = three; cfg[126] = (s32)&lbl_8055BFA0; cfg[129] = 0; cfg[130] = 0;
     cfg[133] = fn_8024B5F8(temp, 3); cfg[132] = three; cfg[131] = (s32)(base + 0x190); cfg[134] = 0; cfg[135] = 0;
-    cfg[138] = fn_8024B618(temp, 3); cfg[137] = 2; cfg[136] = (s32)&lbl_8055BFA8; cfg[139] = 0; cfg[140] = 0;
+    cfg[138] = getRecordExtraFieldAddress(temp, 3); cfg[137] = 2; cfg[136] = (s32)&lbl_8055BFA8; cfg[139] = 0; cfg[140] = 0;
     cfg[143] = getRecordFieldAddress(temp, 4); cfg[142] = three; cfg[141] = (s32)&lbl_8055BFB0; cfg[144] = 0; cfg[145] = 0;
     cfg[148] = fn_8024B5F8(temp, 4); cfg[147] = three; cfg[146] = (s32)(base + 0x19C); cfg[149] = 0; cfg[150] = 0;
-    cfg[153] = fn_8024B618(temp, 4);
+    cfg[153] = getRecordExtraFieldAddress(temp, 4);
     cfg[151] = (s32)&lbl_8055BFB8; cfg[152] = 2; cfg[154] = 0; cfg[155] = 0; cfg[156] = (s32)&sEmptyItemLabel;
     cfg[161] = sModuleParameterBlock[0]; cfg[162] = sModuleParameterBlock[1]; cfg[163] = sModuleParameterBlock[2];
     cfg[157] = 0; cfg[158] = 0; cfg[159] = -1; cfg[160] = 0x1b;
@@ -1434,7 +1434,7 @@ s32 fn_8024B5F8(s32 base, s32 recordIndex) {
 
 /* Return a pointer (as s32) to the text field at offset 0xDC within the
  * index-th 0x68-byte record of the table based at base (work + 0x18). */
-s32 fn_8024B618(s32 base, s32 index) {
+s32 getRecordExtraFieldAddress(s32 base, s32 index) {
     return base + index * 0x68 + 0xDC;
 }
 
