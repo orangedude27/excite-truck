@@ -2551,7 +2551,7 @@ extern "C" void fn_8021541C(void *widget) {
 
 /* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x28, the
  * widget's draw method (VfObj::vf8; the layout wrapper forwards its own slot
- * 0x28 to the widget held at +0x244 -- fn_80215B30).  Derived widgets override
+ * 0x28 to the widget held at +0x244 -- forwardWidgetVf8).  Derived widgets override
  * it to draw their content: drawWidgetText draws a text line through drawTextIntArgs,
  * drawBoxViaCallback hands the box to a callback, and the option widget's drawOptionBlinkerArrows
  * chains to drawWidgetText before drawing its blinker arrows.  The base widget has
@@ -2996,7 +2996,7 @@ extern "C" void fn_80215B1C(void *wrapper) {
     widget->vf7();
 }
 
-extern "C" void fn_80215B30(void *wrapper) {
+extern "C" void forwardWidgetVf8(void *wrapper) {
     /* Forward the vf8() virtual call to the widget wrapped at +0x244. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf8();
