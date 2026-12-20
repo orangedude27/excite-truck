@@ -1711,7 +1711,7 @@ extern "C" void fn_801625E0(const void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus off
 /* Return nonzero when the object's state field at offset 8 is set. */
-s32 isChallengeTaskStateSet(void *obj) { return *(s32 *)((u8 *)obj + 8) != 0; }
+/* Returns nonzero when the challenge task's state field at +8 is set. */ s32 isChallengeTaskStateSet(void *task) { return *(s32 *)((u8 *)task + 8) != 0; }
 
 /* Return nonzero when the object's state field at offset 8 is exactly 1. */
 s32 isChallengeTaskStateOne(void *obj) { return *(s32 *)((u8 *)obj + 8) == 1; }
