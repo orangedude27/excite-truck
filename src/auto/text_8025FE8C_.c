@@ -535,7 +535,7 @@ extern void addDebugMenuItemCallback(void *, s32);
 extern void fn_80261AE8(s32 *, s32);
 extern void fn_80261AF0(s32 *, s32);
 extern void Selector_buildWidgetLists(s32 *);
-extern void fn_80262120(void *);
+extern void initInlineBufferList3(void *);
 extern void fn_8026213C(void *);
 extern void initSelectorKeyBindingRow(void *, s32, s32, s32);
 extern void copyFiveWordBlock(s32 *, s32 *);
@@ -599,7 +599,7 @@ extern "C" void fn_80260954(s32 arg0) {
           lbl_8055F3E4 = getPlayerSecondaryListSlot(arg0);
           header = frame.header;
           fn_8026213C(frame.bufA);
-          fn_80262120(frame.bufB);
+          initInlineBufferList3(frame.bufB);
           *(void **)&selectorWindowState = &header[0];
           header[1] = 0;
           header[4] = arg0;
@@ -1585,7 +1585,7 @@ firstCheck:
 #pragma scheduling on
 #pragma cplusplus reset
 
-void fn_80262120(void *vec) {
+void initInlineBufferList3(void *vec) {
     /* Init an inline-buffer vector: data points at the inline storage (+0xC),
      * length starts at 0, capacity is 3; the zero temp is kept for store order. */
     s32 zero;
