@@ -1771,7 +1771,7 @@ extern void bta_dm_link_quality_cback(unsigned char *);
 
 
 extern u8 lbl_803150C8[];
-extern u8 fn_80077DD8(void);
+extern u8 getBtmAclDiscReason(void);
 extern void bta_dm_discover_next_device(void);
 extern void signalBtaDmDisableEvent(void);
 #pragma opt_propagation off
@@ -3623,9 +3623,9 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
 
 extern char lbl_80317AD8[];
 extern char lbl_80317B04[];
-/* fn_80077DD8 is btm_get_acl_disc_reason_code() of stack/btm/btm_acl.c; this unit
+/* getBtmAclDiscReason is btm_get_acl_disc_reason_code() of stack/btm/btm_acl.c; this unit
    defines it as u8, so the UINT16 the stack wants needs the cast. */
-#define btm_get_acl_disc_reason_code() ((UINT16 (*)(void))fn_80077DD8)()
+#define btm_get_acl_disc_reason_code() ((UINT16 (*)(void))getBtmAclDiscReason)()
 
 /* L2CAP disconnect indication for one of a HID device's channels
    (hidh_l2cif_disconnect_ind of stack/hid/hidh_conn.c).  Finds the device that

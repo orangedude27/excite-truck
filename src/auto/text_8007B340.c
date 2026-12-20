@@ -1846,7 +1846,7 @@ extern void bta_dm_signal_strength_timer_cback(void *timerEnt);
 
 
 extern u8 lbl_803150C8[];
-extern u8 fn_80077DD8(void);
+extern u8 getBtmAclDiscReason(void);
 extern void bta_dm_discover_next_device(void);
 extern void signalBtaDmDisableEvent(void);
 #pragma opt_propagation off
@@ -2100,7 +2100,7 @@ extern void *fn_8007A3A4(void);
 
 #pragma pop
 
-extern u8 fn_80077DD8(void);
+extern u8 getBtmAclDiscReason(void);
 
 
 #pragma optimization_level 3
@@ -3232,9 +3232,9 @@ extern char lbl_8031799C[];
 
 extern char lbl_80317AD8[];
 extern char lbl_80317B04[];
-/* fn_80077DD8 is btm_get_acl_disc_reason_code() of stack/btm/btm_acl.c; this unit
+/* getBtmAclDiscReason is btm_get_acl_disc_reason_code() of stack/btm/btm_acl.c; this unit
    defines it as u8, so the UINT16 the stack wants needs the cast. */
-#define btm_get_acl_disc_reason_code() ((UINT16 (*)(void))fn_80077DD8)()
+#define btm_get_acl_disc_reason_code() ((UINT16 (*)(void))getBtmAclDiscReason)()
 
 extern char lbl_80317B28[];
 extern char lbl_80317B58[];
