@@ -838,7 +838,7 @@ extern "C" void fn_802462A0(void *arg0, void *arg1) {
     setActiveWindowMenuIndex(*(unsigned char *)((char *)widget + 0x18) == 0);
 }
 
-void fn_802464A8(void *widget) {
+void clearDirectionModeFlag(void *widget) {
     /* Clear the widget's direction-mode flag at +0x19, returning it to the normal selection/value path (see handleDirectionInputEvent). */
     *((signed char *)widget + 0x19) = 0;
 }
