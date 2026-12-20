@@ -1936,9 +1936,9 @@ void fn_801F78D8(void) {
 
 extern void addFabricEntry();
 #pragma scheduling invalid_target
-void addFabricEntryThunk(void *unused, void *owner, void *object) {
+/* Thunk: forward (object, object+0x2C, owner) to addFabricEntry; the first argument is unused. */ void addFabricEntryThunk(void *unused, void *mlist, void *mesh) {
     /* Trampoline: forward (object, object+0x2C, owner) to addFabricEntry; the first argument is unused. */
-    addFabricEntry(object, (char *)object + 0x2C, owner);
+    addFabricEntry(mesh, (char *)mesh + 0x2C, mlist);
 }
 #pragma scheduling on
 extern const char lbl_8033AECC[];
