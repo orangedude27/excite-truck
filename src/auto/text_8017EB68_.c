@@ -240,7 +240,7 @@ extern s32 controlExists(void *);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern s32 RjoyGetControllerType(s32);
-extern const char lbl_80331E28[];
+extern const char gUnexpectedUseMsg[];
 extern const char sControllerChangedMsg[];
 extern f32 gSteerRampGain;
 extern f32 gSteerRampBase;
@@ -416,7 +416,7 @@ void updateDriverControls(f32 dt) {
 #define sDrivers          driverInterfaces
 #define sUpdateSuspended  driverUpdateSuspended
 #define sSmoothing        driverSmoothing  /* option "smoothing" */
-#define sUnexpectedUseMsg lbl_80331E28  /* "I don't expect PhysDriverUpdate (fg) to be used" */
+#define sUnexpectedUseMsg gUnexpectedUseMsg  /* "I don't expect PhysDriverUpdate (fg) to be used" */
 #define sControllerMsg    sControllerChangedMsg  /* "driver: controller changed for player %d" */
 #define K_ONE             gConstOne  /* 1.0f */
 #define K_ZERO            gConstZero  /* 0.0f */
