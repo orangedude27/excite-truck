@@ -4363,7 +4363,7 @@ Prepare__Q46nw4hbm3snd6detail9StrmSoundFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56
 Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv = .text:0x800FDB4C; // type:function size:0xDC
 __dt__Q46nw4hbm3snd6detail9StrmSoundFv = .text:0x800FDC28; // type:function size:0x90
 SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8 = .text:0x800FDCB8; // type:function size:0x130
-fn_800FDDE8 = .text:0x800FDDE8; // type:function size:0x14
+isStrmSoundTempSpecialHandleAttached = .text:0x800FDDE8; // type:function size:0x14
 fn_800FDDFC = .text:0x800FDDFC; // type:function size:0x8
 fn_800FDE04 = .text:0x800FDE04; // type:function size:0x8
 fn_800FDE0C = .text:0x800FDE0C; // type:function size:0x8
