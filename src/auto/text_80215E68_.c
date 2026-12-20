@@ -474,7 +474,7 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 }
 #pragma small_data on
 /* Request a fade/transition: store the requested result and signal the fade loop to proceed. */
-void requestFade(s32 result) {
+/* Request a fade/transition: store the requested result and signal the fade loop to proceed. */ void requestFade(s32 result) {
     sUiFadeResult = result;
     sUiFadeActive = 1;
 }
