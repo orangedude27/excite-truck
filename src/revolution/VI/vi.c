@@ -90,7 +90,7 @@ u32 lbl_8055DBA4;
 VIRetraceCallback lbl_8055DBA8;
 VIRetraceCallback sVIPreRetraceCallback;
 OSThreadQueue lbl_8055DBB0;
-u32 lbl_8055DBB8;
+u32 sRetraceValidFlag;
 u32 lbl_8055DBBC;
 volatile u32 lbl_8055DBC0;
 volatile u32 lbl_8055DBC4;
@@ -617,7 +617,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     }
     pCounters += 1;
   }
-  if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (lbl_8038F3F0[0] != 0))
+  if (((((s32) lbl_8055DBBC) != 0) && (((s32) sRetraceValidFlag) != 0)) && (lbl_8038F3F0[0] != 0))
   {
     if ((((s32) lbl_8055DBC4) == 1) && (((u32) lbl_8055DB50) < 0xFFFFFFFFU))
     {
@@ -674,7 +674,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     __DVDStopMotorAsync((void *)&lbl_8037B5B0, 0);
   }
   lbl_8055DBBC = 1;
-  lbl_8055DBB8 = 1;
+  sRetraceValidFlag = 1;
   for (i = 0; i < 10; i++)
   {
     lbl_8038F3F0[i] = 1;
@@ -1659,7 +1659,7 @@ void __VIDisplayPositionToXY(s32 hpos, s32 vpos, s16 *px, s16 *py)
  * an SI/WUD device event) reset it so the next retrace re-arms the cached
  * display/dimming counters; return 1 to signal success. */
 s32 fn_8005B01C(void) {
-    lbl_8055DBB8 = 0;
+    sRetraceValidFlag = 0;
     return 1;
 }
 
