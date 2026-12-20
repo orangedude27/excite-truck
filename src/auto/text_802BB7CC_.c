@@ -56,9 +56,8 @@ int worldXToTexelX(int worldX) {
     return (worldX + 0x200) / 2;
 }
 
-/* World Y to flipped 9-bit texel index: round (Y+0x200)/2, mirror about 0x1FF. */ short worldYToTexelY(int worldY) {
-    /* Map a signed world Y coordinate to a flipped 9-bit (0..0x1FF) grid index:
-     * round (worldY + 0x200)/2, then invert about 0x1FF (Y grows downward). */
+/* World Y to flipped 9-bit texel index: round (Y+0x200)/2, mirror about 0x1FF. */
+short worldYToTexelY(int worldY) {
     unsigned int biased = (unsigned int)worldY + 0x200;
     unsigned int sign = biased >> 31;
     int rounded = (int)sign + (int)biased;
