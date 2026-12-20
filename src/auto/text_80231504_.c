@@ -213,7 +213,7 @@ extern void releaseResource(void *);
 extern void freeNewArrayBlock(void *);
 extern void *fontTemplateWord;
 extern s32 lbl_8055F058;
-extern s32 lbl_8055F06C;
+extern s32 textQueueBase;
 extern char lbl_80340614[];
 extern void releaseFontBlock(s32);
 extern u32 strlen(const char *);
@@ -1605,7 +1605,7 @@ f32 fn_8023400C(s32 arg0) {
     width = lbl_8056368C;
     index = 0;
     height = width;
-    text = (char *)(*(volatile s32 *)&lbl_8055F06C) + offset;
+    text = (char *)(*(volatile s32 *)&textQueueBase) + offset;
     font = (u8 *)(*(volatile s32 *)&lbl_8055F058);
     strlen(text);
     recordCount = (u8 *)(&((s32 *)gArtSetRecords)[1]);
@@ -1665,7 +1665,7 @@ match:
 char_test:
     if ((s8)*(volatile u8 *)(text + index) != 0) goto char_body;
 
-    text = (char *)(*(volatile s32 *)&lbl_8055F06C) + offset;
+    text = (char *)(*(volatile s32 *)&textQueueBase) + offset;
     width *= *(f32 *)(text + 0x50);
     height *= *(f32 *)(text + 0x54);
     return width + height;
@@ -1675,7 +1675,7 @@ char_test:
  * gActiveFont points at the active font; gTextQueue is the base of the array of
  * 0x58-byte text entries that queueTextDraw fills. */
 #define gActiveFont lbl_8055F058
-#define gTextQueue lbl_8055F06C
+#define gTextQueue textQueueBase
 #define gHalf lbl_80563688 /* 0.5f */
 
 /* Offsets inside one text queue entry. */
@@ -1762,7 +1762,7 @@ enum {
 #pragma scheduling invalid_target
 void fn_8023441C(const char *arg0)
 {
-  lbl_8055F06C = (s32) ((void *(*)(s32, const char *)) operatorNewArray)(0x2100, lbl_80340614);
+  textQueueBase = (s32) ((void *(*)(s32, const char *)) operatorNewArray)(0x2100, lbl_80340614);
   *((u64 *) (&lbl_8055F058)) = (u64) ((u32) (loadFontTexture(arg0) & 0xFF));
 }
 #pragma pop
@@ -1774,14 +1774,14 @@ void fn_8023441C(const char *arg0)
     gTextQueue = 0;
 }
 
-extern s32 lbl_8055F06C;
+extern s32 textQueueBase;
 extern s32 lbl_8055F058;
 extern void releaseFontBlock(s32);
 extern char lbl_80340614[];
 extern u32 strlen(const char *);
 s32 textQueueIsAllocated(void) {
     /* Return 1 if the text-queue buffer is allocated, 0 otherwise (neg/or/shift is a != 0 test). */
-    s32 textQueue = lbl_8055F06C;
+    s32 textQueue = textQueueBase;
     u32 nonzero = (u32)(-textQueue) | (u32)textQueue;
     return (s32)(nonzero >> 31);
 }
@@ -1816,17 +1816,17 @@ void queueTextDraw(s32 text, s32 fontSet, s32 color, s32 fontId, f32 x, f32 y, f
     {
         register s32 *queueState = (s32 *)&lbl_8055F058;
 
-        strncpy((char *)((u8 *)lbl_8055F06C + queueState[1] * 0x58), (char *)textStr, 0x40);
-        *((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x3F) = 0;
-        *(s32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x48) = fontSetId;
-        *(s32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x4C) = deriveOutlineTextColor(fontSetId);
-        *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x40) = x;
-        *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x44) = y;
-        *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x50) = scale;
+        strncpy((char *)((u8 *)textQueueBase + queueState[1] * 0x58), (char *)textStr, 0x40);
+        *((u8 *)textQueueBase + queueState[1] * 0x58 + 0x3F) = 0;
+        *(s32 *)((u8 *)textQueueBase + queueState[1] * 0x58 + 0x48) = fontSetId;
+        *(s32 *)((u8 *)textQueueBase + queueState[1] * 0x58 + 0x4C) = deriveOutlineTextColor(fontSetId);
+        *(f32 *)((u8 *)textQueueBase + queueState[1] * 0x58 + 0x40) = x;
+        *(f32 *)((u8 *)textQueueBase + queueState[1] * 0x58 + 0x44) = y;
+        *(f32 *)((u8 *)textQueueBase + queueState[1] * 0x58 + 0x50) = scale;
         if (fontId != 0)
-            *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x54) = lbl_805636A8 * scale;
+            *(f32 *)((u8 *)textQueueBase + queueState[1] * 0x58 + 0x54) = lbl_805636A8 * scale;
         else
-            *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x54) = scale;
+            *(f32 *)((u8 *)textQueueBase + queueState[1] * 0x58 + 0x54) = scale;
         adjustTextEntryPosition(queueState[1], color);
         {
             register s32 *nextQueueState = (s32 *)&lbl_8055F058;
@@ -1922,7 +1922,7 @@ void flushTextQueue(void)
     {
       for (i = 0; i < (*((s32 *) (((u8 *) (&lbl_8055F058)) + 4))); i++)
       {
-        record = &((TextEntry *) lbl_8055F06C)[i];
+        record = &((TextEntry *) textQueueBase)[i];
 
         f26 = record->y;
         f28 = ((f32) object[4]) * record->scale;
@@ -1936,16 +1936,16 @@ void flushTextQueue(void)
           colorPtr = &record->color;
         }
         f25 = record->x;
-        strlen(((TextEntry *) (*(volatile s32 *)&lbl_8055F06C))[i].text);
+        strlen(((TextEntry *) (*(volatile s32 *)&textQueueBase))[i].text);
         charIndex = 0;
-        while (((TextEntry *) lbl_8055F06C)[i].text[charIndex] != 0)
+        while (((TextEntry *) textQueueBase)[i].text[charIndex] != 0)
         {
           sp8 = f28;
           fontColor = *colorPtr;
           charStep = 0;
-          if (((TextEntry *) lbl_8055F06C)[i].text[charIndex] == '\\')
+          if (((TextEntry *) textQueueBase)[i].text[charIndex] == '\\')
           {
-            start = (u8 *)&((TextEntry *) lbl_8055F06C)[i].text[charIndex];
+            start = (u8 *)&((TextEntry *) textQueueBase)[i].text[charIndex];
             glyphOffset = 0;
             for (nameIndex = 0; nameIndex < ((s32 *) gArtSetRecords)[1]; nameIndex++, glyphOffset += 0x1C)
             {
@@ -1989,7 +1989,7 @@ void flushTextQueue(void)
             f25 += sp8;
             continue;
           }
-          start = (u8 *)&((TextEntry *) lbl_8055F06C)[i].text[charIndex];
+          start = (u8 *)&((TextEntry *) textQueueBase)[i].text[charIndex];
           c = start[0];
           if ((c & 0xF0) == 0xE0)
           {
