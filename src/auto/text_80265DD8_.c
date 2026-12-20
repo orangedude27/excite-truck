@@ -2544,7 +2544,7 @@ void fn_8026A2C8(void) {
 }
 void *getCameraRecord();
 /* Return the active mode (Camera.mode) of the given camera: 0..0x21, 10 = unset. */
-int getCameraMode(int cameraIndex) {
+/* Return the active mode (Camera.mode at +0x10) of the given camera: 0..0x21, 10 = unset. */ int getCameraMode(int cameraIndex) {
     return ((Camera *)getCameraRecord(cameraIndex))->mode;
 }
 /* Return a pointer to the primary camera's transform matrix (camera 0); callers
