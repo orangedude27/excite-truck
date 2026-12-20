@@ -2270,24 +2270,14 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
 #pragma dont_inline off
 extern "C" void fn_80147EE0(void *arg0, f32 scale)
 {
-  f32 decay = lbl_805615D0;
-  char pad;
-  f32 y = *((f32 *) (((u8 *) arg0) + 0x14));
-  f32 x = *((f32 *) (((u8 *) arg0) + 0x10));
-  f32 ypos = *((f32 *) (((u8 *) arg0) + 8));
-  f32 gx = x * decay;
-  f32 dx = x * scale;
-  f32 xpos = *((f32 *) (((u8 *) arg0) + 4));
-  f32 dy = y * scale;
-  f32 gy = decay * y;
-  *((f32 *) (((u8 *) arg0) + 0x14)) = dy;
-  xpos = xpos + gx;
-  scale = dx * decay;
-  *((f32 *) (((u8 *) arg0) + 0x10)) = dx;
-  decay = decay * dy;
-  ypos += gy;
-  *((f32 *) (((u8 *) arg0) + 4)) = xpos - scale;
-  *((f32 *) (((u8 *) arg0) + 8)) = ypos - decay;
+  f32 *p = (f32 *)arg0;
+  f32 half = 0.5f;
+  p[1] += p[4] * half;
+  p[2] += p[5] * half;
+  p[4] *= scale;
+  p[5] *= scale;
+  p[1] -= p[4] * half;
+  p[2] -= p[5] * half;
 }
 
 extern "C" void fn_80011630(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
