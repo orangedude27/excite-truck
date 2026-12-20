@@ -790,7 +790,7 @@ int fn_801787B4(void *arg0)
 {
     extern int fn_80019B78(void);
     extern int checkScriptedMovieGate(void);
-    extern int fn_802787FC(void);
+    extern int isCscriptMovieActive(void);
     extern int getGameFlowState(void);
     extern float getGlobalTimeScale(void);
     extern void KERNEL_WaitMilliseconds(int);
@@ -827,7 +827,7 @@ int fn_801787B4(void *arg0)
     if (checkScriptedMovieGate() != 0) {
         return 10;
     }
-    if (fn_802787FC() != 0) {
+    if (isCscriptMovieActive() != 0) {
         return 1;
     }
     if (getGameFlowState() == 2) {
