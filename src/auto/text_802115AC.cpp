@@ -2872,7 +2872,7 @@ public:
     virtual void vf3();
 };
 
-extern "C" void fn_802158DC(void *wrapper) {
+extern "C" void forwardWidgetHook0x10(void *wrapper) {
     /* Forward vf2() (vtable slot 0x10) to the widget held at +0x244 of the wrapper. */
     Vf4Obj *widget = *(Vf4Obj **)((char *)wrapper + 0x244);
     widget->vf2();
