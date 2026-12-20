@@ -2083,7 +2083,7 @@ extern u8 sInterludeOverlayName[];
 }
 
 extern int __cntlzw(unsigned int);
-/* Normalize the active physics command's mode word (getActivePhysicsMode) to a 0/1 boolean via two count-leading-zeros, cache it in this overlay's flag byte at +4 (read by fn_80007C64), and clear byte +5. */ void refreshPhysicsModeFlag(void *overlay) {
+/* Normalize the active physics command's mode word (getActivePhysicsMode) to a 0/1 boolean via two count-leading-zeros, cache it in this overlay's flag byte at +4 (read by isPreRaceOverlayDone), and clear byte +5. */ void refreshPhysicsModeFlag(void *overlay) {
     /* Normalize the mode query getActivePhysicsMode to a 0/1 boolean (two count-leading-
      * zeros) into this overlay object's flag byte at +4, and clear byte +5. */
     s32 modeWord = getActivePhysicsMode();
@@ -2101,7 +2101,7 @@ s32 queueJumpCamOverrideForAllPlayers(void) {
 }
 
 /* Returns the boolean flag at byte 4 of the overlay object (as set/cleared by refreshPhysicsModeFlag/clearOverlayFlag4). */
-u8 fn_80007C64(void *obj) {
+u8 isPreRaceOverlayDone(void *obj) {
     return ((u8 *)obj)[4];
 }
 
