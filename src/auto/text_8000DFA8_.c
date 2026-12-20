@@ -1999,7 +1999,7 @@ void fn_80011A5C(s32 arg0)
     return gLayoutRegionTops[regionId][5];
 }
 
-f32 fn_80011E34(void) {
+f32 getScreenLayoutLeft(void) {
     /* Left edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
     return gScreenLayoutBox[1];
 }
@@ -2467,7 +2467,7 @@ int __repair_literal;
     extern char lbl_80558AB0;
     extern char lbl_80558AB8;
     extern char lbl_80558ABC;
-    extern f32 fn_80011E34(void);
+    extern f32 getScreenLayoutLeft(void);
     extern f32 getLayoutRegionLeft(s32);
     extern f32 getScreenLayoutTop(void);
     extern f32 getLayoutRegionTop(s32);
@@ -2497,7 +2497,7 @@ __repair_literal = 1;
     v = gFloatZero;
     v = v < limit ? v : limit;
     y = v + y - lbl_80560284;
-    if (arg0 < 0) width = fn_80011E34();
+    if (arg0 < 0) width = getScreenLayoutLeft();
     else width = getLayoutRegionLeft(arg0);
     base = (char *)&gHudList0;
     inset = *(u8 *)(base + 4) ? lbl_80560288 : gFloatZero;
@@ -2571,7 +2571,7 @@ extern s32 getGlyphRecordWord2(s32);
 extern s32 hudTextColorForIndex(s32);
 extern s32 hudBarColorForPercent(s32);
 extern f32 getLayoutRegionWidth(s32);
-extern f32 fn_80011E34(void);
+extern f32 getScreenLayoutLeft(void);
 extern f32 getRegionAnchorTop(s32);
 extern s32 sScreenWidth, sHudColorGray;
 extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, lbl_805602B0, lbl_805602B4;
@@ -2585,7 +2585,7 @@ void fn_8000E874(s32 arg0) {
     s32 i, a, b, color;
     f32 width, y, h, inset, x, y1, aWidth, limit, half, twenty, two, v;
     if (*(s32 *)((char *)&gHudList1 + 0x288) < 1) return;
-    if (arg0 < 0) width = fn_80011E34();
+    if (arg0 < 0) width = getScreenLayoutLeft();
     else width = getLayoutRegionWidth(arg0);
     if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);

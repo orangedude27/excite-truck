@@ -1076,7 +1076,7 @@ extern "C" void fn_800066B4(void *arg0) {
 #pragma pop
 /* Draw helpers for the awards list below. */
 extern s32 drawPictureAt(s32 artSet, s32 pictureIndex, f32 x, f32 y, f32 scaleX, f32 scaleY); /* queue a picture draw */
-extern f32 fn_80011E34(void); /* left edge of the whole-screen layout box */
+extern f32 getScreenLayoutLeft(void); /* left edge of the whole-screen layout box */
 extern f32 getScreenLayoutTop(void); /* top edge of the whole-screen layout box */
 extern void *formatOrdinalString(s32 number, void *buffer); /* write number as decimal text */
 extern void boundedSprintf(void *buffer, s32 size, const char *fmt, ...); /* snprintf-style formatting */
@@ -1136,7 +1136,7 @@ void drawAwardsList(void *screen) {
     s32 seconds;
     s32 centis;
     struct AwardCar *awardCar;
-    rowX = fn_80011E34();
+    rowX = getScreenLayoutLeft();
     listTop = getScreenLayoutTop() - lbl_80560170;
     carSlot = 0;
     rowGap = lbl_80560178;
