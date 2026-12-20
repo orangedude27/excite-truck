@@ -134,7 +134,8 @@ f32 TextWriterBase<charT>::AdjustCursor(float* xOrigin, float* yOrigin, const ch
     f32 textWidth = 0.0f;
     f32 textHeight = 0.0f;
 
-    if (!IsDrawFlagSet(0x333, 0x300) && !IsDrawFlagSet(0x333, 0x0)) {
+    if (!IsDrawFlagSet(DRAWFLAG_MASK_ALL, DRAWFLAG_ALIGN_V_CENTER | DRAWFLAG_ALIGN_V_TOP)
+        && !IsDrawFlagSet(DRAWFLAG_MASK_ALL, DRAWFLAG_ALIGN_TEXT_BASELINE)) {
         Rect textRect;
 
         CalcStringRect(&textRect, str, length);
@@ -142,23 +143,23 @@ f32 TextWriterBase<charT>::AdjustCursor(float* xOrigin, float* yOrigin, const ch
         textHeight = textRect.top + textRect.bottom;
     }
 
-    if (IsDrawFlagSet(0x30, 0x10)) {
+    if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_H, DRAWFLAG_ALIGN_H_CENTER)) {
         *xOrigin -= textWidth / 2.0f;
-    } else if (IsDrawFlagSet(0x30, 0x20)) {
+    } else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_H, DRAWFLAG_ALIGN_H_RIGHT)) {
         *xOrigin -= textWidth;
     }
 
-    if (IsDrawFlagSet(0x300, 0x100)) {
+    if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_CENTER)) {
         *yOrigin -= textHeight / 2.0f;
-    } else if (IsDrawFlagSet(0x300, 0x200)) {
+    } else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_TOP)) {
         *yOrigin -= textHeight;
     }
 
-    if (IsDrawFlagSet(0x3, 0x1)) {
+    if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_CENTER)) {
         f32 width = CalcLineWidth(str, length);
         f32 offset = (textWidth - width) / 2.0f;
         SetCursorX(*xOrigin + offset);
-    } else if (IsDrawFlagSet(0x3, 0x2)) {
+    } else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_RIGHT)) {
         f32 width = CalcLineWidth(str, length);
         f32 offset = textWidth - width;
         SetCursorX(*xOrigin + offset);
@@ -166,7 +167,7 @@ f32 TextWriterBase<charT>::AdjustCursor(float* xOrigin, float* yOrigin, const ch
         SetCursorX(*xOrigin);
     }
 
-    if (IsDrawFlagSet(0x300, 0x300)) {
+    if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_CENTER | DRAWFLAG_ALIGN_V_TOP)) {
         SetCursorY(*yOrigin);
     } else {
         SetCursorY(*yOrigin + GetFontAscent());
