@@ -4,7 +4,7 @@
 extern char sAuto10StaticDtorNode[4];
 extern int fn_8000D838(void*);
 extern unsigned int sAuto10StaticDtorState;
-void initAuto10StaticDtor(void) {
+/* Register this module's static-destructor record on the runtime's global chain and initialize its static state. */ void initAuto10StaticDtor(void) {
     /* Static initializer (the .ctors entry at 0x802ED544): hang this module's
      * static-destructor node (sAuto10StaticDtorNode) on the runtime's global chain via
      * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the module's
