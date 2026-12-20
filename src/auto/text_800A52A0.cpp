@@ -2066,7 +2066,7 @@ mark_clear:
     return 0;
 }
 
-extern "C" s32 installDeviceCallbacks(void *object, void **callbacks, void **unused) {
+/* Install a device object's two callback pointers at +0x20/+0x24 from the caller's pair; returns 0. */ extern "C" s32 installDeviceCallbacks(void *object, void **callbacks, void **unused) {
     /* Installs the two callback pointers into the object at +0x20/+0x24; returns 0. */
     *(void **)((u8 *)object + 0x20) = callbacks[0];
     *(void **)((u8 *)object + 0x24) = callbacks[1];
