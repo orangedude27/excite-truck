@@ -914,7 +914,7 @@ extern "C" void fn_80166A24(void)
 }
 
 /* Advance this state object's elapsed time (+0xC) by one frame step. */
-void advanceStateElapsed(void *state) {
+/* Advance the state object's elapsed-time field (+0xC) by one 60 Hz frame step. */ void advanceStateElapsed(void *state) {
     *(float *)((char *)state + 0xC) += FRAME_TIME_STEP;
 }
 
