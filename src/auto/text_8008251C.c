@@ -476,7 +476,7 @@ extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 lbl_803C3740[];
 extern void fn_800826D4(void);
 extern void gap_conn_cb(void *);
-extern void fn_800833F4(void *);
+extern void gapInquiryCallback(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
 extern char lbl_8031A188[];
@@ -2934,7 +2934,7 @@ void GAP_Init(void) {
     /* Initialize the GAP control block (zeroed) and install default L2CAP callbacks. */
     memset(lbl_803C3740, 0, 0x3AC);
     *(void **)(lbl_803C3740 + 0x20) = gap_conn_cb;
-    *(void **)(lbl_803C3740 + 0x24) = fn_800833F4;
+    *(void **)(lbl_803C3740 + 0x24) = gapInquiryCallback;
     *(u8 *)(lbl_803C3740 + 0x28) = 5;
     fn_800826D4();
 }
@@ -2998,7 +2998,7 @@ extern u8 lbl_803173E0[];
 extern void gap_conn_cb(void *param);
 
 
-extern void fn_800833F4(void *param);
+extern void gapInquiryCallback(void *param);
 
 
 extern char lbl_80317558[];
