@@ -119,7 +119,7 @@ long fn_80177988(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Zero-initialize the four parallel 75-entry weight tables: lbl_80430700 and
-   lbl_804305D4 directly, terrainWeights / lbl_804425DC via the setters. */
+   lbl_804305D4 directly, terrainWeights / terrainWeightsAlt via the setters. */
 /* Zeroes all four 75-entry terrain weight tables: the two weight arrays directly and the ground/height layer tables through their setters. */ void resetTerrainWeights(void) {
     float zeroWeight = 0.0f;
     float *groundWeights = &lbl_80430700[0];
@@ -1040,7 +1040,7 @@ void* getActiveRacerCount(void) {
 #pragma dont_inline on
 /* Tail-call wrapper for external callers of resetTerrainWeights: zero the four parallel
  * 75-entry weight tables (lbl_80430700 / lbl_804305D4 and, through the setters,
- * terrainWeights / lbl_804425DC). */
+ * terrainWeights / terrainWeightsAlt). */
 void fn_80178DD0(void) {
     resetTerrainWeights();
 }

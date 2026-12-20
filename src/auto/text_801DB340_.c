@@ -700,11 +700,11 @@ extern float terrainWeights[];
     terrainWeights[index] = weight;
 }
 
-extern float lbl_804425DC[];
+extern float terrainWeightsAlt[];
 /* Store the height-layer weight for an index; getGroundHeight uses it to scale
  * each ground overlay layer's contribution to the sampled terrain height. */
 void setTerrainWeightAlt(int weightIndex, float weight) {
-    lbl_804425DC[weightIndex] = weight;
+    terrainWeightsAlt[weightIndex] = weight;
 }
 
 /* Empty stub / no-op placeholder. */
@@ -1300,7 +1300,7 @@ float getGroundHeight(float worldX, float worldZ)
       heightSample = overlay->samples[cellInTileX][cellInTileZ];
       nextLayer = overlay->next;
       layerContribution = overlay->baseHeight + overlay->heightScale * (float) heightSample;
-      height += layerContribution * lbl_804425DC[weightIndex];
+      height += layerContribution * terrainWeightsAlt[weightIndex];
       if (nextLayer < 0) { break; }
       layer = *((char **)((char *) ground + 0x20)) + (nextLayer * 0x810);
     } while (1);
