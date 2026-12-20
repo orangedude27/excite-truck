@@ -85,7 +85,7 @@ extern void setStatHandlerPaused(void);
 extern void setRacerFlag(int);
 extern void clearRacerFlag(int);
 extern void destroyStatHandler(void);
-extern int fn_801CE874(int);
+extern int isCarSlotInUse(int);
 extern void pushAwardsStatInt(int, int, int);
 extern void pushAwardsStatValue(int, int, f32);
 extern void queueAwardPlace(int, int);
@@ -206,7 +206,7 @@ extern void finalizePendingAwards(void);
 /* Queue an award event for a player if awards are active and the player entry is valid. */
 /* Queue an award event for a player if awards are active and the player entry is valid. */ void queuePlayerAward(int playerIndex, int awardValue) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
-    if (fn_801CE874(playerIndex)) {
+    if (isCarSlotInUse(playerIndex)) {
         pushAwardsStatInt(0x22205, playerIndex, awardValue);
         queueAwardPlace(playerIndex, awardValue);
     }
@@ -2088,7 +2088,7 @@ extern "C" void releaseStatManagerStats(void) {
 }
 #pragma cplusplus reset
 /* Read a byte from the current entry; index is forwarded to the entry accessor as its argument. */
-int fn_801CE874(int index) {
+int isCarSlotInUse(int index) {
     return *getCarRecord();
 }
 
