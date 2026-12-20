@@ -269,9 +269,9 @@ void Layout::BindAnimation(AnimTransform* pAnimTrans) {
     }
 }
 
-void Layout::UnbindAnimation(AnimTransform* pAnimTrans) {
+void Layout::UnbindAnimation(AnimTransform* pAnimTransform) {
     if (mpRootPane) {
-        mpRootPane->UnbindAnimation(pAnimTrans, true);
+        mpRootPane->UnbindAnimation(pAnimTransform, true);
     }
 }
 
