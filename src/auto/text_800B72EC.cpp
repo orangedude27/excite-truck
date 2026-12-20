@@ -9978,7 +9978,7 @@ extern "C" s32 WENCGetEncodeData(void *infoArg, u32 flag, const s16 *pcmData, s3
     return samples;
 }
 
-extern "C" void* allocHomeButtonFxMemory(u32 size) {
+/* AXFX allocation hook: allocate size bytes from the home-button manager's allocator (gHomeButtonAllocatorPtr). */ extern "C" void* allocHomeButtonFxMemory(u32 size) {
 #define s_hbmAllocator gHomeButtonAllocatorPtr
     /* AXFX allocation hook: allocate `size` bytes from the home-button manager's allocator. */
     return MEMAllocFromAllocator(s_hbmAllocator, size);
