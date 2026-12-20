@@ -3274,7 +3274,7 @@ copy_object_done:
 #pragma pop
 extern char lbl_80338928[];
 /* Return the effect-name table ("PhysPath_ASE", "camera_shake", "track_effect", ...). */
-void *fn_801D8148(void) {
+void *getPhysPathASENameTable(void) {
     return lbl_80338928;
 }
 
