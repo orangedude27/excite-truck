@@ -268,7 +268,7 @@ check_loop:
 #pragma pop
 /* Tests a mut_phob physics object's +0x1EC field: returns 1 unless it is
  * -1 (the "unset" sentinel), i.e. whether that field holds a valid value. */
-unsigned int fn_801D37AC(void *phob) {
+unsigned int isPhobFieldSet(void *phob) {
     int fieldValue;
     fieldValue = *(int *)((char *)phob + 0x1EC);
     return (unsigned int)((-1 - fieldValue) | (fieldValue + 1)) >> 31;
