@@ -3330,9 +3330,9 @@ extern "C" void setChallengeTimedOutText(char *row) {
     }
 }
 #pragma pop
-extern "C" s32 hasElapsedAtLeastOneSecond(f32 *baseline, f32 value) {
+/* Return whether now - entryTime >= 1.0 (lbl_805614AC), i.e. the timestamp is at least one second old. */ extern "C" s32 hasElapsedAtLeastOneSecond(f32 *entryTime, f32 now) {
     /* Return whether value exceeds the stored baseline at baseline by at least 1.0 (lbl_805614AC). */
-    return value - *baseline >= lbl_805614AC;
+    return now - *entryTime >= lbl_805614AC;
 }
 
 /* ZoneMaster's ring buffer (ZoneMaster::rb, at ZoneMaster+0xC0) hands out its
