@@ -2610,9 +2610,9 @@ extern char sTableInfoFmt[];
 }
 #pragma scheduling on
 #pragma dont_inline reset
-extern "C" void toggleObjectEnabled(void *obj) {
+/* Toggle this named resource object's enabled flag (byte at +4); getter is fn_80148624. */ extern "C" void toggleObjectEnabled(void *object) {
     /* Toggle the boolean "enabled" flag (byte at offset 4) of this object. */
-    bool *enabled = (bool *)((u8 *)obj + 4);
+    bool *enabled = (bool *)((u8 *)object + 4);
     *enabled = !*enabled;
 }
 
