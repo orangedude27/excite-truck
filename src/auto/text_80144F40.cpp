@@ -296,12 +296,11 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
 }
 #pragma dont_inline reset
 
+/* Converts a layout X coordinate to screen space for legacy-version text entries by
+   adding the 320-unit screen width sLegacyTextScreenXOffset; paired with legacyTextScreenY for Y. */
 extern "C" f32 legacyTextScreenX(f32 x) {
-    /* Converts a layout X coordinate to screen space for legacy-version text entries by adding the 320-unit screen width (sLegacyTextScreenXOffset); paired with legacyTextScreenY for Y. */
     extern f32 sLegacyTextScreenXOffset;
-#define SCREEN_WIDTH sLegacyTextScreenXOffset
-    return SCREEN_WIDTH + x;
-#undef SCREEN_WIDTH
+    return sLegacyTextScreenXOffset + x;
 }
 
 extern "C" f32 legacyTextScreenY(f32 y) {
