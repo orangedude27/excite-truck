@@ -13,7 +13,7 @@ extern unsigned char *gAXDmaBuffer;
 #define gDrawContext gAXDmaBuffer
 extern char lbl_804C1480[];
 extern void fn_801293C8(void *);
-extern void fn_801293DC(void *);
+extern void readAXDmaBuffer(void *);
 extern void __AXDSPInitCallback_801293D0(void);
 extern void *DrawList_getCurrentMatrix(int);
 extern int isPointInViewVolume(void *, void *, void *, float, float, float, float, float, float);
@@ -481,7 +481,7 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
         ((void (*)(void *, void *))(*(void ***)cb)[3])(cb, arg0);
     }
 
-    fn_801293DC(base);
+    readAXDmaBuffer(base);
     __AXDSPInitCallback_801293D0();
 }
 #pragma pop
