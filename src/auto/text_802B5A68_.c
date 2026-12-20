@@ -258,9 +258,7 @@ extern int __cntlzw(unsigned int);
 #pragma dont_inline on
 /* Parse the "object:"-tagged integer from a text line via parseTaggedInt; returns -1 when absent. */
 s32 parseObjectPropertyInt(s32 text) {
-#define TAG_OBJECT tagObject
-    return parseTaggedInt(TAG_OBJECT, text);
-#undef TAG_OBJECT
+    return parseTaggedInt(tagObject, text);
 }
 
 u32 hasObjectProperty(s32 text) {
