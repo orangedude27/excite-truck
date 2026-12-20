@@ -251,7 +251,7 @@ extern f32 gBrakeRampRate;
 extern f32 gClutchRampRate;
 extern f32 gClutchReleaseRate;
 extern f32 gLookDeadSpot;
-extern f32 lbl_80561C78;
+extern f32 gLookRate;
 extern int isSupportedBindingType(void *);
 extern int fn_80128668(void);
 extern double fabs(double);
@@ -430,7 +430,7 @@ void updateDriverControls(f32 dt) {
 #define K_CLUTCH_RATE     gClutchRampRate  /* 10.0f: clutch ramp per second */
 #define K_CLUTCH_RELEASE  gClutchReleaseRate  /* 5.0f: clutch release per second */
 #define K_LOOK_DEAD_SPOT  gLookDeadSpot  /* 0.07f: camera look dead spot */
-#define K_LOOK_RATE       lbl_80561C78  /* 4.0f: camera look per second */
+#define K_LOOK_RATE       gLookRate  /* 4.0f: camera look per second */
     struct {
         u8 pad00[0x50];
         u32 flags;      /* +0x50 the controller's status bits */
@@ -1078,7 +1078,7 @@ void physDriverUpdate(f32 dt) {
         k50 = gSteerRampGain;
         one = gConstOne;
         minusOne = gConstMinusOne;
-        k78 = lbl_80561C78;
+        k78 = gLookRate;
         playerPtr = (struct Di718 **)driverInterfaces;
         for (playerIdx = 0; playerIdx < 4; playerIdx++, playerPtr++) {
             s32 slotValue;
