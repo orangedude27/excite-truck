@@ -82,7 +82,7 @@ extern double sin(double);
 extern void *operatorNew(int, void *);
 extern void operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void *, int, int, int);
-extern void fn_802BAE30(void *);
+extern void initTreeShadowListEntry(void *);
 extern char lbl_8034A9F4[];
 extern int lbl_8055CEF0;
 extern char lbl_8034A990[];
@@ -1636,14 +1636,14 @@ float fn_802BAD90(float degrees) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_802BAE30(void *);
+extern "C" void initTreeShadowListEntry(void *);
 /* Allocate the tree-shadow-list pool: a 0x10-byte TreeShadowListPool header plus entryCount
- * initialized 0x44-byte entries (constructed by fn_802BAE30), tagged "treeshdwlst". */
+ * initialized 0x44-byte entries (constructed by initTreeShadowListEntry), tagged "treeshdwlst". */
 extern "C" void createTreeShadowListPool(s32 entryCount) {
     void *pool = operatorNew(0x10, lbl_8034A9F4);
     if (pool != 0) {
         void *buffer = ((void *(*)(int, void *))operatorNewArray)(entryCount * 0x44 + 0x10, lbl_8034A9F4);
-        void *items = constructNewArray(buffer, fn_802BAE30, 0, 0x44, entryCount);
+        void *items = constructNewArray(buffer, initTreeShadowListEntry, 0, 0x44, entryCount);
         *(void **)pool = items;
         *(s32 *)((char *)pool + 8) = entryCount;
         *(s32 *)((char *)pool + 4) = 0;
@@ -1655,7 +1655,7 @@ extern "C" void createTreeShadowListPool(s32 entryCount) {
 
 /* Initialize a freshly allocated 0x44-byte pool entry: zero the words at +0
  * and +4, set the word at +8 to 3 and the byte at +0xC to 1. */
-void fn_802BAE30(void *entry) {
+void initTreeShadowListEntry(void *entry) {
     *(volatile int *)((char *)entry + 4) = 0;
     *(volatile int *)((char *)entry + 0) = 0;
     *(volatile int *)((char *)entry + 8) = 3;
