@@ -6209,7 +6209,7 @@ extern "C" void fn_801A4798(s32* pOffset, s32 base) {
 
 /* Relocate a stored offset into a pointer by adding the resource base address;
  * a zero offset (null entry) is left unchanged. */
-extern "C" void relocateListEntryPointer(s32* offsetPtr, s32 base) {
+/* SOLB relocation: add the resource base to one stored list-entry pointer, leaving a zero (null) entry unchanged. */ extern "C" void relocateListEntryPointer(s32* offsetPtr, s32 base) {
     s32 offset = *offsetPtr;
     if (offset != 0) {
         *offsetPtr = offset + base;
