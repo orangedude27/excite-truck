@@ -6199,11 +6199,11 @@ extern "C" void* loadSolbResource(s32 arg0) {
     }
 }
 
-extern "C" void relocateShortsPointer(s32* pOffset, s32 base) {
+/* Add base to *field (the SOLB header's shorts pointer) unless it is zero. */ extern "C" void relocateShortsPointer(s32* field, s32 base) {
     /* Relocate a stored offset: add base to *pOffset, but leave a zero (null) offset untouched. */
-    s32 offset = *pOffset;
-    if (offset != 0) {
-        *pOffset = offset + base;
+    s32 cur = *field;
+    if (cur != 0) {
+        *field = cur + base;
     }
 }
 
