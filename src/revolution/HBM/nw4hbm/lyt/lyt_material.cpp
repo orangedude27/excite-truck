@@ -330,10 +330,15 @@ Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
             texCoordGens[i] = resTexCoordGens[i];
         }
 
-        if (allocChanCtrl) {
-            NW4HBMAssert_Line(IsChanCtrlCap(), 504);
-            const ChanCtrl* pResChanCtrl = detail::ConvertOffsToPtr<ChanCtrl>(pRes, resOffs);
-            *GetChanCtrlAry() = *pResChanCtrl;
+            if (allocChanCtrl) {
+        NW4HBMAssert_Line(IsChanCtrlCap(), 504);
+        /* The 4-byte memberwise copy below is ChanCtrl::operator=
+         * (__as__Q36nw4hbm3lyt8ChanCtrl..., 0x800D87D4). It has no explicit
+         * C here: types.h defines operator= in-class (shared header, edit
+         * limited to 25 units), so an out-of-class definition would be a
+         * redefinition; the in-class form produces the same code. */
+        const ChanCtrl* pResChanCtrl = detail::ConvertOffsToPtr<ChanCtrl>(pRes, resOffs);
+        *GetChanCtrlAry() = *pResChanCtrl;
             resOffs += sizeof(ChanCtrl);
         }
 
