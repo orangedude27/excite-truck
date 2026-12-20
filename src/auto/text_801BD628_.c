@@ -870,8 +870,10 @@ void fn_801BF1B4(void) {
 
 }
 
+/* Set the pending flag byte of vehicle-pool slot `slot` in the pool's
+   per-slot aList flags (nonzero makes carPostUpdate skip the physics
+   write-back for that car). */
 void setVehicleSlotPendingFlag(int slot, char flag) {
-    /* Set the per-slot flag byte in the vehicle pool's aList (one flag per slot). */
     extern int vehicleSlotFlags;
     ((char *)vehicleSlotFlags)[slot] = flag; /* aList */
 }
