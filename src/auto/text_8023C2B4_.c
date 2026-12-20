@@ -24,7 +24,7 @@ typedef struct { s32 w[5]; } Fn8023C55C_Rec;
 }
 
 /* Sequence-event callback: clear the active display flag via clearUiAnimeDirectionFlag, then report the event handled. */
-s32 fn_8023C2E4(void *context) {
+s32 clearUiAnimeDirectionMenuCallback(void *context) {
     clearUiAnimeDirectionFlag(context);
     return 1;
 }
@@ -104,7 +104,7 @@ extern s32 gSettingsSavedValues[];
 extern s32 lbl_8055B860;
 extern s32 dbgEmptyLabel;
 extern s32 lbl_8055BAC0;
-extern s32 fn_8023C2E4(void *);
+extern s32 clearUiAnimeDirectionMenuCallback(void *);
 extern s32 uiAnimeScriptGetSetValue(void *);
 extern void hideDetailPanelUnlessAlternateMode(void);
 extern s32 fn_8023C3CC(void);
@@ -136,7 +136,7 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 
     menu.entries[0].type = 6;
     menu.entries[0].label = &lbl_8055B860;
-    menu.entries[0].value = (void *)fn_8023C2E4;
+    menu.entries[0].value = (void *)clearUiAnimeDirectionMenuCallback;
     menu.entries[0].flags = -1;
     menu.entries[0].id = 0x1B;
 
@@ -214,7 +214,7 @@ void fn_8023C55C(void *arg0) {
     data[9] = 0;
     data[11] = 6;
     data[10] = (s32)&lbl_8055B860;
-    data[12] = (s32)fn_8023C2E4;
+    data[12] = (s32)clearUiAnimeDirectionMenuCallback;
     data[13] = -1;
     data[14] = 0x1B;
     data[16] = 0;
