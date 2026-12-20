@@ -2062,10 +2062,10 @@ void fn_80007BE8(void) {
     return;
 }
 
-extern u8 lbl_802FB618[];
+extern u8 gKioskDeadDriverOverlayName[];
 void *fn_80007BEC(void) {
     /* Return the "KioskDeadDriverOverlay" name string. */
-    #define s_kioskDeadDriverOverlayName lbl_802FB618
+    #define s_kioskDeadDriverOverlayName gKioskDeadDriverOverlayName
     return s_kioskDeadDriverOverlayName;
     #undef s_kioskDeadDriverOverlayName
 }
