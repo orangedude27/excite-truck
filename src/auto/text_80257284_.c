@@ -342,7 +342,7 @@ return_one:
 
 /* Advance a selector index by a delta (+1/-1), wrapping it into [0, count).
  * Adding count before the modulo keeps negative steps positive. */
-void stepProfileSelectorIndex(int *index, int delta, int count) { *index = (*index + (count + delta)) % count; }
+/* Advance the profile-selector index by a delta (+1/-1), wrapping into [0, count); adding count first keeps negative steps positive. */ void stepProfileSelectorIndex(int *index, int delta, int count) { *index = (*index + (count + delta)) % count; }
 
 int getCurrentIdentSlot(void);
 int lookupStatTypeById(int);
