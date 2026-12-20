@@ -238,7 +238,7 @@ extern void fn_800C65C4(void);
 extern s32 updateHomeButtonManager(void *);
 extern s32 HomeButton_getResult(void);
 extern s32 fn_800C6768(void);
-extern void fn_800C675C(void);
+extern void homeButtonApplyLayoutScale(void);
 extern void HBMBase_setupMemorySoundArchive(s32, s32, s32);
 extern void homeButtonShutdownAndFreeHeap(void);
 extern void HomeButton_updateSound(void);
@@ -280,7 +280,7 @@ void HomeMenu_processRequest(void) {
             HBMBase_setupMemorySoundArchive(gHomeBtn2UiRes, gHomeBtn2UiBuffer, 0x19000);
             fn_800C65C4();
             HomeMenu_isWidescreen();
-            fn_800C675C();
+            homeButtonApplyLayoutScale();
         }
     }
     KERNEL_GetTimeMs();
