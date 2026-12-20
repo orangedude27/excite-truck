@@ -62,7 +62,7 @@ extern u32 lbl_802F9B40[];
 __declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], sKeyWid[], sKeyLen[], sPlnExt[], sMshExt[], sKeyYRad[], sKeyOffset[];
 extern const f32 lbl_8056300C;
 extern "C" char *gameStrrchr(char *, s32);
-extern const f32 lbl_80563004, lbl_80563008;
+extern const f32 gDefaultMass, lbl_80563008;
 __declspec(section ".sdata") extern const char sKeyMass[], sKeyMx[], sKeyMy[], sKeyMz[];
 extern "C" int surfaceTypeFromName(const char *);
 class F8988Mgr {
@@ -1109,7 +1109,7 @@ typeChecked:
         }
     }
     *(s32 *)(dest + 0x80) = 0;
-    *(f32 *)(dest + 8) = mgr->getFD(sKeyMass, lbl_80563004);
+    *(f32 *)(dest + 8) = mgr->getFD(sKeyMass, gDefaultMass);
     *(f32 *)(dest + 0xC) = mgr->getFD(sKeyMx, lbl_80563008);
     *(f32 *)(dest + 0x10) = mgr->getFD(sKeyMy, lbl_80563008);
     *(f32 *)(dest + 0x14) = mgr->getFD(sKeyMz, lbl_80563008);
