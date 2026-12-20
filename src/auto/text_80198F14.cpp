@@ -5357,11 +5357,11 @@ extern "C" void computeBoxWorldAabb(const void *box, f32 *outMin, f32 *outMax)
     cornerIn += 3;
   }
 }
-extern "C" void drawChildBeamSphere(void *shape) {
+/* Draw the red beam sphere at the child's (+0xC) position, radius = shape+0x24 + shape+0x28. */ extern "C" void drawChildBeamSphere(void *shapeObj) {
     /* Forward to drawSphereAt (matrix/translation setup via handle gShapeBeamColor):
      * the child referenced at +0xC (its +0x24 position) and a scale formed by
      * adding the two floats at +0x24 and +0x28 of this shape. */
-    ((void (*)(s32, s32, f32))drawSphereAt)(*(s32*)((u8*)shape + 0xC) + 0x24, gShapeBeamColor, *(f32*)((u8*)shape + 0x24) + *(f32*)((u8*)shape + 0x28));
+    ((void (*)(s32, s32, f32))drawSphereAt)(*(s32*)((u8*)shapeObj + 0xC) + 0x24, gShapeBeamColor, *(f32*)((u8*)shapeObj + 0x24) + *(f32*)((u8*)shapeObj + 0x28));
 }
 
 extern char lbl_80333778[];
