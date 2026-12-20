@@ -60,7 +60,7 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
  * in the low two bits of +0x260.  Anything that is not a racer vehicle reports
  * slot 0; the caller turns the slot into that player's 0x38-byte record
  * (getPlayerDrawListSlot). */
-int fn_801392F8(void *vehicle) {
+int getRacerVehiclePlayerSlot(void *vehicle) {
     if (*(int *)((unsigned char *)vehicle + 0x1F0) == 0x50) {
         return *(unsigned char *)((unsigned char *)vehicle + 0x260) & 3;
     }
@@ -81,7 +81,7 @@ extern float lbl_80561404;
 extern float lbl_80561408;
 extern void drawArtPanel(void *, int, int);
 extern int getRegisteredObject(int);
-extern int fn_801392F8(void *);
+extern int getRacerVehiclePlayerSlot(void *);
 extern void *getPlayerDrawListSlot(long);
 extern double mslSqrt(float x);
 extern float PSVECMag(void *);
@@ -115,7 +115,7 @@ int *temp2;
     v[1] = *(float *)(o2 + 0x14);
     v[8] = v[10] + v[0];
     v[9] = v[11] + v[1];
-    ip = getPlayerDrawListSlot(fn_801392F8((void *)getRegisteredObject(arg2)));
+    ip = getPlayerDrawListSlot(getRacerVehiclePlayerSlot((void *)getRegisteredObject(arg2)));
     if ((float)__fabs((double)*(float *)(ip + 0x18)) > s_floatEpsilon ||
         (float)__fabs((double)*(float *)(ip + 0x20)) > s_floatEpsilon) {
         float temp;
