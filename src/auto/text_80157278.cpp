@@ -545,7 +545,7 @@ extern "C" void* fn_801582A4(void*, s32, s32, void*);
 extern "C" void* TrackerArray_push(void*, s32*);
 extern "C" void* createCounterSoundHolder(void*, s32, s32, s32);
 extern "C" void fn_801584A4(void*);
-extern "C" void fn_801584A8(void*);
+extern "C" void initTrackerArray(void*);
 extern "C" void fn_801584C4(void**);
 extern "C" void* operatorNew(u32, void*);
 extern "C" char sArrayTrackerVTable[];
@@ -562,7 +562,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         char* allocLabels = lbl_8032E4E0;
         fn_801584C4((void**)group);
         *(void**)group = (void*)sArrayTrackerVTable;
-        fn_801584A8(group + 4);
+        initTrackerArray(group + 4);
         fn_801584A4(&initValueCopy);
         void* counterSoundHolder = operatorNew(0x10, (void*)(allocLabels + 0x54C));
         if (counterSoundHolder != 0) {
@@ -636,7 +636,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
     return group;
 }
 
-/* The list of a course group's bonus trackers (fn_801584A8 sets it up,
+/* The list of a course group's bonus trackers (initTrackerArray sets it up,
    TrackerArray_push appends to it): the items pointer at +0x00 starts out aimed at
    the inline storage at +0x0C, the element count is at +0x04 and the capacity
    (0x10 items at first) at +0x08. */
@@ -1375,7 +1375,7 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
 extern "C" void fn_801584A4(void* initValue) {
 }
 
-extern "C" void fn_801584A8(void *object) {
+extern "C" void initTrackerArray(void *object) {
     /* Initialize a collection object: point its items at the inline storage at +0xC, set the count (+0x4) to 0 and its capacity (+0x8) to 0x10. */
     *(u32 *)((u8 *)object + 0) = (u32)object + 0xC;
     *(u32 *)((u8 *)object + 8) = 0x10;
