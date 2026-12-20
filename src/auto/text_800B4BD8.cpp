@@ -377,7 +377,7 @@ extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
-extern "C" void fn_800D1300(void *);
+extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DD8;
 extern "C" u8 lbl_8031D840[];
@@ -21414,7 +21414,7 @@ int homebutton::Controller::isPlayingSoundId(int soundId) const {
     return remoteSpkIsSoundPlaying(m_soundPlayer, m_channel, soundId);
 }
 /* Clear a controller's remote-speaker tone tracking flags (m_soundActive and m_stopTiming). */
-extern "C" void fn_800D1300(void *arg0) {
+extern "C" void clearRemoteSpkToneFlags(void *arg0) {
     ((homebutton::Controller *)arg0)->m_soundActive = 0;
     ((homebutton::Controller *)arg0)->m_stopTiming = 0;
 }
@@ -23483,7 +23483,7 @@ extern "C" void fn_800C7998(void *arg0) {
             ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
             clearControllerActive((s32 *)*(void **)(child + 0x254));
             homeButtonSetupRemote(*(void **)(child + 0x254));
-            fn_800D1300(*(void **)(child + 0x254));
+            clearRemoteSpkToneFlags(*(void **)(child + 0x254));
             *(f32 *)(child + 0x1BC) = temp_f31;
             *(f32 *)(child + 0x1CC) = temp_f31;
         }
@@ -23599,7 +23599,7 @@ extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
-extern "C" void fn_800D1300(void *);
+extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DD8;
 extern "C" u8 lbl_8031D840[];
