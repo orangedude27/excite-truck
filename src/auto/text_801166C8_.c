@@ -9170,7 +9170,7 @@ s32 __repair_phase_temp_r24;
 extern void fn_80125664(void *p0, void *p1, void *p2, void *p3);
 /* Run the inverse DCT (fn_80125664) on the coefficients into dst, selecting a
  * 256-byte quantization table from lbl_802F6A40 by index. */
-void fn_80125CA0(void *dst, void *stride, void *coeffs, s32 quantTable) {
+void runIdct8x8WithQuantTable(void *dst, void *stride, void *coeffs, s32 quantTable) {
     fn_80125664(dst, stride, coeffs, (u8 *)&lbl_802F6A40 + (quantTable << 8));
 }
 
