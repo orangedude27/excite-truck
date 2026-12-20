@@ -83,7 +83,7 @@ extern "C" void initSurfaceRecTable(void) {
 #pragma opt_propagation reset
 #pragma cplusplus off
 
-void clearSurfaceRecInitFlag(void) {
+/* Ground shutdown: clear sSurfaceRecInitFlag so the surface-record table is re-initialized from the value files on next use. */ void clearSurfaceRecInitFlag(void) {
     sSurfaceRecInitFlag = 0;
 }
   
