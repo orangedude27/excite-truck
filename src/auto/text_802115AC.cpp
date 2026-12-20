@@ -3002,7 +3002,7 @@ extern "C" void fn_80215B1C(void *wrapper) {
     widget->vf8();
 }
 
-extern "C" void forwardWidgetHook0x2C(void *wrapper) {
+/* Forwards the vf9() virtual call (vtable slot 0x2C) to the widget wrapped at +0x244. */ extern "C" void forwardWidgetHook0x2C(void *wrapper) {
     /* Forward the vf9() virtual call to the widget wrapped at +0x244. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf9();
