@@ -2123,11 +2123,9 @@ u8 fn_80007C64(void *obj) {
     return 0;
 }
 
-/* Returns the "ArenaPreRaceOverlay" scene name string. */
+/* Return the "ArenaPreRaceOverlay" scene name string stored in .data. */
 void *getArenaPreRaceOverlayName(void) {
-    #define s_arenaPreRaceOverlayName gArenaPreRaceOverlayName
-    return s_arenaPreRaceOverlayName;
-    #undef s_arenaPreRaceOverlayName
+    return gArenaPreRaceOverlayName;
 }
 
 /* Clear the boolean flag at byte 4 of an arena overlay object (inverse of setOverlayFlag4IfArenaQueryZero). */
