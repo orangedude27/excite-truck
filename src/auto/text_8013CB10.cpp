@@ -1867,7 +1867,7 @@ extern "C" unsigned int checkZoneMasterMotion(const void *zoneMaster, int index)
     return *(const s32 *)((const u8 *)zoneMaster + 0x134) != 4;
 }
 #pragma scheduling on
-extern "C" s32 fn_8013F088(void *zoneMaster) {
+extern "C" s32 isZoneEventState2(void *zoneMaster) {
     /* Zone-master predicate: true when its event-state field (+0x134) equals 2. */
     return (*(s32 *)((u8 *)zoneMaster + 0x134) - 2) == 0;
 }
