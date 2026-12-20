@@ -65,7 +65,7 @@ void __AXDSPInitCallback_800B7860(void) {
  *   __AXGetStudio_80129164     -> &stkaUnknownName
  *   __AXFXGetLfoSinTable_801297F4 -> &gPadFieldOffsets_
  *   __AXDSPInitCallback_801293D0 -> s_flag = 0 (lbl_8055DFC0)
- *   __AXGetStudio_80165834     -> &lbl_8041E180
+ *   __AXGetStudio_80165834     -> &sAXDmaBufferData
  *   __AXDSPInitCallback_801769E0 -> s_flag = 1 (lbl_8055E3C0)
  *   __AXGetStudio_80178C90     -> &lbl_80421F80
  *   __AXDSPInitCallback_80134770 -> s_flag = 0 (lbl_8055E0AC)
@@ -83,7 +83,7 @@ void __AXDSPInitCallback_800B7860(void) {
 extern u8 stkaUnknownName[0xA];     /* .data */
 extern u8 gPadFieldOffsets[];    /* 14 s32 field offsets, .bss */
 extern u32 lbl_8055DFC0;         /* .sbss */
-extern u8 lbl_8041E180[];        /* .data */
+extern u8 sAXDmaBufferData[];        /* .data */
 extern u32 lbl_8055E3C0;         /* .sbss */
 extern u8 lbl_80421F80[];        /* .data */
 extern u32 lbl_8055E0AC;         /* .sbss */
@@ -109,7 +109,7 @@ void __AXDSPInitCallback_801293D0(void) {
 }
 
 void* __AXGetStudio_80165834(void) {
-    return (void*)lbl_8041E180;
+    return (void*)sAXDmaBufferData;
 }
 
 void __AXDSPInitCallback_801769E0(void) {

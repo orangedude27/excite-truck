@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *gAXDmaBuffer;
-extern void lbl_8041E180(void);
+extern void sAXDmaBufferData(void);
 extern void *memcpy(void *, const void *, unsigned long);
 /* Point the AX DSP DMA work-buffer global at its static 0x4000-byte backing store. */
 void initAXDmaBuffer(void) {
-    gAXDmaBuffer = lbl_8041E180;
+    gAXDmaBuffer = sAXDmaBufferData;
 }
 
 void fn_801293C4(void) {
