@@ -1663,13 +1663,14 @@ extern "C" void createTreeShadowListPool(s32 entryCount) {
 }
 #pragma cplusplus reset
 
-/* Initialize a freshly allocated 0x44-byte pool entry: zero the words at +0
- * and +4, set the word at +8 to 3 and the byte at +0xC to 1. */
+/* __construct_array initializer: clear a fresh entry's two leading words, mark it
+ * free (state 3) and enabled (byte at +0xC). */
 void initTreeShadowListEntry(void *entry) {
-    *(volatile int *)((char *)entry + 4) = 0;
-    *(volatile int *)((char *)entry + 0) = 0;
-    *(volatile int *)((char *)entry + 8) = 3;
-    *(volatile unsigned char *)((char *)entry + 0xC) = 1;
+    TreeShadowListEntry *record = (TreeShadowListEntry *)entry;
+    record->unused04 = 0;
+    record->unused00 = 0;
+    record->state = 3;
+    record->enabled = 1;
 }
 
 extern char lbl_8034AA00[];
