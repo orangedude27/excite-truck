@@ -313,7 +313,7 @@ static inline s32 fixedMulAdd20(s32 lhs, s32 rhs, s32 lhs2, s32 rhs2) {
 }
 struct Fn800C0440Context { u8 pad[0xC]; volatile u32 bitIndex; volatile s32 limit; };
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_80559270[]; }
-extern "C" s32 fn_800A485C(s32);
+extern "C" s32 vfiToupper(s32);
 extern "C" s32 VFiPFCACHE_DoReadPage(void *, s32, s32, s32, s32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
@@ -9693,8 +9693,8 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
     while ((s8)*arg1 != 0) {
         temp_r23 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg1);
         var_r31 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
-        var_r30 = (u16)((temp_r23 == 1) ? fn_800A485C((s8)*arg1) : (u16)fn_800A4C04(arg1));
-        var_r29 = (u16)((var_r31 == 1) ? fn_800A485C((s8)*arg0) : (u16)fn_800A4C04(arg0));
+        var_r30 = (u16)((temp_r23 == 1) ? vfiToupper((s8)*arg1) : (u16)fn_800A4C04(arg1));
+        var_r29 = (u16)((var_r31 == 1) ? vfiToupper((s8)*arg0) : (u16)fn_800A4C04(arg0));
         if (temp_r23 == 2) {
             M2C_FIELD(table, s32 (**)(u8 *, u16 *), 0x48)(arg1, &spA);
             if (spA >= 0xFF41U && spA <= 0xFF5AU) { var_r3_3 = 1U; spA -= 0x20; } else var_r3_3 = 0U;
@@ -9715,14 +9715,14 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
         case 0x2A:
             do {
                 temp_r3_2 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg1);
-                var_r30 = (u16)((temp_r3_2 == 1) ? fn_800A485C((s8)*arg1) : (u16)fn_800A4C04(arg1));
+                var_r30 = (u16)((temp_r3_2 == 1) ? vfiToupper((s8)*arg1) : (u16)fn_800A4C04(arg1));
                 arg1 = &arg1[temp_r3_2];
                 if ((u16)var_r30 == 0x3FU) {
                     if (var_r29 == 0) return 1;
                     arg0 = &arg0[var_r31];
                     temp_r3_3 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
                     var_r31 = temp_r3_3;
-                    var_r29 = (u16)((temp_r3_3 == 1) ? fn_800A485C((s8)*arg0) : (u16)fn_800A4C04(arg0));
+                    var_r29 = (u16)((temp_r3_3 == 1) ? vfiToupper((s8)*arg0) : (u16)fn_800A4C04(arg0));
                 }
             } while ((u16)var_r30 == 0x3FU || (u16)var_r30 == 0x2AU);
             if (var_r30 == 0) return 0;
@@ -9735,7 +9735,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
                 }
                 temp_r3_4 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
                 var_r31 = temp_r3_4;
-                var_r29 = (u16)((temp_r3_4 == 1) ? fn_800A485C((s8)*arg0) : (u16)fn_800A4C04(arg0));
+                var_r29 = (u16)((temp_r3_4 == 1) ? vfiToupper((s8)*arg0) : (u16)fn_800A4C04(arg0));
             }
             if ((s8)*arg0 == 0 || (s8)*arg1 == 0) *arg2 = one;
         default:
@@ -10365,7 +10365,7 @@ extern "C" s32 VFiPFPATH_transformInUnicode(s16 *dst, s32 src, s32 unused) {
 extern "C" s32 VFiPFPATH_parseShortName(void *arg0, void *arg1) {
     extern s32 getStrPosForm(void *, u32);
     extern u32 getStrPosCode(s32);
-    extern s32 fn_800A485C(s32);
+    extern s32 vfiToupper(s32);
     u16 sp10;
     u16 spE;
     u16 spC;
@@ -10480,7 +10480,7 @@ loop_45:
                             if ((*(s32 *)(vfManagerBlock + 0x38) & 0x10000) != 0 || cursor[i2] >= 0x80 || ((u8)cursor[i2] >= 0x20 && *(u8 *)(lbl_802EEEE0 + cursor[i2] - 0x20) & 2)) {
                                 u16 before = written;
                                 written += 1;
-                                dest[before] = (u8)fn_800A485C(cursor[i2]);
+                                dest[before] = (u8)vfiToupper(cursor[i2]);
                                 *countPtr += 1;
                                 if (cursor[i2] >= 0x61 && cursor[i2] <= 0x7A) {
                                     found = 1;
@@ -11678,11 +11678,11 @@ extern "C" s32 getDefaultVolume(void) {
     return volume;
 }
 #pragma opt_propagation reset
-extern "C" s32 fn_800A485C(s32);
+extern "C" s32 vfiToupper(s32);
 extern "C" void *getVolumeByLetter(s8 driveLetter) {
     /* Returns the volume slot for a drive letter ('A'-'Z' index into the 26
      * volume slots of the VF instance), or NULL if out of range. */
-    s16 index = (s16)(fn_800A485C(driveLetter) - 0x41);
+    s16 index = (s16)(vfiToupper(driveLetter) - 0x41);
     vfLockAcquire((void *)(vfManagerBlock + 0x19));
     if (index < 0 || index >= 0x1A) {
         vfLockRelease((void *)(vfManagerBlock + 0x19));
@@ -11858,7 +11858,7 @@ s32 detachDriveByLetter(s8 driveLetter) {
     u8 *vf;
     u8 *vfOut;
     u32 volumeSlot;
-    s16 driveIndex = fn_800A485C(driveLetter) - 0x41;
+    s16 driveIndex = vfiToupper(driveLetter) - 0x41;
     Entry *volume;
     u16 volFlags;
     s32 result;
@@ -11939,7 +11939,7 @@ extern "C" s32 unmountVolume(void *, s32);
     s32 mount_result;
     s32 unmount_result;
     result = 0;
-    index = fn_800A485C((s32)driveLetter) - 0x41;
+    index = vfiToupper((s32)driveLetter) - 0x41;
     vol = (u8 *)vfManagerBlock;
     vfLockAcquire(vol + 0x64);
     if ((index < 0) || (index >= 0x1A)) {
@@ -26233,7 +26233,7 @@ extern "C" s32 strLenBytes(s32);
 extern "C" s32 strLenWide(s32);
 /* ASCII toupper: fold a lowercase letter ('a'-'z') to uppercase by clearing
  * 0x20; leave every other character unchanged. */
-extern "C" s32 fn_800A485C(s32 c) {
+extern "C" s32 vfiToupper(s32 c) {
     if ((c >= 'a') && (c <= 'z')) {
         return c - ('a' - 'A');
     }
@@ -27696,7 +27696,7 @@ extern "C" void VFiPFSTR_ToUpperNStr(s32 srcStr, u16 maxChars, u8 *dst) {
         srcPtr = *(u8 **)srcStr;
         goto single_check;
         do {
-            *dstPtr = (u8)fn_800A485C((s32)(s8)tempChar);
+            *dstPtr = (u8)vfiToupper((s32)(s8)tempChar);
             dstPtr += 1;
             srcPtr += 1;
             remaining -= 1;

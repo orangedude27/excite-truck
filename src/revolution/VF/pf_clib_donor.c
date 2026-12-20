@@ -1,7 +1,7 @@
 #include <revolution/vf.h>
 
 /* Excite Truck symbol-name aliases */
-#define VFipf_toupper fn_800A485C
+#define VFipf_toupper vfiToupper
 
 s32 VFipf_toupper(s32 c) {
     if (c >= 'a' && c <= 'z') {

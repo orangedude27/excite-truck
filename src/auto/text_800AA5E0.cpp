@@ -262,7 +262,7 @@ static inline s32 fixedMulAdd20(s32 lhs, s32 rhs, s32 lhs2, s32 rhs2) {
 }
 struct Fn800C0440Context { u8 pad[0xC]; volatile u32 bitIndex; volatile s32 limit; };
 extern "C" { DECL_SECTION(".sdata") extern s32 lbl_80559270[]; }
-extern "C" s32 fn_800A485C(s32);
+extern "C" s32 vfiToupper(s32);
 extern "C" s32 VFiPFCACHE_DoReadPage(void *, s32, s32, s32, s32);
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055920C[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055921C[]; }
@@ -3600,7 +3600,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1);
 extern "C" s32 getDefaultVolume(void);
 
 #pragma opt_propagation reset
-extern "C" s32 fn_800A485C(s32);
+extern "C" s32 vfiToupper(s32);
 extern "C" void *getVolumeByLetter(s8 driveLetter);
 
 
@@ -7143,7 +7143,7 @@ extern void fn_800CF27C(void);
 
 extern "C" s32 strLenBytes(s32);
 extern "C" s32 strLenWide(s32);
-extern "C" s32 fn_800A485C(s32 c);
+extern "C" s32 vfiToupper(s32 c);
 
 
 #pragma optimize_for_size on

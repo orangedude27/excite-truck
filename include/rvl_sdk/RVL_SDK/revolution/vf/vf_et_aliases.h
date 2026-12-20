@@ -3,7 +3,7 @@
 /* Excite Truck symbol-name aliases for RVL_SDK VF donor files */
 #define VFipf_vol_set vfManagerBlock
 #define VFipf_valid_fn_char lbl_802EEEE0
-#define VFipf_toupper fn_800A485C
+#define VFipf_toupper vfiToupper
 #define VFipf_memset vfMemset
 #define VFipf_strcpy strCopyBytes
 #define VFipf_strcmp strCmpBytes
