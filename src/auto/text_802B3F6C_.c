@@ -705,7 +705,7 @@ check_count:
 }
 
 void resetSkagTableSelectionFilter(void) {
-    /* Clear the skag-table selection filter so every entry is accepted (see getSkagbagTable). */
+    /* Clear the skag-table selection filter (all-bits set) so every entry is accepted by getSkagbagTable. */
     skagTableSelectionFilter = (void*)-1;
 }
 
