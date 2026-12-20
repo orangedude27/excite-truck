@@ -20,7 +20,7 @@ typedef struct MotionPair {
 } MotionPair;
 
 #define motion_is_zero motionIsZero /* |x| <= 10 * 2^-24 */
-#define opposite_signs fn_80138BE4 /* arg0 * arg1 < 0 */
+#define opposite_signs oppositeSigns /* arg0 * arg1 < 0 */
 #define motion_sqrt    mslSqrt /* MSL sqrt() */
 
 #define ZERO        lbl_805613B8 /* 0.0f */
@@ -36,7 +36,7 @@ extern const float lbl_805613B8;
 void classifyMotionCrossingClamped();
 #pragma dont_inline on
 /* Return nonzero when a*b is negative, i.e. the two values have opposite signs (opposite_signs in the motion-crossing solver). */
-int fn_80138BE4(float a, float b) {
+int oppositeSigns(float a, float b) {
     return (a * b) < ZERO;
 }
 #pragma dont_inline reset
