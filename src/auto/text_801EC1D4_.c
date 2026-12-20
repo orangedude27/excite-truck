@@ -65,7 +65,7 @@ extern float s_floatEpsilon[];
  * cream ambient, used as the saved render state for the vehicle effect pass. */
 #define UI_LIGHT_DIFFUSE_MODE0 0x00555766
 #define UI_LIGHT_AMBIENT 0x00FFF5D9
-/* Seed the saved render state's light colors with the UI defaults (muted blue-gray diffuse, warm cream ambient) used around the vehicle-render effect pass. */ void initSavedRenderStateLights(void) {
+void initSavedRenderStateLights(void) {
     /* Seed the saved render state with the UI's default light colours: a muted
      * blue-gray diffuse and a warm cream ambient, applied (and later restored)
      * around the vehicle-render effect pass in drawVehiclesForPass. */
