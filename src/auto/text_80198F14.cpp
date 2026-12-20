@@ -3606,7 +3606,7 @@ extern "C" void addCollisionGroupChild(void* group, void* shape) {
 }
 
 // Sets a group's primary child and copies the child's center position into the group's cached position.
-extern "C" void setGroupPrimaryShape(void* group, void* child) {
+/* Set the collision group's primary child shape (+0x17C) and cache the child's center position (+0x24) into the group's position (+0x164). */ extern "C" void setGroupPrimaryShape(void* group, void* child) {
     *(void**)((u8*)group + 0x17C) = child;
     *(f32*)((u8*)group + 0x164) = *(f32*)((u8*)child + 0x24);
     *(f32*)((u8*)group + 0x168) = *(f32*)((u8*)child + 0x28);
