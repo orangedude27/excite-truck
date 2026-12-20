@@ -17,7 +17,7 @@ void fn_802B9B40(void *);
 void fn_802B9B2C(void *);
 void *destroyRenderEntryRecord(void *, s32);
 void insertRoadObjectIntoGrid(void *, s32, s32, s32);
-float fn_802B9A80(float);
+float ceilFloat(float);
 void *findGridCell(s32, s32, s32);
 void fn_802B9960(void);
 void fn_802B9AC8(void);
@@ -417,8 +417,8 @@ void fn_802B9108(short arg0) {
                     fn_802B9AA4(((void *(*)(void *))fn_802B9AC8)(node), frame.vec1, frame.vec2);
                     minX = (s16)((halfCell + cellSize * floorFloat(frame.vec1[0] / cellSize)) / k1);
                     minY = (s16)((halfCell + cellSize * floorFloat(frame.vec1[1] / cellSize)) / k1);
-                    maxX = (s16)((cellSize * fn_802B9A80(frame.vec2[0] / cellSize) - halfCell) / k1);
-                    maxY = (s16)((cellSize * fn_802B9A80(frame.vec2[1] / cellSize) - halfCell) / k1);
+                    maxX = (s16)((cellSize * ceilFloat(frame.vec2[0] / cellSize) - halfCell) / k1);
+                    maxY = (s16)((cellSize * ceilFloat(frame.vec2[1] / cellSize) - halfCell) / k1);
                     for (x = minX; x <= maxX; x = (s16)(x + frame.sz * 2)) {
                         for (y = minY; y <= maxY; y = (s16)(y + frame.sz * 2)) {
                             insertRoadObjectIntoGrid(&frame.sz, (s32)node, x, y);
@@ -741,7 +741,7 @@ void insertRoadObjectIntoGrid(void *frame, s32 object, s32 gridX, s32 gridY)
 }
 extern double ceil(double);
 // Returns ceil(value): the smallest integer greater than or equal to value.
-float fn_802B9A80(float value) {
+float ceilFloat(float value) {
     return ceil(value);
 }
 
