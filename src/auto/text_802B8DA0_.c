@@ -13,7 +13,7 @@ extern char lbl_8034AA74[];
 extern char lbl_8034AA84[];
 extern char lbl_8034AA90[];
 extern char lbl_8055CF00[4];
-void fn_802B9B40(void *);
+void clearGridCell(void *);
 void clearRenderEntryRecord(void *);
 void *destroyRenderEntryRecord(void *, s32);
 void insertRoadObjectIntoGrid(void *, s32, s32, s32);
@@ -378,7 +378,7 @@ void fn_802B9108(short arg0) {
     frame.gridCount = gridCount;
     frame.grid = ((void *(*)(void *, void *, int, int, int))constructNewArray)(
         ((void *(*)(int, void *))operatorNewArray)(gridCount * 8 + 0x10, lbl_8055CF00),
-        fn_802B9B40, 0, 8, gridCount);
+        clearGridCell, 0, 8, gridCount);
     mgr = (Pool *)operatorNew(0x14, lbl_8034AA84);
     if (mgr != 0) {
         s32 cap = (gridCount * 6) / 4;
@@ -796,7 +796,7 @@ s32 fn_802B9ACC(void *node) { return ((s32 *)node)[2]; }
 }
 
 /* Zeroes the two 32-bit fields of an 8-byte grid cell; used as the clear callback for the spatial grid. */
-void fn_802B9B40(void *cell) {
+void clearGridCell(void *cell) {
     ((int *)cell)[1] = 0;
     ((int *)cell)[0] = 0;
 }
