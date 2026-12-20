@@ -3020,7 +3020,7 @@ f32 fn_8018AE54(void) {
 
 /* Returns the shared vector at sSharedDefaultVector, marking the one-time init flag
  * sSharedVectorInitFlag on first use. */
-char *getSharedDefaultVector(void) {
+/* Return the shared sSharedDefaultVector, marking sSharedVectorInitFlag on first use. */ char *getSharedDefaultVector(void) {
     if (sSharedVectorInitFlag == 0) {
         sSharedVectorInitFlag = 1;
     }
