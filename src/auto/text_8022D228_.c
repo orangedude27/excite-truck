@@ -496,7 +496,7 @@ int floatGaugeNotAtMin(void *gauge) {
 }
 #pragma pop
 /* Return an int gauge's value pointer (the word at +0x04) in *valuePtrOut and write the type code 4 to *typeOut. */
-void intGaugeGetFieldValuePtr(void *gauge, int *valuePtrOut, int *typeOut) {
+/* Returns the int gauge's value pointer (the word at +0x04) in *valuePtrOut and writes type code 4 to *typeOut. */ void intGaugeGetFieldValuePtr(void *gauge, int *valuePtrOut, int *typeOut) {
     *valuePtrOut = *(int *)((char *)gauge + 4);
     *typeOut = 4;
 }
