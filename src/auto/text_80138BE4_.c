@@ -20,7 +20,6 @@ typedef struct MotionPair {
 } MotionPair;
 
 #define motion_is_zero motionIsZero /* |x| <= 10 * 2^-24 */
-#define opposite_signs oppositeSigns /* arg0 * arg1 < 0 */
 #define motion_sqrt    mslSqrt /* MSL sqrt() */
 
 #define ZERO        lbl_805613B8 /* 0.0f */
