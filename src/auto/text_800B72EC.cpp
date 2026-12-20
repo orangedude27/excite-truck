@@ -5038,7 +5038,7 @@ extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
 /* Synchronous SD-card read: read "length" bytes at byte "offset" from the
  * opened "device" into "buffer", with no callback so the transfer is waited on. */
-extern "C" s32 readSdCardSync(s32 device, s32 offset, s32 buffer, s32 length) {
+/* Synchronous SD-card read: read length bytes at byte offset from the opened device into buffer, no callback so the transfer is waited on. */ extern "C" s32 readSdCardSync(s32 device, s32 offset, s32 buffer, s32 length) {
     return readSdCardBlocks(device, offset, buffer, length, 0, 0);
 }
 
