@@ -726,7 +726,7 @@ extern int lookupStatTypeById(int);
 extern void fn_801CC8FC(void *);
 extern void fn_801CC8EC(void *);
 extern void *initSoundNameBlock(void *);
-extern void **fn_801CC784(void *);
+extern void **ptrVecPushSlot(void *);
 extern void *fn_801CB954();
 extern void fn_801CC768(void *, float);
 extern void resetStatHandler(void *);
@@ -762,7 +762,7 @@ void fn_801CC470(void) {
         do {
             int mode = lookupStatTypeById(i);
             item = ((void *(*)(int, void *))fn_801CB954)(mode, object);
-            slot = fn_801CC784((char *)object + 0x18);
+            slot = ptrVecPushSlot((char *)object + 0x18);
             i++;
             *slot = item;
         } while (i <= 7);
@@ -884,7 +884,7 @@ void fn_801CC768(void *object, f32 value) {
 /* A growable array of pointers: `data` holds the slots, `count` the number used. */
 typedef struct PtrVec { void **data; s32 count; } PtrVec;
 
-void **fn_801CC784(void *vec) {
+void **ptrVecPushSlot(void *vec) {
     /* Reserve the next slot of a pointer vector: return the address of slot `count` and advance the vector's count. */
     s32 index = ((PtrVec *)vec)->count;
     void **data = ((PtrVec *)vec)->data;
