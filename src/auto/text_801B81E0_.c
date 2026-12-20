@@ -398,7 +398,7 @@ char isArenaEventActive(void) {
 
 #pragma cplusplus on
 /* Forward f7 to the current arena-event master via its vtable slot. */
-extern "C" void fn_801B85CC(void) {
+extern "C" void isArenaEventOver(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f7();
 }
 #pragma scheduling invalid_target

@@ -307,7 +307,7 @@ extern s8 hasSelectedTrackMusicSong(void);
 extern s8 Sound_isActive(void);
 extern s32 isTipsOverlayShown(void);
 extern s32 isSceneActive(void);
-extern s32 fn_801B85CC(void);
+extern s32 isArenaEventOver(void);
 extern s32 isTipsOverlayFadePending(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern void trackMusicUpdate(s32);
@@ -337,7 +337,7 @@ void musicPreRaceUpdate(void) {
            if (isTipsOverlayShown() != 0 && isSceneActive() == 0) active = 1;
            selection = active;
            cached = 1;
-           if (fn_801B85CC() == 0 && isSceneActive() == 0) cached = 0;
+           if (isArenaEventOver() == 0 && isSceneActive() == 0) cached = 0;
            if ((u8)gTrackSelectionIndex == 0) gTrackSelectionIndex = active;
            else { gTrackSelectionLock = 1; selection = (u8)gTrackSelectionIndex; }
            featuredTrack = 0;

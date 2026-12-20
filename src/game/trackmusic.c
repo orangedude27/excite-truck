@@ -790,7 +790,7 @@ void stopTrackMusic(void) {
     gTrackMusicListChanged = 0;
     gTrackMusicHoldSongChange = 0;
     gTrackMusicHoldUntil = 0;
-    if (isSceneActive() == 0 && fn_801B85CC() == 0 &&
+    if (isSceneActive() == 0 && isArenaEventOver() == 0 &&
         gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(1)) {
         gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
         clearTrackMusicRequest();
@@ -916,7 +916,7 @@ void trackMusicUpdate(unsigned char mute) {
         overlayUp = 1;
     }
     sceneActive = 1;
-    if (fn_801B85CC() == 0 && isSceneActive() == 0) {
+    if (isArenaEventOver() == 0 && isSceneActive() == 0) {
         sceneActive = 0;
     }
     if (gTrackMusicCurrentSong != -1) {
