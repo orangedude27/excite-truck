@@ -32,7 +32,7 @@ extern void initDisplayList(s32);
 extern void fn_802CDDC8(void *, s32);
 extern void Abend_Panic(const char *, ...);
 extern void initWorldGridWaterFallback(void);
-extern void fn_802AEAA8(void);
+extern void loadEBResourceFallback(void);
 extern s32 mrModelCreateFromPath(void *, s32, s32);
 extern s32 gEBGetterTable[];
 extern s32 gEBCachedValues[];
@@ -955,7 +955,7 @@ f32 fn_801EC114(void) {
 void ensureEBSceneContextLoaded(void) {
     // If the EB resource context was never loaded, run its fallback path.
     if (*(s32 *)&gEBSceneContext == 0) {
-        fn_802AEAA8();
+        loadEBResourceFallback();
     }
 }
 

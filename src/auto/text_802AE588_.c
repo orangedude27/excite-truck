@@ -387,7 +387,7 @@ extern int lbl_8055F978;
 /* Tail-call wrapper for initTreeVolumesAndClasses: runs the EB ("Simple Model") resource
  * fallback used by ensureEBSceneContextLoaded when the resource context was never loaded,
  * loading the "TLST" data and building the per-entry state. */
-void fn_802AEAA8(void) { initTreeVolumesAndClasses(); }
+void loadEBResourceFallback(void) { initTreeVolumesAndClasses(); }
 
 #pragma dont_inline applyActiveMaterialSet
 /* Apply the active unified material set (struct UMatSet, 0x30 bytes): with no set
