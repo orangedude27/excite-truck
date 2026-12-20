@@ -161,7 +161,7 @@ extern void statLockHookBase(void);
 
 #pragma scheduling invalid_target
 #pragma scheduling on
-void freeMapMarkerRecordArray(void) {
+/* Global destructor: delete the 16 map-marker records, freeing each allocated one. */ void freeMapMarkerRecordArray(void) {
     /* Global destructor: array_delete the 16-element array of 0x14-byte ring-challenge map markers, freeing each record. */
 #define gMapMarkerRecords lbl_803583C8
     __array_delete(&gMapMarkerRecords, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
