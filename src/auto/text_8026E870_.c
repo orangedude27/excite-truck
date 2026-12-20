@@ -1082,7 +1082,7 @@ extern s32 gCameraShakeProfile[];
 void fn_802704D0(void) { fn_8026FCFC(); }
 
 void setupCameraForMode(void *mode, void *camera) {
-    /* Set up the camera with the given mode, taking the previous-mode field at +4 from the camera object. */
+    /* Configure the car camera for the given mode, reading the previous mode from the camera object at +4. */
     ((void (*)(void *, s32, void *))fn_802704D0)(mode, *(s32 *)((u8 *)camera + 4), camera);
 }
 
