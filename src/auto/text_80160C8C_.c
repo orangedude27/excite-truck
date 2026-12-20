@@ -2911,9 +2911,9 @@ extern u8 gTutorialSkipSound;
     return 0;
 }
 
-s32 hudTimerPastLimit(void *hud) {
+/* Return nonzero once the tutorial HUD's elapsed value (+0x98) has passed its limit (+0x84). */ s32 hudTimerPastLimit(void *hudObj) {
     /* HUD timer: true once the elapsed value (+0x98) has passed its limit (+0x84). */
-    return *(float *)((char *)hud + 0x98) > *(float *)((char *)hud + 0x84);
+    return *(float *)((char *)hudObj + 0x98) > *(float *)((char *)hudObj + 0x84);
 }
 
 extern void *getQuietValueFile(void *);
