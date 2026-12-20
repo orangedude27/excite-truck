@@ -227,7 +227,7 @@ extern unsigned char creditsItemList[];
        registering constructed items in the global credits item list. */
     extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
-    extern void initCreditsFiretextItem(void *), fn_80265558(void *), fn_802655A4(void *);
+    extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), fn_802655A4(void *);
     extern void fillFiretextCreditsItem(void *, int, char *, float), fn_8026557C(void *, float), fn_80265610(void *, float);
     char *strings=lbl_80346338;
     char *type;
@@ -257,7 +257,7 @@ extern unsigned char creditsItemList[];
         *(void **)((char *)item+8)=textItem;
     } else if (stricmp(type,strings+0x108)==0) {
         delayItem=operatorNew(0x20,strings+0x114);
-        if(delayItem) delayItem=((void *(*)(void *))fn_80265558)(delayItem);
+        if(delayItem) delayItem=((void *(*)(void *))initCreditsExtraDelayItem)(delayItem);
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
         fn_8026557C(delayItem,timer);
         ADD_CREDITS_ITEM(delayItem);
@@ -1030,7 +1030,7 @@ typedef struct FireText {
     }
 }
 #pragma pop
-void fn_80265558(void *obj) {
+void initCreditsExtraDelayItem(void *obj) {
     /* Construct a text-style object: point field 0 at its method table lbl_803465B8, zero the int at +0x14, and init the two floats at +0x18/+0x1C to 0.0f. */
     extern char lbl_803465B8[];
     extern float lbl_80563BF0;
