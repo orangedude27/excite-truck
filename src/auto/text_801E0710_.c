@@ -507,7 +507,7 @@ float getVec2Distance(const void *pointA, const void *pointB) {
 #pragma push
 #pragma scheduling off
 /* Return the 2D dot product of lhs and rhs: lhs.x*rhs.x + lhs.y*rhs.y. */
-f32 dotVec2(f32 *lhs, f32 *rhs) {
+/* Return the 2D dot product of lhs and rhs: lhs.x*rhs.x + lhs.y*rhs.y. */ f32 dotVec2(f32 *lhs, f32 *rhs) {
     f32 lhsY, lhsX, rhsX, rhsY;
     f32 yProduct, xProduct;
     rhsY = rhs[1];
