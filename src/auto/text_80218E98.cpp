@@ -10370,7 +10370,7 @@ extern "C" s32 fn_80229CAC(s32 base) {
     return base + 0x254;
 }
 
-extern "C" void fn_80229CB4(void *widget) {
+extern "C" void startWidgetAnimation(void *widget) {
     /* Start a UI widget's animation clock: set its animating flag (+0x244),
        restart its timer at zero (+0x248), and mark it dirty (+0x234) so it
        gets redrawn when it is enabled (+0x1A). */
@@ -10877,7 +10877,7 @@ extern "C" void fn_8022A574(void *object) {
 
 extern "C" s32 fn_80229CA4(s32);
 extern "C" s32 fn_80229C9C(s32);
-extern "C" void fn_80229CB4(void *);
+extern "C" void startWidgetAnimation(void *);
 extern "C" void fn_80229CD8(void *);
 
 extern "C" int sprintf(char *, const char *, ...);
