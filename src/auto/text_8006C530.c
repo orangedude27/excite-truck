@@ -3725,9 +3725,9 @@ void *GKI_remove_from_queue(BUFFER_Q *p_q, void *p_buf)
     return NULL;
 }
 
-/* Return the first buffer in a BTE GKI buffer queue (queue->p_first), or 0 when empty. */
-s32 GetFirstGkiBuffer(s32 *queue) {
-    return *queue;
+/* BTE GKI queue accessor (GKI_getfirst): returns the first queued buffer, or NULL when the queue is empty. */
+void *GetFirstGkiBuffer(void *p_q) {
+    return ((BUFFER_Q *)p_q)->p_first;
 }
 
 extern void GKIDisable(void);
