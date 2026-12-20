@@ -27,7 +27,7 @@ extern void __register_global_object(void *, void (*)(void *, int), void *);
 #pragma push
 #pragma scheduling 603
 #pragma pool_data on
-void fn_802B59D4(void)
+void initGlobalDebugArrays(void)
 {
     fn_8000D838(lbl_8055F9E0);
 
