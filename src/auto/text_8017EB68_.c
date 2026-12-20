@@ -779,7 +779,7 @@ extern float gSteerSmoothing;
 }
 #pragma pop
 /* Single-precision absolute value (computed in double, then rounded back to float). */
-float absFloat(float value) { double temp = __fabs(value); return temp; }
+/* Single-precision absolute value: fabs the float as a double and round back. */ float absFloat(float value) { double result = __fabs(value); return result; }
 
 #pragma scheduling invalid_target
 void resetDriverBindings(void *arg0) {
