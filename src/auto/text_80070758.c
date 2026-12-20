@@ -2168,7 +2168,7 @@ void fn_8006A300(void)
 }
 
 // Alarm callback: switches to the WUD init fiber running fn_8006A300 on a dedicated stack.
-void fn_8006A39C(u32 pAlarm, u32 pContext)
+void wudBootAlarm(u32 pAlarm, u32 pContext)
 {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_8006A300, (u8*)&wudFiberStack + 0x1000);
 }
@@ -2343,7 +2343,7 @@ s32 fn_8006A460(s32 arg0) {
     now = __OSGetSystemTime();
     scale = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
     ((void (*)(void *, u64, u32, u32, void (*)(void)))OSSetPeriodicAlarm)(
-        setup + 0x690, now, 0, scale, (void (*)(void))fn_8006A39C);
+        setup + 0x690, now, 0, scale, (void (*)(void))wudBootAlarm);
     gWudReady = 1;
     return 1;
 }
