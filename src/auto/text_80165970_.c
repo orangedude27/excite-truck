@@ -977,7 +977,7 @@ void fn_80166E54(void *state) {
 #undef gClock
 }
 
-int hasTimeElapsed(float *time) {
+/* True once the global clock (gameClock) has passed the deadline stored at *time. */ int hasTimeElapsed(float *time) {
     /* True once the global clock (gameClock) has passed *time. */
     return gameClock > *time;
 }
