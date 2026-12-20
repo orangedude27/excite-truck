@@ -330,7 +330,7 @@ extern s32 sColorNameTable[];
     return names.v[((s32 *)widget)[1]];
 }
 
-void fn_8014935C(int *object) {
+void advancePaletteColorIndexB(int *object) {
     /* Advance the object's table index (0..3) to the next entry, wrapping at 4. */
     object[1] = (object[1] + 1) % 4;
 }
