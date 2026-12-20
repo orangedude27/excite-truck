@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8024CC54(void *, void *, int);
-extern unsigned int fn_8024C768(void);
+extern unsigned int runProfileSelectMenu(void);
 extern signed char gProfileDialogOpen;
 int fn_8024CEF0(void);
 extern int selectIdentSlot(int);
@@ -247,7 +247,7 @@ __declspec(section ".sdata") extern char sEmptyLabel[], lbl_8055C01C[], lbl_8055
 __declspec(section ".sdata") extern char lbl_8055C034[], lbl_8055C03C[], lbl_8055C044[], lbl_8055C04C[];
 __declspec(section ".sdata") extern char lbl_8055C054[], lbl_8055C05C[], lbl_8055C064[];
 __declspec(section ".sdata") extern char lbl_8055C06C[], lbl_8055C074[], lbl_8055C07C[], lbl_8055C084[];
-unsigned int fn_8024C768(void)
+unsigned int runProfileSelectMenu(void)
 {
   int args[90];
   int var_r16;
@@ -639,10 +639,10 @@ int selectSaveSlotForExistingProfile(int *selectedSlot) {
     fn_8024CC54(selectedSlot, 0, 0);
 }
 
-// Set the gProfileDialogOpen flag, then invoke the fn_8024C768 menu dialog (its result becomes the tail-call return).
+// Set the gProfileDialogOpen flag, then invoke the runProfileSelectMenu menu dialog (its result becomes the tail-call return).
 void fn_8024CF54(void) {
     gProfileDialogOpen = 1;
-    fn_8024C768();
+    runProfileSelectMenu();
 }
 
 // Keep pickNewProfileSlot as a call; inlining it substitutes fn_8024CC54 and changes the target sequence.
