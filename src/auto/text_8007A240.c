@@ -2568,7 +2568,7 @@ void btm_return_link_keys_evt(tBTM_RETURN_LINK_KEYS_EVT *result) {
     }
 }
 
-void dispatchDeviceStatusNotif(void *status) {
+/* Invoke the device-status notification callback registered via btmRegisterDeviceStatusNotif (btm_cb+0x568), if one is set. */ void dispatchDeviceStatusNotif(void *status) {
     /* Invoke btm_cb's registered notification callback with the given status. */
     void (*callback)(void *) = *(void (**)(void *))(btmControlBlock + 0x568);
     if (callback != 0)
