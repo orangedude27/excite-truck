@@ -986,7 +986,7 @@ extern "C" void fn_80190388(void *arg0)
 #pragma push
 #pragma cplusplus on
 /* Invoke virtual method f29 (vtable slot 0x7c) on the object stored at container+4. */
-extern "C" void invokeChildVirtual7C(void *container) {
+/* Forwards to vtable slot 0x7C on the child object stored at container+4. */ extern "C" void invokeChildVirtual7C(void *container) {
     class VTable {
     public:
         virtual void f0();
