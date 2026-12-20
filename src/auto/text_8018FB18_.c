@@ -650,7 +650,7 @@ void fn_80190360(int hybrid) {
 }
 
 /* Return 1 when value is 0 or 1 (a valid boolean-flag value), else 0. */
-s32 isBooleanFlagValue(s32 value) {
+/* Return 1 when value is 0 or 1 (a valid boolean-flag value), else 0. */ s32 isBooleanFlagValue(s32 value) {
     return value == 1 || value == 0;
 }
 
