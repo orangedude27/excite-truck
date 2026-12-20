@@ -2,40 +2,45 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern void __register_global_object(void *, void *, void *);
+extern void __register_global_object(void *, void (*)(void), void *);
 extern void destroyGlobalRenderEntryList(void);
 extern void destroyGlobalRenderEntry(void);
 extern char lbl_8055FA60;
 extern int lbl_8055FA68;
-extern char lbl_804BFFE8[];
-struct Obj802BB734 { void *next; int zero; int size; };
-static inline void init802BB734(struct Obj802BB734 *o, int size, void (*dtor)(void), void *arg) {
-    o->size = size;
-    o->zero = 0;
-    __register_global_object(o, dtor, arg);
+
+typedef struct {
+    void *data;
+    int count;
+    int capacity;
+    int storage[16];
+} GlobalList16;
+
+typedef struct {
+    void *data;
+    int count;
+    int capacity;
+    int storage[4];
+} GlobalList4;
+
+int lbl_804BFFE8[3] = {0};
+static GlobalList16 sObj1 = {0};
+static int sDtorLink2[3] = {0};
+static GlobalList4 sObj2 = {0};
+
+#pragma push
+#pragma scheduling 603
+void fn_802BB734(void) {
+    fn_8000D838(&lbl_8055FA60);
+
+    sObj1.data = sObj1.storage;
+    sObj1.capacity = 16;
+    lbl_8055FA68 = 0xFFFF0000;
+    sObj1.count = 0;
+    __register_global_object(&sObj1, destroyGlobalRenderEntryList, lbl_804BFFE8);
+
+    sObj2.data = sObj2.storage;
+    sObj2.count = 0;
+    sObj2.capacity = 4;
+    __register_global_object(&sObj2, destroyGlobalRenderEntry, sDtorLink2);
 }
-#pragma scheduling off
-void fn_802BB734(void)
-{
-  struct Object
-  {
-    void *next;
-    int zero;
-    int size;
-  };
-  char *base = (char *) (&lbl_804BFFE8);
-  volatile struct Object *object;
-  fn_8000D838(&lbl_8055FA60);
-  object = (volatile struct Object *) (base + 0xC);
-  *((char **) (base + 0xC)) = ((char *) object) + 0xC;
-  object->size = 0x10;
-  lbl_8055FA68 = 0xFFFF0000 & 0xFFFFu;
-  object->zero = 0;
-  __register_global_object((void *) object, destroyGlobalRenderEntryList, base);
-  object = (volatile struct Object *) (base + 0x64);
-  object->next = ((char *) object) + 0xC;
-  object->zero = 0;
-  object->size = 4;
-  __register_global_object((void *) object, destroyGlobalRenderEntry, base + 0x58);
-}
-#pragma scheduling on
+#pragma pop
