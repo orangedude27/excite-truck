@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int sEntryCount;
-extern int lbl_8055E8DC;
+extern int sEntryCapacity;
 struct Entry { int first; int second; int value; };
 extern struct Entry sEntryTable[];
 extern void fn_80128668(void *);
@@ -36,10 +36,10 @@ extern void fn_80128668(void *);
     return self;
 }
 
-/* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/addEntry/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
+/* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/addEntry/fn_801D0C84: zero the entry count and its companion counter sEntryCapacity. Called once while initializing the physics module. */
 void resetEntryRegistry(void) {
     sEntryCount = 0;
-    lbl_8055E8DC = 0;
+    sEntryCapacity = 0;
 }
 
 /* No-op stub. */
