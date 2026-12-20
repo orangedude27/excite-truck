@@ -1935,10 +1935,8 @@ u32 fn_800079D0(void) { return 1; }
 
 extern u8 sArenaIntroOverlayName[];
 void *getArenaIntroOverlayClassName(void) {
-    /* Return the overlay's name string, "ArenaIntroOverlay". */
-    #define s_arenaIntroOverlayName sArenaIntroOverlayName
-    return s_arenaIntroOverlayName;
-    #undef s_arenaIntroOverlayName
+    /* Return this overlay's class-name string, "ArenaIntroOverlay". */
+    return sArenaIntroOverlayName;
 }
 
 extern u8 gIntroOverlayName[];
