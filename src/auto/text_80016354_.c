@@ -104,9 +104,8 @@ void initDriverVehicleData(void) {
     }
 }
 
+/* Number of registered car definitions: the entry count of the sDriverInfoList car-def table. */
 void* getCarDefCount(void) {
-    /* Return the number of registered car definitions (sCarDefCount /
-     * sDriverInfoCount), i.e. the entry count of the sDriverInfoList car-def table. */
     return sDriverInfoCount;
 }
 
