@@ -110,7 +110,7 @@ typedef struct { char *typeInfo; int state; } AseElementHeader;
  * parameters from the value file and triggerTextASE copies it into the on-screen
  * display buffer gTextDisplayBuffer when it is triggered. */
 struct TextAseElement {
-    void *typeInfo;    /* 0x00 the class's type/vtable table lbl_80338B98 */
+    void *typeInfo;    /* 0x00 the class's type/vtable table textASEVtable */
     int state;         /* 0x04, enum TimedEffectState; 1 once read */
     float length;      /* 0x08 the value file's "length", seconds on screen */
     char title[0x40];  /* 0x0C the value file's "title" */
@@ -2155,10 +2155,10 @@ void fn_801D6C68(void *arg0)
 }
 #pragma scheduling on
 void initTextASE(UnkStruct_801D701C *object) {
-    /* Constructor: install the type/vtable table lbl_80338B98 in the object's
+    /* Constructor: install the type/vtable table textASEVtable in the object's
        first field and reset its state. */
-    extern char lbl_80338B98[];
-    object->name = lbl_80338B98;
+    extern char textASEVtable[];
+    object->name = textASEVtable;
     object->state = 0;
 }
 #pragma scheduling reset
@@ -2232,7 +2232,7 @@ done_text:
 #pragma cplusplus reset
 
 extern char lbl_80338868[];
-extern char lbl_80338B98[];
+extern char textASEVtable[];
 extern char lbl_80338878[];
 /* Return the address of the "Text_ASE" name string, used to register and
    identify that action-sequence element class. */
