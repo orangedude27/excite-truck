@@ -1983,7 +1983,7 @@ f32 getLayoutRegionTop(s32 regionId) {
     return gLayoutRegionTops[regionId][1];
 }
 
-f32 getLayoutRegionWidth(s32 regionId) {
+/* Width of layout region regionId (the [region][2] column of gLayoutRegionTops). */ f32 getLayoutRegionWidth(s32 regionId) {
     /* Width of layout region regionId (the [region][2] column of gLayoutRegionTops). */
     return gLayoutRegionTops[regionId][2];
 }
