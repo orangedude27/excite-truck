@@ -622,9 +622,10 @@ extern "C" void getGreenFlagDelay(void) {
     }
     ((Dummy_801B8318 *)gArenaMaster)->f12();
 }
-extern "C" void queryArenaMasterPostRaceOverlay(void) {
-    /* Forward the f30() virtual call to the arena-event master object (gArenaMaster). */
-    ((Dummy_801B8318 *)gArenaMaster)->f30();
+extern "C" int queryArenaMasterPostRaceOverlay(void) {
+    /* Query the arena-event master (gArenaMaster) via its f30 vtable slot; the HUD
+     * overlay setup builds the PostRaceOverlay on a nonzero answer. */
+    return ((Dummy_801B8318 *)gArenaMaster)->f30();
 }
 #pragma cplusplus on
 /* Ask the arena-event master (gArenaMaster, vtable slot 0x30 / f10) whether the pre-race overlay should be shown; the overlay setup creates "PreRaceOverlay" when it returns nonzero. */ extern "C" void shouldShowPreRaceOverlay(void) {
