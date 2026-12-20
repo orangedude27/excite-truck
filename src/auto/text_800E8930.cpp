@@ -4643,7 +4643,7 @@ typedef void (*vfn0_t)(void*);
     return player->IsPrepared();
 }
 
-extern "C" int IsPaused__Q46nw4hbm3snd6detail10BasicSoundFv(PauseFields *sound) {
+/* Return whether this BasicSound is paused (the flag Pause sets at offset 0x67). */ extern "C" int IsPaused__Q46nw4hbm3snd6detail10BasicSoundFv(PauseFields *sound) {
     return sound->paused != 0;
 }
 
