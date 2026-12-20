@@ -367,7 +367,7 @@ void endRaceEntry(void *sceneData) {
 }
 
 /* Set the per-player-slot state at playerSlotStates[slot] (e.g. 0 or 3). */
-void setPlayerSlotState(long slot, long value) {
+/* Stores a per-player-slot state value (e.g. 0 or 3) into playerSlotStates[slot]. */ void setPlayerSlotState(long slot, long value) {
     playerSlotStates[slot] = value;
 }
 
