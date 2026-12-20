@@ -202,8 +202,8 @@ extern "C" void resetFramePool(int arg0) {
 #pragma dont_inline on
 /* Return the 12-byte ReplayFrame at index in the FramePool's mFrames array,
  * whose base pointer lives at +0x18 of the pool object. */
-int *getReplayFrameSlot(int pool, int index) {
-    return (int *)(*(int *)(pool + 0x18) + index * 12);
+/* Return the 12-byte ReplayFrame at frameIndex in the pool's frame array (base pointer at pool+0x18). */ int *getReplayFrameSlot(int framePool, int frameIndex) {
+    return (int *)(*(int *)(framePool + 0x18) + frameIndex * 12);
 }
 #pragma dont_inline reset
 
