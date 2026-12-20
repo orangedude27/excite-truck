@@ -1085,10 +1085,10 @@ void fn_8016027C(void *vec, f32 x, f32 y) {
     *(f32 *)((u8 *)vec + 4) = y;
 }
 
-void copyWordPair(void *dst, void *src) {
+/* Copies two consecutive 32-bit words (8 bytes) from source to dest. */ void copyWordPair(void *dest, void *source) {
     /* Copy one 8-byte pair of words from src to dst. */
     struct Pair { u32 first; u32 second; };
-    *(struct Pair *)dst = *(struct Pair *)src;
+    *(struct Pair *)dest = *(struct Pair *)source;
 }
 
 f32 fn_8016029C(f32 *out, f32 *vec) {
