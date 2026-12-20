@@ -430,12 +430,11 @@ void applyPathSampleMode0(int obj, int source, float offset, float interp) {
 }
 
 #pragma dont_inline applyPathSample
-void applyPathSampleMode1(int obj, int source, float offset, float interp) {
-    /* Position `obj` from `source` via the second (mode-1) interpolation path; the final angle is 0.0f. */
-    applyPathSample(obj, source, 1, offset, interp, lbl_80562708);
+/* Place `target` at the point `distance` along `pathFollower`, using the
+   forward (mode 1) sampler and a height offset; the final rotation is zero. */
+void applyPathSampleMode1(int target, int pathFollower, float heightOffset, float distance) {
+    applyPathSample(target, pathFollower, 1, heightOffset, distance, lbl_80562708);
 }
-
-#pragma scheduling on
 /* Build a ground camera frame on target from a waypoint record's horizontal position (+0x24/+0x2C) and facing direction (+0x18/+0x20) normalized to unit length (floored at sMinDirLength). */
 void setupWaypointCameraFrame(int target, const void *record) {
     float position[2];
