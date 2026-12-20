@@ -29537,7 +29537,7 @@ extern char lbl_803140FC[];
 extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
 /* BTA HID-host call-out for a closed connection: emit the "bta_hh_co_close()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_close_act. */
-void btaHhCoClose(void) {
+/* Emit the "bta_hh_co_close()" debug trace (no-op DBPrintf stub); called by bta_hh_close_act. */ void btaHhCoClose(void) {
     debugPrint(lbl_803140FC);
 }
 
