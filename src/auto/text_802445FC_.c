@@ -88,7 +88,7 @@ extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
     initDefaultViewMatrix(displayListBuffer);
     beginUIFrame(displayListBuffer);
     drawFullscreenQuad(0xFF000000);
-    fn_800216C8();
+    redrawLoadingTextOverlay();
     finalizeRenderShutdown();
     fn_800216C4();
 }

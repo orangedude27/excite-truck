@@ -1161,7 +1161,7 @@ void fn_800216C4(void) {
 
 #pragma push
 #pragma inline_depth 0
-void fn_800216C8(void) {
+void redrawLoadingTextOverlay(void) {
     /* Audio-DSP request case 2: redraw only the "Tips:LOADING" text overlay. */
     drawTipsLoadingText(-1);
 }
@@ -1204,7 +1204,7 @@ int soundRunPendingRequest(void) {
         beginUIFrame(buffer);
         switch (s_pendingDspRequest) {
         case 2:
-            fn_800216C8();
+            redrawLoadingTextOverlay();
             break;
         case 1:
             redrawTipsLoadingOverlay();
