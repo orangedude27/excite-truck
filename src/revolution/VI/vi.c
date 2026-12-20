@@ -1460,7 +1460,7 @@ void VISetNextFrameBuffer(void *fb)
     OSRestoreInterrupts(enabled);
 }
 
-VITVFormat fn_8005AB88(void) {
+VITVFormat getCurrentFrameBuffer(void) {
     return lbl_8055DB94;
 }
 
