@@ -1341,7 +1341,7 @@ extern "C" void releaseTrackMesh(void);
 extern "C" void shutdownCollisionSound(void);
 extern "C" void freePhobPools(void);
 extern "C" void shutdownReplayStateMachine(void);
-extern "C" void fn_801CEFC4(void);
+extern "C" void leaveReplayMode(void);
 extern "C" void fn_80206550(int);
 extern "C" void exitAllManagers(void);
 extern "C" void destroyAllManagers(void);
@@ -1382,7 +1382,7 @@ extern "C" void destroyAllManagers(void);
     releaseTrackMesh(); shutdownCollisionSound(); freePhobPools(); shutdownReplayStateMachine();
     if (lbl_8055E414 != 0) ((Owner *)lbl_8055E414)->destroy(1);
     lbl_8055E414 = 0;
-    fn_801CEFC4(); fn_80206550(1); exitAllManagers();
+    leaveReplayMode(); fn_80206550(1); exitAllManagers();
     activeCarCount = 0;
     destroyAllManagers();
 }

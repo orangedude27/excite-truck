@@ -17,7 +17,7 @@ extern void setArenaEventReplayFlag(void);
 }
 
 /* Leave replay mode: clear the replay-mode and in-playback flags. */
-void fn_801CEFC4(void) {
+void leaveReplayMode(void) {
     sReplayMode = 0;
     sReplayPlayback = 0;
 }
