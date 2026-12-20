@@ -10553,7 +10553,7 @@ extern "C" s32 fn_80229F14(void *widget) {
     return *(s32 *)((char *)widget + 0xA5C);
 }
 
-extern "C" void activateUiWidget(void *widget) {
+/* Activate a UI widget: set its active flag (+0x18); if it is live (+0x1A), mark it dirty (+0x234) for redraw. */ extern "C" void activateUiWidget(void *widget) {
     /* Activate this widget (flag +0x18) and, if it tracks a live value (+0x1A), mark it dirty for a redraw (+0x234). */
     *(u8 *)((char *)widget + 0x18) = 1;
     if (*(u8 *)((char *)widget + 0x1A) != 0) {
