@@ -202,8 +202,7 @@ void beginRaceScene(long sceneData) {
     #define wobjectCount        lbl_8055EB38  /*   entries in use */
     #define frameData           playerFrameData  /* current frame's per-player array */
     #define worldReady          lbl_8055EB10  /* the world is usable */
-    #define sceneOwnedElsewhere gSceneOwnedElsewhere  /* set by beginRaceScene: scene is not ours to free */
-    #define worldStarted        lbl_8055EB12
+        #define worldStarted        lbl_8055EB12
     #define frameStepped        lbl_8055EB20  /* at least one frame was stepped */
     #define sceneEntryCount     lbl_8055EB30  /* getRecordEntryCount() as taken at world start */
     #define PROGRESS_STEP       lbl_80562DB0  /* 100.0f added per stage */
