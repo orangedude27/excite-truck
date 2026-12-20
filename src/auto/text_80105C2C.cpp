@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern "C" const char lbl_80327CB8[];
 extern "C" const char lbl_80327CCC[];
-extern "C" void fn_800EA880(void *, int);
+extern "C" void clampChannelFrameCounter(void *, int);
 extern "C" int Parse__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(void *, const void *, unsigned long, bool);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
@@ -155,7 +155,7 @@ check:
 int nw4hbm::snd::detail::WsdTrack::ParseNextTick(const WsdCallback *callback, unsigned long parseArg, bool parseFlag) {
     /* Advance a WSD track one tick: assert the owning player is set, walk the
        active-channel list decrementing each channel's remaining note time (+0xD4),
-       advancing its frame counter via fn_800EA880 and releasing it when the time
+       advancing its frame counter via clampChannelFrameCounter and releasing it when the time
        runs out; then parse the next track event.  Return -1 if the channel count
        (+8) disagrees with an empty active list (+0x30). */
     int player = *(int *)((char *)this + 0x2C);
@@ -169,7 +169,7 @@ loop:
     if (*(int *)((char *)channel + 0xD4) > 0) {
         *(int *)((char *)channel + 0xD4) -= 1;
         if (*(unsigned char *)((char *)channel + 0x3C) == 0) {
-            fn_800EA880(channel, 1);
+            clampChannelFrameCounter(channel, 1);
         }
         if (*(int *)((char *)channel + 0xD4) == 0) {
             Release__Q46nw4hbm3snd6detail7ChannelFv(channel);

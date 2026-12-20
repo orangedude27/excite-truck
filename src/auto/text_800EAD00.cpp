@@ -568,7 +568,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail7ChannelFv(void *arg0)
   OSRestoreInterrupts(enabled);
 }
 
-extern "C" void fn_800EA880(void *channel, int delta) {
+extern "C" void clampChannelFrameCounter(void *channel, int delta) {
     /* Advance a channel's frame counter (+0xAC) by delta, clamping it to its limit (+0xB0). */
     int counter = *(int *)((char *)channel + 0xAC) + delta;
     int limit = *(int *)((char *)channel + 0xB0);

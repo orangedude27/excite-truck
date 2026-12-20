@@ -144,7 +144,7 @@ extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *, void **, void *);
 
-extern "C" void fn_800EA880(void *channel, int delta) {
+extern "C" void clampChannelFrameCounter(void *channel, int delta) {
     /* Advance a channel's frame counter (+0xAC) by delta, clamping it to its limit (+0xB0). */
     int counter = *(int *)((char *)channel + 0xAC) + delta;
     int limit = *(int *)((char *)channel + 0xB0);
