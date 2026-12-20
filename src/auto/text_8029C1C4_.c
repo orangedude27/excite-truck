@@ -959,11 +959,11 @@ extern unsigned char lbl_80349780[];
 #pragma pop
 /* Read an object's bounding sphere: its center (x/y/z at +0x54/+0x58/+0x5C)
  * into center and its radius (+0x60) into radius. */
-void getObjectBoundingSphere(void *object, float *center, float *radius) {
-    center[0] = *(float *)((char *)object + 0x54);
-    center[1] = *(float *)((char *)object + 0x58);
-    center[2] = *(float *)((char *)object + 0x5C);
-    *radius = *(float *)((char *)object + 0x60);
+/* Read an object's bounding sphere: center (+0x54/+0x58/+0x5C) and radius (+0x60) into the out parameters. */ void getObjectBoundingSphere(void *obj, float *centerOut, float *radiusOut) {
+    centerOut[0] = *(float *)((char *)obj + 0x54);
+    centerOut[1] = *(float *)((char *)obj + 0x58);
+    centerOut[2] = *(float *)((char *)obj + 0x5C);
+    *radiusOut = *(float *)((char *)obj + 0x60);
 }
 
 extern int randomIntBetween(int, int);
