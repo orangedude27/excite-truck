@@ -4365,7 +4365,7 @@ extern "C" void fn_802872F0(void* plane) {
 }
 #pragma cplusplus off
 #pragma cplusplus on
-extern "C" void forwardTBlackPlaneSubV4(void* plane) {
+/* Vtable thunk: forward the black plane's virtual v4() to its front sub-object (m_a). */ extern "C" void forwardTBlackPlaneSubV4(void* plane) {
     /* Forward to virtual method v4 of the title black plane's sub-object. */
     ((ebi::title::TBlackPlane*)plane)->m_a->v4();
 }
