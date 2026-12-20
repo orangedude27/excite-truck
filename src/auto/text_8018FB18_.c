@@ -1306,7 +1306,9 @@ void fn_80191060(void) {
 
 #pragma cplusplus on
 extern "C" void resetHybridSoundTiming(void *hybrid) {
-    /* Invoke virtual slot 0x44 on the Hybrid driver's active sub-driver (hybrid+0x10), if one is set. */
+    /* Hybrid vtable slot 0x44: reset the active sub-driver's sound timing
+     * (driver-interface virtual 0x44, AIDriver impl zeroes its accumulators and
+     * stamps the start time); no-op when no sub-driver is active. */
     class Object {
     public:
         virtual void f0();
@@ -1324,11 +1326,11 @@ extern "C" void resetHybridSoundTiming(void *hybrid) {
         virtual void f12();
         virtual void f13();
         virtual void f14();
-        virtual void f15();
+        virtual void resetSoundTiming();
     };
-    Object *activeDriver = (Object *)*(void **)((char *)hybrid + 0x10);
+    Object *activeDriver = (Object *)((Hybrid *)hybrid)->activeDriver;
     if (activeDriver == 0) return;
-    activeDriver->f15();
+    activeDriver->resetSoundTiming();
 }
 
 #pragma cplusplus on
