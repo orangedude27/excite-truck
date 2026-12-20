@@ -2495,7 +2495,7 @@ extern char sMode20Transform[];
 #pragma push
 #pragma scheduling invalid_target
 /* Fetch and clear the pending track-selection delta for the given player slot. */
-int takePendingTrackDelta(int slotIndex) {
+/* Fetch and clear the pending track-selection delta for the given player slot. */ int takePendingTrackDelta(int slotIndex) {
     int pendingDelta = lbl_80499E50[slotIndex];
     lbl_80499E50[slotIndex] = 0;
     return pendingDelta;
