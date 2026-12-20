@@ -3897,7 +3897,7 @@ extern "C" void fn_80286774(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v5();
 }
 #pragma cplusplus on
-extern "C" void fn_80286788(void* plane) {
+extern "C" void forwardTPlaneSubV6(void* plane) {
     /* Forward v6() to the sub-object of this title plane. */
     ((ebi::title::TPlaneObj*)plane)->m_sub->v6();
 }
