@@ -65,5 +65,5 @@ void installNandSaveInterface(void) {
 
 void shutdownNandSaveInterface(void) {
     /* Uninstall the active save interface (NULL clears it). */
-    setNandSaveInterface(0);
+    setActiveSaveInterface(0);
 }
