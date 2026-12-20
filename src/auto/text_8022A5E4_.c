@@ -1343,7 +1343,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
 }
 
 /* Return a pointer to the 0x74-byte UI text style record at the given index in gUIStyleRecords. */
-void *UIStyle_get(int styleIndex) {
+/* Return the 0x74-byte UI text style record for a style index from gUIStyleRecords. */ void *UIStyle_get(int styleIndex) {
     return gUIStyleRecords + styleIndex * 0x74;
 }
 
