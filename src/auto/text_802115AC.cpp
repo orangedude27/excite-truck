@@ -2897,7 +2897,7 @@ public:
 }
 
 /* Forward vf10 (vtable slot 0x28) to the widget held at +0x244 of the wrapper. */
-extern "C" void fn_80215984(void *wrapper) {
+extern "C" void forwardWidgetVf10(void *wrapper) {
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf10();
 }
 
