@@ -4570,7 +4570,7 @@ extern "C" s32 getSdCardInfo(s32 driveIndex, u32 *info) {
 }
 
 extern "C" u8 lbl_802F3218[];
-extern "C" s32 fn_800BA3DC(void *obj, s32 param) {
+extern "C" s32 initSdDevice(void *obj, s32 param) {
     /* Initialise this object: store the given parameter at +0x4 and install its vtable (lbl_802F3218) at +0x0. */
     *(s32 *)((u8 *)obj + 4) = param;
     *(u8 **)obj = lbl_802F3218;
