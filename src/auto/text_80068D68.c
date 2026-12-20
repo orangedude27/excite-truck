@@ -5276,7 +5276,7 @@ void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 
 
 /* Periodic-alarm callback (armed by bteInitStack): switch execution to the
  * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
-void fn_800709E4(void) {
+void btuPeriodicAlarmCallback(void) {
 #define btuMsgHandlerStack lbl_803BFA20
     /* Periodic BTU alarm callback: switch execution to the BTA/BTU task's
      * message-handler fiber, using the top of its dedicated stack buffer. */
@@ -5317,7 +5317,7 @@ wait_check:
     OSCreateAlarm(&lbl_803C0A20);
     ((void (*)(void *, u64, u64, void (*)(void)))OSSetPeriodicAlarm)(
         &lbl_803C0A20, startTime,
-        (u64)(((*(u32 *)0x800000F8 >> 2) / 500u) & 0x07FFFFFEu), fn_800709E4);
+        (u64)(((*(u32 *)0x800000F8 >> 2) / 500u) & 0x07FFFFFEu), btuPeriodicAlarmCallback);
     ((void (*)(s32))fn_8006EACC)(0);
     goto poll_check;
 poll_delay:

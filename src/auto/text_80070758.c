@@ -5215,7 +5215,7 @@ void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 
 
 /* Periodic-alarm callback (armed by bteInitStack): switch execution to the
  * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
-void fn_800709E4(void) {
+void btuPeriodicAlarmCallback(void) {
 #define btuMsgHandlerStack lbl_803BFA20
     /* Periodic BTU alarm callback: switch execution to the BTA/BTU task's
      * message-handler fiber, using the top of its dedicated stack buffer. */
@@ -5246,7 +5246,7 @@ int bteInitStack(void) {
 #define hciCtrlInit        btuInit    /* clear the HCI control block, set max packet 0x2A4 */
 #define bteLayersInit      initBteLayers    /* BTU state + btm/l2c/sdp + profiles + bta_sys_init */
 #define GKI_delay          fn_8006EAD8    /* no-op millisecond sleep stub */
-#define btAlarmFiberSwitch fn_800709E4    /* OSSwitchFiber -> btu_task_msg_handler */
+#define btAlarmFiberSwitch btuPeriodicAlarmCallback    /* OSSwitchFiber -> btu_task_msg_handler */
 #define startupNoop        fn_8006EACC    /* no-op stub called once with 0 during startup */
 #define BTA_DmIsDeviceUp   btaDmIsDeviceUp    /* BTM device-up check, taken under the GKI sched lock */
 #define socClockReg        (*(u32 *)0x800000F8) /* SoC clock register; >>2 yields timer ticks */
