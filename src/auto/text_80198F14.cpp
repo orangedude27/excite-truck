@@ -6093,7 +6093,7 @@ extern "C" s32 fn_801A40F8(void *arg0, f32 * __restrict arg1, f32 *arg2, s32 arg
 #pragma scheduling on
 /* Debug-draw callback: forwards the holder's drawable/mesh pointer (+0x24) and
  * its transform matrix (+0xC, or null for identity) to fn_801CFF18. */
-extern "C" void fn_801A44C4(void* object) {
+extern "C" void debugDrawMeshWireframe(void* object) {
     fn_801CFF18(*(s32*)((u8*)object + 0x24), *(s32*)((u8*)object + 0xC));
 }
 
