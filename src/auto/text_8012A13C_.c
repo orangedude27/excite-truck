@@ -128,7 +128,7 @@ int *objectPoolAlloc(void *pool) {
     return element;
 }
 
-void objectPoolFree(void *pool, int *element) {
+/* Push element onto the ObjectPool free list (head at +0x10) and decrement the live count (+0x1C). */ void objectPoolFree(void *pool, int *element) {
     /* Push element onto the ObjectPool free list (head at +0x10) and decrement the live count (+0x1C). */
     *element = *(int *)((char *)pool + 0x10);
     *(int *)((char *)pool + 0x10) = (int)element;
