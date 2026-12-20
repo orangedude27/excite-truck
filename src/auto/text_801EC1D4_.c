@@ -36,7 +36,7 @@ void initVehicleWheels(void *, void *);
 void loadResourceConfig(void *, void *, int, int);
 void *getSceneState(void);
 void refreshVehicleEffectState(void *, long);
-long fn_80179CB0(void);
+long getRacerStateBlock(void);
 void setupVehicleDashboard(long, long);
 void MRModel_ReleaseModel(long);
 
@@ -1526,7 +1526,7 @@ extern char lbl_8055B080;
 }
 #pragma cplusplus reset
 void refreshVehicleEffectState(void *, long);
-long fn_80179CB0(void);
+long getRacerStateBlock(void);
 void setupVehicleDashboard(long, long);
 void MRModel_ReleaseModel(long);
 /* Release the model handle stored at offset 0x488 of the given object. */
@@ -1603,7 +1603,7 @@ long fn_801EEE38(void)
   long context;
   unsigned short i;
   long value;
-  context = fn_80179CB0();
+  context = getRacerStateBlock();
   entries = gCarEffectIdTable;
   i = 0;
   goto check;
