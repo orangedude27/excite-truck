@@ -160,7 +160,7 @@ report_error:
 /* Generic call-through thunk: invoke a one-argument callback with its argument.
  * Callers cast this to several signatures to bridge C/C++ call sites that need a
  * plain function-pointer adapter. */
-void callOneArgThunk(void (*callback)(void *), void *arg) {
+/* Generic call-through thunk: invokes a one-argument callback with its argument; callers cast it to bridge C/C++ call sites needing a plain function-pointer adapter. */ void callOneArgThunk(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 
