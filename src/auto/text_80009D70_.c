@@ -544,7 +544,7 @@ void loadTrackResources(void* track)
     base[0x58] = 0;
 }
 
-void loadCarEffectSet(void* carName) {
+/* If carName is a non-empty car-name string, queue-load the effect set named "<carName>.car" (twin of releaseCarEffectSet). */ void loadCarEffectSet(void* carName) {
     /* If carName is a non-empty car-name string, load the effect set named by
      * it with ".car" appended (the load twin of releaseCarEffectSet). */
     s8 firstChar = ((u8*)carName)[0];
