@@ -165,7 +165,7 @@ float classifyMotionCrossing(const void *arg0) {
             relPos = targetPos - m->self.position;
             relVel = m->target.velocity - m->self.velocity;
             {
-                int result = opposite_signs(relVel, relPos);
+                int result = oppositeSigns(relVel, relPos);
                 linearState = -2;
                 if (result != 0)
                     linearState = -3;
