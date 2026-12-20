@@ -2107,18 +2107,18 @@ void fn_80291700(void) { fn_802916E8(); }
    fn_802916EC (a tail call in the generated code). */
 void fn_80291704(void) { fn_802916EC(); }
 
-/* Set the object's boolean flag at offset 0x11C to true (paired with the clear fn_80291714 and getter fn_80291720). */
+/* Set the object's boolean flag at offset 0x11C to true (paired with the clear clearEffectStateFlag and getter fn_80291720). */
 void setEffectFlag(void *object) {
     *((unsigned char *)object + 0x11C) = 1;
 }
 
 /* Clear the object's boolean flag at offset 0x11C (paired with the set setEffectFlag and getter fn_80291720). */
-void fn_80291714(void *object) {
+void clearEffectStateFlag(void *object) {
     *((unsigned char *)object + 0x11C) = 0;
 }
 
 /* Read the object's boolean flag at offset 0x11C (set by setEffectFlag, cleared by
- * fn_80291714; the value next to it at +0x118 is read by fn_802916F8). */
+ * clearEffectStateFlag; the value next to it at +0x118 is read by fn_802916F8). */
 unsigned char fn_80291720(void *object) {
     return *((unsigned char *)object + 0x11C);
 }
