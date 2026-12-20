@@ -31,7 +31,7 @@ void fn_8000AC98(void) {
      * module (alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
 }
 
-/* No-argument stub predicate that always reports false (0) in this build. */
+/* Default game-mode callback slot that always reports false (0) in this build. */
 int alwaysFalseDefaultCallback(void) { return 0; }
 
 void fn_8000ACA4(void) {
