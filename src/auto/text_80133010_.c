@@ -374,7 +374,7 @@ int setStringOption(int section, int key, char *valueStr) {
 extern void qsort(void *, int, int, int (*)(const void *, const void *));
 int compareOptionEntries(const void *, const void *);
 #pragma scheduling invalid_target
-void fn_801337C8(void) {
+void sortOptionTable(void) {
     /* Sort the options table's entries in place by section, then by key. */
     OptionTable *table = (OptionTable *)optionsTable;
     qsort(table->entries, table->count, sizeof(OptionEntry), compareOptionEntries);
@@ -825,7 +825,7 @@ void optionsRecordCallback(long stage, long unused) {
     } else if (stage == SAVE_RECORD_LOAD_FAILED) {
         Abend_Log(lbl_8032BAC8);  // "opt: loading error not handled!"
     }
-    if (stage == SAVE_RECORD_BEFORE_SAVE) fn_801337C8();  // sort the table
+    if (stage == SAVE_RECORD_BEFORE_SAVE) sortOptionTable();  // sort the table
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
