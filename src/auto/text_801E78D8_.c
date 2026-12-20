@@ -1045,7 +1045,7 @@ float GetPlayerSpeed(long playerIndex) {
 
 /* Return flag bit 2 of the player's 0xE0-byte config entry at +0x6C (a
    negative index selects the current player). */
-long fn_801E89A4(long playerIndex) {
+long GetPlayerConfigFlag2(long playerIndex) {
 #define CurrentPlayerIndex sCurrentPlayerIndex
 #define sPlayerConfigs playerFrameData
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;

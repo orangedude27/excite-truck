@@ -1169,7 +1169,7 @@ extern float __fabsf(float);
 
 extern float lbl_80562E88, lbl_80562E90, lbl_80562E9C, lbl_80562EC8;
 float DrawList_squaredDistanceToCamera(void*);
-long fn_801E89A4(long);
+long GetPlayerConfigFlag2(long);
 short fn_801EAC3C(void*, long);
 long queryGroundFromPoint(void*, void*, float*, long*, float);
 float PSVECDotProduct(float*, void*);
@@ -1194,7 +1194,7 @@ void fn_801EDF18(void* arg0) {
     index = *(long*)((char*)arg0 + 0x480) - 1;
     while (index >= 0 && temp_f31 < (*(float*)((char*)arg0 + index * 8 + 0x404) * *(float*)((char*)arg0 + index * 8 + 0x404))) index--;
     if (index < 0) return;
-    if (*(long*)((char*)arg0 + 0x40) == GetPlayerCarIndex(-1) && fn_801E89A4(-1) == 0) return; else {
+    if (*(long*)((char*)arg0 + 0x40) == GetPlayerCarIndex(-1) && GetPlayerConfigFlag2(-1) == 0) return; else {
         firstValue = *(volatile long*)((char*)arg0 + 0x28);
         secondValue = *(volatile long*)((char*)arg0 + 0x2C);
         settings.first = firstValue;
