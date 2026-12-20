@@ -23536,9 +23536,7 @@ extern "C" void fn_800C7998(void *arg0) {
 
 /* Getter for the address of the shared storage word that several pointer globals alias. */
 extern "C" u32* fn_800C7C68(void) {
-#define gSharedStorageWord lbl_8055DDF8
-    return &gSharedStorageWord;
-#undef gSharedStorageWord
+return &lbl_8055DDF8;
 }
 
 extern "C" u8 readWpadSpeakerVolume(void);
