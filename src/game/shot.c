@@ -192,7 +192,7 @@ s32 fn_802E47F8(void) {
 }
 #pragma pop
 /* Return the high nibble (bits 12-15) of the cached current-input word. */
-s32 getInputNibble(void) { return (lastInputWord >> 12) & 0xF; }
+/* Return the high nibble (bits 12-15) of the cached current-input word. */ s32 getInputNibble(void) { return (lastInputWord >> 12) & 0xF; }
 
 extern u8 gKeyboardStateTable[];
 u8 isKeyPressed(s32 keyCode) {
