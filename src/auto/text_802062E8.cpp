@@ -187,7 +187,7 @@ extern "C" void setSoundGroupTableEntry(long, long);
 /* The scene's sound-group table: four slots, and the scene setup (buildSceneSoundGroupTable)
  * stores in the slot its group id picks the index of that group's scene object. */
 extern long gSoundGroupTable[];
-extern "C" void setSoundGroupTableEntry(long slot, long value) {
+/* Stores a sound-group scene-object index into its slot of the scene's sound-group table. */ extern "C" void setSoundGroupTableEntry(long slot, long value) {
     /* Set a slot of the scene's sound-group table to the index of that group's scene object. */
     gSoundGroupTable[slot] = value;
 }
