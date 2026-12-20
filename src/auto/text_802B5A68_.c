@@ -149,8 +149,9 @@ s32 getSelectedDebugEntry(void *arg0) {
     s32 result;
     s32 index;
     void *object;
+    s32 *bufPtr;
 
-    workspace.data = workspace.buf;
+    workspace.data = (bufPtr = workspace.buf);
     workspace.capacity = 0x10;
     workspace.count = 0;
     object = ((void *(*)(void))getCurrentMaterialSet)();
@@ -527,7 +528,7 @@ s32 fn_802B6270(void) {
 /* Snap the debug viewer's selected-object index (debugSelectedObjectIndex) to the sentinel 7,
  * or to 6 ("All Objects") when it is already 7.  (x-7)|(7-x) is zero only when
  * x==7; complementing and >>31 folds that into -1 vs 0, added to 7 below. */
-void fn_802B6284(void) {
+void toggleDebugAllObjectsIndex(void) {
     debugSelectedObjectIndex = ((s32) ~((debugSelectedObjectIndex - 7) | (7 - debugSelectedObjectIndex)) >> 31) + 7;
 }
 
