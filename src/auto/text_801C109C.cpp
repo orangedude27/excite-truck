@@ -1003,7 +1003,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
 }
 
 /* Extract three 32-bit fields from obj: the element count at +0x14, the data-list pointer at +0x24 and an extra value at +0x28. */
-extern "C" void extractPolyShapeData(void *obj, unsigned int *outCount, unsigned int *outList, unsigned int *outExtra) {
+/* Copy a POLY shape's polygon count (+0x14), vertex-list pointer (+0x24, 12-byte stride) and extra field (+0x28) into the caller's outputs. */ extern "C" void extractPolyShapeData(void *obj, unsigned int *outCount, unsigned int *outList, unsigned int *outExtra) {
     *outCount = *(unsigned int *)((unsigned char *)obj + 0x14);
     *outList = *(unsigned int *)((unsigned char *)obj + 0x24);
     *outExtra = *(unsigned int *)((unsigned char *)obj + 0x28);
