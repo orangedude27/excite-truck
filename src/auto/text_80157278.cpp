@@ -1408,7 +1408,7 @@ extern "C" void fn_801584C4(void **outTable) {
     }
 }
 #pragma use_lmw_stmw reset
-extern "C" void addBonusListener(s32 listener) {
+/* Append a listener object to the global bonusListenerList vector, which the notification loop later calls through vtable slot 0. */ extern "C" void addBonusListener(s32 listener) {
     /* Append a listener to the notification list at bonusListenerList. */
     s32* list = bonusListenerList;
     s32* items = (s32*)list[0];
