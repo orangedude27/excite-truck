@@ -8759,7 +8759,7 @@ extern "C" s32 VFiPFVOL_IsMountPending(void *volume) {
 
 /* Return 1 when a VFiPFVolume's VF_VOL_UNMOUNT_PENDING flag (bit 5 of its
    flags word at +0x1F8C) is set. */
-extern "C" s32 vfIsUnmountPending(void *volume) {
+/* Returns 1 when VF_VOL_UNMOUNT_PENDING (bit 5) is set in the volume's flag word at +0x1F8C. */ extern "C" s32 vfIsUnmountPending(void *volume) {
     return ((u16)VF_VOLUME(volume)->flags >> 5U) & 1;
 }
 
