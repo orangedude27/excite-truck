@@ -224,8 +224,7 @@ scan_stop:
 /* Return bit 2 of the locale/language flag word assembled by parseBootOptions. */
 int isPaHintOptionSet(void) { return (gBootOptionMask >> 2) & 1; }
 
-/* Return bit 3 of the startup-option flag word built by parseBootOptions:
-   nonzero when the "-no_sound" switch is active. */
+/* Return bit 3 of the startup-option flag word built by parseBootOptions: nonzero when the "-no_sound" switch is active. */
 int isNoSoundOptionSet(void) { return (gBootOptionMask >> 3) & 1; }
 
 /* Return bit 6 of the locale/language flag word assembled by parseBootOptions. */
