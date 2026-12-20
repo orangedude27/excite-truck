@@ -16,13 +16,13 @@ extern u32 s_sndDummy;
 #define gpSndObject lbl_8055DE70
 extern u32 gpSndObject;
 
-void fn_800FDE1C(void);
+void initSndObjectPointer(void);
 
 /* This module's static constructor runs at startup through this .ctors entry. */
-DECL_SECTION(".ctors") funcptr_t D_802ED0FC = fn_800FDE1C;
+DECL_SECTION(".ctors") funcptr_t D_802ED0FC = initSndObjectPointer;
 
 /* Static constructor InitSndObjectPointer: point the sound-library object
  * pointer at the nw4r sound library's shared dummy value. */
-void fn_800FDE1C(void) {
+void initSndObjectPointer(void) {
     gpSndObject = (u32)&s_sndDummy;
 }
