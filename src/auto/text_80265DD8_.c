@@ -1723,7 +1723,7 @@ void fn_80268358(void *arg0) {
 }
 #pragma pop
 
-void Camera_ResetKeyframeIndices(int frameIndex) {
+/* Snap both camera-path keyframe indices to frameIndex and clear the search hint. */ void Camera_ResetKeyframeIndices(int frameIndex) {
     /* Snap both camera-path keyframe indices to frameIndex and clear the search hint. */
 #define sFromKey lbl_8055F4A0
 #define sToKey lbl_8055F4A4
