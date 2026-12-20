@@ -195,7 +195,7 @@ void fn_8022A7D0(void) {
 #pragma push
 #pragma dont_inline on
 extern int __rlwimi(int, int, int, int, int);
-unsigned int normalizeTextColorAlpha(unsigned int color) {
+/* Normalize a packed text color: a nonzero top byte below 0x20 is a palette index and becomes 0xFF (opaque); the low 24 bits are kept. */ unsigned int normalizeTextColorAlpha(unsigned int color) {
     /* Normalize a packed 32-bit color: a nonzero top byte below 0x20 is a palette index and becomes 0xFF (opaque); low 24 bits are kept. */
     unsigned int highByte = color >> 24;
     if (highByte < 0x20 && (int)highByte != 0) {
