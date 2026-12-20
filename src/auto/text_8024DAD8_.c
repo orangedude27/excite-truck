@@ -2943,9 +2943,9 @@ u8 fn_802524A8(void *list, s32 chassisIndex) {
     return *(u8 *)((char *)records + offset + 0x41);
 }
 
-s32 getChassisRecordValue(void *table, s32 recordIndex) {
+/* Return the +0x44 value field of the indexed 0x48-byte chassis record. */ s32 getChassisRecordValue(void *chassisList, s32 recordIndex) {
     // Read the s32 field at +0x44 of the given 0x48-byte record.
     s32 byteOffset = recordIndex * 0x48;
-    s32 *records = *(s32 **)((char *)table + 4);
+    s32 *records = *(s32 **)((char *)chassisList + 4);
     return *(s32 *)((char *)records + byteOffset + 0x44);
 }
