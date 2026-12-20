@@ -28,28 +28,28 @@ extern int stateLabelOff, stateLabelSpecial, stateLabelGarage, stateLabelUnknown
 
 void fn_8000AC98(void) {
     /* No-op stub: the first of a run of empty default callback slots in this
-     * module (fn_8000AC9C, fn_8000ACA4, ...); does nothing in this build. */
+     * module (alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
 }
 
 /* No-argument stub predicate that always reports false (0) in this build. */
-int fn_8000AC9C(void) { return 0; }
+int alwaysFalseDefaultCallback(void) { return 0; }
 
 void fn_8000ACA4(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (fn_8000AC98, fn_8000AC9C, fn_8000ACA4, ...); does nothing in this build. */
+       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
     return;
 }
 
 void fn_8000ACA8(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (fn_8000AC98, fn_8000AC9C, fn_8000ACA4, fn_8000ACA8, fn_8000ACAC);
+       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACA8, fn_8000ACAC);
        does nothing in this build. */
     return;
 }
 
 void fn_8000ACAC(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (fn_8000AC98, fn_8000AC9C, fn_8000ACA4, fn_8000ACAC); does nothing here. */
+       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC); does nothing here. */
     return;
 }
 
@@ -74,7 +74,7 @@ int handleTuneDashOrInput(int inputCode) {
 
 void fn_8000AD20(void) {
     /* No-op callback stub: an empty default slot in this module's run of stubs
-       (fn_8000AC98, fn_8000AC9C, fn_8000ACA4, fn_8000ACAC, fn_8000AD20);
+       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC, fn_8000AD20);
        does nothing in this build. */
 }
 
