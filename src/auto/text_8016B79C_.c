@@ -1491,7 +1491,7 @@ extern void resetRingSetModels(void *);
 extern void refreshRingSetMapMarker(void *);
 extern void releaseSetMapMarkerHandle(void *);
 extern void deactivateRingSet(void *);
-extern s32 fn_8016E1A4(s32 *, s32);
+extern s32 getRingSetEntry(s32 *, s32);
 extern void resetChallengeSetEntry(void *, s32);
 extern void fn_8016E314(void *);
 extern void resetVoiceState(s32);
@@ -1540,7 +1540,7 @@ extern void deactivateRingSet();
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x68); j++)
         resetChallengeSetEntry((u8 *) obj + 0x30, j);
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x6C); j++)
-        deactivateRingSet((void *) fn_8016E1A4((s32 *) M2C_FIELD(obj, s32 *, 0x48), j));
+        deactivateRingSet((void *) getRingSetEntry((s32 *) M2C_FIELD(obj, s32 *, 0x48), j));
     releaseSetMapMarkerHandle((u8 *) obj + 0x30);
     entryIdx = M2C_FIELD(obj, s32 *, 0x5C);
     if (entryIdx >= 0 && entryIdx < M2C_FIELD(obj, s32 *, 0x68)) {
@@ -1767,7 +1767,7 @@ void deactivateRingSet(void *setEntry)
     }
 }
 /* Address of the index-th 0x14-byte element in the array whose base pointer is *basePtr. */
-s32 fn_8016E1A4(s32 *basePtr, s32 index) {
+s32 getRingSetEntry(s32 *basePtr, s32 index) {
     return *basePtr + (index * 0x14);
 }
 
@@ -3132,7 +3132,7 @@ extern "C" void fn_80170414(void *arg0) {
                             (*(u8 *)((char *)(arg0) + 0x79)) = 1U;
                         }
                     } else {
-                        advanceRouteWaypoint((void *)fn_8016E1A4((s32 *)*(void **)((u8 *)arg0 + 0x48), *(s32 *)((u8 *)arg0 + 0x5C)), (void *)temp_r22);
+                        advanceRouteWaypoint((void *)getRingSetEntry((s32 *)*(void **)((u8 *)arg0 + 0x48), *(s32 *)((u8 *)arg0 + 0x5C)), (void *)temp_r22);
                     }
                 } else if ((s32) (*(s32 *)((char *)(arg0) + 0x54)) != -1) {
                     releaseSetMapMarkerHandle((u8 *)arg0 + 0x30);
