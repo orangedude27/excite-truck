@@ -2330,7 +2330,7 @@ enum {
     BAR_COLOR_GREEN    = (s32)0xFF278F27
 };
 /* Return word 1 of the 3-word record `index` in the glyph-index table gGlyphIndexTable (getGlyphRecordWord2 returns word 2); used by the text layout code. */
-s32 getGlyphRecordWord1(s32 index) {
+/* Return word 1 of the 3-word record `index` in gGlyphIndexTable (getGlyphRecordWord2 returns word 2); used by the text layout code. */ s32 getGlyphRecordWord1(s32 index) {
     return gGlyphIndexTable[index * 3 + 1];
 }
 
