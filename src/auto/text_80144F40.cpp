@@ -2436,13 +2436,13 @@ extern "C" void fn_80148244(void) {
 /* Default answer of the adapter sub-object's virtual at slot 0x34 of vtable
    sAdapterVtable (installed by initAdapterSubobject at +0x40 of the object createSaveObject
    builds).  That sub-object forwards most of its calls to its owner (kept at
-   +4, see fn_80148250) and answers the rest with defaults (-1 index,
+   +4, see adapterForwardsToOwner) and answers the rest with defaults (-1 index,
    DISABLED_ITEM_COLOR); this query has nothing to report, so it says no. */
 extern "C" s32 fn_80148248(void) {
     return 0;
 }
 
-extern "C" void fn_80148250(void *params) {
+extern "C" void adapterForwardsToOwner(void *params) {
     /* Calls virtual slot 8 (offset 0x28) of the interface vtable stored at +4 of this params object. */
     struct VTable {
         virtual void f0();
