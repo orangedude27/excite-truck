@@ -1630,7 +1630,7 @@ extern "C" s32 lbl_8055E1C0;
 #define ITEM_RECORD_STRIDE 0x12C /* size of one entry in the item table at self+0xB8 */
 #define ITEM_RECORD_ACTIVE 0x118 /* nonzero while the item entry is active */
 
-extern "C" void setZoneEntryFirstWord(void *owner, s32 index) {
+/* Zone-update per-entry step: if the entry (0x12C record in the ZoneMaster table at +0xB8) is active (+0x118), set its first s32 word to 1; no reader of word 0 found in the project. */ extern "C" void setZoneEntryFirstWord(void *owner, s32 index) {
     /* Mark word 0 of an active item record to 1 (the item table lives at owner+0xB8). */
     u8 *record = *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE;
     if (*(u8 *)(record + ITEM_RECORD_ACTIVE))
