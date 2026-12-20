@@ -72,7 +72,7 @@ extern int quantizeTo4BitLevel(float, float, float);
 extern int quantizeToByteLevel(float, float, float);
 extern int fn_80190E00(void *);
 extern void *getArenaMaster(void);
-extern s32 fn_80190368(s32);
+extern s32 isBooleanFlagValue(s32);
 extern s32 isTileClearAtPosition(void *);
 extern s32 fn_801796C4(void);
 extern void fn_801B86A4(s32);
@@ -650,7 +650,7 @@ void fn_80190360(int hybrid) {
 }
 
 /* Return 1 when value is 0 or 1 (a valid boolean-flag value), else 0. */
-s32 fn_80190368(s32 value) {
+s32 isBooleanFlagValue(s32 value) {
     return value == 1 || value == 0;
 }
 
@@ -922,7 +922,7 @@ extern "C" void fn_80190388(void *arg0)
         i = 0;
         off = 0;
         do {
-            if (((s32 (*)(s32))fn_80190368)(
+            if (((s32 (*)(s32))isBooleanFlagValue)(
                     *(int *)((char *)*(void **)(self + 0x20) + off + 0x2410)) == 0) {
                 any = 1;
             }
