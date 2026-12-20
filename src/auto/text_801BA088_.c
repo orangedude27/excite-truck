@@ -3,7 +3,7 @@
 
 extern float lbl_805627A8;
 extern float lbl_805627B0;
-extern float fn_8002B0A0(double);
+extern float floatAbs(double);
 extern float sqrtSingle(double);
 extern float lbl_805627AC;
 extern float lbl_805627B4;
@@ -406,7 +406,7 @@ void fn_801BA088(float *base, int arg1, int arg2, short arg3, int arg_sp0)
       m = m > c_d8 ? m : c_d8;
       v1480 = m;
     }
-    v141c = fn_8002B0A0((double) (b25.w * c_e0));
+    v141c = floatAbs((double) (b25.w * c_e0));
     v141c = v141c < c_78 ? v141c : c_78;
     {
       float scale_f;
@@ -500,10 +500,10 @@ void fn_801BA088(float *base, int arg1, int arg2, short arg3, int arg_sp0)
       cl.y = cl.y > c_d8 ? cl.y : c_d8;
       cl.z = cl.z > c_d8 ? cl.z : c_d8;
       cl.w = cl.w > c_d8 ? cl.w : c_d8;
-      absV.x = fn_8002B0A0((double) cl.x) * c_d8;
-      absV.y = fn_8002B0A0((double) cl.y) * c_d8;
-      absV.z = fn_8002B0A0((double) cl.z) * c_d8;
-      absV.w = fn_8002B0A0((double) cl.w) * c_d8;
+      absV.x = floatAbs((double) cl.x) * c_d8;
+      absV.y = floatAbs((double) cl.y) * c_d8;
+      absV.z = floatAbs((double) cl.z) * c_d8;
+      absV.w = floatAbs((double) cl.w) * c_d8;
       s1000.x = s1690.x * (c12.x * c_d8);
       s1000.y = s1690.y * (c12.y * c_d8);
       s1000.z = s1690.z * (c12.z * c_d8);
@@ -829,7 +829,7 @@ void fn_801BA088(float *base, int arg1, int arg2, short arg3, int arg_sp0)
       tv_prev.w = vecs[idx18].w;
       {
         float unclamped;
-        unclamped = fn_8002B0A0((double) (s16D0.x * contactY));
+        unclamped = floatAbs((double) (s16D0.x * contactY));
         var12 = unclamped > c_804_s ? unclamped : c_804_s;
       }
       {
