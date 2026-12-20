@@ -9544,7 +9544,7 @@ extern "C" void DrawList_restoreViewport(void *, s32);
 }
 
 /* Forward vf4() to the child VfObj stored at +0x268 of the given container. */
-extern "C" void forwardChildWidgetHook0x18(void *container) {
+/* Forwards the vf4() virtual call (vtable slot 0x18) to the child VfObj stored at +0x268 of the container. */ extern "C" void forwardChildWidgetHook0x18(void *container) {
     void *child = *(void **)((u8 *)container + 0x268);
     ((VfObj *)child)->vf4();
 }
