@@ -437,7 +437,7 @@ int fn_8022DD88(void *table) {
     return ((struct TableHeader *)table)->extra;
 }
 
-/* Return a pointer to the index-th 16-byte glyph record in the table. */
+/* Return a pointer to the index-th 16-byte string entry of the entry string table. */
 int stringTableGetEntry(int table, int index) { return table + index * 16; }
 
 /* Return a float gauge's value pointer (the word at +0x18) in *valuePtrOut and write the type code 4 to *typeOut. */
