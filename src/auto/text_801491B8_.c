@@ -5596,17 +5596,18 @@ void formatTextBuffer64(void *obj, const char *fmt, ...) {
     va_end(args);
 }
 
-/* Set the object's value field (+0x108) and mark it active by setting +0x114 to 1. */
-void markNodeUsedWithValue(void *arg0, s32 arg1) {
+/* Set a node record's state value (+0x108) and mark it used (+0x114 = 1); the
+   layout is the one recycleHeadNode resets when it recycles a node. */
+void markNodeUsedWithValue(void *arg0, s32 value) {
     typedef struct {
         u8 pad[0x108];
-        s32 value;
+        s32 stateValue;
         u8 pad2[0x8];
-        s32 active;
-    } ObjFields;
-    ObjFields *obj = (ObjFields *)arg0;
-    obj->value = arg1;
-    obj->active = 1;
+        s32 used;
+    } Node;
+    Node *node = (Node *)arg0;
+    node->stateValue = value;
+    node->used = 1;
 }
 
 void fn_80155E50(void *event, int value) {
