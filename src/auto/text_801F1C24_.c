@@ -1287,7 +1287,7 @@ extern int setDrawListColor(int);
 }
 
 #pragma scheduling invalid_target
-void panicAmbientColorDrawn(void) {
+/* Fatal abort: panics with "AmbientColorTMH: shouldn't draw!" when an ambient-color TMH is drawn unexpectedly. */ void panicAmbientColorDrawn(void) {
 #define kAmbientColorPanic lbl_8033ABA0 /* "AmbientColorTMH: shouldn't draw!" */
     /* Fatal abort: an AmbientColorTMH was drawn when it shouldn't have been. */
     Abend_Panic(kAmbientColorPanic);
