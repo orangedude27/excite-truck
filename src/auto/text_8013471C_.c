@@ -763,8 +763,9 @@ s32 fn_80135234(void) {
     return 0;
 }
 
-/* Default/stub implementation: zero both output values (no results to report). */
-void aiDriverStubZeroOutputs(void *arg0, void *arg1, void *arg2, s32 *outA, s32 *outB) {
+/* Default AIDriver virtual (NullDriver/ParkDriver vtable): the real implementations
+ * fill the two result words, this one reports nothing by zeroing both of them. */
+void aiDriverStubZeroOutputs(void *self, void *arg1, void *arg2, s32 *outA, s32 *outB) {
     *outB = 0;
     *outA = 0;
 }
