@@ -2943,7 +2943,7 @@ extern "C" void fn_8019F1A4(void* obj) {
 
 /* Forward to the collision-response helper intersectRaySphere, supplying obj's embedded
  * position vector (obj+0x34) and radius/scale (obj+0x24); arg1-arg4 pass through. */
-extern "C" void intersectRayWithShapeSphere(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Run intersectRaySphere against this shape's sphere: center at +0x34, radius at +0x24; the ray args pass through. */ extern "C" void intersectRayWithShapeSphere(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ((s32 (*)(s32, s32, s32, s32, void *, void *, f32))intersectRaySphere)(arg1, arg2, arg3, arg4, (u8 *)obj + 0x34, obj, *(f32 *)((u8 *)obj + 0x24));
 }
 
