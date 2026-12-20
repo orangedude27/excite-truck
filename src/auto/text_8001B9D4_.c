@@ -344,7 +344,7 @@ s32 getStatTypeWord(void *stat) {
     return ((s32 *)stat)[1];
 }
 
-/* Return the flag byte at offset 0x10 of this record (tested as zero/non-zero by the ARC-data comparison helpers). */
+/* Return the flag byte at offset 0x10 of the record; the stat comparison helpers test it zero/non-zero. */
 u8 getStatSetupFlag(void *record) {
     return *(u8 *)((u8 *)record + 0x10);
 }
