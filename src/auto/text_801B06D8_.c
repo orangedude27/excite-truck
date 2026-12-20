@@ -2043,7 +2043,7 @@ void* getDeitySlotCount(void) {
 #undef deitySlotCount
 }
 
-u8 isDeitySlotFinished(s32 slotIndex) {
+/* Return the +0x79 completion flag of the given AI-truck (deity) slot in the 0x80-byte-per-slot table. */ u8 isDeitySlotFinished(s32 slotIndex) {
     /* Return the +0x79 completion flag of the given AI-truck (deity) slot. */
 #define sDeitySlotBase sDeitySlotTable
     return ((u8 *)sDeitySlotBase)[(slotIndex << 7) + 0x79];
