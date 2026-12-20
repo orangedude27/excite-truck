@@ -55,7 +55,7 @@ static inline s32 get_diff_8(void *ptr) {
     return gReplayClock[1] - *(s32 *)((char *)ptr + 8);
 }
 extern s32 getRecordEntryCount(void);
-extern void fn_801CEFD4(s32);
+extern void setReplayModeEnabled(s32);
 extern void getPlayerEntryCount(void);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern void setActiveController(void);
@@ -801,7 +801,7 @@ void fn_80009534(void) {
 
     p24 = lbl_802FB8F0;
     ((u8 *)&gRestartRequestFlags)[1] = var16;
-    fn_801CEFD4(0);
+    setReplayModeEnabled(0);
     getPlayerEntryCount();
     __AXGetStackHead_80137CFC(0);
     setActiveController();
@@ -1091,7 +1091,7 @@ skip16:
         gReplayOverlay = 0;
     }
     gSceneActive = 0;
-    fn_801CEFD4(1);
+    setReplayModeEnabled(1);
     gRestartRequestFlags = var16 == 1;
     ((u8 *)&gRestartRequestFlags)[1] = var16 == 2;
 }

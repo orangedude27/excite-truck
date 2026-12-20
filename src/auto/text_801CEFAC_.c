@@ -23,7 +23,7 @@ void leaveReplayMode(void) {
 }
 
 /* Set the replay-mode flag and enable or disable its associated subsystem. */
-void fn_801CEFD4(int enabled) {
+void setReplayModeEnabled(int enabled) {
     sReplayMode = enabled;
     if (enabled) {
         disableArenaEvent();
