@@ -6228,7 +6228,7 @@ copy:
 }
 
 /* Pack two 16-bit halfwords into one 32-bit word: highWord in the high half, lowWord in the low (divideWidth splits them back). */
-extern "C" s32 combineWidth(s32 highWord, s32 lowWord) { return (highWord << 16) + lowWord; }
+/* Pack two 16-bit character widths into one 32-bit word (divideWidth splits them back apart). */ extern "C" s32 combineWidth(s32 oemWidth, s32 uniWidth) { return (oemWidth << 16) + uniWidth; }
 
 /* Unpacks a Unicode-conversion callback result: high halfword = bytes written (*outLength), low halfword = UTF-16 units consumed (*inLength); returns the packed value. */ extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength) {
     /* Unpack a Unicode-conversion callback result: high halfword is the bytes written (*outLength), low halfword the UTF-16 units consumed (*inLength). */
