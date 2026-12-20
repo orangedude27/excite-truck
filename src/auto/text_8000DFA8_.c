@@ -1983,7 +1983,7 @@ f32 getLayoutRegionTop(s32 regionId) {
     return gLayoutRegionTops[regionId][1];
 }
 
-f32 fn_80011DEC(s32 regionId) {
+f32 getLayoutRegionWidth(s32 regionId) {
     /* Width of layout region regionId (the [region][2] column of gLayoutRegionTops). */
     return gLayoutRegionTops[regionId][2];
 }
@@ -2570,7 +2570,7 @@ extern s32 getGlyphRecordWord1(s32);
 extern s32 getGlyphRecordWord2(s32);
 extern s32 hudTextColorForIndex(s32);
 extern s32 hudBarColorForPercent(s32);
-extern f32 fn_80011DEC(s32);
+extern f32 getLayoutRegionWidth(s32);
 extern f32 fn_80011E34(void);
 extern f32 fn_80011EC8(s32);
 extern s32 sScreenWidth, sHudColorGray;
@@ -2586,7 +2586,7 @@ void fn_8000E874(s32 arg0) {
     f32 width, y, h, inset, x, y1, aWidth, limit, half, twenty, two, v;
     if (*(s32 *)((char *)&gHudList1 + 0x288) < 1) return;
     if (arg0 < 0) width = fn_80011E34();
-    else width = fn_80011DEC(arg0);
+    else width = getLayoutRegionWidth(arg0);
     if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
     a = getGlyphRecordWord1(0);
