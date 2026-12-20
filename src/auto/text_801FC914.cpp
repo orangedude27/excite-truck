@@ -2044,7 +2044,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
 /* Array-element constructor passed to fn_8002F53C alongside the deleting
  * destructor freeSmallDroneSegment when the small DroneManager builds its path array
  * (32 elements of 0x70 bytes). Zero the first two words of each new segment. */
-extern "C" void zeroSmallDronePathSegment(void* segment) {
+/* Array-element constructor for fn_8002F53C: zero the first two words of each new small DroneManager path segment. */ extern "C" void zeroSmallDronePathSegment(void* segment) {
     *(int*)segment = 0;
     *((int*)segment + 1) = 0;
 }
