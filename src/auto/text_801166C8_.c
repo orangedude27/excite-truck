@@ -2058,7 +2058,7 @@ void setVoicePairState(void *voices, s32 state) {
 
 /* Combines the voice's split 16-bit read position (+0x1BC high, +0x1BE low)
    into one 32-bit sample offset. */
-s32 getVoiceReadPosition(void *voice) {
+/* Combines the voice's split 16-bit read position (+0x1BC high, +0x1BE low) into one 32-bit sample offset. */ s32 getVoiceReadPosition(void *voice) {
     return *(u16 *)((u8 *)voice + 0x1BE) + (*(u16 *)((u8 *)voice + 0x1BC) << 16);
 }
 
