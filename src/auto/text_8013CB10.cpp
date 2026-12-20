@@ -4297,7 +4297,7 @@ public:
     virtual void f40(); virtual void f41(); virtual void f42(); virtual void f43();
 };
 /* Forward a call through the object's vtable slot 41 (offset 0xAC). */
-extern "C" void fn_80143398(void *obj) {
+extern "C" void forwardVtableSlot0xAC(void *obj) {
     ((VTable43398 *)obj)->f41();
 }
 
