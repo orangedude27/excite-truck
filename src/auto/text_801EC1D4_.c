@@ -305,7 +305,7 @@ extern void fn_801EA59C(int, int, void *);
 extern void appendInitRecord(void *, void *);
 extern void *findCarDefById(int, long *);
 extern void LoadBoolOptionValue(int, void *, void *);
-extern void fn_801EE0E0(void *, char *, int, int, char *);
+extern void initVehicleRenderConfig(void *, char *, int, int, char *);
 #pragma push
 #pragma dont_inline on
 void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
@@ -415,7 +415,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
     var = 0;
   }
   boundedSprintf(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
-  fn_801EE0E0(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
+  initVehicleRenderConfig(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
   initVehicleWheels(a0, a1);
   loadResourceConfig(a0, a1, (int) (a2 + 0x44), (int) sp8);
   gCarEffectIdTable[*((int *) (a0 + 0x40))] = (long) a0;
@@ -1271,7 +1271,7 @@ extern unsigned char lbl_802F9AE0[]; __declspec(section ".sdata") extern char lb
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_801EE0E0(void *arg0, char *arg1, int arg2, int arg3, char *arg4) {
+extern "C" void initVehicleRenderConfig(void *arg0, char *arg1, int arg2, int arg3, char *arg4) {
     VObj_801EE0E0 *table;
     char nameBuf[0x100];
     char big3A0[0x100];
