@@ -714,9 +714,9 @@ void *destroyTrailEntry(void *self, int freeFlag) {
 }
 
 #pragma scheduling on
-void constructTrailEntry(void *arg0) {
+/* TrailEntry array-element constructor: group value -1, no keys, key count 0. */ void constructTrailEntry(void *entryStorage) {
     /* Array-element constructor: set a TrailEntry's group value to -1 and clear its key array and count. */
-    TrailEntry *entry = (TrailEntry *)arg0;
+    TrailEntry *entry = (TrailEntry *)entryStorage;
     entry->field20 = -1;
     entry->keyCount = 0;
     entry->keys = 0;
