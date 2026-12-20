@@ -4033,8 +4033,8 @@ void GKI_stop_timer(UINT8 tnum) {
 }
 
 /* Clear a GKI timer list queue: p_first, p_last and last_ticks. */
-void initTimerListQueue(void *p_queue) {
-    TIMER_LIST_Q *q = (TIMER_LIST_Q *)p_queue;
+/* Initialize a GKI timer list queue: empty the list and zero last_ticks. */ void initTimerListQueue(void *timer_listq) {
+    TIMER_LIST_Q *q = (TIMER_LIST_Q *)timer_listq;
     q->p_first = NULL;
     q->p_last = NULL;
     q->last_ticks = 0;
