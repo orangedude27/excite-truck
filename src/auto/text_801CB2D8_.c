@@ -2088,7 +2088,7 @@ extern "C" void releaseStatManagerStats(void) {
 }
 #pragma cplusplus reset
 /* Read a byte from the current entry; index is forwarded to the entry accessor as its argument. */
-int isCarSlotInUse(int index) {
+/* Return the in-use flag (byte at +0) of the CarMgrEntry for car index; callers gate awards/results on it. */ int isCarSlotInUse(int index) {
     return *getCarRecord();
 }
 
