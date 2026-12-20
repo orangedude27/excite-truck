@@ -813,7 +813,7 @@ u32 multiplyDivide(s32, s32, s32);
 }
 
 /* Record the address of the video's layout descriptor in the Bink handle, if it is open. */
-void binkSetLayoutDesc(void* bink, s32 layout){if(bink)*(s32*)((u8*)bink+0xb8)=layout;}
+/* Record the video's layout descriptor address in the Bink handle at 0xb8, if it is open. */ void binkSetLayoutDesc(void* handle, s32 layoutDesc){if(handle)*(s32*)((u8*)handle+0xb8)=layoutDesc;}
 
 extern u32 lbl_80559944;
 extern u32 lbl_8041D608[0x100];
