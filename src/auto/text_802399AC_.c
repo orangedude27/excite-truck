@@ -1356,9 +1356,9 @@ extern s32 keyRaceMusic[];
 }
 #pragma pop
 
-void updateSecondaryEraseGroupVisibility(void *option) {
+/* Show or hide the secondary erase-data widget group (0x1D) according to this option row's selection byte at +0x18. */ void updateSecondaryEraseGroupVisibility(void *optionRow) {
     /* Show or hide UI group 29 depending on this option's status byte at +0x18. */
-    if (*(unsigned char *)((char *)option + 0x18) != 0) {
+    if (*(unsigned char *)((char *)optionRow + 0x18) != 0) {
         showActiveWindowGroup(0x1D);
     } else {
         hideActiveWindowGroup(0x1D);
