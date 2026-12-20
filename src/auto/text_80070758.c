@@ -5170,7 +5170,7 @@ void LogMsg(UINT32 trace_set_mask, const char *fmt_str, ...) {
 #undef bte_target_mode
 }
 
-void bteLogMsg2(u32 traceMask, void *format, u16 param1, u16 param2) {
+/* BTE trace wrapper LogMsg_2: forward a two-parameter trace message to LogMsg only while the target runs in serial-app mode (sBteTargetMode == 0). */ void bteLogMsg2(u32 traceMask, void *format, u16 param1, u16 param2) {
     /* BTE trace wrapper: forward the message to LogMsg unless logging is muted. */
     if (sBteTargetMode == 0) {
         LogMsg(traceMask, format);
