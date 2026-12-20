@@ -1528,7 +1528,7 @@ void initTreeIterator(void *dst, void *container, s32 useSecond) {
 
 extern f32 lbl_80561648, lbl_8056163C;
 extern s32 initLocalizedMessage(void *, void *);
-extern s32 fn_8026B0C0(s32);
+extern s32 isArenaEventSlotInUse(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
 extern u8 lbl_8055E25C, lbl_8055E25D, lbl_8055E25E, lbl_8055E25F, lbl_8055E260, lbl_8055E261, lbl_8055E262;
 extern f32 lbl_80561680, lbl_80561684, lbl_8056168C, lbl_80561690, lbl_80561694, lbl_80561698, lbl_8056169C;
@@ -1592,7 +1592,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     if ((s8)lbl_8055E260 == 0) { initLocalizedMessage(lbl_8042FCE4, strings + 0x1b0); lbl_8055E260 = 1; }
     if ((s8)lbl_8055E261 == 0) { initLocalizedMessage(lbl_8042FCF0, strings + 0x1c8); lbl_8055E261 = 1; }
     if ((s8)lbl_8055E262 == 0) { initLocalizedMessage(lbl_8042FCFC, strings + 0x1d4); lbl_8055E262 = 1; }
-    result = fn_8026B0C0(a2);
+    result = isArenaEventSlotInUse(a2);
 
     for (k = 0; k < 6; k++) shown[k] = 0;
     initTreeIterator(it, p8 + 0x124C, 0);

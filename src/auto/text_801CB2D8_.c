@@ -1702,7 +1702,7 @@ extern f32 lbl_805629E4, lbl_805629F0, lbl_805629FC, lbl_80562A10, lbl_80562A14,
 extern s32 lbl_802F9930[3];
 __declspec(section ".sdata") extern char lbl_8055AB38[];
 extern f32 readFrameTime(void);
-extern s32 fn_8026B0C0(s32);
+extern s32 isArenaEventSlotInUse(s32);
 extern s32 fn_80204CF0(s32, s32, s32 *);
 extern void drawUiFrameArtSet();
 extern s32 getStatTypeName(void);
@@ -1733,7 +1733,7 @@ void fn_801CD970(int arg0) {
     delta = readFrameTime(); threshold = lbl_805629FC; active = 1; zero = 0;
     goto check_head;
 process_item:
-    if (fn_8026B0C0(arg0) != 0) {
+    if (isArenaEventSlotInUse(arg0) != 0) {
         if (*(u8 *)((char *)item + 1) != 0) {
             if (*(f32 *)((char *)item + 4) < lbl_80562A0C) {
                 Item *head = (Item *)manager->freeList;

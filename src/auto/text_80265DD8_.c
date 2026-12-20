@@ -1872,7 +1872,7 @@ void Camera_InitMode20Transform(void) {
 
 #pragma push
 #pragma processor 750
-extern int fn_8026B0C0(int);
+extern int isArenaEventSlotInUse(int);
 extern float lbl_80563C40, lbl_80563CA0, lbl_80563CA4, lbl_80563CA8, lbl_80563CAC, lbl_80563CB0, lbl_80563CB4, lbl_80563CB8;
  extern float dotProduct3(float,float,float,float,float,float);
    #pragma inline_depth(3)
@@ -1932,7 +1932,7 @@ void fn_80268E94(void *arg0, int arg1)
   float one;
   int valid;
   int mode;
-  if ((fn_8026B0C0(arg1) == 0) && (isPhysicsReady() == 0))
+  if ((isArenaEventSlotInUse(arg1) == 0) && (isPhysicsReady() == 0))
   {
     mode = *((int *) (((char *) arg0) + 0x10));
     valid = 0;

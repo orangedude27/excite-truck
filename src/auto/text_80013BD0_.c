@@ -819,7 +819,7 @@ extern s32 GetPlayerCarIndex(s32);
 extern void getSceneState(void);
 extern s32 isInteriorViewEnabled(s32);
 extern s32 getRacePhase(void);
-extern s32 fn_8026B0C0(s32);
+extern s32 isArenaEventSlotInUse(s32);
 extern s32 fn_8027AA48(void *, f32, f32);
 #pragma push
 #pragma processor 750
@@ -872,7 +872,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
             ((Overlay *)overlay)->onRacerChanged();
         }
         overlay->racerIndex = gSession->racerIndex;
-        if (fn_8026B0C0(gSession->playerIndex) != 0) {
+        if (isArenaEventSlotInUse(gSession->playerIndex) != 0) {
             obj = getArenaMaster();
             if (((ArenaMaster *)obj)->v20() != 0) {
                 fn_801DF93C(gSession->playerIndex);
