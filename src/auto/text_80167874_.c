@@ -525,7 +525,7 @@ s32 deleteScalarObject(s32 object, s32 deleteFlag) {
 }
 
 /* Array-element constructor (passed to fn_8002F53C): zero a newly constructed record's first field. */
-void initPickupRecord(s32 *record) {
+/* Pickup-record element ctor (with destroyPickupRecord in fn_8002F53C): zero the record's first field. */ void initPickupRecord(s32 *record) {
     *record = 0;
 }
 
