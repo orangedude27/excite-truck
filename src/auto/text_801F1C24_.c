@@ -1342,9 +1342,8 @@ void shadowColorByteSwap(void *self, int source) {
 #pragma scheduling invalid_target
 void shadowColorTMHPanic(void) {
     /* Panics ("ShadowColorTMH: shouldn't draw!") if the shadow-color TMH is drawn when it shouldn't be. */
-    #define sShadowColorPanic lbl_8033AB80
-    Abend_Panic(sShadowColorPanic);
-    #undef sShadowColorPanic
+    /* Panics ("ShadowColorTMH: shouldn't draw!") if the shadow-color TMH is drawn when it shouldn't be. */
+    Abend_Panic(lbl_8033AB80);
 }
 
 /* CodeWarrior scalar deleting destructor of the ShadowColorTMH render parameter: hands it to operator delete (fn_80128668 = MemFreeRing source 3) when the delete flag is positive, then returns it. */ int deleteShadowColorTmh(int object, int deleteFlag) {
