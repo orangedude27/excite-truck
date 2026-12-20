@@ -637,11 +637,9 @@ void setForceChassisName(const char* chassisName) {
     }
 }
 
-/* Enable the DAV force option by setting its flag byte (lbl_8055D564) to 1. */
+/* Enable the debug force option by setting its flag byte to 1. */
 void setForceEnabled(void) {
-#define gForceEnabled lbl_8055D564
-    gForceEnabled = 1;
-#undef gForceEnabled
+    lbl_8055D564 = 1;
 }
 
 /* Shuffle the indexed word array. Reload its base after the random call. */
