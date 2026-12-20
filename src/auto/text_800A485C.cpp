@@ -6114,7 +6114,7 @@ extern "C" int vfMemset(const char *dst, int value, int size) {
 
     return (int)dst;
 }
-extern "C" s32 strLenBytes(s32 str) {
+/* Return the number of bytes before the NUL terminator of a byte string. */ extern "C" s32 strLenBytes(s32 str) {
     /* strlen: return the number of bytes before the NUL terminator of str. */
     s8 *start = (s8 *)str;
     s8 *p = start;
