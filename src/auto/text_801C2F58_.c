@@ -2045,7 +2045,7 @@ extern s32 floatsNearlyEqual(f32, f32);
 extern s32 lbl_8055E82C;
 void fn_801C855C(void);
 extern unsigned char sSampleOverlapFlag;
-void toggleSampleOverlapDebugFlag(void) {
+/* Debug-menu checkbox callback: toggle the sound-sample Overlap flag sSampleOverlapFlag that addSoundSampleToTimeline tags entries with. */ void toggleSampleOverlapDebugFlag(void) {
     /* Toggle the debug sound-sample "Overlap" flag sSampleOverlapFlag via its menu callback. */
     *(s8*)&sSampleOverlapFlag = !sSampleOverlapFlag;
 }
