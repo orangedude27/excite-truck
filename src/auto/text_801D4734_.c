@@ -2230,7 +2230,7 @@ extern char textASEVtable[];
 extern char lbl_80338878[];
 /* Return the address of the "Text_ASE" name string, used to register and
    identify that action-sequence element class. */
-int fn_801D6ED0(void) {
+int getTextASEClassName(void) {
     return (int)lbl_80338878;
 }
 
