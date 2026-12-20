@@ -159,7 +159,7 @@ s32 isObjectIdExcluded(s32 objectId, s32 exclusions) {
 extern s32 containsValue(void *, s32, s32);
 /* Membership test: true when `key` is one of the words in the counted array
  * pointed to by `countAndValues` (count at [0], values starting at [1]). */
-s32 isValueExcluded(void *key, s32 *countAndValues) {
+/* True when `key` appears in the {count, values[]} exclusion list at `countAndValues`. */ s32 isValueExcluded(void *key, s32 *countAndValues) {
     return containsValue(key, (s32)(countAndValues + 1), countAndValues[0]);
 }
 
