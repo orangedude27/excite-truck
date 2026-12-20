@@ -1165,7 +1165,7 @@ extern char lbl_803157DC[];
 extern char lbl_803BF240[2000];
 extern char lbl_803BFA20[0x5000];
 extern char lbl_80559040[4]; /* "%s\n" */
-extern u8 lbl_8055DC70;
+extern u8 sBteTargetMode;
 extern u32 fn_8009B0E0(void);
 extern void btu_task_msg_handler(void);
 extern int vsprintf(char *s, const char *format, va_list arg);
@@ -5214,7 +5214,7 @@ void LogMsg(UINT32 trace_set_mask, const char *fmt_str, ...) {
 /* BTE LogMsg_0: forward a trace message to LogMsg only when the BTE target is serial app. */
 void bteLogMsg0(u32 trace_set_mask, void *fmt_str) {
     /* BTE LogMsg_0: forward a trace to LogMsg only when the BTE target is serial app. */
-#define bte_target_mode lbl_8055DC70
+#define bte_target_mode sBteTargetMode
     if (bte_target_mode == 0 /* BTE_MODE_SERIAL_APP */) {
         LogMsg(trace_set_mask, fmt_str);
     }
@@ -5224,7 +5224,7 @@ void bteLogMsg0(u32 trace_set_mask, void *fmt_str) {
 /* BTE LogMsg_1: forward a one-parameter trace message to LogMsg only while the
  * target runs in serial-app mode (bte_target_mode == BTE_MODE_SERIAL_APP, 0). */
 void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param) {
-#define bte_target_mode lbl_8055DC70
+#define bte_target_mode sBteTargetMode
     if (bte_target_mode == 0 /* BTE_MODE_SERIAL_APP */) {
         LogMsg(trace_set_mask, fmt_str);
     }
@@ -5233,14 +5233,14 @@ void bteLogMsg1(u32 trace_set_mask, void *fmt_str, u16 param) {
 
 void fn_8007096C(u32 traceMask, void *format, u16 param1, u16 param2) {
     /* BTE trace wrapper: forward the message to LogMsg unless logging is muted. */
-    if (lbl_8055DC70 == 0) {
+    if (sBteTargetMode == 0) {
         LogMsg(traceMask, format);
     }
 }
 
 void fn_80070984(u32 traceMask, void *format) {
     /* BTE trace wrapper: forward the message to LogMsg unless logging is muted. */
-    if (lbl_8055DC70 == 0) {
+    if (sBteTargetMode == 0) {
         LogMsg(traceMask, format);
     }
 }
@@ -5252,7 +5252,7 @@ void fn_80070984(u32 traceMask, void *format) {
  * BTE_MODE_SERIAL_APP (0, the first target mode of bte.h).  The prototype above
  * keeps the two-argument form this TU's cast call sites use. */
 void fn_8007099C(u32 trace_set_mask, void *fmt_str) {
-#define bte_target_mode lbl_8055DC70
+#define bte_target_mode sBteTargetMode
     if (bte_target_mode == 0 /* BTE_MODE_SERIAL_APP */) {
         LogMsg(trace_set_mask, fmt_str);
     }
@@ -5261,15 +5261,15 @@ void fn_8007099C(u32 trace_set_mask, void *fmt_str) {
 
 /* BTE trace wrapper: forward the message to LogMsg unless logging is muted. */
 void fn_800709B4(u32 traceMask, void *format) {
-    if (lbl_8055DC70 == 0) {
+    if (sBteTargetMode == 0) {
         LogMsg(traceMask, format);
     }
 }
 
 /* BTE LogMsg_6: forward a trace message to LogMsg only when the BTE target
- * mode (lbl_8055DC70) is serial-app (0); the six trace parameters go unused. */
+ * mode (sBteTargetMode) is serial-app (0); the six trace parameters go unused. */
 void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6) {
-    if (lbl_8055DC70 == 0) {
+    if (sBteTargetMode == 0) {
         LogMsg(traceMask, format);
     }
 }
