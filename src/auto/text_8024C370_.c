@@ -634,7 +634,7 @@ int fn_8024CEF0(void) {
     fn_8024CC54(selectedSlot, fn_8024CEF0, 1);
 }
 #pragma pop
-/* Show the save-slot select dialog with no confirmation callback and store the chosen slot in *selectedSlot (0 = cancelled); the "Use existing profile" action (useExistingProfile). */
+/* Open the save-slot select dialog (no confirmation callback) for the "Use existing profile" action and write the chosen slot to *selectedSlot (0 = cancelled). */
 int selectSaveSlotForExistingProfile(int *selectedSlot) {
     fn_8024CC54(selectedSlot, 0, 0);
 }
