@@ -1723,15 +1723,6 @@ extern "C" s32 fn_8019CCCC(void *arg0, Vec *arg1, void *arg2, f32 farg0)
 }
 #pragma pop
 
-#pragma scheduling on
-extern void fn_8019CCCC(void*, f32, s32);
-extern void fn_8019CCCC(void*, void*, s32, f32);
-void testShapeNodeContact(void *shapeNode, s32 object) {
-    /* Collision test: forward the shape node's transform block (+0x34) and
-       radius (+0x24) to fn_8019CCCC along with the object. */
-    fn_8019CCCC(shapeNode, (u8*)shapeNode + 0x34, object, *(f32*)((u8*)shapeNode + 0x24));
-}
-
 /* Collision objects the influence/collision handlers in this file work on.
    dispatchShapeCollision and dispatchShapeInfluence choose a handler from the four-character shape tag
    at +0x18 ('SPHR' sphere, 'TUBE', 'BOX ', 'FLSR' floor, 'RING', 'POLY', 'GRUP'). */
@@ -1747,6 +1738,16 @@ struct CollisionObject {
     f32 minRadius;         /* 0x54: radius the directional falloff scales down to */
     f32 maxRadius;         /* 0x58: radius it scales up to */
 };
+
+#pragma scheduling on
+extern void fn_8019CCCC(void*, f32, s32);
+extern void fn_8019CCCC(void*, void*, s32, f32);
+void testShapeNodeContact(void *shapeNode, s32 object) {
+    /* Narrow-phase collision test: run the contact helper fn_8019CCCC with the shape
+       node's cached world position (+0x34) and collision radius (+0x24) against an object. */
+    CollisionObject *shape = (CollisionObject *)shapeNode;
+    fn_8019CCCC(shapeNode, &shape->position, object, shape->radius);
+}
 
 /* Sphere ('SPHR') influence pass: set this sphere's collision radius from how well the sphere-to-object direction lines up with its influence axis, then run the sphere/sphere contact test. */ extern "C" void applySphereInfluence(void *object, void *shape) {
     /* Sphere ('SPHR') influence pass: point this sphere's collision radius at an object.
@@ -2262,19 +2263,19 @@ extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
         Vec minus;
         Vec axis = *((Vec *)(((u8 *)shape) + 0x18));
         Vec center = *((Vec *)(((u8 *)shape) + 0x24));
-        f32 negRadius = -radius2;
-        minus.x = center.x + (axis.x * negRadius);
-        minus.y = center.y + (axis.y * negRadius);
-        minus.z = center.z + (axis.z * negRadius);
+        f32 negRadius;
         plus.x = center.x + (axis.x * radius2);
         plus.y = center.y + (axis.y * radius2);
         plus.z = center.z + (axis.z * radius2);
+        negRadius = -radius2;
+        minus.x = center.x + (axis.x * negRadius);
+        minus.y = center.y + (axis.y * negRadius);
+        minus.z = center.z + (axis.z * negRadius);
         found = (found | fn_8019CCCC(arg0, &plus, arg1, width)) != 0;
         if (found) {
             return 1;
         }
-        found = (found | fn_8019CCCC(arg0, &minus, arg1, width)) != 0;
-        return found;
+        return fn_8019CCCC(arg0, &minus, arg1, width) != 0;
     }
     return 0;
 }
@@ -5823,83 +5824,62 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
 #pragma small_data off
 __declspec(section ".data") extern s32 sMeshShapeVtable;
 extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    struct Vec { f32 x, y, z; };
-    void *object;
-    Vec *vectors;
-    volatile Vec maxSpill, minSpill;
-    register f32 init = s_floatOne;
-    register s32 offset;
-    register s32 i;
-    f32 var_f1;
-    f32 var_f3;
-    f32 var_f3_2;
-    f32 var_f4;
-    f32 var_f5;
-    f32 var_f6;
-    f32 tp;
-    *(volatile s32 *)((u8 *)arg0 + 0x0C) = arg1;
-    *(volatile s32 *)((u8 *)arg0 + 0x04) = arg3;
-    *(volatile s32 *)((u8 *)arg0 + 0x08) = 0;
-    *(volatile s32 *)((u8 *)arg0 + 0x18) = 0x504D5348;
-    *(volatile f32 *)((u8 *)arg0 + 0x10) = init;
-    *(volatile f32 *)((u8 *)arg0 + 0x14) = init;
-    *(volatile s32 *)((u8 *)arg0 + 0x20) = 100;
-    *(volatile s32 *)((u8 *)arg0 + 0x1C) = 0;
-    *(volatile void **)arg0 = &sMeshShapeVtable;
-    object = (void *)loadTrackMesh((void *)arg2);
-    *(volatile void **)((u8 *)arg0 + 0x24) = object;
-    vectors = (Vec *)*(void **)((u8 *)object + 0x08);
-    i = 1;
-    offset = 0x0C;
-    {
-        register f32 z;
-        register f32 y;
-        register f32 x;
-        x = vectors[0].x;
-        *(volatile f32 *)((u8 *)arg0 + 0x34) = x;
-        y = vectors[0].y;
-        *(volatile f32 *)((u8 *)arg0 + 0x38) = y;
-        z = vectors[0].z;
-        *(volatile f32 *)((u8 *)arg0 + 0x3C) = z;
-        *(volatile f32 *)((u8 *)arg0 + 0x28) = x;
-        *(volatile f32 *)((u8 *)arg0 + 0x2C) = y;
-        *(volatile f32 *)((u8 *)arg0 + 0x30) = z;
+    struct MeshVec {
+        f32 x, y, z;
+        MeshVec() {}
+        MeshVec(f32 _x, f32 _y, f32 _z) : x(_x), y(_y), z(_z) {}
+    };
+    struct TrackMesh {
+        u8 pad0[0x08];
+        MeshVec *verts;
+        s32 numVerts;
+    };
+    struct MeshShape {
+        void *vtable;
+        s32 unk04;
+        s32 unk08;
+        s32 unk0C;
+        f32 unk10;
+        f32 unk14;
+        s32 tag;
+        s32 unk1C;
+        s32 unk20;
+        TrackMesh *mesh;
+        MeshVec maxBound;
+        MeshVec minBound;
+        static inline MeshVec vecMax(const MeshVec &a, const MeshVec &b) {
+            return MeshVec(
+                b.x < a.x ? a.x : b.x,
+                b.y < a.y ? a.y : b.y,
+                b.z < a.z ? a.z : b.z
+            );
+        }
+        static inline MeshVec vecMin(const MeshVec &a, const MeshVec &b) {
+            return MeshVec(
+                b.x > a.x ? a.x : b.x,
+                b.y > a.y ? a.y : b.y,
+                b.z > a.z ? a.z : b.z
+            );
+        }
+    };
+    MeshShape *self = (MeshShape *)arg0;
+    self->unk0C = arg1;
+    self->unk04 = arg3;
+    self->unk08 = 0;
+    self->tag = 0x504D5348;
+    self->unk10 = 1.0f;
+    self->unk14 = 1.0f;
+    self->unk20 = 100;
+    self->unk1C = 0;
+    self->vtable = &sMeshShapeVtable;
+    self->mesh = (TrackMesh *)loadTrackMesh((void *)arg2);
+    self->minBound = self->mesh->verts[0];
+    self->maxBound = self->minBound;
+    for (s32 i = 1; i < self->mesh->numVerts; i++) {
+        self->maxBound = MeshShape::vecMax(self->maxBound, self->mesh->verts[i]);
+        self->minBound = MeshShape::vecMin(self->minBound, self->mesh->verts[i]);
     }
-    while (i < *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x24) + 0x0C)) {
-        void *obj = *(void **)((u8 *)arg0 + 0x24);
-        Vec *base = (Vec *)*(void **)((u8 *)obj + 0x08);
-        Vec *point = (Vec *)((u8 *)base + offset);
-        var_f3 = *(volatile f32 *)((u8 *)arg0 + 0x30);
-        tp = point->z;
-        var_f3 = var_f3 < tp ? var_f3 : tp;
-        tp = point->y;
-        var_f4 = *(volatile f32 *)((u8 *)arg0 + 0x2C);
-        var_f4 = var_f4 < tp ? var_f4 : tp;
-        tp = point->x;
-        var_f5 = *(volatile f32 *)((u8 *)arg0 + 0x28);
-        var_f5 = var_f5 < tp ? var_f5 : tp;
-        var_f6 = *(volatile f32 *)((u8 *)arg0 + 0x3C);
-        *(volatile f32 *)((u8 *)arg0 + 0x28) = (f32)(f64)var_f5;
-        *(volatile f32 *)((u8 *)arg0 + 0x2C) = (f32)(f64)var_f4;
-        *(volatile f32 *)((u8 *)arg0 + 0x30) = (f32)(f64)var_f3;
-        maxSpill.x = var_f5; maxSpill.y = var_f4; maxSpill.z = var_f3;
-        Vec *minPoint = (Vec *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x24) + 0x08) + offset);
-        tp = minPoint->z;
-        var_f6 = var_f6 > tp ? var_f6 : tp;
-        tp = minPoint->y;
-        var_f3_2 = *(volatile f32 *)((u8 *)arg0 + 0x38);
-        var_f3_2 = var_f3_2 > tp ? var_f3_2 : tp;
-        tp = minPoint->x;
-        var_f1 = *(volatile f32 *)((u8 *)arg0 + 0x34);
-        var_f1 = var_f1 > tp ? var_f1 : tp;
-        minSpill.x = var_f1; minSpill.y = var_f3_2; minSpill.z = var_f6;
-        *(volatile f32 *)((u8 *)arg0 + 0x34) = (f32)(f64)var_f1;
-        *(volatile f32 *)((u8 *)arg0 + 0x38) = (f32)(f64)var_f3_2;
-        *(volatile f32 *)((u8 *)arg0 + 0x3C) = (f32)(f64)var_f6;
-        offset += 0x0C;
-        ++i;
-    }
-    return arg0;
+    return self;
 }
 #pragma pop
 extern "C" void swapMeshBytes(void*);
