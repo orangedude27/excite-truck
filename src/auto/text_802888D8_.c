@@ -141,7 +141,7 @@ extern void *sMiscSmokeMgr;
 extern int fn_8028E584(int, int, int);
 /* Forwards the global PhysicsWorld's secondary handle (field +0x4) and the
  * caller's source/target arguments to fn_8028E584 to spawn an effect. */
-void fn_80288A40(int source, int target) {
+void spawnMiscEffectSecondary(int source, int target) {
     fn_8028E584(*(int *)((char *)sMiscSmokeMgr + 4), source, target);
 }
 

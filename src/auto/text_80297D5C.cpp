@@ -73,7 +73,7 @@ extern "C" int torchFireManEventHandler(void*);
           extern "C" void fn_8028E584(void*, void*, float*, float);
       extern "C" void* getNoteTrack(int);
 extern "C" void transformTwoPoints(int, int, void*);
-  extern "C" void fn_80288A40(void*, float*);
+  extern "C" void spawnMiscEffectSecondary(void*, float*);
       extern "C" void destroyEffect(void*);
     extern "C" void* destroyBoostFireEffects(void*, int);
     extern "C" int boostFireStartEventHandler(int*);
@@ -326,7 +326,7 @@ extern "C" void spawnTorchFireEffect(void* emitter) {
     basePos[1] = one;
     basePos[2] = zero;
     fn_8028E584(gTorchFireEffect, emitter, (float *)basePos, 0.0f);
-    fn_80288A40(emitter, (float *)basePos);
+    spawnMiscEffectSecondary(emitter, (float *)basePos);
 }
 
 /* Destructor for J2DAnmTexPatternTIMGPointer: releases the owned resource at +0xB0
@@ -518,7 +518,7 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
     spawnPos[2] = finalZ;
     ((void (*)(void *, float *, float *, float, float, float, float, float))fn_8028E584)(
         *(void **)((char *)slotPool + 0xB0), (float *)spawnPos, (float *)zeroVec, velBZScaled, velBZ, baseZ, baseY, baseX);
-    fn_80288A40((float *)spawnPos, (float *)zeroVec);
+    spawnMiscEffectSecondary((float *)spawnPos, (float *)zeroVec);
 }
 #pragma pop
 
@@ -646,29 +646,41 @@ static inline void XformPoint(const float *m, XformVec *dst, const XformVec *src
 #pragma processor 750
 extern "C" void updateEffectSystem(void *arg0) {
     float v[3];
-    float threshold;
     float now;
-    float reset;
     int offset;
     int i;
     now = getGameTimeSeconds();
-    reset = minusOneConstant;
     i = 0;
-    threshold = zeroConstantFloat;
     offset = 0;
     goto test;
     do {
         char *items = *(char **)arg0;
-        if (*(float *)(items + offset + 0x1C) > threshold) {
+        if (*(float *)(items + offset + 0x1C) > 0.0f) {
             const float *m = (const float *)GetCarSnapshot(i);
             float *p = (float *)(*(char **)arg0 + offset);
-            XformRot3(m, p, v);
+            if (v == p) {
+                float x, y, z;
+                float m10, m11, m12, m00, m01, m02, m20, m21, m22;
+                m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+                x = p[0]; y = p[1]; z = p[2];
+                v[0] = z * m20 + (x * m00 + y * m10);
+                v[1] = z * m21 + (x * m01 + y * m11);
+                v[2] = z * m22 + (x * m02 + y * m12);
+            } else {
+                float m10, m00, m20, m01, m11, m21, m02, m12, m22;
+                m10 = m[3]; m00 = m[0]; m20 = m[6];
+                v[0] = p[2] * m20 + (p[0] * m00 + p[1] * m10);
+                m11 = m[4]; m01 = m[1]; m21 = m[7];
+                v[1] = p[2] * m21 + (p[0] * m01 + p[1] * m11);
+                m12 = m[5]; m02 = m[2]; m22 = m[8];
+                v[2] = p[2] * m22 + (p[0] * m02 + p[1] * m12);
+            }
             v[0] += m[9];
             v[1] += m[10];
             v[2] += m[11];
             p = (float *)(*(char **)arg0 + offset);
             if (updateFXSequence(*(void **)((char *)arg0 + 8), v, p, now - p[7]) == 0) {
-                *(float *)(*(char **)arg0 + offset + 0x1C) = reset;
+                *(float *)(*(char **)arg0 + offset + 0x1C) = -1.0f;
             }
         }
         offset += 0x20;
