@@ -1201,7 +1201,7 @@ float randFloatInRange(int, void *, float, float);
 extern "C" int fillPathSpawnEntry(void *, void *);
 extern const char lbl_8033B638[];
 extern const char lbl_8033B654[];
-extern char lbl_8033B760[];
+extern char pathSpawnerVtable[];
 /* Draws every model instance in a linked node list (instance id at +4, next at +0xC) via DrawModelInstance. */ extern "C" void drawModelInstanceChain(void *unused, void *headNode) {
     /* Walks a linked list of model-instance nodes, updating each one's visibility/distance via DrawModelInstance. Node layout: +4 instance id, +0xC next. */
     void *curNode = headNode;
@@ -1214,7 +1214,7 @@ extern char lbl_8033B760[];
 #pragma scheduling invalid_target
 extern "C" void initHermitePathTMH(void *path) {
     /* Constructor for a 0x98-byte HermitePathTMH object: install its vtable and clear field +0x94. */
-    *(char **)path = lbl_8033B760;
+    *(char **)path = pathSpawnerVtable;
     *(int *)((char *)path + 0x94) = 0;
 }
 // Byte-swaps each 4-byte word of `count` 0x18-byte records (archive endian fixups).
@@ -1385,7 +1385,7 @@ extern "C" int fillPathSpawnEntry(void *spawners, void *entry) {
         *(float *)((char *)entry + 0x20) = zero;
     }
 }
-/* Scalar deleting destructor (vtable lbl_8033B760 slot 0x8) of the path-spawner holder: the class has nothing to tear down, so it only frees the block when shouldDelete is set. */ extern "C" void* deletePathSpawner(void* spawner, int shouldDelete) {
+/* Scalar deleting destructor (vtable pathSpawnerVtable slot 0x8) of the path-spawner holder: the class has nothing to tear down, so it only frees the block when shouldDelete is set. */ extern "C" void* deletePathSpawner(void* spawner, int shouldDelete) {
     /* CodeWarrior deleting-destructor helper: free the object via Mem_freeObject
        (fn_80128668) when deleting, then return the object pointer. */
     if (spawner != 0 && shouldDelete > 0) {
@@ -1633,7 +1633,7 @@ extern "C" void fn_801FEFBC(void *self) {
  * the deleting destructor deleteLinearDroneTMH and the empty complete destructor
  * fn_801FEFC4) of the drone-holder class that owns the DroneManager entry point
  * addLargeDronePathEntry.  The sibling holder class implements this slot as its path-entry
- * adder (addPathSpawnEntry, vtable lbl_8033B760 slot 0x10); this variant takes no
+ * adder (addPathSpawnEntry, vtable pathSpawnerVtable slot 0x10); this variant takes no
  * entries, so the handler does nothing. */
 extern "C" void fn_801FEFC0(void) {
 
@@ -1664,7 +1664,7 @@ extern "C" const char vtbl_HermiteDroneTMH[];
     }
     return object;
 }
-/* No-op virtual method (vtable lbl_8033B760, slot 0x20) of the path-holder class
+/* No-op virtual method (vtable pathSpawnerVtable, slot 0x20) of the path-holder class
  * whose slot 0x10 is the path-entry adder addPathSpawnEntry.  The two drone-holder
  * classes implement this slot as the pool-reset forwarder to the DroneManager
  * at +4 (resetLinearDronePools / resetSmallDronePools); this variant owns no manager, so the
