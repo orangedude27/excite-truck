@@ -462,7 +462,7 @@ extern "C" void initChannelEnv(void* arg0) {
     #undef sAttackStepTable
 }
 
-extern "C" void fn_800EB41C(void* env) {
+extern "C" void resetEnvGenerator(void* env) {
     /* Reset a sequence note's EnvGenerator (+8) to the attack state with the default retrigger volume. */
     f32 initialVolume = lbl_80560FEC;
     *(s32*)env = 0;
