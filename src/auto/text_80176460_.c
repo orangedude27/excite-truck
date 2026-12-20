@@ -958,12 +958,12 @@ void fn_80176F24(void) {
     *(u8 *)(sFadeState + 0x14) = 0;
 }
 
-void completePhysicsFade(void) {
+/* Mark the physics fader done (alpha 0xFF, mode 3) so the pending mode-change command applies before the next fade. */ void completePhysicsFade(void) {
     /* Mark the physics fader done (alpha 0xFF, mode 3 = FADE_MODE_DONE) so the
      * pending mode-change command is applied before the next fade starts. */
-    u8 *fade = sPhysicsFadeState;
-    fade[0x14] = 0xFF;
-    *(s32 *)(fade + 0xC) = 3;
+    u8 *fadeState = sPhysicsFadeState;
+    fadeState[0x14] = 0xFF;
+    *(s32 *)(fadeState + 0xC) = 3;
 }
 
 #pragma cplusplus on
