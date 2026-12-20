@@ -117,12 +117,12 @@ extern void Abend_Log(const char *, ...);
 extern int scoreCameraRegion(void *, void *, float *, int);
 extern int findBestRegion(void *, int);
 /* Zero all four components of vec (a 4-float vector). floatZeroConst is 0.0f. */
-void zeroVec4(void *vec) {
-    float zero = floatZeroConst;
-    ((float *)vec)[0] = zero;
-    ((float *)vec)[1] = zero;
-    ((float *)vec)[3] = zero;
-    ((float *)vec)[2] = zero;
+/* Zeroes all four float components of a 4-float vector (store order 0,1,3,2 as compiled). */ void zeroVec4(void *vec) {
+    float zeroScalar = floatZeroConst;
+    ((float *)vec)[0] = zeroScalar;
+    ((float *)vec)[1] = zeroScalar;
+    ((float *)vec)[3] = zeroScalar;
+    ((float *)vec)[2] = zeroScalar;
 }
 
 /* Debug printf stub (no-op). */
