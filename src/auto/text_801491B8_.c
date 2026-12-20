@@ -2068,7 +2068,7 @@ extern void *getContestSlotEntry(void *);
 extern void fn_8002F53C(void *, ...);
 extern f32 getDifficultySettingFloat(void *);
 extern void *createSoundObject(void *, s32);
-extern void *fn_8000AC38(void);
+extern void *getTrackRootObject(void);
 extern void initPickupManager(void);
 extern void fn_801777CC(void *);
 extern void addToDispatchList(void *);
@@ -2135,7 +2135,7 @@ extern "C" void *createBetamaster(void) {
         obj[0x8F0] = 0;
         *(f32 *)(obj + 0x8DC) = *(f32 *)(obj + 0x8E0);
         obj[0x8F4] = 0;
-        Manager *manager = (Manager *)(*(u8 **)((u8 *)fn_8000AC38() + 0x20));
+        Manager *manager = (Manager *)(*(u8 **)((u8 *)getTrackRootObject() + 0x20));
         if (manager->query((char *)strings + 0x40C) != 0) {
             initPickupManager();
             *(s32 *)(obj + 0x9D8) = 0;
@@ -2881,9 +2881,6 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         virtual void d11(); virtual void d12();
         virtual Vec2 m3C(const void *);
         virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18();
-        s32 getEnum(const void *key, const void *table, s32 def) {
-            return has(key) ? m54(key, table) : def;
-        }
         virtual s32 m54(const void *, const void *);
     };
     class Vol {

@@ -29,7 +29,7 @@ extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
 extern "C" void unlinkAndFreeNode(void *, s32);
-extern "C" void *fn_8000AC38(void);
+extern "C" void *getTrackRootObject(void);
 extern "C" void *getQuietValueFile(void);
 extern "C" s32 countAvailableRingSets(void);
 extern "C" void appendRingSetEntry(void *, void *);
@@ -703,7 +703,7 @@ extern "C" void loadRingSetConfig(void *arg0) {
     List *list;
     void *obj;
     Cfg *cfg;
-    cfg = *(Cfg **)((u8 *)fn_8000AC38() + 0x20);
+    cfg = *(Cfg **)((u8 *)getTrackRootObject() + 0x20);
     if (cfg->has(base + 0x50)) {
         fn_8016CE94((u8 *)arg0 + 8, cfg->getF(base + 0x50));
     } else {
@@ -790,7 +790,7 @@ void appendRingSetEntry(void *entries, void * __restrict entry) {
 }
 
 #pragma cplusplus on
-extern "C" void *fn_8000AC38(void);
+extern "C" void *getTrackRootObject(void);
 extern "C" void *getDifficultySettingString(const char *);
 extern "C" void *getQuietValueFile(void);
 extern "C" void boundedSprintf(void *, s32, const char *, ...);
@@ -821,7 +821,7 @@ extern "C" s32 countAvailableRingSets(void) {
     };
     /* Count consecutive ring sets (set_0_, set_1_, ...) whose "name" field appears in a parsed ring_set source.
      * Walk set indices from zero, stopping at the first one with no matching entry. */
-    Manager *manager = *(Manager **)((char *)fn_8000AC38() + 0x20);
+    Manager *manager = *(Manager **)((char *)getTrackRootObject() + 0x20);
     void *difficultyValue = getDifficultySettingString(lbl_803307C8);
     s32 ringSetCount = 0;
     char setPrefix[0x1E];
@@ -2688,7 +2688,7 @@ void updateModelEntriesIfNoneActive(void *container) {
 
 s32 fn_8016FFE4(void) { return 0x1408; /* fixed constant 0x1408 (5128) */ }
 
-extern void *fn_8000AC38(void);
+extern void *getTrackRootObject(void);
 extern char fmt_start_pos[];
 __declspec(section ".sdata") extern char fmt_bound[];
 __declspec(section ".sdata") extern char str_speed[];
@@ -2854,7 +2854,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
   void *node;
   float speed;
   float scale;
-  manager = *((void **) (((char *) fn_8000AC38()) + 0x20));
+  manager = *((void **) (((char *) getTrackRootObject()) + 0x20));
   if (manager != 0)
   {
     ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(placeName, 0x10, fmt_start_pos, startPosIndex);

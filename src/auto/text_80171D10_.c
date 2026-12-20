@@ -1214,7 +1214,6 @@ extern "C" void deleteThreads__6SystemFv_80173A2C(void *self) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_80173ACC(void *arg0) {
-    /* candidate: rebuilt via getRegisteredObject/updateCrushRoundResults */
     extern float sCrushConfig[];
     extern char sSubtaskMgrStrings[];
     extern unsigned char lbl_8055A2A4;
@@ -1224,8 +1223,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     int i, n;
     char *e;
     char *base = sSubtaskMgrStrings;
-    const float one = sCurrentGameTime;
-    float big, zero;
+    float one = sCurrentGameTime, big, zero;
     float x;
     char *p = (char *)arg0;
     if (*(unsigned char *)(p + 0x2B8) == 0 && getGreenFlagTimeRemaining() < lbl_80561AB8) {
@@ -1243,7 +1241,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     zero = lbl_80561A44;
     big = lbl_80561ABC;
     e = p;
-    for (i = 0; i < *(int *)(p + 0x170); i++, e += 0x1C) {
+    for (i = 0; i < *(int *)(p + 0x170); e += 0x1C, i++) {
         if (*(unsigned char *)(e + 0x91) != 0 && *(unsigned char *)((char *)sCrushConfig + 0x11) != 0) {
             *(float *)((char *)getRegisteredObject(i) + 0x25A0) = zero;
         }
@@ -1264,7 +1262,7 @@ extern "C" void fn_80173ACC(void *arg0) {
             if (ok == 0) {
                 if (*(unsigned char *)(p + 0x194) != 0) {
                     e = p + 0x90;
-                    for (i = 0; i < *(int *)(p + 0x170); i++, e += 0x1C) {
+                    for (i = 0; i < *(int *)(p + 0x170); e += 0x1C, i++) {
                         if (*(unsigned char *)e != 0) {
                             *(unsigned char *)e = 0;
                             *(float *)(e + 0x18) = one;
@@ -1319,7 +1317,7 @@ extern "C" void fn_80173ACC(void *arg0) {
             }
         }
         x = *(float *)(p + 0x19C) - one;
-        if (lbl_80561A44 > x) x = lbl_80561A44;
+        x = (lbl_80561A44 > x) ? lbl_80561A44 : x;
         if ((float)__fabs(x) <= s_floatEpsilon[0]) {
             n = 0;
             e = p;
@@ -1364,7 +1362,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                 c6end: ;
                 }
                 e = p + 0x90;
-                for (i = 0; i < *(int *)(p + 0x170); i++, e += 0x1C) {
+                for (i = 0; i < *(int *)(p + 0x170); e += 0x1C, i++) {
                     if (*(unsigned char *)e != 0) {
                         *(unsigned char *)e = 0;
                         *(float *)(e + 0x18) = one;
@@ -2519,6 +2517,8 @@ int fn_80176038(void) {
 
 void fn_80176040(char *self, int a, int b)
 {
+int __repair_literal;
+
   extern float getGameElapsedSeconds();
   extern void *getDeitySlot();
   extern void applyForceAtPoint(void *, float *, float *);
@@ -2531,7 +2531,7 @@ void fn_80176040(char *self, int a, int b)
   extern float fltMinDist;
   extern float fltOne;
   extern float lbl_80561B10;
-      Vec3f sp20;
+  Vec3f sp20;
   float sp14[3];
   float sp8[3];
   int n;
@@ -2579,7 +2579,9 @@ void fn_80176040(char *self, int a, int b)
     zero = lbl_80561AC0;
     *((float *) (o + 0x180)) = zero;
     *((float *) (o + 0x190)) = zero;
-    if (n >= 1)
+__repair_literal = 1;
+
+    if (n >= __repair_literal)
     {
       *((float *) (o + 0x188)) = zero;
       p = (char *) getDeitySlot(c);
@@ -2702,7 +2704,7 @@ virtual void pad20();
 virtual Config73058 *section(const char *);
 };
 #pragma cplusplus reset
-extern void *fn_8000AC38(void);
+extern void *getTrackRootObject(void);
 extern int createSaveObject(const char *);
 extern int getRealCarRecordCount(void);
 extern char *getDifficultySettingString(const char *);
@@ -2750,7 +2752,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
         memset(entry + 0x10, 0, 8);
     }
     sectionName = getDifficultySettingString(labels + 0x20C);
-    root = *(Config73058 **)((unsigned char *)fn_8000AC38() + 0x20);
+    root = *(Config73058 **)((unsigned char *)getTrackRootObject() + 0x20);
     config = root->section( sectionName);
     *(float *)(crush + 0x1A4) = config->number( lbl_8055A2B0, lbl_80561A94);
     sCrushConfig[0] = lbl_80561A98 * config->number( labels + 0x218, 160.0f);
@@ -2766,7 +2768,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     sCrushConfig[9] = config->number( labels + 0x2B8, fltOne);
     sCrushConfig[10] = config->number( labels + 0x2C8, lbl_80561AB0);
     *(int *)(crush + 8) = 0;
-    root = *(Config73058 **)((unsigned char *)fn_8000AC38() + 0x20);
+    root = *(Config73058 **)((unsigned char *)getTrackRootObject() + 0x20);
     {
         Config73058 *config2 = root->section( lbl_8055A2B8);
         if (config2) {

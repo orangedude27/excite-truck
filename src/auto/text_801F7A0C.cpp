@@ -138,7 +138,7 @@ void **getQuietValueFile(void *);
 void releaseValueFile(void *);
 void getResourceValue(void **, void *, void *);
 void clearAndFreeObject(void **, s32);
-void *fn_8000AC38(void);
+void *getTrackRootObject(void);
 void createDynoObjectsFromResource(void *, s32);
 s32 initObstacleShapeRecord(void *, void *);
 }
@@ -1787,7 +1787,7 @@ extern "C" void destroyPlacedObjectList(F92Node **listHead) {
     getResourceValue(&objects, stringPool + 0x35C, &sObjectsKey);
     if (objects != 0) createDynoObjectsFromList(objects, 3);
     createDynoObjectsFromResource(stringPool + 0x368, 3);
-    F9Manager *manager = *(F9Manager **)((u8 *)fn_8000AC38() + 0x20);
+    F9Manager *manager = *(F9Manager **)((u8 *)getTrackRootObject() + 0x20);
     if (manager->s30(stringPool + 0x378, 0) != 0)
         createDynoObjectsFromResource(stringPool + 0x38C, 3);
     createDynoObjectsFromResource(stringPool + 0x39C, 2);

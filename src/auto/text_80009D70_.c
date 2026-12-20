@@ -76,7 +76,7 @@ void releaseCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void releaseTrackCarEffectSets(void* arg0) DECOMP_DONT_INLINE;
 void setupRaceEntryState(void* arg0, s32 arg1);
 void unloadTrackResources(void* arg0);
-u32 fn_8000AC38(void);
+u32 getTrackRootObject(void);
 
 #pragma push
 #pragma processor 750
@@ -387,7 +387,7 @@ void *__AXGetStudio_8000AC2C(void) {
 }
 
 /* Return the global root object pointer; callers read the manager pointer at +0x20 of it. */
-u32 fn_8000AC38(void) {
+u32 getTrackRootObject(void) {
 #define sGlobalRoot sTrackRoot
     return sGlobalRoot;
 #undef sGlobalRoot

@@ -26,7 +26,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void releaseTextureRef(s32);
 extern void DrawListWrapper_delete(s32);
 extern void destroyZoneLiteDisplay(void);
-extern void *fn_8000AC38(void);
+extern void *getTrackRootObject(void);
 extern s32 isChallengeTaskActive(void);
 extern char showGroundSflineOption[];
 #pragma push
@@ -83,8 +83,8 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
             sp10[3] = zero;
             sp10[4] = y;
             probeGroundSurface(arg0, &sp10[2]);
-            u = a != 0 ? lbl_805646F4 : lbl_805646F0;
-            w = b != 0 ? lbl_805646F4 : lbl_805646F0;
+            u = a != 0 ? 1.0f : 0.0f;
+            w = b != 0 ? 1.0f : 0.0f;
             fn_802CA09C(sDecalDrawList, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);
         }
     }
@@ -123,7 +123,7 @@ float signedPlaneSideDistance(void * __restrict arg0, void * __restrict arg1, vo
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
         virtual void d8(); virtual void d9(); virtual s32 v30(char *, s32);
     };
-    char *root = (char *)fn_8000AC38();
+    char *root = (char *)getTrackRootObject();
     V30 *obj = *(V30 **)(root + 0x20);
     s32 optionOn = obj->v30((char *)&showGroundSflineOption, 1);
     u32 sceneType = *(u32 *)(root + 8);

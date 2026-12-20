@@ -50,7 +50,7 @@ typedef struct {
 } Ctr804302F0;
 /* Readable alias: dynamic array of model entries (flag, name, handle, model at +0x20). */
 typedef Ctr804302F0 ModelEntryPool;
-extern void* fn_8000AC38(void);
+extern void* getTrackRootObject(void);
 extern s32 constructNewArray(void*, void*, void*, s32, s32);
 extern s32 operatorNewArray(s32, void*);
 extern s32 isResourceRegistered(void*);
@@ -84,7 +84,7 @@ extern void initModelRecordElement(u8*);
 extern void *releaseModelRecordElement(void*, s32);
 extern char lbl_804302E0[];
 extern float lbl_8056195C;
-extern void *fn_8000AC38(void);
+extern void *getTrackRootObject(void);
 extern void *getDifficultySettingString(void*);
 extern void *getQuietValueFile(void);
 extern void releaseValueFile(void*);
@@ -482,7 +482,7 @@ extern "C" s32 buildModelEntryPool(void* alarm) {
     s32 i;
     s32 n;
     s32 var24;
-    obj = *(void**)((char*)fn_8000AC38() + 0x20);
+    obj = *(void**)((char*)getTrackRootObject() + 0x20);
     lbl_8055E364 = ((ObjVt*)obj)->f(&lbl_80330460, 0);
     if (gModelEntryPool.ptr10 != 0) {
         freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
@@ -604,7 +604,7 @@ s32 buildCoursePathGraph(s32 unused) {
     bMgr->data = bMgr->ptr10;
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;
-    obj = *(void **)((char *)fn_8000AC38() + 0x20);
+    obj = *(void **)((char *)getTrackRootObject() + 0x20);
     cfg = getDifficultySettingString((char*)lbl_80330460 + 0x14);
     if (((s32 (*)(void*, void*, s32))(*(void ***)obj)[3])(obj, cfg, 0) != 0) {
         ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, cfg);
