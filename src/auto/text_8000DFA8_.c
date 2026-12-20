@@ -6,7 +6,7 @@
 extern void Text_drawWordWrapped();
 extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne;
 extern s32 lbl_80558AA4;
-extern s32 lbl_802FC2A8[];
+extern s32 gGlyphIndexTable[];
 static inline void setRange(s32 *p, s32 a, s32 b) {
     p[1] = a;
     p[2] = b;
@@ -357,7 +357,7 @@ extern "C" void fn_8000F4F0(void)
   UnkF4F0Style *q;
   s32 b4;
   s32 b8;
-  strBase = (char *) lbl_802FC2A8;
+  strBase = (char *) gGlyphIndexTable;
   DrawList_saveViewport(scope, 0, 0, sScreenWidth, sScreenHeight);
   time = *((f32 *) (((u8 *) getGameStateSub()) + 0x10));
   number = -1;
@@ -486,7 +486,7 @@ void fn_8000F884(void) {
     extern s32 lbl_80558AA0;
     extern s32 lbl_80558A9C;
     extern f32 lbl_8055D4D8;
-    s32 *tab = lbl_802FC2A8;
+    s32 *tab = gGlyphIndexTable;
     char *base = (char *)tab;
     s32 count;
     u32 id;
@@ -693,7 +693,7 @@ extern f32 lbl_80560308, lbl_8056030C, lbl_80560310, lbl_80560314;
 extern f32 lbl_805602B0, lbl_805602E8;
 
 /* Resources loadInterludeBannerResources loads for the interlude banner (names from the string
- * table at lbl_802FC2A8: "interlude.art" and the "uifnt.gtx" UI font). */
+ * table at gGlyphIndexTable: "interlude.art" and the "uifnt.gtx" UI font). */
 #define INTERLUDE_ART gInterludeArtFile /* "interlude.art" sprite sheet, 0 when absent */
 #define INTERLUDE_FONT gInterludeBannerFont /* "uifnt.gtx" */
 #define INTERLUDE_END_CAP 2 /* its frame drawn at both ends of the banner */
@@ -2314,7 +2314,7 @@ extern char sCenterItemScaleAssertMsg[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
 extern void getGameTimeSeconds(void);
-extern s32 lbl_802FC2A8[];
+extern s32 gGlyphIndexTable[];
 #define sBlinkPeriodSec lbl_80560278
 #define sBlinkHalfDuty gFloatHalf
 #define Math_fmod(x, y) ((f64 (*)(f32, f64))fn_8002EFB4)(x, y)
@@ -2329,15 +2329,15 @@ enum {
     BAR_COLOR_AMBER    = (s32)0xFFE5A703,
     BAR_COLOR_GREEN    = (s32)0xFF278F27
 };
-/* Return word 1 of the 3-word record `index` in the glyph-index table lbl_802FC2A8 (getGlyphRecordWord2 returns word 2); used by the text layout code. */
+/* Return word 1 of the 3-word record `index` in the glyph-index table gGlyphIndexTable (getGlyphRecordWord2 returns word 2); used by the text layout code. */
 s32 getGlyphRecordWord1(s32 index) {
-    return lbl_802FC2A8[index * 3 + 1];
+    return gGlyphIndexTable[index * 3 + 1];
 }
 
 /* Return the third word (offset +8) of the 12-byte attribute record for
- * `index` in the lbl_802FC2A8 lookup table. */
-/* Word 2 (offset +8) of the 12-byte glyph record `index` in lbl_802FC2A8. */ s32 getGlyphRecordWord2(s32 index) {
-    return lbl_802FC2A8[index * 3 + 2];
+ * `index` in the gGlyphIndexTable lookup table. */
+/* Word 2 (offset +8) of the 12-byte glyph record `index` in gGlyphIndexTable. */ s32 getGlyphRecordWord2(s32 index) {
+    return gGlyphIndexTable[index * 3 + 2];
 }
 
 /* Geometry of the 89 x 17 pixel HUD bar box used by the results/HUD row lists. */
