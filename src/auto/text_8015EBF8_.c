@@ -890,7 +890,7 @@ extern f32 lbl_80561814, lbl_80561818, lbl_8056181C, lbl_80561820, lbl_80561824,
 extern void fn_801606B8(void);
 extern void *normalizeHitDirection(void *, void *);
 extern void fn_8016025C(void *, void *, float, float, float, float);
-extern s32 fn_8016024C(s32, s32);
+extern s32 s32Min(s32, s32);
 extern int absInt(int);
 extern void fn_80160278(void);
 extern void fn_8016027C(void *, float, float);
@@ -1000,7 +1000,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             } else {
                 t29 = absInt(0);
                 t29 = 0x20 - t29;
-                t3 = fn_8016024C(t29, ((s32)(((u32)sSpectrumBinCount >> 31) + sSpectrumBinCount) >> 1) + absInt(t3) + 1);
+                t3 = s32Min(t29, ((s32)(((u32)sSpectrumBinCount >> 31) + sSpectrumBinCount) >> 1) + absInt(t3) + 1);
                 ctr = t3 - 1;
                 j = 1;
                 fp = (f32 *)((char *)table + t31 * 8 + 8);
@@ -1056,7 +1056,7 @@ extern f32 lbl_805617D4;
 
 #pragma dont_inline on
 /* Return the smaller of the two values a and b. */
-s32 fn_8016024C(s32 a, s32 b) {
+s32 s32Min(s32 a, s32 b) {
     if (b < a) {
         return b;
     }
