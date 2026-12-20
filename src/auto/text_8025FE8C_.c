@@ -1254,7 +1254,7 @@ typedef struct DbgMenuItem {
 }
 
 /* Return the byte address of word `index` in the array whose base address is stored at *basePtr. */
-s32 getBufferWordAddress(s32 *basePtr, s32 index) {
+/* Return the byte address of word `index` in the array whose base address is stored at *basePtr. */ s32 getBufferWordAddress(s32 *basePtr, s32 index) {
     return *basePtr + index * 4;
 }
 
