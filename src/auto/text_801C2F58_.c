@@ -3334,8 +3334,8 @@ void menuActivate(f32 arg0)
     }
 }
 
+/* Update the entry-list page (sTimelinePage) from the selected timeline entry. */
 void updateTimelinePage(void) {
-    /* Set the entry-list page to the selected timeline entry divided by ten. */
     sTimelinePage = sTimelineSelection / 10;
 }
 
