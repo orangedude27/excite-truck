@@ -8,7 +8,7 @@ extern s32 isClosureOverlayDone(void);
 extern s32 isRaceNotGreen(void);
 
 extern u8 gArenaPreRaceOverlayName[];
-extern u8 lbl_802FB5D8[];
+extern u8 sArenaPostRaceOverlayName[];
 extern s32 queryArenaMasterVirtual84(void);
 extern s32 handleAwardsScreenMessage();
 extern s32 areAwardStatsReady(void);
@@ -2158,7 +2158,7 @@ s32 fn_80007CE4(void) {
 
 void *fn_80007D48(void) {
     /* Return the "ArenaPostRaceOverlay" name string. */
-    #define s_arenaPostRaceOverlayName lbl_802FB5D8
+    #define s_arenaPostRaceOverlayName sArenaPostRaceOverlayName
     return s_arenaPostRaceOverlayName;
     #undef s_arenaPostRaceOverlayName
 }
