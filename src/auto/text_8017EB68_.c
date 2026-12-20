@@ -392,7 +392,7 @@ void shutdownDriverInterfaces(void) {
  * wheel produces - is instead ramped toward +-1 at the level's speed.  The
  * buttons the game only needs an edge for (horn, reverse, help, airlift, gear
  * changes) are latched into the object's flag bytes. */
-void updateDriverControls(f32 dt) {
+/* Turn the four drivers' input bindings into the physics control values each frame. */ void updateDriverControls(f32 dt) {
 #define InputValue        getInputValue   /* a binding's value, 0..1 */
 #define InputPressed      isControlValuePressed   /* ... above the press threshold */
 #define InputPressedOnce  inputPressedOnce   /* ... on the frame it is pressed */
