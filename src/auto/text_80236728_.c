@@ -66,7 +66,7 @@ extern int lbl_8055F0B8;
 extern char *uiAnimeQueueHead;
 extern char *uiAnimeQueueTail;
 extern char uiAnimeStarted;
-extern char lbl_8055F0C5;
+extern char uiAnimeForceActive;
 extern char lbl_8055F0C6;
 extern char lbl_8055F0C7;
 typedef struct QueueNode_80236848 {
@@ -100,7 +100,7 @@ extern char *constructUiAnimeNode(void);
 #define sUiAnimeManager0    lbl_8055F0B0
 #define sUiAnimeManager1    lbl_8055F0B4
 #define sUiAnimeManager2    lbl_8055F0B8
-#define sUiAnimeForceActive lbl_8055F0C5
+#define sUiAnimeForceActive uiAnimeForceActive
 #define sUiAnimeMode        lbl_8055F0C6
 #define sUiAnimeClearVal0   lbl_8055F0C7
     char *newNode;
@@ -178,11 +178,11 @@ extern void destroyUiAnimeNode(void *);
 #undef sUiAnimeTail
 }
 
-extern char lbl_8055F0C5;
+extern char uiAnimeForceActive;
 /* Set the uiAnime flag that forces queued anime nodes to be marked active
-   even when a mode is selected (lbl_8055F0C5). */
+   even when a mode is selected (uiAnimeForceActive). */
 void setUiAnimeForceActiveFlag(void) {
-#define sUiAnimeForceActive lbl_8055F0C5
+#define sUiAnimeForceActive uiAnimeForceActive
     sUiAnimeForceActive = 1;
 #undef sUiAnimeForceActive
 }
