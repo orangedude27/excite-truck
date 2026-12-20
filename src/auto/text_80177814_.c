@@ -1449,7 +1449,7 @@ extern "C" void fn_80265D60(void *);
 extern "C" void resetDamageCarInfoTable(void);
 extern "C" void rearmAiCarProximityRecords(int);
 extern "C" void resetAwardsAndRefreshFlags(void);
-extern "C" void fn_801D481C(void);
+extern "C" void resetActionSequenceEffect(void);
 extern "C" void initDebugActionTimeline(void);
 extern "C" void musicPreRaceInit(void);
 extern "C" void startWeatherSounds(void);
@@ -1565,7 +1565,7 @@ extern "C" void fn_80179320(void)
   raceStepCount = old + 1;
   rearmAiCarProximityRecords(old);
   resetAwardsAndRefreshFlags();
-  fn_801D481C();
+  resetActionSequenceEffect();
   initDebugActionTimeline();
   musicPreRaceInit();
   startWeatherSounds();
