@@ -344,7 +344,7 @@ s32 getRecordArrayCount(void* arrayDesc) {
 }
 
 /* Return the address of element index in the 0x28-byte record array whose base address is held in *basePtr. */
-s32 getRecordArrayElement(s32 *basePtr, s32 index) {
+/* Address of element `index` in the 0x28-byte model-group record array based at *basePtr. */ s32 getRecordArrayElement(s32 *basePtr, s32 index) {
     return *basePtr + index * 0x28;
 }
 
