@@ -243,5 +243,5 @@ int isNoSoundOptionSet(void) { return (gBootOptionMask >> 3) & 1; }
 /* True when the "-widescreen" boot option (gBootOptionMask bit 9) is set by parseBootOptions. */ int isWidescreenOptionSet(void) { return (gBootOptionMask >> 9) & 1; }
 
 /* Return bit 10 of the locale/language flag word assembled by parseBootOptions. */
-int isE3DemoOptionSet(void) { return (gBootOptionMask >> 10) & 1; }
+/* True when the "-e3_demo" boot option (gBootOptionMask bit 10, 0x400) is set by parseBootOptions; runMenuLoopFrame then enters E3/kiosk demo mode instead of the regular attract demo. */ int isE3DemoOptionSet(void) { return (gBootOptionMask >> 10) & 1; }
 
