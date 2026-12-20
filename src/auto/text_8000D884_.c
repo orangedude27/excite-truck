@@ -182,7 +182,7 @@ void activateSelectedIdentSlot(void) {
 }
 
 /* Return nonzero when IdentInfo slot 'slot' is in the active state (2). */
-int isIdentSlotActive(int slot) {
+/* Return nonzero when IdentInfo slot 'slot' is in the active state (2). */ int isIdentSlotActive(int slot) {
 #define gIdentInfoSlots identSlots
     return *(int *)((char *)gIdentInfoSlots + slot * 0x18 + 4) == 2;
 #undef gIdentInfoSlots
