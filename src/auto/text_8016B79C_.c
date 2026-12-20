@@ -1494,7 +1494,7 @@ extern void deactivateRingSet(void *);
 extern s32 fn_8016E1A4(s32 *, s32);
 extern void resetChallengeSetEntry(void *, s32);
 extern void fn_8016E314(void *);
-extern void fn_80144C54(s32);
+extern void resetVoiceState(s32);
 extern void deactivateAllModelEntries(void);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80330AA4[];
@@ -1556,13 +1556,13 @@ extern void deactivateRingSet();
     }
     n = ringChallengePointValue((u8 *) obj + 0x30);
     M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), M2C_FIELD(obj, s32 *, 0x5C)), s32 *, 4) = n;
-    if (M2C_FIELD(obj, s32 *, 0x7C)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x7C));
-    if (M2C_FIELD(obj, s32 *, 0x84)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x84));
-    if (M2C_FIELD(obj, s32 *, 0x88)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x88));
-    if (M2C_FIELD(obj, s32 *, 0x80)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x80));
-    if (M2C_FIELD(obj, s32 *, 0x8C)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x8C));
-    if (M2C_FIELD(obj, s32 *, 0x90)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x90));
-    if (M2C_FIELD(obj, s32 *, 0x94)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x94));
+    if (M2C_FIELD(obj, s32 *, 0x7C)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x7C));
+    if (M2C_FIELD(obj, s32 *, 0x84)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x84));
+    if (M2C_FIELD(obj, s32 *, 0x88)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x88));
+    if (M2C_FIELD(obj, s32 *, 0x80)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x80));
+    if (M2C_FIELD(obj, s32 *, 0x8C)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x8C));
+    if (M2C_FIELD(obj, s32 *, 0x90)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x90));
+    if (M2C_FIELD(obj, s32 *, 0x94)) resetVoiceState(M2C_FIELD(obj, s32 *, 0x94));
     M2C_FIELD(obj, s8 *, 0x9C) = 1;
     M2C_FIELD(obj, f32 *, 0xA0) = -100.0f;
     M2C_FIELD(obj, s32 *, 0xAC) = 0;
@@ -2928,7 +2928,7 @@ extern "C" s32 isSceneActive(void);
 extern "C" u8 *getLocalizedText(const char *);
 extern "C" s32 fn_80141FA0(void);
 extern "C" void invalidateWidget(s32);
-extern "C" void fn_80144C54(s32);
+extern "C" void resetVoiceState(s32);
 extern "C" s32 fn_8015A404(s32);
 extern "C" s32 getGradeRank(s32);
 extern "C" s32 isChallengeTaskActive(void);
@@ -3100,13 +3100,13 @@ extern "C" void fn_80170414(void *arg0) {
                             }
                             if ((s32) (*(s32 *)((char *)(arg0) + 0x7C)) != 0) {
                                 if (fn_80141FA0() != 0) {
-                                    fn_80144C54((*(s32 *)((char *)(arg0) + 0x7C)));
+                                    resetVoiceState((*(s32 *)((char *)(arg0) + 0x7C)));
                                 }
                                 invalidateWidget((*(s32 *)((char *)(arg0) + 0x7C)));
                             }
                             if ((s32) (*(s32 *)((char *)(arg0) + 0x80)) != 0) {
                                 if (fn_80141FA0() != 0) {
-                                    fn_80144C54((*(s32 *)((char *)(arg0) + 0x80)));
+                                    resetVoiceState((*(s32 *)((char *)(arg0) + 0x80)));
                                 }
                                 invalidateWidget((*(s32 *)((char *)(arg0) + 0x80)));
                             }
