@@ -114,7 +114,7 @@ extern u8 lbl_804190A0[];
 #pragma pop
 extern u8 lbl_8055DE78;
 #pragma dont_inline on
-extern "C" void *TaskManager_GetInstance(void) {
+/* Return the snd module's TaskManager singleton, creating it on first use: zero the current-task slot, build the three task queues' link lists, init the lock, allocate a 0x2044-byte frame heap for tasks (panicking if it is too small), and register the destructor. */ extern "C" void *TaskManager_GetInstance(void) {
     extern u8 lbl_80326E08[];
     extern u8 lbl_80326E20[];
     struct Manager {
