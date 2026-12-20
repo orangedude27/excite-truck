@@ -207,12 +207,10 @@ int getStatHandlerRank(void) {
     return 2;
 }
 
-/* OS alarm callback: refresh the audio setting for the current rank. It
-   resolves the active rank (an override from getRankOverride, else the default
-   rank) and passes it to the rank-value lookup getStatTableValue. The alarm itself
-   is unused. */
-void getRankStatValue(void *alarm) {
-    getStatTableValue(getActiveRank(alarm));
+/* Alarm-style helper: return the stat-table value of the active rank
+   (rank override if set, else the stat handler's rank). The alarm argument is unused. */
+int getRankStatValue(void *alarm) {
+    return getStatTableValue(getActiveRank(alarm));
 }
 
 #pragma dont_inline on
