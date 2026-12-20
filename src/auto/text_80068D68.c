@@ -2206,7 +2206,7 @@ void wudBootFiber(void)
 }
 
 // Alarm callback: switches to the WUD init fiber running wudBootFiber on a dedicated stack.
-void wudBootAlarm(u32 pAlarm, u32 pContext)
+/* WUD boot alarm callback: switches onto the boot fiber (wudBootFiber) on the shared WUD alarm stack. */ void wudBootAlarm(u32 pAlarm, u32 pContext)
 {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudBootFiber, (u8*)&wudFiberStack + 0x1000);
 }
