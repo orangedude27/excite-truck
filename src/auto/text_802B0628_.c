@@ -6,7 +6,7 @@ extern int fn_802B1AF0(void *);
 extern int fn_802B1AF8(int *, int);
 extern int fn_802B1B08(void *);
 extern int fn_802B1B10(int *);
-extern int fn_802B1B18(int *);
+extern int isTextureSlotEmpty(int *);
 extern int fn_802B1B28(int *, int);
 extern int fn_802B1B38(void *);
 extern int fn_802B1B40(int *, int);
@@ -747,7 +747,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
             slotIndex = groupMask;
             slot = (int *)((unsigned)materialSet + (groupMask << 2) + 0x934);
             for (; slotIndex < 0x41; slot++, slotIndex++) {
-                if ((slotIndex & groupMask) && fn_802B1B18(slot) == 0) {
+                if ((slotIndex & groupMask) && isTextureSlotEmpty(slot) == 0) {
                     isFirstInGroup = (((groupMask - 1) & slotIndex) == 0);
                     for (node = (int *)fn_802B1B10(slot); node != 0; node = (int *)node[3]) {
                         recordCount = fn_802B1B08(node);
@@ -932,7 +932,7 @@ int fn_802B1B08(void *node) { return ((int *)node)[1]; }
 int fn_802B1B10(int *slot) { return *slot; }
 
 /* Return non-zero when the slot's stored handle is zero (the slot is empty). */
-int fn_802B1B18(int *slot) { return *slot == 0; }
+int isTextureSlotEmpty(int *slot) { return *slot == 0; }
 
 /* Address of the 3-component (12-byte) point at `index` in the table whose base
    pointer is stored at `basePtr`. */
