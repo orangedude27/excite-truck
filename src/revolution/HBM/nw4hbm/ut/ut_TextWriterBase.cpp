@@ -176,7 +176,7 @@ f32 TextWriterBase<charT>::AdjustCursor(float* xOrigin, float* yOrigin, const ch
     return textWidth;
 }
 
-// Print the string at the cursor, applying tag operations and alignment; returns the text width.
+// Print the wide string at the cursor, applying tag operations and alignment; returns the text width.
 template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str, int length) {
     NW4HBMAssertPointerValid_Line(this, 1055);
     NW4HBMAssertPointerValid_Line(str, 1056);
