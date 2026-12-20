@@ -1473,7 +1473,7 @@ extern "C" void fn_80179320(void)
   };
   extern float animLerpFraction;
   float initial = 1.0f;
-  register int offset;
+  int offset;
   register char *base = (char *) lbl_80430590;
   register int i_1;
   register int i_2;
@@ -1542,16 +1542,16 @@ extern "C" void fn_80179320(void)
     i_3 += 8;
   }
   while (offset < 4);
-  bytes = base + 0x32F0;
   base[0x32F0] = 0;
-  bytes[0x108] = 0;
-  bytes[0x210] = 0;
-  bytes[0x318] = 0;
-  bytes[0x420] = 0;
-  bytes[0x528] = 0;
-  bytes[0x630] = 0;
+  bytes = base + 0x32F0;
+  (base + 0x32F0)[0x108] = 0;
+  (base + 0x32F0)[0x210] = 0;
+  (base + 0x32F0)[0x318] = 0;
+  (base + 0x32F0)[0x420] = 0;
+  (base + 0x32F0)[0x528] = 0;
+  (base + 0x32F0)[0x630] = 0;
   bytes[0x738] = 0;
-  fn_80265D60(bytes);
+  fn_80265D60(base + 0x32F0);
   resetDamageCarInfoTable();
   if (fn_80265D64() == 0)
   {
@@ -1677,7 +1677,7 @@ char fn_801796C4(void) {
 }
 
 #pragma dont_inline on
-long appendEventRecord(long eventType, long payload, long size) {
+/* Append a tagged EFX event record (eventType tag, payload of size bytes) to the sEventBuffer event log; returns the record offset. */ long appendEventRecord(long eventType, long payload, long size) {
     /* Append a tagged EFX event record (type + payload) to this event-log buffer; returns the offset used. */
     #define AppendEvent appendTaggedRecord /* appends a tagged payload to a growable event buffer */
     #define sEventBuffer lbl_80430870 /* EFX event-log buffer */
