@@ -769,10 +769,10 @@ extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6
   return channel;
 }
 
-extern "C" void clearChannelCallback(void *channel) {
-    if (channel != 0) {
-        *(int *)((char *)channel + 0xD8) = 0;
-        *(int *)((char *)channel + 0xDC) = 0;
+/* Clear a Channel's client callback (+0xD8) and its user arg (+0xDC) when the channel is non-null. */ extern "C" void clearChannelCallback(void *chn) {
+    if (chn != 0) {
+        *(int *)((char *)chn + 0xD8) = 0;
+        *(int *)((char *)chn + 0xDC) = 0;
     }
 }
 
