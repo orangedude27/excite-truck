@@ -2124,7 +2124,7 @@ u8 fn_80007C64(void *obj) {
 }
 
 /* Returns the "ArenaPreRaceOverlay" scene name string. */
-void *fn_80007CC4(void) {
+void *getArenaPreRaceOverlayName(void) {
     #define s_arenaPreRaceOverlayName gArenaPreRaceOverlayName
     return s_arenaPreRaceOverlayName;
     #undef s_arenaPreRaceOverlayName
