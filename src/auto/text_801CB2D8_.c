@@ -734,8 +734,10 @@ extern void *createSoundObject(void *, int);
 extern void *ArtSetGet(void *);
 extern float lbl_80562A04;
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void fn_801CC470(void) {
+    char *strings;
     void *object;
     int i;
     s32 *table;
@@ -743,13 +745,14 @@ void fn_801CC470(void) {
     void **slot;
     void *field;
 
-    object = operatorNew(0x618, lbl_80337AC8 + 0x190);
+    strings = lbl_80337AC8;
+    object = operatorNew(0x618, strings + 0x190);
     if (object != 0) {
         initInlinePtrVec7((char *)object + 0x18);
         fn_801CC8EC((char *)object + 0x29C);
         initSoundNameBlock((char *)object + 0x2C0);
-        *(int *)((char *)object + 0x40) = createSaveObject(lbl_80337AC8 + 0x19C);
-        *(int *)((char *)object + 0x2A4) = createSaveObject(lbl_80337AC8 + 0x1AC);
+        *(int *)((char *)object + 0x40) = createSaveObject(strings + 0x19C);
+        *(int *)((char *)object + 0x2A4) = createSaveObject(strings + 0x1AC);
         *((unsigned char *)object + 0x10) = 0;
         table = getRaceStateBlock();
         *(s32 *)object = table[0];
@@ -766,15 +769,16 @@ void fn_801CC470(void) {
             i++;
             *slot = item;
         } while (i <= 7);
-        field = createSoundObject(lbl_80337AC8 + 0x1BC, 1);
+        field = createSoundObject(strings + 0x1BC, 1);
         *(void **)((char *)object + 8) = field;
         if (field != 0)
             setSoundObjectVolume(field, 0.5f);
-        *(void **)((char *)object + 0xC) = ArtSetGet(lbl_80337AC8 + 0x1C8);
+        *(void **)((char *)object + 0xC) = ArtSetGet(strings + 0x1C8);
         resetStatHandler(object);
     }
     sStatHandler = (s32 *)object;
 }
+#pragma pop
 /* Prepares a freshly created award stat handler for its first race: hands every
  * entry of the current stat set back to its record, empties the node pool and
  * the free list that hands its nodes out, and returns the handler's counters,
