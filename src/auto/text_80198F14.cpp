@@ -6321,7 +6321,7 @@ void updateShapeTransform(void* instance) {
 }
 
 /* If the solid/instance has a notify interface at +0x48, dispatch it to every registered listener (notifyListeners). */
-void dispatchNotifyInterface(void* solid) {
+/* Dispatch the solid's notify interface to every registered listener when the interface pointer at +0x48 is present. */ void dispatchNotifyInterface(void* solid) {
     if (*(s32*)((u8*)solid + 0x48) != 0) {
         notifyListeners();
     }
