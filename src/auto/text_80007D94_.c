@@ -187,7 +187,7 @@ void releaseRaceEventConfig(void);
 }
 #pragma scheduling on
 /* Returns the number of populated race-event entries in the global event table. */
-u32 getRaceEventCount(void) {
+/* Return how many race-event entries the parsed event table holds. */ u32 getRaceEventCount(void) {
     return gRaceEvents.count;
 }
 
