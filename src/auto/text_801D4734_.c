@@ -101,11 +101,11 @@ extern char soundEffectASEVtable[];
  * object is already in the argument register where they branch out to it. */
 extern int fn_80128668(void);
 extern void freeRingAllocBlock(int);
-typedef struct { char *name; int state; } UnkStruct_801D701C;
 /* The header every *_ASE action-sequence element shares: the type/vtable table its
  * constructor installs at +0 and the state its state()/start()/update() methods step
  * through (0 unset, 1 ready, 2 running, 3 finished - see enum TimedEffectState). */
 typedef struct { char *typeInfo; int state; } AseElementHeader;
+typedef AseElementHeader UnkStruct_801D701C; /* older generated name for the same header */
 /* One "Text_ASE" subtitle cue: initTextASE constructs it, readTextASEParams reads its
  * parameters from the value file and triggerTextASE copies it into the on-screen
  * display buffer gTextDisplayBuffer when it is triggered. */
