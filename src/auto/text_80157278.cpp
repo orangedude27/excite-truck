@@ -504,7 +504,7 @@ extern "C" f32 lbl_80561768;
 #pragma small_data off
 extern char s_bonusTrackerBaseVtable[];
 extern "C" char lbl_8032EAFC[];
-extern char lbl_8032EFA8[];
+extern char sCloseCallTrackerVTable[];
 #pragma pop
 extern char lbl_8032F0E8[];
 extern f32 F32_ONE;
@@ -1189,7 +1189,7 @@ extern "C" void *CloseCallTracker_create(void *arg0, s32 arg1, s32 arg2, void *a
   *((f32 *) (((u8 *) arg0) + 0x250)) = gain;
   *((s32 *) (((u8 *) arg0) + 0x268)) = 0;
   *((s32 *) (((u8 *) arg0) + 0x248)) = 0;
-  *((void **) arg0) = lbl_8032EFA8;
+  *((void **) arg0) = sCloseCallTrackerVTable;
   *((void **) (((u8 *) arg0) + 0x2D8)) = createSoundDash(&lbl_8032EAFC, 1, arg2, 0);
   *((s32 *) (((u8 *) arg0) + 0x2CC)) = 0;
   return arg0;
@@ -2119,12 +2119,12 @@ extern "C" s32 fn_80159E6C(void) {
 }
 
 extern "C" void* closeCallTracker_destroy(void* tracker, s32 shouldFree) {
-    /* Close-call bonus-tracker destructor: restores the vtable (lbl_8032EFA8), destroys
+    /* Close-call bonus-tracker destructor: restores the vtable (sCloseCallTrackerVTable), destroys
      * the owned subobject at +0x2D8, clears the embedded list header at +8..0x10, and
      * frees the tracker through the ring heap when shouldFree > 0. */
     if (tracker != 0) {
         void* owned = *(void**)((char*)tracker + 0x2D8);
-        *(void**)tracker = lbl_8032EFA8;
+        *(void**)tracker = sCloseCallTrackerVTable;
         if (owned != 0) {
             if (owned != 0) {
                 struct SubObjectVTable {
