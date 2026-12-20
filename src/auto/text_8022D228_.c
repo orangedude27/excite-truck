@@ -361,7 +361,7 @@ void advanceSelectorIndex(IndexSelector *selector) {
     if (nextIndex >= selector->count) selector->index = 0;
 }
 
-void fn_8022DC20(IndexSelector *selector) {
+void decrementSelectorIndex(IndexSelector *selector) {
     /* Step the selector's index back by one, wrapping to count-1 when it falls below zero (the inverse of advanceSelectorIndex). */
     int index = selector->index - 1;
     selector->index = index;
