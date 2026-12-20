@@ -574,7 +574,7 @@ int fn_801B8804(void) { return 0; }
 
 #pragma cplusplus on
 /* Forward the f31() virtual call to the arena-event master object (gArenaMaster). */
-extern "C" void queryArenaMasterVirtual84(void) {
+/* Query the arena-event master (gArenaMaster) via its vtable slot 0x84 (f31); the caller treats a zero return as "set the overlay's ready flag". */ extern "C" void queryArenaMasterVirtual84(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f31();
 }
 #pragma cplusplus on
