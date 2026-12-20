@@ -3049,8 +3049,8 @@ BOOL fn_80164868(void) {
 }
 
 /* Reads float element 'index' from the array at offset 0x14 of 'base' into *out; returns 1 on success. */
-s32 getFloatParam(s32 base, void *out, s32 index) {
-    *(float *)out = *(float *)(0x14 + base + (index << 2));
+/* Copy element `elementIndex` of the float array at `arrayBase` + 0x14 into *outValue; returns 1 (success). */ s32 getFloatParam(s32 arrayBase, void *outValue, s32 elementIndex) {
+    *(float *)outValue = *(float *)(0x14 + arrayBase + (elementIndex << 2));
     return 1;
 }
 
