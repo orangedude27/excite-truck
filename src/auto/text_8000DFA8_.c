@@ -2330,7 +2330,7 @@ enum {
     BAR_COLOR_GREEN    = (s32)0xFF278F27
 };
 /* Return word 1 of the 3-word record `index` in the glyph-index table lbl_802FC2A8 (getGlyphRecordWord2 returns word 2); used by the text layout code. */
-s32 fn_8000DFA8(s32 index) {
+s32 getGlyphRecordWord1(s32 index) {
     return lbl_802FC2A8[index * 3 + 1];
 }
 
@@ -2471,7 +2471,7 @@ int __repair_literal;
     extern f32 fn_80011DD4(s32);
     extern f32 getScreenLayoutTop(void);
     extern f32 getLayoutRegionTop(s32);
-    extern s32 fn_8000DFA8(s32);
+    extern s32 getGlyphRecordWord1(s32);
     extern s32 getGlyphRecordWord2(s32);
     extern f32 getPictureHeight(s32, s32);
     extern f32 getPictureWidth(s32, s32);
@@ -2491,7 +2491,7 @@ __repair_literal = 1;
     if (*(s32 *)((char *)&gHudList0 + 0x288) < __repair_literal) return;
     if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
-    a = fn_8000DFA8(0);
+    a = getGlyphRecordWord1(0);
     h = getPictureHeight(gHudList0, a);
     limit = fn_80011EC8(arg0) - h;
     v = gFloatZero;
@@ -2504,7 +2504,7 @@ __repair_literal = 1;
     limit = gFloatZero;
     entry = base + 8;
     for (i = 0; i < *(s32 *)(base + 0x288); entry += 0x40, i++) {
-        a = fn_8000DFA8(*(s32 *)(entry + 0x38));
+        a = getGlyphRecordWord1(*(s32 *)(entry + 0x38));
         b = getGlyphRecordWord2(*(s32 *)(entry + 0x38));
         aWidth = getPictureWidth(gHudList0, a) + inset;
         h = getPictureHeight(gHudList0, a);
@@ -2566,7 +2566,7 @@ __repair_literal = 1;
     }
 }
 
-extern s32 fn_8000DFA8(s32);
+extern s32 getGlyphRecordWord1(s32);
 extern s32 getGlyphRecordWord2(s32);
 extern s32 hudTextColorForIndex(s32);
 extern s32 hudBarColorForPercent(s32);
@@ -2589,7 +2589,7 @@ void fn_8000E874(s32 arg0) {
     else width = fn_80011DEC(arg0);
     if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
-    a = fn_8000DFA8(0);
+    a = getGlyphRecordWord1(0);
     h = getPictureHeight(gHudList1, a);
     limit = fn_80011EC8(arg0) - h;
     v = 0.0f;
@@ -2605,7 +2605,7 @@ void fn_8000E874(s32 arg0) {
     twenty = lbl_805602B4;
     for (i = 0; i < *(s32 *)(end + 0x288); entry += 0x40, i++) {
         f32 x1, x2;
-        a = fn_8000DFA8(*(s32 *)(entry + 0x38));
+        a = getGlyphRecordWord1(*(s32 *)(entry + 0x38));
         b = getGlyphRecordWord2(*(s32 *)(entry + 0x38));
         aWidth = getPictureWidth(gHudList1, a) + inset;
         h = getPictureHeight(gHudList1, a);
@@ -2671,7 +2671,7 @@ void fn_8000E874(s32 arg0) {
         limit = limit > *(f32 *)(entry + 0x3c) ? limit : *(f32 *)(entry + 0x3c);
         y -= h - 1.0f;
     }
-    a = fn_8000DFA8(0);
+    a = getGlyphRecordWord1(0);
     b = getGlyphRecordWord2(0);
     getPictureWidth(gHudList1, a);
     getPictureWidth(gHudList1, b);
