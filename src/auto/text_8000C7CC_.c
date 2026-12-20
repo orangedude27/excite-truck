@@ -386,7 +386,7 @@ u8 Sound_isActive(void) {
 #undef sAudioActiveFlag
 }
 
-s32 fn_8000D764(void) {
+s32 findGameLoopMenuPlayerIndex(void) {
     /* Return a free audio slot index, or -1 when audio is already active. */
     if (audioActiveFlag != 0) {
         return -1;
@@ -637,8 +637,9 @@ extern "C" void fn_8000CD24(void) {
     temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x12C);
     if (temp == 0) return;
     names[0] = lbl_80560240;
+    f32 x = *(f32 *)((u8 *)temp + 4);
     names[1] = lbl_80560244;
-    gameToScreenPosition(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8));
+    gameToScreenPosition(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), x, *(f32 *)((u8 *)temp + 8));
     s32 name = getLocalizedText(names[menuAudioSlot]);
     f32 t10 = *(f32 *)((u8 *)temp + 0x10);
     ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))drawWordWrappedText)(

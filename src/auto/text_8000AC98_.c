@@ -715,7 +715,7 @@ check:
 
 extern int HomeMenu_isActive(void);
 extern int Sound_isActive(void);
-extern int fn_8000D764(void);
+extern int findGameLoopMenuPlayerIndex(void);
 extern int isTipsOverlayShown(void);
 extern int isChallengeMenuAllowed(void);
 extern void enableAudioGameLoopMenu(void *, void *, int);
@@ -765,7 +765,7 @@ void GameLoop_handleHomeAndKeys(void) {
         isChallengeMenuAllowed() != 0 &&
         getOverlayFadeValue() == 0 &&
         gCurrentState == (void *)gGameStateTable) {
-        value = fn_8000D764();
+        value = findGameLoopMenuPlayerIndex();
         if (value != -1) {
             enableAudioGameLoopMenu((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
             setActiveGameState(1);
