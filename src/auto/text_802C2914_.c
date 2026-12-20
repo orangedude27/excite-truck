@@ -58,7 +58,7 @@ extern "C" void finalizeListNodePool(void) {
     treeShadowListCommitted = 1;
 }
 #pragma cplusplus off
-/* Clear the commit-done flag (part of the UI shutdown reset in runUIFallbackCleanup). */
+/* Clear the tree shadow list's commit-done flag during the UI shutdown reset (runUIFallbackCleanup). */
 void resetTreeShadowListCommitFlag(void) {
 #define sCommitDone treeShadowListCommitted
     sCommitDone = 0;
