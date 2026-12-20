@@ -229,7 +229,7 @@ int isPaHintOptionSet(void) { return (gBootOptionMask >> 2) & 1; }
 int fn_80019B60(void) { return (gBootOptionMask >> 3) & 1; }
 
 /* Return bit 6 of the locale/language flag word assembled by parseBootOptions. */
-int isGxTestOptionSet(void) { return (gBootOptionMask >> 6) & 1; }
+/* True when the GX test boot option (gBootOptionMask bit 6) is set. */ int isGxTestOptionSet(void) { return (gBootOptionMask >> 6) & 1; }
 
 /* Return bit 7 of the locale/language flag word assembled by parseBootOptions. */
 int fn_80019B78(void) { return (gBootOptionMask >> 7) & 1; }
