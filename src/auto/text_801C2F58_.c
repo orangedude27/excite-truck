@@ -2567,7 +2567,7 @@ extern void setHeapVerboseFlag(void);
 #define sConsoleLine sDebugConsoleLine /* 304-byte sprintf'd console/status line */
 #define kMsgGlobalEventTimeDisabled lbl_80337060 /* "Global event time disabled" */
 extern char lbl_80337060[];
-void disableGlobalEventTime(void) {
+/* Disable global event time (clear sEventTimeFixed) and report it on the console status line. */ void disableGlobalEventTime(void) {
     /* Disable global event time and report it on the console status line. */
     sGlobalEventTimeFlag = 0;
     sprintf(sConsoleLine, kMsgGlobalEventTimeDisabled);
