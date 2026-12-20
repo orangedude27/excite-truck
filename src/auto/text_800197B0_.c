@@ -51,7 +51,7 @@ void shutdownGameReputation(void) {
     return;
 }
 
-s32 fn_80019888(void) {
+s32 getReputationRating(void) {
     /* Return the player's Game Reputation Rating (0 = none earned yet). */
     return 0;
 }

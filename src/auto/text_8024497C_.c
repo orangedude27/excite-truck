@@ -10,7 +10,7 @@ extern void uiAnimeScriptGetSetValue(void);
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
 extern int getUnlockableCount(void);
-extern int fn_80019888(void);
+extern int getReputationRating(void);
 extern int *getUnlockableEntry(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int sprintf(char *, const char *, ...);
@@ -79,7 +79,7 @@ void fn_802449A0(void) {
     win.icon = gxGetImageArt(base + 0x18);
     win.count = getUnlockableCount();
     win.sp1C = 0;
-    sprintf(win.buf, base + 0x28, fn_80019888());
+    sprintf(win.buf, base + 0x28, getReputationRating());
     win.spA4 = 0;
     win.spA0 = 0;
     Abend_Log(base + 0x48, win.count);
@@ -251,7 +251,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
  * The unlockable-list window.  fn_802449A0 opens it from the strings at
  * lbl_80342E38: the layout "unlock.lyt", the font "uifnt.gtx" (handle at
  * 0xB0) and the lock icon "chcklock.img" (handle at 0xB4), with the
- * player's Game Reputation Rating (fn_80019888) in its header.
+ * player's Game Reputation Rating (getReputationRating) in its header.
  * UnlockList_ScrollMessage scrolls the top row (0x1C) through the list and UnlockList_DrawRows
  * draws UNLOCK_ROWS of them: the unlockable's name on the left, a
  * description under it, the rating it costs and the lock icon, which
@@ -319,7 +319,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
     mid = xpos + width / unl_desc_div;
     name_scale = unl_name_size / (float)fontGlyphHeight(unl_font(win));
     desc_scale = unl_desc_size / (float)fontGlyphHeight(unl_font(win));
-    rating = fn_80019888(); /* the player's Game Reputation Rating */
+    rating = getReputationRating(); /* the player's Game Reputation Rating */
     row = y;
     dy_name = unl_name_dy; dy_desc = unl_desc_dy; dy_icon = unl_icon_dy; step = unl_row_step;
     for (i=0; i<UNLOCK_ROWS; i++, row -= step) {
