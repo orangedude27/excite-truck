@@ -889,7 +889,7 @@ void copyAndAdvanceObject(void * __restrict dstParam, void * __restrict srcParam
 extern f32 lbl_80561814, lbl_80561818, lbl_8056181C, lbl_80561820, lbl_80561824, lbl_80561800;
 extern void fn_801606B8(void);
 extern void *normalizeHitDirection(void *, void *);
-extern void fn_8016025C(void *, void *, float, float, float, float);
+extern void storeVec2Pair(void *, void *, float, float, float, float);
 extern s32 s32Min(s32, s32);
 extern int absInt(int);
 extern void fn_80160278(void);
@@ -987,14 +987,14 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                 if ((t26 >= 0) && ((t27 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) < t29)))) {
                     fv = (f32)t26;
                     fv = sSpectrumBinScale * fv;
-                    fn_8016025C(sp18, &table, lbl_80561820 + (fv - lbl_80561800 * lbl_805617DC), table[t26 - 1].x, fv, fv);
-                    ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561820, lbl_805617D4);
+                    storeVec2Pair(sp18, &table, lbl_80561820 + (fv - lbl_80561800 * lbl_805617DC), table[t26 - 1].x, fv, fv);
+                    ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561820, lbl_805617D4);
                     ret = 1;
                 } else if ((t27 >= 0) && ((t26 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) > t29)))) {
                     fv = (f32)t27;
                     fv = sSpectrumBinScale * fv;
-                    fn_8016025C(sp18, &table, (fv - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t27 + 1].x, fv, fv);
-                    ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561824, lbl_805617D4);
+                    storeVec2Pair(sp18, &table, (fv - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t27 + 1].x, fv, fv);
+                    ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561824, lbl_805617D4);
                     ret = 1;
                 }
             } else {
@@ -1010,16 +1010,16 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                             t3 = t31 + j;
                             fv = (f32)(t3 - 1);
                             f1 = sSpectrumBinScale * fv;
-                            fn_8016025C(sp18, &table, (f1 - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t3].x, f1, fv);
-                            ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561824, lbl_805617D4);
+                            storeVec2Pair(sp18, &table, (f1 - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t3].x, f1, fv);
+                            ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561824, lbl_805617D4);
                             ret = 1;
                         } else {
                             t3 = t31 - j;
                             if (table[t3].x < lim) {
                                 fv = (f32)(t3 + 1);
                                 f1 = sSpectrumBinScale * fv;
-                                fn_8016025C(sp18, &table, lbl_80561820 + (f1 - lbl_80561800 * lbl_805617DC), f1, sSpectrumBinScale, fv);
-                                ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561820, lbl_805617D4);
+                                storeVec2Pair(sp18, &table, lbl_80561820 + (f1 - lbl_80561800 * lbl_805617DC), f1, sSpectrumBinScale, fv);
+                                ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561820, lbl_805617D4);
                                 ret = 1;
                             } else {
                                 fp++;
@@ -1064,7 +1064,7 @@ extern f32 lbl_805617D4;
 }
 
 /* Write the two-float pair (x, y) into the output at +0/+4; the remaining arguments are unused. */
-void fn_8016025C(void *out, void *context, float x, float y, float unusedA, float unusedB) {
+void storeVec2Pair(void *out, void *context, float x, float y, float unusedA, float unusedB) {
     *(f32 *)((u8 *)out + 0) = x;
     *(f32 *)((u8 *)out + 4) = y;
 }
