@@ -60,44 +60,45 @@ extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
     };
     u32 type;
     u8 flag;
+    char *s;
+    s32 i;
     Unk131588 *r;
-    u8 *b;
     u8 t;
+    u8 *b;
 
     r = ((Unk131588 *(*)(void *, u32, u32 *, s32, s32, u8 *))getResourceData)(arg0, 0x56414C54, &type, 0, 0, &flag);
     if (r != NULL) {
         if (type == 0xB) {
             if (flag != 0 && r != NULL) {
-                Unk131588 *self = r;
-                self->vtable = lbl_8032B558;
-                self->elems = (Unk131588Elem *)((char *)self + 0x10);
-                b = (u8 *)self;
+                r->vtable = lbl_8032B558;
+                r->elems = (Unk131588Elem *)((char *)r + 0x10);
+                b = (u8 *)r;
                 t = b[4]; b[4] = b[7]; b[7] = t;
                 t = b[5]; b[5] = b[6]; b[6] = t;
                 t = b[8]; b[8] = b[0xB]; b[0xB] = t;
                 t = b[9]; b[9] = b[0xA]; b[0xA] = t;
-                for (s32 k = 0; k < self->count; k++) {
-                    Unk131588Elem *e = &self->elems[k];
-                    if (e != NULL) fn_80131960(e, self);
-                    self->elems[k].parent = self;
+                for (s32 k = 0; k < r->count; k++) {
+                    Unk131588Elem *e = &r->elems[k];
+                    if (e != NULL) fn_80131960(e, r);
+                    r->elems[k].parent = r;
                 }
-                for (s32 i = 0; i < self->count; i++) {
-                    char *s = self->elems[i].str;
+                for (i = 0; i < r->count; i++) {
+                    s = r->elems[i].str;
                     if (s != NULL && *s != 0) {
                         bool found = false;
-                        for (s32 j = 0; j < self->count; j++) {
-                            char *nm = self->elems[j].name;
+                        for (s32 j = 0; j < r->count; j++) {
+                            char *nm = r->elems[j].name;
                             if (stricmp(s, nm) == 0) {
                                 if (i == j) Abend_Panic(lbl_8032B714, s);
                                 if (found) {
-                                    Abend_Panic(lbl_8032B6E4, ((ElemObj *)&self->elems[i])->getName(), s);
+                                    Abend_Panic(lbl_8032B6E4, ((ElemObj *)&r->elems[i])->getName(), s);
                                 }
                                 found = true;
-                                self->elems[i].link = &self->elems[j];
+                                r->elems[i].link = &r->elems[j];
                             }
                         }
                         if (!found) {
-                            Abend_Panic(lbl_8032B6B8, ((ElemObj *)&self->elems[i])->getName(), s);
+                            Abend_Panic(lbl_8032B6B8, ((ElemObj *)&r->elems[i])->getName(), s);
                         }
                     }
                 }
@@ -1032,7 +1033,7 @@ s32 fn_80132C48(void) { return 0; }
 
 // Returns a pointer (as s32) to the 0x1C-byte record at `index` in the table,
 // or 0 if it is past the end (count at +8, record array at +0xC).
-s32 fn_80132C50(void* table, s32 index) {
+s32 getValueTableRecord(void* table, s32 index) {
     if (index < *(s32*)((char*)table + 8))
         return (s32)(*(char**)((char*)table + 0xC) + index * 0x1C);
     return 0;
