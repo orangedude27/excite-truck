@@ -14,7 +14,7 @@ extern char lbl_8034AA84[];
 extern char lbl_8034AA90[];
 extern char lbl_8055CF00[4];
 void fn_802B9B40(void *);
-void fn_802B9B2C(void *);
+void clearRenderEntryRecord(void *);
 void *destroyRenderEntryRecord(void *, s32);
 void insertRoadObjectIntoGrid(void *, s32, s32, s32);
 float ceilFloat(float);
@@ -384,7 +384,7 @@ void fn_802B9108(short arg0) {
         s32 cap = (gridCount * 6) / 4;
         Node *recs = (Node *)((void *(*)(void *, void *, void *, int, int))constructNewArray)(
             ((void *(*)(int, void *))operatorNewArray)(cap * 0x10 + 0x10, &lbl_8055CEF0),
-            fn_802B9B2C, (void *)destroyRenderEntryRecord, 0x10, cap);
+            clearRenderEntryRecord, (void *)destroyRenderEntryRecord, 0x10, cap);
         mgr->nodes = recs;
         mgr->capacity = cap;
         mgr->used = 0;
@@ -789,7 +789,7 @@ s32 fn_802B9ACC(void *node) { return ((s32 *)node)[2]; }
 
 /* Zeroes the three 32-bit fields of a record; used as the clear callback when
  * allocating the game manager's 0x10-byte records. */
-void fn_802B9B2C(void *record) {
+void clearRenderEntryRecord(void *record) {
     ((int *)record)[0] = 0;
     ((int *)record)[2] = 0;
     ((int *)record)[1] = 0;
