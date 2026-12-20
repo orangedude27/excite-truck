@@ -204,7 +204,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_80246C48(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-void setMusicVolumeScaledBySaved(float volume) {
+/* Set the music volume to `volume` (fade factor) times the volume saved before demo mode; 0.0 silences playback. */ void setMusicVolumeScaledBySaved(float volume) {
     /* Set the music master volume (setMusicVolumeSetting) to volume scaled by the level saved when demo mode began (sSavedMusicVolume); 0.0 silences playback. */
 #define SAVED_DEMO_VOLUME sSavedMusicVolume
     setMusicVolumeSetting(volume * SAVED_DEMO_VOLUME);
