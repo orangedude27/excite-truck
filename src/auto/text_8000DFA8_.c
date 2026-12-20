@@ -1124,7 +1124,7 @@ void drawGradientQuad(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s3
     DrawList_SubmitTriangles(frame.topLeft, 4, frame.indices.idx, 6);
 }
 #pragma pop
-/* Reset the draw list with no texture slot selected (-1) before drawing a quad. */
+/* Reset the draw list with no texture slot selected (-1), then begin drawing a quad. */
 void beginQuadDrawBatch(void) {
     DrawList_ResetAndBeginMode2(-1);
 }
