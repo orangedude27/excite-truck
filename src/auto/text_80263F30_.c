@@ -399,7 +399,7 @@ void syncCreditsObjectTimer(void) {
 #pragma dont_inline off
 
 #pragma scheduling invalid_target
-void initCreditsGateObject(void *obj) {
+/* Initialize a credits/gate object: gate (+0x18) = 0.5, timer (+0x1C) = 1.5, rise (+0x20) = 0.0. */ void initCreditsGateObject(void *obj) {
     extern float lbl_80563BF8;
     extern float lbl_8055C454;
     extern float lbl_80563BF0;
