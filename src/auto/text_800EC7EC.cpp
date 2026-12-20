@@ -1313,7 +1313,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800ECB38(void *self, 
 }
 #pragma pop
 extern "C" void resetSoundArchiveState(void *);
-extern "C" void ResetSoundPlayer(void *soundPlayer) {
+/* Reset a sound player: clear its loaded-archive base pointer at +0x108, then reset the archive state (r3 still carries the player). */ extern "C" void ResetSoundPlayer(void *soundPlayer) {
     /* Detach the loaded sound archive (clear its base pointer at +0x108) and reset player state. */
     *(s32 *)((u8 *)soundPlayer + 0x108) = 0;
     ((void (*)(void))resetSoundArchiveState)();
