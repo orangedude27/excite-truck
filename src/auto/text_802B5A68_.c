@@ -1078,7 +1078,7 @@ void fn_802B6AC0(void) {
     }
 }
 #pragma pop
-__declspec(section ".sdata") extern s32 lbl_8055CEA0;
+__declspec(section ".sdata") extern s32 gDebugBlockScale;
 /* Debug terrain viewer bounds check: 1 when either mapped coordinate lies outside [-0x200, 0x200], 0 when both are inside. */ s32 isDebugCoordOutOfRange(s32 xCoord, s32 yCoord) {
     /* Return 1 if either coordinate lies outside [-0x200, 0x200], else 0. */
     s32 outOfRange = 0;
@@ -1160,9 +1160,9 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
     }
     rounded = (s32) adjusted;
     scale = getDebugViewScale() - 1;
-    height = lbl_8055CEA0 * (*((u32 *) (((u8 *) arg1) + 0x24)));
+    height = gDebugBlockScale * (*((u32 *) (((u8 *) arg1) + 0x24)));
     yBase = ((s16) rounded) & (~scale);
-    width = lbl_8055CEA0 * (*((u32 *) (((u8 *) arg1) + 0x20)));
+    width = gDebugBlockScale * (*((u32 *) (((u8 *) arg1) + 0x20)));
     if (gDebugViewMode == 5)
     {
       f32 temp = lbl_80564C58 * ((f32) cellIndexToDebugCoord2(yBase, 0, height));
@@ -1188,7 +1188,7 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
           u32 blockX;
           u32 blockY;
           s32 pixel;
-          u32 scale = lbl_8055CEA0;
+          u32 scale = gDebugBlockScale;
           blockX = row / scale;
           blockY = column / scale;
           remY = column - (blockY * scale);
@@ -2460,11 +2460,11 @@ void registerDebugCounter(const char *arg0, s32 arg1)
   *((s32 *) ((base + (count * 0x28)) + 0x24)) = 0;
 }
 #pragma small_data on
-extern s32 lbl_8055CEA0;
+extern s32 gDebugBlockScale;
 void fn_802B8C88(void) {
     /* Enable this menu renderer: set the active flag and reset the block scale to 1. */
     #define sRenderEnabled gDebugViewerEnabled
-    #define sBlockScale    lbl_8055CEA0
+    #define sBlockScale    gDebugBlockScale
     sRenderEnabled = 1;
     sBlockScale = 1;
     #undef sRenderEnabled
