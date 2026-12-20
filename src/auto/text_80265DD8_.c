@@ -87,7 +87,7 @@ typedef struct Camera {
     float fov;                    /* 0x0BC: field of view */
     MP_80267EF8 xform0C0;         /* 0x0C0: second transform (placeCameraMode18 builds it from the track) */
     MP_80267EF8 xform0F0;         /* 0x0F0: third transform */
-    float v120[6];                /* 0x120: two points handed to fn_8020655C */
+    float v120[6];                /* 0x120: two points handed to setSoundManagerSlotData */
     unsigned char reset;          /* 0x138: 1 = just (re)set; the next frame takes it whole */
     unsigned char b139;           /* 0x139: second one-shot flag, cleared with reset */
     float f13C;                   /* 0x13C: shake amount, 0.03 * followed truck speed clamped to 1 */
@@ -1155,7 +1155,7 @@ void *fn_802678E4(int index) {
 
 extern void fn_80267EE0(void);
 extern int fn_801C5B68(void *, int);
-extern void requestJumpCamCameraMode(int, int), fn_80268E94(void *, int), fn_8020655C(void *, int);
+extern void requestJumpCamCameraMode(int, int), fn_80268E94(void *, int), setSoundManagerSlotData(void *, int);
 extern void *getRegisteredObject(int);
 extern int isPhysicsReady(void), getJumpCamSlotValue(int, float *);
 extern float getArenaSharedFloat(int), PSVECDotProduct(void *, void *);
@@ -1238,7 +1238,7 @@ void fn_802678E8(void *arg0, int arg1)
   }
   fn_80268E94(p, arg1);
   frame.object = *((int *) (p + 0x20)); frame.matrix = p + 0x58; frame.extra = p + 0x120;
-  fn_8020655C(&frame.object, arg1);
+  setSoundManagerSlotData(&frame.object, arg1);
   if ((*((int *) (p + 0x10))) != 0x11)
   {
     float scale = animLerpFraction;

@@ -1282,7 +1282,7 @@ extern char lbl_80336E88[];
 extern s32 getVehicleSlotIndex(s32);
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32);
 extern void transformPoint(void *, void *, void *);
-extern void fn_8020655C(void *, s32);
+extern void setSoundManagerSlotData(void *, s32);
 extern void Abend_Panic(void *, ...);
 extern struct Unk_80437D88 lbl_80437D88;
 #pragma scheduling invalid_target
@@ -1727,7 +1727,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
     sp20 = var_r29;
     sp24 = temp_r9;
     sp28 = temp_r5_2;
-    fn_8020655C(&sp20, 0);
+    setSoundManagerSlotData(&sp20, 0);
     return 1;
 }
 #pragma pop
