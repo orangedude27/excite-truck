@@ -2076,7 +2076,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
 #pragma cplusplus reset
 typedef void (*Fn_80175228)(void *);
 #pragma cplusplus on
-extern "C" void fn_80175228(void *obj) {
+extern "C" void callObjectVirtualSlot4C(void *obj) {
     /* C-linkage adapter: dispatch virtual slot v4C() at vtable offset 0x4C on a TObj4C object. */
     ((TObj4C *)obj)->v4C();
 }
