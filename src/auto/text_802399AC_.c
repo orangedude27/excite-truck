@@ -1356,7 +1356,7 @@ extern s32 keyRaceMusic[];
 }
 #pragma pop
 
-void fn_8023B574(void *option) {
+void updateSecondaryEraseGroupVisibility(void *option) {
     /* Show or hide UI group 29 depending on this option's status byte at +0x18. */
     if (*(unsigned char *)((char *)option + 0x18) != 0) {
         showActiveWindowGroup(0x1D);
