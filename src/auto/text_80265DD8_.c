@@ -2509,7 +2509,7 @@ void fn_8026A298(int slotIndex) {
 extern void getRealCarRecordCount(void);
 extern int pendingTrackDeltas[];
 /* Queue a forward (+1) track-selection delta for the given player slot. */
-void queueTrackDelta(int slotIndex) {
+/* Queue a forward (+1) track-selection delta for the given player slot. */ void queueTrackDelta(int slotIndex) {
     pendingTrackDeltas[slotIndex] = 1;
 }
 
