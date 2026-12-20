@@ -3434,11 +3434,11 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
 
 extern "C" s32 soundPropertyManager;
 typedef void (*NoopHandler)(s32, s32, s32);
-extern "C" void forwardNotifyToSink(void *unused, s32 value, void *object) {
+/* Forward a notification to the noop sink with the object's resource-getter field (+0x34) and the sound property manager. */ extern "C" void forwardNotifyToSink(void *unused, s32 messageCode, void *object) {
     #define gResourceManager soundPropertyManager
     /* Forward to the empty scratch handler with the object's resource-getter
        field (+0x34) and the global resource manager. */
-    ((NoopHandler)fn_80204014)(value, *(s32 *)((u8 *)object + 0x34), gResourceManager);
+    ((NoopHandler)fn_80204014)(messageCode, *(s32 *)((u8 *)object + 0x34), gResourceManager);
     #undef gResourceManager
 }
 
