@@ -10475,7 +10475,7 @@ extern "C" s32 fn_80229DC0(s32 base) {
 
 extern "C" void fn_8021E1C8(void *, s32, s32);
 /* Delegate to fn_8021E1C8 with value reduced by the object's index span (end - start) plus 3. */
-extern "C" void selectListItemWithOffset(void *self, s32 unused, s32 value) {
+/* Select a list item via fn_8021E1C8 with the value offset by the object's index span (end - start) minus 3. */ extern "C" void selectListItemWithOffset(void *self, s32 unused, s32 value) {
     s32 start = *(s32 *)((u8 *)self + 8);
     s32 end = *(s32 *)((u8 *)self + 0x10);
     fn_8021E1C8(self, unused, value - (end - start) - 3);
