@@ -390,7 +390,7 @@ s32 vfPathCmpTailSFN(const s8* shortName, const s8* pattern) {
     return VFipf_strcmp(shortName, pattern) != 0;
 }
 
-void VFiPFPATH_InitTokenOfPath(struct PF_STR* p_str, s8* path, u32 code_mode) {
+void VFiPFPATH_InitStrPos(struct PF_STR* p_str, s8* path, u32 code_mode) {
     p_str->p_head = path;
     p_str->p_tail = path;
     p_str->code_mode = code_mode;
