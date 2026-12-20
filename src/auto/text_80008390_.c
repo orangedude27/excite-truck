@@ -589,13 +589,13 @@ void fn_80008F98(void)
       }
     }
     updateFrameData();
-    fn_802C8530();
-    fn_802C87B4(0, 0, sScreenWidth, sScreenHeight);
-    fn_801E81B8(1, 0);
-    fn_802C87B4(0, 0, sScreenWidth, sScreenHeight);
+    DrawList_beginFrame();
+    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
+    updateGameFrame(1, 0);
+    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     initDefaultViewMatrix((void *) tmp);
-    fn_802C8638((void *) tmp);
-    fn_802C974C(lbl_805601B8, lbl_805601D4, lbl_805601D8);
+    DrawList_loadMatrix((void *) tmp);
+    setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
     spC = var_f27;
     sp8 = var_f27;
     getPlaybackRangeSeconds(&spC, &sp8);
@@ -626,7 +626,7 @@ void fn_80008F98(void)
         drawUITextf((int) 0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
       }
     }
-    fn_802C855C();
+    DrawList_shutdown();
     updateFrameDeltaTime();
     initPadStates();
     endFrameFlush();
@@ -644,7 +644,7 @@ void fn_80008F98(void)
           var_r26 = 1;
           break;
 
-        case 0x2D:
+        case 0x2C:
 
         case 0x2E:
           break;
@@ -694,7 +694,7 @@ void fn_80008F98(void)
         case 0x113:
           if (isPhysicsReady() != 0)
         {
-          fn_801769EC();
+          Sound_start();
         }
         else
         {
@@ -706,7 +706,7 @@ void fn_80008F98(void)
         case 0x73:
           var_r24 = 1;
           fn_8027888C(0);
-          fn_801769EC();
+          Sound_start();
           break;
 
         case 0x46:
@@ -1105,7 +1105,7 @@ void fn_80009C80(void) {
 
 extern char gSceneActive;
 char isSceneActive(void) {
-    /* Return the scene-active flag byte: 1 while a scene runs, 0 during teardown. */
+    /* The scene-active flag byte: 1 while a scene is running, 0 during teardown. */
     return gSceneActive;
 }
 
