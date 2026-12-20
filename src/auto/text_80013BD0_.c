@@ -1006,7 +1006,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
 #pragma pop
 
 /* No-argument predicate used by the HUD/race UI that always reports true (enabled) in this build. */
-s32 fn_800151D4(void) { return 1; }
+s32 alwaysTrueEnabledQuery(void) { return 1; }
 
 #pragma push
 #pragma cplusplus on
