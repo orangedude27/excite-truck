@@ -2018,12 +2018,12 @@ f32 fn_80011E60(void) {
     return gScreenLayoutBox[3];
 }
 
-f32 getHudScreenCenterX(void) {
-    f32 horizontalCenter;
+/* Horizontal centre of the HUD layout box: (gScreenLayoutBox left + right) * 0.5. */ f32 getHudScreenCenterX(void) {
+    f32 centerX;
     /* Horizontal centre of the whole-screen layout box gScreenLayoutBox, stored as
      * {top, left, right, bottom}: (left + right) * 0.5 (gFloatHalf). */
-    horizontalCenter = gScreenLayoutBox[1] + gScreenLayoutBox[2];
-    return horizontalCenter * gFloatHalf;
+    centerX = gScreenLayoutBox[1] + gScreenLayoutBox[2];
+    return centerX * gFloatHalf;
 }
 
 /* Vertical centre of the whole-screen layout box gScreenLayoutBox, stored as
