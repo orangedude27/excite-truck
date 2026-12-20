@@ -539,7 +539,7 @@ extern "C" void* fn_80157B00(void*, s32, s32);
 extern "C" void* JumpComboTracker_create(void*, s32, s32);
 extern "C" void* fn_80157DA0(void*, s32, s32);
 extern "C" void* SpinTracker_create(void*, s32, s32);
-extern "C" void* fn_80158054(void*, s32, s32, void*);
+extern "C" void* CloseCallTracker_create(void*, s32, s32, void*);
 extern "C" void* fn_8015812C(void*, s32, s32, void*);
 extern "C" void* fn_801582A4(void*, s32, s32, void*);
 extern "C" void* TrackerArray_push(void*, s32*);
@@ -585,7 +585,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&driftTracker);
         tracker = operatorNew(0x2DC, (void*)(allocLabels + 0x58C));
         if (tracker != 0) {
-            tracker = fn_80158054(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
+            tracker = CloseCallTracker_create(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
         }
         closeCallTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&closeCallTracker);
@@ -1163,7 +1163,7 @@ extern "C" char lbl_8032EC98[];
 }
 #pragma push
 #pragma opt_propagation off
-extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
+extern "C" void *CloseCallTracker_create(void *arg0, s32 arg1, s32 arg2, void *arg3)
 {
   struct Tail
   {
@@ -3936,11 +3936,10 @@ extern "C" s32 fn_8015D504(Unk801577F0* arg0, s32 arg1) {
     for (; i < count; i++) {
         s32 value = *(s32*)((u8*)arg0->mData + offset + 0x14);
         if (arg1 < value) goto out;
-        if (value >= 0) {
-            offset += 0x38;
-        } else {
-            goto out;
-        }
+        if (value >= 0) goto cont;
+        goto out;
+cont:
+        offset += 0x38;
     }
     i = 0;
 out:
