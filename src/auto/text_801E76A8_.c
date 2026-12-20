@@ -9,7 +9,7 @@ extern void fn_80128668(void *);
 #pragma small_data off
 extern char lbl_80339B90[];
 typedef struct { void *verts; int vertCount; int vertCapacity; void *idxs; int idxCount; int idxCapacity; } DrawList;
-void fn_801E7828();
+void drawGenericDrawList();
 void addDrawListVertex(void *, int, int, float, float, float, float, float);
 #pragma dont_inline on
 extern void *operatorNewArray(int, void *);
@@ -66,7 +66,7 @@ void addDrawListVertex(void *drawList, int id, int emit, float x, float y, float
     ((short *)list->idxs)[list->idxCount++] = (short)(list->vertCount - 1);
 }
 /* GenericDrawList draw: unpacks the descriptor (vertices, vertexCount, cap, indices, indexCount) and forwards it to the immediate-mode triangle renderer. */
-void fn_801E7828(drawList)
+void drawGenericDrawList(drawList)
     void *drawList;
 {
     int *fields = (int *)drawList;
@@ -107,6 +107,6 @@ void addDrawListVertexThunk(void *buf, int id, int emit, float x, float y, float
 
 /* Tail-call wrapper for GenericDrawList draw. */
 void fn_801E7894(void) {
-    fn_801E7828();
+    drawGenericDrawList();
 }
 
