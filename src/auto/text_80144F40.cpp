@@ -113,7 +113,7 @@ struct NamedItemTable80145FEC {
     void *end; /* == data as built; what releases the item block */
 };
 
-extern "C" f32 lbl_805615F0;
+extern "C" f32 sScreenMirrorY;
 extern "C" f32 sDisplayAspectScale;
 extern "C" s32 matchStringFlags(const char *text, void *table) {
     /* Return the bitwise OR of the flags of every entry in `table` (a
@@ -289,8 +289,8 @@ extern "C" f32 aspectCorrectWidth(s32 flags, f32 value) {
 
 #pragma dont_inline on
 extern "C" f32 gameYToScreenY(f32 inputY) {
-    // Convert a game-space Y to screen space: mirror about 240.0 (lbl_805615F0), then add the current Y translation offset (sScreenOriginY).
-    f32 screenY = lbl_805615F0 - inputY;
+    // Convert a game-space Y to screen space: mirror about 240.0 (sScreenMirrorY), then add the current Y translation offset (sScreenOriginY).
+    f32 screenY = sScreenMirrorY - inputY;
     screenY = screenY + sScreenOriginY;
     return screenY;
 }
@@ -306,7 +306,7 @@ extern "C" f32 legacyTextScreenX(f32 x) {
 
 extern "C" f32 legacyTextScreenY(f32 y) {
     /* Mirrors a layout Y coordinate about the 240-unit screen height, paired with legacyTextScreenX (X + 320), for legacy-version text entries. */
-#define SCREEN_HEIGHT lbl_805615F0
+#define SCREEN_HEIGHT sScreenMirrorY
     return SCREEN_HEIGHT - y;
 #undef SCREEN_HEIGHT
 }
