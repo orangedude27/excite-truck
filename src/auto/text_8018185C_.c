@@ -2760,7 +2760,7 @@ void applyWaveAnimationOffsets(void *object) {
 #undef WAVE_CENTER_Z
 }
 #pragma pop
-extern void fn_801C2BDC(void *, unsigned int *, unsigned int *, unsigned int *);
+extern void extractPolyShapeData(void *, unsigned int *, unsigned int *, unsigned int *);
 void fn_8018A9F0(void *arg0, void *arg1)
 {
   int sp20;
@@ -2801,7 +2801,7 @@ void fn_8018A9F0(void *arg0, void *arg1)
   if ((*((int *) (((char *) arg0) + 0x26C4))) != 0)
   {
     sp28 = 0; sp24 = 0; sp20 = 0;
-    fn_801C2BDC(*((void **) (((char *) arg0) + 0x26C4)), (unsigned int *) (&sp20), (unsigned int *) (&sp28), (unsigned int *) (&sp24));
+    extractPolyShapeData(*((void **) (((char *) arg0) + 0x26C4)), (unsigned int *) (&sp20), (unsigned int *) (&sp28), (unsigned int *) (&sp24));
     var_r6 = 0;
     if ((*((int *) ((*((char **) (((char *) arg0) + 0x26C0))) + 0xA4))) > 0)
     {
@@ -2855,7 +2855,7 @@ void fn_8018A9F0(void *arg0, void *arg1)
   if ((*((int *) (((char *) arg0) + 0x26C8))) != 0)
   {
     sp18 = 0; sp14 = 0; sp1C = 0;
-    fn_801C2BDC(*((void **) (((char *) arg0) + 0x26C8)), (unsigned int *) (&sp14), (unsigned int *) (&sp1C), (unsigned int *) (&sp18));
+    extractPolyShapeData(*((void **) (((char *) arg0) + 0x26C8)), (unsigned int *) (&sp14), (unsigned int *) (&sp1C), (unsigned int *) (&sp18));
     var_r7 = 0;
     if ((*((int *) ((*((char **) (((char *) arg0) + 0x26C0))) + 0xC8))) > 0)
     {

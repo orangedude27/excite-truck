@@ -4944,7 +4944,7 @@ extern f32 lbl_805623AC;
 extern f32 lbl_805623C0;
 extern "C" int fn_80198F64(void *, int, void *, float *, void *, float *, float);
 extern "C" void ImpactEffect_calcHitAndNormal(void*, void*, void*, void*, void*, s32, s32, void* = 0, void* = 0);
-extern "C" void fn_801C2BDC(void*, s32*, f32**, s32*);
+extern "C" void extractPolyShapeData(void*, s32*, f32**, s32*);
 #pragma push
 #pragma processor 750
 extern "C" void fn_801A26FC(void* arg0, void* arg1) {
@@ -5073,7 +5073,7 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
         s32 i;
         f32 z;
         count = 0;
-        fn_801C2BDC(*(void**)((u8*)arg0 + 0x30), &count, &list, &pad);
+        extractPolyShapeData(*(void**)((u8*)arg0 + 0x30), &count, &list, &pad);
         z = s_floatZero;
         for (i = 0; i < count; i++) {
           s32 off = i * 0xC;
