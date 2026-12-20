@@ -243,7 +243,7 @@ extern int freeMorphGroupList(int *);
 extern int freeOmlModelSetList(int *);
 extern void fn_801D9120(float *, float *, int, float);
 #pragma dont_inline on
-void *fn_801D9260(int steps) {
+void *getMorphGroupByIndex(int steps) {
     /* Walk `steps` links down the morph-group list; stop early at the end. */
     void *group = morphGroupList;
     while (group != 0 && --steps >= 0)
@@ -476,7 +476,7 @@ extern "C" void buildModelListFromDtb(void **head, DtbManager801D9394 *manager, 
                     result = item->parse(childName, -1);
                     if (result < 0)
                         break;
-                    value = fn_801D9260(result);
+                    value = getMorphGroupByIndex(result);
                     slot = node->childCount;
                     array = node->children;
                     ++i;
