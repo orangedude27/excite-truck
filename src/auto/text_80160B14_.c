@@ -25,7 +25,7 @@ void fn_80160B14(void) {
 }
 
 /* Store the 2D vector difference out = a - b. */
-void subtractVector2(float *out, float *a, float *b) {
+/* Store the 2D vector difference out = a - b. */ void subtractVector2(float *out, float *a, float *b) {
     float x = a[0] - b[0];
     float y = a[1] - b[1];
     out[0] = x;
