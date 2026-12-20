@@ -407,7 +407,7 @@ void fn_802607EC(void *widget) {
     *(u8 *)((u8 *)widget + 0x1D) = 0;
 }
 
-void fn_802607F8(void *self) {
+void trySetRowCursorAndPadFlag(void *self) {
     /* If this object's active flag at +0x1C is clear, set it along with flag +0x1F. */
     if (*(u8 *)((u8 *)self + 0x1C) == 0) {
         *(u8 *)((u8 *)self + 0x1C) = 1;
