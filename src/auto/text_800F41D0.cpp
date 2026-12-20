@@ -1358,7 +1358,7 @@ extern "C" s32 deleteObjectIfDeleting16(s32 object, s32 shouldDelete) {
     return self;
 }
 
-extern "C" void fn_800F4F04(void *list) {
+extern "C" void linkListInitialize(void *list) {
     // Initialize an empty nw4r ut::LinkList: clear the element count at +0x00,
     // then make the sentinel node's next (+0x04) and prev (+0x08) point at itself.
     s32 *sentinel = (s32 *)((u8 *)list + 4);
