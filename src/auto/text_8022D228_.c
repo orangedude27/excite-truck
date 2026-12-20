@@ -441,7 +441,7 @@ int fn_8022DD88(void *table) {
 int fn_8022DD90(int table, int index) { return table + index * 16; }
 
 /* Return a float gauge's value pointer (the word at +0x18) in *valuePtrOut and write the type code 4 to *typeOut. */
-void fn_8022DD9C(void *gauge, int *valuePtrOut, int *typeOut) {
+void getFloatGaugeValue(void *gauge, int *valuePtrOut, int *typeOut) {
     *valuePtrOut = *(int *)((char *)gauge + 0x18);
     *typeOut = 4;
 }
