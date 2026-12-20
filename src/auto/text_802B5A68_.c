@@ -7,7 +7,7 @@ extern s32 sscanf(const char *, const char *, ...);
 __declspec(section ".sdata") extern const char tagScanfFormat[];
 
 #pragma small_data on
-__declspec(section ".sdata") extern const char lbl_8055CE40[];
+__declspec(section ".sdata") extern const char tagObject[];
 #pragma small_data off
 typedef signed long s32;
 typedef unsigned long u32;
@@ -258,7 +258,7 @@ extern int __cntlzw(unsigned int);
 #pragma dont_inline on
 /* Parse the "object:"-tagged integer from a text line via parseTaggedInt; returns -1 when absent. */
 s32 parseObjectPropertyInt(s32 text) {
-#define TAG_OBJECT lbl_8055CE40
+#define TAG_OBJECT tagObject
     return parseTaggedInt(TAG_OBJECT, text);
 #undef TAG_OBJECT
 }
