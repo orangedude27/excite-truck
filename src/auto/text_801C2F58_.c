@@ -53,6 +53,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define FLOAT_ZERO lbl_80562970 /* 0.0f */
 #define STR_INVALID_TIME lbl_80336F0C /* "Invalid time change!!!" - rejected offset message */
 #define FLOAT_FIVE lbl_805629B4 /* 5.0f: default z of an interlude position */
+typedef void (*MenuActionFn)(void); /* a menu action handler: takes nothing, returns nothing */
 
 /* AI-think interlude command the debug menu builds up; appendAiThinkEntry appends it as an
  * entry of type 5, taking the behaviour from sInterludeMode, the index from
