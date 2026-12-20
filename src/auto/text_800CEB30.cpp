@@ -6494,7 +6494,7 @@ extern "C" void HomeButton_stopRumble(void*);
 extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);
 
-extern "C" void fn_800CAB04(void *, s32);
+extern "C" void homeButtonProcessRemoteInput(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" void GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(f32 *, void *);
@@ -6508,7 +6508,7 @@ extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
-extern "C" void fn_800CAB04(void *arg0, s32 arg1);
+extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1);
 
 #pragma pop
 /* Switch the home button overlay's trigger panes to the view its state asks
@@ -7033,32 +7033,33 @@ extern "C" void fn_800F83C8(void *, void *, u32);
 extern "C" s32 fn_800F6C7C(void *, s32, void *, s32);
 extern "C" s32 LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(void *, s32, void *, s32);
 #pragma push
-#pragma use_lmw_stmw off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_800CEF60(void *object, void *archive, s32 enable) {
  u8 *self=(u8 *)object;
  typedef void (*PanicFn)(const char *, s32, const char *, ...);
- const char *file=(const char *)lbl_8031D840;
  void *p, *stream, *buffer;
  unsigned long size, streamSize;
  p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0xd8);
  if (p) { if (p) { p=__ct__Q36nw4hbm3snd18SoundArchivePlayerFv(p); } *(void **)(self+0x5c0)=p; }
- if(!*(void * volatile *)(self+0x5c0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)((const char *)lbl_8031D840,0xe62,file+0xe14);
+ if(!*(void * volatile *)(self+0x5c0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe62,"NW4HBM:Failed assertion mpSoundArchivePlayer");
  size=GetRequiredMemSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(*(void **)(self+0x5c0),archive);
  streamSize=GetRequiredStrmBufferSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(*(void **)(self+0x5c0),archive);
  stream=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,streamSize);
  buffer=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,size);
- if(!Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(*(void **)(self+0x5c0),archive,buffer,size,stream,streamSize)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)((const char *)lbl_8031D840,0xe74,file+0xd2c);
+ if(!Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(*(void **)(self+0x5c0),archive,buffer,size,stream,streamSize)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe74,"NW4HBM:Failed assertion b");
  p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,4);
  if (p) { if (p) { *(u32 *)p=0; } *(void **)(self+0x5d4)=p; }
- if(!*(void * volatile *)(self+0x5d4)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)((const char *)lbl_8031D840,0xe7b,file+0xe44);
+ if(!*(void * volatile *)(self+0x5d4)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe7b,"NW4HBM:Failed assertion mpSoundHandle");
  if(enable) {
   p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0x2c);
   if (p) { if (p) { p=__ct__Q36nw4hbm3snd9SoundHeapFv(p); } *(void **)(self+0x5d0)=p; }
-  if(!*(void * volatile *)(self+0x5d0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)((const char *)lbl_8031D840,0xe84,file+0xe6c);
+  if(!*(void * volatile *)(self+0x5d0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe84,"NW4HBM:Failed assertion mpSoundHeap");
   p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0x60000);
   fn_800F83C8(*(void **)(self+0x5d0),p,0x60000);
-  if(!*(u32 *)(*(u8 **)(self+0x5d0)+0x1c)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)((const char *)lbl_8031D840,0xe8b,file+0xe90);
-  if(!fn_800F6C7C(*(void **)(self+0x5c0),0,*(void **)(self+0x5d0),0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)((const char *)lbl_8031D840,0xe8e,file+0xd2c);
+  if(!*(u32 *)(*(u8 **)(self+0x5d0)+0x1c)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe8b,"NW4HBM:Failed assertion mpSoundHeap->IsValid()");
+  if(!LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(*(void **)(self+0x5c0),0,*(void **)(self+0x5d0),0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe8e,"NW4HBM:Failed assertion b");
  } else *(void **)(self+0x5d0)=0;
 }
 #pragma pop

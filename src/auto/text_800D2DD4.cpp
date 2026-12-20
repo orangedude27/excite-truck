@@ -5228,7 +5228,7 @@ extern "C" void HomeButton_stopRumble(void*);
 extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);
 
-extern "C" void fn_800CAB04(void *, s32);
+extern "C" void homeButtonProcessRemoteInput(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" s32 lbl_80559718, lbl_80559724, lbl_80559730;
@@ -5241,7 +5241,7 @@ extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_800CAB04(void *arg0, s32 arg1);
+extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1);
 
 #pragma pop
 /* Switch the home button overlay's trigger panes to the view its state asks

@@ -3978,7 +3978,7 @@ extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
     u16 bits = *(u16 *)arg0;
     u32 offset = arg1 << 1;
     u8 shift = *((u8 *)arg0 + 0x20);
-    u32 indexValue = (offset >> shift) + *(u32 *)((u8 *)arg0 + 0x28);
+    u32 indexValue = *(u32 *)((u8 *)arg0 + 0x28) + (offset >> shift);
     u32 sectorValue = offset & (bits - 1);
     __sthbrx(arg2, &sp8, 0);
     u16 index = indexValue;
@@ -8780,7 +8780,7 @@ extern "C" void HomeButton_stopRumble(void*);
 extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);
 
-extern "C" void fn_800CAB04(void *, s32);
+extern "C" void homeButtonProcessRemoteInput(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" void GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(f32 *, void *);
@@ -8794,7 +8794,7 @@ extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
-extern "C" void fn_800CAB04(void *arg0, s32 arg1);
+extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1);
 
 #pragma pop
 /* Switch the home button overlay's trigger panes to the view its state asks

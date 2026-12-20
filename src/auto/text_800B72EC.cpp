@@ -3965,14 +3965,13 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
         return -0x14;
     }
     sectors = *(u32 *)(found + 0x54) >> 9;
-    groups = sectors / 255;
     *(u8 *)(out + 7) = 0x3F;
     *(u32 *)(out + 0xC) = 0;
     *(u8 *)(out + 6) = 0xFF;
     *(u32 *)(out + 0x10) = 0;
     *(u32 *)out = sectors;
     *(u16 *)(out + 8) = 0x200;
-    *(u16 *)(out + 4) = (groups / 63) >> 9;
+    *(u16 *)(out + 4) = ((sectors / 255) / 63) >> 9;
     pfkReleaseSemaphore(sNandSlotLock);
     return 0;
 }
@@ -5890,7 +5889,7 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
 extern "C" s16 fn_800BDD7C(s32 arg0, s32 arg1, s32 *arg2) {
     u32 value = ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 0xC, arg2);
     while ((value & 0xFFFFU) != 0xFFFU) {
-        value = (value * 2) & 0xFFFEU;
+        value = (value << 1) & 0xFFFEU;
         value |= ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 1, arg2);
         if (*arg2 > 0x3FFF)
             return 0;
@@ -8133,20 +8132,22 @@ extern "C" void applyNineTapFIRFilter(void *arg0, s32 *out) {
 #pragma use_lmw_stmw on
 #pragma scheduling 750
 extern "C" void fn_800C1E88(const s32 *a, const s32 *b, s32 *out) {
+    s32 b5, b4;
+    s64 p;
+    s32 i;
     s32 a0 = a[0];
     s32 a1 = a[1];
     s32 a2 = a[2];
     s32 a3 = a[3];
-    s32 i;
     for (i = 0; i < 4; i++) {
         s32 b3 = b[3];
         s32 b0 = b[0];
         s32 b2 = b[2];
         s32 b1 = b[1];
-        s32 b5 = b[5];
-        s32 b4 = b[4];
+        b5 = b[5];
+        b4 = b[4];
         b += 6;
-        s64 p = 0;
+        p = 0;
         p += (s64)a0 * b0;
         p += (s64)a1 * b1;
         p += (s64)a2 * b2;
@@ -12246,7 +12247,7 @@ extern "C" void HomeButton_stopRumble(void*);
 extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);
 
-extern "C" void fn_800CAB04(void *, s32);
+extern "C" void homeButtonProcessRemoteInput(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" void GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(f32 *, void *);
@@ -12260,7 +12261,7 @@ extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
-extern "C" void fn_800CAB04(void *arg0, s32 arg1);
+extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1);
 
 #pragma pop
 /* Switch the home button overlay's trigger panes to the view its state asks

@@ -5019,18 +5019,19 @@ extern "C" void* __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *accessor) {
 }
 extern "C" const char sArcResourceAccessorFile[];
 #pragma push
-#pragma opt_common_subs off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2) {
-    const char *file = sArcResourceAccessorFile;
     void *handle = arg1;
     const char *name = arg2;
     void *self = arg0;
     if (*(s32 *)((u8 *)self + 0x20) != 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0xDC, file + 0x7C);
+        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDC, "NW4HBM:Already attached");
     if (handle == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0xDD, file + 0xA4);
+        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDD, "NW4HBM:Pointer must not be NULL (archiveStart)");
     if (name == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0xDE, file + 0xD8);
+        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDE, "NW4HBM:Pointer must not be NULL (resourceRootDirectory)");
     if (ARCInitHandle(handle, (ARCHandle *)((u8 *)self + 4)) == 0)
         return 0;
     *(void **)((u8 *)self + 0x20) = handle;
@@ -5475,7 +5476,7 @@ extern "C" void HomeButton_stopRumble(void*);
 extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);
 
-extern "C" void fn_800CAB04(void *, s32);
+extern "C" void homeButtonProcessRemoteInput(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" s32 lbl_80559718, lbl_80559724, lbl_80559730;
@@ -5488,7 +5489,7 @@ extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_800CAB04(void *arg0, s32 arg1);
+extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1);
 
 #pragma pop
 /* Switch the home button overlay's trigger panes to the view its state asks

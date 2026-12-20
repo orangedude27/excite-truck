@@ -5236,7 +5236,7 @@ extern "C" void wpadStopFastSync(void);
     (*(void (*)(s32, s32))eventHandler)(event, value);
 }
 
-extern "C" void fn_800CAB04(void *, s32);
+extern "C" void homeButtonProcessRemoteInput(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" void GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(f32 *, void *);
@@ -5369,7 +5369,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 if (*(s32 *)(self + 0x78) > 0x64) {
                     ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(s + 0x254), info);
                 }
-                fn_800CAB04(self, i);
+                homeButtonProcessRemoteInput(self, i);
                 if (*(s32 *)(SYS + 0x20) == 0) {
                     void *lay = ((void *(*)(void *))fn_800D1558)(*(void **)(s + 0x254));
                     GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(rect, *(void **)(self + 0x1E0));
@@ -5428,7 +5428,7 @@ extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
-extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
+extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1) {
     class VirtualHandler {
     public:
         virtual ~VirtualHandler();
