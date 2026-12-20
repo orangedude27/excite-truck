@@ -750,7 +750,7 @@ void submitDeitySlotByIndex(void *owner, int slotIndex) {
 
 /* Callback adapter: ignores the context pointer and forwards (item index, payload)
  * to Deity_submitItemRequest, which builds and submits a request for that item. */
-void submitItemRequestCallback(void *ctx, int itemIndex, int payload) {
+/* Callback adapter: ignores the context pointer and forwards (item index, payload) to Deity_submitItemRequest. */ void submitItemRequestCallback(void *ctx, int itemIndex, int payload) {
     extern void Deity_submitItemRequest(int, int);
     Deity_submitItemRequest(itemIndex, payload);
 }
