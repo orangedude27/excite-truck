@@ -10152,7 +10152,7 @@ extern "C" void fn_802298FC(void) {
 }
 
 /* Invokes the object's virtual Call callback with both arguments zeroed. */
-extern "C" void fn_80229900(void *self) {
+extern "C" void notifyWidgetWithZeroArgs(void *self) {
     ((Fn80229900VTable *)self)->Call(0, 0);
 }
 
