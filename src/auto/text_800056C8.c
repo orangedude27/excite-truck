@@ -4,7 +4,7 @@ extern void *getSceneState(void);
 extern s32 sendUiEventToArenaMaster(s32, s32);
 extern s32 getActivePhysicsCommandFlags(void);
 extern s32 isPlayerOutOfRace(s32);
-extern s32 fn_80005678(void);
+extern s32 isClosureOverlayDone(void);
 extern s32 isRaceNotGreen(void);
 
 extern u8 lbl_802FB5F0[];
@@ -239,7 +239,7 @@ extern "C" void selectPlayerHudOverlays(void) {
         setAllPlayerHudOverlays((s32)OVERLAY_MGR->intro);
         return;
     }
-    if (fn_80005678() != 0) { /* ClosureOverlay->isDone() */
+    if (isClosureOverlayDone() != 0) { /* ClosureOverlay->isDone() */
         if (OVERLAY_MGR->postRace != 0 &&
             ((Overlay *)OVERLAY_MGR->postRace)->isDone() == 0) {
             setAllPlayerHudOverlays((s32)OVERLAY_MGR->postRace);

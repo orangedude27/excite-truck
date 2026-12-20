@@ -139,7 +139,7 @@ s32 allPlayersPassGate(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80005678(void) {
+extern "C" void isClosureOverlayDone(void) {
     /* Tail-call slot 0x38 of the vtable of the interface object held at +0x58 of the global lbl_8034EEB8. */
     struct TargetIface {
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
