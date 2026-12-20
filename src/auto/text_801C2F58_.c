@@ -2050,7 +2050,7 @@ void fn_801C7770(void) {
     *(s8*)&sSampleOverlapFlag = !sSampleOverlapFlag;
 }
 
-void fn_801C7784(void) {
+void toggleDebugTimeline(void) {
     /* Toggle the debug-timeline boolean flag sDebugTimelineFlag via its menu callback. */
     *(s8*)&sDebugTimelineFlag = !sDebugTimelineFlag;
 }
@@ -2823,7 +2823,7 @@ void fn_801C855C(void)
   items[2].flags = (s32) (&sSampleOverlapFlag);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
   items[3].name = (void *) (base + 0x784);
-  items[3].callback = (void *) fn_801C7784;
+  items[3].callback = (void *) toggleDebugTimeline;
   items[3].id = 0x4;
   items[3].flags = (s32) (&sDebugTimelineFlag);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
