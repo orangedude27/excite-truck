@@ -2953,7 +2953,7 @@ extern "C" s32 fn_80142D34(void);
 extern "C" s32 ringBufPeek(RingBuf8013D2C4 *, s32);
 extern "C" void startTimer(void *);
 extern "C" s32 isTimerRunning(void *);
-extern "C" u8 *fn_801421C0(u8 *);
+extern "C" u8 *getCurrentZoneEntry(u8 *);
 extern "C" void fn_801421C84(void *, s32);
 extern "C" f32 floatMax(f32, f32);
 extern "C" f32 floatMin(f32, f32);
@@ -3076,7 +3076,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 fn_80142650(e);
                                 fn_801421D8(self, e);
                                 if (*(s32 *)(e + 0xE8) == *(s32 *)(cfg + 4)) {
-                                    s32 base = *(s32 *)(fn_801421C0(self) + 4);
+                                    s32 base = *(s32 *)(getCurrentZoneEntry(self) + 4);
                                     void *cur = *(void **)(e + 0x104);
                                     s32 n = (s32)((u8 *)cur - (u8 *)base) / 36;
                                     flag = advanceToNextZone(self) == 0;
@@ -3094,7 +3094,7 @@ extern "C" void fn_80141574(char *arg0) {
                                     *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                     fn_80142B60((void *)*(s32 *)(self + 0x270));
                                 }
-                                f32 f2 = *(f32 *)(fn_801421C0(self) + 8);
+                                f32 f2 = *(f32 *)(getCurrentZoneEntry(self) + 8);
                                 f32 f28 = *(f32 *)(cfg + 0x28) * f2;
                                 *(f32 *)(e + 0x108) = *(f32 *)(e + 0x108) + f28;
                                 if (isTimerRunning(self + 0x7C) != 0)
@@ -3467,7 +3467,7 @@ extern "C" void fn_80142104(void *zone) {
 #pragma dont_inline off
 /* Return a pointer to the current 0x14-byte entry in the active group's table,
  * selected by the manager's current index (see advanceToNextZone for advancing it). */
-extern "C" u8 *fn_801421C0(u8 *state) {
+extern "C" u8 *getCurrentZoneEntry(u8 *state) {
     s32 index = *(s32 *)(state + 0x68);
     u8 *group = *(u8 **)(state + 0x64);
     return *(u8 **)(group + 4) + index * 0x14;
@@ -3506,7 +3506,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     } else {
         n = 0;
     }
-    row = fn_801421C0(a);
+    row = getCurrentZoneEntry(a);
     {
         f32 scale = *(f32 *)(lbl_8042FB3C + 0x1C);
         f32 first = (f32)*(s32 *)(row + 0x10);
@@ -3523,8 +3523,8 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     if (n == m) *(s32 *)b = 3;
     else if (0 < n) *(s32 *)b = 2;
     else *(s32 *)b = 1;
-    *(s32 *)(b + 0x5C) = *(s32 *)(fn_801421C0(a) + 0x10);
-    *(s32 *)(b + (s32)0x48) = *(s32 *)(fn_801421C0(a) + 0xC);
+    *(s32 *)(b + 0x5C) = *(s32 *)(getCurrentZoneEntry(a) + 0x10);
+    *(s32 *)(b + (s32)0x48) = *(s32 *)(getCurrentZoneEntry(a) + 0xC);
     *(s32 *)(b + 0x4C) = 1;
     if (*(s32 *)(b + 0x100) == *(s32 *)(lbl_8042FB3C + 4))
         *(s32 *)(b + 0x58) = (*(s32 *)(a + 0x68) + 1) * *(s32 *)(lbl_8042FB3C + 0x2C);
@@ -3561,7 +3561,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     *(f32 *)(b + 0xCC) = getGameElapsedSeconds(b + 0xC8);
     *(s32 *)(b + 0x10C) += *(s32 *)(b + 0x80);
     *(f32 *)(b + 0x9C) = getGameElapsedSeconds(b + 0x98);
-    row = fn_801421C0(a);
+    row = getCurrentZoneEntry(a);
     if (lbl_8055E1BC) {
         f32 x = *(f32 *)(b + 0x94);
         f32 f = x + *(f32 *)(row + 8) / lbl_8056149C;
