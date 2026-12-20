@@ -888,7 +888,7 @@ check_flags:
 }
 extern char sSceneChangePending;
 void completeSceneChangeFade(void) {
-    /* Fade-out completion callback: flag that the pending scene change can run. */
+    /* Scene-change fade-out done callback: raise the pending flag the physics state machine checks to run setRacePhase(3). */
     sSceneChangePending = 1;
 }
 
