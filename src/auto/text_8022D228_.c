@@ -180,7 +180,7 @@ void uiTableClear(UITable *table) {
 #pragma push
 #pragma dont_inline on
 /* Returns a pointer to the text buffer cell at (row, column) of a UITable. */
-char *UITable_GetCell(void *table, int row, int column) {
+/* Returns the text buffer cell at (row, column) of a UITable. */ char *UITable_GetCell(void *table, int row, int column) {
     return ((UITable *)table)->text +
            row * ((UITable *)table)->rowSize +
            ((UITable *)table)->columnStarts[column];
