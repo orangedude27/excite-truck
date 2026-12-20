@@ -78,115 +78,68 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801AFD70(void *this_,
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
-void fn_801AFDCC(void *arg0, void *arg1)
-{
-  struct Object
-  {
-    void *vtable;
-    void *owner;
-    s32 field8;
-    void *fieldC;
-    f32 field10;
-    f32 field14;
-    s32 field18;
-    s32 field1C;
-    s32 field20;
-    f32 field24;
-    f32 field28;
-    f32 field2C;
-    f32 field30;
-    f32 field34;
-    f32 field38;
-    f32 field3C;
-    f32 field40;
-    f32 field44;
-    f32 field48;
-    u8 field4C;
-    u8 pad4D[3];
-    f32 field50;
-  };
-  volatile f32 stack1C;
-  volatile f32 stack18;
-  volatile f32 stack14;
-  volatile f32 stack10;
-  volatile f32 stackC;
-  volatile f32 stack8;
-  f32 temp_f31;
-  f32 temp_f30;
-  f32 temp_f29;
-  f32 temp_f0;
-  f32 temp_f2;
-  f32 temp_f3;
-  f32 temp_f4;
-  f32 temp_f5;
-  f32 zero;
-  struct Object *allocated;
-  initPhobBody();
-  temp_f2 = *((volatile f32 *) (&lbl_80562580));
-  temp_f0 = *((volatile f32 *) (((u8 *) arg1) + 0x1C));
-  zero = *((volatile f32 *) (&lbl_80562578));
-  temp_f0 = temp_f2 * temp_f0;
-  temp_f3 = lbl_8056257C;
-  temp_f4 = *((volatile f32 *) (((u8 *) arg1) + 0x20));
-  temp_f2 = *((volatile f32 *) (((u8 *) arg1) + 0x18));
-  temp_f5 = temp_f0 / temp_f3;
-  temp_f29 = *((volatile f32 *) (((u8 *) arg1) + 0x24));
-  temp_f0 = *((volatile f32 *) (&lbl_80562584));
-  stack14 = zero;
-  stack18 = zero;
-  stack1C = zero;
-  stack8 = zero;
-  stackC = temp_f0;
-  stack10 = zero;
-  temp_f4 = temp_f4 * temp_f4;
-  temp_f31 = temp_f3 * temp_f2;
-  temp_f30 = temp_f5 * temp_f4;
-  *((f32 *) (((u8 *) arg0) + 0x60)) = zero;
-  *((f32 *) (((u8 *) arg0) + 0x64)) = temp_f0;
-  *((f32 *) (((u8 *) arg0) + 0x68)) = zero;
-  ((void (*)(void *, f32, f32, f32, f32, f32)) updateNodeTransform)(arg0, zero, temp_f2, temp_f3, temp_f4, temp_f5);
-  allocated = (struct Object *) fn_801284F8(0x54, lbl_803359F0);
-  if (allocated != NULL)
-  {
-    f32 v2;
-    f32 v1;
-    f32 v0;
-    v1 = stack18;
-    v0 = stack14;
-    allocated->fieldC = ((u8 *) arg0) + 0x3C;
-    v2 = stack1C;
-    allocated->owner = arg0;
-    allocated->field8 = 0;
-    allocated->field18 = 0x53504852;
-    allocated->field10 = temp_f30;
-    allocated->field14 = temp_f29;
-    allocated->field20 = 0x64;
-    allocated->field1C = 0;
-    allocated->vtable = sSphrShapeVtable;
-    allocated->field24 = temp_f31;
-    allocated->field34 = 0.0f;
-    allocated->field38 = 0.0f;
-    allocated->field3C = 0.0f;
-    allocated->field40 = 0.0f;
-    allocated->field44 = 0.0f;
-    allocated->field48 = 0.0f;
-    allocated->field4C = 0;
-    allocated->field50 = 0.0f;
-    allocated->field28 = v0;
-    allocated->field2C = v1;
-    allocated->field30 = v2;
-    if (arg0 != NULL)
-    {
-      addOffsetVector(arg0, &allocated->field28);
-      appendMeasuredChild(arg0, allocated);
-      temp_f0 = *((volatile f32 *) (&lbl_80562578));
-      *((u8 *) (((u8 *) arg0) + 0x1E8)) = 1;
-      *((f32 *) (((u8 *) arg0) + 0x1EC)) = temp_f0;
-      ((void **) sEffectObjects)[(*((s32 *) ((void *) (&sEffectCount))))++] = arg0;
+void fn_801AFDCC(void *body, void *params) {
+    char *a = (char *)body;
+    char *b = (char *)params;
+    float v[3];
+    float pos[3];
+    float f31, f30, f29, f5, sq;
+    char *obj;
+    float temp;
+    initPhobBody();
+    sq = *(float *)(b + 0x20) * *(float *)(b + 0x20);
+    f31 = 0.0254f * *(float *)(b + 0x18);
+    f29 = *(float *)(b + 0x24);
+    temp = 4.45f * *(float *)(b + 0x1C) / 0.0254f;
+    f5 = temp;
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 0.0f;
+    pos[0] = 0.0f;
+    pos[1] = -200.0f;
+    pos[2] = 0.0f;
+    f30 = f5 * sq;
+    *(float *)(a + 0x60) = pos[0];
+    *(float *)(a + 0x64) = pos[1];
+    *(float *)(a + 0x68) = pos[2];
+    ((void (*)(void *))updateNodeTransform)(body);
+    obj = (char *)operatorNew(0x54, lbl_803359F0);
+    if (obj != 0) {
+        float vz = v[2];
+        float vy = v[1];
+        float vx = v[0];
+        *(void **)(obj + 0xC) = a + 0x3C;
+        *(void **)(obj + 4) = body;
+        *(int *)(obj + 8) = 0;
+        *(int *)(obj + 0x18) = 0x53504852;
+        *(float *)(obj + 0x10) = f30;
+        *(float *)(obj + 0x14) = f29;
+        *(int *)(obj + 0x20) = 0x64;
+        *(int *)(obj + 0x1C) = 0;
+        *(void **)obj = sSphrShapeVtable;
+        *(float *)(obj + 0x24) = f31;
+        *(float *)(obj + 0x34) = 0.0f;
+        *(float *)(obj + 0x38) = 0.0f;
+        *(float *)(obj + 0x3C) = 0.0f;
+        *(float *)(obj + 0x40) = 0.0f;
+        *(float *)(obj + 0x44) = 0.0f;
+        *(float *)(obj + 0x48) = 0.0f;
+        *(char *)(obj + 0x4C) = 0;
+        *(float *)(obj + 0x50) = 0.0f;
+        *(float *)(obj + 0x28) = vx;
+        *(float *)(obj + 0x2C) = vy;
+        *(float *)(obj + 0x30) = vz;
+        if (body != 0) {
+            addOffsetVector(body, obj + 0x28);
+            appendMeasuredChild(body, obj);
+            *(char *)(a + 0x1E8) = 1;
+            *(float *)(a + 0x1EC) = 0.0f;
+            sEffectObjects[(*(int *)&sEffectCount)++] = body;
+        }
     }
-  }
 }
 
+#pragma scheduling 603
 #pragma processor gekko
 void fn_801AFF64(void *arg0, int arg1) {
     struct WordPair { unsigned int a, b; };
