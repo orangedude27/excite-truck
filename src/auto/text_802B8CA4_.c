@@ -35,7 +35,7 @@ extern void destroyRenderEntryCache(void);
 extern void __register_global_object(void *, void *, void *, void *, void *, void *, void *, void *, float, float, float);
 __declspec(section ".sdata") extern unsigned char sRenderDtorNode[];
 __declspec(section ".sdata") extern int sRenderStateWord0;
-__declspec(section ".sdata") extern int lbl_8055F9FC;
+__declspec(section ".sdata") extern int sRenderStateWord1;
 extern unsigned char lbl_804BE7B8[];
 __declspec(section ".sdata") extern float sRefSeconds[];
 __declspec(section ".sdata") extern float gBrushRefreshWindow[];
@@ -56,7 +56,7 @@ void initRenderGlobals(void) {
     sRenderState.unk8 = 0;
     sRenderState.unkC = 0;
     sRenderState.unk10 = 0;
-    lbl_8055F9FC = 0x7f000000;
+    sRenderStateWord1 = 0x7f000000;
     sRefSeconds[0] = -100.0f;
     sRefSeconds[1] = 2.0f;
     gBrushRefreshWindow[0] = -100.0f;
