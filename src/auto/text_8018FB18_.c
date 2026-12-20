@@ -1762,7 +1762,7 @@ extern "C" void *memset(void *, int, u32);
 #pragma cplusplus on
 /* Thunk: dispatch virtual method f26 on the child object referenced at +4 of
  * holder. The two leading CodeWarrior vtable slots put f26 at byte offset 0x70. */
-extern "C" void fn_80191688(void *holder) {
+extern "C" void invokeChildVirtual70(void *holder) {
     class Inner {
     public:
         virtual void f0();
