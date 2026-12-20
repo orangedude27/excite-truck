@@ -678,41 +678,52 @@ extern void GXSetAlphaCompare(int, int, int, int, int);
 #pragma push
 #pragma use_lmw_stmw off
 void fn_802DE788(void) {
-    GXDescCopy desc;
-    GXMatrix4Copy fmt, proj;
-    GXMatrix3Copy mtx;
-    GXDescCopy *pd = (GXDescCopy *)lbl_802FAD58;
-    GXMatrix4Copy *pf = (GXMatrix4Copy *)((char *)lbl_802FAD58 + 0x20);
-    GXMatrix4Copy *pp = (GXMatrix4Copy *)((char *)lbl_802FAD58 + 0x60);
-    GXMatrix3Copy *pm = (GXMatrix3Copy *)((char *)lbl_802FAD58 + 0xA0);
-    desc.words[0] = pd->words[0];
-    desc.words[1] = pd->words[1]; desc.words[2] = pd->words[2]; desc.words[3] = pd->words[3];
-    desc.words[4] = pd->words[4]; desc.words[5] = pd->words[5]; desc.words[6] = pd->words[6]; desc.words[7] = pd->words[7];
-    GXClearVtxDesc();
-    GXSetVtxDescv(&desc);
-    fmt.words[0] = ((GXMatrix4Copy *)lbl_802FAD58)->words[0];
-    fmt.words[1] = pf->words[1]; fmt.words[2] = pf->words[2]; fmt.words[3] = pf->words[3];
-    fmt.words[4] = pf->words[4]; fmt.words[5] = pf->words[5]; fmt.words[6] = pf->words[6]; fmt.words[7] = pf->words[7];
-    fmt.words[8] = pf->words[8]; fmt.words[9] = pf->words[9]; fmt.words[10] = pf->words[10]; fmt.words[11] = pf->words[11];
-    fmt.words[12] = pf->words[12]; fmt.words[13] = pf->words[13]; fmt.words[14] = pf->words[14]; fmt.words[15] = pf->words[15];
-    GXSetVtxAttrFmtv(0,&fmt);
-    GXSetViewport(lbl_80565090,lbl_80565090,
-        (float)gEfbWidth,(float)gEfbHeight,lbl_80565090,lbl_8056508C);
-    proj.words[0] = ((GXMatrix4Copy *)((char *)lbl_802FAD58 + 0x60))->words[0];
-    proj.words[1] = pp->words[1]; proj.words[2] = pp->words[2]; proj.words[3] = pp->words[3];
-    proj.words[4] = pp->words[4]; proj.words[5] = pp->words[5]; proj.words[6] = pp->words[6]; proj.words[7] = pp->words[7];
-    proj.words[8] = pp->words[8]; proj.words[9] = pp->words[9]; proj.words[10] = pp->words[10]; proj.words[11] = pp->words[11];
-    proj.words[12] = pp->words[12]; proj.words[13] = pp->words[13]; proj.words[14] = pp->words[14]; proj.words[15] = pp->words[15];
-    GXSetProjection(&proj,1);
-    mtx.words[0] = ((GXMatrix3Copy *)((char *)lbl_802FAD58 + 0xA0))->words[0];
-    mtx.words[1] = pm->words[1]; mtx.words[2] = pm->words[2]; mtx.words[3] = pm->words[3];
-    mtx.words[4] = pm->words[4]; mtx.words[5] = pm->words[5]; mtx.words[6] = pm->words[6]; mtx.words[7] = pm->words[7];
-    mtx.words[8] = pm->words[8]; mtx.words[9] = pm->words[9]; mtx.words[10] = pm->words[10]; mtx.words[11] = pm->words[11];
-    GXLoadPosMtxImm(&mtx,0);
-    GXSetCurrentMtx(0); GXSetNumChans(1);
-    GXSetChanCtrl(4,0,1,1,0,0,2); GXSetChanCtrl(5,0,1,1,0,0,2);
+    {
+        unsigned int desc[8] = {
+            9, 2,
+            13, 2,
+            11, 2,
+            255, 0
+        };
+        GXClearVtxDesc();
+        GXSetVtxDescv(desc);
+    }
+    {
+        unsigned int fmt[16] = {
+            9, 1, 4, 0,
+            13, 1, 4, 0,
+            11, 1, 5, 0,
+            255, 0, 0, 0
+        };
+        GXSetVtxAttrFmtv(0, fmt);
+    }
+    GXSetViewport(lbl_80565090, lbl_80565090,
+        (float)gEfbWidth, (float)gEfbHeight, lbl_80565090, lbl_8056508C);
+    {
+        float proj[4][4] = {
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, -0.5f },
+            { 0.0f, 0.0f, 0.0f, 1.0f }
+        };
+        GXSetProjection(proj, 1);
+    }
+    {
+        float mtx[3][4] = {
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f }
+        };
+        GXLoadPosMtxImm(mtx, 0);
+    }
+    GXSetCurrentMtx(0);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(5, 0, 1, 1, 0, 0, 2);
     GXSetupSingleTextureTevPipeline();
-    GXSetColorUpdate(1); GXSetZMode(0,7,0); GXSetAlphaCompare(4,0,0,7,255);
+    GXSetColorUpdate(1);
+    GXSetZMode(0, 7, 0);
+    GXSetAlphaCompare(4, 0, 0, 7, 255);
 }
 #pragma pop
 void GXResetTevSwapModeAndBlend(void); /* video.c: GXSetTevSwapMode(0,0,0) + apply pending blend mode */
