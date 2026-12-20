@@ -8,7 +8,7 @@ void fn_8013605C(void *);
 void fn_80135F64(int, s32, s32, s32, s32);
 extern float sCurrentGameTime;
 extern float lbl_8056133C;
-void fn_80136714(void *);
+void setPathRightPerpendicular(void *);
 extern float lbl_80561320;
 extern float lbl_80561324;
 #define FLOAT_ZERO lbl_80561320 /* 0.0f */
@@ -681,7 +681,7 @@ void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   s32 offset;
   s32 i;
   initPathFollower((void *) arg0, arg1, arg2, arg4);
-  fn_80136714((void *) arg0);
+  setPathRightPerpendicular((void *) arg0);
   if ((arg3 != 0) && ((*((s32 *) (((char *) arg0) + 0x50))) != 0))
   {
     float a = sCurrentGameTime;
@@ -856,7 +856,7 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
     }
   }
   *((char **) (self + 0x5C)) = *((char **) (self + 4));
-  fn_80136714(arg0);
+  setPathRightPerpendicular(arg0);
   {
     old48 = *((float *) (self + 0x48));
     old40 = *((float *) (self + 0x40));
@@ -999,8 +999,8 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
   register s32 unk34;
   register s32 offset;
   register void *data;
-  register s32 count;
   register s32 pos;
+  register s32 count;
   register s32 same;
   s32 i;
   s32 j;
@@ -1053,7 +1053,7 @@ s32 vecPointsBackwardsAlongPath(Unk_80135278 *follower, WorldVec *vec, float bac
 
 /* Compute the right-hand perpendicular of the 2D direction stored at +0x10/+0x14
  * and save it at +0x38/+0x3c: (x, y) becomes (y, -x). */
-void fn_80136714(void *obj) {
+void setPathRightPerpendicular(void *obj) {
     float x = *(float *)((char *)obj + 0x10);
     float y = *(float *)((char *)obj + 0x14);
     *(float *)((char *)obj + 0x38) = y;
