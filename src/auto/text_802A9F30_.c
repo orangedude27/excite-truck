@@ -105,7 +105,7 @@ s32 fn_802A9F30(void *arg0)
   }
 }
 
-s32 fn_802A9F90(s32 *args) {
+s32 activateTrailEventHandler(s32 *args) {
     extern int gCarEffectEntries;
     /* Mark the trail-state record for entry args[0] active (byte 0xDC). */
     ((UnkAA9D4 *)(gCarEffectEntries + (*args * 0x108)))->active = 1;
@@ -891,7 +891,7 @@ void fn_802AB21C(void) {
     lbl_8055CC60 = RegisterTextureByName(base->name3, 0);
     lbl_8055CC64 = RegisterTextureByName(base->name4, 0);
     Event_RegisterHandler(fn_802A9F30, 0xF);
-    Event_RegisterHandler(fn_802A9F90, 0x10);
+    Event_RegisterHandler(activateTrailEventHandler, 0x10);
     Event_RegisterHandler(stunSparkEventHandler, 0x11);
     *(char *)&lbl_8055F92C = (*(int *)((char *)getSceneState() + 4) == 0x180304);
 }
@@ -908,7 +908,7 @@ void fn_802AB500(void) {}
     extern void EventUnInstallHandler(void (*)(void));
     extern void freeNewArrayBlock(void *);
     extern void releaseTextureRef(int);
-    extern s32 fn_802A9F30(void *), fn_802A9F90(s32 *);
+    extern s32 fn_802A9F30(void *), activateTrailEventHandler(s32 *);
     extern s32 stunSparkEventHandler(void *);
     extern unsigned char lbl_8055F92C;
     extern void *gUiStunParts;
@@ -918,7 +918,7 @@ void fn_802AB500(void) {}
 
     lbl_8055F92C = 0;
     EventUnInstallHandler((void (*)(void))fn_802A9F30);
-    EventUnInstallHandler((void (*)(void))fn_802A9F90);
+    EventUnInstallHandler((void (*)(void))activateTrailEventHandler);
     EventUnInstallHandler((void (*)(void))stunSparkEventHandler);
 
     object = (int *)gUiStunParts;
