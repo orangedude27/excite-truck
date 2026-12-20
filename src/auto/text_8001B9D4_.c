@@ -361,7 +361,7 @@ u8 getStatSetupFlag(void *record) {
 }
 
 #pragma dont_inline on
-void decodeRecordEntryRef(EntryRef *out, void *record) {
+/* Decode the packed word at +0xC of record's selected backing-data entry (entry table at +0x18, entry index at +0xC, stride 0xC) into out. */ void decodeRecordEntryRef(EntryRef *out, void *record) {
     /* Decode the packed word at +0xC of this record's selected backing-data entry
      * (entries at +0x18, index at +0xC, stride 0xC) into out. */
     decodeEntryRef(out, *(s32 *)((u8 *)*(void **)((u8 *)record + 0x18) + *(s32 *)((u8 *)record + 0xC) * 0xC + 0xC));
