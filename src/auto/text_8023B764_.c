@@ -206,7 +206,7 @@ void MSingle_RefreshDrivers(void) {
     s32 driverCount = fn_802411CC();
     s32 driverIndex;
     s32 driverId;
-    fn_800167FC();
+    setRecordEntryCount();
     for (driverIndex = 0; driverIndex < driverCount; driverIndex++) {
         driverId = *(s32 *)((u8 *)getCarDef(driverIndex) + 4);
         fn_802411D0(driverIndex, &vehicleId, &overrideValue, &league);

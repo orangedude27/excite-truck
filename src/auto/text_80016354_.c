@@ -249,7 +249,7 @@ void* getRecordEntryCount(void) {
 }
 
 /* Set the registered record-entry count (gBaseEntryCount) that sizes the record tables. */
-void fn_800167FC(void *count) {
+void setRecordEntryCount(void *count) {
     gBaseEntryCount = count;
 }
 

@@ -48,7 +48,7 @@ extern u8 sChallengeSelectSoundStarted;
     return 0;
 }
 
-extern void fn_800167FC(s32);
+extern void setRecordEntryCount(s32);
 extern void *getEveRecord(s32);
 extern void *constructChassisList(s32);
 extern s32 fn_8024DAE0(s32,s32,s32,void*,s32);
@@ -114,7 +114,7 @@ extern u8 lbl_80345B40[];
         return 1;
     }
 
-    fn_800167FC(1);
+    setRecordEntryCount(1);
     Obj* obj = (Obj*)getEveRecord(recordId);
     s32 defaultChassis = 0;
     s32 check;

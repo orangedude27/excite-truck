@@ -730,7 +730,7 @@ extern char lbl_80347E40[];
 /* Look up the "vehicle_map"/"default_vehicle" entry for the given record and pass it to fn_8024DAE0:
  * if present wrap the found vehicle id in a handle (constructChassisList), otherwise build a default list (createRecordCollection). */
 /* Look up the "vehicle_map"/"default_vehicle" entry for a record and pass it on: if present wrap the found vehicle id in a handle, otherwise build a default record collection, then release the handle. */ extern "C" int resolveDefaultVehicle(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    extern void fn_800167FC(int);
+    extern void setRecordEntryCount(int);
     extern int getEveRecord(int);
 
     class Result {
@@ -776,7 +776,7 @@ extern char lbl_80347E40[];
         Inner *inner;
     };
 
-    fn_800167FC(1);
+    setRecordEntryCount(1);
     void *manager = (void *)getEveRecord(arg2);
     int found = 0;
     if (manager != 0) {

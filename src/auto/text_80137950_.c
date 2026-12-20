@@ -176,9 +176,9 @@ void getPlayerEntryCount(void) {
     getRecordEntryCount();
 }
 
-/* Tail-call thunk: forwards to the setter (fn_800167FC) that writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by getPlayerEntryCount. */
+/* Tail-call thunk: forwards to the setter (setRecordEntryCount) that writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by getPlayerEntryCount. */
 void setBaseEntryCount(void) {
-    fn_800167FC();
+    setRecordEntryCount();
 }
 
 /* RealName: setupPlayerDriver. Forwards to setupPlayerDriver with the driver id and player-slot index (passed through in this tail call), which installs that driver's record into the given base-table slot. */
