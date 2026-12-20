@@ -4354,7 +4354,7 @@ extern "C" void resetArrayTracker(ArrayTracker* group) {
 extern "C" s32 isDeitySlotFinished(s32);
 extern "C" s32 isArenaSlotAvailable(s32);
 extern "C" s32 isSubTaskChallengeOver(void);
-extern "C" s32 fn_80161C4C(void);
+extern "C" s32 isChallengeRunning(void);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
@@ -4364,7 +4364,7 @@ extern "C" s32 fn_80161C4C(void);
     #define TRUCK_SLOT_DONE   isDeitySlotFinished
     #define TRUCK_SLOT_OK     isArenaSlotAvailable
     #define CHALLENGE_OVER    isSubTaskChallengeOver
-    #define CHALLENGE_RUNNING fn_80161C4C
+    #define CHALLENGE_RUNNING isChallengeRunning
     #define SPEED_EPSILON     s_floatEpsilon[0]
     f32 total = F32_ZERO;
     s32 itemOffset = 0;
