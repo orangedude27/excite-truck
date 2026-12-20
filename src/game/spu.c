@@ -393,7 +393,6 @@ extern void SpuSpeaker_SetVolume(int, float);
 #define gSoundSlotTable gSpuSoundSlotTable   /* "Spucache" */
 #define gSoundSlotCount gSpuSoundSlotCount   /* entries of it in use */
 #define gSpuRunning     lbl_8055FFA5   /* the voice refill (SpuVoiceRefillCallback) may run */
-extern char gSpuResetPending;
 
 enum {
     SPU_ARAM_SIZE     = 0x20000,  /* all of ARAM, held as "aram_buf" */
