@@ -6111,7 +6111,7 @@ extern "C" RET_802223C4 destroyGridMenuWidget(void *self, s32 shouldDelete) {
     return (RET_802223C4)self;
 }
 #pragma scheduling on
-extern "C" void requestVfWidgetRedraw(void *widget) {
+/* Set this VfWidget's dirty flag (+0x234) when its layout option (+0x1A) is set */ extern "C" void requestVfWidgetRedraw(void *widget) {
     /* Mark this VfWidget dirty (+0x234) when its layout option (+0x1A) is set. */
     if (*(u8 *)((char *)widget + 0x1A) != 0) {
         *(u8 *)((char *)widget + 0x234) = 1;
