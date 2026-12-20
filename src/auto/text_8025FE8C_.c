@@ -536,7 +536,7 @@ extern void fn_80261AE8(s32 *, s32);
 extern void fn_80261AF0(s32 *, s32);
 extern void Selector_buildWidgetLists(s32 *);
 extern void initInlineBufferList3(void *);
-extern void fn_8026213C(void *);
+extern void initInlineItemList6(void *);
 extern void initSelectorKeyBindingRow(void *, s32, s32, s32);
 extern void copyFiveWordBlock(s32 *, s32 *);
 extern void selectorHideAllWindowGroups(void);
@@ -598,7 +598,7 @@ extern "C" void fn_80260954(s32 arg0) {
           }
           lbl_8055F3E4 = getPlayerSecondaryListSlot(arg0);
           header = frame.header;
-          fn_8026213C(frame.bufA);
+          initInlineItemList6(frame.bufA);
           initInlineBufferList3(frame.bufB);
           *(void **)&selectorWindowState = &header[0];
           header[1] = 0;
@@ -1596,7 +1596,7 @@ void initInlineBufferList3(void *vec) {
 }
 
 #pragma scheduling invalid_target
-void fn_8026213C(void *object) {
+void initInlineItemList6(void *object) {
     /* Initialize a collection object: point its items at the inline storage
      * at +0xC, set the element count (+0x4) to 0 and its capacity (+0x8) to 6. */
     *(s32 *)object = (s32)((u8 *)object + 0xC);
