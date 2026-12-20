@@ -326,7 +326,7 @@ void DispatchAlarmEvents(void);
 int isDebugModeEnabled(void);
 void updateArenaEventMode(void);
 void fn_801C4CE8(void);
-void fn_801D47F8(void);
+void onActionSequenceAlarm(void);
 void updateAIProximity(void);
 void fn_80134B50(void);
 void refreshNextObjectBasis(void);
@@ -424,7 +424,7 @@ void fn_80177F40(void)
       updateArenaEventMode();
     }
     fn_801C4CE8();
-    fn_801D47F8();
+    onActionSequenceAlarm();
     fn_801EA1F0();
     if (other == 0)
     {
