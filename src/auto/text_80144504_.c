@@ -47,10 +47,10 @@ static inline void M33Cat(f32 *a, f32 *b, f32 *ab) {
     M33CAT(a, b, ab)
 }
 
-extern void lbl_80336890(void);
+extern void gRingChallengeBaseVtbl(void);
 void installBaseVtable(void **object) {
     /* Install the base-class vtable at the head of an object during construction. */
-    #define sBaseVtable lbl_80336890
+    #define sBaseVtable gRingChallengeBaseVtbl
     *object = (void *)&sBaseVtable;
     #undef sBaseVtable
 }
@@ -292,7 +292,7 @@ s32 fn_80144DCC(void) {
 }
 
 /* Default implementation of a virtual method of the class whose vtable is
- * lbl_80336890 -- the base-class vtable installBaseVtable() stores at the head of an
+ * gRingChallengeBaseVtbl -- the base-class vtable installBaseVtable() stores at the head of an
  * object under construction.  This method sits at vtable offset 0x50 (the 19th
  * declared virtual); like most entries of that table it is an empty stub, so
  * derived objects that need behaviour here simply override it. */
