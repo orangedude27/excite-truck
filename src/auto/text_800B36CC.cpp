@@ -3108,7 +3108,7 @@ extern "C" void vfSetCacheSectors(void *volume, s32 cacheSectors) {
 }
 
 /* Sets a volume's sectors-per-cluster (+0x1640); a zero value leaves it unchanged. */
-extern "C" void fn_800A8BB8(void *volume, s32 sectorsPerCluster) {
+extern "C" void vfSetSectorsPerCluster(void *volume, s32 sectorsPerCluster) {
     if (sectorsPerCluster != 0) {
         *(s32 *)((u8 *)volume + 0x1640) = sectorsPerCluster;
     }
@@ -11769,7 +11769,7 @@ extern "C" s32 openVolumeDevice(void *);
             slot, (s32)cache->cacheObject, (s32)cache->cacheBuffer,
             cache->cachePages, cache->cacheExtra);
         vfSetCacheSectors(slot, driver->params->cacheSectors);
-        fn_800A8BB8(slot, driver->params->sectorsPerCluster);
+        vfSetSectorsPerCluster(slot, driver->params->sectorsPerCluster);
         result = 0;
     }
     if (result != 0) {
