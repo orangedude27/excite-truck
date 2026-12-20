@@ -1846,10 +1846,10 @@ int deleteObjectWithFlag(int object, int deleteFlag) {
     return object;
 }
 
-void clearDriverBinding(void *arg0, int arg1) {
+/* Reset a driver-interface sound slot: assign its value/id and clear its in-use flag. */ void clearDriverBinding(void *binding, int id) {
     /* Reset a driver-interface sound slot: assign its value/id and clear its in-use flag. */
-    ((struct DriverInterfaceSlot *)arg0)->value = arg1;
-    ((struct DriverInterfaceSlot *)arg0)->inUse = 0;
+    ((struct DriverInterfaceSlot *)binding)->value = id;
+    ((struct DriverInterfaceSlot *)binding)->inUse = 0;
 }
 
 extern void lbl_80331EFC(void);
