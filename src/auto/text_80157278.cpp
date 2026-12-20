@@ -503,7 +503,7 @@ extern "C" f32 lbl_80561768;
 #pragma push
 #pragma small_data off
 extern char s_bonusTrackerBaseVtable[];
-extern "C" char lbl_8032EAFC[];
+extern "C" char sMissFlagSfx[];
 extern char sCloseCallTrackerVTable[];
 #pragma pop
 extern char lbl_8032F0E8[];
@@ -1190,7 +1190,7 @@ extern "C" void *CloseCallTracker_create(void *arg0, s32 arg1, s32 arg2, void *a
   *((s32 *) (((u8 *) arg0) + 0x268)) = 0;
   *((s32 *) (((u8 *) arg0) + 0x248)) = 0;
   *((void **) arg0) = sCloseCallTrackerVTable;
-  *((void **) (((u8 *) arg0) + 0x2D8)) = createSoundDash(&lbl_8032EAFC, 1, arg2, 0);
+  *((void **) (((u8 *) arg0) + 0x2D8)) = createSoundDash(&sMissFlagSfx, 1, arg2, 0);
   *((s32 *) (((u8 *) arg0) + 0x2CC)) = 0;
   return arg0;
 }
