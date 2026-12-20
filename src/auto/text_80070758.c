@@ -11825,7 +11825,7 @@ void fn_8007DEF4(void *p_msg) {
 }
 
 /* Set the BTA subsystem trace level, which controls debug logging verbosity across the Bluetooth modules. */
-void setBtaTraceLevel(u8 level) {
+/* Set the BTA subsystem trace level that gates debug logging verbosity across the Bluetooth modules. */ void setBtaTraceLevel(u8 level) {
     sBtaTraceLevel = level;
 }
 
