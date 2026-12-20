@@ -682,7 +682,7 @@ extern char lbl_8031806C[];
 extern char lbl_80318090[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
-extern u8 fn_8008D7C4(void);
+extern u8 l2cuGetDefaultLinkRole(void);
 extern char lbl_80318BE8[];
 extern char lbl_80318C08[];
 typedef BOOLEAN l2c_conn_ret;
@@ -19652,7 +19652,7 @@ void l2c_link_hci_conn_req(u8 *bd_addr)
             if (l2cbControlBlock[0] >= 1)
                 bteLogMsg0(0x80000, lbl_80318BE8);
         } else {
-            p_lcb->link_role = fn_8008D7C4();
+            p_lcb->link_role = l2cuGetDefaultLinkRole();
             btsnd_hcic_accept_conn(p_buf, bd_addr, p_lcb->link_role);
             p_lcb->link_state = 3;
             btu_start_timer(&p_lcb->timer_entry, 2, 0x3C);
@@ -20928,7 +20928,7 @@ void *l2cu_find_lcb_by_handle(u16 handle) {
 
 /* Returns l2cb.link_role, the default ACL link role (master/slave) that a new
  * L2CAP link control block inherits. */
-u8 fn_8008D7C4(void) { return l2cb_link_role; }
+u8 l2cuGetDefaultLinkRole(void) { return l2cb_link_role; }
 
 /* Build an L2CAP signaling command header in a command-pool buffer. */
 void *l2cu_build_header(u16 arg0, u8 arg1, u8 arg2, s32 arg3) {

@@ -681,7 +681,7 @@ extern char lbl_8031806C[];
 extern char lbl_80318090[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
-extern u8 fn_8008D7C4(void);
+extern u8 l2cuGetDefaultLinkRole(void);
 extern char lbl_80318BE8[];
 extern char lbl_80318C08[];
 typedef BOOLEAN l2c_conn_ret;
@@ -3473,7 +3473,7 @@ extern void *l2cu_find_lcb_by_bd_addr(u8 *bdAddr);
 extern void *l2cu_find_lcb_by_handle(u16 handle);
 
 
-extern u8 fn_8008D7C4(void);
+extern u8 l2cuGetDefaultLinkRole(void);
 
 
 extern void *l2cu_build_header(u16 arg0, u8 arg1, u8 arg2, s32 arg3);
