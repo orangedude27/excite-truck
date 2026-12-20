@@ -81,9 +81,9 @@ void initSoundOptions(void) {
     return 0;
 }
 
-s32 clearUiAnimFlagCallback(void *unused) {
+/* UI descriptor callback: clear the uiAnime tail direction flag (clearUiAnimeDirectionFlag) and report success. */ s32 clearUiAnimFlagCallback(void *menu) {
     /* Debug-option callback: reset the UI-animation state flag (clearUiAnimeDirectionFlag) and report success. */
-    clearUiAnimeDirectionFlag(unused);
+    clearUiAnimeDirectionFlag(menu);
     return 1;
 }
 
