@@ -2507,7 +2507,7 @@ void BTM_SendHciReset(void (*p_cb)(void)) {
         (*(void (**)(void *))(btmControlBlock + 0x568))((void *)1);
 }
 
-u8 btmIsDeviceUp(void) {
+/* BTM: return nonzero when the local Bluetooth device is up (BTM state byte at btmControlBlock+0x64E == 5). */ u8 btmIsDeviceUp(void) {
     /* BTM: return nonzero when the local Bluetooth device is up (BTM state byte at +0x64E == 5). */
     return (u8)((btmControlBlock[0x64E] - 5) == 0);
 }
