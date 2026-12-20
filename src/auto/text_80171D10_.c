@@ -232,7 +232,6 @@ int isPositionClear(void *__restrict point) {
 }
 
 extern float lbl_80561A3C, fltOne;
-#pragma processor 750
 #pragma use_lmw_stmw off
 int fn_80171EF8(const void *arg0, const void *arg1) {
     struct Frame {
@@ -289,10 +288,12 @@ unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
   while (arg1-- > 0)
   {
     float newY, newX, bx, by;
+    float temp;
     off[0] = angle;
     off[1] = 0.0f;
     rad = randFloatInRange(3, 0.0f, 6.2831855f);
-    x = off[0];
+    temp = off[0];
+    x = temp;
     c = (float)cos(rad);
     s = (float)sin(rad);
     newY = x * s + off[1] * c;
@@ -2326,74 +2327,94 @@ extern void *getRegisteredObject(int);
 extern int getDeitySlotPlacement(int);
 extern float remapCrushEffectTime(float);
 #pragma paired_single off
-void fn_80175B0C(char *arg0) {
-    float k = lbl_80561B04;
-    float a, b, f24, f25, f26;
-    float d[2], v[2], w[2];
-    float len, c, s, dx, dy, inv;
-    double rad;
-    float step = lbl_80561A38;
-    float shrink = lbl_80561B08;
-    float min26 = lbl_80561A80;
-    float min25 = lbl_80561B0C;
-    float shrink24 = lbl_80561ABC;
-    float min24 = lbl_80561A78;
-    int n;
-    char *obj;
-    char *out = arg0;
-    int i = 0;
-    for (; i < *(int *)(arg0 + 0x124); i++, out += 0x24) {
-        if (getDeitySlotPlacement(i) & 1) {
-            a = lbl_80561AF8;
-            b = lbl_80561A44;
-        } else {
-            a = lbl_80561A44;
-            b = lbl_80561AFC;
-        }
-        f25 = remapCrushEffectTime(sCurrentGameTime);
-        f26 = lbl_80561A38;
-        f24 = lbl_80561B00;
-        n = 0x13;
-        do {
-            obj = (char *)getRegisteredObject(i);
-            v[0] = *(float *)(obj + 0x60);
-            v[1] = *(float *)(obj + 0x68);
-            d[0] = *(float *)(obj + 0x54);
-            d[1] = *(float *)(obj + 0x5C);
-            len = (float)mslSqrt(d[0] * d[0] + d[1] * d[1]);
-            if (!((float)__fabs(len) <= s_floatEpsilon[0])) {
-                inv = f24 / len;
-                d[0] *= inv;
-                d[1] *= inv;
-            }
-            rad = randFloatInRange(3, k * a, k * b);
-            dx = d[0];
-            c = (float)cos(rad);
-            s = (float)sin(rad);
-            w[0] = *(float *)(obj + 0x60);
-            dy = d[1];
-            d[0] = dx * c - dy * s;
-            d[1] = dx * s + dy * c;
-            w[0] = w[0] + d[0];
-            w[1] = *(float *)(obj + 0x68) + d[1];
-            if (fn_80171EF8(v, w) != 0)
-                break;
-            f26 = shrink * f26;
-            a -= step;
-            b += step;
-            f26 = (f26 > min26) ? f26 : min26;
-            f25 = shrink * f25;
-            f25 = (f25 > min25) ? f25 : min25;
-            f24 = shrink24 * f24;
-            f24 = (f24 > min24) ? f24 : min24;
-        } while (n-- > 0);
-        *(float *)(out + 0x18) = w[0];
-        *(float *)(out + 0x1C) = w[1];
-        *(float *)(out + 0x20) = f25;
-        *(float *)(out + 0x24) = f26 + sCurrentGameTime;
-        *(char *)(out + 4) = 0;
-        *(int *)(out + 0x14) = -1;
+void fn_80175B0C(char *arg0)
+{
+  float k = lbl_80561B04;
+  float b;
+  float a;
+  float f24;
+  float f25;
+  float f26;
+  float d[2];
+  float v[2];
+  float w[2];
+  float len;
+  float dy;
+  float c;
+  float s;
+  float dx;
+  float inv;
+  double rad;
+  float step = lbl_80561A38;
+  float shrink = lbl_80561B08;
+  float shrink24 = lbl_80561ABC; float min25 = lbl_80561B0C; float min26 = lbl_80561A80;
+  float min24 = lbl_80561A78;
+  int n;
+  char *obj;
+  char *out = arg0;
+  int i = 0;
+  for (; (*((int *) (arg0 + 0x124))) > i; i++, out += 0x24)
+  {
+    if (getDeitySlotPlacement(i) & 1)
+    {
+      a = lbl_80561AF8;
+      b = lbl_80561A44;
     }
+    else
+    {
+      a = lbl_80561A44;
+      b = lbl_80561AFC;
+    }
+    f25 = remapCrushEffectTime(sCurrentGameTime);
+    f26 = lbl_80561A38;
+    f24 = lbl_80561B00;
+    n = 0x13;
+    do
+    {
+      obj = (char *) getRegisteredObject(i);
+      v[0] = *((float *) (obj + 0x60));
+      v[1] = *((float *) (obj + 0x68));
+      d[0] = *((float *) (obj + 0x54));
+      d[1] = *((float *) (obj + 0x5C));
+      len = (float) mslSqrt((d[0] * d[0]) + (d[1] * d[1]));
+      if (!(((float) __fabs(len)) <= s_floatEpsilon[0]))
+      {
+        inv = f24 / len;
+        d[0] *= f24 / len;
+        d[1] *= inv;
+      }
+      rad = randFloatInRange(3, k * a, (0, k * b));
+      dx = d[0];
+      c = (float) cos(rad);
+      s = (float) sin(rad);
+      w[0] = *((float *) (obj + 0x60));
+      dy = d[1];
+      d[0] = (dx * c) - (((double) dy) * s);
+      d[1] = (dx * s) + ((0, dy * c));
+      w[0] = (0, w[0] + d[0]);
+      w[1] = d[1] + (*((float *) (obj + 0x68)));
+      if (fn_80171EF8(v, w) != 0)
+      {
+        break;
+      }
+      f26 = shrink * f26;
+      a -= step;
+      b += step;
+      f26 = (f26 > min26) ? (f26) : (min26);
+      f25 = shrink * f25;
+      f25 = (f25 > min25) ? (f25) : (min25);
+      f24 = shrink24 * f24;
+      f24 = (f24 > min24) ? (f24) : (min24);
+    }
+    while ((n--) > 0);
+    *((float *) (out + 0x18)) = w[0];
+    *((float *) (out + 0x1C)) = w[1];
+    *((float *) (out + 0x20)) = f25;
+    *((float *) (out + 0x24)) = f26 + sCurrentGameTime;
+    *((char *) (out + 4)) = 0;
+    *((int *) (out + 0x14)) = -1;
+  }
+
 }
 #pragma cplusplus on
 extern "C" void fn_80175D40(void *arg0) {
