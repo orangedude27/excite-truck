@@ -191,7 +191,7 @@ extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, const char *, s32);
 extern void *constructNewArray(void *, void *, void *, s32, s32);
-extern void fn_802976D0(void *);
+extern void initFlipBookHolderEntry(void *);
 extern char lbl_803493A8[];
 extern char lbl_803493B4[];
 #pragma scheduling invalid_target
@@ -229,7 +229,7 @@ extern char lbl_803493B4[];
             *(s32 *)((u8 *)sequence + 4) = seqCount;
             nodesSize = seqCount * 0x18;
             nodesStorage = operatorNewArray(nodesSize + 0x10, lbl_803493B4, nodesSize);
-            *(void **)sequence = constructNewArray(nodesStorage, (void *)fn_802976D0, (void *)destroyFlipBookHolderEntry, 0x18, seqCount);
+            *(void **)sequence = constructNewArray(nodesStorage, (void *)initFlipBookHolderEntry, (void *)destroyFlipBookHolderEntry, 0x18, seqCount);
             {
                 s32 writeOffset = 0;
                 s32 allValid = 1;
@@ -285,7 +285,7 @@ extern char lbl_803493B4[];
 }
 #pragma pop
 /* Initialize one entry of the array: clear its held object pointer at +0x10 to null. */
-void fn_802976D0(void *entry) {
+void initFlipBookHolderEntry(void *entry) {
     *(s32 *)((u8 *)entry + 0x10) = 0;
 }
 
