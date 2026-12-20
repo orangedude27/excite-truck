@@ -71,7 +71,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern float fn_801C0178(void);
   extern int fn_801C0170(void *);
   extern int fn_801C0168(void *);
-  extern void fn_801C014C(void *, float *);
+  extern void setPanelPosition(void *, float *);
   extern void scaleVec3(float *, float *, float);
   extern long getPanelChildByIndex(void *, long);
   extern long fn_801C00F0(void *);
@@ -171,7 +171,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     *((int *) (((char *) found) + 0x1F0)) = fn_801C0170((void *) arg0);
     *((int *) (((char *) found) + 0x1F4)) = arg1;
     *((int *) (((char *) found) + 0x1F8)) = fn_801C0168((void *) ((long) (*((int *) (((char *) found) + 0x1EC)))));
-    fn_801C014C(found, arg2);
+    setPanelPosition(found, arg2);
     fn_8001BA68(frame.sp8);
     scaleVec3(frame.sp8, arg2, lbl_805628C0);
     cb = getPanelChildByIndex(found, 0);
@@ -662,7 +662,7 @@ long getPanelChildByIndex(void *panel, long index) {
 
 extern void updateNodeTransform(int, int, int, int, int, int);
 extern void fn_8017A57C(float, float);
-void fn_801C014C(void *object, float *position) {
+void setPanelPosition(void *object, float *position) {
     /* Copy a 3-component position into the object at +0x30/+0x34/+0x38 and notify fn_8017A57C. */
     float x = position[0];
     float y = position[1];
