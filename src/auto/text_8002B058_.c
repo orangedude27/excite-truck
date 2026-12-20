@@ -4,6 +4,6 @@
 /* Returns 0 with no side effects. Nothing in the game's code refers to it by
  * name, so its real role is unknown; if used at all it is as an always-succeeds
  * no-op installed through a function pointer. */
-int fn_8002B058(void) {
+int alwaysSucceedCallback(void) {
     return 0;
 }
