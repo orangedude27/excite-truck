@@ -94,7 +94,7 @@ extern "C" void StopAtPoint__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(s32, s32, const
 extern "C" f32 lbl_805610C0;
 extern "C" f32 lbl_805610C4;
 extern "C" void setVoiceMainVolume(s32, f32);
-extern "C" void fn_800E5444(s32, f32);
+extern "C" void setVoicePlaybackRate(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void setVoicePanY(s32, f32);
 extern "C" void fn_800E54EC(s32, f32);

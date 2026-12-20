@@ -110,7 +110,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail7ChannelFv(void *);
 extern "C" void Update__Q44nw4r3snd6detail3LfoFi(void *, int);
 extern "C" void Update__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void setVoiceMainVolume(s32, f32);
-extern "C" void fn_800E5444(s32, f32);
+extern "C" void setVoicePlaybackRate(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void setVoicePanY(s32, f32);
 extern "C" void fn_800E54EC(s32, f32);

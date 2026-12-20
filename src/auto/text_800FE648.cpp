@@ -1159,7 +1159,7 @@ extern "C" void detail_UpdateBufferAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void 
 }
 #pragma use_lmw_stmw reset
 extern "C" void setVoiceMainVolume(s32, f32);
-extern "C" void fn_800E5444(s32, f32);
+extern "C" void setVoicePlaybackRate(s32, f32);
 extern "C" void setVoicePan(s32, f32);
 extern "C" void setVoicePanY(s32, f32);
 extern "C" void setVoiceVolume(s32, f32);
@@ -1178,7 +1178,7 @@ extern "C" void applyVoiceParams(void *voiceParams) {
     u8 *ptr;
     if (*(s32 *)((u8 *)voiceParams + 0x18) == 0) return;
     setVoiceMainVolume(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x30));
-    fn_800E5444(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x3C));
+    setVoicePlaybackRate(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x3C));
     setVoicePan(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x34));
     setVoicePanY(*(s32 *)((u8 *)voiceParams + 0x18), *(f32 *)((u8 *)voiceParams + 0x38));
     setVoiceVolume(*(s32 *)((u8 *)voiceParams + 0x18), lbl_80561110 + *(f32 *)((u8 *)voiceParams + 0x40));
