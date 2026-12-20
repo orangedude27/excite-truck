@@ -7,7 +7,7 @@
 #include "revolution/GX/GXTypes.h"
 #include "revolution/OS/OSFastCast.h"
 extern void Abend_Panic(const char *, ...);
-extern s32 fn_802DAC64(void);
+extern s32 getBoneHandleAllocStatus(void);
 extern void drApplySurfStateCommand(void *);
 extern const char lbl_8034C2F8[];
 extern const char lbl_8034C334[];
@@ -450,15 +450,15 @@ void fn_802D4988(void *arg0) {
     register void *object = arg0;
     register struct SourceVertex *src = *(struct SourceVertex **)((u8 *)object + 0x20);
     register s32 count;
-    int index;
-    s32 cached;
     f32 *base;
+    s32 index;
+    s32 cached;
 
     PSQUATMultiply(lbl_804C56C0 + 9, src);
     count = *(s32 *)((u8 *)object + 0x1C);
     gTotalYmorphVerts += count;
     base = (f32 *)gxAllocDisplayListBuffer(count * 12);
-    if (base) {
+    if (base != 0) {
         register u8 *cache = lbl_804D2C40;
         index = *(s32 *)(cache + 0x4000);
         if (index < 0x400) {
@@ -471,10 +471,9 @@ void fn_802D4988(void *arg0) {
             entry->flag = 0;
             cached = 1;
         } else {
-            register cached = 0;
+            cached = 0;
         }
-        if (!cached) {
-            f32 factor = lbl_80564FF0;
+        if (cached == 0) {
             struct SourceVertex *vertex = src;
             f32 *out = base;
             s32 i;
@@ -488,8 +487,8 @@ void fn_802D4988(void *arg0) {
                 y = src->y;
                 z = src->z;
                 x = src->x;
-                a = factor * (f32)h0;
-                b = factor * (f32)h1;
+                a = (f32)h0 * (1.0f / 255.0f);
+                b = (f32)h1 * (1.0f / 255.0f);
                 vertex = (struct SourceVertex *)((u8 *)vertex + 0x14);
                 src = (struct SourceVertex *)((u8 *)src + 0x14);
                 out[0] = x;
@@ -628,10 +627,17 @@ void fn_802D50B4(void *arg0) {
     s32 cached;
     register s32 i;
     register f32 *out;
+    s32 temp;
+    f32 y;
+    f32 x;
+    f32 first;
+    f32 z;
+    f32 second;
 
     if (base != 0) {
         register u8 *cache = lbl_804D6C44;
-        index = *(s32 *)(cache + 0x4000);
+        temp = *(s32 *)(cache + 0x4000);
+        index = temp;
         if (index < 0x400) {
             *(s32 *)(cache + 0x4000) = index + 1;
             *(s32 *)(cache + index * 0x10) = count;
@@ -646,32 +652,28 @@ void fn_802D50B4(void *arg0) {
         if (cached == 0) {
             f32 factor = lbl_80564FF0;
             out = base;
-            i = count;
-            if (i > 0) {
-                for (; i > 0; i--) {
-                    f32 scale = *(f32 *)(src + 0xC);
-                    s16 half0 = *(s16 *)(src + 0x10);
-                    s16 half1 = *(s16 *)(src + 0x12);
-                    u8 index0 = src[0x14];
-                    u8 index1 = src[0x15];
-                    f32 y;
-                    f32 x;
-                    f32 first;
-                    f32 z;
-                    f32 second;
-                    y = *(f32 *)(src + 0x4) + lbl_804C56F0[1] * scale;
-                    x = *(f32 *)(src + 0x0) + lbl_804C56F0[0] * scale;
-                    first = factor * (f32)half0;
-                    y += first * gSurfAngleTable[index0];
-                    z = *(f32 *)(src + 0x8) + lbl_804C56F0[2] * scale;
-                    second = factor * (f32)half1;
-                    y += second * gSurfAngleTable[index1];
-                    out[0] = x;
-                    src += 0x18;
-                    out[1] = y;
-                    out[2] = z;
-                    out += 3;
-                }
+            for (i = count; i > 0; i--) {
+                volatile FifoVec3 pos;
+                f32 scale = *(f32 *)(src + 0xC);
+                s16 half0 = *(s16 *)(src + 0x10);
+                s16 half1 = *(s16 *)(src + 0x12);
+                u8 index0 = src[0x14];
+                u8 index1 = src[0x15];
+                y = *(f32 *)(src + 0x4) + lbl_804C56F0[1] * scale;
+                x = *(f32 *)(src + 0x0) + lbl_804C56F0[0] * scale;
+                first = factor * (f32)half0;
+                y += first * gSurfAngleTable[index0];
+                z = *(f32 *)(src + 0x8) + lbl_804C56F0[2] * scale;
+                second = factor * (f32)half1;
+                y += second * gSurfAngleTable[index1];
+                out[0] = x;
+                pos.y = y;
+                pos.x = x;
+                src += 0x18;
+                out[1] = y;
+                out[2] = z;
+                pos.z = z;
+                out += 3;
             }
         }
 
@@ -782,11 +784,11 @@ void fn_802D5270(void *arg0)
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Static draw of a surface with 16-byte position records and 3-byte s8 normals but no color array: bind both arrays and run the surface's prebuilt display list. Unlike drDrawSurfPosNormalsMorph, which y-morphs positions into a scratch buffer when fn_802DAC64() reports the bone-handle status byte clear, this draws the raw stored positions. */ void drDrawSurfPosNormals(struct SurfDraw *surface) {
+/* Static draw of a surface with 16-byte position records and 3-byte s8 normals but no color array: bind both arrays and run the surface's prebuilt display list. Unlike drDrawSurfPosNormalsMorph, which y-morphs positions into a scratch buffer when getBoneHandleAllocStatus() reports the bone-handle status byte clear, this draws the raw stored positions. */ void drDrawSurfPosNormals(struct SurfDraw *surface) {
     /* Static draw of a surface laid out as 16-byte position records (three
      * floats plus four y-morph bytes GX ignores) followed by 3-byte s8 normals,
      * with no color array: bind the arrays and run the surface's prebuilt
-     * display list.  drDrawSurfPosNormalsMorph is the variant used when fn_802DAC64() reports
+     * display list.  drDrawSurfPosNormalsMorph is the variant used when getBoneHandleAllocStatus() reports
      * the bone-handle allocator's status byte clear, y-morphing the positions
      * into a scratch buffer first; this one draws the raw stored positions. */
     GXSetArray(GX_VA_POS, surface->positions, 0x10);
@@ -950,9 +952,9 @@ void drDrawSurfLayout20(struct SurfDraw *surface) {
 #pragma use_lmw_stmw off
 void fn_802D5B8C(void *arg0)
 {
-  register s32 count = *((s32 *) (((char *) arg0) + 0x1C));
-  register u32 *colors = (u32 *) gxAllocDisplayListBuffer(count * 4);
-  register f32 *uvs = (0, (f32 *) gxAllocDisplayListBuffer(count * 8));
+  s32 count = *((s32 *) (((char *) arg0) + 0x1C));
+  u32 *colors = (u32 *) gxAllocDisplayListBuffer(count * 4);
+  f32 *uvs = (0, (f32 *) gxAllocDisplayListBuffer(count * 8));
   volatile unsigned int pad;
   f32 temp;
   f32 temp3;
@@ -1004,7 +1006,7 @@ void fn_802D5B8C(void *arg0)
         a = 0;
       }
       a = (a < 0xFF) ? a : 0xFF;
-      *outC = (c & ~0xFF) | (a & 0xFF);
+      *outC = (c & ~0xFF) | (a & 0xFFu);
       srcColor++;
       outC++;
       pos += 3;
@@ -1049,11 +1051,10 @@ void fn_802D5B8C(void *arg0)
 #pragma dont_inline on
 void fn_802D5F88(const void *arg0) {
     register u32 normalized = *(const u32 *)((const u8 *)arg0 + 0xC) & 0xFFCFFFFF;
-    register u8 mode = *(const u8 *)((const u8 *)arg0 + 9);
     if (normalized != gCachedVertexFormat) {
         GXCallDisplayList(*(void * const *)((const u8 *)arg0 + 0x10), (u32)*(const u8 *)((const u8 *)arg0 + 0xB) << 5);
         gCachedVertexFormat = normalized;
-        gCachedVertexMode = mode;
+        gCachedVertexMode = *(const u8 *)((const u8 *)arg0 + 9);
     }
 }
 
@@ -1070,7 +1071,7 @@ void fn_802D5F88(const void *arg0) {
     layout = (int)((u8 *)surface)[8];
     switch (layout - 10) {
     case 0: drDrawSurfLayout10(surface); break;
-    case 4: if (fn_802DAC64()) drDrawSurfLayout14(surface); else drDrawSurfLayout14Skinned(surface); break;
+    case 4: if (getBoneHandleAllocStatus()) drDrawSurfLayout14(surface); else drDrawSurfLayout14Skinned(surface); break;
     case 9: fn_802D4458(surface); break;
     case 16: drDrawSurfLayout16(surface); break;
     case 17: fn_802D50B4(surface); break;
@@ -1080,7 +1081,7 @@ void fn_802D5F88(const void *arg0) {
     case 2: drDrawSurfLayout12(surface); break;
     case 3: drDrawSurfLayout13(surface); break;
     case 6:
-    case 8: if (fn_802DAC64()) drDrawSurfPosNormals(surface); else drDrawSurfPosNormalsMorph(surface); break;
+    case 8: if (getBoneHandleAllocStatus()) drDrawSurfPosNormals(surface); else drDrawSurfPosNormalsMorph(surface); break;
     case 7: drDrawSurfLightExtrude(surface); break;
     case 10: drDrawSurfLayout20(surface); break;
     case 11: fn_802D479C(surface); break;
@@ -1376,9 +1377,11 @@ extern const char lbl_8034C3B4[];
 extern f32 lbl_80565010;
 extern f32 lbl_80565014;
 void fn_802D65F8(s32 arg0, s32 arg1) {
+    f32 __repair_pin_0;
+    f32 __repair_pin_1;
     struct {
         u8 pad0[8];
-        u8 type;
+        s8 type;
         u8 pad9[0x13];
         s32 count;
         u8 *entries;
@@ -1408,7 +1411,7 @@ void fn_802D65F8(s32 arg0, s32 arg1) {
         surf->type = 0x1A;
         entries = surf->entries;
         for (i = 0; i < surf->count; ++i) {
-            f32 value = 10.0f * (f32)entries[0xE] / 255.0f;
+            f32 value = (__repair_pin_0 = 10.0f) * (f32)entries[0xE] / (__repair_pin_1 = 255.0f);
             if (entries[0xC] == 0x4C) *(f32 *)(entries + 0xC) = value;
             else *(f32 *)(entries + 0xC) = -value;
             entries += 0x10;
@@ -1423,7 +1426,7 @@ void fn_802D65F8(s32 arg0, s32 arg1) {
         surf->type = 0x1B;
         entries = surf->entries;
         for (i = 0; i < surf->count; ++i) {
-            f32 value = 10.0f * (f32)entries[0xE] / 255.0f;
+            f32 value = (__repair_pin_0 = 10.0f) * (f32)entries[0xE] / (__repair_pin_1 = 255.0f);
             if (entries[0xC] == 0x4C) *(f32 *)(entries + 0xC) = value;
             else *(f32 *)(entries + 0xC) = -value;
             entries += 0x18;

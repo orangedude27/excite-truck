@@ -435,11 +435,9 @@ void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
     extern int lbl_804DB458[];
     extern signed char lbl_8055FE58;
     const int *src = (const int *)arg1;
-    int i;
-    int temp;
+    register int i;
     for (i = 0; i < arg2; i++) {
-        temp = arg0 + i;
-        lbl_804DB458[temp] = src[i];
+        lbl_804DB458[arg0 + i] = src[i];
     }
     lbl_8055FE58 = 1;
 }
@@ -887,6 +885,6 @@ void BoneHandleAlloc_markInitialized(void) {
 }
 
 /* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready). */
-/* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready); callers use it to choose a draw variant. */ unsigned char fn_802DAC64(void) {
+/* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready); callers use it to choose a draw variant. */ unsigned char getBoneHandleAllocStatus(void) {
     return ((struct StackAlloc *)boneHandleAlloc)->status;
 }
