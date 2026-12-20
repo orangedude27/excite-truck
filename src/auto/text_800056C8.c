@@ -1942,11 +1942,9 @@ void *getArenaIntroOverlayClassName(void) {
 }
 
 extern u8 gIntroOverlayName[];
+/* Return the "IntroOverlay" name string stored in .data. */
 void *getIntroOverlayName(void) {
-    /* Return the "IntroOverlay" name string. */
-    #define s_introOverlayName gIntroOverlayName
-    return s_introOverlayName;
-    #undef s_introOverlayName
+    return gIntroOverlayName;
 }
 
 #pragma cplusplus on
