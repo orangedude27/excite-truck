@@ -855,7 +855,7 @@ extern u32 lbl_8055DDB0;
 extern "C" const char lbl_8031E9C0[];
 DECL_SECTION(".sdata") extern u8 wpadChannelInfoReceived[];
 extern "C" s32 fn_800D1E5C(void *arg0, s32 arg1);
-extern "C" void fn_800D1668(s32 arg0, s32 arg1);
+extern "C" void markWpadInfoReceived(s32 arg0, s32 arg1);
 extern "C" s32 WPADiRequestStatusAsync(s32, s32, void *);
 extern u32 lbl_8055DDF8;
 extern "C" void RemoteSpk_handleAction(s32, s32);
@@ -4843,10 +4843,10 @@ extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* control
         *(u8*)((u8*)controller + 0x1c) != 0) {
         return -2;
     }
-    return WPADiRequestStatusAsync(*(s32*)controller, (s32)info, (void*)&fn_800D1668);
+    return WPADiRequestStatusAsync(*(s32*)controller, (s32)info, (void*)&markWpadInfoReceived);
 }
 
-extern "C" void fn_800D1668(s32 channel, s32 result) {
+extern "C" void markWpadInfoReceived(s32 channel, s32 result) {
     /* WPAD get-info async callback: on success (result 0) flag the channel's
      * info as received; wpadChannelInfoReceived holds one flag per controller channel. */
     if (result == 0 && channel < 4) {
