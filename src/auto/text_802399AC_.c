@@ -905,7 +905,7 @@ s32 fn_8023AE10(void *selector) {
     *index = (count + *index - 1) % count;
 }
 
-void stepSelectorAltIndexForward(void *selector) {
+/* Step the selector's alternate +0x1C index one place forward, wrapping to 0 at count (+0x14). */ void stepSelectorAltIndexForward(void *selector) {
     /* Advance the selector's +0x1C index by one, wrapping back to 0 when it reaches count (+0x14). */
     s32 *index = *(s32 **)((char *)selector + 0x1C);
     s32 count = *(s32 *)((char *)selector + 0x14);
