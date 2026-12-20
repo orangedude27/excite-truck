@@ -81,7 +81,7 @@ void initSoundOptions(void) {
     return 0;
 }
 
-s32 fn_8023CB80(void *unused) {
+s32 clearUiAnimFlagCallback(void *unused) {
     /* Debug-option callback: reset the UI-animation state flag (fn_80236900) and report success. */
     fn_80236900(unused);
     return 1;
@@ -282,7 +282,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[69] = 0;
     fr.big[70] = (s32)&lbl_8055B860;
     fr.big[71] = 6;
-    fr.big[72] = (s32)fn_8023CB80;
+    fr.big[72] = (s32)clearUiAnimFlagCallback;
     fr.big[73] = -1;
     fr.big[74] = 0x1B;
     fr.big[75] = (s32)&lbl_8055BABC;
