@@ -1157,7 +1157,7 @@ extern int sSoundGrabFailCount;
 extern "C" void Abend_Log(const char *, ...);
 // Reports a sound "grab failed" error, logging the sound name with an incrementing counter.
 // Keep the format label array-typed so MWCC emits the original lis/addi address load.
-extern "C" void logSoundGrabFailure(int soundName) {
+/* Log a sound "grab failed" error: "sound: %08d: grab failed (%s)" with the incrementing sSoundGrabFailCount and the sound name (keep the format label array-typed for the original address load). */ extern "C" void logSoundGrabFailure(int soundName) {
     Abend_Log(lbl_8033BD58, ++sSoundGrabFailCount, soundName);
 }
 
