@@ -97,7 +97,7 @@ extern float gameClock;
 extern float randFloatInRange(int, float, float, float);
 
 extern unsigned char gAutomationEnabled;
-extern unsigned char lbl_8055E32B;
+extern unsigned char gFinishWarningShown;
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern unsigned char gTuningParams;
@@ -599,7 +599,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   }
 
   gAutomationEnabled = (notDefault = (*((int *) (((char *) config) + 4))) != 0x180304);
-  lbl_8055E32B = 0;
+  gFinishWarningShown = 0;
   *((int *) (&gRegionContainer)) = 0;
 }
 #pragma processor 750
@@ -641,7 +641,7 @@ void *initAutomationEntry(void *entry)
 int isSystemReady(void) {
     int ready = 0;
     if (gAutomationEnabled) {
-        if (!lbl_8055E32B) ready = 1;
+        if (!gFinishWarningShown) ready = 1;
     }
     return ready;
 }
@@ -695,7 +695,7 @@ void fn_80166898(void) {
     float callArg;
     zero = lbl_8056189C;
     zeroInt = 0;
-    lbl_8055E32B = zeroInt;
+    gFinishWarningShown = zeroInt;
     i = 0;
     height = lbl_805618D0;
     offset = 0;
@@ -1340,12 +1340,12 @@ extern char lbl_8032FFC4[];
     /* Warn once if the player cannot possibly finish within the given remaining time
      * (based on orbit/turtle timing thresholds in gTuningParams and current progress). */
     float projectedFinishTime;
-    if (!lbl_8055E32B && remainingTime < *(float *)((char *)&gTuningParams + 0x5C)) {
+    if (!gFinishWarningShown && remainingTime < *(float *)((char *)&gTuningParams + 0x5C)) {
         projectedFinishTime = (lbl_8055E324 - GetPlayerProgressTimer()) / *(float *)((char *)&gTuningParams + 0x60);
         if (projectedFinishTime > remainingTime) {
             Abend_Log(lbl_8032FF8C);
             Abend_Log(lbl_8032FFC4, remainingTime, projectedFinishTime);
-            lbl_8055E32B = 1;
+            gFinishWarningShown = 1;
         }
     }
 }
