@@ -3013,14 +3013,14 @@ extern "C" void fn_8014822C(void) {
 
 extern "C" s32 fn_80148230(void) {
     /* Returns -1 as the invalid/no-value sentinel used by the menu-item code
-       (pairing with the default-item colour helper fn_80148238). */
+       (pairing with the default-item colour helper getDisabledMenuItemColor). */
     return -1;
 }
 
 /* Opaque mid-grey ARGB, the colour menu code uses for disabled entries. */
 #define DISABLED_ITEM_COLOR 0xFF808080
 /* Return the disabled-menu-item colour: opaque mid-grey (ARGB 0xFF808080). */
-extern "C" s32 fn_80148238(void) {
+extern "C" s32 getDisabledMenuItemColor(void) {
     return DISABLED_ITEM_COLOR;
 }
 
