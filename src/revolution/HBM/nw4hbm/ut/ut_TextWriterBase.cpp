@@ -446,6 +446,7 @@ template <typename charT> f32 TextWriterBase<charT>::VPrintf(const charT* format
 }
 
 template <typename charT> f32 TextWriterBase<charT>::Printf(const charT* format, ...) {
+    // Prints a printf-style formatted string to the writer; returns the printed width in pixels.
     NW4HBMAssertPointerValid_Line(this, 650);
     NW4HBMAssertPointerValid_Line(format, 651);
     va_list vargs;
