@@ -27,7 +27,7 @@ typedef struct Hybrid {
     /* 0x00 */ void *vtable;
     /* 0x04 */ void *field4;
     /* 0x08 */ void *gameDriver;  /* AI / park driver made by allocAIDriver & co. */
-    /* 0x0C */ void *inputDriver; /* player input driver (fn_801912B4) */
+    /* 0x0C */ void *inputDriver; /* player input driver (constructPlayerDriver) */
     /* 0x10 */ void *activeDriver;
     /* 0x14 */ char pad14[0x0C];
     /* 0x20 */ void *racerObject;    /* racer this hybrid drives (see initCarParameters) */
@@ -109,7 +109,7 @@ extern "C" void *getRaceStateBlock(void);
 extern "C" void *getArenaMaster(void);
 extern "C" unsigned char lbl_8055E522;
 extern "C" void *operatorNew(s32, const void *);
-extern "C" void fn_801912B4(void *);
+extern "C" void constructPlayerDriver(void *);
 extern "C" void *createHybrid(void *, s32, s32);
 extern "C" void *allocAIDriver(void);
 extern "C" void *getAiDriver(int);
@@ -124,7 +124,7 @@ extern "C" char lbl_8055A470[7];
  * object drives the car; when it has none, one is made here: an AI driver
  * ("AIDriver", allocAIDriver) for modes flagged 0x100 or for the 0x180201 mode,
  * otherwise a park driver ("ParkDriver", createParkDriver).
- * Then, in order: the player's input driver ("PlayerDriver", fn_801912B4), the
+ * Then, in order: the player's input driver ("PlayerDriver", constructPlayerDriver), the
  * "Hybrid" that ties the driver to that input driver (createHybrid) and finally the
  * car itself ("LocalCar (player)", constructLocalCar) built on top of the hybrid.
  * Also latches bit 8 of the mode word into lbl_8055E522, which the 0x180304 mode
@@ -206,7 +206,7 @@ extern "C" void createLocalPlayerCar(void) {
         else driver = createParkDriver();
     }
     session = operatorNew(0x44, lbl_80332E70);
-    if (session != 0) session = ((void *(*)(void *))fn_801912B4)(session);
+    if (session != 0) session = ((void *(*)(void *))constructPlayerDriver)(session);
     hybrid = operatorNew(0x3C, lbl_8055A470);
     if (hybrid != 0) hybrid = createHybrid(hybrid, (s32)driver, (s32)session);
     {
@@ -1463,7 +1463,7 @@ extern "C" void fn_801B6660(void);
 extern u8 PlayerDriverVtbl[];
 /* Construct a PlayerDriver object: install its vtable, clear the two state
    words at +0x34/+0x38 and set the input-source id at +8 to -1. */
-void fn_801912B4(void *driver) {
+void constructPlayerDriver(void *driver) {
     *(void **)driver = PlayerDriverVtbl;
     *(s32 *)((u8 *)driver + 0x34) = 0;
     *(s32 *)((u8 *)driver + 0x38) = 0;
