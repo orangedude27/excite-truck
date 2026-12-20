@@ -5357,7 +5357,7 @@ extern "C" void computeBoxWorldAabb(const void *box, f32 *outMin, f32 *outMax)
     cornerIn += 3;
   }
 }
-extern "C" void fn_801A3174(void *shape) {
+extern "C" void drawChildBeamSphere(void *shape) {
     /* Forward to drawSphereAt (matrix/translation setup via handle gShapeBeamColor):
      * the child referenced at +0xC (its +0x24 position) and a scale formed by
      * adding the two floats at +0x24 and +0x28 of this shape. */
