@@ -91,7 +91,7 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
 }
 #pragma pop
 
-float fn_802A0F7C(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
+float signedPlaneSideDistance(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
     float * __restrict p0 = arg0;
     float * __restrict p1 = arg1;
     volatile float d[2];
@@ -138,7 +138,7 @@ done:
 #pragma scheduling on
 #pragma cplusplus reset
 extern float lbl_805646F0;
-extern float fn_802A0F7C(void *, void *, void *);
+extern float signedPlaneSideDistance(void *, void *, void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -147,8 +147,8 @@ extern float fn_802A0F7C(void *, void *, void *);
 void *findPlaneCrossingNode(void *arg0, void *arg1, void *arg2) {
     s32 count = 0;
     do {
-        float d0 = fn_802A0F7C((char *)arg0 + 8, arg1, arg0);
-        float d1 = fn_802A0F7C((char *)arg0 + 8, *(void **)((char *)arg1 + 0x14), arg0);
+        float d0 = signedPlaneSideDistance((char *)arg0 + 8, arg1, arg0);
+        float d1 = signedPlaneSideDistance((char *)arg0 + 8, *(void **)((char *)arg1 + 0x14), arg0);
         if (d0 < 0.0f && d1 > 0.0f) {
             break;
         }
@@ -190,7 +190,7 @@ extern void destroySubobject(void *, s32);
 extern float lbl_805646F0;
 extern float lbl_805646F4;
 extern float lbl_80564700;
-extern float fn_802A0F7C(void *, void *, void *);
+extern float signedPlaneSideDistance(void *, void *, void *);
 #pragma cplusplus on
 extern "C" void *getSceneCallbackSingleton(void);
 struct Dummy802A1120 {
@@ -257,7 +257,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
         outPoint[1] = *(float *)((char *)node + 4) +
                   step * (*(float *)((char *)*(void * volatile *)((char *)node + 0x14) + 4) -
                           *(float *)((char *)node + 4));
-        if (fn_802A0F7C((char *)*(char **)((char *)path + 0x1C) + 8, outPoint,
+        if (signedPlaneSideDistance((char *)*(char **)((char *)path + 0x1C) + 8, outPoint,
                         *(void **)((char *)path + 0x1C)) >= baseline)
             break;
         step += increment;
