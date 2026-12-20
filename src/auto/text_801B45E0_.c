@@ -222,7 +222,7 @@ int getPrevRingIndex(void *ring) {
 }
 
 /* Advance an index by one within the ring of count entries at +0x1C, wrapping to 0. */
-int getNextRingIndex(int ring, int index) {
+/* Advances an index by one within the ring of count entries at ring+0x1C, wrapping to 0. */ int getNextRingIndex(int ring, int index) {
     int next = index + 1;
     if ((unsigned int)next < *(unsigned int *)(ring + 0x1C)) {
         return next;
