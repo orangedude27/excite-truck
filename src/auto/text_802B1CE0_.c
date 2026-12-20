@@ -162,9 +162,9 @@ extern "C" void fn_802B1E28(void)
         int cap = pool->capacity;
         pool->used = 0;
         pool->storage = nodes;
-
         int total = cap * 0x40;
-        void *dataMem = operatorNewArray(total * 0x14 + 0x10, lbl_8034A3F8);
+        int bytes = total * 0x14 + 0x10;
+        void *dataMem = operatorNewArray(bytes, lbl_8034A3F8);
         pool->data = (Data *)((AllocArray)constructNewArray)(dataMem, (void (*)(void *))releaseMaterialDataBlock, 0, 0x14, total);
 
         for (int i = 0; i < pool->capacity; i++) {
@@ -1010,8 +1010,8 @@ int drawMaterialGroup(int arg0)
 #pragma push
 #pragma dont_inline on
 /* Pointer to the 32-bit element at `index` in the array whose base pointer is stored at `basePtr`. */
-int *getMaterialGroupAt(int *basePtr, int index) {
-    return (int *)((char *)*basePtr + index * 4);
+/* Return the group entry at groupIndex from the group array (array base at +0) of a material set. */ int *getMaterialGroupAt(int *groupSet, int groupIndex) {
+    return (int *)((char *)*groupSet + groupIndex * 4);
 }
 #pragma pop
 
