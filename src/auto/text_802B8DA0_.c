@@ -1525,7 +1525,7 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void rotateVector2D(void *, float);
-extern "C" float fn_802BAD90(float);
+extern "C" float degAngleToRadians(float);
 extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     class Object { public:
         virtual void v0(); virtual void v1(); virtual void v2();
@@ -1572,7 +1572,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     scaleVector2(b, b, e[1]);
     scaleVector2(c, c, e[1]);
     k = lbl_80564CEC;
-    angle = fn_802BAD90(k * ((Object *)arg0)->v8(&lbl_8055CF0C, lbl_80564CD8));
+    angle = degAngleToRadians(k * ((Object *)arg0)->v8(&lbl_8055CF0C, lbl_80564CD8));
     rotateVector2D(b, angle);
     rotateVector2D(c, angle);
     addScaledVec2(a, a, c, lbl_80564CDC);
@@ -1635,7 +1635,7 @@ double sin(double);
 extern float lbl_80564CF0;
 /* Convert an angle in degrees into radians (pi/180); callers feed the result to
  * the sin/cos rotation in rotateVector2D. */
-float fn_802BAD90(float degrees) {
+float degAngleToRadians(float degrees) {
     #define DEG_TO_RAD lbl_80564CF0
     return DEG_TO_RAD * degrees;
     #undef DEG_TO_RAD
