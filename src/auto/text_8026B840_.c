@@ -246,7 +246,7 @@ void fn_8026B8A0(void) {
 #pragma pop
 #pragma push
 #pragma dont_inline on
-BOOL fn_8026BFF0(s32 mode) {
+BOOL isSubjectCameraMode(s32 mode) {
     /* Return TRUE for view modes 3 and 4, FALSE for any other mode id. */
     switch (mode) { case 3: case 4: return TRUE; default: return FALSE; }
 }
@@ -1265,7 +1265,7 @@ extern u32 lbl_8049A1C0[];
 extern f32 sCurrentFov;
 extern s32 lbl_8055F4F0;
 extern f32 lbl_80563D94;
-extern BOOL fn_8026BFF0(s32);
+extern BOOL isSubjectCameraMode(s32);
 extern s32 getCameraSubject(s32);
 extern void *getRegisteredObject(s32);
 extern void transformPoint(void *, void *, void *);
@@ -1278,7 +1278,7 @@ void fn_8026DAA8(void *arg0) {
     void *self = arg0;
 
     if (*(u8 *)((u8 *)self + 0x138) != 0 &&
-        !fn_8026BFF0((s32)lbl_8055F4E0)) {
+        !isSubjectCameraMode((s32)lbl_8055F4E0)) {
         *(Block8 *)sCurrentDebugMatrix = *(Block8 *)((u8 *)self + 0x58);
         *(u32 *)((u8 *)sCurrentDebugMatrix + 0x20) = *(u32 *)((u8 *)self + 0x78);
         *(Block2 *)((u8 *)sCurrentDebugMatrix + 0x24) = *(Block2 *)((u8 *)self + 0x7C);
@@ -1450,7 +1450,7 @@ void fn_8026DDD8(s32 arg0) {
                 g[17] = lbl_80563D78;
                 g[18] = lbl_80563D78;
             }
-        } else if (fn_8026BFF0(arg0) != 0 && fn_8026BFF0((s32)lbl_8055F4E0) == 0) {
+        } else if (isSubjectCameraMode(arg0) != 0 && isSubjectCameraMode((s32)lbl_8055F4E0) == 0) {
             f32 *q = (f32 *)sCurrentDebugMatrix;
             q[0] = lbl_80563D94;
             q[1] = lbl_80563D78;
@@ -1464,7 +1464,7 @@ void fn_8026DDD8(s32 arg0) {
             q[9] = lbl_80563D78;
             q[10] = lbl_80563D78;
             q[11] = lbl_80563D78;
-        } else if (fn_8026BFF0(arg0) == 0 && fn_8026BFF0((s32)lbl_8055F4E0) != 0) {
+        } else if (isSubjectCameraMode(arg0) == 0 && isSubjectCameraMode((s32)lbl_8055F4E0) != 0) {
             void *p;
             getCameraSubject(0);
             p = ((void *(*)(void))getRegisteredObject)();
