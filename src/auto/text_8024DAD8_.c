@@ -2411,9 +2411,8 @@ extern "C" void fn_80251B04(void *arg0) {
     extern double __fabs(double);
     extern f32 getScreenFadeFactor(void);
     extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
-    f32 temp_f3, temp_f10, f27, f26, f23;
+    f32 temp_f3, temp_f10, f27, f26;
     s32 off, i;
-    f32 temp;
     f32 temp2;
 
     temp_f10 = (f32)((s32)sScreenHeight / 2);
@@ -2428,22 +2427,20 @@ extern "C" void fn_80251B04(void *arg0) {
     for (; i < *(s32 *)((char *)arg0 + 0x1C); off += 0xC, i++) {
         char *p = *(char **)((char *)arg0 + 0x18) + off;
         f32 a, b, s, y, arg3, arg4, arg6, arg7;
-        f32 *temp3;
+        f32 temp;
 
-        temp3 = (f32 *)(p + 8);
-        a = lbl_80563964 - (f32)__fabs(*temp3);
+        a = lbl_80563964 - (f32)__fabs(*(f32 *)(p + 8));
         a = a < f26 ? a : f26;
-        temp2 = f27 - lbl_80563980 * (lbl_805639A8 * (lbl_80563964 - a));
-        temp = lbl_805639A8 * a;
-        s = temp;
+        temp = f27 - (lbl_80563964 - a) * lbl_805639A8 * lbl_80563980;
+        temp2 = temp;
+        s = (lbl_805639A8 * a);
         arg3 = lbl_805639AC * ((f32)i - (*(f32 *)((char *)arg0 + 0x28))) - lbl_805639B0;
         y = temp2;
         b = (f32)__fabs((*(f32 *)((char *)arg0 + 0x28)) - (f32)i);
         if (lbl_80563964 < b) {
             b = lbl_80563964;
         }
-        f23 = 0.0f;
-        b = b > f23 ? b : f23;
+        b = b > (0.0f) ? b : (0.0f);
         arg6 = s + lbl_805639A4 * a;
         arg7 = lbl_80563964 - b;
         arg4 = y + lbl_805639B4 * a;
@@ -2915,7 +2912,7 @@ s32 fn_80252468(void *list) { return *(s32 *)((char *)list + 8); }
 
 /* Returns the base address of the indexed 0x48-byte chassis record in the
    ChassisList's array (the array pointer lives at +4 of the list). */
-s32 fn_80252470(void *list, s32 chassisIndex) {
+s32 getChassisRecord(void *list, s32 chassisIndex) {
     s32 offset = chassisIndex * 0x48;
     s32 *records = *(s32 **)((char *)list + 4);
     return (s32)records + offset;
