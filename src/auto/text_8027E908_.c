@@ -4462,7 +4462,7 @@ extern "C" int allListItemsValid(void *list) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v9();
 }
 #pragma cplusplus on
-extern "C" void forwardTBlackPlaneSubV10(void* plane) {
+/* Forward virtual v10() to this black plane's sub-object (m_a). */ extern "C" void forwardTBlackPlaneSubV10(void* plane) {
     /* Forward v10() to the sub-object m_a of this black plane. */
     ((ebi::title::TBlackPlane*)plane)->m_a->v10();
 }
