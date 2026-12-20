@@ -50,7 +50,7 @@ long GetPlayerCarIndex(long);
 long isInteriorViewEnabled(long);
 float setGlobalDrawScalar(void *, float);
 void drawVehicleInteriorView(void *);
-void fn_801ECC70(void *);
+void applyOwnerDrawScaleToRender(void *);
 float GetWheelTireRadius(long);
 long fn_80201018(long, void *, long);
 long isVehicleOwnerEffectPending();
@@ -540,7 +540,7 @@ void updateVehicleLodIndex(void *vehicleRender) {
 }
 /* Apply the vehicle owner's draw scale, scaled by the saved global draw scale,
  * through setGlobalDrawScalar; vehicleRender+0x3C points to that owner. */
-void fn_801ECC70(void *vehicleRender) {
+void applyOwnerDrawScaleToRender(void *vehicleRender) {
     void *owner = *(void **)((char *)vehicleRender + 0x3C);
     setGlobalDrawScalar(owner, sSavedRenderState[2] * *(float *)((char *)owner + 0x2CC));
 }
@@ -640,14 +640,14 @@ void drawVehiclesForPass(long renderObj, long pass) {
     setLightAmbientColor(savedAmbientColor);
     setDrawListColor(savedDrawColor);
 }
-/* Refresh one vehicle's model when the instance at +0x184 exists: derive the update flag from the current entry (byte +5) and the owner state (+0x2C0 bit 0x100), apply the owner draw scale (fn_801ECC70), then rebuild the model transform (fn_80201018). */ /* Refresh one vehicle's model when it has an instance: derive the alternate-draw flag from the current part entry and the owner state, apply the draw scale, and rebuild the model transform. */ void updateVehicleModel(void *vehicleRender) {
+/* Refresh one vehicle's model when the instance at +0x184 exists: derive the update flag from the current entry (byte +5) and the owner state (+0x2C0 bit 0x100), apply the owner draw scale (applyOwnerDrawScaleToRender), then rebuild the model transform (fn_80201018). */ /* Refresh one vehicle's model when it has an instance: derive the alternate-draw flag from the current part entry and the owner state, apply the draw scale, and rebuild the model transform. */ void updateVehicleModel(void *vehicleRender) {
     long updateEnabled;
     char *entryTable;
     long owner;
     long entryIndex;
     char *entry;
     /* If object+0x184 is set, compute a flag from the indexed entry (+0x170/+0x3F8) and owner
-       state (+0x3C, bit 0x100 at +0x2C0 clear => flag 1), run fn_801ECC70, then call fn_80201018. */
+       state (+0x3C, bit 0x100 at +0x2C0 clear => flag 1), run applyOwnerDrawScaleToRender, then call fn_80201018. */
     if (*(long *)((char *)vehicleRender + 0x184) != 0) {
         updateEnabled = 0;
         entryIndex = *(long *)((char *)vehicleRender + 0x3F8);
@@ -658,7 +658,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             if ((*(long *)(owner + 0x2C0) & 0x100) == 0)
                 updateEnabled = 1;
         }
-        fn_801ECC70(vehicleRender);
+        applyOwnerDrawScaleToRender(vehicleRender);
         fn_80201018(*(long *)((char *)vehicleRender + 0x184), *(void **)((char *)vehicleRender + 0x3C), updateEnabled);
     }
 }
@@ -679,7 +679,7 @@ void drawVehicleParts(void *vehicleRender) {
      * the other way round.  The bits a group drew come off the list as it goes,
      * and whatever is left once all the groups have had their say is submitted
      * again with the vehicle's own pose (+0x4A0) unless SkipRestOfParts is set.
-     * fn_801ECC70 sets the model's draw scale for the pass and drawLeftoverVehicleParts
+     * applyOwnerDrawScaleToRender sets the model's draw scale for the pass and drawLeftoverVehicleParts
      * submits what it leaves over. */
     extern void *getSceneState(void);   /* the render state's flags block */
     extern void drawLeftoverVehicleParts(void *);
@@ -696,7 +696,7 @@ void drawVehicleParts(void *vehicleRender) {
     #define ZeroEps         *(float *)&s_floatEpsilon /* 1.19e-7: near enough to zero */
     #define SkipRestOfParts lbl_8055E614    /* set: leave the bits no group drew */
     #define PartKeyParam    lbl_8055EBC0    /* the second word of every part key */
-    #define SetDrawScale    fn_801ECC70     /* this model's scale for the pass */
+    #define SetDrawScale    applyOwnerDrawScaleToRender     /* this model's scale for the pass */
     #define ResetPartKeys   fn_802DAC54     /* start the part-key arena over */
     #define NewPartKey      fn_802C7A40     /* a key: a part name and two words */
     #define DrawPart        MRModel_SubmitInstanceAt     /* a part, with its pose and its bits */
@@ -773,14 +773,14 @@ void drawVehicleParts(void *vehicleRender) {
 #pragma pop
 
 /* Updates 4 per-slot records for this object when the owner's selected entry matches the current one. */
-/* Draw this vehicle's four wheels: apply the owner's draw scale (fn_801ECC70), then for each of the 4 wheel handles at +0x4D4 submit the detached-wheel instance from the record at *(vehicle+0x3C) + i*0x6C, flagged with whether the vehicle is the player's car. */ void drawVehicleWheels(void *vehicle) {
+/* Draw this vehicle's four wheels: apply the owner's draw scale (applyOwnerDrawScaleToRender), then for each of the 4 wheel handles at +0x4D4 submit the detached-wheel instance from the record at *(vehicle+0x3C) + i*0x6C, flagged with whether the vehicle is the player's car. */ void drawVehicleWheels(void *vehicle) {
     long recordOffset;
     char *wheelHandlePtr;
     long isPlayerCar;
     long i;
     char *record;
 
-    ((void (*)(void))fn_801ECC70)();
+    ((void (*)(void))applyOwnerDrawScaleToRender)();
     isPlayerCar = *(long *)((char *)vehicle + 0x40) == GetPlayerCarIndex(-1);
     i = 0;
     wheelHandlePtr = (char *)vehicle;
@@ -835,7 +835,7 @@ extern unsigned char lbl_8055EBC4;
         /* The vehicle is only being shown, not driven: reset the level-of-detail
          * scale, force every wheel to its first (nearest) model, and rebuild the
          * wheel instances from the vehicle's own data. */
-        fn_801ECC70(vehicleRender);
+        applyOwnerDrawScaleToRender(vehicleRender);
         {
             long wheel;
             char *slotBase;
