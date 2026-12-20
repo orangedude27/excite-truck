@@ -6336,7 +6336,7 @@ extern f32 lbl_80562300;
 extern void addOffsetVector(void*, void*);
 extern void transformInputToWorld(void*);
 extern void drawSphereAt(void*, s32, f32);
-void notifySolid(s32 solid) {
+/* If the solid/instance has a notify interface at +0x48, dispatch it to every listener in the first dispatch list. */ void notifySolid(s32 solid) {
     /* If the solid/instance has a notify interface at +0x48, dispatch it to every listener in the first dispatch list (notifySolidListeners). */
     if (*(s32*)((u8*)solid + 0x48) != 0) {
         notifySolidListeners();
