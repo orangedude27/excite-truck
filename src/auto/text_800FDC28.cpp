@@ -180,9 +180,9 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8(voi
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, &insertPos, listNode);
 }
 #pragma pop
-extern "C" s32 isStrmSoundTempSpecialHandleAttached(void* sound) {
+/* Return 1 when this stream sound has a temp special handle attached (StrmSound::mTempSpecialHandle at +0x5F4, non-null), else 0. */ extern "C" s32 isStrmSoundTempSpecialHandleAttached(void* strmSound) {
     /* Return nonzero when the stream sound's state word at offset 0x5F4 is set. */
-    return *(s32*)((u8*)sound + 0x5F4) != 0;
+    return *(s32*)((u8*)strmSound + 0x5F4) != 0;
 }
 
 /* Detach this stream sound from its SoundHandle: pass the handle stored at
