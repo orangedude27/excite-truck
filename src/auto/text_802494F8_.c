@@ -1745,7 +1745,7 @@ void decrementSoundCount(void *sound) {
     *(s32 *)((char *)obj + 0x10) = capped;
 }
 
-s32 fn_8024BB7C(void *obj) {
+s32 getDifficultyName(void *obj) {
     /* Return the difficulty-name string from lbl_802FA4B0 selected by the index at +0x10. */
     return *(s32 *)((char *)lbl_802FA4B0 + (*(s32 *)((char *)obj + 0x10) << 3) + 4);
 }
