@@ -2161,9 +2161,10 @@ public:
         return;
     ((Struct804BFF80 *)&gDebugInputState)->str1[0] = emptyStringByte;
 }
+/* Camera validity callback installed by initDebugResources via setCameraValidityCallback:
+ * reports the camera valid while the debug UI state's secondary name filter (str2 at +0x34) is empty. */
 s32 debugCameraValidityCheck(void) {
-    /* Registered update-check callback: true while the state byte at gDebugInputState+0x34 is zero. */
-    return (s8)*((u8 *)&gDebugInputState + 0x34) == 0;
+    return (s8)((Struct804BFF80 *)&gDebugInputState)->str2[0] == 0;
 }
 
 #pragma push
