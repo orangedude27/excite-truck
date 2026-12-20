@@ -962,7 +962,7 @@ void fn_801F1494(int arg0, void *arg1, short arg2) {
 }
 #pragma pop
 float GetWheelTireRadius(void **objHandle) {
-    /* Returns the tire radius (WheelMod +0x18) of the wheel instance referenced by the handle. */
+    /* Reads the tire radius (offset +0x18) of the wheel instance the handle points at. */
     return *(float *)((char *)*objHandle + 0x18);
 }
 
