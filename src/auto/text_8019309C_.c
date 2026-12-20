@@ -2366,7 +2366,7 @@ void fn_80196414(void *arg0) {
 
 #pragma dont_inline on
 /* Normalize the controller's XY vector (updateDriverSteeringDirection), but only while its state is 0. */
-void maybeUpdateDriverSteeringDirection(void *controller) {
+/* Update the driver's steering direction only while the controller state (+0x210) is 0; the goto chain mirrors the original branch layout. */ void maybeUpdateDriverSteeringDirection(void *controller) {
     int state = *(int *)((char *)controller + 0x210);
     if (state == 1) {
         goto done;
