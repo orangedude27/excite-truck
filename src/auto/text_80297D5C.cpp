@@ -1708,7 +1708,7 @@ extern float lbl_8056460C; /* 2.0f */
 
 /* Reset the float field (+0x24) of one 0x2C-byte slot in the global animation
  * table to its default value (onePointZero, 1.0f). */
-extern "C" void setBoostFireSlotLifetime(void *slots, void *slotIndex) {
+/* Reset the float field (+0x24) of one 0x2C-byte slot in the boost-fire animation table to 1.0f (onePointZero). */ extern "C" void setBoostFireSlotLifetime(void *slots, void *slotIndex) {
     *(float *)((char *)slots + (int)slotIndex * 0x2C + 0x24) = onePointZero;
 }
 
