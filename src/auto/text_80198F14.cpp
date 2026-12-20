@@ -2939,7 +2939,7 @@ extern "C" void transformInputToWorld(void* effect) {
 
 /* Forward to the collision-response helper fn_8019AC44, supplying obj's embedded
  * position vector (obj+0x34), its result vector (obj+0x40) and the scale at obj+0x24. */
-extern "C" void applyShapeCollisionResponse(void* obj) {
+/* Forward to the collision-response helper fn_8019AC44 with the shape's position (+0x34), result vector (+0x40) and scale (+0x24). */ extern "C" void applyShapeCollisionResponse(void* obj) {
     fn_8019AC44(obj, (u8*)obj + 0x34, (u8*)obj + 0x40, *(f32*)((u8*)obj + 0x24));
 }
 
