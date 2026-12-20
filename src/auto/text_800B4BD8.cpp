@@ -12250,7 +12250,7 @@ extern "C" s32 vfStatusToMask(s32 status) {
 }
 #pragma dont_inline reset
 
-extern "C" s32 fn_800B73CC(s32 cond, s32 value) {
+extern "C" s32 selectOnSuccess(s32 cond, s32 value) {
     /* Return value only when cond is zero; any other condition yields 0. */
     switch (cond) {
     default:
@@ -12341,7 +12341,7 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
     } else {
         VF_LAST_ERROR = result;
     }
-    return ((s32 (*)(s32, s32))fn_800B73CC)(result, handle);
+    return ((s32 (*)(s32, s32))selectOnSuccess)(result, handle);
 }
 
 extern "C" s32 fn_800B1EB8(s32, s32, s32, s32, s32 *);
