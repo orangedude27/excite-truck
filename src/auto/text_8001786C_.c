@@ -68,7 +68,7 @@ extern s32 getRecordEntryCount(void);
 extern void* getBaseDriver(s32);
 extern void* getVehicleByIndex(s32);
 extern void warnIfUnclassifiedVehicle(s32);
-extern char lbl_8055D564;
+extern char gForceEnabled;
 extern void* gForcedEntryCount;
 s32 atoi(void);
 #pragma scheduling invalid_target
@@ -639,7 +639,7 @@ void setForceChassisName(const char* chassisName) {
 
 /* Enable the debug force option by setting its flag byte to 1. */
 void setForceEnabled(void) {
-    lbl_8055D564 = 1;
+    gForceEnabled = 1;
 }
 
 /* Shuffle the indexed word array. Reload its base after the random call. */
