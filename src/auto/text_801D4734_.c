@@ -2986,7 +2986,7 @@ extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
 #pragma pop
 
 /* Return the "WorldMorph_ASE" resource name string. */
-void *getWorldMorphASEName(void) {
+/* Returns the "WorldMorph_ASE" resource name string. */ void *getWorldMorphASEName(void) {
 #define STR_WORLD_MORPH_ASE sWorldMorphASEName
     return STR_WORLD_MORPH_ASE;
 #undef STR_WORLD_MORPH_ASE
