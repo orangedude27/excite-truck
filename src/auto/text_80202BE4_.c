@@ -609,9 +609,8 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   *(dest++) = w10;
   *dest = w11;
       queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
-  fn_802C8D74();
+  DrawList_RestoreNormalMode();
 }
-#pragma scheduling invalid_target
 void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
     f32 var_f0;
     f32 var_f1;
