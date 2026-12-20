@@ -1695,7 +1695,7 @@ extern "C" u32 fn_800FE0DC(void *manager);
 extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv(void);
-extern "C" void fn_800FE804(void *arg0);
+extern "C" void wakeSoundTaskThread(void *arg0);
 extern "C" const char lbl_80324E88[];
 extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     struct Scratch { s32 bankInfo[4]; s32 seqInfo[4]; } scratch;
@@ -1748,7 +1748,7 @@ extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
         *(void **)((u8 *)task + 0x2C) = (u8 *)arg0 + 8;
         AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(TaskManager_GetInstance(), task, 1);
     }
-    fn_800FE804(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
+    wakeSoundTaskThread(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
     return 3;
 }
 #pragma pop
@@ -1758,7 +1758,7 @@ extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
 extern "C" u32 fn_800FE0DC(void *manager);
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv(void);
-extern "C" void fn_800FE804(void *arg0);
+extern "C" void wakeSoundTaskThread(void *arg0);
 extern "C" char lbl_80325684[];
 extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(unsigned long);
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(void);
@@ -1935,7 +1935,7 @@ extern "C" s32 fn_800F73E4(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     *((void **) (((u8 *) task) + 0x24)) = ((u8 *) self) + 8;
   }
   AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(TaskManager_GetInstance(), task, 1);
-  fn_800FE804(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
+  wakeSoundTaskThread(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
   return 3;
 }
 
@@ -1966,7 +1966,7 @@ extern "C" s32 fn_800F7528(void *self, void *arg1, unsigned long arg2, long arg3
             arg10, arg9, *(__StrmMutexRef *)((u8 *)self + 8));
     }
     AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(TaskManager_GetInstance(), task, 2);
-    fn_800FE804(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
+    wakeSoundTaskThread(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
     return 3;
 }
 

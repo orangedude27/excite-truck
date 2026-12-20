@@ -1109,7 +1109,7 @@ extern "C" u32 fn_800FE0DC(void *manager);
 extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv(void);
-extern "C" void fn_800FE804(void *arg0);
+extern "C" void wakeSoundTaskThread(void *arg0);
 extern "C" const char lbl_80324E88[];
 
 #pragma pop
@@ -1119,7 +1119,7 @@ extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
 extern "C" u32 fn_800FE0DC(void *manager);
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv(void);
-extern "C" void fn_800FE804(void *arg0);
+extern "C" void wakeSoundTaskThread(void *arg0);
 extern "C" char lbl_80325684[];
 extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(unsigned long);
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(void);
