@@ -390,10 +390,10 @@ float getCreditsClock(void) {
 }
 
 void syncCreditsObjectTimer(void) {
-    extern float lbl_8055C454;
+    extern float sCreditsTimer;
     /* Copy the shared timer global into the current credits object's timer field (+0x1C). */
 #define sCurrentObject sCreditsObject
-    *(float *)((char *)sCurrentObject + 0x1C) = lbl_8055C454;
+    *(float *)((char *)sCurrentObject + 0x1C) = sCreditsTimer;
 #undef sCurrentObject
 }
 #pragma dont_inline off
@@ -401,7 +401,7 @@ void syncCreditsObjectTimer(void) {
 #pragma scheduling invalid_target
 /* Initialize a credits/gate object: gate (+0x18) = 0.5, timer (+0x1C) = 1.5, rise (+0x20) = 0.0. */ void initCreditsGateObject(void *obj) {
     extern float lbl_80563BF8;
-    extern float lbl_8055C454;
+    extern float sCreditsTimer;
     extern float lbl_80563BF0;
     float riseValue;
     float gateValue;
@@ -410,7 +410,7 @@ void syncCreditsObjectTimer(void) {
     gateValue = lbl_80563BF8;
     riseValue = lbl_80563BF0;
     *(float *)((char *)obj + 0x18) = gateValue;
-    timerValue = lbl_8055C454;
+    timerValue = sCreditsTimer;
     *(float *)((char *)obj + 0x1C) = timerValue;
     *(float *)((char *)obj + 0x20) = riseValue;
 }
@@ -1053,20 +1053,20 @@ void fn_8026557C(void *arg0, float extraDelay) {
 }
 
 void fn_80265584(void *obj) {
-    extern float lbl_8055C454;
-    /* Store the shared timer (lbl_8055C454) into this object's timer field at
+    extern float sCreditsTimer;
+    /* Store the shared timer (sCreditsTimer) into this object's timer field at
      * +0x1C, then reload the global from the object's gate field at +0x18. */
-    *(float *)((char *)obj + 0x1C) = lbl_8055C454;
-    lbl_8055C454 = *(float *)((char *)obj + 0x18);
+    *(float *)((char *)obj + 0x1C) = sCreditsTimer;
+    sCreditsTimer = *(float *)((char *)obj + 0x18);
 }
 
 extern char creditsObjectVtable[];
 extern float lbl_80563BF0;
-extern float lbl_8055C454;
+extern float sCreditsTimer;
 void fn_80265598(void *obj) {
-    extern float lbl_8055C454;
+    extern float sCreditsTimer;
     /* Publish this object's timer field (+0x1C) as the shared timer global. */
-#define s_sharedTimer lbl_8055C454
+#define s_sharedTimer sCreditsTimer
     s_sharedTimer = *(float *)((char *)obj + 0x1C);
 #undef s_sharedTimer
 }
