@@ -1820,7 +1820,7 @@ extern "C" s16* GetVariablePtr__Q46nw4hbm3snd6detail8SeqTrackFi(void*, s32);
 extern "C" void SetMute__Q46nw4hbm3snd6detail8SeqTrackFQ36nw4hbm3snd7SeqMute(void *, s32);
 extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void *, s32);
 extern "C" void FreeAllChannel__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
-extern "C" s32 fn_800F016C(s32 array, s32 index);
+extern "C" s32 getSeqPlayerTrack(s32 array, s32 index);
 extern "C" void OSReport(const char *, ...);
 extern u8 lbl_8055DE38;      /* MmlParser: printvar enabled flag */
 extern char lbl_80559838[2]; /* "T" */
@@ -2049,7 +2049,7 @@ void MmlParser::CommandProc(MmlSeqTrack *track, u32 command, s32 arg1, s32 arg2)
 
       case 0x88:
       {
-        void *dest = (void *) fn_800F016C((s32) player, arg1);
+        void *dest = (void *) getSeqPlayerTrack((s32) player, arg1);
         if (dest == 0)
         {
           Warning__Q26nw4hbm2dbFPCciPCce(str, 0x219, str + 0x12C);
@@ -3592,7 +3592,7 @@ restore:
 }
 
 // Returns the SeqTrack pointer at trackNo from the player's 16-entry track array at +0x9C, or 0 if out of range.
-extern "C" s32 fn_800F016C(s32 player, s32 trackNo) {
+extern "C" s32 getSeqPlayerTrack(s32 player, s32 trackNo) {
     if (trackNo > 0xF) {
         return 0;
     }
