@@ -12,7 +12,7 @@ extern int operatorNewArray(int, const char *);
 extern void *constructNewArray(void *, void *, int, int, int);
 extern void fn_80278284(void);
 extern char moviePlayingBack;
-extern char lbl_8055F5BB;
+extern char cscriptDemoActive;
 extern char moviePlayPending;
 extern char moviePlayFlag;
 extern int gFrameCount;
@@ -52,7 +52,7 @@ void fn_80278210(void) {}
     /* Initialize the cscript movie-capture subsystem: allocate the empty 2-slot
      * keyframe list and reset the recording, playback and tick-range globals. */
 #define sPlayFlag     moviePlayFlag
-#define sDemoActive   lbl_8055F5BB
+#define sDemoActive   cscriptDemoActive
 #define sPlayingBack  moviePlayingBack
 #define sPlayPending  moviePlayPending
 #define sPlayEndTick  playEndTick
@@ -294,7 +294,7 @@ char fn_802787F4(void) {
 }
 
 #define sPlayingBack moviePlayingBack /* 1 while the captured movie plays back */
-#define sDemoActive  lbl_8055F5BB /* 1 while the scripted replay/demo runs */
+#define sDemoActive  cscriptDemoActive /* 1 while the scripted replay/demo runs */
 /* Return 1 if any scripted-movie playback is active: either the captured
  * movie is playing back, or the scripted replay/demo mode is running. */
 int fn_802787FC(void) {
@@ -311,7 +311,7 @@ int fn_802787FC(void) {
     return (unsigned char)moviePlayingBack != 0 ? 0 : (unsigned char)moviePlayFlag;
 }
 
-extern char lbl_8055F5BB;
+extern char cscriptDemoActive;
 extern char moviePlayPending;
 extern char moviePlayFlag;
 extern int gFrameCount;
@@ -378,7 +378,7 @@ void fn_8027888C(char playFlag) {
 
 void fn_80278894(char demoActive) {
     /* Set the global scripted-replay/demo active flag. */
-#define sDemoActive lbl_8055F5BB
+#define sDemoActive cscriptDemoActive
     sDemoActive = demoActive;
 #undef sDemoActive
 }
