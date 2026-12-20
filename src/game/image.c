@@ -2,7 +2,7 @@
 // Recovered TU window 0x802C5130..0x802C5364+thunk (see docs/attribution_analysis.md).
 // Static-init thunk initStaticRecordSentinel (+ .ctors slot 0x802ED5A0) remains in
 // auto/text_802C5364_.c pending a promotion pass.
-extern void releaseArtSet(void);
+extern void releaseArtSet(void *);
 extern int countArtSetEntries(void);
 typedef float f32;
 extern f32 getPictureWidth(int);
