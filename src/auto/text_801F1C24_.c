@@ -1755,7 +1755,7 @@ void flareSourceByteSwap(void *self, volatile unsigned char *params) {
 }
 
 #pragma scheduling invalid_target
-void fn_801F4270(void) {
+void panicLocalFlareSourceUnsupported(void) {
     /* Abort with a panic: local flare sources are not supported by trackmod. */
     #define sLocalFlareUnsupported lbl_8033AAE0
     Abend_Panic(sLocalFlareUnsupported);
@@ -1766,7 +1766,7 @@ void fn_801F4270(void) {
  * per-frame draw method the other scene objects implement (Sky's is
  * updateSkyPlaneMask, PointFacing's drawPointFacing).  Flares draw nothing at all:
  * trackmod has no support for local flare sources, which the class's
- * +0x10 method (fn_801F4270) reports by panicking. */
+ * +0x10 method (panicLocalFlareSourceUnsupported) reports by panicking. */
 void fn_801F4280(void) {
 
 }
