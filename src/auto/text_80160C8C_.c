@@ -2911,7 +2911,7 @@ extern u8 gTutorialSkipSound;
     return 0;
 }
 
-s32 fn_80164634(void *hud) {
+s32 hudTimerPastLimit(void *hud) {
     /* HUD timer: true once the elapsed value (+0x98) has passed its limit (+0x84). */
     return *(float *)((char *)hud + 0x98) > *(float *)((char *)hud + 0x84);
 }
