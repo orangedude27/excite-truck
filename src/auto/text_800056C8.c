@@ -447,7 +447,7 @@ extern void *operatorNew(s32, const char *);
 extern void *initLapInfoHud(void *, s32);
 extern void requestPhysicsMode(s32, s32);
 extern s32 shouldShowPreRaceOverlay(void);
-extern s32 fn_801B8900(void);
+extern s32 queryArenaMasterPostRaceOverlay(void);
 extern void *createSaveObject(void *);
 extern void *ArtSetGet(void *);
 extern void *lbl_8055D344;
@@ -550,7 +550,7 @@ extern "C" void fn_80005C88(void) {
         ((Dummy *)object_5)->v5();
     }
     *(void **)((u8 *)gOverlayManager + 0x58) = object_5;
-    if (fn_801B8900() != 0) {
+    if (queryArenaMasterPostRaceOverlay() != 0) {
         object_6 = operatorNew(8, (const char *)(strings + 0x138));
         if (object_6 != 0) {
             *(void **)object_6 = lbl_802FB2DC;

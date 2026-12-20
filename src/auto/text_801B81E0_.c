@@ -622,7 +622,7 @@ extern "C" void getGreenFlagDelay(void) {
     }
     ((Dummy_801B8318 *)gArenaMaster)->f12();
 }
-extern "C" void fn_801B8900(void) {
+extern "C" void queryArenaMasterPostRaceOverlay(void) {
     /* Forward the f30() virtual call to the arena-event master object (gArenaMaster). */
     ((Dummy_801B8318 *)gArenaMaster)->f30();
 }
