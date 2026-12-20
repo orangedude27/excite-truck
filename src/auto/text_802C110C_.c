@@ -610,7 +610,7 @@ struct TreeHitRecord {
 };                     /* 0x48 */
 #endif
 
-struct TreeHitEvent {  /* the 0x20-byte payload of efx event 10, fn_801796EC */
+struct TreeHitEvent {  /* the 0x20-byte payload of efx event 10, appendObjectEventRecord */
     f32 pos[3];        /* 0x00 where the tree was hit */
     f32 velocity[3];   /* 0x0C the player's velocity */
     s16 angle;         /* 0x18 the player's heading */
@@ -628,7 +628,7 @@ struct PlayerObject {  /* one of the eight players of registeredObjects, getRegi
 #define TREE_CLASS_EVENT_ID 0x40 /* offsetof(struct TreeClass, eventId) */
 
 extern void *getRegisteredObject(int);
-extern void fn_801796EC(int, void *, int);
+extern void appendObjectEventRecord(int, void *, int);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -696,7 +696,7 @@ extern void fn_801796EC(int, void *, int);
                     pos[2] = z;
                     pos[1] = coord;
                     event.eventId = classEntry[TREE_CLASS_EVENT_ID / 4];
-                    fn_801796EC(10, &event, 0x20);
+                    appendObjectEventRecord(10, &event, 0x20);
                 }
             }
         }

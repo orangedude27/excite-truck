@@ -135,7 +135,7 @@ typedef struct { f32 pos[3]; f32 velocity[3]; s16 angle; s32 value; } Event80155
 extern u8 lbl_80559FB8[1];
 extern f32 lbl_8056172C, lbl_80561730;
 extern s32 isSceneActive(void);
-extern void fn_801796EC(s32, void *, s32);
+extern void appendObjectEventRecord(s32, void *, s32);
 extern void requestTruckInvulnerableSound(void *);
 extern void dispatchChallengeSubTask(s32, s32, s32);
 extern void Sound3D_setAuxGroup(void *, s32, s32);
@@ -2074,7 +2074,6 @@ extern void fn_80167834(void);
 extern void registerSceneObjects(void);
 extern s32 isWidescreenMode(void);
 extern s32 loadFontTexture(void *);
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void *createBetamaster(void) {
     class LfoObj {
@@ -2163,7 +2162,6 @@ extern "C" void *createBetamaster(void) {
     }
     return obj;
 }
-
 extern void freeNewArrayBlock(long);
 #pragma cplusplus on
 extern "C" void freeNewArrayBlock(s32);
@@ -5463,7 +5461,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
                     event.velocity[1]=*(f32 *)(player2+0x11C);
                     event.velocity[2]=*(f32 *)(player2+0x120);
                     event.angle=*(s16 *)(player2+0x6C); event.value=0x96;
-                    fn_801796EC(10,&event,0x20);
+                    appendObjectEventRecord(10,&event,0x20);
                 }
                 entry[4]=0;
                 second[0]=one2; second[1]=zero2; second[2]=zero2;

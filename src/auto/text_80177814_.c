@@ -1687,7 +1687,7 @@ char fn_801796C4(void) {
 }
 
 extern int lbl_80431874[];
-long fn_801796EC(long eventType, long payload, long size) {
+long appendObjectEventRecord(long eventType, long payload, long size) {
     /* Append a tagged EFX event record (type + payload) to the primary event-log buffer; returns the offset used. */
     #define AppendEvent appendTaggedRecord /* appends a tagged payload to a growable event buffer */
     #define sEventBuffer lbl_80431874 /* primary EFX event-log buffer */

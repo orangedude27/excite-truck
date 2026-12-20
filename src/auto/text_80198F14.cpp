@@ -152,7 +152,7 @@ extern "C" void fn_8019EBC0(void*);
 extern "C" void fn_8019F3D0(void);
 extern "C" void fn_801A49E8(void*);
 extern "C" void notifySolid(s32);
-extern "C" void fn_801796EC(s32, s32*, s32);
+extern "C" void appendObjectEventRecord(s32, s32*, s32);
 extern "C" s32 fn_8012C4E4(void*, void*, s32);
 extern "C" s32 fn_801CFF18(s32, s32);
 extern "C" void notifyListeners(void);
@@ -6262,7 +6262,7 @@ check:
         } local;
         local.value = *(s32*)((u8*)soevent + 0x38);
         local.type = active;
-        fn_801796EC(12, (s32*)&local.value, 8);
+        appendObjectEventRecord(12, (s32*)&local.value, 8);
         *(u8*)((u8*)soevent + 0x40) = active;
     }
 }
@@ -6403,6 +6403,8 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
+char *__repair_addr;
+
     u8* p = (u8*)arg0;
     u8* q = p + 4;
     s32 magic;
@@ -6417,7 +6419,9 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
             q += 0x18;
         }
     }
-    *(s32*)(p + 0x48) = 0;
+__repair_addr = (char *)(p + 0x48);
+
+    *(s32*)(__repair_addr) = 0;
     magic = *(s32*)((u8*)arg2 + 0x18);
     if (arg1) Swap4((u8*)&magic);
     switch (magic) {

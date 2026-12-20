@@ -389,7 +389,7 @@ extern void fn_8017D404(float *, int, float, float, int);
 /* On a ball-body impact, validate placement/enabled state and game flags, record the body's position and velocity in an EFX event, apply a radial blast near the body, update the attached effect objects, then detach the body for repositioning and forward the event to the base handler. */ void handleBallBodyImpact(void *body, int arg1, int arg2, int impactType, int sourceId) {
     extern int s_optionFlags;
     extern float floatOnePointZero, lbl_80561C10, lbl_80561C14;
-    extern void fn_801796EC(int, void *, int);
+    extern void appendObjectEventRecord(int, void *, int);
     extern void fn_8017D2C8(void *, int, int, int, int);
     float savedState[6];
     float z, x, y;
@@ -424,7 +424,7 @@ extern void fn_8017D404(float *, int, float, float, int);
     savedState[3] = *(float *)(bodyBytes + 0x118);
     savedState[4] = *(float *)(bodyBytes + 0x11C);
     savedState[5] = *(float *)(bodyBytes + 0x120);
-    fn_801796EC(8, savedState, 0x18);
+    appendObjectEventRecord(8, savedState, 0x18);
     fn_8017D404((float *)(bodyBytes + 0x60), sourceId,
                 lbl_80561C10, lbl_80561C14, *(int *)(bodyBytes + 0x1F8));
 
