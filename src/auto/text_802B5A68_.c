@@ -519,7 +519,7 @@ void restartBrushRefreshTimer(void) {
 
 #pragma pop
 /* Return nonzero when the debug viewer's selected-object index is at its sentinel value 7. */
-s32 fn_802B6270(void) {
+s32 isNoDebugObjectSelected(void) {
 #define objectIndex debugSelectedObjectIndex
     return objectIndex == 7;
 #undef objectIndex
@@ -1472,7 +1472,7 @@ void fn_802B773C(void) {
     }
 }
 #pragma pop
-extern s32 fn_802B6270(void);
+extern s32 isNoDebugObjectSelected(void);
 #pragma cplusplus on
 /* Build the two text entries of a Save debug panel: create a widget from the format at base+0x144 filled with the panel title, then one from base+0x150 filled with the object-mode status string (base+0x288 when the selected-object index is the sentinel, else base+0x294). */ extern "C" void buildSavePanelTextEntries(void *titleText) {
     class Dummy {
@@ -1485,7 +1485,7 @@ extern s32 fn_802B6270(void);
     Dummy *obj = (Dummy *)gDebugHandler;
     void *result = obj->call(base + 0x144);
     formatDebugTextEntry(result, (const char *)saved);
-    s32 flag = fn_802B6270();
+    s32 flag = isNoDebugObjectSelected();
     char *selection = base + 0x294;
     if (flag) {
         selection = base + 0x288;
