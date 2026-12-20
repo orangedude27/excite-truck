@@ -10186,7 +10186,7 @@ extern "C" void fn_80229900(void *self) {
     widget->active = 0;
 }
 
-extern "C" void fn_80229998(void *widget) {
+extern "C" void selectWidgetEntry(void *widget) {
     /* Select this entry: if the widget is bound to a cursor (+0x254), write its own id (+0x258) into it. */
     int *cursor = *(int **)((char *)widget + 0x254);
     if (cursor != 0) {
