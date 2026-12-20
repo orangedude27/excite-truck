@@ -33,7 +33,7 @@ extern void fn_8000D838(void *);
 extern void destroyRenderGlobalObject(void);
 extern void destroyRenderEntryCache(void);
 extern void __register_global_object(void *, void *, void *, void *, void *, void *, void *, void *, float, float, float);
-__declspec(section ".sdata") extern unsigned char lbl_8055F9F0[];
+__declspec(section ".sdata") extern unsigned char sRenderDtorNode[];
 __declspec(section ".sdata") extern int lbl_8055F9F8;
 __declspec(section ".sdata") extern int lbl_8055F9FC;
 extern unsigned char lbl_804BE7B8[];
@@ -49,7 +49,7 @@ __declspec(section ".sdata") extern float gTerrainRebuildInterval;
 #pragma push
 #pragma scheduling 603
 void initRenderGlobals(void) {
-    fn_8000D838(lbl_8055F9F0);
+    fn_8000D838(sRenderDtorNode);
     lbl_8055F9F8 = -65536;
     sRenderState.unk0 = 0;
     sRenderState.unk4 = 0x7b;
