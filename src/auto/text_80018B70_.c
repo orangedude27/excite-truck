@@ -282,7 +282,7 @@ extern const char lbl_80558C54[] __attribute__((section(".sdata")));
 extern void *sUnlockableLimits;
 extern u8 gUnlockableTable[12];
 /* Clear the pending quit/reset request flag (the mirror of requestReset). */
-void fn_80019708(void) {
+void clearResetRequest(void) {
     sResetRequested = 0;
 }
 

@@ -567,7 +567,7 @@ s32 fn_8024739C(void) {
 extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
 extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
-extern void startMusic(void), playUiSingleMovie(void), fn_80019708(void);
+extern void startMusic(void), playUiSingleMovie(void), clearResetRequest(void);
 extern void setActiveController(int), createNewProfile(void), useExistingProfile(void);
 extern void runCareerScreen(int), fn_80260954(int), launchHeadToHeadMode(void);
 extern void initLocalizedMessage(void *, const char *), resolveLocalizedMessage(void *);
@@ -691,7 +691,7 @@ s32 fn_80246AE8(void) {
     for (;;) {
         int action, saved, menuFlag;
     loop_top:
-        fn_80019708(); /* forget a quit/reset an action may have asked for */
+        clearResetRequest(); /* forget a quit/reset an action may have asked for */
         again = 1;
         do {
             setActiveController(0);
