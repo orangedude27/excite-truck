@@ -4,7 +4,7 @@ extern "C" void *operatorNew(u32, void *);
 extern "C" void *getQuietValueFile(s32);
 extern "C" void copyStringBounded(u8 *, const s8 *, s32);
 extern "C" void initAdapterSubobject(void *, s32);
-extern "C" void fn_80146C1C(void **);
+extern "C" void constructOverlayLayoutBase(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
 extern "C" void *collectNamedTextEntries(void *, const char *, s32);
@@ -16,7 +16,7 @@ extern "C" void *operatorNew(u32, void *);
 extern "C" void *getQuietValueFile(s32);
 extern "C" void copyStringBounded(u8 *, const s8 *, s32);
 extern "C" void initAdapterSubobject(void *, s32);
-extern "C" void fn_80146C1C(void **);
+extern "C" void constructOverlayLayoutBase(void **);
 extern "C" void fn_80146824(void *);
 extern "C" void *collectNamedItems(void *, const char *, s32);
 extern "C" void *collectNamedTextEntries(void *, const char *, s32);
@@ -941,7 +941,7 @@ extern "C" void OVEditRemoveLayout(void *layoutPtr) {
     u8 *object;
     object = (u8 *)operatorNew(0x50, &lbl_8032D0EC);
     if (object != 0) {
-        fn_80146C1C((void **)object);
+        constructOverlayLayoutBase((void **)object);
         *(void **)object = &sOverlayLayoutVtable;
         initAdapterSubobject(object + 0x40, (s32)object);
         *(s32 *)(object + 0x2C) = 0;
@@ -1543,7 +1543,7 @@ extern "C" void drawTextEntry(void *, u32);
 
 extern void lbl_8032D260(void);
 /* Install the base-class vtable lbl_8032D260 at the start of the object (base-class constructor step). */
-extern "C" void fn_80146C1C(void **vtableSlot) {
+extern "C" void constructOverlayLayoutBase(void **vtableSlot) {
     *vtableSlot = (void *)&lbl_8032D260;
 }
 
