@@ -2929,7 +2929,7 @@ extern "C" void fn_802159FC(void *wrapper) {
     widget->vf12();
 }
 
-extern "C" void widgetWrapperEnable(void *wrapper) {
+/* Raises the layout wrapper's enable flag (+0x18) and dispatches the wrapped widget's vf15 enable hook. */ extern "C" void widgetWrapperEnable(void *wrapper) {
     /* Widget wrapper: set the +0x18 flag (enable the widget) and dispatch
      * vf15 (vtable slot 0x44) on the widget held at +0x244. */
     *(u8 *)((u8 *)wrapper + 0x18) = 1;
