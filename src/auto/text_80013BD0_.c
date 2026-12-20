@@ -489,10 +489,11 @@ extern int __cntlzw(unsigned int);
     }
 }
 
-/* Seed the smoothed value at +0x10 of `state` from the game manager's target
- * value (gameManager +0x2C -> +0x4C), as used by updateSpeedAndBoostGauges. */
-void initSpeedGaugeDisplay(void *state) {
- *(f32 *)((u8 *)state+0x10)=*(f32 *)((u8 *)*(void **)((u8 *)sRaceState+0x2C)+0x4C);
+/* Seed the speed gauge overlay's displayed speed (+0x10) from the truck's real
+ * speed (raceState +0x2C -> +0x4C), as used by updateSpeedAndBoostGauges. */
+void initSpeedGaugeDisplay(void *overlay) {
+    void *truck = *(void **)((u8 *)sRaceState + 0x2C);
+    *(f32 *)((u8 *)overlay + 0x10) = *(f32 *)((u8 *)truck + 0x4C);
 }
 
 #pragma dont_inline on
