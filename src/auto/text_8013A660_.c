@@ -452,11 +452,11 @@ void fn_8013B56C(void) {
 }
 
 #pragma scheduling invalid_target
-void *getAiSkillSpeedEntry(int index) {
+/* Return the address of the entryIndex-th 8-byte (skill-range, speed-factor) pair in gAiSkillSpeedTable, past its 8-byte header. */ void *getAiSkillSpeedEntry(int entryIndex) {
     /* Return the address of the index-th 8-byte entry in the AI skill/speed
        table gAiSkillSpeedTable (an 8-byte header followed by entries of two floats:
        a skill-range value and a speed-factor value). */
-    return gAiSkillSpeedTable + 8 + index * 8;
+    return gAiSkillSpeedTable + 8 + entryIndex * 8;
 }
 #pragma scheduling on
 extern void **getDeitySlotThunk(void);
