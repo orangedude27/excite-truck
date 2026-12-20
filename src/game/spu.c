@@ -996,7 +996,7 @@ void spuChannelStartLoop(void *channel) {
     }
 }
 
-/* SND_Stop: clear the channel's want-play flag so it stops after the current frame. */
+/* SND_Stop: clear the channel's want-play flag so the mixer stops it after the current frame. */
 void spuChannelStop(void *channel) {
     ((struct SpuChannel *)channel)->wantPlay = 0;
 }
