@@ -1180,7 +1180,7 @@ extern void fn_8001BA70(int, int, unsigned char *, int);
     return active;
 }
 /* Returns whether the tips/results overlay is currently being shown. */
-unsigned char isTipsOverlayActive(void) {
+/* Return whether the tips/results overlay is currently being shown (lbl_8055D644). */ unsigned char isTipsOverlayActive(void) {
     return OVERLAY_ON;
 }
 
