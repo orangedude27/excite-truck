@@ -217,7 +217,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_8025E614(void* arg0, int arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling 603
-extern "C" int nextTimesScreenEvent(void) {
+/* Advance the times screen to the next event: bump the current-event index, refill row/pane text via the populate helper, then show or hide each event pane group. */ extern "C" int nextTimesScreenEvent(void) {
     typedef SeqObj Obj;
     struct SeqObjPlain {
         virtual int v8();
