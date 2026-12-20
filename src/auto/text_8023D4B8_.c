@@ -826,7 +826,7 @@ test:
 extern int GRIP_NAMES[];
 extern int getMaxControlBindingIndex(void);
 extern void setControlBindingEntryName();
-char *getGripName(int gripIndex) {
+/* Return the controller grip-name string registered at the given scheme index. */ char *getGripName(int gripIndex) {
     /* Return the controller grip-name string registered at the given scheme index. */
     return (char *)GRIP_NAMES[gripIndex];
 }
