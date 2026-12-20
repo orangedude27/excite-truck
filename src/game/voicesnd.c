@@ -163,7 +163,7 @@ int initVoiceMixer(void *mixer) {
     void *workBuffer;
 
     #define kVoiceWorkBufferSize 0x800
-    if (fn_80019B60() != 0) {
+    if (isNoSoundOptionSet() != 0) {
         gVoiceMasterVolume = lbl_805632B0;
     } else {
         gVoiceMasterVolume = fVolumeDefault;
@@ -1120,7 +1120,7 @@ void fn_8020BCB4(void *snd, void *paramBlock) {
 extern void voiceMixerUpdate(void);
 extern void voiceSndTeardownHook(void);
 extern int freeNewArrayBlock(void *);
-extern int fn_80019B60(void);
+extern int isNoSoundOptionSet(void);
 extern void *operatorNewArray(unsigned int, void *);
 extern void *memset(void *, int, unsigned int);
 extern char lbl_8033C388[];

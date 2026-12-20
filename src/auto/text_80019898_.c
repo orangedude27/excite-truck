@@ -226,7 +226,7 @@ int isPaHintOptionSet(void) { return (gBootOptionMask >> 2) & 1; }
 
 /* Return bit 3 of the startup-option flag word built by parseBootOptions:
    nonzero when the "-no_sound" switch is active. */
-int fn_80019B60(void) { return (gBootOptionMask >> 3) & 1; }
+int isNoSoundOptionSet(void) { return (gBootOptionMask >> 3) & 1; }
 
 /* Return bit 6 of the locale/language flag word assembled by parseBootOptions. */
 /* True when the GX test boot option (gBootOptionMask bit 6) is set. */ int isGxTestOptionSet(void) { return (gBootOptionMask >> 6) & 1; }
