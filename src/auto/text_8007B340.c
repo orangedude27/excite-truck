@@ -2310,7 +2310,7 @@ extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 
 /* Returns btm_cb.inq_active: the bitmask of inquiry types currently running. */
-u8 getBtmInqActive(void) {
+/* Returns the BTM inquiry-active bitmask of running inquiry types. */ u8 getBtmInqActive(void) {
     #define btm_cb_inq_active (btmControlBlock[0x1848])
     return btm_cb_inq_active;
     #undef btm_cb_inq_active
