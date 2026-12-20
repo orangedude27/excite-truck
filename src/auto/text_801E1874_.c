@@ -234,7 +234,8 @@ void fn_801E1D20(void) {
 }
 
 void markWeatherParametersStale(void) {
-    /* Mark the weather parameters stale so they are reloaded on the next pass. */
+    /* Clear gWeatherLoaded so the level's weather parameters are reloaded
+       on the next weather update (called when the physics module shuts down). */
     gWeatherLoaded = 0;
 }
 
