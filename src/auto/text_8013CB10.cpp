@@ -1832,7 +1832,7 @@ extern "C" void setFloatField(void *, f32);
 /* Returns kScreenCenterY (240.0f) minus value: the reflected distance fed to the
    HUD gauge/text drawing path (the counterpart of toCenteredScreenX's 320.0f offset). */
 #pragma dont_inline on
-extern "C" f32 layoutYToScreenY(f32 value) { return kScreenCenterY - value; }
+/* Mirror a HUD layout Y around kScreenCenterY (240.0f) into screen-space Y for drawing. */ extern "C" f32 layoutYToScreenY(f32 value) { return kScreenCenterY - value; }
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
