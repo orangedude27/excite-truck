@@ -1000,9 +1000,9 @@ void fn_801F3158(float *dst, float *src) {
     dst[2] = z;
 }
 
+/* atan2 wrapper: callers cast this to float(float,float); the two floats stay in
+ * f1/f2 and pass straight to atan2Thunk, whose double result is rounded here. */
 float floatAtan2(void) {
-    /* atan2 wrapper: callers cast this to float(float,float); the two floats stay in
-     * f1/f2 and pass straight to atan2Thunk, whose double result is rounded here. */
     return atan2Thunk();
 }
 
