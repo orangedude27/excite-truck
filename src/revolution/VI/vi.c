@@ -82,7 +82,7 @@ u32 lbl_8055DB84;
 u32 lbl_8055DB88;
 u32 lbl_8055DB8C;
 u32 lbl_8055DB90;
-u32 lbl_8055DB94;
+u32 curFrameBuffer;
 u32 lbl_8055DB98;
 static u32 CurrTvMode;
 VITiming *CurrTiming;
@@ -394,7 +394,7 @@ static inline BOOL __setRegs(void)
             lbl_8055DB70 = 0U;
             CurrTiming = HorVer.timing;
             CurrTvMode = HorVer.tv;
-            lbl_8055DB94 = lbl_8055DB98;
+            curFrameBuffer = lbl_8055DB98;
             return TRUE;
         }
     }
@@ -1461,7 +1461,7 @@ void VISetNextFrameBuffer(void *fb)
 }
 
 VITVFormat getCurrentFrameBuffer(void) {
-    return lbl_8055DB94;
+    return curFrameBuffer;
 }
 
 /* Shows black on the screen (black TRUE) or the picture again (FALSE): records
