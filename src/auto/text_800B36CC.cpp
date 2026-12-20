@@ -15513,7 +15513,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *, s32 (*)[36], s32 (*)[18], s32 *
 extern "C" void transformAndMirrorSamples(void *input, void *output);
 extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *a2, s32 *a3);
 extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *a2, s32 *a3);
-extern "C" void fn_800C3DA0(void *, const u8 *, s32, s16 *, s16 *, s16 *, s16, s16, s16 *, s8, u8, s16 *, s16 *, s16 *, s16 *, s16 *);
+extern "C" void decodeCompressedRow(void *, const u8 *, s32, s16 *, s16 *, s16 *, s16, s16, s16 *, s8, u8, s16 *, s16 *, s16 *, s16 *, s16 *);
 extern "C" u32 lbl_80560DA0;
 extern "C" u32 lbl_80560DA8;
 extern "C" s32 fn_800C0440(void *, s32, void *, s32, s32, s32, s32, s16, s32, s16 *, s16 *);
@@ -15789,7 +15789,7 @@ block61:
             s16 *qBBA0 = pBBA0 + pass * 0x4b0;
             row = 0;
             while ((s8)row < (s8)*(u8 *)arg0) {
-                ((u32 (*)(void *, void *, s32, s16 *, s16 *, s16 *, s16, s16, s16 *, s32, s32, s16 *, s16 *, s16 *, s16 *, s16 *))fn_800C3DA0)(arg0, outRing, *q90, q20a, q20b, qstateC8, *q60, *q80, qA0, pass, (s8)row, p2C + pass, q70, q68, q40, q78);
+                ((u32 (*)(void *, void *, s32, s16 *, s16 *, s16 *, s16, s16, s16 *, s32, s32, s16 *, s16 *, s16 *, s16 *, s16 *))decodeCompressedRow)(arg0, outRing, *q90, q20a, q20b, qstateC8, *q60, *q80, qA0, pass, (s8)row, p2C + pass, q70, q68, q40, q78);
                 fn_800C0440(arg0, (s32)outRing, qBBA0, *q48, *q90, *q70, *q68, *q88, (s8)row, qC8, p2C + pass);
                 q40++; q68++; q70++; q78++; q80++; q60++; q48++; q88++; q90++; qA0 += 4;
                 qC8 += 3; q20a += 0x15; q20b += 0x15; qstateC8 += 0x24; qBBA0 += 0x258; row++;
@@ -18526,7 +18526,7 @@ extern "C" const s8 lbl_802F44C8[];
 extern "C" const s8 lbl_802F44D8[];
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16 *prev, s16 *out2, s16 frameBits, s16 index, s16 *keep, s8 pass, u8 row, s16 *outA, s16 *outB, s16 *outC, s16 *outD, s16 *outE) {
+extern "C" void decodeCompressedRow(void *arg0, const u8 *data, s32 flags, s16 *out, s16 *prev, s16 *out2, s16 frameBits, s16 index, s16 *keep, s8 pass, u8 row, s16 *outA, s16 *outB, s16 *outC, s16 *outD, s16 *outE) {
 /* Decode one row/pass of compressed coefficients from the bitstream 'data' into
    out[21] and the 12x3 matrix out2. 'flags' selects a coefficient layout; 'index'
    splits into four groups with bit widths b0..b3 and sizes n0..n3 that are read
