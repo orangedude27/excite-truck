@@ -1308,29 +1308,33 @@ extern "C" const char lbl_8032AB2C[];
 extern "C" const char lbl_8032AB58[];
 #pragma push
 #pragma scheduling 603
-extern "C" void *getOrLoadResourceSet(const char *arg0, void **arg1, s32 arg2) {
-    void *p;
+/* Look up a resource set by name; when it is not linked at *listHead, load it
+ * (retries while gLoadRetryFlag asks for task pumping) and prepend it to the
+ * list. An already-linked set gets its useCount bumped. A load that keeps
+ * failing logs the set name and exits the process. */
+extern "C" struct ResManager *getOrLoadResourceSet(const char *name, struct ResManager **listHead) {
+    struct ResManager *set;
     s32 tries;
-    p = findResourceSetByName(*arg1, arg0);
-    if (p == 0) {
+    set = (struct ResManager *)findResourceSetByName(*listHead, name);
+    if (set == 0) {
         for (tries = 0; tries < 10; ++tries) {
             gLoadRetryFlag = 0;
-            p = loadResourceSetByName(arg0);
-            if (p != 0) {
-                *(void **)((char *)p + 0xA8) = *arg1;
-                *arg1 = p;
+            set = (struct ResManager *)loadResourceSetByName(name);
+            if (set != 0) {
+                set->next = *listHead;
+                *listHead = set;
             } else if (gLoadRetryFlag != 0) {
-                Abend_Log(lbl_8032AB2C, arg0);
+                Abend_Log(lbl_8032AB2C, name);
                 PumpSystemTasks();
             }
-            if (gLoadRetryFlag == 0 || p != 0) break;
+            if (gLoadRetryFlag == 0 || set != 0) break;
         }
-        if (p == 0) {
-            Abend_Log(lbl_8032AB58, arg0);
+        if (set == 0) {
+            Abend_Log(lbl_8032AB58, name);
             platExitProcess(2);
         }
-    } else ++*(s32 *)((char *)p + 0x9C);
-    return p;
+    } else ++set->useCount;
+    return set;
 }
 #pragma pop
 extern "C" s32 initTocLibSubsystem(void) {
