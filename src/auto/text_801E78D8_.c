@@ -92,7 +92,7 @@ extern void setSoundGroupCount();
 extern void setSoundGroupTableEntry(long, long);
 extern void beginWorldCommon();
 extern char lbl_8055EB11;
-extern long lbl_80487CF0[];
+extern long playerSlotStates[];
 extern unsigned char lbl_80487DE0[];
 extern long lbl_8055EB34;
 extern long *lbl_8055EB3C;
@@ -362,13 +362,13 @@ void endRaceEntry(void *sceneData) {
 }
 
 long getPlayerSlotState(long slot) {
-    /* Return the per-player-slot state stored at lbl_80487CF0[slot]. */
-    return lbl_80487CF0[slot];
+    /* Return the per-player-slot state stored at playerSlotStates[slot]. */
+    return playerSlotStates[slot];
 }
 
-/* Set the per-player-slot state at lbl_80487CF0[slot] (e.g. 0 or 3). */
+/* Set the per-player-slot state at playerSlotStates[slot] (e.g. 0 or 3). */
 void setPlayerSlotState(long slot, long value) {
-    lbl_80487CF0[slot] = value;
+    playerSlotStates[slot] = value;
 }
 
 float getGameTimeSeconds(void) {
