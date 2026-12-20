@@ -150,7 +150,7 @@ extern "C" const char lbl_803335EC[];
 extern void fn_801EA1E0(s32, s32, f32, f32);
 extern "C" void invokeSubObjectSlot48(void*);
 extern "C" void fn_8019F3D0(void);
-extern "C" void fn_801A49E8(void*);
+extern "C" void dispatchNotifyInterface(void*);
 extern "C" void notifySolid(s32);
 extern "C" void appendObjectEventRecord(s32, s32*, s32);
 extern "C" s32 fn_8012C4E4(void*, void*, s32);
@@ -2073,9 +2073,9 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
 
     {
         f32* m0 = *(f32**)((u8*)arg0 + 0xC);
-        f32* m1 = *(f32**)((u8*)arg1 + 0xC);
         aPos.x = m0[9];
         aPos.y = m0[10];
+        f32* m1 = *(f32**)((u8*)arg1 + 0xC);
         aPos.z = m0[11];
         bPos.x = m1[9];
         bPos.y = m1[10];
@@ -2170,13 +2170,13 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
         if (depth < s_floatZero) {
             return 0;
         }
-        scale = lbl_805622DC / dist;
         center.x = p.x + q.x;
         center.y = p.y + q.y;
         center.z = p.z + q.z;
         center.x *= fltHalf;
         center.y *= fltHalf;
         center.z *= fltHalf;
+        scale = lbl_805622DC / dist;
         normal.x = delta.x * scale;
         normal.y = delta.y * scale;
         normal.z = delta.z * scale;
@@ -6236,7 +6236,7 @@ extern "C" void* loadSolbResource(s32 arg0) {
 }
 #pragma pop
 /* Prepares each entry pointer in a collision group's list (count at +0, entries at +4) by calling the per-entry prepare stub on it; no-op for a null group. */ extern "C" void prepareCollisionGroup(void* groupInfo) {
-    /* Iterates a group's entries and calls fn_801A49E8 on each, if the group is non-null. */
+    /* Iterates a group's entries and calls dispatchNotifyInterface on each, if the group is non-null. */
     register s32* groupData = (s32*)groupInfo;
     if (groupData == 0) {
         return;
@@ -6247,7 +6247,7 @@ extern "C" void* loadSolbResource(s32 arg0) {
     counter = 0;
     goto check;
 loop:
-    fn_801A49E8((void*)(*(s32*)((u8*)groupData[1] + counter)));
+    dispatchNotifyInterface((void*)(*(s32*)((u8*)groupData[1] + counter)));
     counter += 4;
     byteOffset++;
 check:
@@ -6321,7 +6321,7 @@ void updateShapeTransform(void* instance) {
 }
 
 /* If the solid/instance has a notify interface at +0x48, dispatch it to every registered listener (notifyListeners). */
-void fn_801A49E8(void* solid) {
+void dispatchNotifyInterface(void* solid) {
     if (*(s32*)((u8*)solid + 0x48) != 0) {
         notifyListeners();
     }
