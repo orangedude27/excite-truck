@@ -879,7 +879,7 @@ extern "C" void fn_802B9B68(void)
 }
 
 /* Pool element constructor: zero the three 32-bit fields of a 0x10-byte container. */
-void constructRecordManagerRecord(void *container) {
+/* Element constructor for the record manager's 0x10-byte Record entries: zeroes the record's three 32-bit header words. */ void constructRecordManagerRecord(void *container) {
     ((int *)container)[0] = 0;
     ((int *)container)[2] = 0;
     ((int *)container)[1] = 0;
