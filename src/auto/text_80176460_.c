@@ -15,7 +15,7 @@ extern void fn_801E1D20(void);
 extern void fn_80178DD0(void);
 extern void initDriverSystem(void);
 extern void fn_801AE5A8(void);
-extern void fn_801B6604(void);
+extern void registerWorldEventDebugDrawHandler(void);
 extern void fn_801D0BE4(void);
 extern void fn_80177790(void);
 extern void *sRequestedPhysicsMode;
@@ -227,7 +227,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   MemStreamPtr_rewind();
   initDriverSystem();
   fn_801AE5A8();
-  fn_801B6604();
+  registerWorldEventDebugDrawHandler();
   fn_801D0BE4();
   fn_80177790();
 }

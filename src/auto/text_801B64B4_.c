@@ -59,11 +59,11 @@ int fn_801B64B4(const void *p) {
 }
 #pragma opt_propagation reset
 #pragma scheduling on
-void fn_801B6604(void) {
+void registerWorldEventDebugDrawHandler(void) {
     /* Register fn_801B64B4 as a handler for world event type 3. */
     Event_RegisterHandler(fn_801B64B4, 3);
 }
 #pragma scheduling reset
 /* Unregisters the fn_801B64B4 world-event handler (registered for type 3 by
-   fn_801B6604) by clearing its slot in the event handler table. */
+   registerWorldEventDebugDrawHandler) by clearing its slot in the event handler table. */
 void unregisterWorldEventHandler(void) { EventUnInstallHandler(fn_801B64B4); }
