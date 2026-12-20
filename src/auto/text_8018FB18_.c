@@ -2603,7 +2603,7 @@ void fn_80192BE4(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void invokeChildVirtual4C(void *self) {
+/* Forward the vtable slot 0x4C virtual call to the child object held at +4 of the container. */ extern "C" void invokeChildVirtual4C(void *self) {
     /* Forward the f17() virtual call to the child object held at +4 of the container. */
     class VTable {
     public:
