@@ -2913,7 +2913,7 @@ extern "C" void fn_80215998(void *wrapper) {
 }
 
 // Forward vf14() to the VfObj subobject stored at offset 0x244 of the given container.
-extern "C" void forwardWidgetRelease(void *widget) {
+/* Widget-wrapper forwarder: runs the wrapped widget's slot 0x40 (vf14) pointer-release hook. */ extern "C" void forwardWidgetRelease(void *widget) {
     ((VfObj *)*(void **)((char *)widget + 0x244))->vf14();
 }
 
