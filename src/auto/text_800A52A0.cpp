@@ -2074,9 +2074,9 @@ mark_clear:
 }
 
 /* Clear the object's two stored callback pointers at +0x20/+0x24; returns 0. */
-extern "C" s32 clearDeviceCallbacks(void *object) {
-    *(u32 *)((u8 *)object + 0x20) = 0;
-    *(u32 *)((u8 *)object + 0x24) = 0;
+/* Clears a volume device's two stored callback pointers (+0x20/+0x24); returns 0. */ extern "C" s32 clearDeviceCallbacks(void *device) {
+    *(u32 *)((u8 *)device + 0x20) = 0;
+    *(u32 *)((u8 *)device + 0x24) = 0;
     return 0;
 }
 
