@@ -2157,7 +2157,7 @@ s32 fn_80007CE4(void) {
     }
 }
 
-s32 fn_80007D2C(void *ctx, void *value, s32 command, void *packedParam) {
+s32 sendArenaPostRaceUiCommand(void *ctx, void *value, s32 command, void *packedParam) {
     /* For command 1000, forward `value` and the low 16 bits of the packed
      * parameter to the UI object's method; otherwise do nothing. */
     if ((u32)command == 0x3e8) {
