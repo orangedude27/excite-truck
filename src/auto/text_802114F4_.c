@@ -18,18 +18,6 @@ struct Root_802114F4 {
     struct Object_802114F4 reg2;
     struct Object_802114F4 obj2;
 };
-static void initMod_802114F4(struct Root_802114F4 *r) {
-    r->a = 0;
-    r->b = 123;
-    r->c = 0;
-    r->d = 0;
-    r->e = 0;
-}
-static void initList_802114F4(struct Object_802114F4 *obj) {
-    obj->next = (char *)obj + 0xc;
-    obj->size = 0x80;
-    obj->zero = 0;
-}
 #pragma push
 #pragma scheduling 603
 void fn_802114F4(void) {
