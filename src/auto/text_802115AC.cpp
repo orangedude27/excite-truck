@@ -2669,9 +2669,16 @@ extern "C" s32 fn_80215498(void) {
 }
 
 extern "C" void markVfWidgetDirtyIfLayoutOption(void *widget) {
+    struct VfWidget {
+        u8 pad[0x1A];
+        u8 layoutOption;              /* +0x1A */
+        u8 pad2[0x234 - 0x1B];
+        u8 dirty;                     /* +0x234 */
+    };
+    VfWidget *w = (VfWidget *)widget;
     /* Mark this VfWidget dirty (+0x234) when its layout option (+0x1A) is set. */
-    if (*(u8 *)((char *)widget + 0x1A) != 0) {
-        *(u8 *)((char *)widget + 0x234) = 1;
+    if (w->layoutOption != 0) {
+        w->dirty = 1;
     }
 }
 
