@@ -843,7 +843,7 @@ typedef int (*ResetCallback)(int request, int mode);
 #define KERNEL_LOG_MENU (base + 0x1E4) /* "kernel: doing return to menu" */
 
 extern int dvdCancelAll(void); /* DVDCancelAll: non-zero when the cancel failed */
-extern int fn_802D9BF0(void); /* the disc/drive error state is set */
+extern int isDvdDriveActive(void); /* the disc/drive error state is set */
 extern int fn_802D9C04(void); /* that state is 1: the reset button, not a bad disc */
 extern int wudGetStatusStub(void); /* WPAD shutdown status */
 extern void OSRestartSystem(int); /* OSReset: hot-reset the console */
@@ -888,7 +888,7 @@ extern void OSShutdownSystem(void);
     if (dvdCancelAll()) Abend_Log(KERNEL_LOG_DVD_FAIL);
     Abend_Log(KERNEL_LOG_RESET_MODE, mode);
     if (mode == KERNEL_MODE_RESTART) {
-        if (fn_802D9BF0() == 0 || fn_802D9C04() != 0) {
+        if (isDvdDriveActive() == 0 || fn_802D9C04() != 0) {
             Abend_Log(KERNEL_LOG_RESTART);
             OSRestartSystem(0);
         } else {

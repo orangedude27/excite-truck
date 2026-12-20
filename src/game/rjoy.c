@@ -120,7 +120,7 @@ int fn_802E77B8(void) { return 0; }
 #pragma scheduling invalid_target
 void RjoyUpdateRumble(int arg0) {
     extern int WPADControlMotor(int, int);
-    extern int fn_802D9BF0(void);
+    extern int isDvdDriveActive(void);
     extern int KERNEL_GetTimeMs(void);
     extern unsigned char lbl_80505978[];
     extern unsigned char gRjoyMotorEnabled;
@@ -132,7 +132,7 @@ void RjoyUpdateRumble(int arg0) {
     int cmd;
     p = lbl_80505978 + player * 0x638;
     time = KERNEL_GetTimeMs();
-    motor = fn_802D9BF0();
+    motor = isDvdDriveActive();
     if (*(unsigned short *)(p + 0xB0) < 0x5000) {
         if (time - *(int *)(p + 0xBC) > 0x3E8)
             *(int *)(p + 0xB8) = time;

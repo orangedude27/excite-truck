@@ -139,7 +139,7 @@ return_null:
     extern char lbl_8055FFA6;
     extern char lbl_8055FFB4;
     extern int OSEnableInterrupts(int);
-    extern int fn_802D9BF0(void);
+    extern int isDvdDriveActive(void);
     extern void axSetVoiceAdpcmLoop(void *, void *);
     register int channelOffset;
     register int interruptState;
@@ -155,7 +155,7 @@ return_null:
     if ((unsigned char)lbl_8055FFA5 != 0 &&
         (unsigned char)lbl_8055FFA6 == 0) {
         interruptState = ((int (*)(void))OSEnableInterrupts)();
-        silence = fn_802D9BF0();
+        silence = isDvdDriveActive();
         lbl_8055FFB4 = 1;
         channelIndex = 0;
         channelOffset = 0;
@@ -1084,7 +1084,7 @@ void voiceMixerUpdate(void) {
     extern void AXSetVoiceTempo(void *, float);
     extern void AXSetVoiceRemoteMixEnable(void *, int);
     extern void AXSetVoiceRemoteMix(void *, void *);
-    extern int fn_802D9BF0(void);
+    extern int isDvdDriveActive(void);
     extern int HomeMenu_isActive(void);
     int off;
     int flags;
@@ -1129,7 +1129,7 @@ void voiceMixerUpdate(void) {
                 break;
             }
         }
-        mixed = (HomeMenu_isActive() != 0 || fn_802D9BF0() != 0);
+        mixed = (HomeMenu_isActive() != 0 || isDvdDriveActive() != 0);
         irq = OSDisableInterrupts();
         i = 0;
         off = 0;

@@ -242,7 +242,7 @@ extern void fn_800C675C(void);
 extern void HBMBase_setupMemorySoundArchive(s32, s32, s32);
 extern void homeButtonShutdownAndFreeHeap(void);
 extern void HomeButton_updateSound(void);
-extern s32 fn_802D9BF0(void);
+extern s32 isDvdDriveActive(void);
 extern void KERNEL_GetTimeMs(void);
 extern void KERNEL_Reset(s32);
 extern void Abend_Log(const char *, ...);
@@ -267,7 +267,7 @@ void HomeMenu_processRequest(void) {
     if ((u8)gHomeBtn2Ready == 0) return;
     if ((u8)HomeMenu_requestPending != 0) {
         HomeMenu_requestPending = 0;
-        if (fn_802D9BF0() == 0) {
+        if (isDvdDriveActive() == 0) {
             logFormat = menuStrings + 0x16C;
             statusText = &gStatusNormal;
             isNormalBoot = (u32)__cntlzw((u32)gHomeMenuMode);

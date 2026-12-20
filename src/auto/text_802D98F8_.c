@@ -177,7 +177,7 @@ extern void shutdownDrawAndTextureState(void);
 
 #pragma scheduling on
 #pragma pop
-BOOL fn_802D9BF0(void) {
+BOOL isDvdDriveActive(void) {
     /* Return TRUE when the DVD drive state is non-zero (a disc is present / the drive is not idle). */
     return gDvdDriveState != 0;
 }
