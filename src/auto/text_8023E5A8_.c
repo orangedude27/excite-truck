@@ -24,7 +24,7 @@ extern s32 KERNEL_GetTimeMs(void);
 
 // Returns the base of the global table of UI layout names and menu messages (starts with "mem3line.lyt").
 #pragma dont_inline on
-void *fn_8023E5A8(void) {
+void *getMem3LineLayoutName(void) {
     return lbl_80341CC8;
 }
 #pragma dont_inline off
@@ -394,7 +394,7 @@ int temp5;
   args[2] = a2;
   args[3] = a3;
   args[4] = a4;
-  args[0] = (int) fn_8023E5A8();
+  args[0] = (int) getMem3LineLayoutName();
   args[1] = (int) values;
   runDescriptorUiFlow(args, -999, -999, 1);
 }
@@ -474,7 +474,7 @@ extern "C" int fn_8023EEF8(void)
   args[2] = a2;
   args[3] = a3;
   args[4] = a4;
-  args[0] = (int) fn_8023E5A8();
+  args[0] = (int) getMem3LineLayoutName();
   args[1] = (int) values;
   return (((int (*)(void *, int, int, int)) runDescriptorUiFlow)((void *) args, -999, -999, 1) + 2) == 0;
 }
@@ -560,7 +560,7 @@ int fn_8023F0E8(void) {
     args[2] = 0;
     args[3] = 0;
     args[4] = 0;
-    args[0] = (int)fn_8023E5A8();
+    args[0] = (int)getMem3LineLayoutName();
     args[1] = (int)values;
     return (runDescriptorUiFlow(args, -999, -999, 1) + 2) == 0;
 }
@@ -568,7 +568,7 @@ int fn_8023F0E8(void) {
 extern int lbl_802FA2D0[5];
 extern unsigned char lbl_8055BD20;
 #pragma use_lmw_stmw off
-#pragma dont_inline fn_8023E5A8
+#pragma dont_inline getMem3LineLayoutName
 int fn_8023F2C4(void)
 {
   volatile int args[5];
@@ -656,7 +656,7 @@ int fn_8023F2C4(void)
   args[2] = arg2;
   args[3] = arg3;
   args[4] = arg4;
-  args[0] = (int) ((void *(*)(void *, int, int, int, int, int, int, int)) fn_8023E5A8)((void *) pC, arg4, arg3, arg2, arg1, arg0, config4, config3);
+  args[0] = (int) ((void *(*)(void *, int, int, int, int, int, int, int)) getMem3LineLayoutName)((void *) pC, arg4, arg3, arg2, arg1, arg0, config4, config3);
   args[1] = (int) values;
   return (((int (*)(void *, int, int, int)) runDescriptorUiFlow)((void *) args, -999, -999, 1) + 2) == 0;
 }
@@ -681,11 +681,14 @@ int fn_8023F4B8(void) {
     };
     struct Menu menu;
     struct Header header;
-    register s32 f0 = lbl_804987E0[0];
-    register s32 f1 = lbl_804987E0[1];
-    register s32 f2 = lbl_804987E0[2];
-    register s32 f3 = lbl_804987E0[3];
-    register s32 f4 = lbl_804987E0[4];
+    void *p2 = (void *)(lbl_80341CC8 + 0x44C);
+    void *p3 = (void *)(lbl_80341CC8 + 0x458);
+    void *p4 = (void *)(lbl_80341CC8 + 0x478);
+    void *p5 = (void *)(lbl_80341CC8 + 0x490);
+    void *p6 = &lbl_8055BCB8;
+    void *p7 = &lbl_8055BCB8;
+    void *p8 = &lbl_8055BD28;
+    void *p9 = (void *)(lbl_80341CC8 + 0x3E8);
 
     menu.entries[0].label = &sEmptyItemLabel;
     menu.entries[0].type = 6;
@@ -747,18 +750,14 @@ int fn_8023F4B8(void) {
     menu.entries[9].flags = 4;
     menu.entries[9].id = 0;
 
-    menu.footer.v[0] = f0;
-    menu.footer.v[1] = f1;
-    menu.footer.v[2] = f2;
-    menu.footer.v[3] = f3;
-    menu.footer.v[4] = f4;
+    menu.footer = *(struct Header *)lbl_804987E0;
 
     header.v[0] = 0;
     header.v[1] = 0;
     header.v[2] = 0;
     header.v[3] = 0;
     header.v[4] = 0;
-    header.v[0] = (s32)fn_8023E5A8();
+    header.v[0] = (s32)getMem3LineLayoutName();
     header.v[1] = (s32)&menu;
     return (runDescriptorUiFlow(header.v, -999, -999, 1) + 2) == 0;
 }
@@ -832,7 +831,7 @@ int fn_8023F694(void) {
     args[2] = 0;
     args[3] = 0;
     args[4] = 0;
-    args[0] = (int)((int (*)(int, int, int, int, int, int, int, int))fn_8023E5A8)(
+    args[0] = (int)((int (*)(int, int, int, int, int, int, int, int))getMem3LineLayoutName)(
         lbl_804987E0[3], lbl_804987E0[2], lbl_804987E0[1],
         (int)lbl_804987E0, lbl_804987E0[0], 3, 4, 0);
     args[1] = (int)data;
