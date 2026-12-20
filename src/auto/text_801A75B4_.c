@@ -85,7 +85,7 @@ typedef struct InputKeySpec {
     int value; /* +0x08 key code, compared as a byte for type 1 */
 } InputKeySpec;
 
-extern char lbl_8055E5C8;
+extern char gKeyboardInputDisabledFlag;
 #pragma push
 #pragma scheduling invalid_target
 /* Case-insensitively find a control-binding entry in gControlBindingTable
@@ -639,8 +639,8 @@ extern "C" void writeControlBindingText(char *dst, int len, const char *keySpec)
 void reenableKeyboardInput(void) {
     /* Re-enable keyboard input by clearing the flag that makes getInputValue
      * ignore keyboard scan codes; called when a session starts and ends. */
-    extern char lbl_8055E5C8;
-#define gKeyboardInputDisabled lbl_8055E5C8
+    extern char gKeyboardInputDisabledFlag;
+#define gKeyboardInputDisabled gKeyboardInputDisabledFlag
     gKeyboardInputDisabled = 0;
 #undef gKeyboardInputDisabled
 }
@@ -736,7 +736,7 @@ int *input;
         }
         break;
     case 1: /* keyboard/action key, looked up in isKeyPressed's table */
-        if (*(unsigned char *)&lbl_8055E5C8 == 0) {
+        if (*(unsigned char *)&gKeyboardInputDisabledFlag == 0) {
             if (isKeyPressed(*(unsigned char *)(input + 2)) != 0)
                 return lbl_8056246C;
             return lbl_80562458;
