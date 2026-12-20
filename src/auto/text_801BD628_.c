@@ -855,7 +855,7 @@ void GXInitLightAttnA_801BF188(void *light, float a, float b, float c) {
 }
 
 /* Copy a 3-component (12-byte) float vector from src into dst. */
-void copyFloatVector3(void *dst, void *src) {
+/* Copy a 3-component (12-byte) float vector from src into dst. */ void copyFloatVector3(void *dst, void *src) {
     float x, y, z;
     z = ((float *)src)[2];
     y = ((float *)src)[1];
