@@ -1628,7 +1628,7 @@ s32 fn_8024B974(void *selector) {
     return *(s32 *)(entry + 0x28);
 }
 
-void fn_8024B988(void *selector) {
+void moveMenuSelectionBack(void *selector) {
     /* Move the selection to the previous entry, wrapping to the last when at 0. */
     s32 count = *(s32 *)((char *)selector + 0x14);
     s32 index = *(s32 *)((char *)selector + 0x10);
