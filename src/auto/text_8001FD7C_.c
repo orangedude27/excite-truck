@@ -249,7 +249,7 @@ void startTipsOverlay(void) {
 #pragma dont_inline off
 
 #pragma dont_inline on
-void fn_8001FF24(void) {
+void resetTipsOverlayState(void) {
     /* Reset the tips/results overlay: turn it off and clear any pending pause. */
     OVERLAY_ON = 0;
     OVERLAY_PAUSED = 0;
@@ -445,9 +445,9 @@ struct TipsCamera_8035B758 {
 #pragma cplusplus reset
 /* RealName: Tips_HideOverlay
  * Thunk for the race teardown: take the tips/results overlay off screen and
- * clear the pause it may be waiting on (fn_8001FF24). */
+ * clear the pause it may be waiting on (resetTipsOverlayState). */
 void fn_80020430(void) {
-    fn_8001FF24();
+    resetTipsOverlayState();
 }
 
 #pragma push
@@ -1133,7 +1133,7 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
 }
 #pragma cplusplus off
 void hideTipsResultsOverlay(void) {
-    #define HideOverlay fn_8001FF24
+    #define HideOverlay resetTipsOverlayState
     /* Hide the tips/results overlay: clear the on-screen flag and any pending pause. */
     HideOverlay();
     #undef HideOverlay
