@@ -1123,7 +1123,7 @@ void resetPtrVecCount(void *vec) {
 
 extern char gRingChallengeControllerVtbl[];
 extern f32 lbl_80561984;
-extern void fn_802C2914(void *);
+extern void pushTreeShadowNode(void *);
 extern void *getValueFile(void *);
 extern void *ArtSetGet(void *);
 extern void *createSoundDash(void *, s32, s32, s32);
@@ -1140,7 +1140,7 @@ extern s32 fn_80204CF0(void);
     f32 zero;
     void *failSound;
     void *ringHitSound;
-    fn_802C2914(controller);                                  /* links it as the current one */
+    pushTreeShadowNode(controller);                                  /* links it as the current one */
     *(void **)((u8 *)controller + 4) = gRingChallengeControllerVtbl;          /* the controller's vtable */
     *(void **)((u8 *)controller + 0x14) = getValueFile(base + 0x1E0);      /* "race.res/obstacle.val" */
     *(void **)((u8 *)controller + 0x20) = ArtSetGet(base + 0x1F8);      /* the "mapgems.art" set */

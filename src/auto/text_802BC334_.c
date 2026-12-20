@@ -5,7 +5,7 @@ extern void initTreeHit(void);
 extern void registerDebugCounter(void *, void *);
 extern int isSoftWaterMapPresent(void);
 extern int loadTreeListResource();
-extern void fn_802C2914(void *);
+extern void pushTreeShadowNode(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -984,7 +984,7 @@ extern int __cntlzw(unsigned int);
 #define HasMapTexture   isSoftWaterMapPresent
 #define LoadTreeList    loadTreeListResource
 #define AllocNamed      operatorNew
-#define InitDispatch    fn_802C2914
+#define InitDispatch    pushTreeShadowNode
 
     char *treeNames = (char *)&treeStrings;
     void *newObject;
