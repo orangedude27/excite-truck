@@ -4,7 +4,7 @@
 #include <types.h>
 #include <static_dtor.h>
 
-extern StaticDtorRecord lbl_8055D558; /* this module's record, in .sbss */
+extern StaticDtorRecord sModuleDtorRecord8055D558; /* this module's record, in .sbss */
 void fn_8000D838(void *record);
 void registerModuleDtorRecord(void);
 
@@ -16,7 +16,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED0A8 = registerModuleDtorRecord;
    is all this module has to do at startup, so the call is a tail call. */
 void registerModuleDtorRecord(void) {
 #define RegisterStaticDtor fn_8000D838
-#define sModuleDtorRecord  lbl_8055D558
+#define sModuleDtorRecord  sModuleDtorRecord8055D558
     RegisterStaticDtor(&sModuleDtorRecord);
 #undef sModuleDtorRecord
 #undef RegisterStaticDtor
