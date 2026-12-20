@@ -1182,16 +1182,16 @@ void *nw4r::snd::detail::PoolImpl::AllocImpl() {
 #pragma dont_inline on
 #pragma push
 #pragma small_data on
-extern "C" void initSoundParamBlock(void *param) {
+/* Initialize a sound note/parameter block: two floats at +0/+4 (0.0 and 6.25), a cleared counter at +8 and the ready flag at +0xC. */ extern "C" void initSoundParamBlock(void *paramBlock) {
     /* Init a SeqTrack parameter block: two floats at +0/+4, a cleared counter at +8 and the ready flag at +0xC. */
     f32 second;
     f32 first;
     first = lbl_80561018;
     second = lbl_8056101C;
-    *(f32 *)param = first;
-    *(u8 *)((u8 *)param + 0xC) = 1;
-    *(f32 *)((u8 *)param + 4) = second;
-    *(s32 *)((u8 *)param + 8) = 0;
+    *(f32 *)paramBlock = first;
+    *(u8 *)((u8 *)paramBlock + 0xC) = 1;
+    *(f32 *)((u8 *)paramBlock + 4) = second;
+    *(s32 *)((u8 *)paramBlock + 8) = 0;
 }
 #pragma pop
 #pragma dont_inline reset
