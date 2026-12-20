@@ -6139,7 +6139,7 @@ extern "C" s32 getResourceData(s32, s32*, s32, s32, s32, s32);
 extern "C" void byteSwapHierarchyNodes(s32, s32);
 extern "C" void relocateListPointer(s32*, s32);
 extern "C" void relocateHierarchyPointer(s32*, s32);
-extern "C" void fn_801A4798(s32*, s32);
+extern "C" void relocateShortsPointer(s32*, s32);
 extern "C" void relocateListEntryPointer(s32*, s32);
 extern "C" void* fn_801A4B5C(void*, s32, void*);
 static inline void Swap4(u8* q) {
@@ -6163,7 +6163,7 @@ extern "C" void* loadSolbResource(s32 arg0) {
         Fn801A4548Swap4((u8*)h+16);
         relocateListPointer(lp, (s32)h);
         relocateHierarchyPointer((s32*)&h->unk10, (s32)h);
-        fn_801A4798((s32*)&h->shorts, (s32)h);
+        relocateShortsPointer((s32*)&h->shorts, (s32)h);
         for (s32 i=0; i<h->count; i++) {
             Fn801A4548Swap4(h->list+i*4);
             relocateListEntryPointer((s32*)(h->list+i*4), (s32)h);
@@ -6199,7 +6199,7 @@ extern "C" void relocateHierarchyPointer(s32* field, s32 base) {
     }
 }
 
-extern "C" void fn_801A4798(s32* pOffset, s32 base) {
+extern "C" void relocateShortsPointer(s32* pOffset, s32 base) {
     /* Relocate a stored offset: add base to *pOffset, but leave a zero (null) offset untouched. */
     s32 offset = *pOffset;
     if (offset != 0) {
