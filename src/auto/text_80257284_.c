@@ -349,7 +349,7 @@ int lookupStatTypeById(int);
 void *getStatTypeName(void);
 void initRecordValue(void *, int, int, int, int);
 int statValueIsSet(void *);
-void *fn_8001BD38(void *, void *, int);
+void *formatRecordEntry(void *, void *, int);
 void uiTableClear(void);
 extern char notSetText[];
 
@@ -403,7 +403,7 @@ struct RecordValue {
         UITable_WriteCell(table, row, 0, getStatTypeName(), 0);
         initRecordValue(&recordValue, getCurrentIdentSlot(), statType, table->recordSet, 0);
         if (statValueIsSet(&recordValue) != 0) {
-            UITable_WriteCell(table, row, 1, fn_8001BD38(&recordValue, valueText, 0x14), 0);
+            UITable_WriteCell(table, row, 1, formatRecordEntry(&recordValue, valueText, 0x14), 0);
         } else {
             UITable_WriteCell(table, row, 1, &notSetText, 0);
         }

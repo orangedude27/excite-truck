@@ -1806,7 +1806,7 @@ render_item:
                 local1.field10 = recordA->field10; *(s32 *)((char *)&local1 + 0x14) = *(s32 *)((char *)recordA + 0x14); local1.field18 = recordA->field18; local1.field1C = recordA->field1C;
                 local1.field4 += blend;
                 data = (s32 *)item->data;
-                fn_8001BD38(*data, vec, 0x14);
+                formatRecordEntry(*data, vec, 0x14);
                 getStatTypeWord(*data);
                 boundedSprintf(out1, 0x40, lbl_8055AB38, getStatTypeName());
                 boundedSprintf(out2, 0x10, lbl_8055AB38, vec);

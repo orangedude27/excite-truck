@@ -10,7 +10,7 @@ extern char *getCurrentIdentSlot(void *);
 extern void initRecordValue(void *, void *, void *, void *, int);
 extern int recordSortsBefore(void *, void *);
 extern int statValueIsSet(void *);
-extern void fn_8001BD38(void *, void *, int);
+extern void formatRecordEntry(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
 extern void fn_8001BD54(void *, void *);
 extern void *getVehicleByIndex(int);
@@ -343,17 +343,17 @@ extern "C" int nextTimesScreenEvent(void) {
                 ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
                 if (recordSortsBefore(buf0, buf1) != 0) {
                     if (recordSortsBefore(buf0, buf2) != 0) {
-                        fn_8001BD38(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                        formatRecordEntry(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                         ((DbgCtx *)arg0)->sub[i].sel = 0;
                     } else if (statValueIsSet(buf2) != 0) {
-                        fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                        formatRecordEntry(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                         ((DbgCtx *)arg0)->sub[i].sel = 2;
                     }
                 } else if (recordSortsBefore(buf1, buf2) != 0) {
-                    fn_8001BD38(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                    formatRecordEntry(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                     ((DbgCtx *)arg0)->sub[i].sel = 1;
                 } else if (statValueIsSet(buf2) != 0) {
-                    fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                    formatRecordEntry(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                     ((DbgCtx *)arg0)->sub[i].sel = 2;
                 } else {
                     formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -lbl_80558DC0[0]);
@@ -580,26 +580,26 @@ extern "C" int fn_8025ECBC(void)
         {
           if (recordSortsBefore(buf0, buf2) != 0)
           {
-            fn_8001BD38(buf0, dest3, 0x14);
+            formatRecordEntry(buf0, dest3, 0x14);
             *((int *) (recPtr_a1 + 0x144)) = 0;
           }
           else
             if (statValueIsSet(buf2) != 0)
           {
-            fn_8001BD38(buf2, dest3, 0x14);
+            formatRecordEntry(buf2, dest3, 0x14);
             *((int *) (recPtr_a1 + 0x144)) = 2;
           }
         }
         else
           if (recordSortsBefore(buf1, buf2) != 0)
         {
-          fn_8001BD38(buf1, dest3, 0x14);
+          formatRecordEntry(buf1, dest3, 0x14);
           *((int *) (recPtr_a1 + 0x144)) = 1;
         }
         else
           if (statValueIsSet(buf2) != 0)
         {
-          fn_8001BD38(buf2, dest3, 0x14);
+          formatRecordEntry(buf2, dest3, 0x14);
           *((int *) (recPtr_a1 + 0x144)) = 2;
         }
         else
@@ -831,7 +831,7 @@ extern char *getCurrentIdentSlot(void *);
 extern void initRecordValue(void *, void *, void *, void *, int);
 extern int recordSortsBefore(void *, void *);
 extern int statValueIsSet(void *);
-extern void fn_8001BD38(void *, void *, int);
+extern void formatRecordEntry(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
 extern void fn_8001BD54(void *, void *);
 extern void *getVehicleByIndex(int);
@@ -975,17 +975,17 @@ extern "C" void populateTimesScreen(void *arg0)
         ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
         if (recordSortsBefore(buf0, buf1) != 0) {
             if (recordSortsBefore(buf0, buf2) != 0) {
-                fn_8001BD38(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                formatRecordEntry(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                 ((DbgCtx *)arg0)->sub[i].sel = 0;
             } else if (statValueIsSet(buf2) != 0) {
-                fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                formatRecordEntry(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
                 ((DbgCtx *)arg0)->sub[i].sel = 2;
             }
         } else if (recordSortsBefore(buf1, buf2) != 0) {
-            fn_8001BD38(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+            formatRecordEntry(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
             ((DbgCtx *)arg0)->sub[i].sel = 1;
         } else if (statValueIsSet(buf2) != 0) {
-            fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+            formatRecordEntry(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
             ((DbgCtx *)arg0)->sub[i].sel = 2;
         } else {
             formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -lbl_80558DC0[0]);

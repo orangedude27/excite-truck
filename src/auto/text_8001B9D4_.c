@@ -351,7 +351,7 @@ u8 getStatSetupFlag(void *record) {
 }
 
 /* Forward an entry's command (+4) and value (+0x1C) to formatOptionValue along with the destination pointer and extra parameter. */
-void fn_8001BD38(void *entry, s32 dest, s32 param) {
+void formatRecordEntry(void *entry, s32 dest, s32 param) {
     s32 a2 = dest;
     s32 a3 = param;
     s32 entryAddr = (s32)entry;
