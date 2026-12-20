@@ -60,7 +60,7 @@ s32 allocateSaveSlot(s32 status) {
 }
 void installNandSaveInterface(void) {
     /* Install the NAND-save interface object as the active save interface. */
-    setNandSaveInterface((s32)&gNandSaveInterfaceObj);
+    setActiveSaveInterface((s32)&sNandSaveInterfaceObj);
 }
 
 void shutdownNandSaveInterface(void) {
