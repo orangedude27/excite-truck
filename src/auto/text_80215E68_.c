@@ -99,7 +99,7 @@ extern s32 fn_80128668(void);
 }
 
 #pragma scheduling invalid_target
-void initPooledUiRect(VtblObject *obj) {
+/* Constructor for one pooled UI rect element (16 x 0x18 pool): install its vtable and clear the state word at +0x14. */ void initPooledUiRect(VtblObject *obj) {
     /* Pool element constructor: install the vtable pointer and clear the state word. */
     obj->vtable = sPooledUiRectVtable;
     obj->state = 0;
