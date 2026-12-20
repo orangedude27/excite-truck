@@ -959,7 +959,7 @@ void moveMenuSelectionRight(void *screen) { moveMenuSelection(screen, 1, 1); }
  * current one (Y axis, negative direction). */
 void fn_802180C8(void *screen) { moveMenuSelection(screen, 0, 0); }
 
-/* Move the menu selection to the nearest eligible item above the current one. */
+/* Move the menu selection to the nearest eligible item directly above. */
 void moveMenuSelectionUp(void *menu) { moveMenuSelection(menu, 0, 1); }
 
 /* Sets the current menu selection to the key of the (key,value) pair at `index` in the sorted table at +0x4A0 (count at +0x494); logs and returns if the index is out of range. */ void setUiMenuIndex(void *menu, int index) {
