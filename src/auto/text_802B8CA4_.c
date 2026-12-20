@@ -48,7 +48,7 @@ __declspec(section ".sdata") extern float gTerrainRebuildInterval;
 
 #pragma push
 #pragma scheduling 603
-void initRenderGlobals(void) {
+/* Static initializer for the render globals: link the destructor record, reset the state words, seed the reference/refresh/rebuild timer pairs, and register the two render lists for static destruction. */ void initRenderGlobals(void) {
     fn_8000D838(sRenderDtorNode);
     sRenderStateWord0 = -65536;
     sRenderState.unk0 = 0;
