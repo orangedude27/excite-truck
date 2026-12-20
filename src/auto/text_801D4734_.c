@@ -3687,9 +3687,9 @@ int fn_801D85F0(void *arg0) {
 }
 
 /* If the object's state is set (nonzero), clamp it to 1; leave state 0 alone. */
-void clampSoundEffectASEState(UnkStruct_801D701C *object) {
-    if (object->state != 0) {
-        object->state = 1;
+/* Clamp a SoundEffect ASE element's state to 1 (ready) when nonzero; leave state 0 alone. */ void clampSoundEffectASEState(UnkStruct_801D701C *soundEffectASE) {
+    if (soundEffectASE->state != 0) {
+        soundEffectASE->state = 1;
     }
 }
 
