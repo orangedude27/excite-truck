@@ -249,7 +249,7 @@ extern "C" void *freeDroneSegment(void *object, int deleteFlag) {
 
 extern "C" void fn_801FCB40(void*, float);
 #pragma dont_inline on
-extern "C" void advanceActiveDrone(void* drone, float dt) {
+/* Advance an active path drone along its path by dt; no-op when it has no path. */ extern "C" void advanceActiveDrone(void* drone, float dt) {
     /* Advance an active path drone along its path by dt; do nothing when it
        has no path (the state pointer at +4 is null). */
     if (*(void**)((char*)drone + 4) != 0) {
