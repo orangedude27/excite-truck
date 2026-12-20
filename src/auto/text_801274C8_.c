@@ -209,7 +209,7 @@ void fn_8012766C(void) {
 }
 
 #pragma scheduling on
-void fn_80127930(void* alarm) {
+void resetSoundSystem(void* alarm) {
 #define clearSoundSystem fn_8012766C
 #define markActiveSoundChannels Profiler_MarkActiveChannels
     /* Reset the sound system: clear all channel/group state, then mark the active channels and groups. */

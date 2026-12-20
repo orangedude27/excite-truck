@@ -201,7 +201,7 @@ extern void initDebugResources(void), Sound_start(void);
 extern void *memset(void *, int, unsigned int);
 extern void LoadIntOptionValue(int, void *, int *);
 extern int isAllowedSettingValue(int);
-extern void fn_80265D74(void), setHeapVerboseFlag(void), resumeSoundManager(void), fn_80127930(void);
+extern void fn_80265D74(void), setHeapVerboseFlag(void), resumeSoundManager(void), resetSoundSystem(void);
 extern void gxResetFrameCopyState(int);
 extern void fn_8000AEC4(void);
 extern int Abend_Log();
@@ -285,7 +285,7 @@ void fn_8000AF1C(void *arg0)
   fn_80265D74();
   setHeapVerboseFlag();
   resumeSoundManager();
-  fn_80127930();
+  resetSoundSystem();
   gxResetFrameCopyState(0);
 }
 #pragma scheduling on
