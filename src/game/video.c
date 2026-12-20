@@ -779,6 +779,7 @@ extern void Abend_Panic(char *, ...);
 extern char lbl_8034BB28[];
 #pragma push
 #pragma optimization_level 3
+#pragma opt_lifetimes off
 void *simpleHeapAlloc(u32 size) {
     int needed;
     volatile int *head;
@@ -811,12 +812,12 @@ void *simpleHeapAlloc(u32 size) {
         link = (char *)node + 8;
     }
     if (bestLink != 0) {
-      int left;
+        int left;
         freeNode = *bestLink;
         split = 0;
         align = head[1];
-        freeSize = *(int *)((char *)freeNode + 4);
         best = *(int *)((char *)freeNode + 8);
+        freeSize = *(int *)((char *)freeNode + 4);
         left = freeSize - needed;
         if (left > ((align + 0x10) & ~align) + 0x20) {
             link = (char *)freeNode + align + needed;
@@ -899,7 +900,7 @@ void simpleHeapFree(u32 size)
           u8 *kept = *selected;
           anchor = selected;
           align = 1;
-          *((u32 *) (kept + 4)) = ((*((u32 *) ((*scan) + 4))) + ((a + 16) & (~a))) + (*((u32 *) (kept + new_var)));
+          *((u32 *) (kept + 4)) = ((*((u32 *) ((*scan) + 4))) + ((a + 16) & (~a))) + (*((u32 *) (kept + 4)));
           *scan = *((u8 **) ((*scan) + 8));
         }
       }
@@ -934,7 +935,7 @@ extern void closeFileHandle(s32 *);
 extern s32 fn_8011770C(void *, u32);
 extern void binkGetVideoLayout(s32, void *);
 extern s32 buildImageBankTextures(void *);
-extern void fn_801176FC(s32, void *);
+extern void binkSetLayoutDesc(s32, void *);
 /* Open a Bink movie into this video object, logging open/failure status. */
 /* VideoObject movie loader: free the current Bink, resolve and open the movie file by its name at +8, and store the new handle at +4. */ void VideoObject_OpenMovie(void *videoObj) {
     s32 movieIndex;
@@ -957,7 +958,7 @@ extern void fn_801176FC(s32, void *);
         if (buildImageBankTextures(video + 0x50) == 0) {
             Abend_Panic(messages + 0x20);
         }
-        fn_801176FC(*(s32 *)(video + 4), video + 0x150);
+        binkSetLayoutDesc(*(s32 *)(video + 4), video + 0x150);
         *(s32 *)(video + 0x4C) = ((s32 (*)(void))KERNEL_GetTimeMs)();
     } else {
         Abend_Log(messages + 0x48, video + 8);

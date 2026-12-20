@@ -813,7 +813,7 @@ u32 multiplyDivide(s32, s32, s32);
 }
 
 /* Record the address of the video's layout descriptor in the Bink handle, if it is open. */
-void fn_801176FC(void* bink, s32 layout){if(bink)*(s32*)((u8*)bink+0xb8)=layout;}
+void binkSetLayoutDesc(void* bink, s32 layout){if(bink)*(s32*)((u8*)bink+0xb8)=layout;}
 
 extern u32 lbl_80559944;
 extern u32 lbl_8041D608[0x100];
@@ -2642,8 +2642,8 @@ extern void TRKGetFreeBuffer(void *);
 void fn_8011A1A0(u32 *data, u32 size) {
     #pragma scheduling off
     union { u32 *p; u32 i; } u;
-    u32 count;
     u32 groups;
+    u32 count;
     u.p = data;
     count = (size + 3) >> 2;
     if (count == 0) return;
