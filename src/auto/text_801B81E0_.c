@@ -398,8 +398,12 @@ char isArenaEventActive(void) {
 
 #pragma cplusplus on
 /* Forward f7 to the current arena-event master via its vtable slot. */
-extern "C" void isArenaEventOver(void) {
-    ((Dummy_801B8318 *)gArenaMaster)->f7();
+extern "C" int isArenaEventOver(void) {
+    /* Query the current arena-event master's "event over" slot (vtable +0x24):
+     * the zone master answers with allActiveZoneEntriesExpired, the ring-challenge
+     * master with isRingChallengeRoundOver, the crush master with isCrushRoundTimeSet,
+     * the betamaster with isArenaActiveWithNoRacerMatch, and the null master with 0. */
+    return ((Dummy_801B8318 *)gArenaMaster)->f7();
 }
 #pragma scheduling invalid_target
 #pragma cplusplus on
