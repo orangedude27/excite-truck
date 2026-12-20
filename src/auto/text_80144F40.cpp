@@ -2268,16 +2268,35 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
 }
 
 #pragma dont_inline off
-/* Scales a rectangle's size (fields 4-5) by `scale` about its center (fields 1-2), shifting the center to compensate. */ extern "C" void scaleRectAboutCenter(void *rect, f32 scale)
+/* Scale a rectangle's size by `scale` about its centre: the top-left moves to
+ * the centre, the size is scaled, then the top-left moves back out by half the
+ * new size, so the centre stays put. */
+extern "C" void scaleRectAboutCenter(void *rectData, f32 scale)
 {
-  f32 *p = (f32 *)rect;
-  f32 half = 0.5f;
-  p[1] += p[4] * half;
-  p[2] += p[5] * half;
-  p[4] *= scale;
-  p[5] *= scale;
-  p[1] -= p[4] * half;
-  p[2] -= p[5] * half;
+    /* The sprite record these rectangles are drawn from: a kind, the position at
+     * +0x4/+0x8, a mode word, the size at +0x10/+0x14 and the four parameters
+     * the corners are drawn with from +0x18. */
+    struct Rect {
+        u32 kind;
+        f32 x;
+        f32 y;
+        u32 mode;
+        f32 width;
+        f32 height;
+        f32 corner18;
+        f32 corner1C;
+        f32 corner20;
+        f32 corner24;
+    };
+    Rect *rect = (Rect *)rectData;
+    f32 half = 0.5f;
+
+    rect->x += rect->width * half;
+    rect->y += rect->height * half;
+    rect->width *= scale;
+    rect->height *= scale;
+    rect->x -= rect->width * half;
+    rect->y -= rect->height * half;
 }
 
 extern "C" void fn_80011630(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
