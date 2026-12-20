@@ -75,7 +75,7 @@ void loadArcadeResources(void) { loadModeResources(0x12F); }
 void loadCareerResources(void) { loadModeResources(0x130); }
 
 /* Load the resource set for game mode 0x132 (kiosk demo): thin wrapper over loadModeResources. */
-void loadKioskDemoResources(void) { loadModeResources(0x132); }
+void loadDemoResources(void) { loadModeResources(0x132); }
 
 /* Initialize/load the resource set for the given game mode id (tail-call to loadModeResources). */
 void loadModeResourcesThunk(int modeId) {

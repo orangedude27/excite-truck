@@ -29,7 +29,7 @@ void beginSaveGameFlow(void) {
 extern int Abend_Log(const char *, ...);
 extern void runAttractMenu(void);
 extern void unloadModeResources(void);
-extern void loadKioskDemoResources(void);
+extern void loadDemoResources(void);
 extern void runKioskDemoSelection(void);
 extern void loadArcadeResources(void);
 extern void setActiveController(int);
@@ -54,11 +54,11 @@ void enterDemoMode(void) { Abend_Log(sDemoModeLogMessage); runAttractMenu(); }
 /* E3 demo main mode: log entry, clear the model list, load setup 0x132,
    run the attract/demo selection flow, clear again, then load setup 0x12F.
    (Abend_Log prints "mmain: e3 demo mode!"; unloadModeResources flushes models;
-   loadKioskDemoResources / loadArcadeResources load modes 0x132 / 0x12F.) */
+   loadDemoResources / loadArcadeResources load modes 0x132 / 0x12F.) */
 void enterE3DemoMode(void) {
     Abend_Log(e3DemoModeMsg);
     unloadModeResources();
-    loadKioskDemoResources();
+    loadDemoResources();
     runKioskDemoSelection();
     unloadModeResources();
     loadArcadeResources();
