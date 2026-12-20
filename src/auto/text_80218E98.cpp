@@ -10626,8 +10626,9 @@ extern "C" void fn_8022A008(void *widget) {
 }
 
 extern "C" void vfWidgetEnableAlt(void *widget) {
-    /* Activate a UI widget's +0x18 state flag; when the widget is enabled
-     * (+0x1A) also set +0x234 so the next redraw picks up the change. */
+    /* Turn this VfWidget on (duplicate of vfWidgetEnable): set its active flag
+       (+0x18) and, when its layout option (+0x1A) is set, mark it dirty
+       (+0x234) so it gets redrawn. */
     if ((*(u8 *)((u8 *)widget + 0x1A)) != 0) {
         (*(u8 *)((u8 *)widget + 0x234)) = 1;
     }
