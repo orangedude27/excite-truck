@@ -106,7 +106,7 @@ extern f64 lbl_80560468;
 #define FLOAT_EPS         s_floatEpsilon  /* 2^-23: "has this float moved at all" */
 #define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, getGameElapsedSeconds() */
 #define STR_PERCENT_S     lbl_80558D08  /* "%s" */
-#define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse getSinePulse(0x40) */
+#define overlayPulse      overlaySinePulse   /* the 0..1 sine pulse getSinePulse(0x40) */
 #pragma push
 #pragma scheduling invalid_target
 /* 0..1 sine pulse over `period` frames: 0.5 + 0.5 * sin(2*pi*(frameCount % period)/period). */
@@ -114,7 +114,7 @@ extern "C" f32 getSinePulse(s32 period) {
     return sFloatHalf + (sFloatHalf * ((f32)sin((f64)((6.2831855f * ((f32)(gFrameCount % period))) / ((f32)period)))));
 }
 #pragma pop
-extern "C" void fn_8001DAD8(void) {
+extern "C" void overlaySinePulse(void) {
     /* Return the overlay's 0..1 sine pulse (period 64 frames) from the global clock. */
     extern int getSinePulse(int period);
     getSinePulse(0x40);
