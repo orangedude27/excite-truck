@@ -15,10 +15,6 @@ DECL_SECTION(".ctors") funcptr_t D_802ED0A8 = registerModuleDtorRecord;
    so this module's objects are torn down when the game exits.  Registering it
    is all this module has to do at startup, so the call is a tail call. */
 void registerModuleDtorRecord(void) {
-#define RegisterStaticDtor fn_8000D838
-#define sModuleDtorRecord  sModuleDtorRecord8055D558
-    RegisterStaticDtor(&sModuleDtorRecord);
-#undef sModuleDtorRecord
-#undef RegisterStaticDtor
+    fn_8000D838(&sModuleDtorRecord8055D558);
 }
 
