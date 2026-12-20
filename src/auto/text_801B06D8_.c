@@ -58,7 +58,7 @@ extern f32 sFrameSeconds;
 extern f32 lbl_805625E0;
 extern double lbl_805625E8;
 M2C_UNK memmove(void *, void *, s32);
-#pragma dont_inline fn_801B08E8
+#pragma dont_inline wrappedDistanceTo
 
 #pragma cplusplus on
 struct Dummy_801B08FC_Child {
@@ -211,7 +211,7 @@ extern "C" void Deity_launchRequest(void *requestObj, const void *request) {
 #pragma cplusplus off
 /* Forward distance from a base position to a target on a wrapped coordinate:
  * add the wrap span when the target lies behind the base, then subtract the base. */
-u32 fn_801B08E8(u32 basePos, u32 targetPos, s32 wrapSpan) {
+u32 wrappedDistanceTo(u32 basePos, u32 targetPos, s32 wrapSpan) {
     u32 wrapped;
     wrapped = targetPos;
     if (wrapped < basePos) wrapped += wrapSpan;
@@ -248,8 +248,8 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
   cur = *((s32 *) (((u8 *) self) + 0x60));
   t0 = *((s32 *) ((*((u8 **) (((u8 *) self->get18()) + 0x2c))) + 0x18));
   t1 = *((s32 *) ((*((u8 **) (((u8 *) self->get18()) + 0x2c))) + 0x18));
-  t0 = fn_801B08E8(*((s32 *) (b + 0x10)), *((s32 *) (a + 0x10)), t0);
-  v1 = fn_801B08E8(*((s32 *) (a + 0x10)), *((s32 *) (b + 0x10)), t1);
+  t0 = wrappedDistanceTo(*((s32 *) (b + 0x10)), *((s32 *) (a + 0x10)), t0);
+  v1 = wrappedDistanceTo(*((s32 *) (a + 0x10)), *((s32 *) (b + 0x10)), t1);
   if ((((u32) (v1 << __cntlzw(v1 ^ t0))) >> 31) != 0)
   {
     n = *((u8 **) (b + 0x14));
