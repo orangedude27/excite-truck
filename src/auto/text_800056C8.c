@@ -2027,7 +2027,7 @@ s32 fn_80007B8C(void) {
 
 /* UI message callback: forward to the menu handler handleAwardsScreenMessage only when the
  * normally-unused second argument is zero; otherwise fail with 0. */
-s32 fn_80007B98(s32 obj, s32 unused, u32 msg, u32 param) {
+s32 forwardAwardsScreenMessage(s32 obj, s32 unused, u32 msg, u32 param) {
     if (unused != 0)
         return 0;
     return ((s32 (*)(void *, u32, u32, u32))handleAwardsScreenMessage)((void *)obj, unused, msg, param);
