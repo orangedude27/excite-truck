@@ -46,34 +46,34 @@ __declspec(section ".sdata") extern float lbl_80564C88;
 __declspec(section ".sdata") extern float lbl_80564CA8;
 __declspec(section ".sdata") extern float gTerrainRebuildInterval;
 
+#pragma push
+#pragma scheduling 603
 void fn_802B8CA4(void) {
-    unsigned int *base;
-    unsigned int *q;
-    base = (unsigned int *)lbl_804BE7B8;
     fn_8000D838(lbl_8055F9F0);
-    base[1] = 0x7b;
     lbl_8055F9F8 = -65536;
-    base[0] = 0;
-    base[2] = 0;
-    base[3] = 0;
-    base[4] = 0;
+    sRenderState.unk0 = 0;
+    sRenderState.unk4 = 0x7b;
+    sRenderState.unk8 = 0;
+    sRenderState.unkC = 0;
+    sRenderState.unk10 = 0;
     lbl_8055F9FC = 0x7f000000;
-    sRefSeconds[0] = kInvalidRefSeconds;
-    sRefSeconds[1] = lbl_80564C88;
-    gBrushRefreshWindow[0] = kInvalidRefSeconds;
-    gBrushRefreshWindow[1] = lbl_80564C88;
-    lbl_8055FA18[0] = kInvalidRefSeconds;
-    lbl_8055FA18[1] = lbl_80564CA8;
-    gTerrainRebuildTimer[0] = kInvalidRefSeconds;
-    gTerrainRebuildTimer[1] = gTerrainRebuildInterval;
-    q = (unsigned int *)(lbl_804BE7B8 + 0x20);
-    q[0] = (unsigned int)(q + 3);
-    q[2] = 0x10;
-    q[1] = 0;
-    ((void (*)(void *, void *, void *, void *))__register_global_object)(q, destroyRenderGlobalObject, (void *)(base + 5), q + 3);
-    q = (unsigned int *)(lbl_804BE7B8 + 0x12b8);
-    q[1] = 0;
-    q[0] = (unsigned int)(q + 3);
-    q[2] = 0x20;
-    ((void (*)(void *, void *, void *))__register_global_object)(q, destroyRenderEntryCache, (void *)(base + 0x12ac / 4));
+    sRefSeconds[0] = -100.0f;
+    sRefSeconds[1] = 2.0f;
+    gBrushRefreshWindow[0] = -100.0f;
+    gBrushRefreshWindow[1] = 2.0f;
+    lbl_8055FA18[0] = -100.0f;
+    lbl_8055FA18[1] = 5.0f;
+    gTerrainRebuildTimer[0] = -100.0f;
+    gTerrainRebuildTimer[1] = 0.05f;
+
+    sRenderList1.data = sRenderList1.storage;
+    sRenderList1.capacity = 0x10;
+    sRenderList1.count = 0;
+    ((void (*)(void *, void *, void *))__register_global_object)(&sRenderList1, destroyRenderGlobalObject, sDtorLink1);
+
+    sRenderList2.data = sRenderList2.storage;
+    sRenderList2.count = 0;
+    sRenderList2.capacity = 0x20;
+    ((void (*)(void *, void *, void *))__register_global_object)(&sRenderList2, destroyRenderEntryCache, sDtorLink2);
 }
+#pragma pop
