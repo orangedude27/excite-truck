@@ -10,7 +10,7 @@ typedef struct {
 } FwideFlags;
 
 /* wcslen: count the non-NUL 16-bit characters before the terminator. */
-int fn_8002AEE8(unsigned short* str) {
+int countWideStringChars(unsigned short* str) {
     unsigned short* p = str - 1;
     int len = -1;
     do {

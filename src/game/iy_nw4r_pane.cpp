@@ -195,12 +195,12 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void* this_,
 /* ------------------------------------------------------------------ */
 /* TextBox::SetString(const wchar_t*, u16)                             */
 /* ------------------------------------------------------------------ */
-extern "C" u32 fn_8002AEE8(const u16* s); /* wcslen */
+extern "C" u32 countWideStringChars(const u16* s); /* wcslen */
 
 extern "C" void SetString__Q36nw4hbm3lyt7TextBoxFPCwUs(void* this_,
                                                        const u16* str,
                                                        u16 len) {
-    u32 wlen = fn_8002AEE8(str);
+    u32 wlen = countWideStringChars(str);
     void (*fn)(void*, const u16*, u32) =
         *(void (**)(void*, const u16*, u32))(*(u32*)this_ + 0x70);
     fn(this_, str, (u32)(u16)wlen);

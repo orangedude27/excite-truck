@@ -6394,7 +6394,7 @@ extern "C" const char lbl_80329530[];
 }
 /* nw4hbm::ut::CharWriter::Write(const char16 *) of the ut_TextWriterBase.cpp copy of
  * the text writer: the NUL-terminated form of textWriterPrint above.  It takes the
- * string's length with the UTF-16 strlen fn_8002AEE8 and prints through a stack copy
+ * string's length with the UTF-16 strlen countWideStringChars and prints through a stack copy
  * of the writer, so only the cursor the copy ends up with is committed back
  * (SetCursor) and the writer's own font, spacing and tab state stay as they were.
  * The asserts at lines 0x2DD/0x2DE are this wrapper's own NW4HBM_ASSERT_VALID_PTR
@@ -6406,7 +6406,7 @@ extern "C" const char lbl_80329530[];
  * the string into a stack copy of the writer, then apply the resulting cursor
  * to the real writer and return the measured width. */
 extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
-#define utf16Strlen fn_8002AEE8
+#define utf16Strlen countWideStringChars
 #define printAndMeasure fn_801142F8
 #define getCursorY GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770
 #define getCursorX GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658
@@ -6414,7 +6414,7 @@ extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
 #define destroyWriterCopy freeRing3CppObjectIfDeleting
 #define nw4hbmPanic Panic__Q26nw4hbm2dbFPCciPCce
 #define assertSourceFile lbl_80329530
-    extern s32 fn_8002AEE8(s32);                                    /* the UTF-16 strlen */
+    extern s32 countWideStringChars(s32);                                    /* the UTF-16 strlen */
     extern f32 fn_801142F8(void *, s32, s32);                       /* the print/measure loop */
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32); /* the writer's cursor Y */
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32); /* the writer's cursor X */
@@ -6510,7 +6510,7 @@ extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
     }
     /* Write(str, StringLength(str)), whose own asserts (lines 0x2C1-0x2C3) the
      * compiler inlined here: the same two pointer walks and the length check. */
-    length = fn_8002AEE8((s32)str);
+    length = countWideStringChars((s32)str);
     int writerValid = (writerTop == 0x80000000U) ||
         (((u32)writer & 0xFF800000U) == 0x81000000U) ||
         (((u32)writer & 0xF8000000U) == 0x90000000U) ||

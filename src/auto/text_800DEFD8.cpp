@@ -7,7 +7,7 @@
 extern void *lbl_8055DDF0;
 extern "C" void *MEMAllocFromAllocator(void *, u32);
 extern "C" void MEMFreeToAllocator(void *, void *);
-extern "C" u16 fn_8002AEE8(const u16 *);
+extern "C" u16 countWideStringChars(const u16 *);
 
 struct DD70CVTab {
     virtual void v00(){} virtual void v01(){} virtual void v02(){} virtual void v03(){}
@@ -1140,7 +1140,7 @@ extern "C" void SetString__Q36nw4hbm3lyt7TextBoxFPCwUs(void *this_ptr, const wch
         virtual void m24(); virtual void m25();
         virtual void setString(const wchar_t *, u32, u32);
     };
-    u32 stringLength = fn_8002AEE8((const u16 *)str);
+    u32 stringLength = countWideStringChars((const u16 *)str);
     ((TextBox *)this_ptr)->setString(str, len, (u32)(u16)stringLength);
 }
 #pragma use_lmw_stmw off
