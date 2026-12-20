@@ -40,7 +40,7 @@ void fn_80160BA0(float *out, float *a, float scale) {
     out[1] = y;
 }
 
-void fn_80160BBC(float *out, float *a, float *b) {
+void addVector2(float *out, float *a, float *b) {
     /* Store the 2D vector sum out = a + b. */
     float x = a[0] + b[0];
     float y = a[1] + b[1];

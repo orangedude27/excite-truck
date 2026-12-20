@@ -265,7 +265,7 @@ extern Vec2_801E0890 lerpVec2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern f32 getVec2DistanceSquared(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_80160288(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_801602B0(Vec2_801E0890 *);
-extern void fn_80160BBC(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
+extern void addVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_80160BA0(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern void fn_80160B7C(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void normalizeVector2(Vec2_801E0890 *);
@@ -394,7 +394,7 @@ void fn_801E0890(void *arg0) {
                 fn_80160288(&sp8, &poly->p[(best + 2) % poly->n]);
                 fn_801602B0(&sp10);
                 a = &poly->p[best];
-                fn_80160BBC(&sp10, a, &poly->p[(best + 1) % poly->n]);
+                addVector2(&sp10, a, &poly->p[(best + 1) % poly->n]);
                 fn_80160BA0(&sp10, &sp10, lbl_80562C80);
                 fn_801602B0(&sp18);
                 fn_80160B7C(&sp18, &sp8, &sp10);
@@ -403,10 +403,10 @@ void fn_801E0890(void *arg0) {
                 fn_80160B7C(&sp20, a, &sp10);
                 addScaledVec2((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -fn_801E0FA4((f32 *)&sp18, (f32 *)&sp20));
                 rec->quad = createBoostAreaQuad(4);
-                fn_80160BBC(&rec->quad->p[0], &sp10, &sp20);
+                addVector2(&rec->quad->p[0], &sp10, &sp20);
                 addScaledVec2((f32 *)&rec->quad->p[1], (f32 *)&sp10, (f32 *)&sp20, lbl_80562C78);
                 addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, lbl_80562C78);
-                fn_80160BBC(&rec->quad->p[3], &sp8, &sp20);
+                addVector2(&rec->quad->p[3], &sp8, &sp20);
                 rec->quad->n = 4;
                 rec->nu = fn_801E0ED4(2, (s32)((k2 + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / k3));
                 rec->nv = fn_801E0ED4(2, (s32)((k2 + getVec2Distance(&rec->quad->p[1], &rec->quad->p[2])) / k3));
@@ -871,9 +871,9 @@ void fn_801E1710(void *arg0) {
     reset = lbl_80562C8C;
     c_neg1 = -1;
     c_0 = 0;
+    c_neg100 = -0x100;
     c_ff7f = 0xFF7F0000;
     c_ffff = 0xFFFF0000;
-    c_neg100 = -0x100;
 
     for (; i < GetRacerCount(); base += 4, row += 0x18, i++) {
         s32 value = *(s32 *)(base + 0x6C);
@@ -887,7 +887,7 @@ void fn_801E1710(void *arg0) {
         }
         if (*(s32 *)(row + 0x0C) != -1) {
             f32 current2;
-            int cond;
+            unsigned int cond;
             int gt;
             void *obj = getRegisteredObject(*(s32 *)(row + 0x0C));
             f32 current = *(f32 *)((u8 *)obj + 0x258C);
