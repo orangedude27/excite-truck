@@ -4678,7 +4678,7 @@ void homebutton::Controller::clearCallback() {
 }
 
 /* Clears the home-button controller's three flag words at +0x10/+0x14/+0x18. */
-extern "C" void clearControllerFlags(void *controller) {
+/* Clear the three flag words (+0x10/+0x14/+0x18) of a homebutton::Controller during overlay setup. */ extern "C" void clearControllerFlags(void *controller) {
     *(s32 *)((u8 *)controller + 0x10) = 0;
     *(s32 *)((u8 *)controller + 0x14) = 0;
     *(s32 *)((u8 *)controller + 0x18) = 0;
