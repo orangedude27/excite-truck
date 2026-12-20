@@ -1035,7 +1035,7 @@ s32 nextObjectFileEntry(void *list) {
     return container;
 }
 
-void initObjectFileEntry(void *entry) {
+/* Initializes one 0x14-byte rc_object_files entry: clears the in-use flag at +0x8 and the three pointer/word fields so it owns no children. */ void initObjectFileEntry(void *entry) {
     /* Initialize a 0x14-byte "rc_object_files" entry: clear the in-use flag and the three pointer/word fields so it owns no children. */
     *(u8 *)((u8 *)entry + 8) = 0;
     *(s32 *)((u8 *)entry) = 0;
