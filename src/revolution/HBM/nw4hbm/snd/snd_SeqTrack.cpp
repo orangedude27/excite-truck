@@ -83,6 +83,7 @@ void SeqTrack::InitParam() {
     }
 }
 
+// Point this track's parser at the sequence data: baseAddr = base, currentAddr = base + offset.
 void SeqTrack::SetSeqData(const void* base, s32 offset) {
     mParserTrackParam.baseAddr = static_cast<const u8*>(base);
     mParserTrackParam.currentAddr = mParserTrackParam.baseAddr + offset;
