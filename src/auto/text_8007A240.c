@@ -2081,7 +2081,7 @@ extern BOOLEAN l2c_link_hci_disc_comp(UINT16, UINT8);
 
 #pragma pop
 
-extern void *fn_8007A3A4(void);
+extern void *btmGetLocalFeatures(void);
 #pragma push
 #pragma dont_inline off
 
@@ -2295,7 +2295,7 @@ tBTM_STATUS BTM_SetDeviceClass(DEV_CLASS dev_class) {
 /* Returns a pointer to btm_cb's local class-of-device field (3 bytes, btmControlBlock+0x648). */ void *btmGetLocalDeviceClass(void) { return btm_cb_dev_class; }
 
 /* Return a pointer to the BTM control block's local_features array (btm_cb.devcb.local_features). */
-void *fn_8007A3A4(void) { return btmControlBlock + 0x640; }
+void *btmGetLocalFeatures(void) { return btmControlBlock + 0x640; }
 
 /* btm_cb.dev_status_cb: the WUD device-status callback slot (+0x568). */
 #define vsb_p_dev_status_cb(b) (*(s32 *)((b) + 0x568))

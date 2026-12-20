@@ -2081,7 +2081,7 @@ extern BOOLEAN l2c_link_hci_disc_comp(UINT16, UINT8);
 
 #pragma pop
 
-extern void *fn_8007A3A4(void);
+extern void *btmGetLocalFeatures(void);
 #pragma push
 #pragma dont_inline off
 
@@ -2247,7 +2247,7 @@ extern tBTM_STATUS fn_8007A2C8(u16 *outVersion);
 extern void *btmGetLocalDeviceClass(void);
 
 
-extern void *fn_8007A3A4(void);
+extern void *btmGetLocalFeatures(void);
 
 
 /* btm_cb.dev_status_cb: the WUD device-status callback slot (+0x568). */

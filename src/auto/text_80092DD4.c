@@ -8170,7 +8170,7 @@ process:
     }
 }
 
-extern void *fn_8007A3A4(void);
+extern void *btmGetLocalFeatures(void);
 #pragma push
 #pragma dont_inline off
 /* Send an HCI "Write Policy Set" for an ACL link, first clearing any requested
@@ -9624,7 +9624,7 @@ tBTM_STATUS BTM_SetDeviceClass(DEV_CLASS dev_class) {
 void *btmGetLocalDeviceClass(void) { return btm_cb_dev_class; }
 
 /* Return a pointer to the BTM control block's local_features array (btm_cb.devcb.local_features). */
-void *fn_8007A3A4(void) { return btmControlBlock + 0x640; }
+void *btmGetLocalFeatures(void) { return btmControlBlock + 0x640; }
 
 /* btm_cb.dev_status_cb: the WUD device-status callback slot (+0x568). */
 #define vsb_p_dev_status_cb(b) (*(s32 *)((b) + 0x568))
@@ -10993,7 +10993,7 @@ tBTM_STATUS BTM_SetPowerMode(UINT8 pm_id, BD_ADDR remote_bda, tBTM_PM_PWR_MD *p_
     p_cb = (UINT8 *)((s32)btmControlBlock + acl_ind * 0x22 + 0x4CC);
     if (mode != BTM_PM_MD_ACTIVE) {
         ind = mode - BTM_PM_MD_HOLD;
-        p_features = (UINT8 *)fn_8007A3A4();
+        p_features = (UINT8 *)btmGetLocalFeatures();
         feature_offset = ((UINT8 *)&lbl_80560D38)[ind];
         feature_mask = ((UINT8 *)&lbl_80560D3C)[ind];
         if (!(p_features[feature_offset] & feature_mask))
@@ -13221,7 +13221,7 @@ tBTM_STATUS BTM_SecBond(BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 tru
 
     /* Page the device; the PIN request and what follows run from the events. */
     btm_cb_bonding = 1;
-    value = *(UINT8 *)fn_8007A3A4();      /* btm_cb.devcb.local_features[0] */
+    value = *(UINT8 *)btmGetLocalFeatures();      /* btm_cb.devcb.local_features[0] */
     dev->conn_up = 0;
     allow_role_switch = (value >> 5) & 1; /* HCI_LM_ACCEPT */
     p_inq_info = BTM_InqDbRead(bd_addr);
@@ -21761,7 +21761,7 @@ l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb) {
     UINT8 pageScanRepMode;
     UINT8 pageScanMode;
     void *p_inq_info;
-    localFeatures = *((UINT8 *)fn_8007A3A4());
+    localFeatures = *((UINT8 *)btmGetLocalFeatures());
     *(UINT32 *)((UINT8 *)p_lcb + 4) = 3;
     allow_switch = (localFeatures >> 5) & 1;
     p_inq_info = BTM_InqDbRead(*((BD_ADDR *)&((UINT8 *)p_lcb)[0x2A]));

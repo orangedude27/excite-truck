@@ -1933,7 +1933,7 @@ void btm_acl_device_down(void);
 #pragma dont_inline off
 #pragma pop
 
-extern void *fn_8007A3A4(void);
+extern void *btmGetLocalFeatures(void);
 #pragma push
 #pragma dont_inline off
 #pragma pop

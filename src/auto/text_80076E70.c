@@ -2173,7 +2173,7 @@ process:
     }
 }
 
-extern void *fn_8007A3A4(void);
+extern void *btmGetLocalFeatures(void);
 #pragma push
 #pragma dont_inline off
 /* Send an HCI "Write Policy Set" for an ACL link, first clearing any requested
