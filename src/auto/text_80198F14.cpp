@@ -6269,7 +6269,7 @@ check:
     }
 }
 
-extern "C" void setOwnerDynoAttrUnknown(void* owner) {
+/* Set the "dyno" attribute to "unknown" via the two-string virtual method (vtable slot 0x18) on the interface held at +0x48 of owner. */ extern "C" void setOwnerDynoAttrUnknown(void* owner) {
     /* Invoke the fifth virtual method (vtable slot 0x18) on the interface object stored at +0x48 of owner, passing the strings "dyno" and "unknown". */
     struct VTable {
         virtual void v0();
