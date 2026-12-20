@@ -56,10 +56,10 @@ extern s32 gFrameCount;
 extern f32 sCurrentGameTime, lbl_8056163C, sOneScale;
 extern u8 sFmtInt;
 extern u8 sDashText;
-extern u8 lbl_80559F0C;
+extern u8 sEmptyText;
 #define sFmtInt (&sFmtInt)
 #define sDashText (&sDashText)
-#define lbl_80559F0C (&lbl_80559F0C)
+#define sEmptyText (&sEmptyText)
 /* copy at most n chars, always terminated; macro keeps source-first evaluation order */
 #define StrCopyN80149658(d, s, cnt) do { \
     const u8 *sp_ = (s); \
@@ -624,12 +624,12 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     {
         s32 value = getGradeRank(valueDelta);
         if (value != -1) StrCopyN80149658(self + 0x81, __AXGetStackHead(value), 10);
-        else StrCopyN80149658(self + 0x81, lbl_80559F0C, 10);
+        else StrCopyN80149658(self + 0x81, sEmptyText, 10);
     }
     {
         s32 value = *(s32 *)(params + 0x30);
         if (value != -1) StrCopyN80149658(self + 0x8B, __AXGetStackHead(value), 10);
-        else StrCopyN80149658(self + 0x8B, lbl_80559F0C, 10);
+        else StrCopyN80149658(self + 0x8B, sEmptyText, 10);
     }
     dstFirst = self + 0x95;
     dstSecond = self + 0x149;
@@ -650,11 +650,11 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     fillFirst = self + entryIndex * 0x14 + 0x95;
     fillSecond = self + entryIndex * 0x14 + 0x149;
     for (; (u32)entryIndex < 9; entryIndex++) {
-        dstC = fillFirst; srcC = lbl_80559F0C; lenC = 0x14;
+        dstC = fillFirst; srcC = sEmptyText; lenC = 0x14;
         while ((s8)(*dstC++ = *srcC++) != 0) {
             if (--lenC <= 0) { dstC[-1] = 0; break; }
         }
-        dstD = fillSecond; srcD = lbl_80559F0C; lenD = 0x14;
+        dstD = fillSecond; srcD = sEmptyText; lenD = 0x14;
         while ((s8)(*dstD++ = *srcD++) != 0) {
             if (--lenD <= 0) { dstD[-1] = 0; break; }
         }
@@ -6031,7 +6031,7 @@ void fn_8014F194(void *arg0) {
     if (var_r11 != 0) {
         var_r7 = p + 0x2C;
     } else {
-        var_r7 = lbl_80559F0C;
+        var_r7 = sEmptyText;
     }
     sp1B4 = var_r7;
     sp1AC = 1;
@@ -6046,7 +6046,7 @@ void fn_8014F194(void *arg0) {
     if (var_r0 != 0) {
         var_r7_2 = p + 0x40;
     } else {
-        var_r7_2 = lbl_80559F0C;
+        var_r7_2 = sEmptyText;
     }
     temp_r6_2 = hiScoreTargetStrings + 0x800;
     sp1A8 = var_r7_2;
@@ -6062,7 +6062,7 @@ void fn_8014F194(void *arg0) {
     if (var_r0_2 != 0) {
         var_r7_3 = p + 0x2C;
     } else {
-        var_r7_3 = lbl_80559F0C;
+        var_r7_3 = sEmptyText;
     }
     temp_r6_3 = hiScoreTargetStrings + 0x810;
     sp19C = var_r7_3;
@@ -6078,7 +6078,7 @@ void fn_8014F194(void *arg0) {
     if (var_r0_3 != 0) {
         var_r6 = p + 0x40;
     } else {
-        var_r6 = lbl_80559F0C;
+        var_r6 = sEmptyText;
     }
     temp_r5_2 = hiScoreTargetStrings + 0x820;
     sp190 = var_r6;
@@ -6094,7 +6094,7 @@ void fn_8014F194(void *arg0) {
     if (var_r0_4 != 0) {
         var_r6_2 = p + 0x2C;
     } else {
-        var_r6_2 = lbl_80559F0C;
+        var_r6_2 = sEmptyText;
     }
     temp_r5_3 = hiScoreTargetStrings + 0x830;
     sp184 = var_r6_2;
@@ -6110,7 +6110,7 @@ void fn_8014F194(void *arg0) {
     if (var_r0_5 != 0) {
         var_r6_3 = p + 0x40;
     } else {
-        var_r6_3 = lbl_80559F0C;
+        var_r6_3 = sEmptyText;
     }
     temp_r5_4 = hiScoreTargetStrings + 0x840;
     sp178 = var_r6_3;
@@ -6126,7 +6126,7 @@ void fn_8014F194(void *arg0) {
     if (var_r0_6 != 0) {
         var_r6_4 = p + 0x2C;
     } else {
-        var_r6_4 = lbl_80559F0C;
+        var_r6_4 = sEmptyText;
     }
     temp_r5_5 = hiScoreTargetStrings + 0x850;
     sp16C = var_r6_4;
@@ -6142,7 +6142,7 @@ void fn_8014F194(void *arg0) {
     if (var_r0_7 != 0) {
         var_r11_2 = p + 0x40;
     } else {
-        var_r11_2 = lbl_80559F0C;
+        var_r11_2 = sEmptyText;
     }
     temp_r0_3 = hiScoreTargetStrings + 0x85C;
     sp160 = var_r11_2;
@@ -6184,7 +6184,7 @@ void fn_8014F194(void *arg0) {
     sp28C = temp_r10_2;
     sp290 = temp_r0_4;
     if ((s32)temp_r30 != 0) {
-        var_r4_2 = lbl_80559F0C;
+        var_r4_2 = sEmptyText;
     } else {
         var_r4_2 = p + 0x8B;
     }
@@ -6195,7 +6195,7 @@ void fn_8014F194(void *arg0) {
     sp298 = &lbl_80559F54;
     sp29C = var_r4_2;
     if ((s32)temp_r30 != 0) {
-        var_r3 = lbl_80559F0C;
+        var_r3 = sEmptyText;
     } else {
         var_r3 = getLocalizedText(hiScoreTargetStrings + 0x898);
     }
