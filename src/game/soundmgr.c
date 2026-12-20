@@ -504,17 +504,13 @@ void fn_80207F34(void *arg0)
         {
           SlotLimits *entry = (SlotLimits *) (((char *) lbl_802F9DC8) + off);
           signed long lim = entry->lim[row];
-          take = rem;
-          if (lim < rem)
-          {
-            take = lim;
-          }
+          take = (lim < rem) ? lim : rem;
           if (c > take)
           {
             done = 0;
             rem -= take;
+            sel[row] += ((unsigned)take);
             counts[row] = counts[row] - sel[row];
-            sel[row] = sel[row] + ((unsigned) take);
           }
           else
           {
@@ -560,9 +556,10 @@ void fn_80207F34(void *arg0)
 
   }
 }
-#pragma scheduling on
+#pragma push
+#pragma scheduling 603
+#pragma use_lmw_stmw off
 extern "C" signed long fn_8020815C(void *arg0) {
-#pragma scheduling on
     struct Obj {
         virtual void f0();
         virtual void f1();
@@ -598,9 +595,6 @@ extern "C" signed long fn_8020815C(void *arg0) {
         Abend_Panic(lbl_8033BE20, matches, limit);
     }
 }
-
-#pragma push
-#pragma use_lmw_stmw off
 /* Insertion-sort comparator: ranks a positional sound ahead of another when its priorityScore is higher; same-class ENGINE/TIRESQUEAL voices owned by the camera subject (player truck) rank first. */ /* Comparator for insertion-sorting positional sounds: returns nonzero when lhs ranks ahead of rhs by priority score (priorityScore). ENGINE/TIRESQUEAL voices of the same class owned by the camera's subject (the player's truck) are ranked first. */ extern "C" signed long SoundMgr_comparePriority(SoundMgrObj* lhsObj, SoundMgrObj* rhsObj) {
     float rhsScore = rhsObj->priorityScore;
     float lhsScore = lhsObj->priorityScore;
@@ -785,7 +779,7 @@ extern "C" void SoundMgr_playSoundStub(void) {
 #pragma pop
 #pragma push
 #pragma cplusplus on
-/* Null-safe deleting destructor: if a sound object exists, call its virtual destroy with flag 1 to tear it down and free its storage. */ /* Null-safe deleting destructor: if a sound object exists, call its virtual destroy with flag 1 to tear it down and free its storage. */ extern "C" void fn_802089B0(void* self) {
+/* Null-safe deleting destructor: if a sound object exists, call its virtual destroy with flag 1 to tear it down and free its storage. */ /* Null-safe deleting destructor: if a sound object exists, call its virtual destroy with flag 1 to tear it down and free its storage. */ extern "C" void SoundMgr_deleteObject(void* self) {
     class SoundObj {
     public:
         virtual void destroy(int);
