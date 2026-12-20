@@ -113,7 +113,7 @@ void fn_8016A0AC(void) {
 /* Once the scene's objects exist, register their names (buildModelEntryPool) and
    rebuild the course/path graph (buildCoursePathGraph). The forwarded argument is an
    unused callback context; both callees ignore it. */
-void registerSceneObjects(void* unused) {
+/* Once the scene's objects exist, register their models (buildModelEntryPool) and rebuild the course/path graph (buildCoursePathGraph); the forwarded argument is unused. */ void registerSceneObjects(void* unused) {
     buildCoursePathGraph(buildModelEntryPool(unused));
 }
 
