@@ -750,10 +750,10 @@ void fn_80237A04(void) {
 }
 
 /* Initializes a 12-byte allocator record: handle word to -1, the two bookkeeping words at +4 and +8 to 0. */
-void initUiAnimeEntry(void *allocator) {
-    *(int *)allocator = -1;
-    *(int *)((char *)allocator + 8) = 0;
-    *(int *)((char *)allocator + 4) = 0;
+/* Initialize a 12-byte UI anim entry: handle word to -1, bookkeeping words at +4 and +8 to 0. */ void initUiAnimeEntry(void *entry) {
+    *(int *)entry = -1;
+    *(int *)((char *)entry + 8) = 0;
+    *(int *)((char *)entry + 4) = 0;
 }
 
 extern char sDefaultValNameFmt[];
