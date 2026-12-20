@@ -902,19 +902,19 @@ void fn_801F1378(WheelInstance *wheel) {
 }
 #pragma push
 #pragma optimization_level 4
-void drawWheelDetailModelIfVisible(int *arg0, float arg1, float arg2) {
-    char *base = (char *)*(int *)arg0 + 0xEC;
-    char *entry;
-    int count;
-    if (arg1 > *(float *)(base + 0x48) || *(unsigned int *)(arg0 + 1) == 3) return;
-    count = *(int *)(base + 0x40) - 1;
-    entry = base + count * 8;
-    while (count >= 0 && arg1 < *(float *)(entry + 4)) {
-        entry -= 8;
-        count--;
+/* Pick the wheel detail model for a scaled-distance key from the table at (*wheel)+0xEC (8-byte {model, key} entries scanned from the end, count at +0x40, base scale at +0x44, max key at +0x48) and draw it with the wheel's +0x18 transform, unless the draw state is 3 (hidden) or the key exceeds the table's max key. */ void drawWheelDetailModelIfVisible(int *wheel, float detailKey, float extraScale) {
+    char *table = (char *)*(int *)wheel + 0xEC;
+    char *cursor;
+    int index;
+    if (detailKey > *(float *)(table + 0x48) || *(unsigned int *)(wheel + 1) == 3) return;
+    index = *(int *)(table + 0x40) - 1;
+    cursor = table + index * 8;
+    while (index >= 0 && detailKey < *(float *)(cursor + 4)) {
+        cursor -= 8;
+        index--;
     }
-    if (count < 0) return;
-    mrModelDrawIfVisible(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
+    if (index < 0) return;
+    mrModelDrawIfVisible(*(int *)(table + index * 8), (char *)wheel + 0x18, -1, *(float *)(table + 0x44) + extraScale);
 }
 #pragma pop
 void drawPartModelIfVisible(int *objectHandle, void *param) {
