@@ -2286,7 +2286,7 @@ extern "C" int fn_800FD8B8(void *player) {
     return *(u8 *)((u8 *)strmPlayer + 0x49) != 0;
 }
 
-extern "C" int fn_800FD8E0(void *player) {
+extern "C" int isStrmPlayerPrepared(void *player) {
     // Return nonzero when the sound stream player is prepared/ready (its flag at +0x4A).
     return *((unsigned char *)player + 0x4A) != 0;
 }
