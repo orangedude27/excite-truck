@@ -263,7 +263,7 @@ extern f32 fn_801DD88C(f32, f32);
 extern Vec2_801E0890 fn_80139C5C(void *);
 extern Vec2_801E0890 lerpVec2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern f32 getVec2DistanceSquared(Vec2_801E0890 *, Vec2_801E0890 *);
-extern void fn_80160288(Vec2_801E0890 *, Vec2_801E0890 *);
+extern void copyWordPair(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_801602B0(Vec2_801E0890 *);
 extern void addVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void scaleVector2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
@@ -391,7 +391,7 @@ void fn_801E0890(void *arg0) {
                     if (best < 0 || (d = getVec2DistanceSquared(a, &poly->p[i % poly->n]), getVec2DistanceSquared(&poly->p[best], &poly->p[best % poly->n]) > d))
                         best = i;
                 }
-                fn_80160288(&sp8, &poly->p[(best + 2) % poly->n]);
+                copyWordPair(&sp8, &poly->p[(best + 2) % poly->n]);
                 fn_801602B0(&sp10);
                 a = &poly->p[best];
                 addVector2(&sp10, a, &poly->p[(best + 1) % poly->n]);
@@ -415,14 +415,14 @@ void fn_801E0890(void *arg0) {
                     temp = (f32)i / (f32)(rec->nv - 1);
                     v = temp;
                     t1 = lerpVec2(&rec->quad->p[1], &rec->quad->p[2], v);
-                    fn_80160288(&sp28, &t1);
+                    copyWordPair(&sp28, &t1);
                     t2 = lerpVec2(&rec->quad->p[0], &rec->quad->p[3], v);
-                    fn_80160288(&sp30, &t2);
+                    copyWordPair(&sp30, &t2);
                     w1 = k1 - v;
                     for (j = 0; j < rec->nu; j++) {
                         w = (f32)j / (f32)(rec->nu - 1);
                         t3 = lerpVec2(&sp28, &sp30, w);
-                        fn_80160288(&sp38, &t3);
+                        copyWordPair(&sp38, &t3);
                         cell = &rec->cells[i * rec->nu + j];
                         expandVec2ToVec3(cell, &sp38);
                         cell->y = sampleBaseGroundHeight(cell->x, cell->z);
@@ -442,7 +442,7 @@ void fn_801E0890(void *arg0) {
                 addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp20, lbl_80562C8C);
                 addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp18, lbl_80562C94);
                 t4 = fn_80139C5C(rec->quad);
-                fn_80160288(&sp40, &t4);
+                copyWordPair(&sp40, &t4);
                 expandVec2ToVec3(&rec->cx, &sp40);
                 rec->cy = sampleBaseGroundHeight(rec->cx, rec->cz);
                 ok = 1;

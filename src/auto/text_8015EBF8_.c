@@ -894,7 +894,7 @@ extern s32 fn_8016024C(s32, s32);
 extern int absInt(int);
 extern void fn_80160278(void);
 extern void fn_8016027C(void *, float, float);
-extern void fn_80160288(void *, void *);
+extern void copyWordPair(void *, void *);
 extern f32 fn_8016029C(f32 *, f32 *);
 extern void fn_801602B0(void);
 extern s32 fn_801602B4(s32);
@@ -959,7 +959,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             fn_8016029C(sp10, (f32 *)&sp10[t27]);
             sp30[0] = 0; sp30[1] = 0; sp30[2] = 0;
             *(f32 *)&sp30[3] = 0.0f;
-            fn_80160288(&sp30[1], sp10);
+            copyWordPair(&sp30[1], sp10);
             *(f32 *)&sp30[3] = lbl_8056181C;
             fn_801602D4(table, (int *)&sp30, sp50, sp8, lim);
         }
@@ -1085,7 +1085,7 @@ void fn_8016027C(void *vec, f32 x, f32 y) {
     *(f32 *)((u8 *)vec + 4) = y;
 }
 
-void fn_80160288(void *dst, void *src) {
+void copyWordPair(void *dst, void *src) {
     /* Copy one 8-byte pair of words from src to dst. */
     struct Pair { u32 first; u32 second; };
     *(struct Pair *)dst = *(struct Pair *)src;

@@ -1545,7 +1545,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     extern void fn_8016029C(void *, void *);
     extern void scaleVector2(void *, void *, float);
     extern void addScaledVec2(void *, void *, void *, float);
-    extern void fn_80160288(void *, void *);
+    extern void copyWordPair(void *, void *);
     extern float lbl_80564CDC, lbl_80564CD8, lbl_80564CEC;
     extern int lbl_8055CF10, lbl_8055CF0C, lbl_8055CEF8, sXlteTypeTag;
     union { unsigned long long bits; float v[2]; } value;
@@ -1568,7 +1568,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     normalizeVector2(c);
     fn_8016029C(a, arg1 + 0x24);
     value.bits = ((Object *)arg0)->value(&lbl_8055CF10);
-    fn_80160288(e, &value);
+    copyWordPair(e, &value);
     scaleVector2(b, b, e[1]);
     scaleVector2(c, c, e[1]);
     k = lbl_80564CEC;
