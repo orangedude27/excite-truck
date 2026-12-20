@@ -9544,14 +9544,14 @@ extern "C" void DrawList_restoreViewport(void *, s32);
 }
 
 /* Forward vf4() to the child VfObj stored at +0x268 of the given container. */
-extern "C" void fn_80228A6C(void *container) {
+extern "C" void forwardChildWidgetHook0x18(void *container) {
     void *child = *(void **)((u8 *)container + 0x268);
     ((VfObj *)child)->vf4();
 }
 
 extern "C" void fn_80228A80(void) {
     /* Empty no-op virtual method in the J2DTextBox widget group, sitting between
-       the vf4-forwarding fn_80228A6C and the vf5-invoking renderTextBox.
+       the vf4-forwarding forwardChildWidgetHook0x18 and the vf5-invoking renderTextBox.
        Does nothing; compiles to a bare 'blr'. */
 }
 
