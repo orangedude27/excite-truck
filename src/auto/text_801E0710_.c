@@ -279,7 +279,7 @@ extern void *createBoostAreaQuad(int);
 extern void addScaledVec2(f32 *, f32 *, f32 *, f32);
 extern f32 dotVec2(f32 *, f32 *);
 extern float getVec2Distance();
-extern int fn_801E0ED4(int, int);
+extern int maxInt(int, int);
 extern f32 lbl_80562C8C;
 extern f32 lbl_80562C80, lbl_80562C84, lbl_80562C88, lbl_80562C90, lbl_80562C94;
 
@@ -408,8 +408,8 @@ void fn_801E0890(void *arg0) {
                 addScaledVec2((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, lbl_80562C78);
                 addVector2(&rec->quad->p[3], &sp8, &sp20);
                 rec->quad->n = 4;
-                rec->nu = fn_801E0ED4(2, (s32)((k2 + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / k3));
-                rec->nv = fn_801E0ED4(2, (s32)((k2 + getVec2Distance(&rec->quad->p[1], &rec->quad->p[2])) / k3));
+                rec->nu = maxInt(2, (s32)((k2 + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / k3));
+                rec->nv = maxInt(2, (s32)((k2 + getVec2Distance(&rec->quad->p[1], &rec->quad->p[2])) / k3));
                 rec->cells = operatorNewArray(rec->nu * rec->nv * 0x18, ref + 0x4C);
                 for (i = 0; i < rec->nv; i++) {
                     temp = (f32)i / (f32)(rec->nv - 1);
@@ -464,7 +464,7 @@ void fn_801E0890(void *arg0) {
     }
 }
 /* Return the larger of two ints; callers use it to clamp a value to a minimum. */
-int fn_801E0ED4(int minValue, int value) {
+int maxInt(int minValue, int value) {
     return value > minValue ? value : minValue;
 }
 
@@ -562,7 +562,7 @@ s32 fn_801E1048(void) {
         vec = player + 0x23AC;
         i = 0;
         offset = 0;
-        for (; i < *(s32 *)(obj + 0x80); i++, offset += 0x1C) {
+        for (; i < *(s32 *)(obj + 0x80); offset += 0x1C, i++) {
             p = vec;
             for (j = 0; j < 4; j++, p += 0x74) {
                 f32 *m = (f32 *)(player + 0x3C);
