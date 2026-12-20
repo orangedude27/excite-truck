@@ -2009,7 +2009,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
 
 #pragma scheduling on
 /* Return the 0x80-byte deity (AI truck) slot at slotIndex from the slot table. */
-void *getDeitySlot(s32 slotIndex) {
+/* Return the 0x80-byte deity (AI truck) slot at slotIndex from the slot table. */ void *getDeitySlot(s32 slotIndex) {
 #define sDeitySlotBase sDeitySlotTable
     return (void *)((u8 *)sDeitySlotBase + (slotIndex << 7));
 #undef sDeitySlotBase
