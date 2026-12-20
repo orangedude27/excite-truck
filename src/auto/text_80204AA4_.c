@@ -162,7 +162,7 @@ done:
 
 extern int *sDifficultyInfo;
 /* Return the current scene type (field +0 of the published difficulty info block). */
-int getDifficultySceneType(void) {
+/* Current scene type (field +0 of the published difficulty info block). */ int getDifficultySceneType(void) {
 #define DIFFICULTY_INFO sDifficultyInfo
     return *DIFFICULTY_INFO;
 #undef DIFFICULTY_INFO
