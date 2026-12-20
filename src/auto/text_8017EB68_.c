@@ -242,7 +242,7 @@ extern void Abend_Panic(const char *, ...);
 extern s32 RjoyGetControllerType(s32);
 extern const char lbl_80331E28[];
 extern const char lbl_80332280[];
-extern f32 lbl_80561C50;
+extern f32 gSteerRampGain;
 extern f32 lbl_80561C54;
 extern f32 lbl_80561C5C;
 extern f32 lbl_80561C60;
@@ -420,7 +420,7 @@ void updateDriverControls(f32 dt) {
 #define sControllerMsg    lbl_80332280  /* "driver: controller changed for player %d" */
 #define K_ONE             gConstOne  /* 1.0f */
 #define K_ZERO            gConstZero  /* 0.0f */
-#define K_RAMP_GAIN       lbl_80561C50  /* 1.9f: extra steering ramp on top of the base */
+#define K_RAMP_GAIN       gSteerRampGain  /* 1.9f: extra steering ramp on top of the base */
 #define K_RAMP_BASE       lbl_80561C54  /* 2.5f: steering ramp, times steer_speed */
 #define K_MINUS_ONE       lbl_80561C58  /* -1.0f */
 #define K_RELEASE_RATE    lbl_80561C5C  /* 1.5f: pedal release, and raw digital steering */
@@ -1075,7 +1075,7 @@ void physDriverUpdate(f32 dt) {
         k64 = lbl_80561C64;
         k5C = lbl_80561C5C;
         k54 = lbl_80561C54;
-        k50 = lbl_80561C50;
+        k50 = gSteerRampGain;
         one = gConstOne;
         minusOne = lbl_80561C58;
         k78 = lbl_80561C78;
