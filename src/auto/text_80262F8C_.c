@@ -88,8 +88,8 @@ s32 previousMenuPage(void) {
     return 0;
 }
 
-extern int fn_80263104(void);
-int fn_80263104(void) {
+extern int isMenuOnLastPage(void);
+int isMenuOnLastPage(void) {
 #define menuPageIndex activeMenuPage
 #define menuPageMax gMenuPageMax
     return menuPageIndex == menuPageMax;
@@ -275,7 +275,7 @@ void fn_8026311C(void) {
     s.sp188 = 0x128;
     s.sp190 = 6;
     s.sp18C = (s32 *)sEmptyItemLabel;
-    s.sp194 = (s32 *)&fn_80263104;
+    s.sp194 = (s32 *)&isMenuOnLastPage;
     s.sp198 = -2;
     s.sp19C = 0xD;
     s.sp1A4 = 6;
