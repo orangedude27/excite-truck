@@ -9305,9 +9305,9 @@ extern "C" void* allocFromArena(s32 size) {
 }
 
 extern void *lbl_8055DD94;
-extern "C" void setArenaCursor(void *newCursor) {
+/* Arena allocator: set the bump-allocation cursor to a new address (rewind/reset point). */ extern "C" void setArenaCursor(void *cursor) {
     /* Arena allocator: set the bump-allocation cursor to a new address (rewind/reset point). */
-    gArenaCursor = newCursor;
+    gArenaCursor = cursor;
 }
 
 #pragma push
