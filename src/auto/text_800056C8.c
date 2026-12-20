@@ -2032,9 +2032,7 @@ s32 fn_80007B8C(void) {
 extern u8 resultsOverlayNameStr[];
 /* Returns the "ResultsOverlay" scene name string. */
 void *getResultsOverlaySceneName(void) {
-    #define s_resultsOverlayName resultsOverlayNameStr
-    return s_resultsOverlayName;
-    #undef s_resultsOverlayName
+    return resultsOverlayNameStr;
 }
 
 /* If the scene-state object's flag 0x200 is set, hand the session's current
