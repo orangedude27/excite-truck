@@ -2230,7 +2230,7 @@ extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
   *((f32 *)(player + 0x40)) = oneF;
   *((f32 *)(player + 0x44)) = oneF;
 }
-extern "C" void fn_800F8520(void *list) {
+extern "C" void initEmptyLinkList(void *list) {
     // Initialize an empty nw4r ut::LinkList: clear the element count at +0x00,
     // then make the sentinel node's next (+0x04) and prev (+0x08) point at itself.
     s32 *sentinel = (s32 *)((u8 *)list + 4);
