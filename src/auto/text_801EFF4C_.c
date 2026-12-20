@@ -46,7 +46,7 @@ typedef struct {
 
 extern void clearWheelEntryTable(int);
 /* Reset callback: reinitialize the record pool, then clear the fixed state buffer. */
-void fn_801EFF4C(void *alarm) {
+void resetWheelSubsystem(void *alarm) {
     clearWheelEntryTable(initWheelModPool(alarm));
 }
 

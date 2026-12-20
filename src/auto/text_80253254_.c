@@ -1338,7 +1338,7 @@ void fn_8025539C(void *arg0, s32 arg1) {
     WaitForNamedResource(gStringPool + 0x1FC);
     ensureResourceLoaded(gStringPool + 0x208); /* make sure this one is loaded */
     fn_80203C50(mode != 0);            /* env/ambient/illumination map textures */
-    fn_801EFF4C();                     /* wheelmod class table */
+    resetWheelSubsystem();                     /* wheelmod class table */
     sCurrentUiView = 0;
     initUiStunParts();                     /* the two UI cameras */
 }

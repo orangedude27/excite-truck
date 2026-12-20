@@ -152,7 +152,7 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
     updateProgressMessage(lbl_8055AF18, lbl_80562DA4);
     Event_ClearAllHandlers(); memset(&viewFlags, 0, 4); viewFlags = *(long *)(scene + 0x3e0);
-    PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); fn_801EFF4C(); initCarInfo();
+    PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); resetWheelSubsystem(); initCarInfo();
     createRaceResultTables(scene); PumpSystemTasks(); fn_80176460(scene + 0x3e4, scene, &viewFlags);
     if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(scene);
     fn_801EA1D8(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
