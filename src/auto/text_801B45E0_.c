@@ -304,7 +304,7 @@ int __dt__15shdStateMachineFv_801B496C(int arg0, int arg1) {
 
 #pragma dont_inline on
 /* Set the replay state machine's byte-0 flag (its per-step marker) to 1. */
-void fn_801B49C8(void *stateMachine) {
+void markReplayStateMachineActive(void *stateMachine) {
     *(unsigned char *)stateMachine = 1;
 }
 #pragma dont_inline reset
@@ -638,7 +638,7 @@ void noopPostRegisterHook(void) {
 }
 
 extern void *lbl_8055E6D8;
-extern void fn_801B49C8(void *);
+extern void markReplayStateMachineActive(void *);
 extern int __dt__15shdStateMachineFv_801B496C();
 /* Tear down the replay state-machine singleton if it was created, then clear its handle. */ void shutdownReplayStateMachine(void) {
     /* Tear down the replay state-machine singleton if it was created, then clear its handle. */
@@ -656,7 +656,7 @@ void fn_801B5354(void) {
     /* Mark the replay state-machine singleton as active: set the byte-0 step flag
      * of gReplayQueue to 1 (the flag the replay reset resetReplayState clears). */
     #define gReplayQueue  lbl_8055E6D8
-    #define SetStepFlag   fn_801B49C8
+    #define SetStepFlag   markReplayStateMachineActive
     SetStepFlag(gReplayQueue);
     #undef SetStepFlag
     #undef gReplayQueue
