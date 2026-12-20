@@ -276,7 +276,10 @@ void Layout::UnbindAnimation(AnimTransform* pAnimTransform) {
     }
 }
 
-void Layout::UnbindAllAnimation() { UnbindAnimation(NULL); }
+void Layout::UnbindAllAnimation() {
+    // Unbind every animation transform from the root pane's subtree.
+    UnbindAnimation(NULL);
+}
 
 void Layout::SetAnimationEnable(AnimTransform* pAnimTransform, bool enable) {
     if (mpRootPane) {
