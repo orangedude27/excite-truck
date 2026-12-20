@@ -57,7 +57,7 @@ extern s32 isResourceRegistered(void*);
 extern void boundedSprintf(void*, s32, void*, ...);
 extern s32 mrModelCreateFromPath(void*, s32, s32);
 extern void Abend_Log(void*, ...);
-extern s32 fn_8016A8F8(void*);
+extern s32 buildModelEntryPool(void*);
 extern void fn_8016AC18(u8*);
 s32 fn_8016AC90(s32);
 extern char lbl_80330510[];
@@ -110,11 +110,11 @@ extern f32 lbl_8056197C;
 void fn_8016A0AC(void) {
 }
 
-/* Once the scene's objects exist, register their names (fn_8016A8F8) and
+/* Once the scene's objects exist, register their names (buildModelEntryPool) and
    rebuild the course/path graph (fn_8016AC90). The forwarded argument is an
    unused callback context; both callees ignore it. */
 void registerSceneObjects(void* unused) {
-    fn_8016AC90(fn_8016A8F8(unused));
+    fn_8016AC90(buildModelEntryPool(unused));
 }
 
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
@@ -471,7 +471,7 @@ s32 countGroupEntriesPassed(const char *groupName, s32 objectIndex) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_8016A8F8(void* alarm) {
+extern "C" s32 buildModelEntryPool(void* alarm) {
     void* obj;
     Entry28* entry;
     u8* d;
