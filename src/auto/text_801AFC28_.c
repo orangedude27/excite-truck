@@ -504,13 +504,13 @@ void fn_801B02E0(void *arg0)
 /* Returns the serialized byte count: 0x21 when the caller's flag says the
  * extra payload follows the flag byte, otherwise just the single flag byte (1).
  * The object pointer is unused. */
-s32 fn_801B0588(void *self, u8 *flag) {
+s32 getTransformKeyFieldSize(void *self, u8 *flag) {
     if (*flag != 0) return 0x21;
     return 1;
 }
 
 /* Serialize the optional extra payload: write the presence flag at +0x1F8 and, if set, append writeTransformKeyRecord's data. Returns bytes written. */
-/* Writes the serialization field: presence flag at +0x1F8, then (if set) the transform key record after it; returns bytes written (pairs with size getter fn_801B0588). */ s32 writeTransformKeyField(void *object, u8 *outBuffer) {
+/* Writes the serialization field: presence flag at +0x1F8, then (if set) the transform key record after it; returns bytes written (pairs with size getter getTransformKeyFieldSize). */ s32 writeTransformKeyField(void *object, u8 *outBuffer) {
     *outBuffer = *(u8 *)((u8 *)object + 0x1F8);
     if (*(u8 *)((u8 *)object + 0x1F8) != 0)
         return (s32)(((u8 *(*)(void *, u8 *))writeTransformKeyRecord)(object, outBuffer + 1) + 1);
