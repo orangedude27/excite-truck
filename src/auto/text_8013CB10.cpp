@@ -2973,7 +2973,7 @@ extern "C" s32 isNearlyZero(f32);
 extern "C" u8 fn_80141FA0(void *);
 extern "C" s32 suddenDeathAdjustLevel(void *, f32);
 extern "C" s32 isSpinning(void *);
-extern "C" void fn_80142104(void *);
+extern "C" void resetZoneEntryCounters(void *);
 extern "C" ZoneState28 getZoneState28Copy(ZoneState28);
 extern "C" s32 advanceToNextZone(void *);
 extern "C" void fn_80142650(void *);
@@ -3087,7 +3087,7 @@ extern "C" void fn_80141574(char *arg0) {
                                     }
                                     ((void (*)(void *, void *))getZoneState28Copy)(e + 0x64, e + 0x48);
                                     invalidateWidget((void *)*(s32 *)(self + 0x278));
-                                    fn_80142104(e);
+                                    resetZoneEntryCounters(e);
                                     void *np = (void *)((u8 *)base + n * 0x24);
                                     *(void **)(e + 0x104) = nextArrayItemWrapped(self, np);
                                 } else {
@@ -3440,7 +3440,7 @@ done:
 }
 
 /* Clears the three pending-event counters on the zone object at +0xE8, +0x104 and +0x100. */
-extern "C" void fn_80142104(void *zone) {
+extern "C" void resetZoneEntryCounters(void *zone) {
     *(s32 *)((u8 *)zone + 0xE8) = 0;
     *(s32 *)((u8 *)zone + 0x104) = 0;
     *(s32 *)((u8 *)zone + 0x100) = 0;
