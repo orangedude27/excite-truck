@@ -2561,7 +2561,7 @@ extern "C" u8 lbl_8033B384[];
     }
 }
 
-extern "C" void fn_801FAAC4(char *dest, void *mgr) {
+extern "C" void FAAReadShapeParams(char *dest, void *mgr) {
     /* Resolve the config "type" string to one of 24 shape/primitive kinds, store
        its index at dest+0x50, then fill dest+0x58.. with that kind's parameters:
        radii/scales, a vector, or a model filename built from "mode" plus a
