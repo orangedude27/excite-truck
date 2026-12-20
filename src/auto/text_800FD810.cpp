@@ -2292,8 +2292,8 @@ extern "C" int fn_800FD8B8(void *player) {
 }
 
 /* Return nonzero when the StrmPlayer has an active/prepared stream set up (its flag at +0x48). */
-extern "C" int isStrmPlayerActive(void* player) {
-    return *((unsigned char*)player + 0x48) != 0;
+/* Return 1 if this stream player's active flag (byte +0x48, StrmPlayer::mActiveFlag) is set, else 0. */ extern "C" int isStrmPlayerActive(void* strmPlayer) {
+    return *((unsigned char*)strmPlayer + 0x48) != 0;
 }
 
 extern "C" void* __array_delete(void*, void*, int, int);
