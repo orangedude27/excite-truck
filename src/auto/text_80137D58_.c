@@ -897,10 +897,11 @@ extern char lbl_8032BF70[];
 }
 
 void recomputeLineLayoutIfChanged(void *resource, void *token) {
-    /* Recompute the line node layout (recomputeLineNodeLayout) only when the two values differ;
-       both are forwarded unchanged in registers to that tail call. */
+    /* Recompute the line node layout (recomputeLineNodeLayout) only when the two
+       forwarded values differ; both are passed unchanged in registers to that
+       tail call. */
     if (resource != token) {
-        recomputeLineNodeLayout();
+        recomputeLineNodeLayout(resource, token);
     }
 }
 
