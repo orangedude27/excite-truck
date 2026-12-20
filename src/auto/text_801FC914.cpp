@@ -1605,13 +1605,13 @@ extern "C" void fn_801FEF80(void* element) {
 }
 
 extern "C" char* strncpy(char*, const char*, unsigned long);
-extern "C" void resetLinearDronePools(void* holder) {
+/* Virtual slot-0x20 handler of the linear drone holder class: forward a pool-reset request (flag 0) to the DroneManager held at self+4, if one exists. */ extern "C" void resetLinearDronePools(void* self) {
     // Forward a pool-reset request (flag 0) to the drone manager held at holder+4, if one exists.
     struct DroneManagerIf {
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual void resetPools(int);
     };
-    DroneManagerIf* manager = *(DroneManagerIf**)((char*)holder + 4);
+    DroneManagerIf* manager = *(DroneManagerIf**)((char*)self + 4);
     if (manager != 0) manager->resetPools(0);
 }
 
