@@ -234,7 +234,7 @@ void fn_801EA1DC(void) {
 
 s32 queueGroundLayerInfluence(s32);
 /* Thunk: normalize `flag` to a boolean and tail-call queueGroundLayerInfluence; the caller's x/z stay in f1/f2. */
-void queueGroundInfluenceBool(s32 value, s32 flag) { ((void (*)(s32, s32))queueGroundLayerInfluence)(value, flag != 0); }
+/* Thunk: normalize `groundValue` to a boolean and tail-call queueGroundLayerInfluence; the caller's x stays in f1. */ void queueGroundInfluenceBool(s32 x, s32 groundValue) { ((void (*)(s32, s32))queueGroundLayerInfluence)(x, groundValue != 0); }
 
 /* Thunk: apply pending accumulated values to all active entries. */
 void fn_801EA1F0(void) {
