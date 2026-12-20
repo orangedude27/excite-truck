@@ -557,8 +557,10 @@ void fn_8013072C(char *arg0, int arg1, int arg2) {
 }
 void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0);
 #pragma dont_inline on
-/* Format with the global locale record at gLocaleInfo+8 into dst (size bytes);
- * suffixKind picks the appended unit suffix and value is scaled by the record's factor. */
+/* Format `value` into `dst` (a buffer of `size` bytes) using the current
+ * language's number-format record at gLocaleInfo+8: the value is scaled by the
+ * record's factor and `suffixKind` selects which unit suffix is appended
+ * (1 = the record's short suffix, 2 = its long one, 0 = none). */
 void formatLocaleNumber(void *dst, int size, int suffixKind, float value) {
     fn_801305C4(dst, size, (Rec10 *)((char *)gLocaleInfo + 8), suffixKind, value);
 }
