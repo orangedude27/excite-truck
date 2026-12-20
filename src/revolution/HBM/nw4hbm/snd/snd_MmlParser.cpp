@@ -236,7 +236,7 @@ ParseResult MmlParser::Parse(MmlSeqTrack* track, bool doNoteOn) const {
 /* Execute one parsed MML command: track/player parameter sets (tempo, volume, pan, LFO, ADSR,
  * FX sends, ...) plus opentrack/jump/call/ret/loop flow control, or an extended arithmetic/
  * logic command (MML_EX_*) applied to a sequence variable. */
-void MmlParser::CommandProc(MmlSeqTrack* track, u32 command, s32 varNo, s32 arg2) const {
+void MmlParser::CommandProc(MmlSeqTrack* track, u32 command, s32 varNo, s32 value) const {
     NW4HBMAssertPointerNonnull_Line(track, 354);
 
     SeqPlayer* player = track->GetSeqPlayer();
@@ -439,7 +439,7 @@ void MmlParser::CommandProc(MmlSeqTrack* track, u32 command, s32 varNo, s32 arg2
                     NW4HBMWarningMessage_Line(542, "nw4hbm::snd::MmlParser: opentrack for self track");
                 } else {
                     pNewTrack->Close();
-                    pNewTrack->SetSeqData(rTrackParam.baseAddr, arg2);
+                    pNewTrack->SetSeqData(rTrackParam.baseAddr, value);
                 }
                 break;
             }
@@ -524,38 +524,38 @@ void MmlParser::CommandProc(MmlSeqTrack* track, u32 command, s32 varNo, s32 arg2
 
         switch (cmd) {
             case MML_EX_SET: {
-                *pVar = arg2;
+                *pVar = value;
                 break;
             }
 
             case MML_EX_APL: {
-                *pVar += arg2;
+                *pVar += value;
                 break;
             }
 
             case MML_EX_AMI: {
-                *pVar -= arg2;
+                *pVar -= value;
                 break;
             }
 
             case MML_EX_AMU: {
-                *pVar *= arg2;
+                *pVar *= value;
                 break;
             }
 
             case MML_EX_ADV: {
-                if (arg2 != 0) {
-                    *pVar /= arg2;
+                if (value != 0) {
+                    *pVar /= value;
                 }
                 break;
             }
 
             case MML_EX_ALS: {
-                if (arg2 >= 0) {
-                    *pVar <<= arg2;
+                if (value >= 0) {
+                    *pVar <<= value;
 
                 } else {
-                    *pVar >>= -arg2;
+                    *pVar >>= -value;
                 }
                 break;
             }
@@ -563,13 +563,13 @@ void MmlParser::CommandProc(MmlSeqTrack* track, u32 command, s32 varNo, s32 arg2
             case MML_EX_RND: {
                 bool minus = false;
 
-                if (arg2 < 0) {
+                if (value < 0) {
                     minus = true;
-                    arg2 = static_cast<s16>(-arg2);
+                    value = static_cast<s16>(-value);
                 }
 
                 s32 rand = Util::CalcRandom();
-                rand *= arg2 + 1;
+                rand *= value + 1;
                 rand >>= 16;
 
                 if (minus) {
@@ -581,59 +581,59 @@ void MmlParser::CommandProc(MmlSeqTrack* track, u32 command, s32 varNo, s32 arg2
             }
 
             case MML_EX_AAD: {
-                *pVar &= arg2;
+                *pVar &= value;
                 break;
             }
 
             case MML_EX_AOR: {
-                *pVar |= arg2;
+                *pVar |= value;
                 break;
             }
 
             case MML_EX_AER: {
-                *pVar ^= arg2;
+                *pVar ^= value;
                 break;
             }
 
             case MML_EX_ACO: {
-                *pVar = ~static_cast<u16>(arg2);
+                *pVar = ~static_cast<u16>(value);
                 break;
             }
 
             case MML_EX_AMD: {
-                if (arg2 != 0) {
-                    *pVar %= arg2;
+                if (value != 0) {
+                    *pVar %= value;
                 }
                 break;
             }
 
             case MML_EX_EQ: {
-                rMmlParam.cmpFlag = *pVar == arg2;
+                rMmlParam.cmpFlag = *pVar == value;
                 break;
             }
 
             case MML_EX_GE: {
-                rMmlParam.cmpFlag = *pVar >= arg2;
+                rMmlParam.cmpFlag = *pVar >= value;
                 break;
             }
 
             case MML_EX_GT: {
-                rMmlParam.cmpFlag = *pVar > arg2;
+                rMmlParam.cmpFlag = *pVar > value;
                 break;
             }
 
             case MML_EX_LE: {
-                rMmlParam.cmpFlag = *pVar <= arg2;
+                rMmlParam.cmpFlag = *pVar <= value;
                 break;
             }
 
             case MML_EX_LT: {
-                rMmlParam.cmpFlag = *pVar < arg2;
+                rMmlParam.cmpFlag = *pVar < value;
                 break;
             }
 
             case MML_EX_NE: {
-                rMmlParam.cmpFlag = *pVar != arg2;
+                rMmlParam.cmpFlag = *pVar != value;
                 break;
             }
 
