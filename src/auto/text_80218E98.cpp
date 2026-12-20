@@ -10152,8 +10152,8 @@ extern "C" void fn_802298FC(void) {
 }
 
 /* Invokes the object's virtual Call callback with both arguments zeroed. */
-extern "C" void notifyWidgetWithZeroArgs(void *self) {
-    ((Fn80229900VTable *)self)->Call(0, 0);
+/* Fires the UI widget's vtable Call notify callback with both arguments zeroed. */ extern "C" void notifyWidgetWithZeroArgs(void *widget) {
+    ((Fn80229900VTable *)widget)->Call(0, 0);
 }
 
 /* Turn this widget on: run its virtual update (vf31, vtable slot +0x84), then set its active flag (+0x18). disableWidget is the mirror that clears it. */ extern "C" void enableEntryWidget(void *widgetObj) {
