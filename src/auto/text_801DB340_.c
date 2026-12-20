@@ -703,8 +703,8 @@ extern float terrainWeights[];
 extern float terrainWeightsAlt[];
 /* Store the height-layer weight for an index; getGroundHeight uses it to scale
  * each ground overlay layer's contribution to the sampled terrain height. */
-void setTerrainWeightAlt(int weightIndex, float weight) {
-    terrainWeightsAlt[weightIndex] = weight;
+/* Sets the alt ground-layer blend weight at the given index in terrainWeightsAlt. */ void setTerrainWeightAlt(int index, float weight) {
+    terrainWeightsAlt[index] = weight;
 }
 
 /* Empty stub / no-op placeholder. */
