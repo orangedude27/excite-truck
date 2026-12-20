@@ -1474,7 +1474,7 @@ extern "C" char lbl_803432B4[];
 }
 
 // Deactivate a UI window group by clearing its enabled flag (counterpart of activateUiWindowGroup).
-void fn_802487A8(void *group) {
+void deactivateUiWindowGroup(void *group) {
     #define GROUP_ACTIVE 0x18  /* u8 enabled flag */
     *(unsigned char*)((char*)group + GROUP_ACTIVE) = 0;
     #undef GROUP_ACTIVE
