@@ -363,7 +363,7 @@ void serializeQuadSquares(void *squarePtr, s32 depth, s32 recordIndex) {
     }
 }
 #pragma dont_inline on
-void fn_801B5AE4(void) {
+void resetBpxQuadTreeAllocator(void) {
     /* Reset the BPX quad-tree linking allocator: zero both node counters and clear its 0x1C-byte state block. */
     u8 *workspace;
     sQuadNodeCount = 0;
@@ -499,7 +499,7 @@ void *fn_801B5D30(s32 *arg0)
   void *p;
   s32 count;
   void *q;
-  fn_801B5AE4();
+  resetBpxQuadTreeAllocator();
   linkNearbyBpxObjects(*arg0);
   count = countObjectLinks((void *) (*arg0));
   size = count * 4;
