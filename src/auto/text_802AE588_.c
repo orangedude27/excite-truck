@@ -377,17 +377,17 @@ void initEnvironmentSystems(void) {
     initWorldGrids();
 }
 #pragma scheduling on
-extern void fn_802BDC3C(void);
+extern void initTreeVolumesAndClasses(void);
 extern void getMaterialSetAt(int);
 extern void setActiveMaterialSet();
 extern void fn_802BB674(int, int);
 extern void fn_802C10CC(int);
 extern int lbl_8055F974;
 extern int lbl_8055F978;
-/* Tail-call wrapper for fn_802BDC3C: runs the EB ("Simple Model") resource
+/* Tail-call wrapper for initTreeVolumesAndClasses: runs the EB ("Simple Model") resource
  * fallback used by fn_801EC11C when the resource context was never loaded,
  * loading the "TLST" data and building the per-entry state. */
-void fn_802AEAA8(void) { fn_802BDC3C(); }
+void fn_802AEAA8(void) { initTreeVolumesAndClasses(); }
 
 #pragma dont_inline applyActiveMaterialSet
 /* Apply the active unified material set (struct UMatSet, 0x30 bytes): with no set
