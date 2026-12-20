@@ -179,12 +179,10 @@ extern void destroyUiAnimeNode(void *);
 }
 
 extern char uiAnimeForceActive;
-/* Set the uiAnime flag that forces queued anime nodes to be marked active
-   even when a mode is selected (uiAnimeForceActive). */
+/* Request that the next anime node queued by appendUiAnimeNode be marked active
+ * (+0x21) even when a mode is selected; appendUiAnimeNode consumes and clears it. */
 void setUiAnimeForceActiveFlag(void) {
-#define sUiAnimeForceActive uiAnimeForceActive
-    sUiAnimeForceActive = 1;
-#undef sUiAnimeForceActive
+    uiAnimeForceActive = 1;
 }
 
 /* Return whether the current uiAnime node's +0x21 direction flag is clear. */
