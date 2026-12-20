@@ -678,12 +678,12 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
 done:
     *(s32 *)((u8 *)slot + playerIndex * 4 + 4) = value;
 }
-extern "C" void resetHudSlotTimes(void* object) {
+/* Reset a HUD slot's last-level and last-warning timestamps to the not-started sentinel. */ extern "C" void resetHudSlotTimes(void* slot) {
     #define INVALID_VALUE gOverheatNotStartedTime /* -999.0f */
     /* Reset the two float fields at +0x2C and +0x34 to the invalid sentinel. */
     f32 value = INVALID_VALUE;
-    *(f32*)((u8*)object + 0x34) = value;
-    *(f32*)((u8*)object + 0x2C) = value;
+    *(f32*)((u8*)slot + 0x34) = value;
+    *(f32*)((u8*)slot + 0x2C) = value;
     #undef INVALID_VALUE
 }
 
