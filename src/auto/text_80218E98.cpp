@@ -3163,7 +3163,7 @@ extern "C" void updateSliderFromPoint(void *widget, s32 x, s32 y) {
 }
 #pragma pop
 extern "C" void VfWidget_runPendingUpdate(void *widget) {
-    /* If this widget has a pending update (+0x244), run its vf13() handler. */
+    // If this widget has a pending update (+0x244), run its vf13() handler.
     if (*(u8 *)((u8 *)widget + 0x244) != 0)
         ((VfObj *)widget)->vf13();
 }
