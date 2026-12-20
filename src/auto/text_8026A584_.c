@@ -9,7 +9,7 @@ extern unsigned char lbl_8055F470;
 extern int lbl_8055F478;
 extern float sCurrentFov;
 extern float lbl_8055F49C;
-extern float lbl_80563CF4, lbl_80563CF8, lbl_80563CFC, lbl_80563D00, lbl_80563D04;
+extern const float lbl_80563CF4, lbl_80563CF8, lbl_80563CFC, lbl_80563D00, lbl_80563D04;
 extern void *initCameraObject(void *);
 void fn_8026A584(void) {
     fn_8000D838(&lbl_8055F470);
