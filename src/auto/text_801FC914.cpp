@@ -141,7 +141,7 @@ void updatePathPools(void*, float);
     void MlistAddDrawEntry(int, void*);
     void addLargeDronePathSegment(void*, int, int);
     void fn_801FF0D4(void*);
-    void fn_801FEF80(void*);
+    void ctorDronePathElement(void*);
           void* freeDroneSegment(void*, int);
           extern char lbl_8033B608[];
       extern const char lbl_8033B86C[];
@@ -511,12 +511,12 @@ extern "C" void initPathProp(void* arg0, void* arg1) {
 #pragma scheduling invalid_target
 extern "C" void fn_801FD144(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, float farg0)
 {
-#pragma opt_propagation off
   Vec dA;
   Vec dB;
   float s[3];
   Vec *a = (Vec *) arg3;
   Vec *b = (Vec *) arg2;
+  float temp;
   if (arg1 != 0)
   {
     Vec *prev = (Vec *) arg1;
@@ -563,7 +563,8 @@ extern "C" void fn_801FD144(void *arg0, void *arg1, void *arg2, void *arg3, void
   float dbz = dB.z;
   float h11 = c44t3 + h01helper;
   s[2] = ((0, (h00 * bz) + (daz * h10))) + (dbz * (c40 * (t3 - t2)));
-  s[0] = ((bx * h00) + (dax * h10)) + (h01 * dbx);
+  temp = ((bx * h00) + (dax * h10)) + (h01 * dbx);
+  s[0] = temp;
   s[1] = ((by * h00) + (day * h10)) + (dby * (c40 * (t3 - t2)));
   ((float *) arg0)[12] = s[0] + (a->x * h11);
   ((float *) arg0)[13] = s[1] + (a->y * h11);
@@ -1590,7 +1591,7 @@ found:
         manager = operatorNew(0x14CC, lbl_8033B86C);
         if (manager != 0) {
             *(void **)manager = (void *)lbl_8033B880;
-            fn_8002F53C((char *)manager + 4, (void *)fn_801FEF80, (void *)freeDroneSegment, 0x40, 0x40);
+            fn_8002F53C((char *)manager + 4, (void *)ctorDronePathElement, (void *)freeDroneSegment, 0x40, 0x40);
             *(int *)((char *)manager + 0x1004) = 0;
             installDronePoolTable((char *)manager + 0x1008);
         }
@@ -1601,7 +1602,7 @@ found:
 }
 #pragma pop
 /* Construction callback for fn_8002F53C's pool: zero each element's first two words (its list links). */
-extern "C" void fn_801FEF80(void* element) {
+extern "C" void ctorDronePathElement(void* element) {
     *(int*)element = 0;
     *((int*)element + 1) = 0;
 }
