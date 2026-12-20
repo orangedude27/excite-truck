@@ -89,10 +89,9 @@ int getGameMode(void) {
 }
 
 extern void *eveCount;
-void* getEveRecordCount(void) {
-    /* Return the number of event/menu entries currently registered in the
-     * eveRecordTable table (global counter eveCount, capped at 0x23). */
-    return eveCount;
+/* Return the number of event/menu entries registered in eveRecordTable (global counter eveCount). */
+int getEveRecordCount(void) {
+    return (int)eveCount;
 }
 
 extern int contestEntryCount;
