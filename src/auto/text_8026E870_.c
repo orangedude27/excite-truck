@@ -788,7 +788,7 @@ f32 temp;
 }
 #pragma cplusplus reset
 #pragma pop
-f32 fn_8026FCE0(f32 value, f32 weight) {
+f32 quadraticLerp(f32 value, f32 weight) {
     /* Quadratic blend of value toward its square by weight: (1-weight)*value + weight*value^2
      * (floatOneConst is 1.0). */
     f32 linearPart = floatOneConst - weight;
@@ -941,7 +941,7 @@ void *arg2;
         f32 f1 = 1.0f;
         f1 = f1 < t ? f1 : t;
         f1 = f1 > 0.0f ? f1 : 0.0f;
-        f31 = fn_8026FCE0(f1, -0.5f);
+        f31 = quadraticLerp(f1, -0.5f);
         car->unk198 = f31 + 0.9f * (car->unk198 - f31);
         f31 = car->unk198;
     }
@@ -1180,7 +1180,7 @@ void fn_802704E4(Car *car) {
         if (((cond) && (!cond29)) || ((cond29) && (!cond))) {
             f1 *= lbl_80563EA8;
         } else {
-            f1 = fn_8026FCE0(f1, lbl_80563F08);
+            f1 = quadraticLerp(f1, lbl_80563F08);
         }
         f30 = f1 + lbl_80563F0C * (car->unk198 - f1);
         car->unk198 = f30;
