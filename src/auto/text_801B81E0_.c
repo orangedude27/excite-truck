@@ -623,7 +623,7 @@ extern "C" void fn_801B8900(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f30();
 }
 #pragma cplusplus on
-extern "C" void fn_801B8914(void) {
+extern "C" void shouldShowPreRaceOverlay(void) {
     /* Forward to the arena-event master (gArenaMaster) via its f10 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f10();
 }

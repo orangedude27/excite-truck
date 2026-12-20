@@ -446,7 +446,7 @@ extern "C" void drawPaTimingHint(void) {
 extern void *operatorNew(s32, const char *);
 extern void *initLapInfoHud(void *, s32);
 extern void requestPhysicsMode(s32, s32);
-extern s32 fn_801B8914(void);
+extern s32 shouldShowPreRaceOverlay(void);
 extern s32 fn_801B8900(void);
 extern void *createSaveObject(void *);
 extern void *ArtSetGet(void *);
@@ -504,7 +504,7 @@ extern "C" void fn_80005C88(void) {
     object_3 = operatorNew(4, (const char *)(strings + 0xD4));
     if (object_3 != 0) *(void **)object_3 = lbl_802FB358;
     *(void **)gOverlayManager = object_3;
-    if (fn_801B8914() != 0) {
+    if (shouldShowPreRaceOverlay() != 0) {
         object_3 = operatorNew(8, (const char *)(strings + 0xE8));
         if (object_3 != 0) {
             *(void **)object_3 = lbl_802FB318;
