@@ -898,7 +898,7 @@ extern void copyWordPair(void *, void *);
 extern f32 copyXZComponents(f32 *, f32 *);
 extern void fn_801602B0(void);
 extern s32 fn_801602B4(s32);
-extern s32 fn_801602BC(s32 *, s32);
+extern s32 arrayElementAddr(s32 *, s32);
 extern s32 fn_801602CC(void *);
 extern void fn_801602D4(void *, int *, void *, unsigned char, float);
 extern void expandVec2ToVec3(void *, void *);
@@ -946,8 +946,8 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
         do {
             fn_801602D4(table, (int *)p26, sp50, sp8, lim);
             p26 = (s32 *)((char *)p26 + 0x10);
-            if ((s32)p26 > fn_801602BC((s32 *)gParamEntryRegistry, fn_801602CC((void *)gParamEntryRegistry) - 1)) {
-                p26 = (s32 *)fn_801602BC((s32 *)gParamEntryRegistry, 0);
+            if ((s32)p26 > arrayElementAddr((s32 *)gParamEntryRegistry, fn_801602CC((void *)gParamEntryRegistry) - 1)) {
+                p26 = (s32 *)arrayElementAddr((s32 *)gParamEntryRegistry, 0);
             }
             n++;
         } while (n < 0x32);
@@ -1110,7 +1110,7 @@ s32 fn_801602B4(s32 object) {
 }
 
 /* Compute the address of the index-th 16-byte record in the array whose base pointer is stored at *arg0 (a ring-buffer header: +0 base pointer, +4 record count). */
-s32 fn_801602BC(s32 *header, s32 index) {
+s32 arrayElementAddr(s32 *header, s32 index) {
     return *header + (index * 0x10);
 }
 
