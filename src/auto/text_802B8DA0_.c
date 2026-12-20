@@ -634,7 +634,8 @@ void fn_802B9108(short arg0) {
     }
 }
 
-/* Return the signed short at +0x18 of a racing-line RoadObject (companion to getRoadObjectGridX's +0x14 index). */
+/* Return the racing-line RoadObject's grid Y coordinate: the signed short at +0x18
+   (companion to getRoadObjectGridX, the grid X at +0x14). */
 int getRoadObjectGridY(void *roadObject) {
     return (short)((int *)roadObject)[6];
 }
