@@ -512,7 +512,6 @@ extern "C" void fn_8027EEE4(int arg0) {
     lbl_8055F685 = 0;
     ((int (*)(void *, int, int, int))runDescriptorUiFlow)(desc, -999, -999, 1);
 }
-#pragma scheduling reset
 #pragma pop
 
 extern "C" void fn_8027F09C(int arg0) {
