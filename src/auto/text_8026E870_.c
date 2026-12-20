@@ -1081,7 +1081,7 @@ extern s32 gCameraShakeProfile[];
  * camera/physics update, giving callers a separate entry point to that routine. */
 void fn_802704D0(void) { fn_8026FCFC(); }
 
-void fn_802704D4(void *mode, void *camera) {
+void setupCameraForMode(void *mode, void *camera) {
     /* Set up the camera with the given mode, taking the previous-mode field at +4 from the camera object. */
     ((void (*)(void *, s32, void *))fn_802704D0)(mode, *(s32 *)((u8 *)camera + 4), camera);
 }

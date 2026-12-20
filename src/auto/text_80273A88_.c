@@ -1398,12 +1398,12 @@ void fn_80275D0C(void *arg0, void *arg1)
     getCurrentCameraTransform((int)&camera->viewMatrix, (int)camera + 0xBC);
 }
 
-int fn_802704D4(int, int);
+int setupCameraForMode(int, int);
 int getCurrentCameraTransform(int, int);
 int fn_80274730(void *, float, float, float, float);
 void fn_80276054(int camera) {
-    /* Camera mode 22: set up the camera through preset/mode 4 (fn_802704D4), the same transform path used by modes 4-8/23. */
-    fn_802704D4(4, camera);
+    /* Camera mode 22: set up the camera through preset/mode 4 (setupCameraForMode), the same transform path used by modes 4-8/23. */
+    setupCameraForMode(4, camera);
 }
 #pragma push
 #pragma processor 750

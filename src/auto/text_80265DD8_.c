@@ -29,7 +29,7 @@ typedef struct {
 #define COPYF(f) r.f = p->f
 extern void fn_8027445C(void *);
 extern void fn_80273BD0(void *);
-extern void fn_802704D4(int, void *);
+extern void setupCameraForMode(int, void *);
 extern void placeCameraMode2(void *);
 extern void Abend_Log(const char *, ...);
 extern char lbl_803468F8[];
@@ -1783,10 +1783,14 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
   float vx;
   float cosine;
   float sine;
-  vec[0] = inp[2] + (t * (b[2] - inp[2]));
-  vec[1] = inp[3] + (t * (b[3] - inp[3]));
+  float temp;
+  float temp2;
+  temp = t * (b[2] - inp[2]);
+  vec[0] = inp[2] + temp;
   vec[2] = inp[0] + (t * (b[0] - inp[0]));
-  vec[3] = inp[1] + (t * (b[1] - inp[1]));
+  { __typeof__(inp[1]) t0 = inp[1], t1 = b[1]; vec[3] = t0 + (t * (t1 - t0)); }
+  temp2 = b[3];
+  vec[1] = inp[3] + (t * (temp2 - inp[3]));
   scale = 1.0f / (float) ((double (*)(double)) mslSqrt)((vec[0] * vec[0]) + (vec[1] * vec[1]));
   xScaled = vec[0] * scale;
   yScaled = vec[1] * scale;
@@ -1803,8 +1807,8 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
   vx = vec[0];
   cosine = (float) cos(angle);
   sine = (float) sin(angle);
-  *((float *) (((char *) out) + 0xC)) = 0.0f;
   *((float *) (((char *) out) + 0x10)) = 1.0f;
+  *((float *) (((char *) out) + 0xC)) = 0.0f;
   *((float *) (((char *) out) + 0x14)) = 0.0f;
   vec[0] = (vx * cosine) - (vec[1] * sine);
   *((float *) (((char *) out) + 0x18)) = vec[0];
@@ -2196,7 +2200,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
       case 8:
 
       case 23:
-        fn_802704D4(mode, p);
+        setupCameraForMode(mode, p);
         if ((*((unsigned char *) (&lbl_8055F488))) != 0)
       {
         Camera_updateReplaySpin(p);
@@ -2349,7 +2353,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
         break;
 
       case 29:
-        fn_802704D4(7, p);
+        setupCameraForMode(7, p);
         break;
 
       case 30:
@@ -2357,7 +2361,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
         break;
 
       case 31:
-        fn_802704D4(7, p);
+        setupCameraForMode(7, p);
         break;
 
       case 32:
@@ -2456,7 +2460,7 @@ void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
     case 1: fn_8027445C(&r); break;
     case 2: fn_80274268(&r); break;
     case 4:
-    case 5: fn_802704D4(sel, &r); break;
+    case 5: setupCameraForMode(sel, &r); break;
     case 11:
     case 17: Abend_Log(lbl_803468F8); break;
     default: break;

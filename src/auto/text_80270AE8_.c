@@ -699,7 +699,7 @@ extern "C" float getGroundHeightAt(void *, float, float);
 extern "C" int randomIntInRange(int, int, int);
 extern "C" void fn_80274730(void *, float, float, float, float);
 extern "C" void fn_802749FC(void *, float *);
-extern "C" void fn_802704D4(int, void *);
+extern "C" void setupCameraForMode(int, void *);
 extern "C" void updateCameraIdle(void *);
 extern "C" void placeCameraMode3(void *);
 extern "C" void fn_80266A0C(void *, float *, void *, float);
@@ -974,7 +974,7 @@ float __repair_r_1;
         }
 
         case 4:
-          fn_802704D4(4, o);
+          setupCameraForMode(4, o);
           break;
 
         case 2:
@@ -1999,7 +1999,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern void mat33Mul(void *, float *, void *);
   extern void transformPoint(void *, float *, void *);
   extern void fn_802704D0();
-  extern void fn_802704D4(s32, void *);
+  extern void setupCameraForMode(s32, void *);
   extern s32 eventTypeToRegionGroup(s32);
   extern void fn_80273BD0(void);
   extern void fn_80274268(void);
@@ -2140,7 +2140,7 @@ void fn_80273604(void *arg0, s32 arg1)
 
     default:
       Abend_Log(lbl_80347310, kind);
-      fn_802704D4(4, arg0);
+      setupCameraForMode(4, arg0);
       return;
 
   }
