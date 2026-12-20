@@ -4,7 +4,7 @@ extern void StackAlloc_applyCurrent(void);
 extern unsigned char gDebugAltDrawPath;
 extern int fn_802B1AF0(void *);
 extern int getBillboardNodeData(int *, int);
-extern int fn_802B1B08(void *);
+extern int getBillboardNodeCount(void *);
 extern int fn_802B1B10(int *);
 extern int isTextureSlotEmpty(int *);
 extern int getPointRecordEntry(int *, int);
@@ -750,7 +750,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                 if ((slotIndex & groupMask) && isTextureSlotEmpty(slot) == 0) {
                     isFirstInGroup = (((groupMask - 1) & slotIndex) == 0);
                     for (node = (int *)fn_802B1B10(slot); node != 0; node = (int *)node[3]) {
-                        recordCount = fn_802B1B08(node);
+                        recordCount = getBillboardNodeCount(node);
                         if (recordCount > 0) {
                             drawLitBillboardBatch(cacheBase, cacheCount, getBillboardNodeData(node, 0), recordCount, isFirstInGroup, slotGroupIndex);
                         }
@@ -926,7 +926,7 @@ int fn_802B1AF0(void *container) {
 /* Dereference `base` and advance the fetched pointer by 2 bytes per `step`; drawLitBillboardPass uses step 0 to get a billboard node's data pointer. */ int getBillboardNodeData(int *base, int step) { return *base + step * 2; }
 
 /* Return the record count held in the word at +4 of a record-list node. */
-int fn_802B1B08(void *node) { return ((int *)node)[1]; }
+int getBillboardNodeCount(void *node) { return ((int *)node)[1]; }
 
 /* Return the first node of a slot's linked list (slot[0]); 0 means the slot is empty. */
 int fn_802B1B10(int *slot) { return *slot; }
