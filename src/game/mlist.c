@@ -970,8 +970,8 @@ void mlistRelocatePointer1C(int *value, int delta) {
     }
 }
 
-/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void mlistRelocatePointer24(int *value, int delta) {
-    /* Add delta to *value (rebasing a stored pointer/handle), leaving a zero (null) sentinel unchanged. */
+/* Relocate the non-null mlist pointer field at model-list header offset 0x24 by adding delta; a zero/null field is left unchanged. */
+void mlistRelocatePointer24(int *value, int delta) {
     int ptr = *value;
     if (ptr != 0) {
         *value = ptr + delta;
