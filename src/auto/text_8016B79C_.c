@@ -1824,9 +1824,9 @@ void resetChallengeSetEntry(void *set, s32 setIndex) {
 }
 
 #pragma dont_inline on
-void resetChallengeCountdown(void *pair) {
-    /* Copy this two-float pair's second float (+4) into its first (+0). */
-    *(f32 *)((u8 *)pair + 0) = *(f32 *)((u8 *)pair + 4);
+/* Reset the challenge countdown: copy the timer pair's total time (+4) into its remaining-time float (+0). */
+void resetChallengeCountdown(void *timerPair) {
+    *(f32 *)((u8 *)timerPair + 0) = *(f32 *)((u8 *)timerPair + 4);
 }
 #pragma dont_inline reset
 
