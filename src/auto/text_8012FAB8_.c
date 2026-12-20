@@ -616,7 +616,7 @@ typedef struct {
 } TimeSepTab;
 extern TimeSepTab lbl_802F8E78;
 __declspec(section ".data") extern float sTimeInvalidSentinel;
-extern float lbl_805612C8;
+extern float sTimeScale100;
 extern float lbl_805612CC;
 
 static inline void time_append(char *dstp, int sizep, char *str) {
@@ -736,7 +736,7 @@ void formatTime(char *out, int size, int level, float seconds) {
             goto count_check;
         return;
     }
-    hundredths = (int)(lbl_805612C8 * seconds) % 10;
+    hundredths = (int)(sTimeScale100 * seconds) % 10;
     tenths = (int)(lbl_805612CC * seconds) % 10;
     secs = (int)seconds % 60;
     mins = ((int)seconds / 60) % 60;
