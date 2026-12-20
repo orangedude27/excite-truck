@@ -684,7 +684,7 @@ int fn_801B89E0(void) {
     return modeTimer > lbl_8056274C;
 }
 
-int modeTimerPastIntro(void) {
+/* True once the mode timer has passed the intro-end threshold (4.0f). */ int modeTimerPastIntro(void) {
     /* True once the mode timer (modeTimer) has passed the intro-end
      * threshold (lbl_8056274C). */
     extern float modeTimer;
