@@ -277,9 +277,9 @@ void Layout::UnbindAnimation(AnimTransform* pAnimTransform) {
 
 void Layout::UnbindAllAnimation() { UnbindAnimation(NULL); }
 
-void Layout::SetAnimationEnable(AnimTransform* pAnimTrans, bool bEnable) {
+void Layout::SetAnimationEnable(AnimTransform* pAnimTransform, bool enable) {
     if (mpRootPane) {
-        mpRootPane->SetAnimationEnable(pAnimTrans, bEnable, true);
+        mpRootPane->SetAnimationEnable(pAnimTransform, enable, true);
     }
 }
 
