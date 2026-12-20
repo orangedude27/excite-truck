@@ -305,7 +305,7 @@ float normalizeFloatGaugeValue(void *gauge) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8022DB34(void *gauge, char *text) {
+void renderIntGaugeText(void *gauge, char *text) {
     /* Format an int gauge's current value into text using the gauge's printf format. */
     int value = **(int **)((char *)gauge + 4);
     sprintf(text, *(char **)((char *)gauge + 0x10), value, gauge);
@@ -503,7 +503,7 @@ void fn_8022DF00(void *gauge, int *valuePtrOut, int *typeOut) {
 }
 
 /* An int gauge: +0x04 int *value it owns, +0x08 min, +0x0C max, +0x10 a printf
- * format for the value (fn_8022DB34).  intGaugeStepUp / stepGaugeValueDown step it up and
+ * format for the value (renderIntGaugeText).  intGaugeStepUp / stepGaugeValueDown step it up and
  * down inside [min, max], intGaugeCanStepUp / intGaugeCanStepDown test value != max / min,
  * normalizeRangeValue normalizes it and interpolateGaugeValue interpolates into it.
  * (The float gauges next door keep their value pointer at +0x18 instead.) */
