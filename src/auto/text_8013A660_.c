@@ -513,7 +513,7 @@ float getAiQualifyTime(int entryIndex) {
 #pragma pop
 
 /* Set both float fields (offsets +8 and +0xC) of table entry `index` to `value`. */
-void fn_8013B6A4(int index, float value) {
+void setAiSkillSpeedEntry(int index, float value) {
     char *entry = lbl_8042F858 + index * 8;
     *(float *)(entry + 0xC) = value;
     *(float *)(entry + 8) = value;

@@ -636,7 +636,7 @@ float fn_80193D20(void) {
 
 extern void *memset(void *, int, unsigned int);
 extern int fn_801769B8(void);
-extern void fn_8013B6A4();
+extern void setAiSkillSpeedEntry();
 extern int getAiSkillSpeedEntry(int);
 extern int isSystemReady(void);
 extern int isArenaSlotAvailable(int);
@@ -730,13 +730,13 @@ int __repair_literal;
     if (callback != 0)
     {
       ((DummyVt_80193D30_B *) callback)->d8(lbl_80333284);
-      ((void (*)(int)) fn_8013B6A4)(*((int *) (p + 0x290)));
+      ((void (*)(int)) setAiSkillSpeedEntry)(*((int *) (p + 0x290)));
     }
   }
   *((int *) (p + 0x29C)) = getAiSkillSpeedEntry(*((int *) (p + 0x290)));
   if (isSystemReady() != 0)
   {
-    ((void (*)(int, float)) fn_8013B6A4)(*((int *) (p + 0x290)), 1.0f);
+    ((void (*)(int, float)) setAiSkillSpeedEntry)(*((int *) (p + 0x290)), 1.0f);
   }
   *((float *) (p + 0x254)) = 0.0f;
   *((float *) (p + 0x258)) = 0.5f;
@@ -2138,12 +2138,11 @@ void fn_80195F6C(void *arg0, void *arg1)
   extern float lbl_8055A48C;
   extern float lbl_80562210;
   extern char lbl_8033332C[];
-  extern double mslSqrt(float);
   struct Trio
   {
     void *p;
     float f;
-    int i;
+    unsigned int i;
   };
   char *self = (char *) arg0;
   Trio sp24;
