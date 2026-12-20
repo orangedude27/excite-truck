@@ -284,7 +284,7 @@ common:
  #pragma scheduling on
 /* Returns the in-use flag of the given player's arena-event entry in the
    4-slot pool at arenaEventSlots; each entry is 0x6C bytes, flag at offset 0. */
-unsigned char isArenaEventSlotInUse(int playerIndex) {
+/* Return the in-use flag (offset 0) of the player's 0x6C-byte entry in the 4-slot arenaEventSlots pool. */ unsigned char isArenaEventSlotInUse(int playerIndex) {
 #define ARENA_EVENT_SLOT_SIZE 0x6C
     extern unsigned char arenaEventSlots[];
     return arenaEventSlots[playerIndex * ARENA_EVENT_SLOT_SIZE];
