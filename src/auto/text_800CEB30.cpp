@@ -773,7 +773,7 @@ extern "C" const char lbl_8031E938[];
 #pragma small_data on
 extern "C" char lbl_805597D0[4];
 #pragma pop
-extern "C" u32 lbl_8055DDA0;
+extern "C" u32 sHomeButtonGuiObjectIndex;
 
 extern "C" void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*, const void*);
 extern "C" void* __dt__Q36nw4hbm3lyt4PaneFv(void*, unsigned int);
@@ -4029,7 +4029,7 @@ extern "C" s32 freeIfRequested(s32 object, s32 shouldDelete) {
     return self;
 }
 
-extern "C" u32 lbl_8055DDA0;
+extern "C" u32 sHomeButtonGuiObjectIndex;
 #pragma scheduling on
 extern "C" void fn_800D018C(void *manager, void *__restrict list) {
     /* Reset the rolling object-index counter, then dispatch the manager's virtual
@@ -4043,7 +4043,7 @@ extern "C" void fn_800D018C(void *manager, void *__restrict list) {
         virtual void v16(); virtual void v17();
         virtual void call(void *);
     };
-    lbl_8055DDA0 = 0;
+    sHomeButtonGuiObjectIndex = 0;
     ((Dispatch *)manager)->call((u8 *)*(void **)((u8 *)list + 0x10) + 0x10);
 }
 extern "C" u8 lbl_8031E878[];
@@ -4103,7 +4103,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
             object = MEMAllocFromAllocator((MEMAllocator *)*(void **)(self + 0x14), (u32)0x30);
             entry = MEMAllocFromAllocator((MEMAllocator *)*(void **)(self + 0x14), (u32)0x10);
             if (object != 0) {
-                u32 objectIndex = lbl_8055DDA0;
+                u32 objectIndex = sHomeButtonGuiObjectIndex;
                 *(void **)object = (void *)lbl_8031E878;
                 *((u8 *)object + 0x18) = 0;
                 *(u32 *)((u8 *)object + 0x1C) = 0;
@@ -4128,7 +4128,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
         } else {
             object = fn_80128520(0x30);
             if (object != 0) {
-                u32 objectIndex = lbl_8055DDA0;
+                u32 objectIndex = sHomeButtonGuiObjectIndex;
                 *(void **)object = (void *)lbl_8031E878;
                 *((u8 *)object + 0x18) = 0;
                 *(u32 *)((u8 *)object + 0x1C) = 0;
@@ -4153,7 +4153,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
             }
         }
         List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(self + 0x18, entry);
-        lbl_8055DDA0 += 1;
+        sHomeButtonGuiObjectIndex += 1;
         if (node == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
         }

@@ -763,7 +763,7 @@ extern "C" const char lbl_8031E938[];
 #pragma small_data on
 extern "C" char lbl_805597D0[4];
 #pragma pop
-extern "C" u32 lbl_8055DDA0;
+extern "C" u32 sHomeButtonGuiObjectIndex;
 
 extern "C" void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*, const void*);
 extern "C" void* __dt__Q36nw4hbm3lyt4PaneFv(void*, unsigned int);
@@ -7286,7 +7286,7 @@ homebutton::gui::PaneManager::~PaneManager() {
 
 #pragma pop
 
-extern "C" u32 lbl_8055DDA0;
+extern "C" u32 sHomeButtonGuiObjectIndex;
 #pragma scheduling on
 
 extern "C" u8 lbl_8031E878[];
