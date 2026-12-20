@@ -107,16 +107,14 @@ extern "C" void fn_802BEDFC(void) {
         virtual float setScale(const char *, float);
     };
     char *strings = lbl_8034ACA0;
-    Resource *resource;
     Resource *style;
-    u32 baseE000 = 0xE0000000u;
-    u32 alpha = 0xE0FFFFFF;
-    lbl_8055FAE8 = alpha;
-    lbl_8055FAE4 = baseE000 + 0x5030;
-    lbl_8055FAEC = 0x202040;
+    Resource *resource;
     lbl_8055FAE0 = 0.7f;
-    lbl_8055FAF0 = baseE000 + 0x1040;
-    resource = (Resource *)getValueFile(strings + 0x2C, alpha, baseE000);
+    lbl_8055FAE4 = 0xE0005030;
+    lbl_8055FAE8 = 0xE0FFFFFF;
+    lbl_8055FAEC = 0x202040;
+    lbl_8055FAF0 = 0xE0001040;
+    resource = (Resource *)((void *(*)(char *))getValueFile)(strings + 0x2C);
     if (resource != 0) {
         if (resource->hasStyle(strings + 0x38) != 0)
             style = (Resource *)resource->getStyle(strings + 0x38);
