@@ -217,7 +217,8 @@ struct Di718 {
                                    *       "digital_braking" */
     s32 mode348;                  /* 0x348 0x10, or the index + 0xC */
     s32 soundId;                  /* 0x34C axStackHead + 8 */
-    u8 flag350;                   /* 0x350 */
+    u8 flag350;                   /* 0x350 control flag: gates rumble drive (updateRumbleParameters);
+                                 clearing it recenters steering (setControlFlagAndCenterSteering) */
     u8 pad351[3];
 };
 extern void getBallHorizontalMotion(void *);
