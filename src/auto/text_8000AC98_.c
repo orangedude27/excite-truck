@@ -357,8 +357,8 @@ void fn_8000B150(void *arg0) {
     buildCompetitorSummary(arg0);
     *(unsigned char *)((char *)arg0 + 0xE) = lbl_8055D3D5;
     if (lbl_8055D3D5 == 0) {
-        lbl_8055D3E8++;
-        *(int *)((char *)arg0 + 8) = lbl_8055D3E8;
+        (*(int *)&lbl_8055D3E8)++;
+        *(int *)((char *)arg0 + 8) = *(volatile int *)&lbl_8055D3E8;
         Abend_Log(lbl_802FBF38, lbl_8055D3E8);
     }
     i = 0;
@@ -574,7 +574,7 @@ extern void applyGameLoopMenuState(void *, void *, int);
 extern void Sound_start(void);
 extern void resumeSoundManager(void);
 extern void pauseSoundManager(void);
-extern void fn_8000BF10(int, int);
+extern void dispatchSettingCommandSlot0(int, int);
 extern char lbl_802FBFB0[];
 #pragma push
 #pragma dont_inline on
@@ -654,7 +654,7 @@ event_5c:
     goto done;
 
 default_event:
-    fn_8000BF10(key, (int)sPlayerRecords);
+    dispatchSettingCommandSlot0(key, (int)sPlayerRecords);
 
 done:
     return;
@@ -950,7 +950,7 @@ void fn_8000BD98(void) {
 }
 
 /* Forward a command to the dispatcher handleSettingCommand with slot 0, writing its result through outPtr. */
-void fn_8000BF10(int command, int outPtr) { handleSettingCommand(0, command, outPtr); }
+void dispatchSettingCommandSlot0(int command, int outPtr) { handleSettingCommand(0, command, outPtr); }
 
 extern char lbl_802FC02C[];
 extern float lbl_8055D0B4;
