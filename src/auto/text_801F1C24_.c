@@ -899,7 +899,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
     return arg0;
 }
 void fn_801F2E88(void *arg0, void *arg1) {
-    extern float fn_801F3174(void);
+    extern float floatAtan2(void);
     extern void fn_801F3198(void *);
     extern void fn_801F3158(float *,float *);
     extern void copyBillboardVertex(unsigned int *,unsigned int *);
@@ -932,7 +932,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         pos = (char *)p + 0x20;
         vec3_sub(vec,pos,(char *)camera + 0x24);
         fn_801F3198(vec);
-        frame = (int)(scale0 * (-((float (*)(float,float))fn_801F3174)(vec[0],vec[2]) / scale1));
+        frame = (int)(scale0 * (-((float (*)(float,float))floatAtan2)(vec[0],vec[2]) / scale1));
         if (frame < 0) frame += 32;
         fu = (float)(frame % 8);
         fv = (float)(frame / 8);
@@ -1000,7 +1000,7 @@ void fn_801F3158(float *dst, float *src) {
     dst[2] = z;
 }
 
-float fn_801F3174(void) {
+float floatAtan2(void) {
     /* atan2 wrapper: callers cast this to float(float,float); the two floats stay in
      * f1/f2 and pass straight to atan2Thunk, whose double result is rounded here. */
     return atan2Thunk();
