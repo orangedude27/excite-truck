@@ -228,7 +228,7 @@ extern double __fabs(double);
 }
 #pragma pop
 #pragma scheduling on
-void invalidateWeatherParameters(void) {
+/* Mark the weather parameters stale: clear gWeatherLoaded so loadWeatherState re-reads the level's weather on the next update (called from the physics module init). */ void invalidateWeatherParameters(void) {
     /* Mark the weather parameters as stale so they get reloaded next time. */
     gWeatherLoaded = 0;
 }
