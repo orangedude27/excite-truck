@@ -133,7 +133,7 @@ void fn_80288A1C(void) {}
 #pragma push
 #pragma optimize_tail_call off
 /* Init callback: reads the global level float through its getter (value discarded). */
-void initFrameTime(void) {
+/* Startup init callback: calls the frame-time getter once (value discarded) to prime the frame-time cache. */ void initFrameTime(void) {
     readFrameTime();
 }
 #pragma pop
