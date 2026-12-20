@@ -83,7 +83,7 @@ u32 lbl_8055DB88;
 u32 lbl_8055DB8C;
 u32 lbl_8055DB90;
 u32 curFrameBuffer;
-u32 lbl_8055DB98;
+u32 flushedFrameBuffer;
 static u32 CurrTvMode;
 VITiming *CurrTiming;
 u32 lbl_8055DBA4;
@@ -394,7 +394,7 @@ static inline BOOL __setRegs(void)
             lbl_8055DB70 = 0U;
             CurrTiming = HorVer.timing;
             CurrTvMode = HorVer.tv;
-            curFrameBuffer = lbl_8055DB98;
+            curFrameBuffer = flushedFrameBuffer;
             return TRUE;
         }
     }
@@ -1444,7 +1444,7 @@ void VIFlush(void)
     }
     lbl_8055DBCC = 1;
     lbl_8055DBC8 = 1;
-    lbl_8055DB98 = HorVer.bufAddr;
+    flushedFrameBuffer = HorVer.bufAddr;
     OSRestoreInterrupts(interrupts);
 }
 
