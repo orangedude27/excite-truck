@@ -6825,7 +6825,7 @@ extern "C" s32 fn_802237E8(void *list) {
     return *(s32 *)((u8 *)list + 0x2C8);
 }
 
-/* Return the sound id of row `row` from a sound-list's id table at +0x378. */
+/* Returns the sound id of row `row` (a menu sound list keeps its row sound ids in a table at +0x378). */
 extern "C" s32 getSoundListRowSoundId(s32 list, s32 row) {
     return *(s32 *)(list + (row << 2) + 0x378);
 }
