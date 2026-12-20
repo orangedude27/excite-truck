@@ -363,7 +363,7 @@ void serializeQuadSquares(void *squarePtr, s32 depth, s32 recordIndex) {
     }
 }
 #pragma dont_inline on
-void resetBpxQuadTreeAllocator(void) {
+/* Reset the BPX quad-tree allocator: zero the node and leaf counters and clear the 0x1C-byte build workspace. */ void resetBpxQuadTreeAllocator(void) {
     /* Reset the BPX quad-tree linking allocator: zero both node counters and clear its 0x1C-byte state block. */
     u8 *workspace;
     sQuadNodeCount = 0;
