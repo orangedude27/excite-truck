@@ -59,7 +59,7 @@ extern s32 mrModelCreateFromPath(void*, s32, s32);
 extern void Abend_Log(void*, ...);
 extern s32 buildModelEntryPool(void*);
 extern void fn_8016AC18(u8*);
-s32 fn_8016AC90(s32);
+s32 buildCoursePathGraph(s32);
 extern char lbl_80330510[];
 extern char lbl_803304F8[];
 extern char lbl_80330654[];
@@ -111,10 +111,10 @@ void fn_8016A0AC(void) {
 }
 
 /* Once the scene's objects exist, register their names (buildModelEntryPool) and
-   rebuild the course/path graph (fn_8016AC90). The forwarded argument is an
+   rebuild the course/path graph (buildCoursePathGraph). The forwarded argument is an
    unused callback context; both callees ignore it. */
 void registerSceneObjects(void* unused) {
-    fn_8016AC90(buildModelEntryPool(unused));
+    buildCoursePathGraph(buildModelEntryPool(unused));
 }
 
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
@@ -550,7 +550,7 @@ void fn_8016AC18(u8* entry) { *entry = 0; }
 
 #pragma push
 #pragma use_lmw_stmw off
-s32 fn_8016AC90(s32 unused) {
+s32 buildCoursePathGraph(s32 unused) {
     typedef struct AEntry { u8 flag; u8 pad1[3]; void *ptr4; void *ptr8; float data[11]; u8 b3c; u8 b3d; u8 pad3e[2]; float f40; float f44; } AEntry;
     typedef struct BEntry { u8 flag; char name[31]; s32 first; s32 count; u8 last; } BEntry;
     Ctr804302F0 *aMgr;
