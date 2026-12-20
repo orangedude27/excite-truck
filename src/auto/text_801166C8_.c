@@ -1358,7 +1358,7 @@ extern signed long BinkMgr_SetStreamsPlaying(void*, signed long);
 extern signed long binkGetTimeMs(void);
 extern unsigned long multiplyDivide(signed long, signed long, signed long);
 extern void binkStartDecodeClock(void*);
-extern void fn_8011B94C(void*, signed long*, signed long*, signed long, signed long*, signed long, unsigned long*, unsigned long, float, signed long);
+extern void decodeBinkStreamFrame(void*, signed long*, signed long*, signed long, signed long*, signed long, unsigned long*, unsigned long, float, signed long);
 extern unsigned long decodeCompressedFrameBands(void*, signed long, signed long, signed long*, signed long, signed long, signed long, signed long);
 extern void binkTickLock(signed long, void*);
 extern void binkTickUnlock(signed long, void*);
@@ -1454,7 +1454,7 @@ signed long fn_801186B8(void* arg0) {
                         signed long size;
                         signed long over;
                         signed long rem;
-                        ((void (*)(void*, signed long*, signed long*, signed long, signed long*, signed long))fn_8011B94C)((void*)*(signed long*)(*(signed long*)(m + 0x2F0) + (found * 0x17C) + 0x3C), &spC, &sp8, (signed long)dst, (signed long*)&dst, *(signed long*)(*(signed long*)(m + 0x2F0) + (found * 0x17C) + 0x40));
+                        ((void (*)(void*, signed long*, signed long*, signed long, signed long*, signed long))decodeBinkStreamFrame)((void*)*(signed long*)(*(signed long*)(m + 0x2F0) + (found * 0x17C) + 0x3C), &spC, &sp8, (signed long)dst, (signed long*)&dst, *(signed long*)(*(signed long*)(m + 0x2F0) + (found * 0x17C) + 0x40));
                         size = sp8;
                         if ((unsigned long)size > (unsigned long)amount) { size = amount; sp8 = amount; }
                         amount -= size;
@@ -3740,7 +3740,7 @@ void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma scheduling 750
-void fn_8011B94C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5, u32 *arg6, u32 arg7, f32 arg8, s32 arg9) {
+void decodeBinkStreamFrame(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5, u32 *arg6, u32 arg7, f32 arg8, s32 arg9) {
     u8 *p = (u8 *)arg0;
     u32 i, count;
     s32 result = ((s32 (*)(s32, f32, u32, s32, s32, s32, s32, u32 *, u32, u32))fn_8011B2AC)(*(s32 *)p, *(f32 *)(p + 4), *(u32 *)(p + 0x10), *(s32 *)(p + 0x30), *(s32 *)(p + 0x24), *(s32 *)(p + 0x28), *(s32 *)(p + 0x14), (u32 *)arg3, *(u32 *)(p + 0x1C), *(u32 *)(p + 0x20));
