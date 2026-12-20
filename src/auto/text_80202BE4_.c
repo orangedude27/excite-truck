@@ -27,7 +27,7 @@ extern void setEnvMapTexture(void);
 extern void fn_80203B20();
 extern void fn_802D050C_var(void);
 #define gxSetDrawState(...) fn_802D050C_var()
-extern u32 fn_80202BE4(void);
+extern u32 isNotShadowMapMode(void);
 extern f32 lbl_805630DC;
 extern f32 lbl_805630E0;
 extern double lbl_805630E8;
@@ -93,7 +93,7 @@ extern f64 lbl_80563108, lbl_80563118;
 
 /* Branchless test: 1 when the scene state (lbl_8055ED14) is not 2, 0 when it is 2.
    For x != 2, (2 - x) | (x - 2) has its sign bit set, so >>31 yields the boolean. */
-u32 fn_80202BE4(void) {
+u32 isNotShadowMapMode(void) {
     return (u32)((2 - lbl_8055ED14) | (lbl_8055ED14 - 2)) >> 0x1FU;
 }
 
@@ -185,16 +185,11 @@ void fn_80202D50(f32 *arg0) {
     arg0[2] = arg0[2] * inv;
     ny = (lo > ny) ? lo : ny;
     th = (lbl_805630DC * (f32)fn_8002EFAC(ny)) / lbl_805630E0;
-    e = gNumberedTextureList.ptr + 1;
-    i = 1;
-    n = gNumberedTextureList.count;
-    loop_goto_1:
     r = 0;
-    if (i < n)
-    {
+    for (i = 1, e = gNumberedTextureList.ptr + 1; i < gNumberedTextureList.count; i++, e++) {
         if ((f32)e->w1 > th) {
             register f32 u = lbl_805630D4;
-            f32 fa, fb;
+            f32 fb, fa;
             a = gNumberedTextureList.ptr + i;
             b = gNumberedTextureList.ptr + (i - 1);
             fa = (f32)a->w1;
@@ -208,12 +203,9 @@ void fn_80202D50(f32 *arg0) {
             ((void (*)(s32, s32, s32, f32))drBlendTextures)(
                 ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C), hb, ha, t);
             r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C);
-            goto loop_goto_end_1;
+            break;
         }
-        i++, e++;
-        goto loop_goto_1;
     }
-    loop_goto_end_1:;
     if (r == 0) {
         s32 idx = gNumberedTextureList.count - 1;
         r = ((s32 (*)(s32))getTextureSlotTexObj)(gNumberedTextureList.ptr[idx].w0);
@@ -477,7 +469,8 @@ void fn_80203380(void *argp) {
     DrawList_endMeshPass();
     DrawList_RestoreNormalMode();
 }
-#pragma pop
+#pragma push
+#pragma opt_strength_reduction off
 void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     struct { f32 n[2]; f32 d[3]; f32 v[3]; f32 p[3]; } s;
     f32* g;
@@ -486,7 +479,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     s32 i;
     register u8* e;
     f32 mag;
-    f32 dx, dy, dz;
+    f32 dx, dz, dy;
     f32 inv;
     f32 den;
     f32 a, b, c;
@@ -502,8 +495,8 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         for (i = 0; i < arg3; i++) {
             e = arg1 + i * arg2;
             dx = ((f32*)e)[0] - g[9];
-            dy = ((f32*)e)[1] - g[10];
             dz = ((f32*)e)[2] - g[11];
+            dy = ((f32*)e)[1] - g[10];
             s.v[0] = dx;
             s.v[1] = dy;
             s.v[2] = dz;
@@ -572,7 +565,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         DrawList_endMeshPass();
     }
 }
-#pragma opt_strength_reduction reset
+#pragma pop
 void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
 {
   s32 *dest;
@@ -625,7 +618,7 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
     f32 var_f2;
     f32 var_f3;
 
-    if (fn_80202BE4() == 0) {
+    if (isNotShadowMapMode() == 0) {
         gxSetAlphaUpdateEnable(1);
         gxEnableDstAlpha(0x5A);
         var_f2 = ((f32*)arg0)[1];
@@ -645,35 +638,36 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
 void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 stack[0x60];
-  do { Texture_BindRenderTarget(sShadowMapTexture); } while (0);
-  if (lbl_8055ED08 != 0)
+  Texture_BindRenderTarget(sShadowMapTexture);
+  if (lbl_8055ED08 == 0)
   {
-    selectViewTexture(sShadowMapTexture, 0);
-    ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[10] = lbl_80563134;
-    ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[0] = lbl_805630D4;
-    ((f32 *) (stack + 0x30))[1] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[2] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[3] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[4] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[5] = lbl_805630D4;
-    ((f32 *) (stack + 0x30))[6] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[7] = lbl_805630F4;
-    ((f32 *) (stack + 0x30))[8] = lbl_805630CC;
-    DrawList_loadMatrix((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
-    DrawList_setViewport(0, 0, 0x100, 0x100);
-    setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
-    setSavedFadeColor(0xFF00FF00);
-    HomeMenu_applySavedFade(-1);
-    fn_80202F58((void *) arg1, (void *) arg0, (s32 *) stack);
-    if ((fn_80202BE4() == 0) && (arg2 != 0))
-    {
-      fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
-    }
-    selectViewTexture(-1, 0);
-    lbl_8055ED08 = (short) (lbl_8055ED08 == 0);
+    return;
   }
+  selectViewTexture(sShadowMapTexture, 0);
+  ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
+  ((f32 *) (stack + 0x30))[10] = lbl_80563134;
+  ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
+  ((f32 *) (stack + 0x30))[0] = lbl_805630D4;
+  ((f32 *) (stack + 0x30))[1] = lbl_805630CC;
+  ((f32 *) (stack + 0x30))[2] = lbl_805630CC;
+  ((f32 *) (stack + 0x30))[3] = lbl_805630CC;
+  ((f32 *) (stack + 0x30))[4] = lbl_805630CC;
+  ((f32 *) (stack + 0x30))[5] = lbl_805630D4;
+  ((f32 *) (stack + 0x30))[6] = lbl_805630CC;
+  ((f32 *) (stack + 0x30))[7] = lbl_805630F4;
+  ((f32 *) (stack + 0x30))[8] = lbl_805630CC;
+  DrawList_loadMatrix((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
+  DrawList_setViewport(0, 0, 0x100, 0x100);
+  setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
+  setSavedFadeColor(0xFF00FF00);
+  HomeMenu_applySavedFade(-1);
+  fn_80202F58((void *) arg1, (void *) arg0, (s32 *) stack);
+  if ((isNotShadowMapMode() == 0) && (arg2 != 0))
+  {
+    fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
+  }
+  selectViewTexture(-1, 0);
+  lbl_8055ED08 = (short) (lbl_8055ED08 == 0);
 }
 #pragma pop
 extern s32 isResourceRegistered(char *);
@@ -724,7 +718,7 @@ void fn_80203C50(unsigned int arg0)
   setTextureSlotName(resource, first);
   setTextureSlotName(lbl_8055ED00, base + 0x3C);
   TextureSlot_setModes(sShadowMapTexture, 6, 0x50);
-  fn_80202BE4();
+  isNotShadowMapMode();
   lbl_8055ED08 = 1;
 }
 #pragma pop
@@ -802,11 +796,11 @@ void fn_80203EC0(void) {
 
 }
 
-/* When scene state (lbl_8055ED14) equals 2 -- fn_80202BE4 is false for that value
+/* When scene state (lbl_8055ED14) equals 2 -- isNotShadowMapMode is false for that value
  * -- resolve the shadow/SWL map's texture-slot record via Texture_BindShadowMap.
  * sShadowMapTexture is that map's texture-slot index. */
 /* In the shadow-map scene state, bind the shadow/SWL map's render-target texture slot. */ void bindShadowMapTexture(void) {
-    if (fn_80202BE4() == 0) {
+    if (isNotShadowMapMode() == 0) {
         Texture_BindShadowMap(sShadowMapTexture);
     }
 }
