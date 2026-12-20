@@ -13,7 +13,7 @@ extern void mat33Mul(void *, void *, void *);
 extern float lbl_805628B8, lbl_805628BC, lbl_805628CC;
 extern void addOffsetVector(void *, void *);
 extern void updateNodeTransform(int, int, int, int, int, int);
-extern void fn_8017A57C(float, float);
+extern void noopStub(float, float);
 
 /* No operation. */
 void vehicleWorkElemCtor(void) {
@@ -661,16 +661,16 @@ long getPanelChildByIndex(void *panel, long index) {
 }
 
 extern void updateNodeTransform(int, int, int, int, int, int);
-extern void fn_8017A57C(float, float);
+extern void noopStub(float, float);
 void setPanelPosition(void *object, float *position) {
-    /* Copy a 3-component position into the object at +0x30/+0x34/+0x38 and notify fn_8017A57C. */
+    /* Copy a 3-component position into the object at +0x30/+0x34/+0x38 and notify noopStub. */
     float x = position[0];
     float y = position[1];
     float z = position[2];
     *(float *)((char *)object + 0x30) = x;
     *(float *)((char *)object + 0x34) = y;
     *(float *)((char *)object + 0x38) = z;
-    fn_8017A57C(y, x);
+    noopStub(y, x);
 }
 
 // Return the 32-bit field stored at offset 0x5A4 of the given scene state object.

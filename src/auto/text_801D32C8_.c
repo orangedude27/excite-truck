@@ -84,7 +84,7 @@ extern char mutablePhobVtable[16];
 extern float lbl_80562AAC;
 extern float lbl_80562AB8;
 extern float lbl_80562ABC;
-extern void fn_8017A57C(void *);
+extern void noopStub(void *);
 extern void updateNodeTransform(void *);
 extern void resetObjectFully(void *);
 
@@ -478,13 +478,13 @@ struct Obj3910 {
         *(volatile float *)(self + 0x34) = zero2;
         *(volatile float *)(self + 0x38) = zero2;
     }
-    fn_8017A57C(object);
+    noopStub(object);
     *(struct Mtx48Copy *)(self + 0x3C) = *(struct Mtx48Copy *)(self + 0x1F4);
     updateNodeTransform(object);
     resetObjectFully(object);
 }
 #pragma opt_propagation reset
-extern void fn_8017A57C(void *);
+extern void noopStub(void *);
 extern void updateNodeTransform();
 extern void resetObjectFully(void *);
 extern void fn_8017B81C(void);
@@ -589,7 +589,7 @@ struct Mtx48 {
     int w[12];
 };
 extern void setSoeventInstanceActive(void *, int);
-extern void fn_8017A57C(void *);
+extern void noopStub(void *);
 extern void updateNodeTransform();
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801D4294(void *, void *);
@@ -706,7 +706,7 @@ void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *a
   *((float *) (((char *) arg0) + 0x30)) = fa;
   *((float *) (((char *) arg0) + 0x34)) = fb;
   *((float *) (((char *) arg0) + 0x38)) = fc;
-  fn_8017A57C(arg0);
+  noopStub(arg0);
   t0 = ((int *) arg3)[0];
   t1 = temp_r27;
   temp_r4_2 = ((int *) arg3)[10];
@@ -789,7 +789,7 @@ void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *a
         *(volatile float *)(self + 0x30) = zero;
         *(volatile float *)(self + 0x34) = zero;
         *(volatile float *)(self + 0x38) = zero;
-        fn_8017A57C(actor);
+        noopStub(actor);
         *(struct Mtx48 *)(self + 0x3C) = *(struct Mtx48 *)(self + 0x1F4);
         updateNodeTransform(actor);
         *(int *)(self + 0x24) = 0;
@@ -977,7 +977,7 @@ extern float PSVECDotProduct(const void *, const void *);
 extern void PSVECCrossProduct(const void *, const void *, float *);
 extern float PSVECSquareDistance(const void *, const void *);
 extern void updateNodeTransform(void *);
-extern void fn_8017A57C(void *);
+extern void noopStub(void *);
 extern void setSoeventInstanceActive(void *, int);
 extern float lbl_80562AAC, lbl_80562AB8, lbl_80562ABC, lbl_80562AC8, lbl_80562ACC, lbl_80562AD0, lbl_80562AD4;
 #pragma push

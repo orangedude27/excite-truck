@@ -13,7 +13,7 @@ extern void *sEffectCount;
 extern void *sEffectCursor;
 extern u8 lbl_80335A00[];
 extern void constructPhob(void);
-extern void fn_8017A57C(void *);
+extern void noopStub(void *);
 extern void fn_80179EE8(void *, u32);
 extern void fn_80128668(void *);
 extern f32 lbl_80562578;
@@ -253,7 +253,7 @@ void updateEffectActivation(void *effect) {
     long armed;
     s32 slot;
 
-    fn_8017A57C(effect);
+    noopStub(effect);
     now = sCurrentGameTime;
     inWindow = 0;
     triggerTime = *(f32 *)((u8 *)effect + 0x1EC);

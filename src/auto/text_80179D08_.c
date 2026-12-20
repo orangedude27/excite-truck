@@ -421,7 +421,7 @@ void fn_8017A578(void *object) {
 }
 
 /* Empty stub (no operation). */
-void fn_8017A57C(void) {
+void noopStub(void) {
 
 }
 

@@ -19,7 +19,7 @@ struct Obj_801ADA9C { struct FnTable_801ADA9C *vtable; };
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma opt_tail_call on
 
-extern void fn_8017A57C(void) __attribute__((noreturn));
+extern void noopStub(void) __attribute__((noreturn));
 extern void activateObstacle(void *);
 extern void clearObstacleActiveFlag(void *);
 extern void activateObstacleWithEvent(void *, int **);
@@ -239,7 +239,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     *(float *)(p + 0x30) = 0.0f;
     *(float *)(p + 0x34) = 0.0f;
     *(float *)(p + 0x38) = 0.0f;
-    ((void (*)(void *))fn_8017A57C)(self);
+    ((void (*)(void *))noopStub)(self);
 
     scale = 9.81f * *(float *)(c + 8);
     scale = scale / lbl_80562488;
@@ -1105,8 +1105,8 @@ extern "C" void updateObstacle(void *obstacle) {
 
 #pragma scheduling on
 void fn_801ABFF4(void) {
-    /* Tail-call wrapper for fn_8017A57C. */
-    fn_8017A57C();
+    /* Tail-call wrapper for noopStub. */
+    noopStub();
 }
 
 /* Activates the obstacle `self` and notifies its group ring. If `self` is linked in a

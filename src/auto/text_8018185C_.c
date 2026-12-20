@@ -98,7 +98,7 @@ extern float gInvulnSoundTimers;
 extern void CarStateCopyOut(int, void *);
 extern void fn_8018F2C0(void *, void *);
 extern void resetCarToDefaultAppearance(void *);
-extern void fn_8017A57C(void *);
+extern void noopStub(void *);
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801BDA74(int, void *, float);
 extern void fillCarEntry();
@@ -727,7 +727,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(float *)(a + 0x38) = *(float *)&state.t2;
     *(signed char *)(a + 0x26E0) = ((signed char (*)(void *, char *, int))(*(void ***)chassis)[12])(chassis, lbl_8055A3E0, 0);
     *(float *)(a + 0x34) = *(float *)&state.t1;
-    fn_8017A57C(a);
+    noopStub(a);
     if (*(int *)(a + 0x10) == 0x41434152) state.m11 = lbl_80561D64;
     *(float *)(a + 0x32C) = state.m0; *(float *)(a + 0x330) = state.m1;
     *(float *)(a + 0x334) = state.m2; *(float *)(a + 0x338) = state.m3;
@@ -1808,7 +1808,7 @@ char *p = (char *)arg0;
 float v[3];
 float s[3];
 float t;
-fn_8017A57C(arg0);
+noopStub(arg0);
 if (*(void **)(p + 0x257C) != 0) {
 int i = ((ObjArg *)*(void **)(p + 0x270))->v12();
 ((ObjArg *)*(void **)(p + 0x257C))->v1(i);
@@ -2495,7 +2495,7 @@ extern "C" void applyVehicleTuning(void *car, float a1, float a2, float a3, floa
     *(float *)((char *)car + 0x30) = x;
     *(float *)((char *)car + 0x34) = y;
     *(float *)((char *)car + 0x38) = z;
-    fn_8017A57C(car);
+    noopStub(car);
     fn_8017B2D0(car, *(float *)((char *)car + 0x32C) / lbl_80561D54,
         *(float *)((char *)car + 0x330) / lbl_80561D58,
         *(float *)((char *)car + 0x334) / lbl_80561D58,
