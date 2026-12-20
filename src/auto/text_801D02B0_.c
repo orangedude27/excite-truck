@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-  extern char lbl_8055E8C0;
+  extern char sSurfaceRecInitFlag;
       extern char sSurfaceRecTable[];
   extern char lbl_802F9940[];
 #define sSurfaceTypeTable lbl_802F9940 /* 13 {name,value} surface-type pairs */
@@ -28,7 +28,7 @@ extern void releaseValueFile(SurfObj *);
 extern int sprintf(char *, const char *, ...);
 extern char lbl_8055AB58, lbl_8055AB60, lbl_8055AB68, lbl_8055AB70, lbl_8055AB78;
 typedef struct { float f[3]; signed char b0; unsigned char b1; short pad; int i; } SurfRec;
-/* Clear the surface-record initialization flag at lbl_8055E8C0 (set by fn_801D02B0). */
+/* Clear the surface-record initialization flag at sSurfaceRecInitFlag (set by fn_801D02B0). */
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma scheduling invalid_target
@@ -51,7 +51,7 @@ extern "C" void fn_801D02B0(void) {
     int i;
     SurfObjV *item;
     base = sSurfaceRecTable;
-    lbl_8055E8C0 = 1;
+    sSurfaceRecInitFlag = 1;
     a = (SurfObjV *)getValueFile(base + 0xA0);
     b = (SurfObjV *)getQuietValueFile(base + 0xB0);
     rec = (SurfRec *)base;
@@ -84,7 +84,7 @@ extern "C" void fn_801D02B0(void) {
 #pragma cplusplus off
 
 void fn_801D049C(void) {
-    lbl_8055E8C0 = 0;
+    sSurfaceRecInitFlag = 0;
 }
   
 /* Return surface record `index` from the 8-entry table, clamping out-of-range indices to 0. */
