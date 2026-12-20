@@ -17,7 +17,7 @@ extern u32 lbl_8055D720;
 extern u32 lbl_8055D724;
 extern u32 lbl_8055D728;
 extern u16 lbl_8055D730;
-extern u16 lbl_8055D732;
+extern u16 gCCMask2;
 extern u16 lbl_8055D734;
 extern u32 lbl_8055D738;
 extern u32 lbl_8055D740;
@@ -48,6 +48,6 @@ void CircleBufferWriteBytes(void) {
     lbl_8055D744 = (u32)lbl_8035E820;
     lbl_8055D738 = 1;
     lbl_8055D734 = mask;
-    lbl_8055D732 = mask;
+    gCCMask2 = mask;
     lbl_8055D730 = mask;
 }

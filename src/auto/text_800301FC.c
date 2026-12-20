@@ -23,7 +23,7 @@ extern void CircleBufferWriteBytes(void);
 extern void *lbl_8055D740;
 extern u8 lbl_8035E820[];
 extern u16 lbl_8055D730;
-extern u16 lbl_8055D732;
+extern u16 gCCMask2;
 extern s32 lbl_8055D738;
 extern void *lbl_8055D744;
 extern s32 lbl_8055D748;
@@ -910,7 +910,7 @@ enum {
 #define ccMode      lbl_8055D740 /* audio mode; 2 selects the DPL2 items */
 #define ccReady     lbl_8055D738 /* send the wave table item when set */
 #define ccMask1     lbl_8055D734 /* AUX-A/B/C channel masks, 0x8000 by default */
-#define ccMask2     lbl_8055D732
+#define ccMask2     gCCMask2
 #define ccMask3     lbl_8055D730
 #define ccWaveTable lbl_802FEDA0 /* 4032-byte sine table the host reads */
     void *value;
@@ -1179,7 +1179,7 @@ void CircleBufferWriteBytes(void) {
 #define ccWritePtr    lbl_8055D744
 #define ccReady       lbl_8055D738
 #define ccMask1       lbl_8055D734
-#define ccMask2       lbl_8055D732
+#define ccMask2       gCCMask2
 #define ccMask3       lbl_8055D730
     ccMode = 0;
     ccBufferIndex = 0;
@@ -1213,8 +1213,8 @@ u16 TRKGetCCMask1(void) {
 }
 
 u16 TRKGetCCMask2(void) {
-    /* Return the second debug CC channel mask (ccMask2, lbl_8055D732). */
-    return lbl_8055D732;
+    /* Return the second debug CC channel mask (ccMask2, gCCMask2). */
+    return gCCMask2;
 }
 
 u16 TRKGetCCMask3(void) {
@@ -1228,8 +1228,8 @@ void TRKSetCCMask1(unsigned short mask) {
 }
 
 void TRKSetCCMask2(unsigned short mask) {
-    /* Setter for the second MetroTRK debug CC channel mask (ccMask2 at lbl_8055D732). */
-    lbl_8055D732 = mask;
+    /* Setter for the second MetroTRK debug CC channel mask (ccMask2 at gCCMask2). */
+    gCCMask2 = mask;
 }
 
 void TRKSetCCMask3(unsigned short mask) {
