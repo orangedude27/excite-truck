@@ -1035,7 +1035,7 @@ int isSteeringActive(void *object) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void fn_8017FF4C(f32 dt) {
+void physDriverUpdate(f32 dt) {
     /* Per-frame input update for all four players: translate each bound slot
      * into a control value (getInputValue), apply analog rates/dead-zones and
      * digital presses, and write the results into the player's pad0C[] controls

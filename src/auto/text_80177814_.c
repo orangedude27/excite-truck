@@ -331,7 +331,7 @@ void updateAIProximity(void);
 void fn_80134B50(void);
 void refreshNextObjectBasis(void);
 void applyPendingTuningReset(void);
-void fn_8017FF4C(float);
+void physDriverUpdate(float);
 void rebuildActiveObjectList(void);
 void fn_801E22D0(void *, int);
 void updateSoundAndEffects(void);
@@ -440,7 +440,7 @@ void fn_80177F40(void)
     refreshNextObjectBasis();
     *((int *) (base + 0x22E8)) = 0;
     applyPendingTuningReset();
-    fn_8017FF4C(animLerpScale);
+    physDriverUpdate(animLerpScale);
     rebuildActiveObjectList();
     if (!other)
     {
@@ -468,7 +468,7 @@ void fn_80177F40(void)
   }
   else
   {
-    fn_8017FF4C(animLerpScale);
+    physDriverUpdate(animLerpScale);
   }
   applyPendingDeityUpdates();
   fn_80265D88();
