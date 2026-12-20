@@ -251,9 +251,9 @@ check:
     return 1;
 }
 #pragma pop
-void isCarUnlockableAllowed(s32 itemName) {
-    /* Checks whether the named car unlockable is allowed; the result is returned through isUnlockableAllowed. */
-    isUnlockableAllowed(sCarCategoryName, itemName);
+/* Whether the "car" unlockable entry called itemName is currently allowed. */
+s32 isCarUnlockableAllowed(s32 itemName) {
+    return isUnlockableAllowed(sCarCategoryName, itemName);
 }
 
 #pragma dont_inline on
