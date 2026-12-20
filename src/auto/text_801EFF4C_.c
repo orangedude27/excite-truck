@@ -900,25 +900,23 @@ void fn_801F1378(WheelInstance *wheel) {
 
     MRModel_SubmitInstanceAt(*(int *)((char *)element + 0x28), transform, 0, frameFlags);
 }
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 4
 void fn_801F13F4(int *arg0, float arg1, float arg2) {
     char *base = (char *)*(int *)arg0 + 0xEC;
     char *entry;
     int count;
-    if (arg1 > *(float *)(base + 0x48)) return;
-    if (*(unsigned int *)(arg0 + 1) == 3) {
-        return;
-    } else {
-        count = *(int *)(base + 0x40) - 1;
-        entry = base + count * 8;
-        while (count >= 0 && arg1 < *(float *)(entry + 4)) {
-            entry -= 8;
-            count--;
-        }
-        if (count < 0) return;
-        mrModelDrawIfVisible(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
+    if (arg1 > *(float *)(base + 0x48) || *(unsigned int *)(arg0 + 1) == 3) return;
+    count = *(int *)(base + 0x40) - 1;
+    entry = base + count * 8;
+    while (count >= 0 && arg1 < *(float *)(entry + 4)) {
+        entry -= 8;
+        count--;
     }
+    if (count < 0) return;
+    mrModelDrawIfVisible(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
 }
+#pragma pop
 void drawPartModelIfVisible(int *objectHandle, void *param) {
     /* If the object has active entries (count at +0x12C > 0), apply its model transform:
        call mrModelDrawIfVisible with the model handle at +0xEC, the given param and a -1 mask. */
