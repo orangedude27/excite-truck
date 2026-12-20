@@ -3300,7 +3300,7 @@ extern "C" s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded_800A9098(void *volum
 
 /* Look up a sector in a volume's file-data page cache (list head at +0x1634) without
    reading it in; see VFiPFCACHE_SearchForPage. */
-extern "C" void fn_800A90F8(void *volume, s32 sector) {
+extern "C" void VFiPFCACHE_SearchForCachedPage(void *volume, s32 sector) {
     VFiPFCACHE_SearchForPage((s32)volume, *(s32 *)((u8 *)volume + 0x1634), sector);
 }
 
@@ -4876,7 +4876,7 @@ extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32
  * A volume (VFiPFVolume, one per drive letter) keeps sectors in pages of
  * 0x200 bytes held on two LRU lists: the FAT list at 0x1630 and the file data
  * list at 0x1634.  VFiPFCACHE_ReadFatListPage and cacheReadDataPage hand out one page of either
- * list, reading it in when it is not cached yet, fn_800A90F8 only looks a
+ * list, reading it in when it is not cached yet, VFiPFCACHE_SearchForCachedPage only looks a
  * sector up, and VFiPFCACHE_DoReadNumSector copies a run of whole sectors out
  * of a list into a buffer.
  * ------------------------------------------------------------------- */

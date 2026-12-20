@@ -5974,7 +5974,7 @@ extern "C" s32 VFiPFCACHE_ReadPageBytes(void *volume, void *dst, u32 sector, u32
  * A volume (VFiPFVolume, one per drive letter) keeps sectors in pages of
  * 0x200 bytes held on two LRU lists: the FAT list at 0x1630 and the file data
  * list at 0x1634.  VFiPFCACHE_ReadFatListPage and cacheReadDataPage hand out one page of either
- * list, reading it in when it is not cached yet, fn_800A90F8 only looks a
+ * list, reading it in when it is not cached yet, VFiPFCACHE_SearchForCachedPage only looks a
  * sector up, and VFiPFCACHE_DoReadNumSector copies a run of whole sectors out
  * of a list into a buffer.
  * ------------------------------------------------------------------- */
