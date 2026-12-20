@@ -10591,7 +10591,7 @@ extern "C" void MRModel_ReleaseModel(s32);
 
 /* Disable a UI widget by clearing its enabled flag byte at +0x244
    (the mirror of enableWidgetAndRunUpdate). */
-extern "C" void fn_8022A008(void *widget) {
+extern "C" void clearWidgetEnabledFlag0x244(void *widget) {
     *(u8 *)((u8 *)widget + 0x244) = 0;
 }
 
@@ -10626,7 +10626,7 @@ extern "C" void *lbl_8033E770[];
     struct ScrollBarWidget {
         void *vtable;     /* +0x00 */
         u8 widget[0x240]; /* +0x04 base Widget state */
-        u8 enabled;       /* +0x244 set by enableWidgetAndRunUpdate, cleared by fn_8022A008 */
+        u8 enabled;       /* +0x244 set by enableWidgetAndRunUpdate, cleared by clearWidgetEnabledFlag0x244 */
         u8 pad_0x245[3];  /* +0x245 */
         void *barImage;   /* +0x248 vscroll.img (mode 0) or hscroll.img (mode 1) */
         void *thumbImage; /* +0x24C vthumb.img (mode 0) or hthumb.img (mode 1) */
