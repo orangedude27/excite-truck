@@ -335,8 +335,8 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
 }
 #pragma pop
 /* Projects the 2D point (used as both input and output) into the local frame of the object's vehicle at +0x294 (+0x70). */
-void transformPointToVehicleLocal(void *owner, void *point) {
-    fn_8019330C(point, point, (owner = *(void **)((char *)owner + 0x294), (void *)((char *)owner + 0x70)));
+/* Projects the 2D point (used as both input and output) into the local frame of the object's vehicle at +0x294 (+0x70). */ void transformPointToVehicleLocal(void *object, void *point) {
+    fn_8019330C(point, point, (object = *(void **)((char *)object + 0x294), (void *)((char *)object + 0x70)));
 }
 #pragma scheduling reset
 /* Return nonzero when the two trucks' direction vectors are not nearly parallel (|dot| < 0.5) and the position delta from A to B projects past both direction axes, i.e. they overlap along their facings. */ int truckDirectionOverlap(void *truckA, void *truckB) {
