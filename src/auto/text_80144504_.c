@@ -197,7 +197,7 @@ unsigned int fn_80144C68(unsigned int red, unsigned int green, unsigned int blue
 }
 #pragma scheduling on
 /* Linear interpolation: blend from a to b by factor t (a + t*(b-a)). */
-float fn_80144C80(float a, float b, float t) {
+float lerpFloat(float a, float b, float t) {
     return a + (t * (b - a));
 }
 

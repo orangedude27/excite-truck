@@ -1537,7 +1537,7 @@ extern u8 lbl_802F9410[];
 extern s32 lbl_802F9458[];
 typedef struct { s32 a, b, c; } LabelNames_8014CA48;
 extern char lbl_80559F10[8];
-extern f32 fn_80144C80(f32, f32, f32);
+extern f32 lerpFloat(f32, f32, f32);
 extern void drawArtPanel(void *, ...);
 extern void fn_80147EE0(void *, f32);
 extern s32 fn_80144C68(u8, u8, u8, u8);
@@ -1672,7 +1672,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     if (tx != 0) {
                         CopyTextEntry(&tA0, tx);
                         tA0.scale = remapRange(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
-                        f24 = fn_80144C80(lbl_80561648, sOneScale, f24);
+                        f24 = lerpFloat(lbl_80561648, sOneScale, f24);
                         tA0.color = fn_80144C68((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         hudSetEntryText(&tA0, &sTextFormatArg, fn_8014C830((s32)p8));
@@ -1712,8 +1712,8 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     if (found != 0) {
                         copyDrawRectDescriptor(&r198, found);
                         r198.x = r198.x - r198.w * lbl_8056163C - lbl_80561680 * r198.w * lbl_8056163C;
-                        r170.w = f28 * fn_80144C80(r198.w, r170.w, f24);
-                        r170.h = f28 * fn_80144C80(r198.h, r170.h, f24);
+                        r170.w = f28 * lerpFloat(r198.w, r170.w, f24);
+                        r170.h = f28 * lerpFloat(r198.h, r170.h, f24);
                         r170.y = r170.y - lbl_8056163C * r170.h;
                         r170.x = r170.x - lbl_8056163C * r170.w * (f32)count;
                         lerp10 = lerpVec2(&r198.x, &r170.x, f24);
@@ -1730,8 +1730,8 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         f24 = remapRange(lbl_80561648, sOneScale, lbl_80561688, sOneScale, f30);
                         copyDrawRectDescriptor(&r1C0, t);
                         copyDrawDesc(&r170, found2);
-                        r170.w = f24 * fn_80144C80(r1C0.w, r170.w, f30);
-                        r170.h = f24 * fn_80144C80(r1C0.h, r170.h, f30);
+                        r170.w = f24 * lerpFloat(r1C0.w, r170.w, f30);
+                        r170.h = f24 * lerpFloat(r1C0.h, r170.h, f30);
                         r1C0.y = r1C0.y - lbl_8056163C * r170.h;
                         r1C0.x = r1C0.x - r170.w * (f32)count * lbl_8056163C;
                         lerp18 = lerpVec2(&r1C0.x, &r170.x, f30);

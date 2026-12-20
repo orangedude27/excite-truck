@@ -226,7 +226,7 @@ extern s32 __AXGetStackHead_80137CFC(s32);
 extern s32 copyPadStateRecord(void *, s32);
 extern f32 floatMax(f32, f32);
 extern f32 floatMin(f32, f32);
-extern f32 fn_80144C80(f32, f32, f32);
+extern f32 lerpFloat(f32, f32, f32);
 extern f32 clampFloat(f32, f32, f32);
 extern s32 fn_80179300(void);
 extern void updateRumbleParameters(void *);
@@ -402,7 +402,7 @@ void updateDriverControls(f32 dt) {
 #define AbsFloat          absFloat
 #define FloatMax          floatMax
 #define FloatMin          floatMin
-#define LerpTo            fn_80144C80   /* a + t * (b - a) */
+#define LerpTo            lerpFloat   /* a + t * (b - a) */
 #define ClampTo           clampFloat   /* value, low, high */
 #define LogPrint          Abend_Log
 #define PanicPrint        Abend_Panic
@@ -1157,7 +1157,7 @@ void fn_8017FF4C(f32 dt) {
                     }
                 }
                 if ((u8)driverSmoothing != 0) {
-                    player->pad0C[0] = fn_80144C80(player->pad0C[0], prevSteer, lbl_80561C60);
+                    player->pad0C[0] = lerpFloat(player->pad0C[0], prevSteer, lbl_80561C60);
                 }
             }
 

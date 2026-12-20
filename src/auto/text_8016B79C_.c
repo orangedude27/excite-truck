@@ -9,7 +9,7 @@ extern "C" void updateStopwatchDisplay(const f32 *,void *);
 extern "C" s32 fn_80141FA0(void);
 extern "C" void fn_80142B60(s32);
 extern "C" f32 smoothStepSigned(f32);
-extern "C" f32 fn_80144C80(f32, f32, f32);
+extern "C" f32 lerpFloat(f32, f32, f32);
 extern "C" void hudSetEntryText(void *, const void *, ...);
 extern "C" void drawEntryText(void *);
 extern "C" void hudDrawWidgetArt(void *, void *, const void *, s32);
@@ -699,10 +699,10 @@ extern "C" void loadRingSetConfig(void *arg0) {
     s32 i;
     const char *base = gRingChallengeStrings;
     char buf[0x28];
-    Cfg *cfg;
-    void *obj;
-    List *list;
     void *item;
+    List *list;
+    void *obj;
+    Cfg *cfg;
     cfg = *(Cfg **)((u8 *)fn_8000AC38() + 0x20);
     if (cfg->has(base + 0x50)) {
         fn_8016CE94((u8 *)arg0 + 8, cfg->getF(base + 0x50));
@@ -715,7 +715,7 @@ extern "C" void loadRingSetConfig(void *arg0) {
         obj = initObjectFileList(obj, countObjectFileEntries(arg0, cfg), (s32)(base + 0x80));
     }
     *(void **)((u8 *)arg0 + 0x18) = obj;
-    while (!cfg->has(buf)) {
+    while (cfg->has(buf)) {
         cfg->enter(buf);
         list = (List *)getQuietValueFile();
         if (list) {
@@ -746,7 +746,7 @@ get:
     *(void **)((u8 *)arg0 + 0x1C) = obj;
     {
         for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x38); i++) {
-            Entry e;
+            register Entry e;
             e.b = 0;
             e.w = -1;
             e.a = -100.0f;
@@ -2336,8 +2336,8 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
                         copyUiDrawRecord(&s48, temp_r24);
                         if (temp_f23 < temp_f24) {
                             temp_f14 = remapRange(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), sZeroScale, lbl_80561984, temp_f23);
-                            s48.x = fn_80144C80(startX, temp_f28 + ((f32) var_r27 * s48.width), smoothStepSigned(temp_f14));
-                            s48.y = fn_80144C80(startY, temp_f29, smoothStepSigned(temp_f14));
+                            s48.x = lerpFloat(startX, temp_f28 + ((f32) var_r27 * s48.width), smoothStepSigned(temp_f14));
+                            s48.y = lerpFloat(startY, temp_f29, smoothStepSigned(temp_f14));
                             s48.color &= 0xFFFFFF;
 s48.color |= ((s32) (temp_f21 * temp_f14) << 0x18);
                         } else {
@@ -2347,8 +2347,8 @@ s48.color |= ((s32) (temp_f21 * temp_f14) << 0x18);
                                 if (temp_f19 > (temp_f16 * (f32) var_r27)) {
                                     temp_f14 = remapRange(sZeroScale, lbl_805619D0, sZeroScale, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
                                     temp_f19 = remapRange(sZeroScale, lbl_805619CC, sZeroScale, lbl_80561984, temp_f19 - (temp_f16 * (f32) var_r27));
-                                    s48.x = fn_80144C80(temp_f28 + ((f32) var_r27 * s48.width), temp_f30, temp_f14);
-                                    s48.y = fn_80144C80(temp_f29, temp_f31, temp_f14);
+                                    s48.x = lerpFloat(temp_f28 + ((f32) var_r27 * s48.width), temp_f30, temp_f14);
+                                    s48.y = lerpFloat(temp_f29, temp_f31, temp_f14);
                                     s48.color &= 0xFFFFFF;
 s48.color |= ((s32) (temp_f21 * (temp_f20 - temp_f19)) << 0x18);
                                 }
@@ -2363,7 +2363,7 @@ s48.color |= ((s32) (temp_f21 * (temp_f20 - temp_f19)) << 0x18);
                 }
                 if (temp_f23 < temp_f17) {
                     temp_f1_3 = remapRange(sZeroScale, temp_f17, sZeroScale, lbl_80561984, temp_f23);
-                    s28.width = fn_80144C80(lbl_805619D8, s28.width, temp_f1_3);
+                    s28.width = lerpFloat(lbl_805619D8, s28.width, temp_f1_3);
                     s28.color &= 0xFFFFFF;
 s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
                 }
@@ -2372,10 +2372,10 @@ s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
         } else if ((var_r25 == M2C_FIELD(arg0, s32 *, 0x5C)) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
             copyUiDrawRecord(&s64, &s8);
             temp_f19 = remapRange(sZeroScale, lbl_805619DC, sZeroScale, lbl_80561984, M2C_FIELD(arg0, f32 *, 0x58));
-            s64.width = fn_80144C80(s8.width, temp_f22 * s8.width, temp_f19);
-            s64.height = fn_80144C80(s8.height, temp_f22 * s8.height, temp_f19);
-            s64.x = fn_80144C80(s8.x, s8.x - (((temp_f22 * s8.width) - s8.width) * (f32) sp138), temp_f19);
-            s64.y = fn_80144C80(s8.y, s8.y - (((temp_f22 * s8.height) - s8.height) * (f32) sp138), temp_f19);
+            s64.width = lerpFloat(s8.width, temp_f22 * s8.width, temp_f19);
+            s64.height = lerpFloat(s8.height, temp_f22 * s8.height, temp_f19);
+            s64.x = lerpFloat(s8.x, s8.x - (((temp_f22 * s8.width) - s8.width) * (f32) sp138), temp_f19);
+            s64.y = lerpFloat(s8.y, s8.y - (((temp_f22 * s8.height) - s8.height) * (f32) sp138), temp_f19);
             temp_r7 = (s32) (temp_f21 * (temp_f20 - temp_f19));
             s64.color &= 0xFFFFFF;
 s64.color |= (temp_r7 << 0x18);
@@ -2395,7 +2395,7 @@ s64.color |= (temp_r7 << 0x18);
                         fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
                     temp_f1_5 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, temp_f23);
-                    s80.width = fn_80144C80(lbl_805619EC, s80.width, temp_f1_5);
+                    s80.width = lerpFloat(lbl_805619EC, s80.width, temp_f1_5);
                     s80.color &= 0xFFFFFF;
 s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                 } else if (temp_f23 > (f32) sp150) {
@@ -2413,12 +2413,12 @@ s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                         fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
                     temp_f1_6 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, temp_f14);
-                    sA0.width = fn_80144C80(lbl_805619EC, sA0.width, temp_f1_6);
+                    sA0.width = lerpFloat(lbl_805619EC, sA0.width, temp_f1_6);
                     sA0.color &= 0xFFFFFF;
 sA0.color |= ((s32) (temp_f21 * temp_f1_6) << 0x18);
                 } else if (temp_f14 > (f32) sp150) {
                     temp_f1_7 = remapRange((f32) sp150, (f32) sp158, sZeroScale, lbl_80561984, temp_f14);
-                    sA0.width = fn_80144C80(sA0.width, lbl_805619EC, temp_f1_7);
+                    sA0.width = lerpFloat(sA0.width, lbl_805619EC, temp_f1_7);
                     sA0.color &= 0xFFFFFF;
 sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
                 }
@@ -2435,7 +2435,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
             temp_f1 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, fn_8016FD58() - temp_f14);
             temp_r20 = M2C_FIELD(arg0, s32 *, 0x5C);
             temp_f2 = M2C_FIELD(temp_r23, f32 *, 8);
-            sC0.y = fn_80144C80(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), smoothStepSigned(temp_f1));
+            sC0.y = lerpFloat(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), smoothStepSigned(temp_f1));
         }
         hudDrawWidgetArt(temp_r28, &sC0, base + 0x6CC, 0);
     }
@@ -2472,18 +2472,18 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
                 sF8.color &= 0xFFFFFF;
 sF8.color |= (temp_r3 << 0x18);
                 temp_f2_2 = M2C_FIELD(temp_r22_2, f32 *, 0x10);
-                sF8.width = fn_80144C80(lbl_805619EC * temp_f2_2, temp_f2_2, temp_f1_8);
+                sF8.width = lerpFloat(lbl_805619EC * temp_f2_2, temp_f2_2, temp_f1_8);
                 temp_f2_3 = M2C_FIELD(temp_r22_2, f32 *, 0x14);
-                sF8.height = fn_80144C80(lbl_805619EC * temp_f2_3, temp_f2_3, temp_f1_8);
+                sF8.height = lerpFloat(lbl_805619EC * temp_f2_3, temp_f2_3, temp_f1_8);
                 temp_f2_4 = M2C_FIELD(temp_r22_2, f32 *, 4);
-                sF8.x = fn_80144C80(temp_f2_4 - (lbl_805619EC * M2C_FIELD(temp_r22_2, f32 *, 0x10) * lbl_80561988), temp_f2_4, temp_f1_8);
+                sF8.x = lerpFloat(temp_f2_4 - (lbl_805619EC * M2C_FIELD(temp_r22_2, f32 *, 0x10) * lbl_80561988), temp_f2_4, temp_f1_8);
                 temp_f2_5 = M2C_FIELD(temp_r22_2, f32 *, 8);
-                sF8.y = fn_80144C80(temp_f2_5 - (lbl_805619EC * M2C_FIELD(temp_r22_2, f32 *, 0x14) * lbl_80561988), temp_f2_5, temp_f1_8);
+                sF8.y = lerpFloat(temp_f2_5 - (lbl_805619EC * M2C_FIELD(temp_r22_2, f32 *, 0x14) * lbl_80561988), temp_f2_5, temp_f1_8);
             }
             if (temp_f15_2 > lbl_80561A04) {
                 temp_f14 = remapRange(lbl_80561A04, lbl_805619FC, sZeroScale, lbl_80561984, temp_f15_2);
-                sF8.x = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 4), M2C_FIELD(var_r21, f32 *, 4), smoothStepSigned(temp_f14));
-                sF8.y = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 8), M2C_FIELD(var_r21, f32 *, 8), smoothStepSigned(temp_f14));
+                sF8.x = lerpFloat(M2C_FIELD(temp_r22_2, f32 *, 4), M2C_FIELD(var_r21, f32 *, 4), smoothStepSigned(temp_f14));
+                sF8.y = lerpFloat(M2C_FIELD(temp_r22_2, f32 *, 8), M2C_FIELD(var_r21, f32 *, 8), smoothStepSigned(temp_f14));
                 temp_f1 = remapRange(lbl_805619F4,lbl_80561A08,sZeroScale,lbl_80561984,temp_f15_2);
                 sDC.color &= 0xFFFFFF;
                 sDC.color |= (s32)(lbl_805619D4 * (lbl_80561984 - temp_f1)) << 24;
@@ -3694,8 +3694,8 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     s32 d;
     register void *data;
     register void *item;
-    s32 r25;
     s32 r4v;
+    s32 r25;
     s32 cond;
     void *info;
     void *ent;
@@ -3729,7 +3729,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                     sp8 = dx;
                     spC = dy;
                     r25 = ((f32)mslSqrt(dx * dx + dy * dy, y, x, dx, dy) > *(f32 *)((u8 *)item + 0x34));
-                    d = (PSVECDotProduct((u8 *)item + 0x18, (u8 *)data + 0x54, *(f32 *)((u8 *)item + 0x34)) < sZeroScale);
+                    d = (PSVECDotProduct((u8 *)item + 0x18, (u8 *)data + 0x54, *(f32 *)((u8 *)item + 0x34)) < 0.0f);
                     if (*(s32 *)((u8 *)holder + 0x10) == *(s32 *)((u8 *)*(void **)((u8 *)holder + 4) + 4) - 1 && r25) {
                         result = 0;
                         *(u8 *)((u8 *)(*(s32 **)*(void **)((u8 *)holder + 4)) + *(s32 *)((u8 *)holder + 0x10) * 0x38 + 0x30) = 0;
@@ -3737,7 +3737,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                         if (r25 || d) {
                             if (*(u8 *)((u8 *)obj + 8) == 0) {
                                 *(u8 *)((u8 *)obj + 8) = 1;
-                                *(f32 *)((u8 *)obj + 0xC) = sZeroScale;
+                                *(f32 *)((u8 *)obj + 0xC) = 0.0f;
                             }
                             if (*(f32 *)((u8 *)obj + 0xC) > lbl_80561A28) {
                                 *arg2 = 1;
@@ -3746,7 +3746,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                             }
                         } else {
                             *(u8 *)((u8 *)obj + 8) = 0;
-                            *(f32 *)((u8 *)obj + 0xC) = sZeroScale;
+                            *(f32 *)((u8 *)obj + 0xC) = 0.0f;
                             *arg2 = 0;
                         }
                         result = 1;
@@ -3765,14 +3765,14 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                 ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
                 if (*(u8 *)((u8 *)ent + 8) == 0) {
                     *(u8 *)((u8 *)ent + 8) = 1;
-                    *(f32 *)((u8 *)ent + 0xC) = sZeroScale;
+                    *(f32 *)((u8 *)ent + 0xC) = 0.0f;
                 }
             } else {
                 if (!(((Pcr *)*(void **)((u8 *)info + 0x270C))->m3() & 0x10)) {
                     ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
                     if (*(u8 *)((u8 *)ent + 8) != 0) {
                         *(u8 *)((u8 *)ent + 8) = 0;
-                        *(f32 *)((u8 *)ent + 0xC) = sZeroScale;
+                        *(f32 *)((u8 *)ent + 0xC) = 0.0f;
                     }
                 }
             }
