@@ -2948,7 +2948,7 @@ extern "C" void fn_802A96E8(s32, s32, s32, s32, s32, void *);
     fn_802A96E8(points, count, color, *(s32 *)((char *)params + 0), *(s32 *)((char *)params + 4), params);
 }
 
-extern "C" u8 *fn_80142D3C(void *, s32);
+extern "C" u8 *getItemRecord(void *, s32);
 extern "C" s32 fn_80142D34(void);
 extern "C" s32 ringBufPeek(RingBuf8013D2C4 *, s32);
 extern "C" void startTimer(void *);
@@ -3016,7 +3016,7 @@ extern "C" void fn_80141574(char *arg0) {
         cfg = lbl_8042FB3C;
         tab = lbl_802F93B0;
         for (i = 0; i < *(s32 *)(self + 0xBC); i++) {
-            e = fn_80142D3C(self, i);
+            e = getItemRecord(self, i);
             f30 = getCurrentGameTime();
             if (*(u8 *)(e + 0x118) != 0 && *(s32 *)(e + 0x11C) != 1) {
                 if (fn_801B306C() <= f31) {
@@ -3919,7 +3919,7 @@ extern "C" s32 fn_80142D34(void) {
 }
 
 /* Returns a pointer to the indexed item record in the table at owner+0xB8. */
-extern "C" u8 *fn_80142D3C(void *owner, s32 index) { return *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE; }
+extern "C" u8 *getItemRecord(void *owner, s32 index) { return *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE; }
 
 #pragma use_lmw_stmw off
 extern "C" void fn_80142D4C(void *arg0)
