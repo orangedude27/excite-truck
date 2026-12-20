@@ -4776,7 +4776,7 @@ void fn_8015471C(s32 context, s32 itemIndex, s32 value) {
 
 /* Runs the coin-record update pass when the bet/race manager (allocated as
  * "betamaster") carries coin_file data, flagged by its +0x8F4 byte. */
-void fn_80154728(void *object) {
+void updateCoinPickups(void *object) {
     struct BetaMaster {
         char pad_0[0x8F4];
         u8 coinEnabled; /* +0x8F4: set when coin_file exists */
