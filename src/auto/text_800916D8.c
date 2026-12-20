@@ -1848,7 +1848,7 @@ extern char lbl_80315260[];
 extern s32 HID_HostGetSDPRecord(void *, void *, u32, void *);
 void bta_hh_start_sdp(void *arg0, void *arg1);
 
-extern void fn_8006CF80();
+extern void btaHhCoOpen();
 
 extern char lbl_8031531C[];
 extern void bta_hh_start_sdp(void *, void *);

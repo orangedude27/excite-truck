@@ -6956,7 +6956,7 @@ void bta_hh_api_disc_act(void *cb, void *p_data) {
     }
 }
 
-extern void fn_8006CF80();
+extern void btaHhCoOpen();
 void bta_hh_open_cmpl_act(void *arg0, void *arg1) {
     u8 local[8];
     u8 *dev = arg0;
@@ -6972,7 +6972,7 @@ void bta_hh_open_cmpl_act(void *arg0, void *arg1) {
     bdAddrCopy(local, dev + 8);
     cb = lbl_803C0D48;
     cb[0x22D]++;
-    fn_8006CF80(dev[0x16], dev[0x13], *(u16 *)(dev + 0xE), dev[0x15]);
+    btaHhCoOpen(dev[0x16], dev[0x13], *(u16 *)(dev + 0xE), dev[0x15]);
     bta_sys_conn_open(0x17, dev[0x15], (s32)(u32)(dev + 8));
     if (dev[0x1B] != 0) {
         status = HID_HostWriteDev(handle, 7, dev[0x1B], 0, 0, 0);
@@ -29472,7 +29472,7 @@ void wudAppCallback(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, 
 }
 #pragma pop
 /* BTA HID-host call-out for an opened connection: emit the "bta_hh_co_open()" debug trace (DBPrintf is a no-op stub in this build). Called by bta_hh_open_cmpl_act. */
-void fn_8006CF80(void) {
+void btaHhCoOpen(void) {
     debugPrint(lbl_803140E8);
 }
 

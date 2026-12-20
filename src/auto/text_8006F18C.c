@@ -2023,7 +2023,7 @@ extern s32 HID_HostGetSDPRecord(void *, void *, u32, void *);
 extern void bta_hh_start_sdp(void *arg0, void *arg1);
 
 
-extern void fn_8006CF80();
+extern void btaHhCoOpen();
 
 extern char lbl_8031531C[];
 extern void bta_hh_start_sdp(void *, void *);
@@ -4443,7 +4443,7 @@ extern u8 WUDGetLinkNumber(void);
 extern void wudAppCallback(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, u32 appId);
 
 #pragma pop
-extern void fn_8006CF80(void);
+extern void btaHhCoOpen(void);
 
 
 extern char lbl_803140FC[];
