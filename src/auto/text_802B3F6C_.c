@@ -34,7 +34,7 @@ extern float lbl_802FAAD0[];
 extern int gSkagList[];
 extern int fn_802B475C(void *);
 extern void *fn_802B47A0(void *, int *, void *, int, int **);
-extern int fn_802B4BC0(int, int, int);
+extern int getSkagCellAddress(int, int, int);
 extern void *findSkagbagRadItem(void *);
 #define GRID (*(int **)gSkagList)
 typedef int (*VFn)(void *, void *);
@@ -61,7 +61,7 @@ typedef struct SkagList_802B4BDC {
 /* Read through volatile: the game reloads the list pointer on every test. */
 #define SKAG_LIST (*(SkagList_802B4BDC * volatile *)gSkagList)
 
-/* One cell of a skagbag lookup table: what is at a (x, y) point (fn_802B4BC0
+/* One cell of a skagbag lookup table: what is at a (x, y) point (getSkagCellAddress
  * indexes them) and how many records it holds (getSkagbagCellItem checks it). */
 typedef struct SkagCell_802B4BDC {
     int object;    /* +0x00 void *object */
@@ -188,30 +188,55 @@ done:
 }
 
 #pragma push
+#pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma inline_depth(0)
 #pragma dont_inline on
-void fn_802B40F8(void)
+extern "C" void fn_802B40F8(void)
 {
-  int __repair_literal;
-  int __repair_result___repair_literal;
-  int __repair_phase___repair_literal;
+  class ValNode {
+  public:
+    virtual void *getSection(const char *);
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual int getInt(const void *);
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void f13();
+    virtual void f14();
+    virtual void f15();
+    virtual void f16();
+    virtual void f17();
+    virtual void f18();
+    virtual void f19();
+    virtual void f20();
+    virtual void f21();
+    virtual void *getItem(int);
+  };
   float st[2];
   unsigned short sel[4];
   float d[2];
   int sp20[4];
   int *sp30[4];
+  char *cb = lbl_8034A408;
   float *tab = lbl_802FAAD0;
   void *obj;
+  void *list;
   int *grid;
   void *sub;
   int i;
   int k;
   int a;
-  void *list;
+  int b;
   float f29;
-  unsigned short s;
-  char *cb = lbl_8034A408;
   float f30;
   float f31;
   float f28;
@@ -220,44 +245,42 @@ void fn_802B40F8(void)
   int sz;
   void *m;
   char *rec;
-  int c2;
   int tries;
-  int hit;
+  unsigned short s;
+
   obj = getQuietValueFile(cb + 0x4C);
-  list = (void *) VT(obj, 2)(obj, cb + 0x58);
+  list = ((ValNode *)obj)->getSection(cb + 0x58);
   if (list != NULL)
   {
-    int __repair_phase_k;
-    __repair_result___repair_literal = VT(list, 7)(list, cb + 0x68);
-    grid = (int *) operatorNew(0x10, cb + 0x78);
+    int count = ((ValNode *)list)->getInt(cb + 0x68);
+    grid = (int *)operatorNew(0x10, cb + 0x78);
     if (grid != NULL)
     {
-      void *p = operatorNewArray(__repair_result___repair_literal * 4, lbl_8055CE08);
-      grid[0] = (int) p;
-      grid[2] = __repair_result___repair_literal;
+      void *p = operatorNewArray(count * 4, lbl_8055CE08);
+      grid[0] = (int)p;
+      grid[2] = count;
       grid[1] = 0;
-      grid[3] = (int) p;
+      grid[3] = (int)p;
     }
     GRID = grid;
     sub = findSkagbagRadItem(list);
-    f31 = lbl_80564C44;
-    f30 = lbl_80564C40;
-    f28 = lbl_80564C48;
     f29 = lbl_80564C30;
+    f30 = lbl_80564C40;
+    f31 = lbl_80564C44;
+    f28 = lbl_80564C48;
+    float (*tab2)[2] = (float (*)[2])(tab + 8);
     for (i = 0; i < GRID[2]; i++)
     {
-      blk = (int *) operatorNew(0x10, cb + 0x88);
+      blk = (int *)operatorNew(0x10, cb + 0x88);
       if (blk != NULL)
       {
-        int w;
-        int h;
-        int cnt;
-        w = VT(sub, 7)(sub, cb + 0x98);
-        h = VT(sub, 7)(sub, cb + 0xA4);
-        __repair_phase___repair_literal = 2;
-        cnt = randomIntInRange(0, ((w * 2) - w) / 10, (((h * __repair_phase___repair_literal) - h) / 10) + 1);
-        operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
-        blk[0] = (int) constructNewArray(fn_802B4BD8, 0, 0x24, cnt);
+        int w = ((ValNode *)sub)->getInt(cb + 0x98);
+        w = ((w * 2) - w) / 10;
+        int h = ((ValNode *)sub)->getInt(cb + 0xA4);
+        int maxCnt = (((h * 2) - h) / 10) + 1;
+        int cnt = randomIntInRange(0, w, maxCnt);
+        void *mem = operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
+        blk[0] = (int)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(mem, fn_802B4BD8, 0, 0x24, cnt);
         blk[2] = cnt;
         blk[1] = 0;
         blk[3] = blk[0];
@@ -265,146 +288,135 @@ void fn_802B40F8(void)
         {
           for (k = 0; k < blk[2]; k++)
           {
-            rec = ((char *) blk[0]) + (blk[1] * 0x24);
+            rec = ((char *)blk[0]) + (blk[1] * 0x24);
             blk[1]++;
             tries = 0;
-            do
+            while (tries++ < 500)
             {
               int j;
-              *((float *) rec) = randFloatInRange(0, lbl_80564C44, lbl_80564C30);
-              *((float *) (rec + 4)) = randFloatInRange(0, lbl_80564C44, lbl_80564C30);
-              hit = 0;
-              for (j = 0; (!hit) && (j < (blk[1] - 1)); j++)
+              bool hit;
+              *((float *)rec) = randFloatInRange(0, lbl_80564C44, lbl_80564C30);
+              *((float *)(rec + 4)) = randFloatInRange(0, lbl_80564C44, lbl_80564C30);
+              hit = false;
+              for (j = 0; !hit && (j < (blk[1] - 1)); j++)
               {
-                float dx;
-                float dy;
-                dy = (*((float *) ((((char *) blk[0]) + (j * 0x24)) + 4))) - (*((float *) (rec + 4)));
-                dx = (*((float *) (((char *) blk[0]) + (j * 0x24)))) - (*((float *) rec));
+                float dy = (*((float *)((((char *)blk[0]) + (k * 0x24)) + 4))) - (*((float *)(rec + 4)));
+                float dx = (*((float *)(((char *)blk[0]) + (k * 0x24)))) - (*((float *)rec));
                 d[0] = dx;
                 d[1] = dy;
                 hit = ((dx * dx) + (dy * dy)) > f28;
               }
-
+              if (!hit)
+                break;
             }
-            while (hit && ((tries++) < 500));
-            *((short *) (rec + 8)) = ((short (*)(void)) fn_802B4004)();
+            *((short *)(rec + 8)) = ((short (*)(void))fn_802B4004)();
             memset(rec + 0xC, 0, 0x18);
           }
-
         }
         {
           float f4 = f29 * f30;
           for (k = 0; k < blk[1]; k++)
           {
             unsigned short code = 0;
-            float u;
-            float v;
-            float ax;
-            char *t = ((char *) blk[0]) + (k * 0x24);
-            float *mx;
-            int c1;
-            ax = (*((float *) t)) - f4;
-            c1 = (ax + ((*((float *) (t + 4))) - f4)) > f31;
-            c2 = ((-ax) + ((*((float *) (t + 4))) - f4)) > f31;
+            char *t = ((char *)blk[0]) + (k * 0x24);
+            float ax = (*((float *)t)) - f4;
+            float ay = (*((float *)(t + 4))) - f4;
+            bool c1 = (ax + ay) > f31;
+            bool c2 = ((-ax) + ay) > f31;
             if (c1)
-            {
               code |= 1;
-            }
             if (c2)
-            {
               code |= 2;
-            }
             sel[0] = lbl_80564C38;
+            sel[1] = lbl_80564C3A;
             sel[2] = lbl_80564C3C;
             sel[3] = lbl_80564C3E;
-            sel[1] = lbl_80564C3A & 0xFF;
             s = sel[code];
-            *((unsigned short *) (t + 0xA)) = s;
-            u = ((*((float *) t)) - f4) / f29;
-            v = ((*((float *) (t + 4))) - f4) / f29;
-            st[0] = u;
+            *((unsigned short *)(t + 0xA)) = s;
+            float v = ((*((float *)(t + 4))) - f4) / f29;
+            float u = ((*((float *)t)) - f4) / f29;
             st[1] = v;
-            *((float *) t) = ((tab + 8)[s * 2] * u) + ((tab + 8)[(s * 2) + 1] * v);
-            *((float *) (t + 4)) = ((tab + 8)[((s + 1) & 3) * 2] * u) + ((tab + 8)[(((s + 1) & 3) * 2) + 1] * v);
+            st[0] = u;
+            float nx = (tab2[s][0] * u) + (tab2[s][1] * v);
+            float ny = (tab2[(s + 1) & 3][0] * u) + (tab2[(s + 1) & 3][1] * v);
+            *((float *)t) = nx;
+            *((float *)(t + 4)) = ny;
           }
-
         }
       }
       {
         int c = GRID[1];
-        int *arr = (int *) GRID[0];
+        int *arr = (int *)GRID[0];
         GRID[1] = c + 1;
-        arr[c] = (int) blk;
+        arr[c] = (int)blk;
       }
     }
 
-    arr2 = (int *) operatorNew(0x2004, cb + 0xB0);
+    arr2 = (int *)operatorNew(0x2004, cb + 0xB0);
     if (arr2 != NULL)
     {
       void *g = GRID;
       for (a = 0; a < 0x20; a++)
       {
-        for (__repair_literal = 0; __repair_literal < 0x20; __repair_literal++)
+        for (b = 0; b < 0x20; b++)
         {
-          int *e = (int *) ((((char *) arr2) + (((a & 0xFFFFu) * 8) & 0xF8)) + ((((short) __repair_literal) << 8) & 0x1F00));
-          ((int *) ((((char *) arr2) + (((a & 0xFFFFu) * 8) & 0xF8)) + ((((short) __repair_literal) << 8) & 0x1F00)))[0] = fn_802B475C(g);
-          ((int *) ((((char *) arr2) + (((a & 0xFFFFu) * 8) & 0xF8)) + ((((short) __repair_literal) << 8) & 0x1F00)))[1] = 0;
+          int *e = (int *)((((char *)arr2) + (((a & 0xFFFFu) * 8) & 0xF8)) + ((((short)b) << 8) & 0x1F00));
+          e[0] = fn_802B475C(g);
+          e[1] = 0;
         }
-
       }
-
-      *(((char *) arr2) + 0x2000) = 0;
+      *(((char *)arr2) + 0x2000) = 0;
     }
-    gSkagbagTables[1] = (int) arr2;
-    __repair_phase_k = 0;
-    while ((m = (void *) VT(list, 24)(list, (void *) __repair_phase_k)) != NULL)
+    gSkagbagTables[1] = (int)arr2;
+    k = 0;
+    while ((m = ((ValNode *)list)->getItem(k)) != NULL)
     {
       if (isSkagbagItem(m) != 0)
       {
-        sz = VT(m, 7)(m, &sRadName);
-        if (((((double) sz) > (0 - 1)) && (((unsigned) sz) < 0x80)) && (sz != 1))
+        sz = ((ValNode *)m)->getInt(&sRadName);
+        if (sz >= 0 && (unsigned int)sz < 0x80 && sz != 1)
         {
-          int *t = (int *) operatorNew(0x2004, cb - (-0xBC));
+          int *t = (int *)operatorNew(0x2004, cb + 0xBC);
           if (t != NULL)
           {
-            char base = gSkagbagTables[sz / 2];
+            int base = gSkagbagTables[sz / 2];
             int x;
+            int y;
             memset(t, 0, 0x2000);
             for (x = 0; x < 0x20; x += sz)
             {
-              for (__repair_phase___repair_literal = 0; __repair_phase___repair_literal < 0x20; __repair_phase___repair_literal = __repair_phase___repair_literal + sz)
+              for (y = 0; y < 0x20; y += sz)
               {
                 void *res;
-                for (__repair_literal = 0; __repair_literal < 4; __repair_literal++)
+                int *ox = (int *)tab;
+                int *oy = (int *)tab + 4;
+                for (b = 0; b < 4; b++)
                 {
-                  int *c = (int *) fn_802B4BC0(base, (short) (x + ((sz * ((int *) tab)[__repair_literal]) / 2)), (short) (__repair_phase___repair_literal + ((sz * ((int *) tab)[__repair_literal + 4]) / 2)));
-                  sp20[__repair_literal] = c[0];
-                  sp30[__repair_literal] = c + 1;
+                  int *c = (int *)getSkagCellAddress(base, (short)(x + ((sz * ox[b]) / 2)), (short)(y + ((sz * oy[b]) / 2)));
+                  sp20[b] = c[0];
+                  sp30[b] = c + 1;
                 }
-
                 res = operatorNew(0x10, cb + 0xC8);
                 if (res != NULL)
                 {
                   res = fn_802B47A0(res, sp20, m, sz, sp30);
                 }
-                *((int *) fn_802B4BC0((int) t, (short) x, (short) __repair_phase___repair_literal)) = (int) res;
-                ((int *) fn_802B4BC0((int) t, (short) x, (short) __repair_phase___repair_literal))[1] = 0;
+                *((int *)getSkagCellAddress((int)t, (short)x, (short)y)) = (int)res;
+                ((int *)getSkagCellAddress((int)t, (short)x, (short)y))[1] = 0;
               }
-
             }
-
-            *(((char *) t) + 0x2000) = 1;
+            *(((char *)t) + 0x2000) = 1;
           }
-          gSkagbagTables[sz] = (int) t;
+          gSkagbagTables[sz] = (int)t;
         }
       }
-      __repair_phase_k++;
+      k++;
     }
-
   }
   releaseValueFile(obj);
-  skagTableSelectionFilter = (void *) (-1);
+  skagTableSelectionFilter = (void *)(-1);
 }
+#pragma cplusplus reset
 #pragma pop
 int randomIntInRange(int, int, int);
 #pragma push
@@ -555,7 +567,7 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   return arg0;
 }
 #pragma pop
-int fn_802B4BC0(int base, int x, int y) {
+int getSkagCellAddress(int base, int x, int y) {
     /* Address of the cell at grid coordinates (x, y) in a 32x32 lookup table of 8-byte cells. */
     return base + (((x & 0x1F) + ((y << 5) & 0x3E0)) << 3);
 }
