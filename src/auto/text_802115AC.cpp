@@ -2923,7 +2923,7 @@ public:
     widget->vf19();
 }
 
-extern "C" void forwardWidgetHook0x18(void *wrapper) {
+/* Widget-wrapper forwarder: calls the wrapped widget's vtable slot 0x18 hook (vf4). */ extern "C" void forwardWidgetHook0x18(void *wrapper) {
     /* Forward vf4 (vtable slot 0x18) to the widget held at +0x244 of the wrapper. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf4();
