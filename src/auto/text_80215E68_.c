@@ -47,7 +47,7 @@ extern s32 fn_802E97B4(void);
 extern void renderUiFrame(void);
 /* Vtable for the 0x18-byte objects in the 16-element pool at base+0x200:
  * deletePooledUiObjectWhenDeleting (delete) and the fn_80215Cxx methods. */
-extern char lbl_8033D690[];
+extern char sPooledUiRectVtable[];
 
 /* One such 0x18-byte pooled object: +0x00 is the vtable pointer, +0x14 a cleared state word. */
 typedef struct {
@@ -101,7 +101,7 @@ extern s32 fn_80128668(void);
 #pragma scheduling invalid_target
 void fn_80215F04(VtblObject *obj) {
     /* Pool element constructor: install the vtable pointer and clear the state word. */
-    obj->vtable = lbl_8033D690;
+    obj->vtable = sPooledUiRectVtable;
     obj->state = 0;
 }
 #pragma scheduling on
