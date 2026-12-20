@@ -112,7 +112,7 @@ extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
     return r;
 }
 #pragma pop
-unsigned char* fn_801317F0(void* valueNode) {
+unsigned char* valueNodeGetString(void* valueNode) {
     /* Value-file lookup: return the string held at +0x04 of a value node; when it
      * begins with a '$' reference marker, skip that 6-byte prefix. */
     unsigned char* text = *(unsigned char**)((char*)valueNode + 4);
@@ -222,9 +222,9 @@ void *fn_80131960(void *arg0, void *arg1)
   u8 t;
   u32 v4;
   u32 v8;
+  u32 off;
   s32 i;
   u8 *new_var2;
-  u32 off;
   u8 one = 1;
   t8 = obj[0x10];
   t10 = obj[0x11];
@@ -266,8 +266,7 @@ void *fn_80131960(void *arg0, void *arg1)
   {
     *((u32 *) (new_var2 + 8)) = v8 + ((u32) base);
   }
-  off = 0;
-  for (i = 0; i < (*((s32 *) (new_var2 + 0xC))); i++, off += 8)
+  for (i = 0, off = 0; i < (*((s32 *) (new_var2 + 0xC))); off += 8, i++)
   {
     u8 *entry = (u8 *) ((*((u32 *) (new_var2 + 0x10))) + off);
     t = entry[0];
