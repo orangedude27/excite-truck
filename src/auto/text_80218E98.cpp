@@ -6826,7 +6826,7 @@ extern "C" s32 fn_802237E8(void *list) {
 }
 
 /* Return the sound id of row `row` from a sound-list's id table at +0x378. */
-extern "C" s32 fn_802237F0(s32 list, s32 row) {
+extern "C" s32 getSoundListRowSoundId(s32 list, s32 row) {
     return *(s32 *)(list + (row << 2) + 0x378);
 }
 
@@ -6874,7 +6874,7 @@ struct MenuSoundList {
     u8 pad_0x235[0x2C8 - 0x235];
     s32 rowCount;                // 0x2C8 rows in the list (fn_802237E8)
     u8 pad_0x2CC[0x378 - 0x2CC];
-    s32 soundIds[1];             // 0x378 sound id of each row (fn_802237F0)
+    s32 soundIds[1];             // 0x378 sound id of each row (getSoundListRowSoundId)
     u8 pad_0x37C[0x41C - 0x37C];
     u8 disabled;                 // 0x41C cursor keys ignored while set (fn_802237D0/clearMenuSoundListInputFlag)
     u8 pad_0x41D[0x420 - 0x41D];
@@ -6895,12 +6895,12 @@ extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {
             if (fadeMode == 2) rowLevel = zeroScalar;
             else rowLevel = highlightFadeSeconds;
             soundMgr = list->soundMgr;
-            UIWindow_ShowGroupImpl(soundMgr, fn_802237F0((s32)list, row), rowLevel);
+            UIWindow_ShowGroupImpl(soundMgr, getSoundListRowSoundId((s32)list, row), rowLevel);
         } else {
             if (fadeMode == 2) rowLevel = zeroScalar;
             else rowLevel = highlightFadeSeconds;
             soundMgr = list->soundMgr;
-            UIWindow_HideGroupImpl(soundMgr, fn_802237F0((s32)list, row), rowLevel);
+            UIWindow_HideGroupImpl(soundMgr, getSoundListRowSoundId((s32)list, row), rowLevel);
         }
         row++;
     }
