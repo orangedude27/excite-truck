@@ -2056,7 +2056,7 @@ extern unsigned char sSampleOverlapFlag;
 }
 
 /* Toggle the debug sound-sample "Music" flag sSampleMusicFlag via its menu callback. */
-void toggleSampleMusic(void) {
+/* Toggle the debug sound-sample "Music" flag sSampleMusicFlag via its menu callback. */ void toggleSampleMusic(void) {
     *(s8*)&sSampleMusicFlag = !sSampleMusicFlag;
 }
 
