@@ -73,7 +73,7 @@ void fn_80273AA4(PoolRecord *record) {
     return recordAddress;
 }
 
-void fn_80273AEC(void) {
+void deleteCameraDefs(void) {
     /* Tear down the array at sCameraDefs: 200 records of 0x60 bytes each, run through the per-element deleting destructor safeDeleteObject17 (MSL runtime array_delete). */
     __array_delete(sCameraDefs, safeDeleteObject17, 0x60, 0xC8);
 }

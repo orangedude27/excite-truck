@@ -12,7 +12,7 @@ extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void __register_global_object(int, void *, void *);
 extern void fn_80273B48(void);
 extern void safeDeleteObject17(void);
-extern void fn_80273AEC(void);
+extern void deleteCameraDefs(void);
 extern void newCameraTypeRecord(void);
 extern void fn_80273AA4(void);
 extern void safeDeleteObject16(void);
@@ -26,7 +26,7 @@ void fn_802739B8(void) {
     gEffectAngleMinRad = lbl_80563FA0;
     gEffectAngleMaxRad = lbl_80563FA4;
     fn_8002F53C(base + 0x70, fn_80273B48, safeDeleteObject17, 0x60, 0xC8);
-    __register_global_object(0, fn_80273AEC, base + 0x64);
+    __register_global_object(0, deleteCameraDefs, base + 0x64);
     fn_8002F53C(base + 0x4B70, newCameraTypeRecord, 0, 0x60, 0x20);
     fn_8002F53C(base + 0x5780, fn_80273AA4, safeDeleteObject16, 0x1C, 0x20);
     __register_global_object(0, destroyCameraSlotTable, base + 0x5770);
