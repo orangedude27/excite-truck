@@ -61,7 +61,7 @@ typedef struct {
     __array_delete(cameraSlotTable, safeDeleteObject16, 0x1C, 0x20);
 }
 #pragma scheduling on
-void fn_80273AA4(PoolRecord *record) {
+void initCameraSlotRecord(PoolRecord *record) {
     /* Per-element constructor: install the callback table and clear the state word. */
     record->callbacks = lbl_80347364;
     record->state = 0;
