@@ -5188,7 +5188,7 @@ void fn_80070984(u32 traceMask, void *format) {
  * only while the BTE board runs in serial-app mode, bte_target_mode ==
  * BTE_MODE_SERIAL_APP (0, the first target mode of bte.h).  The prototype above
  * keeps the two-argument form this TU's cast call sites use. */
-void fn_8007099C(u32 trace_set_mask, void *fmt_str) {
+void bteLogMsg4(u32 trace_set_mask, void *fmt_str) {
 #define bte_target_mode sBteTargetMode
     if (bte_target_mode == 0 /* BTE_MODE_SERIAL_APP */) {
         LogMsg(trace_set_mask, fmt_str);
@@ -7791,7 +7791,7 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
             return i;
         }
         if (5 <= lbl_8055DC80)
-            ((void (*)(u32, void *, u8, u8, u8, u8))fn_8007099C)
+            ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)
                 (0x504, messages + 0x24,
                  *(controls + ((i & 0xFF) << 5) + 0x28),
                  i, *(controls + ((i & 0xFF) << 5) + 0x26),
@@ -7881,7 +7881,7 @@ void bta_hh_trace_dev_db(void) {
     extern u8 lbl_803159E0[];
     extern void bteLogMsg0(u32, void *);
     extern void fn_80070984(u32, void *);
-    extern void fn_8007099C(u32, void *);
+    extern void bteLogMsg4(u32, void *);
     u8 *traceStrings = lbl_803159E0;
     u32 index;
     u8 *deviceEntry;
@@ -7896,7 +7896,7 @@ void bta_hh_trace_dev_db(void) {
         }
         if (lbl_8055DC80 >= 5) {
             deviceEntry = lbl_803C0D48 + ((u8)index << 5);
-            ((void (*)(u32, void *, u16, u8, u8, u8))fn_8007099C)(0x504, traceStrings + 0x244, *(u16 *)(deviceEntry + 0x1E), deviceEntry[0x2C], deviceEntry[0x23], deviceEntry[0x22]);
+            ((void (*)(u32, void *, u16, u8, u8, u8))bteLogMsg4)(0x504, traceStrings + 0x244, *(u16 *)(deviceEntry + 0x1E), deviceEntry[0x2C], deviceEntry[0x23], deviceEntry[0x22]);
         }
         index++;
     } while (index < 0x10);
@@ -9163,7 +9163,7 @@ u8 btmIsDeviceUp(void) {
  * Returns 0 on success, 3 if no resources, 4 if AFH/device mode is unsupported. */
 u8 BTM_SetAfhChannels(u8 first, u8 last) {
     if (btmControlBlock[0x27C0] >= 3) {
-        ((void (*)(u32, void *, u8, u8, u8, u8))fn_8007099C)(
+        ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(
             0xD0002, lbl_803160C0, first, btmControlBlock[0x27BD],
             last, btmControlBlock[0x27BE]);
     }
@@ -9505,7 +9505,7 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
             (*(u8 *)(btmControlBlock + 0x27BE)) = 0xFF;
             (*(u8 *)(btmControlBlock + 0x27BD)) = 0xFF;
             if ((*(u8 *)(btmControlBlock + 0x27C0)) >= 3) {
-                ((void (*)(u32, void *, u8, u8, u8, u8))fn_8007099C)(0xD0002, strings + 0, temp_r27, 0xFF, temp_r29, 0xFF);
+                ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(0xD0002, strings + 0, temp_r27, 0xFF, temp_r29, 0xFF);
             }
             flags = *(u8 *)(btmControlBlock + 0x645);
             if (((flags & 8) || (*(u8 *)(btmControlBlock + 0x644) & 0x10) || (flags & 0x10)) && (((*(u8 *)(btmControlBlock + 0x27BD)) != temp_r27) || ((*(u8 *)(btmControlBlock + 0x27BE)) != temp_r29)) && btsnd_hcic_set_afh_channels(temp_r27, temp_r29)) {
@@ -10245,7 +10245,7 @@ tBTM_STATUS BTM_StartInquiry(tBTM_INQ_PARMS *params, tBTM_INQ_RESULTS_CB *result
     s32 mode, filter;
     u8 status;
     if (state[0x27C0] >= 3)
-        ((void (*)(u32, void *, u8, u8, u8, u8))fn_8007099C)(0xD0002, lbl_803163EC, p[0], p[1], p[2], p[3]);
+        ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(0xD0002, lbl_803163EC, p[0], p[1], p[2], p[3]);
     if (state[0x1848] != 0 || state[0x1844] != 0) return 2;
     if (p[0] != 0 && p[0] != 1) return 5;
     if (btmIsDeviceUp() == 0) return 6;
@@ -21967,7 +21967,7 @@ void PORT_ParNegCnf(void *p_mcb, u8 dlci, u16 mtu, u8 cl_type, u8 k) {
     u8 *port_cb;
     p_port = port_find_mcb_dlci_port(p_mcb, dlci);
     if (lbl_803C4828[0x414] >= 4)
-        ((void (*)(u32, void *, u8, u16, u8, u8))fn_8007099C)(0x90003, lbl_80319300, dlci, mtu, cl_type, k);
+        ((void (*)(u32, void *, u8, u16, u8, u8))bteLogMsg4)(0x90003, lbl_80319300, dlci, mtu, cl_type, k);
     if (p_port == 0) return;
     port_cb = (u8 *)p_port;
     if (*((u8 *)p_mcb + 0x72) == 0) {
@@ -22186,7 +22186,7 @@ void PORT_ControlInd(void *rfcommMcb, u8 dlci, u8 *params) {
         }
         if (lbl_803C4828[0x414] >= 4) {
             signalState = *((u8 *)portCb + 0x5F);
-            ((void (*)(u32, void *, u8, u8, u8, u8))fn_8007099C)(
+            ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(
                 0x90003, lbl_803193F0,
                 (signalState & 1) ? 1 : 0,
                 (signalState & 2) ? 1 : 0,
@@ -25556,7 +25556,7 @@ BOOLEAN SDP_InitDiscoveryDb(tSDP_DISCOVERY_DB *p_db, UINT32 len, UINT16 num_uuid
         /* SDP_TRACE_ERROR4("... Illegal param: p_db 0x%x, len %d, num_uuid %d, num_attr %d",
          *                  p_db, len, num_uuid, num_attr) */
         if (sdp_cb_trace_level >= BT_TRACE_LEVEL_ERROR) {
-            ((void (*)(u32, void *, void *, u32, u16, u16))fn_8007099C)(
+            ((void (*)(u32, void *, void *, u32, u16, u16))bteLogMsg4)(
                 TRACE_LAYER_SDP | TRACE_TYPE_ERROR, lbl_80319F40, p_db, len, num_uuid, num_attr);
         }
         return FALSE;
