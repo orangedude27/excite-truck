@@ -56,7 +56,7 @@ void installBaseVtable(void **object) {
 }
 
 /* Dot product of two 3D vectors: (ax,ay,az) . (bx,by,bz). */
-float dotProduct3(float ax, float bx, float ay, float by, float az, float bz) {
+/* Dot product of two 3D vectors: ax*bx + ay*by + az*bz (terms summed in this order to match the original schedule). */ float dotProduct3(float ax, float bx, float ay, float by, float az, float bz) {
     return (az * bz) + ((ax * bx) + (ay * by));
 }
 
