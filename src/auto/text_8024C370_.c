@@ -626,7 +626,7 @@ int fn_8024CEF0(void) {
         return 1;
     return ((int (*)(void *, void *, int))showConfirmBox)(lbl_80343FF0 + 0, lbl_80343FC4 + 0, 0);
 }
-int pickNewProfileSlot(int *selectedSlot) {
+/* "New profile" action: run the slot-select dialog with the overwrite prompt (fn_8024CEF0) and store the chosen slot in *selectedSlot (0 = cancelled). */ int pickNewProfileSlot(int *selectedSlot) {
     /* "New profile" action of the player-select menu: run the slot-select
      * dialog with the overwrite-confirmation prompt (fn_8024CEF0, "Do you
      * really want overwrite this profile?") and store the chosen slot in
@@ -984,7 +984,7 @@ void fn_8024D810(void *arg0)
   cy = y - (dy * ((float) (row0 + 1)));
   e = lbl_80563950;
   drawSolidRect((void *) 0xFFAF7F00, cx, cy, cx + dx, (0, cy - e), lbl_80563940);
-  drawSolidRect((void *) 0xFFAF7F00, cx, cy, cx + dx, e + (cy - dy), lbl_80563940);
+  drawSolidRect((void *) 0xFFAF7F00, cx, cy - dy, cx + dx, e + (cy - dy), lbl_80563940);
   drawSolidRect((void *) 0xFFAF7F00, cx, cy, cx + e, cy - dy, lbl_80563940);
   drawSolidRect((void *) 0xFFAF7F00, cx + dx, cy, (cx + dx) - e, cy - dy, lbl_80563940);
   y -= dy * lbl_80563954;
