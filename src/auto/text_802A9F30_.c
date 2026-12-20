@@ -107,7 +107,8 @@ s32 fn_802A9F30(void *arg0)
 
 s32 activateTrailEventHandler(s32 *args) {
     extern int gCarEffectEntries;
-    /* Mark the trail-state record for entry args[0] active (byte 0xDC). */
+    /* Event handler (id 0x10, 4 payload bytes): mark the trail-state record of
+       car-effect entry args[0] active (byte 0xDC of its 0x108-byte entry). */
     ((UnkAA9D4 *)(gCarEffectEntries + (*args * 0x108)))->active = 1;
     return 4;
 }
