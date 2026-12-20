@@ -5625,7 +5625,7 @@ void bdAddrCopy(void *dst_addr, const void *src_addr) {
 
 /* Register a BTA system connection callback in the system control block's
  * prm_cb slot (offset 0x80), e.g. bta_dm_rm_cback for role management. */
-void fn_80071078(s32 callback) { *(s32 *)(sBtaSys + 0x80) = callback; }
+void setBtaSystemCallback(s32 callback) { *(s32 *)(sBtaSys + 0x80) = callback; }
 
 /* Register the BTA DM compression callback in slot +0x88 of the system control block. */
 void fn_80071088(s32 callback) { *(s32 *)(sBtaSys + 0x88) = callback; }
@@ -11935,7 +11935,7 @@ void bta_dm_enable(void *arg0) {
     ((void (*)(u16))btmSetDefaultLinkPolicy)(*(u16 *)(lbl_802EE8F0 + 4));
     setAclChangeCallback((s32)bta_dm_acl_change_cback);
     btmReadLocalDeviceAddr((void (*)(void *, void *))btaDmLocalAddrCallback);
-    fn_80071078((s32)bta_dm_rm_cback);
+    setBtaSystemCallback((s32)bta_dm_rm_cback);
     fn_80071088((s32)bta_dm_compress_cback);
     fn_8007403C();
     memset(lbl_803C0B68, 0, 0x2D);
