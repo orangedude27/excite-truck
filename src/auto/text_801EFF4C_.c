@@ -1121,7 +1121,7 @@ int getWheelEntry(int carId, int wheelId) {
 }
 #pragma pop
 /* Slot index into gWheelEntryTable (4 wheels per car): wheelId + carId * 4. */
-int wheelSlotOffset(int wheelId, int carId) {
+/* Slot index into the wheel entry table (4 wheels per car): wheelId * 4 + carId. */ int wheelSlotOffset(int wheelId, int carId) {
     return carId + wheelId * 4;
 }
 
