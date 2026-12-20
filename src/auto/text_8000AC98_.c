@@ -192,7 +192,7 @@ void fn_8000AEC4(void) {
 #pragma pop
 extern int fn_80204024(void);
 extern int beginRaceScene(void *);
-extern void fn_801E8818(void (*)(void), void *);
+extern void setShutdownHook(void (*)(void), void *);
 extern void WaitForNamedResource(void *);
 extern void fn_8000AB44(void), loadUiFont(void), initStatManagerAtStartup(void);
 extern void setupUiResources(void), loadSplitScreenCarTexture(void), startupGameManagers(void);
@@ -228,7 +228,7 @@ void fn_8000AF1C(void *arg0)
   beginRaceScene(arg0);
   callback = fn_8000AEC4;
   startupMessage = config + 0x21C;
-  fn_801E8818(callback, startupMessage);
+  setShutdownHook(callback, startupMessage);
   WaitForNamedResource(config + 0x228);
   fn_8000AB44();
   loadUiFont();
