@@ -140,7 +140,7 @@ void endOverlayTextPass(void) {
 }
 
 typedef int (*DrawCenteredTextFn)(int, int, int, int, int);
-void drawOverlayTextUp3(int x, int y, int text, int color) {
+/* Draw overlay text centered at (x, y) shifted up 3 pixels (drawTextCentered, fixed color id 9). */ void drawOverlayTextUp3(int x, int y, int text, int color) {
     /* Draw text centered at (x, y) shifted up 3 pixels; drawTextCentered does the rendering. */
     ((DrawCenteredTextFn)drawTextCentered)(x, y - 3, text, color, 9);
 }
