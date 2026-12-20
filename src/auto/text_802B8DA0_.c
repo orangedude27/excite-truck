@@ -1346,7 +1346,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern int callWithCallback(void *, char *);
     extern int stricmp(const char *,const char *);
     extern void fn_801602B0(void *);
-    extern void fn_8016029C(void *, void *);
+    extern void copyXZComponents(void *, void *);
     extern void normalizeVector2(void *);
     extern void scaleVector2(void *, void *, float);
     extern void intVec3Copy(void *, void *);
@@ -1377,7 +1377,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     scaleVector2(d,&value,scale);
     intVec3Copy(h,DrawList_getGlobalDrawDirection());
     fn_801602B0(e);
-    fn_8016029C(e,h);
+    copyXZComponents(e,h);
     normalizeVector2(e);
     scaleVector2(b,e,d[1]);
     scaleVector2(c,e,d[0]);
@@ -1390,7 +1390,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
         float diff = getGroundHeightAndNormal(j,f[0],f[1]);
         if (diff != lbl_80564CD8) {
             fn_801602B0(g);
-            fn_8016029C(g,j);
+            copyXZComponents(g,j);
             scaleVector2(b,b,remapRange(lbl_80564CE0,lbl_80564CE4,lbl_80564CE8,lbl_80564CCC,dotVec2(g,e)));
         }
     }
@@ -1542,7 +1542,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     extern int callWithCallback(void *, char *);
     extern void fn_801602B0(void *);
     extern void normalizeVector2(void *);
-    extern void fn_8016029C(void *, void *);
+    extern void copyXZComponents(void *, void *);
     extern void scaleVector2(void *, void *, float);
     extern void addScaledVec2(void *, void *, void *, float);
     extern void copyWordPair(void *, void *);
@@ -1562,11 +1562,11 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     TreeShadowListPool *pool = (TreeShadowListPool *)gTreeShadowListPool;
     result = (char *)pool->items + pool->usedCount++ * 0x44;
     fn_801602B0(a); fn_801602B0(b); fn_801602B0(c);
-    fn_8016029C(b, arg1 + 0x18);
+    copyXZComponents(b, arg1 + 0x18);
     normalizeVector2(b);
-    fn_8016029C(c, arg1);
+    copyXZComponents(c, arg1);
     normalizeVector2(c);
-    fn_8016029C(a, arg1 + 0x24);
+    copyXZComponents(a, arg1 + 0x24);
     value.bits = ((Object *)arg0)->value(&lbl_8055CF10);
     copyWordPair(e, &value);
     scaleVector2(b, b, e[1]);

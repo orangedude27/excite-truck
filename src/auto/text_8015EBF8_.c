@@ -895,7 +895,7 @@ extern int absInt(int);
 extern void fn_80160278(void);
 extern void fn_8016027C(void *, float, float);
 extern void copyWordPair(void *, void *);
-extern f32 fn_8016029C(f32 *, f32 *);
+extern f32 copyXZComponents(f32 *, f32 *);
 extern void fn_801602B0(void);
 extern s32 fn_801602B4(s32);
 extern s32 fn_801602BC(s32 *, s32);
@@ -956,7 +956,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             getRegisteredObject();
             t27 = ((int (*)(void))fn_801602B4)() + 0x24;
             ((void (*)(void *))fn_801602B0)(sp10);
-            fn_8016029C(sp10, (f32 *)&sp10[t27]);
+            copyXZComponents(sp10, (f32 *)&sp10[t27]);
             sp30[0] = 0; sp30[1] = 0; sp30[2] = 0;
             *(f32 *)&sp30[3] = 0.0f;
             copyWordPair(&sp30[1], sp10);
@@ -1091,7 +1091,7 @@ void fn_8016027C(void *vec, f32 x, f32 y) {
     *(struct Pair *)dest = *(struct Pair *)source;
 }
 
-f32 fn_8016029C(f32 *out, f32 *vec) {
+f32 copyXZComponents(f32 *out, f32 *vec) {
     /* Copy a 3D vector's X and Z components (elements 0 and 2) into a 2D vector, returning X. */
     f32 x = vec[0];
     f32 z = vec[2];
