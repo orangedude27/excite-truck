@@ -18,25 +18,27 @@ struct Root_802114F4 {
     struct Object_802114F4 reg2;
     struct Object_802114F4 obj2;
 };
+#pragma push
+#pragma scheduling 603
 void fn_802114F4(void) {
+    struct Root_802114F4 *root = (struct Root_802114F4 *)lbl_80489C88;
     struct Object_802114F4 *obj;
-    volatile unsigned int *words = (volatile unsigned int *)lbl_80489C88;
-    unsigned char *base = lbl_80489C88;
     fn_8000D838(lbl_8055EEB0);
-    words[0] = 0;
-    words[1] = 123;
-    words[2] = 0;
-    words[3] = 0;
-    words[4] = 0;
+    root->a = 0;
+    root->c = 0;
+    root->b = 123;
+    root->d = 0;
+    root->e = 0;
     lbl_8055EEB8 = 0x7f000000;
-    obj = (void *)(base + 0x6424);
-    *(void **)(base + 0x6424) = (char *)obj + 0xc;
+    obj = &root->obj1;
+    root->obj1.next = (char *)obj + 0xc;
     obj->size = 0x80;
     obj->zero = 0;
-    __register_global_object((void *)obj, destroyRegisteredObject, base + 0x6418);
-    obj = (void *)(base + 0x663c);
-    *(void **)(base + 0x663c) = (char *)obj + 0xc;
+    __register_global_object(obj, destroyRegisteredObject, &root->reg1);
+    obj = &root->obj2;
+    root->obj2.next = (char *)obj + 0xc;
     obj->size = 0x80;
     obj->zero = 0;
-    __register_global_object((void *)obj, destroyUiGlobalObject, base + 0x6630);
+    __register_global_object(obj, destroyUiGlobalObject, &root->reg2);
 }
+#pragma pop
