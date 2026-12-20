@@ -2336,7 +2336,7 @@ s32 getGlyphRecordWord1(s32 index) {
 
 /* Return the third word (offset +8) of the 12-byte attribute record for
  * `index` in the lbl_802FC2A8 lookup table. */
-s32 getGlyphRecordWord2(s32 index) {
+/* Word 2 (offset +8) of the 12-byte glyph record `index` in lbl_802FC2A8. */ s32 getGlyphRecordWord2(s32 index) {
     return lbl_802FC2A8[index * 3 + 2];
 }
 
