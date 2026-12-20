@@ -1485,7 +1485,7 @@ void *__dt__Q34nw4r2ef6EffectFv_802942DC(void *arg0, int arg1) {
 }
 
 /* Clear the nw4r effect's active-record count (field at offset 0x222C) to zero. */
-void fn_8029433C(void *effect) {
+void clearWoodChunkRecordCount(void *effect) {
     *(s32 *)((u8 *)effect + 0x222C) = 0;
 }
 
