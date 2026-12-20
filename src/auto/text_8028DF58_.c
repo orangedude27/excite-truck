@@ -120,7 +120,7 @@ extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028EE28(void *);
-extern void fn_8028ED80(void *);
+extern void resetEmitterListCount(void *);
 extern void regroupEmittersByTexture(int *);
 extern int findNextSharedEmitterTexture(int *, int, int);
 extern void groupEmittersByTexture(int *, int, int);
@@ -230,8 +230,8 @@ void fn_8028E0F0(void) {
     char* base = (char*)&gPrimaryEmitterList;
     fn_8028F5A4();
     fn_8028EE28(base + 0x208);
-    fn_8028ED80(base + 0x104);
-    fn_8028ED80(base);
+    resetEmitterListCount(base + 0x104);
+    resetEmitterListCount(base);
 }
 #pragma pop
 extern void clearEmitterList(void *);
@@ -614,7 +614,7 @@ void clearEmitterList(void *list) {
     ((EfList *)list)->count = 0;
 }
 
-void fn_8028ED80(void *list) {
+void resetEmitterListCount(void *list) {
     /* Empty an effect-emitter list by resetting its item count at +0x100 to zero (see EfList.count). */
     ((EfList *)list)->count = 0;
 }
