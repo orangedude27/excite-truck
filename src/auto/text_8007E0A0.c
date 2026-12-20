@@ -1181,6 +1181,19 @@ extern u8 lbl_8055DC90;
 #include "revolution/BTE/stack/include/sdp_api.h"
 #include "revolution/BTE/stack/include/l2c_api.h"
 #include "revolution/BTE/stack/include/hidd_api.h"
+/* dead out-of-range copies of SDK functions (canonical homes per resolve_addresses);
+ * renamed file-locally so they stop multiply-defining at link */
+#define btu_hcif_send_cmd         btu_hcif_send_cmd_quarantined
+#define rfc_send_buf_uih         rfc_send_buf_uih_quarantined
+#define rfc_validate_fcs         rfc_validate_fcs_quarantined
+#define IUSB_CloseDeviceAsync    IUSB_CloseDeviceAsync_quarantined
+#define __IntrBlkMsgInt          __IntrBlkMsgInt_quarantined
+#define IUSB_ReadIntrMsgAsync    IUSB_ReadIntrMsgAsync_quarantined
+#define IUSB_ReadBlkMsgAsync     IUSB_ReadBlkMsgAsync_quarantined
+#define IUSB_WriteBlkMsgAsync    IUSB_WriteBlkMsgAsync_quarantined
+#define WUDSetSyncSimpleCallback WUDSetSyncSimpleCallback_quarantined
+#define BTM_DeviceReset          BTM_DeviceReset_quarantined
+#define btmReadLocalDeviceAddr   btmReadLocalDeviceAddr_quarantined
 typedef struct hcisu_if {
     void (*init)(u32, u32, u32);
     void (*open)(void *);
