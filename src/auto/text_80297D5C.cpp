@@ -311,7 +311,7 @@ extern "C" void destroyRaceEffects(void) {
 
 /* Add a ring-fire effect to the global set: transform is a pointer to the source
  * orientation matrix, scale controls how many rings the effect emits. */
-extern "C" void* fn_802981EC(unsigned int transform, float scale) {
+extern "C" void* addGlobalRingFire(unsigned int transform, float scale) {
     return (void*)addRingFire(gRingFireEffects, transform, scale);
 }
 
@@ -2153,63 +2153,67 @@ extern "C" void updateDrawListActiveFlag(int, int, float, float, float, float, f
 #pragma processor 750
 extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3, void *arg4, float f, float arg6)
 {
-  struct V3
-  {
-    float x;
-    float y;
-    float z;
-  };
-  V3 *a = (V3 *) arg3;
-  V3 *b = (V3 *) arg4;
-  V3 t;
-  V3 s;
-  V3 r;
-  V3 q;
-  float sp14;
-  float sp10;
-  float spC;
-  float sp8;
-  float neg;
-  float h1;
-  float h2;
-  float px;
-  volatile short pad;
-  float py;
-  float pz;
-  float cz;
-  float cx;
-  float temp;
-  getBackfireTileUV(arg0, arg2, &sp14, &sp10, &spC, &sp8);
-  temp = -f;
-  neg = temp;
-  cx = c[0];
-  cz = c[2];
-  px = cx + (a->x * neg);
-  py = c[1] + (a->y * neg);
-  q.x = px;
-  q.y = py;
-  h1 = lbl_8056460C * f;
-  h2 = lbl_805645D8 * f;
-  pz = cz + (a->z * neg);
-  q.x = px + (((V3 *) arg4)->x * f);
-  q.y = py + (((V3 *) arg4)->y * f);
-  q.z = pz + (b->z * f);
-  r.x = q.x + (a->x * h1);
-  r.y = (0, q.y + (a->y * h1));
-  if (1)
-  {
-    r.z = q.z + (h1 * a->z);
-    s.x = q.x + (b->x * h2);
-    s.y = q.y + (b->y * h2);
-    s.z = q.z + (b->z * h2);
-    t.x = r.x + (b->x * h2);
-    t.y = r.y + (((V3 *) arg4)->y * h2);
-  }
-  t.z = (0, r.z + (((V3 *) arg4)->z * h2));
-  updateDrawListActiveFlag(0xC0FFFFFF, 0, q.x, q.y, q.z, sp14, spC);
-  updateDrawListActiveFlag(0xC0FFFFFF, 0, r.x, r.y, r.z, sp10, spC);
-  updateDrawListActiveFlag(0xC0FFFFFF, 1, s.x, s.y, s.z, (0, sp14), (0, sp8));
-  updateDrawListActiveFlag(0xC0FFFFFF, 1, t.x, t.y, t.z, sp10, (0, sp8));
+    struct V3
+    {
+        float x;
+        float y;
+        float z;
+    };
+    V3 *a = (V3 *)arg3;
+    V3 *b = (V3 *)arg4;
+    V3 t;
+    V3 s;
+    V3 r;
+    V3 q;
+    float sp14;
+    float sp10;
+    float spC;
+    float sp8;
+    float neg;
+    float h1;
+    float h2;
+    float px;
+    volatile short pad;
+    float py;
+    float pz;
+    float cx;
+    float temp;
+    float temp2;
+    float temp3;
+    getBackfireTileUV(arg0, arg2, &sp14, &sp10, &spC, &sp8);
+    temp = -f;
+    neg = temp;
+    cx = c[0];
+    temp = c[2];
+    temp3 = a->x;
+    px = cx + (temp3 * neg);
+    temp2 = a->y;
+    py = c[1] + (temp2 * neg);
+    q.x = px;
+    q.y = py;
+    h1 = lbl_8056460C * f;
+    h2 = lbl_805645D8;
+    h2 *= f;
+    pz = temp + (a->z * neg);
+    q.x = px + (((V3 *)arg4)->x * f);
+    q.y = py + (((V3 *)arg4)->y * f);
+    q.z = pz + (b->z * f);
+    r.x = q.x + (a->x * h1);
+    r.y = (0, q.y + (a->y * h1));
+    if (1)
+    {
+        r.z = q.z + (h1 * a->z);
+        s.x = q.x + (b->x * h2);
+        s.y = q.y + ((&h2)[0] * b->y);
+        s.z = q.z + (b->z * h2);
+        t.x = r.x + (b->x * h2);
+        t.y = r.y + (((V3 *)arg4)->y * h2);
+    }
+    t.z = (0, r.z + (((V3 *)arg4)->z * h2));
+    updateDrawListActiveFlag(0xC0FFFFFF, 0, q.x, q.y, q.z, sp14, spC);
+    updateDrawListActiveFlag(0xC0FFFFFF, 0, r.x, r.y, r.z, sp10, spC);
+    updateDrawListActiveFlag(0xC0FFFFFF, 1, s.x, s.y, s.z, (0, sp14), (0, sp8));
+    updateDrawListActiveFlag(0xC0FFFFFF, 1, t.x, t.y, t.z, sp10, (0, sp8));
 }
 #pragma pop
 
