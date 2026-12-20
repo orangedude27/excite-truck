@@ -46,8 +46,8 @@ typedef struct {
 
 extern void clearWheelEntryTable(int);
 /* Reset callback: reinitialize the record pool, then clear the fixed state buffer. */
-void resetWheelSubsystem(void *alarm) {
-    clearWheelEntryTable(initWheelModPool(alarm));
+/* Reset callback: reinitialize the wheel mod pool (initWheelModPool), then clear the wheel entry table (clearWheelEntryTable); the alarm argument is unused. */ void resetWheelSubsystem(void *unused) {
+    clearWheelEntryTable(initWheelModPool(unused));
 }
 
 /* Shutdown: panic if any wheel-entry slot is still allocated, then free the wheel-mod records. */
