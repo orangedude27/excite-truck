@@ -1493,7 +1493,7 @@ extern void releaseSetMapMarkerHandle(void *);
 extern void deactivateRingSet(void *);
 extern s32 getRingSetEntry(s32 *, s32);
 extern void resetChallengeSetEntry(void *, s32);
-extern void fn_8016E314(void *);
+extern void resetChallengeCountdown(void *);
 extern void resetVoiceState(s32);
 extern void deactivateAllModelEntries(void);
 extern void Abend_Log(const char *, ...);
@@ -1536,7 +1536,7 @@ extern void deactivateRingSet();
     M2C_FIELD(obj, f32 *, 0x58) = 0.0f;
     if (M2C_FIELD(obj, s32 *, 0x6C) < M2C_FIELD(obj, s32 *, 0x68))
         Abend_Log(lbl_80330AA4);
-    fn_8016E314((u8 *) obj + 0x38);
+    resetChallengeCountdown((u8 *) obj + 0x38);
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x68); j++)
         resetChallengeSetEntry((u8 *) obj + 0x30, j);
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x6C); j++)
@@ -1824,7 +1824,7 @@ void resetChallengeSetEntry(void *set, s32 setIndex) {
 }
 
 #pragma dont_inline on
-void fn_8016E314(void *pair) {
+void resetChallengeCountdown(void *pair) {
     /* Copy this two-float pair's second float (+4) into its first (+0). */
     *(f32 *)((u8 *)pair + 0) = *(f32 *)((u8 *)pair + 4);
 }
