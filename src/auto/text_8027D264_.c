@@ -803,13 +803,13 @@ extern char lbl_80347E40[];
 }
 #pragma cplusplus off
 void *getEventContestEntry(int, int);
-void fn_8023BF4C(void *);
+void MSingle_DoEventFromArgs(void *);
 void runContestEvent(int resultBuf, int contestSlot, int param) {
     /* For the contest in contestSlot: take its event context from the slot table
      * entry (+4), scan downward from the event record's entry count (+0x70) for
      * the contest entry whose id matches the slot (found index, -1 if none), then
      * pack context, found index, param and result buffer and run the event
-     * through fn_8023BF4C (MSingle_DoEvent). */
+     * through MSingle_DoEventFromArgs (MSingle_DoEvent). */
     struct EventArgs {
         int contextId;
         int foundIndex;
@@ -836,7 +836,7 @@ test:
     }
     args.param = param;
     args.resultBuf = resultBuf;
-    fn_8023BF4C(&args);
+    MSingle_DoEventFromArgs(&args);
 }
 
 extern void *getCarDef(int arg0);

@@ -377,7 +377,7 @@ check:
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
-void fn_8023BF4C(void *args) {
+void MSingle_DoEventFromArgs(void *args) {
     /* Unpack a debug-command Args block (list, found at +4, arg2 at +8, arg0 at +0xC) and forward it to the command runner. */
     MSingle_DoEvent(*(s32 *)((u8 *)args + 0),
                 *(s32 *)((u8 *)args + 4),

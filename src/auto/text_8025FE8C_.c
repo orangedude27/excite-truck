@@ -151,7 +151,7 @@ extern "C" void setIdentSlotName(const char *, s32);
 extern "C" s32 getInputNibble(void);
 extern "C" void initLeagueEntry(s32, s32);
 extern "C" void *getEventContestEntry(s32, s32);
-extern "C" void fn_8023BF4C(void *);
+extern "C" void MSingle_DoEventFromArgs(void *);
 extern "C" void resetPlayerDriver(s32);
 extern "C" void ClearAchievementBlocksThunk(void);
 extern "C" void *getPlayerSecondaryListSlot(s32);
@@ -251,7 +251,7 @@ closeWidgets:
         }
         st[2] = parameter;
         *(void **)&st[3] = buf;
-        fn_8023BF4C(st);
+        MSingle_DoEventFromArgs(st);
     }
     resetPlayerDriver(0);
     ClearAchievementBlocksThunk();
