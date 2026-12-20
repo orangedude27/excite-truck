@@ -982,7 +982,7 @@ void fn_80247A0C(void) {
 }
 #pragma pop
 // Caches the active UI window's current-menu index into the global menu-index state.
-void fn_80247AAC(void) {
+void cacheWindowMenuIndex(void) {
     cachedWindowMenuIndex = (s32) (void*)getActiveWindowMenuIndex();
 }
 
@@ -990,7 +990,7 @@ extern s32 lbl_802FA404[5];
 extern s32 lbl_8055BAC0, lbl_8055BABC, lbl_8055B860;
 extern char lbl_80343544[], lbl_80343550[];
 extern void fn_80247A0C(void);
-extern void fn_80247AAC(void);
+extern void cacheWindowMenuIndex(void);
 extern s32 lbl_802FA404[5];
 #pragma push
 #pragma scheduling on
@@ -1025,7 +1025,7 @@ void fn_80247AD0(void) {
 
     menu.entries[1].type = 8;
     menu.entries[1].label = &lbl_8055BABC;
-    menu.entries[1].value = (void *)fn_80247AAC;
+    menu.entries[1].value = (void *)cacheWindowMenuIndex;
     menu.entries[1].flags = 1;
     menu.entries[1].id = 0;
 
