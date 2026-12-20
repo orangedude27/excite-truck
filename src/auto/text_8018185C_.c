@@ -543,7 +543,7 @@ extern void carStateFadeColors(int, float);
     destroyVehiclePools();
 }
 
-void createCarelemgrPair(void* alarm) {
+/* Create a carelmgr and a second one from its result (two allocations with vtables installed). */ void createCarelemgrPair(void* alarm) {
     /* Alarm callback: allocate the two "carelmgr" objects and install their vtables. */
     createCarelemgrSecond(createCarelmgr(alarm));
 }
