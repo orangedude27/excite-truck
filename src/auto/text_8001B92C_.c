@@ -10,7 +10,7 @@ extern void __register_global_object(void *, void *, void *);
 extern void fn_8001BA68(void);
 extern void fn_8001BA50(void);
 extern void freeMapMarkerRecordIfAllocated(void);
-extern void fn_8001B9F4(void);
+extern void freeMapMarkerRecordArray(void);
 extern void initUnsetValues(void);
 #pragma opt_propagation off
 void fn_8001B92C(void) {
@@ -21,6 +21,6 @@ void fn_8001B92C(void) {
     lbl_8055D5B0 = 0x7f000000;
     fn_8002F53C(base + 0, fn_8001BA68, 0, 0xc, 0x15);
     fn_8002F53C(base + 0x108, fn_8001BA50, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
-    __register_global_object(0, fn_8001B9F4, base + 0xfc);
+    __register_global_object(0, freeMapMarkerRecordArray, base + 0xfc);
     fn_8002F53C(base + 0x248, initUnsetValues, 0, 0x48, 4);
 }
