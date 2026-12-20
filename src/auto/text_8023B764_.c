@@ -42,11 +42,11 @@ extern void buildReversedEntryPairs(s32 *, s32, void *);
 extern void setupRaceEntryState(void *, s32 *);
 extern s32 isWidescreenMode(void);
 extern void setScreenCaptureRect(s32, s32, s32, s32);
-extern const char lbl_80341308[];
+extern const char mirrorModeKey[];
 /* Queries the "mirror_mode" setting for the given key/index through the
  * resource lookup in Difficulty_ReadBool; returns nonzero when it is enabled. */
 s32 isMirrorModeEnabled(s32 key, s32 index) {
-    return Difficulty_ReadBool((s32)&lbl_80341308, key, index);
+    return Difficulty_ReadBool((s32)&mirrorModeKey, key, index);
 }
 
 #pragma dont_inline on
