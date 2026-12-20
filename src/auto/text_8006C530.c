@@ -3952,7 +3952,7 @@ void gki_timers_init(void) {
     *(u32 *)(base - 0x7724) = 0;
 }
 
-s32 GetGkiTickCount(void) {
+/* Return the current GKI tick count from gki_cb.com (used as a timestamp for BTM inquiry results). */ s32 GetGkiTickCount(void) {
     /* Return the current GKI tick count from gki_cb.com (used as a timestamp for BTM inquiry results). */
     u8 *gkiBase = (u8 *)&lbl_803946C0 + 0x30000;
     return *(s32 *)(gkiBase - 0x77D8);
