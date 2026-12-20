@@ -38,7 +38,7 @@ extern void fn_80128668(void*);
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
    into the saved selection uiMenuIndexSave, so the companion action applyUiMenuIndex
    can later restore it via setActiveWindowMenuIndex. */
-void storeUiMenuIndex(void) {
+/* Menu action: save the active UI window's current menu index into uiMenuIndexSave; applyUiMenuIndex restores it later. */ void storeUiMenuIndex(void) {
     uiMenuIndexSave = getActiveWindowMenuIndex();
 }
 
