@@ -1220,7 +1220,7 @@ void reinitFencePost(void *post) {
 }
 
 #pragma dont_inline on
-void activateObstacle(void *obj) {
+/* Set the object's active flag (+0x220) and seed its +0x21C timestamp field from the global game time (sCurrentGameTime). */ void activateObstacle(void *obj) {
     /* Set the object's active flag and seed its +0x21C field from the global float. */
     *(unsigned char *)((char *)obj + 0x220) = 1;
     *(float *)((char *)obj + 0x21C) = sCurrentGameTime;
