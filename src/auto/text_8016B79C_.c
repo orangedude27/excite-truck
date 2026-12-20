@@ -857,11 +857,11 @@ extern "C" s32 countAvailableRingSets(void) {
 /* Return a List8016C768's filled-entry count: `index`, the s32 at +0x4. */
 int fn_8016C760(void *list) { return ((int *)list)[1]; }
 
-void fn_8016CD10(void *);
+void constructMarkerEntryDefaults(void *);
 void constructObjectEntryDefaults(void *);
 #pragma cplusplus off
 #pragma cplusplus on
-extern "C" void fn_8016CD10(void *);
+extern "C" void constructMarkerEntryDefaults(void *);
 extern "C" void constructObjectEntryDefaults(void *);
 extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
     struct Blk { struct { s32 m[9]; } a; struct { s32 v[3]; } b; };
@@ -924,7 +924,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
         }
         {
             s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count * 0x38 + 0x10, str + 0x14C);
-            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)fn_8016CD10, (void *)destroyObjectSimple, 0x38, count);
+            s32 r = ((s32 (*)(s32, void *, void *, s32, s32))constructNewArray)(mem, (void *)constructMarkerEntryDefaults, (void *)destroyObjectSimple, 0x38, count);
             list->data = r;
             list->count = count;
             list->index = 0;
@@ -986,7 +986,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
 #pragma cplusplus off
 extern f32 sDefaultRadius;
 #pragma scheduling invalid_target
-void fn_8016CD10(void *record) {
+void constructMarkerEntryDefaults(void *record) {
     /* Array-element constructor: clear the two flag bytes at +0x30/+0x31 and
        set the float at +0x34 to the shared default value (80.0). */
     f32 defaultValue = sDefaultRadius;
