@@ -182,7 +182,7 @@ extern "C" int packRGBAColor(unsigned int, unsigned int, unsigned int, unsigned 
 extern "C" void lerpPackedColor(int, int, float);
 extern "C" void drawArtPanelThroughObject(void *, int, int, int);
 extern "C" void drawArtPanelDefaultColor(void *, int, int);
-extern "C" void fn_801DFE44(int, int);
+extern "C" void drawArtPanelWithDefaultColor(int, int);
 extern "C" int getCarTableSlot(int);
 extern "C" float remapRange(float, float, float, float, float);
 extern "C" void copyDrawRectDescriptor(void *, void *);
@@ -321,7 +321,7 @@ extern "C" int fn_801DF93C(int arg0)
         copyDrawRectDescriptor(&m2, obj3);
         pair = lerpVec2((const float *) (((char *) obj3) + 4), (const float *) (((char *) obj4) + 4), ease);
         copyPoint2D((float *) (((char *) &m2) + 4), (const float *) (&pair));
-        fn_801DFE44((int) &m2, *((int *) (mgr + 0xEC)));
+        drawArtPanelWithDefaultColor((int) &m2, *((int *) (mgr + 0xEC)));
       }
       showPaneText(*((void **) (mgr + 0xE4)), base + 0x13C);
     }
@@ -343,7 +343,7 @@ extern "C" int fn_801DF93C(int arg0)
 }
 #pragma cplusplus off
 void drawArtPanel(int, int);
-void fn_801DFE44(int object, int value) { ((void (*)(int, int, int))drawArtPanel)(object, -1, value); }
+void drawArtPanelWithDefaultColor(int object, int value) { ((void (*)(int, int, int))drawArtPanel)(object, -1, value); }
 
 #pragma cplusplus on
 struct Dummy_801DFE50 {
