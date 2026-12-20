@@ -31,12 +31,12 @@ extern void *fn_801284E8(void *, int);
 #define TGA_DEPTH_32 0x20
 /* Return 1 if a TGA header's bits-per-pixel field is a supported depth
  * (32-bit or 24-bit), otherwise 0. */
-int isSupportedTgaDepth(unsigned char bitsPerPixel) {
-    int result = 0;
+/* Return 1 if a TGA header's bits-per-pixel field is a supported depth (32- or 24-bit), otherwise 0. */ int isSupportedTgaDepth(unsigned char bitsPerPixel) {
+    int supported = 0;
     if (bitsPerPixel == TGA_DEPTH_32 || bitsPerPixel == TGA_DEPTH_24) {
-        result = 1;
+        supported = 1;
     }
-    return result;
+    return supported;
 }
 
 #pragma dont_inline on
