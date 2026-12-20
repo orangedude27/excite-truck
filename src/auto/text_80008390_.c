@@ -87,7 +87,7 @@ extern s32 SoundTest_keyToCommand(s32);
 extern s32 isSoundTestModeCommand(s32);
 extern void fn_8026DDD8(s32);
 extern void selectNextFreeCarSlot(s32);
-extern void fn_801E882C(void);
+extern void setGameInitialized(void);
 extern s32 Abend_Panic(void *, s32, ...);
 extern void activateDashSoundSlot(void);
 extern void DrawList_beginFrame(void);
@@ -1001,7 +1001,7 @@ skip16:
                     break;
                 case 11:
                     if (isPhysicsReady() != 0) {
-                        fn_801E882C();
+                        setGameInitialized();
                         Sound_start();
                     } else {
                         __AXDSPInitCallback_801769E0();

@@ -942,7 +942,7 @@ void clearShutdownHook(void) {
 
 extern char lbl_8055EB08;
 /* Mark the game subsystem as initialized (the flag set by the main init). */
-void fn_801E882C(void) {
+void setGameInitialized(void) {
 #define sGameInitialized lbl_8055EB08
     sGameInitialized = 1;
 #undef sGameInitialized
