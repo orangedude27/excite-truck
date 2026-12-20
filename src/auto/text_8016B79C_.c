@@ -1615,7 +1615,7 @@ extern void deactivateRingSet();
 s32 fn_8016DE08(void *vec) { return ((s32 *)vec)[1]; }
 
 /* Compute the address of the index-th 16-byte record in the array whose base pointer is stored at *arg0 (record layout: +0 flag byte, +4 int, +8/+0xC floats). */
-s32 ringChallengeRecordAddr(s32 *header, s32 index) {
+/* Address of the index-th 16-byte ring-challenge record in the array whose header (base pointer at +0, count at +4) is passed in. */ s32 ringChallengeRecordAddr(s32 *header, s32 index) {
     return *header + (index * 0x10);
 }
 
