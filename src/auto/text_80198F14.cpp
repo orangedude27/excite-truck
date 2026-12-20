@@ -5101,8 +5101,9 @@ extern "C" f32 fn_801A2CA4(void* object) {
 extern "C" void drawChildBeamSphereSingleRadius(void *shape) {
     extern s32 gShapeBeamColor;
     extern void drawSphereAt(s32, s32, s32, f32);
-    /* Matrix/translation setup via handle gShapeBeamColor: pass the child
-     * referenced at +0xC (its matrix at +0x24) and this shape's +0x24 scale. */
+    /* Draws the beam sphere at the child (+0xC) position child+0x24 with the raw
+       shape+0x24 radius. drawSphereAt only consumes r3 (position) and f1 (radius);
+       the color and child arguments reproduce the original call shape. */
     s32 child = *(s32 *)((u8 *)shape + 0xC);
     drawSphereAt(child + 0x24, gShapeBeamColor, child, *(f32 *)((u8 *)shape + 0x24));
 }
