@@ -30,17 +30,23 @@ extern void fn_80128668(void*);
 void fn_802A0940(void) {
 }
 
+#pragma push
+#pragma scheduling 603
 s32 chainLinkEventHandler(void *arg0) {
     s32 index;
+    Rec54 *src = (Rec54 *)arg0;
     Rec54 *table = (Rec54 *)chainLinkRecords;
     if (*(s32 *)arg0 != 1)
-        index = *((s32 *)arg0 + 1);
+        index = ((s32 *)arg0)[1];
     else
-        index = 0x3F - *((s32 *)arg0 + 1);
-    table[index] = *(Rec54 *)arg0;
+        index = 0x3F - ((s32 *)arg0)[1];
+    table[index].w[0] = src->w[0];
+    table[index].w[1] = src->w[1];
+    table[index].w[2] = src->w[2];
+    *(Rec48 *)&table[index].w[3] = *(Rec48 *)&src->w[3];
     return 0x54;
 }
-
+#pragma pop
 extern void operatorNewArray(void *, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern int RegisterTextureByName(void *, int);
@@ -147,17 +153,17 @@ void drawChainLinkFence(void) {
     u16 indices[32];
     FenceVertex vertices[12];
     int outer;
+    int i;
 
     DrawList_ResetAndBeginMode2(fenceTextureHandle);
     for (outer = 0; outer < 64; outer++) {
         ChainLinkRecord *record = &((ChainLinkRecord *)chainLinkRecords)[outer];
         if (record->count > 1) {
-            f32 v0 = 0.25f * (f32)record->type;
-            f32 uScale = 1.0f + (f32)(record->type * 6);
-            int i;
+            f32 v0 = (f32)record->type * 0.25f;
+            f32 uScale = (f32)(record->type * 6) + 1.0f;
             for (i = 0; i < record->count; i++) {
                 FenceVertex *v = &vertices[i * 2];
-                f32 u = ((f32)i / 5.0f) * uScale;
+                f64 u = ((f32)i / 5.0f) * uScale;
                 v[0].pos.x = record->pts[i].x;
                 v[0].pos.y = record->pts[i].y;
                 v[0].pos.z = record->pts[i].z;
@@ -167,7 +173,7 @@ void drawChainLinkFence(void) {
 
                 v[1].pos = v[0].pos;
                 v[1].color = 0xFFFFFFFF;
-                v[1].u = (f32)(f64)u;
+                v[1].u = u;
                 v[1].pos.y += 0.15f;
                 v[1].v = v0 + 0.25f;
 
