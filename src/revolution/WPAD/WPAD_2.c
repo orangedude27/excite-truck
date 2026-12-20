@@ -672,7 +672,7 @@ void fn_8005E09C(s32 port)
   ;
 }
 
-void fn_8005E298(void)
+void wpadManageHandler(void)
 {
   WPADManageFrame frame;
   register WPADCB **var_r28 asm("r28");
@@ -7566,7 +7566,7 @@ void WPADiDecode(s32 chan, u8 *data, WPAD_DECODE_LEN_T len, s32 seed)
 
 // WUD function stubs
 u8 WUDGetBufferStatus(void) { return 0; }
-void fn_8005E298(void);  // WPAD management fiber body (runs on __WPADiManageHandlerStack)
+void wpadManageHandler(void);  // WPAD management fiber body (runs on __WPADiManageHandlerStack)
 u16 _WUDGetNotAckedSize(s8 handle) {
 #pragma unused(handle)
     return 0;
@@ -7621,13 +7621,13 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
  * WPAD SDK "manageAlarm": the callback of the 1 ms management alarm
  * (_managerAlarm) that WPADInit (WPADiInit) arms.  Alarms run on the OS
  * alarm thread, so the callback does nothing but jump onto the WPAD
- * management fiber, fn_8005E298, which runs on the 4 KiB block
+ * management fiber, wpadManageHandler, which runs on the 4 KiB block
  * __WPADiManageHandlerStack (top-down, so the fiber starts at its top).  The
  * alarm and its argument are handed to the fiber, which ignores them.
  */
 void wpadManageAlarm(OSAlarm* pAlarm, OSContext* pContext)
 {
-	OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, fn_8005E298,
+	OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, wpadManageHandler,
 	                __WPADiManageHandlerStack + sizeof(__WPADiManageHandlerStack));
 }
 
