@@ -5178,12 +5178,12 @@ extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *remoteSpk, s32 chan) {
     return 0;
 }
 
-extern "C" s32 isRemoteSpkChannelEnabled(void *remoteSpk, s32 channel) {
+/* Remote speaker: nonzero when this channel's enable/playing flag at +0x62 is set. */ extern "C" s32 isRemoteSpkChannelEnabled(void *remoteSpk, s32 channel) {
     /* Remote speaker: return nonzero when this channel's enable/playing flag at +0x62 is set. */
-    u8 flag = ((u8 *)((u8 *)remoteSpk + channel * 0x68))[0x62];
-    s32 value = (s32)flag;
-    s32 neg = -value;
-    return (s32)((u32)(neg | value) >> 31);
+    u8 enableFlag = ((u8 *)((u8 *)remoteSpk + channel * 0x68))[0x62];
+    s32 enableValue = (s32)enableFlag;
+    s32 negated = -enableValue;
+    return (s32)((u32)(negated | enableValue) >> 31);
 }
 
 extern void *debugConsoleHead;
