@@ -2301,12 +2301,12 @@ long fn_801ADA94(long base) { return base + 0x60; }
 extern float sCurrentGameTime;
 typedef void (*Fn801ADA9C)(void *, void *, void *);
 extern unsigned char sDynoAttrKey;
-extern unsigned char lbl_8055A8B0;
+extern unsigned char sDynoAttrUnknown;
 #pragma cplusplus on
 extern "C" void fn_801ADA9C(void *owner) {
     /* Invoke the two-string virtual method v4 (vtable slot 0x18) on the interface object held at +0x240, passing "dyno" and "unknown". */
     Dummy_801ADA9C *iface = *(Dummy_801ADA9C **)((char *)owner + 0x240);
-    iface->v4(&sDynoAttrKey, &lbl_8055A8B0);
+    iface->v4(&sDynoAttrKey, &sDynoAttrUnknown);
 }
 #pragma cplusplus off
 /* Return this object's interface pointer (Dummy_801ADA9C *) at offset 0x240, as an integer. */
