@@ -122,7 +122,7 @@ extern "C" void VirtualMemory_forward(void *vmem) {
 #pragma cplusplus reset
 #pragma pop
 /* VirtualMemory vmethod (vtable slot 1): return the backing-buffer base at +4 advanced by offset. */
-int VirtualMemory_getBase(void *vmem, int offset) {
+/* VirtualMemory vmethod (vtable slot 1): return the backing-buffer base at +4 advanced by offset. */ int VirtualMemory_getBase(void *vmem, int offset) {
     return *(int *)((char *)vmem + 4) + offset;
 }
 
