@@ -723,9 +723,9 @@ void fn_801DCEF4(void) {
 extern void *pendingEntryCount;
 /* Reset the active-entry count, emptying the pending value-accumulation queue. */
 void clearPendingGroundEntries(void) {
-    #define sActiveEntryCount pendingEntryCount
-    sActiveEntryCount = 0;
-    #undef sActiveEntryCount
+    extern void *pendingEntryCount;
+    /* Reset the active-entry count, emptying the pending ground-entry queue. */
+    pendingEntryCount = 0;
 }
 
 #pragma scheduling invalid_target
