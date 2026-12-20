@@ -857,12 +857,12 @@ void fn_801E86E8(long subjectIndex, long playerIndex) {
 #undef CurrentPlayerIndex
 }
 
-long getPlayerConfigLong(long playerIndex) {
+/* Return the per-player long at +0x384 of the config block; negative index selects the current player. */ long getPlayerConfigLong(long player) {
 #define CurrentPlayerIndex sCurrentPlayerIndex /* -1 sentinel: use the current player */
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     /* Return the per-player long at +0x384 of the config block (negative index means current player). */
-    if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
-    return *(long *)((char *)sPlayerConfigs + playerIndex * 4 + 0x384);
+    if (player < 0) player = (long)CurrentPlayerIndex;
+    return *(long *)((char *)sPlayerConfigs + player * 4 + 0x384);
 #undef sPlayerConfigs
 #undef CurrentPlayerIndex
 }
