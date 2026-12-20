@@ -404,18 +404,19 @@ static inline BOOL __setRegs(void)
 
 void __VIRetraceHandler(s16 intr, OSContext *context)
 {
+  // VI retrace interrupt: runs pre-retrace callback, wakes the retrace thread, re-applies pending VI signal settings and manages idle dimming / DVD spin-down.
   OSContext exceptionContext;
-  BOOL intr1;
-  s16 spA;
-  s16 sp8;
-  s32 *var_r3;
-  s32 temp_r26_3;
+  BOOL intrState;
+  s16 posX;
+  s16 posY;
+  s32 *pCounters;
+  s32 signalBit;
   s32 temp_r4;
-  s32 var_ctr;
+  s32 i;
   s32 var_r4_3;
   s32 var_r6;
   s32 var_r6_2;
-  u16 temp_r3;
+  u16 readVal;
   u16 temp_r3_2;
   u16 temp_r3_3;
   u16 temp_r3_4;
@@ -429,10 +430,10 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   u32 var_r4_2;
   u32 var_r7;
   var_r6 = 0;
-  temp_r3 = __VIRegs[24];
-  if (temp_r3 & 0x8000)
+  readVal = __VIRegs[24];
+  if (readVal & 0x8000)
   {
-    __VIRegs[24] = temp_r3 & 0x7FFF;
+    __VIRegs[24] = readVal & 0x7FFF;
     var_r6 |= 1;
   }
   temp_r3_2 = __VIRegs[26];
@@ -456,6 +457,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   (void)__VIRegs[30];
   if ((var_r6 & 4) || (var_r6 & 8))
   {
+    // Pan/size changed: report the new display position to the position callback.
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
     if (lbl_8055DB58 != NULL)
@@ -463,13 +465,13 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
       var_r4 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
       do
       {
-        temp_r3 = (*((volatile u16 *) 0xCC00202E)) & 0x7FF;
+        readVal = (*((volatile u16 *) 0xCC00202E)) & 0x7FF;
         temp_r6 = var_r4;
         var_r4 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
       }
       while (temp_r6 != var_r4);
-      __VIDisplayPositionToXY(temp_r3, var_r4, &spA, &sp8);
-      lbl_8055DB58(spA, sp8);
+      __VIDisplayPositionToXY(readVal, var_r4, &posX, &posY);
+      lbl_8055DB58(posX, posY);
     }
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
@@ -506,16 +508,16 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
       SIRefreshSamplingRate();
     }
   }
-  intr1 = OSDisableInterrupts();
+  intrState = OSDisableInterrupts();
   temp_r26_2 = *((volatile u16 *) 0xCC00206E) & 3;
-  OSRestoreInterrupts(intr1);
+  OSRestoreInterrupts(intrState);
   temp_r26_2 = temp_r26_2 & 1;
   if (temp_r26_2 != ((u32) lbl_80558F9C))
   {
     ((void (*)(u8))__VISetYUVSEL)(temp_r26_2);
   }
   lbl_80558F9C = temp_r26_2;
-  intr1 = OSDisableInterrupts();
+  intrState = OSDisableInterrupts();
   switch (CurrTvMode)
   {
     case 0:
@@ -533,7 +535,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
       var_r29 = CurrTvMode;
       break;
   }
-  OSRestoreInterrupts(intr1);
+  OSRestoreInterrupts(intrState);
   if (var_r29 != ((u32) lbl_80558FA0))
   {
     if (var_r29 == 5)
@@ -563,8 +565,8 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   {
     while (((s32) lbl_8055DBE0) != 0)
     {
-      temp_r26_3 = 1 << (0x1F - __cntlzw(lbl_8055DBE0));
-      switch (temp_r26_3)
+      signalBit = 1 << (0x1F - __cntlzw(lbl_8055DBE0));
+      switch (signalBit)
       {
         case 0x1:
           ((void (*)(void))__VISetCGMS)();
@@ -588,7 +590,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
           ((void (*)(void))__VISetRGBOverDrive)();
           break;
       }
-      lbl_8055DBE0 &= ~temp_r26_3;
+      lbl_8055DBE0 &= ~signalBit;
     }
     lbl_8055DBC8 = 0;
   }
@@ -605,15 +607,15 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     lbl_8055DB44 = 0;
     lbl_8055DB50 = 0U;
   }
-  var_r3 = lbl_8038F3F0;
-  for (var_ctr = 0xA; var_ctr != 0; var_ctr--)
+  pCounters = lbl_8038F3F0;
+  for (i = 0xA; i != 0; i--)
   {
-    if (((s32) (*var_r3)) == 0)
+    if (((s32) (*pCounters)) == 0)
     {
       lbl_8038F3F0[0] = 0;
       break;
     }
-    var_r3 += 1;
+    pCounters += 1;
   }
   if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (lbl_8038F3F0[0] != 0))
   {
@@ -673,9 +675,9 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   }
   lbl_8055DBBC = 1;
   lbl_8055DBB8 = 1;
-  for (var_ctr = 0; var_ctr < 10; var_ctr++)
+  for (i = 0; i < 10; i++)
   {
-    lbl_8038F3F0[var_ctr] = 1;
+    lbl_8038F3F0[i] = 1;
   }
   lbl_80558FA4 = lbl_8055DBC4;
   lbl_80558FA8 = lbl_8055DBC0;
