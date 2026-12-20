@@ -526,7 +526,7 @@ extern void fn_8026003C(void);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
 extern s32 getBottomBarArtName(s32 *);
 extern s32 getTopBarArtName(s32 *);
-extern s32 fn_802619D8(s32 *, s32);
+extern s32 getWordArrayAddress(s32 *, s32);
 extern s32 fn_80261A08(s32 *, s32);
 extern void setDbgMenuObjectItem(void *, s32, s32);
 extern void initDbgValueMenuItem(void *, s32, s32, s32);
@@ -630,17 +630,17 @@ extern "C" void fn_80260954(s32 arg0) {
            setDbgMenuObjectItem(&frame.objects[3], (s32)(stringBase + 0x1C8), value);
           value = *(s32 *)(u32)fn_80261A08(frame.bufB, 2);
            setDbgMenuObjectItem(&frame.objects[4], (s32)(stringBase + 0x1D8), value);
-          value = *(s32 *)(u32)fn_802619D8(frame.bufA, 0);
+          value = *(s32 *)(u32)getWordArrayAddress(frame.bufA, 0);
            setDbgMenuObjectItem(&frame.objects[5], (s32)(stringBase + 0x1E8), value);
-          value = *(s32 *)(u32)fn_802619D8(frame.bufA, 1);
+          value = *(s32 *)(u32)getWordArrayAddress(frame.bufA, 1);
            setDbgMenuObjectItem(&frame.objects[6], (s32)(stringBase + 0x1F8), value);
-          value = *(s32 *)fn_802619D8(frame.bufA, 2);
+          value = *(s32 *)getWordArrayAddress(frame.bufA, 2);
            setDbgMenuObjectItem(&frame.objects[7], (s32)(stringBase + 0x208), value);
-          value = *(s32 *)(u32)fn_802619D8(frame.bufA, 3);
+          value = *(s32 *)(u32)getWordArrayAddress(frame.bufA, 3);
            setDbgMenuObjectItem(&frame.objects[8], (s32)(stringBase + 0x218), value);
-          value = *(s32 *)(u32)fn_802619D8(frame.bufA, 4);
+          value = *(s32 *)(u32)getWordArrayAddress(frame.bufA, 4);
            setDbgMenuObjectItem(&frame.objects[9], (s32)(stringBase + 0x228), value);
-          value = *(s32 *)(u32)fn_802619D8(frame.bufA, 5);
+          value = *(s32 *)(u32)getWordArrayAddress(frame.bufA, 5);
            setDbgMenuObjectItem(&frame.objects[10], (s32)(stringBase + 0x238), value);
           initDbgValueMenuItem(&frame.objects[11], (s32)(stringBase + 0x248),
                       getTopBarArtName(&sp8), 0);
@@ -1227,7 +1227,7 @@ extern s32 sTopBarArtNames[];
 }
 
 /* Return the byte address of word `index` in the array whose base address is stored at *basePtr. */
-s32 fn_802619D8(s32 *basePtr, s32 index) {
+s32 getWordArrayAddress(s32 *basePtr, s32 index) {
     return *basePtr + index * 4;
 }
 
