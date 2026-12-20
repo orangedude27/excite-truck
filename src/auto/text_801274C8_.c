@@ -56,7 +56,7 @@ extern s32 lbl_8055DF2C;
 extern s32 lbl_8055DF30;
 extern s32 Profiler_MarkActiveChannels(void);
 extern void fn_8012766C(void);
-extern u32 lbl_8055DF34;
+extern u32 gProfilerFrameCount;
 extern u64 lbl_8055DF38;
 extern s32 lbl_8055DF3C;
 extern s32 lbl_8055DF40;
@@ -89,7 +89,7 @@ extern u64 KERNEL_GetTimeUs(void);
     lbl_8055DF1C = 0;
     *(u32 *)&gProfilerTotalUs = 0;
     lbl_8055DF30 = 0;
-    lbl_8055DF34 = 0;
+    gProfilerFrameCount = 0;
     return 1;
 }
 #pragma pop
@@ -182,7 +182,7 @@ void fn_8012766C(void) {
     gProfilerTotalUs = 0;
     r5 = base + 0x490;
     lbl_8055DF30 = 0;
-    lbl_8055DF34 = 0;
+    gProfilerFrameCount = 0;
     lbl_8055DF28 = 0;
     lbl_8055DF38 = 0;
 
@@ -252,7 +252,7 @@ void heapNoopHook(void) {
 
 /* Increment the persistent call counter; on wraparound to zero, invoke fn_80127954 (the elapsed-time refresh callback). */
 void tickFrameCounter(void) {
-    if (++lbl_8055DF34 != 0) {
+    if (++gProfilerFrameCount != 0) {
         return;
     }
     fn_80127954();
