@@ -93,7 +93,7 @@ int parseColorOrDefault(const char *str, int defaultValue) {
 
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void loadWaterSettings(void) {
+/* Load the water settings from the water value file's default style: surface height (default 0.7) plus the shallow/deep/fog/surface colours (ARGB defaults if the style is missing), log them, and publish the height as s_waterSurfaceY. */ extern "C" void loadWaterSettings(void) {
     class Resource {
     public:
         virtual void *getStyle(const char *);
