@@ -3594,13 +3594,14 @@ extern "C" s32 handleTimedAction(void *obj, s32 unused, s32 actionId) {
     return 0;
 }
 #pragma cplusplus reset
-s32 isChallengeCountdownActive(void *obj) {
-    /* Returns nonzero while this object's countdown flag at +0x79 is clear (countdown still running). */
+/* Nonzero while the challenge master's countdown is still running: the
+   finished flag at +0x79 stays clear until the timer at +0x38 runs out. */
+s32 isChallengeCountdownActive(void *challenge) {
     typedef struct {
         u8 _pad[0x79];
-        u8 countdownDone;
-    } CountdownObj;
-    return ((CountdownObj *)obj)->countdownDone == 0;
+        u8 countdownFinished;
+    } ChallengeCountdown;
+    return ((ChallengeCountdown *)challenge)->countdownFinished == 0;
 }
 
 /* Member callback: ignores the object and forwards the slot index to the per-slot request builder. */
