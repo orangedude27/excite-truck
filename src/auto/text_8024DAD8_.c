@@ -2937,9 +2937,9 @@ s32 fn_80252470(void *list, s32 chassisIndex) {
 
 /* Returns the u8 flag at +0x41 of the indexed 0x48-byte chassis record in the
    ChassisList's array (set by addChassisRecord; selects the record's name source). */
-u8 getChassisRecordNameLookupFlag(void *list, s32 chassisIndex) {
+/* Return the indexed chassis record's +0x41 useNameLookup flag (set by addChassisRecord). */ u8 getChassisRecordNameLookupFlag(void *chassisList, s32 chassisIndex) {
     s32 offset = chassisIndex * 0x48;
-    s32 *records = *(s32 **)((char *)list + 4);
+    s32 *records = *(s32 **)((char *)chassisList + 4);
     return *(u8 *)((char *)records + offset + 0x41);
 }
 
