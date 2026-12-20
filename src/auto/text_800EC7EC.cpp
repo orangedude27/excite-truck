@@ -1542,8 +1542,8 @@ extern "C" f32 fn_800ED08C(void *seqPlayer) {
 }
 
 /* Returns 1 when the boolean byte flag at offset 0x18 of the object is set, 0 otherwise. */
-extern "C" s32 isSeqPlayerPaused(void *object) {
-    return ((u8 *)object)[0x18] != 0;
+/* Return whether this SeqPlayer is paused (mPauseFlag at byte +0x18). */ extern "C" s32 isSeqPlayerPaused(void *player) {
+    return ((u8 *)player)[0x18] != 0;
 }
 
 #pragma push
