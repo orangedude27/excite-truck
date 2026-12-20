@@ -1328,10 +1328,10 @@ extern "C" void VFiPFENT_LoadEntryShortName(u8 *p_entry, const u8 *p_buffer);
 extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf);
 
 #pragma pop
-extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
+extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, const void *arg1) {
     extern s32 byteSwapPairs(u16 *, s32);
     u8 *dst = (u8 *)arg0;
-    u8 *src = (u8 *)arg1;
+    const u8 *src = (const u8 *)arg1;
     u32 raw = src[0];
     u32 count = raw & 0xFFFFFFBF;
     u32 tag = src[0xD];
