@@ -1790,7 +1790,7 @@ extern "C" f32 emitBonusTrackerValue(void* tracker, void*) {
 #pragma pop
 
 // Clear the pending-event counter at +8 of a bonus listener, marking it as having nothing pending.
-extern "C" void clearBonusListenerPending(void* listener) {
+/* Zero the pending-event counter at +8 of a bonus listener, marking it as having nothing pending. */ extern "C" void clearBonusListenerPending(void* listener) {
     *(s32*)((u8*)listener + 8) = 0;
 }
 
@@ -2189,7 +2189,7 @@ skip_reset:
         s32 flag = 1;
         *(s32*)(p+0x2cc) = 0;
         p[0x2d0] = 1;
-        s32 running = speed > threshold;
+        bool running = speed > threshold;
         if (!running) { if (!player[0x259c]) flag = 0; }
         if (flag || *(s32*)(player+0x2620) == 0) *(s32*)(p+0x2cc) |= 2;
         else *(s32*)(p+0x2cc) &= ~2;
