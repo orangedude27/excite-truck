@@ -1899,7 +1899,7 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
 }
 
 /* Draw this text entry using the text/value pointer held in its +0x1C field. */
-extern "C" void drawEntryText(void *entry) {
+/* Draw this UI text entry with the format argument stored at entry+0x1C. */ extern "C" void drawEntryText(void *entry) {
     if (entry != 0)
         drawTextEntry(entry, *(u32 *)((u8 *)entry + 0x1c));
 }
