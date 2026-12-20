@@ -3734,7 +3734,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
     return elapsed >= kZeroScalar && elapsed < *(f32 *)timer;
 }
 
-extern "C" f32 floatMax(f32 a, f32 b) {
+/* Return the larger of two floats: a if a > b, else b (NaN picks b). */ extern "C" f32 floatMax(f32 a, f32 b) {
     /* Return the larger of two floats (a > b ? a : b). */
     if (!(a > b)) return b;
     return a;
