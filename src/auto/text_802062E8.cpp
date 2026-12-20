@@ -1140,7 +1140,7 @@ extern "C" void *createSound3D(int soundName, int soundClass, int position, int 
     return (*(int *)((u8 *)result + 0xC) != 0) ? result : 0;
 }
 #pragma scheduling on
-extern "C" void stopMusicSound(void *sound) {
+/* Stops the music sound object by dispatching its vtable slot 0x8 method with -1. */ extern "C" void stopMusicSound(void *sound) {
     /* Dispatch the virtual at vtable slot 0x8 on the sound object, passing -1. */
     struct SoundObj { virtual void v0(int); };
     ((SoundObj *)sound)->v0(-1);
