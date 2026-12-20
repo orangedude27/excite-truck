@@ -692,12 +692,16 @@ char isPhysicsReady(void) {
 }
 
 extern void* lbl_8055A2F0;
-void setGameFlowState(s32 mode) {
-    /* Set the mode at lbl_8055A2F0; when it becomes 1, reset the interpolation factor at animLerpFraction to 1.0. */
-    *(volatile s32*)&lbl_8055A2F0 = mode;
-    if (*(volatile s32*)&lbl_8055A2F0 == 1) {
-        animLerpFraction = lbl_80561B1C;
+void setGameFlowState(s32 state) {
+    /* Set the global game-flow state (1 while setting up, 2 during active
+       gameplay); when entering the setup state, reset the animation
+       interpolation factor to 1.0 (TIME_SCALE_NONE). */
+    #define sGameFlowState lbl_8055A2F0
+    *(volatile s32*)&sGameFlowState = state;
+    if (*(volatile s32*)&sGameFlowState == 1) {
+        animLerpFraction = TIME_SCALE_NONE;
     }
+    #undef sGameFlowState
 }
 
 extern void *lbl_8055A2F0;
