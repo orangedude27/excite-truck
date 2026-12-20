@@ -4,7 +4,7 @@
 /* This unit's static-destructor record, chained onto the global list at startup. */
 extern char gThisUnitDtorRecord[4];
 extern void fn_8000D838(void *record);
-/* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */
+/* Startup (.ctors) thunk: chain this unit's static-destructor record onto the global dtor list. */
 void linkUnitDtorRecord(void) {
     fn_8000D838(gThisUnitDtorRecord);
 }
