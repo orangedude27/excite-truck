@@ -1766,9 +1766,10 @@ void deactivateRingSet(void *setEntry)
         ringIndex += 1;
     }
 }
-/* Address of the index-th 0x14-byte element in the array whose base pointer is *basePtr. */
-s32 getRingSetEntry(s32 *basePtr, s32 index) {
-    return *basePtr + (index * 0x14);
+/* Address of the index-th 0x14-byte ring-set record (the layout deactivateRingSet
+ * works on) in the array whose base pointer is stored at *setArrayPtr. */
+s32 getRingSetEntry(s32 *setArrayPtr, s32 setIndex) {
+    return *setArrayPtr + (setIndex * 0x14);
 }
 
 extern void deactivateModelEntry(void *);
