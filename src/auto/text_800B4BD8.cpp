@@ -20222,8 +20222,8 @@ extern "C" void initValueSpec(void *spec, s32 mode, f32 first, f32 second, f32 t
     *(f32 *)((u8 *)spec + 0xC) = current;
 }
 
-#pragma dont_inline fn_800CF3EC
-extern "C" void fn_800CF3EC(void *spec) {
+#pragma dont_inline refreshPaneCurrentValue
+extern "C" void refreshPaneCurrentValue(void *spec) {
     f32 current;
     /* Refresh the spec's current value (+0xC) from its first/second values according to its mode (+0x18). */
     if (*(s32 *)((u8 *)spec + 0x18) == 1)
@@ -23563,12 +23563,12 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
         if (i < *(s32 *)((u8 *)home + 0x80)) {
             eventIndex = findEventSlot(i + 0x15, 10);
             spec = ((void **)home)[eventIndex + 166];
-            ((void (*)(void *))fn_800CF3EC)(spec);
+            ((void (*)(void *))refreshPaneCurrentValue)(spec);
             *(s32 *)((u8 *)spec + 0x14) = 1;
         } else {
             eventIndex = findEventSlot(i + 0x15, 9);
             spec = ((void **)home)[eventIndex + 166];
-            ((void (*)(void *))fn_800CF3EC)(spec);
+            ((void (*)(void *))refreshPaneCurrentValue)(spec);
             *(s32 *)((u8 *)spec + 0x14) = 1;
         }
     }
@@ -23682,7 +23682,7 @@ extern "C" void updateHomeButtonPanes(void *homeButton, s32 slotStates) {
             }
             j = findEventSlot(i + 0x1F, 0x11);
             pane = ((void **)base)[j + 166];
-            ((void (*)(void *))fn_800CF3EC)(pane);
+            ((void (*)(void *))refreshPaneCurrentValue)(pane);
             *(s32 *)((u8 *)pane + 0x14) = 1;
             base[0x7C + i] = 1;
             ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(slot + 0x254), wpadInfo);
@@ -23693,7 +23693,7 @@ extern "C" void updateHomeButtonPanes(void *homeButton, s32 slotStates) {
             }
             j = findEventSlot(i + 0x1F, 0x10);
             pane = ((void **)base)[j + 166];
-            ((void (*)(void *))fn_800CF3EC)(pane);
+            ((void (*)(void *))refreshPaneCurrentValue)(pane);
             *(s32 *)((u8 *)pane + 0x14) = 1;
             base[0x7C + i] = 0;
         }
@@ -23773,7 +23773,7 @@ extern "C" void fn_800C81F0(void *arg0, s32 arg1) {
     }
     s32 index = *(s32 *)(self + 0x14);
     void *current = *(void **)(self + 0x298 + index * 4);
-    fn_800CF3EC(current);
+    refreshPaneCurrentValue(current);
     *(s32 *)((u8 *)current + 0x14) = 1;
     if (arg1 != 0) {
         *(s32 *)(self + 0x10) = 1;
@@ -24494,12 +24494,12 @@ void homebutton::HomeButton::calc_battery(int n) {
     if (rec[0x16C] < 2) {
         index = findEventSlot(n + 0x1F, 0x15);
         obj = ((void **)self)[index + 166];
-        ((void (*)(void *))fn_800CF3EC)(obj);
+        ((void (*)(void *))refreshPaneCurrentValue)(obj);
         *(s32 *)((u8 *)obj + 0x14) = 1;
     } else {
         index = findEventSlot(n + 0x1F, 0x11);
         obj = ((void **)self)[index + 166];
-        ((void (*)(void *))fn_800CF3EC)(obj);
+        ((void (*)(void *))refreshPaneCurrentValue)(obj);
         *(s32 *)((u8 *)obj + 0x14) = 1;
     }
     if (*(s32 *)(self + 0x78) < 0x64) *(s32 *)(self + 0x78) = 0;
@@ -24663,11 +24663,11 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(s + 0x254), info);
                 idx = findEventSlot(i + 0x1F, 0x11);
                 pane = ((void **)self)[idx + 166];
-                ((void (*)(void *))fn_800CF3EC)(pane);
+                ((void (*)(void *))refreshPaneCurrentValue)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 idx = findEventSlot(i + 0x1F, 0xF);
                 pane = ((void **)self)[idx + 166];
-                ((void (*)(void *))fn_800CF3EC)(pane);
+                ((void (*)(void *))refreshPaneCurrentValue)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 res = 0;
                 if (*(s32 *)(SYS + 0x14) != 0)
@@ -24727,11 +24727,11 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
             if (self[0x7C + i] != 0) {
                 idx = findEventSlot(i + 0x1F, 0x11);
                 pane = ((void **)self)[idx + 166];
-                ((void (*)(void *))fn_800CF3EC)(pane);
+                ((void (*)(void *))refreshPaneCurrentValue)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 idx = findEventSlot(i + 0x1F, 0x12);
                 pane = ((void **)self)[idx + 166];
-                ((void (*)(void *))fn_800CF3EC)(pane);
+                ((void (*)(void *))refreshPaneCurrentValue)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 for (j = 0; j < 4; j++) {
                     u8 *vp = (u8 *)VB(self, void *(*)(void *, s32, s32), ids[j], 1);
@@ -24762,7 +24762,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
     }
 }
 
-extern "C" void fn_800CF3EC(void *);
+extern "C" void refreshPaneCurrentValue(void *);
 extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
@@ -24857,10 +24857,10 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
                 self->f1f8->vf9(arg1, 0, 0, 0, 0, 0.0f, -180.0f);
                 self->f14 = 2;
                 void *c3c8 = self->f3c0[self->f14];
-                ((void (*)(void *))fn_800CF3EC)(c3c8);
+                ((void (*)(void *))refreshPaneCurrentValue)(c3c8);
                 *(s32 *)((u8 *)c3c8 + 0x14) = 1;
                 void *c3ec = self->f3ec;
-                ((void (*)(void *))fn_800CF3EC)(c3ec);
+                ((void (*)(void *))refreshPaneCurrentValue)(c3ec);
                 *(s32 *)((u8 *)c3ec + 0x14) = 1;
                 self->f10 = 0xa;
                 self->f0 = 0;
@@ -24878,7 +24878,7 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
                 self->fac = 0;
                 self->f14 = 4;
                 void *c3d0 = self->f3c0[self->f14];
-                ((void (*)(void *))fn_800CF3EC)(c3d0);
+                ((void (*)(void *))refreshPaneCurrentValue)(c3d0);
                 *(s32 *)((u8 *)c3d0 + 0x14) = 1;
                 self->f10 = 0xe;
                 PLAY_SOUND(1);
@@ -24893,12 +24893,12 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
 
                     s32 idx2 = findEventSlot(self->f80 + 0x15, 9);
                     void *p2 = self->f298[idx2];
-                    ((void (*)(void *))fn_800CF3EC)(p2);
+                    ((void (*)(void *))refreshPaneCurrentValue)(p2);
                     *(s32 *)((u8 *)p2 + 0x14) = 1;
 
                     s32 idx3 = findEventSlot(0xb, 5);
                     void *p3 = self->f298[idx3];
-                    ((void (*)(void *))fn_800CF3EC)(p3);
+                    ((void (*)(void *))refreshPaneCurrentValue)(p3);
                     *(s32 *)((u8 *)p3 + 0x14) = 1;
 
                     if (self->f80 == 0) {
@@ -24918,14 +24918,14 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
 
                     s32 idx2 = findEventSlot(self->f80 + 0x15, 0xa);
                     void *p2 = self->f298[idx2];
-                    ((void (*)(void *))fn_800CF3EC)(p2);
+                    ((void (*)(void *))refreshPaneCurrentValue)(p2);
                     *(s32 *)((u8 *)p2 + 0x14) = 1;
 
                     self->f80++;
 
                     s32 idx3 = findEventSlot(0xc, 5);
                     void *p3 = self->f298[idx3];
-                    ((void (*)(void *))fn_800CF3EC)(p3);
+                    ((void (*)(void *))refreshPaneCurrentValue)(p3);
                     *(s32 *)((u8 *)p3 + 0x14) = 1;
 
                     if (self->f80 == 10) {
@@ -25078,7 +25078,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
         if (*(s32 *)self != 2 && paneNo < *(s32 *)(self + 8)) {
             s32 i = findBtnSlot(paneNo, 0, *(s32 *)(self + 0x0C));
             void *pane = *(void **)(self + 0x268 + i * 4);
-            ((void (*)(void *))fn_800CF3EC)(pane);
+            ((void (*)(void *))refreshPaneCurrentValue)(pane);
             *(s32 *)((u8 *)pane + 0x14) = 1;
             if (*(s32 *)self == 0) {
                 PLAY_FOCUS_SE();
@@ -25096,7 +25096,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                     }
                     if (active) {
                         void *pane = *(void **)(self + 0x3CC);
-                        ((void (*)(void *))fn_800CF3EC)(pane);
+                        ((void (*)(void *))refreshPaneCurrentValue)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         *(s32 *)(self + 0x70) = 3;
                         *(s32 *)(self + 0x68) = 0;
@@ -25127,7 +25127,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                     }
                     if (active) {
                         void *pane = *(void **)(self + 0x298 + anm * 4);
-                        ((void (*)(void *))fn_800CF3EC)(pane);
+                        ((void (*)(void *))refreshPaneCurrentValue)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         *(s32 *)(self + 0x74) = anm;
                         *(s32 *)(self + 0x6C) = 0;
@@ -25152,7 +25152,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                     }
                     if (active) {
                         void *pane = *(void **)(self + 0x298 + anm * 4);
-                        ((void (*)(void *))fn_800CF3EC)(pane);
+                        ((void (*)(void *))refreshPaneCurrentValue)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         *(s32 *)(self + 0x74) = anm;
                         *(s32 *)(self + 0x6C) = 0;
@@ -25168,7 +25168,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(6, 4);
                     void *pane = *(void **)(self + 0x298 + anm * 4);
-                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    ((void (*)(void *))refreshPaneCurrentValue)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     PLAY_FOCUS_SE();
                     changed = 1;
@@ -25179,7 +25179,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(7, 4);
                     void *pane = *(void **)(self + 0x298 + anm * 4);
-                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    ((void (*)(void *))refreshPaneCurrentValue)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     PLAY_FOCUS_SE();
                     changed = 1;
@@ -25190,7 +25190,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(8, 4);
                     void *pane = *(void **)(self + 0x298 + anm * 4);
-                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    ((void (*)(void *))refreshPaneCurrentValue)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     PLAY_FOCUS_SE();
                     changed = 1;
@@ -25201,7 +25201,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(9, 4);
                     void *pane = *(void **)(self + 0x298 + anm * 4);
-                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    ((void (*)(void *))refreshPaneCurrentValue)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     PLAY_FOCUS_SE();
                     changed = 1;
@@ -25212,7 +25212,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(10, 4);
                     void *pane = *(void **)(self + 0x298 + anm * 4);
-                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    ((void (*)(void *))refreshPaneCurrentValue)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     PLAY_FOCUS_SE();
                     changed = 1;
@@ -25223,7 +25223,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 if (*(s32 *)self == 2) {
                     s32 anm = findEventSlot(17, 11);
                     void *pane = *(void **)(self + 0x298 + anm * 4);
-                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    ((void (*)(void *))refreshPaneCurrentValue)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     PLAY_FOCUS_SE();
                     changed = 1;
@@ -25234,7 +25234,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 if (*(s32 *)self == 2) {
                     s32 anm = findEventSlot(18, 11);
                     void *pane = *(void **)(self + 0x298 + anm * 4);
-                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    ((void (*)(void *))refreshPaneCurrentValue)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     PLAY_FOCUS_SE();
                     changed = 1;
@@ -25314,7 +25314,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
         found_entry:;
             *(s32 *)(self + 0x14) = index;
             void *obj = *(void **)(self + 0x268 + index * 4);
-            fn_800CF3EC(obj);
+            refreshPaneCurrentValue(obj);
             *(s32 *)((u8 *)obj + 0x14) = 1;
             void *callbackObject = *(void **)(self + 4);
             s32 (*callback)(s32, s32) =
@@ -25345,7 +25345,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                 *(s32 *)(self + 0xAC) = 0;
                 *(s32 *)(self + 0x14) = 4;
                 void *obj = *(void **)(self + 0x3D0);
-                fn_800CF3EC(obj);
+                refreshPaneCurrentValue(obj);
                 *(s32 *)((u8 *)obj + 0x14) = 1;
                 *(s32 *)(self + 0x10) = 0xE;
                 void *callbackObject = *(void **)(self + 4);
@@ -25366,10 +25366,10 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
             case 1: {
                 *(s32 *)(self + 0x14) = 2;
                 void *obj = *(void **)(self + 0x3C8);
-                fn_800CF3EC(obj);
+                refreshPaneCurrentValue(obj);
                 *(s32 *)((u8 *)obj + 0x14) = 1;
                 obj = *(void **)(self + 0x3EC);
-                fn_800CF3EC(obj);
+                refreshPaneCurrentValue(obj);
                 *(s32 *)((u8 *)obj + 0x14) = 1;
                 *(s32 *)(self + 0x10) = 0xA;
                 *(s32 *)self = 0;
@@ -25399,11 +25399,11 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
             }
             case 2: {
                 void *obj = *(void **)(self + 0x3C4);
-                fn_800CF3EC(obj);
+                refreshPaneCurrentValue(obj);
                 *(s32 *)((u8 *)obj + 0x14) = 1;
                 *(s32 *)(self + 0x14) = 9;
                 obj = *(void **)(self + 0x3E4);
-                fn_800CF3EC(obj);
+                refreshPaneCurrentValue(obj);
                 *(s32 *)((u8 *)obj + 0x14) = 1;
                 *(s32 *)(self + 0x10) = 0xA;
                 void *accessor = *(void **)(self + 0x1E0);
@@ -25475,7 +25475,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                     index = -1;
                 found_nine:
                     obj = *(void **)(self + 0x298 + index * 4);
-                    fn_800CF3EC(obj);
+                    refreshPaneCurrentValue(obj);
                     *(s32 *)((u8 *)obj + 0x14) = 1;
                     if (*(s32 *)(self + 0x80) == 0) {
                         void *callbackObject = *(void **)(self + 4);
@@ -25535,7 +25535,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         index = -1;
                     found_eleven:
                         obj = *(void **)(self + 0x298 + index * 4);
-                        fn_800CF3EC(obj);
+                        refreshPaneCurrentValue(obj);
                         *(s32 *)((u8 *)obj + 0x14) = 1;
                         s32 value = *(s32 *)(self + 0x80) + 1;
                         *(s32 *)(self + 0x80) = value;
@@ -25576,7 +25576,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         index = -1;
                     found_twelve:
                         obj = *(void **)(self + 0x298 + index * 4);
-                        fn_800CF3EC(obj);
+                        refreshPaneCurrentValue(obj);
                         *(s32 *)((u8 *)obj + 0x14) = 1;
                         void *callbackObject = *(void **)(self + 4);
                         s32 (*callback)(s32, s32) =
@@ -25613,7 +25613,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                     index = -1;
                 found_eight:
                     obj = *(void **)(self + 0x298 + index * 4);
-                    fn_800CF3EC(obj);
+                    refreshPaneCurrentValue(obj);
                     *(s32 *)((u8 *)obj + 0x14) = 1;
                     index = 0;
                     entry = lbl_802F4588;
@@ -25628,7 +25628,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                     index = -1;
                 found_six:
                     obj = *(void **)(self + 0x298 + index * 4);
-                    fn_800CF3EC(obj);
+                    refreshPaneCurrentValue(obj);
                     *(s32 *)((u8 *)obj + 0x14) = 1;
                     s32 value = *(s32 *)(self + 0x80) + 1;
                     *(s32 *)(self + 0x80) = value;
@@ -25659,7 +25659,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         index = -1;
                     found_fourteen:
                         obj = *(void **)(self + 0x298 + index * 4);
-                        fn_800CF3EC(obj);
+                        refreshPaneCurrentValue(obj);
                         *(s32 *)((u8 *)obj + 0x14) = 1;
                         void *callbackObject2 = *(void **)(self + 4);
                         s32 (*callback2)(s32, s32) =
@@ -25711,7 +25711,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                     index = -1;
                 found_e_six:
                     obj = *(void **)(self + 0x298 + index * 4);
-                    fn_800CF3EC(obj);
+                    refreshPaneCurrentValue(obj);
                     *(s32 *)((u8 *)obj + 0x14) = 1;
                     void *callbackObject = *(void **)(self + 4);
                     s32 (*callback)(s32, s32) =
@@ -25739,7 +25739,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                     index = -1;
                 found_d_eight:
                     obj = *(void **)(self + 0x298 + index * 4);
-                    fn_800CF3EC(obj);
+                    refreshPaneCurrentValue(obj);
                     *(s32 *)((u8 *)obj + 0x14) = 1;
                     callbackObject = *(void **)(self + 4);
                     callback = *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
@@ -25775,7 +25775,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                     index = -1;
                 found_five:
                     obj = *(void **)(self + 0x298 + index * 4);
-                    fn_800CF3EC(obj);
+                    refreshPaneCurrentValue(obj);
                     *(s32 *)((u8 *)obj + 0x14) = 1;
                     *(s32 *)(self + 0x10) = 3;
                     *(u8 *)(self + 0x88) = 1;
@@ -25825,7 +25825,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                 index = -1;
             found_thirteen:
                 obj = *(void **)(self + 0x298 + index * 4);
-                fn_800CF3EC(obj);
+                refreshPaneCurrentValue(obj);
                 *(s32 *)((u8 *)obj + 0x14) = 1;
                 *(s32 *)(self + 0x10) = 0xD;
                 *(s32 *)self = 0;
@@ -25876,7 +25876,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                 index = -1;
             found_twenty:
                 obj = *(void **)(self + 0x298 + index * 4);
-                fn_800CF3EC(obj);
+                refreshPaneCurrentValue(obj);
                 *(s32 *)((u8 *)obj + 0x14) = 1;
                 *(s32 *)(self + 0x10) = 0xD;
                 *(s32 *)(self + 0xAC) = -1;
@@ -25944,14 +25944,14 @@ extern "C" void reset_btn__Q210homebutton10HomeButtonFv(void *arg0) {
             j=-1;
 found:
             pane=*(void**)(self+0x268+j*4);
-            fn_800CF3EC(pane);
+            refreshPaneCurrentValue(pane);
             *(s32*)((u8*)pane+0x14)=1;
             *(s32*)(cursor+0x1c)=0;
         }
     }
     if(*(s32*)(self+0x1c+*(s32*)(self+8)*4)) {
         pane2=*(void**)(self+0x3f0);
-        fn_800CF3EC(pane2);
+        refreshPaneCurrentValue(pane2);
         *(s32*)((u8*)pane2+0x14)=1;
         *(s32*)(self+0x1c+(*(s32*)(self+8)+1)*4)=0;
     }
@@ -25966,7 +25966,7 @@ found:
                 j=-1;
 found20:
                 pane4=*(void**)(self+0x298+j*4);
-                fn_800CF3EC(pane4);
+                refreshPaneCurrentValue(pane4);
                 *(s32*)((u8*)pane4+0x14)=1;
                 *(s32*)(self+0x1c+*(s32*)(self+8)*4)=0;
             }
@@ -25979,7 +25979,7 @@ found20:
             j=-1;
 found3:
             pane5=*(void**)(self+0x298+j*4);
-            fn_800CF3EC(pane5);
+            refreshPaneCurrentValue(pane5);
             *(s32*)((u8*)pane5+0x14)=1;
             *(s32*)(self+0x1c+*(s32*)(self+8)*4)=0;
         }

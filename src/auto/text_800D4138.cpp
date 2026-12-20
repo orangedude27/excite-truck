@@ -3502,8 +3502,8 @@ void homebutton::GroupAnmController::do_calc() {
 }
 #pragma pop
 
-#pragma dont_inline fn_800CF3EC
-extern "C" void fn_800CF3EC(void *spec);
+#pragma dont_inline refreshPaneCurrentValue
+extern "C" void refreshPaneCurrentValue(void *spec);
 
 
 void homebutton::FrameController::calc() {
@@ -5302,12 +5302,12 @@ void homebutton::HomeButton::calc_battery(int n) {
     if (rec[0x16C] < 2) {
         index = findEventSlot(n + 0x1F, 0x15);
         obj = ((void **)self)[index + 166];
-        ((void (*)(void *))fn_800CF3EC)(obj);
+        ((void (*)(void *))refreshPaneCurrentValue)(obj);
         *(s32 *)((u8 *)obj + 0x14) = 1;
     } else {
         index = findEventSlot(n + 0x1F, 0x11);
         obj = ((void **)self)[index + 166];
-        ((void (*)(void *))fn_800CF3EC)(obj);
+        ((void (*)(void *))refreshPaneCurrentValue)(obj);
         *(s32 *)((u8 *)obj + 0x14) = 1;
     }
     if (*(s32 *)(self + 0x78) < 0x64) *(s32 *)(self + 0x78) = 0;
@@ -5346,7 +5346,7 @@ extern "C" f32 lbl_80560E04, lbl_80560E08;
 extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 
-extern "C" void fn_800CF3EC(void *);
+extern "C" void refreshPaneCurrentValue(void *);
 extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
@@ -5442,7 +5442,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
             i = -1;
 found_entry:
             void *pane = *(void **)(((u8 *)arg0) + 0x268 + i * 4);
-            fn_800CF3EC(pane);
+            refreshPaneCurrentValue(pane);
             *(s32 *)((u8 *)pane + 0x14) = 1;
             if (*(s32 *)((u8 *)arg0) == 0) {
                 if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
@@ -5476,7 +5476,7 @@ found_entry:
                     }
                     if (activate) {
                         void *right = *(void **)(((u8 *)arg0) + 0x3CC);
-                        fn_800CF3EC(right);
+                        refreshPaneCurrentValue(right);
                         *(s32 *)((u8 *)right + 0x14) = 1;
                         *(s32 *)(((u8 *)arg0) + 0x70) = 3;
                         *(s32 *)(((u8 *)arg0) + 0x68) = 0;
@@ -5575,7 +5575,7 @@ found_case1_4:;
                         *(s32 *)(((u8 *)arg0) + 0x6C) = index;
                     } else {
                         void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                        fn_800CF3EC(pane);
+                        refreshPaneCurrentValue(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         *(s32 *)(((u8 *)arg0) + 0x74) = index;
                         *(s32 *)(((u8 *)arg0) + 0x6C) = 0;
@@ -5666,7 +5666,7 @@ found_case1b_4:;
                         *(s32 *)(((u8 *)arg0) + 0x6C) = index;
                     } else {
                         void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                        fn_800CF3EC(pane);
+                        refreshPaneCurrentValue(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         *(s32 *)(((u8 *)arg0) + 0x74) = index;
                         *(s32 *)(((u8 *)arg0) + 0x6C) = 0;
@@ -5706,7 +5706,7 @@ found_case1b_4:;
 found_entry_1:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
                     if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
+                        refreshPaneCurrentValue(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         changed = 1;
                     }
@@ -5749,7 +5749,7 @@ found_entry_1:;
 found_entry_2:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
                     if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
+                        refreshPaneCurrentValue(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         changed = 1;
                     }
@@ -5792,7 +5792,7 @@ found_entry_2:;
 found_entry_3:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
                     if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
+                        refreshPaneCurrentValue(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         changed = 1;
                     }
@@ -5835,7 +5835,7 @@ found_entry_3:;
 found_entry_4:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
                     if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
+                        refreshPaneCurrentValue(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
                         changed = 1;
                     }
@@ -5877,7 +5877,7 @@ found_entry_4:;
                     index = -1;
 found_entry_5:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
+                    refreshPaneCurrentValue(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     changed = 1;
                     if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
@@ -5916,7 +5916,7 @@ found_entry_5:;
                     index = -1;
 found_entry_6:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
+                    refreshPaneCurrentValue(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     changed = 1;
                     if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
@@ -5955,7 +5955,7 @@ found_entry_6:;
                     index = -1;
 found_entry_7:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
+                    refreshPaneCurrentValue(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     changed = 1;
                     if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
@@ -5994,7 +5994,7 @@ found_entry_7:;
                     index = -1;
 found_entry_8:;
                     void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
+                    refreshPaneCurrentValue(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
                     changed = 1;
                     if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
