@@ -4,7 +4,7 @@ extern int lbl_8034AC48, lbl_8055FAA8, lbl_8055FAAC;
 extern void initTreeHit(void);
 extern void registerDebugCounter(void *, void *);
 extern int isSoftWaterMapPresent(void);
-extern int fn_802BD210();
+extern int loadTreeListResource();
 extern void fn_802C2914(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -26,7 +26,7 @@ extern int callWithCallback(void *, int);
    sActiveTreeHandle): entryCount entries of TREE_ENTRY_SIZE bytes at `entries`,
    every entry beginning with the tree's name (findTreeByName looks one up).
    Each entry carries three lists: the frame list at +0x20 and two near
-   lists at +0x28 and +0x30 (see fn_802BD210). */
+   lists at +0x28 and +0x30 (see loadTreeListResource). */
 #define TREE_ENTRY_SIZE 0x38
 struct TreeList {
     unsigned int entryCount;
@@ -660,7 +660,7 @@ int fn_802BA580(int, float *, float);
 
 #pragma push
 #pragma processor 750
-int fn_802BD210(void *arg0)
+int loadTreeListResource(void *arg0)
 {
   extern void *getResourceData(void *, unsigned int, unsigned int *, int, int, unsigned char *);
   extern void *operatorNew(int, int);
@@ -982,7 +982,7 @@ extern int __cntlzw(unsigned int);
 #define InitTreeDesc    fn_802BCBDC
 #define RegisterCounter registerDebugCounter
 #define HasMapTexture   isSoftWaterMapPresent
-#define LoadTreeList    fn_802BD210
+#define LoadTreeList    loadTreeListResource
 #define AllocNamed      operatorNew
 #define InitDispatch    fn_802C2914
 
@@ -1022,10 +1022,10 @@ extern int __cntlzw(unsigned int);
 #undef InitDispatch
 }
 #pragma scheduling on
-/* Chained initializer: parses the tree/resource data (fn_802BD210) and then
+/* Chained initializer: parses the tree/resource data (loadTreeListResource) and then
  * sets up each entry's render state (fn_802C1550). */
 void initTreeVolumesAndClasses(void* alarm) {
-    fn_802C1550(fn_802BD210(alarm));
+    fn_802C1550(loadTreeListResource(alarm));
 }
 
 void finalizeTreeVolumes(void);
@@ -1158,7 +1158,7 @@ void DrawList_RestoreNormalMode(void);
 void disableCpuLighting(void);
 
 /* One "tree-volume" entry of the list at sTreeVolumeList (fn_802BCBDC fills one in
- * per tree-volume item, fn_802BD210 hangs the treelist.trl wrapper on it at
+ * per tree-volume item, loadTreeListResource hangs the treelist.trl wrapper on it at
  * +0x58).  The CPU-light pass reads the far model's light handle (+0x1C) and
  * texture set (+0x20), that model's level (+0x24) and the wrapper (+0x58). */
 #define TREE_VOLUME_SIZE 0x60
@@ -1173,7 +1173,7 @@ struct TreeVolume {
              char pad5C[4];
 };
 
-/* The treelist.trl wrapper allocated by fn_802BD210: the tree's frame-list
+/* The treelist.trl wrapper allocated by loadTreeListResource: the tree's frame-list
  * points and the two near-list groups built over them (releaseTreeListWrapper releases
  * all three lists). */
 struct TreeLightObject {
