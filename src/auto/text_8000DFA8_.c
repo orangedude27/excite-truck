@@ -2043,9 +2043,9 @@ f32 fn_80011E60(void) {
     return regionAnchorRecords[regionId * 5 + 2];
 }
 
-f32 getRegionAnchorTop(s32 regionId) {
+f32 getRegionAnchorTop(s32 regionIndex) {
     /* Vertical anchor for layout region regionId: the [0] column of its 5-float record in regionAnchorRecords, the companion to the horizontal anchor at [2]. */
-    return regionAnchorRecords[regionId * 5];
+    return regionAnchorRecords[regionIndex * 5];
 }
 
 __declspec(section ".sdata") extern char sDigitCharFormat[];
