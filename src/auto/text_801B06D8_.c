@@ -42,7 +42,7 @@ extern f32 sGreenFlagDeadline;
 extern s32 sDeitySlotOrderTable[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (sortDeitySlotsByRank) */
 extern s32 sDeityUpdateQueue[];
 extern void *lbl_8055E694;
-extern f32 lbl_805625F0;
+extern f32 sFloatNegativeOne;
 extern void *sSubtaskManager;
 extern u8 sDeityMode;
 extern void Abend_Panic(const char *, s32, s32);
@@ -313,7 +313,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
 
 void resetDeityRequestState(void *obj) {
     /* Reset this object's +0x2C flag to 0 and its +0x30 value to the -1.0 default. */
-    register f32 defaultValue = lbl_805625F0;
+    register f32 defaultValue = sFloatNegativeOne;
     *(u8 *)((u8 *)obj + 0x2C) = 0;
     *(f32 *)((u8 *)obj + 0x30) = defaultValue;
 }
@@ -589,7 +589,7 @@ extern s32 isDeitySlotPcarRecord(s32);
 #pragma cplusplus reset
 #pragma pop
 
-extern f32 lbl_805625F0;
+extern f32 sFloatNegativeOne;
 extern void *sSubtaskManager;
 extern u8 sDeityMode;
 #pragma cplusplus on
@@ -1765,7 +1765,7 @@ extern "C" void fn_801B265C(void) {
         for (n = 0, off = 0; n < (s32)sDeitySlotCount; off += 0x80, n++) {
             obj = (u8 *)sDeitySlotTable + off;
             {
-                f32 value = lbl_805625F0;
+                f32 value = sFloatNegativeOne;
                 f32 other;
                 f32 mag;
                 if (*(s32 *)(*(u8 **)(obj + 0x5C) + 0x1F0) == 0x51) {
