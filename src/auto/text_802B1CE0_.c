@@ -424,18 +424,18 @@ int randomIntInRange(int, int, int);
 #pragma push
 #pragma optimization_level 3
 #pragma opt_pointer_aliasing on
-/* Append *pValue to the pointer vector's data array, advance its count, and
+/* Append *value to the pointer vector's data array, advance its count, and
  * return the address of the newly filled slot. */
-void **appendMaterialListEntry(void *vec, void **__restrict pValue) {
-    int index;
-    void **data;
-    int newIndex;
-    index = ((int *)vec)[1];
-    data = *(void ***)vec;
-    newIndex = index + 1;
-    ((int *)vec)[1] = newIndex;
-    data[index] = *pValue;
-    return &data[index];
+void **appendMaterialListEntry(void *list, void **__restrict value) {
+    int count;
+    void **entries;
+    int nextCount;
+    count = ((int *)list)[1];
+    entries = *(void ***)list;
+    nextCount = count + 1;
+    ((int *)list)[1] = nextCount;
+    entries[count] = *value;
+    return &entries[count];
 }
 #pragma pop
 
