@@ -5869,7 +5869,7 @@ u8 bta_dm_pin_cback(u8 *bd_addr, u8 *pin_info, u8 *pin_name) {
     return 1;
 }
 
-/* Return the fixed constant 11 (0xB) used by the Bluetooth security layer. */
+/* DM link-key-request callback: always refuse the request (BTM_NOT_AUTHORIZED, 11). */
 s32 btaDmLinkKeyRequestCback(void) { return 0xB; }
 
 static UINT8 bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, UINT8 *link_key) {
