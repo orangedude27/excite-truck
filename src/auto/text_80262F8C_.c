@@ -140,7 +140,7 @@ void fn_8026311C(void) {
     extern const u8 lbl_80346248[];
     extern const u8 lbl_80346270[];
     extern const u8 controllerSpeakerOptionName[];
-    extern const u8 lbl_80346294[];
+    extern const u8 controllerSpeakerSaveOptionName[];
     extern const u8 lbl_803462B8[];
     extern const u8 lbl_803462C8[];
     extern const u8 lbl_80498F40[];
@@ -305,7 +305,7 @@ void fn_8026311C(void) {
             ((void (*)(s32, const u8 *, u8))setBoolOption)(
                 *(s32 *)(v30 + 0x24) + 8, lbl_803462B8, *(u8 *)(v30 + 0x28));
             ((void (*)(s32, const u8 *, u8))setBoolOption)(
-                *(s32 *)(v29b + 0x24) + 8, lbl_80346294, *(u8 *)(v29b + 0x28));
+                *(s32 *)(v29b + 0x24) + 8, controllerSpeakerSaveOptionName, *(u8 *)(v29b + 0x28));
             k += 1;
             v30 += 0x30;
             v29b += 0x34;
@@ -626,12 +626,12 @@ extern const u8 controllerSpeakerOptionName[];
     *(s32 *)((u8 *)item + 0x2C) |= 1 << storedChannel;
 }
 #pragma pop
-extern const u8 lbl_80346294[];
+extern const u8 controllerSpeakerSaveOptionName[];
 void fn_80263BCC(void *setting) {
     /* Write this setting's "controller_speaker" option: section index + 8, its
      * current byte value at +0x28, and the index itself. */
     s32 index = *(s32 *)((u8 *)setting + 0x24);
-    setBoolOption(index + 8, lbl_80346294, *((u8 *)setting + 0x28), index);
+    setBoolOption(index + 8, controllerSpeakerSaveOptionName, *((u8 *)setting + 0x28), index);
 }
 
 #pragma scheduling invalid_target
