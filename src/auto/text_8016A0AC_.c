@@ -80,7 +80,7 @@ extern char lbl_8055A1F8[];
 extern char lbl_8055A200[];
 extern void fn_8016B4F0(u8*);
 extern u8 *releaseModelEntryElement(u8*, s32);
-extern void fn_8016B544(u8*);
+extern void initModelRecordElement(u8*);
 extern void *releaseModelRecordElement(void*, s32);
 extern char lbl_804302E0[];
 extern float lbl_8056195C;
@@ -585,7 +585,7 @@ s32 buildCoursePathGraph(s32 unused) {
         aMgr->limit = 0;
     }
     aMgr->cap = 0xb4;
-    aMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510), fn_8016B544, releaseModelRecordElement, 0x48, aMgr->cap);
+    aMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510), initModelRecordElement, releaseModelRecordElement, 0x48, aMgr->cap);
     aMgr->data = aMgr->ptr10;
     aMgr->limit = aMgr->cap;
     aMgr->count = 0;
@@ -743,7 +743,7 @@ void fn_8016B4F0(u8* element) { *element = 0; }
 
 /* Pool-element initializer for the A manager: clear a newly allocated element's
  * first (in-use/state) byte, matching the clear in the release callback releaseModelRecordElement. */
-void fn_8016B544(u8* element) { *element = 0; }
+void initModelRecordElement(u8* element) { *element = 0; }
 
 /* Reset the object's byte flag and optionally free it. */
 /* Scalar deleting destructor for a model-record element: clears the element's first byte flag and, when the delete flag is set, frees the element's memory (via the C++ operator delete helper). */ void *releaseModelRecordElement(void *object, s32 deleteFlag) {
