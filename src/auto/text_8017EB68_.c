@@ -2012,13 +2012,13 @@ extern void queueInputEvent(int, int, int);
 
 /* Store the control flag at +0x350; when it is cleared, recenter the steering
  * of the (non-negative) axis index kept at +0x8. */
-void setControlFlagAndCenterSteering(void *self, int flag) {
-    int stackHead;
+/* Store the control flag at +0x350; when it is cleared, recenter the steering of the (non-negative) pad index at +0x8. */ void setControlFlagAndCenterSteering(void *self, int flag) {
+    int axStackHead;
     *(unsigned char *)((char *)self + 0x350) = flag;
     if (flag != 0) return;
-    stackHead = *(int *)((char *)self + 8);
-    if (stackHead < 0) return;
-    ((void (*)(int))centerControllerSteering)(stackHead);
+    axStackHead = *(int *)((char *)self + 8);
+    if (axStackHead < 0) return;
+    ((void (*)(int))centerControllerSteering)(axStackHead);
 }
 
 /* Stop the sound/event on a slot when it is valid and its owner is not type 0x11. */
