@@ -96,7 +96,7 @@ static inline void fn_801C7C04_load2(f32 *out, Vec *v) {
 }
 extern char emptyLineString[4];
 
-extern char lbl_8055E839;
+extern char gTimelineEntryListShown;
 extern s32 lbl_8055E828;
 extern s32 gDebugMenuIndex;
 extern s32 gDebugMenuItem;
@@ -1825,15 +1825,15 @@ void fn_801C7374(void) {
 }
 
 void showEntryListPanel(void) {
-#define sEntryListShown lbl_8055E839
+#define sEntryListShown gTimelineEntryListShown
     /* Raise the flag that shows the debug timeline entry-list panel. */
     sEntryListShown = 1;
 #undef sEntryListShown
 }
 
-extern char lbl_8055E839;
+extern char gTimelineEntryListShown;
 void fn_801C7388(void) {
-#define sEntryListShown lbl_8055E839
+#define sEntryListShown gTimelineEntryListShown
     /* Hide the debug timeline entry-list panel. */
     sEntryListShown = 0;
 #undef sEntryListShown
@@ -3962,7 +3962,7 @@ void fn_801CA67C(void)
             sprintf(buffer, lbl_80336B00 + 0xf6c, 'h');
             ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, buffer, -1);
         }
-        if ((u8) lbl_8055E839 != 0) {
+        if ((u8) gTimelineEntryListShown != 0) {
             drawScreenRect(0xa, 0x7d, 0x104, lineHeight * 0xe + 0x7d, lbl_8055E7DC);
             ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, 0x7d, lbl_80336B00 + 0xf78, 0xe6969696);
             y = lineHeight * 2 + 0x7d;
@@ -4038,7 +4038,7 @@ void fastForwardTime(void);
 #define sOverlayHidden    lbl_8055E7E0 /* 'h': overlay shows only "HIDDEN ('H')" */
 #define sRestartRequested lbl_8055E7E1 /* 'r': interlude restart was asked for */
 #define sFreeCamera       lbl_8055E80C /* 'c': interlude stops driving the camera */
-#define sEntryListShown   lbl_8055E839 /* the timeline entry list panel is up */
+#define sEntryListShown   gTimelineEntryListShown /* the timeline entry list panel is up */
 #define INTERLUDE_FILE    lbl_8033701C /* 'l' saves the timeline here */
 #define KEY_CURSOR_LEFT   0x126        /* debug keyboard cursor messages */
 #define KEY_CURSOR_RIGHT  0x128
