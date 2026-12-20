@@ -3020,7 +3020,7 @@ extern "C" s32 getInvalidMenuItemValue(void) {
 /* Opaque mid-grey ARGB, the colour menu code uses for disabled entries. */
 #define DISABLED_ITEM_COLOR 0xFF808080
 /* Return the disabled-menu-item colour: opaque mid-grey (ARGB 0xFF808080). */
-extern "C" s32 getDisabledMenuItemColor(void) {
+/* Returns the disabled-menu-item colour: opaque mid-grey (ARGB 0xFF808080). */ extern "C" s32 getDisabledMenuItemColor(void) {
     return DISABLED_ITEM_COLOR;
 }
 
