@@ -2226,7 +2226,7 @@ tBTM_STATUS BTM_SetLinkPolicy(BD_ADDR remote_bda, UINT16 *settings)
 }
 #pragma pop
 /* Set btm_cb's default ACL link policy mask (btm_def_link_policy at +0x4C4). */
-void btmSetDefaultLinkPolicy(s16 linkPolicy) {
+/* Set btm_cb's default ACL link policy mask (btm_def_link_policy at +0x4C4). */ void btmSetDefaultLinkPolicy(s16 linkPolicy) {
     *(s16 *)(btmControlBlock + 0x4C4) = linkPolicy;
 }
 
