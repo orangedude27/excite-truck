@@ -679,9 +679,7 @@ void __AXDSPInitCallback_801769E0(void) {
 
 void Sound_start(void) {
     /* Request sound-init state 2 (reset the one-shot flag), then run the DSP init hook. */
-#define sSoundInitState gSoundInitState
-    sSoundInitState = 2;
-#undef sSoundInitState
+    gSoundInitState = 2;
     fn_8013A208();
 }
 
