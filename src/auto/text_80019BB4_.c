@@ -4,7 +4,7 @@
 extern char lbl_8055D598[4];
 extern void fn_8000D838(void *record);
 /* Register this module's static-destructor record so its destructor runs at program exit. */
-void registerModuleStaticDtor(void) {
+/* .ctors thunk: chain this module's static-destructor record onto the global list so it runs at program exit. */ void registerModuleStaticDtor(void) {
 #define sDtorRecord lbl_8055D598
     fn_8000D838(sDtorRecord);
 #undef sDtorRecord
