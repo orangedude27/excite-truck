@@ -805,7 +805,7 @@ void fn_80203EC0(void) {
     }
 }
 
-void fn_80203EF4(void) {
+void drawShadowMapIfEnabled(void) {
     /* If the shadow-map enable flag is set, run the shadow/SWL map work for the current map slot. */
     if (sShadowMapEnabled == 0) {
         return;
@@ -814,7 +814,7 @@ void fn_80203EF4(void) {
 }
 
 /* Empty hook closing the scene draw group, right after the shadow/SWL-map pass
- * fn_80203EF4: the shipped game leaves it a bare `blr`. */
+ * drawShadowMapIfEnabled: the shipped game leaves it a bare `blr`. */
 void fn_80203F0C(void) {
 
 }
