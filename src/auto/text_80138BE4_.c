@@ -35,8 +35,8 @@ extern const float lbl_805613B8;
 void classifyMotionCrossingClamped();
 #pragma dont_inline on
 /* Return nonzero when a*b is negative, i.e. the two values have opposite signs (opposite_signs in the motion-crossing solver). */
-int oppositeSigns(float a, float b) {
-    return (a * b) < ZERO;
+/* Return nonzero when x*y is negative, i.e. the two values have opposite signs. */ int oppositeSigns(float x, float y) {
+    return (x * y) < ZERO;
 }
 #pragma dont_inline reset
 
