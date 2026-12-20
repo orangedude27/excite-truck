@@ -881,8 +881,8 @@ void fn_802DABA4(const float *arg0_in) {
     StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4));
 }
 
-/* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized by setting its initialized flag to 1. */ void BoneHandleAlloc_markInitialized(void) {
-    /* Mark the BoneHandleAlloc stack allocator as initialized. */
+/* Set the initialized flag of the global BoneHandleAlloc stack allocator. */
+void BoneHandleAlloc_markInitialized(void) {
     ((struct StackAlloc *)boneHandleAlloc)->initialized = 1;
 }
 
