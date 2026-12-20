@@ -519,7 +519,7 @@ void restartBrushRefreshTimer(void) {
 
 #pragma pop
 /* Return nonzero when the debug viewer's selected-object index is at its sentinel value 7. */
-s32 isNoDebugObjectSelected(void) {
+/* Returns 1 when the debug viewer's selected-object index is at the sentinel 7 (no valid object selected). */ s32 isNoDebugObjectSelected(void) {
 #define objectIndex debugSelectedObjectIndex
     return objectIndex == 7;
 #undef objectIndex
