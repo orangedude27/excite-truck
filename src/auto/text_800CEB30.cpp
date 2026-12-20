@@ -4696,10 +4696,10 @@ extern "C" void fn_800D11E0(void* controller) {
 extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *, s32);
 extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
 #pragma opt_tail_call on
-extern "C" void connectRemoteSpkChannel(void *spkChannel) {
+/* Connect the Wii Remote speaker channel described by descriptor (RemoteSpk at +0x24, channel id at +0) via RemoteSpk::Connect. */ extern "C" void connectRemoteSpkChannel(void *descriptor) {
     /* Connect the Wii Remote speaker channel described by spkChannel: forward
        its RemoteSpk object (+0x24) and channel id (+0) to RemoteSpk::Connect. */
-    Connect__Q210homebutton9RemoteSpkFl(*(void **)((char *)spkChannel + 0x24), *(s32 *)spkChannel);
+    Connect__Q210homebutton9RemoteSpkFl(*(void **)((char *)descriptor + 0x24), *(s32 *)descriptor);
 }
 extern "C" void fn_800D1200(void) {
     /* No-op reset hook invoked on each homebutton::Controller while the
