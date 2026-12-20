@@ -45,7 +45,7 @@ extern void setScreenCaptureRect(s32, s32, s32, s32);
 extern const char mirrorModeKey[];
 /* Queries the "mirror_mode" setting for the given key/index through the
  * resource lookup in Difficulty_ReadBool; returns nonzero when it is enabled. */
-s32 isMirrorModeEnabled(s32 key, s32 index) {
+/* Return nonzero when the "mirror_mode" setting (mirrorModeKey) is enabled for the given key/index. */ s32 isMirrorModeEnabled(s32 key, s32 index) {
     return Difficulty_ReadBool((s32)&mirrorModeKey, key, index);
 }
 
