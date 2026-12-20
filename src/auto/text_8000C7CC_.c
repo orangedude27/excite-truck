@@ -386,7 +386,7 @@ u8 Sound_isActive(void) {
 #undef sAudioActiveFlag
 }
 
-s32 findGameLoopMenuPlayerIndex(void) {
+/* Returns a free player index for the game-loop menu, or -1 when audio is already active. */ s32 findGameLoopMenuPlayerIndex(void) {
     /* Return a free audio slot index, or -1 when audio is already active. */
     if (audioActiveFlag != 0) {
         return -1;
