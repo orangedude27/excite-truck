@@ -3263,7 +3263,7 @@ extern "C" void *createAnimPlayer(s32, s32, s32);
 extern "C" void *loadAnimResource(char *);
 extern "C" void fn_801E6CC8(void *, s32);
 extern "C" s32 randomIntInRange(s32, s32, s32);
-extern "C" void fn_801FC4D8(void **, void *);
+extern "C" void pushNodeOntoListHead(void **, void *);
 extern "C" __declspec(section ".sdata") const char lbl_8055B3A8[];
 extern "C" __declspec(section ".sdata") const char lbl_8055B3B0[];
 extern "C" const char lbl_8033B56C[];
@@ -3370,12 +3370,12 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
         *(u32 *)((u8 *)object + 0x68) = 0;
         *(u8 *)((u8 *)object + 0x58) = lbl_8055EC40;
     }
-    fn_801FC4D8((void **)&sStageAnimList, object);
+    pushNodeOntoListHead((void **)&sStageAnimList, object);
 }
 
 /* Push node onto the front of the intrusive singly-linked list whose head pointer is list;
  * each node's next link is stored at offset 0x68. */
-extern "C" void fn_801FC4D8(void **list, void *node) {
+extern "C" void pushNodeOntoListHead(void **list, void *node) {
     *(void **)((u8 *)node + 0x68) = *list;
     *list = node;
 }
