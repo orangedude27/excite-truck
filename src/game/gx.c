@@ -3160,8 +3160,8 @@ void *gxGetIndirectTexObj(void) {
 }
 
 #pragma dont_inline on
-/* Return the GXTexObj at +0x24 of the global GX state block held in gEnvMapTexRecord;
- * the caller loads it as the indirect texture (GXLoadTexObj, map 6). */
+/* GXTexObj at +0x24 of the global GX state block (gEnvMapTexRecord);
+ * callers load it as the indirect texture via GXLoadTexObj (map 6). */
 void* gxStateTexObj(void) {
     struct { char pad[0x24]; char texObj; } *state;
     state = gEnvMapTexRecord;
