@@ -1999,7 +1999,7 @@ void fn_80011A5C(s32 arg0)
     return gLayoutRegionTops[regionId][5];
 }
 
-f32 getScreenLayoutLeft(void) {
+/* Left edge of the whole-screen layout box gScreenLayoutBox ({top, left, right, bottom}). */ f32 getScreenLayoutLeft(void) {
     /* Left edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
     return gScreenLayoutBox[1];
 }
