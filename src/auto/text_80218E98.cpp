@@ -10383,8 +10383,8 @@ extern "C" s32 fn_80229CAC(s32 base) {
 }
 
 extern "C" void stopWidgetAnimation(void *widget) {
-    /* Clear this VfWidget's flag byte at +0x244 and, when its layout option
-     * (+0x1A) is set, mark it dirty (+0x234) so it gets redrawn. */
+    /* Stop a UI widget's animation: clear its animating flag (+0x244) and mark
+       it dirty (+0x234) so it gets redrawn when it is enabled (+0x1A). */
     (*(u8 *)((u8 *)widget + 0x244)) = 0;
     if ((*(u8 *)((u8 *)widget + 0x1A)) != 0) {
         (*(u8 *)((u8 *)widget + 0x234)) = 1;
