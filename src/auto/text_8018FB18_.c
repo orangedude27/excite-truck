@@ -2659,7 +2659,7 @@ void fn_80192BE4(void) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void fn_80192C10(void *self) {
+extern "C" void invokeChildVirtual58(void *self) {
     /* Forward the f20() virtual call to the child object held at +4 of the container. */
     class VTable {
     public:
