@@ -1271,7 +1271,7 @@ extern unsigned char lbl_802F9AE0[]; __declspec(section ".sdata") extern char lb
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void initVehicleRenderConfig(void *arg0, char *arg1, int arg2, int arg3, char *arg4) {
+/* Load the car's .val value file and initialize the vehicle object's render config: driver/vehicle entries, per-entry models and handles, and the X-ray context. */ extern "C" void initVehicleRenderConfig(void *arg0, char *arg1, int arg2, int arg3, char *arg4) {
     VObj_801EE0E0 *table;
     char nameBuf[0x100];
     char big3A0[0x100];
