@@ -2154,12 +2154,12 @@ void fn_801D6C68(void *arg0)
     *(int*)((char*)soundEffect + 4) = 1;
 }
 #pragma scheduling on
-void initTextASE(UnkStruct_801D701C *object) {
+/* Text ASE ctor: install its vtable at +0 and clear state. */ void initTextASE(UnkStruct_801D701C *textASE) {
     /* Constructor: install the type/vtable table textASEVtable in the object's
        first field and reset its state. */
     extern char textASEVtable[];
-    object->name = textASEVtable;
-    object->state = 0;
+    textASE->name = textASEVtable;
+    textASE->state = 0;
 }
 #pragma scheduling reset
 /* Scalar deleting destructor for a text action-sequence element (the type built by
