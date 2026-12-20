@@ -797,7 +797,7 @@ void drawVehicleParts(void *vehicleRender) {
 
 extern long GetPlayerEntryFlag(long);
 extern long GetPlayerEntryFlag1(long);
-extern void fn_801F1378(void *, void *, float);
+extern void drawDetachedWheel(void *, void *, float);
 extern void fn_801EDD68(void *);
 extern unsigned char lbl_8055EBC4;
 #pragma push
@@ -846,7 +846,7 @@ extern unsigned char lbl_8055EBC4;
             recordOffset = 0;
             do {
                 record = (char *)*(void **)((char *)vehicleRender + 0x3C) + recordOffset;
-                fn_801F1378(*(void **)(slotBase + 0x4D4), record, *(float *)(record + 0xB0));
+                drawDetachedWheel(*(void **)(slotBase + 0x4D4), record, *(float *)(record + 0xB0));
                 wheel++;
                 recordOffset += 0x6C;
                 slotBase += 4;

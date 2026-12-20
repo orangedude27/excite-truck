@@ -608,6 +608,7 @@ int initWheelModPool(void) {
         rec->mod.lodCount = 0;
         rec->shadowLods.count = 0;
     }
+    return 0;
 }
 int freeNewArrayBlock(int);
 void MRModel_ReleaseModel(int);
@@ -883,7 +884,7 @@ void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float sca
 }
 
 /* Draw a detached wheel with its nearest (lod0) model, unless state 3 hides the wheel. */
-void fn_801F1378(WheelInstance *wheel) {
+void drawDetachedWheel(WheelInstance *wheel) {
     if (wheel->state != 3)
         drawWheelInstance(wheel, 0, wheel->spinAngle);
 }
