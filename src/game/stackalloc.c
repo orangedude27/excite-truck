@@ -884,7 +884,7 @@ void BoneHandleAlloc_markInitialized(void) {
     ((struct StackAlloc *)boneHandleAlloc)->initialized = 1;
 }
 
-/* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready). */
-/* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready); callers use it to choose a draw variant. */ unsigned char getBoneHandleAllocStatus(void) {
+/* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready); callers use it to choose a draw variant. */
+unsigned char getBoneHandleAllocStatus(void) {
     return ((struct StackAlloc *)boneHandleAlloc)->status;
 }
