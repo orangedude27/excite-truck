@@ -532,7 +532,7 @@ extern "C" s32 vfUpdateMountState(void *);
 extern "C" void vfLockRelease(void *arg0);
 extern "C" s32 vfLockAcquire(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
-extern "C" s32 fn_800A53C0(void *);
+extern "C" s32 VFiPFVOL_IsMountPending(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void vfClearUnmountPending(void *);
 extern "C" void vfClearMountPending(void *);
@@ -5045,7 +5045,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *volume);
 
 #pragma pop
 extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
-extern "C" s32 fn_800A53C0(void *);
+extern "C" s32 VFiPFVOL_IsMountPending(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void vfClearUnmountPending(void *);
 extern "C" void vfClearMountPending(void *);
@@ -8745,7 +8745,7 @@ extern "C" s32 VFiPFVOL_IsMediaPresent(void *volume) {
     return ((u16)VF_VOLUME(volume)->flags >> 2U) & 1;
 }
 
-extern "C" s32 fn_800A53C0(void *volume) {
+extern "C" s32 VFiPFVOL_IsMountPending(void *volume) {
     /* Test volume flag bit 4 (0x10) in the flags word at +0x1F8C. */
     return (((u16)*(u16 *)((u8 *)volume + 0x1F8C)) >> 4) & 1;
 }
