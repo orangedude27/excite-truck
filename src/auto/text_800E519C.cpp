@@ -2534,11 +2534,11 @@ extern "C" void setVoiceVolume(void *voice, float volume) {
 
 /* Set this AxVoice's +0x13C parameter when it changes, marking the voice dirty
  * for a mix refresh (AX_UPDATE_MIX) through its update flags. */
-extern "C" void setVoiceMixParam(void *voice, int value) {
-    int *field = (int *)((char *)voice + 0x13c);
-    if (value != *field) {
-        unsigned char *flags = (unsigned char *)voice + 0x123;
-        *field = value;
+/* Store a mix parameter on the AxVoice when it changes and flag a mix refresh (AX_UPDATE_MIX). */ extern "C" void setVoiceMixParam(void *axVoice, int newValue) {
+    int *field = (int *)((char *)axVoice + 0x13c);
+    if (newValue != *field) {
+        unsigned char *flags = (unsigned char *)axVoice + 0x123;
+        *field = newValue;
         *flags |= AX_UPDATE_MIX;
     }
 }
