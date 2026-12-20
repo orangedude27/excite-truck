@@ -2782,7 +2782,7 @@ int clampObstacleAseFlagToReady(int obstacle) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801D77D8(void *obj) {
+extern "C" void dispatchVirtual0x34OnObstacleASE(void *obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
