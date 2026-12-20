@@ -2881,13 +2881,13 @@ extern f32 gHalfwordMax, gSteeringMin, gSteeringSpan;
 }
 
 #pragma cplusplus on
-extern "C" int invokeChildVirtual8(void *self) {
+/* Forwards to vtable slot 0x8 on the child object stored at container+4 and returns its int result. */ extern "C" int invokeChildVirtual8(void *container) {
     /* Forward the first virtual call to the child object held at +4 of the container and return its int result. */
     class VTable {
     public:
         virtual int f0();
     };
-    VTable *child = *(VTable **)((char *)self + 4);
+    VTable *child = *(VTable **)((char *)container + 4);
     return child->f0();
 }
 #pragma cplusplus off
