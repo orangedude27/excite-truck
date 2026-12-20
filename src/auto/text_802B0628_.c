@@ -936,7 +936,7 @@ int getTextureSlotListHead(int *slot) { return *slot; }
 
 /* Address of the 3-component (12-byte) point at `index` in the table whose base
    pointer is stored at `basePtr`. */
-int getPointRecordEntry(int *basePtr, int index) {
+/* Address of the 12-byte 3-component point record at `index` in the table based at `*basePtr`. */ int getPointRecordEntry(int *basePtr, int index) {
     return *basePtr + (index * 0xC);
 }
 
