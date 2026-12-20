@@ -475,7 +475,7 @@ void callWithCallback(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 #pragma scheduling invalid_target
-void initMaterialRow(void *object) {
+/* Material row constructor: embedded item list points at inline storage (+0x10), count 0, capacity 6. */ void initMaterialRow(void *object) {
     /* Initialize a collection object: point its items field (+0x4) at the inline
      * storage at +0x10, set the element count (+0x8) to 0 and capacity (+0xC) to 6. */
     ((int *)object)[1] = (int)((char *)object + 0x10);
