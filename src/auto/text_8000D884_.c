@@ -233,7 +233,7 @@ void setIdentName(const char *source, int slotIndex) {
         return;
     }
 }
-int getIdentName(int identIndex) {
+/* Return the address of identifier identIndex's 0x12-byte name string inside its 0x18-byte identSlots entry. */ int getIdentName(int identIndex) {
     // Address of the 0x12-byte name string for this identifier in the IdentInfo block.
     return (int)((char *)identSlots + identIndex * 0x12 + 0x64);
 }
