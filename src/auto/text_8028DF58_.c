@@ -115,7 +115,7 @@ extern void noopPostCreateHook(int, int);
 extern float sEmitFullSpread;
 extern void emitEffectEntryOnPhaseWrap(void *, int, float *, float);
 extern float gParticleFrameTime;
-extern unsigned char lbl_8055F73C;
+extern unsigned char gAllowParticleAdds;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
@@ -183,7 +183,7 @@ void initEffectsSystem(void) {
 /* Set the particle system's frame time to `time` and allow particle adds. */
 void fn_8028E070(float time) {
     #define gParticleTime     gParticleFrameTime
-    #define gAllowParticleAdd lbl_8055F73C
+    #define gAllowParticleAdd gAllowParticleAdds
     gParticleTime = time;
     gAllowParticleAdd = 1;
     #undef gParticleTime
@@ -198,7 +198,7 @@ __declspec(section ".data") extern int gPrimaryEmitterList;
  * the frame time, then disallow further particle adds. */
 /* End the particle update pass: advance every effect in the primary emitter list by the frame time, then disallow further particle adds. */ void endParticleUpdatePass(void) {
 #define gParticleTime gParticleFrameTime
-#define gAllowParticleAdd lbl_8055F73C
+#define gAllowParticleAdd gAllowParticleAdds
     EfList *list;
     int *emitter;
     int i;
@@ -271,7 +271,7 @@ test:
  * ("particle: added particle outside of ParticlePreUpdate() and
  * ParticlePostUpdate()"). */
 #define gParticleTime     gParticleFrameTime
-#define gAllowParticleAdd lbl_8055F73C
+#define gAllowParticleAdd gAllowParticleAdds
 
 /* Start a particle update pass: stamp this frame's game time and allow particle adds. */ void beginParticleUpdatePass(void) {
     /* Start a particle update pass: take this frame's time from the frame data
@@ -1438,7 +1438,7 @@ void appendParticleEntry(void *emitterPtr, int basePosAddr, float *generatedPos,
     EfEntry2 *dst;
     EfObj *emitter = (EfObj *)emitterPtr;
     float *basePos = (float *)basePosAddr;
-    if (lbl_8055F73C == 0 && lbl_8055F74C == 0) {
+    if (gAllowParticleAdds == 0 && lbl_8055F74C == 0) {
         lbl_8055F74C = 1;
         Abend_Log(lbl_8055C918, lbl_80349024);
     }
@@ -2129,7 +2129,7 @@ unsigned char fn_80291720(void *object) {
 #pragma dont_inline reset
 extern int lbl_8055F748;
 extern float gParticleFrameTime;
-extern unsigned char lbl_8055F73C;
+extern unsigned char gAllowParticleAdds;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);

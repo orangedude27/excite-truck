@@ -93,7 +93,7 @@ extern void getPlayerViewportRect(int *, int *, int *, int *, int);
 extern void drawSolidScreenQuad(int, int, int, int, int);
 extern float lbl_805646B0;
 extern int lbl_8055F824;
-extern unsigned char lbl_8055F73C;
+extern unsigned char gAllowParticleAdds;
 extern char lbl_8034981C[];
 extern int isPhysicsReady(void);
 #pragma push
@@ -179,7 +179,7 @@ void shutdownEffectSystem(void) {
 #define EFFECT_SPAWN_FLAG 0x2e
 #define EFFECT_OBJECT 0x30
 #define EFFECT_STRIDE 0x34
-#define gAllowParticleAdd lbl_8055F73C
+#define gAllowParticleAdd gAllowParticleAdds
 #define gWarnCounter lbl_8055F824
 #define gWarnParticleAddFalse lbl_8034981C
 #define gTimeStep lbl_805646B0
