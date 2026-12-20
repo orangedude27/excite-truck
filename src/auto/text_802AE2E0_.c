@@ -33,7 +33,7 @@ extern u8 valueFileListResetFlag;
     valueFileListInitialized = 1;
 }
 #pragma pop
-void resetWorldObjectList(void) {
+void resetValueFileObjectList(void) {
     /* Reset the global object list on subsystem startup: mark it uninitialized,
      * raise its reset flag and clear the recorded entry count. */
     valueFileListInitialized = 0;

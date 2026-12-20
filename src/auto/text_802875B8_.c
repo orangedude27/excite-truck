@@ -211,7 +211,7 @@ void fn_8028777C(void) {
  * shadows for this scene and resets the animation state. */
 void initTransientWorldSystems(s32 scene) {
     gCarCallbackCount = 0;
-    resetWorldObjectList();  /* value-file object list back to "uninitialized" */
+    resetValueFileObjectList();  /* value-file object list back to "uninitialized" */
     initEffectEmitterLists();           /* clear the current emitter and its slot state */
     clearChunkCache();
     initStaticShadows(scene);
