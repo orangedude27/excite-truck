@@ -6,13 +6,10 @@
 extern u32 lbl_8055DDF8; /* shared storage word that several pointer globals alias */
 extern u32 lbl_8055DE00; /* sentinel that ends a layout's pane list */
 
-/* Static initializer: point the layout list-end sentinel at the shared storage word. */
+/* Static constructor (.ctors): points the layout pane-list end sentinel lbl_8055DE00
+ * at the shared storage word lbl_8055DDF8 so the list terminates on that word. */
 void initLayoutListEndSentinel(void) {
-#define gSharedStorageWord lbl_8055DDF8
-#define gLayoutListEnd lbl_8055DE00
-    gLayoutListEnd = (unsigned int)&gSharedStorageWord;
-#undef gLayoutListEnd
-#undef gSharedStorageWord
+    lbl_8055DE00 = (unsigned int)&lbl_8055DDF8;
 }
 
 #pragma force_active on
