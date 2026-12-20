@@ -58,7 +58,7 @@ public:
     virtual FAAVec getV(const char *);
 };
 extern "C" void *memcpy(void *, const void *, unsigned int);
-extern u32 lbl_802F9B40[];
+extern u32 sShapeTypeNames[];
 __declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], sKeyWid[], sKeyLen[], sPlnExt[], sMshExt[], sKeyYRad[], sKeyOffset[];
 extern const f32 gGravity;
 extern "C" char *gameStrrchr(char *, s32);
@@ -1121,7 +1121,7 @@ typeChecked:
     }
     *(s32 *)(dest + 0x48) = initial;
     *(f32 *)(dest + 0x4C) = mgr->getFD(base + 0x184, 1.0f);
-    FAANames2 names = *(FAANames2 *)lbl_802F9B40;
+    FAANames2 names = *(FAANames2 *)sShapeTypeNames;
     name = (char *)mgr->get((const char *)sKeyType);
     p = (char **)names.w;
     idx = 0;
@@ -2546,7 +2546,7 @@ extern "C" u8 lbl_8033B384[];
     u32 typeIndex;
     char *typeName;
     char **entry;
-    FAANames2 typeNames = *(FAANames2 *)lbl_802F9B40;
+    FAANames2 typeNames = *(FAANames2 *)sShapeTypeNames;
     typeName = (char *)((FAAMgr *)mgr)->get((const char *)sKeyType);
     entry = (char **)typeNames.w;
     typeIndex = 0;
