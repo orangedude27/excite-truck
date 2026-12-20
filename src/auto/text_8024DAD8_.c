@@ -514,7 +514,7 @@ s32 fn_8024EB94(void *object) { return *(s32 *)((char *)object + 0x1C); }
 
 /* Address of the 20-byte (0x14) record at `index` in the table whose base
    pointer is stored at `obj` + 0xCC. */
-s32 getMenuEntryAddress(void *obj, s32 index) { return *(s32 *)((char *)obj + 0xCC) + index * 0x14; }
+/* Address of the 20-byte (0x14) menu entry at `index` in the table whose base pointer is stored at `obj` + 0xCC. */ s32 getMenuEntryAddress(void *obj, s32 index) { return *(s32 *)((char *)obj + 0xCC) + index * 0x14; }
 
 #pragma push
 #pragma scheduling 603
