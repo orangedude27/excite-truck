@@ -135,7 +135,7 @@ char *getOptionLabel(void *option) {
     return (char *)OptionOneLabel;
 }
 
-void fn_80215FBC(void *option) {
+void toggleOptionSelector(void *option) {
     /* Toggle the selector flag at +0x10 that getOptionLabel reads to choose
      * between "OPTION 1" and "OPTION 2". */
     *(u32 *)((u8 *)option + 0x10) ^= 1;
