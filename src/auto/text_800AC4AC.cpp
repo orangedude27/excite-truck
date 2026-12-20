@@ -3544,9 +3544,9 @@ extern "C" s32 vfClearRootDirectory(void *volume) {
     return 0;
 }
 
-extern "C" void fn_800AF2B8(void *);
+extern "C" void clearFileHandlePosition(void *);
 /* Clear the three-word field at the start of a file-handle slot (the slot's +0xC). */
-extern "C" void fn_800AF2B8(void *field) {
+extern "C" void clearFileHandlePosition(void *field) {
     ((s32 *)field)[0] = 0;
     ((s32 *)field)[1] = 0;
     ((s32 *)field)[2] = 0;
@@ -4953,7 +4953,7 @@ slot_found:
     *(s32 *)(handleSlot + 4) = mode;
     *(s32 *)(handleSlot + 0x18) = 0;
     *(u16 *)(handleSlot + 0x2C) = 0;
-    ((void (*)(void *))fn_800AF2B8)(handleSlot + 0xC);
+    ((void (*)(void *))clearFileHandlePosition)(handleSlot + 0xC);
     *(s32 *)(handleSlot + 0x20) = -1;
     *(s32 *)(handleSlot + 0x1C) = 0;
     if (handleSlot == 0) {

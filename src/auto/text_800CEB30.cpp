@@ -1803,8 +1803,8 @@ extern "C" s32 setFatEntry32NoPage(void *arg0, s32 arg1, s32 arg2);
 extern "C" s32 vfClearRootDirectory(void *volume);
 
 
-extern "C" void fn_800AF2B8(void *);
-extern "C" void fn_800AF2B8(void *field);
+extern "C" void clearFileHandlePosition(void *);
+extern "C" void clearFileHandlePosition(void *field);
 
 
 extern "C" s32 VFiPFFAT_SeekCluster(void *fatFile, u32 startCluster, s32 length, s32 *clusterOut, u32 *nextClusterOut, s32 flags);
