@@ -7,7 +7,7 @@ extern int getBillboardNodeData(int *, int);
 extern int fn_802B1B08(void *);
 extern int fn_802B1B10(int *);
 extern int isTextureSlotEmpty(int *);
-extern int fn_802B1B28(int *, int);
+extern int getPointRecordEntry(int *, int);
 extern int fn_802B1B38(void *);
 extern int getObjectRecordEntry(int *, int);
 extern int fn_802B1B50(int *, int);
@@ -741,7 +741,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                 }
                 bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 3);
             }
-            cacheBase = fn_802B1B28((int *)((char *)materialSet + 0x318), 0);
+            cacheBase = getPointRecordEntry((int *)((char *)materialSet + 0x318), 0);
             cacheCount = fn_802B1BE4((char *)materialSet + 0x318);
             groupMask = 1 << slotGroupIndex;
             slotIndex = groupMask;
@@ -771,10 +771,10 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
         DrawList_RestoreNormalMode();
         setViewRangeEnabled(savedState);
         savedState = fn_802B1BE4((char *)materialSet + 0x318);
-        fn_802BB0FC(fn_802B1B28((int *)((char *)materialSet + 0x318), 0), savedState);
+        fn_802BB0FC(getPointRecordEntry((int *)((char *)materialSet + 0x318), 0), savedState);
         fn_802B1758(materialSet);
         savedState = fn_802B1BE4((char *)materialSet + 0x318);
-        fn_802BB3B8(fn_802B1B28((int *)((char *)materialSet + 0x318), 0), savedState);
+        fn_802BB3B8(getPointRecordEntry((int *)((char *)materialSet + 0x318), 0), savedState);
     }
 }
 #pragma pop
@@ -936,7 +936,7 @@ int fn_802B1B10(int *slot) { return *slot; }
 
 /* Address of the 3-component (12-byte) point at `index` in the table whose base
    pointer is stored at `basePtr`. */
-int fn_802B1B28(int *basePtr, int index) {
+int getPointRecordEntry(int *basePtr, int index) {
     return *basePtr + (index * 0xC);
 }
 
