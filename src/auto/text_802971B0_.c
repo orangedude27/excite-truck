@@ -358,8 +358,8 @@ extern "C" s32 updateFXSequence(void *sequence, void *position, float elapsed) {
 }
 
 /* FlipBookElem::isValid -- nonzero when this element holds a FlipBook collection. */
-s32 isFlipBookElem(void *arg0) {
-    s32 book = *(s32 *)((u8 *)arg0 + 4);
+/* Returns whether this FlipBookElem holds a non-NULL FlipBook collection. */ s32 isFlipBookElem(void *elem) {
+    s32 book = *(s32 *)((u8 *)elem + 4);
     s32 neg = -book;
     return (neg | book) >> 31 & 1;
 }
