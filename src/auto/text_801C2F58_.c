@@ -283,7 +283,7 @@ f32 fn_801C34F4(f32 radians) {
 }
 
 /* Return nonzero when `player` is set in the player bitmask `mask`. */
-s32 fn_801C3508(s32 mask, s32 player) {
+s32 isPlayerInMask(s32 mask, s32 player) {
     return (mask & (1 << player)) != 0;
 }
 
@@ -826,7 +826,7 @@ __repair_literal = 4;
             case 0:
                 wait = 1;
                 for (j = 0; j < sPlayerCount; j++) {
-                    if (((s32 (*)(s32, s32))fn_801C3508)(*(s32 *)(rec + 0x10), j) != 0) {
+                    if (((s32 (*)(s32, s32))isPlayerInMask)(*(s32 *)(rec + 0x10), j) != 0) {
                         p = getRegisteredObject(j);
                         if (p != 0) {
                             d.x = *(f32 *)(p + 0x94) - *(f32 *)(rec + 0x214);
@@ -897,7 +897,7 @@ __repair_literal = 4;
         case 4:
             n = 0;
             for (j = 0; j < sPlayerCount; j++) {
-                if (((s32 (*)(s32, s32))fn_801C3508)(*(s32 *)(rec + 0xc), j) == 0) continue;
+                if (((s32 (*)(s32, s32))isPlayerInMask)(*(s32 *)(rec + 0xc), j) == 0) continue;
                 if (carTypeIsReal(*(s32 *)(getRegisteredObject(j) + 0x1f0), 0) == 0) continue;
                 p = getRegisteredObject(j);
                 if (p == 0) break;
@@ -988,7 +988,7 @@ __repair_literal = 4;
         case 5: {
             u8 *slot = dst + 0xa8;
             for (j = 0; j < sPlayerCount; j++) {
-                if (((s32 (*)(s32, s32))fn_801C3508)(*(s32 *)(rec + 0xc), j) != 0) {
+                if (((s32 (*)(s32, s32))isPlayerInMask)(*(s32 *)(rec + 0xc), j) != 0) {
                     *(u32 *)(slot + 0x0) = *(u32 *)(rec + 0x210);
                     *(u32 *)(slot + 0x4) = *(u32 *)(rec + 0x214);
                     *(f32 *)(slot + 0x8) = *(f32 *)(rec + 0x218);
