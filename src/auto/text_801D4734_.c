@@ -1651,11 +1651,11 @@ threshold_test:
 }
 #pragma pop
 
-void initCameraShakeASE(void *object) {
+/* CameraShake_ASE constructor: install the vtable at +0 and clear the fields at +4 and +0x14. */ void initCameraShakeASE(void *self) {
     /* CameraShake_ASE constructor: install the vtable at +0 and clear the fields at +4 and +0x14. */
-    *(int *)((char *)object + 4) = 0;
-    *(char **)((char *)object + 0) = gCameraShakeASEVtable;
-    *(int *)((char *)object + 0x14) = 0;
+    *(int *)((char *)self + 4) = 0;
+    *(char **)((char *)self + 0) = gCameraShakeASEVtable;
+    *(int *)((char *)self + 0x14) = 0;
 }
 
 /* Aliases for the shared heap free entry points (project-wide renames are blocked). */
@@ -2404,8 +2404,8 @@ copy_done:
     *(float *)((char *)arg0 + 0x28) = obj->value(&sDelayKey, 0.0f);
     second = -1.0f;
     *(float *)((char *)arg0 + 0x30) = obj->value(&sLengthKey, second);
-    *(float *)((char *)arg0 + 0x2C) = 0.0f;
     *(int *)((char *)arg0 + 4) = 1;
+    *(float *)((char *)arg0 + 0x2C) = 0.0f;
     *((char *)arg0 + 0x34) = 0;
     *(int *)((char *)arg0 + 0x38) = createSoundObject(lbl_803388C8, 1);
     return 1;
