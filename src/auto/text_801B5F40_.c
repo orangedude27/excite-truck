@@ -46,7 +46,7 @@ extern void *operatorNewArray(s32, void *);
 extern s32 constructNewArray(void *, void *, s32, s32, s32);
 extern void *operatorNew(s32, void *);
 extern void NWC24Data_Init_801B6098(s32 *);
-extern void fn_801B608C(s32 *);
+extern void initPhobGridCell(s32 *);
 extern s32 phobNodeCount;
 #pragma scheduling invalid_target
 /* Initialize the phob collision lists: allocate the pool of phobNodeCount 8-byte nodes and put them all on the free list, allocate the 100x100 grid of cell list heads and the single big-phob list head. */ void initPhobPools(void) {
@@ -61,7 +61,7 @@ extern s32 phobNodeCount;
     block = operatorNewArray((nodeCount << 3) + 0x10, phobListStrings + 0x18);
     phobNodePool = constructNewArray(block, (void *)NWC24Data_Init_801B6098, 0, 8, nodeCount);
     block = operatorNewArray(0x9C50, phobListStrings + 0x28);
-    phobGridLists = constructNewArray(block, (void *)fn_801B608C, 0, 4, 0x2710);
+    phobGridLists = constructNewArray(block, (void *)initPhobGridCell, 0, 4, 0x2710);
     nodeCount = 0;
     freePhobListHead = 0;
     node = operatorNew(4, phobListStrings + 0x34);
@@ -81,7 +81,7 @@ extern s32 phobNodeCount;
 }
 #pragma scheduling on
 /* Pool-element initializer (passed to constructNewArray): zero the 4-byte element. */
-void fn_801B608C(s32 *element) {
+void initPhobGridCell(s32 *element) {
     *element = 0;
 }
 
