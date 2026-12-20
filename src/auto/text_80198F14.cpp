@@ -1314,12 +1314,12 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
 #pragma pop
 
 extern "C" s32 fn_8019AA34(void*, void*, void*, void*, s32, s32, f32, f32);
-void resolveSphereContact(void* objA, void* objB, s32 param0, s32 param1) {
-    /* Sphere/sphere collision wrapper: run fn_8019AA34 on the two collision objects'
+void resolveSphereContact(void* shapeA, void* shapeB, s32 flagA, s32 flagB) {
+    /* Sphere/sphere collision wrapper: run fn_8019AA34 on the two collision shapes'
        world positions (+0x34) and collision radii (+0x24). */
-    f32 radiusB = *(f32*)((u8*)objB + 0x24);
-    typedef s32 (*Call9)(void*, void*, void*, void*, s32, s32, void*, f32, f32);
-    ((Call9)fn_8019AA34)(objA, (u8*)objA + 0x34, objB, (u8*)objB + 0x34, param0, param1, objB, *(f32*)((u8*)objA + 0x24), radiusB);
+    f32 radiusB = *(f32*)((u8*)shapeB + 0x24);
+    typedef s32 (*ResolveSpheresFn)(void*, void*, void*, void*, s32, s32, void*, f32, f32);
+    ((ResolveSpheresFn)fn_8019AA34)(shapeA, (u8*)shapeA + 0x34, shapeB, (u8*)shapeB + 0x34, flagA, flagB, shapeB, *(f32*)((u8*)shapeA + 0x24), radiusB);
 }
 
 #pragma push
