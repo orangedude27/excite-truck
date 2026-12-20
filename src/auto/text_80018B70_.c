@@ -281,7 +281,7 @@ extern void *lbl_802FD2DC;
 extern const char lbl_80558C54[] __attribute__((section(".sdata")));
 extern void *sUnlockableLimits;
 extern u8 gUnlockableTable[12];
-/* Clear the pending quit/reset request flag (the mirror of fn_800196FC). */
+/* Clear the pending quit/reset request flag (the mirror of requestReset). */
 void fn_80019708(void) {
     sResetRequested = 0;
 }
@@ -291,7 +291,7 @@ char fn_80019714(void) {
     return sResetRequested;
 }
 
-void fn_800196FC(void) {
+void requestReset(void) {
     /* Request a quit/reset by setting the pending-reset flag. */
     sResetRequested = 1;
 }

@@ -120,57 +120,65 @@ extern void Abend_Panic(const char *, ...);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 s32 fn_80246938(void) {
-    register s32 z14 asm("r14");
-    register s32 z18 asm("r18");
-    register s32 index asm("r19");
-    register s32 zero asm("r22");
-    struct {
-        volatile s32 args[5];
-        unsigned long text;
-        s32 pad0[4];
-        unsigned long zero;
-        long itemIndex;
-        s32 pad1[2];
-        s32 values[20];
-    } frame;
+    struct TextObj {
+        void *vt;
+        s32 pad[4];
+        s32 f14;
+        s32 itemIndex;
+        s32 pad2[2];
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct MenuHeader {
+        void *layout;
+        struct MenuEntry *entries;
+        void *callback;
+        s32 a;
+        s32 b;
+    };
+    s32 index;
 
     index = getInputNibble();
     if (index >= 0 && index < 4) {
         hideActiveWindowGroup(0x1F);
-        z18 = zero = z14 = 0;
         while (((s32 (*)(s32))RjoyIsReady)(index) != 0) {
-            s32 temp;
-            s32 temp2;
-            s32 temp3;
-            frame.zero = (temp2 = (s32)zero);
-            frame.text = (s32)lbl_80343720;
-            frame.itemIndex = (int)index;
-            frame.values[1] = 5;
-            frame.values[0] = zero;
-            frame.values[2] = (s32)&frame.text;
-            do {
-                frame.values[3] = zero;
-            } while (0);
-            frame.values[4] = zero;
-            frame.values[7] = getLocalizedText((s32 *)lbl_80343280);
-            temp = (s32)&lbl_8055BE80; frame.values[8] = z14; frame.values[6] = 3;
-            frame.values[5] = temp;
-            frame.values[9] = zero;
-            frame.values[12] = getLocalizedText((s32 *)lbl_80343294);
-            frame.values[11] = 3;
-            frame.values[16] = gMenuFooter[1]; frame.values[14] = zero; frame.values[13] = z18; frame.values[10] = (s32)&lbl_8055BE88;
-            temp3 = gMenuFooter[0];
-            frame.values[15] = temp3;
-            frame.values[19] = gMenuFooter[4];
-            frame.values[18] = gMenuFooter[3];
-            frame.values[17] = gMenuFooter[2];
-            frame.args[0] = lbl_802FA378[0];
-            frame.args[1] = lbl_802FA378[1];
-            frame.args[3] = lbl_802FA378[3];
-            frame.args[2] = lbl_802FA378[2];
-            frame.args[4] = lbl_802FA378[4];
-            { __typeof__(frame.values[0]) __load_first = frame.values[0]; frame.args[1] = (s32) & __load_first; }
-            runDescriptorUiFlow((s32 *)frame.args, -0x3E7, -0x3E7, 1);
+            struct TextObj textObj;
+            struct MenuEntry items[4];
+            struct MenuHeader menu;
+            void *pText = &textObj;
+
+            textObj.f14 = 0;
+            textObj.vt = lbl_80343720;
+            textObj.itemIndex = index;
+
+            items[0].type = 5;
+            items[0].label = 0;
+            items[0].value = &textObj;
+            items[0].flags = 0;
+            items[0].id = 0;
+
+            items[1].value = (void *)getLocalizedText((s32 *)lbl_80343280);
+            items[1].type = 3;
+            items[1].label = &lbl_8055BE80;
+            items[1].flags = 0;
+            items[1].id = 0;
+
+            items[2].value = (void *)getLocalizedText((s32 *)lbl_80343294);
+            items[2].type = 3;
+            items[2].label = &lbl_8055BE88;
+            items[2].flags = 0;
+            items[2].id = 0;
+
+            items[3] = *(struct MenuEntry *)gMenuFooter;
+
+            menu = *(struct MenuHeader *)lbl_802FA378;
+            menu.entries = items;
+            runDescriptorUiFlow(&menu, -999, -999, 1);
         }
         showActiveWindowGroup(0x1F);
     }
@@ -571,7 +579,7 @@ extern char *getIdentName(int);
 extern void setIdentSlotName(const char *, int);
 extern s32 getInputNibble(void);
 extern void initLeagueEntry(int, int), runSingleEventSelection(void);
-extern void fn_8025812C(void), fn_8025C054(void), fn_800196FC(void), updateTutorialLevelSize(void);
+extern void fn_8025812C(void), fn_8025C054(void), requestReset(void), updateTutorialLevelSize(void);
 extern void initAttractMenuState(void), startCredits(int,int,int);
 extern void Abend_Panic(const char *, ...);
 extern s32 lbl_802FA38C[5];
@@ -723,7 +731,7 @@ s32 fn_80246AE8(void) {
                 setActiveController(getInputNibble()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 10: fn_8025812C(); break;
             case 11: fn_8025C054(); break;
-            case 12: fn_800196FC(); break;   /* ask for a quit/reset */
+            case 12: requestReset(); break;   /* ask for a quit/reset */
             case 13: updateTutorialLevelSize(); initAttractMenuState(); break;
             case 14: startCredits(1,1,1); break;
             case 15: again = 0; break;       /* back out to the attract screen */
@@ -861,75 +869,77 @@ extern s32 cachedWindowMenuIndex;
 }
 
 #pragma optimization_level 4
-void fn_802478A4(void)
-{
-  extern s32 lbl_802FA3F0[];
-  extern s32 sEmptyLabel;
-  extern s32 lbl_8055BABC;
-  s32 data[40];
-  volatile s32 *q = (volatile s32 *) gMenuFooter;
-  volatile s32 *p = (volatile s32 *) lbl_802FA3F0;
-  s32 b0 = gMenuFooter[0];
-  s32 b2;
-  s32 b3;
-  s32 b4;
-  s32 a0;
-  s32 b1;
-  s32 a3;
-  s32 a2;
-  s32 a4;
-  s32 stringBase;
-  extern s32 sEmptyItemLabel;
-  data[7] = (s32) fn_8024778C;
-  data[8] = 0;
-  b2 = q[2];
-  data[12] = (s32) cacheMenuSelectIndexAlt;
-  a0 = *(p++);
-  stringBase = (s32) lbl_80343270;
-  b3 = q[3];
-  b4 = q[4];
-  a4 = p[3];
-  a2 = p[1];
-  a3 = p[2];
-  data[6] = 8;
-  data[14] = 0;
-  data[11] = 8;
-  data[5] = (s32) (&sEmptyLabel);
-  data[10] = (s32) (&lbl_8055BABC);
-  data[13] = 1;
-  data[9] = 0;
-  data[18] = 3;
-  data[15] = ((s32) lbl_80343270) + 0x2A0;
-  data[17] = 0;
-  data[16] = 0;
-  data[19] = (((s32) lbl_80343270) + 0x2AC) * 0;
-  data[21] = 0;
-  data[20] = ((s32) lbl_80343270) + 0x2AC;
-  data[22] = 0;
-  data[23] = 4;
-  data[24] = 0;
-  data[26] = 0;
-  data[25] = ((s32) lbl_80343270) + 0x2B8;
-  data[27] = 0;
-  data[28] = 5;
-  data[29] = 0;
-  data[31] = 6;
-  data[30] = (s32) (&sEmptyItemLabel);
-  data[32] = 0;
-  data[33] = -1;
-  data[34] = 0x1B;
-  data[35] = b0;
-  b1 = q[1];
-  data[36] = b1;
-  data[37] = b2;
-  data[38] = b3;
-  data[39] = b4;
-  data[0] = a0;
-  data[2] = a2;
-  data[3] = a3;
-  data[4] = a4;
-  data[1] = (s32) (&data[5]);
-  runDescriptorUiFlow(data, -999, -999, 1);
+void fn_802478A4(void) {
+    extern s32 lbl_802FA3F0[5];
+    extern s32 sEmptyLabel;
+    extern s32 lbl_8055BABC;
+    extern s32 sEmptyItemLabel;
+    struct Header {
+        s32 v[5];
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct Menu {
+        struct MenuEntry entries[6];
+        struct Header footer;
+    };
+    struct Menu menu;
+    struct Header header;
+    register s32 f0 = gMenuFooter[0];
+    register s32 f1 = gMenuFooter[1];
+    register s32 f2 = gMenuFooter[2];
+    register s32 f3 = gMenuFooter[3];
+    register s32 f4 = gMenuFooter[4];
+
+    menu.entries[0].type = 8;
+    menu.entries[0].label = &sEmptyLabel;
+    menu.entries[0].value = (void *)fn_8024778C;
+    menu.entries[0].flags = 0;
+    menu.entries[0].id = 0;
+
+    menu.entries[1].type = 8;
+    menu.entries[1].label = &lbl_8055BABC;
+    menu.entries[1].value = (void *)cacheMenuSelectIndexAlt;
+    menu.entries[1].flags = 1;
+    menu.entries[1].id = 0;
+
+    menu.entries[2].type = 0;
+    menu.entries[2].label = 0x2A0 + lbl_80343270;
+    menu.entries[2].value = 0;
+    menu.entries[2].flags = 3;
+    menu.entries[2].id = 0;
+
+    menu.entries[3].type = 0;
+    menu.entries[3].label = lbl_80343270 + 0x2AC;
+    menu.entries[3].value = 0;
+    menu.entries[3].flags = 4;
+    menu.entries[3].id = 0;
+
+    menu.entries[4].type = 0;
+    menu.entries[4].label = lbl_80343270 + 0x2B8;
+    menu.entries[4].value = 0;
+    menu.entries[4].flags = 5;
+    menu.entries[4].id = 0;
+
+    menu.entries[5].type = 6;
+    menu.entries[5].label = &sEmptyItemLabel;
+    menu.entries[5].value = 0;
+    menu.entries[5].flags = -1;
+    menu.entries[5].id = 0x1B;
+
+    menu.footer.v[0] = f0;
+    menu.footer.v[1] = f1;
+    menu.footer.v[2] = f2;
+    menu.footer.v[3] = f3;
+    menu.footer.v[4] = f4;
+    header = *(struct Header *)lbl_802FA3F0;
+    header.v[1] = (s32)&menu;
+    runDescriptorUiFlow(header.v, -999, -999, 1);
 }
 
 
@@ -1049,10 +1059,10 @@ void fn_80247AD0(void) {
     menu.footer.v[3] = f3;
     menu.footer.v[4] = f4;
     header = *(struct Header *)lbl_802FA404;
-    menu.entries[2].label = lbl_80343544;
     menu.entries[3].label = lbl_80343550;
+    menu.entries[2].label = lbl_80343544;
     header.v[1] = (s32)&menu;
-    runDescriptorUiFlow(header.v, -999, -999, 1);
+    do { runDescriptorUiFlow(header.v, -999, -999, 1); } while (0);
 }
 extern s32 countMandatoryChallengeGoals(void), getTutorialLevel(void), fn_80019714(void);
 extern s32 checkPlayerGroupListValid(s32);
