@@ -592,9 +592,9 @@ extern "C" void fn_801B8848(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f11();
 }
 #pragma cplusplus on
-extern "C" void forwardTimerStateToArenaMaster(void *obj) {
+/* Forwards the timer-state word to the arena-event master (gArenaMaster) via its f13 vtable slot, passing its result through (checkCountdownTimerTrigger reads it). */ extern "C" void forwardTimerStateToArenaMaster(void *timerState) {
     /* Forward obj to the arena-event master (gArenaMaster) via its f13 vtable slot. */
-    ((Dummy_801B8318 *)gArenaMaster)->f13(obj);
+    ((Dummy_801B8318 *)gArenaMaster)->f13(timerState);
 }
 /* Awards-list draw step: if the challenge task is active, drawCurrentContestSubTask and report handled; otherwise forward to the arena master's slot 0x88 and return its result. */ extern "C" int drawAwardsStep(void) {
     /* If a certain system state is active, run its handler and report handled; otherwise forward to slot 0x88 of gArenaMaster. */
