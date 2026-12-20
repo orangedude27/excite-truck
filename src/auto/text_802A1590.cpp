@@ -166,7 +166,7 @@ extern "C" int s_dustTrailHandlerVtable[];
 extern "C" int gTrailEffectHandle;
 extern "C" float lbl_80564734;
 extern "C" float lbl_80564744;
-extern "C" void fn_802A4524(void*);
+extern "C" void resetParticleEmitter(void*);
 extern "C" s32 getTrackCount(void*);
 
 namespace ebi {
@@ -704,7 +704,7 @@ extern "C" void *initDustTrailHandler(void *trailObj, DummyReceiver_802A3314 *re
         *(float *)((char *)entryPtr + 0x20) = f30;
         entryPtr = (char *)entryPtr + 0x10;
     }
-    fn_802A4524(*(void **)((char *)dustTrail + 0x10));
+    resetParticleEmitter(*(void **)((char *)dustTrail + 0x10));
 }
 #pragma processor reset
 extern "C" void* GetCarSnapshot(s32);
@@ -2017,7 +2017,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     f32 val = ((PartSys *)arg0)->ramp1.start + ((PartSys *)arg0)->ramp1.slope1 * clampLower + ((PartSys *)arg0)->ramp1.slope2 * clampUpper;
     ((PartSys *)arg0)->f64 = (f32)((f64 (*)(f32))mslLog2)(2.0f / val);
 
-    fn_802A4524(arg0);
+    resetParticleEmitter(arg0);
     return arg0;
 }
 extern "C" void fn_802A44B4(void) {
@@ -2044,7 +2044,7 @@ extern "C" void freeNewArrayBlock(s32);
     }
     return ramp;
 }
-extern "C" void fn_802A4524(void *emitter) {
+extern "C" void resetParticleEmitter(void *emitter) {
     f32 value = lbl_80564744;
     /* Reset the particle emitter: clear the count at +0x4 and zero the
      * accumulator at +0x18 (lbl_80564744 is 0.0f). */
