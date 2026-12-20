@@ -5055,7 +5055,7 @@ extern "C" void DCFlushRange(void *, u32);
 extern "C" s32 SDCard_writeBlocks(s32,s32,s32,s32,s32,s32);
 /* Synchronous SD-card write: issue the write transfer with no completion
  * callback, so SDCard_writeBlocks waits for the card to finish before returning. */
-extern "C" s32 writeSdCardSync(s32 device, s32 offset, s32 buffer, s32 length) {
+/* Synchronous SD-card write: send "length" bytes of "buffer" to byte "offset" of the opened "device" with no completion callback, so the transfer is waited on; twin of readSdCardSync. */ extern "C" s32 writeSdCardSync(s32 device, s32 offset, s32 buffer, s32 length) {
     return SDCard_writeBlocks(device, offset, buffer, length, 0, 0);
 }
 
