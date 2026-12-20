@@ -1223,10 +1223,10 @@ void appendWaveCornerRecord(int *list, short x, short y, short size, short corne
 
 /* Appends a new corner descriptor to the count-prefixed array in *list, setting only
    its size field (+8) and advancing the append index. */
-void reserveWaveCornerSlot(int *list, short size) {
-    int index = *list;
-    *list = index + 1;
-    *(short *)((char *)list + index * 0x1C + 8) = size;
+/* Reserve the next slot of the count-prefixed wave-corner array (0x1C-byte stride, see appendWaveCornerRecord): set only its size field (+8) and advance the append index. */ void reserveWaveCornerSlot(int *cornerList, short recordSize) {
+    int slotIndex = *cornerList;
+    *cornerList = slotIndex + 1;
+    *(short *)((char *)cornerList + slotIndex * 0x1C + 8) = recordSize;
 }
 
 /* Compute a bucketed slot from the count: uses the float exponent for counts >= 2
