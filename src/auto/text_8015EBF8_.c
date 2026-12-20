@@ -274,8 +274,8 @@ extern "C" void fn_8015EF84(void **arg0) {
         f32 y;
     };
     struct Entry {
-        u16 frame;
         s16 type;
+        u16 frame;
         Vec2 pos;
         f32 value;
         Entry &operator=(const Entry &other) {
@@ -490,14 +490,15 @@ void fn_8015F3FC(void *arg0)
   int max;
   int offset;
   int *src;
-  register int index;
-  register int i;
-  int outIndex;
+  int index;
+  int i;
+  
   int count;
   int *dst;
   int *array;
   int *out;
   int *items;
+
   if ((*((volatile int *) (gParamEntryRegistry + 4))) <= 0)
   {
     return;
@@ -505,32 +506,18 @@ void fn_8015F3FC(void *arg0)
   qsortWrapper(*((void **) gParamEntryRegistry), *((volatile int *) (gParamEntryRegistry + 4)), 0x10, fn_8015F3EC);
   count = (*((unsigned int *) ((*((int *) (((char *) arg0) + 0x2c))) + 0x18))) >> 16;
   dst = (int *) operatorNew(0x10, lbl_8032F4A0);
-  if (!dst)
+  if (dst)
   {
-    return;
+    array = (int *) operatorNewArray(count * 4, (int) (&lbl_8055A098));
+    dst[0] = (int) array;
+    dst[2] = count;
+    dst[1] = 0;
+    dst[3] = (int) array;
   }
-  array = (int *) operatorNewArray(count * 4, (int) (&lbl_8055A098));
-  dst[0] = (int) array;
-  dst[2] = count;
-  dst[1] = 0;
-  dst[3] = (int) array;
   *((int *) (&gSortedParamIndex)) = (int) dst;
-  if (count <= 0)
-  {
-    return;
-  }
-  if (outIndex || src)
-  {
-    index = 0;
-    i = 0;
-    offset = 0;
-  }
-  else
-  {
-    index = 0;
-    i = 0;
-    offset = 0;
-  }
+  index = 0;
+  i = 0;
+  offset = 0;
   for (; i < count; i++)
   {
     max = *((volatile int *) (gParamEntryRegistry + 4));
@@ -544,22 +531,21 @@ void fn_8015F3FC(void *arg0)
     {
       src = (int *) (*((int *) gParamEntryRegistry));
       out = *((int **) (&gSortedParamIndex));
+      max = out[1];
       items = (int *) out[0];
-      outIndex = out[1];
-      out[1] = outIndex + 1;
-      items[outIndex] = (int) src;
+      out[1] = max + 1;
+      items[max] = (int) src;
     }
     else
     {
       src = (int *) (((char *) (*((int *) gParamEntryRegistry))) + offset);
       out = *((int **) (&gSortedParamIndex));
+      max = out[1];
       items = (int *) out[0];
-      outIndex = out[1];
-      out[1] = outIndex + 1;
-      items[outIndex] = (int) src;
+      out[1] = max + 1;
+      items[max] = (int) src;
     }
   }
-
 }
 #pragma pop
 void fn_8015F554(void) {
@@ -915,7 +901,7 @@ extern s32 fn_801602B4(s32);
 extern s32 fn_801602BC(s32 *, s32);
 extern s32 fn_801602CC(void *);
 extern void fn_801602D4(void *, int *, void *, unsigned char, float);
-extern void fn_80160230(void *, void *);
+extern void expandVec2ToVec3(void *, void *);
 extern int fn_8019321C(void *, void *, void *);
 extern int fn_8014C75C(int, void *);
 extern void fn_8001BA68(void *);
@@ -1049,7 +1035,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                 fn_8019321C(sp28, sp18, sp68);
                 if (arg1 != 0) fn_8014C75C(arg1, sp28);
                 fn_8001BA68(sp40);
-                fn_80160230(sp40, sp28);
+                expandVec2ToVec3(sp40, sp28);
             }
         }
     }
@@ -1057,7 +1043,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
 }
 #pragma scheduling on
 extern f32 lbl_805617D4;
-void fn_80160230(void *dst, void *src) {
+void expandVec2ToVec3(void *dst, void *src) {
     /* Expand a 2-component (x, y) float vector into a 3-component (x, 0, y) vector, with a zero middle component. */
     register f32 y, mid, x;
     x = *(f32 *)((u8 *)src + 0);
@@ -1142,88 +1128,68 @@ extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, lbl_80
 #pragma opt_common_subs off
 void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, float arg4_)
 {
-  struct Hit *arg0 = (struct Hit *) arg0_;
-  void *arg1 = (void *) arg1_;
-  float new_var;
-  float arg3 = arg4_;
-  char *desc4 = ((char *) arg1) + 4;
+  struct Hit *hits = (struct Hit *) arg0_;
+  char *src = (char *) arg1_;
+  char *desc4 = src + 4;
   float dist;
-  char *new_var2;
+  float pos;
+  float h;
   float low;
   float high;
-  void *arg2 = arg2_;
-  float height;
-  float pos;
   float t;
-float __repair_t_1;
-  s16 type;
   int first;
-  int i;
   int last;
-  float *temp;
-  float temp2;
-  temp = (float *) (((char *) arg1) + 0xC);
-  dist = fn_80160588(arg2, desc4, ((char *) arg2) + 0x10) - (*temp);
-  if ((dist > lbl_805617D4) && (dist < arg3))
+  int i;
+
+  dist = fn_80160588(arg2_, desc4, (char *) arg2_ + 0x10) - *(float *) (src + 0xC);
+  if (dist > lbl_805617D4 && dist < arg4_)
   {
-    pos = vec2CrossZ(arg2, desc4, ((char *) arg2) + 0x10);
-    height = *((float *) (((char *) arg1) + 0xC));
-    low = (-lbl_80561800) * lbl_805617DC;
-    temp2 = pos + height;
-    if (temp2 > low)
+    pos = vec2CrossZ(arg2_, desc4, (char *) arg2_ + 0x10);
+    h = *(float *) (src + 0xC);
+    low = -lbl_80561800 * lbl_805617DC;
+    if (pos + h > low)
     {
-      high = lbl_80561800 * ((double) lbl_805617DC);
-      if ((pos - height) < high)
+      if (pos - h < (high = lbl_80561800 * lbl_805617DC))
       {
-        type = *((s16 *) (((char *) arg1) + 2));
-        switch (type)
+        switch (*(s16 *) (src + 2))
         {
           case 0:
-            t = low;
-            __repair_t_1 = pos - height;
-            __repair_t_1 = (__repair_t_1 - low) / (high - __repair_t_1);
-            new_var2 = ((char *) arg1) + 0xC;
-            __repair_t_1 = (__repair_t_1 > lbl_805617E8) ? (__repair_t_1) : (lbl_805617E8);
-            __repair_t_1 = (__repair_t_1 < lbl_805617D4) ? (__repair_t_1) : (lbl_805617D4);
-            first = (int) (lbl_805617D4 + (__repair_t_1 * lbl_80561828));
-            t = ((sSpectrumBinScale + (pos + (*((float *) new_var2)))) - ((-lbl_80561800) * lbl_805617DC)) / ((lbl_80561800 * lbl_805617DC) - ((-lbl_80561800) * lbl_805617DC));
-            new_var = lbl_805617E8;
-            t = (new_var < t) ? (t) : (lbl_805617E8);
-            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
-            last = (int) (lbl_805617D4 + (t * lbl_80561828));
+            t = ((pos - h) - low) / (high - low);
+            t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
+            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            first = (int) (lbl_805617D4 + t * lbl_80561828);
+            t = ((sSpectrumBinScale + (pos + *(float *) (src + 0xC))) - (-lbl_80561800 * lbl_805617DC)) / ((lbl_80561800 * lbl_805617DC) - (-lbl_80561800 * lbl_805617DC));
+            t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
+            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            last = (int) (lbl_805617D4 + t * lbl_80561828);
             break;
-
           case 2:
             first = 0;
             t = ((pos + sSpectrumBinScale) - low) / (high - low);
-            t = (t > ((0, lbl_805617E8))) ? (t) : (lbl_805617E8);
-            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
-            last = (int) (lbl_805617D4 + (t * lbl_80561828));
+            t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
+            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            last = (int) (lbl_805617D4 + t * lbl_80561828);
             break;
-
           case 1:
             t = (pos - low) / (high - low);
-            t = (t > lbl_805617E8) ? (t) : (lbl_805617E8);
-            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
-            first = (int) (lbl_805617D4 + (t * lbl_80561828));
+            t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
+            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            first = (int) (lbl_805617D4 + t * lbl_80561828);
             last = 0x40;
             break;
-
           default:
-            first = (last = 0);
+            first = last = 0;
             break;
-
         }
 
         for (i = first; i < last; i++)
         {
-          if (dist < arg0[i].x)
+          if (dist < hits[i].x)
           {
-            arg0[i].x = dist;
-            arg0[i].y = *((s16 *) (((char *) arg1) + 2));
+            hits[i].x = dist;
+            hits[i].y = *(s16 *) (src + 2);
           }
         }
-
       }
     }
   }

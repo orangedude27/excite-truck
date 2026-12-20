@@ -489,7 +489,7 @@ done:
     extern void fn_8017E3C4(void *, void *, short *); /* a random spot beside the target */
     extern void fn_80144DC8(void *);                /* no-op */
     extern void setIdentityTransform(void *);                /* identity transform, all 12 floats */
-    extern void fn_80160230(void *, void *);        /* (x, const, z) from an (x, z) pair */
+    extern void expandVec2ToVec3(void *, void *);        /* (x, const, z) from an (x, z) pair */
     extern float fn_8017E380();                     /* the height the body floats at */
     extern void *fn_801602B4(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
     extern void GXInitLightAttnA_80144B44(float *, float, float, float); /* writes three floats */
@@ -542,7 +542,7 @@ done:
                 fn_8017E3C4(arg0, &spot, &groundId);
                 fn_80144DC8(xf.rotation);
                 setIdentityTransform(xf.rotation);
-                fn_80160230(xf.translation, &spot); /* upright, on that spot */
+                expandVec2ToVec3(xf.translation, &spot); /* upright, on that spot */
                 lift = fn_8017E380(arg0);
                 getRegisteredObject(body->targetId);
                 targetY = *(float *)((char *)fn_801602B4() + 0x28); /* the target's height */

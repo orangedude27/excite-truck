@@ -270,7 +270,7 @@ extern void fn_80160BA0(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern void subtractVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void normalizeVector2(Vec2_801E0890 *);
 extern void fn_80160B14(void *);
-extern void fn_80160230(void *, Vec2_801E0890 *);
+extern void expandVec2ToVec3(void *, Vec2_801E0890 *);
 extern f32 sampleBaseGroundHeight(f32, f32);
 extern void fn_801EA1E0(f32 *, s32, f32, f32);
 extern void *operatorNewArray(s32, void *);
@@ -424,7 +424,7 @@ void fn_801E0890(void *arg0) {
                         t3 = lerpVec2(&sp28, &sp30, w);
                         fn_80160288(&sp38, &t3);
                         cell = &rec->cells[i * rec->nu + j];
-                        fn_80160230(cell, &sp38);
+                        expandVec2ToVec3(cell, &sp38);
                         cell->y = sampleBaseGroundHeight(cell->x, cell->z);
                         fn_801EA1E0(&cell->y, 0, cell->x, cell->z);
                         cell->id = -1;
@@ -443,7 +443,7 @@ void fn_801E0890(void *arg0) {
                 addScaledVec2((f32 *)&rec->quad->p[3], (f32 *)&rec->quad->p[3], (f32 *)&sp18, lbl_80562C94);
                 t4 = fn_80139C5C(rec->quad);
                 fn_80160288(&sp40, &t4);
-                fn_80160230(&rec->cx, &sp40);
+                expandVec2ToVec3(&rec->cx, &sp40);
                 rec->cy = sampleBaseGroundHeight(rec->cx, rec->cz);
                 ok = 1;
             } else {
