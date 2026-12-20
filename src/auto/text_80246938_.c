@@ -805,7 +805,7 @@ extern s32 lbl_8055BEA8;
 extern s32 lbl_8055BEBC;
 s32 getActiveWindowMenuIndex(void);
 /* Store the active UI window's menu index as the global selected menu item. */
-void cacheMenuSelectIndex(void) {
+/* Store the active UI window's menu index as the global selected menu item */ void cacheMenuSelectIndex(void) {
 #define gSelectedMenuItem gMenuSelectIndex
     gSelectedMenuItem = (void*)getActiveWindowMenuIndex();
 #undef gSelectedMenuItem
