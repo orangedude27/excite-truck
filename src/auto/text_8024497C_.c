@@ -33,7 +33,7 @@ typedef struct {
 
 /* Menu callback: resume the UI animation tail by clearing its suspend flag via
  * clearUiAnimeDirectionFlag (the argument is ignored); returns 1 to report it was handled. */
-s32 fn_8024497C(void *unused) {
+s32 unlockListResumeUiAnimeCallback(void *unused) {
     clearUiAnimeDirectionFlag(unused);
     return 1;
 }
@@ -109,7 +109,7 @@ void fn_802449A0(void) {
 
     e[3].type = 6;
     e[3].label = &lbl_8055B860;
-    e[3].value = (void *)fn_8024497C;
+    e[3].value = (void *)unlockListResumeUiAnimeCallback;
     e[3].flags = -1;
     e[3].id = 0x1B;
 
