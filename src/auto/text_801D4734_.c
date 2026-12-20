@@ -3503,7 +3503,7 @@ extern "C" void fn_801D83AC(void *effect) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801D83CC(void *obj) {
+extern "C" void dispatchVirtual0x34(void *obj) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
