@@ -2099,7 +2099,7 @@ extern int __cntlzw(unsigned int);
     ((s8 *)overlay)[5] = 0;
 }
 
-extern s32 fn_801B8848(void);
+extern s32 queryArenaMasterVirtual34(void);
 extern s32 sendUiEventToArenaMaster(s32, s32);
 /* Set the queued one-shot override to 0xb for all four players (via queuePlayerGameOverride). */
 s32 fn_80007C58(void) {
@@ -2111,9 +2111,9 @@ u8 fn_80007C64(void *obj) {
     return ((u8 *)obj)[4];
 }
 
-/* Raises the overlay's flag byte 5 when the arena-master f11 query (fn_801B8848) reports zero. */ void setOverlayFlag5IfArenaQueryZero(void *overlay) {
+/* Raises the overlay's flag byte 5 when the arena-master f11 query (queryArenaMasterVirtual34) reports zero. */ void setOverlayFlag5IfArenaQueryZero(void *overlay) {
     // Raise the flag at byte 5 of the object when the mode query reports zero.
-    if (fn_801B8848() == 0) {
+    if (queryArenaMasterVirtual34() == 0) {
         ((u8 *)overlay)[5] = 1;
     }
 }
