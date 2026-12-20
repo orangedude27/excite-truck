@@ -1089,7 +1089,7 @@ extern void resetDebugActionTimeline(void);
 extern void initDebugTimeline(void);
 extern void activateStatManager(void);
 extern void initDamageCarInfoTable(void);
-extern void fn_801CEFAC(void);
+extern void enterReplayMode(void);
 extern void initAllManagers(void);
 extern void loadSoeventValueFiles(void);
 extern void fn_801D4734(void);
@@ -1131,7 +1131,7 @@ void fn_80178DD4(int arg0)
   pathmanCreate();
   initAllManagers();
   PumpSystemTasks();
-  fn_801CEFAC();
+  enterReplayMode();
   fn_80177814(&lbl_8055E418);
   fn_80177814(&lbl_8055E420);
   fn_80177814(&lbl_8055E428);
