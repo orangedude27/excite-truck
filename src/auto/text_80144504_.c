@@ -197,7 +197,7 @@ f32 smoothStepSigned(f32 x) {
 }
 #pragma scheduling on
 /* Linear interpolation: blend from a to b by factor t (a + t*(b-a)). */
-float lerpFloat(float a, float b, float t) {
+/* Linear interpolation: blend from a to b by factor t as a + t*(b - a). */ float lerpFloat(float a, float b, float t) {
     return a + (t * (b - a));
 }
 
