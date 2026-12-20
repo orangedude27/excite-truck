@@ -1605,7 +1605,7 @@ extern "C" void fn_801FEF80(void* element) {
 }
 
 extern "C" char* strncpy(char*, const char*, unsigned long);
-extern "C" void fn_801FEF90(void* holder) {
+extern "C" void resetLinearDronePools(void* holder) {
     // Forward a pool-reset request (flag 0) to the drone manager held at holder+4, if one exists.
     struct DroneManagerIf {
         virtual void v0(); virtual void v1(); virtual void v2();
@@ -1665,7 +1665,7 @@ extern "C" const char vtbl_HermiteDroneTMH[];
 /* No-op virtual method (vtable lbl_8033B760, slot 0x20) of the path-holder class
  * whose slot 0x10 is the path-entry adder addPathSpawnEntry.  The two drone-holder
  * classes implement this slot as the pool-reset forwarder to the DroneManager
- * at +4 (fn_801FEF90 / fn_801FF0E4); this variant owns no manager, so the
+ * at +4 (resetLinearDronePools / fn_801FF0E4); this variant owns no manager, so the
  * handler does nothing. */
 extern "C" void fn_801FF168(void) {
 
