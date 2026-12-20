@@ -923,7 +923,7 @@ int fn_802B1AF0(void *container) {
 }
 
 /* Indexed accessor: returns the stored base value advanced by two per step (stride of a two-word record). */
-int getBillboardNodeData(int *base, int step) { return *base + step * 2; }
+/* Dereference `base` and advance the fetched pointer by 2 bytes per `step`; drawLitBillboardPass uses step 0 to get a billboard node's data pointer. */ int getBillboardNodeData(int *base, int step) { return *base + step * 2; }
 
 /* Return the record count held in the word at +4 of a record-list node. */
 int fn_802B1B08(void *node) { return ((int *)node)[1]; }
