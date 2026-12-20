@@ -2928,10 +2928,10 @@ s32 fn_80252470(void *list, s32 chassisIndex) {
     return *(u8 *)((char *)records + offset + 0x20);
 }
 
-char *getChassisRecordName2Ptr(void *table, s32 recordIndex) {
+/* Return a pointer to the +0x21 name2 string of the indexed 0x48-byte chassis record. */ char *getChassisRecordName2Ptr(void *chassisList, s32 recordIndex) {
     // Address of the name string (+0x21) inside the given 0x48-byte record.
     s32 byteOffset = recordIndex * 0x48;
-    char *records = *(char **)((char *)table + 4);
+    char *records = *(char **)((char *)chassisList + 4);
     return records + byteOffset + 0x21;
 }
 
