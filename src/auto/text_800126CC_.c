@@ -95,10 +95,9 @@ int getEveRecordCount(void) {
 }
 
 extern int contestEntryCount;
-/* Return the number of registered contest/per-slot entries held in contestEntryCount
- * (the count of 0x28-byte records in the global table contestEntryTable), as a void*. */
-void* getContestSlotCount(void) {
-    return (void*)contestEntryCount;
+/* Return the count of 0x28-byte contest-entry records in the global contestEntryTable. */
+int getContestSlotCount(void) {
+    return contestEntryCount;
 }
 
 /* Returns a pointer to the 0x28-byte contest slot entry at index in the per-slot state table contestEntryTable. */ void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
