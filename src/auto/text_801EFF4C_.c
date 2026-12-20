@@ -1180,7 +1180,7 @@ void *initWorldObject(void *object, int initRecord) {
 }
 
 #pragma dont_inline on
-void fn_801F1AB0(void *object) {
+void submitWorldObjectModel(void *object) {
     /* If this object holds a model handle at +0x80, submit it for rendering
      * using the object's embedded transform at +4. */
     int *model = *(int **)((char *)object + 0x80);
