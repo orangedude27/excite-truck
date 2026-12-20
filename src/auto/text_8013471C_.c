@@ -189,7 +189,7 @@ void fn_8013477C(void *arg0) {
 extern void fn_80160AE4(void);
 extern void releaseObstacleParamData(void);
 extern void fn_8013A1EC(void);
-extern void fn_8013B56C(void);
+extern void clearAiSkillSpeedTableBuilt(void);
 extern void shutdownAutomationSystem(void);
 extern void shutdownProxer(void);
 extern void __AXDSPInitCallback_80134770(void);
@@ -205,7 +205,7 @@ extern void __AXDSPInitCallback_80134770(void);
     fn_80160AE4();
     releaseObstacleParamData();
     fn_8013A1EC();
-    fn_8013B56C();
+    clearAiSkillSpeedTableBuilt();
     shutdownAutomationSystem();
     slotPtr = aiCarInfoSlots;
     slotIndex = 0;
@@ -281,6 +281,8 @@ s32 fn_80134A44(s32 arg0) {
         break;
     case 1:
     case 2:
+    case 3:
+    case 4:
         break;
     case -1:
         return gFrameCount & 1;
