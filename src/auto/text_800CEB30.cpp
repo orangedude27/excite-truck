@@ -3645,7 +3645,7 @@ void homebutton::FrameController::calc() {
 // Trivial predicate stub; always reports true (1).
 extern "C" u32 fn_800CF91C(void) { return 1; }
 
-/* PaneComponent vtable slot +0x24: return the byte property at this+index+4 (setter twin: fn_800CF95C, slot +0x28). */ extern "C" u8 getPaneByteProperty(s32 self, s32 offset) {
+/* PaneComponent vtable slot +0x24: return the byte property at this+index+4 (setter twin: setPaneByteProperty, slot +0x28). */ extern "C" u8 getPaneByteProperty(s32 self, s32 offset) {
     /* Read the byte at offset 4 of the byte array at base, selected by index. */
     return *(u8 *)((u8 *)(self + offset) + 4);
 }
@@ -3669,7 +3669,7 @@ extern "C" void Manager_onEvent(void *manager) {
 // Return the 32-bit field stored at offset 0x20 of the given object.
 extern "C" s32 fn_800CF954(void *object) { return *(s32 *)((u8 *)object + 0x20); }
 
-extern "C" void fn_800CF95C(s32 base, s32 index, s8 value) {
+extern "C" void setPaneByteProperty(s32 base, s32 index, s8 value) {
     /* Set the signed byte at offset 4 of the byte array at base, selected by index. */
     *(s8 *)(base + index + 4) = value;
 }
@@ -3682,7 +3682,7 @@ extern "C" void fn_800CF968(void) {
 
 /* No-op virtual stub: an empty method slot in the homebutton GUI component
  * vtable lbl_8031E780 (+0x30), next to the other empty stubs fn_800CF954/
- * fn_800CF95C/fn_800CF968.  Calling it does nothing. */
+ * setPaneByteProperty/fn_800CF968.  Calling it does nothing. */
 extern "C" void fn_800CF96C(void) {
 
 }
