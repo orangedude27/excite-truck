@@ -55,7 +55,7 @@ typedef struct { int pad[9]; float (*m_float)(char *); } unkVtableFloat;
 }
 #pragma cplusplus reset
 #pragma scheduling on
-int fn_8013A6C4(void *entryA, void *entryB) {
+int compareAiCarJitterScore(void *entryA, void *entryB) {
     /* qsort comparator for 12-byte rank entries: order by the int score at +8. */
     return *(int *)((char *)entryA + 8) - *(int *)((char *)entryB + 8);
 }
@@ -291,7 +291,7 @@ extern void *getCarDef(int);
 extern int getCarDefCount(void *);
 extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
-extern int fn_8013A6C4(void *, void *);
+extern int compareAiCarJitterScore(void *, void *);
 extern "C" int *getSceneState(void);
 extern "C" int fn_80135108(void);
 extern "C" void getGhostState(void);
@@ -358,7 +358,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
         q += 3;
         arg1++;
     }
-    qsort(es, count, 12, fn_8013A6C4);
+    qsort(es, count, 12, compareAiCarJitterScore);
     f31 = aiDefaultSpeedBase;
     if ((float)(count - 1) > f31) f31 = (float)(count - 1);
     for (int k = 0; k < count; k++) {
@@ -370,7 +370,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
         q[2] += randomIntInRange(3, -2, 2);
         q += 3;
     }
-    qsort(es, count, 12, fn_8013A6C4);
+    qsort(es, count, 12, compareAiCarJitterScore);
     for (int k = 0; k < count; k++) {
         float d = (float)k / f31;
         *(float *)(gAiSkillSpeedTable + es[k].idx * 8 + 0xC) = *(float *)gAiSkillSpeedTable - d * sp8[0];
