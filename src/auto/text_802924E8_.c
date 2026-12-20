@@ -261,35 +261,39 @@ extern void *initWoodChunkSys(void *, void *, int, int, int);
 /* Allocates and initializes the chunk system for the given chunk type:
  * type 1/2/3 = car/ter/wood (new + its init fn); anything else panics.
  * Returns the initialized system (or 0 after the panic path is unreachable). */
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-    char *str = gChunkSysNames;
     void *ptr;
 
     switch (arg1) {
     case 1:
-        ptr = operatorNew(0x2FF0, str);
+        ptr = operatorNew(0x2FF0, "car chunk sys");
         if (ptr != 0) {
             return (int)createCarChunkSys(ptr, (void *)arg0, arg2);
         }
         break;
     case 2:
-        ptr = operatorNew(0x4C30, str + 0x10);
+        ptr = operatorNew(0x4C30, "ter chunk sys");
         if (ptr != 0) {
             return (int)initTerChunkSys(ptr, (void *)arg0, arg2, arg3, arg4);
         }
         break;
     case 3:
-        ptr = operatorNew(0x2230, str + 0x20);
+        ptr = operatorNew(0x2230, "wood chunk sys");
         if (ptr != 0) {
             return (int)initWoodChunkSys(ptr, (void *)arg0, arg2, arg3, arg4);
         }
         break;
     default:
-        Abend_Panic(str + 0x30);
+        Abend_Panic("chunk: invalid chunk type %d", arg1);
         return 0;
     }
     return (int)ptr;
 }
+#pragma pop
 extern int buildChunkSys(int, int, int, int, int, int);
 /* Creates a fresh chunk (no parent) of the requested type via the subsystem
  * dispatcher buildChunkSys, forwarding the data pointer and init parameters. */
