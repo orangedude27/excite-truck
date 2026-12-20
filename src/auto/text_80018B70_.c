@@ -22,11 +22,11 @@ void getCurrentPlayerCareerScore(void);
 void achievementCounterAlarmCallback(s32);
 s32 stricmp(const char *, const char *);
 extern char lbl_8055D588;
-extern u8 lbl_80357E0C[12];
+extern u8 gUnlockableTable[12];
 
 #define sUnlockableMaxExcitePointsName lbl_802FD2F4
 #define sUnlockableNotFoundFmt lbl_802FD308
-#define sUnlockableTable lbl_80357E0C
+#define sUnlockableTable gUnlockableTable
 #define sUnlockManager gUnlockableProperties /* unlock/properties Manager loaded from common.res/unlock.val */
 #define sResetRequested lbl_8055D588 /* set when a quit/reset is requested */
 #define sUnlockValPath lbl_802FD2DC  /* "common.res/unlock.val" */
@@ -86,7 +86,7 @@ void fn_80018B70(void) {
         virtual const char *other(const char *);
     };
     extern void *gUnlockableProperties;
-    extern unsigned char lbl_80357E0C[12];
+    extern unsigned char gUnlockableTable[12];
     extern void *sUnlockableItemNames __attribute__((section(".rodata")));
     extern int strcmp(const char *, const char *);
     extern int qsortWrapper(void *, int, int, void *);
@@ -104,9 +104,9 @@ void fn_80018B70(void) {
         if (item == 0)
             break;
         if (strcmp(item->name(), (const char *)&sUnlockableItemNames) == 0) {
-            entry = (int *)((char *)*(void **)lbl_80357E0C +
-                            *(int *)(lbl_80357E0C + 4) * 0x14);
-            *(int *)(lbl_80357E0C + 4) = *(int *)(lbl_80357E0C + 4) + 1;
+            entry = (int *)((char *)*(void **)gUnlockableTable +
+                            *(int *)(gUnlockableTable + 4) * 0x14);
+            *(int *)(gUnlockableTable + 4) = *(int *)(gUnlockableTable + 4) + 1;
             entry[0] = (int)item->value(sUnlockableKeyType);
             entry[1] = (int)item->value(sUnlockableKeyName);
             entry[2] = (int)item->other(sUnlockableKeyPoints);
@@ -115,7 +115,7 @@ void fn_80018B70(void) {
         }
         ++itemIndex;
     }
-    qsortWrapper(*(void **)lbl_80357E0C, *(int *)(lbl_80357E0C + 4), 0x14, compareUnlockableEntries);
+    qsortWrapper(*(void **)gUnlockableTable, *(int *)(gUnlockableTable + 4), 0x14, compareUnlockableEntries);
 }
 #pragma cplusplus reset
 #pragma push
@@ -231,10 +231,10 @@ s32 isUnlockableAllowed(const char *categoryName, s32 itemName) {
     goto check;
 loop:
     if (stricmp((const char *)itemName,
-                *(const char **)((char *)*(void **)lbl_80357E0C + offset + 4)) == 0 &&
+                *(const char **)((char *)*(void **)gUnlockableTable + offset + 4)) == 0 &&
         stricmp(categoryName,
-                *(const char **)((char *)*(void **)lbl_80357E0C + offset)) == 0) {
-        char *entry = (char *)*(void **)lbl_80357E0C + index * 0x14;
+                *(const char **)((char *)*(void **)gUnlockableTable + offset)) == 0) {
+        char *entry = (char *)*(void **)gUnlockableTable + index * 0x14;
         s32 rank = *(s32 *)(entry + 8);
         s32 result = 1;
         if (rank > mode && *(u8 *)(entry + 0xC) == 0) {
@@ -245,7 +245,7 @@ loop:
     offset += 0x14;
     index++;
 check:
-    if (index < ((s32 *)lbl_80357E0C)[1]) {
+    if (index < ((s32 *)gUnlockableTable)[1]) {
         goto loop;
     }
     return 1;
@@ -280,7 +280,7 @@ extern char lbl_802FD434[];
 extern void *lbl_802FD2DC;
 extern const char lbl_80558C54[] __attribute__((section(".sdata")));
 extern void *sUnlockableLimits;
-extern u8 lbl_80357E0C[12];
+extern u8 gUnlockableTable[12];
 /* Clear the pending quit/reset request flag (the mirror of fn_800196FC). */
 void fn_80019708(void) {
     sResetRequested = 0;
@@ -554,10 +554,10 @@ int getMaxExcitePoints(s32 unused) {
     register const char *entry;
 
     target = sUnlockableMaxExcitePointsName;
-    for (i = 0, offset = 0; i < *(volatile s32 *)(lbl_80357E0C + 4); offset += 0x14, i++) {
-        entry = *(const char **)((u8 *)*(void **)lbl_80357E0C + offset);
+    for (i = 0, offset = 0; i < *(volatile s32 *)(gUnlockableTable + 4); offset += 0x14, i++) {
+        entry = *(const char **)((u8 *)*(void **)gUnlockableTable + offset);
         if (stricmp(entry, target) == 0) {
-            return *(s32 *)((u8 *)*(void **)lbl_80357E0C + i * 0x14 + 8);
+            return *(s32 *)((u8 *)*(void **)gUnlockableTable + i * 0x14 + 8);
         }
     }
     ((s32 (*)(const char *, ...))Abend_Panic)(sUnlockableNotFoundFmt, target);
@@ -585,7 +585,7 @@ done:
 
 /* Return the number of entries in the unlockable table. */
 s32 getUnlockableCount(void) {
-    return ((UnlockableTable *)lbl_80357E0C)->count;
+    return ((UnlockableTable *)gUnlockableTable)->count;
 }
 
 __declspec(section ".data") extern void *lbl_802FD2DC;
