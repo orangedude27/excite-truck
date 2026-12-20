@@ -606,7 +606,7 @@ __declspec(section ".sdata") extern char sFmtSepPad[];
 __declspec(section ".sdata") extern char sTimeColonSep[];
 __declspec(section ".sdata") extern char sFmtChar[];
 __declspec(section ".sdata") extern char sEmptySep[];
-extern char lbl_8032B240[];
+extern char sEmptyTimeStringKey[];
 typedef struct {
     char c;
     char *s;
@@ -722,7 +722,7 @@ void formatTime(char *out, int size, int level, float seconds) {
      * 4=hundredths), localizing digits/separators via the separator table;
      * the negative-time sentinel instead prints the localized empty string. */
     if (seconds == -sTimeInvalidSentinel) {
-        src = getLocalizedText(lbl_8032B240);
+        src = getLocalizedText(sEmptyTimeStringKey);
         goto copy;
     count_check:
         if (--size > 0)
