@@ -1474,6 +1474,7 @@ void applyDriverOptions(void) {
     int *slot;
     struct Di718 *v;
     int count;
+    // Applies the saved options to all driver interfaces: response levels, sound params, control bindings and pad state.
     LoadBoolOptionValue(8, lbl_80331E58, &driverSmoothing);
     driverUpdateSuspended = 1;
     f48 = gConstOne;
