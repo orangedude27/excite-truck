@@ -816,7 +816,7 @@ extern "C" void fn_80264D5C(void *arg0) {
 }
 #pragma cplusplus off
 #pragma pop
-extern "C" void callObjectVirtualSlot1C(void *obj) {
+/* C-linkage virtual-dispatch thunk: invoke the object's virtual method at vtable +0x1c (the sixth entry after the vtable header). */ extern "C" void callObjectVirtualSlot1C(void *object) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -826,7 +826,7 @@ extern "C" void callObjectVirtualSlot1C(void *obj) {
         virtual void f5();
     };
     /* Virtual-dispatch thunk: invoke the 6th virtual method (vtable +0x1c). */
-    ((Dummy*)obj)->f5();
+    ((Dummy*)object)->f5();
 }
 
 #pragma push
