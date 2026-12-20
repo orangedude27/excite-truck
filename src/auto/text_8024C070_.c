@@ -133,7 +133,7 @@ void fn_8024C070(void) {
 }
 
 /* Looks up table[index]: +0x10 holds the index and +0x18 the int table pointer. */
-int getIndexedTableEntry(void *entry) {
+/* Return the indexed entry of the table: +0x10 is the index, +0x18 the int table pointer. */ int getIndexedTableEntry(void *entry) {
     return (*(int **)((char *)entry + 0x18))[*(int *)((char *)entry + 0x10)];
 }
 
