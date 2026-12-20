@@ -236,8 +236,8 @@ s32 getRealCarRecordCount(void) {
 }
 
 /* Return the address of the CarMgr car record with the given index (records are 0xBC-byte CarMgrEntry structs in the carMgrInfo table). */
-s32 getCarMgrEntry(s32 index) {
-    return carMgrInfo + (index * sizeof(struct CarMgrEntry));
+/* Returns the address of the CarMgr car record at carIndex (0xBC-byte CarMgrEntry records in carMgrInfo). */ s32 getCarMgrEntry(s32 carIndex) {
+    return carMgrInfo + (carIndex * sizeof(struct CarMgrEntry));
 }
 
 #pragma push
