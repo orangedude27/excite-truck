@@ -2726,7 +2726,7 @@ extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     if (obj != 0) hitSoeventTrigger(obj, v4, v7, v3);
 }
 #pragma scheduling reset
-extern "C" void fn_8019EC84(void* owner) {
+extern "C" void invokeSubObjectSlot4C(void* owner) {
     /* Invoke the slot-0x4C hook on the sub-object held at +4 of the owner, if present. */
     VTab19* part = *(VTab19**)((u8*)owner + 4);
     if (part == NULL) {
@@ -3097,7 +3097,7 @@ extern "C" void fn_8019F414(void *arg0) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
-    fn_8019EC84(arg0);
+    invokeSubObjectSlot4C(arg0);
     f32 scale = -PSVECDotProduct(
         (const Vec *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC),
         (const Vec *)arg1);
