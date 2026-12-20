@@ -7,7 +7,7 @@ extern u32 lbl_8055DEA0;
 extern u32 lbl_8055DE98;
 /* Static constructor (installed in .ctors$00): point the global sentinel
  * pointer lbl_8055DE98 at lbl_8055DEA0, the next node in the chain. */
-void fn_80107180(void) {
+void initObjectChainHead(void) {
 #define gpSentinelPointer lbl_8055DE98
 #define gpNextChainNode lbl_8055DEA0
     gpSentinelPointer = (u32)&gpNextChainNode;
@@ -16,5 +16,5 @@ void fn_80107180(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80107180_0)(void) = fn_80107180;
+__declspec(section ".ctors") void (* const _ctor_fn_80107180_0)(void) = initObjectChainHead;
 #pragma force_active reset
