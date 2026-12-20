@@ -2432,7 +2432,7 @@ extern "C" void* getCurrentItemIndex(void) {
 }
 
 extern u8 kNoLastLayoutSentinel[];
-// Return the base of the layout string table, whose first entry is the "__OOPS_NO_LAST_LAYOUT__" sentinel.
+// Return the base of the layout string table; its first entry is the "__OOPS_NO_LAST_LAYOUT__" sentinel.
 extern "C" void *getLastLayoutName(void) {
     return kNoLastLayoutSentinel;
 }
