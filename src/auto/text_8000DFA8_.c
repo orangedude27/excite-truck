@@ -20,7 +20,7 @@ typedef struct UnkF4F0Style {
 } UnkF4F0Style;
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned int strlen(const char *);
-__declspec(section ".data") extern s32 lbl_803514A0;
+__declspec(section ".data") extern s32 gHudList2;
 
 
 extern f32 gScreenLayoutBox[];
@@ -1414,11 +1414,11 @@ extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
 }
 
 void resetHudList2(void) {
-    /* Clear the HUD display list at lbl_803514A0: zero its entry count at
+    /* Clear the HUD display list at gHudList2: zero its entry count at
      * +0x288 and its active flag at +0x4. */
     s8 *list;
     s32 *count;
-    list = (s8 *)&lbl_803514A0;
+    list = (s8 *)&gHudList2;
     count = (s32 *)(list + 0x288);
     *count = 0;
     *(s8 *)(list + 0x4) = 0;
@@ -1473,7 +1473,7 @@ void fn_80010FDC(char *name, s32 id) {
     temp_f30 = lbl_8055D4D8;
     temp_f29 = getCenterItemScale(id);
     if (scaledTextWidth(temp_f29, (s32)name) > temp_f30) {
-        root = (Unk80350F88 *)&lbl_803514A0;
+        root = (Unk80350F88 *)&gHudList2;
         temp_f31 = gFloatOne;
         bufp = buf;
         zero = 0;
@@ -1509,7 +1509,7 @@ void fn_80010FDC(char *name, s32 id) {
             entry->unk_0x3C = temp_f31;
         }
     } else {
-        root = (Unk80350F88 *)&lbl_803514A0;
+        root = (Unk80350F88 *)&gHudList2;
         idx = root->unk_0x288;
         root->unk_0x288 = idx + 1;
         entry = &root->entries[idx];
@@ -1546,7 +1546,7 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
 }
 #pragma pop
 /* Draw all three HUD lists for one player: list 0 (fn_8000E3B4), list 1 (fn_8000E874)
-   and the shared layout list lbl_803514A0 (fn_8000EF74); a negative playerIndex
+   and the shared layout list gHudList2 (fn_8000EF74); a negative playerIndex
    selects the shared default layout. */
 void drawAllHudLists(s32 playerIndex) {
     extern void fn_8000E3B4(s32);
@@ -2758,10 +2758,10 @@ void fn_8000EF74(register s32 arg0) {
     f32 temp_f27;
     f32 temp_f26;
     f32 temp_f25;
-    if (*(s32 *)((u8 *)&lbl_803514A0 + 0x288) != 0) {
+    if (*(s32 *)((u8 *)&gHudList2 + 0x288) != 0) {
         if (arg0 < 0) temp_f29 = getHudScreenCenterX();
         else temp_f29 = fn_80011E04(arg0);
-        root = (u8 *)&lbl_803514A0;
+        root = (u8 *)&gHudList2;
         entry1 = root;
         temp_f30 = gFloatZero;
         i1 = 0;
@@ -2772,7 +2772,7 @@ void fn_8000EF74(register s32 arg0) {
         }
         temp_f30 *= (f32)gUiTextScaleDivisor;
         temp_f28 = getHudListTop(arg0, temp_f30);
-        root2 = (u8 *)&lbl_803514A0;
+        root2 = (u8 *)&gHudList2;
         entry2 = root + 8;
         i1 = 0;
         while (i1 < *(s32 *)(root2 + 0x288)) {
