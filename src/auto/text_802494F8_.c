@@ -1635,7 +1635,7 @@ void moveMenuSelectionBack(void *selector) {
     *(s32 *)((char *)selector + 0x10) = (count + index - 1) % count;
 }
 
-void fn_8024B9AC(void *selector) {
+void moveMenuSelectionForward(void *selector) {
     /* Move the selection to the next entry, wrapping to the first when at the end. */
     s32 index = *(s32 *)((char *)selector + 0x10);
     s32 count = *(s32 *)((char *)selector + 0x14);
