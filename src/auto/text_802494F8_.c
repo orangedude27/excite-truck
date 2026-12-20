@@ -1422,7 +1422,7 @@ void selectEntryByName(void *owner, char *entryName) {
     return (s32)&gEmptyString;
 }
 
-s32 getRecordThirdFieldAddress(s32 base, s32 recordIndex) {
+/* Address of the field at +0xAA in record recordIndex of a 0x68-byte-stride array based at base. */ s32 getRecordThirdFieldAddress(s32 base, s32 recordIndex) {
     /* Address of the field at +0xAA in record recordIndex of a 0x68-byte-stride array based at base. */
     return base + recordIndex * 0x68 + 0xAA;
 }
