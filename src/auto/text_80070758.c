@@ -5091,7 +5091,7 @@ extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 i
 }
 
 extern void hcisuClose(void);
-void hcisuSendEvent(u16 *p_buf, u16 event) {
+/* Stamp an HCI buffer with its event code, then hand it to the registered transport's send callback; free the buffer if no transport is registered. */ void hcisuSendEvent(u16 *p_buf, u16 event) {
     /* Stamp an HCI message with its event code, then hand the buffer to the
      * registered HCI-SU transport's send callback (interface +0xC); if no
      * transport is registered, just release the buffer. */
