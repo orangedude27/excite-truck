@@ -4197,7 +4197,7 @@ extern "C" void fillZoneEntrySummary(u8 *self, u8 *out) {
         entryOut += 0x14;
     }
 }
-extern "C" void setZoneMasterFlag26C(ZoneMaster *self) {
+/* Sets the ZoneMaster's boolean flag at +0x26C (its paired clear is fn_80143200). */ extern "C" void setZoneMasterFlag26C(ZoneMaster *self) {
     /* Set the ZoneMaster's +0x26C boolean flag to true (its paired clear is fn_80143200). */
     self->f26C = 1;
 }
