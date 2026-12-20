@@ -528,7 +528,7 @@ extern s32 getBottomBarArtName(s32 *);
 extern s32 getTopBarArtName(s32 *);
 extern s32 fn_802619D8(s32 *, s32);
 extern s32 fn_80261A08(s32 *, s32);
-extern void fn_802619E8(void *, s32, s32);
+extern void setDbgMenuObjectItem(void *, s32, s32);
 extern void initDbgValueMenuItem(void *, s32, s32, s32);
 extern void setDbgMenuCallbackItem(void *, s32);
 extern void addDebugMenuItemCallback(void *, s32);
@@ -625,23 +625,23 @@ extern "C" void fn_80260954(s32 arg0) {
           setDbgMenuCallbackItem(&frame.objects[1], (s32)selectChallengeOption);
       
           value = *(s32 *)(u32)fn_80261A08(frame.bufB, 0);
-           fn_802619E8(&frame.objects[2], (s32)(stringBase + 0x1B8), value);
+           setDbgMenuObjectItem(&frame.objects[2], (s32)(stringBase + 0x1B8), value);
           value = *(s32 *)(u32)fn_80261A08(frame.bufB, 1);
-           fn_802619E8(&frame.objects[3], (s32)(stringBase + 0x1C8), value);
+           setDbgMenuObjectItem(&frame.objects[3], (s32)(stringBase + 0x1C8), value);
           value = *(s32 *)(u32)fn_80261A08(frame.bufB, 2);
-           fn_802619E8(&frame.objects[4], (s32)(stringBase + 0x1D8), value);
+           setDbgMenuObjectItem(&frame.objects[4], (s32)(stringBase + 0x1D8), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 0);
-           fn_802619E8(&frame.objects[5], (s32)(stringBase + 0x1E8), value);
+           setDbgMenuObjectItem(&frame.objects[5], (s32)(stringBase + 0x1E8), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 1);
-           fn_802619E8(&frame.objects[6], (s32)(stringBase + 0x1F8), value);
+           setDbgMenuObjectItem(&frame.objects[6], (s32)(stringBase + 0x1F8), value);
           value = *(s32 *)fn_802619D8(frame.bufA, 2);
-           fn_802619E8(&frame.objects[7], (s32)(stringBase + 0x208), value);
+           setDbgMenuObjectItem(&frame.objects[7], (s32)(stringBase + 0x208), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 3);
-           fn_802619E8(&frame.objects[8], (s32)(stringBase + 0x218), value);
+           setDbgMenuObjectItem(&frame.objects[8], (s32)(stringBase + 0x218), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 4);
-           fn_802619E8(&frame.objects[9], (s32)(stringBase + 0x228), value);
+           setDbgMenuObjectItem(&frame.objects[9], (s32)(stringBase + 0x228), value);
           value = *(s32 *)(u32)fn_802619D8(frame.bufA, 5);
-           fn_802619E8(&frame.objects[10], (s32)(stringBase + 0x238), value);
+           setDbgMenuObjectItem(&frame.objects[10], (s32)(stringBase + 0x238), value);
           initDbgValueMenuItem(&frame.objects[11], (s32)(stringBase + 0x248),
                       getTopBarArtName(&sp8), 0);
           initDbgValueMenuItem(&frame.objects[12], (s32)(stringBase + 0x258),
@@ -1233,7 +1233,7 @@ s32 fn_802619D8(s32 *basePtr, s32 index) {
 
 /* Initialize a debug-menu item of kind 5: store the label pointer and the data
  * value, and clear the two kind-specific words (see DbgMenuItem in this file). */
-void fn_802619E8(void *item, s32 name, s32 data) {
+void setDbgMenuObjectItem(void *item, s32 name, s32 data) {
     s32 zero = 0;
     *(s32 *)item = name;
     *(s32 *)((u8 *)item + 4) = 5;
