@@ -140,7 +140,7 @@ void getResourceValue(void **, void *, void *);
 void clearAndFreeObject(void **, s32);
 void *fn_8000AC38(void);
 void createDynoObjectsFromResource(void *, s32);
-s32 fn_801F8988(void *, void *);
+s32 initObstacleShapeRecord(void *, void *);
 }
 
 extern "C" {
@@ -969,14 +969,14 @@ extern "C" void *createSoundDI(void) {
 /* createObstacle - the obstacle creator.  The object factory (createPlacedObject) falls through to it for
  * any node whose "type" is none of composite / animation / sound, so an obstacle is what a plain
  * object in the game's object files becomes.  It allocates the object under the "ObstacleDI" tag,
- * builds the part every created object shares plus the "OBST" record at +0x10C (fn_801F8988), and
+ * builds the part every created object shares plus the "OBST" record at +0x10C (initObstacleShapeRecord), and
  * finally reads the obstacle-only switches and values out of the parameter node. */
 /* Object-factory creator for plain objects: allocate an obstacle, init the shared object part and OBST record, then read the obstacle-only options, effect name, event id and default-properties node out of the parameter node. */ extern "C" void *createObstacle(void *node) {
     /* What this creator adds past the part every created object shares. */
     struct Obstacle {
         u8 pad[0x108];
         void *vtable;        /* 0x108 the obstacle's own vtable, lbl_8033B440 */
-        s32 obst;            /* 0x10C the "OBST" record fn_801F8988 fills in */
+        s32 obst;            /* 0x10C the "OBST" record initObstacleShapeRecord fills in */
         u8 pad110[0x190 - 0x110];
         u32 options;         /* 0x190 the OBS_OPT_* bits */
         const char *effect;  /* 0x194 the fabric's effect name, "" when there is none */
@@ -1019,8 +1019,8 @@ extern "C" void *createSoundDI(void) {
         ((Obstacle *)object)->options = 0;
         {
             Obstacle *sub = (Obstacle *)object;
-            sub->obst = 0;                             /* the "OBST" fourcc, which fn_801F8988 rewrites */
-            fn_801F8988(&sub->obst, node);             /* the obstacle settings held in the node */
+            sub->obst = 0;                             /* the "OBST" fourcc, which initObstacleShapeRecord rewrites */
+            initObstacleShapeRecord(&sub->obst, node);             /* the obstacle settings held in the node */
         }
         if (isAllowedObstacleType(node) == 0) ((Obstacle *)object)->options |= OBS_OPT_NOT_FLOATER;
         if (((Node *)node)->getFlag(OBS_KEY_FACING_TEST, 0)) ((Obstacle *)object)->options |= OBS_OPT_FACING_TEST;
@@ -1071,7 +1071,7 @@ extern "C" int isAllowedObstacleType(void *node) {
 /* Initialize an obstacle shape record ("OBST", 0x84 bytes) from config properties.
  * Rejects disallowed types, fills header/mass/inertia/surface/shape data, and
  * returns 1 on success or 0 on failure. */
-extern "C" s32 fn_801F8988(void *arg0, void *arg1) {
+extern "C" s32 initObstacleShapeRecord(void *arg0, void *arg1) {
     char *dest = (char *)arg0;
     const char *base = lbl_8033AF80;
     F8988Mgr *mgr = (F8988Mgr *)arg1;
@@ -2399,70 +2399,46 @@ extern "C" void fn_801F973C(void *, void *, u32);
 #pragma use_lmw_stmw off
 extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
 {
-  unsigned short t11;
-  volatile u32 *src = (volatile u32 *) arg1;
-  s32 t10;
-  s32 t9;
-  s32 t8;
-  s32 t7;
-  s32 t6;
-  s32 t5;
-  s32 t4;
-  s32 t2;
-  s32 t1;
-  s32 t0;
-  s32 zero = 0;
-  s32 t3;
-  f32 data[14];
-  t0 = src[0];
-  ((u32 *) data)[13] = zero;
-  t1 = src[1];
-  t2 = src[2];
-  t3 = src[3];
-  t4 = src[4];
-  t5 = src[5];
-  t6 = src[6];
-  t7 = src[7];
-  t8 = src[8];
-  t9 = src[9];
-  t10 = src[10];
-  t11 = src[11];
-  *((u32 *) (&data[0])) = t0;
-  *((u32 *) (&data[1])) = t1;
-  *((u32 *) (&data[2])) = t2;
-  *((u32 *) (&data[3])) = t3;
-  *((u32 *) (&data[4])) = t4;
-  *((u32 *) (&data[5])) = t5;
-  *((u32 *) (&data[6])) = t6;
-  *((u32 *) (&data[7])) = t7;
-  *((u32 *) (&data[8])) = t8;
-  *((u32 *) (&data[9])) = t9;
-  *((u32 *) (&data[10])) = t10;
-  *((u32 *) (&data[11])) = t11;
-  *((s32 *) (&data[13])) = arg2;
-  {
-    void *obj = findOrCreateDynoObject(arg0);
-    f32 scale = *((f32 *) (((u8 *) obj) + 0x28));
-    if (data || src)
+    volatile u32 *src = (volatile u32 *)arg1;
+    s32 zero = 0;
+    s32 t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
+    f32 data[14];
+    ((u32 *)data)[13] = zero;
+    t0 = src[0];
+    t1 = src[1];
+    t2 = src[2];
+    t3 = src[3];
+    t4 = src[4];
+    t5 = src[5];
+    t6 = src[6];
+    t7 = src[7];
+    t8 = src[8];
+    t9 = src[9];
+    t10 = src[10];
+    t11 = src[11];
+    ((u32 *)data)[12] = zero;
+    ((u32 *)data)[0] = t0;
+    ((u32 *)data)[1] = t1;
+    ((u32 *)data)[2] = t2;
+    ((u32 *)data)[3] = t3;
+    ((u32 *)data)[4] = t4;
+    ((u32 *)data)[5] = t5;
+    ((u32 *)data)[6] = t6;
+    ((u32 *)data)[7] = t7;
+    ((u32 *)data)[8] = t8;
+    ((u32 *)data)[9] = t9;
+    ((u32 *)data)[10] = t10;
+    ((u32 *)data)[11] = t11;
+    ((s32 *)data)[13] = arg2;
     {
-      data[9] += data[3] * scale;
-      data[10] += data[4] * scale;
-      data[11] += data[5] * scale;
-      ((u32 *) data)[12] = zero;
-      fn_801F973C(obj, data, 2);
-    }
-    else
-    {
-      data[9] += data[3] * scale;
-      if (1)
-      {
+        void *obj = findOrCreateDynoObject(arg0);
+        f32 scale = *(f32 *)((u8 *)obj + 0x28);
+        data[9] += data[3] * scale;
         data[10] += data[4] * scale;
-      }
-      data[11] += data[5] * scale;
-      ((u32 *) data)[12] = zero;
-      fn_801F973C(obj, data, 2);
+        data[11] += data[5] * scale;
+        ((u32 *)data)[12] = zero;
+        fn_801F973C(obj, data, 2);
     }
-  }
 }
 extern "C" void *createStaticObjectInstance(void *owner, void *worldMatrix, s32 classId) {
     /* Register a soevent instance for a static scene object: take a fresh instance id,
