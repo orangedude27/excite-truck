@@ -29,7 +29,7 @@ static GlobalList4 sObj2 = {0};
 
 #pragma push
 #pragma scheduling 603
-void initGlobalRenderEntryLists(void) {
+/* Static initializer: sets the 0xFFFF0000 flag word and registers the two global render-entry lists (16-slot and 4-slot) with their destructors. */ void initGlobalRenderEntryLists(void) {
     fn_8000D838(&lbl_8055FA60);
 
     sObj1.data = sObj1.storage;
