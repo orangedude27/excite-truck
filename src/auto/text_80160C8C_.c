@@ -1206,7 +1206,7 @@ s32 isChallengeTaskActive(void) {
 }
 #pragma cplusplus on
 /* Ask the active challenge sub-task for the value at vtable slot 0x54; default to 1 when none is active. */
-extern "C" s32 fn_80161C70(void) {
+extern "C" s32 isChallengeMenuAllowed(void) {
     struct ChallengeSubTask {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

@@ -717,7 +717,7 @@ extern int HomeMenu_isActive(void);
 extern int Sound_isActive(void);
 extern int fn_8000D764(void);
 extern int isTipsOverlayShown(void);
-extern int fn_80161C70(void);
+extern int isChallengeMenuAllowed(void);
 extern void enableAudioGameLoopMenu(void *, void *, int);
 extern void setActiveController(int);
 extern void updateAllPadStates(void);
@@ -762,7 +762,7 @@ void GameLoop_handleHomeAndKeys(void) {
     if (HomeMenu_isActive() == 0 &&
         fn_801DF060() == 0 &&
         isTipsOverlayShown() == 0 &&
-        fn_80161C70() != 0 &&
+        isChallengeMenuAllowed() != 0 &&
         getOverlayFadeValue() == 0 &&
         gCurrentState == (void *)gGameStateTable) {
         value = fn_8000D764();
