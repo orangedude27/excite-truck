@@ -5498,7 +5498,7 @@ extern "C" void getCalendarDateTime(void *arg0, void *arg1);
 extern "C" s32 resolvePathToEntry(s32, s32, s32, s32, s32, s32);
 /* Resolve a VFS path into the caller's parser/state blocks via resolvePathToEntry,
    forcing the short-path flag to 0 and forwarding the caller's last flag. */
-extern "C" void fn_800ACA44(s32 parserOut, s32 stateOut, s32 volume, s32 path, s32 shortPathFlag) {
+extern "C" void resolvePathToEntryNoWildcards(s32 parserOut, s32 stateOut, s32 volume, s32 path, s32 shortPathFlag) {
     ((s32 (*)(s32, s32, s32, s32, s32, s32))resolvePathToEntry)(parserOut, stateOut, volume, path, 0, shortPathFlag);
 }
 
@@ -8620,7 +8620,7 @@ extern "C" void fn_800B36C4(s32, s32, s32);
     status = ((s32 (*)(s32, s32, s32))fn_800B36C4)(path, (s32)frame.pathDrive, (s32)frame.pathDir);
     if (status != 0)
         return 1;
-    status = ((s32 (*)(s32, s32, s32, s32, s32))fn_800ACA44)(
+    status = ((s32 (*)(s32, s32, s32, s32, s32))resolvePathToEntryNoWildcards)(
         (s32)frame.temp70, (s32)frame.entryState, (s32)volume, path, 1);
     if (status != 0)
         return status;
