@@ -6,13 +6,10 @@
 extern u32 lbl_8055DE20; /* nw4r sound library's shared dummy value (getter fn_800E9C24) */
 extern u32 lbl_8055DE48; /* global nw4r sound-library pointer (getter fn_800F0E50) */
 
-/* Static initializer: point the global sound-library pointer at the shared nw4r sound dummy value. */
+/* Static constructor: point the global nw4r sound-library pointer (lbl_8055DE48,
+   getter fn_800F0E50) at the shared sound dummy value lbl_8055DE20 (getter fn_800E9C24). */
 void initSndLibraryPointer(void) {
-#define s_sndDummy lbl_8055DE20
-#define gpSndPointer lbl_8055DE48
-    gpSndPointer = (unsigned int)&s_sndDummy;
-#undef gpSndPointer
-#undef s_sndDummy
+    lbl_8055DE48 = (unsigned int)&lbl_8055DE20;
 }
 
 #pragma force_active on
