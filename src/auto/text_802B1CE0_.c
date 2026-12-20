@@ -444,7 +444,7 @@ extern char lbl_8055CDD8;
 extern void *operatorNew(int, const char *);
 extern void shuffleIntArray(int *, int);
 extern void *fn_802B2958(void *, void *);
-extern void **fn_802B2934(void *, void **__restrict);
+extern void **appendMaterialItemEntry(void *, void **__restrict);
 extern void fn_802B257C(void *);
 #pragma push
 #pragma cplusplus on
@@ -493,7 +493,7 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
             alloc = operatorNew(0x2A8, lbl_8034A2E8);
             if (alloc != 0) {
                 sp8 = fn_802B2958(alloc, item);
-                fn_802B2934((char *)arg0 + 0x408, &sp8);
+                appendMaterialItemEntry((char *)arg0 + 0x408, &sp8);
             }
         }
     }
@@ -649,7 +649,7 @@ void fn_802B257C(void *arg0)
    #pragma optimization_level 3
    #pragma opt_pointer_aliasing on
 /* Append *pValue to the { void **data; int count; } pointer vector and return the new slot. */
-void **fn_802B2934(void *vec, void **__restrict pValue) {
+void **appendMaterialItemEntry(void *vec, void **__restrict pValue) {
     int index;
     void **data;
     int newIndex;
