@@ -11,7 +11,7 @@ void createCarStateTableThunk(void) {
 }
 
 /* Forward to carstate teardown: freeCarStateTable frees the table. */
-void fn_801EA4B8(void) {
+void freeCarStateTableThunk(void) {
     freeCarStateTable();
 }
 

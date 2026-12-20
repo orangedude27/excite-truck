@@ -19,12 +19,12 @@ void setupVehicleIds(void *context, CarStateConfig *config) {
     createCarStateTableThunk(config->vehicleIds, config->vehicleCount);
 }
 
-/* fn_801EA4B8 is a tail-call thunk for freeCarStateTable, which frees the "cs_block"
+/* freeCarStateTableThunk is a tail-call thunk for freeCarStateTable, which frees the "cs_block"
  * held in gCarStateTable and clears the pointer. */
-extern void fn_801EA4B8(void);
+extern void freeCarStateTableThunk(void);
 
 /* CarStateFree: release the current carstate allocation. */
 void fn_800126C0(void) {
-    fn_801EA4B8();
+    freeCarStateTableThunk();
 }
 
