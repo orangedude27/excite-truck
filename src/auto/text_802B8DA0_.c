@@ -43,6 +43,8 @@ typedef struct TreeShadowListPool {
     int itemArray; /* 0x0C: __construct_new_array pointer (cookie at itemArray - 0x10) */
 } TreeShadowListPool;
 
+/* One 0x44-byte tree-shadow-list entry ("treeshdwlst"): a shadow quad record.
+ * initTreeShadowListEntry marks it free/enabled; fn_802BA848 writes the shadow data. */
 typedef struct TreeShadowListEntry {
     volatile int unused00;
     volatile int unused04;
