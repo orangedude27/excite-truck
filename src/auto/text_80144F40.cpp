@@ -1536,10 +1536,10 @@ extern "C" void drawTextEntry(void *, u32);
     }
 }
 
-extern "C" void initAdapterSubobject(void *obj, s32 parent) {
+/* Initialize the embedded adapter sub-object: keep the owner pointer at +0x4 and install its vtable (sAdapterVtable) at +0x0. */ extern "C" void initAdapterSubobject(void *subobject, s32 owner) {
     /* Initialise this sub-object: store the owner pointer at +0x4 and install its vtable (sAdapterVtable) at +0x0. */
-    *(s32 *)((u8 *)obj + 4) = parent;
-    *(void **)obj = (void *)&sAdapterVtable;
+    *(s32 *)((u8 *)subobject + 4) = owner;
+    *(void **)subobject = (void *)&sAdapterVtable;
 }
 
 extern void lbl_8032D260(void);
