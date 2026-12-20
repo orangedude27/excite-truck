@@ -2268,9 +2268,9 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
 }
 
 #pragma dont_inline off
-extern "C" void scaleRectAboutCenter(void *arg0, f32 scale)
+/* Scales a rectangle's size (fields 4-5) by `scale` about its center (fields 1-2), shifting the center to compensate. */ extern "C" void scaleRectAboutCenter(void *rect, f32 scale)
 {
-  f32 *p = (f32 *)arg0;
+  f32 *p = (f32 *)rect;
   f32 half = 0.5f;
   p[1] += p[4] * half;
   p[2] += p[5] * half;
