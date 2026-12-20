@@ -306,7 +306,7 @@ void fn_8023C94C(void) {
 }
 
 /* Initialise the sound-sequence heap/layout from the "display.lyt" layout resource. */
-void fn_8023C958(void) {
+void openDisplaySettingsMenu(void) {
     fn_8023C55C(lbl_8034143C);
 }
 

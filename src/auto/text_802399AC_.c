@@ -57,7 +57,7 @@ __declspec(section ".sdata") extern char lbl_8055BAF8[];
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
 extern s32 sanitizeIdentName(void);
 extern s32 openSoundOptionsMenu(void);
-extern s32 fn_8023C958(void);
+extern s32 openDisplaySettingsMenu(void);
 extern s32 clearIdentSlots(void);
 extern s32 fn_8023C94C(void);
 extern s32 getInputNibble(void);
@@ -166,7 +166,7 @@ void fn_80239AC0(void)
             openSoundOptionsMenu();
             break;
         case 6:
-            fn_8023C958();
+            openDisplaySettingsMenu();
             break;
         case 8:
             clearIdentSlots();
