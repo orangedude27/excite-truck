@@ -764,7 +764,7 @@ int fn_801388F4(void *arg0) {
 #pragma pop
 /* Forwards an object and the three components of a vec3 (an IDEAL_EXT_POINT's
  * data at +0x8) to deformIdealLineAtPoint, which applies them to the object's line nodes. */
-void applyIdealLineExtPoint(void *object, float *vec) { deformIdealLineAtPoint(object, vec[0], vec[1], vec[2]); }
+/* Forwards an object and an IDEAL_EXT_POINT's vec3 (pushTime, center, radius) to deformIdealLineAtPoint. */ void applyIdealLineExtPoint(void *line, float *point) { deformIdealLineAtPoint(line, point[0], point[1], point[2]); }
 
 /* The two 32-bit words at the start of an IdealLineRes ('ILIN') resource.
  * They are byte-swapped in place when the resource came from a big-endian
