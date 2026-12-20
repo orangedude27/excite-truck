@@ -26,7 +26,7 @@ void shutdownTrackGrf(void) {
 
 #pragma dont_inline on
 /* Initialize the track.grf EB resource (default parameter value and resource load), then report success. */
-int initializeTrackGrf(void) {
+/* Initialize the track.grf EB resource (default scale + load) and report success. */ int initializeTrackGrf(void) {
 #define InitTrackGrf initTrackGrfResource
     InitTrackGrf();
     return 1;
