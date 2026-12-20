@@ -334,7 +334,7 @@ extern "C" u8 lbl_8031D840[];
 extern "C" void drawColoredLine(s32, u8 *, f32, f32, f32, f32, f32);
 struct B240 { u32 w[144]; };
 extern "C" void NANDSetUserData(void *, s32);
-extern "C" u16 VFiPFPATH_GetTokenLength(void *);
+extern "C" u16 pathTokenStrLen(void *);
 extern "C" void VFiPFSTR_MoveStrPos(void *, s16, s32);
 extern "C" s32 VFiPFPATH_GetNextTokenOfPath(void *, s32);
 extern "C" void GXClearVtxDesc(void);
@@ -6335,7 +6335,7 @@ extern "C" s32 initPathStringRange(void *strRange, s32 text, u32 codeMode) {
     return 0;
 }
 
-extern "C" u16 VFiPFPATH_GetTokenLength(void *arg0);
+extern "C" u16 pathTokenStrLen(void *arg0);
 
 
 extern "C" u16 VFiPFSTR_StrNumChar(s32 context, s32 selector);

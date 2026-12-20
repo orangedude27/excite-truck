@@ -384,7 +384,7 @@ extern "C" u8 lbl_8031D840[];
 extern "C" void drawColoredLine(s32, u8 *, f32, f32, f32, f32, f32);
 struct B240 { u32 w[144]; };
 extern "C" void NANDSetUserData(void *, s32);
-extern "C" u16 VFiPFPATH_GetTokenLength(void *);
+extern "C" u16 pathTokenStrLen(void *);
 extern "C" void VFiPFSTR_MoveStrPos(void *, s16, s32);
 extern "C" s32 VFiPFPATH_GetNextTokenOfPath(void *, s32);
 extern "C" void GXClearVtxDesc(void);
@@ -5001,7 +5001,7 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             if (!(p1->attr & 0x10)) {
                 return 2;
             }
-            if (VFiPFPATH_GetTokenLength(&sp20) == 0) {
+            if (pathTokenStrLen(&sp20) == 0) {
                 return 2;
             }
             p0->dirCluster = p1->cluster;
@@ -9389,7 +9389,7 @@ extern "C" s32 VFiPFPATH_SplitDriveAndName(s32 path, s32 outDir, s32 outName, s3
     currentToken.words[3] = charCode;
     result = VFiPFPATH_GetNextTokenOfPath(&currentToken, allowWildcards);
     if (result != 0) return result;
-    if (currentToken.words[0] == 0 || (u16)VFiPFPATH_GetTokenLength(&currentToken) == 0) return 2;
+    if (currentToken.words[0] == 0 || (u16)pathTokenStrLen(&currentToken) == 0) return 2;
     if (((u32 *)path)[1] < (u32)currentToken.words[1]) return 2;
     finalToken.dbl[0] = currentToken.dbl[0];
     finalToken.dbl[1] = currentToken.dbl[1];
@@ -9400,7 +9400,7 @@ extern "C" s32 VFiPFPATH_SplitDriveAndName(s32 path, s32 outDir, s32 outName, s3
         }
         result = VFiPFPATH_GetNextTokenOfPath(&currentToken, allowWildcards);
         if (result != 0) return result;
-        if ((u16)VFiPFPATH_GetTokenLength(&currentToken) == 0) return 2;
+        if ((u16)pathTokenStrLen(&currentToken) == 0) return 2;
         if (((u32 *)path)[1] >= (u32)currentToken.words[1] && currentToken.words[0] != 0) {
             dirEnd = finalToken.words[1];
             finalToken.dbl[0] = currentToken.dbl[0];
@@ -26553,7 +26553,7 @@ extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode) {
 }
 
 /* Returns the byte length of the current path-token string range (end - begin). */
-extern "C" u16 VFiPFPATH_GetTokenLength(void *arg0) {
+extern "C" u16 pathTokenStrLen(void *arg0) {
     struct PathRange { u32 begin; u32 end; };
     PathRange *range = (PathRange *)arg0;
     return (u16)(range->end - range->begin);
