@@ -2782,7 +2782,7 @@ int clampObstacleAseFlagToReady(int obstacle) {
 }
 
 #pragma cplusplus on
-extern "C" void dispatchVirtual0x34OnObstacleASE(void *obj) {
+/* Virtual-dispatch thunk in vtable_Obstacle_ASE slot +0x30: jumps to the slot-13 method at vtable +0x34 (clampObstacleAseFlagToReady next door). */ extern "C" void dispatchVirtual0x34OnObstacleASE(void *obstacle) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -2798,7 +2798,7 @@ extern "C" void dispatchVirtual0x34OnObstacleASE(void *obj) {
         virtual void f11();
     };
     /* Virtual-dispatch thunk: invoke the 12th virtual method (vtable +0x34). */
-    ((Dummy *)obj)->f11();
+    ((Dummy *)obstacle)->f11();
 }
 #pragma cplusplus reset
 void fn_801D77E8(void) {
