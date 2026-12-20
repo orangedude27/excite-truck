@@ -392,7 +392,7 @@ void* fn_801E7E34(void) {
     return playerFrameData;
 }
 
-long getGameStateSub(void) {
+/* Returns the game-state sub-object pointer at playerFrameData + 0x560. */ long getGameStateSub(void) {
     /* Return (as a long) a pointer to the game-state sub-object stored at
      * offset 0x560 of the global base playerFrameData. */
     return (long)playerFrameData + 0x560;
