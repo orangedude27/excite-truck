@@ -3308,7 +3308,7 @@ extern s32 __DVDDequeueWaitingQueue(void *);
 }
 
 extern void OSSleepThread(void *);
-extern void fn_80039838(void);
+extern void cancelSyncDoneCallback(void);
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -3357,7 +3357,7 @@ s32 DVDCancel(void *block) {
     u32 command;
     /* Synchronously cancel a DVD command block, waiting for the drive/driver to
      * reach a terminal or safely cancelable state. */
-    if (((s32 (*)(void *, void *))DVDCancelAsyncCore)(block, (void *)fn_80039838) == 0)
+    if (((s32 (*)(void *, void *))DVDCancelAsyncCore)(block, (void *)cancelSyncDoneCallback) == 0)
         return -1;
     enabled = OSDisableInterrupts();
     for (;;) {
@@ -3381,7 +3381,7 @@ s32 DVDCancel(void *block) {
  * DVDCancel hands to DVDCancelAsync(DVDCancelAsyncCore).  The driver calls it once the
  * cancel has landed, waking the thread that is sleeping on __DVDThreadQueue
  * waiting for the command block to reach a terminal state. */
-void fn_80039838(void) {
+void cancelSyncDoneCallback(void) {
     OSWakeupThread(__DVDThreadQueue);
 }
 
