@@ -288,7 +288,7 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" f32 gameYToScreenY(f32 inputY) {
+/* Convert a game-space Y to screen space: mirror about 240.0 (sScreenMirrorY), then add the Y translation offset (sScreenOriginY). */ extern "C" f32 gameYToScreenY(f32 inputY) {
     // Convert a game-space Y to screen space: mirror about 240.0 (sScreenMirrorY), then add the current Y translation offset (sScreenOriginY).
     f32 screenY = sScreenMirrorY - inputY;
     screenY = screenY + sScreenOriginY;
