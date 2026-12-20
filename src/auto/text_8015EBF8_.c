@@ -893,7 +893,7 @@ extern void fn_8016025C(void *, void *, float, float, float, float);
 extern s32 s32Min(s32, s32);
 extern int absInt(int);
 extern void fn_80160278(void);
-extern void fn_8016027C(void *, float, float);
+extern void setVector2D(void *, float, float);
 extern void copyWordPair(void *, void *);
 extern f32 copyXZComponents(f32 *, f32 *);
 extern void fn_801602B0(void);
@@ -977,8 +977,8 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                     ctr -= 4;
                 } while (ctr != 0);
             }
-            fn_8016027C(sp18, lbl_805617D4, lbl_805617D4);
-            fn_8016027C(sp20, lbl_805617D4, lbl_805617D4);
+            setVector2D(sp18, lbl_805617D4, lbl_805617D4);
+            setVector2D(sp20, lbl_805617D4, lbl_805617D4);
             t3 = dotProductToSignedIndex(0x40, (char *)arg0 + 0x118, ((void *(*)(void *))fn_80160278)(sp68));
             t31 = t3 + 0x20;
             if (table[t31].x < lim) {
@@ -1080,7 +1080,7 @@ void fn_80160278(void) {
 }
 
 // Set both components of a 2D vector (two adjacent f32s).
-void fn_8016027C(void *vec, f32 x, f32 y) {
+void setVector2D(void *vec, f32 x, f32 y) {
     *(f32 *)((u8 *)vec + 0) = x;
     *(f32 *)((u8 *)vec + 4) = y;
 }
