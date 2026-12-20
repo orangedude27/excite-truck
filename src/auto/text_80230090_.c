@@ -555,7 +555,7 @@ extern u32 screenWidthPx, screenHeightPx;
 float computeMirroredPhase(float, float);
 /* Reset a selected-item color field to the default highlight color 0xFFFFCA44
    (called by computeHighlightPulse). */
-void fn_80230F6C(s32 *color) { *color = -0x35BC; }
+void resetHighlightColor(s32 *color) { *color = -0x35BC; }
 
 extern float getUiAnimPhase(long);
 extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_80563668, lbl_8056366C;
@@ -587,7 +587,7 @@ extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_8056366
     clamped = (clamped > lbl_80563614) ? clamped : lbl_80563614;
 
     *outFloat = lbl_80563614 + clamped * lbl_8056366C;
-    fn_80230F6C((s32 *)colorOut);
+    resetHighlightColor((s32 *)colorOut);
 }
 #pragma dont_inline reset
 /* Set the global flag that enables time-based value computation in getUiAnimPhase. */

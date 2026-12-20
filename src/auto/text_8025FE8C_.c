@@ -14,7 +14,7 @@ extern void uiAnimeScriptGetSetValue(void);
 extern u8 sChallengeSelectActive;
 extern u8 lbl_8055F3EA;
 extern u8 lbl_8055F3EB;
-extern void fn_80230F6C(s32 *);
+extern void resetHighlightColor(s32 *);
 extern float getActiveTimeSeconds(void);
 extern float lbl_8055C404, lbl_8055C408, lbl_8055C40C, lbl_8055C410, lbl_8055C414;
 extern u8 lbl_8055F3FC, lbl_8055F404, lbl_8055F40C, lbl_8055F414, lbl_8055F41C;
@@ -1841,7 +1841,7 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
         temp_f1_4 = lbl_8055F418 + ((float) temp_r0_4);
         var_f28 = temp_f1_4 + (var_f6_4 * ((lbl_8055F408 + ((float) temp_r0_4)) - temp_f1_4));
       }
-      fn_80230F6C(&sp8);
+      resetHighlightColor(&sp8);
     }
     else
     {
