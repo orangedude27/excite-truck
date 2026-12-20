@@ -3070,9 +3070,9 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
 #pragma pop
 extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
 // Force-stops the StrmPlayer when its active flag (+0x48) is still set.
-extern "C" void forceStopStrmPlayerIfActive(void *player) {
-    if (*(u8 *)((u8 *)player + 0x48) != 0) {
-        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(player);
+/* Force-stop this stream player (StrmPlayer::ForceStop) only while its active flag (byte +0x48, mActiveFlag) is set. */ extern "C" void forceStopStrmPlayerIfActive(void *strmPlayer) {
+    if (*(u8 *)((u8 *)strmPlayer + 0x48) != 0) {
+        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(strmPlayer);
     }
 }
 
