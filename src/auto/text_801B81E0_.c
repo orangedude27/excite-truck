@@ -673,7 +673,7 @@ extern "C" void fn_801B89A0(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f27();
 }
 #pragma cplusplus on
-extern "C" void invokeArenaMasterVirtualF28(void) {
+/* Forward the f28() virtual call (vtable slot 0x78) to the arena-event master object gArenaMaster; no direct source callers found. */ extern "C" void invokeArenaMasterVirtualF28(void) {
     /* Forward the f28() virtual call to the arena-event master object gArenaMaster. */
     ((Dummy_801B8318 *)gArenaMaster)->f28();
 }
