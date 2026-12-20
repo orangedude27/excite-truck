@@ -552,7 +552,7 @@ extern "C" int queryHybridStatus(void *hybrid) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801902A0(void *self) {
+extern "C" void forwardToReplayDriver(void *self) {
     /* Notify the driver sub-object held at offset 4 of self through its virtual slot 0x78. */
     class DriverVTable {
     public:
