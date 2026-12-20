@@ -10413,7 +10413,7 @@ extern "C" f32 zeroScalar;
 }
 
 #pragma scheduling reset
-extern "C" void fn_80229D3C(void *widget, s32 screenX, s32 screenY) {
+extern "C" void checkUiWidgetHit(void *widget, s32 screenX, s32 screenY) {
     /* Hit-test a UI widget: translate the screen point into the image held at
      * widget+0x250 by subtracting the widget's position (+4,+8), and ask
      * gxIsPointInsideImage whether the resulting point lies inside that image. */
