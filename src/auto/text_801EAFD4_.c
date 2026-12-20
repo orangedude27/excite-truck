@@ -117,7 +117,7 @@ s32 fn_801EB0E8(void) { return 0; }
 
 #pragma dont_inline on
 /* Reset the pair of global float scale factors (passed to the scene render call) to 1.0. */
-void fn_801EB128(void) {
+void resetRenderScaleFactors(void) {
     gRenderScaleFactors[0] = lbl_80562E68;
     gRenderScaleFactors[1] = lbl_80562E68;
 }
@@ -601,7 +601,7 @@ void fn_801EB968(void) {
     if (version != 0x15)
         goto bad_resource;
 
-    fn_801EB128();
+    resetRenderScaleFactors();
     cacheEBValues();
     if (hasExtraSetup != 0) {
         applyWordRelocation(gEBContext, (s32)gEBContext);
