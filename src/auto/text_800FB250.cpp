@@ -341,7 +341,7 @@ extern "C" const char lbl_803245B8[];
 extern "C" const char lbl_80326A28[];
 extern "C" const char lbl_80326C7C[];
 extern "C" const char lbl_80326C58[];
-extern "C" void fn_800FB358(void *);
+extern "C" void constructStrmLoadCommand(void *);
 extern "C" s32 deleteStrmElementIfDeleting(s32, s32);
 
 /* Set envelope sustain level (valid range 0-16); panics on out-of-range value. */
@@ -2917,7 +2917,7 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     vp[0xa0 / 4] = zero;
     *(void **)(p + 0xa4) = tail;
     *(void **)(p + 0xa8) = tail;
-    ((Init8)fn_8002F53C)(p + 0xac, (void *)fn_800FB358, (void *)deleteStrmElementIfDeleting, 0x1c, 0x20, vtable, head0, tail);
+    ((Init8)fn_8002F53C)(p + 0xac, (void *)constructStrmLoadCommand, (void *)deleteStrmElementIfDeleting, 0x1c, 0x20, vtable, head0, tail);
     vp[0x438 / 4] = zero;
     listCursor.node = p + 0x98;
     u32 offset, i;
@@ -2937,7 +2937,7 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     return arg0;
 }
 #pragma pop
-extern "C" void fn_800FB358(void *arg0) {
+extern "C" void constructStrmLoadCommand(void *arg0) {
     /* Constructor for a StrmPlayer::LoadCommand list node: install its vtable
        and clear the list link (+0x14) and status (+0x18). */
     struct LoadCommand {

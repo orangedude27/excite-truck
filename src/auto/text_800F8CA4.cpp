@@ -341,7 +341,7 @@ extern "C" const char lbl_803245B8[];
 extern "C" const char lbl_80326A28[];
 extern "C" const char lbl_80326C7C[];
 extern "C" const char lbl_80326C58[];
-extern "C" void fn_800FB358(void *);
+extern "C" void constructStrmLoadCommand(void *);
 extern "C" s32 deleteStrmElementIfDeleting(s32, s32);
 
 extern "C" f32 lbl_80561078;
@@ -2600,7 +2600,7 @@ extern "C" void fn_8002F53C(void *, void *, void *, int, int);
 #pragma use_lmw_stmw off
 
 #pragma pop
-extern "C" void fn_800FB358(void *arg0);
+extern "C" void constructStrmLoadCommand(void *arg0);
 
 
 extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete);

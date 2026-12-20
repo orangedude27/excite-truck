@@ -4299,7 +4299,7 @@ ReadStrmInfo__Q46nw4hbm3snd6detail14StrmFileReaderCFPQ46nw4hbm3snd6detail8StrmIn
 ReadAdpcmInfo__Q46nw4hbm3snd6detail14StrmFileReaderCFPQ46nw4hbm3snd6detail9AdpcmInfoi = .text:0x800FACC0; // type:function size:0x250
 LoadFileHeader__Q46nw4hbm3snd6detail14StrmFileLoaderFPvUl = .text:0x800FAF10; // type:function size:0x340
 __ct__Q46nw4hbm3snd6detail10StrmPlayerFv = .text:0x800FB250; // type:function size:0x108
-fn_800FB358 = .text:0x800FB358; // type:function size:0x1C
+constructStrmLoadCommand = .text:0x800FB358; // type:function size:0x1C
 deleteStrmElementIfDeleting = .text:0x800FB374; // type:function size:0x40
 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl = .text:0x800FB3B4; // type:function size:0xFC
 Start__Q46nw4hbm3snd6detail10StrmPlayerFv = .text:0x800FB4B0; // type:function size:0x170
