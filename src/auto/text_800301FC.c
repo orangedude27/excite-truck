@@ -1223,7 +1223,7 @@ u16 TRKGetCCMask3(void) {
 }
 
 void TRKSetCCMask1(unsigned short mask) {
-    /* Set ccMask1 (lbl_8055D734), the first MetroTRK debug CC AUX channel mask. */
+    /* Setter for the first MetroTRK debug CC AUX channel mask (ccMask1 at lbl_8055D734). */
     lbl_8055D734 = mask;
 }
 
