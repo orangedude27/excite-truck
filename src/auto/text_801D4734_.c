@@ -3094,7 +3094,7 @@ void stepWorldMorphAse(void *element) {
 
 #pragma pop
 
-void fn_801D7E3C(int binding) {
+void resetWorldMorphAse(int binding) {
     /* Mark an active audio/parameter binding as applied: set its state field at +0x28 to 1 when it is nonzero. */
     if (((int *)binding)[10] != 0) {
         ((int *)binding)[10] = 1;
