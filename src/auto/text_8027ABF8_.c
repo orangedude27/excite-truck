@@ -30,7 +30,7 @@ void lookupRegistryEntry(void *item) {
     return 0;
 }
 /* Nonzero when the team entry's mode flag (TeamEntry +0xF0) is set. */
-int fn_8027AC50(void *team) {
+int isTeamModeEnabled(void *team) {
     return *(int *)((char *)team + 0xF0) != 0;
 }
 
