@@ -37,7 +37,7 @@ extern char lbl_8034AE20[];
 typedef unsigned int u32;
 extern int sscanf(const char *, const char *, ...);
 extern float s_waterSurfaceY;
-extern float lbl_8055FAE0;
+extern float sWaterSurfaceHeight;
 extern int lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0;
 extern float sWaveRateBase;
 extern char lbl_8034ACA0[];
@@ -109,7 +109,7 @@ extern "C" void loadWaterSettings(void) {
     char *strings = lbl_8034ACA0;
     Resource *style;
     Resource *resource;
-    lbl_8055FAE0 = 0.7f;
+    sWaterSurfaceHeight = 0.7f;
     lbl_8055FAE4 = 0xE0005030;
     lbl_8055FAE8 = 0xE0FFFFFF;
     lbl_8055FAEC = 0x202040;
@@ -121,7 +121,7 @@ extern "C" void loadWaterSettings(void) {
         else
             style = 0;
         if (style != 0) {
-            lbl_8055FAE0 = style->setScale(strings + 0x44, lbl_8055FAE0);
+            sWaterSurfaceHeight = style->setScale(strings + 0x44, sWaterSurfaceHeight);
             lbl_8055FAE4 = parseColorOrDefault(style->setProperty(strings + 0x54, (const char *)&lbl_8055CF80), lbl_8055FAE4);
             lbl_8055FAE8 = parseColorOrDefault(style->setProperty(strings + 0x68, (const char *)&lbl_8055CF80), lbl_8055FAE8);
             lbl_8055FAEC = parseColorOrDefault(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), lbl_8055FAEC);
@@ -130,7 +130,7 @@ extern "C" void loadWaterSettings(void) {
         }
         releaseValueFile(resource);
     }
-    s_waterSurfaceY = lbl_8055FAE0;
+    s_waterSurfaceY = sWaterSurfaceHeight;
 }
 #pragma scheduling on
 #pragma cplusplus reset
@@ -425,7 +425,7 @@ extern "C" void fn_802BF600(void *arg0, void *dst, void *src)
 {
   extern float lbl_80564DA8;
   extern float lbl_80564DB0;
-  extern float lbl_8055FAE0;
+  extern float sWaterSurfaceHeight;
   int t4 = *((int *) (((char *) src) + 4));
   int t1c = *((int *) (((char *) src) + 0x1C));
   int t10 = (0, *((int *) (((char *) src) + 0x10)));
@@ -480,7 +480,7 @@ extern "C" void fn_802BF600(void *arg0, void *dst, void *src)
   *((float *) (((char *) dst) + 0x10)) = f10 * scale;
   *((float *) (0x1C + ((char *) dst))) = s1c;
   *((float *) (((char *) dst) + 0x28)) = scale * f28;
-  *((float *) (((char *) dst) + 0x28)) += lbl_80564DB0 * lbl_8055FAE0;
+  *((float *) (((char *) dst) + 0x28)) += lbl_80564DB0 * sWaterSurfaceHeight;
 }
 #pragma scheduling reset
 extern "C" void *initWaterEnvMap(void *);
@@ -515,7 +515,7 @@ extern "C" int createWaterEnvMap(void) {
 extern void *operatorNew(int, const char*);
 extern const char lbl_8034AD90[];
 extern void* s_waterQuadTable[];
-extern float lbl_80564DA8, lbl_80564DB0, lbl_8055FAE0;
+extern float lbl_80564DA8, lbl_80564DB0, sWaterSurfaceHeight;
 /* Deleting destructor (vtable slot 0) of a water-surface object that owns no resources: free it through the ring heap when deleting, then return it. */ int releaseWaterObjectIfDeleting(int object, int shouldDelete) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && shouldDelete > 0) {
