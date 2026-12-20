@@ -1359,7 +1359,7 @@ extern s32 gCurrentDrawColor;
 extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern void drawText(u8 *, s32, s32, s32, f32, f32, f32);
 /* Draw text at (x, y) using the given font, with no picture, default color, and no extra offset. */
-void drawTextDefault(u8 *text, s32 font, f32 x, f32 y) {
+/* Draw text at (x, y) using the given font, with default color (-1), line spacing 9, no picture and z=0. */ void drawTextDefault(u8 *text, s32 font, f32 x, f32 y) {
     drawText(text, font, -1, 9, x, y, lbl_8056368C);
 }
 
