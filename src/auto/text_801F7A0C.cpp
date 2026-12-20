@@ -59,7 +59,7 @@ public:
 };
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern u32 lbl_802F9B40[];
-__declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], lbl_8055B340[], lbl_8055B344[], lbl_8055B348[], lbl_8055B34C[], lbl_8055B354[], lbl_8055B35C[], lbl_8055B364[];
+__declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], lbl_8055B344[], lbl_8055B348[], lbl_8055B34C[], lbl_8055B354[], lbl_8055B35C[], lbl_8055B364[];
 extern const f32 lbl_8056300C;
 extern "C" char *gameStrrchr(char *, s32);
 extern const f32 lbl_80563004, lbl_80563008;
@@ -1152,17 +1152,17 @@ typeChecked:
     case 4:
         *(f32 *)(dest + 0x58) = mgr->getF(base + 0x1A8);
         *(f32 *)(dest + 0x5C) = mgr->getF(sKeyTopRad);
-        *(f32 *)(dest + 0x60) = mgr->getF(lbl_8055B340);
+        *(f32 *)(dest + 0x60) = mgr->getF(sKeyHit);
         break;
     case 8:
-        *(f32 *)(dest + 0x58) = mgr->getF(lbl_8055B340);
+        *(f32 *)(dest + 0x58) = mgr->getF(sKeyHit);
         *(f32 *)(dest + 0x5C) = mgr->getF(lbl_8055B344);
         *(f32 *)(dest + 0x60) = mgr->getF(lbl_8055B348);
         break;
     case 5:
     case 7:
         *(f32 *)(dest + 0x58) = mgr->getF(sKeyRad);
-        *(f32 *)(dest + 0x5C) = mgr->getF(lbl_8055B340);
+        *(f32 *)(dest + 0x5C) = mgr->getF(sKeyHit);
         break;
     case 9:
         *(f32 *)(dest + 0x58) = mgr->getF(base + 0x1B4);
@@ -1289,7 +1289,7 @@ typeChecked:
     }
     case 12:
         *(f32 *)(dest + 0x58) = mgr->getF(sKeyRad);
-        *(f32 *)(dest + 0x5C) = mgr->getF(lbl_8055B340);
+        *(f32 *)(dest + 0x5C) = mgr->getF(sKeyHit);
         break;
     case 13:
     case 18:
@@ -2577,17 +2577,17 @@ extern "C" u8 lbl_8033B384[];
     case 4:
         *(f32 *)((u8 *)dest + 0x58) = ((FAAMgr *)mgr)->getF(keyBase + 0x1A8);
         *(f32 *)((u8 *)dest + 0x5C) = ((FAAMgr *)mgr)->getF(sKeyTopRad);
-        *(f32 *)((u8 *)dest + 0x60) = ((FAAMgr *)mgr)->getF(lbl_8055B340);
+        *(f32 *)((u8 *)dest + 0x60) = ((FAAMgr *)mgr)->getF(sKeyHit);
         break;
     case 8:
-        *(f32 *)((u8 *)dest + 0x58) = ((FAAMgr *)mgr)->getF(lbl_8055B340);
+        *(f32 *)((u8 *)dest + 0x58) = ((FAAMgr *)mgr)->getF(sKeyHit);
         *(f32 *)((u8 *)dest + 0x5C) = ((FAAMgr *)mgr)->getF(lbl_8055B344);
         *(f32 *)((u8 *)dest + 0x60) = ((FAAMgr *)mgr)->getF(lbl_8055B348);
         break;
     case 5:
     case 7:
         *(f32 *)((u8 *)dest + 0x58) = ((FAAMgr *)mgr)->getF(sKeyRad);
-        *(f32 *)((u8 *)dest + 0x5C) = ((FAAMgr *)mgr)->getF(lbl_8055B340);
+        *(f32 *)((u8 *)dest + 0x5C) = ((FAAMgr *)mgr)->getF(sKeyHit);
         break;
     case 9:
         *(f32 *)((u8 *)dest + 0x58) = ((FAAMgr *)mgr)->getF(keyBase + 0x1B4);
@@ -2714,7 +2714,7 @@ extern "C" u8 lbl_8033B384[];
     }
     case 12:
         *(f32 *)(dest + 0x58) = ((FAAMgr *)mgr)->getF(sKeyRad);
-        *(f32 *)(dest + 0x5C) = ((FAAMgr *)mgr)->getF(lbl_8055B340);
+        *(f32 *)(dest + 0x5C) = ((FAAMgr *)mgr)->getF(sKeyHit);
         break;
     case 13:
     case 18:
