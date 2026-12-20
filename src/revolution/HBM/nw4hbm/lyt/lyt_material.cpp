@@ -350,10 +350,14 @@ Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
             resOffs += sizeof(ChanCtrl);
         }
 
-        if (allocMatCol) {
-            NW4HBMAssert_Line(IsMatColorCap(), 512);
-            const ut::Color* pResMatCol = detail::ConvertOffsToPtr<ut::Color>(pRes, resOffs);
-            *GetMatColAry() = *pResMatCol;
+            if (allocMatCol) {
+        NW4HBMAssert_Line(IsMatColorCap(), 512);
+        /* The 4-byte memberwise copy below is ut::Color::operator= (ColorAssign,
+         * 0x800D8804). It has no explicit C here: Color.h defines operator=
+         * in-class (shared SDK header), and an out-of-class definition would be
+         * a redefinition; the in-class form produces the same code. */
+        const ut::Color* pResMatCol = detail::ConvertOffsToPtr<ut::Color>(pRes, resOffs);
+        *GetMatColAry() = *pResMatCol;
             resOffs += sizeof(ut::Color);
         }
 
