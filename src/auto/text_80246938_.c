@@ -853,7 +853,7 @@ void fn_8024778C(void) {
     }
 }
 extern void* lbl_8055BEB0;
-extern s32 lbl_8055BEB4;
+extern s32 cachedWindowMenuIndex;
 #define gSelectedMenuIndex lbl_8055BEB0 /* active UI window's menu index; mirrors cacheMenuSelectIndex */
 /* Store the active UI window's menu index as the global menu selection (mirrors cacheMenuSelectIndex's gSelectedMenuItem). */
 void fn_80247880(void) {
@@ -937,9 +937,9 @@ static void fn_80247A0C_init(s32 a, s32 b) {
     if (a != b) {
         lbl_8055BEBC = b;
         if (b == 5) {
-            lbl_8055BEB4 = 1;
+            cachedWindowMenuIndex = 1;
         } else {
-            lbl_8055BEB4 = 0;
+            cachedWindowMenuIndex = 0;
         }
     }
 }
@@ -957,14 +957,14 @@ void fn_80247A0C(void) {
         lbl_8055BEBC = b;
         switch (b) {
         case 5:
-            lbl_8055BEB4 = 1;
+            cachedWindowMenuIndex = 1;
             break;
         default:
-            lbl_8055BEB4 = 0;
+            cachedWindowMenuIndex = 0;
             break;
         }
     }
-    setActiveWindowMenuIndex(lbl_8055BEB4);
+    setActiveWindowMenuIndex(cachedWindowMenuIndex);
     switch (lbl_8055BEBC) {
     case 4:
         disableActiveWindowGroup(2);
@@ -983,7 +983,7 @@ void fn_80247A0C(void) {
 #pragma pop
 // Caches the active UI window's current-menu index into the global menu-index state.
 void fn_80247AAC(void) {
-    lbl_8055BEB4 = (s32) (void*)getActiveWindowMenuIndex();
+    cachedWindowMenuIndex = (s32) (void*)getActiveWindowMenuIndex();
 }
 
 extern s32 lbl_802FA404[5];
