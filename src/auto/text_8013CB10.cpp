@@ -3440,10 +3440,10 @@ done:
 }
 
 /* Clears the three pending-event counters on the zone object at +0xE8, +0x104 and +0x100. */
-extern "C" void resetZoneEntryCounters(void *zone) {
-    *(s32 *)((u8 *)zone + 0xE8) = 0;
-    *(s32 *)((u8 *)zone + 0x104) = 0;
-    *(s32 *)((u8 *)zone + 0x100) = 0;
+/* Zero the zone entry's progress counters (+0xE8, +0x100, +0x104) when moving to the next zone. */ extern "C" void resetZoneEntryCounters(void *zoneEntry) {
+    *(s32 *)((u8 *)zoneEntry + 0xE8) = 0;
+    *(s32 *)((u8 *)zoneEntry + 0x104) = 0;
+    *(s32 *)((u8 *)zoneEntry + 0x100) = 0;
 }
 
 /* Return a by-value copy of the 28-byte zone-state block (save/restore helper).
