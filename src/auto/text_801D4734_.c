@@ -196,14 +196,14 @@ void tickGlobalEffectTimer(void);
 
 /* Zero the global effect manager's position (+0x14..0x1C) and timer (+0x4),
  * then flush every entry in the global action list via resetAllActionSequences. */
-int resetActionSequenceEffect(void) {
-    char* mgr = gActionSequenceEffect;
-    float zero = f32Zero;
-    *(float*)(mgr + 0x14) = zero;
-    *(float*)(mgr + 0x18) = zero;
-    *(float*)(mgr + 0x1C) = zero;
-    *(float*)(mgr + 0x4) = zero;
-    return resetAllActionSequences(mgr);
+/* Zero the global effect's position (+0x14..0x1C) and timer (+0x4), then reset every entry in the global action-sequence list. */ int resetActionSequenceEffect(void) {
+    char* effect = gActionSequenceEffect;
+    float zeroed = f32Zero;
+    *(float*)(effect + 0x14) = zeroed;
+    *(float*)(effect + 0x18) = zeroed;
+    *(float*)(effect + 0x1C) = zeroed;
+    *(float*)(effect + 0x4) = zeroed;
+    return resetAllActionSequences(effect);
 }
 
 #pragma cplusplus on
