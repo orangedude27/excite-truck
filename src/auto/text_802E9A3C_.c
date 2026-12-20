@@ -1245,7 +1245,7 @@ void clearTrackMusicRequest(void) {
 /* Mark the sound/music state as enabled (gSoundEnabled). On the first enable,
    while that flag was still clear, also set gSoundStartPending — the pending-start
    flag the mixer uses to hold the volume at its default until it is cleared. */
-void enableSound(void) {
+/* Enables sound output: sets gSoundEnabled and marks gSoundStartPending on first enable. */ void enableSound(void) {
     if ((unsigned char)gSoundEnabled == 0) {
         gSoundStartPending = 1;
     }
