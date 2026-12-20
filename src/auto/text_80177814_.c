@@ -1754,7 +1754,7 @@ extern int getCameraMode(int);
 extern void fn_802678E8(void *, int);
 extern void fillRaceStateSnapshot(void *);
 extern void populateDamageCarSlots(void *);
-extern void fn_801B848C(void *);
+extern void sendRaceStateToArenaMaster(void *);
 extern void applyWeatherCarFloats(void *);
 extern void copyLengthPrefixedVector(void *, void *);
 #pragma push
@@ -1839,7 +1839,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     }
     fillRaceStateSnapshot(race);
     populateDamageCarSlots(race);
-    fn_801B848C(race);
+    sendRaceStateToArenaMaster(race);
     race->sub57c = s_sub57cInit;
     applyWeatherCarFloats(race);
     for (idx = 0; idx < 75; idx++) {

@@ -330,7 +330,7 @@ void fn_801B8488(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B848C(void *obj) {
+extern "C" void sendRaceStateToArenaMaster(void *obj) {
     /* Forward obj to the arena-event master (gArenaMaster) via its f3 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f3(obj);
 }
