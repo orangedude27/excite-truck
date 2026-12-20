@@ -138,7 +138,7 @@ int fn_8024C2F8(void *entry) {
 }
 
 /* Looks up a queue's current element: +0x10 holds the index and +0x14 the int buffer pointer. */
-int fn_8024C30C(void *queue) {
+int getCurrentQueueElement(void *queue) {
     return (*(int **)((char *)queue + 0x14))[*(int *)((char *)queue + 0x10)];
 }
 
