@@ -541,7 +541,7 @@ extern void getPointerPosition(void *, void *, void *);
 extern void fn_801282E8(void);
 extern void appendUiAnimeNode(void);
 extern void updateUiGroupWidgetsAndNotify(void *);
-extern void fn_8021747C(void *, s32, f32 *, f32);
+extern void UiGroup_Notify(void *, s32, f32 *, f32);
 extern void updateTimerState(void);
 extern void updateUiAnimationClock(s32);
 extern f32 getFrameDeltaTime(void);
@@ -579,7 +579,7 @@ s32 fn_802168F0(void *arg0) {
     sp[1] = lbl_80563458;
     appendUiAnimeNode();
     updateUiGroupWidgetsAndNotify(arg0);
-    fn_8021747C(arg0, 0, sp, lbl_80563458);
+    UiGroup_Notify(arg0, 0, sp, lbl_80563458);
     fn_801282E8();
     sUiFadeActive = 0;
     if (prev != 0) lbl_8055EF74 = 0;
@@ -600,13 +600,13 @@ s32 fn_802168F0(void *arg0) {
             void (*cb)(void *) = *(void (**)(void *))((u8 *)sPrimaryUiGroup + 0x434);
             if (cb != 0) cb(sPrimaryUiGroup);
             if (f28 < f30) {
-                fn_8021747C(sPrimaryUiGroup, 1, sp, f28);
+                UiGroup_Notify(sPrimaryUiGroup, 1, sp, f28);
             } else {
                 if (flag == 0) {
                     flag = 1;
                     updateUiAnimationClock(0);
                 }
-                fn_8021747C(sPrimaryUiGroup, 2, sp, lbl_80563468);
+                UiGroup_Notify(sPrimaryUiGroup, 2, sp, lbl_80563468);
             }
         }
         if (f31 > f28) {
@@ -623,7 +623,7 @@ s32 fn_802168F0(void *arg0) {
     getGamePadState();
     if (lbl_8055EF74 == -1) clearUiAnimeDirectionFlag();
     else fn_802368D0();
-    fn_8021747C(arg0, 0, sp, lbl_80563458);
+    UiGroup_Notify(arg0, 0, sp, lbl_80563458);
     f2 = sp[1] > lbl_80563484 ? sp[1] : lbl_80563484;
     f30 = lbl_80563468;
     f31 = f30 / f2;
@@ -642,7 +642,7 @@ s32 fn_802168F0(void *arg0) {
         }
         if (sp[1] > f28) {
             updateTimerState();
-            if (sPrimaryUiGroup != 0) fn_8021747C(sPrimaryUiGroup, 3, sp, f30);
+            if (sPrimaryUiGroup != 0) UiGroup_Notify(sPrimaryUiGroup, 3, sp, f30);
         }
         updateAllUiGroups(1);
         renderUiFrame();

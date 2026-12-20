@@ -69,7 +69,7 @@ struct UiMenuGroup {
     unsigned char gap2[4];
     void (*afterUpdateCb)(void);      /* 0x438: run by updateUiGroupWidgetsAndNotify after updating every widget */
     void (*beforeWidgetsCb)(void);    /* 0x43C: run by exitUiGroup before its widget walk */
-    void (*notifyCb)(void *, void *); /* 0x440: fn_8021747C calls it with two arguments */
+    void (*notifyCb)(void *, void *); /* 0x440: UiGroup_Notify calls it with two arguments */
     unsigned char gap3[4];
     void *hovered;     /* 0x448: widget the pointer is over (UiGroup_PointerMove) */
     void *pressed;     /* 0x44C: widget the pointer went down on (UiGroup_PointerDown) */
@@ -306,7 +306,7 @@ void fn_80217478(void) {
 
 extern int markUiAnimeFlag(int);
 extern void suppressUiKeySound(void);
-void fn_8021747C(void *menuGroup, void *callbackArg0, void *callbackArg1) {
+void UiGroup_Notify(void *menuGroup, void *callbackArg0, void *callbackArg1) {
     /* Invoke the menu group's notification callback (menuGroup+0x440) with two arguments, if set. */
     void (*notifyCb)(void *, void *) = ((struct UiMenuGroup *)menuGroup)->notifyCb;
     if (notifyCb != 0) {
