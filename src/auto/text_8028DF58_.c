@@ -650,7 +650,7 @@ int removeParticleSystemFromBucket(unsigned int *list, unsigned int emitter) {
 }
 #pragma pop
 void clearEffectTableCache(void *table) {
-    /* Empty the effect-table cache by resetting its live entry count to zero. */
+    /* Reset the effect-table cache's live entry count to zero, emptying the cache. */
     ((EfTableCache *)table)->count = 0;
 }
 
