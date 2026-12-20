@@ -1175,7 +1175,7 @@ long queryGroundFromPoint(void*, void*, float*, long*, float);
 float PSVECDotProduct(float*, void*);
 void* DrawList_getGlobalDrawDirection(void);
 void mrModelDrawIfVisible(long, void*, long, float);
-void fn_801F13F4(long, float, float);
+void drawWheelDetailModelIfVisible(long, float, float);
 #pragma push
 #pragma processor 750
 #pragma optimization_level 3
@@ -1220,7 +1220,7 @@ void fn_801EDF18(void* arg0) {
                     var_f30 * (var_f29 + *(float*)((char*)arg0 + 0x484)));
         i = 0;
         do {
-            fn_801F13F4(*(long*)((char*)arg0 + 0x4D4),
+            drawWheelDetailModelIfVisible(*(long*)((char*)arg0 + 0x4D4),
                         temp_f31, var_f29 * var_f30);
             i++;
             arg0 = (char*)arg0 + 4;

@@ -902,7 +902,7 @@ void fn_801F1378(WheelInstance *wheel) {
 }
 #pragma push
 #pragma optimization_level 4
-void fn_801F13F4(int *arg0, float arg1, float arg2) {
+void drawWheelDetailModelIfVisible(int *arg0, float arg1, float arg2) {
     char *base = (char *)*(int *)arg0 + 0xEC;
     char *entry;
     int count;
