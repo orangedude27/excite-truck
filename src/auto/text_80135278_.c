@@ -1053,11 +1053,11 @@ s32 vecPointsBackwardsAlongPath(Unk_80135278 *follower, WorldVec *vec, float bac
 
 /* Compute the right-hand perpendicular of the 2D direction stored at +0x10/+0x14
  * and save it at +0x38/+0x3c: (x, y) becomes (y, -x). */
-void setPathRightPerpendicular(void *obj) {
-    float x = *(float *)((char *)obj + 0x10);
-    float y = *(float *)((char *)obj + 0x14);
-    *(float *)((char *)obj + 0x38) = y;
-    *(float *)((char *)obj + 0x3C) = -x;
+/* Compute the right-hand perpendicular (y, -x) of the path direction at +0x10/+0x14 and store it at +0x38/+0x3c. */ void setPathRightPerpendicular(void *path) {
+    float x = *(float *)((char *)path + 0x10);
+    float y = *(float *)((char *)path + 0x14);
+    *(float *)((char *)path + 0x38) = y;
+    *(float *)((char *)path + 0x3C) = -x;
 }
 
 extern void *getSceneCallbackSingleton(void);
