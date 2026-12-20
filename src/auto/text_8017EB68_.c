@@ -178,7 +178,7 @@ enum DriverBinding {
 /* The per-player "DriverInterface" object (the name it is heap-allocated
  * under, lbl_80331E68): one per driver index, created on demand by
  * getOrCreateDriverInterface and kept in driverInterfaces[].  Its vtable is lbl_80331E78
- * (fn_80181428 is the base constructor).  resetDriverBindings fills one from the
+ * (setDriverInterfaceBaseVtable is the base constructor).  resetDriverBindings fills one from the
  * player's options - the bindings, the response levels and the option bytes
  * below - and PhysDriverUpdate (updateDriverControls) turns those bindings into the
  * control values each frame.  Only the fields this file's code touches are
@@ -1697,16 +1697,16 @@ struct DriverInterface30C { u8 pad[0x30c]; f32 field; };
 #define F_TENTH lbl_80561C8C /* 0.1f */
 
 #pragma dont_inline clearDriverBinding
-#pragma dont_inline fn_80181428
+#pragma dont_inline setDriverInterfaceBaseVtable
 extern void clearDriverBinding(void *, int);
-extern void fn_80181428(void **);
+extern void setDriverInterfaceBaseVtable(void **);
 extern void *operatorNew(s32, const char *);
 extern s32 fn_8027AA48(void);
 extern u8 lbl_80331E68[];
 extern u8 lbl_80331E78[];
 extern f32 lbl_80561C8C;
 #pragma dont_inline clearDriverBinding
-#pragma dont_inline fn_80181428
+#pragma dont_inline setDriverInterfaceBaseVtable
 #pragma scheduling invalid_target
 /* Create the DriverInterface of driver index arg0 - once; the four of them
  * live in driverInterfaces[] - and return it, or 0 when the heap has no room.
@@ -1726,7 +1726,7 @@ extern f32 lbl_80561C8C;
          *(Unk8017Object **)((u8 *)table + entry_offset)) == 0) {
         driver = operatorNew(sizeof(struct DriverInterface), (const char *)lbl_80331E68);
         if (driver != 0) {
-            fn_80181428(&DRIVER(driver)->vtable);
+            setDriverInterfaceBaseVtable(&DRIVER(driver)->vtable);
             DRIVER(driver)->vtable = lbl_80331E78;
             clearDriverBinding(&DRIVER(driver)->slot[0], 0);
             clearDriverBinding(&DRIVER(driver)->slot[1], 0);
@@ -1857,7 +1857,7 @@ extern void lbl_80331EFC(void);
 /* Base DriverInterface constructor: store the address of the all-null base
  * vtable in *vtableSlot; getOrCreateDriverInterface then overrides it with the real vtable,
  * lbl_80331E78. */
-void fn_80181428(void **vtableSlot) {
+void setDriverInterfaceBaseVtable(void **vtableSlot) {
     *vtableSlot = (void *)&s_baseDriverVTable;
 }
 #undef s_baseDriverVTable
