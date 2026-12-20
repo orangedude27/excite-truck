@@ -1737,12 +1737,12 @@ void decrementSoundCount(void *sound) {
     *(s32 *)((char *)sound + 0x10) = decremented & ((-decremented & ~decremented) >> 31);
 }
 
-void incrementDifficultyIndex(void *sound) {
+/* Increment the difficulty index at +0x10 in place, saturating at 2 (min(value + 1, 2)) */ void incrementDifficultyIndex(void *obj) {
     /* Increment the counter at +0x10 in place, saturating at 2 (min(value + 1, 2)). */
     register s32 capped = 2;
-    register s32 incremented = *(s32 *)((char *)sound + 0x10) + 1;
+    register s32 incremented = *(s32 *)((char *)obj + 0x10) + 1;
     if (incremented <= 2) capped = incremented;
-    *(s32 *)((char *)sound + 0x10) = capped;
+    *(s32 *)((char *)obj + 0x10) = capped;
 }
 
 s32 fn_8024BB7C(void *obj) {
