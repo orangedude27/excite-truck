@@ -2185,7 +2185,7 @@ u8 fn_8006A1DC(void) {
 /* Advance the WUD/Bluetooth initialization state machine stored in wudCB.
  * State 1 waits for SC to be ready, state 2 runs the next init step, and
  * state 3 cancels the pending alarm, marks init active, and enables Bluetooth. */
-void wudBootFiber(void)
+/* Advances the WUD init state machine in wudCB: wait for SC (1), import paired devices (2), then cancel the alarm and enable Bluetooth (3). */ void wudBootFiber(void)
 {
     u8 state = wudCB[0x10];
 
