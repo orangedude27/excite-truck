@@ -93,7 +93,7 @@ extern void setSoundGroupTableEntry(long, long);
 extern void beginWorldCommon();
 extern char lbl_8055EB11;
 extern long playerSlotStates[];
-extern unsigned char lbl_80487DE0[];
+extern unsigned char sEventContext[];
 extern long lbl_8055EB34;
 extern long *lbl_8055EB3C;
 extern long lbl_8055EB38;
@@ -905,12 +905,12 @@ extern unsigned char sPlayerDrawListBase[];
 // Returns a pointer to the global 0x3F8-byte state block cleared at startup by resetEventContext
 // (holds the ghost name and related ranking data; see getSceneState for the +0x3E4 sub-object).
 void *getGhostState(void) {
-    return lbl_80487DE0;
+    return sEventContext;
 }
 
-/* Returns a pointer to the sub-object at offset 0x3E4 of the global 0x3F8-byte state block (lbl_80487DE0). */
+/* Returns a pointer to the sub-object at offset 0x3E4 of the global 0x3F8-byte state block (sEventContext). */
 void *getSceneState(void) {
-    return lbl_80487DE0 + 0x3E4;
+    return sEventContext + 0x3E4;
 }
 
 #pragma dont_inline on

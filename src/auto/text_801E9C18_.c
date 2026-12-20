@@ -3,7 +3,7 @@
 
 extern unsigned char lbl_8055EAF0;
 extern unsigned char sPlayerDrawListBase[];
-extern unsigned char lbl_80487DE0[];
+extern unsigned char sEventContext[];
 extern void fn_801E9C80(void);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
@@ -20,7 +20,7 @@ extern float lbl_80562E24;
     lbl_8055EAFC = lbl_80562E24;
     lbl_8055EB00 = 0x7F000000;
     fn_8002F53C(sPlayerDrawListBase, fn_801E9C80, 0, 0x38, 4);
-    resetEventContext(lbl_80487DE0);
+    resetEventContext(sEventContext);
 }
 #pragma scheduling on
 
