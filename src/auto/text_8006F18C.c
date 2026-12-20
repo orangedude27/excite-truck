@@ -443,7 +443,7 @@ extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
 extern void wudAppCallback(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
-extern void fn_80076E70(void);
+extern void btmSetInitDefaults(void);
 extern void fn_8007F588(s8);
 extern void btm_sco_init_defaults(void);
 
@@ -2112,7 +2112,7 @@ extern void bta_hh_trace_dev_db(void);
 extern u8 *pBtaHhCfg;
 extern u8 lbl_80315A64[];
 extern void bta_hh_free_buf(void *);
-extern void fn_80076E70(void);
+extern void btmSetInitDefaults(void);
 
 
 extern u8 lbl_80315CE0[];

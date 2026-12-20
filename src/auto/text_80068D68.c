@@ -443,7 +443,7 @@ extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
 extern void wudAppCallback(void *, void *, void *, void *, void *, u32);
 extern void fn_8007BC88(void);
-extern void fn_80076E70(void);
+extern void btmSetInitDefaults(void);
 extern void fn_8007F588(s8);
 extern void btm_sco_init_defaults(void);
 
@@ -7970,7 +7970,7 @@ void bta_hh_trace_dev_db(void) {
 extern u8 *pBtaHhCfg;
 extern u8 lbl_80315A64[];
 extern void bta_hh_free_buf(void *);
-void fn_80076E70(void) {
+void btmSetInitDefaults(void) {
     /* BTM init defaults: set control-block field +0x4C6 to 0x7D00 and byte +0x27BF to 0xFF. */
     *(u16 *)(btmControlBlock + 0x4C6) = 0x7D00;
     btmControlBlock[0x27BF] = 0xFF;
@@ -10987,7 +10987,7 @@ void btm_init(void) {
     memset(base, 0, 0x27C4);
     base[0x27C0] = 0;
     fn_8007BC88();
-    fn_80076E70();
+    btmSetInitDefaults();
     fn_8007F588(2);
     btm_sco_init_defaults();
     btm_dev_init();
