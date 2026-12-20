@@ -2563,7 +2563,7 @@ extern "C" void fn_80215420(void *widget) {
 /* Empty default of the base widget class (vtable sUiWidgetVtable) at vtable slot
  * 0x30, between the draw slot 0x28 and the pair at 0x34/0x38 that set and clear
  * the widget's flag byte at +0x19.  The layout wrapper forwards its own slot
- * 0x30 to the object at +0x244 (fn_80215B44), but no widget class gives this
+ * 0x30 to the object at +0x244 (forwardWidgetHook0x2C), but no widget class gives this
  * hook a body: sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44 and lbl_8033EF68 all still point here, so the
  * default is to do nothing. */
@@ -3002,7 +3002,7 @@ extern "C" void fn_80215B1C(void *wrapper) {
     widget->vf8();
 }
 
-extern "C" void fn_80215B44(void *wrapper) {
+extern "C" void forwardWidgetHook0x2C(void *wrapper) {
     /* Forward the vf9() virtual call to the widget wrapped at +0x244. */
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf9();
