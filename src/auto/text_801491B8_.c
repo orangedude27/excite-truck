@@ -5098,7 +5098,7 @@ extern "C" void fn_80154754(u8 *self) {
 #pragma use_lmw_stmw off
 extern u8 lbl_8032E150[];
 extern f32 sBonusScoreValue, lbl_80561724, lbl_80561728;
-extern void fn_801552C8(void **), initTextEntryNode(void *);
+extern void installTextEntryRecordVtable(void **), initTextEntryNode(void *);
 extern s32 deleteTextEntryRecord(s32,s32);
 extern void *createSoundDash(void *,s32,s32,s32);
 extern s32 RegisterTextureByName(void *,s32);
@@ -5159,7 +5159,7 @@ void fn_80154D30(char *p) {
         if(obj) {
             *(void **)obj=lbl_8032E150; *(void **)(obj+4)=obj+0x10;
             *(s32 *)(obj+0xc)=16; *(s32 *)(obj+8)=0;
-            ((void (*)(void *,void *,void *,s32,s32))fn_8002F53C)(obj+0x10,(void *)fn_801552C8,(void *)deleteTextEntryRecord,0xf8,16);
+            ((void (*)(void *,void *,void *,s32,s32))fn_8002F53C)(obj+0x10,(void *)installTextEntryRecordVtable,(void *)deleteTextEntryRecord,0xf8,16);
         }
         *(void **)(entry+0x9f0)=obj;
         *(void **)(entry+0xa4c)=p;
@@ -5217,7 +5217,7 @@ void fn_80154D30(char *p) {
 
 extern void lbl_8032E160(void);
 /* Constructor helper: point the object's vtable slot at the vtable lbl_8032E160. */
-void fn_801552C8(void **vtableSlot) {
+void installTextEntryRecordVtable(void **vtableSlot) {
     *vtableSlot = (void *)&lbl_8032E160;
 }
 
