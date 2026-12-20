@@ -895,10 +895,10 @@ extern unsigned char sAreYouSureText[];
 extern void showConfirmBox(void *, void *, int);
 #pragma scheduling invalid_target
 /* Opens the "Are you sure?" confirmation dialog for the "Don't Ever Save" option. */
-void showDontEverSaveConfirm(void) {
-    void *choiceLabel = sDontEverSaveLabel;
-    void *prompt = sAreYouSureText;
-    showConfirmBox(choiceLabel, prompt, 0);
+/* Open the "Are you sure?" confirmation dialog for the "Don't Ever Save" option. */ void showDontEverSaveConfirm(void) {
+    void *optionLabel = sDontEverSaveLabel;
+    void *promptText = sAreYouSureText;
+    showConfirmBox(optionLabel, promptText, 0);
 }
 #pragma scheduling on
 extern s32 gTimedActionEndMs;
