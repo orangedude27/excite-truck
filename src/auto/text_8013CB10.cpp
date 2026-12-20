@@ -2956,7 +2956,7 @@ extern "C" s32 isTimerRunning(void *);
 extern "C" u8 *fn_801421C0(u8 *);
 extern "C" void fn_801421C84(void *, s32);
 extern "C" f32 floatMax(f32, f32);
-extern "C" f32 fn_801429E0(f32, f32);
+extern "C" f32 floatMin(f32, f32);
 extern "C" void updateCarEntryState(void *);
 extern "C" void fn_801421D8(void *, void *);
 extern "C" s32 fn_8013CBC0(void *, s32);
@@ -3051,7 +3051,7 @@ extern "C" void fn_80141574(char *arg0) {
                             switch (fn_8013CBC0(e, i)) {
                             case 1: {
                                 updateCarEntryState(e);
-                                *(f32 *)(e + 0x108) = floatMax(fn_801429E0(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
+                                *(f32 *)(e + 0x108) = floatMax(floatMin(*(f32 *)(e + 0x108), lbl_805614FC), *(f32 *)(e + 0x108) - *(f32 *)(cfg + 0x34));
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 s32 c = *(s32 *)(e + 0xC);
                                 *(s32 *)(e + 0xC) = c + 1;
@@ -3740,7 +3740,7 @@ extern "C" f32 floatMax(f32 a, f32 b) {
     return a;
 }
 
-extern "C" f32 fn_801429E0(f32 a, f32 b) {
+extern "C" f32 floatMin(f32 a, f32 b) {
     /* Return the smaller of two floats (a < b ? a : b). */
     if (!(a < b)) return b;
     return a;

@@ -225,7 +225,7 @@ extern void getBallHorizontalMotion(void *);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern s32 copyPadStateRecord(void *, s32);
 extern f32 floatMax(f32, f32);
-extern f32 fn_801429E0(f32, f32);
+extern f32 floatMin(f32, f32);
 extern f32 fn_80144C80(f32, f32, f32);
 extern f32 clampFloat(f32, f32, f32);
 extern s32 fn_80179300(void);
@@ -401,7 +401,7 @@ void updateDriverControls(f32 dt) {
 #define ShapeResponse     shapeAnalogAxis   /* rescale past the dead spot, keep the sign */
 #define AbsFloat          absFloat
 #define FloatMax          floatMax
-#define FloatMin          fn_801429E0
+#define FloatMin          floatMin
 #define LerpTo            fn_80144C80   /* a + t * (b - a) */
 #define ClampTo           clampFloat   /* value, low, high */
 #define LogPrint          Abend_Log
@@ -1125,7 +1125,7 @@ void fn_8017FF4C(f32 dt) {
                     player->pad0C[0] = floatMax(player->pad0C[0] - rate * dt, zero);
                 }
                 if (player->pad0C[0] < zero) {
-                    player->pad0C[0] = fn_801429E0(player->pad0C[0] + rate * dt, zero);
+                    player->pad0C[0] = floatMin(player->pad0C[0] + rate * dt, zero);
                 }
                 if (isControlValuePressed(&player->slot[0])) {
                     player->pad0C[0] -= fast * dt;
@@ -1170,7 +1170,7 @@ void fn_8017FF4C(f32 dt) {
                     player->pad0C[1] = floatMax(player->pad0C[1] - rate * dt, zero);
                 }
                 if (player->pad0C[1] < zero) {
-                    player->pad0C[1] = fn_801429E0(player->pad0C[1] + rate * dt, zero);
+                    player->pad0C[1] = floatMin(player->pad0C[1] + rate * dt, zero);
                 }
                 if (isControlValuePressed(&player->slot[18])) {
                     player->pad0C[1] -= fast * dt;
@@ -1198,7 +1198,7 @@ void fn_8017FF4C(f32 dt) {
                 up = k64 * player->level2C[5];
                 down = k5C * up;
                 if (isControlValuePressed(activeSlot)) {
-                    player->pad0C[5] = fn_801429E0(player->pad0C[5] + up * dt, gConstOne);
+                    player->pad0C[5] = floatMin(player->pad0C[5] + up * dt, gConstOne);
                 } else {
                     player->pad0C[5] = floatMax(player->pad0C[5] - down * dt, gConstZero);
                 }
@@ -1212,7 +1212,7 @@ void fn_8017FF4C(f32 dt) {
                 up = k64 * player->level2C[5];
                 down = k5C * up;
                 if (isControlValuePressed(&player->slot[7])) {
-                    player->pad0C[6] = fn_801429E0(player->pad0C[6] + up * dt, gConstOne);
+                    player->pad0C[6] = floatMin(player->pad0C[6] + up * dt, gConstOne);
                 } else {
                     player->pad0C[6] = floatMax(player->pad0C[6] - down * dt, gConstZero);
                 }
