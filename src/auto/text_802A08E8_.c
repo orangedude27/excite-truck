@@ -32,18 +32,18 @@ void fn_802A0940(void) {
 
 #pragma push
 #pragma scheduling 603
-s32 chainLinkEventHandler(void *arg0) {
-    s32 index;
-    Rec54 *src = (Rec54 *)arg0;
-    Rec54 *table = (Rec54 *)chainLinkRecords;
-    if (*(s32 *)arg0 != 1)
-        index = ((s32 *)arg0)[1];
+/* Event-handler type 6: copies a 0x54-byte record into a chainLinkRecords slot; record type 1 mirrors the slot index (63 - index), returns the record size. */ s32 chainLinkEventHandler(void *record) {
+    s32 slot;
+    Rec54 *srcRecord = (Rec54 *)record;
+    Rec54 *slotTable = (Rec54 *)chainLinkRecords;
+    if (*(s32 *)record != 1)
+        slot = ((s32 *)record)[1];
     else
-        index = 0x3F - ((s32 *)arg0)[1];
-    table[index].w[0] = src->w[0];
-    table[index].w[1] = src->w[1];
-    table[index].w[2] = src->w[2];
-    *(Rec48 *)&table[index].w[3] = *(Rec48 *)&src->w[3];
+        slot = 0x3F - ((s32 *)record)[1];
+    slotTable[slot].w[0] = srcRecord->w[0];
+    slotTable[slot].w[1] = srcRecord->w[1];
+    slotTable[slot].w[2] = srcRecord->w[2];
+    *(Rec48 *)&slotTable[slot].w[3] = *(Rec48 *)&srcRecord->w[3];
     return 0x54;
 }
 #pragma pop
