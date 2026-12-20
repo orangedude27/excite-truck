@@ -1978,7 +1978,7 @@ f32 getLayoutRegionTop(s32 regionId) {
     return gLayoutRegionTops[regionId][0];
 }
 
-f32 fn_80011DD4(s32 regionId) {
+f32 getLayoutRegionLeft(s32 regionId) {
     /* Left edge of layout region regionId (the [region][1] column of gLayoutRegionTops). */
     return gLayoutRegionTops[regionId][1];
 }
@@ -2468,7 +2468,7 @@ int __repair_literal;
     extern char lbl_80558AB8;
     extern char lbl_80558ABC;
     extern f32 fn_80011E34(void);
-    extern f32 fn_80011DD4(s32);
+    extern f32 getLayoutRegionLeft(s32);
     extern f32 getScreenLayoutTop(void);
     extern f32 getLayoutRegionTop(s32);
     extern s32 getGlyphRecordWord1(s32);
@@ -2498,7 +2498,7 @@ __repair_literal = 1;
     v = v < limit ? v : limit;
     y = v + y - lbl_80560284;
     if (arg0 < 0) width = fn_80011E34();
-    else width = fn_80011DD4(arg0);
+    else width = getLayoutRegionLeft(arg0);
     base = (char *)&gHudList0;
     inset = *(u8 *)(base + 4) ? lbl_80560288 : gFloatZero;
     limit = gFloatZero;
