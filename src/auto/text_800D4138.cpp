@@ -4780,8 +4780,8 @@ extern "C" f32 frameEpsilonLow, frameEpsilonHigh, lbl_80560E50, lbl_80560E54, lb
 }
 
 /* Return the u16 field at offset 8 of the object referenced by holder+0xC. */
-extern "C" u16 animTransformGetFrameSize(void *holder) {
-    return *(u16 *)(*(u8 **)((u8 *)holder + 0xC) + 8);
+/* nw4hbm::lyt::AnimTransform::GetFrameSize: frame count of the animation resource block at mpRes (+0xC), i.e. the u16 at +0x08 of res::AnimationBlock. */ extern "C" u16 animTransformGetFrameSize(void *animTransform) {
+    return *(u16 *)(*(u8 **)((u8 *)animTransform + 0xC) + 8);
 }
 
 extern "C" s32 materialNameEquals(const void *, const void *);
