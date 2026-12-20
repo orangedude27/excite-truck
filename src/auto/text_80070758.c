@@ -5720,7 +5720,7 @@ void fn_8007143C(u32 subsystemId, u32 callback) {
     ((u32 *)sBtaSys)[subsystemId & 0xFF] = callback;
 }
 
-void btaPostTaskMsg(void *msg) {
+/* Post msg to the BTA task's GKI mailbox (task id at sBtaSys+0x7D, mailbox id at lbl_80559038+2). */ void btaPostTaskMsg(void *msg) {
     /* Post msg to the BTA task's GKI mailbox: task id at +0x7D of the BTA
      * system control block (sBtaSys), mailbox id at +2 of lbl_80559038. */
     GKI_send_msg(sBtaSys[0x7D], lbl_80559038[2], msg);
