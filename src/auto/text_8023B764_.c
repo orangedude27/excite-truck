@@ -88,7 +88,7 @@ extern const char mirrorModeKey[];
 /* Run one context/frame update: initialize per-frame state, run subsystems, then post-update steps. */
 /* Runs one event-screen context/frame update: unloads overlay state, releases the carstate block, draws the black DL context, submits the event screen rect, runs the UI step, then (when not direct-to-track) rebuilds player group event entries and enables music. */ void MSingle_EndEventFrame(s32 context) {
     unloadTrackResources();
-    fn_800126C0(context, context + 0x3F8);
+    freeVehicleIds(context, context + 0x3F8);
     drawBlackScreenContext();
     submitEventScreenRect();
     fn_80211F44();

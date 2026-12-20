@@ -24,7 +24,7 @@ void setupVehicleIds(void *context, CarStateConfig *config) {
 extern void freeCarStateTableThunk(void);
 
 /* CarStateFree: release the current carstate allocation. */
-void fn_800126C0(void) {
+void freeVehicleIds(void) {
     freeCarStateTableThunk();
 }
 
