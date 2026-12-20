@@ -2050,14 +2050,14 @@ void sendArenaEventForCurrentPlayer(void) {
 
 extern u8 lbl_802FB630[];
 /* Returns the "ArenaOverlay" scene name string. */
-void *fn_80007BDC(void) {
+void *getArenaOverlayName(void) {
     #define s_arenaOverlayName lbl_802FB630
     return s_arenaOverlayName;
     #undef s_arenaOverlayName
 }
 
 void fn_80007BE8(void) {
-    /* No-op hook among the arena/HUD overlay name getters (fn_80007BDC,
+    /* No-op hook among the arena/HUD overlay name getters (getArenaOverlayName,
      * fn_80007BEC, ...); a reserved callback slot with no work in this build. */
     return;
 }
