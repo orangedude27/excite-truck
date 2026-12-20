@@ -1809,10 +1809,10 @@ extern "C" f32 kScreenCenterX;
 extern "C" f32 kScreenCenterY;
 extern "C" void applyEffectTimeline(int);
 extern "C" int showContinueMenu(void);
-extern "C" f32 toCenteredScreenX(f32 value) {
+/* Converts a HUD layout X coordinate into screen-centred X: subtracts kScreenCenterX (320.0f, half the 640-wide frame). */ extern "C" f32 toCenteredScreenX(f32 x) {
     /* Shift a screen X coordinate relative to the 320.0f centre line (half of the
      * 640-wide frame); counterpart of fn_8013EFBC's reflected 240.0f offset. */
-    return value - kScreenCenterX;
+    return x - kScreenCenterX;
 }
 
 extern f32 kScreenCenterY;
