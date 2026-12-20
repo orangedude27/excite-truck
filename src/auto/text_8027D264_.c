@@ -701,8 +701,10 @@ int getCareerResultScore(int playerIndex) {
    Reads the active index with getCurrentIdentSlot and reads that entry's first word
    from the 8-byte-record table at gCareerResults via getCareerResultScore. The alarm
    itself is unused. */
-void getCurrentPlayerCareerScore(void *alarm) {
-    getCareerResultScore(getCurrentIdentSlot(alarm));
+int getCurrentPlayerCareerScore(void) {
+    /* Return the career-result score of the currently selected ident: read the active
+       ident slot and take the first word of that slot's 8-byte record in gCareerResults. */
+    return getCareerResultScore(getCurrentIdentSlot());
 }
 
 void* getRankOverride(void) {
