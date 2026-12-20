@@ -5682,7 +5682,7 @@ void btaSysTimerTask(void) {
     #undef timersDisabled
 }
 
-void fn_8007143C(u32 subsystemId, u32 callback) {
+void btaRegisterSubsystemCallback(u32 subsystemId, u32 callback) {
     // Register a subsystem's event callback in the BTA system control block's callback table.
     ((u32 *)sBtaSys)[subsystemId & 0xFF] = callback;
 }
@@ -6184,8 +6184,8 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     extern u32 lbl_80560D20;
     memset(btaDmControlBlock, 0, 0x104);
     gkiSchedLock();
-    fn_8007143C(1, (u32)&lbl_80560D18);
-    fn_8007143C(2, (u32)&lbl_80560D20);
+    btaRegisterSubsystemCallback(1, (u32)&lbl_80560D18);
+    btaRegisterSubsystemCallback(2, (u32)&lbl_80560D20);
     gkiSchedUnlock();
     p_msg = GKI_getbuf(0xC);
     if (p_msg != 0) {
@@ -7462,7 +7462,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
 void BTA_HhEnable(u8 sec_mask, void *p_cback) {
     u8 *p_msg;
     gkiSchedLock();
-    fn_8007143C(0x17, (u32)&lbl_80560D28);
+    btaRegisterSubsystemCallback(0x17, (u32)&lbl_80560D28);
     gkiSchedUnlock();
     p_msg = GKI_getbuf(0x34);
     if (p_msg != 0) {

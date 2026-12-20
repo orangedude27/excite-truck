@@ -1698,7 +1698,7 @@ void btaSysIdle(void *arg0, void *arg1, void *arg2);
 
 void btaSysBusy(void *arg0, void *arg1, void *arg2);
 
-void fn_8007143C(u32 subsystemId, u32 callback);
+void btaRegisterSubsystemCallback(u32 subsystemId, u32 callback);
 
 
 void btaSysStopTimer(s32 p_tle);
@@ -2003,7 +2003,7 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
 void BTA_HhEnable(u8 sec_mask, void *p_cback) {
     u8 *p_msg;
     gkiSchedLock();
-    fn_8007143C(0x17, (u32)&lbl_80560D28);
+    btaRegisterSubsystemCallback(0x17, (u32)&lbl_80560D28);
     gkiSchedUnlock();
     p_msg = GKI_getbuf(0x34);
     if (p_msg != 0) {

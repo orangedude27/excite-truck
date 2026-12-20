@@ -1804,7 +1804,7 @@ typedef void (*tConnOpenCb)(u8, u8, u16);
 extern void bta_sys_init(void);
 
 
-extern void fn_8007143C(u32 subsystemId, u32 callback);
+extern void btaRegisterSubsystemCallback(u32 subsystemId, u32 callback);
 
 
 extern void btaPostTaskMsg(void *msg);
@@ -1916,8 +1916,8 @@ s32 BTA_EnableBluetooth(void *p_cback) {
     extern u32 lbl_80560D20;
     memset(btaDmControlBlock, 0, 0x104);
     gkiSchedLock();
-    fn_8007143C(1, (u32)&lbl_80560D18);
-    fn_8007143C(2, (u32)&lbl_80560D20);
+    btaRegisterSubsystemCallback(1, (u32)&lbl_80560D18);
+    btaRegisterSubsystemCallback(2, (u32)&lbl_80560D20);
     gkiSchedUnlock();
     p_msg = GKI_getbuf(0xC);
     if (p_msg != 0) {
