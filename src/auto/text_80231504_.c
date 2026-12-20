@@ -8,7 +8,7 @@ extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, 
 extern f32 getTextWidth(s32, char *, f32);
 extern s32 lbl_8055F04C;
 extern s32 gTextCoordTransformHook;
-extern void *lbl_8055B9A8;
+extern void *gTextRenderFunc;
 extern void fn_80231AF0(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 typedef struct {
     const char *name;
@@ -631,7 +631,7 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
 {
     /* Draw one line of text: skip the leading marker byte, apply the TEXT_ALIGN_*
      * alignment offset to the pen point, then run the line-layout callback
-     * (lbl_8055B9A8) once per pass — the main pass with the font itself, plus a
+     * (gTextRenderFunc) once per pass — the main pass with the font itself, plus a
      * second outline pass with the merged color (fn_80231718) and the font's
      * secondary font set (font[8]) when it has one. After each pass, draw the
      * queued picture records (fn_80231780) or clear them (outline pass). */
@@ -683,7 +683,7 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
         rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
         {
             f32 rateProduct = scale * rate;
-            ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32)) lbl_8055B9A8)((u8 *) textPtr, targetFont, penX, penY, z, scaledHeight, rateProduct, alpha, extraSpacing);
+            ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32)) gTextRenderFunc)((u8 *) textPtr, targetFont, penX, penY, z, scaledHeight, rateProduct, alpha, extraSpacing);
         }
         endTextDrawPass();
         if (isOutlinePass != 0)
@@ -1051,7 +1051,7 @@ void fn_80232B80(s32 coordTransform) {
     if (coordTransform == 0) {
         layoutFunc = (void *)fn_80231D84;
     }
-    lbl_8055B9A8 = layoutFunc;
+    gTextRenderFunc = layoutFunc;
 }
 
 #pragma push
