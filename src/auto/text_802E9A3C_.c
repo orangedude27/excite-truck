@@ -1283,8 +1283,8 @@ void setMasterSoundVolume(float newVolume) {
 }
 #pragma dont_inline reset
 #pragma pop
-/* Request an abort of the current MP3 track: set when the song changes, then
- * polled by waitForMp3Abort until the stream thread clears it. */
+/* Request an abort of the current MP3 track: set when the song changes, then polled
+ * by waitForMp3Abort until the stream thread clears it. */
 void requestMp3Abort(void) {
     gMp3AbortRequested = 1;
 }
