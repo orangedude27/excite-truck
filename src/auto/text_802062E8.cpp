@@ -262,7 +262,7 @@ extern "C" void fn_80206550(unsigned int value) {
 
 extern int gSoundManager;
 extern "C" int SoundMgr_setSlotData(int,int,int);
-extern "C" void setSoundManagerSlotData(int soundData, int soundIndex) {
+/* Store a 12-byte sound-data block into the sound manager's record for this slot. */ extern "C" void setSoundManagerSlotData(int soundData, int soundIndex) {
     // Store a 12-byte sound-data block into the sound manager's record for this slot.
     SoundMgr_setSlotData(gSoundManager, soundData, soundIndex);
 }
