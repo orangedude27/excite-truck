@@ -74,7 +74,7 @@ extern void *fn_8025FA18(void);
 extern void populateTimesScreen(void *);
 extern void *initTimesRowObject(void *);
 extern void fn_8025F9B8(void *, int);
-extern int fn_8025E678(void);
+extern int nextTimesScreenEvent(void);
 extern int fn_8025ECBC(void);
 extern void refreshTimesScreenPanes(void);
 extern char lbl_80345828[];
@@ -165,7 +165,7 @@ void fn_8025E034(void)
     DbgMenuItemSet(&items[29], lbl_80345828 + 0x1DC, 5, ctx.objs[3], 0, 0);
     DbgMenuItemSet(&items[30], lbl_80345828 + 0x1E8, 5, ctx.objs[4], 0, 0);
     DbgMenuItemSet(&items[31], sEmptyItemLabel, 6, (void *)fn_8025ECBC, 0, 0x125);
-    DbgMenuItemSet(&items[32], sEmptyItemLabel, 6, (void *)fn_8025E678, 0, 0x127);
+    DbgMenuItemSet(&items[32], sEmptyItemLabel, 6, (void *)nextTimesScreenEvent, 0, 0x127);
     DbgMenuItemSet(&items[33], sEmptyItemLabel, 6, 0, -1, 0x1B);
     items[34] = *(DbgMenuItem *)sDbgTimesEndMenuItem;
     menu = *(struct DbgMenu *)lbl_802FA690;
@@ -217,7 +217,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_8025E614(void* arg0, int arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling 603
-extern "C" int fn_8025E678(void) {
+extern "C" int nextTimesScreenEvent(void) {
     typedef SeqObj Obj;
     struct SeqObjPlain {
         virtual int v8();
