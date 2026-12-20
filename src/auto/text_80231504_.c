@@ -610,8 +610,9 @@ void drawTextPlain(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f3
 #pragma pop
 
 #pragma pop
+/* Consume a leading marker byte (value 1) from the text stream, if present, so the
+ * layout/queue code sees the real first character. */
 void skipLeadingTextMarker(u8 **textPtr) {
-    /* Skip a leading marker byte (value 1) in the text stream, if present. */
     u8 *text = *textPtr;
     if (*text == 1) *textPtr = text + 1;
 }
