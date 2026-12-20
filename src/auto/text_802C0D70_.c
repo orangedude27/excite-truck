@@ -203,7 +203,7 @@ void fn_802C10C8(void) {
 }
 
 /* Selects the sun/light resource, resolving -1 to the default id held in gSkyModelResourceId. */
-void updateSunDirectionOrDefault(int resourceId) {
+/* Apply the given sun resource id, falling back to the cached sky model resource id when it is -1. */ void updateSunDirectionOrDefault(int resourceId) {
     if (resourceId == -1) {
         updateSunDirection(*(s32 *)gSkyModelResourceId);
     } else {
