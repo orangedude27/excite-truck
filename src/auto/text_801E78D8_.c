@@ -936,7 +936,7 @@ void setShutdownHook(void* hook) {
 }
 
 /* Unregister the per-frame shutdown/reset hook installed by setShutdownHook. */
-void clearShutdownHook(void) {
+/* Unregister the per-frame shutdown/reset hook (sShutdownHook) installed by setShutdownHook. */ void clearShutdownHook(void) {
     sShutdownHook = 0;
 }
 
