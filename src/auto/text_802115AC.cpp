@@ -2902,7 +2902,7 @@ public:
 }
 
 /* Forwards vf11 to the widget (VfObj) stored at +0x244 of the wrapper. */
-extern "C" void forwardWidgetShow(void *wrapper) {
+/* Forward vf11 (slot 0x34, the wrapped widget's show hook) to the widget held at +0x244 of the wrapper. */ extern "C" void forwardWidgetShow(void *wrapper) {
     VfObj *widget = *(VfObj **)((char *)wrapper + 0x244);
     widget->vf11();
 }
