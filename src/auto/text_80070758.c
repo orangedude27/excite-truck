@@ -5615,7 +5615,7 @@ extern void (*lbl_803C0AD8_callback)(void);
 void btaDmRegisterCompressCallback(s32 callback) { *(s32 *)(sBtaSys + 0x88) = callback; }
 
 /* Register the BTA system callback stored at offset 0x84 of the system control block. */
-void fn_80071098(s32 callback) {
+void setBtaPmCallback(s32 callback) {
     #define sBtaSysCb sBtaSys
     *(s32 *)(sBtaSysCb + 0x84) = callback;
     #undef sBtaSysCb
@@ -6461,7 +6461,7 @@ void fn_8007403C(void) {
     /* Clear the BTA DM power-management state and, if PM is configured, register the PM callbacks. */
     memset(lbl_803C0D18, 0, 0x2E);
     if (lbl_80559018[1] != 0) {
-        fn_80071098((s32)bta_dm_pm_cback);
+        setBtaPmCallback((s32)bta_dm_pm_cback);
         BTM_PmRegister(3, btaDmControlBlock + 0x95,
                        (tBTM_PM_STATUS_CBACK *)bta_dm_pm_btm_cback);
     }

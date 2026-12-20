@@ -1796,7 +1796,7 @@ extern void (*lbl_803C0AD8_callback)(void);
 extern void bdAddrCopy(void *dst_addr, const void *src_addr);
 
 
-extern void fn_80071098(s32 callback);
+extern void setBtaPmCallback(s32 callback);
 
 
 typedef void (*tConnOpenCb)(u8, u8, u16);
@@ -2158,7 +2158,7 @@ void fn_8007403C(void) {
     /* Clear the BTA DM power-management state and, if PM is configured, register the PM callbacks. */
     memset(lbl_803C0D18, 0, 0x2E);
     if (lbl_80559018[1] != 0) {
-        fn_80071098((s32)bta_dm_pm_cback);
+        setBtaPmCallback((s32)bta_dm_pm_cback);
         BTM_PmRegister(3, btaDmControlBlock + 0x95,
                        (tBTM_PM_STATUS_CBACK *)bta_dm_pm_btm_cback);
     }
