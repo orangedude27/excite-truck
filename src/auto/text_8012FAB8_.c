@@ -803,8 +803,8 @@ extern void *sNumberFormat;
 /* Write the `\x01` control code followed by the decimal `value` into the
  * game-text buffer `dst` (`size` bytes); `\x01` makes the game's text renderer
  * display the number that follows. */
-void writeTextNumber(char *dst, int size, int value) {
-    boundedSprintf(dst, size, &sNumberFormat, 1, value);
+/* Append control code 0x01 plus decimal value to text buffer via "%c%d". */ void writeTextNumber(char *text, int size, int value) {
+    boundedSprintf(text, size, &sNumberFormat, 1, value);
 }
 #pragma scheduling on
 extern int sOrdinalMessageKeys[];
