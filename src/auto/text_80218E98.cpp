@@ -9168,7 +9168,7 @@ extern "C" void drawTabItemBox(void *self) {
 
 extern "C" s32 fn_8022DD80(s32);
 extern "C" s32 fn_8022DD88(s32);
-extern "C" s32 fn_8022DD90(s32, s32);
+extern "C" s32 stringTableGetEntry(s32, s32);
 extern "C" void drawBoxFill(s32, f32, f32, f32, f32);
 extern f32 twoScalar;
 extern f32 lbl_80563564;
@@ -9216,7 +9216,7 @@ extern "C" void drawTabItemSlider(void *arg0)
       for (s32 index = 0; index < entryCount; index++)
       {
         bool isLastEntry = (index == lastEntry);
-        s32 glyph = fn_8022DD90(*((s32 *) (((u8 *) arg0) + 0x248)), index);
+        s32 glyph = stringTableGetEntry(*((s32 *) (((u8 *) arg0) + 0x248)), index);
         f32 glyphWidth = getTextWidth(*((s32 *) (((u8 *) arg0) + 0x250)), glyph, 1.0f);
         f32 entryWidth = (0.0f > glyphWidth) ? 0.0f : glyphWidth;
         f32 y = rowY;
@@ -9257,7 +9257,7 @@ extern "C" void drawTabItemSlider(void *arg0)
     drawPictureScaled(*((s32 *) (((u8 *) arg0) + 0x254)), 5, -1, penX, trackY, 0.0f, trackWidth, trackHeight);
     labelX = penX + (0.5f * trackWidth);
     s32 label = *((s32 *) (((u8 *) arg0) + 0x24C));
-    label = (label != 0) ? label : fn_8022DD90(*((s32 *) (((u8 *) arg0) + 0x248)), lastEntry);
+    label = (label != 0) ? label : stringTableGetEntry(*((s32 *) (((u8 *) arg0) + 0x248)), lastEntry);
     drawTextLine((char *) label, *((s32 *) (((u8 *) arg0) + 0x250)), -1, 0x14, labelX, (5.0f + trackY) - (0.5f * trackHeight), 1.2f, 0.0f, 1.0f);
     if (multiEntry)
     {

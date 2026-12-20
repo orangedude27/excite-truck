@@ -438,7 +438,7 @@ int fn_8022DD88(void *table) {
 }
 
 /* Return a pointer to the index-th 16-byte glyph record in the table. */
-int fn_8022DD90(int table, int index) { return table + index * 16; }
+int stringTableGetEntry(int table, int index) { return table + index * 16; }
 
 /* Return a float gauge's value pointer (the word at +0x18) in *valuePtrOut and write the type code 4 to *typeOut. */
 /* Returns a float gauge's value pointer (word at +0x18) and its type code 4. */ void getFloatGaugeValue(void *gauge, int *valuePtrOut, int *typeOut) {
