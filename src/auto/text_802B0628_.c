@@ -10,7 +10,7 @@ extern int isTextureSlotEmpty(int *);
 extern int getPointRecordEntry(int *, int);
 extern int getObjectRecordCount(void *);
 extern int getObjectRecordEntry(int *, int);
-extern int fn_802B1B50(int *, int);
+extern int getSlotGroupBase(int *, int);
 extern void queueBillboardPoints(void *);
 extern int fn_802B1BE4(void *);
 extern void fn_802B1BEC(void);
@@ -731,9 +731,9 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
         fn_802B05EC();
         setCpuLightMode();
         for (slotGroupIndex = 0; slotGroupIndex < fn_802B1AF0((char *)materialSet + 0xC); slotGroupIndex++) {
-            objEntry = fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 4;
+            objEntry = getSlotGroupBase((int *)((char *)materialSet + 0xC), slotGroupIndex) + 4;
             if (gDebugAltDrawPath != 0) {
-                bindTextureSlotToUnit(*(int *)(fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 0x7C), 1);
+                bindTextureSlotToUnit(*(int *)(getSlotGroupBase((int *)((char *)materialSet + 0xC), slotGroupIndex) + 0x7C), 1);
                 bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 2);
             } else {
                 for (objEntryIndex = 0; objEntryIndex < getObjectRecordCount((void *)objEntry); objEntryIndex++) {
@@ -951,7 +951,7 @@ int getObjectRecordEntry(int *basePtr, int index) {
 }
 
 /* Indexed accessor: returns the stored base advanced by 128 per step (slot-group stride). */
-/* Return the stored base address advanced by one 128-byte slot-group step. */ int fn_802B1B50(int *baseAddr, int groupIndex) {
+/* Return the stored base address advanced by one 128-byte slot-group step. */ int getSlotGroupBase(int *baseAddr, int groupIndex) {
     return *baseAddr + (groupIndex << 7);
 }
 
