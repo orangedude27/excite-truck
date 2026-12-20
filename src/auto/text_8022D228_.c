@@ -344,7 +344,7 @@ typedef struct IndexSelector {
 
 #pragma dont_inline on
 /* Return the element of the selector's values array at its current index. */
-int selectorPeekElement(IndexSelector *selector) {
+/* Returns the values[] element of the IndexSelector at its current index. */ int selectorPeekElement(IndexSelector *selector) {
     int *values = selector->values;
     return values[selector->index];
 }
