@@ -524,7 +524,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
 #pragma scheduling off
 /* Collision-raycast filter callback: accept a hit only when the candidate object's
    type/id value (item field at +0x20) is at most 8. */
-s32 isGroundItemTypeAllowed(s32 objectType) { return objectType <= 8; }
+/* Ground-raycast item filter: accept a candidate item only when its +0x20 type/value is at most 8. */ s32 isGroundItemTypeAllowed(s32 itemTypeValue) { return itemTypeValue <= 8; }
 #pragma scheduling reset
 
 #pragma push
