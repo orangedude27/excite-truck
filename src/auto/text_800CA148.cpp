@@ -325,7 +325,7 @@ extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
-extern "C" void fn_800D11E0(void *);
+extern "C" void clearRemoteSpeakerFloatFields(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
@@ -3849,7 +3849,7 @@ extern "C" void copyEntryTransform(void *dst, void *src, s32 copyPosition);
 extern "C" void clearControllerFlags(void *controller);
 
 
-extern "C" void fn_800D11E0(void* controller);
+extern "C" void clearRemoteSpeakerFloatFields(void* controller);
 
 
 extern "C" void Connect__Q210homebutton9RemoteSpkFl(void *, s32);
@@ -5018,7 +5018,7 @@ extern "C" void fn_800C7998(void *arg0) {
     do {
         if (childCount < 4) {
             *(s32 *)(child + 0x54) = var_r30;
-            fn_800D11E0(*(void **)(child + 0x254));
+            clearRemoteSpeakerFloatFields(*(void **)(child + 0x254));
             clearControllerFlags(*(void **)(child + 0x254));
             ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
             clearControllerActive((s32 *)*(void **)(child + 0x254));
@@ -5104,7 +5104,7 @@ extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
-extern "C" void fn_800D11E0(void *);
+extern "C" void clearRemoteSpeakerFloatFields(void *);
 extern "C" void fn_800D1200(void);
 extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
@@ -5308,12 +5308,12 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     if (*(u32 *)((u8 *)(*(void **)ic) + 0x5C) != 2U && (s8)((u8 *)(*(void **)ic))[0x84] <= 0) {
                         probe = WPADProbe(i, progBuf);
                         if ((s8)((u8 *)(*(void **)ic))[0x85] != -2 && probe != -2) {
-                            ((void (*)(void *))fn_800D11E0)(*(void **)(s + 0x254));
+                            ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(s + 0x254));
                         }
                     }
                 }
             } else {
-                ((void (*)(void *))fn_800D11E0)(*(void **)(s + 0x254));
+                ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(s + 0x254));
                 if (*(s32 *)(SYS + 0x20) == 0) {
                     pane = V3(s, void *(*)(void *, s32, s32), transPaneName, 1);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
@@ -5404,7 +5404,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 }
                 *(s32 *)(s + 0x54) = 0;
                 self[0x7C + i] = 0;
-                ((void (*)(void *))fn_800D11E0)(*(void **)(s + 0x254));
+                ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(s + 0x254));
                 ((void (*)(void *))clearControllerFlags)(*(void **)(s + 0x254));
                 ((void (*)(void *))fn_800D1200)(*(void **)(s + 0x254));
             }
