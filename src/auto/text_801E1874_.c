@@ -23,36 +23,6 @@ extern const char gRainSfxName[];
 extern const char gThunderSfxName[];
 int *getWeatherState(void);
 void *createSoundObject(const char *, int);
-#pragma scheduling invalid_target
-void clearWeatherState(void) {
-    /* Clear the level's weather state and lightning flag: no precipitation,
-     * not night, no fog (gWeatherState fields 0x00, 0x04, 0x18). */
-    *(volatile int *)lbl_804874D4 = 0;
-    *((volatile char *)lbl_804874D4 + 0x18) = 0;
-    *((volatile char *)lbl_804874D4 + 4) = 0;
-    lbl_8055EA22 = 0;
-}
-#pragma scheduling on
-extern void *findParamObject(const char *);
-extern int stricmp(const char *, const char *);
-extern unsigned char lbl_8055AE60, lbl_8055AE68, lbl_8055AE6C, lbl_8055AE74, lbl_8055AE7C, lbl_8055AE84, lbl_8055AE8C, lbl_8055AE94, lbl_8055AE9C, lbl_8055AEA8;
-extern unsigned char lbl_80339860[], lbl_8033986C[];
-extern float lbl_80562CA8;
-
-/* Keys of the level's weather parameters, read out of the parameter archive by
- * loadWeatherState (pooled string literals). */
-#define KEY_WEATHER     lbl_8055AE60 /* "weather": the archive object */
-#define KEY_FOG         lbl_8055AE68 /* "fog": its value group */
-#define KEY_PRECIP      lbl_8055AE6C /* "precip" */
-#define VAL_PRECIP_NONE lbl_8055AE74 /* "none" */
-#define VAL_PRECIP_RAIN lbl_8055AE7C /* "rain" */
-#define VAL_PRECIP_SNOW lbl_8055AE84 /* "snow" */
-#define KEY_COLOR       lbl_8055AE8C /* "color" */
-#define KEY_START       lbl_8055AE94 /* "start" */
-#define KEY_STOP        lbl_8055AE9C /* "stop" */
-#define KEY_DENSITY     lbl_8055AEA8 /* "density" */
-#define KEY_LIGHTNING   lbl_80339860 /* "lightning" */
-#define KEY_IS_NIGHT    lbl_8033986C /* "is_night" */
 
 /* WeatherState::precipType, from the "precip" text. */
 #define PRECIP_NONE 0
@@ -75,6 +45,36 @@ typedef struct WeatherState {
 #define gWeatherLoaded lbl_8055EA20 /* 0: reload the parameters next time */
 #define gLightningOn   lbl_8055EA22 /* lightning flashes with this weather */
 #define gForceWeather  lbl_8055EA21 /* set to force an immediate weather change */
+
+#pragma scheduling invalid_target
+/* Clear the level's weather state and the lightning flag: no precipitation, not night, no fog. */
+void clearWeatherState(void) {
+    *(volatile int *)gWeatherState = PRECIP_NONE;
+    *((volatile char *)gWeatherState + 0x18) = 0;
+    *((volatile char *)gWeatherState + 4) = 0;
+    gLightningOn = 0;
+}
+#pragma scheduling on
+extern void *findParamObject(const char *);
+extern int stricmp(const char *, const char *);
+extern unsigned char lbl_8055AE60, lbl_8055AE68, lbl_8055AE6C, lbl_8055AE74, lbl_8055AE7C, lbl_8055AE84, lbl_8055AE8C, lbl_8055AE94, lbl_8055AE9C, lbl_8055AEA8;
+extern unsigned char lbl_80339860[], lbl_8033986C[];
+extern float lbl_80562CA8;
+
+/* Keys of the level's weather parameters, read out of the parameter archive by
+ * loadWeatherState (pooled string literals). */
+#define KEY_WEATHER     lbl_8055AE60 /* "weather": the archive object */
+#define KEY_FOG         lbl_8055AE68 /* "fog": its value group */
+#define KEY_PRECIP      lbl_8055AE6C /* "precip" */
+#define VAL_PRECIP_NONE lbl_8055AE74 /* "none" */
+#define VAL_PRECIP_RAIN lbl_8055AE7C /* "rain" */
+#define VAL_PRECIP_SNOW lbl_8055AE84 /* "snow" */
+#define KEY_COLOR       lbl_8055AE8C /* "color" */
+#define KEY_START       lbl_8055AE94 /* "start" */
+#define KEY_STOP        lbl_8055AE9C /* "stop" */
+#define KEY_DENSITY     lbl_8055AEA8 /* "density" */
+#define KEY_LIGHTNING   lbl_80339860 /* "lightning" */
+#define KEY_IS_NIGHT    lbl_8033986C /* "is_night" */
 
 /* A sound the game plays through the sound manager: the "Sound" pool class of
  * text_802062E8.cpp, which createSoundObject makes.  The flags at +0x48 are requests
