@@ -798,7 +798,7 @@ void drawVehicleParts(void *vehicleRender) {
 extern long GetPlayerEntryFlag(long);
 extern long GetPlayerEntryFlag1(long);
 extern void drawDetachedWheel(void *, void *, float);
-extern void fn_801EDD68(void *);
+extern void updateVehicleEffectTransforms(void *);
 extern unsigned char lbl_8055EBC4;
 #pragma push
 #pragma dont_inline on
@@ -852,7 +852,7 @@ extern unsigned char lbl_8055EBC4;
                 slotBase += 4;
             } while (wheel < 4);
         }
-        fn_801EDD68(vehicleRender);
+        updateVehicleEffectTransforms(vehicleRender);
     }
 }
 
@@ -1084,7 +1084,7 @@ void drawVehicleInteriorView(void *arg0)
 
 /* Build a vehicle effect's left/right offset transforms from its owner matrix:
    pass its effect-data list, the owner transform, and its four transform slots. */
-void fn_801EDD68(void *vehicleRender) {
+void updateVehicleEffectTransforms(void *vehicleRender) {
     fn_801EFC90(*(long *)((char *)vehicleRender + 0x3F0),
                 *(long *)((char *)vehicleRender + 0x3C), (char *)vehicleRender + 0x4D4);
 }
