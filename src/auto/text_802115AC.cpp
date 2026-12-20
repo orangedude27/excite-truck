@@ -2649,12 +2649,12 @@ extern "C" void fn_80215474(void *widget) {
 
 /* Raise the widget's enable flag at +0x18 (clear twin: disableWidgetEnabledFlag). */ extern "C" void setWidgetEnabledFlag(void* widget) {
     /* Enable this VfWidget by setting its flag byte at +0x18 (paired with
-     * fn_80215484, which clears the same flag to disable it). */
+     * clearWidgetEnabledFlag, which clears the same flag to disable it). */
     *(u8*)((char*)widget + 0x18) = 1;
 }
 
 /* Disable the widget: clear its enable flag at +0x18 (the clear twin of setWidgetEnabledFlag). */
-extern "C" void fn_80215484(void* widget) {
+extern "C" void clearWidgetEnabledFlag(void* widget) {
     *(u8*)((char*)widget + 0x18) = 0;
 }
 
