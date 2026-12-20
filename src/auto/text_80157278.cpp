@@ -546,7 +546,7 @@ extern "C" void* TrackerArray_push(void*, s32*);
 extern "C" void* createCounterSoundHolder(void*, s32, s32, s32);
 extern "C" void fn_801584A4(void*);
 extern "C" void initTrackerArray(void*);
-extern "C" void fn_801584C4(void**);
+extern "C" void setBonusGroupVTable(void**);
 extern "C" void* operatorNew(u32, void*);
 extern "C" char sArrayTrackerVTable[];
 extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue) {
@@ -560,7 +560,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
     if (group != 0) {
         initValueCopy = initValue;
         char* allocLabels = lbl_8032E4E0;
-        fn_801584C4((void**)group);
+        setBonusGroupVTable((void**)group);
         *(void**)group = (void*)sArrayTrackerVTable;
         initTrackerArray(group + 4);
         fn_801584A4(&initValueCopy);
@@ -1386,7 +1386,7 @@ extern "C" void initTrackerArray(void* array) {
 
 extern void lbl_8032F350(void);
 /* Store a pointer to the default function-pointer table lbl_8032F350 through outTable. */
-extern "C" void fn_801584C4(void **outTable) {
+extern "C" void setBonusGroupVTable(void **outTable) {
     *outTable = (void *)&lbl_8032F350;
 }
 
