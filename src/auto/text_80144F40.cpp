@@ -695,7 +695,7 @@ extern "C" void dumpGartSetTable(void *table, const char *outputHandle) {
     File_writef((s32)outputHandle, lbl_80559E14); /* "end\r\n" */
 }
 #pragma dont_inline on
-extern "C" f32 fn_80145A08(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
+extern "C" f32 lerpOnLineAtX(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
     /* Linearly interpolate: value at x on the line through (x0,y0) and (x1,y1). */
     f32 num = x - x0;
     return y0 + ((num / (x1 - x0)) * (y1 - y0));
@@ -704,7 +704,7 @@ extern "C" f32 fn_80145A08(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
 
 extern "C" s32 fn_802C9C38(void);
 extern "C" s32 fn_802C9C48(void);
-extern "C" f32 fn_80145A08(f32, f32, f32, f32, f32);
+extern "C" f32 lerpOnLineAtX(f32, f32, f32, f32, f32);
 struct FloatPair80145A24 { f32 first; f32 second; };
 extern "C" f32 lbl_805615F4; /* 640.0f, screen width */
 extern "C" f32 lbl_805615F8; /* 0.75f */
@@ -720,7 +720,7 @@ extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
  * at half the viewport height minus 0.5 of that window, onto [0, 480]. */
 extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     struct FWrap { f32 v; } correction;
-    f32 screenX = fn_80145A08(sZeroDepth, (f32)(s32)fn_802C9C48(),
+    f32 screenX = lerpOnLineAtX(sZeroDepth, (f32)(s32)fn_802C9C48(),
                               sZeroDepth, lbl_805615F4,
                               (f32)*(s32 *)((u8 *)sample + 4));
     f32 span = lbl_805615F8 * (f32)(s32)fn_802C9C48();
@@ -729,7 +729,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     s32 signBit = ((u32)rawMid >> 31);
     s32 mid = (s32)(signBit + rawMid) >> 1;
     f32 rangeStart = (f32)mid - correction.v;
-    f32 screenY = fn_80145A08(rangeStart,
+    f32 screenY = lerpOnLineAtX(rangeStart,
                               rangeStart + lbl_805615F8 * (f32)(s32)fn_802C9C48(),
                               sZeroDepth, lbl_805615FC,
                               (f32)*(s32 *)((u8 *)sample + 8));
@@ -1912,58 +1912,42 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
     extern f32 aspectCorrectWidth(s32, f32);
-    f32 angle;
-    register f32 tx;
     if (arg0 != 0) {
         DrawList_ResetAndBeginMode2(arg2);
         if (beginDrawListPass(4) != 0) {
-            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
-            {
-                f32 x = *(volatile f32 *)((u8 *)arg0 + 4);
-                u32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
-                tx = ((f32 (*)(s32, f32))gameXToScreenX)(mode, x);
-            }
-            updateDrawListActiveFlag(arg1, 0, tx, angle, sZeroDepth,
-                        *(f32 *)((u8 *)arg0 + 0x18),
-                        *(f32 *)((u8 *)arg0 + 0x1C));
+            f32 y;
+            f32 w;
+            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
+            updateDrawListActiveFlag(
+                arg1, 0,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)),
+                y, sZeroDepth,
+                *(f32 *)((u8 *)arg0 + 0x18),
+                *(f32 *)((u8 *)arg0 + 0x1C));
 
-            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
-            {
-                f32 scaleInput = *(volatile f32 *)((u8 *)arg0 + 0x10);
-                s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
-                tx = aspectCorrectWidth(mode, scaleInput);
-            }
-            tx += ((f32 (*)(s32, f32))gameXToScreenX)(
-                *(volatile s32 *)((u8 *)arg0 + 0xC),
-                *(volatile f32 *)((u8 *)arg0 + 4));
-            updateDrawListActiveFlag(arg1, 0, tx, angle, sZeroDepth,
-                        *(f32 *)((u8 *)arg0 + 0x20),
-                        *(f32 *)((u8 *)arg0 + 0x1C));
+            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
+            updateDrawListActiveFlag(
+                arg1, 0,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)arg0 + 0x10), *(s32 *)((u8 *)arg0 + 0xC)),
+                y, sZeroDepth,
+                *(f32 *)((u8 *)arg0 + 0x20),
+                *(f32 *)((u8 *)arg0 + 0x1C));
 
-            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) +
-                                *(f32 *)((u8 *)arg0 + 0x14));
-            {
-                f32 x = *(volatile f32 *)((u8 *)arg0 + 4);
-                s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
-                tx = ((f32 (*)(s32, f32))gameXToScreenX)(mode, x);
-            }
-            updateDrawListActiveFlag(arg1, 1, tx, angle, sZeroDepth,
-                        *(f32 *)((u8 *)arg0 + 0x18),
-                        *(f32 *)((u8 *)arg0 + 0x24));
+            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14));
+            updateDrawListActiveFlag(
+                arg1, 1,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)),
+                y, sZeroDepth,
+                *(f32 *)((u8 *)arg0 + 0x18),
+                *(f32 *)((u8 *)arg0 + 0x24));
 
-            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) +
-                                *(f32 *)((u8 *)arg0 + 0x14));
-            {
-                f32 scaleInput = *(volatile f32 *)((u8 *)arg0 + 0x10);
-                s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
-                tx = aspectCorrectWidth(mode, scaleInput);
-            }
-            tx += ((f32 (*)(s32, f32))gameXToScreenX)(
-                *(volatile s32 *)((u8 *)arg0 + 0xC),
-                *(volatile f32 *)((u8 *)arg0 + 4));
-            updateDrawListActiveFlag(arg1, 1, tx, angle, sZeroDepth,
-                        *(f32 *)((u8 *)arg0 + 0x20),
-                        *(f32 *)((u8 *)arg0 + 0x24));
+            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14));
+            updateDrawListActiveFlag(
+                arg1, 1,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)arg0 + 0x10), *(s32 *)((u8 *)arg0 + 0xC)),
+                y, sZeroDepth,
+                *(f32 *)((u8 *)arg0 + 0x20),
+                *(f32 *)((u8 *)arg0 + 0x24));
             DrawList_endMeshPass();
         }
         DrawList_RestoreNormalMode();
@@ -2647,6 +2631,7 @@ extern "C" f32 lbl_80561624;
 extern "C" char lbl_8032D2B0[];
 extern "C" void fn_8014862C(void *arg0)
 {
+  u8 *e;
   struct Table
   {
     void *data;
@@ -2699,8 +2684,8 @@ extern "C" void fn_8014862C(void *arg0)
         f32 dy = py - cur->y14;
         float adx = __fabsf(dx);
         float ady = __fabsf(dy);
-        cur->x10 = dx;
         cur->y14 = dy;
+        cur->x10 = dx;
         if ((!(adx <= eps)) || (!(ady <= eps)))
         {
           cur->flag = 1;
@@ -2732,13 +2717,13 @@ extern "C" void fn_8014862C(void *arg0)
       s32 nc = 0;
       for (s32 i = 0; i < t->count; i++)
       {
-        u8 *e = ((u8 *) t->data) + (i * 0x18);
+        e = ((u8 *) t->data) + (i * 0x18);
         if ((*((s32 *) (e + 0x14))) == 0)
         {
           continue;
         }
         u8 *pr = *((u8 **) (e + 0x10));
-        if (pr == 0)
+        if ((*((u8 **) (e + 0x10))) == 0)
         {
           continue;
         }
@@ -2791,7 +2776,7 @@ extern "C" void fn_8014862C(void *arg0)
     (void) z;
     for (unsigned int i = 0; i < t->count; i++)
     {
-      u8 *e = ((u8 *) t->data) + (i * 0x18);
+      e = ((u8 *) t->data) + (i * 0x18);
       void *o10 = *((void **) (e + 0x10));
       if (o10 != 0)
       {
@@ -2816,7 +2801,7 @@ extern "C" void fn_8014862C(void *arg0)
     (void) z;
     for (s32 i = 0; i < t->count; i++)
     {
-      u8 *e = ((u8 *) t->data) + (i * 0x28);
+      e = ((u8 *) t->data) + (i * 0x28);
       s32 flag = 1;
       u8 *sel = (u8 *) cur->sel;
       if ((sel != 0) && (e == (*((void **) (sel + 0x10)))))
@@ -2844,10 +2829,10 @@ extern "C" void fn_8014862C(void *arg0)
     (void) z;
     for (s32 i = 0; i < t->count; i++)
     {
-      u8 *e = ((u8 *) t->data) + (i * 0x1C);
+      e = ((u8 *) t->data) + (i * 0x1C);
       s32 flag = 1;
       u8 *sel = (u8 *) cur->sel;
-      if ((sel != 0) && ((*((void **) (sel + 0x10))) == e))
+      if ((sel != 0) && (e == (*((void **) (sel + 0x10)))))
       {
         flag = 0;
       }
