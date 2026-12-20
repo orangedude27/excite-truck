@@ -1,6 +1,34 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkC;
+    int unk10;
+} RenderMenuState;
+
+typedef struct {
+    void *data;
+    int count;
+    int capacity;
+    int storage[1184];
+} RenderList1;
+
+typedef struct {
+    void *data;
+    int count;
+    int capacity;
+    int storage[32];
+} RenderList2;
+
+static RenderMenuState sRenderState = {0};
+static int sDtorLink1[3] = {0};
+static RenderList1 sRenderList1 = {0};
+static int sDtorLink2[3] = {0};
+static RenderList2 sRenderList2 = {0};
+
 extern void fn_8000D838(void *);
 extern void destroyRenderGlobalObject(void);
 extern void destroyRenderEntryCache(void);
