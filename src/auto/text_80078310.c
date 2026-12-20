@@ -1135,7 +1135,7 @@ extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
-extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
+extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
 extern void port_rfc_closed(struct t_port_info *, u8);
@@ -2017,7 +2017,7 @@ tBTM_STATUS BTM_ReadRSSI(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     u8 *aclRecord;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80315F4C,
+        bteLogMsg6(0xD0002, lbl_80315F4C,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
@@ -2058,7 +2058,7 @@ tBTM_STATUS BTM_ReadLinkQuality(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     u8 *p_dev_rec;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80315F80,
+        bteLogMsg6(0xD0002, lbl_80315F80,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }

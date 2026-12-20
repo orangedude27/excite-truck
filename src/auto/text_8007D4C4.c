@@ -1134,7 +1134,7 @@ extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
-extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
+extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
 extern void port_rfc_closed(struct t_port_info *, u8);
@@ -2518,7 +2518,7 @@ void btm_sco_chk_pend_unpark(UINT8 hci_status, UINT16 hci_handle, UINT8 mode) {
             if (btm_cb_hci_version >= HCI_PROTO_VERSION_2_0)
                 packet_types |= (requested | supported) & BTM_SCO_EXCEPTION_PKTS_MASK;
             if (btm_cb_trace_level >= BTM_TRACE_LEVEL_API)
-                fn_800709CC(TRACE_LAYER_BTM | TRACE_TYPE_API, lbl_803165FC,
+                bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_API, lbl_803165FC,
                     p->setup.tx_bw, p->setup.rx_bw,
                     p->setup.max_latency, p->setup.voice_contfmt,
                     p->setup.retrans_effort, packet_types);

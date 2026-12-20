@@ -1134,7 +1134,7 @@ extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
-extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
+extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
 extern void port_rfc_closed(struct t_port_info *, u8);
@@ -1709,7 +1709,7 @@ extern void bteLogMsg2(u32 traceMask, void *format, u16 param1, u16 param2);
 extern void fn_80070984(u32 traceMask, void *format);
 
 
-extern void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6);
+extern void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6);
 
 
 extern s32 lbl_80558FF0;
@@ -3377,7 +3377,7 @@ void btm_sec_link_key_notification(u8 *bd_addr, u8 *link_key, u8 key_type) {
             return;
     }
     if (btmControlBlock[0x27C0] >= 4)
-        fn_800709CC(0xD0003, lbl_80316F58, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+        bteLogMsg6(0xD0003, lbl_80316F58, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
     if (btmControlBlock[0x27C0] >= 4)
         bteLogMsg1(0xD0003, lbl_80316F9C, key_type);
     if (btmControlBlock[0x636] < 1)
@@ -3415,7 +3415,7 @@ void btm_sec_link_key_request(BD_ADDR bd_addr) {
     p_dev_rec = btm_find_dev(bd_addr);
     p_dev_view = (tBTM_SEC_DEV_REC_MATCH_VIEW *)p_dev_rec;
     if (btmControlBlock[0x27C0] >= 4)
-        fn_800709CC(0xD0003, lbl_80316FC8, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+        bteLogMsg6(0xD0003, lbl_80316FC8, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
 
     if (p_dev_rec != 0 && (p_dev_view->sec_flags_76 & 0x10)) {
         btsnd_hcic_link_key_req_reply(bd_addr, p_dev_view->link_key);
@@ -3477,7 +3477,7 @@ void btm_sec_pin_code_request(UINT8 *p_bda) {
     count = 0;
 
     if (cb[0x27C0] >= BTM_TRACE_LEVEL_EVENT) { /* btm_cb.trace_level */
-        fn_800709CC(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7BC, p_bda[0], p_bda[1],
+        bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7BC, p_bda[0], p_bda[1],
                     p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
     }
 

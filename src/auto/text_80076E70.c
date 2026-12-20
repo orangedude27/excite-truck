@@ -1135,7 +1135,7 @@ extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
-extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
+extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
 extern void port_rfc_closed(struct t_port_info *, u8);
@@ -1971,7 +1971,7 @@ void btm_acl_created(BD_ADDR bda, DEV_CLASS dev_class, BD_NAME dev_name,
         *(u16 *)acl = hci_handle;
         acl[0x11A] = link_role;
         if (btm_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-            fn_800709CC(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80315CA0,
+            bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80315CA0,
                         bda[0], bda[1], bda[2], bda[3], bda[4],
                         bda[5]); /* "Duplicate btm_acl_created: RemBdAddr: ..." */
         }

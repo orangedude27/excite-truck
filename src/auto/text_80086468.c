@@ -1135,7 +1135,7 @@ extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
-extern void fn_800709CC(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
+extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
 struct t_port_info;
 extern void port_rfc_closed(struct t_port_info *, u8);
@@ -5206,7 +5206,7 @@ void bteLogMsg5(u32 traceMask, void *format) {
 
 /* BTE LogMsg_6: forward a trace message to LogMsg only when the BTE target
  * mode (sBteTargetMode) is serial-app (0); the six trace parameters go unused. */
-void fn_800709CC(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6) {
+void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6) {
     if (sBteTargetMode == 0) {
         LogMsg(traceMask, format);
     }
@@ -7969,7 +7969,7 @@ void btm_acl_created(BD_ADDR bda, DEV_CLASS dev_class, BD_NAME dev_name,
         *(u16 *)acl = hci_handle;
         acl[0x11A] = link_role;
         if (btm_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-            fn_800709CC(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80315CA0,
+            bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80315CA0,
                         bda[0], bda[1], bda[2], bda[3], bda[4],
                         bda[5]); /* "Duplicate btm_acl_created: RemBdAddr: ..." */
         }
@@ -8361,7 +8361,7 @@ BOOLEAN BTM_IsAclConnectionUp(BD_ADDR remote_bda) {
     u8 *entry;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80315E80,
+        bteLogMsg6(0xD0002, lbl_80315E80,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
@@ -8665,7 +8665,7 @@ tBTM_STATUS BTM_ReadRSSI(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     u8 *aclRecord;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80315F4C,
+        bteLogMsg6(0xD0002, lbl_80315F4C,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
@@ -8706,7 +8706,7 @@ tBTM_STATUS BTM_ReadLinkQuality(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     u8 *p_dev_rec;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80315F80,
+        bteLogMsg6(0xD0002, lbl_80315F80,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
@@ -10286,7 +10286,7 @@ tBTM_STATUS BTM_ReadRemoteDeviceName(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     tBTM_INQ_INFO *p_cur = NULL;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80316424,
+        bteLogMsg6(0xD0002, lbl_80316424,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
@@ -10330,7 +10330,7 @@ tBTM_INQ_INFO *BTM_InqDbRead(BD_ADDR p_bda) {
     u8 *inqEntry = btmCb + 0x16E4;
 
     if (btmCb[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80316484,
+        bteLogMsg6(0xD0002, lbl_80316484,
                     p_bda[0], p_bda[1], p_bda[2],
                     p_bda[3], p_bda[4], p_bda[5]);
     }
@@ -11542,7 +11542,7 @@ void btm_sco_chk_pend_unpark(UINT8 hci_status, UINT16 hci_handle, UINT8 mode) {
             if (btm_cb_hci_version >= HCI_PROTO_VERSION_2_0)
                 packet_types |= (requested | supported) & BTM_SCO_EXCEPTION_PKTS_MASK;
             if (btm_cb_trace_level >= BTM_TRACE_LEVEL_API)
-                fn_800709CC(TRACE_LAYER_BTM | TRACE_TYPE_API, lbl_803165FC,
+                bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_API, lbl_803165FC,
                     p->setup.tx_bw, p->setup.rx_bw,
                     p->setup.max_latency, p->setup.voice_contfmt,
                     p->setup.retrans_effort, packet_types);
@@ -12777,7 +12777,7 @@ tBTM_STATUS BTM_ChangeEScoLinkParms(u16 sco_inx, tBTM_CHG_ESCO_PARAMS *p_parms) 
         bteLogMsg1(0xD0002, strBase + 0x28C, *(u16 *)(p_sco + 0x185E));
     }
     if (btmControlBlock[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80316570 + 0x8C, *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt);
+        bteLogMsg6(0xD0002, lbl_80316570 + 0x8C, *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt);
     }
     if (btsnd_hcic_setup_esco_conn(*(u16 *)(p_sco + 0x185E), *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt) == 0) {
         return BTM_NO_RESOURCES;
@@ -13032,7 +13032,7 @@ BOOLEAN BTM_SetSecurityLevel(BOOLEAN is_originator, char *p_name, UINT8 service_
         }
         p_srec->security_flags |= sec_level | BTM_SEC_IN_USE;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_API) {
-            ((void (*)(u32, void *, s32, u32, u32, u32, u32, u32))fn_800709CC)(
+            ((void (*)(u32, void *, s32, u32, u32, u32, u32, u32))bteLogMsg6)(
                 TRACE_LAYER_BTM | TRACE_TYPE_API, trace + 0xE0, /* "BTM_SEC_REG[%d]: id %d, is_orig %d, psm 0x%04x, proto_id %d, chan_id %d" */
                 index, service_id, is_originator, psm, mx_proto_id, mx_chan_id);
         }
@@ -13080,7 +13080,7 @@ void BTM_DeviceAuthorized(BD_ADDR bd_addr, UINT8 res, UINT32 trusted_mask[]) {
     tBTM_SEC_DEV_REC_FULL_VIEW *dev = p_dev_rec;
     if (p_dev_rec == 0) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_WARNING) {
-            fn_800709CC(0xD0001 /* TRACE_LAYER_BTM | TRACE_TYPE_WARNING */, lbl_80316A10, bd_addr[0], bd_addr[1], bd_addr[2],
+            bteLogMsg6(0xD0001 /* TRACE_LAYER_BTM | TRACE_TYPE_WARNING */, lbl_80316A10, bd_addr[0], bd_addr[1], bd_addr[2],
                         bd_addr[3], bd_addr[4], bd_addr[5]);
         }
     } else {
@@ -13134,7 +13134,7 @@ tBTM_STATUS BTM_SecBond(BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 tru
     register UINT32 *mask = trusted_mask;
 
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_API) {
-        fn_800709CC(TRACE_LAYER_BTM | TRACE_TYPE_API, messages + 0x230, /* "BTM_SecBond BDA: %02x:%02x:%02x:%02x:%02x:%02x" */
+        bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_API, messages + 0x230, /* "BTM_SecBond BDA: %02x:%02x:%02x:%02x:%02x:%02x" */
                     bd_addr[0], bd_addr[1], bd_addr[2],
                     bd_addr[3], bd_addr[4], bd_addr[5]);
     }
@@ -14125,7 +14125,7 @@ void btm_sec_link_key_notification(u8 *bd_addr, u8 *link_key, u8 key_type) {
             return;
     }
     if (btmControlBlock[0x27C0] >= 4)
-        fn_800709CC(0xD0003, lbl_80316F58, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+        bteLogMsg6(0xD0003, lbl_80316F58, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
     if (btmControlBlock[0x27C0] >= 4)
         bteLogMsg1(0xD0003, lbl_80316F9C, key_type);
     if (btmControlBlock[0x636] < 1)
@@ -14163,7 +14163,7 @@ void btm_sec_link_key_request(BD_ADDR bd_addr) {
     p_dev_rec = btm_find_dev(bd_addr);
     p_dev_view = (tBTM_SEC_DEV_REC_MATCH_VIEW *)p_dev_rec;
     if (btmControlBlock[0x27C0] >= 4)
-        fn_800709CC(0xD0003, lbl_80316FC8, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+        bteLogMsg6(0xD0003, lbl_80316FC8, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
 
     if (p_dev_rec != 0 && (p_dev_view->sec_flags_76 & 0x10)) {
         btsnd_hcic_link_key_req_reply(bd_addr, p_dev_view->link_key);
@@ -14225,7 +14225,7 @@ void btm_sec_pin_code_request(UINT8 *p_bda) {
     count = 0;
 
     if (cb[0x27C0] >= BTM_TRACE_LEVEL_EVENT) { /* btm_cb.trace_level */
-        fn_800709CC(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7BC, p_bda[0], p_bda[1],
+        bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, trace + 0x7BC, p_bda[0], p_bda[1],
                     p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
     }
 
@@ -18571,7 +18571,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
     if (l2cb_trace_level >= BT_TRACE_LEVEL_API) /* L2CA_ConnectReq() PSM: ... */
         bteLogMsg1(0x80002, trace + 0x110, psm);
     if (l2cb_trace_level >= BT_TRACE_LEVEL_API) /* ... and the peer's BD_ADDR */
-        fn_800709CC(0x80002, trace + 0x130, p_bd_addr[0], p_bd_addr[1], p_bd_addr[2], p_bd_addr[3], p_bd_addr[4], p_bd_addr[5]);
+        bteLogMsg6(0x80002, trace + 0x130, p_bd_addr[0], p_bd_addr[1], p_bd_addr[2], p_bd_addr[3], p_bd_addr[4], p_bd_addr[5]);
 
     /* Fail if we have not established communications with the controller */
     if (!btmIsDeviceUp()) { /* BTM_IsDeviceUp() */
@@ -18645,7 +18645,7 @@ BOOLEAN L2CA_ConnectRsp(BD_ADDR addr, UINT8 id, UINT16 lcid, UINT16 result, UINT
         fn_80070984(0x80002, logBase + 0x26C);
 
     if (l2cbControlBlock[0] >= 3)
-        fn_800709CC(0x80002, logBase + 0x2A4,
+        bteLogMsg6(0x80002, logBase + 0x2A4,
                     addr[0], addr[1], addr[2], addr[3], addr[4], addr[5]);
 
     linkControlBlock = l2cu_find_lcb_by_bd_addr(addr);
@@ -20054,7 +20054,7 @@ void l2c_link_adjust_allocation(void) {
             *(u16 *)(lcb + 0x3C) = high_watermark > 3 ? high_watermark - 3 : 0;
             *(u16 *)(lcb + 0x3E) = high_watermark + 2;
             if (*(u8 *)l2cbControlBlock >= 5)
-                ((void (*)(u32, void *, u16, u8, u16, u16, u16, u16))fn_800709CC)(
+                ((void (*)(u32, void *, u16, u8, u16, u16, u16, u16))bteLogMsg6)(
                     0x80004, lbl_80318D98, (u16)lcb_index, lcb[0x5A],
                     *(u16 *)(lcb + 0x36), *(u16 *)(lcb + 0x3A),
                     *(u16 *)(lcb + 0x3C), *(u16 *)(lcb + 0x3E));
