@@ -1651,7 +1651,7 @@ s32 fn_8024B974(void *selector) {
 
 /* Returns the first s32 of the currently selected 8-byte entry in a selector's
    item array (array pointer at +0x10, selected index at +0x11C). */
-s32 getSelectedSelectorItemValue(void *selector) {
+/* Returns the first s32 of the currently selected 8-byte entry in the selector's item array (+0x10, index at +0x11C). */ s32 getSelectedSelectorItemValue(void *selector) {
     return *(s32 *)(*(char **)((char *)selector + 0x10) + *(s32 *)((char *)selector + 0x11C) * 8);
 }
 
