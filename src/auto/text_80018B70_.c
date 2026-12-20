@@ -285,9 +285,9 @@ extern u8 gUnlockableTable[12];
     sResetRequested = 0;
 }
 
-/* Return the pending quit/reset request flag. */
+/* Return the pending quit/reset request flag (gResetRequested). */
 char getResetRequestedFlag(void) {
-    return sResetRequested;
+    return gResetRequested;
 }
 
 /* Request a quit/reset by setting the pending-reset flag. */ void requestReset(void) {
