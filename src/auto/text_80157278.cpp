@@ -184,7 +184,7 @@ public:
 // the gain applied to its value (0x250), seconds since the last reset (0x258),
 // the three progress counters advanced by speed * one frame (0x25C, 0x260,
 // 0x264), the instance 0x260 counts for (0x268), an object to stop (0x26C)
-// and the flags set by fn_80158A74 / BonusTracker_updateFromPlayer (0x270..0x273).
+// and the flags set by setBonusGainValue / BonusTracker_updateFromPlayer (0x270..0x273).
 class Unk801577F0 {
 public:
     virtual void v0();
@@ -1632,7 +1632,7 @@ extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
 extern "C" s32 fn_80158A6C(void) { return 0; }
 
 /* Set the frame-driven player's extra gain value (m274) and raise its enable flag byte at 0x272. */
-extern "C" void fn_80158A74(Unk801577F0 *player, f32 value) {
+extern "C" void setBonusGainValue(Unk801577F0 *player, f32 value) {
     player->m274 = value;
     *((u8 *)player + 0x272) = 1;
 }
