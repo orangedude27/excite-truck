@@ -479,9 +479,9 @@ s32 GetCarSnapshot(s32 objectIndex) {
 
 #define gCallbackList  lbl_804B31E0 /* array of registered callback pointers */
 /* Register a per-car callback: append its pointer to the global callback list. */
-void registerCarCallback(s32 callback) {
+/* Append a per-car callback function pointer to the global callback list and advance the count. */ void registerCarCallback(s32 callbackFn) {
     s32 index = gCarCallbackCount;
-    ((s32 *)gCallbackList)[index] = callback;
+    ((s32 *)gCallbackList)[index] = callbackFn;
     gCarCallbackCount = index + 1;
 }
 
