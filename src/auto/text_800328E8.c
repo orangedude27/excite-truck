@@ -42,7 +42,7 @@ extern void TRKAppendBuffer(void *);
 #define __AXGetMixCycles      getCCMessageItemCount      /* mixer command list's cycles */
 
 /* Return __AXNumVoices: the number of AX voice parameter blocks copied this frame. */
-void* AXGetNumVoices(void) {
+/* Return the number of AX voice parameter blocks synced into the DSP this audio frame (__AXNumVoices). */ void* AXGetNumVoices(void) {
     return __AXNumVoices;
 }
 
