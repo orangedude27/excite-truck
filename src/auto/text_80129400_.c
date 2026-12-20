@@ -68,7 +68,7 @@ void fn_80129458(void) {
 #pragma pop
 void recordInputAction(s32 arg0, s32 arg1);
 #pragma dont_inline recordInputAction
-/* Enqueue an input shot: the low 12 bits are the action/trigger id, the upper 4 bits the controller index. */
+/* Enqueue an input shot: low 12 bits carry the action/trigger id, upper 4 bits the controller index. */
 void recordInputAction(s32 action, s32 controllerIndex) {
     recordInputHistory(action | ((controllerIndex << 12) & 0xF000));
 }
