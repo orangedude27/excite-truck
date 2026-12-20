@@ -4927,7 +4927,7 @@ extern "C" f32 lbl_80561790;
 #pragma scheduling on
 /* Return the integer part of the tracker's main progress counter (+0x25C),
  * the multiplier of the event being scored. */
-extern "C" int fn_80159708(const void *tracker) {
+extern "C" int getTrackerScoreMultiplier(const void *tracker) {
     float progress = *(const float *)((const char *)tracker + 0x25C);
     return (int)progress;
 }
