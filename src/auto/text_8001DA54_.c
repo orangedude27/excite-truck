@@ -9,10 +9,10 @@ extern char lbl_8055D5E0[4];
 extern void fn_8000D838(void *record);
 
 /* Register this module's static destructor so its object is destroyed at program exit. */
-void fn_8001DA54(void) {
+void linkObjectDtorRecord(void) {
     fn_8000D838(sStaticDtorRecord);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8001DA54_0)(void) = fn_8001DA54;
+__declspec(section ".ctors") void (* const _ctor_fn_8001DA54_0)(void) = linkObjectDtorRecord;
 #pragma force_active reset
