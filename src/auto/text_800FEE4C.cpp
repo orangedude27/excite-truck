@@ -215,7 +215,7 @@ extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
     return var_r29;
 }
 // Read a count field from the task manager's frame heap (manager+0x18, heap+0x40); callers compare it against a minimum before allocating a task.
-extern "C" s32 fn_800FE0DC(void *manager) {
+extern "C" s32 getTaskHeapSizeWord(void *manager) {
     void *heap = *(void **)((u8 *)manager + 0x18);
     return *(s32 *)((u8 *)heap + 0x40);
 }
