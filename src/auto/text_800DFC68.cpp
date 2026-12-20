@@ -1389,7 +1389,7 @@ extern "C" nw4hbm::lyt::Material* GetFrameMaterial__Q36nw4hbm3lyt6WindowCFUl(con
 }
 
 /* C-linkage adapter: call virtual slot 23 (dispatch) of the object's vtable. */
-extern "C" void fn_800E2508(void* self) {
+extern "C" void callVirtualSlot23(void* self) {
     struct VTable23 {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
