@@ -557,111 +557,111 @@ extern "C" void fn_8012AC98(s32 parser) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-extern "C" s32 checkResTocEntries(void *arg0, void *arg1, s32 arg2) {
-    char sp10[128];
+/* Load the 'ETOC' table for the set rooted at manager, byte-swap its entries, verify the set's id/count/offset against the TOC, then CRC-check entries whose size+offset fits maxSize. */
+extern "C" s32 checkResTocEntries(void *manager, void *data, s32 maxSize) {
+    char tocName[128];
     s32 spC;
-    u8 sp8;
+    u8 tocFlag;
     u8 *messages = (u8 *)lbl_8032A630;
-    char *var_r4;
-    s32 var_r5;
-    char *var_r6;
-    char *var_r4_2;
-    s32 var_r5_2;
-    char *var_r6_2;
-    register u8 *var_r31;
-    register u8 *temp_r26;
-    u32 var_r26;
-    u8 *var_r25;
+    char *src;
+    s32 srcCount;
+    char *dst;
+    char *suffixSrc;
+    s32 suffixCount;
+    char *suffixDst;
+    register u8 *entry;
+    register u8 *entries;
+    u32 entryCount;
+    u8 *swapEntry;
     s32 found;
-    u32 var_r24;
-    u8 temp_r3, temp_r3_2;
-    u8 temp_r4, temp_r4_2, temp_r4_3, temp_r4_4, temp_r4_5;
-    u8 temp_r4_6, temp_r4_7, temp_r4_8, temp_r4_9, temp_r4_10;
-    u32 temp_r4_11;
-    u8 *temp_r3_3;
+    u32 entryIndex;
+    u8 ch, suffixCh;
+    u8 b0, b1, b2, b3, b4, b5, b6, b7, b8, b9;
+    u32 firstWord;
+    u8 *toc;
     char *dot;
-    if (gTocLibObject == 0) Abend_Panic((const char *)(messages + 0x1D0), arg0);
-    var_r4 = (char *)arg0; var_r6 = sp10; var_r5 = 0x80;
-    goto loop_5_copy;
-loop_5_limit:
-    var_r5 -= 1;
-    if (var_r5 > 0) goto loop_5_copy;
-    var_r6[-1] = 0;
-    goto loop_5_done;
-loop_5_copy:
-    temp_r3 = *var_r4++;
-    *var_r6++ = temp_r3;
-    if ((s8)temp_r3 != 0) goto loop_5_limit;
-loop_5_done:
-    dot = gameStrrchr(sp10, 0x2E);
+    if (gTocLibObject == 0) Abend_Panic((const char *)(messages + 0x1D0), manager);
+    src = (char *)manager; dst = tocName; srcCount = 0x80;
+    goto copyName_copy;
+copyName_limit:
+    srcCount -= 1;
+    if (srcCount > 0) goto copyName_copy;
+    dst[-1] = 0;
+    goto copyName_done;
+copyName_copy:
+    ch = *src++;
+    *dst++ = ch;
+    if ((s8)ch != 0) goto copyName_limit;
+copyName_done:
+    dot = gameStrrchr(tocName, 0x2E);
     if ((s8)*dot != 0) {
-        dot = gameStrrchr(sp10, 0x2E);
+        dot = gameStrrchr(tocName, 0x2E);
         *dot = 0;
     }
-    var_r6_2 = sp10; var_r5_2 = 0x80;
-    goto loop_10_test;
-loop_10_step:
-    var_r5_2 -= 1;
-    var_r6_2 += 1;
-loop_10_test:
-    if ((s8)*var_r6_2 != 0) goto loop_10_step;
-    if (var_r5_2 <= 0) goto loop_10_done;
-    var_r4_2 = (char *)&lbl_805599E0;
-    goto loop_15_copy;
-loop_15_limit:
-    var_r5_2 -= 1;
-    if (var_r5_2 > 0) goto loop_15_copy;
-    var_r6_2[-1] = 0;
-    goto loop_10_done;
-loop_15_copy:
-    temp_r3_2 = *var_r4_2++;
-    *var_r6_2++ = temp_r3_2;
-    if ((s8)temp_r3_2 != 0) goto loop_15_limit;
-loop_10_done:
-    mapStringCharTable(sp10);
-    temp_r3_3 = (u8 *)getResourceData((s32)sp10, 0x45544F43, (s32)&spC, 0, 0, (s32)&sp8);
-    if (temp_r3_3 != 0 && sp8 != 0) {
-        temp_r4 = temp_r3_3[0]; temp_r3_3[0] = temp_r3_3[3]; temp_r3_3[3] = temp_r4;
-        temp_r4_2 = temp_r3_3[1]; temp_r3_3[1] = temp_r3_3[2]; temp_r3_3[2] = temp_r4_2;
-        temp_r4_3 = temp_r3_3[4]; temp_r3_3[4] = temp_r3_3[7]; temp_r3_3[7] = temp_r4_3;
-        temp_r4_4 = temp_r3_3[5]; temp_r3_3[5] = temp_r3_3[6]; temp_r3_3[6] = temp_r4_4;
-        temp_r4_5 = temp_r3_3[8]; temp_r3_3[8] = temp_r3_3[0xB]; temp_r3_3[0xB] = temp_r4_5;
-        temp_r4_6 = temp_r3_3[9]; temp_r3_3[9] = temp_r3_3[0xA]; temp_r3_3[0xA] = temp_r4_6;
-        temp_r4_7 = temp_r3_3[0xC]; temp_r3_3[0xC] = temp_r3_3[0xF]; temp_r3_3[0xF] = temp_r4_7;
-        temp_r4_8 = temp_r3_3[0xD]; temp_r3_3[0xD] = temp_r3_3[0xE]; temp_r3_3[0xE] = temp_r4_8;
-        temp_r4_9 = temp_r3_3[0x10]; temp_r3_3[0x10] = temp_r3_3[0x13]; temp_r3_3[0x13] = temp_r4_9;
-        temp_r4_10 = temp_r3_3[0x11]; temp_r3_3[0x11] = temp_r3_3[0x12]; temp_r3_3[0x12] = temp_r4_10;
-        temp_r4_11 = *(u32 *)temp_r3_3;
-        if (temp_r4_11 != 0 || *(u32 *)(temp_r3_3 + 4) != 0x14)
-            Abend_Panic(lbl_8032AE60, temp_r4_11, 0, *(u32 *)(temp_r3_3 + 4), 0x14);
-        var_r25 = temp_r3_3;
-        var_r25 += 0x14; var_r26 = 0;
-        goto loop_23_test;
-loop_23:
-        byteSwapResEntry(var_r25);
-        var_r25 += 0x44; var_r26 += 1;
-loop_23_test:
-        if (var_r26 < *(u32 *)(temp_r3_3 + 0xC)) goto loop_23;
+    suffixDst = tocName; suffixCount = 0x80;
+    goto findSuffix_test;
+findSuffix_step:
+    suffixCount -= 1;
+    suffixDst += 1;
+findSuffix_test:
+    if ((s8)*suffixDst != 0) goto findSuffix_step;
+    if (suffixCount <= 0) goto suffixDone;
+    suffixSrc = (char *)&lbl_805599E0;
+    goto copySuffix_copy;
+copySuffix_limit:
+    suffixCount -= 1;
+    if (suffixCount > 0) goto copySuffix_copy;
+    suffixDst[-1] = 0;
+    goto suffixDone;
+copySuffix_copy:
+    suffixCh = *suffixSrc++;
+    *suffixDst++ = suffixCh;
+    if ((s8)suffixCh != 0) goto copySuffix_limit;
+suffixDone:
+    mapStringCharTable(tocName);
+    toc = (u8 *)getResourceData((s32)tocName, 0x45544F43, (s32)&spC, 0, 0, (s32)&tocFlag);
+    if (toc != 0 && tocFlag != 0) {
+        b0 = toc[0]; toc[0] = toc[3]; toc[3] = b0;
+        b1 = toc[1]; toc[1] = toc[2]; toc[2] = b1;
+        b2 = toc[4]; toc[4] = toc[7]; toc[7] = b2;
+        b3 = toc[5]; toc[5] = toc[6]; toc[6] = b3;
+        b4 = toc[8]; toc[8] = toc[0xB]; toc[0xB] = b4;
+        b5 = toc[9]; toc[9] = toc[0xA]; toc[0xA] = b5;
+        b6 = toc[0xC]; toc[0xC] = toc[0xF]; toc[0xF] = b6;
+        b7 = toc[0xD]; toc[0xD] = toc[0xE]; toc[0xE] = b7;
+        b8 = toc[0x10]; toc[0x10] = toc[0x13]; toc[0x13] = b8;
+        b9 = toc[0x11]; toc[0x11] = toc[0x12]; toc[0x12] = b9;
+        firstWord = *(u32 *)toc;
+        if (firstWord != 0 || *(u32 *)(toc + 4) != 0x14)
+            Abend_Panic(lbl_8032AE60, firstWord, 0, *(u32 *)(toc + 4), 0x14);
+        swapEntry = toc;
+        swapEntry += 0x14; entryCount = 0;
+        goto swap_test;
+swap:
+        byteSwapResEntry(swapEntry);
+        swapEntry += 0x44; entryCount += 1;
+swap_test:
+        if (entryCount < *(u32 *)(toc + 0xC)) goto swap;
     }
-    if (temp_r3_3 == 0) Abend_Panic((const char *)(messages + 0x200), arg0);
-    if (*(u32 *)((u8 *)arg0 + 0x7C) != *(u32 *)(temp_r3_3 + 8))
-        Abend_Panic((const char *)(messages + 0x228), arg0, *(u32 *)((u8 *)arg0 + 0x7C), *(u32 *)(temp_r3_3 + 8));
-    if (*(u32 *)((u8 *)arg0 + 0x88) != *(u32 *)(temp_r3_3 + 0xC))
-        Abend_Panic((const char *)(messages + 0x258), arg0, *(u32 *)((u8 *)arg0 + 0x88), *(u32 *)(temp_r3_3 + 0xC));
-    if (*(u32 *)((u8 *)arg0 + 0x8C) != *(u32 *)(temp_r3_3 + 0x10))
-        Abend_Panic((const char *)(messages + 0x288), arg0, *(u32 *)((u8 *)arg0 + 0x8C), *(u32 *)(temp_r3_3 + 0x10));
-    temp_r26 = temp_r3_3 + 0x14; var_r31 = temp_r26; found = 1; var_r24 = 0;
-    goto loop_37_test;
-loop_37:
-    if (*(s32 *)(var_r31 + 0x2C) + *(s32 *)(var_r31 + 0x28) <= arg2) {
-        if (verifyResEntryCrc(arg0, var_r24, var_r31, arg1) == 0) { found = 0; goto loop_37_done; }
+    if (toc == 0) Abend_Panic((const char *)(messages + 0x200), manager);
+    if (*(u32 *)((u8 *)manager + 0x7C) != *(u32 *)(toc + 8))
+        Abend_Panic((const char *)(messages + 0x228), manager, *(u32 *)((u8 *)manager + 0x7C), *(u32 *)(toc + 8));
+    if (*(u32 *)((u8 *)manager + 0x88) != *(u32 *)(toc + 0xC))
+        Abend_Panic((const char *)(messages + 0x258), manager, *(u32 *)((u8 *)manager + 0x88), *(u32 *)(toc + 0xC));
+    if (*(u32 *)((u8 *)manager + 0x8C) != *(u32 *)(toc + 0x10))
+        Abend_Panic((const char *)(messages + 0x288), manager, *(u32 *)((u8 *)manager + 0x8C), *(u32 *)(toc + 0x10));
+    entries = toc + 0x14; entry = entries; found = 1; entryIndex = 0;
+    goto check_test;
+check:
+    if (*(s32 *)(entry + 0x2C) + *(s32 *)(entry + 0x28) <= maxSize) {
+        if (verifyResEntryCrc(manager, entryIndex, entry, data) == 0) { found = 0; goto check_done; }
     }
-    var_r31 += 0x44; var_r24 += 1;
-loop_37_test:
-    if (var_r24 < *(u32 *)(temp_r3_3 + 0xC)) goto loop_37;
-loop_37_done:
-    *(void **)((u8 *)arg0 + 0x60) = temp_r26;
-    *(void **)((u8 *)arg0 + 0x64) = temp_r3_3;
+    entry += 0x44; entryIndex += 1;
+check_test:
+    if (entryIndex < *(u32 *)(toc + 0xC)) goto check;
+check_done:
+    *(void **)((u8 *)manager + 0x60) = entries;
+    *(void **)((u8 *)manager + 0x64) = toc;
     return found;
 }
 
