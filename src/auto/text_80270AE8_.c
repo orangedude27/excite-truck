@@ -700,7 +700,7 @@ extern "C" int randomIntInRange(int, int, int);
 extern "C" void fn_80274730(void *, float, float, float, float);
 extern "C" void fn_802749FC(void *, float *);
 extern "C" void fn_802704D4(int, void *);
-extern "C" void fn_80274E94(void *);
+extern "C" void updateCameraIdle(void *);
 extern "C" void placeCameraMode3(void *);
 extern "C" void fn_80266A0C(void *, float *, void *, float);
 extern "C" void fn_80274F74(void *, float *, float);
@@ -978,7 +978,7 @@ float __repair_r_1;
           break;
 
         case 2:
-          fn_80274E94(o);
+          updateCameraIdle(o);
           break;
 
         case 3:
@@ -1100,7 +1100,7 @@ float __repair_r_1;
       *((float *) (o + 0x80)) = getGroundHeightAt(o + 0x1EC, *((float *) (o + 0xE4)), *((float *) (o + 0xEC)));
     }
     *((float *) (o + 0x80)) += lbl_80563F78;
-    fn_80274E94(o);
+    updateCameraIdle(o);
     for (w = 0; w < 12; w++)
     {
       ((int *) sCurrentDebugMatrix)[w] = ((int *) (o + 0x58))[w];
