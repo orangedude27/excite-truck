@@ -2045,7 +2045,7 @@ extern s32 floatsNearlyEqual(f32, f32);
 extern s32 lbl_8055E82C;
 void fn_801C855C(void);
 extern unsigned char sSampleOverlapFlag;
-void fn_801C7770(void) {
+void toggleSampleOverlapDebugFlag(void) {
     /* Toggle the debug sound-sample "Overlap" flag sSampleOverlapFlag via its menu callback. */
     *(s8*)&sSampleOverlapFlag = !sSampleOverlapFlag;
 }
@@ -2818,7 +2818,7 @@ void fn_801C855C(void)
   items[1].flags = (s32) (&sUseRandomSample);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
   items[2].name = (void *) (&lbl_8055AAA8);
-  items[2].callback = (void *) fn_801C7770;
+  items[2].callback = (void *) toggleSampleOverlapDebugFlag;
   items[2].id = 0x4;
   items[2].flags = (s32) (&sSampleOverlapFlag);
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x40)));
