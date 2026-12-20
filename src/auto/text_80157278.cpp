@@ -1632,7 +1632,7 @@ extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
 extern "C" s32 fn_80158A6C(void) { return 0; }
 
 /* Set the frame-driven player's extra gain value (m274) and raise its enable flag byte at 0x272. */
-extern "C" void setBonusGainValue(Unk801577F0 *player, f32 value) {
+/* Set the frame-driven player's extra gain value (m274) and raise its enable flag byte at 0x272. */ extern "C" void setBonusGainValue(Unk801577F0 *player, f32 value) {
     player->m274 = value;
     *((u8 *)player + 0x272) = 1;
 }
