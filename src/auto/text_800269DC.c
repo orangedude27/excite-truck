@@ -38,6 +38,10 @@ extern char *longlong2str_80025A7C();
 extern char *long2str_80025854();
 extern char *float2str_8002620C();
 extern char *double2hex_80025D1C();
+
+static const char *volatile force_pool[] = {
+    "0x0p0", "-INF", "-inf", "INF", "inf", "-NAN", "-nan", "NAN", "nan"
+};
 extern int wcstombs(char *, void *, int);
 typedef int (*outfunc)(void *, const char *, int);
 
