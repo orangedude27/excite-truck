@@ -24,7 +24,7 @@ extern int Abend_Panic(const char *);
 extern char lbl_8034AED0[];
 #pragma cplusplus on
 /* One of the level's tree objects: addTreeClass gives it a tree class and
-   fn_802C1550 reads back the parameters its model was saved with.  Slot 0x20
+   initTreeClassEntries reads back the parameters its model was saved with.  Slot 0x20
    resolves a parameter name to an int, or to the default it is given when the
    model has no such parameter. */
 struct LevelObject {
@@ -267,7 +267,7 @@ extern int gTreeClassCount;
 #pragma use_lmw_stmw off
 /* Add a tree class (struct TreeClass below, the gTreeClasses table) for one of
    the level's tree objects and return its index; gTreeClassCount counts the
-   classes.  The class has no trees yet (-1) and wobbles until fn_802C1550 reads
+   classes.  The class has no trees yet (-1) and wobbles until initTreeClassEntries reads
    the object's parameters, and its eight "efx_event_id%d" effect events are
    looked up here - the object answers -1 for the ones its model does not have. */
 /* Adds one TreeClass entry (gTreeClasses slot) for a level tree model object, marks it wobbling, looks up its eight "efx_event_id%d" event ids, and returns the class index. */ extern "C" int addTreeClass(void *modelObject) {
@@ -335,7 +335,7 @@ extern void fn_801FA7F4(int, f32 *, void *);
 #pragma processor 750
 #pragma cplusplus on
 #pragma paired off
-extern "C" void fn_802C1550(void) {
+extern "C" void initTreeClassEntries(void) {
     struct Dispatch {
         virtual void u1();
         virtual void u0();
@@ -565,7 +565,7 @@ void treeHitResetHook(void) {}
 
 /* ---- treehit: the trees the trucks drive into ------------------------------
  * gTreeClasses  the tree classes (addTreeClass adds one per level object,
- *               fn_802C1550 fills them in from the object's parameters,
+ *               initTreeClassEntries fills them in from the object's parameters,
  *               count gTreeClassCount, looked up by tree index in findTreeClass)
  * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),
  *               count gTreeCount; addTreeToClass appends a tree to it

@@ -1023,9 +1023,9 @@ extern int __cntlzw(unsigned int);
 }
 #pragma scheduling on
 /* Chained initializer: parses the tree/resource data (loadTreeListResource) and then
- * sets up each entry's render state (fn_802C1550). */
+ * sets up each entry's render state (initTreeClassEntries). */
 void initTreeVolumesAndClasses(void* alarm) {
-    fn_802C1550(loadTreeListResource(alarm));
+    initTreeClassEntries(loadTreeListResource(alarm));
 }
 
 void finalizeTreeVolumes(void);
