@@ -8,9 +8,9 @@ extern char lbl_8055D5E0[4];
 /* Push a static-destructor record onto the global chain (see fn_8000D838). */
 extern void fn_8000D838(void *record);
 
-/* Register this module's static destructor so its object is destroyed at program exit. */
+/* Startup (.ctors) thunk: chain this module's static-destructor record so its object is destroyed at exit. */
 void linkObjectDtorRecord(void) {
-    fn_8000D838(sStaticDtorRecord);
+    fn_8000D838(lbl_8055D5E0);
 }
 
 #pragma force_active on
