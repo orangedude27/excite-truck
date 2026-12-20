@@ -601,7 +601,7 @@ done:
 }
 
 extern void boundedSprintf(void *, ...);
-__declspec(section ".sdata") extern char lbl_80559A9C[];
+__declspec(section ".sdata") extern char sFmtPlainDec[];
 __declspec(section ".sdata") extern char lbl_80559AE4[];
 __declspec(section ".sdata") extern char lbl_80559AEC[];
 __declspec(section ".sdata") extern char lbl_80559AF0[];
@@ -744,7 +744,7 @@ void formatTime(char *out, int size, int level, float seconds) {
     buf[0] = 0;
     hasPrev = 0;
     if (level >= 0 && hours > 0) {
-        boundedSprintf(hoursStr, 10, lbl_80559A9C, hours);
+        boundedSprintf(hoursStr, 10, sFmtPlainDec, hours);
         time_append(buf, 100, hoursStr);
         hasPrev = 1;
     }
@@ -752,7 +752,7 @@ void formatTime(char *out, int size, int level, float seconds) {
         if (hasPrev)
             boundedSprintf(minsStr, 10, lbl_80559AE4, lbl_80559AEC, 2, mins);
         else
-            boundedSprintf(minsStr, 10, lbl_80559A9C, mins);
+            boundedSprintf(minsStr, 10, sFmtPlainDec, mins);
         time_append(buf, 100, minsStr);
         hasPrev = 1;
     }
@@ -760,7 +760,7 @@ void formatTime(char *out, int size, int level, float seconds) {
         if (hasPrev)
             boundedSprintf(secsStr, 10, lbl_80559AE4, lbl_80559AEC, 2, secs);
         else
-            boundedSprintf(secsStr, 10, lbl_80559A9C, secs);
+            boundedSprintf(secsStr, 10, sFmtPlainDec, secs);
         time_append(buf, 100, secsStr);
         hasPrev = 1;
     }
@@ -769,7 +769,7 @@ void formatTime(char *out, int size, int level, float seconds) {
         if (hasPrev)
             boundedSprintf(tenthsStr, 10, lbl_80559AE4, tenthsSep, 1, tenths);
         else
-            boundedSprintf(tenthsStr, 10, lbl_80559A9C, tenths);
+            boundedSprintf(tenthsStr, 10, sFmtPlainDec, tenths);
         time_append(buf, 100, tenthsStr);
         hasPrev = 1;
     }
@@ -777,7 +777,7 @@ void formatTime(char *out, int size, int level, float seconds) {
         if (hasPrev)
             boundedSprintf(hundredthsStr, 10, lbl_80559AE4, lbl_80559AF4, 1, hundredths);
         else
-            boundedSprintf(hundredthsStr, 10, lbl_80559A9C, hundredths);
+            boundedSprintf(hundredthsStr, 10, sFmtPlainDec, hundredths);
         time_append(buf, 100, hundredthsStr);
     }
     boundedSprintf(out, size, lbl_80559AF0, 1);
