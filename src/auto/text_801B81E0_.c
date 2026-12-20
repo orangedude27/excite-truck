@@ -672,7 +672,7 @@ extern "C" void fn_801B89B4(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f28();
 }
 #pragma cplusplus on
-extern "C" void forwardObjectToArenaMasterSlot29(void *obj) {
+/* Forwards obj to the arena-event master (gArenaMaster) via its f29 (slot 0x74) vtable slot; no direct callers found in matched code. */ extern "C" void forwardObjectToArenaMasterSlot29(void *obj) {
     /* Forward obj to the arena-event master (gArenaMaster) via its f29 vtable slot. */
     ((Dummy_801B8318 *)gArenaMaster)->f29(obj);
 }
