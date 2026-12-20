@@ -1638,7 +1638,7 @@ s32 fn_8024B974(void *selector) {
     *(s32 *)((char *)selector + 0x10) = (index + 1) % count;
 }
 
-s32 fn_8024B9CC(void *selector, s32 *outFirst, s32 *outSecond) {
+s32 getSelectedEntryPair(void *selector, s32 *outFirst, s32 *outSecond) {
     /* Read two values (+0x20, +0x24) from the selector's currently selected
      * 0xC-byte entry, write them to the two outputs, and return the first. */
     char *entry = (char *)selector + *(s32 *)((char *)selector + 0x10) * 0xC;
