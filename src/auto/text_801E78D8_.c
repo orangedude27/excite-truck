@@ -361,7 +361,7 @@ void endRaceEntry(void *sceneData) {
     endWorldCommon(sceneData);
 }
 
-long getPlayerSlotState(long slot) {
+/* Return the per-player-slot state stored in playerSlotStates[slot]. */ long getPlayerSlotState(long slot) {
     /* Return the per-player-slot state stored at playerSlotStates[slot]. */
     return playerSlotStates[slot];
 }
