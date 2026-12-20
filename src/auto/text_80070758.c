@@ -5151,11 +5151,11 @@ void LogMsg(UINT32 trace_set_mask, const char *fmt_str, ...) {
 }
 
 /* BTE LogMsg_0: forward a trace message to LogMsg only when the BTE target is serial app. */
-void bteLogMsg0(u32 trace_set_mask, void *fmt_str) {
+/* BTE LogMsg_0: forward a trace message to LogMsg only when the BTE target is serial app. */ void bteLogMsg0(u32 traceSetMask, void *fmtStr) {
     /* BTE LogMsg_0: forward a trace to LogMsg only when the BTE target is serial app. */
 #define bte_target_mode sBteTargetMode
     if (bte_target_mode == 0 /* BTE_MODE_SERIAL_APP */) {
-        LogMsg(trace_set_mask, fmt_str);
+        LogMsg(traceSetMask, fmtStr);
     }
 #undef bte_target_mode
 }
