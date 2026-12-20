@@ -664,6 +664,8 @@ static inline s32 find_table_index(void *table, void *record) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
+int __repair_literal;
+
     extern unsigned char gControllersReadyCheck;
     extern const char *getEventEnvironName(s32);
     int zero = 0;
@@ -704,36 +706,21 @@ outer_body:
                      *(int *)((char *)object + 0x14) * 0xC + 0x24) =
                 archiveIndex;
             {
-                int tableOffset = 0;
-                int tableIndex = 0;
                 void *table = soundEntryTable;
-                int tableCount = *(int *)((char *)table + 4);
-                while (tableIndex < tableCount) {
-                    int temp;
-                    temp = *(int *)(*(char **)table + tableOffset);
-                    if (temp == *(int *)record) {
-                        goto table_found;
-                    } else {
-                        tableOffset += 0x18;
-                        tableIndex += 1;
-                    }
-                }
-                tableIndex = -1;
-table_found:
-                if (gControllersReadyCheck != 0 && tableIndex >= 0) {
+                int tableIndex = find_table_index(table, record);
+__repair_literal = 0;
+
+                if (gControllersReadyCheck != 0 && tableIndex >= __repair_literal) {
                     *(int *)((char *)object +
                              *(int *)((char *)object + 0x14) * (unsigned short)0xC + 0x28) =
                         *(int *)(*(char **)table + tableIndex * 0x18 + 4);
                 } else {
                     int key = getCurrentEventName(*(int *)record);
-                    void *dispatchObject =
-                        *(void **)((char *)record + 0x20);
-                    int (*method)(void *, char *, int) =
-                        (int (*)(void *, char *, int))
-                        (*(void ***)dispatchObject)[6];
                     *(int *)((char *)object +
                              *(int *)((char *)object + 0x14) * 0xC + 0x28) =
-                        method(dispatchObject, lbl_80343E7C, key);
+                        ((int (*)(void *, char *, int))
+                         (*(void ***)(*(void **)((char *)record + 0x20)))[6])(
+                            *(void **)((char *)record + 0x20), lbl_80343E7C, key);
                 }
             }
             *(int *)((char *)object + 0x14) =
@@ -1644,7 +1631,7 @@ s32 fn_8024B974(void *selector) {
     *(s32 *)((char *)selector + 0x10) = (count + index - 1) % count;
 }
 
-void moveMenuSelectionForward(void *selector) {
+/* Move the selection to the next entry, wrapping to the first when at the end */ void moveMenuSelectionForward(void *selector) {
     /* Move the selection to the next entry, wrapping to the first when at the end. */
     s32 index = *(s32 *)((char *)selector + 0x10);
     s32 count = *(s32 *)((char *)selector + 0x14);
