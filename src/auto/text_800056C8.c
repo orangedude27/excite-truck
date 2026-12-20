@@ -1915,7 +1915,7 @@ u32 fn_80007974(void) { return 1; }
 u8 fn_8000797C(void *object) { return *((u8 *)object + 0x14); }
 
 extern u8 lbl_802FB6C0[];
-/* Return the "ClosureOverlay" name string that identifies this overlay type. */
+/* Virtual method of the ClosureOverlay UI class: returns its class-name string, "ClosureOverlay". */
 void *getOverlayClassName(void) {
     #define s_overlayName lbl_802FB6C0
     return s_overlayName;
