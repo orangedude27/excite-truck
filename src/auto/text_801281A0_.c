@@ -238,9 +238,9 @@ void fn_801284F0(void *label, void *size) {
     MemAllocRing(label, size, 3);
 }
 
-/* Debug allocator wrapper: allocate a size-byte heap block through the "new[]" source (id 0), tagged with name. */
-void operatorNewArray(void *size, void *name) {
-    MemAllocRing(name, size, 0);
+/* Debug allocator wrapper: allocate a size-byte block through the "new[]" source (id 0), tagged with name. */
+void operatorNewArray(s32 size, void *name) {
+    MemAllocRing(name, (void *)size, 0);
 }
 
 #pragma opt_propagation off
