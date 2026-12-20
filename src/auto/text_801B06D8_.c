@@ -2050,7 +2050,7 @@ void* getDeitySlotCount(void) {
 #undef sDeitySlotBase
 }
 
-s32 getDeitySlotForRank(s32 rankIndex) {
+/* Returns the deity (AI truck) slot index stored at the given 0-based rank in the rank-sorted order table; callers pass rank - 1. */ s32 getDeitySlotForRank(s32 rankIndex) {
     /* Return the deity (AI truck) slot index stored at the given 0-based rank
        in the rank-sorted order table; callers pass rank - 1. */
 #define deitySlotOrderTable sDeitySlotOrderTable
