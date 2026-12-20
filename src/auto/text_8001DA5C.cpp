@@ -308,7 +308,7 @@ extern "C" void setUiText(void *, const char *, ...);
 extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" s32 getGradeRank(s32);
-extern "C" s32 fn_80160A90(void);
+extern "C" s32 getRankStatValue(void);
 extern "C" s32 getRecordEntryCount(s32);
 extern "C" s32 fn_80204CF0(void);
 extern "C" void Abend_Log(const char *, ...);
@@ -392,7 +392,7 @@ extern "C" u32 lbl_80558D00;
             if (((u32)(shifted - cleared) >> 31) == 0) { /* status is 0 or 1 */
                 layout->getPane(strings + 0x1DC /* "score_slash" */);
                 ((void (*)(void))drawEntryText)();
-                formatGroupedInt(denomText, 0x14, fn_80160A90());
+                formatGroupedInt(denomText, 0x14, getRankStatValue());
                 setUiText(layout, strings + 0x1E8 /* "score_denominator" */,
                              lbl_80558D08 /* "%s" */, denomText);
             }

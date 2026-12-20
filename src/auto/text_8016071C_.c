@@ -211,7 +211,7 @@ int getStatHandlerRank(void) {
    resolves the active rank (an override from getRankOverride, else the default
    rank) and passes it to the rank-value lookup getStatTableValue. The alarm itself
    is unused. */
-void fn_80160A90(void *alarm) {
+void getRankStatValue(void *alarm) {
     getStatTableValue(getActiveRank(alarm));
 }
 

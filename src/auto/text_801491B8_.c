@@ -4545,7 +4545,7 @@ u32 fn_80153CF8(void) {
 extern void *getGameStateSub(void);
 extern void drawCountdownTimer(void);
 extern void notifyScoreOverlayUpdate(s32, s32);
-extern s32 fn_80160A90(void);
+extern s32 getRankStatValue(void);
 extern f32 measureStyledTextWidth(void *, void *);
 extern void hudPrintFormatted(void *, s32, void *, ...);
 extern void interpolateHudEntry(void *, s32, s32, f32);
@@ -4617,7 +4617,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
-            formatGroupedInt(buf80, 0x14, fn_80160A90());
+            formatGroupedInt(buf80, 0x14, getRankStatValue());
             *(s32 *)(buf60 + 0) = *(s32 *)r30;
             *(s32 *)(buf60 + 4) = *(s32 *)(r30 + 4);
             *(s32 *)(buf60 + 8) = *(s32 *)(r30 + 8);
