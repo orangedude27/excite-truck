@@ -64,7 +64,7 @@ extern int *getWeatherState(void);
 extern int isBootOption400Set(void);
 extern void addFloatSliderRow(int, int, float, float, float);
 extern int isDifficultySettingOn(void *);
-extern char lbl_80434990[];
+extern char sSharedDefaultVector[];
 extern float lbl_80561CDC;
 extern float lbl_80561DE0;
 extern float sWaveAmplitudeZ;
@@ -3018,13 +3018,13 @@ f32 fn_8018AE54(void) {
     return F_0;
 }
 
-/* Returns the shared vector at lbl_80434990, marking the one-time init flag
+/* Returns the shared vector at sSharedDefaultVector, marking the one-time init flag
  * lbl_8055E4F8 on first use. */
 char *getSharedDefaultVector(void) {
     if (lbl_8055E4F8 == 0) {
         lbl_8055E4F8 = 1;
     }
-    return lbl_80434990;
+    return sSharedDefaultVector;
 }
 
 /* Return an LFO scale factor based on the sine table state and object thresholds. */
