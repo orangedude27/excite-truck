@@ -3215,12 +3215,12 @@ void *fn_802D3134(void) {
     return gxGetBumpMapTexObjImpl();
 }
 
-extern void *lbl_8055FD58;
+extern void *gGXState;
 void* gxGetSceneTexObj(void) {
-    /* Return the GXTexObj at +0x24 of the global GX state block in lbl_8055FD58;
+    /* Return the GXTexObj at +0x24 of the global GX state block in gGXState;
        the caller loads it as the indirect texture (GXLoadTexObj, map 7). */
     struct { char pad[0x24]; char texObj; } *state;
-    state = lbl_8055FD58;
+    state = gGXState;
     return &state->texObj;
 }
 
