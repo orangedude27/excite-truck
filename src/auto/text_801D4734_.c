@@ -4322,7 +4322,8 @@ copied:
 }
 #pragma cplusplus reset
 
-/* Returns the "Trigger_ASE" name string that identifies trigger action-sequence events. */
+/* Return the Trigger_ASE name table: the class name "Trigger_ASE" followed by
+   its parameter names (lightning, ...). */
 char *getTriggerASENameTable(void) {
     return kTriggerASENameTable;
 }
