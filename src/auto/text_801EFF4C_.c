@@ -884,7 +884,7 @@ void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float sca
 }
 
 /* Draw a detached wheel with its nearest (lod0) model, unless state 3 hides the wheel. */
-void drawDetachedWheel(WheelInstance *wheel) {
+/* Draws a detached wheel with its nearest (lod0) model, unless draw state 3 hides the wheel. */ void drawDetachedWheel(WheelInstance *wheel) {
     if (wheel->state != 3)
         drawWheelInstance(wheel, 0, wheel->spinAngle);
 }
