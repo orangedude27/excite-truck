@@ -1555,7 +1555,7 @@ extern "C" void *LoadGroup__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hb
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" const char lbl_80325698[];
-extern "C" void *fn_800FDE60(void);
+extern "C" void *TaskManager_GetInstance(void);
 extern "C" u32 fn_800FE0DC(void *manager);
 extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
@@ -1565,7 +1565,7 @@ extern "C" const char lbl_80324E88[];
 
 #pragma pop
 
-extern "C" void *fn_800FDE60(void);
+extern "C" void *TaskManager_GetInstance(void);
 extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
 extern "C" u32 fn_800FE0DC(void *manager);

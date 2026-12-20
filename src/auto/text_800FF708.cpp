@@ -11,7 +11,7 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, u8);
 
 /* forward decls for helpers defined further down in this file */
 extern "C" s32 fn_80128668(void *);
-extern "C" void *fn_800FDE60(void);
+extern "C" void *TaskManager_GetInstance(void);
 extern "C" void TaskManager_Execute(void *taskManager);
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(void *, s32);
 extern u8 lbl_8055DE80;
@@ -148,7 +148,7 @@ struct Task {
 
 /* snd_TaskManager.cpp: three priority queues of tasks and the frame heap a
    running task allocates from, drained one task at a time by the sound
-   thread.  fn_800FDE60() builds the one instance of it. */
+   thread.  TaskManager_GetInstance() builds the one instance of it. */
 struct TaskManager {
     enum TaskPriority {
         TaskPriorityLow = 0,  /* drained last */

@@ -11,7 +11,7 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, u8);
 
 /* forward decls for helpers defined further down in this file */
 extern "C" s32 fn_80128668(void *);
-extern "C" void *fn_800FDE60(void);
+extern "C" void *TaskManager_GetInstance(void);
 extern "C" void TaskManager_Execute(void *taskManager);
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(void *, s32);
 extern u8 lbl_8055DE80;
@@ -114,7 +114,7 @@ extern u8 lbl_804190A0[];
 #pragma pop
 extern u8 lbl_8055DE78;
 #pragma dont_inline on
-extern "C" void *fn_800FDE60(void) {
+extern "C" void *TaskManager_GetInstance(void) {
     extern u8 lbl_80326E08[];
     extern u8 lbl_80326E20[];
     struct Manager {
@@ -255,7 +255,7 @@ struct Task {
 
 /* snd_TaskManager.cpp: three priority queues of tasks and the frame heap a
    running task allocates from, drained one task at a time by the sound
-   thread.  fn_800FDE60() builds the one instance of it. */
+   thread.  TaskManager_GetInstance() builds the one instance of it. */
 struct TaskManager {
     enum TaskPriority {
         TaskPriorityLow = 0,  /* drained last */
@@ -310,7 +310,7 @@ extern "C" void TaskManager_Execute(void *taskManager) {
        queues -- run tasks one at a time with ExecuteSingle() until every
        priority queue is empty.  The sound thread calls this when it is woken
        with the "work" message (fn_800FE814); the manager itself is the single
-       instance fn_800FDE60() builds. */
+       instance TaskManager_GetInstance() builds. */
     do {
     } while (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(taskManager) != 0);
 }
@@ -519,7 +519,7 @@ extern "C" s32 fn_800FE814(s32 taskThread) {
         OSReceiveMessage((OSMessageQueue *)(taskThread + 0x2320), (OSMessage *)&message, 1);
         if (message == 1) {
             /* run every task queued so far */
-            TaskManager_Execute(fn_800FDE60());
+            TaskManager_Execute(TaskManager_GetInstance());
             continue;
         }
         if (message != 2) {

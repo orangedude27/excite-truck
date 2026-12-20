@@ -1690,7 +1690,7 @@ extern "C" void InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv_800F6F18(
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" const char lbl_80325698[];
-extern "C" void *fn_800FDE60(void);
+extern "C" void *TaskManager_GetInstance(void);
 extern "C" u32 fn_800FE0DC(void *manager);
 extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
@@ -1726,11 +1726,11 @@ extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     }
     value = *(s32 *)((u8 *)arg3 + 4);
     if (value == 0) return 1;
-    manager = fn_800FDE60();
+    manager = TaskManager_GetInstance();
     if (fn_800FE0DC(manager) >= 0x30) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)panicBase, 0x5A5, (const char *)(panicBase + 0x528));
     }
-    task = Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(fn_800FDE60());
+    task = Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(TaskManager_GetInstance());
     if (task == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)panicBase, 0x5A7, (const char *)(panicBase + 0x590));
     }
@@ -1746,14 +1746,14 @@ extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
         *(s32 *)((u8 *)task + 0x24) = arg1;
         *(s32 *)((u8 *)task + 0x28) = arg2;
         *(void **)((u8 *)task + 0x2C) = (u8 *)arg0 + 8;
-        AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(fn_800FDE60(), task, 1);
+        AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(TaskManager_GetInstance(), task, 1);
     }
     fn_800FE804(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
     return 3;
 }
 #pragma pop
 
-extern "C" void *fn_800FDE60(void);
+extern "C" void *TaskManager_GetInstance(void);
 extern "C" void *Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *manager);
 extern "C" void AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(void *manager, void *task, s32 priority);
 extern "C" u32 fn_800FE0DC(void *manager);
@@ -1784,7 +1784,7 @@ extern "C" void Cancel__Q46nw4hbm3snd6detail18SoundArchiveLoaderFv(void *);
 extern "C" void fn_800F7110(void *self, unsigned long taskId) {
     /* Cancel a pending sound task by id through the global sound TaskManager. */
     unsigned long id = taskId;
-    void *taskManager = ((void * (*)(void))fn_800FDE60)();
+    void *taskManager = ((void * (*)(void))TaskManager_GetInstance)();
     ((void (*)(void *, unsigned long))CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl)(taskManager, id);
 }
 
@@ -1902,7 +1902,7 @@ extern "C" s32 fn_800F73E4(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   {
     return 1;
   }
-  task = Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(fn_800FDE60());
+  task = Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(TaskManager_GetInstance());
   if (task == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(base, 0x64C, base + 0x590);
@@ -1914,7 +1914,7 @@ extern "C" s32 fn_800F73E4(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     Panic__Q26nw4hbm2dbFPCciPCce(*new_var, 0x2AC, (*new_var) + 0x288);
   }
   fileInfo = *((void **) (((u8 *) reader) + 0x10));
-  if (fn_800FE0DC(fn_800FDE60()) < 0x28)
+  if (fn_800FE0DC(TaskManager_GetInstance()) < 0x28)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(base, 0x650, base + 0x5B8);
   }
@@ -1934,7 +1934,7 @@ extern "C" s32 fn_800F73E4(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
     *((void **) (((u8 *) task) + 0x24)) = ((u8 *) self) + 8;
   }
-  AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(fn_800FDE60(), task, 1);
+  AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(TaskManager_GetInstance(), task, 1);
   fn_800FE804(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
   return 3;
 }
@@ -1954,10 +1954,10 @@ extern "C" s32 fn_800F7528(void *self, void *arg1, unsigned long arg2, long arg3
     if (*(void **)((u8 *)reader + 0x10) == 0)
         ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(base + 0, 0x2AC, base + 0x288);
     fileInfo = *(void **)((u8 *)reader + 0x10);
-    void *task = Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(fn_800FDE60());
+    void *task = Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(TaskManager_GetInstance());
     if (task == 0)
         ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(base + 0, 0x67B, base + 0x590);
-    if (fn_800FE0DC(fn_800FDE60()) < 0x40)
+    if (fn_800FE0DC(TaskManager_GetInstance()) < 0x40)
         ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(base + 0, 0x67D, base + 0x628);
     if (task != 0) {
         task = __ct__Q46nw4hbm3snd18SoundArchivePlayer16StrmDataLoadTaskFPvUlliUllbRQ56nw4hbm3snd6detail10StrmPlayer11LoadCommandRCQ36nw4hbm3snd12SoundArchiveUlUlR7OSMutex(
@@ -1965,7 +1965,7 @@ extern "C" s32 fn_800F7528(void *self, void *arg1, unsigned long arg2, long arg3
             arg8, *(const __StrmSoundArchiveRef *)fileInfo,
             arg10, arg9, *(__StrmMutexRef *)((u8 *)self + 8));
     }
-    AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(fn_800FDE60(), task, 2);
+    AppendTask__Q46nw4hbm3snd6detail11TaskManagerFPQ46nw4hbm3snd6detail4TaskQ56nw4hbm3snd6detail11TaskManager12TaskPriority(TaskManager_GetInstance(), task, 2);
     fn_800FE804(GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv());
     return 3;
 }
@@ -1975,7 +1975,7 @@ extern "C" s32 fn_800F7528(void *self, void *arg1, unsigned long arg2, long arg3
 /* Cancel the nw4hbm sound task with the given id via the shared TaskManager. */
 extern "C" void fn_800F768C(void *self, unsigned long taskId) {
     unsigned long savedTaskId = taskId;
-    void *taskManager = ((void *(*)(void))fn_800FDE60)();
+    void *taskManager = ((void *(*)(void))TaskManager_GetInstance)();
     ((void (*)(void *, unsigned long))CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl)(taskManager, savedTaskId);
 }
 
