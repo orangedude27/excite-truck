@@ -1463,7 +1463,7 @@ extern float fabsf(float);
 }
 
 /* Returns nonzero when the id stored at entryId matches id. */
-int idMatchesEntry(int *entryId, int id) {
+/* Return nonzero when the id stored at entryId matches id. */ int idMatchesEntry(int *entryId, int id) {
     return *entryId == id;
 }
 
