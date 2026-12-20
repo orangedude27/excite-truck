@@ -363,7 +363,7 @@ extern s32 parseObjectPropertyInt();
 /* Store the index parsed from the "object" property (parseObjectPropertyInt) into the
    current object index gDebugEntryIndex, later used to pick an entry from the
    parsed object list. */
-void selectDebugEntryFromText(void) {
+/* Parse the "object:"-tagged index from the text line in r3 and store it as the selected debug-entry index (gDebugEntryIndex). */ void selectDebugEntryFromText(void) {
     gDebugEntryIndex = (void*)parseObjectPropertyInt();
 }
 
