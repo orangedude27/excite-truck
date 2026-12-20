@@ -1017,7 +1017,7 @@ extern "C" void callPhysicsListenerSlot2(void* listener) {
     ((Dummy*)obj)->f3();
 }
 #pragma cplusplus on
-extern "C" void shutdownPhysicsListener(int* obj) {
+/* Call one physics listener's 5th virtual method (vtable +0x18); shutdownPhysicsListeners runs it on every registered listener via forEachPhysicsListener. */ extern "C" void shutdownPhysicsListener(int* listener) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -1028,7 +1028,7 @@ extern "C" void shutdownPhysicsListener(int* obj) {
     /* Physics-listener fan-out invoker: call the listener's 5th virtual method
      * (vtable +0x18). shutdownPhysicsListeners passes this to forEachPhysicsListener to run that slot
      * on every registered listener. */
-    ((Dummy*)obj)->f4();
+    ((Dummy*)listener)->f4();
 }
 #pragma cplusplus off
 extern s32 physicsListenerCount;
