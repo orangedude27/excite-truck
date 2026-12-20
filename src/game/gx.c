@@ -3473,8 +3473,8 @@ extern float lbl_80564F88;
     return firstFree;
 }
 #pragma processor gekko
-/* Free a GX effect/light pool entry by clearing its in-use flag at offset 0xC
-   (entries are allocated by ZQueryPool_Allocate). Flag 0xC is the entry's busy marker. */
+/* Free a GX effect/light pool entry: clear its in-use flag at offset 0xC
+   (entries come from ZQueryPool_Allocate; flag 0xC is the busy marker). */
 void ZQueryPool_Free(void *effect) { ((unsigned char *)effect)[0xC] = 0; }
 
 extern float lbl_80564F88, lbl_80564F8C, lbl_80564FB8, lbl_80564FBC, lbl_80564FE8, lbl_80564FEC;
