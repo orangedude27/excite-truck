@@ -1883,7 +1883,7 @@ extern void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr);
 
 extern u8 *lbl_80559010;
 
-void postBtaDmDisableEvent(void) {
+/* Report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback at btaDmControlBlock+0x50. */ void postBtaDmDisableEvent(void) {
     /* Report BTA_DM_DISABLE_EVT (event 1, no data) to the BTA DM callback held
      * at +0x50; used when a disable event arrives while BTA is already disabled. */
     ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
