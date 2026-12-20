@@ -2385,10 +2385,8 @@ extern void enableNearestIndexDebugMenu(void);
 /* "Park" debug-menu callback (id 0x18): select interlude mode 0 (Park) and reopen
  * the AI-think interlude's text field/menu. */
 void selectParkInterludeMode(void) {
-    #define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeMode = 0;
-    enterDebugMenuMode();
-    #undef enterDebugMenuMode
+    enableNearestIndexDebugMenu();
 }
 
 // Debug-menu item (id 0x17) of the AI-think interlude submenu: select mode 2, mark the text field in use, and reset the menu action to idle.
