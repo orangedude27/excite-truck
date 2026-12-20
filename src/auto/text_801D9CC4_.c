@@ -70,14 +70,15 @@ void releaseResourceThunk(void) {
     releaseResource();
 }
 
-void initPathCursor(void *player) {
-    /* Initialize a path-follower object: clear its three header words and set its current time (+0xC) to the default 0.0. */
-    volatile int *header = (volatile int *)player;
+void initPathCursor(void* cursor) {
+    /* Initialize a path-follower cursor: clear its three header words (padding,
+     * curve pointer at +4, segment index at +8) and set its current time (+0xC) to 0.0. */
+    volatile int *header = (volatile int *)cursor;
     float initialTime = lbl_80562B38;
     header[0] = 0;
     header[1] = 0;
     header[2] = 0;
-    *(volatile float *)((char *)player + 0xC) = initialTime;
+    *(volatile float *)((char *)cursor + 0xC) = initialTime;
 }
 
 extern int fn_80128668(void);
