@@ -213,7 +213,7 @@ void pushUIContext(void *context) {
 }
 #pragma dont_inline reset
 
-/* Pop the top UI context off the stack: release the tail node of the
+/* Pop the top UI context off the stack by releasing the tail node of the
    global UI-context list. */
 void popUIContext(void) {
     removeTailNode(((s32 *)sUIContextList)[1]);
