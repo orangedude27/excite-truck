@@ -102,7 +102,7 @@ void fn_8001D8B4(int *arg0, void *arg1, int arg2) {
     return -1;
 }
 
-int getArrayElement(int *values, int index) {
+/* Return the element at `index` of the int array `values`. */ int getArrayElement(int *values, int index) {
     /* Return the element at index of an int array (e.g. the 5-entry effect data block). */
     return values[index];
 }
