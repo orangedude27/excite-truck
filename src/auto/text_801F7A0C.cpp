@@ -275,7 +275,7 @@ extern u8 sObjectPropertiesName[];
 extern u8 lbl_8033B210[];
 extern u8 lbl_8033B024[];
 extern u32 placedObjectCreators[8];
-__declspec(section ".sdata") extern u8 lbl_8055B2CC[];
+__declspec(section ".sdata") extern u8 sKeyType[];
 __declspec(section ".sdata") extern u8 lbl_8055B2D4[];
 __declspec(section ".sdata") extern u8 lbl_8055B2DC[];
 extern s32 sObjectNameStr;
@@ -737,7 +737,7 @@ extern "C" const f32 gZero;
 }
 
 /* Keys createPlacedObject reads out of the parameter node (the game's object/parameter files). */
-#define OBJ_KEY_TYPE        ((const char *)lbl_8055B2CC)  /* "type": composite / animation / sound */
+#define OBJ_KEY_TYPE        ((const char *)sKeyType)  /* "type": composite / animation / sound */
 #define OBJ_KEY_MODEL       lbl_8055B2A8                  /* "model" */
 #define OBJ_KEY_NAME        ((const char *)lbl_8055B2DC)  /* "name" */
 #define OBJ_KEY_SHADOW      ((const char *)lbl_8055B2D4)  /* "shadow" */
@@ -1042,8 +1042,8 @@ extern "C" void *createSoundDI(void) {
 
 extern u32 allowedObstacleTypes[];
 extern "C" u32 placedObjectCreators[8];
-extern u8 lbl_8055B2CC[];
-__declspec(section ".sdata") extern u8 lbl_8055B2CC[];
+extern u8 sKeyType[];
+__declspec(section ".sdata") extern u8 sKeyType[];
 extern "C" int isAllowedObstacleType(void *node) {
     /* Return 1 if the node's "type" string is one of the allowed obstacle
      * types ("floater", "gfx"), otherwise 0. */
@@ -1085,7 +1085,7 @@ extern "C" s32 initObstacleShapeRecord(void *arg0, void *arg1) {
     allowedTypes[0] = *source++;
     allowedTypes[1] = *source++;
     allowedTypes[2] = *source;
-    typeName = mgr->get((const char *)lbl_8055B2CC);
+    typeName = mgr->get((const char *)sKeyType);
     int found;
     u32 *candidate = allowedTypes;
     while (*candidate != 0) {
@@ -1122,7 +1122,7 @@ typeChecked:
     *(s32 *)(dest + 0x48) = initial;
     *(f32 *)(dest + 0x4C) = mgr->getFD(base + 0x184, 1.0f);
     FAANames2 names = *(FAANames2 *)lbl_802F9B40;
-    name = (char *)mgr->get((const char *)lbl_8055B2CC);
+    name = (char *)mgr->get((const char *)sKeyType);
     p = (char **)names.w;
     idx = 0;
     while (stricmp(*p, name) != 0) {
@@ -2547,7 +2547,7 @@ extern "C" u8 lbl_8033B384[];
     char *typeName;
     char **entry;
     FAANames2 typeNames = *(FAANames2 *)lbl_802F9B40;
-    typeName = (char *)((FAAMgr *)mgr)->get((const char *)lbl_8055B2CC);
+    typeName = (char *)((FAAMgr *)mgr)->get((const char *)sKeyType);
     entry = (char **)typeNames.w;
     typeIndex = 0;
     while (stricmp(*entry, typeName) != 0) {
