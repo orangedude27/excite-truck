@@ -1848,9 +1848,9 @@ void advancePoolDrones(void* table, void* pool, float dt) {
 #pragma dont_inline reset
 extern "C" void* s_dronePoolTable;
 /* Install the global object-pool table and zero its registered-pool count at +0x4C0. */
-void installDronePoolTable(void* poolTable) {
-    s_dronePoolTable = poolTable;
-    *(int*)((char*)poolTable + 0x4C0) = 0;
+/* Install the global object-pool table and zero its registered-pool count at +0x4C0. */ void installDronePoolTable(void* objectPoolTable) {
+    s_dronePoolTable = objectPoolTable;
+    *(int*)((char*)objectPoolTable + 0x4C0) = 0;
 }
 
 /* Clear the global drone pool table pointer; when shouldFree > 0 also free the pool object through the ring heap. */ extern "C" void* clearDronePoolTable(void* pool, int shouldFree) {
