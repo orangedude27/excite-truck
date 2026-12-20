@@ -171,7 +171,8 @@ void fn_801E797C(void) { setSoundGroupCount(0); }
 }
 #pragma pop
 
-/* Begin a race scene: clear the "scene owned elsewhere" flag gSceneOwnedElsewhere (sceneOwnedElsewhere) so beginWorldCommon (WorldBeginCommon) sets up the world normally. */
+/* Begin a race scene: take ownership of the scene (clearing gSceneOwnedElsewhere so
+   beginWorldCommon frees it when the race ends) and set the world up. */
 void beginRaceScene(long sceneData) {
     gSceneOwnedElsewhere = 0;
     beginWorldCommon(sceneData);
