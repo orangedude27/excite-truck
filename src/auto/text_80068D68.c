@@ -10263,7 +10263,7 @@ done:
 }
 
 /* Returns btm_cb.inq_active: the bitmask of inquiry types currently running. */
-u8 fn_8007B340(void) {
+u8 getBtmInqActive(void) {
     #define btm_cb_inq_active (btmControlBlock[0x1848])
     return btm_cb_inq_active;
     #undef btm_cb_inq_active
@@ -12107,7 +12107,7 @@ void bta_dm_search_start(void *p_msg) {
 /* Cancel an active device search: stop inquiry (and notify cancel) or, if not inquiring, cancel remote name lookup when discovery is idle. */
 void bta_dm_search_cancel(void) {
     BTM_ClearInqDb(0);
-    if (((u16 (*)(void))fn_8007B340)() != 0) {
+    if (((u16 (*)(void))getBtmInqActive)() != 0) {
         BTM_CancelInquiry();
         ((void (*)(s32, s32))*(u32 *)sBtaDmSearch)(4, 0);
         {
