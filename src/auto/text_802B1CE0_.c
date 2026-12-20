@@ -207,10 +207,10 @@ void *destroyMaterialPoolElement(void *object, int shouldDelete) {
 
 /* Zero the three 32-bit fields of a pool node; used as the element initializer
  * callback passed to constructNewArray (paired with the destroyMaterialPoolElement destructor). */
-void clearMaterialPoolElement(void *node) {
-    ((int *)node)[0] = 0;
-    ((int *)node)[2] = 0;
-    ((int *)node)[1] = 0;
+/* Zeroes the three 32-bit fields of a material pool node; element initializer for constructNewArray. */ void clearMaterialPoolElement(void *element) {
+    ((int *)element)[0] = 0;
+    ((int *)element)[2] = 0;
+    ((int *)element)[1] = 0;
 }
 
 #pragma push
