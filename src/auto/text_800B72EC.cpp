@@ -10142,7 +10142,7 @@ extern "C" void drawHomeButtonOverlay(void) {
 
 /* Return the Home Button manager's result at +0xAC when its state (+0x10)
  * is 0x12, otherwise -1. */
-extern "C" s32 fn_800C673C(void) {
+extern "C" s32 HomeButton_getResult(void) {
     if (*(s32*)((u8*)gHomeButton + 0x10) != 0x12) {
         return -1;
     }

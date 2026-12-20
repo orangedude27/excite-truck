@@ -236,7 +236,7 @@ extern char gStatusNormal;
 extern void WPADControlMotor(s32, s32);
 extern void fn_800C65C4(void);
 extern s32 updateHomeButtonManager(void *);
-extern s32 fn_800C673C(void);
+extern s32 HomeButton_getResult(void);
 extern s32 fn_800C6768(void);
 extern void fn_800C675C(void);
 extern void HBMBase_setupMemorySoundArchive(s32, s32, s32);
@@ -295,9 +295,9 @@ void HomeMenu_processRequest(void) {
         RjoyUpdateMotorEnabled();
         spuSpeakerApplyConfiguredVolumes();
         Abend_Log(menuStrings + 0x1A4);
-        Abend_Log(menuStrings + 0x1C0, fn_800C673C());
+        Abend_Log(menuStrings + 0x1C0, HomeButton_getResult());
         Abend_Log(menuStrings + 0x1D0, fn_800C6768());
-        switch (fn_800C673C()) {
+        switch (HomeButton_getResult()) {
         case 1:
             Abend_Log(menuStrings + 0x1E0);
             KERNEL_Reset(1);
