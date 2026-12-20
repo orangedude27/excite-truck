@@ -204,7 +204,7 @@ void fn_802B0874(void) {
 }
 #pragma pop
 /* Reset the global block pool's used-count to 0, freeing all currently allocated blocks at once. */
-void resetBlockPoolUsedCount(void) {
+/* Reset the global block pool's used-count to 0, freeing all currently allocated blocks at once. */ void resetBlockPoolUsedCount(void) {
     typedef struct {
         void *bufferBase;
         void *entries;
