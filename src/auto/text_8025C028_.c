@@ -36,7 +36,7 @@ extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
-   into the saved selection uiMenuIndexSave, so the companion action fn_8025C04C
+   into the saved selection uiMenuIndexSave, so the companion action applyUiMenuIndex
    can later restore it via setActiveWindowMenuIndex. */
 void storeUiMenuIndex(void) {
     uiMenuIndexSave = getActiveWindowMenuIndex();
@@ -44,7 +44,7 @@ void storeUiMenuIndex(void) {
 
 /* Menu action: restore the previously saved menu selection from uiMenuIndexSave
    back into the active window via setActiveWindowMenuIndex (the inverse of storeUiMenuIndex). */
-void fn_8025C04C(void) {
+void applyUiMenuIndex(void) {
     setActiveWindowMenuIndex(uiMenuIndexSave);
 }
 
@@ -117,7 +117,7 @@ void fn_8025C054(void)
   void *temp2;
   menu.entries[0].type = 8;
   menu.entries[0].label = &sEmptyLabel;
-  temp2 = (void *) fn_8025C04C;
+  temp2 = (void *) applyUiMenuIndex;
   temp = temp2;
   menu.entries[0].value = temp;
   menu.entries[0].flags = 0;
