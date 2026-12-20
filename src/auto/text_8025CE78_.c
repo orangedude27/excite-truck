@@ -586,7 +586,7 @@ extern void initRecordValue(void *, void *, void *, int, int);
 extern int statValueIsSet(void *);
 extern int recordSortsBefore(void *, void *);
 extern void formatRecordEntry(void *, void *, int);
-extern void fn_8001BD54(void *, void *);
+extern void decodeRecordEntryRef(void *, void *);
 extern char *getEventDisplayName(void *);
 extern char *boundedSprintf(char *, int, const char *, ...);
 extern int stricmp(const char *, const char *);
@@ -659,7 +659,7 @@ copy2:      *dst++=*src++; } while(dst[-1]);
         value=(*(Source **)(entry+0x20))->get(lbl_803456A4);
         *(char **)(obj+0x1c)=value;
         boundedSprintf(obj+0x20,0x3e8,&lbl_8055C3F8,*(char **)(obj+0x18),value+1);
-        fn_8001BD54(&result,selected);
+        decodeRecordEntryRef(&result,selected);
         record=result;
         category=record.category;
         obj[0x438]=*(char *)&record.flags;
@@ -732,4 +732,4 @@ check:
         goto loop;
 }
 #pragma pop
-extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *getVehicleByIndex(int); extern int getStatTypeName(void *); extern void initRecordValue(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int recordSortsBefore(void *, void *); extern void formatRecordEntry(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];
+extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *getVehicleByIndex(int); extern int getStatTypeName(void *); extern void initRecordValue(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int recordSortsBefore(void *, void *); extern void formatRecordEntry(void *, void *, int); extern void decodeRecordEntryRef(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];

@@ -12,7 +12,7 @@ extern int recordSortsBefore(void *, void *);
 extern int statValueIsSet(void *);
 extern void formatRecordEntry(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
-extern void fn_8001BD54(void *, void *);
+extern void decodeRecordEntryRef(void *, void *);
 extern void *getVehicleByIndex(int);
 extern int stricmp(const char *, const char *);
 /* One line of a debug menu passed to runDescriptorUiFlow: label, kind (2 int, 3 string, 5 object,
@@ -371,7 +371,7 @@ extern "C" int nextTimesScreenEvent(void) {
                     } else if (sel == 2) {
                         chosen = buf2;
                     }
-                    fn_8001BD54(outArr, chosen);
+                    decodeRecordEntryRef(outArr, chosen);
                     tmpArr[0] = outArr[0];
                     tmpArr[1] = outArr[1];
                     tmpArr[2] = outArr[2];
@@ -626,7 +626,7 @@ extern "C" int fn_8025ECBC(void)
           {
             chosen = buf2;
           }
-          fn_8001BD54(outArr, chosen);
+          decodeRecordEntryRef(outArr, chosen);
           tmpArr[0] = outArr[0];
           tmpArr[1] = outArr[1];
           tmpArr[2] = outArr[2];
@@ -833,7 +833,7 @@ extern int recordSortsBefore(void *, void *);
 extern int statValueIsSet(void *);
 extern void formatRecordEntry(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
-extern void fn_8001BD54(void *, void *);
+extern void decodeRecordEntryRef(void *, void *);
 extern void *getVehicleByIndex(int);
 extern int stricmp(const char *, const char *);
 extern "C" void populateTimesScreen(void *arg0)
@@ -1003,7 +1003,7 @@ extern "C" void populateTimesScreen(void *arg0)
             } else if (sel == 2) {
                 chosen = buf2;
             }
-            fn_8001BD54(outArr, chosen);
+            decodeRecordEntryRef(outArr, chosen);
             tmpArr[0] = outArr[0];
             tmpArr[1] = outArr[1];
             tmpArr[2] = outArr[2];
