@@ -259,7 +259,7 @@ void heapNoopHook(void) {
 }
 
 /* Increment the global sound-system counter soundFrameCounter. */
-void tickSoundFrameCounter(void) {
+/* Increment the sound-system frame counter once per frame. */ void tickSoundFrameCounter(void) {
     soundFrameCounter += 1;
 }
 extern u32 lbl_8055DF1C;
