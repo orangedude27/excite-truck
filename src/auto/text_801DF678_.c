@@ -384,7 +384,7 @@ extern "C" void drawArtPanelThroughObject(void *object, int unused, int color, i
 }
 #pragma cplusplus reset
 /* Return the vehicle stored in the car table (gCarTable) at the given slot index. */
-int getCarTableSlot(int index) { return gCarTable[index]; }
+/* Return the vehicle stored in the car table (gCarTable) at the given slot index. */ int getCarTableSlot(int index) { return gCarTable[index]; }
 
 /* One slip/skid instance: how far one vehicle's tyres have been sliding, and
  * the sound zone and screen effect that slip has reached.  resetSlipRecord sets one
