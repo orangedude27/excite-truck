@@ -183,7 +183,7 @@ extern "C" void lerpPackedColor(int, int, float);
 extern "C" void drawArtPanelThroughObject(void *, int, int, int);
 extern "C" void drawArtPanelDefaultColor(void *, int, int);
 extern "C" void fn_801DFE44(int, int);
-extern "C" int fn_801DFF08(int);
+extern "C" int getCarTableSlot(int);
 extern "C" float remapRange(float, float, float, float, float);
 extern "C" void copyDrawRectDescriptor(void *, void *);
 extern "C" void copyDrawDesc(void *, void *);
@@ -246,7 +246,7 @@ extern "C" int fn_801DF93C(int arg0)
   mgr = (char *) gEffectManager;
   base = (char *) lbl_803395D8;
   subject = GetPlayerCarIndex(arg0);
-  if (isNearlyZero(fn_8014AEC8((void *) fn_801DFF08(subject))) != 0)
+  if (isNearlyZero(fn_8014AEC8((void *) getCarTableSlot(subject))) != 0)
   {
     return 0;
   }
@@ -384,7 +384,7 @@ extern "C" void drawArtPanelThroughObject(void *object, int unused, int color, i
 }
 #pragma cplusplus reset
 /* Return the vehicle stored in the car table (gCarTable) at the given slot index. */
-int fn_801DFF08(int index) { return gCarTable[index]; }
+int getCarTableSlot(int index) { return gCarTable[index]; }
 
 /* One slip/skid instance: how far one vehicle's tyres have been sliding, and
  * the sound zone and screen effect that slip has reached.  resetSlipRecord sets one
