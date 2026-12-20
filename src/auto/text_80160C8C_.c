@@ -1118,7 +1118,7 @@ extern "C" s32 isChallengeSubTaskClear(void) {
 #pragma cplusplus on
 /* Return whether the active challenge sub-task reports its challenge over (its
  * finish delay elapsed), via virtual slot 0x24; 0 when no sub-task is active. */
-extern "C" int isSubTaskChallengeOver(void) {
+/* Return whether the active challenge sub-task reports its challenge over (its finish delay elapsed), via virtual slot 0x24; 0 when no sub-task is active. */ extern "C" int isSubTaskChallengeOver(void) {
     struct ChallengeSubTask {
         virtual void v0();
         virtual void v1();
