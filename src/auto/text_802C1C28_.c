@@ -234,8 +234,8 @@ void fn_802C206C(int userData) { addDropModelToTreeClass(userData - 4); }
 }
 
 /* Convert a world X/Y coordinate to a short road-opacity texture pixel index (coord/4 + 128). */
-short coordToRoadTexelIndex(int coord) {
-    return (short)(((coord << 8) / 1024) + 0x80);
+/* Convert a world X/Y coordinate to a short road-opacity texture pixel index ((coord/4)+128). */ short coordToRoadTexelIndex(int worldCoord) {
+    return (short)(((worldCoord << 8) / 1024) + 0x80);
 }
 
 /* Load the road opacity texture, falling back to an alternate texture if the preferred one is unavailable. */
