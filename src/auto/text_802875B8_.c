@@ -459,8 +459,8 @@ extern "C" void resetRaceSubsystems(void) {
 /* Runs the virtual method 3 update pass over both global object collections:
    drawAllChunkSystems walks the main object list, drawEffectSystems handles the effect object
    and the 8-slot table. The forwarded argument is unused by both callees. */
-void drawChunkAndEffectSystems(void* unused) {
-    drawEffectSystems(drawAllChunkSystems(unused));
+/* Draw pass for the scene: run the chunk-system draw pass, then the effect-system draw pass; the forwarded argument is unused by both. */ void drawChunkAndEffectSystems(void* sceneContext) {
+    drawEffectSystems(drawAllChunkSystems(sceneContext));
 }
 
 s32 getTrackCount(void) {
