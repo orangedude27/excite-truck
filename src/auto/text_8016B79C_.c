@@ -1127,7 +1127,7 @@ extern void pushTreeShadowNode(void *);
 extern void *getValueFile(void *);
 extern void *ArtSetGet(void *);
 extern void *createSoundDash(void *, s32, s32, s32);
-extern s32 fn_80204CF0(void);
+extern s32 getDifficultySceneType(void);
 #pragma push
 #pragma optimization_level 4
 /* Construct the ring-set controller: install its vtable, load the obstacle table, gem art and challenge sounds, and initialise its ring/marker/difficulty state. */ void *constructRingSetController(void *controller) {
@@ -1168,7 +1168,7 @@ extern s32 fn_80204CF0(void);
     SetNodeF8(*(void **)((u8 *)controller + 0x5C));
     SetNodeF8(*(void **)((u8 *)controller + 0x60));
     SetNodeF8(*(void **)((u8 *)controller + 0x64));
-    *(s32 *)((u8 *)controller + 0x40) = fn_80204CF0();         /* the difficulty in use */
+    *(s32 *)((u8 *)controller + 0x40) = getDifficultySceneType();         /* the difficulty in use */
     return controller;
 }
 #pragma pop
@@ -2194,7 +2194,7 @@ void fn_8016EA9C(void *arg0)
   }
 
   formatTime(obj->f9E, 0x14, 2, lbl_805619C4);
-  obj->fF0 = fn_80204CF0() + 1;
+  obj->fF0 = getDifficultySceneType() + 1;
   obj->fF4 = addAnimByName(obj->f0C, base + 0x5D4, (s32 *)u.table);
   obj->f14 = createSoundObject(base + 0x5E8, 1);
   obj->f18 = createSoundObject(base + 0x5FC, 1);

@@ -4478,7 +4478,7 @@ extern "C" void resetAnimPlayer(int);
 }
 #pragma pop
 extern "C" void formatTime(void *, s32, s32, f32);
-extern "C" s32 fn_80204CF0(void);
+extern "C" s32 getDifficultySceneType(void);
 extern "C" s32 createSoundObject(void *, s32);
 extern "C" s32 addAnimByName(void *, char *, s32 *);
 extern "C" s32 lbl_802FAA40[3];
@@ -4596,7 +4596,7 @@ void fn_80143DC8(void *arg0) {
     }
 
     formatTime(obj->fB2, 0x14, 2, lbl_805615B4);
-    obj->f104 = fn_80204CF0() + 1;
+    obj->f104 = getDifficultySceneType() + 1;
     obj->f108 = addAnimByName(obj->f0C, base + 0x8F0, (s32 *)table);
     obj->f14 = createSoundObject(base + 0x904, 1);
     obj->f18 = createSoundObject(base + 0x918, 1);

@@ -309,7 +309,7 @@ extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" s32 getGradeRank(s32);
 extern "C" s32 getRankStatValue(void);
 extern "C" s32 getRecordEntryCount(s32);
-extern "C" s32 fn_80204CF0(void);
+extern "C" s32 getDifficultySceneType(void);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" u32 lbl_80558D00;
 #pragma scheduling invalid_target
@@ -344,7 +344,7 @@ extern "C" u32 lbl_80558D00;
         layout = (PaneContainer*)betalytLayout;   // "betalyt.val"
 
     if (layout != 0) {
-        difficulty = fn_80204CF0();
+        difficulty = getDifficultySceneType();
         switch (difficulty) {
         case 0:
             scoreArtIdx = 0;

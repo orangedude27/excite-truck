@@ -481,14 +481,14 @@ extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
 }
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80204BB4(void);
-extern "C" s32 fn_80204CF0(void);
+extern "C" s32 getDifficultySceneType(void);
 extern "C" char lbl_8033AFB8[];
 extern "C" char lbl_8033AFC8[];
 #pragma scheduling invalid_target
 /* Initializes output frame record from the queried source object: if it has an "unfloat_frame64" entry, load the base 3x4 matrix and add the scaled 0x0C/0x10/0x14 offsets into 0x24/0x28/0x2C (scale from config+0x28); set frame+0x38 from the difficulty level (or the current scene type when absent); store the source object at frame+0x34. */ extern "C" void buildFloatFrame(void *config, void *frame, void *source) {
     /* Initializes output record arg1 from queried object arg2:
        if "unfloat_frame64" is present, loads base data via fn_801F7B10 then scales/adds offsets 0x0C/0x10/0x14 into 0x24/0x28/0x2C using scale at arg0+0x28;
-       if "difficulty_level" is present, sets arg1+0x38 from fn_80204BB4() and finishes it, else uses fn_80204CF0();
+       if "difficulty_level" is present, sets arg1+0x38 from fn_80204BB4() and finishes it, else uses getDifficultySceneType();
        stores arg2 at arg1+0x34. */
     struct VTable {
         virtual void slot0();
@@ -510,7 +510,7 @@ extern "C" char lbl_8033AFC8[];
         ((VTable *)source)->finish(lbl_8033AFC8);
         *(s32 *)((u8 *)frame + 0x38) = fn_80204BB4();
     } else {
-        *(s32 *)((u8 *)frame + 0x38) = fn_80204CF0();
+        *(s32 *)((u8 *)frame + 0x38) = getDifficultySceneType();
     }
     *(void **)((u8 *)frame + 0x34) = source;
 }
@@ -1640,7 +1640,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
        types whose difficulty level differs from the current one (+0x2E0) or
        "Star" (+0x318), otherwise register the object. */
     extern void Abend_Log(const char *, ...);
-    extern s32 fn_80204CF0(void);
+    extern s32 getDifficultySceneType(void);
     extern int strcmp(const char *, const char *);
     extern u8 lbl_8055EC42;
     register char *logBase = lbl_8033AF80;
@@ -1655,7 +1655,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
     if (*(u8 *)((u8 *)dynoType + 0x2C) != 0 && (flags & 4) == 0) {
         Abend_Panic(logBase + 0x2A0, dynoType);
     }
-    if (*(s32 *)(params + 0x38) != fn_80204CF0()) {
+    if (*(s32 *)(params + 0x38) != getDifficultySceneType()) {
         Abend_Log(logBase + 0x2E0, dynoName);
     } else if (lbl_8055EC42 != 0 && strcmp(dynoName, (const char *)lbl_8055B37C) == 0) {
         Abend_Log(logBase + 0x318, dynoName);

@@ -1707,7 +1707,7 @@ extern s32 lbl_802F9930[3];
 __declspec(section ".sdata") extern char lbl_8055AB38[];
 extern f32 readFrameTime(void);
 extern s32 isArenaEventSlotInUse(s32);
-extern s32 fn_80204CF0(s32, s32, s32 *);
+extern s32 getDifficultySceneType(s32, s32, s32 *);
 extern void drawUiFrameArtSet();
 extern s32 getStatTypeName(void);
 extern s32 boundedSprintf(char *, s32, const char *, ...);
@@ -1800,7 +1800,7 @@ render_item:
             }
             recordA = ((DataB *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[3])(*(void **)((char *)manager + 0x40), strings + 0x320);
             *(Choices *)choices = *(Choices *)lbl_802F9930;
-            index = fn_80204CF0(choices[1], choices[0], lbl_802F9930);
+            index = getDifficultySceneType(choices[1], choices[0], lbl_802F9930);
             recordB = ((DataB *(*)(void *, s32))(*(void ***)*(void ****)((char *)manager + 0x40))[3])(*(void **)((char *)manager + 0x40), choices[index]);
             recordC = ((DataB *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[3])(*(void **)((char *)manager + 0x40), strings + 0x334);
             if (recordA != 0 && recordB != 0 && recordC != 0) {
@@ -1861,7 +1861,7 @@ void initStatBlockFields(s32 arg0) {
     tmp = operatorNew(8, (void *)(base + 0x348));
     if (tmp != 0) tmp = (void *)((void *(*)(void *, s32))createAnimList)(tmp, 0x10);
     *(void **)((char *)arg0 + 8) = tmp;
-    s31 = ((s32 (*)())fn_80204CF0)();
+    s31 = ((s32 (*)())getDifficultySceneType)();
     memset(dest, 0, sizeof(dest));
     makeDescriptorKind3(&s1, (s32)(base + 0x358), (s32)((char *)arg0 + 0x18));
     dest[0] = s1.field0; dest[1] = s1.field4; dest[2] = s1.field8;

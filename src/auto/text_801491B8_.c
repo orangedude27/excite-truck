@@ -4555,7 +4555,7 @@ extern void *findLapBody0Element(s32, f32);
 extern s32 findLapNumberElement(s32);
 extern void setLapReadout(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
-extern void *fn_80204CF0(void);
+extern void *getDifficultySceneType(void);
 extern f32 lbl_805616E4, lbl_80561694, lbl_8056168C, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
@@ -4636,7 +4636,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         }
     }
     if (x < v3) {
-        r30 = (s32)fn_80204CF0();
+        r30 = (s32)getDifficultySceneType();
         switch (r30) {
         case 0: r30 = 1; break;
         case 1: r30 = 3; break;
@@ -6460,7 +6460,7 @@ void fn_8014F194(void *arg0) {
         var_r9 += 0x14;
         var_ctr_2 -= 1;
     } while (var_ctr_2 != 0);
-    *(s32 *)(p + 0x23C) = (s32)fn_80204CF0() + 1;
+    *(s32 *)(p + 0x23C) = (s32)getDifficultySceneType() + 1;
     *(s32 *)(p + 0x1C) = addAnimByName(*(s32 *)(p + 8), hiScoreTargetStrings + 0xA60, &sp1E0);
     *(s32 *)(p + 0x10) = (s32)createSoundObject(hiScoreTargetStrings + 0xA74, 1);
     *(s32 *)(p + 0x14) = (s32)createSoundObject(hiScoreTargetStrings + 0xA84, 1);
@@ -6515,7 +6515,7 @@ extern "C" void *sBoundKeyFormat;
 extern "C" f32 sLoggedEvalValue;
 extern "C" void getResourceValue(void **, void *, void *);
 extern "C" void clearAndFreeObject(void **, s32);
-extern "C" void *fn_80204CF0(void);
+extern "C" void *getDifficultySceneType(void);
 extern "C" void *fn_80204BB4(void);
 extern "C" f32 queryGroundHeight(f32, f32);
 extern "C" f64 mslSqrt(void);
@@ -6569,7 +6569,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
     if (triggerFile != 0) {
         triggerIdx = 0;
         while ((triggerEntry = ((ValueFile *)triggerFile)->get(triggerIdx)) != 0) {
-            currentType = (s32)fn_80204CF0();
+            currentType = (s32)getDifficultySceneType();
             s32 entryType;
             if (((ValueEntry *)triggerEntry)->has(strings + 0xA30) != 0) {
                 ((ValueEntry *)triggerEntry)->next(strings + 0xA30);
