@@ -47,7 +47,7 @@ extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg
 extern void drawTextPlain(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 extern u8 lbl_8055F064;
 extern u8 *gTexBlockCache;
-extern s32 lbl_8049846C[];
+extern s32 gPictureDrawQueue[];
 extern s32 getCurrentUIContext(void);
 extern s32 applyGlobalBrightness(s32);
 extern void DrawList_beginMode2Draw(s32, s32);
@@ -250,7 +250,7 @@ static inline s32 fn_80231D84_addEscape(f32 *adv, char *text, f32 x, f32 y, f32 
             if (strcollThunk(text + 1, e->name, strlen(e->name)) == 0) {
                 Fn80231D84_Rec *r;
                 f32 extra = lbl_8056368C;
-                r = &((Fn80231D84_Table *)lbl_8049846C)->recs[((Fn80231D84_Table *)lbl_8049846C)->count++];
+                r = &((Fn80231D84_Table *)gPictureDrawQueue)->recs[((Fn80231D84_Table *)gPictureDrawQueue)->count++];
                 r->idx = i;
                 if (e->unkC != 0) {
                     f32 q = w / getPictureHeight(e->unkC, e->unk10);
@@ -420,7 +420,7 @@ void fn_80231780(void *arg0) {
     goto loop_test;
 
 loop_body:
-    record = *(u8 **)&lbl_8049846C[0] + offset;
+    record = *(u8 **)&gPictureDrawQueue[0] + offset;
     index = *(s32 *)record;
     object = *(u8 **)gArtSetRecords + index * 0x1C;
 
@@ -470,15 +470,15 @@ loop_body:
     i += 1;
 
 loop_test:
-    if (i < lbl_8049846C[1]) goto loop_body;
-    lbl_8049846C[1] = 0;
+    if (i < gPictureDrawQueue[1]) goto loop_body;
+    gPictureDrawQueue[1] = 0;
 }
 #pragma pop
 
 #pragma scheduling invalid_target
 void fn_80231ADC(void) {
     /* Clear the pending-record queue by resetting its entry count to zero. */
-    lbl_8049846C[1] = 0;
+    gPictureDrawQueue[1] = 0;
 }
 
 #pragma push
@@ -1952,10 +1952,10 @@ void flushTextQueue(void)
               glyphDef = (*((u8 **) gArtSetRecords)) + glyphOffset;
               if (strcollThunk((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
               {
-                queue = (s32 *) lbl_8049846C;
+                queue = (s32 *) gPictureDrawQueue;
                 f24 = lbl_8056368C;
                 glyphIndex = queue[1];
-                render = (*((u8 **) lbl_8049846C)) + (glyphIndex * 0x1C);
+                render = (*((u8 **) gPictureDrawQueue)) + (glyphIndex * 0x1C);
                 queue[1] = glyphIndex + 1;
                 *((s32 *) render) = nameIndex;
                 if ((*((s32 *) (glyphDef + 0x0C))) != 0)
