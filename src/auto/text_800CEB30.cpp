@@ -2591,7 +2591,7 @@ extern "C" s32 unmountVolume(void *, s32);
 extern "C" s32 unmountDriveByLetter(s8 driveLetter, s32 force);
 
 
-extern "C" s32 fn_800A4BE8(s32, s32);
+extern "C" s32 combineWidth(s32, s32);
 extern "C" u16 lbl_802EEF80[];
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32 oem, u16 *unicode);
 
@@ -4093,8 +4093,8 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
     void *sent2;
     LList *list = (LList *)arg1;
     void *object;
-    u8 *self = (u8 *)arg0;
     u8 *node = (u8 *)list->node.next;
+    u8 *self = (u8 *)arg0;
     void *entry;
     u8 *member;
     void *child;
@@ -7158,7 +7158,7 @@ extern "C" Fn800A4B78Ret strCopyWide(u16 *dest, u16 *source);
 extern "C" s32 strNCmpWide(u16 *left, u16 *right, s32 count);
 
 
-extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord);
+extern "C" s32 combineWidth(s32 highWord, s32 lowWord);
 
 
 extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength);

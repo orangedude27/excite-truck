@@ -2587,7 +2587,7 @@ extern "C" s32 unmountVfiPFVolume(void *, s32);
 extern "C" s32 unmountDriveByLetter(s8 driveLetter, s32 force);
 
 
-extern "C" s32 fn_800A4BE8(s32, s32);
+extern "C" s32 combineWidth(s32, s32);
 extern "C" u16 lbl_802EEF80[];
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32 oem, u16 *unicode);
 
@@ -6228,7 +6228,7 @@ copy:
 }
 
 /* Pack two 16-bit halfwords into one 32-bit word: highWord in the high half, lowWord in the low (divideWidth splits them back). */
-extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord) { return (highWord << 16) + lowWord; }
+extern "C" s32 combineWidth(s32 highWord, s32 lowWord) { return (highWord << 16) + lowWord; }
 
 /* Unpacks a Unicode-conversion callback result: high halfword = bytes written (*outLength), low halfword = UTF-16 units consumed (*inLength); returns the packed value. */ extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength) {
     /* Unpack a Unicode-conversion callback result: high halfword is the bytes written (*outLength), low halfword the UTF-16 units consumed (*inLength). */

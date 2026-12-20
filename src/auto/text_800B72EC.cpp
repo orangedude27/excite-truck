@@ -2597,7 +2597,7 @@ extern "C" s32 unmountVolume(void *, s32);
 extern "C" s32 unmountDriveByLetter(s8 driveLetter, s32 force);
 
 
-extern "C" s32 fn_800A4BE8(s32, s32);
+extern "C" s32 combineWidth(s32, s32);
 extern "C" u16 lbl_802EEF80[];
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32 oem, u16 *unicode);
 
@@ -8442,23 +8442,38 @@ extern "C" void fn_800C2A88(volatile s32 *va, volatile s32 *vb, volatile s32 *vc
     s32 *c = (s32 *)vc;
     s32 *d = (s32 *)vd;
     s32 *b_end = b + 17;
-    const s32 *k = lbl_8031D700;
+    s32 *k = lbl_8031D700;
     s32 i;
-    s32 x;
-    s64 p0;
-    s64 p1;
 
     for (i = 0; i < 6; i++) {
-        x = -(*a++);
+        s32 x = -(*a++);
         *c = *b++;
         *d = x + *b_end--;
         c += 64;
         d -= 64;
     }
-    for (i = 0; i < 3; i++) {
-        x = *a++;
-        p0 = (s64)x * *k++;
-        p1 = (s64)x * *k++;
+    {
+        s32 x = *a++;
+        s64 p0 = (s64)x * *k++;
+        s64 p1 = (s64)x * *k++;
+        *c = (s32)(p0 >> 20) + *b++;
+        *d = (s32)(p1 >> 20) + *b_end--;
+        c += 64;
+        d -= 64;
+    }
+    {
+        s32 x = *a++;
+        s64 p0 = (s64)x * *k++;
+        s64 p1 = (s64)x * *k++;
+        *c = (s32)(p0 >> 20) + *b++;
+        *d = (s32)(p1 >> 20) + *b_end--;
+        c += 64;
+        d -= 64;
+    }
+    {
+        s32 x = *a++;
+        s64 p0 = (s64)x * *k++;
+        s64 p1 = (s64)x * *k++;
         *c = (s32)(p0 >> 20) + *b++;
         *d = (s32)(p1 >> 20) + *b_end--;
         c += 64;
@@ -8468,26 +8483,39 @@ extern "C" void fn_800C2A88(volatile s32 *va, volatile s32 *vb, volatile s32 *vc
 
 union PtrU32 { u32 i; s32 *p; };
 extern "C" s32 lbl_8031D718[];
-extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *o1, s32 *o2) {
-    s32 t;
-    s32 a6, a8;
+extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *c, s32 *d) {
+    s32 *b_end = b + 17;
     s32 *k = lbl_8031D718;
-    s32 *pb = b + 17;
-    t = -a[0]; o1[0] = b[0]; o2[0] = -(t + b[17]);
-    t = -a[1]; o1[64] = -b[1]; o2[-64] = t + b[16];
-    t = -a[2]; o1[128] = b[2]; o2[-128] = -(t + b[15]);
-    t = -a[3]; o1[192] = -b[3]; o2[-192] = t + b[14];
-    t = -a[4]; o1[256] = b[4]; o2[-256] = -(t + b[13]);
-    t = -a[5]; o1[320] = -b[5]; o2[-320] = t + b[12];
-    a6 = a[6];
-    t = a[7];
-    o1[384]=(s32)(((s64)a6*k[0])>>20)+b[6];
-    o2[-384]= -((s32)(((s64)a6*k[1])>>20)+b[11]);
-    o2[-448]= (s32)(((s64)t*k[3])>>20)+pb[-7];
-    o1[448]= -((s32)(((s64)t*k[2])>>20)+b[7]);
-    a8 = a[8];
-    o1[512]=(s32)(((s64)a8*k[4])>>20)+b[8];
-    o2[-512]= -((s32)(((s64)a8*k[5])>>20)+pb[-8]);
+    s32 x;
+    s32 __repair_x_1;
+
+    x = -(*a++); *c = *b++; *d = -(x + *b_end--); c += 64; d -= 64;
+    __repair_x_1 = -(*a++); *c = -(*b++); *d = __repair_x_1 + *b_end--; c += 64; d -= 64;
+    x = -(*a++); *c = *b++; *d = -(x + *b_end--); c += 64; d -= 64;
+    x = -(*a++); *c = -(*b++); *d = x + *b_end--; c += 64; d -= 64;
+    x = -(*a++); *c = *b++; *d = -(x + *b_end--); c += 64; d -= 64;
+    x = -(*a++); *c = -(*b++); *d = x + *b_end--; c += 64; d -= 64;
+    {
+        s32 v = *a++;
+        *c = (s32)(((s64)v * *k++) >> 20) + *b++;
+        *d = -((s32)(((s64)v * *k++) >> 20) + *b_end--);
+        c += 64; d -= 64;
+    }
+    {
+        s32 v = *a++;
+        s32 p1 = (s32)(((s64)v * k[1]) >> 20);
+        s32 p0 = (s32)(((s64)v * k[0]) >> 20);
+        k += 2;
+        *c = -(p0 + *b++);
+        *d = p1 + *b_end--;
+        c += 64; d -= 64;
+    }
+    {
+        s32 v = *a++;
+        *c = (s32)(((s64)v * *k++) >> 20) + *b++;
+        *d = -((s32)(((s64)v * *k++) >> 20) + *b_end--);
+        c += 64; d -= 64;
+    }
 }
 
 extern u32 lbl_8031D730[];
@@ -9381,18 +9409,12 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
 extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     s32 sp[0x20];
     s32 temp_r0;
-    s32 temp_r0_2;
     s32 temp_r0_3;
-    s32 temp_r0_4;
     s32 temp_r0_5;
-    s32 temp_r0_6;
-    s32 temp_r0_7;
     s32 temp_r4;
-    s32 temp_r4_2;
     s32 temp_r4_3;
     s32 temp_r4_4;
     s32 temp_r5;
-    s32 temp_r5_2;
     s32 temp_r5_3;
     s32 temp_r6;
     s32 *out = (s32 *)arg1;
@@ -9412,48 +9434,48 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     temp_r5 = sp[23] + (sp[20] + sp[22]);
     out[0xB4 / 4] = -(temp_r5 + temp_r0);
     out[0xB0 / 4] = -(sp[7] + (sp[4] + sp[6]));
-    temp_r0_2 = temp_r0 + ((sp[26] + sp[27]) - sp[24]);
-    out[0xAC / 4] = -(temp_r5 + temp_r0_2);
-    temp_r4_2 = temp_r4 + (sp[10] + sp[11]);
-    out[0xA8 / 4] = -temp_r4_2;
-    out[0xA4 / 4] = -(temp_r0_2 + (sp[18] + sp[19]));
+    temp_r0 += ((sp[26] + sp[27]) - sp[24]);
+    out[0xAC / 4] = -(temp_r5 + temp_r0);
+    temp_r4 += (sp[10] + sp[11]);
+    out[0xA8 / 4] = -temp_r4;
+    out[0xA4 / 4] = -(temp_r0 + (sp[18] + sp[19]));
     out[0xA0 / 4] = -(sp[2] + sp[3]);
-    temp_r0_3 = temp_r0_2 + (sp[29] - sp[28]);
-    out[0x9C / 4] = -(temp_r0_3 + (sp[18] + sp[19]));
-    temp_r4_3 = temp_r4_2 + (sp[13] - sp[12]);
-    out[0x98 / 4] = -temp_r4_3;
-    temp_r5_2 = temp_r5 + (sp[21] - sp[20]);
-    out[0x94 / 4] = -(temp_r5_2 + temp_r0_3);
+    temp_r0 = temp_r0 + (sp[29] - sp[28]);
+    out[0x9C / 4] = -(temp_r0 + (sp[18] + sp[19]));
+    temp_r4 = temp_r4 + (sp[13] - sp[12]);
+    out[0x98 / 4] = -temp_r4;
+    temp_r5 += (sp[21] - sp[20]);
+    out[0x94 / 4] = -(temp_r5 + temp_r0);
     out[0x90 / 4] = -(sp[7] + (sp[5] + sp[6]));
-    temp_r0_4 = temp_r0_3 + ((sp[25] - sp[26]) - sp[27]);
-    out[0x8C / 4] = -(temp_r5_2 + temp_r0_4);
-    temp_r4_4 = temp_r4_3 + ((sp[9] - sp[10]) - sp[11]);
-    out[0x88 / 4] = -temp_r4_4;
-    out[0x84 / 4] = -(sp[17] + temp_r0_4);
+    temp_r0 += ((sp[25] - sp[26]) - sp[27]);
+    out[0x8C / 4] = -(temp_r5 + temp_r0);
+    temp_r4 = temp_r4 + ((sp[9] - sp[10]) - sp[11]);
+    out[0x88 / 4] = -temp_r4;
+    out[0x84 / 4] = -(sp[17] + temp_r0);
     temp_r6 = sp[1];
     out[0] = temp_r6;
-    temp_r6 = -temp_r6;
-    temp_r0_5 = temp_r0_4 - sp[30];
-    out[1] = sp[17] + temp_r0_5;
-    out[2] = temp_r4_4 - sp[14];
-    temp_r5_3 = temp_r5_2 - sp[22];
-    out[3] = temp_r5_3 + temp_r0_5;
+    temp_r6 *= -1;
+    temp_r0 = temp_r0 - sp[30];
+    out[1] = temp_r0 + sp[17];
+    out[2] = temp_r4 - sp[14];
+    temp_r5 = temp_r5 - sp[22];
+    out[3] = temp_r5 + temp_r0;
     out[4] = sp[5] + sp[7];
-    temp_r0_6 = temp_r0_5 + (sp[27] - sp[25]);
-    out[5] = temp_r5_3 + temp_r0_6;
+    temp_r0 += (sp[27] - sp[25]);
+    out[5] = temp_r5 + temp_r0;
     out[6] = sp[15] + (sp[11] + sp[13]);
-    temp_r0_7 = temp_r0_6 + sp[19];
-    out[7] = temp_r0_7;
+    temp_r0 += sp[19];
+    out[7] = temp_r0;
     out[8] = sp[3];
-    out[9] = temp_r0_7 - sp[29];
+    out[9] = temp_r0 - sp[29];
     out[10] = sp[11] + sp[15];
     out[11] = sp[31] + (sp[23] + sp[27]);
     out[12] = sp[7];
     out[13] = sp[23] + sp[31];
     out[14] = sp[15];
     out[15] = sp[31];
-    out[16] = 0;
     out[0x80 / 4] = temp_r6;
+    out[16] = 0;
     return 0;
 }
 #pragma pop
@@ -12761,7 +12783,7 @@ extern "C" Fn800A4B78Ret strCopyWide(u16 *dest, u16 *source);
 extern "C" s32 strNCmpWide(u16 *left, u16 *right, s32 count);
 
 
-extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord);
+extern "C" s32 combineWidth(s32 highWord, s32 lowWord);
 
 
 extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength);

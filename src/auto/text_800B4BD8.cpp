@@ -12048,7 +12048,7 @@ done:
     return result;
 }
 
-extern "C" s32 fn_800A4BE8(s32, s32);
+extern "C" s32 combineWidth(s32, s32);
 extern "C" u16 lbl_802EEF80[];
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32 oem, u16 *unicode) {
     /* Convert one CP932 (Shift-JIS) OEM character at `oem` into UTF-16 at *unicode;
@@ -12063,21 +12063,21 @@ extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32 oem, u16 *unicode) {
     u16 unicodeValue;
     if (lead < 0x80) {
         *unicode = lead;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     if (lead >= 0xa1 && lead <= 0xdf) {
         s32 wide = lead + 0x10000;
         *unicode = wide - 0x140;
-        return ((s32 (*)(s32, s32, s32))fn_800A4BE8)(1, 2, lead);
+        return ((s32 (*)(s32, s32, s32))combineWidth)(1, 2, lead);
     }
     if (lead == 0x80 || lead == 0x85 || lead == 0x86 || lead == 0xa0 || lead == 0xeb || lead == 0xec ||
         (lead >= 0xef && lead <= 0xf9) || (lead >= 0xfd && lead == 0xff)) {
         *unicode = ReplacementChar;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     if (trail >= 0xfd) {
         *unicode = ReplacementChar;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     if (lead >= 0x81 && lead <= 0x84) tableRow = lead - 0x81;
     else if (lead >= 0x87 && lead <= 0x9f) tableRow = lead - 0x83;
@@ -12086,20 +12086,20 @@ extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32 oem, u16 *unicode) {
     else if (lead >= 0xfa && lead <= 0xfc) tableRow = lead - 0xd0;
     else {
         *unicode = ReplacementChar;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     tableCol = trail - 0x40;
     if (tableCol < 0 || tableCol >= 0xbd) {
         *unicode = ReplacementChar;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     unicodeValue = *(u16 *)((u8 *)Cp932Table + tableRow * 0x17a + tableCol * 2);
     *unicode = unicodeValue;
     if (unicodeValue == 0) {
         *unicode = ReplacementChar;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
-    return fn_800A4BE8(2, 2);
+    return combineWidth(2, 2);
 }
 
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32 arg0, u32 *arg1) {
@@ -12117,18 +12117,18 @@ extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32 arg0, u32 *arg1) {
     if (lo < 0x80 && hi == 0) {
         out[0] = lo;
         out[1] = 0;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     code = (hi << 8) + lo;
     if (code >= 0xff61 && code <= 0xff9f) {
         sjis = code - 0x10000;
         out[0] = sjis + 0x140;
         out[1] = 0;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     if (code == 0x5f) {
         out[0] = 0x5f;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     rowp = lbl_802EEF80;
     for (row = 0; row < 0x2d; row++) {
@@ -12145,7 +12145,7 @@ extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32 arg0, u32 *arg1) {
     }
     if (col == 0xbd) {
         out[0] = 0x5f;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     if (row >= 0 && row <= 3) {
         sjis = ((row + 0x81) << 8) | (col + 0x40);
@@ -12159,11 +12159,11 @@ extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32 arg0, u32 *arg1) {
         sjis = ((row + 0xd0) << 8) | (col + 0x40);
     } else {
         out[0] = 0x5f;
-        return fn_800A4BE8(1, 2);
+        return combineWidth(1, 2);
     }
     out[1] = sjis;
     out[0] = sjis >> 8;
-    return fn_800A4BE8(2, 2);
+    return combineWidth(2, 2);
 }
 
 #pragma dont_inline reset
@@ -26448,7 +26448,7 @@ extern "C" s32 strNCmpWide(u16 *left, u16 *right, s32 count) {
 }
 
 /* Pack two 16-bit halfwords into one 32-bit word: highWord in the high half, lowWord in the low (divideWidth splits them back). */
-extern "C" s32 fn_800A4BE8(s32 highWord, s32 lowWord) { return (highWord << 16) + lowWord; }
+extern "C" s32 combineWidth(s32 highWord, s32 lowWord) { return (highWord << 16) + lowWord; }
 
 extern "C" s32 divideWidth(s32 packed, u16 *outLength, s16 *inLength) {
     /* Unpack a Unicode-conversion callback result: high halfword is the bytes written (*outLength), low halfword the UTF-16 units consumed (*inLength). */
