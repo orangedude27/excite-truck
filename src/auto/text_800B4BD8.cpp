@@ -3718,14 +3718,14 @@ process:
     return 0;
 }
 
-extern "C" void fn_800B36CC(s32, s32, s32, s32);
+extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32, s32, s32, s32);
 extern "C" void resolvePathToFatEntry(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
     /* Initializes and populates a file/info record from volume/path data, returning a status code. */
     u32 scratch[0xB4];
 
-    s32 result = ((s32 (*)(s32, void *, void *))fn_800B36CC)(
+    s32 result = ((s32 (*)(s32, void *, void *))vfPathSplitDriveAndNameAllowWildcards)(
         pathId, (u8 *)scratch + 0x10, scratch);
     if (result != 0)
         return result;
@@ -9978,7 +9978,7 @@ done:
 }
 #pragma pop
 /* Split a VFiPF path into its drive/directory outputs with wildcards disabled
- * (the fn_800B36CC twin passes 1 to allow them). */
+ * (the vfPathSplitDriveAndNameAllowWildcards twin passes 1 to allow them). */
 extern "C" void fn_800B36C4(s32 path, s32 outDrive, s32 outDir) {
     VFiPFPATH_SplitDriveAndName(path, outDrive, outDir, 0);
 }
@@ -9987,7 +9987,7 @@ extern "C" void fn_800B36C4(s32 path, s32 outDrive, s32 outDir) {
  * the '*' / '?' wildcards (the fn_800B36C4 twin passes 0 to forbid them).
  * Callers use it as a three-argument function; the fourth parameter is ignored
  * and the wildcard flag is hardcoded to 1. */
-extern "C" void fn_800B36CC(s32 path, s32 outDrive, s32 outDir, s32 reserved) {
+extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s32 outDir, s32 reserved) {
     VFiPFPATH_SplitDriveAndName(path, outDrive, outDir, 1);
 }
 

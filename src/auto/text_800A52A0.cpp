@@ -3686,7 +3686,7 @@ process:
     return 0;
 }
 
-extern "C" void fn_800B36CC(s32, s32, s32, s32);
+extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32, s32, s32, s32);
 extern "C" void resolvePathToFatEntry(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 /* Resolve `path` on `volume` to its entry and fill the caller's info record:
@@ -3696,7 +3696,7 @@ extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 extern "C" s32 getEntryInfoFromPath(void *volume, s32 path, s32 indexByte, void *pInfo) {
     u32 scratch[0xB4];
 
-    s32 result = ((s32 (*)(s32, void *, void *))fn_800B36CC)(
+    s32 result = ((s32 (*)(s32, void *, void *))vfPathSplitDriveAndNameAllowWildcards)(
         path, (u8 *)scratch + 0x10, scratch);
     if (result != 0)
         return result;
@@ -4772,7 +4772,7 @@ extern "C" s32 VFiPFPATH_GetNextTokenOfPath(void *pPath, s32 allowWildcards);
 extern "C" void fn_800B36C4(s32 path, s32 outDrive, s32 outDir);
 
 
-extern "C" void fn_800B36CC(s32 path, s32 outDrive, s32 outDir, s32 reserved);
+extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s32 outDir, s32 reserved);
 
 
 extern "C" void getVolumeByPath(s32 strContext);

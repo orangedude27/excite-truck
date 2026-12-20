@@ -1272,7 +1272,7 @@ extern "C" s32 VFiPFFAT_GetChainTailBytes(void *handle, void *out);
 extern "C" s32 getEntryInfo(void *arg0);
 
 
-extern "C" void fn_800B36CC(s32, s32, s32, s32);
+extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32, s32, s32, s32);
 extern "C" void resolvePathToFatEntry(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 extern "C" s32 getEntryInfoFromPath(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo);
@@ -2230,7 +2230,7 @@ extern "C" s32 VFiPFPATH_GetNextTokenOfPath(void *pPath, s32 allowWildcards);
 extern "C" void fn_800B36C4(s32 path, s32 outDrive, s32 outDir);
 
 
-extern "C" void fn_800B36CC(s32 path, s32 outDrive, s32 outDir, s32 reserved);
+extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s32 outDir, s32 reserved);
 
 
 extern "C" void getVolumeByPath(s32 strContext);
