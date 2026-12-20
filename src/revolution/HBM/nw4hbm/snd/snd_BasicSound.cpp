@@ -132,10 +132,12 @@ bool BasicSound::IsPrepared() const { return GetBasicPlayer().IsPrepared(); }
 
 bool BasicSound::IsPause() const { return mPauseFlag != false; }
 
+// Advance the sound: auto-stop countdown, start-once, then mix volume/pan/pitch
+// from all sources and push them to the player; handle fade-out/pause-fade end.
 void BasicSound::Update() {
-    BasicPlayer& rPlayer = GetBasicPlayer();
+    BasicPlayer& player = GetBasicPlayer();
 
-    if (mAutoStopFlag && rPlayer.IsActive()) {
+    if (mAutoStopFlag && player.IsActive()) {
         if (mAutoStopCounter == 0) {
             Stop(0);
             return;
@@ -152,16 +154,16 @@ void BasicSound::Update() {
         startPlayer = true;
     }
 
-    if (rPlayer.IsStarted() && mUpdateCounter < ULONG_MAX) {
+    if (player.IsStarted() && mUpdateCounter < ULONG_MAX) {
         mUpdateCounter++;
     }
 
-    if (!rPlayer.IsActive()) {
+    if (!player.IsActive()) {
         Shutdown();
         return;
     }
 
-    if (rPlayer.IsPause()) {
+    if (player.IsPause()) {
         return;
     }
 
@@ -234,17 +236,17 @@ void BasicSound::Update() {
         remoteOutVol[remoteIndex] *= GetRemoteOutVolume(remoteIndex);
     }
 
-    rPlayer.SetVolume(volume);
-    rPlayer.SetPan(pan);
-    rPlayer.SetSurroundPan(surroundPan);
-    rPlayer.SetPan2(pan2);
-    rPlayer.SetSurroundPan2(surroundPan2);
-    rPlayer.SetPitch(pitch);
-    rPlayer.SetOutputLine(outputLine);
-    rPlayer.SetMainOutVolume(mainOutVol);
+    player.SetVolume(volume);
+    player.SetPan(pan);
+    player.SetSurroundPan(surroundPan);
+    player.SetPan2(pan2);
+    player.SetSurroundPan2(surroundPan2);
+    player.SetPitch(pitch);
+    player.SetOutputLine(outputLine);
+    player.SetMainOutVolume(mainOutVol);
 
     for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++) {
-        rPlayer.SetRemoteOutVolume(i, remoteOutVol[i]);
+        player.SetRemoteOutVolume(i, remoteOutVol[i]);
     }
 
     if (mFadeOutFlag && mFadeVolume.IsFinished()) {
@@ -257,11 +259,11 @@ void BasicSound::Update() {
         mPauseFadeFlag = false;
 
         if (mPauseFlag) {
-            rPlayer.Pause(mPauseFlag != false);
+            player.Pause(mPauseFlag != false);
         }
     }
 
-    if (startPlayer && rPlayer.Start()) {
+    if (startPlayer && player.Start()) {
         mStartedFlag = true;
         mStartFlag = false;
     }
