@@ -932,7 +932,7 @@ void fn_8023AECC(void *selector, s32 count) {
     (*(s32 *)((char *)selector + 0x14)) = count;
 }
 
-/* Set the selector's current index (held through its +0x1C pointer) to index. */
+/* Set the selector's current index -- the s32 its +0x1C pointer targets -- to index. */
 void setSelectorIndex(void *selector, s32 index) {
     *(s32 *)(*(char **)((char *)selector + 0x1C)) = index;
 }
