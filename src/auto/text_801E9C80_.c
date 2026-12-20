@@ -5,7 +5,7 @@
 
 f32 getGroundHeightAt(void *, f32, f32);
 
-void fn_801DCEF4(void);
+void resetPendingEntryCount(void);
 
 void fn_801E9C80(void) {
     /* Empty stub (returns immediately). */
@@ -221,10 +221,10 @@ void snapPointToGround(void *point) {
     resolveGroundSurface(0, &pointCopy, (s32)point, outPos, outInfo, firstWord);
 }
 #pragma scheduling on
-/* Thunk: reset the active-entry count via fn_801DCEF4, emptying the pending
+/* Thunk: reset the active-entry count via resetPendingEntryCount, emptying the pending
  * value-accumulation queue (sActiveEntryCount / pendingEntryCount). */
 void fn_801EA1D8(void) {
-    fn_801DCEF4();
+    resetPendingEntryCount();
 }
 
 /* Thunk: reset the ground-query active-entry count, emptying the pending value-accumulation queue. */
