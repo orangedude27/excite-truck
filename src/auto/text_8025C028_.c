@@ -25,7 +25,7 @@ extern MenuHeader gMenuSavedValues, lbl_802FA650;
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8025A50C(void), fn_8025CE78(void), fn_8025E034(void);
 
-extern void* lbl_8055C390;
+extern void* uiMenuIndexSave;
 extern void setActiveWindowMenuIndex(void*);
 extern void* getActiveWindowMenuIndex(void);
 extern int lbl_8055F2E8;
@@ -36,16 +36,16 @@ extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
-   into the saved selection lbl_8055C390, so the companion action fn_8025C04C
+   into the saved selection uiMenuIndexSave, so the companion action fn_8025C04C
    can later restore it via setActiveWindowMenuIndex. */
 void fn_8025C028(void) {
-    lbl_8055C390 = getActiveWindowMenuIndex();
+    uiMenuIndexSave = getActiveWindowMenuIndex();
 }
 
-/* Menu action: restore the previously saved menu selection from lbl_8055C390
+/* Menu action: restore the previously saved menu selection from uiMenuIndexSave
    back into the active window via setActiveWindowMenuIndex (the inverse of fn_8025C028). */
 void fn_8025C04C(void) {
-    setActiveWindowMenuIndex(lbl_8055C390);
+    setActiveWindowMenuIndex(uiMenuIndexSave);
 }
 
 /* Destroy a PSSystem::SeqHeap: install its vtable, release the owned subobject at +0x28, and optionally delete storage. */
