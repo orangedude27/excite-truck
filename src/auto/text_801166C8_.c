@@ -9587,6 +9587,7 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
     *(s32 *)((u8 *)arg0 + 0x7C) = *(s32 *)&coef[62];
 }
 
+/* RB8011(out): pull one bit off the BitReader8011 stream into (out). */
 #define RB8011(out) do { \
     if (var_r27 == 0) { \
         (out) = *(const u32 *)var_r29; \
@@ -9605,7 +9606,7 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
 #pragma scheduling 750
-extern "C" void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
+void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     u8 buf[0xC0];
     s32 temp_r7_2;
     s32 var_r8;
@@ -9664,7 +9665,7 @@ extern "C" void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
             var_r26 += 1;
         }
         var_r11_2 = var_r9;
-        while (var_r10 > var_r11_2) {
+        while (var_r11_2 < var_r10) {
             temp_r26 = *var_r11_2;
             if ((s32)temp_r26 != 0) {
                 RB8011(var_r24);
@@ -9706,7 +9707,7 @@ extern "C" void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
                             buf[var_r31] = temp_r26 + 1;
                             var_r31 += 1;
                             RB8011(var_r24);
-                            arg0[temp_r26 + 1] = (var_r24 & 1) ? temp_r7_2 : var_r12;
+                            (arg0 + temp_r26)[1] = (var_r24 & 1) ? temp_r7_2 : var_r12;
                             if (var_r30++ == arg2) goto done;
                         }
                         RB8011(var_r24);
