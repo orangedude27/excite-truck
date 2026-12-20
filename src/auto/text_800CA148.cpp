@@ -5428,7 +5428,11 @@ extern "C" void fn_800D1204(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
-extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1) {
+extern "C" void homeButtonProcessRemoteInput(void *homeButton, s32 controllerIndex) {
+    /* Wii Remote input for the home-button overlay: in volume-adjust state (2)
+     * it moves the stick indicator via vf9, lowers/raises the volume with
+     * MINUS/A and PLUS/B and confirms or cancels with MINUS/HOME; in state 5
+     * it restarts the trigger timer when any button fires. */
     class VirtualHandler {
     public:
         virtual ~VirtualHandler();
@@ -5444,169 +5448,169 @@ extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1) {
     };
 
     struct HBMObj {
-        s32 f0;
-        void *f4;
+        s32 select;
+        void *sys;
         u8 pad8[0x8];
-        volatile s32 f10;
-        s32 f14;
-        s32 f18;
+        volatile s32 state;
+        s32 paneIndex;
+        s32 trigTimer;
         u8 pad1c[0x64];
-        s32 f80;
+        s32 volume;
         u8 pad84[0x3];
-        u8 f87;
+        u8 adjustFlag;
         u8 pad88[0x24];
-        s32 fac;
+        s32 counter;
         u8 padb0[0x148];
-        VirtualHandler *f1f8;
+        VirtualHandler *handler;
         u8 pad1fc[0x58];
-        void *f254[4];
+        void *controllers[4];
         u8 pad264[0x34];
-        void *f298[74];
-        void *f3c0[5];
+        void *eventPanes[74];
+        void *menuPanes[5];
         u8 pad3d4[0x18];
-        void *f3ec;
-        void *f3f0;
+        void *extraPane1;
+        void *extraPane2;
         u8 pad3f4[0x1cc];
-        void *f5c0;
+        void *soundPlayer;
         u8 pad5c4[0x10];
-        void *f5d4;
+        void *soundHandle;
         void setVolume() {
             for (s32 i = 0; i < 4; i++) {
-                ((void (*)(void *, f32))fn_800D1204)(f254[i], (f32)f80 / 10.0f);
-                ((void (*)(void *, void *, s32))playRemoteSpeakerSound)(f254[i], f5c0, 1);
+                ((void (*)(void *, f32))fn_800D1204)(controllers[i], (f32)volume / 10.0f);
+                ((void (*)(void *, void *, s32))playRemoteSpeakerSound)(controllers[i], soundPlayer, 1);
             }
         }
     };
 
 #define PLAY_SOUND(id) \
     do { \
-        void *obj4 = self->f4; \
+        void *sysObj = hb->sys; \
         s32 res = 0; \
         typedef s32 (*CbFunc)(s32, s32); \
-        CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14); \
+        CbFunc cb = *(CbFunc *)((u8 *)sysObj + 0x14); \
         if (cb != 0) { \
             res = cb(5, (id)); \
         } \
         if (res == 0) { \
-            if (self->f5c0 != 0 && self->f5d4 != 0) { \
-                ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(self->f5d4); \
+            if (hb->soundPlayer != 0 && hb->soundHandle != 0) { \
+                ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(hb->soundHandle); \
                 detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo( \
-                    (u8 *)self->f5c0 + 0xc, self->f5d4, (id), 0, 0, 0); \
+                    (u8 *)hb->soundPlayer + 0xc, hb->soundHandle, (id), 0, 0, 0); \
             } \
         } \
     } while (0)
 
-    HBMObj *self = (HBMObj *)arg0;
+    HBMObj *hb = (HBMObj *)homeButton;
 
-    if (self->f10 == 2) {
-        void *temp_r3 = ((void *(*)(void *))fn_800D1558)(self->f254[arg1]);
-        f32 f1 = (608.0f * *(f32 *)((u8 *)temp_r3 + 8)) / 2.0f;
-        f32 f3 = (456.0f * *(f32 *)((u8 *)temp_r3 + 0xc)) / 2.0f;
-        if (self->f87 != 0) {
-            void *obj4 = self->f4;
-            f1 *= *(f32 *)((u8 *)obj4 + 0x2c);
-            f3 *= *(f32 *)((u8 *)obj4 + 0x30);
+    if (hb->state == 2) {
+        void *controller = ((void *(*)(void *))fn_800D1558)(hb->controllers[controllerIndex]);
+        f32 stickX = (608.0f * *(f32 *)((u8 *)controller + 8)) / 2.0f;
+        f32 stickY = (456.0f * *(f32 *)((u8 *)controller + 0xc)) / 2.0f;
+        if (hb->adjustFlag != 0) {
+            void *sysObj = hb->sys;
+            stickX *= *(f32 *)((u8 *)sysObj + 0x2c);
+            stickY *= *(f32 *)((u8 *)sysObj + 0x30);
         }
-        s32 r5 = *(s32 *)((u8 *)temp_r3 + 0x10);
-        s32 r6 = *(s32 *)((u8 *)temp_r3 + 0x14);
-        s32 r7 = *(s32 *)((u8 *)temp_r3 + 0x18);
-        self->f1f8->vf9(arg1, r5, r6, r7, temp_r3, f1, -f3);
+        s32 trig = *(s32 *)((u8 *)controller + 0x10);
+        s32 hold = *(s32 *)((u8 *)controller + 0x14);
+        s32 release = *(s32 *)((u8 *)controller + 0x18);
+        hb->handler->vf9(controllerIndex, trig, hold, release, controller, stickX, -stickY);
 
-        s32 mask = *(s32 *)((u8 *)temp_r3 + 0x10);
-        if (((mask & 0x10008000) != 0) && (self->f10 == 2)) {
-            if (self->f0 == 1) {
-                self->f1f8->vf9(arg1, 0, 0, 0, 0, 0.0f, -180.0f);
-                self->f14 = 2;
-                void *c3c8 = self->f3c0[self->f14];
-                ((void (*)(void *))refreshPaneCurrentValue)(c3c8);
-                *(s32 *)((u8 *)c3c8 + 0x14) = 1;
-                void *c3ec = self->f3ec;
-                ((void (*)(void *))refreshPaneCurrentValue)(c3ec);
-                *(s32 *)((u8 *)c3ec + 0x14) = 1;
-                self->f10 = 0xa;
-                self->f0 = 0;
+        s32 trigMask = *(s32 *)((u8 *)controller + 0x10);
+        if (((trigMask & 0x10008000) != 0) && (hb->state == 2)) {
+            if (hb->select == 1) {
+                hb->handler->vf9(controllerIndex, 0, 0, 0, 0, 0.0f, -180.0f);
+                hb->paneIndex = 2;
+                void *menuPane2 = hb->menuPanes[hb->paneIndex];
+                ((void (*)(void *))refreshPaneCurrentValue)(menuPane2);
+                *(s32 *)((u8 *)menuPane2 + 0x14) = 1;
+                void *extraPane1 = hb->extraPane1;
+                ((void (*)(void *))refreshPaneCurrentValue)(extraPane1);
+                *(s32 *)((u8 *)extraPane1 + 0x14) = 1;
+                hb->state = 0xa;
+                hb->select = 0;
                 PLAY_SOUND(8);
                 return;
-            } else if (self->f0 == 0) {
-                void *c3cc = self->f3c0[3];
-                if (*(s32 *)((u8 *)c3cc + 0x14) == 1) {
-                    *(s32 *)((u8 *)c3cc + 0x14) = 0;
+            } else if (hb->select == 0) {
+                void *menuPane3 = hb->menuPanes[3];
+                if (*(s32 *)((u8 *)menuPane3 + 0x14) == 1) {
+                    *(s32 *)((u8 *)menuPane3 + 0x14) = 0;
                 }
-                void *c3f0 = self->f3f0;
-                if (*(s32 *)((u8 *)c3f0 + 0x14) == 1) {
-                    *(s32 *)((u8 *)c3f0 + 0x14) = 0;
+                void *extraPane2 = hb->extraPane2;
+                if (*(s32 *)((u8 *)extraPane2 + 0x14) == 1) {
+                    *(s32 *)((u8 *)extraPane2 + 0x14) = 0;
                 }
-                self->fac = 0;
-                self->f14 = 4;
-                void *c3d0 = self->f3c0[self->f14];
-                ((void (*)(void *))refreshPaneCurrentValue)(c3d0);
-                *(s32 *)((u8 *)c3d0 + 0x14) = 1;
-                self->f10 = 0xe;
+                hb->counter = 0;
+                hb->paneIndex = 4;
+                void *menuPane4 = hb->menuPanes[hb->paneIndex];
+                ((void (*)(void *))refreshPaneCurrentValue)(menuPane4);
+                *(s32 *)((u8 *)menuPane4 + 0x14) = 1;
+                hb->state = 0xe;
                 PLAY_SOUND(1);
                 return;
             }
-        } else if (self->f0 == 1 && self->f10 == 2) {
-            if ((mask & 0x1000) != 0 || (mask & 0x10000) != 0) {
-                if (self->f80 > 0) {
-                    self->f80--;
-                    s32 idx1 = findEventSlot(self->f80 + 0x15, 0xa);
-                    *(s32 *)((u8 *)self->f298[idx1] + 0x14) = 0;
+        } else if (hb->select == 1 && hb->state == 2) {
+            if ((trigMask & 0x1000) != 0 || (trigMask & 0x10000) != 0) {
+                if (hb->volume > 0) {
+                    hb->volume--;
+                    s32 idx1 = findEventSlot(hb->volume + 0x15, 0xa);
+                    *(s32 *)((u8 *)hb->eventPanes[idx1] + 0x14) = 0;
 
-                    s32 idx2 = findEventSlot(self->f80 + 0x15, 9);
-                    void *p2 = self->f298[idx2];
-                    ((void (*)(void *))refreshPaneCurrentValue)(p2);
-                    *(s32 *)((u8 *)p2 + 0x14) = 1;
+                    s32 idx2 = findEventSlot(hb->volume + 0x15, 9);
+                    void *volumePane = hb->eventPanes[idx2];
+                    ((void (*)(void *))refreshPaneCurrentValue)(volumePane);
+                    *(s32 *)((u8 *)volumePane + 0x14) = 1;
 
                     s32 idx3 = findEventSlot(0xb, 5);
-                    void *p3 = self->f298[idx3];
-                    ((void (*)(void *))refreshPaneCurrentValue)(p3);
-                    *(s32 *)((u8 *)p3 + 0x14) = 1;
+                    void *hintPane = hb->eventPanes[idx3];
+                    ((void (*)(void *))refreshPaneCurrentValue)(hintPane);
+                    *(s32 *)((u8 *)hintPane + 0x14) = 1;
 
-                    if (self->f80 == 0) {
+                    if (hb->volume == 0) {
                         PLAY_SOUND(0xc);
-                        self->setVolume();
+                        hb->setVolume();
                         return;
                     }
                     PLAY_SOUND(0xa);
-                    self->setVolume();
+                    hb->setVolume();
                     return;
                 }
                 PLAY_SOUND(0xd);
-            } else if ((mask & 0x10) != 0 || (mask & 0x20000) != 0) {
-                if (self->f80 < 10) {
-                    s32 idx1 = findEventSlot(self->f80 + 0x15, 9);
-                    *(s32 *)((u8 *)self->f298[idx1] + 0x14) = 0;
+            } else if ((trigMask & 0x10) != 0 || (trigMask & 0x20000) != 0) {
+                if (hb->volume < 10) {
+                    s32 idx1 = findEventSlot(hb->volume + 0x15, 9);
+                    *(s32 *)((u8 *)hb->eventPanes[idx1] + 0x14) = 0;
 
-                    s32 idx2 = findEventSlot(self->f80 + 0x15, 0xa);
-                    void *p2 = self->f298[idx2];
-                    ((void (*)(void *))refreshPaneCurrentValue)(p2);
-                    *(s32 *)((u8 *)p2 + 0x14) = 1;
+                    s32 idx2 = findEventSlot(hb->volume + 0x15, 0xa);
+                    void *volumePane = hb->eventPanes[idx2];
+                    ((void (*)(void *))refreshPaneCurrentValue)(volumePane);
+                    *(s32 *)((u8 *)volumePane + 0x14) = 1;
 
-                    self->f80++;
+                    hb->volume++;
 
                     s32 idx3 = findEventSlot(0xc, 5);
-                    void *p3 = self->f298[idx3];
-                    ((void (*)(void *))refreshPaneCurrentValue)(p3);
-                    *(s32 *)((u8 *)p3 + 0x14) = 1;
+                    void *hintPane = hb->eventPanes[idx3];
+                    ((void (*)(void *))refreshPaneCurrentValue)(hintPane);
+                    *(s32 *)((u8 *)hintPane + 0x14) = 1;
 
-                    if (self->f80 == 10) {
+                    if (hb->volume == 10) {
                         PLAY_SOUND(0xb);
-                        self->setVolume();
+                        hb->setVolume();
                         return;
                     }
                     PLAY_SOUND(9);
-                    self->setVolume();
+                    hb->setVolume();
                     return;
                 }
                 PLAY_SOUND(0xd);
             }
         }
-    } else if (self->f0 == 1 && self->f10 == 5) {
-        void *p3c0 = self->f3c0[self->f14];
-        if (*(s32 *)((u8 *)p3c0 + 0x14) != 1) {
-            void *tr3 = ((void *(*)(void *))fn_800D1558)(self->f254[arg1]);
-            if (*(s32 *)((u8 *)tr3 + 0x10) != 0) {
-                self->f18 = 0xe10;
+    } else if (hb->select == 1 && hb->state == 5) {
+        void *menuPane = hb->menuPanes[hb->paneIndex];
+        if (*(s32 *)((u8 *)menuPane + 0x14) != 1) {
+            void *controller = ((void *(*)(void *))fn_800D1558)(hb->controllers[controllerIndex]);
+            if (*(s32 *)((u8 *)controller + 0x10) != 0) {
+                hb->trigTimer = 0xe10;
             }
         }
     }
