@@ -3266,10 +3266,10 @@ void gki_buffer_init(void)
 }
 
 /* Initialize a GKI buffer queue (GKI_init_q): clear the first/last buffer pointers at +0/+4 and the buffer count at +8. */
-void GKI_init_qAlt(void *queue) {
-    ((s32 *)queue)[1] = 0;
-    ((s32 *)queue)[0] = 0;
-    ((u16 *)queue)[4] = 0;
+/* Duplicate copy of GKI_init_q: clears BUFFER_Q last/first pointers and count. */ void GKI_init_qAlt(void *p_q) {
+    ((s32 *)p_q)[1] = 0;
+    ((s32 *)p_q)[0] = 0;
+    ((u16 *)p_q)[4] = 0;
 }
 
 /* Allocate a buffer from the first suitable GKI pool for the requested size, or report an allocation error. */
