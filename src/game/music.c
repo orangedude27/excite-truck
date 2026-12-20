@@ -8,8 +8,8 @@ extern char musicPlayFlag;
 extern const char lbl_8033C308[];
 extern void Abend_Log(const char*, ...);
 #pragma dont_inline on
-/* Stop music playback by clearing the global musicPlayFlag set by Music_Play. */ void stopMusic(void) {
-    /* Clear the global music-play flag (set by startMusic with "music: play!"), stopping playback. */
+/* Stop music playback by clearing the global music-play flag (set by startMusic). */
+void stopMusic(void) {
     musicPlayFlag = 0;
 }
 #pragma dont_inline off
@@ -153,9 +153,9 @@ void reloadMusicVolumeOption(void) {
 }
 
 #pragma push
+#pragma scheduling 603
 #pragma processor 750
 #pragma opt_propagation off
-#pragma scheduling on
 void updateMusicPlayback(void) {
     char buf[0x40];
     s32 *slot;
