@@ -276,7 +276,7 @@ void showMonsterLogo(void) {
 
 extern unsigned char lbl_8034330C[];
 /* Create the Dolby-logo menu from the "LogoDlby.lyt" layout file. */
-void fn_80246E00(void) {
+void showDolbyLogo(void) {
     showLogoLayout(lbl_8034330C);
 }
 
@@ -493,7 +493,7 @@ extern "C" void runKioskDemoSelection(void) {
         } else {
             showNintendoLogo();
             showMonsterLogo();
-            fn_80246E00();
+            showDolbyLogo();
         }
         selectResult = ((s32 (*)(void))showKioskText)();
         if (selectResult == -0xEA) {
@@ -551,7 +551,7 @@ loop_done:
 
 #pragma dont_inline showNintendoLogo
 #pragma dont_inline showMonsterLogo
-#pragma dont_inline fn_80246E00
+#pragma dont_inline showDolbyLogo
 #pragma dont_inline fadeOutMusic
 #pragma push
 #pragma use_lmw_stmw off
@@ -1952,5 +1952,5 @@ void applyMenuGroupVisibility(void *menu) {
 #pragma scheduling invalid_target
 #pragma dont_inline showNintendoLogo
 #pragma dont_inline showMonsterLogo
-#pragma dont_inline fn_80246E00
+#pragma dont_inline showDolbyLogo
 #pragma dont_inline fadeOutMusic
