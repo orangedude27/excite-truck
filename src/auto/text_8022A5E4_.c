@@ -111,7 +111,6 @@ extern char *strncpy(char *, const char *, unsigned int);
 extern void getTextWidth(void *, char *, float);
 extern int getAbs(int);
 void fn_8022A5E4(void) {
-#pragma scheduling invalid_target
     extern unsigned char gUIStyleDefaultRecord[];
     extern void *memset(void *, int, unsigned int);
     extern void loadTextStyleOverrides(void);
