@@ -3,14 +3,10 @@
 
 extern unsigned int lbl_8055DDF8;
 extern unsigned int lbl_8055DE10;
-/* Static constructor: point the global sentinel pointer at the shared storage
- * word that several globals alias. */
+/* Static constructor (.ctors): points the layout shared-object sentinel lbl_8055DE10
+ * at the shared storage word lbl_8055DDF8 so callers can detect the empty list. */
 void initLytSharedObjectSentinel(void) {
-#define gSharedStorageWord lbl_8055DDF8
-#define gpSharedPointer lbl_8055DE10
-    gpSharedPointer = (unsigned int)&gSharedStorageWord;
-#undef gpSharedPointer
-#undef gSharedStorageWord
+    lbl_8055DE10 = (unsigned int)&lbl_8055DDF8;
 }
 
 #pragma force_active on
