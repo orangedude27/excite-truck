@@ -2810,7 +2810,6 @@ extern char lbl_80316FC8[];
 extern u8 lbl_80317008[];
 
 extern char lbl_80317280[];
-/* end-of-file marker comment */
 extern void l2c_link_role_changed(u8 *, u8);
 extern void hidd_pm_proc_mode_change(s32, u8, s32);
 extern void l2cPinCodeRequest(u8 *);
