@@ -1937,7 +1937,7 @@ extern "C" float fn_80181498(void *arg0) {
 }
 #pragma pop
 /* Return the sum of the two driver stats at +0x20 and +0x24, capped at 1.0. */
-float getDriverStatSumCapped(void *driver) {
+/* Return the sum of the driver stats at +0x20 and +0x24, capped at 1.0. */ float getDriverStatSumCapped(void *driver) {
 #define MAX_STAT gConstOne
     float sum = *(float *)((char *)driver + 0x20) + *(float *)((char *)driver + 0x24);
     if (sum < MAX_STAT) return sum;
