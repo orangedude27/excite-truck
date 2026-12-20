@@ -71,7 +71,7 @@ void fn_801E3640(const float *arg0, float *arg1)
 /* Halve the red, green and blue bytes of a packed 0xAARRGGBB colour, passing the alpha byte through. */
 #pragma push
 #pragma dont_inline on
-int dimColorRGB(int color) {
+/* Halve each RGB channel of a packed color, keeping the alpha byte (debug-draw dimming). */ int dimColorRGB(int color) {
     return (((unsigned int)color >> 1) & 0x7F7F7F) | ((unsigned int)color & 0xFF000000);
 }
 #pragma pop
