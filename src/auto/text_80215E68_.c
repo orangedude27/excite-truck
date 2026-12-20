@@ -60,7 +60,7 @@ extern s32 deletePooledUiObjectWhenDeleting(s32, s32);
 extern char sPooledUiObjectArray[];
 extern void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_8055EF94;
-extern s32 lbl_8055EF74;
+extern s32 sUiFadeResult;
 extern s32 destroyUiGroup(s32);
 extern s32 Abend_Panic(const char *, ...);
 extern char lbl_8033D7EC[];
@@ -475,7 +475,7 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 #pragma small_data on
 /* Request a fade/transition: store the requested result and signal the fade loop to proceed. */
 void requestFade(s32 result) {
-    lbl_8055EF74 = result;
+    sUiFadeResult = result;
     sUiFadeActive = 1;
 }
 
@@ -578,7 +578,7 @@ s32 fn_802168F0(void *arg0) {
     UiGroup_Notify(arg0, 0, sp, lbl_80563458);
     fn_801282E8();
     sUiFadeActive = 0;
-    if (prev != 0) lbl_8055EF74 = 0;
+    if (prev != 0) sUiFadeResult = 0;
     UiGroup_PointerMove(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
     updateFrameDeltaTime();
     updateFrameDeltaTime();
@@ -612,12 +612,12 @@ s32 fn_802168F0(void *arg0) {
         f28 += f29 * getFrameDeltaTime();
         lbl_8055EF94 = f28 < f30 ? f28 : f30;
         if (getGamePadState() != 0) {
-            lbl_8055EF74 = -1;
+            sUiFadeResult = -1;
             break;
         }
     }
     getGamePadState();
-    if (lbl_8055EF74 == -1) clearUiAnimeDirectionFlag();
+    if (sUiFadeResult == -1) clearUiAnimeDirectionFlag();
     else fn_802368D0();
     UiGroup_Notify(arg0, 0, sp, lbl_80563458);
     f2 = sp[1] > lbl_80563484 ? sp[1] : lbl_80563484;
@@ -633,7 +633,7 @@ s32 fn_802168F0(void *arg0) {
         f30 = gt ? f28 : f30;
         lbl_8055EF94 = f30;
         if (getGamePadState() != 0) {
-            lbl_8055EF74 = -1;
+            sUiFadeResult = -1;
             break;
         }
         if (sp[1] > f28) {
@@ -656,7 +656,7 @@ s32 fn_802168F0(void *arg0) {
     }
     removeUiAnimeTailNode();
     if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) pauseTimer();
-    return lbl_8055EF74;
+    return sUiFadeResult;
 }
 #pragma pop
 
