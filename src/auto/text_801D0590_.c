@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* The game's two listener lists.  An object hands one of its sub-objects to
-   fn_801D0590 (sDispatchList) or fn_801D0800 (sDispatchList2) to be called later,
+   addToDispatchList (sDispatchList) or fn_801D0800 (sDispatchList2) to be called later,
    and takes it back out with removeFromDispatchList / removeFromSecondDispatchList when it goes away; the
    rest of this file is the loops that walk one list and call one of every
    entry's virtual functions.  The order of the entries means nothing: removing
@@ -33,7 +33,7 @@ extern DispatchList sDispatchList2[];
 __declspec(section ".data") extern DispatchList sDispatchList[];
 #pragma scheduling invalid_target
 /* Append a listener (called back later by this file's dispatch walkers) to the first listener list, growing its count. */
-void fn_801D0590(void* listener) {
+void addToDispatchList(void* listener) {
     DispatchList* list = sDispatchList;
     void** items = list->items;
     int count = list->count++;
@@ -67,7 +67,7 @@ static inline void DispatchList_RemoveAt1(int index) {
     sDispatchList[0].count = sDispatchList[0].count - 1;
 }
 
-/* Take an object out of the first listener list, the counterpart of fn_801D0590:
+/* Take an object out of the first listener list, the counterpart of addToDispatchList:
  * find it, then let the list's last entry move into the slot it frees.  An
  * object that is not in the list is left alone. */
 /* Removes an object from the first listener list (counterpart of its add function): finds it and moves the list's last entry into the freed slot; an object not in the list is left alone. */ void removeFromDispatchList(void *object) {

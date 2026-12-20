@@ -2068,7 +2068,7 @@ extern void *createSoundObject(void *, s32);
 extern void *fn_8000AC38(void);
 extern void fn_801679F0(void);
 extern void fn_801777CC(void *);
-extern void fn_801D0590(void *);
+extern void addToDispatchList(void *);
 extern void fn_801D0800(void *);
 extern void fn_80167834(void);
 extern void registerSceneObjects(void);
@@ -2151,7 +2151,7 @@ extern "C" void *createBetamaster(void) {
         obj[0x9E0] = 0;
         *(s32 *)(obj + 0xFE4) = 0;
         if (obj != 0) fn_801777CC(obj + 4);
-        if (obj) fn_801D0590(obj + 8);
+        if (obj) addToDispatchList(obj + 8);
         if (obj != 0) fn_801D0800(obj + 0xC);
         *(void * *)(obj + 0x444) = createSoundObject(strings + 0x488, 1);
         *(void * *)(obj + 0x448) = createSoundObject(strings + 0x498, 1);
@@ -2660,7 +2660,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         if (object) { if (object) object->destroy(1); }
         object = *(Cleanup8014E9C4 **)(master+0x448);
         if (object) { if (object) object->destroy(1); }
-        /* the three sub-objects fn_801777CC / fn_801D0590 / fn_801D0800 built */
+        /* the three sub-objects fn_801777CC / addToDispatchList / fn_801D0800 built */
         subObject = master; if (master) subObject = master+12; removeFromSecondDispatchList(subObject);
         subObject = master; if (master) subObject = master+8; removeFromDispatchList(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);

@@ -11,7 +11,7 @@ extern f32 lbl_80564E50;
 extern char lbl_8034AEF8[], lbl_8034AF04[];
 extern int fn_801FB1F4(int);
 extern int operatorNewArray(int, const char *);
-extern void fn_801D0590(void *);
+extern void addToDispatchList(void *);
 extern void fn_801D0800(void *);
 extern void *memset(void *, int, unsigned int);
 void updateTreeHits(void);
@@ -144,7 +144,7 @@ void *allocTreeHitRecord(void) {
 #define namedAlloc     operatorNewArray  /* heap allocation tagged with a name */
 #define treeListName   lbl_8034AEF8 /* "treehittree" */
 #define invalidName    lbl_8034AF04 /* "???INVALID???" */
-#define pushDispatch   fn_801D0590  /* push on the first dispatch list */
+#define pushDispatch   addToDispatchList  /* push on the first dispatch list */
 #define pushDispatch2  fn_801D0800  /* push on the second dispatch list */
 #define fZero          lbl_80564E50 /* 0.0f */
 

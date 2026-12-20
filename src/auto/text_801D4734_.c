@@ -3729,7 +3729,7 @@ extern "C" int fn_801D8634(void *out, void *obj) {
     extern char lbl_803385D0[];
     extern char lbl_80339050[];
     extern int surfaceTypeFromName(void);
-    extern void fn_801D0590(void *);
+    extern void addToDispatchList(void *);
     struct Dummy {
         virtual void v0();
         virtual void v1();
@@ -3750,7 +3750,7 @@ extern "C" int fn_801D8634(void *out, void *obj) {
     *(int *)((char *)out + 0x1C) = surfaceTypeFromName();
     result = (int)out;
     if (out != 0) {
-        fn_801D0590((char *)out + 4);
+        addToDispatchList((char *)out + 4);
         *(int *)((char *)out + 0x18) = 1;
         result = 1;
         *(float *)((char *)out + 0x10) = 0.0f;
