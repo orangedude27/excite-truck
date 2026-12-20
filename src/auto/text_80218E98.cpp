@@ -5362,7 +5362,7 @@ extern "C" void updateMenuSelectionTween(void *menu, s32 frameNow) {
     widget->active = 0;
 }
 
-extern "C" void updateMenuWidgetIfActive(void *widget) {
+/* Run this widget's vf13() update handler if its active flag (+0x258) is set */ extern "C" void updateMenuWidgetIfActive(void *widget) {
     /* If this widget's +0x258 flag byte is set, run its vf13() handler. */
     if (*(u8 *)((u8 *)widget + 0x258) != 0)
         ((VfObj *)widget)->vf13();
