@@ -305,9 +305,7 @@ extern "C" f32 legacyTextScreenX(f32 x) {
 
 extern "C" f32 legacyTextScreenY(f32 y) {
     /* Mirrors a layout Y coordinate about the 240-unit screen height, paired with legacyTextScreenX (X + 320), for legacy-version text entries. */
-#define SCREEN_HEIGHT sScreenMirrorY
-    return SCREEN_HEIGHT - y;
-#undef SCREEN_HEIGHT
+    return sScreenMirrorY - y;
 }
 
 #pragma push
