@@ -2483,7 +2483,7 @@ extern "C" void FreeTrack__Q46nw4hbm3snd6detail20MmlSeqTrackAllocatorFPQ46nw4hbm
     }
 }
 #pragma pop
-extern "C" void fn_800EE428(void* allocator, void* buffer, u32 bufferSize) {
+extern "C" void initMmlSeqTrackAllocator(void* allocator, void* buffer, u32 bufferSize) {
     /* Initialise an MmlSeqTrackAllocator: set up the PoolImpl embedded at +8 as a
      * free list of 0xD4-byte MmlSeqTrack slots carved out of the given buffer. */
     CreateImpl__Q46nw4hbm3snd6detail8PoolImplFPvUlUl((u8*)allocator + 8, buffer, bufferSize, 0xD4);
@@ -2500,7 +2500,7 @@ extern u8 lbl_803237EC[];
 #pragma pop
 extern "C" void fn_800EE434(void* allocator) {
     /* Tear down an MmlSeqTrackAllocator (SDK MmlSeqTrackAllocator::~...): destroy
-     * the PoolImpl embedded at +8 that fn_800EE428 set up. */
+     * the PoolImpl embedded at +8 that initMmlSeqTrackAllocator set up. */
     DestroyImpl__Q46nw4hbm3snd6detail8PoolImplFPvUl((u8*)allocator + 8);
 }
 

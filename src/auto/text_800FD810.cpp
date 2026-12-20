@@ -991,7 +991,7 @@ extern "C" const char lbl_80325B44[];
 extern "C" const char lbl_80325B70[];
 
 extern "C" u32 CreateImpl__Q46nw4hbm3snd6detail8PoolImplFPvUlUl(void*, void*, u32, u32);
-extern "C" u32 fn_800EE428(void*, void*, u32);
+extern "C" u32 initMmlSeqTrackAllocator(void*, void*, u32);
 extern "C" s32 fn_800F2814(void*);
 extern "C" s32 SetupSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePPvPv(void*, void*, void**, void*);
 extern "C" const char lbl_80325AA4[];
