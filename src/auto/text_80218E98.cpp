@@ -862,7 +862,7 @@ extern "C" void callWidgetWithOffset(void *widget, s32 dx, s32 dy) {
         *(s32 *)((u8 *)widget + 8) + dy);
 }
 #pragma scheduling on
-extern "C" void setWidgetEdges(void *widget, s32 width, s32 height) {
+/* Compute a widget's right/bottom edge fields (+0xC/+0x10) from its left/top position (+4/+8) plus the given width and height. */ extern "C" void setWidgetEdges(void *widget, s32 width, s32 height) {
     /* Set the widget's right/bottom edges (+0xC/+0x10) from its left/top position plus the given width and height. */
     *(s32 *)((u8 *)widget + 0xC) = *(s32 *)((u8 *)widget + 4) + width;
     *(s32 *)((u8 *)widget + 0x10) = *(s32 *)((u8 *)widget + 8) + height;
