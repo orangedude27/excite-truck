@@ -3493,7 +3493,7 @@ extern "C" void fn_801D83AC(void *effect) {
 }
 #pragma cplusplus reset
 
-int fn_801D83BC(void *arg0) {
+int isFlag0x30Clear(void *arg0) {
     /* Returns nonzero while this object's flag byte at +0x30 is clear (zero). */
     typedef struct {
         unsigned char _pad[0x30];
