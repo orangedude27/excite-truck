@@ -669,7 +669,7 @@ extern s32 sDlatLongTimesTag[];
     return res;
 }
 #pragma scheduling reset
-void updatePathFollowerRange(void *follower) {
+/* Read the path offset from the follower's resource and run updatePathFollower over the 8-unit range starting there. */ void updatePathFollowerRange(void *follower) {
     /* Read the path offset from the follower's resource and run the update over the 8-unit range starting there. */
     int start = *(int *)(*(char **)((char *)follower + 0x2C) + 0x1C);
     updatePathFollower((int)follower, start, start + 8, 1, 0);
