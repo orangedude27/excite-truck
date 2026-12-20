@@ -1241,11 +1241,11 @@ void clearTrackMusicRequest(void) {
 #undef gPendingSong
 }
 
-#pragma dont_inline fn_802EC138
+#pragma dont_inline enableSound
 /* Mark the sound/music state as enabled (gSoundEnabled). On the first enable,
    while that flag was still clear, also set gSoundStartPending — the pending-start
    flag the mixer uses to hold the volume at its default until it is cleared. */
-void fn_802EC138(void) {
+void enableSound(void) {
     if ((unsigned char)gSoundEnabled == 0) {
         gSoundStartPending = 1;
     }
@@ -1277,7 +1277,7 @@ void fn_802EC1C0(float volume) {
        enabled (gSoundEnabled), re-run the enable helper so the new volume takes effect. */
     lbl_8055D270 = volume;
     if ((unsigned char)gSoundEnabled != 0) {
-        fn_802EC138();
+        enableSound();
     }
 }
 #pragma dont_inline reset

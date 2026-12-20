@@ -837,38 +837,38 @@ void trackMusicSetSlotStates(int slotState) {
     }
 }
 
+#pragma push
 #pragma opt_dead_assignments off
+#pragma opt_dead_code off
+#pragma optimize_for_size on
 long fn_80210570(void) {
     long val = 3;
     char *ptr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
     long i;
-    long j;
 
     for (i = 0; i < 48; i += 3) {
-        for (j = 0; j < 1; j++) {
-            if (val == 3) {
-                val = *(long *)(ptr + 0x000);
-            } else if (*(long *)(ptr + 0x000) != val) {
-                return 2;
-            }
+        if (val == 3) {
+            val = *(long *)(ptr + 0x000);
+        } else if (*(long *)(ptr + 0x000) != val) {
+            return 2;
+        }
 
-            if (val == 3) {
-                val = *(long *)(ptr + 0x064);
-            } else if (*(long *)(ptr + 0x064) != val) {
-                return 2;
-            }
+        if (val == 3) {
+            val = *(long *)(ptr + 0x064);
+        } else if (*(long *)(ptr + 0x064) != val) {
+            return 2;
+        }
 
-            if (val == 3) {
-                val = *(long *)(ptr + 0x0C8);
-            } else if (*(long *)(ptr + 0x0C8) != val) {
-                return 2;
-            }
+        if (val == 3) {
+            val = *(long *)(ptr + 0x0C8);
+        } else if (*(long *)(ptr + 0x0C8) != val) {
+            return 2;
+        }
 
-            if (val == 3) {
-                val = *(long *)(ptr + 0x12C);
-            } else if (*(long *)(ptr + 0x12C) != val) {
-                return 2;
-            }
+        if (val == 3) {
+            val = *(long *)(ptr + 0x12C);
+        } else if (*(long *)(ptr + 0x12C) != val) {
+            return 2;
         }
 
         ptr += 0x190;
@@ -885,6 +885,7 @@ long fn_80210570(void) {
         return 0;
     }
 }
+#pragma pop
 /* Per-frame track-music update: load any unloaded song bank, rebuild the song
  * list when the dash's song count changes, and while a song is selected hand
  * it to the music system when nothing is on hold and the race is outside the
@@ -941,7 +942,7 @@ void trackMusicUpdate(unsigned char mute) {
         }
         if (fn_802EC124() == -1 && holdSongChange == 0) {
             fn_802EC11C(gTrackMusicCurrentSong);
-            fn_802EC138();
+            enableSound();
             resource = *(struct Dummy_802113D8 **)((char *)getContestSlotEntry(*(long *)getRaceStateBlock()) + 0x20);
             resource->f6(&lbl_8055B674, lbl_8033C970);
             if (*(long *)findTrackMusicEntry() == 1 && gTrackMusicSongCount > 0) {
@@ -952,7 +953,7 @@ void trackMusicUpdate(unsigned char mute) {
             if (mute != 0) {
                 muteTrackMusic();
             } else {
-                fn_802EC138();
+                enableSound();
             }
         }
         gTrackMusicMuted = mute;
