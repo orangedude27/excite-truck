@@ -1163,7 +1163,7 @@ extern "C" char lbl_8032EC98[];
 }
 #pragma push
 #pragma opt_propagation off
-extern "C" void *CloseCallTracker_create(void *arg0, s32 arg1, s32 arg2, void *arg3)
+/* Construct a 0x2DC-byte CloseCallTracker: base vtable then the close-call vtable, zero the sub-entries, store config/course and the 2.5 gain, and attach a missflag.sfx SoundDash. */ extern "C" void *CloseCallTracker_create(void *arg0, s32 arg1, s32 arg2, void *arg3)
 {
   struct Tail
   {
