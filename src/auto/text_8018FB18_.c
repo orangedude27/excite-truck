@@ -977,9 +977,9 @@ extern "C" void fn_80190388(void *arg0)
 
 #pragma scheduling on
 
-s32 isChildFlagsBit3Set(void *obj) {
+/* Return 1 if bit 3 of the packed flags byte at +7 of the child object (container+8) is set, else 0. */ s32 isChildFlagsBit3Set(void *container) {
     /* Return bit 3 of the packed flags byte at +7 of the child object referenced by obj+8, normalized to 0/1. */
-    s32 bit = (*(u8 *)((char *)*(void **)((char *)obj + 8) + 7) >> 3) & 1;
+    s32 bit = (*(u8 *)((char *)*(void **)((char *)container + 8) + 7) >> 3) & 1;
     return (s32)((u32)(-bit | bit) >> 31);
 }
 
