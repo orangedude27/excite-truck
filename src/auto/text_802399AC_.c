@@ -894,8 +894,8 @@ s32 canStepSelectorForward(UiSelector *selector) {
 }
 
 /* Return the value in the selector's +0x10 table at its current +0x18 index. */
-s32 getCurrentSequenceEntry(void *selector) {
-    return ((s32 *)*(char **)((char *)selector + 0x10))[*(s32 *)(*(char **)((char *)selector + 0x18))];
+/* Returns the entry in the sequence's table (+0x10) at its cursor index (+0x18). */ s32 getCurrentSequenceEntry(void *sequence) {
+    return ((s32 *)*(char **)((char *)sequence + 0x10))[*(s32 *)(*(char **)((char *)sequence + 0x18))];
 }
 
 /* Step the selector's +0x1C index back by one, wrapping to count-1 when it reaches zero. */
