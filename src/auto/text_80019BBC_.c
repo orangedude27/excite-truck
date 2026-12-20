@@ -668,92 +668,26 @@ struct EntryData {
     unsigned char occupied;
 };
 #pragma processor gekko
-int fn_8001B308(const void *arg0, int arg1, int arg2) {
-    int index;
-    int group;
-    unsigned char *base;
-    int status;
+int fn_8001B308(const float *pos, int arg1, int arg2) {
+    struct EntryData *entry = (struct EntryData *)lbl_803583C8;
+    int i;
 
-    status = 0;
-    base = (unsigned char *)&lbl_803583C8;
-    index = 0;
-    for (group = 0; group < 4; group++) {
-        if (base[0x10] == 0) {
-            *(int *)(base + 0) = arg1;
-            status = 1;
-            {
-                float second = *((float *)arg0 + 1);
-                *(int *)(base + 4) = arg2;
-                {
-                    float first = *(float *)arg0;
-                    *(float *)(base + 8) = first;
-                    *(float *)(base + 0xC) = second;
-                }
-            }
-            base[0x10] = 1;
+    for (i = 0; i < 16; i++) {
+        int found;
+        if (!entry->occupied) {
+            entry->first = arg1;
+            entry->second = arg2;
+            entry->x = pos[0];
+            entry->y = pos[1];
+            entry->occupied = 1;
+            found = 1;
         } else {
-            status = 0;
+            found = 0;
         }
-        if (status != 0) return index;
-        index++;
-
-        if (base[0x24] == 0) {
-            *(int *)(base + 0x14) = arg1;
-            status = 1;
-            {
-                float second = *((float *)arg0 + 1);
-                *(int *)(base + 0x18) = arg2;
-                {
-                    float first = *(float *)arg0;
-                    *(float *)(base + 0x1C) = first;
-                    *(float *)(base + 0x20) = second;
-                }
-            }
-            base[0x24] = 1;
-        } else {
-            status = 0;
+        if (found) {
+            return i;
         }
-        if (status != 0) return index;
-        index++;
-
-        if (base[0x38] == 0) {
-            *(int *)(base + 0x28) = arg1;
-            status = 1;
-            {
-                float second = *((float *)arg0 + 1);
-                *(int *)(base + 0x2C) = arg2;
-                {
-                    float first = *(float *)arg0;
-                    *(float *)(base + 0x30) = first;
-                    *(float *)(base + 0x34) = second;
-                }
-            }
-            base[0x38] = 1;
-        } else {
-            status = 0;
-        }
-        if (status != 0) return index;
-        index++;
-
-        if (base[0x4C] == 0) {
-            *(int *)(base + 0x3C) = arg1;
-            status = 1;
-            {
-                float second = *((float *)arg0 + 1);
-                *(int *)(base + 0x40) = arg2;
-                {
-                    float first = *(float *)arg0;
-                    *(float *)(base + 0x44) = first;
-                    *(float *)(base + 0x48) = second;
-                }
-            }
-            base[0x4C] = 1;
-        } else {
-            status = 0;
-        }
-        if (status != 0) return index;
-        base += 0x50;
-        index++;
+        entry++;
     }
     return -1;
 }
