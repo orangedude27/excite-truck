@@ -427,7 +427,7 @@ extern f32 lbl_80562990;
 extern f32 sEventTimeBase;
 /* Return the current event/contest elapsed time: the stored time base (sEventTimeBase)
  * plus the current game time (sCurrentGameTime). */
-f32 getEventElapsed(void) {
+/* Returns the current event/contest elapsed time: stored time base plus current game time. */ f32 getEventElapsed(void) {
     register f32 gameTime = sCurrentGameTime;
     return sEventTimeBase + gameTime;
 }
