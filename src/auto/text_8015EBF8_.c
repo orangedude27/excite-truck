@@ -1091,7 +1091,7 @@ void fn_8016027C(void *vec, f32 x, f32 y) {
     *(struct Pair *)dest = *(struct Pair *)source;
 }
 
-f32 copyXZComponents(f32 *out, f32 *vec) {
+/* Copies a 3D vector's X and Z components (elements 0 and 2) into a 2D vector, returning X. */ f32 copyXZComponents(f32 *out, f32 *vec) {
     /* Copy a 3D vector's X and Z components (elements 0 and 2) into a 2D vector, returning X. */
     f32 x = vec[0];
     f32 z = vec[2];
