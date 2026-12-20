@@ -701,7 +701,7 @@ int getCareerResultScore(int playerIndex) {
    Reads the active index with getCurrentIdentSlot and reads that entry's first word
    from the 8-byte-record table at gCareerResults via getCareerResultScore. The alarm
    itself is unused. */
-void fn_8027DEAC(void *alarm) {
+void getCurrentPlayerCareerScore(void *alarm) {
     getCareerResultScore(getCurrentIdentSlot(alarm));
 }
 

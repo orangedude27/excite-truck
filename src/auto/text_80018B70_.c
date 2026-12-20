@@ -18,7 +18,7 @@ extern const char lbl_80558C50[] __attribute__((section(".sdata2")));
 extern const char lbl_802FD2F4[];
 extern const char lbl_802FD308[];
 void fn_80018B74(void);
-void fn_8027DEAC(void);
+void getCurrentPlayerCareerScore(void);
 void achievementCounterAlarmCallback(s32);
 s32 stricmp(const char *, const char *);
 extern char lbl_8055D588;
@@ -52,7 +52,7 @@ typedef struct UnlockableTable {
 // split_file divides it into the game's real files (file_status shows its range).
 
 void fn_80018B70(void) {
-#define GetCurrentPlayerMode fn_8027DEAC
+#define GetCurrentPlayerMode getCurrentPlayerCareerScore
     /* GetCurrentPlayerUnlockMode: tail-call thunk forwarding to the per-player
        mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
     GetCurrentPlayerMode();
