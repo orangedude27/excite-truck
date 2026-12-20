@@ -26,10 +26,10 @@ int mbtowcNoconv(short *pwc, unsigned char *s, int n) {
     return 1;
 }
 
-int wctombNoconv(signed char *s, signed char wchar) {
-    /* wctomb for the no-conversion locale: store the wide char as one byte and return 1, or 0 if s is null. */
-    if (s == 0) return 0;
-    *s = wchar;
+/* wctomb for the no-conversion locale: store the wide char as one byte and return 1, or 0 if s is null. */
+int wctombNoconv(signed char *dest, signed char wideChar) {
+    if (dest == 0) return 0;
+    *dest = wideChar;
     return 1;
 }
 
