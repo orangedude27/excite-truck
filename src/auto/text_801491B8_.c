@@ -3797,7 +3797,7 @@ extern s32 isNearlyZero(f32); /* true when a float is effectively zero */
 extern void fn_80149650(void); /* frame-driven sine oscillation, period 0x40 (result in f1) */
 extern void fn_80151C98(void *, s32); /* apply a packed appearance value to an entry */
 extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor t */
-extern void *fn_801538E4(void *); /* address an entry's 0x14-byte colour record */
+extern void *getEntryColorRecord(void *); /* address an entry's 0x14-byte colour record */
 extern void fn_80167844(void);
 extern void fn_8016A438(void);
 extern s32 getCurrentPlayerIndex(void);
@@ -3826,7 +3826,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
     (mode word at +4: 0 = never, 1 = always, otherwise the float at +0x1C must
     be within float-epsilon of 1.0), each entry whose blend float (+0x34) is
     still near zero and whose enable byte (+0xCC) is set gets its light colour
-    replaced by a blend of the entry's two stored colour records (fn_801538E4),
+    replaced by a blend of the entry's two stored colour records (getEntryColorRecord),
     driven by the shared frame-counter sine oscillation of period 0x40
     (fn_80149650) and applied through fn_80151C98. */
  void *manager = managerArg;
@@ -3859,8 +3859,8 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
      blend = *(f32 *)((u8 *)entry + 0x34);
      if (isNearlyZero(blend) != 0 && animateColors != 0 && ((u8 *)entry)[0xCC] != 0) {
          blend = ((f32 (*)(void))fn_80149650)();
-         colorRecordA = fn_801538E4(entry);
-         colorRecordB = fn_801538E4(entry);
+         colorRecordA = getEntryColorRecord(entry);
+         colorRecordB = getEntryColorRecord(entry);
          fn_80151C98(entry, fn_801537CC(*(s32 *)((char *)colorRecordB + 4), *(s32 *)colorRecordA, blend));
      }
      entryOffset += 4;
@@ -4322,7 +4322,7 @@ s32 fn_801537CC(s32 arg0, s32 arg1, f32 t) {
     out[3] = (u8)((s32)(a3 + t * delta3));
     return *(s32 *)out;
 }
-void *fn_801538E4(void *entry) {
+void *getEntryColorRecord(void *entry) {
     s32 index = *(s32 *)((u8 *)entry + 0x38) + *(s32 *)((u8 *)entry + 0x14);
     /* Address the 0x14-byte record at index (sum of the two fields at +0x38 and +0x14) in the table at entry+0x3C. */
     return (void *)((u8 *)entry + (index * 0x14) + 0x3C);
