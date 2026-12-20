@@ -717,7 +717,7 @@ void fn_802CDB5C(int arg0) {
 #pragma opt_propagation reset
 void mlistRelocatePointer(int *, int);
 void mlistRelocatePointer1C(int *, int);
-void fn_802CE290(int *, int);
+void mlistRelocatePointer24(int *, int);
 void mlistRelocatePointerAlt(int *, int);
 void mlistRelocatePointerAlt2(int *, int);
 void mlistRelocatePointerAlt3(int *, int);
@@ -882,7 +882,7 @@ void fn_802CDDC8(void *arg0, int arg1)
   t_27 = base[0x91]; base[0x91] = base[0x92]; base[0x92] = t_27;
   mlistRelocatePointer((int *) (base + 0x14), arg1);
   mlistRelocatePointer1C((int *) (base + 0x1C), arg1);
-  fn_802CE290((int *) (base + 0x24), arg1);
+  mlistRelocatePointer24((int *) (base + 0x24), arg1);
   mlistRelocatePointerAlt((int *) (base + 0x2C), arg1);
   offset = 0;
   index = 0;
@@ -970,7 +970,7 @@ void mlistRelocatePointer1C(int *value, int delta) {
     }
 }
 
-/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void fn_802CE290(int *value, int delta) {
+/* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */ void mlistRelocatePointer24(int *value, int delta) {
     /* Add delta to *value (rebasing a stored pointer/handle), leaving a zero (null) sentinel unchanged. */
     int ptr = *value;
     if (ptr != 0) {
