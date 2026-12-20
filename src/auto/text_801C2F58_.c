@@ -2424,7 +2424,7 @@ void selectInterludeFollow(void) {
 }
 
 /* Debug-menu callback: select interlude mode 1 and reopen the AI-think interlude's menu. */
-void fn_801C8190(void) {
+void selectInterludeMode1(void) {
     #define enterDebugMenuMode enableNearestIndexDebugMenu
     sInterludeMode = 1;
     enterDebugMenuMode();
@@ -2985,7 +2985,7 @@ void fn_801C855C(void)
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
   items[2].name = (void *) (base + 0x87c);
-  items[2].callback = (void *) fn_801C8190;
+  items[2].callback = (void *) selectInterludeMode1;
   items[2].id = 0x18;
   items[2].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x60)));
