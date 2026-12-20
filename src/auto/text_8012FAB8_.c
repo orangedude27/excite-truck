@@ -604,7 +604,7 @@ extern void boundedSprintf(void *, ...);
 __declspec(section ".sdata") extern char sFmtPlainDec[];
 __declspec(section ".sdata") extern char sFmtSepPad[];
 __declspec(section ".sdata") extern char sTimeColonSep[];
-__declspec(section ".sdata") extern char lbl_80559AF0[];
+__declspec(section ".sdata") extern char sFmtChar[];
 __declspec(section ".sdata") extern char lbl_80559AF4[];
 extern char lbl_8032B240[];
 typedef struct {
@@ -765,7 +765,7 @@ void formatTime(char *out, int size, int level, float seconds) {
         hasPrev = 1;
     }
     if (level >= 3) {
-        boundedSprintf(tenthsSep, 8, lbl_80559AF0, *gLocaleInfo);
+        boundedSprintf(tenthsSep, 8, sFmtChar, *gLocaleInfo);
         if (hasPrev)
             boundedSprintf(tenthsStr, 10, sFmtSepPad, tenthsSep, 1, tenths);
         else
@@ -780,7 +780,7 @@ void formatTime(char *out, int size, int level, float seconds) {
             boundedSprintf(hundredthsStr, 10, sFmtPlainDec, hundredths);
         time_append(buf, 100, hundredthsStr);
     }
-    boundedSprintf(out, size, lbl_80559AF0, 1);
+    boundedSprintf(out, size, sFmtChar, 1);
     sepTable = lbl_802F8E78;
     for (p = buf; *p != 0; p++) {
         found = 0;
