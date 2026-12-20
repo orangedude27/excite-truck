@@ -3,7 +3,7 @@
 
 extern char lbl_8055E160;
 extern int difficultyPrefixes[3];
-extern char lbl_8042F858[];
+extern char gAiSkillSpeedTable[];
 extern int stageRowFractions[];
 extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
@@ -332,9 +332,9 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
         sp8[0] = ((float *)arg0)[0];
         sp8[1] = ((float *)arg0)[1];
     }
-    *(float *)(lbl_8042F858 + 0x48) = ((float (*)(int *))setDriverSpeedFactor)(a);
-    *(float *)lbl_8042F858 = sp8[1];
-    n = getCarDefCount(lbl_8042F858);
+    *(float *)(gAiSkillSpeedTable + 0x48) = ((float (*)(int *))setDriverSpeedFactor)(a);
+    *(float *)gAiSkillSpeedTable = sp8[1];
+    n = getCarDefCount(gAiSkillSpeedTable);
     pp = pr;
     for (i = 0; i < n; i++) {
         int *p = (int *)getCarDef(i);
@@ -363,7 +363,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     if ((float)(count - 1) > f31) f31 = (float)(count - 1);
     for (int k = 0; k < count; k++) {
         float d = (float)k / f31;
-        *(float *)(lbl_8042F858 + es[k].idx * 8 + 8) = *(float *)lbl_8042F858 - d * sp8[0];
+        *(float *)(gAiSkillSpeedTable + es[k].idx * 8 + 8) = *(float *)gAiSkillSpeedTable - d * sp8[0];
     }
     q = (int *)es;
     for (int k = 0; k < count; k++) {
@@ -373,7 +373,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     qsort(es, count, 12, fn_8013A6C4);
     for (int k = 0; k < count; k++) {
         float d = (float)k / f31;
-        *(float *)(lbl_8042F858 + es[k].idx * 8 + 0xC) = *(float *)lbl_8042F858 - d * sp8[0];
+        *(float *)(gAiSkillSpeedTable + es[k].idx * 8 + 0xC) = *(float *)gAiSkillSpeedTable - d * sp8[0];
     }
     {
         void *obj;
@@ -393,12 +393,12 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
             has = vobj->hasProp(base + 0xF4);
             if (has != 0) {
                 vobj = *(VObj **)((char *)obj + 0x58);
-                *(float *)(lbl_8042F858 + idx * 8 + 8) = sp8[1] * vobj->getProp(base + 0xF4);
+                *(float *)(gAiSkillSpeedTable + idx * 8 + 8) = sp8[1] * vobj->getProp(base + 0xF4);
             }
             vobj = *(VObj **)((char *)obj + 0x58);
             if (vobj->hasProp(base + 0x10C) != 0) {
                 vobj = *(VObj **)((char *)obj + 0x58);
-                r = lbl_8042F858 + idx * 8;
+                r = gAiSkillSpeedTable + idx * 8;
                 *(float *)(r + 0xC) = sp8[1] * vobj->getProp(base + 0x10C);
                 if (has == 0)
                     *(float *)(r + 8) = *(float *)(r + 0xC);
@@ -454,9 +454,9 @@ void fn_8013B56C(void) {
 #pragma scheduling invalid_target
 void *getAiSkillSpeedEntry(int index) {
     /* Return the address of the index-th 8-byte entry in the AI skill/speed
-       table lbl_8042F858 (an 8-byte header followed by entries of two floats:
+       table gAiSkillSpeedTable (an 8-byte header followed by entries of two floats:
        a skill-range value and a speed-factor value). */
-    return lbl_8042F858 + 8 + index * 8;
+    return gAiSkillSpeedTable + 8 + index * 8;
 }
 #pragma scheduling on
 extern void **getDeitySlotThunk(void);
@@ -514,7 +514,7 @@ float getAiQualifyTime(int entryIndex) {
 
 /* Set both float fields (offsets +8 and +0xC) of table entry `index` to `value`. */
 /* Set both float fields (skill-range and speed-factor) of AI table entry `index` to `value`. */ void setAiSkillSpeedEntry(int index, float value) {
-    char *entry = lbl_8042F858 + index * 8;
+    char *entry = gAiSkillSpeedTable + index * 8;
     *(float *)(entry + 0xC) = value;
     *(float *)(entry + 8) = value;
 }
