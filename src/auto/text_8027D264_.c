@@ -692,17 +692,17 @@ void checkPlayerGroupListValid(void) {
 }
 
 #pragma dont_inline on
-int fn_8027DE98(int playerIndex) {
+int getCareerResultScore(int playerIndex) {
     return *(int *)((char *)&gCareerResults + playerIndex * 8);
 }
 #pragma dont_inline reset
 
 /* OS alarm callback: refresh the value tied to the currently selected ident.
    Reads the active index with getCurrentIdentSlot and reads that entry's first word
-   from the 8-byte-record table at gCareerResults via fn_8027DE98. The alarm
+   from the 8-byte-record table at gCareerResults via getCareerResultScore. The alarm
    itself is unused. */
 void fn_8027DEAC(void *alarm) {
-    fn_8027DE98(getCurrentIdentSlot(alarm));
+    getCareerResultScore(getCurrentIdentSlot(alarm));
 }
 
 void* getRankOverride(void) {
