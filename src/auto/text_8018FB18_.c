@@ -2936,7 +2936,7 @@ void translatePositionBy(float * __restrict dst, float * __restrict src) {
     dst[6] = z;
 }
 
-/* Reset the float field at offset 0x40 of the object (its path-progress value) to 0.0f. */
+/* Virtual-method-style helper: zero the float field at offset 0x40 of the object. */
 void zeroFloatField40(void *object) {
     *(float *)((char *)object + 0x40) = gConstFloatZero;
 }
