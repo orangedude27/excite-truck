@@ -22054,7 +22054,7 @@ void PORT_DlcEstablishCnf(void *p_mcb, u8 dlci, u16 mtu, u16 result) {
  * tied to any port is refused by answering with a zero parameter mask. */
 void PORT_PortNegInd(void *p_mcb, u8 dlci, u8 *p_pars, u16 param_mask) {
     extern char lbl_80319380[];                    /* "PORT_PortNegInd" */
-    extern void fn_800937A0(void *, u16, u16, u16); /* RFCOMM_PortNegRsp() */
+    extern void rfcommPortNegRsp(void *, u16, u16, u16); /* RFCOMM_PortNegRsp() */
     u8 *port;
     u8 *parsDst;
     u8 *parsSrc;
@@ -22084,7 +22084,7 @@ void PORT_PortNegInd(void *p_mcb, u8 dlci, u8 *p_pars, u16 param_mask) {
             parsDst[0x57] = first; parsDst[0x58] = second;
             first = parsSrc[8];
             parsDst[0x59] = first;
-            ((void (*)(void *, u16, void *, u16))fn_800937A0)(p_mcb, dlci, parsSrc, 0);
+            ((void (*)(void *, u16, void *, u16))rfcommPortNegRsp)(p_mcb, dlci, parsSrc, 0);
             return;
         }
         *((u8 *)p_mcb + dlci + 0x24) = port[0]; /* p_mcb->port_inx[dlci] = p_port->inx */
@@ -22102,7 +22102,7 @@ void PORT_PortNegInd(void *p_mcb, u8 dlci, u8 *p_pars, u16 param_mask) {
     parsDst[0x57] = first; parsDst[0x58] = second;
     first = parsSrc[8];
     parsDst[0x59] = first;
-    ((void (*)(void *, u16, void *, u16))fn_800937A0)(p_mcb, dlci, parsSrc, param_mask);
+    ((void (*)(void *, u16, void *, u16))rfcommPortNegRsp)(p_mcb, dlci, parsSrc, param_mask);
 }
 
 extern char lbl_80319240[];
@@ -24461,7 +24461,7 @@ void RFCOMM_PortNegReq(void *mcb, u8 dlci, void *pars) {
     rfc_port_timer_start(port, 0x3c);
 }
 
-void fn_800937A0(void *mcb, u16 dlci, u16 pars, u16 mask) {
+void rfcommPortNegRsp(void *mcb, u16 dlci, u16 pars, u16 mask) {
     /* RFCOMM_PortNegRsp: send a Remote Port Negotiation response for dlci with the given
        parameters and mask, but only while the multiplexer control block is in state 5 (+0x6C). */
     if (*(u8 *)((u8 *)mcb + 0x6c) == 5)
