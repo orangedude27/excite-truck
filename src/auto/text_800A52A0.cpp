@@ -1317,7 +1317,7 @@ extern "C" s32 releaseResourceSlot(void *slotEntry) {
 
 #pragma dont_inline on
 /* Bind a request to a device object (its +0x2C request field) and report success. */
-extern "C" s32 bindRequestToDevice(void *device, s32 request) {
+/* VFiPF helper: store a request pointer in the device's +0x2C request field and return 0 for success. */ extern "C" s32 bindRequestToDevice(void *device, s32 request) {
     *(s32 *)((char *)device + 0x2C) = request;
     return 0;
 }
