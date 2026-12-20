@@ -6816,7 +6816,7 @@ extern "C" void fn_802237D0(void *list) {
 }
 
 extern "C" void clearMenuSoundListInputFlag(void *list) {
-    /* Clear the sound-list's input-disabled flag (MenuSoundList.disabled at 0x41C). */
+    /* Re-enable input on a menu sound list by clearing its disabled flag (MenuSoundList.disabled at 0x41C). */
     *(u8 *)((u8 *)list + 0x41C) = 0;
 }
 
