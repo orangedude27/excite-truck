@@ -20096,7 +20096,7 @@ void l2c_link_process_num_completed_pkts(u8 *p, u16 evt_len) {
 }
 
 /* Set l2cb's ACL buffer count (+2) and its matching transmit window (+4) to the controller's buffer count. */
-void setL2cNumAclBuffers(s16 numAclBuffers) {
+/* Set l2cb's num_lm_acl_bufs (+2) and controller_xmit_window (+4) from the controller's ACL buffer count. */ void setL2cNumAclBuffers(s16 numAclBuffers) {
     *(s16 *)(l2cbControlBlock + 2) = numAclBuffers;
     *(s16 *)(l2cbControlBlock + 4) = numAclBuffers;
 }
