@@ -1360,7 +1360,7 @@ extern int createParticleSim(int, int, int);
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern float PSQUATMultiply(void *, void *);
-extern void fn_801A2674(void *, int, int, float);
+extern void setShapeInfluenceParams(void *, int, int, float);
 extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
 extern float lbl_805624AC, lbl_805624F0, lbl_805624F4, lbl_805624F8;
 #pragma push
@@ -1462,7 +1462,7 @@ void fn_801AC544(void *arg0)
           float d = base + (factor * PSQUATMultiply(obj + 0x210, parent + 0x210));
           if (*((void **) (obj + 0x240)))
           {
-            fn_801A2674(*((void **) (obj + 0x240)), npoints, npoints + 5, d);
+            setShapeInfluenceParams(*((void **) (obj + 0x240)), npoints, npoints + 5, d);
           }
           parent = *((char **) (obj + 0x23c));
           m = (float *) (parent + 0x1ec);
