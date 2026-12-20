@@ -177,7 +177,7 @@ s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
 #undef expired
 }
 
-s32 isTimedUiGroupRunningCopy(void *arg0) {
+/* Return nonzero while this timed UI group's expired flag (+0x1C) is clear (it has not expired); tickTimedUiGroupCopy sets that flag when the start time at +0x18 runs out. */ s32 isTimedUiGroupRunningCopy(void *group) {
 #define expired field_1C
     /* Returns nonzero while this timer's expired flag at +0x1C is clear (timer still running). */
     typedef struct {
@@ -185,7 +185,7 @@ s32 isTimedUiGroupRunningCopy(void *arg0) {
         f32 field_18;
         u8 field_1C;
     } TimerObj;
-    return ((TimerObj *)arg0)->expired == 0;
+    return ((TimerObj *)group)->expired == 0;
 #undef expired
 }
 
