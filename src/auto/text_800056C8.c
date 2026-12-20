@@ -726,7 +726,7 @@ s32 fn_80006244(void) {
     return 0;
 }
 
-s32 fn_8000624C(void) {
+s32 noopSuccessStub(void) {
     /* No-op stub that always reports success (zero), like fn_80006244 above. */
     return 0;
 }
