@@ -2234,8 +2234,8 @@ extern "C" void fn_802A49F0(void* plane) {
 }
 
 // Forwards the virtual v7() call to the TPlaneSub member (m_a) of the given TBlackPlane.
-extern "C" void forwardV7ToFrontPlane(void* plane) {
-    ((ebi::title::TBlackPlane*)plane)->m_a->v7();
+/* Forward virtual v7() to the front-plane child (m_a at +4) of the given TBlackPlane. */ extern "C" void forwardV7ToFrontPlane(void* blackPlane) {
+    ((ebi::title::TBlackPlane*)blackPlane)->m_a->v7();
 }
 
 /* getType() implementation for the type-1 terrain item handler: returns its fixed type id, 1
