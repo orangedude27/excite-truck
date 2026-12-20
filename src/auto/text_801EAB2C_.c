@@ -64,8 +64,8 @@ void initBaseObject(void * __restrict object) {
 }
 
 /* Trampoline during SeqHeap setup: forward (id, object+0x34, object) to writePhysicsDebugChunk. */
-void appendInitRecord(void *object, long id) {
-    writePhysicsDebugChunk(id, (long)object + 0x34, (long)object);
+/* Constructor helper for model instances: forwards (id, descriptor stream at object+0x34, object) to writePhysicsDebugChunk. */ void appendInitRecord(void *instance, long recordId) {
+    writePhysicsDebugChunk(recordId, (long)instance + 0x34, (long)instance);
 }
 
 #pragma cplusplus on
