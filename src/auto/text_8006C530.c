@@ -4239,7 +4239,8 @@ UINT8 GKI_send_event(UINT8 task_id, UINT16 event) {
 }
 
 u8 gkiTaskIdStub(void) {
-    /* GKI_get_taskid: return the current GKI task ID (fixed at 2 in this build), used to tag timers and buffer headers. */
+    /* GKI_get_taskid duplicate: return the current GKI task ID (fixed at 2 in this build),
+       used to tag timers and buffer headers. */
     return 2;
 }
 
