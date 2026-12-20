@@ -1430,7 +1430,7 @@ extern void fn_8000E3B4(s32);
 extern void fn_8000E874(s32);
 extern void fn_8000EF74(s32);
 #pragma push
-#pragma scheduling gekko
+#pragma scheduling 750
 void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     s32 idx;
     Unk80350F88 *base;
@@ -1522,7 +1522,9 @@ void fn_80010FDC(char *name, s32 id) {
         entry->unk_0x3C = gFloatOne;
     }
 }
-#pragma ppc_psq_save off
+#pragma push
+#pragma use_lmw_stmw off
+#pragma scheduling 603
 void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     s32 idx;
     Unk80350F88 *base;
@@ -1542,7 +1544,7 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     entry->unk_0x3C = f;
     entry->unk_0x34 = a3;
 }
-#pragma ppc_psq_save reset
+#pragma pop
 /* Draw all three HUD lists for one player: list 0 (fn_8000E3B4), list 1 (fn_8000E874)
    and the shared layout list lbl_803514A0 (fn_8000EF74); a negative playerIndex
    selects the shared default layout. */
@@ -2034,7 +2036,7 @@ f32 fn_80011E60(void) {
     return verticalCenter * gFloatHalf;
 }
 
-f32 fn_80011EB0(s32 regionId) {
+f32 getRegionAnchorX(s32 regionId) {
     /* Horizontal anchor for layout region regionId: the [2] column of its
      * 5-float record in lbl_80350ED8, used as a target when easing a box's
      * centre toward the region. */

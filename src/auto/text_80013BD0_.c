@@ -58,7 +58,7 @@ extern f64 lbl_80560390;
 #define VCALL(slot, ofs) ((void *(*)(void *, void *))(*(void ***)obj)[slot])(obj, lbl_802FCB98 + (ofs))
 #define VC(slot, ofs) ((void *(*)(void *, void *))(*(void ***)obj)[slot])(obj, base + (ofs))
 #define CP8(R, q) do { (R).a = (q)->a; *(s32 *)&(R).x = *(s32 *)&(q)->x; *(s32 *)&(R).y = *(s32 *)&(q)->y; (R).d = (q)->d; (R).e = (q)->e; (R).f = (q)->f; (R).g = (q)->g; (R).h = (q)->h; } while (0)
-extern f32 fn_80011EB0(s32);
+extern f32 getRegionAnchorX(s32);
 extern f32 lbl_80560378, lbl_8056037C, lbl_80560380, lbl_80560384, lbl_80560388;
 extern void Abend_Panic(void *, ...);
 extern void hudSetEntryText(void *, void *, ...);
@@ -260,7 +260,7 @@ void drawLapInfoHudRow(void *arg0, void *name, s32 mode, char *first, char *seco
     L.g = -1;
   }
   t = smoothStep(farg0);
-  L.pos.x += t * (((lbl_80560388 + (L.pos.x + L.e)) + fn_80011EB0(*((s32 *) (((u8 *) lbl_8055D350) + 0x1C)))) - L.pos.x);
+  L.pos.x += t * (((lbl_80560388 + (L.pos.x + L.e)) + getRegionAnchorX(*((s32 *) (((u8 *) lbl_8055D350) + 0x1C)))) - L.pos.x);
   n = 0;
   if ((*((u8 *) (((u8 *) lbl_8055D350) + 1))) != 0)
   {
