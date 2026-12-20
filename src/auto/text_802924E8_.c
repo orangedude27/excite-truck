@@ -1517,7 +1517,7 @@ check:
 }
 #pragma scheduling on
 extern int randomIntBelow(int, void *, float, float, float);
-void fn_80294408(void *arg0, const float *arg1, const float *arg2) {
+void spawnWoodChunk(void *arg0, const float *arg1, const float *arg2) {
     int count;
     int offset;
     int index;
