@@ -909,7 +909,7 @@ void *getGhostState(void) {
 }
 
 /* Returns a pointer to the sub-object at offset 0x3E4 of the global 0x3F8-byte state block (sEventContext). */
-void *getSceneState(void) {
+/* Returns a pointer to the sub-object at offset 0x3E4 of the global 0x3F8-byte event-context block. */ void *getSceneState(void) {
     return sEventContext + 0x3E4;
 }
 
