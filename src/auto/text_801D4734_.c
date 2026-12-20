@@ -3598,7 +3598,7 @@ struct EmbeddedTrackEffectAse {
 #pragma pop
 
 /* Name accessor: returns the "EmbeddedTrackEffect_ASE" identifier string for this effect system. */
-void *getEmbeddedTrackEffectAseName(void) {
+/* Returns the "EmbeddedTrackEffect_ASE" resource name string. */ void *getEmbeddedTrackEffectAseName(void) {
     return lbl_80339038;
 }
 
