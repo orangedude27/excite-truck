@@ -2136,7 +2136,7 @@ extern s32 SCCheckStatus(void);
 extern s32 BTA_EnableBluetooth(void *);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern void SCFlushAsync(void *);
-void wudInitAlarm(u32 pAlarm, u32 pContext)
+/* WUD init alarm callback: switches onto the init fiber (wudInitFiber) on the shared WUD alarm stack. */ void wudInitAlarm(u32 pAlarm, u32 pContext)
 {
     /* Alarm callback: switch to the wudInitFiber fiber, passing through the alarm
      * and context arguments, using the 0x1000-byte stack at lbl_80393680+0x1000. */
