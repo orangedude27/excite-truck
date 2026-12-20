@@ -12,7 +12,7 @@ extern char lbl_8034AEF8[], lbl_8034AF04[];
 extern int fn_801FB1F4(int);
 extern int operatorNewArray(int, const char *);
 extern void addToDispatchList(void *);
-extern void fn_801D0800(void *);
+extern void addToSecondDispatchList(void *);
 extern void *memset(void *, int, unsigned int);
 void updateTreeHits(void);
 void treeHitResetHook(void);
@@ -145,7 +145,7 @@ void *allocTreeHitRecord(void) {
 #define treeListName   lbl_8034AEF8 /* "treehittree" */
 #define invalidName    lbl_8034AF04 /* "???INVALID???" */
 #define pushDispatch   addToDispatchList  /* push on the first dispatch list */
-#define pushDispatch2  fn_801D0800  /* push on the second dispatch list */
+#define pushDispatch2  addToSecondDispatchList  /* push on the second dispatch list */
 #define fZero          lbl_80564E50 /* 0.0f */
 
     register struct TreeHitRecord *record;

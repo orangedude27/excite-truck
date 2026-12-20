@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* The game's two listener lists.  An object hands one of its sub-objects to
-   addToDispatchList (sDispatchList) or fn_801D0800 (sDispatchList2) to be called later,
+   addToDispatchList (sDispatchList) or addToSecondDispatchList (sDispatchList2) to be called later,
    and takes it back out with removeFromDispatchList / removeFromSecondDispatchList when it goes away; the
    rest of this file is the loops that walk one list and call one of every
    entry's virtual functions.  The order of the entries means nothing: removing
@@ -181,7 +181,7 @@ static inline void DispatchList_RemoveAt2(int index) {
 #pragma scheduling invalid_target
 /* Register a dispatch sub-object by appending it to the second listener list
  * (sDispatchList2); removeFromSecondDispatchList removes it again. */
-void fn_801D0800(s32 listener) {
+void addToSecondDispatchList(s32 listener) {
     DispatchList* list = sDispatchList2;
     s32* items = (s32*)list->items;
     int count = list->count++;
@@ -189,7 +189,7 @@ void fn_801D0800(s32 listener) {
 }
 
 /* Take one listener out of the second listener list (sDispatchList2), the
- * counterpart of fn_801D0800, which appends to it.  Objects register the
+ * counterpart of addToSecondDispatchList, which appends to it.  Objects register the
  * dispatch sub-object inside them (their +4, +0xC, +0x23C, ...) here so the
  * walkers further down this file can call one of its virtual functions for
  * every listener, and unregister it as they are destroyed: find it, then let

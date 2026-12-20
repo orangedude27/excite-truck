@@ -1302,7 +1302,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
     extern float lbl_80562AEC;
     extern float lbl_80562B0C;
     extern void boundedSprintf(char *, int, char *, ...);
-    extern void fn_801D0800(s32);
+    extern void addToSecondDispatchList(s32);
     extern void Abend_Log(const char *, const char *);
     struct Vec3 {
         float x;
@@ -1379,7 +1379,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         }
         *(int *)((char *)out + 0x68) = (int)(lbl_80562B0C * ((Dummy *)object)->value(base + 0x1AC, lbl_80562AEC));
         if (out != 0) {
-            fn_801D0800((s32)((char *)out + 4));
+            addToSecondDispatchList((s32)((char *)out + 4));
             *(int *)((char *)out + 0x8) = 1;
         }
         result = 1;
