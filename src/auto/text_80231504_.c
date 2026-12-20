@@ -44,7 +44,7 @@ extern s32 gCurrentDrawColor;
 extern u8 lbl_8055F074;
 extern f32 lbl_80563690;
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
-extern void fn_80231D84(char *, void *, f32, f32, f32, f32, f32, f32, f32);
+extern void drawTextPlain(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 extern u8 lbl_8055F064;
 extern u8 *gTexBlockCache;
 extern s32 lbl_8049846C[];
@@ -566,7 +566,7 @@ have:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-void fn_80231D84(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
+void drawTextPlain(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
     f32 adv;
     f32 half;
     strlen(text);
@@ -1049,7 +1049,7 @@ void fn_80232B80(s32 coordTransform) {
     void *layoutFunc = (void *)drawTextWithTransform;
     gTextCoordTransformHook = coordTransform;
     if (coordTransform == 0) {
-        layoutFunc = (void *)fn_80231D84;
+        layoutFunc = (void *)drawTextPlain;
     }
     gTextRenderFunc = layoutFunc;
 }
