@@ -1442,7 +1442,7 @@ extern "C" void fn_80146824(void *arg0) {
         proxy->data = parent;
         owner->proxy = proxy;
     }
-    Record *r1;
+    register Record *r1;
     for (s32 i = 0; i < owner->block2C->count; i++) {
         r1 = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
@@ -1494,15 +1494,14 @@ extern "C" void fn_80146824(void *arg0) {
     register f32 first;
     char *label = (char *)arg0 + 0x40;
     s32 zero = 0;
-    first = sZeroDepth;
+    first = 0.0f;
     Record *records;
-    Data *queue;
-    queue = owner->proxy->data;
+    Data *queue = owner->proxy->data;
     records = queue->records;
-    second = lbl_8056160C;
+    second = 40.0f;
     s32 count = queue->count;
     s32 byteOffset = count * 0x18;
-    third = lbl_80561610;
+    third = 15.0f;
     queue->count = count + 1;
     Record *last = (Record *)((u8 *)records + byteOffset);
     last->label = label;
@@ -2328,7 +2327,7 @@ extern "C" void drawUiFrame(void * __restrict styleDesc, s32 color) {
     drawUiFrameAlt(color, screenX, screenY, scaledWidth, style->height);
 }
 
-extern "C" void fn_80011280(s32, s32, f64, f64, f32, f32);
+extern "C" void drawUiFrameAt(s32, s32, f64, f64, f32, f32);
 #pragma scheduling invalid_target
 extern "C" void drawUiFrameArtSet(void *__restrict style, s32 color, s32 artSet) {
     /* Draw the 9-slice frame of art set `artSet`, tinted with packed colour `color`,
@@ -2344,7 +2343,7 @@ extern "C" void drawUiFrameArtSet(void *__restrict style, s32 color, s32 artSet)
     screenY = gameYToScreenY(*(f32 *)((u8 *)style + 0x8));
     f32 x = *(f32 *)((u8 *)style + 0x4);
     s32 placeMode = *(s32 *)((u8 *)style + 0xC);
-    ((void (*)(s32, s32, f64, f64, f32, f32))fn_80011280)(color, artSet, ((f64 (*)(s32, f32))gameXToScreenX)(placeMode, x), screenY, scaledWidth, *(f32 *)((u8 *)style + 0x14));
+    ((void (*)(s32, s32, f64, f64, f32, f32))drawUiFrameAt)(color, artSet, ((f64 (*)(s32, f32))gameXToScreenX)(placeMode, x), screenY, scaledWidth, *(f32 *)((u8 *)style + 0x14));
 }
 #pragma scheduling on
 

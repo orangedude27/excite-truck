@@ -1425,7 +1425,7 @@ extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
 }
 
 #pragma scheduling on
-extern void fn_80011280(s32, s32, f32, f32, f32, f32);
+extern void drawUiFrameAt(s32, s32, f32, f32, f32, f32);
 extern void fn_8000E3B4(s32);
 extern void fn_8000E874(s32);
 extern void fn_8000EF74(s32);
@@ -1557,16 +1557,16 @@ void drawAllHudLists(s32 playerIndex) {
     fn_8000EF74(playerIndex);
 }
 
-/* Alternate entry to the 9-slice frame drawer: tail-call fn_80011280 with the cached frame art-set handle, forwarding color and the four float coords/scales still live in the float registers. */ void drawUiFrameAlt(s32 color) {
-    /* Alternate entry to the 9-slice frame drawer: tail-call fn_80011280 with the
+/* Alternate entry to the 9-slice frame drawer: tail-call drawUiFrameAt with the cached frame art-set handle, forwarding color and the four float coords/scales still live in the float registers. */ void drawUiFrameAlt(s32 color) {
+    /* Alternate entry to the 9-slice frame drawer: tail-call drawUiFrameAt with the
        cached frame art-set handle (frameArtSet) in its second slot, forwarding
        color and the four float coords/scales still live in the float registers. */
-    ((void (*)(s32, s32))fn_80011280)(color, frameArtSet);
+    ((void (*)(s32, s32))drawUiFrameAt)(color, frameArtSet);
 }
 
 extern f32 getPictureWidth(s32, s32);
 #pragma scheduling invalid_target
-void fn_80011280(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
+void drawUiFrameAt(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 {
   volatile f32 spC;
   volatile f32 sp8;

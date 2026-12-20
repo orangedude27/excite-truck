@@ -641,7 +641,7 @@ extern float lbl_8056051C, lbl_80560520, lbl_80560524, lbl_80560528, lbl_8056052
 extern float lbl_80560530, lbl_80560534, lbl_80560538, lbl_8056053C, lbl_80560540;
 extern float lbl_80560544, lbl_80560548, lbl_8056054C, lbl_80560550;
 extern void gameToScreenPosition(float, float, float *, float *, int);
-extern void fn_80011280(int, int, float, float, float);
+extern void drawUiFrameAt(int, int, float, float, float);
 extern void getTextWidth(int, int, float);
 extern void Text_drawWordWrapped(int, int, int, int, int, float, float, float, float, float, float);
 extern int getRecordEntryCount(void);
@@ -746,7 +746,7 @@ void fn_800209A0(int arg0, float arg1)
     alpha |= 0xFF0000 | 0xFFFF;
     f25b = (lbl_805604FC * lbl_80560520) - lbl_80560524;
     f26b = (((f32) sScreenWidth) * (g * lbl_8056051C)) - lbl_80560528;
-    fn_80011280(alpha, sTipsArtSetAlt, f26b, f25b, lbl_8056052C);
+    drawUiFrameAt(alpha, sTipsArtSetAlt, f26b, f25b, lbl_8056052C);
     if (lbl_8055D671 == 0)
     {
       initLocalizedMessage(&lbl_8035BAF0, &base[0x1a8]);
@@ -795,7 +795,7 @@ void fn_800209A0(int arg0, float arg1)
 
     alpha = ((arg0 * 0xC0) / 255) << 24;
     alpha |= 0xFF0000 | 0xFFFF;
-    fn_80011280(alpha, sTipsArtSetAlt, f24, lbl_8056050C, lbl_80560540);
+    drawUiFrameAt(alpha, sTipsArtSetAlt, f24, lbl_8056050C, lbl_80560540);
     svals[0] = lbl_802ED850[0];
     svals[1] = lbl_802ED850[1];
     svals[2] = lbl_802ED850[2];
