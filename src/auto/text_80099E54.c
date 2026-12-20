@@ -1966,7 +1966,7 @@ void deleteAllDevicesFiber(void) {
 
 /* Periodic-alarm handler: switch to the WUD device-delete fiber (deleteAllDevicesFiber)
  * on the shared WUD alarm stack, passing through the alarm and context args. */
-void fn_80069EB4(u32 pAlarm, u32 pContext) {
+void wudDeleteAllDevicesAlarm(u32 pAlarm, u32 pContext) {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, deleteAllDevicesFiber, (u8*)&lbl_80393680 + 0x1000);
 }
 
@@ -29942,7 +29942,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
         state[0xD] = 1;
         OSCreateAlarm((OSAlarm *)(state + 0x690));
         OSSetPeriodicAlarm((OSAlarm *)(state + 0x690), __OSGetSystemTime(),
-                           OS_MSEC_TO_TICKS(20), (OSAlarmHandler)fn_80069EB4);
+                           OS_MSEC_TO_TICKS(20), (OSAlarmHandler)wudDeleteAllDevicesAlarm);
         OSRestoreInterrupts(enabled_9);
         break;
 

@@ -1945,7 +1945,7 @@ s32 WUDiDeleteDevice(void)
 }
 
 /* Fiber entry for WUD's "delete all devices" operation: the periodic alarm handler
-   (fn_80069EB4) switches to this fiber, and each visit runs one step of the delete
+   (wudDeleteAllDevicesAlarm) switches to this fiber, and each visit runs one step of the delete
    state machine in wudCB at +0xD.  The busy flag (+0xC) is cleared first; the states
    then walk visibility off (1), ACL-link termination (2), device-record removal (3),
    the SC BT device-info flush (5), and finally (8) restore the saved visibility,
@@ -2004,7 +2004,7 @@ void deleteAllDevicesFiber(void) {
 
 /* Periodic-alarm handler: switch to the WUD device-delete fiber (deleteAllDevicesFiber)
  * on the shared WUD alarm stack, passing through the alarm and context args. */
-void fn_80069EB4(u32 pAlarm, u32 pContext) {
+void wudDeleteAllDevicesAlarm(u32 pAlarm, u32 pContext) {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, deleteAllDevicesFiber, (u8*)&lbl_80393680 + 0x1000);
 }
 
@@ -30002,7 +30002,7 @@ s32 __repair_phase_result;
         state[0xD] = 1;
         OSCreateAlarm((OSAlarm *)(state + 0x690));
         OSSetPeriodicAlarm((OSAlarm *)(state + 0x690), __OSGetSystemTime(),
-                           OS_MSEC_TO_TICKS(20), (OSAlarmHandler)fn_80069EB4);
+                           OS_MSEC_TO_TICKS(20), (OSAlarmHandler)wudDeleteAllDevicesAlarm);
         OSRestoreInterrupts(enabled_9);
         break;
 
