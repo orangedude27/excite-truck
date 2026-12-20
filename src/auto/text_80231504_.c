@@ -6,7 +6,7 @@
 
 extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern f32 getTextWidth(s32, char *, f32);
-extern s32 lbl_8055F04C;
+extern s32 savedFontTemplateWord;
 extern s32 gTextCoordTransformHook;
 extern void *gTextRenderFunc;
 extern void drawTextWithTransform(char *, void *, f32, f32, f32, f32, f32, f32, f32);
@@ -943,9 +943,9 @@ void fn_80232928(void* templateWord) {
     fontTemplateWord = templateWord;
 }
 
-/* Reset the persistent font/outline template word fontTemplateWord to its default held in lbl_8055F04C (zero at boot) -- the base word fn_80231718 merges primary styling into. */
+/* Reset the persistent font/outline template word fontTemplateWord to its default held in savedFontTemplateWord (zero at boot) -- the base word fn_80231718 merges primary styling into. */
 void fn_80232930(void) {
-    fontTemplateWord = (void *)lbl_8055F04C;
+    fontTemplateWord = (void *)savedFontTemplateWord;
 }
 
 f32 getTextWidth(s32 font, char *text, f32 extra) {

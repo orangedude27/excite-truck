@@ -12,7 +12,7 @@ extern __declspec(section ".sdata") unsigned short lbl_8055F040;
 extern __declspec(section ".sdata") unsigned short lbl_8055F042;
 extern __declspec(section ".sdata") unsigned short lbl_8055F044;
 extern __declspec(section ".sdata") unsigned int lbl_8055F048;
-extern __declspec(section ".sdata") unsigned int lbl_8055F04C;
+extern __declspec(section ".sdata") unsigned int savedFontTemplateWord;
 extern __declspec(section ".sdata") unsigned int fontTemplateWord;
 void fn_8000D838(char *);
 void clearAndFreeStaticObject(void);
@@ -30,7 +30,7 @@ void fn_80234BD0(void)
   lbl_8055F042 = 0x405;
   lbl_8055F044 = 0x401;
   lbl_8055F048 = 0x7F000000;
-  lbl_8055F04C = 0xFF000000;
+  savedFontTemplateWord = 0xFF000000;
   obj->unk8 = 0x30;
   obj->unk4 = 0;
   __register_global_object(obj, clearAndFreeStaticObject, base);
