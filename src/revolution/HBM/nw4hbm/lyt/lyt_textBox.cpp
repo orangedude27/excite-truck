@@ -40,6 +40,8 @@ u8 ClampColor(s16 value) { return value < 0 ? 0 : (value > 255 ? 255 : value); }
 template <typename T>
 int CalcLineRectImpl(ut::Rect* pRect, ut::TextWriterBase<T>* pTextWriter, const T* str, int length, f32 maxWidth,
                      bool* pbOver) {
+    // Measures one line of text into pRect, advancing the writer; stops when the
+    // width exceeds maxWidth, reporting overflow through *pbOver and the consumed length.
     NW4HBMAssertPointerValid_Line(pTextWriter, 71);
     NW4HBMAssertPointerValid_Line(pRect, 72);
     NW4HBMAssertPointerValid_Line(str, 73);
