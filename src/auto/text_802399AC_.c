@@ -854,9 +854,9 @@ void stepSelectorForward(UiSelector *selector) {
     *index = (*index + 1) % selector->count;
 }
 
-/* Return 1 when the selector's +0x20 index is above zero (it can step back). */
-s32 canStepSelectorBackward(void *selector) {
-    return *(s32 *)*(s32 **)((char *)selector + 0x20) > 0;
+/* Return 1 when the selector's active index (+0x20) is above zero, so a backward step can move. */
+s32 canStepSelectorBackward(UiSelector *selector) {
+    return *selector->index > 0;
 }
 
 /* Return 1 when the selector's active index is below count - 1, so a forward step can advance. */
