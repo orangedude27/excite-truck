@@ -170,7 +170,7 @@ extern void *releaseBoostAreaRecord(void *, s32);
 extern void fn_8002F53C(void *, void *, void *, s32, s32);
 extern void *getRaceStateBlock(void);
 extern void *operatorNew(s32, void *);
-extern void fn_801E1038(void **);
+extern void initZeroVtable(void **);
 extern void *constructBoostAreaList(void *);
 extern void fn_801E0890(void *);
 extern void initBoostSlot(void *);
@@ -296,7 +296,7 @@ void fn_801E0710(void) {
     if (((u32 *)getRaceStateBlock())[1] & 0x200000) {
         obj = operatorNew(0xB78, ref + 0);
         if (obj != 0) {
-            fn_801E1038((void **)obj);
+            initZeroVtable((void **)obj);
             *(void **)obj = lbl_80339818;
             constructBoostAreaList((u8 *)obj + 0x7C);
             *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(ref + 0xC, 0);
@@ -538,7 +538,7 @@ void NWC24Data_Init_801E1028(void *data) {
 }
 
 extern void lbl_8032CE98(void);
-void fn_801E1038(void **object) {
+void initZeroVtable(void **object) {
     #define sInitialTable lbl_8032CE98 /* zeroed initial vtable/table installed by this ctor */
     /* Initialize the object's leading pointer to its initial (zeroed) table. */
     *object = (void *)&sInitialTable;
