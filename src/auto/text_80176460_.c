@@ -974,7 +974,7 @@ void fn_80176F24(void) {
 /* Physics-listener fan-out invoker: call `listener`'s first virtual method
  * (vtable slot 0). fn_80177790 passes this to forEachPhysicsListener to run that slot on
  * every registered listener. */
-extern "C" void notifyPhysicsListener(void* listener) {
+/* Call one physics listener's slot-0 virtual method; fn_80177790 runs it on every registered listener via forEachPhysicsListener. */ extern "C" void notifyPhysicsListener(void* listener) {
     struct Dummy {
         virtual void f0();
     };
