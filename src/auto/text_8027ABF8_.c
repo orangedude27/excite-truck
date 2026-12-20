@@ -34,7 +34,7 @@ int fn_8027AC50(void *team) {
     return *(int *)((char *)team + 0xF0) != 0;
 }
 
-int fn_8027AC64(void *team) {
+int getLinkedOtherTeamId(void *team) {
     /* Return the linked "other team" id (TeamEntry +0xF8) when the entry's mode
      * flag (+0xF0) is set, otherwise -1 for an inactive entry. */
     if (*(int *)((char *)team + 0xF0) == 0) {

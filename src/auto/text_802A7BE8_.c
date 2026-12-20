@@ -132,7 +132,7 @@ extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8027AA48(void);
 extern void *lookupRegistryEntry(s32);
 extern s32 fn_8027AC50(void);
-extern s32 fn_8027AC64(void);
+extern s32 getLinkedOtherTeamId(void);
 extern s32 isLinkedTeamRegistered(void);
 extern s32 formatOrdinalString(u32, void *);
 void qsort(void *, u32, u32, s32 (*)(s32 *, s32 *));
@@ -166,7 +166,7 @@ struct CarObject {
 };
 
 /* One entry of the global list lookupRegistryEntry searches by key (lbl_804A433C):
-   fn_8027AC50 asks about its 0xF0, fn_8027AC64 answers its 0xF8 when that is
+   fn_8027AC50 asks about its 0xF0, getLinkedOtherTeamId answers its 0xF8 when that is
    set, and isLinkedTeamRegistered looks its 0xE8 up in the same list. */
 struct TeamEntry {
     u8 field00[0xE8];
@@ -336,7 +336,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
             lookupRegistryEntry(myTeam);
             if (fn_8027AC50() != 0) {
                 lookupRegistryEntry(myTeam);
-                if (team == fn_8027AC64()) {
+                if (team == getLinkedOtherTeamId()) {
                     DrawCarTeamMarker((void *)carIndex, teamFade, 3);
                 }
             } else {
