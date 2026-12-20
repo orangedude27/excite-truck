@@ -1985,7 +1985,7 @@ done:
 #pragma dont_inline reset
 #pragma pop
 /* When objectIndex is 0 (the primary object), store `state` into the global gate byte. */
-void setRegionGateIfPrimary(int objectIndex, signed char state) {
+/* When objectIndex is 0 (the primary object), store `state` into the global region-gate byte. */ void setRegionGateIfPrimary(int objectIndex, signed char state) {
     if (objectIndex == 0) {
         gRegionGate = state;
     }
