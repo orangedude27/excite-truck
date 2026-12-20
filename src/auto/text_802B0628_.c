@@ -996,7 +996,7 @@ int fn_802B1BE4(void *table) {
 void fn_802B1BEC(void) {
 }
 
-void fn_802B1BF0(void *pointBuffer, void *outPoint, int index) {
+void copyPointFromBuffer(void *pointBuffer, void *outPoint, int index) {
     /* Copy the 3-component point at `index` from pointBuffer's +0x318 vector table into *outPoint. */
     float *source = (float *)((char *)((int *)pointBuffer)[0x318 / 4] + index * 0xc);
     float *dest = (float *)outPoint;

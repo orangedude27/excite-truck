@@ -942,7 +942,7 @@ block_22:
                                 temp_r6_4 = *(s16 *)((u8 *)(temp_r26) + (6));
                                 getTerrainGridCellPosition(&sp74, 0, temp_r14_5, (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + ((s16) (&sp60)[temp_r6_4] * fn_802B0130(temp_r26))));
                             } else {
-                                fn_802B1BF0(lbl_8055F974, &sp74);
+                                copyPointFromBuffer(lbl_8055F974, &sp74);
                             }
                             lerpVector3(&sp80, &sp74, &sp68, temp_f21);
                             var_r0_5 = appendPointToGlobalState((int)&sp80);
@@ -987,7 +987,7 @@ block_22:
                                 if ((u16) *var_r25 == -2U) {
                                     var_r27 = 0;
                                 } else {
-                                    fn_802B1BF0(lbl_8055F974, var_r21);
+                                    copyPointFromBuffer(lbl_8055F974, var_r21);
                                     temp_r7_3 = *(s16 *)((u8 *)(temp_r3_5) + (4));
                                     temp_f1_5 = temp_f31 * (f32) (temp_r7_3 + (temp_r30 * (s16) *var_r22));
                                     *(f32 *)((u8 *)(var_r21) + (0)) = temp_f1_5;
@@ -1004,7 +1004,7 @@ block_22:
                                 } else {
                                     fn_8001BA68(&sp8C);
                                     if ((u16) *var_r25 > -3U) {
-                                        fn_802B1BF0(lbl_8055F974, &sp8C);
+                                        copyPointFromBuffer(lbl_8055F974, &sp8C);
                                     } else {
                                         temp_r7_4 = *(s16 *)((u8 *)(temp_r3_5) + (4));
                                         getTerrainGridCellPosition(&sp8C, 0, (s16) (temp_r7_4 + (temp_r30 * (s16) *var_r22)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r23)));
