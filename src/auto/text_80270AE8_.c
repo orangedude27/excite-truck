@@ -550,7 +550,7 @@ extern const char lbl_8055C5A0[];
     extern void releaseValueFile(void *);
     extern int fn_80272028(void *, void *);
     extern int fn_80272DCC(void *, void *);
-    extern void fn_80277740(void);
+    extern void clearCameraEntryTable(void);
     extern int registerSpecialCameraNode(void *);
     extern void fn_80277828(void);
     extern void Abend_Log(const char *, ...);
@@ -563,7 +563,7 @@ extern const char lbl_8055C5A0[];
     register char *stringBase = lbl_80346B00;
     cameraRegionCount = 0;
     lbl_8055F548 = 0;
-    fn_80277740();
+    clearCameraEntryTable();
     if (isResourceRegistered(rootNode) != 0) {
         iterator = (Iterator *)getValueFile(rootNode);
         cameraTable = sCameraDefs;

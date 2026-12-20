@@ -852,7 +852,7 @@ float getCameraBlendFactor(int blendIndex) {
 
 /* Resets the camera table: record count (cameraEntryCount), the "rddefault" camera
    (rddefaultCameraEntry) and the "house" camera (houseCameraEntry) all back to zero. */
-void fn_80277740(void) {
+void clearCameraEntryTable(void) {
     cameraEntryCount = 0;
     rddefaultCameraEntry = 0;
     houseCameraEntry = 0;
