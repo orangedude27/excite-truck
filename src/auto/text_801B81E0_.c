@@ -680,20 +680,20 @@ extern "C" void fn_801B89B4(void) {
 int fn_801B89E0(void) {
     /* True once the mode timer has passed the intro-end threshold. */
     extern float modeTimer;
-    extern float lbl_8056274C;
-    return modeTimer > lbl_8056274C;
+    extern float sIntroEndThreshold;
+    return modeTimer > sIntroEndThreshold;
 }
 
 /* True once the mode timer has passed the intro-end threshold (4.0f). */ int modeTimerPastIntro(void) {
     /* True once the mode timer (modeTimer) has passed the intro-end
-     * threshold (lbl_8056274C). */
+     * threshold (sIntroEndThreshold). */
     extern float modeTimer;
-    extern float lbl_8056274C;
-    return modeTimer > lbl_8056274C;
+    extern float sIntroEndThreshold;
+    return modeTimer > sIntroEndThreshold;
 }
 
 extern float modeTimer;
-extern float lbl_8056274C;
+extern float sIntroEndThreshold;
 extern void checkAwardGate(int, int, int);
 /* Callback adapter: ignores its user-data pointer and forwards the id and event id to the event gate with event category 2. */
 void fn_801B8A10(void* context, int id, int eventId) {
@@ -819,7 +819,7 @@ void fn_801B8AFC(void) {
 /* Returns the arena event's intro-end threshold (4.0), the fixed value the mode
  * timer modeTimer is compared against to decide when its intro phase is over. */
 float fn_801B8B00(void) {
-    #define gIntroEndThreshold lbl_8056274C
+    #define gIntroEndThreshold sIntroEndThreshold
     return gIntroEndThreshold;
     #undef gIntroEndThreshold
 }
