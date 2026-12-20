@@ -805,7 +805,7 @@ extern s32 lbl_8055BEA8;
 extern s32 lbl_8055BEBC;
 s32 getActiveWindowMenuIndex(void);
 /* Store the active UI window's menu index as the global selected menu item. */
-void fn_80247768(void) {
+void cacheMenuSelectIndex(void) {
 #define gSelectedMenuItem gMenuSelectIndex
     gSelectedMenuItem = (void*)getActiveWindowMenuIndex();
 #undef gSelectedMenuItem
@@ -854,8 +854,8 @@ void fn_8024778C(void) {
 }
 extern void* lbl_8055BEB0;
 extern s32 lbl_8055BEB4;
-#define gSelectedMenuIndex lbl_8055BEB0 /* active UI window's menu index; mirrors fn_80247768 */
-/* Store the active UI window's menu index as the global menu selection (mirrors fn_80247768's gSelectedMenuItem). */
+#define gSelectedMenuIndex lbl_8055BEB0 /* active UI window's menu index; mirrors cacheMenuSelectIndex */
+/* Store the active UI window's menu index as the global menu selection (mirrors cacheMenuSelectIndex's gSelectedMenuItem). */
 void fn_80247880(void) {
     gSelectedMenuIndex = (void*)getActiveWindowMenuIndex();
 }
@@ -1098,7 +1098,7 @@ int fn_80247C18() {
  lbl_8055BEC0 = v;
  frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[4] = 0; frame.items[3] = 0;
  frame.items[5] = (s32)&lbl_8055BAC0; frame.items[6] = 8; frame.items[7] = (s32)applyMenuDefaults; frame.items[9] = 0; frame.items[8] = 0;
- frame.items[10] = (s32)&lbl_8055BABC; frame.items[11] = 8; frame.items[12] = (s32)fn_80247768; frame.items[13] = 1; frame.items[14] = 0;
+ frame.items[10] = (s32)&lbl_8055BABC; frame.items[11] = 8; frame.items[12] = (s32)cacheMenuSelectIndex; frame.items[13] = 1; frame.items[14] = 0;
  frame.items[16] = 6; frame.items[15] = (s32)&lbl_8055B860; frame.items[17] = 0; frame.items[18] = -1; frame.items[19] = 0x1b;
  frame.items[21] = 0; frame.items[20] = (s32)(base + 0x2ec); frame.items[22] = 0; frame.items[23] = 1; frame.items[24] = 0;
  frame.items[26] = 0; frame.items[25] = (s32)&lbl_8055BEC4; frame.items[27] = 0; frame.items[28] = 2; frame.items[29] = 0;
