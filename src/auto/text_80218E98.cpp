@@ -9638,7 +9638,7 @@ extern "C" void updateTextBoxDisplay(s32 arg0, f32 farg0) {
         *(s32 *)(arg0 + 0x278), saved_arg);
 }
 // Forward vf6() to the TruckIface stored at offset 0x268 of the given widget.
-extern "C" void forwardTruckIfaceHook0x20(void *widget) {
+/* Forward vf6 (TruckIface vtable slot 0x20) to the TruckIface stored at +0x268 of the widget. */ extern "C" void forwardTruckIfaceHook0x20(void *widget) {
     TruckIface *iface = *(TruckIface **)((u8 *)widget + 0x268);
     iface->vf6();
 }
