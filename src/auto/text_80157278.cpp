@@ -1170,8 +1170,7 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
     u8 pad[0x244];
     s32 arg1;
   };
-  u8 *end = ((u8 *) arg0) + 0x244;
-  u8 *ptr = ((u8 *) arg0) + 0x14;
+  register u8 *ptr = ((u8 *) arg0) + 0x14;
   *((void **) arg0) = s_bonusTrackerBaseVtable;
   *((void **) (((u8 *) arg0) + 8)) = ptr;
   *((s32 *) (((u8 *) arg0) + 0x10)) = 10;
@@ -1181,19 +1180,18 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
     memset(ptr, 0, 4);
     ptr += 0x38;
   }
-  while (ptr < end);
-  f32 f0 = lbl_80561768;
-  s32 zero = ((s32) (end - ((u8 *) arg0))) - 0x244;
+  while (ptr < ((u8 *) arg0) + 0x244);
+  f32 gain = 2.5f;
   *((s32 *) (((u8 *) arg0) + 4)) = arg2;
-  *((s32 *) (((u8 *) arg0) + 0x0C)) = zero;
+  *((s32 *) (((u8 *) arg0) + 0x0C)) = 0;
   ((Tail *) arg0)->arg1 = arg1;
   *((s32 *) (((u8 *) arg0) + 0x258)) = 0x41206;
-  *((f32 *) (((u8 *) arg0) + 0x250)) = f0;
-  *((s32 *) (((u8 *) arg0) + 0x268)) = zero;
-  *((s32 *) (((u8 *) arg0) + 0x248)) = zero;
+  *((f32 *) (((u8 *) arg0) + 0x250)) = gain;
+  *((s32 *) (((u8 *) arg0) + 0x268)) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x248)) = 0;
   *((void **) arg0) = lbl_8032EFA8;
   *((void **) (((u8 *) arg0) + 0x2D8)) = createSoundDash(&lbl_8032EAFC, 1, arg2, 0);
-  *((s32 *) (((u8 *) arg0) + 0x2CC)) = ((s32) (end - ((u8 *) arg0))) - 0x244;
+  *((s32 *) (((u8 *) arg0) + 0x2CC)) = 0;
   return arg0;
 }
 #pragma pop
@@ -3938,8 +3936,11 @@ extern "C" s32 fn_8015D504(Unk801577F0* arg0, s32 arg1) {
     for (; i < count; i++) {
         s32 value = *(s32*)((u8*)arg0->mData + offset + 0x14);
         if (arg1 < value) goto out;
-        if (value < 0) goto out;
-        offset += 0x38;
+        if (value >= 0) {
+            offset += 0x38;
+        } else {
+            goto out;
+        }
     }
     i = 0;
 out:
