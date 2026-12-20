@@ -3833,7 +3833,7 @@ void handleSlotCountOverflow(void *arg0) {
 
 extern float lbl_805621A0, lbl_80562268, lbl_80562274;
 extern float lbl_805622A8, lbl_805622AC, lbl_805622B0, lbl_805622B4, lbl_805622B8, lbl_805622BC, lbl_805622C4, lbl_805622C8;
-extern void fn_8018AE08(void *);
+extern void resetCarStateRecordField8(void *);
 extern void fn_8018ADCC(void *, float);
 extern char s_floatEpsilon[];
 extern float lbl_805622B4, lbl_805622C0, lbl_805622C4, lbl_805622C8;
@@ -3991,7 +3991,7 @@ void fn_80198530(AIDriver *o)
   setDriverBrake(o, brake);
   if (gearDir == 1)
   {
-    fn_8018AE08(o->vehicle);
+    resetCarStateRecordField8(o->vehicle);
   }
   else
   {
