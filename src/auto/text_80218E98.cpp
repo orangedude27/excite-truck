@@ -2886,12 +2886,12 @@ typedef struct MenuValueItem {
 #define MoveSelectionLeft fn_802180B0
 #define MoveSelectionRight moveMenuSelectionRight
 #define MoveSelectionUp fn_802180C8
-#define MoveSelectionDown fn_802180D4
+#define MoveSelectionDown moveMenuSelectionUp
 
 extern "C" void fn_802180B0();
 extern "C" void moveMenuSelectionRight();
 extern "C" void fn_802180C8();
-extern "C" void fn_802180D4();
+extern "C" void moveMenuSelectionUp();
 extern "C" f32 fabsf(f32);
 #pragma push
 #pragma processor 750

@@ -849,7 +849,7 @@ first_test:
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Move a menu screen's selection to the nearest eligible item in one direction
- * (the four arrow helpers fn_802180B0..fn_802180D4 call it with the axis and
+ * (the four arrow helpers fn_802180B0..moveMenuSelectionUp call it with the axis and
  * direction: axis != 0 means horizontal, direction != 0 means backwards).  An
  * item is eligible when it is shown (byte +0x1A, or still fading in -- its fade
  * at +0x20 is at least uiMenuZero) and enabled (byte +0x1B); candidates closer
@@ -960,7 +960,7 @@ void moveMenuSelectionRight(void *screen) { moveMenuSelection(screen, 1, 1); }
 void fn_802180C8(void *screen) { moveMenuSelection(screen, 0, 0); }
 
 /* Move the menu selection to the nearest eligible item above the current one. */
-void fn_802180D4(void *menu) { moveMenuSelection(menu, 0, 1); }
+void moveMenuSelectionUp(void *menu) { moveMenuSelection(menu, 0, 1); }
 
 /* Sets the current menu selection to the key of the (key,value) pair at `index` in the sorted table at +0x4A0 (count at +0x494); logs and returns if the index is out of range. */ void setUiMenuIndex(void *menu, int index) {
     /* Sets the current menu selection to the key of the (key,value) pair at
