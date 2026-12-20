@@ -31,7 +31,7 @@ extern f32 lbl_80563E0C;
 
 extern void *lbl_8055F4E0;
 extern void *cameraFlags;
-extern void *lbl_8055F4E8;
+extern void *sCameraValidityCallback;
 extern f32 lbl_80563D78;
 extern f32 lbl_80563D7C;
 extern f32 lbl_80563D80;
@@ -128,7 +128,7 @@ void fn_8026B8A0(void) {
     f32 temp3;
     getPointerPosition(&a, &b, &c);
     ok = 1;
-    if (lbl_8055F4E8 != 0 && ((s32 (*)(s32, s32))lbl_8055F4E8)(a, b) == 0) {
+    if (sCameraValidityCallback != 0 && ((s32 (*)(s32, s32))sCameraValidityCallback)(a, b) == 0) {
         ok = 0;
     }
     dt = (f32)(KERNEL_GetTimeMs() - lbl_8055F4FC) / lbl_80563D88;
@@ -1491,13 +1491,13 @@ void* getCameraFlags(void) {
 }
 
 void* setCameraValidityCallback(void* callback) {
-    /* Install a new camera-validity callback (an s32 (*)(s32, s32)) in lbl_8055F4E8 and return the one it replaced. */
-    void* oldCallback = lbl_8055F4E8;
-    lbl_8055F4E8 = callback;
+    /* Install a new camera-validity callback (an s32 (*)(s32, s32)) in sCameraValidityCallback and return the one it replaced. */
+    void* oldCallback = sCameraValidityCallback;
+    sCameraValidityCallback = callback;
     return oldCallback;
 }
 
-extern void *lbl_8055F4E8;
+extern void *sCameraValidityCallback;
 extern f32 lbl_80563D78;
 extern f32 lbl_80563D7C;
 extern f32 lbl_80563D80;
