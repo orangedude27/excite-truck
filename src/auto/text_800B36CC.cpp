@@ -535,7 +535,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void vfClearUnmountPending(void *);
-extern "C" void fn_800A53CC(void *);
+extern "C" void vfClearMountPending(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 #pragma push
 #pragma dont_inline off
@@ -11318,7 +11318,7 @@ done:
         }
     }
     if (error == 0 || (force & 1)) {
-        fn_800A53CC(volume);
+        vfClearMountPending(volume);
         vfClearUnmountPending(volume);
         VF_MOUNT_COUNT--;
     }
@@ -11422,7 +11422,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *volume) {
                 }
             } else {
 block_13:
-                fn_800A53CC(volume);
+                vfClearMountPending(volume);
                 mountResult = 0;
             }
             if (mountResult != 0) {
@@ -11449,7 +11449,7 @@ block_13:
             VF_MOUNT_COUNT = VF_MOUNT_COUNT - 1;
         }
         if (fn_800A53C0(volume) != 0) {
-            fn_800A53CC(volume);
+            vfClearMountPending(volume);
         }
 block_25:
         mountResult = 0;
@@ -11465,7 +11465,7 @@ extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void vfClearUnmountPending(void *);
-extern "C" void fn_800A53CC(void *);
+extern "C" void vfClearMountPending(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
@@ -11503,7 +11503,7 @@ extern "C" s32 vfUpdateMountState(void *arg0) {
                 }
             } else {
 block_13:
-                fn_800A53CC(arg0);
+                vfClearMountPending(arg0);
                 result = 0;
             }
             if (result != 0) {
@@ -11530,7 +11530,7 @@ block_13:
             vfManagerBlock[13] = vfManagerBlock[13] - 1;
         }
         if (fn_800A53C0(arg0) != 0) {
-            fn_800A53CC(arg0);
+            vfClearMountPending(arg0);
         }
 block_25:
         result = 0;
@@ -11797,7 +11797,7 @@ extern "C" s32 openVolumeDevice(void *);
             }
         } else {
 clear_mount_pending:
-            fn_800A53CC(slot);
+            vfClearMountPending(slot);
             error = 0;
         }
         if (error != 0) {
@@ -11957,7 +11957,7 @@ extern "C" s32 unmountVolume(void *, s32);
                 }
             } else {
 mounted:
-                fn_800A53CC(vol);
+                vfClearMountPending(vol);
                 mount_result = 0;
             }
 check_error:
@@ -11985,7 +11985,7 @@ check_error:
             VF_MOUNTED_VOLUMES--;
         }
         if (fn_800A53C0(vol) != 0)
-            fn_800A53CC(vol);
+            vfClearMountPending(vol);
 done:
         error = 0;
     }
@@ -26676,7 +26676,7 @@ extern "C" s32 fn_800A53C0(void *volume) {
 }
 
 /* Clear bit 4 (0x10) of this volume's flags word at +0x1F8C. */
-extern "C" void fn_800A53CC(void *volume) {
+extern "C" void vfClearMountPending(void *volume) {
 #define VF_VOL_FLAGS(v) (*(u16 *)((u8 *)(v) + 0x1F8C))
     VF_VOL_FLAGS(volume) = (u16)(VF_VOL_FLAGS(volume) & 0xFFFFFFEF);
 #undef VF_VOL_FLAGS

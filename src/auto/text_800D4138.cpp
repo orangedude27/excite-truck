@@ -511,7 +511,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void vfClearUnmountPending(void *);
-extern "C" void fn_800A53CC(void *);
+extern "C" void vfClearMountPending(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 #pragma push
 #pragma dont_inline off
@@ -2511,7 +2511,7 @@ extern "C" s32 unmountVfiPFVolume(void *volume, s32 force) {
         }
     }
     if (error == 0 || (force & 1)) {
-        fn_800A53CC(volume);
+        vfClearMountPending(volume);
         vfClearUnmountPending(volume);
         VF_MOUNT_COUNT--;
     }
@@ -2531,7 +2531,7 @@ extern "C" s32 VFiPFVOL_IsMediaPresent(void *);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void vfClearUnmountPending(void *);
-extern "C" void fn_800A53CC(void *);
+extern "C" void vfClearMountPending(void *);
 extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 vfMountVolume(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
@@ -6287,7 +6287,7 @@ extern "C" s32 VFiPFVOL_IsMediaPresent(void *volume);
 extern "C" s32 fn_800A53C0(void *volume);
 
 
-extern "C" void fn_800A53CC(void *volume);
+extern "C" void vfClearMountPending(void *volume);
 
 
 extern "C" s32 fn_800A53DC(void *volume);
