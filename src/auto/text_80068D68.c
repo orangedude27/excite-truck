@@ -6815,7 +6815,7 @@ done:
 
 /* Power-management timer callback: switch the peer device (whose BD_ADDR sits
  * at +8 of the message block) to its low-power mode, flagging it as timed out. */
-void fn_80074A4C(s32 arg0) {
+void btaDmPmApplyLowPowerMode(s32 arg0) {
     bta_dm_pm_set_mode((u8 *)arg0 + 8, 1);
 }
 
