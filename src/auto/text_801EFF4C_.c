@@ -47,7 +47,7 @@ typedef struct {
 extern void fn_801F17C8(int);
 /* Reset callback: reinitialize the record pool, then clear the fixed state buffer. */
 void fn_801EFF4C(void *alarm) {
-    fn_801F17C8(fn_801F0AA0(alarm));
+    fn_801F17C8(initWheelModPool(alarm));
 }
 
 /* Shutdown alarm: reports any leftover entries (assertWheelModsReleased), then frees
@@ -589,7 +589,7 @@ extern int operatorNewArray(int, void *);
 extern char lbl_8033A4D4[];
 extern float lbl_80562F2C;
 #pragma scheduling on
-int fn_801F0AA0(void) {
+int initWheelModPool(void) {
     int i, j, k;
     wheelModTable = operatorNewArray(8 * sizeof(WheelModRecord), lbl_8033A4D4);
     wheelModCount = 0;
