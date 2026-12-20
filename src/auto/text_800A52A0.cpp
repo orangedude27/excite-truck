@@ -8745,9 +8745,10 @@ extern "C" s32 VFiPFVOL_IsMediaPresent(void *volume) {
     return ((u16)VF_VOLUME(volume)->flags >> 2U) & 1;
 }
 
+/* Return whether a mount is queued for this volume: the
+ * VF_VOL_MOUNT_PENDING bit (bit 4) of VFiPFVolume.flags. */
 extern "C" s32 VFiPFVOL_IsMountPending(void *volume) {
-    /* Test volume flag bit 4 (0x10) in the flags word at +0x1F8C. */
-    return (((u16)*(u16 *)((u8 *)volume + 0x1F8C)) >> 4) & 1;
+    return ((u16)VF_VOLUME(volume)->flags >> 4U) & 1;
 }
 
 /* Clear bit 4 (0x10) of this volume's flags word at +0x1F8C. */
