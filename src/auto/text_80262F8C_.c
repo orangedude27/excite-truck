@@ -519,7 +519,7 @@ done:
 
 #pragma push
 #pragma scheduling invalid_target
-s32 fn_8026395C(void *item, s32 index) {
+s32 initForceFeedbackOptionItem(void *item, s32 index) {
     /* Initialize this options-menu item for the "force_feedback" setting: store the
        handle at +0x24 and page id (index*2) at +0x20, then load the option's boolean
        value into +0x28. */
