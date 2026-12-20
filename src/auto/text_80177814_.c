@@ -1068,7 +1068,7 @@ extern int getPlayerEntryCount(void);
 extern int loadStreamObjectOfType(void *, void **, int);
 extern void fn_80179320(void);
 extern void initExtImpTabPool(int);
-extern void fn_80181FEC(void);
+extern void createCarelemgrPair(void);
 extern void initVehicleAndAudioState(void);
 extern void initTrackMesh(void);
 extern void fn_801AD5EC(void);
@@ -1126,7 +1126,7 @@ void fn_80178DD4(int arg0)
   void *object;
   __AXDSPInitCallback_801D0CF0();
   activeCarCount = *fn_801769D8();
-  fn_80181FEC();
+  createCarelemgrPair();
   fn_801DF6FC();
   pathmanCreate();
   initAllManagers();

@@ -543,7 +543,7 @@ extern void carStateFadeColors(int, float);
     destroyVehiclePools();
 }
 
-void fn_80181FEC(void* alarm) {
+void createCarelemgrPair(void* alarm) {
     /* Alarm callback: allocate the two "carelmgr" objects and install their vtables. */
     createCarelemgrSecond(createCarelmgr(alarm));
 }
