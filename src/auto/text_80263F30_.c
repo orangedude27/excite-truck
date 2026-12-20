@@ -1052,12 +1052,12 @@ void fn_8026557C(void *arg0, float extraDelay) {
     ((ExtraDelayItem *)arg0)->delay = extraDelay;
 }
 
-void armExtraDelayTimer(void *obj) {
+/* Save the shared credits timer into this extra-delay item's field1C, then switch the shared timer to the item's delay. */ void armExtraDelayTimer(void *item) {
     extern float sCreditsTimer;
     /* Store the shared timer (sCreditsTimer) into this object's timer field at
      * +0x1C, then reload the global from the object's gate field at +0x18. */
-    *(float *)((char *)obj + 0x1C) = sCreditsTimer;
-    sCreditsTimer = *(float *)((char *)obj + 0x18);
+    *(float *)((char *)item + 0x1C) = sCreditsTimer;
+    sCreditsTimer = *(float *)((char *)item + 0x18);
 }
 
 extern char creditsObjectVtable[];
