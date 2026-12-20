@@ -21,14 +21,14 @@ void readScoreAchievementCounter(void);
 void getCurrentPlayerCareerScore(void);
 void achievementCounterAlarmCallback(s32);
 s32 stricmp(const char *, const char *);
-extern char lbl_8055D588;
+extern char gResetRequested;
 extern u8 gUnlockableTable[12];
 
 #define sUnlockableMaxExcitePointsName lbl_802FD2F4
 #define sUnlockableNotFoundFmt lbl_802FD308
 #define sUnlockableTable gUnlockableTable
 #define sUnlockManager gUnlockableProperties /* unlock/properties Manager loaded from common.res/unlock.val */
-#define sResetRequested lbl_8055D588 /* set when a quit/reset is requested */
+#define sResetRequested gResetRequested /* set when a quit/reset is requested */
 #define sUnlockValPath lbl_802FD2DC  /* "common.res/unlock.val" */
 #define sCarCategoryName lbl_80558C50 /* "car" unlockable category name */
 #define sCarUnlockableName lbl_80558C54 /* "CAR" category name (stricmp-matches "car") */
@@ -268,7 +268,7 @@ s32 isCarUnlockPending(void) {
 }
 #pragma dont_inline off
 
-extern char lbl_8055D588;
+extern char gResetRequested;
 extern s32 gSharedStorageWord;
 extern void *gUnlockableProperties;
 extern char gCarUnlockCareerCompletedKey[];
@@ -427,7 +427,7 @@ static inline char *fn_80019144_entry_inl(const char *name) {
 extern "C" s32 isUnlockableWithinLimits(s32 arg0) {
     char *entry = fn_80019144_entry_inl((const char *)arg0);
     if (entry) {
-        if ((u8)lbl_8055D588 != 0) return 1;
+        if ((u8)gResetRequested != 0) return 1;
         bool lower = *(s32 *)entry <= fn_8001EFC0(0, arg0);
         bool upper = *(s32 *)(entry + 4) <= fn_8001EFC0(1, arg0);
         return (lower || upper);
