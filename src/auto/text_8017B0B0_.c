@@ -1081,7 +1081,7 @@ extern void pushOntoPhobList(unsigned int, void *);
 }
 
 #pragma dont_inline on
-void fn_8017D140(unsigned char *dst, unsigned char *src, int count) {
+void copyPhysicsBytes(unsigned char *dst, unsigned char *src, int count) {
     // Byte-by-byte copy of 'count' bytes from src to dst; the goto form keeps the original do/while codegen.
     goto check;
 loop:
@@ -1122,8 +1122,8 @@ void fn_8017D160(void *arg0, unsigned char *arg1, unsigned char *arg2, int *arg3
     float fx0;
     *(int *)((char *)arg0 + 0x1E4) = 0;
     fn_8017A028();
-    fn_8017D140((unsigned char *)first, arg1 + 0x14, 0xC);
-    fn_8017D140((unsigned char *)second, arg2 + 0x14, 0xC);
+    copyPhysicsBytes((unsigned char *)first, arg1 + 0x14, 0xC);
+    copyPhysicsBytes((unsigned char *)second, arg2 + 0x14, 0xC);
     sx0 = second[2];
     fx0 = first[2];
     sx1 = second[1];
