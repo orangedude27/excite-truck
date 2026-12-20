@@ -251,12 +251,12 @@ done:
 
 #pragma dont_inline on
 /* Reset a 0x14-byte contest reference record to its empty state: index -1 at offset 0, all other fields 0. */
-void resetContestRef(void *record) {
-    *(s32 *)((u8 *)record + 0) = -1;
-    *(u32 *)((u8 *)record + 4) = 0;
-    *(u32 *)((u8 *)record + 0x10) = 0;
-    *(u32 *)((u8 *)record + 0xC) = 0;
-    *(u32 *)((u8 *)record + 8) = 0;
+/* Reset a 0x14-byte contest reference record to empty: index -1 at +0, remaining fields zeroed. */ void resetContestRef(void *ref) {
+    *(s32 *)((u8 *)ref + 0) = -1;
+    *(u32 *)((u8 *)ref + 4) = 0;
+    *(u32 *)((u8 *)ref + 0x10) = 0;
+    *(u32 *)((u8 *)ref + 0xC) = 0;
+    *(u32 *)((u8 *)ref + 8) = 0;
 }
 #pragma dont_inline reset
 
