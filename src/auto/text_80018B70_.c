@@ -272,7 +272,7 @@ s32 isCarUnlockPending(void) {
 extern char lbl_8055D588;
 extern s32 lbl_8055DDF8;
 extern void *gUnlockableProperties;
-extern char lbl_802FD404[];
+extern char gCarUnlockCareerCompletedKey[];
 extern char lbl_802FD3CC[];
 extern char sKeyOtherUnlockables[];
 extern char sKeyAllExtremesChassis[];
@@ -298,7 +298,7 @@ void fn_800196FC(void) {
 
 /* Fire the "career completed" car-unlock event path. */
 void showCareerCompletedCarUnlock(void) {
-#define EVENT_CAR_UNLOCK_CAREER_COMPLETED lbl_802FD404
+#define EVENT_CAR_UNLOCK_CAREER_COMPLETED gCarUnlockCareerCompletedKey
     getLocalizedText(EVENT_CAR_UNLOCK_CAREER_COMPLETED);
 #undef EVENT_CAR_UNLOCK_CAREER_COMPLETED
 }
@@ -348,7 +348,7 @@ extern "C" s32 getCareerCompletedChassisCount(void) {
         getLocalizedText(lbl_802FD3CC);
         return;
     }
-    getLocalizedText(lbl_802FD404);
+    getLocalizedText(gCarUnlockCareerCompletedKey);
 }
 
 #pragma cplusplus on
