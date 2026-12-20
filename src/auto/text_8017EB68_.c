@@ -250,7 +250,7 @@ extern f32 gThrottleRampRate;
 extern f32 gBrakeRampRate;
 extern f32 gClutchRampRate;
 extern f32 gClutchReleaseRate;
-extern f32 lbl_80561C74;
+extern f32 gLookDeadSpot;
 extern f32 lbl_80561C78;
 extern int isSupportedBindingType(void *);
 extern int fn_80128668(void);
@@ -429,7 +429,7 @@ void updateDriverControls(f32 dt) {
 #define K_BRAKE_RATE      gBrakeRampRate  /* 12.0f: brake ramp, times brake_speed */
 #define K_CLUTCH_RATE     gClutchRampRate  /* 10.0f: clutch ramp per second */
 #define K_CLUTCH_RELEASE  gClutchReleaseRate  /* 5.0f: clutch release per second */
-#define K_LOOK_DEAD_SPOT  lbl_80561C74  /* 0.07f: camera look dead spot */
+#define K_LOOK_DEAD_SPOT  gLookDeadSpot  /* 0.07f: camera look dead spot */
 #define K_LOOK_RATE       lbl_80561C78  /* 4.0f: camera look per second */
     struct {
         u8 pad00[0x50];
@@ -1287,7 +1287,7 @@ void physDriverUpdate(f32 dt) {
             /* Camera/look axis is rate-limited towards the raw stick value. */
             {
                 f32 leftAxis = getInputValue(&player->slot[20]);
-                f32 steerInput = shapeAnalogAxis(-leftAxis + getInputValue(&player->slot[21]), gSteerSmoothing, lbl_80561C74);
+                f32 steerInput = shapeAnalogAxis(-leftAxis + getInputValue(&player->slot[21]), gSteerSmoothing, gLookDeadSpot);
                 f32 maxStep = k78 * dt;
                 player->pad30C[8] += clampFloat(steerInput - player->pad30C[8], -maxStep, maxStep);
             }
