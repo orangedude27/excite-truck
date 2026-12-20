@@ -4996,7 +4996,7 @@ extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
     #undef ARC
 }
 
-extern "C" void fn_800DCE50(void *arg0);
+extern "C" void installResourceAccessorVtable(void *arg0);
 #pragma push
 #pragma small_data off
 extern u8 lbl_8031F43C[]; /* nw4hbm::lyt::ArcResourceAccessor vtable */
@@ -5007,7 +5007,7 @@ extern u8 lbl_8031F43C[]; /* nw4hbm::lyt::ArcResourceAccessor vtable */
 extern "C" void* __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *accessor) {
     /* Construct an ArcResourceAccessor: install the derived vtable and set up the
      * empty resource list, whose +0x28 sentinel node initially points to itself. */
-    fn_800DCE50(accessor);
+    installResourceAccessorVtable(accessor);
     ((u32*)accessor)[0x28 >> 2] = 0;
     ((u32*)accessor)[0x2C >> 2] = 0;
     ((u32*)accessor)[0x00 >> 2] = (u32)&sArcResourceAccessorVtable;

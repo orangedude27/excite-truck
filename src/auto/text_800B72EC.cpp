@@ -11866,7 +11866,7 @@ extern "C" const char lbl_8031F1A8[];
 extern "C" s32 getArcFileAddress(long arcHandle, long dirPath, long subDirFourCC, long fileName, long outSize, long unused);
 
 
-extern "C" void fn_800DCE50(void *arg0);
+extern "C" void installResourceAccessorVtable(void *arg0);
 #pragma push
 #pragma small_data off
 extern u8 lbl_8031F43C[]; /* nw4hbm::lyt::ArcResourceAccessor vtable */

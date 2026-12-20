@@ -23,7 +23,7 @@ extern "C" void Connect__Q210homebutton9RemoteSpkFl(void* self, s32 soundId) {
 }
 
 /* ---- nw4hbm::lyt::ArcResourceAccessor ctor/dtor ---- */
-extern "C" void fn_800DCE50(void* this_);
+extern "C" void installResourceAccessorVtable(void* this_);
 extern "C" void deleteObjectIfDeleting7(void* this_, s32 f);
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void* this_, u32 a);
 
@@ -34,7 +34,7 @@ extern u8 lbl_8031F618[];
 #pragma pop
 
 extern "C" void __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void* this_) {
-    fn_800DCE50(this_);
+    installResourceAccessorVtable(this_);
 
     ((u32*)this_)[0x28 >> 2] = 0;
     ((u32*)this_)[0x2C >> 2] = 0;
