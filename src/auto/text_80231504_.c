@@ -369,7 +369,7 @@ void debugHookTextColor(s32 *pValue) {
 }
 #pragma dont_inline off
 
-s32 fn_80231718(s32 primary) {
+s32 deriveOutlineTextColor(s32 primary) {
     /* Derives the secondary (outline-pass) text color/font-set value by merging bits of
        `primary` with the persistent template word held in fontTemplateWord. */
     u32 baseWord = (u32)fontTemplateWord;
@@ -633,7 +633,7 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
     /* Draw one line of text: skip the leading marker byte, apply the TEXT_ALIGN_*
      * alignment offset to the pen point, then run the line-layout callback
      * (gTextRenderFunc) once per pass — the main pass with the font itself, plus a
-     * second outline pass with the merged color (fn_80231718) and the font's
+     * second outline pass with the merged color (deriveOutlineTextColor) and the font's
      * secondary font set (font[8]) when it has one. After each pass, draw the
      * queued picture records (fn_80231780) or clear them (outline pass). */
     s32 textColor;
@@ -671,7 +671,7 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
         if (isOutlinePass != 0)
         {
             targetFont = *((u8 **) (((u8 *) fontId) + 8));
-            drawColor = fn_80231718(drawColor);
+            drawColor = deriveOutlineTextColor(drawColor);
         }
         if (drawFlags != 0)
         {
@@ -938,12 +938,12 @@ void releaseFontBlock(s32 blockAddress) {
 #pragma dont_inline off
 
 #pragma pop
-/* Set the persistent font/outline template word that fn_80231718 merges the primary text style into. */
+/* Set the persistent font/outline template word that deriveOutlineTextColor merges the primary text style into. */
 void fn_80232928(void* templateWord) {
     fontTemplateWord = templateWord;
 }
 
-/* Reset the persistent font/outline template word fontTemplateWord to its default held in savedFontTemplateWord (zero at boot) -- the base word fn_80231718 merges primary styling into. */
+/* Reset the persistent font/outline template word fontTemplateWord to its default held in savedFontTemplateWord (zero at boot) -- the base word deriveOutlineTextColor merges primary styling into. */
 void fn_80232930(void) {
     fontTemplateWord = (void *)savedFontTemplateWord;
 }
@@ -1151,7 +1151,7 @@ extern void DrawList_RestoreNormalMode(void);
                 textOffset = 0;
                 if (passes == 2) {
                     curFont = *(s32 *)(nFont + 8);
-                    curColor = fn_80231718(curColor);
+                    curColor = deriveOutlineTextColor(curColor);
                 }
                 beginTextDrawPass((s32 *)curFont, curColor);
                 while ((s8)pText[textOffset] != 0) {
@@ -1307,7 +1307,7 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
       if (pass == 2)
       {
         base = *((u8 **) (ctx + 8));
-        arg = fn_80231718(arg);
+        arg = deriveOutlineTextColor(arg);
       }
       beginTextDrawWithColor((s32 *) base, arg);
       while (((s8) text[pos]) != 0)
@@ -1791,7 +1791,7 @@ void setTextQueueEnabled(u8 value) {
     lbl_8055F064 = value;
 }
 
-extern s32 fn_80231718(s32);
+extern s32 deriveOutlineTextColor(s32);
 extern void skipLeadingTextMarker(u8 **);
 extern void adjustTextEntryPosition(s32, s32);
 extern void flushTextQueue(void);
@@ -1819,7 +1819,7 @@ void queueTextDraw(s32 text, s32 fontSet, s32 color, s32 fontId, f32 x, f32 y, f
         strncpy((char *)((u8 *)lbl_8055F06C + queueState[1] * 0x58), (char *)textStr, 0x40);
         *((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x3F) = 0;
         *(s32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x48) = fontSetId;
-        *(s32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x4C) = fn_80231718(fontSetId);
+        *(s32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x4C) = deriveOutlineTextColor(fontSetId);
         *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x40) = x;
         *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x44) = y;
         *(f32 *)((u8 *)lbl_8055F06C + queueState[1] * 0x58 + 0x50) = scale;
