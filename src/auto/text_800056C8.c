@@ -1941,10 +1941,10 @@ void *fn_800079D8(void) {
     #undef s_arenaIntroOverlayName
 }
 
-extern u8 lbl_802FB678[];
+extern u8 gIntroOverlayName[];
 void *fn_800079E4(void) {
     /* Return the "IntroOverlay" name string. */
-    #define s_introOverlayName lbl_802FB678
+    #define s_introOverlayName gIntroOverlayName
     return s_introOverlayName;
     #undef s_introOverlayName
 }
