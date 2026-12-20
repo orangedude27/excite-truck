@@ -4403,7 +4403,7 @@ extern "C" s32 is_visible__Q210homebutton3guiFPQ34nw4r3lyt4Pane(void *pane) {
     return is_visible__Q210homebutton3guiFPQ34nw4r3lyt4Pane((void *)fn_800D0AB4(current));
 }
 
-// Return the "shown" flag (bit 0 of LYT_PANE_FLAGS) of an nw4r::lyt::Pane.
+// Return whether this nw4r::lyt::Pane is shown (bit 0 of its LYT_PANE_FLAGS).
 extern "C" s32 isPaneShown(void *pane) { return LYT_PANE_FLAGS(pane) & LYT_PANE_SHOWN; }
 
 extern "C" s32 fn_800D0AB4(void *pane) {
