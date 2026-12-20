@@ -2316,8 +2316,8 @@ void fn_801C7C04(void) {
 }
 extern s32 lbl_8055E850;
 extern void enableNearestIndexDebugMenu(void);
-/* Menu action: clear the selected name-list index, then reinitialize the
- * name-list state flags and default handler. */
+/* Menu action: reset the selected name-list index to 0, then re-arm the
+ * nearest-index debug menu (state flags + default handler). */
 void openNearestIndexMenu(void) {
 #define gNameListIndex lbl_8055E850
     gNameListIndex = 0;
