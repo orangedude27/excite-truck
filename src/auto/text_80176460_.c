@@ -1081,8 +1081,7 @@ void notifyAllPhysicsListeners(void) { forEachPhysicsListener((void *)notifyPhys
 
 #pragma push
 #pragma small_data off
-/* Runs the slot-1 virtual method on every registered listener by handing the
-   fan-out callback callPhysicsListenerUpdate to the per-listener iteration helper. */
+/* Fan out to every registered physics listener: run the fan-out callback callPhysicsListenerUpdate on each listener slot via forEachPhysicsListener. */
 void notifyPhysicsListeners(void) { forEachPhysicsListener((void *)callPhysicsListenerUpdate); }
 /* Runs the slot-2 virtual method on every registered listener by handing the
    fan-out callback callPhysicsListenerSlot2 to the per-listener iteration helper. */
