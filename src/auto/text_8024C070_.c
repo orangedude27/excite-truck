@@ -45,9 +45,7 @@ typedef struct {
 } CircularQueue;
 
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_8024C070(void)
-{
+void fn_8024C070(void) {
   Fn8024C070Frame frame;
   int value;
   int result;
