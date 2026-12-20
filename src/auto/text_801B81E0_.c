@@ -677,7 +677,7 @@ extern "C" void fn_801B89B4(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f29(obj);
 }
 #pragma cplusplus off
-int fn_801B89E0(void) {
+int isIntroOver(void) {
     /* True once the mode timer has passed the intro-end threshold. */
     extern float modeTimer;
     extern float sIntroEndThreshold;

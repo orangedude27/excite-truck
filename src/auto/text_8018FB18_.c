@@ -82,7 +82,7 @@ extern char lbl_80332EC4[];
 extern double fabs(double);
 extern double __fabs(double);
 void setHybridActiveDriver(int, int);
-int fn_801B89E0(void);
+int isIntroOver(void);
 extern s32 isReplayModeActive(void);
 extern void fn_801B6658(void);
 extern f32 lbl_805620BC;
@@ -243,7 +243,7 @@ void allocReplayBuffers(void) {
 /* Non-zero once the live frame counter has run past the recorded replay length, or the intro timer has elapsed. */
 int isFrameLimitReached(void) {
     int result = 0;
-    if (gFrameCount + 1 >= gReplayFrameCount || fn_801B89E0() != 0) result = 1;
+    if (gFrameCount + 1 >= gReplayFrameCount || isIntroOver() != 0) result = 1;
     return result;
 }
 
