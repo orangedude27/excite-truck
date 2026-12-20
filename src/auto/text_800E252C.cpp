@@ -674,15 +674,15 @@ void *fn_800E279C(void *arg0)
   return arg0;
 }
 #pragma pop
-extern "C" void initLinkList(void *list) {
+/* Initialize an embedded link list as empty (clear count, sentinel points to itself). */ extern "C" void initLinkList(void *listHead) {
     /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
      * make the sentinel link at +4 point to itself so the list starts empty. */
-    int *sentinel = (int *)((char *)list + 4);
-    *(int *)((char *)list + 4) = 0;
-    *(int *)((char *)list + 8) = 0;
-    *(int *)list = 0;
-    *(int *)((char *)list + 4) = (int)sentinel;
-    *(int *)((char *)list + 8) = (int)sentinel;
+    int *sentinel = (int *)((char *)listHead + 4);
+    *(int *)((char *)listHead + 4) = 0;
+    *(int *)((char *)listHead + 8) = 0;
+    *(int *)listHead = 0;
+    *(int *)((char *)listHead + 4) = (int)sentinel;
+    *(int *)((char *)listHead + 8) = (int)sentinel;
 }
 
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *self, int shouldDelete) {
