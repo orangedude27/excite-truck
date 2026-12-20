@@ -346,7 +346,7 @@ extern void runTruckSelectionMode(int, int);
 #pragma dont_inline on
 /* Run the context/frame sequence with the given context id, index and parameter,
  * leaving the two extra options of MSingle_DoEvent at their zero defaults. */
-void MSingle_DoEventDefault(s32 contextId, s32 index, s32 param) {
+/* Run MSingle_DoEvent with the given context id, index and parameter, defaults for the two extra options (0, 0). */ void MSingle_DoEventDefault(s32 contextId, s32 index, s32 param) {
     MSingle_DoEvent(contextId, index, param, 0, 0);
 }
 #pragma dont_inline reset
