@@ -69,7 +69,7 @@ extern void formatDebugTextEntry(void *, const char *, ...);
 extern s32 isSoftWaterMapPresent(void);
 extern s32 rebuildDebugWaterLayerList(void);
 
-extern char lbl_8055FA31;
+extern char gDebugViewerEnabled;
 extern s32 debugMaterialSetIndex;
 extern s32 debugSelectedObjectIndex;
 extern s32 parseTaggedInt(const char *, s32);
@@ -2463,7 +2463,7 @@ void registerDebugCounter(const char *arg0, s32 arg1)
 extern s32 lbl_8055CEA0;
 void fn_802B8C88(void) {
     /* Enable this menu renderer: set the active flag and reset the block scale to 1. */
-    #define sRenderEnabled lbl_8055FA31
+    #define sRenderEnabled gDebugViewerEnabled
     #define sBlockScale    lbl_8055CEA0
     sRenderEnabled = 1;
     sBlockScale = 1;
@@ -2474,7 +2474,7 @@ void fn_802B8C88(void) {
 #pragma small_data on
 /* Disable this menu renderer by clearing its active flag (counterpart of fn_802B8C88). */
 void fn_802B8C98(void) {
-    lbl_8055FA31 = 0;
+    gDebugViewerEnabled = 0;
 }
 struct Texture802B { s32 width; s32 height; u32 *pixels; };
 struct Entry802B { char name[0x20]; s32 width; s32 height; char pixels[1]; };
