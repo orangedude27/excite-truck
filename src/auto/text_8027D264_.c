@@ -479,7 +479,7 @@ int fn_8027D94C(void *effect) {
 }
 
 /* Address of the index-th 0x1F4-byte element in the container's table (base pointer at +0x8). */
-int getEffectGroupListEntryAddress(void *container, int index) {
+/* Effect-group-list virtual: address of the index-th 0x1F4-byte entry in the list's inline entry array (base at +0x8). */ int getEffectGroupListEntryAddress(void *container, int index) {
     return ((int *)container)[2] + index * 0x1F4;
 }
 
