@@ -3462,13 +3462,13 @@ extern "C" void resetPhysPathAse(void *element) {
 }
 #pragma cplusplus reset
 
-int isFlag0x18Clear(void *arg0) {
+/* Returns nonzero while this object's flag byte at +0x18 is clear (zero). */ int isFlag0x18Clear(void *obj) {
     /* Returns nonzero while this object's flag byte at +0x18 is clear (zero). */
     typedef struct {
         unsigned char _pad[0x18];
         unsigned char flag;
     } FlagObj;
-    return ((FlagObj *)arg0)->flag == 0;
+    return ((FlagObj *)obj)->flag == 0;
 }
 
 #pragma cplusplus on
