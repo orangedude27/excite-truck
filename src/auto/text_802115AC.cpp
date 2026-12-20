@@ -2609,7 +2609,7 @@ extern "C" void fn_80215464(void *widget, s32 x, s32 y) {
  * and clears its pending flag at +0x244, and releaseWidgetPress runs its update
  * (slot 0x84), clears its busy flag at +0x254 and notifies the value through
  * its callback at +0x258.  The layout wrapper forwards its own slot 0x48 to
- * the widget held at +0x244 (fn_802159C0). */
+ * the widget held at +0x244 (forwardWidgetRelease). */
 extern "C" void fn_80215468(void *widget) {
 
 }
@@ -2913,7 +2913,7 @@ extern "C" void fn_80215998(void *wrapper) {
 }
 
 // Forward vf14() to the VfObj subobject stored at offset 0x244 of the given container.
-extern "C" void fn_802159C0(void *widget) {
+extern "C" void forwardWidgetRelease(void *widget) {
     ((VfObj *)*(void **)((char *)widget + 0x244))->vf14();
 }
 
