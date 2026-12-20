@@ -255,7 +255,7 @@ extern void Abend_Log();
 
 /* OSAlarm callback: dispatch pending background tasks, recording the current
  * elapsed-millisecond time (KERNEL_GetTimeMs) as the last dispatch time. */
-void dispatchBgTasksOnAlarm(void* alarm) {
+/* Alarm callback: run pending background tasks at the current elapsed-ms time. */ void dispatchBgTasksOnAlarm(void* alarm) {
     dispatchBgTasks(KERNEL_GetTimeMs(alarm));
 }
 
