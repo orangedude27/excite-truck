@@ -3560,7 +3560,7 @@ extern void scaleCollisionGroup(void *, float);
 }
 #pragma pop
 /* Initializes the pointed-to flag word with the default bitmask 0x0FF807FF. */
-void fn_8018BF44(int *flags) { *flags = 0x0FF807FF; }
+void initDefaultModelDrawFlags(int *flags) { *flags = 0x0FF807FF; }
 
 /* Virtual accessor returning the fixed constant 0 (false). */
 int fn_8018BF54(void) { return 0; }
