@@ -796,7 +796,7 @@ s32 fn_802B9ACC(void *node) { return ((s32 *)node)[2]; }
 }
 
 /* Zeroes the two 32-bit fields of an 8-byte grid cell; used as the clear callback for the spatial grid. */
-void clearGridCell(void *cell) {
+/* Clear callback for the spatial grid: zeroes the two 32-bit fields of an 8-byte grid cell. */ void clearGridCell(void *cell) {
     ((int *)cell)[1] = 0;
     ((int *)cell)[0] = 0;
 }
