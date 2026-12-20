@@ -53,7 +53,7 @@ extern char lbl_8055BFF8;
 
 void destroyDynoTexPool(void*, unsigned int);
 void fn_80128668(void*);
-extern void* lbl_8055BF34;
+extern void* gSavedWindowMenuIndex;
 s32 getActiveWindowMenuIndex(void);
 /* Deleting-destructor helper: free the object with the ring allocator when deleteFlag is set, then return it. */ s32 safeDeleteObject11(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
@@ -145,7 +145,7 @@ done:
     return 0;
 }
 void fn_80249720(void) {
-#define sSavedMenuIndex lbl_8055BF34
+#define sSavedMenuIndex gSavedWindowMenuIndex
 #define GetMenuIndex    getActiveWindowMenuIndex
     /* Save the active UI window's current menu index so it can be restored later (fn_80249744). */
     sSavedMenuIndex = (void*)GetMenuIndex();
@@ -154,7 +154,7 @@ void fn_80249720(void) {
 }
 
 void fn_80249744(void) {
-#define sSavedMenuIndex lbl_8055BF34
+#define sSavedMenuIndex gSavedWindowMenuIndex
 #define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by fn_80249720. */
     SetMenuIndex(sSavedMenuIndex);
