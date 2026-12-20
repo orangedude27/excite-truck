@@ -4838,7 +4838,7 @@ extern "C" f32 lbl_80560E28;
 #define LYT_PANE_SHOWN          1U                          /* LYT_PANE_FLAGS bit 0 */
 
 /* The two Pane accessors the compiler inlines into that walk. */
-#define LytPaneIsShown          fn_800D0AA8                 /* LYT_PANE_FLAGS(p) & LYT_PANE_SHOWN */
+#define LytPaneIsShown          isPaneShown                 /* LYT_PANE_FLAGS(p) & LYT_PANE_SHOWN */
 #define LytPaneParent           fn_800D0AB4                 /* LYT_PANE_PARENT(p) */
 
 /* homebutton::gui::PaneComponent: the object drawn/queried through its vtable,
@@ -4846,12 +4846,12 @@ extern "C" f32 lbl_80560E28;
 #define PANE_COMP_DRAWEE(c)     (*(void **)((u8 *)(c) + 0x28))
 #define PANE_COMP_PANE(c)       (*(void **)((u8 *)(c) + 0x2C))
 
-extern "C" s32 fn_800D0AA8(void *pane);
+extern "C" s32 isPaneShown(void *pane);
 extern "C" s32 fn_800D0AB4(void *pane);
 extern "C" s32 is_visible__Q210homebutton3guiFPQ34nw4r3lyt4Pane(void *pane);
 
 
-extern "C" s32 fn_800D0AA8(void *pane);
+extern "C" s32 isPaneShown(void *pane);
 
 
 extern "C" s32 fn_800D0AB4(void *pane);
