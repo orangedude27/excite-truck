@@ -106,7 +106,7 @@ extern "C" void spawnPolyvolEffect(void *);
 extern "C" void fn_801FBF48(void *);
 extern "C" void fn_801FBEA8(void *);
 extern "C" void *createStaticObject(void **, s32, s32, s32, s32, void *);
-extern "C" void fn_801FBCF4(void **, void *);
+extern "C" void prependNodeToList(void **, void *);
 extern "C" s32 fn_801FBD04(void);
 extern "C" s32 getFacingDrawMask(void *);
 extern "C" s32 getFacingDrawMaskXAxis(void *);
@@ -2979,8 +2979,8 @@ needZero:
         fn_8029798C((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
     }
 tails:
-    if ((flags & 0x80) != 0) fn_801FBCF4((void **)staticGobListDrawLast, obj);
-    else fn_801FBCF4((void **)staticGobList, obj);
+    if ((flags & 0x80) != 0) prependNodeToList((void **)staticGobListDrawLast, obj);
+    else prependNodeToList((void **)staticGobList, obj);
     if ((flags & 2) != 0) fn_802981EC(par);
     if ((flags & 0x40) != 0) addManualFabricEntry(*(void **)(self + 0x194), par);
     return;
@@ -3018,7 +3018,7 @@ branchB:
     }
 }
 
-extern "C" void fn_801FBCF4(void **list, void *node) {
+extern "C" void prependNodeToList(void **list, void *node) {
     /* Prepend node to the linked list: store the old head at offset 0x44 of node, then make node the head. */
     *(void **)((u8 *)node + 0x44) = *list;
     *list = node;
