@@ -567,8 +567,8 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   return arg0;
 }
 #pragma pop
+/* Return the address of the SkagCell at grid coords (x, y) in the 32x32 table at `base`: both coords wrap mod 32, cells are 8 bytes. */
 int getSkagCellAddress(int base, int x, int y) {
-    /* Address of the cell at grid coordinates (x, y) in a 32x32 lookup table of 8-byte cells. */
     return base + (((x & 0x1F) + ((y << 5) & 0x3E0)) << 3);
 }
 
