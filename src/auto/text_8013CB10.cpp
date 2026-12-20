@@ -2963,7 +2963,7 @@ extern "C" s32 fn_8013CBC0(void *, s32);
 extern "C" s32 getEntryInfoValue(s32);
 extern "C" void setZoneEntryFirstWord(void *, s32);
 extern "C" u32 updateResultsOverlayRow(void *, void *);
-extern "C" void fn_80141C84(void *, s32);
+extern "C" void updateRecordTotalScore(void *, s32);
 extern "C" f32 floorFloat(f32);
 extern "C" void setChallengeCompleteTexts(char *);
 extern "C" void setChallengeTimedOutText(char *);
@@ -3147,7 +3147,7 @@ extern "C" void fn_80141574(char *arg0) {
                         pushAwardIfEnabled(i, tot, getGradeRank(tot));
                         pushAwardsRaceTimeIfEnabled(i, 1, *(f32 *)(e + 0x108));
                         if (*(u8 *)(e + 0x118) != 0)
-                            fn_80141C84(self, i);
+                            updateRecordTotalScore(self, i);
                     }
                 }
             }
@@ -3163,7 +3163,7 @@ extern "C" void fn_80141574(char *arg0) {
         }
     }
 }
-extern "C" void fn_80141C84(void *owner, s32 index) {
+extern "C" void updateRecordTotalScore(void *owner, s32 index) {
     /* Refresh the indexed item record's s32 field at +0x88 from the value stored at +0x10C (records live at owner+0xB8, stride 0x12C). */
     u8 *record = *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE;
     *(s32 *)(record + 0x88) = *(s32 *)(record + 0x10C);
