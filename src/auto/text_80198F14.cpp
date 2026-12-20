@@ -77,11 +77,7 @@ public:
     virtual void Dummy0();
     virtual void Call();
 };
-class Fn801A014CDispatch {
-public:
-    virtual void Dummy0();
-    virtual void Call();
-};
+
 class Fn8019EA7CDispatch {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
