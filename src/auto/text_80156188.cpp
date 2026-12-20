@@ -924,9 +924,9 @@ extern "C" void fn_80156F6C(void *arg0) {
     ((ebi::title::TBlackPlane*)plane)->m_b->v2();
 }
 
-extern "C" void forwardFrontPlaneV2(void* plane) {
+/* TBlackPlane vtable thunk: forwards the front plane's second per-layer update method (v2) to m_a. */ extern "C" void forwardFrontPlaneV2(void* blackPlane) {
     // Forwards the virtual v2() call to the TPlaneSub member (m_a) of the given TBlackPlane.
-    ((ebi::title::TBlackPlane*)plane)->m_a->v2();
+    ((ebi::title::TBlackPlane*)blackPlane)->m_a->v2();
 }
 
 void ebi::title::TBlackPlane::updateAfterCamera() {
