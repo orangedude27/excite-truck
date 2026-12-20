@@ -138,7 +138,7 @@ extern "C" const char lbl_80349A28[];
 extern "C" const char trailGrassEffectName[];
 extern "C" f32 lbl_80564808, lbl_8056480C, lbl_80564810, lbl_80564814;
 extern "C" f32 lbl_80564798, lbl_8056479C, lbl_805647A8, lbl_805647B4, lbl_805647B8, lbl_805647BC;
-extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_805647A0, lbl_805647A4;
+extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, zeroFloatConstant, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_805647A0, lbl_805647A4;
 extern "C" int lbl_80349A00[], mediumTrailDustEffectName[];
 extern "C" f32 lbl_805647AC, lbl_805647B0;
 extern "C" int lbl_80349B50[];
@@ -165,7 +165,7 @@ extern "C" void *destroyDustRamp(void*, s32);
 extern "C" int s_dustTrailHandlerVtable[];
 extern "C" int gTrailEffectHandle;
 extern "C" float lbl_80564734;
-extern "C" float lbl_80564744;
+extern "C" float zeroFloatConstant;
 extern "C" void resetParticleEmitter(void*);
 extern "C" s32 getTrackCount(void*);
 
@@ -829,8 +829,8 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
         flag = 1;
         if (arg2 != 2 && arg2 != 3) flag = 0;
         var_f1 = lbl_8056475C;
-        if (*(f32*)(p + 0x70) > lbl_80564744) var_f1 = lbl_80564730;
-        if (*(f32*)(p + 0x94) > lbl_80564744) var_f1 = lbl_80564730;
+        if (*(f32*)(p + 0x70) > zeroFloatConstant) var_f1 = lbl_80564730;
+        if (*(f32*)(p + 0x94) > zeroFloatConstant) var_f1 = lbl_80564730;
         else var_f1 = lbl_8056475C;
         z = *(f32*)(p + 0x78) - lbl_80564760 * var_f1;
         x = *(f32*)(p + 0x70);
@@ -845,9 +845,9 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
             fb = *(f32*)(base + 0x14c);
             fa = *(f32*)(base + 0x110);
             fa = (fa > fb) ? fa : fb;
-            r = (fa - lbl_80564744) / lbl_80564768;
+            r = (fa - zeroFloatConstant) / lbl_80564768;
             r = (lbl_80564730 < r) ? lbl_80564730 : r;
-            r = (r > lbl_80564744) ? r : lbl_80564744;
+            r = (r > zeroFloatConstant) ? r : zeroFloatConstant;
             f31 = lbl_80564740 + r * lbl_80564738;
 
             if (*(f32*)((char*)arg1 + 8) < lbl_8056476C) {
@@ -875,7 +875,7 @@ extern "C" void fn_802A2434(void *arg0, void *arg1);
 extern "C" f32 lbl_8056472C;
 extern "C" f32 lbl_80564730;
 extern "C" f32 lbl_80564734;
-extern "C" f32 lbl_80564744;
+extern "C" f32 zeroFloatConstant;
 extern "C" f32 lbl_80564774;
 extern "C" f32 lbl_80564778;
 extern "C" f32 lbl_8056477C;
@@ -981,7 +981,7 @@ i++;
 extern "C" f32 s_floatEpsilon;
 extern "C" f32 lbl_80564730;
 extern "C" f32 lbl_80564750;
-extern "C" f32 lbl_80564744;
+extern "C" f32 zeroFloatConstant;
 extern "C" int lbl_80349AB0[];
 extern "C" void fn_8028E584(void*, void*);
 extern "C" s32 getTrackCount(void*);
@@ -1035,7 +1035,7 @@ extern "C" void createSmallTrailDustEffect(void* effectGroup, s32 effectRes) {
     *(f32*)(cfg + 0x3C) = lbl_80564798;
     *(f32*)(cfg + 0x40) = lbl_80564730;
     *(f32*)(cfg + 0x44) = lbl_805647A0;
-    *(f32*)(cfg + 0x48) = lbl_80564744;
+    *(f32*)(cfg + 0x48) = zeroFloatConstant;
     *(f32*)(cfg + 0x4C) = lbl_80564740;
     *(f32*)(cfg + 0x8C) = lbl_80564730;
     *(f32*)(cfg + 0x84) = lbl_80564730;
@@ -1129,7 +1129,7 @@ struct EffectDesc {
     desc.f38 = lbl_80564730;
     desc.f3c = lbl_80564730;
     desc.f40 = lbl_805647B4;
-    desc.f48 = lbl_80564744;
+    desc.f48 = zeroFloatConstant;
     desc.f4c = lbl_80564738;
     desc.f8c = lbl_80564730;
     desc.f84 = lbl_80564730;
@@ -1147,7 +1147,7 @@ extern "C" void fn_802A44B4(void);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_802A42C8(void *, void *, s32);
 extern "C" int lbl_80349A34[];
-extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_80564780, lbl_805647AC, lbl_805647C0, lbl_805647C4, lbl_805647C8, lbl_805647CC, lbl_805647D0, lbl_805647D4, lbl_805647D8;
+extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, zeroFloatConstant, lbl_80564780, lbl_805647AC, lbl_805647C0, lbl_805647C4, lbl_805647C8, lbl_805647CC, lbl_805647D0, lbl_805647D4, lbl_805647D8;
 extern "C" char lbl_80349A98[];
 extern "C" f32 lbl_80564838;
 extern "C" void *operatorNewArray(u32, void *);
@@ -1524,7 +1524,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802A366C(void* object, s32 deleting) {
     return object;
 }
 
-extern "C" f32 lbl_80564730, lbl_80564744, lbl_8056475C, lbl_8056476C, lbl_805647C4, lbl_805647DC, lbl_80564818, lbl_8056481C;
+extern "C" f32 lbl_80564730, zeroFloatConstant, lbl_8056475C, lbl_8056476C, lbl_805647C4, lbl_805647DC, lbl_80564818, lbl_8056481C;
 extern "C" void emitEffectEntryJittered(int, f32*, f32*, f32);
 /* Emit one jittered dust particle from a 0x3C-byte terrain entry when the
  * emitter is in range and the entry's density/height thresholds pass; the
@@ -1619,7 +1619,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelet
 
 extern "C" float randFloatBetween(float, float);
 extern "C" void emitEffectEntryJittered(int, float *, float *, float);
-extern "C" float lbl_80564730, lbl_80564740, lbl_80564744, lbl_80564758, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_8056476C, lbl_8056477C, lbl_805647A4, lbl_8056481C, lbl_8056482C;
+extern "C" float lbl_80564730, lbl_80564740, zeroFloatConstant, lbl_80564758, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_8056476C, lbl_8056477C, lbl_805647A4, lbl_8056481C, lbl_8056482C;
 #pragma push
 #pragma scheduling on
 extern "C" void fn_802A3990(const void *arg0, const void *arg1, int arg2)
@@ -2045,9 +2045,9 @@ extern "C" void freeNewArrayBlock(s32);
     return ramp;
 }
 extern "C" void resetParticleEmitter(void *emitter) {
-    f32 value = lbl_80564744;
+    f32 value = zeroFloatConstant;
     /* Reset the particle emitter: clear the count at +0x4 and zero the
-     * accumulator at +0x18 (lbl_80564744 is 0.0f). */
+     * accumulator at +0x18 (zeroFloatConstant is 0.0f). */
     *(volatile s32 *)((char *)emitter + 0x4) = 0;
     *(volatile f32 *)((char *)emitter + 0x18) = value;
 }
@@ -2157,7 +2157,7 @@ extern "C" s32 drawParticleSystem(void *arg0) {
         DrawList_ResetAndBeginMode2((void *)*(s32 *)(system + 0x60));
         if (canDrawParticles((void *)*(s32 *)(system + 4))) {
             now = ((f32 (*)())getGameTimeSeconds)();
-            minValue = lbl_80564744;
+            minValue = zeroFloatConstant;
             alphaScale = lbl_8056483C;
             for (i = 0, offset = 0; i < *(s32 *)(system + 4); offset += 0x20, i++) {
                 char *p = *(char **)system + offset;
