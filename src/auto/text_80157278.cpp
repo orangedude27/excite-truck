@@ -778,7 +778,7 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
     return sBonusCategoryNames[tracker->GetType()];
 }
 
-extern "C" s32 trackerArrayElementAddr(s32* arrayBase, s32 index) {
+/* Byte address of the index-th 4-byte element of the array whose base pointer is stored at arrayBase. */ extern "C" s32 trackerArrayElementAddr(s32* arrayBase, s32 index) {
     /* Byte address of element `index` (4-byte stride) in the array whose base
      * pointer is stored at `arrayBase`. */
     return *arrayBase + index * 4;
