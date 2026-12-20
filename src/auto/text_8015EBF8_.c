@@ -472,14 +472,14 @@ void fillTubeParamEntry(void *, void *);
 
 #pragma pop
 /* Sort comparator: order records by their leading unsigned-short key (used by qsortWrapper). */
-int fn_8015F3EC(unsigned short *lhsKey, unsigned short *rhsKey) {
+int compareTubeParamEntries(unsigned short *lhsKey, unsigned short *rhsKey) {
     return *lhsKey - *rhsKey;
 }
 
 extern void *operatorNew(int, const char *);
 extern void *operatorNewArray(int, int);
 extern void qsortWrapper(void *, int, int, void *);
-extern int fn_8015F3EC(unsigned short *, unsigned short *);
+extern int compareTubeParamEntries(unsigned short *, unsigned short *);
 extern char lbl_8032F4A0[];
 extern int lbl_8055A098, gParamEntryRegistry, gSortedParamIndex;
 #pragma push
@@ -503,7 +503,7 @@ void fn_8015F3FC(void *arg0)
   {
     return;
   }
-  qsortWrapper(*((void **) gParamEntryRegistry), *((volatile int *) (gParamEntryRegistry + 4)), 0x10, fn_8015F3EC);
+  qsortWrapper(*((void **) gParamEntryRegistry), *((volatile int *) (gParamEntryRegistry + 4)), 0x10, compareTubeParamEntries);
   count = (*((unsigned int *) ((*((int *) (((char *) arg0) + 0x2c))) + 0x18))) >> 16;
   dst = (int *) operatorNew(0x10, lbl_8032F4A0);
   if (dst)
