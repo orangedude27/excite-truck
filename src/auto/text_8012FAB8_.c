@@ -341,7 +341,7 @@ int findLocaleMessageText(void *arg0) {
 #pragma dont_inline reset
 
 /* Returns the resource-archive name (word 0 of the 12-byte LocaleLanguage entry) for the currently selected language. */
-int fn_80130390(void) {
+int getLocaleNameForCurrentLanguage(void) {
     int langIndex = currentLanguageIndex;
     return *(int *)((char *)localeLanguages + langIndex * 12);
 }

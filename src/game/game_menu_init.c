@@ -24,7 +24,7 @@ extern void KERNEL_ReadStartupCalendar(void* out);
 extern void seedRngSlot(int, u32, u32);
 extern int  randomInt(int, int);
 extern int  fn_80278A1C(const char* fmt);
-extern void fn_80130390(void);
+extern void getLocaleNameForCurrentLanguage(void);
 extern void queueResourceSetTocLoad(void);
 extern void releaseResourceSet(void);
 extern int  ResolveMenuSelectionByName(const char*);
@@ -217,7 +217,7 @@ void fn_800049C0(void) DECOMP_DONT_INLINE {
 /* Handle one init-table entry: when it matches the special winky id, run the per-language init. */
 void fn_80004AB8(u32 initId) DECOMP_DONT_INLINE {
     if (initId == lbl_8055890C) {
-        fn_80130390();
+        getLocaleNameForCurrentLanguage();
     }
 }
 
