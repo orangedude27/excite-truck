@@ -389,12 +389,10 @@ float getCreditsClock(void) {
     return (float)absGate <= s_floatEpsilon[0];
 }
 
+/* Copy the shared credits timer global into the current credits object's timer field (+0x1C). */
 void syncCreditsObjectTimer(void) {
     extern float sCreditsTimer;
-    /* Copy the shared timer global into the current credits object's timer field (+0x1C). */
-#define sCurrentObject sCreditsObject
-    *(float *)((char *)sCurrentObject + 0x1C) = sCreditsTimer;
-#undef sCurrentObject
+    *(float *)((char *)sCreditsObject + 0x1C) = sCreditsTimer;
 }
 #pragma dont_inline off
 
