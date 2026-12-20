@@ -2227,11 +2227,11 @@ done_text:
 
 extern char kSoundEffectASEName[];
 extern char textASEVtable[];
-extern char lbl_80338878[];
+extern char kTextASEName[];
 /* Return the address of the "Text_ASE" name string, used to register and
    identify that action-sequence element class. */
 int getTextASEClassName(void) {
-    return (int)lbl_80338878;
+    return (int)kTextASEName;
 }
 
 /* Text_ASE_GetState: return the state word (+4) of a Text_ASE action-sequence
