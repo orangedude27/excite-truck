@@ -266,7 +266,7 @@ extern f32 getVec2DistanceSquared(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_80160288(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_801602B0(Vec2_801E0890 *);
 extern void addVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
-extern void fn_80160BA0(Vec2_801E0890 *, Vec2_801E0890 *, f32);
+extern void scaleVector2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern void subtractVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void normalizeVector2(Vec2_801E0890 *);
 extern void fn_80160B14(void *);
@@ -395,7 +395,7 @@ void fn_801E0890(void *arg0) {
                 fn_801602B0(&sp10);
                 a = &poly->p[best];
                 addVector2(&sp10, a, &poly->p[(best + 1) % poly->n]);
-                fn_80160BA0(&sp10, &sp10, lbl_80562C80);
+                scaleVector2(&sp10, &sp10, lbl_80562C80);
                 fn_801602B0(&sp18);
                 subtractVector2(&sp18, &sp8, &sp10);
                 normalizeVector2(&sp18);
