@@ -642,7 +642,7 @@ extern "C" int queryArenaMasterPostRaceOverlay(void) {
 #pragma scheduling on
 #pragma cplusplus off
 /* Returns element @p index of the shared float array at sArenaSharedFloats. */
-float fn_801B8950(int index) {
+float getArenaSharedFloat(int index) {
     extern float sArenaSharedFloats[];
     return sArenaSharedFloats[index];
 }

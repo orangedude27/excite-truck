@@ -1158,7 +1158,7 @@ extern int fn_801C5B68(void *, int);
 extern void requestJumpCamCameraMode(int, int), fn_80268E94(void *, int), fn_8020655C(void *, int);
 extern void *getRegisteredObject(int);
 extern int isPhysicsReady(void), getJumpCamSlotValue(int, float *);
-extern float fn_801B8950(int), PSVECDotProduct(void *, void *);
+extern float getArenaSharedFloat(int), PSVECDotProduct(void *, void *);
 extern double __ieee754_tan(float), fabs(double);
 extern int gFrameCount;
 extern char lbl_8055F480;
@@ -1280,7 +1280,7 @@ void fn_802678E8(void *arg0, int arg1)
       }
       if (valid)
       {
-        frame.height = fn_801B8950(*((int *) (p + 0x20)));
+        frame.height = getArenaSharedFloat(*((int *) (p + 0x20)));
         t = (((float) __fabs(PSVECDotProduct(p + 0x70, p + 0xd8))) - 0.97f) / lbl_80563C74;
         t = (1.0f < t) ? (1.0f) : (t);
         t = (t > 0.0f) ? (t) : (0.0f);
