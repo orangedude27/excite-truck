@@ -172,7 +172,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(
     return archive;
 }
 
-extern "C" void initTaskManagerTaskList(void *list) {
+/* Initialize the TaskManager's embedded task LinkList as empty: clear the count and point the sentinel at itself. */ extern "C" void initTaskManagerTaskList(void *list) {
     /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
      * make the sentinel link at +4 point to itself so the list starts empty. */
     s32 *sentinel = (s32 *)((u8 *)list + 4);
