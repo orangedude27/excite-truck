@@ -981,7 +981,7 @@ extern "C" void notifyPhysicsListener(void* listener) {
     ((Dummy*)listener)->f0();
 }
 
-extern "C" void callPhysicsListenerUpdate(int* listener) {
+/* Call the listener's 2nd virtual method (vtable +0xC); notifyPhysicsListeners runs this on every registered listener. */ extern "C" void callPhysicsListenerUpdate(int* listener) {
     /* Physics-listener fan-out invoker: call the listener's 2nd virtual method
        (vtable +0xC). notifyPhysicsListeners passes this to forEachPhysicsListener to run that slot
        on every registered listener. */
