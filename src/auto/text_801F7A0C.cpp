@@ -59,7 +59,7 @@ public:
 };
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern u32 lbl_802F9B40[];
-__declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], sKeyWid[], sKeyLen[], lbl_8055B34C[], lbl_8055B354[], lbl_8055B35C[], lbl_8055B364[];
+__declspec(section ".sdata") extern const char sKeyRad[], sKeyDx[], sKeyDy[], sKeyDz[], sKeyTopRad[], sKeyHit[], sKeyWid[], sKeyLen[], sPlnExt[], lbl_8055B354[], lbl_8055B35C[], lbl_8055B364[];
 extern const f32 lbl_8056300C;
 extern "C" char *gameStrrchr(char *, s32);
 extern const f32 lbl_80563004, lbl_80563008;
@@ -1205,7 +1205,7 @@ typeChecked:
         }
         d = dest + 0x58;
         n = 0x10;
-        s = lbl_8055B34C;
+        s = sPlnExt;
         while (d[0] != 0) {
             n--;
             d++;
@@ -2630,7 +2630,7 @@ extern "C" u8 lbl_8033B384[];
         }
         dst = dest + 0x58;
         room = 0x10;
-        src = lbl_8055B34C;
+        src = sPlnExt;
         while (dst[0] != 0) {
             room--;
             dst++;
