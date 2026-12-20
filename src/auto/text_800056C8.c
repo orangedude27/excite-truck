@@ -1934,7 +1934,7 @@ void *getOverlayClassName(void) {
 u32 fn_800079D0(void) { return 1; }
 
 extern u8 sArenaIntroOverlayName[];
-void *getArenaIntroOverlayClassName(void) {
+/* Return this overlay's class-name string, "ArenaIntroOverlay". */ void *getArenaIntroOverlayClassName(void) {
     /* Return this overlay's class-name string, "ArenaIntroOverlay". */
     return sArenaIntroOverlayName;
 }
