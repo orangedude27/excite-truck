@@ -10111,8 +10111,8 @@ extern "C" void drawHomeButtonOverlay(void) {
 }
 
 // Applies the home-button layout scale to the HBM manager singleton via HomeButton_applyLayoutScale.
-extern "C" void homeButtonApplyLayoutScale(u32 on) {
-    HomeButton_applyLayoutScale(gHomeButton, on);
+/* Turn the Home Button menu's layout scale on or off on the HBM manager singleton. */ extern "C" void homeButtonApplyLayoutScale(u32 enable) {
+    HomeButton_applyLayoutScale(gHomeButton, enable);
 }
 
 // Returns the status/setting byte at offset 0x88 of the Home Button (HBM) manager singleton.
