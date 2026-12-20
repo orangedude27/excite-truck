@@ -251,7 +251,7 @@ void heapNoopHook(void) {
 }
 
 /* Increment the persistent call counter; on wraparound to zero, invoke refreshProfilerTime (the elapsed-time refresh callback). */
-void tickFrameCounter(void) {
+/* Increment the profiler frame counter; on wraparound to zero, refresh the elapsed-time sample. */ void tickFrameCounter(void) {
     if (++gProfilerFrameCount != 0) {
         return;
     }
