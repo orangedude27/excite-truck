@@ -9483,13 +9483,13 @@ extern "C" void *__dt__10J2DTextBoxFv(void *self, s32 shouldDelete) {
 }
 
 /* Forward vf2 (vtable slot 0x10) to the child object held at +0x268. */
-extern "C" void fn_8022897C(void *object) {
+extern "C" void forwardChildWidgetHook0x10(void *object) {
     ((VfObj *)*(void **)((u8 *)object + 0x268))->vf2();
 }
 
 extern "C" void fn_80228990(void) {
     /* Empty no-op virtual method in the J2DTextBox widget group (next to the
-       vf2-forwarding fn_8022897C).  Does nothing; compiles to a bare 'blr'. */
+       vf2-forwarding forwardChildWidgetHook0x10).  Does nothing; compiles to a bare 'blr'. */
 }
 
 #pragma push
