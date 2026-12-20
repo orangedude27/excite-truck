@@ -48,7 +48,7 @@ typedef struct UnkObj { UnkFunc2 *vtable; } UnkObj;
  * vehicle value from getActiveVehicle plus the 0x32C block offset. The caller
  * passes it to syncSuspensionTuning to reset the vehicle's tuning floats.
  */
-s32 getActiveTuneBlock(void) {
+/* Return the active vehicle's tunable-parameter block (vehicle record + TUNE_BLOCK_OFFSET) for the garage tuning UI. */ s32 getActiveTuneBlock(void) {
     return getActiveVehicle() + TUNE_BLOCK_OFFSET;
 }
 #pragma push
