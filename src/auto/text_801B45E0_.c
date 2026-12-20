@@ -303,7 +303,7 @@ int __dt__15shdStateMachineFv_801B496C(int arg0, int arg1) {
 }
 
 #pragma dont_inline on
-/* Set the replay state machine's byte-0 flag (its per-step marker) to 1. */
+/* Set the replay state machine's byte-0 active/step flag to 1 (the flag resetReplayState clears). */
 void markReplayStateMachineActive(void *stateMachine) {
     *(unsigned char *)stateMachine = 1;
 }
