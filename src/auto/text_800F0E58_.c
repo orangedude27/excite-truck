@@ -7,7 +7,7 @@ extern u32 lbl_8055DE20; /* nw4r sound library's shared dummy value (getter fn_8
 extern u32 lbl_8055DE48; /* global nw4r sound-library pointer (getter fn_800F0E50) */
 
 /* Static initializer: point the global sound-library pointer at the shared nw4r sound dummy value. */
-void fn_800F0E58(void) {
+void initSndLibraryPointer(void) {
 #define s_sndDummy lbl_8055DE20
 #define gpSndPointer lbl_8055DE48
     gpSndPointer = (unsigned int)&s_sndDummy;
@@ -16,5 +16,5 @@ void fn_800F0E58(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800F0E58_0)(void) = fn_800F0E58;
+__declspec(section ".ctors") void (* const _ctor_fn_800F0E58_0)(void) = initSndLibraryPointer;
 #pragma force_active reset
