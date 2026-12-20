@@ -218,7 +218,7 @@ extern "C" int stricmp(const char *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 extern u8 kNoLastLayoutSentinel[];
 extern "C" s32 fn_80214E10(s32, s32, s32);
-extern "C" s32 fn_802152CC(void);
+extern "C" s32 defaultResultCallback(void);
 #pragma small_data on
 extern "C" s32 lbl_802F9EB8[];
 extern "C" s32 lbl_80490510[];
@@ -2256,7 +2256,7 @@ extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
     stack[4] = context3;
     stack[5] = context4;
     if (arg2 == 0) {
-        stack[3] = (s32)fn_802152CC;
+        stack[3] = (s32)defaultResultCallback;
     }
 
     runDescriptorUiFlow(&stack[1], -0x3E7, -0x3E7, 1,
@@ -2463,7 +2463,7 @@ extern "C" void *getLastLayoutName(void) {
 }
 
 #pragma dont_inline on
-/* No-op hook in the sound result-callback path; kept out of line for callers such as fn_802152CC. */
+/* No-op hook in the sound result-callback path; kept out of line for callers such as defaultResultCallback. */
 extern "C" void noopResultHook(void) {
 }
 #pragma dont_inline reset
@@ -2472,7 +2472,7 @@ extern "C" s32 baseWidgetOnMessage(void *, s32);
 #pragma dont_inline on
 extern "C" void noopResultHook(void);
 #pragma dont_inline reset
-extern "C" s32 fn_802152CC(void) {
+extern "C" s32 defaultResultCallback(void) {
 #define NoopHook noopResultHook
     /* Default result callback: invoke the no-op hook, then report that no result is available (0). */
     NoopHook();
