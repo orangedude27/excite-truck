@@ -2552,7 +2552,7 @@ extern "C" s32 lbl_80559ED4;
 extern "C" s32 lbl_80559ED8;
 extern "C" s32 lbl_80559EDC;
 extern "C" s32 lbl_80559ECC;
-extern "C" s32 lbl_8055E254;
+extern "C" s32 targetModelHandle;
 extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
     /* CodeWarrior's deleting destructor of the "betamaster" object: the 0xFE8-byte
        manager createBetamaster allocates, whose vtable betamasterVTable holds this function
@@ -2620,10 +2620,10 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
                         MRModel_ReleaseModel(lbl_80559ED8);
                         MRModel_ReleaseModel(lbl_80559ECC);
                         MRModel_ReleaseModel(lbl_80559ED0);
-                        MRModel_ReleaseModel(lbl_8055E254);
+                        MRModel_ReleaseModel(targetModelHandle);
                         lbl_80559ED0 = -1;
                         lbl_80559ECC = -1;
-                        lbl_8055E254 = -1;
+                        targetModelHandle = -1;
                     }
                     if (item+0x20) releaseTextureRef(*(s32 *)(item+0x20));
                 }
@@ -2698,7 +2698,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
 }
 #pragma pop
 
-extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, lbl_80559EDC, lbl_80559ECC, lbl_8055E254;
+extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, lbl_80559EDC, lbl_80559ECC, targetModelHandle;
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
@@ -2714,10 +2714,10 @@ static inline void DestroyItem8014E9C4(char *item) {
         MRModel_ReleaseModel(lbl_80559ED8);
         MRModel_ReleaseModel(lbl_80559ECC);
         MRModel_ReleaseModel(lbl_80559ED0);
-        MRModel_ReleaseModel(lbl_8055E254);
+        MRModel_ReleaseModel(targetModelHandle);
         lbl_80559ED0 = -1;
         lbl_80559ECC = -1;
-        lbl_8055E254 = -1;
+        targetModelHandle = -1;
     }
     if (item+0x20) releaseTextureRef(*(s32 *)(item+0x20));
 }
@@ -2920,7 +2920,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern u8 lbl_80559FA8;
     extern u8 lbl_80559FB0;
     extern s32 lbl_8055E258;
-    extern s32 lbl_8055E254;
+    extern s32 targetModelHandle;
     extern s32 lbl_80559ECC;
     extern s32 lbl_80559ED0;
     extern s32 lbl_80559ED4;
@@ -3081,7 +3081,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
             }
             MRModel_ReleaseResource(res);
         }
-        lbl_8055E254 = mrModelCreateFromPath(m2, 1, 0);
+        targetModelHandle = mrModelCreateFromPath(m2, 1, 0);
         lbl_80559ED0 = mrModelCreateFromPath(m1, 0, 0);
         lbl_80559ECC = mrModelCreateFromPath(m3, 0, 0);
         lbl_80559ED4 = mrModelCreateFromPath(strings + 0xC00, 0, 0);
@@ -3948,7 +3948,7 @@ extern double cos(double), sin(double), fn_8002EFB4(double,double);
 extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
-extern s32 lbl_80559EDC, lbl_8055E254;
+extern s32 lbl_80559EDC, targetModelHandle;
 extern f32 lbl_80561638,lbl_8056163C,sOneScale,lbl_805616FC,lbl_80561700;
 extern f64 lbl_805616A0,lbl_80561708;
 #pragma push
@@ -3985,7 +3985,7 @@ void drawTargetModelInstances(void *arg0, s32 arg1, s32 arg2) {
     val_f30 = lbl_80561638 * (f32)fn_8002EFB4(lbl_8056163C * val_f21, lbl_805616A0);
     val_f29 = lbl_805616FC;
 
-    r29 = &lbl_8055E254;
+    r29 = &targetModelHandle;
 
     scale[0] = val_f29;
     scale[1] = lbl_80561648;
