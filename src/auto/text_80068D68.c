@@ -7297,7 +7297,7 @@ void bta_hh_close_act(u8 *p_cb, u8 *p_data) {
     }
 }
 
-void fn_80075AA4(void *pData) {
+void bta_hh_get_dscp_done(void *pData) {
     /* Notify the BTA HID-host callback (at lbl_803C0D48+0x224) of event 10,
        BTA_HH_GET_DSCP_EVT (report-descriptor result), passing pData. */
     (*(void (**)(int, void *))(lbl_803C0D48 + 0x224))(10, pData);
