@@ -27,7 +27,7 @@ extern f32 lbl_80562A08;
 #define STAT_HANDLER_LAYOUT_MOVED_UP
 /* The award stat handler kept in sStatHandler (its heap name strings at
  * lbl_80337AC8 read "StatHandler::Create: ..." and "award_int"/"award_real").
- * fn_801CC470 allocates the 0x618 bytes, resetStatHandler initialises them and
+ * createStatHandler allocates the 0x618 bytes, resetStatHandler initialises them and
  * resetAwardHandler resets them between races.  Only the fields the functions in this
  * file reach are named; the node pool at 0x44 holds the 0x14-byte stat nodes the
  * free list at 0x29C hands out. */
@@ -106,7 +106,7 @@ void makeDescriptorKind5(Struct_801CE670*, s32, s32);
 void makeDescriptorKind1(Struct_801CE670*, s32, s32);
 void makeDescriptorKind3(Struct_801CE670*, s32, s32);
 extern void refreshAllParticipantFlags(void);
-extern void fn_801CC470(void);
+extern void createStatHandler(void);
 extern void resetAwardHandler(void);
 /* Unless a boot option or challenge task blocks it, set the stat manager active flag, create the stat handler and refresh participant flags. */ void activateStatManager(void) {
     /* When not blocked and in the default state, mark active and run setup handlers. */
@@ -114,7 +114,7 @@ extern void resetAwardHandler(void);
         switch (isChallengeTaskActive()) {
         case 0:
             sStatManagerActive = 1;
-            fn_801CC470();
+            createStatHandler();
             refreshAllParticipantFlags();
             break;
         default:
@@ -213,7 +213,7 @@ extern void finalizePendingAwards(void);
 }
 
 extern void resetAwardHandler(void);
-extern void fn_801CC470(void);
+extern void createStatHandler(void);
 extern void pushAward(int, int, int);
 #pragma scheduling invalid_target
 // pushAwardIfEnabled matches with invalid_target scheduling to preserve argument-copy order.
@@ -736,7 +736,7 @@ extern float lbl_80562A04;
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-void fn_801CC470(void) {
+void createStatHandler(void) {
     char *strings;
     void *object;
     int i;
@@ -784,7 +784,7 @@ void fn_801CC470(void) {
  * the free list that hands its nodes out, and returns the handler's counters,
  * its queued award and the ten float groups at the end of it to their starting
  * values.  The record pool the award objects share is cleared and those three
- * objects are told to start over.  fn_801CC470 (StatHandler::Create) calls it on
+ * objects are told to start over.  createStatHandler (StatHandler::Create) calls it on
  * the new handler before sStatHandler points at it; resetAwardHandler is the same
  * reset once the handler is installed.  Nothing happens while it is paused.
  * The reset values are written through volatile pointers, so the compiler keeps
@@ -2054,7 +2054,7 @@ extern void showContinueMenu(void);
 
 extern unsigned int statManagerIsUnavailable(void);
 extern void destroyEntrySetHolder(void *, int);
-/* The one stat/awards manager (0x618 bytes): made by fn_801CC470, reset by
+/* The one stat/awards manager (0x618 bytes): made by createStatHandler, reset by
    resetStatHandler / resetAwardHandler and freed by destroyStatHandler.  Its stat block starts at
    +0x2C0; the four pointers below the block's state word are the stat objects
    the manager owns. */
