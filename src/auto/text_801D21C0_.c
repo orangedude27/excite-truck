@@ -602,10 +602,9 @@ void readSpawnEffects(void *arg0, void *arg1) {
     f32 value;
     EffectList *list = (EffectList *)arg0;
     if (((s32 (*)(void))readSpawnMinSpeed)() != 0) {
-        for (s32 j = 0; j < 1; j++) {
-            list->effects[j].id = -1;
-            list->count = j + 1;
-        }
+        list->count = 0;
+        list->effects[list->count].id = -1;
+        list->count++;
         while (list->count < 4) {
             boundedSprintf(name, 0x20, lbl_8033830C, list->count);
             item = (Dummy *)((Dummy *)arg1)->fn5C((u32)name);
