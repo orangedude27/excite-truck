@@ -55,9 +55,9 @@ typedef struct { int pad[9]; float (*m_float)(char *); } unkVtableFloat;
 }
 #pragma cplusplus reset
 #pragma scheduling on
-int compareAiCarJitterScore(void *entryA, void *entryB) {
+/* qsort comparator for 12-byte {idx, carId, jitter} entries: order by the jitter score at +8. */ int compareAiCarJitterScore(void *a, void *b) {
     /* qsort comparator for 12-byte rank entries: order by the int score at +8. */
-    return *(int *)((char *)entryA + 8) - *(int *)((char *)entryB + 8);
+    return *(int *)((char *)a + 8) - *(int *)((char *)b + 8);
 }
 
 int getDifficultyPrefix(int difficultyIndex) {
