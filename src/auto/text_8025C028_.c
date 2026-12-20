@@ -19,7 +19,7 @@ typedef struct {
     MenuHeader footer;
 } Menu;
 
-extern int lbl_8055BAC0, lbl_8055BABC, lbl_8055C394, lbl_8055C39C, lbl_8055B860;
+extern int sEmptyLabel, lbl_8055BABC, lbl_8055C394, lbl_8055C39C, lbl_8055B860;
 extern char lbl_80345264[];
 extern MenuHeader gMenuSavedValues, lbl_802FA650;
 extern int runDescriptorUiFlow(void *, int, int, int);
@@ -116,7 +116,7 @@ void fn_8025C054(void)
   void *temp;
   void *temp2;
   menu.entries[0].type = 8;
-  menu.entries[0].label = &lbl_8055BAC0;
+  menu.entries[0].label = &sEmptyLabel;
   temp2 = (void *) fn_8025C04C;
   temp = temp2;
   menu.entries[0].value = temp;

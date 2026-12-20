@@ -864,7 +864,7 @@ extern s32 cachedWindowMenuIndex;
 void fn_802478A4(void)
 {
   extern s32 lbl_802FA3F0[];
-  extern s32 lbl_8055BAC0;
+  extern s32 sEmptyLabel;
   extern s32 lbl_8055BABC;
   s32 data[40];
   volatile s32 *q = (volatile s32 *) gMenuFooter;
@@ -894,7 +894,7 @@ void fn_802478A4(void)
   data[6] = 8;
   data[14] = 0;
   data[11] = 8;
-  data[5] = (s32) (&lbl_8055BAC0);
+  data[5] = (s32) (&sEmptyLabel);
   data[10] = (s32) (&lbl_8055BABC);
   data[13] = 1;
   data[9] = 0;
@@ -987,7 +987,7 @@ void fn_80247A0C(void) {
 }
 
 extern s32 lbl_802FA404[5];
-extern s32 lbl_8055BAC0, lbl_8055BABC, lbl_8055B860;
+extern s32 sEmptyLabel, lbl_8055BABC, lbl_8055B860;
 extern char lbl_80343544[], lbl_80343550[];
 extern void fn_80247A0C(void);
 extern void cacheWindowMenuIndex(void);
@@ -1018,7 +1018,7 @@ void fn_80247AD0(void) {
     register s32 f4 = gMenuFooter[4];
 
     menu.entries[0].type = 8;
-    menu.entries[0].label = &lbl_8055BAC0;
+    menu.entries[0].label = &sEmptyLabel;
     menu.entries[0].value = (void *)fn_80247A0C;
     menu.entries[0].flags = 0;
     menu.entries[0].id = 0;
@@ -1097,7 +1097,7 @@ int fn_80247C18() {
  if (lbl_8055BEC0 < 0 || lbl_8055BEC0 != v) gMenuSelectIndex = (void *)table[0];
  lbl_8055BEC0 = v;
  frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[4] = 0; frame.items[3] = 0;
- frame.items[5] = (s32)&lbl_8055BAC0; frame.items[6] = 8; frame.items[7] = (s32)applyMenuDefaults; frame.items[9] = 0; frame.items[8] = 0;
+ frame.items[5] = (s32)&sEmptyLabel; frame.items[6] = 8; frame.items[7] = (s32)applyMenuDefaults; frame.items[9] = 0; frame.items[8] = 0;
  frame.items[10] = (s32)&lbl_8055BABC; frame.items[11] = 8; frame.items[12] = (s32)cacheMenuSelectIndex; frame.items[13] = 1; frame.items[14] = 0;
  frame.items[16] = 6; frame.items[15] = (s32)&lbl_8055B860; frame.items[17] = 0; frame.items[18] = -1; frame.items[19] = 0x1b;
  frame.items[21] = 0; frame.items[20] = (s32)(base + 0x2ec); frame.items[22] = 0; frame.items[23] = 1; frame.items[24] = 0;
@@ -1313,7 +1313,7 @@ void startLogoMover(void)
   frame.object.unk20 = zero;
   frame.object.unk44 = 0;
   frame.item[1] = 8;
-  frame.item[0] = (s32) (&lbl_8055BAC0);
+  frame.item[0] = (s32) (&sEmptyLabel);
   frame.item[2] = (s32) armLogoMoverState;
   frame.item[3] = zero;
   frame.item[4] = zero;

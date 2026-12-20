@@ -20,7 +20,7 @@ extern int requestSpeakerRefreshSkip();
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern int strlen(const char *);
 __declspec(section ".sdata") extern void *lbl_8055BE68;
-__declspec(section ".sdata") extern void *lbl_8055BAC0;
+__declspec(section ".sdata") extern void *sEmptyLabel;
 extern char lbl_80343148[];
 extern int lbl_802FA364[5];
 extern void syncActiveWindowGroups(void);
@@ -609,7 +609,7 @@ extern "C" void fn_80245D74(void *arg0, const void *arg1) {
     cfg[0] = (unsigned int)&lbl_8055BE68;
     cfg[4] = 0;
     cfg[6] = 8;
-    cfg[5] = (unsigned int)&lbl_8055BAC0;
+    cfg[5] = (unsigned int)&sEmptyLabel;
     cfg[7] = (unsigned int)&syncActiveWindowGroups;
     cfg[8] = 0;
     cfg[9] = 0;

@@ -45,7 +45,7 @@ extern void *sEraseDataWidget;
 extern s32 lbl_802FA040[];
 extern s32 gStateWords4[];
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
-__declspec(section ".sdata") extern char lbl_8055BAC0[];
+__declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char lbl_8055BABC[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 __declspec(section ".sdata") extern char lbl_8055BACC[];
@@ -137,7 +137,7 @@ void fn_80239AC0(void)
         UiItem args;
         s32 r;
 
-        vals[0] = (s32)&lbl_8055BAC0; vals[1] = 8; vals[2] = (s32)fn_80239AB8; vals[3] = 0; vals[4] = 0;
+        vals[0] = (s32)&sEmptyLabel; vals[1] = 8; vals[2] = (s32)fn_80239AB8; vals[3] = 0; vals[4] = 0;
         vals[5] = (s32)&lbl_8055BABC; vals[6] = 8; vals[7] = (s32)captureWindowMenuIndex; vals[8] = 1; vals[9] = 0;
         vals[10] = (s32)&lbl_8055B860; vals[11] = 6; vals[12] = 0; vals[13] = -1; vals[14] = 0x1b;
         vals[15] = (s32)&lbl_8055BACC; vals[16] = 0; vals[17] = 0; vals[18] = 0; vals[19] = 0;

@@ -1237,7 +1237,7 @@ void startFadeInTrail(void) {
 extern int runDescriptorUiFlow();
 extern int lbl_80498F58[5];
 extern int lbl_802FA73C[5];
-__declspec(section ".sdata") extern char lbl_8055BAC0[];
+__declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
 extern void startFadeInTrail(void);
 extern void updateFadeInTrail(void);
@@ -1270,7 +1270,7 @@ void startFadeIn(void)
     struct Menu fadeInMenu;
     struct Header descriptor;
 
-    fadeInMenu.entries[0].label = (void *)lbl_8055BAC0;
+    fadeInMenu.entries[0].label = (void *)sEmptyLabel;
     fadeInMenu.entries[0].type = 8;
     fadeInMenu.entries[0].value = (void *)startFadeInTrail;
     fadeInMenu.entries[0].flags = 0;
@@ -1345,7 +1345,7 @@ extern void checkFadeOutTrailDone(void);
   struct Menu fadeOutMenu;
   struct Header uiDescriptor;
 
-  fadeOutMenu.entries[0].label = (void *)lbl_8055BAC0;
+  fadeOutMenu.entries[0].label = (void *)sEmptyLabel;
   fadeOutMenu.entries[0].type = 8;
   fadeOutMenu.entries[0].value = (void *)registerFadeOutTrail;
   fadeOutMenu.entries[0].flags = 0;

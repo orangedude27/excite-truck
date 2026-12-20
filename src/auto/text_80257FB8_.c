@@ -97,7 +97,7 @@ extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_8055F368;
 extern MenuHeader gChallengeMenuHeader;
 extern MenuHeader lbl_802FA610;
-extern int lbl_8055B860, dbgEmptyLabel, lbl_8055BAC0;
+extern int lbl_8055B860, dbgEmptyLabel, sEmptyLabel;
 extern int lbl_8055C238, lbl_8055C240, lbl_8055C248, lbl_8055C250;
 extern void uiAnimeScriptGetSetValue(void);
 extern void updateChallengeProgressUI(void);
@@ -119,7 +119,7 @@ void fn_8025812C(void) {
     }
 
     args.entries[0].value = (void *)updateChallengeProgressUI;
-    args.entries[0].label = &lbl_8055BAC0;
+    args.entries[0].label = &sEmptyLabel;
     args.entries[0].type = 8;
     args.entries[0].flags = 0;
     args.entries[0].id = 0;

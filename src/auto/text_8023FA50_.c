@@ -7,7 +7,7 @@ extern unsigned int lbl_802FA2E8[];
 extern unsigned int lbl_804987F8[];
 __declspec(section ".sdata") extern char sUnderscore[];
 __declspec(section ".sdata") extern char lbl_8055BD40[];
-__declspec(section ".sdata") extern char lbl_8055BAC0[];
+__declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 __declspec(section ".sdata") extern char sBlankName[];
@@ -92,7 +92,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
         i++;
     } while (i < 10);
     menu.entries[0].type = 8;
-    menu.entries[0].label = &lbl_8055BAC0;
+    menu.entries[0].label = &sEmptyLabel;
     menu.entries[0].value = (void *)refreshWirelessWarningCallback;
     menu.entries[0].flags = 0;
     menu.entries[0].id = 0;

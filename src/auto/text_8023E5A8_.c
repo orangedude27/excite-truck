@@ -3,7 +3,7 @@
 extern void uiAnimeScriptGetSetValue(void);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_804987E0[5];
-extern unsigned char lbl_8055BAC0, lbl_8055BABC, dbgEmptyLabel, lbl_8055BC98, lbl_8055BCA0;
+extern unsigned char sEmptyLabel, lbl_8055BABC, dbgEmptyLabel, lbl_8055BC98, lbl_8055BCA0;
 extern unsigned char lbl_802FA280[];
 extern unsigned char lbl_80341CE4[];
 typedef unsigned char u8;
@@ -74,7 +74,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
     values[7] = 8;
     values[9] = 0;
     values[8] = (int)fn_8023F874;
-    values[6] = (int)&lbl_8055BAC0;
+    values[6] = (int)&sEmptyLabel;
     values[10] = 0;
     values[12] = 8;
     values[11] = (int)&lbl_8055BABC;
@@ -138,7 +138,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
 extern unsigned char lbl_80341CC8[];
 extern unsigned char lbl_8055BCA8, lbl_8055BCB0, lbl_8055BCB8;
 extern int gMemoryUiTimeoutMs;
-extern unsigned char lbl_8055BAC0, lbl_8055BCA0, lbl_8055BCC0, lbl_8055BCC8, lbl_8055BCD0, lbl_8055BCD8, lbl_8055BCE0, lbl_8055BCE8, lbl_8055BCF0, lbl_8055BCF8, lbl_8055BD00, lbl_8055BD08;
+extern unsigned char sEmptyLabel, lbl_8055BCA0, lbl_8055BCC0, lbl_8055BCC8, lbl_8055BCD0, lbl_8055BCD8, lbl_8055BCE0, lbl_8055BCE8, lbl_8055BCF0, lbl_8055BCF8, lbl_8055BD00, lbl_8055BD08;
 extern int lbl_804987E0[5];
 extern unsigned char lbl_802FA294[];
 extern unsigned char lbl_80341CF0[];
@@ -228,7 +228,7 @@ void startMemoryUiFlow(int mode) {
         gMemoryUiTimeoutMs = KERNEL_GetTimeMs() + 100;
         break;
     }
-    table[0] = (int)&lbl_8055BAC0; table[1] = 8; table[2] = (int)refreshMemoryUiWindowGroups;
+    table[0] = (int)&sEmptyLabel; table[1] = 8; table[2] = (int)refreshMemoryUiWindowGroups;
     table[3] = 0; table[4] = 0;
     table[5] = (int)&lbl_8055BCC0; table[6] = 2;
     table[7] = (int)&hdr[2]; table[8] = 0; table[9] = 0;

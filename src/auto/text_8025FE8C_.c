@@ -25,7 +25,7 @@ extern float lbl_80563BBC, lbl_80563BC0, lbl_80563BC4;
 #pragma small_data on
 extern u8 *selectorWindowState;
 #pragma pop
-extern u8 lbl_8055BAC0;
+extern u8 sEmptyLabel;
 extern u8 dbgEmptyLabel;
 extern s32 sBottomBarArtNames[];
 extern u8 lbl_8055B860;
@@ -1277,7 +1277,7 @@ void fn_80261A7C(void *arg0, s32 arg1) {
     DbgMenuItem *item = (DbgMenuItem *)arg0;
     item->data = (void *)arg1;
     item->type = 8;
-    item->name = &lbl_8055BAC0;
+    item->name = &sEmptyLabel;
     item->a = 0;
     item->b = 0;
 }

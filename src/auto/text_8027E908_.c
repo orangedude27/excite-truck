@@ -916,7 +916,7 @@ int fn_8027F958(int *selection, void *collection) {
         struct Fn8027F834List list;
     };
     extern char lbl_80347E50[];
-    extern int dbgEmptyLabel, lbl_8055BAC0, lbl_8055C7EC;
+    extern int dbgEmptyLabel, sEmptyLabel, lbl_8055C7EC;
     extern int lbl_8055C7F0, lbl_8055C7F8, lbl_8055C800, lbl_8055C808, lbl_8055C810;
     extern int lbl_8055F68C, lbl_8055F690;
     extern void *lbl_8055F694;
@@ -1070,7 +1070,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[0].value = (void *)(&fn_80281138);
     stack.menu.entries[1].label = (void *)(strings + 0x518);
     stack.menu.entries[0].type = (int)(8);
-    stack.menu.entries[0].label = (void *)(&lbl_8055BAC0);
+    stack.menu.entries[0].label = (void *)(&sEmptyLabel);
     stack.menu.entries[0].flags = (int)(0);
     stack.menu.entries[0].id = (int)(0);
     stack.menu.entries[1].type = (int)(3);

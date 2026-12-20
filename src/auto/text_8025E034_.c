@@ -78,11 +78,11 @@ extern int fn_8025E678(void);
 extern int fn_8025ECBC(void);
 extern void refreshTimesScreenPanes(void);
 extern char lbl_80345828[];
-extern char lbl_8055BAC0[];
+extern char sEmptyLabel[];
 extern char lbl_8055B860[];
 extern int lbl_802FA690[5];
 extern int sDbgTimesEndMenuItem[5];
-__declspec(section ".sdata") extern char lbl_8055BAC0[];
+__declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 #pragma push
 #pragma scheduling 603
@@ -133,7 +133,7 @@ void fn_8025E034(void)
     ctx.list = ctx.seq[2];
     populateTimesScreen(&ctx);
 
-    DbgMenuItemSet(&items[0], lbl_8055BAC0, 8, (void *)refreshTimesScreenPanes, 0, 0);
+    DbgMenuItemSet(&items[0], sEmptyLabel, 8, (void *)refreshTimesScreenPanes, 0, 0);
     DbgMenuItemSet(&items[1], lbl_80345828 + 0x18, 3, ctx.rows[0].name, 0, 0);
     DbgMenuItemSet(&items[2], lbl_80345828 + 0x24, 2, &ctx.rows[0].state, 0, 0);
     DbgMenuItemSet(&items[3], lbl_80345828 + 0x34, 3, ctx.rows[1].name, 0, 0);

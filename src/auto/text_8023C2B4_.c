@@ -103,7 +103,7 @@ extern void *constructStringMultiSequence(register void *arg0, register s32 arg1
 extern s32 gSettingsSavedValues[];
 extern s32 lbl_8055B860;
 extern s32 dbgEmptyLabel;
-extern s32 lbl_8055BAC0;
+extern s32 sEmptyLabel;
 extern s32 clearUiAnimeDirectionMenuCallback(void *);
 extern s32 uiAnimeScriptGetSetValue(void *);
 extern void hideDetailPanelUnlessAlternateMode(void);
@@ -171,7 +171,7 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     menu.entries[5].id = 0;
 
     menu.entries[6].type = 8;
-    menu.entries[6].label = &lbl_8055BAC0;
+    menu.entries[6].label = &sEmptyLabel;
     menu.entries[6].value = (void *)hideDetailPanelUnlessAlternateMode;
     menu.entries[6].flags = 0;
     menu.entries[6].id = 0;
@@ -228,7 +228,7 @@ void fn_8023C55C(void *arg0) {
     data[20] = (s32)&dbgEmptyLabel;
     data[23] = 2;
     data[26] = 8;
-    data[25] = (s32)&lbl_8055BAC0;
+    data[25] = (s32)&sEmptyLabel;
     data[27] = (s32)hideDetailPanelUnlessAlternateMode;
     data[28] = 0;
     data[29] = 0;

@@ -97,7 +97,7 @@ extern s32 lbl_8055BB88;
 extern s32 lbl_8055BB90;
 extern s32 dbgEmptyLabel;
 extern s32 lbl_8055BABC;
-extern s32 lbl_8055BAC0;
+extern s32 sEmptyLabel;
 extern s32 GetSelectedMixerDevice(void);
 extern void stringListInit(void *, s32, s32);
 extern void stringListAppend(void *, void *, s32);
@@ -210,7 +210,7 @@ void fn_8023CC84(char *arg0) {
     pd8 = base + 0xD8;
     pe4 = base + 0xE4;
     pf0 = base + 0xF0;
-    fr.big[0] = (s32)&lbl_8055BAC0;
+    fr.big[0] = (s32)&sEmptyLabel;
     fr.big[1] = 8;
     fr.big[2] = (s32)soundMenuHidePanelsCallback;
     fr.big[3] = 0;
