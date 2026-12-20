@@ -374,7 +374,7 @@ s32 fn_801494A8(void) {
     return 0xFF00FF00;
 }
 
-void addVec2ToVec(void *unused, f32 *delta, f32 *vec) {
+/* Add the 2D vector *delta to elements 1 and 2 (y, z) of the 3D vector *vec. */ void addVec2ToVec(void *unused, f32 *delta, f32 *vec) {
     /* Add the 2D vector *delta to elements 1 and 2 of the 3D vector *vec. */
     f32 y = vec[1] + delta[0];
     f32 z = vec[2] + delta[1];
