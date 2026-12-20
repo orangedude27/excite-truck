@@ -3088,7 +3088,7 @@ u16 _WUDGetQueuedSize_8006CA10(s8 arg0) {
     return r31;
 }
 
-s32 fn_8006CFA0(void) {
+s32 getLinkCompressionState(void) {
     /* L2CAP server compress callback: reports "not compressed" (0) for the queried link. */
     return 0;
 }
@@ -6041,7 +6041,7 @@ s32 bta_dm_l2cap_server_compress_cback(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s
             if (lbl_8055DC80 >= 4) {
                 bteLogMsg1(0x503, lbl_803150DC, lbl_803C0B68[i * 9 + 6]);
             }
-            result = ((s32 (*)(u8, s32, s32))fn_8006CFA0)(
+            result = ((s32 (*)(u8, s32, s32))getLinkCompressionState)(
                 lbl_803C0B68[i * 9 + 6], arg7, arg8
             );
             break;
