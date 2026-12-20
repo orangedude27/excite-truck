@@ -204,7 +204,7 @@ extern int lbl_8055E62C;
 extern float raceTimeMinimum;
 extern double lbl_80562568;
 /* Mark a race-result flags word as "took part" (0x1); when extra is nonzero also set 0x4. */
-void markRaceResultTookPart(unsigned short *flags, int extra) {
+/* Sets the took-part flag (bit 0) of a RaceResult flags word; when extra is nonzero it also sets bit 2 (0x4), used by initMissingRaceResults for placeholder results. */ void markRaceResultTookPart(unsigned short *flags, int extra) {
     unsigned short marked = *flags | 1;
     *flags = marked;
     if (extra) *flags = marked | 4;
