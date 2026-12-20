@@ -884,7 +884,7 @@ void fn_801CC768(void *object, f32 value) {
 /* A growable array of pointers: `data` holds the slots, `count` the number used. */
 typedef struct PtrVec { void **data; s32 count; } PtrVec;
 
-void **ptrVecPushSlot(void *vec) {
+/* Reserve the next slot of a pointer vector: return the address of slot `count` and advance the vector's count. */ void **ptrVecPushSlot(void *vec) {
     /* Reserve the next slot of a pointer vector: return the address of slot `count` and advance the vector's count. */
     s32 index = ((PtrVec *)vec)->count;
     void **data = ((PtrVec *)vec)->data;
