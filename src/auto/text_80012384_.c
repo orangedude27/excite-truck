@@ -4,7 +4,7 @@
 typedef unsigned int size_t;
 
 // The one progress/loading message the game shows (its own name string is
-// "ProgressUpdate", lbl_802FC600). ResetProgressMessageBlock/resetProgressStateBlock clear it,
+// "ProgressUpdate", sProgressUpdateText). ResetProgressMessageBlock/resetProgressStateBlock clear it,
 // PostProgressMessage starts one, updateProgressMessage advances it and dropProgressMessage drops it.
 typedef struct {
     unsigned char active;     // +0x00: a message is set
@@ -15,7 +15,7 @@ typedef struct {
     unsigned int elapsed;     // +0x90: ms between the last update and startTime
 } ProgressMessage;
 extern char sProgressMessage[];   // the ProgressMessage record
-extern char lbl_802FC600[];
+extern char sProgressUpdateText[];
 extern float lbl_80560350;
 extern float sProgressZero;
 extern char sProgressMessageDirty;
@@ -102,10 +102,10 @@ void updateProgressMessage(const char *text, float delta) {
 }
 #pragma pop
 
-/* Advance the progress message: set its text to "ProgressUpdate" (lbl_802FC600)
+/* Advance the progress message: set its text to "ProgressUpdate" (sProgressUpdateText)
    and add 100.0f (lbl_80560350) to its accumulated progress. */
 void advanceProgressMessage(void) {
-    ((void(*)(const char *, float))updateProgressMessage)(lbl_802FC600, lbl_80560350);
+    ((void(*)(const char *, float))updateProgressMessage)(sProgressUpdateText, lbl_80560350);
 }
 
 /* Clear the active progress message and replace its text. */
