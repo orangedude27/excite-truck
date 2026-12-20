@@ -14,14 +14,14 @@ extern u32 s_sndDummy;
 #define gpSndPointer lbl_8055DE88
 extern u32 gpSndPointer;
 
-void fn_800FFE88(void);
+void initSndPointerDefault(void);
 
 /* Static constructor: point the sound-library pointer global at the shared
  * nw4r sound dummy value. */
-void fn_800FFE88(void) {
+void initSndPointerDefault(void) {
     gpSndPointer = (unsigned int)&s_sndDummy;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800FFE88_0)(void) = fn_800FFE88;
+__declspec(section ".ctors") void (* const _ctor_fn_800FFE88_0)(void) = initSndPointerDefault;
 #pragma force_active reset
