@@ -2316,7 +2316,7 @@ fail:
 #pragma scheduling reset
 
 /* Re-arm an action-sequence element: if its state field (+4) is active (nonzero), force it back to 1 (ready). */
-void fn_801D6FA0(int elem) {
+void resetTextASE(int elem) {
     if (((int *)elem)[1] != 0) {
         ((int *)elem)[1] = 1;
     }
