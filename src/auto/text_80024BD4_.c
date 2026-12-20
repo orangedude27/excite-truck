@@ -4,7 +4,7 @@
 extern unsigned char __current_locale[];
 #pragma scheduling invalid_target
 /* mbtowc: tail-call the current locale's mbtowc hook (ctype_cmpts +0x20). */
-int fn_80024BD4(short *pwc, const char *s, int n) {
+int mbtowcLocale(short *pwc, const char *s, int n) {
     struct CtypeCmpts {
         char pad[0x20];
         int (*mbtowc)(short *, const char *, int);

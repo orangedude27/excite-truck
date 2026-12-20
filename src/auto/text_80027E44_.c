@@ -26,8 +26,8 @@ extern int lbl_80558DB0[];
 extern const char* parse_format_80109DEC(const char* format_string, scan_format *format);
 
 /* MSL mbtowc (src/auto/text_80024BD4_.c), reached through the locale's codec. */
-extern int fn_80024BD4(wchar_t *pwc, const char *s, size_t n);
-#define mbtowc fn_80024BD4
+extern int mbtowcLocale(wchar_t *pwc, const char *s, size_t n);
+#define mbtowc mbtowcLocale
 
 int __sformatter(int (*ReadProc)(void *, int, int), void * ReadProcArg, const char * format_str, va_list arg, int is_secure)
 {
