@@ -3594,7 +3594,7 @@ extern "C" s32 handleTimedAction(void *obj, s32 unused, s32 actionId) {
     return 0;
 }
 #pragma cplusplus reset
-s32 fn_801711F8(void *obj) {
+s32 isChallengeCountdownActive(void *obj) {
     /* Returns nonzero while this object's countdown flag at +0x79 is clear (countdown still running). */
     typedef struct {
         u8 _pad[0x79];
