@@ -2761,7 +2761,7 @@ extern "C" u8 lbl_8033B384[];
     }
 }
 
-extern "C" s32 fn_801FB1F4(s32 size) {
+extern "C" s32 scratchArenaAlloc(s32 size) {
 #define sArenaRemaining lbl_8055B1C8
     /* Allocate size bytes from the scratch arena: decrement the remaining-space
        counter and return its new value. */

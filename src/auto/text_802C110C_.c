@@ -9,7 +9,7 @@ extern char gTreeHitRecords[];
 extern f32 lbl_8055FB38;
 extern f32 lbl_80564E50;
 extern char lbl_8034AEF8[], lbl_8034AF04[];
-extern int fn_801FB1F4(int);
+extern int scratchArenaAlloc(int);
 extern int operatorNewArray(int, const char *);
 extern void addToDispatchList(void *);
 extern void addToSecondDispatchList(void *);
@@ -140,7 +140,7 @@ void *allocTreeHitRecord(void) {
 #define hitIndex       gNextTreeHitRecord /* next slot of that ring */
 #define hitTime        lbl_8055FB38 /* time of the hit being applied */
 #define listener       gTreeHitListener /* this subsystem's dispatch object */
-#define arenaAlloc     fn_801FB1F4  /* take size bytes off the scratch arena */
+#define arenaAlloc     scratchArenaAlloc  /* take size bytes off the scratch arena */
 #define namedAlloc     operatorNewArray  /* heap allocation tagged with a name */
 #define treeListName   lbl_8034AEF8 /* "treehittree" */
 #define invalidName    lbl_8034AF04 /* "???INVALID???" */
