@@ -1630,7 +1630,7 @@ extern "C" s32 lbl_8055E1C0;
 #define ITEM_RECORD_STRIDE 0x12C /* size of one entry in the item table at self+0xB8 */
 #define ITEM_RECORD_ACTIVE 0x118 /* nonzero while the item entry is active */
 
-extern "C" void fn_8013EB0C(void *owner, s32 index) {
+extern "C" void setZoneEntryFirstWord(void *owner, s32 index) {
     /* Mark word 0 of an active item record to 1 (the item table lives at owner+0xB8). */
     u8 *record = *(u8 **)((u8 *)owner + 0xB8) + index * ITEM_RECORD_STRIDE;
     if (*(u8 *)(record + ITEM_RECORD_ACTIVE))
@@ -2962,7 +2962,7 @@ extern "C" void updateCarEntryState(void *);
 extern "C" void fn_801421D8(void *, void *);
 extern "C" s32 fn_8013CBC0(void *, s32);
 extern "C" s32 getEntryInfoValue(s32);
-extern "C" void fn_8013EB0C(void *, s32);
+extern "C" void setZoneEntryFirstWord(void *, s32);
 extern "C" u32 updateResultsOverlayRow(void *, void *);
 extern "C" void fn_80141C84(void *, s32);
 extern "C" f32 floorFloat(f32);
@@ -3152,7 +3152,7 @@ extern "C" void fn_80141574(char *arg0) {
                     }
                 }
             }
-            fn_8013EB0C(self, i);
+            setZoneEntryFirstWord(self, i);
         }
     } else {
         f32 f0 = *(f32 *)(self + 0x250) - lbl_8056158C;
