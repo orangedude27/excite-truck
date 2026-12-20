@@ -696,7 +696,7 @@ float fn_801DCEC0(void) {
 
 extern float terrainWeights[];
 /* Sets the ground-layer blend weight at the given table index. */
-void fn_801DCEC8(int index, float weight) {
+void setTerrainWeight(int index, float weight) {
     terrainWeights[index] = weight;
 }
 
@@ -1136,96 +1136,87 @@ extern double lbl_80562B78;
 #pragma scheduling invalid_target
 int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
 {
+  int mapX;
+  int mapZ;
+  int cellX;
+  int cellZ;
+  int tileCoordX;
+  int tileCoordZ;
   GroundDesc *ground = (GroundDesc *) gGroundDesc;
-  int ix;
-  int iz;
-  int qz;
-  int qx;
-  int tileX;
-  int tileZ;
-  int remX;
-  int remZ;
-  unsigned short tile;
-  int count;
-  int idx;
+  int cellInTileX;
+  int cellInTileZ;
+  unsigned short tileId;
   char *node;
-  char *map;
+  int firstLayer;
+  int nextLayer;
+  int count;
+  float gridX;
+  float gridZ;
+  float roundedX;
+  float roundedZ;
+  char *layer;
   if (ground->tiled == 0)
   {
     return 0;
   }
-  x = (x + ground->offsetX) * ground->scaleX;
-  z = (z + ground->offsetZ) * ground->scaleZ;
-  ix = (int) ((x < lbl_80562B84) ? (x - lbl_80562B64) : (lbl_80562B64 + x));
-  iz = (int) ((z < lbl_80562B84) ? (z - lbl_80562B64) : (lbl_80562B64 + z));
-  if ((ix < 0) || (iz < 0))
+  gridX = ground->scaleX * (x + ground->offsetX);
+  gridZ = ground->scaleZ * (z + ground->offsetZ);
+  roundedX = (gridX < lbl_80562B84) ? (gridX - lbl_80562B64) : (lbl_80562B64 + gridX);
+  cellX = (int) roundedX;
+  roundedZ = (gridZ < lbl_80562B84) ? (gridZ - lbl_80562B64) : (lbl_80562B64 + gridZ);
+  cellZ = (int) roundedZ;
+  if ((cellX < 0) || (cellZ < 0))
   {
     return 0;
   }
-  qx = ix / 32;
-  qz = iz / 32;
-  tileX = qx - gGroundMinX;
-  remX = ix - (qx * 32);
-  remZ = iz - (qz * 32);
-  tileZ = qz - gGroundMinZ;
-  if ((tileX < 0) || (tileZ < 0))
+  tileCoordX = cellX / 32;
+  tileCoordZ = cellZ / 32;
+  mapX = tileCoordX - gGroundMinX;
+  cellInTileX = cellX - (tileCoordX * 32);
+  cellInTileZ = cellZ - (tileCoordZ * 32);
+  mapZ = tileCoordZ - gGroundMinZ;
+  if ((mapX < 0) || (mapZ < 0))
   {
-    return 0;
+    node = 0;
   }
-  if ((tileX >= 0x60) || (tileZ >= 0x60))
-  {
-    if (1)
-    {
-    }
-    return 0;
-  }
-  tile = ((unsigned short (*)[0x60]) gGroundTileIndex)[tileX][tileZ];
-  if ((tile == 0xFFFF) & 0xFFFFFFFFu)
+  else if ((mapX >= 0x60) || (mapZ >= 0x60))
   {
     node = 0;
   }
   else
   {
-    node = ((char *) ground->nodes) + (tile * 0x894);
+    tileId = ((unsigned short (*)[0x60])gGroundTileIndex)[mapX][mapZ];
+    if (tileId == 0xFFFF)
+    {
+      node = 0;
+    }
+    else
+    {
+      node = (char *) ground->nodes + (tileId * 0x894);
+    }
   }
   if (node == 0)
   {
     return 0;
   }
-  idx = *((int *) (node + 0x890));
+  firstLayer = *((int *) (node + 0x890));
   count = 0;
-  if ((idx - 1) < (0 - 1))
+  if (firstLayer >= 0)
   {
-    goto done;
-  }
-  map = ((char *) ground->layers) + (idx * 0x810);
-  while (1)
-  {
-    GroundLayer *layer = (GroundLayer *) map;
-    float h = (float) fabs(layer->baseHeight + (layer->heightScale * ((float) layer->samples[remX][remZ])));
-    if ((thr > h) && (count < max))
-    {
-      out[count] = *((int *) (map + 0x808));
-      count++;
-    }
-    idx = layer->next;
-    if (0 > idx)
-    {
-      if (lbl_80562B84)
+    layer = (char *) ground->layers + firstLayer * 0x810;
+    do {
+      GroundLayer *overlay = (GroundLayer *) layer;
+      float h = (float) fabs(overlay->baseHeight + overlay->heightScale * (float) overlay->samples[cellInTileX][cellInTileZ]);
+      if ((h > thr) && (count < max))
       {
-        break;
+        out[count++] = *((int *) (layer + 0x808));
       }
-      else
-      {
-        break;
-      }
-    }
-    map = ((char *) ground->layers) + (idx * 0x810);
+      nextLayer = overlay->next;
+      if (nextLayer < 0) { break; }
+      layer = *((char **)((char *) gGroundDesc + 0x20)) + (nextLayer * 0x810);
+    } while (1);
   }
-
-  done:
   return count;
-
 }
 /* Ground height at a world X/Z position: rounds the scaled coordinates into a
  * grid cell, finds the covering tile's node, and sums the weighted overlay

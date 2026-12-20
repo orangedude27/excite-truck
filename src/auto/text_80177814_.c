@@ -25,7 +25,7 @@ extern unsigned char fourCCScratch;
 extern long operatorNew(long, void *);
 extern long constructNetCar(void);
 extern unsigned char netCarClassName;
-void fn_801DCEC8(int arg0, float arg1);
+void setTerrainWeight(int arg0, float arg1);
 void fn_801DCEDC(int arg0, float arg1);
 extern float lbl_804305D4[];
 extern float lbl_80430700[];
@@ -128,7 +128,7 @@ long fn_80177988(void) {
     for (i = 0; i < 0x4b; i++) {
         *groundWeights = zeroWeight;
         *heightWeights = zeroWeight;
-        fn_801DCEC8(i, zeroWeight);
+        setTerrainWeight(i, zeroWeight);
         fn_801DCEDC(i, lbl_80561B48);
         groundWeights++;
         heightWeights++;
@@ -1031,10 +1031,10 @@ void* getActiveRacerCount(void) {
   setCarRecordType((int) carB, carAType);
 }
 /* Stores weight at index in both parallel tables: lbl_804305D4 here and
-   terrainWeights through fn_801DCEC8. */
+   terrainWeights through setTerrainWeight. */
 void setMorphAudioWeight(int index, float weight) {
     lbl_804305D4[index] = weight;
-    fn_801DCEC8(index, weight);
+    setTerrainWeight(index, weight);
 }
 
 #pragma dont_inline on
