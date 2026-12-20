@@ -10,8 +10,8 @@ void resetSharedStorageWord(void);
 /* This module's static constructor: the .ctors entry D_802ED0D8 runs it at startup. */
 DECL_SECTION(".ctors") funcptr_t D_802ED0D8 = resetSharedStorageWord;
 
-/* Clear the shared storage word (gSharedStorageWord) that several pointer globals
- * alias: other modules' static constructors point their sentinel pointers at it. */
+/* Static ctor (.ctors entry D_802ED0D8): zero the shared storage word that
+ * other modules' sentinel pointer globals alias. */
 void resetSharedStorageWord(void) {
     gSharedStorageWord = 0;
 }
