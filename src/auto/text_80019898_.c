@@ -214,7 +214,7 @@ scan_stop:
         gBootOptionMask |= 1;
 }
 /* Return bit 0 of the locale/language flag word assembled by parseBootOptions. */
-int isDirectToTrackOptionSet(void) { return gBootOptionMask & 1; }
+/* True when boot-option flag bit 0 (the direct-to-track/debug-seed option) is set by parseBootOptions. */ int isDirectToTrackOptionSet(void) { return gBootOptionMask & 1; }
 
 /* True when the "-model_test" boot option (gBootOptionMask bit 1) is set. */ int isModelTestOptionSet(void) {
     /* Return bit 1 of the parsed command-line option mask: the "-model_test" flag set by parseBootOptions. */
