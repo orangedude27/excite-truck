@@ -999,15 +999,15 @@ void fn_8016CD10(void *record) {
     *(f32 *)((u8 *)record + 0x34) = defaultValue;
 }
 #pragma scheduling on
-void constructObjectEntryDefaults(void *record) {
+/* Construct defaults for a 0x44-byte ring-challenge object entry: id -1, zero counters, type field 3, loaded flag at +0x10 cleared (the loader in fn_8016C768 sets it to 1). */ void constructObjectEntryDefaults(void *entry) {
     // Array-element constructor: init a 0x44-byte record header -- id -1, two zero counters, a field of 3, and a cleared flag at +0x10.
     int zero = 0;
     int minusOne = -1;
-    *((u8 *)record + 0x10) = zero;
-    ((int *)record)[0] = minusOne;
-    ((int *)record)[1] = zero;
-    ((int *)record)[2] = zero;
-    ((int *)record)[3] = 3;
+    *((u8 *)entry + 0x10) = zero;
+    ((int *)entry)[0] = minusOne;
+    ((int *)entry)[1] = zero;
+    ((int *)entry)[2] = zero;
+    ((int *)entry)[3] = 3;
 }
 
 s32 nextObjectFileEntry(void *arg0) {
