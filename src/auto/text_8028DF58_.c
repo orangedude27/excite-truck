@@ -87,7 +87,7 @@ typedef struct EfEmitter {
 /* Cache of loaded effect tables: up to 40 0x18-byte entries keyed by resource
  * name, with the number of live entries held at +0x600.  findCacheEntryByName looks an
  * entry up, addCacheEntry adds one and releaseTableCacheRef releases one; clearEffectTableCache and
- * fn_8028EE28 reset the count to empty the whole cache. */
+ * resetEffectTableCacheCount reset the count to empty the whole cache. */
 typedef struct EfTableCache {
     char entries[0x600];
     int count; /* at 0x600 */
@@ -119,7 +119,7 @@ extern unsigned char gAllowParticleAdds;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
-extern void fn_8028EE28(void *);
+extern void resetEffectTableCacheCount(void *);
 extern void resetEmitterListCount(void *);
 extern void regroupEmittersByTexture(int *);
 extern int findNextSharedEmitterTexture(int *, int, int);
@@ -229,7 +229,7 @@ void initEffectEmitterLists(void) {
 void fn_8028E0F0(void) {
     char* base = (char*)&gPrimaryEmitterList;
     fn_8028F5A4();
-    fn_8028EE28(base + 0x208);
+    resetEffectTableCacheCount(base + 0x208);
     resetEmitterListCount(base + 0x104);
     resetEmitterListCount(base);
 }
@@ -655,7 +655,7 @@ void clearEffectTableCache(void *table) {
 }
 
 // Reset the entry count (at +0x600) of this 0x18-byte-entry cache table to zero.
-void fn_8028EE28(void *table) {
+void resetEffectTableCacheCount(void *table) {
     *(int *)((char *)table + 0x600) = 0;
 }
 
