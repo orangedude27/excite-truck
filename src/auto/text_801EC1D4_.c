@@ -74,7 +74,7 @@ void initSavedRenderStateLights(void) {
 }
 
 /* Return the base of the saved UI render-state block: [0]/[1] hold the packed diffuse/ambient light colours and [2] the draw scale. */
-void *getSavedRenderState(void) {
+/* Returns the saved UI render-state block ([0]/[1] packed diffuse/ambient colours, [2] draw scale). */ void *getSavedRenderState(void) {
     return sSavedRenderState;
 }
 
