@@ -704,7 +704,7 @@ check_count:
     }
 }
 
-void fn_802B4E30(void) {
+void resetSkagTableSelectionFilter(void) {
     /* Clear the skag-table selection filter so every entry is accepted (see getSkagbagTable). */
     skagTableSelectionFilter = (void*)-1;
 }

@@ -33,7 +33,7 @@ extern void enableCpuLighting(void);
 extern void updateAndDrawTreeVolumes(void);
 extern void disableCpuLighting(void);
 extern void drawMaterialSetGroups(int);
-extern void fn_802B4E30(void);
+extern void resetSkagTableSelectionFilter(void);
 extern char lbl_8055F980;
 extern char gWaveTableWorkspace[4];
 extern int gWaveCellCornerOrder;
@@ -1386,7 +1386,7 @@ extern void fn_802AEB3C();
     drawLitBillboardPass(matFieldData);
     fn_802BDD54();
     drawMaterialSetGroups(matCacheData);
-    fn_802B4E30();
+    resetSkagTableSelectionFilter();
     EndScene();
 
 #undef matFieldData
@@ -1424,7 +1424,7 @@ extern void fn_802AEB3C();
 #define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw enableCpuLighting
 #define drawDebugItems drawMaterialSetGroups
-#define clearActiveLight fn_802B4E30
+#define clearActiveLight resetSkagTableSelectionFilter
 #define endDebugDraw disableCpuLighting
 #define gDebugItems lbl_8055F978
     if (isDebugDrawReady() != 0) {
