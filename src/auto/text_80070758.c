@@ -5733,7 +5733,7 @@ void fn_8007148C(s32 p_tle) {
 }
 
 /* BTA system start timer: schedule p_tle with event 'type' after 'timeout' ms on the BTA system protocol timer. */
-void btaStartTimer(s32 p_tle, u16 type, s32 timeout) {
+/* bta_start_timer: schedule p_tle with event 'type' after 'timeout' ms on the BTA system protocol timer. */ void btaStartTimer(s32 p_tle, u16 type, s32 timeout) {
     ptim_start_timer((tPTIM_CB *)((u8 *)&sBtaSys + 0x68), (TIMER_LIST_ENT *)p_tle, type, timeout);
 }
 
