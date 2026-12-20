@@ -618,7 +618,7 @@ extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
     return element;
 }
 
-extern "C" s32 isFieldNonzero(void *obj) __attribute__((noinline)) {
+/* Returns 1 when the object's 32-bit field at offset 4 is nonzero, else 0. */ extern "C" s32 isFieldNonzero(void *obj) __attribute__((noinline)) {
     /* Return nonzero when the object's 32-bit field at offset 4 is set. */
     s32 field = *(s32 *)((u8 *)obj + 4);
     s32 negField = -field;
