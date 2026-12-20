@@ -596,11 +596,7 @@ __declspec(section ".data") extern void *lbl_802FD2DC;
     fn_80018CCC();
     sResetRequested = 0;
 }
+/* Alarm callback wrapper: read the current player's stored lifetime "score" (counter 0) achievement value. */
 void readScoreAchievementCounter(void) {
-#define ReadCurrentPlayerAchCounter achievementCounterAlarmCallback
-#define ACH_COUNTER_SCORE 0
-    /* Alarm callback wrapper: read the current player's stored lifetime "score" (counter 0) achievement value. */
-    ReadCurrentPlayerAchCounter(ACH_COUNTER_SCORE);
-#undef ACH_COUNTER_SCORE
-#undef ReadCurrentPlayerAchCounter
+    achievementCounterAlarmCallback(0); /* 0 = the lifetime-score counter */
 }
