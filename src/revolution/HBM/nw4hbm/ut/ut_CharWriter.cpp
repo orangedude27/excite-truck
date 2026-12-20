@@ -65,6 +65,8 @@ const Font* CharWriter::GetFont() const {
 }
 
 void CharWriter::SetupGX() {
+    // Set up GX state for drawing characters: apply the color mapping when set,
+    // otherwise pick the TEV setup from the font sheet's texture format.
     NW4HBMAssertPointerValid_Line(this, 173);
     ResetTextureCache();
 
