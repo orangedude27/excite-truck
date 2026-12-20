@@ -276,7 +276,7 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
 
 /* Convert an angle from radians to degrees: x * 180 / pi
  * (lbl_80562988 = 180, lbl_8056298C = pi). */
-f32 radiansToDegrees(f32 radians) {
+/* Convert an angle from radians to degrees: x * 180 / pi. */ f32 radiansToDegrees(f32 radians) {
     extern f32 lbl_80562988;
     extern f32 lbl_8056298C;
     return (lbl_80562988 * radians) / lbl_8056298C;
