@@ -3743,15 +3743,13 @@ void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
 void fn_8011B94C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5, u32 *arg6, u32 arg7, f32 arg8, s32 arg9) {
     u8 *p = (u8 *)arg0;
     u32 i, count;
-    s32 result = fn_8011B2AC(*(s32 *)p, *(u32 *)(p + 0x10), *(s32 *)(p + 0x30), *(s32 *)(p + 0x24), *(s32 *)(p + 0x28), *(s32 *)(p + 0x14), (u32 *)arg3, *(u32 *)(p + 0x1C), *(f32 *)(p + 4), *(u32 *)(p + 0x20));
+    s32 result = ((s32 (*)(s32, f32, u32, s32, s32, s32, s32, u32 *, u32, u32))fn_8011B2AC)(*(s32 *)p, *(f32 *)(p + 4), *(u32 *)(p + 0x10), *(s32 *)(p + 0x30), *(s32 *)(p + 0x24), *(s32 *)(p + 0x28), *(s32 *)(p + 0x14), (u32 *)arg3, *(u32 *)(p + 0x1C), *(u32 *)(p + 0x20));
     if (*(s32 *)(p + 0x18)) *(s32 *)(p + 0x18) = 0;
     else {
         i = 0;
         count = *(u32 *)(p + 0xC) >> 1;
         for (; i < count; i++) {
-            s16 *a = *(s16 **)(p + 0x14);
-            s16 *b = *(s16 **)(p + 0x2C);
-            a[i] = (s16)(((u32)i * a[i] + b[i] * (u32)(count - i)) / count);
+            (*(s16 **)(p + 0x14))[i] = (s16)(((u32)i * (*(s16 **)(p + 0x14))[i] + (*(s16 **)(p + 0x2C))[i] * (u32)(count - i)) / count);
         }
     }
     memcpy(*(void **)(p + 0x2C), (u8 *)*(void **)(p + 0x14) + (*(u32 *)(p + 8) - *(u32 *)(p + 0xC)), *(u32 *)(p + 0xC));
