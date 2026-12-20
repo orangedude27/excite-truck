@@ -2884,12 +2884,12 @@ typedef struct MenuValueItem {
 /* The screen's "move the selection to the neighbouring item" helpers:
    moveMenuSelection(screen, axis, direction) for each of the four arrows. */
 #define MoveSelectionLeft fn_802180B0
-#define MoveSelectionRight fn_802180BC
+#define MoveSelectionRight moveMenuSelectionRight
 #define MoveSelectionUp fn_802180C8
 #define MoveSelectionDown fn_802180D4
 
 extern "C" void fn_802180B0();
-extern "C" void fn_802180BC();
+extern "C" void moveMenuSelectionRight();
 extern "C" void fn_802180C8();
 extern "C" void fn_802180D4();
 extern "C" f32 fabsf(f32);

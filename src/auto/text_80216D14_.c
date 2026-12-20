@@ -953,7 +953,7 @@ void fn_802180B0(void *screen) { moveMenuSelection(screen, 1, 0); }
 
 /* Move the menu selection to the neighbouring item on the right (MoveSelectionRight):
  * ask moveMenuSelection to pick the next X-axis candidate in that direction. */
-void fn_802180BC(void *screen) { moveMenuSelection(screen, 1, 1); }
+void moveMenuSelectionRight(void *screen) { moveMenuSelection(screen, 1, 1); }
 
 /* MoveSelectionUp: ask moveMenuSelection to pick the nearest eligible item above the
  * current one (Y axis, negative direction). */
