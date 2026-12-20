@@ -2979,7 +2979,7 @@ extern "C" s32 advanceToNextZone(void *);
 extern "C" void fn_80142650(void *);
 extern "C" s32 fn_801427DC(void *, s32);
 extern "C" s32 getTimeBonusScore(void *, void *);
-extern "C" void fn_80142B60(void *);
+extern "C" void invalidateWidget(void *);
 extern "C" void setSoundObjectVolume2(void *, f32);
 extern "C" s32 clampS32(s32, s32, s32);
 extern "C" s32 ringBufCount(RingBuf8013D2C4 *);
@@ -3043,7 +3043,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
                                 s32 idx = clampS32(ringBufCount((RingBuf8013D2C4 *)(self + 0xC0)) - 1, 0, 4);
                                 setSoundObjectVolume2((void *)*(s32 *)(self + 0x274), *(f32 *)(tab + idx * 4));
-                                fn_80142B60((void *)*(s32 *)(self + 0x274));
+                                invalidateWidget((void *)*(s32 *)(self + 0x274));
                                 break;
                             }
                             }
@@ -3056,7 +3056,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 s32 c = *(s32 *)(e + 0xC);
                                 *(s32 *)(e + 0xC) = c + 1;
                                 if (isTimerRunning(e + 0xA8) == 0)
-                                    fn_80142B60((void *)*(s32 *)(self + 0x27C));
+                                    invalidateWidget((void *)*(s32 *)(self + 0x27C));
                                 if (isTimerRunning(self + 0x84) != 0)
                                     *(f32 *)(self + 0x9C) = *(f32 *)(self + 0x9C) + *(f32 *)(cfg + 0x34);
                                 else {
@@ -3086,13 +3086,13 @@ extern "C" void fn_80141574(char *arg0) {
                                         startTimer(self + 0x74);
                                     }
                                     ((void (*)(void *, void *))getZoneState28Copy)(e + 0x64, e + 0x48);
-                                    fn_80142B60((void *)*(s32 *)(self + 0x278));
+                                    invalidateWidget((void *)*(s32 *)(self + 0x278));
                                     fn_80142104(e);
                                     void *np = (void *)((u8 *)base + n * 0x24);
                                     *(void **)(e + 0x104) = nextArrayItemWrapped(self, np);
                                 } else {
                                     *(void **)(e + 0x104) = nextArrayItemWrapped(self, *(void **)(e + 0x104));
-                                    fn_80142B60((void *)*(s32 *)(self + 0x270));
+                                    invalidateWidget((void *)*(s32 *)(self + 0x270));
                                 }
                                 f32 f2 = *(f32 *)(getCurrentZoneEntry(self) + 8);
                                 f32 f28 = *(f32 *)(cfg + 0x28) * f2;
@@ -3111,7 +3111,7 @@ extern "C" void fn_80141574(char *arg0) {
                         f32 vf = isSpinning(e) != 0 ? lbl_80561498 : kZeroScalar;
                         *(f32 *)(e + 0x108) = floatMax(vf, *(f32 *)(e + 0x108) - f29);
                         if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
-                            fn_80142B60((void *)*(s32 *)(self + 0x27C));
+                            invalidateWidget((void *)*(s32 *)(self + 0x27C));
                         if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(e + 0x108)) != 0)
                             *(f32 *)(e + 0x94) = f31;
                         u32 rr = (u32)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0);
@@ -3796,7 +3796,7 @@ done:
     ;
 }
 #pragma pop
-extern "C" void fn_80142B60(void *arg0) {
+extern "C" void invalidateWidget(void *arg0) {
     /* Mark a UI widget for refresh: raise the update flag at +0x49 and clear the two state bytes at +0x4A/+0x4B. */
     u8 *widget = (u8 *)arg0;
     widget[0x49] = 1;

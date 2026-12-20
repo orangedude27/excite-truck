@@ -12,7 +12,7 @@ extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
 extern s32 roundHalfAwayFromZero(f32);
-extern void fn_80142B60(void *);
+extern void invalidateWidget(void *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern s32 fn_8014ADD0(void *);
 extern s32 advanceListIterator(void *);
@@ -913,7 +913,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
                   fn_8014AED8(it);
                   if ((roundHalfAwayFromZero(fn_8014AED8(it)) == 5) && ((*((s32 *) (r24 + 0x125C))) != 0))
                   {
-                    fn_80142B60((void *) 1);
+                    invalidateWidget((void *) 1);
                   }
                   removeNodeFromList(it);
                   fn_8014AE54(*((void **) (r24 + 0x1254)));
@@ -939,7 +939,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
         *((u8 *) (r24 + 0x1260)) = 1;
         if ((*((s32 *) (r24 + 0x1258))) != 0)
         {
-          fn_80142B60((void *) 1);
+          invalidateWidget((void *) 1);
         }
       }
       if (fn_8014AD6C(r24) > lbl_8056165C)
@@ -6682,7 +6682,7 @@ extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 floorFloat(f32);
 extern s32 roundHalfAwayFromZero(f32);
-extern void fn_80142B60(void *);
+extern void invalidateWidget(void *);
 extern u8 hiScoreTargetStrings[];
 extern u8 lbl_8032E1E4[];
 extern u8 lbl_8032E1D8[];

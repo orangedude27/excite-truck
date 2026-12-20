@@ -7,7 +7,7 @@ extern "C" void copyUiDrawRecord(void *,void *);
 extern "C" void updateStopwatchDisplay(const f32 *,void *);
 
 extern "C" s32 fn_80141FA0(void);
-extern "C" void fn_80142B60(s32);
+extern "C" void invalidateWidget(s32);
 extern "C" f32 smoothStepSigned(f32);
 extern "C" f32 lerpFloat(f32, f32, f32);
 extern "C" void hudSetEntryText(void *, const void *, ...);
@@ -2388,7 +2388,7 @@ s64.color |= (temp_r7 << 0x18);
                 CopyTextEntry(&s80, var_r3);
                 if (temp_f23 < (f32) sp148) {
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {
-                        fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
+                        invalidateWidget(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
                     temp_f1_5 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, temp_f23);
                     s80.width = lerpFloat(lbl_805619EC, s80.width, temp_f1_5);
@@ -2406,7 +2406,7 @@ s80.color |= ((s32) (temp_f21 * temp_f1_5) << 0x18);
                 temp_f14 = temp_f23 - (f32) sp158;
                 if (temp_f14 < (f32) sp148) {
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x8C)) == 0) {
-                        fn_80142B60(M2C_FIELD(arg0, s32 *, 0x8C));
+                        invalidateWidget(M2C_FIELD(arg0, s32 *, 0x8C));
                     }
                     temp_f1_6 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, temp_f14);
                     sA0.width = lerpFloat(lbl_805619EC, sA0.width, temp_f1_6);
@@ -2458,10 +2458,10 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
                 if (temp_f15_2 <= lbl_805619B4) {
                 if ((s32) *(u8 *)fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C) - 1) != 0) {
                     if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x90)) == 0) {
-                        fn_80142B60(M2C_FIELD(arg0, s32 *, 0x90));
+                        invalidateWidget(M2C_FIELD(arg0, s32 *, 0x90));
                     }
                 } else if (((s32 (*)(s32))fn_80141FA0)(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
-                    fn_80142B60(M2C_FIELD(arg0, s32 *, 0x94));
+                    invalidateWidget(M2C_FIELD(arg0, s32 *, 0x94));
                 }
                 temp_f1_8 = remapRange(sZeroScale, lbl_805619B4, sZeroScale, lbl_80561984, temp_f15_2);
                 temp_r3 = (s32) (lbl_805619D4 * temp_f1_8);
@@ -2927,7 +2927,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
 extern "C" s32 isSceneActive(void);
 extern "C" u8 *getLocalizedText(const char *);
 extern "C" s32 fn_80141FA0(void);
-extern "C" void fn_80142B60(s32);
+extern "C" void invalidateWidget(s32);
 extern "C" void fn_80144C54(s32);
 extern "C" s32 fn_8015A404(s32);
 extern "C" s32 getGradeRank(s32);
@@ -3102,16 +3102,16 @@ extern "C" void fn_80170414(void *arg0) {
                                 if (fn_80141FA0() != 0) {
                                     fn_80144C54((*(s32 *)((char *)(arg0) + 0x7C)));
                                 }
-                                fn_80142B60((*(s32 *)((char *)(arg0) + 0x7C)));
+                                invalidateWidget((*(s32 *)((char *)(arg0) + 0x7C)));
                             }
                             if ((s32) (*(s32 *)((char *)(arg0) + 0x80)) != 0) {
                                 if (fn_80141FA0() != 0) {
                                     fn_80144C54((*(s32 *)((char *)(arg0) + 0x80)));
                                 }
-                                fn_80142B60((*(s32 *)((char *)(arg0) + 0x80)));
+                                invalidateWidget((*(s32 *)((char *)(arg0) + 0x80)));
                             }
                             if (((*(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xA) || (*(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) == 0xF)) && ((void *) (*(void **)((char *)(arg0) + 0x84)) != 0)) {
-                                fn_80142B60((*(s32 *)((char *)(arg0) + 0x84)));
+                                invalidateWidget((*(s32 *)((char *)(arg0) + 0x84)));
                             }
                         } else {
                             temp_r0_2 = (*(s32 *)((char *)(arg0) + 0x74)) - 1;
