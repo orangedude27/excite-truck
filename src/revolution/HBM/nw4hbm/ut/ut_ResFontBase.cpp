@@ -131,6 +131,7 @@ void ResFontBase::SetLineFeed(int linefeed) {
 /* Advance width of character c: nw4hbm ResFontBase::GetCharWidth delegates to GetCharWidths. */
 int ResFontBase::GetCharWidth(u16 c) const { return GetCharWidths(c).charWidth; }
 
+// Look up a character's glyph index and return its width.
 CharWidths ResFontBase::GetCharWidths(u16 c) const {
     u16 index = GetGlyphIndex(c);
 
