@@ -1269,7 +1269,7 @@ float smoothPingPongInterp(float start, float end, float period, float phase) {
 }
 extern float getAiRateScale(void);
 extern int getActivePhysicsCommandFlags(void);
-extern float fn_801B3064(void);
+extern float getEventDeadline(void);
 extern void *getDeitySlot(int);
 extern float getAIGapDistance(void);
 extern float PSQUATMultiply(void *, void *);
@@ -1313,7 +1313,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
 
     if (getActivePhysicsCommandFlags() & 0x400) {
         float endValue = sCurrentGameTime;
-        float elapsed = fn_801B3064();
+        float elapsed = getEventDeadline();
         float ratio = ((endValue - elapsed) - gLevelMin) / lbl_805621D8;
         float amount = gLevelMax;
         amount = (amount < ratio) ? amount : ratio;
@@ -3912,7 +3912,7 @@ void fn_80198530(AIDriver *o)
   gearDir = 1;
   computeAiThrottleBrake(&throttle, &brake, &gearDir, o->input28, PSVECDotProduct(o->vehicle->dir, o->vehicle->vel), o->input2C);
   f31 = 0.0f;
-  if ((o->aiMode == 1) && (fn_801B3064() < o->currentTime))
+  if ((o->aiMode == 1) && (getEventDeadline() < o->currentTime))
   {
     float f4_2;
     float t;

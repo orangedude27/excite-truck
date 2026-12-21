@@ -2111,9 +2111,9 @@ f32 fn_801B2F90(s32 arg0, s32 arg1) {
     return *(s32 *)((u8 *)sDeitySlotBase + (slotIndex << 7) + DEITY_SLOT_RANK);
 }
 
-extern f32 fn_801B3064(void);
+extern f32 getEventDeadline(void);
 /* Getter for the global event deadline: the time at which the currently armed scheduled event fires. */
-f32 fn_801B3064(void) {
+f32 getEventDeadline(void) {
     return sDeadline;
 }
 
