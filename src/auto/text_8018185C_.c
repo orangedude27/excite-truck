@@ -1878,7 +1878,7 @@ vel[5] = (c < d) ? c : d;
 #pragma pop
 
 // Default callback / stub: always reports failure (0).
-int fn_80188E24(void) { return 0; }
+int alwaysFailStub(void) { return 0; }
 
 #pragma push
 #pragma processor 750
