@@ -1428,7 +1428,7 @@ void unrelocateStatRecordsForSave(void) {
 
 extern void relocateLoadedStatPointers(void);
 extern void unrelocateStatRecordsForSave(void);
-extern void fn_8001D7A4(void);
+extern void noopStatFirstLoadInit(void);
 extern void memset(void *, s32, u32);
 extern u8 lbl_8055D5D8;
 #pragma dont_inline on
@@ -1446,7 +1446,7 @@ extern u8 lbl_8055D5D8;
         STAT_SLOTS[2]->recordCount = STAT_SAVED_COUNT(2);
         STAT_SLOTS[3]->recordCount = STAT_SAVED_COUNT(3);
         if (STAT_FIRST_LOAD != 0) { /* the very first load of the session */
-            fn_8001D7A4();
+            noopStatFirstLoadInit();
             STAT_FIRST_LOAD = 0;
         }
     case 0: /* the section is about to be read */
@@ -1486,7 +1486,7 @@ void statIdentityCallback(s32 slot, s32 event) {
         break;
     }
 }
-void fn_8001D7A4(void) {
+void noopStatFirstLoadInit(void) {
     /* One-time statistics initialization hook, called by the 'Stat' memory-card
      * callback on the very first load of the section; a no-op in this build. */
 }
