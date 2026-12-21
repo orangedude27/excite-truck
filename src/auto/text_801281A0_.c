@@ -374,7 +374,7 @@ s32 regionCapacity(void *region) {
 
 /* No-op placeholder hook; one of a run of adjacent empty stubs
  * (noopStub801291BC, heapNoopStub801291C0, fn_801291C4, ...) that intentionally do nothing. */
-void heapNoopStub801291C0(void) {
+/* Empty no-op hook; one of a run of adjacent empty stubs in the heap init region that intentionally do nothing. */ void heapNoopStub801291C0(void) {
 
 }
 
