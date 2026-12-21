@@ -3858,8 +3858,11 @@ extern "C" s32 update__Q310homebutton3gui9ComponentFiffUlUlUlPv(void *self, int 
     return handled;
 }
 #pragma pop
-// Return the byte flag at offset 0x24 of the given GUI component.
-extern "C" u8 isComponentTriggerTarget(void *component) { return *((u8 *)((u8 *)component + 0x24)); }
+/* Return the homebutton GUI component's "trigger target" flag (mbTriggerTarger
+ * at offset 0x24): whether the pak is currently pressing on this component. */
+extern "C" u8 isComponentTriggerTarget(void *component) {
+    return *((u8 *)((u8 *)component + 0x24));
+}
 
 /* If any of the requested property bits are enabled in the component's +0x1C mask, copy the three floats at vec into the component vector at +0xC and set its dirty byte at +0x18. */ extern "C" void setComponentVectorProperty(void *component, s32 propertyMask, void *vec) {
     /* If any bit of propertyMask is enabled in the component's mask at +0x1C,
