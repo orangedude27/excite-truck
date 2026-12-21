@@ -1952,7 +1952,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
     #undef PLAYER_SETPLAY
 }
 #pragma pop
-void installAxfxMemoryHooks(void) {
+/* Tail-call thunk installing the caller-provided AXFX memory alloc/free hooks via axfxSetMemoryHooks (initSimpleHeap passes simpleHeapAlloc/simpleHeapFree). */ void installAxfxMemoryHooks(void) {
     /* Tail-call thunk: install the AXFX memory alloc/free hooks passed by the caller. */
     axfxSetMemoryHooks();
 }
