@@ -247,7 +247,7 @@ int isFrameLimitReached(void) {
     return result;
 }
 
-extern s32 fn_801293A4(void);
+extern s32 getHybridTimingBaseMs(void);
 #pragma dont_inline allocReplayBuffers
 extern void allocReplayBuffers(void);
 extern void fn_801B664C(void);
@@ -280,7 +280,7 @@ extern f32 lbl_80562078, lbl_8056207C, gConstFloatHalf;
     *(s32*)((u8*)hybrid + 4) = zeroInit;
     *(s32*)((u8*)hybrid + 0x28) = 0x10000;
     if (fn_801B6668() == 0) fn_801B664C();
-    randScaled = lbl_80562078 * (f32)fn_801293A4();
+    randScaled = lbl_80562078 * (f32)getHybridTimingBaseMs();
     adjusted = randScaled - lbl_8056207C;
     minLimit = gConstFloatHalf;
     lbl_8055A46C = randScaled;
