@@ -208,7 +208,7 @@ extern "C" void resetFramePool(int arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-int getReplayRingIndex(int ring) {
+/* Returns the replay ring's current frame index (at +0x20 of the queue state). */ int getReplayRingIndex(int ring) {
     /* Return the replay ring's start/current index, stored at +0x20 of the
      * queue state subobject (used as QueueStart when walking the frame pool). */
     return *(int *)(ring + 0x20);
