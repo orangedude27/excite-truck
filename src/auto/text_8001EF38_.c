@@ -138,7 +138,7 @@ void addPendingCounterValue(void) {
 #undef CurrentPlayer
 }
 
-s32 fn_8001EF98(s32 counterId, s32 profileIndex) {
+s32 getProfileAchievementCounterValue(s32 counterId, s32 profileIndex) {
 #define GetAchCounterValue getAchievementCounterValue
     /* Profile-init thunk: return the stored achievements counter value for counterId in the given profile. */
     return GetAchCounterValue(counterId, profileIndex);
@@ -285,18 +285,19 @@ extern "C" void buildAchievementCounterValues(void) {
         ValueNode_8001EFF0 *obj;
         s32 i;
         SrcCoef *p;
-        u32 n;
+        s32 n;
         ValueNode_8001EFF0 *child;
     } l;
 
     l.base = lbl_802FDE68;
     l.p = (SrcCoef*)(l.base + 0xC8);
     l.n = 0;
-    do {
+    __repair_rows: {
         l.p->unk8 = getLocalizedText(l.p->unk4);
         l.n++;
         l.p++;
-    } while (l.n < 8);
+    }
+if ((u32)l.n < 8) goto __repair_rows;
     sAchvValueFile = getQuietValueFile(l.base + 0x148);
     if (sAchvValueFile != 0) {
         l.p = (SrcCoef*)(l.base + 0xC8);

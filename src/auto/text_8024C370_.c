@@ -401,7 +401,7 @@ unsigned int runProfileSelectMenu(void)
     extern const char lbl_80343FA0[];
     extern const char lbl_80343FB4[];
     extern unsigned char gPlayerSlotInUseFlags;
-    extern int fn_8001EF98(int, int);
+    extern int getProfileAchievementCounterValue(int, int);
     extern void formatGroupedInt(void *, int, int);
     extern void *memset(void *, int, unsigned int);
 
@@ -451,7 +451,7 @@ unsigned int runProfileSelectMenu(void)
             if ((signed char)(*dst++ = *src++) != 0)
                 goto count_more2;
         copy_done2:
-            formatGroupedInt(dataDest, 0x64, ((int (*)(int, int))fn_8001EF98)(0, slotIndex));
+            formatGroupedInt(dataDest, 0x64, ((int (*)(int, int))getProfileAchievementCounterValue)(0, slotIndex));
             *flagDest = 1;
         }
         slotIndex++;
