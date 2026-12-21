@@ -226,7 +226,7 @@ void initEffectEmitterLists(void) {
     lbl_8055F748 = 0;
 }
 #pragma pop
-void fn_8028E0F0(void) {
+void resetEmitterListCaches(void) {
     char* base = (char*)&gPrimaryEmitterList;
     fn_8028F5A4();
     resetEffectTableCacheCount(base + 0x208);
@@ -965,7 +965,7 @@ extern char lbl_80348F9C[];
 
 #pragma pop
 /* Empty stub called at the start of the effect subsystem's list/cache reset
- * (fn_8028E0F0); there is nothing for it to clear, so it does nothing. */
+ * (resetEmitterListCaches); there is nothing for it to clear, so it does nothing. */
 void fn_8028F5A4(void) {
 }
 

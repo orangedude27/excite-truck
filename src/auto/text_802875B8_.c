@@ -226,7 +226,7 @@ void initTransientWorldSystems(s32 scene) {
     clearAnimViewerTable();
     teardownStaticShadows();
     emptyGlobalChunkCache();
-    fn_8028E0F0();
+    resetEmitterListCaches();
     releaseTrackedValueFiles();
 }
 
