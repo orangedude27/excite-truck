@@ -107,7 +107,7 @@ extern f32 getAiConfigFloat(s32, f32);
 extern void buildAiSkillSpeedTable(void*, void*);
 extern f32 getPathProgress(void);
 extern void createProxer(s32);
-extern void fn_80139044(void);
+extern void initAiCatchupHook(void);
 extern void fn_8013BAE4(s32);
 extern void fn_801663C8(s32, void*, void*);
 extern void aiCarSetupNoopHook(void);
@@ -161,7 +161,7 @@ void fn_8013477C(void *arg0) {
     aiBaseDistanceAlt = getAiConfigFloat((s32)"rtt_greenflag_lon", f0);
     createProxer(*(s32 *)&aiCarCount);
     getSceneState();
-    fn_80139044();
+    initAiCatchupHook();
     fn_8013BAE4(*(s32 *)&aiCarCount);
     fn_801663C8(*(s32 *)&aiCarCount, obj, (unsigned char *)arg0 + 0x3E4);
 #pragma scheduling invalid_target
