@@ -306,7 +306,7 @@ void MRModel_SubmitDisplayEntries(int sortGroup) {
  * (void *(*)(void *)) cast with a group entry's id at the MRModel_SubmitInstance /
  * fn_802C58FC submit paths. It returns without touching any register, so the id
  * passes straight through as the data pointer handed to clampTextureSlotWeight. */
-void fn_802C57B0(void) { }
+void noopModelDisplayDataLookup(void) { }
 
 #pragma push
 #pragma processor 750
@@ -317,7 +317,7 @@ void fn_802C57B0(void) { }
     extern s8 gModelBatchActive;
     extern void mrModelResetDisplayEntries(void);
     extern void MRModel_SubmitDisplayEntries(int);
-    extern void fn_802C57B0(void);
+    extern void noopModelDisplayDataLookup(void);
     extern void clampTextureSlotWeight(int, void *, float, float);
     extern int isPointInViewVolumeNoDepth(void *, unsigned char *, float);
 
@@ -372,7 +372,7 @@ void fn_802C57B0(void) { }
                         void *displayNode = *(void **)(nodeSlotOffset + (int)modelElem + 0x14);
                         void *lookupData;
                         ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, displayNode, transformId, entryId, entryStatus);
-                        lookupData = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
+                        lookupData = ((void *(*)(void *))noopModelDisplayDataLookup)((void *)entry->id);
                         clampTextureSlotWeight(*(int *)displayNode, lookupData, distance, *(float *)((char *)lookupData + 0x18));
                     }
                 }
@@ -1624,7 +1624,7 @@ extern float PSVECSquareDistance(const float *, const float *);
                 void *node = *(void **)((char *)element + 0x14);
                 void *lookupData;
                 MRModel_LinkDisplayEntry(group, node, transformId, -1, 0);
-                lookupData = ((void *(*)(void *))fn_802C57B0)(
+                lookupData = ((void *(*)(void *))noopModelDisplayDataLookup)(
                     *(void **)(group + 0xC));
                 clampTextureSlotWeight(*(int *)node, lookupData, baseRadius,
                             *(float *)((char *)lookupData + 0x18));
@@ -2289,7 +2289,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
                         void *r4;
                         node = *(void **)(nodeSlotOffset + (int)elem + 0x14);
                         ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, node, r20, (int)r21, entryStatus);
-                        r4 = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
+                        r4 = ((void *(*)(void *))noopModelDisplayDataLookup)((void *)entry->id);
                         clampTextureSlotWeight(*(int *)node, r4, savedScalar, *(float *)((char *)r4 + 0x18));
                     }
                 }
