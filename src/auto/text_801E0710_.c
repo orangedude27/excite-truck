@@ -287,20 +287,22 @@ extern f32 lbl_80562C80, lbl_80562C84, lbl_80562C88, lbl_80562C90, lbl_80562C94;
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801E0710(void) {
-    u8 *ref = lbl_80339780;
+    static char sBoostMan[] = "BoostMan";
+    static char sBstrLines[] = "bstrlines.tex";
+    static char sBstrArrows[] = "bstrarrows.tex";
     void *obj;
     s32 i;
     s32 value;
     void *base;
     void *row;
     if (((u32 *)getRaceStateBlock())[1] & 0x200000) {
-        obj = operatorNew(0xB78, ref + 0);
+        obj = operatorNew(0xB78, sBoostMan);
         if (obj != 0) {
             initZeroVtable((void **)obj);
             *(void **)obj = lbl_80339818;
             constructBoostAreaList((u8 *)obj + 0x7C);
-            *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(ref + 0xC, 0);
-            *(s32 *)((u8 *)obj + 8) = RegisterTextureByName(ref + 0x1C, 0);
+            *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(sBstrLines, 0);
+            *(s32 *)((u8 *)obj + 8) = RegisterTextureByName(sBstrArrows, 0);
             fn_801E0890(obj);
             base = obj;
             row = (u8 *)obj + 0xC;
@@ -668,8 +670,9 @@ void drawBoostArea(s32 arg0, s32 arg1)
     for (x = 1; x < (*((volatile s32 *) (((char *) desc) + 8))); x++)
     {
       height = *((volatile s32 *) (((char *) desc) + 0xC));
+      h = x - 1;
       base = (char *) (*((volatile s32 *) (((char *) desc) + 4)));
-      height = (x - 1) * height;
+      height = h * height;
       record = base + (height * 0x18);
       *((volatile s32 *) (record + 0xC)) = left;
       vval = *((f32 *) (record + 0x14));
