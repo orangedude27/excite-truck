@@ -605,7 +605,7 @@ extern f64 lbl_80561310;
 }
 #pragma cplusplus reset
 #pragma pop
-/* No-op stub: always returns 0. */
+/* Unused no-op stub: always returns 0. */
 s32 alwaysReturnZero(void) {
     return 0;
 }
