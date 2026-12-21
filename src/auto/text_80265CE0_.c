@@ -73,7 +73,7 @@ extern void fn_80128668(void *);
 
 /* No-op stub: invoked in the state-0xD setup sequence of fn_8000AF1C, alongside
    the other subsystem hooks; this build leaves it empty. */
-void mpClientSetupStub(void) {}
+/* No-op setup-sequence hook called during game init (after setActiveGameState, alongside setHeapVerboseFlag/resumeSoundManager/resetSoundSystem); part of the MP-client/subsystem hook cluster, empty in this build. */ void mpClientSetupStub(void) {}
 
 /* No-op stub: called during startup subsystem initialization in shutdownGameSession;
    this build leaves it empty. */
