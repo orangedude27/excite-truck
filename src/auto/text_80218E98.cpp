@@ -7720,7 +7720,6 @@ extern "C" void applyTextBoxRotation(void *widget, f32 xDeg, f32 yDeg, f32 zDeg)
     ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)(&result[0], &angles[0], angles[0], angles[1]);
     mat33Mul(context, &result[0], context);
 }
-#pragma scheduling invalid_target
 extern "C" f32 lbl_80563544;
 extern "C" void drawJustifiedTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 #pragma push
@@ -8710,7 +8709,8 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     memcpy(&x, arg + 0xA4, 4);
     memcpy(&y, arg + 0xA8, 4);
     memcpy(&z, arg + 0xAC, 4);
-    if (!(*(f32 *)s_floatEpsilon >= (f32)__fabs((double)x)) || !(*(f32 *)s_floatEpsilon >= (f32)__fabs((double)y)) || !(*(f32 *)s_floatEpsilon >= (f32)__fabs((double)z)))
+    f32 lim = *(f32 *)s_floatEpsilon;
+    if (!(lim >= (f32)__fabs((double)x) && lim >= (f32)__fabs((double)y) && lim >= (f32)__fabs((double)z)))
         applyPictureEulerRotation(self, x, y, z);
     return self;
 }
