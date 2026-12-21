@@ -187,9 +187,9 @@ void resetCarPoseAndInitCameraFields(void *object) {
 #pragma opt_propagation reset
 extern void fn_80182074(void);
 extern void *getDeitySlot(int);
-extern void fn_80265D40(void *, int, float);
+extern void truckEmptyCameraStateHook(void *, int, float);
 #pragma scheduling invalid_target
-/* Initialize the camera: run shared setup, bind the tracked object slot for +0x1EC, clear runtime flags, seed default 0/1 scalar fields, notify the fn_80265D40 hook and mark the camera active (0x267C = 1). */
+/* Initialize the camera: run shared setup, bind the tracked object slot for +0x1EC, clear runtime flags, seed default 0/1 scalar fields, notify the truckEmptyCameraStateHook hook and mark the camera active (0x267C = 1). */
 void initCameraState(void *camera) {
     float zeroValue;
     float oneValue;
@@ -215,7 +215,7 @@ void initCameraState(void *camera) {
     *(volatile float *)((char *)camera + 0x2768) = zeroValue;
     *(volatile float *)((char *)camera + 0x276C) = zeroValue;
     *(volatile float *)((char *)camera + 0x2770) = zeroValue;
-    fn_80265D40(camera, objectSlot, oneValue);
+    truckEmptyCameraStateHook(camera, objectSlot, oneValue);
     *(int *)((char *)camera + 0x267C) = 1;
 }
 #pragma scheduling on
