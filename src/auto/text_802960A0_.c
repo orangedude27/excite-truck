@@ -514,7 +514,7 @@ void fn_80296D24(void) {}
 
 /* FlipBook_release: drop one reference to a FlipBook by tail-calling the
  * refcount-decrement/destroy routine FlipBook_unref with the object still in r3. */
-void FlipBook_releaseThunk(void) { FlipBook_unref(); }
+/* FlipBook release thunk: drops one reference by tail-calling FlipBook_unref with the object still in r3. */ void FlipBook_releaseThunk(void) { FlipBook_unref(); }
 
 extern void fn_802960A0(float *, unsigned int, int, float, double, double, double, double);
 extern int lerpColorRGBA(unsigned int, unsigned int, float);
