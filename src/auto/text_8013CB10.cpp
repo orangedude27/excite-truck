@@ -4733,7 +4733,7 @@ extern "C" s32 alwaysFalseZoneStub(void) { return 0; }
 
 /* Empty virtual slot in the same run of unimplemented zone-system callbacks
  * (zoneMasterSlot14Noop..fn_80144358); calling it does nothing. */
-extern "C" void fn_8014433C(void) {
+extern "C" void zoneNoopCallbackStub4(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
