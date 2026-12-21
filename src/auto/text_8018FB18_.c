@@ -289,7 +289,7 @@ extern f32 lbl_80562078, lbl_8056207C, gConstFloatHalf;
     return hybrid;
 }
 #pragma scheduling on
-extern void fn_801B6654();
+extern void noopHybridTeardownHook();
 extern int fn_80128668();
 
 #pragma push
@@ -314,7 +314,7 @@ extern "C" void *destroyHybrid(void *self, s32 deleteFlag) {
     V *subobject;
     if (self != 0) {
         *(void **)self = hybridVtable;
-        if (isHybridFeatureEnabled() != 0) fn_801B6654();
+        if (isHybridFeatureEnabled() != 0) noopHybridTeardownHook();
         subobject = *(V **)((char *)self + 4);
         if (subobject != 0) subobject->v30(1);
         subobject = *(V **)((char *)self + 8);
