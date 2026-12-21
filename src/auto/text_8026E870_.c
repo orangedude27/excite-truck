@@ -1088,7 +1088,7 @@ void setupCameraForMode(void *mode, void *camera) {
 
 /* Tail-call thunk: forwards its arguments unchanged to getCameraPitchForMode, the camera
  * type-id factor lookup, giving callers a separate entry point to that routine. */
-f32 fn_802704E0(s32 typeId, void *sub, f32 value) {
+f32 getCameraPitchForModeThunk(s32 typeId, void *sub, f32 value) {
     return getCameraPitchForMode(typeId, sub, value);
 }
 

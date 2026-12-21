@@ -521,7 +521,7 @@ struct TruckStateArray {
 };
 
 extern void *getCameraByIndex(int);
-extern float fn_802704E0(int, float);
+extern float getCameraPitchForModeThunk(int, float);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern void invalidateIndex(void *);
@@ -764,7 +764,7 @@ void fn_80276DC8(int arg0)
     float *dir;
     float *pos;
     dst->unk_14 = 4;
-    t = fn_802704E0(4, lbl_80564048);
+    t = getCameraPitchForModeThunk(4, lbl_80564048);
     dir = (float *) (((char *) dst) + 0xD8);
     pos = (float *) (((char *) dst) + 0xE4);
     v[3].x = pos[0] + (dir[0] * t);
