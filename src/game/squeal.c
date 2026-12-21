@@ -1,6 +1,6 @@
 // squeal — tire squeal sfx ("squeal.sfx").
 // Recovered TU window 0x80209D4C..0x80209FF4+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_80209FF4 (+ .ctors slot 0x802ED388) remains in
+// Static-init thunk registerStaticDtorRecord55EDC0 (+ .ctors slot 0x802ED388) remains in
 // auto/text_80209FF4_.c pending a promotion pass.
 extern char lbl_8033C258[];
 extern char lbl_8033C268[];
