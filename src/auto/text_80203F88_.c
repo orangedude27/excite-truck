@@ -312,7 +312,7 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, f32 *m, s32 screenX, 
  * stage-object handler) and drawDebugWorldPoint (debug world-point draw, empty in this
  * build).  No function in the game calls noopTerrainScratchHook, so this one is never even
  * reached; it does nothing either way. */
-void noopTerrainScratchHook(void) {
+/* Empty, uncalled scratch hook of the terrain module; does nothing in this build. */ void noopTerrainScratchHook(void) {
 
 }
 
