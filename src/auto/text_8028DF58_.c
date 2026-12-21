@@ -2102,7 +2102,7 @@ void fn_802916EC(void) {}
 #pragma dont_inline on
 /* Thin derived nw4r::ef virtual override: tail-calls the no-op base method
    noopEfVirtualMethod. */
-void noopEfDerivedOverride(void) { noopEfVirtualMethod(); }
+/* Derived override that tail-calls the empty base method noopEfVirtualMethod. */ void noopEfDerivedOverride(void) { noopEfVirtualMethod(); }
 /* Derived virtual override that simply forwards to the no-op base method
    fn_802916EC (a tail call in the generated code). */
 void fn_80291704(void) { fn_802916EC(); }
