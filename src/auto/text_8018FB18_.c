@@ -2895,7 +2895,7 @@ extern f32 gHalfwordMax, gSteeringMin, gSteeringSpan;
 
 #pragma scheduling on
 /* Returns the byte-sized field at offset 0x12 of the object. */
-unsigned char fn_80192F6C(void *object) {
+unsigned char getObjectByte12(void *object) {
     return *((unsigned char *)object + 0x12);
 }
 
