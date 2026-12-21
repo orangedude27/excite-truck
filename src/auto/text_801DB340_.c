@@ -644,9 +644,9 @@ int buildProceduralGround(void)
     #undef heightmapData
 }
 
-/* Wrapper that calls the ground/collision init routine with no explicit argument. */
-void initGroundFromTrackFile(void) {
-    ((void (*)(void))initGroundData)();
+/* Load the ground from the track file: forward to initGroundData's non-generate path. */
+void initGroundFromTrackFile(int generate) {
+    initGroundData(generate);
 }
 
 /* No-op stub. */
