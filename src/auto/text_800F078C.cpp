@@ -366,7 +366,7 @@ extern "C" s32 isSeqSoundTempSpecialHandleAttached(void* sound) {
 }
 
 /* Detach the SoundHandle assigned to this SeqSound (the pointer at +0x1E0). */
-extern "C" void fn_800F0E38(void* sound) {
+extern "C" void clearSeqSoundHandleBackref(void* sound) {
     clearSoundBackref(*(s32*)((u8*)sound + 0x1E0));
 }
 
