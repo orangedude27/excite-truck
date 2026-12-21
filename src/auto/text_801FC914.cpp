@@ -2001,7 +2001,7 @@ extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) 
 /* Empty complete destructor (vtable sLinearDroneTmhVtable, slot 0xC) of the drone-holder
  * class: nothing to tear down; the deleting destructor deleteLinearDroneTMH (slot 0x8)
  * resets the vptr and frees the block. */
-extern "C" void noopLinearDroneTmhVirtual(void) {
+/* Empty virtual at vtable slot 0xC of LinearDroneTMH; nothing to tear down (HermiteDroneTMH's same slot is also empty). */ extern "C" void noopLinearDroneTmhVirtual(void) {
 
 }
 
