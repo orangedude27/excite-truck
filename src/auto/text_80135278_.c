@@ -1090,7 +1090,7 @@ typedef struct {
     fn_801564B0();
 }
 
-void fn_80136768(void) {
+void destroySceneCallbackSingleton(void) {
     deleteSceneCallbackSingleton();
 }
 
