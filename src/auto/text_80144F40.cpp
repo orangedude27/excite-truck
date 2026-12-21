@@ -2404,7 +2404,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
 
 /* Does nothing: the first of the five default (unimplemented) virtuals of this
  * file's UI class group -- the run of stubs fn_80148218 / uiClassFalseQueryStub /
- * uiClassFalseQueryStub2 / fn_80148228 / fn_8014822C that sits between the 2D-drawing
+ * uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C that sits between the 2D-drawing
  * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
  * (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).  Nothing in the game's
  * code names them, so they run only through the pointer table they sit in. */
@@ -2418,7 +2418,7 @@ extern "C" s32 uiClassFalseQueryStub(void) {
 }
 
 /* No-op default implementation: the third of the five unimplemented virtuals
- * fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / fn_80148228 / fn_8014822C, a run
+ * fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C, a run
  * of empty callbacks between this file's 2D-drawing helpers and the adapter
  * sub-object's virtuals (vtable sAdapterVtable). Nothing calls it by name, so it
  * runs only through the pointer table its slot occupies. */
@@ -2426,12 +2426,12 @@ extern "C" void uiClassFalseQueryStub2(void) {
 }
 
 /* No-op default implementation: the last of the four unimplemented virtual
- * stubs fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / fn_80148228 that sit between
+ * stubs fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub that sit between
  * this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset) and the adapter
  * sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).
  * Nothing in the game's code calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
-extern "C" void fn_80148228(void) {
+extern "C" void uiClassNoopStub(void) {
 }
 
 /* No-op stub in this callback/vtable group; does nothing. */
@@ -3000,7 +3000,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
 #pragma pop
 
 /* No-op default implementation: the last of the five unimplemented virtual
- * stubs fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / fn_80148228 / fn_8014822C
+ * stubs fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C
  * that sit between this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset)
  * and the adapter sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable
  * sAdapterVtable).  Nothing calls it by name, so it runs only when reached
