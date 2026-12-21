@@ -188,7 +188,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8(voi
 /* Detach this stream sound from its SoundHandle: pass the handle stored at
  * +0x5F4 to SoundHandle::DetachSound (detachSoundHandle), which clears the handle
  * and the sound's back-reference to it. */
-extern "C" void fn_800FDDFC(void* sound) {
+extern "C" void detachStrmSoundTempSpecialHandle(void* sound) {
     detachSoundHandle(*(void**)((u8*)sound + 0x5F4));
 }
 
