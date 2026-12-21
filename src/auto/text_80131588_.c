@@ -1027,8 +1027,8 @@ typedef signed long s32;
 }
 #pragma cplusplus reset
 
-/* ValueTable integer accessor: a virtual hook that simply yields the default
- * integer value 0 (it ignores any dispatch arguments). */
+/* ValueTable integer getter: the default hook yields 0 and ignores the table
+ * and key a real getter would use. */
 s32 valueTableGetDefaultInt(void) { return 0; }
 
 // Returns a pointer (as s32) to the 0x1C-byte record at `index` in the table,
