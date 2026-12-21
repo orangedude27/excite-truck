@@ -193,19 +193,17 @@ void fn_802BE7F4(void) {}
 
 #pragma dont_inline on
 void fn_802BE7F8(void) {
-    s32 *p;
-    s32 f;
+    FanEntry *p;
     initFanInfoGrids();
     gFallbackFanCell.ptr = &lbl_8055FAC8;
-    p = (s32 *)&gFallbackFanCell;
-    f = 0x200;
-    p[2] = f;
-    p[2] |= 0x84;
-    p[1] = 0;
-    p[2] |= 0x800000;
+    p = (FanEntry *)&gFallbackFanCell;
+    p->field = 0x200;
+    p->field |= 0x84;
+    p->unk4 = 0;
+    p->field |= 0x800000;
 }
 /* Thin shutdown wrapper for freeFanInfoGrids: frees every allocated FanInfo cell grid. */
-void freeAllFanGridCells(void) { freeFanInfoGrids(); }
+/* Thin shutdown wrapper: frees every allocated FanInfo cell grid via freeFanInfoGrids. */ void freeAllFanGridCells(void) { freeFanInfoGrids(); }
 
 /* Returns a pointer to the cell entry for (x, y) in the grid for the given cell size, or a fallback entry if out of range. */
 /* Return the FanInfo cell entry for world position (x, y) in the grid of the given cell size, or the fallback entry when out of range. */ void *findGridCell(s32 x, s32 y, s32 cellSize) {
@@ -234,22 +232,28 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
   s32 flags;
   s16 x;
   s16 y;
+  s32 half;
   s32 i;
   s32 value;
-  s32 half;
   s32 xOffset;
   s32 yOffset;
   s32 best;
   Cell *entry;
-  
-  memset((flags = 0, counts), 0, 0x18);
+  flags = 0;
+  memset(counts, 0, 0x18);
   if (arg2 == 4)
   {
-    for (x = arg0 - arg2; x <= arg0 + arg2; x += 2)
+    if (1)
     {
-      for (y = arg1 - arg2; y <= arg1 + arg2; y += 2)
+      x = arg0 - arg2;
+    }
+    while (x <= (arg0 + arg2))
+    {
+      y = arg1 - arg2;
+      while (y <= (arg1 + arg2))
       {
-        for (half = 0; half < 6; half++)
+        half = 0;
+        do
         {
           value = fn_802BBD38(x, y, half);
           counts[half] += value;
@@ -257,9 +261,15 @@ void updateGridCellLod(s16 arg0, s16 arg1, s32 arg2)
           {
             flags |= 1 << half;
           }
+          half++;
         }
+        while (half < 6);
+        y += 2;
       }
+
+      x += 2;
     }
+
   }
   else
   {
@@ -348,7 +358,7 @@ extern f32 lbl_80564D68;
 #pragma processor 750
 void initFanInfoVisibilityMasks(void)
 {
-  u32 step;
+  s32 step;
   s32 start;
   s32 size;
   s16 x;
@@ -375,7 +385,7 @@ void initFanInfoVisibilityMasks(void)
   y_loop:
   {
     void *cell = findGridCell(x, y, size);
-    f32 height = getGroundHeightAndNormal(0, ((f32) x) * 2.0f, ((f32) y) * 2.0f) - (-12.0f);
+    f32 height = getGroundHeightAndNormal(0, 2.0f * ((f32) x), 2.0f * ((f32) y)) - (-12.0f);
     f64 ceilArg;
     if (height < 0.0f)
     {
