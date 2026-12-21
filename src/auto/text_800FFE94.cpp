@@ -555,8 +555,8 @@ extern "C" float GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus
 }
 
 /* Return the float field at offset 0x48 of this WsdPlayer (set by setWsdPlayerMainOutVolumeAtomic). */
-extern "C" float getWsdPlayerMainOutVolume(void* player) {
-    return *(float*)((char*)player + 0x48);
+/* Returns this WsdPlayer's main-output volume (float at +0x48; set by setWsdPlayerMainOutVolumeAtomic). */ extern "C" float getWsdPlayerMainOutVolume(void* wsdPlayer) {
+    return *(float*)((char*)wsdPlayer + 0x48);
 }
 
 /* Set the channel priority on this sequence player (0..127). */
