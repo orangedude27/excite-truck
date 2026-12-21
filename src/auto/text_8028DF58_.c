@@ -2094,9 +2094,9 @@ void fn_802916EC(void) {}
 /* Return the 32-bit field at offset 0x4 of the given object (a virtual getter). */
 /* Return the int field at offset 0x4 of the nw4r::ef effect object (virtual getter in the ef dispatch table). */ int getEffectField4(void *effect) { return ((int *)effect)[1]; }
 
-int getEffectField0x118(void *object) {
+/* Return the effect object's 32-bit field at offset 0x118 (paired with the +0x11C flag accessor getEffectStateFlag). */ int getEffectField0x118(void *effect) {
     /* Return the object's 32-bit field at offset 0x118 (paired with the +0x11C flag accessors). */
-    return *(int *)((char *)object + 0x118);
+    return *(int *)((char *)effect + 0x118);
 }
 
 #pragma dont_inline on
