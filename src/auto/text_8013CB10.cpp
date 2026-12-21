@@ -4205,8 +4205,9 @@ extern "C" void clearZoneMasterFlag26C(ZoneMaster *self) {
     self->f26C = 0;
 }
 
+/* ZoneMaster vtable lbl_8032CAF0 slot +0x54: fixed-value getter; no caller in
+ * source references it yet.  Returns the tag 0x1008 (an object-kind/size code). */
 extern "C" s32 getZoneMasterTagStub(void) {
-    /* Return this getter's fixed value 0x1008 (an object-kind/size tag). */
     return 0x1008;
 }
 
