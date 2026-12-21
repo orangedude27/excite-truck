@@ -3289,7 +3289,7 @@ void fn_80164D58(void) {
 }
 
 /* Empty stub (no-op placeholder among the popup/menu helpers). */
-void popupMenuNoopStub(void) {
+/* Empty no-op stub among the popup/menu helper stubs (siblings fn_80164D58, levelSelectMenuNoopSlot0x18); reached only through a data/vtable reference, does nothing. */ void popupMenuNoopStub(void) {
 }
 
 /* Empty stub. */
