@@ -112,7 +112,7 @@ extern "C" s32 fn_802168F0(void *);
 extern "C" void destroyWidgetWindow(void *);
 extern "C" void alarmReloadLastLayout(void *, void *, void (*)(void));
 extern "C" void fn_80236950(void);
-extern "C" void fn_802D08C4(s32);
+extern "C" void setRenderEnabled(s32);
 extern "C" void fn_802E3D00(void);
 extern "C" void ClearKeyHistory(void);
 extern "C" char lbl_8033D1E0[];
@@ -1833,7 +1833,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     void *flowData;
     s32 (*savedResultCallback)(s32 *);
 
-    fn_802D08C4(1);
+    setRenderEnabled(1);
     heapBefore = getHeapRingAllocBytes(0);
     fn_802141A0(&window, descriptor, arg1, arg2, arg3, 0);
     pumpAndResetPointerEvents();
@@ -1857,7 +1857,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     if (heapAfter != heapBefore) {
         Abend_Log(lbl_8033D1E0, *(void **)descriptor, heapAfter, heapBefore);
     }
-    fn_802D08C4(0);
+    setRenderEnabled(0);
 
     src = *(u8 **)descriptor;
     switch ((s32)src) {

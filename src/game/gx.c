@@ -1723,7 +1723,7 @@ int FileOpenSecondary(unsigned char *);
 }
 
 /* GX render-enable flag: cleared just before the end-of-frame flush (endFrameFlush) and set again after. */
-void fn_802D08C4(unsigned char enabled) {
+void setRenderEnabled(unsigned char enabled) {
 #define renderEnabled gRenderEnabled
     renderEnabled = enabled;
 #undef renderEnabled
