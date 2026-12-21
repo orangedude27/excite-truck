@@ -2223,7 +2223,7 @@ void fn_80195F6C(void *arg0, void *arg1)
 
 #pragma cplusplus reset
 
-void noopDriverMessageHook(void) {
+/* Empty driver notification hook: invoked via function-pointer casts with (driver, 0) in updateActiveAIDriver and (driver, "i am damaged") in the truck-driver substep; does nothing. */ void noopDriverMessageHook(void) {
     /* Empty stub (no operation). */
 }
 
