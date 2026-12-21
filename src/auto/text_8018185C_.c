@@ -2399,7 +2399,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
 #pragma dont_inline reset
 #pragma opt_propagation reset
 /* Empty stub (no operation). */
-void noopStub8018A088(void) {
+/* Empty no-op hook in the car build sequence; called with (car object, car settings) from fn_80182074. */ void noopStub8018A088(void) {
 
 }
 
