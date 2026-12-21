@@ -1967,7 +1967,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 #pragma dont_inline on
 /* Thunk in the nw4r::ef::Effect vtable (slot lbl_80349780+0x18): forwards to the
  * empty virtual hook noopEffectVirtualHook, a no-op in this build. */
-void noopEffectVirtualHookThunk(void) {
+/* Thunk in the nw4r::ef::Effect vtable that forwards to the empty virtual hook noopEffectVirtualHook; a no-op in this build. */ void noopEffectVirtualHookThunk(void) {
     noopEffectVirtualHook();
 }
 /* Thunk in the nw4r::ef::Effect vtable (slot lbl_80349780+0x1C): forwards to the
