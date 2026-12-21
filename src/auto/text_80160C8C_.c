@@ -1524,7 +1524,7 @@ int alwaysZeroStub(void) {
 }
 
 /* Empty stub (no-op placeholder among the popup/menu helpers). */
-void fn_80162258(void) {
+void popupMenuNoopStubA(void) {
 
 }
 
