@@ -2,7 +2,7 @@
 
 extern void *getContestSlotEntry();
 extern s32 sContestNameKey;
-extern s32 fn_8001D020(s32, s32, s32, const char *, s32, s32, f32);
+extern s32 insertContestRankingEntry(s32, s32, s32, const char *, s32, s32, f32);
 
 extern char sRealStatInvalidCompareFmt[];
 extern const char lbl_80558CD0;
@@ -91,7 +91,7 @@ typedef struct StatSlot {
 #define STAT_FIRST_LOAD lbl_8055D5D8 /* set until the first load is reported */
 
 /* One row of a contest record's ranking list (StatRecord.entries, stride 0x14);
- * fn_8001D020 builds one and findContestRankInsertIndex finds where a new one belongs. */
+ * insertContestRankingEntry builds one and findContestRankInsertIndex finds where a new one belongs. */
 struct StatEntry {
     char *name;  /* +0x00: player name, into the string archive; null ends the list */
     s32 key;     /* +0x04: what the list is ordered by first, highest first */
@@ -257,7 +257,7 @@ void *getContestRecordEntry(s32 identSlot, s32 contestIdx, s32 recordValue, s32 
 #pragma scheduling reset
 s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 sortKey, s32 value, f32 score) {
     /* Record a player's result in a contest's top-five statistics ranking. */
-#define insertRankingEntry fn_8001D020
+#define insertRankingEntry insertContestRankingEntry
     return insertRankingEntry(slot, contestIdx, recordKey, playerName, sortKey, value, score);
 #undef insertRankingEntry
 }
@@ -1164,7 +1164,7 @@ double score;
 
 #pragma scheduling on
 #pragma processor 750
-s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 arg5, f32 arg6) {
+s32 insertContestRankingEntry(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 arg5, f32 arg6) {
     struct SavedValues {
         char *name;
         s32 value0;
