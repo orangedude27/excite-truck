@@ -628,7 +628,7 @@ void SoundTimer_SetRunning(void *timer) {
  * sound's volume.  The voice backend's slot +0x34 (voiceSndSetVolume) stores it in
  * VoiceSnd+0x1C, which its mixer tick multiplies with the sound group's volume to
  * get the voice gain; a null sound plays nothing, so it ignores the value. */
-void nullSoundSetVolumeStub(void) {
+/* Null Sound vtable slot +0x34 (set volume): a null sound plays nothing, so it ignores the value. */ void nullSoundSetVolumeStub(void) {
 
 }
 
