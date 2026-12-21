@@ -906,8 +906,6 @@ extern "C" void *memcpy(void *, const void *, size_t);
 extern "C" void UIWindow_HideGroupImpl(s32, s32, f32);
 extern "C" void UIWindow_ShowGroupImpl(s32, s32, f32);
 
-/* Tail-call thunk: tick the global timers by jumping to updateWidgetFadeTimers, the
- * two-timer decay routine, with no explicit argument. */
 /* Tail-call thunk into updateWidgetFadeTimers; no extra argument or state touched. */ extern "C" void updateWidgetFadeTimersThunk(void) { ((void (*)(void))updateWidgetFadeTimers)(); }
 
 extern f32 minusOneScalar;
