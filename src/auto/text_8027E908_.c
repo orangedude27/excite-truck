@@ -3247,7 +3247,7 @@ extern "C" int showActiveWindowGroup(int);
 extern "C" int hideActiveWindowGroup(int);
 extern "C" void UIMoveGroup(int, int, int);
 extern "C" float getFrameDeltaTime(void);
-extern "C" void fn_80236958(char *);
+extern "C" void deactivateTrailByName(char *);
 extern "C" void *gPendingUnlockEntry;
 extern "C" char sUnlockTrailFormat[];
 extern "C" float lbl_805641FC;
@@ -3417,7 +3417,7 @@ extern "C" void fn_802849E8(void *arg0) {
             boundedSprintf(buf, 0x1e, sUnlockTrailFormat, 1);
             if (getTrailStatusByName(buf) == 2) {
                 gPendingUnlockEntry = 0;
-                fn_80236958(buf);
+                deactivateTrailByName(buf);
                 lbl_804B3068[0] = 0;
                 idx = -1;
                 for (n = 0; n < gUiEntryList.count; n++)

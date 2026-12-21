@@ -228,7 +228,7 @@ void fn_80236950(void) { fn_80237A9C(); }
 extern void deselectTrail(char *, int);
 /* Thunk for the trail/anim "deactivate by name" hook: forwards the name to
  * deselectTrail, which clears the active flag of every trail entry with that name. */
-void fn_80236958(char *name, int unused) { deselectTrail(name, unused); }
+void deactivateTrailByName(char *name, int unused) { deselectTrail(name, unused); }
 
 /* Thunk for the trail/anim "status by name" hook: forwards the name to
  * getTrailStatus and passes through its 0/1/2 active status. */

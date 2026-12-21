@@ -1896,7 +1896,7 @@ extern int stricmp(const char *, const char *);
 extern float getFrameDeltaTime(void);           // seconds since the last frame
 extern int getAchievementThresholdCount(int achievement);  // how many thresholds an achievement has
 extern void activateTrailByName(void *);          // marks the achievement of this name as reached
-extern void fn_80236958(void *);          // clears the "reached" flag of this achievement name
+extern void deactivateTrailByName(void *);          // clears the "reached" flag of this achievement name
 extern void requestFade(int);             // asks for a result sound to be played
 extern float lbl_80563B34;                // 0.8f: seconds the value waits before it starts climbing
 
@@ -1971,7 +1971,7 @@ shown_done:;
         }
     }
     if (row->soundPending) {
-        fn_80236958(ctx + 0x464);
+        deactivateTrailByName(ctx + 0x464);
         requestFade(row->soundId);
     }
     value = (int)(row->progress + s_floatEpsilon);
