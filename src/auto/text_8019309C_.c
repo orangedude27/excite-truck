@@ -2337,7 +2337,7 @@ extern float __fabsf(float);
           extern int isPlayerCar();
       void resetAndPlaceAIDriver();
 /* Tail-call wrapper: forwards the current controller/driver object to resetAndPlaceAIDriver. */
-void fn_8019639C(void) {
+void restartAiDriverCallback(void) {
     resetAndPlaceAIDriver();
 }
 
@@ -2636,8 +2636,8 @@ extern "C" void fn_8019684C(void) {
             else active.entry[active.count++] = obj;
         }
     }
-    for (i = 0; i < inactive.count; i++) ((void (*)(void *))fn_8019639C)(inactive.entry[i]);
-    for (i = 0; i < active.count; i++) ((void (*)(void *))fn_8019639C)(active.entry[i]);
+    for (i = 0; i < inactive.count; i++) ((void (*)(void *))restartAiDriverCallback)(inactive.entry[i]);
+    for (i = 0; i < active.count; i++) ((void (*)(void *))restartAiDriverCallback)(active.entry[i]);
     for (i = 0; i < inactive.count; i++) deactivateAIDriver(inactive.entry[i]);
     for (i = 0; i < active.count; i++) updateActiveAIDriver(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
