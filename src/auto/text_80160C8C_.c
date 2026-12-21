@@ -3035,7 +3035,7 @@ extern "C" void releaseTutorialValueEntries(void *state) {
 #pragma cplusplus off
 /* Default predicate for this path/route object: it has no state to test,
    so it always reports success (true). */
-BOOL fn_80164868(void) {
+BOOL alwaysTruePredicateStub(void) {
     return TRUE;
 }
 
