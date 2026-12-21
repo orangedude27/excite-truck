@@ -598,41 +598,43 @@ extern s32 DSPReadMailFromDSP(void);
 extern void DSPSendMailToDSP(u32);
 extern void DBPrintf_800343C8(const char *, ...);
 extern char lbl_80301E30[];
-#pragma optimization_level 2
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void __DSP_boot_task(void *arg0) {
     volatile u32 mail;
     u32 *task = (u32 *)arg0;
-    const char *fmt = lbl_80301E30;
     while (DSPCheckMailFromDSP() == 0) {}
     mail = DSPReadMailFromDSP();
     DSPSendMailToDSP(0x80F3A001);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(task[3]);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(0x80F3C002);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP((u16)task[5]);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(0x80F3A002);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(task[4]);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(0x80F3B002);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(0);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(0x80F3D001);
-    while (DSPCheckMailToDSP() != 0) {}
+    while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(*(u16 *)((u8 *)arg0 + 0x24));
-    while (DSPCheckMailToDSP() != 0) {}
-    DBPrintf_800343C8(fmt + 0, arg0);
-    DBPrintf_800343C8(fmt + 0x20, task[3]);
-    DBPrintf_800343C8(fmt + 0x50, task[5]);
-    DBPrintf_800343C8(fmt + 0x80, task[4]);
-    DBPrintf_800343C8(fmt + 0xB0, task[7]);
-    DBPrintf_800343C8(fmt + 0xE0, *(u16 *)((u8 *)arg0 + 0x24));
+    while (DSPCheckMailFromDSP() != 0) {}
+    DBPrintf_800343C8("DSP is booting task: 0x%08X\n", arg0);
+    DBPrintf_800343C8("__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", task[3]);
+    DBPrintf_800343C8("__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", task[5]);
+    DBPrintf_800343C8("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", task[4]);
+    DBPrintf_800343C8("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", task[7]);
+    DBPrintf_800343C8("__DSP_boot_task()  : Start Vector  : 0x%08X\n", *(u16 *)((u8 *)arg0 + 0x24));
 }
-#pragma optimization_level reset
+#pragma pop
 void __DSP_insert_task(void *arg0) {
     /* Insert a DSP task into the global priority-sorted task list
      * (__DSP_first_task/__DSP_last_task/__DSP_curr_task). Priority is at +4;
