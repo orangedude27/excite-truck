@@ -161,7 +161,7 @@ extern float animGetStartTime(void *, void *, float *);
 /* Read a segment's "t" (time) attribute as an offset from the previous segment's start.
    Forwards to animGetStartTime (the time-attribute reader), which resolves named times via
    the root attribute set and applies a leading '+' as a relative offset to baseTime. */
-float Anim_GetRelativeStartTime(void *segment, void *root, float *baseTime) {
+/* Reads a segment's "t" (time) attribute as a start time relative to baseTime, forwarding to animGetStartTime. */ float Anim_GetRelativeStartTime(void *segment, void *root, float *baseTime) {
     return animGetStartTime(segment, root, baseTime);
 }
 
