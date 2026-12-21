@@ -111,7 +111,7 @@ extern "C" void destroyLayoutBuilder(void *);
 extern "C" s32 fn_802168F0(void *);
 extern "C" void destroyWidgetWindow(void *);
 extern "C" void alarmReloadLastLayout(void *, void *, void (*)(void));
-extern "C" void fn_80236950(void);
+extern "C" void uiAnimeNoopHook(void);
 extern "C" void setRenderEnabled(s32);
 extern "C" void fn_802E3D00(void);
 extern "C" void ClearKeyHistory(void);
@@ -1849,7 +1849,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     }
     flowResult = fn_802168F0(window);
     if (sUiMode != 0) fn_802E3D00();
-    fn_80236950();
+    uiAnimeNoopHook();
     destroyWidgetWindow(window);
     sUiFlowResultCallback = savedResultCallback;
     destroyLayoutBuilder(descriptor);

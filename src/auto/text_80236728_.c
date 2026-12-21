@@ -219,7 +219,7 @@ extern void selectTrail(char *, void *);
 extern int getTrailStatus();
 /* Thunk for the no-op trail/anim hook: forwards to noopTrailHook (the fourth of
  * the trail activate/deactivate/status hooks), empty in this build. */
-void fn_80236950(void) { noopTrailHook(); }
+void uiAnimeNoopHook(void) { noopTrailHook(); }
 
 /* Thunk for the trail/anim "activate by name" hook: forwards the name to
  * selectTrail, which selects the named entry and clears the others in its group. */
@@ -754,7 +754,7 @@ extern char sDefaultValNameFmt[];
 extern char sValFileSuffix[];
 extern char sValFileNameBuffer[];
 extern char *gameStrrchr(char *, int);
-/* No-op trail/anim hook: fn_80236950 forwards here alongside the trail
+/* No-op trail/anim hook: uiAnimeNoopHook forwards here alongside the trail
  * activate/deactivate/status hooks (selectTrail / deselectTrail / getTrailStatus). */
 void noopTrailHook(void) {
 }
