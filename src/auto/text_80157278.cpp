@@ -2163,7 +2163,7 @@ extern "C" u8 fn_80159F24(void* tracker) {
 extern "C" f32 sCurrentGameTime;
 extern "C" void flushPendingBonusEvent(Unk8015A368C*);
 extern "C" f32 finalizeBonusAccumulator(void*);
-extern "C" s32 fn_8015A404(void*);
+extern "C" s32 getCarStateCounter(void*);
 extern "C" f32 lbl_805617A0, lbl_805617A4, lbl_805617A8;
 #pragma scheduling invalid_target
 extern "C" f32 fn_80159F2C(void* a, void* arg1, void* arg2) {
@@ -2244,7 +2244,7 @@ skip_reset:
     if (*(s32*)(p+0x264) > 0 && ((Fn8015889C*)a)->v23() > 0)
         *(s32*)(p+0x2cc) |= 1;
     *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
-    if (!fn_8015A404(arg1) && !((Fn8015889C*)a)->v37())
+    if (!getCarStateCounter(arg1) && !((Fn8015889C*)a)->v37())
         *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
     f32 result = F32_ZERO;
     end = 0;
@@ -2297,7 +2297,7 @@ extern "C" void flushPendingBonusEvent(Unk8015A368C* bonus) {
 }
 #pragma dont_inline off
 
-extern "C" s32 fn_8015A404(void *car) {
+extern "C" s32 getCarStateCounter(void *car) {
     /* Return the car/player's +0x2620 state counter (0 = idle/stopped, >0 = running). */
     return *(s32 *)((u8 *)car + 0x2620);
 }
@@ -2550,7 +2550,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
         if (!p[0x2f0]) *(s32*)(p+0x26c) = 0;
     }
     *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
-    if (!fn_8015A404(playerCar) && !((Fn8015889C*)tracker)->v37())
+    if (!getCarStateCounter(playerCar) && !((Fn8015889C*)tracker)->v37())
         *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
     f32 result = F32_ZERO;
     end = 0;
@@ -2690,7 +2690,7 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     t = *(f32 *)(p + 0x254) - *(const f32 *)&lbl_8056177C;
     *(u8 *)(p + 0x26c) = 0;
     *(f32 *)(p + 0x254) = floatMax(F32_ZERO, t);
-    if (fn_8015A404((void *)arg1) == 0 && self->v37() == 0) {
+    if (getCarStateCounter((void *)arg1) == 0 && self->v37() == 0) {
         *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), lbl_8056179C);
     }
     result = F32_ZERO;
@@ -3387,7 +3387,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
 
     // hold timer: one frame less, but never below zero (lbl_8056177C is one 60 Hz frame)
     tracker->m254 = floatMax(F32_ZERO, tracker->m254 - lbl_8056177C);
-    if ((fn_8015A404(player) == 0) && (((Fn8015889C*)tracker)->v37() == 0)) {
+    if ((getCarStateCounter(player) == 0) && (((Fn8015889C*)tracker)->v37() == 0)) {
         // the car stands and this tracker may not time out: hold two frames of time left
         tracker->m254 = floatMax(tracker->m254, lbl_8056179C);
     }
@@ -3808,7 +3808,7 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
         dash[0x49] = 1; dash[0x4b] = 0; dash[0x4a] = 0;
     }
     *(f32 *)(p + 0x254) = floatMax(BONUS_NONE, *(f32 *)(p + 0x254) - BONUS_FRAME);
-    if (fn_8015A404(truck) == 0 && ((BonusTracker *)tracker)->mayTimeOut() == 0)
+    if (getCarStateCounter(truck) == 0 && ((BonusTracker *)tracker)->mayTimeOut() == 0)
         *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), BONUS_MIN_TIME);
     score = BONUS_NONE;
     atLastRecord = 0;
