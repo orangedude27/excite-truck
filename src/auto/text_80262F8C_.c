@@ -703,7 +703,7 @@ void updateControllerSpeakerMenuItemSelection(void *item) {
 
 /* No-op virtual slot 0x60 of the menu-widget vtables lbl_80346048 / baseMenuWidgetVtable:
  * those widgets leave this method as an empty stub. */
-void menuWidgetSlot0x60NoopStub(void) {}
+/* No-op virtual slot 0x64 of the menu-widget vtable baseMenuWidgetVtable; this widget leaves this method as an empty stub. */ void menuWidgetSlot0x60NoopStub(void) {}
 
 /* No-op virtual slot 0x10 of the menu-widget vtables lbl_80346048 / baseMenuWidgetVtable:
  * those widgets leave this method as an empty stub. */
