@@ -1385,7 +1385,7 @@ void AXOutAiCallback(void) {
     #undef AX_OUT_DSP_WAITING
 }
 
-extern s32 lbl_8055D770;
+extern s32 AXOutDspInitDone;
 extern s32 lbl_8055D76C;
 extern s32 AXOutDspSleepQueue;
 extern volatile u32 AXOutFrameTimeHi;
@@ -1403,7 +1403,7 @@ extern void AIInitDMA(void *, u32);
 /* DSP-init callback for the audio task: signal that the DSP has run its init
  * routine, releasing AXOutDspTaskInit which spins on this flag until it is set. */
 void __AXDSPInitCallback_80031F90(void) {
-#define s_dspInitDone lbl_8055D770
+#define s_dspInitDone AXOutDspInitDone
     s_dspInitDone = 1;
 #undef s_dspInitDone
 }
@@ -1492,7 +1492,7 @@ void AXOutDspTaskInit(void)
   } *task = (void *) AXDspTask;
   register void **resource = (void **) lbl_802FFD60;
   task->unk4 = 0;
-  lbl_8055D770 = 0;
+  AXOutDspInitDone = 0;
   new_var = lbl_80558DE4;
   task->unkC = resource;
   task->unk10 = new_var;
@@ -1513,7 +1513,7 @@ void AXOutDspTaskInit(void)
     DSPInit();
   }
   DSPAssertInt(AXDspTask);
-  while (*(volatile s32 *)&lbl_8055D770 == 0)
+  while (*(volatile s32 *)&AXOutDspInitDone == 0)
   {
   }
 

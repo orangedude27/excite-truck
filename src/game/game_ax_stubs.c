@@ -22,7 +22,7 @@ extern u8 lbl_802FC200[];
 extern u16 lbl_80363C60[];
 
 extern u32 s_pendingDspRequest;
-extern u32 lbl_8055D770;
+extern u32 AXOutDspInitDone;
 extern u32 lbl_8055DA44;
 
 void* __AXGetStudio_8000AC2C(void) {
@@ -46,7 +46,7 @@ void __AXDSPInitCallback_800216B8(void) {
 }
 
 void __AXDSPInitCallback_80031F90(void) {
-    lbl_8055D770 = 1;
+    AXOutDspInitDone = 1;
 }
 
 void __AXDSPInitCallback_8004DDC4(void) {
