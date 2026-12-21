@@ -766,17 +766,18 @@ int loadTreeListResource(void *arg0)
 void *operatorNew(int, int);
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
-#pragma scheduling 7400
+#pragma push
+#pragma use_lmw_stmw off
 void *fn_802BD414(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
   {
-    int first;
-    first = arg1[0];
+    int first = arg1[0];
+    int zero = 0;
     result[0] = arg1[1];
-    do { result[2] = first; } while (0);
-    result[1] = 0;
+    result[2] = first;
+    result[1] = zero;
     result[1] = result[1] + arg1[0];
   }
   return (void *) result;
@@ -794,13 +795,12 @@ void *fn_802BD478(int arg0, volatile int *arg1)
   }
   return (void *) result;
 }
-#pragma pop
 /* Byte-swap the loaded treelist.trl TLST block in place and add loadBase to every stored offset to turn them into pointers. */ void swapTreeListBlock(void *block, int loadBase) {
     extern void fn_802BD69C(void *, int);
     extern void fn_802BD5B0(void *, int);
 #define SwapTreeFrameList fn_802BD69C
 #define SwapTreeNearList  fn_802BD5B0
-#define RelocateOffset    fn_802BD5A8
+#define RelocateOffset    relocateTreeOffset
     /* RealName: SwapTreeListBlock. Byte-swap the loaded "treelist.trl" TLST
        block in place and relocate its offsets: convert the header and each
        tree entry's frame list (+0x20) and near lists (+0x28/+0x30) from
@@ -835,7 +835,7 @@ void *fn_802BD478(int arg0, volatile int *arg1)
 #pragma pop
 
 /* Return the sum of two integers (used to advance a stored value by a delta). */
-int fn_802BD5A8(int value, int delta) { return value + delta; }
+int relocateTreeOffset(int value, int delta) { return value + delta; }
 
 #pragma cplusplus on
 extern "C" void fn_802BD5B0(void *arg0, int arg1) {
