@@ -285,8 +285,9 @@ void fn_80144CD0(float *out, float *vec, float (*m)[4])
 void fn_80144DC8(void) {
 }
 
+/* Default false predicate at vtable offset 0x3C of the RingChallenge base-class
+ * vtable (gRingChallengeBaseVtbl): unconditionally returns FALSE (0). */
 s32 ringChallengeFalseQueryStub(void) {
-    /* Default no-op predicate: unconditionally returns FALSE (0). */
     return 0;
 }
 
