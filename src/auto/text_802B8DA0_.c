@@ -23,7 +23,7 @@ void fn_802B9960(void);
 void fn_802B9AC8(void);
 int alwaysAcceptRecordFilter(void);
 void freeStoredBufferAndClear(void *);
-s32 fn_802B9ACC(void *);
+s32 getRoadObjectKind(void *);
 void readRoadObjectBounds(void *, float *, float *);
 int gridCellSizeForCoord(int);
 short getRoadObjectGridX(void *);
@@ -411,7 +411,7 @@ void fn_802B9108(short arg0) {
     k2 = lbl_80564CC8;
     for (i = 0, off = 0; i < *(s32 *)(sRenderEntryList + 4); i++, off += 4) {
         void *entry = *(void **)(*(char **)sRenderEntryList + off);
-        s32 kind = fn_802B9ACC(*(void **)((char *)entry + 0xC));
+        s32 kind = getRoadObjectKind(*(void **)((char *)entry + 0xC));
         switch (kind) {
         case 0:
         case 1:
@@ -771,7 +771,7 @@ void fn_802B9AC8(void) {
 }
 
 /* Return the 32-bit "kind" discriminator at offset 0x8 of a scene/collision node (0/1/2 select different handling). */
-s32 fn_802B9ACC(void *node) { return ((s32 *)node)[2]; }
+s32 getRoadObjectKind(void *node) { return ((s32 *)node)[2]; }
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
