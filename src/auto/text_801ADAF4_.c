@@ -156,10 +156,10 @@ void fn_801ADB34(void *subObject) {
     setDynoAttrUnknown((void **)((u8 *)subObject - 0x23C));
 }
 
-extern void fn_801ADAB8(void **);
-/* Forwards to fn_801ADAB8, which reads the owning object's interface pointer at +0x240; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
+extern void getObstacleNotifier(void **);
+/* Forwards to getObstacleNotifier, which reads the owning object's interface pointer at +0x240; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
 void fn_801ADB3C(void *subObject) {
-    fn_801ADAB8((void **)((u8 *)subObject - 0x23C));
+    getObstacleNotifier((void **)((u8 *)subObject - 0x23C));
 }
 
 #pragma processor 750

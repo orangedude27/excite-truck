@@ -2311,7 +2311,7 @@ extern unsigned char sDynoAttrUnknown;
 }
 #pragma cplusplus off
 /* Return this object's interface pointer (Dummy_801ADA9C *) at offset 0x240, as an integer. */
-long fn_801ADAB8(void *owner) {
+long getObstacleNotifier(void *owner) {
     return *(long *)((char *)owner + 0x240);
 }
 
