@@ -145,7 +145,7 @@ extern "C" void soundNoopVirtualThunk(s32 subobjectThis) {
 }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base WsdPlayer subobject's `this`, then tail-call WsdPlayer::InvalidateData (the range arguments pass through unchanged in r4/r5). */
-extern "C" void fn_801014D4(s32 subobjectThis) {
+extern "C" void wsdPlayerInvalidateDataThunk(s32 subobjectThis) {
     InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(subobjectThis - 8);
 }
 
