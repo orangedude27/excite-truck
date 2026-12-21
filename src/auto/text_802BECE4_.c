@@ -1410,7 +1410,7 @@ void fn_802C0D20(void) {
 }
 
 /* Constant getter: returns 1.0f (the original keeps it as a .sdata2 float, sOnePointZero). */
-float fn_802C0D2C(void) {
+float getOnePointZero(void) {
     return 1.0f;
 }
 
