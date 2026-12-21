@@ -706,7 +706,7 @@ int countArtSetEntries(ArtSet *artSet) {
 
 /* One dynotex pool entry (0x2C bytes): the texture name (up to 0x20 chars plus
    NUL, appended by addDynoTexEntry), the resolved texture slot id, and a caller value
-   used as the draw key by fn_802361E8. */
+   used as the draw key by returnsZeroStub. */
 typedef struct DynoTexEntry {
     char name[0x21];   /* 0x00 */
     int textureId;     /* 0x24 slot id from RegisterTextureByName, released by releaseTextureRef */
@@ -817,7 +817,7 @@ extern float lbl_805636C8;
 extern void* markTextureSlotUsed(int);
 extern float fn_802C9A4C(float);
 #pragma opt_propagation off
-void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
+void returnsZeroStub(void *obj, int key, int a, int b, int c, int d) {
 #pragma use_lmw_stmw off
     Idx_80235CBC ids;
     Vtx_80235CBC t3, t2, t1, t0;
