@@ -31,7 +31,7 @@ public:
 }}}
 
 typedef unsigned int u32;
-extern "C" u32 lbl_8055DE88;
+extern "C" u32 gpSndPointerDefault;
 extern "C" void detachWsdPlayerHandle(int);
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int);
 extern "C" void *fn_80128668(void *);
@@ -220,6 +220,6 @@ extern "C" int waveSoundGetPlayerAddress(int sound) { return sound + 0xD8; }
 
 extern "C" u32 *fn_800FFE80(void) {
     /* Return the address of the sound-library pointer global initialized to the shared nw4r sound dummy value. */
-    return &lbl_8055DE88;
+    return &gpSndPointerDefault;
 }
 #pragma use_lmw_stmw off

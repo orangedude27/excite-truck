@@ -11,7 +11,7 @@ extern u32 s_sndDummy;
 
 /* Sound-library pointer global handed out by fn_800FFE80; this module's
  * static constructor gives it its default target. */
-#define gpSndPointer lbl_8055DE88
+#define gpSndPointer gpSndPointerDefault
 extern u32 gpSndPointer;
 
 void initSndPointerDefault(void);
