@@ -10525,7 +10525,7 @@ extern "C" void deactivateWidgetAlt(void *widget) {
 }
 
 /* Return this text widget's s32 field at +0xA5C (its ibeam cursor graphic handle). */
-extern "C" s32 fn_80229F14(void *widget) {
+extern "C" s32 getTextWidgetIbeamGraphic(void *widget) {
     return *(s32 *)((char *)widget + 0xA5C);
 }
 
