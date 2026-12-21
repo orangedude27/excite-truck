@@ -575,7 +575,7 @@ extern void releaseFontBlock(void *);
 extern void MRModel_ReleaseModel(void *);
 /* No-op element constructor: the array builder constructNewArray calls it once per
  * 0x38-byte LSeg record while building an animation group's segment array. */
-void animSegElementNoopInit(void) {}
+/* No-op per-element constructor invoked by constructNewArray for each 0x38-byte animation segment record. */ void animSegElementNoopInit(void) {}
 
 /* Release a resource object: decrement its refcount, and on last reference destroy child records/groups and free owned allocations. */ void releaseAnimViewerResource(void *arg0) {
     struct Record {
