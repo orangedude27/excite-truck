@@ -159,7 +159,7 @@ public:
 void fn_80171D20(int userData) { resetTriggerFiredFlags(userData - 4); }
 
 /* Callback wrapper: forward to loadTechDemoActZones with the pointer backed up to its enclosing structure (userData - 4). */
-void loadTechDemoActZonesCallback(int userData) { loadTechDemoActZones(userData - 4); }
+/* Callback wrapper: forward to loadTechDemoActZones with the pointer backed up to its enclosing structure (userData - 4). */ void loadTechDemoActZonesCallback(int userData) { loadTechDemoActZones(userData - 4); }
 
 /* Callback wrapper (like callEmptyHandlerCallback above): hand the callback's userData to
  * fn_80171CE0 backed up to its enclosing structure (userData - 4).  Like
