@@ -52,9 +52,7 @@ void DisposeCallbackManagerDeleteThunk(void* subobject) {
     DisposeCallbackManager_deletingDestructor((char*)subobject - 0x34);
 }
 
-/* C++ this-adjusting thunk: the pointer received is a base subobject at +0x18
-   inside the derived object, so adjust back to the object start and tail-call
-   the real method refreshSelectedContest. */
+/* C++ this-adjusting thunk: the received pointer is a base subobject 0x18 bytes into the derived object, so shift back to the object start and tail-call refreshSelectedContest. */
 void refreshSelectedContestThunk(void* subobject) {
     refreshSelectedContest((char*)subobject - 0x18);
 }
