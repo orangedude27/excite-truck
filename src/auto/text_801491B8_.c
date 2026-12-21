@@ -5504,7 +5504,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
 #pragma cplusplus off
 
 /* Empty stub. */
-void emptyVirtualHandlerStub(void) {
+/* Empty virtual method stub; reached only through the adjustor thunk that subtracts 0xC from this (base sub-object at +0xC). */ void emptyVirtualHandlerStub(void) {
 
 }
 
