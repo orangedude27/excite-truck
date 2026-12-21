@@ -639,7 +639,7 @@ extern "C" s32 soundArchiveReadWaveSoundInfo(void *archive);
 extern "C" s32 ReadPlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive10PlayerInfo(void *, u32, void *);
 
 M2C_UNK ReadSoundArchivePlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFPQ46nw4hbm3snd12SoundArchive22SoundArchivePlayerInfo(s32);
-extern "C" s32 fn_800F2814(void *archive);
+extern "C" s32 soundArchiveGetPlayerInfo(void *archive);
 
 
 extern "C" s32 ReadBankInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8BankInfo(void *, u32, void *);
@@ -1209,7 +1209,7 @@ extern "C" const char lbl_80325B70[];
 
 extern "C" u32 CreateImpl__Q46nw4hbm3snd6detail8PoolImplFPvUlUl(void*, void*, u32, u32);
 extern "C" u32 initMmlSeqTrackAllocator(void*, void*, u32);
-extern "C" s32 fn_800F2814(void*);
+extern "C" s32 soundArchiveGetPlayerInfo(void*);
 extern "C" s32 SetupSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePPvPv(void*, void*, void**, void*);
 extern "C" const char lbl_80325AA4[];
 extern "C" const char lbl_80325A78[];
