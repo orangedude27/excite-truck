@@ -182,10 +182,9 @@ extern "C" void fn_802B1E28(void)
 
 #pragma cplusplus reset
 #pragma pop
-/* No-op destructor callback passed to constructNewArray for the memory pool's data
-   array in fn_802B1E28: each 0x500-byte data block needs no teardown. */
-void releaseMaterialDataBlock(void) {
-}
+/* No-op destructor passed to constructNewArray for the data-block array built by the
+ * material pool init (fn_802B1E28): data blocks need no teardown. */
+void releaseMaterialDataBlock(void) {}
 
 /* Deleting destructor for a material node-pool element: zeroes the node's three
  * 32-bit fields (owned array, count, capacity) and, when shouldDelete > 0, also
