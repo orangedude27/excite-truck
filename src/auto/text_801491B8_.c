@@ -992,13 +992,13 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
 }
 
 // Trivial callback stub; always returns 0 (false).
-s32 fn_8014ACBC(void) { return 0; }
+s32 alwaysFalseInterfaceStubFirst(void) { return 0; }
 
 // Trivial callback stub; always returns 0 (false).
 /* Interface callback stub: always answers 0 (false) — second of the five trivial stubs before isRacerStillRacing. */ s32 alwaysFalseInterfaceStub(void) { return 0; }
 
 /* Does nothing: the third of the five trivial callbacks laid out back to back at
- * fn_8014ACBC .. fn_8014ACD4 (two that answer 0, then three empty ones), just
+ * alwaysFalseInterfaceStubFirst .. fn_8014ACD4 (two that answer 0, then three empty ones), just
  * before isRacerStillRacing, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code calls it by name, so it only ever runs through the
  * pointer table its entry sits in. */
@@ -1006,7 +1006,7 @@ void fn_8014ACCC(void) {
 
 }
 
-/* Does nothing: one of the trivial callbacks in the run fn_8014ACBC ..
+/* Does nothing: one of the trivial callbacks in the run alwaysFalseInterfaceStubFirst ..
  * fn_8014ACD4 (two that answer 0 and three empty ones) that sits just before
  * isRacerStillRacing, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code names it, so it runs only through the pointer
@@ -1016,7 +1016,7 @@ void fn_8014ACD0(void) {
 }
 
 /* Does nothing: the last of the five trivial callbacks laid out back to back at
- * fn_8014ACBC .. fn_8014ACD4 (two that answer 0, then three empty ones). It sits
+ * alwaysFalseInterfaceStubFirst .. fn_8014ACD4 (two that answer 0, then three empty ones). It sits
  * directly before isRacerStillRacing, slot 8 of this file's big interface table
  * betamasterVTable, but is not itself an entry of that table; nothing calls it by
  * name, so it only ever runs through whichever pointer table holds it. */
