@@ -2086,13 +2086,13 @@ extern "C" void sdNotifyRegisteredDevice(void *arg0, s32 arg1) {
     u16 index;
 
     for (index = 0; index < 0x1A; index++) {
+        s32 flags;
+        s32 *dev;
         u8 *entry = (u8 *)resourceManagerState + index * 0x28;
-        s32 flags = *(s32 *)(entry + 0x61C);
-        s32 *dev = (s32 *)(entry + 0x61C);
-        s32 temp;
+        dev = (s32 *)(entry + 0x61C);
+        flags = *dev;
 
-        temp = flags & 1;
-        if (temp != 0 && *(void **)(entry + 0x620) == arg0) {
+        if ((flags & 1) != 0 && *(void **)(entry + 0x620) == arg0) {
             *dev = flags | 2;
             if (arg1 == 0 && *(void (**)(void *))(entry + 0x640) != 0) {
                 (*(void (**)(void *))(entry + 0x640))(dev);
