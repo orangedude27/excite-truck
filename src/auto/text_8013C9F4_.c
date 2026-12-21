@@ -50,8 +50,9 @@ s32 alwaysReturnOne(void) {
     return 1;
 }
 
-/* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
-/* Base-class default for slot +0x1C of the sub-task manager interface (CSubtaskTmgrVtable); reports zero. Overridden by fn_80165908 in the "chalsubtaskmgr" vtable. */ s32 subtaskManagerSlot1CStub(void) {
+/* Base-class default for slot +0x1C of the sub-task manager interface (CSubtaskTmgrVtable):
+ * reports zero; the "chalsubtaskmgr" vtable overrides it with fn_80165908, which also returns 0. */
+s32 subtaskManagerSlot1CStub(void) {
     return 0;
 }
 
