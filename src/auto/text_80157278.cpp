@@ -3629,7 +3629,7 @@ extern "C" void resetBonusTrackerRecords(Unk801577F0* tracker) {
 
 /* Empty hook in the record-player module, kept as a standalone entry point
  * (likely an unimplemented virtual slot); the shipped game leaves it a no-op. */
-extern "C" void fn_8015CD0C(void) {
+extern "C" void recordPlayerNoopHook(void) {
 
 }
 
