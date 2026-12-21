@@ -31,7 +31,7 @@ extern void fn_80128668(void *); /* free(): release an allocation back to the he
 /* No-op reset hook of the betamaster manager: resetBetaMaster calls it first with the manager object; create/destroy counterparts are noopBetamasterSetupHook and betamasterNoopTeardown. */ void noopBetamasterResetHook(void) {}
 
 /* Empty stub. */
-void noopSingleRecordFinishHook(void) {}
+/* No-op hook called by the race-finish update right after getRegisteredObject(car) when getRecordEntryCount() == 1; this build has nothing to do here. */ void noopSingleRecordFinishHook(void) {}
 
 /* Empty stub. */
 void fn_80167844(void) {}
