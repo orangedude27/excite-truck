@@ -3,12 +3,14 @@
 
 extern char lbl_8055FA98[4];
 extern void fn_8000D838(void *queue);
+#define registerRecordForShutdown fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
 void registerStaticDtorRecord8055FA98(void) {
 #define sStaticDtorRecord lbl_8055FA98
     /* .ctors thunk: chain this unit's static-destructor record (tag 0x31) onto the global list headed by gStaticDtorListHead. */
-    fn_8000D838(sStaticDtorRecord);
+    registerRecordForShutdown(sStaticDtorRecord);
 #undef sStaticDtorRecord
 }
+#undef registerRecordForShutdown
 
 #pragma force_active on
 __declspec(section ".ctors") void (* const _ctor_fn_802BC32C_0)(void) = registerStaticDtorRecord8055FA98;
