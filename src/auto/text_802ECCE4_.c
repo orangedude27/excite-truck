@@ -207,7 +207,7 @@ void movieDestroy(void *movie) {
 extern void drawBinkMovieFrame(void *);
 /* Tail-calls the movie video setup/draw routine drawBinkMovieFrame with the movie object
  * openBinkMovie opened for `record` (the handle stored at record+0x40). */
-void drawMovieFrame(MoviePlayInfo *record) {
+/* Draw one frame of the movie this record plays: tail-call drawBinkMovieFrame with the Bink movie object openBinkMovie opened for it (+0x40). */ void drawMovieFrame(MoviePlayInfo *record) {
     drawBinkMovieFrame(record->handle);
 }
 
