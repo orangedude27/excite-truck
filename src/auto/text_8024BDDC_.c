@@ -48,8 +48,8 @@ extern void DisposeCallbackManager_deletingDestructor(void*);
 /* C++ this-adjusting destructor thunk: the pointer received is a base subobject
    at +0x34 inside a DisposeCallbackManager, so adjust back to the object start
    and tail-call the real destructor. */
-void DisposeCallbackManagerDeleteThunk(void* subobject) {
-    DisposeCallbackManager_deletingDestructor((char*)subobject - 0x34);
+/* C++ this-adjusting destructor thunk: adjusts the +0x34 base subobject back to the DisposeCallbackManager start and tail-calls its deleting destructor. */ void DisposeCallbackManagerDeleteThunk(void* baseSubobject) {
+    DisposeCallbackManager_deletingDestructor((char*)baseSubobject - 0x34);
 }
 
 /* C++ this-adjusting thunk: the received pointer is a base subobject 0x18 bytes into the derived object, so shift back to the object start and tail-call refreshSelectedContest. */
