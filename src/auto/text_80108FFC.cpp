@@ -935,7 +935,7 @@ extern "C" u8 GetCellHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv_8010A130(void* 
 // Trivial virtual getter in the nw4hbm font code: installed at slot +0x2C of
 // the nw4hbm::ut::ResFont vtable (lbl_803290E8), between the GetCellHeight and
 // GetTextureFormat entries; always returns the constant 2.
-extern "C" u8 resFontGetConstantTwo(void) {
+/* ResFont vtable getter (slot +0x2C, between GetCellHeight and GetTextureFormat): always returns 2. */ extern "C" u8 resFontGetConstantTwo(void) {
     return 2;
 }
 
