@@ -140,7 +140,7 @@ s32 resourceExists(const char *name) {
 
 /* No-op menu action handler: the UI-command dispatch in isSecondaryEventListValid calls this
  * for one of its commands, which does nothing in this build. */
-void fn_80278A24(void) {
+void noopUiCommandHandler(void) {
 }
 
 #pragma cplusplus on

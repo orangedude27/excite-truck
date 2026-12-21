@@ -63,7 +63,7 @@ extern s32 openAudioOptionsMenu(void);
 extern s32 getInputNibble(void);
 extern s32 fn_8023D4B8(void);
 extern s32 runSettingsAdjustMenu(void);
-extern s32 fn_80278A24(void);
+extern s32 noopUiCommandHandler(void);
 extern s32 fn_802449A0(void);
 extern s32 fn_8024C070(void);
 extern s32 noopMenuSelectionHandler(void);
@@ -183,7 +183,7 @@ void fn_80239AC0(void)
             runSettingsAdjustMenu();
             break;
         case 18:
-            fn_80278A24();
+            noopUiCommandHandler();
             break;
         case 11:
             fn_802449A0();
