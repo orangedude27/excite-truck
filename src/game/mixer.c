@@ -538,7 +538,7 @@ void SoundCreateNullSource(void) {
 }
 
 /* Trivial mixer helper: always reports 1 (boolean true / success). */
-int fn_80209308(void) { return 1; }
+int alwaysTrueMixerDeviceStub(void) { return 1; }
 
 extern int KERNEL_GetTimeMs(void);
 /* Shared layout of the sound-timer objects manipulated by the helpers below. */
