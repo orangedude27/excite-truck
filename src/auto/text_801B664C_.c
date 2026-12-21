@@ -25,7 +25,7 @@ void noopRacerRebindHook(int racerObject) {
 void noopChildNotifiedHook(void) {}
 
 /* No operation. */
-void noopHybridOffsetQueryHook(void) {}
+/* No-op hook at the end of queryHybridOffset's child offset query. */ void noopHybridOffsetQueryHook(void) {}
 
 /* No operation. */
 void noopStub801B6664(void) {}
