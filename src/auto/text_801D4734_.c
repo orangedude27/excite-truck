@@ -259,8 +259,8 @@ void fn_801D48FC(int sequence) {
     isActionSequencePlaying(sequence);
 }
 
-/* Passes the action-sequence handle through to isActionSequenceReady, which switches the
- * registered sequence's state to READY (1). */
+/* Passes the action-sequence handle through to isActionSequenceReady, which checks whether the
+ * registered sequence is in the READY (1) state. */
 void fn_801D4900(int sequence) {
     isActionSequenceReady(sequence);
 }
