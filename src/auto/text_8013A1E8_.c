@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-void fn_8013A1E8(void) {
+void aiCarSetupNoopHook(void) {
 
 }
 

@@ -110,7 +110,7 @@ extern void createProxer(s32);
 extern void fn_80139044(void);
 extern void fn_8013BAE4(s32);
 extern void fn_801663C8(s32, void*, void*);
-extern void fn_8013A1E8(void);
+extern void aiCarSetupNoopHook(void);
 extern void fn_8015F554(void);
 extern void initGradeSchedule(void);
 #pragma push
@@ -181,7 +181,7 @@ void fn_8013477C(void *arg0) {
         i++;
     }
 #pragma scheduling on
-    fn_8013A1E8();
+    aiCarSetupNoopHook();
     fn_8015F554();
     initGradeSchedule();
 }

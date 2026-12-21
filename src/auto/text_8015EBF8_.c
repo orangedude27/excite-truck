@@ -549,7 +549,7 @@ void fn_8015F3FC(void *arg0)
 }
 #pragma pop
 void fn_8015F554(void) {
-    /* Reserved no-op hook called during AI car setup (fn_8013477C), after fn_8013A1E8 and before initGradeSchedule. */
+    /* Reserved no-op hook called during AI car setup (fn_8013477C), after aiCarSetupNoopHook and before initGradeSchedule. */
 }
 
 /* Releases the car-parameter globals at AI shutdown: the sorted index and the entry registry. */ void releaseObstacleParamData(void) {
@@ -1146,8 +1146,10 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   dist = fn_80160588(arg2_, desc4, (char *) arg2_ + 0x10) - *(float *) (src + 0xC);
   if (dist > lbl_805617D4 && dist < arg4_)
   {
+    float temp;
     pos = vec2CrossZ(arg2_, desc4, (char *) arg2_ + 0x10);
-    h = *(float *) (src + 0xC);
+    temp = *(float *) (src + 0xC);
+    h = temp;
     low = -lbl_80561800 * lbl_805617DC;
     if (pos + h > low)
     {
