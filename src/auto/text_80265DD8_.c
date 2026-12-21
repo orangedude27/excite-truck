@@ -1053,7 +1053,7 @@ void Camera_ResetSlots(void) {
         cam->unk19C = zero;
         cam->target14C = -1;
         cam->target150 = -1;
-        if (fn_801796B4() == 0) {
+        if (getGlobalModeFlagPrevFrame() == 0) {
             matrix[0] = one;
             matrix[1] = zero;
             matrix[2] = zero;

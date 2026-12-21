@@ -1646,7 +1646,7 @@ void* getRecordPlayerCount(void) {
 }
 
 extern char gGlobalModeFlagPrevFrame;
-char fn_801796B4(void) {
+char getGlobalModeFlagPrevFrame(void) {
     /* Return the cached global mode flag byte (a per-frame snapshot of gGlobalModeFlag) used to switch controller update mode. */
     return gGlobalModeFlagPrevFrame;
 }
@@ -1662,7 +1662,7 @@ char fn_801796B4(void) {
 
 extern char menuHoldsGamePrevFrame;
 /* Return the previous frame's snapshot of the menu-holds-game flag. */ char getMenuHoldsGamePrevFrame(void) {
-    /* Return the second cached global mode flag byte (a per-frame snapshot of menuHoldsGameFlag), paired with fn_801796B4. */
+    /* Return the second cached global mode flag byte (a per-frame snapshot of menuHoldsGameFlag), paired with getGlobalModeFlagPrevFrame. */
     return menuHoldsGamePrevFrame;
 }
 

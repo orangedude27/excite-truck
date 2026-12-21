@@ -2605,7 +2605,7 @@ void easeAIDriverBlendValue(void *driver) {
     *(float *)((char *)driver + 0x254) = capped;
 }
 
-extern int fn_801796B4(void);
+extern int getGlobalModeFlagPrevFrame(void);
 extern int fn_80134A44(int);
 #pragma push
 #pragma use_lmw_stmw off
@@ -2628,7 +2628,7 @@ extern "C" void fn_8019684C(void) {
     Controller **iter;
     active.count = 0;
     inactive.count = 0;
-    mode = fn_801796B4();
+    mode = getGlobalModeFlagPrevFrame();
     for (i = 0; i < 8; i++) {
         AIDriver *obj = ((AIDriver **)gAIDriverTable)[i];
         if (obj && fn_80134A44(i) && obj->enabled) {

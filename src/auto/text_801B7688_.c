@@ -12,7 +12,7 @@ void setupGroundCameraFrame(int, float *, float *);
 extern void *getRaceStateBlock(void);
 extern int getActivePhysicsCommandFlags(void);
 extern int getActivePhysicsMode(void);
-extern int fn_801796B4(void);
+extern int getGlobalModeFlagPrevFrame(void);
 /* Determine a control/result state for a physics command request.
  * Returns 1 by default, 2 when the command flags bit 0x100 is clear, and can
  * return 0, 3, or 4 depending on the active command mode, command flags, and
@@ -46,7 +46,7 @@ extern int fn_801796B4(void);
         mode = 2;
     }
 
-    if (fn_801796B4() != 0 && (unsigned)(startType - 0x50) <= 1) mode = 0;
+    if (getGlobalModeFlagPrevFrame() != 0 && (unsigned)(startType - 0x50) <= 1) mode = 0;
     return mode;
 }
 
@@ -475,7 +475,7 @@ extern int Abend_Panic(char *, ...);
      * the matching placement routine (panicking on an unrecognised mode). */
     int mode;
     memset(placement, 0, 80);
-    if (fn_801796B4() == 0) {
+    if (getGlobalModeFlagPrevFrame() == 0) {
         if (amasterQueryPlacement(placement, slot, startType) != 0)
             return;
     }
