@@ -919,7 +919,7 @@ void destroyCarSnapshotPool(void) {
 
 /* No-op subsystem initializer: called last in the global init sequence
  * (startupGameSubsystems); this build leaves it empty. */
-void emptySubsystemInitStub(void) {}
+/* Empty no-op step; last call in startupGameSubsystems' init sequence (this build leaves it empty). */ void emptySubsystemInitStub(void) {}
 
 #pragma push
 #pragma scheduling off
