@@ -4096,8 +4096,9 @@ extern "C" void tickGroupChildren(void*);
     }
 }
 
-/* Store a 32-bit value into the field at offset 0x1C of the given object (no child broadcast). */
-extern "C" void setShapeAttribute(void *object, s32 value) { *(s32 *)((u8 *)object + 0x1C) = value; }
+/* Leaf-shape attribute setter (vtable slot 0x44): stores the value at shape+0x1C and stops there,
+   since a leaf has no children to propagate it to. */
+extern "C" void setShapeAttribute(void *shape, s32 value) { *(s32 *)((u8 *)shape + 0x1C) = value; }
 
 extern "C" void setGroupTypeAndBroadcast(void *group, s32 type) {
     /* Set a shape group's type/subtype field (+0x20) and push it to every child:
