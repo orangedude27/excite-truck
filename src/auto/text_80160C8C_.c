@@ -3248,9 +3248,9 @@ extern "C" s32 setupCameraAtPlace(void *manager, void *camera, s32 placeIndex)
 #pragma cplusplus off
 #pragma opt_common_subs reset
 extern f32 lbl_80561870;
-extern f32 fn_80164CD4(void);
+extern f32 getFiveConstant(void);
 /* Returns the fixed constant 5.0f held in the read-only global lbl_80561870. */
-f32 fn_80164CD4(void) {
+f32 getFiveConstant(void) {
     return lbl_80561870;
 }
 
