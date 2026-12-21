@@ -180,9 +180,12 @@ void fn_801BD808(void) {
     ((void (*)(int, void *))fn_801BDA74)(idx, tmp.buf);
 }
 #pragma pop
-/* Tail-call wrapper that forwards to fn_80279D40. */
-void initVehicleParamsDefaults(void) {
-    fn_80279D40();
+/* Alias of fn_80279D40: fill the 0x138-byte vehicle parameter block `params`
+ * with its default values.  MWCC tail-calls the shared filler, so the block
+ * pointer is handed straight over in r3 (the filler's second argument is
+ * unused). */
+void initVehicleParamsDefaults(void *params) {
+    fn_80279D40(params);
 }
 
 extern const float lbl_80562840, lbl_80562858, lbl_8056285C, lbl_80562860, lbl_80562864, lbl_80562868, lbl_8056286C, lbl_80562870, lbl_80562874, lbl_80562878, lbl_8056287C, lbl_80562880, lbl_80562884, lbl_80562888, lbl_8056288C, lbl_80562890, lbl_80562894, lbl_80562898, lbl_8056289C, lbl_805628A0;
