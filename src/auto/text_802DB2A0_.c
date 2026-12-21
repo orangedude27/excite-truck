@@ -12,7 +12,7 @@ void fn_802DB2A0(void) {}
 void fn_802DB2A4(void) {}
 
 /* Reserve a starting cursor for a run of slotCount list slots; 0 tells the caller to skip the run. */
-s32 reserveListSlotRunCursor(s32 slotCount) {
+/* Stub: reserves the start cursor for a run of slotCount list slots; always returns 0 here. */ s32 reserveListSlotRunCursor(s32 slotCount) {
     return 0;
 }
 
