@@ -4634,7 +4634,7 @@ extern "C" void releaseZoneMasterResources(void *zone) {
 
 /* Empty no-op callback stub of the zone system: virtual slot +0x14 of the
  * ZoneMaster vtable lbl_8032CAF0, first in the run of empty slots
- * zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/fn_80144300.  Calling it does nothing;
+ * zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/zoneMasterSlot48Noop.  Calling it does nothing;
  * it compiles to a bare 'blr'. */
 /* Empty no-op callback at virtual slot +0x14 of the ZoneMaster vtable (lbl_8032CAF0), first of a run of empty slots; compiles to a bare blr. */ extern "C" void zoneMasterSlot14Noop(void) {
 
@@ -4672,23 +4672,23 @@ extern "C" s32 alwaysReturnFalse(void) {
 }
 
 /* No-op virtual callback stub of the zone system: an empty slot (between
- * zoneMasterSlot18Noop and fn_80144300) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing. */
+ * zoneMasterSlot18Noop and zoneMasterSlot48Noop) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing. */
 /* No-op virtual callback at slot +0x40 of the ZoneMaster vtable lbl_8032CAF0; does nothing. */ extern "C" void zoneMasterSlot40Noop(void) {
 }
 
-/* No-op virtual callback stub of the zone system: one of the empty slots (zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/fn_80144300) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing, compiles to a bare 'blr'. */
-extern "C" void fn_80144300(void) {
+/* No-op virtual callback stub of the zone system: one of the empty slots (zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/zoneMasterSlot48Noop) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing, compiles to a bare 'blr'. */
+extern "C" void zoneMasterSlot48Noop(void) {
 }
 
 /* Empty no-op callback stub of the zone system: one of the run of empty
- * virtual slots here (zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/fn_80144300/
+ * virtual slots here (zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/zoneMasterSlot48Noop/
  * fn_80144304 ...), several of them referenced by the ZoneMaster vtable
  * lbl_8032CAF0.  Calling it does nothing; it compiles to a bare 'blr'. */
 extern "C" void fn_80144308(void) {
 }
 
 /* No-op virtual stub: an empty callback slot of the ZoneMaster vtable group
- * (lbl_8032CAF0), whose other stubs are zoneMasterSlot14Noop..fn_80144300.  Calling it
+ * (lbl_8032CAF0), whose other stubs are zoneMasterSlot14Noop..zoneMasterSlot48Noop.  Calling it
  * does nothing. */
 extern "C" void fn_80144304(void) {
 }
