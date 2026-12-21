@@ -1,6 +1,6 @@
 // musprerace — pre-race music (mus_prerace.sng, goalline.sfx).
 // Recovered TU window 0x8020C140..0x8020CA28+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_8020CA28 (+ .ctors slot 0x802ED398) remains in
+// Static-init thunk registerStaticDtorRecord55EE30 (+ .ctors slot 0x802ED398) remains in
 // auto/text_8020CA28_.c pending a promotion pass.
 #include <types.h>
 #pragma paired_single off
