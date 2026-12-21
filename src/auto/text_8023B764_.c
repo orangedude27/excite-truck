@@ -491,7 +491,7 @@ void fn_8023C20C(void) {}
 }
 
 /* Intentionally empty placeholder callback: does nothing and returns immediately. */
-void fn_8023C268(void) {}
+void noopEventCallbackSlot(void) {}
 #pragma cplusplus on
 extern "C" s32 getRaceEventDisplayName(s32);
 extern "C" s32 setPlayerDriverSlot(s32, s32);
