@@ -1132,7 +1132,7 @@ extern double lbl_80562B78;
 #pragma paired_single off
 #pragma opt_common_subs on
 #pragma scheduling invalid_target
-int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
+int collectGroundLayersAboveHeight(int unused, int *out, int max, float x, float z, float thr)
 {
   int mapX;
   int mapZ;

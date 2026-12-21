@@ -2465,7 +2465,7 @@ extern "C" void resetCarThrowBonusTracker(Unk801577F0* tracker) {
 }
 extern "C" s32 fn_801D48FC(s32);
 extern "C" s32 fn_801D4908(s32, void*, s32);
-extern "C" s32 fn_801DDA84(void*, void*, s32, f32, f32, f32);
+extern "C" s32 collectGroundLayersAboveHeight(void*, void*, s32, f32, f32, f32);
 extern "C" f32 getGroundHeight(void*, f32, f32);
 extern "C" void invalidateIndex(void*);
 extern "C" void spinSlotDriverAlias(s32);
@@ -2514,7 +2514,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
                             f32 dist = getGroundHeight(query, *(f32*)(car+0x60), *(f32*)(car+0x68));
                             if (dist > minimum && *(f32*)(car+0x11c) - dist > margin) {
                                 invalidateIndex(query);
-                                s32 n = fn_801DDA84(query, points, 10, *(f32*)(car+0x60), *(f32*)(car+0x68), lbl_805617BC);
+                                s32 n = collectGroundLayersAboveHeight(query, points, 10, *(f32*)(car+0x60), *(f32*)(car+0x68), lbl_805617BC);
                                 if (fn_801D4908(owner, points, n)) {
                                     *(s32*)(slot+0x270) = 4;
                                     *(f32*)(slot+0x27c) = full;
