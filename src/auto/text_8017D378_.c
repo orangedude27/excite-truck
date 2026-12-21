@@ -490,7 +490,7 @@ done:
     extern void fn_80144DC8(void *);                /* no-op */
     extern void setIdentityTransform(void *);                /* identity transform, all 12 floats */
     extern void expandVec2ToVec3(void *, void *);        /* (x, const, z) from an (x, z) pair */
-    extern float fn_8017E380();                     /* the height the body floats at */
+    extern float getBodyFloatHeight();                     /* the height the body floats at */
     extern void *field3CAddr(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
     extern void GXInitLightAttnA_80144B44(float *, float, float, float); /* writes three floats */
     extern void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float); /* move the body to a transform */
@@ -543,7 +543,7 @@ done:
                 fn_80144DC8(xf.rotation);
                 setIdentityTransform(xf.rotation);
                 expandVec2ToVec3(xf.translation, &spot); /* upright, on that spot */
-                lift = fn_8017E380(arg0);
+                lift = getBodyFloatHeight(arg0);
                 getRegisteredObject(body->targetId);
                 targetY = *(float *)((char *)field3CAddr() + 0x28); /* the target's height */
                 xf.translation[1] = targetY + lift;
@@ -699,7 +699,7 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
 #pragma pop
 /* Returns the constant 60.0f in lbl_80561C2C, the fixed height a body floats
  * above its target (added to the target's height in stepBallBody). */
-float fn_8017E380(void) { extern float lbl_80561C2C; return lbl_80561C2C; }
+float getBodyFloatHeight(void) { extern float lbl_80561C2C; return lbl_80561C2C; }
 
 /* Initialize a 3x4 transform matrix (12 floats) to the identity: 1.0f on the
  * diagonal, 0.0f everywhere else (lbl_80561BE0=0.0f, floatOnePointZero=1.0f). */
