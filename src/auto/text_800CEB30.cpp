@@ -3440,7 +3440,7 @@ extern void fn_800C6CE8(void *arg0);
 
 /* No-op virtual method: an empty slot in the homebutton::HomeButtonEventHandler
  * vtable (lbl_8031E700 at +0x38), one of several empty stubs that do nothing. */
-void homeButtonEventHandlerEmptySlot38(void) {
+/* No-op virtual method: empty slot +0x38 of the homebutton::HomeButtonEventHandler vtable (lbl_8031E700); calling it does nothing. */ void homeButtonEventHandlerEmptySlot38(void) {
 
 }
 
