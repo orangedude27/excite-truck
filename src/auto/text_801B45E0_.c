@@ -596,10 +596,9 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
 #pragma pop
 
 char isReplayMode(void) {
-    /* Returns the replay-state flag byte gReplayModeFlag (grouped with the replay
-     * packet queue globals and cleared by the replay reset resetReplayState).
-     * Callers test it as a boolean mode flag to gate driving effects and to
-     * bypass the track-order remap. */
+    /* Replay-state flag byte gReplayModeFlag (kept with the replay packet queue
+     * globals and cleared by resetReplayState); callers test it as a boolean mode
+     * flag to gate driving effects and bypass the track-order remap. */
     return gReplayModeFlag;
 }
 
