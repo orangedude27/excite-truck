@@ -440,7 +440,7 @@ int getEffectField10(void *effect) {
 }
 
 /* Return the int field at offset 0x14 of the nw4r::ef effect object. */
-int fn_8027D904(void *effect) {
+int getEffectField14(void *effect) {
     return ((int *)effect)[5];
 }
 
