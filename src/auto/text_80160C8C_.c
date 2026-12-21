@@ -1646,7 +1646,7 @@ extern "C" void fn_801625E0(const void *arg0) {
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
-    extern void fn_802A95AC(s32);
+    extern void setZoneLiteForceSlot(s32);
     s32 i;
     s32 offset;
     float resetValue;
@@ -1696,7 +1696,7 @@ extern "C" void fn_801625E0(const void *arg0) {
             *(u8 *)(obj + 0x3C) = 1;
             if (*(s32 *)(obj + 0x34) != 0) {
                 ((void (*)(void *, void *))fn_802A95A8)(obj + 0x24, obj + 0x2C);
-                fn_802A95AC(1);
+                setZoneLiteForceSlot(1);
             }
             offset2 += 0x48;
             i2++;
@@ -1885,7 +1885,7 @@ extern "C" s32 drawContinueText(void *hud) {
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
-    extern void fn_802A95AC(s32);
+    extern void setZoneLiteForceSlot(s32);
     s32 index;
     u32 pointIndex;
     char *self;
@@ -1938,7 +1938,7 @@ extern "C" s32 drawContinueText(void *hud) {
         *(u8 *)(gate + 0x3C) = 1;
         if (*(s32 *)(gate + 0x34) != 0) {
             ((void (*)(void *, void *))fn_802A95A8)(gate + 0x24, gate + 0x2C);
-            fn_802A95AC(1);
+            setZoneLiteForceSlot(1);
         }
         gateOffset += 0x48;
         index++;
@@ -2349,7 +2349,7 @@ extern "C" void fn_801636E0(void *arg0) {
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
-    extern void fn_802A95AC(s32);
+    extern void setZoneLiteForceSlot(s32);
     extern s32 RingChallengeMaster_SelectSet(s32, s32, s32);
     s32 i;
     u32 j;
@@ -2397,7 +2397,7 @@ extern "C" void fn_801636E0(void *arg0) {
         *(u8 *)(obj2 + 0x3C) = 1;
         if (*(s32 *)(obj2 + 0x34) != 0) {
             ((void (*)(void *, void *))fn_802A95A8)(obj2 + 0x24, obj2 + 0x2C);
-            fn_802A95AC(1);
+            setZoneLiteForceSlot(1);
         }
         secondOffset += 0x48;
         i++;
