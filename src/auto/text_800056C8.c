@@ -376,7 +376,7 @@ void fn_80005B68(void) {
 void noopFrameEndHook(void) { return; }
 #pragma pop
 
-void fn_80005B70(void) {
+void noopSceneHook(void) {
     /* Empty no-op stub: one of a run of default callback slots that do nothing. */
 }
 
@@ -1593,7 +1593,7 @@ void runSceneUpdate(void) {
 
 done:
     noopFrameEndHook();
-    ((void (*)(s32))fn_80005B70)(0);
+    ((void (*)(s32))noopSceneHook)(0);
     reservedNoOp0();
     reservedNoOp1();
     if (getControlScheme() == 3) {
