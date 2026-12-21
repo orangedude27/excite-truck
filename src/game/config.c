@@ -123,7 +123,7 @@ char ConfigGetProgressiveMode(void) {
 }
 
 /** @brief Get the cached WPAD speaker volume, scaled to 0.0 .. 1.0. */
-f32 ConfigGetWpadSpeakerVolume(void) {
+/* Return the cached WPAD speaker volume (sConfigWpadSpeakerVolume), scaled to 0.0 .. 1.0. */ f32 ConfigGetWpadSpeakerVolume(void) {
     return sConfigWpadSpeakerVolume;
 }
 
