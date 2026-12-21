@@ -92,7 +92,7 @@ struct Loc_8025AA90 {
 
 #pragma push
 #pragma dont_inline on
-int fn_8025921C(void) { /* Achievement/menu predicate stub: always reports false, so callers take their default path. */ int isEnabled = 0; return isEnabled; }
+int isAchievementUnlockFeatureEnabled(void) { /* Achievement/menu predicate stub: always reports false, so callers take their default path. */ int isEnabled = 0; return isEnabled; }
 #pragma pop
 
 extern void *operatorNew(int, const char *);
@@ -101,7 +101,7 @@ extern int RegisterTextureByName(void *, int, float);
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern void setUiAnimeForceActiveFlag(void);
 extern void requestSpeakerRefreshSkip(void);
-extern int fn_8025921C(void);
+extern int isAchievementUnlockFeatureEnabled(void);
 extern void onAchievementScriptValue(int, float);
 extern char lbl_803450F8[];
 extern int lbl_80498E98[5];
@@ -172,7 +172,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(unsigned char *)(((char *)frame + 0x10A - 8)) = 0;
     *(int *)(((char *)frame + 0x10C - 8)) = 5;
 
-    if (fn_8025921C() != 0) {
+    if (isAchievementUnlockFeatureEnabled() != 0) {
         buttonA = operatorNew(0x78, (char *)lbl_80344DE0 + 0x114);
         if (buttonA) {
             int owner = *(int *)((char *)arg0 + 0x18);
@@ -1414,6 +1414,8 @@ extern void DrawList_restoreProjection(void *, int);
 #pragma processor 750
 #pragma dont_inline on
 void fn_8025AE18(void *arg0) {
+char *__repair_addr;
+
     char *obj = (char *)arg0;
     float matrix[9];
     float values[5];
@@ -1423,7 +1425,9 @@ void fn_8025AE18(void *arg0) {
     char *camera, *other;
     int a, b, index;
     float ratio, size, x, z, y, old, t;
-    if (*(int *)(obj + 0x50) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
+__repair_addr = (char *)(obj + 0x50);
+
+    if (*(int *)(__repair_addr) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
     copyNineWords(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
     other = (char *)getCurrentUIContext();
     x = *(float *)(other + 0x38);
@@ -1436,8 +1440,7 @@ void fn_8025AE18(void *arg0) {
         Abend_Log(lbl_80345218);
     } else {
         float temp;
-        float *vp = values;
-        t = lbl_80563B18 * vp[index - 1];
+        t = lbl_80563B18 * values[index - 1];
         size = t * lbl_80563B1C;
         ratio = size / sinSingle(lbl_80563B1C * lbl_8055F39C);
         temp = lbl_80563B20 + size;
@@ -2069,7 +2072,7 @@ int handleAchievementRowInput(void *self, int input) {
             }
             break;
         }
-        if (row->rank > 1 || fn_8025921C() != 0) {
+        if (row->rank > 1 || isAchievementUnlockFeatureEnabled() != 0) {
             if (IsLowAndFlagged_(row) == 0) {
                 row->soundId = 3;
                 row->soundPending = 1;
