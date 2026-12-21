@@ -3721,7 +3721,7 @@ extern "C" void SetColorElement__Q36nw4hbm3lyt4PaneFUlUc(void* self, u32 index, 
 /* Return 0xFF, the default/invalid sentinel used by nw4hbm::lyt panes (color-element indices are 0..0x10). */
 /* Return the 0xFF not-found sentinel used by nw4hbm::lyt pane color-element lookups (valid indices are 0..0x10). */ extern "C" s32 getNotFoundSentinel(void) { return 0xFF; }
 
-extern "C" void SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc(void) {
+/* Base nw4hbm::lyt::Pane::SetVtxColorElement(u32 idx, u8 element): vtable slot 0x38, a deliberate no-op that subclasses override (SetColorElement delegates indices 0..0xF here). */ extern "C" void SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc(void) {
     /* Base nw4hbm::lyt::Pane virtual color-element setter (vtable slot 12, the
      * target of SetColorElement()'s call for indices 0..0xF): the base class
      * stores nothing, so this override does nothing. Subclasses override it. */
