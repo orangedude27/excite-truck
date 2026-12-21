@@ -1154,7 +1154,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80219900(void *self, 
 /* Forward a widget message to the default message handler (baseWidgetOnMessage),
  * which always reports the message as unhandled. Kept out-of-line by the
  * surrounding #pragma dont_inline so the call is a tail call. */
-extern "C" s32 fn_80219958(void *widget, s32 message) {
+extern "C" s32 uiWidgetForwardMessageThunk(void *widget, s32 message) {
     return baseWidgetOnMessage(widget, message);
 }
 #pragma dont_inline reset
