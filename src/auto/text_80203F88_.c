@@ -118,7 +118,7 @@ void shutdownTerrainSolids(void) {
  * Unlike its neighbours stageSolBuildHookNoop/shutdownTerrainSolids/isObjectSetupActive, which the world setup
  * calls, nothing in the game calls this one or takes its address, so it is one of
  * the module's defaults that is linked in but never reached. */
-void noopSolBuilderDefaultEntry(void) {
+/* Empty, uncalled default entry of the terrain/solid SolBuilder module; never reached in this build. */ void noopSolBuilderDefaultEntry(void) {
 
 }
 
