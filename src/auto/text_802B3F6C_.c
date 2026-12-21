@@ -29,7 +29,7 @@ extern float lbl_80564C44;
 extern unsigned short lbl_80564C38, lbl_80564C3A, lbl_80564C3C, lbl_80564C3E;
 extern int randomIntInRange(int, int, int);
 extern void *constructNewArray(void (*)(void), int, int, int);
-extern void fn_802B4BD8(void);
+extern void skagCellNoopInit(void);
 extern float lbl_802FAAD0[];
 extern int gSkagList[];
 extern int fn_802B475C(void *);
@@ -282,7 +282,7 @@ extern "C" void fn_802B40F8(void)
         int maxCnt = (((h * 2) - h) / 10) + 1;
         int cnt = randomIntInRange(0, w, maxCnt);
         void *mem = operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
-        blk[0] = (int)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(mem, fn_802B4BD8, 0, 0x24, cnt);
+        blk[0] = (int)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(mem, skagCellNoopInit, 0, 0x24, cnt);
         blk[2] = cnt;
         blk[1] = 0;
         blk[3] = blk[0];
@@ -432,7 +432,7 @@ extern "C" int fn_802B475C(void* arg0) {
 }
 #pragma cplusplus reset
 #pragma pop
-extern void fn_802B4BD8(void);
+extern void skagCellNoopInit(void);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int randomIntInRange(int, int, int);
 extern void *operatorNewArray(int, void *);
@@ -481,7 +481,7 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   lane = temp;
   cnt = randomIntInRange(0, __repair_literal, lane);
   operatorNewArray(((cnt * 0x24) & 0xFFu) + 0x10, lbl_8055CE08);
-  ((int *) arg0)[0] = (int) constructNewArray(fn_802B4BD8, 0, 0x24, cnt);
+  ((int *) arg0)[0] = (int) constructNewArray(skagCellNoopInit, 0, 0x24, cnt);
   ((int *) arg0)[3] = ((int *) arg0)[0];
   ((int *) arg0)[1] = 0;
   f28 = ((float) (arg3 / 2)) * lbl_80564C30;
@@ -578,7 +578,7 @@ int getSkagCellAddress(int base, int x, int y) {
 
 /* No-op element constructor for the grid record arrays allocated with
  * constructNewArray (0x24-byte records); the records need no initialization. */
-void fn_802B4BD8(void) {}
+void skagCellNoopInit(void) {}
 
 extern int gSkagList[];
 extern void freeSkagTableBlock(void *);
