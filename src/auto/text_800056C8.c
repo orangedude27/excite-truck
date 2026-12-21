@@ -1454,11 +1454,8 @@ loop_test:
 }
 #pragma cplusplus off
 
-void noopHudOverlayTeardownCallback(void) {
-    /* No-op stub beside the HUD-overlay teardown/rebuild code (resetHudOverlays);
-     * a reserved callback slot with no work to do in this build. */
-    return;
-}
+// No-op stub beside the HUD-overlay teardown/rebuild code (resetHudOverlays).
+void noopHudOverlayTeardownCallback(void) { return; }
 
 /* No-op stub beside the HUD-overlay rebuild code (resetHudOverlays), immediately
  * after the companion stub noopHudOverlayTeardownCallback; a reserved callback slot with no work
