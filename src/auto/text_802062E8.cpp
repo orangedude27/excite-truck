@@ -234,8 +234,8 @@ extern "C" void notifyMixerOfResource(int resource) {
     ((MixerResourceCallback *)GetMixerDevice())->notifyResource(resource);
 }
 
-/* No-op virtual callback stub in the audio mixer's device callback group, next
- * to noopMixerDeviceCallbackStub/noopMixerDeviceCallbackStub2.  Calling it does nothing; compiles to a bare 'blr'. */
+/* No-op virtual callback in the audio mixer's device callback group;
+ * calling it does nothing; compiles to a bare 'blr'. */
 extern "C" void noopMixerDeviceCallbackStub3(void) {
 }
 
