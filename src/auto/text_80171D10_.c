@@ -153,7 +153,7 @@ public:
 /* Callback wrapper: forward to the game-left-empty handler fn_80171930 with the pointer backed up to its enclosing structure (userData - 4). */ void callEmptyHandlerCallback(int userData) { fn_80171930(userData - 4); }
 
 /* Callback wrapper: forward to firePendingTriggers with the pointer backed up to its enclosing structure (userData - 4). */
-void firePendingTriggersCallback(int userData) { firePendingTriggers(userData - 4); }
+/* Callback wrapper: forwards to firePendingTriggers with the pointer backed up to its enclosing structure (userDataPtr - 4). */ void firePendingTriggersCallback(int userDataPtr) { firePendingTriggers(userDataPtr - 4); }
 
 /* Callback wrapper: forward to resetTriggerFiredFlags with the pointer backed up to its enclosing structure (userData - 4). */
 void fn_80171D20(int userData) { resetTriggerFiredFlags(userData - 4); }
