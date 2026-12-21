@@ -3037,7 +3037,7 @@ extern "C" void widgetWrapperSlot2CStub(void) {
 
 }
 
-extern "C" void fn_80215BB8(void) {
+extern "C" void uiWidgetSlot50Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
