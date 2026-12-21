@@ -487,7 +487,7 @@ void fn_80177F40(void)
 extern char sMessagePool[];
 #pragma dont_inline off
 /* Constant getter in the game/mode code: always returns 0. */
-long alwaysZeroBoolStub(void) { return 0; }
+/* Constant-0 getter stub, the zero-returning counterpart of alwaysTrueBoolStub. */ long alwaysZeroBoolStub(void) { return 0; }
 
 #pragma scheduling invalid_target
 int isSpecialGameMode(int modeId) {
