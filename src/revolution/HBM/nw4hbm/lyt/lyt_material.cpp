@@ -268,6 +268,18 @@ extern "C" nw4hbm::lyt::TexSRT& __as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSR
     return *pDst;
 }
 
+/* IndirectStage::operator=: copy all four indirect-stage bytes. */
+extern "C" nw4hbm::lyt::IndirectStage& __as__Q36nw4hbm3lyt13IndirectStageFRCQ36nw4hbm3lyt13IndirectStage(
+        nw4hbm::lyt::IndirectStage* pDst, const nw4hbm::lyt::IndirectStage& src) {
+    IndirectStageBytes* dst = reinterpret_cast<IndirectStageBytes*>(pDst);
+    const IndirectStageBytes& s = *reinterpret_cast<const IndirectStageBytes*>(&src);
+    dst->texCoordGen = s.texCoordGen;
+    dst->texMap = s.texMap;
+    dst->scaleS = s.scaleS;
+    dst->scaleT = s.scaleT;
+    return *pDst;
+}
+
 template <>
 const res::TexMap* detail::ConvertOffsToPtr<res::TexMap>(const void* baseAddress, unsigned offset) {
     // Turn a byte offset inside a resource block into a typed pointer into that block.
