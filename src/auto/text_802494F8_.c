@@ -1457,7 +1457,7 @@ void updateWindowMenuSelection(void *menu) {
     initWindowMenuNameRecords(menu);
 }
 
-void initWindowMenuNameRecordsThunk(void) {
+/* Tail-call thunk forwarding to initWindowMenuNameRecords with the object pointer still in r3. */ void initWindowMenuNameRecordsThunk(void) {
     /* Tail-call the menu/UI name-record initializer, forwarding the object
        pointer still held in r3. */
     initWindowMenuNameRecords();
