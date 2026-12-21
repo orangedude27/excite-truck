@@ -959,7 +959,7 @@ extern s32 configField64Offset(s32);
 extern s32 getMatchEntryString(void *, s32);
 extern s32 getSoundMatchValue(void *, s32);
 extern s32 getSoundArchivePtr(s32);
-extern s32 fn_8024B8D4(s32);
+extern s32 configField98Offset(s32);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern void destroyDynoTexPool(void *, unsigned int);
 extern s32 lbl_802FA4FC[];
@@ -1064,7 +1064,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[101] = (s32)label;
     config.words[104] = zero;
     config.words[105] = zero;
-    config.words[108] = fn_8024B8D4((s32)work);
+    config.words[108] = configField98Offset((s32)work);
     config.words[107] = 2;
     config.words[106] = (s32)label;
     config.words[109] = zero;
@@ -1588,7 +1588,7 @@ done:
 }
 
 /* Return the address of the embedded field at offset 0x98 of base. */
-s32 fn_8024B8D4(s32 base) {
+s32 configField98Offset(s32 base) {
     return base + 0x98;
 }
 
