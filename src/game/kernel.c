@@ -569,13 +569,13 @@ void checkStackGuard(void) {
 
 /* Empty placeholder in the kernel startup sequence (KERNEL_Init): the paired
  * subsystem needs no initialization in this build. Its shutdown counterpart is
- * fn_802E2A58. */
-/* Empty init hook in KERNEL_Init; the paired subsystem needs no init in this build (shutdown counterpart fn_802E2A58). */ void kernelNoopInitHook(void) {}
+ * kernelNoopShutdownHook. */
+/* Empty init hook in KERNEL_Init; the paired subsystem needs no init in this build (shutdown counterpart kernelNoopShutdownHook). */ void kernelNoopInitHook(void) {}
 
 /* Empty placeholder in the kernel shutdown sequence (KERNEL_Shutdown): the paired
  * subsystem needs no teardown in this build. Its startup counterpart is
  * kernelNoopInitHook. */
-void fn_802E2A58(void) {}
+void kernelNoopShutdownHook(void) {}
 
 extern void OSInit(void);
 extern void LCEnable(void);
@@ -678,7 +678,7 @@ extern void resetSavedStatePointer(void);
 extern void StreamEnd(void);
 extern void ConfigShutdown(void);
 extern void shutdownHeapRings(void);
-extern void fn_802E2A58(void);
+extern void kernelNoopShutdownHook(void);
 extern void Abend_CloseLogFile(void);
 extern void axDspShutdownStub(void);
 extern void File_ShutdownSubsystem(void);
@@ -705,7 +705,7 @@ void KERNEL_Shutdown(void) {
     StreamEnd();
     ConfigShutdown();
     shutdownHeapRings();
-    fn_802E2A58();
+    kernelNoopShutdownHook();
     Abend_CloseLogFile();
     axDspShutdownStub();
     File_ShutdownSubsystem();
