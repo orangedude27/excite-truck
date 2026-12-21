@@ -14,7 +14,7 @@
 
 /* No-op subsystem init hook, called during the global startup sequence
  * (resetAllEffectSystems); does nothing in this build. */
-void noopTrackEffectsResetHook(void) {
+/* No-op reset hook called from resetAllEffectSystems between the truck-effects init hook and track-effects update; does nothing in this build. */ void noopTrackEffectsResetHook(void) {
 }
 
 /* No-op stub: subsystem hook called during the global teardown sequence; does nothing in this build. */
