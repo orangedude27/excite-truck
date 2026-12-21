@@ -396,14 +396,14 @@ void drawModPoolWaveModels(void) {
     extern int gSelectedModelIds[]; /* struct ModelIdList: ids, count at +0x80 */
     extern float getGameTimeSeconds(void);
     extern double mslFmod();
-    extern int fn_802C7A3C(float, float, float); /* tail call to queueBoneVec3 */
+    extern int queueBoneVec3Thunk(float, float, float); /* tail call to queueBoneVec3 */
     extern void MRModel_SubmitInstanceAt(int, float *, int, int);
     float timeValue;
     int *base, *entry;
     int waveRecord, index;
 
     timeValue = getGameTimeSeconds();
-    waveRecord = fn_802C7A3C(lbl_805630B0 - (float)mslFmod(timeValue, lbl_805630A8),
+    waveRecord = queueBoneVec3Thunk(lbl_805630B0 - (float)mslFmod(timeValue, lbl_805630A8),
                              lbl_805630A4, lbl_805630B4);
     transform[0] = lbl_805630B0;
     transform[1] = lbl_805630A4;
@@ -438,7 +438,7 @@ extern int gSelectedModelIds[];
 extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
 extern double lbl_805630A8;
 extern double mslFmod(double);
-extern int fn_802C7A3C(float, float, float);
+extern int queueBoneVec3Thunk(float, float, float);
 extern void MRModel_SubmitInstanceAt(int, float *, int, int);
 int modPoolGetSlotState(int);
 void modPoolReleaseLoadedSlot(int);

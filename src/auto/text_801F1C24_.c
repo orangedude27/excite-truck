@@ -2123,13 +2123,13 @@ void drawMlistModelsWithDistanceFade(void *modelList, int drawContext) {
 #pragma paired_single off
 #pragma paired off
 extern double fmodThunk(float, double);
-extern int fn_802C7A3C(float, float, float);
+extern int queueBoneVec3Thunk(float, float, float);
 extern double lbl_80562FA0;
 extern float lbl_80562FA8;
 /* For every entry whose object flag is set in drawContext, draw its model
  * instance (entry[1]) with an identity 3x4 matrix; the entry's two floats are
  * scaled by the game time, wrapped to their fractions (fmod 1.0) and queued as
- * wave parameters through fn_802C7A3C, which becomes the instance's entry id. */
+ * wave parameters through queueBoneVec3Thunk, which becomes the instance's entry id. */
 void drawFlaggedWaveModels(void *collection, int drawContext) {
     struct LocalValues {
         float scaledLow;
@@ -2171,7 +2171,7 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
             local.scaledHigh = highValue * timeScale;
             local.scaledLow = lowValue * timeScale;
             highPhase = (float)fmodThunk(local.scaledHigh, lbl_80562FA0);
-            waveHandle = fn_802C7A3C((float)fmodThunk(local.scaledLow, lbl_80562FA0),
+            waveHandle = queueBoneVec3Thunk((float)fmodThunk(local.scaledLow, lbl_80562FA0),
                                      highPhase, lbl_80562FA8);
             MRModel_SubmitInstanceAt(entry[1], local.values, waveHandle, -1);
         }

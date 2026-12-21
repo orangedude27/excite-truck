@@ -1957,7 +1957,7 @@ extern void queueBoneVec3(void);
  * queues a three-float record {x, y, 1/(z*z)} in the BoneHandleAlloc arena.
  * The float arguments (f1-f3) pass straight through the branch; callers use
  * this as void *(*)(float, float, float). */
-void fn_802C7A3C(void) { queueBoneVec3(); }
+void queueBoneVec3Thunk(void) { queueBoneVec3(); }
 
 extern void StackAlloc_queueMtx(void);
 extern void queueBoneVec3(void);
@@ -2137,7 +2137,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
     int savedCull;
     unsigned long savedMask;
 
-    r21 = ((void *(*)(float, float, float))fn_802C7A3C)(fa, fb, fc);
+    r21 = ((void *(*)(float, float, float))queueBoneVec3Thunk)(fa, fb, fc);
     savedCull = setCachedCullMode(arg2);
     savedMask = groupDrawMask;
     groupDrawMask = 8;
