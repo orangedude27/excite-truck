@@ -819,7 +819,7 @@ void drawTrackMarkerPath(int arg0, float farg0) {
 #pragma cplusplus reset
 #pragma pop
 
-void fn_8001B7B8(int enable) {
+void enableAlphaUpdate(int enable) {
     /* Tail-call thunk: forwards the alpha-update enable flag to the render-state setter. */
     gxSetAlphaUpdateEnable(enable);
 }
@@ -898,10 +898,10 @@ void bakeTrackMarkerTexture(void *obj) {
     DrawList_loadMatrix(frame.modelMtx, MARKER_ONE, MARKER_ZERO);
     DrawList_ResetAndBeginMode2(*(int *)((char *)obj + 0xC));
     drawTrackMarkers(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
-    ((void (*)(int))fn_8001B7B8)(0);
+    ((void (*)(int))enableAlphaUpdate)(0);
     DrawList_ResetAndBeginMode2(*(int *)((char *)obj + 8));
     drawTrackMarkers(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
-    ((void (*)(int))fn_8001B7B8)(1);
+    ((void (*)(int))enableAlphaUpdate)(1);
     setViewRangeEnabled(savedState); selectViewTexture(-2, 0);
     DrawList_restoreViewport(frame.viewport, -1); DrawList_restoreProjection(frame.projParams, -1);
 
