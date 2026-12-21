@@ -1222,12 +1222,12 @@ char isLetterboxMode(void) {
     return sLetterboxMode;
 }
 
-extern char lbl_8055FC8E;
+extern char sDisplayScaleFlag;
 char isDisplayScaledMode(void) {
-    /* Returns lbl_8055FC8E, a display-scaling flag sitting next to the
+    /* Returns sDisplayScaleFlag, a display-scaling flag sitting next to the
      * widescreen/linedouble flags; fn_80231094 tests it to choose the viewport
      * margin factor (0.9 instead of 0.85) for its scissor rectangle. */
-    return lbl_8055FC8E;
+    return sDisplayScaleFlag;
 }
 
 extern int sScreenWidth, sScreenHeight;
