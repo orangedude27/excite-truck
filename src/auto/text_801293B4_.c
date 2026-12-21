@@ -9,7 +9,7 @@ void initAXDmaBuffer(void) {
     gAXDmaBuffer = sAXDmaBufferData;
 }
 
-void axDspShutdownStub(void) {
+/* Empty AX DSP shutdown hook called from KERNEL_Shutdown; intentionally does nothing. */ void axDspShutdownStub(void) {
 
 }
 
