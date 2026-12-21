@@ -358,7 +358,7 @@ extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void *, int, int, int);
 extern int RegisterTextureByName(int, int);
 extern void initEffectFromArgs(void *, void *, int);
-extern void fn_8028F854(void);
+extern void noopEmitterElementCtor(void);
 extern char lbl_80348FC4[];
 extern void appendToList(void *, int);
 extern void noopPostCreateHook(int, int);
@@ -1059,7 +1059,7 @@ int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
     count = *(int *)((char *)arg1 + 4);
     poolCount = count;
     buffer = operatorNewArray(count * 0x28 + 0x10, lbl_80348FC4);
-    result = constructNewArray(buffer, (void *)fn_8028F854, 0, 0x28, count);
+    result = constructNewArray(buffer, (void *)noopEmitterElementCtor, 0, 0x28, count);
     *(int *)((char *)arg0 + 0x98) = *(int *)((char *)arg1 + 4);
     *(void **)((char *)arg0 + 0x8c) = result;
     *(void **)((char *)arg0 + 0xa4) = (void *)RegisterTextureByName(arg2, 0);
@@ -1068,7 +1068,7 @@ int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
 #pragma pop
 /* No-op element-constructor callback for constructNewArray: passed when fn_8028F7AC
  * builds its 0x28-byte-per-element array; elements need no initialization. */
-void fn_8028F854(void) {}
+void noopEmitterElementCtor(void) {}
 
 /* Destroys an object: releases its subobject, frees its buffer, and optionally deletes it. */
 /* Destroys a particle system: releases its texture ref (+0xA4), frees its buffer (+0x8C), and optionally frees the object. */ int destroyParticleSystem(int object, int shouldDelete) {
