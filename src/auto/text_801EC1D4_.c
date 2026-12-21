@@ -922,8 +922,8 @@ void drawLeftoverVehicleParts(void *self) {
 }
 
 /* Wrapper: run the effect/class-1 vehicle render pass (drawVehiclesForPass with group key 0). */
-void drawVehiclesEffectPass(long renderObj) {
-    drawVehiclesForPass(renderObj, 0);
+/* Effect-group vehicle draw pass entry: draws every live vehicle in the per-player effect pass via drawVehiclesForPass with pass key 0. */ void drawVehiclesEffectPass(long vehicleRender) {
+    drawVehiclesForPass(vehicleRender, 0);
 }
 
 /* If this vehicle is the active camera target and the interior view flag is set,
