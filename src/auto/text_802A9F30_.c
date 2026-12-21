@@ -1274,7 +1274,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
 }
 
 /* Draw the primary particle-emitter list (mode 0) via the particle draw routine. */
-void drawPrimaryEmitterList(void) { drawEmittersByTexture(0); }
+/* Draw the primary particle-emitter list (mode 0) via the particle draw routine. */ void drawPrimaryEmitterList(void) { drawEmittersByTexture(0); }
 
 #pragma push
 #pragma scheduling on
