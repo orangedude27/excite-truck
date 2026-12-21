@@ -1529,7 +1529,7 @@ int alwaysZeroStub(void) {
 }
 
 /* Empty stub (no-op placeholder among the popup/menu helpers). */
-void popupMenuNoopStubB(void) {
+/* Second empty popup/menu placeholder stub (pair with popupMenuNoopStubA at 0x80162258); does nothing. */ void popupMenuNoopStubB(void) {
 }
 
 /* Third trivial always-0 stub among the popup/menu helpers; sibling of
