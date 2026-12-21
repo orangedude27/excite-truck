@@ -1643,6 +1643,7 @@ void fn_80255B5C(void *arg0) {
     Obj58 *obj58 = (Obj58 *)arg0;
     register StringEntry **entries;
     register long i;
+    register void *record;
 
     destroyUiCarObject(*(void **)((char *)arg0 + 8));
     if (obj78->name78[0] != 0) {
@@ -1970,7 +1971,7 @@ void drawCarPreviewMode1(void *arg0, int tint, float scale) {
     extern void DrawList_loadMatrix(void *);
     extern float GetWheelTireRadius(int);
     extern void beginCarTintDraw(int, float);
-    extern void fn_802ABE50(void);
+    extern void drawPrimaryEmitterList(void);
     extern void endCarTintDraw(void);
     extern void DrawList_ResetAndBeginMode2(int);
     extern void DrawList_SubmitTriangles(void *, int, void *, int);
@@ -2011,7 +2012,7 @@ void drawCarPreviewMode1(void *arg0, int tint, float scale) {
     if (**(unsigned char **)((char *)model + 8)) {
         if (model->tinted) beginCarTintDraw(tint, scale);
         UpdateMenuPreviewDrawState(model->vehicle);
-        if (model->tinted) { endCarTintDraw(); fn_802ABE50(); }
+        if (model->tinted) { endCarTintDraw(); drawPrimaryEmitterList(); }
     }
     DrawList_loadMatrix(&original);
     drawFullscreenQuad(0x40ffffff);
@@ -2110,7 +2111,7 @@ extern void getViewScaleRange(float *, float *, float *); /* get global scale */
 extern void setViewScaleRange(float, float, float);       /* set global scale */
 extern void beginCarTintDraw(s32, float);     /* draw tinted and scaled */
 extern void endCarTintDraw(void);           /* undo beginCarTintDraw */
-extern void fn_802ABE50(void);
+extern void drawPrimaryEmitterList(void);
 extern void *memset(void *, int, unsigned long);
 extern u8 sCurrentUiView;      /* which view is being drawn (0 = plain UI) */
 extern float lbl_80563AA0;   /* -0.3048f: how far a wheel offset may sink */
@@ -2250,7 +2251,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
     }
 
     if (model->tinted != 0)
-        fn_802ABE50();
+        drawPrimaryEmitterList();
     DrawList_loadMatrix(frame + 0xb0);
 }
 #pragma scheduling on
