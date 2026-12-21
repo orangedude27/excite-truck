@@ -1649,7 +1649,7 @@ extern "C" void noopHermiteDroneTmhVirtual10(void *self) {
 
 /* No-op virtual method (vtable vtbl_HermiteDroneTMH, slot 0xC) of the menu/holder class
  * that also owns the DroneManager entry point addSmallDronePathEntry; does nothing here. */
-extern "C" void noopHermiteDronePathEntryAdd(void) {
+/* Empty path-entry virtual (slot 0xC of vtbl_HermiteDroneTMH); does nothing here. */ extern "C" void noopHermiteDronePathEntryAdd(void) {
 
 }
 
