@@ -149,7 +149,7 @@ void getObstacleVelocityThunk(void *subObject) {
 }
 
 extern void getObstaclePositionPtr(void **);
-/* Returns a pointer to the owning object's position/origin vector at +0x60; the owner is recovered from an embedded sub-object pointer by subtracting 0x23C. */
+/* Notifier trampoline: recover the obstacle owner from its +0x23C sub-object and return its world position vector pointer at +0x60. */
 void getObstaclePositionThunk(void *subObject) {
     getObstaclePositionPtr((void **)((u8 *)subObject - 0x23C));
 }
