@@ -3860,7 +3860,7 @@ extern "C" void connectRemoteSpkChannel(void *spkChannel);
 extern "C" void fn_800D1200(void);
 
 
-extern "C" void fn_800D1204(void* control, f32 value);
+extern "C" void setSpeakerSlotVolume(void* control, f32 value);
 
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
@@ -5424,7 +5424,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
 }
 
 extern "C" void refreshPaneCurrentValue(void *);
-extern "C" void fn_800D1204(void *, f32);
+extern "C" void setSpeakerSlotVolume(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
@@ -5476,7 +5476,7 @@ extern "C" void homeButtonProcessRemoteInput(void *homeButton, s32 controllerInd
         void *soundHandle;
         void setVolume() {
             for (s32 i = 0; i < 4; i++) {
-                ((void (*)(void *, f32))fn_800D1204)(controllers[i], (f32)volume / 10.0f);
+                ((void (*)(void *, f32))setSpeakerSlotVolume)(controllers[i], (f32)volume / 10.0f);
                 ((void (*)(void *, void *, s32))playRemoteSpeakerSound)(controllers[i], soundPlayer, 1);
             }
         }

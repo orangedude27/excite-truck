@@ -21378,7 +21378,7 @@ extern "C" void fn_800D1200(void) {
 }
 
 // Set the float field at offset 4 of the given control object.
-extern "C" void fn_800D1204(void* control, f32 value) { *(f32*)((u8*)control + 4) = value; }
+extern "C" void setSpeakerSlotVolume(void* control, f32 value) { *(f32*)((u8*)control + 4) = value; }
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
 extern "C" OSTime OSGetTime(void);
@@ -23553,7 +23553,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
     *(s32 *)((u8 *)home + 0x80) = (s32)(lbl_80560DDC + lbl_80560DE0 * (f32)readWpadSpeakerVolume());
     setWpadSpeakerVolume(0x7f);
     for (cursor = (u8 *)home, i = 0; i < 4; i++) {
-        ((void (*)(void *, f32))fn_800D1204)(*(void **)(cursor + 0x254), (f32)*(s32 *)((u8 *)home + 0x80) / 10.0f);
+        ((void (*)(void *, f32))setSpeakerSlotVolume)(*(void **)(cursor + 0x254), (f32)*(s32 *)((u8 *)home + 0x80) / 10.0f);
         ((void (*)(void *))connectRemoteSpkChannel)(*(void **)(cursor + 0x254));
         cursor += 4;
     }
@@ -24761,7 +24761,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
 }
 
 extern "C" void refreshPaneCurrentValue(void *);
-extern "C" void fn_800D1204(void *, f32);
+extern "C" void setSpeakerSlotVolume(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
@@ -24809,7 +24809,7 @@ extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1) {
         void *f5d4;
         void setVolume() {
             for (s32 i = 0; i < 4; i++) {
-                ((void (*)(void *, f32))fn_800D1204)(f254[i], (f32)f80 / 10.0f);
+                ((void (*)(void *, f32))setSpeakerSlotVolume)(f254[i], (f32)f80 / 10.0f);
                 ((void (*)(void *, void *, s32))playRemoteSpeakerSound)(f254[i], f5c0, 1);
             }
         }
@@ -25389,7 +25389,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                 }
@@ -25433,7 +25433,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                 }
@@ -25494,7 +25494,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                 } else {
@@ -25515,7 +25515,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                     {
@@ -25555,7 +25555,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                             bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                             f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                             obj = *(void **)(self + 0x254 + i * 4);
-                            fn_800D1204(obj, f);
+                            setSpeakerSlotVolume(obj, f);
                             playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                         }
                     }

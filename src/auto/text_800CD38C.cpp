@@ -3856,7 +3856,7 @@ extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
 extern "C" void fn_800D1200(void);
 
 
-extern "C" void fn_800D1204(void* control, f32 value);
+extern "C" void setSpeakerSlotVolume(void* control, f32 value);
 
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
@@ -5186,7 +5186,7 @@ extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 
 extern "C" void refreshPaneCurrentValue(void *);
-extern "C" void fn_800D1204(void *, f32);
+extern "C" void setSpeakerSlotVolume(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
@@ -5632,7 +5632,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                 }
@@ -5676,7 +5676,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                 }
@@ -5737,7 +5737,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                 } else {
@@ -5758,7 +5758,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                         bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                         f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                         obj = *(void **)(self + 0x254 + i * 4);
-                        fn_800D1204(obj, f);
+                        setSpeakerSlotVolume(obj, f);
                         playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                     }
                     {
@@ -5798,7 +5798,7 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
                             bits = *(u32 *)(self + 0x80) ^ 0x80000000;
                             f = ((f32)(s32)bits - 2147483648.0f) / lbl_80560DE4;
                             obj = *(void **)(self + 0x254 + i * 4);
-                            fn_800D1204(obj, f);
+                            setSpeakerSlotVolume(obj, f);
                             playRemoteSpeakerSound(obj, *(void **)(self + 0x5C0), 1);
                         }
                     }

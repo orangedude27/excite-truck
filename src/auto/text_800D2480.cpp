@@ -3862,7 +3862,7 @@ extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
 extern "C" void fn_800D1200(void);
 
 
-extern "C" void fn_800D1204(void* control, f32 value);
+extern "C" void setSpeakerSlotVolume(void* control, f32 value);
 
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
@@ -5228,7 +5228,7 @@ extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 
 extern "C" void refreshPaneCurrentValue(void *);
-extern "C" void fn_800D1204(void *, f32);
+extern "C" void setSpeakerSlotVolume(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline on

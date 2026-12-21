@@ -3857,7 +3857,7 @@ extern "C" void connectRemoteSpkChannel(void *spkChannel);
 extern "C" void fn_800D1200(void);
 
 
-extern "C" void fn_800D1204(void* control, f32 value);
+extern "C" void setSpeakerSlotVolume(void* control, f32 value);
 
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
@@ -5086,7 +5086,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
     *(s32 *)((u8 *)home + 0x80) = (s32)(lbl_80560DDC + lbl_80560DE0 * (f32)readWpadSpeakerVolume());
     setWpadSpeakerVolume(0x7f);
     for (cursor = (u8 *)home, i = 0; i < 4; i++) {
-        ((void (*)(void *, f32))fn_800D1204)(*(void **)(cursor + 0x254), (f32)*(s32 *)((u8 *)home + 0x80) / 10.0f);
+        ((void (*)(void *, f32))setSpeakerSlotVolume)(*(void **)(cursor + 0x254), (f32)*(s32 *)((u8 *)home + 0x80) / 10.0f);
         ((void (*)(void *))connectRemoteSpkChannel)(*(void **)(cursor + 0x254));
         cursor += 4;
     }
@@ -6071,7 +6071,7 @@ extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 
 extern "C" void refreshPaneCurrentValue(void *);
-extern "C" void fn_800D1204(void *, f32);
+extern "C" void setSpeakerSlotVolume(void *, f32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
