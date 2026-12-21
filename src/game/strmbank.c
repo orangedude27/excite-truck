@@ -121,7 +121,6 @@ s32 createNullStrmBank(void) {
 /* Null stream-bank manager's method18 vtable slot (+0x18): does nothing. */ void nullStrmBankMethod18(void) {
 }
 
-/* Null manager's method1C slot (+0x1C): do nothing. */
 /* Null StrmBank manager's method1C vtable slot (+0x1C): nothing to do. */ void nullStrmBankMethod1C(void) {
 }
 
