@@ -5,7 +5,8 @@ extern char lbl_8055EC08[4];
 extern void fn_8000D838(void *queue);
 void registerStaticDtorRecord55EC08(void) {
 #define gStaticObject lbl_8055EC08
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
+    /* Static initializer (.ctors): registers this unit's destructor record lbl_8055EC08
+     * with the runtime's static-destructor chain (head lbl_8055D450) via fn_8000D838. */
     fn_8000D838(gStaticObject);
 #undef gStaticObject
 }
