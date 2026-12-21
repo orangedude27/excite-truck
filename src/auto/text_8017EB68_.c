@@ -2094,7 +2094,7 @@ int isThrottleActive(void *driver) {
 }
 
 /* Return the audio driver's flag344 control byte at offset 0x344. */
-unsigned char fn_8018184C(void *object) { return ((struct Di718 *)object)->flag344; }
+unsigned char getAnalogSteeringFlag(void *object) { return ((struct Di718 *)object)->flag344; }
 extern int isPhysicsReady(void);
 extern int isReplayMode(void);
 extern int isDebugModeEnabled(void);
