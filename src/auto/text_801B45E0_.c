@@ -667,7 +667,7 @@ void activateReplayStateMachine(void) {
 }
 
 /* No operation. */
-void noopEventRecordAppend(void) {
+/* No-op event-record append stub called alongside appendEventRecord (tag, record, size); does nothing. */ void noopEventRecordAppend(void) {
 
 }
 
