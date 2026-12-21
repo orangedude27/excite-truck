@@ -1240,7 +1240,7 @@ extern s32 keyOptionIcons[];
 void fn_8023B368(void) {}
 
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
-s32 fn_8023B36C(void) { return 0; }
+s32 widgetStubReturnFalse(void) { return 0; }
 
 #pragma push
 #pragma cplusplus on
