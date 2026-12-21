@@ -379,9 +379,8 @@ extern "C" s32 getAiConfigString(s32 configKey, s32 fallback) {
 #pragma cplusplus reset
 #pragma pop
   
-/* Returns the global AI rate scale in aiRateScale, computed from track data
- * during setup (fn_8013477C) and used as a multiplier in AI driver math
- * (aiCountToDistance, computeAIDriverControls). */
+/* Returns the global AI rate scale (aiRateScale), derived from track data
+ * during AI setup and used as a multiplier in AI driver math. */
 f32 getAiRateScale(void) {
     return aiRateScale;
 }
