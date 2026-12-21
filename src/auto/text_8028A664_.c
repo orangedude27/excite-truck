@@ -1235,7 +1235,6 @@ void fn_8028BFEC(s32 arg0) {
     struct Vel { f32 x, y, z; };
     struct List *list = (struct List *)arg0;
     struct Entry *out;
-    struct Entry *in;
     s32 count;
     struct Vel v;
     f32 elapsed;
@@ -1248,11 +1247,12 @@ void fn_8028BFEC(s32 arg0) {
     damp = kScalarOne - (kScalarHalf * time);
     out = list->data;
     for (count = 0; count < list->count; count++) {
-        in = list->data + count;
+        struct Entry *in = &list->data[count];
         if (in->age > elapsed) {
             v.x = in->vx * damp;
-            v.y = (in->vy * damp) - drop;
+            v.y = in->vy * damp;
             v.z = in->vz * damp;
+            v.y -= drop;
             out->x = in->x + v.x * time;
             out->y = in->y + v.y * time;
             out->z = in->z + v.z * time;
