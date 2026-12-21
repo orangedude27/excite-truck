@@ -1112,14 +1112,14 @@ void Camera_ResetSlots(void) {
     /* Shut down sound subsystems, unregister the event handler, and release the sound object. */
     extern void EventUnInstallHandler(void *);
     extern void freeCapturedKeyframes(void);
-    extern void fn_802733F0(void);
+    extern void soundShutdownEmptyHook(void);
     extern void releaseMixerVolumeHandle(void *);
     extern int Camera_SetTimerToHalf(int *);
     extern void *lbl_8055F490;
     extern int lbl_8055F494;
     EventUnInstallHandler((void *)Camera_SetTimerToHalf);
     freeCapturedKeyframes();
-    fn_802733F0();
+    soundShutdownEmptyHook();
     class SoundObject {
     public:
         virtual void destroy(int);
@@ -1144,7 +1144,7 @@ extern void *getCameraRecord(int);
 extern void setRegionGateIfPrimary(int, int);
 extern void EventUnInstallHandler(void *);
 extern void freeCapturedKeyframes(void);
-extern void fn_802733F0(void);
+extern void soundShutdownEmptyHook(void);
 extern void releaseMixerVolumeHandle(void *);
 extern float sCurrentGameTime;
 /* Thunk: return the camera/state record at the given index from the sCameras

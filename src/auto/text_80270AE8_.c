@@ -1726,7 +1726,7 @@ extern "C" float lbl_80563F50;
 #pragma processor gekko
 extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
 {
-  int a;
+  unsigned int a;
   int b;
   int c;
   int d;
@@ -1856,7 +1856,7 @@ extern int lbl_8055F54C;
 #pragma dont_inline reset
 /* Empty no-op called from the sound-system shutdown shutdownSoundSystem, just after the
    keyframe list is freed; this build has no camera/event state to tear down here. */
-void fn_802733F0(void) {
+void soundShutdownEmptyHook(void) {
 }
 
 /* Advance the region-group cursor for this event (if the gate is open and the event's group is valid), mark the event when the group has multiple regions, and always clear the gate. */ void advanceRegionGroupCursor(void *event) {
