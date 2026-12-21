@@ -326,7 +326,7 @@ extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
 extern "C" void clearRemoteSpeakerFloatFields(void *);
-extern "C" void fn_800D1200(void);
+extern "C" void homeButtonControllerNoopReset(void);
 extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DD8;
@@ -3857,7 +3857,7 @@ extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
 #pragma opt_tail_call on
 extern "C" void connectRemoteSpkChannel(void *spkChannel);
 
-extern "C" void fn_800D1200(void);
+extern "C" void homeButtonControllerNoopReset(void);
 
 
 extern "C" void setSpeakerSlotVolume(void* control, f32 value);
@@ -5020,7 +5020,7 @@ extern "C" void fn_800C7998(void *arg0) {
             *(s32 *)(child + 0x54) = var_r30;
             clearRemoteSpeakerFloatFields(*(void **)(child + 0x254));
             clearControllerFlags(*(void **)(child + 0x254));
-            ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
+            ((void (*)(void *))homeButtonControllerNoopReset)(*(void **)(child + 0x254));
             clearControllerActive((s32 *)*(void **)(child + 0x254));
             homeButtonSetupRemote(*(void **)(child + 0x254));
             clearRemoteSpkToneFlags(*(void **)(child + 0x254));
@@ -5105,7 +5105,7 @@ extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
 extern "C" void clearRemoteSpeakerFloatFields(void *);
-extern "C" void fn_800D1200(void);
+extern "C" void homeButtonControllerNoopReset(void);
 extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DD8;
@@ -5406,7 +5406,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 self[0x7C + i] = 0;
                 ((void (*)(void *))clearRemoteSpeakerFloatFields)(*(void **)(s + 0x254));
                 ((void (*)(void *))clearControllerFlags)(*(void **)(s + 0x254));
-                ((void (*)(void *))fn_800D1200)(*(void **)(s + 0x254));
+                ((void (*)(void *))homeButtonControllerNoopReset)(*(void **)(s + 0x254));
             }
             if (i < 0) {
                 for (j = 0; j < 8; j++) V2C(self, j, 0, 0, 0, 0, lbl_80560DD8, lbl_80560DD8);

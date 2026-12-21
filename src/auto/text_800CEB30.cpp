@@ -326,7 +326,7 @@ extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
 extern "C" void clearRemoteSpeakerFloatFields(void *);
-extern "C" void fn_800D1200(void);
+extern "C" void homeButtonControllerNoopReset(void);
 extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DD8;
@@ -4711,7 +4711,7 @@ extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
        its RemoteSpk object (+0x24) and channel id (+0) to RemoteSpk::Connect. */
     Connect__Q210homebutton9RemoteSpkFl(*(void **)((char *)descriptor + 0x24), *(s32 *)descriptor);
 }
-extern "C" void fn_800D1200(void) {
+extern "C" void homeButtonControllerNoopReset(void) {
     /* No-op reset hook invoked on each homebutton::Controller while the
        HomeButton overlay is set up; this step needs no work for the controller. */
 }
@@ -6336,7 +6336,7 @@ extern "C" void fn_800C7998(void *arg0) {
             *(s32 *)(child + 0x54) = var_r30;
             clearRemoteSpeakerFloatFields(*(void **)(child + 0x254));
             clearControllerFlags(*(void **)(child + 0x254));
-            ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
+            ((void (*)(void *))homeButtonControllerNoopReset)(*(void **)(child + 0x254));
             clearControllerActive((s32 *)*(void **)(child + 0x254));
             homeButtonSetupRemote(*(void **)(child + 0x254));
             clearRemoteSpkToneFlags(*(void **)(child + 0x254));
@@ -6421,7 +6421,7 @@ extern "C" void fn_800C81F0(void *, s32);
 extern "C" void homeButtonSetupRemote(void *);
 extern "C" void clearControllerFlags(void *);
 extern "C" void clearRemoteSpeakerFloatFields(void *);
-extern "C" void fn_800D1200(void);
+extern "C" void homeButtonControllerNoopReset(void);
 extern "C" void clearRemoteSpkToneFlags(void *);
 extern "C" void clearControllerActive(s32 *);
 extern "C" f32 lbl_80560DD8;
