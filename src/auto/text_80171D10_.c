@@ -2179,7 +2179,7 @@ float fn_801757A8(void) { return lbl_80561AEC; }
 
 /* No-argument query with a fixed answer: this object always reports true (1).
    Sits beside fn_801757A8 (constant float) and updateRangeCallbackState (computed status query). */
-int fn_801757B0(void) { return 1; }
+int alwaysTrueStatusQuery(void) { return 1; }
 
 #pragma push
 #pragma cplusplus on
