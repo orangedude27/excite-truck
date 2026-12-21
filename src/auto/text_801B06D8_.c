@@ -681,7 +681,7 @@ compare_keys:
 #pragma scheduling on
 #pragma cplusplus off
 /* Address helper: returns a pointer to the field at offset +4 of `obj`. */
-s32 getSubObjectAt4(s32 obj) { return obj + 4; }
+/* Return the address of the sub-object embedded at +4 of the given object. */ s32 getSubObjectAt4(s32 obj) { return obj + 4; }
 
 extern s32 compareDeitySlotRank(const void *, const void *);
 extern void qsort(void *, unsigned long, unsigned long, s32 (*)(const void *, const void *));
