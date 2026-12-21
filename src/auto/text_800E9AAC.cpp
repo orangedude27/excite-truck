@@ -4862,12 +4862,12 @@ extern float lbl_80560FB0;
 #pragma pop
 extern "C" void setSoundExtPan(void *sound, float value) {
     /* Set the BasicSound's float parameter at +0x90: the first of the
-       +0x90/+0x94 pair (setSoundFloat94 sets +0x94). The per-frame update reads
+       +0x90/+0x94 pair (setSoundExtSurroundPan sets +0x94). The per-frame update reads
        it and forwards it to the voice through its p30 setter. */
     *(float *)((char *)sound + 0x90) = value;
 }
 
-extern "C" void setSoundFloat94(void *sound, float value) {
+extern "C" void setSoundExtSurroundPan(void *sound, float value) {
     /* Set the BasicSound's float parameter at +0x94: the second of the
        +0x90/+0x94 pair (setSoundExtPan sets +0x90). The per-frame update reads
        it and forwards it to the voice through its p34 setter. */
