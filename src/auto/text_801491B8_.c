@@ -19,7 +19,7 @@ extern s32 advanceListIterator(void *);
 extern void appendNodeToList(void *, void *);
 extern void stampNodeTimestamp(void *);
 extern void removeNodeFromList(void *);
-extern s32 fn_8014AEB8(void *);
+extern s32 iterGetCurrentNode(void *);
 extern s32 fn_8014AEC0(void *);
 extern f32 fn_8014AEC8(void *);
 extern f32 fn_8014AED8(void *);
@@ -910,7 +910,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
                 if (fn_8014AEC0(it) == 0xD)
                 {
                   *((u8 *) (r24 + 0x1260)) = 0;
-                  *((s32 *) (r24 + 0x1254)) = fn_8014AEB8(it);
+                  *((s32 *) (r24 + 0x1254)) = iterGetCurrentNode(it);
                   fn_8014AED8(it);
                   if ((roundHalfAwayFromZero(fn_8014AED8(it)) == 5) && ((*((s32 *) (r24 + 0x125C))) != 0))
                   {
@@ -926,7 +926,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
         else
         {
           removeNodeFromList(it);
-          appendNodeToList(r24 + 0x1244, (void *) fn_8014AEB8(it));
+          appendNodeToList(r24 + 0x1244, (void *) iterGetCurrentNode(it));
         }
       }
       advanceListIterator(it);
@@ -1153,7 +1153,7 @@ extern f32 sCurrentGameTime;
 }
 
 /* Return the current node (the s32 word at +4) of this linked-list iterator. */
-s32 fn_8014AEB8(void *it) { return ((s32 *)it)[1]; }
+s32 iterGetCurrentNode(void *it) { return ((s32 *)it)[1]; }
 
 /* Return the s32 type/id field at offset 0x10C of this event object. */
 s32 fn_8014AEC0(void *event) { return *(s32 *)((u8 *)event + 0x10C); }
@@ -1196,7 +1196,7 @@ u8 fn_8014AEE8(void *object) {
 }
 
 /* Return the current node (the word at +4) of this linked-list iterator;
- * a second getter identical to fn_8014AEB8. */
+ * a second getter identical to iterGetCurrentNode. */
 s32 fn_8014AF58(void *it) {
     return ((s32 *)it)[1];
 }
