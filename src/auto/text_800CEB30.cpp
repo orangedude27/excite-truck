@@ -3683,7 +3683,7 @@ extern "C" void Manager_onEvent(void *manager) {
 /* No-op virtual stub: an empty method slot in the homebutton GUI component
  * vtable lbl_8031E780 (+0x30), next to the other empty stubs getGuiObjectIndex/
  * setPaneByteProperty/homeButtonEventHandlerEmptySlot2C.  Calling it does nothing. */
-extern "C" void homeButtonEmptyMethod4(void) {
+/* Empty no-op method slot (+0x30) in the homebutton GUI component vtable; calling it does nothing. */ extern "C" void homeButtonEmptyMethod4(void) {
 
 }
 
