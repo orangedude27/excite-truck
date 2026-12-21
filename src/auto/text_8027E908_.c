@@ -152,7 +152,7 @@ static struct Fn80283E28Obj *fn_80283E28_get(struct Fn80283E28List *l, int i) {
 extern char lbl_8034862C[];
 extern int lbl_8055C7E0;
 extern int fn_80128668();
-extern void fn_8027E908(void);
+extern void initCareerManager(void);
 extern char lbl_80348798[];
 extern unsigned int gSelectedEntry;
  struct Fn8027F834List { void **items; int count; int pad[2]; };
@@ -220,7 +220,7 @@ extern "C" char lbl_8055C7B0;
 extern "C" char lbl_8055C7B8;
 extern "C" char lbl_8055C7C0;
 #pragma scheduling invalid_target
-extern "C" void fn_8027E908(void) {
+extern "C" void initCareerManager(void) {
     class InitObj {
     public:
         virtual void v0();
@@ -289,7 +289,7 @@ extern "C" void destroyCareerManager(void) {
 #pragma dont_inline on
 /* Return the singleton career/UI manager object created by createUIObjects. */ void* getCareerManager(void) {
 #define gCareerObj gCareerManager
-    /* Get the singleton career/UI manager object created by fn_8027E908. */
+    /* Get the singleton career/UI manager object created by initCareerManager. */
     return gCareerObj;
 #undef gCareerObj
 }
@@ -2884,11 +2884,11 @@ extern "C" int fn_80283E28(void) {
 #pragma cplusplus off
 
 #pragma scheduling on
-/* Thin wrapper around fn_8027E908: rebuild the UI menu system's item/identifier
+/* Thin wrapper around initCareerManager: rebuild the UI menu system's item/identifier
  * registry from its static table. Called after the menu list is (re)obtained in
  * text_8027D264_.c, before the list is walked or rebuilt again. */
 void fn_802840F4(void) {
-    fn_8027E908();
+    initCareerManager();
 }
 
 /* Destroys the global career/UI manager singleton (gCareerObj) by delegating
