@@ -6821,7 +6821,7 @@ extern "C" void clearMenuSoundListInputFlag(void *list) {
 }
 
 /* Return the number of rows in a sound list (MenuSoundList.rowCount at +0x2C8). */
-extern "C" s32 getSoundListRowCount(void *list) {
+/* Return the number of rows in a sound list (MenuSoundList.rowCount at +0x2C8). */ extern "C" s32 getSoundListRowCount(void *list) {
     return *(s32 *)((u8 *)list + 0x2C8);
 }
 
