@@ -2251,7 +2251,7 @@ extern "C" u8 getSmokeTrailHandlerType(void) {
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 3
 // (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 3 selects the constructTrailGrassHandler handler).
-extern "C" u32 getGrassTrailHandlerType(void) { return 3; }
+/* getType() virtual for the grass trail handler: returns its fixed type id 3, the key createTerrainTrailHandler's cache uses to pick constructTrailGrassHandler. */ extern "C" u32 getGrassTrailHandlerType(void) { return 3; }
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 4
 // (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 4 selects the constructSandTrailHandler handler).
