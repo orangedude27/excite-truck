@@ -1115,7 +1115,8 @@ s32 field3CAddr(s32 object) {
     return *header + (index * 0x10);
 }
 
-/* Return the record count (+0x4) from a ring-buffer header (+0 base pointer, +4 count). */
+/* Returns the record count at +0x4 of a 16-byte-record array header
+ * (base pointer at +0), the partner of arrayElementAddr. */
 s32 arrayElementCount(void *header) {
     return ((s32 *)header)[1];
 }
