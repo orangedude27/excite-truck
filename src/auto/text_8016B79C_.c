@@ -3427,7 +3427,7 @@ s32 fn_80170E88(void *entry) {
 
 /* Read the byte flag at +8 of an item/entry object handled by the TObj4C
  * accessor family (getCarSlotIndex/80/88 are its sibling field getters). */
-u8 isRingEntryPassed(void *entry) { return *(u8 *)((u8 *)entry + 8); }
+/* Return the passed/collected flag byte at +8 of a ring-set entry. */ u8 isRingEntryPassed(void *entry) { return *(u8 *)((u8 *)entry + 8); }
 
 extern char gRingChallengeStrings[];
 extern char lbl_80330AEC[];
