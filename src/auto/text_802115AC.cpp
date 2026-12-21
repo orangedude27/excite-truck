@@ -3024,7 +3024,7 @@ extern "C" void moveWidgetTo(void);
 }
 
 /* Widget-wrapper vtable method at slot 0x18: default implementation returns -1 as an invalid/empty sentinel. */
-extern "C" s32 fn_80215BAC(void) {
+extern "C" s32 widgetWrapperDefaultInvalidSentinel(void) {
     return -1;
 }
 
@@ -3044,7 +3044,7 @@ extern "C" void fn_80215BBC(void) {
 
 }
 
-/* Default widget-wrapper vtable method: returns 0 (false / no-error), the zero counterpart to fn_80215BAC's -1 sentinel. */
+/* Default widget-wrapper vtable method: returns 0 (false / no-error), the zero counterpart to widgetWrapperDefaultInvalidSentinel's -1 sentinel. */
 extern "C" s32 fn_80215BC0(void) {
     return 0;
 }
