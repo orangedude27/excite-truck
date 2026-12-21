@@ -521,7 +521,7 @@ extern void *sPrimaryUiGroup;
     return sPrimaryUiGroup;
 }
 
-void uiGroup_AddWidgetThunk(void *parent, void *child, int id) {
+/* uiGroup_AddWidgetThunk - register a child widget under a menu group: forward (parent, child, id) to the add-child implementation. */ void uiGroup_AddWidgetThunk(void *parent, void *child, int id) {
     #define UIWindow_AddChild UiGroup_AddWidget
     /* UIWindow_AddChild: register a child widget under this parent window;
      * forward (parent, child, id) to the add-child implementation. */
