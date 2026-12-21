@@ -152,7 +152,7 @@ void fn_80294CC0(void) {
 void fn_80294ED4(void);
 /* Per-mode update thunk: always runs the truck-effects update pass in
  * fn_80294ED4, regardless of the mode its caller (drawPlayerEffects) selects. */
-void fn_80294CC8(void) { fn_80294ED4(); }
+void updateTruckEffectsModeThunk(void) { fn_80294ED4(); }
 
 #pragma push
 #pragma scheduling 603
