@@ -22,7 +22,7 @@ extern void removeNodeFromList(void *);
 extern s32 iterGetCurrentNode(void *);
 extern s32 getEventType(void *);
 extern f32 fn_8014AEC8(void *);
-extern f32 fn_8014AED8(void *);
+extern f32 getEventCount(void *);
 extern u8 fn_8014AEE0(void *);
 extern u8 fn_8014AEE8(void *);
 extern void advanceActiveTimer(void *);
@@ -895,9 +895,9 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
         if (fn_8014AEE0(it) != 0)
         {
           fn_8014AF58(it);
-          fn_8014AED8(it);
+          getEventCount(it);
           {
-            f32 v = floorFloat(fn_8014AED8(it));
+            f32 v = floorFloat(getEventCount(it));
             fn_8014AF58(it);
             (void) v;
             if ((*((s32 *) (r24 + 0x1254))) == 0)
@@ -911,8 +911,8 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
                 {
                   *((u8 *) (r24 + 0x1260)) = 0;
                   *((s32 *) (r24 + 0x1254)) = iterGetCurrentNode(it);
-                  fn_8014AED8(it);
-                  if ((roundHalfAwayFromZero(fn_8014AED8(it)) == 5) && ((*((s32 *) (r24 + 0x125C))) != 0))
+                  getEventCount(it);
+                  if ((roundHalfAwayFromZero(getEventCount(it)) == 5) && ((*((s32 *) (r24 + 0x125C))) != 0))
                   {
                     invalidateWidget((void *) 1);
                   }
@@ -1162,11 +1162,11 @@ extern f32 sCurrentGameTime;
 f32 fn_8014AEC8(void *event) { return *(f32 *)((u8 *)event + 0x2690); }
 
 void fn_8014AED0(void *event, f32 value) {
-    /* Set the floating-point value at offset 0x104 of the event object (paired getter: fn_8014AED8). */
+    /* Set the floating-point value at offset 0x104 of the event object (paired getter: getEventCount). */
     ((f32 *)event)[0x41] = value;
 }
 
-f32 fn_8014AED8(void *event) {
+f32 getEventCount(void *event) {
     /* Read the floating-point value at offset 0x104 of the event object (paired setter: fn_8014AED0). */
     return ((f32 *)event)[0x41];
 }
@@ -1492,7 +1492,7 @@ void copyDrawRectDescriptor(void *dst, void *drawDesc) {
 }
 
 /* Return the current node pointer (the word at +4) of a linked-list iterator.
- * The caller uses it as the event object read by fn_8014AED8 / getEventType. */
+ * The caller uses it as the event object read by getEventCount / getEventType. */
 int fn_8014C9CC(void *it) {
     return ((int *)it)[1];
 }
@@ -1602,7 +1602,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     f25 = lbl_80561680;
 
     while (fn_8014C840(it) != 0) {
-        if (fn_8014AED8((void *)fn_8014C9CC(it)) > f26) {
+        if (getEventCount((void *)fn_8014C9CC(it)) > f26) {
             slot = (Slot *)lbl_802F9410;
             for (k = 0; k < 6; k++, slot++) {
                 Rect *src;
@@ -1620,8 +1620,8 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             t80.color = (result != 0) ? 0x70FFFF00 : 0xFFFFFF00;
                             drawEntryText(&t80);
                         }
-                        for (f28 = lbl_80561648; f28 <= fn_8014AED8((void *)fn_8014C9CC(it)); f28 += f24) {
-                            f27 = clampFloat(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
+                        for (f28 = lbl_80561648; f28 <= getEventCount((void *)fn_8014C9CC(it)); f28 += f24) {
+                            f27 = clampFloat(getEventCount((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
                             copyDrawRectDescriptor(&r148, &r120);
                             scaleRectAboutCenter(&r148, remapRange(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
@@ -1648,7 +1648,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         f25 = (f25 - fn_8014C838(p8)) * f24;
         f27 = remapRange(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
         f30 = remapRange(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
-        count = roundHalfAwayFromZero(fn_8014AED8(p8));
+        count = roundHalfAwayFromZero(getEventCount(p8));
         if (getEventField108(p8) > 0) {
             Rect *t;
             f24 = clampFloat(f27, lbl_80561648, sOneScale);
