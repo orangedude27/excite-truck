@@ -913,7 +913,7 @@ extern char messageStrings[];
 #pragma scheduling on
 /* Return the message id registered for a locale key (0 when the key is absent
  * from the loaded message table); callers use it to test key existence. */
-int lookupMessageId(void *key) {
+/* Returns the message id registered for a locale key (0 when absent); forwards to findLocaleMessageText. */ int lookupMessageId(void *key) {
     return findLocaleMessageText(key);
 }
 
