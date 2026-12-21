@@ -1544,7 +1544,7 @@ extern "C" void destroyResourceContainer(void *);
     sDeadlineArmed = 1;
 }
 
-void enterRaceFinishingPhase(void) {
+/* Switch the race into its finishing phase (3); called once the pending scene change has completed. */ void enterRaceFinishingPhase(void) {
     /* Set the global race/game phase to 3 (finishing). */
     setRacePhase(3);
 }
