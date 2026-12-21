@@ -174,7 +174,7 @@ void initBlockPoolManager(void)
 }
 
 /* Destroy the global block-pool manager singleton, freeing all of its storage. */
-void shutdownBlockPoolManager(void) {
+/* Destroy the global block-pool manager singleton, freeing all of its storage. */ void shutdownBlockPoolManager(void) {
     destroyBlockPoolManager(&gBlockPoolManager);
 }
 
