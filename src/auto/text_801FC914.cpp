@@ -1643,7 +1643,7 @@ extern "C" char* strncpy(char*, const char*, unsigned long);
 /* No-op virtual method (vtable vtbl_HermiteDroneTMH, slot 0x10: the first one after the
  * deleting/complete destructors) of the holder class that owns the DroneManager
  * entry point addSmallDronePathEntry; this class leaves the handler empty. */
-extern "C" void noopHermiteDroneTmhVirtual10(void *self) {
+/* Empty virtual method at slot 0x1C of the linear-drone TMH vtable. */ extern "C" void noopHermiteDroneTmhVirtual10(void *self) {
 
 }
 
