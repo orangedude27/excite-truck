@@ -233,6 +233,9 @@ void CopyGXTexObj(GXTexObj* pDst, const GXTexObj* pSrc) {
 }
 } // namespace
 
+/* Layout mirror of IndirectStage's four private u8 fields (types.h). */
+struct IndirectStageBytes { u8 texCoordGen; u8 texMap; u8 scaleS; u8 scaleT; };
+
 namespace nw4hbm {
 namespace lyt {
 
