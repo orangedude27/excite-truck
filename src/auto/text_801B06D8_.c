@@ -2240,7 +2240,7 @@ u32 alwaysTrueStubG(void) {
 }
 
 /* No operation. */
-void fn_801B3298(void) {
+void noopDeityStub(void) {
 
 }
 #pragma cplusplus on
