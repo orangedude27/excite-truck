@@ -819,7 +819,7 @@ long hasNoSelectedTrackMusicSong(void) {
 /* Tail-call thunk: set the master sound volume (branches to setMasterSoundVolume), which
  * stores it and re-applies it if sound is already enabled. Used by pre-race music
  * (fn_8020C140) to set/fade the volume. */
-void trackMusicSetMasterVolumeThunk(float volume) {
+/* Tail-call thunk forwarding a volume to setMasterSoundVolume (stores it, re-applies if sound is enabled); used by the pre-race music to set/fade the master volume. */ void trackMusicSetMasterVolumeThunk(float volume) {
     ((void (*)(float))setMasterSoundVolume)(volume);
 }
 
