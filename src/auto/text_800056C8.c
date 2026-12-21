@@ -1259,7 +1259,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
 }
 #pragma pop
 
-void fn_80006E50(void) {
+void noopManagerStartupHook(void) {
     /* Empty no-op hook between manager startup (startupGameManagers) and teardown
      * (shutdownGameManagers); a reserved slot with no work to do in this build. */
 }
