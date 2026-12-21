@@ -221,9 +221,7 @@ void fn_8012766C(void) {
 
 // Profiler's periodic elapsed-time refresh callback: samples the millisecond clock, discarding the result.
 void refreshProfilerTime(void) {
-#define sampleElapsedMs KERNEL_GetTimeMs
-    sampleElapsedMs();
-#undef sampleElapsedMs
+    KERNEL_GetTimeMs();
 }
 
 /* No-op callback in the profiler/sound hook group: intentionally does nothing. */
