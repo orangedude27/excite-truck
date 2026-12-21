@@ -1377,7 +1377,7 @@ unsigned char getRedChannel(unsigned char packedColor) { return packedColor; }
 unsigned char getGreenChannel(unsigned int color) { return (unsigned char)(color >> 8); }
 
 /* Extract the red channel (byte at bits 16-23) of a packed RGBA8888 color. */
-unsigned char getRedChannelBits16(unsigned int color) { return (unsigned char)(color >> 16); }
+unsigned char getRedChannelBits16(unsigned int packedColor) { return (unsigned char)(packedColor >> 16); }
 
 /* Address helper: returns the field at offset +0x64 of `obj`, an alternate
  * HUD label string (sibling of fn_8014C830, which uses +0x14). */
