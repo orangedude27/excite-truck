@@ -213,7 +213,7 @@ copied:
 #pragma cplusplus reset
 
 /* Tail-call wrapper: fill the line parameters pointed to by lineParams (line->params) with their defaults, via setDefaultLineParams. */
-void setDefaultLineParamsTail(void *lineParams) {
+/* Tail-call wrapper: fills the line-parameter block (line->params) with the defaults via setDefaultLineParams. */ void setDefaultLineParamsTail(void *lineParams) {
     setDefaultLineParams(lineParams);
 }
 
