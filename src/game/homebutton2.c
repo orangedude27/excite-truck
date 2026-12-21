@@ -1,6 +1,6 @@
 // homebutton2 — home button channel 2 resources ("homeButton2/%s").
 // Recovered TU window 0x802EC4BC..0x802ECCDC (see docs/attribution_analysis.md).
-// Static-init thunk fn_802ECCDC (+ .ctors slot 0x802ED628) remains in
+// Static-init thunk registerStaticDtorRecord805600D8 (+ .ctors slot 0x802ED628) remains in
 // auto/text_802ECCDC_.c pending a promotion pass.
 #include "types.h"
 #include "revolution/OS/OSFastCast.h"
