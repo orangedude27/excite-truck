@@ -121,7 +121,7 @@ extern "C" s32 fn_80155AEC(s32);
 
 extern "C" s32 registerTargetEntry(s32);
 /* This-adjusting thunk: subtract the 0xC subobject offset to recover `this`, then forward to registerTargetEntry. */
-extern "C" void adjustThisMinus12CallRegisterTargetEntry(s32 subobjectThis) {
+/* This-adjusting thunk: subtracts the 0xC subobject offset to recover `this`, then forwards to registerTargetEntry. */ extern "C" void adjustThisMinus12CallRegisterTargetEntry(s32 subobjectThis) {
     registerTargetEntry(subobjectThis - 0xC);
 }
 
