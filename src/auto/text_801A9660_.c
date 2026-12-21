@@ -2288,7 +2288,7 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
 }
 
 /* Return the signed 16-bit field at offset 0x6C of this object. */
-short fn_801ADA84(void *object) {
+short getObstacleShortAt6C(void *object) {
     return *(short *)((char *)object + 0x6C);
 }
 

@@ -132,10 +132,10 @@ void fn_801ADB14(void *subObject) {
     getObstacleActiveFlag((void **)((u8 *)subObject - 0x23C));
 }
 
-extern void fn_801ADA84(void **);
-/* Forwards to fn_801ADA84, which reads the owning object's short field at +0x6C; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
+extern void getObstacleShortAt6C(void **);
+/* Forwards to getObstacleShortAt6C, which reads the owning object's short field at +0x6C; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
 void fn_801ADB1C(void *subObject) {
-    fn_801ADA84((void **)((u8 *)subObject - 0x23C));
+    getObstacleShortAt6C((void **)((u8 *)subObject - 0x23C));
 }
 
 extern void fn_801ADA8C(void **);
