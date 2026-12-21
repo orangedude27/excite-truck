@@ -1743,7 +1743,7 @@ double __ieee754_sqrt(double x)
 }
 
 /* MSL nan(): a stub that ignores the tag and just returns (the caller leaves a quiet NaN in f1). */
-double fn_8002F230(const char *tagp) {
+double mslNan(const char *tagp) {
     /* MSL nan() placeholder: accepts a NaN tag but does nothing (just returns). */
 }
 

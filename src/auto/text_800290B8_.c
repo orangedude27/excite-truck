@@ -67,9 +67,9 @@ extern __Locale __current_locale;
 extern struct lconv lbl_802FE6A0;
 extern unsigned long lbl_80558DB4[];
 extern unsigned long lbl_80558DB8[];
-extern double fn_8002F230(const char*);
+extern double mslNan(const char*);
 #define __lconv lbl_802FE6A0
-#define nan fn_8002F230
+#define nan mslNan
 #undef HUGE_VALF
 #undef HUGE_VAL
 #define HUGE_VALF (*(float*)lbl_80558DB4)
