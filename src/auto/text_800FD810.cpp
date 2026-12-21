@@ -2267,8 +2267,8 @@ extern "C" void setStrmPlayerPan(void *player, f32 value) {
 }
 
 /* Set this sound player's float field at +0x450 (paired with getter getStrmPlayerPitch). */
-extern "C" void setStrmPlayerPitch(void *player, float value) {
-    *(float *)((char *)player + 0x450) = value;
+/* StrmPlayer vtable setter SetPitch (slot 0x2C): stores mExtPitch (+0x450). */ extern "C" void setStrmPlayerPitch(void *player, float pitch) {
+    *(float *)((char *)player + 0x450) = pitch;
 }
 
 /* Set this sound player's float field at +0x43C (paired with getter getStrmPlayerField1084). */
