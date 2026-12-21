@@ -125,7 +125,7 @@ extern "C" int processNandRequestEntry(void *request) {
 /* rmemcard yield callback (rmemcard_yield): the NAND async wait calls this to
  * keep the system responsive, forwarding to the periodic task pump that drains
  * home-button work and dispatches background tasks. */
-void rmemcardYield(void) {
+/* rmemcard_yield callback: the NAND async wait calls this to stay responsive, forwarding to the periodic task pump (PumpSystemTasks). */ void rmemcardYield(void) {
     PumpSystemTasks();
 }
 
