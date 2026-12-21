@@ -87,7 +87,8 @@ void fn_8013CAA8(void) {
 
 }
 
-/* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
+/* Default stub for vtable slot +0x28, shared by the csubtasktmgr and chalsubtaskmgr
+   managers: reports zero (false / no result) for the dispatched query. */
 s32 returnZeroVtableStub(void) {
     return 0;
 }
