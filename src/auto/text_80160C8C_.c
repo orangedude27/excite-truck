@@ -1524,7 +1524,7 @@ int alwaysZeroStub(void) {
 }
 
 /* Empty stub (no-op placeholder among the popup/menu helpers). */
-void popupMenuNoopStubA(void) {
+/* Empty popup/menu placeholder stub (first of the pair at 0x80162258/0x8016225C); reached only through data callback tables, does nothing. */ void popupMenuNoopStubA(void) {
 
 }
 
