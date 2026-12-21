@@ -865,7 +865,7 @@ extern int displayCarUnlockStatusMessage(void);
 extern void fillAchievementCounterValuesThunk(int *arg0);
 extern void buildAndPlaySequenceBuffer(int arg0, int arg1, void *arg2, int *arg3);
 extern void fn_8025A204(void);
-extern void fn_8001EFBC(void);
+extern void finalizeAchievementsThunk(void);
 extern void saveGameNow(void);
 #pragma dont_inline on
 void fn_8027E0C8(void *arg0, int arg1)
@@ -1035,7 +1035,7 @@ int __repair_phase_bab1;
           ((void (*)(void *, int)) (*((void **) (((char *) (*((void **) obj29))) + 8))))(obj29, 1);
         }
         fn_8025A204();
-        fn_8001EFBC();
+        finalizeAchievementsThunk();
         if (((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0x14))))(list) != 0)
         {
           t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);

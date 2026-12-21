@@ -203,7 +203,7 @@ void clearSessionPendingAchievementsThunk(void) {
 #undef ClearPendingAchievements
 }
 
-void fn_8001EFBC(void) {
+void finalizeAchievementsThunk(void) {
 #define FinalizeAchievements finalizeAchievements
     /* Tail-call thunk: finalize this player's achievements after the results screen - merge their stats into the career totals and reset the working achievement blocks. */
     FinalizeAchievements();
