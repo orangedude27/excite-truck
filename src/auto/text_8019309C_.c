@@ -1390,7 +1390,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
 #pragma cplusplus reset
 extern float lbl_8055A488, lbl_8056215C;
 extern float PSVECDotProduct(const void *, const void *);
-extern void getAiSpeedFactor(int);
+extern float getAiSpeedFactor(int);
 /* `axis` dotted with the vector from `origin` to `point`: the difference of the
  * two points is built on the stack and handed to PSVECDotProduct, which leaves
  * the product in f1 -- the caller reads it there, so this stays void-returning. */
