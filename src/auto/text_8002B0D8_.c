@@ -1590,10 +1590,8 @@ double fmodThunk(double x, double y) {
     return __ieee754_fmod(x, y);
 }
 
-/* MSL log() wrapper: tail-call the fdlibm natural-logarithm kernel (x arrives in f1). */
+/* MSL log() wrapper: tail-call the fdlibm natural-logarithm kernel __ieee754_log (x arrives in f1). */
 double mslLog(void) {
-    /* MSL log() wrapper: tail-call __ieee754_log; the argument rides in f1
-     * through the tail call because the kernel has no ANSI prototype here. */
     return __ieee754_log();
 }
 
