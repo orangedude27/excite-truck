@@ -1704,7 +1704,7 @@ extern char gxMessageStrings[];
 extern int gXfbBlock[];
 extern unsigned char tileCaptureFilename[];
 void writeCaptureHeader(int, short, short);
-void fn_802D09E4(void);
+void movieRenderNoopHook(void);
 int KERNEL_GetTimeMs(void);
 void Abend_Log(const char *, ...);
 void closeFileHandle(int *);
@@ -1779,7 +1779,7 @@ void writeCaptureHeader(int fileHandle, short width, short height) {
 }
 /* No-op hook in the tiled movie renderer (fn_802D09E8): called when its tile
    counter has been reset to -1 (movie playback stopped); nothing to clean up. */
-void fn_802D09E4(void) {
+void movieRenderNoopHook(void) {
 }
 
 void fn_802D09E8(void) {
@@ -1789,7 +1789,7 @@ void fn_802D09E8(void) {
     if ((unsigned char)tileCaptureActive == 0) return;
     if ((long)tileCaptureIndex < 0) {
         tileCaptureActive = 0;
-        ((void (*)(void))fn_802D09E4)();
+        ((void (*)(void))movieRenderNoopHook)();
         return;
     }
     temp_r0 = lbl_8055FDC0 + 1;
