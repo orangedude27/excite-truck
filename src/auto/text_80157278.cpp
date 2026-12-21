@@ -4418,7 +4418,7 @@ extern "C" s32 isChallengeRunning(void);
 }
 #pragma pop
 extern "C" void setBonusGroupActive(Unk801577F0V* container, s8 active) {
-    /* Set the container's active flag (m54), which gates the child event dispatchers. */
+    /* Set the container's active flag (m54, +0x54), which gates the child event dispatchers. */
     container->m54 = active;
 }
 
