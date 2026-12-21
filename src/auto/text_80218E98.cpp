@@ -10547,8 +10547,8 @@ extern "C" void deactivateWidgetAlt(void *widget) {
     }
 }
 
-extern "C" s32 fn_80229F58(s32);
-extern "C" s32 fn_80229F58(s32 widget) {
+extern "C" s32 uiWidgetField254Ptr(s32);
+extern "C" s32 uiWidgetField254Ptr(s32 widget) {
     /* Field-offset helper: return a pointer to a UI widget's field at +0x254. */
     return widget + 0x254;
 }
