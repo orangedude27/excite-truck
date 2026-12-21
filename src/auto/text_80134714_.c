@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055E090[4];
+extern char gUnitStaticObject[4];
 extern void fn_8000D838(void *);
 
 void registerUnitStaticObject(void) {
     /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
-    fn_8000D838(lbl_8055E090);
+    fn_8000D838(gUnitStaticObject);
 }
 
 #pragma force_active on
