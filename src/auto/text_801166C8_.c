@@ -2320,7 +2320,7 @@ extern s32 applyVoiceSampleRange(void *, s32);
 /* Default no-op callback in the stream-player dispatch table: reports 0. */
 s32 streamPlayerDefaultCallback04(void) { return 0; }
 
-/* Default no-op callback in the stream-player dispatch table: reports 0. */
+/* No-op callback in the stream player dispatch table (slot +0x08): always reports 0. */
 s32 streamPlayerNoopCallback(void) { return 0; }
 
 /* Point the stream's AX voice pair at the sample window inside the PCM ring. Each
