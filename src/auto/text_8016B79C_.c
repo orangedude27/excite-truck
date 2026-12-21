@@ -3421,7 +3421,7 @@ extern s32 getRegisteredObject(s32);
 /* Resolve a list entry to the object it names: take the object-table index stored at
  * +4 of the entry and look it up in the 8-entry global object table (getRegisteredObject),
  * which holds the vehicle/player registered at each index (0 if out of range). */
-s32 getRingEntryObject(void *entry) {
+/* Resolve a ring-set entry to its vehicle object via the entry's object-table index at +4. */ s32 getRingEntryObject(void *entry) {
     return getRegisteredObject(*(s32 *)((u8 *)entry + 4));
 }
 
