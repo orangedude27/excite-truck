@@ -31,7 +31,7 @@ struct F801B4720 {
 /* The VirtualMemory object (game/vmem.c, vtable VirtualMemory_vtable) a replay queue
  * keeps at its head to hold the recorded packet data. Slot 0xC hands out a
  * pointer into its buffer for a data offset, 0x14 and 0x18 are empty stubs
- * (fn_802E4D6C / fn_802E4D70) and 0x1C always answers yes (fn_802E4D74). */
+ * (fn_802E4D6C / fn_802E4D70) and 0x1C always answers yes (VirtualMemory_returnsTrue). */
 struct F801B4AC4 {
     virtual void f0() = 0;      /* 0x8: destructor */
     virtual void f1() = 0;      /* 0xC: data offset -> pointer in the buffer */
