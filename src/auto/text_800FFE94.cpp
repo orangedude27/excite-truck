@@ -482,7 +482,7 @@ extern "C" void setWsdPlayerField44Atomic(void* wsdPlayer, int value) {
 }
 
 /* Return the integer field at offset 0x44 of this WsdPlayer (set by setWsdPlayerField44Atomic). */
-extern "C" int fn_80100BEC(void* player) {
+extern "C" int getWsdPlayerOutputLine(void* player) {
     return *(int*)((char*)player + 0x44);
 }
 
