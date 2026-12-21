@@ -187,9 +187,9 @@ void mrModelSortDisplayEntries(void) {
     extern int gModelDisplayEntryPool[];
     extern s8 gModelDisplayDirty;
     extern void qsort(void *, unsigned int, unsigned int, int (*)(void *, void *));
-    int level;
     int sourceOffset;
-    
+    int level;
+    int sourceIndex;
     int itemIndex;
     int count;
     int itemOffset;
@@ -199,11 +199,11 @@ void mrModelSortDisplayEntries(void) {
     if (*(volatile unsigned char *)&gModelDisplayDirty == 0)
         return;
     lbl_804C1390[0] = 0;
-    for (level = 0;
-         level < gModelDisplayEntryPool[0];
-         level++) {
-        void *entry = (char *)(void *)(unsigned long)gModelDisplayEntryPool[2] + level * 0x10;
-        if (*(unsigned short *)((char *)entry + 4) != 0) {
+    for (sourceIndex = 0;
+         sourceIndex < gModelDisplayEntryPool[0];
+         sourceIndex++) {
+        void *entry = (char *)(void *)(unsigned long)gModelDisplayEntryPool[2] + sourceIndex * 0x10;
+        if (*(unsigned short *)((char *)((char *)(void *)(unsigned long)gModelDisplayEntryPool[2] + sourceIndex * 0x10) + 4) != 0) {
             int *slot;
             if (lbl_804C1390[0] < lbl_804C1390[1]) {
                 slot = (int *)lbl_804C1390[2] + lbl_804C1390[0]++;
@@ -1768,7 +1768,7 @@ void applyViewBasisToRenderState(const float *transform) { fn_802DABA4(transform
 void applyNullTransformRecord(void);
 #pragma dont_inline applyNullTransformRecord
 /* Select the default GX material/vertex state (null record handle) instead of a transform record. */
-void applyNullTransformRecord(void) {
+/* Reset the GX view transform to the default identity matrix by applying the null (record 0) transform. */ void applyNullTransformRecord(void) {
     gxApplyTransformRecord(0);
 }
 
