@@ -2827,7 +2827,7 @@ extern "C" void *destroyCanvasImage(void *object, s32 deleteFlag) {
     return ((s32 *)obj)[0xC / 4];
 }
 
-extern "C" void fn_80215824(void) {
+extern "C" void doNothingNoOpCallback(void) {
     /* Empty no-op: a default callback/virtual slot with no behaviour. */
 }
 
