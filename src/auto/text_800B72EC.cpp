@@ -11921,9 +11921,10 @@ extern "C" void setByteField24(void *obj, s8 value) {
     ((u8 *)obj)[0x24] = (u8)value;
 }
 
-/* Store a 32-bit value in the word at offset 0x24 of the given object. */
-extern "C" void setPaneManagerDrawInfo(void *object, s32 wordValue) {
-    ((u32 *)object)[0x24 / 4] = (u32)wordValue;
+/* homebutton::gui::PaneManager::setDrawInfo (vtable slot +0x48): store the
+ * nw4hbm::lyt::DrawInfo the pane manager draws its layout with (offset 0x24). */
+extern "C" void setPaneManagerDrawInfo(void *paneManager, void *drawInfo) {
+    ((u32 *)paneManager)[0x24 / 4] = (u32)drawInfo;
 }
 
 #pragma push
