@@ -13,7 +13,7 @@
 }
 
 /* No-op startup hook, third of the run. */
-void fn_8000D7F8(void) {
+void noopStartupHookThird(void) {
 }
 
 /* No-op startup hook, last of the run. */

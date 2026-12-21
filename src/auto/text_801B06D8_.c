@@ -225,6 +225,8 @@ extern "C" void Deity_launchRequest(void *requestObj, const void *request) {
 #pragma dont_inline on
 extern "C" void fn_801B08FC(void *arg0, void *arg1)
 {
+int __repair_literal;
+
   typedef struct 
   {
     s32 id;
@@ -259,7 +261,9 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
       if ((*((s32 *) (n + 0x10))) == 0)
       {
         s32 c = (*((s32 *) (((u8 *) self) + 0x14))) - 1;
-        *((s32 *) (((u8 *) self) + 0x14)) = (c > 0) ? (c) : (0);
+__repair_literal = 0;
+
+        *((s32 *) (((u8 *) self) + 0x14)) = (c > __repair_literal) ? (c) : (0);
         break;
       }
     }
@@ -805,7 +809,7 @@ void updateWrongWayFlag(void *vehicle) {
     if (sDeityMode) checkAwardGate(p->id, eventId, 2);
 }
 
-extern void fn_8000D7F8(s32, f32);
+extern void noopStartupHookThird(s32, f32);
 extern void setObjectGameState(s32, s32);
 extern void queuePlayerAward(s32, s32);
 extern void refreshParticipantFlag(s32);
@@ -860,7 +864,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                 *(f32 *)(state + 0x70) = farg0;
 
                 ((Progress *)*(void **)(state + 0x5C))->update();
-                fn_8000D7F8(*(s32 *)(state + 0x60), delta);
+                noopStartupHookThird(*(s32 *)(state + 0x60), delta);
             }
             count = *(s32 *)(state + 0x14) + 1;
             *(s32 *)(state + 0x14) = count;
@@ -1756,8 +1760,8 @@ extern "C" void fn_801B265C(void) {
     sDeadlineArmed = 0;
     memset(sDeitySlotOrderTable, -1, 0x20);
     ((Mgr *)getSceneCallbackSingleton())->v6();
-    for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
-        updateDeitySlot((u8 *)sDeitySlotTable + j);
+    for (i = 0; i < (s32)sDeitySlotCount; i++) {
+        updateDeitySlot((u8 *)sDeitySlotTable + (i << 7));
     }
     {
         u8 *obj;
