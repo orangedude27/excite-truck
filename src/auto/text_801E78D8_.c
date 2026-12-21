@@ -165,7 +165,7 @@ void resetSoundGroupCount(void) {
     initializeTrackGrf(scene); getContestSlotEntry(*(long *)(scene + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
     initObjectResourcesIfIdle(scene); fn_801E96D8(scene); ensureEBSceneContextLoaded(); buildScenePhysicsObjects(scene);
     PumpSystemTasks(); initGameSubsystems(scene); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
-    notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
+    notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); mrModelWorldInitNoop(); PumpSystemTasks();
     updateProgressMessage("Textures", lbl_80562DA8); initSceneMaterialsThunk(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); dropProgressMessage("-WorldBeginCommon", 1);
     noopSceneLifecycleCallback(); initSplitScreenViewRegions(1); MRModel_SetMode(0); noopTerrainResetHook(); PumpSystemTasks();

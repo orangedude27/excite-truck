@@ -1229,7 +1229,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 /* Empty model-system hook, invoked once from the world/race init sequence
  * (beginWorldCommon) alongside the other subsystem resets. This build needs no model
  * state set up here, so it does nothing. */
-void fn_802C6C30(void) { }
+void mrModelWorldInitNoop(void) { }
 
 /* Public accessor used across the game: hand an instance id to MRModel_GetInstanceGroupList and
  * return the model instance's group list (the +0x4 field of its 0x10-byte record)
