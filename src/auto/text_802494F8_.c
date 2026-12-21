@@ -98,7 +98,7 @@ int filterExciteContestSoundEntry(int *entryKey) {
 /* "Accept all" filter callback used as the sound-entry filter when no filtering is
  * requested: pairs with filterExciteContestSoundEntry (the conditional filter) and returns 1 so every
  * entry is included.  Extra call arguments are ignored. */
-int fn_80249660(void) { return 1; }
+int includeAllSoundEntriesFilter(void) { return 1; }
 
 #pragma push
 #pragma scheduling invalid_target
@@ -178,7 +178,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void addDynoTexEntry(void *, s32, s32);
     extern void uiAnimeScriptGetSetValue(void);
     extern int filterExciteContestSoundEntry(int *);
-    extern int fn_80249660(void);
+    extern int includeAllSoundEntriesFilter(void);
     extern void saveWindowMenuIndex(void);
     extern void fn_80249744(void);
     extern void compareElementStringsIgnoreCase(const char **, const char **);
@@ -320,7 +320,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     for (i = 0; i < getContestSlotCount(); i++) {
         void *entry = getContestSlotEntry(i);
         s32 eve = getEveRecord(*(s32 *)((char *)entry + 4)) + 8;
-        s32 (*filter)(void *, s32) = arg3 ? (s32 (*)(void *, s32))filterExciteContestSoundEntry : (s32 (*)(void *, s32))fn_80249660;
+        s32 (*filter)(void *, s32) = arg3 ? (s32 (*)(void *, s32))filterExciteContestSoundEntry : (s32 (*)(void *, s32))includeAllSoundEntriesFilter;
         if (filter(entry, eve) != 0) {
             SlotList *s = slotList;
             s32 idx = s->count;
