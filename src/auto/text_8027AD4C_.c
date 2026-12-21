@@ -316,10 +316,10 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
 #pragma cplusplus reset
 #pragma pop
 
-/* Return the event_goal object's +0x12 byte, which loadEventGoalEntry filled from the
- * contest name via hasContestRecord (the event-path / grade-derived flag). */
-unsigned char isEventGoalContestRecorded(void *goal) {
-    return *((unsigned char *)goal + 0x12);
+/* Return the event_goal entry's +0x12 "contest recorded" flag, which loadEventGoalEntry
+ * filled from hasContestRecord(contestName). */
+unsigned char isEventGoalContestRecorded(void *goalEntry) {
+    return *((unsigned char *)goalEntry + 0x12);
 }
 
 /* Reset every entry in the container's object array (clearing each entry's active
