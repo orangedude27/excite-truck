@@ -1,6 +1,6 @@
 // music — music playback ("music: play!", player_music_vol).
 // Recovered TU window 0x80209FFC..0x8020A6A4+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_8020A6A4 (+ .ctors slot 0x802ED38C) remains in
+// Static-init thunk registerStaticDtorRecord55EDC8 (+ .ctors slot 0x802ED38C) remains in
 // auto/text_8020A6A4_.c pending a promotion pass.
 #pragma use_lmw_stmw off
 
