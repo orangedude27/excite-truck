@@ -1255,8 +1255,7 @@ extern void *gxRenderStateFlags;
 }
 
 #pragma dont_inline on
-/* Allocate `size` bytes from the GX dynamic-data display-list buffer by
- * forwarding to gxAllocDisplayListBuffer. Kept out-of-line so the call is a tail branch. */
+/* Out-of-line tail-branch thunk: allocate `size` bytes from the GX dynamic-data display-list buffer via gxAllocDisplayListBuffer. */
 int gxAllocDisplayListBufferThunk(int size) {
     return gxAllocDisplayListBuffer(size);
 }
