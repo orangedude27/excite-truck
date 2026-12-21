@@ -1454,7 +1454,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
 
 /* Run the cleanup routine on the object stored at holder+8, releasing its
    resources and clearing its active flag. */
-void destroyHeldUiCarObject(void *holder) {
+/* Destroy the UI car object stored in the holder's slot at +8 (no-op if it is already inactive). */ void destroyHeldUiCarObject(void *holder) {
     extern void destroyUiCarObject(void *);
     destroyUiCarObject(*(void **)((u8 *)holder + 8));
 }
