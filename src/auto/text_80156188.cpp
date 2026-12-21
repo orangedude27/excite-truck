@@ -115,7 +115,7 @@ extern "C" void fn_801561D0(s32 subobjectThis) {
 
 extern "C" s32 fn_80155AEC(s32);
 /* Adjustor thunk: recover the owning object from a sub-object pointer (subtract 0xC) and call its fn_80155AEC method. */
-extern "C" void fn_801561D8(s32 subObject) {
+extern "C" void adjustThisMinus12CallEmptyHandler(s32 subObject) {
     fn_80155AEC(subObject - 0xC);
 }
 
