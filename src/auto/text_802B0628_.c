@@ -940,8 +940,8 @@ int getTextureSlotListHead(int *slot) { return *slot; }
 }
 
 /* Return the element count held in the second word (+4) of this object-record table header. */
-int getObjectRecordCount(void *header) {
-    return ((int *)header)[1];
+/* Return the record count held in the word at +4 of a billboard record-list node. */ int getObjectRecordCount(void *node) {
+    return ((int *)node)[1];
 }
 
 /* Address of the 16-byte object record at `index` in the table whose base pointer is stored at `basePtr`. */
