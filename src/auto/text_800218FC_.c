@@ -16,8 +16,8 @@ extern int sTipsCameraDtorRecord;
 extern int sTipsCameraToken;
 
 /* No-op default constructor for each camera slot. */
-extern void fn_80021948(void);
-#define defaultTipsCameraCtor fn_80021948
+extern void tipsCameraDefaultCtor(void);
+#define defaultTipsCameraCtor tipsCameraDefaultCtor
 
 /* Tips-camera sequence: up to eight 0x70-byte entries. */
 extern char sTipsCameras[];

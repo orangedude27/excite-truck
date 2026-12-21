@@ -19,7 +19,7 @@ struct SubBlock {
 };
 
 /* No-op default constructor registered by initTipsCameras for the 8-element array of 0x70-byte records at sTipsCameras; leaves each element untouched. */
-void fn_80021948(void) {
+void tipsCameraDefaultCtor(void) {
     /* Empty default callback registered as the handler in the 8-slot, 0x70-byte
        task table set up by initTipsCameras; reserved, with no work in this build. */
 }
@@ -46,7 +46,7 @@ void *Block_subBlock(void *arg0, unsigned int size, unsigned int *outMax) {
         blk = (unsigned int *)blk[3];
         cur = blk[0] & ~7;
         if (maxSize < cur) maxSize = cur;
-        if (blk == head) {
+        if (head == blk) {
             heap[2] = maxSize;
             if (outMax != 0) *outMax = maxSize - 8;
             return 0;
