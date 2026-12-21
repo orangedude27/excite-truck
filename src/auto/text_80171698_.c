@@ -155,7 +155,7 @@ void *fn_80171698(void) {
 }
 
 /* Empty stub with no implementation. */
-void noopEmptyTriggerHandler(void) {
+/* Trigger handler the game left empty: callEmptyHandlerCallback invokes it with the enclosing trigger structure's address (userData - 4), and there is nothing for it to do in this build. */ void noopEmptyTriggerHandler(void) {
 }
 
 extern s32 getDeitySlotCount(void);
