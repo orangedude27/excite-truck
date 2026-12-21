@@ -1236,7 +1236,7 @@ extern char lbl_803131A4[];
 s32 wudAppMemAlloc(void *size);
 
 extern char lbl_803131B4[];
-void fn_80068E08(s32 block);
+void appMemFree(s32 block);
 
 extern char lbl_803131C4[];
 
@@ -1549,7 +1549,7 @@ void gkiSchedUnlock(void);
 
 extern s32 wudAppMemAlloc();
 
-extern void fn_80068E08(s32);
+extern void appMemFree(s32);
 
 
 __declspec(section ".sdata") extern u8 lbl_80560CF8[];

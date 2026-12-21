@@ -1236,7 +1236,7 @@ extern s32 wudAppMemAlloc(void *size);
 
 
 extern char lbl_803131B4[];
-extern void fn_80068E08(s32 block);
+extern void appMemFree(s32 block);
 
 
 extern char lbl_803131C4[];
@@ -1593,7 +1593,7 @@ extern s32 wudAppMemAlloc();
 extern s32 gkiOsMalloc(void);
 
 
-extern void fn_80068E08(s32);
+extern void appMemFree(s32);
 extern void fn_8006EC20(void);
 
 

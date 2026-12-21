@@ -1248,7 +1248,7 @@ s32 wudAppMemAlloc(u32 size) {
 
 extern char lbl_803131B4[];
 /* Logs and dispatches an application memory free through the WUD callback table. */
-void fn_80068E08(s32 block) {
+void appMemFree(s32 block) {
 #define sAppMemFreeLog lbl_803131B4
     debugPrint(sAppMemFreeLog);
     ((void (*)(s32))(*(u32 *)(wudCB + 0x678)))(block);
@@ -4290,10 +4290,10 @@ s32 gkiOsMalloc(void) {
     return result;
 }
 
-extern void fn_80068E08(s32);
+extern void appMemFree(s32);
 void fn_8006EC20(void) {
     /* GKI pool-memory free: release the pool block passed in r3 via App_MEMfree, which logs and calls the WUD freeFunc hook. */
-#define app_mem_free fn_80068E08
+#define app_mem_free appMemFree
     ((void (*)(void))app_mem_free)();
 #undef app_mem_free
 }
