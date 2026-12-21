@@ -3,12 +3,12 @@
 
 #include <types.h>
 
-extern char lbl_8055E0D8[4];
+extern char gRegisteredDtorRecord[4];
 void fn_8000D838(void *arg0);
 
 void registerStaticDtorObject(void) {
-    // Static constructor listed in .ctors$00: register the destructor record lbl_8055E0D8.
-    fn_8000D838(lbl_8055E0D8);
+    // Static constructor listed in .ctors$00: register the destructor record gRegisteredDtorRecord.
+    fn_8000D838(gRegisteredDtorRecord);
 }
 
 #pragma section ".ctors$00"
