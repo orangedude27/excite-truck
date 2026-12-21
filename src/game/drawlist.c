@@ -1315,7 +1315,7 @@ extern void *lbl_8055FC60;
 
 extern void *sViewportWidth;
 /* Get the current viewport width (sViewportWidth). */
-void* getViewportWidth(void) {
+/* Return the current viewport width (sViewportWidth). */ void* getViewportWidth(void) {
     return sViewportWidth;
 }
 
