@@ -5741,7 +5741,7 @@ void bta_sys_event(BT_HDR *msg) {
 /* Out-of-line tail call to BTM_CancelRemoteDeviceName(): abandons a pending
  * remote name request.  The wrapper drops BTM's tBTM_STATUS return value, so
  * callers here get a plain void helper (branch-and-link is not even emitted). */
-void btmCancelRemoteDeviceNameVoid(void) {
+/* Void wrapper that abandons a pending remote device name request, discarding BTM_CancelRemoteDeviceName()'s status. */ void btmCancelRemoteDeviceNameVoid(void) {
     BTM_CancelRemoteDeviceName();
 }
 
