@@ -44,10 +44,10 @@ extern void *gActiveController;
 void fn_80129458(void) {
     u16 *temp;
     gPadConfig[0] = 1;
+    gPadConfig[2] = 0;
     temp = (u16 *)(gPadConfig + 6);
     *temp = 0x58;
     *(u16 *)(gPadConfig + 4) = 0x54;
-    gPadConfig[2] = 0;
     *(u16 *)(gPadConfig + 12) = 0x1B;
     *(u16 *)(gPadConfig + 8) = 0x43;
     *(u16 *)(gPadConfig + 10) = 0x53;
