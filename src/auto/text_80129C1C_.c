@@ -10,11 +10,11 @@ struct StaticDtorRecord {
     struct StaticDtorRecord *next;   /* 0x04: the previous head of the chain */
 };
 
-extern struct StaticDtorRecord lbl_8055DFD8[1];
+extern struct StaticDtorRecord sModuleDtorRecord8055DFD8[1];
 extern void fn_8000D838(struct StaticDtorRecord *record);
 /* Register this file-scope object's static destructor into the global chain. */
 void linkDtor_8055DFD8(void) {
-    fn_8000D838(lbl_8055DFD8);
+    fn_8000D838(sModuleDtorRecord8055DFD8);
 }
 
 #pragma force_active on
