@@ -63,7 +63,7 @@ int UMatItem_IsDyno();
     /* Receiver-preserving tail call to UMatItem's is-dyno predicate: forwards the
    material item in r3 and its boolean result in r3, acting as the "is a dyno item"
    filter predicate in the material-item list. */
-void UMatItem_IsDynoThunk(void) {
+/* Tail-call thunk over UMatItem_IsDyno; the dyno-item filter predicate in material-item lists. */ void UMatItem_IsDynoThunk(void) {
     UMatItem_IsDyno();
 }
 
