@@ -86,7 +86,7 @@ s32 getActiveWindowMenuIndex(void);
 }
 
 /* Menu action: capture the active window's current menu index (getActiveWindowMenuIndex)
-   into the saved selection savedWindowMenuIndex, so the companion action fn_80239AB8
+   into the saved selection savedWindowMenuIndex, so the companion action restoreWindowMenuIndex
    can later restore it via setActiveWindowMenuIndex. */
 /* Capture the active window's current menu index into the saved selection for later restore. */ void captureWindowMenuIndex(void) {
     savedWindowMenuIndex = (void*)getActiveWindowMenuIndex();
@@ -110,7 +110,7 @@ extern void *savedWindowMenuIndex;
 extern char lbl_80340C44[];
 extern char lbl_80340C24[];
 extern s32 sOptionsState[];
-void fn_80239AB8(void) {
+void restoreWindowMenuIndex(void) {
 #define sSavedMenuIndex savedWindowMenuIndex
 #define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by captureWindowMenuIndex. */
@@ -137,7 +137,7 @@ void fn_80239AC0(void)
         UiItem args;
         s32 r;
 
-        vals[0] = (s32)&sEmptyLabel; vals[1] = 8; vals[2] = (s32)fn_80239AB8; vals[3] = 0; vals[4] = 0;
+        vals[0] = (s32)&sEmptyLabel; vals[1] = 8; vals[2] = (s32)restoreWindowMenuIndex; vals[3] = 0; vals[4] = 0;
         vals[5] = (s32)&lbl_8055BABC; vals[6] = 8; vals[7] = (s32)captureWindowMenuIndex; vals[8] = 1; vals[9] = 0;
         vals[10] = (s32)&sEmptyItemLabel; vals[11] = 6; vals[12] = 0; vals[13] = -1; vals[14] = 0x1b;
         vals[15] = (s32)&lbl_8055BACC; vals[16] = 0; vals[17] = 0; vals[18] = 0; vals[19] = 0;
