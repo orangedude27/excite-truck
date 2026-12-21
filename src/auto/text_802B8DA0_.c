@@ -4,7 +4,7 @@
 #include "revolution/BTE/gki/platform/gki_int.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_801602B0(void *);
+extern void sharedNoopStub(void *);
 extern float floorFloat(float);
 extern float lbl_80564CB0;
 extern float lbl_80564CC8;
@@ -422,8 +422,8 @@ void fn_802B9108(short arg0) {
                 while (node != 0) {
                     s16 minX, minY, maxX, maxY;
                     s32 x, y;
-                    fn_801602B0(frame.vec1);
-                    fn_801602B0(frame.vec2);
+                    sharedNoopStub(frame.vec1);
+                    sharedNoopStub(frame.vec2);
                     readRoadObjectBounds(((void *(*)(void *))fn_802B9AC8)(node), frame.vec1, frame.vec2);
                     minX = (s16)((halfCell + cellSize * floorFloat(frame.vec1[0] / cellSize)) / k1);
                     minY = (s16)((halfCell + cellSize * floorFloat(frame.vec1[1] / cellSize)) / k1);
@@ -1344,7 +1344,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern int Abend_Panic(const char *, ...);
     extern int callWithCallback(void *, char *);
     extern int stricmp(const char *,const char *);
-    extern void fn_801602B0(void *);
+    extern void sharedNoopStub(void *);
     extern void copyXZComponents(void *, void *);
     extern void normalizeVector2(void *);
     extern void scaleVector2(void *, void *, float);
@@ -1371,24 +1371,24 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     int state;
     TreeShadowListPool *pool = (TreeShadowListPool *)gTreeShadowListPool;
     result = (char *)pool->items + pool->usedCount++ * 0x44;
-    fn_801602B0(a); fn_801602B0(b); fn_801602B0(c); fn_801602B0(d);
+    sharedNoopStub(a); sharedNoopStub(b); sharedNoopStub(c); sharedNoopStub(d);
     value.bits = ((Object *)arg0)->value(&lbl_8055CF04);
     scaleVector2(d,&value,scale);
     intVec3Copy(h,DrawList_getGlobalDrawDirection());
-    fn_801602B0(e);
+    sharedNoopStub(e);
     copyXZComponents(e,h);
     normalizeVector2(e);
     scaleVector2(b,e,d[1]);
     scaleVector2(c,e,d[0]);
     rotateVector2D90(c);
     addScaledVec2(a,arg1,c,lbl_80564CDC);
-    fn_801602B0(f);
+    sharedNoopStub(f);
     addScaledVec2(f,arg1,b,lbl_80564CC4);
     noopVec3ElementInit(j);
     {
         float diff = getGroundHeightAndNormal(j,f[0],f[1]);
         if (diff != lbl_80564CD8) {
-            fn_801602B0(g);
+            sharedNoopStub(g);
             copyXZComponents(g,j);
             scaleVector2(b,b,remapRange(lbl_80564CE0,lbl_80564CE4,lbl_80564CE8,lbl_80564CCC,dotVec2(g,e)));
         }
@@ -1537,7 +1537,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     extern int Abend_Panic(const char *, ...);
     extern int stricmp(const char *,const char *);
     extern int callWithCallback(void *, char *);
-    extern void fn_801602B0(void *);
+    extern void sharedNoopStub(void *);
     extern void normalizeVector2(void *);
     extern void copyXZComponents(void *, void *);
     extern void scaleVector2(void *, void *, float);
@@ -1558,7 +1558,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     register float k;
     TreeShadowListPool *pool = (TreeShadowListPool *)gTreeShadowListPool;
     result = (char *)pool->items + pool->usedCount++ * 0x44;
-    fn_801602B0(a); fn_801602B0(b); fn_801602B0(c);
+    sharedNoopStub(a); sharedNoopStub(b); sharedNoopStub(c);
     copyXZComponents(b, arg1 + 0x18);
     normalizeVector2(b);
     copyXZComponents(c, arg1);
@@ -1801,9 +1801,9 @@ unsigned int fn_802BB0FC(int a, int b)
   int i;
   int i_arm;
   int off;
+  RenderEntry *entry;
   RenderNode *node;
   RenderBatch *batch;
-  RenderEntry *entry;
   int j;
   int v;
   u16 **items;

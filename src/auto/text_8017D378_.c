@@ -493,7 +493,7 @@ done:
     extern float getCurrentGameTimeSeconds(void);                 /* the clock the body's timers run on */
     extern void *getRegisteredObject(int);                  /* scene object by id; its tag is at +0x10 */
     extern void *getDeitySlot(int);                  /* the target's vehicle by id */
-    extern void fn_801602B0(void *);                /* no-op */
+    extern void sharedNoopStub(void *);                /* no-op */
     extern void fn_8017E3C4(void *, void *, short *); /* a random spot beside the target */
     extern void noopMatrixElementInit(void *);                /* no-op */
     extern void setIdentityTransform(void *);                /* identity transform, all 12 floats */
@@ -546,7 +546,7 @@ done:
                 short groundId;
                 float lift;
                 float targetY;
-                fn_801602B0(&spot);
+                sharedNoopStub(&spot);
                 fn_8017E3C4(arg0, &spot, &groundId);
                 noopMatrixElementInit(xf.rotation);
                 setIdentityTransform(xf.rotation);

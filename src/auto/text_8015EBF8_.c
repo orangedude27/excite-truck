@@ -895,7 +895,7 @@ extern void noopCursorPassthrough(void);
 extern void setVector2D(void *, float, float);
 extern void copyWordPair(void *, void *);
 extern f32 copyXZComponents(f32 *, f32 *);
-extern void fn_801602B0(void);
+extern void sharedNoopStub(void);
 extern s32 field3CAddr(s32);
 extern s32 arrayElementAddr(s32 *, s32);
 extern s32 arrayElementCount(void *);
@@ -954,7 +954,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             getVehicleSlotIndex(n);
             getRegisteredObject();
             t27 = ((int (*)(void))field3CAddr)() + 0x24;
-            ((void (*)(void *))fn_801602B0)(sp10);
+            ((void (*)(void *))sharedNoopStub)(sp10);
             copyXZComponents(sp10, (f32 *)&sp10[t27]);
             sp30[0] = 0; sp30[1] = 0; sp30[2] = 0;
             *(f32 *)&sp30[3] = 0.0f;
@@ -1030,7 +1030,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                 }
             }
             if (ret != 0) {
-                ((void (*)(void *))fn_801602B0)(sp28);
+                ((void (*)(void *))sharedNoopStub)(sp28);
                 fn_8019321C(sp28, sp18, sp68);
                 if (arg1 != 0) copyPoint2D(arg1, sp28);
                 noopVec3ElementInit(sp40);
@@ -1100,7 +1100,7 @@ int absInt(int value) {
 }
 
 /* No-op stub. */
-void fn_801602B0(void) {
+void sharedNoopStub(void) {
 }
 
 s32 field3CAddr(s32 object) {

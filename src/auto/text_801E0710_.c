@@ -264,7 +264,7 @@ extern Vec2_801E0890 fn_80139C5C(void *);
 extern Vec2_801E0890 lerpVec2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern f32 getVec2DistanceSquared(Vec2_801E0890 *, Vec2_801E0890 *);
 extern void copyWordPair(Vec2_801E0890 *, Vec2_801E0890 *);
-extern void fn_801602B0(Vec2_801E0890 *);
+extern void sharedNoopStub(Vec2_801E0890 *);
 extern void addVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void scaleVector2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern void subtractVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
@@ -400,14 +400,14 @@ void buildBoostAreas(void *arg0) {
                         best = i;
                 }
                 copyWordPair(&sp8, &poly->p[(best + 2) % poly->n]);
-                fn_801602B0(&sp10);
+                sharedNoopStub(&sp10);
                 a = &poly->p[best];
                 addVector2(&sp10, a, &poly->p[(best + 1) % poly->n]);
                 scaleVector2(&sp10, &sp10, lbl_80562C80);
-                fn_801602B0(&sp18);
+                sharedNoopStub(&sp18);
                 subtractVector2(&sp18, &sp8, &sp10);
                 normalizeVector2(&sp18);
-                fn_801602B0(&sp20);
+                sharedNoopStub(&sp20);
                 subtractVector2(&sp20, a, &sp10);
                 addScaledVec2((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -dotVec2((f32 *)&sp18, (f32 *)&sp20));
                 rec->quad = createBoostAreaQuad(4);
