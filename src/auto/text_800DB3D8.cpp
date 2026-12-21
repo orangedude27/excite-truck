@@ -3719,7 +3719,7 @@ extern "C" void SetColorElement__Q36nw4hbm3lyt4PaneFUlUc(void* self, u32 index, 
 }
 
 /* Return 0xFF, the default/invalid sentinel used by nw4hbm::lyt panes (color-element indices are 0..0x10). */
-extern "C" s32 fn_800DB958(void) { return 0xFF; }
+extern "C" s32 getNotFoundSentinel(void) { return 0xFF; }
 
 extern "C" void fn_800DB960(void) {
     /* Base nw4hbm::lyt::Pane virtual color-element setter (vtable slot 12, the
