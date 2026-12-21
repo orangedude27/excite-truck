@@ -1994,7 +1994,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
  * arguments between the progress-gauge stage fn_8013F0A0 and the icon/text
  * stage fn_8013F580, and its body compiles to a bare 'blr'.  The original
  * kept the call site, so the (empty) function has to stay in the build. */
-extern "C" void fn_8013F434(void) {
+extern "C" void zoneHudNoopStage(void) {
 
 }
 
@@ -2547,7 +2547,7 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
     playerRecord = records + recordIndex;
     if (((int (*)(int))isActiveGameplay)(playerIndex) == 0) {
         fn_8013F0A0(hud, (void *)playerIndex, playerRecord);
-        ((void (*)(void *, void *, void *))fn_8013F434)(hud, (void *)playerIndex, playerRecord);
+        ((void (*)(void *, void *, void *))zoneHudNoopStage)(hud, (void *)playerIndex, playerRecord);
         fn_8013F580(hud, (void *)playerIndex, playerRecord);
         drawGateStarArt(hud, playerIndex, playerRecord);
         ((void (*)(void *, void *, void *))fn_8013FDB0)(hud, (void *)playerIndex, playerRecord);
