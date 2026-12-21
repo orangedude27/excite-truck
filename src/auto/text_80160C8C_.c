@@ -1530,7 +1530,7 @@ void fn_80162258(void) {
 void fn_8016225C(void) {
 }
 
-int fn_80162260(void) {
+int alwaysZeroStubC(void) {
     /* Unused stub among the popup/menu helpers: always returns zero. */
     return 0;
 }
