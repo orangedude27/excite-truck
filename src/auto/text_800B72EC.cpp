@@ -874,6 +874,7 @@ extern "C" void* constructHomeButton(void*, void* = 0);
 extern "C" void *deleteHomeButtonController(void*, s32);
 extern "C" void fn_800C6CE8(void*);
 extern "C" void fn_800C7998(void*);
+extern "C" void init__Q210homebutton10HomeButtonFv(void*);
 extern "C" s32 VFiPFPATH_SplitDriveAndName(s32, s32, s32, s32);
 extern "C" u16 VFiPFSTR_StrNumChar(s32, s32);
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void*, s32, s32, s32);
