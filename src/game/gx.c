@@ -1746,9 +1746,9 @@ void gxApplyCullMode(int cullMode) {
     GXSetCullMode(gxCullMode);
 }
 
-/* No-op GX draw callback (compiles to a bare return).  fn_802D09E8 calls it with
-   a texture id, a tile's x/y offset and the frame/tile extents while stepping
-   through movie tiles; the arguments are unused. */
+/* No-op draw callback (compiles to a bare return).  The tile-capture stepper
+   calls it with a texture id, a tile's x/y offset and the frame/tile extents
+   while writing tiles; the arguments are unused in this build. */
 void tileCaptureNoopDraw(int tex, int x, int y, int width, int height, int tileSize) {
 }
 
