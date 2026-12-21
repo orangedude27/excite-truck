@@ -104,7 +104,7 @@ extern void musicRequestSong(int);
 extern void requestCreditsFadeOut(void);
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
-extern int fn_802ECF00(int);
+extern int queueSingleMovieByName(int);
 extern int popCreditsSingleMovie(void);
 extern void Abend_Panic(const char *, ...);
 extern void startFadeIn(void);
@@ -148,7 +148,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     }
     valList = getQuietValueFile((void *)(base + CREDITS_VAL_NAME));
     if (valList != 0) {
-        if (fn_802ECF00(lbl_8055C450) == 0) {
+        if (queueSingleMovieByName(lbl_8055C450) == 0) {
             Abend_Panic(base + CREDITS_PUSH_FAIL_MSG, lbl_8055C450);
         }
         startFadeIn();
