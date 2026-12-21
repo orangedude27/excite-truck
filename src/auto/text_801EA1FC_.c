@@ -63,7 +63,7 @@ void refreshCameraProjectionForPlayer(s32 playerIndex, f32 fov) {
     cacheDefaultFovRadians();
     setCameraProjection(fixedNearPlane, distantFarPlane, distantFovRadians);
 }
-void fn_801EA318(void) {
+void noopWorldEndHook(void) {
     /* Empty stub (returns immediately). */
 }
 
