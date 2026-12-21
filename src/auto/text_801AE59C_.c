@@ -3,7 +3,7 @@
 
 typedef signed long s32;
 
-/* Default stub accessor: always reports zero. */
+/* Default hook stub: reports zero. */
 s32 zeroResultHook(void) {
     return 0;
 }
