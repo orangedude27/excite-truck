@@ -133,7 +133,7 @@ struct CarObject {
  };
  #pragma cplusplus reset
 
- s32 fn_80278A1C(void) {
+ s32 resourceExists(void) {
     /* Default predicate stub: unconditionally returns FALSE (0) to callers that test its result. */
     return 0;
 }

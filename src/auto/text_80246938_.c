@@ -106,7 +106,7 @@ extern void initPadStates(void);
 extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
 extern s32 runCupTileSelectScreen(void);
-extern s32 fn_80278A1C(const char *);
+extern s32 resourceExists(const char *);
 extern s32 getEveRecordCount(void);
 extern void *getEveRecord(s32);
 extern void fn_8020C91C(s32);
@@ -497,7 +497,7 @@ extern "C" void runKioskDemoSelection(void) {
         }
         selectResult = ((s32 (*)(void))showKioskText)();
         if (selectResult == -0xEA) {
-            if (fn_80278A1C(attractMovieName) == 0) {
+            if (resourceExists(attractMovieName) == 0) {
                 demoIndex = 1;
             }
             if (demoIndex == 0) {
