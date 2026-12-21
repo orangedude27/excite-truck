@@ -611,7 +611,7 @@ extern "C" void shutdownUiModule(void) {
 #pragma cplusplus reset
 #pragma scheduling on
 extern void fn_8000F4F0(void);
-void drawCountdownTimer(void) {
+/* Tail-call thunk forwarding to the countdown/start-timer renderer (fn_8000F4F0), invoked by race setup once the remaining time drops below its display threshold. */ void drawCountdownTimer(void) {
     /* Tail-call thunk forwarding to the countdown/start-timer renderer
      * (fn_8000F4F0), invoked by race setup once the remaining time drops
      * below its display threshold. */
@@ -2747,10 +2747,16 @@ f32 getCenterItemScale(s32 itemKind) {
 #pragma scheduling on
 #pragma use_lmw_stmw off
 void fn_8000EF74(register s32 arg0) {
+    extern f32 getCenterItemScale(s32);
+    extern s32 getCenterItemColor(s32);
+    extern f32 getHudListTop(s32, f32);
+    extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
+    extern f32 getHudScreenCenterX(void);
     u8 *root;
     u8 *entry1;
     u8 *entry2;
     u8 *root2;
+    s32 i2;
     s32 i1;
     f32 temp_f29;
     f32 temp_f30;
@@ -2764,11 +2770,9 @@ void fn_8000EF74(register s32 arg0) {
         root = (u8 *)&gHudList2;
         entry1 = root;
         temp_f30 = gFloatZero;
-        i1 = 0;
-        while (i1 < *(s32 *)(root + 0x288)) {
+        for (i1 = 0; i1 < *(s32 *)(root + 0x288); i1++) {
             temp_f30 += getCenterItemScale(*(s32 *)(entry1 + 0x40));
             entry1 += 0x40;
-            i1++;
         }
         temp_f30 *= (f32)gUiTextScaleDivisor;
         temp_f28 = getHudListTop(arg0, temp_f30);
