@@ -4543,7 +4543,7 @@ extern "C" void updateRaceEntryIfRaceActive(void *self, s32 id) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-u32 alwaysTrueDispatchStub(void) {
+/* Constant-true predicate stub, reached through a dispatch table; returns 1. */ u32 alwaysTrueDispatchStub(void) {
     /* Constant predicate (returns 1 / true); likely a virtual getter reached through a dispatch table. */
     return 1;
 }
