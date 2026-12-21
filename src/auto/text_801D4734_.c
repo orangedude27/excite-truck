@@ -4070,10 +4070,10 @@ test:
 
 #pragma cplusplus reset
 
-/* No-op stub: the first of a run of four empty callbacks (fn_801D8B50,
+/* No-op stub: the first of a run of four empty callbacks (noopTimedEffectCallback1,
  * fn_801D8B54, fn_801D8B58, fn_801D8B5C) between the timed-effect
  * initializers initTimedEffectFromValues and initTimedEffectWithInterval; does nothing in this build. */
-void fn_801D8B50(void) {
+void noopTimedEffectCallback1(void) {
 }
 
 void fn_801D8B54(void) {
@@ -4084,7 +4084,7 @@ void fn_801D8B58(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
-/* No-op stub: the last of the run of four empty callbacks (fn_801D8B50,
+/* No-op stub: the last of the run of four empty callbacks (noopTimedEffectCallback1,
  * fn_801D8B54, fn_801D8B58, fn_801D8B5C) between the timed-effect
  * initializers initTimedEffectFromValues and initTimedEffectWithInterval; does nothing in this build. */
 void fn_801D8B5C(void) {
