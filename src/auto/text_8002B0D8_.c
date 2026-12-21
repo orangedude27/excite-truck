@@ -141,9 +141,8 @@ int stricmp(unsigned char *str1, unsigned char *str2) {
     }
 }
 
-/* strcmp/strncmp thunk: tail-call the locale-aware n-byte string comparator _strcoll. */
+/* Tail-call thunk delegating to _strcoll, the locale-aware n-byte string comparator. */
 void strcollThunk(void) {
-    /* Tail-call thunk delegating to _strcoll, a bounded locale-aware case-insensitive string comparison (strnicmp equivalent). */
     _strcoll();
 }
 
