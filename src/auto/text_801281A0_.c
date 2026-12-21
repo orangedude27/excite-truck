@@ -416,9 +416,8 @@ void noopStub80129214(void) {
 
 }
 
-/* No-op placeholder hook; one of a run of adjacent empty stubs
- * (noopStub80129214, noopStub80129218, ...) that intentionally do nothing. */
-/* No-op placeholder hook; one of a run of adjacent empty stubs that intentionally do nothing. */ void noopStub80129218(void) {
+/* No-op placeholder hook; one of a run of adjacent empty stubs that intentionally do nothing. */
+void noopStub80129218(void) {
 
 }
 
