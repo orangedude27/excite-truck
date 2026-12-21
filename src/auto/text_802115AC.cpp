@@ -3035,7 +3035,7 @@ extern "C" void widgetWrapperSlot2CStub(void) {
 
 }
 
-extern "C" void uiWidgetSlot50Stub(void) {
+/* Empty default of the base widget class (vtable sUiWidgetVtable) at slot 0x50 (vf18), between the update hook at 0x4C and the enable-flag setter at 0x58. */ extern "C" void uiWidgetSlot50Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
