@@ -1762,7 +1762,7 @@ void panicLocalFlareSourceUnsupported(void) {
  * updateSkyPlaneMask, PointFacing's drawPointFacing).  Flares draw nothing at all:
  * trackmod has no support for local flare sources, which the class's
  * +0x10 method (panicLocalFlareSourceUnsupported) reports by panicking. */
-void fn_801F4280(void) {
+void drawFlareSourceNoop(void) {
 
 }
 
