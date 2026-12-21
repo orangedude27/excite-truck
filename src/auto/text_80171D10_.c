@@ -2175,11 +2175,11 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
 #pragma cplusplus reset
 extern float lbl_80561AEC;
 /* No-argument float query with a fixed answer: always returns the constant 7.75 (lbl_80561AEC). */
-float fn_801757A8(void) { return lbl_80561AEC; }
+float getSevenPointSevenFiveScalar(void) { return lbl_80561AEC; }
 
 /* No-argument query with a fixed answer: this object always reports true (1).
-   Sits beside fn_801757A8 (constant float) and updateRangeCallbackState (computed status query). */
-/* No-argument query stub that always reports true (1), beside the constant-float fn_801757A8. */ int alwaysTrueStatusQuery(void) { return 1; }
+   Sits beside getSevenPointSevenFiveScalar (constant float) and updateRangeCallbackState (computed status query). */
+/* No-argument query stub that always reports true (1), beside the constant-float getSevenPointSevenFiveScalar. */ int alwaysTrueStatusQuery(void) { return 1; }
 
 #pragma push
 #pragma cplusplus on
