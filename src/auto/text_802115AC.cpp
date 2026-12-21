@@ -2271,7 +2271,7 @@ extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
 #pragma pop
 
 #pragma use_lmw_stmw reset
-extern "C" void openMessageDialog(s32 title, s32 message) {
+/* Open a message dialog with the given title and body text via runMessageDialogFlow, using default options. */ extern "C" void openMessageDialog(s32 title, s32 message) {
     /* Open a message dialog with the given title and body text, using the default options. */
     ((s32 (*)(s32, s32, s32))runMessageDialogFlow)(title, message, 0);
 }
