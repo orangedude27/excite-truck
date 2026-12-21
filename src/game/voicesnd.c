@@ -1093,10 +1093,8 @@ void voiceSndSetUnused30(VoiceSnd *snd, float value) { snd->unused30 = value; }
 #undef kSndVoiceSet3DMsg
 }
 
-/* Return the configured length (in seconds) of this voice sound. */
-float voiceSndGetLength(void *snd) {
-    return ((VoiceSnd *)snd)->length;
-}
+/* Return the configured length (in seconds) of this voice sound (VoiceSnd+0x48). */
+float voiceSndGetLength(VoiceSnd *snd) { return snd->length; }
 
 /* "SndVoice" (the voice backend's Sound object, vtable lbl_8033C3F4), vtable
  * slot +0x58: the Sound interface method between Set3D (+0x54, which only
