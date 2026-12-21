@@ -72,7 +72,7 @@ char *getDrivmodHelper(int drivmod, int helperName) {
 }
 
 /* No-op stub: called during scene setup but does nothing (a single `blr`). */
-void fn_801FFB70(void) {
+void noopWorldEndTeardownHook(void) {
 
 }
 

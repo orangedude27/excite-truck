@@ -236,7 +236,7 @@ void beginRaceScene(long sceneData) {
     extern void destroyRaceResultTables(void);
     extern void destroyCarInfo(void);
     extern void deactivateView(void);
-    extern void fn_801FFB70(void);
+    extern void noopWorldEndTeardownHook(void);
     extern void shutdownWheelMods(void);
     extern void releaseCachedResources(void);
     extern void mrModelClearNameOverrides(void);
@@ -307,7 +307,7 @@ void beginRaceScene(long sceneData) {
     destroyRaceResultTables();
     destroyCarInfo();
     deactivateView();
-    fn_801FFB70();
+    noopWorldEndTeardownHook();
     shutdownWheelMods();
     releaseCachedResources();
     mrModelClearNameOverrides();
