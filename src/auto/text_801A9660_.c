@@ -2149,7 +2149,7 @@ unsigned char isObstacleActive(void *obstacle) {
 }
 
 /* Default callback stub: reports a zero result (nothing to return). */
-long fn_801AD868(void) {
+long obstacleStubReturnZero(void) {
     return 0;
 }
 
