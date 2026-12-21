@@ -130,7 +130,7 @@ u32 getDebugViewModeName(s32 mode) {
 
 /* Return the material set the debug viewer is currently on: the UMatSet entry
  * at the global material-set index (callers use the tail-call's return value). */
-void getCurrentMaterialSet(void) {
+/* Returns the material set the debug viewer is currently on: getMaterialSetAt() applied to the global material-set index debugMaterialSetIndex. */ void getCurrentMaterialSet(void) {
 #define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     getMaterialSetAt(matSetIndex);
 #undef matSetIndex
