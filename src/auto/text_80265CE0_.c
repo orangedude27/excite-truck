@@ -85,7 +85,7 @@ extern void fn_80128668(void *);
 /* No-op per-step subsystem hook: called from the main game step (fn_80177F40)
  * alongside the other subsystem update hooks, after clearing gGameState+0x2E0.
  * This build leaves it empty. */
-void fn_80265D84(void) {}
+void stepEmptySubsystemHook(void) {}
 
 /* No-op stub: called near the end of fn_80177F40's state transition; this build
    leaves it empty. */

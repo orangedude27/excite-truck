@@ -312,7 +312,7 @@ void fn_8026C014(int);
 void expireReplayHistory(int, int);
 void updateAllPhysicsListeners(void);
 int isTileCaptureActive(void);
-void fn_80265D84(void);
+void stepEmptySubsystemHook(void);
 void fn_80265D88(void);
 void updateGreenFlag(void);
 void updateAllJumpCamSlots(void);
@@ -383,7 +383,7 @@ void fn_80177F40(void)
   }
   flag = physicsReadyFlag;
   *((int *) (base + 0x2E0)) = 0;
-  fn_80265D84();
+  stepEmptySubsystemHook();
   updateGreenFlag();
   updateAllJumpCamSlots();
   updateDamageCarInfoTable();
