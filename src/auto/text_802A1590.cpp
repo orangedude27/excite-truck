@@ -789,7 +789,7 @@ loop_test:
     advanceParticleSystem(*(s32 *)((char *)arg0 + 0x10));
 }
 #pragma pop
-extern "C" void drawTrailHandlerParticles(void *owner) {
+/* Terrain-trail handler draw virtual: render the handler's particle system (pointer at +0x10) via drawParticleSystem. */ extern "C" void drawTrailHandlerParticles(void *owner) {
     // Render the particle system held at offset 0x10 of the owner object (tail call).
     drawParticleSystem((void*)*(void**)((char*)owner + 0x10));
 }
