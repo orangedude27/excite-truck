@@ -645,7 +645,7 @@ void freeGroundDescThunk(void) {
 }
 
 /* Wrapper that calls the ground/collision init routine with no explicit argument. */
-void fn_801DCE0C(void) {
+void initGroundFromTrackFile(void) {
     ((void (*)(void))initGroundData)();
 }
 
