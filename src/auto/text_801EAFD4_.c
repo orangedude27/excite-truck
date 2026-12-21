@@ -661,9 +661,6 @@ void resolveStoredPointer(void *stored, s32 contextBase) {
     if (*(s32 *)stored) *(s32 *)stored += contextBase;
 }
 
-extern s32 gParamModelHandle;
-extern s32 gSoundModelHandle;
-extern s32 *gEBSceneContext;
 extern s32 releaseResource(s32);
 extern void runUIFallbackCleanup(void);
 extern void initEnvironmentSystems(void);
