@@ -456,10 +456,9 @@ void freeRingAllocBlock(s32 block) {
     MemFreeRing(block, 1);
 }
 
-/* Free a block that was allocated through MemAllocPhys (allocator source id 2):
-   hand it and its source id to MemFreeRing, which routes it to the right heap. */
+/* Free a block allocated through MemAllocPhys (allocation source id 2):
+   hand it and the source id to MemFreeRing, which routes it to the right heap. */
 void freePhysBlock(s32 block) {
-    /* Free a "MemAllocPhys" heap block (allocation source id 2) through the ring-buffer free routine. */
     MemFreeRing(block, 2);
 }
 
