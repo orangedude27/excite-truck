@@ -868,9 +868,9 @@ void GXInitLightAttnA_801BF188(void *light, float a, float b, float c) {
     ((float *)dst)[2] = z;
 }
 
-/* No-op stub. */
+/* Empty hook called once at the end of runVehicleSimStep, after the per-car
+ * physics and angle write-back. */
 void noopVehicleSimStepHook(void) {
-
 }
 
 /* Set the pending flag byte of vehicle-pool slot `slot` in the pool's
