@@ -1657,7 +1657,7 @@ void fn_801F73F0(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 /* Draw the manual cloth group: drawVisibleClothMeshes walks the 0x54-byte ClothEntry
  * array in gNonUniformClothGroup (entry count at +0x2A0) and draws each entry whose
  * active flag (+0x38, set by the simulation pass fn_801F73F0) is set. */
-void drawManualClothGroup(void) { drawVisibleClothMeshes((ClothEntry *)gNonUniformClothGroup); }
+/* Draw step of the manual (non-uniform) cloth group: draws the active entries of gNonUniformClothGroup via drawVisibleClothMeshes (simulation twin: fn_801F73F0). */ void drawManualClothGroup(void) { drawVisibleClothMeshes((ClothEntry *)gNonUniformClothGroup); }
 
 extern char lbl_8033AD7C[], lbl_8033AD88[];
 extern float lbl_80562FB8;
