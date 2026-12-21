@@ -90,7 +90,7 @@ void fn_80253258(void)
   v1[0] = 0.0f;
   v1[1] = 250.0f;
   v1[2] = -150.0f;
-  v2[0] = (-1.0f) * v1[0];
+  v2[0] = (float)(double)v1[0] * (-1.0f);
   v2[1] = v1[1] * ((0, -1.0f));
   v2[2] = v1[2] * ((0, -1.0f));
   PSVECNormalize(v2, v2);
@@ -1425,14 +1425,15 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
             index2 = 0;
             while (index2 < gCarStreamRecordCount) {
                 if (((unsigned int)__cntlzw((unsigned int)getLoadState(*(s32 *)((u8 *)*cursor2 + 0x20))) >> 5)) {
+                    void **slot2;
                     void *obj2;
-                    void **slot2 = &gCarStreamRecords[index2];
-                    obj2 = *slot2;
+                    obj2 = gCarStreamRecords[index2];
                     if (obj2) {
                         destroyResourceHandle(*(s32 *)((u8 *)obj2 + 0x20));
                         ((s32 (*)(void *))fn_80128668)(obj2);
                     }
                     gCarStreamRecordCount--;
+                    slot2 = &gCarStreamRecords[index2];
                     memmove(slot2, slot2 + 1, (gCarStreamRecordCount - index2) * 4);
                     goto finish;
                 }
@@ -1453,13 +1454,13 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
 
 /* Run the cleanup routine on the object stored at holder+8, releasing its
    resources and clearing its active flag. */
-void fn_80255904(void *holder) {
+void destroyHeldUiCarObject(void *holder) {
     extern void destroyUiCarObject(void *);
     destroyUiCarObject(*(void **)((u8 *)holder + 8));
 }
 
 /* Return the active flag (byte 0) of the UI car object held at holder+8. */ u8 isUiCarObjectActive(void *holder) {
-    /* Read the active flag (byte 0) of the object referenced by holder+8, the same byte fn_80255904 clears. */
+    /* Read the active flag (byte 0) of the object referenced by holder+8, the same byte destroyHeldUiCarObject clears. */
     return **(u8 **)((u8 *)holder + 8);
 }
 

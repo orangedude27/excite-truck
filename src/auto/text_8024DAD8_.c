@@ -2457,7 +2457,7 @@ extern "C" void fn_80251B04(void *arg0) {
 
 #pragma scheduling on
 #pragma optimize_for_size reset
-extern void fn_80255904(s32);
+extern void destroyHeldUiCarObject(s32);
 extern void hideActiveWindowGroup(s32, f32);
 extern void requestFadeResult(void *, s32);
 extern void *operatorNew(u32, void *);
@@ -2491,7 +2491,7 @@ void resetMenuScreenState(void *__restrict object) {
     float zeroValue;
     int zero;
     float maxValue;
-    fn_80255904(*(s32 *)((char *)object + 0x20));
+    destroyHeldUiCarObject(*(s32 *)((char *)object + 0x20));
     zeroValue = lbl_80563960;
     zero = 0;
     maxValue = lbl_805639C0;
