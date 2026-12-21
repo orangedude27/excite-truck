@@ -4163,7 +4163,7 @@ extern void forceWeatherRefresh(void); /* sets gForceWeather */
 #pragma scheduling on
 /* No-op method of the LightningASE effect system (whose name accessor is
  * getLightningAseName); its body is empty. */
-void noopLightningAseCallback(void) {
+/* Empty virtual slot of the LightningASE effect system (the "LightningASE" element): no work to do, returns immediately. */ void noopLightningAseCallback(void) {
 }
 
 /* Name accessor: returns the "LightningASE" identifier string for this effect system. */
