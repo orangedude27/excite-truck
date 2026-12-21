@@ -102,7 +102,7 @@ struct FxSpawnQueue {
 /* the live instance count: word 0x50 of the queue, right after the 16 slots */
 #define FX_SPAWN_COUNT (fxSpawnQueue[0x50])
 
-/* One spark in a spark emitter's pool: fn_8028BED4 spawns them, fn_8028BFEC
+/* One spark in a spark emitter's pool: fn_8028BED4 spawns them, updateSparkSystem
    ages them (dropping the ones older than the emitter's life) and fn_8028C11C
    draws each as a short streak from its position along its velocity. */
 struct Spark {
@@ -217,7 +217,7 @@ extern void updateExplosionSpawns(void);
 #define drawTrailEmitter fn_8028CA70
 #define updateSpawnQueue updateExplosionSpawns
 extern void fn_8028BD5C(s32);
-extern void fn_8028BFEC(s32);
+extern void updateSparkSystem(s32);
 extern void updateGlassShards(s32);
 
 extern void fn_80288A70(void *, f32 *, f32);
@@ -1108,9 +1108,9 @@ void resetSparkSystem(s32 sparkSystem) {
     *(f32 *)(sparkSystem + 0xd8) = zero;
 }
 
-/* Thin tail-call wrapper: forward the effect-list handle to fn_8028BFEC, which ages/filters its spark entries. */
+/* Thin tail-call wrapper: forward the effect-list handle to updateSparkSystem, which ages/filters its spark entries. */
 void fn_8028BD5C(s32 effectList) {
-    fn_8028BFEC(effectList);
+    updateSparkSystem(effectList);
 }
 
 extern s32 getCurrentPlayerIndex(void);
@@ -1229,7 +1229,7 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0)
 extern f32 readFrameTime(void);
 extern f32 kScalarHalf, kScalarOne, lbl_80564338, gravityAccel;
 #pragma scheduling on
-void fn_8028BFEC(s32 arg0) {
+void updateSparkSystem(s32 arg0) {
     struct Entry { f32 x, y, z, vx, vy, vz, age; };
     struct List { struct Entry *data; s32 count; s32 pad; f32 time; };
     struct Vel { f32 x, y, z; };
