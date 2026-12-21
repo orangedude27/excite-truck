@@ -3163,7 +3163,7 @@ extern "C" void fn_80215CD4(void) {
  * and shows it again once its 1.5 s timer expires (slot 0x1C tickTimedUiGroup /
  * tickTimedUiGroupCopy), while slot 0x58 reports whether it is still running.  None of
  * the three vtables overrides this slot, so the default does nothing. */
-extern "C" void fn_80215CD8(void *controller) {
+extern "C" void timedUiGroupDefaultSlot48(void *controller) {
 
 }
 
