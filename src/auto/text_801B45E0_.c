@@ -652,12 +652,11 @@ extern int __dt__15shdStateMachineFv_801B496C();
 }
 
 void activateReplayStateMachine(void) {
-    /* Mark the replay state-machine singleton as active: set the byte-0 step flag
-     * of gReplayQueue to 1 (the flag the replay reset resetReplayState clears). */
+    /* Mark the replay state-machine singleton active: set gReplayQueue's byte-0
+     * step flag to 1 (the flag resetReplayState clears); called from the race
+     * step sequence. */
     #define gReplayQueue  lbl_8055E6D8
-    #define SetStepFlag   markReplayStateMachineActive
-    SetStepFlag(gReplayQueue);
-    #undef SetStepFlag
+    markReplayStateMachineActive(gReplayQueue);
     #undef gReplayQueue
 }
 
