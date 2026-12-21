@@ -1029,7 +1029,7 @@ float GetPlayerSpeed(long playerIndex) {
     return *(float *)(playerBase + 0x38) * ((float *)scaleWords)[scaleIndex];
 #undef CurrentPlayerIndex
 #undef sPlayerConfigs
-#undef sRacerCount
+
 #undef sSpeedScaleTable
 }
 #pragma scheduling on
