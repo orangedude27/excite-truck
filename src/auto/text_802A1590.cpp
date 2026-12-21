@@ -2240,7 +2240,7 @@ extern "C" s32 drawParticleSystem(void *arg0) {
 
 /* getType() implementation for the type-1 terrain item handler: returns its fixed type id, 1
  * (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 1 selects the initDustTrailHandler handler). */
-extern "C" u32 getDustTrailHandlerType(void) { return 1; }
+/* getType() virtual for the dust trail handler: returns its fixed type id 1, the key createTerrainTrailHandler's cache uses to pick initDustTrailHandler. */ extern "C" u32 getDustTrailHandlerType(void) { return 1; }
 
 // getType() implementation for the type-2 terrain item handler (vtable lbl_80349B50):
 // returns its fixed type id, 2 (one of the ids 1-6 the createTerrainTrailHandler cache keys on;
