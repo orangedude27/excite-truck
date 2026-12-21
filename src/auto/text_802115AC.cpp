@@ -217,7 +217,7 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 extern u8 kNoLastLayoutSentinel[];
-extern "C" s32 fn_80214E10(s32, s32, s32);
+extern "C" s32 runMessageDialogFlow(s32, s32, s32);
 extern "C" s32 defaultResultCallback(void);
 #pragma small_data on
 extern "C" s32 lbl_802F9EB8[];
@@ -2176,7 +2176,7 @@ extern "C" void playUiSound(s32 groupIndex) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma small_data on
-extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
     s32 stack[47];
     s32 *ctx, *values;
     s32 state, zero;
@@ -2273,7 +2273,7 @@ extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw reset
 extern "C" void openMessageDialog(s32 title, s32 message) {
     /* Open a message dialog with the given title and body text, using the default options. */
-    ((s32 (*)(s32, s32, s32))fn_80214E10)(title, message, 0);
+    ((s32 (*)(s32, s32, s32))runMessageDialogFlow)(title, message, 0);
 }
 
 #pragma push
