@@ -13,10 +13,10 @@ struct StaticDtorRecord {
 extern struct StaticDtorRecord lbl_8055DFD8[1];
 extern void fn_8000D838(struct StaticDtorRecord *record);
 /* Register this file-scope object's static destructor into the global chain. */
-void fn_80129C1C(void) {
+void linkDtor_8055DFD8(void) {
     fn_8000D838(lbl_8055DFD8);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80129C1C_0)(void) = fn_80129C1C;
+__declspec(section ".ctors") void (* const _ctor_fn_80129C1C_0)(void) = linkDtor_8055DFD8;
 #pragma force_active reset
