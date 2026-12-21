@@ -106,7 +106,7 @@ extern char lbl_8034D198[];
 
 /* FileCd_free: no-op deallocator for the one static FileCd block handed out by
  * FileCd_alloc (allocFileCdBlock); the block is static and never actually returned. */
-void fileCdFreeBlock(void) {}
+/* No-op deallocator for the one static FileCd block handed out by allocFileCdBlock; the block is never actually returned. */ void fileCdFreeBlock(void) {}
 
 #define FileCd_alloc allocFileCdBlock /* the one static FileCd block */
 #define FileCd_free fileCdFreeBlock  /* which is never returned to it */
