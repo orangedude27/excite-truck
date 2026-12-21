@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 static inline s32 F2I_80159708(f32 f) { return (s32)f; }
-extern "C" void fn_8014AEC8(void*);
+extern "C" void getSlipAngle(void*);
 extern "C" s32 isNearlyZero(f32);
 extern "C" s32 getBonusTrackerRecordCount(void*);
 extern "C" void stepBonusTrackerAward(void*);
@@ -1699,7 +1699,7 @@ extern "C" f32 BonusTracker_updateFromPlayer(void* tracker, void* player) {
     };
     BonusTrackerVtbl* self = (BonusTrackerVtbl*)tracker;
     flag272 = 0;
-    fn_8014AEC8(player);
+    getSlipAngle(player);
     if (((s32 (*)(void))isNearlyZero)() != 0 && self->canTrackPlayer(player) != 0) {
         if (playerProgress > playerLevel) self->onLevelReached();
         f32 speed = getFramePlayerSpeed(player);

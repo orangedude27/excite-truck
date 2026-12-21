@@ -170,7 +170,7 @@ extern "C" float lbl_80562C2C;
 extern "C" float lbl_80562C30;
 extern "C" float lbl_80562C34;
 extern "C" float lbl_80562C38;
-extern "C" float fn_8014AEC8(void *);
+extern "C" float getSlipAngle(void *);
 extern "C" int isNearlyZero(float);
 extern "C" void *GetRacerCount(void);
 extern "C" void showPaneText(void *, void *);
@@ -246,7 +246,7 @@ extern "C" int fn_801DF93C(int arg0)
   mgr = (char *) gEffectManager;
   base = (char *) lbl_803395D8;
   subject = GetPlayerCarIndex(arg0);
-  if (isNearlyZero(fn_8014AEC8((void *) getCarTableSlot(subject))) != 0)
+  if (isNearlyZero(getSlipAngle((void *) getCarTableSlot(subject))) != 0)
   {
     return 0;
   }

@@ -21,7 +21,7 @@ extern void stampNodeTimestamp(void *);
 extern void removeNodeFromList(void *);
 extern s32 iterGetCurrentNode(void *);
 extern s32 getEventType(void *);
-extern f32 fn_8014AEC8(void *);
+extern f32 getSlipAngle(void *);
 extern f32 getEventCount(void *);
 extern u8 isNodeFlag5Set(void *);
 extern u8 getNodeActiveFlag(void *);
@@ -903,8 +903,8 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
             if ((*((s32 *) (r24 + 0x1254))) == 0)
             {
               getRegisteredObject(*((s32 *) (r24 + 0x1268)));
-              fn_8014AEC8(it);
-              if (!isNearlyZero(fn_8014AEC8(it)))
+              getSlipAngle(it);
+              if (!isNearlyZero(getSlipAngle(it)))
               {
                 iterGetCurrentNodeC(it);
                 if (getEventType(it) == 0xD)
@@ -1161,7 +1161,7 @@ extern f32 sCurrentGameTime;
 /* Return the s32 type/id field at offset 0x10C of this event object. */ s32 getEventType(void *evt) { return *(s32 *)((u8 *)evt + 0x10C); }
 
 /* Return the floating-point field at offset 0x2690 of this event object. */
-f32 fn_8014AEC8(void *event) { return *(f32 *)((u8 *)event + 0x2690); }
+f32 getSlipAngle(void *event) { return *(f32 *)((u8 *)event + 0x2690); }
 
 /* Set the event's float count at +0x104 (paired with getEventCount). */ void setEventCount(void *evt, f32 count) {
     /* Set the floating-point value at offset 0x104 of the event object (paired getter: getEventCount). */
