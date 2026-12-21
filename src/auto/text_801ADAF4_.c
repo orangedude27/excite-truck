@@ -156,8 +156,8 @@ void fn_801ADB2C(void *subObject) {
 
 extern void setDynoAttrUnknown(void **);
 /* Forwards to setDynoAttrUnknown, which notifies the interface object held at +0x240; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
-void setDynoAttrUnknownThunk(void *subObject) {
-    setDynoAttrUnknown((void **)((u8 *)subObject - 0x23C));
+/* Vtable thunk: recover the obstacle owner from the sub-object pointer (-0x23C) and set its dyno attribute to "unknown". */ void setDynoAttrUnknownThunk(void *obstacle) {
+    setDynoAttrUnknown((void **)((u8 *)obstacle - 0x23C));
 }
 
 extern void getObstacleNotifier(void **);
