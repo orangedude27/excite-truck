@@ -1080,7 +1080,7 @@ void voiceSndSetUnused2c(VoiceSnd *snd, float value) { snd->unused2c = value; }
 void fn_8020BC80(VoiceSnd *snd, float value) { snd->unused30 = value; }
 
 /* Store the unused effect float at +0x34 of a VoiceSnd (its voice setter does nothing in this build). */
-void fn_8020BC88(VoiceSnd *snd, float value) { snd->unused34 = value; }
+void voiceSndSetUnused34(VoiceSnd *snd, float value) { snd->unused34 = value; }
 
 /* Set the effect-send (aux) flags of a VoiceSnd (consumed by the mixer voiceMixerUpdate). */
 /* Store the effect-send (aux) flags a VoiceSnd will hand to the mixer's voiceMixerUpdate. */ void voiceSndSetAuxFlags(VoiceSnd *snd, int auxFlags) { snd->auxFlags = auxFlags; }
