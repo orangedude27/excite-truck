@@ -541,8 +541,8 @@ void* __dt__Q28PSSystem7SeqHeapFv_80156A4C(void* seqHeap, s32 shouldDelete) {
 }
 
 /* Return the offset-4 field of a PSSystem object. */
-s32 getSeqHeapCachedRefC(void *object) {
-    return ((s32 *)object)[1];
+/* PSSystem::SeqHeap virtual (vtable lbl_8032E46C slot 0x10): return the cached-object reference stored at +4 of the heap object. */ s32 getSeqHeapCachedRefC(void *seqHeap) {
+    return ((s32 *)seqHeap)[1];
 }
 
 /* Return the offset-4 field of a PSSystem object. */
