@@ -1506,7 +1506,7 @@ extern s32 gxRenderStateFlags;
 
 /* CPU-lighting callback thunk: forwards to drDrawSurfCpuLit to rebuild and draw
  * this light-map surface's display list. */
-void drDrawSurfCpuLitThunk(void *surface) {
+/* CPU-lighting thunk: forwards to drDrawSurfCpuLit so the two-pass-alpha path rebuilds and draws this light-map surface's display list. */ void drDrawSurfCpuLitThunk(void *surface) {
     drDrawSurfCpuLit(surface);
 }
 
