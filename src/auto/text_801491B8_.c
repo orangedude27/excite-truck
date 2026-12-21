@@ -24,7 +24,7 @@ extern s32 getEventType(void *);
 extern f32 fn_8014AEC8(void *);
 extern f32 getEventCount(void *);
 extern u8 isNodeFlag5Set(void *);
-extern u8 fn_8014AEE8(void *);
+extern u8 getNodeActiveFlag(void *);
 extern void advanceActiveTimer(void *);
 extern s32 iterGetCurrentNodeC(void *);
 extern void initChildListIterator(void *, void *, s32);
@@ -889,7 +889,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
       iterGetCurrentNodeC(it);
       advanceActiveTimer(it);
       iterGetCurrentNodeC(it);
-      if (fn_8014AEE8(it) == 0)
+      if (getNodeActiveFlag(it) == 0)
       {
         iterGetCurrentNodeC(it);
         if (isNodeFlag5Set(it) != 0)
@@ -1178,7 +1178,7 @@ void fn_8014AED0(void *event, f32 value) {
     return ((u8 *)node)[5];
 }
 
-u8 fn_8014AEE8(void *object) {
+u8 getNodeActiveFlag(void *object) {
     /* Return the "active" flag byte at offset +4 of the iterator/object. */
     return ((u8 *)object)[4];
 }
