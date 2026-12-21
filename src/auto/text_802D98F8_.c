@@ -193,7 +193,7 @@ extern void shutdownDrawAndTextureState(void);
     OSSetPowerCallback((OSStateCallback)onPowerButtonPressed);
 }
 
-void unregisterAIDmaCallback(void) {
+/* Unregister the AI DMA callback by clearing the global AI DMA callback slot to NULL. */ void unregisterAIDmaCallback(void) {
     /* Unregister the AI DMA callback (the DVD state poller fn_802D992C) by clearing it to NULL. */
     AIRegisterDMACallback_800591F0(0);
 }
