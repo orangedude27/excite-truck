@@ -440,7 +440,7 @@ extern "C" const char sArcResourceAccessorFile[];
 extern "C" const char sArcResourceAssertMsg[];
 extern "C" { DECL_SECTION(".sdata") extern const char sArcCurrentDir[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char sArcParentDir[]; }
-extern "C" u32 fn_80116BCC(void *);
+extern "C" u32 arcCloseDir(void *);
 extern "C" s32 initializeVfFileSystem(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
@@ -23094,7 +23094,7 @@ extern "C" s32 findArcFileByName(ARCHandle *handle, const char *name) {
             break;
         }
     }
-    if (!fn_80116BCC(&dir))
+    if (!arcCloseDir(&dir))
         Panic__Q26nw4hbm2dbFPCciPCce(sArcResourceAccessorFile, 0x4D, sArcResourceAssertMsg);
     return result;
 }
