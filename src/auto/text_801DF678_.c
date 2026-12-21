@@ -584,7 +584,7 @@ extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
 #pragma cplusplus reset
 
 /* No-op stub. */
-void noopEffectUnitStub(void) {
+/* Empty stand-in for an effect unit's update/callback slot. */ void noopEffectUnitStub(void) {
 
 }
 
