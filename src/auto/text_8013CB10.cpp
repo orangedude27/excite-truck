@@ -4719,7 +4719,7 @@ extern "C" s32 zoneStubReturnZero(void) {
 /* Zone-system vtable callback stub (run fn_801442D4..fn_80144358): always reports zero (false). */
 extern "C" s32 alwaysFalseZoneStub(void) { return 0; }
 
-extern "C" s32 unimplementedZoneCallback(void) {
+/* Unimplemented zone-system virtual callback: always reports false (returns 0). */ extern "C" s32 unimplementedZoneCallback(void) {
     /* Trivial stub in this vtable's callback group; always returns 0 (false). */
     return 0;
 }
