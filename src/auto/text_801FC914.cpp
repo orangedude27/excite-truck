@@ -1625,7 +1625,7 @@ extern "C" char* strncpy(char*, const char*, unsigned long);
 
 /* No-op virtual method (vtable sLinearDroneTmhVtable, slot 0x1C) of the drone-holder class
  * that owns the DroneManager entry point addLargeDronePathEntry; the sibling class at
- * vtable vtbl_HermiteDroneTMH leaves its slot 0x1C (fn_801FF110) empty as well. */
+ * vtable vtbl_HermiteDroneTMH leaves its slot 0x1C (noopHermiteDroneTmhVirtual1C) empty as well. */
 /* Empty virtual method at slot 0x1C of the linear-drone TMH vtable. */ extern "C" void noopLinearDroneTmhVirtual1C(void *self) {
 
 }
@@ -2069,7 +2069,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
 
 /* No-op DroneManager hook: retained as an empty function (its body does nothing
  * in this build), adjacent to the draw-pass wrapper drawDroneManager. */
-extern "C" void fn_801FF110(void) {
+extern "C" void noopHermiteDroneTmhVirtual1C(void) {
 
 }
 struct Obj_801FEF90 {
