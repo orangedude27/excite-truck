@@ -1209,7 +1209,7 @@ void initExtImpTabPool(int count) {
 }
 
 /* Empty stub. */
-void fn_8017D358(void) {
+void noopStub8017D358(void) {
 
 }
 
