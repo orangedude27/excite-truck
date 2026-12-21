@@ -1945,7 +1945,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 
 /* Empty nw4r::ef::Effect virtual hook; reached through the fn_8029EF40 wrapper
  * and left as a no-op in this build. */
-void noopEffectVirtualHook(void) {
+/* Empty nw4r::ef::Effect virtual hook reached through the wrapper thunk; no-op in this build. */ void noopEffectVirtualHook(void) {
 }
 
 /* Empty nw4r::ef::Effect virtual hook; reached through the fn_8029EF44 wrapper
