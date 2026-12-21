@@ -11,7 +11,7 @@ extern void freeCarStateTable(void); /* free the table and clear its pointer */
 }
 
 /* Forward to carstate teardown: freeCarStateTable frees the table. */
-void freeCarStateTableThunk(void) {
+/* Thunk that tail-calls freeCarStateTable to free the "cs_block" carstate table. */ void freeCarStateTableThunk(void) {
     freeCarStateTable();
 }
 
