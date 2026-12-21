@@ -717,7 +717,7 @@ extern void fn_802E5828(void); /* SPU voice layer, slot +0x44 of the device: emp
  * That routine is empty in this build, and the "Null Mixer" device answers the
  * same slot with an empty function of its own (nullMixerDeviceMethodStub), so neither sound
  * device in this game does anything here. */
-void fn_8020B340(void) {
+void voiceMixerDeviceNoopSlot40(void) {
     fn_802E5824();
 }
 
