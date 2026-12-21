@@ -2947,7 +2947,7 @@ extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
 extern "C" u8 fn_80170E90(void *);
 extern "C" s32 fn_80170E88(void *);
 extern "C" f32 fn_80170E80(f32 *);
-extern "C" s32 fn_80170E78(void *);
+extern "C" s32 getCarSlotIndex(void *);
 extern "C" void advanceRouteWaypoint(void *, void *);
 extern "C" void fn_8016DE20(void *);
 extern "C" void fn_802E317C(const char *);
@@ -3075,9 +3075,9 @@ extern "C" void fn_80170414(void *arg0) {
                     temp_r22 = fn_80170E88((void *)temp_r23);
                     temp_f30 = fn_80170E80((f32 *)((u8 *)arg0 + 0x38));
                     *(f32 *)(ringChallengeRecordAddr(__repair_hoisted, (*(s32 *)((char *)(arg0) + 0x5C))) + 3) = temp_f30;
-                    fn_80170E78((void *)temp_r22);
+                    getCarSlotIndex((void *)temp_r22);
                     temp_r23_2 = activateNearbyRecords();
-                    temp_r3_3 = countGroupEntriesPassed(&sp8, fn_80170E78((void *)temp_r22));
+                    temp_r3_3 = countGroupEntriesPassed(&sp8, getCarSlotIndex((void *)temp_r22));
                     if ((temp_r3_3 == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) == 0)) {
                         (*(u8 *)((char *)(arg0) + 0x7A)) = 1U;
                         resetRingSetModels((u8 *)arg0 + 0x30);
@@ -3410,7 +3410,7 @@ void advanceRouteWaypoint(void *route, void *vehicle) {
 #pragma use_lmw_stmw on
 /* Read the car index/id at +0x1EC of the given vehicle object (sibling getter
  * of the TObj4C accessor family fn_80170E80/88/90). */
-s32 fn_80170E78(void *vehicle) { return *(s32 *)((u8 *)vehicle + 0x1ec); }
+s32 getCarSlotIndex(void *vehicle) { return *(s32 *)((u8 *)vehicle + 0x1ec); }
 
 f32 fn_80170E80(f32 *ptr) {
     /* Return the float value pointed to by ptr (identity accessor kept as a separate function). */
@@ -3426,7 +3426,7 @@ s32 fn_80170E88(void *entry) {
 }
 
 /* Read the byte flag at +8 of an item/entry object handled by the TObj4C
- * accessor family (fn_80170E78/80/88 are its sibling field getters). */
+ * accessor family (getCarSlotIndex/80/88 are its sibling field getters). */
 u8 fn_80170E90(void *entry) { return *(u8 *)((u8 *)entry + 8); }
 
 extern char gRingChallengeStrings[];
