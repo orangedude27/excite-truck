@@ -2521,8 +2521,8 @@ extern "C" void refreshTextReadout(void *widgetObj) {
 #pragma scheduling on
 /* Widget virtual: refresh this numeric text label by delegating to the
  * formatter refreshTextReadout (recompute the displayed value and mark it dirty). */
-extern "C" void textReadoutRefreshVirtual(void *widget) {
-    refreshTextReadout(widget);
+/* Text-readout widget virtual: refresh this numeric label by delegating to refreshTextReadout. */ extern "C" void textReadoutRefreshVirtual(void *readout) {
+    refreshTextReadout(readout);
 }
 
 extern "C" char lbl_8033EEDC[];
