@@ -2943,7 +2943,7 @@ extern "C" f32 fabsf(f32);
 /* Default no-op handler for this menu object: returns 0 (nothing handled /
    no value).  Neighbouring menu-item handlers return 1 when they consume a
    key; this stub is the zero-returning default. */
-extern "C" s32 menuHandlerDefaultReturnsZero(void) { return 0; }
+/* Default no-op menu handler: returns 0 (nothing handled); neighbouring handlers return 1 when they consume a key. */ extern "C" s32 menuHandlerDefaultReturnsZero(void) { return 0; }
 
 extern "C" void *constructSliderTabArrowWidget(void *widget, s32 x, s32 y, s32 imageId, s32 direction, s32 tabImage)
 {
