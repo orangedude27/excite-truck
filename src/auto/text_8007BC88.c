@@ -2316,7 +2316,7 @@ extern u8 lbl_803163D0[];
 
 #pragma pop
 
-void btmInitHook(void) {
+/* Empty BTM init hook called from btm_init after btm_cb is cleared. */ void btmInitHook(void) {
     /* Empty BTM init hook: called from btm_init just after btm_cb is cleared; does nothing in this build. */
 }
 
