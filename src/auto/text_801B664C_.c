@@ -7,7 +7,7 @@ typedef signed long s32;
 /* No-op stub; called from createHybrid when the hybrid feature is disabled. */ void noopHybridDisabledHook(void) {}
 
 /* No operation. */
-void fn_801B6650(void) {}
+void noopRacerRebindHook(void) {}
 
 /* Stubbed notification hook.  destroyHybrid (the hybridVtable object's destructor)
  * calls it while tearing the object down, but only when the query isHybridFeatureEnabled

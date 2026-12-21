@@ -38,7 +38,7 @@ typedef struct Hybrid {
     /* 0x39 */ char pad39[0x03];
 } Hybrid;
 #define VCALL0(o, off, ret) ((ret (*)(void *))((VObj318 *)(o))->vtbl[(off) / 4])(o)
-extern void fn_801B6650(int);
+extern void noopRacerRebindHook(int);
 extern void resetCarTableRecord(int);
 
 extern int getHybridInputDriver(void *);
@@ -591,10 +591,10 @@ extern "C" void forwardToReplayDriver(void *hybrid) {
 }
 #pragma pop
 
-extern void fn_801B6650(int);
+extern void noopRacerRebindHook(int);
 extern void resetCarTableRecord(int);
 #pragma cplusplus on
-extern "C" void fn_801B6650(int);
+extern "C" void noopRacerRebindHook(int);
 extern "C" void resetCarTableRecord(int);
 #pragma cplusplus on
 extern "C" void setHybridActiveDriver(int, int);
@@ -625,7 +625,7 @@ extern "C" void rebindHybridActiveDriver(void *hybrid) {
     int (*getInputDriver)(void *);
 
     setHybridActiveDriver((int)hybrid, 0);
-    fn_801B6650((int)((Hybrid *)hybrid)->racerObject);
+    noopRacerRebindHook((int)((Hybrid *)hybrid)->racerObject);
     getInputDriver = (int (*)(void *))getHybridInputDriver;
     inputDriver = getInputDriver(hybrid);
     gameDriver = *(unsigned int *)((char *)hybrid + 8);
