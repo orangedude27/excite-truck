@@ -899,7 +899,7 @@ extern f32 copyXZComponents(f32 *, f32 *);
 extern void fn_801602B0(void);
 extern s32 field3CAddr(s32);
 extern s32 arrayElementAddr(s32 *, s32);
-extern s32 fn_801602CC(void *);
+extern s32 arrayElementCount(void *);
 extern void fn_801602D4(void *, int *, void *, unsigned char, float);
 extern void expandVec2ToVec3(void *, void *);
 extern int fn_8019321C(void *, void *, void *);
@@ -946,7 +946,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
         do {
             fn_801602D4(table, (int *)p26, sp50, sp8, lim);
             p26 = (s32 *)((char *)p26 + 0x10);
-            if ((s32)p26 > arrayElementAddr((s32 *)gParamEntryRegistry, fn_801602CC((void *)gParamEntryRegistry) - 1)) {
+            if ((s32)p26 > arrayElementAddr((s32 *)gParamEntryRegistry, arrayElementCount((void *)gParamEntryRegistry) - 1)) {
                 p26 = (s32 *)arrayElementAddr((s32 *)gParamEntryRegistry, 0);
             }
             n++;
@@ -1116,7 +1116,7 @@ s32 field3CAddr(s32 object) {
 }
 
 /* Return the record count (+0x4) from a ring-buffer header (+0 base pointer, +4 count). */
-s32 fn_801602CC(void *header) {
+s32 arrayElementCount(void *header) {
     return ((s32 *)header)[1];
 }
 #pragma dont_inline reset
