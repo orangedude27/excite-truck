@@ -1072,7 +1072,7 @@ extern void initExtImpTabPool(int);
 extern void createCarelemgrPair(void);
 extern void initVehicleAndAudioState(void);
 extern void initTrackMesh(void);
-extern void fn_801AD5EC(void);
+extern void buildFenceRopeThunk(void);
 extern void fn_801AE4C4(void);
 extern void initTireListTable(void);
 extern void fn_801B06C8(void);
@@ -1245,7 +1245,7 @@ void fn_80178DD4(int arg0)
   gActiveRacerCount = (void *) value;
   Camera_Init();
   gameStateBlock = taggedMemAlloc(table + 0x23C, physicsDebugStreamOffset + 0x2EE8);
-  fn_801AD5EC();
+  buildFenceRopeThunk();
   PumpSystemTasks();
   Deity_snapshotScheduleBaseTime();
   initDebugTimeline();
