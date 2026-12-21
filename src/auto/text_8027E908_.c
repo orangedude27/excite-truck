@@ -154,7 +154,7 @@ extern int lbl_8055C7E0;
 extern int fn_80128668();
 extern void fn_8027E908(void);
 extern char lbl_80348798[];
-extern unsigned int lbl_8055F688;
+extern unsigned int gSelectedEntry;
  struct Fn8027F834List { void **items; int count; int pad[2]; };
  extern struct Fn8027F834List lbl_804B3048;
 struct Fn8027F958Global {
@@ -659,7 +659,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern int lbl_8055C7D0, lbl_8055C7D8, lbl_8055C7E4, lbl_8055C7EC;
     extern float lbl_805641F8, lbl_805641FC, lbl_80564200;
     extern void *gCareerManager;
-    extern unsigned int lbl_8055F688;
+    extern unsigned int gSelectedEntry;
     struct Entry { void *label; int type; void *value; int flags; int id; };
     struct Frame {
         int sp8, spC;
@@ -826,7 +826,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     if (rr != 0) showActiveWindowGroup(0x1F);
 
     frame.widget.vtable = (void *)lbl_80348798;
-    if (lbl_8055F688 == (unsigned int)&frame.widget) lbl_8055F688 = 0;
+    if (gSelectedEntry == (unsigned int)&frame.widget) gSelectedEntry = 0;
     {
         void **p = *(void ***)(state + 0x50);
         int n = lst->count;
@@ -871,7 +871,7 @@ static inline int fn_8027F834_find(void **p, void *value, int count) {
 
 #define WIDGET_VTABLE lbl_80348798
 #define WIDGET_LIST lbl_804B3048
-#define SELECTED_WIDGET lbl_8055F688
+#define SELECTED_WIDGET gSelectedEntry
 /* Destructor of an ebi list widget (this is slot 0 of the vtable at lbl_80348798):
    restore the plain widget vtable, drop the widget from the live-widget list, clear
    the selection when it was the selected widget, mark it destroyed (state24 = 1)
@@ -1256,7 +1256,7 @@ int fn_8027F958(int *selection, void *collection) {
     index = *selection;
     if (index >= 0 && index < lbl_804B3048.count) {
         object = lbl_804B3048.items[index];
-        lbl_8055F688 = (unsigned int)object;
+        gSelectedEntry = (unsigned int)object;
         if (object != 0 && ((Fn8027F958Widget *)object)->object != 0) {
             item = ((Fn8027F958Widget *)object)->object;
             src = ((GetString)(*(void ***)item)[12])(item);
@@ -1269,7 +1269,7 @@ int fn_8027F958(int *selection, void *collection) {
                 if (--remaining <= 0) { dst[-1] = 0; break; }
             } while (1);
         }
-    } else lbl_8055F688 = 0;
+    } else gSelectedEntry = 0;
 
         if (*selection < ((GetInt)(*(void ***)collection)[3])(collection) - 1) {
             ++*selection;
@@ -1281,7 +1281,7 @@ int fn_8027F958(int *selection, void *collection) {
     index = *selection;
     if (index >= 0 && index < lbl_804B3048.count) {
         object = lbl_804B3048.items[index];
-        lbl_8055F688 = (unsigned int)object;
+        gSelectedEntry = (unsigned int)object;
         if (object != 0 && ((Fn8027F958Widget *)object)->object != 0) {
             item = ((Fn8027F958Widget *)object)->object;
             src = ((GetString)(*(void ***)item)[12])(item);
@@ -1294,15 +1294,15 @@ int fn_8027F958(int *selection, void *collection) {
                 if (--remaining <= 0) { dst[-1] = 0; break; }
             } while (1);
         }
-    } else lbl_8055F688 = 0;
+    } else gSelectedEntry = 0;
     }
     result = (((int (*)(int *, int, int, int))runDescriptorUiFlow)(stack.menu.header, -999, -999, 1) + 2) == 0;
     if (result) {
         for (i = 0; i < lbl_804B3048.count; ++i)
-            if ((unsigned int)lbl_804B3048.items[i] == lbl_8055F688) break;
+            if ((unsigned int)lbl_804B3048.items[i] == gSelectedEntry) break;
         *selection = i < lbl_804B3048.count ? i : -1;
     }
-    lbl_8055F688 = 0;
+    gSelectedEntry = 0;
     lbl_804B3048.count = 0;
     lbl_8055F68C = 0;
     lbl_8055F690 = 0;
@@ -1310,7 +1310,7 @@ int fn_8027F958(int *selection, void *collection) {
     lbl_8055F694 = 0;
     widget = &stack.widgets[4];
     widget->vtable = widgetVtable;
-    if (lbl_8055F688 == (unsigned int)widget) lbl_8055F688 = 0;
+    if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
     items = lbl_804B3048.items;
     count = lbl_804B3048.count;
     for (index = 0; index < count; ++items, ++index) {
@@ -1330,7 +1330,7 @@ int fn_8027F958(int *selection, void *collection) {
     widget->unk44 = 0;
     widget = &stack.widgets[3];
     widget->vtable = widgetVtable;
-    if (lbl_8055F688 == (unsigned int)widget) lbl_8055F688 = 0;
+    if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
     items = lbl_804B3048.items;
     count = lbl_804B3048.count;
     for (index = 0; index < count; ++items, ++index) {
@@ -1350,7 +1350,7 @@ int fn_8027F958(int *selection, void *collection) {
     widget->unk44 = 0;
     widget = &stack.widgets[2];
     widget->vtable = widgetVtable;
-    if (lbl_8055F688 == (unsigned int)widget) lbl_8055F688 = 0;
+    if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
     items = lbl_804B3048.items;
     count = lbl_804B3048.count;
     for (index = 0; index < count; ++items, ++index) {
@@ -1370,7 +1370,7 @@ int fn_8027F958(int *selection, void *collection) {
     widget->unk44 = 0;
     widget = &stack.widgets[1];
     widget->vtable = widgetVtable;
-    if (lbl_8055F688 == (unsigned int)widget) lbl_8055F688 = 0;
+    if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
     items = lbl_804B3048.items;
     count = lbl_804B3048.count;
     for (index = 0; index < count; ++items, ++index) {
@@ -1390,7 +1390,7 @@ int fn_8027F958(int *selection, void *collection) {
     widget->unk44 = 0;
     widget = &stack.widgets[0];
     widget->vtable = widgetVtable;
-    if (lbl_8055F688 == (unsigned int)widget) lbl_8055F688 = 0;
+    if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
     items = lbl_804B3048.items;
     count = lbl_804B3048.count;
     for (index = 0; index < count; ++items, ++index) {
@@ -1416,9 +1416,9 @@ int fn_8027F958(int *selection, void *collection) {
 extern int suppressUiKeySound(void);
 /* Menu action: report 1 while a UI object is selected; with no selection, signal back and report 0. */
 /* Returns 1 when a UI object is selected; with no selection, suppresses the UI key sound and returns 0. */ int isUiObjectSelected(void) {
-#define SELECTED_OBJECT lbl_8055F688
+#define SELECTED_OBJECT gSelectedEntry
 #define SignalBack suppressUiKeySound
-    extern unsigned int lbl_8055F688;
+    extern unsigned int gSelectedEntry;
     if (SELECTED_OBJECT == 0) {
         SignalBack();
         return 0;
@@ -1475,7 +1475,7 @@ extern "C" int fn_802808D0(void) {
     char buffer[0x1E];
     int index;
 
-    index = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
+    index = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)gSelectedEntry);
     if (index >= 0) {
         int active = 0;
         void *entry = lbl_804B3048.items[index];
@@ -1488,7 +1488,7 @@ extern "C" int fn_802808D0(void) {
         if (active) {
             ((void (*)(char *, int, const char *, ...))boundedSprintf)(
                 buffer, 0x1E, lbl_80348480,
-                Finder::getSlot((void *)lbl_8055F688) + 1);
+                Finder::getSlot((void *)gSelectedEntry) + 1);
             activateTrailByName(buffer);
             return 1;
         }
@@ -1540,14 +1540,14 @@ extern "C" int fn_802808D0(void) {
     int index;
     void *item;
 
-    if (lbl_8055F688 == 0)                    /* nothing selected */
+    if (gSelectedEntry == 0)                    /* nothing selected */
         goto done;
-    if (*(Object * volatile *)((char *)lbl_8055F688 + 0x60) == 0)
+    if (*(Object * volatile *)((char *)gSelectedEntry + 0x60) == 0)
         goto done;
-    if ((*(Object **)((char *)lbl_8055F688 + 0x60))->getKey() == 0)
+    if ((*(Object **)((char *)gSelectedEntry + 0x60))->getKey() == 0)
         goto done;                            /* the list entry itself: no further back */
 
-    lbl_8055F690 = lbl_8055F688;              /* remember where to come back to */
+    lbl_8055F690 = gSelectedEntry;              /* remember where to come back to */
     if (lbl_8055F68C == 0) {                  /* find the list entry once */
         for (i = 0; i < lbl_804B3048.count; i++) {
             void *entry = lbl_804B3048.items[i];
@@ -1567,7 +1567,7 @@ extern "C" int fn_802808D0(void) {
         if (index < 0 || index >= *(volatile int *)&lbl_804B3048.count)
             goto clear;
         item = lbl_804B3048.items[index];
-        lbl_8055F688 = (unsigned int)item;    /* select the list entry */
+        gSelectedEntry = (unsigned int)item;    /* select the list entry */
         if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
             Object *o = *(Object **)((char *)item + 0x60);
             char *src = o->getText();
@@ -1587,7 +1587,7 @@ copy_test:
     }
     goto done;
 clear:
-    lbl_8055F688 = 0;                         /* gone: leave nothing selected */
+    gSelectedEntry = 0;                         /* gone: leave nothing selected */
 done:
     return 0;
 }
@@ -1620,14 +1620,14 @@ done:
     int index;
     void *item;
 
-    if (lbl_8055F688 == 0)                    /* nothing selected */
+    if (gSelectedEntry == 0)                    /* nothing selected */
         goto done;
-    if (*(Object * volatile *)((char *)lbl_8055F688 + 0x60) == 0)
+    if (*(Object * volatile *)((char *)gSelectedEntry + 0x60) == 0)
         goto done;
-    if ((*(Object **)((char *)lbl_8055F688 + 0x60))->getKey() != 0)
+    if ((*(Object **)((char *)gSelectedEntry + 0x60))->getKey() != 0)
         goto done;
 
-    lbl_8055F68C = lbl_8055F688;              /* remember the current selection */
+    lbl_8055F68C = gSelectedEntry;              /* remember the current selection */
     if (lbl_8055F690 == 0) {
         for (i = 0; i < lbl_804B3048.count; i++) {
             void *entry = lbl_804B3048.items[i];
@@ -1647,7 +1647,7 @@ done:
         if (index < 0 || index >= *(volatile int *)&lbl_804B3048.count)
             goto clear;
         item = lbl_804B3048.items[index];
-        lbl_8055F688 = (unsigned int)item;
+        gSelectedEntry = (unsigned int)item;
         if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
             Object *o = *(Object **)((char *)item + 0x60);
             char *src = o->getText();
@@ -1667,7 +1667,7 @@ copy_test:
     }
     goto done;
 clear:
-    lbl_8055F688 = 0;                         /* gone: leave nothing selected */
+    gSelectedEntry = 0;                         /* gone: leave nothing selected */
 done:
     return 0;
 }
@@ -1702,9 +1702,9 @@ extern "C" int nextEntryOnPage(void) {
     void *item;
     Object *object;
 
-    if (*(volatile unsigned int *)&lbl_8055F688 == 0)
+    if (*(volatile unsigned int *)&gSelectedEntry == 0)
         goto reset;
-    index = ItemFinder::indexOf((void *)lbl_8055F688);
+    index = ItemFinder::indexOf((void *)gSelectedEntry);
     item = lbl_804B3048.items[index];
     if (*(Object * volatile *)((char *)item + 0x60) == 0)
         goto finish;
@@ -1726,7 +1726,7 @@ extern "C" int nextEntryOnPage(void) {
     if (index >= lbl_804B3048.count)
         goto clear;
     item = lbl_804B3048.items[index];
-    lbl_8055F688 = (unsigned int)item;
+    gSelectedEntry = (unsigned int)item;
     if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
         Object *selected = *(Object **)((char *)item + 0x60);
         char *sourceText = selected->getText();
@@ -1745,7 +1745,7 @@ copy_test:
     }
     goto finish;
 clear:
-    lbl_8055F688 = 0;
+    gSelectedEntry = 0;
     goto finish;
 reset:
     suppressUiKeySound();
@@ -1786,9 +1786,9 @@ extern "C" int prevEntryOnPage(void) {
     Object *object;
     int prevIndex;
 
-    if (*(volatile unsigned int *)&lbl_8055F688 == 0)
+    if (*(volatile unsigned int *)&gSelectedEntry == 0)
         goto reset;
-    selected = *(volatile unsigned int *)&lbl_8055F688;
+    selected = *(volatile unsigned int *)&gSelectedEntry;
     index = ItemFinder::indexOf(lbl_804B3048.items, lbl_804B3048.count, (void *)selected);
     item = lbl_804B3048.items[index];
     if (*(Object * volatile *)((char *)item + 0x60) != 0) {
@@ -1811,7 +1811,7 @@ extern "C" int prevEntryOnPage(void) {
             if (prevIndex >= count)
                 goto clear;
             item = lbl_804B3048.items[prevIndex];
-            lbl_8055F688 = (unsigned int)item;
+            gSelectedEntry = (unsigned int)item;
             if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
                 Object *selectedObject = *(Object **)((char *)item + 0x60);
                 const char *src = selectedObject->getText();
@@ -1832,7 +1832,7 @@ copy_test:
     }
     goto finish;
 clear:
-    *(volatile unsigned int *)&lbl_8055F688 = 0;
+    *(volatile unsigned int *)&gSelectedEntry = 0;
     goto finish;
 reset:
     suppressUiKeySound();
@@ -1876,18 +1876,18 @@ extern "C" FN81138_RET fn_80281138(void) {
     void *selected;
 
     index = Finder::find(lbl_804B3048.items, lbl_804B3048.count,
-                         (void *)lbl_8055F688);
+                         (void *)gSelectedEntry);
     if (index >= 0 && isUiAnimeDirectionClear() != 0) {
         char buffer1[0x1E];
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer1, 0x1E, lbl_8034848C,
-            Finder::getSlot((void *)lbl_8055F688) + 1);
+            Finder::getSlot((void *)gSelectedEntry) + 1);
         activateTrailByName(buffer1);
     }
     selected = lbl_8055F694;
     if (selected != 0) {
         char buffer2[0x1E];
-        lbl_8055F688 = 0;
+        gSelectedEntry = 0;
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer2, 0x1E, lbl_8034849C,
             Finder::getSlot(selected) + 1);
@@ -3121,7 +3121,7 @@ extern "C" int getUiCustomControlGroup(void);
 extern "C" int getTrailStatusByName(char *);
 extern "C" char lbl_80348940[];
 extern "C" char lbl_8055C864[1];
-extern "C" unsigned int lbl_8055F688;
+extern "C" unsigned int gSelectedEntry;
 extern "C" float lbl_80564200;
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" void activateTrailByName(char *);
@@ -3184,7 +3184,7 @@ extern "C" void addAnimToWaitFor(char *);
             }
             temp = 0;
             /* -1 while this is the widget the menu points at, 0 otherwise. */
-            sel = -(widget == (void *)lbl_8055F688);
+            sel = -(widget == (void *)gSelectedEntry);
             *(int *)(p + 0x70) = sel + 7;
             if ((*(Widget **)(p + 0x60))->ready(sel) != 0) {
                 if ((*(Widget **)(p + 0x60))->isActive() == 0 ||
@@ -3347,7 +3347,7 @@ extern "C" void fn_802849E8(void *arg0) {
             activateTrailByName(lbl_80348940);
             addAnimToWaitFor(lbl_80348940);
         }
-        sel = -((unsigned int)arg0 == (unsigned)lbl_8055F688);
+        sel = -((unsigned int)arg0 == (unsigned)gSelectedEntry);
         *(int *)(p + 0x70) = sel + 7;
         if (w->ready(sel) != 0 && (w->isActive() == 0 || getTrailStatusByName(lbl_80348940) != 0))
             p[0xcd] = 1;
@@ -3395,7 +3395,7 @@ extern "C" void fn_802849E8(void *arg0) {
         }
         {
             float dt = getFrameDeltaTime() / lbl_8056422C;
-            if ((unsigned int)arg0 == lbl_8055F688) {
+            if ((unsigned int)arg0 == gSelectedEntry) {
                 float val = *(float *)(p + 0x68) + dt;
                 val = (lbl_805641FC < val) ? lbl_805641FC : val;
                 *(float *)(p + 0x68) = val;
@@ -3417,7 +3417,7 @@ extern "C" void fn_802849E8(void *arg0) {
                     if ((unsigned int)lbl_804B3048.items[n] == (unsigned int)arg0) { idx = n; break; }
                 if ((int)idx >= 0 && idx < lbl_804B3048.count) {
                     register void *next = lbl_804B3048.items[idx];
-                    lbl_8055F688 = (unsigned int)next;
+                    gSelectedEntry = (unsigned int)next;
                     if (next != 0 && *(void **)((char *)next + 0x60) != 0) {
                         const char *s = ((Lookup *)((void *(*)(void))getCareerManager)())->v10();
                         dst = (char *)lbl_804B3068;
@@ -3430,7 +3430,7 @@ extern "C" void fn_802849E8(void *arg0) {
                         }
                     }
                 } else {
-                    lbl_8055F688 = 0;
+                    gSelectedEntry = 0;
                 }
             }
         }
@@ -3443,10 +3443,10 @@ extern "C" void fn_802849E8(void *arg0) {
     for (n = 0; n < lbl_804B3048.count; n++)
         if ((unsigned int)lbl_804B3048.items[n] == (unsigned int)arg0) { idx = n; break; }
     if (idx == 0) {
-        if (lbl_8055F688 != 0) {
+        if (gSelectedEntry != 0) {
             sel = 0;
-            if (*(void **)((char *)(void *)lbl_8055F688 + 0x60) != 0 &&
-                (getResetRequestedFlag() != 0 || ((Widget **)((char *)(void *)lbl_8055F688 + 0x60))[0]->ready(0) != 0))
+            if (*(void **)((char *)(void *)gSelectedEntry + 0x60) != 0 &&
+                (getResetRequestedFlag() != 0 || ((Widget **)((char *)(void *)gSelectedEntry + 0x60))[0]->ready(0) != 0))
                 sel = 1;
             if (sel) { showActiveWindowGroup(0x1f); return; }
         }
