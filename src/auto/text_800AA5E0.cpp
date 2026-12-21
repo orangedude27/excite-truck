@@ -2504,7 +2504,7 @@ extern "C" s32 VFiPFENT_ITER_IsAtLogicalEnd(void *arg0);
 extern "C" s32 VFiPFENT_ITER_Advance(void *arg0, s32 arg1);
 
 
-s32 fn_800AEBA0(void *, u32, u32 *);
+s32 vfFindClusterByFatValue(void *, u32, u32 *);
 s32 readVolumeData(void *, void *, u16, s32, u32 *, s32);
 #pragma push
 #pragma opt_propagation off
@@ -2835,7 +2835,7 @@ extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 readFatClusterEntryPage(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
-extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0);
+extern "C" s32 vfFindClusterByFatValue(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0);
 
 
 extern "C" s32 vfGetFatPage(void *, s32, void **, s32 *);

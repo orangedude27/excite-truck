@@ -5243,7 +5243,7 @@ done:
     return result;
 }
 
-s32 fn_800AEBA0(void *, u32, u32 *);
+s32 vfFindClusterByFatValue(void *, u32, u32 *);
 s32 readVolumeData(void *, void *, u16, s32, u32 *, s32);
 #pragma push
 #pragma opt_propagation off
@@ -5267,7 +5267,7 @@ extern "C" s32 vfDirIterNextEntry(void *arg0, s32 arg1) {
         rem = a % b;
         if (rem == 0 || b == 1) {
             if (*(s32 *)(vol + 0x1C) == 2 || (**(u32 **)(self + 0x10) > 1 && c <= p44)) {
-                r = ((s32 (*)(void *, u32, u32, u32 *))fn_800AEBA0)(vol, clus, clus, &spC);
+                r = ((s32 (*)(void *, u32, u32, u32 *))vfFindClusterByFatValue)(vol, clus, clus, &spC);
                 if (r != 0) return r;
                 if (spC == 0xFFFFFFFF) return 0xE;
             } else {
@@ -7102,7 +7102,7 @@ extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 readFatClusterEntryPage(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
-extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0) {
+extern "C" s32 vfFindClusterByFatValue(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0) {
     u32 value;
     void *page;
     void *pageForRead;

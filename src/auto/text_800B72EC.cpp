@@ -1449,7 +1449,7 @@ extern "C" s32 VFiPFENT_ITER_IsAtLogicalEnd(void *arg0);
 extern "C" s32 VFiPFENT_ITER_Advance(void *arg0, s32 arg1);
 
 
-s32 fn_800AEBA0(void *, u32, u32 *);
+s32 vfFindClusterByFatValue(void *, u32, u32 *);
 s32 readVolumeData(void *, void *, u16, s32, u32 *, s32);
 #pragma push
 #pragma opt_propagation off
@@ -1778,7 +1778,7 @@ extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 readFatClusterEntryPage(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
-extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0);
+extern "C" s32 vfFindClusterByFatValue(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0);
 
 
 extern "C" s32 vfGetFatPage(void *, s32, void **, s32 *);
@@ -5391,9 +5391,10 @@ extern "C" s32 IPC_initHeap(void) {
 extern "C" s32 fn_800BBEA4(IosDevice *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     const char *str = sdCardMessages;
     s32 r30 = 3;
-    s32 field10 = *(s32 *)((u8 *)arg0 + 0x10);
+    s32 field10;
     s32 res;
 
+    field10 = *(s32 *)((u8 *)arg0 + 0x10);
     if (sdLibHeap < 0) {
         res = (s32)0xC1000000;
     } else if (*(s32 *)((u8 *)arg0 + 0x24) == 0) {
@@ -9516,7 +9517,7 @@ void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
         s = arg0[3] + arg1[3]; d = arg0[3] - arg1[3]; arg0[3] = s; arg1[3] = (s32)(((s64)d * arg2[3]) >> 24);
         s = arg0[4] + arg1[4]; d = arg0[4] - arg1[4]; arg0[4] = s; arg1[4] = (s32)(((s64)d * arg2[4]) >> 24);
         s = arg0[5] + arg1[5]; d = arg0[5] - arg1[5]; arg0[5] = s; arg1[5] = (s32)(((s64)d * arg2[5]) >> 24);
-        b = arg1[6]; a = arg0[6]; s = a + b; d = a - b; arg0[6] = s; arg1[6] = (s32)(((s64)d * arg2[6]) >> 24);
+         s = (arg1[6]) + (a = arg0[6]); d = a - (arg1[6]); arg0[6] = s; arg1[6] = (s32)(((s64)d * arg2[6]) >> 24);
         s = arg0[7] + arg1[7]; d = arg0[7] - arg1[7]; arg0[7] = s; arg1[7] = (s32)(((s64)d * arg2[7]) >> 24);
         arg0 += 16;
         arg1 += 16;
