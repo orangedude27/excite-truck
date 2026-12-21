@@ -60,7 +60,7 @@ extern f32 lbl_80560218;
 
 // Externs for pauseMenuAudio, resumeMenuAudio
 extern f32 getEffectiveMasterVolume(void);
-extern s32 fn_80265D64(void);
+extern s32 gameLoopWantsRestart(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void pauseSoundManager(void);
 extern void updateUiAnimationClock(s32);
@@ -182,7 +182,7 @@ void pauseMenuAudio(void) {
         soundObj[0x4A] = 0;
     }
 
-    if (fn_80265D64() == 0) {
+    if (gameLoopWantsRestart() == 0) {
         __AXDSPInitCallback_801769E0();
     }
 

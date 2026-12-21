@@ -795,7 +795,7 @@ int fn_801787B4(void *arg0)
     extern float getGlobalTimeScale(void);
     extern void KERNEL_WaitMilliseconds(int);
     extern void Abend_Log(const char *, ...);
-    extern int fn_80265D64(void);
+    extern int gameLoopWantsRestart(void);
     extern u64 KERNEL_GetTimeUs(void);
     extern s64 getCountdownRemainingUs(s32 *);
     extern s32 gFrameCount;
@@ -888,7 +888,7 @@ int fn_801787B4(void *arg0)
                 }
                 c = result > 0 ? result : 0;
                 result = c < 4 ? c : 4;
-            } else if (fn_80265D64() != 0) {
+            } else if (gameLoopWantsRestart() != 0) {
                 if (result > 12) {
                     result = 12;
                 }
@@ -1449,7 +1449,7 @@ extern "C" void resetTerrainWeights(void);
 extern "C" void fn_80177814(int *);
 extern "C" void seedRngSlot(int, int, int);
 extern "C" void setGameFrameCount(int);
-extern "C" int fn_80265D64(void);
+extern "C" int gameLoopWantsRestart(void);
 extern "C" int isReplayModeActive(void);
 extern "C" void fn_80179320(void)
 {
@@ -1543,7 +1543,7 @@ extern "C" void fn_80179320(void)
   bytes[0x738] = 0;
   fn_80265D60(base + 0x32F0);
   resetDamageCarInfoTable();
-  if (fn_80265D64() == 0)
+  if (gameLoopWantsRestart() == 0)
   {
     field = (int *) (base + 0x2C0);
     field[4] = 0;

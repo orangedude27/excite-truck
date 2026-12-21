@@ -467,7 +467,7 @@ void callGameStateHandler(void) {
     AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)callGameStateHandler : 0, gAudioHooksEnabled);
 }
 
-extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(void);
+extern int fn_8016212C(void), gameLoopWantsRestart(void), fn_80265D6C(void), fn_80265D50(void);
 extern int fn_80265D54(int), restartPhysicsFade(void), refreshAllParticipantFlags(void), fn_8001EFB8(void);
 extern int Abend_Log(void *);
 extern void setAudioHooksEnabled(unsigned char);
@@ -483,7 +483,7 @@ extern char lbl_802FBF80[];
  * Entry 1 restarts the run -- physics first, then the participant flags and the
  * race reset -- and entry 3 stops the game loop and marks the frame result as
  * final.  Entry 2 only switches the AXFX audio hooks on and deliberately skips
- * re-entering the current state.  The mp-client queries fn_80265D64/fn_80265D6C
+ * re-entering the current state.  The mp-client queries gameLoopWantsRestart/fn_80265D6C
  * are stubs that answer 0, so the restart path always takes its first branch and
  * the "ignoring mp client 'restart' request" log is dead code.
  * Always answers 1, which keeps the menu's "still selecting" flag cleared. */
@@ -492,7 +492,7 @@ extern char lbl_802FBF80[];
 #define MENU_RESTART     1
 #define MENU_AUDIO_HOOKS 2
 #define MENU_STOP        3
-#define MpClientWantsRestart fn_80265D64 /* stub: always 0 */
+#define MpClientWantsRestart gameLoopWantsRestart /* stub: always 0 */
 #define MpClientIsRunning    fn_80265D6C /* stub: always 0 */
 #define kIgnoreRestartMsg lbl_802FBF80    /* "gameloop: ignoring mp client 'restart' request" */
 #define sLoopRunning  sGameLoopRunning        /* game loop keeps polling while set */
@@ -569,7 +569,7 @@ extern char lbl_802FBF80[];
 extern int findContextLeagueIndex(int);
 extern int handlePopupEvent(int);
 extern int isGameplayOverlayActive(int);
-extern int fn_80265D64(void);
+extern int gameLoopWantsRestart(void);
 extern int isPhysicsReady(void);
 extern int setCameraWantedSubjectForPlayer(int, int);
 extern void applyGameLoopMenuState(void *, void *, int);
@@ -630,7 +630,7 @@ event_1b:
     goto done;
 
 event_50:
-    if (fn_80265D64() == 0 && Sound_isActive() == 0) {
+    if (gameLoopWantsRestart() == 0 && Sound_isActive() == 0) {
         if (isPhysicsReady() != 0) {
             Sound_start();
             resumeSoundManager();

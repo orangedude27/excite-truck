@@ -1323,7 +1323,7 @@ extern long activateDashSoundSlot(void);
 }
 
 #pragma scheduling on
-extern long fn_80265D64(void);
+extern long gameLoopWantsRestart(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void pauseSoundManager(void);
 extern void setSoundGroupVolume(long, float);
@@ -1360,7 +1360,7 @@ void TrackMusic_initSelection(void) {
     struct Dummy_802113D8 *sceneResource;
 
     /* Initializes track-music selection state, refreshes the current track resource, and decodes the saved song index into page/row selection. */
-    if (fn_80265D64() == 0) {
+    if (gameLoopWantsRestart() == 0) {
         __AXDSPInitCallback_801769E0();
     }
     pauseSoundManager();

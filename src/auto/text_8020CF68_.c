@@ -69,7 +69,7 @@ extern void Sound_start(void);
 extern void pauseSoundManager(void);
 extern float getEffectiveMasterVolume(void);
 extern float getMusicVolumeSetting(void);
-extern int fn_80265D64(void);
+extern int gameLoopWantsRestart(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void updateUiAnimationClock(int);
 extern void *allocMixerVolumeHandle(void *);
@@ -237,7 +237,7 @@ void initVolumeOptionsMenu(void) {
     value = getMusicVolumeSetting(); /* music: the volume the music plays at */
     sMusicVolume = value;
     volMusicSaved = value;
-    if (fn_80265D64() == 0)
+    if (gameLoopWantsRestart() == 0)
         __AXDSPInitCallback_801769E0(); /* ask the sound system to rebuild */
     pauseSoundManager();                      /* sound manager: pause */
     setSoundGroupVolume(sVolMenuHandle, VOLUME_MIN); /* mute through "volume-dash" */

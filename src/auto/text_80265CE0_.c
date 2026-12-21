@@ -64,7 +64,7 @@ void fn_80265D60(int *sessionState) {
 }
 
 /* MP-client query stub: always answers 0 ("wants restart" is false). */
-int fn_80265D64(void) {
+int gameLoopWantsRestart(void) {
     return 0;
 }
 
