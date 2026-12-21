@@ -26,7 +26,7 @@ extern int sKeyCirclePoint, sKeyCircleRadius;
 extern unsigned char jumpCamCircles[];
 extern void requestCameraMode(int, int, int);
 /* No-op per-entry constructor callback for the fixed-size object pool built by initArenaEventPool. */
-void arenaEventSlotCtor(void) {}
+/* No-op per-entry constructor callback for the fixed-size object pool built by initArenaEventPool; this build leaves each slot empty. */ void arenaEventSlotCtor(void) {}
 
 extern int lbl_8055F4D0, lbl_8055F4CC;
 #pragma dont_inline on
