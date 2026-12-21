@@ -294,7 +294,7 @@ void fn_8000AF1C(void *arg0)
   
   extern void refreshProfilerTime(void);
 extern void clearHeapVerboseFlag(void);
-extern void fn_80265D78(void);
+extern void mpClientEmptyShutdownStub(void);
 extern int setIntOption(int, int, int);
 extern void destroyDebugResources(void);
 extern void destroyTrackMusicResource(void);
@@ -316,7 +316,7 @@ extern char lbl_802FBEC8[];
 
     refreshProfilerTime();
     clearHeapVerboseFlag();
-    fn_80265D78();
+    mpClientEmptyShutdownStub();
     record = sPlayerRecords;
     slot = 0;
     do {
