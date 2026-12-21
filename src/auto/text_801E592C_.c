@@ -39,9 +39,9 @@ typedef struct { s32 pad; s32 v[9]; } Words9;
 void fn_801E598C(void) {
 }
 
-/* Return the record count stored in the MRBN table header. */
-s32 getMRBNRecordCount(void *header) {
-    return ((struct SrcHdr *)header)->count;
+/* Return the record count stored in an MRBN table header (SrcHdr.count at +0x08). */
+s32 getMRBNRecordCount(void *mrbnHeader) {
+    return ((struct SrcHdr *)mrbnHeader)->count;
 }
 
 #pragma scheduling on
