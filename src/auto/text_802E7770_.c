@@ -2,7 +2,7 @@
  * file. The SPU code calls fn_802E7770 / callCallbackIfSet through the local aliases
  * invokeCallback. */
 
-/* No-op SPU idle hook (spuIdleNoop): called once just before spuRegisterResetCallback
+/* No-op SPU idle hook: called once just before spuRegisterResetCallback
  * registers the SPU reset callback; this build leaves it empty. */
 void fn_802E7770(void) {}
 
