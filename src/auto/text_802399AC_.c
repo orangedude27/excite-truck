@@ -1237,10 +1237,10 @@ extern s32 keyOptionIcons[];
 #pragma pop
 
 /* No-op virtual method: an empty slot in the UI option widget's dispatch table. */
-void fn_8023B368(void) {}
+void emptyOptionsWidgetStub(void) {}
 
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
-/* Constant false (0) stub in a UI option widget's dispatch table, next to the empty stub fn_8023B368. */ s32 widgetStubReturnFalse(void) { return 0; }
+/* Constant false (0) stub in a UI option widget's dispatch table, next to the empty stub emptyOptionsWidgetStub. */ s32 widgetStubReturnFalse(void) { return 0; }
 
 #pragma push
 #pragma cplusplus on
