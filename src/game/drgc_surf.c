@@ -479,7 +479,7 @@ void fn_802D4988(void *arg0) {
             s32 i;
             for (i = count; i > 0; i--) {
                 s16 h0, h1;
-                f32 t0, t1, y, z, x, a, b;
+                f32 y, t1, t0, z, x, a, b;
                 h0 = vertex->half0;
                 h1 = vertex->half1;
                 t0 = gSurfAngleTable[vertex->index0];
@@ -487,13 +487,13 @@ void fn_802D4988(void *arg0) {
                 y = src->y;
                 z = src->z;
                 x = src->x;
-                a = (f32)h0 * (1.0f / 255.0f);
-                b = (f32)h1 * (1.0f / 255.0f);
-                vertex = (struct SourceVertex *)((u8 *)vertex + 0x14);
-                src = (struct SourceVertex *)((u8 *)src + 0x14);
+                a = (1.0f / 255.0f) * (f32)h0;
+                b = (1.0f / 255.0f) * (f32)h1;
                 out[0] = x;
                 out[1] = y + a * t0 + b * t1;
                 out[2] = z;
+                vertex = (struct SourceVertex *)((u8 *)vertex + 0x14);
+                src = (struct SourceVertex *)((u8 *)src + 0x14);
                 out += 3;
             }
         }
@@ -1501,7 +1501,7 @@ void drUpdateDisplayList(void *displayList) {
 extern s32 gxRenderStateFlags;
 /* Default (non-CPU-lighting) surface redraw callback: forwards the surface
  * descriptor to drDrawSurfByLayout, which dispatches drawing by its vertex format. */
-void fn_802D6B78(void *surface) {
+void drDrawSurfStandard(void *surface) {
     drDrawSurfByLayout(surface);
 }
 
