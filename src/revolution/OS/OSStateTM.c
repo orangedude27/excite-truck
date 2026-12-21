@@ -346,6 +346,6 @@ static void LockUp(void) {
     }
 }
 
-// BBA debugging stub, referenced from __start.c
+/* BBA MetroTRK debugging stub referenced from __start/__set_debug_bba: no work to do. */
 void InitMetroTRK_BBA(void) {
 }
