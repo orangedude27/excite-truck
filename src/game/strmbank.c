@@ -143,7 +143,7 @@ s32 createNullStrmBank(void) {
 }
 
 /* Null manager's slot (+0x30): do nothing. */
-void fn_802E7760(void) {
+void nullStrmBankNoop30(void) {
 }
 
 /* Null manager's slot (+0x34): do nothing. */
