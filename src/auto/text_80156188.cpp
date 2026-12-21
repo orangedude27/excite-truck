@@ -22,7 +22,7 @@ namespace fn_c_linkage {
     extern "C" void fn_80128668(void *);
 }
 
-extern void **lbl_8055E27C;
+extern void **sSceneCallbackSingleton;
 
 namespace ebi {
 namespace title {
@@ -453,7 +453,7 @@ extern "C" void fn_801564B0(void) {
         *(void **)((u8 *)wrapper + 8) = helper;
         *(void **)((u8 *)wrapper + 4) = resource;
     }
-    lbl_8055E27C = (void **)wrapper;
+    sSceneCallbackSingleton = (void **)wrapper;
 }
 #pragma scheduling on
 #pragma dont_inline reset
@@ -501,23 +501,23 @@ extern f32 sCurrentGameTime;
     } while ((u32)slot < 8);
 }
 #pragma pop
-/* Destroys the global scene-callback singleton (lbl_8055E27C) via its deleting-destructor vtable slot and clears the pointer. */ void deleteSceneCallbackSingleton(void) {
+/* Destroys the global scene-callback singleton (sSceneCallbackSingleton) via its deleting-destructor vtable slot and clears the pointer. */ void deleteSceneCallbackSingleton(void) {
     /* Destroy the global singleton instance via vtable slot f8 (deleting) and clear its pointer. */
     struct Callback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
         virtual void f8(int);
     };
-    extern void **lbl_8055E27C;
-    Callback *instance = (Callback *)lbl_8055E27C;
+    extern void **sSceneCallbackSingleton;
+    Callback *instance = (Callback *)sSceneCallbackSingleton;
     if (instance != 0)
         instance->f8(1);
-    lbl_8055E27C = 0;
+    sSceneCallbackSingleton = 0;
 }
 
-/* Return the global PSSystem callback singleton pointer (lbl_8055E27C) as an integer. */
+/* Return the global PSSystem callback singleton pointer (sSceneCallbackSingleton) as an integer. */
 s32 getSceneCallbackSingleton(void) {
-    return (s32)lbl_8055E27C;
+    return (s32)sSceneCallbackSingleton;
 }
 
 /* Empty no-op hook in the PSSystem code region; returns immediately without doing anything. */
@@ -525,7 +525,7 @@ extern "C" void fn_80156A48(void) {
 }
 
 extern void fn_80128668(void*);
-extern void **lbl_8055E27C;
+extern void **sSceneCallbackSingleton;
 extern u8 lbl_8032E46C[];
 extern void releaseCachedObjectRef(void* this_, u32 a);
 /* Destructor for PSSystem::SeqHeap (address-suffixed variant): restore vtable, destroy base subobject, and conditionally delete storage. */
