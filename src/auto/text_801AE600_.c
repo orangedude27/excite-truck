@@ -431,7 +431,7 @@ extern void *memset(void *, int, unsigned int);
 /* Reset the race's end-of-race tables: put every RaceResultTable record back to the default (fallback lap time, unplaced rank, deity-slot car id) and zero the lap counters of the 8 CarLapTable slots, then latch the contest lap-count target. */ void resetRaceResultTables(void)
 {
   register int *resultTable;
-  register void *record;
+  register RaceResult *record;
   register int recordIndex;
   register int recordOffset;
   register int lapTableIndex;
@@ -450,11 +450,11 @@ extern void *memset(void *, int, unsigned int);
     for (; recordIndex < resultTable[1]; recordIndex++)
     {
       int selected;
-      record = ((char *) resultTable[0]) + recordOffset;
+      record = (RaceResult *) (((char *) resultTable[0]) + recordOffset);
       memset(record, 0, 0x1C);
-      *((float *) (((char *) record) + 8)) = fallbackTime;
+      record->lapTime = fallbackTime;
       counter = -100;
-      *((short *) (((char *) record) + 0xC)) = counter;
+      record->rank = counter;
       if (recordIndex < getDeitySlotCount())
       {
         selected = getDeitySlotPlacement(recordIndex);
@@ -464,7 +464,7 @@ extern void *memset(void *, int, unsigned int);
       {
         selected = -1;
       }
-      *((short *) (((char *) record) + 0x1A)) = selected;
+      record->carId = selected;
       recordOffset += 0x1C;
     }
 
