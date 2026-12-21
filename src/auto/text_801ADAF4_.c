@@ -143,7 +143,7 @@ void getObstacleShortThunk(void *subObject) {
 
 extern void getObstacleVelocity(void **);
 /* Forwards to getObstacleVelocity, which returns the owning object's sub-field at +0x118; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
-void fn_801ADB24(void *subObject) {
+void getObstacleVelocityThunk(void *subObject) {
     getObstacleVelocity((void **)((u8 *)subObject - 0x23C));
 }
 
