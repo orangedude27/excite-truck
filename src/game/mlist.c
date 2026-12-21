@@ -552,7 +552,7 @@ extern void DrawList_setupMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int reserveListSlotRunCursor(int);
 extern void fn_802DB2B0(int);
-extern void fn_802DB2A0(void);
+extern void mlistEndSubmitHook(void);
 extern void __AXDSPInitCallback_801293D0(void);
 extern void drRenderSurface(void *);
 extern void clampTextureSlotWeight(int, float, float);
@@ -705,7 +705,7 @@ void fn_802CDB5C(int arg0) {
             DrawList_RestoreNormalMode();
         }
     }
-    fn_802DB2A0();
+    mlistEndSubmitHook();
     __AXDSPInitCallback_801293D0();
     i = work.config40;
     callbackCount = work.config44;
