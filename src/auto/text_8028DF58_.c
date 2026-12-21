@@ -969,13 +969,13 @@ extern char lbl_80348F9C[];
 void noopEmitterCacheResetHook(void) {
 }
 
-extern void fn_802916E4(void);
+extern void effectBaseDestructor(void);
 /* Destructor for nw4r::ef::Effect: installs this class's vtable, runs the base
  * destructor, and frees the object when shouldDelete is positive. */
 void *__dt__Q34nw4r2ef6EffectFv_8028F5A8(void *effect, int shouldDelete) {
     if (effect) {
         *(void **)effect = lbl_803490D4; /* nw4r::ef::Effect vtable */
-        fn_802916E4();
+        effectBaseDestructor();
         if (shouldDelete > 0) fn_80128668(effect);
     }
     return effect;
@@ -2082,7 +2082,7 @@ int freeObjectWhenDeleting10(int object, int deleteFlag) {
 
 /* Trivial base destructor for nw4r::ef::Effect: called by the derived destructor
  * before the object is optionally freed. */
-void fn_802916E4(void) {}
+void effectBaseDestructor(void) {}
 
 /* No-op virtual method in the nw4r::ef dispatch table (compiles to a bare
    return); noopEfDerivedOverride is the thin derived override that forwards to it. */
