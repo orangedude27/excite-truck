@@ -131,7 +131,7 @@ extern int lbl_8055FC70;
 
 extern char lbl_8055FC74;
 extern char lbl_8055FC75;
-extern char lbl_8055FC8C;
+extern char sWidescreenFlag;
 extern char lbl_8055FC8D;
 extern float lbl_8055D024;
 extern float lbl_80564EFC;
@@ -156,7 +156,7 @@ extern "C" int optionsTableAllocated(void);
 #define LOG_WIDESCREEN_MODE lbl_8034B4B8
 #define LOG_LETTERBOX_MODE  lbl_8034B4CC
 #define sDisplayType    gDisplayType
-#define sWidescreenMode lbl_8055FC8C
+#define sWidescreenMode sWidescreenFlag
 #define sLetterboxMode  lbl_8055FC8D
 #define sScaleX         sDisplayAspectScale
 #define sScaleY         lbl_8055D024
@@ -1210,10 +1210,10 @@ void fn_802C9A4C(void) {
 
 #pragma dont_inline off
 char isWidescreenMode(void) {
-    /* Returns lbl_8055FC8C, the widescreen flag set by setDisplayMode from the
+    /* Returns sWidescreenFlag, the widescreen flag set by setDisplayMode from the
      * aspect-ratio setting; callers use it to pick widescreen layouts and
      * scissor regions instead of the standard ones. */
-    return lbl_8055FC8C;
+    return sWidescreenFlag;
 }
 
 extern char lbl_8055FC8D;
@@ -1241,7 +1241,7 @@ extern float lbl_80564F18, lbl_80564F28;
  */
 void DrawList_drawLetterboxBars(int drawBars) {
     #define gViewMode lbl_8055FC74
-    #define sWidescreenMode lbl_8055FC8C
+    #define sWidescreenMode sWidescreenFlag
     #define sLetterboxMode lbl_8055FC8D
     #define screenWidth sScreenWidth
     #define screenHeight sScreenHeight

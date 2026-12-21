@@ -115,7 +115,7 @@ void *fn_80255758(void *, s32);
 extern char lbl_803425B8[];
 extern s32 sMRollEndMenuEntry[];
 extern s32 lbl_802FA30C[];
-extern u8 lbl_8055FC8C;
+extern u8 sWidescreenFlag;
 extern char sMRollRecordOptionVtable[];
 extern char sMRollCarIconVtable[];
 extern s32 sCarIconIdCounter;
@@ -389,7 +389,7 @@ focus1_done:
         MRollDialogCfg dialog;
 
         char *title = strings + 0x290;
-        if (lbl_8055FC8C != 0) {
+        if (sWidescreenFlag != 0) {
             title = strings + 0x280;
         }
         dialog = *(const MRollDialogCfg *)lbl_802FA30C;

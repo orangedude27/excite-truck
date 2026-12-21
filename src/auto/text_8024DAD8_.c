@@ -103,7 +103,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern Tbl3 lbl_802FA560;
     extern Dlg lbl_802FA56C;
     extern Dlg lbl_802FA580;
-    extern unsigned char lbl_8055FC8C;
+    extern unsigned char sWidescreenFlag;
     extern char lbl_8055C0B0;
     extern char lbl_8055C0B8;
     extern char sEmptyItemLabel;
@@ -224,7 +224,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             m.items1[22].label = &sEmptyItemLabel; m.items1[22].type = 6; m.items1[22].value = (void *)checkMenuActionAllowed; m.items1[22].lo = -2; m.items1[22].hi = 0xd;
             m.items1[23] = *(Item *)g;
             label = &lbl_80344170[0x138];
-            if (lbl_8055FC8C) {
+            if (sWidescreenFlag) {
                 label = &lbl_80344170[0x120];
             }
             m.dlg1 = lbl_802FA56C;
