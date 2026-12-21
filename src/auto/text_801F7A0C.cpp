@@ -3261,7 +3261,7 @@ done:
 
 extern "C" void *createAnimPlayer(s32, s32, s32);
 extern "C" void *loadAnimResource(char *);
-extern "C" void fn_801E6CC8(void *, s32);
+extern "C" void setAnimDataFlag(void *, s32);
 extern "C" s32 randomIntInRange(s32, s32, s32);
 extern "C" void pushNodeOntoListHead(void **, void *);
 extern "C" __declspec(section ".sdata") const char lbl_8055B3A8[];
@@ -3319,7 +3319,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
             destination = (u8 *)destination + 4;
             i++;
         }
-        fn_801E6CC8(*(void **)((u8 *)object + 0x30),
+        setAnimDataFlag(*(void **)((u8 *)object + 0x30),
                     *(s32 *)((u8 *)object + 0x54) <= 1);
         if (*(u8 *)((u8 *)arg0 + 0x165) != 0) {
             *(s32 *)((u8 *)object + 0x60) = 1;
