@@ -2093,10 +2093,10 @@ extern "C" void soundArchivePlayerConvertLabelThunk(s32 thisAtOffsetC) {
     detail_ConvertLabelStringToSoundId__Q36nw4hbm3snd18SoundArchivePlayerFPCc(thisAtOffsetC - 0xC);
 }
 
-extern "C" s32 fn_800F65F0(void *, void **, u32, s32, s32, s32, void *, s32);
+extern "C" s32 detail_SetupSound__Q36nw4hbm3snd18SoundArchivePlayerFPQ36nw4hbm3snd11SoundHandleUlPQ56nw4hbm3snd6detail10BasicSound14AmbientArgInfoPQ46nw4hbm3snd6detail19ExternalSoundPlayerbPCQ46nw4hbm3snd14SoundStartable9StartInfo(s32);
+/* This-adjusting thunk for nw4r::snd::SoundArchivePlayer: subtract the 0xC subobject offset to recover `this`, then tail-call detail_SetupSound. */
 extern "C" void soundArchivePlayerSetupSoundThunk(s32 thisAtOffsetC) {
-    /* This-adjusting thunk for nw4r::snd::SoundArchivePlayer: subtract the 0xC subobject offset to recover `this`, then forward to the sound prepare/play routine (fn_800F65F0). */
-    ((s32 (*)(s32))fn_800F65F0)(thisAtOffsetC - 0xC);
+    detail_SetupSound__Q36nw4hbm3snd18SoundArchivePlayerFPQ36nw4hbm3snd11SoundHandleUlPQ56nw4hbm3snd6detail10BasicSound14AmbientArgInfoPQ46nw4hbm3snd6detail19ExternalSoundPlayerbPCQ46nw4hbm3snd14SoundStartable9StartInfo(thisAtOffsetC - 0xC);
 }
 
 extern "C" void *__dt__Q36nw4hbm3snd18SoundArchivePlayerFv(void *, s32);
