@@ -2562,6 +2562,9 @@ extern void btaDmSearchCancel(void);
  * the sync loop count.  Its descriptive name cannot be applied with rename_symbol
  * (wudStopSimpleSyncLoop is referenced from 29 auto units), so the alias below carries it. */
 #define WUDStopSyncSimple_rom wudStopSimpleSyncLoop
+/* WUDStopSyncSimple: stop the simple device-sync loop while the library is ready
+ * (lib_status 3); cancels a DM search in progress (sync_state 3) and logs the
+ * call.  Returns whether a sync loop was running. */
 s32 wudStopSimpleSyncLoop(void) {
     s32 irqState;
     s32 wasRunning;
