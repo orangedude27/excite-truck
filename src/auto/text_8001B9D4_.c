@@ -193,7 +193,7 @@ void getStatTypeName(void) {
 }
 
 extern s32 formatOptionValue();
-void fn_8001BA70(void) {
+void formatStatOptionValue(void) {
     /* Tail-call the handler that writes a config/stat option's localized value
      * into the caller's buffer; formatOptionValue takes the option id, its selected
      * index, the destination and the length through the incoming r3-r6. */

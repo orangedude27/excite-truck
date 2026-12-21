@@ -39,7 +39,7 @@ extern int randomInt(int, int);
 extern char *gStatFallbackText;
 extern int getCurrentIdentSlot(void);
 extern int getStatValueIndex(int, int, int, int, int);
-extern void fn_8001BA70(int, int, unsigned char *, int);
+extern void formatStatOptionValue(int, int, unsigned char *, int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -596,7 +596,7 @@ extern int drawPictureScaled(int, int, s32, f32, f32, f32, f32, f32);
 #pragma scheduling invalid_target
 /* Format a stat type's display text into buf (at most bufSize bytes): look up the
  * value index for statTypeId in the current profile/stage/difficulty context and,
-    * when found, write it with fn_8001BA70; otherwise copy the
+    * when found, write it with formatStatOptionValue; otherwise copy the
  * "---" fallback string, truncated to bufSize with the last byte NUL-ed. */
 void getStatValueText(int statTypeId, unsigned char *buf, int bufSize) {
     char ch;
@@ -609,7 +609,7 @@ void getStatValueText(int statTypeId, unsigned char *buf, int bufSize) {
     dst = buf;
     index = getStatValueIndex(getCurrentIdentSlot(), statTypeId, s_stageIndex, s_difficultyType, -1);
     if ((unsigned int)((s32)index + 0x10000) != 0xFFFF) {
-        fn_8001BA70(statTypeId, index, dst, remaining);
+        formatStatOptionValue(statTypeId, index, dst, remaining);
         return;
     }
     src = gStatFallbackText;
@@ -1169,7 +1169,7 @@ extern int s_stageIndex, s_difficultyType;
 extern char *gStatFallbackText;
 extern int getCurrentIdentSlot(void);
 extern int getStatValueIndex(int, int, int, int, int);
-extern void fn_8001BA70(int, int, unsigned char *, int);
+extern void formatStatOptionValue(int, int, unsigned char *, int);
 #pragma dont_inline on
 /* True while the tips/results overlay is being shown and is not paused. */
 /* True while the tips overlay is being shown and not paused. */ int isTipsOverlayShown(void) {
