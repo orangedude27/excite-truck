@@ -66,7 +66,7 @@ extern u32 sTrackRoot;
 extern u8 sOverlaysResName[];
 extern void loadTrackResources();
 extern void musicPreRaceSetup(void*);
-extern void fn_802103B8(void*);
+extern void trackMusicMarkAllLoadedThunk(void*);
 void copyRaceEntryKeys(void* arg0, void* arg1) DECOMP_DONT_INLINE;
 void queueTrackEffectResources(void* arg0) DECOMP_DONT_INLINE;
 void leaveTrack(void* arg0) DECOMP_DONT_INLINE;
@@ -362,7 +362,7 @@ void setupRaceEntryState(void* track, s32 entryData) {
     }
     queueResourceSetTocLoad(sOverlaysResName);
     musicPreRaceSetup(track);
-    fn_802103B8(track);
+    trackMusicMarkAllLoadedThunk(track);
 }
 #pragma pop
 void unloadTrackResources(void *track) {

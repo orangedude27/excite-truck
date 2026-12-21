@@ -749,7 +749,7 @@ void initTrackMusic(void) {
 /* Tail-call thunk: mark all three track-music load slots as loaded (branches to
  * TrackMusic_MarkAllLoaded). Called at the end of pre-race setup (setupRaceEntryState); the pointer it
  * is passed is ignored by the callee. */
-void fn_802103B8(void) {
+void trackMusicMarkAllLoadedThunk(void) {
     TrackMusic_MarkAllLoaded();
 }
 
@@ -883,7 +883,7 @@ long fn_80210570(void) {
     case 2:
         return 2;
     default:
-        return 0;
+        return i - 48;
     }
 }
 #pragma pop
