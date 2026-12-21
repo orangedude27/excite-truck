@@ -199,7 +199,7 @@ extern "C" unsigned char loadEventGoalEntry(char *goal, void *eventObj) {
 /* Return the event_goal object's +0x10 byte, which loadEventGoalEntry filled from the
  * contest name via isContestGradeRequirementMet: whether the contest's save record has reached
  * its passing grade. */
-unsigned char fn_8027AF8C(void *eventGoal) { return *((unsigned char *)eventGoal + 0x10); }
+unsigned char isEventGoalGradeRequirementMet(void *eventGoal) { return *((unsigned char *)eventGoal + 0x10); }
 /* Deactivate an effect entry by clearing the active/valid flag byte at offset 4. */
 void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 
