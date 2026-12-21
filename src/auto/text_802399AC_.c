@@ -110,7 +110,7 @@ extern void *savedWindowMenuIndex;
 extern char lbl_80340C44[];
 extern char lbl_80340C24[];
 extern s32 sOptionsState[];
-void restoreWindowMenuIndex(void) {
+/* Restores the active UI window's menu index from the value saved by captureWindowMenuIndex. */ void restoreWindowMenuIndex(void) {
 #define sSavedMenuIndex savedWindowMenuIndex
 #define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by captureWindowMenuIndex. */
