@@ -59,6 +59,6 @@ void *file;
 }
 
 /* MSL ftell thunk: tail-call _ftell to report the current position of a stream. */
-void fn_80024A0C(void) {
+void ftellThunk(void) {
     _ftell();
 }

@@ -6,8 +6,8 @@
 
 // MSL's fflush calls ftell(); this game links that through the stub at
 // 0x80024A0C, which is just `b _ftell`.
-#define ftell fn_80024A0C
-int fn_80024A0C(void *);
+#define ftell ftellThunk
+int ftellThunk(void *);
 /* MSL fflush(): write a stream's buffered output.  With NULL it flushes every
  * open stream.  A stream that was reading just drops its read buffer; one that
  * was writing has its buffer written and its file position re-read.
