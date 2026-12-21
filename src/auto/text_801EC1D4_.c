@@ -92,6 +92,9 @@ extern char lbl_8033A060[];
 __declspec(section ".sdata") extern char lbl_8055AFCC[];
 __declspec(section ".sdata") extern char lbl_8055AFD4[];
 extern int sscanf(const char *,...);
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 #pragma cplusplus on
 #pragma processor 750
 extern "C" void setupGaugeFromConfig(void *outp, void *obj, int arg2, char *name, int arg4, float f1, float f2) {
@@ -107,8 +110,6 @@ extern "C" void setupGaugeFromConfig(void *outp, void *obj, int arg2, char *name
         int count;
         int id;
     } *out = (Gauge *)outp;
-    char *const base = lbl_8033A060;
-    int i = 0;
     float a, b, c, d;
     char buf[0x20];
     GaugePoint *entry;
@@ -121,35 +122,36 @@ extern "C" void setupGaugeFromConfig(void *outp, void *obj, int arg2, char *name
         out->handle = 0;
         return;
     }
-    a = lbl_80562E88;
-    b = lbl_80562E88;
-    if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(name), lbl_8055AFCC, &a, &b) != 2)
-        Abend_Panic(base + i, name);
+    a = 0.0f;
+    b = 0.0f;
+    if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(name), "%f, %f", &a, &b) != 2)
+        Abend_Panic("%s: bad format", name);
     out->handle = createModelHandle(arg2, name, -1);
     scale = f1 - f2;
-    zero = lbl_80562E88;
-    out->count = 0;
-    while (out->count < 8) {
-        boundedSprintf(buf, 0x20, lbl_8055AFD4, name, out->count + 1);
+    zero = 0.0f;
+    for (out->count = 0; out->count < 8; out->count++) {
+        boundedSprintf(buf, 0x20, "%s%d", name, out->count + 1);
         if (!((Unk_801EEA64Iface *)obj)->mC(buf))
             break;
         entry = &out->points[out->count];
         c = zero;
         d = zero;
-        if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(buf), base + 0x10, &entry->pos, &c, &d) != 3)
-            Abend_Panic(base + 0x1C, buf);
+        if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(buf), "%f %f,%f", &entry->pos, &c, &d) != 3)
+            Abend_Panic("gauge %s: bad format", buf);
         nd = -(d - b);
         entry->angle = (float)atan2Thunk(c - a, nd);
         t = entry->pos * scale;
         entry->pos = t + f2;
-        out->count = out->count + 1;
     }
     if (out->count < 2)
-        Abend_Panic(base + 0x34, name);
+        Abend_Panic("gauge %s: pair_count < 2", name);
     out->first = out->points[0].pos;
     out->last = out->points[out->count - 1].pos;
 }
 #pragma cplusplus reset
+#pragma pool_data reset
+#pragma pool_strings reset
+#pragma readonly_strings reset
 
 #pragma push
 #pragma scheduling invalid_target
@@ -1194,38 +1196,41 @@ void fn_801EDF18(void* arg0) {
     index = *(long*)((char*)arg0 + 0x480) - 1;
     while (index >= 0 && temp_f31 < (*(float*)((char*)arg0 + index * 8 + 0x404) * *(float*)((char*)arg0 + index * 8 + 0x404))) index--;
     if (index < 0) return;
-    if (*(long*)((char*)arg0 + 0x40) == GetPlayerCarIndex(-1) && GetPlayerConfigFlag2(-1) == 0) return; else {
-        firstValue = *(volatile long*)((char*)arg0 + 0x28);
-        secondValue = *(volatile long*)((char*)arg0 + 0x2C);
-        settings.first = firstValue;
-        settings.second.bits = secondValue;
-        settings.third = *(volatile long*)((char*)arg0 + 0x30);
-        entry = getGroundIndex(arg0, settings.first);
-        vector[0] = lbl_80562E88;
-        vector[1] = lbl_80562E90;
-        vector[2] = lbl_80562E88;
-        result = 0;
-        if (queryGroundFromPoint(&entry, &settings, vector, &result, lbl_80562E88) != 0) {
-            dot = -PSVECDotProduct(vector, DrawList_getGlobalDrawDirection());
-            limit = lbl_80562E9C;
-            var_f29 = *(float*)((char*)arg0 + 0x2C) - settings.second.value;
-            limit = limit > dot ? limit : dot;
-            var_f30 = lbl_80562E90 / limit;
-        } else {
-            var_f29 = lbl_80562E88;
-            var_f30 = lbl_80562EC8;
-        }
-        mrModelDrawIfVisible(*(long*)((char*)arg0 + index * 8 + 0x400),
-                    (char*)arg0 + 0x4A0, -1,
-                    var_f30 * (var_f29 + *(float*)((char*)arg0 + 0x484)));
-        i = 0;
-        do {
-            drawWheelDetailModelIfVisible(*(long*)((char*)arg0 + 0x4D4),
-                        temp_f31, var_f29 * var_f30);
-            i++;
-            arg0 = (char*)arg0 + 4;
-        } while (i < 4);
+    if (*(long*)((char*)arg0 + 0x40) != GetPlayerCarIndex(-1)) {
+    } else if (GetPlayerConfigFlag2(-1) != 0) {
+    } else {
+        return;
     }
+    firstValue = *(volatile long*)((char*)arg0 + 0x28);
+    secondValue = *(volatile long*)((char*)arg0 + 0x2C);
+    settings.first = firstValue;
+    settings.second.bits = secondValue;
+    settings.third = *(volatile long*)((char*)arg0 + 0x30);
+    entry = getGroundIndex(arg0, settings.first);
+    vector[0] = lbl_80562E88;
+    vector[1] = lbl_80562E90;
+    vector[2] = lbl_80562E88;
+    result = 0;
+    if (queryGroundFromPoint(&entry, &settings, vector, &result, lbl_80562E88) != 0) {
+        dot = -PSVECDotProduct(vector, DrawList_getGlobalDrawDirection());
+        limit = lbl_80562E9C;
+        var_f29 = *(float*)((char*)arg0 + 0x2C) - settings.second.value;
+        limit = limit > dot ? limit : dot;
+        var_f30 = lbl_80562E90 / limit;
+    } else {
+        var_f29 = lbl_80562E88;
+        var_f30 = lbl_80562EC8;
+    }
+    mrModelDrawIfVisible(*(long*)((char*)arg0 + index * 8 + 0x400),
+                (char*)arg0 + 0x4A0, -1,
+                var_f30 * (var_f29 + *(float*)((char*)arg0 + 0x484)));
+    i = 0;
+    do {
+        drawWheelDetailModelIfVisible(*(long*)((char*)arg0 + 0x4D4),
+                    temp_f31, var_f29 * var_f30);
+        i++;
+        arg0 = (char*)arg0 + 4;
+    } while (i < 4);
 }
 #pragma pop
 
