@@ -903,13 +903,16 @@ int samplePathNodeValue(void *follower, PathSample *__restrict sample) {
 #pragma pop
 extern float lbl_80561358;
 extern double lbl_80561360;
-void samplePathAtPackedPosition(void *arg0, const void *arg1, s32 arg2) {
-    char *node = *(char **)((char *)arg1 + 0x2C);
-    unsigned long index = ((unsigned long)arg2) >> 16;
-    float fraction = (float)(unsigned short)arg2 / 65535.0f;
-    *(char **)arg0 = *(char **)(node + 0x1C) + index * 0x3C;
-    *(float *)((char *)arg0 + 4) = fraction;
-    *(s32 *)((char *)arg0 + 8) = 0;
+/* Turn a packed spline position (node index << 16 | fraction of the segment in
+ * 0..65535) into a path sample: the node record at that index of the follower's
+ * node array, the fraction as 0..1, and tag 0 because the sample is valid. */
+void samplePathAtPackedPosition(PathSample *hit, const void *self, s32 packedPosition) {
+    char *path = *(char **)((char *)self + 0x2C);
+    unsigned long index = ((unsigned long)packedPosition) >> 16;
+    float fraction = (float)(unsigned short)packedPosition / 65535.0f;
+    hit->node = (PathNode *)(*(char **)(path + 0x1C) + index * 0x3C);
+    hit->fraction = fraction;
+    hit->tag = 0;
 }
 
 extern double fmodThunk(double, double);
