@@ -2510,7 +2510,7 @@ extern "C" void fn_80175D40(void *arg0) {
 /* Constant predicate in the physics/effects code: always returns 0 (false). */
 int alwaysFalseStubF(void) { return 0; }
 
-int fn_80176038(void) {
+int alwaysZeroStubD(void) {
     /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
     return 0;
 }
