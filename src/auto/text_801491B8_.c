@@ -5365,7 +5365,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
 }
 
 /* Empty stub. */
-void doNothingStubC(void) {
+/* Empty no-op stub, last of the run (doNothingStubA/B/C); taken only via function pointer. */ void doNothingStubC(void) {
 
 }
 
