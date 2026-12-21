@@ -1390,7 +1390,7 @@ void fn_801E8F10(long arg0) {
 #pragma processor 750
 void drawCourseModel(void) {
     extern double fn_8002EFB4(double, double);
-    extern float fn_80203FE0(void);
+    extern float getWorldScaleFactor(void);
     extern void fn_802C7D54(long, float *, long, float, float, float);
     extern double lbl_80562E10;
     extern float lbl_80562E18;
@@ -1431,7 +1431,7 @@ void drawCourseModel(void) {
         if (carIndex < 8) carEntry = sCarEntries[carIndex];
         else carEntry = 0;
         transformMtx[10] = *(float *)(carEntry + 0x2c);
-        offsetY = (float)baseY - transformMtx[10] / fn_80203FE0();
+        offsetY = (float)baseY - transformMtx[10] / getWorldScaleFactor();
         sceneFlags = *(long *)((char *)getSceneState() + 0x10);
         drawType = 2;
         if (sceneFlags & 2) drawType = 1;
