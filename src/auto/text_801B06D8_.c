@@ -1544,7 +1544,7 @@ extern "C" void destroyResourceContainer(void *);
     sDeadlineArmed = 1;
 }
 
-void fn_801B235C(void) {
+void enterRaceFinishingPhase(void) {
     /* Set the global race/game phase to 3 (finishing). */
     setRacePhase(3);
 }

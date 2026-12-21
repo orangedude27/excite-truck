@@ -74,7 +74,7 @@ extern void runCatchUpFrameUpdates(void);
 extern void startRaceStepSequence(void);
 extern void globalShutdown(void);
 extern void runPostRaceObjectUpdates(void);
-extern void fn_801B235C(void);
+extern void enterRaceFinishingPhase(void);
 void stepPhysicsStateMachine(void);
 void Abend_Panic(const char *, ...);
 s32 updateDriverControls(f32);
@@ -874,7 +874,7 @@ log_state:
     Abend_Panic(lbl_80331810, *(volatile s32 *)&sPhysicsState);
 check_flags:
     if (*(u8 *)&sSceneChangePending != 0) {
-        fn_801B235C();
+        enterRaceFinishingPhase();
         sSceneChangePending = 0;
     }
     if (sPostRacePhysicsPending != 0) {
