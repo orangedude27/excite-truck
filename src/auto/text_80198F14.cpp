@@ -1121,7 +1121,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
 #pragma dont_inline reset
 #pragma scheduling on
 /* Returns the 32-bit field at offset 8 of the given object. */
-extern "C" s32 fn_8019A780(void *arg0) {
+extern "C" s32 getShapeId(void *arg0) {
     return *(s32*)((u8*)arg0 + 8);
 }
 
