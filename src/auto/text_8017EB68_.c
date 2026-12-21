@@ -274,7 +274,7 @@ extern signed char driverUpdateSuspended;
 extern signed char driverSmoothing;
 extern signed char driverSystemActive;
 extern void applyDriverOptions();
-extern void fn_802E8524(int, int);
+extern void rjoyDriverNotifyHook(int, int);
 
 /* Ball-body vtable method: `child` points 0x1EC into the owning object, so recover
  * the BallBody base and forward to getBallHorizontalMotion (out params pass through in r4/r5),
@@ -344,7 +344,7 @@ void shutdownDriverInterfaces(void) {
     int driverIndex = 0;
     do {
         Unk8017Object *driver;
-        fn_802E8524(0, driverIndex);
+        rjoyDriverNotifyHook(0, driverIndex);
         driver = *slotPtr;
         if (driver != 0) {
 #pragma push
@@ -888,7 +888,7 @@ void resetDriverBindings(void *arg0) {
         }
     }
 #pragma pop
-    fn_802E8524(v->flag5C, v->axStackHead);
+    rjoyDriverNotifyHook(v->flag5C, v->axStackHead);
     {
         int *p1 = lbl_802F9530;
         int *p2 = lbl_802F9540;
@@ -1547,7 +1547,7 @@ void applyDriverOptions(void) {
             }
         }
 #pragma pop
-        fn_802E8524(v->flag5C, v->axStackHead);
+        rjoyDriverNotifyHook(v->flag5C, v->axStackHead);
         {
             typedef struct { int a[4]; } Key4;
             *(Key4 *)keys1 = *(const Key4 *)lbl_802F9530;
