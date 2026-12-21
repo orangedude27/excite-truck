@@ -118,7 +118,7 @@ void nullStrmBankUnloadBankNoop(void) {
 }
 
 /* Null manager's method18 slot (+0x18): do nothing. */
-void fn_802E7740(void) {
+void nullStrmBankMethod18(void) {
 }
 
 /* Null manager's method1C slot (+0x1C): do nothing. */
