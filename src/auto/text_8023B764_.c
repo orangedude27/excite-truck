@@ -203,7 +203,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
 /* Refresh the cached per-driver state (vehicle, override, league) for every active driver slot. */
 void MSingle_RefreshDrivers(void) {
     s32 vehicleId, league, overrideValue;
-    s32 driverCount = fn_802411CC();
+    s32 driverCount = MRoll_getActivePlayerCountWrapper();
     s32 driverIndex;
     s32 driverId;
     setRecordEntryCount();
