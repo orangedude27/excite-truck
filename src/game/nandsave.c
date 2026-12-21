@@ -971,7 +971,7 @@ void nandSaveNoopHook(void) {}
 
 /* No-op callback-registration hook: startup passes it a menu-handler function
  * pointer (startTimedAction), but this build ignores the registration. */
-void ignoreMenuHandlerRegistrationNoop(void) {}
+/* No-op callback-registration hook: startup passes it a menu-handler function pointer (startTimedAction), but this build ignores the registration. */ void ignoreMenuHandlerRegistrationNoop(void) {}
 
 /* No-op NAND-save hook: game-menu init passes this a callback pointer (fn_8023F0E8), but this build discards it. */
 void fn_802E9874(void) {}
