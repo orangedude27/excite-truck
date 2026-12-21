@@ -83,7 +83,7 @@ void *loadStabResource(s32 resourceId) {
 #pragma optimize_for_size reset
 #pragma unroll reset
 #pragma scheduling on
-void releaseStabResource(void) {
+/* Tail-call thunk that drops one reference on a loaded STAB resource via releaseResource. */ void releaseStabResource(void) {
     releaseResource();
 }
 
