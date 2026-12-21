@@ -1471,7 +1471,7 @@ void fn_80162170(void) {
 }
 
 /* Empty stub. */
-void fn_80162174(void) {
+void challengeModuleNoopStub(void) {
 }
 
 void fn_801F62178_dummy(void);
