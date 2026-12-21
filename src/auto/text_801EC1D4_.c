@@ -437,7 +437,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
 }
 extern char sVehicleRenderVtable[];
 extern void releaseVehicleRenderModel(void *);
-extern void fn_801EFFF8(long);
+extern void destroyWheelInstanceAndFree(long);
 extern void destroyXrayContext(long, long);
 extern void destroyDriverObject(long);
 extern void releaseCarResource(long);
@@ -474,7 +474,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
         cursor = renderObject;
         for (index = 0; index < 4; index++) {
             wheelHandle = *(long *)(cursor + 0x4D4);
-            fn_801EFFF8(wheelHandle);
+            destroyWheelInstanceAndFree(wheelHandle);
             *(long *)(cursor + 0x4D4) = 0;
             cursor += 4;
         }
