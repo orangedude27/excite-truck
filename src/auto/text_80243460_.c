@@ -356,7 +356,7 @@ extern char sMenuListVTable[];
     return object;
 }
 
-void markWrappedWidgetDirtyThunk(void) {
+/* Widget-wrapper vtable slot that forwards to the helper marking the wrapped VfWidget dirty. */ void markWrappedWidgetDirtyThunk(void) {
     /* Widget-wrapper vtable method: forward to the helper that marks the wrapped VfWidget dirty. */
     markChildWidgetDirty();
 }
