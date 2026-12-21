@@ -124,7 +124,10 @@ void __AXSPBInit(void) {
 }
 
 
-/* No-op hook in the AX speaker (SPB) code; no action required. */ void noopAxSpbHook(void) {}
+/* Reserved no-op hook in the AX speaker (SPB) code between __AXSPBInit and
+ * __AXDepopVoice, kept for ABI compatibility. */
+void noopAxSpbHook(void) {
+}
 
 void __AXDepopVoice(AXPB* pb) {
     /* Accumulates this voice's depop deltas (main/aux L/R/S and remote
