@@ -199,11 +199,9 @@ get_next:
 }
 
 s32 getUnlockModeForOtherCategories(void) {
-#define GetCurrentPlayerUnlockMode getUnlockModeForPlayer
-    /* GetCurrentUnlockModeForOtherCategories: tail-call the shared per-player
-       mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
-    GetCurrentPlayerUnlockMode();
-#undef GetCurrentPlayerUnlockMode
+    /* Unlock-mode accessor for non-car categories: tail-call the shared per-player
+       mode getter that isUnlockableAllowed compares an unlockable's rank against. */
+    getUnlockModeForPlayer();
 }
 #pragma pop
 
