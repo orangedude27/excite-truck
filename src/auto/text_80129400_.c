@@ -312,7 +312,7 @@ extern void *gActiveController;
 void* getActiveControllerIndex(void) {
     return gActiveController;
 }
-/* Set the active/focused controller index held in gActiveController (-1 means none). */
+/* Store the index of the active/focused controller (in gActiveController; -1 means none). */
 void setActiveController(void *controllerIndex) {
     gActiveController = controllerIndex;
 }
