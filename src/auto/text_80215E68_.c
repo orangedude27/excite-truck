@@ -517,7 +517,7 @@ void fn_802168E0(void) {
 
 extern void *sPrimaryUiGroup;
 /* UIGetActiveWindow: return the currently active UI window (NULL when none). */
-void* getPrimaryUiGroup(void) {
+/* UIGetActiveWindow: returns the currently active UI window group (NULL when none). */ void* getPrimaryUiGroup(void) {
     return sPrimaryUiGroup;
 }
 
