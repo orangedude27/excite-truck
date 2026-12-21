@@ -206,7 +206,7 @@ extern "C" int singleBitIndex(void *indexOut, int candidate) {
     gTorchFireEffect = createParticleEffect(effectInitData, sTorchFireEffectName, gEffectTextureRef);
 }
 
-extern "C" void emptyInitStub(void) {
+/* Empty placeholder in the subsystem init sequence (initTransientWorldSystems); does nothing in this build. */ extern "C" void emptyInitStub(void) {
     /* Empty placeholder in the subsystem init sequence (initTransientWorldSystems); no work to do. */
 }
 
