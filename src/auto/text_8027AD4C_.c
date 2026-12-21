@@ -1649,7 +1649,7 @@ extern "C" long isContestGradePassing(void *arg0);
 /* Challenge-path bracket-reached handler for isEventPathBracketReached: a constant "return true"
  * predicate -- challenge brackets are open from the start, paired with the career
  * handler careerBracketReachedHandler which checks the preceding bracket. */
-long challengeBracketReachedHandler(void) { return 1; }
+/* Challenge-path bracket-reached handler for isEventPathBracketReached: always returns true (challenge brackets are open from the start), paired with careerBracketReachedHandler which checks the preceding bracket. */ long challengeBracketReachedHandler(void) { return 1; }
 
 #pragma push
 #pragma scheduling invalid_target
