@@ -170,8 +170,8 @@ void fn_8022A5E4(void) {
     loadTextStyleOverrides();
 }
 
-/* Shut down the style/config subsystem started by fn_8022A5E4: tail-call the sweep
-   that destroys and clears every active 0x74-byte record in gUIStyleRecords. */
+/* Shut down the UI style subsystem: tail-call UIStyle_releaseAll, which destroys and
+   resets every active style record in the gUIStyleRecords table. */
 void shutdownUiStyleSubsystem(void) {
     UIStyle_releaseAll();
 }
