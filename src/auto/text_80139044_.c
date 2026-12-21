@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void initAiCatchupHook(void) {
+/* Empty placeholder hook called during AI car-info construction, just before the catchup-status init (fn_8013BAE4) and after createProxer; it currently does nothing. */ void initAiCatchupHook(void) {
 
 }
 
