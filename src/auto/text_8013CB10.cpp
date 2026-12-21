@@ -4703,7 +4703,7 @@ extern "C" s32 alwaysReturnFalse(void) {
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
  * (zoneMasterSlot14Noop..unimplementedZoneCallback, the group the ZoneMaster vtable lbl_8032CAF0
  * points into).  Calling it does nothing; it compiles to a bare 'blr'. */
-extern "C" void zoneMasterNoopStub80144310(void) {
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run; compiles to a bare blr. */ extern "C" void zoneMasterNoopStub80144310(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
