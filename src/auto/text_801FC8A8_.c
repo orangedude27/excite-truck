@@ -20,7 +20,7 @@ void initTrackGrfResource(void) {
  * gParamModelHandle, then destroys the gEBContext singleton gEBSceneContext and
  * frees its block -- or, when no context is loaded, brings down the whole
  * list of engine subsystems (runUIFallbackCleanup) instead. */
-void shutdownTrackGrf(void) {
+/* Shut down the "track.grf" EB resource by tail-calling the shared EB teardown. */ void shutdownTrackGrf(void) {
     shutdownEBSceneContext();
 }
 
