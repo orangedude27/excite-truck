@@ -118,7 +118,7 @@ char ConfigGetProgressiveMode(void) {
 }
 
 /** @brief Returns the cached WPAD rumble-motor setting: 1 when the rumble motor is enabled. */
-char ConfigGetWpadMotorMode(void) {
+/* Return the cached WPAD rumble-motor setting (sConfigWpadMotor): 1 when the rumble motor is enabled. */ char ConfigGetWpadMotorMode(void) {
     return sConfigWpadMotor;
 }
 
