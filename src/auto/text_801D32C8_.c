@@ -1034,7 +1034,7 @@ void fn_801D4598(void *arg0, float farg0)
 #pragma pop
 
 /* Default no-op handler: takes no inputs and reports 0 (nothing handled / failure). */
-int phobAlwaysZeroStub(void) { return 0; }
+/* Default no-op handler stub: always returns 0 (nothing handled). */ int phobAlwaysZeroStub(void) { return 0; }
 
 /* Default stub in the phob handler cluster: clears both int outputs to 0 (nothing available). */
 void defaultPhobQueryStub(void *unusedA, void *unusedB, void *unusedC, int *out0, int *out1) { *out1 = 0; *out0 = 0; }
