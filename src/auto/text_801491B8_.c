@@ -1380,12 +1380,12 @@ unsigned char getGreenChannel(unsigned int color) { return (unsigned char)(color
 unsigned char getRedChannelBits16(unsigned int packedColor) { return (unsigned char)(packedColor >> 16); }
 
 /* Address helper: returns the field at offset +0x64 of `obj`, an alternate
- * HUD label string (sibling of fn_8014C830, which uses +0x14). */
+ * HUD label string (sibling of getLabelAddr14, which uses +0x14). */
 s32 fn_8014C828(s32 obj) { return obj + 0x64; }
 
 /* Address helper: returns a pointer to the field at offset +0x14 of `obj`
  * (e.g. the label string used by the HUD), sibling of fn_8014C828 (+0x64). */
-s32 fn_8014C830(s32 obj) { return obj + 0x14; }
+s32 getLabelAddr14(s32 obj) { return obj + 0x14; }
 
 /* Return the timestamp (f32 at offset 0x10) stamped on this node by stampNodeTimestamp. */
 f32 fn_8014C838(void *node) { return *(f32 *)((u8 *)node + 0x10); }
@@ -1659,7 +1659,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
             f24 = clampFloat(f27, lbl_80561648, sOneScale);
             f28 = remapRange(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
             names = *(LabelNames_8014CA48 *)lbl_802F9458;
-            names.c = (count >= 5) ? fn_8014C830((s32)p8) : fn_8014C828((s32)p8);
+            names.c = (count >= 5) ? getLabelAddr14((s32)p8) : fn_8014C828((s32)p8);
             if (count < 5) {
                 Text *ta, *tb;
                 ta = (Text *)mgr->text((void *)names.a);
@@ -1681,7 +1681,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         f24 = lerpFloat(lbl_80561648, sOneScale, f24);
                         tA0.color = packRGBAColor((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))getRedChannelBits16)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
-                        hudSetEntryText(&tA0, &sTextFormatArg, fn_8014C830((s32)p8));
+                        hudSetEntryText(&tA0, &sTextFormatArg, getLabelAddr14((s32)p8));
                     }
                 } else {
                     Text *ta, *tb;
