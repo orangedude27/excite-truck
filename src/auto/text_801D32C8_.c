@@ -93,7 +93,7 @@ void noopSoeventClassCtor(void) {
 }
 
 /* Empty stub / no-op placeholder. */
-void noopSoeventStub(void) {
+/* Empty no-op step called by initSoeventSystem. */ void noopSoeventStub(void) {
 
 }
 
