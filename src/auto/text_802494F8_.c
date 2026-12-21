@@ -744,8 +744,8 @@ int stricmp(const char*, const char*);
 s32 fn_8024974C();
 /* Run the selection-menu setup with the conditional filter disabled (accept
  * all), passing through the three output slots that receive the selection. */
-void runEventSelectionMenuNoFilter(s32 out0, s32 out1, s32 out2) {
-    fn_8024974C(out0, out1, out2, 0);
+/* Run the contest/event selection menu with the conditional contest filter disabled (accept every entry); the three out slots receive the chosen cup index, event index and mirror/mode value. */ void runEventSelectionMenuNoFilter(s32 cupIndexOut, s32 eventIndexOut, s32 mirrorModeOut) {
+    fn_8024974C(cupIndexOut, eventIndexOut, mirrorModeOut, 0);
 }
 
 extern int getEveRecordCount(void);
