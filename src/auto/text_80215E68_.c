@@ -430,7 +430,7 @@ extern u32 gUiModeFlag;
     lbl_8055EF8C = 0;
     sUiFrameCallback = 0;
 }
-void fn_8021676C(void) {
+void shutdownUiWindowGroupSubsystem(void) {
     /* Intentional no-op: empty callback/placeholder, touches no state. */
 }
 

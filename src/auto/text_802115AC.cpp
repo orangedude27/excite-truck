@@ -47,7 +47,7 @@ extern "C" void stringListDestroy(s32, s32);
 extern "C" void uiTableDestroy(s32, s32);
 extern "C" void destroyIfFlagged(s32, s32);
 extern "C" void destroyNameTable(s32, s32);
-extern "C" void fn_8021676C(void);
+extern "C" void shutdownUiWindowGroupSubsystem(void);
 extern "C" void fn_8022A7D0(void);
 extern "C" void shutdownMusicSystem(void);
 extern "C" void releaseArtSet(s32);
@@ -585,7 +585,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (lbl_8055EF30 != 0) { destroyIfFlagged(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
     if (lbl_8055EF34 != 0) { destroyNameTable(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
     /* Back down the three subsystems startUIMusic, fn_8022A5E4 and resetUiWindowGroupState started. */
-    fn_8021676C();
+    shutdownUiWindowGroupSubsystem();
     fn_8022A7D0();
     shutdownMusicSystem();
     if (!isMinimalShutdown) {
