@@ -536,7 +536,7 @@ void adjustResizeParamClamped(void *unused, float *delta, float *params) {
 #undef RESIZE_STEP
 }
 
-/* Getter returning a pointer to the "Scale" name string (sScaleMenuLabel). */
+/* Getter for the adapter sub-object's "Scale" label text: returns the address of the static string. */
 s32 *getScaleMenuLabel(void) {
     return &sScaleMenuLabel;
 }
