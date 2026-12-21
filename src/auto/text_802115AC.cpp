@@ -3113,7 +3113,7 @@ extern "C" void uiWidgetWrapperEmptyMethod(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-extern "C" void fn_80215CB0(void) {
+extern "C" void uiDialogSlot20Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
