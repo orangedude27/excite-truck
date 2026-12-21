@@ -1186,8 +1186,8 @@ extern "C" void logResourceUsageWarnings(void *resource) {
 extern "C" void unlinkListNode(void **, void *);
 extern "C" void releaseResource(void *);
 extern "C" s32 fn_80128668(void *);
-/* Always-true gate used by freeResourceSetNode: it is called through a u32(void*) pointer
- * with a resource-set pointer, ignores that argument, and never vetoes cleanup. */
+/* Gate called by freeResourceSetNode via a u32(void*) pointer: it takes a resource-set
+ * pointer, ignores it, and always returns 1 so cleanup is never vetoed. */
 extern "C" u32 canFreeResourceSet(void) { return 1; }
 
 #pragma scheduling invalid_target
