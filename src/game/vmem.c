@@ -64,7 +64,7 @@ void *constructVirtualMemory(int size) {
 #pragma scheduling on
 #pragma dont_inline off
 
-void *fn_802E4CA4(int size) {
+void *allocVirtualMemory(int size) {
     /* Tail-call wrapper: allocate a virtual-memory block of `size` bytes via constructVirtualMemory. */
     return constructVirtualMemory(size);
 }

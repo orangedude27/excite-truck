@@ -156,7 +156,7 @@ extern "C" void *destroyFramePool(void *self, int shouldDelete) {
 __declspec(section ".data") extern int lbl_80335DB8;
 #pragma pop
 extern int operatorNewArray(int, int *);
-extern int fn_802E4CA4(int);
+extern int allocVirtualMemory(int);
 extern void resetFramePool(int);
 #pragma push
 #pragma small_data off
@@ -165,7 +165,7 @@ extern void resetFramePool(int);
     *(int *)((char *)framePool + 0x1C) = frameCount;
     *(int *)((char *)framePool + 0x18) = operatorNewArray(frameCount * 0xC, &lbl_80335DB8);
     *(int *)((char *)framePool + 4) = bufferSize;
-    *(int *)framePool = fn_802E4CA4(bufferSize);
+    *(int *)framePool = allocVirtualMemory(bufferSize);
     resetFramePool((int)framePool);
 }
 #pragma pop
