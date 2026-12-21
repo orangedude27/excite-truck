@@ -328,7 +328,7 @@ void clearHeapVerboseFlag(void) {
 
 /* No-op release callback for the primary heap buffer handle: heap shutdown
  * (shutdownHeapRings) invokes it with the buffer handle, but this build does nothing. */
-void noopHeapBufferRelease(void) {
+/* No-op release callback for the primary heap buffer handle; does nothing in this build. */ void noopHeapBufferRelease(void) {
 
 }
 
