@@ -994,7 +994,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
 s32 fn_8014ACBC(void) { return 0; }
 
 // Trivial callback stub; always returns 0 (false).
-s32 fn_8014ACC4(void) { return 0; }
+s32 alwaysFalseInterfaceStub(void) { return 0; }
 
 /* Does nothing: the third of the five trivial callbacks laid out back to back at
  * fn_8014ACBC .. fn_8014ACD4 (two that answer 0, then three empty ones), just
