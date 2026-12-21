@@ -1932,7 +1932,7 @@ typedef struct { u32 a, b; } WordPair_801B2D28;
 #pragma cplusplus on
 extern "C" s32 getDeitySlotForRank(s32);
 extern "C" f32 getGreenFlagTimeRemaining(void);
-extern "C" void *fn_801B307C(void);
+extern "C" void *getMaxStepCount(void);
 /* Fill the global race-state buffer (gameStateBlock) with a snapshot of the race:
  * clear the 0x1C-byte info block at +0x560 and store the progress snapshot,
  * lead deity slot, contest lap count, scheduled deadline and finishing flags;
@@ -1955,7 +1955,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
     s32 raceActiveFlag;
 
     memset((u8 *)raceState + 0x560, 0, 0x1C);
-    ((Header *)raceState)->progressSnapshot = fn_801B307C();
+    ((Header *)raceState)->progressSnapshot = getMaxStepCount();
     *(s32 *)((u8 *)raceState + 0x564) = getDeitySlotForRank(0);
     raceActiveFlag = sRaceActiveFlag;
     if (sArenaEventEnabled)
@@ -2125,7 +2125,7 @@ extern f32 sGreenFlagDeadline;
     return sGreenFlagDeadline - currentTime;
 }
 
-void* fn_801B307C(void) {
+void* getMaxStepCount(void) {
     /* Returns the highest step counter reached so far (a running maximum reset
      * by resetDeityRequestState, used as a progress snapshot). */
     return sMaxStepCount;
