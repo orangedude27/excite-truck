@@ -5614,7 +5614,7 @@ void markNodeUsedWithValue(void *arg0, s32 value) {
     node->used = 1;
 }
 
-void fn_80155E50(void *event, int value) {
+void setEventType(void *event, int value) {
     /* Set the s32 type/id field at +0x10C of an event object. */
     *(int *)((char *)event + 0x10C) = value;
 }
