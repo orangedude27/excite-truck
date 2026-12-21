@@ -63,7 +63,7 @@ typedef struct BallBody {
     /* 0x1E9 */ u8 moved;       /* set by fn_8017DEE0, cleared once the body is refreshed */
     /* 0x1EA */ u8 pad1EA[0x06];
     /* 0x1F0 */ s32 followMode; /* 0 = undecided, 1 = anything else, 2 = an 'ACAR' truck */
-    /* 0x1F4 */ f32 decideTime; /* when followMode gets decided, against fn_8017D378() */
+    /* 0x1F4 */ f32 decideTime; /* when followMode gets decided, against getCurrentGameTimeSeconds() */
     /* 0x1F8 */ s32 targetId;   /* the scene object this body follows */
     /* 0x1FC */ u8 needsReposition;
     /* 0x1FD */ u8 enabled;
@@ -100,7 +100,7 @@ void freeSound3DPoolObject(void*);
 #pragma dont_inline on
 /* Returns the shared game clock (seconds since start), used as the time base
    for the AI-truck bodies' timers and decision deadlines. */
-float fn_8017D378(void) {
+float getCurrentGameTimeSeconds(void) {
     extern float sCurrentGameTime; /* current game time */
     return sCurrentGameTime;
 }
@@ -357,7 +357,7 @@ extern char sBallBodyVtable[];
 extern void resetObjectFully(void);
 extern void updateNodeTransform(void *);
 extern void getTargetSpawnPosition(float *, int);
-extern float fn_8017D378(void);
+extern float getCurrentGameTimeSeconds(void);
 extern int s_optionFlags;
 extern float floatOnePointFive;
 long fn_8017EAF4(long);
@@ -379,7 +379,7 @@ void resetBallBody(BallBody *body) {
     enabled = (s_optionFlags & 1) && (s_optionFlags & 8);
     if (enabled != 0) {
         body->followMode = 0;
-        body->decideTime = floatOnePointFive + fn_8017D378();
+        body->decideTime = floatOnePointFive + getCurrentGameTimeSeconds();
     }
     body->needsReposition = 0;
     body->placed = 0;
@@ -482,7 +482,7 @@ done:
     extern void resetObjectFully(void);                  /* drops the body's contacts; object in r3 */
     extern void getTargetSpawnPosition(float *, int);          /* the spawn point of a target id */
     extern void updateNodeTransform(void *);                /* refreshes the body's world transform */
-    extern float fn_8017D378(void);                 /* the clock the body's timers run on */
+    extern float getCurrentGameTimeSeconds(void);                 /* the clock the body's timers run on */
     extern void *getRegisteredObject(int);                  /* scene object by id; its tag is at +0x10 */
     extern void *getDeitySlot(int);                  /* the target's vehicle by id */
     extern void fn_801602B0(void *);                /* no-op */
@@ -507,7 +507,7 @@ done:
         body->moved = 0;
         body->needsReposition = 0;
     }
-    if (body->followMode == 0 && body->decideTime < fn_8017D378()) {
+    if (body->followMode == 0 && body->decideTime < getCurrentGameTimeSeconds()) {
         targetTag = *(unsigned *)((char *)getRegisteredObject(body->targetId) + 0x10);
         mode = 1;
         if (targetTag == FOURCC_ACAR) mode = 2;
@@ -579,7 +579,7 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
     int var_r3_3;
     void *sub;
 
-    fn_8017D378();
+    getCurrentGameTimeSeconds();
     *(float *)((char *)arg0 + 0x124) = 0.0f;
     *(float *)((char *)arg0 + 0x128) = 0.0f;
     *(float *)((char *)arg0 + 0x12C) = 0.0f;
@@ -660,7 +660,7 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
             var_r3_3 = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
             if (var_r3_3 != 0) {
                 ((BallBody *)arg0)->followMode = 0;
-                ((BallBody *)arg0)->decideTime = 1.5f + fn_8017D378();
+                ((BallBody *)arg0)->decideTime = 1.5f + getCurrentGameTimeSeconds();
             }
         }
     }
@@ -956,7 +956,7 @@ extern float floatOnePointZero;
             if ((flags & 1) && (flags & 8)) isEnabled = 1;
             if (isEnabled != 0) {
                 *(long *)((char *)obj + 0x1F0) = 0;
-                *(float *)((char *)obj + 0x1F4) = floatOnePointFive + fn_8017D378();
+                *(float *)((char *)obj + 0x1F4) = floatOnePointFive + getCurrentGameTimeSeconds();
             }
         }
         break;
