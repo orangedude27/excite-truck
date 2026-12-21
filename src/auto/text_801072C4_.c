@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern u32 lbl_8055DEA8; /* leaf of the registered-object pointer chain (getter fn_801076BC) */
+extern u32 lbl_8055DEA8; /* leaf of the registered-object pointer chain (getter getObjectChainLeafAddress) */
 extern u32 lbl_8055DEA0; /* chain node that links to the leaf, after the sentinel at lbl_8055DE98 */
 void ctorLinkObjectChainTail(void);
 

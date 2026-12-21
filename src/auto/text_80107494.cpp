@@ -214,7 +214,7 @@ extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl_80107668(nw4hbm::ut::IOStream* s
  * ctorLinkObjectChainTail points the chain node lbl_8055DEA0 at it and clearObjectChainLeaf clears
  * it back to null, so callers take its address to link or unlink the last
  * entry. */
-extern "C" u32 *fn_801076BC(void) {
+extern "C" u32 *getObjectChainLeafAddress(void) {
 #define sChainLeaf lbl_8055DEA8
     return (u32 *)&sChainLeaf;
 #undef sChainLeaf

@@ -3,7 +3,7 @@
 
 extern void *lbl_8055DEA8;
 /* Clear the leaf global lbl_8055DEA8 of the registered-object pointer chain
-   (whose address fn_801076BC returns) back to null. */
+   (whose address getObjectChainLeafAddress returns) back to null. */
 void clearObjectChainLeaf(void) {
     lbl_8055DEA8 = 0;
 }
