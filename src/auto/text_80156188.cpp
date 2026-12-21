@@ -97,7 +97,7 @@ extern "C" void adjustThisMinus8CallNoOp(s32 derivedThis) {
 }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method doNothingStubC. */
-extern "C" void fn_801561C0(s32 subobjectThis) {
+extern "C" void adjustThisMinus8CallNoOpB(s32 subobjectThis) {
     doNothingStubC(subobjectThis - 8);
 }
 
