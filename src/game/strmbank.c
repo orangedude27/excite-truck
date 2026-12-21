@@ -110,7 +110,7 @@ s32 createNullStrmBank(void) {
 }
 
 /* Null manager's unloadBank slot (+0x10): nothing to unload. */
-void fn_802E7738(void) {
+void nullStrmBankUnloadBankNoop(void) {
 }
 
 /* Null manager's unloadBankEx slot (+0x14): nothing to unload. */
