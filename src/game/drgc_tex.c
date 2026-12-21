@@ -1069,7 +1069,7 @@ extern unsigned int gGxPrevDrawSyncCount;
 extern float lbl_80565018;
 /* Constant getter: returns 0.0f (lbl_80565018). A no-op-style float stub whose
  * value callers such as fn_802C9A4C ignore. */
-float fn_802D93E0(void) {
+float getZeroFloatStub(void) {
     return lbl_80565018;
 }
 

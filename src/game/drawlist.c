@@ -1199,10 +1199,10 @@ float setGlobalDrawScalar(float value) {
 }
 
 /* Floating-point state save/restore stub: callers pass a new value and expect the
- * old one back, but this build ignores the argument and tail-calls fn_802D93E0,
+ * old one back, but this build ignores the argument and tail-calls getZeroFloatStub,
  * which simply returns a constant 0.0f. */
 void fn_802C9A4C(void) {
-    fn_802D93E0();
+    getZeroFloatStub();
 }
 
 /* Get the horizontal display/UI scale factor (1.0 normal, 0.75 widescreen/letterbox). */
