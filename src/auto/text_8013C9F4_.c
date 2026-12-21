@@ -52,7 +52,9 @@ s32 fn_8013CA90(void) {
     return 0;
 }
 
-/* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
+/* Base-class default for slot +0x10 of the sub-task manager interface, used only by
+ * the "csubtasktmgr" vtable (CSubtaskTmgrVtable); the derived "chalsubtaskmgr"
+ * manager overrides it with getChallengeSlotValue.  Reports no value (zero). */
 s32 getChallengeSlotValueStub(void) {
     return 0;
 }
