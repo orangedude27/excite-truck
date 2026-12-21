@@ -3099,13 +3099,13 @@ extern "C" void fn_8019F414(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void projectVecOntoSurfacePlane(void *arg0, void *arg1) {
-    invokeSubObjectSlot4C(arg0);
+/* Invokes the surface sub-object's slot-0x4C hook, then writes inputVec minus its component along the surface normal (sub-object at +0xC, normal at its +0xC) into the result slots. */ extern "C" void projectVecOntoSurfacePlane(void *surface, void *inputVec) {
+    invokeSubObjectSlot4C(surface);
     f32 scale = -PSVECDotProduct(
-        (const Vec *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC),
-        (const Vec *)arg1);
-    const f32 *normal = (const f32 *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC);
-    const f32 *vec = (const f32 *)arg1;
+        (const Vec *)((u8 *)*(void **)((u8 *)surface + 0xC) + 0xC),
+        (const Vec *)inputVec);
+    const f32 *normal = (const f32 *)((u8 *)*(void **)((u8 *)surface + 0xC) + 0xC);
+    const f32 *vec = (const f32 *)inputVec;
     f32 x = vec[0] + normal[0] * scale;
     f32 y = vec[1] + normal[1] * scale;
     f32 z = vec[2] + normal[2] * scale;
@@ -4597,10 +4597,10 @@ extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
         virtual void* a16() = 0; virtual void* a17() = 0; virtual void* f() = 0;
     };
     void* result = ((V*)arg1)->f();
-    s32 y = *(s32*)((u8*)result + 0x28);
     s32 x = *(s32*)((u8*)result + 0x24);
-    *(s32*)arg0 = x;
+    s32 y = *(s32*)((u8*)result + 0x28);
     *(s32*)((u8*)arg0 + 4) = y;
+    *(s32*)arg0 = x;
     *(s32*)((u8*)arg0 + 8) = *(s32*)((u8*)result + 0x2C);
 }
 
