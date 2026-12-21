@@ -22,7 +22,7 @@ void fn_80296064(void) {
 }
 
 /* No-op stub callback that reports zero. */
-int queryZeroStub(void) {
+/* No-op subsystem query hook that reports zero; part of this file's unused-subsystem-hook group. */ int queryZeroStub(void) {
     return 0;
 }
 
