@@ -1851,6 +1851,21 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
 }
 
 extern "C" FN81138_RET fn_80281138(void) {
+    struct Finder {
+        static int find(void **items, int count, void *key) {
+            int i;
+            for (i = 0; i < count; i++) {
+                if (items[i] == key)
+                    return i;
+            }
+            return -1;
+        }
+        static int getSlot(void *key) {
+            if (*(unsigned char *)((char *)key + 0x64) != 0)
+                return 5;
+            return find(lbl_804B3048.items, lbl_804B3048.count, key);
+        }
+    };
     extern int boundedSprintf(char *, int, const char *, const char *, int);
     extern int isUiAnimeDirectionClear(void);
     extern void activateTrailByName(char *);
@@ -1860,27 +1875,22 @@ extern "C" FN81138_RET fn_80281138(void) {
     int index;
     void *selected;
 
-    index = fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count,
-                             (void *)lbl_8055F688);
+    index = Finder::find(lbl_804B3048.items, lbl_804B3048.count,
+                         (void *)lbl_8055F688);
     if (index >= 0 && isUiAnimeDirectionClear() != 0) {
         char buffer1[0x1E];
-        index = (*(unsigned char *)((char *)lbl_8055F688 + 0x64) != 0)
-            ? 5
-            : fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-            buffer1, 0x1E, lbl_8034848C, index + 1);
+            buffer1, 0x1E, lbl_8034848C,
+            Finder::getSlot((void *)lbl_8055F688) + 1);
         activateTrailByName(buffer1);
     }
     selected = lbl_8055F694;
     if (selected != 0) {
         char buffer2[0x1E];
-        int idx;
         lbl_8055F688 = 0;
-        idx = (*(unsigned char *)((char *)selected + 0x64) != 0)
-            ? 5
-            : fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, selected);
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-            buffer2, 0x1E, lbl_8034849C, idx + 1);
+            buffer2, 0x1E, lbl_8034849C,
+            Finder::getSlot(selected) + 1);
         activateTrailByName(buffer2);
     }
 }
@@ -3443,10 +3453,8 @@ extern "C" void fn_802849E8(void *arg0) {
         hideActiveWindowGroup(0x1f);
     }
 }
-#pragma pop
 #pragma push
-#pragma paired off
-#pragma paired_single off
+#pragma processor 750
 extern "C" void fn_802854E0(void *arg0) {
     class Item { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -3475,7 +3483,7 @@ extern "C" void fn_802854E0(void *arg0) {
     char *p = (char *)arg0;
     half = lbl_80564228;
     if (*(List **)(p + 0x60) != 0) {
-        if (*(volatile unsigned char *)(p + 0xcd) != 0) {
+        if (*(unsigned char *)(p + 0xcd) != 0) {
             screenToCentered(&x, &y, *(int *)(p+4), *(int *)(p+8));
             cx = x + lbl_80564228 * (float)*(int *)(p+12);
             cy = y - lbl_80564228 * (float)*(int *)(p+16);
@@ -3503,8 +3511,6 @@ extern "C" void fn_802854E0(void *arg0) {
         }
     }
 }
-#pragma pop
-#pragma cplusplus reset
 #pragma pop
 
 #pragma cplusplus off
