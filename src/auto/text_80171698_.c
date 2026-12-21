@@ -372,6 +372,6 @@ extern "C" void loadTechDemoActZones(void *master) {
 #pragma pop
 
 /* No-op stub (empty function). */
-void noopEmptyTriggerHandlerB(void) {
+/* Empty trigger-family handler the game left as a no-op; callEmptyHandlerCallbackB forwards the enclosing trigger structure's address here (userData - 4) and nothing happens. */ void noopEmptyTriggerHandlerB(void) {
 }
 
