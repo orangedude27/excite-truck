@@ -6591,11 +6591,10 @@ extern "C" s32 getNotifyListener(void* object) {
 
 extern "C" void setSoeventInstanceActive(void*, u8);
 
-/* Zero-argument forwarder to the instance-state change function setSoeventInstanceActive.
- * The original calls it through a void(*)() cast, so the instance/state
- * arguments are whatever the caller left in the argument registers. */
-extern "C" void setSoeventInstanceActiveThunk(void) {
-    ((void (*)(void))setSoeventInstanceActive)();
+/* Typed thunk for setSoeventInstanceActive: forward the instance and its new state
+ * unchanged (the instance byte at +0x40 is only stored when the state changes). */
+extern "C" void setSoeventInstanceActiveThunk(void *instance, u8 active) {
+    ((void (*)(void *, u8))setSoeventInstanceActive)(instance, active);
 }
 
 /* Call virtual slot 0x40 on the sub-object at owner+0x3C, if present. */ extern "C" void invokeSubObjectSlot40(void* owner) {
