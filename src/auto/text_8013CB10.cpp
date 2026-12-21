@@ -4708,7 +4708,7 @@ extern "C" void fn_80144310(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
-extern "C" s32 alwaysFalseZoneCallback(void) { return 0; }
+/* Zone-system virtual stub: unimplemented override that always reports false (returns 0). */ extern "C" s32 alwaysFalseZoneCallback(void) { return 0; }
 
 extern "C" s32 zoneStubReturnZero(void) {
     /* Trivial stub in this vtable's callback group; always returns 0 (false). */
