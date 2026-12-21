@@ -927,19 +927,17 @@ void fn_801F2E88(void *arg0, void *arg1) {
     while (p != 0) {
         void *camera = DrawList_getCurrentMatrix();
         int frame;
-        float v1,v,u1,u,fu,fv;
+        float v1,v,u1,u;
         noopVec3ElementInit(vec);
         pos = (char *)p + 0x20;
         vec3_sub(vec,pos,(char *)camera + 0x24);
         normalizeVectorInPlace(vec);
-        frame = (int)(scale0 * (-((float (*)(float,float))floatAtan2)(vec[0],vec[2]) / scale1));
+        frame = (int)(32.0f * (-((float (*)(float,float))floatAtan2)(vec[0],vec[2]) / 6.2831855f));
         if (frame < 0) frame += 32;
-        fu = (float)(frame % 8);
-        fv = (float)(frame / 8);
-        u = scale2 * fu;
-        v = scale3 * fv;
-        u1 = scale2 + u;
-        v1 = scale3 + v;
+        u = 0.125f * (float)(frame % 8);
+        v = 0.25f * (float)(frame / 8);
+        u1 = 0.125f + u;
+        v1 = 0.25f + v;
         vec3Assign((float *)base,GXInitLightAttnA_80144B44(t0,lbl_80562F40,lbl_80562F40,lbl_80562F40));
         ((float *)base)[4]=u;
         ((float *)base)[5]=v;
