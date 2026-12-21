@@ -4752,12 +4752,12 @@ extern "C" s32 zoneStubAlwaysFalse(void) {
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
  * (fn_801442D4..fn_80144358), between the return-0 stubs zoneStubAlwaysFalse and
- * fn_80144350.  Calling it does nothing; it compiles to a bare 'blr'. */
+ * unimplementedZoneStubFalse.  Calling it does nothing; it compiles to a bare 'blr'. */
 extern "C" void fn_8014434C(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
-extern "C" s32 fn_80144350(void) { return 0; }
+extern "C" s32 unimplementedZoneStubFalse(void) { return 0; }
 
 /* Empty virtual slot closing the zone system's run of unimplemented callbacks
  * (fn_801442D4..fn_80144358); the next stub, alwaysTrueZoneStub, always returns 1.
