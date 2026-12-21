@@ -1051,10 +1051,10 @@ extern "C" void *initSoundDash(void *object, int soundName, int soundClass, int 
     }
     sound->flag18 = (sound->flag18 & sound->flag6e) != 0;
 }
-extern "C" void soundDashUpdateThunk(void *self, int arg1, int arg2) {
+/* SoundDash update thunk: tail-calls SoundDash_update, which flushes this sound object's queued/dirty mix values to its VoiceSnd. */ extern "C" void soundDashUpdateThunk(void *sound, int context, int arg) {
     /* Tail-call forward to SoundDash_update, which flushes this sound object's dirty
      * mix values. */
-    SoundDash_update(self, arg1, arg2);
+    SoundDash_update(sound, context, arg);
 }
 
 /* Create a "SoundDash" sound object (0x70 bytes, pool tag soundDashTag),
