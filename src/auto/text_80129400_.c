@@ -300,7 +300,7 @@ void *copyPadStateRecord(void *dst, int padIndex) {
 }
 
 // Thin wrapper: copies controllerIndex's 0x64-byte config record into dst (see copyPadStateRecord).
-void *copyPointerStateRecord(void *dst, int controllerIndex) {
+/* Wrapper used by updatePointerState: copies the pad's 0x64-byte state record into dst via copyPadStateRecord. */ void *copyPointerStateRecord(void *dst, int controllerIndex) {
 #define copyControllerConfig copyPadStateRecord
     return copyControllerConfig(dst, controllerIndex);
 #undef copyControllerConfig
