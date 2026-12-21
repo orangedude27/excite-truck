@@ -34,5 +34,5 @@ extern void fn_80128668(void *); /* free(): release an allocation back to the he
 /* No-op hook called by the race-finish update right after getRegisteredObject(car) when getRecordEntryCount() == 1; this build has nothing to do here. */ void noopSingleRecordFinishHook(void) {}
 
 /* Empty stub. */
-void noopLightUpdateHook(void) {}
+/* Empty no-op stub called at the end of updatePlayerLightColors; nothing to do in this build. */ void noopLightUpdateHook(void) {}
 
