@@ -1378,7 +1378,7 @@ extern "C" s32 memorySoundArchiveOpenExtStream(void) {
 }
 
 /* Constant getter in the nw4hbm sound subsystem: returns 32 (0x20). */
-extern "C" s32 fn_800ECE60(void) {
+extern "C" s32 getSoundStreamMinBufferSize(void) {
     return 0x20;
 }
 
