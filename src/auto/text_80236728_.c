@@ -217,9 +217,9 @@ void clearUiAnimeDirectionFlag(void) {
 extern void noopTrailHook(void);
 extern void selectTrail(char *, void *);
 extern int getTrailStatus();
-/* Thunk for the no-op trail/anim hook: forwards to noopTrailHook (the fourth of
- * the trail activate/deactivate/status hooks), empty in this build. */
-void uiAnimeNoopHook(void) { noopTrailHook(); }
+/* No-op UI-anime hook at UI-flow teardown (runDescriptorUiFlow calls it before
+   destroyWidgetWindow): forwards to the empty uiAnimeNoopImpl; does nothing here. */
+void uiAnimeNoopHook(void) { uiAnimeNoopImpl(); }
 
 /* Thunk for the trail/anim "activate by name" hook: forwards the name to
  * selectTrail, which selects the named entry and clears the others in its group. */
