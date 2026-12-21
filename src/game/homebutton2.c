@@ -408,7 +408,7 @@ void HomeMenu_request(void) {
     return HomeMenu_active;
 }
 
-void HomeMenu_setMode(u8 mode) {
+/* Set the home-menu mode flag; zero selects the normal shutdown message. */ void HomeMenu_setMode(u8 mode) {
     /* Set the home-menu mode flag; zero selects the normal shutdown message. */
     gHomeMenuMode = mode;
 }
