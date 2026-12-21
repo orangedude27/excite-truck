@@ -1422,7 +1422,7 @@ float fn_802C0D2C(void) {
 }
 
 /* Return the WaterQuad object's initialization-state byte (0 = setup incomplete, 1 = initialized). */
-unsigned char getInitState(void *object) {
+/* Return the object's initialization-state byte at offset 0x2C5C (0 = setup incomplete, 1 = initialized). */ unsigned char getInitState(void *object) {
     return *((unsigned char *)object + 0x2C5C);
 }
 
