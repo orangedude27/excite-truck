@@ -4694,10 +4694,10 @@ extern "C" void zoneMasterNoopStub80144304(void) {
 }
 
 /* Empty virtual slot: part of the zone system's run of unimplemented class
- * methods here -- 4-byte no-ops (zoneMasterNoopStub80144304, fn_8014430C, fn_80144310)
+ * methods here -- 4-byte no-ops (zoneMasterNoopStub80144304, zoneMasterNoopStub, fn_80144310)
  * alternating with stubs that just return 0 (alwaysFalseZoneCallback, zoneStubReturnZero), the
  * shape a class with empty overrides leaves behind.  Does nothing. */
-extern "C" void fn_8014430C(void) {
+extern "C" void zoneMasterNoopStub(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
