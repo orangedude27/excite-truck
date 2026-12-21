@@ -631,6 +631,7 @@ void Material::ReserveGXMem(u8 texMapNum, u8 texSRTNum, u8 texCoordGenNum, u8 te
     }
 }
 
+// Returns the material's texture map array from its GX texture memory (element offset 0).
 const GXTexObj* Material::GetTexMapAry() const { return detail::ConvertOffsToPtr<GXTexObj>(mpGXMem, 0); }
 
 GXTexObj* Material::GetTexMapAry() { return detail::ConvertOffsToPtr<GXTexObj>(mpGXMem, 0); }
