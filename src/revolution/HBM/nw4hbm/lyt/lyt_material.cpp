@@ -1245,6 +1245,7 @@ void Material::Animate() {
 
 void Material::AddAnimationLink(AnimationLink* animationLink) { mAnimList.PushBack(animationLink); }
 
+// Returns the material's animation link bound to animTrans, or NULL.
 AnimationLink* Material::FindAnimationLink(AnimTransform* animTrans) {
     return detail::FindAnimationLink(&mAnimList, animTrans);
 }
