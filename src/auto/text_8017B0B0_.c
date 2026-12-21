@@ -1225,7 +1225,7 @@ void fn_8017D358(void) {
 }
 
 /* Empty no-op stub (no operation). */
-void fn_8017D36C(void) {
+void noopStub8017D36C(void) {
 
 }
 
