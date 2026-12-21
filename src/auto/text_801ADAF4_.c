@@ -117,7 +117,7 @@ void activateObstacleViaNotifier(void *subObject) {
 
 extern void postObstacleHitEvent(void **);
 /* Calls postObstacleHitEvent on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C. */
-void fn_801ADB04(void *subObject) {
+void postObstacleHitEventThunk(void *subObject) {
     postObstacleHitEvent((void **)((u8 *)subObject - 0x23C));
 }
 
