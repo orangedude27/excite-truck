@@ -820,7 +820,7 @@ __repair_literal = 4;
 }
 #pragma pop
 /* Empty stub (no operation). */
-void noopOffroadHook(void) {
+/* No-op hook called with the "offroad" tag when a truck drifts far off-target; does nothing in this build. */ void noopOffroadHook(void) {
 
 }
 
