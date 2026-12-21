@@ -44,7 +44,7 @@ extern void fn_80128668(void*);
 
 /* Menu action: restore the previously saved menu selection from uiMenuIndexSave
    back into the active window via setActiveWindowMenuIndex (the inverse of storeUiMenuIndex). */
-void applyUiMenuIndex(void) {
+/* Menu action: restore the saved menu selection from uiMenuIndexSave (inverse of storeUiMenuIndex). */ void applyUiMenuIndex(void) {
     setActiveWindowMenuIndex(uiMenuIndexSave);
 }
 
