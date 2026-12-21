@@ -1046,8 +1046,6 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 #pragma pop
 void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
 {
-int __repair_literal;
-
   s32 w;
   s32 h;
   s32 ty;
@@ -1071,10 +1069,12 @@ int __repair_literal;
   }
   sp = (u32 *) gxCanvasGetPixelAddr32((void *) src, sx, sy);
   dp = (u16 *) gxCanvasGetPixelAddr((void *) dst, tx, ty);
-__repair_literal = 4;
-
-  srcskip = ((*((s32 *) (((u8 *) src) + 0x10))) - (w * __repair_literal)) / 4;
-  dstskip = ((*((s32 *) (((u8 *) dst) + 0x10))) - (w * 2)) / 2;
+  {
+    s32 st0 = *((s32 *) (((u8 *) src) + 0x10));
+    s32 st1 = *((s32 *) (((u8 *) dst) + 0x10));
+    srcskip = (st0 - (w * 4)) / 4;
+    dstskip = (st1 - (w * 2)) / 2;
+  }
   if ((*((s8 *) dst)) == 3)
   {
     do
@@ -1545,7 +1545,7 @@ int defaultCanvasCharWidth(void) {
 }
 
 /* Draw a single canvas-font glyph at (x, y) in the given colour; a no-op in this release. */
-void drawCanvasChar(s32 x, s32 y, s32 glyph, s32 color) {}
+/* Draw a single canvas-font glyph at (x, y) in the given colour; a no-op in this release. */ void drawCanvasChar(s32 x, s32 y, s32 glyph, s32 color) {}
 extern const char lbl_8034B060[];
 extern void gxPlotPixel16();
 extern void gxCanvasPlotPixel565();
