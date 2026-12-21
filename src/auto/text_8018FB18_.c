@@ -2945,7 +2945,7 @@ void zeroFloatField40(void *object) {
 }
 
 /* Intentionally empty no-op method (a placeholder/default handler with no side effects). */
-void fn_80193058(void) {
+void noopDefaultHandler(void) {
 }
 
 /* Returns the byte-sized flag at offset 0x11 of the object. */
