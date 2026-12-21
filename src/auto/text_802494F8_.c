@@ -1246,7 +1246,7 @@ extern void *getLocalizedText(void *);
 extern char lbl_80343B54[];
 #pragma push
 #pragma use_lmw_stmw off
-void fn_8024B260(arg0)
+void initWindowMenuNameRecords(arg0)
 void *arg0;
 {
     s32 one;
@@ -1438,7 +1438,7 @@ void selectEntryByName(void *owner, char *entryName) {
     return base + recordIndex * 0x68 + 0xDC;
 }
 
-/* updateWindowMenuSelection - set the active window-menu index from the menu object, hide window groups from its start index (+0x1C) up to its count (+0x20), show/hide group 10 per its flag byte (+0x284), then refresh the display (fn_8024B260). */
+/* updateWindowMenuSelection - set the active window-menu index from the menu object, hide window groups from its start index (+0x1C) up to its count (+0x20), show/hide group 10 per its flag byte (+0x284), then refresh the display (initWindowMenuNameRecords). */
 void updateWindowMenuSelection(void *menu) {
     s32 index;
     setActiveWindowMenuIndex(*(s32 *)((char *)menu + 0x280));
@@ -1454,13 +1454,13 @@ void updateWindowMenuSelection(void *menu) {
         hideActiveWindowGroup(10);
     else
         showActiveWindowGroup(10);
-    fn_8024B260(menu);
+    initWindowMenuNameRecords(menu);
 }
 
 void fn_8024B6A8(void) {
     /* Tail-call the menu/UI name-record initializer, forwarding the object
        pointer still held in r3. */
-    fn_8024B260();
+    initWindowMenuNameRecords();
 }
 
 /* Cache the selected entry (from getActiveWindowMenuIndex): store its index, copy up to 0x32 chars of its name into the local buffer at +0x64, and cache its value pointer at +0x98. */
