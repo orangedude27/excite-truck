@@ -2092,7 +2092,7 @@ void fn_802916E8(void) {}
 void fn_802916EC(void) {}
 
 /* Return the 32-bit field at offset 0x4 of the given object (a virtual getter). */
-int getEffectField4(void *obj) { return ((int *)obj)[1]; }
+/* Return the int field at offset 0x4 of the nw4r::ef effect object (virtual getter in the ef dispatch table). */ int getEffectField4(void *effect) { return ((int *)effect)[1]; }
 
 int getEffectField0x118(void *object) {
     /* Return the object's 32-bit field at offset 0x118 (paired with the +0x11C flag accessors). */
