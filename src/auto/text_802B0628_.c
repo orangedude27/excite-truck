@@ -986,7 +986,7 @@ extern void StackAlloc_applyCurrent(void);
 }
 
 /* Return the element count at +4 of a cache table (whose base pointer is at +0). */
-int getBillboardCacheEntryCount(void *table) {
+/* Return the element count at +4 of a cache table (base pointer at +0), e.g. the billboard cache in materialSet at +0x318. */ int getBillboardCacheEntryCount(void *table) {
     return ((int *)table)[1];
 }
 
