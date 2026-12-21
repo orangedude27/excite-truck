@@ -693,7 +693,7 @@ s32 freeRing3CppObjectOnDeleteFlagged(s32 object, s32 deleteFlag) {
 }
 
 /* No-op default implementation of an AI driver-interface virtual (vtable stub). */
-void fn_80135190(void) {
+void nullDriverStub0x20(void) {
 }
 
 /* No-op default implementation of an AI driver-interface virtual (vtable stub). */
