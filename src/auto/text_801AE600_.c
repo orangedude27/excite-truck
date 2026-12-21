@@ -21,7 +21,7 @@ extern float raceTimeMinimum;
 extern float sInvalidTimeScore;
 extern int gRecordMgr;
 extern signed char gResultsReady;
-  extern int lbl_8055E62C;
+  extern int gRaceLapCountTarget;
   extern double lbl_80562568;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -201,7 +201,7 @@ void assignRaceResultPoints(int context) {
     }
 }
 #pragma scheduling on
-extern int lbl_8055E62C;
+extern int gRaceLapCountTarget;
 extern float raceTimeMinimum;
 extern double lbl_80562568;
 /* Mark a race-result flags word as "took part" (0x1); when extra is nonzero also set 0x4. */
@@ -212,7 +212,7 @@ extern double lbl_80562568;
 }
 
 #pragma scheduling invalid_target
-/* Compute a RaceResult's speed (+0x04) from its time and entry count: with a positive count and time above raceTimeMinimum, speed = raceSpeedScale*count/time, normalized by count/lbl_8055E62C; otherwise the speed is the defaultRaceTime sentinel. */ /* Compute a race-result record's speed (offset 0x04): when the count at offset 0x18 is positive and time (offset 0x00) exceeds 1, speed = (speedScale*count/time) * (count/maxCount); otherwise speed is set to -1. */ void computeRaceResultSpeed(void *result) {
+/* Compute a RaceResult's speed (+0x04) from its time and entry count: with a positive count and time above raceTimeMinimum, speed = raceSpeedScale*count/time, normalized by count/gRaceLapCountTarget; otherwise the speed is the defaultRaceTime sentinel. */ /* Compute a race-result record's speed (offset 0x04): when the count at offset 0x18 is positive and time (offset 0x00) exceeds 1, speed = (speedScale*count/time) * (count/maxCount); otherwise speed is set to -1. */ void computeRaceResultSpeed(void *result) {
     float resultSpeed;
     float raceTime;
     short entryCount;
@@ -224,7 +224,7 @@ extern double lbl_80562568;
             resultSpeed = (raceSpeedScale * (float)entryCount) / raceTime;
             *(float *)((char *)result + 4) = resultSpeed;
             *(float *)((char *)result + 4) =
-                resultSpeed * ((float)(*(short *)((char *)result + 0x18)) / (float)lbl_8055E62C);
+                resultSpeed * ((float)(*(short *)((char *)result + 0x18)) / (float)gRaceLapCountTarget);
             return;
         }
     }
@@ -279,7 +279,7 @@ void initMissingRaceResults(void) {
 extern float defaultRaceTime;
 extern float raceSpeedScale;
 extern float gRaceTimeFallback;
-extern int lbl_8055E62C;
+extern int gRaceLapCountTarget;
 extern double lbl_80562568;
 extern float raceTimeMinimum;
 extern void markRaceResultTookPart(unsigned short *, int);
@@ -359,7 +359,7 @@ extern double __fabs(double);
 #pragma scheduling invalid_target
 void fn_801AEBD0(void)
 {
-  int value = lbl_8055E62C;
+  int value = gRaceLapCountTarget;
   int i;
   int share;
   int count = lbl_80435780[0x3C0 / 4];
@@ -485,7 +485,7 @@ void fn_801AED74(void)
     }
 
   }
-  lbl_8055E62C = getContestLapTarget();
+  gRaceLapCountTarget = getContestLapTarget();
 }
 #define COPY_BLOB96(d, s) \
     ((char *)(d))[4] = ((char *)(s))[4]; ((char *)(d))[5] = ((char *)(s))[5]; \
@@ -629,7 +629,7 @@ void createRaceResultTables(Src *arg0)
   }
   gArenaEventActive = 0;
   raceSpeedScale = lbl_80562574;
-  lbl_8055E62C = -1;
+  gRaceLapCountTarget = -1;
   {
     char *p4 = base + 0x428;
     for (i = 0; i < 4; i++, p4 += 0x10)
