@@ -7,7 +7,7 @@
 extern void resetTruckCountdown(void *);
 extern void fn_801961F8(void);
 extern void fn_80195B28(void *, float);
-extern void fn_8019416C(void);
+extern void noopOffroadHook(void);
 extern void initLateralDirectionScaleChecked(void *);
 extern void fn_80196DC4(void *);
 extern void fn_80195F6C(void *, void *);
@@ -820,7 +820,7 @@ __repair_literal = 4;
 }
 #pragma pop
 /* Empty stub (no operation). */
-void fn_8019416C(void) {
+void noopOffroadHook(void) {
 
 }
 
@@ -1906,7 +1906,7 @@ void fn_801958D8(void *arg0) {
     if ((float)__fabs((double)*(float *)(driver + 0x278)) >
             gLevelMax + *(float *)(driver + 0x284) &&
         !(*(int *)(driver + 0x2D0) & 8))
-        ((void (*)(void *, const char *))fn_8019416C)(arg0, &lbl_8055A4B0);
+        ((void (*)(void *, const char *))noopOffroadHook)(arg0, &lbl_8055A4B0);
 
     vehicle = *(void **)(driver + 0x294);
     isIdle = *(int *)((char *)vehicle + 0x2620) == 0;
