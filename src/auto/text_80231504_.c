@@ -939,8 +939,8 @@ void releaseFontBlock(s32 blockAddress) {
 
 #pragma pop
 /* Set the persistent font/outline template word that deriveOutlineTextColor merges the primary text style into. */
-void setFontTemplateWord(void* templateWord) {
-    fontTemplateWord = templateWord;
+/* Set the persistent font/outline template word that deriveOutlineTextColor merges the primary text style into. */ void setFontTemplateWord(void* word) {
+    fontTemplateWord = word;
 }
 
 /* Restore fontTemplateWord to the saved default (savedFontTemplateWord, zero at boot): the base word that deriveOutlineTextColor folds primary styling into. */
