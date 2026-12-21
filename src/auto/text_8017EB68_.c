@@ -1979,10 +1979,10 @@ int getRunningMinimum(void *tracker) {
     return *(int *)((char *)tracker + 0x50);
 }
 
-/* Set the running-minimum field at +0x50 (paired with the getRunningMinimum getter and updateRunningMinimum updater). */
-void setRunningMinimum(void *arg0, int minValue) {
+/* Store a new running minimum at +0x50 of a min-tracker object (read back by getRunningMinimum). */
+void setRunningMinimum(void *tracker, int minValue) {
     typedef struct { char pad[0x50]; int minValue; } MinTracker;
-    ((MinTracker *)arg0)->minValue = minValue;
+    ((MinTracker *)tracker)->minValue = minValue;
 }
 
 /* Clamp a requested level to [0,1] and store it in the driver's field at +0x20. */
