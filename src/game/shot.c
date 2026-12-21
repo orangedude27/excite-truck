@@ -27,7 +27,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern void ClearKeyHistory(void);
 #pragma dont_inline on
 /* No-op screenshot subsystem init hook, called once at boot by InitKeyHistorySubsystem. */
-void keyHistoryInitHook(void) {}
+/* No-op screenshot subsystem init hook, called once at boot by InitKeyHistorySubsystem. */ void keyHistoryInitHook(void) {}
 #pragma dont_inline off
 
 #pragma dont_inline on
