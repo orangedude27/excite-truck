@@ -177,7 +177,7 @@ void MRModel_LinkDisplayEntry(void *group, void *displayNode, int xform, int cal
 void *MRModel_GetDetailLevelRecord(int level) { return (void *)(gModelDetailLevelTable + (level - 1) * 8); }
 
 /* Return bits 8-15 (the second byte) of the given value as an unsigned byte. */
-unsigned char fn_802C54CC(unsigned int value) { return (unsigned char)(value >> 8); }
+unsigned char getDetailLevel(unsigned int value) { return (unsigned char)(value >> 8); }
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -225,7 +225,7 @@ void mrModelSortDisplayEntries(void) {
          itemIndex < lbl_804C1390[0];
          itemOffset += 4, itemIndex++) {
         void *entry = *(void **)((char *)list[2] + itemOffset);
-        while (level < ((int (*)(unsigned int))fn_802C54CC)(*(short *)((char *)entry + 6)) && level <= 9) {
+        while (level < ((int (*)(unsigned int))getDetailLevel)(*(short *)((char *)entry + 6)) && level <= 9) {
             level++;
             count = (int)((char *)list[2] + itemOffset -
                           (char *)*(void **)table) / 4;
