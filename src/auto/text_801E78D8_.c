@@ -118,8 +118,11 @@ void buildSceneSoundGroupTable(long scene) {
 }
 
 #pragma dont_inline on
-/* Reset the global sound-group count to zero during scene init, clearing all registered sound groups. */
-void resetSoundGroupCount(void) { setSoundGroupCount(0); }
+/* Scene init: reset the global sound-group count to zero, clearing all
+ * registered sound groups (see setSoundGroupCount). */
+void resetSoundGroupCount(void) {
+    setSoundGroupCount(0);
+}
 
 #pragma push
 #pragma pool_data on
