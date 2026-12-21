@@ -6593,7 +6593,7 @@ extern "C" void setSoeventInstanceActive(void*, u8);
 
 /* Typed thunk for setSoeventInstanceActive: forward the instance and its new state
  * unchanged (the instance byte at +0x40 is only stored when the state changes). */
-extern "C" void setSoeventInstanceActiveThunk(void *instance, u8 active) {
+/* Typed thunk for setSoeventInstanceActive: forwards the instance and its new state unchanged (the state byte at +0x40 is only stored when it changes). */ extern "C" void setSoeventInstanceActiveThunk(void *instance, u8 active) {
     ((void (*)(void *, u8))setSoeventInstanceActive)(instance, active);
 }
 
