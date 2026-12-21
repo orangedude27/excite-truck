@@ -11,7 +11,7 @@ extern int gRotationSweepIndex;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern unsigned char lbl_8055E45E;
+extern unsigned char menuHoldsGameFlag;
 extern int lbl_80430870[];
 extern int sRacerObjectTable[];
 extern int lbl_804305A0[];
@@ -373,7 +373,7 @@ void fn_80177F40(void)
   }
   fn_8026C014(1);
   lbl_8055E45D = lbl_8055E45C;
-  lbl_8055E45F = lbl_8055E45E;
+  lbl_8055E45F = menuHoldsGameFlag;
   expireReplayHistory(0, lbl_8055E45C);
   saved = physicsReadyFlag;
   active = isTileCaptureActive();
@@ -1201,7 +1201,7 @@ void fn_80178DD4(int arg0)
   field[5] = var_r31;
   field[6] = var_r31;
   field[7] = var_r31;
-  lbl_8055E45E = var_r31;
+  menuHoldsGameFlag = var_r31;
   lbl_8055E45F = var_r31;
   lbl_8055E45C = var_r31;
   lbl_8055E45D = var_r31;
@@ -1656,18 +1656,18 @@ char fn_801796B4(void) {
     return lbl_8055E45D;
 }
 
-/* Set the "a menu holds the game" flag lbl_8055E45E.  The frame update
+/* Set the "a menu holds the game" flag menuHoldsGameFlag.  The frame update
  * (fn_80177F40) copies it to lbl_8055E45F, whose previous-frame value
  * fn_801796C4 returns; vehicle/camera code reads it to snap positions instead
  * of following normally.  The challenge level-select menu sets it while it is
  * up (initChallengeLevelSelectMenu) and clears it once the player confirms a choice. */
 void fn_801796BC(unsigned char menuActive) {
-    lbl_8055E45E = menuActive;
+    menuHoldsGameFlag = menuActive;
 }
 
 extern char lbl_8055E45F;
 char fn_801796C4(void) {
-    /* Return the second cached global mode flag byte (a per-frame snapshot of lbl_8055E45E), paired with fn_801796B4. */
+    /* Return the second cached global mode flag byte (a per-frame snapshot of menuHoldsGameFlag), paired with fn_801796B4. */
     return lbl_8055E45F;
 }
 
@@ -1953,7 +1953,7 @@ extern unsigned char fourCCScratch;
 extern unsigned char netCarClassName;
 extern long operatorNew(long, void *);
 extern long constructNetCar(void);
-extern unsigned char lbl_8055E45E;
+extern unsigned char menuHoldsGameFlag;
 extern long appendTaggedRecord(long *, long, long, long, long);
 extern long sFrameStepTimer[];
 extern long getCountdownWholeUnits(long *);
