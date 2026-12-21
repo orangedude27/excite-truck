@@ -122,7 +122,7 @@ extern void strncpy(unsigned char *, const unsigned char *, int);
 #pragma dont_inline on
 /* Retire the current single movie: tail-call popSingleMovie to pop the list head,
  * returning nonzero when a movie was removed. */
-s32 retireSingleMovie(void) {
+/* Pop the head of the single-movie list via popSingleMovie, returning nonzero if a movie was removed; tail-call wrapper for startCredits. */ s32 retireSingleMovie(void) {
     return popSingleMovie();
 }
 #pragma dont_inline reset
