@@ -3419,7 +3419,7 @@ u8 setL2capTraceLevel(u8 level) {
     return l2cb_trace_level;
 }
 
-void registerL2capCompressCallback(void) {
+/* Empty L2CAP compression-callback registration hook; bta_dm_enable passes its cback but the feature is compiled out. */ void registerL2capCompressCallback(void) {
     /* No-op: L2CAP compression-callback registration hook. bta_dm_enable calls
      * this with bta_dm_l2cap_server_compress_cback, but the feature is compiled
      * out in this build, so the function is empty. */
