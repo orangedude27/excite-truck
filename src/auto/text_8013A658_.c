@@ -2,9 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #include <types.h>
+#include <static_dtor.h>
 
 extern void fn_8000D838(void *);
-extern void *sDtorRecord8055E150;
+extern StaticDtorRecord sDtorRecord8055E150;
 
 /* Static constructor: register a static-destructor record for the object at sDtorRecord8055E150. */
 void registerDtorRecord8055E150(void) {
