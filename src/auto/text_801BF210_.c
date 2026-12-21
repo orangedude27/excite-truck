@@ -59,7 +59,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void mat3x4Copy(void *, int);
   extern void vec3Copy(float *, float *);
   extern void fn_80144DC8(void *);
-  extern int fn_801602B4(int);
+  extern int field3CAddr(int);
   char *new_var;
   extern void setIdentityTransform(void *, int, int);
   extern int fn_8017EAFC(int);
@@ -299,7 +299,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       while (idx < arg5)
       {
         dstp[0] = *srcp;
-        dstp[1] = fn_801602B4(arg0);
+        dstp[1] = field3CAddr(arg0);
         srcp++;
         idx += 1;
         dstp[2] = 0;
@@ -310,7 +310,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     fn_801C1CBC(*((int *) (((char *) found) + 0x214)), 4, frame.spE0, 6, frame.sp130, arg5, frame.sp38);
     {
       int r26v = fn_801BF754(arg0);
-      int r25v = fn_801602B4(arg0);
+      int r25v = field3CAddr(arg0);
       fn_801C256C(*((int *) (((char *) found) + 0x214)), fn_8017EAFC(arg0), r25v + 0x24, r26v);
     }
     return 1;

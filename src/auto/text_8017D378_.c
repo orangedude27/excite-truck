@@ -491,7 +491,7 @@ done:
     extern void setIdentityTransform(void *);                /* identity transform, all 12 floats */
     extern void expandVec2ToVec3(void *, void *);        /* (x, const, z) from an (x, z) pair */
     extern float fn_8017E380();                     /* the height the body floats at */
-    extern void *fn_801602B4(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
+    extern void *field3CAddr(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
     extern void GXInitLightAttnA_80144B44(float *, float, float, float); /* writes three floats */
     extern void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float); /* move the body to a transform */
     extern int probeGroundSurface(void *, void *);         /* the ground under a point */
@@ -545,7 +545,7 @@ done:
                 expandVec2ToVec3(xf.translation, &spot); /* upright, on that spot */
                 lift = fn_8017E380(arg0);
                 getRegisteredObject(body->targetId);
-                targetY = *(float *)((char *)fn_801602B4() + 0x28); /* the target's height */
+                targetY = *(float *)((char *)field3CAddr() + 0x28); /* the target's height */
                 xf.translation[1] = targetY + lift;
                 GXInitLightAttnA_80144B44(attn, lbl_80561BE0, lbl_80561BE0, lbl_80561BE0);
                 fn_8017DEE0(arg0, (fn_8017DEE0_ptr)xf.rotation, (fn_8017DEE0_ptr)attn, groundId, lbl_80561BE0);
