@@ -1061,7 +1061,7 @@ typedef signed int s32;
 /* Set the per-sound volume (VoiceSnd+0x1C); VoiceMixerDevice_Update mixes it into the voices every frame. */ void voiceSndSetVolume(VoiceSnd *snd, f32 volume) { snd->volume = volume; }
 
 /* SndVoice parameter stub: a no-arg getter that reports zero in this build. */
-s32 fn_8020BC60(void) { return 0; }
+s32 voiceSndFalseQueryStub(void) { return 0; }
 
 /* Set the pan field (VoiceSnd+0x20): -1 = left, 1 = right; the mixer tick splits it between the two channels. */
 void voiceSndSetPan(VoiceSnd *snd, f32 pan) {

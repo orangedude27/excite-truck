@@ -632,8 +632,8 @@ void fn_802093F8(void) {
 
 }
 
-/* +0x38 a sound query the voice backend answers "no" to as well (fn_8020BC60). */
-/* Null Sound method, vtable slot +0x38 (lbl_8033C0E8): a sound query that always answers 0; the voice backend's slot fn_8020BC60 answers 0 as well. */ int nullSoundFalseQueryStub(void) {
+/* +0x38 a sound query the voice backend answers "no" to as well (voiceSndFalseQueryStub). */
+/* Null Sound method, vtable slot +0x38 (lbl_8033C0E8): a sound query that always answers 0; the voice backend's slot voiceSndFalseQueryStub answers 0 as well. */ int nullSoundFalseQueryStub(void) {
     return 0;
 }
 
