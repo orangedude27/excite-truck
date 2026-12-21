@@ -2598,7 +2598,7 @@ extern "C" void VfWidget_clearFlagAndMarkDirty(void *widget) {
  * the saved value when the point is outside the box grown by 32 pixels), and
  * widgetPressMarkBusyAndUpdate raises its busy flag at +0x254 before running the widget's
  * update virtual at slot 0x84. */
-extern "C" void fn_80215464(void *widget, s32 x, s32 y) {
+extern "C" void widgetDefaultPointerPressedStub(void *widget, s32 x, s32 y) {
 
 }
 
