@@ -236,7 +236,7 @@ extern "C" void notifyMixerOfResource(int resource) {
 
 /* No-op virtual callback stub in the audio mixer's device callback group, next
  * to noopMixerDeviceCallbackStub/noopMixerDeviceCallbackStub2.  Calling it does nothing; compiles to a bare 'blr'. */
-extern "C" void fn_80206514(void) {
+extern "C" void noopMixerDeviceCallbackStub3(void) {
 }
 
 /* Select the current mixer device and invoke its reset virtual callback (slot 12). */ extern "C" void resetSelectedMixer(void) {
@@ -248,7 +248,7 @@ extern "C" void fn_80206514(void) {
 }
 
 /* No-op virtual callback in the audio mixer's device callback group (class
- * Obj80206518), alongside noopMixerDeviceCallbackStub/fn_80206514.  Calling it does nothing;
+ * Obj80206518), alongside noopMixerDeviceCallbackStub/noopMixerDeviceCallbackStub3.  Calling it does nothing;
  * compiles to a bare 'blr'. */
 extern "C" void noopMixerDeviceCallbackStub2(void) {
 }
