@@ -357,7 +357,7 @@ void applyDriverSelection(int driverIndex, int driverId, int vehicleId, int over
 /* Tail-call wrapper for external callers: branches to initDriverRecord, which
  * (re)initializes the DriverInfo record for the driver index left in r3 --
  * the argument passes straight through the branch. */
-/* Tail-call thunk forwarding to initDriverRecord. */ void resetPlayerDriver(void) {
+/* Tail-call wrapper: forwards to initDriverRecord, which (re)initializes the DriverInfo entry for the driver index passed in r3. */ /* Tail-call thunk forwarding to initDriverRecord. */ void resetPlayerDriver(void) {
     initDriverRecord();
 }
 
