@@ -1304,7 +1304,6 @@ int ResourceEntry_GetName(void *entry) {
 }
 
 extern void *lbl_8055FC68;
-/* Get the current viewport height (lbl_8055FC68). */
 /* Return the current viewport height (viewport word at lbl_8055FC68). */ void* getViewportHeight(void) {
     return lbl_8055FC68;
 }
