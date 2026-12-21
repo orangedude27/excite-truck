@@ -391,7 +391,7 @@ void fn_801AEBD0(void)
   }
 }
 /* No-op callback (empty stub). */
-void noopBootStepStub(void) {
+/* Empty no-op step in the InitGameMenuSubsystems boot sequence. */ void noopBootStepStub(void) {
 
 }
 
