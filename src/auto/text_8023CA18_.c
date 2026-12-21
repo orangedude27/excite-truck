@@ -21,7 +21,7 @@ extern char gSoundOptionsVTable[];
 
 /* No-op UI callback: installed as the handler ("value") of a menu element in
    the frame built by soundMenuHidePanelsCallback; the body does nothing. */
-void fn_8023CA50(void) {}
+void soundMenuNoopCallback(void) {}
 
 extern char lbl_803414D0[];
 extern u8 optMusicEnabled;
@@ -287,7 +287,7 @@ void fn_8023CC84(char *arg0) {
     fr.big[74] = 0x1B;
     fr.big[75] = (s32)&lbl_8055BABC;
     fr.big[76] = 8;
-    fr.big[77] = (s32)fn_8023CA50;
+    fr.big[77] = (s32)soundMenuNoopCallback;
     fr.big[78] = 1;
     fr.big[79] = 0;
     fr.big[80] = (s32)&dbgEmptyLabel;
