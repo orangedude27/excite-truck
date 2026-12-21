@@ -2161,13 +2161,13 @@ extern "C" void* __dt__Q36nw4hbm3snd9SoundHeapFv(void* self, int shouldDelete) {
 }
 #pragma pop
 /* nw4hbm::snd::SoundHeap::Create(): initialize the frame heap embedded at
- * +0x1C of this SoundHeap (paired with fn_800F83D0 / soundHeapAlloc). */
+ * +0x1C of this SoundHeap (paired with destroySoundHeapFrameHeap / soundHeapAlloc). */
 extern "C" void fn_800F83C8(void* self) {
     Create__Q46nw4hbm3snd6detail9FrameHeapFPvUl((u8*)self + 0x1C);
 }
 
 /* Destroy the FrameHeap embedded at +0x1C of a SoundHeap (paired with fn_800F83C8). */
-extern "C" void fn_800F83D0(void* soundHeap) {
+extern "C" void destroySoundHeapFrameHeap(void* soundHeap) {
     Destroy__Q46nw4hbm3snd6detail9FrameHeapFv((u8*)soundHeap + 0x1C);
 }
 
