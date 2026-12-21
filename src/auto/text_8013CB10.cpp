@@ -3586,7 +3586,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
 }
   extern "C" f32 __fabsf(f32);
 #pragma scheduling invalid_target
-extern "C" void recordCarEntryCheckpoint(void *arg0)
+/* Per-checkpoint car-entry update: bump the checkpoint counter (+0xE4), keep its peak (+0xE0) and running total (+0xE8); if the one-shot flag (+0xF8) is set, clear it and advance the +0x94 accumulator toward the lbl_805614AC cap while snapshotting pending counts/timers (as in updateCarEntryState); every time the counter hits a multiple of the config interval at lbl_8042FB3C+0xC, record the +0xB8 timer elapsed into +0xBC. */ extern "C" void recordCarEntryCheckpoint(void *arg0)
 {
   u8 *base = (u8 *) arg0;
   s32 tmp5 = (*((s32 *) (base + 0xE4))) + 1;
