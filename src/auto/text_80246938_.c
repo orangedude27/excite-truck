@@ -47,7 +47,7 @@ void releaseFontBlock(s32);
    unit aliases it locally. */
 #define deleteRingObject fn_80128668
 s32 MatchKeySequence(unsigned short *, unsigned short, unsigned short, unsigned short, unsigned short);
-void fn_8020C918(s32);
+void musicPreRaceMuteStub(s32);
 extern unsigned short lbl_802FA48C[6];
 extern float lbl_805638B0;
 s32 getUiCustomControlGroup(void);
@@ -1298,8 +1298,11 @@ void startLogoMover(void)
   register s32 *textPtr = frame.text;
   register s32 zero = 0;
   register s32 one;
-  register s32 two = 2;
   register struct Object *objectPtr;
+  register void *objVtable = lbl_803437E0;
+  register void *itemFn = armLogoMoverState;
+  register void *itemVtable = lbl_80343590;
+  register s32 two = 2;
   textPtr[5] = zero;
   textPtr[0] = (s32) textElementVtable;
   textPtr[8] = 0x1388;
@@ -1393,7 +1396,7 @@ void* destroyUiGroupObject(void *object, s32 shouldDelete) {
     sequence[4] = *src++;
     if (MatchKeySequence(sequence, sequence[3], sequence[2], sequence[1], sequence[0]) != 0) {
         setMusicVolumeScaledBySaved(silenceVolume);
-        fn_8020C918(1);
+        musicPreRaceMuteStub(1);
     }
 #undef keySequence
 #undef silenceVolume
