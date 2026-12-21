@@ -287,7 +287,7 @@ extern "C" void destroyCareerManager(void) {
 #pragma pop
 #pragma dont_inline reset
 #pragma dont_inline on
-void* fn_8027ED70(void) {
+void* getCareerManager(void) {
 #define gCareerObj gCareerManager
     /* Get the singleton career/UI manager object created by fn_8027E908. */
     return gCareerObj;
@@ -402,12 +402,12 @@ struct CareerObj_8027EE88 {
 #pragma dont_inline on
 extern "C" unsigned char selectionMode2Flag, lbl_8055F685;
 extern "C" const char lbl_80348078[];
-extern "C" void *fn_8027ED70(void);
+extern "C" void *getCareerManager(void);
 /* One-shot trigger to play the career level-up unlock sound. */
 /* Once per session in selection mode 2, plays the "unlocked_career_a_levelup.sfx" unlock sound via the career object. */ extern "C" int playCareerLevelUpSound(void) {
     if (lbl_8055F685 == 0 && selectionMode2Flag != 0) {
         lbl_8055F685 = 1;
-        CareerObj_8027EE88 *careerObj = (CareerObj_8027EE88 *)fn_8027ED70();
+        CareerObj_8027EE88 *careerObj = (CareerObj_8027EE88 *)getCareerManager();
         careerObj->f12(lbl_80348078);
     }
     return 0;
@@ -590,7 +590,7 @@ extern "C" void fn_8027F09C(int arg0) {
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void use(const char *);
     };
-    ((Draw *)fn_8027ED70())->use(base + 0x214);
+    ((Draw *)getCareerManager())->use(base + 0x214);
     ((int (*)(int *, int, int, int))runDescriptorUiFlow)(
         local.args, -0x3E7, -0x3E7, 1);
 }
@@ -649,7 +649,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
-    extern void *fn_8027ED70();
+    extern void *getCareerManager();
     extern int getPrimaryUiGroup();
     extern int hideActiveWindowGroup(int);
     extern int showActiveWindowGroup(int);
@@ -739,9 +739,9 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
         boundedSprintf(frame.buf20, 0x64, strings + 0x4D8,
                     ((GetName0)(*(void ***)arg0)[4])(arg0));
 
-    mgr = fn_8027ED70();
+    mgr = getCareerManager();
     h1 = ((int (*)(void *, void *))(*(void ***)mgr)[10])(mgr, frame.buf20);
-    mgr = fn_8027ED70();
+    mgr = getCareerManager();
     h2 = ((int (*)(void *, void *))(*(void ***)mgr)[11])(mgr, frame.buf20);
     frame.sp8 = h2;
 
@@ -1477,7 +1477,15 @@ extern "C" int fn_802808D0(void) {
 
     index = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
     if (index >= 0) {
-        if (Finder::isActive(lbl_804B3048.items[index])) {
+        int active = 0;
+        void *entry = lbl_804B3048.items[index];
+        if (*(void **)((char *)entry + 0x60) != 0) {
+            if (getResetRequestedFlag() != 0 ||
+                ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
+                active = 1;
+            }
+        }
+        if (active) {
             ((void (*)(char *, int, const char *, ...))boundedSprintf)(
                 buffer, 0x1E, lbl_80348480,
                 Finder::getSlot((void *)lbl_8055F688) + 1);
@@ -3114,7 +3122,7 @@ extern "C" void addAnimToWaitFor(char *);
      * may be shown, and the three readouts next to it: the "earned/total"
      * counter (+0x74), the highlighted item's name (+0x7E) and its value
      * (+0xB0), the last two looked up by item id in the message manager
-     * (fn_8027ED70).  Widget fields used here:
+     * (getCareerManager).  Widget fields used here:
      *   +0x04/+0x08 ring centre x/y      +0x18 shown flag   +0x1C context id
      *   +0x20 status (0 ok, 1 no list)   +0x48/+0x4C centre passed on to the
      *   drawer, +0x50 update flag, +0x60 item list, +0x64 frozen flag,
@@ -3192,7 +3200,7 @@ extern "C" void addAnimToWaitFor(char *);
             const char *name;
             /* The highlighted item's name, copied into the 50 bytes at +0x7E. */
             temp = (*(Widget **)(p + 0x60))->getId();
-            name = ((Lookup *)((void *(*)(void))fn_8027ED70)())->getName(temp);
+            name = ((Lookup *)((void *(*)(void))getCareerManager)())->getName(temp);
             if (name != 0) {
                 unsigned char ch;
                 int room = 0x32;
@@ -3210,7 +3218,7 @@ extern "C" void addAnimToWaitFor(char *);
             }
             temp = (*(Widget **)(p + 0x60))->getId();
             *(int *)(p + 0xb0) =
-                ((Lookup *)((void *(*)(void))fn_8027ED70)())->getValue(temp);
+                ((Lookup *)((void *(*)(void))getCareerManager)())->getValue(temp);
         }
     } else {
         *(int *)(p + 0x20) = 1; /* status: nothing to show */
@@ -3345,7 +3353,7 @@ extern "C" void fn_802849E8(void *arg0) {
             p[0x74] = 0;
         }
         v = w->getId();
-        name = ((Lookup *)((void *(*)(void))fn_8027ED70)())->getName(v);
+        name = ((Lookup *)((void *(*)(void))getCareerManager)())->getName(v);
         if (name) {
             dst = (char *)(p + 0x7e);
             room = 0x32;
@@ -3356,7 +3364,7 @@ extern "C" void fn_802849E8(void *arg0) {
                 if (--room <= 0) { dst[-1] = 0; break; }
             }
         }
-        *(int *)(p + 0xb0) = ((Lookup *)((void *(*)(void))fn_8027ED70)())->getValue(v);
+        *(int *)(p + 0xb0) = ((Lookup *)((void *(*)(void))getCareerManager)())->getValue(v);
         v = w->getId();
         if (w->ready(0) != 0) showActiveWindowGroup(0xb);
         else hideActiveWindowGroup(0xb);
@@ -3401,7 +3409,7 @@ extern "C" void fn_802849E8(void *arg0) {
                     register void *next = lbl_804B3048.items[idx];
                     lbl_8055F688 = (unsigned int)next;
                     if (next != 0 && *(void **)((char *)next + 0x60) != 0) {
-                        const char *s = ((Lookup *)((void *(*)(void))fn_8027ED70)())->v10();
+                        const char *s = ((Lookup *)((void *(*)(void))getCareerManager)())->v10();
                         dst = (char *)lbl_804B3068;
                         room = 0x64;
                         for (;;) {
@@ -3481,13 +3489,13 @@ extern "C" void fn_802854E0(void *arg0) {
                 y = cy + radius * (float)sin(angle);
                 if ((*(List **)(p+0x60))->get(i)->active()) {
                     if (!((float)__fabs(*(float *)(q+0xb4)-zero) <= s_floatEpsilon[0])) {
-                        ((Draw *)((void *(*)(void))fn_8027ED70)())->draw(lbl_80347EF0,20,-1,x,y);
-                        ((Draw *)((void *(*)(void))fn_8027ED70)())->blend(lbl_80347F10,20,-1,x,y,one-*(float *)(q+0xb4));
+                        ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
+                        ((Draw *)((void *(*)(void))getCareerManager)())->blend(lbl_80347F10,20,-1,x,y,one-*(float *)(q+0xb4));
                     } else {
-                        ((Draw *)((void *(*)(void))fn_8027ED70)())->draw(lbl_80347F10,20,-1,x,y);
+                        ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347F10,20,-1,x,y);
                     }
                 } else {
-                    ((Draw *)((void *(*)(void))fn_8027ED70)())->draw(lbl_80347EF0,20,-1,x,y);
+                    ((Draw *)((void *(*)(void))getCareerManager)())->draw(lbl_80347EF0,20,-1,x,y);
                 }
             }
         } else {
@@ -3511,7 +3519,7 @@ static inline void fn_802857A8_post(void *entry, const char *name) {
 
 #pragma push
 #pragma cplusplus off
-#pragma dont_inline fn_8027ED70
+#pragma dont_inline getCareerManager
 void fn_802857A8(void *arg0) {
     extern char lbl_8055C86C;
     extern unsigned int ebiEntryList[];
@@ -3589,7 +3597,7 @@ void fn_802857A8(void *arg0) {
                 if (p[0x98] == 0) {
                     c = (Child *)*(void **)(p + 0x60);
                     if (c->v14() != 0) {
-                        ((Drawer *)fn_8027ED70())->v12(base + 0x1bc);
+                        ((Drawer *)getCareerManager())->v12(base + 0x1bc);
                         s = base + 0xb00;
                         boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
                             fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
@@ -3600,7 +3608,7 @@ void fn_802857A8(void *arg0) {
                 if (p[0x99] == 0) {
                     c = (Child *)*(void **)(p + 0x60);
                     if (c->v16() != 0) {
-                        ((Drawer *)fn_8027ED70())->v12(base + 0x1e0);
+                        ((Drawer *)getCareerManager())->v12(base + 0x1e0);
                         s = base + 0xb10;
                         boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
                             fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
@@ -3618,14 +3626,14 @@ void fn_802857A8(void *arg0) {
                         stack = (char *)__AXGetStackHead();
                         if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(p + 0x8a)) != 0) {
                             if (!mode) {
-                                ((Drawer *)fn_8027ED70())->v12(base + 0x1a0);
+                                ((Drawer *)getCareerManager())->v12(base + 0x1a0);
                                 s = base + 0xb24;
                                 boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
                                     fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                                 activateTrailByName(tmp2);
                                 addAnimToWaitFor(tmp2);
                             } else {
-                                ((Drawer *)fn_8027ED70())->v12(base + 0x180);
+                                ((Drawer *)getCareerManager())->v12(base + 0x180);
                                 s = base + 0xb30;
                                 boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
                                     fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
@@ -3679,7 +3687,7 @@ void fn_80285CB8(void *arg0) {
     extern float getFrameDeltaTime(void);
     extern void UIMoveGroup(int, int, int);
     extern void formatGroupedInt(char *, int, const char *);
-    extern void *fn_8027ED70(void);
+    extern void *getCareerManager(void);
     extern void *__AXGetStackHead(void);
     extern int stricmp(const char *, ...);
     extern void *selectedEbiEntry;
@@ -3801,11 +3809,11 @@ void fn_80285CB8(void *arg0) {
                 }
             }
             if (b[0x98] == 0 && (*(Child **)(b + 0x60))->flagA() != 0) {
-                ((Drawer *)((void *(*)(void))fn_8027ED70)())->use(base + 0x1BC);
+                ((Drawer *)((void *(*)(void))getCareerManager)())->use(base + 0x1BC);
                 fn_80285CB8_post(b, base + 0xB00);
             }
             if (b[0x99] == 0 && (*(Child **)(b + 0x60))->flagB() != 0) {
-                ((Drawer *)((void *(*)(void))fn_8027ED70)())->use(base + 0x1E0);
+                ((Drawer *)((void *(*)(void))getCareerManager)())->use(base + 0x1E0);
                 fn_80285CB8_post(b, base + 0xB10);
             }
             if ((*(Child **)(b + 0x60))->flagA() != 0) *(int *)(b + 0x9C) = 1;
@@ -3815,10 +3823,10 @@ void fn_80285CB8(void *arg0) {
                 stack = (char *)__AXGetStackHead();
                 if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(b + 0x8A)) != 0) {
                     if (mode == 0) {
-                        ((Drawer *)((void *(*)(void))fn_8027ED70)())->use(base + 0x1A0);
+                        ((Drawer *)((void *(*)(void))getCareerManager)())->use(base + 0x1A0);
                         fn_80285CB8_post(b, base + 0xB24);
                     } else {
-                        ((Drawer *)((void *(*)(void))fn_8027ED70)())->use(base + 0x180);
+                        ((Drawer *)((void *(*)(void))getCareerManager)())->use(base + 0x180);
                         fn_80285CB8_post(b, base + 0xB30);
                     }
                 }
@@ -4109,7 +4117,7 @@ extern "C" void fn_80286A34(void *arg0) {
         if (*(unsigned char *)(self + 0x29) == 0) {
             if (st->getCurrent() == *(int *)((char *)st + 4)) {
                 *(unsigned char *)(self + 0x29) = 1;
-                ((Fn86A34Draw *)((void *(*)(void))fn_8027ED70)())->use(strs + 0x164);
+                ((Fn86A34Draw *)((void *(*)(void))getCareerManager)())->use(strs + 0x164);
             }
         } else if (*(unsigned char *)(self + 0x2A) == 0) {
             int i, off, flag;
@@ -4318,7 +4326,7 @@ void startScoreUpTally(void *tally) {
     extern float lbl_805641FC; // 1.0f
     extern char lbl_80347FB4[]; // "scoreup_tally"
     extern int hideActiveWindowGroup(int);
-    extern void *fn_8027ED70(void);
+    extern void *getCareerManager(void);
     TallyPanel *panel = (TallyPanel *)tally;
     void *counterWidget = panel->counterWidget;
     if (counterWidget != 0) {
@@ -4327,7 +4335,7 @@ void startScoreUpTally(void *tally) {
         panel->flag2A = 0;
 #pragma cplusplus on
         panel->style = (unsigned char)((struct Fn87238A *)tally)->v14();
-        ((struct Fn87238B *)fn_8027ED70())->v12(lbl_80347FB4);
+        ((struct Fn87238B *)getCareerManager())->v12(lbl_80347FB4);
 #pragma cplusplus reset
         hideActiveWindowGroup(0x1f);
         panel->barValue = lbl_805641FC;
@@ -4343,7 +4351,7 @@ void startScoreUpTally(void *tally) {
 #pragma dont_inline reset
 extern float lbl_80564200;
 extern float lbl_805641FC;
-extern void* fn_8027ED70(void);
+extern void* getCareerManager(void);
 extern int hideActiveWindowGroup(int);
 #pragma cplusplus on
 /* Vtable thunk: forwards the black plane's virtual v1() to its sub-object (m_a at +4). */ extern "C" void forwardTBlackPlaneSubV1(void* plane) {
