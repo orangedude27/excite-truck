@@ -273,7 +273,7 @@ int isActionSequenceInLapGap(int sequence) {
 
 /* Action-sequence test wrapper: forwards to testRegisteredActionSequence, which looks the
  * sequence up in the registered list and runs its test. */
-void fn_801D4908(void) {
+void testRegisteredActionSequenceThunk(void) {
     testRegisteredActionSequence();
 }
 

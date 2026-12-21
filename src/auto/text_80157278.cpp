@@ -2464,7 +2464,7 @@ extern "C" void resetCarThrowBonusTracker(Unk801577F0* tracker) {
     *(u8*)((u8*)tracker + 0x2f0) = (u8)zero;
 }
 extern "C" s32 playActionSequence(s32);
-extern "C" s32 fn_801D4908(s32, void*, s32);
+extern "C" s32 testRegisteredActionSequenceThunk(s32, void*, s32);
 extern "C" s32 collectGroundLayersAboveHeight(void*, void*, s32, f32, f32, f32);
 extern "C" f32 getGroundHeight(void*, f32, f32);
 extern "C" void invalidateIndex(void*);
@@ -2515,7 +2515,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
                             if (dist > minimum && *(f32*)(car+0x11c) - dist > margin) {
                                 invalidateIndex(query);
                                 s32 n = collectGroundLayersAboveHeight(query, points, 10, *(f32*)(car+0x60), *(f32*)(car+0x68), lbl_805617BC);
-                                if (fn_801D4908(owner, points, n)) {
+                                if (testRegisteredActionSequenceThunk(owner, points, n)) {
                                     *(s32*)(slot+0x270) = 4;
                                     *(f32*)(slot+0x27c) = full;
                                 }
