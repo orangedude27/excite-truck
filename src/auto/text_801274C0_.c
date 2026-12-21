@@ -8,10 +8,10 @@ extern char lbl_8055DF00[4]; /* static-destructor record: tag at +0, link pointe
 extern void fn_8000D838(void *record); /* push a static-destructor record onto the global chain */
 /* Static initializer: register this unit's static-destructor record (lbl_8055DF00)
  * on the global chain so its destructor runs at shutdown. */
-void fn_801274C0(void) {
+void registerDtor_8055DF00(void) {
     fn_8000D838(lbl_8055DF00);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801274C0_0)(void) = fn_801274C0;
+__declspec(section ".ctors") void (* const _ctor_fn_801274C0_0)(void) = registerDtor_8055DF00;
 #pragma force_active reset
