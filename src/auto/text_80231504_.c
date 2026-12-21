@@ -1786,7 +1786,7 @@ extern u32 strlen(const char *);
     return (s32)(nonzero >> 31);
 }
 
-void setTextQueueEnabled(u8 value) {
+/* Set the global text-queuing flag (gTextQueueEnabled) that begin/endOverlayTextPass toggle. */ void setTextQueueEnabled(u8 value) {
     /* Set a byte of the text/font system's global state (gActiveFont + 0xC). */
     gTextQueueEnabled = value;
 }
