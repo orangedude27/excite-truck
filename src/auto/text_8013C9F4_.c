@@ -75,7 +75,7 @@ s32 getChallengeSlotValueStub(void) {
  * (lbl_8032F760).  applyPendingDeityUpdates calls it on the current manager (sSubtaskManager)
  * once every queued timed entry has been applied -- a "wave finished" notice the
  * two managers shipped in this game both ignore. */
-void subtaskManagerWaveEndStub(void) {
+/* Empty wave-end notice for the sub-task manager interface; both shipped managers ignore it. */ void subtaskManagerWaveEndStub(void) {
 
 }
 
