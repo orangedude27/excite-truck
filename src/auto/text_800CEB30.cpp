@@ -3643,7 +3643,7 @@ void homebutton::FrameController::calc() {
 }
 
 // Trivial predicate stub; always reports true (1).
-extern "C" u32 fn_800CF91C(void) { return 1; }
+extern "C" u32 componentIsVisibleDefault(void) { return 1; }
 
 /* PaneComponent vtable slot +0x24: return the byte property at this+index+4 (setter twin: setPaneByteProperty, slot +0x28). */ extern "C" u8 getPaneByteProperty(s32 self, s32 offset) {
     /* Read the byte at offset 4 of the byte array at base, selected by index. */
