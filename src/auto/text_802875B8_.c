@@ -201,8 +201,8 @@ s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
 /* Callback wrapper: forward to destroyUiListState with the pointer backed up to its enclosing structure (userData - 4). */
 /* Callback wrapper: forward to destroyUiListState with the pointer backed up to its enclosing structure (userData - 4). */ void destroyUiListStateThunk(int panelPtr) { destroyUiListState(panelPtr - 4); }
 
+/* Empty placeholder step: called first in initGameSubsystems, it has no work to do in this build. */
 void emptyGameInitStub(void) {
-    /* Empty placeholder invoked first in the main subsystem init sequence (initGameSubsystems); no work to do. */
 }
 
 /* Scene setup: (re)initialize the per-world transient subsystems - the counterpart of
