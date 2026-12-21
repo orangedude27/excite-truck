@@ -652,7 +652,7 @@ void fn_802093F8(void) {
  * setParam (+0x5C).  No recovered game code calls it through a sound, and the
  * voice backend's SndVoice leaves the same slot empty as well (fn_8020BCB0),
  * so the null sound has nothing to do here either. */
-void fn_80209408(void) {
+void nullSoundSlot58Stub(void) {
 
 }
 

@@ -1100,7 +1100,7 @@ float voiceSndGetLength(VoiceSnd *snd) { return snd->length; }
  * slot +0x58: the Sound interface method between Set3D (+0x54, which only
  * reports "SndVoice::Set3D") and setParam (+0x5C).  No recovered game code
  * calls it through a sound and the null backend's "Null Sound" leaves the same
- * slot empty as well (fn_80209408), so a voice sound has nothing to do here. */
+ * slot empty as well (nullSoundSlot58Stub), so a voice sound has nothing to do here. */
 void fn_8020BCB0(void) {
 
 }
