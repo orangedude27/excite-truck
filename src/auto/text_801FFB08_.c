@@ -72,7 +72,7 @@ char *getDrivmodHelper(int drivmod, int helperName) {
 }
 
 /* No-op stub: called during scene setup but does nothing (a single `blr`). */
-void noopWorldEndTeardownHook(void) {
+/* No-op teardown hook: called from endWorldCommon (between deactivateView and shutdownWheelMods); does nothing. */ void noopWorldEndTeardownHook(void) {
 
 }
 
