@@ -158,11 +158,11 @@ s32 KERNEL_GetTimeMs(void);
 extern char unlockListVTable[];
 /* Unlockable-list window thunk: load the car classes from "carclass.val" into
  * the class registry so car rows can resolve their display names. */
-void fn_80244C50(void) { loadCarClassObjects(); }
+void UnlockList_LoadCarClasses(void) { loadCarClassObjects(); }
 
 /* Callback that tears down the car-class search manager used for car-name
  * lookups, delegating to freeCarClassObjects (clear class cache, release the loaded
- * manager and null its global).  Pairs with fn_80244C50, which loads it. */
+ * manager and null its global).  Pairs with UnlockList_LoadCarClasses, which loads it. */
 void UnlockList_carClassTeardownCallback(void) { freeCarClassObjects(); }
 
 /* The window's fields, read through these offsets; the game's symbols cannot
