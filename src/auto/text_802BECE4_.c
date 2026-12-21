@@ -1409,7 +1409,7 @@ void fn_802C0D20(void) {
 }
 
 /* Getter: returns the owned handle stored at offset +4 of the given object. */
-int fn_802C0D24(void *object) {
+int getTextureRef(void *object) {
     return *(int *)((char *)object + 4);
 }
 
