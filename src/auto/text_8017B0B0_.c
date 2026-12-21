@@ -1193,7 +1193,7 @@ void initExtImpTabPool(int count) {
 }
 
 /* No-op pool object destructor/constructor callback (empty). */
-void noopPoolEntryCallback(void) {
+/* Empty no-op stub in the phob/physics module; no callers found in this build. */ void noopPoolEntryCallback(void) {
 }
 
 /**
