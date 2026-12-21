@@ -1354,7 +1354,7 @@ void updateCameraSoundLevel(void *targetObject, float value) {
     }
 }
 #pragma pop
-extern void getEventRegionFlags(void);
+extern int getEventRegionFlags();
 extern char lbl_80499080[];
 extern float sCurrentDebugMatrix[];
 extern float sCurrentFov;
