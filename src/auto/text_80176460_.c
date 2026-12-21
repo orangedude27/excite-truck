@@ -730,7 +730,7 @@ f32 getGlobalTimeScale(void) {
 }
 
 /* Step the physics fade ramp once for the current frame. */
-void stepPhysicsFade(void) {
+/* Per-frame wrapper that steps the physics fade ramp once (tail-call to stepPhysFade). */ void stepPhysicsFade(void) {
     stepPhysFade();
 }
 
