@@ -1451,7 +1451,8 @@ done:
     return challengeCount;
 }
 #pragma pop
-/* Tail-call wrapper that forwards to handleChallengeSystemEvent. */
+/* Tail-call wrapper around handleChallengeSystemEvent (event 3 clears the
+ * selected subtask index and restarts the physics fade). */
 s32 challengeSystemEventAlias(s32 eventId) {
     return handleChallengeSystemEvent(eventId);
 }
