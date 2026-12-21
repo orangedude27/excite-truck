@@ -3801,7 +3801,7 @@ extern void getOneSecondSineBlend(void); /* frame-driven sine oscillation, perio
 extern void fn_80151C98(void *, s32); /* apply a packed appearance value to an entry */
 extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor t */
 extern void *getEntryColorRecord(void *); /* address an entry's 0x14-byte colour record */
-extern void fn_80167844(void);
+extern void noopLightUpdateHook(void);
 extern void fn_8016A438(void);
 extern s32 getCurrentPlayerIndex(void);
 #pragma push
@@ -3870,7 +3870,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
      entryIndex += 1;
  }
 done:
- fn_80167844();
+ noopLightUpdateHook();
  fn_8016A438();
 }
 
