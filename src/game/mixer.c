@@ -643,7 +643,7 @@ void fn_802093F8(void) {
  * position to store.  The voice backend never implemented the method either:
  * its SndVoice slot +0x54 (SndVoice_Set3D) only reports "SndVoice::Set3D", while
  * the null backend does not even report. */
-void fn_80209404(void) {
+void nullSoundSet3DStub(void) {
 
 }
 
