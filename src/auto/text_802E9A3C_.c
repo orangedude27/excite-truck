@@ -1,4 +1,4 @@
-extern void *lbl_80560078;
+extern void *gPendingTrackMusicSong;
 extern void *memcpy(void *, const void *, unsigned long);
 extern char lbl_80560060;
 extern char gScannedSongTable[0x610];
@@ -675,7 +675,7 @@ void fn_802EAB28(void) {
             lbl_80560070++;
             lbl_805600C9 = zero;
         }
-        if (curNode == 0 && *(int *)&lbl_80560078 != -1 && *(int *)&lbl_80560078 < lbl_8056007C) {
+        if (curNode == 0 && *(int *)&gPendingTrackMusicSong != -1 && *(int *)&gPendingTrackMusicSong < lbl_8056007C) {
             void *node;
             consumed = 0;
             node = fn_802EA834(0, &consumed);
@@ -697,7 +697,7 @@ void fn_802EAB28(void) {
                     }
                 }
             }
-            lbl_80560078 = (void *)-1;
+            gPendingTrackMusicSong = (void *)-1;
         }
         if ((unsigned char)lbl_805600C8 != 0) {
             if ((unsigned char)lbl_805600C9 == 0) {
@@ -1120,7 +1120,7 @@ void initMp3Music(void)
   lbl_8055D260 = -1;
   lbl_8055D264 = 0xAC44;
   lbl_8055D25C = *(volatile int *)&lbl_8055D264;
-  lbl_80560078 = (void *) (-1);
+  gPendingTrackMusicSong = (void *) (-1);
   mp3DecodeBuffer = (int) operatorNewArray(0xED80, strBase + 0x6BC);
   pcmBufferSize = 0x47FC0;
   ((long (*)(char *, ...)) Abend_Log)(strBase + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
@@ -1219,25 +1219,25 @@ char *getScannedSongPath(int songIndex) {
 }
 
 /* Request a track-music song: publish its index to the global the audio thread
- * picks up (lbl_80560078, -1 = no pending request). */
+ * picks up (gPendingTrackMusicSong, -1 = no pending request). */
 void fn_802EC11C(void *songIndex) {
-    #define gPendingSong lbl_80560078
+    #define gPendingSong gPendingTrackMusicSong
     gPendingSong = songIndex;
     #undef gPendingSong
 }
 
-extern void *lbl_80560078;
+extern void *gPendingTrackMusicSong;
 void* getPendingTrackMusicSong(void) {
-#define gPendingSong lbl_80560078
+#define gPendingSong gPendingTrackMusicSong
     /* Get the pending track-music song index the audio thread picks up (-1 = none). */
     return gPendingSong;
 #undef gPendingSong
 }
 
 /* Clear the pending track-music song request: reset the song index the audio
- * thread picks up (lbl_80560078, -1 = no request) back to -1. */
+ * thread picks up (gPendingTrackMusicSong, -1 = no request) back to -1. */
 void clearTrackMusicRequest(void) {
-#define gPendingSong lbl_80560078
+#define gPendingSong gPendingTrackMusicSong
     gPendingSong = (void*)-1;
 #undef gPendingSong
 }
