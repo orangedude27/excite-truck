@@ -3527,7 +3527,7 @@ int fn_802D3A5C(void *arg0, const float *arg1)
 }
 /* Empty no-op: called during mode/fade transitions with a state value from
  * gSunFlareEffect+0x10, but this build performs no action here. */
-void fn_802D3BB0(void) {}
+void lensFlareStateNoopHook(void) {}
 
 extern float lbl_80564F88, lbl_80564F8C;
 extern unsigned short lbl_802FACC8[];

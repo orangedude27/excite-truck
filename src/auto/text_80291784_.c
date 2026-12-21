@@ -71,7 +71,7 @@ extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern int gFlareTable;
 extern unsigned char gFlareDrawEnabled;
 extern int setViewRangeEnabled(int);
-extern void fn_802D3BB0(int);
+extern void lensFlareStateNoopHook(int);
 extern void drawSunFlare(void);
 extern void drawFlareTable(void *);
 #pragma dont_inline on
@@ -518,7 +518,7 @@ check:
 
   if (*((unsigned char *) (gSunFlareEffect + 0x14)))
   {
-    fn_802D3BB0(*((int *) (gSunFlareEffect + 0x10)));
+    lensFlareStateNoopHook(*((int *) (gSunFlareEffect + 0x10)));
   }
   if (*((unsigned char *) (gSunFlareEffect + 0x14)))
   {
