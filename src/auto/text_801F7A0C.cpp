@@ -3025,7 +3025,7 @@ branchB:
 }
 
 /* Default node callback installed at +0x38: returns the constant mask -0xF when no dynamic visibility callback is selected. */
-extern "C" s32 getDefaultFacingDrawMask(void) {
+/* Default facing-test callback installed at +0x38 of a static draw object when no directional mask is selected; returns the constant mask -0xF (all groups but 0-3). */ extern "C" s32 getDefaultFacingDrawMask(void) {
     return -0xF;
 }
 
