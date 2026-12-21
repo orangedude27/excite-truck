@@ -246,9 +246,9 @@ extern "C" void cleanupRaceOverlays(void) {
     } while (panelIndex < 6);
 }
 #pragma scheduling on
+/* Empty HUD-overlay hook sitting between resetHudPaneStates and
+   notifyScoreOverlayUpdate; it has no callers in this build and does nothing. */
 extern "C" void noopHudOverlayHook(void) {
-    /* Empty hook in the HUD-overlay code (just before the score/star update
-       notifier notifyScoreOverlayUpdate); no callers in this build, so it does nothing. */
 }
 
 /* Notifies the ScoreOverlay and GradeOverlay HUD widgets of a score/star update
