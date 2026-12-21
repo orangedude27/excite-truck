@@ -3,13 +3,13 @@
 
 #include <types.h>
 
-extern char lbl_8055E0F8[4];
+extern char sModuleDtorRecord_8055E0F8[4];
 void fn_8000D838(void *arg0);
 
 void fn_8013903C(void) {
-    /* Static initializer: register the destructor record at lbl_8055E0F8 with the
+    /* Static initializer: register the destructor record at sModuleDtorRecord_8055E0F8 with the
        global static-destructor chain. */
-    fn_8000D838(lbl_8055E0F8);
+    fn_8000D838(sModuleDtorRecord_8055E0F8);
 }
 
 #pragma section ".ctors$00"
