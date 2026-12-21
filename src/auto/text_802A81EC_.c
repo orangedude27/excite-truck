@@ -48,7 +48,7 @@ void emptyPoolEntryCtor(void);
 
 /* No-op constructor callback passed to the array-construction helper for each 0x1C-byte
    pool entry in sPoolEntries (see initPoolState); the entries need no initialization. */
-void emptyPoolEntryCtor(void) {
+/* No-op constructor callback for each 0x1C-byte entry of sPoolEntries in initPoolState; entries need no initialization. */ void emptyPoolEntryCtor(void) {
 
 }
 
@@ -458,8 +458,8 @@ void updateModelGroupInstanceTransforms(void) {
     f32 fy;
     s32 i;
     s32 *table;
-    s32 offset;
-    u8 *vec;
+    u32 offset;
+    u32 vec;
     void *entry;
     s32 j;
 
@@ -469,11 +469,11 @@ void updateModelGroupInstanceTransforms(void) {
     i = 0;
     offset = 0;
     while (i < table[1]) {
-        j = 0;
-        vec = (u8 *)0;
         entry = *(void **)((u32)gModelGroupRegistry[0] + offset);
+        j = 0;
+        vec = 0;
         while (j < *(s32 *)((u8 *)entry + 0x70)) {
-            f32 *src = (f32 *)(*(u32 *)((u8 *)entry + 0x6C) + (u32)vec);
+            f32 *src = (f32 *)(*(u32 *)((u8 *)entry + 0x6C) + vec);
             vecData[3] = src[0];
             vecData[4] = src[1];
             vecData[5] = src[2];
@@ -491,7 +491,7 @@ void updateModelGroupInstanceTransforms(void) {
             crossIn[2] = fy;
             PSVECCrossProduct(crossIn, &vecData[0], crossOut);
             MRModel_SetInstanceTransform(*(s32 *)(*(u32 *)((u8 *)entry + 0x28) + ((j % *(s32 *)((u8 *)entry + 0x2C)) * 4)), crossOut);
-            vec = (u8 *)((u32)vec + 0x28);
+            vec += 0x28;
             j++;
         }
         offset += 4;
