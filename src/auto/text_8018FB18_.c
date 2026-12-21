@@ -41,7 +41,7 @@ typedef struct Hybrid {
 extern void fn_801B6650(int);
 extern void resetCarTableRecord(int);
 
-extern int fn_80191100(void *);
+extern int getHybridInputDriver(void *);
 
 extern float gConstFloatZero;
 extern float gConstFloatOne;
@@ -598,7 +598,7 @@ extern "C" void fn_801B6650(int);
 extern "C" void resetCarTableRecord(int);
 #pragma cplusplus on
 extern "C" void setHybridActiveDriver(int, int);
-extern "C" int fn_80191100(void *);
+extern "C" int getHybridInputDriver(void *);
 #pragma cplusplus on
 extern "C" void rebindHybridActiveDriver(void *hybrid) {
     /* Deactivate the Hybrid's active driver, hand control back to the player
@@ -626,7 +626,7 @@ extern "C" void rebindHybridActiveDriver(void *hybrid) {
 
     setHybridActiveDriver((int)hybrid, 0);
     fn_801B6650((int)((Hybrid *)hybrid)->racerObject);
-    getInputDriver = (int (*)(void *))fn_80191100;
+    getInputDriver = (int (*)(void *))getHybridInputDriver;
     inputDriver = getInputDriver(hybrid);
     gameDriver = *(unsigned int *)((char *)hybrid + 8);
     if (inputDriver != gameDriver) {
@@ -1207,7 +1207,7 @@ extern "C" void notifyChild(void *owner) {
     (*(VTable **)((s8 *)hybrid + 8))->f10();
     (*(VTable **)((s8 *)hybrid + 0xC))->f10();
     setHybridActiveDriver((int)hybrid, zero);
-    setHybridActiveDriver((int)hybrid, fn_80191100(hybrid));
+    setHybridActiveDriver((int)hybrid, getHybridInputDriver(hybrid));
     fn_801B6658();
     clearFlag = 0;
     f1 = 0.0f;
@@ -1367,7 +1367,7 @@ extern "C" void resetHybridSoundTiming(void *hybrid) {
  * constructor (createHybrid) stores at +0xC; the AI/game driver sits at +8.
  * rebindHybridActiveDriver and resetHybridDriver use it to hand the active driver (+0x10) back to
  * the input driver. */
-int fn_80191100(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
+int getHybridInputDriver(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
 
 #pragma cplusplus on
 /* Query two child objects (at +0xC and +0x8) via virtual slot 0x18: add the first result to offset for the second call, and return the sum of both results. */ extern "C" s32 queryChildrenCombinedSize(void *container, s32 offset) {
