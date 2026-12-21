@@ -675,7 +675,7 @@ void *VoiceSnd_Destroy(void *voiceSnd, int shouldFree) {
  * constructor VoiceMixerDevice_Init), slot +0x3C: a mixer-device method this backend
  * does not implement.  The null backend's device table leaves the same slot
  * empty too (noopMixerDeviceUnimplementedMethod), so neither sound device in this build answers it. */
-void voiceMixerDeviceUnimplementedMethod(void) {
+/* Voice Mixer device vtable slot +0x3C: a device method this backend does not implement (the null backend's matching slot is empty too). */ void voiceMixerDeviceUnimplementedMethod(void) {
 
 }
 
