@@ -3168,10 +3168,10 @@ void* gxStateTexObj(void) {
     #undef GetDistortTexture
 }
 
-void *gxGetDistortTexObj(void) {
+/* Return the indirect texture object the renderer loads into GX_TEXMAP6 for the bump/distort pass. */ void *gxGetDistortTexObj(void) {
     #define GetDistortTexture gxStateTexObj
     /* GetDistortTexture: return the indirect texture object loaded into GX_TEXMAP6
-     * by fn_802DF4A8's bump/distort pass. */
+     * by GXSetupWaterBumpTevPipelineA's bump/distort pass. */
     return GetDistortTexture();
     #undef GetDistortTexture
 }
