@@ -757,7 +757,7 @@ extern "C" void drawPlayerScene(void) {
 #pragma cplusplus off
 #pragma scheduling on
 /* No-op stub. */
-void fn_801E85A0(void) {
+void noopStub801E85A0(void) {
 
 }
 
