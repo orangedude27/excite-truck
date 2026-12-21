@@ -951,7 +951,7 @@ extern u8 lbl_804305C0[];
 
 #pragma dont_inline off
 /* Empty stub. */
-void fn_80178C88(void) {
+void noopStub80178C88(void) {
 }
 
 /* Empty stub. */
