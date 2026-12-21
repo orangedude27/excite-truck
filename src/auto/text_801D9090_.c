@@ -117,11 +117,11 @@ extern void fn_80128668(void*);
 }
 
 /* Callback wrapper: forward to fireActionSequenceGroup with the pointer backed up to its enclosing structure (userData - 4). */
-void fn_801D90E8(s32 userData) {
+void fireActionSequenceGroupCallback(s32 userData) {
     fireActionSequenceGroup(userData - 4);
 }
 
-/* Callback wrapper of the action-group operations (like fn_801D90E8 next door):
+/* Callback wrapper of the action-group operations (like fireActionSequenceGroupCallback next door):
  * the callback is handed the group's +0x4 field, so back the pointer up to the
  * group's start before calling.  emptyActionGroupOp is the operation of this family
  * that the game left empty (its body is a single blr). */
@@ -134,24 +134,24 @@ void fn_801D90E8(s32 userData) {
     removeEventItem(callbackData - 4);
 }
 
-/* Callback wrapper of the action-group operations (like fn_801D90E8 next door):
+/* Callback wrapper of the action-group operations (like fireActionSequenceGroupCallback next door):
  * the callback is handed the group's +0x4 field, so back the pointer up to the
  * group's start before calling addCollectableToEvent. */
 /* Callback wrapper: back the pointer up to the event structure and add the collectable to its item list. */ void addCollectableToEventCallback(s32 callbackData) {
     addCollectableToEvent(callbackData - 4);
 }
 
-/* Callback wrapper of the action-group operations (like fn_801D90E8): back the
+/* Callback wrapper of the action-group operations (like fireActionSequenceGroupCallback): back the
  * handed +0x4 pointer up to the group's start before calling.  noopActionGroupOp is
  * one of the operations the game left empty (its body is a single blr). */
 /* Callback wrapper: back the group pointer up by 4 and call the empty group operation noopActionGroupOp. */ void noopActionGroupOpCallback(s32 callbackData) { noopActionGroupOp(callbackData - 4); }
 
-/* Callback wrapper of the action-group operations (like fn_801D90E8): back the
+/* Callback wrapper of the action-group operations (like fireActionSequenceGroupCallback): back the
  * handed +0x4 pointer up to the group's start before calling removeSurfaceChangeAseTarget,
  * which removes the 12-byte entry with this id from the group's list. */
 /* Callback wrapper: back the pointer up to the SurfaceChange_ASE action and remove the target entry with this id. */ void removeSurfaceChangeAseTargetCallback(s32 callbackData) { removeSurfaceChangeAseTarget(callbackData - 4); }
 
-/* Callback wrapper of the action-group operations (like fn_801D90E8): the
+/* Callback wrapper of the action-group operations (like fireActionSequenceGroupCallback): the
  * callback is handed the group's +0x4 field, so back the pointer up to the
  * group's start before calling addSurfaceChangeAseTarget, which appends a record to the
  * group's list. */
