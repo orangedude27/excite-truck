@@ -105,7 +105,7 @@ s32 createNullStrmBank(void) {
 }
 
 /* Null manager's loadBank slot (+0x0C): no bank to load, so report success. */
-s32 fn_802E7730(void) {
+s32 nullStrmBankLoadBank(void) {
     return 1;
 }
 
