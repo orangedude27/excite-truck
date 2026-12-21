@@ -592,7 +592,7 @@ extern "C" void seqHeapNoopSlot0x18(void) {
 }
 
 /* No-op virtual method in the PSSystem::SeqHeap vtable family; its empty body simply returns. */
-extern "C" void fn_80156B50(void) {
+extern "C" void seqHeapNoopSlot0x1C(void) {
 }
 
 /* No-op virtual method: an empty slot shared by the PSSystem::SeqHeap vtables
