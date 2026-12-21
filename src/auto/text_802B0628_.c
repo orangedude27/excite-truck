@@ -917,7 +917,7 @@ void fn_802B1758(void *arg0) {
 }
 #pragma pop
 /* Return the element count kept in the second word of this container header. */
-int getSlotGroupCount(void *container) {
+/* Return the element count kept in the second word of the container header (slot-group table at materialSet+0xC). */ int getSlotGroupCount(void *container) {
     return ((int *)container)[1];
 }
 
