@@ -1614,8 +1614,8 @@ void updateWindowMenuGroups(void *windowMenu) {
 }
 
 /* Tail-call the selected-entry cache refresh, forwarding the sound-list object pointer unchanged. */
-void cacheSelectedMenuEntryThunk(void *soundList) {
-    cacheSelectedMenuEntry(soundList);
+/* Tail-call wrapper forwarding the menu object to cacheSelectedMenuEntry. */ void cacheSelectedMenuEntryThunk(void *menu) {
+    cacheSelectedMenuEntry(menu);
 }
 
 /* Return the third s32 field (+0x28) of the selector's currently selected 0xC-byte entry. */ s32 getSelectedEntryThirdValue(void *selector) {
