@@ -363,7 +363,7 @@ extern "C" void fn_80128668(void *);
 
 /* Empty no-op method in the SoundOptions panel vtable (gSoundOptionsVTable slot +0x24):
  * this slot has no behaviour for the sound-options panel. */
-void fn_8023D1F8(void) {}
+void soundOptionsPanelNoopSlot(void) {}
 
 extern void registerPanelField(void *, s32, s32, s32);
 extern s32 GetMixerDeviceCount(void);
