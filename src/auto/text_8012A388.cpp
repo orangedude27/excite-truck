@@ -2825,7 +2825,7 @@ check_status:
     return result;
 }
 
-/* Returns the value stored at slot (used to read an effect's +0xA18 linked-list head). */
+/* Return the word stored at `slot` (callers read an effect's +0xA18 linked-list head with it). */
 extern "C" s32 readListSlot(s32 *slot) {
     return *slot;
 }
