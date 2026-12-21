@@ -130,8 +130,8 @@ void fn_801D90E8(s32 userData) {
 }
 
 /* Callback wrapper: forward to removeEventItem with the pointer backed up to its enclosing structure (userData - 4). */
-void removeEventItemCallback(s32 userData) {
-    removeEventItem(userData - 4);
+/* Callback wrapper: back the item pointer up to its event structure and remove the item from it. */ void removeEventItemCallback(s32 callbackData) {
+    removeEventItem(callbackData - 4);
 }
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8 next door):
