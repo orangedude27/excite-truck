@@ -212,7 +212,7 @@ void releaseNoOpFinalizerThunk(int userData) { fn_802C1F80(userData - 4); }
 
 void addDropModelToTreeClass();
 /* Release-callback wrapper: forward to addDropModelToTreeClass with the pointer backed up to its enclosing allocation header (userData - 4). */
-void fn_802C206C(int userData) { addDropModelToTreeClass(userData - 4); }
+void releaseDropModelCallback(int userData) { addDropModelToTreeClass(userData - 4); }
 
 /* Returns a handle for the given resource path if valid and initialized, or -2 on failure. */
 /* Returns the texture slot handle for the named resource path when the path resolves to a registered entry (isResourceRegistered takes its path in r3), otherwise -2. */ int getTextureSlotForPath(void *path) {
