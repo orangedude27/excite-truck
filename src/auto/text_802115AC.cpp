@@ -3096,7 +3096,7 @@ done:
     return 1;
 }
 
-extern "C" void emptyWidgetVtableMethod(void) {
+/* Empty no-op: a default widget-wrapper vtable method with no behaviour. */ extern "C" void emptyWidgetVtableMethod(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
