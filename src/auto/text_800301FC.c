@@ -1451,11 +1451,10 @@ void __AXDSPDoneCallback(void) {
 #undef s_dspSleepQueue
 }
 
+/* Empty DSPTask.requestCallback (task + 0x34) of the AX output DSP task:
+   AXOutDspTaskInit stores it with the init/resume/done callbacks, and the DSP
+   invokes it on a request mail, for which AX output has no work. */
 void AXOutDspRequestCallback(void) {
-    /* Empty DSPTask.requestCallback (task + 0x34) for the AX output DSP task:
-     * AXOutDspTaskInit stores it alongside the init/resume/done callbacks, and the
-     * DSP invokes it on a request mail.  AX output has no work for that mail,
-     * so it simply returns. */
 }
 
 extern u8 sAXDspWorkArea[];
